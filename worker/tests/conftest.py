@@ -19,8 +19,16 @@ from .fakes import FakeClient
 DB_URL = os.environ.get("TEST_DATABASE_URL", "")
 
 TABLES_TO_CLEAR = [
-    "auth.users", "public.sets", "public.vocab", "public.grammar", "public.groups", "public.jobs",
-    "public.ai_calls", "public.billing_events", "public.audit_log", "public.set_schedule",
+    "auth.users",
+    "public.sets",
+    "public.vocab",
+    "public.grammar",
+    "public.groups",
+    "public.jobs",
+    "public.ai_calls",
+    "public.billing_events",
+    "public.audit_log",
+    "public.set_schedule",
 ]
 
 

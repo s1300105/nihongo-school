@@ -96,8 +96,9 @@ def _ai(client):
 
 
 def test_ai_requests_structured_output_with_cached_system_prompt():
-    client = FakeClient({"weekly_report": {"headline_en": "h", "pattern_tip_en": None,
-                                           "encouragement_en": "e", "next_goal_en": "g"}})
+    client = FakeClient(
+        {"weekly_report": {"headline_en": "h", "pattern_tip_en": None, "encouragement_en": "e", "next_goal_en": "g"}}
+    )
     result = _ai(client).run(job_type="report.weekly", prompt=load_prompt("report.weekly"), user="{}")
     assert result.data["headline_en"] == "h"
     params = client.calls[0]
@@ -111,9 +112,20 @@ def test_ai_errors():
     prompt = load_prompt("report.weekly")
     with pytest.raises(PermanentAIError):
         _ai(FakeClient({"weekly_report": message("", stop_reason="refusal")})).run(
-            job_type="x", prompt=prompt, user="{}")
+            job_type="x", prompt=prompt, user="{}"
+        )
     with pytest.raises(AIError):
         _ai(FakeClient({"weekly_report": message(json.dumps({"headline_en": 1}))})).run(
-            job_type="x", prompt=prompt, user="{}")
+            job_type="x", prompt=prompt, user="{}"
+        )
     with pytest.raises(PermanentAIError):
         AI(Settings(), None, FakeClient()).run(job_type="x", prompt=prompt, user="{}")
+
+
+def test_email_links_point_to_real_routes():
+    from app.jobs.ops import render_email
+
+    _, body = render_email("brief_ready", {"lesson_id": "abc"}, "https://school.example/")
+    assert 'href="https://school.example/teach/lessons/abc"' in body
+    _, body = render_email("weekly_report", {"week_start": "2026-12-07"}, "https://school.example")
+    assert "/progress" in body

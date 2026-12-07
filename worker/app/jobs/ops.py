@@ -19,11 +19,11 @@ SUBJECTS = {
     "set_published": "This week's set is ready",
 }
 LINKS = {
-    "brief_ready": "/staff/lessons/{lesson_id}",
-    "approval_needed": "/staff/lessons/{lesson_id}/approve",
-    "weekly_report": "/app/reports",
-    "review_ready": "/app/review",
-    "export_ready": "/app/account",
+    "brief_ready": "/teach/lessons/{lesson_id}",
+    "approval_needed": "/teach/lessons/{lesson_id}",
+    "weekly_report": "/progress",
+    "review_ready": "/review",
+    "export_ready": "/account",
 }
 
 

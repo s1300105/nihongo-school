@@ -23,10 +23,14 @@ pnpm -r typecheck            # 型の確認
 pnpm -r test                 # TypeScriptのテスト
 pnpm schemas:gen             # schemas/ からTypeScriptの型を作り直す
 cd worker && uv sync         # Pythonの依存
-cd worker && uv run pytest   # Pythonのテスト
 cd worker && uv run ruff check .
-scripts/db-test.sh           # 手元のPostgresに全マイグレーションを当て、アクセス制限のテストを流す
+scripts/db-test.sh           # 手元のPostgresに全マイグレーションを当て、アクセス制限のテスト（pgTAP）を流す
+scripts/db-test.sh --serve   # テスト用のDBを立てたままにし、TEST_DATABASE_URL を表示する
+cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBなしの部分だけなら変数なしで）
 ```
+
+- PDFの作成を手元で試すときは `uv sync --extra pdf` と `CHROMIUM_PATH`（Chromiumの実行ファイル）を使う
+- AIを呼ぶテストは `tests/fakes.py` の FakeClient を使う。本物のAPIは呼ばない
 
 ## 決まりごと
 

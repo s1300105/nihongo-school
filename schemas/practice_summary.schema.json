@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "practice_summary",
+  "type": "object",
+  "properties": {
+    "used_expressions": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Positions 1-8 the learner used correctly"
+    },
+    "struggled_expressions": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Positions the learner avoided or got wrong"
+    },
+    "mistakes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "said": {
+            "type": "string",
+            "description": "What the learner said, verbatim"
+          },
+          "correct": {
+            "type": "string",
+            "description": "Corrected sentence"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "conjugation",
+              "particle",
+              "vocabulary",
+              "word_order",
+              "unnatural",
+              "other"
+            ]
+          },
+          "note_en": {
+            "type": "string",
+            "description": "One-line reason in English"
+          }
+        },
+        "required": [
+          "said",
+          "correct",
+          "type",
+          "note_en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "At most 5, most useful first"
+    },
+    "more_natural": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "said": {
+            "type": "string"
+          },
+          "natural": {
+            "type": "string"
+          },
+          "note_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "said",
+          "natural",
+          "note_en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "At most 2"
+    },
+    "tip_en": {
+      "type": "string",
+      "description": "One piece of advice"
+    }
+  },
+  "required": [
+    "used_expressions",
+    "struggled_expressions",
+    "mistakes",
+    "more_natural",
+    "tip_en"
+  ],
+  "additionalProperties": false
+}

@@ -3,6 +3,8 @@
 # Needs PostgreSQL 16 server binaries and pgTAP (no Docker).
 #   scripts/db-test.sh            run every test in supabase/tests/*.test.sql
 #   scripts/db-test.sh --keep     leave the server running afterwards
+#   scripts/db-test.sh --serve    only set up the database and leave it running (for worker tests);
+#                                 prints the DATABASE_URL to use
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,7 +12,9 @@ PGBIN="${PGBIN:-/usr/lib/postgresql/16/bin}"
 WORK="${DB_TEST_DIR:-$ROOT/.tmp/pg}"
 PORT="${DB_TEST_PORT:-54329}"
 KEEP=0
+SERVE=0
 [[ "${1:-}" == "--keep" ]] && KEEP=1
+[[ "${1:-}" == "--serve" ]] && KEEP=1 && SERVE=1
 
 RUN=()
 if [[ "$(id -u)" == "0" ]]; then
@@ -32,7 +36,7 @@ rm -rf "$WORK"
 mkdir -p "$WORK"
 [[ ${#RUN[@]} -gt 0 ]] && chown -R postgres "$WORK"
 
-"${RUN[@]}" "$PGBIN/initdb" -D "$WORK/data" -U postgres -A trust --no-sync >/dev/null
+"${RUN[@]}" "$PGBIN/initdb" -D "$WORK/data" -U postgres -A trust --no-sync -E UTF8 --locale=C.UTF-8 >/dev/null
 "${RUN[@]}" "$PGBIN/pg_ctl" -D "$WORK/data" -l "$WORK/log" -w \
   -o "-p $PORT -k $WORK -c listen_addresses='' -c fsync=off" start >/dev/null
 
@@ -46,6 +50,11 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
 done
 "${PSQL[@]}" -c "create extension if not exists pgtap"
 "${PSQL[@]}" -f "$ROOT/supabase/tests/helpers.sql"
+
+if [[ $SERVE == 1 ]]; then
+  echo "TEST_DATABASE_URL=postgresql://postgres@/postgres?host=$WORK&port=$PORT"
+  exit 0
+fi
 
 shopt -s nullglob
 tests=("$ROOT"/supabase/tests/*.test.sql)

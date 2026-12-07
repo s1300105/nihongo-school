@@ -2,19 +2,21 @@ import Link from "next/link";
 import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { STATUS_JA } from "@/lib/labels";
+import { fitsAvailability, type OpenSubstitution } from "@/lib/substitutions";
 import { formatDateTime } from "@/lib/week";
-import { addAvailability, removeAvailability, requestSubstitute } from "./actions";
+import { acceptSubstitute, addAvailability, cancelSubstitute, removeAvailability, requestSubstitute } from "./actions";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
-export default async function TeachPage() {
+export default async function TeachPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const s = await requireArea("teach");
   const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
   const until = new Date(Date.now() + 14 * 86_400_000).toISOString();
-  const [{ data: lessons }, { data: availability }, { data: payouts }, { data: me }] = await Promise.all([
+  const [{ data: mine }, { data: availability }, { data: payouts }, { data: me }, { data: openSubs }, { data: myGroups }] = await Promise.all([
     s.supabase
       .from("lessons")
-      .select("id, starts_at, status, groups(name, level), sets(code, title)")
+      .select("id, starts_at, status, is_substitute, groups(name, level), sets(code, title)")
       .eq("teacher_id", s.userId)
       .gte("starts_at", since)
       .lte("starts_at", until)
@@ -22,13 +24,32 @@ export default async function TeachPage() {
     s.supabase.from("teacher_availability").select("*").eq("teacher_id", s.userId).order("weekday"),
     s.supabase.from("teacher_payouts").select("month, lessons_count, amount_jpy, status").eq("teacher_id", s.userId).order("month", { ascending: false }).limit(6),
     s.supabase.from("teachers").select("timezone").eq("id", s.userId).maybeSingle(),
+    s.supabase.rpc("open_substitutions"),
+    s.supabase.from("groups").select("id").eq("teacher_id", s.userId),
   ]);
+  // Lessons of my own classes that another teacher is covering.
+  const groupIds = (myGroups ?? []).map((g) => g.id);
+  const { data: covered } = groupIds.length
+    ? await s.supabase
+        .from("lessons")
+        .select("id, starts_at, status, is_substitute, teacher_id, groups(name, level), sets(code, title)")
+        .in("group_id", groupIds)
+        .neq("teacher_id", s.userId)
+        .gte("starts_at", since)
+        .lte("starts_at", until)
+    : { data: [] };
+  const coveredIds = new Set((covered ?? []).map((l) => l.id));
+  const lessons = [...(mine ?? []), ...(covered ?? [])].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  const open = (openSubs ?? []) as OpenSubstitution[];
+  const myRequest = new Map(open.filter((o) => o.requested_by === s.userId).map((o) => [o.lesson_id, o.id]));
+  const coverNeeded = open.filter((o) => o.requested_by !== s.userId);
   const tz = me?.timezone ?? "Asia/Tokyo";
-  const waiting = (lessons ?? []).filter((l) => l.status === "awaiting_approval");
+  const waiting = (mine ?? []).filter((l) => l.status === "awaiting_approval");
 
   return (
     <>
       <h1 className="text-2xl font-bold">授業</h1>
+      {error ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
       {waiting.length ? (
         <Card title={`承認待ち（${waiting.length}件）`} className="border-amber-300">
           <p className="text-sm text-stone-600">授業後24時間以内に承認してください。承認すると生徒に復習カードが届きます。</p>
@@ -43,8 +64,31 @@ export default async function TeachPage() {
           </ul>
         </Card>
       ) : null}
+      {coverNeeded.length ? (
+        <Card title={`代講の募集（${coverNeeded.length}件）`} className="border-blue-300">
+          <ul className="space-y-2 text-sm">
+            {coverNeeded.map((o) => (
+              <li key={o.id} className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{formatDateTime(o.starts_at, tz, "ja-JP")}</span>
+                <span>
+                  {o.group_name}（{o.level}・{o.duration_minutes}分）
+                </span>
+                <span className="text-stone-500">{o.set_code ? `${o.set_code} ${o.set_title}` : ""}</span>
+                <span className="text-stone-500">依頼：{o.requested_by_name ?? "—"}</span>
+                {fitsAvailability(o.starts_at, o.duration_minutes, availability ?? []) ? <Badge tone="green">担当できる時間内</Badge> : null}
+                <form action={acceptSubstitute}>
+                  <input type="hidden" name="id" value={o.id} />
+                  <input type="hidden" name="lessonId" value={o.lesson_id} />
+                  <button className={secondaryButtonClass}>引き受ける</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-stone-500">引き受けると、その授業の担当があなたに移り、生徒の情報と今日の注意点が見られるようになります。</p>
+        </Card>
+      ) : null}
       <Card title="前後2週間の授業">
-        {(lessons ?? []).length === 0 ? (
+        {lessons.length === 0 ? (
           <Empty>授業はありません。</Empty>
         ) : (
           <table className="w-full text-sm">
@@ -58,7 +102,7 @@ export default async function TeachPage() {
               </tr>
             </thead>
             <tbody>
-              {(lessons ?? []).map((l) => {
+              {lessons.map((l) => {
                 const g = l.groups as unknown as { name: string; level: string } | null;
                 const set = l.sets as unknown as { code: string; title: string } | null;
                 const st = STATUS_JA[l.status] ?? { label: l.status, tone: "stone" as const };
@@ -74,10 +118,17 @@ export default async function TeachPage() {
                     </td>
                     <td>{set ? `${set.code} ${set.title}` : "—"}</td>
                     <td>
-                      <Badge tone={st.tone}>{st.label}</Badge>
+                      <Badge tone={st.tone}>{st.label}</Badge>{" "}
+                      {coveredIds.has(l.id) ? <Badge tone="blue">他の講師が代講</Badge> : l.is_substitute ? <Badge tone="blue">代講</Badge> : null}
                     </td>
                     <td>
-                      {l.status === "scheduled" && new Date(l.starts_at) > new Date() ? (
+                      {coveredIds.has(l.id) ? null : myRequest.has(l.id) ? (
+                        <form action={cancelSubstitute} className="flex items-center gap-1 text-xs">
+                          <span className="text-blue-700">代講を募集中</span>
+                          <input type="hidden" name="id" value={myRequest.get(l.id)} />
+                          <button className="text-stone-500 underline">取り消す</button>
+                        </form>
+                      ) : l.status === "scheduled" && new Date(l.starts_at) > new Date() ? (
                         <form action={requestSubstitute}>
                           <input type="hidden" name="lessonId" value={l.id} />
                           <button className="text-xs text-stone-500 underline">代講を依頼</button>

@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireArea } from "@/lib/auth";
+import { substitutionErrorJa } from "@/lib/substitutions";
 
 export async function addAvailability(formData: FormData) {
   const s = await requireArea("teach");
@@ -28,5 +30,20 @@ export async function requestSubstitute(formData: FormData) {
     .from("substitutions")
     .insert({ lesson_id: String(formData.get("lessonId")), requested_by: s.userId });
   if (error) throw new Error(error.message);
+  revalidatePath("/teach");
+}
+
+export async function acceptSubstitute(formData: FormData) {
+  const s = await requireArea("teach");
+  const { error } = await s.supabase.rpc("accept_substitution", { p_id: String(formData.get("id")) });
+  if (error) redirect(`/teach?error=${encodeURIComponent(substitutionErrorJa(error.message))}`);
+  revalidatePath("/teach");
+  redirect(`/teach/lessons/${String(formData.get("lessonId"))}`);
+}
+
+export async function cancelSubstitute(formData: FormData) {
+  const s = await requireArea("teach");
+  const { error } = await s.supabase.rpc("cancel_substitution", { p_id: String(formData.get("id")) });
+  if (error) redirect(`/teach?error=${encodeURIComponent(substitutionErrorJa(error.message))}`);
   revalidatePath("/teach");
 }

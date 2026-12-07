@@ -129,3 +129,6 @@ def test_email_links_point_to_real_routes():
     assert 'href="https://school.example/teach/lessons/abc"' in body
     _, body = render_email("weekly_report", {"week_start": "2026-12-07"}, "https://school.example")
     assert "/progress" in body
+    subject, body = render_email("substitution_assigned", {"lesson_id": "abc"}, "https://school.example")
+    assert subject == "代講の担当になりました"
+    assert 'href="https://school.example/teach/lessons/abc"' in body

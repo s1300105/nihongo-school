@@ -17,6 +17,9 @@ SUBJECTS = {
     "review_ready": "New review cards are ready",
     "export_ready": "Your data export is ready",
     "set_published": "This week's set is ready",
+    "substitution_requested": "代講をお願いできる講師を探しています",
+    "substitution_accepted": "依頼した授業の代講が決まりました",
+    "substitution_assigned": "代講の担当になりました",
 }
 LINKS = {
     "brief_ready": "/teach/lessons/{lesson_id}",
@@ -24,6 +27,9 @@ LINKS = {
     "weekly_report": "/progress",
     "review_ready": "/review",
     "export_ready": "/account",
+    "substitution_requested": "/teach",
+    "substitution_accepted": "/teach",
+    "substitution_assigned": "/teach/lessons/{lesson_id}",
 }
 
 

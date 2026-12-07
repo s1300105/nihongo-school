@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
+import { importLevelData } from "@/lib/server/level-import";
 
 const Role = z.enum(["student", "teacher", "lead_teacher", "content_creator", "support", "admin"]);
 
@@ -62,4 +63,13 @@ export async function updateTeacher(formData: FormData) {
     .eq("id", String(formData.get("id")));
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+}
+
+/** Loads the level data bundled with the app (data/levels) into the vocab, kanji and grammar tables. */
+export async function importLevels() {
+  const s = await requireArea("admin");
+  const counts = await importLevelData();
+  await s.supabase.from("audit_log").insert({ actor_id: s.userId, action: "levels.import", target_type: "data", target_id: null, details: counts });
+  revalidatePath("/admin");
+  revalidatePath("/studio/levels");
 }

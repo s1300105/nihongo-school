@@ -1,0 +1,311 @@
+pattern,jlpt,meaning_en,connection,example_ja,example_en
+です,5,"This means ""is"", ""am"" or ""are"" (depending on the situation), though the meaning in English is a lot broader than in Japanese.",,私はマイクです。,I am Mike.
+も,5,"This means ""too"", ""and"" or ""also"".",,彼はサッカーが好きです。私も サッカーが好きです。,"He likes soccer. I like soccer, too."
+で,5,"This means ""at"" or ""in"", and is used when specifying where something happens.",,エミは学校で数学を勉強します。,Emi studies math at school.
+に/へ,5,"This means ""to"" and indicates such things as location of person or thing, location of short-term action, etc , and is used when describing a destination.",,リエ子はローマに行きました。,Rieko went to Rome.
+に,5,This is a general use preposition.,,この本をあの人に 上げてください。,Please give the book to that person.
+を,5,This denotes the object of an action.,,あの猫は魚を食べた。,That cat ate the fish.
+〜ませんか,5,"This means ""Won't you ~ ?"" or ""Shall we ~ ?"".",,ケーキを食べませんか？,Won't you have some cake?
+は,5,This denotes a topic.,,彼女は嬉しいです。,She is happy.
+〜があります,5,"This means ""there is"".",,つくえの上にボールがあります。,There is a ball on the desk.
+〜がいます,5,"This means 'there is' or 'is' and is used for living things (or things that appear to be alive, such as ghosts or robots).",,あそこの木の下に、二人子供がいます。,There are two children under the tree over there.
+と,5,This is a particle used to link nouns in a complete list.,,そのサラダはレタスと にんじんと ラディッシュから 作りました。,"The salad was made from lettuce, carrot, and radish."
+〜ましょう,5,"This is a polite volitional phrase, meaning ""I'll"" or ""let's"".",,食べましょう。,Let's eat!
+〜ましょうか,5,This is a polite volitional phrase used for suggestions.,,食べましょうか。,How about we eat?
+〜てください,5,"This is used to link verb copulas, ending in ""て"" or ""で"", to ""ください"", making it into a request.",,日本語で話して下さい。,Please speak in Japanese.
+〜てもいいです,5,"This is used to link verb copulas to ""もいいです"" meaning ""it's enough"" or ""it's good"".",,料理してもいいですか。,May I cook?
+〜てはいけません,5,"This is used to link copulas to ""はいけません"", meaning ""it's not good"".",,サーラーの手書きはよくありません。,Sarah's handwriting is not great.
+〜から,5,"Phrase meaning ""from"".",,この電車はサンホセからサンフランシスコにいきます。,This train goes from San Jose to San Francisco.
+〜ている,5,"いる, when used after the て form of a verb, indicates that an action is ongoing (progressive tense, marked in English by ""ing"",) or in a certain state.",,私は読んでいます。,I am reading.
+〜にいく,5,It means to go somewhere or to go do something.,,私は泳ぎに行く。,I go swimming.
+ないでください,5,"This means ""please don't do"", used in place of a ない form of a verb.",,この林檎を食べないでください。,Please don't eat this apple.
+〜のがすきです,5,It means to like doing something.,,私はアニメを見るのが好きです。,I like watching anime.
+〜のがじょうずです,5,It means to be good at something.,,彼女は歌うのが上手です。,She's good at singing.
+〜のがへたです,5,It means to be bad at something.,,私は踊るのが下手です。,I'm bad at dancing.
+まだ〜ていません,5,It means that someone hasn't done something yet.,,私はまだ決めていません。,I haven't decided yet.
+〜のほうが〜より,5,It means that something is more (interesting/expensive/etc.) than something else.,,,
+〜のなかで〜がいちばん〜,5,It means the best from something or the most (new/old/expensive/likeable/etc.).,,,
+つもりです,5,This means a plan or an intent of doing something.,,私は映画を 見に行くつもりです。,I'm going to go see a movie.
+〜く/ 〜になる,5,It means to become (smart/tall/etc.).,,,
+V stem + たいです,5,Creates the polite 'want to do' form of a verb,,,
+〜たり …〜たりする,5,It makes a list of activities or attributes.,,,
+〜たことがある,5,It indicates that something has (or hasn't ever) happened in the past.,,私は東京へ行ったことがある。,I've been to Tokyo.
+や,5,This is a particle used to link nouns in an incomplete list.,,猫や犬や猿が動物園にいます。,There are cats and dogs and monkeys (among other things) at the zoo.
+〜んです,5,It accents the sentence's content or softens a request or an order.,,私は今忙しいんです。,I'm busy right now.
+〜すぎる,5,"It means ""too much"" or ""too (big/small/expensive/etc.)"".",,,
+〜ほうがいい,5,"It means ""it's better"" or ""it would be better"", it may be also used to say that something should (or shouldn't) be done.",,,
+ので,5,"It means ""because"" or ""so"".",,,
+〜なくちゃいけない,5,It means that something has to be done (lit: it's bad not to do it).,,,
+でしょう,5,"It means something like ""isn't it/aren't you/aren't I/etc."" or ""right?"".",,貴方は七時まえに帰るでしょう？,"You'll come back before 7 o'clock, right?"
+〜まえに,5,"It means ""before doing (something)"" or ""ago"" (like 3 days ago).",,,
+〜てから,5,It means to do something after doing something else.,,考えてから言ってください。,Please speak after thinking.
+〜し,4,When you want to list reasons for multiple states or actions you can do so by adding 「し」 to the end of each relative clause.,,優しいし、格好いいし、面白いから。,"Because he's kind, attractive and interesting (among other things)."
+そうです,4,"It means ""it seems like"".",,明日雪が降りそうです。,Tomorrow it looks like it will snow.
+てみる,4,It means to try to do something.,,彼は彼女と話してみる。,He'll try to talk to her.
+なら,4,Use of なら implies that the verb before なら (nara) succeeds the verb after なら (nara) in time.,,友達が来るなら、私はピザを注文する。,"If our friends come, I will order pizza (first)."
+(period)に(frequency),4,This is a particle used to link period and frequency.,,一週間に一回日本語を勉強します。,I study Japanese once a week.
+〜がほしい,4,It means to want something (literally that something is wanted).,,私はこの本が欲しい。,I want this book.
+〜がる,4,The 「～がる」 grammar is used when you want to make an observation about how someone is feeling.,,家に帰ったら、すぐパソコンを使いたがる。,It seems like (they) want to use the computer as soon as (they) get home.
+〜かもしれない,4,Use of かもしれない or かもしれません indicates possibility (maybe).,,明日は雨が降るかもしれない。,It may rain tomorrow (There is a possibility it may rain tomorrow).
+〜たらどうですか,4,This construction is used for giving advice or suggesting a particular course of action (Advice…how about…? Why don’t you…?),,薬を飲んだらどうですか？,How about taking some medicine? (Said to someone who is ill)
+Number+も,4,"It means ""as many as"".",,昨日、電話三回もしたよ！,I called you like three times yesterday!
+しかない,4,"only, as few as (takes the verb in the negative form)",,彼にはお金しかない。,He has nothing but money.
+〜ておく,4,It means to do something in advance.,,この分を覚えておく。,I'll memorize this part. (Because it may appear on a test.)
+〜よう,4,"It means ""let's do (something)"".",,このケーキを食べよう。,Let's eat this cake.
+〜おう,4,"It means ""let's do (something)"".",,あそこで遊ぼう。,Let's play over there.
+〜てあげる,4,"A は B に verb-て あげる means ""A does something for B"" (literally A ""gives"" the action specified in the verb to B).",,私は山田さんに本を買ってあげました。,I bought this book for Yamada-san.
+〜てくれる,4,"くれる means ""to receive"" but can only be referred to the person that is talking.",,,
+〜てもらう,4,It means to get someone to do something.,,彼に宿題を見せてもらう。,I'll make him show his homework.
+〜ていただけませんか,4,This is used when (1) requesting someone to (help) do something or (2) asking permission.,,窓を開けていただけませんか。,Could you open the window?
+〜といいです,4,"This means ""I hope ~"" or ""It would be nice if ~""",,明日いい天気だといいですね。,It will be nice if tomorrow's weather is good./I hope the weather tomorrow is good.
+〜てすみません,4,Use the te-form to describe things you have done that you want to apologize for.,,汚い言葉を使ってすみませんでした。,I'm sorry for using bad language (previously).
+〜そうです,4,"This phrase means, literally, ""it is so."" It is used to show agreement, and is a general filler.",,彼はケーキを食べそうです。,It seems he eats cake.
+〜させる,4,"It means to let someone do something, or to make someone do it.",,この音が私をいらいらさせる。,This sound irritates me. (lit. This sound makes me get irritated.)
+〜なさい,4,It's used for giving orders and commands.,,学校へ行きなさい。,Go to school!
+〜ば/〜れば,4,"It means ""if (something happened)"".",,この果物を食べればすぐに元気になる。,"If you eat this fruit, you'll recover soon."
+〜ても,4,"By simply using the te-form and the 「も」 particle, you are essentially saying, ""even if you do X...""",,全部食べてもいいよ。,"You can go ahead and eat it all. (lit: Even if you eat it all, it's good, you know.)"
+〜たら,4,Used to refer to conditional (if) dependence.,,日本に行ったら、着物を買います。,I will buy a kimono if (and when) I go to Japan.
+〜なくてもいい,4,It means something doesn't have to be done.,,君は今日学校へ行かなくてもいい。,You don't have to go to school today.
+〜みたい,4,It means that something seems to be (difficult/deep/etc).,,この本は難しいみたい。,This book seems to be difficult.
+〜てしまう,4,It means to end up doing something.,,私はけっきょく学校へ行ってしまう。,After all I'll end up going to school.
+Dictionary form+と,4,"Typically used for an ""if A then B"" situation.",,もし貴方がこのケーキを食べると私は怒るだろう！,"If you eat this cake, I will be angry!"
+〜ながら,4,"This form shows that two actions are happening at once, such as ""the boy eats cake while he drinks coffee."" This form is used with the [http://en.wikipedia.org/wiki/Japanese_verb_conjugation#i_form ve",,男の子はケーキを食べながらコーヒーを飲んだ。,The boy drank coffee while he ate cake (note: here the emphasis is on the fact that he was drinking coffee; the fact that he was eating cake wasn't the topic of interest.)
+〜ばよかった,4,This means wish I’d done or should have done.,,学生のとき、勉強すれば良かったです。,I should have studied when I was a student.
+〜てくれてありがとう,4,The meaning is 'Thank you for doing',,手伝ってくれてありがとう。,Thank you for your help.
+〜てよかった,4,This is used to express your gratitude for something you were able to do.,,駅で久しぶりに友達と会えてよかった。,I'm glad I could meet my friend at the station after a long time.
+〜はずです,4,"It means something like ""should be"".",,それはこれまでに終わったはずです。,It should have ended by now.
+〜ないで,4,"It means ""don't do (something)"".",,このケーキを食べないで。,Don't eat this cake.
+〜かどうか,4,"When it's a yes/no question, you can append an optional 「どうか」 to represent the other choice.",,田中さんは、明日来るかどうか、分かりますか？,Do (you) know whether Tanaka-san is coming tomorrow or not?
+〜という〜,4,"Meaning: called, such as, that.",,クレヨンしんちゃんという漫画は面白いですよ。,A comic called Crayon Shinchan is really interesting.
+〜やすい,4,"When used after the verb stem, this indicates that an action is easy.",,水は飲み易いです。,Drinking water is easy.
+〜にくい,4,"If used with after a verb stem, it means that the verb is hard to do.",,この字は読みにくい。,This hand-writing is hard to read.
+〜られる,4,This is used to form passive verbs in passive sentences.,,,
+〜てある,4,"Usually, this expression is used to explain that something is in a state of completion.",,準備は、もうしてあるよ。,The preparations are already done.
+"〜ているあいだに,〜",4,"This means ""while"".",,お風呂に入っている間に、電話がありました。,There was a phone call while I was taking a bath.
+〜く/ 〜にする,4,This displays the changing of the state or condition of something.,,クラスの何人かがいつも私を馬鹿にする。,Some of my classmate always make a fool of me.
+〜てほしい,4,"It means ""want to"".",,[私は]父にたばこを止めてほしいです。,I want my father to stop smoking.
+のに,4,"It means something like ""even though/albeit/despite"".",,私は宿題を終えたのにまだ寝られない。,Even though I've finished my homework I can't go to sleep yet.
+〜のような,4,This pattern acts as an adjective for describing nouns.,,ある意味で、スージーは私のお母さんのようなものだ。,"In a way, Susie seems like my mother."
+〜のように,4,"To be like, or similar to.",,ピカピカの太陽のように。,Shining like the sun.
+〜させられる,4,Before we start: かく,,母に勉強[を]させられる。,I am forced to study by my mother.
+〜ことにする,4,It means to decide something (similar to 決める).,,彼は勉強することにする。,He's deciding to study.
+〜ようになる,3,A change which has taken place or will take place.,,,
+〜ことになる,3,"To be decided, to be arranged.",,,
+〜とても〜ない,3,Can't possibly,,,
+〜らしい,3,"Seems like, Hearsay",,,
+〜て初めて,3,"Only when ~, that ~; It is not until ~, that ~",,,
+〜によって,3,Depending on ~,,,
+〜ば〜ほど,3,The more ~ the ~er something gets (the more you study the smarter you get),,,
+N+ばかり,3,Nothing but ~,,,
+AはBで有名,3,~ A is famous for B,,,
+N+を始め,3,for example; starting with,,,
+的,3,Turns nouns into adjectives.,,,
+〜は〜くらいです,3,(How much) ~ (adj) is ~,,,
+〜さえ〜ば,3,~if only~then...,,,
+ほど,3,To the extent,,,
+まま,3,In its current state,,,
+わざわざ,3,To bother oneself to do something,,,
+〜としたら,3,If we assume ~,,,
+〜たものだ,3,This used to ~ / This was what ~,,,
+〜たて,3,newly/ freshly/ just did something,,,
+〜ぐらい,3,about/around ~,,,
+〜かえって,3,on the contrary,,,
+〜には〜の〜がある,3,There is ~ in ~,,,
+〜っぽい,3,Characteristic of ~,,,
+〜に関する,3,in relation to ~,,,
+まさか,3,"""Impossible!""",,,
+まい,3,probably won't,,,
+きり,3,"just, for good",,,
+いったい（一体）,3,"""What in the world?""",,,
+ふり,3,Pretend to ~,,,
+どうやら,3,I think that ~,,,
+おかげで,3,Thanks to ~,,,
+さらに（更に）,3,Furthermore,,,
+すでに（既に）,3,already ~,,,
+つい,3,Without thinking,,,
+むしろ,3,rather; better; instead,,,
+さえ,3,even; if only; if just; as long as; the only thing needed,,,
+〜になれる,3,get used to ~ ; come to be ~,,,
+〜に違いない,3,"There is no doubt that ~, I am sure that ~",,,
+なかなか,3,Considerably,,,
+〜ために,3,In order to~,,,
+〜ず,3,Without doing ~ (shortened form of ~ないで),,,
+〜によると,3,"According to, Due to, By means of",,,
+〜代わり,3,In place of ~,,,
+ようにする,3,Make sure to do ~,,,
+〜始める,3,To start to ~,,,
+〜として,3,"As ~, In the role of ~",,,
+ように,3,In order that ~,,,
+こそ,3,(Emphasis),,,
+〜ないうちに,3,"Before ~ happens (before it rains, ~)",,,
+どうしても,3,"By all means, At any rate",,,
+〜がち,3,Tends to be ~,,,
+せいぜい,3,"As far as possible, At the most",,,
+〜に限る,3,nothing better than ~,,,
+〜とともに〜,3,as well as; with; along with; at the same time,,,
+〜たび〜,3,~ whenever ~,,,
+すぎない（過ぎない）,3,merely ~ ; no more than ~,,,
+おいて（於いて）,3,as for ~ ; regarding ~,,,
+〜げ,3,seems like~,,,
+つもりで,3,having the intention of~,,,
+〜あげく(に）,2,In the end; finally; on top of all that; to make matters worse.,[動-た形；名-の]＋あげく,さんざん迷ったあげく、大学院には行かないことにした。,
+〜あまり,2,Do ~ so much as to ~,[動-辞書形 / た形；な形-な；名-の]＋あまり,子どもの将来を思うあまり、厳しすぎることを言ってしまった。,
+〜以上(は),2,Since,[動・い形・な形・名]の名詞修飾型＋以上 ＜[な形-な；名-の]becomes [な形-である；名-である] ＞,日本に住んでいる以上、日本の法律を守らなければならない。,
+〜一方 / 〜一方では,2,While; Meanwhile (shows a comparison between two things),[動・い形・な形・名]の名詞修飾型＋一方 ＜[な形・名] use [である]＞,私の仕事は夏は非常に忙しい一方、冬は暇になる。,
+〜一方だ,2,(no specific meaning) shows something continuing towards a certain tendency. ex. more and more; less and less; keep on~; never stop~,[動-辞書形]＋一方だ,最近、パソコン通信の利用者は増える一方だ。,
+〜うえ(に),2,In addition to~,[動・い形・な形・名]の名詞修飾型＋うえ,今年のインフルエンザは高熱が出るうえ、せきもひどい。,
+〜上で(は) / 〜上での / 〜上でも / 〜上の,2,After...ing ; Upon…ing,[動-た形；名-の]＋上で,みんなの意見を聞いた上で決めました。,
+〜上は,2,Now that~; Since~,[動-辞書形 / た形]＋上は,約束を結ぶ上は、条件を慎重に検討すべきである。,
+〜(よ)うじゃないか / 〜(よ)うではないか,2,Shall we~; Let's~,[動-意向形]＋ではないか,災害を受けた人々に救援物資を送ろうではないか。,
+〜うちに / 〜ないうちに,2,While~,[動-辞書形 / ない形-ない；い形-い；な形-な；名-の]＋うちに,日本にいるうちに、一度京都を訪ねたいと思っている。,
+〜得る,2,Be possible to~,[動-ます形]＋得る,考え得るかぎりの手は尽くしたが、問題の解決には至らなかった。,
+〜おかげだ / 〜おかげで,2,Thanks to~; Owing to~; Because of~ (express thanks to the result of a good outcome),[動・い形・な形・名]の名詞修飾型＋おかげで,科学技術が発達したおかげで、我々の生活は便利になった。,
+〜おそれがある,2,Be in danger of~,[動-辞書形；名-の]＋おそれがある,早く手術しないと、手遅れになるおそれがある。,
+〜かぎり(は) / 〜かぎりでは / ないかぎり(は),2,As long as~ ; As far as~,[動-辞書形；い形-い；な形-な；名-の / である]＋かぎり,日本にいるかぎり、タンさんは私に連絡してくれるはずだ。,
+〜かけだ / 〜かけの / 〜かける,2,"Unfinished ; Half~ (ex. half eaten, half finished)",[動-ます形]＋かけだ,この仕事はやりかけですから、そのままにしておいてください。,
+〜がたい,2,Can’t do~ ; Difficult to~,[動-ます形]＋がたい,彼女がそんなことをするとは、信じがたい。,
+〜がちだ / 〜がちの,2,Tend to~,[動-ます形；名]＋がちだ,雪が降ると、電車が遅れがちだ。,
+〜(か)と思うと / 〜(か)と思ったら,2,As soon as~,[動-た形]＋(か)と思うと,リ-さんは「さようなら」と言ったかと思うと教室を飛び出していった。,
+〜か〜ないかのうちに,2,No sooner than~,[動-辞書形 / た形]＋か＋[動-ない形]＋ないかのうちに,ヘビ-スモ-カ-の彼は、タバコを一本吸い終わったか終わらないかのうちに、,
+〜かねない,2,Be capable of~ ; Be in danger of~ (Used when there is a chance of something bad happening),[動-ます形]＋かねない,,
+〜かねる,2,Be hard to~ ; Be difficult to~,[動-ます形]＋かねる,そんな多額な寄付には応じかねます。,
+〜かのようだ / 〜かのような / 〜かのように,2,Like~,[動・い形・な形・名]の普通＋かのようだ ＜[な形・名] use [である]＞,激しい雨と風は、まるで台風が来たかのようだ。,
+〜からいうと / 〜からいえば / 〜からいって,2,Judging from~ ; When it comes to~; As for~,[名]＋からいうと,中国は人口からいうと世界一だが、人口密度は日本よりずっと低い。,
+〜からして,2,Even~,[名]＋からして,彼は礼儀を知らない。あいさつからして、きちんとしていない。,
+〜からすると / 〜からすれば,2,For~,[名]＋からすると,親からすると、子供はいくつになっても子供で、心配なものだ。,
+〜からといって,2,Just because~,[動・い形・な形・名]の普通形＋からというと,お金があるからというと偉いわけではない。,
+〜から〜にかけて,2,From~to~,[名]＋から＋[名]＋にかけて,昨夜から今朝にかけて雨が降りました。,
+〜からには / 〜からは,2,Now that~ ; Since~,[動・い形・な形・名]の普通形＋からには ＜[な形・名] use [である]＞,試合に出るからには、勝ちたい。,
+〜から見て(も) / 〜から見ると / 〜から見れば,2,From the viewpoint of~,[名]＋から見ると,子共の教育という点から見ると、豊かすぎる生活は、必ずしもいいとは言えない。,
+〜かわりに,2,[名-の]＋かわりに,[動-辞書形]＋かわりに,音楽会に行くかわりに、ＣＤを３枚買うほうがいいと思う。,
+〜ぎみ気味,2,Rather~ ; A little~,[動-ます形；名]＋気味,仕事が忙しくて、最近少し疲れ気味だ。,
+〜きり(だ),2,Only~ ; Just~,[動-辞書形 / た形；名]＋きり,彼女は、何を聞いても笑っているきりで、答えない。,
+〜きる / 〜きれない/ 〜きれる,2,Do(be) completely~ / Be unable to do till the end / Be able to do till the end,[動-ます形]＋きる,木村さんは疲れきった顔をして帰って来た。,
+〜くせに,2,In spite of~ ; Though~,[動・い形・な形・名]の名詞修飾型＋くせに,よく知らないくせに、あの人は何でも説明したがる,
+〜こそ / 〜からこそ,2,emphatic (Place a strong emphasis on the subject),[名]＋こそ,今度こそ試合に勝ちたい。,
+〜ことか,2,I wonder ; quite ; surely,[動・い形・な形]の名詞修飾型＋ことか,息子から半年も連絡がない。一体何をしていることか,
+〜ことから,2,Because~ (tells why something is),[動・い形・な形・名]の名詞修飾型＋ことから,道がぬれていることから、昨夜、雨が降ったことがわかった。,
+〜ことだ,2,When you want to tell someone that something has importance,[動-辞書形 / ない形-ない]＋ことだ,大学に入りたければ、一所懸命勉強することだ。,
+〜ことだから,2,As it is ~ it can be expected that ~,[名]＋ことだから,子供のことだから、少しぐらいいたずらをしても仕方がないです。,
+〜ことなく,2,Without~,[動-辞書形]＋ことなく,ロボットは２４時間休むことなく働いている。,
+〜ことに(は),2,To my~ (strengthens the speakers feeling ex. To my surprise),[動-た形・い形-い・な形-な]＋ことに,驚いたことに、私の祖父と恋人のおじさんは小学校時代の友達だったそうです。,
+〜ことになっている,2,Be supposed to ~ (shows an appointment or rule),[動-辞書形；動-ない形-ない；い形-い]＋ことになっている,今度の日曜日、友達と会うことになっている。,
+〜ことはない,2,No need to ~,[動-辞書形]＋ことはない,時間は十分あるから、急ぐことはない。,
+〜さい際(は) / 〜際に,2,When~ ; Upon~,[動-辞書形 / た形；名-の]＋際,カ-ドを紛失した際はカ-ド会社にすぐ知らさせなければならない。,
+〜さいちゅう最中だ / 〜最中に,2,In the midst of~ ; During ~,[動-ている；名-の]＋最中に,考えている最中に、話をかけられて困った。,
+〜さえ / (〜で)さえ,2,Even~,[名]＋さえ,そこは電気さえない山奥だ。,
+〜ざるをえ得ない,2,Can’t help thinking~,[動-ない形]＋ざるを得ない ＜[する] becomes 「せざる得ない」＞,みんなで決めた規則だから、守らざるを得ない。,
+〜しかない,2,Have no other way but~ / Must~,[動-辞書形]＋しかない,事故で電車が動かないから、歩いて行くしかない。,
+〜しだい次第,2,As soon as~,[動-ます形；名]＋次第,新しい住所を決まり次第、連絡します。,
+〜次第だ / 〜次第で(は),2,"show a reason, details. When you want to show the result of something.",[動・い形・な形]の名詞修飾型＋次第だ,このたび日本政府の招きにより、親善大使として日本に来た次第だ。,
+〜じょう上(は) / 〜上の / 〜上も,2,From the standpoint of~; (can also be thought of as ~ly. Ex. 歴史上?historically 法律上?legally),[名]＋上,京都には歴史上有名なお寺が数多くある,
+〜(た)すえ末に / 〜(た)末の / (〜の) 末 (に),2,After~(for a long time),[動-た形；名-の]＋末,いろいろ考えた末、会社を辞めることにした。,
+〜せいか / 〜せいだ / 〜せいで,2,Because of~ ; On account of~ (The cause leads to a bad result),[動・い形・な形・名]の名詞修飾型＋せいだ,私が失敗したのは、彼のせいだ。,
+〜だけ / 〜だけあって / 〜だけに / 〜だけの,2,Becoming of~ ; Worthy of~ ; Fitting of~,[動・い形・な形・名]の名詞修飾型＋ ＜[名] doesn’t use [の]＞,この仕事は努力しただけ成果が現れるので、やりがいがある,
+〜たとえ〜ても / 〜たとえ〜でも,2,Even if~,たとえ[動-ても；い形-くても；な形-でも；名-でも],自分で決めた道だから、失敗しても後悔しない。,
+〜(た)ところ,2,"When~ (When something is done, this is the result)",[動-た形]＋ところ,新しいワ-プロを使ってみたところ、とても使いやすかった。,
+〜(た)とたん(に),2,Just as~ ; As soon as~ ; No sooner than~,[動-た形]＋とたん,犯人は警官の姿を見たとたん、逃げ出した。,
+〜たび(に),2,Everytime~,[動-辞書形；名-の]＋たび,その歌を歌うたび、幼い日のことを思い出す。,
+〜だらけ,2,Full of~,[名]＋だらけ,このレポ-トは字が間違いだらけで読みにくい。,
+〜ついでに,2,When doing ~ also do ~,[動-辞書形 / た形；名-の]＋ついでに,銀行へ行くついでにこの手紙を出してくれませんか。,
+〜っけ,2,(used at the end of a sentence when remembering (confirming) something),[動・い形・な形・名]の普通形＋っけ ＜「~でしたっけ」\「~ましたっけ」can also be used＞,彼にはまだパ-ティ-の場所を知らせていなかったっけ。,
+〜っこない,2,No way that~,[動-ます形]＋っこない,宝くじなんて当たりっこないよ。,
+〜つつ / 〜つつも,2,While~,[動-ます形]＋つつ,財布の中身を考えつつ、買い物をした。,
+〜つつある,2,Be (gradually) doing~,[動-ます形]＋つつある,景気は徐々に回復しつつある。,
+〜(て)いらい以来,2,Since~(and still going on),[動-て形]＋以来,日本に来て以来、日本に対する考え方が少しずつ変わってきた。,
+〜(て)からでないと / 〜(て)からでなければ,2,Not until~,[動-て形]＋からでないと,お金をいただいてからでないと、商品はを届けできません。,
+〜ということだ,2,I’ve heard that,[動・い形・な形・名]＋ということだ,新聞によると、また地下鉄の運賃が値上げされるということだ,
+〜というと / 〜といえば,2,Speaking of~ ; Talking about~,[名]＋というと,スポ-ツの祭典というと、まずオリンピックですね,
+〜というものだ,2,Is known as~ ; It is that~,[動・い形・な形・名]の普通形＋というものだ ＜sometimes [な形；名]don't use [だ]＞,彼の作品がやっと世間から評価された。長年の苦労が認められたというものだ。,
+〜というものではない / 〜というものでもない,2,Not necessarily~ ; It’s not that,[動・い形・な形・名]の普通形＋というものではない ＜sometimes [な形；名]don't use [だ]＞,性格は絶対に変えられないというものではない。,
+〜というより,2,More than~,[動・い形・な形・名]の普通形＋というより,彼の言い方は勧めているというより、強制しているよ。,
+〜といったら,2,Speaking of~ ; Talking about~(show plus and minus),[名]＋といったら,息子の部屋の汚いことといったら、ひどいものです。,
+〜といっても,2,But~ ; Although~ (show what your thinking about is wrong or different),[動・い形・な形・名]の普通形＋といっても ＜sometimes[な形；名]don't use [だ]＞,庭があるといっても猫の額ほどです。,
+〜とおり(に) / 〜どおり(に),2,Just as~,[動-辞書形 / た形；名-の]＋とおり ； [名]＋どおり,説明書に書いてあるとおりにやってみてください。,
+〜とか,2,hear that~ ; say that~,[動・い形・な形・名]の普通形＋とか,新聞によると、国内線の飛行機運賃が上がるとか。,
+〜どころか,2,Far from~,[動・い形・な形・名]の普通形＋どころか ＜[な形・名]don't use[だ]；[な形-な]can be used＞,彼は貯金するどころか借金だらけだ。,
+〜どころではない / 〜どころではなく,2,Can’t do ~ because~,[動-辞書形；名]＋どころではない,人の仕事を手伝うどころではありません。自分の仕事も間に合わないんです。,
+〜ところに / 〜ところへ / 〜ところを,2,At that time ; At that place ; At that scene,[動-辞書形 / た形 / ている形；い形-い]＋ところに,ちょうどキムさんのうわざをしているところに、本人がやって来た。,
+〜としたら / 〜とすれば,2,If~,[動・い形・な形・名]の普通形＋としたら,留学するとしたら、日本に行きたいと思っていました。,
+〜として(は) / 〜としての / としても,2,As~,[名]＋として,この病気は難病として認定された。,
+〜ないことには,2,If not~,[動-ない形；い形-く；な形-で；名-で]＋ないことには,実際に読まないことには、この小説の面白さは分からないだろう。,
+〜ないことはない / 〜ないこともない,2,Possibility of~ (Neither yes or no),[動-ない形；い形-く；な形-で；名-で]＋ないことはない,難しいが、やり方次第ではできないことはないだろう。,
+〜ないではいられない / ずにはいられない,2,Always end up~,[動-ない形]＋ないではいられない ＜[する]becomes[ぜずにはいらない]＞,彼のもの真似を見るとおかしくて、笑わないではいられない。,
+〜など / 〜なんか / 〜なんて,2,such as; like; and so on,[名]＋など,お見舞いならカ-ネ-ションなんてどうかしら,
+〜にあたり / 〜にあたって,2,When~(show something that should be done in this situation),[動-辞書形；名]＋にあって,開会にあたって、ひとことごあいさつ申し上げます。,
+〜において(は) / 〜においても / 〜における,2,In ; At ; On ; same as the particle で,[名]＋において,会議は第一会議室において行なわれる。,
+〜におう応じ / 〜応じた / 〜応じて,2,In response to~,[名]＋に応じて,保険金は被害状況に応じて、払われる。,
+〜にかかわらず / 〜に(は)かかわりなく,2,Regardless of~,[動-辞書形 / ない形-ない；名]＋にかかわらず,参加するしないかかわらず、必ず返事をください。,
+〜にかぎ限って / 〜限り / 〜に限る,2,Only~,[名]＋「に限る、に限り、に限って」,参加者は女性に限る,
+〜に限らず,2,Not only~but also~,[名]＋に限らず,ディズニ-ランドは子供に限らず、大人にも人気がある。,
+〜にかけては / 〜にかけても,2,If (when) talking about ~ ; As far as~is concerned~,[名]＋にかけては,数学にかけては、彼女はクラスでいつも一番だった。,
+〜にかわって / 〜にかわり,2,In place of~,[名]＋にかわって,ここでは、人間にかわってロボットが作業をしている。,
+〜にかん関して(は) / 〜にかんしても / 〜に関する,2,About~,[名]＋に関して,計画変更に関して、十分検討する必要がある。,
+〜にきまっている,2,It’s decided that~ (often used in speaking),[動・い形・な形・名]の普通形＋にきまっている ＜[な形・名] don't use [だ]＞,全然練習していないんだから、今度の試合は負けるにきまっている。,
+〜にくら比べ / 〜に比べて,2,Compare~ to~,[名]＋に比べて,兄に比べて、弟はよく勉強する。,
+〜にくわ加え / 〜に加えて,2,In addition to~,[名]＋に加えて,電気代に加えて、ガス代まで値上がりした。,
+〜にこたえ / 〜にこたえた / 〜にこたえて / 〜にこたえる,2,In response to~ ; In reply to~,[名]＋にこたえて,社員の要求にこたえて、労働時間を短縮した。,
+〜にさい際し / 〜に際して / 〜に際しての,2,When starting~ ; When doing~,[動-辞書形：名]＋に際して,留学に際して、先生や友人から励まし言葉をもらった。,
+〜にさきだ先立ち / 〜に先立て / 〜に先立つ,2,Before ~ ; Right before~,[名]＋先立って,映画の一般公開に先立って、主演女優のサイン会が開かれた。,
+〜にしたがい / 〜にしたがって,2,With~ ; Following~ ; As~ (when one the changes so does the other),[動--辞書形；名]＋にしたがって,高く登るにしたがって、見晴らしがよくなった。,
+〜にしたら / 〜にしても / 〜にすれば,2,For~ (from the position of),[名]＋にしたら,あの人にしたら、私達の親切はかえって迷惑かもしりません,
+〜にしては,2,Although ; Even though,[動・い形・な形・名]の普通形＋にしては ＜[な形；名]don't use [だ]＞,兄はアメリカに２０年いたにしては英語が下手だ。,
+〜にしても / 〜にしろ / 〜に(も)せよ,2,Even if~,[動・い形・な形・名]の普通形＋にしろ ＜[な形；名]don't use [だ]. [~である]can be used.＞,どんな人間にしろ長所はあるものだ。,
+〜にすぎない,2,Merely~ ; Only~ ; Just~ ; Be (do) nothing but~,[動-普通形；な形-である；名 / 名-である]＋にすぎない,わたしは警官としてしなければならないことをしたにすぎません。,
+〜にそ沿い / 〜に沿う / 〜に沿った / 〜に沿って,2,In accordance with~,[名]＋に沿って,決まった方針に沿って、新しい計画を立てましょう。,
+〜にそうい相違ない,2,It must be~,[動・い形・な形・名]の普通形＋に相違ない ＜[な形・名] don't use [だ]＞,そんな非常識な要求は認められないに相違ない。,
+〜にたい対し / 〜に対して(は) / 〜に対しても / 〜に対する,2,As for ; To ; Toward; About ; same as に,[名]＋に対して,お客様に対して失礼なことを言ってはいけません。,
+〜にちが違いない,2,There is no doubt of~,[動・い形・な形・名]の普通形＋に違いない ＜[な形・名] don't use [だ]＞,鍵がない。どこかに落としたに違いない。,
+〜について(は) / 〜についての / 〜についても / 〜につき,2,About~ ; Concerning~,[名]＋について,日本の経済について研究しています。,
+〜につき,2,Because~,[名]＋につき,雨天につき、試合は延期いたします。,
+〜につけ / 〜につけて(は) / 〜についても,2,whenever~,[動-辞書形]＋につけ,家族の写真を見るにつけ、会いたくてたまらなくなる。,
+〜につれ / 〜につれて,2,As~ ; With~ (when one the changes so does the other),[動--辞書形；名]＋にしたがって,品質がよくなるにつれて、値段が高くなる。,
+〜にとって(は) / 〜にとっての / 〜にとっても,2,For~ ; To~ (a judgment or assessment will follow this expression),[名]＋にとって,この写真はわたしにとって、何よりも大切なものです。,
+〜にはん反し / 〜に反した / 〜に反して / 〜に反する,2,Against~ ; Contrary to~,[名]＋に反して,神に意向に反して、人間は自然を破壊している。,
+〜にほかならない,2,There is no doubt that~,[動・い形・な形・名]の普通形＋にほかならない,この手紙は私の正直な気持ちを申し上げたにほかなりません。,
+〜にもかかわらず,2,However~ ; Though~,[動・い形・な形・名]の普通形＋にもかかわらず,彼は熱があるにもかかわらず、サッカ-の試合に出場した。,
+〜にもと基づいて / 〜に基づいた / 〜に基づき / 〜に基づく,2,On the basis of~,[名]＋に基づいて,調査した資料に基づいて、レポ-トを書かなければならない。,
+〜によると / 〜によれば,2,According to~,[名]＋によると,今朝の新聞によると、来年度、２つの大学が新設されるそうだ。,
+〜にわたった / 〜にわたって / 〜にわたり / 〜にわたる,2,Ranging from~ ; Covering~ ; Lasting~ ; Extending over~,[名]＋にわたって,チンさんは病気のため、２ヶ月にわたって学校を休んだ。,
+〜ぬきで (は) / 〜ぬきに(は) / 〜ぬきの / (〜を)ぬきにして(は) / はぬきにして,2,Without~,[名]＋ぬきで,,
+〜ぬく,2,Do (one’s best) till the end,[動-ます形]＋ぬく,途中、失敗もありましたが、なんとかこの仕事をやりぬくことができました。,
+〜のみならず,2,Not only~ but also ; Besides~ ; Moreover~,[動・い形・な形・名]の普通形＋のみならず ＜[な形；名]don't use [だ]. [~である]can be used.＞,このパソコンは性能が優れているのみならず、操作も簡単だ。,
+〜のもとで / 〜のもとに,2,Owing to~,[名]＋のもとで,鈴木教授のご指導のもとで、卒業論文を完成させた。,
+〜ばかりか / 〜ばかりではなく,2,Not Only~,[動・い形・な形・名]の名詞修飾型＋ばかりか ＜「名-の」does not use「の」 ＞,林さんのお宅でごちそうになったばかりか、おみやげまでいただいた。,
+〜ばかりに,2,Because of~ ; On account of~ (shows regret over the cause of some bad result),[動・い形・な形・名]の名詞修飾型＋ばかりに *(名-の)uses(名-である) ; な形-であるis sometimes used,うそをついたばかりに恋人に嫌われてしまう。,
+〜はともかく(として),2,Irregardless of~,[名]＋はともなく,この洋服は、デザインはともなく、色がよくない。,
+〜はもちろん / 〜はもとより,2,Even~ ; Of course~,[名]＋はもちろん,私が生まれた村は、電車はもちろん、バスも通っていない。,
+〜はんめん反面 / 〜はんめん半面,2,On one side~ ; On the other side~,[動・い形・な形・名]の名詞修飾型＋反面 ＜[な形；名]don't use [だ]. [~である]can be used.＞,この薬はよく効く反面、副作用がある。,
+〜べき / 〜べきだ,2,Should~,[動-辞書形]＋べき ＜「する」becomes 「すべき」＞,書く前に注意すべき点を説明します。,
+〜べきではない,2,Shouldn’t~,[動-辞書形]＋べきではない ＜「する」becomes 「するべきではない」＞,先生のお宅に、こんな夜中に電話するべきではない,
+〜ほど / 〜ほどだ / 〜ほどの,2,To the extent (point) that~,[動-辞書形 / ない形-ない；い形-い；な形-な；名]＋ほど,会場にあふれるほど、ギタ-を持った若者が集まっていた。,
+〜ほど〜はない,2,Nothing is more~ than~,[動-辞書形；名]＋ほど…ない,仲のいい友達と旅行するほど楽しいことはない,
+〜ほど,2,"(as one thing changes, so does the other)",[動-辞書形；い形-い；な形-な；名]＋ほど,相撲では、太っているほど有利だ。,
+〜まい / 〜まいか,2,Probably not~,[動-辞書形]＋まい,あの小さな地震が続いている。大きい地震が起こるのではあるまいか。,
+〜む向きだ / 〜向きに / 〜向きの,2,Suitable for~,[名]＋向きだ,このスキ-場は初心向きです。,
+〜向けだ / 〜向けに / 〜向けの,2,Bound for~ ; Made for~,[名]＋向けだ,ここにある軽量のクリスマスカ-ドは、みんな海外向けだ。,
+〜もかまわず,2,Regardless of~,[名]＋もかまわず,人の迷惑もかまわらず、電車の中で携帯電話で話している人がいる。,
+〜も〜なら〜も / 〜も〜ば〜も,2,Neither~or~ ; Both~and~,[名]＋も＋[動-ば；い形-ければ；な形-なら]＋[名]＋も,父はお酒も飲めばタバコも吸うので、健康が心配だ。,
+〜もの,2,Because~ (give a reason to an explanation),[動・い形・な形・名]の普通形＋にしろ ＜sometimes conjugated with「です」「ます」＞,「一人で行ける。」「うん、大丈夫、地図を持っているもの。」,
+〜もの(です)か,2,By no means~ ; Not~at all,[動・い形・な形・名]の名詞修飾型＋ものか ＜[名-の] uses [名-な]＞,あの人が人の忠告なんか聞くものですか。,
+〜ものがある,2,Feel like~,[動・い形・な形・名]の名詞修飾型＋ものがある,この絵には人を引きつけるものがある。,
+〜ものだ / 〜ものではない,2,show admiration ; grief ; a heart felt feeling,[動・い形・な形]の名詞修飾型＋ものだ,あんな大事故にあって、よく助かったものだ。,
+〜ものだから,2,Because~ (give a reason(excuse),[動・い形・な形・名]の名詞修飾型＋ものだから *(名-の)uses(名-である),事故で電車が遅れたものだから、遅くなったすみません。,
+〜ものなら,2,If~(wish for something unattainable ; tell someone it is impossible),[動-辞書形]＋ものなら,父の病気が治るものなら、どんな高価な薬でも手に入れたい。,
+〜ものの,2,Though~,[動・い形・な形]の名詞修飾型＋ものの,免許は取ったものの、車が買えない。,
+〜やら〜やら,2,~And~among other things (etc),[動-辞書形；い形-い；名]＋やら＋[動-辞書形；い形-い；名]＋やら,帰国前は飛行機の予約をするやらおみやげを買うやらで忙しい。,
+〜ようがない / 〜ようもない,2,No way to~,[動-ます形]＋ようがない,木村さんは今どこにいるのか分からないので、連絡しようがない。,
+〜わけがない / 〜わけはない,2,No reason for~,[動・い形・な形・名]の名詞修飾型＋わけがない,あんな下手な絵が売れるわけがない。,
+〜わけだ,2,state a reason why something is,[動・い形・な形]の名詞修飾型＋わけだ,ジョンさんは、お母さんが日本人ですから、日本語が上手なわけです。,
+〜わけではない / 〜わけでもない,2,It doesn’t mean that~,[動・い形・な形]の名詞修飾型＋わけではない,生活に困っているわけではないが、貯金する余裕はない。,
+〜わけにはいかない / 〜わけにもいかない,2,Mustn’t,[動-辞書形]＋わけにはいかない,絶対に他の人に言わないと約束したので、話すわけにはいかない。,
+〜をきっかけとして / 〜をきっかけに(して),2,Through~ ; By~ (something happens unexpectedly through a chance encounter),[名]＋をきっかけに,留学をきっかけに、自分の国についていろいろ考えるようになった。,
+〜をけいき契機として / 〜を契機に(して),2,"Since~ (Because a thing happened, a big change has occurred)",[名]＋を契機に,オイルショックを契機に新エネルギ-の研究が進められた。,
+〜をこめて,2,Full of~ ; Loaded with~,[名]＋をこめて,母は私のために心をこめて、せ-タ-を編んでくれた。,
+〜をちゅうしん中心として / 〜を中心に(して),2,Be (at) the center of ~ ; Be the focus of~,[名]＋を中心に,駅を中心にたくさんの商店が集まってる。,
+〜をつう通じて / 〜をとお通して,2,Throughout~,[名]＋を通じて,あの地方は、１年を通じて雨が多い。,
+〜を〜とした / 〜を〜として / 〜を〜とする,2,As~,[名]＋を＋[名]＋として,チンさんを先生として、中国語の勉強会を開いた。,
+〜をと問わず,2,Regardless of~,[名]＋を問わず,留学生ならどなたでも国籍、年齢、性別を問わず申し込めます。,
+〜をはじめ / 〜をはじめすると,2,Not only~ but also~ ; ~among other things,[名]＋をはじめ,上野動物園にはパンダをはじめ、子供達に人気がある動物がたくさんいます。,
+〜をめぐって / 〜をめぐる,2,Circulate~ ; around~,[名]＋をめぐって,その法案の賛否をめぐって、活発な議論がかわされた。,
+〜をもとに / 〜をもとにして,2,Based on~,[名]＋をもとに,ファンの人気投票をもとに審査し、今年の歌のベストテンが決まります。,

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, buttonClass, inputClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { createSet } from "../actions";
@@ -8,6 +9,13 @@ export default async function NewSetPage() {
   return (
     <>
       <h1 className="text-2xl font-bold">新しいセット</h1>
+      <p className="text-sm text-stone-600">
+        題材や使いたい語・文法のレベルは、
+        <Link href="/studio/levels" className="text-brand underline" target="_blank">
+          レベル調査
+        </Link>
+        で先に確かめられます（「レベル別一覧」の「まだ教材で使っていない語」が、8つの表現選びに使えます）。
+      </p>
       <Card>
         <form action={createSet} className="space-y-4 text-sm">
           <div className="grid gap-3 md:grid-cols-3">

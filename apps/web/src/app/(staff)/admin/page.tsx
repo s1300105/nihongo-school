@@ -1,7 +1,8 @@
 import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { limits } from "@/lib/env";
-import { grantRole, retryJob, revokeRole, updatePayout, updateTeacher } from "./actions";
+import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
+import { grantRole, importLevels, retryJob, revokeRole, updatePayout, updateTeacher } from "./actions";
 
 const ROLES = ["teacher", "lead_teacher", "content_creator", "support", "admin"] as const;
 const ROLE_JA: Record<string, string> = { student: "生徒", teacher: "講師", lead_teacher: "主任講師", content_creator: "教材作成", support: "サポート", admin: "管理者" };
@@ -21,6 +22,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     s.supabase.from("teacher_payouts").select("id, teacher_id, month, lessons_count, amount_jpy, status").neq("status", "paid").order("month"),
     s.supabase.from("teachers").select("id, status, rate_group_jpy, rate_private_jpy"),
     s.supabase.from("billing_events").select("provider_event_id, type, error, received_at").not("error", "is", null).order("received_at", { ascending: false }).limit(10),
+  ]);
+  const levelCount = async (table: string, source: string) =>
+    (await s.supabase.from(table).select("*", { count: "exact", head: true }).eq("source", source)).count ?? 0;
+  const [vocabN, kanjiN, grammarN] = await Promise.all([
+    levelCount("vocab", "jlpt-waller"),
+    levelCount("kanji", "jlpt-waller"),
+    levelCount("grammar", "wikibooks-jlpt"),
   ]);
   const peopleIds = [...new Set([...(roles ?? []).map((r) => r.user_id), ...(teachers ?? []).map((t) => t.id)])];
   const { data: people } = peopleIds.length ? await s.supabase.from("profiles").select("id, display_name").in("id", peopleIds) : { data: [] };
@@ -60,6 +68,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className={`text-3xl font-bold ${(failed ?? []).length ? "text-red-700" : ""}`}>{(failed ?? []).length}</div>
         </Card>
       </div>
+
+      <Card title="語彙・文法のレベルデータ">
+        <p className="text-sm">
+          取り込み済み：語彙 {vocabN.toLocaleString()}語 · 漢字 {kanjiN.toLocaleString()}字 · 文法 {grammarN.toLocaleString()}項目
+          {vocabN === 0 ? <Badge tone="red">未取り込み</Badge> : null}
+        </p>
+        <form action={importLevels} className="mt-2">
+          <button className={secondaryButtonClass}>{vocabN === 0 ? "レベルデータを取り込む" : "レベルデータを取り込み直す"}</button>
+        </form>
+        <p className="mt-2 text-xs text-stone-500">
+          アプリに入っている data/levels のデータをDBに入れます（30秒ほど）。データを更新したときにも使います。教材で使った語の記録や、手で入れた文法は消えません。
+          {LEVEL_ATTRIBUTION}
+        </p>
+      </Card>
 
       <Card title="AI費用の内訳（今月）">
         <table className="w-full text-sm">

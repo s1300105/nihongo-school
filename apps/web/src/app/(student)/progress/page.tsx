@@ -1,7 +1,11 @@
 import { Badge, Card, Empty } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 
-type Report = { headline_en: string; pattern_tip_en: string; encouragement_en: string; next_goal_en: string; facts?: Record<string, number> };
+/** weekly_reports.content as the worker writes it (report.weekly): the AI's text plus the week's facts. */
+type Report = {
+  text: { headline_en: string; pattern_tip_en: string | null; encouragement_en: string; next_goal_en: string };
+  steps?: { prep: boolean; practice_sessions: number; lesson_attended: boolean; review_days: number; review_cards: number };
+};
 
 export default async function ProgressPage() {
   const s = await requireSession();
@@ -14,7 +18,9 @@ export default async function ProgressPage() {
   const acquired = (items ?? []).filter((i) => i.status === "acquired").length;
   const learning = (items ?? []).filter((i) => i.status === "learning").length;
   const latest = reports?.[0];
-  const content = latest?.content as Report | undefined;
+  const report = latest?.content as Report | undefined;
+  const content = report?.text;
+  const steps = report?.steps;
 
   return (
     <>
@@ -36,7 +42,15 @@ export default async function ProgressPage() {
         {content ? (
           <div className="space-y-2">
             <p className="text-lg font-medium">{content.headline_en}</p>
-            <p>{content.pattern_tip_en}</p>
+            {steps ? (
+              <p className="flex flex-wrap gap-2 text-sm">
+                <Badge tone={steps.prep ? "green" : "stone"}>Prep {steps.prep ? "✓" : "—"}</Badge>
+                <Badge tone={steps.practice_sessions ? "green" : "stone"}>AI practice ×{steps.practice_sessions}</Badge>
+                <Badge tone={steps.lesson_attended ? "green" : "stone"}>Lesson {steps.lesson_attended ? "✓" : "—"}</Badge>
+                <Badge tone={steps.review_days ? "green" : "stone"}>Review {steps.review_days} days</Badge>
+              </p>
+            ) : null}
+            {content.pattern_tip_en ? <p>{content.pattern_tip_en}</p> : null}
             <p className="text-green-800">{content.encouragement_en}</p>
             <p>
               <Badge tone="blue">Next goal</Badge> {content.next_goal_en}

@@ -88,7 +88,10 @@ export function Chat(props: {
     }
   }, [messages.length, state.status, send]);
 
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
+  // Braces matter: newer browsers return a Promise from scrollIntoView, and an effect must not return one.
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   // After finishing, wait for the summary from the worker.
   useEffect(() => {
@@ -236,7 +239,7 @@ export function Chat(props: {
                   m.role === "user" ? "bg-brand text-white" : "bg-stone-100"
                 }`}
               >
-                {m.content || "…"}
+                {m.content ? <ChatText text={m.content} /> : "…"}
               </div>
             </div>
           ))}
@@ -327,4 +330,10 @@ export function Chat(props: {
       </aside>
     </div>
   );
+}
+
+/** Renders **bold** (the tutor sometimes uses it for item numbers); everything else stays plain text. */
+function ChatText({ text }: { text: string }) {
+  const parts = text.replace(/\n{3,}/g, "\n\n").split(/\*\*(.+?)\*\*/g);
+  return <>{parts.map((p, i) => (i % 2 === 1 ? <strong key={i}>{p}</strong> : p))}</>;
 }

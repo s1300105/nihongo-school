@@ -1,0 +1,44 @@
+# 開発のルール（AIエージェント向け）
+
+このリポジトリは、英語で学ぶ日本語のオンライン学習サービスです。
+仕様は `docs/` にあります。**実装の細かい決まりは `docs/システム構成_詳細.md` を正とします。**
+
+## 構成
+
+| 場所 | 中身 | 言語 |
+|---|---|---|
+| `apps/web/` | 画面とAPIルート（Next.js App Router） | TypeScript |
+| `worker/` | 重い処理、AIのまとめ処理、外部サービスの呼び出し | Python（uv） |
+| `supabase/migrations/` | データベースの表、関数、アクセス制限（SQL） | SQL |
+| `supabase/tests/` | アクセス制限のテスト | SQL |
+| `schemas/` | データの形（JSON Schema）。AIの出力の指定、TypeScriptとPythonの検証で共有 | JSON |
+| `prompts/` | AIへの指示文。`prompts/{仕事}/v{番号}.md` | Markdown |
+| `packages/schemas/` | `schemas/` から自動で作るTypeScriptの型 | TypeScript |
+
+## コマンド
+
+```bash
+pnpm install                 # TypeScriptの依存
+pnpm -r typecheck            # 型の確認
+pnpm -r test                 # TypeScriptのテスト
+pnpm schemas:gen             # schemas/ からTypeScriptの型を作り直す
+cd worker && uv sync         # Pythonの依存
+cd worker && uv run pytest   # Pythonのテスト
+cd worker && uv run ruff check .
+scripts/db-test.sh           # 手元のPostgresに全マイグレーションを当て、アクセス制限のテストを流す
+```
+
+## 決まりごと
+
+- **表を変えるときは、新しいマイグレーションファイルを足す。** 既存のマイグレーションは書き換えない
+- **表を足したら、必ずアクセス制限（RLS）を有効にし、`supabase/tests/` にテストを足す**
+- service role の鍵（制限を通らない鍵）は、`worker/` とNext.jsのサーバー側（`apps/web/lib/server/`）だけで使う。ブラウザに出るコードで使わない
+- AIの出力の形は `schemas/*.schema.json` に定義し、AIへの出力の指定（structured outputs）に使う。スキーマでは `minLength` などの数の制約は使えないので、件数の上限などは指示文とコードで確かめる
+- AIのモデルはコードに書かない。環境変数 `ANTHROPIC_MODEL` で指定する
+- Claude APIは公式SDK（Python：`anthropic`、TypeScript：`@anthropic-ai/sdk`）で呼ぶ。すべての呼び出しで `ai_calls` に記録する
+- 指示文を変えるときは、既存のファイルを書き換えず、新しい版（`v2.md` など）を足す
+- 生徒の名前は、AIに送る前に仮の記号（S1、S2…）に置き換える
+- テストでは本物の外部APIを呼ばない。AIの返事は記録したものか、偽の部品で代用する
+- 生徒の画面の文言は英語、スタッフの画面の文言は日本語
+- 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く
+- コミットは小さく。作業用ブランチで作業し、`main` に直接コミットしない

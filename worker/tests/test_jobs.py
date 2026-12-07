@@ -398,3 +398,24 @@ def test_failing_job_is_retried_later(db, sql, ctx, client):
     run_once(ctx)
     row = sql("select status, attempts, run_after > now() as later from public.jobs where type = 'diary.correct'")[0]
     assert row == {"status": "queued", "attempts": 1, "later": True}
+
+
+def test_import_levels_from_public_data(db, sql, tmp_path):
+    from tools.import_levels import main as import_levels
+    from tools.import_levels import write_sql
+
+    # A hand-entered grammar point keeps its own wording.
+    sql("insert into public.grammar (pattern, meaning_en, jlpt) values ('です', 'mine', 5)")
+    import_levels(["--database-url", DB_URL])
+    import_levels(["--database-url", DB_URL])  # idempotent
+    (n_vocab,) = sql("select count(*) as n from public.vocab")[0].values()
+    assert n_vocab > 8000
+    row = sql("select jlpt, variants, common, pos from public.vocab where lemma = '会う'")[0]
+    assert row["jlpt"] == 5 and "逢う" in row["variants"] and row["common"] and row["pos"] == "verb"
+    assert sql("select jlpt from public.kanji where kanji = '一'")[0]["jlpt"] == 5
+    assert sql("select meaning_en from public.grammar where pattern = 'です'")[0]["meaning_en"] == "mine"
+    assert sql("select count(*) as n from public.grammar where source = 'wikibooks-jlpt'")[0]["n"] > 250
+
+    files = write_sql(tmp_path)
+    assert files and max(f.stat().st_size for f in files) < 200_000
+    assert files[0].read_text(encoding="utf-8").startswith("insert into public.vocab")

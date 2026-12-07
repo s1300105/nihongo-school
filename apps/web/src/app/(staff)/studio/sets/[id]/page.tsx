@@ -2,8 +2,11 @@ import { notFound } from "next/navigation";
 import { Badge, Card, Empty, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA, SET_STATUS_JA } from "@/lib/labels";
+import type { Level } from "@/lib/levels/analyze";
+import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
 import { sanitizeFurigana } from "@/lib/sanitize";
 import { adminClient } from "@/lib/server/admin";
+import { LevelAnalyzer } from "../../levels/analyzer";
 import { recheck, regenerate, saveContentJson, saveExpression, schedule, setStatus } from "../../actions";
 
 type Checks = {
@@ -51,6 +54,7 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
     const { data } = await adminClient().storage.from("set-pdf").createSignedUrl(`${set.code}.pdf`, 600);
     pdfUrl = data?.signedUrl ?? null;
   }
+  const bodyText = [...(body.lines ?? []).map((l) => l.ja), ...(body.paragraphs ?? [])].join("\n");
   const warnings =
     (checks.vocab?.above_level.length ?? 0) + (checks.grammar?.items.filter((g) => g.above_level).length ?? 0) + (checks.overlap?.length ?? 0);
 
@@ -201,6 +205,14 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
               </details>
             ) : null}
             {body.culture_en ? <p className="mt-3 text-sm text-stone-600">Culture: {body.culture_en}</p> : null}
+          </Card>
+
+          <Card title="レベル調査（本文）">
+            <p className="mb-3 text-sm text-stone-600">
+              本文を直したら、ここで語彙・漢字・文法のレベルをもう一度確かめられます。文章を書き換えて試すこともできます（保存はされません）。
+            </p>
+            <LevelAnalyzer initialText={bodyText} initialLevel={set.level as Level} ownPattern={grammar?.pattern} setId={id} compact />
+            <p className="mt-3 text-xs text-stone-500">{LEVEL_ATTRIBUTION}</p>
           </Card>
 
           <Card title="8つの表現">

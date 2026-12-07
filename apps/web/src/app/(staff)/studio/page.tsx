@@ -13,7 +13,12 @@ export default async function StudioPage() {
     <>
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">教材</h1>
-        <ButtonLink href="/studio/new">新しいセット</ButtonLink>
+        <div className="flex gap-2">
+          <ButtonLink href="/studio/levels" secondary>
+            レベル調査
+          </ButtonLink>
+          <ButtonLink href="/studio/new">新しいセット</ButtonLink>
+        </div>
       </div>
       <Card title="これからの配信予定">
         {(schedule ?? []).length === 0 ? (

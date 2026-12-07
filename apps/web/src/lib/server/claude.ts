@@ -91,3 +91,33 @@ export async function spendToday(studentId: string) {
 export function textOf(m: Anthropic.Message): string {
   return m.content.map((b) => (b.type === "text" ? b.text : "")).join("");
 }
+
+/** One request whose reply follows the prompt's JSON schema. Logs the call; throws when there is no usable reply. */
+export async function runJson<T>(input: {
+  jobType: string;
+  prompt: { version: string; system: string; effort: "low" | "medium" | "high"; maxTokens: number };
+  schema: Record<string, unknown>;
+  user: string;
+  relatedId?: string | null;
+}): Promise<T> {
+  client ??= new Anthropic();
+  const started = Date.now();
+  const message = await client.messages.create({
+    model: model(),
+    max_tokens: input.prompt.maxTokens,
+    system: [{ type: "text", text: input.prompt.system, cache_control: { type: "ephemeral" } }],
+    messages: [{ role: "user", content: input.user }],
+    output_config: { effort: input.prompt.effort, format: { type: "json_schema", schema: input.schema } },
+  });
+  await logCall({
+    jobType: input.jobType,
+    promptVersion: input.prompt.version,
+    message,
+    studentId: null,
+    relatedId: input.relatedId ?? null,
+    latencyMs: Date.now() - started,
+  });
+  if (message.stop_reason === "refusal") throw new Error("the model declined this request");
+  if (message.stop_reason === "max_tokens") throw new Error("the reply was cut off");
+  return JSON.parse(textOf(message)) as T;
+}

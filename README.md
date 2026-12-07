@@ -17,3 +17,14 @@
 | [システム構成_詳細.md](docs/システム構成_詳細.md) | 実装用の詳細：リポジトリ、環境、役割、表、アクセス制限、順番待ちの仕事、AIの呼び出し、画面とAPI |
 | [運営体制.md](docs/運営体制.md) | 講師を増やし、運営者が現場から離れるための体制 |
 | [開発計画.md](docs/開発計画.md) | マイルストーン（M0〜M7）と、並行して進める作業 |
+
+## Supabase の認証メール設定
+
+サインインのメールは、リンクを開いた端末で直接ログインできる `/auth/confirm` を使います。
+Supabase の Authentication → Email Templates で「Magic Link」と「Confirm signup」のリンクを次にしてください。
+
+```html
+<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/home">Sign in</a>
+```
+
+`/auth/callback` は Google ログインの戻り先として残しています。

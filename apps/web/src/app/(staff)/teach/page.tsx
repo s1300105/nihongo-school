@@ -1,0 +1,139 @@
+import Link from "next/link";
+import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
+import { requireArea } from "@/lib/auth";
+import { STATUS_JA } from "@/lib/labels";
+import { formatDateTime } from "@/lib/week";
+import { addAvailability, removeAvailability, requestSubstitute } from "./actions";
+
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
+export default async function TeachPage() {
+  const s = await requireArea("teach");
+  const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
+  const until = new Date(Date.now() + 14 * 86_400_000).toISOString();
+  const [{ data: lessons }, { data: availability }, { data: payouts }, { data: me }] = await Promise.all([
+    s.supabase
+      .from("lessons")
+      .select("id, starts_at, status, groups(name, level), sets(code, title)")
+      .eq("teacher_id", s.userId)
+      .gte("starts_at", since)
+      .lte("starts_at", until)
+      .order("starts_at"),
+    s.supabase.from("teacher_availability").select("*").eq("teacher_id", s.userId).order("weekday"),
+    s.supabase.from("teacher_payouts").select("month, lessons_count, amount_jpy, status").eq("teacher_id", s.userId).order("month", { ascending: false }).limit(6),
+    s.supabase.from("teachers").select("timezone").eq("id", s.userId).maybeSingle(),
+  ]);
+  const tz = me?.timezone ?? "Asia/Tokyo";
+  const waiting = (lessons ?? []).filter((l) => l.status === "awaiting_approval");
+
+  return (
+    <>
+      <h1 className="text-2xl font-bold">授業</h1>
+      {waiting.length ? (
+        <Card title={`承認待ち（${waiting.length}件）`} className="border-amber-300">
+          <p className="text-sm text-stone-600">授業後24時間以内に承認してください。承認すると生徒に復習カードが届きます。</p>
+          <ul className="mt-2 space-y-1">
+            {waiting.map((l) => (
+              <li key={l.id}>
+                <Link href={`/teach/lessons/${l.id}`} className="text-brand underline">
+                  {formatDateTime(l.starts_at, tz, "ja-JP")} {(l.groups as unknown as { name: string })?.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
+      <Card title="前後2週間の授業">
+        {(lessons ?? []).length === 0 ? (
+          <Empty>授業はありません。</Empty>
+        ) : (
+          <table className="w-full text-sm">
+            <thead className="text-left text-stone-500">
+              <tr>
+                <th className="py-1">日時</th>
+                <th>クラス</th>
+                <th>教材</th>
+                <th>状態</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {(lessons ?? []).map((l) => {
+                const g = l.groups as unknown as { name: string; level: string } | null;
+                const set = l.sets as unknown as { code: string; title: string } | null;
+                const st = STATUS_JA[l.status] ?? { label: l.status, tone: "stone" as const };
+                return (
+                  <tr key={l.id} className="border-t border-stone-100">
+                    <td className="py-2">
+                      <Link href={`/teach/lessons/${l.id}`} className="text-brand underline">
+                        {formatDateTime(l.starts_at, tz, "ja-JP")}
+                      </Link>
+                    </td>
+                    <td>
+                      {g?.name} <span className="text-stone-500">({g?.level})</span>
+                    </td>
+                    <td>{set ? `${set.code} ${set.title}` : "—"}</td>
+                    <td>
+                      <Badge tone={st.tone}>{st.label}</Badge>
+                    </td>
+                    <td>
+                      {l.status === "scheduled" && new Date(l.starts_at) > new Date() ? (
+                        <form action={requestSubstitute}>
+                          <input type="hidden" name="lessonId" value={l.id} />
+                          <button className="text-xs text-stone-500 underline">代講を依頼</button>
+                        </form>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </Card>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card title="担当できる時間">
+          <ul className="mb-3 space-y-1 text-sm">
+            {(availability ?? []).map((a) => (
+              <li key={a.id} className="flex items-center gap-2">
+                {WEEKDAYS[a.weekday]} {a.start_time.slice(0, 5)}–{a.end_time.slice(0, 5)} ({a.timezone})
+                <form action={removeAvailability}>
+                  <input type="hidden" name="id" value={a.id} />
+                  <button className="text-xs text-red-600">削除</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+          <form action={addAvailability} className="flex flex-wrap items-end gap-2 text-sm">
+            <select name="weekday" className={`${inputClass} w-20`}>
+              {WEEKDAYS.map((w, i) => (
+                <option key={i} value={i}>
+                  {w}
+                </option>
+              ))}
+            </select>
+            <input type="time" name="start" required className={`${inputClass} w-28`} />
+            <input type="time" name="end" required className={`${inputClass} w-28`} />
+            <input name="timezone" defaultValue={tz} className={`${inputClass} w-36`} />
+            <button className={secondaryButtonClass}>追加</button>
+          </form>
+        </Card>
+        <Card title="報酬">
+          {(payouts ?? []).length === 0 ? (
+            <Empty>まだありません。</Empty>
+          ) : (
+            <ul className="space-y-1 text-sm">
+              {(payouts ?? []).map((p) => (
+                <li key={p.month}>
+                  {p.month.slice(0, 7)}：{p.lessons_count}回 / ¥{p.amount_jpy.toLocaleString()}{" "}
+                  <Badge tone={p.status === "paid" ? "green" : "stone"}>{p.status === "paid" ? "支払済" : p.status === "approved" ? "確定" : "計算済"}</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </>
+  );
+}

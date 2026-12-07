@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --color-brand: #c2410c;
+  --color-brand-soft: #fff7ed;
+}
+
+body { @apply bg-stone-50 text-stone-900 antialiased; }
+ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
+.jp { font-family: "Noto Sans JP", system-ui, sans-serif; line-height: 2; }

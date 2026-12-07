@@ -20,6 +20,7 @@ export default async function LevelsPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const s = await requireArea("studio");
   const tab = TABS.some((t) => t.id === sp.tab) ? sp.tab! : "text";
+  const { count: listed } = await s.supabase.from("vocab").select("*", { count: "exact", head: true }).eq("source", "jlpt-waller");
   const level = (["intro", "beginner", "intermediate"].includes(sp.level ?? "") ? sp.level : "beginner") as Level;
 
   return (
@@ -33,6 +34,11 @@ export default async function LevelsPage({ searchParams }: { searchParams: Promi
       <p className="text-sm text-stone-600">
         教材の文章・語・文法が、どのレベル（JLPTの目安）かを調べます。入門はN5、初級はN4まで、中級はN3までを「レベル内」とします。
       </p>
+      {!listed ? (
+        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+          レベルデータがまだ取り込まれていません。管理者が「管理」画面の「語彙・文法のレベルデータ」から取り込んでください。
+        </p>
+      ) : null}
       <nav className="flex gap-2 border-b border-stone-200">
         {TABS.map((t) => (
           <Link

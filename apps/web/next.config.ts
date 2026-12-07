@@ -11,6 +11,8 @@ const config: NextConfig = {
       "../../prompts/set.grammar_tags/**",
       "../../schemas/grammar_tags.schema.json",
     ],
+    // The admin page's "import level data" action reads the bundled CSVs.
+    "/admin": ["../../data/levels/*.csv"],
   },
   serverExternalPackages: ["kuromoji"],
   transpilePackages: ["@nihongo/schemas"],

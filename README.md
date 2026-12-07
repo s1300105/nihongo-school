@@ -20,11 +20,18 @@
 
 ## Supabase の認証メール設定
 
-サインインのメールは、リンクを開いた端末で直接ログインできる `/auth/confirm` を使います。
-Supabase の Authentication → Email Templates で「Magic Link」と「Confirm signup」のリンクを次にしてください。
+サインインのメールは Supabase の標準テンプレートのままで動きます。設定の変更は不要です。
+メールのリンクはセッションを URL のフラグメントで返します（implicit フロー）。
+`/auth/callback` から `/auth/finish` に移り、ブラウザ側でログインを完了します。
+このため、リンクを要求したのとは別のブラウザやメールアプリ内のブラウザで開いても通ります。
+
+独自 SMTP を設定してテンプレートを編集できるようになったら、リンクをサーバー側で確認する `/auth/confirm` に切り替えられます。
+その場合は「Magic Link」と「Confirm signup」のリンクを次にしてください。
 
 ```html
 <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/home">Sign in</a>
 ```
 
-`/auth/callback` は Google ログインの戻り先として残しています。
+Google ログインは従来どおり `/auth/callback` でコードを交換します。
+なお、Supabase 標準のメール送信は、プロジェクトのチームメンバー宛てにしか届かず、送信数にも制限があります。
+一般の生徒に使ってもらう前に独自 SMTP を設定してください。

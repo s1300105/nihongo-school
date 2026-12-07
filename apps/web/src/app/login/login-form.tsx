@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
-import { createClient } from "@/lib/supabase/browser";
+import { createClient, createLinkSender } from "@/lib/supabase/browser";
 
 export function LoginForm({ next }: { next: string }) {
   const [email, setEmail] = useState("");
@@ -12,7 +12,7 @@ export function LoginForm({ next }: { next: string }) {
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
-    const { error } = await createClient().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
+    const { error } = await createLinkSender().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
     setState(error ? "error" : "sent");
   }
 

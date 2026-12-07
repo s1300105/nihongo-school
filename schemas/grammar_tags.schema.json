@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "grammar_tags",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Pattern exactly as written in the provided grammar list, or the closest one"
+          },
+          "in_list": {
+            "type": "boolean",
+            "description": "true if the pattern is in the provided list"
+          },
+          "jlpt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "example_from_text": {
+            "type": "string"
+          },
+          "above_level": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pattern",
+          "in_list",
+          "jlpt",
+          "example_from_text",
+          "above_level"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "notes"
+  ],
+  "additionalProperties": false
+}

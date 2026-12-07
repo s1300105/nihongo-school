@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lesson_brief",
+  "type": "object",
+  "properties": {
+    "students": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Student label as given in the input, e.g. S1"
+          },
+          "struggled": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "expression": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "question_ja": {
+                  "type": "string",
+                  "description": "A question that makes the student use it"
+                }
+              },
+              "required": [
+                "expression",
+                "evidence",
+                "question_ja"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "recurring_mistakes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "not_prepared": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "prep",
+                "practice",
+                "review"
+              ]
+            }
+          }
+        },
+        "required": [
+          "label",
+          "struggled",
+          "recurring_mistakes",
+          "not_prepared"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "common_struggles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "focus_ja": {
+          "type": "string",
+          "description": "What to practise especially today, in Japanese"
+        }
+      },
+      "required": [
+        "common_struggles",
+        "focus_ja"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "students",
+    "group"
+  ],
+  "additionalProperties": false
+}

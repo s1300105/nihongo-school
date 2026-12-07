@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mistake_list",
+  "type": "object",
+  "properties": {
+    "mistakes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "said": {
+            "type": "string",
+            "description": "What the learner said, verbatim"
+          },
+          "correct": {
+            "type": "string",
+            "description": "Corrected sentence"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "conjugation",
+              "particle",
+              "vocabulary",
+              "word_order",
+              "unnatural",
+              "other"
+            ]
+          },
+          "note_en": {
+            "type": "string",
+            "description": "One-line reason in English"
+          },
+          "maybe_asr_error": {
+            "type": "boolean",
+            "description": "true if this may be a transcription error"
+          },
+          "timestamp_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "said",
+          "correct",
+          "type",
+          "note_en",
+          "maybe_asr_error",
+          "timestamp_ms"
+        ],
+        "additionalProperties": false
+      },
+      "description": "At most 8, most useful first"
+    },
+    "expression_uses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "correct": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "position",
+          "count",
+          "correct"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "good_moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "note_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "note_en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "1-2 items"
+    }
+  },
+  "required": [
+    "mistakes",
+    "expression_uses",
+    "good_moments"
+  ],
+  "additionalProperties": false
+}

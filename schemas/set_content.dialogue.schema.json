@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "set_content.dialogue",
+  "type": "object",
+  "properties": {
+    "title_ja": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "culture_en": {
+          "type": "string",
+          "description": "2-3 lines; only widely true statements"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speaker": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "speaker",
+              "name",
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "style_switch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "original_ja": {
+                "type": "string"
+              },
+              "switched_ja": {
+                "type": "string"
+              },
+              "note_en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "original_ja",
+              "switched_ja",
+              "note_en"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Exactly 3 items"
+        }
+      },
+      "required": [
+        "culture_en",
+        "lines",
+        "style_switch"
+      ],
+      "additionalProperties": false
+    },
+    "intro_en": {
+      "type": "string",
+      "description": "Scene or background explanation in English, 3 lines"
+    },
+    "translation_en": {
+      "type": "string",
+      "description": "Full English translation of the dialogue or article"
+    },
+    "expressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "description": "Dictionary form or fixed phrase as taught, e.g. 予約している or 〜でお願いします"
+          },
+          "reading": {
+            "type": "string",
+            "description": "Reading in hiragana"
+          },
+          "meaning_en": {
+            "type": "string"
+          },
+          "example_ja": {
+            "type": "string",
+            "description": "One example sentence in a different situation"
+          },
+          "example_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression",
+          "reading",
+          "meaning_en",
+          "example_ja",
+          "example_en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 8 expressions that appear in the text"
+    },
+    "grammar": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "e.g. 〜てもいいですか"
+        },
+        "explanation_en": {
+          "type": "string",
+          "description": "At most 5 short lines"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ja",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Exactly 2 examples"
+        }
+      },
+      "required": [
+        "pattern",
+        "explanation_en",
+        "examples"
+      ],
+      "additionalProperties": false
+    },
+    "comprehension": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_ja": {
+            "type": "string"
+          },
+          "answer_ja": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_ja",
+          "answer_ja"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 3 questions"
+    },
+    "practice": {
+      "type": "object",
+      "properties": {
+        "recall": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "description": "English sentence the learner translates"
+              },
+              "ja": {
+                "type": "string",
+                "description": "Model Japanese answer"
+              },
+              "expression_position": {
+                "type": "integer",
+                "description": "1-8: which expression this sentence practises"
+              },
+              "accepted": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other natural answers that should also count as correct"
+              },
+              "hint_en": {
+                "type": "string",
+                "description": "First hint: the first word or the particle to use"
+              }
+            },
+            "required": [
+              "en",
+              "ja",
+              "expression_position",
+              "accepted",
+              "hint_en"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Exactly 8 sentences"
+        },
+        "roleplays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title_en": {
+                "type": "string"
+              },
+              "situation_en": {
+                "type": "string"
+              },
+              "ai_role": {
+                "type": "string"
+              },
+              "learner_role": {
+                "type": "string"
+              },
+              "goal_en": {
+                "type": "string"
+              },
+              "opening_ja": {
+                "type": "string",
+                "description": "AI's first line"
+              },
+              "checklist_positions": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "description": "3-4 expression positions (1-8) the learner should try to use"
+              }
+            },
+            "required": [
+              "title_en",
+              "situation_en",
+              "ai_role",
+              "learner_role",
+              "goal_en",
+              "opening_ja",
+              "checklist_positions"
+            ],
+            "additionalProperties": false
+          },
+          "description": "1 or 2 role-plays"
+        }
+      },
+      "required": [
+        "recall",
+        "roleplays"
+      ],
+      "additionalProperties": false
+    },
+    "lesson_guide": {
+      "type": "object",
+      "properties": {
+        "variation_cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "situation_en": {
+                "type": "string"
+              },
+              "model_exchange_ja": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_en",
+              "model_exchange_ja"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Dialogue sets: 3 cards; news sets: empty"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "content",
+                  "personal",
+                  "opinion",
+                  "experience"
+                ]
+              },
+              "question_ja": {
+                "type": "string"
+              },
+              "model_answer_ja": {
+                "type": "string",
+                "description": "Short model answer at the learner's level"
+              }
+            },
+            "required": [
+              "kind",
+              "question_ja",
+              "model_answer_ja"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "variation_cards",
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "uncertain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Anything the reviewer must check (facts, culture points, naturalness)"
+    }
+  },
+  "required": [
+    "title_ja",
+    "title_en",
+    "body",
+    "intro_en",
+    "translation_en",
+    "expressions",
+    "grammar",
+    "comprehension",
+    "practice",
+    "lesson_guide",
+    "uncertain"
+  ],
+  "additionalProperties": false
+}

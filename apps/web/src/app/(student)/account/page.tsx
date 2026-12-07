@@ -1,0 +1,130 @@
+import { Badge, Card, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { requireSession } from "@/lib/auth";
+import { adminClient } from "@/lib/server/admin";
+import { formatDateTime } from "@/lib/week";
+import { requestData, saveProfile, setRecordingConsent } from "./actions";
+import { Checkout } from "./checkout";
+
+const PLANS = [
+  { plan: "self_study", name: "Self-study", desc: "Weekly set, AI practice and review. No live class." },
+  { plan: "standard", name: "Standard", desc: "Everything + one 50-minute group class a week." },
+  { plan: "premium", name: "Premium", desc: "Standard + a monthly private session." },
+] as const;
+
+export default async function AccountPage() {
+  const s = await requireSession();
+  const [{ data: profile }, { data: student }, { data: subs }, { data: requests }] = await Promise.all([
+    s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single(),
+    s.supabase.from("students").select("level, status, goal, recording_consent_at").eq("id", s.userId).single(),
+    s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1),
+    s.supabase.from("data_requests").select("id, kind, status, result_path, created_at").order("created_at", { ascending: false }).limit(5),
+  ]);
+  const sub = subs?.[0];
+  const tz = profile?.timezone ?? "UTC";
+  const exportLinks: Record<string, string> = {};
+  for (const r of requests ?? []) {
+    if (r.kind === "export" && r.status === "done" && r.result_path) {
+      const { data } = await adminClient().storage.from("exports").createSignedUrl(r.result_path, 3600);
+      if (data?.signedUrl) exportLinks[r.id] = data.signedUrl;
+    }
+  }
+  const prices = {
+    self_study: process.env.PADDLE_PRICE_SELF_STUDY ?? "",
+    standard: process.env.PADDLE_PRICE_STANDARD ?? "",
+    premium: process.env.PADDLE_PRICE_PREMIUM ?? "",
+  };
+
+  return (
+    <>
+      <h1 className="text-2xl font-bold">Account</h1>
+
+      <Card title="Subscription">
+        {sub ? (
+          <p>
+            <Badge tone={sub.status === "active" ? "green" : "amber"}>{sub.status}</Badge>{" "}
+            {PLANS.find((p) => p.plan === sub.plan)?.name}
+            {sub.current_period_end ? ` · renews ${formatDateTime(sub.current_period_end, tz)}` : ""}
+            {sub.cancel_at ? ` · ends ${formatDateTime(sub.cancel_at, tz)}` : ""}
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {PLANS.map((p) => (
+              <div key={p.plan} className="rounded-lg border border-stone-200 p-4">
+                <div className="font-semibold">{p.name}</div>
+                <p className="mb-3 text-sm text-stone-600">{p.desc}</p>
+                <Checkout
+                  priceId={prices[p.plan]}
+                  studentId={s.userId}
+                  clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
+                  sandbox={process.env.PADDLE_ENVIRONMENT !== "production"}
+                />
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-3 text-xs text-stone-500">To change or cancel, use the link in your Paddle receipt email.</p>
+      </Card>
+
+      <Card title="Profile">
+        <form action={saveProfile} className="grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">
+            Display name
+            <input name="displayName" defaultValue={profile?.display_name ?? ""} className={inputClass} />
+          </label>
+          <label className="text-sm">
+            Time zone
+            <input name="timezone" defaultValue={tz} className={inputClass} placeholder="Europe/London" />
+          </label>
+          <label className="text-sm sm:col-span-2">
+            Your goal
+            <input name="goal" defaultValue={student?.goal ?? ""} className={inputClass} placeholder="Talk with my in-laws" />
+          </label>
+          <div>
+            <button className={buttonClass}>Save</button>
+          </div>
+        </form>
+        <p className="mt-2 text-sm text-stone-500">Level: {student?.level ?? "not set yet"}</p>
+      </Card>
+
+      <Card title="Class recordings">
+        <p className="mb-3 text-sm text-stone-600">
+          With your consent, your class audio is transcribed so we can list the mistakes you made and turn them into review
+          cards. Audio is deleted after 30 days. Your teacher checks every item before you see it.
+        </p>
+        <form action={setRecordingConsent} className="flex items-center gap-3">
+          <input type="hidden" name="consent" value={student?.recording_consent_at ? "no" : "yes"} />
+          <Badge tone={student?.recording_consent_at ? "green" : "stone"}>
+            {student?.recording_consent_at ? "Consent given" : "No consent"}
+          </Badge>
+          <button className={secondaryButtonClass}>{student?.recording_consent_at ? "Withdraw consent" : "I agree"}</button>
+        </form>
+      </Card>
+
+      <Card title="Your data">
+        <div className="flex flex-wrap gap-6">
+          <form action={requestData}>
+            <input type="hidden" name="kind" value="export" />
+            <button className={secondaryButtonClass}>Download my data</button>
+          </form>
+          <form action={requestData} className="flex items-center gap-2">
+            <input type="hidden" name="kind" value="delete" />
+            <input name="confirm" placeholder="Type DELETE" className={`${inputClass} w-36`} />
+            <button className="rounded-lg border border-red-300 px-4 py-2 text-sm text-red-700 hover:bg-red-50">Delete my account</button>
+          </form>
+        </div>
+        <ul className="mt-3 space-y-1 text-sm">
+          {(requests ?? []).map((r) => (
+            <li key={r.id}>
+              {r.kind} · {r.status} · {formatDateTime(r.created_at, tz)}{" "}
+              {exportLinks[r.id] ? (
+                <a href={exportLinks[r.id]} className="text-brand underline">
+                  download
+                </a>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </>
+  );
+}

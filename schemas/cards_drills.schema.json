@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cards_drills",
+  "type": "object",
+  "properties": {
+    "mistake_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mistake_index": {
+            "type": "integer",
+            "description": "Index in the input list"
+          },
+          "front": {
+            "type": "string"
+          },
+          "back": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mistake_index",
+          "front",
+          "back"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fix_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The wrong sentence the learner said"
+          },
+          "accepted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt",
+          "accepted",
+          "explanation_en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 3 items"
+    },
+    "cloze_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sentence_with_blank": {
+            "type": "string",
+            "description": "Use ＿＿ for the blank"
+          },
+          "accepted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expression_position": {
+            "type": "integer"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sentence_with_blank",
+          "accepted",
+          "expression_position",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 3 items"
+    }
+  },
+  "required": [
+    "mistake_cards",
+    "fix_items",
+    "cloze_items"
+  ],
+  "additionalProperties": false
+}

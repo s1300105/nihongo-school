@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  database-and-worker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL 16, pgTAP and ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgtap \
+            libtap-parser-sourcehandler-pgtap-perl ffmpeg
+      - name: Database tests (migrations + RLS + queue)
+        run: scripts/db-test.sh
+      - uses: astral-sh/setup-uv@v6
+      - name: Worker lint
+        working-directory: worker
+        run: |
+          uv sync --frozen
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Worker tests (against a fresh database)
+        run: |
+          mkdir -p .tmp && scripts/db-test.sh --serve | tee .tmp/serve.log
+          export TEST_DATABASE_URL="$(grep -o 'TEST_DATABASE_URL=.*' .tmp/serve.log | cut -d= -f2-)"
+          cd worker && uv run pytest -q
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder

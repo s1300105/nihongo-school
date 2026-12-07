@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "diary_correction",
+  "type": "object",
+  "properties": {
+    "corrected_text": {
+      "type": "string"
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "said": {
+            "type": "string",
+            "description": "What the learner said, verbatim"
+          },
+          "correct": {
+            "type": "string",
+            "description": "Corrected sentence"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "conjugation",
+              "particle",
+              "vocabulary",
+              "word_order",
+              "unnatural",
+              "other"
+            ]
+          },
+          "note_en": {
+            "type": "string",
+            "description": "One-line reason in English"
+          }
+        },
+        "required": [
+          "said",
+          "correct",
+          "type",
+          "note_en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "good_points_en": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "try_next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Expressions to try next time"
+    }
+  },
+  "required": [
+    "corrected_text",
+    "corrections",
+    "good_points_en",
+    "try_next"
+  ],
+  "additionalProperties": false
+}

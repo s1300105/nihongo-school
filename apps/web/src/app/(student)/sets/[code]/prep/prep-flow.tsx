@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { buttonClass, Card, secondaryButtonClass } from "@/components/ui";
+import { formsOf, type MarkKind, type MarkRule, markHtml, markText } from "@/lib/highlight";
 import { savePrep } from "./actions";
 
 type Expression = { position: number; expression: string; reading: string; meaning_en: string; example_ja: string; example_en: string };
@@ -26,6 +27,12 @@ type Props = {
 const STEPS = ["Scene", "Expressions", "Grammar", "Read & listen", "Check", "Done"];
 const STEP = { scene: 0, expressions: 1, grammar: 2, read: 3, check: 4, done: 5 } as const;
 
+/** How each kind of mark looks: expressions as a marker pen, the grammar point underlined. */
+const MARK: Record<MarkKind, string> = {
+  expr: "rounded-sm bg-amber-200/80 px-px text-inherit",
+  grammar: "rounded-sm bg-sky-100 px-px text-inherit underline decoration-sky-500 decoration-2 underline-offset-4",
+};
+
 function Audio({ src }: { src?: string }) {
   return src ? <audio controls preload="none" src={src} className="h-8" /> : null;
 }
@@ -47,6 +54,7 @@ export function PrepFlow(p: Props) {
   const [showTranslation, setShowTranslation] = useState(false);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
+  const [marks, setMarks] = useState<Record<MarkKind, boolean>>({ expr: true, grammar: true });
   const [pending, start] = useTransition();
 
   const quiz = useMemo(
@@ -71,7 +79,26 @@ export function PrepFlow(p: Props) {
   };
 
   const lines: { speaker: string; name?: string; ja: string; en: string }[] = p.body?.lines ?? [];
-  const furiganaLines = p.furigana ? p.furigana.split("\n") : [];
+  // The expressions and the grammar point, marked where they appear in the dialogue or article.
+  const rules = useMemo<MarkRule[]>(
+    () =>
+      [
+        ...p.expressions.map((e) => ({ kind: "expr" as const, forms: formsOf(e.expression, e.reading), title: `${e.expression} — ${e.meaning_en}` })),
+        ...(p.grammar ? [{ kind: "grammar" as const, forms: formsOf(p.grammar.pattern), title: p.grammar.pattern }] : []),
+      ].filter((r) => marks[r.kind] && r.forms.length),
+    [p.expressions, p.grammar, marks],
+  );
+  const furiganaLines = useMemo(() => (p.furigana ? markHtml(p.furigana, rules, (k) => MARK[k]).split("\n") : []), [p.furigana, rules]);
+  const marked = (text: string) =>
+    markText(text, rules).map((x, i) =>
+      x.mark ? (
+        <mark key={i} className={MARK[x.mark.kind]} title={x.mark.title}>
+          {x.text}
+        </mark>
+      ) : (
+        x.text
+      ),
+    );
 
   return (
     <div className="space-y-6">
@@ -106,8 +133,29 @@ export function PrepFlow(p: Props) {
 
       {step === STEP.read && (
         <Card title={p.materialType === "dialogue" ? "Dialogue" : "Article"}>
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <Audio src={p.audio["body:"]} />
+            {/* The two colours, each a switch. */}
+            <div className="flex gap-2 text-sm" role="group" aria-label="Highlights">
+              {(
+                [
+                  ["expr", "Expressions"],
+                  ["grammar", "Grammar"],
+                ] as const
+              ).map(([k, label]) =>
+                k === "grammar" && !p.grammar ? null : (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={marks[k]}
+                    onClick={() => setMarks((m) => ({ ...m, [k]: !m[k] }))}
+                    className={`rounded-full px-3 py-1 font-medium ring-1 transition ${marks[k] ? `${MARK[k]} ring-transparent` : "bg-white text-stone-400 ring-stone-200"}`}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
+            </div>
           </div>
           <div className="jp text-lg">
             {p.materialType === "dialogue" ? (
@@ -117,7 +165,7 @@ export function PrepFlow(p: Props) {
                     <tr key={i} className="align-top">
                       <td className="w-24 pr-3 text-sm font-medium text-stone-500">{l.name || l.speaker}</td>
                       <td>
-                        {furiganaLines[i] ? <span dangerouslySetInnerHTML={{ __html: furiganaLines[i] }} /> : l.ja}
+                        {furiganaLines[i] ? <span dangerouslySetInnerHTML={{ __html: furiganaLines[i] }} /> : marked(l.ja)}
                         {showTranslation ? <div className="text-sm text-stone-500">{l.en}</div> : null}
                       </td>
                     </tr>
@@ -125,9 +173,9 @@ export function PrepFlow(p: Props) {
                 </tbody>
               </table>
             ) : p.furigana ? (
-              <div dangerouslySetInnerHTML={{ __html: p.furigana }} />
+              <div dangerouslySetInnerHTML={{ __html: furiganaLines.join("\n") }} />
             ) : (
-              (p.body?.paragraphs ?? []).map((t: string, i: number) => <p key={i}>{t}</p>)
+              (p.body?.paragraphs ?? []).map((t: string, i: number) => <p key={i}>{marked(t)}</p>)
             )}
           </div>
           {p.body?.source_line ? <p className="mt-3 text-xs text-stone-500">{p.body.source_line}</p> : null}

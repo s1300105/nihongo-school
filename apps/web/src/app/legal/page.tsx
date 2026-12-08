@@ -24,7 +24,7 @@ export default function LegalPage() {
       <section>
         <h2 className="text-lg font-semibold">Your rights</h2>
         <p>
-          You can download or delete your data at any time from <Link href="/account" className="text-brand underline">Account</Link>.
+          You can download or delete your data at any time from <Link href="/account" className="link">Account</Link>.
         </p>
       </section>
       <p className="text-stone-500">This page is a draft and will be replaced before launch.</p>

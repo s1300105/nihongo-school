@@ -1,4 +1,4 @@
-import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
@@ -52,8 +52,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <h1 className="text-2xl font-bold">管理</h1>
-      <div className="grid gap-4 md:grid-cols-4">
+      <PageHeader title="管理" description="AIの費用、処理の状態、スタッフの権限、講師への支払いを管理します。" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card title="AI費用（今日・UTC）">
           <div className={`text-3xl font-bold ${today > dailyCap * 0.8 ? "text-red-700" : ""}`}>${today.toFixed(2)}</div>
           <p className="text-xs text-stone-500">上限 ${dailyCap}</p>
@@ -84,12 +84,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </Card>
 
       <Card title="AI費用の内訳（今月）">
-        <table className="w-full text-sm">
+        <table className="data-table">
           <tbody>
             {[...byType.entries()]
               .sort((a, b) => b[1].cost - a[1].cost)
               .map(([t, v]) => (
-                <tr key={t} className="border-t border-stone-100">
+                <tr key={t}>
                   <td className="py-1 font-mono">{t}</td>
                   <td>{v.n}回</td>
                   <td>${v.cost.toFixed(2)}</td>
@@ -127,7 +127,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <table className="mb-4 w-full text-sm">
           <tbody>
             {[...staff.entries()].map(([uid, rs]) => (
-              <tr key={uid} className="border-t border-stone-100">
+              <tr key={uid}>
                 <td className="py-1">{name(uid)}</td>
                 <td className="flex flex-wrap gap-1 py-1">
                   {rs.map((r) => (
@@ -166,10 +166,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </Card>
 
       <Card title="講師の契約">
-        <table className="w-full text-sm">
+        <table className="data-table">
           <tbody>
             {(teachers ?? []).map((t) => (
-              <tr key={t.id} className="border-t border-stone-100">
+              <tr key={t.id}>
                 <td className="py-1">{name(t.id)}</td>
                 <td>
                   <form action={updateTeacher} className="flex items-center gap-2">
@@ -196,10 +196,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         {(payouts ?? []).length === 0 ? (
           <Empty>未払いはありません。</Empty>
         ) : (
-          <table className="w-full text-sm">
+          <table className="data-table">
             <tbody>
               {(payouts ?? []).map((p) => (
-                <tr key={p.id} className="border-t border-stone-100">
+                <tr key={p.id}>
                   <td className="py-1">{p.month.slice(0, 7)}</td>
                   <td>{name(p.teacher_id)}</td>
                   <td>{p.lessons_count}回</td>

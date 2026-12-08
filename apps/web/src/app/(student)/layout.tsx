@@ -1,15 +1,24 @@
-import { Shell } from "@/components/ui";
+import { AppShell, type NavItem } from "@/components/app-shell";
 import { requireSession } from "@/lib/auth";
 import { isStaff } from "@/lib/roles";
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
-  const nav = [
-    { href: "/home", label: "This week" },
-    { href: "/review", label: "Review" },
-    { href: "/progress", label: "Progress" },
-    { href: "/account", label: "Account" },
+  const { count: due } = await s.supabase
+    .from("cards")
+    .select("id", { count: "exact", head: true })
+    .eq("student_id", s.userId)
+    .lte("due_at", new Date().toISOString());
+  const nav: NavItem[] = [
+    { href: "/home", label: "This week", icon: "home" },
+    { href: "/review", label: "Review", icon: "review", badge: due ?? 0 },
+    { href: "/progress", label: "Progress", icon: "progress" },
+    { href: "/account", label: "Account", icon: "account" },
   ];
-  if (isStaff(s.roles)) nav.push({ href: "/teach", label: "スタッフ" });
-  return <Shell nav={nav}>{children}</Shell>;
+  const footerNav: NavItem[] = isStaff(s.roles) ? [{ href: "/teach", label: "スタッフ画面", icon: "switch" }] : [];
+  return (
+    <AppShell nav={nav} footerNav={footerNav} mobileTabs>
+      {children}
+    </AppShell>
+  );
 }

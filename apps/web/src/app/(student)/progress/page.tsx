@@ -1,4 +1,4 @@
-import { Badge, Card, Empty } from "@/components/ui";
+import { Badge, Card, Empty, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 
 /** weekly_reports.content as the worker writes it (report.weekly): the AI's text plus the week's facts. */
@@ -24,8 +24,8 @@ export default async function ProgressPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Progress</h1>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <PageHeader title="Progress" description="What you can already use, and what you're still learning." />
+      <div className="grid gap-3 sm:grid-cols-3">
         <Card title="Expressions you can use">
           <div className="text-3xl font-bold text-brand">{acquired}</div>
           <p className="text-sm text-stone-500">used correctly and remembered for 3+ weeks</p>

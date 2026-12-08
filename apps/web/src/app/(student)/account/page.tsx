@@ -1,4 +1,4 @@
-import { Badge, Card, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, buttonClass, Card, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
 import { formatDateTime } from "@/lib/week";
@@ -36,7 +36,7 @@ export default async function AccountPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Account</h1>
+      <PageHeader title="Account" description="Your plan, profile and data." />
 
       <Card title="Subscription">
         {sub ? (
@@ -117,7 +117,7 @@ export default async function AccountPage() {
             <li key={r.id}>
               {r.kind} · {r.status} · {formatDateTime(r.created_at, tz)}{" "}
               {exportLinks[r.id] ? (
-                <a href={exportLinks[r.id]} className="text-brand underline">
+                <a href={exportLinks[r.id]} className="link">
                   download
                 </a>
               ) : null}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { type AvailabilitySlot, fitsAvailability, type OpenSubstitution } from "@/lib/substitutions";
 import { formatDateTime } from "@/lib/week";
@@ -35,9 +35,9 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <h1 className="text-2xl font-bold">品質</h1>
-      {error ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
-      <div className="grid gap-4 md:grid-cols-3">
+      <PageHeader title="品質" description="授業の承認の遅れ、生徒の評価、講師の割り当てを見ます。" />
+      {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p> : null}
+      <div className="grid gap-3 sm:grid-cols-3">
         <Card title="承認の遅れ（24時間超）">
           <div className={`text-3xl font-bold ${(late ?? []).length ? "text-red-700" : ""}`}>{(late ?? []).length}</div>
         </Card>
@@ -55,7 +55,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
           <ul className="space-y-1 text-sm">
             {(late ?? []).map((l) => (
               <li key={l.id}>
-                <Link className="text-brand underline" href={`/teach/lessons/${l.id}`}>
+                <Link className="link" href={`/teach/lessons/${l.id}`}>
                   {formatDateTime(l.starts_at, "Asia/Tokyo", "ja-JP")} {(l.groups as unknown as { name: string })?.name}
                 </Link>{" "}
                 · {nameOf(l.teacher_id)}
@@ -69,8 +69,8 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
         {(quality ?? []).length === 0 ? (
           <Empty>まだデータがありません。</Empty>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="text-left text-stone-500">
+          <table className="data-table">
+            <thead>
               <tr>
                 <th>授業</th>
                 <th>講師</th>
@@ -84,9 +84,9 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
                 const l = q.lessons as unknown as { starts_at: string; teacher_id: string; groups: { name: string } | null } | null;
                 const talk = Number(q.student_talk_ratio ?? 0);
                 return (
-                  <tr key={q.lesson_id} className="border-t border-stone-100">
+                  <tr key={q.lesson_id}>
                     <td className="py-1">
-                      <Link className="text-brand underline" href={`/teach/lessons/${q.lesson_id}`}>
+                      <Link className="link" href={`/teach/lessons/${q.lesson_id}`}>
                         {l ? formatDateTime(l.starts_at, "Asia/Tokyo", "ja-JP") : ""} {l?.groups?.name}
                       </Link>
                     </td>
@@ -113,7 +113,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
             <ul className="space-y-1 text-sm">
               {(review ?? []).map((x) => (
                 <li key={x.id}>
-                  <Link className="text-brand underline" href={`/studio/sets/${x.id}`}>
+                  <Link className="link" href={`/studio/sets/${x.id}`}>
                     {x.code} {x.title}
                   </Link>
                 </li>

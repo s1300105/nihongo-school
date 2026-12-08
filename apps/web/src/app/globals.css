@@ -1,11 +1,33 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans JP", system-ui, sans-serif;
-  --color-brand: #c2410c;
-  --color-brand-soft: #fff7ed;
+  --font-sans: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  /* Vermilion (朱) accent on warm neutrals. */
+  --color-brand: #d9480f;
+  --color-brand-strong: #b93a08;
+  --color-brand-soft: #fff4ed;
+  --color-brand-muted: #ffe2d1;
+  --color-ink: #1c1917;
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 1px 1px rgb(28 25 23 / 0.02);
+  --shadow-lift: 0 8px 24px -12px rgb(28 25 23 / 0.18);
 }
 
-body { @apply bg-stone-50 text-stone-900 antialiased; }
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
 ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
-.jp { font-family: "Noto Sans JP", system-ui, sans-serif; line-height: 2; }
+.jp { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; line-height: 2; }
+
+/* Tables inside cards: quiet header, roomy rows. */
+.data-table { @apply w-full text-sm; }
+.data-table thead th { @apply pb-2 pr-3 text-left text-xs font-medium tracking-wide text-stone-500; }
+.data-table tbody td { @apply border-t border-stone-100 py-2.5 pr-3 align-middle; }
+.data-table tbody tr:hover td { @apply bg-stone-50/60; }
+
+/* Links inside body text. */
+.link { @apply font-medium text-brand underline-offset-4 hover:underline; }
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }

@@ -43,7 +43,14 @@ mkdir -p "$WORK"
 export PGHOST="$WORK" PGPORT="$PORT" PGUSER=postgres PGDATABASE=postgres
 PSQL=(psql -X -q -v ON_ERROR_STOP=1)
 
-"${PSQL[@]}" -f "$ROOT/supabase/tests/bootstrap.sql"
+# Newer Supabase projects do not grant the API roles anything on new tables by default, so neither
+# does the bootstrap: migrations must grant what the app needs (see migration 015). Set
+# DB_TEST_DEFAULT_GRANTS=1 to emulate the old default instead.
+if [[ "${DB_TEST_DEFAULT_GRANTS:-0}" == "1" ]]; then
+  "${PSQL[@]}" -f "$ROOT/supabase/tests/bootstrap.sql"
+else
+  grep -v "^alter default privileges in schema public grant all on tables" "$ROOT/supabase/tests/bootstrap.sql" | "${PSQL[@]}"
+fi
 for f in "$ROOT"/supabase/migrations/*.sql; do
   echo "migrate $(basename "$f")"
   "${PSQL[@]}" -f "$f"

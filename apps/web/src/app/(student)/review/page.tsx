@@ -1,4 +1,4 @@
-import { Card, Empty, buttonClass } from "@/components/ui";
+import { buttonClass, Card, Empty, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { drillOpen, pickToday } from "@/lib/review-queue";
 import { adminClient } from "@/lib/server/admin";
@@ -47,7 +47,7 @@ export default async function ReviewPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Review</h1>
+      <PageHeader title="Review" description="A few minutes a day: this week's expressions and your own mistakes, when you're about to forget them." />
       <Card title={`Cards (${today.length} today)`}>
         {today.length === 0 ? (
           <Empty>No cards due right now. 🎉</Empty>

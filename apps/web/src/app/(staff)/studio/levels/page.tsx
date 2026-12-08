@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, Card, Empty, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass, Tabs } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { type Level, LEVEL_JLPT, toHiragana } from "@/lib/levels/analyze";
 import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
@@ -25,31 +25,16 @@ export default async function LevelsPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">レベル調査</h1>
-        <Link href="/studio" className="text-sm text-brand underline">
-          教材に戻る
-        </Link>
-      </div>
-      <p className="text-sm text-stone-600">
-        教材の文章・語・文法が、どのレベル（JLPTの目安）かを調べます。入門はN5、初級はN4まで、中級はN3までを「レベル内」とします。
-      </p>
+      <PageHeader
+        title="レベル調査"
+        description="教材の文章・語・文法が、どのレベル（JLPTの目安）かを調べます。入門はN5、初級はN4まで、中級はN3までを「レベル内」とします。"
+      />
       {!listed ? (
         <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
           レベルデータがまだ取り込まれていません。管理者が「管理」画面の「語彙・文法のレベルデータ」から取り込んでください。
         </p>
       ) : null}
-      <nav className="flex gap-2 border-b border-stone-200">
-        {TABS.map((t) => (
-          <Link
-            key={t.id}
-            href={`/studio/levels?tab=${t.id}`}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === t.id ? "border-brand font-medium text-brand" : "border-transparent text-stone-600"}`}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      <Tabs items={TABS.map((t) => ({ ...t, href: `/studio/levels?tab=${t.id}` }))} current={tab} />
 
       {tab === "text" ? (
         <Card>
@@ -159,7 +144,7 @@ async function ListTab({ s, sp }: { s: S; sp: Search }) {
     <Card>
       <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
         {[5, 4, 3, 2, 1].map((x) => (
-          <Link key={x} href={link({ n: String(x), page: undefined })} className={`rounded px-2 py-1 ${x === n ? "bg-brand text-white" : "bg-stone-100"}`}>
+          <Link key={x} href={link({ n: String(x), page: undefined })} className={`rounded-lg px-2.5 py-1 font-medium transition ${x === n ? "bg-brand text-white" : "bg-stone-100"}`}>
             N{x}
           </Link>
         ))}
@@ -171,17 +156,17 @@ async function ListTab({ s, sp }: { s: S; sp: Search }) {
             ["kanji", "漢字"],
           ] as const
         ).map(([k, label]) => (
-          <Link key={k} href={link({ kind: k, page: undefined })} className={`rounded px-2 py-1 ${k === kind ? "bg-brand text-white" : "bg-stone-100"}`}>
+          <Link key={k} href={link({ kind: k, page: undefined })} className={`rounded-lg px-2.5 py-1 font-medium transition ${k === kind ? "bg-brand text-white" : "bg-stone-100"}`}>
             {label}
           </Link>
         ))}
         {kind === "vocab" ? (
           <>
             <span className="mx-2 text-stone-300">|</span>
-            <Link href={link({ unused: unused ? undefined : "1", page: undefined })} className={`rounded px-2 py-1 ${unused ? "bg-brand text-white" : "bg-stone-100"}`}>
+            <Link href={link({ unused: unused ? undefined : "1", page: undefined })} className={`rounded-lg px-2.5 py-1 font-medium transition ${unused ? "bg-brand text-white" : "bg-stone-100"}`}>
               まだ教材で使っていない語
             </Link>
-            <Link href={link({ common: common ? undefined : "1", page: undefined })} className={`rounded px-2 py-1 ${common ? "bg-brand text-white" : "bg-stone-100"}`}>
+            <Link href={link({ common: common ? undefined : "1", page: undefined })} className={`rounded-lg px-2.5 py-1 font-medium transition ${common ? "bg-brand text-white" : "bg-stone-100"}`}>
               よく使う語だけ
             </Link>
           </>
@@ -195,7 +180,7 @@ async function ListTab({ s, sp }: { s: S; sp: Search }) {
       {kind !== "kanji" && total > PAGE ? (
         <div className="mt-3 flex gap-2 text-sm">
           {page > 0 ? (
-            <Link href={link({ page: String(page - 1) })} className="text-brand underline">
+            <Link href={link({ page: String(page - 1) })} className="link">
               前へ
             </Link>
           ) : null}
@@ -203,7 +188,7 @@ async function ListTab({ s, sp }: { s: S; sp: Search }) {
             {page + 1} / {Math.ceil(total / PAGE)}
           </span>
           {(page + 1) * PAGE < total ? (
-            <Link href={link({ page: String(page + 1) })} className="text-brand underline">
+            <Link href={link({ page: String(page + 1) })} className="link">
               次へ
             </Link>
           ) : null}
@@ -258,8 +243,8 @@ const POS_JA: Record<string, string> = {
 function VocabTable({ rows }: { rows: VocabRow[] }) {
   if (rows.length === 0) return <Empty>見つかりませんでした。</Empty>;
   return (
-    <table className="w-full text-sm">
-      <thead className="text-left text-xs text-stone-500">
+    <table className="data-table">
+      <thead>
         <tr>
           <th>語</th>
           <th>レベル</th>
@@ -271,7 +256,7 @@ function VocabTable({ rows }: { rows: VocabRow[] }) {
       </thead>
       <tbody>
         {rows.map((v) => (
-          <tr key={v.id} className="border-t border-stone-100 align-top">
+          <tr key={v.id} className="align-top">
             <td className="jp py-1">
               {v.lemma}
               <span className="ml-1 text-xs text-stone-500">{v.reading}</span>
@@ -297,8 +282,8 @@ function VocabTable({ rows }: { rows: VocabRow[] }) {
 function GrammarTable({ rows }: { rows: GrammarRow[] }) {
   if (rows.length === 0) return <Empty>見つかりませんでした。</Empty>;
   return (
-    <table className="w-full text-sm">
-      <thead className="text-left text-xs text-stone-500">
+    <table className="data-table">
+      <thead>
         <tr>
           <th>文法項目</th>
           <th>レベル</th>
@@ -308,7 +293,7 @@ function GrammarTable({ rows }: { rows: GrammarRow[] }) {
       </thead>
       <tbody>
         {rows.map((g) => (
-          <tr key={g.id} className="border-t border-stone-100 align-top">
+          <tr key={g.id} className="align-top">
             <td className="jp py-1">{g.pattern}</td>
             <td>{g.jlpt ? <Badge tone="blue">N{g.jlpt}</Badge> : null}</td>
             <td className="text-xs text-stone-600">

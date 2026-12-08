@@ -314,7 +314,7 @@ export function Chat(props: {
             </ul>
           </Card>
         ) : (
-          <Card title="This week's expressions">
+          <Card title="Expressions">
             <ul className="jp space-y-1 text-sm">
               {props.expressions.map((e) => (
                 <li key={e.position}>

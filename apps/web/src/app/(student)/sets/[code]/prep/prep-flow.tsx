@@ -22,7 +22,9 @@ type Props = {
   alreadyDone: boolean;
 };
 
-const STEPS = ["Scene", "Read & listen", "Expressions", "Grammar", "Check", "Done"];
+// The phrases and the grammar come first, so the dialogue or article is read with them already in mind.
+const STEPS = ["Scene", "Expressions", "Grammar", "Read & listen", "Check", "Done"];
+const STEP = { scene: 0, expressions: 1, grammar: 2, read: 3, check: 4, done: 5 } as const;
 
 function Audio({ src }: { src?: string }) {
   return src ? <audio controls preload="none" src={src} className="h-8" /> : null;
@@ -75,7 +77,7 @@ export function PrepFlow(p: Props) {
     <div className="space-y-6">
       <div>
         <Link href="/home" className="text-sm text-stone-500 hover:text-stone-800">
-          ← This week
+          ← Home
         </Link>
         <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{p.title}</h1>
         <ol className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(0, 1fr))` }}>
@@ -90,7 +92,7 @@ export function PrepFlow(p: Props) {
         </ol>
       </div>
 
-      {step === 0 && (
+      {step === STEP.scene && (
         <Card title="The scene">
           <p className="whitespace-pre-line">{p.intro}</p>
           {p.body?.culture_en ? (
@@ -102,7 +104,7 @@ export function PrepFlow(p: Props) {
         </Card>
       )}
 
-      {step === 1 && (
+      {step === STEP.read && (
         <Card title={p.materialType === "dialogue" ? "Dialogue" : "Article"}>
           <div className="mb-4">
             <Audio src={p.audio["body:"]} />
@@ -150,8 +152,8 @@ export function PrepFlow(p: Props) {
         </Card>
       )}
 
-      {step === 2 && (
-        <Card title="This week's 8 expressions">
+      {step === STEP.expressions && (
+        <Card title={`${p.expressions.length} expressions`}>
           <p className="mb-4 text-sm text-stone-600">Mark the ones you already know — the AI practice will focus on the others.</p>
           <ul className="divide-y divide-stone-100">
             {p.expressions.map((e) => (
@@ -178,7 +180,7 @@ export function PrepFlow(p: Props) {
         </Card>
       )}
 
-      {step === 3 && (
+      {step === STEP.grammar && (
         <Card title={p.grammar ? `Grammar: ${p.grammar.pattern}` : "Grammar"}>
           {p.grammar ? (
             <>
@@ -192,12 +194,12 @@ export function PrepFlow(p: Props) {
               </ul>
             </>
           ) : (
-            <p>No grammar point this week.</p>
+            <p>No grammar point in this lesson.</p>
           )}
         </Card>
       )}
 
-      {step === 4 && (
+      {step === STEP.check && (
         <Card title="Quick check">
           <p className="mb-4 text-sm text-stone-600">Pick the Japanese for each meaning.</p>
           <ol className="space-y-4">
@@ -250,14 +252,14 @@ export function PrepFlow(p: Props) {
               Check answers
             </button>
           ) : (
-            <button className={`${buttonClass} mt-6`} onClick={() => setStep(5)}>
+            <button className={`${buttonClass} mt-6`} onClick={() => setStep(STEP.done)}>
               Continue
             </button>
           )}
         </Card>
       )}
 
-      {step === 5 && (
+      {step === STEP.done && (
         <Card title="Prep done 🎉">
           <p className="mb-4">Next: rehearse with your AI partner before the lesson.</p>
           <Link href="/home" className={buttonClass}>
@@ -266,7 +268,7 @@ export function PrepFlow(p: Props) {
         </Card>
       )}
 
-      {step < 4 && (
+      {step < STEP.check && (
         <div className="flex justify-end">
           <button className={buttonClass} onClick={() => setStep((s) => s + 1)}>
             Next

@@ -69,6 +69,11 @@ describe("review queue", () => {
     expect(pickToday([card(1, true), card(2, false)], now, 19, 0)).toHaveLength(1);
     expect(pickToday([card(1, true)], now, 0, 10)).toHaveLength(0);
   });
+  it("puts the teacher's picks first, newest pick first", () => {
+    const picked = (id: number, at: string) => ({ ...card(id, false, "2026-12-07T11:00:00Z"), picked_at: at });
+    const today = pickToday([card(1, false, "2026-12-01T00:00:00Z"), picked(2, "2026-12-07T10:00:00Z"), picked(3, "2026-12-07T11:00:00Z")], now);
+    expect(today.map((c) => c.id)).toEqual(["3", "2", "1"]);
+  });
   it("opens drills for two days", () => {
     expect(drillOpen("2026-12-07", "2026-12-06")).toBe(false);
     expect(drillOpen("2026-12-07", "2026-12-07")).toBe(true);

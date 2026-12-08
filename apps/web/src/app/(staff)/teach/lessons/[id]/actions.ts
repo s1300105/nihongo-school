@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
 
@@ -70,4 +71,34 @@ export async function finishApproval(formData: FormData): Promise<void> {
   if (error) throw new Error(error.message);
   revalidatePath(`/teach/lessons/${lessonId}`);
   revalidatePath("/teach");
+}
+
+/** The teacher picks what students review: expressions of the set and/or one card they write. */
+export async function pickForReview(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const students = formData.getAll("student").map(String);
+  const positions = formData.getAll("position").map(Number).filter((n) => n >= 1 && n <= 8);
+  const front = String(formData.get("front") ?? "").trim();
+  const back = String(formData.get("back") ?? "").trim();
+  if (!students.length || (!positions.length && !front)) redirect(`/teach/lessons/${lessonId}?pick=empty#picks`);
+  const { error } = await s.supabase.rpc("pick_for_review", {
+    p_lesson: lessonId,
+    p_students: students,
+    p_positions: positions,
+    p_front: front || null,
+    p_back: back || null,
+    p_note: String(formData.get("note") ?? "").trim().slice(0, 200) || null,
+  });
+  if (error) redirect(`/teach/lessons/${lessonId}?pick=${error.message.includes("both sides") ? "sides" : "error"}#picks`);
+  revalidatePath(`/teach/lessons/${lessonId}`);
+  redirect(`/teach/lessons/${lessonId}?pick=ok#picks`);
+}
+
+export async function unpickReview(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const { error } = await s.supabase.rpc("unpick_review", { p_card: String(formData.get("cardId")) });
+  if (error) throw new Error(error.message);
+  revalidatePath(`/teach/lessons/${lessonId}`);
 }

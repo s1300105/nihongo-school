@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Mic } from "lucide-react";
+import { Check, MessageSquareQuote, Mic } from "lucide-react";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui";
 import { GRADE_LABELS, type Grade } from "@/lib/fsrs";
@@ -17,9 +17,10 @@ type ReviewCard = {
   source: Source;
   setTitle: string | null;
   lessonNo: number | null;
+  note?: string | null;
 };
 
-const KIND: Record<string, string> = { expression: "Expression", mistake: "Your mistake", listening: "Listening" };
+const KIND: Record<string, string> = { expression: "Expression", mistake: "Your mistake", listening: "Listening", note: "From your teacher" };
 const GRADE_CLASS: Record<Grade, string> = {
   1: "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100",
   2: "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100",
@@ -88,6 +89,11 @@ export function ReviewSession({ cards, introLevel }: { cards: ReviewCard[]; intr
         <div className="jp flex min-h-44 items-center justify-center whitespace-pre-line px-6 py-8 text-center text-2xl">
           {card.kind === "listening" && card.audio && !flipped ? <audio controls src={card.audio} /> : question}
         </div>
+        {card.note ? (
+          <p className="flex items-center justify-center gap-1.5 border-t border-brand-muted/60 bg-brand-soft/60 px-4 py-2 text-sm text-brand-strong">
+            <MessageSquareQuote className="size-4 shrink-0" aria-hidden /> {card.note}
+          </p>
+        ) : null}
         {flipped ? (
           <div className="jp border-t border-emerald-100 bg-emerald-50/70 px-6 py-6 text-center text-xl whitespace-pre-line text-emerald-900">
             {answer}

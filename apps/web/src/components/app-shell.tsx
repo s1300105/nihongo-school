@@ -9,6 +9,7 @@ import {
   House,
   Layers,
   LogOut,
+  Route,
   type LucideIcon,
   Search,
   Settings,
@@ -21,6 +22,7 @@ import { usePathname } from "next/navigation";
 // Icons are named here because server layouts cannot pass components to a client component.
 const ICONS = {
   home: House,
+  roadmap: Route,
   review: Layers,
   progress: ChartLine,
   account: UserRound,

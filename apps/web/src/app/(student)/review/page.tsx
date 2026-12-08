@@ -1,4 +1,4 @@
-import { Layers, PenLine, SpellCheck, TextCursorInput, ThumbsUp } from "lucide-react";
+import { GraduationCap, Layers, MessageSquareText, PenLine, SpellCheck, TextCursorInput, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import type { Session } from "@/lib/auth";
 import { buttonClass, Empty, inputClass, PageHeader } from "@/components/ui";
@@ -13,6 +13,7 @@ import { isWeekend } from "@/lib/week";
 import { submitDiary } from "./actions";
 import { DrillForm } from "./drill-form";
 import { LessonNode, unitColor } from "../roadmap/path-view";
+import { Diff, sensei, TYPE_LABEL } from "./correction";
 import { ReviewSession } from "./review-session";
 import { sourceOf } from "./sources";
 
@@ -25,6 +26,7 @@ type CardRow = {
   front: string;
   back: string;
   fsrs: Record<string, unknown> | null;
+  set_id: string | null;
   mistake_id: string | null;
   expression_position: number | null;
   picked_by: string | null;
@@ -43,12 +45,21 @@ async function toSession(s: Session, rows: CardRow[], rank: string) {
     const { data } = await adminClient().storage.from("set-audio").createSignedUrls(paths, 3600);
     data?.forEach((d, i) => d.signedUrl && (audio[paths[i]] = d.signedUrl));
   }
-  const mistakeIds = rows.map((c) => c.mistake_id).filter((x): x is string => !!x);
-  const [{ data: mistakeRows }, { data: units }] = await Promise.all([
-    mistakeIds.length ? s.supabase.from("mistakes").select("id, source").in("id", mistakeIds) : Promise.resolve({ data: [] as { id: string; source: string }[] }),
+  // Mistakes as the teacher approved them (live: a later edit by the teacher shows here), and the
+  // expressions' example sentences.
+  const mistakeCards = rows.filter((c) => c.mistake_id).map((c) => c.id);
+  const exprSets = [...new Set(rows.filter((c) => c.kind === "expression" && c.set_id).map((c) => c.set_id as string))];
+  const [{ data: details }, { data: units }, { data: exprs }] = await Promise.all([
+    mistakeCards.length ? s.supabase.rpc("review_card_details", { p_cards: mistakeCards }) : Promise.resolve({ data: [] }),
     s.supabase.from("units").select("id, position, lessons").eq("rank", rank).order("position"),
+    exprSets.length
+      ? s.supabase.from("set_expressions").select("set_id, position, expression, reading, meaning_en, example_ja, example_en").in("set_id", exprSets)
+      : Promise.resolve({ data: [] }),
   ]);
-  const mistakeSource = new Map((mistakeRows ?? []).map((m) => [m.id as string, m.source as string]));
+  type Detail = { card_id: string; source: string; said: string; correct: string; type: string; note_en: string; teacher_added: boolean; checked_by: string | null; made_at: string };
+  const detail = new Map(((details ?? []) as Detail[]).map((d) => [d.card_id, d]));
+  type Expr = { set_id: string; position: number; expression: string; reading: string; meaning_en: string; example_ja: string; example_en: string };
+  const expr = new Map(((exprs ?? []) as Expr[]).map((x) => [`${x.set_id}:${x.position}`, x]));
   const offset = new Map<string, number>();
   let before = 0;
   for (const u of units ?? []) {
@@ -64,15 +75,23 @@ async function toSession(s: Session, rows: CardRow[], rank: string) {
       back: c.back,
       reps: Number(c.fsrs?.reps ?? 0),
       audio: audio[`${set?.code}/expr-${c.expression_position}.mp3`],
-      source: sourceOf(c.kind, c.mistake_id ? mistakeSource.get(c.mistake_id) : null, !!c.picked_by),
+      source: sourceOf(c.kind, detail.get(c.id)?.source, !!c.picked_by),
       note: c.picked_by ? c.pick_note : null,
+      mistake: (() => {
+        const d = detail.get(c.id);
+        return d ? { said: d.said, correct: d.correct, type: d.type, note: d.note_en, by: d.checked_by, at: d.made_at, teacherAdded: d.teacher_added } : null;
+      })(),
+      expr: (() => {
+        const x = c.kind === "expression" ? expr.get(`${c.set_id}:${c.expression_position}`) : undefined;
+        return x ? { expression: x.expression, reading: x.reading, meaning: x.meaning_en, exampleJa: x.example_ja, exampleEn: x.example_en } : null;
+      })(),
       setTitle: set?.title ?? null,
       lessonNo: set?.unit_id && offset.has(set.unit_id) && set.unit_lesson ? offset.get(set.unit_id)! + set.unit_lesson : null,
     };
   });
 }
 
-type Mode = "cards" | "fix" | "cloze" | "diary";
+type Mode = "cards" | "fixes" | "fix" | "cloze" | "diary";
 type Correction = { corrected_text: string; corrections: { said: string; correct: string; note_en: string }[]; good_points_en?: string[] };
 
 /**
@@ -127,11 +146,14 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const todayStr = new Intl.DateTimeFormat("en-CA", { timeZone: w.tz }).format(now);
   const open = (drills ?? []).filter((d) => drillOpen(d.available_from, todayStr) && (showDue || d.set_id === chosen!.x.set!.id));
   const fix = open.find((d) => d.kind === "fix");
+  // The teacher's corrections in this set's lessons, as the teacher approved them.
+  const fixes = session.filter((c) => c.mistake);
   const cloze = open.find((d) => d.kind === "cloze");
   const weekend = isWeekend(now, w.tz);
   const hasDiary = weekend || (diary ?? []).length > 0;
   const modes: { id: Mode; label: string; icon: typeof Layers; n?: number }[] = [
     { id: "cards", label: "Cards", icon: Layers, n: session.length },
+    ...(fixes.length ? [{ id: "fixes" as const, label: "Corrections", icon: MessageSquareText, n: fixes.length }] : []),
     ...(fix ? [{ id: "fix" as const, label: "Fix", icon: SpellCheck }] : []),
     ...(cloze ? [{ id: "cloze" as const, label: "Fill in", icon: TextCursorInput }] : []),
     ...(hasDiary ? [{ id: "diary" as const, label: "Diary", icon: PenLine }] : []),
@@ -181,6 +203,8 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
             ) : (
               <Empty>Nothing due. Pick a lesson below.</Empty>
             )
+          ) : mode === "fixes" ? (
+            <Corrections cards={fixes} />
           ) : mode === "fix" && fix ? (
             <DrillForm id={fix.id} kind={fix.kind} items={fix.items} />
           ) : mode === "cloze" && cloze ? (
@@ -279,5 +303,33 @@ function Diary({ weekend, setId, entries }: { weekend: boolean; setId: string; e
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Everything the teacher corrected, side by side: what you said, the correction, the teacher's note. */
+function Corrections({ cards }: { cards: { id: string; mistake?: { said: string; correct: string; type: string; note: string; by: string | null } | null }[] }) {
+  return (
+    <ul className="divide-y divide-stone-100">
+      {cards.map(({ id, mistake: m }) =>
+        m ? (
+          <li key={id} className="grid gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[1fr_1fr]">
+            <div className="jp text-lg">
+              <span className="mb-1 block font-sans text-xs font-medium text-stone-500">You said</span>
+              <Diff from={m.said} to={m.correct} side="from" />
+            </div>
+            <div>
+              <span className="mb-1 flex items-center gap-1.5 text-xs font-medium text-brand-strong">
+                <GraduationCap className="size-3.5" aria-hidden /> {sensei(m.by)}
+                <span className="ml-1 rounded-full bg-stone-100 px-2 py-0.5 font-normal text-stone-600">{TYPE_LABEL[m.type] ?? m.type}</span>
+              </span>
+              <p className="jp text-lg">
+                <Diff from={m.said} to={m.correct} side="to" />
+              </p>
+              {m.note ? <p className="mt-1 text-sm text-stone-600">{m.note}</p> : null}
+            </div>
+          </li>
+        ) : null,
+      )}
+    </ul>
   );
 }

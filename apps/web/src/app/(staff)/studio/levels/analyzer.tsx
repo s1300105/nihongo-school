@@ -24,7 +24,7 @@ const jlptLabel = (n: number | null) => (n ? `N${n}` : "リスト外");
 /** Level research for a draft text: words, kanji and (with AI) grammar, against the set's level. */
 export function LevelAnalyzer({
   initialText = "",
-  initialLevel = "beginner",
+  initialLevel = "n4",
   ownPattern,
   setId,
   compact = false,

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Badge, Card, Empty, IconChip, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
+import { rankName, requirements } from "@/lib/rank";
+import { loadRankProgress } from "@/lib/server/rank";
 import { loadRoadmap } from "@/lib/server/roadmap";
 import { loadThisWeek } from "@/lib/student";
 import { formatDateTime } from "@/lib/week";
@@ -65,7 +67,7 @@ export default async function Home() {
     d.setUTCDate(d.getUTCDate() + i);
     return d.toISOString().slice(0, 10);
   });
-  const [{ data: reviews }, { data: items }, { data: me }] = await Promise.all([
+  const [{ data: reviews }, { data: items }, rank] = await Promise.all([
     s.supabase
       .from("card_reviews")
       .select("reviewed_at, cards!inner(student_id)")
@@ -74,9 +76,10 @@ export default async function Home() {
       .gte("reviewed_at", new Date(Date.parse(`${w.week}T00:00:00Z`) - 86_400_000).toISOString())
       .limit(2000),
     s.supabase.from("student_items").select("status").eq("student_id", s.userId),
-    s.supabase.from("students").select("created_at").eq("id", s.userId).maybeSingle(),
+    loadRankProgress(s),
   ]);
-  const roadmap = await loadRoadmap(s, { level: w.student.level, tz: w.tz, currentWeek: w.week, joinedAt: me?.created_at ?? null });
+  const roadmap = await loadRoadmap(s, { level: w.student.level, tz: w.tz, currentWeek: w.week, since: rank?.since ?? null });
+  const rankReqs = rank ? requirements(rank) : [];
   const reviewedDays = new Set((reviews ?? []).map((r) => dayOf(r.reviewed_at)));
   const reviewWeek = weekDays.map((d) => reviewedDays.has(d));
   const todayIndex = weekDays.indexOf(dayOf(new Date().toISOString()));
@@ -188,7 +191,15 @@ export default async function Home() {
       )}
 
       {roadmap.length > 1 ? (
-        <Card title="Your roadmap" description="One set a week, step by step." action={<Link href="/roadmap" className="link text-sm">See roadmap</Link>}>
+        <Card
+          title={`Your roadmap · Rank ${rankName(w.student.level)}`}
+          description={
+            rank?.next_rank
+              ? `Final test to ${rankName(rank.next_rank)}: ${rankReqs.filter((r) => r.met).length} of ${rankReqs.length} requirements met`
+              : "One set a week, step by step."
+          }
+          action={<Link href="/roadmap" className="link text-sm">See roadmap</Link>}
+        >
           <RoadmapStrip nodes={roadmap} />
         </Card>
       ) : null}

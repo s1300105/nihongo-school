@@ -47,3 +47,23 @@ export async function cancelSubstitute(formData: FormData) {
   if (error) redirect(`/teach?error=${encodeURIComponent(substitutionErrorJa(error.message))}`);
   revalidatePath("/teach");
 }
+
+/** The teacher recommends a student for their rank's final test (or takes the recommendation back). */
+export async function endorseRank(formData: FormData) {
+  const s = await requireArea("teach");
+  const studentId = String(formData.get("studentId"));
+  const lessonId = String(formData.get("lessonId"));
+  if (formData.get("withdraw")) {
+    await s.supabase.from("rank_endorsements").delete().eq("student_id", studentId);
+  } else {
+    const { data: st } = await s.supabase.from("students").select("level").eq("id", studentId).maybeSingle();
+    if (st?.level) {
+      const { error } = await s.supabase.from("rank_endorsements").upsert(
+        { student_id: studentId, rank: st.level, endorsed_by: s.userId, note: String(formData.get("note") ?? "").slice(0, 300) || null },
+        { onConflict: "student_id,rank" },
+      );
+      if (error) throw new Error(error.message);
+    }
+  }
+  revalidatePath(`/teach/lessons/${lessonId}`);
+}

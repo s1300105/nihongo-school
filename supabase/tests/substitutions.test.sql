@@ -13,8 +13,8 @@ insert into ids values
 create function pg_temp.id(n text) returns uuid language sql stable as $$ select id from ids where name = n $$;
 
 insert into public.groups (id, name, level, teacher_id, weekday, start_time, timezone, status) values
-  ('00000000-0000-0000-0000-0000000000a1', 'G1', 'beginner', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active'),
-  ('00000000-0000-0000-0000-0000000000a2', 'G2', 'beginner', pg_temp.id('t3'), 3, '20:00', 'Asia/Tokyo', 'active');
+  ('00000000-0000-0000-0000-0000000000a1', 'G1', 'n4', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active'),
+  ('00000000-0000-0000-0000-0000000000a2', 'G2', 'n4', pg_temp.id('t3'), 3, '20:00', 'Asia/Tokyo', 'active');
 insert into public.group_members (group_id, student_id) values ('00000000-0000-0000-0000-0000000000a1', pg_temp.id('a'));
 insert into public.lessons (id, group_id, starts_at, teacher_id) values
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', now() + interval '2 days', pg_temp.id('t1')),

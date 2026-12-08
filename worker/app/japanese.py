@@ -12,7 +12,7 @@ CONTENT_POS = {"名詞", "動詞", "形容詞", "形容動詞", "副詞", "連�
 SKIP_POS2 = {"固有名詞", "数詞"}
 
 # Highest JLPT number (= easiest level) to the lowest number allowed without a gloss.
-LEVEL_MIN_JLPT = {"intro": 5, "beginner": 4, "intermediate": 3}
+LEVEL_MIN_JLPT = {"n5": 5, "n4": 4, "n3": 3, "n2": 2, "n1": 1}
 
 
 @dataclass(frozen=True)

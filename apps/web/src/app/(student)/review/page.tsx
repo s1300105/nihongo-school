@@ -53,7 +53,7 @@ export default async function ReviewPage() {
           <Empty>No cards due right now. 🎉</Empty>
         ) : (
           <ReviewSession
-            introLevel={w.student?.level === "intro"}
+            introLevel={w.student?.level === "n5"}
             cards={today.map((c) => ({
               id: c.id,
               kind: c.kind,

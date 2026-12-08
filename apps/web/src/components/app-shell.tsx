@@ -13,6 +13,7 @@ import {
   type LucideIcon,
   Search,
   Settings,
+  Trophy,
   UserRound,
   Users,
 } from "lucide-react";
@@ -29,6 +30,7 @@ const ICONS = {
   teach: GraduationCap,
   studio: BookOpen,
   levels: Search,
+  ranks: Trophy,
   lead: ClipboardCheck,
   support: Users,
   admin: Settings,

@@ -31,11 +31,11 @@ select is((select status from public.jobs where dedupe_key = 'k2'), 'done'::publ
 
 -- Weekly lesson creation from groups and set_schedule.
 insert into public.sets (id, code, material_type, level, title, status)
-values ('00000000-0000-0000-0000-000000000101', 'S101', 'dialogue', 'beginner', 'Ryokan', 'published');
+values ('00000000-0000-0000-0000-000000000101', 'S101', 'dialogue', 'n4', 'Ryokan', 'published');
 insert into public.groups (name, level, weekday, start_time, timezone, status)
-values ('G', 'beginner', 3, '20:00', 'Asia/Tokyo', 'active');
+values ('G', 'n4', 3, '20:00', 'Asia/Tokyo', 'active');
 insert into public.set_schedule (level, week_start, set_id)
-select 'beginner', date_trunc('week', d)::date, '00000000-0000-0000-0000-000000000101'
+select 'n4', date_trunc('week', d)::date, '00000000-0000-0000-0000-000000000101'
 from generate_series(now(), now() + interval '9 weeks', interval '1 week') d
 on conflict do nothing;
 

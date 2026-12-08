@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass, Tabs } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
-import { type Level, LEVEL_JLPT, toHiragana } from "@/lib/levels/analyze";
+import { type Level, toHiragana } from "@/lib/levels/analyze";
 import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
 import { LevelAnalyzer } from "./analyzer";
 
@@ -21,7 +21,7 @@ export default async function LevelsPage({ searchParams }: { searchParams: Promi
   const s = await requireArea("studio");
   const tab = TABS.some((t) => t.id === sp.tab) ? sp.tab! : "text";
   const { count: listed } = await s.supabase.from("vocab").select("*", { count: "exact", head: true }).eq("source", "jlpt-waller");
-  const level = (["intro", "beginner", "intermediate"].includes(sp.level ?? "") ? sp.level : "beginner") as Level;
+  const level = (["n5", "n4", "n3", "n2", "n1"].includes(sp.level ?? "") ? sp.level : "n4") as Level;
 
   return (
     <>
@@ -173,8 +173,7 @@ async function ListTab({ s, sp }: { s: S; sp: Search }) {
         ) : null}
       </div>
       <p className="mb-2 text-xs text-stone-500">
-        N{n}・{total.toLocaleString()}件{kind === "vocab" ? "（新聞でよく使われる順）" : ""}。{LEVEL_JLPT.intro === n ? "入門" : LEVEL_JLPT.beginner === n ? "初級" : LEVEL_JLPT.intermediate === n ? "中級" : ""}
-        {[3, 4, 5].includes(n) ? "で新しく出てくる目安のレベルです。" : "は中級より上です。"}
+        N{n}・{total.toLocaleString()}件{kind === "vocab" ? "（新聞でよく使われる順）" : ""}。N{n}ランクで新しく出てくる目安のレベルです。
       </p>
       {body}
       {kind !== "kanji" && total > PAGE ? (

@@ -4,7 +4,7 @@ import { getSession } from "@/lib/auth";
 import { analyzeText } from "@/lib/server/levels";
 import { canOpen } from "@/lib/roles";
 
-const Body = z.object({ text: z.string().min(1).max(20000), level: z.enum(["intro", "beginner", "intermediate"]) });
+const Body = z.object({ text: z.string().min(1).max(20000), level: z.enum(["n5", "n4", "n3", "n2", "n1"]) });
 
 /** Vocabulary and kanji levels of a draft text (studio). */
 export async function POST(request: Request) {

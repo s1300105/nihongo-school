@@ -61,7 +61,7 @@ describe("level analysis", () => {
   });
 
   it("marks words above the level and words not in the list", () => {
-    const a = analyze(tokens, entries, kanji, "beginner");
+    const a = analyze(tokens, entries, kanji, "n4");
     const byLemma = Object.fromEntries(a.words.map((w) => [w.lemma, w]));
     expect(byLemma["大浴場"].status).toBe("unknown"); // matched as one word
     expect(byLemma["預ける"].status).toBe("above"); // N3 at beginner (N4)
@@ -75,12 +75,12 @@ describe("level analysis", () => {
   });
 
   it("treats a level's own words as ok at a higher level", () => {
-    const a = analyze(tokens, entries, kanji, "intermediate");
+    const a = analyze(tokens, entries, kanji, "n3");
     expect(a.words.find((w) => w.lemma === "預ける")?.status).toBe("ok");
   });
 
   it("checks kanji levels", () => {
-    const a = analyze(tokens, entries, kanji, "beginner");
+    const a = analyze(tokens, entries, kanji, "n4");
     const k = Object.fromEntries(a.kanji.map((x) => [x.char, x]));
     expect(k["預"].above).toBe(true);
     expect(k["炬"].above).toBe(true); // not in the list
@@ -89,7 +89,7 @@ describe("level analysis", () => {
   });
 
   it("keeps the whole text in the segments", () => {
-    const a = analyze(tokens, entries, kanji, "beginner");
+    const a = analyze(tokens, entries, kanji, "n4");
     expect(a.segments.map((s) => s.text).join("")).toBe(tokens.map((t) => t.surface).join(""));
     expect(a.segments.find((s) => s.text === "大浴場")?.word).toBe("大浴場|だいよくじょう");
   });
@@ -97,7 +97,7 @@ describe("level analysis", () => {
   it("prefers the usual kana word for kana spellings", () => {
     const kana = [tok("かみ")];
     const list = [entry("紙", "かみ", 5, { variants: ["かみ"] }), entry("神", "かみ", 3, { variants: ["かみ"] })];
-    const a = analyze(kana, list, new Map(), "intro");
+    const a = analyze(kana, list, new Map(), "n5");
     expect(a.words[0].lemma).toBe("紙");
     expect(a.words[0].ambiguous).toBe(true);
   });
@@ -107,7 +107,7 @@ describe("potential forms and punctuation", () => {
   it("finds a potential verb by its plain form", () => {
     const t = [tok("召し上がれ", "動詞", "召し上がれる", "自立"), tok("ます", "助動詞")];
     expect(candidateForms(t)).toContain("召し上がる");
-    const a = analyze(t, [entry("召し上がる", "めしあがる", 4)], new Map(), "beginner");
+    const a = analyze(t, [entry("召し上がる", "めしあがる", 4)], new Map(), "n4");
     expect(a.words[0]).toMatchObject({ lemma: "召し上がる", status: "ok" });
   });
   it("does not build compounds across punctuation", () => {
@@ -121,7 +121,7 @@ describe("katakana loanwords", () => {
   it("treats a run of katakana tokens as one word", () => {
     const t = [tok("チェック"), tok("アウト"), tok("の", "助詞"), tok("後")];
     expect(candidateForms(t)).toContain("チェックアウト");
-    const a = analyze(t, [entry("アウト", "アウト", 3), entry("後", "あと", 5)], new Map(), "beginner");
+    const a = analyze(t, [entry("アウト", "アウト", 3), entry("後", "あと", 5)], new Map(), "n4");
     expect(a.words.find((w) => w.form === "チェックアウト")).toMatchObject({ status: "unknown", katakana: true });
     expect(a.words.some((w) => w.lemma === "アウト")).toBe(false);
   });

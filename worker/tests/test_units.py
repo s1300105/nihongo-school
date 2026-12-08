@@ -76,9 +76,9 @@ def test_furigana_only_where_needed():
 
 
 def test_level_check_flags_words_above_level():
-    report = level_check("荷物を預けてもいいですか。", "beginner", {"荷物": 4, "預ける": 3, "いい": 5}, set())
+    report = level_check("荷物を預けてもいいですか。", "n4", {"荷物": 4, "預ける": 3, "いい": 5}, set())
     assert [w["lemma"] for w in report.above_level] == ["預ける"]
-    allowed = level_check("荷物を預けてもいいですか。", "beginner", {"荷物": 4, "預ける": 3}, {"預ける"})
+    allowed = level_check("荷物を預けてもいいですか。", "n4", {"荷物": 4, "預ける": 3}, {"預ける"})
     assert allowed.above_level == []
 
 

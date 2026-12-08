@@ -29,15 +29,15 @@ select is((select display_name from public.profiles where id = pg_temp.id('a')),
 
 -- Content: one published set, one draft.
 insert into public.sets (id, code, material_type, level, title, status) values
-  ('00000000-0000-0000-0000-000000000001', 'S001', 'dialogue', 'beginner', 'Ryokan check-in', 'published'),
-  ('00000000-0000-0000-0000-000000000002', 'S002', 'news', 'beginner', 'Draft news', 'draft');
+  ('00000000-0000-0000-0000-000000000001', 'S001', 'dialogue', 'n4', 'Ryokan check-in', 'published'),
+  ('00000000-0000-0000-0000-000000000002', 'S002', 'news', 'n4', 'Draft news', 'draft');
 insert into public.set_expressions (set_id, position, expression, reading, meaning_en, example_ja, example_en) values
   ('00000000-0000-0000-0000-000000000001', 1, '予約している', 'よやくしている', 'have a reservation', '予約しています。', 'I have a reservation.'),
   ('00000000-0000-0000-0000-000000000002', 1, '発表', 'はっぴょう', 'announcement', '発表しました。', 'announced');
 
 -- Group G1 (teacher t1) with students a and b; c is in no group.
 insert into public.groups (id, name, level, teacher_id, weekday, start_time, timezone, status)
-values ('00000000-0000-0000-0000-0000000000a1', 'G1', 'beginner', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active');
+values ('00000000-0000-0000-0000-0000000000a1', 'G1', 'n4', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active');
 insert into public.group_members (group_id, student_id) values
   ('00000000-0000-0000-0000-0000000000a1', pg_temp.id('a')),
   ('00000000-0000-0000-0000-0000000000a1', pg_temp.id('b'));
@@ -74,7 +74,7 @@ select is((select count(*)::int from public.practice_messages), 1, 'student sees
 select is((select count(*)::int from public.mistakes), 0, 'student does not see pending mistakes');
 select is((select count(*)::int from public.jobs), 0, 'student does not see jobs');
 select throws_ok(
-  $$ update public.students set level = 'intermediate' where id = auth.uid() $$,
+  $$ update public.students set level = 'n3' where id = auth.uid() $$,
   'P0001', 'only support or admin can change level or status', 'student cannot change their own level');
 select lives_ok(
   $$ update public.students set goal = 'Travel in Japan' where id = auth.uid() $$,

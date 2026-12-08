@@ -181,7 +181,7 @@ def check_level(ctx: Context, payload: dict) -> None:
     min_jlpt = LEVEL_MIN_JLPT[s["level"]]
 
     def needs_ruby(t) -> bool:
-        if s["level"] == "intro":
+        if s["level"] == "n5":
             return True
         jlpt = lookup.get(t.lemma)
         return jlpt is None or jlpt < min_jlpt or t.lemma in allowed

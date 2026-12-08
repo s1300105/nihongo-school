@@ -1,11 +1,11 @@
-import { CheckCircle2, Flag, Route } from "lucide-react";
-import { Card, PageHeader, Stat } from "@/components/ui";
+import { Card, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
+import { rankName } from "@/lib/rank";
+import { loadRankHistory, loadRankProgress } from "@/lib/server/rank";
 import { loadRoadmap } from "@/lib/server/roadmap";
 import { loadThisWeek } from "@/lib/student";
+import { RankLadder, RankRequirements } from "./rank-view";
 import { RoadmapPath } from "./roadmap-view";
-
-const LEVEL_EN: Record<string, string> = { intro: "Intro", beginner: "Beginner", intermediate: "Intermediate" };
 
 export default async function RoadmapPage() {
   const s = await requireSession();
@@ -13,29 +13,32 @@ export default async function RoadmapPage() {
   if (!w.student?.level) {
     return (
       <Card title="Roadmap">
-        <p className="text-sm text-stone-600">Take the level check first: your roadmap follows your level.</p>
+        <p className="text-sm text-stone-600">Take the level check first: your roadmap starts at your rank.</p>
       </Card>
     );
   }
-  const { data: me } = await s.supabase.from("students").select("created_at").eq("id", s.userId).maybeSingle();
-  const nodes = await loadRoadmap(s, { level: w.student.level, tz: w.tz, currentWeek: w.week, joinedAt: me?.created_at ?? null });
-  const past = nodes.filter((n) => n.status === "done" || n.status === "partial" || n.status === "current");
-  const complete = nodes.filter((n) => n.status === "done").length;
-  const steps = past.reduce((a, n) => a + n.doneCount, 0);
+  const [progress, history] = await Promise.all([loadRankProgress(s), loadRankHistory(s)]);
+  const nodes = await loadRoadmap(s, { level: w.student.level, tz: w.tz, currentWeek: w.week, since: progress?.since ?? null });
+  const cleared: Record<string, string> = {};
+  for (const h of history) if (h.from_rank && h.reason === "test") cleared[h.from_rank] = h.created_at;
+  const rank = rankName(w.student.level);
 
   return (
     <>
       <PageHeader
-        eyebrow={`${LEVEL_EN[w.student.level] ?? w.student.level} course`}
+        eyebrow={`Rank ${rank}`}
         title="Your roadmap"
-        description="One set a week: prepare, practise with AI, talk in your lesson, then review. Each set you finish is a step along the way."
+        description="Five ranks, N5 to N1, like the JLPT. Each rank takes months of weekly sets; when you have done the work and your teacher agrees, pass the final test to move up."
       />
-      <div className="grid grid-cols-3 gap-3">
-        <Stat label="Sets completed" value={complete} icon={CheckCircle2} tone="green" hint="All four steps done" />
-        <Stat label="Weeks on the road" value={past.length} icon={Route} tone="brand" hint="Since you started" />
-        <Stat label="Steps done" value={`${steps} / ${past.length * 4}`} icon={Flag} hint="Across those weeks" />
-      </div>
-      <Card title="Week by week" description="Finished sets turn green. Unfinished steps can still be caught up.">
+      <Card>
+        <RankLadder rank={w.student.level} cleared={cleared} />
+      </Card>
+      {progress ? (
+        <Card title={`Road to ${rankName(progress.next_rank) === "—" ? "the top" : rankName(progress.next_rank)}`}>
+          <RankRequirements p={progress} />
+        </Card>
+      ) : null}
+      <Card title={`${rank} sets, week by week`} description="Finished sets turn green. Unfinished steps can still be caught up.">
         <RoadmapPath nodes={nodes} />
       </Card>
     </>

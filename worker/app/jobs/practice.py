@@ -133,7 +133,7 @@ def correct_diary(ctx: Context, payload: dict) -> None:
             ).fetchall()
         name = _student_name(conn, e["student_id"])
     p = Pseudonymizer({str(e["student_id"]): name})
-    level = (st or {}).get("level") or "beginner"
+    level = (st or {}).get("level") or "n4"
     user = (
         f"Level: {LEVEL_LABEL[level]}\nThis week's expressions:\n{expressions_block(exprs) or 'none'}\n\n"
         f"Diary:\n{p.mask(e['text'])}"

@@ -48,7 +48,7 @@ def import_fixtures():
 def create_set(sql, code="S001", status="draft"):
     return sql(
         """insert into public.sets (code, material_type, level, title, status, inputs) values
-           (%s, 'dialogue', 'beginner', 'Ryokan', %s, %s) returning id""",
+           (%s, 'dialogue', 'n4', 'Ryokan', %s, %s) returning id""",
         (
             code,
             status,
@@ -164,7 +164,7 @@ def setup_lesson(sql):
     ken = make_user(sql, "Ken")
     gid = sql(
         """insert into public.groups (name, level, teacher_id, weekday, start_time, timezone, status)
-                 values ('Wed', 'beginner', %s, 3, '20:00', 'Asia/Tokyo', 'active') returning id""",
+                 values ('Wed', 'n4', %s, 3, '20:00', 'Asia/Tokyo', 'active') returning id""",
         (teacher,),
     )[0]["id"]
     for s in (emma, ken):

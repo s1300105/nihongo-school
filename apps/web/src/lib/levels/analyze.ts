@@ -3,11 +3,12 @@
  * Pure functions: tokens come from the tokenizer (lib/server/tokenizer.ts), entries from lookup_vocab().
  */
 
-export type Level = "intro" | "beginner" | "intermediate";
+export type Level = "n5" | "n4" | "n3" | "n2" | "n1";
+export const RANKS: Level[] = ["n5", "n4", "n3", "n2", "n1"];
 
 /** Easiest JLPT level (5 = N5) a word may have and still count as "at the level". */
-export const LEVEL_JLPT: Record<Level, number> = { intro: 5, beginner: 4, intermediate: 3 };
-export const LEVEL_JA: Record<Level, string> = { intro: "入門（N5）", beginner: "初級（N4まで）", intermediate: "中級（N3まで）" };
+export const LEVEL_JLPT: Record<Level, number> = { n5: 5, n4: 4, n3: 3, n2: 2, n1: 1 };
+export const LEVEL_JA: Record<Level, string> = { n5: "N5", n4: "N4（N4まで）", n3: "N3（N3まで）", n2: "N2（N2まで）", n1: "N1（N1まで）" };
 
 export type Token = {
   surface: string;

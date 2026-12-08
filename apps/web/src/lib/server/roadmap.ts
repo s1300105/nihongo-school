@@ -3,11 +3,11 @@ import type { Session } from "@/lib/auth";
 import { addDays, buildRoadmap, type RoadmapSetInfo } from "@/lib/roadmap";
 import { weekStart } from "@/lib/week";
 
-const MAX_PAST_WEEKS = 26;
+const MAX_PAST_WEEKS = 104;
 
-/** The signed-in student's roadmap at their level: from their first week to two weeks ahead. */
-export async function loadRoadmap(s: Session, opts: { level: string; tz: string; currentWeek: string; joinedAt: string | null }) {
-  const joined = opts.joinedAt ? weekStart(new Date(opts.joinedAt), opts.tz) : opts.currentWeek;
+/** The signed-in student's roadmap at their rank: from the week they reached it to two weeks ahead. */
+export async function loadRoadmap(s: Session, opts: { level: string; tz: string; currentWeek: string; since: string | null }) {
+  const joined = opts.since ? weekStart(new Date(opts.since), opts.tz) : opts.currentWeek;
   const earliest = addDays(opts.currentWeek, -7 * MAX_PAST_WEEKS);
   const firstWeek = joined > earliest ? joined : earliest;
   const lastWeek = addDays(opts.currentWeek, 14);

@@ -8,7 +8,7 @@ import { canOpen } from "@/lib/roles";
 
 const Body = z.object({
   text: z.string().min(1).max(8000),
-  level: z.enum(["intro", "beginner", "intermediate"]),
+  level: z.enum(["n5", "n4", "n3", "n2", "n1"]),
   ownPattern: z.string().max(200).optional(),
   setId: z.string().uuid().optional(),
 });

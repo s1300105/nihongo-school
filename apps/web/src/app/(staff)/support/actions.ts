@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireArea } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
 
-const Level = z.enum(["intro", "beginner", "intermediate"]);
+const Level = z.enum(["n5", "n4", "n3", "n2", "n1"]);
 
 export async function updateStudent(formData: FormData) {
   const s = await requireArea("support");

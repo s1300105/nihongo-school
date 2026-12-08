@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
+import { type RankProgress, rankName } from "@/lib/rank";
 import { Badge, Card, Empty, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { MISTAKE_TYPE_JA, STATUS_JA } from "@/lib/labels";
 import { formatDateTime } from "@/lib/week";
+import { endorseRank } from "../../actions";
 import { addMistake, finishApproval, reviewMistake, saveAttendance } from "./actions";
 import { RecordingUpload } from "./recording-upload";
 
@@ -36,6 +38,13 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
       lesson.set_id ? s.supabase.from("set_expressions").select("position, expression, meaning_en").eq("set_id", lesson.set_id).order("position") : Promise.resolve({ data: [] }),
     ]);
   const students = (roster ?? []) as { student_id: string; display_name: string }[];
+  // Each student's progress towards their rank's final test (teachers may read their own students').
+  const ranks = await Promise.all(
+    students.map(async (r) => {
+      const { data } = await s.supabase.rpc("rank_progress", { p_student: r.student_id });
+      return [r.student_id, ((data as RankProgress[] | null) ?? [])[0] ?? null] as const;
+    }),
+  );
   const nameOf = (sid: string) => students.find((r) => r.student_id === sid)?.display_name ?? "（退会）";
   const att = new Map((attendance ?? []).map((a) => [a.student_id, a]));
   const content = brief?.content as Brief | undefined;
@@ -161,6 +170,64 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           })}
           <button className={secondaryButtonClass}>保存</button>
         </form>
+      </Card>
+
+      <Card title="ランク（最終テストへの推薦）" description="時間・セット・覚えた語の条件がそろい、実力も十分だと判断した生徒を推薦してください。推薦がないと最終テストは受けられません。">
+        <div className="-mx-1 overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>生徒</th>
+                <th>ランク</th>
+                <th>期間</th>
+                <th>完了セット</th>
+                <th>覚えた語・文法</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {ranks.map(([sid, p]) => {
+                if (!p) return null;
+                const cell = (v: number, t: number) => (
+                  <span className={v >= t ? "font-medium text-emerald-700" : "text-stone-600"}>
+                    {v} / {t}
+                  </span>
+                );
+                return (
+                  <tr key={sid}>
+                    <td className="font-medium">{nameOf(sid)}</td>
+                    <td>
+                      <Badge tone="blue">{rankName(p.rank)}</Badge>
+                    </td>
+                    <td className="tabular-nums">{cell(p.weeks, p.min_weeks)}週</td>
+                    <td className="tabular-nums">{cell(p.sets_done, p.min_sets)}</td>
+                    <td className="tabular-nums">{cell(p.acquired, p.min_acquired)}</td>
+                    <td className="text-right">
+                      {p.next_rank ? (
+                        <form action={endorseRank} className="inline">
+                          <input type="hidden" name="studentId" value={sid} />
+                          <input type="hidden" name="lessonId" value={id} />
+                          {p.teacher_ok ? (
+                            <>
+                              <Badge tone="green">推薦済み</Badge>{" "}
+                              <button name="withdraw" value="1" className="text-xs text-stone-500 hover:text-stone-800">
+                                取り消す
+                              </button>
+                            </>
+                          ) : (
+                            <button className={secondaryButtonClass}>推薦する</button>
+                          )}
+                        </form>
+                      ) : (
+                        <span className="text-xs text-stone-400">最上位</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </Card>
 
       <Card title="録音">

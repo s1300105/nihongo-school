@@ -4,14 +4,14 @@ select plan(5);
 
 create temp table u as select tests.create_user('trig-student') as id;
 insert into public.sets (id, code, material_type, level, title, status)
-values ('00000000-0000-0000-0000-000000000201', 'S201', 'dialogue', 'beginner', 'T', 'review');
+values ('00000000-0000-0000-0000-000000000201', 'S201', 'dialogue', 'n4', 'T', 'review');
 update public.sets set status = 'approved' where code = 'S201';
 select is((select count(*)::int from public.jobs where type in ('set.tts', 'set.render_pdf')
            and payload ->> 'set_id' = '00000000-0000-0000-0000-000000000201'), 2,
           'approving a set enqueues audio and PDF jobs');
 
 insert into public.groups (id, name, level, weekday, start_time, timezone)
-values ('00000000-0000-0000-0000-000000000202', 'G', 'beginner', 1, '10:00', 'UTC');
+values ('00000000-0000-0000-0000-000000000202', 'G', 'n4', 1, '10:00', 'UTC');
 insert into public.lessons (id, group_id, starts_at)
 values ('00000000-0000-0000-0000-000000000203', '00000000-0000-0000-0000-000000000202', now());
 insert into public.recordings (lesson_id, participant_label, storage_path)

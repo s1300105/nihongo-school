@@ -7,9 +7,11 @@ import json
 from ..runtime import PermanentError
 
 LEVEL_LABEL = {
-    "intro": "intro (absolute beginner, JLPT N5 and below)",
-    "beginner": "beginner (about JLPT N4)",
-    "intermediate": "intermediate (about JLPT N3)",
+    "n5": "intro (absolute beginner, JLPT N5 and below)",
+    "n4": "beginner (about JLPT N4)",
+    "n3": "intermediate (about JLPT N3)",
+    "n2": "upper intermediate (about JLPT N2)",
+    "n1": "advanced (about JLPT N1)",
 }
 
 

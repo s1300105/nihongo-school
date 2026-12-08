@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth";
 import { drillOpen } from "@/lib/review-queue";
 import { fallbackPack, type ReviewPack, type SetExpression } from "@/lib/review-pack";
 import { adminClient } from "@/lib/server/admin";
+import { RANKS, rankName } from "@/lib/rank";
 import { loadPath } from "@/lib/server/path";
 import { loadRankProgress } from "@/lib/server/rank";
 import { loadThisWeek } from "@/lib/student";
@@ -13,6 +14,7 @@ import { LessonNode, unitColor } from "../roadmap/path-view";
 import { submitDiary } from "./actions";
 import { DrillForm } from "./drill-form";
 import { LessonReview, type Mistake, type Phrase, type TeacherCard } from "./lesson-review";
+import { ReviewPicker } from "./review-picker";
 
 type Mode = "review" | "fix" | "cloze" | "diary";
 type Correction = { corrected_text: string; corrections: { said: string; correct: string; note_en: string }[]; good_points_en?: string[] };
@@ -24,21 +26,20 @@ type Detail = { card_id: string; said: string; correct: string; type: string; no
  * teacher's corrections, a quiz and the results. It opens on the lesson done last; the row of lessons
  * at the bottom switches to another.
  */
-export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ lesson?: string; mode?: string }> }) {
+export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ lesson?: string; mode?: string; rank?: string; unit?: string }> }) {
   const sp = await searchParams;
   const s = await requireSession();
   const w = await loadThisWeek(s);
   const rank = w.student?.level ?? "n5";
   const now = new Date();
   const progress = await loadRankProgress(s);
-  const [units, { data: mine }, { data: drills }, { data: diary }] = await Promise.all([
-    loadPath(s, { rank, tz: w.tz, currentWeek: w.week, since: progress?.since ?? null }),
+  const [{ data: mine }, { data: drills }, { data: diary }] = await Promise.all([
     s.supabase.from("cards").select("set_id, due_at").eq("student_id", s.userId).not("set_id", "is", null).limit(5000),
     s.supabase.from("drills").select("id, kind, items, available_from, set_id").is("completed_at", null),
     s.supabase.from("diary_entries").select("id, text, correction, created_at").order("created_at", { ascending: false }).limit(3),
   ]);
 
-  // Cards per set, and the path's lessons that have any, in path order.
+  // Cards per set.
   const count = new Map<string, { total: number; due: number }>();
   for (const c of mine ?? []) {
     const v = count.get(c.set_id as string) ?? { total: 0, due: 0 };
@@ -46,11 +47,31 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     if (new Date(c.due_at as string) <= now) v.due++;
     count.set(c.set_id as string, v);
   }
-  const lessons = units.flatMap((u) => u.items.map((x) => ({ x, u }))).filter(({ x }) => x.set && count.has(x.set.id));
-  // The lesson done last: the latest week that has started, preferring one the student has worked on.
-  const past = lessons.filter(({ x }) => x.week && x.week <= w.week).sort((a, b) => b.x.week!.localeCompare(a.x.week!));
-  const last = past.find(({ x }) => x.doneCount > 0) ?? past[0] ?? lessons.at(-1);
-  const chosen = lessons.find(({ x }) => x.set!.code === sp.lesson) ?? last ?? null;
+  // Ranks the student has been through (and the current one); each rank's path, loaded once.
+  const doneRanks = RANKS.slice(0, RANKS.indexOf(rank as (typeof RANKS)[number]) + 1) as string[];
+  const paths = new Map<string, ReturnType<typeof loadPath>>();
+  const pathFor = (r: string) => {
+    if (!paths.has(r)) paths.set(r, loadPath(s, { rank: r, tz: w.tz, currentWeek: w.week, since: r === rank ? (progress?.since ?? null) : null }));
+    return paths.get(r)!;
+  };
+  const withCards = (units: Awaited<ReturnType<typeof loadPath>>) =>
+    units.flatMap((u) => u.items.map((x) => ({ x, u }))).filter(({ x }) => x.set && count.has(x.set.id));
+
+  // The lesson to review: the one asked for, else the one done last at the current rank (the latest week that
+  // has started, preferring one the student has worked on).
+  const current = withCards(await pathFor(rank));
+  const past = current.filter(({ x }) => x.week && x.week <= w.week).sort((a, b) => b.x.week!.localeCompare(a.x.week!));
+  const last = past.find(({ x }) => x.doneCount > 0) ?? past[0] ?? current.at(-1);
+  let chosen = sp.lesson ? current.find(({ x }) => x.set!.code === sp.lesson) : undefined;
+  let chosenRank = rank;
+  if (sp.lesson && !chosen) {
+    const { data: asked } = await s.supabase.from("sets").select("level").eq("code", sp.lesson).maybeSingle();
+    if (asked && doneRanks.includes(asked.level)) {
+      chosen = withCards(await pathFor(asked.level)).find(({ x }) => x.set!.code === sp.lesson);
+      if (chosen) chosenRank = asked.level;
+    }
+  }
+  chosen ??= last ?? undefined;
 
   if (!chosen) {
     return (
@@ -61,6 +82,16 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     );
   }
   const set = chosen.x.set!;
+  // The "other lessons" row: a rank and a unit, chosen in the menus.
+  const pickRank = sp.rank && doneRanks.includes(sp.rank) ? sp.rank : chosenRank;
+  const pickUnits = await pathFor(pickRank);
+  const unitHas = (u: (typeof pickUnits)[number]) => u.items.some((x) => x.set && count.has(x.set.id));
+  const pickUnit =
+    pickUnits.find((u) => u.id === sp.unit) ??
+    (pickRank === chosenRank ? pickUnits.find((u) => u.id === chosen.u.id) : undefined) ??
+    pickUnits.find(unitHas) ??
+    pickUnits[0];
+  const lessons = (pickUnit?.items ?? []).filter((x) => x.set && count.has(x.set.id)).map((x) => ({ x, u: pickUnit! }));
   const [{ data: exprs }, { data: grammar }, { data: packRow }, { data: cardRows }] = await Promise.all([
     s.supabase.from("set_expressions").select("position, expression, reading, meaning_en, example_ja, example_en").eq("set_id", set.id).order("position"),
     s.supabase.from("set_grammar").select("pattern, explanation_en, examples").eq("set_id", set.id).maybeSingle(),
@@ -116,7 +147,8 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     ...(weekend || (diary ?? []).length ? [{ id: "diary" as const, label: "Diary", icon: PenLine }] : []),
   ];
   const mode: Mode = modes.some((m) => m.id === sp.mode) ? (sp.mode as Mode) : "review";
-  const href = (lesson: string, m: Mode = "review") => `/review?lesson=${lesson}${m === "review" ? "" : `&mode=${m}`}`;
+  const keep = `${sp.rank ? `&rank=${pickRank}` : ""}${sp.unit && pickUnit ? `&unit=${pickUnit.id}` : ""}`;
+  const href = (lesson: string, m: Mode = "review") => `/review?lesson=${lesson}${m === "review" ? "" : `&mode=${m}`}${keep}`;
 
   return (
     <>
@@ -170,20 +202,30 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       </section>
 
       <section aria-labelledby="other-lessons">
-        <h2 id="other-lessons" className="mb-3 text-base font-semibold tracking-tight">
-          Other lessons
-        </h2>
-        <ol className="-mx-1 flex snap-x gap-3 overflow-x-auto px-2 pt-2 pb-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="other-lessons" className="text-base font-semibold tracking-tight">
+            Other lessons
+          </h2>
+          <ReviewPicker
+            lesson={set.code}
+            rank={pickRank}
+            ranks={doneRanks.map((r) => ({ id: r, label: rankName(r) }))}
+            unit={pickUnit?.id ?? ""}
+            units={pickUnits.map((u) => ({ id: u.id, label: u.extra ? "More sets" : `Unit ${u.position} · ${u.title}`, empty: !unitHas(u) }))}
+          />
+        </div>
+        {lessons.length ? null : <Empty icon={BookOpenCheck}>No lessons to review in this unit yet.</Empty>}
+        <ol className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
           {lessons.map(({ x, u }) => {
             const c = count.get(x.set!.id)!;
             const on = chosen.x.key === x.key;
             return (
-              <li key={x.key} className="snap-start">
+              <li key={x.key}>
                 <Link
-                  href={href(x.set!.code)}
+                  href={`/review?lesson=${x.set!.code}&rank=${pickRank}&unit=${pickUnit!.id}`}
                   scroll={false}
                   aria-current={on ? "page" : undefined}
-                  className={`relative flex w-60 items-center gap-3 rounded-2xl border bg-white p-3 pr-4 transition ${
+                  className={`relative flex w-full items-center gap-3 rounded-2xl border bg-white p-3 pr-4 transition ${
                     on ? "border-brand ring-2 ring-brand/20" : "border-stone-200/80 shadow-[var(--shadow-card)] hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
                   }`}
                 >

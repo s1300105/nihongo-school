@@ -10,7 +10,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
     .eq("student_id", s.userId)
     .lte("due_at", new Date().toISOString());
   const nav: NavItem[] = [
-    { href: "/home", label: "This week", icon: "home" },
+    { href: "/home", label: "Home", icon: "home" },
     { href: "/review", label: "Review", icon: "review", badge: due ?? 0 },
     { href: "/progress", label: "Progress", icon: "progress" },
     { href: "/account", label: "Account", icon: "account" },

@@ -20,7 +20,7 @@ export function Card({
   return (
     <section className={`rounded-[var(--radius-card)] border border-stone-200/80 bg-white shadow-[var(--shadow-card)] ${padded ? "p-5 sm:p-6" : ""} ${className}`}>
       {title || action ? (
-        <div className="mb-4 flex items-start justify-between gap-3">
+        <div className={`mb-4 flex items-start justify-between gap-3 ${padded ? "" : "px-5 pt-5 sm:px-6 sm:pt-6"}`}>
           <div>
             {title ? <h2 className="text-base font-semibold tracking-tight text-stone-900">{title}</h2> : null}
             {description ? <p className="mt-0.5 text-sm text-stone-500">{description}</p> : null}

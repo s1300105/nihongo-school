@@ -10,7 +10,17 @@ from app.runtime import HANDLERS, run_once
 from tools.import_dictionary import main as import_main
 
 from .conftest import DB_URL
-from .fakes import CARDS_DRILLS, DIARY, GRAMMAR_TAGS, PRACTICE_SUMMARY, WEEKLY, dialogue_set, lesson_brief, mistake_list
+from .fakes import (
+    CARDS_DRILLS,
+    DIARY,
+    GRAMMAR_TAGS,
+    PRACTICE_SUMMARY,
+    WEEKLY,
+    dialogue_set,
+    lesson_brief,
+    mistake_list,
+    review_pack,
+)
 
 FIXTURES = __import__("app.config", fromlist=["REPO_ROOT"]).REPO_ROOT / "data" / "fixtures"
 
@@ -48,7 +58,7 @@ def import_fixtures():
 def create_set(sql, code="S001", status="draft"):
     return sql(
         """insert into public.sets (code, material_type, level, title, status, inputs) values
-           (%s, 'dialogue', 'beginner', 'Ryokan', %s, %s) returning id""",
+           (%s, 'dialogue', 'n4', 'Ryokan', %s, %s) returning id""",
         (
             code,
             status,
@@ -164,7 +174,7 @@ def setup_lesson(sql):
     ken = make_user(sql, "Ken")
     gid = sql(
         """insert into public.groups (name, level, teacher_id, weekday, start_time, timezone, status)
-                 values ('Wed', 'beginner', %s, 3, '20:00', 'Asia/Tokyo', 'active') returning id""",
+                 values ('Wed', 'n4', %s, 3, '20:00', 'Asia/Tokyo', 'active') returning id""",
         (teacher,),
     )[0]["id"]
     for s in (emma, ken):
@@ -251,6 +261,56 @@ def test_lesson_pipeline_brief_recordings_analysis_approval_cards(db, sql, ctx, 
     assert sql("select count(*) as n from public.cards where student_id = %s", (t["emma"],))[0]["n"] == 9
 
 
+def test_live_for_a_unit_uses_bookings_and_the_unit_sets(db, sql, ctx, client):
+    t = setup_lesson(sql)
+    client.responses.update({"lesson_brief": lesson_brief, "mistake_list": mistake_list, "cards_drills": CARDS_DRILLS})
+    unit = sql(
+        """insert into public.units (rank, position, title, goal, lessons)
+           select level, (select coalesce(max(position), 0) + 1 from public.units u where u.rank = s.level),
+                  'At the hotel', 'Check in and ask about the room.', 1
+           from public.sets s where id = %s
+           returning id""",
+        (t["set"],),
+    )[0]["id"]
+    sql("update public.sets set unit_id = %s, unit_lesson = 1 where id = %s", (unit, t["set"]))
+    live = sql(
+        """insert into public.lessons (group_id, unit_id, starts_at, teacher_id, status)
+           values (null, %s, now() + interval '20 hours', %s, 'scheduled') returning id""",
+        (unit, t["teacher"]),
+    )[0]["id"]
+    # Only Emma booked the Live (Ken is in the group, not in this lesson).
+    sql(
+        "insert into public.lesson_bookings (lesson_id, student_id, unit_id) values (%s, %s, %s)",
+        (live, t["emma"], unit),
+    )
+    sql("delete from public.lessons where id = %s", (t["lesson"],))
+
+    assert sql("select public.cron_enqueue_briefs() as n")[0]["n"] == 1
+    drain(ctx)
+    brief = sql("select content from public.lesson_briefs where lesson_id = %s", (live,))[0]["content"]
+    assert {s["student_id"] for s in brief["students"]} == {t["emma"]}
+    assert "This unit's expressions" in client.calls[0]["messages"][0]["content"]
+
+    sql("update public.lessons set status = 'held' where id = %s", (live,))
+    path = f"lessons/{live}/emma.txt"
+    ctx.storage.upload("recordings", path, "大浴場がどこ\n予約するです".encode(), "text/plain")
+    sql(
+        "insert into public.recordings (lesson_id, student_id, participant_label, storage_path) values (%s,%s,%s,%s)",
+        (live, t["emma"], "emma", path),
+    )
+    drain(ctx)
+    assert sql("select status from public.lessons where id = %s", (live,))[0]["status"] == "awaiting_approval"
+    assert sql("select attended from public.lesson_attendance where lesson_id = %s", (live,))[0]["attended"]
+
+    sql("update public.mistakes set status = 'approved' where source_id = %s", (live,))
+    sql("select public.finish_lesson_approval(%s)", (live,))
+    drain(ctx)
+    cards = sql("select kind, set_id, lesson_id from public.cards where student_id = %s", (t["emma"],))
+    assert cards and all(c["kind"] == "mistake" and c["lesson_id"] == live and c["set_id"] is None for c in cards)
+    drills = sql("select lesson_id from public.drills where student_id = %s", (t["emma"],))
+    assert len(drills) == 2 and all(d["lesson_id"] == live for d in drills)
+
+
 def test_practice_summary_saves_auto_mistakes_and_correct_uses(db, sql, ctx, client):
     t = setup_lesson(sql)
     client.responses["practice_summary"] = PRACTICE_SUMMARY
@@ -269,6 +329,9 @@ def test_practice_summary_saves_auto_mistakes_and_correct_uses(db, sql, ctx, cli
     assert s["tip_en"] and len(s["mistake_ids"]) == 1
     assert "Emma" not in client.calls[0]["messages"][0]["content"]
     assert sql("select status from public.mistakes where source = 'practice'")[0]["status"] == "auto"
+    # The set's review opens right after practice: a card per expression and one for the mistake.
+    cards = sql("select kind, count(*) as n from public.cards where student_id = %s group by kind", (t["emma"],))
+    assert {r["kind"]: r["n"] for r in cards} == {"expression": 8, "mistake": 1}
     assert (
         sql("select count(*) as n from public.student_items where student_id = %s and correct_uses = 1", (t["emma"],))[
             0
@@ -419,3 +482,26 @@ def test_import_levels_from_public_data(db, sql, tmp_path):
     files = write_sql(tmp_path)
     assert files and max(f.stat().st_size for f in files) < 200_000
     assert files[0].read_text(encoding="utf-8").startswith("insert into public.vocab")
+
+
+def test_review_pack_on_approval(db, sql, ctx, client):
+    client.responses.update({"review_pack": review_pack()})
+    set_id = create_set(sql, status="review")
+    from .fakes import EXPRESSIONS
+
+    for i, e in enumerate(EXPRESSIONS, start=1):
+        sql(
+            """insert into public.set_expressions (set_id, position, expression, reading, meaning_en, example_ja,
+               example_en) values (%s, %s, %s, %s, %s, %s, %s)""",
+            (set_id, i, *e),
+        )
+    sql("update public.sets set status = 'approved' where id = %s", (set_id,))
+    assert run_once(ctx, ["set.review_pack"])
+    assert job_rows(sql, "set.review_pack")[0]["status"] == "done"
+    pack = sql("select content, prompt_version from public.review_packs where set_id = %s", (set_id,))[0]
+    assert pack["prompt_version"] == "set.review_pack/v1"
+    c = pack["content"]
+    assert [e["position"] for e in c["expressions"]] == list(range(1, 9))  # the unknown position is dropped
+    assert len(c["grammar_drill"]) == 1  # the drill with a wrong answer index is dropped
+    assert [q["kind"] for q in c["quiz"]] == ["choose", "order"]  # broken order and duplicate choices dropped
+    assert "予約している" in client.calls[-1]["messages"][0]["content"]

@@ -9,9 +9,11 @@ import {
   House,
   Layers,
   LogOut,
+  Route,
   type LucideIcon,
   Search,
   Settings,
+  Trophy,
   UserRound,
   Users,
 } from "lucide-react";
@@ -21,12 +23,14 @@ import { usePathname } from "next/navigation";
 // Icons are named here because server layouts cannot pass components to a client component.
 const ICONS = {
   home: House,
+  roadmap: Route,
   review: Layers,
   progress: ChartLine,
   account: UserRound,
   teach: GraduationCap,
   studio: BookOpen,
   levels: Search,
+  ranks: Trophy,
   lead: ClipboardCheck,
   support: Users,
   admin: Settings,

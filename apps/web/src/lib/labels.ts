@@ -25,4 +25,4 @@ export const MISTAKE_TYPE_JA: Record<string, string> = {
   other: "その他",
 };
 
-export const LEVEL_JA: Record<string, string> = { intro: "入門", beginner: "初級", intermediate: "中級" };
+export const LEVEL_JA: Record<string, string> = { n5: "N5", n4: "N4", n3: "N3", n2: "N2", n1: "N1" };

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
 
@@ -70,4 +71,57 @@ export async function finishApproval(formData: FormData): Promise<void> {
   if (error) throw new Error(error.message);
   revalidatePath(`/teach/lessons/${lessonId}`);
   revalidatePath("/teach");
+}
+
+/** The teacher picks what students review: expressions of the set and/or one card they write. */
+export async function pickForReview(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const students = formData.getAll("student").map(String);
+  // Expressions as "set:position": a Live picks from every set of its unit, one call per set.
+  const bySet = new Map<string, number[]>();
+  for (const v of formData.getAll("expr").map(String)) {
+    const [set, pos] = v.split(":");
+    const n = Number(pos);
+    if (/^[0-9a-f-]{36}$/.test(set) && n >= 1 && n <= 8) bySet.set(set, [...(bySet.get(set) ?? []), n]);
+  }
+  const front = String(formData.get("front") ?? "").trim();
+  const back = String(formData.get("back") ?? "").trim();
+  if (!students.length || (!bySet.size && !front)) redirect(`/teach/lessons/${lessonId}?pick=empty#picks`);
+  const note = String(formData.get("note") ?? "").trim().slice(0, 200) || null;
+  const calls: [string | null, number[]][] = bySet.size ? [...bySet] : [[null, []]];
+  for (const [i, [set, positions]] of calls.entries()) {
+    const { error } = await s.supabase.rpc("pick_for_review", {
+      p_lesson: lessonId,
+      p_students: students,
+      p_positions: positions,
+      // The written card goes with the first call only.
+      p_front: i === 0 ? front || null : null,
+      p_back: i === 0 ? back || null : null,
+      p_note: note,
+      p_set: set,
+    });
+    if (error) redirect(`/teach/lessons/${lessonId}?pick=${error.message.includes("both sides") ? "sides" : "error"}#picks`);
+  }
+  revalidatePath(`/teach/lessons/${lessonId}`);
+  redirect(`/teach/lessons/${lessonId}?pick=ok#picks`);
+}
+
+/** A Live's meeting link (a group lesson uses its group's). */
+export async function saveMeetingUrl(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const url = String(formData.get("url") ?? "").trim();
+  if (url && !url.startsWith("https://")) redirect(`/teach/lessons/${lessonId}`);
+  const { error } = await s.supabase.from("lessons").update({ meeting_url: url || null }).eq("id", lessonId).is("group_id", null);
+  if (error) throw new Error(error.message);
+  revalidatePath(`/teach/lessons/${lessonId}`);
+}
+
+export async function unpickReview(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const { error } = await s.supabase.rpc("unpick_review", { p_card: String(formData.get("cardId")) });
+  if (error) throw new Error(error.message);
+  revalidatePath(`/teach/lessons/${lessonId}`);
 }

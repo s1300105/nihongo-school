@@ -24,11 +24,13 @@ export default async function NewSetPage() {
         <form action={createSet} className="space-y-4 text-sm">
           <div className="grid gap-3 md:grid-cols-3">
             <label>
-              レベル
-              <select name="level" className={inputClass} defaultValue="beginner">
-                <option value="intro">入門</option>
-                <option value="beginner">初級</option>
-                <option value="intermediate">中級</option>
+              ランク
+              <select name="level" className={inputClass} defaultValue="n4">
+                <option value="n5">N5</option>
+                <option value="n4">N4</option>
+                <option value="n3">N3</option>
+                <option value="n2">N2</option>
+                <option value="n1">N1</option>
               </select>
             </label>
             <label className="md:col-span-2">
@@ -42,7 +44,7 @@ export default async function NewSetPage() {
             <textarea name="notes" rows={2} className={inputClass} />
           </label>
           <button className={buttonClass}>作成してAIで生成</button>
-          <p className="text-xs text-stone-500">生成には1〜2分かかります。終わると自動で語彙・文法レベルのチェックが走ります。</p>
+          <p className="text-xs text-stone-500">生成：約1〜2分</p>
         </form>
       </Card>
     </>

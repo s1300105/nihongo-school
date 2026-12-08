@@ -19,6 +19,7 @@ SCHEMA_NAMES = [
     "cards_drills",
     "diary_correction",
     "weekly_report",
+    "review_pack",
 ]
 
 
@@ -279,3 +280,75 @@ WEEKLY = {
     "encouragement_en": "Keep going.",
     "next_goal_en": "Use 預ける once in conversation.",
 }
+
+
+def review_pack() -> dict:
+    ex = [{"ja": f"例文{i}です。", "en": f"Example {i}."} for i in range(3)]
+    return {
+        "expressions": [
+            {
+                "position": p,
+                "examples": ex,
+                "related": [{"ja": "予約", "en": "reservation"}],
+                "nuance_en": "Polite.",
+                "variant_ja": "",
+            }
+            for p in range(1, 9)
+        ]
+        + [{"position": 12, "examples": ex, "related": [], "nuance_en": "", "variant_ja": ""}],  # not in the set
+        "grammar_drill": [
+            {
+                "ja_with_blank": "写真を撮って＿＿。",
+                "choices": ["もいいですか", "もいいです", "ください"],
+                "answer": 0,
+                "en": "May I take a photo?",
+            },
+            {"ja_with_blank": "座って＿＿。", "choices": ["もいいですか"], "answer": 3, "en": "bad answer index"},
+        ],
+        "quiz": [
+            {
+                "kind": "choose",
+                "prompt_en": "At the front desk.",
+                "ja": "予約しています。",
+                "ja_with_blank": "",
+                "chunks": [],
+                "choices": ["予約しています。", "予約します。", "予約でした。"],
+                "answer": 0,
+                "explanation_en": "Ongoing state.",
+                "expression_position": 1,
+            },
+            {
+                "kind": "order",
+                "prompt_en": "Until 10.",
+                "ja": "10時までです。",
+                "ja_with_blank": "",
+                "chunks": ["10時", "まで", "です。"],
+                "choices": [],
+                "answer": -1,
+                "explanation_en": "まで = until.",
+                "expression_position": 4,
+            },
+            {
+                "kind": "order",
+                "prompt_en": "Broken.",
+                "ja": "10時までです。",
+                "ja_with_blank": "",
+                "chunks": ["10時", "から"],
+                "choices": [],
+                "answer": -1,
+                "explanation_en": "",
+                "expression_position": 4,
+            },
+            {
+                "kind": "listen",
+                "prompt_en": "",
+                "ja": "大浴場はどこですか。",
+                "ja_with_blank": "",
+                "chunks": [],
+                "choices": ["Where is the bath?", "Where is the bath?"],
+                "answer": 0,
+                "explanation_en": "",
+                "expression_position": 8,
+            },
+        ],
+    }

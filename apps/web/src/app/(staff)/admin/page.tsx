@@ -52,7 +52,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHeader title="管理" description="AIの費用、処理の状態、スタッフの権限、講師への支払いを管理します。" />
+      <PageHeader title="管理" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card title="AI費用（今日・UTC）">
           <div className={`text-3xl font-bold ${today > dailyCap * 0.8 ? "text-red-700" : ""}`}>${today.toFixed(2)}</div>
@@ -162,7 +162,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <button className={secondaryButtonClass}>付与</button>
           </form>
         ))}
-        <p className="mt-2 text-xs text-stone-500">権限の変更は、その人が次にログインしたとき（またはトークン更新時、最長1時間）に反映されます。</p>
+        <p className="mt-2 text-xs text-stone-500">反映は次回ログイン時</p>
       </Card>
 
       <Card title="講師の契約">

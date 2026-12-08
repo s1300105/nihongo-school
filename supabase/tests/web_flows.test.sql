@@ -14,9 +14,9 @@ insert into ids values
 create function pg_temp.id(n text) returns uuid language sql stable as $$ select id from ids where name = n $$;
 
 insert into public.sets (id, code, material_type, level, title, status)
-values ('00000000-0000-0000-0000-000000000001', 'S001', 'dialogue', 'beginner', 'Ryokan', 'published');
+values ('00000000-0000-0000-0000-000000000001', 'S001', 'dialogue', 'n4', 'Ryokan', 'published');
 insert into public.groups (id, name, level, teacher_id, weekday, start_time, timezone, status)
-values ('00000000-0000-0000-0000-0000000000a1', 'G1', 'beginner', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active');
+values ('00000000-0000-0000-0000-0000000000a1', 'G1', 'n4', pg_temp.id('t1'), 3, '20:00', 'Asia/Tokyo', 'active');
 insert into public.group_members (group_id, student_id) values ('00000000-0000-0000-0000-0000000000a1', pg_temp.id('a'));
 insert into public.lessons (id, group_id, set_id, starts_at, teacher_id, status) values
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1',
@@ -71,7 +71,7 @@ select tests.logout();
 
 -- Support (level, groups)
 select tests.login(pg_temp.id('support'));
-select lives_ok($$ update public.students set level = 'intermediate' where id = (select id from ids where name = 'b') $$,
+select lives_ok($$ update public.students set level = 'n3' where id = (select id from ids where name = 'b') $$,
                 'support changes a level');
 select lives_ok($$ insert into public.group_members (group_id, student_id)
                    values ('00000000-0000-0000-0000-0000000000a1', (select id from ids where name = 'b')) $$,
@@ -81,7 +81,7 @@ select tests.logout();
 -- Content creator (new draft set and schedule)
 select tests.login(pg_temp.id('creator'));
 select lives_ok($$ insert into public.sets (code, material_type, level, title, created_by)
-                   values ('S002', 'news', 'beginner', 'News', auth.uid()) $$, 'content creator creates a draft set');
+                   values ('S002', 'news', 'n4', 'News', auth.uid()) $$, 'content creator creates a draft set');
 select tests.logout();
 
 -- Admin (roles, failed job retry)

@@ -1,4 +1,4 @@
-"""Material jobs: set.generate, set.level_check, set.tts, set.render_pdf, set.publish."""
+"""Material jobs: set.generate, set.level_check, set.tts, set.render_pdf, set.publish, set.review_pack."""
 
 from __future__ import annotations
 
@@ -49,6 +49,11 @@ def build_generate_message(s: dict, taught: list[str]) -> str:
         ]
     else:
         lines.append(f"Inputs: {dumps(i)}")
+    unit = i.get("unit") or {}
+    if unit.get("goal"):
+        lines.append(f"Unit: {unit.get('title', '')}. Goal: {unit['goal']}")
+        if unit.get("focus"):
+            lines.append("Unit focus: " + ", ".join(unit["focus"]))
     lines.append("Expressions already taught (do not use as one of the 8): " + ("、".join(taught) or "none"))
     if i.get("notes"):
         lines.append(f"Notes from the editor: {i['notes']}")
@@ -181,7 +186,7 @@ def check_level(ctx: Context, payload: dict) -> None:
     min_jlpt = LEVEL_MIN_JLPT[s["level"]]
 
     def needs_ruby(t) -> bool:
-        if s["level"] == "intro":
+        if s["level"] == "n5":
             return True
         jlpt = lookup.get(t.lemma)
         return jlpt is None or jlpt < min_jlpt or t.lemma in allowed
@@ -299,4 +304,71 @@ def publish(ctx: Context, payload: dict) -> None:
             """update public.grammar g set first_set_id = %s from public.set_grammar sg
                where sg.set_id = %s and sg.grammar_id = g.id and g.first_set_id is null""",
             (set_id, set_id),
+        )
+
+
+def build_review_message(s: dict, exprs: list[dict], grammar: dict | None, intro: str | None) -> str:
+    i = s["inputs"] or {}
+    lines = [
+        f"Level: {LEVEL_LABEL[s['level']]}",
+        f"Title: {s['title']}",
+        f"Scene: {i.get('scene') or intro or ''}",
+        "Expressions:",
+    ]
+    lines += [
+        f"{e['position']}. {e['expression']}（{e['reading']}） = {e['meaning_en']} / example: {e['example_ja']}"
+        for e in exprs
+    ]
+    if grammar:
+        lines.append(f"Grammar point: {grammar['pattern']} — {grammar['explanation_en']}")
+    return "\n".join(lines)
+
+
+def clean_review_pack(data: dict, positions: set[int]) -> dict:
+    """Keeps the parts of a review pack that are usable: known expressions, and quiz items whose answer fits."""
+    exprs = [e for e in data.get("expressions", []) if e.get("position") in positions]
+    drill = [d for d in data.get("grammar_drill", []) if 0 <= d.get("answer", -1) < len(d.get("choices", []))]
+    quiz = []
+    for q in data.get("quiz", []):
+        if q["kind"] == "order":
+            if 2 <= len(q["chunks"]) <= 8 and "".join(q["chunks"]).replace(" ", "") == q["ja"].replace(" ", ""):
+                quiz.append({**q, "choices": [], "answer": -1})
+        elif 0 <= q["answer"] < len(q["choices"]) and len(set(q["choices"])) == len(q["choices"]) >= 2:
+            quiz.append({**q, "chunks": []})
+    return {"expressions": exprs, "grammar_drill": drill, "quiz": quiz}
+
+
+@job("set.review_pack")
+def review_pack(ctx: Context, payload: dict) -> None:
+    """After a set is approved: extra examples, related words, nuance, a grammar drill and a quiz for review."""
+    set_id = payload["set_id"]
+    with transaction(ctx.db) as conn:
+        s = _set_row(conn, set_id)
+        if s["status"] not in ("approved", "published"):
+            raise PermanentError("only approved or published sets get a review pack")
+        exprs = conn.execute(
+            """select position, expression, reading, meaning_en, example_ja from public.set_expressions
+               where set_id = %s order by position""",
+            (set_id,),
+        ).fetchall()
+        grammar = conn.execute(
+            "select pattern, explanation_en from public.set_grammar where set_id = %s", (set_id,)
+        ).fetchone()
+        content = conn.execute("select intro_en from public.set_contents where set_id = %s", (set_id,)).fetchone()
+    if not exprs:
+        raise PermanentError("the set has no expressions")
+    prompt = load_prompt("set.review_pack", prompts_dir=ctx.settings.prompts_dir)
+    result = ctx.ai.run(
+        job_type="set.review_pack",
+        prompt=prompt,
+        user=build_review_message(s, exprs, grammar, content["intro_en"] if content else None),
+        related_id=set_id,
+    )
+    pack = clean_review_pack(result.data, {e["position"] for e in exprs})
+    with transaction(ctx.db) as conn:
+        conn.execute(
+            """insert into public.review_packs (set_id, content, prompt_version) values (%s, %s, %s)
+               on conflict (set_id) do update set content = excluded.content, prompt_version = excluded.prompt_version,
+                 created_at = now()""",
+            (set_id, Jsonb(pack), prompt.version),
         )

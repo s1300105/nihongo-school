@@ -18,7 +18,7 @@ async function nextCode(supabase: Awaited<ReturnType<typeof requireArea>>["supab
 export async function createSet(formData: FormData) {
   const s = await requireArea("studio");
   const type = z.enum(["dialogue", "news"]).parse(formData.get("material_type"));
-  const level = z.enum(["intro", "beginner", "intermediate"]).parse(formData.get("level"));
+  const level = z.enum(["n5", "n4", "n3", "n2", "n1"]).parse(formData.get("level"));
   const inputs =
     type === "dialogue"
       ? {

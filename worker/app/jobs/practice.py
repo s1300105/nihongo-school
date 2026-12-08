@@ -114,6 +114,30 @@ def summarize(ctx: Context, payload: dict) -> None:
             (Jsonb(summary), prompt.version, session_id),
         )
         record_correct_uses(conn, s["student_id"], s["set_id"], [n for n in summary["used_expressions"] if 1 <= n <= 8])
+        make_review_cards(conn, s["student_id"], s["set_id"], exprs, summary["mistakes"], ids)
+
+
+def make_review_cards(conn, student_id, set_id, exprs: list[dict], mistakes: list[dict], mistake_ids: list) -> None:
+    """After practice the set's review opens: a card per expression and one per mistake the AI corrected.
+    (Lessons come once per unit now, so review cannot wait for them.)"""
+    for e in exprs:
+        conn.execute(
+            """insert into public.cards (student_id, kind, set_id, expression_position, front, back, due_at)
+               values (%s, 'expression', %s, %s, %s, %s, now()) on conflict do nothing""",
+            (
+                student_id,
+                set_id,
+                e["position"],
+                e["meaning_en"],
+                f"{e['expression']}（{e['reading']}）\n{e['example_ja']}",
+            ),
+        )
+    for m, mid in zip(mistakes, mistake_ids, strict=False):
+        conn.execute(
+            """insert into public.cards (student_id, kind, set_id, mistake_id, front, back, due_at)
+               values (%s, 'mistake', %s, %s, %s, %s, now()) on conflict do nothing""",
+            (student_id, set_id, mid, m["said"], m["correct"]),
+        )
 
 
 @job("diary.correct")
@@ -133,7 +157,7 @@ def correct_diary(ctx: Context, payload: dict) -> None:
             ).fetchall()
         name = _student_name(conn, e["student_id"])
     p = Pseudonymizer({str(e["student_id"]): name})
-    level = (st or {}).get("level") or "beginner"
+    level = (st or {}).get("level") or "n4"
     user = (
         f"Level: {LEVEL_LABEL[level]}\nThis week's expressions:\n{expressions_block(exprs) or 'none'}\n\n"
         f"Diary:\n{p.mask(e['text'])}"

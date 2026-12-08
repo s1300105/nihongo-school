@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review_pack",
+  "type": "object",
+  "properties": {
+    "expressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "description": "1-8, as in the input"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ja",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Exactly 3 new example sentences in different, everyday situations, at the set's level"
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ja",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "description": "2-3 words or phrases often used with it, or close alternatives"
+          },
+          "nuance_en": {
+            "type": "string",
+            "description": "One or two short lines: when to use it, and what to watch out for"
+          },
+          "variant_ja": {
+            "type": "string",
+            "description": "The same idea in the other speech style (polite <-> casual), or an empty string"
+          }
+        },
+        "required": [
+          "position",
+          "examples",
+          "related",
+          "nuance_en",
+          "variant_ja"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 8, one per expression"
+    },
+    "grammar_drill": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ja_with_blank": {
+            "type": "string",
+            "description": "A sentence with ＿＿ where the grammar point goes"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exactly 3 options; one is right"
+          },
+          "answer": {
+            "type": "integer",
+            "description": "Index of the right option"
+          },
+          "en": {
+            "type": "string",
+            "description": "Translation of the full sentence"
+          }
+        },
+        "required": [
+          "ja_with_blank",
+          "choices",
+          "answer",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 3"
+    },
+    "quiz": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "choose",
+              "particle",
+              "order",
+              "listen"
+            ],
+            "description": "choose: pick the expression that fits the situation; particle: pick the word for the gap; order: put the chunks in order; listen: hear the Japanese, pick the meaning"
+          },
+          "prompt_en": {
+            "type": "string",
+            "description": "The situation (choose), the English of the sentence (particle, order), or empty (listen)"
+          },
+          "ja": {
+            "type": "string",
+            "description": "The full right Japanese sentence"
+          },
+          "ja_with_blank": {
+            "type": "string",
+            "description": "particle: the sentence with ＿＿; otherwise empty"
+          },
+          "chunks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "order: 3-6 chunks in the right order, joined they give ja; otherwise empty"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "choose: 3-4 Japanese options; particle: 3-4 particles; listen: 3-4 English meanings; order: empty"
+          },
+          "answer": {
+            "type": "integer",
+            "description": "Index of the right choice; -1 for order"
+          },
+          "explanation_en": {
+            "type": "string",
+            "description": "One short line shown after answering"
+          },
+          "expression_position": {
+            "type": "integer",
+            "description": "The expression it practises (1-8), or 0 for the grammar point"
+          }
+        },
+        "required": [
+          "kind",
+          "prompt_en",
+          "ja",
+          "ja_with_blank",
+          "chunks",
+          "choices",
+          "answer",
+          "explanation_en",
+          "expression_position"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Exactly 10 items: about 4 choose, 2 particle, 2 order, 2 listen; every expression at least once"
+    }
+  },
+  "required": [
+    "expressions",
+    "grammar_drill",
+    "quiz"
+  ],
+  "additionalProperties": false
+}

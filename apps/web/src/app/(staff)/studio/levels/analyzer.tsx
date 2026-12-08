@@ -24,7 +24,7 @@ const jlptLabel = (n: number | null) => (n ? `N${n}` : "リスト外");
 /** Level research for a draft text: words, kanji and (with AI) grammar, against the set's level. */
 export function LevelAnalyzer({
   initialText = "",
-  initialLevel = "beginner",
+  initialLevel = "n4",
   ownPattern,
   setId,
   compact = false,
@@ -196,7 +196,7 @@ export function LevelAnalyzer({
                   </span>
                 ))}
               </div>
-              <p className="mt-1 text-xs text-stone-500">小さい数字はJLPTのレベル（-はリスト外）。</p>
+              <p className="mt-1 text-xs text-stone-500">小さい数字＝JLPT</p>
             </div>
           </div>
         </>
@@ -228,7 +228,6 @@ export function LevelAnalyzer({
             </tbody>
           </table>
           {grammar.notes ? <p className="mt-2 text-sm text-stone-600">{grammar.notes}</p> : null}
-          <p className="mt-1 text-xs text-stone-500">AIが文法リストと照らし合わせた結果です。判断に迷う項目は人が確認してください。</p>
         </div>
       ) : null}
     </div>

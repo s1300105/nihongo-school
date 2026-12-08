@@ -19,11 +19,11 @@ export const QUESTIONS: Question[] = [
   { band: 3, q: "先生に資料を＿＿。（humble: I received）", options: ["くれました", "いただきました", "さしあげました", "もらわれました"], answer: 1 },
 ];
 
-export function scorePlacement(answers: (number | null)[]): { score: number; level: "intro" | "beginner" | "intermediate" } {
+export function scorePlacement(answers: (number | null)[]): { score: number; level: "n5" | "n4" | "n3" } {
   const score = QUESTIONS.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0);
   const band = (b: number) => QUESTIONS.filter((q, i) => q.band === b && answers[i] === q.answer).length;
   // Intermediate needs most of band 2 and some of band 3; beginner needs most of band 1.
-  if (band(2) >= 4 && band(3) >= 3) return { score, level: "intermediate" };
-  if (band(1) >= 4 && band(2) >= 2) return { score, level: "beginner" };
-  return { score, level: "intro" };
+  if (band(2) >= 4 && band(3) >= 3) return { score, level: "n3" };
+  if (band(1) >= 4 && band(2) >= 2) return { score, level: "n4" };
+  return { score, level: "n5" };
 }

@@ -47,7 +47,7 @@ export function TypeFields() {
           <Field name="src_media" label="出典メディア" />
           <Field name="src_date" label="日付" placeholder="2026-12-01" />
           <Field name="src_url" label="URL" wide />
-          <p className="text-xs text-stone-500 md:col-span-2">事実は下の欄に書いたものだけを使います。記事本文はコピーしないでください。</p>
+          <p className="text-xs text-stone-500 md:col-span-2">事実は下の欄の内容だけを使用</p>
           <Field name="fact_when" label="いつ" />
           <Field name="fact_where" label="どこで" />
           <Field name="fact_who" label="だれが" />

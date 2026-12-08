@@ -1,3 +1,4 @@
+import { ArrowRight, Layers, Mic, Trash2, UserCheck } from "lucide-react";
 import { Badge, buttonClass, Card, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
@@ -6,9 +7,9 @@ import { requestData, saveProfile, setRecordingConsent } from "./actions";
 import { Checkout } from "./checkout";
 
 const PLANS = [
-  { plan: "self_study", name: "Self-study", desc: "Weekly set, AI practice and review. No live class." },
-  { plan: "standard", name: "Standard", desc: "Everything + one 50-minute group class a week." },
-  { plan: "premium", name: "Premium", desc: "Standard + a monthly private session." },
+  { plan: "self_study", name: "Self-study", desc: "Set · AI · Review" },
+  { plan: "standard", name: "Standard", desc: "+ Weekly group class" },
+  { plan: "premium", name: "Premium", desc: "+ Monthly private lesson" },
 ] as const;
 
 export default async function AccountPage() {
@@ -36,7 +37,7 @@ export default async function AccountPage() {
 
   return (
     <>
-      <PageHeader title="Account" description="Your plan, profile and data." />
+      <PageHeader title="Account" />
 
       <Card title="Subscription">
         {sub ? (
@@ -45,6 +46,7 @@ export default async function AccountPage() {
             {PLANS.find((p) => p.plan === sub.plan)?.name}
             {sub.current_period_end ? ` · renews ${formatDateTime(sub.current_period_end, tz)}` : ""}
             {sub.cancel_at ? ` · ends ${formatDateTime(sub.cancel_at, tz)}` : ""}
+            <span className="ml-2 text-stone-400" title="To change or cancel, use the link in your Paddle receipt email.">ⓘ</span>
           </p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
@@ -62,7 +64,6 @@ export default async function AccountPage() {
             ))}
           </div>
         )}
-        <p className="mt-3 text-xs text-stone-500">To change or cancel, use the link in your Paddle receipt email.</p>
       </Card>
 
       <Card title="Profile">
@@ -83,14 +84,26 @@ export default async function AccountPage() {
             <button className={buttonClass}>Save</button>
           </div>
         </form>
-        <p className="mt-2 text-sm text-stone-500">Level: {student?.level ?? "not set yet"}</p>
       </Card>
 
       <Card title="Class recordings">
-        <p className="mb-3 text-sm text-stone-600">
-          With your consent, your class audio is transcribed so we can list the mistakes you made and turn them into review
-          cards. Audio is deleted after 30 days. Your teacher checks every item before you see it.
-        </p>
+        <ol className="mb-4 flex flex-wrap items-center gap-2 text-sm" aria-label="How class recordings are used">
+          {(
+            [
+              [Mic, "Class audio"],
+              [UserCheck, "Teacher checks"],
+              [Layers, "Your review cards"],
+              [Trash2, "Deleted in 30 days"],
+            ] as const
+          ).map(([Icon, label], i) => (
+            <li key={label} className="flex items-center gap-2">
+              {i ? <ArrowRight className="size-4 text-stone-300" aria-hidden /> : null}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1.5 text-stone-700">
+                <Icon className="size-4 text-stone-500" aria-hidden /> {label}
+              </span>
+            </li>
+          ))}
+        </ol>
         <form action={setRecordingConsent} className="flex items-center gap-3">
           <input type="hidden" name="consent" value={student?.recording_consent_at ? "no" : "yes"} />
           <Badge tone={student?.recording_consent_at ? "green" : "stone"}>

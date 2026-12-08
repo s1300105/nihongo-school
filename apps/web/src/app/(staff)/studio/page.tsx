@@ -23,7 +23,6 @@ export default async function StudioPage() {
     <>
       <PageHeader
         title="教材"
-        description="セットを作り、確認して、配信する週に割り当てます。"
         actions={
           <>
             <ButtonLink href="/studio/levels" secondary icon={Search}>
@@ -43,7 +42,7 @@ export default async function StudioPage() {
         <Stat label="公開中" value={count("published")} icon={BookOpen} tone="green" hint="生徒に配信中" />
       </div>
 
-      <Card title="これからの配信予定" description="週の前の金曜18時（日本時間）に公開されます。">
+      <Card title="これからの配信予定" description="前の金曜18時に公開">
         {(schedule ?? []).length === 0 ? (
           <Empty icon={CalendarDays}>予定がありません。セットを承認して、週に割り当ててください。</Empty>
         ) : (

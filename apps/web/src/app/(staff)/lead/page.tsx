@@ -35,7 +35,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHeader title="品質" description="授業の承認の遅れ、生徒の評価、講師の割り当てを見ます。" />
+      <PageHeader title="品質" />
       {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p> : null}
       <div className="grid gap-3 sm:grid-cols-3">
         <Card title="承認の遅れ（24時間超）">
@@ -102,7 +102,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
             </tbody>
           </table>
         )}
-        <p className="mt-2 text-xs text-stone-500">目安：生徒の発話割合60%以上、ブリーフ反映70%以上、承認24時間以内。</p>
+        <p className="mt-2 text-xs text-stone-500">目安：発話60%・反映70%・承認24時間</p>
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">

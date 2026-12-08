@@ -3,9 +3,9 @@ import { QUESTIONS } from "@/lib/placement";
 import { PlacementForm } from "./placement-form";
 
 const LABELS: Record<string, string> = {
-  intro: "Intro (absolute beginner)",
-  beginner: "Beginner",
-  intermediate: "Intermediate",
+  n5: "N5 (absolute beginner)",
+  n4: "N4",
+  n3: "N3",
 };
 
 export default async function Placement({ searchParams }: { searchParams: Promise<{ done?: string }> }) {

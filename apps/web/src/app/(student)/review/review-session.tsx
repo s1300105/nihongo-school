@@ -27,7 +27,7 @@ const GRADE_CLASS: Record<Grade, string> = {
   4: "border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100",
 };
 
-export function ReviewSession({ cards, introLevel }: { cards: ReviewCard[]; introLevel: boolean }) {
+export function ReviewSession({ cards, introLevel, showSet = true }: { cards: ReviewCard[]; introLevel: boolean; showSet?: boolean }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -82,7 +82,7 @@ export function ReviewSession({ cards, introLevel }: { cards: ReviewCard[]; intr
       {bar}
       <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between gap-3 border-b border-stone-100 px-4 py-2.5">
-          <SourceChip source={card.source} detail={[card.lessonNo ? `Lesson ${card.lessonNo}` : null, card.setTitle].filter(Boolean).join(" · ")} />
+          <SourceChip source={card.source} detail={showSet ? [card.lessonNo ? `Lesson ${card.lessonNo}` : null, card.setTitle].filter(Boolean).join(" · ") : undefined} />
         </div>
         <div className="jp flex min-h-44 items-center justify-center whitespace-pre-line px-6 py-8 text-center text-2xl">
           {card.kind === "listening" && card.audio && !flipped ? <audio controls src={card.audio} /> : question}

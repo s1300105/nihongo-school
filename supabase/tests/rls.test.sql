@@ -170,7 +170,7 @@ select throws_ok(
 select tests.logout();
 
 select tests.login_anon();
-select is((select count(*)::int from public.sets), 0, 'anonymous visitors see no sets');
+select throws_ok($$ select count(*) from public.sets $$, '42501', null, 'anonymous visitors cannot read sets');
 select tests.logout();
 
 select * from finish();

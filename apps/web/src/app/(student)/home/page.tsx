@@ -8,6 +8,7 @@ import { loadRankProgress } from "@/lib/server/rank";
 import { loadRoadmap } from "@/lib/server/roadmap";
 import { loadThisWeek } from "@/lib/student";
 import { formatDateTime } from "@/lib/week";
+import { RankChip } from "../roadmap/rank-view";
 import { RoadmapStrip } from "../roadmap/roadmap-view";
 import { rateLesson } from "./actions";
 import { StarRating } from "./star-rating";
@@ -121,7 +122,7 @@ export default async function Home() {
 
   return (
     <>
-      <PageHeader eyebrow={`Week of ${formatWeek(w.week)}`} title={`Welcome back, ${firstName}`} />
+      <PageHeader eyebrow={`Week of ${formatWeek(w.week)}`} title={`Welcome back, ${firstName}`} actions={rank ? <RankChip p={rank} /> : null} />
 
       {w.student.status === "trial" || w.student.status === "cancelled" ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
@@ -192,7 +193,7 @@ export default async function Home() {
 
       {roadmap.length > 1 ? (
         <Card
-          title={`Your roadmap · Rank ${rankName(w.student.level)}`}
+          title={`Your ${rankName(w.student.level)} roadmap`}
           description={
             rank?.next_rank
               ? `Final test to ${rankName(rank.next_rank)}: ${rankReqs.filter((r) => r.met).length} of ${rankReqs.length} requirements met`

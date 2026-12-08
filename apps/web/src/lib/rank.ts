@@ -3,6 +3,15 @@ export const RANKS = ["n5", "n4", "n3", "n2", "n1"] as const;
 export type Rank = (typeof RANKS)[number];
 export const rankName = (r: string | null | undefined) => (r ? r.toUpperCase() : "—");
 
+/** What each rank means, in a line (the student UI is in English). */
+export const RANK_INFO: Record<Rank, { title: string; can: string }> = {
+  n5: { title: "First steps", can: "Greetings, simple sentences, hiragana and katakana." },
+  n4: { title: "Everyday basics", can: "Short conversations on familiar, everyday topics." },
+  n3: { title: "Everyday Japanese", can: "Everyday conversations at close to natural speed." },
+  n2: { title: "Work and news", can: "Most situations, including work and the news." },
+  n1: { title: "Advanced", can: "Complex and abstract Japanese, at full speed." },
+};
+
 /** One row of rank_progress(): where a student stands against their rank's final-test requirements. */
 export type RankProgress = {
   rank: Rank;
@@ -37,6 +46,14 @@ export function requirements(p: RankProgress): Requirement[] {
   if (p.needs_teacher_ok)
     list.push({ key: "teacher", label: "Teacher's recommendation", value: p.teacher_ok ? 1 : 0, target: 1, met: p.teacher_ok, hint: "Your teacher says you are ready." });
   return list;
+}
+
+/** How far along the requirements are, 0–100: each counts equally and none counts past its target. */
+export function readiness(p: RankProgress) {
+  const reqs = requirements(p);
+  if (!reqs.length) return 100;
+  const sum = reqs.reduce((a, r) => a + (r.target ? Math.min(1, r.value / r.target) : 1), 0);
+  return Math.round((sum / reqs.length) * 100);
 }
 
 /** What the final-test box should say. */

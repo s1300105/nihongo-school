@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type RankProgress, requirements, testState } from "./rank";
+import { type RankProgress, readiness, requirements, testState } from "./rank";
 
 const base: RankProgress = {
   rank: "n4", next_rank: "n3", since: "2026-01-01", weeks: 40, min_weeks: 36, sets_done: 31, min_sets: 30,
@@ -22,5 +22,10 @@ describe("rank requirements", () => {
     expect(testState({ ...base, retake_from: "2999-01-01", eligible: false })).toBe("wait_retake");
     expect(testState({ ...base, test_id: null })).toBe("no_test");
     expect(testState({ ...base, rank: "n1", next_rank: null })).toBe("top");
+  });
+  it("measures how ready the student is", () => {
+    expect(readiness(base)).toBe(100);
+    // weeks 18/36 = 0.5, sets 31/30 counts as 1, acquired 1, teacher 0 → 2.5 / 4
+    expect(readiness({ ...base, weeks: 18, teacher_ok: false })).toBe(63);
   });
 });

@@ -4,7 +4,7 @@ import { rankName } from "@/lib/rank";
 import { loadRankHistory, loadRankProgress } from "@/lib/server/rank";
 import { loadRoadmap } from "@/lib/server/roadmap";
 import { loadThisWeek } from "@/lib/student";
-import { RankLadder, RankRequirements } from "./rank-view";
+import { GoalNode, RankHero, RequirementList } from "./rank-view";
 import { RoadmapPath } from "./roadmap-view";
 
 export default async function RoadmapPage() {
@@ -26,21 +26,28 @@ export default async function RoadmapPage() {
   return (
     <>
       <PageHeader
-        eyebrow={`Rank ${rank}`}
         title="Your roadmap"
-        description="Five ranks, N5 to N1, like the JLPT. Each rank takes months of weekly sets; when you have done the work and your teacher agrees, pass the final test to move up."
+        description="Five ranks, N5 to N1, like the JLPT. Each rank takes months of weekly sets; when the work is done and your teacher agrees, pass the final test to move up."
       />
-      <Card>
-        <RankLadder rank={w.student.level} cleared={cleared} />
-      </Card>
       {progress ? (
-        <Card title={`Road to ${rankName(progress.next_rank) === "—" ? "the top" : rankName(progress.next_rank)}`}>
-          <RankRequirements p={progress} />
+        <section className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[var(--shadow-lift)]">
+          <RankHero p={progress} cleared={cleared} />
+          <div className="grid gap-8 p-5 sm:p-6 lg:grid-cols-[1fr_18rem]">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold tracking-tight">Your {rank} roadmap</h2>
+              <p className="mt-0.5 mb-5 text-sm text-stone-500">One set a week. Finished sets turn green; unfinished steps can still be caught up.</p>
+              <RoadmapPath nodes={nodes} goal={<GoalNode p={progress} />} />
+            </div>
+            <aside className="order-first self-start lg:order-none rounded-2xl bg-stone-50 p-5 ring-1 ring-inset ring-stone-200/70 lg:sticky lg:top-6">
+              <RequirementList p={progress} />
+            </aside>
+          </div>
+        </section>
+      ) : (
+        <Card title={`${rank} sets, week by week`}>
+          <RoadmapPath nodes={nodes} />
         </Card>
-      ) : null}
-      <Card title={`${rank} sets, week by week`} description="Finished sets turn green. Unfinished steps can still be caught up.">
-        <RoadmapPath nodes={nodes} />
-      </Card>
+      )}
     </>
   );
 }

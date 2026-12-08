@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-const PUBLIC = ["/", "/login", "/auth", "/api/webhooks", "/legal"];
+const PUBLIC = ["/", "/login", "/auth", "/api/auth", "/api/webhooks", "/legal"];
 
 /** Refreshes the Supabase session cookie on every request and sends signed-out visitors to /login. */
 export async function proxy(request: NextRequest) {

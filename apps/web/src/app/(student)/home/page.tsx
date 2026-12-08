@@ -1,6 +1,6 @@
-import { ArrowRight, BookOpen, Bot, CalendarClock, Check, Layers, type LucideIcon, Sparkles, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, CalendarClock, Check, Layers, type LucideIcon, Video } from "lucide-react";
 import Link from "next/link";
-import { Badge, ButtonLink, Card, Empty, IconChip, PageHeader, Stat } from "@/components/ui";
+import { Badge, Card, Empty, IconChip, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { loadThisWeek } from "@/lib/student";
@@ -56,6 +56,29 @@ export default async function Home() {
     .select("id", { count: "exact", head: true })
     .eq("student_id", s.userId)
     .lte("due_at", new Date().toISOString());
+  // Days this week (Mon–Sun, in the student's time zone) with at least one card reviewed.
+  const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: w.tz }).format(new Date(iso));
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(`${w.week}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + i);
+    return d.toISOString().slice(0, 10);
+  });
+  const [{ data: reviews }, { data: items }] = await Promise.all([
+    s.supabase
+      .from("card_reviews")
+      .select("reviewed_at, cards!inner(student_id)")
+      .eq("cards.student_id", s.userId)
+      // A day early, so the start of Monday in any time zone is covered; days are bucketed by dayOf below.
+      .gte("reviewed_at", new Date(Date.parse(`${w.week}T00:00:00Z`) - 86_400_000).toISOString())
+      .limit(2000),
+    s.supabase.from("student_items").select("status").eq("student_id", s.userId),
+  ]);
+  const reviewedDays = new Set((reviews ?? []).map((r) => dayOf(r.reviewed_at)));
+  const reviewWeek = weekDays.map((d) => reviewedDays.has(d));
+  const todayIndex = weekDays.indexOf(dayOf(new Date().toISOString()));
+  const acquired = (items ?? []).filter((i) => i.status === "acquired").length;
+  const learning = (items ?? []).filter((i) => i.status === "learning").length;
+
   // The last lesson the student attended in the past 3 days and has not rated yet.
   const { data: recent } = await s.supabase
     .from("lesson_attendance")
@@ -79,9 +102,13 @@ export default async function Home() {
   const lessonSoon = lesson && new Date(lesson.starts_at).getTime() - Date.now() < 30 * 60_000;
   const firstName = (w.profile?.display_name || "").split(" ")[0] || "there";
 
+  const reviewDone = reviewWeek.some(Boolean) && due === 0;
+  const doneFlags = [prepDone, finished > 0, lessonDone, reviewDone];
+  const doneCount = doneFlags.filter(Boolean).length;
   // The one thing to do next, in the order of the week.
   const nextStep = !set ? null : !prepDone ? 1 : finished === 0 ? 2 : lesson && !lessonDone ? 3 : 4;
   const state = (n: number, done: boolean): StepState => (done ? "done" : n === nextStep ? "next" : "later");
+  const states = doneFlags.map((d, i) => state(i + 1, d));
 
   return (
     <>
@@ -113,6 +140,7 @@ export default async function Home() {
             zoom={lesson?.groups?.zoom_url ?? null}
             lessonSoon={!!lessonSoon}
             due={due}
+            doneCount={doneCount}
           />
 
           <section aria-labelledby="journey">
@@ -121,14 +149,15 @@ export default async function Home() {
                 Your week
               </h2>
               <span className="text-sm text-stone-500">
-                {[prepDone, finished > 0, lessonDone].filter(Boolean).length} of 4 done
+                <span className="font-semibold text-stone-900">{doneCount}</span> of 4 steps done
               </span>
             </div>
+            <WeekBar states={states} />
             <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <JourneyStep n={1} icon={BookOpen} title="Prepare" meta="15 min" state={state(1, prepDone)}>
                 <StepLink href={`/sets/${set.code}/prep`}>{prepDone ? "Open again" : "Start"}</StepLink>
               </JourneyStep>
-              <JourneyStep n={2} icon={Bot} title="Practise with AI" meta="15–20 min" state={state(2, finished > 0)}>
+              <JourneyStep n={2} icon={Bot} title="Practise with AI" meta={`15–20 min · ${finished} of ${maxSessions} sessions`} state={state(2, finished > 0)}>
                 {active ? (
                   <StepLink href={`/practice/${active.id}`}>Continue</StepLink>
                 ) : canStart ? (
@@ -144,7 +173,7 @@ export default async function Home() {
                   <span className="text-sm text-stone-500">No group yet</span>
                 )}
               </JourneyStep>
-              <JourneyStep n={4} icon={Layers} title="Review" meta="5–10 min a day" state={state(4, false)}>
+              <JourneyStep n={4} icon={Layers} title="Review" meta={`5–10 min a day · ${reviewWeek.filter(Boolean).length} of 7 days`} state={state(4, reviewDone)}>
                 <StepLink href="/review">{due ? `${due} cards due` : "Open"}</StepLink>
               </JourneyStep>
             </ol>
@@ -152,17 +181,36 @@ export default async function Home() {
         </>
       )}
 
-      <div className="hidden gap-3 sm:grid sm:grid-cols-3">
-        <Stat label="Cards due today" value={due} icon={Layers} tone={due ? "brand" : "green"} href="/review" hint={due ? "A few minutes clears them" : "All caught up"} />
-        <Stat
-          label="Next lesson"
-          value={<span className="text-lg">{lesson ? formatDateTime(lesson.starts_at, w.tz) : "—"}</span>}
-          icon={CalendarClock}
-          tone="blue"
-          hint={lesson?.groups?.name ?? "We will place you in a group"}
-        />
-        <Stat label="AI practice this week" value={`${finished} / ${maxSessions}`} icon={Sparkles} tone="stone" hint="Sessions finished" />
-      </div>
+      <Card title="Your progress" action={<Link href="/progress" className="link text-sm">See all</Link>}>
+        <div className="grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-stone-100">
+          <div className="sm:pr-6">
+            <p className="text-sm text-stone-500">Review this week</p>
+            <p className="mt-1 text-2xl font-bold tracking-tight">
+              {reviewWeek.filter(Boolean).length}
+              <span className="text-base font-medium text-stone-400"> / 7 days</span>
+            </p>
+            <ReviewDots days={reviewWeek} today={todayIndex} />
+          </div>
+          <div className="sm:px-6">
+            <p className="text-sm text-stone-500">Expressions you can use</p>
+            <p className="mt-1 text-2xl font-bold tracking-tight">
+              {acquired}
+              <span className="text-base font-medium text-stone-400"> · {learning} still learning</span>
+            </p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-100" role="img" aria-label={`${acquired} learned, ${learning} still learning`}>
+              <div className="h-full rounded-full bg-emerald-500" style={{ width: `${acquired + learning ? Math.round((acquired / (acquired + learning)) * 100) : 0}%` }} />
+            </div>
+            <p className="mt-2 text-xs text-stone-500">Learned = used correctly and remembered for 3+ weeks</p>
+          </div>
+          <div className="sm:pl-6">
+            <p className="text-sm text-stone-500">Cards due today</p>
+            <p className="mt-1 text-2xl font-bold tracking-tight">{due}</p>
+            <Link href="/review" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand underline-offset-4 hover:underline">
+              {due ? "Review now" : "All caught up"} <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </Card>
 
       {toRate ? (
         <Card title="How was your lesson?" description="Tap a star. A short comment helps us make the next one better.">
@@ -175,6 +223,62 @@ export default async function Home() {
 
 function formatWeek(week: string) {
   return new Date(`${week}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+}
+
+/** The week as four segments: green when done, vermilion for the step up next. */
+function WeekBar({ states }: { states: StepState[] }) {
+  const done = states.filter((x) => x === "done").length;
+  return (
+    <div className="mb-4 flex gap-1.5" role="img" aria-label={`${done} of 4 steps done`}>
+      {states.map((st, i) => (
+        <span
+          key={i}
+          className={`h-2 flex-1 rounded-full ${st === "done" ? "bg-emerald-500" : st === "next" ? "bg-brand/70" : "bg-stone-200"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+const DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
+
+/** One dot per day of the week: filled when the student reviewed that day. */
+function ReviewDots({ days, today }: { days: boolean[]; today: number }) {
+  return (
+    <ol className="mt-3 flex gap-1.5" aria-label="Days reviewed this week">
+      {days.map((on, i) => (
+        <li key={i} className="flex flex-col items-center gap-1">
+          <span
+            className={`flex size-7 items-center justify-center rounded-full text-[11px] font-semibold ${
+              on ? "bg-emerald-500 text-white" : i === today ? "bg-white text-brand ring-2 ring-brand" : i < today ? "bg-stone-100 text-stone-400" : "bg-stone-50 text-stone-300 ring-1 ring-stone-200"
+            }`}
+            aria-label={`${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i]}: ${on ? "reviewed" : "not reviewed"}`}
+          >
+            {on ? <Check className="size-3.5" aria-hidden /> : DAY_LETTERS[i]}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A ring that fills as the week's steps get done. */
+function ProgressRing({ done, total }: { done: number; total: number }) {
+  const r = 42;
+  const c = 2 * Math.PI * r;
+  const pct = Math.round((done / total) * 100);
+  return (
+    <div className="relative size-32 shrink-0" role="img" aria-label={`This week: ${done} of ${total} steps done`}>
+      <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden>
+        <circle cx="50" cy="50" r={r} fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="10" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="white" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(c * done) / total} ${c}`} />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-3xl font-bold leading-none">{pct}%</span>
+        <span className="mt-1 text-[11px] font-medium text-white/80">this week</span>
+      </div>
+    </div>
+  );
 }
 
 function StepLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -226,6 +330,7 @@ function UpNext(props: {
   zoom: string | null;
   lessonSoon: boolean;
   due: number;
+  doneCount: number;
 }) {
   const { step } = props;
   const heroLink =
@@ -256,10 +361,8 @@ function UpNext(props: {
 
   return (
     <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 p-6 text-white shadow-[var(--shadow-lift)] sm:p-8">
-      <span aria-hidden className="jp pointer-events-none absolute -right-4 -bottom-10 select-none text-[11rem] font-bold leading-none text-white/10">
-        週
-      </span>
-      <div className="relative max-w-xl">
+      <div className="relative flex items-center justify-between gap-6">
+      <div className="max-w-xl">
         <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Up next · {copy.label}</p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{copy.title}</h2>
         <p className="mt-2 text-sm text-white/85">{copy.body}</p>
@@ -268,6 +371,11 @@ function UpNext(props: {
           {props.intro ? <span className="mt-1 line-clamp-2 block text-white/70">{props.intro}</span> : null}
         </p>
         {action ? <div className="mt-6">{action}</div> : null}
+      </div>
+      <div className="hidden sm:block">
+        <ProgressRing done={props.doneCount} total={4} />
+        <p className="mt-2 text-center text-xs font-medium text-white/85">{props.doneCount} of 4 steps</p>
+      </div>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
 import Link from "next/link";
+import { ScrollToNext } from "./scroll-to-next";
 import { type PathLesson, type PathUnit, STEP_KEYS, STEP_LABEL, type StepKey } from "@/lib/path";
 
 const STEP_ICON: Record<StepKey, LucideIcon> = {
@@ -228,25 +229,17 @@ function UnitBanner({ u }: { u: PathUnit }) {
  */
 export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]; tz: string; goal?: React.ReactNode; currentSlot?: React.ReactNode }) {
   const total = units.reduce((a, u) => a + u.items.length, 0);
-  const at = units.findIndex((u) => u.state === "current");
   return (
     <div className="space-y-8">
-      {groupFolded(units, at).map((run) =>
-        run.folded ? (
-          <div key={run.key} className="space-y-2">
-            {run.units.map((u) => render(u, units.indexOf(u)))}
-          </div>
-        ) : (
-          render(run.units[0], units.indexOf(run.units[0]))
-        ),
-      )}
+      {units.map(render)}
       {goal}
+      <ScrollToNext />
     </div>
   );
 
-  function render(u: PathUnit, i: number) {
+  function render(u: PathUnit) {
     const c = unitColor(u);
-    const list = (withLive: boolean) => (
+    const lessons = (
       <ol className="flex flex-col items-center gap-5 pb-2">
         {u.items.map((x) => {
           const href = lessonHref(x);
@@ -280,64 +273,17 @@ export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]
             </li>
           );
         })}
-        {withLive ? (
-          <li className="w-full">
-            <LiveNode u={u} tz={tz} />
-          </li>
-        ) : null}
+        <li className="w-full">
+          <LiveNode u={u} tz={tz} />
+        </li>
       </ol>
     );
     const label = `Unit ${u.position}: ${u.title}`;
-    // Units before the one you are in fold away once their lessons are done, so the next lesson stays near the
-    // top; a Live still to do stays in view under its unit.
-    if (at > 0 && i < at && u.items.length && u.done === u.items.length) {
-      // A finished unit is one row; it opens the unit's review.
-      const last = [...u.items].reverse().find((x) => x.set)?.set;
-      const row = (
-        <Link
-          key={u.id}
-          href={last ? `/review?lesson=${last.code}` : "/review"}
-          aria-label={`${label}: review`}
-          className={`flex items-center gap-3 rounded-2xl bg-gradient-to-br ${c.banner} px-4 py-2.5 text-white shadow-sm transition hover:brightness-105`}
-        >
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/25" aria-label={u.state === "done" ? "Complete" : "Live to do"}>
-            {u.state === "done" ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Video className="size-3.5" aria-hidden />}
-          </span>
-          <span className="min-w-0 flex-1 truncate font-semibold">
-            <span className="font-normal text-white/80">Unit {u.position} · </span>
-            {u.title}
-          </span>
-          <span className="text-sm font-semibold">
-            {u.done}/{u.items.length}
-          </span>
-          <Layers className="size-4 text-white/80" aria-hidden />
-        </Link>
-      );
-      if (u.state === "done") return row;
-      return (
-        <div key={u.id} className="space-y-3">
-          {row}
-          <LiveNode u={u} tz={tz} />
-        </div>
-      );
-    }
     return (
       <section key={u.id} aria-label={label} className="space-y-6">
         <UnitBanner u={u} />
-        {list(true)}
+        {lessons}
       </section>
     );
   }
-}
-
-/** Runs of units: finished units before the current one go together (folded), the others one by one. */
-function groupFolded(units: PathUnit[], at: number) {
-  const runs: { key: string; folded: boolean; units: PathUnit[] }[] = [];
-  units.forEach((u, i) => {
-    const folded = at > 0 && i < at && u.state === "done";
-    const last = runs[runs.length - 1];
-    if (folded && last?.folded) last.units.push(u);
-    else runs.push({ key: u.id, folded, units: [u] });
-  });
-  return runs;
 }

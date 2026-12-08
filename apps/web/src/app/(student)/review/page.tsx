@@ -167,29 +167,39 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
           )}
         </div>
 
-        <nav className="border-t border-stone-100 bg-stone-50/70 px-3 py-3 sm:px-4" aria-label="Choose a lesson">
-          <ol className="flex gap-1 overflow-x-auto pb-1">
-            {lessons.map(({ x, u }) => {
-              const c = count.get(x.set!.id)!;
-              const on = chosen.x.key === x.key;
-              return (
-                <li key={x.key}>
-                  <Link
-                    href={href(x.set!.code)}
-                    scroll={false}
-                    title={x.set!.title}
-                    aria-current={on ? "page" : undefined}
-                    className={`relative flex w-16 flex-col items-center gap-1 rounded-xl px-1 py-2 ${on ? "bg-white shadow-sm ring-1 ring-stone-200" : "hover:bg-white/70"}`}
-                  >
+      </section>
+
+      <section aria-labelledby="other-lessons">
+        <h2 id="other-lessons" className="mb-3 text-base font-semibold tracking-tight">
+          Other lessons
+        </h2>
+        <ol className="-mx-1 flex snap-x gap-3 overflow-x-auto px-2 pt-2 pb-2">
+          {lessons.map(({ x, u }) => {
+            const c = count.get(x.set!.id)!;
+            const on = chosen.x.key === x.key;
+            return (
+              <li key={x.key} className="snap-start">
+                <Link
+                  href={href(x.set!.code)}
+                  scroll={false}
+                  aria-current={on ? "page" : undefined}
+                  className={`relative flex w-60 items-center gap-3 rounded-2xl border bg-white p-3 pr-4 transition ${
+                    on ? "border-brand ring-2 ring-brand/20" : "border-stone-200/80 shadow-[var(--shadow-card)] hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
+                  }`}
+                >
+                  <span className="shrink-0">
                     <LessonNode x={x} color={unitColor(u)} size="sm" />
-                    <span className="text-xs font-semibold text-stone-700">{x.number}</span>
-                    {c.due ? <Badge n={c.due} /> : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-stone-500">Lesson {x.number}</span>
+                    <span className="block truncate font-medium text-stone-900">{x.set!.title}</span>
+                  </span>
+                  {c.due ? <Badge n={c.due} /> : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </>
   );
@@ -212,7 +222,7 @@ async function signedAudio(code: string, n: number) {
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute top-1 right-1 min-w-5 rounded-full bg-brand px-1 text-center text-[11px] leading-5 font-bold text-white">
+    <span className="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-brand px-1 text-center text-[11px] leading-5 font-bold text-white">
       {n > 99 ? "99+" : n}
     </span>
   );

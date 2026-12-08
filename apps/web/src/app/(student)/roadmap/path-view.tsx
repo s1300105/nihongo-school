@@ -25,7 +25,9 @@ const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
 function lessonHref(x: PathLesson) {
   if (!x.set) return null;
   if (x.status === "current") return "/home";
-  if (x.status === "done" || x.status === "open" || x.status === "before") return `/sets/${x.set.code}/prep`;
+  // A cleared lesson opens its review; one with steps left opens its preparation.
+  if (x.status === "done") return `/review?lesson=${x.set.code}`;
+  if (x.status === "open" || x.status === "before") return `/sets/${x.set.code}/prep`;
   return null;
 }
 

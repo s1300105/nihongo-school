@@ -44,7 +44,7 @@ export default async function NewSetPage() {
             <textarea name="notes" rows={2} className={inputClass} />
           </label>
           <button className={buttonClass}>作成してAIで生成</button>
-          <p className="text-xs text-stone-500">生成には1〜2分かかります。終わると自動で語彙・文法レベルのチェックが走ります。</p>
+          <p className="text-xs text-stone-500">生成：約1〜2分</p>
         </form>
       </Card>
     </>

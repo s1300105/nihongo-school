@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MailCheck } from "lucide-react";
+import { Mail, MailCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { createClient, createLinkSender } from "@/lib/supabase/browser";
@@ -54,17 +54,19 @@ export function LoginForm({ next }: { next: string }) {
           <MailCheck className="size-5 shrink-0 text-emerald-600" aria-hidden />
           <div>
             <p className="font-semibold">Check your inbox</p>
-            <p className="mt-0.5 text-emerald-800">We sent a sign-in link to {email}. It can take a minute to arrive.</p>
+            <p className="mt-0.5 text-emerald-800">{email}</p>
           </div>
         </div>
         {code ? (
           <div className="rounded-2xl border border-stone-200 bg-white p-5 text-center text-sm text-stone-600 shadow-[var(--shadow-card)]">
-            <p>Opening the email on your phone? After you tap the link there, enter this number on the phone and this browser will sign in too.</p>
+            <p className="inline-flex items-center gap-2 font-medium text-stone-800">
+              <Smartphone className="size-4" aria-hidden /> On your phone? Enter this there
+            </p>
             <p className="mx-auto mt-4 w-fit rounded-2xl bg-stone-100 px-6 py-3 font-mono text-4xl font-bold tracking-[0.3em] text-stone-900" data-testid="link-code">
               {code}
             </p>
             <p className="mt-3 inline-flex items-center gap-2 text-xs text-stone-500">
-              <span className="size-2 animate-pulse rounded-full bg-brand" aria-hidden /> Waiting for your phone… (valid for 15 minutes)
+              <span className="size-2 animate-pulse rounded-full bg-brand" aria-hidden /> Waiting…
             </p>
           </div>
         ) : null}

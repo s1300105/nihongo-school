@@ -60,22 +60,13 @@ export function LessonNode({ x, color, size = "lg" }: { x: PathLesson; color: Re
   return <span className={`flex ${box} items-center justify-center rounded-full transition ${cls}`}>{inner}</span>;
 }
 
+/** Under a node: only a date for a set that is coming (the node's look says the rest). */
 function lessonNote(x: PathLesson) {
-  switch (x.status) {
-    case "done":
-      return "Complete";
-    case "current":
-      return `This week · ${x.doneCount}/4`;
-    case "open":
-      return `Catch up · ${x.doneCount}/4`;
-    case "before":
-      return "Before you joined · optional";
-    case "soon":
-      return x.week ? `Opens ${fmtDay(addDays(x.week, -3), { weekday: "short", day: "numeric", month: "short" })}` : "Coming soon";
-    default:
-      return "Coming later";
-  }
+  if (x.status === "soon" && x.week) return fmtDay(addDays(x.week, -3), { weekday: "short", day: "numeric", month: "short" });
+  if (x.status === "open") return `${x.doneCount}/4`;
+  return null;
 }
+
 function StepChips({ x, light = false }: { x: PathLesson; light?: boolean }) {
   return (
     <ul className="flex flex-wrap justify-center gap-1.5">
@@ -103,10 +94,7 @@ function CurrentCard({ x, total, color }: { x: PathLesson; total: number; color:
   return (
     <div className="relative mt-4 w-72 rounded-2xl border border-stone-200/80 bg-white p-4 text-center shadow-[var(--shadow-lift)]">
       <span aria-hidden className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 rotate-45 border-t border-l border-stone-200/80 bg-white" />
-      <p className={`text-[11px] font-semibold uppercase tracking-wider ${color.text}`}>
-        This week · Lesson {x.number} of {total}
-      </p>
-      <p className="mt-1 font-semibold text-stone-900">{x.set?.title}</p>
+      <p className="font-semibold text-stone-900">{x.set?.title}</p>
       <div className="mt-3">
         <StepChips x={x} />
       </div>
@@ -123,12 +111,10 @@ function UnitBanner({ u }: { u: PathUnit }) {
     <div className={`sticky top-[4.25rem] z-20 rounded-2xl bg-gradient-to-br ${c.banner} p-4 text-white shadow-[var(--shadow-lift)] sm:p-5 lg:top-4`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
-            {u.extra ? "Extra" : `Unit ${u.position}`} · {u.lessons} lessons
-          </p>
+          <p className="text-xs font-semibold text-white/80">{u.extra ? "Extra" : `Unit ${u.position}`}</p>
           <h3 className="mt-0.5 text-lg font-bold tracking-tight sm:text-xl">{u.title}</h3>
           <p className="mt-1 text-sm text-white/90">
-            {u.extra ? u.goal : <><span className="font-semibold">You will:</span> {u.goal}</>}
+            {u.goal}
           </p>
           {u.focus.length ? (
             <ul className="mt-2.5 flex flex-wrap gap-1.5">
@@ -142,11 +128,9 @@ function UnitBanner({ u }: { u: PathUnit }) {
         </div>
         <div className="shrink-0 text-right">
           {u.state === "done" ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/25 px-2.5 py-1 text-xs font-semibold">
-              <Check className="size-3.5" aria-hidden /> Complete
+            <span className="inline-flex size-7 items-center justify-center rounded-full bg-white/25" aria-label="Complete">
+              <Check className="size-4" strokeWidth={3} aria-hidden />
             </span>
-          ) : u.state === "current" ? (
-            <span className={`inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-semibold ${c.text}`}>You are here</span>
           ) : null}
           <p className="mt-2 text-sm font-semibold">
             {u.done}/{u.items.length}
@@ -174,10 +158,8 @@ export function LessonPath({ units, goal }: { units: PathUnit[]; goal?: React.Re
                   <>
                     <LessonNode x={x} color={c} />
                     <span className={`mt-2.5 max-w-[11rem] text-center ${x.status === "current" ? "sr-only" : "block"}`}>
-                      <span className={`block truncate text-sm font-semibold ${x.set && x.status !== "locked" ? "text-stone-800" : "text-stone-400"}`}>
-                        {x.set?.title ?? `Lesson ${x.number}`}
-                      </span>
-                      <span className="block text-xs text-stone-500">{lessonNote(x)}</span>
+                      {x.set && x.status !== "locked" ? <span className="block truncate text-sm font-semibold text-stone-800">{x.set.title}</span> : null}
+                      {lessonNote(x) ? <span className="block text-xs font-medium text-stone-500">{lessonNote(x)}</span> : null}
                     </span>
                   </>
                 );
@@ -209,24 +191,16 @@ export function LessonPath({ units, goal }: { units: PathUnit[]; goal?: React.Re
 }
 
 /** For the home page: the unit you are in, its goal and its lessons in a row. */
-export function UnitStrip({ unit, total }: { unit: PathUnit; total: number }) {
+export function UnitStrip({ unit }: { unit: PathUnit }) {
   const c = unitColor(unit);
-  const cur = unit.items.find((x) => x.status === "current");
   return (
     <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
       <div className="min-w-0">
-        <p className={`text-xs font-semibold uppercase tracking-wider ${c.text}`}>
-          {unit.extra ? "Extra" : `Unit ${unit.position}`} · {unit.done} of {unit.items.length} done
-        </p>
-        <p className="mt-0.5 text-lg font-bold tracking-tight text-stone-900">{unit.title}</p>
-        <p className="mt-0.5 text-sm text-stone-500">
-          {unit.extra ? unit.goal : <>You will: {unit.goal}</>}
-        </p>
-        {cur ? (
-          <p className="mt-2 text-xs text-stone-500">
-            This week: lesson {cur.number} of {total}
-          </p>
-        ) : null}
+        <span className={`inline-flex rounded-full bg-gradient-to-br px-2.5 py-0.5 text-xs font-semibold text-white ${c.banner}`}>
+          {unit.extra ? "Extra" : `Unit ${unit.position}`}
+        </span>
+        <p className="mt-2 text-lg font-bold tracking-tight text-stone-900">{unit.title}</p>
+        <p className="mt-0.5 text-stone-600">{unit.goal}</p>
       </div>
       <ol className="flex items-center gap-2" aria-label="Lessons in this unit">
         {unit.items.map((x, i) => (

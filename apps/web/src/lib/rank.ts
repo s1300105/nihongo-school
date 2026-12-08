@@ -39,12 +39,12 @@ export type Requirement = { key: string; label: string; value: number; target: n
 export function requirements(p: RankProgress): Requirement[] {
   const jlpt = rankName(p.rank);
   const list: Requirement[] = [
-    { key: "weeks", label: `Weeks at ${jlpt}`, value: p.weeks, target: p.min_weeks, met: p.weeks >= p.min_weeks, unit: "weeks", hint: "Time to let it sink in: a rank takes months, not days." },
-    { key: "sets", label: "Sets completed", value: p.sets_done, target: p.min_sets, met: p.sets_done >= p.min_sets, unit: "sets", hint: "Sets of this rank with all four steps done." },
-    { key: "acquired", label: `${jlpt} words and grammar learned`, value: p.acquired, target: p.min_acquired, met: p.acquired >= p.min_acquired, hint: "Used correctly and remembered for 3+ weeks." },
+    { key: "weeks", label: "Weeks", value: p.weeks, target: p.min_weeks, met: p.weeks >= p.min_weeks, unit: "weeks", hint: "Time to let it sink in: a rank takes months, not days." },
+    { key: "sets", label: "Sets", value: p.sets_done, target: p.min_sets, met: p.sets_done >= p.min_sets, unit: "sets", hint: "Sets of this rank with all four steps done." },
+    { key: "acquired", label: "Words & grammar", value: p.acquired, target: p.min_acquired, met: p.acquired >= p.min_acquired, hint: "Used correctly and remembered for 3+ weeks." },
   ];
   if (p.needs_teacher_ok)
-    list.push({ key: "teacher", label: "Teacher's recommendation", value: p.teacher_ok ? 1 : 0, target: 1, met: p.teacher_ok, hint: "Your teacher says you are ready." });
+    list.push({ key: "teacher", label: "Teacher", value: p.teacher_ok ? 1 : 0, target: 1, met: p.teacher_ok, hint: "Your teacher says you are ready." });
   return list;
 }
 

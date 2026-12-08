@@ -153,7 +153,6 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
 
       <Card
         title={<span id="picks" className="scroll-mt-24">復習に出す（先生のおすすめ）</span>}
-        description="授業中でも授業後でも、生徒に復習してほしいものを選べます。選んだものは、生徒の次の復習で「Teacher's pick」として最初に出ます。"
       >
         {pick === "ok" ? (
           <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">復習に追加しました。</p>
@@ -259,7 +258,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         </form>
       </Card>
 
-      <Card title="ランク（最終テストへの推薦）" description="時間・セット・覚えた語の条件がそろい、実力も十分だと判断した生徒を推薦してください。推薦がないと最終テストは受けられません。">
+      <Card title="ランク（最終テストへの推薦）">
         <div className="-mx-1 overflow-x-auto">
           <table className="data-table">
             <thead>

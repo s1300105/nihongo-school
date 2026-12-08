@@ -35,7 +35,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="生徒・クラス" description="クラスの編成と、生徒の状態を管理します。" />
+      <PageHeader title="生徒・クラス" />
 
       <Card title="クラス">
         <div className="space-y-4">

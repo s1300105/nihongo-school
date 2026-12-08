@@ -20,7 +20,6 @@ type ReviewCard = {
   note?: string | null;
 };
 
-const KIND: Record<string, string> = { expression: "Expression", mistake: "Your mistake", listening: "Listening", note: "From your teacher" };
 const GRADE_CLASS: Record<Grade, string> = {
   1: "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100",
   2: "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100",
@@ -84,7 +83,6 @@ export function ReviewSession({ cards, introLevel }: { cards: ReviewCard[]; intr
       <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between gap-3 border-b border-stone-100 px-4 py-2.5">
           <SourceChip source={card.source} detail={[card.lessonNo ? `Lesson ${card.lessonNo}` : null, card.setTitle].filter(Boolean).join(" · ")} />
-          <span className="shrink-0 text-xs text-stone-500">{KIND[card.kind] ?? card.kind}</span>
         </div>
         <div className="jp flex min-h-44 items-center justify-center whitespace-pre-line px-6 py-8 text-center text-2xl">
           {card.kind === "listening" && card.audio && !flipped ? <audio controls src={card.audio} /> : question}
@@ -111,12 +109,9 @@ export function ReviewSession({ cards, introLevel }: { cards: ReviewCard[]; intr
         </div>
       ) : (
         <div className="flex flex-col items-center gap-2">
-          <button className={`${buttonClass} w-full sm:w-64`} onClick={() => setFlipped(true)}>
-            Show answer
+          <button className={`${buttonClass} w-full sm:w-64`} onClick={() => setFlipped(true)} title="Say it out loud, then check">
+            <Mic className="size-4" aria-hidden /> Show answer
           </button>
-          <span className="inline-flex items-center gap-1.5 text-xs text-stone-500">
-            <Mic className="size-3.5" aria-hidden /> Say it out loud first
-          </span>
         </div>
       )}
     </div>

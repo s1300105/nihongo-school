@@ -17,11 +17,8 @@ export function TestForm({ attempt, questions }: { attempt: string; questions: Q
       <input type="hidden" name="attempt" value={attempt} />
       <input type="hidden" name="answers" value={JSON.stringify(answers)} />
       <div className="sticky top-16 z-20 rounded-2xl border border-stone-200 bg-white/90 p-3 shadow-sm backdrop-blur lg:top-4">
-        <div className="mb-1.5 flex justify-between text-sm">
-          <span className="font-medium">
-            {answered} of {questions.length} answered
-          </span>
-          <span className="text-stone-500">{Math.round((answered / questions.length) * 100)}%</span>
+        <div className="mb-1.5 text-right text-sm font-semibold tabular-nums">
+          {answered}/{questions.length}
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-stone-100">
           <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
@@ -54,10 +51,14 @@ export function TestForm({ attempt, questions }: { attempt: string; questions: Q
           </li>
         ))}
       </ol>
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-stone-500">{answered < questions.length ? `${questions.length - answered} unanswered questions count as wrong.` : "All answered."}</p>
+      <div className="flex justify-end">
         <button className={buttonClass} disabled={sending || answered === 0}>
-          {sending ? "Marking…" : "Submit answers"}
+          {sending ? "Marking…" : "Submit"}
+          {!sending && answered < questions.length ? (
+            <span className="rounded-full bg-white/25 px-2 text-xs" title="Unanswered questions count as wrong">
+              {questions.length - answered} left
+            </span>
+          ) : null}
         </button>
       </div>
     </form>

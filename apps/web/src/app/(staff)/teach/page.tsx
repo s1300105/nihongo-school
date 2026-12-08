@@ -53,7 +53,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHeader title="授業" description="担当する授業、承認待ちの分析、代講の募集をまとめて見られます。" />
+      <PageHeader title="授業" />
       {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p> : null}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -120,7 +120,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
         </ActionCard>
       ) : null}
 
-      <Card title="前後2週間の授業" description="日時を押すと、今日の注意点・録音・分析の画面が開きます。">
+      <Card title="前後2週間の授業">
         {lessons.length === 0 ? (
           <Empty icon={CalendarClock}>授業はありません。</Empty>
         ) : (
@@ -181,7 +181,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card title="担当できる時間" description="代講の募集で、この時間に合う授業に印が付きます。">
+        <Card title="担当できる時間">
           {(availability ?? []).length ? (
             <ul className="mb-4 flex flex-wrap gap-2 text-sm">
               {(availability ?? []).map((a) => (

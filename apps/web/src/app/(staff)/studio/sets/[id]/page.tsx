@@ -192,7 +192,6 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
         <>
           <Card
             title="チェック結果"
-            description="AIの下書きを、レベル表・既習の表現と照らし合わせた結果です。"
             action={warnings ? <Badge tone="amber"><AlertTriangle className="size-3" aria-hidden />要確認 {warnings}件</Badge> : <Badge tone="green"><Check className="size-3" aria-hidden />問題なし</Badge>}
           >
             <div className="grid gap-3 text-sm md:grid-cols-2 [&>div]:rounded-xl [&>div]:border [&>div]:border-stone-100 [&>div]:bg-stone-50/60 [&>div]:p-4 [&_h3]:mb-1.5 [&_h3]:text-stone-900">

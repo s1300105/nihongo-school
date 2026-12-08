@@ -77,10 +77,7 @@ export function PrepFlow(p: Props) {
         <Link href="/home" className="text-sm text-stone-500 hover:text-stone-800">
           ← This week
         </Link>
-        <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-brand">
-          Prepare · Step {step + 1} of {STEPS.length}
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{p.title}</h1>
+        <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{p.title}</h1>
         <ol className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(0, 1fr))` }}>
           {STEPS.map((s, i) => (
             <li key={s}>

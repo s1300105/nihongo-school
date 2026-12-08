@@ -3,10 +3,10 @@ import Link from "next/link";
 import { LoginForm } from "./login-form";
 
 const WEEK = [
-  { icon: BookOpen, title: "Prepare", text: "15 minutes with this week's set" },
-  { icon: Bot, title: "Practise with AI", text: "Rehearse before you speak" },
-  { icon: Video, title: "Small-group lesson", text: "50 minutes with a teacher" },
-  { icon: Layers, title: "Review", text: "Your own mistakes, a few minutes a day" },
+  { icon: BookOpen, title: "Prepare", text: "15 min" },
+  { icon: Bot, title: "Practise with AI", text: "15 min" },
+  { icon: Video, title: "Small-group lesson", text: "50 min" },
+  { icon: Layers, title: "Review", text: "5 min a day" },
 ];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
@@ -47,7 +47,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <span className="text-lg font-semibold tracking-tight">Nihongo School</span>
           </Link>
           <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
-          <p className="mt-2 text-sm text-stone-500">We&apos;ll email you a sign-in link. No password needed.</p>
+          <p className="mt-2 text-stone-500">No password needed.</p>
           {error ? <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">Sign-in failed. Please try again.</p> : null}
           <LoginForm next={next?.startsWith("/") ? next : "/home"} />
           <p className="mt-8 text-xs text-stone-400">

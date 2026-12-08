@@ -39,7 +39,6 @@ export default async function CurriculumPage({
     <>
       <PageHeader
         title="カリキュラム"
-        description="ランクごとの道のりです。ユニット（数コマのまとまり）ごとに学ぶことを決め、1コマに1セットを置きます。生徒のロードマップはこの順に並び、1週に1コマずつ進みます。"
       />
       <Tabs items={RANKS.map((r) => ({ id: r, label: `${rankName(r)}（${lessonsOf(r)}コマ）`, href: `/studio/curriculum?rank=${r}` }))} current={rank} />
 
@@ -133,7 +132,6 @@ export default async function CurriculumPage({
                       <span className="text-stone-600">場面（1行に1つ。上から空きコマの順に入ります）</span>
                       <textarea name="scenes" rows={Math.min(empty, 6)} className={`${inputClass} jp`} placeholder={"駅で切符の買い方を聞く\n友だちを週末の映画に誘う"} />
                     </label>
-                    <p className="text-xs text-stone-500 sm:col-span-2">ユニットの目標と重点はAIに渡され、8つの表現と文法ポイントはそれに沿って選ばれます。</p>
                     <div className="sm:col-span-2">
                       <button className={buttonClass}>
                         <Layers className="size-4" aria-hidden /> 下書きを作ってAIで生成
@@ -153,12 +151,12 @@ export default async function CurriculumPage({
         );
       })}
 
-      <Card title="ユニットを足す" description={`${rankName(rank)}の最後に加わります。`}>
+      <Card title="ユニットを足す">
         <UnitForm action={addUnit} rank={rank} />
       </Card>
 
       {outside.length ? (
-        <Card title="どのユニットにも入っていないセット" description="セットの画面で、ユニットとコマを選んで置けます。置かなくても、配信した週には生徒の「More sets」に出ます。">
+        <Card title="どのユニットにも入っていないセット">
           <ul className="flex flex-wrap gap-2 text-sm">
             {outside.map((x) => (
               <li key={x.id}>

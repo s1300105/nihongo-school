@@ -27,7 +27,6 @@ export default async function LevelsPage({ searchParams }: { searchParams: Promi
     <>
       <PageHeader
         title="レベル調査"
-        description="教材の文章・語・文法が、どのレベル（JLPTの目安）かを調べます。入門はN5、初級はN4まで、中級はN3までを「レベル内」とします。"
       />
       {!listed ? (
         <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">

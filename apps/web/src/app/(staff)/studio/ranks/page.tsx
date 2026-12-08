@@ -26,9 +26,8 @@ export default async function RanksPage() {
     <>
       <PageHeader
         title="ランク"
-        description="N5〜N1のランクごとに、教材の在庫、最終テスト、最終テストを受ける条件を管理します。一つのランクに半年〜2年いる前提なので、ランクごとに多くのセットが要ります。"
       />
-      <Card title="ランクごとの教材と最終テスト" description="カリキュラムの各コマにセットを置き、公開・承認済みのセットがコマ数に届くまで作り足してください。" padded={false}>
+      <Card title="ランクごとの教材と最終テスト" padded={false}>
         <div className="overflow-x-auto px-5 pb-4 sm:px-6">
           <table className="data-table">
             <thead>
@@ -80,7 +79,7 @@ export default async function RanksPage() {
         </div>
       </Card>
 
-      <Card title="教材を作る" description="セットはカリキュラムのユニットごとに作ります。ユニットの目標がAIに渡り、表現と文法がそれに沿って選ばれます。">
+      <Card title="教材を作る">
         <ButtonLink href="/studio/curriculum" icon={ArrowRight}>
           カリキュラムを開く
         </ButtonLink>
@@ -88,7 +87,7 @@ export default async function RanksPage() {
 
       <Card
         title="最終テストを受ける条件"
-        description={isAdmin ? "数字は目安です。運用しながら調整してください。" : "変更できるのは管理者だけです。"}
+        description={isAdmin ? undefined : "管理者のみ変更できます"}
       >
         <div className="space-y-3">
           {RANKS.map((r) => {

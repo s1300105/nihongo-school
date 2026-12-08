@@ -11,35 +11,28 @@ export function RankTile({ rank, size = "md", tone = "brand" }: { rank: string; 
   return <span className={`inline-flex shrink-0 items-center justify-center font-bold tracking-tight ${box} ${color}`}>{rankName(rank)}</span>;
 }
 
-/** A compact link to the roadmap with the student's rank and how close the final test is (for the home page). */
+/** A compact link to the roadmap: the rank, then a bar filling towards the next one. */
 export function RankChip({ p }: { p: RankProgress }) {
   const pct = readiness(p);
-  const info = RANK_INFO[p.rank];
   return (
     <Link
       href="/roadmap"
-      className="group flex items-center gap-3 rounded-2xl border border-stone-200/80 bg-white py-2.5 pr-4 pl-2.5 shadow-[var(--shadow-card)] transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
+      aria-label={p.next_rank ? `Rank ${rankName(p.rank)}: ${pct}% of the way to the ${rankName(p.next_rank)} test` : `Rank ${rankName(p.rank)}`}
+      className="flex items-center gap-2.5 rounded-2xl border border-stone-200/80 bg-white p-2 shadow-[var(--shadow-card)] transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
     >
-      <RankTile rank={p.rank} />
-      <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Your rank</p>
-        <p className="font-semibold text-stone-900">
-          {rankName(p.rank)} <span className="font-normal text-stone-500">· {info.title}</span>
-        </p>
-        {p.next_rank ? (
-          <div className="mt-1 flex items-center gap-2">
-            <span className="h-1.5 w-24 overflow-hidden rounded-full bg-stone-100">
-              <span className="block h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
-            </span>
-            <span className="text-xs text-stone-500">
-              {pct}% to {rankName(p.next_rank)} test
-            </span>
-          </div>
-        ) : (
-          <p className="mt-0.5 text-xs text-stone-500">Top rank</p>
-        )}
-      </div>
-      <ArrowRight className="ml-1 size-4 text-stone-300 transition group-hover:text-stone-500" aria-hidden />
+      <RankTile rank={p.rank} size="sm" />
+      {p.next_rank ? (
+        <>
+          <span className="h-2 w-24 overflow-hidden rounded-full bg-stone-100 sm:w-32">
+            <span className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(4, pct)}%` }} />
+          </span>
+          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-stone-300 text-sm font-bold text-stone-400">
+            {rankName(p.next_rank)}
+          </span>
+        </>
+      ) : (
+        <Trophy className="mr-1 size-5 text-amber-500" aria-hidden />
+      )}
     </Link>
   );
 }
@@ -86,28 +79,27 @@ export function RankHero({ p, cleared }: { p: RankProgress; cleared: Record<stri
         <div className="flex items-center gap-4 sm:gap-5">
           <RankTile rank={p.rank} size="lg" tone="white" />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Your rank</p>
             <h2 className="text-xl font-bold tracking-tight sm:text-3xl">
-              {rankName(p.rank)} · {info.title}
+              {info.title}
             </h2>
-            <p className="mt-1 hidden max-w-md text-sm text-white/85 sm:block">{info.can}</p>
-            <p className="mt-1 text-xs text-white/75 sm:mt-2">
-              Since {fmt(p.since)} · week {p.weeks + 1} at {rankName(p.rank)}
-            </p>
           </div>
         </div>
         {p.next_rank ? (
           <div className="w-full rounded-2xl bg-white/15 px-4 py-3 ring-1 ring-inset ring-white/25 sm:w-64 sm:py-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm font-medium text-white/85">Next: {rankName(p.next_rank)}</span>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold"><ArrowRight className="size-4" aria-hidden /> {rankName(p.next_rank)}</span>
               <span className="text-xl font-bold sm:text-2xl">{pct}%</span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-2 text-xs text-white/80">
-              {met} of {reqs.length} requirements for the final test
-            </p>
+            <ol className="mt-3 flex gap-1.5" aria-label={`${met} of ${reqs.length} requirements met`}>
+              {reqs.map((r) => (
+                <li key={r.key} className={`flex size-6 items-center justify-center rounded-full ${r.met ? "bg-white text-brand-strong" : "bg-white/20"}`}>
+                  {r.met ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : null}
+                </li>
+              ))}
+            </ol>
           </div>
         ) : (
           <div className="flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-3 text-sm font-medium ring-1 ring-inset ring-white/25">
@@ -138,7 +130,7 @@ export function RequirementList({ p }: { p: RankProgress }) {
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between">
-        <h3 className="text-sm font-semibold">To take the {rankName(p.rank)} final test</h3>
+        <h3 className="inline-flex items-center gap-1.5 text-sm font-semibold"><GraduationCap className="size-4 text-brand" aria-hidden /> {rankName(p.rank)} final test</h3>
         <span className="text-xs text-stone-500">
           <span className="font-semibold text-stone-900">{met}</span> of {reqs.length}
         </span>
@@ -154,11 +146,10 @@ export function RequirementList({ p }: { p: RankProgress }) {
                 {r.label}
               </span>
               <span className="whitespace-nowrap tabular-nums text-xs text-stone-600">
-                {r.key === "teacher" ? (r.met ? "Recommended" : "Not yet") : `${r.value} / ${r.target}`}
+                {r.key === "teacher" ? (r.met ? <Check className="size-4 text-emerald-600" strokeWidth={3} aria-label="yes" /> : "—") : `${r.value} / ${r.target}`}
               </span>
             </div>
             {r.key !== "teacher" ? <Bar value={r.value} target={r.target} met={r.met} /> : null}
-            <p className="mt-1 text-xs text-stone-500">{r.hint}</p>
           </li>
         ))}
       </ul>
@@ -186,23 +177,33 @@ export function FinalStop({ p }: { p: RankProgress }) {
         {state === "top" ? <Trophy className="size-10" aria-hidden /> : ready ? <GraduationCap className="size-10" aria-hidden /> : <Lock className="size-9" aria-hidden />}
       </span>
       <div className={`mt-5 w-full max-w-sm rounded-2xl p-5 ${ready ? "bg-gradient-to-br from-brand to-orange-500 text-white shadow-[var(--shadow-lift)]" : "border-2 border-dashed border-stone-200 bg-stone-50/60"}`}>
-        <p className={`text-[11px] font-semibold uppercase tracking-wider ${ready ? "text-white/80" : "text-stone-500"}`}>The goal of {rankName(p.rank)}</p>
-        <h3 className={`mt-1 text-lg font-bold ${ready ? "" : "text-stone-800"}`}>
-          {state === "top" ? "You are at the top rank" : `${rankName(p.rank)} final test → ${next}`}
+        <h3 className={`text-lg font-bold ${ready ? "" : "text-stone-800"}`}>
+          {state === "top" ? "Top rank" : `${rankName(p.rank)} final test → ${next}`}
         </h3>
-        <p className={`mt-1 text-sm ${ready ? "text-white/85" : "text-stone-500"}`}>
-          {state === "top"
-            ? "Keep going with a new set every week."
-            : state === "open"
-              ? `You are ready. Score ${p.pass_score}% or more to move up to ${next}.`
-              : state === "in_progress"
-                ? "You have started the test. Pick up where you left off."
-                : state === "wait_retake"
-                  ? `Last score ${p.last_score}%. You can try again from ${fmt(p.retake_from!)}.`
-                  : state === "no_test"
-                    ? "The final test for this rank is being prepared."
-                    : `Opens when all ${reqs.length} requirements are met (${reqs.filter((r) => !r.met).length} to go). Pass it with ${p.pass_score}% or more to move up to ${next}.`}
-        </p>
+        {state === "top" ? null : state === "wait_retake" ? (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-stone-600">
+            <Clock className="size-4" aria-hidden /> {p.last_score}% · retry {fmt(p.retake_from!)}
+          </p>
+        ) : state === "no_test" ? (
+          <p className="mt-2 text-sm text-stone-500">Coming soon</p>
+        ) : (
+          <div className="mt-3 flex items-center justify-center gap-3">
+            <ol className="flex gap-1.5" aria-label={`${reqs.filter((r) => r.met).length} of ${reqs.length} requirements met`}>
+              {reqs.map((r) => (
+                <li
+                  key={r.key}
+                  title={r.label}
+                  className={`flex size-7 items-center justify-center rounded-full ${r.met ? (ready ? "bg-white text-brand-strong" : "bg-emerald-500 text-white") : ready ? "bg-white/20" : "border-2 border-dashed border-stone-300"}`}
+                >
+                  {r.met ? <Check className="size-4" strokeWidth={3} aria-hidden /> : null}
+                </li>
+              ))}
+            </ol>
+            <span className={`rounded-full px-2.5 py-1 text-sm font-bold ${ready ? "bg-white/20" : "bg-stone-100 text-stone-600"}`} title="Pass mark">
+              {p.pass_score}%
+            </span>
+          </div>
+        )}
         {ready ? (
           <Link
             href="/rank-test"
@@ -210,10 +211,6 @@ export function FinalStop({ p }: { p: RankProgress }) {
           >
             {state === "open" ? "Take the final test" : "Continue the test"} <ArrowRight className="size-4" aria-hidden />
           </Link>
-        ) : state === "wait_retake" ? (
-          <span className="mt-3 inline-flex items-center gap-2 text-sm text-stone-500">
-            <Clock className="size-4" aria-hidden /> Review this rank&apos;s sets meanwhile
-          </span>
         ) : null}
       </div>
     </section>

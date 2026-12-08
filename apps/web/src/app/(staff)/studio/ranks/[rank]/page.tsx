@@ -30,7 +30,6 @@ export default async function RankTestEditor({ params, searchParams }: { params:
       <PageHeader
         eyebrow={`${rankName(rank)} 最終テスト`}
         title={test?.title ?? `${rankName(rank)} final test`}
-        description="問題（生徒に見える）と答え（スタッフだけが見える）を分けて保存します。採点はデータベースの中で行うので、生徒は答えを見られません。"
         actions={test ? <Badge tone={test.status === "published" ? "green" : "stone"}>{test.status === "published" ? "公開中" : "下書き"}</Badge> : <Badge>未作成</Badge>}
       />
       {sp.error ? <p className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{sp.error}</p> : null}
@@ -61,7 +60,6 @@ export default async function RankTestEditor({ params, searchParams }: { params:
             <textarea name="key" rows={5} defaultValue={JSON.stringify(answers, null, 2)} className={`${inputClass} font-mono text-xs`} />
           </label>
           <button className={buttonClass}>保存</button>
-          <p className="text-xs text-stone-500">公開すると、そのランクで条件を満たした生徒が受験できます。公開中のテストを置き換えると、前のテストは保管されます。</p>
         </form>
       </Card>
     </>

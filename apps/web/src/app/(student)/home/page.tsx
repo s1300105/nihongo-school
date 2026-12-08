@@ -1,9 +1,8 @@
-import { ArrowRight, BookOpen, Bot, CalendarClock, Check, Layers, type LucideIcon, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, CalendarClock, Check, Clock, Layers, type LucideIcon, Video } from "lucide-react";
 import Link from "next/link";
 import { Card, Empty, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
-import { rankName } from "@/lib/rank";
 import { loadRankProgress } from "@/lib/server/rank";
 import { currentLesson } from "@/lib/path";
 import { loadPath } from "@/lib/server/path";
@@ -30,9 +29,10 @@ export default async function Home() {
   if (!w.student.level) {
     return (
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-orange-500 p-8 text-white shadow-[var(--shadow-lift)] sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-wider text-white/80">Welcome</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">Let&apos;s find your level</h1>
-        <p className="mt-2 max-w-md text-white/85">A 5-minute check so every weekly set fits you: not too easy, not too hard.</p>
+        <h1 className="text-3xl font-bold tracking-tight">Let&apos;s find your level</h1>
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
+          <Clock className="size-4" aria-hidden /> 5 min
+        </p>
         <Link
           href="/placement"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-strong shadow-sm hover:bg-brand-soft"
@@ -60,7 +60,6 @@ export default async function Home() {
   ]);
   const units = await loadPath(s, { rank: w.student.level, tz: w.tz, currentWeek: w.week, since: rank?.since ?? null });
   const unitNow = units.find((u) => u.state === "current") ?? null;
-  const totalLessons = units.reduce((a, u) => a + u.items.length, 0);
 
   // The last lesson the student attended in the past 3 days and has not rated yet.
   const { data: recent } = await s.supabase
@@ -93,7 +92,7 @@ export default async function Home() {
 
   return (
     <>
-      <PageHeader eyebrow={`Week of ${formatWeek(w.week)}`} title={`Welcome back, ${firstName}`} actions={rank ? <RankChip p={rank} /> : null} />
+      <PageHeader title={`Hi, ${firstName}`} actions={rank ? <RankChip p={rank} /> : null} />
 
       {w.student.status === "trial" || w.student.status === "cancelled" ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
@@ -117,6 +116,7 @@ export default async function Home() {
           activePractice={active?.id ?? null}
           canStart={canStart}
           lessonAt={lessonAt}
+          lessonShort={lesson ? new Intl.DateTimeFormat("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: w.tz }).format(new Date(lesson.starts_at)) : null}
           zoom={lesson?.groups?.zoom_url ?? null}
           lessonSoon={!!lessonSoon}
           due={due}
@@ -124,9 +124,9 @@ export default async function Home() {
       )}
 
       {unitNow ? (
-        <Card title={`Your ${rankName(w.student.level)} path`} action={<Link href="/roadmap" className="link text-sm">See the path</Link>}>
-          <UnitStrip unit={unitNow} total={totalLessons} />
-        </Card>
+        <Link href="/roadmap" className="block rounded-[var(--radius-card)] border border-stone-200/80 bg-white p-5 shadow-[var(--shadow-card)] transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)] sm:p-6">
+          <UnitStrip unit={unitNow} />
+        </Link>
       ) : null}
 
       {toRate ? (
@@ -135,31 +135,6 @@ export default async function Home() {
         </Card>
       ) : null}
     </>
-  );
-}
-
-function formatWeek(week: string) {
-  return new Date(`${week}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-}
-
-/** A ring that fills as the week's steps get done. */
-function ProgressRing({ done, total }: { done: number; total: number }) {
-  const r = 42;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className="relative size-28 shrink-0" role="img" aria-label={`This week: ${done} of ${total} steps done`}>
-      <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="10" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke="white" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(c * done) / total} ${c}`} />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-bold leading-none">
-          {done}
-          <span className="text-base font-semibold text-white/70">/{total}</span>
-        </span>
-        <span className="mt-1 text-[11px] font-medium text-white/80">this week</span>
-      </div>
-    </div>
   );
 }
 
@@ -179,6 +154,7 @@ function WeekHero(props: {
   activePractice: string | null;
   canStart: boolean;
   lessonAt: string | null;
+  lessonShort: string | null;
   zoom: string | null;
   lessonSoon: boolean;
   due: number;
@@ -218,26 +194,17 @@ function WeekHero(props: {
     ) : null;
   else if (props.due) action = <Link href="/review" className={heroLink}><Layers className="size-4" aria-hidden /> Start review</Link>;
 
-  // Where each step chip leads, and the short word under it.
-  const meta = [
-    done[0] ? "Done" : "15 min",
-    done[1] ? "Done" : "15 min",
-    done[2] ? "Done" : (props.lessonAt ?? "Not booked"),
-    done[3] ? "Done" : props.due ? `${props.due} due` : "Daily",
-  ];
+  // Only what the student needs under a step: the lesson time and the cards due.
+  const meta = [null, null, done[2] ? null : props.lessonShort, done[3] || !props.due ? null : `${props.due}`];
   const href = [`/sets/${props.setCode}/prep`, props.activePractice ? `/practice/${props.activePractice}` : null, null, "/review"];
 
   return (
     <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 text-white shadow-[var(--shadow-lift)]">
       <div className="flex items-center justify-between gap-6 p-6 sm:p-8">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-white/80">{complete ? "This week" : `Up next · Step ${step} of 4`}</p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+          <h2 className=" text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
           <p className="mt-1.5 truncate text-sm text-white/80">{props.setTitle}</p>
           {action ? <div className="mt-5">{action}</div> : null}
-        </div>
-        <div className="hidden sm:block">
-          <ProgressRing done={done.filter(Boolean).length} total={4} />
         </div>
       </div>
       <ol className="grid grid-cols-4 border-t border-white/20 bg-black/5">
@@ -250,7 +217,7 @@ function WeekHero(props: {
                 <Icon className="size-4" strokeWidth={done[i] ? 3 : 2} aria-hidden />
               </span>
               <span className="mt-1.5 text-xs font-semibold sm:text-sm">{st.title}</span>
-              <span className="truncate text-[11px] text-white/75">{meta[i]}</span>
+              {meta[i] ? <span className="mt-0.5 truncate rounded-full bg-white/20 px-2 text-[11px] font-semibold">{meta[i]}</span> : null}
             </>
           );
           const cls = `flex min-w-0 flex-col items-center px-1 py-3 text-center ${i ? "border-l border-white/15" : ""} ${isNext ? "bg-white/10" : ""}`;

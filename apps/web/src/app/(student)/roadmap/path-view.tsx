@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, ChevronDown, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
 import Link from "next/link";
 import { type PathLesson, type PathUnit, STEP_KEYS, STEP_LABEL, type StepKey } from "@/lib/path";
 
@@ -291,25 +291,27 @@ export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]
     // Units before the one you are in fold away once their lessons are done, so the next lesson stays near the
     // top; a Live still to do stays in view under its unit.
     if (at > 0 && i < at && u.items.length && u.done === u.items.length) {
+      // A finished unit is one row; it opens the unit's review.
+      const last = [...u.items].reverse().find((x) => x.set)?.set;
       const row = (
-        <details key={u.id} aria-label={label} className="group">
-          <summary
-            className={`flex cursor-pointer list-none items-center gap-3 rounded-2xl bg-gradient-to-br ${c.banner} px-4 py-2.5 text-white shadow-sm [&::-webkit-details-marker]:hidden`}
-          >
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/25" aria-label={u.state === "done" ? "Complete" : "Live to do"}>
-              {u.state === "done" ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Video className="size-3.5" aria-hidden />}
-            </span>
-            <span className="min-w-0 flex-1 truncate font-semibold">
-              <span className="font-normal text-white/80">Unit {u.position} · </span>
-              {u.title}
-            </span>
-            <span className="text-sm font-semibold">
-              {u.done}/{u.items.length}
-            </span>
-            <ChevronDown className="size-4 transition group-open:rotate-180" aria-hidden />
-          </summary>
-          <div className="pt-6">{list(u.state === "done")}</div>
-        </details>
+        <Link
+          key={u.id}
+          href={last ? `/review?lesson=${last.code}` : "/review"}
+          aria-label={`${label}: review`}
+          className={`flex items-center gap-3 rounded-2xl bg-gradient-to-br ${c.banner} px-4 py-2.5 text-white shadow-sm transition hover:brightness-105`}
+        >
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/25" aria-label={u.state === "done" ? "Complete" : "Live to do"}>
+            {u.state === "done" ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Video className="size-3.5" aria-hidden />}
+          </span>
+          <span className="min-w-0 flex-1 truncate font-semibold">
+            <span className="font-normal text-white/80">Unit {u.position} · </span>
+            {u.title}
+          </span>
+          <span className="text-sm font-semibold">
+            {u.done}/{u.items.length}
+          </span>
+          <Layers className="size-4 text-white/80" aria-hidden />
+        </Link>
       );
       if (u.state === "done") return row;
       return (

@@ -4,14 +4,15 @@ import { Card, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { loadRankHistory, loadRankProgress } from "@/lib/server/rank";
-import { livesToDo, nextLesson } from "@/lib/path";
+import { livesToDo, MAX_LIVES_TO_DO, nextLesson } from "@/lib/path";
 import { loadPath } from "@/lib/server/path";
 import { loadThisWeek } from "@/lib/student";
-import { LessonPath } from "../roadmap/path-view";
+import { fmtLive, LessonPath, unitColor } from "../roadmap/path-view";
 import { FinalStop, RankHero, RequirementList } from "../roadmap/rank-view";
 import { rateLesson } from "./actions";
 import { StarRating } from "./star-rating";
 import { LessonCard, LivesCard } from "./lesson-card";
+import { LivesButton } from "./lives-button";
 
 export default async function Home() {
   const s = await requireSession();
@@ -83,7 +84,26 @@ export default async function Home() {
 
   return (
     <>
-      <PageHeader title={`Hi, ${firstName}`} />
+      <PageHeader
+        title={`Hi, ${firstName}`}
+        actions={
+          <LivesButton
+            max={MAX_LIVES_TO_DO}
+            items={lives.map((u) => {
+              const b = u.live.booking;
+              return {
+                unitId: u.id,
+                position: u.position,
+                title: u.title,
+                color: unitColor(u).node,
+                when: b ? fmtLive(b.startsAt, w.tz) : null,
+                teacher: b?.teacher ?? null,
+                join: b?.meetingUrl && new Date(b.startsAt).getTime() - Date.now() < 15 * 60_000 ? b.meetingUrl : null,
+              };
+            })}
+          />
+        }
+      />
 
       {w.student.status === "trial" || w.student.status === "cancelled" ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">

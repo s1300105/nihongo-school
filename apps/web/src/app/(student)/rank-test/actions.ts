@@ -9,7 +9,7 @@ export async function startRankTest() {
   const { error } = await s.supabase.rpc("start_rank_test");
   if (error) {
     console.error("start rank test failed:", error.message);
-    redirect("/roadmap");
+    redirect("/home");
   }
   redirect("/rank-test");
 }

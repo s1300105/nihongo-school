@@ -12,7 +12,7 @@ export default async function RankTestResult({ searchParams }: { searchParams: P
   const { data: a } = attempt
     ? await s.supabase.from("rank_test_attempts").select("rank, score, passed, submitted_at").eq("id", attempt).eq("student_id", s.userId).maybeSingle()
     : { data: null };
-  if (!a?.submitted_at) redirect("/roadmap");
+  if (!a?.submitted_at) redirect("/home");
   const p = await loadRankProgress(s);
   if (a.passed) {
     return (
@@ -23,7 +23,7 @@ export default async function RankTestResult({ searchParams }: { searchParams: P
         <p className="mt-3 max-w-lg text-white/85">
           From next week your sets are {rankName(p?.rank)} sets. Your class may change to match your new rank: we will let you know.
         </p>
-        <Link href="/roadmap" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-strong shadow-sm hover:bg-brand-soft">
+        <Link href="/home" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-strong shadow-sm hover:bg-brand-soft">
           See your roadmap <ArrowRight className="size-4" aria-hidden />
         </Link>
       </section>
@@ -38,7 +38,7 @@ export default async function RankTestResult({ searchParams }: { searchParams: P
         {p?.retake_from ? ` from ${new Date(p.retake_from).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : " soon"}.
       </p>
       <div className="mt-6">
-        <ButtonLink href="/roadmap" secondary>
+        <ButtonLink href="/home" secondary>
           Back to your roadmap
         </ButtonLink>
       </div>

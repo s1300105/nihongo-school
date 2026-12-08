@@ -11,32 +11,6 @@ export function RankTile({ rank, size = "md", tone = "brand" }: { rank: string; 
   return <span className={`inline-flex shrink-0 items-center justify-center font-bold tracking-tight ${box} ${color}`}>{rankName(rank)}</span>;
 }
 
-/** A compact link to the roadmap: the rank, then a bar filling towards the next one. */
-export function RankChip({ p }: { p: RankProgress }) {
-  const pct = readiness(p);
-  return (
-    <Link
-      href="/roadmap"
-      aria-label={p.next_rank ? `Rank ${rankName(p.rank)}: ${pct}% of the way to the ${rankName(p.next_rank)} test` : `Rank ${rankName(p.rank)}`}
-      className="flex items-center gap-2.5 rounded-2xl border border-stone-200/80 bg-white p-2 shadow-[var(--shadow-card)] transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
-    >
-      <RankTile rank={p.rank} size="sm" />
-      {p.next_rank ? (
-        <>
-          <span className="h-2 w-24 overflow-hidden rounded-full bg-stone-100 sm:w-32">
-            <span className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(4, pct)}%` }} />
-          </span>
-          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-stone-300 text-sm font-bold text-stone-400">
-            {rankName(p.next_rank)}
-          </span>
-        </>
-      ) : (
-        <Trophy className="mr-1 size-5 text-amber-500" aria-hidden />
-      )}
-    </Link>
-  );
-}
-
 /** The five ranks in a row, on the coloured band: cleared, current and ahead. */
 function MiniLadder({ rank, cleared }: { rank: Rank; cleared: Record<string, string> }) {
   const at = RANKS.indexOf(rank);

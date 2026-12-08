@@ -12,11 +12,11 @@ import { type Question, TestForm } from "./test-form";
 export default async function RankTestPage() {
   const s = await requireSession();
   const p = await loadRankProgress(s);
-  if (!p) redirect("/roadmap");
+  if (!p) redirect("/home");
   const state = testState(p);
-  if (state !== "open" && state !== "in_progress") redirect("/roadmap");
+  if (state !== "open" && state !== "in_progress") redirect("/home");
   const { data: test } = await s.supabase.from("rank_tests").select("id, title, questions").eq("id", p.test_id!).maybeSingle();
-  if (!test) redirect("/roadmap");
+  if (!test) redirect("/home");
   const questions = (test.questions ?? []) as Question[];
 
   if (state === "in_progress") {
@@ -57,7 +57,7 @@ export default async function RankTestPage() {
           <button className={buttonClass}>
             <GraduationCap className="size-4" aria-hidden /> Start the test
           </button>
-          <Link href="/roadmap" className="text-sm text-stone-500 hover:text-stone-800">
+          <Link href="/home" className="text-sm text-stone-500 hover:text-stone-800">
             Not now
           </Link>
         </form>

@@ -79,11 +79,11 @@ export default async function ProgressPage() {
           </ol>
         </Tile>
         {rank?.next_rank ? (
-          <Tile icon={Trophy} label={`To ${rankName(rank.next_rank)} test`} value={`${ready}%`} href="/roadmap">
+          <Tile icon={Trophy} label={`To ${rankName(rank.next_rank)} test`} value={`${ready}%`} href="/home">
             <Meter value={ready} max={100} tone="brand" label={`${ready}% of the way to the final test`} />
           </Tile>
         ) : (
-          <Tile icon={Trophy} label="Rank" value={rankName(rank?.rank)} href="/roadmap">
+          <Tile icon={Trophy} label="Rank" value={rankName(rank?.rank)} href="/home">
             <Meter value={1} max={1} tone="brand" label="Top rank" />
           </Tile>
         )}
@@ -113,7 +113,7 @@ export default async function ProgressPage() {
         </div>
       </Card>
 
-        <Card title="Weekly sets" action={<Link href="/roadmap" className="link text-sm">Roadmap</Link>}>
+        <Card title="Weekly sets" action={<Link href="/home" className="link text-sm">Path</Link>}>
           {recent.length ? (
             <div className="overflow-x-auto pt-8 lg:overflow-visible lg:pt-0">
               <table className="w-full border-separate border-spacing-1.5 text-xs">

@@ -1,4 +1,4 @@
-import { BookOpenCheck, PenLine, SpellCheck, TextCursorInput, ThumbsUp } from "lucide-react";
+import { BookOpenCheck, PenLine, SpellCheck, TextCursorInput, ThumbsUp, Video } from "lucide-react";
 import Link from "next/link";
 import { buttonClass, Empty, inputClass, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
@@ -7,13 +7,13 @@ import { fallbackPack, type ReviewPack, type SetExpression } from "@/lib/review-
 import { adminClient } from "@/lib/server/admin";
 import { RANKS, rankName } from "@/lib/rank";
 import { loadPath } from "@/lib/server/path";
-import { loadRankProgress } from "@/lib/server/rank";
 import { loadThisWeek } from "@/lib/student";
 import { isWeekend } from "@/lib/week";
 import { LessonNode, unitColor } from "../roadmap/path-view";
 import { submitDiary } from "./actions";
 import { DrillForm } from "./drill-form";
 import { LessonReview, type Mistake, type Phrase, type TeacherCard } from "./lesson-review";
+import { LiveReview } from "./live-review";
 import { ReviewPicker } from "./review-picker";
 
 type Mode = "review" | "fix" | "cloze" | "diary";
@@ -26,13 +26,13 @@ type Detail = { card_id: string; said: string; correct: string; type: string; no
  * teacher's corrections, a quiz and the results. It opens on the lesson done last; the row of lessons
  * at the bottom switches to another.
  */
-export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ lesson?: string; mode?: string; rank?: string; unit?: string }> }) {
+export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ lesson?: string; live?: string; mode?: string; rank?: string; unit?: string }> }) {
   const sp = await searchParams;
   const s = await requireSession();
   const w = await loadThisWeek(s);
+  if (sp.live) return <LiveReview s={s} tz={w.tz} lessonId={sp.live} mode={sp.mode} />;
   const rank = w.student?.level ?? "n5";
   const now = new Date();
-  const progress = await loadRankProgress(s);
   const [{ data: mine }, { data: drills }, { data: diary }] = await Promise.all([
     s.supabase.from("cards").select("set_id, due_at").eq("student_id", s.userId).not("set_id", "is", null).limit(5000),
     s.supabase.from("drills").select("id, kind, items, available_from, set_id").is("completed_at", null),
@@ -51,17 +51,15 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const doneRanks = RANKS.slice(0, RANKS.indexOf(rank as (typeof RANKS)[number]) + 1) as string[];
   const paths = new Map<string, ReturnType<typeof loadPath>>();
   const pathFor = (r: string) => {
-    if (!paths.has(r)) paths.set(r, loadPath(s, { rank: r, tz: w.tz, currentWeek: w.week, since: r === rank ? (progress?.since ?? null) : null }));
+    if (!paths.has(r)) paths.set(r, loadPath(s, { rank: r }));
     return paths.get(r)!;
   };
   const withCards = (units: Awaited<ReturnType<typeof loadPath>>) =>
     units.flatMap((u) => u.items.map((x) => ({ x, u }))).filter(({ x }) => x.set && count.has(x.set.id));
 
-  // The lesson to review: the one asked for, else the one done last at the current rank (the latest week that
-  // has started, preferring one the student has worked on).
+  // The lesson to review: the one asked for, else the last one the student worked on at the current rank.
   const current = withCards(await pathFor(rank));
-  const past = current.filter(({ x }) => x.week && x.week <= w.week).sort((a, b) => b.x.week!.localeCompare(a.x.week!));
-  const last = past.find(({ x }) => x.doneCount > 0) ?? past[0] ?? current.at(-1);
+  const last = current.filter(({ x }) => x.doneCount > 0).at(-1) ?? current.at(-1);
   let chosen = sp.lesson ? current.find(({ x }) => x.set!.code === sp.lesson) : undefined;
   let chosenRank = rank;
   if (sp.lesson && !chosen) {
@@ -195,7 +193,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
           ) : mode === "cloze" && cloze ? (
             <DrillForm id={cloze.id} kind={cloze.kind} items={cloze.items} />
           ) : (
-            <Diary weekend={weekend} setId={w.set?.id ?? ""} entries={(diary ?? []) as { id: string; text: string; correction: Correction | null }[]} />
+            <Diary weekend={weekend} setId={set.id} entries={(diary ?? []) as { id: string; text: string; correction: Correction | null }[]} />
           )}
         </div>
 
@@ -211,10 +209,10 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
             rank={pickRank}
             ranks={doneRanks.map((r) => ({ id: r, label: rankName(r) }))}
             unit={pickUnit?.id ?? ""}
-            units={pickUnits.map((u) => ({ id: u.id, label: u.extra ? "More sets" : `Unit ${u.position} · ${u.title}`, empty: !unitHas(u) }))}
+            units={pickUnits.map((u) => ({ id: u.id, label: `Unit ${u.position} · ${u.title}`, empty: !unitHas(u) }))}
           />
         </div>
-        {lessons.length ? null : <Empty icon={BookOpenCheck}>No lessons to review in this unit yet.</Empty>}
+        {lessons.length || pickUnit?.live.state === "done" ? null : <Empty icon={BookOpenCheck}>No lessons to review in this unit yet.</Empty>}
         <ol className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
           {lessons.map(({ x, u }) => {
             const c = count.get(x.set!.id)!;
@@ -241,6 +239,22 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
               </li>
             );
           })}
+          {pickUnit?.live.state === "done" && pickUnit.live.booking ? (
+            <li>
+              <Link
+                href={`/review?live=${pickUnit.live.booking.lessonId}`}
+                className="relative flex w-full items-center gap-3 rounded-2xl border border-stone-200/80 bg-white p-3 pr-4 shadow-[var(--shadow-card)] transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
+              >
+                <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl text-white ${unitColor(pickUnit).node}`}>
+                  <Video className="size-5" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-stone-500">Unit {pickUnit.position}</span>
+                  <span className="block truncate font-medium text-stone-900">Live</span>
+                </span>
+              </Link>
+            </li>
+          ) : null}
         </ol>
       </section>
     </>

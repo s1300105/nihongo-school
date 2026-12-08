@@ -1,5 +1,10 @@
 /** Review activity by day, for the progress page. Pure. */
-import { addDays } from "./path";
+/** The day `n` days after `day` (YYYY-MM-DD). */
+export function addDays(day: string, n: number): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
 
 export type Day = { day: string; count: number; future: boolean };
 

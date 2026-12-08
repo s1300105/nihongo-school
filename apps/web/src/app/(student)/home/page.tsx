@@ -1,18 +1,17 @@
-import { ArrowRight, CalendarClock, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
-import { Card, Empty, PageHeader } from "@/components/ui";
+import { Card, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { loadRankHistory, loadRankProgress } from "@/lib/server/rank";
-import { currentLesson } from "@/lib/path";
+import { livesToDo, nextLesson } from "@/lib/path";
 import { loadPath } from "@/lib/server/path";
 import { loadThisWeek } from "@/lib/student";
-import { formatDateTime } from "@/lib/week";
 import { LessonPath } from "../roadmap/path-view";
 import { FinalStop, RankHero, RequirementList } from "../roadmap/rank-view";
 import { rateLesson } from "./actions";
 import { StarRating } from "./star-rating";
-import { WeekCard } from "./week-card";
+import { LessonCard, LivesCard } from "./lesson-card";
 
 export default async function Home() {
   const s = await requireSession();
@@ -38,29 +37,16 @@ export default async function Home() {
     );
   }
 
-  const set = w.set;
-  let prepDone = false;
-  let practiceSessions: { id: string; status: string }[] = [];
-  if (set) {
-    const [{ data: prep }, { data: sessions }] = await Promise.all([
-      s.supabase.from("prep_progress").select("completed_at").eq("student_id", s.userId).eq("set_id", set.id).maybeSingle(),
-      s.supabase.from("practice_sessions").select("id, status").eq("student_id", s.userId).eq("set_id", set.id),
-    ]);
-    prepDone = !!prep?.completed_at;
-    practiceSessions = sessions ?? [];
-  }
-  const [{ count: dueCards }, rank] = await Promise.all([
-    s.supabase.from("cards").select("id", { count: "exact", head: true }).eq("student_id", s.userId).lte("due_at", new Date().toISOString()),
-    loadRankProgress(s),
-  ]);
-  const units = await loadPath(s, {
-    rank: w.student.level,
-    tz: w.tz,
-    currentWeek: w.week,
-    since: rank?.since ?? null,
-  });
+  const [rank, units] = await Promise.all([loadRankProgress(s), loadPath(s, { rank: w.student.level })]);
+  const next = nextLesson(units);
+  const set = next?.lesson.set ?? null;
+  const { data: sessions } = set
+    ? await s.supabase.from("practice_sessions").select("id, status").eq("student_id", s.userId).eq("set_id", set.id)
+    : { data: [] as { id: string; status: string }[] };
+  const active = (sessions ?? []).find((p) => p.status === "active");
+  const finished = (sessions ?? []).filter((p) => p.status !== "active").length;
 
-  // The last lesson the student attended in the past 3 days and has not rated yet.
+  // The last Live the student attended in the past 3 days and has not rated yet.
   const { data: recent } = await s.supabase.from("lesson_attendance").select("lesson_id, lessons(starts_at)").eq("student_id", s.userId).eq("attended", true).limit(5);
   const { data: rated } = await s.supabase.from("lesson_feedback").select("lesson_id").eq("student_id", s.userId);
   const ratedIds = new Set((rated ?? []).map((r) => r.lesson_id));
@@ -68,49 +54,32 @@ export default async function Home() {
     const at = (r.lessons as unknown as { starts_at: string } | null)?.starts_at;
     return at && Date.now() - new Date(at).getTime() < 3 * 86_400_000 && !ratedIds.has(r.lesson_id);
   });
-  const active = practiceSessions.find((p) => p.status === "active");
-  const finished = practiceSessions.filter((p) => p.status !== "active").length;
-  const canStart = finished < limits.practiceSessionsPerSet();
-  const due = dueCards ?? 0;
-  const lesson = w.nextLesson;
-  // This week's steps as the roadmap counts them, so both pages agree.
-  const thisWeek = currentLesson(units);
-  const lessonDone = thisWeek ? thisWeek.steps.lesson : lesson?.status === "approved";
-  const lessonSoon = lesson && new Date(lesson.starts_at).getTime() - Date.now() < 30 * 60_000;
-  const reviewDone = thisWeek ? thisWeek.steps.review : due === 0;
   const firstName = (w.profile?.display_name || "").split(" ")[0] || "there";
-  const doneFlags = [prepDone, finished > 0, lessonDone, reviewDone];
-  // The one thing to do next, in the order of the week.
-  const nextStep = !set ? null : !prepDone ? 1 : finished === 0 ? 2 : lesson && !lessonDone ? 3 : 4;
-  const lessonAt = lesson ? formatDateTime(lesson.starts_at, w.tz) : null;
 
   const history = await loadRankHistory(s);
   const cleared: Record<string, string> = {};
   for (const h of history) if (h.from_rank && h.reason === "test") cleared[h.from_rank] = h.created_at;
-  const weekCard = set ? (
-    <WeekCard
-      step={nextStep ?? 4}
-      done={doneFlags}
-      setTitle={set.title}
-      setCode={set.code}
-      activePractice={active?.id ?? null}
-      canStart={canStart}
-      lessonAt={lessonAt}
-      lessonShort={
-        lesson
-          ? new Intl.DateTimeFormat("en-GB", {
-              weekday: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-              timeZone: w.tz,
-            }).format(new Date(lesson.starts_at))
-          : null
-      }
-      zoom={lesson?.groups?.zoom_url ?? null}
-      lessonSoon={!!lessonSoon}
-      due={due}
-    />
-  ) : null;
+
+  // Under the next lesson: its card, or (when it waits for a Live) the Lives to do.
+  const lives = livesToDo(units);
+  // A booked Live within a day gets its own card (with Join); otherwise the Live buttons on the path do.
+  const soon = lives.filter((u) => u.live.booking && new Date(u.live.booking.startsAt).getTime() - Date.now() < 86_400_000);
+  const slot =
+    next && next.lesson.status === "waiting" ? (
+      <LivesCard units={lives} tz={w.tz} waiting />
+    ) : next && set ? (
+      <div className="space-y-4">
+        <LessonCard
+          number={next.lesson.number}
+          setTitle={set.title}
+          setCode={set.code}
+          done={[next.lesson.steps.prep, next.lesson.steps.practice, next.lesson.steps.review]}
+          activePractice={active?.id ?? null}
+          canStart={finished < limits.practiceSessionsPerSet()}
+        />
+        {soon.length ? <LivesCard units={soon} tz={w.tz} waiting={false} /> : null}
+      </div>
+    ) : null;
 
   return (
     <>
@@ -118,7 +87,7 @@ export default async function Home() {
 
       {w.student.status === "trial" || w.student.status === "cancelled" ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-          <span>{w.student.status === "trial" ? "You are on a trial." : "Your plan is not active."} Choose a plan to join a group lesson.</span>
+          <span>{w.student.status === "trial" ? "You are on a trial." : "Your plan is not active."} Choose a plan to book Lives.</span>
           <Link href="/account" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
             Choose a plan <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -131,20 +100,14 @@ export default async function Home() {
         </Card>
       ) : null}
 
-      {!set ? (
-        <Card>
-          <Empty icon={CalendarClock}>This week&apos;s set comes out on Friday.</Empty>
-        </Card>
-      ) : !thisWeek ? (
-        weekCard
-      ) : null}
+      {!next && lives.length ? <LivesCard units={lives} tz={w.tz} waiting={false} /> : null}
 
       {rank ? (
         <section className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[var(--shadow-lift)]">
           <RankHero p={rank} cleared={cleared} />
           <div className="grid gap-8 p-4 sm:p-6 lg:grid-cols-[1fr_18rem]">
             <div className="min-w-0">
-              <LessonPath units={units} goal={<FinalStop p={rank} />} currentSlot={weekCard} />
+              <LessonPath units={units} tz={w.tz} goal={<FinalStop p={rank} />} currentSlot={slot} />
             </div>
             <aside className="self-start rounded-2xl bg-stone-50 p-5 ring-1 ring-inset ring-stone-200/70 lg:sticky lg:top-6">
               <RequirementList p={rank} />
@@ -153,7 +116,7 @@ export default async function Home() {
         </section>
       ) : (
         <Card>
-          <LessonPath units={units} currentSlot={weekCard} />
+          <LessonPath units={units} tz={w.tz} currentSlot={slot} />
         </Card>
       )}
     </>

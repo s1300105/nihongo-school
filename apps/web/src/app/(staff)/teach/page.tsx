@@ -5,7 +5,8 @@ import { requireArea } from "@/lib/auth";
 import { STATUS_JA } from "@/lib/labels";
 import { fitsAvailability, type OpenSubstitution } from "@/lib/substitutions";
 import { formatDateTime } from "@/lib/week";
-import { acceptSubstitute, addAvailability, cancelSubstitute, removeAvailability, requestSubstitute } from "./actions";
+import { rankName } from "@/lib/rank";
+import { acceptSubstitute, addAvailability, addLiveTimes, cancelSubstitute, removeAvailability, removeLiveTime, requestSubstitute } from "./actions";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -17,7 +18,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
   const [{ data: mine }, { data: availability }, { data: payouts }, { data: me }, { data: openSubs }, { data: myGroups }] = await Promise.all([
     s.supabase
       .from("lessons")
-      .select("id, starts_at, status, is_substitute, groups(name, level), sets(code, title)")
+      .select("id, starts_at, status, is_substitute, group_id, capacity, groups(name, level), sets(code, title), units(position, title, rank), lesson_bookings(student_id)")
       .eq("teacher_id", s.userId)
       .gte("starts_at", since)
       .lte("starts_at", until)
@@ -40,7 +41,10 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
         .lte("starts_at", until)
     : { data: [] };
   const coveredIds = new Set((covered ?? []).map((l) => l.id));
-  const lessons = [...(mine ?? []), ...(covered ?? [])].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  // Live times nobody has booked yet are listed with the times, not as lessons.
+  const booked = (l: object) => (l as { lesson_bookings?: unknown[] }).lesson_bookings?.length ?? 0;
+  const emptyTimes = (mine ?? []).filter((l) => !l.group_id && booked(l) === 0 && new Date(l.starts_at) > new Date());
+  const lessons = [...(mine ?? []).filter((l) => !emptyTimes.includes(l)), ...(covered ?? [])].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
   const open = (openSubs ?? []) as OpenSubstitution[];
   const myRequest = new Map(open.filter((o) => o.requested_by === s.userId).map((o) => [o.lesson_id, o.id]));
   const coverNeeded = open.filter((o) => o.requested_by !== s.userId);
@@ -48,7 +52,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
   const waiting = (mine ?? []).filter((l) => l.status === "awaiting_approval");
 
   const nextLesson = (mine ?? []).find((l) => l.status === "scheduled" && new Date(l.starts_at) > new Date());
-  const nextGroup = nextLesson ? (nextLesson.groups as unknown as { name: string } | null)?.name : null;
+  const nextGroup = nextLesson ? ((nextLesson.groups as unknown as { name: string } | null)?.name ?? "Live") : null;
   const latestPay = (payouts ?? [])[0];
 
   return (
@@ -139,6 +143,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
                 {lessons.map((l) => {
                   const g = l.groups as unknown as { name: string; level: string } | null;
                   const set = l.sets as unknown as { code: string; title: string } | null;
+                  const unit = (l as { units?: unknown }).units as { position: number; title: string; rank: string } | null;
                   const st = STATUS_JA[l.status] ?? { label: l.status, tone: "stone" as const };
                   return (
                     <tr key={l.id}>
@@ -148,9 +153,20 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
                         </Link>
                       </td>
                       <td>
-                        {g?.name} <span className="text-xs text-stone-400">{g?.level}</span>
+                        {g ? (
+                          <>
+                            {g.name} <span className="text-xs text-stone-400">{g.level}</span>
+                          </>
+                        ) : (
+                          <>
+                            Live <span className="text-xs text-stone-400">{unit ? `${rankName(unit.rank)}・ユニット${unit.position}` : ""}</span>{" "}
+                            <Badge tone="blue">
+                              予約 {booked(l)}/{(l as { capacity?: number }).capacity}
+                            </Badge>
+                          </>
+                        )}
                       </td>
-                      <td className="text-stone-600">{set ? `${set.code} ${set.title}` : "—"}</td>
+                      <td className="text-stone-600">{set ? `${set.code} ${set.title}` : unit ? unit.title : "—"}</td>
                       <td>
                         <div className="flex flex-wrap gap-1">
                           <Badge tone={st.tone}>{st.label}</Badge>
@@ -164,7 +180,7 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
                             <input type="hidden" name="id" value={myRequest.get(l.id)} />
                             <button className="text-xs font-medium text-stone-500 hover:text-stone-800">募集を取り消す</button>
                           </form>
-                        ) : l.status === "scheduled" && new Date(l.starts_at) > new Date() ? (
+                        ) : l.status === "scheduled" && new Date(l.starts_at) > new Date() && (l as { group_id?: string | null }).group_id ? (
                           <form action={requestSubstitute}>
                             <input type="hidden" name="lessonId" value={l.id} />
                             <button className="text-xs font-medium text-stone-500 hover:text-stone-800">代講を依頼</button>
@@ -177,6 +193,46 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
               </tbody>
             </table>
           </div>
+        )}
+      </Card>
+
+      <Card title="Liveの枠">
+        <form action={addLiveTimes} className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-[10rem_7rem_8rem_7rem_auto]">
+          <input type="date" name="date" required className={inputClass} aria-label="日付" />
+          <input type="time" name="time" required step={900} className={inputClass} aria-label="時刻" />
+          <select name="weeks" defaultValue="4" className={inputClass} aria-label="くり返し">
+            {[1, 2, 3, 4, 6, 8].map((n) => (
+              <option key={n} value={n}>
+                {n === 1 ? "1回だけ" : `${n}週くり返す`}
+              </option>
+            ))}
+          </select>
+          <select name="capacity" defaultValue="4" className={inputClass} aria-label="定員">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <option key={n} value={n}>
+                定員{n}人
+              </option>
+            ))}
+          </select>
+          <button className={secondaryButtonClass}>枠を追加</button>
+        </form>
+        {emptyTimes.length ? (
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {emptyTimes.map((l) => (
+              <li key={l.id} className="inline-flex items-center gap-1 rounded-full bg-stone-100 py-1 pr-1 pl-3 text-stone-700">
+                {formatDateTime(l.starts_at, tz, "ja-JP")}
+                <span className="text-xs text-stone-400">定員{(l as { capacity?: number }).capacity}</span>
+                <form action={removeLiveTime}>
+                  <input type="hidden" name="id" value={l.id} />
+                  <button className="rounded-full p-1 text-stone-400 hover:bg-stone-200 hover:text-stone-700" aria-label="削除">
+                    <X className="size-3.5" aria-hidden />
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-sm text-stone-500">空いている枠はありません。</p>
         )}
       </Card>
 

@@ -5,7 +5,7 @@ import { requireArea } from "@/lib/auth";
 import { MISTAKE_TYPE_JA, STATUS_JA } from "@/lib/labels";
 import { formatDateTime } from "@/lib/week";
 import { endorseRank } from "../../actions";
-import { addMistake, finishApproval, pickForReview, reviewMistake, saveAttendance, unpickReview } from "./actions";
+import { addMistake, finishApproval, pickForReview, reviewMistake, saveAttendance, saveMeetingUrl, unpickReview } from "./actions";
 import { RecordingUpload } from "./recording-upload";
 
 type ReviewPick = { card_id: string; student_id: string; kind: string; expression_position: number | null; front: string; back: string; pick_note: string | null };
@@ -23,21 +23,29 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const s = await requireArea("teach");
   const { data: lesson } = await s.supabase
     .from("lessons")
-    .select("id, starts_at, status, group_id, set_id, teacher_id, groups(name, level, zoom_url, timezone), sets(code, title)")
+    .select("id, starts_at, status, group_id, set_id, unit_id, capacity, meeting_url, teacher_id, groups(name, level, zoom_url, timezone), sets(code, title), units(position, title, rank, goal, focus)")
     .eq("id", id)
     .maybeSingle();
   if (!lesson) notFound();
   const g = lesson.groups as unknown as { name: string; level: string; zoom_url: string | null; timezone: string } | null;
   const set = lesson.sets as unknown as { code: string; title: string } | null;
+  // A Live: no group; the students are those who booked it, the material is the whole unit.
+  const unit = lesson.units as unknown as { position: number; title: string; rank: string; goal: string; focus: string[] } | null;
+  const { data: unitSets } = lesson.unit_id
+    ? await s.supabase.from("sets").select("id, code, title, unit_lesson").eq("unit_id", lesson.unit_id).eq("status", "published").order("unit_lesson")
+    : { data: [] };
+  const exprSets = lesson.set_id ? [lesson.set_id] : (unitSets ?? []).map((x) => x.id as string);
   const [{ data: roster }, { data: brief }, { data: guideRow }, { data: attendance }, { data: recordings }, { data: mistakes }, { data: expressions }] =
     await Promise.all([
-      s.supabase.rpc("group_roster", { gid: lesson.group_id }),
+      lesson.group_id ? s.supabase.rpc("group_roster", { gid: lesson.group_id }) : s.supabase.rpc("live_roster", { p_lesson: id }),
       s.supabase.from("lesson_briefs").select("content, generated_at").eq("lesson_id", id).maybeSingle(),
       lesson.set_id ? s.supabase.from("set_contents").select("lesson_guide").eq("set_id", lesson.set_id).maybeSingle() : Promise.resolve({ data: null }),
       s.supabase.from("lesson_attendance").select("student_id, attended, teacher_comment, good_moments").eq("lesson_id", id),
       s.supabase.from("recordings").select("id, participant_label, status, created_at").eq("lesson_id", id),
       s.supabase.from("mistakes").select("*").eq("source", "lesson").eq("source_id", id).order("created_at"),
-      lesson.set_id ? s.supabase.from("set_expressions").select("position, expression, meaning_en").eq("set_id", lesson.set_id).order("position") : Promise.resolve({ data: [] }),
+      exprSets.length
+        ? s.supabase.from("set_expressions").select("set_id, position, expression, meaning_en").in("set_id", exprSets).order("position")
+        : Promise.resolve({ data: [] }),
     ]);
   const { data: pickRows } = await s.supabase.rpc("lesson_review_picks", { p_lesson: id });
   const picks = (pickRows ?? []) as ReviewPick[];
@@ -56,29 +64,76 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const pending = (mistakes ?? []).filter((m) => m.status === "pending");
   const st = STATUS_JA[lesson.status] ?? { label: lesson.status, tone: "stone" as const };
   const tz = g?.timezone ?? "Asia/Tokyo";
+  const title = g?.name ?? (unit ? `Live ${rankName(unit.rank)} ユニット${unit.position}` : "Live（予約なし）");
+  const meeting = g?.zoom_url ?? lesson.meeting_url;
+  const setOrder = new Map((unitSets ?? []).map((x, i) => [x.id as string, i]));
+  const exprList = ((expressions ?? []) as { set_id: string; position: number; expression: string; meaning_en: string }[]).sort(
+    (a, b) => (setOrder.get(a.set_id) ?? 0) - (setOrder.get(b.set_id) ?? 0) || a.position - b.position,
+  );
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-bold tracking-tight sm:text-[1.75rem]">
-          {g?.name} <span className="text-stone-400">·</span> {formatDateTime(lesson.starts_at, tz, "ja-JP")}
+          {title} <span className="text-stone-400">·</span> {formatDateTime(lesson.starts_at, tz, "ja-JP")}
         </h1>
         <Badge tone={st.tone}>{st.label}</Badge>
-        {g?.zoom_url ? (
-          <a href={g.zoom_url} className={secondaryButtonClass} target="_blank" rel="noreferrer">
+        {meeting ? (
+          <a href={meeting} className={secondaryButtonClass} target="_blank" rel="noreferrer">
             Zoomを開く
           </a>
         ) : null}
-      </div>
-      <p className="text-sm text-stone-600">
-        教材：{set ? `${set.code} ${set.title}` : "未設定"}
-        {set ? (
-          <>
-            {" "}
-            · <a className="link" href={`/sets/${set.code}/prep`}>生徒の予習画面</a>
-          </>
+        {!lesson.group_id ? (
+          <Badge tone="blue">
+            予約 {students.length}/{lesson.capacity}
+          </Badge>
         ) : null}
-      </p>
+      </div>
+      {!lesson.group_id ? (
+        <form action={saveMeetingUrl} className="flex max-w-xl gap-2 text-sm">
+          <input type="hidden" name="lessonId" value={id} />
+          <input name="url" type="url" defaultValue={lesson.meeting_url ?? ""} placeholder="https://zoom.us/j/…" className={inputClass} aria-label="会議のURL" />
+          <button className={secondaryButtonClass}>保存</button>
+        </form>
+      ) : null}
+      {unit ? (
+        <section className="rounded-[var(--radius-card)] border border-stone-200/80 bg-white p-5 shadow-[var(--shadow-card)]">
+          <h2 className="font-semibold text-stone-900">
+            ユニット{unit.position}：{unit.title}
+          </h2>
+          <p className="mt-1 text-sm text-stone-600">目標：{unit.goal}</p>
+          {unit.focus.length ? (
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {unit.focus.map((f) => (
+                <li key={f} className="jp rounded-full bg-stone-100 px-2 py-0.5 text-xs leading-5 text-stone-700">
+                  {f}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            {(unitSets ?? []).map((x) => (
+              <li key={x.id} className="rounded-xl bg-stone-50 px-3 py-2">
+                <span className="text-xs text-stone-500">コマ{x.unit_lesson}</span>
+                <a href={`/sets/${x.code}/prep`} className="link block truncate">
+                  {x.code} {x.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      {unit ? null : (
+        <p className="text-sm text-stone-600">
+          教材：{set ? `${set.code} ${set.title}` : "未設定"}
+          {set ? (
+            <>
+              {" "}
+              · <a className="link" href={`/sets/${set.code}/prep`}>生徒の予習画面</a>
+            </>
+          ) : null}
+        </p>
+      )}
 
       <Card title="授業前ブリーフ">
         {content ? (
@@ -145,7 +200,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           </div>
           {(expressions ?? []).length ? (
             <div className="jp mt-3 text-sm text-stone-600">
-              今週の表現：{(expressions ?? []).map((e) => e.expression).join("、")}
+              今週の表現：{exprList.map((e) => e.expression).join("、")}
             </div>
           ) : null}
         </Card>
@@ -163,7 +218,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         ) : pick === "error" ? (
           <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">追加できませんでした。</p>
         ) : null}
-        {lesson.set_id ? (
+        {exprList.length ? (
           <form action={pickForReview} className="space-y-4 text-sm">
             <input type="hidden" name="lessonId" value={id} />
             <fieldset>
@@ -178,11 +233,11 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
               </div>
             </fieldset>
             <fieldset>
-              <legend className="mb-2 font-medium text-stone-700">今週の表現から</legend>
+              <legend className="mb-2 font-medium text-stone-700">{unit ? "ユニットの表現から" : "今週の表現から"}</legend>
               <div className="grid gap-2 sm:grid-cols-2">
-                {(expressions ?? []).map((e) => (
-                  <label key={e.position} className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 px-3 py-2 has-checked:border-brand has-checked:bg-brand-soft">
-                    <input type="checkbox" name="position" value={e.position} className="accent-[var(--color-brand)]" />
+                {exprList.map((e) => (
+                  <label key={`${e.set_id}:${e.position}`} className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 px-3 py-2 has-checked:border-brand has-checked:bg-brand-soft">
+                    <input type="checkbox" name="expr" value={`${e.set_id}:${e.position}`} className="accent-[var(--color-brand)]" />
                     <span className="jp font-medium">{e.expression}</span>
                     <span className="truncate text-xs text-stone-500">{e.meaning_en}</span>
                   </label>

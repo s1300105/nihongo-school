@@ -1,4 +1,4 @@
-import { BookOpen, Bot, Check, Flame, Layers, type LucideIcon, Route, Sparkles, Trophy, Video } from "lucide-react";
+import { BookOpen, Bot, Check, Flame, Layers, type LucideIcon, Route, Sparkles, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Meter, Tip } from "@/components/chart";
 import { Card, Empty, PageHeader } from "@/components/ui";
@@ -15,7 +15,7 @@ type Report = { text: { headline_en: string; next_goal_en: string } };
 
 const WEEKS = 12;
 const HEAT = ["bg-stone-100", "bg-emerald-200", "bg-emerald-400", "bg-emerald-500", "bg-emerald-700"] as const;
-const STEP_ICON: Record<StepKey, LucideIcon> = { prep: BookOpen, practice: Bot, lesson: Video, review: Layers };
+const STEP_ICON: Record<StepKey, LucideIcon> = { prep: BookOpen, practice: Bot, review: Layers };
 const fmt = (day: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
 
@@ -31,7 +31,7 @@ export default async function ProgressPage() {
     s.supabase.from("card_reviews").select("reviewed_at, cards!inner(student_id)").eq("cards.student_id", s.userId).gte("reviewed_at", since).limit(5000),
     loadRankProgress(s),
   ]);
-  const units = w.student?.level ? await loadPath(s, { rank: w.student.level, tz: w.tz, currentWeek: w.week, since: rank?.since ?? null }) : [];
+  const units = w.student?.level ? await loadPath(s, { rank: w.student.level }) : [];
 
   const acquired = (items ?? []).filter((i) => i.status === "acquired").length;
   const learning = (items ?? []).filter((i) => i.status === "learning").length;
@@ -50,11 +50,8 @@ export default async function ProgressPage() {
   const activeDays = grid.flat().filter((d) => d.count > 0).length;
   const lastWeek = grid.flat().filter((d) => !d.future).slice(-7);
 
-  // The last eight weekly sets the student has had, oldest first.
-  const recent = lessons
-    .filter((x) => x.set && x.week && x.week <= w.week)
-    .sort((a, b) => a.week!.localeCompare(b.week!))
-    .slice(-8);
+  // The last eight lessons the student has reached, up to the next one.
+  const recent = lessons.filter((x) => x.set && x.status !== "locked").slice(-8);
   const maxPattern = Math.max(1, ...(patterns ?? []).map((p) => p.occurrences));
   const report = reports?.[0];
   const text = (report?.content as Report | undefined)?.text;
@@ -113,7 +110,7 @@ export default async function ProgressPage() {
         </div>
       </Card>
 
-        <Card title="Weekly sets" action={<Link href="/home" className="link text-sm">Path</Link>}>
+        <Card title="Lessons" action={<Link href="/home" className="link text-sm">Path</Link>}>
           {recent.length ? (
             <div className="overflow-x-auto pt-8 lg:overflow-visible lg:pt-0">
               <table className="w-full border-separate border-spacing-1.5 text-xs">
@@ -122,7 +119,7 @@ export default async function ProgressPage() {
                     <th className="sr-only">Step</th>
                     {recent.map((x) => (
                       <th key={x.key} scope="col" className={`font-medium whitespace-nowrap ${x.status === "current" ? "text-brand-strong" : "text-stone-500"}`}>
-                        {fmt(x.week!)}
+                        {x.number}
                       </th>
                     ))}
                   </tr>

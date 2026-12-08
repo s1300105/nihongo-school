@@ -27,22 +27,63 @@ def notify(conn, user_id, kind: str, payload: dict, email: bool = True) -> None:
 def _lesson(conn, lesson_id):
     return require(
         conn.execute(
-            """select l.*, g.name as group_name, g.level, g.teacher_id as group_teacher_id
-           from public.lessons l join public.groups g on g.id = l.group_id where l.id = %s""",
+            """select l.*, coalesce(g.name, 'Live: ' || u.title) as group_name, coalesce(g.level, u.rank) as level,
+                  g.teacher_id as group_teacher_id
+           from public.lessons l left join public.groups g on g.id = l.group_id
+           left join public.units u on u.id = l.unit_id where l.id = %s""",
             (lesson_id,),
         ).fetchone(),
         "lesson",
     )
 
 
-def _members(conn, group_id) -> list[dict]:
+def _members(conn, lesson: dict) -> list[dict]:
+    """A group lesson's members, or the students who booked a Live."""
+    if lesson["group_id"] is None:
+        return conn.execute(
+            """select b.student_id, p.display_name from public.lesson_bookings b
+               join public.profiles p on p.id = b.student_id
+               where b.lesson_id = %s order by b.booked_at, b.student_id""",
+            (lesson["id"],),
+        ).fetchall()
     return conn.execute(
         """select gm.student_id, p.display_name from public.group_members gm
            join public.profiles p on p.id = gm.student_id
            where gm.group_id = %s and (gm.left_on is null or gm.left_on >= current_date)
            order by gm.joined_on, gm.student_id""",
-        (group_id,),
+        (lesson["group_id"],),
     ).fetchall()
+
+
+def _expressions(conn, lesson: dict) -> list[dict]:
+    """The lesson's expressions: its set's, or for a Live every set of the unit, numbered in one list.
+    Each keeps its set and its position in the set (set_position) for recording correct uses."""
+    if lesson["set_id"]:
+        rows = conn.execute(
+            "select * from public.set_expressions where set_id = %s order by position", (lesson["set_id"],)
+        ).fetchall()
+    elif lesson["unit_id"]:
+        rows = conn.execute(
+            """select e.* from public.set_expressions e join public.sets s on s.id = e.set_id
+               where s.unit_id = %s and s.status = 'published' order by s.unit_lesson, e.position""",
+            (lesson["unit_id"],),
+        ).fetchall()
+    else:
+        rows = []
+    return [{**e, "set_position": e["position"], "position": i} for i, e in enumerate(rows, 1)]
+
+
+def _record_uses(conn, student_id, exprs: list[dict], positions: list[int]) -> None:
+    by_set: dict = {}
+    for n in positions:
+        if 1 <= n <= len(exprs):
+            by_set.setdefault(exprs[n - 1]["set_id"], []).append(exprs[n - 1]["set_position"])
+    for set_id, pos in by_set.items():
+        record_correct_uses(conn, student_id, set_id, pos)
+
+
+def _what(lesson: dict) -> str:
+    return "This unit's expressions" if lesson["set_id"] is None and lesson["unit_id"] else "This week's expressions"
 
 
 # --------------------------------------------------------------------------------------------
@@ -94,23 +135,21 @@ def process_recording(ctx: Context, payload: dict) -> None:
 
 # --------------------------------------------------------------------------------------------
 def gather_brief_input(conn, lesson: dict, members: list[dict], p: Pseudonymizer) -> str:
-    set_id = lesson["set_id"]
-    exprs = (
-        conn.execute("select * from public.set_expressions where set_id = %s order by position", (set_id,)).fetchall()
-        if set_id
-        else []
-    )
+    exprs = _expressions(conn, lesson)
+    set_ids = sorted({str(e["set_id"]) for e in exprs}) or ([str(lesson["set_id"])] if lesson["set_id"] else [])
     blocks = []
     for m in members:
         sid = m["student_id"]
-        prep = conn.execute(
-            "select * from public.prep_progress where student_id = %s and set_id = %s", (sid, set_id)
-        ).fetchone()
+        preps = conn.execute(
+            "select * from public.prep_progress where student_id = %s and set_id = any(%s::uuid[])", (sid, set_ids)
+        ).fetchall()
         sessions = conn.execute(
             """select status, summary from public.practice_sessions
-               where student_id = %s and set_id = %s order by started_at""",
-            (sid, set_id),
+               where student_id = %s and set_id = any(%s::uuid[]) order by started_at""",
+            (sid, set_ids),
         ).fetchall()
+        prep_done = bool(set_ids) and sum(1 for x in preps if x["completed_at"]) >= len(set_ids)
+        prep = preps[-1] if len(preps) == 1 else None
         acc = conn.execute(
             """select count(*) as n, avg(case when r.rating >= 3 then 1.0 else 0.0 end) as ok
                from public.card_reviews r join public.cards c on c.id = r.card_id
@@ -124,7 +163,7 @@ def gather_brief_input(conn, lesson: dict, members: list[dict], p: Pseudonymizer
             (sid,),
         ).fetchall()
         missing = []
-        if not prep or not prep["completed_at"]:
+        if not prep_done:
             missing.append("prep")
         if not any(s["status"] == "finished" for s in sessions):
             missing.append("practice")
@@ -145,7 +184,7 @@ def gather_brief_input(conn, lesson: dict, members: list[dict], p: Pseudonymizer
                     {
                         "label": p.label_for_id[str(sid)],
                         "prep": {
-                            "done": bool(prep and prep["completed_at"]),
+                            "done": prep_done,
                             "quiz_score": prep and prep["quiz_score"],
                             "already_known": prep and prep["known_positions"],
                             "missed": prep and prep["missed_positions"],
@@ -161,7 +200,7 @@ def gather_brief_input(conn, lesson: dict, members: list[dict], p: Pseudonymizer
                 )
             )
         )
-    return f"This week's expressions:\n{expressions_block(exprs)}\n\nStudents:\n" + "\n".join(blocks)
+    return f"{_what(lesson)}:\n{expressions_block(exprs)}\n\nStudents:\n" + "\n".join(blocks)
 
 
 @job("brief.generate")
@@ -169,7 +208,7 @@ def generate_brief(ctx: Context, payload: dict) -> None:
     lesson_id = payload["lesson_id"]
     with transaction(ctx.db) as conn:
         lesson = _lesson(conn, lesson_id)
-        members = _members(conn, lesson["group_id"])
+        members = _members(conn, lesson)
         if not members:
             return
         p = Pseudonymizer({str(m["student_id"]): m["display_name"] for m in members})
@@ -208,15 +247,9 @@ def analyze_lesson(ctx: Context, payload: dict) -> None:
                join public.transcripts t on t.recording_id = r.id where r.lesson_id = %s""",
             (lesson_id,),
         ).fetchall()
-        exprs = (
-            conn.execute(
-                "select * from public.set_expressions where set_id = %s order by position", (lesson["set_id"],)
-            ).fetchall()
-            if lesson["set_id"]
-            else []
-        )
+        exprs = _expressions(conn, lesson)
         brief = conn.execute("select content from public.lesson_briefs where lesson_id = %s", (lesson_id,)).fetchone()
-        members = _members(conn, lesson["group_id"])
+        members = _members(conn, lesson)
         already = conn.execute(
             "select count(*) as n from public.mistakes where source = 'lesson' and source_id = %s", (lesson_id,)
         ).fetchone()["n"]
@@ -234,7 +267,7 @@ def analyze_lesson(ctx: Context, payload: dict) -> None:
         lines = "\n".join(f"[{s['start_ms']}] {p.mask(s['text'])}" for s in r["segments"]) or p.mask(r["text"])
         b = brief_by_student.get(str(sid))
         user = (
-            f"This week's expressions:\n{expressions_block(exprs)}\n\n"
+            f"{_what(lesson)}:\n{expressions_block(exprs)}\n\n"
             f"Teacher's brief for this learner: {p.mask(dumps(b)) if b else 'none'}\n\n"
             f"Transcript of the learner's microphone:\n{lines}"
         )
@@ -268,7 +301,7 @@ def analyze_lesson(ctx: Context, payload: dict) -> None:
                      set attended = true, good_moments = excluded.good_moments""",
                 (lesson_id, sid, Jsonb(data["good_moments"][:2])),
             )
-            record_correct_uses(conn, sid, lesson["set_id"], [u["position"] for u in uses if u["correct"]])
+            _record_uses(conn, sid, exprs, [u["position"] for u in uses if u["correct"]])
             b = brief_by_student.get(sid)
             if b:
                 targets = {s["expression"] for s in b.get("struggled", [])}
@@ -307,13 +340,7 @@ def make_cards(ctx: Context, payload: dict) -> None:
         lesson = _lesson(conn, lesson_id)
         if lesson["status"] != "approved":
             raise PermanentError("lesson is not approved yet")
-        exprs = (
-            conn.execute(
-                "select * from public.set_expressions where set_id = %s order by position", (lesson["set_id"],)
-            ).fetchall()
-            if lesson["set_id"]
-            else []
-        )
+        exprs = _expressions(conn, lesson)
         attendees = [
             r["student_id"]
             for r in conn.execute(
@@ -321,7 +348,7 @@ def make_cards(ctx: Context, payload: dict) -> None:
             )
         ]
         if not attendees:
-            attendees = [m["student_id"] for m in _members(conn, lesson["group_id"])]
+            attendees = [m["student_id"] for m in _members(conn, lesson)]
         mistakes = conn.execute(
             """select * from public.mistakes where source = 'lesson' and source_id = %s and status = 'approved'
                order by created_at""",
@@ -336,22 +363,25 @@ def make_cards(ctx: Context, payload: dict) -> None:
     for sid in map(str, attendees):
         own = by_student.get(sid, [])
         with transaction(ctx.db) as conn:
-            # Expression cards: one per expression, created once per student and set.
-            for e in exprs:
+            # Expression cards: one per expression, created once per student and set (a Live's sets have
+            # theirs from practice already).
+            for e in exprs if lesson["set_id"] else []:
                 conn.execute(
                     """insert into public.cards (student_id, kind, set_id, expression_position, front, back, due_at)
                        values (%s, 'expression', %s, %s, %s, %s, %s) on conflict do nothing""",
                     (
                         sid,
                         lesson["set_id"],
-                        e["position"],
+                        e["set_position"],
                         e["meaning_en"],
                         f"{e['expression']}（{e['reading']}）\n{e['example_ja']}",
                         tomorrow,
                     ),
                 )
             done = conn.execute(
-                "select 1 from public.drills where student_id = %s and set_id = %s limit 1", (sid, lesson["set_id"])
+                """select 1 from public.drills where student_id = %s
+                   and (lesson_id = %s or (%s::uuid is not null and set_id = %s)) limit 1""",
+                (sid, lesson_id, lesson["set_id"], lesson["set_id"]),
             ).fetchone()
         if done:
             continue
@@ -359,7 +389,7 @@ def make_cards(ctx: Context, payload: dict) -> None:
             "\n".join(f"{i}. said: {m['said']} | correct: {m['correct']} | {m['note_en']}" for i, m in enumerate(own))
             or "none"
         )
-        user = f"This week's expressions:\n{expressions_block(exprs)}\n\nApproved mistakes:\n{listing}"
+        user = f"{_what(lesson)}:\n{expressions_block(exprs)}\n\nApproved mistakes:\n{listing}"
         res = ctx.ai.run(job_type="lesson.cards", prompt=prompt, user=user, student_id=sid, related_id=lesson_id)
         data = res.data
         with transaction(ctx.db) as conn:
@@ -367,18 +397,19 @@ def make_cards(ctx: Context, payload: dict) -> None:
                 i = c["mistake_index"]
                 if 0 <= i < len(own):
                     conn.execute(
-                        """insert into public.cards (student_id, kind, set_id, mistake_id, front, back, due_at)
-                           values (%s, 'mistake', %s, %s, %s, %s, %s) on conflict do nothing""",
-                        (sid, lesson["set_id"], own[i]["id"], c["front"], c["back"], tomorrow),
+                        """insert into public.cards
+                             (student_id, kind, set_id, mistake_id, front, back, due_at, lesson_id)
+                           values (%s, 'mistake', %s, %s, %s, %s, %s, %s) on conflict do nothing""",
+                        (sid, lesson["set_id"], own[i]["id"], c["front"], c["back"], tomorrow, lesson_id),
                     )
             conn.execute(
-                "insert into public.drills (student_id, set_id, kind, items, available_from) "
-                "values (%s, %s, 'fix', %s, %s)",
-                (sid, lesson["set_id"], Jsonb(data["fix_items"][:3]), tomorrow),
+                "insert into public.drills (student_id, set_id, lesson_id, kind, items, available_from) "
+                "values (%s, %s, %s, 'fix', %s, %s)",
+                (sid, lesson["set_id"], lesson_id, Jsonb(data["fix_items"][:3]), tomorrow),
             )
             conn.execute(
-                "insert into public.drills (student_id, set_id, kind, items, available_from) "
-                "values (%s, %s, 'cloze', %s, %s)",
-                (sid, lesson["set_id"], Jsonb(data["cloze_items"][:3]), tomorrow),
+                "insert into public.drills (student_id, set_id, lesson_id, kind, items, available_from) "
+                "values (%s, %s, %s, 'cloze', %s, %s)",
+                (sid, lesson["set_id"], lesson_id, Jsonb(data["cloze_items"][:3]), tomorrow),
             )
             notify(conn, sid, "review_ready", {"lesson_id": lesson_id}, email=False)

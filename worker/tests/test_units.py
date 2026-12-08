@@ -141,7 +141,10 @@ def test_generate_message_carries_the_unit_goal():
         "level": "n5",
         "title": "At the station",
         "material_type": "dialogue",
-        "inputs": {"scene": "Buying a ticket", "unit": {"title": "Going out", "goal": "Say where you go.", "focus": ["で (by train)"]}},
+        "inputs": {
+            "scene": "Buying a ticket",
+            "unit": {"title": "Going out", "goal": "Say where you go.", "focus": ["で (by train)"]},
+        },
     }
     msg = build_generate_message(s, [])
     assert "Unit: Going out. Goal: Say where you go." in msg

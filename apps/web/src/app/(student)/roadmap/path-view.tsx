@@ -1,11 +1,10 @@
-import { ArrowRight, BookOpen, Bot, Check, ChevronDown, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, ChevronDown, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
 import Link from "next/link";
-import { addDays, type PathLesson, type PathUnit, STEP_KEYS, STEP_LABEL, type StepKey } from "@/lib/path";
+import { type PathLesson, type PathUnit, STEP_KEYS, STEP_LABEL, type StepKey } from "@/lib/path";
 
 const STEP_ICON: Record<StepKey, LucideIcon> = {
   prep: BookOpen,
   practice: Bot,
-  lesson: Video,
   review: Layers,
 };
 
@@ -14,6 +13,10 @@ export const fmtDay = (day: string, opts: Intl.DateTimeFormatOptions = { day: "n
     ...opts,
     timeZone: "UTC",
   });
+
+/** A Live's time, short: "Wed 10 Dec, 20:00". */
+export const fmtLive = (at: string, tz: string) =>
+  new Date(at).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: tz });
 
 /** Each unit gets its own colour, as in a game map. Literal class names, so Tailwind keeps them. */
 const COLORS = [
@@ -60,14 +63,7 @@ const COLORS = [
     ring: "ring-rose-500/25",
   },
 ] as const;
-const EXTRA = {
-  banner: "from-stone-500 to-stone-600",
-  node: "bg-stone-500",
-  edge: "shadow-[0_6px_0_#44403c]",
-  text: "text-stone-700",
-  ring: "ring-stone-500/25",
-};
-export const unitColor = (u: Pick<PathUnit, "index" | "extra">) => (u.extra ? EXTRA : COLORS[u.index % COLORS.length]);
+export const unitColor = (u: Pick<PathUnit, "index">) => COLORS[u.index % COLORS.length];
 
 /** The path winds left and right, one lesson after another. */
 const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
@@ -77,7 +73,7 @@ function lessonHref(x: PathLesson) {
   if (x.status === "current") return null;
   // A cleared lesson opens its review; one with steps left opens its preparation.
   if (x.status === "done") return `/review?lesson=${x.set.code}`;
-  if (x.status === "open" || x.status === "before") return `/sets/${x.set.code}/prep`;
+  if (x.status === "open") return `/sets/${x.set.code}/prep`;
   return null;
 }
 
@@ -101,9 +97,9 @@ export function LessonNode({ x, color, size = "lg" }: { x: PathLesson; color: Re
       cls = "bg-white text-amber-700 ring-4 ring-amber-300 shadow-[0_6px_0_#fcd34d]";
       inner = <span className={`font-bold ${num}`}>{x.number}</span>;
       break;
-    case "before":
-      cls = "bg-white text-stone-400 border-2 border-dashed border-stone-300";
-      inner = <span className={`font-bold ${num}`}>{x.number}</span>;
+    case "waiting":
+      cls = "bg-white text-amber-600 ring-8 ring-amber-200 shadow-[0_6px_0_#fcd34d]";
+      inner = <Lock className={size === "lg" ? "size-6" : "size-4"} aria-hidden />;
       break;
     default:
       cls = "bg-stone-200 text-stone-400 shadow-[0_6px_0_#d6d3d1]";
@@ -112,16 +108,46 @@ export function LessonNode({ x, color, size = "lg" }: { x: PathLesson; color: Re
   return <span className={`flex ${box} items-center justify-center rounded-full transition ${cls}`}>{inner}</span>;
 }
 
-/** Under a node: only a date for a set that is coming (the node's look says the rest). */
+/** Under a node: only how far a started lesson is (the node's look says the rest). */
 function lessonNote(x: PathLesson) {
-  if (x.status === "soon" && x.week)
-    return fmtDay(addDays(x.week, -3), {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-    });
-  if (x.status === "open") return `${x.doneCount}/4`;
+  if (x.status === "open") return `${x.doneCount}/${STEP_KEYS.length}`;
   return null;
+}
+
+/** The Live at the end of a unit: a wider button with a camera, in the unit's colour once it can be booked. */
+export function LiveNode({ u, tz }: { u: PathUnit; tz: string }) {
+  const c = unitColor(u);
+  const { state, booking } = u.live;
+  const href = state === "done" && booking ? `/review?live=${booking.lessonId}` : state === "locked" ? null : `/live/${u.id}`;
+  const look = {
+    locked: "bg-stone-200 text-stone-400 shadow-[0_6px_0_#d6d3d1]",
+    ready: `${c.node} ${c.edge} text-white ring-8 ${c.ring}`,
+    booked: `bg-white ${c.text} ring-4 ${c.ring} shadow-[0_6px_0_#e7e5e4]`,
+    done: `${c.node} ${c.edge} text-white`,
+  }[state];
+  const Icon = state === "booked" ? CalendarCheck : state === "done" ? Check : Video;
+  const label = { locked: "Live", ready: "Book", booked: booking ? fmtLive(booking.startsAt, tz) : "Booked", done: "Live" }[state];
+  const node = (
+    <>
+      <span className={`flex h-[4.5rem] w-28 items-center justify-center gap-1.5 rounded-[1.75rem] text-lg font-bold transition ${look}`}>
+        <Icon className="size-6" strokeWidth={state === "done" ? 3 : 2} aria-hidden />
+        {state === "done" ? <Video className="size-5" aria-hidden /> : null}
+      </span>
+      <span className={`mt-2.5 block text-center text-sm font-semibold ${state === "ready" ? c.text : "text-stone-700"}`}>{label}</span>
+      {state === "booked" && booking?.teacher ? <span className="block text-center text-xs text-stone-500">{booking.teacher}</span> : null}
+    </>
+  );
+  return (
+    <div className="flex flex-col items-center pt-2" data-live={state}>
+      {href ? (
+        <Link href={href} className="flex flex-col items-center hover:[&>span:first-child]:brightness-105" aria-label={`Unit ${u.position} Live`}>
+          {node}
+        </Link>
+      ) : (
+        node
+      )}
+    </div>
+  );
 }
 
 function StepChips({ x, light = false }: { x: PathLesson; light?: boolean }) {
@@ -168,7 +194,7 @@ function UnitBanner({ u }: { u: PathUnit }) {
     <div className={`sticky top-[4.25rem] z-20 rounded-2xl lg:top-4 bg-gradient-to-br ${c.banner} p-4 text-white shadow-[var(--shadow-lift)] sm:p-5`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-white/80">{u.extra ? "Extra" : `Unit ${u.position}`}</p>
+          <p className="text-xs font-semibold text-white/80">Unit {u.position}</p>
           <h3 className="mt-0.5 text-lg font-bold tracking-tight sm:text-xl">{u.title}</h3>
           <p className="mt-1 text-sm text-white/90">{u.goal}</p>
           {u.focus.length ? (
@@ -196,8 +222,11 @@ function UnitBanner({ u }: { u: PathUnit }) {
   );
 }
 
-/** The whole rank as a winding path of lessons, unit by unit; `goal` is the stop after the last unit. */
-export function LessonPath({ units, goal, currentSlot }: { units: PathUnit[]; goal?: React.ReactNode; currentSlot?: React.ReactNode }) {
+/**
+ * The whole rank as a winding path of lessons, unit by unit, each ending in a Live; `goal` is the stop after
+ * the last unit, `currentSlot` the card under the next lesson.
+ */
+export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]; tz: string; goal?: React.ReactNode; currentSlot?: React.ReactNode }) {
   const total = units.reduce((a, u) => a + u.items.length, 0);
   const at = units.findIndex((u) => u.state === "current");
   return (
@@ -217,20 +246,20 @@ export function LessonPath({ units, goal, currentSlot }: { units: PathUnit[]; go
 
   function render(u: PathUnit, i: number) {
     const c = unitColor(u);
-    const lessons = (
+    const list = (withLive: boolean) => (
       <ol className="flex flex-col items-center gap-5 pb-2">
         {u.items.map((x) => {
           const href = lessonHref(x);
           const node = (
             <>
               <LessonNode x={x} color={c} />
-              <span className={`mt-2.5 max-w-[11rem] text-center ${x.status === "current" ? "sr-only" : "block"}`}>
+              <span className={`mt-2.5 max-w-[11rem] text-center ${x.status === "current" || x.status === "waiting" ? "sr-only" : "block"}`}>
                 {x.set && x.status !== "locked" ? <span className="block truncate text-sm font-semibold text-stone-800">{x.set.title}</span> : null}
                 {lessonNote(x) ? <span className="block text-xs font-medium text-stone-500">{lessonNote(x)}</span> : null}
               </span>
             </>
           );
-          const current = x.status === "current";
+          const current = x.status === "current" || x.status === "waiting";
           return (
             <li key={x.key} id={current ? "this-week" : undefined} className="flex w-full flex-col items-center scroll-mt-28">
               <div
@@ -251,21 +280,27 @@ export function LessonPath({ units, goal, currentSlot }: { units: PathUnit[]; go
             </li>
           );
         })}
+        {withLive ? (
+          <li className="w-full">
+            <LiveNode u={u} tz={tz} />
+          </li>
+        ) : null}
       </ol>
     );
-    const label = `${u.extra ? "Extra sets" : `Unit ${u.position}`}: ${u.title}`;
-    // Finished units before the one you are in fold away, so this week stays near the top.
-    if (at > 0 && i < at && u.state === "done")
-      return (
+    const label = `Unit ${u.position}: ${u.title}`;
+    // Units before the one you are in fold away once their lessons are done, so the next lesson stays near the
+    // top; a Live still to do stays in view under its unit.
+    if (at > 0 && i < at && u.items.length && u.done === u.items.length) {
+      const row = (
         <details key={u.id} aria-label={label} className="group">
           <summary
             className={`flex cursor-pointer list-none items-center gap-3 rounded-2xl bg-gradient-to-br ${c.banner} px-4 py-2.5 text-white shadow-sm [&::-webkit-details-marker]:hidden`}
           >
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/25" aria-label="Complete">
-              <Check className="size-3.5" strokeWidth={3} aria-hidden />
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/25" aria-label={u.state === "done" ? "Complete" : "Live to do"}>
+              {u.state === "done" ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Video className="size-3.5" aria-hidden />}
             </span>
             <span className="min-w-0 flex-1 truncate font-semibold">
-              <span className="font-normal text-white/80">{u.extra ? "Extra" : `Unit ${u.position}`} · </span>
+              <span className="font-normal text-white/80">Unit {u.position} · </span>
               {u.title}
             </span>
             <span className="text-sm font-semibold">
@@ -273,13 +308,21 @@ export function LessonPath({ units, goal, currentSlot }: { units: PathUnit[]; go
             </span>
             <ChevronDown className="size-4 transition group-open:rotate-180" aria-hidden />
           </summary>
-          <div className="pt-6">{lessons}</div>
+          <div className="pt-6">{list(u.state === "done")}</div>
         </details>
       );
+      if (u.state === "done") return row;
+      return (
+        <div key={u.id} className="space-y-3">
+          {row}
+          <LiveNode u={u} tz={tz} />
+        </div>
+      );
+    }
     return (
       <section key={u.id} aria-label={label} className="space-y-6">
         <UnitBanner u={u} />
-        {lessons}
+        {list(true)}
       </section>
     );
   }

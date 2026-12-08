@@ -1,5 +1,7 @@
+import { AlertTriangle, ArrowLeft, Check, FileDown, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, Card, Empty, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, buttonClass, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA, SET_STATUS_JA } from "@/lib/labels";
 import type { Level } from "@/lib/levels/analyze";
@@ -23,6 +25,36 @@ type Body = {
   culture_en?: string;
   news_words?: { word: string; reading: string; gloss_en: string }[];
 };
+
+const STEPS = [
+  { id: "draft", label: "下書き", hint: "AI生成・修正" },
+  { id: "review", label: "レビュー", hint: "主任が確認" },
+  { id: "approved", label: "承認", hint: "音声とPDFを作成" },
+  { id: "published", label: "公開", hint: "生徒に配信" },
+];
+
+/** Where the set is in its life: draft → review → approved → published. */
+function StatusSteps({ status }: { status: string }) {
+  const at = status === "archived" ? STEPS.length : STEPS.findIndex((s) => s.id === status);
+  return (
+    <ol className="grid grid-cols-4 gap-2">
+      {STEPS.map((s, i) => {
+        const done = i < at;
+        const current = i === at;
+        return (
+          <li key={s.id} className="flex flex-col gap-2">
+            <span className={`h-1.5 rounded-full ${done ? "bg-emerald-500" : current ? "bg-brand" : "bg-stone-200"}`} />
+            <span className="flex items-center gap-1.5 text-sm font-medium">
+              {done ? <Check className="size-4 text-emerald-600" aria-hidden /> : null}
+              <span className={current ? "text-brand-strong" : done ? "text-stone-800" : "text-stone-400"}>{s.label}</span>
+            </span>
+            <span className="hidden text-xs text-stone-500 sm:block">{s.hint}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 function StatusButton({ id, status, label, primary }: { id: string; status: string; label: string; primary?: boolean }) {
   return (
@@ -60,64 +92,81 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold">
-          {set.code} {set.title}
-        </h1>
-        <Badge>{SET_STATUS_JA[set.status]}</Badge>
-        <Badge tone="blue">{LEVEL_JA[set.level]}</Badge>
-        <Badge>{set.material_type === "news" ? "ニュース" : "対話"}</Badge>
-      </div>
+      <Link href="/studio" className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-800">
+        <ArrowLeft className="size-4" aria-hidden /> 教材一覧
+      </Link>
+      <PageHeader
+        eyebrow={set.code}
+        title={set.title}
+        description={
+          <span className="flex flex-wrap items-center gap-2">
+            <Badge tone="blue">{LEVEL_JA[set.level]}</Badge>
+            <Badge>{set.material_type === "news" ? "ニュース記事" : "対話"}</Badge>
+            <span>
+              音声 {audio?.length ?? 0}件・公開予定 {set.publish_at ? new Date(set.publish_at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "medium", timeStyle: "short" }) : "未定"}
+            </span>
+          </span>
+        }
+        actions={
+          pdfUrl ? (
+            <a href={pdfUrl} className={secondaryButtonClass} target="_blank" rel="noreferrer">
+              <FileDown className="size-4" aria-hidden /> 予習PDF
+            </a>
+          ) : null
+        }
+      />
 
-      <Card title="操作">
-        <div className="flex flex-wrap gap-2">
+      <Card>
+        <StatusSteps status={set.status} />
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-5">
           {set.status === "draft" ? (
             <>
               <StatusButton id={id} status="review" label="レビューに出す" primary />
               <form action={regenerate}>
                 <input type="hidden" name="id" value={id} />
-                <button className={secondaryButtonClass}>AIで作り直す</button>
+                <button className={secondaryButtonClass}>
+                  <Sparkles className="size-4" aria-hidden /> AIで作り直す
+                </button>
               </form>
               <form action={recheck}>
                 <input type="hidden" name="id" value={id} />
-                <button className={secondaryButtonClass}>レベルチェックを再実行</button>
+                <button className={secondaryButtonClass}>
+                  <RefreshCw className="size-4" aria-hidden /> レベルチェックを再実行
+                </button>
               </form>
             </>
           ) : null}
           {set.status === "review" ? (
             <>
-              {canApprove ? <StatusButton id={id} status="approved" label="承認（音声とPDFを作成）" primary /> : null}
+              {canApprove ? <StatusButton id={id} status="approved" label="承認する（音声とPDFを作成）" primary /> : <span className="text-sm text-stone-500">主任講師か管理者の承認を待っています。</span>}
               <StatusButton id={id} status="draft" label="下書きに戻す" />
             </>
           ) : null}
           {set.status === "approved" && canApprove ? <StatusButton id={id} status="draft" label="下書きに戻す" /> : null}
           {set.status === "published" && canApprove ? <StatusButton id={id} status="archived" label="アーカイブ" /> : null}
-          {pdfUrl ? (
-            <a href={pdfUrl} className={secondaryButtonClass} target="_blank" rel="noreferrer">
-              PDF
-            </a>
-          ) : null}
+          <form action={schedule} className="flex items-center gap-2 text-sm sm:ml-auto">
+            <input type="hidden" name="id" value={id} />
+            <input type="date" name="week" className={`${inputClass} w-44`} aria-label="配信する週" />
+            <button className={secondaryButtonClass}>この週に割り当て</button>
+          </form>
         </div>
-        <p className="mt-2 text-xs text-stone-500">
-          音声ファイル：{audio?.length ?? 0}件 · 公開予定：{set.publish_at ? new Date(set.publish_at).toLocaleString("ja-JP") : "未定"} · 割り当て：
-          {(weeks ?? []).map((w) => `${w.week_start}の週`).join("、") || "なし"}
+        <p className="mt-2 text-right text-xs text-stone-500">
+          割り当て：{(weeks ?? []).map((w) => `${w.week_start}の週`).join("、") || "なし"}（日付はその週の月曜に揃え、前の金曜に公開）
         </p>
-        <form action={schedule} className="mt-2 flex items-center gap-2 text-sm">
-          <input type="hidden" name="id" value={id} />
-          <input type="date" name="week" className={`${inputClass} w-44`} />
-          <button className={secondaryButtonClass}>この週に割り当て</button>
-          <span className="text-xs text-stone-500">（その週の月曜に揃えます。前の金曜に公開）</span>
-        </form>
       </Card>
 
       {!content ? (
         <Card>
-          <Empty>AIが生成中です。1〜2分後に再読み込みしてください。</Empty>
+          <Empty icon={Loader2}>AIが生成中です。1〜2分後に再読み込みしてください。</Empty>
         </Card>
       ) : (
         <>
-          <Card title={`チェック結果${warnings ? `（要確認 ${warnings}件）` : ""}`}>
-            <div className="grid gap-4 text-sm md:grid-cols-2">
+          <Card
+            title="チェック結果"
+            description="AIの下書きを、レベル表・既習の表現と照らし合わせた結果です。"
+            action={warnings ? <Badge tone="amber"><AlertTriangle className="size-3" aria-hidden />要確認 {warnings}件</Badge> : <Badge tone="green"><Check className="size-3" aria-hidden />問題なし</Badge>}
+          >
+            <div className="grid gap-3 text-sm md:grid-cols-2 [&>div]:rounded-xl [&>div]:border [&>div]:border-stone-100 [&>div]:bg-stone-50/60 [&>div]:p-4 [&_h3]:mb-1.5 [&_h3]:text-stone-900">
               <div>
                 <h3 className="font-medium">レベルより上の語彙</h3>
                 {checks.vocab ? (

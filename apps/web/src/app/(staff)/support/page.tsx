@@ -1,4 +1,4 @@
-import { Badge, Card, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA } from "@/lib/labels";
 import { addMember, createGroup, createLessons, removeMember, updateGroup, updateStudent } from "./actions";
@@ -35,14 +35,14 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <h1 className="text-2xl font-bold">生徒・クラス</h1>
+      <PageHeader title="生徒・クラス" description="クラスの編成と、生徒の状態を管理します。" />
 
       <Card title="クラス">
         <div className="space-y-4">
           {(groups ?? []).map((g) => {
             const gm = (members ?? []).filter((m) => m.group_id === g.id);
             return (
-              <div key={g.id} className="rounded-lg border border-stone-200 p-3 text-sm">
+              <div key={g.id} className="rounded-xl border border-stone-200 bg-stone-50/40 p-4 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold">{g.name}</span>
                   <Badge tone="blue">{LEVEL_JA[g.level]}</Badge>
@@ -148,8 +148,8 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
           <input name="q" defaultValue={q} placeholder="名前で検索" className={`${inputClass} w-64`} />
           <button className={secondaryButtonClass}>検索</button>
         </form>
-        <table className="w-full text-sm">
-          <thead className="text-left text-stone-500">
+        <table className="data-table">
+          <thead>
             <tr>
               <th>名前</th>
               <th>レベル判定</th>
@@ -162,7 +162,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
               const st = studentById.get(p.id)!;
               const pl = placementOf(p.id);
               return (
-                <tr key={p.id} className="border-t border-stone-100">
+                <tr key={p.id}>
                   <td className="py-1">
                     {p.display_name || "（未設定）"}
                     <div className="text-xs text-stone-500">{st.goal}</div>

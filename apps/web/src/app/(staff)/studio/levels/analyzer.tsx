@@ -150,8 +150,8 @@ export function LevelAnalyzer({
               {words.length === 0 ? (
                 <p className="text-sm text-green-700">{onlyIssues ? "すべてレベル内です。" : "語がありません。"}</p>
               ) : (
-                <table className="w-full text-sm">
-                  <thead className="text-left text-xs text-stone-500">
+                <table className="data-table">
+                  <thead>
                     <tr>
                       <th>語</th>
                       <th>レベル</th>
@@ -163,7 +163,7 @@ export function LevelAnalyzer({
                   </thead>
                   <tbody>
                     {words.map((w) => (
-                      <tr key={w.key} className="border-t border-stone-100 align-top">
+                      <tr key={w.key} className="align-top">
                         <td className="jp py-1">
                           {w.lemma}
                           <span className="ml-1 text-xs text-stone-500">{w.reading}</span>
@@ -205,8 +205,8 @@ export function LevelAnalyzer({
       {grammar ? (
         <div>
           <h3 className="mb-2 font-medium">文法（AI）</h3>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-stone-500">
+          <table className="data-table">
+            <thead>
               <tr>
                 <th>文法項目</th>
                 <th>レベル</th>

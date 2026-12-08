@@ -1,5 +1,6 @@
 "use client";
 
+import { Mail, MailCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { createClient, createLinkSender } from "@/lib/supabase/browser";
@@ -49,36 +50,59 @@ export function LoginForm({ next }: { next: string }) {
   if (state === "sent") {
     return (
       <div className="mt-6 space-y-4">
-        <p className="rounded-lg bg-green-50 p-4 text-sm text-green-800">Check your inbox for the sign-in link.</p>
+        <div className="flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <MailCheck className="size-5 shrink-0 text-emerald-600" aria-hidden />
+          <div>
+            <p className="font-semibold">Check your inbox</p>
+            <p className="mt-0.5 text-emerald-800">We sent a sign-in link to {email}. It can take a minute to arrive.</p>
+          </div>
+        </div>
         {code ? (
-          <div className="rounded-lg border border-stone-200 p-4 text-center text-sm text-stone-700">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 text-center text-sm text-stone-600 shadow-[var(--shadow-card)]">
             <p>Opening the email on your phone? After you tap the link there, enter this number on the phone and this browser will sign in too.</p>
-            <p className="mt-3 text-4xl font-bold tracking-widest text-stone-900" data-testid="link-code">
+            <p className="mx-auto mt-4 w-fit rounded-2xl bg-stone-100 px-6 py-3 font-mono text-4xl font-bold tracking-[0.3em] text-stone-900" data-testid="link-code">
               {code}
             </p>
-            <p className="mt-2 text-xs text-stone-500">Waiting… (valid for 15 minutes)</p>
+            <p className="mt-3 inline-flex items-center gap-2 text-xs text-stone-500">
+              <span className="size-2 animate-pulse rounded-full bg-brand" aria-hidden /> Waiting for your phone… (valid for 15 minutes)
+            </p>
           </div>
         ) : null}
       </div>
     );
   }
   return (
-    <div className="mt-6 space-y-4">
+    <div className="mt-8 space-y-4">
       <form onSubmit={sendLink} className="space-y-3">
+        <label htmlFor="email" className="text-sm font-medium text-stone-700">
+          Email
+        </label>
         <input
+          id="email"
           type="email"
+          autoComplete="email"
           required
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={inputClass}
         />
-        <button className={`${buttonClass} w-full`} disabled={state === "sending"}>
+        <button className={`${buttonClass} w-full py-3`} disabled={state === "sending"}>
+          <Mail className="size-4" aria-hidden />
           {state === "sending" ? "Sending…" : "Email me a link"}
         </button>
         {state === "error" ? <p className="text-sm text-red-600">Could not send the link. Please try again.</p> : null}
       </form>
-      <button onClick={google} className={`${secondaryButtonClass} w-full`}>
+      <div className="flex items-center gap-3 text-xs text-stone-400">
+        <span className="h-px flex-1 bg-stone-200" /> or <span className="h-px flex-1 bg-stone-200" />
+      </div>
+      <button onClick={google} className={`${secondaryButtonClass} w-full py-3`}>
+        <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z" />
+          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24Z" />
+          <path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8l4-3Z" />
+          <path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z" />
+        </svg>
         Continue with Google
       </button>
     </div>

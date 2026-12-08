@@ -74,18 +74,19 @@ export function PrepFlow(p: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/home" className="text-sm text-stone-500">
+        <Link href="/home" className="text-sm text-stone-500 hover:text-stone-800">
           ← This week
         </Link>
-        <h1 className="text-2xl font-bold">{p.title}</h1>
-        <ol className="mt-3 flex flex-wrap gap-2 text-xs">
+        <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-brand">
+          Prepare · Step {step + 1} of {STEPS.length}
+        </p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{p.title}</h1>
+        <ol className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${STEPS.length}, minmax(0, 1fr))` }}>
           {STEPS.map((s, i) => (
             <li key={s}>
-              <button
-                onClick={() => setStep(i)}
-                className={`rounded-full px-3 py-1 ${i === step ? "bg-brand text-white" : "bg-stone-200 text-stone-700"}`}
-              >
-                {i + 1}. {s}
+              <button onClick={() => setStep(i)} className="group flex w-full flex-col gap-1.5 text-left" aria-current={i === step ? "step" : undefined}>
+                <span className={`h-1.5 w-full rounded-full transition ${i < step ? "bg-brand/60" : i === step ? "bg-brand" : "bg-stone-200 group-hover:bg-stone-300"}`} />
+                <span className={`hidden text-xs sm:block ${i === step ? "font-semibold text-stone-900" : "text-stone-500"}`}>{s}</span>
               </button>
             </li>
           ))}
@@ -96,7 +97,7 @@ export function PrepFlow(p: Props) {
         <Card title="The scene">
           <p className="whitespace-pre-line">{p.intro}</p>
           {p.body?.culture_en ? (
-            <div className="mt-4 rounded-lg bg-brand-soft p-4 text-sm">
+            <div className="mt-4 rounded-xl bg-brand-soft p-4 text-sm ring-1 ring-brand-muted">
               <div className="font-medium">Culture point</div>
               <p>{p.body.culture_en}</p>
             </div>

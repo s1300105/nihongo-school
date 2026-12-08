@@ -47,8 +47,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold">
-          {g?.name} · {formatDateTime(lesson.starts_at, tz, "ja-JP")}
+        <h1 className="text-2xl font-bold tracking-tight sm:text-[1.75rem]">
+          {g?.name} <span className="text-stone-400">·</span> {formatDateTime(lesson.starts_at, tz, "ja-JP")}
         </h1>
         <Badge tone={st.tone}>{st.label}</Badge>
         {g?.zoom_url ? (
@@ -62,7 +62,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         {set ? (
           <>
             {" "}
-            · <a className="text-brand underline" href={`/sets/${set.code}/prep`}>生徒の予習画面</a>
+            · <a className="link" href={`/sets/${set.code}/prep`}>生徒の予習画面</a>
           </>
         ) : null}
       </p>

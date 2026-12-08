@@ -1,64 +1,180 @@
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
-export function Card({ title, children, className = "" }: { title?: React.ReactNode; children: React.ReactNode; className?: string }) {
+/** A surface for one block of content. `title` and `action` form its header row. */
+export function Card({
+  title,
+  description,
+  action,
+  children,
+  className = "",
+  padded = true,
+}: {
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+  padded?: boolean;
+}) {
   return (
-    <section className={`rounded-xl border border-stone-200 bg-white p-5 shadow-sm ${className}`}>
-      {title ? <h2 className="mb-3 text-lg font-semibold">{title}</h2> : null}
+    <section className={`rounded-[var(--radius-card)] border border-stone-200/80 bg-white shadow-[var(--shadow-card)] ${padded ? "p-5 sm:p-6" : ""} ${className}`}>
+      {title || action ? (
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            {title ? <h2 className="text-base font-semibold tracking-tight text-stone-900">{title}</h2> : null}
+            {description ? <p className="mt-0.5 text-sm text-stone-500">{description}</p> : null}
+          </div>
+          {action ? <div className="shrink-0">{action}</div> : null}
+        </div>
+      ) : null}
       {children}
     </section>
   );
 }
 
-export function Badge({ children, tone = "stone" }: { children: React.ReactNode; tone?: "stone" | "green" | "amber" | "red" | "blue" }) {
-  const tones = {
-    stone: "bg-stone-100 text-stone-700",
-    green: "bg-green-100 text-green-800",
-    amber: "bg-amber-100 text-amber-800",
-    red: "bg-red-100 text-red-800",
-    blue: "bg-blue-100 text-blue-800",
-  };
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
+export type Tone = "stone" | "green" | "amber" | "red" | "blue" | "brand";
+const TONES: Record<Tone, string> = {
+  stone: "bg-stone-100 text-stone-700 ring-stone-200",
+  green: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  amber: "bg-amber-50 text-amber-800 ring-amber-200",
+  red: "bg-rose-50 text-rose-700 ring-rose-200",
+  blue: "bg-sky-50 text-sky-700 ring-sky-200",
+  brand: "bg-brand-soft text-brand-strong ring-brand-muted",
+};
+
+export function Badge({ children, tone = "stone" }: { children: React.ReactNode; tone?: Tone }) {
+  return (
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[tone]}`}>
+      {children}
+    </span>
+  );
 }
 
-export const buttonClass =
-  "inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50";
-export const secondaryButtonClass =
-  "inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-50 disabled:opacity-50";
-export const inputClass = "w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-brand focus:outline-none";
+const base =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50";
+export const buttonClass = `${base} bg-brand px-4 py-2.5 text-white shadow-sm hover:bg-brand-strong`;
+export const secondaryButtonClass = `${base} border border-stone-200 bg-white px-4 py-2.5 text-stone-800 shadow-sm hover:border-stone-300 hover:bg-stone-50`;
+export const ghostButtonClass = `${base} px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900`;
+export const inputClass =
+  "w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm shadow-sm placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
 
-export function ButtonLink({ href, children, secondary = false }: { href: string; children: React.ReactNode; secondary?: boolean }) {
+export function ButtonLink({
+  href,
+  children,
+  secondary = false,
+  icon: Icon,
+  className = "",
+}: {
+  href: string;
+  children: React.ReactNode;
+  secondary?: boolean;
+  icon?: LucideIcon;
+  className?: string;
+}) {
   return (
-    <Link href={href} className={secondary ? secondaryButtonClass : buttonClass}>
+    <Link href={href} className={`${secondary ? secondaryButtonClass : buttonClass} ${className}`}>
+      {Icon ? <Icon className="size-4" aria-hidden /> : null}
       {children}
     </Link>
   );
 }
 
-export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm text-stone-500">{children}</p>;
+export function Empty({ children, icon: Icon }: { children: React.ReactNode; icon?: LucideIcon }) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-dashed border-stone-200 bg-stone-50/60 px-4 py-5 text-sm text-stone-500">
+      {Icon ? <Icon className="size-5 shrink-0 text-stone-400" aria-hidden /> : null}
+      <div>{children}</div>
+    </div>
+  );
 }
 
-export function Shell({ nav, children }: { nav: { href: string; label: string }[]; children: React.ReactNode }) {
+/** Title row at the top of a page: what this page is, and its main actions. */
+export function PageHeader({
+  title,
+  description,
+  eyebrow,
+  actions,
+}: {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  eyebrow?: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
-          <Link href="/home" className="font-semibold text-brand">
-            Nihongo School
-          </Link>
-          <nav className="flex flex-wrap gap-4 text-sm">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="text-stone-600 hover:text-stone-900">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <form action="/auth/signout" method="post" className="ml-auto">
-            <button className="text-sm text-stone-500 hover:text-stone-900">Sign out</button>
-          </form>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">{children}</main>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        {eyebrow ? <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-brand">{eyebrow}</p> : null}
+        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-[1.75rem]">{title}</h1>
+        {description ? <p className="mt-1 max-w-2xl text-sm text-stone-500">{description}</p> : null}
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
+  );
+}
+
+/** One number at a glance. */
+export function Stat({
+  label,
+  value,
+  hint,
+  icon: Icon,
+  tone = "stone",
+  href,
+}: {
+  label: string;
+  value: React.ReactNode;
+  hint?: React.ReactNode;
+  icon?: LucideIcon;
+  tone?: Tone;
+  href?: string;
+}) {
+  const inner = (
+    <>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm text-stone-500">{label}</span>
+        {Icon ? <IconChip icon={Icon} tone={tone} /> : null}
+      </div>
+      <div className="mt-2 text-2xl font-bold tracking-tight text-stone-900">{value}</div>
+      {hint ? <div className="mt-0.5 text-xs text-stone-500">{hint}</div> : null}
+    </>
+  );
+  const cls = "block rounded-[var(--radius-card)] border border-stone-200/80 bg-white p-4 shadow-[var(--shadow-card)]";
+  return href ? (
+    <Link href={href} className={`${cls} transition hover:border-stone-300 hover:shadow-[var(--shadow-lift)]`}>
+      {inner}
+    </Link>
+  ) : (
+    <div className={cls}>{inner}</div>
+  );
+}
+
+export function IconChip({ icon: Icon, tone = "stone", size = "md" }: { icon: LucideIcon; tone?: Tone; size?: "md" | "lg" }) {
+  const box = size === "lg" ? "size-11 rounded-2xl" : "size-8 rounded-xl";
+  const icon = size === "lg" ? "size-5" : "size-4";
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center ring-1 ring-inset ${box} ${TONES[tone]}`}>
+      <Icon className={icon} aria-hidden />
+    </span>
+  );
+}
+
+/** Segmented tabs that are plain links (the selected one comes from the URL). */
+export function Tabs({ items, current }: { items: { id: string; label: string; href: string }[]; current: string }) {
+  return (
+    <nav className="inline-flex max-w-full overflow-x-auto rounded-xl border border-stone-200 bg-stone-100/70 p-1 text-sm" aria-label="Tabs">
+      {items.map((t) => (
+        <Link
+          key={t.id}
+          href={t.href}
+          aria-current={t.id === current ? "page" : undefined}
+          className={`whitespace-nowrap rounded-lg px-3 py-1.5 font-medium transition ${
+            t.id === current ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-800"
+          }`}
+        >
+          {t.label}
+        </Link>
+      ))}
+    </nav>
   );
 }

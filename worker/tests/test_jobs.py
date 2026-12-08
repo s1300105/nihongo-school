@@ -10,7 +10,17 @@ from app.runtime import HANDLERS, run_once
 from tools.import_dictionary import main as import_main
 
 from .conftest import DB_URL
-from .fakes import CARDS_DRILLS, DIARY, GRAMMAR_TAGS, PRACTICE_SUMMARY, WEEKLY, dialogue_set, lesson_brief, mistake_list
+from .fakes import (
+    CARDS_DRILLS,
+    DIARY,
+    GRAMMAR_TAGS,
+    PRACTICE_SUMMARY,
+    WEEKLY,
+    dialogue_set,
+    lesson_brief,
+    mistake_list,
+    review_pack,
+)
 
 FIXTURES = __import__("app.config", fromlist=["REPO_ROOT"]).REPO_ROOT / "data" / "fixtures"
 
@@ -419,3 +429,26 @@ def test_import_levels_from_public_data(db, sql, tmp_path):
     files = write_sql(tmp_path)
     assert files and max(f.stat().st_size for f in files) < 200_000
     assert files[0].read_text(encoding="utf-8").startswith("insert into public.vocab")
+
+
+def test_review_pack_on_approval(db, sql, ctx, client):
+    client.responses.update({"review_pack": review_pack()})
+    set_id = create_set(sql, status="review")
+    from .fakes import EXPRESSIONS
+
+    for i, e in enumerate(EXPRESSIONS, start=1):
+        sql(
+            """insert into public.set_expressions (set_id, position, expression, reading, meaning_en, example_ja,
+               example_en) values (%s, %s, %s, %s, %s, %s, %s)""",
+            (set_id, i, *e),
+        )
+    sql("update public.sets set status = 'approved' where id = %s", (set_id,))
+    assert run_once(ctx, ["set.review_pack"])
+    assert job_rows(sql, "set.review_pack")[0]["status"] == "done"
+    pack = sql("select content, prompt_version from public.review_packs where set_id = %s", (set_id,))[0]
+    assert pack["prompt_version"] == "set.review_pack/v1"
+    c = pack["content"]
+    assert [e["position"] for e in c["expressions"]] == list(range(1, 9))  # the unknown position is dropped
+    assert len(c["grammar_drill"]) == 1  # the drill with a wrong answer index is dropped
+    assert [q["kind"] for q in c["quiz"]] == ["choose", "order"]  # broken order and duplicate choices dropped
+    assert "予約している" in client.calls[-1]["messages"][0]["content"]

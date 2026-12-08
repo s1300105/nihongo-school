@@ -49,6 +49,11 @@ def build_generate_message(s: dict, taught: list[str]) -> str:
         ]
     else:
         lines.append(f"Inputs: {dumps(i)}")
+    unit = i.get("unit") or {}
+    if unit.get("goal"):
+        lines.append(f"Unit: {unit.get('title', '')}. Goal: {unit['goal']}")
+        if unit.get("focus"):
+            lines.append("Unit focus: " + ", ".join(unit["focus"]))
     lines.append("Expressions already taught (do not use as one of the 8): " + ("、".join(taught) or "none"))
     if i.get("notes"):
         lines.append(f"Notes from the editor: {i['notes']}")

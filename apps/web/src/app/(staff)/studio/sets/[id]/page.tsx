@@ -10,6 +10,7 @@ import { sanitizeFurigana } from "@/lib/sanitize";
 import { adminClient } from "@/lib/server/admin";
 import { LevelAnalyzer } from "../../levels/analyzer";
 import { recheck, regenerate, saveContentJson, saveExpression, schedule, setStatus } from "../../actions";
+import { placeSet } from "../../curriculum/actions";
 
 type Checks = {
   uncertain?: string[];
@@ -71,13 +72,16 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
   const s = await requireArea("studio");
   const { data: set } = await s.supabase.from("sets").select("*").eq("id", id).maybeSingle();
   if (!set) notFound();
-  const [{ data: content }, { data: expressions }, { data: grammar }, { data: audio }, { data: weeks }] = await Promise.all([
+  const [{ data: content }, { data: expressions }, { data: grammar }, { data: audio }, { data: weeks }, { data: units }, { data: placed }] = await Promise.all([
     s.supabase.from("set_contents").select("*").eq("set_id", id).maybeSingle(),
     s.supabase.from("set_expressions").select("*").eq("set_id", id).order("position"),
     s.supabase.from("set_grammar").select("*").eq("set_id", id).maybeSingle(),
     s.supabase.from("set_audio").select("kind").eq("set_id", id),
     s.supabase.from("set_schedule").select("week_start, level").eq("set_id", id),
+    s.supabase.from("units").select("id, position, title, lessons").eq("rank", set.level).order("position"),
+    s.supabase.from("sets").select("id, code, unit_id, unit_lesson").eq("level", set.level).not("unit_id", "is", null).neq("status", "archived"),
   ]);
+  const takenBy = new Map((placed ?? []).map((x) => [`${x.unit_id}:${x.unit_lesson}`, x]));
   const canApprove = s.roles.includes("lead_teacher") || s.roles.includes("admin");
   const checks = (content?.checks ?? {}) as Checks;
   const body = (content?.body ?? {}) as Body;
@@ -153,6 +157,31 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
         <p className="mt-2 text-right text-xs text-stone-500">
           割り当て：{(weeks ?? []).map((w) => `${w.week_start}の週`).join("、") || "なし"}（日付はその週の月曜に揃え、前の金曜に公開）
         </p>
+        <form action={placeSet} className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-4 text-sm">
+          <input type="hidden" name="id" value={id} />
+          <span className="text-stone-600">カリキュラムの位置</span>
+          <select name="slot" defaultValue={set.unit_id ? `${set.unit_id}:${set.unit_lesson}` : ""} className={`${inputClass} w-auto min-w-72`} aria-label="ユニットとコマ">
+            <option value="">どのユニットにも入れない</option>
+            {(units ?? []).map((u) => (
+              <optgroup key={u.id} label={`ユニット${u.position}：${u.title}`}>
+                {Array.from({ length: u.lessons }, (_, i) => {
+                  const other = takenBy.get(`${u.id}:${i + 1}`);
+                  const mine = other?.id === id;
+                  return (
+                    <option key={i} value={`${u.id}:${i + 1}`} disabled={!!other && !mine}>
+                      {u.position}-{i + 1}
+                      {mine ? "（このセット）" : other ? `（${other.code}）` : "（空き）"}
+                    </option>
+                  );
+                })}
+              </optgroup>
+            ))}
+          </select>
+          <button className={secondaryButtonClass}>ここに置く</button>
+          <Link href={`/studio/curriculum?rank=${set.level}`} className="link sm:ml-auto">
+            カリキュラムを見る
+          </Link>
+        </form>
       </Card>
 
       {!content ? (

@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
-import { enqueue } from "@/lib/server/admin";
 
 const Rank = z.enum(["n5", "n4", "n3", "n2", "n1"]);
 const int = (v: FormDataEntryValue | null, min: number, max: number) => z.coerce.number().int().min(min).max(max).parse(v);
@@ -28,38 +27,6 @@ export async function saveRequirements(formData: FormData) {
   if (error) throw new Error(error.message);
   await s.supabase.from("audit_log").insert({ actor_id: s.userId, action: "rank.requirements", target_type: "rank", target_id: null, details: { rank } });
   revalidatePath("/studio/ranks");
-}
-
-async function nextCode(supabase: Awaited<ReturnType<typeof requireArea>>["supabase"]) {
-  const { data } = await supabase.from("sets").select("code").order("code", { ascending: false }).limit(500);
-  return Math.max(0, ...(data ?? []).map((r) => Number(r.code.slice(1)) || 0)) + 1;
-}
-
-/** Many dialogue sets at once for one rank: one scene per line, each drafted by the AI. */
-export async function bulkCreateSets(formData: FormData) {
-  const s = await requireArea("studio");
-  const rank = Rank.parse(formData.get("rank"));
-  const category = String(formData.get("category") ?? "").trim();
-  const scenes = String(formData.get("scenes") ?? "")
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .slice(0, 20);
-  if (!scenes.length) redirect("/studio/ranks?error=empty");
-  let n = await nextCode(s.supabase);
-  for (const scene of scenes) {
-    const code = `S${String(n++).padStart(3, "0")}`;
-    const { data, error } = await s.supabase
-      .from("sets")
-      .insert({ code, material_type: "dialogue", level: rank, title: scene.slice(0, 80), inputs: { category, scene, style: "polite" }, created_by: s.userId })
-      .select("id")
-      .single();
-    if (error) throw new Error(error.message);
-    await enqueue("set.generate", { set_id: data.id }, `set.generate:${data.id}`);
-  }
-  revalidatePath("/studio/ranks");
-  revalidatePath("/studio");
-  redirect(`/studio/ranks?created=${scenes.length}&rank=${rank}`);
 }
 
 const Question = z.object({

@@ -5,11 +5,12 @@ import { requireSession } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { rankName, requirements } from "@/lib/rank";
 import { loadRankProgress } from "@/lib/server/rank";
-import { loadRoadmap } from "@/lib/server/roadmap";
+import { currentLesson } from "@/lib/path";
+import { loadPath } from "@/lib/server/path";
 import { loadThisWeek } from "@/lib/student";
 import { formatDateTime } from "@/lib/week";
 import { RankChip } from "../roadmap/rank-view";
-import { RoadmapStrip } from "../roadmap/roadmap-view";
+import { UnitStrip } from "../roadmap/path-view";
 import { rateLesson } from "./actions";
 import { StarRating } from "./star-rating";
 import { StartPractice } from "./start-practice";
@@ -79,7 +80,9 @@ export default async function Home() {
     s.supabase.from("student_items").select("status").eq("student_id", s.userId),
     loadRankProgress(s),
   ]);
-  const roadmap = await loadRoadmap(s, { level: w.student.level, tz: w.tz, currentWeek: w.week, since: rank?.since ?? null });
+  const units = await loadPath(s, { rank: w.student.level, tz: w.tz, currentWeek: w.week, since: rank?.since ?? null });
+  const unitNow = units.find((u) => u.state === "current") ?? null;
+  const totalLessons = units.reduce((a, u) => a + u.items.length, 0);
   const rankReqs = rank ? requirements(rank) : [];
   const reviewedDays = new Set((reviews ?? []).map((r) => dayOf(r.reviewed_at)));
   const reviewWeek = weekDays.map((d) => reviewedDays.has(d));
@@ -107,7 +110,7 @@ export default async function Home() {
   const due = dueCards ?? 0;
   const lesson = w.nextLesson;
   // This week's steps as the roadmap counts them, so both pages agree.
-  const thisWeek = roadmap.find((n) => n.status === "current");
+  const thisWeek = currentLesson(units);
   const lessonDone = thisWeek ? thisWeek.steps.lesson : lesson?.status === "approved";
   const lessonSoon = lesson && new Date(lesson.starts_at).getTime() - Date.now() < 30 * 60_000;
   const firstName = (w.profile?.display_name || "").split(" ")[0] || "there";
@@ -191,17 +194,17 @@ export default async function Home() {
         </>
       )}
 
-      {roadmap.length > 1 ? (
+      {unitNow ? (
         <Card
-          title={`Your ${rankName(w.student.level)} roadmap`}
+          title={`Your ${rankName(w.student.level)} path`}
           description={
             rank?.next_rank
               ? `Final test to ${rankName(rank.next_rank)}: ${rankReqs.filter((r) => r.met).length} of ${rankReqs.length} requirements met`
-              : "One set a week, step by step."
+              : "One lesson a week, unit by unit."
           }
-          action={<Link href="/roadmap" className="link text-sm">See roadmap</Link>}
+          action={<Link href="/roadmap" className="link text-sm">See the path</Link>}
         >
-          <RoadmapStrip nodes={roadmap} />
+          <UnitStrip unit={unitNow} total={totalLessons} />
         </Card>
       ) : null}
 

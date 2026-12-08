@@ -6,7 +6,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "n
 
 /** The rank as a tile: "N5" in a rounded square. */
 export function RankTile({ rank, size = "md", tone = "brand" }: { rank: string; size?: "sm" | "md" | "lg"; tone?: "brand" | "white" }) {
-  const box = size === "lg" ? "size-16 rounded-2xl text-2xl sm:size-20 sm:rounded-3xl sm:text-3xl" : size === "md" ? "size-12 rounded-2xl text-lg" : "size-9 rounded-xl text-sm";
+  const box = size === "lg" ? "size-14 rounded-2xl text-xl sm:size-20 sm:rounded-3xl sm:text-3xl" : size === "md" ? "size-12 rounded-2xl text-lg" : "size-9 rounded-xl text-sm";
   const color = tone === "white" ? "bg-white text-brand-strong shadow-sm" : "bg-brand text-white shadow-sm";
   return <span className={`inline-flex shrink-0 items-center justify-center font-bold tracking-tight ${box} ${color}`}>{rankName(rank)}</span>;
 }
@@ -81,8 +81,8 @@ export function RankHero({ p, cleared }: { p: RankProgress; cleared: Record<stri
   const met = reqs.filter((r) => r.met).length;
   const pct = readiness(p);
   return (
-    <div className="bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 p-6 text-white sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-6">
+    <div className="bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 p-5 text-white sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
         <div className="flex items-center gap-4 sm:gap-5">
           <RankTile rank={p.rank} size="lg" tone="white" />
           <div>
@@ -90,17 +90,17 @@ export function RankHero({ p, cleared }: { p: RankProgress; cleared: Record<stri
             <h2 className="text-xl font-bold tracking-tight sm:text-3xl">
               {rankName(p.rank)} · {info.title}
             </h2>
-            <p className="mt-1 max-w-md text-sm text-white/85">{info.can}</p>
-            <p className="mt-2 text-xs text-white/75">
+            <p className="mt-1 hidden max-w-md text-sm text-white/85 sm:block">{info.can}</p>
+            <p className="mt-1 text-xs text-white/75 sm:mt-2">
               Since {fmt(p.since)} · week {p.weeks + 1} at {rankName(p.rank)}
             </p>
           </div>
         </div>
         {p.next_rank ? (
-          <div className="w-full rounded-2xl bg-white/15 p-4 ring-1 ring-inset ring-white/25 sm:w-64">
+          <div className="w-full rounded-2xl bg-white/15 px-4 py-3 ring-1 ring-inset ring-white/25 sm:w-64 sm:py-4">
             <div className="flex items-baseline justify-between">
               <span className="text-sm font-medium text-white/85">Next: {rankName(p.next_rank)}</span>
-              <span className="text-2xl font-bold">{pct}%</span>
+              <span className="text-xl font-bold sm:text-2xl">{pct}%</span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
@@ -115,7 +115,7 @@ export function RankHero({ p, cleared }: { p: RankProgress; cleared: Record<stri
           </div>
         )}
       </div>
-      <div className="mt-6">
+      <div className="mt-4 sm:mt-6">
         <MiniLadder rank={p.rank} cleared={cleared} />
       </div>
     </div>
@@ -166,29 +166,28 @@ export function RequirementList({ p }: { p: RankProgress }) {
   );
 }
 
-/** The final test, as the last stop of the rank's roadmap: a marker and a card, laid out by RoadmapPath. */
-export function GoalNode({ p }: { p: RankProgress }) {
+/** The final test, as the last stop of the rank's path. */
+export function FinalStop({ p }: { p: RankProgress }) {
   const state = testState(p);
   const reqs = requirements(p);
   const next = rankName(p.next_rank);
   const ready = state === "open" || state === "in_progress";
-  const marker = "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full";
   return (
-    <>
+    <section aria-label="Final test" className="flex flex-col items-center pt-2 text-center">
       <span
-        className={`${marker} ${
-          state === "top" ? "bg-amber-400 text-white" : ready ? "bg-brand text-white shadow-[0_0_0_6px_rgb(217_72_15/0.15)]" : "border-2 border-dashed border-stone-300 bg-white text-stone-400"
+        className={`flex size-24 items-center justify-center rounded-full ${
+          state === "top"
+            ? "bg-amber-400 text-white shadow-[0_7px_0_#b45309]"
+            : ready
+              ? "bg-gradient-to-br from-brand to-orange-500 text-white shadow-[0_7px_0_#9a3412] ring-8 ring-brand/20"
+              : "bg-stone-200 text-stone-400 shadow-[0_7px_0_#d6d3d1]"
         }`}
       >
-        {state === "top" ? <Trophy className="size-5" aria-hidden /> : ready ? <GraduationCap className="size-5" aria-hidden /> : <Lock className="size-4" aria-hidden />}
+        {state === "top" ? <Trophy className="size-10" aria-hidden /> : ready ? <GraduationCap className="size-10" aria-hidden /> : <Lock className="size-9" aria-hidden />}
       </span>
-      <div
-        className={`min-w-0 flex-1 rounded-[var(--radius-card)] p-4 sm:p-5 ${
-          ready ? "bg-gradient-to-br from-brand to-orange-500 text-white shadow-[var(--shadow-lift)]" : "border-2 border-dashed border-stone-200 bg-stone-50/60"
-        }`}
-      >
-        <p className={`text-xs font-medium ${ready ? "text-white/80" : "text-stone-500"}`}>Goal of {rankName(p.rank)}</p>
-        <h3 className={`mt-0.5 font-semibold ${ready ? "" : "text-stone-800"}`}>
+      <div className={`mt-5 w-full max-w-sm rounded-2xl p-5 ${ready ? "bg-gradient-to-br from-brand to-orange-500 text-white shadow-[var(--shadow-lift)]" : "border-2 border-dashed border-stone-200 bg-stone-50/60"}`}>
+        <p className={`text-[11px] font-semibold uppercase tracking-wider ${ready ? "text-white/80" : "text-stone-500"}`}>The goal of {rankName(p.rank)}</p>
+        <h3 className={`mt-1 text-lg font-bold ${ready ? "" : "text-stone-800"}`}>
           {state === "top" ? "You are at the top rank" : `${rankName(p.rank)} final test → ${next}`}
         </h3>
         <p className={`mt-1 text-sm ${ready ? "text-white/85" : "text-stone-500"}`}>
@@ -217,6 +216,6 @@ export function GoalNode({ p }: { p: RankProgress }) {
           </span>
         ) : null}
       </div>
-    </>
+    </section>
   );
 }

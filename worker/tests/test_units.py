@@ -132,3 +132,18 @@ def test_email_links_point_to_real_routes():
     subject, body = render_email("substitution_assigned", {"lesson_id": "abc"}, "https://school.example")
     assert subject == "代講の担当になりました"
     assert 'href="https://school.example/teach/lessons/abc"' in body
+
+
+def test_generate_message_carries_the_unit_goal():
+    from app.jobs.sets import build_generate_message
+
+    s = {
+        "level": "n5",
+        "title": "At the station",
+        "material_type": "dialogue",
+        "inputs": {"scene": "Buying a ticket", "unit": {"title": "Going out", "goal": "Say where you go.", "focus": ["で (by train)"]}},
+    }
+    msg = build_generate_message(s, [])
+    assert "Unit: Going out. Goal: Say where you go." in msg
+    assert "Unit focus: で (by train)" in msg
+    assert "Unit:" not in build_generate_message({**s, "inputs": {"scene": "x"}}, [])

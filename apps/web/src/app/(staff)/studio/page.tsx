@@ -1,5 +1,6 @@
 import { BookOpen, CalendarDays, FilePen, Plus, Search, Send, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { InfoPop } from "@/components/pop";
 import { Badge, ButtonLink, Card, Empty, PageHeader, Stat, type Tone } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA, SET_STATUS_JA } from "@/lib/labels";
@@ -36,13 +37,13 @@ export default async function StudioPage() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="下書き" value={count("draft")} icon={FilePen} hint="AI生成・修正中" />
-        <Stat label="レビュー待ち" value={count("review")} icon={Send} tone={count("review") ? "amber" : "stone"} hint="主任・管理者の承認待ち" />
-        <Stat label="承認済み" value={count("approved")} icon={ShieldCheck} tone="blue" hint="音声とPDFを作成済み" />
-        <Stat label="公開中" value={count("published")} icon={BookOpen} tone="green" hint="生徒に配信中" />
+        <Stat label="下書き" value={count("draft")} icon={FilePen} />
+        <Stat label="レビュー待ち" value={count("review")} icon={Send} tone={count("review") ? "amber" : "stone"} />
+        <Stat label="承認済み" value={count("approved")} icon={ShieldCheck} tone="blue" />
+        <Stat label="公開中" value={count("published")} icon={BookOpen} tone="green" />
       </div>
 
-      <Card title="これからの配信予定" description="前の金曜18時に公開">
+      <Card title={<span className="inline-flex items-center gap-2">これからの配信予定<InfoPop label="配信">前の金曜18時に公開されます。</InfoPop></span>}>
         {(schedule ?? []).length === 0 ? (
           <Empty icon={CalendarDays}>予定がありません。セットを承認して、週に割り当ててください。</Empty>
         ) : (

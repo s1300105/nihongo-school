@@ -1,6 +1,7 @@
-import { CalendarClock, ClipboardCheck, HandHelping, Wallet, X } from "lucide-react";
+import { CalendarClock, ClipboardCheck, HandHelping, Plus, Wallet, X } from "lucide-react";
 import Link from "next/link";
-import { Badge, Card, Empty, IconChip, inputClass, PageHeader, Stat, secondaryButtonClass } from "@/components/ui";
+import { InfoPop } from "@/components/pop";
+import { Badge, buttonClass, Card, Empty, IconChip, inputClass, PageHeader, Reveal, Stat, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { STATUS_JA } from "@/lib/labels";
 import { fitsAvailability, type OpenSubstitution } from "@/lib/substitutions";
@@ -64,17 +65,17 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
         <Stat
           label="次の授業"
           value={<span className="text-lg">{nextLesson ? formatDateTime(nextLesson.starts_at, tz, "ja-JP") : "なし"}</span>}
-          hint={nextGroup ?? "前後2週間に予定はありません"}
+          hint={nextGroup ?? undefined}
           icon={CalendarClock}
           tone="blue"
           href={nextLesson ? `/teach/lessons/${nextLesson.id}` : undefined}
         />
-        <Stat label="承認待ち" value={waiting.length} hint="授業後24時間以内に" icon={ClipboardCheck} tone={waiting.length ? "amber" : "green"} />
-        <Stat label="代講の募集" value={coverNeeded.length} hint="引き受けられる授業" icon={HandHelping} tone={coverNeeded.length ? "blue" : "stone"} />
+        <Stat label="承認待ち" value={waiting.length} icon={ClipboardCheck} tone={waiting.length ? "amber" : "green"} />
+        <Stat label="代講の募集" value={coverNeeded.length} icon={HandHelping} tone={coverNeeded.length ? "blue" : "stone"} />
         <Stat
           label="報酬（最新月）"
           value={latestPay ? `¥${latestPay.amount_jpy.toLocaleString()}` : "—"}
-          hint={latestPay ? `${latestPay.month.slice(0, 7)}・${latestPay.lessons_count}回` : "まだありません"}
+          hint={latestPay ? `${latestPay.month.slice(0, 7)}・${latestPay.lessons_count}回` : undefined}
           icon={Wallet}
         />
       </div>
@@ -197,27 +198,8 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
       </Card>
 
       <Card title="Liveの枠">
-        <form action={addLiveTimes} className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-[10rem_7rem_8rem_7rem_auto]">
-          <input type="date" name="date" required className={inputClass} aria-label="日付" />
-          <input type="time" name="time" required step={900} className={inputClass} aria-label="時刻" />
-          <select name="weeks" defaultValue="4" className={inputClass} aria-label="くり返し">
-            {[1, 2, 3, 4, 6, 8].map((n) => (
-              <option key={n} value={n}>
-                {n === 1 ? "1回だけ" : `${n}週くり返す`}
-              </option>
-            ))}
-          </select>
-          <select name="capacity" defaultValue="4" className={inputClass} aria-label="定員">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <option key={n} value={n}>
-                定員{n}人
-              </option>
-            ))}
-          </select>
-          <button className={secondaryButtonClass}>枠を追加</button>
-        </form>
         {emptyTimes.length ? (
-          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+          <ul className="flex flex-wrap gap-2 text-sm">
             {emptyTimes.map((l) => (
               <li key={l.id} className="inline-flex items-center gap-1 rounded-full bg-stone-100 py-1 pr-1 pl-3 text-stone-700">
                 {formatDateTime(l.starts_at, tz, "ja-JP")}
@@ -232,8 +214,29 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
             ))}
           </ul>
         ) : (
-          <p className="mt-4 text-sm text-stone-500">空いている枠はありません。</p>
+          <p className="text-sm text-stone-500">空いている枠はありません。</p>
         )}
+        <Reveal label="枠を追加" icon={Plus} className="mt-4">
+          <form action={addLiveTimes} className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-[10rem_7rem_8rem_7rem_auto]">
+            <input type="date" name="date" required className={inputClass} aria-label="日付" />
+            <input type="time" name="time" required step={900} className={inputClass} aria-label="時刻" />
+            <select name="weeks" defaultValue="4" className={inputClass} aria-label="くり返し">
+              {[1, 2, 3, 4, 6, 8].map((n) => (
+                <option key={n} value={n}>
+                  {n === 1 ? "1回だけ" : `${n}週くり返す`}
+                </option>
+              ))}
+            </select>
+            <select name="capacity" defaultValue="4" className={inputClass} aria-label="定員">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <option key={n} value={n}>
+                  定員{n}人
+                </option>
+              ))}
+            </select>
+            <button className={buttonClass}>追加</button>
+          </form>
+        </Reveal>
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -256,19 +259,21 @@ export default async function TeachPage({ searchParams }: { searchParams: Promis
           ) : (
             <p className="mb-4 text-sm text-stone-500">まだ登録していません。</p>
           )}
-          <form action={addAvailability} className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-[5rem_1fr_1fr]">
-            <select name="weekday" className={inputClass} aria-label="曜日">
-              {WEEKDAYS.map((w, i) => (
-                <option key={i} value={i}>
-                  {w}
-                </option>
-              ))}
-            </select>
-            <input type="time" name="start" required className={inputClass} aria-label="開始" />
-            <input type="time" name="end" required className={inputClass} aria-label="終了" />
-            <input name="timezone" defaultValue={tz} className={`${inputClass} sm:col-span-2`} aria-label="タイムゾーン" />
-            <button className={secondaryButtonClass}>追加</button>
-          </form>
+          <Reveal label="追加" icon={Plus}>
+            <form action={addAvailability} className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-[5rem_1fr_1fr]">
+              <select name="weekday" className={inputClass} aria-label="曜日">
+                {WEEKDAYS.map((w, i) => (
+                  <option key={i} value={i}>
+                    {w}
+                  </option>
+                ))}
+              </select>
+              <input type="time" name="start" required className={inputClass} aria-label="開始" />
+              <input type="time" name="end" required className={inputClass} aria-label="終了" />
+              <input name="timezone" defaultValue={tz} className={`${inputClass} sm:col-span-2`} aria-label="タイムゾーン" />
+              <button className={buttonClass}>追加</button>
+            </form>
+          </Reveal>
         </Card>
         <Card title="報酬">
           {(payouts ?? []).length === 0 ? (
@@ -316,9 +321,11 @@ function ActionCard({
       <div className="flex gap-3">
         <IconChip icon={icon} tone={tone} />
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold text-stone-900">{title}</h2>
-          <p className="mt-0.5 text-sm text-stone-600">{text}</p>
-          <div className="mt-3">{children}</div>
+          <h2 className="flex items-center gap-2 font-semibold text-stone-900">
+            {title}
+            <InfoPop label={title}>{text}</InfoPop>
+          </h2>
+          <div className="mt-2">{children}</div>
         </div>
       </div>
     </section>

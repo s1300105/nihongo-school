@@ -1,7 +1,8 @@
-import { AlertTriangle, ArrowLeft, Check, FileDown, Loader2, RefreshCw, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CalendarDays, Check, FileDown, ListTree, Loader2, RefreshCw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, Card, Empty, buttonClass, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
+import { InfoPop } from "@/components/pop";
+import { Badge, Card, Empty, buttonClass, inputClass, PageHeader, Reveal, secondaryButtonClass, fieldClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA, SET_STATUS_JA } from "@/lib/labels";
 import type { Level } from "@/lib/levels/analyze";
@@ -49,7 +50,6 @@ function StatusSteps({ status }: { status: string }) {
               {done ? <Check className="size-4 text-emerald-600" aria-hidden /> : null}
               <span className={current ? "text-brand-strong" : done ? "text-stone-800" : "text-stone-400"}>{s.label}</span>
             </span>
-            <span className="hidden text-xs text-stone-500 sm:block">{s.hint}</span>
           </li>
         );
       })}
@@ -81,6 +81,7 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
     s.supabase.from("units").select("id, position, title, lessons").eq("rank", set.level).order("position"),
     s.supabase.from("sets").select("id, code, unit_id, unit_lesson").eq("level", set.level).not("unit_id", "is", null).neq("status", "archived"),
   ]);
+  const unitOf = (units ?? []).find((u) => u.id === set.unit_id);
   const takenBy = new Map((placed ?? []).map((x) => [`${x.unit_id}:${x.unit_lesson}`, x]));
   const canApprove = s.roles.includes("lead_teacher") || s.roles.includes("admin");
   const checks = (content?.checks ?? {}) as Checks;
@@ -148,40 +149,43 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
           ) : null}
           {set.status === "approved" && canApprove ? <StatusButton id={id} status="draft" label="下書きに戻す" /> : null}
           {set.status === "published" && canApprove ? <StatusButton id={id} status="archived" label="アーカイブ" /> : null}
-          <form action={schedule} className="flex items-center gap-2 text-sm sm:ml-auto">
-            <input type="hidden" name="id" value={id} />
-            <input type="date" name="week" className={`${inputClass} w-44`} aria-label="配信する週" />
-            <button className={secondaryButtonClass}>この週に割り当て</button>
-          </form>
         </div>
-        <p className="mt-2 text-right text-xs text-stone-500">
-          割り当て：{(weeks ?? []).map((w) => `${w.week_start}の週`).join("、") || "なし"}（日付はその週の月曜に揃え、前の金曜に公開）
-        </p>
-        <form action={placeSet} className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-4 text-sm">
-          <input type="hidden" name="id" value={id} />
-          <span className="text-stone-600">カリキュラムの位置</span>
-          <select name="slot" defaultValue={set.unit_id ? `${set.unit_id}:${set.unit_lesson}` : ""} className={`${inputClass} w-auto min-w-72`} aria-label="ユニットとコマ">
-            <option value="">どのユニットにも入れない</option>
-            {(units ?? []).map((u) => (
-              <optgroup key={u.id} label={`ユニット${u.position}：${u.title}`}>
-                {Array.from({ length: u.lessons }, (_, i) => {
-                  const other = takenBy.get(`${u.id}:${i + 1}`);
-                  const mine = other?.id === id;
-                  return (
-                    <option key={i} value={`${u.id}:${i + 1}`} disabled={!!other && !mine}>
-                      {u.position}-{i + 1}
-                      {mine ? "（このセット）" : other ? `（${other.code}）` : "（空き）"}
-                    </option>
-                  );
-                })}
-              </optgroup>
-            ))}
-          </select>
-          <button className={secondaryButtonClass}>ここに置く</button>
-          <Link href={`/studio/curriculum?rank=${set.level}`} className="link sm:ml-auto">
-            カリキュラムを見る
-          </Link>
-        </form>
+        <div className="mt-4 flex flex-wrap items-start gap-2 border-t border-stone-100 pt-4 text-sm">
+          <Reveal label={<>配信週 <span className="font-normal text-stone-500">{(weeks ?? []).map((w) => w.week_start).join("、") || "なし"}</span></>} icon={CalendarDays}>
+            <form action={schedule} className="flex items-center gap-2">
+              <input type="hidden" name="id" value={id} />
+              <input type="date" name="week" className={`${fieldClass} w-44`} aria-label="配信する週" />
+              <button className={buttonClass}>割り当て</button>
+              <InfoPop label="配信週" side="end">日付はその週の月曜に揃え、前の金曜に公開します。</InfoPop>
+            </form>
+          </Reveal>
+          <Reveal label={<>カリキュラム <span className="font-normal text-stone-500">{unitOf ? `ユニット${unitOf.position}-${set.unit_lesson}` : "なし"}</span></>} icon={ListTree}>
+            <form action={placeSet} className="flex flex-wrap items-center gap-2">
+              <input type="hidden" name="id" value={id} />
+              <select name="slot" defaultValue={set.unit_id ? `${set.unit_id}:${set.unit_lesson}` : ""} className={`${fieldClass} w-auto min-w-72`} aria-label="ユニットとコマ">
+                <option value="">どのユニットにも入れない</option>
+                {(units ?? []).map((u) => (
+                  <optgroup key={u.id} label={`ユニット${u.position}：${u.title}`}>
+                    {Array.from({ length: u.lessons }, (_, i) => {
+                      const other = takenBy.get(`${u.id}:${i + 1}`);
+                      const mine = other?.id === id;
+                      return (
+                        <option key={i} value={`${u.id}:${i + 1}`} disabled={!!other && !mine}>
+                          {u.position}-{i + 1}
+                          {mine ? "（このセット）" : other ? `（${other.code}）` : "（空き）"}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                ))}
+              </select>
+              <button className={buttonClass}>ここに置く</button>
+              <Link href={`/studio/curriculum?rank=${set.level}`} className="link">
+                カリキュラムを見る
+              </Link>
+            </form>
+          </Reveal>
+        </div>
       </Card>
 
       {!content ? (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, PageHeader, secondaryButtonClass, fieldClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { type AvailabilitySlot, fitsAvailability, type OpenSubstitution } from "@/lib/substitutions";
 import { formatDateTime } from "@/lib/week";
@@ -139,7 +139,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <form action={assignSubstitute} className="flex items-center gap-2">
                         <input type="hidden" name="id" value={x.id} />
-                        <select name="teacherId" defaultValue="" className={`${inputClass} w-56`}>
+                        <select name="teacherId" defaultValue="" className={`${fieldClass} w-56`}>
                           <option value="">講師を選ぶ</option>
                           {candidates.map((c) => (
                             <option key={c.id} value={c.id}>

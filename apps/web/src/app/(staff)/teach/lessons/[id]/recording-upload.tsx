@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { buttonClass, inputClass } from "@/components/ui";
+import { Upload } from "lucide-react";
+import { buttonClass, secondaryButtonClass, fieldClass } from "@/components/ui";
 
 type Row = { file: File; studentId: string | null; label: string };
 
@@ -61,13 +62,15 @@ export function RecordingUpload({ lessonId, students }: { lessonId: string; stud
 
   return (
     <div className="space-y-3 text-sm">
-      <p className="text-stone-600">Zoomの「参加者ごとに個別の音声ファイル」で録音したファイルを全部まとめて選んでください。講師のファイルは「講師」を選びます。</p>
-      <input type="file" accept="audio/*,.m4a" multiple onChange={(e) => pick(e.target.files)} />
+      <label className={`${secondaryButtonClass} cursor-pointer`}>
+        <Upload className="size-4" aria-hidden /> ファイルを選ぶ
+        <input type="file" accept="audio/*,.m4a" multiple onChange={(e) => pick(e.target.files)} className="sr-only" />
+      </label>
       {rows.map((r, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2">
           <span className="w-56 truncate">{r.file.name}</span>
           <select
-            className={`${inputClass} w-48`}
+            className={`${fieldClass} w-48`}
             value={r.studentId ?? ""}
             onChange={(e) => {
               const id = e.target.value || null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, buttonClass, inputClass, secondaryButtonClass, fieldClass } from "@/components/ui";
 import { type Analysis, type Level, LEVEL_JA, type Word } from "@/lib/levels/analyze";
 
 type GrammarItem = {
@@ -91,7 +91,7 @@ export function LevelAnalyzer({
           aria-label="調べる文章"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <select value={level} onChange={(e) => setLevel(e.target.value as Level)} className={`${inputClass} w-44`} aria-label="レベル">
+          <select value={level} onChange={(e) => setLevel(e.target.value as Level)} className={`${fieldClass} w-44`} aria-label="レベル">
             {(Object.keys(LEVEL_JA) as Level[]).map((l) => (
               <option key={l} value={l}>
                 {LEVEL_JA[l]}

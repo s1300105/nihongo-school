@@ -8,7 +8,7 @@ import { livesToDo, MAX_LIVES_TO_DO, nextLesson } from "@/lib/path";
 import { loadPath } from "@/lib/server/path";
 import { loadThisWeek } from "@/lib/student";
 import { fmtLive, LessonPath, unitColor } from "../roadmap/path-view";
-import { FinalStop, RankHero, RequirementList } from "../roadmap/rank-view";
+import { FinalStop, RankHero } from "../roadmap/rank-view";
 import { rateLesson } from "./actions";
 import { StarRating } from "./star-rating";
 import { LessonCard, LivesCard } from "./lesson-card";
@@ -63,25 +63,20 @@ export default async function Home() {
   const cleared: Record<string, string> = {};
   for (const h of history) if (h.from_rank && h.reason === "test") cleared[h.from_rank] = h.created_at;
 
-  // Under the next lesson: its card, or (when it waits for a Live) the Lives to do.
+  // What the next lesson's node opens: its card, or (when it waits for a Live) the Lives to do.
   const lives = livesToDo(units);
-  // A booked Live within a day gets its own card (with Join); otherwise the Live buttons on the path do.
-  const soon = lives.filter((u) => u.live.booking && new Date(u.live.booking.startsAt).getTime() - Date.now() < 86_400_000);
-  const slot =
+  const panel =
     next && next.lesson.status === "waiting" ? (
-      <LivesCard units={lives} tz={w.tz} waiting />
+      <LivesCard units={lives} tz={w.tz} />
     ) : next && set ? (
-      <div className="space-y-4">
-        <LessonCard
-          number={next.lesson.number}
-          setTitle={set.title}
-          setCode={set.code}
-          done={[next.lesson.steps.prep, next.lesson.steps.practice, next.lesson.steps.review]}
-          activePractice={active?.id ?? null}
-          canStart={finished < limits.practiceSessionsPerSet()}
-        />
-        {soon.length ? <LivesCard units={soon} tz={w.tz} waiting={false} /> : null}
-      </div>
+      <LessonCard
+        number={next.lesson.number}
+        setTitle={set.title}
+        setCode={set.code}
+        done={[next.lesson.steps.prep, next.lesson.steps.practice, next.lesson.steps.review]}
+        activePractice={active?.id ?? null}
+        canStart={finished < limits.practiceSessionsPerSet()}
+      />
     ) : null;
 
   return (
@@ -122,23 +117,16 @@ export default async function Home() {
         </Card>
       ) : null}
 
-      {!next && lives.length ? <LivesCard units={lives} tz={w.tz} waiting={false} /> : null}
-
       {rank ? (
         <section className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[var(--shadow-lift)]">
           <RankHero p={rank} cleared={cleared} />
-          <div className="grid gap-8 p-4 sm:p-6 lg:grid-cols-[1fr_18rem]">
-            <div className="min-w-0">
-              <LessonPath units={units} tz={w.tz} goal={<FinalStop p={rank} />} currentSlot={slot} />
-            </div>
-            <aside className="self-start rounded-2xl bg-stone-50 p-5 ring-1 ring-inset ring-stone-200/70 lg:sticky lg:top-6">
-              <RequirementList p={rank} />
-            </aside>
+          <div className="mx-auto max-w-2xl p-4 sm:p-6">
+            <LessonPath units={units} tz={w.tz} goal={<FinalStop p={rank} />} currentPanel={panel} />
           </div>
         </section>
       ) : (
         <Card>
-          <LessonPath units={units} tz={w.tz} currentSlot={slot} />
+          <LessonPath units={units} tz={w.tz} currentPanel={panel} />
         </Card>
       )}
     </>

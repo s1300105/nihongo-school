@@ -1,4 +1,6 @@
-import { Badge, Card, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
+import { Pencil, Plus } from "lucide-react";
+import { InfoPop } from "@/components/pop";
+import { Badge, Card, fieldClass, inputClass, PageHeader, Reveal, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { LEVEL_JA } from "@/lib/labels";
 import { addMember, createGroup, createLessons, removeMember, updateGroup, updateStudent } from "./actions";
@@ -66,10 +68,11 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                     </li>
                   ))}
                 </ul>
-                <div className="mt-2 flex flex-wrap gap-4">
+                <Reveal label="編集" icon={Pencil} tone="ghost" className="mt-1">
+                <div className="flex flex-wrap gap-4">
                   <form action={addMember} className="flex items-center gap-2">
                     <input type="hidden" name="groupId" value={g.id} />
-                    <select name="studentId" className={`${inputClass} w-48`}>
+                    <select name="studentId" className={`${fieldClass} w-48`}>
                       {rows
                         .filter((p) => studentById.get(p.id)?.level === g.level)
                         .map((p) => (
@@ -82,7 +85,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                   </form>
                   <form action={updateGroup} className="flex items-center gap-2">
                     <input type="hidden" name="id" value={g.id} />
-                    <select name="teacherId" defaultValue={g.teacher_id ?? ""} className={`${inputClass} w-36`}>
+                    <select name="teacherId" defaultValue={g.teacher_id ?? ""} className={`${fieldClass} w-36`}>
                       <option value="">講師未定</option>
                       {(teacherProfiles ?? []).map((t) => (
                         <option key={t.id} value={t.id}>
@@ -90,22 +93,23 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                         </option>
                       ))}
                     </select>
-                    <select name="status" defaultValue={g.status} className={`${inputClass} w-28`}>
+                    <select name="status" defaultValue={g.status} className={`${fieldClass} w-28`}>
                       <option value="forming">募集中</option>
                       <option value="active">開講中</option>
                       <option value="closed">終了</option>
                     </select>
-                    <input name="zoom" defaultValue={g.zoom_url ?? ""} placeholder="Zoom URL" className={`${inputClass} w-48`} />
+                    <input name="zoom" defaultValue={g.zoom_url ?? ""} placeholder="Zoom URL" className={`${fieldClass} w-48`} />
                     <button className={secondaryButtonClass}>更新</button>
                   </form>
                 </div>
+                </Reveal>
               </div>
             );
           })}
         </div>
-        <details className="mt-4">
-          <summary className="cursor-pointer text-sm text-brand">クラスを作る</summary>
-          <form action={createGroup} className="mt-2 grid gap-2 text-sm md:grid-cols-4">
+        <div className="mt-4 flex flex-wrap items-start gap-2">
+        <Reveal label="クラスを作る" icon={Plus}>
+          <form action={createGroup} className="grid gap-2 text-sm md:grid-cols-4">
             <input name="name" required placeholder="クラス名（例：水曜20時 初級A）" className={`${inputClass} md:col-span-2`} />
             <select name="level" className={inputClass}>
               {Object.entries(LEVEL_JA).map(([v, l]) => (
@@ -136,16 +140,17 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
               <button className={secondaryButtonClass}>作成</button>
             </div>
           </form>
-        </details>
-        <form action={createLessons} className="mt-3">
-          <button className={secondaryButtonClass}>開講中クラスの授業を8週間分作成</button>
-          <span className="ml-2 text-xs text-stone-500">（毎週自動でも作られます）</span>
+        </Reveal>
+        <form action={createLessons} className="flex items-center gap-2">
+          <button className={secondaryButtonClass}>授業を8週間分作る</button>
+          <InfoPop label="授業の作成">開講中クラスの授業を8週間分作ります。毎週自動でも作られます。</InfoPop>
         </form>
+        </div>
       </Card>
 
       <Card title="生徒">
         <form className="mb-3 flex gap-2">
-          <input name="q" defaultValue={q} placeholder="名前で検索" className={`${inputClass} w-64`} />
+          <input name="q" defaultValue={q} placeholder="名前で検索" className={`${fieldClass} w-64`} />
           <button className={secondaryButtonClass}>検索</button>
         </form>
         <table className="data-table">
@@ -172,7 +177,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                   <td>
                     <form action={updateStudent} className="flex items-center gap-1">
                       <input type="hidden" name="id" value={p.id} />
-                      <select name="level" defaultValue={st.level ?? ""} className={`${inputClass} w-24`}>
+                      <select name="level" defaultValue={st.level ?? ""} className={`${fieldClass} w-24`}>
                         <option value="">未定</option>
                         {Object.entries(LEVEL_JA).map(([v, l]) => (
                           <option key={v} value={v}>
@@ -180,13 +185,13 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
                           </option>
                         ))}
                       </select>
-                      <select name="status" defaultValue={st.status} className={`${inputClass} w-28`}>
+                      <select name="status" defaultValue={st.status} className={`${fieldClass} w-28`}>
                         <option value="trial">体験</option>
                         <option value="active">受講中</option>
                         <option value="paused">休会</option>
                         <option value="cancelled">退会</option>
                       </select>
-                      <button className="text-xs text-brand underline">保存</button>
+                      <button className={secondaryButtonClass}>保存</button>
                     </form>
                   </td>
                 </tr>

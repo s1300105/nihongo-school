@@ -1,4 +1,6 @@
-import { Badge, Card, Empty, inputClass, PageHeader, secondaryButtonClass } from "@/components/ui";
+import { Plus, Receipt } from "lucide-react";
+import { InfoPop } from "@/components/pop";
+import { Badge, Card, Empty, fieldClass, PageHeader, Reveal, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
@@ -69,7 +71,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </Card>
       </div>
 
-      <Card title="語彙・文法のレベルデータ">
+      <Card
+        title={
+          <span className="inline-flex items-center gap-2">
+            語彙・文法のレベルデータ
+            <InfoPop label="レベルデータ">
+              <p>アプリに入っている data/levels のデータをDBに入れます（30秒ほど）。データを更新したときにも使います。教材で使った語の記録や、手で入れた文法は消えません。</p>
+              <p className="mt-2 text-xs text-stone-500">{LEVEL_ATTRIBUTION}</p>
+            </InfoPop>
+          </span>
+        }
+      >
         <p className="text-sm">
           取り込み済み：語彙 {vocabN.toLocaleString()}語 · 漢字 {kanjiN.toLocaleString()}字 · 文法 {grammarN.toLocaleString()}項目
           {vocabN === 0 ? <Badge tone="red">未取り込み</Badge> : null}
@@ -77,28 +89,26 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <form action={importLevels} className="mt-2">
           <button className={secondaryButtonClass}>{vocabN === 0 ? "レベルデータを取り込む" : "レベルデータを取り込み直す"}</button>
         </form>
-        <p className="mt-2 text-xs text-stone-500">
-          アプリに入っている data/levels のデータをDBに入れます（30秒ほど）。データを更新したときにも使います。教材で使った語の記録や、手で入れた文法は消えません。
-          {LEVEL_ATTRIBUTION}
-        </p>
       </Card>
 
-      <Card title="AI費用の内訳（今月）">
-        <table className="data-table">
-          <tbody>
-            {[...byType.entries()]
-              .sort((a, b) => b[1].cost - a[1].cost)
-              .map(([t, v]) => (
-                <tr key={t}>
-                  <td className="py-1 font-mono">{t}</td>
-                  <td>{v.n}回</td>
-                  <td>${v.cost.toFixed(2)}</td>
-                  <td className="text-stone-500">平均 ${(v.cost / v.n).toFixed(4)}</td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
-      </Card>
+      <Reveal label="AI費用の内訳（今月）" icon={Receipt}>
+        <Card>
+          <table className="data-table">
+            <tbody>
+              {[...byType.entries()]
+                .sort((a, b) => b[1].cost - a[1].cost)
+                .map(([t, v]) => (
+                  <tr key={t}>
+                    <td className="py-1 font-mono">{t}</td>
+                    <td>{v.n}回</td>
+                    <td>${v.cost.toFixed(2)}</td>
+                    <td className="text-stone-500">平均 ${(v.cost / v.n).toFixed(4)}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </Card>
+      </Reveal>
 
       <Card title="失敗したジョブ">
         {(failed ?? []).length === 0 ? (
@@ -110,20 +120,29 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <div className="flex items-center gap-2">
                   <span className="font-mono">{j.type}</span>
                   <span className="text-stone-500">試行 {j.attempts}回</span>
+                  <InfoPop label="ジョブの中身">
+                    <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs">{JSON.stringify(j.payload, null, 2)}</pre>
+                  </InfoPop>
                   <form action={retryJob} className="ml-auto">
                     <input type="hidden" name="id" value={j.id} />
                     <button className={secondaryButtonClass}>再実行</button>
                   </form>
                 </div>
                 <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-xs text-red-700">{j.last_error}</pre>
-                <div className="font-mono text-xs text-stone-500">{JSON.stringify(j.payload)}</div>
               </li>
             ))}
           </ul>
         )}
       </Card>
 
-      <Card title="スタッフと権限">
+      <Card
+        title={
+          <span className="inline-flex items-center gap-2">
+            スタッフと権限
+            <InfoPop label="権限">反映は次回ログイン時です。</InfoPop>
+          </span>
+        }
+      >
         <table className="mb-4 w-full text-sm">
           <tbody>
             {[...staff.entries()].map(([uid, rs]) => (
@@ -144,52 +163,53 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             ))}
           </tbody>
         </table>
-        <form className="mb-2 flex gap-2">
-          <input name="q" defaultValue={q} placeholder="名前で検索して権限を付ける" className={`${inputClass} w-64`} />
-          <button className={secondaryButtonClass}>検索</button>
-        </form>
-        {(found ?? []).map((p) => (
-          <form key={p.id} action={grantRole} className="flex items-center gap-2 text-sm">
-            <input type="hidden" name="userId" value={p.id} />
-            <span className="w-48">{p.display_name}</span>
-            <select name="role" className={`${inputClass} w-36`}>
-              {ROLES.map((r) => (
-                <option key={r} value={r}>
-                  {ROLE_JA[r]}
-                </option>
-              ))}
-            </select>
-            <button className={secondaryButtonClass}>付与</button>
+        <Reveal label="権限を付ける" icon={Plus} open={!!q}>
+          <form className="mb-2 flex gap-2">
+            <input name="q" defaultValue={q} placeholder="名前" className={`${fieldClass} w-64`} />
+            <button className={secondaryButtonClass}>検索</button>
           </form>
-        ))}
-        <p className="mt-2 text-xs text-stone-500">反映は次回ログイン時</p>
+          {(found ?? []).map((p) => (
+            <form key={p.id} action={grantRole} className="flex items-center gap-2 text-sm">
+              <input type="hidden" name="userId" value={p.id} />
+              <span className="w-48">{p.display_name}</span>
+              <select name="role" className={`${fieldClass} w-36`}>
+                {ROLES.map((r) => (
+                  <option key={r} value={r}>
+                    {ROLE_JA[r]}
+                  </option>
+                ))}
+              </select>
+              <button className={secondaryButtonClass}>付与</button>
+            </form>
+          ))}
+        </Reveal>
       </Card>
 
       <Card title="講師の契約">
-        <table className="data-table">
-          <tbody>
-            {(teachers ?? []).map((t) => (
-              <tr key={t.id}>
-                <td className="py-1">{name(t.id)}</td>
-                <td>
-                  <form action={updateTeacher} className="flex items-center gap-2">
-                    <input type="hidden" name="id" value={t.id} />
-                    <select name="status" defaultValue={t.status} className={`${inputClass} w-28`}>
-                      <option value="training">研修中</option>
-                      <option value="active">稼働中</option>
-                      <option value="inactive">停止</option>
-                    </select>
-                    グループ¥
-                    <input name="rateGroup" type="number" defaultValue={t.rate_group_jpy} className={`${inputClass} w-24`} />
-                    個人¥
-                    <input name="ratePrivate" type="number" defaultValue={t.rate_private_jpy} className={`${inputClass} w-24`} />
-                    <button className="text-xs text-brand underline">保存</button>
-                  </form>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="divide-y divide-stone-100">
+          {(teachers ?? []).map((t) => (
+            <li key={t.id}>
+              <form action={updateTeacher} className="flex flex-wrap items-center gap-3 py-3 text-sm">
+                <input type="hidden" name="id" value={t.id} />
+                <span className="w-36 font-medium">{name(t.id)}</span>
+                <select name="status" defaultValue={t.status} className={`${fieldClass} w-28`} aria-label="状態">
+                  <option value="training">研修中</option>
+                  <option value="active">稼働中</option>
+                  <option value="inactive">停止</option>
+                </select>
+                <label className="flex items-center gap-1.5 whitespace-nowrap text-stone-500">
+                  グループ ¥
+                  <input name="rateGroup" type="number" defaultValue={t.rate_group_jpy} className={`${fieldClass} w-24`} />
+                </label>
+                <label className="flex items-center gap-1.5 whitespace-nowrap text-stone-500">
+                  個人 ¥
+                  <input name="ratePrivate" type="number" defaultValue={t.rate_private_jpy} className={`${fieldClass} w-24`} />
+                </label>
+                <button className={secondaryButtonClass}>保存</button>
+              </form>
+            </li>
+          ))}
+        </ul>
       </Card>
 
       <Card title="講師への支払い">

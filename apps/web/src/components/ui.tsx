@@ -56,8 +56,10 @@ const base =
 export const buttonClass = `${base} bg-brand px-4 py-2.5 text-white shadow-sm hover:bg-brand-strong`;
 export const secondaryButtonClass = `${base} border border-stone-200 bg-white px-4 py-2.5 text-stone-800 shadow-sm hover:border-stone-300 hover:bg-stone-50`;
 export const ghostButtonClass = `${base} px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900`;
-export const inputClass =
-  "w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm shadow-sm placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
+/** An input with no width of its own: give it one (`w-48`, `min-w-72`). */
+export const fieldClass =
+  "rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm shadow-sm placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10";
+export const inputClass = `w-full ${fieldClass}`;
 
 export function ButtonLink({
   href,
@@ -176,5 +178,41 @@ export function Tabs({ items, current }: { items: { id: string; label: string; h
         </Link>
       ))}
     </nav>
+  );
+}
+
+/**
+ * A button that unfolds what sits behind it (a form, a long list): the page shows the button only until it is
+ * needed. No script: a native <details>.
+ */
+export function Reveal({
+  label,
+  icon: Icon,
+  children,
+  tone = "secondary",
+  className = "",
+  open,
+}: {
+  open?: boolean;
+  label: React.ReactNode;
+  icon?: LucideIcon;
+  children: React.ReactNode;
+  tone?: "secondary" | "danger" | "ghost";
+  className?: string;
+}) {
+  const look =
+    tone === "danger"
+      ? `${base} border border-rose-200 bg-white px-4 py-2.5 text-rose-700 hover:bg-rose-50`
+      : tone === "ghost"
+        ? ghostButtonClass
+        : secondaryButtonClass;
+  return (
+    <details open={open} className={`group ${className}`}>
+      <summary className={`${look} cursor-pointer list-none group-open:bg-stone-100 [&::-webkit-details-marker]:hidden`}>
+        {Icon ? <Icon className="size-4" aria-hidden /> : null}
+        {label}
+      </summary>
+      <div className="mt-3">{children}</div>
+    </details>
   );
 }

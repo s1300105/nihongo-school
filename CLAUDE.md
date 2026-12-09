@@ -14,6 +14,7 @@
 | `schemas/` | データの形（JSON Schema）。AIの出力の指定、TypeScriptとPythonの検証で共有 | JSON |
 | `prompts/` | AIへの指示文。`prompts/{仕事}/v{番号}.md` | Markdown |
 | `packages/schemas/` | `schemas/` から自動で作るTypeScriptの型 | TypeScript |
+| `tools/demo/` | 手元のデモ（偽のデータとSupabase・Claudeの代役）と、デザインキャンバスの撮影。使い方は `tools/demo/README.md` | Shell・JS・Python |
 
 ## コマンド
 
@@ -30,6 +31,7 @@ scripts/db-test.sh --serve   # テスト用のDBを立てたままにし、TEST_
 cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBなしの部分だけなら変数なしで）
 ```
 
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（/dev）が出て、右下の切り替えで生徒・講師・管理者の画面を行き来できる。開発用。本物の利用者のデータがあって誰でも開ける環境では付けない
 - PDFの作成を手元で試すときは `uv sync --extra pdf` と `CHROMIUM_PATH`（Chromiumの実行ファイル）を使う
 - AIを呼ぶテストは `tests/fakes.py` の FakeClient を使う。本物のAPIは呼ばない
 

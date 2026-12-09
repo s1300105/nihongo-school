@@ -1,0 +1,45 @@
+{
+ "expressions": [
+  {"position": 1, "examples": [{"ja": "七時に二名で予約しています。", "en": "I have a reservation for two at seven."}, {"ja": "田中の名前で予約しています。", "en": "It's booked under the name Tanaka."}, {"ja": "美容院はもう予約していますか。", "en": "Have you already booked the hair salon?"}],
+   "related": [{"ja": "予約を取る", "en": "to make a booking"}, {"ja": "キャンセルする", "en": "to cancel"}, {"ja": "〜の名前で", "en": "under the name of ~"}],
+   "nuance_en": "〜ています: the booking is already in place. 予約します means you are making one now.", "variant_ja": "予約してる"},
+  {"position": 2, "examples": [{"ja": "現金でお願いします。", "en": "Cash, please."}, {"ja": "窓側の席でお願いします。", "en": "A window seat, please."}, {"ja": "Sサイズでお願いします。", "en": "Small size, please."}],
+   "related": [{"ja": "〜にします", "en": "I'll go with ~"}, {"ja": "〜をください", "en": "~, please (asking for a thing)"}],
+   "nuance_en": "Use it when you choose one option: how to pay, which size, which seat.", "variant_ja": "カードで。"},
+  {"position": 3, "examples": [{"ja": "朝ご飯は何時からですか。", "en": "From what time is breakfast?"}, {"ja": "チェックインは何時からですか。", "en": "What time can I check in?"}, {"ja": "お店は何時から開きますか。", "en": "What time does the shop open?"}],
+   "related": [{"ja": "何時まで", "en": "until what time"}, {"ja": "〜から〜まで", "en": "from ~ to ~"}],
+   "nuance_en": "Ask when something starts. ですか makes it a polite question.", "variant_ja": "何時から？"},
+  {"position": 4, "examples": [{"ja": "チェックアウトは十時までです。", "en": "Check-out is until ten."}, {"ja": "駅まで歩いて五分です。", "en": "It's a five-minute walk to the station."}, {"ja": "明日まで待ってください。", "en": "Please wait until tomorrow."}],
+   "related": [{"ja": "〜までに", "en": "by (a deadline)"}, {"ja": "〜から", "en": "from"}],
+   "nuance_en": "まで marks the end point, in time or place. For a deadline, use までに.", "variant_ja": ""},
+  {"position": 5, "examples": [{"ja": "荷物をフロントに預けました。", "en": "I left my bags at the front desk."}, {"ja": "子どもを母に預けて、出かけます。", "en": "I'll leave the kids with my mother and go out."}, {"ja": "貴重品は金庫に預けてください。", "en": "Please put your valuables in the safe."}],
+   "related": [{"ja": "預かる", "en": "to look after (someone's thing)"}, {"ja": "荷物", "en": "luggage"}],
+   "nuance_en": "預ける: you leave your thing with someone. 預かる: you keep someone else's thing. Staff say お預かりします.", "variant_ja": "預けてもいい？"},
+  {"position": 6, "examples": [{"ja": "この部屋は夕食が付いています。", "en": "This room comes with dinner."}, {"ja": "このセットはサラダが付いています。", "en": "This set comes with a salad."}, {"ja": "Wi-Fiは付いていますか。", "en": "Is Wi-Fi included?"}],
+   "related": [{"ja": "込み", "en": "included (e.g. 税込み, tax included)"}, {"ja": "別料金", "en": "charged separately"}],
+   "nuance_en": "For something that comes with a plan or product. Ask with 付いていますか.", "variant_ja": "付いてる"},
+  {"position": 7, "examples": [{"ja": "大浴場は二階にあります。", "en": "The big bath is on the second floor."}, {"ja": "夜は大浴場がすいています。", "en": "The big bath is quiet at night."}, {"ja": "大浴場にタオルを持って行きます。", "en": "I take a towel to the big bath."}],
+   "related": [{"ja": "温泉", "en": "hot spring"}, {"ja": "露天風呂", "en": "outdoor bath"}, {"ja": "浴衣", "en": "yukata"}],
+   "nuance_en": "A shared bath in a hotel or ryokan. Wash before you get in, and keep your towel out of the water.", "variant_ja": ""},
+  {"position": 8, "examples": [{"ja": "トイレはどこですか。", "en": "Where is the toilet?"}, {"ja": "エレベーターはどこですか。", "en": "Where is the lift?"}, {"ja": "すみません、コンビニはどこですか。", "en": "Excuse me, where is the convenience store?"}],
+   "related": [{"ja": "どこにありますか", "en": "where is it (located)?"}, {"ja": "こちらです", "en": "this way"}],
+   "nuance_en": "Put は after the place you are looking for. Start with すみません to sound friendlier.", "variant_ja": "〜はどこ？"}
+ ],
+ "grammar_drill": [
+  {"ja_with_blank": "写真を撮っ＿＿もいいですか。", "choices": ["て", "た", "で"], "answer": 0, "en": "May I take a photo?"},
+  {"ja_with_blank": "窓を開け＿＿もいいですか。", "choices": ["って", "て", "で"], "answer": 1, "en": "May I open the window?"},
+  {"ja_with_blank": "ここに座＿＿もいいですか。", "choices": ["て", "んで", "って"], "answer": 2, "en": "May I sit here?"}
+ ],
+ "quiz": [
+  {"kind": "choose", "prompt_en": "At the front desk, tell them you booked a room.", "ja": "予約しています。", "ja_with_blank": "", "chunks": [], "choices": ["予約しませんか。", "予約しています。", "予約しましょう。"], "answer": 1, "explanation_en": "〜ています: the booking is already in place.", "expression_position": 1},
+  {"kind": "choose", "prompt_en": "The staff ask how you will pay. Say: by card.", "ja": "カードでお願いします。", "ja_with_blank": "", "chunks": [], "choices": ["カードでお願いします。", "カードをお願いします。", "カードがお願いします。"], "answer": 0, "explanation_en": "で marks the way you choose: by card.", "expression_position": 2},
+  {"kind": "particle", "prompt_en": "Check-out is until ten.", "ja": "チェックアウトは十時までです。", "ja_with_blank": "チェックアウトは十時＿＿です。", "chunks": [], "choices": ["から", "まで", "に"], "answer": 1, "explanation_en": "まで = until (the end point).", "expression_position": 4},
+  {"kind": "order", "prompt_en": "From what time is breakfast?", "ja": "朝ご飯は何時からですか。", "ja_with_blank": "", "chunks": ["朝ご飯は", "何時", "から", "ですか。"], "choices": [], "answer": -1, "explanation_en": "何時から = from what time.", "expression_position": 3},
+  {"kind": "listen", "prompt_en": "", "ja": "荷物を預けてもいいですか。", "ja_with_blank": "", "chunks": [], "choices": ["Where is my luggage?", "May I leave my luggage?", "May I take my luggage?"], "answer": 1, "explanation_en": "預ける = to leave something with someone.", "expression_position": 5},
+  {"kind": "choose", "prompt_en": "Ask if breakfast is included.", "ja": "朝ご飯は付いていますか。", "ja_with_blank": "", "chunks": [], "choices": ["朝ご飯は付けていますか。", "朝ご飯は付きましたか。", "朝ご飯は付いていますか。"], "answer": 2, "explanation_en": "付いている = comes with, is included.", "expression_position": 6},
+  {"kind": "particle", "prompt_en": "Where is the big bath?", "ja": "大浴場はどこですか。", "ja_with_blank": "大浴場＿＿どこですか。", "chunks": [], "choices": ["が", "を", "は"], "answer": 2, "explanation_en": "は marks the topic: the place you are asking about.", "expression_position": 8},
+  {"kind": "listen", "prompt_en": "", "ja": "大浴場は二階にあります。", "ja_with_blank": "", "chunks": [], "choices": ["The big bath is on the second floor.", "The big bath is closed today.", "The big bath is next to the station."], "answer": 0, "explanation_en": "二階 = second floor.", "expression_position": 7},
+  {"kind": "order", "prompt_en": "A window seat, please.", "ja": "窓側の席でお願いします。", "ja_with_blank": "", "chunks": ["窓側の", "席", "で", "お願いします。"], "choices": [], "answer": -1, "explanation_en": "〜でお願いします for the option you choose.", "expression_position": 2},
+  {"kind": "choose", "prompt_en": "You want to leave your coat at the cloakroom.", "ja": "コートを預けてもいいですか。", "ja_with_blank": "", "chunks": [], "choices": ["コートを預かってもいいですか。", "コートを預けてもいいですか。", "コートを付けてもいいですか。"], "answer": 1, "explanation_en": "You leave it: 預ける. The staff keep it: 預かる.", "expression_position": 5}
+ ]
+}

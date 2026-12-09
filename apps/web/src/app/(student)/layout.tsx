@@ -1,4 +1,5 @@
 import { AppShell, type NavItem } from "@/components/app-shell";
+import { DevSwitchSlot } from "@/components/dev-switch-slot";
 import { requireSession } from "@/lib/auth";
 import { isStaff } from "@/lib/roles";
 
@@ -19,6 +20,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   return (
     <AppShell nav={nav} footerNav={footerNav} mobileTabs>
       {children}
+      <DevSwitchSlot userId={s.userId} />
     </AppShell>
   );
 }

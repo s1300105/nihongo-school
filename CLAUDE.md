@@ -31,7 +31,7 @@ scripts/db-test.sh --serve   # テスト用のDBを立てたままにし、TEST_
 cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBなしの部分だけなら変数なしで）
 ```
 
-- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（/dev）が出て、右下の切り替えで生徒・講師・管理者の画面を行き来できる。開発用。本物の利用者のデータがあって誰でも開ける環境では付けない
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（/dev）が出て、右下の切り替えで生徒・講師・管理者の画面を行き来できる。開発用。試行期間中は本番（Vercel）でもオンにしている。**実際にビジネスを始める前に、この機能はコードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）
 - PDFの作成を手元で試すときは `uv sync --extra pdf` と `CHROMIUM_PATH`（Chromiumの実行ファイル）を使う
 - AIを呼ぶテストは `tests/fakes.py` の FakeClient を使う。本物のAPIは呼ばない
 

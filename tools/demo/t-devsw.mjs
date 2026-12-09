@@ -1,0 +1,27 @@
+import { chromium } from "playwright";
+// Checks the development account switcher (DEV_SWITCH=1): screenshots go to $OUT (default .tmp/devsw).
+import fs from "node:fs";
+const OUT = process.env.OUT ?? new URL("../../.tmp/devsw", import.meta.url).pathname;
+fs.mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const shot = async (n) => { await p.waitForLoadState("networkidle"); await p.screenshot({ path: `${OUT}/${n}.png` }); console.log(n, new URL(p.url()).pathname); };
+await p.goto("http://localhost:3000/home");
+await shot("1-dev");
+await p.getByRole("button", { name: /Emma/ }).click();
+await p.waitForURL("**/home");
+await shot("2-emma-home");
+await p.locator('[lang=ja] button', { hasText: "講師" }).last().click();
+await p.waitForURL("**/teach");
+await shot("3-teach");
+await p.locator('button', { hasText: "管理者" }).last().click();
+await p.waitForURL("**/admin");
+await shot("4-admin");
+await p.locator('button', { hasText: "生徒" }).last().click();
+await shot("5-student-list");
+await p.getByRole("button", { name: /Mia/ }).click();
+await p.waitForURL("**/home");
+await shot("6-mia-home");
+await p.goto("http://localhost:3000/login");
+console.log("login ->", new URL(p.url()).pathname);
+await b.close();

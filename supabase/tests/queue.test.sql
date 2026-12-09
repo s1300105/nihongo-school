@@ -32,8 +32,11 @@ select is((select status from public.jobs where dedupe_key = 'k2'), 'done'::publ
 -- Weekly lesson creation from groups and set_schedule.
 insert into public.sets (id, code, material_type, level, title, status)
 values ('00000000-0000-0000-0000-000000000101', 'S101', 'dialogue', 'n4', 'Ryokan', 'published');
+-- The group meets on tomorrow's weekday (Tokyo), so this week's lesson is never already past.
+create temp table group_day as
+select extract(dow from (now() at time zone 'Asia/Tokyo')::date + 1)::int as dow;
 insert into public.groups (name, level, weekday, start_time, timezone, status)
-values ('G', 'n4', 3, '20:00', 'Asia/Tokyo', 'active');
+values ('G', 'n4', (select dow from group_day), '20:00', 'Asia/Tokyo', 'active');
 insert into public.set_schedule (level, week_start, set_id)
 select 'n4', date_trunc('week', d)::date, '00000000-0000-0000-0000-000000000101'
 from generate_series(now(), now() + interval '9 weeks', interval '1 week') d
@@ -42,7 +45,7 @@ on conflict do nothing;
 select is(public.cron_create_lessons(8), 8, 'creates eight weekly lessons');
 select is(public.cron_create_lessons(8), 8, 'running again is idempotent (rows are upserted)');
 select is((select count(*)::int from public.lessons where set_id is not null and
-           extract(isodow from starts_at at time zone 'Asia/Tokyo') = 3
+           extract(dow from starts_at at time zone 'Asia/Tokyo') = (select dow from group_day)
            and (starts_at at time zone 'Asia/Tokyo')::time = '20:00'),
           8, 'lessons fall on the group''s local weekday and time, with a set');
 

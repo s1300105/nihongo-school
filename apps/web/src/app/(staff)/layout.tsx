@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { AppShell, type NavItem } from "@/components/app-shell";
+import { DevSwitchSlot } from "@/components/dev-switch-slot";
 import { requireSession } from "@/lib/auth";
 import { canOpen, isStaff } from "@/lib/roles";
 
@@ -22,6 +23,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
     <div lang="ja">
       <AppShell nav={nav} footerNav={[{ href: "/home", label: "生徒画面", icon: "switch" }]} subtitle="スタッフ" signOutLabel="ログアウト">
         {children}
+        <DevSwitchSlot userId={s.userId} />
       </AppShell>
     </div>
   );

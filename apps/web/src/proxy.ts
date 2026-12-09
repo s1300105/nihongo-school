@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 const PUBLIC = ["/", "/login", "/auth", "/api/auth", "/api/webhooks", "/legal"];
+// Development only: no sign-in form; /dev offers the accounts instead (see lib/server/dev-switch.ts).
+const DEV_SWITCH = process.env.DEV_SWITCH === "1";
 
 /** Refreshes the Supabase session cookie on every request and sends signed-out visitors to /login. */
 export async function proxy(request: NextRequest) {
@@ -22,11 +24,17 @@ export async function proxy(request: NextRequest) {
   );
   const { data } = await supabase.auth.getClaims();
   const path = request.nextUrl.pathname;
-  const isPublic = PUBLIC.some((p) => (p === "/" ? path === "/" : path === p || path.startsWith(p + "/")));
+  if (DEV_SWITCH && path === "/login") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dev";
+    return NextResponse.redirect(url);
+  }
+  const isPublic = PUBLIC.some((p) => (p === "/" ? path === "/" : path === p || path.startsWith(p + "/"))) || (DEV_SWITCH && path === "/dev");
   if (!data?.claims && !isPublic) {
     if (path.startsWith("/api/")) return NextResponse.json({ error: "not signed in" }, { status: 401 });
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = DEV_SWITCH ? "/dev" : "/login";
+    url.search = "";
     url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }

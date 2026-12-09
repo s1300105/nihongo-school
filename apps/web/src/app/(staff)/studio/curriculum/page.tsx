@@ -1,6 +1,7 @@
 import { Layers, Pencil, Plus } from "lucide-react";
 import Link from "next/link";
-import { Badge, buttonClass, Card, inputClass, PageHeader, secondaryButtonClass, Tabs, type Tone } from "@/components/ui";
+import { InfoPop } from "@/components/pop";
+import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, secondaryButtonClass, Tabs, type Tone } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { SET_STATUS_JA } from "@/lib/labels";
 import { RANKS, rankName } from "@/lib/rank";
@@ -80,22 +81,24 @@ export default async function CurriculumPage({
           <Card
             key={u.id}
             title={
-              <span id={`unit-${u.id}`} className="scroll-mt-24">
+              <span id={`unit-${u.id}`} className="inline-flex scroll-mt-24 items-center gap-2">
                 ユニット{u.position}：{u.title}
+                <InfoPop label="目標と重点">
+                  <p>{u.goal}</p>
+                  {u.focus.length ? (
+                    <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                      {u.focus.map((f) => (
+                        <li key={f} className="jp rounded-full bg-stone-100 px-2 py-0.5 text-xs leading-5 text-stone-700">
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </InfoPop>
               </span>
             }
-            description={<>目標：{u.goal}</>}
             action={<Badge tone={empty ? "amber" : "green"}>{u.lessons - empty} / {u.lessons}コマ</Badge>}
           >
-            {u.focus.length ? (
-              <ul className="-mt-1 mb-4 flex flex-wrap gap-1.5">
-                {u.focus.map((f) => (
-                  <li key={f} className="jp rounded-full bg-stone-100 px-2 py-0.5 text-xs leading-5 text-stone-700">
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
             <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {items.map((x) => (
                 <li key={x.n} className={`rounded-xl p-3 text-sm ${x.set ? "border border-stone-200 bg-white" : "border border-dashed border-stone-300 bg-stone-50/60"}`}>
@@ -116,13 +119,10 @@ export default async function CurriculumPage({
               ))}
             </ol>
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-stone-100 pt-4">
+            <div className="mt-4 flex flex-col items-start gap-2">
               {empty ? (
-                <details className="group rounded-xl border border-stone-200 bg-stone-50/60 p-3 text-sm">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 font-medium text-stone-800 [&::-webkit-details-marker]:hidden">
-                    <Layers className="size-4 text-brand" aria-hidden /> 空きコマにセットを作る（{empty}件まで）
-                  </summary>
-                  <form action={createUnitSets} className="mt-3 grid gap-3 sm:grid-cols-[12rem_1fr]">
+                <Reveal label={`空きコマにセットを作る（${empty}）`} icon={Layers}>
+                  <form action={createUnitSets} className="grid gap-3 rounded-xl bg-stone-50 p-4 text-sm sm:grid-cols-[12rem_1fr]">
                     <input type="hidden" name="unitId" value={u.id} />
                     <label className="space-y-1">
                       <span className="text-stone-600">カテゴリ（任意）</span>
@@ -138,22 +138,21 @@ export default async function CurriculumPage({
                       </button>
                     </div>
                   </form>
-                </details>
+                </Reveal>
               ) : null}
-              <details className="group rounded-xl border border-stone-200 p-3 text-sm">
-                <summary className="flex cursor-pointer list-none items-center gap-2 font-medium text-stone-700 [&::-webkit-details-marker]:hidden">
-                  <Pencil className="size-4 text-stone-400" aria-hidden /> ユニットを編集
-                </summary>
+              <Reveal label="編集" icon={Pencil} tone="ghost">
                 <UnitForm action={saveUnit} unit={u} />
-              </details>
+              </Reveal>
             </div>
           </Card>
         );
       })}
 
-      <Card title="ユニットを足す">
-        <UnitForm action={addUnit} rank={rank} />
-      </Card>
+      <Reveal label="ユニットを足す" icon={Plus}>
+        <Card>
+          <UnitForm action={addUnit} rank={rank} />
+        </Card>
+      </Reveal>
 
       {outside.length ? (
         <Card title="どのユニットにも入っていないセット">
@@ -174,7 +173,7 @@ export default async function CurriculumPage({
 
 function UnitForm({ action, unit, rank }: { action: (f: FormData) => Promise<void>; unit?: Unit; rank?: string }) {
   return (
-    <form action={action} className="mt-3 grid gap-3 text-sm sm:grid-cols-[1fr_7rem]">
+    <form action={action} className="grid w-full gap-3 text-sm sm:grid-cols-[1fr_7rem]">
       {unit ? <input type="hidden" name="id" value={unit.id} /> : <input type="hidden" name="rank" value={rank} />}
       <label className="space-y-1">
         <span className="text-stone-600">タイトル（生徒に英語で表示）</span>

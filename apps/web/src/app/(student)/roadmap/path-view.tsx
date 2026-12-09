@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, CalendarCheck, Check, ChevronDown, Layers, Lock, type LucideIcon, Star, Video } from "lucide-react";
 import Link from "next/link";
+import { Pop } from "@/components/pop";
 import { ScrollToNext } from "./scroll-to-next";
 import { type PathLesson, type PathUnit, STEP_KEYS, STEP_LABEL, type StepKey } from "@/lib/path";
 
@@ -115,11 +116,63 @@ function lessonNote(x: PathLesson) {
   return null;
 }
 
+/** The panel a node opens: a small white card with a notch pointing up at the node. */
+export function NodePanel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <div className={`relative rounded-2xl p-4 text-center shadow-[var(--shadow-lift)] ring-1 ${dark ? "bg-stone-900 text-white ring-stone-800" : "bg-white ring-stone-200/80"}`}>
+      <span aria-hidden className={`absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 ${dark ? "bg-stone-900" : "border-t border-l border-stone-200/80 bg-white"}`} />
+      {children}
+    </div>
+  );
+}
+
+const panelButton = "mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm";
+
+/** The three steps of a lesson as small round marks. */
+function StepDots({ x }: { x: PathLesson }) {
+  return (
+    <ol className="mt-3 flex justify-center gap-2">
+      {STEP_KEYS.map((k) => {
+        const Icon = x.steps[k] ? Check : STEP_ICON[k];
+        return (
+          <li key={k} title={STEP_LABEL[k]} className={`flex size-8 items-center justify-center rounded-full ${x.steps[k] ? "bg-emerald-500 text-white" : "bg-stone-100 text-stone-400"}`}>
+            <Icon className="size-4" strokeWidth={x.steps[k] ? 3 : 2} aria-label={STEP_LABEL[k]} />
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** What a lesson node opens (the next lesson's panel comes from the page). */
+function LessonPanel({ x, color }: { x: PathLesson; color: ReturnType<typeof unitColor> }) {
+  const href = lessonHref(x);
+  return (
+    <NodePanel>
+      <p className="text-xs font-semibold text-stone-500">Lesson {x.number}</p>
+      <p className="mt-0.5 font-semibold text-stone-900">{x.set && x.status !== "locked" ? x.set.title : <Lock className="mx-auto mt-1 size-5 text-stone-400" aria-label="Locked" />}</p>
+      {x.status === "done" || x.status === "open" ? <StepDots x={x} /> : null}
+      {href ? (
+        <Link href={href} className={`${panelButton} ${x.status === "done" ? "bg-stone-100 text-stone-800 hover:bg-stone-200" : `${color.node} text-white hover:brightness-105`}`}>
+          {x.status === "done" ? (
+            <>
+              <Layers className="size-4" aria-hidden /> Review
+            </>
+          ) : (
+            <>
+              Continue <ArrowRight className="size-4" aria-hidden />
+            </>
+          )}
+        </Link>
+      ) : null}
+    </NodePanel>
+  );
+}
+
 /** The Live at the end of a unit: a wider button with a camera, in the unit's colour once it can be booked. */
 export function LiveNode({ u, tz }: { u: PathUnit; tz: string }) {
   const c = unitColor(u);
   const { state, booking } = u.live;
-  const href = state === "done" && booking ? `/review?live=${booking.lessonId}` : state === "locked" ? null : `/live/${u.id}`;
   const look = {
     locked: "bg-stone-200 text-stone-400 shadow-[0_6px_0_#d6d3d1]",
     ready: `${c.node} ${c.edge} text-white ring-8 ${c.ring}`,
@@ -127,108 +180,100 @@ export function LiveNode({ u, tz }: { u: PathUnit; tz: string }) {
     done: `${c.node} ${c.edge} text-white`,
   }[state];
   const Icon = state === "booked" ? CalendarCheck : state === "done" ? Check : Video;
-  const label = { locked: "Live", ready: "Book", booked: booking ? fmtLive(booking.startsAt, tz) : "Booked", done: "Live" }[state];
+  const soon = booking && new Date(booking.startsAt).getTime() - Date.now() < 15 * 60_000;
   const node = (
-    <>
-      <span className={`flex h-[4.5rem] w-28 items-center justify-center gap-1.5 rounded-[1.75rem] text-lg font-bold transition ${look}`}>
-        <Icon className="size-6" strokeWidth={state === "done" ? 3 : 2} aria-hidden />
-        {state === "done" ? <Video className="size-5" aria-hidden /> : null}
-      </span>
-      <span className={`mt-2.5 block text-center text-sm font-semibold ${state === "ready" ? c.text : "text-stone-700"}`}>{label}</span>
-      {state === "booked" && booking?.teacher ? <span className="block text-center text-xs text-stone-500">{booking.teacher}</span> : null}
-    </>
+    <span className={`flex h-[4.5rem] w-28 items-center justify-center gap-1.5 rounded-[1.75rem] text-lg font-bold transition hover:brightness-105 ${look}`}>
+      <Icon className="size-6" strokeWidth={state === "done" ? 3 : 2} aria-hidden />
+      {state === "done" ? <Video className="size-5" aria-hidden /> : null}
+    </span>
   );
+  const lessonsDone = u.items.filter((x) => x.status === "done").length;
   return (
     <div className="flex flex-col items-center pt-2" data-live={state}>
-      {href ? (
-        <Link href={href} className="flex flex-col items-center hover:[&>span:first-child]:brightness-105" aria-label={`Unit ${u.position} Live`}>
-          {node}
-        </Link>
-      ) : (
-        node
-      )}
+      <Pop trigger={node} label={`Unit ${u.position} Live`} panelClass="w-72">
+        <NodePanel dark>
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60">
+            <Video className="size-3.5" aria-hidden /> Unit {u.position} Live
+          </p>
+          {state === "locked" ? (
+            <ol className="mt-3 flex justify-center gap-1.5" aria-label={`${lessonsDone} of ${u.items.length} lessons done`}>
+              {u.items.map((x) => (
+                <li key={x.key} className={`size-3 rounded-full ${x.status === "done" ? c.node : "bg-white/20"}`} />
+              ))}
+            </ol>
+          ) : booking && state === "booked" ? (
+            <>
+              <p className="mt-1 text-lg font-bold">{fmtLive(booking.startsAt, tz)}</p>
+              {booking.teacher ? <p className="text-sm text-white/70">{booking.teacher}</p> : null}
+            </>
+          ) : null}
+          {state === "ready" ? (
+            <Link href={`/live/${u.id}`} className={`${panelButton} bg-white text-stone-900 hover:bg-stone-100`}>
+              <CalendarCheck className="size-4" aria-hidden /> Book
+            </Link>
+          ) : state === "booked" && soon && booking?.meetingUrl ? (
+            <a href={booking.meetingUrl} target="_blank" rel="noreferrer" className={`${panelButton} bg-white text-stone-900 hover:bg-stone-100`}>
+              <Video className="size-4" aria-hidden /> Join
+            </a>
+          ) : state === "booked" ? (
+            <Link href={`/live/${u.id}`} className={`${panelButton} text-white/90 ring-1 ring-white/25 hover:bg-white/10`}>
+              Change
+            </Link>
+          ) : state === "done" && booking ? (
+            <Link href={`/review?live=${booking.lessonId}`} className={`${panelButton} bg-white text-stone-900 hover:bg-stone-100`}>
+              <Layers className="size-4" aria-hidden /> Review
+            </Link>
+          ) : null}
+        </NodePanel>
+      </Pop>
     </div>
   );
 }
 
-function StepChips({ x, light = false }: { x: PathLesson; light?: boolean }) {
-  return (
-    <ul className="flex flex-wrap justify-center gap-1.5">
-      {STEP_KEYS.map((k) => {
-        const Icon = STEP_ICON[k];
-        const on = x.steps[k];
-        return (
-          <li
-            key={k}
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
-              on ? "bg-emerald-50 text-emerald-700 ring-emerald-200" : light ? "bg-white text-stone-500 ring-stone-200" : "bg-stone-50 text-stone-500 ring-stone-200"
-            }`}
-          >
-            {on ? <Check className="size-3" aria-hidden /> : <Icon className="size-3" aria-hidden />}
-            {STEP_LABEL[k]}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** The card under this week's lesson: what it is, the four steps, and one button. */
-function CurrentCard({ x, total, color }: { x: PathLesson; total: number; color: ReturnType<typeof unitColor> }) {
-  return (
-    <div className="relative mt-4 w-72 rounded-2xl border border-stone-200/80 bg-white p-4 text-center shadow-[var(--shadow-lift)]">
-      <span aria-hidden className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 rotate-45 border-t border-l border-stone-200/80 bg-white" />
-      <p className="font-semibold text-stone-900">{x.set?.title}</p>
-      <div className="mt-3">
-        <StepChips x={x} />
-      </div>
-      <Link href="/home" className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-strong">
-        {x.doneCount ? "Continue" : "Start"} <ArrowRight className="size-4" aria-hidden />
-      </Link>
-    </div>
-  );
-}
-
+/** A unit's colour band: its name and count; the goal and focus open on a click. */
 function UnitBanner({ u }: { u: PathUnit }) {
   const c = unitColor(u);
   return (
-    <div className={`sticky top-[4.25rem] z-20 rounded-2xl lg:top-4 bg-gradient-to-br ${c.banner} p-4 text-white shadow-[var(--shadow-lift)] sm:p-5`}>
-      <div className="flex items-start justify-between gap-3">
+    <details className={`group sticky top-[4.25rem] z-20 rounded-2xl lg:top-4 bg-gradient-to-br ${c.banner} text-white shadow-[var(--shadow-lift)]`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:px-5 [&::-webkit-details-marker]:hidden">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-white/80">Unit {u.position}</p>
-          <h3 className="mt-0.5 text-lg font-bold tracking-tight sm:text-xl">{u.title}</h3>
-          <p className="mt-1 text-sm text-white/90">{u.goal}</p>
-          {u.focus.length ? (
-            <ul className="mt-2.5 flex flex-wrap gap-1.5">
-              {u.focus.map((f) => (
-                <li key={f} className="jp rounded-full bg-white/20 px-2 py-0.5 text-xs leading-5 font-medium">
-                  {f}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <h3 className="mt-0.5 truncate text-lg font-bold tracking-tight sm:text-xl">{u.title}</h3>
         </div>
-        <div className="shrink-0 text-right">
+        <div className="flex shrink-0 items-center gap-2">
           {u.state === "done" ? (
             <span className="inline-flex size-7 items-center justify-center rounded-full bg-white/25" aria-label="Complete">
               <Check className="size-4" strokeWidth={3} aria-hidden />
             </span>
-          ) : null}
-          <p className="mt-2 text-sm font-semibold">
-            {u.done}/{u.items.length}
-          </p>
+          ) : (
+            <span className="text-sm font-semibold">
+              {u.done}/{u.items.length}
+            </span>
+          )}
+          <ChevronDown className="size-5 text-white/80 transition group-open:rotate-180" aria-label="Details" />
         </div>
+      </summary>
+      <div className="-mt-1 px-4 pb-4 sm:px-5">
+        <p className="text-sm text-white/90">{u.goal}</p>
+        {u.focus.length ? (
+          <ul className="mt-2.5 flex flex-wrap gap-1.5">
+            {u.focus.map((f) => (
+              <li key={f} className="jp rounded-full bg-white/20 px-2 py-0.5 text-xs leading-5 font-medium">
+                {f}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
-    </div>
+    </details>
   );
 }
 
 /**
  * The whole rank as a winding path of lessons, unit by unit, each ending in a Live; `goal` is the stop after
- * the last unit, `currentSlot` the card under the next lesson.
+ * the last unit, `currentPanel` what the next lesson opens. A node shows only its look; a click opens the rest.
  */
-export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]; tz: string; goal?: React.ReactNode; currentSlot?: React.ReactNode }) {
-  const total = units.reduce((a, u) => a + u.items.length, 0);
+export function LessonPath({ units, tz, goal, currentPanel }: { units: PathUnit[]; tz: string; goal?: React.ReactNode; currentPanel?: React.ReactNode }) {
   return (
     <div className="space-y-8">
       {units.map(render)}
@@ -240,36 +285,27 @@ export function LessonPath({ units, tz, goal, currentSlot }: { units: PathUnit[]
   function render(u: PathUnit) {
     const c = unitColor(u);
     const lessons = (
-      <ol className="flex flex-col items-center gap-5 pb-2">
+      <ol className="flex flex-col items-center gap-6 pb-2">
         {u.items.map((x) => {
-          const href = lessonHref(x);
-          const node = (
-            <>
-              <LessonNode x={x} color={c} />
-              <span className={`mt-2.5 max-w-[11rem] text-center ${x.status === "current" || x.status === "waiting" ? "sr-only" : "block"}`}>
-                {x.set && x.status !== "locked" ? <span className="block truncate text-sm font-semibold text-stone-800">{x.set.title}</span> : null}
-                {lessonNote(x) ? <span className="block text-xs font-medium text-stone-500">{lessonNote(x)}</span> : null}
-              </span>
-            </>
-          );
           const current = x.status === "current" || x.status === "waiting";
+          const shift = { transform: `translateX(${OFFSETS[(x.number - 1) % OFFSETS.length]}px)` };
+          const node = (
+            <span className="relative flex flex-col items-center">
+              {x.status === "current" ? (
+                <span className={`absolute -top-11 animate-bounce rounded-xl bg-white px-3 py-1.5 text-sm font-bold ${c.text} shadow-md ring-1 ring-stone-200`}>
+                  {x.doneCount ? "Continue" : "Start"}
+                  <span aria-hidden className="absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-r border-b border-stone-200 bg-white" />
+                </span>
+              ) : null}
+              <LessonNode x={x} color={c} />
+              {lessonNote(x) ? <span className="mt-1.5 text-xs font-semibold text-stone-500">{lessonNote(x)}</span> : null}
+            </span>
+          );
           return (
-            <li key={x.key} id={current ? "this-week" : undefined} className="flex w-full flex-col items-center scroll-mt-28">
-              <div
-                className="flex flex-col items-center"
-                style={{
-                  transform: `translateX(${OFFSETS[(x.number - 1) % OFFSETS.length]}px)`,
-                }}
-              >
-                {href ? (
-                  <Link href={href} className="group flex flex-col items-center hover:[&>span:first-child]:brightness-105" aria-label={`Lesson ${x.number}: ${x.set?.title}`}>
-                    {node}
-                  </Link>
-                ) : (
-                  node
-                )}
-              </div>
-              {current ? currentSlot ? <div className="mt-4 w-full max-w-xl">{currentSlot}</div> : <CurrentCard x={x} total={total} color={c} /> : null}
+            <li key={x.key} id={current ? "this-week" : undefined} className={`w-full scroll-mt-28 ${x.status === "current" ? "pt-10" : ""}`}>
+              <Pop trigger={node} label={`Lesson ${x.number}${x.set && x.status !== "locked" ? `: ${x.set.title}` : ""}`} triggerStyle={shift} className="flex flex-col items-center" panelClass={current && currentPanel ? "w-[22rem]" : "w-72"}>
+                {current && currentPanel ? currentPanel : <LessonPanel x={x} color={c} />}
+              </Pop>
             </li>
           );
         })}

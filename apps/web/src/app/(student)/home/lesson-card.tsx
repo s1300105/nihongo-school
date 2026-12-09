@@ -11,7 +11,7 @@ const STEPS: { title: string; icon: LucideIcon }[] = [
 ];
 const heroLink = "inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-brand-strong shadow-sm hover:bg-brand-soft";
 
-/** The next lesson on the path: the one thing to do, with its three steps underneath. */
+/** What the next lesson's node opens: the one thing to do, with its three steps underneath. */
 export function LessonCard(props: { number: number; setTitle: string; setCode: string; done: boolean[]; activePractice: string | null; canStart: boolean }) {
   const { done } = props;
   const step = done.findIndex((d) => !d) + 1 || 3;
@@ -41,13 +41,14 @@ export function LessonCard(props: { number: number; setTitle: string; setCode: s
   const href = [`/sets/${props.setCode}/prep`, props.activePractice ? `/practice/${props.activePractice}` : null, review];
 
   return (
-    <section className="w-full overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 text-left text-white shadow-[var(--shadow-lift)]">
-      <div className="p-5 sm:p-6">
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+    <section className="relative w-full rounded-3xl bg-gradient-to-br from-brand via-[#e8590c] to-orange-400 text-left text-white shadow-[var(--shadow-lift)]">
+      <span aria-hidden className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-brand" />
+      <div className="p-5">
+        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
         <p className="mt-1.5 truncate text-sm text-white/80">{props.setTitle}</p>
         {action ? <div className="mt-5">{action}</div> : null}
       </div>
-      <ol className="grid grid-cols-3 border-t border-white/20 bg-black/5">
+      <ol className="grid grid-cols-3 overflow-hidden rounded-b-3xl border-t border-white/20 bg-black/5">
         {STEPS.map((st, i) => {
           const Icon = done[i] ? Check : st.icon;
           const isNext = step === i + 1 && !done[i];
@@ -79,27 +80,23 @@ export function LessonCard(props: { number: number; setTitle: string; setCode: s
   );
 }
 
-/**
- * The Lives still to do. With `waiting`, the next lesson is held until one is done: the card says so in its
- * title and shows the two Lives as the way on.
- */
-export function LivesCard({ units, tz, waiting }: { units: PathUnit[]; tz: string; waiting: boolean }) {
-  const first = units[0];
-  if (!first) return null;
-  const title = waiting ? "Do a Live to go on" : first.live.state === "booked" ? "Your Live" : "Book your Live";
+/** What a lesson held for a Live opens: the Lives to do, as the way on. */
+export function LivesCard({ units, tz }: { units: PathUnit[]; tz: string }) {
+  if (!units.length) return null;
   return (
-    <section className="w-full overflow-hidden rounded-3xl bg-gradient-to-br from-stone-800 to-stone-900 text-left text-white shadow-[var(--shadow-lift)]">
-      <div className="p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
-          <Video className="size-7 text-orange-300" aria-hidden /> {title}
+    <section className="relative w-full rounded-3xl bg-gradient-to-br from-stone-800 to-stone-900 text-left text-white shadow-[var(--shadow-lift)]">
+      <span aria-hidden className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-stone-800" />
+      <div className="p-5">
+        <h2 className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
+          <Video className="size-6 text-orange-300" aria-hidden /> Do a Live to go on
         </h2>
       </div>
-      <ul className="grid border-t border-white/15 sm:grid-cols-2">
+      <ul className="border-t border-white/15">
         {units.map((u, i) => {
           const b = u.live.booking;
           const soon = b && new Date(b.startsAt).getTime() - Date.now() < 15 * 60_000;
           return (
-            <li key={u.id} className={`flex items-center justify-between gap-3 px-5 py-4 ${i ? "border-t border-white/10 sm:border-t-0 sm:border-l" : ""}`}>
+            <li key={u.id} className={`flex items-center justify-between gap-3 px-5 py-4 ${i ? "border-t border-white/10" : ""}`}>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-white/60">Unit {u.position}</p>
                 <p className="truncate font-semibold">{u.title}</p>

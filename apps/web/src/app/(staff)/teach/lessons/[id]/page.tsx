@@ -1,6 +1,8 @@
+import { Pencil } from "lucide-react";
+import { InfoPop } from "@/components/pop";
 import { notFound } from "next/navigation";
 import { type RankProgress, rankName } from "@/lib/rank";
-import { Badge, Card, Empty, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { Badge, Card, Empty, buttonClass, inputClass, Reveal, secondaryButtonClass } from "@/components/ui";
 import { requireArea } from "@/lib/auth";
 import { MISTAKE_TYPE_JA, STATUS_JA } from "@/lib/labels";
 import { formatDateTime } from "@/lib/week";
@@ -141,8 +143,9 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         </p>
       )}
 
+      {content ? (
       <Card title="授業前ブリーフ">
-        {content ? (
+        {(
           <div className="space-y-4 text-sm">
             <div className="rounded-lg bg-amber-50 p-3">
               <div className="font-medium">今日の重点：{content.group.focus_ja}</div>
@@ -171,10 +174,9 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
             ))}
             <p className="text-xs text-stone-400">生成：{formatDateTime(brief!.generated_at, tz, "ja-JP")}</p>
           </div>
-        ) : (
-          <Empty>授業の24時間前に自動で作られます。</Empty>
         )}
       </Card>
+      ) : null}
 
       {guide ? (
         <Card title="授業ガイド">
@@ -250,15 +252,15 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
                 ))}
               </div>
             </fieldset>
-            <fieldset className="grid gap-2 sm:grid-cols-2">
-              <legend className="mb-2 font-medium text-stone-700">授業で出たことを自分で書く（任意）</legend>
-              <input name="front" className={inputClass} placeholder="表：問い（英語）例 How do you say “check-out time”?" />
-              <input name="back" lang="ja" className={`${inputClass} jp`} placeholder="裏：答え（日本語）例 チェックアウトは何時ですか" />
-            </fieldset>
-            <label className="block space-y-1">
-              <span className="font-medium text-stone-700">生徒へのひとこと（任意・英語）</span>
-              <input name="note" maxLength={200} className={inputClass} placeholder="例 Try to use this next class!" />
-            </label>
+            <Reveal label="自分で書く" icon={Pencil} tone="ghost">
+              <div className="space-y-3">
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <input name="front" className={inputClass} placeholder="表：問い（英語）例 How do you say “check-out time”?" />
+                  <input name="back" lang="ja" className={`${inputClass} jp`} placeholder="裏：答え（日本語）例 チェックアウトは何時ですか" />
+                </div>
+                <input name="note" maxLength={200} className={inputClass} placeholder="生徒へのひとこと（英語）例 Try to use this next class!" />
+              </div>
+            </Reveal>
             <button className={buttonClass}>選んだ生徒の復習に追加</button>
           </form>
         ) : (
@@ -377,7 +379,14 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         </div>
       </Card>
 
-      <Card title="録音">
+      <Card
+        title={
+          <span className="inline-flex items-center gap-2">
+            録音
+            <InfoPop label="録音">Zoomの「参加者ごとに個別の音声ファイル」で録音したファイルを全部まとめて選んでください。講師のファイルは「講師」を選びます。</InfoPop>
+          </span>
+        }
+      >
         <ul className="mb-3 space-y-1 text-sm">
           {(recordings ?? []).map((r) => (
             <li key={r.id}>

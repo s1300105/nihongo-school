@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Clock, GraduationCap, Lock, Trophy } from "lucide-react";
 import Link from "next/link";
+import { Pop } from "@/components/pop";
 import { RANK_INFO, RANKS, type Rank, type RankProgress, rankName, readiness, requirements, testState } from "@/lib/rank";
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -59,22 +60,35 @@ export function RankHero({ p, cleared }: { p: RankProgress; cleared: Record<stri
           </div>
         </div>
         {p.next_rank ? (
-          <div className="w-full rounded-2xl bg-white/15 px-4 py-3 ring-1 ring-inset ring-white/25 sm:w-64 sm:py-4">
-            <div className="flex items-baseline justify-between">
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold"><ArrowRight className="size-4" aria-hidden /> {rankName(p.next_rank)}</span>
-              <span className="text-xl font-bold sm:text-2xl">{pct}%</span>
+          <Pop
+            label={`${rankName(p.rank)} final test`}
+            side="end"
+            className="w-full sm:w-64"
+            panelClass="w-80"
+            buttonClass="w-full rounded-2xl"
+            trigger={
+              <span className="block w-full rounded-2xl bg-white/15 px-4 py-3 text-left ring-1 ring-inset ring-white/25 transition hover:bg-white/20 sm:w-64 sm:py-4">
+                <span className="flex items-baseline justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold"><ArrowRight className="size-4" aria-hidden /> {rankName(p.next_rank)}</span>
+                  <span className="text-xl font-bold sm:text-2xl">{pct}%</span>
+                </span>
+                <span className="mt-2 block h-2 overflow-hidden rounded-full bg-white/25">
+                  <span className="block h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+                </span>
+                <span className="mt-3 flex gap-1.5" aria-label={`${met} of ${reqs.length} requirements met`}>
+                  {reqs.map((r) => (
+                    <span key={r.key} className={`flex size-6 items-center justify-center rounded-full ${r.met ? "bg-white text-brand-strong" : "bg-white/20"}`}>
+                      {r.met ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : null}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            }
+          >
+            <div className="rounded-2xl bg-white p-5 text-stone-900 shadow-[var(--shadow-lift)] ring-1 ring-stone-200/80">
+              <RequirementList p={p} />
             </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/25">
-              <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
-            </div>
-            <ol className="mt-3 flex gap-1.5" aria-label={`${met} of ${reqs.length} requirements met`}>
-              {reqs.map((r) => (
-                <li key={r.key} className={`flex size-6 items-center justify-center rounded-full ${r.met ? "bg-white text-brand-strong" : "bg-white/20"}`}>
-                  {r.met ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : null}
-                </li>
-              ))}
-            </ol>
-          </div>
+          </Pop>
         ) : (
           <div className="flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-3 text-sm font-medium ring-1 ring-inset ring-white/25">
             <Trophy className="size-5" aria-hidden /> Top rank

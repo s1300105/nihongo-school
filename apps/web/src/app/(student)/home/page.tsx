@@ -41,15 +41,18 @@ export default async function Home() {
   const [rank, units] = await Promise.all([loadRankProgress(s), loadPath(s, { rank: w.student.level })]);
   const next = nextLesson(units);
   const set = next?.lesson.set ?? null;
-  const { data: sessions } = set
-    ? await s.supabase.from("practice_sessions").select("id, status").eq("student_id", s.userId).eq("set_id", set.id)
-    : { data: [] as { id: string; status: string }[] };
+  // Independent reads, in parallel: this lesson's practice, the last Lives (to rate) and rank history.
+  const [{ data: sessions }, { data: recent }, { data: rated }, history] = await Promise.all([
+    set
+      ? s.supabase.from("practice_sessions").select("id, status").eq("student_id", s.userId).eq("set_id", set.id)
+      : Promise.resolve({ data: [] as { id: string; status: string }[] }),
+    // The last Live the student attended in the past 3 days and has not rated yet.
+    s.supabase.from("lesson_attendance").select("lesson_id, lessons(starts_at)").eq("student_id", s.userId).eq("attended", true).limit(5),
+    s.supabase.from("lesson_feedback").select("lesson_id").eq("student_id", s.userId),
+    loadRankHistory(s),
+  ]);
   const active = (sessions ?? []).find((p) => p.status === "active");
   const finished = (sessions ?? []).filter((p) => p.status !== "active").length;
-
-  // The last Live the student attended in the past 3 days and has not rated yet.
-  const { data: recent } = await s.supabase.from("lesson_attendance").select("lesson_id, lessons(starts_at)").eq("student_id", s.userId).eq("attended", true).limit(5);
-  const { data: rated } = await s.supabase.from("lesson_feedback").select("lesson_id").eq("student_id", s.userId);
   const ratedIds = new Set((rated ?? []).map((r) => r.lesson_id));
   const toRate = (recent ?? []).find((r) => {
     const at = (r.lessons as unknown as { starts_at: string } | null)?.starts_at;
@@ -57,7 +60,6 @@ export default async function Home() {
   });
   const firstName = (w.profile?.display_name || "").split(" ")[0] || "there";
 
-  const history = await loadRankHistory(s);
   const cleared: Record<string, string> = {};
   for (const h of history) if (h.from_rank && h.reason === "test") cleared[h.from_rank] = h.created_at;
 

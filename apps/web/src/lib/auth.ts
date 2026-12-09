@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { canOpen, type Role, rolesFromClaims } from "@/lib/roles";
 
@@ -9,8 +10,8 @@ export type Session = {
   supabase: Awaited<ReturnType<typeof createClient>>;
 };
 
-/** The signed-in user and their roles (from the JWT's app_roles claim), or null. */
-export async function getSession(): Promise<Session | null> {
+/** The signed-in user and their roles (from the JWT's app_roles claim), or null. Read once per request. */
+export const getSession = cache(async (): Promise<Session | null> => {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims as Record<string, unknown> | undefined;
@@ -22,7 +23,7 @@ export async function getSession(): Promise<Session | null> {
     roles = (rows ?? []).map((r) => r.role as Role);
   }
   return { userId: claims.sub as string, roles, supabase };
-}
+});
 
 export async function requireSession(): Promise<Session> {
   const s = await getSession();

@@ -1,0 +1,341 @@
+{
+  "code": "S003",
+  "title": "At the clinic reception",
+  "level": "n4",
+  "material_type": "dialogue",
+  "unit": {
+    "position": 1,
+    "lesson": 1
+  },
+  "intro_en": "Emma has a cold.\nShe goes to a small clinic near her apartment.\nIt is her first visit.",
+  "body": {
+    "culture_en": "At a Japanese clinic you show your health insurance card (保険証) at reception, and first-time patients fill in a short questionnaire (問診票) about how they feel.",
+    "lines": [
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "こんにちは。今日はどうされましたか。",
+        "en": "Hello. What brings you in today?"
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "熱があって、のどが痛いです。ここは初めてなんですが…。",
+        "en": "I have a fever and a sore throat. It's my first time here..."
+      },
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "初めてですね。では、保険証を見せてください。",
+        "en": "Your first visit. Then please show me your insurance card."
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "はい、これです。",
+        "en": "Yes, here it is."
+      },
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "ありがとうございます。この紙に名前と住所を書いてください。",
+        "en": "Thank you. Please write your name and address on this form."
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "英語で書いてもいいですか。",
+        "en": "May I write in English?"
+      },
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "はい、大丈夫です。書いたら、こちらに出してください。",
+        "en": "Yes, that's fine. When you've written it, please hand it in here."
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "わかりました。",
+        "en": "All right."
+      },
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "名前を呼びますから、あちらに座って待っていてください。",
+        "en": "We'll call your name, so please sit over there and wait."
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "どのくらい待ちますか。",
+        "en": "How long will I wait?"
+      },
+      {
+        "speaker": "B",
+        "name": "受付",
+        "ja": "三十分ぐらいです。マスクをつけてくださいね。",
+        "en": "About thirty minutes. Please wear a mask."
+      },
+      {
+        "speaker": "A",
+        "name": "エマ",
+        "ja": "はい。ありがとうございます。",
+        "en": "Okay. Thank you."
+      }
+    ],
+    "style_switch": [
+      {
+        "original_ja": "保険証を見せてください。",
+        "switched_ja": "保険証、見せて。",
+        "note_en": "casual"
+      },
+      {
+        "original_ja": "あちらに座って待っていてください。",
+        "switched_ja": "あっちに座って待ってて。",
+        "note_en": "casual"
+      },
+      {
+        "original_ja": "のどが痛いです。",
+        "switched_ja": "のど痛い…。",
+        "note_en": "casual"
+      }
+    ]
+  },
+  "furigana_fix": {
+    "三十分": "さんじゅっぷん",
+    "保険証": "ほけんしょう"
+  },
+  "comprehension": [
+    {
+      "question_ja": "エマさんはどうしましたか。",
+      "answer_ja": "熱があって、のどが痛いです。"
+    },
+    {
+      "question_ja": "受付の人は、何を見せてくださいと言いましたか。",
+      "answer_ja": "保険証です。"
+    },
+    {
+      "question_ja": "どのくらい待ちますか。",
+      "answer_ja": "三十分ぐらいです。"
+    }
+  ],
+  "expressions": [
+    {
+      "position": 1,
+      "expression": "どうされましたか",
+      "reading": "どうされましたか",
+      "meaning_en": "what seems to be the problem? (polite)",
+      "example_ja": "今日はどうされましたか。",
+      "example_en": "What brings you in today?"
+    },
+    {
+      "position": 2,
+      "expression": "熱がある",
+      "reading": "ねつがある",
+      "meaning_en": "to have a fever",
+      "example_ja": "昨日から熱があります。",
+      "example_en": "I've had a fever since yesterday."
+    },
+    {
+      "position": 3,
+      "expression": "のどが痛い",
+      "reading": "のどがいたい",
+      "meaning_en": "to have a sore throat",
+      "example_ja": "朝からのどが痛いです。",
+      "example_en": "My throat has hurt since this morning."
+    },
+    {
+      "position": 4,
+      "expression": "保険証",
+      "reading": "ほけんしょう",
+      "meaning_en": "health insurance card",
+      "example_ja": "保険証を忘れました。",
+      "example_en": "I forgot my insurance card."
+    },
+    {
+      "position": 5,
+      "expression": "見せてください",
+      "reading": "みせてください",
+      "meaning_en": "please show me",
+      "example_ja": "パスポートを見せてください。",
+      "example_en": "Please show me your passport."
+    },
+    {
+      "position": 6,
+      "expression": "書いてください",
+      "reading": "かいてください",
+      "meaning_en": "please write",
+      "example_ja": "ここに名前を書いてください。",
+      "example_en": "Please write your name here."
+    },
+    {
+      "position": 7,
+      "expression": "〜たら",
+      "reading": "〜たら",
+      "meaning_en": "when (you have done), after",
+      "example_ja": "終わったら、電話してください。",
+      "example_en": "When you're done, please call me."
+    },
+    {
+      "position": 8,
+      "expression": "待っていてください",
+      "reading": "まっていてください",
+      "meaning_en": "please wait",
+      "example_ja": "ここで待っていてください。",
+      "example_en": "Please wait here."
+    }
+  ],
+  "grammar": {
+    "pattern": "〜てください",
+    "explanation_en": "Asking someone to do something: verb て-form + ください. You hear it all the time at counters, offices and clinics.",
+    "examples": [
+      {
+        "ja": "もう一度言ってください。",
+        "en": "Please say it again."
+      },
+      {
+        "ja": "ゆっくり話してください。",
+        "en": "Please speak slowly."
+      }
+    ]
+  },
+  "practice": {
+    "recall": [
+      {
+        "en": "What seems to be the problem?",
+        "ja": "どうされましたか。",
+        "expression_position": 1,
+        "accepted": [
+          "どうしましたか。"
+        ],
+        "hint_en": "どう + されました"
+      },
+      {
+        "en": "I have a fever.",
+        "ja": "熱があります。",
+        "expression_position": 2,
+        "accepted": [],
+        "hint_en": "熱が…"
+      },
+      {
+        "en": "My throat hurts.",
+        "ja": "のどが痛いです。",
+        "expression_position": 3,
+        "accepted": [
+          "喉が痛いです。"
+        ],
+        "hint_en": "のどが…"
+      },
+      {
+        "en": "This is my insurance card.",
+        "ja": "これが保険証です。",
+        "expression_position": 4,
+        "accepted": [
+          "保険証はこれです。"
+        ],
+        "hint_en": "これが…"
+      },
+      {
+        "en": "Please show me your passport.",
+        "ja": "パスポートを見せてください。",
+        "expression_position": 5,
+        "accepted": [],
+        "hint_en": "見せる → 見せて"
+      },
+      {
+        "en": "Please write your address here.",
+        "ja": "ここに住所を書いてください。",
+        "expression_position": 6,
+        "accepted": [
+          "住所をここに書いてください。"
+        ],
+        "hint_en": "書く → 書いて"
+      },
+      {
+        "en": "When you've written it, please hand it in.",
+        "ja": "書いたら、出してください。",
+        "expression_position": 7,
+        "accepted": [
+          "書いたら出してください。"
+        ],
+        "hint_en": "書いた + ら"
+      },
+      {
+        "en": "Please wait here.",
+        "ja": "ここで待っていてください。",
+        "expression_position": 8,
+        "accepted": [
+          "ここで待ってください。"
+        ],
+        "hint_en": "待つ → 待っていて"
+      }
+    ],
+    "roleplays": [
+      {
+        "title_en": "At the clinic reception",
+        "situation_en": "You visit a clinic for the first time with a cold.",
+        "ai_role": "clinic receptionist",
+        "learner_role": "patient",
+        "goal_en": "Say what is wrong and do what the receptionist asks",
+        "opening_ja": "こんにちは。今日はどうされましたか。",
+        "checklist_positions": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title_en": "A friend helps you",
+        "situation_en": "A Japanese friend helps you fill in a form.",
+        "ai_role": "friend",
+        "learner_role": "you",
+        "goal_en": "Ask your friend to read, write and wait for you",
+        "opening_ja": "どうしたの？何か手伝おうか。",
+        "checklist_positions": [
+          5,
+          6,
+          8
+        ]
+      }
+    ]
+  },
+  "lesson_guide": {
+    "variation_cards": [
+      {
+        "situation_en": "You forgot your insurance card.",
+        "model_exchange_ja": "A：すみません、保険証を忘れました。\nB：では、次に来たとき、保険証を見せてください。"
+      },
+      {
+        "situation_en": "You can't read the form.",
+        "model_exchange_ja": "A：すみません、ここは何を書きますか。\nB：住所です。ここに住所を書いてください。"
+      },
+      {
+        "situation_en": "You ask how long you will wait.",
+        "model_exchange_ja": "A：どのくらい待ちますか。\nB：一時間ぐらいです。あちらで待っていてください。"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "content",
+        "question_ja": "エマさんは紙に何を書きましたか。",
+        "model_answer_ja": "名前と住所を書きました。"
+      },
+      {
+        "kind": "experience",
+        "question_ja": "日本で病院に行ったことがありますか。",
+        "model_answer_ja": "はい、一度行きました。歯医者でした。"
+      },
+      {
+        "kind": "personal",
+        "question_ja": "風邪のとき、どうしますか。",
+        "model_answer_ja": "薬を飲んで、早く寝ます。"
+      },
+      {
+        "kind": "opinion",
+        "question_ja": "病院で長く待つのは大変だと思いますか。",
+        "model_answer_ja": "はい、大変だと思います。予約ができたら便利です。"
+      }
+    ]
+  }
+}

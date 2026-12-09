@@ -64,6 +64,21 @@ export async function saveAttendance(formData: FormData) {
   revalidatePath(`/teach/lessons/${lessonId}`);
 }
 
+/** Ends a Live in one step: everyone who booked it attended (unless already marked), and it is held. */
+export async function finishLive(formData: FormData) {
+  const s = await requireArea("teach");
+  const lessonId = String(formData.get("lessonId"));
+  const { data: roster, error: rosterError } = await s.supabase.rpc("live_roster", { p_lesson: lessonId });
+  if (rosterError) throw new Error(rosterError.message);
+  const rows = ((roster ?? []) as { student_id: string }[]).map((r) => ({ lesson_id: lessonId, student_id: r.student_id, attended: true }));
+  if (rows.length) {
+    const { error } = await s.supabase.from("lesson_attendance").upsert(rows, { onConflict: "lesson_id,student_id", ignoreDuplicates: true });
+    if (error) throw new Error(error.message);
+  }
+  await s.supabase.from("lessons").update({ status: "held" }).eq("id", lessonId).eq("status", "scheduled");
+  revalidatePath(`/teach/lessons/${lessonId}`);
+}
+
 export async function finishApproval(formData: FormData): Promise<void> {
   const s = await requireArea("teach");
   const lessonId = String(formData.get("lessonId"));

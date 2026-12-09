@@ -93,13 +93,18 @@ export function Chat(props: {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // After finishing, wait for the summary from the worker.
+  // After finishing, wait for the summary from the worker. After a while, point to Review (its cards are ready).
+  const [slow, setSlow] = useState(false);
   useEffect(() => {
     if (state.status === "active" || state.summary) return;
     const t = setInterval(async () => {
       await refresh();
     }, 2500);
-    return () => clearInterval(t);
+    const s = setTimeout(() => setSlow(true), 30_000);
+    return () => {
+      clearInterval(t);
+      clearTimeout(s);
+    };
   }, [state.status, state.summary, refresh]);
 
   useEffect(() => {
@@ -140,7 +145,21 @@ export function Chat(props: {
       <div className="space-y-6">
         <h1 className="text-2xl font-bold">Practice summary</h1>
         {!s ? (
-          <Card>Writing your summary… (about 20 seconds)</Card>
+          slow ? (
+            <Card>
+              <p className="font-medium">Your phrases are ready to review.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/review" className={buttonClass}>
+                  Review
+                </Link>
+                <Link href="/home" className={secondaryButtonClass}>
+                  Home
+                </Link>
+              </div>
+            </Card>
+          ) : (
+            <Card>Writing your summary… (about 20 seconds)</Card>
+          )
         ) : s.empty ? (
           <Card>This session had no answers, so there is no summary. Try again next time!</Card>
         ) : (

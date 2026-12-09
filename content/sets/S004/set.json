@@ -1,0 +1,82 @@
+{
+  "code": "S004",
+  "title": "House rules at a share house",
+  "level": "n4",
+  "material_type": "dialogue",
+  "unit": { "position": 1, "lesson": 3 },
+  "intro_en": "Emma is moving into a share house in Tokyo.\nThe manager, Mr Sato, shows her around.\nHe explains the house rules.",
+  "body": {
+    "culture_en": "In Japan, rubbish is sorted into burnable, non-burnable and recyclable, and each kind is collected on set days. Putting it out on the wrong day is a common cause of trouble with neighbours.",
+    "lines": [
+      { "speaker": "B", "name": "佐藤", "ja": "ここが台所です。冷蔵庫は自由に使ってもいいですよ。", "en": "This is the kitchen. You can use the fridge as you like." },
+      { "speaker": "A", "name": "エマ", "ja": "ありがとうございます。食べ物に名前を書きますか。", "en": "Thank you. Do I write my name on my food?" },
+      { "speaker": "B", "name": "佐藤", "ja": "はい、書いてください。ほかの人の物を食べてはいけません。", "en": "Yes, please do. You must not eat other people's things." },
+      { "speaker": "A", "name": "エマ", "ja": "わかりました。夜も台所を使ってもいいですか。", "en": "I see. May I use the kitchen at night too?" },
+      { "speaker": "B", "name": "佐藤", "ja": "十一時までです。十一時からは、大きい音を出してはいけません。", "en": "Until eleven. After eleven, you must not make loud noises." },
+      { "speaker": "A", "name": "エマ", "ja": "友達を呼んでもいいですか。", "en": "May I invite friends over?" },
+      { "speaker": "B", "name": "佐藤", "ja": "昼はいいですよ。でも、友達が泊まってはいけません。", "en": "During the day, yes. But friends must not stay the night." },
+      { "speaker": "A", "name": "エマ", "ja": "はい。ごみはどうしますか。", "en": "Okay. What do I do with the rubbish?" },
+      { "speaker": "B", "name": "佐藤", "ja": "燃えるごみは月曜日と木曜日です。ほかの日に出してはいけません。", "en": "Burnable rubbish goes out on Mondays and Thursdays. You must not put it out on other days." },
+      { "speaker": "A", "name": "エマ", "ja": "月曜日と木曜日ですね。たばこはどうですか。", "en": "Mondays and Thursdays. What about smoking?" },
+      { "speaker": "B", "name": "佐藤", "ja": "家の中で吸ってはいけません。ベランダもだめです。", "en": "You must not smoke inside the house. The balcony is not allowed either." },
+      { "speaker": "A", "name": "エマ", "ja": "わかりました。気をつけます。", "en": "Understood. I'll be careful." }
+    ],
+    "style_switch": [
+      { "original_ja": "ほかの人の物を食べてはいけません。", "switched_ja": "人の物、食べちゃだめだよ。", "note_en": "casual" },
+      { "original_ja": "友達を呼んでもいいですか。", "switched_ja": "友達、呼んでいい？", "note_en": "casual" },
+      { "original_ja": "気をつけます。", "switched_ja": "気をつけるね。", "note_en": "casual" }
+    ]
+  },
+  "comprehension": [
+    { "question_ja": "夜、何時まで台所を使ってもいいですか。", "answer_ja": "十一時までです。" },
+    { "question_ja": "燃えるごみは何曜日ですか。", "answer_ja": "月曜日と木曜日です。" },
+    { "question_ja": "たばこはどこで吸ってはいけませんか。", "answer_ja": "家の中とベランダです。" }
+  ],
+  "expressions": [
+    { "position": 1, "expression": "自由に", "reading": "じゆうに", "meaning_en": "freely, as you like", "example_ja": "この部屋は自由に使ってください。", "example_en": "Please use this room as you like." },
+    { "position": 2, "expression": "〜てはいけません", "reading": "〜てはいけません", "meaning_en": "must not ...", "example_ja": "ここで写真を撮ってはいけません。", "example_en": "You must not take photos here." },
+    { "position": 3, "expression": "ほかの人", "reading": "ほかのひと", "meaning_en": "other people", "example_ja": "ほかの人の傘を使ってはいけません。", "example_en": "You must not use other people's umbrellas." },
+    { "position": 4, "expression": "音を出す", "reading": "おとをだす", "meaning_en": "to make noise", "example_ja": "夜は大きい音を出さないでください。", "example_en": "Please don't make loud noises at night." },
+    { "position": 5, "expression": "泊まる", "reading": "とまる", "meaning_en": "to stay the night", "example_ja": "友達の家に泊まりました。", "example_en": "I stayed at a friend's house." },
+    { "position": 6, "expression": "ごみを出す", "reading": "ごみをだす", "meaning_en": "to put out the rubbish", "example_ja": "朝八時までにごみを出してください。", "example_en": "Please put out the rubbish by eight in the morning." },
+    { "position": 7, "expression": "だめです", "reading": "だめです", "meaning_en": "not allowed, no good", "example_ja": "ここに自転車を止めるのはだめです。", "example_en": "You can't park your bike here." },
+    { "position": 8, "expression": "気をつけます", "reading": "きをつけます", "meaning_en": "I'll be careful", "example_ja": "次から気をつけます。", "example_en": "I'll be careful from now on." }
+  ],
+  "grammar": {
+    "pattern": "〜てはいけません",
+    "explanation_en": "Saying something is not allowed: verb て-form + はいけません. Used for rules. Friends say 〜ちゃだめ.",
+    "examples": [
+      { "ja": "ここでたばこを吸ってはいけません。", "en": "You must not smoke here." },
+      { "ja": "テストのとき、辞書を使ってはいけません。", "en": "You must not use a dictionary in the test." }
+    ]
+  },
+  "practice": {
+    "recall": [
+      { "en": "You can use it as you like.", "ja": "自由に使ってもいいです。", "expression_position": 1, "accepted": ["自由に使っていいです。"], "hint_en": "自由に + 使って" },
+      { "en": "You must not eat here.", "ja": "ここで食べてはいけません。", "expression_position": 2, "accepted": [], "hint_en": "食べる → 食べて" },
+      { "en": "You must not use other people's things.", "ja": "ほかの人の物を使ってはいけません。", "expression_position": 3, "accepted": [], "hint_en": "ほかの人の…" },
+      { "en": "Please don't make noise at night.", "ja": "夜は音を出さないでください。", "expression_position": 4, "accepted": ["夜、音を出さないでください。"], "hint_en": "音を出す → 出さないで" },
+      { "en": "May my friend stay the night?", "ja": "友達が泊まってもいいですか。", "expression_position": 5, "accepted": [], "hint_en": "泊まる → 泊まって" },
+      { "en": "When do I put out the rubbish?", "ja": "ごみはいつ出しますか。", "expression_position": 6, "accepted": ["いつごみを出しますか。"], "hint_en": "ごみは…" },
+      { "en": "Smoking on the balcony is not allowed.", "ja": "ベランダでたばこはだめです。", "expression_position": 7, "accepted": ["ベランダでたばこを吸うのはだめです。"], "hint_en": "…はだめです" },
+      { "en": "I'll be careful.", "ja": "気をつけます。", "expression_position": 8, "accepted": [], "hint_en": "気を…" }
+    ],
+    "roleplays": [
+      { "title_en": "Moving in", "situation_en": "You move into a share house and ask the manager about the rules.", "ai_role": "share house manager", "learner_role": "new resident", "goal_en": "Ask what you may and may not do", "opening_ja": "ようこそ。じゃあ、家の中を案内しますね。", "checklist_positions": [2, 5, 8] },
+      { "title_en": "The wrong day", "situation_en": "A housemate says you put the rubbish out on the wrong day.", "ai_role": "housemate", "learner_role": "you", "goal_en": "Apologise and ask about the rubbish days", "opening_ja": "あの、ちょっといいですか。ごみのことなんですけど…。", "checklist_positions": [6, 7, 8] }
+    ]
+  },
+  "lesson_guide": {
+    "variation_cards": [
+      { "situation_en": "You want to leave a bike in the hallway.", "model_exchange_ja": "A：ここに自転車を置いてもいいですか。\nB：すみません、ろうかに置いてはいけません。外にお願いします。" },
+      { "situation_en": "A friend wants to stay the night.", "model_exchange_ja": "A：今晩、友達が泊まってもいいですか。\nB：ごめんなさい、それはだめです。" },
+      { "situation_en": "You ask about plastic bottles.", "model_exchange_ja": "A：ペットボトルはいつ出しますか。\nB：水曜日です。ふたは取ってください。" }
+    ],
+    "questions": [
+      { "kind": "content", "question_ja": "友達は泊まってもいいですか。", "model_answer_ja": "いいえ、泊まってはいけません。" },
+      { "kind": "personal", "question_ja": "あなたの家には、どんなルールがありますか。", "model_answer_ja": "夜十時から、せんたくをしてはいけません。" },
+      { "kind": "experience", "question_ja": "ごみの出し方で困ったことがありますか。", "model_answer_ja": "はい、日本に来たとき、分け方がわかりませんでした。" },
+      { "kind": "opinion", "question_ja": "シェアハウスに住みたいと思いますか。", "model_answer_ja": "はい、友達ができるからです。でも、ルールが多いのは大変です。" }
+    ]
+  }
+}

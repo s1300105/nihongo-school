@@ -1,0 +1,82 @@
+{
+  "code": "S005",
+  "title": "First day at a café job",
+  "level": "n4",
+  "material_type": "dialogue",
+  "unit": { "position": 1, "lesson": 4 },
+  "intro_en": "Emma starts a part-time job at a café.\nIt is her first day.\nThe manager, Ms Kimura, tells her what to do.",
+  "body": {
+    "culture_en": "Shop staff in Japan greet every customer with いらっしゃいませ. Part-time workers say お疲れさまです to colleagues when they arrive and leave.",
+    "lines": [
+      { "speaker": "A", "name": "エマ", "ja": "おはようございます。今日からよろしくお願いします。", "en": "Good morning. I look forward to working with you from today." },
+      { "speaker": "B", "name": "木村", "ja": "おはようございます。まず、このエプロンをつけてください。", "en": "Good morning. First, please put on this apron." },
+      { "speaker": "A", "name": "エマ", "ja": "はい。荷物はどこに置いたらいいですか。", "en": "Okay. Where should I put my bag?" },
+      { "speaker": "B", "name": "木村", "ja": "奥のロッカーに入れてください。スマホもロッカーに入れてくださいね。", "en": "Please put it in the locker at the back. Your phone goes in the locker too." },
+      { "speaker": "A", "name": "エマ", "ja": "仕事中、スマホを使ってはいけませんか。", "en": "I can't use my phone during work?" },
+      { "speaker": "B", "name": "木村", "ja": "はい、お店では使ってはいけません。休憩のときはいいですよ。", "en": "That's right, not in the shop. It's fine on your break." },
+      { "speaker": "A", "name": "エマ", "ja": "わかりました。メモを取ってもいいですか。", "en": "I see. May I take notes?" },
+      { "speaker": "B", "name": "木村", "ja": "もちろん。お客様が来たら、大きい声で「いらっしゃいませ」と言ってください。", "en": "Of course. When a customer comes in, please say 'Irasshaimase' in a loud voice." },
+      { "speaker": "A", "name": "エマ", "ja": "いらっしゃいませ！…これでいいですか。", "en": "Irasshaimase! ...Is this all right?" },
+      { "speaker": "B", "name": "木村", "ja": "いいですね。わからないことがあったら、いつでも聞いてください。", "en": "Good. If there's anything you don't understand, ask any time." },
+      { "speaker": "A", "name": "エマ", "ja": "ありがとうございます。がんばります。", "en": "Thank you. I'll do my best." },
+      { "speaker": "B", "name": "木村", "ja": "じゃあ、まずコップを洗ってください。", "en": "Right, first please wash the glasses." }
+    ],
+    "style_switch": [
+      { "original_ja": "メモを取ってもいいですか。", "switched_ja": "メモ取っていい？", "note_en": "casual" },
+      { "original_ja": "お店では使ってはいけません。", "switched_ja": "お店では使っちゃだめ。", "note_en": "casual" },
+      { "original_ja": "いつでも聞いてください。", "switched_ja": "いつでも聞いてね。", "note_en": "casual" }
+    ]
+  },
+  "comprehension": [
+    { "question_ja": "エマさんは、まず何をつけましたか。", "answer_ja": "エプロンです。" },
+    { "question_ja": "スマホはいつ使ってもいいですか。", "answer_ja": "休憩のときです。" },
+    { "question_ja": "お客様が来たら、何と言いますか。", "answer_ja": "「いらっしゃいませ」と言います。" }
+  ],
+  "expressions": [
+    { "position": 1, "expression": "よろしくお願いします", "reading": "よろしくおねがいします", "meaning_en": "I look forward to working with you", "example_ja": "今日からよろしくお願いします。", "example_en": "I look forward to working with you from today." },
+    { "position": 2, "expression": "〜をつける", "reading": "〜をつける", "meaning_en": "to put on (an apron, a mask)", "example_ja": "お店ではマスクをつけてください。", "example_en": "Please wear a mask in the shop." },
+    { "position": 3, "expression": "どこに置いたらいいですか", "reading": "どこにおいたらいいですか", "meaning_en": "where should I put it?", "example_ja": "このかばんはどこに置いたらいいですか。", "example_en": "Where should I put this bag?" },
+    { "position": 4, "expression": "仕事中", "reading": "しごとちゅう", "meaning_en": "during work", "example_ja": "仕事中は電話に出られません。", "example_en": "I can't answer the phone during work." },
+    { "position": 5, "expression": "休憩", "reading": "きゅうけい", "meaning_en": "a break", "example_ja": "一時から休憩です。", "example_en": "My break is from one." },
+    { "position": 6, "expression": "メモを取る", "reading": "メモをとる", "meaning_en": "to take notes", "example_ja": "授業でメモを取ります。", "example_en": "I take notes in class." },
+    { "position": 7, "expression": "いつでも", "reading": "いつでも", "meaning_en": "any time", "example_ja": "いつでも電話してください。", "example_en": "Call me any time." },
+    { "position": 8, "expression": "がんばります", "reading": "がんばります", "meaning_en": "I'll do my best", "example_ja": "明日のテスト、がんばります。", "example_en": "I'll do my best in tomorrow's test." }
+  ],
+  "grammar": {
+    "pattern": "〜てもいいです／〜てはいけません",
+    "explanation_en": "Permission and rules together. て-form + もいいです: you may. て-form + はいけません: you must not. Add か to ask: 〜てもいいですか.",
+    "examples": [
+      { "ja": "休憩のとき、スマホを使ってもいいです。", "en": "You may use your phone on your break." },
+      { "ja": "お店でスマホを使ってはいけません。", "en": "You must not use your phone in the shop." }
+    ]
+  },
+  "practice": {
+    "recall": [
+      { "en": "I look forward to working with you.", "ja": "よろしくお願いします。", "expression_position": 1, "accepted": [], "hint_en": "よろしく…" },
+      { "en": "Please put on this apron.", "ja": "このエプロンをつけてください。", "expression_position": 2, "accepted": [], "hint_en": "つける → つけて" },
+      { "en": "Where should I put my bag?", "ja": "かばんはどこに置いたらいいですか。", "expression_position": 3, "accepted": ["荷物はどこに置いたらいいですか。"], "hint_en": "置く → 置いたら" },
+      { "en": "You must not use your phone during work.", "ja": "仕事中、スマホを使ってはいけません。", "expression_position": 4, "accepted": ["仕事中はスマホを使ってはいけません。"], "hint_en": "仕事中 + 〜てはいけません" },
+      { "en": "What time is my break?", "ja": "休憩は何時からですか。", "expression_position": 5, "accepted": ["休憩はいつですか。"], "hint_en": "休憩は…" },
+      { "en": "May I take notes?", "ja": "メモを取ってもいいですか。", "expression_position": 6, "accepted": [], "hint_en": "取る → 取って" },
+      { "en": "Please ask any time.", "ja": "いつでも聞いてください。", "expression_position": 7, "accepted": [], "hint_en": "いつでも + 聞いて" },
+      { "en": "I'll do my best.", "ja": "がんばります。", "expression_position": 8, "accepted": [], "hint_en": "がんば…" }
+    ],
+    "roleplays": [
+      { "title_en": "First day at work", "situation_en": "It's your first day at a café. The manager explains the rules.", "ai_role": "café manager", "learner_role": "new part-time worker", "goal_en": "Greet the manager and ask what you may and may not do", "opening_ja": "おはようございます。今日からですね。", "checklist_positions": [1, 3, 6] },
+      { "title_en": "Teaching a new worker", "situation_en": "A week later, you teach a new worker the café rules.", "ai_role": "new part-time worker", "learner_role": "you, the experienced worker", "goal_en": "Tell the new worker what to do and what not to do", "opening_ja": "はじめまして。今日からです。いろいろ教えてください。", "checklist_positions": [2, 4, 7] }
+    ]
+  },
+  "lesson_guide": {
+    "variation_cards": [
+      { "situation_en": "You want to leave early today.", "model_exchange_ja": "A：すみません、今日は五時に帰ってもいいですか。\nB：いいですよ。明日は七時までお願いします。" },
+      { "situation_en": "A customer wants to come in with a dog.", "model_exchange_ja": "A：犬と入ってもいいですか。\nB：すみません、お店の中に犬を入れてはいけません。外の席ならいいですよ。" },
+      { "situation_en": "You don't know where the cups go.", "model_exchange_ja": "A：このカップはどこに置いたらいいですか。\nB：あのたなに置いてください。" }
+    ],
+    "questions": [
+      { "kind": "content", "question_ja": "仕事中、スマホを使ってもいいですか。", "model_answer_ja": "いいえ、使ってはいけません。休憩のときはいいです。" },
+      { "kind": "experience", "question_ja": "アルバイトをしたことがありますか。", "model_answer_ja": "はい、学生のとき、レストランでアルバイトをしました。" },
+      { "kind": "personal", "question_ja": "あなたの仕事や学校には、どんなルールがありますか。", "model_answer_ja": "会議中、ほかの仕事をしてはいけません。" },
+      { "kind": "opinion", "question_ja": "仕事中にスマホを使ってはいけないルールは、いいと思いますか。", "model_answer_ja": "いいと思います。でも、急ぎの電話のときは困ります。" }
+    ]
+  }
+}

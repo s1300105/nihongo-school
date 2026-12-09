@@ -5,7 +5,7 @@ import { requireArea } from "@/lib/auth";
 import { MISTAKE_TYPE_JA, STATUS_JA } from "@/lib/labels";
 import { formatDateTime } from "@/lib/week";
 import { endorseRank } from "../../actions";
-import { addMistake, finishApproval, pickForReview, reviewMistake, saveAttendance, saveMeetingUrl, unpickReview } from "./actions";
+import { addMistake, finishApproval, finishLive, pickForReview, reviewMistake, saveAttendance, saveMeetingUrl, unpickReview } from "./actions";
 import { RecordingUpload } from "./recording-upload";
 
 type ReviewPick = { card_id: string; student_id: string; kind: string; expression_position: number | null; front: string; back: string; pick_note: string | null };
@@ -87,6 +87,12 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           <Badge tone="blue">
             予約 {students.length}/{lesson.capacity}
           </Badge>
+        ) : null}
+        {!lesson.group_id && lesson.status === "scheduled" && students.length > 0 ? (
+          <form action={finishLive} className="ml-auto">
+            <input type="hidden" name="lessonId" value={id} />
+            <button className={buttonClass}>Liveを終える</button>
+          </form>
         ) : null}
       </div>
       {!lesson.group_id ? (

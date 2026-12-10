@@ -121,11 +121,11 @@ where unit_id = ${unit} and unit_lesson = ${set.unit.lesson} and code <> ${q(set
 values (${q(set.code)}, ${q(set.material_type)}, ${q(set.level)}, ${q(set.title)}, 'published', ${unit}, ${set.unit.lesson})
 on conflict (code) do update set material_type = excluded.material_type, level = excluded.level, title = excluded.title,
   status = 'published', unit_id = excluded.unit_id, unit_lesson = excluded.unit_lesson, updated_at = now();`,
-    `insert into public.set_contents (set_id, body, body_furigana_html, translation_en, intro_en, comprehension, practice, lesson_guide)
-values (${id}, ${q(set.body)}, ${q(furigana)}, ${q(translation)}, ${q(set.intro_en)}, ${q(set.comprehension ?? [])}, ${q(set.practice)}, ${q(set.lesson_guide ?? {})})
+    `insert into public.set_contents (set_id, body, body_furigana_html, translation_en, intro_en, comprehension, practice)
+values (${id}, ${q(set.body)}, ${q(furigana)}, ${q(translation)}, ${q(set.intro_en)}, ${q(set.comprehension ?? [])}, ${q(set.practice)})
 on conflict (set_id) do update set body = excluded.body, body_furigana_html = excluded.body_furigana_html,
   translation_en = excluded.translation_en, intro_en = excluded.intro_en, comprehension = excluded.comprehension,
-  practice = excluded.practice, lesson_guide = excluded.lesson_guide, updated_at = now();`,
+  practice = excluded.practice, updated_at = now();`,
     ...set.expressions.map(
       (e) => `insert into public.set_expressions (set_id, position, expression, reading, meaning_en, example_ja, example_en)
 values (${id}, ${e.position}, ${q(e.expression)}, ${q(e.reading)}, ${q(e.meaning_en)}, ${q(e.example_ja)}, ${q(e.example_en)})

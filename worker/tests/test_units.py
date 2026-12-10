@@ -97,25 +97,25 @@ def _ai(client):
 
 def test_ai_requests_structured_output_with_cached_system_prompt():
     client = FakeClient(
-        {"weekly_report": {"headline_en": "h", "pattern_tip_en": None, "encouragement_en": "e", "next_goal_en": "g"}}
+        {"diary_correction": {"corrected_text": "h", "corrections": [], "good_points_en": [], "try_next": []}}
     )
-    result = _ai(client).run(job_type="report.weekly", prompt=load_prompt("report.weekly"), user="{}")
-    assert result.data["headline_en"] == "h"
+    result = _ai(client).run(job_type="diary.correct", prompt=load_prompt("diary.correct"), user="{}")
+    assert result.data["corrected_text"] == "h"
     params = client.calls[0]
     assert params["model"] == "test-model"
     assert params["system"][0]["cache_control"] == {"type": "ephemeral"}
-    assert params["output_config"]["effort"] == "low"
+    assert params["output_config"]["effort"] == "medium"
     assert params["output_config"]["format"]["type"] == "json_schema"
 
 
 def test_ai_errors():
-    prompt = load_prompt("report.weekly")
+    prompt = load_prompt("diary.correct")
     with pytest.raises(PermanentAIError):
-        _ai(FakeClient({"weekly_report": message("", stop_reason="refusal")})).run(
+        _ai(FakeClient({"diary_correction": message("", stop_reason="refusal")})).run(
             job_type="x", prompt=prompt, user="{}"
         )
     with pytest.raises(AIError):
-        _ai(FakeClient({"weekly_report": message(json.dumps({"headline_en": 1}))})).run(
+        _ai(FakeClient({"diary_correction": message(json.dumps({"corrected_text": 1}))})).run(
             job_type="x", prompt=prompt, user="{}"
         )
     with pytest.raises(PermanentAIError):
@@ -125,13 +125,9 @@ def test_ai_errors():
 def test_email_links_point_to_real_routes():
     from app.jobs.ops import render_email
 
-    _, body = render_email("brief_ready", {"lesson_id": "abc"}, "https://school.example/")
-    assert 'href="https://school.example/teach/lessons/abc"' in body
-    _, body = render_email("weekly_report", {"week_start": "2026-12-07"}, "https://school.example")
-    assert "/progress" in body
-    subject, body = render_email("substitution_assigned", {"lesson_id": "abc"}, "https://school.example")
-    assert subject == "代講の担当になりました"
-    assert 'href="https://school.example/teach/lessons/abc"' in body
+    subject, body = render_email("review_ready", {}, "https://school.example/")
+    assert subject == "New review cards are ready"
+    assert 'href="https://school.example/review"' in body
 
 
 def test_generate_message_carries_the_unit_goal():

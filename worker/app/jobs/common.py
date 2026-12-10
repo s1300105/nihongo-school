@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 
+from ..db import Jsonb
 from ..runtime import PermanentError
 
 LEVEL_LABEL = {
@@ -33,3 +34,16 @@ def expressions_block(expressions: list[dict]) -> str:
 
 def dumps(value) -> str:
     return json.dumps(value, ensure_ascii=False, indent=1, default=str)
+
+
+def notify(conn, user_id, kind: str, payload: dict, email: bool = True) -> None:
+    """An in-app notification, and an email one unless `email` is off."""
+    conn.execute(
+        "insert into public.notifications (user_id, kind, channel, payload) values (%s, %s, 'in_app', %s)",
+        (user_id, kind, Jsonb(payload)),
+    )
+    if email:
+        conn.execute(
+            "insert into public.notifications (user_id, kind, channel, payload) values (%s, %s, 'email', %s)",
+            (user_id, kind, Jsonb(payload)),
+        )

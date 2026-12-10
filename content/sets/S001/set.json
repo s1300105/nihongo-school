@@ -293,44 +293,6 @@
       }
     ]
   },
-  "lesson_guide": {
-    "questions": [
-      {
-        "kind": "content",
-        "question_ja": "エマさんは何泊しますか。",
-        "model_answer_ja": "二泊します。"
-      },
-      {
-        "kind": "experience",
-        "question_ja": "旅行のとき、荷物を預けたことがありますか。",
-        "model_answer_ja": "はい、駅のロッカーに預けました。"
-      },
-      {
-        "kind": "personal",
-        "question_ja": "ホテルと旅館と、どちらが好きですか。",
-        "model_answer_ja": "旅館が好きです。お風呂が大きいからです。"
-      },
-      {
-        "kind": "opinion",
-        "question_ja": "晩ご飯の時間が決まっているのは、いいと思いますか。",
-        "model_answer_ja": "いいと思います。でも、少し不便です。"
-      }
-    ],
-    "variation_cards": [
-      {
-        "situation_en": "Your reservation can't be found.",
-        "model_exchange_ja": "A：予約しているブラウンです。\nB：申し訳ございません、お名前がありません。\nA：ネットで予約しました。"
-      },
-      {
-        "situation_en": "You want to leave your luggage after check-out.",
-        "model_exchange_ja": "A：チェックアウトの後で、荷物を預けてもいいですか。\nB：はい、五時までお預かりします。"
-      },
-      {
-        "situation_en": "You ask about the bath and dinner.",
-        "model_exchange_ja": "A：大浴場は何時までですか。\nB：夜十一時までです。"
-      }
-    ]
-  },
   "review_pack": {
     "quiz": [
       {

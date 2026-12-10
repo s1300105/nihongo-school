@@ -4,21 +4,16 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import date, timedelta
 
 from app.runtime import HANDLERS, run_once
 from tools.import_dictionary import main as import_main
 
 from .conftest import DB_URL
 from .fakes import (
-    CARDS_DRILLS,
     DIARY,
     GRAMMAR_TAGS,
     PRACTICE_SUMMARY,
-    WEEKLY,
     dialogue_set,
-    lesson_brief,
-    mistake_list,
     review_pack,
 )
 
@@ -33,8 +28,6 @@ def make_user(sql, name, roles=()):
     )
     for r in roles:
         sql("insert into public.user_roles (user_id, role) values (%s, %s)", (uid, r))
-        if r == "teacher":
-            sql("insert into public.teachers (id) values (%s)", (uid,))
     return uid
 
 
@@ -83,15 +76,9 @@ def test_every_documented_job_has_a_handler():
         "set.tts",
         "set.render_pdf",
         "set.publish",
-        "recording.process",
-        "lesson.analyze",
-        "lesson.cards",
         "practice.summarize",
         "diary.correct",
-        "brief.generate",
-        "report.weekly",
         "notify.send",
-        "payouts.calculate",
         "retention.purge",
         "data.export",
         "data.delete",
@@ -127,7 +114,7 @@ def test_set_pipeline_generate_check_approve_tts_publish(db, sql, ctx, client):
     assert "<ruby>" in c["body_furigana_html"]
     assert (
         sql("select prompt_version from public.sets where id = %s", (set_id,))[0]["prompt_version"]
-        == "set.generate.dialogue/v1"
+        == "set.generate.dialogue/v2"
     )
     # The level-check prompt got the grammar list.
     assert "〜てもいいですか (N5)" in client.calls[1]["messages"][0]["content"]
@@ -155,7 +142,7 @@ def test_generate_refuses_non_draft(db, sql, ctx, client):
     assert client.calls == []
 
 
-def setup_lesson(sql):
+def setup_set(sql):
     set_id = create_set(sql, status="published")
     from .fakes import EXPRESSIONS
 
@@ -169,150 +156,13 @@ def setup_lesson(sql):
         "insert into public.set_contents (set_id, body, practice) values (%s, '{}', %s)",
         (set_id, json.dumps(dialogue_set()["practice"])),
     )
-    teacher = make_user(sql, "Sensei", ["teacher"])
     emma = make_user(sql, "Emma")
     ken = make_user(sql, "Ken")
-    gid = sql(
-        """insert into public.groups (name, level, teacher_id, weekday, start_time, timezone, status)
-                 values ('Wed', 'n4', %s, 3, '20:00', 'Asia/Tokyo', 'active') returning id""",
-        (teacher,),
-    )[0]["id"]
-    for s in (emma, ken):
-        sql("insert into public.group_members (group_id, student_id) values (%s, %s)", (gid, s))
-    lesson = sql(
-        """insert into public.lessons (group_id, set_id, starts_at, teacher_id, status)
-                    values (%s, %s, now() + interval '20 hours', %s, 'scheduled') returning id""",
-        (gid, set_id, teacher),
-    )[0]["id"]
-    return {"set": set_id, "teacher": teacher, "emma": emma, "ken": ken, "group": gid, "lesson": lesson}
-
-
-def test_lesson_pipeline_brief_recordings_analysis_approval_cards(db, sql, ctx, client):
-    t = setup_lesson(sql)
-    client.responses.update({"lesson_brief": lesson_brief, "mistake_list": mistake_list, "cards_drills": CARDS_DRILLS})
-
-    # Brief: enqueued by the 15-minute cron for lessons within 24 hours.
-    assert sql("select public.cron_enqueue_briefs() as n")[0]["n"] == 1
-    drain(ctx)
-    brief = sql("select content from public.lesson_briefs where lesson_id = %s", (t["lesson"],))[0]["content"]
-    assert {s["student_id"] for s in brief["students"]} == {t["emma"], t["ken"]}
-    assert {s["name"] for s in brief["students"]} == {"Emma", "Ken"}
-    sent = client.calls[0]["messages"][0]["content"]
-    assert "Emma" not in sent and "Ken" not in sent, "names must be pseudonymized"
-    assert (
-        sql(
-            "select count(*) as n from public.notifications where user_id = %s and kind = 'brief_ready'",
-            (t["teacher"],),
-        )[0]["n"]
-        == 2
-    )
-
-    # Recordings (text fixtures for the fake transcriber), one per participant.
-    sql("update public.lessons set status = 'held' where id = %s", (t["lesson"],))
-    for label, sid, text in [
-        ("teacher", None, "はい、始めましょう。"),
-        ("emma", t["emma"], "大浴場がどこ\n予約するです"),
-        ("ken", t["ken"], "朝ご飯は付いていますか"),
-    ]:
-        path = f"lessons/{t['lesson']}/{label}.txt"
-        ctx.storage.upload("recordings", path, text.encode(), "text/plain")
-        sql(
-            "insert into public.recordings (lesson_id, student_id, participant_label, storage_path) values (%s,%s,%s,%s)",
-            (t["lesson"], sid, label, path),
-        )
-    drain(ctx)
-    assert all(r["status"] == "done" for r in job_rows(sql, "recording.process"))
-    assert job_rows(sql, "lesson.analyze")[0]["status"] == "done", job_rows(sql, "lesson.analyze")
-    assert sql("select status from public.lessons where id = %s", (t["lesson"],))[0]["status"] == "awaiting_approval"
-    pending = sql(
-        "select id, maybe_asr_error from public.mistakes where source_id = %s and status = 'pending'", (t["lesson"],)
-    )
-    assert len(pending) == 4 and sum(m["maybe_asr_error"] for m in pending) == 2
-    q = sql(
-        "select student_talk_ratio, brief_followthrough from public.lesson_quality where lesson_id = %s", (t["lesson"],)
-    )[0]
-    assert 0 < q["student_talk_ratio"] < 1
-    assert sql("select good_moments from public.lesson_attendance where student_id = %s", (t["emma"],))[0][
-        "good_moments"
-    ][0]["quote"]
-
-    # Teacher approves one and rejects the rest, then finishes.
-    sql("update public.mistakes set status = 'rejected' where source_id = %s", (t["lesson"],))
-    sql(
-        """update public.mistakes set status = 'approved' where id = (select id from public.mistakes
-           where source_id = %s and student_id = %s and type = 'particle')""",
-        (t["lesson"], t["emma"]),
-    )
-    sql("select public.finish_lesson_approval(%s)", (t["lesson"],))
-    drain(ctx)
-    assert job_rows(sql, "lesson.cards")[0]["status"] == "done", job_rows(sql, "lesson.cards")
-    cards = sql("select kind, count(*) as n from public.cards where student_id = %s group by kind", (t["emma"],))
-    assert {r["kind"]: r["n"] for r in cards} == {"expression": 8, "mistake": 1}
-    assert (
-        sql("select count(*) as n from public.cards where student_id = %s and kind = 'mistake'", (t["ken"],))[0]["n"]
-        == 0
-    )
-    drills = sql("select kind, available_from from public.drills where student_id = %s order by kind", (t["emma"],))
-    assert [d["kind"] for d in drills] == ["cloze", "fix"]
-
-    # Re-running lesson.cards does not duplicate anything.
-    sql("update public.jobs set status = 'queued', attempts = 0 where type = 'lesson.cards'")
-    drain(ctx)
-    assert sql("select count(*) as n from public.cards where student_id = %s", (t["emma"],))[0]["n"] == 9
-
-
-def test_live_for_a_unit_uses_bookings_and_the_unit_sets(db, sql, ctx, client):
-    t = setup_lesson(sql)
-    client.responses.update({"lesson_brief": lesson_brief, "mistake_list": mistake_list, "cards_drills": CARDS_DRILLS})
-    unit = sql(
-        """insert into public.units (rank, position, title, goal, lessons)
-           select level, (select coalesce(max(position), 0) + 1 from public.units u where u.rank = s.level),
-                  'At the hotel', 'Check in and ask about the room.', 1
-           from public.sets s where id = %s
-           returning id""",
-        (t["set"],),
-    )[0]["id"]
-    sql("update public.sets set unit_id = %s, unit_lesson = 1 where id = %s", (unit, t["set"]))
-    live = sql(
-        """insert into public.lessons (group_id, unit_id, starts_at, teacher_id, status)
-           values (null, %s, now() + interval '20 hours', %s, 'scheduled') returning id""",
-        (unit, t["teacher"]),
-    )[0]["id"]
-    # Only Emma booked the Live (Ken is in the group, not in this lesson).
-    sql(
-        "insert into public.lesson_bookings (lesson_id, student_id, unit_id) values (%s, %s, %s)",
-        (live, t["emma"], unit),
-    )
-    sql("delete from public.lessons where id = %s", (t["lesson"],))
-
-    assert sql("select public.cron_enqueue_briefs() as n")[0]["n"] == 1
-    drain(ctx)
-    brief = sql("select content from public.lesson_briefs where lesson_id = %s", (live,))[0]["content"]
-    assert {s["student_id"] for s in brief["students"]} == {t["emma"]}
-    assert "This unit's expressions" in client.calls[0]["messages"][0]["content"]
-
-    sql("update public.lessons set status = 'held' where id = %s", (live,))
-    path = f"lessons/{live}/emma.txt"
-    ctx.storage.upload("recordings", path, "大浴場がどこ\n予約するです".encode(), "text/plain")
-    sql(
-        "insert into public.recordings (lesson_id, student_id, participant_label, storage_path) values (%s,%s,%s,%s)",
-        (live, t["emma"], "emma", path),
-    )
-    drain(ctx)
-    assert sql("select status from public.lessons where id = %s", (live,))[0]["status"] == "awaiting_approval"
-    assert sql("select attended from public.lesson_attendance where lesson_id = %s", (live,))[0]["attended"]
-
-    sql("update public.mistakes set status = 'approved' where source_id = %s", (live,))
-    sql("select public.finish_lesson_approval(%s)", (live,))
-    drain(ctx)
-    cards = sql("select kind, set_id, lesson_id from public.cards where student_id = %s", (t["emma"],))
-    assert cards and all(c["kind"] == "mistake" and c["lesson_id"] == live and c["set_id"] is None for c in cards)
-    drills = sql("select lesson_id from public.drills where student_id = %s", (t["emma"],))
-    assert len(drills) == 2 and all(d["lesson_id"] == live for d in drills)
+    return {"set": set_id, "emma": emma, "ken": ken}
 
 
 def test_practice_summary_saves_auto_mistakes_and_correct_uses(db, sql, ctx, client):
-    t = setup_lesson(sql)
+    t = setup_set(sql)
     client.responses["practice_summary"] = PRACTICE_SUMMARY
     sid = sql(
         "insert into public.practice_sessions (student_id, set_id, status) values (%s, %s, 'finished') returning id",
@@ -341,7 +191,7 @@ def test_practice_summary_saves_auto_mistakes_and_correct_uses(db, sql, ctx, cli
 
 
 def test_idle_practice_is_abandoned_and_summarized(db, sql, ctx, client):
-    t = setup_lesson(sql)
+    t = setup_set(sql)
     client.responses["practice_summary"] = PRACTICE_SUMMARY
     sid = sql(
         "insert into public.practice_sessions (student_id, set_id, last_activity_at) values "
@@ -356,7 +206,7 @@ def test_idle_practice_is_abandoned_and_summarized(db, sql, ctx, client):
 
 
 def test_diary_correction(db, sql, ctx, client):
-    t = setup_lesson(sql)
+    t = setup_set(sql)
     client.responses["diary_correction"] = DIARY
     sql(
         "insert into public.diary_entries (student_id, set_id, text) values (%s, %s, '週末は京都で行きました。')",
@@ -367,9 +217,9 @@ def test_diary_correction(db, sql, ctx, client):
     assert sql("select count(*) as n from public.mistakes where source = 'diary'")[0]["n"] == 1
 
 
-def test_weekly_report_mastery_and_patterns(db, sql, ctx, client):
-    t = setup_lesson(sql)
-    client.responses["weekly_report"] = WEEKLY
+def test_practice_summary_updates_mastery_and_patterns(db, sql, ctx, client):
+    t = setup_set(sql)
+    client.responses["practice_summary"] = PRACTICE_SUMMARY
     expr = sql("select id from public.set_expressions where set_id = %s and position = 1", (t["set"],))[0]["id"]
     sql(
         "insert into public.student_items (student_id, item_type, item_id, correct_uses) values (%s,'expression',%s,1)",
@@ -386,49 +236,33 @@ def test_weekly_report_mastery_and_patterns(db, sql, ctx, client):
                values (%s, 'practice', gen_random_uuid(), 'a', 'b', 'particle', 'n', 'auto')""",
             (t["emma"],),
         )
-    sql("update public.lesson_attendance set teacher_comment = 'Great job!'")
-    week = date.today() - timedelta(days=date.today().weekday())
-    sql(
-        "select public.enqueue('report.weekly', %s, null)",
-        (json.dumps({"student_id": t["emma"], "week_start": week.isoformat()}),),
-    )
+    sid = sql(
+        "insert into public.practice_sessions (student_id, set_id, status) values (%s, %s, 'finished') returning id",
+        (t["emma"], t["set"]),
+    )[0]["id"]
+    sql("insert into public.practice_messages (session_id, role, content) values (%s, 'user', 'はい')", (sid,))
+    sql("select public.enqueue('practice.summarize', %s, null)", (json.dumps({"session_id": str(sid)}),))
     drain(ctx)
-    r = sql("select content from public.weekly_reports where student_id = %s", (t["emma"],))[0]["content"]
-    assert r["acquired_this_week"] == [{"expression": "予約している", "meaning_en": "to have a reservation"}]
-    assert r["recurring_pattern"]["label"] == "Particles"
-    assert r["text"]["next_goal_en"]
     assert sql("select status from public.student_items where item_id = %s", (expr,))[0]["status"] == "acquired"
-    assert sql("select occurrences from public.mistake_patterns")[0]["occurrences"] == 3
-    # Email notification was queued and is sent by notify.send.
-    assert ctx.mailer.sent and ctx.mailer.sent[0]["to"] == "Emma@example.test"
-
-
-def test_payouts(db, sql, ctx):
-    t = setup_lesson(sql)
-    month = date.today().replace(day=1)
-    sql(
-        "update public.lessons set status = 'approved', starts_at = %s where id = %s",
-        (month + timedelta(days=2), t["lesson"]),
-    )
-    sql("select public.enqueue('payouts.calculate', %s, null)", (json.dumps({"month": month.isoformat()}),))
-    drain(ctx)
-    p = sql("select lessons_count, amount_jpy from public.teacher_payouts")[0]
-    assert p["lessons_count"] == 1 and p["amount_jpy"] == 3500
-
+    assert sql("select label, occurrences from public.mistake_patterns")[0] == {"label": "Particles", "occurrences": 3}
 
 def test_retention_purge_and_data_requests(db, sql, ctx):
-    t = setup_lesson(sql)
-    ctx.storage.upload("recordings", "old.txt", b"x", "text/plain")
+    t = setup_set(sql)
+    ctx.storage.upload("practice-audio", "old.webm", b"x", "audio/webm")
+    sid = sql(
+        "insert into public.practice_sessions (student_id, set_id, status) values (%s, %s, 'finished') returning id",
+        (t["emma"], t["set"]),
+    )[0]["id"]
     sql(
-        """insert into public.recordings (lesson_id, student_id, participant_label, storage_path, status, delete_after)
-           values (%s, %s, 'emma', 'old.txt', 'transcribed', now() - interval '1 day')""",
-        (t["lesson"], t["emma"]),
+        """insert into public.practice_messages (session_id, role, content, audio_path, created_at)
+           values (%s, 'user', 'はい', 'old.webm', now() - interval '31 days')""",
+        (sid,),
     )
     sql("delete from public.jobs")
     sql("select public.enqueue('retention.purge', '{}', null)")
     drain(ctx)
-    assert sql("select count(*) as n from public.recordings")[0]["n"] == 0
-    assert not ctx.storage.exists("recordings", "old.txt")
+    assert sql("select audio_path from public.practice_messages")[0]["audio_path"] is None
+    assert not ctx.storage.exists("practice-audio", "old.webm")
 
     sql("insert into public.data_requests (user_id, kind) values (%s, 'export')", (t["ken"],))
     drain(ctx)
@@ -444,7 +278,7 @@ def test_retention_purge_and_data_requests(db, sql, ctx):
 
 
 def test_budget_stops_ai_calls(db, sql, ctx, client):
-    t = setup_lesson(sql)
+    t = setup_set(sql)
     client.responses["diary_correction"] = DIARY
     sql("insert into public.ai_calls (job_type, model, student_id, cost_usd) values ('x', 'm', %s, 5)", (t["emma"],))
     sql("insert into public.diary_entries (student_id, text) values (%s, 'テスト')", (t["emma"],))
@@ -456,7 +290,7 @@ def test_budget_stops_ai_calls(db, sql, ctx, client):
 
 def test_failing_job_is_retried_later(db, sql, ctx, client):
     client.responses["diary_correction"] = lambda user: (_ for _ in ()).throw(RuntimeError("network down"))
-    t = setup_lesson(sql)
+    t = setup_set(sql)
     sql("insert into public.diary_entries (student_id, text) values (%s, 'テスト')", (t["emma"],))
     run_once(ctx)
     row = sql("select status, attempts, run_after > now() as later from public.jobs where type = 'diary.correct'")[0]

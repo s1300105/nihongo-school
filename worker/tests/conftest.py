@@ -23,7 +23,6 @@ TABLES_TO_CLEAR = [
     "public.sets",
     "public.vocab",
     "public.grammar",
-    "public.groups",
     "public.jobs",
     "public.ai_calls",
     "public.billing_events",

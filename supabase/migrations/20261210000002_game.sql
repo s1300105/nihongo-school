@@ -6,13 +6,16 @@
 -- so everyone in a league shares the same week.
 
 ------------------------------------------------------------------------------
--- Lessons on the path: one run per time a lesson is played. A lesson (set) is done once a run is finished.
+-- Lessons on the path. Each set is one lesson node in three short parts (its first four phrases, the
+-- other four, then the story and its sentences). A run is one play of one part; the set is done once
+-- each part has a finished run.
 ------------------------------------------------------------------------------
 
 create table public.lesson_runs (
   id uuid primary key default gen_random_uuid(),
   student_id uuid not null references public.students (id) on delete cascade,
   set_id uuid not null references public.sets (id) on delete cascade,
+  part smallint not null check (part between 1 and 3),
   started_at timestamptz not null default now(),
   finished_at timestamptz,
   total smallint,
@@ -361,7 +364,7 @@ begin
   return case p_metric
     when 'xp' then (select coalesce(sum(amount), 0) from public.xp_events where student_id = p_student)
     when 'streak' then public.streak_of(p_student)
-    when 'lessons' then (select count(distinct set_id) from public.lesson_runs where student_id = p_student and finished_at is not null)
+    when 'lessons' then (select count(*) from public.lesson_runs where student_id = p_student and finished_at is not null)
     when 'perfect' then (select count(*) from public.lesson_runs where student_id = p_student and finished_at is not null and correct = total)
     when 'chats' then (select count(*) from public.practice_sessions where student_id = p_student and unit_id is not null and status = 'finished')
     when 'reviews' then (select count(*) from public.card_reviews r join public.cards c on c.id = r.card_id where c.student_id = p_student)
@@ -461,20 +464,20 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
--- Start a lesson (any published set at the student's rank or below).
-create function public.start_lesson(p_set uuid) returns uuid
+-- Start a part of a lesson (of a published set).
+create function public.start_lesson(p_set uuid, p_part smallint) returns uuid
 language plpgsql security definer set search_path = public as $$
 declare v_id uuid;
 begin
   if not exists (select 1 from public.sets where id = p_set and status = 'published') then
     raise exception 'no such lesson' using errcode = '42501';
   end if;
-  insert into public.lesson_runs (student_id, set_id) values (auth.uid(), p_set) returning id into v_id;
+  insert into public.lesson_runs (student_id, set_id, part) values (auth.uid(), p_set, p_part) returning id into v_id;
   return v_id;
 end;
 $$;
 
--- Finish a lesson: XP (10, +5 without a slip), cucumbers, the set's phrases into review, achievements.
+-- Finish a part: XP (10, +5 without a slip), cucumbers, the phrases it taught into review, achievements.
 create function public.finish_lesson(p_run uuid, p_correct integer, p_total integer) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -497,7 +500,9 @@ begin
   insert into public.cards (student_id, kind, set_id, expression_position, front, back, due_at)
   select auth.uid(), 'expression', e.set_id, e.position, e.meaning_en,
          e.expression || '（' || e.reading || '）' || chr(10) || e.example_ja, now() + interval '1 day'
-  from public.set_expressions e where e.set_id = v_run.set_id
+  from public.set_expressions e
+  where e.set_id = v_run.set_id
+    and (v_run.part = 3 or e.position between (v_run.part - 1) * 4 + 1 and v_run.part * 4)
   on conflict do nothing;
   select coalesce(jsonb_agg(to_jsonb(a)), '[]') into v_new from public.check_achievements(auth.uid()) a;
   return public.reward_summary(auth.uid(), v_xp, v_coins, v_streak) || jsonb_build_object('achievements', v_new);
@@ -608,8 +613,11 @@ begin
   with req as (select * from public.rank_requirements where rank_requirements.rank = v_rank),
   since as (select public.rank_since(v_student) as at),
   done as (
-    select count(distinct r.set_id)::int as n from public.lesson_runs r join public.sets st on st.id = r.set_id
-    where r.student_id = v_student and r.finished_at is not null and st.level = v_rank
+    select count(*)::int as n from (
+      select r.set_id from public.lesson_runs r join public.sets st on st.id = r.set_id
+      where r.student_id = v_student and r.finished_at is not null and st.level = v_rank
+      group by r.set_id having count(distinct r.part) = 3
+    ) d
   ),
   learned as (
     select count(*)::int as n from public.student_items si
@@ -642,7 +650,7 @@ begin
   from calc;
 end;
 $$;
-comment on column public.rank_requirements.min_sets is 'sets at this rank whose lesson has been finished';
+comment on column public.rank_requirements.min_sets is 'sets at this rank whose three lesson parts have been finished';
 
 ------------------------------------------------------------------------------
 -- Who may call what.
@@ -653,7 +661,7 @@ declare f text;
 begin
   -- Called by students (through the app).
   foreach f in array array['my_game()', 'my_week_xp()', 'my_league()', 'my_last_league()', 'my_achievements()',
-                           'start_lesson(uuid)', 'finish_lesson(uuid, integer, integer)', 'claim_review_xp()',
+                           'start_lesson(uuid, smallint)', 'finish_lesson(uuid, integer, integer)', 'claim_review_xp()',
                            'finish_chat(uuid)', 'buy(text)', 'rank_progress(uuid)'] loop
     execute format('revoke all on function public.%s from public', f);
     if exists (select 1 from pg_roles where rolname = 'anon') then

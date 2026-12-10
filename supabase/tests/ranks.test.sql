@@ -17,8 +17,13 @@ update public.rank_requirements set min_weeks = 24, min_sets = 1, min_acquired =
 
 insert into public.sets (id, code, material_type, level, title, status)
 values ('00000000-0000-0000-0000-000000000501', 'S501', 'dialogue', 'n5', 'One', 'published');
-insert into public.lesson_runs (student_id, set_id, finished_at, total, correct, xp)
-values (pg_temp.id('a'), '00000000-0000-0000-0000-000000000501', now(), 10, 9, 10);
+insert into public.lesson_runs (student_id, set_id, part, finished_at, total, correct, xp)
+select pg_temp.id('a'), '00000000-0000-0000-0000-000000000501', p, now(), 10, 9, 10 from generate_series(1, 3) p;
+-- Two parts of another set do not make it done.
+insert into public.sets (id, code, material_type, level, title, status)
+values ('00000000-0000-0000-0000-000000000502', 'S502', 'dialogue', 'n5', 'Two', 'published');
+insert into public.lesson_runs (student_id, set_id, part, finished_at, total, correct, xp)
+select pg_temp.id('a'), '00000000-0000-0000-0000-000000000502', p, now(), 10, 9, 10 from generate_series(1, 2) p;
 insert into public.vocab (id, surface, reading, lemma, jlpt, source) values ('00000000-0000-0000-0000-0000000005d1', '食べる', 'たべる', '食べる', 5, 'test');
 insert into public.student_items (student_id, item_type, item_id, status) values (pg_temp.id('a'), 'vocab', '00000000-0000-0000-0000-0000000005d1', 'acquired');
 
@@ -32,7 +37,7 @@ select throws_ok($$ select public.start_rank_test() $$, '42501', null, 'and cann
 select tests.logout();
 
 select tests.login(pg_temp.id('a'));
-select is((select sets_done from public.rank_progress()), 1, 'a set whose lesson is finished counts');
+select is((select sets_done from public.rank_progress()), 1, 'a set counts once its three parts are finished');
 select is((select acquired from public.rank_progress()), 1, 'learned items of the rank''s JLPT level count');
 select ok((select eligible from public.rank_progress()), 'with every requirement met the final test is open');
 select is((select count(*)::int from public.rank_test_keys), 0, 'students cannot read the answer key');

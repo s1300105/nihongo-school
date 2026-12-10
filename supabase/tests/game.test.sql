@@ -20,8 +20,8 @@ insert into public.set_expressions (set_id, position, expression, reading, meani
 -- A lesson
 ------------------------------------------------------------------------------
 select tests.login(pg_temp.id('a'));
-select throws_ok($$ select public.start_lesson('00000000-0000-0000-0000-000000000902') $$, '42501', null, 'a draft cannot be played');
-create temp table run as select public.start_lesson('00000000-0000-0000-0000-000000000901') as id;
+select throws_ok($$ select public.start_lesson('00000000-0000-0000-0000-000000000902', 1::smallint) $$, '42501', null, 'a draft cannot be played');
+create temp table run as select public.start_lesson('00000000-0000-0000-0000-000000000901', 1::smallint) as id;
 grant select on run to authenticated;
 select throws_ok($$ select public.finish_lesson((select id from run), 11, 10) $$, '22023', null, 'a result cannot be better than perfect');
 create temp table r1 as select public.finish_lesson((select id from run), 10, 10) as j;

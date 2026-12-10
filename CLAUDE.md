@@ -1,7 +1,7 @@
 # 開発のルール（AIエージェント向け）
 
-このリポジトリは、英語で学ぶ日本語のオンライン学習サービスです。
-仕様は `docs/` にあります。**実装の細かい決まりは `docs/システム構成_詳細.md` を正とします。**
+このリポジトリは、英語で学ぶ日本語の学習サービスです。一人で学ぶ、ゲームのように楽しいサービスで、マスコット（河童）と一緒に学びます（講師とのレッスンはありません）。
+仕様は `docs/` にあります。**生徒の学び方・画面・ゲームの仕組みは `docs/ゲームと学び方.md`、それ以外の実装の細かい決まりは `docs/システム構成_詳細.md` を正とします**（後者の講師まわりの記述は古いものです）。
 
 ## 構成
 
@@ -32,7 +32,7 @@ scripts/db-test.sh --serve   # テスト用のDBを立てたままにし、TEST_
 cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBなしの部分だけなら変数なしで）
 ```
 
-- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（/dev）が出て、右下の切り替えで生徒・講師・管理者の画面を行き来できる。開発用。試行期間中は本番（Vercel）でもオンにしている。**実際にビジネスを始める前に、この機能はコードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（/dev）が出て、右下の切り替えで生徒・管理者の画面を行き来できる。開発用。試行期間中は本番（Vercel）でもオンにしている。**実際にビジネスを始める前に、この機能はコードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）
 - PDFの作成を手元で試すときは `uv sync --extra pdf` と `CHROMIUM_PATH`（Chromiumの実行ファイル）を使う
 - AIを呼ぶテストは `tests/fakes.py` の FakeClient を使う。本物のAPIは呼ばない
 
@@ -40,12 +40,11 @@ cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBな�
 
 | URL | 誰が | 中身 |
 |---|---|---|
-| `/home` `/sets/[code]/prep` `/practice/[id]` `/review` `/progress` `/account` | 生徒 | 今週のセット、予習、AI練習、復習、進み具合、プランと設定 |
-| `/teach` `/teach/lessons/[id]` | 講師 | 授業の一覧、ブリーフ、録音のアップロード、誤りリストの承認 |
-| `/studio` | 教材作成・主任講師 | セットの作成（AI生成）、チェック結果、手直し、承認、配信週の割り当て |
-| `/lead` | 主任講師 | 授業の質の指標、承認の遅れ、生徒の評価 |
-| `/support` | サポート | 生徒のレベルと状態、クラスとメンバー |
-| `/admin` | 管理者 | AI費用、失敗したジョブ、権限、講師の契約と支払い |
+| `/home` `/practice` `/leagues` `/shop` `/profile` `/account` | 生徒 | 道のり、練習、リーグ、ショップ、プロフィール、プランと設定 |
+| `/lesson/[code]` `/practice/play` `/talk/[id]` | 生徒（全画面） | レッスンのパート、練習、マスコットとの会話 |
+| `/studio` | 教材作成・教材の承認者 | セットの作成（AI生成）、チェック結果、手直し、承認、カリキュラム、ランク |
+| `/support` | サポート | 生徒のレベルと状態 |
+| `/admin` | 管理者 | AI費用、失敗したジョブ、権限 |
 
 ## 決まりごと
 
@@ -59,5 +58,7 @@ cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBな�
 - 生徒の名前は、AIに送る前に仮の記号（S1、S2…）に置き換える
 - テストでは本物の外部APIを呼ばない。AIの返事は記録したものか、偽の部品で代用する
 - 生徒の画面の文言は英語、スタッフの画面の文言は日本語
+- XP・きゅうり・リーグなどの報酬は、データベースの関数だけが決めて書く（`docs/ゲームと学び方.md`）。アプリから直接書かない
+- マスコットの絵は `apps/web/public/mascot/`、名前は `apps/web/src/lib/mascot.ts`
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く
 - コミットは小さく。作業用ブランチで作業し、`main` に直接コミットしない

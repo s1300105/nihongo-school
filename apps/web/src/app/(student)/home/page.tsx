@@ -1,134 +1,118 @@
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Flame, Shield, Zap } from "lucide-react";
 import Link from "next/link";
-import { Card, PageHeader } from "@/components/ui";
+import { LessonPath } from "@/components/game/path";
+import { FinalStop, RankHead } from "@/components/game/rank";
+import { btn, Ring, Tile } from "@/components/game/ui";
+import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
-import { limits } from "@/lib/env";
-import { loadRankHistory, loadRankProgress } from "@/lib/server/rank";
-import { livesToDo, MAX_LIVES_TO_DO, nextLesson } from "@/lib/path";
+import { tierOf } from "@/lib/game";
+import { nextLesson } from "@/lib/path";
+import { loadGame } from "@/lib/server/game";
 import { loadPath } from "@/lib/server/path";
-import { loadThisWeek } from "@/lib/student";
-import { fmtLive, LessonPath, unitColor } from "../roadmap/path-view";
-import { FinalStop, RankHero } from "../roadmap/rank-view";
-import { rateLesson } from "./actions";
-import { StarRating } from "./star-rating";
-import { LessonCard, LivesCard } from "./lesson-card";
-import { LivesButton } from "./lives-button";
+import { loadRankProgress } from "@/lib/server/rank";
+import { startTalk } from "./actions";
+import { ScrollToNext } from "./scroll-to-next";
 
-export default async function Home() {
+type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ talk?: string }> }) {
+  const { talk } = await searchParams;
   const s = await requireSession();
-  const w = await loadThisWeek(s);
-  if (!w.student) {
+  const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
+  if (!student?.level) {
     return (
-      <Card title="Welcome">
-        <p className="text-sm text-stone-600">Your staff account has no student profile. Open the staff area from the menu.</p>
-      </Card>
-    );
-  }
-  if (!w.student.level) {
-    return (
-      <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-orange-500 p-8 text-white shadow-[var(--shadow-lift)] sm:p-10">
-        <h1 className="text-3xl font-bold tracking-tight">Let&apos;s find your level</h1>
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
+      <div className="flex flex-col items-center gap-6 py-10 text-center">
+        <Mascot pose="wave" size={160} float />
+        <h1 className="text-3xl font-black">Let&apos;s find your level</h1>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-bold text-stone-600">
           <Clock className="size-4" aria-hidden /> 5 min
         </p>
-        <Link href="/placement" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-strong shadow-sm hover:bg-brand-soft">
-          Take the level check <ArrowRight className="size-4" aria-hidden />
+        <Link href="/placement" className={btn.green}>
+          Start <ArrowRight className="size-5" aria-hidden />
         </Link>
       </div>
     );
   }
 
-  const [rank, units] = await Promise.all([loadRankProgress(s), loadPath(s, { rank: w.student.level })]);
-  const next = nextLesson(units);
-  const set = next?.lesson.set ?? null;
-  // Independent reads, in parallel: this lesson's practice, the last Lives (to rate) and rank history.
-  const [{ data: sessions }, { data: recent }, { data: rated }, history] = await Promise.all([
-    set
-      ? s.supabase.from("practice_sessions").select("id, status").eq("student_id", s.userId).eq("set_id", set.id)
-      : Promise.resolve({ data: [] as { id: string; status: string }[] }),
-    // The last Live the student attended in the past 3 days and has not rated yet.
-    s.supabase.from("lesson_attendance").select("lesson_id, lessons(starts_at)").eq("student_id", s.userId).eq("attended", true).limit(5),
-    s.supabase.from("lesson_feedback").select("lesson_id").eq("student_id", s.userId),
-    loadRankHistory(s),
+  const [units, rank, { g }, { data: league }] = await Promise.all([
+    loadPath(s, { rank: student.level }),
+    loadRankProgress(s),
+    loadGame(s),
+    s.supabase.rpc("my_league"),
   ]);
-  const active = (sessions ?? []).find((p) => p.status === "active");
-  const finished = (sessions ?? []).filter((p) => p.status !== "active").length;
-  const ratedIds = new Set((rated ?? []).map((r) => r.lesson_id));
-  const toRate = (recent ?? []).find((r) => {
-    const at = (r.lessons as unknown as { starts_at: string } | null)?.starts_at;
-    return at && Date.now() - new Date(at).getTime() < 3 * 86_400_000 && !ratedIds.has(r.lesson_id);
-  });
-  const firstName = (w.profile?.display_name || "").split(" ")[0] || "there";
-
-  const cleared: Record<string, string> = {};
-  for (const h of history) if (h.from_rank && h.reason === "test") cleared[h.from_rank] = h.created_at;
-
-  // What the next lesson's node opens: its card, or (when it waits for a Live) the Lives to do.
-  const lives = livesToDo(units);
-  const panel =
-    next && next.lesson.status === "waiting" ? (
-      <LivesCard units={lives} tz={w.tz} />
-    ) : next && set ? (
-      <LessonCard
-        number={next.lesson.number}
-        setTitle={set.title}
-        setCode={set.code}
-        done={[next.lesson.steps.prep, next.lesson.steps.practice, next.lesson.steps.review]}
-        activePractice={active?.id ?? null}
-        canStart={finished < limits.practiceSessionsPerSet()}
-      />
-    ) : null;
+  const next = nextLesson(units);
+  const board = (league ?? []) as LeagueRow[];
+  const me = board.find((r) => r.is_me);
+  const tier = tierOf(g.league_tier);
+  const goalMet = g.today_xp >= g.daily_goal;
 
   return (
-    <>
-      <PageHeader
-        title={`Hi, ${firstName}`}
-        actions={
-          <LivesButton
-            max={MAX_LIVES_TO_DO}
-            items={lives.map((u) => {
-              const b = u.live.booking;
-              return {
-                unitId: u.id,
-                position: u.position,
-                title: u.title,
-                color: unitColor(u).node,
-                when: b ? fmtLive(b.startsAt, w.tz) : null,
-                teacher: b?.teacher ?? null,
-                join: b?.meetingUrl && new Date(b.startsAt).getTime() - Date.now() < 15 * 60_000 ? b.meetingUrl : null,
-              };
-            })}
-          />
-        }
-      />
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="mx-auto w-full max-w-xl space-y-8">
+        {rank ? <RankHead p={rank} /> : null}
+        {talk ? <MascotSays pose="sad">{talk}</MascotSays> : null}
+        <LessonPath units={units} goal={rank ? <FinalStop p={rank} /> : undefined} startTalk={startTalk} />
+        <ScrollToNext />
+      </div>
 
-      {w.student.status === "trial" || w.student.status === "cancelled" ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-          <span>{w.student.status === "trial" ? "You are on a trial." : "Your plan is not active."} Choose a plan to book Lives.</span>
-          <Link href="/account" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
-            Choose a plan <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </div>
-      ) : null}
-
-      {toRate ? (
-        <Card title="How was your lesson?">
-          <StarRating lessonId={toRate.lesson_id} action={rateLesson} />
-        </Card>
-      ) : null}
-
-      {rank ? (
-        <section className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[var(--shadow-lift)]">
-          <RankHero p={rank} cleared={cleared} />
-          <div className="mx-auto max-w-2xl p-4 sm:p-6">
-            <LessonPath units={units} tz={w.tz} goal={<FinalStop p={rank} />} currentPanel={panel} />
+      <aside className="hidden space-y-4 lg:block">
+        <Tile className="flex items-center gap-4">
+          <Ring value={g.today_xp} max={g.daily_goal} size={64} stroke={7}>
+            <Zap className="size-6 text-xp" fill="currentColor" aria-hidden />
+          </Ring>
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold tracking-wide text-stone-400 uppercase">Daily goal</p>
+            <p className="text-xl font-black">
+              {g.today_xp}
+              <span className="text-stone-400">/{g.daily_goal} XP</span>
+            </p>
+            {goalMet ? <p className="text-sm font-bold text-kappa-strong">Done for today!</p> : null}
           </div>
-        </section>
-      ) : (
-        <Card>
-          <LessonPath units={units} tz={w.tz} currentPanel={panel} />
-        </Card>
-      )}
-    </>
+        </Tile>
+
+        <Tile>
+          <div className="flex items-center justify-between">
+            <p className="flex items-center gap-2 font-extrabold">
+              <span className={`size-6 rounded-lg bg-gradient-to-br ${tier.color}`} aria-hidden /> {tier.name} league
+            </p>
+            <Link href="/leagues" className="text-sm font-extrabold text-sky uppercase">
+              View
+            </Link>
+          </div>
+          {board.length ? (
+            <ol className="mt-3 space-y-1.5">
+              {board.slice(0, 3).map((r) => (
+                <li key={r.place} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-bold ${r.is_me ? "bg-kappa-soft text-kappa-strong" : ""}`}>
+                  <span className="w-4 text-stone-400">{r.place}</span>
+                  <span className="flex-1 truncate">{r.name}</span>
+                  <span className="text-stone-500">{r.xp} XP</span>
+                </li>
+              ))}
+              {me && me.place > 3 ? (
+                <li className="flex items-center gap-3 rounded-xl bg-kappa-soft px-2 py-1.5 text-sm font-bold text-kappa-strong">
+                  <span className="w-4">{me.place}</span>
+                  <span className="flex-1 truncate">{me.name}</span>
+                  <span>{me.xp} XP</span>
+                </li>
+              ) : null}
+            </ol>
+          ) : (
+            <p className="mt-3 flex items-center gap-2 text-sm font-bold text-stone-500">
+              <Shield className="size-4" aria-hidden /> Earn XP to join this week&apos;s league.
+            </p>
+          )}
+        </Tile>
+
+        <Tile className="flex items-center gap-3">
+          <Mascot pose={g.practiced_today ? "cheer" : "sleep"} size={64} />
+          <div>
+            <p className="flex items-center gap-1.5 text-lg font-black text-flame">
+              <Flame className="size-5" fill={g.practiced_today ? "currentColor" : "none"} aria-hidden /> {g.streak} day streak
+            </p>
+            <p className="text-sm font-bold text-stone-500">{g.practiced_today ? "See you tomorrow!" : next ? "One lesson keeps it going." : "Practice keeps it going."}</p>
+          </div>
+        </Tile>
+      </aside>
+    </div>
   );
 }

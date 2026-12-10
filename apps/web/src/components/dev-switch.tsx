@@ -7,7 +7,7 @@ import { switchTo } from "@/app/dev/actions";
 import { type DevAccount, type DevAccounts, type Seat, SEATS, seatOf } from "@/lib/dev-switch";
 
 /**
- * Development only: a pill in the corner to switch between the student, teacher and admin pages.
+ * Development only: a pill in the corner to switch between the student and admin pages.
  * A seat with one account switches at once; one with several opens a list.
  */
 export function DevSwitch({ accounts, userId }: { accounts: DevAccounts; userId: string }) {

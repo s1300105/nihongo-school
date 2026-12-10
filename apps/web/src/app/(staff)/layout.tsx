@@ -5,13 +5,11 @@ import { requireSession } from "@/lib/auth";
 import { canOpen, isStaff } from "@/lib/roles";
 
 const AREAS: (NavItem & { area: string })[] = [
-  { area: "teach", href: "/teach", label: "授業", icon: "teach" },
   { area: "studio", href: "/studio", label: "教材", icon: "studio" },
   { area: "studio", href: "/studio/curriculum", label: "カリキュラム", icon: "roadmap" },
   { area: "studio", href: "/studio/ranks", label: "ランク", icon: "ranks" },
   { area: "studio", href: "/studio/levels", label: "レベル調査", icon: "levels" },
-  { area: "lead", href: "/lead", label: "品質", icon: "lead" },
-  { area: "support", href: "/support", label: "生徒・クラス", icon: "support" },
+  { area: "support", href: "/support", label: "生徒", icon: "support" },
   { area: "admin", href: "/admin", label: "管理", icon: "admin" },
 ];
 

@@ -1,23 +1,23 @@
-import { Layers, Mic, Trash2, UserCheck } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { InfoPop } from "@/components/pop";
 import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, secondaryButtonClass, fieldClass } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
 import { formatDateTime } from "@/lib/week";
-import { requestData, saveProfile, setRecordingConsent } from "./actions";
+import { requestData, saveProfile } from "./actions";
 import { Checkout } from "./checkout";
 
 const PLANS = [
-  { plan: "self_study", name: "Self-study", desc: "Set · AI · Review" },
-  { plan: "standard", name: "Standard", desc: "+ Weekly group class" },
-  { plan: "premium", name: "Premium", desc: "+ Monthly private lesson" },
+  { plan: "self_study", name: "Basic", desc: "Lessons · Practice" },
+  { plan: "standard", name: "Plus", desc: "+ Talks with Kappa" },
+  { plan: "premium", name: "Max", desc: "+ Unlimited talks" },
 ] as const;
 
 export default async function AccountPage() {
   const s = await requireSession();
   const [{ data: profile }, { data: student }, { data: subs }, { data: requests }] = await Promise.all([
     s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single(),
-    s.supabase.from("students").select("level, status, goal, recording_consent_at").eq("id", s.userId).single(),
+    s.supabase.from("students").select("level, status, goal").eq("id", s.userId).single(),
     s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1),
     s.supabase.from("data_requests").select("id, kind, status, result_path, created_at").order("created_at", { ascending: false }).limit(5),
   ]);
@@ -86,41 +86,6 @@ export default async function AccountPage() {
           <div>
             <button className={buttonClass}>Save</button>
           </div>
-        </form>
-      </Card>
-
-      <Card
-        title={
-          <span className="inline-flex items-center gap-2">
-            Class recordings
-            <InfoPop label="How class recordings are used">
-              <ol className="space-y-2.5" aria-label="How class recordings are used">
-                {(
-                  [
-                    [Mic, "Class audio"],
-                    [UserCheck, "Teacher checks"],
-                    [Layers, "Your review cards"],
-                    [Trash2, "Deleted in 30 days"],
-                  ] as const
-                ).map(([Icon, label]) => (
-                  <li key={label} className="flex items-center gap-2.5">
-                    <span className="flex size-7 items-center justify-center rounded-full bg-stone-100">
-                      <Icon className="size-4 text-stone-500" aria-hidden />
-                    </span>
-                    {label}
-                  </li>
-                ))}
-              </ol>
-            </InfoPop>
-          </span>
-        }
-      >
-        <form action={setRecordingConsent} className="flex items-center gap-3">
-          <input type="hidden" name="consent" value={student?.recording_consent_at ? "no" : "yes"} />
-          <Badge tone={student?.recording_consent_at ? "green" : "stone"}>
-            {student?.recording_consent_at ? "Consent given" : "No consent"}
-          </Badge>
-          <button className={secondaryButtonClass}>{student?.recording_consent_at ? "Withdraw consent" : "I agree"}</button>
         </form>
       </Card>
 

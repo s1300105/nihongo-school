@@ -110,7 +110,7 @@ export async function saveExpression(formData: FormData) {
 export async function saveContentJson(formData: FormData) {
   const s = await requireArea("studio");
   const id = f(formData, "id");
-  const field = z.enum(["body", "practice", "lesson_guide", "comprehension"]).parse(formData.get("field"));
+  const field = z.enum(["body", "practice", "comprehension"]).parse(formData.get("field"));
   let value: unknown;
   try {
     value = JSON.parse(String(formData.get("json")));

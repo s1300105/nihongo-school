@@ -5,7 +5,7 @@ import { requireArea } from "@/lib/auth";
 import { RANKS, rankName } from "@/lib/rank";
 import { saveRequirements } from "./actions";
 
-type Req = { rank: string; min_weeks: number; min_sets: number; min_acquired: number; needs_teacher_ok: boolean; pass_score: number; retake_days: number };
+type Req = { rank: string; min_weeks: number; min_sets: number; min_acquired: number; pass_score: number; retake_days: number };
 
 export default async function RanksPage() {
   const s = await requireArea("studio");
@@ -94,7 +94,7 @@ export default async function RanksPage() {
             const q = req.get(r);
             if (!q) return null;
             return (
-              <form key={r} action={saveRequirements} className="grid items-end gap-2 rounded-xl border border-stone-100 bg-stone-50/60 p-3 text-sm sm:grid-cols-[4rem_repeat(5,minmax(0,1fr))_auto_auto]">
+              <form key={r} action={saveRequirements} className="grid items-end gap-2 rounded-xl border border-stone-100 bg-stone-50/60 p-3 text-sm sm:grid-cols-[4rem_repeat(5,minmax(0,1fr))_auto]">
                 <input type="hidden" name="rank" value={r} />
                 <span className="pb-2.5">
                   <Badge tone="blue">{rankName(r)}</Badge>
@@ -113,9 +113,6 @@ export default async function RanksPage() {
                     <input name={k} type="number" defaultValue={q[k]} disabled={!isAdmin} className={inputClass} />
                   </label>
                 ))}
-                <label className="flex items-center gap-2 pb-2 text-xs text-stone-600">
-                  <input type="checkbox" name="needs_teacher_ok" defaultChecked={q.needs_teacher_ok} disabled={!isAdmin} /> 講師の推薦
-                </label>
                 {isAdmin ? <button className={secondaryButtonClass}>保存</button> : <span />}
               </form>
             );

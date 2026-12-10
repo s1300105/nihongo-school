@@ -1,4 +1,4 @@
-import { GraduationCap, Settings, UserRound, type LucideIcon } from "lucide-react";
+import { Settings, UserRound, type LucideIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { type Seat, SEATS, seatOf } from "@/lib/dev-switch";
 import { safeNext } from "@/lib/safe-next";
@@ -7,8 +7,8 @@ import { switchTo } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const ICON: Record<Seat, LucideIcon> = { student: UserRound, teacher: GraduationCap, admin: Settings };
-const TONE: Record<Seat, string> = { student: "bg-brand", teacher: "bg-sky-600", admin: "bg-stone-800" };
+const ICON: Record<Seat, LucideIcon> = { student: UserRound, admin: Settings };
+const TONE: Record<Seat, string> = { student: "bg-brand", admin: "bg-stone-800" };
 
 /** Development only (DEV_SWITCH=1): the sign-in form is replaced by a choice of accounts. */
 export default async function DevPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {

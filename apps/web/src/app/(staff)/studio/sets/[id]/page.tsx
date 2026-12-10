@@ -143,7 +143,7 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
           ) : null}
           {set.status === "review" ? (
             <>
-              {canApprove ? <StatusButton id={id} status="approved" label="承認する（音声とPDFを作成）" primary /> : <span className="text-sm text-stone-500">主任講師か管理者の承認を待っています。</span>}
+              {canApprove ? <StatusButton id={id} status="approved" label="承認する（音声とPDFを作成）" primary /> : <span className="text-sm text-stone-500">教材の承認者か管理者の承認を待っています。</span>}
               <StatusButton id={id} status="draft" label="下書きに戻す" />
             </>
           ) : null}
@@ -323,7 +323,7 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
           ) : null}
 
           <Card title="JSONで直接編集（上級者向け）">
-            {(["body", "practice", "lesson_guide", "comprehension"] as const).map((field) => (
+            {(["body", "practice", "comprehension"] as const).map((field) => (
               <details key={field} className="mb-2">
                 <summary className="cursor-pointer text-sm">{field}</summary>
                 <form action={saveContentJson} className="mt-2 space-y-2">

@@ -1,6 +1,5 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { isAccepted, normalize, scoreDrill } from "./answers";
 import { isNewCard, review } from "./fsrs";
 import { planForPrice, studentStatusFor, subscriptionStatus, verifyPaddleSignature } from "./paddle";
 import {
@@ -13,24 +12,9 @@ import {
   stepMarker,
   usesExpression,
 } from "./practice/session";
-import { drillOpen, pickToday } from "./review-queue";
 import { canOpen, rolesFromClaims } from "./roles";
 import { sanitizeFurigana } from "./sanitize";
 import { isWeekend, weekStart } from "./week";
-
-describe("answers", () => {
-  it("ignores punctuation, spaces, width and katakana/hiragana", () => {
-    expect(normalize("ここに 荷物を預けてもいいですか。")).toBe(normalize("ここに荷物を預けてもいいですか"));
-    expect(isAccepted("ＯＫです！", ["okです"])).toBe(true);
-    expect(isAccepted("コーヒー", ["こーひー"])).toBe(true);
-    expect(isAccepted("コヒ", ["コーヒー"])).toBe(false);
-    expect(isAccepted("", [""])).toBe(false);
-  });
-  it("scores drills", () => {
-    const items = [{ accepted: ["預けて"] }, { accepted: ["大浴場はどこですか"] }];
-    expect(scoreDrill(["預けて", "大浴場がどこ"], items)).toEqual({ results: [true, false], score: 1 });
-  });
-});
 
 describe("fsrs", () => {
   it("schedules a new card and round-trips through JSON", async () => {
@@ -43,42 +27,6 @@ describe("fsrs", () => {
     expect(second.stability).toBeGreaterThan(first.stability);
     const again = await review(first.fsrs, 1, new Date(first.dueAt));
     expect(again.stability).toBeLessThan(second.stability);
-  });
-});
-
-describe("review queue", () => {
-  const now = new Date("2026-12-07T12:00:00Z");
-  const card = (id: number, isNew: boolean, due = "2026-12-07T00:00:00Z") => ({
-    id: String(id),
-    due_at: due,
-    fsrs: isNew ? {} : { stability: 2, scheduleStatus: "review" },
-  });
-  it("caps at 20 cards and 10 new ones, oldest first", () => {
-    const cards = [
-      ...Array.from({ length: 15 }, (_, i) => card(i, true)),
-      ...Array.from({ length: 15 }, (_, i) => card(100 + i, false, "2026-12-06T00:00:00Z")),
-      card(999, false, "2026-12-08T00:00:00Z"),
-    ];
-    const today = pickToday(cards, now);
-    expect(today).toHaveLength(20);
-    expect(today.filter((c) => Object.keys(c.fsrs).length === 0)).toHaveLength(5);
-    expect(today[0].id).toBe("100");
-    expect(today.find((c) => c.id === "999")).toBeUndefined();
-  });
-  it("counts what was already reviewed today", () => {
-    expect(pickToday([card(1, true), card(2, false)], now, 19, 0)).toHaveLength(1);
-    expect(pickToday([card(1, true)], now, 0, 10)).toHaveLength(0);
-  });
-  it("puts the teacher's picks first, newest pick first", () => {
-    const picked = (id: number, at: string) => ({ ...card(id, false, "2026-12-07T11:00:00Z"), picked_at: at });
-    const today = pickToday([card(1, false, "2026-12-01T00:00:00Z"), picked(2, "2026-12-07T10:00:00Z"), picked(3, "2026-12-07T11:00:00Z")], now);
-    expect(today.map((c) => c.id)).toEqual(["3", "2", "1"]);
-  });
-  it("opens drills for two days", () => {
-    expect(drillOpen("2026-12-07", "2026-12-06")).toBe(false);
-    expect(drillOpen("2026-12-07", "2026-12-07")).toBe(true);
-    expect(drillOpen("2026-12-07", "2026-12-08")).toBe(true);
-    expect(drillOpen("2026-12-07", "2026-12-09")).toBe(false);
   });
 });
 
@@ -155,8 +103,17 @@ describe("misc", () => {
     expect(sanitizeFurigana('<p onclick="x">a < b</p>')).toBe("<p>a &lt; b</p>");
   });
   it("reads roles from claims", () => {
-    expect(rolesFromClaims({ app_roles: ["teacher", "hacker"] })).toEqual(["teacher"]);
+    expect(rolesFromClaims({ app_roles: ["support", "teacher", "hacker"] })).toEqual(["support"]);
     expect(canOpen("studio", ["content_creator"])).toBe(true);
-    expect(canOpen("admin", ["teacher"])).toBe(false);
+    expect(canOpen("admin", ["support"])).toBe(false);
+  });
+});
+
+describe("game", () => {
+  it("words achievement goals for one and for many", async () => {
+    const { describe: say } = await import("./game");
+    expect(say({ description: "Finish {n} lessons", levels: [1, 5], level: 0 })).toBe("Finish 1 lesson");
+    expect(say({ description: "Finish {n} lessons", levels: [1, 5], level: 1 })).toBe("Finish 5 lessons");
+    expect(say({ description: "Finish a league week in the top 3 {n} times", levels: [1, 3], level: 0 })).toBe("Finish a league week in the top 3 once");
   });
 });

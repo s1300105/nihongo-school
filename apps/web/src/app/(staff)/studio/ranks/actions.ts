@@ -20,7 +20,6 @@ export async function saveRequirements(formData: FormData) {
       min_acquired: int(formData.get("min_acquired"), 0, 5000),
       pass_score: int(formData.get("pass_score"), 1, 100),
       retake_days: int(formData.get("retake_days"), 0, 365),
-      needs_teacher_ok: formData.get("needs_teacher_ok") === "on",
       updated_at: new Date().toISOString(),
     })
     .eq("rank", rank);

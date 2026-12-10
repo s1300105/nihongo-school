@@ -15,6 +15,8 @@ RUN=()
   echo "do \$\$ begin execute (select 'truncate ' || string_agg(format('%I.%I', schemaname, tablename), ', ') || ' cascade'"
   echo "  from pg_tables where schemaname in ('public', 'auth')); end \$\$;"
   cat "$HERE/data.sql"
+  # The game history (streaks, this week's league), fresh relative to today.
+  cat "$HERE/game.sql"
 } | "${RUN[@]}" psql -X -q -v ON_ERROR_STOP=1 --single-transaction -h "$DB_TEST_DIR" -p "$DB_TEST_PORT" -U postgres -d postgres >/dev/null
 
 (cd "$HERE/gateway" && npm ci --silent --no-audit --no-fund)

@@ -83,7 +83,7 @@ export default async function Leagues() {
         </Tile>
       ) : (
         <div className="flex flex-col items-center gap-4 py-6">
-          <Mascot pose="think" size={130} float />
+          <Mascot action="think" size={150} />
           <p className="font-bold text-stone-500">Finish a lesson to start this week&apos;s league.</p>
         </div>
       )}

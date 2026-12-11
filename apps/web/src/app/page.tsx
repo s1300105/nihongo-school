@@ -27,7 +27,7 @@ export default function Landing() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-8 pb-20 lg:grid-cols-2 lg:pt-16">
           <div className="flex justify-center">
-            <Mascot pose="wave" size={300} float />
+            <Mascot action="wave" once then="fun" size={340} />
           </div>
           <div className="text-center lg:text-left">
             <h1 className="text-4xl font-black leading-tight text-stone-800 sm:text-5xl">

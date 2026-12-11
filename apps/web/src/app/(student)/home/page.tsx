@@ -22,7 +22,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   if (!student?.level) {
     return (
       <div className="flex flex-col items-center gap-6 py-10 text-center">
-        <Mascot pose="wave" size={160} float />
+        <Mascot action="wave" once size={190} />
         <h1 className="text-3xl font-black">Let&apos;s find your level</h1>
         <p className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-bold text-stone-600">
           <Clock className="size-4" aria-hidden /> 5 min
@@ -50,7 +50,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="mx-auto w-full max-w-xl space-y-8">
         {rank ? <RankHead p={rank} /> : null}
-        {talk ? <MascotSays pose="sad">{talk}</MascotSays> : null}
+        {talk ? <MascotSays action="sad">{talk}</MascotSays> : null}
         <LessonPath units={units} goal={rank ? <FinalStop p={rank} /> : undefined} startTalk={startTalk} />
         <ScrollToNext />
       </div>
@@ -104,7 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         </Tile>
 
         <Tile className="flex items-center gap-3">
-          <Mascot pose={g.practiced_today ? "cheer" : "sleep"} size={64} />
+          <Mascot action={g.practiced_today ? "fun" : "sleep"} size={76} />
           <div>
             <p className="flex items-center gap-1.5 text-lg font-black text-flame">
               <Flame className="size-5" fill={g.practiced_today ? "currentColor" : "none"} aria-hidden /> {g.streak} day streak

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { btn, Cucumber, Ring } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
+import type { KappaAction } from "@/lib/mascot";
 import { play } from "./sound";
 
 function Count({ to, ms = 700 }: { to: number; ms?: number }) {
@@ -38,16 +39,19 @@ function Stat({ label, color, icon, children, delay }: { label: string; color: s
   );
 }
 
+type Screen = "summary" | "streak" | "goal" | "achievements";
+const MOVE: Record<Screen, KappaAction> = { summary: "spinpose", streak: "joy", goal: "twirl", achievements: "mie" };
+
 /**
  * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today), the daily goal
  * (when it was just met) and new achievements, one screen each.
  */
 export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { reward: Reward; accuracy: number | null; seconds: number | null; title: string; exitHref: string }) {
-  const screens = [
+  const screens: Screen[] = [
     "summary",
-    ...(reward.streak > reward.streak_before ? ["streak"] : []),
-    ...(reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal ? ["goal"] : []),
-    ...(reward.achievements.length ? ["achievements"] : []),
+    ...(reward.streak > reward.streak_before ? (["streak"] as const) : []),
+    ...(reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal ? (["goal"] as const) : []),
+    ...(reward.achievements.length ? (["achievements"] as const) : []),
   ];
   const [i, setI] = useState(0);
   const screen = screens[i];
@@ -68,9 +72,10 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
   return (
     <div className="flex min-h-[calc(100dvh-2rem)] flex-col items-center justify-between gap-8 px-4 py-8 text-center">
       <div className="flex flex-1 flex-col items-center justify-center gap-6">
+        {/* One mascot for every screen, so it stays put and changes its move. */}
+        <Mascot action={MOVE[screen]} once then="fun" size={screen === "summary" ? 220 : 160} />
         {screen === "summary" ? (
           <>
-            <Mascot pose="cheer" size={180} className="animate-pop" />
             <h1 className="text-3xl font-black text-xp">{title}</h1>
             <div className="grid w-full max-w-md grid-cols-3 gap-3">
               <Stat label="XP" color="var(--color-xp)" icon={<Zap className="size-6" fill="currentColor" aria-hidden />} delay={100}>
@@ -124,7 +129,6 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
           </>
         ) : (
           <>
-            <Mascot pose="cheer" size={140} className="animate-pop" />
             <h1 className="text-3xl font-black">Achievement unlocked!</h1>
             <ul className="w-full max-w-sm space-y-3">
               {reward.achievements.map((a, n) => (

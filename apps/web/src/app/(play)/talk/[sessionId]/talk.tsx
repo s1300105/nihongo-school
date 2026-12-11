@@ -105,7 +105,7 @@ export function Talk(props: { sessionId: string; title: string; initialMessages:
         <Link href="/home" aria-label="Quit" className="rounded-xl p-1 text-stone-400 hover:bg-stone-100">
           <X className="size-7" strokeWidth={2.6} aria-hidden />
         </Link>
-        <Mascot pose="wave" size={44} />
+        <Mascot action={busy ? "think" : "idle"} size={64} />
         <div className="min-w-0 flex-1">
           <p className="font-black">{MASCOT_NAME}</p>
           <p className="truncate text-sm font-bold text-stone-400">{props.title}</p>
@@ -146,8 +146,7 @@ export function Talk(props: { sessionId: string; title: string; initialMessages:
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 overflow-y-auto px-4 py-4">
         {visible.map((m, i) =>
           m.role === "assistant" ? (
-            <div key={i} className="flex items-end gap-2">
-              <Mascot pose="happy" size={36} className="shrink-0" />
+            <div key={i} className="flex">
               <button
                 type="button"
                 onClick={() => speak(m.content)}

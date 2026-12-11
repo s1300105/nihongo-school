@@ -19,7 +19,7 @@ export default async function PracticeHub() {
   if (!total) {
     return (
       <div className="flex flex-col items-center gap-5 py-12 text-center">
-        <Mascot pose="think" size={150} float />
+        <Mascot action="think" size={170} />
         <h1 className="text-2xl font-black">Nothing to practice yet</h1>
         <p className="max-w-sm font-bold text-stone-500">Phrases from your lessons come here, so you never forget them.</p>
         <Link href="/home" className={btn.green}>
@@ -32,7 +32,7 @@ export default async function PracticeHub() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <Tile className="flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:text-left">
-        <Mascot pose={dueN ? "wave" : "cheer"} size={120} float />
+        <Mascot action={dueN ? "wave" : "fun"} size={140} />
         <div className="flex-1">
           <h1 className="text-2xl font-black">{dueN ? `${dueN} to practice` : "All caught up!"}</h1>
           <p className="mt-1 font-bold text-stone-500">{dueN ? "A quick round keeps them fresh. +1 XP each." : "Practice anyway to earn XP and stay sharp."}</p>
@@ -76,7 +76,7 @@ export default async function PracticeHub() {
           </ul>
         </Tile>
       ) : (
-        <MascotSays pose="happy" size={64}>
+        <MascotSays size={76}>
           Talk with me at the end of each unit, and your fixes show up here.
         </MascotSays>
       )}

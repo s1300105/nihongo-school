@@ -133,7 +133,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Tip
       </p>
-      <MascotSays pose="think" size={88}>
+      <MascotSays action="think" size={96}>
         <span className="jp block text-2xl">{x.tip.pattern}</span>
         <span className="mt-1 block font-semibold text-stone-600">{x.tip.explanation}</span>
       </MascotSays>
@@ -163,7 +163,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   return (
     <div className="space-y-6">
       <Title>{x.label}</Title>
-      <MascotSays pose="happy" size={84}>
+      <MascotSays size={92}>
         <span className="flex items-center gap-3">
           {x.say ? <SpeakButton text={x.say} /> : null}
           <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.prompt}</span>
@@ -284,7 +284,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
   return (
     <div className="space-y-6">
       <Title>Write this in Japanese</Title>
-      <MascotSays pose="think" size={84}>
+      <MascotSays action="think" size={92}>
         <span className="text-xl">{x.en}</span>
       </MascotSays>
       <div className="flex min-h-[3.75rem] flex-wrap gap-2 border-b-2 border-stone-200 pb-3">

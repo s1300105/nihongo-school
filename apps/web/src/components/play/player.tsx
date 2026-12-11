@@ -188,13 +188,14 @@ export function Player({
           result ? (result.right ? "border-transparent bg-kappa-soft" : "border-transparent bg-rose-50") : "border-stone-200 bg-white"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          {result ? (
-            <div className={`flex animate-rise items-center gap-4 ${result.right ? "text-kappa-strong" : "text-rose-600"}`}>
-              <span className={`flex size-14 shrink-0 items-center justify-center rounded-full bg-white`}>
-                {result.right ? <Mascot pose="cheer" size={52} /> : <Mascot pose="sad" size={52} />}
-              </span>
-              <div>
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:py-5">
+          {/* The mascot stays beside the button all lesson and reacts to each answer. */}
+          <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-kappa-strong" : "text-rose-600") : ""}`}>
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white">
+              <Mascot action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
+            </span>
+            {result ? (
+              <div className="animate-rise">
                 <p className="text-2xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
                 {!result.right && result.correct ? (
                   <p className="font-bold">
@@ -203,10 +204,8 @@ export function Player({
                   </p>
                 ) : null}
               </div>
-            </div>
-          ) : (
-            <span className="hidden sm:block" />
-          )}
+            ) : null}
+          </div>
           {saving ? (
             <button type="button" disabled className={`${btn.green} sm:w-48`}>
               Saving…
@@ -245,7 +244,7 @@ export function Player({
       {quit ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Quit">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center">
-            <Mascot pose="sad" size={110} className="mx-auto" />
+            <Mascot action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
             <button type="button" onClick={() => setQuit(false)} className={`${btn.green} mt-5 w-full`}>

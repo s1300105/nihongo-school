@@ -94,7 +94,7 @@ function TalkStop({ u, c, startTalk }: { u: PathUnit; c: Color; startTalk: (form
       panelClass="w-72"
       trigger={
         <span className={`relative flex size-28 items-center justify-center rounded-full ${open ? `${c.soft} ring-4 ring-offset-4` : "bg-stone-100 grayscale"}`} style={open ? { ["--tw-ring-color" as string]: c.ring } : undefined}>
-          <Mascot pose={u.talk.state === "done" ? "cheer" : open ? "wave" : "sleep"} size={92} />
+          <Mascot action={u.talk.state === "done" ? "fun" : open ? "wave" : "sleep"} size={92} />
           <span className={`absolute -right-1 -bottom-1 flex size-9 items-center justify-center rounded-full border-4 border-white ${open ? c.bg : "bg-stone-300"} text-white`}>
             {u.talk.state === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : <MessageCircle className="size-4" strokeWidth={3} aria-hidden />}
           </span>
@@ -190,7 +190,7 @@ export function LessonPath({ units, goal, startTalk }: { units: PathUnit[]; goal
                     {/* The mascot keeps you company beside the path, once per unit. */}
                     {i === 1 && u.items.length > 2 ? (
                       <div className="pointer-events-none absolute" style={{ left: `calc(50% ${shiftOf(x.number - 1) > 0 ? "-" : "+"} 150px)`, marginTop: -70 }} aria-hidden>
-                        <Mascot pose={current ? "happy" : u.state === "done" ? "cheer" : "sleep"} size={88} float={!!current} className={shiftOf(x.number - 1) > 0 ? "" : "-scale-x-100"} />
+                        <Mascot action={current ? "wave" : u.state === "done" ? "fun" : "sleep"} once={!!current} size={96} className={shiftOf(x.number - 1) > 0 ? "" : "-scale-x-100"} />
                       </div>
                     ) : null}
                   </li>

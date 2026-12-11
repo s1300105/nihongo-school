@@ -363,7 +363,7 @@ export function JourneyMap({
           mixer?.update(dt);
         }
         finish.render();
-        raf = requestAnimationFrame(frame);
+        raf = requestAnimationFrame(safeFrame);
         return;
       }
 
@@ -431,9 +431,18 @@ export function JourneyMap({
         el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -100%)`;
         el.style.visibility = q.behind ? "hidden" : "visible";
       });
-      raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(safeFrame);
     };
-    raf = requestAnimationFrame(frame);
+    // A failing frame is reported, and the next one still comes.
+    const safeFrame = (now: number) => {
+      try {
+        frame(now);
+      } catch (e) {
+        console.error("journey map frame failed", e);
+        raf = requestAnimationFrame(safeFrame);
+      }
+    };
+    raf = requestAnimationFrame(safeFrame);
 
     return () => {
       cancelAnimationFrame(raf);

@@ -1,37 +1,395 @@
 {
   "region": "n5",
   "comment": "The N5 region (spring by the river). Map coordinates in metres: x runs left to right, z towards the viewer, y up. The kappa is 1 m tall. Places are put on the road nearest their `at`.",
-  "size": [116, 76],
+  "size": [
+    116,
+    76
+  ],
   "road": [
-    [-56, 12], [-50, 11], [-44, 11.5], [-38, 10], [-32, 7], [-27, 4.5], [-22, 3], [-17, 2.5],
-    [-12, 1.5], [-6, 0.5], [0, -0.5], [6, -1.5], [10, -4], [13, -8], [16, -12], [19, -15.5],
-    [23, -17.5], [27, -16], [30, -11], [32, -5], [35, -1], [40, 0.5], [45, 1], [49, 0], [53, -1.5], [57.5, -2.5]
+    [
+      -56,
+      12
+    ],
+    [
+      -50,
+      11
+    ],
+    [
+      -44,
+      11.5
+    ],
+    [
+      -38,
+      10
+    ],
+    [
+      -32,
+      7
+    ],
+    [
+      -27,
+      4.5
+    ],
+    [
+      -22,
+      3
+    ],
+    [
+      -17,
+      2.5
+    ],
+    [
+      -12,
+      1.5
+    ],
+    [
+      -6,
+      0.5
+    ],
+    [
+      0,
+      -0.5
+    ],
+    [
+      6,
+      -1.5
+    ],
+    [
+      10,
+      -4
+    ],
+    [
+      13,
+      -8
+    ],
+    [
+      16,
+      -12
+    ],
+    [
+      19,
+      -15.5
+    ],
+    [
+      23,
+      -17.5
+    ],
+    [
+      27,
+      -16
+    ],
+    [
+      30,
+      -11
+    ],
+    [
+      32,
+      -5
+    ],
+    [
+      35,
+      -1
+    ],
+    [
+      40,
+      0.5
+    ],
+    [
+      45,
+      1
+    ],
+    [
+      49,
+      0
+    ],
+    [
+      53,
+      -1.5
+    ],
+    [
+      57.5,
+      -2.5
+    ]
   ],
   "river": [
-    [-62, -30], [-50, -24], [-40, -17], [-31, -9], [-24, -3], [-20, 3], [-18, 9], [-13, 15], [-5, 20],
-    [6, 23], [18, 25], [30, 27], [44, 30], [62, 34]
+    [
+      -62,
+      -30
+    ],
+    [
+      -50,
+      -24
+    ],
+    [
+      -40,
+      -17
+    ],
+    [
+      -31,
+      -9
+    ],
+    [
+      -24,
+      -3
+    ],
+    [
+      -20,
+      3
+    ],
+    [
+      -18,
+      9
+    ],
+    [
+      -13,
+      15
+    ],
+    [
+      -5,
+      20
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      30,
+      27
+    ],
+    [
+      44,
+      30
+    ],
+    [
+      62,
+      34
+    ]
   ],
-  "pond": { "at": [-44, 19], "r": 3.4 },
+  "pond": {
+    "at": [
+      -44,
+      19
+    ],
+    "r": 4.6
+  },
   "towns": [
-    { "id": "pond", "name": "Kappa's Pond", "host": "kappa", "at": [-44, 14] },
-    { "id": "market", "name": "Tanuki's Market", "host": "tanuki", "at": [-4, -3] },
-    { "id": "shrine", "name": "Inari Shrine", "host": "kitsune", "at": [21, -20] },
-    { "id": "festival", "name": "Night Festival", "host": "chochin", "at": [41, -3] },
-    { "id": "gate", "name": "Spring Gate", "host": "tengu", "at": [54, -5] }
+    {
+      "id": "pond",
+      "name": "Kappa's Pond",
+      "host": "kappa",
+      "at": [
+        -44,
+        14
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Tanuki's Market",
+      "host": "tanuki",
+      "at": [
+        -4,
+        -3
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "Inari Shrine",
+      "host": "kitsune",
+      "at": [
+        21,
+        -20
+      ]
+    },
+    {
+      "id": "festival",
+      "name": "Night Festival",
+      "host": "chochin",
+      "at": [
+        41,
+        -3
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Spring Gate",
+      "host": "tengu",
+      "at": [
+        54,
+        -5
+      ]
+    }
   ],
   "places": [
-    { "town": "pond", "name": "The stepping stones", "at": [-50, 11] },
-    { "town": "pond", "name": "The little shrine", "at": [-44, 11.5] },
-    { "town": "pond", "name": "The rice fields", "at": [-36, 9] },
-    { "town": "market", "name": "The greengrocer", "at": [-12, 1.5] },
-    { "town": "market", "name": "Tanuki's shop", "at": [-4, 0.2] },
-    { "town": "market", "name": "The tea house", "at": [4, -1.2] },
-    { "town": "shrine", "name": "The thousand torii", "at": [13, -8] },
-    { "town": "shrine", "name": "The fox statues", "at": [21, -17] },
-    { "town": "shrine", "name": "The shrine office", "at": [28, -14] },
-    { "town": "festival", "name": "The lantern street", "at": [36, -0.6] },
-    { "town": "festival", "name": "The game stalls", "at": [42, 0.8] },
-    { "town": "festival", "name": "The dance tower", "at": [47, 0.6] },
-    { "town": "gate", "name": "The gate", "at": [55.5, -2] }
+    {
+      "town": "pond",
+      "name": "The stepping stones",
+      "at": [
+        -50,
+        11
+      ]
+    },
+    {
+      "town": "pond",
+      "name": "The little shrine",
+      "at": [
+        -44,
+        11.5
+      ]
+    },
+    {
+      "town": "pond",
+      "name": "The rice fields",
+      "at": [
+        -36,
+        9
+      ]
+    },
+    {
+      "town": "market",
+      "name": "The greengrocer",
+      "at": [
+        -12,
+        1.5
+      ]
+    },
+    {
+      "town": "market",
+      "name": "Tanuki's shop",
+      "at": [
+        -4,
+        0.2
+      ]
+    },
+    {
+      "town": "market",
+      "name": "The tea house",
+      "at": [
+        4,
+        -1.2
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The thousand torii",
+      "at": [
+        13,
+        -8
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The fox statues",
+      "at": [
+        21,
+        -17
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The shrine office",
+      "at": [
+        28,
+        -14
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The lantern street",
+      "at": [
+        36,
+        -0.6
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The game stalls",
+      "at": [
+        42,
+        0.8
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The dance tower",
+      "at": [
+        47,
+        0.6
+      ]
+    },
+    {
+      "town": "gate",
+      "name": "The gate",
+      "at": [
+        55.5,
+        -2
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "pond",
+      "at": [
+        -45,
+        19
+      ],
+      "r": 16,
+      "ground": [
+        "#76aa58",
+        "#5a9446"
+      ]
+    },
+    {
+      "id": "market",
+      "at": [
+        -4,
+        -1
+      ],
+      "r": 14,
+      "ground": [
+        "#c3c79b",
+        "#b1b98a"
+      ]
+    },
+    {
+      "id": "shrine",
+      "at": [
+        21,
+        -20
+      ],
+      "r": 15,
+      "ground": [
+        "#5f8a4c",
+        "#4c763f"
+      ],
+      "hill": 3.2
+    },
+    {
+      "id": "festival",
+      "at": [
+        42,
+        -2
+      ],
+      "r": 12,
+      "ground": [
+        "#d0bb8e",
+        "#c0a97c"
+      ]
+    },
+    {
+      "id": "gate",
+      "at": [
+        54,
+        -3
+      ],
+      "r": 10,
+      "ground": [
+        "#bcc68a",
+        "#a9b678"
+      ]
+    }
   ]
 }

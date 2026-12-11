@@ -9,5 +9,5 @@ python="${BPY_PYTHON:-python}"
 raw="$(mktemp -d)/${region}.glb"
 "$python" tools/world/build.py "tools/world/${region}.json" "$raw" ${2:+"$2"}
 mv "${raw%.glb}-path.json" "apps/web/public/world/${region}-path.json"
-npx --yes @gltf-transform/cli@4 meshopt "$raw" "apps/web/public/world/${region}.glb"
+${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4} meshopt "$raw" "apps/web/public/world/${region}.glb"
 ls -l "apps/web/public/world/${region}.glb" "apps/web/public/world/${region}-path.json"

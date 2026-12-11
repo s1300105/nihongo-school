@@ -246,6 +246,7 @@ def test_practice_summary_updates_mastery_and_patterns(db, sql, ctx, client):
     assert sql("select status from public.student_items where item_id = %s", (expr,))[0]["status"] == "acquired"
     assert sql("select label, occurrences from public.mistake_patterns")[0] == {"label": "Particles", "occurrences": 3}
 
+
 def test_retention_purge_and_data_requests(db, sql, ctx):
     t = setup_set(sql)
     ctx.storage.upload("practice-audio", "old.webm", b"x", "audio/webm")

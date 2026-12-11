@@ -202,6 +202,7 @@ DIARY = {
     "try_next": ["〜てもいいですか"],
 }
 
+
 def review_pack() -> dict:
     ex = [{"ja": f"例文{i}です。", "en": f"Example {i}."} for i in range(3)]
     return {

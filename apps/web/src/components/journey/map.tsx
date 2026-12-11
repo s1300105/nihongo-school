@@ -17,7 +17,7 @@ type Region = {
   size: [number, number];
 };
 
-const SKY = "#dff1ff";
+const SKY = "#e6f0ea"; // a soft spring haze
 const WALK_SPEED = 1.7; // metres a second
 const KAPPA_HEIGHT = 2.6; // how tall the kappa looks in the world, in metres (larger than life, like a game piece)
 // The kappa's Rive artboard is 480 × 390 with its feet at (240, 352); drawn 150 px wide here.
@@ -63,17 +63,17 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
+    renderer.toneMappingExposure = 1.1;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(SKY);
     scene.fog = new THREE.Fog(SKY, 50, 120);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 300);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x9ccf86, 1.7));
-    const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
-    sun.position.set(-18, 34, 22);
+    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.55));
+    const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
+    sun.position.set(-24, 26, 18);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 28, bottom: -28, near: 1, far: 100 });
@@ -85,9 +85,11 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
-        mesh.castShadow = true;
+        const mats = [mesh.material].flat() as THREE.MeshStandardMaterial[];
+        // Water is flat: it would only shadow itself (a speckle), so it only takes shadows.
+        mesh.castShadow = !mats.some((m) => m.name === "water");
         mesh.receiveShadow = true;
-        for (const m of [mesh.material].flat() as THREE.MeshStandardMaterial[]) {
+        for (const m of mats) {
           if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
           if (m.name === "water") Object.assign(m, { roughness: 0.08, metalness: 0.1 });
         }

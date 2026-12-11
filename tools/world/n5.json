@@ -167,22 +167,22 @@
   "places": [
     {
       "town": "pond",
-      "name": "The riverbank",
+      "name": "The stepping stones",
       "t": 0.04
     },
     {
       "town": "pond",
-      "name": "The jetty",
+      "name": "The little shrine",
       "t": 0.09
     },
     {
       "town": "pond",
-      "name": "Kappa's hut",
+      "name": "The farmhouse",
       "t": 0.14
     },
     {
       "town": "market",
-      "name": "The vegetable stall",
+      "name": "The greengrocer",
       "t": 0.28
     },
     {

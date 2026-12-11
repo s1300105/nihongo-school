@@ -34,7 +34,7 @@ const noSubscribe = () => () => {};
 
 /** Which character, with the moves it has: the kappa can also walk, the yokai cannot. */
 type Who =
-  | { character?: "kappa"; action?: KappaAction; then?: KappaAction }
+  | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
   | { character: YokaiId; action?: YokaiAction; then?: YokaiAction };
 type MascotProps = Who & { once?: boolean; size?: number; className?: string };
 

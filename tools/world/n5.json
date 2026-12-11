@@ -1,0 +1,241 @@
+{
+  "region": "n5",
+  "comment": "The N5 region (spring by the river). Map coordinates in metres: x runs left to right, z towards the viewer, y up. The kappa is 1 m tall.",
+  "size": [
+    64,
+    40
+  ],
+  "road": [
+    [
+      -28,
+      6
+    ],
+    [
+      -24,
+      4.5
+    ],
+    [
+      -19,
+      3
+    ],
+    [
+      -14,
+      2.5
+    ],
+    [
+      -10,
+      0.5
+    ],
+    [
+      -7,
+      -2
+    ],
+    [
+      -3,
+      -3.5
+    ],
+    [
+      1,
+      -4.5
+    ],
+    [
+      5,
+      -6
+    ],
+    [
+      9,
+      -5.5
+    ],
+    [
+      12,
+      -2.5
+    ],
+    [
+      15,
+      0.5
+    ],
+    [
+      18,
+      1.5
+    ],
+    [
+      21,
+      0.5
+    ],
+    [
+      24,
+      -1.5
+    ],
+    [
+      27.5,
+      -2.5
+    ]
+  ],
+  "river": [
+    [
+      -33,
+      -13
+    ],
+    [
+      -25,
+      -9
+    ],
+    [
+      -19,
+      -5
+    ],
+    [
+      -15,
+      -1
+    ],
+    [
+      -14,
+      3
+    ],
+    [
+      -11,
+      7
+    ],
+    [
+      -4,
+      9.5
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      33,
+      15
+    ]
+  ],
+  "towns": [
+    {
+      "id": "pond",
+      "name": "Kappa's Pond",
+      "host": "kappa",
+      "at": [
+        -22,
+        5.5
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Tanuki's Market",
+      "host": "tanuki",
+      "at": [
+        -7,
+        -2
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "Inari Shrine",
+      "host": "kitsune",
+      "at": [
+        6,
+        -6.5
+      ]
+    },
+    {
+      "id": "festival",
+      "name": "Night Festival",
+      "host": "chochin",
+      "at": [
+        17.5,
+        1.5
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Spring Gate",
+      "host": "tengu",
+      "at": [
+        26,
+        -2.5
+      ]
+    }
+  ],
+  "places": [
+    {
+      "town": "pond",
+      "name": "The riverbank",
+      "t": 0.04
+    },
+    {
+      "town": "pond",
+      "name": "The jetty",
+      "t": 0.09
+    },
+    {
+      "town": "pond",
+      "name": "Kappa's hut",
+      "t": 0.14
+    },
+    {
+      "town": "market",
+      "name": "The vegetable stall",
+      "t": 0.28
+    },
+    {
+      "town": "market",
+      "name": "Tanuki's shop",
+      "t": 0.33
+    },
+    {
+      "town": "market",
+      "name": "The tea house",
+      "t": 0.38
+    },
+    {
+      "town": "shrine",
+      "name": "The first torii",
+      "t": 0.5
+    },
+    {
+      "town": "shrine",
+      "name": "The fox statues",
+      "t": 0.55
+    },
+    {
+      "town": "shrine",
+      "name": "The shrine office",
+      "t": 0.6
+    },
+    {
+      "town": "festival",
+      "name": "The lantern street",
+      "t": 0.72
+    },
+    {
+      "town": "festival",
+      "name": "The game stalls",
+      "t": 0.77
+    },
+    {
+      "town": "festival",
+      "name": "The dance tower",
+      "t": 0.82
+    },
+    {
+      "town": "gate",
+      "name": "The gate",
+      "t": 0.97
+    }
+  ],
+  "pond": {
+    "at": [
+      -22,
+      9.5
+    ],
+    "r": 2.4
+  }
+}

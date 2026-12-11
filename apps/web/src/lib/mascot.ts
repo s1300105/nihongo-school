@@ -25,7 +25,8 @@ export type YokaiAction = Exclude<KappaAction, "walk">;
 export const YOKAI_ACTIONS = KAPPA_ACTIONS.filter((a): a is YokaiAction => a !== "walk");
 
 export type YokaiId = "chochin" | "tengu" | "tanuki" | "kitsune";
-export type CharacterId = "kappa" | YokaiId;
+/** "kappa-side" is the kappa seen from the side, the one that walks along the journey map. */
+export type CharacterId = "kappa" | "kappa-side" | YokaiId;
 
 type Character = { name: string; artboard: string; machine: string; still: string };
 const character = (name: string, artboard: string, id: CharacterId): Character => ({
@@ -37,6 +38,7 @@ const character = (name: string, artboard: string, id: CharacterId): Character =
 });
 export const CHARACTERS: Record<CharacterId, Character> = {
   kappa: character(MASCOT_NAME, "KappaFront", "kappa"),
+  "kappa-side": character(MASCOT_NAME, "Kappa", "kappa-side"),
   chochin: character("Chochin", "Chochin", "chochin"),
   tengu: character("Tengu", "Tengu", "tengu"),
   tanuki: character("Tanuki", "Tanuki", "tanuki"),

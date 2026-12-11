@@ -18,16 +18,6 @@ export async function saveProfile(formData: FormData) {
   revalidatePath("/account");
 }
 
-export async function setRecordingConsent(formData: FormData) {
-  const s = await requireSession();
-  const consent = formData.get("consent") === "yes";
-  await s.supabase
-    .from("students")
-    .update({ recording_consent_at: consent ? new Date().toISOString() : null })
-    .eq("id", s.userId);
-  revalidatePath("/account");
-}
-
 export async function requestData(formData: FormData) {
   const s = await requireSession();
   const kind = formData.get("kind") === "delete" ? "delete" : "export";

@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 import { adminClient, enqueue } from "@/lib/server/admin";
 
 /**
- * Ends the session, opens the set's review (a card per expression) and queues the summary.
+ * Ends the talk, opens the set's review (a card per expression), queues the summary and returns the reward.
  * The cards are made here too, so review does not wait for the worker; it adds them the same way and skips
  * those that exist.
  */
@@ -19,7 +19,9 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
   }
   await openReview(db, s.userId, session.set_id as string);
   await enqueue("practice.summarize", { session_id: id }, `practice.summarize:${id}`);
-  return NextResponse.json({ ok: true });
+  // The reward (XP, cucumbers) is decided in the database, with the student's own client.
+  const { data: reward } = await s.supabase.rpc("finish_chat", { p_session: id });
+  return NextResponse.json({ ok: true, reward });
 }
 
 async function openReview(db: ReturnType<typeof adminClient>, studentId: string, setId: string) {

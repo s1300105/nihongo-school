@@ -1,0 +1,138 @@
+/**
+ * Turns a set into the exercises of one lesson part. Pure and seeded: the same set, part and seed give the
+ * same lesson, so the page and the tests agree.
+ *
+ * Part 1 teaches phrases 1–4, part 2 phrases 5–8, part 3 the story (the dialogue) and its sentences.
+ * A first play introduces each new phrase before asking about it; a replay asks only.
+ */
+import { plain } from "./tiles";
+
+export type Phrase = { position: number; expression: string; reading: string; meaning: string; exampleJa: string; exampleEn: string };
+export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
+/** A sentence to build, with its tiles (from the server's tokenizer) and other accepted answers. */
+export type Sentence = { en: string; ja: string; tiles: string[]; accepted: string[]; position: number | null };
+export type Tip = { pattern: string; explanation: string; examples: { ja: string; en: string }[] };
+export type LessonSource = { phrases: Phrase[]; lines: Line[]; sentences: Sentence[]; tip: Tip | null };
+
+export type Exercise =
+  | { kind: "intro"; phrase: Phrase }
+  | { kind: "story"; lines: Line[] }
+  | { kind: "tip"; tip: Tip }
+  | { kind: "choice"; label: string; prompt: string; promptJa: boolean; say?: string; options: string[]; optionsJa: boolean; answer: number }
+  | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
+  | { kind: "match"; pairs: { ja: string; en: string }[] }
+  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[] };
+
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build"]);
+export const isGraded = (e: Exercise) => GRADED.has(e.kind);
+
+export const PARTS = [1, 2, 3] as const;
+export type Part = (typeof PARTS)[number];
+export const PART_LABEL: Record<Part, string> = { 1: "New phrases", 2: "More phrases", 3: "The story" };
+
+/** A small seeded random generator (mulberry32). */
+export function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function shuffle<T>(items: readonly T[], rand: () => number): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** The right answer among up to three others from `pool` (distinct, never equal to the answer). */
+function withDistractors(answer: string, pool: readonly string[], rand: () => number, n = 3) {
+  const others = shuffle(
+    [...new Set(pool.filter((p) => plain(p) !== plain(answer)))],
+    rand,
+  ).slice(0, n);
+  const options = shuffle([answer, ...others], rand);
+  return { options, answer: options.indexOf(answer) };
+}
+
+const phrasesOf = (src: LessonSource, part: Part) =>
+  part === 3 ? src.phrases : src.phrases.filter((p) => p.position > (part - 1) * 4 && p.position <= part * 4);
+
+function meaningQuestion(p: Phrase, src: LessonSource, rand: () => number): Exercise {
+  const { options, answer } = withDistractors(p.meaning, src.phrases.map((x) => x.meaning), rand);
+  return { kind: "choice", label: "What does this mean?", prompt: p.expression, promptJa: true, say: p.expression, options, optionsJa: false, answer };
+}
+
+function phraseQuestion(p: Phrase, src: LessonSource, rand: () => number): Exercise {
+  const { options, answer } = withDistractors(p.expression, src.phrases.map((x) => x.expression), rand);
+  return { kind: "choice", label: "How do you say this?", prompt: p.meaning, promptJa: false, options, optionsJa: true, answer };
+}
+
+function listenQuestion(p: Phrase, src: LessonSource, rand: () => number): Exercise {
+  const { options, answer } = withDistractors(p.expression, src.phrases.map((x) => x.expression), rand);
+  return { kind: "listen", say: p.expression, options, answer, meaning: p.meaning };
+}
+
+function buildQuestion(s: Sentence, src: LessonSource, rand: () => number): Exercise {
+  // Two or three extra tiles from other sentences make it a real choice.
+  const own = new Set(s.tiles.map(plain));
+  const spare = shuffle(
+    [...new Set(src.sentences.filter((o) => o !== s).flatMap((o) => o.tiles))].filter((t) => !own.has(plain(t))),
+    rand,
+  ).slice(0, Math.min(3, Math.max(2, Math.ceil(s.tiles.length / 2))));
+  return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...spare], rand), answer: s.ja, accepted: [s.ja, ...s.accepted] };
+}
+
+function lineQuestion(l: Line, src: LessonSource, rand: () => number): Exercise {
+  const { options, answer } = withDistractors(l.en, src.lines.map((x) => x.en), rand);
+  return { kind: "choice", label: `What does ${l.name} say?`, prompt: l.ja, promptJa: true, say: l.ja, options, optionsJa: false, answer };
+}
+
+/** The exercises of one part. */
+export function buildLesson(src: LessonSource, part: Part, opts: { firstTime: boolean; seed: number }): Exercise[] {
+  const rand = rng(opts.seed * 31 + part);
+  const out: Exercise[] = [];
+  const mine = phrasesOf(src, part);
+  if (part !== 3) {
+    // Teach two, ask about them, teach two more, ask; then a match, something to hear and a sentence.
+    mine.forEach((p, i) => {
+      if (opts.firstTime) out.push({ kind: "intro", phrase: p });
+      out.push(i % 2 === 0 ? meaningQuestion(p, src, rand) : phraseQuestion(p, src, rand));
+    });
+    if (mine.length >= 2) out.push({ kind: "match", pairs: shuffle(mine, rand).map((p) => ({ ja: p.expression, en: p.meaning })) });
+    const heard = shuffle(mine, rand)[0];
+    if (heard) out.push(listenQuestion(heard, src, rand));
+    const sentences = src.sentences.filter((s) => s.position != null && mine.some((p) => p.position === s.position));
+    for (const s of shuffle(sentences, rand).slice(0, 2)) out.push(buildQuestion(s, src, rand));
+    if (!opts.firstTime) {
+      // Replays mix in the other way round, so each phrase is asked both ways over time.
+      for (const p of shuffle(mine, rand).slice(0, 2)) out.splice(1 + Math.floor(rand() * out.length), 0, phraseQuestion(p, src, rand));
+    }
+    return out;
+  }
+  // Part 3: the story, then questions on its lines and sentences across the whole set.
+  if (src.lines.length) out.push({ kind: "story", lines: src.lines });
+  for (const l of shuffle(src.lines.filter((x) => x.ja.length <= 40), rand).slice(0, 2)) out.push(lineQuestion(l, src, rand));
+  if (src.tip && opts.firstTime) out.push({ kind: "tip", tip: src.tip });
+  for (const s of shuffle(src.sentences, rand).slice(0, 3)) out.push(buildQuestion(s, src, rand));
+  const mixed = shuffle(src.phrases, rand);
+  if (mixed[0]) out.push(phraseQuestion(mixed[0], src, rand));
+  if (mixed[1]) out.push(listenQuestion(mixed[1], src, rand));
+  if (mixed.length >= 4) out.push({ kind: "match", pairs: mixed.slice(2, 6).map((p) => ({ ja: p.expression, en: p.meaning })) });
+  return out;
+}
+
+/** Is this tile answer right? Compared without spaces and punctuation, against every accepted sentence. */
+export function buildIsRight(chosen: readonly string[], accepted: readonly string[]): boolean {
+  const said = plain(chosen.join(""));
+  return said !== "" && accepted.some((a) => plain(a) === said);
+}
+
+/** XP shown before the server confirms it (the server decides): 10, +5 without a slip. */
+export const lessonXp = (correct: number, total: number) => 10 + (total > 0 && correct === total ? 5 : 0);

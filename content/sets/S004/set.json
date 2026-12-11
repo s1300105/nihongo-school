@@ -65,18 +65,5 @@
       { "title_en": "Moving in", "situation_en": "You move into a share house and ask the manager about the rules.", "ai_role": "share house manager", "learner_role": "new resident", "goal_en": "Ask what you may and may not do", "opening_ja": "ようこそ。じゃあ、家の中を案内しますね。", "checklist_positions": [2, 5, 8] },
       { "title_en": "The wrong day", "situation_en": "A housemate says you put the rubbish out on the wrong day.", "ai_role": "housemate", "learner_role": "you", "goal_en": "Apologise and ask about the rubbish days", "opening_ja": "あの、ちょっといいですか。ごみのことなんですけど…。", "checklist_positions": [6, 7, 8] }
     ]
-  },
-  "lesson_guide": {
-    "variation_cards": [
-      { "situation_en": "You want to leave a bike in the hallway.", "model_exchange_ja": "A：ここに自転車を置いてもいいですか。\nB：すみません、ろうかに置いてはいけません。外にお願いします。" },
-      { "situation_en": "A friend wants to stay the night.", "model_exchange_ja": "A：今晩、友達が泊まってもいいですか。\nB：ごめんなさい、それはだめです。" },
-      { "situation_en": "You ask about plastic bottles.", "model_exchange_ja": "A：ペットボトルはいつ出しますか。\nB：水曜日です。ふたは取ってください。" }
-    ],
-    "questions": [
-      { "kind": "content", "question_ja": "友達は泊まってもいいですか。", "model_answer_ja": "いいえ、泊まってはいけません。" },
-      { "kind": "personal", "question_ja": "あなたの家には、どんなルールがありますか。", "model_answer_ja": "夜十時から、せんたくをしてはいけません。" },
-      { "kind": "experience", "question_ja": "ごみの出し方で困ったことがありますか。", "model_answer_ja": "はい、日本に来たとき、分け方がわかりませんでした。" },
-      { "kind": "opinion", "question_ja": "シェアハウスに住みたいと思いますか。", "model_answer_ja": "はい、友達ができるからです。でも、ルールが多いのは大変です。" }
-    ]
   }
 }

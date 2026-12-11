@@ -4,10 +4,10 @@ import { Badge, Card, Empty, fieldClass, PageHeader, Reveal, secondaryButtonClas
 import { requireArea } from "@/lib/auth";
 import { limits } from "@/lib/env";
 import { LEVEL_ATTRIBUTION } from "@/lib/levels/sources";
-import { grantRole, importLevels, retryJob, revokeRole, updatePayout, updateTeacher } from "./actions";
+import { grantRole, importLevels, retryJob, revokeRole } from "./actions";
 
-const ROLES = ["teacher", "lead_teacher", "content_creator", "support", "admin"] as const;
-const ROLE_JA: Record<string, string> = { student: "生徒", teacher: "講師", lead_teacher: "主任講師", content_creator: "教材作成", support: "サポート", admin: "管理者" };
+const ROLES = ["lead_teacher", "content_creator", "support", "admin"] as const;
+const ROLE_JA: Record<string, string> = { student: "生徒", lead_teacher: "教材の承認", content_creator: "教材作成", support: "サポート", admin: "管理者" };
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
@@ -16,13 +16,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const dayStart = new Date(now);
   dayStart.setUTCHours(0, 0, 0, 0);
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const [{ data: calls }, { data: failed }, { data: queued }, { data: roles }, { data: payouts }, { data: teachers }, { data: billing }] = await Promise.all([
+  const [{ data: calls }, { data: failed }, { data: queued }, { data: roles }, { data: billing }] = await Promise.all([
     s.supabase.from("ai_calls").select("job_type, cost_usd, created_at").gte("created_at", monthStart.toISOString()).limit(20000),
     s.supabase.from("jobs").select("id, type, attempts, last_error, finished_at, payload").eq("status", "failed").order("finished_at", { ascending: false }).limit(30),
     s.supabase.from("jobs").select("type, status").in("status", ["queued", "running"]).limit(1000),
     s.supabase.from("user_roles").select("user_id, role").neq("role", "student"),
-    s.supabase.from("teacher_payouts").select("id, teacher_id, month, lessons_count, amount_jpy, status").neq("status", "paid").order("month"),
-    s.supabase.from("teachers").select("id, status, rate_group_jpy, rate_private_jpy"),
     s.supabase.from("billing_events").select("provider_event_id, type, error, received_at").not("error", "is", null).order("received_at", { ascending: false }).limit(10),
   ]);
   const levelCount = async (table: string, source: string) =>
@@ -32,7 +30,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     levelCount("kanji", "jlpt-waller"),
     levelCount("grammar", "wikibooks-jlpt"),
   ]);
-  const peopleIds = [...new Set([...(roles ?? []).map((r) => r.user_id), ...(teachers ?? []).map((t) => t.id)])];
+  const peopleIds = [...new Set((roles ?? []).map((r) => r.user_id))];
   const { data: people } = peopleIds.length ? await s.supabase.from("profiles").select("id, display_name").in("id", peopleIds) : { data: [] };
   const name = (id: string) => people?.find((p) => p.id === id)?.display_name || id.slice(0, 8);
   const { data: found } = q
@@ -185,58 +183,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </Reveal>
       </Card>
 
-      <Card title="講師の契約">
-        <ul className="divide-y divide-stone-100">
-          {(teachers ?? []).map((t) => (
-            <li key={t.id}>
-              <form action={updateTeacher} className="flex flex-wrap items-center gap-3 py-3 text-sm">
-                <input type="hidden" name="id" value={t.id} />
-                <span className="w-36 font-medium">{name(t.id)}</span>
-                <select name="status" defaultValue={t.status} className={`${fieldClass} w-28`} aria-label="状態">
-                  <option value="training">研修中</option>
-                  <option value="active">稼働中</option>
-                  <option value="inactive">停止</option>
-                </select>
-                <label className="flex items-center gap-1.5 whitespace-nowrap text-stone-500">
-                  グループ ¥
-                  <input name="rateGroup" type="number" defaultValue={t.rate_group_jpy} className={`${fieldClass} w-24`} />
-                </label>
-                <label className="flex items-center gap-1.5 whitespace-nowrap text-stone-500">
-                  個人 ¥
-                  <input name="ratePrivate" type="number" defaultValue={t.rate_private_jpy} className={`${fieldClass} w-24`} />
-                </label>
-                <button className={secondaryButtonClass}>保存</button>
-              </form>
-            </li>
-          ))}
-        </ul>
-      </Card>
-
-      <Card title="講師への支払い">
-        {(payouts ?? []).length === 0 ? (
-          <Empty>未払いはありません。</Empty>
-        ) : (
-          <table className="data-table">
-            <tbody>
-              {(payouts ?? []).map((p) => (
-                <tr key={p.id}>
-                  <td className="py-1">{p.month.slice(0, 7)}</td>
-                  <td>{name(p.teacher_id)}</td>
-                  <td>{p.lessons_count}回</td>
-                  <td>¥{p.amount_jpy.toLocaleString()}</td>
-                  <td>
-                    <form action={updatePayout}>
-                      <input type="hidden" name="id" value={p.id} />
-                      <input type="hidden" name="status" value={p.status === "calculated" ? "approved" : "paid"} />
-                      <button className={secondaryButtonClass}>{p.status === "calculated" ? "確定する" : "支払済みにする"}</button>
-                    </form>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </Card>
 
       {(billing ?? []).length ? (
         <Card title="処理に失敗した決済イベント">

@@ -6,7 +6,6 @@ create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
 insert into ids values
   ('creator', tests.create_user('creator', '{content_creator}')),
-  ('t1',      tests.create_user('t1', '{teacher}')),
   ('a',       tests.create_user('a'));
 
 insert into public.vocab (surface, reading, lemma, jlpt, source, variants, common) values

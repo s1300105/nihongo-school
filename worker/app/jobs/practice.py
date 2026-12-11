@@ -7,6 +7,7 @@ from ..prompts import load_prompt
 from ..pseudonym import Pseudonymizer
 from ..runtime import Context, job
 from .common import LEVEL_LABEL, expressions_block, require
+from .mastery import update_mastery, update_patterns
 
 
 def _student_name(conn, student_id) -> str:
@@ -115,11 +116,12 @@ def summarize(ctx: Context, payload: dict) -> None:
         )
         record_correct_uses(conn, s["student_id"], s["set_id"], [n for n in summary["used_expressions"] if 1 <= n <= 8])
         make_review_cards(conn, s["student_id"], s["set_id"], exprs, summary["mistakes"], ids)
+        update_mastery(conn, s["student_id"])
+        update_patterns(conn, s["student_id"])
 
 
 def make_review_cards(conn, student_id, set_id, exprs: list[dict], mistakes: list[dict], mistake_ids: list) -> None:
-    """After practice the set's review opens: a card per expression and one per mistake the AI corrected.
-    (Lessons come once per unit now, so review cannot wait for them.)"""
+    """After practice the set's review opens: a card per expression and one per mistake the AI corrected."""
     for e in exprs:
         conn.execute(
             """insert into public.cards (student_id, kind, set_id, expression_position, front, back, due_at)

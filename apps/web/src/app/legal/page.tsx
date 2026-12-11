@@ -10,14 +10,14 @@ export default function LegalPage() {
       <section>
         <h2 className="text-lg font-semibold">What we collect</h2>
         <p>
-          Your name, email, time zone, your study activity (prep, AI practice, reviews) and, only with your consent, audio
-          recordings of group lessons. Recordings are deleted after 30 days; transcripts after 180 days.
+          Your name, email, time zone and your study activity (lessons, practice, talks, XP and league results). Your first name
+          and last initial are shown to the learners in your weekly league.
         </p>
       </section>
       <section>
         <h2 className="text-lg font-semibold">AI processing</h2>
         <p>
-          Practice conversations and lesson transcripts are processed by an AI provider to give feedback. Names are replaced by
+          Talks with the mascot are processed by an AI provider to reply and give feedback. Names are replaced by
           labels before they are sent. Provider data is not used to train models.
         </p>
       </section>

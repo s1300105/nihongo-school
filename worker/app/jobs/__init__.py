@@ -1,3 +1,3 @@
 """Importing this package registers every job handler."""
 
-from . import lessons, ops, practice, reports, sets  # noqa: F401
+from . import ops, practice, sets  # noqa: F401

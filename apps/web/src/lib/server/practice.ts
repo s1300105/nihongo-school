@@ -118,15 +118,21 @@ export async function weakExpressions(studentId: string, currentSetId: string): 
   return out;
 }
 
-export async function createSession(studentId: string, setId: string, knownPositions: number[], recall: Recall[]) {
+/**
+ * Starts a talk. With `unitId` it is the talk at the end of that unit (on the set given, usually the unit's
+ * last); those are limited only by the daily AI budget.
+ */
+export async function createSession(studentId: string, setId: string, knownPositions: number[], recall: Recall[], unitId: string | null = null) {
   const db = adminClient();
-  const { count } = await db
-    .from("practice_sessions")
-    .select("id", { count: "exact", head: true })
-    .eq("student_id", studentId)
-    .eq("set_id", setId);
-  if ((count ?? 0) >= limits.practiceSessionsPerSet()) {
-    throw new PracticeError("You've used all practice sessions for this set.", 429);
+  if (!unitId) {
+    const { count } = await db
+      .from("practice_sessions")
+      .select("id", { count: "exact", head: true })
+      .eq("student_id", studentId)
+      .eq("set_id", setId);
+    if ((count ?? 0) >= limits.practiceSessionsPerSet()) {
+      throw new PracticeError("You've used all practice sessions for this set.", 429);
+    }
   }
   const context: PracticeContext = {
     recall_positions: chooseRecall(recall, knownPositions),
@@ -136,7 +142,7 @@ export async function createSession(studentId: string, setId: string, knownPosit
   const prompt = await loadChatPrompt();
   const { data, error } = await db
     .from("practice_sessions")
-    .insert({ student_id: studentId, set_id: setId, context, prompt_version: prompt.version })
+    .insert({ student_id: studentId, set_id: setId, unit_id: unitId, context, prompt_version: prompt.version })
     .select("id")
     .single();
   if (error) throw error;

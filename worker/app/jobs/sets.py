@@ -89,12 +89,11 @@ def save_generated(ctx: Context, s: dict, data: dict, prompt_version: str) -> No
         raise PermanentError(f"expected 8 expressions, got {len(expressions)}")
     with transaction(ctx.db) as conn:
         conn.execute(
-            """insert into public.set_contents (set_id, body, translation_en, intro_en, comprehension, practice,
-                 lesson_guide, checks)
-               values (%s, %s, %s, %s, %s, %s, %s, %s)
+            """insert into public.set_contents (set_id, body, translation_en, intro_en, comprehension, practice, checks)
+               values (%s, %s, %s, %s, %s, %s, %s)
                on conflict (set_id) do update set body = excluded.body, translation_en = excluded.translation_en,
                  intro_en = excluded.intro_en, comprehension = excluded.comprehension,
-                 practice = excluded.practice, lesson_guide = excluded.lesson_guide, checks = excluded.checks,
+                 practice = excluded.practice, checks = excluded.checks,
                  body_furigana_html = null""",
             (
                 set_id,
@@ -103,7 +102,6 @@ def save_generated(ctx: Context, s: dict, data: dict, prompt_version: str) -> No
                 data["intro_en"],
                 Jsonb(data["comprehension"]),
                 Jsonb(data["practice"]),
-                Jsonb(data["lesson_guide"]),
                 Jsonb({"uncertain": data.get("uncertain", [])}),
             ),
         )

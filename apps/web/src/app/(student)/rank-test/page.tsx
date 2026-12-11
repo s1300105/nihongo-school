@@ -6,7 +6,7 @@ import { requireSession } from "@/lib/auth";
 import { rankName, testState } from "@/lib/rank";
 import { loadRankProgress } from "@/lib/server/rank";
 import { startRankTest } from "./actions";
-import { RankTile } from "../roadmap/rank-view";
+import { RankTile } from "@/components/game/rank";
 import { type Question, TestForm } from "./test-form";
 
 export default async function RankTestPage() {

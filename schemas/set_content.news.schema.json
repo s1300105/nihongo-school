@@ -253,66 +253,6 @@
       ],
       "additionalProperties": false
     },
-    "lesson_guide": {
-      "type": "object",
-      "properties": {
-        "variation_cards": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "situation_en": {
-                "type": "string"
-              },
-              "model_exchange_ja": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "situation_en",
-              "model_exchange_ja"
-            ],
-            "additionalProperties": false
-          },
-          "description": "Dialogue sets: 3 cards; news sets: empty"
-        },
-        "questions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "kind": {
-                "type": "string",
-                "enum": [
-                  "content",
-                  "personal",
-                  "opinion",
-                  "experience"
-                ]
-              },
-              "question_ja": {
-                "type": "string"
-              },
-              "model_answer_ja": {
-                "type": "string",
-                "description": "Short model answer at the learner's level"
-              }
-            },
-            "required": [
-              "kind",
-              "question_ja",
-              "model_answer_ja"
-            ],
-            "additionalProperties": false
-          }
-        }
-      },
-      "required": [
-        "variation_cards",
-        "questions"
-      ],
-      "additionalProperties": false
-    },
     "uncertain": {
       "type": "array",
       "items": {
@@ -331,7 +271,6 @@
     "grammar",
     "comprehension",
     "practice",
-    "lesson_guide",
     "uncertain"
   ],
   "additionalProperties": false

@@ -4,8 +4,7 @@ import {
   ArrowLeftRight,
   BookOpen,
   ChartLine,
-  ClipboardCheck,
-  GraduationCap,
+  Dumbbell,
   House,
   Layers,
   LogOut,
@@ -13,6 +12,8 @@ import {
   type LucideIcon,
   Search,
   Settings,
+  ShoppingBag,
+  Shield,
   Trophy,
   UserRound,
   Users,
@@ -27,11 +28,12 @@ const ICONS = {
   review: Layers,
   progress: ChartLine,
   account: UserRound,
-  teach: GraduationCap,
+  practice: Dumbbell,
+  leagues: Shield,
+  shop: ShoppingBag,
   studio: BookOpen,
   levels: Search,
   ranks: Trophy,
-  lead: ClipboardCheck,
   support: Users,
   admin: Settings,
   switch: ArrowLeftRight,
@@ -46,11 +48,11 @@ function activeHref(path: string, items: NavItem[]) {
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 
-function Brand({ subtitle }: { subtitle?: string }) {
+function Brand({ subtitle, small = false }: { subtitle?: string; small?: boolean }) {
   return (
     <Link href="/home" className="flex items-center gap-2.5">
       <span className="jp flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold leading-none text-white shadow-sm">日</span>
-      <span className="leading-tight">
+      <span className={`leading-tight ${small ? "hidden sm:block" : ""}`}>
         <span className="block text-[15px] font-semibold tracking-tight text-stone-900">Nihongo School</span>
         {subtitle ? <span className="block text-[11px] font-medium text-stone-500">{subtitle}</span> : null}
       </span>
@@ -58,8 +60,42 @@ function Brand({ subtitle }: { subtitle?: string }) {
   );
 }
 
-function NavLink({ item, active, compact = false }: { item: NavItem; active: boolean; compact?: boolean }) {
+function NavLink({ item, active, compact = false, game = false }: { item: NavItem; active: boolean; compact?: boolean; game?: boolean }) {
   const Icon = ICONS[item.icon];
+  if (game && compact) {
+    return (
+      <Link
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        aria-label={item.label}
+        className="relative flex flex-1 justify-center py-2"
+      >
+        <span className={`flex size-11 items-center justify-center rounded-2xl ${active ? "border-2 border-kappa/50 bg-kappa-soft text-kappa-strong" : "text-stone-400"}`}>
+          <Icon className="size-6" strokeWidth={2.4} aria-hidden />
+        </span>
+        {item.badge ? (
+          <span className="absolute top-1 left-1/2 ml-2 min-w-5 rounded-full bg-flame px-1 text-center text-[11px] font-extrabold leading-5 text-white">
+            {item.badge > 99 ? "99+" : item.badge}
+          </span>
+        ) : null}
+      </Link>
+    );
+  }
+  if (game) {
+    return (
+      <Link
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={`flex items-center gap-4 rounded-2xl border-2 px-4 py-2.5 text-[15px] font-extrabold tracking-wide uppercase transition ${
+          active ? "border-kappa/50 bg-kappa-soft text-kappa-strong" : "border-transparent text-stone-500 hover:bg-stone-100"
+        }`}
+      >
+        <Icon className="size-6" strokeWidth={2.4} aria-hidden />
+        <span className="flex-1">{item.label}</span>
+        {item.badge ? <span className="rounded-full bg-flame px-2 text-xs leading-5 text-white">{item.badge}</span> : null}
+      </Link>
+    );
+  }
   if (compact) {
     return (
       <Link
@@ -103,6 +139,8 @@ export function AppShell({
   subtitle,
   signOutLabel = "Sign out",
   mobileTabs = false,
+  top,
+  game = false,
   children,
 }: {
   nav: NavItem[];
@@ -110,6 +148,10 @@ export function AppShell({
   subtitle?: string;
   signOutLabel?: string;
   mobileTabs?: boolean;
+  /** Shown at the top of every page (on phones, in the top bar instead of the sign-out button). */
+  top?: React.ReactNode;
+  /** The student game look: rounder type. */
+  game?: boolean;
   children: React.ReactNode;
 }) {
   const path = usePathname();
@@ -124,7 +166,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className={`min-h-screen lg:pl-64 ${game ? "game" : ""}`}>
       {/* Sidebar (wide screens) */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-stone-200/80 bg-white/80 px-4 py-5 backdrop-blur lg:flex">
         <div className="px-2">
@@ -132,7 +174,7 @@ export function AppShell({
         </div>
         <nav className="mt-8 flex flex-1 flex-col gap-1" aria-label="Main">
           {nav.map((n) => (
-            <NavLink key={n.href} item={n} active={n.href === current} />
+            <NavLink key={n.href} item={n} active={n.href === current} game={game} />
           ))}
         </nav>
         <div className="flex flex-col gap-1 border-t border-stone-100 pt-4">
@@ -146,7 +188,10 @@ export function AppShell({
       {/* Top bar (phones and tablets) */}
       <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/85 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
-          <Brand subtitle={subtitle} />
+          <Brand subtitle={subtitle} small={!!top} />
+          {top ? (
+            top
+          ) : (
           <div className="flex items-center gap-1">
             {footerNav.map((n) => {
               const Icon = ICONS[n.icon];
@@ -162,6 +207,7 @@ export function AppShell({
               </button>
             </form>
           </div>
+          )}
         </div>
         {!mobileTabs ? (
           <nav className="flex gap-1 overflow-x-auto px-3 pb-2" aria-label="Main">
@@ -181,7 +227,8 @@ export function AppShell({
         ) : null}
       </header>
 
-      <main className={`mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10 ${mobileTabs ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
+      {top ? <div className="sticky top-0 z-20 hidden justify-end px-10 pt-4 lg:flex">{top}</div> : null}
+      <main className={`mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 ${top ? "lg:pt-2 lg:pb-10" : "lg:py-10"} ${mobileTabs ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
 
       {/* Bottom tabs (phones, students) */}
       {mobileTabs ? (
@@ -190,7 +237,7 @@ export function AppShell({
           aria-label="Main"
         >
           {nav.map((n) => (
-            <NavLink key={n.href} item={n} active={n.href === current} compact />
+            <NavLink key={n.href} item={n} active={n.href === current} compact game={game} />
           ))}
         </nav>
       ) : null}

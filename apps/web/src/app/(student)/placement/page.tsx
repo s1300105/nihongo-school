@@ -15,7 +15,7 @@ export default async function Placement({ searchParams }: { searchParams: Promis
       <Card title="Your level">
         <p className="mb-4 text-lg">{LABELS[done]}</p>
         <p className="mb-4 text-sm text-stone-600">
-          Your teacher can adjust this after your first lessons. Next, choose a plan to join a group.
+          Your path starts here. You can move up any time by passing the final test.
         </p>
         <ButtonLink href="/account">Choose a plan</ButtonLink>
       </Card>

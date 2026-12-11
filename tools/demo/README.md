@@ -8,7 +8,8 @@ and every key is a demo key signed with a demo secret.
 |---|---|
 | `setup.sh` | Builds the demo database (every migration, then `data.sql`) at `.tmp/demo-pg`, port 54330, and writes `web.env` |
 | `gateway.sh`, `gateway/` | The stand-in for Supabase (REST, auth, storage) and the Claude API, on port 54321 |
-| `data.sql` | The demo rows: 8 accounts (Emma, Mia, Ken, … students; Haruka a teacher; Aoi an admin), sets, units, Lives, reviews |
+| `data.sql` | The demo rows: accounts (Emma, Leo, Ken, Sofia, Mia … students; Aoi an admin), sets, units, review cards |
+| `game.sql` | The game history (XP over the past days, lesson parts, this week's league, achievements), made fresh relative to today by `setup.sh` |
 | `dump.sh` | Saves the demo database back to `data.sql` after you change the demo data |
 | `storage/` | Demo files (recording transcripts, a set PDF and audio) |
 | `users.json`, `keys.mjs` | Demo account ids and the demo token signer |
@@ -35,7 +36,7 @@ cd apps/web && set -a && . ../../tools/demo/web.env && set +a && npm run build &
 
 Build with `web.env` loaded: the `NEXT_PUBLIC_` values are fixed at build time, and without them sign-in
 hangs. Open http://localhost:3000 and pick an account; the pill in the corner switches between the
-student, teacher and admin pages.
+student and admin pages.
 
 ## Capture the canvas
 

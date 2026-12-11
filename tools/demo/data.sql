@@ -40,6 +40,25 @@ db3b16d4-c0d6-4f11-9bc7-fc8d74ceacac	noah@demo.test	{"display_name": "Noah Smith
 ALTER TABLE auth.users ENABLE TRIGGER ALL;
 
 --
+-- Data for Name: achievements; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+ALTER TABLE public.achievements DISABLE TRIGGER ALL;
+
+COPY public.achievements (key, "position", title, description, icon, metric, levels) FROM stdin;
+wildfire	1	On a roll	Keep a streak of {n} days	flame	streak	{3,7,14,30,60,100,365}
+scholar	2	Scholar	Earn {n} XP	zap	xp	{100,500,1000,2500,5000,10000,25000}
+explorer	3	Explorer	Finish {n} lessons	map	lessons	{1,5,10,25,50,100,200}
+sharpshot	4	Sharpshooter	Finish {n} lessons without a slip	target	perfect	{1,5,10,25,50,100}
+chatter	5	Chatterbox	Finish {n} talks with your friend	messages	chats	{1,3,6,10,20,40}
+memory	6	Sharp memory	Review {n} cards	layers	reviews	{25,100,250,500,1000,2500}
+champion	7	Podium	Finish a league week in the top 3 {n} times	trophy	podium	{1,3,10,25}
+\.
+
+
+ALTER TABLE public.achievements ENABLE TRIGGER ALL;
+
+--
 -- Data for Name: profiles; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -65,15 +84,15 @@ ALTER TABLE public.profiles ENABLE TRIGGER ALL;
 
 ALTER TABLE public.students DISABLE TRIGGER ALL;
 
-COPY public.students (id, level, goal, status, recording_consent_at, created_at, updated_at) FROM stdin;
-c5a712ab-2aa4-4ea1-966c-26913400649c	\N	\N	trial	\N	2026-12-07 12:48:25.836217+00	2026-12-07 12:48:25.836217+00
-89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	n4	\N	active	2026-12-07 12:48:25.897907+00	2026-12-07 12:48:25.888334+00	2026-12-07 12:48:25.897907+00
-49c41a2e-c447-4946-9f69-fd97cb7bdde5	n4	\N	active	2026-12-07 12:48:25.927156+00	2026-12-07 12:48:25.917183+00	2026-12-07 12:48:25.927156+00
-27c1590c-54a7-4c8f-95bc-b93c1cf36e13	n4	\N	active	2026-12-07 12:48:25.940027+00	2026-12-07 12:48:25.931442+00	2026-12-07 12:48:25.940027+00
-db3b16d4-c0d6-4f11-9bc7-fc8d74ceacac	\N	\N	trial	\N	2026-12-07 12:48:25.94435+00	2026-12-07 12:48:25.94435+00
-7a0e9a51-0000-4000-8000-00000000aa02	\N	\N	trial	\N	2026-12-07 14:20:01.351634+00	2026-12-07 14:20:01.351634+00
-245add51-e485-49f4-8a4d-3feff393efe9	n4	\N	active	2026-12-07 12:48:25.883172+00	2026-06-01 00:00:00+00	2026-12-08 08:01:22.277807+00
-567412f7-45d4-453e-b3c6-50d00db66614	n5	\N	trial	2026-12-07 12:48:25.912138+00	2026-05-12 08:01:22.2808+00	2026-12-08 12:17:09.480095+00
+COPY public.students (id, level, goal, status, created_at, updated_at, daily_goal, league_tier, streak_freezes, xp_boost_until) FROM stdin;
+c5a712ab-2aa4-4ea1-966c-26913400649c	\N	\N	trial	2026-12-07 12:48:25.836217+00	2026-12-10 13:14:51.953835+00	20	0	0	\N
+89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	n4	\N	active	2026-12-07 12:48:25.888334+00	2026-12-10 13:14:51.953835+00	20	0	0	\N
+db3b16d4-c0d6-4f11-9bc7-fc8d74ceacac	\N	\N	trial	2026-12-07 12:48:25.94435+00	2026-12-10 13:14:51.953835+00	20	0	0	\N
+7a0e9a51-0000-4000-8000-00000000aa02	\N	\N	trial	2026-12-07 14:20:01.351634+00	2026-12-10 13:14:51.953835+00	20	0	0	\N
+567412f7-45d4-453e-b3c6-50d00db66614	n5	\N	trial	2026-05-12 08:01:22.2808+00	2026-12-10 13:14:51.953835+00	20	0	0	\N
+245add51-e485-49f4-8a4d-3feff393efe9	n4	\N	active	2026-06-01 00:00:00+00	2026-12-10 13:14:51.953835+00	20	1	1	\N
+49c41a2e-c447-4946-9f69-fd97cb7bdde5	n4	\N	active	2026-12-07 12:48:25.917183+00	2026-12-10 13:14:51.953835+00	20	1	0	\N
+27c1590c-54a7-4c8f-95bc-b93c1cf36e13	n4	\N	active	2026-12-07 12:48:25.931442+00	2026-12-10 13:14:51.953835+00	20	1	0	\N
 \.
 
 
@@ -158,34 +177,6 @@ COPY public.billing_events (id, provider_event_id, type, payload, received_at, p
 
 
 ALTER TABLE public.billing_events ENABLE TRIGGER ALL;
-
---
--- Data for Name: teachers; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.teachers DISABLE TRIGGER ALL;
-
-COPY public.teachers (id, status, levels, country, timezone, rate_group_jpy, rate_private_jpy, contract_signed_at, created_at, updated_at) FROM stdin;
-c5a712ab-2aa4-4ea1-966c-26913400649c	training	{}	\N	Asia/Tokyo	3500	2800	\N	2026-12-07 12:48:25.850931+00	2026-12-07 12:48:25.850931+00
-7a0e9a51-0000-4000-8000-00000000aa02	active	{}	\N	Asia/Tokyo	3500	2800	\N	2026-12-07 14:20:01.354846+00	2026-12-07 14:20:01.354846+00
-\.
-
-
-ALTER TABLE public.teachers ENABLE TRIGGER ALL;
-
---
--- Data for Name: groups; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.groups DISABLE TRIGGER ALL;
-
-COPY public.groups (id, name, level, teacher_id, weekday, start_time, duration_minutes, timezone, capacity, zoom_url, status, created_at, updated_at) FROM stdin;
-422679bd-b02f-4578-9696-ceb84e4c2d3b	水曜20時 初級A	n4	c5a712ab-2aa4-4ea1-966c-26913400649c	3	20:00:00	50	Asia/Tokyo	6	https://zoom.us/j/demo	active	2026-12-07 12:48:27.643233+00	2026-12-07 12:48:27.643233+00
-b93e1447-0048-4048-88b9-a1dc5b44d0ba	日曜18時 初級B	n4	c5a712ab-2aa4-4ea1-966c-26913400649c	0	18:00:00	50	Asia/Tokyo	6	https://zoom.us/j/demo2	active	2026-12-07 12:48:27.64769+00	2026-12-07 12:48:27.64769+00
-\.
-
-
-ALTER TABLE public.groups ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: material_types; Type: TABLE DATA; Schema: public; Owner: -
@@ -279,7 +270,6 @@ ALTER TABLE public.units ENABLE TRIGGER ALL;
 ALTER TABLE public.sets DISABLE TRIGGER ALL;
 
 COPY public.sets (id, code, material_type, level, title, status, publish_at, inputs, prompt_version, created_by, approved_by, created_at, updated_at, unit_id, unit_lesson) FROM stdin;
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	S001	dialogue	n4	Checking in at a ryokan	published	2026-12-04 12:48:26.653945+00	{"scene": "Checking in at a ryokan", "style": "polite", "category": "travel", "variation": "the reservation cannot be found", "characters": {"a": "Emma, tourist", "b": "ryokan staff"}, "relationship": "guest and staff"}	set.generate.dialogue/v1	c5a712ab-2aa4-4ea1-966c-26913400649c	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-07 12:48:25.953288+00	2026-12-08 08:31:16.654933+00	5a561d44-bc97-445d-8989-494e5cc472ed	4
 64a4c251-2b7f-4cad-8df4-b5f1c542417f	S002	news	n4	桜の開花予想が発表されました	draft	\N	{}	\N	c5a712ab-2aa4-4ea1-966c-26913400649c	\N	2026-12-07 12:48:27.637004+00	2026-12-08 11:48:15.997235+00	\N	\N
 23b50570-6739-4485-b1e1-1fd29b5dfaf4	S501	dialogue	n5	Meeting a new classmate	published	\N	{}	\N	\N	\N	2026-12-08 08:01:22.284684+00	2026-12-08 08:31:16.654933+00	affd7744-0bb3-4b52-bc61-6ec20c27b592	1
 e2be79c3-0b24-4b55-908d-c9a02b9b67bb	S502	dialogue	n5	At a welcome party	published	\N	{}	\N	\N	\N	2026-12-08 08:01:22.284684+00	2026-12-08 08:31:16.654933+00	affd7744-0bb3-4b52-bc61-6ec20c27b592	2
@@ -302,66 +292,21 @@ e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	S515	dialogue	n5	Ordering at a family resta
 9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	S519	dialogue	n5	At the bus stop	published	\N	{}	\N	\N	\N	2026-12-08 08:01:22.284684+00	2026-12-08 08:31:16.654933+00	5fdbc4c4-1b69-4e9c-bef5-54ca7204001c	3
 a5309578-0684-47ea-8c88-90043c8e5fc4	S520	dialogue	n5	Planning a day trip	published	\N	{}	\N	\N	\N	2026-12-08 08:01:22.284684+00	2026-12-08 08:31:16.654933+00	5fdbc4c4-1b69-4e9c-bef5-54ca7204001c	4
 0bc21b95-231e-4e9a-ac4e-cfbba4d62ac9	S521	dialogue	n5	What did you do last weekend?	published	\N	{}	\N	\N	\N	2026-12-08 08:31:16.654933+00	2026-12-08 08:31:16.654933+00	51437ce3-4e9e-4c2e-9c42-21aab1b9eb05	1
-5d0f0ec6-5baa-493a-8548-64d1b66152d4	S091	dialogue	n4	Ordering at a ramen shop	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	5a561d44-bc97-445d-8989-494e5cc472ed	1
-6f10c2b5-9c2a-4c48-a0cf-020232712169	S092	news	n4	Kyoto starts a tourist express bus	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	5a561d44-bc97-445d-8989-494e5cc472ed	2
-1fc040e7-570a-42ae-9e63-d2443a4af0ce	S093	dialogue	n4	Asking for directions at the station	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	5a561d44-bc97-445d-8989-494e5cc472ed	3
 04f6ab9e-034c-41aa-a9c6-9c3ca4aed35b	S101	dialogue	n4	After work	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	961d7b8d-a726-468a-b827-9426cbf142cf	1
 04438404-247f-4f51-a9dc-3123bc6b4d1d	S102	news	n4	A busy morning	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	961d7b8d-a726-468a-b827-9426cbf142cf	2
 957bdb57-ca6c-4e3b-b711-e6d5581398e9	S103	dialogue	n4	Before the trip	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-08 08:31:16.654933+00	961d7b8d-a726-468a-b827-9426cbf142cf	3
 a2697087-434c-47b5-aceb-0b40a9dec74f	S104	dialogue	n4	What I did yesterday	published	2026-12-04 12:48:26.653945+00	{"scene": "Checking in at a ryokan", "style": "polite", "category": "travel", "variation": "the reservation cannot be found", "characters": {"a": "Emma, tourist", "b": "ryokan staff"}, "relationship": "guest and staff"}	set.generate.dialogue/v1	c5a712ab-2aa4-4ea1-966c-26913400649c	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-07 12:48:25.953288+00	2026-12-08 08:31:16.654933+00	961d7b8d-a726-468a-b827-9426cbf142cf	4
+6f10c2b5-9c2a-4c48-a0cf-020232712169	S092	news	n4	Kyoto starts a tourist express bus	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-10 13:14:26.171911+00	\N	\N
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	S001	dialogue	n4	Checking in at a ryokan	published	2026-12-04 12:48:26.653945+00	{"scene": "Checking in at a ryokan", "style": "polite", "category": "travel", "variation": "the reservation cannot be found", "characters": {"a": "Emma, tourist", "b": "ryokan staff"}, "relationship": "guest and staff"}	set.generate.dialogue/v1	c5a712ab-2aa4-4ea1-966c-26913400649c	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-07 12:48:25.953288+00	2026-12-10 13:14:26.171911+00	5a561d44-bc97-445d-8989-494e5cc472ed	2
+5d0f0ec6-5baa-493a-8548-64d1b66152d4	S091	dialogue	n4	Ordering at a ramen shop	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-10 13:14:26.171911+00	\N	\N
+5c117edc-10db-46de-838a-9438e40ba394	S003	dialogue	n4	At the clinic reception	published	\N	{}	\N	\N	\N	2026-12-10 13:14:26.171911+00	2026-12-10 13:14:26.171911+00	5a561d44-bc97-445d-8989-494e5cc472ed	1
+1fc040e7-570a-42ae-9e63-d2443a4af0ce	S093	dialogue	n4	Asking for directions at the station	published	\N	{}	\N	\N	\N	2026-12-08 07:38:04.049245+00	2026-12-10 13:14:26.171911+00	\N	\N
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	S004	dialogue	n4	House rules at a share house	published	\N	{}	\N	\N	\N	2026-12-10 13:14:26.171911+00	2026-12-10 13:14:26.171911+00	5a561d44-bc97-445d-8989-494e5cc472ed	3
+b02d0675-182f-4314-83b6-57d9bf042495	S005	dialogue	n4	First day at a café job	published	\N	{}	\N	\N	\N	2026-12-10 13:14:26.171911+00	2026-12-10 13:14:26.171911+00	5a561d44-bc97-445d-8989-494e5cc472ed	4
 \.
 
 
 ALTER TABLE public.sets ENABLE TRIGGER ALL;
-
---
--- Data for Name: lessons; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.lessons DISABLE TRIGGER ALL;
-
-COPY public.lessons (id, group_id, set_id, starts_at, teacher_id, is_substitute, status, notes, created_at, updated_at, unit_id, capacity, meeting_url) FROM stdin;
-d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	b93e1447-0048-4048-88b9-a1dc5b44d0ba	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2026-12-07 08:48:25.799773+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	awaiting_approval	\N	2026-12-07 12:48:27.679716+00	2026-12-07 12:48:28.210949+00	\N	4	\N
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	422679bd-b02f-4578-9696-ceb84e4c2d3b	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2026-12-06 10:48:25.799773+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-07 12:48:27.674928+00	2026-12-07 12:48:28.246194+00	\N	4	\N
-25f89bb1-a1aa-4bfe-a84d-df4b651b8955	422679bd-b02f-4578-9696-ceb84e4c2d3b	5d0f0ec6-5baa-493a-8548-64d1b66152d4	2026-11-18 20:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 07:38:04.060071+00	2026-12-08 07:38:04.060071+00	\N	4	\N
-c30a7d5d-bc6a-4eec-a6d3-16b1ee4e4d33	422679bd-b02f-4578-9696-ceb84e4c2d3b	6f10c2b5-9c2a-4c48-a0cf-020232712169	2026-11-25 20:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 07:38:04.060071+00	2026-12-08 07:38:04.060071+00	\N	4	\N
-35442ed3-6f37-40df-84cd-e28933132726	422679bd-b02f-4578-9696-ceb84e4c2d3b	1fc040e7-570a-42ae-9e63-d2443a4af0ce	2026-12-02 20:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 07:38:04.060071+00	2026-12-08 07:38:04.060071+00	\N	4	\N
-eb844dfa-ffe2-46a8-8b62-0d347ef602c1	422679bd-b02f-4578-9696-ceb84e4c2d3b	23b50570-6739-4485-b1e1-1fd29b5dfaf4	2026-05-18 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-1a20b5b6-d409-48d5-9ef9-bbe200501e1b	422679bd-b02f-4578-9696-ceb84e4c2d3b	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	2026-05-25 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-33e4415a-f93a-4fec-b33c-cab7ba265181	422679bd-b02f-4578-9696-ceb84e4c2d3b	313f435a-ad6c-441d-812d-58ee0c33a418	2026-06-01 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-7a77fb67-d252-4ef3-86ba-d6c6a5d149d8	422679bd-b02f-4578-9696-ceb84e4c2d3b	9c7f8f72-968b-40e8-a165-ef58470788a9	2026-06-08 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-052b39f5-8179-459f-91f9-166cffaf576b	422679bd-b02f-4578-9696-ceb84e4c2d3b	21fd35bc-2fc3-412c-bb27-914ac7ceae8b	2026-06-15 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-bee2afff-0df8-4020-865d-ec5f06cac887	422679bd-b02f-4578-9696-ceb84e4c2d3b	d9baa082-5893-45f0-be52-87786d7f345b	2026-06-22 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-2738dae9-71b0-4a96-ad13-4b6ff93c933e	422679bd-b02f-4578-9696-ceb84e4c2d3b	8fcd973c-e616-44c5-b48c-aeb12072bcf8	2026-06-29 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-288778e8-767a-477d-992d-c29d5cd12d53	422679bd-b02f-4578-9696-ceb84e4c2d3b	45403173-086d-49a0-a644-0224cafa4cec	2026-07-06 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-77f968ff-e58b-4011-ac62-9d70f98bdf50	422679bd-b02f-4578-9696-ceb84e4c2d3b	5824cd5e-c194-488d-b51a-78b320217a27	2026-07-13 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-ac825974-2a40-49d4-9095-443c998ba475	422679bd-b02f-4578-9696-ceb84e4c2d3b	61039f76-b6a7-4bb1-8ba1-5bdc4dc354d5	2026-07-20 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-f92497f8-4217-4667-a257-ac38273042b7	422679bd-b02f-4578-9696-ceb84e4c2d3b	203831bf-e995-483c-9c6e-353a744ae17a	2026-07-27 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-0074aafe-9789-4ad0-afc2-dfe92ba40f13	422679bd-b02f-4578-9696-ceb84e4c2d3b	6dec2921-582a-4dfb-8fbb-091b73440127	2026-08-03 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-60be7634-349d-4cc2-a687-b91583f50124	422679bd-b02f-4578-9696-ceb84e4c2d3b	ad5f5ee9-403d-40bc-94ec-f1cb0ba16454	2026-08-10 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-18bd8a0a-b515-4b8e-9fbc-2878630c0f00	422679bd-b02f-4578-9696-ceb84e4c2d3b	8500e866-6f47-4a37-adb8-0a3f1b9cae4f	2026-08-17 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-8ddef9af-a604-4c92-8851-6990baf6b69f	422679bd-b02f-4578-9696-ceb84e4c2d3b	e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	2026-08-24 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-70b62f05-f7d0-4f30-98ae-5e1f3d9e9170	422679bd-b02f-4578-9696-ceb84e4c2d3b	6328bb84-aa37-4fc2-891b-5255bff8c231	2026-08-31 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-749e9378-fef3-4576-96d1-0e7ae419034f	422679bd-b02f-4578-9696-ceb84e4c2d3b	3e627596-1c73-4bd2-b234-f833c410d551	2026-09-07 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-2ec0f216-7ba5-48cb-8aff-c562e3d7369f	422679bd-b02f-4578-9696-ceb84e4c2d3b	43b97ed5-575f-4130-b628-56a3aa4dbb71	2026-09-14 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-0d4cd83d-8a53-450f-8867-15b7e2dd5161	422679bd-b02f-4578-9696-ceb84e4c2d3b	9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	2026-09-21 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-225622b0-abf5-4c6a-a729-e8ed89ff98eb	422679bd-b02f-4578-9696-ceb84e4c2d3b	a5309578-0684-47ea-8c88-90043c8e5fc4	2026-09-28 08:01:22.290042+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 08:01:22.290042+00	2026-12-08 08:01:22.290042+00	\N	4	\N
-11111111-0000-4000-8000-0000000000e1	\N	\N	2026-12-10 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	5a561d44-bc97-445d-8989-494e5cc472ed	4	https://zoom.us/j/1234567890
-11111111-0000-4000-8000-000000000051	\N	\N	2026-10-14 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	affd7744-0bb3-4b52-bc61-6ec20c27b592	4	\N
-11111111-0000-4000-8000-000000000052	\N	\N	2026-11-04 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	8fc0dd72-2fe3-44a1-b5da-b9317fc52974	4	\N
-11111111-0000-4000-8000-000000000053	\N	\N	2026-11-25 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	approved	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	b96cc8c6-8885-4fb2-8900-6f149b9fcb48	4	\N
-fc496eec-68d7-485f-9260-3a358dc4a8ee	\N	\N	2026-12-11 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-9aedd0e3-4b02-4cbb-9dd1-13d1caa1ec75	\N	\N	2026-12-12 08:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-b6239d4c-9e30-4bfe-b06f-f1fcce5eab5a	\N	\N	2026-12-14 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-d7af1d24-9125-48d0-b0ed-5b54a304f2f4	\N	\N	2026-12-16 09:00:00+00	c5a712ab-2aa4-4ea1-966c-26913400649c	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-7f1579aa-3899-4bc2-be52-5f438c1d7795	\N	\N	2026-12-10 08:00:00+00	7a0e9a51-0000-4000-8000-00000000aa02	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-4de6333e-ff85-4042-bc94-b89a86cbfa93	\N	\N	2026-12-13 09:00:00+00	7a0e9a51-0000-4000-8000-00000000aa02	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-dd9c4d7c-1584-45a6-b251-8573013bf074	\N	\N	2026-12-15 08:00:00+00	7a0e9a51-0000-4000-8000-00000000aa02	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	4	\N
-11111111-0000-4000-8000-0000000000a4	\N	\N	2026-12-11 08:00:00+00	7a0e9a51-0000-4000-8000-00000000aa02	f	scheduled	\N	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	020a8062-94cf-4216-ab93-2501d7a588bd	4	\N
-\.
-
-
-ALTER TABLE public.lessons ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: mistakes; Type: TABLE DATA; Schema: public; Owner: -
@@ -369,22 +314,11 @@ ALTER TABLE public.lessons ENABLE TRIGGER ALL;
 
 ALTER TABLE public.mistakes DISABLE TRIGGER ALL;
 
-COPY public.mistakes (id, student_id, source, source_id, set_id, said, correct, type, note_en, maybe_asr_error, status, added_by_teacher, student_selected, approved_by, approved_at, resolved_at, created_at) FROM stdin;
-8c4876b3-2aa2-48d7-a536-4029a3e38ef6	245add51-e485-49f4-8a4d-3feff393efe9	practice	ecb627b0-f866-4ca6-a507-1315d05c9d3e	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	荷物を預かってもいいですか	荷物を預けてもいいですか	vocabulary	預ける is for your own things; 預かる is what the staff do.	f	auto	f	f	\N	\N	\N	2026-12-07 12:48:27.759251+00
-4f77a5b0-4db6-4378-a872-bea81e969247	245add51-e485-49f4-8a4d-3feff393efe9	practice	ecb627b0-f866-4ca6-a507-1315d05c9d3e	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	チェックアウトは何時ですか	チェックアウトは何時までですか	unnatural	まで (until) sounds more natural for a deadline.	f	auto	f	f	\N	\N	\N	2026-12-07 12:48:27.759251+00
-806ef8ef-92d3-49ce-87a3-4a939a831013	49c41a2e-c447-4946-9f69-fd97cb7bdde5	lesson	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	タオルがありませんでした、部屋に	部屋にタオルがありませんでした	word_order	Place (に) usually comes first.	f	pending	f	f	\N	\N	\N	2026-12-07 12:48:28.210949+00
-a1b096c2-99c7-4af4-a4db-ac2c46eaa0cc	49c41a2e-c447-4946-9f69-fd97cb7bdde5	lesson	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	すみません、かぎをなくしたです	すみません、鍵をなくしてしまいました	unnatural	てしまいました sounds natural when something went wrong.	f	pending	f	f	\N	\N	\N	2026-12-07 12:48:28.210949+00
-8e5f69a7-fb91-45a4-920e-ec3833841dec	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	lesson	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	チェックインは三時からです か	チェックインは三時からですか	other	Probably fine: check the recording.	t	pending	f	f	\N	\N	\N	2026-12-07 12:48:28.210949+00
-26dd3746-4855-4939-9117-44451a076388	245add51-e485-49f4-8a4d-3feff393efe9	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	予約するです	予約しています	conjugation	Use ている: the reservation is a state that continues.	t	rejected	f	f	\N	\N	\N	2026-12-07 12:48:28.004993+00
-90b8c524-8f44-4b7b-b7d1-923205d39f13	245add51-e485-49f4-8a4d-3feff393efe9	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	大浴場がどこ	大浴場はどこですか	particle	Use は for the topic of a question, and finish with ですか.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-06 16:48:28.238048+00	\N	2026-12-07 12:48:28.004993+00
-61e6558d-5e15-4396-8708-bfb3c2a01e3a	245add51-e485-49f4-8a4d-3feff393efe9	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	荷物を預かってもいいですか	荷物を預けてもいいですか	vocabulary	預ける = you leave your things; 預かる = the staff keep them.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-06 16:48:28.238048+00	\N	2026-12-07 12:48:28.004993+00
-0182fde1-b478-4384-89fb-a9c96310cb8e	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	部屋がきれいでした、とても	部屋はとてもきれいでした	word_order	とても comes before the adjective.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-06 16:48:28.238048+00	\N	2026-12-07 12:48:28.004993+00
-1e7dd673-6376-4b7b-b770-496057c154f4	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	浴衣を着るはいいですか	浴衣を着てもいいですか	conjugation	Asking permission: て-form + もいいですか.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-06 16:48:28.238048+00	\N	2026-12-07 12:48:28.004993+00
-9fb71274-f14f-4b8a-b690-f702e23245f5	567412f7-45d4-453e-b3c6-50d00db66614	lesson	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	温泉に入るのはいいですか	温泉に入ってもいいですか	conjugation	Asking permission: て-form + もいいですか.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-06 16:48:28.238048+00	\N	2026-12-07 12:48:28.004993+00
-e017be3e-4785-43fa-9eaa-942f8889d531	245add51-e485-49f4-8a4d-3feff393efe9	diary	c395721b-9033-4f96-a0d4-f5bff4dac7d9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	京都で行きました	京都に行きました	particle	Destination takes に.	f	auto	f	f	\N	\N	\N	2026-12-07 12:48:28.418168+00
-f7856d3a-1de9-4e25-9e91-792cdde91e88	245add51-e485-49f4-8a4d-3feff393efe9	diary	c395721b-9033-4f96-a0d4-f5bff4dac7d9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	浴衣を着るはいいですか	浴衣を着てもいいですか	conjugation	て-form + もいいですか asks for permission.	f	auto	f	f	\N	\N	\N	2026-12-07 12:48:28.418168+00
-84ff5c4a-cca5-48d2-a9fa-1a2b7ff357ee	567412f7-45d4-453e-b3c6-50d00db66614	lesson	11111111-0000-4000-8000-000000000053	\N	七時に起きるでした	七時に起きました	conjugation	Past of 起きる is 起きました.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-26 10:00:00+00	\N	2026-12-08 11:48:15.997235+00
-2fd0b2bb-5d8a-4811-82fc-9383a99730a2	567412f7-45d4-453e-b3c6-50d00db66614	lesson	11111111-0000-4000-8000-000000000053	\N	電車を乗ります	電車に乗ります	particle	You get on に a train.	f	approved	f	f	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-26 10:00:00+00	\N	2026-12-08 11:48:15.997235+00
+COPY public.mistakes (id, student_id, source, source_id, set_id, said, correct, type, note_en, maybe_asr_error, status, student_selected, approved_by, approved_at, resolved_at, created_at) FROM stdin;
+8c4876b3-2aa2-48d7-a536-4029a3e38ef6	245add51-e485-49f4-8a4d-3feff393efe9	practice	ecb627b0-f866-4ca6-a507-1315d05c9d3e	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	荷物を預かってもいいですか	荷物を預けてもいいですか	vocabulary	預ける is for your own things; 預かる is what the staff do.	f	auto	f	\N	\N	\N	2026-12-07 12:48:27.759251+00
+4f77a5b0-4db6-4378-a872-bea81e969247	245add51-e485-49f4-8a4d-3feff393efe9	practice	ecb627b0-f866-4ca6-a507-1315d05c9d3e	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	チェックアウトは何時ですか	チェックアウトは何時までですか	unnatural	まで (until) sounds more natural for a deadline.	f	auto	f	\N	\N	\N	2026-12-07 12:48:27.759251+00
+e017be3e-4785-43fa-9eaa-942f8889d531	245add51-e485-49f4-8a4d-3feff393efe9	diary	c395721b-9033-4f96-a0d4-f5bff4dac7d9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	京都で行きました	京都に行きました	particle	Destination takes に.	f	auto	f	\N	\N	\N	2026-12-07 12:48:28.418168+00
+f7856d3a-1de9-4e25-9e91-792cdde91e88	245add51-e485-49f4-8a4d-3feff393efe9	diary	c395721b-9033-4f96-a0d4-f5bff4dac7d9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	浴衣を着るはいいですか	浴衣を着てもいいですか	conjugation	て-form + もいいですか asks for permission.	f	auto	f	\N	\N	\N	2026-12-07 12:48:28.418168+00
 \.
 
 
@@ -396,77 +330,68 @@ ALTER TABLE public.mistakes ENABLE TRIGGER ALL;
 
 ALTER TABLE public.cards DISABLE TRIGGER ALL;
 
-COPY public.cards (id, student_id, kind, set_id, expression_position, mistake_id, front, back, audio_path, fsrs, due_at, created_at, picked_by, picked_at, pick_note, lesson_id) FROM stdin;
-730d0dac-3ebe-4a98-9374-0828660820c0	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-311cd60e-62f5-4c2b-8517-3b40d0ebca3b	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-75b7b031-c1d2-40eb-aa5e-02b3e8454f66	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-7b4b7309-1dda-4466-b3c7-45fb708248e6	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-b2256979-410d-4b65-b0ec-cb629af0ddae	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-235ede3e-e9fc-4948-9915-15f13dcd8aa5	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	\N	\N	\N	\N
-8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	245add51-e485-49f4-8a4d-3feff393efe9	mistake	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	90b8c524-8f44-4b7b-b7d1-923205d39f13	You said: 大浴場がどこ\nAsk where the large bath is.	大浴場はどこですか	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.279937+00	\N	\N	\N	\N
-54df2694-f82d-4ce9-9d77-4e20d54c6532	245add51-e485-49f4-8a4d-3feff393efe9	mistake	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	61e6558d-5e15-4396-8708-bfb3c2a01e3a	You said: 荷物を預かってもいいですか\nAsk if you can leave your luggage.	荷物を預けてもいいですか	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.279937+00	\N	\N	\N	\N
-83d0368e-d2f5-4173-b3c5-5fee2962d6f8	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-354c6497-b26e-4a8c-a949-0326cce8fc53	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-297618a3-6840-438c-998e-2bf1af71a4bf	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-221b01fb-27d8-4772-8930-b8922cb788b1	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-a6e92661-7250-4c4f-8a77-51b396cde008	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-85399ae7-46e1-41ea-a23c-63666f573cf6	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-401ed398-fe06-4483-b41a-c1bf78e0d07c	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-aeadbecb-1cce-4149-8a47-2da8bf59e116	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00	\N	\N	\N	\N
-910d058c-04ce-4355-a815-79193ec5c65f	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	mistake	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	0182fde1-b478-4384-89fb-a9c96310cb8e	You said: 大浴場がどこ\nAsk where the large bath is.	大浴場はどこですか	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.304188+00	\N	\N	\N	\N
-0a6d5229-04a0-4619-8686-5d9a8384e823	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	mistake	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	1e7dd673-6376-4b7b-b770-496057c154f4	You said: 荷物を預かってもいいですか\nAsk if you can leave your luggage.	荷物を預けてもいいですか	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.304188+00	\N	\N	\N	\N
-da75827a-e7e1-4377-8dbc-803cfc4417d1	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-28a3331f-2728-4824-b6bc-585cf6e6f187	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-804eb2ea-1aac-43f4-8aab-82aab0484376	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-07a49297-8f1f-4be4-871b-7f373e90c4f7	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-8c754608-7139-4380-b787-94a2f5398008	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-4366ac9f-ec99-4bbb-af53-b86c66363e4e	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-cead7585-e1c8-4351-b2b5-d983846f47bd	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-56f0da18-b46c-4394-9414-f697ddbeeb5e	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00	\N	\N	\N	\N
-5f6a64f9-66a2-4716-adee-5bfcc7c49e57	567412f7-45d4-453e-b3c6-50d00db66614	mistake	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	9fb71274-f14f-4b8a-b690-f702e23245f5	You said: 大浴場がどこ\nAsk where the large bath is.	大浴場はどこですか	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.33387+00	\N	\N	\N	\N
-7bdf2330-f5cc-483d-99bd-ec03b7d82151	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-ad48291d-bbfb-45a9-b228-b5c3482273ef	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-94b69359-74af-4355-bd17-9eb82d22284f	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-aa657c28-acb8-4077-a097-5c51670db44c	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-4e8b5252-5823-403a-beab-003f70346107	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-01f5512b-a926-4e69-bd4c-41201bbbccbf	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-062f4638-1db3-474f-b7f3-744c10182f1f	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-3950b9cc-8428-474b-b95a-f4698bc0d3e7	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-8f062003-0d94-4212-b4ca-fc990cc8f264	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00	\N	\N	\N	\N
-4aa924d5-0764-4b6d-a0cb-2ad6df1742c9	567412f7-45d4-453e-b3c6-50d00db66614	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-d5cae079-3209-4f2d-9f86-f7f18bdea6f9	567412f7-45d4-453e-b3c6-50d00db66614	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-b4fd9bdc-7abf-46fb-874d-6f832709de90	567412f7-45d4-453e-b3c6-50d00db66614	expression	313f435a-ad6c-441d-812d-58ee0c33a418	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-100faeb2-5016-4e0b-b355-9840f521e602	567412f7-45d4-453e-b3c6-50d00db66614	expression	9c7f8f72-968b-40e8-a165-ef58470788a9	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-1a80f4ee-240b-4567-90bb-0a902e5489fc	567412f7-45d4-453e-b3c6-50d00db66614	expression	21fd35bc-2fc3-412c-bb27-914ac7ceae8b	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-d6888e95-d6fd-4674-b6ee-7e10402afd93	567412f7-45d4-453e-b3c6-50d00db66614	expression	d9baa082-5893-45f0-be52-87786d7f345b	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-685b59f6-199d-4271-a883-bbf627eb1248	567412f7-45d4-453e-b3c6-50d00db66614	expression	8fcd973c-e616-44c5-b48c-aeb12072bcf8	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-0160de69-4fb8-48bb-aaa5-827225a130d8	567412f7-45d4-453e-b3c6-50d00db66614	expression	45403173-086d-49a0-a644-0224cafa4cec	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-497671c5-2cfe-4973-9b7e-a00420fd20c9	567412f7-45d4-453e-b3c6-50d00db66614	expression	ad5f5ee9-403d-40bc-94ec-f1cb0ba16454	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-9e297046-1302-4f4f-a179-76d62f722f9b	567412f7-45d4-453e-b3c6-50d00db66614	expression	8500e866-6f47-4a37-adb8-0a3f1b9cae4f	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-e2eabda8-4f20-474e-aa34-44bb14726a12	567412f7-45d4-453e-b3c6-50d00db66614	expression	e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-a8b0adf8-c440-4243-a3a5-d032db262de0	567412f7-45d4-453e-b3c6-50d00db66614	expression	6328bb84-aa37-4fc2-891b-5255bff8c231	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-2b137cf9-cdd9-4cd2-9aa5-ff4deef00eaf	567412f7-45d4-453e-b3c6-50d00db66614	expression	3e627596-1c73-4bd2-b234-f833c410d551	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-7aff6ec5-3b89-4dc0-b6f8-522d9d108aeb	567412f7-45d4-453e-b3c6-50d00db66614	expression	43b97ed5-575f-4130-b628-56a3aa4dbb71	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-58c53278-93c8-4a06-8d2f-85f52163bafe	567412f7-45d4-453e-b3c6-50d00db66614	expression	9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-6c4b4b72-2855-4f12-8531-5ad4ae4f2c9d	567412f7-45d4-453e-b3c6-50d00db66614	expression	a5309578-0684-47ea-8c88-90043c8e5fc4	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-bfa653c4-35db-4a1b-a205-13237a2ec4c5	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-08 09:25:57.648577+00	You hesitated on these in class — try them again!	dd1b03c0-83fb-43e9-9df1-61a79495b7f5
-ab9cce39-9680-4d7f-a7a8-848a81adaa7d	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-08 09:25:57.648577+00	You hesitated on these in class — try them again!	dd1b03c0-83fb-43e9-9df1-61a79495b7f5
-ee382798-313d-4aa9-a88f-49d3a6fdefb3	245add51-e485-49f4-8a4d-3feff393efe9	note	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	\N	\N	Ask what time check-out is	チェックアウトは何時ですか	\N	{}	2026-12-08 09:25:57.648577+00	2026-12-08 09:25:57.648577+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-08 09:25:57.648577+00	You hesitated on these in class — try them again!	dd1b03c0-83fb-43e9-9df1-61a79495b7f5
-49057457-3f03-4ee4-b625-9ba8b691d0cf	49c41a2e-c447-4946-9f69-fd97cb7bdde5	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-08 09:26:03.917209+00	2026-12-08 09:26:03.917209+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-08 09:26:03.917209+00	Use this one next class!	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c
-0e7c2dff-f064-4b28-b750-3503d4b6ebe2	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-08 09:26:03.917209+00	2026-12-08 09:26:03.917209+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-12-08 09:26:03.917209+00	Use this one next class!	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c
-b3fac3ef-933a-482f-b875-4e3c578b84df	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	3	\N	nice to meet you (please treat me well)	よろしくお願いします	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-52a6954c-316c-46d6-aff7-aa3b1f42bef9	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	2	\N	I'm from ~	〜から来ました	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-d3eaaccc-d2f6-4333-950f-29e20cd35314	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	1	\N	nice to meet you	はじめまして	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-460e18c3-3e84-4e32-aa95-13a789a7157c	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	3	\N	said before eating	いただきます	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-36020cf5-4e97-442d-85b0-c62026679321	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	2	\N	would you like ~?	〜はいかがですか	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-a5069374-53ad-4828-9097-8084ba4fcb44	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	1	\N	cheers	乾杯	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00	\N	\N	\N	\N
-efad55ed-cc9b-490f-b5d4-6247bc71f9b6	567412f7-45d4-453e-b3c6-50d00db66614	mistake	\N	\N	84ff5c4a-cca5-48d2-a9fa-1a2b7ff357ee	七時に起きるでした	七時に起きました	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	\N	\N	11111111-0000-4000-8000-000000000053
-91bafa70-3cfb-4bac-8ab8-a4d4a0754542	567412f7-45d4-453e-b3c6-50d00db66614	mistake	\N	\N	2fd0b2bb-5d8a-4811-82fc-9383a99730a2	電車を乗ります	電車に乗ります	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	\N	\N	\N	11111111-0000-4000-8000-000000000053
-924038ce-5388-452c-b131-b6bf3c450677	567412f7-45d4-453e-b3c6-50d00db66614	note	\N	\N	\N	How do you say "I take the train to work"?	電車で会社に行きます	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 11:48:15.997235+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-26 10:05:00+00	From our talk about your commute	11111111-0000-4000-8000-000000000053
-545e56c6-c471-41ef-ae00-6393289c30ca	567412f7-45d4-453e-b3c6-50d00db66614	expression	61039f76-b6a7-4bb1-8ba1-5bdc4dc354d5	1	\N	what time is it?	何時ですか（なんじですか）\n会議は何時ですか。	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-6fb83348-572a-455f-a9e4-2c74bcfd13ff	567412f7-45d4-453e-b3c6-50d00db66614	expression	6dec2921-582a-4dfb-8fbb-091b73440127	1	\N	always	いつも（いつも）\n週末はいつも公園を散歩します。	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00	\N	\N	\N	\N
-07123c75-2b7d-4286-9dad-f3fe8504a969	567412f7-45d4-453e-b3c6-50d00db66614	expression	5824cd5e-c194-488d-b51a-78b320217a27	1	\N	to get up	起きます（おきます）\n毎朝六時に起きます。	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 08:01:22.292816+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-26 10:05:00+00	You used this well. Keep going!	11111111-0000-4000-8000-000000000053
-0496bd65-92d8-4894-8a2f-73d7bcfd3cb0	567412f7-45d4-453e-b3c6-50d00db66614	expression	203831bf-e995-483c-9c6e-353a744ae17a	1	\N	to take the train	電車に乗ります（でんしゃにのります）\n八時の電車に乗ります。	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 08:01:22.292816+00	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-26 10:05:00+00	You used this well. Keep going!	11111111-0000-4000-8000-000000000053
+COPY public.cards (id, student_id, kind, set_id, expression_position, mistake_id, front, back, audio_path, fsrs, due_at, created_at) FROM stdin;
+730d0dac-3ebe-4a98-9374-0828660820c0	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+311cd60e-62f5-4c2b-8517-3b40d0ebca3b	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+75b7b031-c1d2-40eb-aa5e-02b3e8454f66	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+7b4b7309-1dda-4466-b3c7-45fb708248e6	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+b2256979-410d-4b65-b0ec-cb629af0ddae	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+235ede3e-e9fc-4948-9915-15f13dcd8aa5	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+83d0368e-d2f5-4173-b3c5-5fee2962d6f8	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+354c6497-b26e-4a8c-a949-0326cce8fc53	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+297618a3-6840-438c-998e-2bf1af71a4bf	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+221b01fb-27d8-4772-8930-b8922cb788b1	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+a6e92661-7250-4c4f-8a77-51b396cde008	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+85399ae7-46e1-41ea-a23c-63666f573cf6	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+401ed398-fe06-4483-b41a-c1bf78e0d07c	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+aeadbecb-1cce-4149-8a47-2da8bf59e116	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.286149+00
+da75827a-e7e1-4377-8dbc-803cfc4417d1	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	to have a reservation	予約している（よやくしている）\nレストランを予約しています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+28a3331f-2728-4824-b6bc-585cf6e6f187	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+804eb2ea-1aac-43f4-8aab-82aab0484376	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+07a49297-8f1f-4be4-871b-7f373e90c4f7	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	until	〜まで（〜まで）\n5時まで働きます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+8c754608-7139-4380-b787-94a2f5398008	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+4366ac9f-ec99-4bbb-af53-b86c66363e4e	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	to be included	付いている（ついている）\n朝ご飯が付いています。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+cead7585-e1c8-4351-b2b5-d983846f47bd	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	\N	large shared bath	大浴場（だいよくじょう）\n大浴場は広いです。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+56f0da18-b46c-4394-9414-f697ddbeeb5e	567412f7-45d4-453e-b3c6-50d00db66614	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	where is ...?	〜はどこですか（〜はどこですか）\n駅はどこですか。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.311052+00
+7bdf2330-f5cc-483d-99bd-ec03b7d82151	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+ad48291d-bbfb-45a9-b228-b5c3482273ef	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+94b69359-74af-4355-bd17-9eb82d22284f	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	1	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+aa657c28-acb8-4077-a097-5c51670db44c	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+4e8b5252-5823-403a-beab-003f70346107	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+01f5512b-a926-4e69-bd4c-41201bbbccbf	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	2	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+062f4638-1db3-474f-b7f3-744c10182f1f	245add51-e485-49f4-8a4d-3feff393efe9	expression	5d0f0ec6-5baa-493a-8548-64d1b66152d4	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+3950b9cc-8428-474b-b95a-f4698bc0d3e7	245add51-e485-49f4-8a4d-3feff393efe9	expression	6f10c2b5-9c2a-4c48-a0cf-020232712169	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+8f062003-0d94-4212-b4ca-fc990cc8f264	245add51-e485-49f4-8a4d-3feff393efe9	expression	1fc040e7-570a-42ae-9e63-d2443a4af0ce	3	\N	demo front	demo back	\N	{}	2026-12-13 07:38:04.0635+00	2026-12-08 07:38:04.0635+00
+4aa924d5-0764-4b6d-a0cb-2ad6df1742c9	567412f7-45d4-453e-b3c6-50d00db66614	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+d5cae079-3209-4f2d-9f86-f7f18bdea6f9	567412f7-45d4-453e-b3c6-50d00db66614	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+b4fd9bdc-7abf-46fb-874d-6f832709de90	567412f7-45d4-453e-b3c6-50d00db66614	expression	313f435a-ad6c-441d-812d-58ee0c33a418	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+100faeb2-5016-4e0b-b355-9840f521e602	567412f7-45d4-453e-b3c6-50d00db66614	expression	9c7f8f72-968b-40e8-a165-ef58470788a9	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+1a80f4ee-240b-4567-90bb-0a902e5489fc	567412f7-45d4-453e-b3c6-50d00db66614	expression	21fd35bc-2fc3-412c-bb27-914ac7ceae8b	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+d6888e95-d6fd-4674-b6ee-7e10402afd93	567412f7-45d4-453e-b3c6-50d00db66614	expression	d9baa082-5893-45f0-be52-87786d7f345b	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+685b59f6-199d-4271-a883-bbf627eb1248	567412f7-45d4-453e-b3c6-50d00db66614	expression	8fcd973c-e616-44c5-b48c-aeb12072bcf8	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+0160de69-4fb8-48bb-aaa5-827225a130d8	567412f7-45d4-453e-b3c6-50d00db66614	expression	45403173-086d-49a0-a644-0224cafa4cec	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+497671c5-2cfe-4973-9b7e-a00420fd20c9	567412f7-45d4-453e-b3c6-50d00db66614	expression	ad5f5ee9-403d-40bc-94ec-f1cb0ba16454	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+9e297046-1302-4f4f-a179-76d62f722f9b	567412f7-45d4-453e-b3c6-50d00db66614	expression	8500e866-6f47-4a37-adb8-0a3f1b9cae4f	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+e2eabda8-4f20-474e-aa34-44bb14726a12	567412f7-45d4-453e-b3c6-50d00db66614	expression	e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+a8b0adf8-c440-4243-a3a5-d032db262de0	567412f7-45d4-453e-b3c6-50d00db66614	expression	6328bb84-aa37-4fc2-891b-5255bff8c231	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+2b137cf9-cdd9-4cd2-9aa5-ff4deef00eaf	567412f7-45d4-453e-b3c6-50d00db66614	expression	3e627596-1c73-4bd2-b234-f833c410d551	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+7aff6ec5-3b89-4dc0-b6f8-522d9d108aeb	567412f7-45d4-453e-b3c6-50d00db66614	expression	43b97ed5-575f-4130-b628-56a3aa4dbb71	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+58c53278-93c8-4a06-8d2f-85f52163bafe	567412f7-45d4-453e-b3c6-50d00db66614	expression	9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+6c4b4b72-2855-4f12-8531-5ad4ae4f2c9d	567412f7-45d4-453e-b3c6-50d00db66614	expression	a5309578-0684-47ea-8c88-90043c8e5fc4	1	\N	f	b	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+bfa653c4-35db-4a1b-a205-13237a2ec4c5	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	..., please (choosing)	〜でお願いします（〜でおねがいします）\nカードでお願いします。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+ab9cce39-9680-4d7f-a7a8-848a81adaa7d	245add51-e485-49f4-8a4d-3feff393efe9	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	\N	to leave with someone	預ける（あずける）\nコートを預けます。	\N	{}	2026-12-07 00:00:00+00	2026-12-07 12:48:28.261607+00
+49057457-3f03-4ee4-b625-9ba8b691d0cf	49c41a2e-c447-4946-9f69-fd97cb7bdde5	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-08 09:26:03.917209+00	2026-12-08 09:26:03.917209+00
+0e7c2dff-f064-4b28-b750-3503d4b6ebe2	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	expression	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	from what time	何時から（なんじから）\n授業は何時からですか。	\N	{}	2026-12-08 09:26:03.917209+00	2026-12-08 09:26:03.917209+00
+b3fac3ef-933a-482f-b875-4e3c578b84df	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	3	\N	nice to meet you (please treat me well)	よろしくお願いします	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+52a6954c-316c-46d6-aff7-aa3b1f42bef9	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	2	\N	I'm from ~	〜から来ました	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+d3eaaccc-d2f6-4333-950f-29e20cd35314	245add51-e485-49f4-8a4d-3feff393efe9	expression	23b50570-6739-4485-b1e1-1fd29b5dfaf4	1	\N	nice to meet you	はじめまして	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+460e18c3-3e84-4e32-aa95-13a789a7157c	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	3	\N	said before eating	いただきます	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+36020cf5-4e97-442d-85b0-c62026679321	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	2	\N	would you like ~?	〜はいかがですか	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+a5069374-53ad-4828-9097-8084ba4fcb44	245add51-e485-49f4-8a4d-3feff393efe9	expression	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	1	\N	cheers	乾杯	\N	{}	2026-12-11 11:04:06.187207+00	2026-12-08 11:04:06.187207+00
+545e56c6-c471-41ef-ae00-6393289c30ca	567412f7-45d4-453e-b3c6-50d00db66614	expression	61039f76-b6a7-4bb1-8ba1-5bdc4dc354d5	1	\N	what time is it?	何時ですか（なんじですか）\n会議は何時ですか。	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+6fb83348-572a-455f-a9e4-2c74bcfd13ff	567412f7-45d4-453e-b3c6-50d00db66614	expression	6dec2921-582a-4dfb-8fbb-091b73440127	1	\N	always	いつも（いつも）\n週末はいつも公園を散歩します。	\N	{}	2026-12-18 08:01:22.292816+00	2026-12-08 08:01:22.292816+00
+07123c75-2b7d-4286-9dad-f3fe8504a969	567412f7-45d4-453e-b3c6-50d00db66614	expression	5824cd5e-c194-488d-b51a-78b320217a27	1	\N	to get up	起きます（おきます）\n毎朝六時に起きます。	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 08:01:22.292816+00
+0496bd65-92d8-4894-8a2f-73d7bcfd3cb0	567412f7-45d4-453e-b3c6-50d00db66614	expression	203831bf-e995-483c-9c6e-353a744ae17a	1	\N	to take the train	電車に乗ります（でんしゃにのります）\n八時の電車に乗ります。	\N	{}	2026-12-08 11:48:15.997235+00	2026-12-08 08:01:22.292816+00
 \.
 
 
@@ -766,45 +691,6 @@ e5e96a01-26a1-4c59-8001-df2a5b8e612c	4e8b5252-5823-403a-beab-003f70346107	3	2026
 9e754f7c-7dc3-428d-8da0-45a934fabd1a	4e8b5252-5823-403a-beab-003f70346107	3	2026-12-03 11:31:40+00	\N	\N
 dfbec267-9617-4dd7-abe4-413b31b53a64	4e8b5252-5823-403a-beab-003f70346107	3	2026-12-04 11:31:40+00	\N	\N
 674f692c-84ae-4d8a-b7dc-f6d2176a3cf1	4e8b5252-5823-403a-beab-003f70346107	3	2026-12-06 11:31:40+00	\N	\N
-14243ab2-db03-4d35-a2eb-82c3ab5c9b4c	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-09-28 11:32:00+00	\N	\N
-d471d075-714a-470f-ba5c-2d8f44796a49	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-09-30 11:32:00+00	\N	\N
-a99aab5b-7a3c-4781-ac5d-c4d4e30b4923	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-03 11:32:00+00	\N	\N
-ca018d05-dea5-401e-99d4-584d13003332	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-04 11:32:00+00	\N	\N
-feb15b45-4972-4fa1-8f20-f89f55b33738	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-06 11:32:00+00	\N	\N
-f3596328-3f47-4085-8864-896b0e45a2dd	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-07 11:32:00+00	\N	\N
-b647223a-6229-4e9b-8e09-ca16531a8352	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-11 11:32:00+00	\N	\N
-f3916888-83c2-45ee-90dd-ee6a6c197665	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-12 11:32:00+00	\N	\N
-03f0c3f2-350f-4536-9ed8-f4189201951d	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-13 11:32:00+00	\N	\N
-bbabc0b6-cc5e-4ec3-8e3d-2afca2865f84	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-15 11:32:00+00	\N	\N
-9ab610b4-2f30-4ec4-96fd-d3b54a070ef8	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-17 11:32:00+00	\N	\N
-6a06915c-993e-46d0-ab34-5dff08404246	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-18 11:32:00+00	\N	\N
-237cdfb6-194c-45d9-9cc5-62c8a729ad6b	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-19 11:32:00+00	\N	\N
-fcc64ba2-df64-40c1-96cf-c819e9c05bb2	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-25 11:32:00+00	\N	\N
-927cf1da-5733-4cbe-97f8-8e27b6781ed2	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-26 11:32:00+00	\N	\N
-a00723b7-f341-43d0-8470-dab6d62d561a	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-28 11:32:00+00	\N	\N
-a86bc7b7-6017-41ca-809f-e9e874850b57	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-29 11:32:00+00	\N	\N
-233d5c1b-282b-4849-9c15-4ca127d6feca	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-10-30 11:32:00+00	\N	\N
-bafbd0e3-ea81-44c2-a900-2960b4803dba	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-01 11:32:00+00	\N	\N
-478b3c1f-368d-41b6-824d-8ec250a3c446	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-02 11:32:00+00	\N	\N
-f6aae9b1-5897-4259-9954-37fca5d14b0e	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-05 11:32:00+00	\N	\N
-b8da0286-0942-4d06-99e0-9e27bcc077d3	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-06 11:32:00+00	\N	\N
-5eed4b62-53ce-4b57-9f2f-f66d51a27a5c	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-07 11:32:00+00	\N	\N
-2b4c7fb3-6cb2-44f1-aab8-3203e14d5823	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-08 11:32:00+00	\N	\N
-67de8b02-042d-4da7-9d45-f0738f2359e5	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-11 11:32:00+00	\N	\N
-c344a137-5f5e-4720-9f60-d77aed17a4d8	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-14 11:32:00+00	\N	\N
-2fdb176a-eeb4-4c53-87d0-1d6a490fef73	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-15 11:32:00+00	\N	\N
-f47dc4b9-8e51-4a8a-af4d-e77eb2c42721	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-16 11:32:00+00	\N	\N
-20e66240-de6f-4f9e-b156-bd33ba12e96b	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-19 11:32:00+00	\N	\N
-ff4eee1d-9062-4f05-bdd4-034da67172b8	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-20 11:32:00+00	\N	\N
-be834f16-fd77-4626-b37c-a21b15c1bf71	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-22 11:32:00+00	\N	\N
-eb00a18f-8a02-499e-aa9b-a925c74ac7a0	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-23 11:32:00+00	\N	\N
-e4f57eeb-9b8a-48d1-b611-070f26f67c0f	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-25 11:32:00+00	\N	\N
-82c05b3d-6aae-469e-a1b8-1cd4e7419842	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-27 11:32:00+00	\N	\N
-f4f0c468-364a-4e25-bdf3-5c69b9c4e33c	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-11-30 11:32:00+00	\N	\N
-5c51ae39-339f-467a-98a9-a0e3fd60c48d	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-12-02 11:32:00+00	\N	\N
-ce6aa613-0c5e-4f39-a16b-6acad519401f	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-12-03 11:32:00+00	\N	\N
-1c5bdb2e-34d8-49dd-9f21-9b2def06ae88	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-12-04 11:32:00+00	\N	\N
-f189f7eb-5d88-474a-984f-89c3175ca4a1	54df2694-f82d-4ce9-9d77-4e20d54c6532	3	2026-12-06 11:32:00+00	\N	\N
 bb2df77e-b7f7-4d51-9d17-44eae745477a	730d0dac-3ebe-4a98-9374-0828660820c0	3	2026-09-28 11:32:20+00	\N	\N
 2c32d15b-e4d8-4a06-8daa-46e5c9277f65	730d0dac-3ebe-4a98-9374-0828660820c0	3	2026-09-30 11:32:20+00	\N	\N
 fd140c36-f810-428b-b3e0-2f7c68b0e371	730d0dac-3ebe-4a98-9374-0828660820c0	3	2026-10-03 11:32:20+00	\N	\N
@@ -943,38 +829,6 @@ a153587d-8391-4cfc-88d2-94f5acda6d28	7bdf2330-f5cc-483d-99bd-ec03b7d82151	3	2026
 1877d085-a915-4267-936a-0dcbbcd8f55d	7bdf2330-f5cc-483d-99bd-ec03b7d82151	3	2026-11-30 11:33:20+00	\N	\N
 bb656954-d706-4c47-9d78-13e89f980153	7bdf2330-f5cc-483d-99bd-ec03b7d82151	3	2026-12-03 11:33:20+00	\N	\N
 b5d061a7-87db-46cd-8594-7546e828b0a3	7bdf2330-f5cc-483d-99bd-ec03b7d82151	3	2026-12-06 11:33:20+00	\N	\N
-14b17558-cbfc-423f-8a95-e7b0fd33c550	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-09-30 11:33:40+00	\N	\N
-f48c06a8-8728-4bf1-86b1-89f1374a74db	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-03 11:33:40+00	\N	\N
-4630c93f-a7b6-4773-986f-c48e51ff6c71	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-04 11:33:40+00	\N	\N
-d0283138-6080-44d6-af4e-a92d25d8a8b9	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-11 11:33:40+00	\N	\N
-95f57543-faec-4fcd-8e42-5903c2045828	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-12 11:33:40+00	\N	\N
-ce179564-a610-47f3-b2e7-3db278fd43da	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-13 11:33:40+00	\N	\N
-87769aca-e7b9-4986-9e74-b2b58974fa02	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-15 11:33:40+00	\N	\N
-acbc2907-da16-40e1-a8b9-a18f166ccf8d	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-17 11:33:40+00	\N	\N
-b059988e-17b0-4dc5-bfea-7c2dd6003d02	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-19 11:33:40+00	\N	\N
-a542ed94-beb7-4eac-a5e1-a6ca848b6412	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-25 11:33:40+00	\N	\N
-32daee5f-318f-4d22-ac67-ac8c08a65c7e	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-26 11:33:40+00	\N	\N
-3cc40b54-21bb-4ded-abb8-3b07feba1fe0	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-28 11:33:40+00	\N	\N
-7306b9ef-fc0f-4c01-b147-5762326f4d33	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-29 11:33:40+00	\N	\N
-69b2c4ab-7fda-4c94-84e1-bbab344b25bd	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-10-30 11:33:40+00	\N	\N
-3d8328b6-c915-4af7-9c8f-611a5e33e925	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-01 11:33:40+00	\N	\N
-539f8f65-7ef2-4ef1-bae9-6980024f54cf	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-02 11:33:40+00	\N	\N
-f7fec3a3-5f33-41f2-85c9-fe3718cb72aa	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-05 11:33:40+00	\N	\N
-56a01a1b-a34e-4f23-91ea-c5b0e97548c2	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-06 11:33:40+00	\N	\N
-28d29560-d353-4f26-a0fe-783db7c6ee19	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-07 11:33:40+00	\N	\N
-212ba8da-8600-4c5d-aff9-c641a5ff4a22	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-08 11:33:40+00	\N	\N
-72a51093-6535-49a0-b339-4749cc79d365	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-11 11:33:40+00	\N	\N
-a9ca0ced-d878-491a-9c87-aebed0525222	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-14 11:33:40+00	\N	\N
-dc825367-c1ff-479d-a8b2-73ec9747e1d4	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-15 11:33:40+00	\N	\N
-733765a8-75a1-4637-85e6-004279ba1b85	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-16 11:33:40+00	\N	\N
-dc882d86-5548-4e73-ab71-47a4c9cd5498	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-20 11:33:40+00	\N	\N
-56794717-4f1f-450b-942c-9b570bce5a3e	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-22 11:33:40+00	\N	\N
-008db912-8006-450f-bf53-339da7e9a1dd	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-25 11:33:40+00	\N	\N
-3a97fa5b-1e94-4930-87c0-cafd5b9b5825	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-27 11:33:40+00	\N	\N
-ba0ce512-29fd-4f7d-b41a-4feb9a0fe3f2	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-11-30 11:33:40+00	\N	\N
-e1531e5c-e440-4a2f-a087-cd53c618585f	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-12-02 11:33:40+00	\N	\N
-1a0343e2-adc8-487f-a6d3-077ec3e9261b	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-12-03 11:33:40+00	\N	\N
-7741a693-10e5-4103-b7fd-ce7bf05fffba	8d3aa4e0-dbae-4ddf-8928-e24853dd58d5	3	2026-12-06 11:33:40+00	\N	\N
 abfa0c8e-c4d2-477a-8e32-be3445f46fc5	8f062003-0d94-4212-b4ca-fc990cc8f264	3	2026-09-30 11:34:00+00	\N	\N
 b9faace6-c44e-462b-810a-6aee4929b4f8	8f062003-0d94-4212-b4ca-fc990cc8f264	3	2026-10-03 11:34:00+00	\N	\N
 231ea2a1-e58a-4f30-82fd-3f6815bbeef5	8f062003-0d94-4212-b4ca-fc990cc8f264	3	2026-10-04 11:34:00+00	\N	\N
@@ -1123,6 +977,37 @@ ae922c67-cd7b-47a2-9453-ad76f5659f9e	bfa653c4-35db-4a1b-a205-13237a2ec4c5	3	2026
 ALTER TABLE public.card_reviews ENABLE TRIGGER ALL;
 
 --
+-- Data for Name: coin_events; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+ALTER TABLE public.coin_events DISABLE TRIGGER ALL;
+
+COPY public.coin_events (id, student_id, amount, reason, ref, created_at) FROM stdin;
+1	245add51-e485-49f4-8a4d-3feff393efe9	10	achievement	wildfire:1	2026-12-10 13:14:51.953835+00
+2	245add51-e485-49f4-8a4d-3feff393efe9	10	achievement	scholar:1	2026-12-10 13:14:51.953835+00
+3	245add51-e485-49f4-8a4d-3feff393efe9	10	achievement	explorer:1	2026-12-10 13:14:51.953835+00
+4	245add51-e485-49f4-8a4d-3feff393efe9	10	achievement	sharpshot:1	2026-12-10 13:14:51.953835+00
+5	245add51-e485-49f4-8a4d-3feff393efe9	10	achievement	memory:1	2026-12-10 13:14:51.953835+00
+6	245add51-e485-49f4-8a4d-3feff393efe9	20	achievement	memory:2	2026-12-10 13:14:51.953835+00
+7	245add51-e485-49f4-8a4d-3feff393efe9	30	achievement	memory:3	2026-12-10 13:14:51.953835+00
+8	245add51-e485-49f4-8a4d-3feff393efe9	40	achievement	memory:4	2026-12-10 13:14:51.953835+00
+9	49c41a2e-c447-4946-9f69-fd97cb7bdde5	10	achievement	wildfire:1	2026-12-10 13:14:51.953835+00
+10	49c41a2e-c447-4946-9f69-fd97cb7bdde5	20	achievement	wildfire:2	2026-12-10 13:14:51.953835+00
+11	49c41a2e-c447-4946-9f69-fd97cb7bdde5	10	achievement	scholar:1	2026-12-10 13:14:51.953835+00
+12	49c41a2e-c447-4946-9f69-fd97cb7bdde5	10	achievement	explorer:1	2026-12-10 13:14:51.953835+00
+13	49c41a2e-c447-4946-9f69-fd97cb7bdde5	20	achievement	explorer:2	2026-12-10 13:14:51.953835+00
+14	49c41a2e-c447-4946-9f69-fd97cb7bdde5	30	achievement	explorer:3	2026-12-10 13:14:51.953835+00
+15	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	10	achievement	wildfire:1	2026-12-10 13:14:51.953835+00
+16	245add51-e485-49f4-8a4d-3feff393efe9	120	demo	\N	2026-12-10 13:14:51.953835+00
+17	49c41a2e-c447-4946-9f69-fd97cb7bdde5	260	demo	\N	2026-12-10 13:14:51.953835+00
+18	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	40	demo	\N	2026-12-10 13:14:51.953835+00
+19	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	20	demo	\N	2026-12-10 13:14:51.953835+00
+\.
+
+
+ALTER TABLE public.coin_events ENABLE TRIGGER ALL;
+
+--
 -- Data for Name: data_requests; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -1153,14 +1038,14 @@ ALTER TABLE public.diary_entries ENABLE TRIGGER ALL;
 
 ALTER TABLE public.drills DISABLE TRIGGER ALL;
 
-COPY public.drills (id, student_id, set_id, kind, items, score, available_from, completed_at, created_at, lesson_id) FROM stdin;
-91680120-5827-4c70-b264-753e7d119066	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	\N	2026-12-07	\N	2026-12-07 12:48:28.304188+00	\N
-855a7480-275e-4254-8b45-53dfdaf418a4	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	\N	2026-12-07	\N	2026-12-07 12:48:28.304188+00	\N
-902f66ca-a147-41ce-9bdc-d85d8e2884b7	567412f7-45d4-453e-b3c6-50d00db66614	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	\N	2026-12-07	\N	2026-12-07 12:48:28.33387+00	\N
-9be24045-108c-433a-9559-146b5cb82f68	567412f7-45d4-453e-b3c6-50d00db66614	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	\N	2026-12-07	\N	2026-12-07 12:48:28.33387+00	\N
-aec4d1c5-d100-43cf-98c3-27af52d60d32	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	3	2026-12-07	2026-12-08 05:42:45.34+00	2026-12-07 12:48:28.279937+00	\N
-52641cb4-8643-4aad-bd55-958b222fc89a	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	3	2026-12-07	2026-12-08 05:42:45.398+00	2026-12-07 12:48:28.279937+00	\N
-6a0c82c8-bcc7-48ec-8f85-cdb577b55c2f	567412f7-45d4-453e-b3c6-50d00db66614	\N	fix	[{"prompt": "七時に起きるでした", "accepted": ["七時に起きました"], "explanation_en": "Past: 起きました."}, {"prompt": "電車を乗ります", "accepted": ["電車に乗ります"], "explanation_en": "乗る takes に."}, {"prompt": "毎朝コーヒーを飲むます", "accepted": ["毎朝コーヒーを飲みます"], "explanation_en": "ます-form: 飲みます."}]	\N	2026-11-27	\N	2026-12-08 11:48:15.997235+00	11111111-0000-4000-8000-000000000053
+COPY public.drills (id, student_id, set_id, kind, items, score, available_from, completed_at, created_at) FROM stdin;
+91680120-5827-4c70-b264-753e7d119066	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	\N	2026-12-07	\N	2026-12-07 12:48:28.304188+00
+855a7480-275e-4254-8b45-53dfdaf418a4	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	\N	2026-12-07	\N	2026-12-07 12:48:28.304188+00
+902f66ca-a147-41ce-9bdc-d85d8e2884b7	567412f7-45d4-453e-b3c6-50d00db66614	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	\N	2026-12-07	\N	2026-12-07 12:48:28.33387+00
+9be24045-108c-433a-9559-146b5cb82f68	567412f7-45d4-453e-b3c6-50d00db66614	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	\N	2026-12-07	\N	2026-12-07 12:48:28.33387+00
+aec4d1c5-d100-43cf-98c3-27af52d60d32	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	cloze	[{"en": "Excuse me, may I leave my luggage?", "accepted": ["預けて"], "expression_position": 5, "sentence_with_blank": "すみません、荷物を＿＿もいいですか。"}, {"en": "Is breakfast included?", "accepted": ["付いて", "ついて"], "expression_position": 6, "sentence_with_blank": "朝ご飯は＿＿いますか。"}, {"en": "I have a reservation under Tanaka.", "accepted": ["予約"], "expression_position": 1, "sentence_with_blank": "田中で＿＿しているんですが。"}]	3	2026-12-07	2026-12-08 05:42:45.34+00	2026-12-07 12:48:28.279937+00
+52641cb4-8643-4aad-bd55-958b222fc89a	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	fix	[{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Topic は + ですか."}, {"prompt": "荷物を預かってもいいですか", "accepted": ["荷物を預けてもいいですか"], "explanation_en": "預ける = you leave your things."}, {"prompt": "浴衣を着るはいいですか", "accepted": ["浴衣を着てもいいですか"], "explanation_en": "て-form + もいいですか."}]	3	2026-12-07	2026-12-08 05:42:45.398+00	2026-12-07 12:48:28.279937+00
+6a0c82c8-bcc7-48ec-8f85-cdb577b55c2f	567412f7-45d4-453e-b3c6-50d00db66614	\N	fix	[{"prompt": "七時に起きるでした", "accepted": ["七時に起きました"], "explanation_en": "Past: 起きました."}, {"prompt": "電車を乗ります", "accepted": ["電車に乗ります"], "explanation_en": "乗る takes に."}, {"prompt": "毎朝コーヒーを飲むます", "accepted": ["毎朝コーヒーを飲みます"], "explanation_en": "ます-form: 飲みます."}]	\N	2026-11-27	\N	2026-12-08 11:48:15.997235+00
 \.
 
 
@@ -1494,23 +1379,6 @@ ce29274b-a2c9-49f5-b664-60c47176a77b	〜をきっかけとして / 〜をきっ�
 
 
 ALTER TABLE public.grammar ENABLE TRIGGER ALL;
-
---
--- Data for Name: group_members; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.group_members DISABLE TRIGGER ALL;
-
-COPY public.group_members (group_id, student_id, joined_on, left_on) FROM stdin;
-422679bd-b02f-4578-9696-ceb84e4c2d3b	245add51-e485-49f4-8a4d-3feff393efe9	2026-12-07	\N
-422679bd-b02f-4578-9696-ceb84e4c2d3b	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	2026-12-07	\N
-422679bd-b02f-4578-9696-ceb84e4c2d3b	567412f7-45d4-453e-b3c6-50d00db66614	2026-12-07	\N
-b93e1447-0048-4048-88b9-a1dc5b44d0ba	49c41a2e-c447-4946-9f69-fd97cb7bdde5	2026-12-07	\N
-b93e1447-0048-4048-88b9-a1dc5b44d0ba	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	2026-12-07	\N
-\.
-
-
-ALTER TABLE public.group_members ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: jobs; Type: TABLE DATA; Schema: public; Owner: -
@@ -3816,107 +3684,62 @@ COPY public.kanji (kanji, jlpt, source, created_at) FROM stdin;
 ALTER TABLE public.kanji ENABLE TRIGGER ALL;
 
 --
--- Data for Name: lesson_attendance; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: league_groups; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-ALTER TABLE public.lesson_attendance DISABLE TRIGGER ALL;
+ALTER TABLE public.league_groups DISABLE TRIGGER ALL;
 
-COPY public.lesson_attendance (lesson_id, student_id, attended, teacher_comment, good_moments) FROM stdin;
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	t	\N	[{"quote": "朝ご飯は付いていますか", "note_en": "Used 付いている perfectly."}]
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[{"quote": "夕食は部屋で食べられますか", "note_en": "Nice use of the potential form."}]
-d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	49c41a2e-c447-4946-9f69-fd97cb7bdde5	t	\N	[{"quote": "お願いしてもいいですか", "note_en": "Polite and natural."}]
-d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	t	\N	[{"quote": "Wi-Fiのパスワードを教えていただけますか", "note_en": "Very polite request."}]
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	245add51-e485-49f4-8a4d-3feff393efe9	t	Your ryokan role-play was so natural — great job asking about check-out!	[{"quote": "チェックアウトは何時までですか", "note_en": "Natural, polite question."}]
-25f89bb1-a1aa-4bfe-a84d-df4b651b8955	245add51-e485-49f4-8a4d-3feff393efe9	t	\N	[]
-c30a7d5d-bc6a-4eec-a6d3-16b1ee4e4d33	245add51-e485-49f4-8a4d-3feff393efe9	t	\N	[]
-35442ed3-6f37-40df-84cd-e28933132726	245add51-e485-49f4-8a4d-3feff393efe9	t	\N	[]
-eb844dfa-ffe2-46a8-8b62-0d347ef602c1	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-1a20b5b6-d409-48d5-9ef9-bbe200501e1b	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-33e4415a-f93a-4fec-b33c-cab7ba265181	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-7a77fb67-d252-4ef3-86ba-d6c6a5d149d8	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-052b39f5-8179-459f-91f9-166cffaf576b	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-bee2afff-0df8-4020-865d-ec5f06cac887	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-2738dae9-71b0-4a96-ad13-4b6ff93c933e	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-288778e8-767a-477d-992d-c29d5cd12d53	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-77f968ff-e58b-4011-ac62-9d70f98bdf50	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-ac825974-2a40-49d4-9095-443c998ba475	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-f92497f8-4217-4667-a257-ac38273042b7	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-0074aafe-9789-4ad0-afc2-dfe92ba40f13	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-60be7634-349d-4cc2-a687-b91583f50124	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-18bd8a0a-b515-4b8e-9fbc-2878630c0f00	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-8ddef9af-a604-4c92-8851-6990baf6b69f	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-70b62f05-f7d0-4f30-98ae-5e1f3d9e9170	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-749e9378-fef3-4576-96d1-0e7ae419034f	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-2ec0f216-7ba5-48cb-8aff-c562e3d7369f	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-0d4cd83d-8a53-450f-8867-15b7e2dd5161	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-225622b0-abf5-4c6a-a729-e8ed89ff98eb	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-11111111-0000-4000-8000-000000000051	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-11111111-0000-4000-8000-000000000052	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
-11111111-0000-4000-8000-000000000053	567412f7-45d4-453e-b3c6-50d00db66614	t	\N	[]
+COPY public.league_groups (id, week_start, tier, closed_at, created_at) FROM stdin;
+4a977e4c-9746-44aa-b94e-eca0e92301a7	2026-12-07	1	\N	2026-12-10 13:14:51.953835+00
+418ee325-f70d-4b87-95bc-ed1b7872d1a5	2026-12-07	0	\N	2026-12-10 13:14:51.953835+00
 \.
 
 
-ALTER TABLE public.lesson_attendance ENABLE TRIGGER ALL;
+ALTER TABLE public.league_groups ENABLE TRIGGER ALL;
 
 --
--- Data for Name: lesson_bookings; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: league_members; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-ALTER TABLE public.lesson_bookings DISABLE TRIGGER ALL;
+ALTER TABLE public.league_members DISABLE TRIGGER ALL;
 
-COPY public.lesson_bookings (lesson_id, student_id, unit_id, booked_at) FROM stdin;
-11111111-0000-4000-8000-0000000000e1	245add51-e485-49f4-8a4d-3feff393efe9	5a561d44-bc97-445d-8989-494e5cc472ed	2026-12-06 11:48:15.997235+00
-11111111-0000-4000-8000-0000000000e1	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	5a561d44-bc97-445d-8989-494e5cc472ed	2026-12-07 11:48:15.997235+00
-11111111-0000-4000-8000-000000000051	567412f7-45d4-453e-b3c6-50d00db66614	affd7744-0bb3-4b52-bc61-6ec20c27b592	2026-10-11 09:00:00+00
-11111111-0000-4000-8000-000000000052	567412f7-45d4-453e-b3c6-50d00db66614	8fc0dd72-2fe3-44a1-b5da-b9317fc52974	2026-11-01 09:00:00+00
-11111111-0000-4000-8000-000000000053	567412f7-45d4-453e-b3c6-50d00db66614	b96cc8c6-8885-4fb2-8900-6f149b9fcb48	2026-11-22 09:00:00+00
-11111111-0000-4000-8000-0000000000a4	db3b16d4-c0d6-4f11-9bc7-fc8d74ceacac	020a8062-94cf-4216-ab93-2501d7a588bd	2026-12-08 11:48:15.997235+00
+COPY public.league_members (group_id, student_id, week_start, place, result) FROM stdin;
+4a977e4c-9746-44aa-b94e-eca0e92301a7	245add51-e485-49f4-8a4d-3feff393efe9	2026-12-07	\N	\N
+4a977e4c-9746-44aa-b94e-eca0e92301a7	49c41a2e-c447-4946-9f69-fd97cb7bdde5	2026-12-07	\N	\N
+4a977e4c-9746-44aa-b94e-eca0e92301a7	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	2026-12-07	\N	\N
+418ee325-f70d-4b87-95bc-ed1b7872d1a5	567412f7-45d4-453e-b3c6-50d00db66614	2026-12-07	\N	\N
 \.
 
 
-ALTER TABLE public.lesson_bookings ENABLE TRIGGER ALL;
+ALTER TABLE public.league_members ENABLE TRIGGER ALL;
 
 --
--- Data for Name: lesson_briefs; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: lesson_runs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-ALTER TABLE public.lesson_briefs DISABLE TRIGGER ALL;
+ALTER TABLE public.lesson_runs DISABLE TRIGGER ALL;
 
-COPY public.lesson_briefs (lesson_id, content, generated_at, sent_at) FROM stdin;
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	{"group": {"focus_ja": "ロールプレイで全員に「〜てもいいですか」を2回ずつ言わせる。", "common_struggles": ["〜てもいいですか（許可を求める）", "預ける／預かる"]}, "students": [{"name": "Emma Brown", "label": "Emma Brown", "struggled": [{"evidence": "Said 預かる twice in AI practice", "expression": "預ける", "question_ja": "旅行のとき、ホテルに荷物を預けたことがありますか。"}], "student_id": "245add51-e485-49f4-8a4d-3feff393efe9", "not_prepared": [], "recurring_mistakes": ["預かる/預ける"]}, {"name": "Mia Wilson", "label": "Mia Wilson", "struggled": [{"evidence": "Answered the recall item in English", "expression": "〜てもいいですか", "question_ja": "この部屋で写真を撮ってもいいですか。"}], "student_id": "567412f7-45d4-453e-b3c6-50d00db66614", "not_prepared": ["prep"], "recurring_mistakes": []}, {"name": "Ken Miller", "label": "Ken Miller", "struggled": [{"evidence": "Did not use it in the role-play", "expression": "付いている", "question_ja": "朝ご飯は付いていますか。と聞いてみましょう。"}], "student_id": "89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6", "not_prepared": ["review"], "recurring_mistakes": ["とても の位置"]}]}	2026-12-07 12:48:27.817331+00	\N
-d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	{"group": {"focus_ja": "ロールプレイで全員に「〜てもいいですか」を2回ずつ言わせる。", "common_struggles": ["〜てもいいですか（許可を求める）", "預ける／預かる"]}, "students": [{"name": "Sofia Rossi", "label": "Sofia Rossi", "struggled": [{"evidence": "Said 預かる twice in AI practice", "expression": "預ける", "question_ja": "旅行のとき、ホテルに荷物を預けたことがありますか。"}], "student_id": "27c1590c-54a7-4c8f-95bc-b93c1cf36e13", "not_prepared": [], "recurring_mistakes": ["預かる/預ける"]}, {"name": "Leo Garcia", "label": "Leo Garcia", "struggled": [{"evidence": "Answered the recall item in English", "expression": "〜てもいいですか", "question_ja": "この部屋で写真を撮ってもいいですか。"}], "student_id": "49c41a2e-c447-4946-9f69-fd97cb7bdde5", "not_prepared": ["prep"], "recurring_mistakes": []}]}	2026-12-07 12:48:28.064798+00	\N
+COPY public.lesson_runs (id, student_id, set_id, part, started_at, finished_at, total, correct, xp) FROM stdin;
+56001925-32c5-4fce-9df9-d1e97e7af655	245add51-e485-49f4-8a4d-3feff393efe9	5c117edc-10db-46de-838a-9438e40ba394	1	2026-12-06 13:14:51.953835+00	2026-12-06 13:14:51.953835+00	9	8	10
+2cb48f0d-484f-4350-96b9-260ce1b90503	245add51-e485-49f4-8a4d-3feff393efe9	5c117edc-10db-46de-838a-9438e40ba394	2	2026-12-07 13:14:51.953835+00	2026-12-07 13:14:51.953835+00	9	8	10
+2dd30d08-5934-46fb-a6b3-123c0cc3b144	245add51-e485-49f4-8a4d-3feff393efe9	5c117edc-10db-46de-838a-9438e40ba394	3	2026-12-08 13:14:51.953835+00	2026-12-08 13:14:51.953835+00	9	8	10
+e132df6e-39cf-4a28-a976-69c35deb4893	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	2026-12-09 13:14:51.953835+00	2026-12-09 13:14:51.953835+00	9	9	15
+44956932-7e4a-4c8c-9b58-9e0b9612361c	49c41a2e-c447-4946-9f69-fd97cb7bdde5	5c117edc-10db-46de-838a-9438e40ba394	1	2026-12-01 13:14:51.953835+00	2026-12-01 13:14:51.953835+00	9	8	10
+180adce2-1832-45a5-868d-805ed83bd5f5	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	2026-12-01 13:14:51.953835+00	2026-12-01 13:14:51.953835+00	9	8	10
+20fc77dc-f75f-4a10-86b5-c2a383eba002	49c41a2e-c447-4946-9f69-fd97cb7bdde5	f881ae81-97e9-48f5-9a4b-fc70c42e8823	1	2026-12-01 13:14:51.953835+00	2026-12-01 13:14:51.953835+00	9	8	10
+0545c3bc-6af3-46e6-9a48-0273316ffcbe	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b02d0675-182f-4314-83b6-57d9bf042495	1	2026-12-01 13:14:51.953835+00	2026-12-01 13:14:51.953835+00	9	8	10
+856d6df1-6568-4c02-bbc2-fe67bbc840fd	49c41a2e-c447-4946-9f69-fd97cb7bdde5	5c117edc-10db-46de-838a-9438e40ba394	2	2026-12-02 13:14:51.953835+00	2026-12-02 13:14:51.953835+00	9	8	10
+ec729603-a28f-4a90-822e-e7c578cc7b39	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	2026-12-02 13:14:51.953835+00	2026-12-02 13:14:51.953835+00	9	8	10
+0a1ff91f-3bb2-4c0f-877a-8b610c909f42	49c41a2e-c447-4946-9f69-fd97cb7bdde5	f881ae81-97e9-48f5-9a4b-fc70c42e8823	2	2026-12-02 13:14:51.953835+00	2026-12-02 13:14:51.953835+00	9	8	10
+f2cd34f7-acae-488b-ab78-7f823f854d51	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b02d0675-182f-4314-83b6-57d9bf042495	2	2026-12-02 13:14:51.953835+00	2026-12-02 13:14:51.953835+00	9	8	10
+0a65a6a7-cb9d-4116-9d09-7302d469de92	49c41a2e-c447-4946-9f69-fd97cb7bdde5	5c117edc-10db-46de-838a-9438e40ba394	3	2026-12-03 13:14:51.953835+00	2026-12-03 13:14:51.953835+00	9	8	10
+cfabd057-f84d-46ff-afb0-e28a69e023dd	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	2026-12-03 13:14:51.953835+00	2026-12-03 13:14:51.953835+00	9	8	10
+40316dc6-ab5c-4382-a0b9-9dc4cbb23dcf	49c41a2e-c447-4946-9f69-fd97cb7bdde5	f881ae81-97e9-48f5-9a4b-fc70c42e8823	3	2026-12-03 13:14:51.953835+00	2026-12-03 13:14:51.953835+00	9	8	10
+5c821511-6cd8-4e0b-b479-4124760fe4ea	49c41a2e-c447-4946-9f69-fd97cb7bdde5	b02d0675-182f-4314-83b6-57d9bf042495	3	2026-12-03 13:14:51.953835+00	2026-12-03 13:14:51.953835+00	9	8	10
 \.
 
 
-ALTER TABLE public.lesson_briefs ENABLE TRIGGER ALL;
-
---
--- Data for Name: lesson_feedback; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.lesson_feedback DISABLE TRIGGER ALL;
-
-COPY public.lesson_feedback (lesson_id, student_id, rating, comment, created_at) FROM stdin;
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	5	The role-play cards were really fun.	2026-12-07 12:48:28.495982+00
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	567412f7-45d4-453e-b3c6-50d00db66614	4	A bit fast for me, but very useful.	2026-12-07 12:48:28.495982+00
-\.
-
-
-ALTER TABLE public.lesson_feedback ENABLE TRIGGER ALL;
-
---
--- Data for Name: lesson_quality; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.lesson_quality DISABLE TRIGGER ALL;
-
-COPY public.lesson_quality (lesson_id, student_talk_ratio, per_student, expression_uses, brief_followthrough, approval_lag_minutes, computed_at) FROM stdin;
-d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	0.666666666666667	{"27c1590c-54a7-4c8f-95bc-b93c1cf36e13": {"talk_ms": 4000, "mistakes": 1}, "49c41a2e-c447-4946-9f69-fd97cb7bdde5": {"talk_ms": 4000, "mistakes": 2}}	{"27c1590c-54a7-4c8f-95bc-b93c1cf36e13": [{"count": 1, "correct": true, "position": 1}], "49c41a2e-c447-4946-9f69-fd97cb7bdde5": [{"count": 1, "correct": true, "position": 4}]}	0	\N	2026-12-07 12:48:28.210949+00
-dd1b03c0-83fb-43e9-9df1-61a79495b7f5	0.8	{"245add51-e485-49f4-8a4d-3feff393efe9": {"talk_ms": 8000, "mistakes": 3}, "567412f7-45d4-453e-b3c6-50d00db66614": {"talk_ms": 4000, "mistakes": 1}, "89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6": {"talk_ms": 4000, "mistakes": 2}}	{"245add51-e485-49f4-8a4d-3feff393efe9": [{"count": 3, "correct": true, "position": 1}, {"count": 2, "correct": false, "position": 5}, {"count": 1, "correct": true, "position": 6}], "567412f7-45d4-453e-b3c6-50d00db66614": [{"count": 1, "correct": true, "position": 3}], "89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6": [{"count": 2, "correct": true, "position": 2}, {"count": 1, "correct": true, "position": 7}]}	0.333333333333333	380	2026-12-07 12:48:28.004993+00
-\.
-
-
-ALTER TABLE public.lesson_quality ENABLE TRIGGER ALL;
+ALTER TABLE public.lesson_runs ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: mistake_patterns; Type: TABLE DATA; Schema: public; Owner: -
@@ -3939,29 +3762,9 @@ ALTER TABLE public.mistake_patterns ENABLE TRIGGER ALL;
 ALTER TABLE public.notifications DISABLE TRIGGER ALL;
 
 COPY public.notifications (id, user_id, kind, channel, payload, sent_at, read_at, created_at) FROM stdin;
-02cd12c3-d8c8-4280-a84a-49827938b08a	c5a712ab-2aa4-4ea1-966c-26913400649c	brief_ready	in_app	{"group": "水曜20時 初級A", "lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:27.817331+00
-7fcfade1-abef-46ef-af6a-de9a318732b1	c5a712ab-2aa4-4ea1-966c-26913400649c	brief_ready	email	{"group": "水曜20時 初級A", "lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:27.817331+00
-d6010131-8847-4d65-87c4-7d1266ab3606	c5a712ab-2aa4-4ea1-966c-26913400649c	approval_needed	in_app	{"group": "水曜20時 初級A", "lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:28.004993+00
-7679258b-89ce-4990-81e1-f9c051a317bb	c5a712ab-2aa4-4ea1-966c-26913400649c	approval_needed	email	{"group": "水曜20時 初級A", "lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:28.004993+00
-9a3a5677-bc6d-4adf-a400-a4725e5b9d7e	c5a712ab-2aa4-4ea1-966c-26913400649c	brief_ready	in_app	{"group": "日曜18時 初級B", "lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-07 12:48:28.064798+00
-d31717a1-6e54-4220-8e45-f8a2fc987b39	c5a712ab-2aa4-4ea1-966c-26913400649c	brief_ready	email	{"group": "日曜18時 初級B", "lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-07 12:48:28.064798+00
-2c8cc626-46bf-4464-ae83-f77b960f881f	c5a712ab-2aa4-4ea1-966c-26913400649c	approval_needed	in_app	{"group": "日曜18時 初級B", "lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-07 12:48:28.210949+00
-8d7ef004-8b78-42fa-bcbe-f34c594436ea	c5a712ab-2aa4-4ea1-966c-26913400649c	approval_needed	email	{"group": "日曜18時 初級B", "lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-07 12:48:28.210949+00
 ab7cecec-40c6-4830-8951-d666bf4d5441	245add51-e485-49f4-8a4d-3feff393efe9	review_ready	in_app	{"lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:28.279937+00
 a5d4d5fd-6bb0-4a96-8d56-d58a538755bc	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	review_ready	in_app	{"lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:28.304188+00
 44c3dded-98cb-4437-b32f-13de4ba0f034	567412f7-45d4-453e-b3c6-50d00db66614	review_ready	in_app	{"lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-07 12:48:28.33387+00
-e229147f-6c22-415d-b82b-8ebd35bc791e	245add51-e485-49f4-8a4d-3feff393efe9	weekly_report	in_app	{"week_start": "2026-11-30"}	\N	\N	2026-12-07 12:48:28.475305+00
-f113ae39-67e1-4534-b9d3-9ee37f446377	245add51-e485-49f4-8a4d-3feff393efe9	weekly_report	email	{"week_start": "2026-11-30"}	\N	\N	2026-12-07 12:48:28.475305+00
-12c8704c-c903-479e-864f-27b44a25c49e	7a0e9a51-0000-4000-8000-00000000aa02	substitution_requested	in_app	{"lesson_id": "0054c670-3f37-42f5-8683-8959ad01f796"}	\N	\N	2026-12-07 14:22:21.216324+00
-adf05125-5c81-48b8-b576-5ba968f95f6f	7a0e9a51-0000-4000-8000-00000000aa02	substitution_requested	email	{"lesson_id": "0054c670-3f37-42f5-8683-8959ad01f796"}	\N	\N	2026-12-07 14:22:21.216324+00
-93071cb7-5b5f-415d-af85-c2a2d3e826b1	c5a712ab-2aa4-4ea1-966c-26913400649c	substitution_accepted	in_app	{"lesson_id": "0054c670-3f37-42f5-8683-8959ad01f796"}	\N	\N	2026-12-07 14:22:21.920626+00
-d848b198-5b05-491b-89a5-b0a779432859	c5a712ab-2aa4-4ea1-966c-26913400649c	substitution_accepted	email	{"lesson_id": "0054c670-3f37-42f5-8683-8959ad01f796"}	\N	\N	2026-12-07 14:22:21.920626+00
-5b92946b-9f6e-42c1-83a7-29013ca98d59	245add51-e485-49f4-8a4d-3feff393efe9	review_picked	in_app	{"lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-08 09:25:57.648577+00
-fe35e5d8-c88d-439c-aa25-706167ed89b2	245add51-e485-49f4-8a4d-3feff393efe9	review_picked	email	{"lesson_id": "dd1b03c0-83fb-43e9-9df1-61a79495b7f5"}	\N	\N	2026-12-08 09:25:57.648577+00
-09b20930-c687-41a4-8b4a-656358ede4a7	49c41a2e-c447-4946-9f69-fd97cb7bdde5	review_picked	in_app	{"lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-08 09:26:03.917209+00
-7598d1ef-6e87-42d8-b261-932955bf6470	49c41a2e-c447-4946-9f69-fd97cb7bdde5	review_picked	email	{"lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-08 09:26:03.917209+00
-4d0ba3aa-61d6-472a-b9b1-2ed732a48be0	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	review_picked	in_app	{"lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-08 09:26:03.917209+00
-5ddbf27b-c34b-4852-b4f5-ca8c7a73e3af	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	review_picked	email	{"lesson_id": "d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c"}	\N	\N	2026-12-08 09:26:03.917209+00
 \.
 
 
@@ -3985,32 +3788,32 @@ ALTER TABLE public.placement_tests ENABLE TRIGGER ALL;
 
 ALTER TABLE public.practice_sessions DISABLE TRIGGER ALL;
 
-COPY public.practice_sessions (id, student_id, set_id, mode, status, step, started_at, last_activity_at, finished_at, summary, prompt_version, context) FROM stdin;
-ecb627b0-f866-4ca6-a507-1315d05c9d3e	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	text	finished	3	2026-12-05 12:48:27.703964+00	2026-12-07 12:48:27.703964+00	2026-12-05 13:02:27.703964+00	{"tip_en": "In Wednesday's lesson, try 預ける when you arrive at the ryokan.", "mistakes": [{"said": "荷物を預かってもいいですか", "type": "vocabulary", "correct": "荷物を預けてもいいですか", "note_en": "預ける is for your own things; 預かる is what the staff do."}, {"said": "チェックアウトは何時ですか", "type": "unnatural", "correct": "チェックアウトは何時までですか", "note_en": "まで (until) sounds more natural for a deadline."}], "mistake_ids": ["8c4876b3-2aa2-48d7-a536-4029a3e38ef6", "4f77a5b0-4db6-4378-a872-bea81e969247"], "more_natural": [{"said": "Wi-Fiありますか", "natural": "Wi-Fiは使えますか", "note_en": "Asks if you can use it."}], "used_expressions": [1, 2, 6], "struggled_expressions": [5]}	practice.summarize/v1	{"roleplay": 0, "recall_positions": [1, 2, 3, 4, 5, 6]}
-f10ccc4a-3684-4b3e-82bb-e74eb32e4315	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	text	active	2	2026-12-07 12:48:28.353308+00	2026-12-08 12:50:59.953+00	\N	\N	\N	{"roleplay": 0, "recall_positions": [1, 2, 3, 4, 5, 6]}
-b96cd305-3c28-40bf-98b7-04459b3ebc95	245add51-e485-49f4-8a4d-3feff393efe9	5d0f0ec6-5baa-493a-8548-64d1b66152d4	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}
-2a87a837-7e27-4109-9713-ab4bf07c42e2	245add51-e485-49f4-8a4d-3feff393efe9	6f10c2b5-9c2a-4c48-a0cf-020232712169	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}
-d8f8b0ad-3d88-4480-83eb-7003536fc28c	245add51-e485-49f4-8a4d-3feff393efe9	1fc040e7-570a-42ae-9e63-d2443a4af0ce	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}
-f80ce18f-5399-4f6b-beee-5593db20c2c3	567412f7-45d4-453e-b3c6-50d00db66614	23b50570-6739-4485-b1e1-1fd29b5dfaf4	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-26ded239-380f-4275-a367-034d5d7aafef	567412f7-45d4-453e-b3c6-50d00db66614	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-535f65a6-ea33-4c91-9677-3e34413b1e6d	567412f7-45d4-453e-b3c6-50d00db66614	313f435a-ad6c-441d-812d-58ee0c33a418	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-00e07ebd-22d9-4095-b28a-1a65bc034021	567412f7-45d4-453e-b3c6-50d00db66614	9c7f8f72-968b-40e8-a165-ef58470788a9	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-1596f446-e8ed-4cf8-a48b-cd4d03481d4b	567412f7-45d4-453e-b3c6-50d00db66614	21fd35bc-2fc3-412c-bb27-914ac7ceae8b	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-bcb903f3-c17e-4ee8-a4dc-0cf34161e31a	567412f7-45d4-453e-b3c6-50d00db66614	d9baa082-5893-45f0-be52-87786d7f345b	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-8105b14c-911b-4ff8-a9ce-432ac5244251	567412f7-45d4-453e-b3c6-50d00db66614	8fcd973c-e616-44c5-b48c-aeb12072bcf8	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-f8516f3b-0275-4e8a-9133-f9bd426dd491	567412f7-45d4-453e-b3c6-50d00db66614	45403173-086d-49a0-a644-0224cafa4cec	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-aed23266-042b-42db-93a7-7f3b9f32f9ce	567412f7-45d4-453e-b3c6-50d00db66614	5824cd5e-c194-488d-b51a-78b320217a27	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-f16e2469-fbbe-43b1-8f9c-0d4914087d4e	567412f7-45d4-453e-b3c6-50d00db66614	61039f76-b6a7-4bb1-8ba1-5bdc4dc354d5	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-0c8070b4-255a-4958-a1e1-4b5abb4d87e1	567412f7-45d4-453e-b3c6-50d00db66614	203831bf-e995-483c-9c6e-353a744ae17a	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-cc8beab9-d5b2-4173-b9bd-40a373c0d9fe	567412f7-45d4-453e-b3c6-50d00db66614	6dec2921-582a-4dfb-8fbb-091b73440127	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-d0ac83f6-150d-4252-88a1-52d9fecc8a07	567412f7-45d4-453e-b3c6-50d00db66614	ad5f5ee9-403d-40bc-94ec-f1cb0ba16454	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-493ba4ff-c8df-4ffc-bfa5-fb05f914c03e	567412f7-45d4-453e-b3c6-50d00db66614	8500e866-6f47-4a37-adb8-0a3f1b9cae4f	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-87c0a333-0628-4c66-b8ea-e52b4bd59d5f	567412f7-45d4-453e-b3c6-50d00db66614	e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-4c263451-ea35-429d-9a14-d4e943a78fbe	567412f7-45d4-453e-b3c6-50d00db66614	6328bb84-aa37-4fc2-891b-5255bff8c231	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-385313b2-0b31-4db4-81e1-8c96cf2eccb0	567412f7-45d4-453e-b3c6-50d00db66614	3e627596-1c73-4bd2-b234-f833c410d551	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-76e5bbe1-994c-4848-b900-a1ce83c554ff	567412f7-45d4-453e-b3c6-50d00db66614	43b97ed5-575f-4130-b628-56a3aa4dbb71	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-e33253c3-a043-4752-a0c7-8bf2ee8b9b74	567412f7-45d4-453e-b3c6-50d00db66614	9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
-600c92cd-ff80-4bde-9dab-eea2c2ea144e	567412f7-45d4-453e-b3c6-50d00db66614	a5309578-0684-47ea-8c88-90043c8e5fc4	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}
+COPY public.practice_sessions (id, student_id, set_id, mode, status, step, started_at, last_activity_at, finished_at, summary, prompt_version, context, unit_id) FROM stdin;
+ecb627b0-f866-4ca6-a507-1315d05c9d3e	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	text	finished	3	2026-12-05 12:48:27.703964+00	2026-12-07 12:48:27.703964+00	2026-12-05 13:02:27.703964+00	{"tip_en": "In Wednesday's lesson, try 預ける when you arrive at the ryokan.", "mistakes": [{"said": "荷物を預かってもいいですか", "type": "vocabulary", "correct": "荷物を預けてもいいですか", "note_en": "預ける is for your own things; 預かる is what the staff do."}, {"said": "チェックアウトは何時ですか", "type": "unnatural", "correct": "チェックアウトは何時までですか", "note_en": "まで (until) sounds more natural for a deadline."}], "mistake_ids": ["8c4876b3-2aa2-48d7-a536-4029a3e38ef6", "4f77a5b0-4db6-4378-a872-bea81e969247"], "more_natural": [{"said": "Wi-Fiありますか", "natural": "Wi-Fiは使えますか", "note_en": "Asks if you can use it."}], "used_expressions": [1, 2, 6], "struggled_expressions": [5]}	practice.summarize/v1	{"roleplay": 0, "recall_positions": [1, 2, 3, 4, 5, 6]}	\N
+f10ccc4a-3684-4b3e-82bb-e74eb32e4315	245add51-e485-49f4-8a4d-3feff393efe9	b492997e-a9f8-49a8-a495-2cf74e3cd6b3	text	active	2	2026-12-07 12:48:28.353308+00	2026-12-08 12:50:59.953+00	\N	\N	\N	{"roleplay": 0, "recall_positions": [1, 2, 3, 4, 5, 6]}	\N
+b96cd305-3c28-40bf-98b7-04459b3ebc95	245add51-e485-49f4-8a4d-3feff393efe9	5d0f0ec6-5baa-493a-8548-64d1b66152d4	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}	\N
+2a87a837-7e27-4109-9713-ab4bf07c42e2	245add51-e485-49f4-8a4d-3feff393efe9	6f10c2b5-9c2a-4c48-a0cf-020232712169	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}	\N
+d8f8b0ad-3d88-4480-83eb-7003536fc28c	245add51-e485-49f4-8a4d-3feff393efe9	1fc040e7-570a-42ae-9e63-d2443a4af0ce	text	finished	1	2026-12-08 07:38:04.05829+00	2026-12-08 07:38:04.05829+00	\N	\N	\N	{}	\N
+f80ce18f-5399-4f6b-beee-5593db20c2c3	567412f7-45d4-453e-b3c6-50d00db66614	23b50570-6739-4485-b1e1-1fd29b5dfaf4	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+26ded239-380f-4275-a367-034d5d7aafef	567412f7-45d4-453e-b3c6-50d00db66614	e2be79c3-0b24-4b55-908d-c9a02b9b67bb	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+535f65a6-ea33-4c91-9677-3e34413b1e6d	567412f7-45d4-453e-b3c6-50d00db66614	313f435a-ad6c-441d-812d-58ee0c33a418	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+00e07ebd-22d9-4095-b28a-1a65bc034021	567412f7-45d4-453e-b3c6-50d00db66614	9c7f8f72-968b-40e8-a165-ef58470788a9	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+1596f446-e8ed-4cf8-a48b-cd4d03481d4b	567412f7-45d4-453e-b3c6-50d00db66614	21fd35bc-2fc3-412c-bb27-914ac7ceae8b	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+bcb903f3-c17e-4ee8-a4dc-0cf34161e31a	567412f7-45d4-453e-b3c6-50d00db66614	d9baa082-5893-45f0-be52-87786d7f345b	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+8105b14c-911b-4ff8-a9ce-432ac5244251	567412f7-45d4-453e-b3c6-50d00db66614	8fcd973c-e616-44c5-b48c-aeb12072bcf8	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+f8516f3b-0275-4e8a-9133-f9bd426dd491	567412f7-45d4-453e-b3c6-50d00db66614	45403173-086d-49a0-a644-0224cafa4cec	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+aed23266-042b-42db-93a7-7f3b9f32f9ce	567412f7-45d4-453e-b3c6-50d00db66614	5824cd5e-c194-488d-b51a-78b320217a27	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+f16e2469-fbbe-43b1-8f9c-0d4914087d4e	567412f7-45d4-453e-b3c6-50d00db66614	61039f76-b6a7-4bb1-8ba1-5bdc4dc354d5	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+0c8070b4-255a-4958-a1e1-4b5abb4d87e1	567412f7-45d4-453e-b3c6-50d00db66614	203831bf-e995-483c-9c6e-353a744ae17a	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+cc8beab9-d5b2-4173-b9bd-40a373c0d9fe	567412f7-45d4-453e-b3c6-50d00db66614	6dec2921-582a-4dfb-8fbb-091b73440127	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+d0ac83f6-150d-4252-88a1-52d9fecc8a07	567412f7-45d4-453e-b3c6-50d00db66614	ad5f5ee9-403d-40bc-94ec-f1cb0ba16454	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+493ba4ff-c8df-4ffc-bfa5-fb05f914c03e	567412f7-45d4-453e-b3c6-50d00db66614	8500e866-6f47-4a37-adb8-0a3f1b9cae4f	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+87c0a333-0628-4c66-b8ea-e52b4bd59d5f	567412f7-45d4-453e-b3c6-50d00db66614	e7ffbf91-9656-4033-b3b1-b1ef49b9a15c	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+4c263451-ea35-429d-9a14-d4e943a78fbe	567412f7-45d4-453e-b3c6-50d00db66614	6328bb84-aa37-4fc2-891b-5255bff8c231	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+385313b2-0b31-4db4-81e1-8c96cf2eccb0	567412f7-45d4-453e-b3c6-50d00db66614	3e627596-1c73-4bd2-b234-f833c410d551	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+76e5bbe1-994c-4848-b900-a1ce83c554ff	567412f7-45d4-453e-b3c6-50d00db66614	43b97ed5-575f-4130-b628-56a3aa4dbb71	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+e33253c3-a043-4752-a0c7-8bf2ee8b9b74	567412f7-45d4-453e-b3c6-50d00db66614	9e28a1c6-a0db-4bbc-8e7a-8330f3d8b196	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
+600c92cd-ff80-4bde-9dab-eea2c2ea144e	567412f7-45d4-453e-b3c6-50d00db66614	a5309578-0684-47ea-8c88-90043c8e5fc4	text	finished	1	2026-12-08 08:01:22.288837+00	2026-12-08 08:01:22.288837+00	\N	\N	\N	{}	\N
 \.
 
 
@@ -4117,19 +3920,6 @@ COPY public.prep_progress (student_id, set_id, opened_at, completed_at, quiz_sco
 ALTER TABLE public.prep_progress ENABLE TRIGGER ALL;
 
 --
--- Data for Name: rank_endorsements; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.rank_endorsements DISABLE TRIGGER ALL;
-
-COPY public.rank_endorsements (student_id, rank, endorsed_by, note, created_at) FROM stdin;
-567412f7-45d4-453e-b3c6-50d00db66614	n5	c5a712ab-2aa4-4ea1-966c-26913400649c	Ready: confident with N5 basics.	2026-12-08 08:01:22.298799+00
-\.
-
-
-ALTER TABLE public.rank_endorsements ENABLE TRIGGER ALL;
-
---
 -- Data for Name: rank_tests; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -4176,12 +3966,12 @@ ALTER TABLE public.rank_history ENABLE TRIGGER ALL;
 
 ALTER TABLE public.rank_requirements DISABLE TRIGGER ALL;
 
-COPY public.rank_requirements (rank, min_weeks, min_sets, min_acquired, needs_teacher_ok, pass_score, retake_days, updated_at) FROM stdin;
-n5	24	20	120	t	80	14	2026-12-08 08:01:09.369653+00
-n4	36	30	180	t	80	14	2026-12-08 08:01:09.369653+00
-n3	48	40	240	t	80	14	2026-12-08 08:01:09.369653+00
-n2	72	60	320	t	80	14	2026-12-08 08:01:09.369653+00
-n1	96	80	400	t	80	14	2026-12-08 08:01:09.369653+00
+COPY public.rank_requirements (rank, min_weeks, min_sets, min_acquired, pass_score, retake_days, updated_at) FROM stdin;
+n5	24	20	120	80	14	2026-12-08 08:01:09.369653+00
+n4	36	30	180	80	14	2026-12-08 08:01:09.369653+00
+n3	48	40	240	80	14	2026-12-08 08:01:09.369653+00
+n2	72	60	320	80	14	2026-12-08 08:01:09.369653+00
+n1	96	80	400	80	14	2026-12-08 08:01:09.369653+00
 \.
 
 
@@ -4202,33 +3992,14 @@ COPY public.rank_test_keys (test_id, answers) FROM stdin;
 ALTER TABLE public.rank_test_keys ENABLE TRIGGER ALL;
 
 --
--- Data for Name: recordings; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.recordings DISABLE TRIGGER ALL;
-
-COPY public.recordings (id, lesson_id, student_id, participant_label, storage_path, duration_ms, status, delete_after, created_at) FROM stdin;
-3ce34ae6-55de-4c96-813e-8865a3400eb8	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	\N	teacher	dd1b03c0-83fb-43e9-9df1-61a79495b7f5/teacher.txt	4000	transcribed	2027-01-06 12:48:27.838418+00	2026-12-07 12:48:27.838418+00
-3df3bc22-b97b-4259-af7d-4711d8551817	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	245add51-e485-49f4-8a4d-3feff393efe9	emma	dd1b03c0-83fb-43e9-9df1-61a79495b7f5/emma.txt	8000	transcribed	2027-01-06 12:48:27.843944+00	2026-12-07 12:48:27.843944+00
-e7696d85-5120-47f2-a3fd-9ab65fe21113	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	89014f28-9a39-4b49-9f6f-e5ad4fc7f3f6	ken	dd1b03c0-83fb-43e9-9df1-61a79495b7f5/ken.txt	4000	transcribed	2027-01-06 12:48:27.849373+00	2026-12-07 12:48:27.849373+00
-4e3775c0-2f96-44df-b6a7-534529050b67	dd1b03c0-83fb-43e9-9df1-61a79495b7f5	567412f7-45d4-453e-b3c6-50d00db66614	mia	dd1b03c0-83fb-43e9-9df1-61a79495b7f5/mia.txt	4000	transcribed	2027-01-06 12:48:27.855804+00	2026-12-07 12:48:27.855804+00
-fbef4319-8320-4e0f-9d94-a5c7ca80cc43	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	\N	teacher	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c/teacher.txt	4000	transcribed	2027-01-06 12:48:28.086971+00	2026-12-07 12:48:28.086971+00
-d3813d51-11a7-4111-a1be-e09ed80f378b	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	49c41a2e-c447-4946-9f69-fd97cb7bdde5	leo	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c/leo.txt	4000	transcribed	2027-01-06 12:48:28.093012+00	2026-12-07 12:48:28.093012+00
-5677de42-8dfe-435e-89e2-8b2b324ef686	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	sofia	d398d8dc-fa5d-4ceb-a250-3f28b1b7c22c/sofia.txt	4000	transcribed	2027-01-06 12:48:28.098381+00	2026-12-07 12:48:28.098381+00
-\.
-
-
-ALTER TABLE public.recordings ENABLE TRIGGER ALL;
-
---
 -- Data for Name: review_packs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 ALTER TABLE public.review_packs DISABLE TRIGGER ALL;
 
 COPY public.review_packs (set_id, content, prompt_version, created_at) FROM stdin;
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	{"quiz": [{"ja": "予約しています。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["予約しませんか。", "予約しています。", "予約しましょう。"], "prompt_en": "At the front desk, tell them you booked a room.", "ja_with_blank": "", "explanation_en": "〜ています: the booking is already in place.", "expression_position": 1}, {"ja": "カードでお願いします。", "kind": "choose", "answer": 0, "chunks": [], "choices": ["カードでお願いします。", "カードをお願いします。", "カードがお願いします。"], "prompt_en": "The staff ask how you will pay. Say: by card.", "ja_with_blank": "", "explanation_en": "で marks the way you choose: by card.", "expression_position": 2}, {"ja": "チェックアウトは十時までです。", "kind": "particle", "answer": 1, "chunks": [], "choices": ["から", "まで", "に"], "prompt_en": "Check-out is until ten.", "ja_with_blank": "チェックアウトは十時＿＿です。", "explanation_en": "まで = until (the end point).", "expression_position": 4}, {"ja": "朝ご飯は何時からですか。", "kind": "order", "answer": -1, "chunks": ["朝ご飯は", "何時", "から", "ですか。"], "choices": [], "prompt_en": "From what time is breakfast?", "ja_with_blank": "", "explanation_en": "何時から = from what time.", "expression_position": 3}, {"ja": "荷物を預けてもいいですか。", "kind": "listen", "answer": 1, "chunks": [], "choices": ["Where is my luggage?", "May I leave my luggage?", "May I take my luggage?"], "prompt_en": "", "ja_with_blank": "", "explanation_en": "預ける = to leave something with someone.", "expression_position": 5}, {"ja": "朝ご飯は付いていますか。", "kind": "choose", "answer": 2, "chunks": [], "choices": ["朝ご飯は付けていますか。", "朝ご飯は付きましたか。", "朝ご飯は付いていますか。"], "prompt_en": "Ask if breakfast is included.", "ja_with_blank": "", "explanation_en": "付いている = comes with, is included.", "expression_position": 6}, {"ja": "大浴場はどこですか。", "kind": "particle", "answer": 2, "chunks": [], "choices": ["が", "を", "は"], "prompt_en": "Where is the big bath?", "ja_with_blank": "大浴場＿＿どこですか。", "explanation_en": "は marks the topic: the place you are asking about.", "expression_position": 8}, {"ja": "大浴場は二階にあります。", "kind": "listen", "answer": 0, "chunks": [], "choices": ["The big bath is on the second floor.", "The big bath is closed today.", "The big bath is next to the station."], "prompt_en": "", "ja_with_blank": "", "explanation_en": "二階 = second floor.", "expression_position": 7}, {"ja": "窓側の席でお願いします。", "kind": "order", "answer": -1, "chunks": ["窓側の", "席", "で", "お願いします。"], "choices": [], "prompt_en": "A window seat, please.", "ja_with_blank": "", "explanation_en": "〜でお願いします for the option you choose.", "expression_position": 2}, {"ja": "コートを預けてもいいですか。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["コートを預かってもいいですか。", "コートを預けてもいいですか。", "コートを付けてもいいですか。"], "prompt_en": "You want to leave your coat at the cloakroom.", "ja_with_blank": "", "explanation_en": "You leave it: 預ける. The staff keep it: 預かる.", "expression_position": 5}], "expressions": [{"related": [{"en": "to make a booking", "ja": "予約を取る"}, {"en": "to cancel", "ja": "キャンセルする"}, {"en": "under the name of ~", "ja": "〜の名前で"}], "examples": [{"en": "I have a reservation for two at seven.", "ja": "七時に二名で予約しています。"}, {"en": "It's booked under the name Tanaka.", "ja": "田中の名前で予約しています。"}, {"en": "Have you already booked the hair salon?", "ja": "美容院はもう予約していますか。"}], "position": 1, "nuance_en": "〜ています: the booking is already in place. 予約します means you are making one now.", "variant_ja": "予約してる"}, {"related": [{"en": "I'll go with ~", "ja": "〜にします"}, {"en": "~, please (asking for a thing)", "ja": "〜をください"}], "examples": [{"en": "Cash, please.", "ja": "現金でお願いします。"}, {"en": "A window seat, please.", "ja": "窓側の席でお願いします。"}, {"en": "Small size, please.", "ja": "Sサイズでお願いします。"}], "position": 2, "nuance_en": "Use it when you choose one option: how to pay, which size, which seat.", "variant_ja": "カードで。"}, {"related": [{"en": "until what time", "ja": "何時まで"}, {"en": "from ~ to ~", "ja": "〜から〜まで"}], "examples": [{"en": "From what time is breakfast?", "ja": "朝ご飯は何時からですか。"}, {"en": "What time can I check in?", "ja": "チェックインは何時からですか。"}, {"en": "What time does the shop open?", "ja": "お店は何時から開きますか。"}], "position": 3, "nuance_en": "Ask when something starts. ですか makes it a polite question.", "variant_ja": "何時から？"}, {"related": [{"en": "by (a deadline)", "ja": "〜までに"}, {"en": "from", "ja": "〜から"}], "examples": [{"en": "Check-out is until ten.", "ja": "チェックアウトは十時までです。"}, {"en": "It's a five-minute walk to the station.", "ja": "駅まで歩いて五分です。"}, {"en": "Please wait until tomorrow.", "ja": "明日まで待ってください。"}], "position": 4, "nuance_en": "まで marks the end point, in time or place. For a deadline, use までに.", "variant_ja": ""}, {"related": [{"en": "to look after (someone's thing)", "ja": "預かる"}, {"en": "luggage", "ja": "荷物"}], "examples": [{"en": "I left my bags at the front desk.", "ja": "荷物をフロントに預けました。"}, {"en": "I'll leave the kids with my mother and go out.", "ja": "子どもを母に預けて、出かけます。"}, {"en": "Please put your valuables in the safe.", "ja": "貴重品は金庫に預けてください。"}], "position": 5, "nuance_en": "預ける: you leave your thing with someone. 預かる: you keep someone else's thing. Staff say お預かりします.", "variant_ja": "預けてもいい？"}, {"related": [{"en": "included (e.g. 税込み, tax included)", "ja": "込み"}, {"en": "charged separately", "ja": "別料金"}], "examples": [{"en": "This room comes with dinner.", "ja": "この部屋は夕食が付いています。"}, {"en": "This set comes with a salad.", "ja": "このセットはサラダが付いています。"}, {"en": "Is Wi-Fi included?", "ja": "Wi-Fiは付いていますか。"}], "position": 6, "nuance_en": "For something that comes with a plan or product. Ask with 付いていますか.", "variant_ja": "付いてる"}, {"related": [{"en": "hot spring", "ja": "温泉"}, {"en": "outdoor bath", "ja": "露天風呂"}, {"en": "yukata", "ja": "浴衣"}], "examples": [{"en": "The big bath is on the second floor.", "ja": "大浴場は二階にあります。"}, {"en": "The big bath is quiet at night.", "ja": "夜は大浴場がすいています。"}, {"en": "I take a towel to the big bath.", "ja": "大浴場にタオルを持って行きます。"}], "position": 7, "nuance_en": "A shared bath in a hotel or ryokan. Wash before you get in, and keep your towel out of the water.", "variant_ja": ""}, {"related": [{"en": "where is it (located)?", "ja": "どこにありますか"}, {"en": "this way", "ja": "こちらです"}], "examples": [{"en": "Where is the toilet?", "ja": "トイレはどこですか。"}, {"en": "Where is the lift?", "ja": "エレベーターはどこですか。"}, {"en": "Excuse me, where is the convenience store?", "ja": "すみません、コンビニはどこですか。"}], "position": 8, "nuance_en": "Put は after the place you are looking for. Start with すみません to sound friendlier.", "variant_ja": "〜はどこ？"}], "grammar_drill": [{"en": "May I take a photo?", "answer": 0, "choices": ["て", "た", "で"], "ja_with_blank": "写真を撮っ＿＿もいいですか。"}, {"en": "May I open the window?", "answer": 1, "choices": ["って", "て", "で"], "ja_with_blank": "窓を開け＿＿もいいですか。"}, {"en": "May I sit here?", "answer": 2, "choices": ["て", "んで", "って"], "ja_with_blank": "ここに座＿＿もいいですか。"}]}	demo	2026-12-08 10:42:33.532067+00
 a2697087-434c-47b5-aceb-0b40a9dec74f	{"quiz": [{"ja": "予約しています。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["予約しませんか。", "予約しています。", "予約しましょう。"], "prompt_en": "At the front desk, tell them you booked a room.", "ja_with_blank": "", "explanation_en": "〜ています: the booking is already in place.", "expression_position": 1}, {"ja": "カードでお願いします。", "kind": "choose", "answer": 0, "chunks": [], "choices": ["カードでお願いします。", "カードをお願いします。", "カードがお願いします。"], "prompt_en": "The staff ask how you will pay. Say: by card.", "ja_with_blank": "", "explanation_en": "で marks the way you choose: by card.", "expression_position": 2}, {"ja": "チェックアウトは十時までです。", "kind": "particle", "answer": 1, "chunks": [], "choices": ["から", "まで", "に"], "prompt_en": "Check-out is until ten.", "ja_with_blank": "チェックアウトは十時＿＿です。", "explanation_en": "まで = until (the end point).", "expression_position": 4}, {"ja": "朝ご飯は何時からですか。", "kind": "order", "answer": -1, "chunks": ["朝ご飯は", "何時", "から", "ですか。"], "choices": [], "prompt_en": "From what time is breakfast?", "ja_with_blank": "", "explanation_en": "何時から = from what time.", "expression_position": 3}, {"ja": "荷物を預けてもいいですか。", "kind": "listen", "answer": 1, "chunks": [], "choices": ["Where is my luggage?", "May I leave my luggage?", "May I take my luggage?"], "prompt_en": "", "ja_with_blank": "", "explanation_en": "預ける = to leave something with someone.", "expression_position": 5}, {"ja": "朝ご飯は付いていますか。", "kind": "choose", "answer": 2, "chunks": [], "choices": ["朝ご飯は付けていますか。", "朝ご飯は付きましたか。", "朝ご飯は付いていますか。"], "prompt_en": "Ask if breakfast is included.", "ja_with_blank": "", "explanation_en": "付いている = comes with, is included.", "expression_position": 6}, {"ja": "大浴場はどこですか。", "kind": "particle", "answer": 2, "chunks": [], "choices": ["が", "を", "は"], "prompt_en": "Where is the big bath?", "ja_with_blank": "大浴場＿＿どこですか。", "explanation_en": "は marks the topic: the place you are asking about.", "expression_position": 8}, {"ja": "大浴場は二階にあります。", "kind": "listen", "answer": 0, "chunks": [], "choices": ["The big bath is on the second floor.", "The big bath is closed today.", "The big bath is next to the station."], "prompt_en": "", "ja_with_blank": "", "explanation_en": "二階 = second floor.", "expression_position": 7}, {"ja": "窓側の席でお願いします。", "kind": "order", "answer": -1, "chunks": ["窓側の", "席", "で", "お願いします。"], "choices": [], "prompt_en": "A window seat, please.", "ja_with_blank": "", "explanation_en": "〜でお願いします for the option you choose.", "expression_position": 2}, {"ja": "コートを預けてもいいですか。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["コートを預かってもいいですか。", "コートを預けてもいいですか。", "コートを付けてもいいですか。"], "prompt_en": "You want to leave your coat at the cloakroom.", "ja_with_blank": "", "explanation_en": "You leave it: 預ける. The staff keep it: 預かる.", "expression_position": 5}], "expressions": [{"related": [{"en": "to make a booking", "ja": "予約を取る"}, {"en": "to cancel", "ja": "キャンセルする"}, {"en": "under the name of ~", "ja": "〜の名前で"}], "examples": [{"en": "I have a reservation for two at seven.", "ja": "七時に二名で予約しています。"}, {"en": "It's booked under the name Tanaka.", "ja": "田中の名前で予約しています。"}, {"en": "Have you already booked the hair salon?", "ja": "美容院はもう予約していますか。"}], "position": 1, "nuance_en": "〜ています: the booking is already in place. 予約します means you are making one now.", "variant_ja": "予約してる"}, {"related": [{"en": "I'll go with ~", "ja": "〜にします"}, {"en": "~, please (asking for a thing)", "ja": "〜をください"}], "examples": [{"en": "Cash, please.", "ja": "現金でお願いします。"}, {"en": "A window seat, please.", "ja": "窓側の席でお願いします。"}, {"en": "Small size, please.", "ja": "Sサイズでお願いします。"}], "position": 2, "nuance_en": "Use it when you choose one option: how to pay, which size, which seat.", "variant_ja": "カードで。"}, {"related": [{"en": "until what time", "ja": "何時まで"}, {"en": "from ~ to ~", "ja": "〜から〜まで"}], "examples": [{"en": "From what time is breakfast?", "ja": "朝ご飯は何時からですか。"}, {"en": "What time can I check in?", "ja": "チェックインは何時からですか。"}, {"en": "What time does the shop open?", "ja": "お店は何時から開きますか。"}], "position": 3, "nuance_en": "Ask when something starts. ですか makes it a polite question.", "variant_ja": "何時から？"}, {"related": [{"en": "by (a deadline)", "ja": "〜までに"}, {"en": "from", "ja": "〜から"}], "examples": [{"en": "Check-out is until ten.", "ja": "チェックアウトは十時までです。"}, {"en": "It's a five-minute walk to the station.", "ja": "駅まで歩いて五分です。"}, {"en": "Please wait until tomorrow.", "ja": "明日まで待ってください。"}], "position": 4, "nuance_en": "まで marks the end point, in time or place. For a deadline, use までに.", "variant_ja": ""}, {"related": [{"en": "to look after (someone's thing)", "ja": "預かる"}, {"en": "luggage", "ja": "荷物"}], "examples": [{"en": "I left my bags at the front desk.", "ja": "荷物をフロントに預けました。"}, {"en": "I'll leave the kids with my mother and go out.", "ja": "子どもを母に預けて、出かけます。"}, {"en": "Please put your valuables in the safe.", "ja": "貴重品は金庫に預けてください。"}], "position": 5, "nuance_en": "預ける: you leave your thing with someone. 預かる: you keep someone else's thing. Staff say お預かりします.", "variant_ja": "預けてもいい？"}, {"related": [{"en": "included (e.g. 税込み, tax included)", "ja": "込み"}, {"en": "charged separately", "ja": "別料金"}], "examples": [{"en": "This room comes with dinner.", "ja": "この部屋は夕食が付いています。"}, {"en": "This set comes with a salad.", "ja": "このセットはサラダが付いています。"}, {"en": "Is Wi-Fi included?", "ja": "Wi-Fiは付いていますか。"}], "position": 6, "nuance_en": "For something that comes with a plan or product. Ask with 付いていますか.", "variant_ja": "付いてる"}, {"related": [{"en": "hot spring", "ja": "温泉"}, {"en": "outdoor bath", "ja": "露天風呂"}, {"en": "yukata", "ja": "浴衣"}], "examples": [{"en": "The big bath is on the second floor.", "ja": "大浴場は二階にあります。"}, {"en": "The big bath is quiet at night.", "ja": "夜は大浴場がすいています。"}, {"en": "I take a towel to the big bath.", "ja": "大浴場にタオルを持って行きます。"}], "position": 7, "nuance_en": "A shared bath in a hotel or ryokan. Wash before you get in, and keep your towel out of the water.", "variant_ja": ""}, {"related": [{"en": "where is it (located)?", "ja": "どこにありますか"}, {"en": "this way", "ja": "こちらです"}], "examples": [{"en": "Where is the toilet?", "ja": "トイレはどこですか。"}, {"en": "Where is the lift?", "ja": "エレベーターはどこですか。"}, {"en": "Excuse me, where is the convenience store?", "ja": "すみません、コンビニはどこですか。"}], "position": 8, "nuance_en": "Put は after the place you are looking for. Start with すみません to sound friendlier.", "variant_ja": "〜はどこ？"}], "grammar_drill": [{"en": "May I take a photo?", "answer": 0, "choices": ["て", "た", "で"], "ja_with_blank": "写真を撮っ＿＿もいいですか。"}, {"en": "May I open the window?", "answer": 1, "choices": ["って", "て", "で"], "ja_with_blank": "窓を開け＿＿もいいですか。"}, {"en": "May I sit here?", "answer": 2, "choices": ["て", "んで", "って"], "ja_with_blank": "ここに座＿＿もいいですか。"}]}	demo	2026-12-08 10:42:33.532067+00
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	{"quiz": [{"ja": "予約しています。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["予約しませんか。", "予約しています。", "予約しましょう。"], "prompt_en": "At the front desk, tell them you booked a room.", "ja_with_blank": "", "explanation_en": "〜ています: the booking is already in place.", "expression_position": 1}, {"ja": "カードでお願いします。", "kind": "choose", "answer": 0, "chunks": [], "choices": ["カードでお願いします。", "カードをお願いします。", "カードがお願いします。"], "prompt_en": "The staff ask how you will pay. Say: by card.", "ja_with_blank": "", "explanation_en": "で marks the way you choose: by card.", "expression_position": 2}, {"ja": "チェックアウトは十時までです。", "kind": "particle", "answer": 1, "chunks": [], "choices": ["から", "まで", "に"], "prompt_en": "Check-out is until ten.", "ja_with_blank": "チェックアウトは十時＿＿です。", "explanation_en": "まで = until (the end point).", "expression_position": 4}, {"ja": "朝ご飯は何時からですか。", "kind": "order", "answer": -1, "chunks": ["朝ご飯は", "何時", "から", "ですか。"], "choices": [], "prompt_en": "From what time is breakfast?", "ja_with_blank": "", "explanation_en": "何時から = from what time.", "expression_position": 3}, {"ja": "荷物を預けてもいいですか。", "kind": "listen", "answer": 1, "chunks": [], "choices": ["Where is my luggage?", "May I leave my luggage?", "May I take my luggage?"], "prompt_en": "", "ja_with_blank": "", "explanation_en": "預ける = to leave something with someone.", "expression_position": 5}, {"ja": "朝ご飯は付いていますか。", "kind": "choose", "answer": 2, "chunks": [], "choices": ["朝ご飯は付けていますか。", "朝ご飯は付きましたか。", "朝ご飯は付いていますか。"], "prompt_en": "Ask if breakfast is included.", "ja_with_blank": "", "explanation_en": "付いている = comes with, is included.", "expression_position": 6}, {"ja": "大浴場はどこですか。", "kind": "particle", "answer": 2, "chunks": [], "choices": ["が", "を", "は"], "prompt_en": "Where is the big bath?", "ja_with_blank": "大浴場＿＿どこですか。", "explanation_en": "は marks the topic: the place you are asking about.", "expression_position": 8}, {"ja": "大浴場は二階にあります。", "kind": "listen", "answer": 0, "chunks": [], "choices": ["The big bath is on the second floor.", "The big bath is closed today.", "The big bath is next to the station."], "prompt_en": "", "ja_with_blank": "", "explanation_en": "二階 = second floor.", "expression_position": 7}, {"ja": "窓側の席でお願いします。", "kind": "order", "answer": -1, "chunks": ["窓側の", "席", "で", "お願いします。"], "choices": [], "prompt_en": "A window seat, please.", "ja_with_blank": "", "explanation_en": "〜でお願いします for the option you choose.", "expression_position": 2}, {"ja": "コートを預けてもいいですか。", "kind": "choose", "answer": 1, "chunks": [], "choices": ["コートを預かってもいいですか。", "コートを預けてもいいですか。", "コートを付けてもいいですか。"], "prompt_en": "You want to leave your coat at the cloakroom.", "ja_with_blank": "", "explanation_en": "You leave it: 預ける. The staff keep it: 預かる.", "expression_position": 5}], "expressions": [{"related": [{"en": "to make a booking", "ja": "予約を取る"}, {"en": "to cancel", "ja": "キャンセルする"}, {"en": "under the name of ~", "ja": "〜の名前で"}], "examples": [{"en": "I have a reservation for two at seven.", "ja": "七時に二名で予約しています。"}, {"en": "It's booked under the name Tanaka.", "ja": "田中の名前で予約しています。"}, {"en": "Have you already booked the hair salon?", "ja": "美容院はもう予約していますか。"}], "position": 1, "nuance_en": "〜ています: the booking is already in place. 予約します means you are making one now.", "variant_ja": "予約してる"}, {"related": [{"en": "I'll go with ~", "ja": "〜にします"}, {"en": "~, please (asking for a thing)", "ja": "〜をください"}], "examples": [{"en": "Cash, please.", "ja": "現金でお願いします。"}, {"en": "A window seat, please.", "ja": "窓側の席でお願いします。"}, {"en": "Small size, please.", "ja": "Sサイズでお願いします。"}], "position": 2, "nuance_en": "Use it when you choose one option: how to pay, which size, which seat.", "variant_ja": "カードで。"}, {"related": [{"en": "until what time", "ja": "何時まで"}, {"en": "from ~ to ~", "ja": "〜から〜まで"}], "examples": [{"en": "From what time is breakfast?", "ja": "朝ご飯は何時からですか。"}, {"en": "What time can I check in?", "ja": "チェックインは何時からですか。"}, {"en": "What time does the shop open?", "ja": "お店は何時から開きますか。"}], "position": 3, "nuance_en": "Ask when something starts. ですか makes it a polite question.", "variant_ja": "何時から？"}, {"related": [{"en": "by (a deadline)", "ja": "〜までに"}, {"en": "from", "ja": "〜から"}], "examples": [{"en": "Check-out is until ten.", "ja": "チェックアウトは十時までです。"}, {"en": "It's a five-minute walk to the station.", "ja": "駅まで歩いて五分です。"}, {"en": "Please wait until tomorrow.", "ja": "明日まで待ってください。"}], "position": 4, "nuance_en": "まで marks the end point, in time or place. For a deadline, use までに.", "variant_ja": ""}, {"related": [{"en": "to look after (someone's thing)", "ja": "預かる"}, {"en": "luggage", "ja": "荷物"}], "examples": [{"en": "I left my bags at the front desk.", "ja": "荷物をフロントに預けました。"}, {"en": "I'll leave the kids with my mother and go out.", "ja": "子どもを母に預けて、出かけます。"}, {"en": "Please put your valuables in the safe.", "ja": "貴重品は金庫に預けてください。"}], "position": 5, "nuance_en": "預ける: you leave your thing with someone. 預かる: you keep someone else's thing. Staff say お預かりします.", "variant_ja": "預けてもいい？"}, {"related": [{"en": "included (e.g. 税込み, tax included)", "ja": "込み"}, {"en": "charged separately", "ja": "別料金"}], "examples": [{"en": "This room comes with dinner.", "ja": "この部屋は夕食が付いています。"}, {"en": "This set comes with a salad.", "ja": "このセットはサラダが付いています。"}, {"en": "Is Wi-Fi included?", "ja": "Wi-Fiは付いていますか。"}], "position": 6, "nuance_en": "For something that comes with a plan or product. Ask with 付いていますか.", "variant_ja": "付いてる"}, {"related": [{"en": "hot spring", "ja": "温泉"}, {"en": "outdoor bath", "ja": "露天風呂"}, {"en": "yukata", "ja": "浴衣"}], "examples": [{"en": "The big bath is on the second floor.", "ja": "大浴場は二階にあります。"}, {"en": "The big bath is quiet at night.", "ja": "夜は大浴場がすいています。"}, {"en": "I take a towel to the big bath.", "ja": "大浴場にタオルを持って行きます。"}], "position": 7, "nuance_en": "A shared bath in a hotel or ryokan. Wash before you get in, and keep your towel out of the water.", "variant_ja": ""}, {"related": [{"en": "where is it (located)?", "ja": "どこにありますか"}, {"en": "this way", "ja": "こちらです"}], "examples": [{"en": "Where is the toilet?", "ja": "トイレはどこですか。"}, {"en": "Where is the lift?", "ja": "エレベーターはどこですか。"}, {"en": "Excuse me, where is the convenience store?", "ja": "すみません、コンビニはどこですか。"}], "position": 8, "nuance_en": "Put は after the place you are looking for. Start with すみません to sound friendlier.", "variant_ja": "〜はどこ？"}], "grammar_drill": [{"en": "May I take a photo?", "answer": 0, "choices": ["て", "た", "で"], "ja_with_blank": "写真を撮っ＿＿もいいですか。"}, {"en": "May I open the window?", "answer": 1, "choices": ["って", "て", "で"], "ja_with_blank": "窓を開け＿＿もいいですか。"}, {"en": "May I sit here?", "answer": 2, "choices": ["て", "んで", "って"], "ja_with_blank": "ここに座＿＿もいいですか。"}]}	content/sets	2026-12-08 10:42:33.532067+00
 \.
 
 
@@ -4269,9 +4040,12 @@ ALTER TABLE public.set_audio ENABLE TRIGGER ALL;
 
 ALTER TABLE public.set_contents DISABLE TRIGGER ALL;
 
-COPY public.set_contents (set_id, body, body_furigana_html, translation_en, intro_en, comprehension, practice, lesson_guide, source, checks, updated_at) FROM stdin;
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	{"lines": [{"en": "Welcome to Sakura Ryokan.", "ja": "いらっしゃいませ。さくら旅館へようこそ。", "name": "スタッフ", "speaker": "B"}, {"en": "Hello. I have a reservation. My name is Brown.", "ja": "こんにちは。予約しているブラウンです。", "name": "エマ", "speaker": "A"}, {"en": "Ms Brown. You are booked for two nights.", "ja": "ブラウン様ですね。二泊でご予約いただいております。", "name": "スタッフ", "speaker": "B"}, {"en": "Yes. I'd like to pay by card, please.", "ja": "はい。支払いはカードでお願いします。", "name": "エマ", "speaker": "A"}, {"en": "Certainly. Breakfast and dinner are included.", "ja": "かしこまりました。朝ご飯と晩ご飯が付いています。", "name": "スタッフ", "speaker": "B"}, {"en": "What time is dinner?", "ja": "晩ご飯は何時からですか。", "name": "エマ", "speaker": "A"}, {"en": "From six to eight.", "ja": "六時から八時までです。", "name": "スタッフ", "speaker": "B"}, {"en": "Tomorrow, after check-out, may I leave my luggage here?", "ja": "明日、チェックアウトの後で、荷物を預けてもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, of course.", "ja": "はい、もちろんです。", "name": "スタッフ", "speaker": "B"}, {"en": "Also, where is the large bath?", "ja": "それから、大浴場はどこですか。", "name": "エマ", "speaker": "A"}, {"en": "On the second floor. It's open until eleven at night.", "ja": "二階です。夜は十一時まで入れます。", "name": "スタッフ", "speaker": "B"}, {"en": "Thank you.", "ja": "ありがとうございます。", "name": "エマ", "speaker": "A"}], "culture_en": "At a ryokan you take off your shoes at the entrance. Dinner is usually served at a set time, so staff often tell you the time when you check in.", "style_switch": [{"note_en": "casual", "original_ja": "荷物を預けてもいいですか。", "switched_ja": "荷物、置いといていい？"}, {"note_en": "casual", "original_ja": "大浴場はどこですか。", "switched_ja": "お風呂どこ？"}, {"note_en": "casual", "original_ja": "予約しています。", "switched_ja": "予約してるよ。"}]}	<p>いらっしゃいませ。さくら旅館へようこそ。</p>\n<p>こんにちは。<ruby>予約<rt>よやく</rt></ruby>しているブラウンです。</p>\n<p>ブラウン<ruby>様<rt>さま</rt></ruby>ですね。<ruby>二<rt>に</rt></ruby><ruby>泊<rt>はく</rt></ruby>でご<ruby>予約<rt>よやく</rt></ruby>いただいております。</p>\n<p>はい。<ruby>支払<rt>しはら</rt></ruby>いはカードでお<ruby>願<rt>ねが</rt></ruby>いします。</p>\n<p>かしこまりました。朝ご飯と<ruby>晩ご飯<rt>ばんごはん</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いています。</p>\n<p><ruby>晩ご飯<rt>ばんごはん</rt></ruby>は<ruby>何時<rt>いつ</rt></ruby>からですか。</p>\n<p><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>までです。</p>\n<p>明日、チェックアウトの<ruby>後<rt>あと</rt></ruby>で、荷物を<ruby>預<rt>あず</rt></ruby>けてもいいですか。</p>\n<p>はい、もちろんです。</p>\n<p>それから、<ruby>大浴場<rt>だいよくじょう</rt></ruby>はどこですか。</p>\n<p><ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>は<ruby>十一<rt>じゅういち</rt></ruby><ruby>時<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れます。</p>\n<p>ありがとうございます。</p>	スタッフ: Welcome to Sakura Ryokan.\nエマ: Hello. I have a reservation. My name is Brown.\nスタッフ: Ms Brown. You are booked for two nights.\nエマ: Yes. I'd like to pay by card, please.\nスタッフ: Certainly. Breakfast and dinner are included.\nエマ: What time is dinner?\nスタッフ: From six to eight.\nエマ: Tomorrow, after check-out, may I leave my luggage here?\nスタッフ: Yes, of course.\nエマ: Also, where is the large bath?\nスタッフ: On the second floor. It's open until eleven at night.\nエマ: Thank you.	Emma is travelling in Japan.\nShe arrives at a traditional inn (ryokan) in Kyoto.\nShe checks in at the front desk.	[{"answer_ja": "二泊します。", "question_ja": "エマさんは何泊しますか。"}, {"answer_ja": "六時からです。", "question_ja": "晩ご飯は何時からですか。"}, {"answer_ja": "二階です。", "question_ja": "大浴場はどこですか。"}]	{"recall": [{"en": "I have a reservation.", "ja": "予約しています。", "hint_en": "予約する + ている", "accepted": ["予約してあります。"], "expression_position": 1}, {"en": "By card, please.", "ja": "カードでお願いします。", "hint_en": "〜で + お願いします", "accepted": [], "expression_position": 2}, {"en": "What time does breakfast start?", "ja": "朝ご飯は何時からですか。", "hint_en": "朝ご飯は…", "accepted": [], "expression_position": 3}, {"en": "It's open until eleven.", "ja": "十一時までです。", "hint_en": "…まで", "accepted": ["11時までです。"], "expression_position": 4}, {"en": "May I leave my luggage?", "ja": "荷物を預けてもいいですか。", "hint_en": "預ける → 預けて", "accepted": [], "expression_position": 5}, {"en": "Is breakfast included?", "ja": "朝ご飯は付いていますか。", "hint_en": "付く + ている", "accepted": [], "expression_position": 6}, {"en": "Where is the large bath?", "ja": "大浴場はどこですか。", "hint_en": "大浴場は…", "accepted": [], "expression_position": 7}, {"en": "Where is the station?", "ja": "駅はどこですか。", "hint_en": "駅は…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "ryokan staff", "goal_en": "Check in, ask about meals and pay by card", "title_en": "At the front desk", "opening_ja": "いらっしゃいませ。ご予約のお名前をお願いします。", "learner_role": "guest", "situation_en": "You arrive at a ryokan and check in.", "checklist_positions": [1, 5, 6]}, {"ai_role": "ryokan staff", "goal_en": "Explain how you booked and ask if a room is free", "title_en": "The reservation is missing", "opening_ja": "申し訳ございません。お名前が見つからないのですが…", "learner_role": "guest", "situation_en": "The staff cannot find your booking.", "checklist_positions": [1, 2, 7]}]}	{"questions": [{"kind": "content", "question_ja": "エマさんは何泊しますか。", "model_answer_ja": "二泊します。"}, {"kind": "experience", "question_ja": "旅行のとき、荷物を預けたことがありますか。", "model_answer_ja": "はい、駅のロッカーに預けました。"}, {"kind": "personal", "question_ja": "ホテルと旅館と、どちらが好きですか。", "model_answer_ja": "旅館が好きです。お風呂が大きいからです。"}, {"kind": "opinion", "question_ja": "晩ご飯の時間が決まっているのは、いいと思いますか。", "model_answer_ja": "いいと思います。でも、少し不便です。"}], "variation_cards": [{"situation_en": "Your reservation can't be found.", "model_exchange_ja": "A：予約しているブラウンです。\\nB：申し訳ございません、お名前がありません。\\nA：ネットで予約しました。"}, {"situation_en": "You want to leave your luggage after check-out.", "model_exchange_ja": "A：チェックアウトの後で、荷物を預けてもいいですか。\\nB：はい、五時までお預かりします。"}, {"situation_en": "You ask about the bath and dinner.", "model_exchange_ja": "A：大浴場は何時までですか。\\nB：夜十一時までです。"}]}	\N	{"vocab": {"unknown": ["泊", "支払い", "晩ご飯", "時", "後", "階", "夜", "入れる"], "above_level": [], "total_content_words": 34}, "grammar": {"items": [{"jlpt": 5, "in_list": true, "pattern": "〜てもいいですか", "above_level": false, "example_from_text": "預けてもいいですか"}], "notes": ""}, "overlap": [], "uncertain": ["Dinner from 6 to 8 is typical but varies by ryokan — check the culture note."], "kanji_lines": 10, "furigana_is_machine_made": true}	2026-12-07 12:48:26.639941+00
-a2697087-434c-47b5-aceb-0b40a9dec74f	{"lines": [{"en": "Welcome to Sakura Ryokan.", "ja": "いらっしゃいませ。さくら旅館へようこそ。", "name": "スタッフ", "speaker": "B"}, {"en": "Hello. I have a reservation. My name is Brown.", "ja": "こんにちは。予約しているブラウンです。", "name": "エマ", "speaker": "A"}, {"en": "Ms Brown. You are booked for two nights.", "ja": "ブラウン様ですね。二泊でご予約いただいております。", "name": "スタッフ", "speaker": "B"}, {"en": "Yes. I'd like to pay by card, please.", "ja": "はい。支払いはカードでお願いします。", "name": "エマ", "speaker": "A"}, {"en": "Certainly. Breakfast and dinner are included.", "ja": "かしこまりました。朝ご飯と晩ご飯が付いています。", "name": "スタッフ", "speaker": "B"}, {"en": "What time is dinner?", "ja": "晩ご飯は何時からですか。", "name": "エマ", "speaker": "A"}, {"en": "From six to eight.", "ja": "六時から八時までです。", "name": "スタッフ", "speaker": "B"}, {"en": "Tomorrow, after check-out, may I leave my luggage here?", "ja": "明日、チェックアウトの後で、荷物を預けてもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, of course.", "ja": "はい、もちろんです。", "name": "スタッフ", "speaker": "B"}, {"en": "Also, where is the large bath?", "ja": "それから、大浴場はどこですか。", "name": "エマ", "speaker": "A"}, {"en": "On the second floor. It's open until eleven at night.", "ja": "二階です。夜は十一時まで入れます。", "name": "スタッフ", "speaker": "B"}, {"en": "Thank you.", "ja": "ありがとうございます。", "name": "エマ", "speaker": "A"}], "culture_en": "At a ryokan you take off your shoes at the entrance. Dinner is usually served at a set time, so staff often tell you the time when you check in.", "style_switch": [{"note_en": "casual", "original_ja": "荷物を預けてもいいですか。", "switched_ja": "荷物、置いといていい？"}, {"note_en": "casual", "original_ja": "大浴場はどこですか。", "switched_ja": "お風呂どこ？"}, {"note_en": "casual", "original_ja": "予約しています。", "switched_ja": "予約してるよ。"}]}	<p>いらっしゃいませ。さくら旅館へようこそ。</p>\n<p>こんにちは。<ruby>予約<rt>よやく</rt></ruby>しているブラウンです。</p>\n<p>ブラウン<ruby>様<rt>さま</rt></ruby>ですね。<ruby>二<rt>に</rt></ruby><ruby>泊<rt>はく</rt></ruby>でご<ruby>予約<rt>よやく</rt></ruby>いただいております。</p>\n<p>はい。<ruby>支払<rt>しはら</rt></ruby>いはカードでお<ruby>願<rt>ねが</rt></ruby>いします。</p>\n<p>かしこまりました。朝ご飯と<ruby>晩ご飯<rt>ばんごはん</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いています。</p>\n<p><ruby>晩ご飯<rt>ばんごはん</rt></ruby>は<ruby>何時<rt>いつ</rt></ruby>からですか。</p>\n<p><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>までです。</p>\n<p>明日、チェックアウトの<ruby>後<rt>あと</rt></ruby>で、荷物を<ruby>預<rt>あず</rt></ruby>けてもいいですか。</p>\n<p>はい、もちろんです。</p>\n<p>それから、<ruby>大浴場<rt>だいよくじょう</rt></ruby>はどこですか。</p>\n<p><ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>は<ruby>十一<rt>じゅういち</rt></ruby><ruby>時<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れます。</p>\n<p>ありがとうございます。</p>	スタッフ: Welcome to Sakura Ryokan.\nエマ: Hello. I have a reservation. My name is Brown.\nスタッフ: Ms Brown. You are booked for two nights.\nエマ: Yes. I'd like to pay by card, please.\nスタッフ: Certainly. Breakfast and dinner are included.\nエマ: What time is dinner?\nスタッフ: From six to eight.\nエマ: Tomorrow, after check-out, may I leave my luggage here?\nスタッフ: Yes, of course.\nエマ: Also, where is the large bath?\nスタッフ: On the second floor. It's open until eleven at night.\nエマ: Thank you.	Emma is travelling in Japan.\nShe arrives at a traditional inn (ryokan) in Kyoto.\nShe checks in at the front desk.	[{"answer_ja": "二泊します。", "question_ja": "エマさんは何泊しますか。"}, {"answer_ja": "六時からです。", "question_ja": "晩ご飯は何時からですか。"}, {"answer_ja": "二階です。", "question_ja": "大浴場はどこですか。"}]	{"recall": [{"en": "I have a reservation.", "ja": "予約しています。", "hint_en": "予約する + ている", "accepted": ["予約してあります。"], "expression_position": 1}, {"en": "By card, please.", "ja": "カードでお願いします。", "hint_en": "〜で + お願いします", "accepted": [], "expression_position": 2}, {"en": "What time does breakfast start?", "ja": "朝ご飯は何時からですか。", "hint_en": "朝ご飯は…", "accepted": [], "expression_position": 3}, {"en": "It's open until eleven.", "ja": "十一時までです。", "hint_en": "…まで", "accepted": ["11時までです。"], "expression_position": 4}, {"en": "May I leave my luggage?", "ja": "荷物を預けてもいいですか。", "hint_en": "預ける → 預けて", "accepted": [], "expression_position": 5}, {"en": "Is breakfast included?", "ja": "朝ご飯は付いていますか。", "hint_en": "付く + ている", "accepted": [], "expression_position": 6}, {"en": "Where is the large bath?", "ja": "大浴場はどこですか。", "hint_en": "大浴場は…", "accepted": [], "expression_position": 7}, {"en": "Where is the station?", "ja": "駅はどこですか。", "hint_en": "駅は…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "ryokan staff", "goal_en": "Check in, ask about meals and pay by card", "title_en": "At the front desk", "opening_ja": "いらっしゃいませ。ご予約のお名前をお願いします。", "learner_role": "guest", "situation_en": "You arrive at a ryokan and check in.", "checklist_positions": [1, 5, 6]}, {"ai_role": "ryokan staff", "goal_en": "Explain how you booked and ask if a room is free", "title_en": "The reservation is missing", "opening_ja": "申し訳ございません。お名前が見つからないのですが…", "learner_role": "guest", "situation_en": "The staff cannot find your booking.", "checklist_positions": [1, 2, 7]}]}	{"questions": [{"kind": "content", "question_ja": "エマさんは何泊しますか。", "model_answer_ja": "二泊します。"}, {"kind": "experience", "question_ja": "旅行のとき、荷物を預けたことがありますか。", "model_answer_ja": "はい、駅のロッカーに預けました。"}, {"kind": "personal", "question_ja": "ホテルと旅館と、どちらが好きですか。", "model_answer_ja": "旅館が好きです。お風呂が大きいからです。"}, {"kind": "opinion", "question_ja": "晩ご飯の時間が決まっているのは、いいと思いますか。", "model_answer_ja": "いいと思います。でも、少し不便です。"}], "variation_cards": [{"situation_en": "Your reservation can't be found.", "model_exchange_ja": "A：予約しているブラウンです。\\nB：申し訳ございません、お名前がありません。\\nA：ネットで予約しました。"}, {"situation_en": "You want to leave your luggage after check-out.", "model_exchange_ja": "A：チェックアウトの後で、荷物を預けてもいいですか。\\nB：はい、五時までお預かりします。"}, {"situation_en": "You ask about the bath and dinner.", "model_exchange_ja": "A：大浴場は何時までですか。\\nB：夜十一時までです。"}]}	\N	{"vocab": {"unknown": ["泊", "支払い", "晩ご飯", "時", "後", "階", "夜", "入れる"], "above_level": [], "total_content_words": 34}, "grammar": {"items": [{"jlpt": 5, "in_list": true, "pattern": "〜てもいいですか", "above_level": false, "example_from_text": "預けてもいいですか"}], "notes": ""}, "overlap": [], "uncertain": ["Dinner from 6 to 8 is typical but varies by ryokan — check the culture note."], "kanji_lines": 10, "furigana_is_machine_made": true}	2026-12-07 12:48:26.639941+00
+COPY public.set_contents (set_id, body, body_furigana_html, translation_en, intro_en, comprehension, practice, source, checks, updated_at) FROM stdin;
+a2697087-434c-47b5-aceb-0b40a9dec74f	{"lines": [{"en": "Welcome to Sakura Ryokan.", "ja": "いらっしゃいませ。さくら旅館へようこそ。", "name": "スタッフ", "speaker": "B"}, {"en": "Hello. I have a reservation. My name is Brown.", "ja": "こんにちは。予約しているブラウンです。", "name": "エマ", "speaker": "A"}, {"en": "Ms Brown. You are booked for two nights.", "ja": "ブラウン様ですね。二泊でご予約いただいております。", "name": "スタッフ", "speaker": "B"}, {"en": "Yes. I'd like to pay by card, please.", "ja": "はい。支払いはカードでお願いします。", "name": "エマ", "speaker": "A"}, {"en": "Certainly. Breakfast and dinner are included.", "ja": "かしこまりました。朝ご飯と晩ご飯が付いています。", "name": "スタッフ", "speaker": "B"}, {"en": "What time is dinner?", "ja": "晩ご飯は何時からですか。", "name": "エマ", "speaker": "A"}, {"en": "From six to eight.", "ja": "六時から八時までです。", "name": "スタッフ", "speaker": "B"}, {"en": "Tomorrow, after check-out, may I leave my luggage here?", "ja": "明日、チェックアウトの後で、荷物を預けてもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, of course.", "ja": "はい、もちろんです。", "name": "スタッフ", "speaker": "B"}, {"en": "Also, where is the large bath?", "ja": "それから、大浴場はどこですか。", "name": "エマ", "speaker": "A"}, {"en": "On the second floor. It's open until eleven at night.", "ja": "二階です。夜は十一時まで入れます。", "name": "スタッフ", "speaker": "B"}, {"en": "Thank you.", "ja": "ありがとうございます。", "name": "エマ", "speaker": "A"}], "culture_en": "At a ryokan you take off your shoes at the entrance. Dinner is usually served at a set time, so staff often tell you the time when you check in.", "style_switch": [{"note_en": "casual", "original_ja": "荷物を預けてもいいですか。", "switched_ja": "荷物、置いといていい？"}, {"note_en": "casual", "original_ja": "大浴場はどこですか。", "switched_ja": "お風呂どこ？"}, {"note_en": "casual", "original_ja": "予約しています。", "switched_ja": "予約してるよ。"}]}	<p>いらっしゃいませ。さくら旅館へようこそ。</p>\n<p>こんにちは。<ruby>予約<rt>よやく</rt></ruby>しているブラウンです。</p>\n<p>ブラウン<ruby>様<rt>さま</rt></ruby>ですね。<ruby>二<rt>に</rt></ruby><ruby>泊<rt>はく</rt></ruby>でご<ruby>予約<rt>よやく</rt></ruby>いただいております。</p>\n<p>はい。<ruby>支払<rt>しはら</rt></ruby>いはカードでお<ruby>願<rt>ねが</rt></ruby>いします。</p>\n<p>かしこまりました。朝ご飯と<ruby>晩ご飯<rt>ばんごはん</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いています。</p>\n<p><ruby>晩ご飯<rt>ばんごはん</rt></ruby>は<ruby>何時<rt>いつ</rt></ruby>からですか。</p>\n<p><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>までです。</p>\n<p>明日、チェックアウトの<ruby>後<rt>あと</rt></ruby>で、荷物を<ruby>預<rt>あず</rt></ruby>けてもいいですか。</p>\n<p>はい、もちろんです。</p>\n<p>それから、<ruby>大浴場<rt>だいよくじょう</rt></ruby>はどこですか。</p>\n<p><ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>は<ruby>十一<rt>じゅういち</rt></ruby><ruby>時<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れます。</p>\n<p>ありがとうございます。</p>	スタッフ: Welcome to Sakura Ryokan.\nエマ: Hello. I have a reservation. My name is Brown.\nスタッフ: Ms Brown. You are booked for two nights.\nエマ: Yes. I'd like to pay by card, please.\nスタッフ: Certainly. Breakfast and dinner are included.\nエマ: What time is dinner?\nスタッフ: From six to eight.\nエマ: Tomorrow, after check-out, may I leave my luggage here?\nスタッフ: Yes, of course.\nエマ: Also, where is the large bath?\nスタッフ: On the second floor. It's open until eleven at night.\nエマ: Thank you.	Emma is travelling in Japan.\nShe arrives at a traditional inn (ryokan) in Kyoto.\nShe checks in at the front desk.	[{"answer_ja": "二泊します。", "question_ja": "エマさんは何泊しますか。"}, {"answer_ja": "六時からです。", "question_ja": "晩ご飯は何時からですか。"}, {"answer_ja": "二階です。", "question_ja": "大浴場はどこですか。"}]	{"recall": [{"en": "I have a reservation.", "ja": "予約しています。", "hint_en": "予約する + ている", "accepted": ["予約してあります。"], "expression_position": 1}, {"en": "By card, please.", "ja": "カードでお願いします。", "hint_en": "〜で + お願いします", "accepted": [], "expression_position": 2}, {"en": "What time does breakfast start?", "ja": "朝ご飯は何時からですか。", "hint_en": "朝ご飯は…", "accepted": [], "expression_position": 3}, {"en": "It's open until eleven.", "ja": "十一時までです。", "hint_en": "…まで", "accepted": ["11時までです。"], "expression_position": 4}, {"en": "May I leave my luggage?", "ja": "荷物を預けてもいいですか。", "hint_en": "預ける → 預けて", "accepted": [], "expression_position": 5}, {"en": "Is breakfast included?", "ja": "朝ご飯は付いていますか。", "hint_en": "付く + ている", "accepted": [], "expression_position": 6}, {"en": "Where is the large bath?", "ja": "大浴場はどこですか。", "hint_en": "大浴場は…", "accepted": [], "expression_position": 7}, {"en": "Where is the station?", "ja": "駅はどこですか。", "hint_en": "駅は…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "ryokan staff", "goal_en": "Check in, ask about meals and pay by card", "title_en": "At the front desk", "opening_ja": "いらっしゃいませ。ご予約のお名前をお願いします。", "learner_role": "guest", "situation_en": "You arrive at a ryokan and check in.", "checklist_positions": [1, 5, 6]}, {"ai_role": "ryokan staff", "goal_en": "Explain how you booked and ask if a room is free", "title_en": "The reservation is missing", "opening_ja": "申し訳ございません。お名前が見つからないのですが…", "learner_role": "guest", "situation_en": "The staff cannot find your booking.", "checklist_positions": [1, 2, 7]}]}	\N	{"vocab": {"unknown": ["泊", "支払い", "晩ご飯", "時", "後", "階", "夜", "入れる"], "above_level": [], "total_content_words": 34}, "grammar": {"items": [{"jlpt": 5, "in_list": true, "pattern": "〜てもいいですか", "above_level": false, "example_from_text": "預けてもいいですか"}], "notes": ""}, "overlap": [], "uncertain": ["Dinner from 6 to 8 is typical but varies by ryokan — check the culture note."], "kanji_lines": 10, "furigana_is_machine_made": true}	2026-12-07 12:48:26.639941+00
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	{"lines": [{"en": "Welcome to Sakura Ryokan.", "ja": "いらっしゃいませ。さくら旅館へようこそ。", "name": "スタッフ", "speaker": "B"}, {"en": "Hello. I have a reservation. My name is Brown.", "ja": "こんにちは。予約しているブラウンです。", "name": "エマ", "speaker": "A"}, {"en": "Ms Brown. You are booked for two nights.", "ja": "ブラウン様ですね。二泊でご予約いただいております。", "name": "スタッフ", "speaker": "B"}, {"en": "Yes. I'd like to pay by card, please.", "ja": "はい。支払いはカードでお願いします。", "name": "エマ", "speaker": "A"}, {"en": "Certainly. Breakfast and dinner are included.", "ja": "かしこまりました。朝ご飯と晩ご飯が付いています。", "name": "スタッフ", "speaker": "B"}, {"en": "What time is dinner?", "ja": "晩ご飯は何時からですか。", "name": "エマ", "speaker": "A"}, {"en": "From six to eight.", "ja": "六時から八時までです。", "name": "スタッフ", "speaker": "B"}, {"en": "Tomorrow, after check-out, may I leave my luggage here?", "ja": "明日、チェックアウトの後で、荷物を預けてもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, of course.", "ja": "はい、もちろんです。", "name": "スタッフ", "speaker": "B"}, {"en": "Also, where is the large bath?", "ja": "それから、大浴場はどこですか。", "name": "エマ", "speaker": "A"}, {"en": "On the second floor. It's open until eleven at night.", "ja": "二階です。夜は十一時まで入れます。", "name": "スタッフ", "speaker": "B"}, {"en": "Thank you.", "ja": "ありがとうございます。", "name": "エマ", "speaker": "A"}], "culture_en": "At a ryokan you take off your shoes at the entrance. Dinner is usually served at a set time, so staff often tell you the time when you check in.", "style_switch": [{"note_en": "casual", "original_ja": "荷物を預けてもいいですか。", "switched_ja": "荷物、置いといていい？"}, {"note_en": "casual", "original_ja": "大浴場はどこですか。", "switched_ja": "お風呂どこ？"}, {"note_en": "casual", "original_ja": "予約しています。", "switched_ja": "予約してるよ。"}]}	<p>いらっしゃいませ。さくら<ruby>旅館<rt>りょかん</rt></ruby>へようこそ。</p>\n<p>こんにちは。<ruby>予約<rt>よやく</rt></ruby>しているブラウンです。</p>\n<p>ブラウン<ruby>様<rt>さま</rt></ruby>ですね。<ruby>二<rt>に</rt></ruby><ruby>泊<rt>はく</rt></ruby>でご<ruby>予約<rt>よやく</rt></ruby>いただいております。</p>\n<p>はい。<ruby>支払<rt>しはら</rt></ruby>いはカードでお<ruby>願<rt>ねが</rt></ruby>いします。</p>\n<p>かしこまりました。<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>と<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>が<ruby>付<rt>つ</rt></ruby>いています。</p>\n<p><ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか。</p>\n<p><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>から<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>までです。</p>\n<p><ruby>明日<rt>あした</rt></ruby>、チェックアウトの<ruby>後<rt>あと</rt></ruby>で、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>けてもいいですか。</p>\n<p>はい、もちろんです。</p>\n<p>それから、<ruby>大<rt>だい</rt></ruby><ruby>浴場<rt>よくじょう</rt></ruby>はどこですか。</p>\n<p><ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>は<ruby>十<rt>じゅう</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>時<rt>じ</rt></ruby>まで<ruby>入<rt>い</rt></ruby>れます。</p>\n<p>ありがとうございます。</p>	スタッフ: Welcome to Sakura Ryokan.\nエマ: Hello. I have a reservation. My name is Brown.\nスタッフ: Ms Brown. You are booked for two nights.\nエマ: Yes. I'd like to pay by card, please.\nスタッフ: Certainly. Breakfast and dinner are included.\nエマ: What time is dinner?\nスタッフ: From six to eight.\nエマ: Tomorrow, after check-out, may I leave my luggage here?\nスタッフ: Yes, of course.\nエマ: Also, where is the large bath?\nスタッフ: On the second floor. It's open until eleven at night.\nエマ: Thank you.	Emma is travelling in Japan.\nShe arrives at a traditional inn (ryokan) in Kyoto.\nShe checks in at the front desk.	[{"answer_ja": "二泊します。", "question_ja": "エマさんは何泊しますか。"}, {"answer_ja": "六時からです。", "question_ja": "晩ご飯は何時からですか。"}, {"answer_ja": "二階です。", "question_ja": "大浴場はどこですか。"}]	{"recall": [{"en": "I have a reservation.", "ja": "予約しています。", "hint_en": "予約する + ている", "accepted": ["予約してあります。"], "expression_position": 1}, {"en": "By card, please.", "ja": "カードでお願いします。", "hint_en": "〜で + お願いします", "accepted": [], "expression_position": 2}, {"en": "What time does breakfast start?", "ja": "朝ご飯は何時からですか。", "hint_en": "朝ご飯は…", "accepted": [], "expression_position": 3}, {"en": "It's open until eleven.", "ja": "十一時までです。", "hint_en": "…まで", "accepted": ["11時までです。"], "expression_position": 4}, {"en": "May I leave my luggage?", "ja": "荷物を預けてもいいですか。", "hint_en": "預ける → 預けて", "accepted": [], "expression_position": 5}, {"en": "Is breakfast included?", "ja": "朝ご飯は付いていますか。", "hint_en": "付く + ている", "accepted": [], "expression_position": 6}, {"en": "Where is the large bath?", "ja": "大浴場はどこですか。", "hint_en": "大浴場は…", "accepted": [], "expression_position": 7}, {"en": "Where is the station?", "ja": "駅はどこですか。", "hint_en": "駅は…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "ryokan staff", "goal_en": "Check in, ask about meals and pay by card", "title_en": "At the front desk", "opening_ja": "いらっしゃいませ。ご予約のお名前をお願いします。", "learner_role": "guest", "situation_en": "You arrive at a ryokan and check in.", "checklist_positions": [1, 5, 6]}, {"ai_role": "ryokan staff", "goal_en": "Explain how you booked and ask if a room is free", "title_en": "The reservation is missing", "opening_ja": "申し訳ございません。お名前が見つからないのですが…", "learner_role": "guest", "situation_en": "The staff cannot find your booking.", "checklist_positions": [1, 2, 7]}]}	\N	{"vocab": {"unknown": ["泊", "支払い", "晩ご飯", "時", "後", "階", "夜", "入れる"], "above_level": [], "total_content_words": 34}, "grammar": {"items": [{"jlpt": 5, "in_list": true, "pattern": "〜てもいいですか", "above_level": false, "example_from_text": "預けてもいいですか"}], "notes": ""}, "overlap": [], "uncertain": ["Dinner from 6 to 8 is typical but varies by ryokan — check the culture note."], "kanji_lines": 10, "furigana_is_machine_made": true}	2026-12-10 13:14:26.171911+00
+5c117edc-10db-46de-838a-9438e40ba394	{"lines": [{"en": "Hello. What brings you in today?", "ja": "こんにちは。今日はどうされましたか。", "name": "受付", "speaker": "B"}, {"en": "I have a fever and a sore throat. It's my first time here...", "ja": "熱があって、のどが痛いです。ここは初めてなんですが…。", "name": "エマ", "speaker": "A"}, {"en": "Your first visit. Then please show me your insurance card.", "ja": "初めてですね。では、保険証を見せてください。", "name": "受付", "speaker": "B"}, {"en": "Yes, here it is.", "ja": "はい、これです。", "name": "エマ", "speaker": "A"}, {"en": "Thank you. Please write your name and address on this form.", "ja": "ありがとうございます。この紙に名前と住所を書いてください。", "name": "受付", "speaker": "B"}, {"en": "May I write in English?", "ja": "英語で書いてもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, that's fine. When you've written it, please hand it in here.", "ja": "はい、大丈夫です。書いたら、こちらに出してください。", "name": "受付", "speaker": "B"}, {"en": "All right.", "ja": "わかりました。", "name": "エマ", "speaker": "A"}, {"en": "We'll call your name, so please sit over there and wait.", "ja": "名前を呼びますから、あちらに座って待っていてください。", "name": "受付", "speaker": "B"}, {"en": "How long will I wait?", "ja": "どのくらい待ちますか。", "name": "エマ", "speaker": "A"}, {"en": "About thirty minutes. Please wear a mask.", "ja": "三十分ぐらいです。マスクをつけてくださいね。", "name": "受付", "speaker": "B"}, {"en": "Okay. Thank you.", "ja": "はい。ありがとうございます。", "name": "エマ", "speaker": "A"}], "culture_en": "At a Japanese clinic you show your health insurance card (保険証) at reception, and first-time patients fill in a short questionnaire (問診票) about how they feel.", "style_switch": [{"note_en": "casual", "original_ja": "保険証を見せてください。", "switched_ja": "保険証、見せて。"}, {"note_en": "casual", "original_ja": "あちらに座って待っていてください。", "switched_ja": "あっちに座って待ってて。"}, {"note_en": "casual", "original_ja": "のどが痛いです。", "switched_ja": "のど痛い…。"}]}	<p>こんにちは。<ruby>今日<rt>きょう</rt></ruby>はどうされましたか。</p>\n<p><ruby>熱<rt>ねつ</rt></ruby>があって、のどが<ruby>痛<rt>いた</rt></ruby>いです。ここは<ruby>初<rt>はじ</rt></ruby>めてなんですが…。</p>\n<p><ruby>初<rt>はじ</rt></ruby>めてですね。では、<ruby>保険証<rt>ほけんしょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。</p>\n<p>はい、これです。</p>\n<p>ありがとうございます。この<ruby>紙<rt>かみ</rt></ruby>に<ruby>名前<rt>なまえ</rt></ruby>と<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。</p>\n<p><ruby>英語<rt>えいご</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてもいいですか。</p>\n<p>はい、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。<ruby>書<rt>か</rt></ruby>いたら、こちらに<ruby>出<rt>だ</rt></ruby>してください。</p>\n<p>わかりました。</p>\n<p><ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>びますから、あちらに<ruby>座<rt>すわ</rt></ruby>って<ruby>待<rt>ま</rt></ruby>っていてください。</p>\n<p>どのくらい<ruby>待<rt>ま</rt></ruby>ちますか。</p>\n<p><ruby>三十分<rt>さんじゅっぷん</rt></ruby>ぐらいです。マスクをつけてくださいね。</p>\n<p>はい。ありがとうございます。</p>	受付: Hello. What brings you in today?\nエマ: I have a fever and a sore throat. It's my first time here...\n受付: Your first visit. Then please show me your insurance card.\nエマ: Yes, here it is.\n受付: Thank you. Please write your name and address on this form.\nエマ: May I write in English?\n受付: Yes, that's fine. When you've written it, please hand it in here.\nエマ: All right.\n受付: We'll call your name, so please sit over there and wait.\nエマ: How long will I wait?\n受付: About thirty minutes. Please wear a mask.\nエマ: Okay. Thank you.	Emma has a cold.\nShe goes to a small clinic near her apartment.\nIt is her first visit.	[{"answer_ja": "熱があって、のどが痛いです。", "question_ja": "エマさんはどうしましたか。"}, {"answer_ja": "保険証です。", "question_ja": "受付の人は、何を見せてくださいと言いましたか。"}, {"answer_ja": "三十分ぐらいです。", "question_ja": "どのくらい待ちますか。"}]	{"recall": [{"en": "What seems to be the problem?", "ja": "どうされましたか。", "hint_en": "どう + されました", "accepted": ["どうしましたか。"], "expression_position": 1}, {"en": "I have a fever.", "ja": "熱があります。", "hint_en": "熱が…", "accepted": [], "expression_position": 2}, {"en": "My throat hurts.", "ja": "のどが痛いです。", "hint_en": "のどが…", "accepted": ["喉が痛いです。"], "expression_position": 3}, {"en": "This is my insurance card.", "ja": "これが保険証です。", "hint_en": "これが…", "accepted": ["保険証はこれです。"], "expression_position": 4}, {"en": "Please show me your passport.", "ja": "パスポートを見せてください。", "hint_en": "見せる → 見せて", "accepted": [], "expression_position": 5}, {"en": "Please write your address here.", "ja": "ここに住所を書いてください。", "hint_en": "書く → 書いて", "accepted": ["住所をここに書いてください。"], "expression_position": 6}, {"en": "When you've written it, please hand it in.", "ja": "書いたら、出してください。", "hint_en": "書いた + ら", "accepted": ["書いたら出してください。"], "expression_position": 7}, {"en": "Please wait here.", "ja": "ここで待っていてください。", "hint_en": "待つ → 待っていて", "accepted": ["ここで待ってください。"], "expression_position": 8}], "roleplays": [{"ai_role": "clinic receptionist", "goal_en": "Say what is wrong and do what the receptionist asks", "title_en": "At the clinic reception", "opening_ja": "こんにちは。今日はどうされましたか。", "learner_role": "patient", "situation_en": "You visit a clinic for the first time with a cold.", "checklist_positions": [2, 3, 4]}, {"ai_role": "friend", "goal_en": "Ask your friend to read, write and wait for you", "title_en": "A friend helps you", "opening_ja": "どうしたの？何か手伝おうか。", "learner_role": "you", "situation_en": "A Japanese friend helps you fill in a form.", "checklist_positions": [5, 6, 8]}]}	\N	{}	2026-12-10 13:14:26.171911+00
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	{"lines": [{"en": "This is the kitchen. You can use the fridge as you like.", "ja": "ここが台所です。冷蔵庫は自由に使ってもいいですよ。", "name": "佐藤", "speaker": "B"}, {"en": "Thank you. Do I write my name on my food?", "ja": "ありがとうございます。食べ物に名前を書きますか。", "name": "エマ", "speaker": "A"}, {"en": "Yes, please do. You must not eat other people's things.", "ja": "はい、書いてください。ほかの人の物を食べてはいけません。", "name": "佐藤", "speaker": "B"}, {"en": "I see. May I use the kitchen at night too?", "ja": "わかりました。夜も台所を使ってもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Until eleven. After eleven, you must not make loud noises.", "ja": "十一時までです。十一時からは、大きい音を出してはいけません。", "name": "佐藤", "speaker": "B"}, {"en": "May I invite friends over?", "ja": "友達を呼んでもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "During the day, yes. But friends must not stay the night.", "ja": "昼はいいですよ。でも、友達が泊まってはいけません。", "name": "佐藤", "speaker": "B"}, {"en": "Okay. What do I do with the rubbish?", "ja": "はい。ごみはどうしますか。", "name": "エマ", "speaker": "A"}, {"en": "Burnable rubbish goes out on Mondays and Thursdays. You must not put it out on other days.", "ja": "燃えるごみは月曜日と木曜日です。ほかの日に出してはいけません。", "name": "佐藤", "speaker": "B"}, {"en": "Mondays and Thursdays. What about smoking?", "ja": "月曜日と木曜日ですね。たばこはどうですか。", "name": "エマ", "speaker": "A"}, {"en": "You must not smoke inside the house. The balcony is not allowed either.", "ja": "家の中で吸ってはいけません。ベランダもだめです。", "name": "佐藤", "speaker": "B"}, {"en": "Understood. I'll be careful.", "ja": "わかりました。気をつけます。", "name": "エマ", "speaker": "A"}], "culture_en": "In Japan, rubbish is sorted into burnable, non-burnable and recyclable, and each kind is collected on set days. Putting it out on the wrong day is a common cause of trouble with neighbours.", "style_switch": [{"note_en": "casual", "original_ja": "ほかの人の物を食べてはいけません。", "switched_ja": "人の物、食べちゃだめだよ。"}, {"note_en": "casual", "original_ja": "友達を呼んでもいいですか。", "switched_ja": "友達、呼んでいい？"}, {"note_en": "casual", "original_ja": "気をつけます。", "switched_ja": "気をつけるね。"}]}	<p>ここが<ruby>台所<rt>だいどころ</rt></ruby>です。<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってもいいですよ。</p>\n<p>ありがとうございます。<ruby>食べ物<rt>たべもの</rt></ruby>に<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きますか。</p>\n<p>はい、<ruby>書<rt>か</rt></ruby>いてください。ほかの<ruby>人<rt>ひと</rt></ruby>の<ruby>物<rt>もの</rt></ruby>を<ruby>食<rt>た</rt></ruby>べてはいけません。</p>\n<p>わかりました。<ruby>夜<rt>よる</rt></ruby>も<ruby>台所<rt>だいどころ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってもいいですか。</p>\n<p><ruby>十<rt>じゅう</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>時<rt>じ</rt></ruby>までです。<ruby>十<rt>じゅう</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>時<rt>じ</rt></ruby>からは、<ruby>大<rt>おお</rt></ruby>きい<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してはいけません。</p>\n<p><ruby>友達<rt>ともだち</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んでもいいですか。</p>\n<p><ruby>昼<rt>ひる</rt></ruby>はいいですよ。でも、<ruby>友達<rt>ともだち</rt></ruby>が<ruby>泊<rt>と</rt></ruby>まってはいけません。</p>\n<p>はい。ごみはどうしますか。</p>\n<p><ruby>燃<rt>も</rt></ruby>えるごみは<ruby>月曜日<rt>げつようび</rt></ruby>と<ruby>木曜日<rt>もくようび</rt></ruby>です。ほかの<ruby>日<rt>ひ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してはいけません。</p>\n<p><ruby>月曜日<rt>げつようび</rt></ruby>と<ruby>木曜日<rt>もくようび</rt></ruby>ですね。たばこはどうですか。</p>\n<p><ruby>家<rt>いえ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>吸<rt>す</rt></ruby>ってはいけません。ベランダもだめです。</p>\n<p>わかりました。<ruby>気<rt>き</rt></ruby>をつけます。</p>	佐藤: This is the kitchen. You can use the fridge as you like.\nエマ: Thank you. Do I write my name on my food?\n佐藤: Yes, please do. You must not eat other people's things.\nエマ: I see. May I use the kitchen at night too?\n佐藤: Until eleven. After eleven, you must not make loud noises.\nエマ: May I invite friends over?\n佐藤: During the day, yes. But friends must not stay the night.\nエマ: Okay. What do I do with the rubbish?\n佐藤: Burnable rubbish goes out on Mondays and Thursdays. You must not put it out on other days.\nエマ: Mondays and Thursdays. What about smoking?\n佐藤: You must not smoke inside the house. The balcony is not allowed either.\nエマ: Understood. I'll be careful.	Emma is moving into a share house in Tokyo.\nThe manager, Mr Sato, shows her around.\nHe explains the house rules.	[{"answer_ja": "十一時までです。", "question_ja": "夜、何時まで台所を使ってもいいですか。"}, {"answer_ja": "月曜日と木曜日です。", "question_ja": "燃えるごみは何曜日ですか。"}, {"answer_ja": "家の中とベランダです。", "question_ja": "たばこはどこで吸ってはいけませんか。"}]	{"recall": [{"en": "You can use it as you like.", "ja": "自由に使ってもいいです。", "hint_en": "自由に + 使って", "accepted": ["自由に使っていいです。"], "expression_position": 1}, {"en": "You must not eat here.", "ja": "ここで食べてはいけません。", "hint_en": "食べる → 食べて", "accepted": [], "expression_position": 2}, {"en": "You must not use other people's things.", "ja": "ほかの人の物を使ってはいけません。", "hint_en": "ほかの人の…", "accepted": [], "expression_position": 3}, {"en": "Please don't make noise at night.", "ja": "夜は音を出さないでください。", "hint_en": "音を出す → 出さないで", "accepted": ["夜、音を出さないでください。"], "expression_position": 4}, {"en": "May my friend stay the night?", "ja": "友達が泊まってもいいですか。", "hint_en": "泊まる → 泊まって", "accepted": [], "expression_position": 5}, {"en": "When do I put out the rubbish?", "ja": "ごみはいつ出しますか。", "hint_en": "ごみは…", "accepted": ["いつごみを出しますか。"], "expression_position": 6}, {"en": "Smoking on the balcony is not allowed.", "ja": "ベランダでたばこはだめです。", "hint_en": "…はだめです", "accepted": ["ベランダでたばこを吸うのはだめです。"], "expression_position": 7}, {"en": "I'll be careful.", "ja": "気をつけます。", "hint_en": "気を…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "share house manager", "goal_en": "Ask what you may and may not do", "title_en": "Moving in", "opening_ja": "ようこそ。じゃあ、家の中を案内しますね。", "learner_role": "new resident", "situation_en": "You move into a share house and ask the manager about the rules.", "checklist_positions": [2, 5, 8]}, {"ai_role": "housemate", "goal_en": "Apologise and ask about the rubbish days", "title_en": "The wrong day", "opening_ja": "あの、ちょっといいですか。ごみのことなんですけど…。", "learner_role": "you", "situation_en": "A housemate says you put the rubbish out on the wrong day.", "checklist_positions": [6, 7, 8]}]}	\N	{}	2026-12-10 13:14:26.171911+00
+b02d0675-182f-4314-83b6-57d9bf042495	{"lines": [{"en": "Good morning. I look forward to working with you from today.", "ja": "おはようございます。今日からよろしくお願いします。", "name": "エマ", "speaker": "A"}, {"en": "Good morning. First, please put on this apron.", "ja": "おはようございます。まず、このエプロンをつけてください。", "name": "木村", "speaker": "B"}, {"en": "Okay. Where should I put my bag?", "ja": "はい。荷物はどこに置いたらいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Please put it in the locker at the back. Your phone goes in the locker too.", "ja": "奥のロッカーに入れてください。スマホもロッカーに入れてくださいね。", "name": "木村", "speaker": "B"}, {"en": "I can't use my phone during work?", "ja": "仕事中、スマホを使ってはいけませんか。", "name": "エマ", "speaker": "A"}, {"en": "That's right, not in the shop. It's fine on your break.", "ja": "はい、お店では使ってはいけません。休憩のときはいいですよ。", "name": "木村", "speaker": "B"}, {"en": "I see. May I take notes?", "ja": "わかりました。メモを取ってもいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Of course. When a customer comes in, please say 'Irasshaimase' in a loud voice.", "ja": "もちろん。お客様が来たら、大きい声で「いらっしゃいませ」と言ってください。", "name": "木村", "speaker": "B"}, {"en": "Irasshaimase! ...Is this all right?", "ja": "いらっしゃいませ！…これでいいですか。", "name": "エマ", "speaker": "A"}, {"en": "Good. If there's anything you don't understand, ask any time.", "ja": "いいですね。わからないことがあったら、いつでも聞いてください。", "name": "木村", "speaker": "B"}, {"en": "Thank you. I'll do my best.", "ja": "ありがとうございます。がんばります。", "name": "エマ", "speaker": "A"}, {"en": "Right, first please wash the glasses.", "ja": "じゃあ、まずコップを洗ってください。", "name": "木村", "speaker": "B"}], "culture_en": "Shop staff in Japan greet every customer with いらっしゃいませ. Part-time workers say お疲れさまです to colleagues when they arrive and leave.", "style_switch": [{"note_en": "casual", "original_ja": "メモを取ってもいいですか。", "switched_ja": "メモ取っていい？"}, {"note_en": "casual", "original_ja": "お店では使ってはいけません。", "switched_ja": "お店では使っちゃだめ。"}, {"note_en": "casual", "original_ja": "いつでも聞いてください。", "switched_ja": "いつでも聞いてね。"}]}	<p>おはようございます。<ruby>今日<rt>きょう</rt></ruby>からよろしくお<ruby>願<rt>ねが</rt></ruby>いします。</p>\n<p>おはようございます。まず、このエプロンをつけてください。</p>\n<p>はい。<ruby>荷物<rt>にもつ</rt></ruby>はどこに<ruby>置<rt>お</rt></ruby>いたらいいですか。</p>\n<p><ruby>奥<rt>おく</rt></ruby>のロッカーに<ruby>入<rt>い</rt></ruby>れてください。スマホもロッカーに<ruby>入<rt>い</rt></ruby>れてくださいね。</p>\n<p><ruby>仕事<rt>しごと</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、スマホを<ruby>使<rt>つか</rt></ruby>ってはいけませんか。</p>\n<p>はい、お<ruby>店<rt>みせ</rt></ruby>では<ruby>使<rt>つか</rt></ruby>ってはいけません。<ruby>休憩<rt>きゅうけい</rt></ruby>のときはいいですよ。</p>\n<p>わかりました。メモを<ruby>取<rt>と</rt></ruby>ってもいいですか。</p>\n<p>もちろん。お<ruby>客様<rt>きゃくさま</rt></ruby>が<ruby>来<rt>き</rt></ruby>たら、<ruby>大<rt>おお</rt></ruby>きい<ruby>声<rt>こえ</rt></ruby>で「いらっしゃいませ」と<ruby>言<rt>い</rt></ruby>ってください。</p>\n<p>いらっしゃいませ！…これでいいですか。</p>\n<p>いいですね。わからないことがあったら、いつでも<ruby>聞<rt>き</rt></ruby>いてください。</p>\n<p>ありがとうございます。がんばります。</p>\n<p>じゃあ、まずコップを<ruby>洗<rt>あら</rt></ruby>ってください。</p>	エマ: Good morning. I look forward to working with you from today.\n木村: Good morning. First, please put on this apron.\nエマ: Okay. Where should I put my bag?\n木村: Please put it in the locker at the back. Your phone goes in the locker too.\nエマ: I can't use my phone during work?\n木村: That's right, not in the shop. It's fine on your break.\nエマ: I see. May I take notes?\n木村: Of course. When a customer comes in, please say 'Irasshaimase' in a loud voice.\nエマ: Irasshaimase! ...Is this all right?\n木村: Good. If there's anything you don't understand, ask any time.\nエマ: Thank you. I'll do my best.\n木村: Right, first please wash the glasses.	Emma starts a part-time job at a café.\nIt is her first day.\nThe manager, Ms Kimura, tells her what to do.	[{"answer_ja": "エプロンです。", "question_ja": "エマさんは、まず何をつけましたか。"}, {"answer_ja": "休憩のときです。", "question_ja": "スマホはいつ使ってもいいですか。"}, {"answer_ja": "「いらっしゃいませ」と言います。", "question_ja": "お客様が来たら、何と言いますか。"}]	{"recall": [{"en": "I look forward to working with you.", "ja": "よろしくお願いします。", "hint_en": "よろしく…", "accepted": [], "expression_position": 1}, {"en": "Please put on this apron.", "ja": "このエプロンをつけてください。", "hint_en": "つける → つけて", "accepted": [], "expression_position": 2}, {"en": "Where should I put my bag?", "ja": "かばんはどこに置いたらいいですか。", "hint_en": "置く → 置いたら", "accepted": ["荷物はどこに置いたらいいですか。"], "expression_position": 3}, {"en": "You must not use your phone during work.", "ja": "仕事中、スマホを使ってはいけません。", "hint_en": "仕事中 + 〜てはいけません", "accepted": ["仕事中はスマホを使ってはいけません。"], "expression_position": 4}, {"en": "What time is my break?", "ja": "休憩は何時からですか。", "hint_en": "休憩は…", "accepted": ["休憩はいつですか。"], "expression_position": 5}, {"en": "May I take notes?", "ja": "メモを取ってもいいですか。", "hint_en": "取る → 取って", "accepted": [], "expression_position": 6}, {"en": "Please ask any time.", "ja": "いつでも聞いてください。", "hint_en": "いつでも + 聞いて", "accepted": [], "expression_position": 7}, {"en": "I'll do my best.", "ja": "がんばります。", "hint_en": "がんば…", "accepted": [], "expression_position": 8}], "roleplays": [{"ai_role": "café manager", "goal_en": "Greet the manager and ask what you may and may not do", "title_en": "First day at work", "opening_ja": "おはようございます。今日からですね。", "learner_role": "new part-time worker", "situation_en": "It's your first day at a café. The manager explains the rules.", "checklist_positions": [1, 3, 6]}, {"ai_role": "new part-time worker", "goal_en": "Tell the new worker what to do and what not to do", "title_en": "Teaching a new worker", "opening_ja": "はじめまして。今日からです。いろいろ教えてください。", "learner_role": "you, the experienced worker", "situation_en": "A week later, you teach a new worker the café rules.", "checklist_positions": [2, 4, 7]}]}	\N	{}	2026-12-10 13:14:26.171911+00
 \.
 
 
@@ -12609,14 +12383,6 @@ ALTER TABLE public.vocab ENABLE TRIGGER ALL;
 ALTER TABLE public.set_expressions DISABLE TRIGGER ALL;
 
 COPY public.set_expressions (set_id, "position", vocab_id, expression, reading, meaning_en, example_ja, example_en, id) FROM stdin;
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	予約している	よやくしている	to have a reservation	レストランを予約しています。	I have a reservation.	b6e8522b-4967-4126-8500-9f19ca39f3cf
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	〜でお願いします	〜でおねがいします	..., please (choosing)	カードでお願いします。	By card, please.	8d89d40c-b361-435a-abc8-5f8b07b1ed58
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	何時から	なんじから	from what time	授業は何時からですか。	What time does class start?	2878bfcb-4d76-43a6-8c30-c02c0ad4ebee
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	〜まで	〜まで	until	5時まで働きます。	I work until 5.	9ea023ec-3a47-495c-bc8f-1db32a00a44e
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	da53c2b5-33d4-4ca9-94a3-4b538ad8f059	預ける	あずける	to leave with someone	コートを預けます。	I'll check my coat.	e3d7ca57-855d-4915-b0b9-f6fd186ee655
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	付いている	ついている	to be included	朝ご飯が付いています。	Breakfast is included.	56b804a0-e9f0-41b9-a538-af78ea812115
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	26764f78-ed5a-48cc-9092-d0101e0c45ab	大浴場	だいよくじょう	large shared bath	大浴場は広いです。	The big bath is large.	fc176979-02a8-4d72-9b50-aea8196eb42e
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	〜はどこですか	〜はどこですか	where is ...?	駅はどこですか。	Where is the station?	9baab404-e010-4e09-b67a-7b7ffddf4066
 23b50570-6739-4485-b1e1-1fd29b5dfaf4	3	\N	よろしくお願いします	よろしくおねがいします	nice to meet you (please treat me well)	これからよろしくお願いします。	I look forward to working with you.	ec239085-a674-4f82-bcbd-bdf0d41419b4
 23b50570-6739-4485-b1e1-1fd29b5dfaf4	2	\N	〜から来ました	〜からきました	I'm from ~	イギリスから来ました。	I'm from the UK.	05d35dd1-387a-4e1a-a3aa-9a1b690af02f
 23b50570-6739-4485-b1e1-1fd29b5dfaf4	1	\N	はじめまして	はじめまして	nice to meet you	はじめまして、エマです。	Nice to meet you, I'm Emma.	bd032b2c-379d-4b98-8840-95b884f57177
@@ -12639,6 +12405,38 @@ a2697087-434c-47b5-aceb-0b40a9dec74f	8	\N	〜はどこですか	〜はどこで�
 203831bf-e995-483c-9c6e-353a744ae17a	1	\N	電車に乗ります	でんしゃにのります	to take the train	八時の電車に乗ります。	I take the eight o'clock train.	39521629-5afa-4eab-a94f-0de77565975a
 6dec2921-582a-4dfb-8fbb-091b73440127	2	\N	ときどき	ときどき	sometimes	ときどき映画を見ます。	I sometimes watch films.	775842c1-b942-41c2-afdd-06cc290eed8c
 6dec2921-582a-4dfb-8fbb-091b73440127	1	\N	いつも	いつも	always	週末はいつも公園を散歩します。	On weekends I always walk in the park.	972e2667-a3fd-4e78-8aee-196120e5b93a
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	1	\N	予約している	よやくしている	to have a reservation	レストランを予約しています。	I have a reservation.	b6e8522b-4967-4126-8500-9f19ca39f3cf
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	2	\N	〜でお願いします	〜でおねがいします	..., please (choosing)	カードでお願いします。	By card, please.	8d89d40c-b361-435a-abc8-5f8b07b1ed58
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	3	\N	何時から	なんじから	from what time	授業は何時からですか。	What time does class start?	2878bfcb-4d76-43a6-8c30-c02c0ad4ebee
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	4	\N	〜まで	〜まで	until	5時まで働きます。	I work until 5.	9ea023ec-3a47-495c-bc8f-1db32a00a44e
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	5	da53c2b5-33d4-4ca9-94a3-4b538ad8f059	預ける	あずける	to leave with someone	コートを預けます。	I'll check my coat.	e3d7ca57-855d-4915-b0b9-f6fd186ee655
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	6	\N	付いている	ついている	to be included	朝ご飯が付いています。	Breakfast is included.	56b804a0-e9f0-41b9-a538-af78ea812115
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	7	26764f78-ed5a-48cc-9092-d0101e0c45ab	大浴場	だいよくじょう	large shared bath	大浴場は広いです。	The big bath is large.	fc176979-02a8-4d72-9b50-aea8196eb42e
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	8	\N	〜はどこですか	〜はどこですか	where is ...?	駅はどこですか。	Where is the station?	9baab404-e010-4e09-b67a-7b7ffddf4066
+5c117edc-10db-46de-838a-9438e40ba394	1	\N	どうされましたか	どうされましたか	what seems to be the problem? (polite)	今日はどうされましたか。	What brings you in today?	472331e5-a233-4c22-bdfe-2cafcf3c23ee
+5c117edc-10db-46de-838a-9438e40ba394	2	\N	熱がある	ねつがある	to have a fever	昨日から熱があります。	I've had a fever since yesterday.	c5bc7da4-6bbb-4875-a32c-af60fc121ea4
+5c117edc-10db-46de-838a-9438e40ba394	3	\N	のどが痛い	のどがいたい	to have a sore throat	朝からのどが痛いです。	My throat has hurt since this morning.	633e81f9-c6ca-4040-883b-983b55b40134
+5c117edc-10db-46de-838a-9438e40ba394	4	\N	保険証	ほけんしょう	health insurance card	保険証を忘れました。	I forgot my insurance card.	4007131a-6157-4184-a2ca-489af5a699cc
+5c117edc-10db-46de-838a-9438e40ba394	5	\N	見せてください	みせてください	please show me	パスポートを見せてください。	Please show me your passport.	324a99c4-9dda-402d-ac1d-675bdb62cb17
+5c117edc-10db-46de-838a-9438e40ba394	6	\N	書いてください	かいてください	please write	ここに名前を書いてください。	Please write your name here.	c0250e89-1cc8-4a18-8f0e-f616819a66e5
+5c117edc-10db-46de-838a-9438e40ba394	7	\N	〜たら	〜たら	when (you have done), after	終わったら、電話してください。	When you're done, please call me.	50f26b35-e17a-4557-9eef-2ac28a40a84b
+5c117edc-10db-46de-838a-9438e40ba394	8	\N	待っていてください	まっていてください	please wait	ここで待っていてください。	Please wait here.	40568923-cf5a-4c43-8dd8-a2894d6046e8
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	1	\N	自由に	じゆうに	freely, as you like	この部屋は自由に使ってください。	Please use this room as you like.	bd2e46ad-a3a8-4dde-8709-9754dd2891e5
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	2	\N	〜てはいけません	〜てはいけません	must not ...	ここで写真を撮ってはいけません。	You must not take photos here.	29d08bce-2b8b-4e3e-b720-ef2f9e137bb0
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	3	\N	ほかの人	ほかのひと	other people	ほかの人の傘を使ってはいけません。	You must not use other people's umbrellas.	bd95a37f-d8a9-46eb-b482-f00f6fb9efa4
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	4	\N	音を出す	おとをだす	to make noise	夜は大きい音を出さないでください。	Please don't make loud noises at night.	b116e9c9-52da-4847-a874-0f54e4bc2211
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	5	\N	泊まる	とまる	to stay the night	友達の家に泊まりました。	I stayed at a friend's house.	cf7459da-0873-4550-b668-d043579e2daf
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	6	\N	ごみを出す	ごみをだす	to put out the rubbish	朝八時までにごみを出してください。	Please put out the rubbish by eight in the morning.	caadd9d6-f1df-45c6-8316-6761a77e2d5a
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	7	\N	だめです	だめです	not allowed, no good	ここに自転車を止めるのはだめです。	You can't park your bike here.	2ac1f826-94e5-4b14-aacd-c866e524e00f
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	8	\N	気をつけます	きをつけます	I'll be careful	次から気をつけます。	I'll be careful from now on.	cd7adcbe-a14a-4867-9e44-354f705629e7
+b02d0675-182f-4314-83b6-57d9bf042495	1	\N	よろしくお願いします	よろしくおねがいします	I look forward to working with you	今日からよろしくお願いします。	I look forward to working with you from today.	e1fdd374-f67f-40d7-9532-3a3fe1715c8b
+b02d0675-182f-4314-83b6-57d9bf042495	2	\N	〜をつける	〜をつける	to put on (an apron, a mask)	お店ではマスクをつけてください。	Please wear a mask in the shop.	fdda78f6-27df-41eb-aafe-854d5125bd2f
+b02d0675-182f-4314-83b6-57d9bf042495	3	\N	どこに置いたらいいですか	どこにおいたらいいですか	where should I put it?	このかばんはどこに置いたらいいですか。	Where should I put this bag?	9b7d4ecd-7ee8-45b4-967b-3c8e22cae085
+b02d0675-182f-4314-83b6-57d9bf042495	4	\N	仕事中	しごとちゅう	during work	仕事中は電話に出られません。	I can't answer the phone during work.	af57678c-7fb2-43cb-8572-dfb91b07e05f
+b02d0675-182f-4314-83b6-57d9bf042495	5	\N	休憩	きゅうけい	a break	一時から休憩です。	My break is from one.	eb1a2b3c-36fd-45e0-91f1-878a7d1d51f9
+b02d0675-182f-4314-83b6-57d9bf042495	6	\N	メモを取る	メモをとる	to take notes	授業でメモを取ります。	I take notes in class.	7666f465-2fed-426a-b094-0afb8edfb8f5
+b02d0675-182f-4314-83b6-57d9bf042495	7	\N	いつでも	いつでも	any time	いつでも電話してください。	Call me any time.	e92334c2-3413-499d-b136-300987fade42
+b02d0675-182f-4314-83b6-57d9bf042495	8	\N	がんばります	がんばります	I'll do my best	明日のテスト、がんばります。	I'll do my best in tomorrow's test.	f3d5822e-a9bf-4722-ae1a-0d425c004653
 \.
 
 
@@ -12651,8 +12449,11 @@ ALTER TABLE public.set_expressions ENABLE TRIGGER ALL;
 ALTER TABLE public.set_grammar DISABLE TRIGGER ALL;
 
 COPY public.set_grammar (set_id, grammar_id, pattern, explanation_en, examples) FROM stdin;
-b492997e-a9f8-49a8-a495-2cf74e3cd6b3	21c6e30a-ec6d-46dc-9d59-a6a6a3d748b6	〜てもいいですか	Asking for permission.	[{"en": "May I take a photo?", "ja": "写真を撮ってもいいですか。"}, {"en": "May I sit?", "ja": "座ってもいいですか。"}]
 a2697087-434c-47b5-aceb-0b40a9dec74f	21c6e30a-ec6d-46dc-9d59-a6a6a3d748b6	〜てもいいですか	Asking for permission.	[{"en": "May I take a photo?", "ja": "写真を撮ってもいいですか。"}, {"en": "May I sit?", "ja": "座ってもいいですか。"}]
+b492997e-a9f8-49a8-a495-2cf74e3cd6b3	21c6e30a-ec6d-46dc-9d59-a6a6a3d748b6	〜てもいいですか	Asking for permission.	[{"en": "May I take a photo?", "ja": "写真を撮ってもいいですか。"}, {"en": "May I sit?", "ja": "座ってもいいですか。"}]
+5c117edc-10db-46de-838a-9438e40ba394	\N	〜てください	Asking someone to do something: verb て-form + ください. You hear it all the time at counters, offices and clinics.	[{"en": "Please say it again.", "ja": "もう一度言ってください。"}, {"en": "Please speak slowly.", "ja": "ゆっくり話してください。"}]
+f881ae81-97e9-48f5-9a4b-fc70c42e8823	\N	〜てはいけません	Saying something is not allowed: verb て-form + はいけません. Used for rules. Friends say 〜ちゃだめ.	[{"en": "You must not smoke here.", "ja": "ここでたばこを吸ってはいけません。"}, {"en": "You must not use a dictionary in the test.", "ja": "テストのとき、辞書を使ってはいけません。"}]
+b02d0675-182f-4314-83b6-57d9bf042495	\N	〜てもいいです／〜てはいけません	Permission and rules together. て-form + もいいです: you may. て-form + はいけません: you must not. Add か to ask: 〜てもいいですか.	[{"en": "You may use your phone on your break.", "ja": "休憩のとき、スマホを使ってもいいです。"}, {"en": "You must not use your phone in the shop.", "ja": "お店でスマホを使ってはいけません。"}]
 \.
 
 
@@ -12695,6 +12496,39 @@ n5	2026-12-07	0bc21b95-231e-4e9a-ac4e-cfbba4d62ac9
 
 
 ALTER TABLE public.set_schedule ENABLE TRIGGER ALL;
+
+--
+-- Data for Name: streak_freezes_used; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+ALTER TABLE public.streak_freezes_used DISABLE TRIGGER ALL;
+
+COPY public.streak_freezes_used (student_id, day) FROM stdin;
+\.
+
+
+ALTER TABLE public.streak_freezes_used ENABLE TRIGGER ALL;
+
+--
+-- Data for Name: student_achievements; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+ALTER TABLE public.student_achievements DISABLE TRIGGER ALL;
+
+COPY public.student_achievements (student_id, key, level, unlocked_at) FROM stdin;
+245add51-e485-49f4-8a4d-3feff393efe9	wildfire	1	2026-12-10 13:14:51.953835+00
+245add51-e485-49f4-8a4d-3feff393efe9	scholar	1	2026-12-10 13:14:51.953835+00
+245add51-e485-49f4-8a4d-3feff393efe9	explorer	1	2026-12-10 13:14:51.953835+00
+245add51-e485-49f4-8a4d-3feff393efe9	sharpshot	1	2026-12-10 13:14:51.953835+00
+245add51-e485-49f4-8a4d-3feff393efe9	memory	4	2026-12-10 13:14:51.953835+00
+49c41a2e-c447-4946-9f69-fd97cb7bdde5	wildfire	2	2026-12-10 13:14:51.953835+00
+49c41a2e-c447-4946-9f69-fd97cb7bdde5	scholar	1	2026-12-10 13:14:51.953835+00
+49c41a2e-c447-4946-9f69-fd97cb7bdde5	explorer	3	2026-12-10 13:14:51.953835+00
+27c1590c-54a7-4c8f-95bc-b93c1cf36e13	wildfire	1	2026-12-10 13:14:51.953835+00
+\.
+
+
+ALTER TABLE public.student_achievements ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: student_items; Type: TABLE DATA; Schema: public; Owner: -
@@ -12884,63 +12718,6 @@ cfc78a88-6238-441e-aa47-6b051f9f24dc	245add51-e485-49f4-8a4d-3feff393efe9	standa
 ALTER TABLE public.subscriptions ENABLE TRIGGER ALL;
 
 --
--- Data for Name: substitutions; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.substitutions DISABLE TRIGGER ALL;
-
-COPY public.substitutions (id, lesson_id, requested_by, accepted_by, status, created_at) FROM stdin;
-\.
-
-
-ALTER TABLE public.substitutions ENABLE TRIGGER ALL;
-
---
--- Data for Name: teacher_availability; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.teacher_availability DISABLE TRIGGER ALL;
-
-COPY public.teacher_availability (id, teacher_id, weekday, start_time, end_time, timezone, created_at) FROM stdin;
-61a19efa-1a56-48b7-943f-7738704ae65d	7a0e9a51-0000-4000-8000-00000000aa02	3	19:00:00	22:00:00	Asia/Tokyo	2026-12-07 14:20:01.355293+00
-\.
-
-
-ALTER TABLE public.teacher_availability ENABLE TRIGGER ALL;
-
---
--- Data for Name: teacher_payouts; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.teacher_payouts DISABLE TRIGGER ALL;
-
-COPY public.teacher_payouts (id, teacher_id, month, lessons_count, amount_jpy, status, approved_by, paid_at, created_at) FROM stdin;
-2676ce3c-7bd0-471d-b9b3-e845024a92f4	c5a712ab-2aa4-4ea1-966c-26913400649c	2026-11-01	8	28000	calculated	\N	\N	2026-12-07 12:48:28.504143+00
-\.
-
-
-ALTER TABLE public.teacher_payouts ENABLE TRIGGER ALL;
-
---
--- Data for Name: transcripts; Type: TABLE DATA; Schema: public; Owner: -
---
-
-ALTER TABLE public.transcripts DISABLE TRIGGER ALL;
-
-COPY public.transcripts (id, recording_id, text, segments, provider, created_at) FROM stdin;
-c8c264b3-a920-4bcb-8484-3db66b0d229a	3ce34ae6-55de-4c96-813e-8865a3400eb8	はい、始めましょう。	[{"text": "はい、始めましょう。", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:27.871224+00
-1750d58c-c42c-43b0-9631-956fdf4ddf1d	3df3bc22-b97b-4259-af7d-4711d8551817	大浴場がどこ\n予約するです	[{"text": "大浴場がどこ", "end_ms": 4000, "start_ms": 0}, {"text": "予約するです", "end_ms": 9000, "start_ms": 5000}]	fake	2026-12-07 12:48:27.890546+00
-7cdaaa41-d1e3-404c-8634-61b4d429513c	e7696d85-5120-47f2-a3fd-9ab65fe21113	朝ご飯は付いていますか	[{"text": "朝ご飯は付いていますか", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:27.909199+00
-bbb92bfe-13d7-4e17-b70f-8cdbb8af08d3	4e3775c0-2f96-44df-b6a7-534529050b67	温泉に入るのはいいですか	[{"text": "温泉に入るのはいいですか", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:27.927696+00
-9d4bec6b-f279-4252-abac-d17c2247ace9	fbef4319-8320-4e0f-9d94-a5c7ca80cc43	こんにちは。	[{"text": "こんにちは。", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:28.1129+00
-574b54b4-b891-4f5b-9e1d-f97d0ece90de	d3813d51-11a7-4111-a1be-e09ed80f378b	タオルがありませんでした	[{"text": "タオルがありませんでした", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:28.136918+00
-2fa4dafb-4f84-4f58-967f-a5577a9edcda	5677de42-8dfe-435e-89e2-8b2b324ef686	チェックインは三時からですか	[{"text": "チェックインは三時からですか", "end_ms": 4000, "start_ms": 0}]	fake	2026-12-07 12:48:28.156878+00
-\.
-
-
-ALTER TABLE public.transcripts ENABLE TRIGGER ALL;
-
---
 -- Data for Name: user_roles; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -12948,7 +12725,6 @@ ALTER TABLE public.user_roles DISABLE TRIGGER ALL;
 
 COPY public.user_roles (user_id, role, created_at) FROM stdin;
 c5a712ab-2aa4-4ea1-966c-26913400649c	student	2026-12-07 12:48:25.836217+00
-c5a712ab-2aa4-4ea1-966c-26913400649c	teacher	2026-12-07 12:48:25.84696+00
 c5a712ab-2aa4-4ea1-966c-26913400649c	lead_teacher	2026-12-07 12:48:25.854595+00
 c5a712ab-2aa4-4ea1-966c-26913400649c	content_creator	2026-12-07 12:48:25.861311+00
 c5a712ab-2aa4-4ea1-966c-26913400649c	support	2026-12-07 12:48:25.864835+00
@@ -12960,30 +12736,66 @@ c5a712ab-2aa4-4ea1-966c-26913400649c	admin	2026-12-07 12:48:25.868889+00
 27c1590c-54a7-4c8f-95bc-b93c1cf36e13	student	2026-12-07 12:48:25.931442+00
 db3b16d4-c0d6-4f11-9bc7-fc8d74ceacac	student	2026-12-07 12:48:25.94435+00
 7a0e9a51-0000-4000-8000-00000000aa02	student	2026-12-07 14:20:01.351634+00
-7a0e9a51-0000-4000-8000-00000000aa02	teacher	2026-12-07 14:20:01.354555+00
 \.
 
 
 ALTER TABLE public.user_roles ENABLE TRIGGER ALL;
 
 --
--- Data for Name: weekly_reports; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: xp_events; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-ALTER TABLE public.weekly_reports DISABLE TRIGGER ALL;
+ALTER TABLE public.xp_events DISABLE TRIGGER ALL;
 
-COPY public.weekly_reports (id, student_id, week_start, content, teacher_comment, sent_at, created_at) FROM stdin;
-35e6dfde-9d5e-46e7-a4f0-093d1a7708f5	245add51-e485-49f4-8a4d-3feff393efe9	2026-11-30	{"text": {"headline_en": "You checked in at a ryokan — in Japanese! 🎌", "next_goal_en": "Use 預ける once in Wednesday's class without looking at your notes.", "pattern_tip_en": "Particle は vs が came up 3 times: use は for the topic you ask about (大浴場はどこですか).", "encouragement_en": "You finished prep, two AI sessions and every review day. That consistency is what makes expressions stick."}, "steps": {"prep": false, "review_days": 0, "review_cards": 0, "lesson_attended": true, "practice_sessions": 1}, "totals": {"acquired": 0, "learning": 3}, "teacher_comment": "Your ryokan role-play was so natural — great job asking about check-out!", "recurring_pattern": null, "acquired_this_week": []}	Your ryokan role-play was so natural — great job asking about check-out!	\N	2026-12-07 12:48:28.475305+00
+COPY public.xp_events (id, student_id, amount, kind, ref, day, created_at) FROM stdin;
+1	245add51-e485-49f4-8a4d-3feff393efe9	20	lesson	\N	2026-12-09	2026-12-09 13:14:51.953835+00
+2	245add51-e485-49f4-8a4d-3feff393efe9	25	lesson	\N	2026-12-08	2026-12-08 13:14:51.953835+00
+3	245add51-e485-49f4-8a4d-3feff393efe9	15	lesson	\N	2026-12-07	2026-12-07 13:14:51.953835+00
+4	245add51-e485-49f4-8a4d-3feff393efe9	20	lesson	\N	2026-12-06	2026-12-06 13:14:51.953835+00
+5	245add51-e485-49f4-8a4d-3feff393efe9	25	lesson	\N	2026-12-05	2026-12-05 13:14:51.953835+00
+6	245add51-e485-49f4-8a4d-3feff393efe9	15	lesson	\N	2026-12-04	2026-12-04 13:14:51.953835+00
+7	49c41a2e-c447-4946-9f69-fd97cb7bdde5	25	lesson	\N	2026-12-09	2026-12-09 13:14:51.953835+00
+8	49c41a2e-c447-4946-9f69-fd97cb7bdde5	30	lesson	\N	2026-12-08	2026-12-08 13:14:51.953835+00
+9	49c41a2e-c447-4946-9f69-fd97cb7bdde5	35	lesson	\N	2026-12-07	2026-12-07 13:14:51.953835+00
+10	49c41a2e-c447-4946-9f69-fd97cb7bdde5	20	lesson	\N	2026-12-06	2026-12-06 13:14:51.953835+00
+11	49c41a2e-c447-4946-9f69-fd97cb7bdde5	25	lesson	\N	2026-12-05	2026-12-05 13:14:51.953835+00
+12	49c41a2e-c447-4946-9f69-fd97cb7bdde5	30	lesson	\N	2026-12-04	2026-12-04 13:14:51.953835+00
+13	49c41a2e-c447-4946-9f69-fd97cb7bdde5	35	lesson	\N	2026-12-03	2026-12-03 13:14:51.953835+00
+14	49c41a2e-c447-4946-9f69-fd97cb7bdde5	20	lesson	\N	2026-12-02	2026-12-02 13:14:51.953835+00
+15	49c41a2e-c447-4946-9f69-fd97cb7bdde5	25	lesson	\N	2026-12-01	2026-12-01 13:14:51.953835+00
+16	49c41a2e-c447-4946-9f69-fd97cb7bdde5	30	lesson	\N	2026-11-30	2026-11-30 13:14:51.953835+00
+17	49c41a2e-c447-4946-9f69-fd97cb7bdde5	35	lesson	\N	2026-11-29	2026-11-29 13:14:51.953835+00
+18	49c41a2e-c447-4946-9f69-fd97cb7bdde5	20	lesson	\N	2026-11-28	2026-11-28 13:14:51.953835+00
+19	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	30	lesson	\N	2026-12-09	2026-12-09 13:14:51.953835+00
+20	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	30	lesson	\N	2026-12-08	2026-12-08 13:14:51.953835+00
+21	27c1590c-54a7-4c8f-95bc-b93c1cf36e13	30	lesson	\N	2026-12-07	2026-12-07 13:14:51.953835+00
+22	567412f7-45d4-453e-b3c6-50d00db66614	25	review	\N	2026-12-09	2026-12-08 13:14:51.953835+00
+23	567412f7-45d4-453e-b3c6-50d00db66614	25	review	\N	2026-12-08	2026-12-07 13:14:51.953835+00
+24	567412f7-45d4-453e-b3c6-50d00db66614	25	review	\N	2026-12-07	2026-12-06 13:14:51.953835+00
 \.
 
 
-ALTER TABLE public.weekly_reports ENABLE TRIGGER ALL;
+ALTER TABLE public.xp_events ENABLE TRIGGER ALL;
 
 --
 -- Name: audit_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.audit_log_id_seq', 1, true);
+
+
+--
+-- Name: coin_events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.coin_events_id_seq', 19, true);
+
+
+--
+-- Name: xp_events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.xp_events_id_seq', 24, true);
 
 
 --

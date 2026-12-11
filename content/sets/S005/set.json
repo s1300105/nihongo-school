@@ -65,18 +65,5 @@
       { "title_en": "First day at work", "situation_en": "It's your first day at a café. The manager explains the rules.", "ai_role": "café manager", "learner_role": "new part-time worker", "goal_en": "Greet the manager and ask what you may and may not do", "opening_ja": "おはようございます。今日からですね。", "checklist_positions": [1, 3, 6] },
       { "title_en": "Teaching a new worker", "situation_en": "A week later, you teach a new worker the café rules.", "ai_role": "new part-time worker", "learner_role": "you, the experienced worker", "goal_en": "Tell the new worker what to do and what not to do", "opening_ja": "はじめまして。今日からです。いろいろ教えてください。", "checklist_positions": [2, 4, 7] }
     ]
-  },
-  "lesson_guide": {
-    "variation_cards": [
-      { "situation_en": "You want to leave early today.", "model_exchange_ja": "A：すみません、今日は五時に帰ってもいいですか。\nB：いいですよ。明日は七時までお願いします。" },
-      { "situation_en": "A customer wants to come in with a dog.", "model_exchange_ja": "A：犬と入ってもいいですか。\nB：すみません、お店の中に犬を入れてはいけません。外の席ならいいですよ。" },
-      { "situation_en": "You don't know where the cups go.", "model_exchange_ja": "A：このカップはどこに置いたらいいですか。\nB：あのたなに置いてください。" }
-    ],
-    "questions": [
-      { "kind": "content", "question_ja": "仕事中、スマホを使ってもいいですか。", "model_answer_ja": "いいえ、使ってはいけません。休憩のときはいいです。" },
-      { "kind": "experience", "question_ja": "アルバイトをしたことがありますか。", "model_answer_ja": "はい、学生のとき、レストランでアルバイトをしました。" },
-      { "kind": "personal", "question_ja": "あなたの仕事や学校には、どんなルールがありますか。", "model_answer_ja": "会議中、ほかの仕事をしてはいけません。" },
-      { "kind": "opinion", "question_ja": "仕事中にスマホを使ってはいけないルールは、いいと思いますか。", "model_answer_ja": "いいと思います。でも、急ぎの電話のときは困ります。" }
-    ]
   }
 }

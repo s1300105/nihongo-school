@@ -299,43 +299,5 @@
         ]
       }
     ]
-  },
-  "lesson_guide": {
-    "variation_cards": [
-      {
-        "situation_en": "You forgot your insurance card.",
-        "model_exchange_ja": "A：すみません、保険証を忘れました。\nB：では、次に来たとき、保険証を見せてください。"
-      },
-      {
-        "situation_en": "You can't read the form.",
-        "model_exchange_ja": "A：すみません、ここは何を書きますか。\nB：住所です。ここに住所を書いてください。"
-      },
-      {
-        "situation_en": "You ask how long you will wait.",
-        "model_exchange_ja": "A：どのくらい待ちますか。\nB：一時間ぐらいです。あちらで待っていてください。"
-      }
-    ],
-    "questions": [
-      {
-        "kind": "content",
-        "question_ja": "エマさんは紙に何を書きましたか。",
-        "model_answer_ja": "名前と住所を書きました。"
-      },
-      {
-        "kind": "experience",
-        "question_ja": "日本で病院に行ったことがありますか。",
-        "model_answer_ja": "はい、一度行きました。歯医者でした。"
-      },
-      {
-        "kind": "personal",
-        "question_ja": "風邪のとき、どうしますか。",
-        "model_answer_ja": "薬を飲んで、早く寝ます。"
-      },
-      {
-        "kind": "opinion",
-        "question_ja": "病院で長く待つのは大変だと思いますか。",
-        "model_answer_ja": "はい、大変だと思います。予約ができたら便利です。"
-      }
-    ]
   }
 }

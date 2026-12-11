@@ -1,0 +1,264 @@
+"use client";
+
+import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { btn } from "@/components/game/ui";
+import { Mascot } from "@/components/mascot";
+import type { Reward } from "@/lib/game";
+import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { RewardScreens } from "./reward";
+import { play, setSound, soundOn } from "./sound";
+import { type Answer, BuildView, ChoiceView, IntroView, ListenView, MatchView, StoryView, TipView } from "./views";
+
+const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
+
+/**
+ * Plays a list of exercises: one at a time, a check button, a feedback bar, wrong answers come back at the end.
+ * The score is first tries: `correct` of `total` graded exercises. At the end `finish` saves it and returns the
+ * reward to show. `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
+ */
+export function Player({
+  exercises,
+  finish,
+  exitHref,
+  title = "Lesson complete!",
+  onGraded,
+}: {
+  exercises: Exercise[];
+  finish: (correct: number, total: number) => Promise<Reward | { error: string }>;
+  exitHref: string;
+  title?: string;
+  onGraded?: (index: number, right: boolean) => void;
+}) {
+  const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
+  const [pos, setPos] = useState(0);
+  const [checked, setChecked] = useState(false);
+  const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
+  const [first, setFirst] = useState<Map<number, boolean>>(new Map());
+  const [skipped, setSkipped] = useState<Set<number>>(new Set());
+  const [combo, setCombo] = useState(0);
+  const [reward, setReward] = useState<Reward | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [sound, setSoundState] = useState(true);
+  const [quit, setQuit] = useState(false);
+  const answer = useRef<Answer>({ ready: false, right: false, correct: "" });
+  const [ready, setReady] = useState(false);
+  const started = useRef(Date.now());
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => setSoundState(soundOn()), []);
+
+  const index = queue[pos];
+  const x = exercises[index];
+  const graded = x ? isGraded(x) : false;
+  const gradedTotal = useMemo(() => exercises.filter(isGraded).length, [exercises]);
+  const doneSteps = pos + (checked ? 1 : 0);
+  const progress = queue.length ? doneSteps / queue.length : 1;
+
+  const onAnswer = useCallback((a: Answer) => {
+    answer.current = a;
+    setReady(a.ready);
+  }, []);
+
+  const record = useCallback(
+    (right: boolean, again = true) => {
+      if (!first.has(index)) {
+        setFirst((m) => new Map(m).set(index, right));
+        onGraded?.(index, right);
+      }
+      if (!right && again) setQueue((q) => [...q, index]);
+      setCombo((c) => (right ? c + 1 : 0));
+      play(right ? "right" : "wrong");
+    },
+    [first, index, onGraded],
+  );
+
+  const check = useCallback(() => {
+    if (!graded || checked || !answer.current.ready) return;
+    const right = answer.current.right;
+    record(right);
+    setResult({ right, correct: answer.current.correct });
+    setChecked(true);
+  }, [graded, checked, record]);
+
+  const save = useCallback(async () => {
+    setSaving(true);
+    setSeconds(Math.round((Date.now() - started.current) / 1000));
+    const counted = exercises.map((e, i) => ({ e, i })).filter(({ e, i }) => isGraded(e) && !skipped.has(i));
+    const correct = counted.filter(({ i }) => first.get(i)).length;
+    const out = await finish(correct, Math.max(1, counted.length));
+    setSaving(false);
+    if ("error" in out) setError(out.error);
+    else setReward(out);
+  }, [exercises, finish, first, skipped]);
+
+  const next = useCallback(() => {
+    setChecked(false);
+    setResult(null);
+    setReady(false);
+    answer.current = { ready: false, right: false, correct: "" };
+    if (pos + 1 >= queue.length) void save();
+    else setPos((p) => p + 1);
+  }, [pos, queue.length, save]);
+
+  // Enter checks, then continues.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || reward || saving) return;
+      e.preventDefault();
+      if (!graded || checked) next();
+      else check();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [graded, checked, check, next, reward, saving]);
+
+  if (reward) {
+    const total = [...first.values()].length;
+    const right = [...first.values()].filter(Boolean).length;
+    return <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={exitHref} />;
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      {/* Top: quit, progress, sound */}
+      <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
+        <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="rounded-xl p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-600">
+          <X className="size-7" strokeWidth={2.6} aria-hidden />
+        </button>
+        <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-stone-200">
+          <div className="h-full rounded-full bg-kappa transition-[width] duration-500" style={{ width: `${Math.max(3, progress * 100)}%` }} />
+        </div>
+        {combo >= 3 ? <span className="animate-pop rounded-xl bg-flame px-2 py-0.5 text-sm font-black text-white">{combo} in a row</span> : null}
+        <button
+          type="button"
+          onClick={() => {
+            setSound(!sound);
+            setSoundState(!sound);
+          }}
+          aria-label={sound ? "Sound off" : "Sound on"}
+          className="rounded-xl p-1 text-stone-400 hover:bg-stone-100"
+        >
+          {sound ? <Volume2 className="size-6" aria-hidden /> : <VolumeX className="size-6" aria-hidden />}
+        </button>
+      </header>
+
+      {/* The exercise */}
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8" key={`${index}-${pos}`}>
+        <div className="animate-rise">
+          {x.kind === "intro" ? (
+            <IntroView x={x} />
+          ) : x.kind === "story" ? (
+            <StoryView x={x} />
+          ) : x.kind === "tip" ? (
+            <TipView x={x} />
+          ) : x.kind === "choice" ? (
+            <ChoiceView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "listen" ? (
+            <ListenView
+              x={x}
+              checked={checked}
+              onAnswer={onAnswer}
+              onSkip={() => {
+                setSkipped((s) => new Set(s).add(index));
+                next();
+              }}
+            />
+          ) : x.kind === "match" ? (
+            <MatchView
+              x={x}
+              onDone={(right) => {
+                // Pairs are all found by the end, so a match does not come back; slips only cost the score.
+                record(right, false);
+                setResult({ right, correct: "" });
+                setChecked(true);
+              }}
+            />
+          ) : (
+            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
+          )}
+        </div>
+      </main>
+
+      {/* Bottom: check / feedback */}
+      <footer
+        className={`border-t-2 transition-colors ${
+          result ? (result.right ? "border-transparent bg-kappa-soft" : "border-transparent bg-rose-50") : "border-stone-200 bg-white"
+        }`}
+      >
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:py-5">
+          {/* The mascot stays beside the button all lesson and reacts to each answer. */}
+          <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-kappa-strong" : "text-rose-600") : ""}`}>
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white">
+              <Mascot action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
+            </span>
+            {result ? (
+              <div className="animate-rise">
+                <p className="text-2xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
+                {!result.right && result.correct ? (
+                  <p className="font-bold">
+                    <span className="opacity-70">Answer: </span>
+                    <span className="jp">{result.correct}</span>
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+          {saving ? (
+            <button type="button" disabled className={`${btn.green} sm:w-48`}>
+              Saving…
+            </button>
+          ) : error ? (
+            <div className="flex items-center gap-3">
+              <p className="text-sm font-bold text-rose-600">{error}</p>
+              <button type="button" onClick={() => void save()} className={btn.red}>
+                Try again
+              </button>
+            </div>
+          ) : !graded || checked ? (
+            <button type="button" onClick={next} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
+              {result ? (
+                result.right ? (
+                  <>
+                    <Check className="size-5" strokeWidth={3} aria-hidden /> Continue
+                  </>
+                ) : (
+                  "Got it"
+                )
+              ) : (
+                "Continue"
+              )}
+            </button>
+          ) : x.kind === "match" ? (
+            <span />
+          ) : (
+            <button type="button" onClick={check} disabled={!ready} className={`${btn.green} sm:w-48`}>
+              Check
+            </button>
+          )}
+        </div>
+      </footer>
+
+      {quit ? (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Quit">
+          <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center">
+            <Mascot action="sad" size={130} className="mx-auto" />
+            <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
+            <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
+            <button type="button" onClick={() => setQuit(false)} className={`${btn.green} mt-5 w-full`}>
+              Keep learning
+            </button>
+            <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-500`}>
+              <Flag className="size-4" aria-hidden /> End lesson
+            </Link>
+          </div>
+        </div>
+      ) : null}
+      <span className="sr-only" aria-live="polite">
+        {result ? (result.right ? "Correct" : `Not quite. Answer: ${result.correct}`) : `${gradedTotal} questions`}
+      </span>
+    </div>
+  );
+}

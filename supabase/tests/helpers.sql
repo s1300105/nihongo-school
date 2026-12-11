@@ -11,9 +11,6 @@ begin
   values (v_id, p_name || '@example.test', jsonb_build_object('display_name', p_name));
   foreach r in array p_roles loop
     insert into public.user_roles (user_id, role) values (v_id, r) on conflict do nothing;
-    if r in ('teacher', 'lead_teacher') then
-      insert into public.teachers (id) values (v_id) on conflict do nothing;
-    end if;
   end loop;
   return v_id;
 end;

@@ -14,11 +14,7 @@ SCHEMA_NAMES = [
     "set_content.news",
     "grammar_tags",
     "practice_summary",
-    "mistake_list",
-    "lesson_brief",
-    "cards_drills",
     "diary_correction",
-    "weekly_report",
     "review_pack",
 ]
 
@@ -159,10 +155,6 @@ def dialogue_set() -> dict:
                 }
             ],
         },
-        "lesson_guide": {
-            "variation_cards": [{"situation_en": "No reservation found", "model_exchange_ja": "…"}],
-            "questions": [{"kind": "experience", "question_ja": "旅行で困ったことは？", "model_answer_ja": "…"}],
-        },
         "uncertain": ["Culture point about shoes"],
     }
 
@@ -196,70 +188,6 @@ PRACTICE_SUMMARY = {
 }
 
 
-def mistake_list(user: str) -> dict:
-    return {
-        "mistakes": [
-            {
-                "said": "大浴場がどこ",
-                "correct": "大浴場はどこですか",
-                "type": "particle",
-                "note_en": "Use は.",
-                "maybe_asr_error": False,
-                "timestamp_ms": 0,
-            },
-            {
-                "said": "予約するです",
-                "correct": "予約しています",
-                "type": "conjugation",
-                "note_en": "Use ている.",
-                "maybe_asr_error": True,
-                "timestamp_ms": 5000,
-            },
-        ],
-        "expression_uses": [
-            {"position": 1, "count": 2, "correct": True},
-            {"position": 5, "count": 1, "correct": False},
-        ],
-        "good_moments": [{"quote": "朝ご飯は付いていますか", "note_en": "Natural question."}],
-    }
-
-
-def lesson_brief(user: str) -> dict:
-    labels = sorted({part.split('"')[0] for part in user.split('"label": "')[1:]})
-    return {
-        "students": [
-            {
-                "label": lbl,
-                "struggled": [
-                    {
-                        "expression": "預ける",
-                        "evidence": "mixed up in practice",
-                        "question_ja": "荷物を預けたことがありますか。",
-                    }
-                ],
-                "recurring_mistakes": [],
-                "not_prepared": ["review"],
-            }
-            for lbl in labels
-        ],
-        "group": {"common_struggles": ["〜てもいいですか"], "focus_ja": "全員に一度ずつ言わせる。"},
-    }
-
-
-CARDS_DRILLS = {
-    "mistake_cards": [{"mistake_index": 0, "front": "You said: 大浴場がどこ Fix it.", "back": "大浴場はどこですか"}],
-    "fix_items": [{"prompt": "大浴場がどこ", "accepted": ["大浴場はどこですか"], "explanation_en": "Use は."}] * 3,
-    "cloze_items": [
-        {
-            "sentence_with_blank": "荷物を＿＿もいいですか。",
-            "accepted": ["預けて"],
-            "expression_position": 5,
-            "en": "May I leave my luggage?",
-        }
-    ]
-    * 3,
-}
-
 DIARY = {
     "corrected_text": "週末は京都に行きました。",
     "corrections": [
@@ -272,13 +200,6 @@ DIARY = {
     ],
     "good_points_en": ["Good past tense."],
     "try_next": ["〜てもいいですか"],
-}
-
-WEEKLY = {
-    "headline_en": "A good week!",
-    "pattern_tip_en": None,
-    "encouragement_en": "Keep going.",
-    "next_goal_en": "Use 預ける once in conversation.",
 }
 
 

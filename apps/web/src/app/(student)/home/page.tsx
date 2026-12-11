@@ -104,7 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         </Tile>
 
         <Tile className="flex items-center gap-3">
-          <Mascot action={g.practiced_today ? "fun" : "sleep"} size={76} />
+          <Mascot character="chochin" action={g.practiced_today ? "fun" : "sleep"} size={76} />
           <div>
             <p className="flex items-center gap-1.5 text-lg font-black text-flame">
               <Flame className="size-5" fill={g.practiced_today ? "currentColor" : "none"} aria-hidden /> {g.streak} day streak

@@ -1,6 +1,7 @@
 import { ArrowRight, CircleCheck, Clock, GraduationCap, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { MascotSays } from "@/components/mascot";
 import { Card, PageHeader, buttonClass } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { rankName, testState } from "@/lib/rank";
@@ -30,6 +31,9 @@ export default async function RankTestPage() {
   return (
     <>
       <PageHeader title={test.title} />
+      <MascotSays character="tengu" action="think" size={110} className="mb-4">
+        Show me what you have learned, and I will let you pass to {rankName(p.next_rank)}.
+      </MascotSays>
       <Card>
         <div className="flex items-center justify-center gap-4 py-2" aria-label={`${rankName(p.rank)} to ${rankName(p.next_rank)}`}>
           <RankTile rank={p.rank} size="lg" />

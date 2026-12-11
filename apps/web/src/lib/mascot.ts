@@ -1,18 +1,15 @@
 /**
- * The mascot: its name and its animation. The animation is a Rive file, public/animations/kappa.riv, made
- * outside this repository (see docs/河童アニメーション_受け渡し.md). The app relies only on the names below;
- * a new export of the file with the same names needs no code change.
+ * The characters: the kappa (the main character, who learns alongside the student) and four yokai friends.
+ * All five live in one Rive file, public/animations/kappa.riv, made outside this repository (see
+ * docs/河童アニメーション_受け渡し.md). The app relies only on the names below; a new export of the file with
+ * the same names needs no code change.
  */
 export const MASCOT_NAME = "Kappa";
 
 export const KAPPA_RIV = "/animations/kappa.riv";
-/** The mascot standing (the idle pose), shown while the animation loads. */
-export const KAPPA_STILL = "/animations/kappa-idle.webp";
-export const KAPPA_ARTBOARD = "KappaFront";
-export const KAPPA_MACHINE = "KappaFront Machine";
-/** The view model property that picks the move. */
+/** The view model property that picks the move (the same for all five). */
 export const KAPPA_PROPERTY = "action";
-/** The artboard's size: the mascot is drawn at this aspect ratio. */
+/** Every artboard's size: the characters are drawn at this aspect ratio, standing on the same ground. */
 export const KAPPA_WIDTH = 480;
 export const KAPPA_HEIGHT = 390;
 
@@ -23,6 +20,29 @@ export const KAPPA_ACTIONS = [
   "wave", "nod", "shake", "think", "surprise", "sleep",
 ] as const;
 export type KappaAction = (typeof KAPPA_ACTIONS)[number];
+/** The yokai have the kappa's moves but walk. */
+export type YokaiAction = Exclude<KappaAction, "walk">;
+export const YOKAI_ACTIONS = KAPPA_ACTIONS.filter((a): a is YokaiAction => a !== "walk");
+
+export type YokaiId = "chochin" | "tengu" | "tanuki" | "kitsune";
+export type CharacterId = "kappa" | YokaiId;
+
+type Character = { name: string; artboard: string; machine: string; still: string };
+const character = (name: string, artboard: string, id: CharacterId): Character => ({
+  name,
+  artboard,
+  machine: `${artboard} Machine`,
+  // The character standing (its idle pose), shown while the animation loads.
+  still: `/animations/${id}-idle.webp`,
+});
+export const CHARACTERS: Record<CharacterId, Character> = {
+  kappa: character(MASCOT_NAME, "KappaFront", "kappa"),
+  chochin: character("Chochin", "Chochin", "chochin"),
+  tengu: character("Tengu", "Tengu", "tengu"),
+  tanuki: character("Tanuki", "Tanuki", "tanuki"),
+  kitsune: character("Kitsune", "Kitsune", "kitsune"),
+};
+export const CHARACTER_IDS = Object.keys(CHARACTERS) as CharacterId[];
 
 /** How long one loop of each move lasts, to play it once and then go back. */
 export const KAPPA_LOOP_MS: Partial<Record<KappaAction, number>> = {

@@ -22,7 +22,7 @@ export default async function Shop() {
           <Cucumber className="size-7" /> {g.coins}
         </p>
       </div>
-      <MascotSays size={84}>
+      <MascotSays character="tanuki" size={104}>
         Earn cucumbers from lessons, achievements and leagues.
       </MascotSays>
       <ul className="space-y-4">

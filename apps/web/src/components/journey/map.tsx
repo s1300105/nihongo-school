@@ -312,17 +312,17 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
         const ahead = THREE.MathUtils.clamp(uc + (dir * 9) / length, 0, 1);
         const stride = phase.kind === "journey" ? phase.t : 0;
         const eye = road.getPointAt(uc).add(new THREE.Vector3(0, EYE + Math.sin(stride * 8) * 0.03, 0));
-        look.lerp(road.getPointAt(ahead).add(new THREE.Vector3(0, EYE - 0.35, 0)), 1 - Math.exp(-dt * 2.5));
+        look.lerp(road.getPointAt(ahead).add(new THREE.Vector3(0, EYE - 0.75, 0)), 1 - Math.exp(-dt * 2.5));
         camera.position.copy(eye);
         camera.lookAt(look);
         scenery.update(dt, eye, now / 1000);
         if (kappa) {
-          // The kappa walks a few steps ahead, a little to the left, at its own size.
-          const ka = THREE.MathUtils.clamp(uc + (dir * 4.4) / length, 0, 1);
+          // The kappa leads: it walks down the middle of the road just ahead, in the centre of the view.
+          const ka = THREE.MathUtils.clamp(uc + (dir * 4.6) / length, 0, 1);
           const p = road.getPointAt(ka);
           const tan = road.getTangentAt(ka).multiplyScalar(dir);
-          kappa.position.set(p.x + tan.z * 1.05, p.y, p.z - tan.x * 1.05);
-          kappa.scale.setScalar(1);
+          kappa.position.copy(p);
+          kappa.scale.setScalar(1.15);
           yaw = Math.atan2(tan.x, tan.z);
           kappa.rotation.y = yaw;
           const v = phase.kind === "journey" ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : 0;
@@ -490,7 +490,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
             {title ? (
-              <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] flex flex-col items-center text-center text-white animate-rise" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
+              <div className="pointer-events-none absolute inset-x-0 top-[15vh] flex flex-col items-center text-center text-white animate-rise" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
                 <p className="text-sm font-extrabold tracking-[0.3em] uppercase opacity-90">{title.town}</p>
                 <p className="mt-1 text-4xl font-black sm:text-5xl">{title.place}</p>
               </div>

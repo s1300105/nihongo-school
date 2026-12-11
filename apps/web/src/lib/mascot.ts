@@ -6,6 +6,8 @@
 export const MASCOT_NAME = "Kappa";
 
 export const KAPPA_RIV = "/animations/kappa.riv";
+/** The mascot standing (the idle pose), shown while the animation loads. */
+export const KAPPA_STILL = "/animations/kappa-idle.webp";
 export const KAPPA_ARTBOARD = "KappaFront";
 export const KAPPA_MACHINE = "KappaFront Machine";
 /** The view model property that picks the move. */

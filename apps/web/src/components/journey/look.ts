@@ -3,6 +3,7 @@ import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { Pass } from "three/addons/postprocessing/Pass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
@@ -60,16 +61,45 @@ export function skyEnvironment(renderer: THREE.WebGLRenderer) {
   return map;
 }
 
-export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+/** Hides some objects for the passes after it, and a second one shows them again as they were. */
+class Hide extends Pass {
+  constructor(
+    private objects: THREE.Object3D[],
+    private saved: Map<THREE.Object3D, boolean>,
+    private hide: boolean,
+  ) {
+    super();
+    this.needsSwap = false;
+  }
+  render() {
+    for (const o of this.objects) {
+      if (this.hide) {
+        this.saved.set(o, o.visible);
+        o.visible = false;
+      } else {
+        o.visible = this.saved.get(o) ?? o.visible;
+      }
+    }
+  }
+}
+
+/**
+ * `airy` are things drawn in the air (mist, petals, fireworks): they are in the picture, but left out of the
+ * ambient occlusion, which would read them as solid and shade dark squares round them.
+ */
+export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, airy: THREE.Object3D[] = []) {
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
 
+  const saved = new Map<THREE.Object3D, boolean>();
+  composer.addPass(new Hide(airy, saved, true));
   const ao = new GTAOPass(scene, camera, 1, 1);
   ao.blendIntensity = 0.9;
   ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   composer.addPass(ao);
+  composer.addPass(new Hide(airy, saved, false));
 
   const dof = new BokehPass(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 });
   dof.enabled = false;

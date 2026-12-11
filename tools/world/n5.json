@@ -2,7 +2,7 @@
   "region": "n5",
   "comment": "The N5 region (spring by the river). Map coordinates in metres: x runs left to right, z towards the viewer, y up. The kappa is 1 m tall. Places are put on the road nearest their `at`.",
   "size": [
-    116,
+    140,
     76
   ],
   "road": [
@@ -344,7 +344,7 @@
       "road": "#93875c",
       "mood": {
         "sky": "#cfe4dc",
-        "fog": "#d2e4da",
+        "fog": "#c8ded6",
         "fogNear": 28,
         "fogFar": 100,
         "sun": "#e9f3ff",
@@ -359,8 +359,10 @@
           1.0
         ],
         "saturation": 1.04,
-        "bloom": 0.4
-      }
+        "bloom": 0.4,
+        "night": 0
+      },
+      "effect": "mist"
     },
     {
       "id": "market",
@@ -391,7 +393,8 @@
           0.93
         ],
         "saturation": 1.12,
-        "bloom": 0.22
+        "bloom": 0.22,
+        "night": 0
       }
     },
     {
@@ -424,8 +427,10 @@
           0.97
         ],
         "saturation": 0.98,
-        "bloom": 0.3
-      }
+        "bloom": 0.3,
+        "night": 0
+      },
+      "effect": "leaves"
     },
     {
       "id": "festival",
@@ -435,29 +440,31 @@
       ],
       "r": 12,
       "ground": [
-        "#d2b98a",
-        "#c3a576"
+        "#9a8466",
+        "#85704f"
       ],
       "road": "#c7a676",
       "mood": {
-        "sky": "#f2c3a2",
-        "fog": "#eebd9a",
-        "fogNear": 35,
-        "fogFar": 120,
-        "sun": "#ff9a58",
-        "sunIntensity": 1.7,
-        "hemiSky": "#ffd0ae",
-        "hemiGround": "#6d4a5c",
-        "hemiIntensity": 0.95,
-        "exposure": 1.0,
+        "sky": "#1c2448",
+        "fog": "#232a52",
+        "fogNear": 30,
+        "fogFar": 110,
+        "sun": "#8fa6ff",
+        "sunIntensity": 0.55,
+        "hemiSky": "#4b5c9e",
+        "hemiGround": "#2a2234",
+        "hemiIntensity": 0.75,
+        "exposure": 1.15,
         "tint": [
-          1.09,
+          1.02,
           0.95,
-          0.9
+          1.05
         ],
-        "saturation": 1.16,
-        "bloom": 0.6
-      }
+        "saturation": 1.2,
+        "bloom": 0.65,
+        "night": 1
+      },
+      "effect": "fireworks"
     },
     {
       "id": "gate",
@@ -467,8 +474,8 @@
       ],
       "r": 10,
       "ground": [
-        "#c9c58c",
-        "#b6b276"
+        "#a7a98a",
+        "#8f9576"
       ],
       "road": "#cfc8b2",
       "mood": {
@@ -488,8 +495,10 @@
           1.03
         ],
         "saturation": 1.04,
-        "bloom": 0.22
-      }
+        "bloom": 0.22,
+        "night": 0
+      },
+      "valley": 4.5
     }
   ]
 }

@@ -10,6 +10,7 @@ import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
+import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
 import { buildScenery, HORIZON } from "./scenery";
 
@@ -102,11 +103,14 @@ export function JourneyMap({
     renderer.toneMappingExposure = 1.02;
 
     const scene = new THREE.Scene();
+    const airy: THREE.Object3D[] = []; // things in the air, kept out of the ambient occlusion
     scene.background = new THREE.Color(SKY);
     scene.fog = new THREE.Fog(SKY, 50, 120);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 1400);
     const scenery = buildScenery(region.size);
     scene.add(scenery.group);
+    scenery.group.visible = true; // the land goes on beyond the region, on the map too
+    airy.push(scenery.petals);
     const mapFog = scene.fog;
     const journeyFog = new THREE.Fog(HORIZON, 35, 420);
     let ready3d = false;
@@ -119,7 +123,10 @@ export function JourneyMap({
     const air = newAir();
     const airTarget = newAir();
     const zones = region.zones ?? [];
-    const finish = createLook(renderer, scene, camera);
+    const effects = buildEffects(zones);
+    scene.add(effects.group);
+    airy.push(effects.group);
+    const finish = createLook(renderer, scene, camera, airy);
     if (forced) finish.quality = forced;
     const watch = forced ? () => {} : adapt((q) => (finish.quality = q));
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
@@ -147,7 +154,10 @@ export function JourneyMap({
         // Water is flat: it would only shadow itself (a speckle), so it only takes shadows.
         mesh.castShadow = !mats.some((m) => m.name === "water");
         mesh.receiveShadow = true;
-        if (mats.some((m) => m.name === "soil")) sides.push(mesh);
+        if (mats.some((m) => m.name === "soil")) {
+          sides.push(mesh);
+          mesh.visible = false; // the fields beyond meet the region's edge, so its earth walls stay hidden
+        }
         for (const m of mats) {
           if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
           if (m.name === "ground") {
@@ -238,9 +248,9 @@ export function JourneyMap({
       if (phase.kind === "journey") phase = { kind: "to-map", t: 0 };
     };
 
+    let onJourney = false;
     const enterJourney = () => {
-      scenery.group.visible = true;
-      sides.forEach((o) => (o.visible = false));
+      onJourney = true;
       scene.background = null;
       scene.fog = journeyFog;
       camera.fov = 58;
@@ -253,8 +263,7 @@ export function JourneyMap({
       look.copy(road.getPointAt(trip.from)).add(new THREE.Vector3(0, EYE - 0.25, 0));
     };
     const leaveJourney = () => {
-      scenery.group.visible = false;
-      sides.forEach((o) => (o.visible = true));
+      onJourney = false;
       scene.background = new THREE.Color(SKY);
       scene.fog = mapFog;
       camera.fov = 32;
@@ -325,17 +334,20 @@ export function JourneyMap({
       hemi.intensity = air.hemiIntensity;
       renderer.toneMappingExposure = air.exposure;
       finish.air(air.tint, air.saturation, air.bloom);
+      effects.update(dt, at, performance.now() / 1000);
       if (onJourney) {
         journeyFog.color.copy(air.fog);
         journeyFog.near = air.fogNear;
         journeyFog.far = air.fogFar * 3.2;
-        scenery.tintSky(air.fog, air.sky);
+        scenery.tintSky(air.fog, air.sky, air.night);
       } else {
+        scenery.tintSky(air.sky, air.sky, air.night);
+        scenery.update(dt, at, performance.now() / 1000);
         (scene.background as THREE.Color | null)?.copy?.(air.sky);
         if (mapFog instanceof THREE.Fog) {
           mapFog.color.copy(air.sky);
-          mapFog.near = Math.max(40, air.fogNear + 20);
-          mapFog.far = Math.max(100, air.fogFar + 15);
+          mapFog.near = Math.max(45, air.fogNear + 25);
+          mapFog.far = Math.max(150, air.fogFar + 70);
         }
       }
     };
@@ -361,7 +373,7 @@ export function JourneyMap({
       }
 
       // The journey: at eye level along the road, looking ahead, with petals drifting by.
-      if (phase.kind === "journey" || (phase.kind === "to-map" && scenery.group.visible)) {
+      if (phase.kind === "journey" || (phase.kind === "to-map" && onJourney)) {
         if (phase.kind === "journey") {
           phase.t += dt;
           if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));

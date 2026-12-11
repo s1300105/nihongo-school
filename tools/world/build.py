@@ -154,6 +154,10 @@ M = {
     "grass_gold": lambda: mat("grass_gold", "#c9b86a", 0.95),
     "clover": lambda: mat("clover", "#fff8e0", 0.8),
     "flower_yellow": lambda: mat("flower_yellow", "#f2d24a", 0.8),
+    "hydrangea_blue": lambda: mat("hydrangea_blue", "#7f9fe0", 0.8),
+    "hydrangea_purple": lambda: mat("hydrangea_purple", "#a983d4", 0.8),
+    "board_fence": lambda: mat("board_fence", "#5a4232", 0.85),
+    "rock_mountain": lambda: mat("rock_mountain", "#8c8a82", 0.95),
 }
 
 
@@ -360,6 +364,8 @@ def base_height(x, z):
     for z_ in ZONES:
         if z_.get("hill"):
             h += z_["hill"] * zone_weight(z_, x, z) ** 0.8
+        if z_.get("valley"):  # slopes rise on both sides of the road: a mountain pass
+            h += z_["valley"] * zone_weight(z_, x, z) * smoothstep(3.0, 11.0, dist_to(road, x, z))
     return h
 
 
@@ -1441,6 +1447,145 @@ def dress():
         placed += 1
 
 
+# ---------------------------------------------------------------- what marks each area
+
+def hydrangea(x, z, s=1.0):
+    y = height(x, z)
+    blob("hydrangea_leaves", "leaf", 0.45 * s, (x, z, y + 0.3 * s), sub=1, scale=(1.3, 1.3, 0.8))
+    for k in range(6):
+        a = k / 6 * 2 * math.pi + random.uniform(-0.3, 0.3)
+        blob("hydrangea", random.choice(("hydrangea_blue", "hydrangea_purple")), 0.17 * s,
+             (x + math.cos(a) * 0.38 * s, z + math.sin(a) * 0.38 * s, y + random.uniform(0.45, 0.7) * s), sub=1)
+
+
+def board_wall(a, b, h=1.6):
+    """A dark board fence with a little tiled cap, as round an old town."""
+    (ax, az), (bx, bz) = a, b
+    hd = math.atan2(bz - az, bx - ax)
+    L_ = math.hypot(bx - ax, bz - az)
+    mx, mz = (ax + bx) / 2, (az + bz) / 2
+    box("board_wall", "board_fence", (L_, 0.15, h), (mx, mz, height(mx, mz) + h / 2), -hd)
+    box("board_cap", "tile", (L_ + 0.1, 0.45, 0.1), (mx, mz, height(mx, mz) + h + 0.05), -hd)
+    n = max(1, int(L_ / 1.8))
+    for k in range(n + 1):
+        f = k / n
+        px, pz = ax + (bx - ax) * f, az + (bz - az) * f
+        box("board_post", "timber", (0.16, 0.2, h + 0.1), (px, pz, height(px, pz) + (h + 0.1) / 2), -hd)
+
+
+def kido(x, z, hd):
+    """A town gate across the road: two posts, a beam, a small tiled roof, a lantern."""
+    y = height(x, z)
+    px, pz = -math.sin(hd), math.cos(hd)
+    for side in (-1, 1):
+        box("kido_post", "timber", (0.3, 0.3, 3.0), (x + px * side * 1.7, z + pz * side * 1.7, y + 1.5), -hd)
+    box("kido_beam", "timber", (0.3, 3.8, 0.28), (x, z, y + 2.75), -hd)
+    gable_roof("kido_roof", "tile", 0.8, 4.0, 0.5, (x, z, y + 2.9), -hd - math.pi / 2, overhang=0.25)
+    chochin_red(x, z, y + 2.25, 1.6)
+
+
+def tamagaki(cx, cz, w, d, th, gap=2.4):
+    """The vermilion fence round a shrine, open at the front for the path."""
+    y = height(cx, cz)
+    for k in range(int(2 * (w + d) / 0.6)):
+        t = k * 0.6
+        if t < w:
+            lx, lf = -w / 2 + t, -d / 2
+        elif t < w + d:
+            lx, lf = w / 2, -d / 2 + (t - w)
+        elif t < 2 * w + d:
+            lx, lf = w / 2 - (t - w - d), d / 2
+        else:
+            lx, lf = -w / 2, d / 2 - (t - 2 * w - d)
+        if abs(lf - d / 2) < 0.01 and abs(lx) < gap / 2:
+            continue
+        px, pz = local(cx, cz, th, lx, lf)
+        box("tamagaki", "torii", (0.12, 0.12, 0.9), (px, pz, height(px, pz) + 0.45), th)
+    for lf, ln in ((-d / 2, w), (d / 2, w)):
+        for half in ((-1, 1) if lf > 0 else (0,)):
+            if half == 0:
+                px, pz = local(cx, cz, th, 0, lf)
+                box("tamagaki_rail", "torii", (ln, 0.1, 0.1), (px, pz, height(px, pz) + 0.8), th)
+            else:
+                seg = (w - gap) / 2
+                px, pz = local(cx, cz, th, half * (gap / 2 + seg / 2), lf)
+                box("tamagaki_rail", "torii", (seg, 0.1, 0.1), (px, pz, height(px, pz) + 0.8), th)
+    for lx in (-w / 2, w / 2):
+        px, pz = local(cx, cz, th, lx, 0)
+        box("tamagaki_rail", "torii", (0.1, d, 0.1), (px, pz, height(px, pz) + 0.8), th)
+
+
+def mountain_rock(x, z, s=1.0):
+    y = height(x, z)
+    blob("crag", "rock_mountain", 1.1 * s, (x, z, y + 0.4 * s), sub=1, scale=(1.3, 1.1, 1.5), smooth=False)
+    if random.random() < 0.5:
+        blob("crag_moss", "moss", 0.6 * s, (x, z, y + 1.6 * s), sub=1, scale=(1.3, 1.1, 0.3))
+
+
+def mark_areas():
+    """Strengthen what makes each area itself."""
+    px, pz = pond_at
+    # The kappa's home is a wetland: pools among reeds and hydrangeas.
+    for k in range(7):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(pond_r + 6, pond_r + 12)
+        x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
+        if dist_to(road, x, z) < 2.5 or any(math.hypot(x - ox, z - oz) < orr + 1.0 for ox, oz, orr in OCC):
+            continue
+        bm = bmesh.new()
+        rad = random.uniform(1.0, 1.8)
+        ring = [bm.verts.new((math.cos(t) * rad * random.uniform(0.85, 1.15) * 1.3, math.sin(t) * rad * random.uniform(0.85, 1.15), 0))
+                for t in (k2 / 16 * 2 * math.pi for k2 in range(16))]
+        f = bm.faces.new(ring)
+        if f.normal.z < 0:
+            f.normal_flip()
+        place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi))
+        for j in range(10):
+            b = random.uniform(0, 2 * math.pi)
+            cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.1), (x + math.cos(b) * rad * 1.2, z + math.sin(b) * rad, height(x, z) - 0.05), segs=5, smooth=False)
+        OCC.append((x, z, rad + 0.6))
+    for k in range(18):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(pond_r + 2.0, pond_r + 13)
+        x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
+        if dist_to(road, x, z) < 2.0 or any(math.hypot(x - ox, z - oz) < orr + 0.6 for ox, oz, orr in OCC):
+            continue
+        hydrangea(x, z, random.uniform(0.9, 1.3))
+        OCC.append((x, z, 0.8))
+    # The market is a walled town with a gate at each end of its street.
+    m0, m1 = MARKET[2], MARKET[-3]
+    for (x, z), sign in ((m0, 1), (m1, -1)):
+        i = road.index((x, z))
+        hd = heading(road, i)
+        kido(x, z, hd)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            a = (x + nx * side * 2.0, z + nz * side * 2.0)
+            b = (x + nx * side * 11.0, z + nz * side * 11.0)
+            if dist_to(river, *b) > RIVER_W + 2.0 and dist_to(river, *a) > RIVER_W + 2.0:
+                board_wall(a, b)
+    # The shrine: a vermilion fence round the hall, and more lanterns up the approach.
+    tamagaki(22.5, -24.5, 9.0, 7.6, facing(0, 1))
+    for k, (x, z) in enumerate(road):
+        zone, w = zone_at(x, z)
+        if zone == "shrine" and w > 0.5 and k % 14 == 0:
+            hd = heading(road, k)
+            nx, nz = -math.sin(hd), math.cos(hd)
+            for side in (-1, 1):
+                tx, tz = x + nx * side * 1.7, z + nz * side * 1.7
+                if not any(math.hypot(tx - ox, tz - oz) < orr * 0.6 for ox, oz, orr in OCC):
+                    toro(tx, tz, 0.9)
+    # The gate stands in a mountain pass: crags and pines on the slopes.
+    gz_ = next(z_ for z_ in ZONES if z_["id"] == "gate")
+    for _ in range(26):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(4, gz_["r"] + 3)
+        x, z = gz_["at"][0] + math.cos(a) * rr, gz_["at"][1] + math.sin(a) * rr
+        if not (X0 + 1 < x < X1 - 1 and Z0 + 1 < z < Z1 - 1) or dist_to(road, x, z) < 4.0:
+            continue
+        if any(math.hypot(x - ox, z - oz) < orr + 1.0 for ox, oz, orr in OCC):
+            continue
+        (mountain_rock if random.random() < 0.55 else pine)(x, z, random.uniform(1.0, 1.6))
+        OCC.append((x, z, 1.4))
+
+
 # ---------------------------------------------------------------- the ground's own character
 
 def zone_at(x, z):
@@ -1534,6 +1679,7 @@ def ground_cover():
 build_ground()
 water()
 dress()
+mark_areas()
 road_surfaces()
 ground_cover()
 
@@ -1563,7 +1709,7 @@ json.dump({
     "road": [[round(x, 3), round(walk_height(x, z), 3), round(z, 3)] for x, z in road],
     "towns": L["towns"],
     "places": L["places"],
-    "zones": [{"id": z_["id"], "at": z_["at"], "r": z_["r"], "mood": z_.get("mood")} for z_ in ZONES],
+    "zones": [{"id": z_["id"], "at": z_["at"], "r": z_["r"], "mood": z_.get("mood"), "effect": z_.get("effect")} for z_ in ZONES],
     "size": L["size"],
 }, open(path_out, "w"))
 print("wrote", out_path, path_out, "triangles:", sum(len(p.vertices) - 2 for p in world.data.polygons))

@@ -21,13 +21,26 @@ export function buildScenery(size: [number, number]) {
       depthWrite: false,
       fog: false,
       toneMapped: false,
-      uniforms: { top: { value: skyTop }, horizon: { value: skyHorizon } },
+      uniforms: { top: { value: skyTop }, horizon: { value: skyHorizon }, night: { value: 0 } },
       vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader:
-        "uniform vec3 top; uniform vec3 horizon; varying vec3 vDir; void main(){ float h = clamp(vDir.y, 0.0, 1.0); gl_FragColor = vec4(mix(horizon, top, pow(h, 0.55)), 1.0); }",
+        `uniform vec3 top; uniform vec3 horizon; uniform float night; varying vec3 vDir;
+         void main(){
+           float h = clamp(vDir.y, 0.0, 1.0);
+           vec3 c = mix(horizon, top, pow(h, 0.55));
+           // at night: stars, and a moon over the far mountains
+           vec3 cell = floor(vDir * 260.0);
+           float n = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+           c += vec3(step(0.9965, n) * smoothstep(0.04, 0.3, h) * night * (0.6 + 0.4 * n));
+           float moon = dot(vDir, normalize(vec3(0.55, 0.32, -0.77)));
+           c = mix(c, vec3(1.0, 0.97, 0.86), smoothstep(0.9993, 0.9996, moon) * night);
+           c += vec3(1.0, 0.9, 0.7) * pow(max(moon, 0.0), 400.0) * 0.35 * night;
+           gl_FragColor = vec4(c, 1.0);
+         }`,
     }),
   );
   group.add(sky);
+  const sky_ = sky;
 
   // Fields all around the region (a ring with the region cut out of it).
   const ground = new THREE.Shape();
@@ -54,11 +67,14 @@ export function buildScenery(size: [number, number]) {
     m.scale.set(r, h, r * (0.7 + rand() * 0.5));
     group.add(m);
   };
-  for (let x = -W / 2 - 10; x <= W / 2 + 10; x += 9) hill(x + rand() * 4, -D / 2 - 7 - rand() * 6, 9 + rand() * 5, 5 + rand() * 5);
+  for (let x = -W / 2 - 10; x <= W / 2 + 10; x += 9) hill(x + rand() * 4, -D / 2 - 12 - rand() * 6, 9 + rand() * 5, 5 + rand() * 5);
+  // Rolling hills further out: each kept clear of the region (its own radius past the region's corner).
+  const reach = Math.hypot(W / 2, D / 2);
   for (let k = 0; k < 40; k++) {
     const a = rand() * Math.PI * 2;
-    const r = 70 + rand() * 120;
-    hill(Math.cos(a) * r, Math.sin(a) * r, 14 + rand() * 22, 6 + rand() * 14);
+    const size = 14 + rand() * 22;
+    const r = reach + size * 1.25 + 6 + rand() * 110;
+    hill(Math.cos(a) * r, Math.sin(a) * r, size, 6 + rand() * 14);
   }
 
   // Far mountains, pale in the haze; the great one stands beyond the road's end. Each is a cone roughened by
@@ -150,11 +166,12 @@ export function buildScenery(size: [number, number]) {
 
   group.visible = false;
   /** Tints the sky to an area's air: the horizon takes its haze, the zenith leans towards it. */
-  const tintSky = (haze: THREE.Color, sky: THREE.Color) => {
+  const tintSky = (haze: THREE.Color, sky: THREE.Color, night = 0) => {
     skyHorizon.copy(haze);
-    skyTop.set("#7fb6e6").lerp(sky, 0.45);
+    skyTop.set("#7fb6e6").lerp(sky, 0.45 + night * 0.5);
+    (sky_.material as THREE.ShaderMaterial).uniforms.night.value = night;
   };
-  return { group, update, tintSky };
+  return { group, update, tintSky, petals };
 }
 
 function petalTexture() {

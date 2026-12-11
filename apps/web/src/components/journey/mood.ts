@@ -20,9 +20,11 @@ export type Mood = {
   tint: [number, number, number];
   saturation: number;
   bloom: number;
+  /** 0 by day, 1 at night (stars and moon in the sky). */
+  night?: number;
 };
 
-export type Zone = { id: string; at: [number, number]; r: number; mood?: Mood | null };
+export type Zone = { id: string; at: [number, number]; r: number; mood?: Mood | null; effect?: string | null };
 
 /** Between the areas: a clear spring day. */
 export const BASE_MOOD: Mood = {
@@ -56,6 +58,7 @@ export type Air = {
   tint: THREE.Vector3;
   saturation: number;
   bloom: number;
+  night: number;
 };
 
 export function newAir(m: Mood = BASE_MOOD): Air {
@@ -73,6 +76,7 @@ export function newAir(m: Mood = BASE_MOOD): Air {
     tint: new THREE.Vector3(...m.tint),
     saturation: m.saturation,
     bloom: m.bloom,
+    night: m.night ?? 0,
   };
 }
 
@@ -100,7 +104,7 @@ export function moodAt(zones: Zone[], x: number, z: number, out: Air) {
     a.hemiSky.setRGB(0, 0, 0);
     a.hemiGround.setRGB(0, 0, 0);
     a.tint.set(0, 0, 0);
-    a.fogNear = a.fogFar = a.sunIntensity = a.hemiIntensity = a.exposure = a.saturation = a.bloom = 0;
+    a.fogNear = a.fogFar = a.sunIntensity = a.hemiIntensity = a.exposure = a.saturation = a.bloom = a.night = 0;
   };
   zero(target);
   const c = new THREE.Color();
@@ -119,6 +123,7 @@ export function moodAt(zones: Zone[], x: number, z: number, out: Air) {
     target.exposure += m.exposure * w;
     target.saturation += m.saturation * w;
     target.bloom += m.bloom * w;
+    target.night += (m.night ?? 0) * w;
   }
   Object.assign(out, target);
   return out;
@@ -139,6 +144,7 @@ export function easeAir(live: Air, target: Air, k: number) {
   live.exposure += (target.exposure - live.exposure) * k;
   live.saturation += (target.saturation - live.saturation) * k;
   live.bloom += (target.bloom - live.bloom) * k;
+  live.night += (target.night - live.night) * k;
 }
 
 /** A fine, tileable speckle to lay over the ground (its colour stays the vertex colours'). */

@@ -8,6 +8,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
+import { buildScenery, HORIZON } from "./scenery";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
 type Region = {
@@ -18,7 +19,13 @@ type Region = {
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
-const WALK_SPEED = 1.7; // metres a second
+const WALK_SPEED = 1.5; // metres a second
+const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
+const EYE = 1.5; // eye height on the journey, in metres
+const FADE = 0.45; // seconds to fade through white between the map and the journey
+// The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
+const KAPPA_MAP_SCALE = 2.3;
+const KAPPA_STRIDE = 0.48; // metres its walk covers per second at normal speed (see the handoff)
 const KAPPA_HEIGHT = 2.6; // how tall the kappa looks in the world, in metres (larger than life, like a game piece)
 // The kappa's Rive artboard is 480 × 390 with its feet at (240, 352); drawn 150 px wide here.
 const KAPPA_W = 150;
@@ -29,9 +36,18 @@ type State = "done" | "current" | "locked";
 
 /**
  * The journey map: a region in 3D (made in Blender, tools/world), with the kappa walking along its road to the
- * place you pick. A prototype: progress is made up (`done` places finished, the next one current).
+ * place you pick. Picking a place first plays the journey there at eye level, full screen (the road, the far
+ * mountains, drifting petals), then back on the map the kappa walks there. A prototype: progress is made up
+ * (`done` places finished, the next one current).
  */
-export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: string; done?: number }) {
+
+type Phase =
+  | { kind: "map" }
+  | { kind: "to-journey"; t: number }
+  | { kind: "journey"; t: number; dur: number; titled: boolean }
+  | { kind: "to-map"; t: number }
+  | { kind: "back"; t: number };
+export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }: { region?: string; done?: number; kappa3d?: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const kappaEl = useRef<HTMLDivElement>(null);
@@ -39,6 +55,10 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
   const markerEls = useRef<(HTMLButtonElement | null)[]>([]);
   const townEls = useRef<(HTMLDivElement | null)[]>([]);
   const goTo = useRef<(i: number) => void>(() => {});
+  const skip = useRef<() => void>(() => {});
+  const fadeEl = useRef<HTMLDivElement>(null);
+  const [journey, setJourney] = useState(false);
+  const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
   const [selected, setSelected] = useState(done);
   const [walking, setWalking] = useState(false);
@@ -69,7 +89,12 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(SKY);
     scene.fog = new THREE.Fog(SKY, 50, 120);
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 300);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 1400);
+    const scenery = buildScenery(region.size);
+    scene.add(scenery.group);
+    const mapFog = scene.fog;
+    const journeyFog = new THREE.Fog(HORIZON, 35, 420);
+    const sides: THREE.Object3D[] = []; // the diorama's earth walls, hidden on the journey
 
     scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.55));
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
@@ -89,6 +114,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
         // Water is flat: it would only shadow itself (a speckle), so it only takes shadows.
         mesh.castShadow = !mats.some((m) => m.name === "water");
         mesh.receiveShadow = true;
+        if (mats.some((m) => m.name === "soil")) sides.push(mesh);
         for (const m of mats) {
           if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
           if (m.name === "water") Object.assign(m, { roughness: 0.08, metalness: 0.1 });
@@ -110,23 +136,101 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
       return new THREE.Vector3(t.at[0], near.y / n + 3.2, t.at[1]);
     });
 
-    // A soft shadow under the kappa, who is drawn over the scene in HTML.
+    // The 3D kappa, with its idle and walk.
+    let kappa: THREE.Object3D | null = null;
+    let mixer: THREE.AnimationMixer | null = null;
+    let gait: { idle?: THREE.AnimationAction; walk?: THREE.AnimationAction; on: "idle" | "walk" } = { on: "idle" };
+    let yaw = 0;
+    if (kappa3d) {
+      new GLTFLoader().load("/world/kappa.glb", (gltf) => {
+        kappa = gltf.scene;
+        kappa.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true;
+        });
+        mixer = new THREE.AnimationMixer(kappa);
+        const clip = (name: string) => gltf.animations.find((a) => a.name === name);
+        const idle = clip("idle");
+        const walk = clip("walk");
+        gait = { idle: idle && mixer.clipAction(idle), walk: walk && mixer.clipAction(walk), on: "idle" };
+        gait.idle?.play();
+        scene.add(kappa);
+      });
+    }
+    /** Idle or walk, blending over a fifth of a second; `pace` is the walk's speed (1 = its own). */
+    const setGait = (on: "idle" | "walk", pace = 1) => {
+      if (gait.walk) gait.walk.timeScale = pace;
+      if (gait.on === on) return;
+      const from = on === "walk" ? gait.idle : gait.walk;
+      const to = on === "walk" ? gait.walk : gait.idle;
+      to?.reset().fadeIn(0.2).play();
+      from?.fadeOut(0.2);
+      gait.on = on;
+    };
+    const turnTo = (want: number, dt: number) => {
+      let d = want - yaw;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      yaw += d * (1 - Math.exp(-dt * 8));
+    };
+
+    // A soft shadow under the 2D kappa, who is drawn over the scene in HTML.
     const blob = new THREE.Mesh(
       new THREE.CircleGeometry(0.42, 24),
       new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false }),
     );
     blob.rotation.x = -Math.PI / 2;
-    scene.add(blob);
+    if (!kappa3d) scene.add(blob);
 
     let u = region.places[done]?.t ?? 0;
     let target = u;
+    let speed = WALK_SPEED;
+    let phase: Phase = { kind: "map" };
+    let trip = { from: u, to: u, place: 0 };
+    const look = new THREE.Vector3();
     const focus = road.getPointAt(u).clone();
     const pan = new THREE.Vector3();
     let distance = 1;
     goTo.current = (i: number) => {
-      target = region.places[i].t;
+      const to = region.places[i].t;
       pan.set(0, 0, 0);
-      if (Math.abs(target - u) > 1e-4) setWalking(true);
+      if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
+      trip = { from: u, to, place: i };
+      phase = { kind: "to-journey", t: 0 };
+    };
+    skip.current = () => {
+      if (phase.kind === "journey") phase = { kind: "to-map", t: 0 };
+    };
+
+    const enterJourney = () => {
+      scenery.group.visible = true;
+      sides.forEach((o) => (o.visible = false));
+      scene.background = null;
+      scene.fog = journeyFog;
+      camera.fov = 58;
+      camera.updateProjectionMatrix();
+      const metres = Math.abs(trip.to - trip.from) * length;
+      phase = { kind: "journey", t: 0, dur: THREE.MathUtils.clamp(metres / 4.5, 4.5, 10), titled: false };
+      setTitle(null);
+      setJourney(true);
+      look.copy(road.getPointAt(trip.from)).add(new THREE.Vector3(0, EYE - 0.25, 0));
+    };
+    const leaveJourney = () => {
+      scenery.group.visible = false;
+      sides.forEach((o) => (o.visible = true));
+      scene.background = new THREE.Color(SKY);
+      scene.fog = mapFog;
+      camera.fov = 32;
+      camera.updateProjectionMatrix();
+      setJourney(false);
+      setTitle(null);
+      // Back on the map, the kappa walks from where it was to the place.
+      u = trip.from;
+      target = trip.to;
+      speed = ARRIVE_SPEED;
+      setWalking(true);
+      focus.copy(road.getPointAt(u));
+      camera.position.copy(focus).add(new THREE.Vector3(0, 19 * distance, 24 * distance));
+      camera.lookAt(focus);
+      phase = { kind: "back", t: 0 };
     };
 
     // Drag to look around; the wheel zooms.
@@ -176,14 +280,85 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
       const dt = Math.min(0.25, (now - last) / 1000); // slow devices walk at the same pace, in bigger steps
       last = now;
 
+      // Fading through white, between the map and the journey.
+      if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
+        phase.t += dt;
+        const f = Math.min(1, phase.t / FADE);
+        if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
+        if (f >= 1) {
+          if (phase.kind === "to-journey") enterJourney();
+          else if (phase.kind === "to-map") leaveJourney();
+          else phase = { kind: "map" };
+        }
+      }
+
+      // The journey: at eye level along the road, looking ahead, with petals drifting by.
+      if (phase.kind === "journey" || (phase.kind === "to-map" && scenery.group.visible)) {
+        if (phase.kind === "journey") {
+          phase.t += dt;
+          if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
+          if (phase.t > phase.dur - 1.9 && !phase.titled) {
+            phase.titled = true;
+            const p = region.places[trip.place];
+            const town = region.towns.find((t) => t.id === p.town);
+            setTitle({ place: p.name, town: town?.name ?? "" });
+          }
+          if (phase.t >= phase.dur) phase = { kind: "to-map", t: 0 };
+        }
+        const k = phase.kind === "journey" ? Math.min(1, phase.t / phase.dur) : 1;
+        const eased = k * k * (3 - 2 * k);
+        const dir = Math.sign(trip.to - trip.from) || 1;
+        const uc = trip.from + (trip.to - trip.from) * eased;
+        const ahead = THREE.MathUtils.clamp(uc + (dir * 9) / length, 0, 1);
+        const stride = phase.kind === "journey" ? phase.t : 0;
+        const eye = road.getPointAt(uc).add(new THREE.Vector3(0, EYE + Math.sin(stride * 8) * 0.03, 0));
+        look.lerp(road.getPointAt(ahead).add(new THREE.Vector3(0, EYE - 0.35, 0)), 1 - Math.exp(-dt * 2.5));
+        camera.position.copy(eye);
+        camera.lookAt(look);
+        scenery.update(dt, eye, now / 1000);
+        if (kappa) {
+          // The kappa walks a few steps ahead, a little to the left, at its own size.
+          const ka = THREE.MathUtils.clamp(uc + (dir * 4.4) / length, 0, 1);
+          const p = road.getPointAt(ka);
+          const tan = road.getTangentAt(ka).multiplyScalar(dir);
+          kappa.position.set(p.x + tan.z * 1.05, p.y, p.z - tan.x * 1.05);
+          kappa.scale.setScalar(1);
+          yaw = Math.atan2(tan.x, tan.z);
+          kappa.rotation.y = yaw;
+          const v = phase.kind === "journey" ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : 0;
+          setGait(v > 0.15 ? "walk" : "idle", THREE.MathUtils.clamp(v / KAPPA_STRIDE, 0.8, 4));
+          mixer?.update(dt);
+        }
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+
       // Walk along the road towards the target place.
       if (u !== target) {
-        const step = (WALK_SPEED * dt) / length;
+        const step = (speed * dt) / length;
         u = Math.abs(target - u) <= step ? target : u + Math.sign(target - u) * step;
-        if (u === target) setWalking(false);
+        if (u === target) {
+          setWalking(false);
+          speed = WALK_SPEED;
+        }
       }
       const at = road.getPointAt(u);
       blob.position.set(at.x, at.y + 0.03, at.z);
+      if (kappa) {
+        kappa.position.copy(at);
+        kappa.scale.setScalar(KAPPA_MAP_SCALE);
+        if (u !== target) {
+          const tan = road.getTangentAt(u).multiplyScalar(Math.sign(target - u));
+          turnTo(Math.atan2(tan.x, tan.z), dt);
+          setGait("walk", speed / (KAPPA_STRIDE * KAPPA_MAP_SCALE));
+        } else {
+          turnTo(0, dt * 0.5); // at rest it turns to face you
+          setGait("idle");
+        }
+        kappa.rotation.y = yaw;
+        mixer?.update(dt);
+      }
 
       // The camera follows the kappa from above and in front.
       const want = at.clone().add(pan);
@@ -201,7 +376,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
         const ahead = screen(road.getPointAt(THREE.MathUtils.clamp(u + Math.sign(target - u) * 0.01, 0, 1)));
         if (Math.abs(ahead.x - feet.x) > 0.5) facing = ahead.x > feet.x ? 1 : -1;
       }
-      if (kappaEl.current) {
+      if (kappaEl.current && !kappa3d) {
         kappaEl.current.style.visibility = "visible";
         kappaEl.current.style.transform = `translate(${feet.x - (KAPPA_W / 2) * s}px, ${feet.y - KAPPA_FEET_Y * s}px) scale(${s})`;
       }
@@ -235,7 +410,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
       box.removeEventListener("wheel", wheel);
       renderer.dispose();
     };
-  }, [region, regionId, done]);
+  }, [region, regionId, done, kappa3d]);
 
   const choose = (i: number) => {
     if (stateOf(i) === "locked") return;
@@ -251,11 +426,14 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
     <div className="space-y-4">
       <div
         ref={wrap}
-        className="relative h-[62vh] min-h-[420px] touch-none overflow-hidden rounded-3xl border-2 border-sky-100 select-none sm:h-[560px]"
-        style={{ background: SKY }}
+        className={`touch-none overflow-hidden select-none ${
+          journey ? "fixed inset-0 z-50 bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px]"
+        }`}
+        style={journey ? undefined : { background: SKY }}
       >
         <canvas ref={canvas} className="absolute inset-0 size-full" aria-label="Journey map" role="img" />
 
+        <div className={journey ? "hidden" : ""}>
         {region?.towns.map((t, i) => {
           const first = region.places.findIndex((p) => p.town === t.id);
           const state = stateOf(first);
@@ -300,9 +478,29 @@ export function JourneyMap({ region: regionId = "n5", done = 4 }: { region?: str
 
         <div ref={kappaEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: KAPPA_W, visibility: "hidden" }}>
           <div ref={kappaFlip}>
-            <Mascot character="kappa-side" action={walking ? "walk" : "idle"} size={KAPPA_W} />
+            {kappa3d ? null : <Mascot character="kappa-side" action={walking ? "walk" : "idle"} size={KAPPA_W} />}
           </div>
         </div>
+        </div>
+
+        {journey ? (
+          <>
+            {/* Letterbox bars and a soft vignette: the journey plays like a film. */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
+            <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
+            {title ? (
+              <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] flex flex-col items-center text-center text-white animate-rise" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
+                <p className="text-sm font-extrabold tracking-[0.3em] uppercase opacity-90">{title.town}</p>
+                <p className="mt-1 text-4xl font-black sm:text-5xl">{title.place}</p>
+              </div>
+            ) : null}
+            <button type="button" onClick={() => skip.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
+              Skip
+            </button>
+          </>
+        ) : null}
+        <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
       </div>

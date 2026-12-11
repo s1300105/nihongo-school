@@ -145,6 +145,15 @@ M = {
     "cloth_green": lambda: mat("cloth_green", "#5f8f55", 0.85),
     "dango": lambda: mat("dango", "#f4d7df", 0.7),
     "kohaku_red": lambda: mat("kohaku_red", "#d23a2c", 0.85),
+    "slab": lambda: mat("slab", "#c9c2b3", 0.85),
+    "slab_dark": lambda: mat("slab_dark", "#aaa294", 0.85),
+    "step_stone": lambda: mat("step_stone", "#bcb7aa", 0.85),
+    "grass_lush": lambda: mat("grass_lush", "#4f9a3e", 0.95),
+    "grass": lambda: mat("grass", "#7fb35e", 0.95),
+    "grass_dark": lambda: mat("grass_dark", "#466f3a", 0.95),
+    "grass_gold": lambda: mat("grass_gold", "#c9b86a", 0.95),
+    "clover": lambda: mat("clover", "#fff8e0", 0.8),
+    "flower_yellow": lambda: mat("flower_yellow", "#f2d24a", 0.8),
 }
 
 
@@ -373,10 +382,20 @@ def ground_colour(x, z, h):
     g1, g2 = Vector(hexcol("#a4cc86")[:3]), Vector(hexcol("#87b56e")[:3])
     c = g1.lerp(g2, 0.5 + noise(x * 2.1, z * 1.9))
     for z_ in ZONES:  # each area has its own ground
-        w = zone_weight(z_, x, z)
+        w = zone_weight(z_, x, z) ** 0.6
         if w > 0:
             a, b = (Vector(hexcol(v)[:3]) for v in z_["ground"])
-            c = c.lerp(a.lerp(b, 0.5 + noise(x * 2.7, z * 2.3)), w)
+            mix = 0.5 + noise(x * 2.7, z * 2.3) + 0.35 * noise(x * 7.1 + 3, z * 6.3 - 1)
+            c = c.lerp(a.lerp(b, max(0.0, min(1.0, mix))), w)
+            if z_["id"] == "pond":  # moss in patches
+                c = c.lerp(Vector(hexcol("#3f7a35")[:3]), w * 0.45 * smoothstep(0.1, 0.5, noise(x * 3.3, z * 3.1)))
+            elif z_["id"] == "shrine":  # fallen needles under the cedars, white gravel round the hall
+                c = c.lerp(Vector(hexcol("#6d5f40")[:3]), w * 0.5 * smoothstep(0.0, 0.45, noise(x * 2.9 + 5, z * 2.6)))
+                if math.hypot(x - 22.5, z + 24.5) < 6.5:
+                    g = Vector(hexcol("#e4e0d6")[:3]).lerp(Vector(hexcol("#cbc6b9")[:3]), 0.5 + noise(x * 9, z * 9))
+                    c = c.lerp(g, smoothstep(6.5, 5.5, math.hypot(x - 22.5, z + 24.5)))
+            elif z_["id"] == "gate":  # golden grass
+                c = c.lerp(Vector(hexcol("#d6c47e")[:3]), w * 0.4 * smoothstep(-0.2, 0.4, noise(x * 1.9, z * 2.2)))
     dr = min(dist_to(river, x, z), pond_dist(x, z) + RIVER_W)
     if dr < RIVER_W + 1.0:
         c = c.lerp(Vector(hexcol("#efe0b4")[:3]), smoothstep(RIVER_W + 1.0, RIVER_W + 0.3, dr))
@@ -388,7 +407,10 @@ def ground_colour(x, z, h):
         return c.lerp(stone, smoothstep(3.3, 2.9, dist_to(MARKET, x, z)))
     rd = dist_to(road, x, z)
     if rd < 1.15 and dr > RIVER_W + 0.6:
-        c = c.lerp(Vector(hexcol("#f2dfb3")[:3]), smoothstep(1.15, 0.8, rd))
+        rc = Vector(hexcol("#efdcaf")[:3])
+        for z_ in ZONES:  # the road is different in each area too
+            rc = rc.lerp(Vector(hexcol(z_["road"])[:3]), zone_weight(z_, x, z) ** 0.6)
+        c = c.lerp(rc, smoothstep(1.15, 0.8, rd))
     if h - base_height(x, z) > 1.6:
         c = c.lerp(Vector(hexcol("#78a862")[:3]), 0.4)
     return c
@@ -413,6 +435,10 @@ def build_ground():
                 v = loop.vert.co
                 c = ground_colour(v.x, -v.y, v.z)
                 loop[col] = (c.x, c.y, c.z, 1.0)
+    uv = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:  # planar UVs, one unit a metre: the app lays a fine detail texture over the ground
+        for loop in f.loops:
+            loop[uv].uv = (loop.vert.co.x, loop.vert.co.y)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     co = [[v.co.copy() for v in row] for row in grid]  # the bmesh is freed below
     ground = to_obj(bm, "ground", "ground", smooth=True)
@@ -1415,11 +1441,101 @@ def dress():
         placed += 1
 
 
+# ---------------------------------------------------------------- the ground's own character
+
+def zone_at(x, z):
+    if not ZONES:
+        return None, 0.0
+    z_ = max(ZONES, key=lambda q: zone_weight(q, x, z))
+    return z_["id"], zone_weight(z_, x, z)
+
+
+def road_surfaces():
+    """Paving in the market, stone steps up to the shrine, stepping stones through the kappa's home."""
+    # the market: stone slabs wall to wall, laid in rows across the street
+    for i in range(0, len(MARKET), 3):
+        x0, z0 = MARKET[i]
+        if dist_to(river, x0, z0) < RIVER_W + 1.5:
+            continue
+        hd = heading(MARKET, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for j in range(-5, 6):
+            sx, sz = x0 + nx * j * 0.58 + random.uniform(-0.03, 0.03), z0 + nz * j * 0.58
+            if dist_to(river, sx, sz) < RIVER_W + 1.0:
+                continue
+            box("slab", "slab" if (i // 3 + j) % 3 else "slab_dark", (0.56 + random.uniform(-0.04, 0.06), 0.54, 0.06),
+                (sx, sz, height(sx, sz) + random.uniform(0.0, 0.025)), -hd)
+    for i, (x, z) in enumerate(road):
+        zone, w = zone_at(x, z)
+        if w < 0.45:
+            continue
+        hd = heading(road, i)
+        if zone == "shrine" and i % 2 == 0:  # stone steps up the hill
+            box("step", "step_stone", (0.42, 1.9, 0.09), (x, z, walk_height(x, z) + 0.02), -hd, bevel=0.02)
+        elif zone == "pond" and i % 4 == 0 and dist_to(river, x, z) > RIVER_W + 1.0:  # stepping stones
+            nx, nz = -math.sin(hd), math.cos(hd)
+            off = random.uniform(-0.25, 0.25)
+            blob("path_stone", "step_stone", 0.34, (x + nx * off, z + nz * off, walk_height(x, z) + 0.01), sub=1,
+                 scale=(1.25, 1.05, 0.22), smooth=False)
+
+
+def ground_cover():
+    """Tufts of grass everywhere but the road and water (lush by the kappa's pool, golden by the gate, dark
+    under the cedars), clover and little flowers, and puddles in the wet ground of the kappa's home."""
+    tufts = {"grass": bmesh.new(), "grass_lush": bmesh.new(), "grass_dark": bmesh.new(), "grass_gold": bmesh.new()}
+    flowers = {"clover": bmesh.new(), "flower_yellow": bmesh.new()}
+    for _ in range(5200):
+        x, z = random.uniform(X0 + 0.5, X1 - 0.5), random.uniform(Z0 + 0.5, Z1 - 0.5)
+        if dist_to(road, x, z) < 1.3 or dist_to(river, x, z) < RIVER_W + 0.6 or pond_dist(x, z) < 0.6:
+            continue
+        if any(math.hypot(x - ox, z - oz) < orr * 0.8 for ox, oz, orr in OCC):
+            continue
+        zone, w = zone_at(x, z)
+        if zone == "market" and w > 0.4:
+            continue
+        key = {"pond": "grass_lush", "shrine": "grass_dark", "gate": "grass_gold"}.get(zone, "grass") if w > 0.35 else "grass"
+        y = height(x, z)
+        tall = 1.5 if key == "grass_lush" else 1.2 if key == "grass_gold" else 1.0
+        for k in range(3):  # three blades leaning out
+            a = random.uniform(0, 2 * math.pi)
+            geom = bmesh.ops.create_cone(tufts[key], cap_ends=False, segments=3, radius1=0.035, radius2=0.0,
+                                         depth=random.uniform(0.22, 0.42) * tall)
+            lean = Matrix.Rotation(random.uniform(0.15, 0.45), 4, Vector((math.cos(a), math.sin(a), 0)))
+            bmesh.ops.transform(tufts[key], matrix=lean, verts=geom["verts"])
+            bmesh.ops.translate(tufts[key], vec=B(x + math.cos(a) * 0.05, z + math.sin(a) * 0.05, y + 0.12 * tall), verts=geom["verts"])
+        if random.random() < (0.25 if zone in ("pond", "gate") else 0.08):
+            fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
+            geom = bmesh.ops.create_icosphere(flowers[fk], subdivisions=0, radius=0.05)
+            bmesh.ops.translate(flowers[fk], vec=B(x + 0.12, z, y + 0.06), verts=geom["verts"])
+    for key, bm in {**tufts, **flowers}.items():
+        if bm.verts:
+            to_obj(bm, key, key)
+        else:
+            bm.free()
+    # puddles in the kappa's wet ground
+    px, pz = pond_at
+    for _ in range(10):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(pond_r + 2.5, pond_r + 9)
+        x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
+        if dist_to(road, x, z) < 1.5 or any(math.hypot(x - ox, z - oz) < orr for ox, oz, orr in OCC):
+            continue
+        bm = bmesh.new()
+        ring = [bm.verts.new((math.cos(t) * random.uniform(0.35, 0.6) * 1.4, math.sin(t) * random.uniform(0.35, 0.6), 0))
+                for t in (k / 12 * 2 * math.pi for k in range(12))]
+        bm.faces.new(ring)
+        for f in bm.faces:
+            if f.normal.z < 0:
+                f.normal_flip()
+        place(to_obj(bm, "puddle", "water"), x, z, height(x, z) + 0.03, rot=random.uniform(0, math.pi))
+
+
 # ---------------------------------------------------------------- build, join, export
 
 build_ground()
 water()
 dress()
+road_surfaces()
+ground_cover()
 
 # One mesh per material keeps the web scene cheap. Joining gives every part the ground's colour
 # attribute, so the others get it first, in white (their own colour then shows unchanged).
@@ -1447,6 +1563,7 @@ json.dump({
     "road": [[round(x, 3), round(walk_height(x, z), 3), round(z, 3)] for x, z in road],
     "towns": L["towns"],
     "places": L["places"],
+    "zones": [{"id": z_["id"], "at": z_["at"], "r": z_["r"], "mood": z_.get("mood")} for z_ in ZONES],
     "size": L["size"],
 }, open(path_out, "w"))
 print("wrote", out_path, path_out, "triangles:", sum(len(p.vertices) - 2 for p in world.data.polygons))

@@ -338,9 +338,29 @@
       ],
       "r": 16,
       "ground": [
-        "#76aa58",
-        "#5a9446"
-      ]
+        "#5f9a48",
+        "#4d8a3e"
+      ],
+      "road": "#93875c",
+      "mood": {
+        "sky": "#cfe4dc",
+        "fog": "#d2e4da",
+        "fogNear": 28,
+        "fogFar": 100,
+        "sun": "#e9f3ff",
+        "sunIntensity": 1.7,
+        "hemiSky": "#e9fff4",
+        "hemiGround": "#5b8c55",
+        "hemiIntensity": 1.15,
+        "exposure": 0.98,
+        "tint": [
+          0.96,
+          1.02,
+          1.0
+        ],
+        "saturation": 1.04,
+        "bloom": 0.4
+      }
     },
     {
       "id": "market",
@@ -350,9 +370,29 @@
       ],
       "r": 14,
       "ground": [
-        "#c3c79b",
-        "#b1b98a"
-      ]
+        "#cfc7a2",
+        "#bdb58f"
+      ],
+      "road": "#bdb5a5",
+      "mood": {
+        "sky": "#e9f0f4",
+        "fog": "#efe8da",
+        "fogNear": 50,
+        "fogFar": 135,
+        "sun": "#ffe6c0",
+        "sunIntensity": 2.8,
+        "hemiSky": "#fff4e6",
+        "hemiGround": "#a89f78",
+        "hemiIntensity": 1.0,
+        "exposure": 1.06,
+        "tint": [
+          1.05,
+          1.0,
+          0.93
+        ],
+        "saturation": 1.12,
+        "bloom": 0.22
+      }
     },
     {
       "id": "shrine",
@@ -362,10 +402,30 @@
       ],
       "r": 15,
       "ground": [
-        "#5f8a4c",
-        "#4c763f"
+        "#55784a",
+        "#4a5e3c"
       ],
-      "hill": 3.2
+      "hill": 3.2,
+      "road": "#d6d2c6",
+      "mood": {
+        "sky": "#d3e2d6",
+        "fog": "#c4d8c4",
+        "fogNear": 22,
+        "fogFar": 85,
+        "sun": "#fff0d2",
+        "sunIntensity": 1.9,
+        "hemiSky": "#e2f0dc",
+        "hemiGround": "#3e5c39",
+        "hemiIntensity": 0.8,
+        "exposure": 0.94,
+        "tint": [
+          0.97,
+          1.02,
+          0.97
+        ],
+        "saturation": 0.98,
+        "bloom": 0.3
+      }
     },
     {
       "id": "festival",
@@ -375,9 +435,29 @@
       ],
       "r": 12,
       "ground": [
-        "#d0bb8e",
-        "#c0a97c"
-      ]
+        "#d2b98a",
+        "#c3a576"
+      ],
+      "road": "#c7a676",
+      "mood": {
+        "sky": "#f2c3a2",
+        "fog": "#eebd9a",
+        "fogNear": 35,
+        "fogFar": 120,
+        "sun": "#ff9a58",
+        "sunIntensity": 1.7,
+        "hemiSky": "#ffd0ae",
+        "hemiGround": "#6d4a5c",
+        "hemiIntensity": 0.95,
+        "exposure": 1.0,
+        "tint": [
+          1.09,
+          0.95,
+          0.9
+        ],
+        "saturation": 1.16,
+        "bloom": 0.6
+      }
     },
     {
       "id": "gate",
@@ -387,9 +467,29 @@
       ],
       "r": 10,
       "ground": [
-        "#bcc68a",
-        "#a9b678"
-      ]
+        "#c9c58c",
+        "#b6b276"
+      ],
+      "road": "#cfc8b2",
+      "mood": {
+        "sky": "#d8e8f7",
+        "fog": "#e2ecf5",
+        "fogNear": 60,
+        "fogFar": 170,
+        "sun": "#fffaf0",
+        "sunIntensity": 2.6,
+        "hemiSky": "#f2f8ff",
+        "hemiGround": "#a9a272",
+        "hemiIntensity": 1.0,
+        "exposure": 1.05,
+        "tint": [
+          0.99,
+          1.0,
+          1.03
+        ],
+        "saturation": 1.04,
+        "bloom": 0.22
+      }
     }
   ]
 }

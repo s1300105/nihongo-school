@@ -12,6 +12,8 @@ export function buildScenery(size: [number, number]) {
   const [W, D] = size;
 
   // The sky: a dome that fades from blue overhead to a warm haze at the horizon.
+  const skyTop = new THREE.Color("#7fb6e6");
+  const skyHorizon = new THREE.Color(HORIZON);
   const sky = new THREE.Mesh(
     new THREE.SphereGeometry(900, 32, 16),
     new THREE.ShaderMaterial({
@@ -19,7 +21,7 @@ export function buildScenery(size: [number, number]) {
       depthWrite: false,
       fog: false,
       toneMapped: false,
-      uniforms: { top: { value: new THREE.Color("#7fb6e6") }, horizon: { value: new THREE.Color(HORIZON) } },
+      uniforms: { top: { value: skyTop }, horizon: { value: skyHorizon } },
       vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader:
         "uniform vec3 top; uniform vec3 horizon; varying vec3 vDir; void main(){ float h = clamp(vDir.y, 0.0, 1.0); gl_FragColor = vec4(mix(horizon, top, pow(h, 0.55)), 1.0); }",
@@ -147,7 +149,12 @@ export function buildScenery(size: [number, number]) {
   };
 
   group.visible = false;
-  return { group, update };
+  /** Tints the sky to an area's air: the horizon takes its haze, the zenith leans towards it. */
+  const tintSky = (haze: THREE.Color, sky: THREE.Color) => {
+    skyHorizon.copy(haze);
+    skyTop.set("#7fb6e6").lerp(sky, 0.45);
+  };
+  return { group, update, tintSky };
 }
 
 function petalTexture() {

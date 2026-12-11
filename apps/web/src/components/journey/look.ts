@@ -92,6 +92,12 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       composer.setPixelRatio(renderer.getPixelRatio());
       composer.setSize(w, h); // sizes every pass too
     },
+    /** The area's grade and glow (from its mood). */
+    air(tint: THREE.Vector3, saturation: number, bloomStrength: number) {
+      (grade.uniforms.tint.value as THREE.Vector3).copy(tint);
+      grade.uniforms.saturation.value = saturation;
+      bloom.strength = bloomStrength;
+    },
     /** On the journey: focus on the kappa, blur what lies far beyond, a stronger vignette. */
     journey(on: boolean, focus = 5) {
       dof.enabled = on && quality === "high";

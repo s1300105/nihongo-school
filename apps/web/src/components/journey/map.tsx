@@ -10,6 +10,7 @@ import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
+import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
 import { buildScenery, HORIZON } from "./scenery";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
@@ -18,6 +19,7 @@ type Region = {
   towns: { id: string; name: string; host: CharacterId; at: [number, number] }[];
   places: { town: string; name: string; t: number }[];
   size: [number, number];
+  zones?: Zone[];
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
@@ -112,7 +114,11 @@ export function JourneyMap({
 
     scene.environment = skyEnvironment(renderer); // the sky in water, roofs and leaves
     scene.environmentIntensity = 0.4;
-    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0));
+    const hemi = new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0);
+    scene.add(hemi);
+    const air = newAir();
+    const airTarget = newAir();
+    const zones = region.zones ?? [];
     const finish = createLook(renderer, scene, camera);
     if (forced) finish.quality = forced;
     const watch = forced ? () => {} : adapt((q) => (finish.quality = q));
@@ -144,6 +150,10 @@ export function JourneyMap({
         if (mats.some((m) => m.name === "soil")) sides.push(mesh);
         for (const m of mats) {
           if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
+          if (m.name === "ground") {
+            m.map = groundDetail(); // fine grit and speckle over the painted ground
+            m.needsUpdate = true;
+          }
           if (m.name === "water") Object.assign(m, { roughness: 0.12, metalness: 0.05, envMapIntensity: 0.55 });
         }
       });
@@ -304,6 +314,32 @@ export function JourneyMap({
       return { x: ((v.x + 1) / 2) * size.w, y: ((1 - v.y) / 2) * size.h, behind: v.z > 1 };
     };
 
+    /** Takes on the air of the area at `at`, gradually. */
+    const breathe = (at: THREE.Vector3, dt: number, onJourney: boolean) => {
+      moodAt(zones, at.x, at.z, airTarget);
+      easeAir(air, airTarget, 1 - Math.exp(-dt * 1.6));
+      sun.color.copy(air.sun);
+      sun.intensity = air.sunIntensity;
+      hemi.color.copy(air.hemiSky);
+      hemi.groundColor.copy(air.hemiGround);
+      hemi.intensity = air.hemiIntensity;
+      renderer.toneMappingExposure = air.exposure;
+      finish.air(air.tint, air.saturation, air.bloom);
+      if (onJourney) {
+        journeyFog.color.copy(air.fog);
+        journeyFog.near = air.fogNear;
+        journeyFog.far = air.fogFar * 3.2;
+        scenery.tintSky(air.fog, air.sky);
+      } else {
+        (scene.background as THREE.Color | null)?.copy?.(air.sky);
+        if (mapFog instanceof THREE.Fog) {
+          mapFog.color.copy(air.sky);
+          mapFog.near = Math.max(40, air.fogNear + 20);
+          mapFog.far = Math.max(100, air.fogFar + 15);
+        }
+      }
+    };
+
     let last = performance.now();
     let facing = 1;
     let raf = 0;
@@ -348,6 +384,7 @@ export function JourneyMap({
         camera.position.copy(eye);
         camera.lookAt(look);
         aimSun(look);
+        breathe(eye, dt, true);
         scenery.update(dt, eye, now / 1000);
         if (kappa) {
           // The kappa leads: it walks down the middle of the road just ahead, in the centre of the view.
@@ -400,6 +437,7 @@ export function JourneyMap({
       camera.position.lerp(eye, 1 - Math.exp(-dt * 3));
       camera.lookAt(focus);
       aimSun(focus);
+      breathe(focus, dt, false);
       finish.render();
 
       // The HTML on top: the kappa, the places and the towns.

@@ -3,8 +3,9 @@ import { JourneyMap } from "@/components/journey/map";
 export const metadata = { title: "Journey (preview)" };
 
 /** A preview of the journey map in 3D (docs/旅の構成.md). Progress here is made up. */
-export default async function JourneyPage({ searchParams }: { searchParams: Promise<{ kappa?: string; quality?: string }> }) {
-  const { kappa, quality } = await searchParams;
+export default async function JourneyPage({ searchParams }: { searchParams: Promise<{ kappa?: string; quality?: string; done?: string }> }) {
+  const { kappa, quality, done } = await searchParams;
+  const finished = Math.max(0, Math.min(12, Number(done ?? 4) || 0)); // a preview: how far you are
   const forced = quality === "high" || quality === "medium" || quality === "low" ? quality : undefined;
   return (
     <div className="mx-auto max-w-5xl space-y-4">
@@ -15,7 +16,7 @@ export default async function JourneyPage({ searchParams }: { searchParams: Prom
           <h1 className="text-xl font-black">By the River</h1>
         </div>
       </div>
-      <JourneyMap kappa3d={kappa !== "2d"} quality={forced} />
+      <JourneyMap kappa3d={kappa !== "2d"} quality={forced} done={finished} />
     </div>
   );
 }

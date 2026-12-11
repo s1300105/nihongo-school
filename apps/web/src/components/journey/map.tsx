@@ -8,6 +8,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
+import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildScenery, HORIZON } from "./scenery";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
@@ -47,7 +48,18 @@ type Phase =
   | { kind: "journey"; t: number; dur: number; titled: boolean }
   | { kind: "to-map"; t: number }
   | { kind: "back"; t: number };
-export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }: { region?: string; done?: number; kappa3d?: boolean }) {
+export function JourneyMap({
+  region: regionId = "n5",
+  done = 4,
+  kappa3d = true,
+  quality: forced,
+}: {
+  region?: string;
+  done?: number;
+  kappa3d?: boolean;
+  /** Leave out to pick it from how fast the device draws. */
+  quality?: Quality;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const kappaEl = useRef<HTMLDivElement>(null);
@@ -82,9 +94,9 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
     const renderer = new THREE.WebGLRenderer({ canvas: canvas.current, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.02;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(SKY);
@@ -94,9 +106,15 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
     scene.add(scenery.group);
     const mapFog = scene.fog;
     const journeyFog = new THREE.Fog(HORIZON, 35, 420);
+    let ready3d = false;
     const sides: THREE.Object3D[] = []; // the diorama's earth walls, hidden on the journey
 
-    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.55));
+    scene.environment = skyEnvironment(renderer); // the sky in water, roofs and leaves
+    scene.environmentIntensity = 0.4;
+    scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0));
+    const finish = createLook(renderer, scene, camera);
+    if (forced) finish.quality = forced;
+    const watch = forced ? () => {} : adapt((q) => (finish.quality = q));
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;
@@ -104,6 +122,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
     Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 28, bottom: -28, near: 1, far: 100 });
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
+    sun.shadow.radius = 3; // soft edges
     scene.add(sun);
 
     new GLTFLoader().load(`/world/${regionId}.glb`, (gltf) => {
@@ -117,10 +136,11 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
         if (mats.some((m) => m.name === "soil")) sides.push(mesh);
         for (const m of mats) {
           if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
-          if (m.name === "water") Object.assign(m, { roughness: 0.08, metalness: 0.1 });
+          if (m.name === "water") Object.assign(m, { roughness: 0.12, metalness: 0.05, envMapIntensity: 0.55 });
         }
       });
       scene.add(gltf.scene);
+      ready3d = true;
       setReady(true);
     });
 
@@ -207,6 +227,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
       scene.fog = journeyFog;
       camera.fov = 58;
       camera.updateProjectionMatrix();
+      finish.journey(true, 4.9);
       const metres = Math.abs(trip.to - trip.from) * length;
       phase = { kind: "journey", t: 0, dur: THREE.MathUtils.clamp(metres / 4.5, 4.5, 10), titled: false };
       setTitle(null);
@@ -220,6 +241,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
       scene.fog = mapFog;
       camera.fov = 32;
       camera.updateProjectionMatrix();
+      finish.journey(false);
       setJourney(false);
       setTitle(null);
       // Back on the map, the kappa walks from where it was to the place.
@@ -261,6 +283,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
       size.w = box.clientWidth;
       size.h = box.clientHeight;
       renderer.setSize(size.w, size.h, false);
+      finish.setSize(size.w, size.h);
       camera.aspect = size.w / size.h;
       camera.updateProjectionMatrix();
     };
@@ -279,6 +302,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
     const frame = (now: number) => {
       const dt = Math.min(0.25, (now - last) / 1000); // slow devices walk at the same pace, in bigger steps
       last = now;
+      if (ready3d) watch(dt);
 
       // Fading through white, between the map and the journey.
       if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
@@ -329,7 +353,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
           setGait(v > 0.15 ? "walk" : "idle", THREE.MathUtils.clamp(v / KAPPA_STRIDE, 0.8, 4));
           mixer?.update(dt);
         }
-        renderer.render(scene, camera);
+        finish.render();
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -366,7 +390,7 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
       const eye = focus.clone().add(new THREE.Vector3(0, 19 * distance, 24 * distance));
       camera.position.lerp(eye, 1 - Math.exp(-dt * 3));
       camera.lookAt(focus);
-      renderer.render(scene, camera);
+      finish.render();
 
       // The HTML on top: the kappa, the places and the towns.
       const feet = screen(at);
@@ -408,9 +432,10 @@ export function JourneyMap({ region: regionId = "n5", done = 4, kappa3d = true }
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       box.removeEventListener("wheel", wheel);
+      finish.dispose();
       renderer.dispose();
     };
-  }, [region, regionId, done, kappa3d]);
+  }, [region, regionId, done, kappa3d, forced]);
 
   const choose = (i: number) => {
     if (stateOf(i) === "locked") return;

@@ -1,0 +1,134 @@
+import * as THREE from "three";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+
+/**
+ * How the journey map is finished: soft contact shadows where things meet (ambient occlusion), a glow on
+ * lanterns, the sky reflected in water and roofs, a gentle colour grade with a vignette, and on the journey a
+ * shallow depth of field. On slower devices it steps down by itself (see `adapt`).
+ */
+
+export type Quality = "high" | "medium" | "low";
+
+const Grade = {
+  uniforms: {
+    tDiffuse: { value: null },
+    saturation: { value: 1.12 },
+    tint: { value: new THREE.Vector3(1.03, 1.0, 0.95) },
+    vignette: { value: 0.28 },
+  },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float saturation; uniform vec3 tint; uniform float vignette; varying vec2 vUv;
+    void main() {
+      vec4 c = texture2D(tDiffuse, vUv);
+      float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+      c.rgb = mix(vec3(l), c.rgb, saturation) * tint;
+      float d = distance(vUv, vec2(0.5));
+      c.rgb *= mix(1.0, smoothstep(0.9, 0.3, d), vignette);
+      gl_FragColor = c;
+    }`,
+};
+
+/** A sky-coloured environment for reflections: blue above, a warm haze at the horizon, green below. */
+export function skyEnvironment(renderer: THREE.WebGLRenderer) {
+  const env = new THREE.Scene();
+  env.add(
+    new THREE.Mesh(
+      new THREE.SphereGeometry(10, 32, 16),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          top: { value: new THREE.Color("#8cc2ee") },
+          horizon: { value: new THREE.Color("#f4eee2") },
+          bottom: { value: new THREE.Color("#7fa868") },
+        },
+        vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader:
+          "uniform vec3 top; uniform vec3 horizon; uniform vec3 bottom; varying vec3 vDir; void main(){ float h = vDir.y; vec3 c = h > 0.0 ? mix(horizon, top, pow(h, 0.6)) : mix(horizon, bottom, pow(-h, 0.5)); gl_FragColor = vec4(c, 1.0); }",
+      }),
+    ),
+  );
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const map = pmrem.fromScene(env, 0.02).texture;
+  pmrem.dispose();
+  return map;
+}
+
+export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, target);
+  composer.addPass(new RenderPass(scene, camera));
+
+  const ao = new GTAOPass(scene, camera, 1, 1);
+  ao.blendIntensity = 0.9;
+  ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+  composer.addPass(ao);
+
+  const dof = new BokehPass(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 });
+  dof.enabled = false;
+  composer.addPass(dof);
+
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.22, 0.45, 0.97) // only lanterns and lights glow;
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const grade = new ShaderPass(Grade);
+  composer.addPass(grade);
+
+  let quality: Quality = "high";
+  const apply = () => {
+    ao.enabled = quality === "high";
+    bloom.enabled = quality !== "low";
+  };
+
+  return {
+    setSize(w: number, h: number) {
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(w, h); // sizes every pass too
+    },
+    /** On the journey: focus on the kappa, blur what lies far beyond, a stronger vignette. */
+    journey(on: boolean, focus = 5) {
+      dof.enabled = on && quality === "high";
+      (dof.uniforms as Record<string, { value: number }>).focus.value = focus;
+      grade.uniforms.vignette.value = on ? 0.5 : 0.28;
+    },
+    render() {
+      if (quality === "low") renderer.render(scene, camera);
+      else composer.render();
+    },
+    get quality() {
+      return quality;
+    },
+    set quality(q: Quality) {
+      quality = q;
+      apply();
+    },
+    dispose() {
+      composer.dispose();
+      target.dispose();
+    },
+  };
+}
+
+/**
+ * Watches the frame time for the first couple of seconds and steps the quality down if the device is slow:
+ * medium drops the ambient occlusion and depth of field, low also the glow and the grade.
+ */
+export function adapt(onChange: (q: Quality) => void) {
+  const times: number[] = [];
+  let done = false;
+  return (dt: number) => {
+    if (done) return;
+    times.push(dt);
+    if (times.length < 90) return;
+    done = true;
+    const avg = times.slice(20).reduce((a, b) => a + b, 0) / (times.length - 20);
+    onChange(avg > 0.05 ? "low" : avg > 0.026 ? "medium" : "high");
+  };
+}

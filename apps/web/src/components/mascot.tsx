@@ -95,7 +95,7 @@ function Character({
   const { rive, RiveComponent } = useRive({
     src: KAPPA_RIV,
     artboard: CHARACTERS[character].artboard,
-    stateMachines: CHARACTERS[character].machine,
+    stateMachine: CHARACTERS[character].machine,
     layout: LAYOUT,
     autoplay: true,
     autoBind: true,

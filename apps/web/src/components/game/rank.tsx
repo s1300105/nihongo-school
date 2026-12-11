@@ -1,5 +1,6 @@
-import { Check, GraduationCap, Lock, Trophy } from "lucide-react";
+import { Check, GraduationCap, Lock } from "lucide-react";
 import Link from "next/link";
+import { Mascot } from "@/components/mascot";
 import { Pop } from "@/components/pop";
 import { RANK_INFO, type RankProgress, rankName, readiness, requirements, testState } from "@/lib/rank";
 import { Bar, btn } from "./ui";
@@ -69,18 +70,23 @@ export function RankHead({ p }: { p: RankProgress }) {
   );
 }
 
-/** The final test, as the last stop of the rank's path. */
+/** The final test, as the last stop of the rank's path: the tengu sets it. */
 export function FinalStop({ p }: { p: RankProgress }) {
   const state = testState(p);
   const ready = state === "open" || state === "in_progress";
   return (
     <section aria-label="Final test" className="flex flex-col items-center gap-4 pt-4 text-center">
       <span
-        className={`flex size-28 items-center justify-center rounded-full ${
-          state === "top" ? "bg-xp text-white shadow-[0_7px_0_#c98d00]" : ready ? "bg-xp text-amber-950 shadow-[0_7px_0_#c98d00] ring-8 ring-xp/25" : "bg-stone-200 text-stone-400 shadow-[0_7px_0_#d6d3d1]"
+        className={`relative flex size-32 items-end justify-center rounded-full ${
+          state === "top" || ready ? "bg-amber-100 shadow-[0_7px_0_#c98d00] ring-8 ring-xp/25" : "bg-stone-200 shadow-[0_7px_0_#d6d3d1] grayscale"
         }`}
       >
-        {state === "top" ? <Trophy className="size-12" aria-hidden /> : ready ? <Trophy className="size-12" aria-hidden /> : <Lock className="size-10" aria-hidden />}
+        <Mascot character="tengu" action={state === "top" ? "fun" : ready ? "wave" : "sleep"} size={112} className="mb-2" />
+        {ready || state === "top" ? null : (
+          <span className="absolute -right-1 -bottom-1 flex size-9 items-center justify-center rounded-full border-4 border-white bg-stone-300 text-white">
+            <Lock className="size-4" strokeWidth={3} aria-hidden />
+          </span>
+        )}
       </span>
       <p className="text-xl font-black">{state === "top" ? "Top rank" : `${rankName(p.rank)} → ${rankName(p.next_rank)}`}</p>
       {ready ? (

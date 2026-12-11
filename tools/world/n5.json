@@ -1,0 +1,504 @@
+{
+  "region": "n5",
+  "comment": "The N5 region (spring by the river). Map coordinates in metres: x runs left to right, z towards the viewer, y up. The kappa is 1 m tall. Places are put on the road nearest their `at`.",
+  "size": [
+    140,
+    76
+  ],
+  "road": [
+    [
+      -56,
+      12
+    ],
+    [
+      -50,
+      11
+    ],
+    [
+      -44,
+      11.5
+    ],
+    [
+      -38,
+      10
+    ],
+    [
+      -32,
+      7
+    ],
+    [
+      -27,
+      4.5
+    ],
+    [
+      -22,
+      3
+    ],
+    [
+      -17,
+      2.5
+    ],
+    [
+      -12,
+      1.5
+    ],
+    [
+      -6,
+      0.5
+    ],
+    [
+      0,
+      -0.5
+    ],
+    [
+      6,
+      -1.5
+    ],
+    [
+      10,
+      -4
+    ],
+    [
+      13,
+      -8
+    ],
+    [
+      16,
+      -12
+    ],
+    [
+      19,
+      -15.5
+    ],
+    [
+      23,
+      -17.5
+    ],
+    [
+      27,
+      -16
+    ],
+    [
+      30,
+      -11
+    ],
+    [
+      32,
+      -5
+    ],
+    [
+      35,
+      -1
+    ],
+    [
+      40,
+      0.5
+    ],
+    [
+      45,
+      1
+    ],
+    [
+      49,
+      0
+    ],
+    [
+      53,
+      -1.5
+    ],
+    [
+      57.5,
+      -2.5
+    ]
+  ],
+  "river": [
+    [
+      -62,
+      -30
+    ],
+    [
+      -50,
+      -24
+    ],
+    [
+      -40,
+      -17
+    ],
+    [
+      -31,
+      -9
+    ],
+    [
+      -24,
+      -3
+    ],
+    [
+      -20,
+      3
+    ],
+    [
+      -18,
+      9
+    ],
+    [
+      -13,
+      15
+    ],
+    [
+      -5,
+      20
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      30,
+      27
+    ],
+    [
+      44,
+      30
+    ],
+    [
+      62,
+      34
+    ]
+  ],
+  "pond": {
+    "at": [
+      -44,
+      19
+    ],
+    "r": 4.6
+  },
+  "towns": [
+    {
+      "id": "pond",
+      "name": "Kappa's Pond",
+      "host": "kappa",
+      "at": [
+        -44,
+        14
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Tanuki's Market",
+      "host": "tanuki",
+      "at": [
+        -4,
+        -3
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "Inari Shrine",
+      "host": "kitsune",
+      "at": [
+        21,
+        -20
+      ]
+    },
+    {
+      "id": "festival",
+      "name": "Night Festival",
+      "host": "chochin",
+      "at": [
+        41,
+        -3
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Spring Gate",
+      "host": "tengu",
+      "at": [
+        54,
+        -5
+      ]
+    }
+  ],
+  "places": [
+    {
+      "town": "pond",
+      "name": "The stepping stones",
+      "at": [
+        -50,
+        11
+      ]
+    },
+    {
+      "town": "pond",
+      "name": "The little shrine",
+      "at": [
+        -44,
+        11.5
+      ]
+    },
+    {
+      "town": "pond",
+      "name": "The rice fields",
+      "at": [
+        -36,
+        9
+      ]
+    },
+    {
+      "town": "market",
+      "name": "The greengrocer",
+      "at": [
+        -12,
+        1.5
+      ]
+    },
+    {
+      "town": "market",
+      "name": "Tanuki's shop",
+      "at": [
+        -4,
+        0.2
+      ]
+    },
+    {
+      "town": "market",
+      "name": "The tea house",
+      "at": [
+        4,
+        -1.2
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The thousand torii",
+      "at": [
+        13,
+        -8
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The fox statues",
+      "at": [
+        21,
+        -17
+      ]
+    },
+    {
+      "town": "shrine",
+      "name": "The shrine office",
+      "at": [
+        28,
+        -14
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The lantern street",
+      "at": [
+        36,
+        -0.6
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The game stalls",
+      "at": [
+        42,
+        0.8
+      ]
+    },
+    {
+      "town": "festival",
+      "name": "The dance tower",
+      "at": [
+        47,
+        0.6
+      ]
+    },
+    {
+      "town": "gate",
+      "name": "The gate",
+      "at": [
+        55.5,
+        -2
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "pond",
+      "at": [
+        -45,
+        19
+      ],
+      "r": 16,
+      "ground": [
+        "#5f9a48",
+        "#4d8a3e"
+      ],
+      "road": "#93875c",
+      "mood": {
+        "sky": "#cfe4dc",
+        "fog": "#c8ded6",
+        "fogNear": 28,
+        "fogFar": 100,
+        "sun": "#e9f3ff",
+        "sunIntensity": 1.7,
+        "hemiSky": "#e9fff4",
+        "hemiGround": "#5b8c55",
+        "hemiIntensity": 1.15,
+        "exposure": 0.98,
+        "tint": [
+          0.96,
+          1.02,
+          1.0
+        ],
+        "saturation": 1.04,
+        "bloom": 0.4,
+        "night": 0
+      },
+      "effect": "mist"
+    },
+    {
+      "id": "market",
+      "at": [
+        -4,
+        -1
+      ],
+      "r": 14,
+      "ground": [
+        "#cfc7a2",
+        "#bdb58f"
+      ],
+      "road": "#bdb5a5",
+      "mood": {
+        "sky": "#e9f0f4",
+        "fog": "#efe8da",
+        "fogNear": 50,
+        "fogFar": 135,
+        "sun": "#ffe6c0",
+        "sunIntensity": 2.8,
+        "hemiSky": "#fff4e6",
+        "hemiGround": "#a89f78",
+        "hemiIntensity": 1.0,
+        "exposure": 1.06,
+        "tint": [
+          1.05,
+          1.0,
+          0.93
+        ],
+        "saturation": 1.12,
+        "bloom": 0.22,
+        "night": 0
+      }
+    },
+    {
+      "id": "shrine",
+      "at": [
+        21,
+        -20
+      ],
+      "r": 15,
+      "ground": [
+        "#55784a",
+        "#4a5e3c"
+      ],
+      "hill": 3.2,
+      "road": "#d6d2c6",
+      "mood": {
+        "sky": "#d3e2d6",
+        "fog": "#c4d8c4",
+        "fogNear": 22,
+        "fogFar": 85,
+        "sun": "#fff0d2",
+        "sunIntensity": 1.9,
+        "hemiSky": "#e2f0dc",
+        "hemiGround": "#3e5c39",
+        "hemiIntensity": 0.8,
+        "exposure": 0.94,
+        "tint": [
+          0.97,
+          1.02,
+          0.97
+        ],
+        "saturation": 0.98,
+        "bloom": 0.3,
+        "night": 0
+      },
+      "effect": "leaves"
+    },
+    {
+      "id": "festival",
+      "at": [
+        42,
+        -2
+      ],
+      "r": 12,
+      "ground": [
+        "#9a8466",
+        "#85704f"
+      ],
+      "road": "#c7a676",
+      "mood": {
+        "sky": "#1c2448",
+        "fog": "#232a52",
+        "fogNear": 30,
+        "fogFar": 110,
+        "sun": "#8fa6ff",
+        "sunIntensity": 0.55,
+        "hemiSky": "#4b5c9e",
+        "hemiGround": "#2a2234",
+        "hemiIntensity": 0.75,
+        "exposure": 1.15,
+        "tint": [
+          1.02,
+          0.95,
+          1.05
+        ],
+        "saturation": 1.2,
+        "bloom": 0.65,
+        "night": 1
+      },
+      "effect": "fireworks"
+    },
+    {
+      "id": "gate",
+      "at": [
+        54,
+        -3
+      ],
+      "r": 10,
+      "ground": [
+        "#a7a98a",
+        "#8f9576"
+      ],
+      "road": "#cfc8b2",
+      "mood": {
+        "sky": "#d8e8f7",
+        "fog": "#e2ecf5",
+        "fogNear": 60,
+        "fogFar": 170,
+        "sun": "#fffaf0",
+        "sunIntensity": 2.6,
+        "hemiSky": "#f2f8ff",
+        "hemiGround": "#a9a272",
+        "hemiIntensity": 1.0,
+        "exposure": 1.05,
+        "tint": [
+          0.99,
+          1.0,
+          1.03
+        ],
+        "saturation": 1.04,
+        "bloom": 0.22,
+        "night": 0
+      },
+      "valley": 4.5
+    }
+  ]
+}

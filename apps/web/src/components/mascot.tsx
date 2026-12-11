@@ -5,15 +5,16 @@ import { preload } from "react-dom";
 import { Alignment, Fit, Layout, RuntimeLoader, useRive, useViewModelInstanceEnum } from "@rive-app/react-webgl2";
 import {
   calmer,
+  CHARACTERS,
+  type CharacterId,
   type KappaAction,
-  KAPPA_ARTBOARD,
   KAPPA_HEIGHT,
   KAPPA_LOOP_MS,
-  KAPPA_MACHINE,
   KAPPA_PROPERTY,
   KAPPA_RIV,
-  KAPPA_STILL,
   KAPPA_WIDTH,
+  type YokaiAction,
+  type YokaiId,
 } from "@/lib/mascot";
 
 // Rive's engine, served from this site rather than a public CDN. The path is the same on the server and in
@@ -31,49 +32,58 @@ const subscribeMotion = (cb: () => void) => {
 };
 const noSubscribe = () => () => {};
 
+/** Which character, with the moves it has: the kappa can also walk, the yokai cannot. */
+type Who =
+  | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
+  | { character: YokaiId; action?: YokaiAction; then?: YokaiAction };
+type MascotProps = Who & { once?: boolean; size?: number; className?: string };
+
 /**
- * The mascot, animated. `action` picks the move; with `once`, it plays one loop and then does `then`.
- * Purely decorative, so hidden from screen readers. `size` is the width; the height follows the artboard.
+ * A character, animated: the kappa unless `character` says otherwise. `action` picks the move; with `once`, it
+ * plays one loop and then does `then`. Purely decorative, so hidden from screen readers. `size` is the width;
+ * the height follows the artboard, so characters of the same size stand on the same ground.
  */
-export function Mascot({
-  action = "idle",
-  once = false,
-  then = "idle",
-  size = 96,
-  className = "",
-}: {
-  action?: KappaAction;
-  once?: boolean;
-  then?: KappaAction;
-  size?: number;
-  className?: string;
-}) {
-  // Start fetching the engine and the animation with the page, before any script runs.
+export function Mascot({ character = "kappa", action = "idle", once = false, then = "idle", size = 96, className = "" }: MascotProps) {
+  // Start fetching the engine and the animation (one file for every character) with the page.
   preload(RIVE_WASM, { as: "fetch", crossOrigin: "anonymous" });
   preload(KAPPA_RIV, { as: "fetch", crossOrigin: "anonymous" });
-  // Rive draws in the browser only. Until it has drawn, the mascot stands still in a picture.
+  // Rive draws in the browser only. Until it has drawn, the character stands still in a picture.
   const client = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState<CharacterId | null>(null);
+  const shown = ready === character;
   return (
     <div
       aria-hidden
       className={`pointer-events-none relative shrink-0 select-none ${className}`}
       style={{ width: size, aspectRatio: `${KAPPA_WIDTH} / ${KAPPA_HEIGHT}` }}
     >
-      {ready ? null : (
+      {shown ? null : (
         // eslint-disable-next-line @next/next/no-img-element -- a small still, shown only while the animation loads
-        <img src={KAPPA_STILL} alt="" draggable={false} className="absolute inset-0 size-full object-contain object-bottom" />
+        <img src={CHARACTERS[character].still} alt="" draggable={false} className="absolute inset-0 size-full object-contain object-bottom" />
       )}
       {client ? (
-        <div className={`absolute inset-0 ${ready ? "" : "opacity-0"}`}>
-          <Kappa action={action} once={once} then={then} onReady={() => setReady(true)} />
+        <div className={`absolute inset-0 ${shown ? "" : "opacity-0"}`}>
+          {/* Rive keeps the artboard it loaded first, so another character is a new one. */}
+          <Character key={character} character={character} action={action} once={once} then={then} onReady={() => setReady(character)} />
         </div>
       ) : null}
     </div>
   );
 }
 
-function Kappa({ action, once, then, onReady }: { action: KappaAction; once: boolean; then: KappaAction; onReady: () => void }) {
+function Character({
+  character,
+  action,
+  once,
+  then,
+  onReady,
+}: {
+  character: CharacterId;
+  action: KappaAction;
+  once: boolean;
+  then: KappaAction;
+  onReady: () => void;
+}) {
   const reduced = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false);
   // `finished` is the move whose one loop has played; a new move starts it over.
   const [finished, setFinished] = useState<KappaAction | null>(null);
@@ -84,8 +94,8 @@ function Kappa({ action, once, then, onReady }: { action: KappaAction; once: boo
   }
   const { rive, RiveComponent } = useRive({
     src: KAPPA_RIV,
-    artboard: KAPPA_ARTBOARD,
-    stateMachines: KAPPA_MACHINE,
+    artboard: CHARACTERS[character].artboard,
+    stateMachine: CHARACTERS[character].machine,
     layout: LAYOUT,
     autoplay: true,
     autoBind: true,
@@ -101,32 +111,25 @@ function Kappa({ action, once, then, onReady }: { action: KappaAction; once: boo
     const t = setTimeout(() => setFinished(action), ms);
     return () => clearTimeout(t);
   }, [action, once]);
-  const shown = once && finished === action ? then : action;
+  const move = once && finished === action ? then : action;
 
   useEffect(() => {
-    setValue(reduced ? calmer(shown) : shown);
-  }, [shown, reduced, setValue]);
+    setValue(reduced ? calmer(move) : move);
+  }, [move, reduced, setValue]);
 
   return <RiveComponent />;
 }
 
-/** The mascot saying something, in a speech bubble beside it. */
+/** A character (the kappa unless said otherwise) saying something, in a speech bubble beside it. */
 export function MascotSays({
-  action = "idle",
-  once = false,
   size = 80,
   children,
   className = "",
-}: {
-  action?: KappaAction;
-  once?: boolean;
-  size?: number;
-  children: React.ReactNode;
-  className?: string;
-}) {
+  ...who
+}: Who & { once?: boolean; size?: number; children: React.ReactNode; className?: string }) {
   return (
     <div className={`flex items-end gap-3 ${className}`}>
-      <Mascot action={action} once={once} size={size} />
+      <Mascot {...who} size={size} />
       <div className="relative mb-3 rounded-2xl border-2 border-stone-200 bg-white px-4 py-3 text-[15px] font-semibold text-stone-800">
         <span aria-hidden className="absolute -left-[9px] bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-stone-200 bg-white" />
         {children}

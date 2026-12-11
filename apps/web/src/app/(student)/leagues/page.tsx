@@ -40,7 +40,8 @@ export default async function Leagues() {
           );
         })}
       </ol>
-      <div className="text-center">
+      <div className="flex flex-col items-center text-center">
+        <Mascot character="kitsune" action={board.length ? "wave" : "think"} once={board.length > 0} size={130} />
         <h1 className="text-3xl font-black">{tier.name} league</h1>
         <p className="mt-1 font-bold text-stone-500">
           {board.length ? `Top ${up} move up · ${daysLeft(board[0].week_start)} days left` : "Earn XP this week to join."}
@@ -83,7 +84,6 @@ export default async function Leagues() {
         </Tile>
       ) : (
         <div className="flex flex-col items-center gap-4 py-6">
-          <Mascot action="think" size={150} />
           <p className="font-bold text-stone-500">Finish a lesson to start this week&apos;s league.</p>
         </div>
       )}

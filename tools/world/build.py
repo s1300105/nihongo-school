@@ -120,6 +120,17 @@ M = {
     "cabbage": lambda: mat("cabbage", "#9dcf6a", 0.8),
     "tanuki_clay": lambda: mat("tanuki_clay", "#7a5638", 0.6),
     "tanuki_belly": lambda: mat("tanuki_belly", "#e9d4ad", 0.7),
+    "paddy": lambda: mat("paddy", "#8fc7c9", 0.2),
+    "seedling": lambda: mat("seedling", "#7cc35a", 0.9),
+    "dike": lambda: mat("dike", "#9b7b55", 0.95),
+    "field": lambda: mat("field", "#8a6a4a", 1.0),
+    "cedar": lambda: mat("cedar", "#3f7a4d", 0.9),
+    "cedar_bark": lambda: mat("cedar_bark", "#6b4a35", 0.9),
+    "nobori_white": lambda: mat("nobori_white", "#f6f1e4", 0.9),
+    "nobori_red": lambda: mat("nobori_red", "#cf3b2b", 0.85),
+    "nobori_indigo": lambda: mat("nobori_indigo", "#2f4d80", 0.85),
+    "rope": lambda: mat("rope", "#e9dcb4", 0.9),
+    "shide": lambda: mat("shide", "#ffffff", 0.9),
 }
 
 
@@ -275,7 +286,17 @@ X0, X1, Z0, Z1 = -W / 2, W / 2, -D / 2, D / 2
 road = resample(catmull(L["road"]))
 river = resample(catmull(L["river"]), 0.5)
 pond_at, pond_r = L["pond"]["at"], L["pond"]["r"]
-MARKET = road[int(0.23 * len(road)):int(0.43 * len(road))]
+MARKET = [p for p in road if -16.5 <= p[0] <= 8.5 and p[1] > -4.0]
+
+
+def road_t(x, z):
+    """Where on the road (0 to 1) is nearest the map point."""
+    best = min(range(len(road)), key=lambda k: (road[k][0] - x) ** 2 + (road[k][1] - z) ** 2)
+    return best / (len(road) - 1)
+
+
+for p_ in L["places"]:
+    p_["t"] = round(road_t(*p_["at"]), 4)
 
 
 def pond_radius(a):
@@ -338,7 +359,7 @@ def ground_colour(x, z, h):
 
 
 def build_ground():
-    step = 0.33
+    step = 0.5
     nx, nz = int(W / step), int(D / step)
     bm = bmesh.new()
     col = bm.loops.layers.color.new("Col")
@@ -788,131 +809,346 @@ def bridge(x, z, rot):
 
 # ---------------------------------------------------------------- dress the towns
 
+# ---------------------------------------------------------------- more of rural and town Japan
+
+def paddy(cx, cz, w, d, rot=0.0):
+    """A flooded rice paddy with earth dikes and rows of young rice."""
+    y = height(cx, cz)
+    box("paddy_water", "paddy", (w, d, 0.06), (cx, cz, y + 0.02), rot)
+    for lf, size in ((d / 2, (w + 0.3, 0.3, 0.22)), (-d / 2, (w + 0.3, 0.3, 0.22))):
+        px, pz = local(cx, cz, rot, 0, lf)
+        box("dike", "dike", size, (px, pz, y + 0.08), rot)
+    for lx in (-w / 2, w / 2):
+        px, pz = local(cx, cz, rot, lx, 0)
+        box("dike", "dike", (0.3, d + 0.3, 0.22), (px, pz, y + 0.08), rot)
+    rows, cols = int(d / 0.45), int(w / 0.45)
+    bm = bmesh.new()  # the seedlings as one mesh: small cones
+    for i in range(1, rows):
+        for j in range(1, cols):
+            lx, lf = -w / 2 + j * w / cols, -d / 2 + i * d / rows
+            px, pz = local(cx, cz, rot, lx, lf)
+            geom = bmesh.ops.create_cone(bm, cap_ends=False, segments=4, radius1=0.06, radius2=0.0, depth=0.28)
+            bmesh.ops.translate(bm, vec=B(px, pz, y + 0.18), verts=geom["verts"])
+    to_obj(bm, "seedlings", "seedling")
+
+
+def veg_field(cx, cz, w, d, rot=0.0):
+    y = height(cx, cz)
+    box("field", "field", (w, d, 0.12), (cx, cz, y + 0.03), rot)
+    for k in range(int(d / 0.6)):
+        lf = -d / 2 + 0.3 + k * 0.6
+        for j in range(int(w / 0.5)):
+            px, pz = local(cx, cz, rot, -w / 2 + 0.25 + j * 0.5, lf)
+            blob("veg", "cabbage" if k % 2 else "leaf", 0.14, (px, pz, y + 0.16), sub=1, scale=(1, 1, 0.7))
+
+
+def haystack(x, z):
+    y = height(x, z)
+    cylinder("hay", "straw", 0.45, 0.9, (x, z, y), segs=10, r2=0.35)
+    cylinder("hay_top", "thatch", 0.42, 0.5, (x, z, y + 0.9), segs=10, r2=0.02)
+    cylinder("hay_pole", "timber", 0.03, 1.7, (x, z, y), segs=5, smooth=False)
+
+
+def fence(a, b, post=0.9, key="bamboo"):
+    """A low bamboo fence from a to b."""
+    (ax, az), (bx, bz) = a, b
+    n = max(2, int(math.hypot(bx - ax, bz - az) / post))
+    h = math.atan2(bz - az, bx - ax)
+    for k in range(n + 1):
+        f = k / n
+        x, z = ax + (bx - ax) * f, az + (bz - az) * f
+        cylinder("fence_post", key, 0.04, 0.8, (x, z, height(x, z) - 0.05), segs=5, smooth=False)
+    mx, mz = (ax + bx) / 2, (az + bz) / 2
+    for hh in (0.35, 0.65):
+        box("fence_rail", key, (math.hypot(bx - ax, bz - az), 0.04, 0.04), (mx, mz, height(mx, mz) + hh), -h)
+
+
+def stone_wall(a, b, h=0.7):
+    (ax, az), (bx, bz) = a, b
+    hd = math.atan2(bz - az, bx - ax)
+    L_ = math.hypot(bx - ax, bz - az)
+    mx, mz = (ax + bx) / 2, (az + bz) / 2
+    box("wall", "stone_dark", (L_, 0.5, h), (mx, mz, height(mx, mz) + h / 2), -hd, bevel=0.04)
+    box("wall_cap", "tile", (L_ + 0.1, 0.7, 0.12), (mx, mz, height(mx, mz) + h + 0.04), -hd)
+
+
+def cedar(x, z, s=1.0):
+    y = height(x, z)
+    cylinder("cedar_trunk", "cedar_bark", 0.16 * s, 2.0 * s, (x, z, y - 0.1), segs=7)
+    for k in range(4):
+        cylinder("cedar", "cedar", (1.05 - k * 0.22) * s, 1.5 * s, (x, z, y + (1.2 + k * 0.85) * s), segs=8, r2=0.0)
+
+
+def nobori(x, z, th, key="nobori_red"):
+    """A tall shop banner on a pole."""
+    y = height(x, z)
+    cylinder("nobori_pole", "bamboo", 0.03, 2.6, (x, z, y), segs=5, smooth=False)
+    px, pz = local(x, z, th, 0.22, 0)
+    box("nobori", key, (0.4, 0.02, 1.6), (px, pz, y + 1.6), th)
+
+
+def cart(x, z, th):
+    y = height(x, z)
+    box("cart_bed", "wood", (1.4, 0.8, 0.12), (x, z, y + 0.5), th)
+    for lf in (-0.45, 0.45):
+        px, pz = local(x, z, th, 0, lf)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=0.42, radius2=0.42, depth=0.08)
+        ob = to_obj(bm, "wheel", "timber", smooth=True)
+        place(ob, px, pz, y + 0.42, th)
+        ob.rotation_euler = (math.pi / 2, 0, th)
+    px, pz = local(x, z, th, 1.1, 0)
+    box("cart_shaft", "wood", (1.2, 0.06, 0.06), (px, pz, y + 0.45), th)
+    for k in range(3):
+        blob("cargo", "daikon" if k % 2 else "cabbage", 0.16, (*local(x, z, th, -0.4 + k * 0.4, 0), y + 0.68), sub=1)
+
+
+def yatai(x, z, th, cloth="indigo", goods="chochin"):
+    """A festival stall: a wooden counter, a roof, a noren curtain and lanterns."""
+    y = height(x, z)
+    for lx in (-0.85, 0.85):
+        for lf in (-0.45, 0.45):
+            px, pz = local(x, z, th, lx, lf)
+            cylinder("yatai_post", "wood", 0.05, 2.0, (px, pz, y), segs=6, smooth=False)
+    fx, fz = local(x, z, th, 0, 0.25)
+    box("yatai_counter", "wood", (1.8, 0.5, 0.85), (fx, fz, y + 0.42), th, bevel=0.02)
+    gable_roof("yatai_roof", "tile", 1.8, 1.0, 0.4, (x, z, y + 2.0), th, overhang=0.2)
+    fx, fz = local(x, z, th, 0, 0.58)
+    box("yatai_noren", cloth, (1.8, 0.02, 0.35), (fx, fz, y + 1.78), th)
+    for k in (-1, 1):
+        px, pz = local(x, z, th, k * 0.7, 0.62)
+        chochin_red(px, pz, y + 1.45, 1.1)
+    for k in range(4):
+        px, pz = local(x, z, th, -0.6 + k * 0.4, 0.3)
+        blob("goods", goods if goods != "chochin" else "fruit_red", 0.1, (px, pz, y + 0.95), sub=1)
+
+
+def sacred_tree(x, z):
+    """A great camphor tree with a straw rope and paper streamers."""
+    y = height(x, z)
+    cylinder("trunk", "cedar_bark", 0.55, 3.2, (x, z, y - 0.1), segs=12, r2=0.4)
+    for k in range(7):
+        a = k / 7 * 2 * math.pi
+        blob("canopy", "leaf", 1.5, (x + math.cos(a) * 1.4, z + math.sin(a) * 1.4, y + 3.6 + random.uniform(-0.3, 0.5)),
+             sub=1, scale=(1.2, 1.2, 0.8))
+    blob("canopy", "leaf", 1.8, (x, z, y + 4.4), sub=1, scale=(1.2, 1.2, 0.8))
+    cylinder("shimenawa", "rope", 0.6, 0.18, (x, z, y + 1.5), segs=16)
+    for k in range(4):
+        a = k / 4 * 2 * math.pi + 0.4
+        box("shide", "shide", (0.12, 0.02, 0.3), (x + math.cos(a) * 0.62, z + math.sin(a) * 0.62, y + 1.25), -a)
+
+
+def shrine_hall(x, z, th, w=4.6, d=3.6):
+    """A vermilion shrine hall on a stone platform with a deep copper roof."""
+    y = height(x, z)
+    box("platform", "stone", (w + 1.2, d + 1.2, 0.55), (x, z, y + 0.2), th, bevel=0.05)
+    box("hall", "plaster", (w, d, 1.9), (x, z, y + 0.48 + 0.95), th)
+    for lx in (-w / 2, -w / 6, w / 6, w / 2):
+        for lf in (-d / 2, d / 2):
+            px, pz = local(x, z, th, lx, lf)
+            cylinder("pillar", "torii", 0.12, 2.0, (px, pz, y + 0.45), segs=10)
+    fx, fz = local(x, z, th, 0, d / 2 + 0.02)
+    box("hall_doors", "torii", (w * 0.6, 0.04, 1.5), (fx, fz, y + 1.3), th)
+    box("hall_beam", "torii", (w + 0.3, d + 0.3, 0.2), (x, z, y + 2.45), th)
+    hip_roof("hall_roof", "copper", w, d, 1.6, (x, z, y + 2.55), th, overhang=0.9)
+    fx, fz = local(x, z, th, 0, d / 2 + 1.1)
+    box("steps", "stone", (1.6, 1.0, 0.3), (fx, fz, y + 0.1), th)
+    box("offering_box", "wood_dark", (1.0, 0.5, 0.45), (*local(x, z, th, 0, d / 2 + 0.6), y + 0.7), th)
+
+
+def guard_house(x, z, th):
+    y = height(x, z)
+    box("guard_walls", "plaster", (2.4, 1.8, 1.4), (x, z, y + 0.7), th, bevel=0.02)
+    box("guard_band", "timber", (2.45, 1.85, 0.25), (x, z, y + 0.2), th)
+    gable_roof("guard_roof", "tile", 2.4, 1.8, 0.8, (x, z, y + 1.4), th, overhang=0.35)
+
+
 def dress():
     towns = {t["id"]: t for t in L["towns"]}
-
-    # Kappa-buchi: a still pool ringed with mossy stones, a wayside shrine with a little torii and a stone
-    # kappa, stone lanterns, irises and lily pads, the cucumber on a fishing line, bamboo and farmhouses.
     px, pz = pond_at
-    for k in range(22):
-        a = k / 22 * 2 * math.pi + random.uniform(-0.1, 0.1)
-        if 1.0 < a < 2.2 or random.random() < 0.25:  # leave the front open, towards the viewer, and some gaps
+
+    # ---------------- Kappa-buchi village: the pool, a wayside shrine, farmhouses, rice fields and gardens.
+    for k in range(26):
+        a = k / 26 * 2 * math.pi + random.uniform(-0.1, 0.1)
+        if 1.0 < a < 2.2 or random.random() < 0.25:
             continue
         rr = pond_radius(a) + random.uniform(0.1, 0.45)
         mossy_rock(px + math.cos(a) * rr, pz + math.sin(a) * rr, random.uniform(0.55, 1.2), y=-0.2)
-    for k in range(8):
+    for k in range(10):
         a, rr = random.uniform(0, 2 * math.pi), random.uniform(0.3, pond_r * 0.75)
         bm = bmesh.new()
-        rad = random.uniform(0.18, 0.28)
-        notch = random.uniform(0, 2 * math.pi)  # a lily pad has a notch
-        ring = [bm.verts.new((math.cos(notch + 0.35 + k / 10 * 5.6) * rad, math.sin(notch + 0.35 + k / 10 * 5.6) * rad, 0))
-                for k in range(11)]
+        rad = random.uniform(0.18, 0.3)
+        notch = random.uniform(0, 2 * math.pi)
+        ring = [bm.verts.new((math.cos(notch + 0.35 + k2 / 10 * 5.6) * rad, math.sin(notch + 0.35 + k2 / 10 * 5.6) * rad, 0)) for k2 in range(11)]
         centre = bm.verts.new((0, 0, 0))
-        for k in range(10):
-            bm.faces.new((centre, ring[k], ring[k + 1]))  # counter-clockwise seen from above: facing up
+        for k2 in range(10):
+            bm.faces.new((centre, ring[k2], ring[k2 + 1]))
         place(to_obj(bm, "lily", "lily"), px + math.cos(a) * rr, pz + math.sin(a) * rr, -0.27)
-    for a in (0.6, 3.6):
-        blob("lotus", "lotus", 0.11, (px + math.cos(a) * 1.1, pz + math.sin(a) * 1.1, -0.18), sub=1, scale=(1, 1, 0.7))
-    for k in range(4):  # stepping stones across the near shallows
-        f = k / 3
-        sx, sz = px - 2.3 + f * 1.5, pz + 1.0 + f * 1.3
-        blob("step", "stone", 0.28, (sx, sz, -0.24), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
-    hx, hz = px - 3.2, pz - 2.1
+    for a in (0.6, 3.6, 5.0):
+        blob("lotus", "lotus", 0.11, (px + math.cos(a) * 1.3, pz + math.sin(a) * 1.3, -0.18), sub=1, scale=(1, 1, 0.7))
+    for k in range(5):
+        f = k / 4
+        blob("step", "stone", 0.28, (px - 3.2 + f * 2.0, pz + 1.4 + f * 1.6, -0.24), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
+    hx, hz = px - 4.2, pz - 2.6
     th = facing(px - hx, pz - hz)
     hokora(hx, hz, th)
-    tx, tz = local(hx, hz, th, 0, 1.0)
-    torii(tx, tz, math.atan2(pz - hz, px - hx) + math.pi / 2, s=0.5)
-    kx, kz = local(hx, hz, th, 0.95, 0.35)
-    kappa_statue(kx, kz)
-    toro(px + 2.9, pz - 1.7)
-    toro(px - 3.4, pz + 1.3)
-    OCC.extend([(hx, hz, 1.2), (px + 2.9, pz - 1.7, 0.6), (px - 3.4, pz + 1.3, 0.6)])
-    # the cucumber on a fishing line, to lure the kappa
-    fx, fz = px + 2.7, pz + 0.8
+    torii(*local(hx, hz, th, 0, 1.0), math.atan2(pz - hz, px - hx) + math.pi / 2, s=0.5)
+    kappa_statue(*local(hx, hz, th, 0.95, 0.35))
+    for tx, tz in ((px + 3.9, pz - 2.2), (px - 4.4, pz + 1.8), (px + 2.0, pz + 4.4)):
+        toro(tx, tz)
+        OCC.append((tx, tz, 0.6))
+    OCC.append((hx, hz, 1.3))
+    fx, fz = px + 3.6, pz + 1.0
     toward = math.atan2(pz - fz, px - fx)
-    L_rod, elev = 2.9, 0.5
+    L_rod, elev = 3.2, 0.5
     rod("fishing_rod", "bamboo", 0.035, L_rod, (fx, fz, 0.0), toward, elev)
     tipx, tipz = fx + math.cos(toward) * math.cos(elev) * L_rod, fz + math.sin(toward) * math.cos(elev) * L_rod
-    tiph = math.sin(elev) * L_rod
-    cylinder("line", "black", 0.008, tiph - 0.05, (tipx, tipz, 0.05), segs=4, smooth=False)
+    cylinder("line", "black", 0.008, math.sin(elev) * L_rod - 0.05, (tipx, tipz, 0.05), segs=4, smooth=False)
     blob("cucumber", "cucumber", 0.08, (tipx, tipz, 0.05), sub=1, scale=(0.9, 0.9, 2.4))
-    cylinder("rod_stand", "timber", 0.05, 0.4, (fx, fz, -0.05), segs=6, smooth=False)
-    for a in (0.2, 1.2, 2.6, 4.0, 5.2):
-        iris_clump(px + math.cos(a) * (pond_r + 0.75), pz + math.sin(a) * (pond_r + 0.75))
-    for k in range(10):
+    for a in (0.2, 1.2, 2.6, 3.4, 4.0, 5.2):
+        iris_clump(px + math.cos(a) * (pond_radius(a) + 0.75), pz + math.sin(a) * (pond_radius(a) + 0.75))
+    for k in range(14):
         a = random.uniform(0, 2 * math.pi)
-        rr = pond_r + random.uniform(-0.1, 0.25)
+        rr = pond_radius(a) + random.uniform(-0.1, 0.25)
         cylinder("reed", "reed", 0.025, random.uniform(0.5, 0.9), (px + math.cos(a) * rr, pz + math.sin(a) * rr, -0.28), segs=5, smooth=False)
-    minka(px + 5.2, pz + 1.8, facing(-0.4, 1.0))
-    minka(px - 6.0, pz + 5.4, facing(0.3, 1.0), w=2.8, d=2.2)
-    OCC.extend([(px + 5.2, pz + 1.8, 2.6), (px - 6.0, pz + 5.4, 2.4)])
-    bamboo_grove(px - 8.5, pz + 1.0, n=12, spread=1.3)
-    bamboo_grove(px + 7.5, pz + 6.0, n=9, spread=1.1)
-    maple(px + 1.2, pz - 3.6, 1.1)
-    maple(px - 1.6, pz + 4.4, 0.9)
-    OCC.extend([(px - 8.5, pz + 1.0, 1.8), (px + 7.5, pz + 6.0, 1.6), (px + 1.2, pz - 3.6, 1.2), (px - 1.6, pz + 4.4, 1.2)])
+    # farmhouses around the pool and up the lane, each with a garden, a fence, a haystack
+    farms = [(-52, 18, 0.3), (-51, 26, 0.1), (-43, 28, -0.1), (-36, 24, -0.25), (-30, 18, -0.4), (-54, 5, 0.6),
+             (-46, 4, 0.2), (-38, 3, -0.2)]
+    for k, (x, z, turn) in enumerate(farms):
+        th = facing(math.sin(turn), math.cos(turn)) if z > 10 else facing(-math.sin(turn), -math.cos(turn) * -1)
+        minka(x, z, th, w=3.2 - (k % 3) * 0.3, d=2.4)
+        OCC.append((x, z, 3.0))
+        gx, gz = local(x, z, th, 3.2, 0.5)
+        veg_field(gx, gz, 2.0, 2.4, th)
+        OCC.append((gx, gz, 1.8))
+        haystack(*local(x, z, th, -2.6, 0.8))
+        fence(local(x, z, th, -2.2, 2.4), local(x, z, th, 4.4, 2.4))
+    # rice paddies stepping down towards the river
+    for i in range(3):
+        for j in range(2):
+            cx, cz = -33 + i * 5.6, 28 + j * 4.2
+            if dist_to(river, cx, cz) < RIVER_W + 3.5:
+                continue
+            paddy(cx, cz, 5.0, 3.6, 0.05)
+            OCC.append((cx, cz, 3.4))
+    for x, z, n, sp in ((-56, 22, 14, 1.6), (-34, 34, 10, 1.4), (-58, 2, 10, 1.3)):
+        bamboo_grove(x, z, n=n, spread=sp)
+        OCC.append((x, z, sp + 0.6))
+    for x, z in ((-41, 13.5), (-47, 14), (-40, 24)):
+        maple(x, z, 1.1)
+        OCC.append((x, z, 1.4))
 
-    # Tanuki's Market: an old market street. Town houses face each other across the stone-paved road, with
-    # noren, red lanterns and signs; vegetables, rice bales and barrels out front; a tea house's red parasol
-    # and a well in a little square; and the clay tanuki at Tanuki's own shop.
+    # ---------------- Tanuki's Market: a long stone-paved street, two rows of town houses each side.
     houses = []
-    for k, t in enumerate((0.25, 0.29, 0.33, 0.37, 0.41)):
-        (rx, rz), i = at_t(road, t)
+    for k, (x0, z0) in enumerate(MARKET[::13]):
+        i = MARKET.index((x0, z0))
+        a, b = MARKET[max(0, i - 2)], MARKET[min(len(MARKET) - 1, i + 2)]
+        hd = math.atan2(b[1] - a[1], b[0] - a[0])
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (1, -1):
+            for row, off in ((0, 2.75), (1, 6.4)):
+                bx, bz = x0 + nx * side * off, z0 + nz * side * off
+                if dist_to(river, bx, bz) < RIVER_W + 3.0 or dist_to(road, bx, bz) < off - 0.4:
+                    continue
+                if any(math.hypot(bx - hx2, bz - hz2) < 3.4 for hx2, hz2 in houses):
+                    continue
+                houses.append((bx, bz))
+                th = facing(-nx * side, -nz * side)
+                if row == 0 and side == -1 and k == 4:
+                    nodate(*local(bx, bz, th, -0.4, 0.6), th)
+                    well(*local(bx, bz, th, 0.9, -0.6))
+                    OCC.append((bx, bz, 2.0))
+                    continue
+                machiya(bx, bz, th, w=2.5 + (k % 2) * 0.3, shop=row == 0)
+                OCC.append((bx, bz, 2.2))
+                if row:
+                    continue
+                gx, gz = local(bx, bz, th, 0.95, 1.55)
+                if k == 3 and side == 1:
+                    shigaraki_tanuki(*local(bx, bz, th, -0.95, 1.5), th, 1.1)
+                    engidai(gx, gz, th)
+                elif (k + side) % 3 == 0:
+                    tawara_stack(gx, gz, th)
+                elif (k + side) % 3 == 1:
+                    engidai(gx, gz, th)
+                else:
+                    taru(gx, gz)
+                    taru(*local(bx, bz, th, 1.0, 1.85))
+                if k % 2 == 0:
+                    nobori(*local(bx, bz, th, -1.35, 1.6), th, ("nobori_red", "nobori_indigo", "nobori_white")[k % 3])
+    for x, z, th in ((-8, -5.2, 0.2), (2, 3.6, 2.9)):
+        cart(x, z, th)
+
+    # ---------------- Inari Shrine: a tunnel of a thousand torii up the hill, the hall, foxes and lanterns.
+    for k in range(int(len(road) * 0.12)):
+        i = int(len(road) * 0.43) + k * 2
+        if i >= len(road) or road[i][1] < -15.0 and road[i][0] > 19:
+            break
+        x, z = road[i]
+        if not (9 <= x <= 20 and -16 <= z <= -3):
+            continue
+        torii(x, z, heading(road, i) + math.pi / 2, s=0.95)
+    sx, sz = 22.5, -24.5
+    th = facing(0, 1)
+    shrine_hall(sx, sz, th)
+    OCC.append((sx, sz, 4.5))
+    for side in (-1, 1):
+        fx, fz = sx + side * 2.6, sz + 4.6
+        box("pedestal", "stone", (0.6, 0.6, 0.7), (fx, fz, height(fx, fz) + 0.35))
+        cylinder("fox", "cloth", 0.22, 0.6, (fx, fz, height(fx, fz) + 0.7), segs=10, r2=0.13)
+        blob("fox_head", "cloth", 0.19, (fx, fz, height(fx, fz) + 1.38))
+        cylinder("fox_bib", "torii", 0.2, 0.1, (fx, fz, height(fx, fz) + 1.18), segs=10)
+        for k in range(4):
+            toro(sx + side * (3.6 + k * 0.0), sz + 7.0 + k * 2.4, 1.15)
+            OCC.append((sx + side * 3.6, sz + 7.0 + k * 2.4, 0.6))
+    sacred_tree(sx + 7.0, sz + 1.0)
+    OCC.append((sx + 7.0, sz + 1.0, 3.0))
+    shrine_office = (29.5, -18.5)
+    machiya(*shrine_office, facing(-0.4, 1), w=3.0, shop=False)
+    OCC.append((*shrine_office, 2.4))
+    stone_wall((sx - 6, sz - 3), (sx + 6, sz - 3))
+    for x, z in ((sx - 9, sz - 2), (sx - 11, sz + 3), (sx + 10, sz - 3), (sx + 12, sz + 4)):
+        cedar(x, z, 1.4)
+        OCC.append((x, z, 1.4))
+
+    # ---------------- Night Festival: stalls both sides of the street, lantern lines across it, the tower.
+    fest = [p for p in road if 33 <= p[0] <= 50]
+    for k, (x0, z0) in enumerate(fest[::9]):
+        i = road.index((x0, z0))
         hd = heading(road, i)
         nx, nz = -math.sin(hd), math.cos(hd)
         for side in (1, -1):
-            bx, bz = rx + nx * side * 2.75, rz + nz * side * 2.75
-            if dist_to(river, bx, bz) < RIVER_W + 2.6:
-                continue
-            if any(math.hypot(bx - hx2, bz - hz2) < 3.7 for hx2, hz2 in houses):
-                continue
-            houses.append((bx, bz))
+            bx, bz = x0 + nx * side * 2.3, z0 + nz * side * 2.3
             th = facing(-nx * side, -nz * side)
-            if t == 0.37 and side == -1:  # the tea house square instead of a house
-                nodate(*local(bx, bz, th, -0.4, 0.6), th)
-                well(*local(bx, bz, th, 0.9, -0.6))
-                OCC.append((bx, bz, 1.8))
-                continue
-            machiya(bx, bz, th)
-            OCC.append((bx, bz, 2.0))
-            gx, gz = local(bx, bz, th, 0.95, 1.55)
-            if t == 0.33 and side == 1:  # Tanuki's shop
-                shigaraki_tanuki(*local(bx, bz, th, -0.95, 1.5), th, 1.1)
-                engidai(gx, gz, th)
-            elif (k + (side > 0)) % 3 == 0:
-                tawara_stack(gx, gz, th)
-            elif (k + (side > 0)) % 3 == 1:
-                engidai(gx, gz, th)
-            else:
-                taru(gx, gz)
-                taru(*local(bx, bz, th, 1.0, 1.85))
+            yatai(bx, bz, th, ("indigo", "nobori_red", "nobori_white")[(k + side) % 3],
+                  ("fruit_red", "fruit_orange", "chochin")[k % 3])
+            OCC.append((bx, bz, 1.6))
+        if k % 2 == 0:
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.6)
+        bx, bz = x0 + nx * 6.5, z0 + nz * 6.5
+        if k % 2 and dist_to(road, bx, bz) > 5.0:
+            machiya(bx, bz, facing(-nx, -nz), shop=False)
+            OCC.append((bx, bz, 2.2))
+    yagura(41.0, -7.5)
+    OCC.append((41.0, -7.5, 2.0))
+    for k in range(8):
+        a = k / 8 * 2 * math.pi
+        lx, lz = 41.0 + math.cos(a) * 3.2, -7.5 + math.sin(a) * 3.2
+        cylinder("pole", "wood_dark", 0.05, 2.2, (lx, lz, height(lx, lz)), segs=6, smooth=False)
+        chochin_red(lx, lz, height(lx, lz) + 2.0, 1.2)
 
-    # Inari Shrine: a row of torii up the road and a shrine.
-    for t in (0.47, 0.51, 0.55):
-        (x, z), i = at_t(road, t)
-        torii(x, z, heading(road, i) + math.pi / 2)
-    sx, sz = 6.5, -10.5
-    box("shrine_base", "stone", (4.0, 3.0, 0.4), (sx, sz, height(sx, sz) + 0.1), bevel=0.05)
-    box("shrine", "wall", (3.0, 2.2, 1.6), (sx, sz, height(sx, sz) + 1.1), bevel=0.04)
-    gable_roof("shrine_roof", "roof_red", 3.0, 2.2, 1.0, (sx, sz, height(sx, sz) + 1.9), overhang=0.6)
-    for side in (-1, 1):  # fox statues
-        fx, fz = sx + side * 1.6, sz + 2.2
-        box("pedestal", "stone", (0.5, 0.5, 0.5), (fx, fz, height(fx, fz) + 0.25))
-        cylinder("fox", "cloth", 0.2, 0.55, (fx, fz, height(fx, fz) + 0.5), segs=10, r2=0.12)
-        blob("fox_head", "cloth", 0.17, (fx, fz, height(fx, fz) + 1.12))
-
-    # Night Festival: lantern lines over the road, game stalls and the dance tower.
-    for a, b in (((14.0, -1.5), (16.5, 3.2)), ((17.5, -0.8), (20.0, 3.6))):
-        lantern_line(a, b)
-    stall(15.0, 4.6, 0.0, "awning_red", ("lantern",))
-    stall(19.5, 5.0, 0.0, "awning_blue", ("fruit_orange",))
-    yagura(18.0, -4.2)
-
-    # The gate at the end of the road.
-    (gx, gz), i = at_t(road, 0.985)
+    # ---------------- The gate: a checkpoint, its walls and the guard house.
+    (gx, gz), i = at_t(road, 0.975)
     checkpoint_gate(gx, gz, heading(road, i))
+    hd = heading(road, i)
+    for side in (-1, 1):
+        a = (gx - math.sin(hd) * side * 4.0, gz + math.cos(hd) * side * 4.0)
+        b = (gx - math.sin(hd) * side * 12.0, gz + math.cos(hd) * side * 12.0)
+        stone_wall(a, b, 1.0)
+    guard_house(gx - 3.5, gz - 5.0, facing(0, 1))
+    OCC.extend([(gx, gz, 4.0), (gx - 3.5, gz - 5.0, 2.0)])
 
-    # Where the road crosses the river: a little arched bridge.
+    # ---------------- The bridge where the road crosses the river.
     best = (1e9, None)
     for k, (x, z) in enumerate(road):
         d = dist_to(river, x, z)
@@ -923,37 +1159,48 @@ def dress():
         bridge(x, z, heading(road, best[1]))
         BRIDGE.append((x, z))
 
-    # Trees, bushes and rocks, kept off the road, the river and the towns.
+    # ---------------- Cherry trees along the river, forests on the hills, bushes and rocks.
     def clear(x, z, r):
-        if dist_to(road, x, z) < 1.6 + r or dist_to(river, x, z) < RIVER_W + 1.0 + r:
+        if dist_to(road, x, z) < 1.7 + r or dist_to(river, x, z) < RIVER_W + 0.9 + r:
             return False
-        if math.hypot(x - px, z - pz) < pond_r + 1.0 + r:
+        if pond_dist(x, z) < 1.2 + r:
             return False
-        for t in towns.values():
-            if math.hypot(x - t["at"][0], z - t["at"][1]) < 3.2:
-                return False
         for ox, oz, orr in OCC:
             if math.hypot(x - ox, z - oz) < orr + r:
                 return False
         return True
 
-    placed = 0
-    tries = 0
-    while placed < 70 and tries < 3000:
+    for k, (x, z) in enumerate(river[::7]):  # a cherry walk on both banks
+        i = river.index((x, z))
+        a, b = river[max(0, i - 1)], river[min(len(river) - 1, i + 1)]
+        h_ = math.atan2(b[1] - a[1], b[0] - a[0])
+        for side in (-1, 1):
+            cx, cz = x - math.sin(h_) * side * (RIVER_W + 2.6), z + math.cos(h_) * side * (RIVER_W + 2.6)
+            if X0 + 1 < cx < X1 - 1 and Z0 + 1 < cz < Z1 - 1 and clear(cx, cz, 0.8):
+                cherry(cx, cz, random.uniform(0.95, 1.2))
+                OCC.append((cx, cz, 1.0))
+
+    placed, tries = 0, 0
+    while placed < 260 and tries < 9000:
         tries += 1
         x, z = random.uniform(X0 + 1, X1 - 1), random.uniform(Z0 + 1, Z1 - 1)
         if not clear(x, z, 0.8):
             continue
-        back = z < Z0 + 9
-        r = random.random()
-        if back and r < 0.55:
-            pine(x, z, random.uniform(0.9, 1.4))
-        elif r < 0.55:
-            cherry(x, z, random.uniform(0.8, 1.15))
-        elif r < 0.8:
+        back = z < Z0 + 16
+        rr = random.random()
+        if back:
+            (cedar if rr < 0.5 else pine)(x, z, random.uniform(1.0, 1.6))
+        elif rr < 0.3:
+            cherry(x, z, random.uniform(0.85, 1.15))
+        elif rr < 0.5:
+            maple(x, z, random.uniform(0.8, 1.1))
+        elif rr < 0.62:
+            pine(x, z, random.uniform(0.9, 1.3))
+        elif rr < 0.85:
             bush(x, z, random.uniform(0.8, 1.3))
         else:
-            rock(x, z, random.uniform(0.7, 1.2))
+            mossy_rock(x, z, random.uniform(0.8, 1.4))
+        OCC.append((x, z, 0.9))
         placed += 1
 
 

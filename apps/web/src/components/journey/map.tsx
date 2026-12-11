@@ -4,6 +4,7 @@ import { Check, Lock, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
@@ -119,13 +120,20 @@ export function JourneyMap({
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 28, bottom: -28, near: 1, far: 100 });
+    // The shadow covers the area around where you look, and moves with it (the region is too big for one).
+    Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 });
+    const SUN_OFFSET = new THREE.Vector3(-24, 26, 18);
+    scene.add(sun.target);
+    const aimSun = (at: THREE.Vector3) => {
+      sun.target.position.copy(at);
+      sun.position.copy(at).add(SUN_OFFSET);
+    };
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
     sun.shadow.radius = 3; // soft edges
     scene.add(sun);
 
-    new GLTFLoader().load(`/world/${regionId}.glb`, (gltf) => {
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`/world/${regionId}.glb`, (gltf) => {
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -339,6 +347,7 @@ export function JourneyMap({
         look.lerp(road.getPointAt(ahead).add(new THREE.Vector3(0, EYE - 0.75, 0)), 1 - Math.exp(-dt * 2.5));
         camera.position.copy(eye);
         camera.lookAt(look);
+        aimSun(look);
         scenery.update(dt, eye, now / 1000);
         if (kappa) {
           // The kappa leads: it walks down the middle of the road just ahead, in the centre of the view.
@@ -390,6 +399,7 @@ export function JourneyMap({
       const eye = focus.clone().add(new THREE.Vector3(0, 19 * distance, 24 * distance));
       camera.position.lerp(eye, 1 - Math.exp(-dt * 3));
       camera.lookAt(focus);
+      aimSun(focus);
       finish.render();
 
       // The HTML on top: the kappa, the places and the towns.

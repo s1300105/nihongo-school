@@ -11,6 +11,9 @@ const config: NextConfig = {
       "../../prompts/set.grammar_tags/**",
       "../../schemas/grammar_tags.schema.json",
     ],
+    // Lessons split sentences into word tiles, and the studio analyses texts, with kuromoji's dictionary.
+    "/lesson/**": ["./node_modules/kuromoji/dict/**"],
+    "/studio/**": ["./node_modules/kuromoji/dict/**"],
     // The admin page's "import level data" action reads the bundled CSVs.
     "/admin": ["../../data/levels/*.csv"],
   },

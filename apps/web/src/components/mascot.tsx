@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { preload } from "react-dom";
 import { Alignment, Fit, Layout, RuntimeLoader, useRive, useViewModelInstanceEnum } from "@rive-app/react-webgl2";
 import {
   calmer,
@@ -11,11 +12,14 @@ import {
   KAPPA_MACHINE,
   KAPPA_PROPERTY,
   KAPPA_RIV,
+  KAPPA_STILL,
   KAPPA_WIDTH,
 } from "@/lib/mascot";
 
-// Serve Rive's engine from this site, not from a public CDN.
-RuntimeLoader.setWasmUrl(new URL("@rive-app/webgl2/rive.wasm", import.meta.url).href);
+// Rive's engine, served from this site rather than a public CDN. The path is the same on the server and in
+// the browser, so the server can ask the browser to start fetching it with the page.
+const RIVE_WASM = new URL("@rive-app/webgl2/rive.wasm", import.meta.url).pathname;
+RuntimeLoader.setWasmUrl(RIVE_WASM);
 
 const LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter });
 
@@ -44,20 +48,32 @@ export function Mascot({
   size?: number;
   className?: string;
 }) {
-  // Rive draws in the browser only: the server renders the empty box.
+  // Start fetching the engine and the animation with the page, before any script runs.
+  preload(RIVE_WASM, { as: "fetch", crossOrigin: "anonymous" });
+  preload(KAPPA_RIV, { as: "fetch", crossOrigin: "anonymous" });
+  // Rive draws in the browser only. Until it has drawn, the mascot stands still in a picture.
   const client = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const [ready, setReady] = useState(false);
   return (
     <div
       aria-hidden
-      className={`pointer-events-none shrink-0 select-none ${className}`}
+      className={`pointer-events-none relative shrink-0 select-none ${className}`}
       style={{ width: size, aspectRatio: `${KAPPA_WIDTH} / ${KAPPA_HEIGHT}` }}
     >
-      {client ? <Kappa action={action} once={once} then={then} /> : null}
+      {ready ? null : (
+        // eslint-disable-next-line @next/next/no-img-element -- a small still, shown only while the animation loads
+        <img src={KAPPA_STILL} alt="" draggable={false} className="absolute inset-0 size-full object-contain object-bottom" />
+      )}
+      {client ? (
+        <div className={`absolute inset-0 ${ready ? "" : "opacity-0"}`}>
+          <Kappa action={action} once={once} then={then} onReady={() => setReady(true)} />
+        </div>
+      ) : null}
     </div>
   );
 }
 
-function Kappa({ action, once, then }: { action: KappaAction; once: boolean; then: KappaAction }) {
+function Kappa({ action, once, then, onReady }: { action: KappaAction; once: boolean; then: KappaAction; onReady: () => void }) {
   const reduced = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false);
   // `finished` is the move whose one loop has played; a new move starts it over.
   const [finished, setFinished] = useState<KappaAction | null>(null);
@@ -73,6 +89,8 @@ function Kappa({ action, once, then }: { action: KappaAction; once: boolean; the
     layout: LAYOUT,
     autoplay: true,
     autoBind: true,
+    // Swap the still for the animation once its first frames are on the canvas.
+    onLoad: () => requestAnimationFrame(() => requestAnimationFrame(onReady)),
   });
   const { setValue } = useViewModelInstanceEnum(KAPPA_PROPERTY, rive?.viewModelInstance);
 

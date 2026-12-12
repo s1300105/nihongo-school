@@ -1,0 +1,721 @@
+id,written,reading,pos,meaning_en,tier,source,note,jmdict_seq
+V0001,会う,あう,verb,to meet,use,jlpt5,,1198180
+V0002,青,あお,noun,blue,use,jlpt5,,1381380
+V0003,青い,あおい,i-adjective,blue,use,jlpt5,,1381390
+V0004,赤,あか,noun,red,use,jlpt5,,2013900
+V0005,赤い,あかい,i-adjective,red,use,jlpt5,,1383240
+V0006,明るい,あかるい,i-adjective,bright,use,jlpt5,,1532350
+V0007,秋,あき,adverb,autumn,use,jlpt5,,1332650
+V0008,開く,あく,verb,"to open,  to become open",use,jlpt5,,1586270
+V0009,開ける,あける,verb,to open,use,jlpt5,,1202450
+V0010,あげる,あげる,verb,to give,use,jlpt5,,1352320
+V0011,朝,あさ,adverb,morning,use,jlpt5,,1428280
+V0012,朝御飯,あさごはん,noun,breakfast,use,jlpt5,,1586330
+V0013,あさって,あさって,adverb,day after tomorrow,use,jlpt5,,1584640
+V0014,足,あし,noun,"foot,  leg",use,jlpt5,,1404630
+V0015,明日,あした,adverb,tomorrow,use,jlpt5,,1584660
+V0016,あそこ,あそこ,pronoun,over there,use,jlpt5,,1000320
+V0017,遊ぶ,あそぶ,verb,"to play,  to make a visit",use,jlpt5,,1542160
+V0018,暖かい,あたたかい,i-adjective,warm,use,jlpt5,,1586420
+V0019,頭,あたま,noun,head,use,jlpt5,,1582310
+V0020,新しい,あたらしい,i-adjective,new,use,jlpt5,,1361490
+V0021,あちら,あちら,pronoun,there,use,jlpt5,,1483185
+V0022,暑い,あつい,i-adjective,hot,use,jlpt5,,1343460
+V0023,熱い,あつい,i-adjective,hot to the touch,use,jlpt5,,1467720
+V0024,厚い,あつい,i-adjective,"kind,  deep,  thick",know,jlpt5,,1275320
+V0025,後,あと,noun,afterwards,use,jlpt5,,1269320
+V0026,あなた,あなた,pronoun,you,use,jlpt5,,1223615
+V0027,兄,あに,noun,(humble) older brother,use,jlpt5,,1249900
+V0028,姉,あね,noun,(humble) older sister,use,jlpt5,,1307630
+V0029,あの,あの,interjection,um...,use,jlpt5,,1000430
+V0030,浴びる,あびる,verb,"to bathe,  to shower",use,jlpt5,,1547450
+V0031,危ない,あぶない,i-adjective,dangerous,use,jlpt5,,1218380
+V0032,甘い,あまい,i-adjective,sweet,use,jlpt5,,1213400
+V0033,あまり,あまり,noun,not very,use,jlpt5,,1584930
+V0034,雨,あめ,noun,rain,use,jlpt5,,1171900
+V0035,飴,あめ,noun,candy,know,jlpt5,,1153520
+V0036,洗う,あらう,verb,to wash,use,jlpt5,,1390930
+V0037,ありがとう,ありがとう,interjection,"(conj, exp, int) Thank you",use,jlpt5,,1586820
+V0038,ありがとうございました,ありがとうございました,expression,thank you (for what you did),use,jlpt5,,
+V0039,ありがとうございます,ありがとうございます,expression,thank you (polite),use,jlpt5,,
+V0040,ある,ある,verb,"to be, to have (used for inanimate objects)",use,jlpt5,,1296400
+V0041,歩く,あるく,verb,to walk,use,jlpt5,,1514320
+V0042,あれ,あれ,interjection,that,use,jlpt5,,2847612
+V0043,いい,いい,i-adjective,good,use,jlpt5,,2820690
+V0044,いいえ,いいえ,interjection,no,use,jlpt5,,1583250
+V0045,言う,いう,verb,to say,use,jlpt5,,1587040
+V0046,家,いえ,noun,house,use,jlpt5,,1191730
+V0047,いかが,いかが,adverb,how,use,jlpt5,,2845606
+V0048,行く,いく,verb,to go,use,jlpt5,,1578850
+V0049,いくつ,いくつ,adverb,"how many?, how old?",use,jlpt5,,1219960
+V0050,いくら,いくら,adverb,how much?,use,jlpt5,,1219980
+V0051,池,いけ,noun,pond,use,jlpt5,,1421700
+V0052,医者,いしゃ,noun,medical doctor,use,jlpt5,,1159980
+V0053,いす,いす,noun,chair,use,jlpt5,,1157070
+V0054,忙しい,いそがしい,i-adjective,"busy,  irritated",use,jlpt5,,1519290
+V0055,痛い,いたい,i-adjective,painful,use,jlpt5,,1432680
+V0056,いただきます,いただきます,expression,expression of gratitude before meals,use,jlpt5,,1410800
+V0057,一,いち,prefix,one,use,jlpt5,,1160790
+V0058,一日,いちにち,adverb,"1. one day,  2. first of month",use,jlpt5,,1576260
+V0059,一人,ひとり,noun,one person,use,jlpt5,,1576150
+V0060,いちばん,いちばん,noun,"best,  first",use,jlpt5,,1165970
+V0061,おととい,おととい,adverb,day before yesterday,know,jlpt5,,1576050
+V0062,おととし,おととし,adverb,year before last,know,jlpt5,,1576060
+V0063,一緒,いっしょ,noun,together,use,jlpt5,,1163400
+V0064,いってきます,いってきます,expression,I'm off (said when leaving home),use,jlpt5,,
+V0065,いってらっしゃい,いってらっしゃい,interjection,,use,jlpt5,,2088750
+V0066,いつ,いつ,pronoun,when,use,jlpt5,,1188760
+V0067,五日,いつか,noun,"five days,  fifth day",use,jlpt5,,1268570
+V0068,五つ,いつつ,numeric,five,use,jlpt5,,1268070
+V0069,いつも,いつも,adverb,always,use,jlpt5,,1188890
+V0070,犬,いぬ,noun,dog,use,jlpt5,,1258330
+V0071,今,いま,adverb,now,use,jlpt5,,1288850
+V0072,まだ,まだ,adverb,"as yet,  hitherto,  not yet (neg)",use,jlpt5,,1527110
+V0073,意味,いみ,noun,meaning,use,jlpt5,,1156800
+V0074,妹,いもうと,noun,(humble) younger sister,use,jlpt5,,1524590
+V0075,嫌,いや,na-adjective,unpleasant,use,jlpt5,,1587610
+V0076,入口,いりくち,noun,"entrance,  gate,  approach,  mouth",use,jlpt5,,1582820
+V0077,いる,いる,verb,"to be,  to have (used for people and animals)",use,jlpt5,,1577980
+V0078,いる,いる,verb,to need,use,jlpt5,,1546640
+V0079,入れる,いれる,verb,to put in,use,jlpt5,,1465610
+V0080,色,いろ,noun,colour,use,jlpt5,,1357600
+V0081,いろいろ,いろいろ,na-adjective,various,use,jlpt5,,1587850
+V0082,上,うえ,noun,on top of,use,jlpt5,,1352130
+V0083,魚,さかな,noun,fish,use,jlpt5,,1578010
+V0084,後ろ,うしろ,noun,behind,use,jlpt5,,1269410
+V0085,薄い,うすい,i-adjective,"thin, weak",know,jlpt5,,1475480
+V0086,歌,うた,noun,song,use,jlpt5,,1193180
+V0087,歌う,うたう,verb,to sing,use,jlpt5,,1588120
+V0088,生まれる,うまれる,verb,to be born,use,jlpt5,,1378690
+V0089,海,うみ,noun,sea,use,jlpt5,,1201190
+V0090,売る,うる,verb,to sell,use,jlpt5,,1473950
+V0091,うるさい,うるさい,i-adjective,"noisy,  annoying",know,jlpt5,,1481920
+V0092,上着,うわぎ,noun,jacket,know,jlpt5,,1580340
+V0093,絵,え,noun,picture,use,jlpt5,,1202270
+V0094,映画,えいが,noun,movie,use,jlpt5,,1173720
+V0095,映画館,えいがかん,noun,cinema,know,jlpt5,,1173750
+V0096,英語,えいご,noun,English language,use,jlpt5,,1174420
+V0097,ええ,ええ,interjection,yes,use,jlpt5,,1001140
+V0098,駅,えき,noun,station,use,jlpt5,,1175140
+V0099,鉛筆,えんぴつ,noun,pencil,know,jlpt5,,1178590
+V0100,おいしい,おいしい,i-adjective,delicious,use,jlpt5,,1486650
+V0101,黄色,きいろ,na-adjective,yellow,use,jlpt5,,1576760
+V0102,多い,おおい,i-adjective,many,use,jlpt5,,1407460
+V0103,大きい,おおきい,i-adjective,big,use,jlpt5,,1588880
+V0104,大きな,おおきな,pre-noun adjectival,big,know,jlpt5,,1412890
+V0105,大勢,おおぜい,noun,great number of people,know,jlpt5,,1414220
+V0106,お母さん,おかあさん,noun,(honorable) mother,use,jlpt5,,1002650
+V0107,おかえりなさい,おかえりなさい,expression,welcome home,use,jlpt5,,
+V0108,お菓子,おかし,noun,"sweets,  candy",use,jlpt5,,1001710
+V0109,お金,おかね,noun,money,use,jlpt5,,1001820
+V0110,起きる,おきる,verb,to get up,use,jlpt5,,1223640
+V0111,置く,おく,verb,to put,use,jlpt5,,1421850
+V0112,奥さん,おくさん,noun,(honorable) wife,use,jlpt5,,1179330
+V0113,お酒,おさけ,noun,"alcohol,  rice wine",use,jlpt5,,1329015
+V0114,お皿,おさら,noun,"plate,  dish",know,jlpt5,,1299685
+V0115,教える,おしえる,verb,"to teach,  to tell",use,jlpt5,,1236900
+V0116,おじいさん,おじいさん,noun,"grandfather,  male senior citizen",use,jlpt5,,1002320
+V0117,おじさん,おじさん,noun,"uncle,  middle aged gentleman",use,jlpt5,,2261490
+V0118,押す,おす,verb,"to push,  to stamp something",use,jlpt5,,1180470
+V0119,遅い,おそい,i-adjective,"late,  slow",use,jlpt5,,1421970
+V0120,お茶,おちゃ,noun,green tea,use,jlpt5,,1002430
+V0121,お手洗い,おてあらい,noun,bathroom,use,jlpt5,,1002100
+V0122,お父さん,おとうさん,noun,(honorable) father,use,jlpt5,,1002590
+V0123,弟,おとうと,noun,younger brother,use,jlpt5,,1581930
+V0124,男,おとこ,noun,Man,use,jlpt5,,1419990
+V0125,男の子,おとこのこ,noun,Boy,use,jlpt5,,1420010
+V0126,大人,おとな,na-adjective,Adult,use,jlpt5,,1414170
+V0127,おなか,おなか,noun,stomach,use,jlpt5,,1002610
+V0128,同じ,おなじ,na-adjective,same,use,jlpt5,,1451750
+V0129,お兄さん,おにいさん,noun,(honorable) older brother,use,jlpt5,,1001830
+V0130,お姉さん,おねえさん,noun,(honorable) older sister,use,jlpt5,,1001990
+V0131,おねがいします,おねがいします,expression,please,use,jlpt5,,1001720
+V0132,おはよう,おはよう,interjection,(abbr) Good morning,use,jlpt5,,1612820
+V0133,おはようございます,おはようございます,expression,good morning (polite),use,jlpt5,,
+V0134,おばあさん,おばあさん,noun,"grandmother,  female senior-citizen",use,jlpt5,,1002330
+V0135,おばさん,おばさん,noun,Aunt,use,jlpt5,,2261500
+V0136,お風呂,おふろ,noun,Bath,use,jlpt5,,2220600
+V0137,お弁当,おべんとう,noun,boxed lunch,use,jlpt5,,1513065
+V0138,覚える,おぼえる,verb,to remember,use,jlpt5,,1206050
+V0139,おまわりさん,おまわりさん,noun,friendly term for policeman,know,jlpt5,,1002120
+V0140,重い,おもい,i-adjective,Heavy,use,jlpt5,,1335750
+V0141,おもしろい,おもしろい,i-adjective,Interesting,use,jlpt5,,1533580
+V0142,おやすみなさい,おやすみなさい,expression,good night,use,jlpt5,,
+V0143,泳ぐ,およぐ,verb,to swim,use,jlpt5,,1174340
+V0144,降りる,おりる,verb,"to get off,  to descend",use,jlpt5,,1589500
+V0145,終わる,おわる,verb,to finish,use,jlpt5,,1589600
+V0146,音楽,おんがく,noun,Music,use,jlpt5,,1183720
+V0147,女,おんな,noun,Woman,use,jlpt5,,1344930
+V0148,女の子,おんなのこ,noun,Girl,use,jlpt5,,1344970
+V0149,会社,かいしゃ,noun,Company,use,jlpt5,,1198550
+V0150,階段,かいだん,noun,Stairs,use,jlpt5,,1203090
+V0151,買い物,かいもの,noun,Shopping,use,jlpt5,,1589730
+V0152,買う,かう,verb,to buy,use,jlpt5,,1473740
+V0153,返す,かえす,verb,to return something,use,jlpt5,,1512130
+V0154,帰る,かえる,verb,to go back,use,jlpt5,,1221270
+V0155,かかる,かかる,verb,to take time or money,use,jlpt5,,1207590
+V0156,鍵,かぎ,noun,Key,know,jlpt5,,1260490
+V0157,書く,かく,verb,to write,use,jlpt5,,1343950
+V0158,かける,かける,verb,to call by phone,use,jlpt5,,1207610
+V0159,傘,かさ,noun,Umbrella,use,jlpt5,,1301940
+V0160,貸す,かす,verb,to lend,use,jlpt5,,1411160
+V0161,風,かぜ,noun,Wind,use,jlpt5,,1499720
+V0162,風邪,かぜ,noun,a cold,use,jlpt5,,1583720
+V0163,家族,かぞく,noun,Family,use,jlpt5,,1192150
+V0164,方,かた,noun,"person,  way of doing",know,jlpt5,,1516925
+V0165,家庭,かてい,noun,Household,know,jlpt5,,1192280
+V0166,角,かど,noun,a corner,use,jlpt5,,1206110
+V0167,門,もん,noun,gate,know,jlpt5,,1584800
+V0168,かばん,かばん,noun,"bag,  basket",use,jlpt5,,1208910
+V0169,花瓶,かびん,noun,a vase,know,jlpt5,,1194870
+V0170,紙,かみ,noun,paper,know,jlpt5,,1311530
+V0171,火曜日,かようび,adverb,Tuesday,use,jlpt5,,1194290
+V0172,辛い,からい,i-adjective,Spicy,use,jlpt5,,1365850
+V0173,体,からだ,noun,Body,use,jlpt5,,1409140
+V0174,借りる,かりる,verb,to borrow,use,jlpt5,,1323560
+V0175,軽い,かるい,i-adjective,Light,use,jlpt5,,1252560
+V0176,川,かわ,noun,River,use,jlpt5,,1390020
+V0177,かわいい,かわいい,i-adjective,Cute,use,jlpt5,,1577200
+V0178,漢字,かんじ,noun,Chinese character,use,jlpt5,,1213170
+V0179,外国,がいこく,noun,foreign country,use,jlpt5,,1203620
+V0180,外国人,がいこくじん,noun,Foreigner,use,jlpt5,,1203650
+V0181,学生,がくせい,noun,Student,use,jlpt5,,1206900
+V0182,学校,がっこう,noun,School,use,jlpt5,,1206730
+V0183,木,き,noun,"tree,  wood",use,jlpt5,,1534520
+V0184,黄色い,きいろい,i-adjective,yellow,use,jlpt5,,1182030
+V0185,消える,きえる,verb,to disappear,know,jlpt5,,1350040
+V0186,聞く,きく,verb,"to hear,  to listen to,  to ask",use,jlpt5,,1591110
+V0187,北,きた,noun,North,know,jlpt5,,1520670
+V0188,汚い,きたない,i-adjective,Dirty,know,jlpt5,,1178940
+V0189,喫茶店,きっさてん,noun,coffee lounge,use,jlpt5,,1226440
+V0190,切手,きって,noun,postage stamp,know,jlpt5,,1385070
+V0191,切符,きっぷ,noun,Ticket,use,jlpt5,,1385170
+V0192,昨日,きのう,adverb,Yesterday,use,jlpt5,,1579260
+V0193,九,きゅう,numeric,Nine,use,jlpt5,,1578150
+V0194,今日,きょう,adverb,Today,use,jlpt5,,1579110
+V0195,教室,きょうしつ,noun,Classroom,know,jlpt5,,1237150
+V0196,兄弟,きょうだい,noun,(humble) siblings,use,jlpt5,,1249960
+V0197,去年,きょねん,adverb,last year,use,jlpt5,,1231690
+V0198,嫌い,きらい,na-adjective,Hate,use,jlpt5,,1257240
+V0199,切る,きる,verb,to cut,use,jlpt5,,1384830
+V0200,着る,きる,verb,to put on from the shoulders down,use,jlpt5,,1423000
+V0201,きれい,きれい,na-adjective,"pretty,  clean",use,jlpt5,,1591900
+V0202,金曜日,きんようび,adverb,Friday,use,jlpt5,,1243320
+V0203,牛肉,ぎゅうにく,noun,Beef,know,jlpt5,,1231580
+V0204,牛乳,ぎゅうにゅう,noun,Milk,use,jlpt5,,1231590
+V0205,銀行,ぎんこう,noun,Bank,know,jlpt5,,1243490
+V0206,薬,くすり,noun,medicine,use,jlpt5,,1538160
+V0207,ください,ください,expression,Please,use,jlpt5,,1184270
+V0208,果物,くだもの,noun,Fruit,use,jlpt5,,1193060
+V0209,口,くち,noun,"mouth,  opening",use,jlpt5,,1275640
+V0210,靴,くつ,noun,Shoes,use,jlpt5,,1246700
+V0211,靴下,くつした,noun,Socks,know,jlpt5,,1246740
+V0212,国,くに,noun,Country,use,jlpt5,,1592250
+V0213,曇り,くもり,noun,cloudy weather,use,jlpt5,,1592340
+V0214,曇る,くもる,verb,"to become cloudy,  to become dim",know,jlpt5,,1457560
+V0215,暗い,くらい,i-adjective,Gloomy,use,jlpt5,,1154330
+V0216,来る,くる,verb,to come,use,jlpt5,,1547720
+V0217,車,くるま,noun,"car,  vehicle",use,jlpt5,,1323080
+V0218,黒,くろ,noun,Black,use,jlpt5,,1287410
+V0219,黒い,くろい,i-adjective,black,use,jlpt5,,1287420
+V0220,警官,けいかん,noun,policeman,know,jlpt5,,1252330
+V0221,今朝,けさ,adverb,this morning,use,jlpt5,,1579100
+V0222,消す,けす,verb,"to erase,  to turn off power",use,jlpt5,,1350110
+V0223,結構,けっこう,na-adjective,"splendid,  enough",know,jlpt5,,1254760
+V0224,結婚,けっこん,noun,Marriage,know,jlpt5,,1254790
+V0225,月曜日,げつようび,adverb,Monday,use,jlpt5,,1255890
+V0226,玄関,げんかん,noun,entry hall,know,jlpt5,,1263400
+V0227,元気,げんき,na-adjective,"health,  vitality",use,jlpt5,,1260720
+V0228,公園,こうえん,noun,Park,use,jlpt5,,1273270
+V0229,交差点,こうさてん,noun,intersection,know,jlpt5,,1592970
+V0230,紅茶,こうちゃ,noun,black tea,use,jlpt5,,1280770
+V0231,交番,こうばん,noun,police box,know,jlpt5,,1272500
+V0232,声,こえ,noun,Voice,use,jlpt5,,1380440
+V0233,ここ,ここ,pronoun,Here,use,jlpt5,,1288810
+V0234,九日,ここのか,noun,"nine days,  ninth day",use,jlpt5,,1243850
+V0235,九つ,ここのつ,numeric,Nine,use,jlpt5,,1243600
+V0236,答える,こたえる,verb,to answer,know,jlpt5,,1449540
+V0237,こちら,こちら,pronoun,this person or way,use,jlpt5,,1004500
+V0238,今年,ことし,adverb,this year,use,jlpt5,,1579130
+V0239,言葉,ことば,noun,"word,  language",use,jlpt5,,1264540
+V0240,子供,こども,noun,Child,use,jlpt5,,1307850
+V0241,この,この,pre-noun adjectival,This,use,jlpt5,,1582920
+V0242,困る,こまる,verb,to be worried,use,jlpt5,,1289590
+V0243,これ,これ,interjection,This,use,jlpt5,,2216120
+V0244,今月,こんげつ,adverb,this month,use,jlpt5,,1289100
+V0245,今週,こんしゅう,adverb,this week,use,jlpt5,,1289220
+V0246,こんな,こんな,pre-noun adjectival,Such,use,jlpt5,,1004880
+V0247,こんにちは,こんにちは,interjection,"hello, good day (daytime greeting,  id)",use,jlpt5,,1289400
+V0248,今晩,こんばん,adverb,this evening,use,jlpt5,,1289470
+V0249,こんばんは,こんばんは,interjection,good evening,use,jlpt5,,1289480
+V0250,五,ご,numeric,Five,use,jlpt5,,1268060
+V0251,午後,ごご,adverb,afternoon,use,jlpt5,,1268990
+V0252,午前,ごぜん,adverb,morning,use,jlpt5,,1269060
+V0253,ごちそうさまでした,ごちそうさまでした,expression,(said after eating),use,jlpt5,,
+V0254,御飯,ごはん,noun,"cooked rice,  meal",use,jlpt5,,1270590
+V0255,ごめんなさい,ごめんなさい,expression,"I beg your pardon, excuse me",use,jlpt5,,1270680
+V0256,さあ,さあ,interjection,well…,know,jlpt5,,1005110
+V0257,財布,さいふ,noun,Wallet,use,jlpt5,,1296970
+V0258,先,さき,noun,"the future,  previous",know,jlpt5,,1387210
+V0259,咲く,さく,verb,to bloom,use,jlpt5,,1297210
+V0260,作文,さくぶん,noun,"composition,  writing",know,jlpt5,,1297960
+V0261,差す,さす,verb,"to stretch out hands,  to raise an umbrella",know,jlpt5,,1291330
+V0262,砂糖,さとう,noun,Sugar,know,jlpt5,,1291600
+V0263,寒い,さむい,i-adjective,Cold,use,jlpt5,,1210360
+V0264,さようなら,さようなら,interjection,good-bye,use,jlpt5,,1291050
+V0265,さ来年,さらいねん,adverb,year after next,know,jlpt5,,1293660
+V0266,三,さん,numeric,Three,use,jlpt5,,1579350
+V0267,散歩,さんぽ,noun,to stroll,use,jlpt5,,1303620
+V0268,雑誌,ざっし,noun,Magazine,know,jlpt5,,1299400
+V0269,四,よん,numeric,Four,use,jlpt5,,1579470
+V0270,塩,しお,noun,Salt,know,jlpt5,,1576630
+V0271,しかし,しかし,conjunction,However,know,jlpt5,,1505990
+V0272,仕事,しごと,noun,Job,use,jlpt5,,1304970
+V0273,静か,しずか,na-adjective,Quiet,use,jlpt5,,1381820
+V0274,下,した,noun,Below,use,jlpt5,,1184140
+V0275,七,なな,numeric,Seven,use,jlpt5,,1319210
+V0276,質問,しつもん,noun,Question,use,jlpt5,,1320760
+V0277,しつれいします,しつれいします,expression,excuse me (entering or leaving),use,jlpt5,,
+V0278,死ぬ,しぬ,verb,to die,know,jlpt5,,1310730
+V0279,閉まる,しまる,verb,"to close,  to be closed",use,jlpt5,,1436560
+V0280,閉める,しめる,verb,to close something,use,jlpt5,,1508590
+V0281,締める,しめる,verb,to tie,know,jlpt5,,1436570
+V0282,写真,しゃしん,noun,photograph,use,jlpt5,,1321900
+V0283,宿題,しゅくだい,noun,homework,know,jlpt5,,1337270
+V0284,しょうゆ,しょうゆ,noun,soy sauce,use,jlpt5,,1595020
+V0285,食堂,しょくどう,noun,dining hall,know,jlpt5,,1358550
+V0286,知る,しる,verb,to know,use,jlpt5,,1420470
+V0287,白,しろ,noun,White,use,jlpt5,,1474900
+V0288,白い,しろい,i-adjective,White,use,jlpt5,,1474910
+V0289,新聞,しんぶん,noun,newspaper,know,jlpt5,,1362360
+V0290,時間,じかん,noun,Time,use,jlpt5,,1315920
+V0291,辞書,じしょ,noun,Dictionary,know,jlpt5,,1318970
+V0292,自転車,じてんしゃ,noun,Bicycle,use,jlpt5,,1318290
+V0293,自動車,じどうしゃ,noun,Automobile,know,jlpt5,,1318400
+V0294,字引,じびき,noun,Dictionary,skip,jlpt5,古い（辞書と同じ）,1315140
+V0295,自分,じぶん,pronoun,Oneself,use,jlpt5,,1318610
+V0296,じゃ,じゃ,conjunction,well then…,use,jlpt5,,1005900
+V0297,十,じゅう,numeric,Ten,use,jlpt5,,1579840
+V0298,授業,じゅぎょう,noun,"lesson,  class work",know,jlpt5,,1330290
+V0299,上手,じょうず,na-adjective,Skillful,use,jlpt5,,1353320
+V0300,丈夫,じょうぶ,na-adjective,"strong,  durable",know,jlpt5,,1580480
+V0301,水曜日,すいようび,adverb,Wednesday,use,jlpt5,,1372190
+V0302,吸う,すう,verb,"to smoke,  to suck",know,jlpt5,,1228260
+V0303,好き,すき,na-adjective,Likeable,use,jlpt5,,1277450
+V0304,少ない,すくない,i-adjective,a few,use,jlpt5,,1348910
+V0305,すぐに,すぐに,adverb,Instantly,use,jlpt5,,1430620
+V0306,少し,すこし,adverb,Few,use,jlpt5,,1348870
+V0307,涼しい,すずしい,i-adjective,Refreshing,know,jlpt5,,1554370
+V0308,すみません,すみません,interjection,"sorry, excuse me",use,jlpt5,,1295060
+V0309,住む,すむ,verb,to live in,use,jlpt5,,1334040
+V0310,する,する,verb,to do,use,jlpt5,,1157170
+V0311,座る,すわる,verb,to sit,use,jlpt5,,1291800
+V0312,背,せ,noun,"height,  stature",know,jlpt5,,2147990
+V0313,生徒,せいと,noun,Pupil,know,jlpt5,,1379380
+V0314,せっけん,せっけん,noun,soap,know,jlpt5,,1382590
+V0315,背広,せびろ,noun,business suit,skip,jlpt5,古い（今はスーツ）,1472740
+V0316,狭い,せまい,i-adjective,Narrow,know,jlpt5,,1237680
+V0317,千,せん,numeric,Thousand,use,jlpt5,,1388740
+V0318,先月,せんげつ,adverb,last month,use,jlpt5,,1387500
+V0319,先週,せんしゅう,adverb,last week,use,jlpt5,,1387870
+V0320,先生,せんせい,noun,"teacher,  doctor",use,jlpt5,,1387990
+V0321,洗濯,せんたく,noun,Washing,know,jlpt5,,1390980
+V0322,全部,ぜんぶ,adverb,All,use,jlpt5,,1396130
+V0323,そうして,そうして,conjunction,And,skip,jlpt5,そしてと同じ,1612860
+V0324,掃除,そうじ,noun,"to clean,  to sweep",know,jlpt5,,1399790
+V0325,そこ,そこ,pronoun,that place,use,jlpt5,,1006670
+V0326,そして,そして,conjunction,And,use,jlpt5,,1006730
+V0327,そちら,そちら,pronoun,over there,use,jlpt5,,1006780
+V0328,外,そと,noun,Outside,use,jlpt5,,1203250
+V0329,その,その,pre-noun adjectival,That,use,jlpt5,,1006830
+V0330,そば,そば,noun,"near,  beside",use,jlpt5,,1403830
+V0331,空,そら,noun,Sky,use,jlpt5,,1245290
+V0332,それ,それ,interjection,that,use,jlpt5,,2216210
+V0333,それから,それから,expression,after that,use,jlpt5,,1006980
+V0334,それでは,それでは,conjunction,in that situation,know,jlpt5,,1406050
+V0335,大使館,たいしかん,noun,embassy,know,jlpt5,,1413890
+V0336,大切,たいせつ,na-adjective,important,use,jlpt5,,1414340
+V0337,大変,たいへん,adverb,difficult situation,know,jlpt5,,1415000
+V0338,高い,たかい,i-adjective,"tall,  expensive",use,jlpt5,,1283190
+V0339,たくさん,たくさん,na-adjective,many,use,jlpt5,,1415870
+V0340,ただいま,ただいま,expression,I'm home,use,jlpt5,,
+V0341,立つ,たつ,verb,to stand,use,jlpt5,,1597040
+V0342,縦,たて,noun,"length, height",know,jlpt5,,1335640
+V0343,建物,たてもの,noun,building,use,jlpt5,,1257540
+V0344,楽しい,たのしい,i-adjective,enjoyable,use,jlpt5,,1207240
+V0345,頼む,たのむ,verb,to ask,know,jlpt5,,1548370
+V0346,たばこ,たばこ,noun,"tobacco, cigarettes",know,jlpt5,,1597150
+V0347,多分,たぶん,adverb,probably,use,jlpt5,,1407980
+V0348,食べ物,たべもの,noun,food,use,jlpt5,,1358340
+V0349,食べる,たべる,verb,to eat,use,jlpt5,,1358280
+V0350,卵,たまご,noun,egg,use,jlpt5,,1549140
+V0351,誕生日,たんじょうび,noun,birthday,use,jlpt5,,1419110
+V0352,大学,だいがく,noun,university,use,jlpt5,,1413240
+V0353,大丈夫,だいじょうぶ,na-adjective,all right,use,jlpt5,,1414150
+V0354,大好き,だいすき,na-adjective,to be very likeable,use,jlpt5,,1413660
+V0355,台所,だいどころ,noun,kitchen,use,jlpt5,,1412640
+V0356,出す,だす,verb,to put out,use,jlpt5,,1338180
+V0357,誰,だれ,pronoun,who,use,jlpt5,,1416830
+V0358,誰か,だれか,pronoun,somebody,use,jlpt5,,1416840
+V0359,だんだん,だんだん,interjection,gradually,know,jlpt5,,2546180
+V0360,小さい,ちいさい,i-adjective,little,use,jlpt5,,1347750
+V0361,小さな,ちいさな,pre-noun adjectival,little,know,jlpt5,,2136180
+V0362,近い,ちかい,i-adjective,near,use,jlpt5,,1242130
+V0363,近く,ちかく,adverb,near,use,jlpt5,,1242160
+V0364,地下鉄,ちかてつ,noun,underground train,know,jlpt5,,1420900
+V0365,違う,ちがう,verb,to differ,use,jlpt5,,1158880
+V0366,地図,ちず,noun,map,use,jlpt5,,1421290
+V0367,茶色,ちゃいろ,noun,brown,know,jlpt5,,1422720
+V0368,ちゃわん,ちゃわん,noun,rice bowl,know,jlpt5,,1597530
+V0369,ちょうど,ちょうど,adverb,exactly,use,jlpt5,,1427340
+V0370,ちょっと,ちょっと,adverb,somewhat,use,jlpt5,,1163940
+V0371,一日,ついたち,noun,first of month,use,jlpt5,,2225040
+V0372,使う,つかう,verb,to use,use,jlpt5,,1305990
+V0373,疲れる,つかれる,verb,to get tired,use,jlpt5,,1483740
+V0374,次,つぎ,noun,next,use,jlpt5,,1316380
+V0375,着く,つく,verb,to arrive at,use,jlpt5,,1422970
+V0376,机,つくえ,noun,desk,use,jlpt5,,1220210
+V0377,作る,つくる,verb,to make,use,jlpt5,,1597890
+V0378,つける,つける,verb,to turn on,use,jlpt5,,1495770
+V0379,勤める,つとめる,verb,to work for someone,know,jlpt5,,1240825
+V0380,つまらない,つまらない,i-adjective,boring,use,jlpt5,,1008190
+V0381,冷たい,つめたい,i-adjective,cold to the touch,use,jlpt5,,1556730
+V0382,強い,つよい,i-adjective,powerful,know,jlpt5,,1236070
+V0383,手,て,noun,hand,use,jlpt5,,1327190
+V0384,手紙,てがみ,noun,letter,know,jlpt5,,1327720
+V0385,天気,てんき,noun,weather,use,jlpt5,,1438690
+V0386,出かける,でかける,verb,to go out,use,jlpt5,,1598550
+V0387,できる,できる,verb,to be able to,use,jlpt5,,1340450
+V0388,出口,でぐち,noun,exit,use,jlpt5,,1338850
+V0389,では,では,conjunction,with that...,use,jlpt5,,1008450
+V0390,でも,でも,conjunction,but,use,jlpt5,,1008460
+V0391,出る,でる,verb,"to appear, to leave",use,jlpt5,,1338240
+V0392,電気,でんき,noun,"electricity, electric light",know,jlpt5,,1443000
+V0393,電車,でんしゃ,noun,electric train,use,jlpt5,,1443530
+V0394,電話,でんわ,noun,telephone,use,jlpt5,,1443840
+V0395,戸,と,noun,Japanese style door,know,jlpt5,,1266970
+V0396,遠い,とおい,i-adjective,far,use,jlpt5,,1177800
+V0397,十日,とおか,noun,"ten days, the tenth day",use,jlpt5,,1335000
+V0398,時々,ときどき,adverb,sometimes,use,jlpt5,,1598680
+V0399,時計,とけい,noun,"watch, clock",use,jlpt5,,1316140
+V0400,ところ,ところ,noun,place,use,jlpt5,,1343100
+V0401,年,とし,noun,year,use,jlpt5,,1468060
+V0402,図書館,としょかん,noun,library,know,jlpt5,,1370420
+V0403,とても,とても,adverb,very,use,jlpt5,,1008630
+V0404,隣,となり,noun,next door to,use,jlpt5,,1555830
+V0405,飛ぶ,とぶ,verb,"to fly, to hop",know,jlpt5,,1429700
+V0406,止まる,とまる,verb,to come to a halt,use,jlpt5,,1310620
+V0407,友達,ともだち,noun,friend,use,jlpt5,,1540170
+V0408,鳥,とり,noun,bird,use,jlpt5,,1430250
+V0409,とり肉,とりにく,noun,chicken meat,know,jlpt5,,1253020
+V0410,取る,とる,verb,to take something,use,jlpt5,,1326980
+V0411,撮る,とる,verb,to take a photo or record a film,use,jlpt5,,1298790
+V0412,どう,どう,adverb,"how, in what way",use,jlpt5,,1008910
+V0413,どういたしまして,どういたしまして,expression,you're welcome,use,jlpt5,,
+V0414,どうして,どうして,adverb,for what reason,use,jlpt5,,1466940
+V0415,どうぞ,どうぞ,adverb,please,use,jlpt5,,1189130
+V0416,動物,どうぶつ,noun,animal,use,jlpt5,,1451470
+V0417,どうも,どうも,interjection,thanks,use,jlpt5,,1009000
+V0418,どこ,どこ,pronoun,where,use,jlpt5,,1577140
+V0419,どちら,どちら,pronoun,which of two,use,jlpt5,,1189360
+V0420,どなた,どなた,pronoun,who,use,jlpt5,,1189370
+V0421,どの,どの,pre-noun adjectival,which,use,jlpt5,,1920240
+V0422,土曜日,どようび,adverb,Saturday,use,jlpt5,,1445590
+V0423,どれ,どれ,pronoun,which (of three or more),use,jlpt5,,1009290
+V0424,中,なか,noun,middle,use,jlpt5,,1423310
+V0425,長い,ながい,i-adjective,long,use,jlpt5,,1429750
+V0426,鳴く,なく,verb,"animal noise. to chirp,  roar or croak etc.",know,jlpt5,,1532870
+V0427,なくす,なくす,verb,to lose something,know,jlpt5,,1529530
+V0428,なぜ,なぜ,adverb,why,use,jlpt5,,1577120
+V0429,夏,なつ,adverb,summer,use,jlpt5,,1191320
+V0430,夏休み,なつやすみ,noun,summer holiday,use,jlpt5,,1191420
+V0431,など,など,particle,et cetera,use,jlpt5,,1582300
+V0432,七つ,ななつ,numeric,seven,use,jlpt5,,1319220
+V0433,何,なに,pronoun,what,use,jlpt5,,1577100
+V0434,七日,なのか,noun,"seven days,  the seventh day (of the month)",use,jlpt5,,1579630
+V0435,名前,なまえ,noun,name,use,jlpt5,,1531710
+V0436,習う,ならう,verb,to learn,use,jlpt5,,1333070
+V0437,並ぶ,ならぶ,verb,"to line up, to stand in a line",use,jlpt5,,1508380
+V0438,並べる,ならべる,verb,"to line up, to set up",know,jlpt5,,1508390
+V0439,なる,なる,verb,to become,use,jlpt5,,1375610
+V0440,何,なん,pronoun,what,skip,jlpt5,なにと同じ語（読み分けは文法で教える）,2846738
+V0441,二,に,numeric,two,use,jlpt5,,1461140
+V0442,賑やか,にぎやか,na-adjective,"bustling, busy",use,jlpt5,,1463480
+V0443,肉,にく,noun,meat,use,jlpt5,,1463520
+V0444,西,にし,noun,west,know,jlpt5,,1380840
+V0445,日曜日,にちようび,adverb,Sunday,use,jlpt5,,1464900
+V0446,二人,ふたり,noun,"two persons,  two people,  pair,  couple",use,jlpt5,,1582670
+V0447,荷物,にもつ,noun,luggage,use,jlpt5,,1195430
+V0448,庭,にわ,noun,garden,know,jlpt5,,1436130
+V0449,脱ぐ,ぬぐ,verb,to take off clothes,use,jlpt5,,1416400
+V0450,ぬるい,ぬるい,i-adjective,luke warm,know,jlpt5,,1183300
+V0451,猫,ねこ,noun,cat,use,jlpt5,,1467640
+V0452,寝る,ねる,verb,"to go to bed, to sleep",use,jlpt5,,1360010
+V0453,登る,のぼる,verb,to climb,use,jlpt5,,1352570
+V0454,飲み物,のみもの,noun,a drink,use,jlpt5,,1600430
+V0455,飲む,のむ,verb,to drink,use,jlpt5,,1169870
+V0456,乗る,のる,verb,"to get on, to ride",use,jlpt5,,1355120
+V0457,歯,は,noun,tooth,use,jlpt5,,1313000
+V0458,はい,はい,interjection,yes,use,jlpt5,,1010080
+V0459,灰皿,はいざら,noun,ashtray,skip,jlpt5,古い（喫煙具）,1201940
+V0460,入る,はいる,verb,"to enter, to contain",use,jlpt5,,1465590
+V0461,はがき,はがき,noun,postcard,know,jlpt5,,1546590
+V0462,履く,はく,verb,"to wear, to put on trousers",use,jlpt5,,1607260
+V0463,箱,はこ,noun,box,know,jlpt5,,1585650
+V0464,橋,はし,noun,bridge,use,jlpt5,,1237410
+V0465,箸,はし,noun,chopsticks,use,jlpt5,,1476410
+V0466,走る,はしる,verb,to run,use,jlpt5,,1402540
+V0467,始まる,はじまる,verb,to begin,use,jlpt5,,1307500
+V0468,初め,はじめ,adverb,beginning,know,jlpt5,,1342540
+V0469,初めて,はじめて,adverb,for the first time,use,jlpt5,,1342550
+V0470,はじめまして,はじめまして,expression,"How do you do?, I am glad to meet you",use,jlpt5,,1625780
+V0471,二十歳,はたち,noun,"20 years old, 20th year",know,jlpt5,,1600790
+V0472,働く,はたらく,verb,to work,use,jlpt5,,1451150
+V0473,八,はち,numeric,eight,use,jlpt5,,1583090
+V0474,二十日,はつか,noun,"twenty days, twentieth",use,jlpt5,,1600850
+V0475,花,はな,noun,flower,use,jlpt5,,1194500
+V0476,鼻,はな,noun,nose,know,jlpt5,,1486720
+V0477,話,はなし,noun,"talk, story",use,jlpt5,,1600900
+V0478,話す,はなす,verb,to speak,use,jlpt5,,1562350
+V0479,早い,はやい,i-adjective,early,use,jlpt5,,1404975
+V0480,春,はる,adverb,spring,use,jlpt5,,1341000
+V0481,貼る,はる,verb,to stick,know,jlpt5,,1427900
+V0482,晴れ,はれ,noun,clear weather,use,jlpt5,,1376460
+V0483,晴れる,はれる,verb,to be sunny,know,jlpt5,,1376470
+V0484,半,はん,noun,half,use,jlpt5,,1478750
+V0485,半分,はんぶん,adverb,half minute,use,jlpt5,,1479890
+V0486,晩,ばん,adverb,evening,use,jlpt5,,1482110
+V0487,番号,ばんごう,noun,number,use,jlpt5,,1482290
+V0488,晩御飯,ばんごはん,noun,evening meal,use,jlpt5,,1601340
+V0489,東,ひがし,noun,east,know,jlpt5,,1447440
+V0490,引く,ひく,verb,to pull,use,jlpt5,,1169250
+V0491,弾く,ひく,verb,"to play an instrument with strings,  including piano",know,jlpt5,,1419370
+V0492,低い,ひくい,i-adjective,"short, low",use,jlpt5,,1434180
+V0493,飛行機,ひこうき,noun,aeroplane,use,jlpt5,,1485470
+V0494,左,ひだり,noun,left hand side,use,jlpt5,,1290800
+V0495,人,ひと,noun,person,use,jlpt5,,1580640
+V0496,一つ,ひとつ,numeric,one,use,jlpt5,,1160820
+V0497,一月,ひとつき,noun,one month,know,jlpt5,,1162130
+V0498,暇,ひま,noun,free time,use,jlpt5,,1577280
+V0499,百,ひゃく,numeric,hundred,use,jlpt5,,1488000
+V0500,昼,ひる,noun,"noon,  daytime",use,jlpt5,,1426250
+V0501,昼御飯,ひるごはん,noun,midday meal,use,jlpt5,,1602340
+V0502,広い,ひろい,i-adjective,"spacious, wide",use,jlpt5,,1278410
+V0503,病院,びょういん,noun,hospital,use,jlpt5,,1490220
+V0504,病気,びょうき,noun,illness,use,jlpt5,,1490230
+V0505,封筒,ふうとう,noun,envelope,know,jlpt5,,1499690
+V0506,吹く,ふく,verb,to blow,know,jlpt5,,1370760
+V0507,服,ふく,noun,clothes,use,jlpt5,,1500940
+V0508,二つ,ふたつ,numeric,two,use,jlpt5,,1461160
+V0509,二日,ふつか,noun,"two days,  second day of the month",use,jlpt5,,1462900
+V0510,太い,ふとい,i-adjective,fat,know,jlpt5,,1408180
+V0511,冬,ふゆ,adverb,winter,use,jlpt5,,1446070
+V0512,降る,ふる,verb,"to fall,  e.g. rain or snow",use,jlpt5,,1282790
+V0513,古い,ふるい,i-adjective,old (not used for people),use,jlpt5,,1265070
+V0514,風呂,ふろ,noun,bath,use,jlpt5,,1500100
+V0515,豚肉,ぶたにく,noun,pork,know,jlpt5,,1457440
+V0516,文章,ぶんしょう,noun,"sentence, text",know,jlpt5,,1505470
+V0517,下手,へた,na-adjective,unskillful,use,jlpt5,,1185200
+V0518,部屋,へや,noun,room,use,jlpt5,,1499320
+V0519,辺,へん,noun,area,know,jlpt5,,1512070
+V0520,勉強,べんきょう,noun,to study,use,jlpt5,,1512670
+V0521,便利,べんり,na-adjective,"useful,  convenient",use,jlpt5,,1512610
+V0522,方,ほう,noun,Used for comparison.,skip,jlpt5,比べる言い方は文法で教える（G68）,1516930
+V0523,ほか,ほか,noun,"other,  the rest",know,jlpt5,,1203260
+V0524,欲しい,ほしい,i-adjective,want,use,jlpt5,,1547330
+V0525,細い,ほそい,i-adjective,thin,know,jlpt5,,1295510
+V0526,本,ほん,noun,book,use,jlpt5,,1522150
+V0527,本棚,ほんだな,noun,bookshelves,know,jlpt5,,1522980
+V0528,本当,ほんとう,na-adjective,"truth, reality",use,jlpt5,,1523060
+V0529,帽子,ぼうし,noun,hat,know,jlpt5,,1519170
+V0530,毎朝,まいあさ,adverb,every morning,use,jlpt5,,1524700
+V0531,毎月,まいつき,adverb,every month,know,jlpt5,,1584350
+V0532,毎週,まいしゅう,adverb,every week,use,jlpt5,,1524690
+V0533,毎年,まいとし,adverb,every year,know,jlpt5,,1584360
+V0534,毎日,まいにち,adverb,every day,use,jlpt5,,1524720
+V0535,毎晩,まいばん,adverb,every night,use,jlpt5,,1524730
+V0536,前,まえ,noun,before,use,jlpt5,,1392580
+V0537,曲がる,まがる,verb,"to turn, to bend",use,jlpt5,,1239730
+V0538,まずい,まずい,i-adjective,unpleasant,know,jlpt5,,1495000
+V0539,また,また,adverb,"again, and",use,jlpt5,,1524930
+V0540,町,まち,noun,"town, city",use,jlpt5,,1603990
+V0541,まっすぐ,まっすぐ,na-adjective,"straight ahead, direct",use,jlpt5,,1580600
+V0542,待つ,まつ,verb,to wait,use,jlpt5,,1410590
+V0543,窓,まど,noun,window,use,jlpt5,,1401400
+V0544,丸い,まるい,i-adjective,"round, circular",know,jlpt5,,1604230
+V0545,万,まん,numeric,ten thousand,use,jlpt5,,1584460
+V0546,万年筆,まんねんひつ,noun,fountain pen,skip,jlpt5,古い,1526360
+V0547,磨く,みがく,verb,"to brush teeth,  to polish",use,jlpt5,,1523940
+V0548,右,みぎ,noun,right side,use,jlpt5,,1171010
+V0549,短い,みじかい,i-adjective,short,use,jlpt5,,1418620
+V0550,水,みず,noun,water,use,jlpt5,,1371260
+V0551,店,みせ,noun,shop,use,jlpt5,,1582120
+V0552,見せる,みせる,verb,to show,use,jlpt5,,1259210
+V0553,道,みち,noun,street,use,jlpt5,,1454080
+V0554,三日,みっか,noun,"three days,  third day of the month",use,jlpt5,,1301330
+V0555,三つ,みっつ,numeric,three,use,jlpt5,,1299740
+V0556,緑,みどり,noun,green,use,jlpt5,,1555300
+V0557,みんな,みんな,adverb,everybody,use,jlpt5,,1202150
+V0558,皆さん,みなさん,noun,everyone,use,jlpt5,,1202170
+V0559,南,みなみ,noun,south,know,jlpt5,,1459870
+V0560,耳,みみ,noun,ear,know,jlpt5,,1317170
+V0561,見る,みる,verb,"to see,  to watch",use,jlpt5,,1259290
+V0562,六,ろく,numeric,(num) six,use,jlpt5,,1585310
+V0563,六日,むいか,noun,"six days,  sixth day of the month",use,jlpt5,,1561470
+V0564,向こう,むこう,noun,over there,use,jlpt5,,1277140
+V0565,難しい,むずかしい,i-adjective,difficult,use,jlpt5,,1460850
+V0566,六つ,むっつ,numeric,six,use,jlpt5,,1585315
+V0567,村,むら,noun,village,use,jlpt5,,1406820
+V0568,目,め,noun,eye,use,jlpt5,,1604890
+V0569,めがね,めがね,noun,glasses,know,jlpt5,,1577670
+V0570,もう,もう,adverb,already,use,jlpt5,,1012480
+V0571,もう一度,もういちど,adverb,again,use,jlpt5,,2005860
+V0572,木曜日,もくようび,adverb,Thursday,use,jlpt5,,1534890
+V0573,もっと,もっと,adverb,more,use,jlpt5,,1012620
+V0574,持つ,もつ,verb,to hold,use,jlpt5,,1315720
+V0575,物,もの,noun,thing,use,jlpt5,,1502390
+V0576,問題,もんだい,noun,problem,use,jlpt5,,1536010
+V0577,八百屋,やおや,noun,greengrocer,use,jlpt5,,1476960
+V0578,野菜,やさい,noun,vegetable,use,jlpt5,,1537370
+V0579,やさしい,やさしい,i-adjective,"easy,  simple",use,jlpt5,,1157000
+V0580,安い,やすい,i-adjective,cheap,use,jlpt5,,1153670
+V0581,休み,やすみ,noun,"rest, holiday",use,jlpt5,,1227500
+V0582,休む,やすむ,verb,to rest,use,jlpt5,,1227560
+V0583,八つ,やっつ,numeric,eight,use,jlpt5,,1583095
+V0584,山,やま,noun,mountain,use,jlpt5,,1302680
+V0585,やる,やる,verb,to do,know,jlpt5,,1012980
+V0586,夕方,ゆうがた,adverb,evening,use,jlpt5,,1542790
+V0587,夕飯,ゆうはん,noun,dinner,know,jlpt5,,1584910
+V0588,郵便局,ゆうびんきょく,noun,post office,know,jlpt5,,1542430
+V0589,昨夜,ゆうべ,adverb,last night,know,jlpt5,,1542640
+V0590,有名,ゆうめい,na-adjective,famous,use,jlpt5,,1541620
+V0591,雪,ゆき,noun,snow,use,jlpt5,,1386500
+V0592,ゆっくり,ゆっくり,adverb,slowly,use,jlpt5,,1013050
+V0593,夜,よる,adverb,"evening, night",use,jlpt5,,1536350
+V0594,良い,よい,i-adjective,good,skip,jlpt5,いいと同じ（いいを教える）,1605820
+V0595,八日,ようか,noun,"eight days,  eighth day of the month",use,jlpt5,,1476920
+V0596,ようこそ,ようこそ,expression,welcome,use,jlpt5,,
+V0597,洋服,ようふく,noun,western-style clothes,know,jlpt5,,1546020
+V0598,よく,よく,adverb,"often,  well",use,jlpt5,,1605870
+V0599,横,よこ,noun,"beside, side, width",use,jlpt5,,1180570
+V0600,四日,よっか,noun,"four days,  fouth day of the month",use,jlpt5,,1307320
+V0601,四つ,よっつ,numeric,four,use,jlpt5,,1307040
+V0602,呼ぶ,よぶ,verb,"to call out, to invite",know,jlpt5,,1266440
+V0603,読む,よむ,verb,to read,use,jlpt5,,1456360
+V0604,より,より,particle,Used for comparison.,use,jlpt5,,1013190
+V0605,よろしくおねがいします,よろしくおねがいします,expression,please treat me well; thank you in advance,use,jlpt5,,
+V0606,弱い,よわい,i-adjective,weak,know,jlpt5,,1324520
+V0607,来月,らいげつ,adverb,next month,use,jlpt5,,1547900
+V0608,来週,らいしゅう,adverb,next week,use,jlpt5,,1548010
+V0609,来年,らいねん,adverb,next year,use,jlpt5,,1548220
+V0610,立派,りっぱ,na-adjective,splendid,know,jlpt5,,1551790
+V0611,留学生,りゅうがくせい,noun,overseas student,use,jlpt5,,1552750
+V0612,両親,りょうしん,noun,both parents,use,jlpt5,,1602710
+V0613,料理,りょうり,noun,cuisine,use,jlpt5,,1554310
+V0614,旅行,りょこう,noun,travel,use,jlpt5,,1553170
+V0615,零,れい,noun,zero,know,jlpt5,,1557630
+V0616,冷蔵庫,れいぞうこ,noun,refrigerator,know,jlpt5,,1557110
+V0617,練習,れんしゅう,noun,to practice,use,jlpt5,,1559160
+V0618,廊下,ろうか,noun,corridor,know,jlpt5,,1560670
+V0619,若い,わかい,i-adjective,young,use,jlpt5,,1324300
+V0620,わかる,わかる,verb,to be understood,use,jlpt5,,1606560
+V0621,忘れる,わすれる,verb,to forget,use,jlpt5,,1519210
+V0622,私,わたくし,pronoun,"(humble) I, myself",skip,jlpt5,わたしと同じ（わたしを教える）,2842390
+V0623,私,わたし,pronoun,"I, myself",use,jlpt5,,1311110
+V0624,渡す,わたす,verb,to hand over,know,jlpt5,,1444610
+V0625,渡る,わたる,verb,to go across,use,jlpt5,,1444680
+V0626,悪い,わるい,i-adjective,bad,use,jlpt5,,1151260
+V0627,アパート,アパート,noun,apartment,know,jlpt5,,1017760
+V0628,エレベーター,エレベーター,noun,elevator,know,jlpt5,,1030630
+V0629,カップ,カップ,noun,Cup,know,jlpt5,,1037670
+V0630,カメラ,カメラ,noun,camera,use,jlpt5,,1038350
+V0631,カレンダー,カレンダー,noun,calendar,know,jlpt5,,1039220
+V0632,カレー,カレー,noun,Curry,use,jlpt5,,1039140
+V0633,キロ,キロ,prefix,Kilogram,skip,jlpt5,キログラム・キロメートルの略,1042610
+V0634,キログラム,キログラム,noun,Kilogram,know,jlpt5,,1042620
+V0635,キロメートル,キロメートル,noun,Kilometer,know,jlpt5,,1042650
+V0636,ギター,ギター,noun,Guitar,know,jlpt5,,1042820
+V0637,クラス,クラス,noun,Class,know,jlpt5,,1044070
+V0638,グラム,グラム,noun,Gram,know,jlpt5,,1046810
+V0639,コップ,コップ,noun,a glass,use,jlpt5,,2846389
+V0640,コピー,コピー,noun,to copy,know,jlpt5,,1050590
+V0641,コート,コート,noun,"coat,  tennis court",know,jlpt5,,1049000
+V0642,コーヒー,コーヒー,noun,Coffee,use,jlpt5,,1049180
+V0643,シャツ,シャツ,noun,Shirt,use,jlpt5,,1061520
+V0644,シャワー,シャワー,noun,Shower,use,jlpt5,,1061820
+V0645,スカート,スカート,noun,Skirt,know,jlpt5,,1067470
+V0646,ストーブ,ストーブ,noun,Heater,know,jlpt5,,1070790
+V0647,スプーン,スプーン,noun,Spoon,use,jlpt5,,1072590
+V0648,スポーツ,スポーツ,noun,Sport,use,jlpt5,,1073210
+V0649,スリッパ,スリッパ,noun,Slippers,know,jlpt5,,1073900
+V0650,ズボン,ズボン,noun,Trousers,know,jlpt5,,1074260
+V0651,セーター,セーター,noun,"sweater,  jumper",know,jlpt5,,1074270
+V0652,ゼロ,ゼロ,noun,Zero,use,jlpt5,,2839962
+V0653,タクシー,タクシー,noun,taxi,use,jlpt5,,1076190
+V0654,テスト,テスト,noun,test,know,jlpt5,,1079760
+V0655,テレビ,テレビ,noun,television,use,jlpt5,,1080510
+V0656,テーブル,テーブル,noun,table,use,jlpt5,,1078630
+V0657,テープ,テープ,noun,tape,skip,jlpt5,古い,1078750
+V0658,テープレコーダー,テープレコーダー,noun,tape recorder,skip,jlpt5,古い,1078810
+V0659,デパート,デパート,noun,department store,know,jlpt5,,1083590
+V0660,トイレ,トイレ,noun,toilet,use,jlpt5,,1084810
+V0661,ドア,ドア,noun,Western style door,use,jlpt5,,1087820
+V0662,ナイフ,ナイフ,noun,knife,know,jlpt5,,1089890
+V0663,ニュース,ニュース,noun,news,know,jlpt5,,1091500
+V0664,ネクタイ,ネクタイ,noun,"tie, necktie",know,jlpt5,,1092820
+V0665,ノート,ノート,noun,"notebook, exercise book",know,jlpt5,,1093450
+V0666,ハンカチ,ハンカチ,noun,handkerchief,know,jlpt5,,1096420
+V0667,バス,バス,noun,bus,use,jlpt5,,1098390
+V0668,バター,バター,noun,butter,know,jlpt5,,1098620
+V0669,パン,パン,noun,bread,use,jlpt5,,1103090
+V0670,パーティー,パーティー,noun,party,use,jlpt5,,1100760
+V0671,フィルム,フィルム,noun,roll of film,skip,jlpt5,古い,1109380
+V0672,フォーク,フォーク,noun,fork,use,jlpt5,,1110110
+V0673,プール,プール,noun,swimming pool,know,jlpt5,,1115150
+V0674,ベッド,ベッド,noun,bed,know,jlpt5,,1119650
+V0675,ペット,ペット,noun,pet,know,jlpt5,,1120990
+V0676,ペン,ペン,noun,pen,use,jlpt5,,1121380
+V0677,ページ,ページ,noun,page,use,jlpt5,,1120410
+V0678,ホテル,ホテル,noun,hotel,use,jlpt5,,1122650
+V0679,ボタン,ボタン,noun,button,know,jlpt5,,1182880
+V0680,ボールペン,ボールペン,noun,ball-point pen,know,jlpt5,,1123590
+V0681,ポケット,ポケット,noun,pocket,know,jlpt5,,1124970
+V0682,ポスト,ポスト,noun,post,know,jlpt5,,1125150
+V0683,マッチ,マッチ,noun,match,skip,jlpt5,古い,2784220
+V0684,メートル,メートル,noun,metre,know,jlpt5,,1132570
+V0685,ラジオ,ラジオ,noun,radio,know,jlpt5,,1138860
+V0686,ラジオカセット,ラジオカセット,noun,radio cassette player,skip,jlpt5,古い,1138900
+V0687,ラジカセ,ラジカセ,noun,radio cassette player,skip,jlpt5,古い,1138960
+V0688,レコード,レコード,noun,record,skip,jlpt5,古い,1144940
+V0689,レストラン,レストラン,noun,restaurant,use,jlpt5,,1145310
+V0690,ワイシャツ,ワイシャツ,noun,business shirt,skip,jlpt5,古い（今はシャツ）,1148640
+V0691,日本,にほん,noun,Japan,use,added,基本,
+V0692,日本語,にほんご,noun,Japanese (language),use,added,基本,
+V0693,〜語,ご,suffix,... language,use,added,基本,
+V0694,〜人,じん,suffix,... person (nationality),use,added,基本,
+V0695,〜さん,さん,suffix,Mr./Ms. ...,use,added,基本,
+V0696,そう,そう,adverb,so; that way (そうです),use,added,基本,
+V0697,円,えん,suffix,yen,use,added,数え方,
+V0698,〜時,じ,suffix,... o'clock,use,added,数え方,
+V0699,〜分,ふん,suffix,... minutes,use,added,数え方,
+V0700,〜月,がつ,suffix,(name of a month),use,added,数え方,
+V0701,〜歳,さい,suffix,... years old,use,added,数え方,
+V0702,〜人,にん,suffix,(counter for people),use,added,数え方,
+V0703,〜枚,まい,suffix,(counter for flat things),use,added,数え方,
+V0704,〜本,ほん,suffix,(counter for long things),use,added,数え方,
+V0705,〜個,こ,suffix,(counter for small things),use,added,数え方,
+V0706,〜階,かい,suffix,... floor,know,added,数え方,
+V0707,〜回,かい,suffix,... times,use,added,数え方,
+V0708,〜番,ばん,suffix,number ...,use,added,数え方,
+V0709,〜ごろ,ごろ,suffix,about (a time),use,added,数え方,
+V0710,〜ぐらい,ぐらい,suffix,about (an amount),use,added,数え方,
+V0711,いらっしゃいませ,いらっしゃいませ,expression,welcome (in a shop),know,added,買い物,
+V0712,りんご,りんご,noun,apple,use,added,買い物,
+V0713,みかん,みかん,noun,mandarin orange,use,added,買い物,
+V0714,店員,てんいん,noun,shop clerk,know,added,場面の語,
+V0715,船,ふね,noun,boat; ship,use,added,場面の語,
+V0716,神社,じんじゃ,noun,shrine,use,added,場面の語,
+V0717,お寺,おてら,noun,temple,know,added,場面の語,
+V0718,祭り,まつり,noun,festival,use,added,場面の語,
+V0719,花火,はなび,noun,fireworks,use,added,場面の語,
+V0720,温泉,おんせん,noun,hot spring,use,added,場面の語,

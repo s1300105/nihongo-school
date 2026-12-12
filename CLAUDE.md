@@ -15,6 +15,7 @@
 | `prompts/` | AIへの指示文。`prompts/{仕事}/v{番号}.md` | Markdown |
 | `packages/schemas/` | `schemas/` から自動で作るTypeScriptの型 | TypeScript |
 | `content/sets/` | 手で書いた教材（`{コード}/set.json`。どのユニットの何コマ目かも書く）。`node tools/content/sets-sql.mjs` でSQLにして入れる（何度入れ直してもよい） | JSON・JS |
+| `content/syllabus/` | ランクごとの教える語彙と文法の一覧（`n5/vocab.csv`・`grammar.csv`）。`python3 -I tools/syllabus/build_n5.py` で作る。方針は `docs/教材の構成.md` | CSV・Python |
 | `tools/demo/` | 手元のデモ（偽のデータとSupabase・Claudeの代役）と、デザインキャンバスの撮影。使い方は `tools/demo/README.md` | Shell・JS・Python |
 
 ## コマンド

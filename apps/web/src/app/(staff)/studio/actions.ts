@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireArea } from "@/lib/auth";
 import { enqueue } from "@/lib/server/admin";
+import { checkSet } from "@/lib/server/syllabus";
 import { weekStart } from "@/lib/week";
 
 const f = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
@@ -65,6 +66,14 @@ export async function setStatus(formData: FormData) {
   const s = await requireArea("studio");
   const id = f(formData, "id");
   const status = z.enum(["draft", "review", "approved", "archived"]).parse(formData.get("status"));
+  if (status === "approved") {
+    // A set in a syllabus place is checked first; it stays in review while the check finds problems.
+    const check = await checkSet(s, id);
+    if (check && !check.ok) {
+      revalidatePath(`/studio/sets/${id}`);
+      return;
+    }
+  }
   const { error } = await s.supabase.from("sets").update({ status }).eq("id", id);
   if (error) throw new Error(error.message);
   revalidatePath(`/studio/sets/${id}`);
@@ -122,5 +131,23 @@ export async function saveContentJson(formData: FormData) {
   const { error } = await s.supabase.from("set_contents").update(patch).eq("set_id", id);
   if (error) throw new Error(error.message);
   if (field === "body") await enqueue("set.level_check", { set_id: id }, `set.level_check:${id}:${Date.now()}`);
+  revalidatePath(`/studio/sets/${id}`);
+}
+
+/** Puts a set in a syllabus place (or takes it out), then checks it against what is taught by then. */
+export async function placeInSyllabus(formData: FormData) {
+  const s = await requireArea("studio");
+  const id = f(formData, "id");
+  const place = f(formData, "place") || null;
+  const { error } = await s.supabase.from("sets").update({ syllabus_place_id: place }).eq("id", id);
+  if (error) throw new Error(error.message);
+  if (place) await checkSet(s, id);
+  revalidatePath(`/studio/sets/${id}`);
+}
+
+export async function runSyllabusCheck(formData: FormData) {
+  const s = await requireArea("studio");
+  const id = f(formData, "id");
+  await checkSet(s, id);
   revalidatePath(`/studio/sets/${id}`);
 }

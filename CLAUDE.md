@@ -15,6 +15,7 @@
 | `prompts/` | AIへの指示文。`prompts/{仕事}/v{番号}.md` | Markdown |
 | `packages/schemas/` | `schemas/` から自動で作るTypeScriptの型 | TypeScript |
 | `content/sets/` | 手で書いた教材（`{コード}/set.json`。どのユニットの何コマ目かも書く）。`node tools/content/sets-sql.mjs` でSQLにして入れる（何度入れ直してもよい） | JSON・JS |
+| `content/syllabus/` | ランクごとの教える語彙と文法の一覧（`n5/vocab.csv`・`grammar.csv`）。`python3 -I tools/syllabus/build_n5.py` で作る。町とマスへの割り当ては `n5/places.txt`（`python3 -I tools/syllabus/check_n5.py --write` で検査し、`docs/N5_シラバス.md` を作る）。データベースへは `python3 -I tools/syllabus/syllabus_sql.py` の SQL で入れる。方針は `docs/教材の構成.md` | CSV・Python |
 | `tools/demo/` | 手元のデモ（偽のデータとSupabase・Claudeの代役）と、デザインキャンバスの撮影。使い方は `tools/demo/README.md` | Shell・JS・Python |
 
 ## コマンド
@@ -58,6 +59,7 @@ cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBな�
 - 生徒の名前は、AIに送る前に仮の記号（S1、S2…）に置き換える
 - テストでは本物の外部APIを呼ばない。AIの返事は記録したものか、偽の部品で代用する
 - 生徒の画面の文言は英語、スタッフの画面の文言は日本語
+- シラバスのマスに置いた教材は、そのマスまでに教える語・文法・かなだけで書く。未習があると承認も公開もできない（データベースの `guard_set_syllabus` が止める。検査は `apps/web/src/lib/syllabus/check.ts`）
 - XP・きゅうり・リーグなどの報酬は、データベースの関数だけが決めて書く（`docs/ゲームと学び方.md`）。アプリから直接書かない
 - マスコットは Rive のアニメーション `apps/web/public/animations/kappa.riv`（別のチャットで制作。`.riv` は直接いじらず、受け渡しの決まりは `docs/河童アニメーション_受け渡し.md`）。アニメーション担当の文書や依頼とシステム側で決めたことが食い違うときは、アプリの挙動についてはシステム側の決定を優先する（読み込むファイル・組み込み方・配置など。受け渡しの文書の冒頭の枠にまとめてある）。受け取ったがまだ使わない `.riv` は `content/animations/` に置く。名前と使う名前（アートボード・ステートマシン・`action`）は `apps/web/src/lib/mascot.ts`。画面では `<Mascot action=…>` を使う（妖怪の仲間4体は `character="chochin" | "tengu" | "tanuki" | "kitsune"`）
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く

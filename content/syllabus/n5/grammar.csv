@@ -1,0 +1,85 @@
+id,pattern,meaning_en,example_ja,example_en,source
+G01,N は N です,X is Y,わたしは ケンです。,I am Ken.,wikibooks:は|です
+G02,N じゃないです,X is not Y,わたしは 学生じゃないです。,I'm not a student.,added
+G03,〜か（質問）,question marker,学生ですか。,Are you a student?,added
+G04,はい、そうです／いいえ、ちがいます,yes / no answers,はい、そうです。,"Yes, that's right.",added
+G05,N の N,of; 's,わたしの 名前,my name,added
+G06,も,too; also,わたしも 学生です。,I'm a student too.,wikibooks:も
+G07,これ／それ／あれ／どれ,this / that / that over there / which,これは 何ですか。,What is this?,added
+G08,この／その／あの／どの N,this N / that N,この 魚は いくらですか。,How much is this fish?,added
+G09,ここ／そこ／あそこ／どこ,here / there / over there / where,トイレは どこですか。,Where is the toilet?,added
+G10,何／だれ（質問の言葉）,what / who,あの 人は だれですか。,Who is that person?,added
+G11,数と いくら（〜円）,numbers and prices,この りんごは 百円です。,This apple is 100 yen.,added
+G12,N を ください,"N, please",お茶を ください。,"Tea, please.",added
+G13,数え方（〜つ・〜人・〜枚・〜本）,counters,りんごを 三つ ください。,"Three apples, please.",added
+G14,〜時〜分・何時,telling the time,今 三時です。,It's three o'clock now.,added
+G15,〜から〜まで,from ... to ...,九時から 五時までです。,It's from 9 to 5.,added
+G16,〜ね／〜よ,sentence endings (agreeing / telling),いい 天気ですね。,"Nice weather, isn't it?",added
+G17,〜ます,"polite verb (now, habit, future)",毎日 お茶を 飲みます。,I drink tea every day.,added
+G18,〜ません,"polite verb, negative",お酒は 飲みません。,I don't drink alcohol.,added
+G19,〜ました／〜ませんでした,"polite verb, past",きのう 映画を 見ました。,I watched a movie yesterday.,added
+G20,を,object marker,パンを 食べます。,I eat bread.,wikibooks:を
+G21,に（時）,at (a time),七時に 起きます。,I get up at seven.,wikibooks:に
+G22,に／へ（行き先）,to (a place),駅に 行きます。,I go to the station.,wikibooks:に/へ
+G23,で（場所）,at (where something happens),公園で 遊びます。,I play in the park.,wikibooks:で
+G24,で（手段）,by (means),バスで 行きます。,I go by bus.,wikibooks:で
+G25,と（いっしょに）,with (someone),友達と 行きます。,I go with a friend.,wikibooks:と
+G26,N と N,and (between nouns),パンと 卵を 買います。,I buy bread and eggs.,wikibooks:と
+G27,N や N（など）,and so on,りんごや みかんを 買いました。,"I bought apples, oranges and so on.",wikibooks:や
+G28,N が あります,there is (a thing),池が あります。,There is a pond.,wikibooks:〜があります
+G29,N が います,"there is (a person, an animal)",かっぱが います。,There is a kappa.,wikibooks:〜がいます
+G30,場所の言い方（上・下・中・となり）,where things are,かばんは いすの 上に あります。,The bag is on the chair.,added
+G31,い形容詞（〜いです・〜い N）,i-adjectives,大きい 池ですね。,What a big pond.,added
+G32,い形容詞の否定（〜くないです）,"i-adjectives, negative",高くないです。,It's not expensive.,added
+G33,い形容詞の過去（〜かったです）,"i-adjectives, past",おいしかったです。,It was delicious.,added
+G34,な形容詞（〜です・〜な N）,na-adjectives,しずかな 町です。,It's a quiet town.,added
+G35,な形容詞の否定と過去,"na-adjectives, negative and past",ひまじゃなかったです。,I wasn't free.,added
+G36,N が 好きです／きらいです,like / dislike,魚が 好きです。,I like fish.,added
+G37,N が 上手です／下手です,good at / bad at,歌が 上手ですね。,You sing well.,added
+G38,N が わかります,understand,日本語が 少し わかります。,I understand a little Japanese.,added
+G39,とても／あまり〜ない,very / not very,あまり 高くないです。,It's not very expensive.,added
+G40,〜から（理由）,because,暑いですから、水を 飲みます。,"It's hot, so I'll drink water.",wikibooks:〜から
+G41,〜が、〜／でも,but,高いですが、おいしいです。,"It's expensive, but it's good.",added
+G42,〜たいです,want to,温泉に 行きたいです。,I want to go to a hot spring.,wikibooks:V stem + たいです
+G43,〜ませんか,won't you ...? (inviting),いっしょに 行きませんか。,Won't you come with me?,wikibooks:〜ませんか
+G44,〜ましょう,let's,行きましょう。,Let's go.,wikibooks:〜ましょう
+G45,〜ましょうか,shall I / shall we,手伝いましょうか。,Shall I help?,wikibooks:〜ましょうか
+G46,〜に 行く（目的）,go to do,買い物に 行きます。,I go shopping.,wikibooks:〜にいく
+G47,N が ほしいです,want (a thing),新しい かさが ほしいです。,I want a new umbrella.,added
+G48,て形の作り方,making the te-form,食べる → 食べて、行く → 行って,"eat -> eat and, go -> go and",added
+G49,〜てください,please do,ちょっと 待ってください。,Please wait a moment.,wikibooks:〜てください
+G50,〜て、〜（つなぐ）,and then (joining actions),朝 起きて、顔を 洗います。,I get up and wash my face.,added
+G51,〜てから,after doing,ご飯を 食べてから、出かけます。,I go out after eating.,wikibooks:〜てから
+G52,〜ています（している最中）,is doing,今 お茶を 飲んでいます。,I'm drinking tea now.,wikibooks:〜ている
+G53,〜ています（状態）,"state (live, know, be married)",川の 近くに 住んでいます。,I live near the river.,wikibooks:〜ている
+G54,〜てもいいです（か）,may I / you may,写真を 撮ってもいいですか。,May I take a photo?,wikibooks:〜てもいいです
+G55,〜てはいけません,must not,ここで 泳いではいけません。,You must not swim here.,wikibooks:〜てはいけません
+G56,ない形の作り方,making the nai-form,食べる → 食べない、行く → 行かない,eat -> not eat,added
+G57,〜ないでください,please don't,ここに 入らないでください。,Please don't come in here.,wikibooks:ないでください
+G58,辞書形（ふつうの形）,dictionary form,毎日 歩く。,I walk every day.,added
+G59,〜のが 好きです,like doing,歌うのが 好きです。,I like singing.,wikibooks:〜のがすきです
+G60,〜のが 上手です／下手です,good / bad at doing,泳ぐのが 上手です。,I'm good at swimming.,wikibooks:〜のがじょうずです|〜のがへたです
+G61,N が できます,can (do N),ギターが できます。,I can play the guitar.,added
+G62,〜まえに,before,寝るまえに、おふろに 入ります。,I take a bath before bed.,wikibooks:〜まえに
+G63,た形の作り方,making the ta-form,食べる → 食べた、行く → 行った,eat -> ate,added
+G64,〜たあとで,after,食べたあとで、散歩します。,I take a walk after eating.,added
+G65,〜たことが あります,have done (experience),温泉に 入ったことが あります。,I have been in a hot spring.,wikibooks:〜たことがある
+G66,〜たり〜たり します,do things like ... and ...,歌ったり、踊ったり します。,"We sing, dance and so on.",wikibooks:〜たり …〜たりする
+G67,もう〜ました／まだ〜ていません,already / not yet,まだ 食べていません。,I haven't eaten yet.,wikibooks:まだ〜ていません
+G68,N の ほうが N より,X is more ... than Y,川より 海の ほうが 大きいです。,The sea is bigger than the river.,wikibooks:〜のほうが〜より
+G69,N の 中で N が いちばん,the most ... of all,果物の 中で りんごが いちばん 好きです。,Of all fruit I like apples best.,wikibooks:〜のなかで〜がいちばん〜
+G70,〜く なる／〜に なる,become,暖かく なりました。,It has got warm.,wikibooks:〜く/ 〜になる
+G71,〜つもりです,plan to,あした 山に 登るつもりです。,I plan to climb the mountain tomorrow.,wikibooks:つもりです
+G72,〜でしょう,probably,あしたは 雨でしょう。,It will probably rain tomorrow.,wikibooks:でしょう
+G73,〜んです,explaining (it's that ...),頭が 痛いんです。,It's that I have a headache.,wikibooks:〜んです
+G74,〜すぎます,too much,食べすぎました。,I ate too much.,wikibooks:〜すぎる
+G75,〜ので,because (softer),雨なので、行きません。,"It's raining, so I won't go.",wikibooks:ので
+G76,〜なくちゃ いけない,have to (casual),もう 帰らなくちゃ いけない。,I have to go home now.,wikibooks:〜なくちゃいけない
+G77,ふつうの話し方（だ・ない・た）,plain style speech,あした 行く？ ― うん、行く。,Going tomorrow? - Yeah.,added
+G78,いつ／どうして／どう,when / why / how,どうして 来なかったんですか。,Why didn't you come?,added
+G79,何か・だれか・どこか,something / someone / somewhere,何か 飲みますか。,Will you drink something?,added
+G80,何も・だれも〜ない,nothing / no one,何も 買いませんでした。,I bought nothing.,added
+G81,に（会う・乗る・入る）,に with some verbs,電車に 乗ります。,I get on the train.,added
+G82,を（出る・降りる・渡る）,を for leaving / crossing a place,橋を 渡ります。,I cross the bridge.,added
+G83,〜く／〜に（動詞の前）,adverbs from adjectives,ゆっくり、しずかに 歩いてください。,Please walk slowly and quietly.,added
+G84,〜だけ,only,一つだけ ください。,"Just one, please.",added

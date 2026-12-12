@@ -41,5 +41,6 @@ export async function tokenize(text: string): Promise<Token[]> {
     reading: x.reading ?? "",
     pos: x.pos,
     pos1: x.pos_detail_1,
+    cform: x.conjugated_form,
   }));
 }

@@ -2,7 +2,6 @@
 
 import { Check, Lock, LogOut, Map as MapIcon, MessageCircle, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -120,7 +119,6 @@ export function JourneyMap({
     ? Math.max(0, stops.findIndex((x) => x.state === "current") >= 0 ? stops.findIndex((x) => x.state === "current") : stops.findIndex((x) => x.state !== "done"))
     : done;
   const [selected, setSelected] = useState(startAt);
-  const router = useRouter();
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
   const [walking, setWalking] = useState(false);
@@ -347,7 +345,6 @@ export function JourneyMap({
 
     let onJourney = false;
     let arriving = false; // the walk in, on coming from the town before
-    let opening = false; // a lesson is opening
     let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
@@ -490,14 +487,7 @@ export function JourneyMap({
         if (f >= 1) {
           if (phase.kind === "to-journey") {
             if (routeReady || phase.t > 6) enterJourney(); // (a slow network: go anyway after a while)
-          } else if (phase.kind === "to-map") {
-            // Going into a place starts its lesson: the screen stays white while the lesson opens.
-            const lesson = !arriving && trip.place >= 0 ? stopsRef.current?.[trip.place]?.next : null;
-            if (lesson) {
-              if (!opening) router.push(lesson);
-              opening = true;
-            } else leaveJourney();
-          }
+          } else if (phase.kind === "to-map") leaveJourney();
           else phase = { kind: "map" };
         }
       }
@@ -792,6 +782,17 @@ export function JourneyMap({
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
 
+        {/* At a place, its next lesson is a press away. */}
+        {stops && ready && !journey && !leaving && !walking && stops[selected]?.next ? (
+          <Link
+            href={stops[selected].next!}
+            className={`${btn.green} absolute bottom-4 left-1/2 max-w-[90%] -translate-x-1/2 gap-2 px-6 text-lg shadow-lg`}
+          >
+            <Play className="size-5 shrink-0" fill="currentColor" aria-hidden />
+            <span className="truncate">{nextLabel(stops[selected])}</span>
+          </Link>
+        ) : null}
+
         {region?.title && !journey ? (
           <button
             type="button"
@@ -868,6 +869,14 @@ export function JourneyMap({
       ) : null}
     </div>
   );
+}
+
+/** What the Start button over the map says for a place: which of its lessons it opens. */
+function nextLabel(stop: Stop) {
+  const i = stop.lessons.findIndex((x) => x.href === stop.next);
+  const x = stop.lessons[i];
+  if (!x) return "Start";
+  return `${x.replay ? "Practice" : x.parts ? "Continue" : "Start"} · Lesson ${i + 1} of ${stop.lessons.length}`;
 }
 
 /** A place's lessons (each with its parts and a way to play it) and the talks of the units that end here. */

@@ -12,6 +12,8 @@ import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
+import { createNature } from "./nature";
+import { dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
@@ -146,6 +148,8 @@ export function JourneyMap({
     sun.shadow.radius = 3; // soft edges
     scene.add(sun);
 
+    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const nature = createNature(anisotropy); // wind in the leaves and grass, ripples and foam on the water
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`/world/${regionId}.glb`, (gltf) => {
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
@@ -164,8 +168,9 @@ export function JourneyMap({
             m.map = groundDetail(); // fine grit and speckle over the painted ground
             m.needsUpdate = true;
           }
-          if (m.name === "water") Object.assign(m, { roughness: 0.12, metalness: 0.05, envMapIntensity: 0.55 });
+          dressMaterial(m, anisotropy); // roof tiles, wood grain, plaster, thatch, stone, paper and cloth
         }
+        if (nature.dress(mesh)) airy.push(mesh);
       });
       scene.add(gltf.scene);
       ready3d = true;
@@ -335,6 +340,7 @@ export function JourneyMap({
       renderer.toneMappingExposure = air.exposure;
       finish.air(air.tint, air.saturation, air.bloom);
       effects.update(dt, at, performance.now() / 1000);
+      nature.update(dt);
       if (onJourney) {
         journeyFog.color.copy(air.fog);
         journeyFog.near = air.fogNear;

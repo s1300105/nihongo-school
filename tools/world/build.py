@@ -35,6 +35,8 @@ def hexcol(h, a=1.0):
 
 
 MATS = {}
+UV_STEP = 2.4  # see project_uvs
+UV_SPAN = 48.0  # metres; keep in step with UV_SPAN in apps/web/src/components/journey/surfaces.ts
 
 
 def mat(name, color, rough=0.85, emit=None, vcol=False):
@@ -59,6 +61,25 @@ def mat(name, color, rough=0.85, emit=None, vcol=False):
     return m
 
 
+LEAF_COL = {}
+
+
+def srgb(h):
+    """A hex colour as it is written (sRGB), for vertex colours: Blender stores those as sRGB bytes and the
+    glTF export turns them into linear values itself."""
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def leafy(name, color, rough=0.9):
+    """Foliage and grass: the colour goes into the vertex colours (shaded light to dark), the material is white."""
+    LEAF_COL[name] = color
+    return mat(name, "#ffffff", rough, vcol=True)
+
+
+LEAFY = ("cherry", "cherry_deep", "leaf", "pine", "maple", "cedar", "willow", "bamboo_leaf", "reed",
+         "grass", "grass_lush", "grass_dark", "grass_gold")
+
 M = {
     "ground": lambda: mat("ground", "#ffffff", 0.95, vcol=True),
     "soil": lambda: mat("soil", "#b4875c", 0.95),
@@ -70,10 +91,10 @@ M = {
     "roof_red": lambda: mat("roof_red", "#d9473a", 0.7),
     "roof_slate": lambda: mat("roof_slate", "#56677a", 0.6),
     "thatch": lambda: mat("thatch", "#cfa86a", 0.95),
-    "cherry": lambda: mat("cherry", "#f7bfd0", 0.9),
-    "cherry_deep": lambda: mat("cherry_deep", "#ef9ab4", 0.9),
-    "leaf": lambda: mat("leaf", "#6db864", 0.9),
-    "pine": lambda: mat("pine", "#4a9a5c", 0.9),
+    "cherry": lambda: leafy("cherry", "#f7bfd0", 0.9),
+    "cherry_deep": lambda: leafy("cherry_deep", "#ef9ab4", 0.9),
+    "leaf": lambda: leafy("leaf", "#6db864", 0.9),
+    "pine": lambda: leafy("pine", "#4a9a5c", 0.9),
     "stone": lambda: mat("stone", "#cfc9bf", 0.9),
     "torii": lambda: mat("torii", "#e2412f", 0.6),
     "black": lambda: mat("black", "#2d2a32", 0.6),
@@ -85,7 +106,7 @@ M = {
     "fruit_red": lambda: mat("fruit_red", "#ef5a4c", 0.6),
     "fruit_orange": lambda: mat("fruit_orange", "#f5a23a", 0.6),
     "fruit_green": lambda: mat("fruit_green", "#8ccf55", 0.6),
-    "reed": lambda: mat("reed", "#5f9e4f", 0.9),
+    "reed": lambda: leafy("reed", "#5f9e4f", 0.9),
     "snow": lambda: mat("snow", "#ffffff", 0.8),
     "mountain": lambda: mat("mountain", "#9fcf95", 0.95),
     # Japanese buildings and things
@@ -108,8 +129,8 @@ M = {
     "stone_dark": lambda: mat("stone_dark", "#8d897f", 0.9),
     "toro_light": lambda: mat("toro_light", "#ffe3a8", 0.5, emit="#ffcf73"),
     "bamboo": lambda: mat("bamboo", "#86b257", 0.6),
-    "bamboo_leaf": lambda: mat("bamboo_leaf", "#78ad52", 0.9),
-    "maple": lambda: mat("maple", "#97c95e", 0.9),
+    "bamboo_leaf": lambda: leafy("bamboo_leaf", "#78ad52", 0.9),
+    "maple": lambda: leafy("maple", "#97c95e", 0.9),
     "iris": lambda: mat("iris", "#6d4fb0", 0.7),
     "lily": lambda: mat("lily", "#4f9550", 0.8),
     "lotus": lambda: mat("lotus", "#f5b8c8", 0.7),
@@ -124,16 +145,17 @@ M = {
     "seedling": lambda: mat("seedling", "#7cc35a", 0.9),
     "dike": lambda: mat("dike", "#9b7b55", 0.95),
     "field": lambda: mat("field", "#8a6a4a", 1.0),
-    "cedar": lambda: mat("cedar", "#3f7a4d", 0.9),
+    "cedar": lambda: leafy("cedar", "#3f7a4d", 0.9),
     "cedar_bark": lambda: mat("cedar_bark", "#6b4a35", 0.9),
     "nobori_white": lambda: mat("nobori_white", "#f6f1e4", 0.9),
     "nobori_red": lambda: mat("nobori_red", "#cf3b2b", 0.85),
     "nobori_indigo": lambda: mat("nobori_indigo", "#2f4d80", 0.85),
     "rope": lambda: mat("rope", "#e9dcb4", 0.9),
     "shide": lambda: mat("shide", "#ffffff", 0.9),
-    "willow": lambda: mat("willow", "#a3c96a", 0.9),
+    "willow": lambda: leafy("willow", "#a3c96a", 0.9),
     "falls": lambda: mat("falls", "#bfe6f6", 0.15, emit="#9fd8f0"),
     "foam": lambda: mat("foam", "#ffffff", 0.6),
+    "shore_foam": lambda: mat("shore_foam", "#ffffff", 0.7),
     "reed_thatch": lambda: mat("reed_thatch", "#c2a868", 0.95),
     "firefly": lambda: mat("firefly", "#fff7a0", 0.5, emit="#f4ff7a"),
     "vine": lambda: mat("vine", "#5e9c3a", 0.9),
@@ -148,10 +170,10 @@ M = {
     "slab": lambda: mat("slab", "#c9c2b3", 0.85),
     "slab_dark": lambda: mat("slab_dark", "#aaa294", 0.85),
     "step_stone": lambda: mat("step_stone", "#bcb7aa", 0.85),
-    "grass_lush": lambda: mat("grass_lush", "#4f9a3e", 0.95),
-    "grass": lambda: mat("grass", "#7fb35e", 0.95),
-    "grass_dark": lambda: mat("grass_dark", "#466f3a", 0.95),
-    "grass_gold": lambda: mat("grass_gold", "#c9b86a", 0.95),
+    "grass_lush": lambda: leafy("grass_lush", "#4f9a3e", 0.95),
+    "grass": lambda: leafy("grass", "#7fb35e", 0.95),
+    "grass_dark": lambda: leafy("grass_dark", "#466f3a", 0.95),
+    "grass_gold": lambda: leafy("grass_gold", "#c9b86a", 0.95),
     "clover": lambda: mat("clover", "#fff8e0", 0.8),
     "flower_yellow": lambda: mat("flower_yellow", "#f2d24a", 0.8),
     "hydrangea_blue": lambda: mat("hydrangea_blue", "#7f9fe0", 0.8),
@@ -210,11 +232,29 @@ def cylinder(name, key, r, h, at, segs=12, r2=None, smooth=True):
     return place(ob, x, z, y)
 
 
+def lumpy_sphere(bm, r, centre, sub, lump):
+    geom = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+    for v in geom["verts"]:
+        v.co *= 1 + random.uniform(-lump, lump)
+        v.co += centre
+
+
 def blob(name, key, r, at, sub=2, scale=(1, 1, 1), smooth=True):
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
-    for v in bm.verts:  # a little lumpiness, so foliage does not look machined
-        v.co *= 1 + random.uniform(-0.06, 0.06)
+    if key in LEAFY and r >= 0.3:
+        # a crown of foliage is a cluster of rounded puffs, not one ball: a big puff in the middle and
+        # smaller ones bulging out around and over it, so its outline is broken and it catches light in lumps
+        lumpy_sphere(bm, r * 0.68, Vector((0, 0, 0)), 2 if r > 1.2 else 1, 0.05)
+        n = 6 if r > 0.6 else 4
+        for k in range(n):
+            a = k / n * 2 * math.pi + random.uniform(-0.3, 0.3)
+            up = random.uniform(-0.25, 0.55)
+            d = Vector((math.cos(a) * math.cos(up), math.sin(a) * math.cos(up), math.sin(up)))
+            lumpy_sphere(bm, r * random.uniform(0.34, 0.46), d * r * random.uniform(0.45, 0.55), 1, 0.07)  # within r
+    else:
+        bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+        for v in bm.verts:  # a little lumpiness, so foliage does not look machined
+            v.co *= 1 + random.uniform(-0.06, 0.06)
     ob = to_obj(bm, name, key, smooth)
     x, z, y = at
     return place(ob, x, z, y, scale=scale)
@@ -515,11 +555,36 @@ def cherry(x, z, s=1.0):
              (x + math.cos(a) * 0.45 * s, z + math.sin(a) * 0.45 * s, y + 1.6 * s + random.random() * 0.4 * s))
 
 
+def needle_tier(name, key, r, h, at, segs=14):
+    """One tier of a conifer: a cone whose skirt is cut into drooping points of needles, hollow underneath."""
+    bm = bmesh.new()
+    turn = random.uniform(0, math.pi)
+    rim, inner = [], []
+    for k in range(segs * 2):
+        a = k / (segs * 2) * 2 * math.pi + turn
+        out = k % 2 == 0
+        rr = r * (random.uniform(0.95, 1.08) if out else random.uniform(0.68, 0.78))
+        drop = -0.12 * h if out else 0.0  # the points droop
+        rim.append(bm.verts.new((math.cos(a) * rr, math.sin(a) * rr, drop)))
+        inner.append(bm.verts.new((math.cos(a) * rr * 0.35, math.sin(a) * rr * 0.35, 0.22 * h)))
+    tip = bm.verts.new((random.uniform(-0.03, 0.03) * r, random.uniform(-0.03, 0.03) * r, h))
+    mid = [bm.verts.new((v.co.x * 0.55, v.co.y * 0.55, h * 0.45 + v.co.z * 0.5)) for v in rim]
+    n = len(rim)
+    for k in range(n):
+        j = (k + 1) % n
+        bm.faces.new((rim[k], rim[j], mid[j], mid[k]))
+        bm.faces.new((mid[k], mid[j], tip))
+        bm.faces.new((rim[j], rim[k], inner[k], inner[j]))  # the underside, up into the tree
+    ob = to_obj(bm, name, key, smooth=True)  # wound to face outwards (and down underneath)
+    x, z, y = at
+    return place(ob, x, z, y)
+
+
 def pine(x, z, s=1.0):
     y = height(x, z)
     cylinder("trunk", "wood_dark", 0.12 * s, 0.8 * s, (x, z, y - 0.1), segs=8)
-    for k, (r, h) in enumerate(((0.9, 1.3), (0.7, 1.1), (0.45, 0.9))):
-        cylinder("pine", "pine", r * s, h * s, (x, z, y + (0.55 + k * 0.6) * s), segs=10, r2=0.0)
+    for k, (r, h) in enumerate(((0.95, 1.2), (0.75, 1.05), (0.5, 0.9))):
+        needle_tier("pine", "pine", r * s, h * s, (x, z, y + (0.6 + k * 0.6) * s), segs=11)
 
 
 def bush(x, z, s=1.0):
@@ -944,7 +1009,7 @@ def cedar(x, z, s=1.0):
     y = height(x, z)
     cylinder("cedar_trunk", "cedar_bark", 0.16 * s, 2.0 * s, (x, z, y - 0.1), segs=7)
     for k in range(4):
-        cylinder("cedar", "cedar", (1.05 - k * 0.22) * s, 1.5 * s, (x, z, y + (1.2 + k * 0.85) * s), segs=8, r2=0.0)
+        needle_tier("cedar", "cedar", (1.05 - k * 0.22) * s, 1.45 * s, (x, z, y + (1.2 + k * 0.85) * s), segs=12)
 
 
 def nobori(x, z, th, key="nobori_red"):
@@ -1391,7 +1456,8 @@ def dress():
 
     # ---------------- Cherry trees along the river, forests on the hills, bushes and rocks.
     def clear(x, z, r):
-        if dist_to(road, x, z) < 1.7 + r or dist_to(river, x, z) < RIVER_W + 0.9 + r:
+        # crowns reach out about 1.4 m from the trunk: keep them off the road, where the journey's eye passes
+        if dist_to(road, x, z) < 2.9 + r or dist_to(river, x, z) < RIVER_W + 0.9 + r:
             return False
         if pond_dist(x, z) < 1.2 + r:
             return False
@@ -1629,7 +1695,8 @@ def ground_cover():
     under the cedars), clover and little flowers, and puddles in the wet ground of the kappa's home."""
     tufts = {"grass": bmesh.new(), "grass_lush": bmesh.new(), "grass_dark": bmesh.new(), "grass_gold": bmesh.new()}
     flowers = {"clover": bmesh.new(), "flower_yellow": bmesh.new()}
-    for _ in range(5200):
+    layers = {k: (bm.loops.layers.color.new("Col"), bm.loops.layers.uv.new("UVMap")) for k, bm in tufts.items()}
+    for _ in range(7500):
         x, z = random.uniform(X0 + 0.5, X1 - 0.5), random.uniform(Z0 + 0.5, Z1 - 0.5)
         if dist_to(road, x, z) < 1.3 or dist_to(river, x, z) < RIVER_W + 0.6 or pond_dist(x, z) < 0.6:
             continue
@@ -1641,18 +1708,51 @@ def ground_cover():
         key = {"pond": "grass_lush", "shrine": "grass_dark", "gate": "grass_gold"}.get(zone, "grass") if w > 0.35 else "grass"
         y = height(x, z)
         tall = 1.5 if key == "grass_lush" else 1.2 if key == "grass_gold" else 1.0
-        for k in range(3):  # three blades leaning out
+        bm = tufts[key]
+        col, uv = layers[key]
+        material(key)  # makes sure its colour is known
+        base = srgb(LEAF_COL[key])
+        tint = random.uniform(0.9, 1.08)
+        phase = random.random()
+        for k in range(4):  # four flat blades leaning out, dark at the root and light at the tip
             a = random.uniform(0, 2 * math.pi)
-            geom = bmesh.ops.create_cone(tufts[key], cap_ends=False, segments=3, radius1=0.035, radius2=0.0,
-                                         depth=random.uniform(0.22, 0.42) * tall)
-            lean = Matrix.Rotation(random.uniform(0.15, 0.45), 4, Vector((math.cos(a), math.sin(a), 0)))
-            bmesh.ops.transform(tufts[key], matrix=lean, verts=geom["verts"])
-            bmesh.ops.translate(tufts[key], vec=B(x + math.cos(a) * 0.05, z + math.sin(a) * 0.05, y + 0.12 * tall), verts=geom["verts"])
-        if random.random() < (0.25 if zone in ("pond", "gate") else 0.08):
+            hh = random.uniform(0.24, 0.46) * tall
+            lean = random.uniform(0.18, 0.5)
+            ox, oz = x + math.cos(a) * 0.04, z + math.sin(a) * 0.04
+            side = (-math.sin(a), math.cos(a))  # the blade's width runs across its lean
+            pts = []
+            for f, wd in ((0.0, 0.03), (0.55, 0.02), (1.0, 0.0)):
+                out = math.sin(lean) * hh * f ** 1.6  # it bends more towards the tip
+                cx, cz = ox + math.cos(a) * out, oz + math.sin(a) * out
+                cy = y - 0.03 + math.cos(lean) * hh * f
+                pts.append([B(cx + side[0] * wd / 2, cz + side[1] * wd / 2, cy),
+                            B(cx - side[0] * wd / 2, cz - side[1] * wd / 2, cy), f])
+            v0, v1 = bm.verts.new(pts[0][0]), bm.verts.new(pts[0][1])
+            m0, m1 = bm.verts.new(pts[1][0]), bm.verts.new(pts[1][1])
+            tip = bm.verts.new(pts[2][0])
+            frac_of = {v0: 0.0, v1: 0.0, m0: 0.55, m1: 0.55, tip: 1.0}
+            for face in (bm.faces.new((v0, v1, m1, m0)), bm.faces.new((m0, m1, tip))):
+                for loop in face.loops:
+                    f = frac_of[loop.vert]
+                    shade = (0.7 + 0.3 * f ** 0.8) * tint  # (in sRGB, so a gentle range is already a clear change)
+                    warm = 0.1 * f  # tips a touch lighter and yellower, as if catching the sun
+                    loop[col] = (min(1, base[0] * shade + warm * 0.6), min(1, base[1] * shade + warm * 0.5),
+                                 min(1, base[2] * shade), 1.0)
+                    loop[uv].uv = (phase, f)
+        if random.random() < (0.14 if zone in ("pond", "gate") else 0.045):
             fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
             geom = bmesh.ops.create_icosphere(flowers[fk], subdivisions=0, radius=0.05)
             bmesh.ops.translate(flowers[fk], vec=B(x + 0.12, z, y + 0.06), verts=geom["verts"])
-    for key, bm in {**tufts, **flowers}.items():
+    for key, bm in tufts.items():
+        if not bm.verts:
+            bm.free()
+            continue
+        n = len(bm.verts)
+        ob = to_obj(bm, key, key)
+        # the blades take the light like the ground under them: their normals point up
+        ob.data.normals_split_custom_set_from_vertices([(0.0, 0.0, 1.0)] * n)
+        ob["painted"] = True
+    for key, bm in flowers.items():
         if bm.verts:
             to_obj(bm, key, key)
         else:
@@ -1683,6 +1783,109 @@ mark_areas()
 road_surfaces()
 ground_cover()
 
+def paint_foliage():
+    """Bakes light and shade into the foliage's vertex colours: darker low down and deep inside a crown,
+    lighter on its top and outer bulges, each crown a little different in hue. The texture coordinates carry
+    what the app's wind needs: u a phase for the tree, v how far it sways (0 at the ground)."""
+    for ob in [o for o in COLL.objects if o.type == "MESH" and not o.get("painted")]:
+        name = ob.data.materials[0].name if ob.data.materials else ""
+        if name not in LEAF_COL:
+            continue
+        mw = ob.matrix_world
+        rot = mw.to_3x3()
+        world = [mw @ v.co for v in ob.data.vertices]
+        centre = sum(world, Vector()) / len(world)
+        zmin, zmax = min(v.z for v in world), max(v.z for v in world)
+        ground = height(ob.location.x, -ob.location.y)
+        base = srgb(LEAF_COL[name])
+        tint = (random.uniform(0.93, 1.05), random.uniform(0.95, 1.05), random.uniform(0.9, 1.04))
+        phase = (math.sin(ob.location.x * 0.37 + ob.location.y * 0.21) * 0.5 + 0.5)
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        col = bm.loops.layers.color.get("Col") or bm.loops.layers.color.new("Col")
+        uv = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.new("UVMap")
+        for f in bm.faces:
+            for loop in f.loops:
+                p = mw @ loop.vert.co
+                n = (rot @ loop.vert.normal).normalized()
+                up = (p.z - zmin) / max(0.05, zmax - zmin)
+                d = p - centre
+                out = n.dot(d.normalized()) if d.length > 1e-4 else 0.0
+                shade = min(1.0, 0.68 + 0.2 * up + 0.18 * max(0.0, out) + 0.08 * max(0.0, n.z))  # sRGB
+                loop[col] = (min(1, base[0] * shade * tint[0]), min(1, base[1] * shade * tint[1]),
+                             min(1, base[2] * shade * tint[2]), 1.0)
+                loop[uv].uv = (phase, max(0.0, min(1.0, (p.z - ground) / 5.0)))
+        bm.to_mesh(ob.data)
+        bm.free()
+        ob["painted"] = True
+
+
+def shore_foam():
+    """A band of foam where the water meets the bank, along both sides of the river and round the pool. It
+    follows the real water line (where the ground comes up through the water), found by searching outwards.
+    u runs along it in metres (divided by UV_SPAN), v across it: 0 in the water, 1 at the bank."""
+    level = -0.3
+
+    def shore(x, z, dx, dz, start, stop):
+        lo, hi = start, stop
+        if height(x + dx * hi, z + dz * hi) < level:
+            return None  # no bank within reach here (the river runs out of the map, or under the bridge)
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            if height(x + dx * mid, z + dz * mid) < level:
+                lo = mid
+            else:
+                hi = mid
+        return hi
+
+    def band(points, name):
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new("UVMap")
+        rows, run = [], 0.0
+        for k, (sx, sz, nx, nz) in enumerate(points):
+            if k:
+                run += math.hypot(sx - points[k - 1][0], sz - points[k - 1][1])
+            inner = bm.verts.new(B(sx - nx * 0.7, sz - nz * 0.7, level + 0.015))
+            outer = bm.verts.new(B(sx + nx * 0.12, sz + nz * 0.12, level + 0.015))
+            rows.append((inner, outer, run))
+        for (i0, o0, r0), (i1, o1, r1) in zip(rows, rows[1:]):
+            if math.hypot(i0.co.x - i1.co.x, i0.co.y - i1.co.y) > 1.5:
+                continue  # a gap where the bank was out of reach
+            face = bm.faces.new((i0, i1, o1, o0))
+            if face.normal.z < 0:
+                face.normal_flip()
+            for loop in face.loops:
+                r, v = {i0: (r0, 0), o0: (r0, 1), i1: (r1, 0), o1: (r1, 1)}[loop.vert]
+                loop[uv].uv = (r / UV_SPAN, v)
+        ob = to_obj(bm, name, "shore_foam")
+        ob["painted"] = True
+
+    line = resample([(x, z) for x, z in river if X0 - 1 < x < X1 + 1 and Z0 - 1 < z < Z1 + 1], 0.5)
+    for sign in (1, -1):
+        pts = []
+        for k, (x, z) in enumerate(line):
+            a, b = line[max(0, k - 1)], line[min(len(line) - 1, k + 1)]
+            tx, tz = b[0] - a[0], b[1] - a[1]
+            tn = math.hypot(tx, tz) or 1
+            nx, nz = -tz / tn * sign, tx / tn * sign
+            d = shore(x, z, nx, nz, 0.5, RIVER_W + 1.2)
+            if d is not None and X0 < x + nx * d < X1 and Z0 < z + nz * d < Z1:
+                pts.append((x + nx * d, z + nz * d, nx, nz))
+        band(pts, "river_foam")
+    px, pz = pond_at
+    pts = []
+    for k in range(97):
+        a = k / 96 * 2 * math.pi
+        nx, nz = math.cos(a), math.sin(a)
+        d = shore(px, pz, nx, nz, 0.5, pond_r * 1.5 + 1.2)
+        if d is not None:
+            pts.append((px + nx * d, pz + nz * d, nx, nz))
+    band(pts, "pond_foam")
+
+
+shore_foam()
+paint_foliage()
+
 # One mesh per material keeps the web scene cheap. Joining gives every part the ground's colour
 # attribute, so the others get it first, in white (their own colour then shows unchanged).
 bpy.ops.object.select_all(action="DESELECT")
@@ -1699,6 +1902,60 @@ bpy.ops.object.join()
 world = bpy.context.view_layer.objects.active
 world.name = "region"
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+# Texture coordinates for the materials the app lays a surface on (roof tiles, wood grain, plaster, thatch,
+# stone, cloth): in metres, each face projected flat onto itself. On a roof, u runs along the eave and v up the
+# slope, so the tile rows and thatch strands run downhill; wood turns so its grain runs along the longer side
+# of each face. Each face is shifted by whole steps of UV_STEP to keep the numbers small (the app's texture
+# sizes all divide it, so the shift does not show), then divided by UV_SPAN so they fit in 0..1 and compress
+# to 16 bits (the app multiplies back). Other materials get one constant point: no extra vertices.
+UV_KIND = {
+    **dict.fromkeys(("tile", "tile_ridge", "roof_red", "roof_slate", "thatch", "thatch_dark", "reed_thatch"), "slope"),
+    **dict.fromkeys(("wood", "wood_dark", "timber", "lattice", "board_fence", "torii", "cedar_bark", "bamboo",
+                     "kanban"), "grain"),
+    **dict.fromkeys(("water",), "flat"),
+    "falls": "grain",
+    **dict.fromkeys(("plaster", "wall", "stone", "stone_dark", "moss_stone", "kappa_stone", "rock_mountain",
+                     "slab", "slab_dark", "step_stone", "straw", "shoji", "indigo", "nobori_white", "nobori_red",
+                     "nobori_indigo", "awning_red", "awning_blue", "awning_green", "cloth", "cloth_ochre",
+                     "cloth_green", "kohaku_red", "felt"), "flat"),
+}
+
+
+def project_uvs(ob):
+    names = [m.name for m in ob.data.materials]
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    uv = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.new("UVMap")
+    up = Vector((0, 0, 1))
+    for f in bm.faces:
+        name = names[f.material_index]
+        if name == "ground" or name in LEAF_COL or name == "shore_foam":
+            continue  # these wrote their own (the ground's planar, the wind's weights, the foam's band)
+        kind = UV_KIND.get(name)
+        if kind is None:
+            for loop in f.loops:
+                loop[uv].uv = (0.0, 0.0)
+            continue
+        n = f.normal
+        t = up.cross(n)
+        t = Vector((1, 0, 0)) if t.length < 0.2 else t.normalized()
+        b = n.cross(t)
+        us = [loop.vert.co.dot(t) for loop in f.loops]
+        vs = [loop.vert.co.dot(b) for loop in f.loops]
+        if kind == "grain" and max(us) - min(us) > max(vs) - min(vs):
+            us, vs = vs, [-u for u in us]
+        du = math.floor(min(us) / UV_STEP) * UV_STEP
+        dv = math.floor(min(vs) / UV_STEP) * UV_STEP
+        for loop, u, v in zip(f.loops, us, vs):
+            loop[uv].uv = ((u - du) / UV_SPAN, (v - dv) / UV_SPAN)
+            if loop[uv].uv.x > 1 or loop[uv].uv.y > 1:
+                print("warning: a face wider than UV_SPAN:", name)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+project_uvs(world)
 
 bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", export_apply=True, export_vertex_color="MATERIAL",
                           export_yup=True, export_cameras=False, export_lights=False)

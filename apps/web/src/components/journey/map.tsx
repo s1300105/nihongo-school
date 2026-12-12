@@ -606,11 +606,11 @@ export function JourneyMap({
       placeAt.forEach((p, i) => {
         const el = markerEls.current[i];
         if (!el) return;
-        const q = screen(p);
-        el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
-        // The place the kappa stands on is under its feet: show its marker again once it walks on.
+        // The place the kappa stands on is under its feet: its marker floats over the kappa's head instead.
         const under = Math.abs(region.places[i].t - u) < 0.006;
-        el.style.visibility = q.behind || under ? "hidden" : "visible";
+        const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 0.9, 0)) : p);
+        el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
+        el.style.visibility = q.behind ? "hidden" : "visible";
       });
       if (exitEl.current && exitAt) {
         const q = screen(exitAt);
@@ -655,6 +655,10 @@ export function JourneyMap({
     if (stateOf(i) === "locked") return;
     setSelected(i);
     goTo.current(i);
+  };
+  const progressOf = (i: number) => {
+    const ls = stops?.[i]?.lessons;
+    return ls?.length ? `, ${ls.filter((x) => x.status === "done").length} of ${ls.length} lessons done` : "";
   };
   const allDone = exitOpen ?? (region ? (stops ? stops.every((x) => x.state === "done") : done >= region.places.length) : false);
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
@@ -706,7 +710,7 @@ export function JourneyMap({
               ref={(el) => void (markerEls.current[i] = el)}
               type="button"
               onClick={() => choose(i)}
-              aria-label={`${p.name}${state === "locked" ? " (locked)" : ""}`}
+              aria-label={`${p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
               className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] shadow-md transition-[width,height] ${
                 state === "done"
@@ -732,6 +736,14 @@ export function JourneyMap({
               ) : (
                 <Lock className="size-4" strokeWidth={3} aria-hidden />
               )}
+              {/* How many of its lessons are done: a dot each, green when done, yellow when begun. */}
+              {stops?.[i]?.lessons.length ? (
+                <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm">
+                  {stops[i].lessons.map((x, k) => (
+                    <span key={k} className={`size-2 rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
+                  ))}
+                </span>
+              ) : null}
             </button>
           );
         })}

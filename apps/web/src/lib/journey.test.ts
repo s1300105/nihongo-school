@@ -31,7 +31,7 @@ describe("townStops", () => {
     expect(currentTown(path).number).toBe(1);
   });
 
-  it("with everything open (the trial), every place whose lessons are made can be played", () => {
+  it("with everything open, every place whose lessons are made can be played", () => {
     const path = buildPath({ units, sets, progress: finished(), openAll: true });
     const stops = townStops(path, N5_TOWNS[0]);
     expect(stops.map((x) => x.state).slice(0, 4)).toEqual(["current", "open", "open", "soon"]);
@@ -42,5 +42,15 @@ describe("townStops", () => {
     const many = Array.from({ length: 8 }, (_, i) => unit(i + 1, 3));
     const path = buildPath({ units: many, sets: many.flatMap((_, u) => [1, 2, 3].map((l) => set(u + 1, l))), progress: finished() });
     expect(townStops(path, N5_TOWNS[1])[0].lessons[0].title).toBe("Set 8.1");
+  });
+
+  it("filling (the trial), every place has three lessons: the slots not made yet take the made ones in turn", () => {
+    const path = buildPath({ units, sets, progress: finished("S11"), openAll: true });
+    const stops = townStops(path, N5_TOWNS[0], { fill: true });
+    expect(stops.every((x) => x.lessons.length === 3 && x.state !== "soon")).toBe(true);
+    expect(stops[2].lessons.map((l) => l.title)).toEqual(["Set 2.3", "Set 2.4", "Set 1.1"]);
+    expect(stops[3].lessons.map((l) => l.title)).toEqual(["Set 1.2", "Set 1.3", "Set 1.4"]);
+    expect(stops[3].talks).toEqual([]); // a stand-in brings no talk
+    expect(stops[1].talks.map((t) => t.unitId)).toEqual(["U1"]);
   });
 });

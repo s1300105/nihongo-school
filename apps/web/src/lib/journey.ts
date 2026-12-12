@@ -54,12 +54,24 @@ export type Stop = {
   next: string | null;
 };
 
-/** The places of a town, from the rank's path: three lessons each, from where the towns before it end. */
-export function townStops(units: PathUnit[], town: JourneyTown, towns = N5_TOWNS): Stop[] {
+/**
+ * The places of a town, from the rank's path: three lessons each, from where the towns before it end.
+ * `fill` (the trial): a slot with no lesson made yet takes one of the lessons that are, in turn, so every
+ * place has three to try; as lessons are made they take their own slots.
+ */
+export function townStops(units: PathUnit[], town: JourneyTown, opts: { towns?: JourneyTown[]; fill?: boolean } = {}): Stop[] {
+  const towns = opts.towns ?? N5_TOWNS;
   const all = units.flatMap((u) => u.items.map((x, k) => ({ u, x, last: k === u.items.length - 1 })));
+  const made = all.filter((m) => m.x.set && m.x.status !== "locked");
   const from = towns.filter((t) => t.number < town.number).reduce((n, t) => n + t.places, 0);
   return Array.from({ length: town.places }, (_, i) => {
-    const mine = all.slice((from + i) * LESSONS_PER_PLACE, (from + i + 1) * LESSONS_PER_PLACE);
+    const start = (from + i) * LESSONS_PER_PLACE;
+    const own = all.slice(start, start + LESSONS_PER_PLACE);
+    const mine = Array.from({ length: opts.fill && made.length ? LESSONS_PER_PLACE : own.length }, (_, j) => {
+      const real = own[j];
+      if (real?.x.set || !opts.fill || !made.length) return real;
+      return { ...made[(start + j) % made.length], last: false }; // a stand-in, played again here
+    }).filter((m): m is (typeof all)[number] => !!m);
     const lessons: StopLesson[] = mine.map(({ u, x }) => ({
       title: x.set?.title ?? "Coming soon",
       unit: `Unit ${u.position} · ${u.title}`,
@@ -68,19 +80,21 @@ export function townStops(units: PathUnit[], town: JourneyTown, towns = N5_TOWNS
       replay: x.status === "done",
       href: x.set && x.status !== "locked" ? `/lesson/${x.set.code}?part=${x.nextPart}` : null,
     }));
-    const talks = mine.filter((m) => m.last).map(({ u }) => ({ unitId: u.id, unit: `Unit ${u.position} · ${u.title}`, state: u.talk.state }));
-    const made = mine.filter((m) => m.x.set);
-    const state: Stop["state"] = !made.length
+    const talks = own
+      .filter((m) => m.last && m.u.items.some((x) => x.set)) // (a unit with no lessons made has nothing to talk about yet)
+      .map(({ u }) => ({ unitId: u.id, unit: `Unit ${u.position} · ${u.title}`, state: u.talk.state }));
+    const playable = mine.filter((m) => m.x.set);
+    const state: Stop["state"] = !playable.length
       ? "soon"
-      : made.every((m) => m.x.status === "done") // (lessons not made yet do not count)
+      : playable.every((m) => m.x.status === "done") // (lessons not made yet do not count)
         ? "done"
-        : made.some((m) => m.x.status === "current")
+        : playable.some((m) => m.x.status === "current")
           ? "current"
-          : made.some((m) => m.x.status === "open")
+          : playable.some((m) => m.x.status === "open")
             ? "open"
             : "locked";
-    const playable = lessons.filter((x) => x.href);
-    const next = (playable.find((x) => x.status !== "done") ?? playable[0])?.href ?? null;
+    const ready = lessons.filter((x) => x.href);
+    const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
     return { state, lessons, talks, next };
   });
 }

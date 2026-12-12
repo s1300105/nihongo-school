@@ -54,7 +54,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const here = student.level === "n5" || OPEN_ALL ? currentTown(units) : null;
   const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (OPEN_ALL || t.number <= (here?.number ?? 1) + 1)) : undefined;
   const town = here ? (picked ?? (here.map ? here : N5_TOWNS[0])) : null;
-  const stops = town ? townStops(units, town) : null;
+  const stops = town ? townStops(units, town, { fill: OPEN_ALL }) : null; // (the trial: three to try at every place)
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">

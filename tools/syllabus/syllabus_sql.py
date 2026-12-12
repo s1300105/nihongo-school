@@ -63,29 +63,37 @@ def main():
     rows = []
     for t in towns:
         for p in t["places"]:
-            place = (f"(select p.id from public.syllabus_places p join public.syllabus_towns t on t.id = p.town_id "
-                     f"where t.rank = {q(RANK)} and t.number = {t['number']} and p.number = {p['number']})")
             pos = 0
+            items = []
             for k in p["kana_ids"]:
-                pos += 1
                 kr = kmap[k]
-                details = {"script": kr["script"], "kind": kr["kind"], "romaji": kr["romaji"], "note": kr["note"]}
-                rows.append(f"({q(RANK)}, 'kana', {q(k)}, {place}, 'use', {pos}, {q(kr['kana'])}, null, null, "
-                            f"{q(json.dumps(details, ensure_ascii=False))})")
+                d = {"script": kr["script"], "kind": kr["kind"]}
+                d.update({key: kr[key] for key in ("romaji", "note") if kr[key]})
+                items.append(("kana", k, "use", kr["kana"], None, None, d))
             for tier, w in p["words"]:
-                pos += 1
-                details = {"pos": w["pos"], "source": w["source"], "jmdict_seq": w["jmdict_seq"] or None}
-                rows.append(f"({q(RANK)}, 'word', {q(w['id'])}, {place}, {q(tier)}, {pos}, {q(w['written'])}, "
-                            f"{q(w['reading'])}, {q(w['meaning_en'])}, {q(json.dumps(details, ensure_ascii=False))})")
+                d = {"pos": w["pos"]}
+                if w["jmdict_seq"]:
+                    d["jmdict_seq"] = int(w["jmdict_seq"])
+                if w["source"] != "jlpt5":
+                    d["source"] = w["source"]
+                items.append(("word", w["id"], tier, w["written"], w["reading"], w["meaning_en"], d))
             for g in p["grammar"]:
-                pos += 1
                 gr = gmap[g]
-                details = {"example_ja": gr["example_ja"], "example_en": gr["example_en"], "source": gr["source"]}
-                rows.append(f"({q(RANK)}, 'grammar', {q(g)}, {place}, 'use', {pos}, {q(gr['pattern'])}, null, "
-                            f"{q(gr['meaning_en'])}, {q(json.dumps(details, ensure_ascii=False))})")
-    for i in range(0, len(rows), 200):
-        out.append("insert into public.syllabus_items (rank, kind, code, place_id, tier, position, label, reading, "
-                   "meaning_en, details) values\n  " + ",\n  ".join(rows[i:i + 200]) + ";")
+                d = {"example_ja": gr["example_ja"], "example_en": gr["example_en"], "source": gr["source"]}
+                items.append(("grammar", g, "use", gr["pattern"], None, gr["meaning_en"], d))
+            for kind, code, tier, label, reading, meaning, d in items:
+                pos += 1
+                rows.append(f"({q(kind)},{q(code)},{t['number']},{p['number']},{q(tier)},{pos},{q(label)},{q(reading)},"
+                            f"{q(meaning)},{q(json.dumps(d, ensure_ascii=False, separators=(',', ':')))})")
+    # One statement per chunk, each small enough to send on its own (the SQL editor or the MCP tool).
+    for i in range(0, len(rows), 150):
+        out.append(
+            "insert into public.syllabus_items (rank, kind, code, place_id, tier, position, label, reading, meaning_en, details)\n"
+            f"select {q(RANK)}, v.kind, v.code, p.id, v.tier, v.pos, v.label, v.reading, v.meaning, v.details::jsonb\n"
+            "from (values\n  " + ",\n  ".join(rows[i:i + 150]) + "\n) v(kind, code, town, place, tier, pos, label, reading, meaning, details)\n"
+            f"join public.syllabus_towns t on t.rank = {q(RANK)} and t.number = v.town\n"
+            "join public.syllabus_places p on p.town_id = t.id and p.number = v.place;"
+        )
     # Link words to the vocab table: same JMdict entry and reading, else the same spelling and reading.
     out.append(f"""update public.syllabus_items i set vocab_id = (
   select v.id from public.vocab v

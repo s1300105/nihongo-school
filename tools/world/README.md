@@ -22,7 +22,7 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5
 
 ## 町ごとの地図
 
-- 町は1つずつ別の配置ファイルにする（例：`n5-pond.json` → `apps/web/public/world/n5-pond/`）。アプリは今いる町だけを読み込む。
+- 町は1つずつ別の配置ファイルにする（`n5-pond.json` → `apps/web/public/world/n5-pond/`、`n5-market.json` → `n5-market/`）。アプリは今いる町だけを読み込む。新しい町は `apps/web/src/lib/journey.ts` の町の一覧に `map` を書くと、全体図と前の町の出口からつながる。
 - 配置ファイルの主な項目：
   - `dress`：飾り付けの関数（`build.py` の `TOWN_DRESS`）
   - `rim`（町を囲む高台：高さ・幅・出口の隙間）、`openings`（道が町を出るところ）、`bumps`（崖や丘）

@@ -361,8 +361,8 @@ road = resample(catmull(L["road"]))
 river = resample(catmull(L["river"]), 0.5)
 # What dresses it: "n5" is the whole first region in one (the older layout); a town names its own dressing.
 DRESS = L.get("dress", "n5")
-PONDS = L.get("ponds") or [L["pond"]]  # each {"at": [x, z], "r": radius}
-pond_at, pond_r = PONDS[0]["at"], PONDS[0]["r"]
+PONDS = L.get("ponds", [L["pond"]] if "pond" in L else [])  # each {"at": [x, z], "r": radius}
+pond_at, pond_r = (PONDS[0]["at"], PONDS[0]["r"]) if PONDS else ((1e6, 1e6), 0.0)
 MARKET = [p for p in road if -16.5 <= p[0] <= 8.5 and p[1] > -4.0] if DRESS == "n5" else []
 
 
@@ -390,7 +390,7 @@ def pond_dist_one(p, x, z):
 
 def pond_dist(x, z):
     """Distance outside the nearest pool's edge (negative inside)."""
-    return min(pond_dist_one(p, x, z) for p in PONDS)
+    return min((pond_dist_one(p, x, z) for p in PONDS), default=1e9)
 
 
 def in_pond_bowl(x, z):
@@ -2174,7 +2174,216 @@ def dress_pond_town():
             OCC.append((x, z, 1.0))
 
 
-TOWN_DRESS = {"pond_town": dress_pond_town}
+def kura(x, z, th, w=2.6, d=2.2, h=2.5, sign=None):
+    """A storehouse: thick white plaster walls over a dark tiled base, small iron-shuttered windows, a heavy
+    door with its own little roof, and a tiled roof with a ridge."""
+    y = height(x, z)
+    box("plinth", "stone_dark", (w + 0.25, d + 0.25, 0.3), (x, z, y + 0.08), th)
+    box("kura_base", "slab_dark", (w + 0.04, d + 0.04, 0.9), (x, z, y + 0.23 + 0.45), th, bevel=0.02)
+    box("kura_walls", "plaster", (w, d, h), (x, z, y + 0.23 + h / 2), th, bevel=0.03)
+    for lx in (-w * 0.28, w * 0.28):
+        box("kura_window", "black", (0.42, 0.06, 0.42), (*local(x, z, th, lx, d / 2 + 0.01), y + 0.23 + h * 0.75), th)
+    box("kura_door", "black", (0.95, 0.07, 1.45), (*local(x, z, th, 0, d / 2 + 0.02), y + 0.23 + 0.72), th)
+    box("kura_hisashi", "tile", (1.5, 0.6, 0.07), (*local(x, z, th, 0, d / 2 + 0.25), y + 0.23 + 1.65), th, tilt=0.35)
+    gable_roof("roof", "tile", w, d, 0.85, (x, z, y + 0.23 + h), th, overhang=0.32)
+    box("ridge", "tile_ridge", (w + 0.6, 0.15, 0.12), (x, z, y + 0.23 + h + 0.86), th)
+    if sign:
+        box("kanban", "kanban", (1.2, 0.06, 0.32), (*local(x, z, th, 0, d / 2 + 0.06), y + 0.23 + h * 0.93), th)
+
+
+def sakagura(x, z, th):
+    """The sake brewery: a long storehouse with a ball of cedar sprigs (sugidama) under its eave, casks out
+    front and a cart."""
+    kura(x, z, th, w=4.6, d=3.0, h=2.8, sign=True)
+    y = height(x, z)
+    sx, sz = local(x, z, th, -1.7, 1.75)
+    cylinder("sugidama_cord", "rope", 0.015, 0.4, (sx, sz, y + 2.4), segs=4, smooth=False)
+    blob("sugidama", "cedar", 0.36, (sx, sz, y + 2.1), sub=2)
+    for k in range(5):  # casks, two high
+        cx, cz = local(x, z, th, 0.9 + (k % 3) * 0.55, 2.0)
+        taru(cx, cz) if k < 3 else cylinder("taru", "wood", 0.24, 0.5, (cx + 0.27, cz, y + 0.5), segs=14)
+    cart(*local(x, z, th, -0.4, 3.2), th + 0.3)
+
+
+def fish_shed(x, z, th):
+    """The fish market by the canal: a tiled roof on posts over long tables of fish on ice."""
+    y = height(x, z)
+    for lx in (-1.9, 0, 1.9):
+        for lf in (-1.1, 1.1):
+            cylinder("shed_post", "timber", 0.08, 2.2, (*local(x, z, th, lx, lf), y), segs=6, smooth=False)
+    gable_roof("shed_roof", "tile", 4.2, 2.6, 0.7, (x, z, y + 2.2), th, overhang=0.35)
+    for lf in (-0.55, 0.55):
+        box("fish_table", "wood", (3.6, 0.7, 0.08), (*local(x, z, th, 0, lf), y + 0.75), th)
+        box("fish_table_legs", "timber", (3.5, 0.6, 0.72), (*local(x, z, th, 0, lf), y + 0.37), th)
+        for k in range(9):
+            px, pz = local(x, z, th, -1.6 + k * 0.4, lf + random.uniform(-0.12, 0.12))
+            box("ice", "ice", (0.32, 0.42, 0.05), (px, pz, y + 0.82), th)
+            blob("fish", "fish", 0.055, (px, pz, y + 0.88), sub=1, scale=(1, 3.2, 0.6))
+    for k in range(3):
+        taru(*local(x, z, th, -2.4 + k * 0.6, 1.7))
+
+
+def chaya(x, z, th):
+    """A tea house: a small house with a noren, red benches and a parasol out front, a lantern."""
+    machiya(x, z, th, w=2.6, shop=True)
+    nodate(*local(x, z, th, -0.5, 2.3), th)
+    nodate(*local(x, z, th, 1.9, 2.0), th + 0.25)
+
+
+def street(zone_id, stalls=True, step=13):
+    """A town street along the road through a zone: paving wall to wall, stalls in front of town houses on
+    both sides, banners and lanterns strung across. Returns the road points it covers."""
+    pts = [p_ for p_ in road if zone_at(*p_)[0] == zone_id and zone_weight(ZONE_BY_ID[zone_id], *p_) > 0.35]
+    for i in range(0, len(pts), 3):  # stone slabs, in rows across the street
+        x0, z0 = pts[i]
+        if dist_to(river, x0, z0) < RIVER_W + 1.5:
+            continue
+        hd = heading(pts, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for j in range(-5, 6):
+            sx, sz = x0 + nx * j * 0.58 + random.uniform(-0.03, 0.03), z0 + nz * j * 0.58
+            if dist_to(river, sx, sz) < RIVER_W + 1.0:
+                continue
+            box("slab", "slab" if (i // 3 + j) % 3 else "slab_dark", (0.56 + random.uniform(-0.04, 0.06), 0.54, 0.06),
+                (sx, sz, height(sx, sz) + random.uniform(0.0, 0.025)), -hd)
+    kinds = ("veg", "fish", "pottery", "cloth", "sweets")
+    houses = []
+    for k, (x0, z0) in enumerate(pts[::step]):
+        i = pts.index((x0, z0))
+        hd = heading(pts, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (1, -1):
+            th = facing(-nx * side, -nz * side)
+            sx, sz = x0 + nx * side * 2.35, z0 + nz * side * 2.35
+            if stalls and free(sx, sz, 0.9, 1.4):
+                market_stall(sx, sz, th, kinds[(k * 2 + (side > 0)) % len(kinds)])
+                OCC.append((sx, sz, 1.4))
+            for row, off in ((0, 4.7), (1, 8.4)):
+                bx, bz = x0 + nx * side * off, z0 + nz * side * off
+                if not free(bx, bz, 1.6, off - 1.8) or any(math.hypot(bx - hx, bz - hz) < 3.3 for hx, hz in houses):
+                    continue
+                houses.append((bx, bz))
+                machiya(bx, bz, th, w=2.5 + (k % 2) * 0.3, shop=row == 0)
+                OCC.append((bx, bz, 2.2))
+                if row == 0 and k % 2 == 0:
+                    nobori(*local(bx, bz, th, -1.35, 1.6), th, ("nobori_red", "nobori_indigo", "nobori_white")[(k + side) % 3])
+        if k % 2 == 1:  # lanterns strung across the street
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
+    return pts
+
+
+def place_at(name):
+    return next(p_ for p_ in L["places"] if p_["name"] == name)["at"]
+
+
+def beside(name, off, side=1):
+    """A point `off` metres to one side of the road at a place (side 1: to its left as you walk on)."""
+    px, pz = place_at(name)
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - px, road[i][1] - pz))
+    hd = heading(road, k)
+    nx, nz = -math.sin(hd), math.cos(hd)
+    x, z = road[k][0] + nx * side * off, road[k][1] + nz * side * off
+    return x, z, facing(-nx * side, -nz * side)  # (and the turn that faces the road)
+
+
+def dress_market_town():
+    """Tanuki's Market, the second town: a busy main street of stalls and town houses inside its gate, the
+    canal with its fish market, tea house and cherry trees, and the lane of white storehouses and the sake
+    brewery on the way out to the shrine."""
+    bridges()
+
+    # ---------------- The way in: the town gate, its walls and banners.
+    gx, gz = place_at("The town gate")
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (gx - 3.0), road[i][1] - gz))
+    hd = heading(road, k)
+    kido(road[k][0], road[k][1], hd)
+    nx, nz = -math.sin(hd), math.cos(hd)
+    for side in (-1, 1):
+        board_wall((road[k][0] + nx * side * 2.0, road[k][1] + nz * side * 2.0),
+                   (road[k][0] + nx * side * 12.0, road[k][1] + nz * side * 12.0))
+        nobori(road[k][0] + math.cos(hd) * 1.5 + nx * side * 2.6, road[k][1] + math.sin(hd) * 1.5 + nz * side * 2.6,
+               facing(math.cos(hd), math.sin(hd)), "nobori_red" if side > 0 else "nobori_indigo")
+    OCC.append((road[k][0], road[k][1], 3.0))
+    gh = beside("The town gate", 4.6, -1)
+    guard_house(gh[0], gh[1], gh[2])
+    OCC.append((gh[0], gh[1], 2.2))
+
+    # ---------------- Main street: stalls and town houses, Tanuki's shop with its clay tanuki.
+    tx, tz, tth = beside("Tanuki's shop", 4.7, 1)
+    machiya(tx, tz, tth, w=3.0, shop=True)
+    shigaraki_tanuki(*local(tx, tz, tth, -1.1, 1.6), tth, 1.3)
+    engidai(*local(tx, tz, tth, 1.0, 1.65), tth)
+    OCC.append((tx, tz, 2.6))
+    vx, vz, vth = beside("The greengrocer", 2.35, -1)
+    market_stall(vx, vz, vth, "veg")
+    market_stall(*local(vx, vz, vth, 2.1, 0), vth, "veg")
+    OCC.extend([(vx, vz, 1.4), (*local(vx, vz, vth, 2.1, 0), 1.4)])
+    street("street")
+    wx, wz, _ = beside("The greengrocer", 9.5, 1)
+    if free(wx, wz, 0.6):
+        well(wx, wz)
+        OCC.append((wx, wz, 0.8))
+
+    # ---------------- The canal: willows and cherry trees, boats moored, the fish market and the tea house.
+    fx, fz, fth = beside("The fish market", 3.6, 1)
+    fish_shed(fx, fz, fth)
+    OCC.append((fx, fz, 3.0))
+    cx, cz, cth = beside("The tea house", 4.8, -1)
+    chaya(cx, cz, cth)
+    OCC.append((cx, cz, 3.0))
+    for k, (x, z) in enumerate(river[::6]):
+        i = river.index((x, z))
+        if zone_at(x, z)[0] != "canal":
+            continue
+        hd = heading(river, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            bx, bz = x + nx * side * (RIVER_W + 2.4), z + nz * side * (RIVER_W + 2.4)
+            if free(bx, bz, 1.2, 2.8):
+                (cherry if (k + side) % 3 else willow)(bx, bz, random.uniform(0.95, 1.15))
+                OCC.append((bx, bz, 1.4))
+        if k % 3 == 1:
+            boat(x + nx * 0.5, z + nz * 0.5, -hd + math.pi / 2 + random.uniform(-0.2, 0.2))
+    for k in range(4):
+        x, z, _ = beside("The tea house", 2.0 + k * 0.01, 1 if k % 2 else -1)
+        lx, lz = x + random.uniform(-3, 3), z + random.uniform(-3, 3)
+        if free(lx, lz, 0.4, 1.4):
+            toro(lx, lz, 0.9)
+            OCC.append((lx, lz, 0.5))
+
+    # ---------------- Storehouse lane: white storehouses either side, the sake brewery, casks and rice bales.
+    sx, sz, sth = beside("The sake brewery", 5.2, 1)
+    sakagura(sx, sz, sth)
+    OCC.append((sx, sz, 3.6))
+    pts = [p_ for p_ in road if zone_at(*p_)[0] == "lane"]
+    for k, (x0, z0) in enumerate(pts[::11]):
+        i = pts.index((x0, z0))
+        hd = heading(pts, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (1, -1):
+            bx, bz = x0 + nx * side * 4.4, z0 + nz * side * 4.4
+            if free(bx, bz, 1.7, 2.6):
+                kura(bx, bz, facing(-nx * side, -nz * side), w=2.6 + (k % 2) * 0.4, sign=k % 3 == 0)
+                OCC.append((bx, bz, 2.3))
+            elif free(bx, bz, 0.8, 2.0) and k % 2:
+                tawara_stack(bx, bz, facing(-nx * side, -nz * side))
+                OCC.append((bx, bz, 1.0))
+    ex, ez = OPENINGS[-1]  # the way out, to the shrine
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (ex - 5.0), road[i][1] - ez))
+    torii(road[k][0], road[k][1], heading(road, k) + math.pi / 2, s=1.0)
+    OCC.append((road[k][0], road[k][1], 2.4))
+
+    # ---------------- The woods round it all, and trees in what open ground is left.
+    rim_woods([cedar, pine, maple, cherry, bamboo, cedar])
+    scatter("canal", [cherry, bush], 10, r=1.0)
+    for _ in range(30):
+        x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
+        if zone_at(x, z)[0] != "street" and free(x, z, 1.0):
+            (cherry if random.random() < 0.5 else pine if random.random() < 0.5 else bush)(x, z, random.uniform(0.9, 1.2))
+            OCC.append((x, z, 1.0))
+
+
+TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town}
 
 build_ground()
 water()

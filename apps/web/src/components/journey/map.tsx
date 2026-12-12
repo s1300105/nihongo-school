@@ -1,13 +1,15 @@
 "use client";
 
-import { Check, Lock, LogOut, Play } from "lucide-react";
+import { Check, Lock, LogOut, Map as MapIcon, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
+import { N5_TOWNS } from "@/lib/journey";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
+import { RegionOverview } from "./overview";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
@@ -73,10 +75,13 @@ export function JourneyMap({
   done = 4,
   kappa3d = true,
   quality: forced,
+  arrive = false,
 }: {
   region?: string;
   done?: number;
   kappa3d?: boolean;
+  /** Just come from the town before: play the walk in from the town's entrance to its first place. */
+  arrive?: boolean;
   /** Leave out to pick it from how fast the device draws. */
   quality?: Quality;
 }) {
@@ -97,6 +102,7 @@ export function JourneyMap({
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
+  const [overview, setOverview] = useState(false); // the region's 2D map
 
   useEffect(() => {
     let live = true;
@@ -262,7 +268,7 @@ export function JourneyMap({
     if (!kappa3d) scene.add(blob);
 
     // where the kappa stands: at the current place (at the last one, once all are done)
-    let u = region.places[Math.min(done, region.places.length - 1)]?.t ?? 0;
+    let u = arrive ? 0 : (region.places[Math.min(done, region.places.length - 1)]?.t ?? 0);
     let target = u;
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
@@ -275,6 +281,10 @@ export function JourneyMap({
         () => {
           ready3d = true;
           setReady(true);
+          if (arrive && region.places.length) {
+            arriving = true;
+            goTo.current(0); // the walk in from the entrance
+          }
         },
         (e) => {
           console.error("journey map: the region did not load; trying again", e);
@@ -304,6 +314,7 @@ export function JourneyMap({
     };
 
     let onJourney = false;
+    let arriving = false; // the walk in, on coming from the town before
     let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
@@ -328,6 +339,7 @@ export function JourneyMap({
       setJourney(false);
       setTitle(null);
       if (trip.place < 0) setLeaving(true);
+      arriving = false;
       // Back on the map, the kappa walks from where it was to the place.
       u = trip.from;
       target = trip.to;
@@ -459,6 +471,8 @@ export function JourneyMap({
             phase.titled = true;
             if (trip.place < 0) {
               setTitle({ place: region.exit!.next, town: region.exit!.name });
+            } else if (arriving && region.title) {
+              setTitle({ place: region.title.name, town: `Town ${region.title.number} of ${region.title.of}` });
             } else {
               const p = region.places[trip.place];
               const town = region.towns.find((t) => t.id === p.town);
@@ -595,7 +609,7 @@ export function JourneyMap({
       finish.dispose();
       renderer.dispose();
     };
-  }, [region, regionId, done, kappa3d, forced]);
+  }, [region, regionId, done, kappa3d, forced, arrive]);
 
   const choose = (i: number) => {
     if (stateOf(i) === "locked") return;
@@ -603,6 +617,7 @@ export function JourneyMap({
     goTo.current(i);
   };
   const allDone = region ? done >= region.places.length : false;
+  const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
   const leave = () => {
     if (!allDone) return;
     setLeaving(false);
@@ -711,12 +726,32 @@ export function JourneyMap({
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
 
+        {region?.title && !journey ? (
+          <button
+            type="button"
+            onClick={() => setOverview(true)}
+            className="absolute top-3 left-3 flex items-center gap-1.5 rounded-2xl border-2 border-white bg-white/90 px-3 py-1.5 text-sm font-black text-stone-700 shadow-md hover:bg-white"
+          >
+            <MapIcon className="size-4" strokeWidth={3} aria-hidden />
+            N5 map
+          </button>
+        ) : null}
+        {overview && region?.title && !journey ? (
+          <RegionOverview current={region.title.number} nextOpen={allDone} onClose={() => setOverview(false)} />
+        ) : null}
+
         {leaving && region?.exit && !journey ? (
           <div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 rounded-3xl border-2 border-white bg-white/95 p-5 text-center shadow-lg sm:inset-x-auto sm:right-4 sm:w-80">
             <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Next town</p>
             <p className="text-2xl font-black">{region.exit.next}</p>
-            <p className="text-sm font-bold text-stone-500">Coming soon: this town is still being built.</p>
-            <button type="button" onClick={() => setLeaving(false)} className={`${btn.white} mt-1 w-full`}>
+            {nextTown?.map ? (
+              <Link href={`/journey?map=${nextTown.map}&done=0&arrive=1`} className={`${btn.green} mt-1 w-full`}>
+                Go to {nextTown.name}
+              </Link>
+            ) : (
+              <p className="text-sm font-bold text-stone-500">Coming soon: this town is still being built.</p>
+            )}
+            <button type="button" onClick={() => setLeaving(false)} className={`${btn.white} w-full`}>
               Stay in {region.title?.name ?? "town"}
             </button>
           </div>

@@ -1,13 +1,37 @@
 #!/usr/bin/env bash
-# Builds a region (default n5) and compresses it for the web.
-#   tools/world/build.sh [region] [preview.png]
+# Builds a region (default n5) and compresses it for the web, into apps/web/public/world/<region>/.
+#   tools/world/build.sh [region]
 # Needs Blender as a Python module (`pip install bpy`, or BPY_PYTHON pointing at a Python that has it) and Node.
+#
+# Each model file gets its content's hash in its name (tile-0-1.3f9a1c2e.glb), so browsers may keep it for
+# good: a changed file has a new name. region.json names the files and is fetched fresh.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 region="${1:-n5}"
 python="${BPY_PYTHON:-python}"
-raw="$(mktemp -d)/${region}.glb"
-"$python" tools/world/build.py "tools/world/${region}.json" "$raw" ${2:+"$2"}
-mv "${raw%.glb}-path.json" "apps/web/public/world/${region}-path.json"
-${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4} meshopt --quantize-texcoord 16 "$raw" "apps/web/public/world/${region}.glb"
-ls -l "apps/web/public/world/${region}.glb" "apps/web/public/world/${region}-path.json"
+raw="$(mktemp -d)"
+"$python" tools/world/build.py "tools/world/${region}.json" "$raw"
+
+out="apps/web/public/world/${region}"
+rm -rf "$out"
+mkdir -p "$out"
+for f in "$raw"/*.glb; do
+  ${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4} meshopt --quantize-texcoord 16 "$f" "$out/$(basename "$f")" >/dev/null
+done
+python3 - "$out" "$raw/region.json" <<'PY'
+import hashlib, json, os, sys
+out, src = sys.argv[1], sys.argv[2]
+region = json.load(open(src))
+def hashed(name):
+    data = open(os.path.join(out, name), "rb").read()
+    new = f"{name[:-4]}.{hashlib.sha1(data).hexdigest()[:8]}.glb"
+    os.rename(os.path.join(out, name), os.path.join(out, new))
+    return new, len(data)
+for t in region["tiles"]:
+    t["file"], t["bytes"] = hashed(t["file"])
+region["kit"], kit_bytes = hashed(region["kit"])
+json.dump(region, open(os.path.join(out, "region.json"), "w"), separators=(",", ":"))
+total = sum(t["bytes"] for t in region["tiles"]) + kit_bytes
+print(f"{len(region['tiles'])} tiles, kit {kit_bytes / 1e6:.2f} MB, all {total / 1e6:.2f} MB")
+PY
+ls -l "$out"

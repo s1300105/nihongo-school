@@ -1,0 +1,329 @@
+import * as THREE from "three";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { type GLTF, GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+/**
+ * The region's model, loaded a tile at a time (tools/world/build.py cuts it into square tiles): only the
+ * tiles near where you look are in memory, so a region may be as large as it likes and there may be any
+ * number of them. Trees, bushes, rocks, grass tufts and flowers come from the region's kit, a few variants of
+ * each loaded once; each tile lists where its copies stand.
+ *
+ * Everything is drawn batched, by material: whatever number of tiles is loaded, all the roof tiles are one
+ * draw, all the plaster one, all the trees one, all the grass one... The batches are made again when a tile
+ * comes or goes. Each piece in a batch (a tile's part, a copy of a tree) is left out when it is off screen.
+ */
+
+export type TileInfo = { id: string; file: string; rect: [number, number, number, number]; bytes?: number };
+/** Where one copy stands: x, y, z, turn about the vertical, scale, variant. */
+type Copy = [number, number, number, number, number, number];
+/** A piece of geometry with its material and where it stands (the model's node, which also undoes the
+ * compression of its positions). */
+type Part = { geometry: THREE.BufferGeometry; material: THREE.Material; matrix: THREE.Matrix4 };
+
+type Tile = {
+  info: TileInfo;
+  /** set while it loads and once it is in */
+  ready?: Promise<void>;
+  parts?: Part[];
+  copies?: Record<string, Copy[]>;
+  /** last time something wanted it, and when it last failed to load (seconds) */
+  wanted: number;
+  failed?: number;
+};
+
+export type WorldOptions = {
+  base: string;
+  tiles: TileInfo[];
+  kit: string;
+  scene: THREE.Scene;
+  /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
+  dress: (mesh: THREE.Mesh) => void;
+  /** Called with a batch as it is replaced, and with a material no loaded tile uses any more. */
+  release: (mesh: THREE.Mesh) => void;
+  retire: (material: THREE.Material) => void;
+};
+
+/** How far beyond the wanted reach a tile stays loaded before it is let go (metres). */
+const KEEP = 30;
+
+export function createWorld(o: WorldOptions) {
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const load = (file: string) =>
+    new Promise<GLTF>((resolve, reject) => loader.load(`${o.base}/${file}`, resolve, undefined, reject));
+  const tiles = new Map<string, Tile>(o.tiles.map((info) => [info.id, { info, wanted: -1 }]));
+  const root = new THREE.Group();
+  root.name = "world";
+  o.scene.add(root);
+  let clock = 0;
+  let bytes = 0;
+  let dirty = false;
+
+  const partsOf = (scene: THREE.Object3D) => {
+    scene.updateMatrixWorld(true);
+    const parts: Part[] = [];
+    scene.traverse((m) => {
+      const mesh = m as THREE.Mesh;
+      if (mesh.isMesh)
+        parts.push({ geometry: mesh.geometry, material: mesh.material as THREE.Material, matrix: mesh.matrixWorld.clone() });
+    });
+    return parts;
+  };
+
+  // ---- the kit: kind__variant → its parts
+  const kit = new Map<string, Part[]>();
+  let kitReady: Promise<void> | undefined;
+  const getKit = () =>
+    (kitReady ??= load(o.kit)
+      .then((gltf) => {
+        for (const node of gltf.scene.children) kit.set(node.name, partsOf(node));
+        dirty = true;
+      })
+      .catch((e) => {
+        kitReady = undefined;
+        throw e;
+      }));
+
+  // ---- the batches
+  const materials = new Map<string, THREE.Material>(); // one material per name, shared by its batch
+  const shared = (m: THREE.Material) => {
+    const have = materials.get(m.name);
+    if (have) return have;
+    materials.set(m.name, m);
+    return m;
+  };
+  let drawn: THREE.Mesh[] = [];
+
+  /**
+   * Pieces of one material from different files may store an attribute differently (the compression picks
+   * per file, and some pieces have no colours): a batch needs them all alike, so the odd ones out get a
+   * plain float copy (a missing colour white, a missing coordinate zero).
+   */
+  function alike(items: { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] }[]) {
+    const names = new Set<string>();
+    for (const it of items) for (const n of Object.keys(it.geometry.attributes)) names.add(n);
+    const want = new Map<string, { size: number; same: boolean }>();
+    for (const n of names) {
+      const attrs = items.map((it) => it.geometry.getAttribute(n) as THREE.BufferAttribute | undefined);
+      const first = attrs[0];
+      const same = attrs.every(
+        (a) => a && first && a.itemSize === first.itemSize && a.normalized === first.normalized && a.array.constructor === first.array.constructor,
+      );
+      want.set(n, { size: Math.max(...attrs.map((a) => a?.itemSize ?? 0)), same });
+    }
+    const indexed = items.some((it) => it.geometry.index);
+    return items.map((it) => {
+      const g = it.geometry;
+      const odd = [...want].some(([n, w]) => !w.same || !g.getAttribute(n));
+      if (!odd && (!indexed || g.index)) return it;
+      const out = new THREE.BufferGeometry();
+      const count = g.attributes.position.count;
+      for (const [n, w] of want) {
+        const src = g.getAttribute(n) as THREE.BufferAttribute | undefined;
+        if (w.same && src) {
+          out.setAttribute(n, src);
+          continue;
+        }
+        const dst = new THREE.BufferAttribute(new Float32Array(count * w.size), w.size);
+        for (let i = 0; i < count; i++) {
+          for (let c = 0; c < w.size; c++) {
+            const v = src && c < src.itemSize ? src.getComponent(i, c) : n === "color" ? 1 : 0;
+            dst.setComponent(i, c, v);
+          }
+        }
+        out.setAttribute(n, dst);
+      }
+      if (g.index) out.setIndex(g.index);
+      else if (indexed) out.setIndex([...Array(count).keys()]);
+      return { geometry: out, at: it.at };
+    });
+  }
+
+  /** One batch: each item a geometry and the matrices of its copies. */
+  function batch(material: THREE.Material, given: { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] }[]) {
+    const items = alike(given);
+    let vertices = 0;
+    let indices = 0;
+    let copies = 0;
+    for (const it of items) {
+      vertices += it.geometry.attributes.position.count;
+      indices += it.geometry.index?.count ?? 0;
+      copies += it.at.length;
+    }
+    const b = new THREE.BatchedMesh(copies, vertices, indices, material);
+    for (const it of items) {
+      const g = b.addGeometry(it.geometry);
+      for (const m of it.at) b.setMatrixAt(b.addInstance(g), m);
+    }
+    b.computeBoundingBox();
+    b.computeBoundingSphere();
+    return b as unknown as THREE.Mesh;
+  }
+  const isBatch = (m: THREE.Object3D): m is THREE.BatchedMesh => (m as THREE.BatchedMesh).isBatchedMesh === true;
+
+  const place = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const up = new THREE.Vector3(0, 1, 0);
+  const at = new THREE.Vector3();
+  const size = new THREE.Vector3();
+
+  function rebatch() {
+    dirty = false;
+    // what to draw, by material name
+    type Item = { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] };
+    const byName = new Map<string, { material: THREE.Material; items: Item[] }>();
+    const add = (p: Part, at: THREE.Matrix4[]) => {
+      const m = shared(p.material);
+      let e = byName.get(m.name);
+      if (!e) byName.set(m.name, (e = { material: m, items: [] }));
+      e.items.push({ geometry: p.geometry, at });
+    };
+    const copiesOf = new Map<string, Copy[]>();
+    for (const t of tiles.values()) {
+      if (!t.parts) continue;
+      for (const p of t.parts) add(p, [p.matrix]);
+      for (const [kind, list] of Object.entries(t.copies ?? {})) {
+        for (const c of list) {
+          const key = `${kind}__${c[5]}`;
+          let a = copiesOf.get(key);
+          if (!a) copiesOf.set(key, (a = []));
+          a.push(c);
+        }
+      }
+    }
+    for (const [key, list] of copiesOf) {
+      for (const p of kit.get(key) ?? []) {
+        add(
+          p,
+          list.map((c) => {
+            at.set(c[0], c[1], c[2]);
+            q.setFromAxisAngle(up, c[3]);
+            size.setScalar(c[4]);
+            return place.compose(at, q, size).clone().multiply(p.matrix);
+          }),
+        );
+      }
+    }
+    // the old batches go, the new come
+    for (const m of drawn) {
+      root.remove(m);
+      o.release(m);
+      if (isBatch(m)) m.dispose();
+    }
+    drawn = [];
+    for (const { material, items } of byName.values()) {
+      let meshes: THREE.Mesh[];
+      try {
+        meshes = [batch(material, items)];
+      } catch (e) {
+        // pieces that cannot share a batch (their attributes differ) are drawn one by one
+        console.warn(`journey map: ${material.name} drawn unbatched`, e);
+        meshes = items.flatMap((it) =>
+          it.at.map((m) => {
+            const mesh = new THREE.Mesh(it.geometry, material);
+            mesh.matrixAutoUpdate = false;
+            mesh.matrix.copy(m);
+            return mesh;
+          }),
+        );
+      }
+      for (const m of meshes) {
+        m.name = material.name;
+        m.castShadow = true;
+        m.receiveShadow = true;
+        o.dress(m);
+        root.add(m);
+        drawn.push(m);
+      }
+    }
+    // materials nothing loaded uses any more
+    const inKit = new Set<THREE.Material>();
+    for (const parts of kit.values()) for (const p of parts) inKit.add(p.material);
+    for (const [name, m] of materials) {
+      if (byName.has(name) || inKit.has(m)) continue;
+      materials.delete(name);
+      o.retire(m);
+      m.dispose();
+    }
+  }
+
+  // ---- the tiles
+  function start(t: Tile) {
+    t.ready = load(t.info.file)
+      .then((gltf) => {
+        bytes += t.info.bytes ?? 0;
+        gltf.scene.traverse((m) => {
+          if (typeof m.userData.kit === "string") t.copies = JSON.parse(m.userData.kit);
+        });
+        t.parts = partsOf(gltf.scene);
+        dirty = true;
+      })
+      .catch((e) => {
+        // tried again a few seconds later, if it is still wanted
+        t.ready = undefined;
+        t.failed = clock;
+        throw e;
+      });
+    return t.ready;
+  }
+
+  function free(t: Tile) {
+    for (const p of t.parts ?? []) {
+      p.geometry.dispose();
+      if (materials.get(p.material.name) !== p.material) p.material.dispose(); // (a batch's own one stays)
+    }
+    t.parts = undefined;
+    t.copies = undefined;
+    t.ready = undefined;
+    dirty = true;
+  }
+
+  /** Distance from a point to a tile's rectangle, on the ground. */
+  const away = (t: Tile, x: number, z: number) => {
+    const [x0, z0, x1, z1] = t.info.rect;
+    return Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
+  };
+
+  /** Loads the tiles within `radius` of any of the points; resolves when they (and the kit) are in. */
+  function want(points: THREE.Vector3[], radius: number) {
+    const waits: Promise<unknown>[] = [getKit()];
+    for (const t of tiles.values()) {
+      if (!points.some((p) => away(t, p.x, p.z) <= radius)) continue;
+      t.wanted = clock;
+      if (!t.ready && t.failed !== undefined && clock - t.failed < 5) continue;
+      waits.push(t.ready ?? start(t));
+    }
+    return Promise.all(waits).then(() => {
+      if (dirty) rebatch();
+    });
+  }
+
+  /** Each frame: keeps the tiles around `focus` loaded and lets go of those long out of reach. */
+  let since = 0;
+  function update(dt: number, focus: THREE.Vector3, radius: number) {
+    clock += dt;
+    since += dt;
+    if (dirty && kit.size) rebatch();
+    if (since < 0.5) return;
+    since = 0;
+    want([focus], radius).catch((e) => console.error("journey map: a tile did not load", e));
+    for (const t of tiles.values()) {
+      // let go of a tile out of reach for a while (not one a journey asked for a moment ago)
+      if (t.parts && away(t, focus.x, focus.z) > radius + KEEP && clock - t.wanted > 4) free(t);
+    }
+  }
+
+  function stats() {
+    let loaded = 0;
+    for (const t of tiles.values()) if (t.parts) loaded++;
+    return { tiles: loaded, of: tiles.size, bytes, batches: drawn.length };
+  }
+
+  function dispose() {
+    for (const t of tiles.values()) if (t.parts) free(t);
+    for (const m of drawn) if (isBatch(m)) m.dispose();
+    for (const m of materials.values()) m.dispose();
+    o.scene.remove(root);
+  }
+
+  return { want, update, stats, dispose };
+}

@@ -41,6 +41,13 @@ function Node({ x, c }: { x: PathLesson; c: Color }) {
       </span>
     );
   }
+  if (x.status === "open") {
+    return (
+      <span className={`${box} ${c.bg} ${c.edge} text-white opacity-80`}>
+        <Star className="size-8" strokeWidth={2.2} aria-hidden />
+      </span>
+    );
+  }
   // Current: a ring around it fills with the parts done.
   const r = 46;
   const len = 2 * Math.PI * r;

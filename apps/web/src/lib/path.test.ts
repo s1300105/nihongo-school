@@ -34,6 +34,12 @@ describe("buildPath", () => {
     expect(path[0].items[0].parts).toBe(1);
   });
 
+  it("with everything open (the trial), later lessons can be played and every talk is open", () => {
+    const path = buildPath({ units, sets: sets.filter((s) => s.id !== "U2b"), progress: progress({ U1a: [1, 2, 3] }), openAll: true });
+    expect(statuses(path)).toEqual(["U1 done3,current0 ready current", "U2 open0,locked0 ready ahead", "U3 open0,open0 ready ahead"]);
+    expect(nextLesson(path)?.lesson.set?.id).toBe("U1b");
+  });
+
   it("a lesson with no set yet holds the path there", () => {
     const path = buildPath({ units, sets: sets.filter((s) => s.id !== "U1b"), progress: progress({ U1a: [1, 2, 3] }) });
     expect(statuses(path)[0]).toBe("U1 done3,locked0 locked ahead");

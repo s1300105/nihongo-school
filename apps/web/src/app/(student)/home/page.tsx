@@ -1,22 +1,24 @@
 import { ArrowRight, Clock, Flame, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 import { LessonPath } from "@/components/game/path";
+import { JourneyMap } from "@/components/journey/map";
 import { FinalStop, RankHead } from "@/components/game/rank";
 import { btn, Ring, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { tierOf } from "@/lib/game";
+import { currentTown, N5_TOWNS, townStops } from "@/lib/journey";
 import { nextLesson } from "@/lib/path";
 import { loadGame } from "@/lib/server/game";
-import { loadPath } from "@/lib/server/path";
+import { loadPath, OPEN_ALL } from "@/lib/server/path";
 import { loadRankProgress } from "@/lib/server/rank";
 import { startTalk } from "./actions";
 import { ScrollToNext } from "./scroll-to-next";
 
 type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ talk?: string }> }) {
-  const { talk } = await searchParams;
+export default async function Home({ searchParams }: { searchParams: Promise<{ talk?: string; town?: string; arrive?: string }> }) {
+  const { talk, town: townParam, arrive } = await searchParams;
   const s = await requireSession();
   const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
   if (!student?.level) {
@@ -46,14 +48,44 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const tier = tierOf(g.league_tier);
   const goalMet = g.today_xp >= g.daily_goal;
 
+  // N5 is a journey through towns, each a 3D map whose places are the rank's units (docs/旅の構成.md). A town
+  // is the one where the path is now, or one picked from the region's map (built, and reached or open). Only
+  // N5's towns are built so far: for the trial, the other ranks borrow them (their own units in the places).
+  const here = student.level === "n5" || OPEN_ALL ? currentTown(units) : null;
+  const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (OPEN_ALL || t.number <= (here?.number ?? 1) + 1)) : undefined;
+  const town = here ? (picked ?? (here.map ? here : N5_TOWNS[0])) : null;
+  const stops = town ? townStops(units, town) : null;
+
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-      <div className="mx-auto w-full max-w-xl space-y-8">
-        {rank ? <RankHead p={rank} /> : null}
-        {talk ? <MascotSays action="sad">{talk}</MascotSays> : null}
-        <LessonPath units={units} goal={rank ? <FinalStop p={rank} /> : undefined} startTalk={startTalk} />
-        <ScrollToNext />
-      </div>
+      {town?.map && stops ? (
+        <div className="w-full min-w-0 space-y-6">
+          {rank ? <RankHead p={rank} /> : null}
+          {talk ? <MascotSays action="sad">{talk}</MascotSays> : null}
+          <div className="flex items-center gap-3">
+            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Town {town.number} of {N5_TOWNS.length}</p>
+            <h2 className="text-xl font-black">{town.name}</h2>
+          </div>
+          <JourneyMap
+            key={town.map}
+            region={town.map}
+            stops={stops}
+            exitOpen={OPEN_ALL || stops.every((x) => x.state === "done")}
+            openAll={OPEN_ALL}
+            linkBase="/home?town="
+            startTalk={startTalk}
+            arrive={arrive === "1"}
+          />
+          {rank ? <FinalStop p={rank} /> : null}
+        </div>
+      ) : (
+        <div className="mx-auto w-full max-w-xl space-y-8">
+          {rank ? <RankHead p={rank} /> : null}
+          {talk ? <MascotSays action="sad">{talk}</MascotSays> : null}
+          <LessonPath units={units} goal={rank ? <FinalStop p={rank} /> : undefined} startTalk={startTalk} />
+          <ScrollToNext />
+        </div>
+      )}
 
       <aside className="hidden space-y-4 lg:block">
         <Tile className="flex items-center gap-4">

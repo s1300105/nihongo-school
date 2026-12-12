@@ -8,8 +8,9 @@ import type { Part } from "@/lib/lesson/build";
 export type PathUnitInfo = { id: string; position: number; title: string; goal: string; focus: string[]; lessons: number };
 export type PathSet = { id: string; code: string; title: string; material_type: string; unit_id: string | null; unit_lesson: number | null };
 
-/** done: all three parts played. current: the lesson to play next. locked: later, or not made yet. */
-export type LessonStatus = "done" | "current" | "locked";
+/** done: all three parts played. current: the lesson to play next. open: later, but may be played now (the
+ * demo opens everything). locked: later, or not made yet. */
+export type LessonStatus = "done" | "current" | "open" | "locked";
 
 export type PathLesson = {
   key: string;
@@ -39,7 +40,7 @@ export type Progress = {
   talks: Set<string>;
 };
 
-export function buildPath(input: { units: PathUnitInfo[]; sets: PathSet[]; progress: Progress }): PathUnit[] {
+export function buildPath(input: { units: PathUnitInfo[]; sets: PathSet[]; progress: Progress; openAll?: boolean }): PathUnit[] {
   const bySlot = new Map(input.sets.filter((s) => s.unit_id).map((s) => [`${s.unit_id}:${s.unit_lesson}`, s]));
   let number = 0;
   let found = false; // the current lesson has been found
@@ -56,6 +57,8 @@ export function buildPath(input: { units: PathUnitInfo[]; sets: PathSet[]; progr
         else if (set && !found) {
           status = "current";
           found = true;
+        } else if (set && input.openAll) {
+          status = "open";
         } else {
           status = "locked";
           if (!set) found = true; // a lesson not made yet holds the path here
@@ -64,7 +67,7 @@ export function buildPath(input: { units: PathUnitInfo[]; sets: PathSet[]; progr
       });
       const done = items.filter((x) => x.status === "done").length;
       const allDone = items.length > 0 && done === items.length;
-      const talk: Talk = { state: input.progress.talks.has(u.id) ? "done" : allDone ? "ready" : "locked" };
+      const talk: Talk = { state: input.progress.talks.has(u.id) ? "done" : allDone || input.openAll ? "ready" : "locked" };
       return { ...u, index, items, done, talk, state: "ahead" as const };
     });
   const at = units.findIndex((u) => u.items.some((x) => x.status === "current"));

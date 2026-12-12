@@ -1,13 +1,13 @@
 "use client";
 
-import { Check, Lock, LogOut, Map as MapIcon, Play } from "lucide-react";
+import { Check, Lock, LogOut, Map as MapIcon, MessageCircle, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
-import { N5_TOWNS } from "@/lib/journey";
+import { N5_TOWNS, type Stop } from "@/lib/journey";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 import { RegionOverview } from "./overview";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
@@ -55,7 +55,7 @@ const KAPPA_W = 150;
 const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 
-type State = "done" | "current" | "locked";
+type State = Stop["state"];
 
 /**
  * The journey map: a region in 3D (made in Blender, tools/world), with the kappa walking along its road to the
@@ -76,12 +76,28 @@ export function JourneyMap({
   kappa3d = true,
   quality: forced,
   arrive = false,
+  stops,
+  exitOpen,
+  openAll = false,
+  linkBase = "/journey?map=",
+  startTalk,
 }: {
   region?: string;
   done?: number;
   kappa3d?: boolean;
   /** Just come from the town before: play the walk in from the town's entrance to its first place. */
   arrive?: boolean;
+  /** What each place holds (the home: the rank's units, lessons and progress). Left out, a made-up preview
+   * where the first `done` places are done. */
+  stops?: Stop[];
+  /** Whether the town's way out is open (by default: once all its places are done). */
+  exitOpen?: boolean;
+  /** Every town that is built can be visited from the region's map (the trial). */
+  openAll?: boolean;
+  /** Where a town's map is: this and its map's name (the home: "/home?town="). */
+  linkBase?: string;
+  /** Starts the talk at the end of a unit (a server action, given the unit's id as "unitId"). */
+  startTalk?: (formData: FormData) => Promise<void>;
   /** Leave out to pick it from how fast the device draws. */
   quality?: Quality;
 }) {
@@ -98,7 +114,11 @@ export function JourneyMap({
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
-  const [selected, setSelected] = useState(done);
+  // the place you are at: the current one (else the first not done, else the last)
+  const startAt = stops
+    ? Math.max(0, stops.findIndex((x) => x.state === "current") >= 0 ? stops.findIndex((x) => x.state === "current") : stops.findIndex((x) => x.state !== "done"))
+    : done;
+  const [selected, setSelected] = useState(startAt);
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
@@ -114,7 +134,7 @@ export function JourneyMap({
     };
   }, [regionId]);
 
-  const stateOf = (i: number): State => (i < done ? "done" : i === done ? "current" : "locked");
+  const stateOf = (i: number): State => (stops ? (stops[i]?.state ?? "soon") : i < done ? "done" : i === done ? "current" : "locked");
 
   useEffect(() => {
     if (!region || !canvas.current || !wrap.current) return;
@@ -268,7 +288,7 @@ export function JourneyMap({
     if (!kappa3d) scene.add(blob);
 
     // where the kappa stands: at the current place (at the last one, once all are done)
-    let u = arrive ? 0 : (region.places[Math.min(done, region.places.length - 1)]?.t ?? 0);
+    let u = arrive ? 0 : (region.places[Math.min(startAt, region.places.length - 1)]?.t ?? 0);
     let target = u;
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
@@ -609,14 +629,14 @@ export function JourneyMap({
       finish.dispose();
       renderer.dispose();
     };
-  }, [region, regionId, done, kappa3d, forced, arrive]);
+  }, [region, regionId, startAt, kappa3d, forced, arrive]);
 
   const choose = (i: number) => {
     if (stateOf(i) === "locked") return;
     setSelected(i);
     goTo.current(i);
   };
-  const allDone = region ? done >= region.places.length : false;
+  const allDone = exitOpen ?? (region ? (stops ? stops.every((x) => x.state === "done") : done >= region.places.length) : false);
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
   const leave = () => {
     if (!allDone) return;
@@ -673,11 +693,25 @@ export function JourneyMap({
                   ? "border-white bg-kappa text-white"
                   : state === "current"
                     ? "border-white bg-xp text-amber-950 ring-4 ring-xp/40"
-                    : "cursor-default border-white bg-stone-300 text-white"
+                    : state === "open"
+                      ? "border-white bg-sky text-white"
+                      : state === "soon"
+                        ? "border-white bg-stone-200 text-stone-500"
+                        : "cursor-default border-white bg-stone-300 text-white"
               } ${selected === i ? "size-11" : ""}`}
               style={{ visibility: "hidden" }}
             >
-              {state === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : state === "current" ? <Play className="size-4" fill="currentColor" aria-hidden /> : <Lock className="size-4" strokeWidth={3} aria-hidden />}
+              {state === "done" ? (
+                <Check className="size-4" strokeWidth={3.5} aria-hidden />
+              ) : state === "current" ? (
+                <Play className="size-4" fill="currentColor" aria-hidden />
+              ) : state === "open" ? (
+                <Star className="size-4" strokeWidth={3} aria-hidden />
+              ) : state === "soon" ? (
+                <MoreHorizontal className="size-4" strokeWidth={3} aria-hidden />
+              ) : (
+                <Lock className="size-4" strokeWidth={3} aria-hidden />
+              )}
             </button>
           );
         })}
@@ -737,7 +771,7 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} onClose={() => setOverview(false)} />
         ) : null}
 
         {leaving && region?.exit && !journey ? (
@@ -745,7 +779,7 @@ export function JourneyMap({
             <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Next town</p>
             <p className="text-2xl font-black">{region.exit.next}</p>
             {nextTown?.map ? (
-              <Link href={`/journey?map=${nextTown.map}&done=0&arrive=1`} className={`${btn.green} mt-1 w-full`}>
+              <Link href={`${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1`} className={`${btn.green} mt-1 w-full`}>
                 Go to {nextTown.name}
               </Link>
             ) : (
@@ -768,6 +802,9 @@ export function JourneyMap({
                 : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
             <h2 className="text-2xl font-black">{place.name}</h2>
+            {stops ? (
+              <StopDetail stop={stops[selected]} startTalk={startTalk} />
+            ) : (
             <ul className="mt-2 flex flex-wrap gap-2">
               {[1, 2, 3].map((n) => {
                 const state = stateOf(selected);
@@ -784,8 +821,9 @@ export function JourneyMap({
                 );
               })}
             </ul>
+            )}
           </div>
-          {stateOf(selected) === "current" ? (
+          {stops ? null : stateOf(selected) === "current" ? (
             <Link href="/home" className={`${btn.green} sm:w-40`}>
               Continue
             </Link>
@@ -795,6 +833,52 @@ export function JourneyMap({
             </Link>
           )}
         </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** A place's unit: its lessons (each with its parts and a way to play it) and the talk at its end. */
+function StopDetail({ stop, startTalk }: { stop?: Stop; startTalk?: (formData: FormData) => Promise<void> }) {
+  if (!stop?.unit) return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
+  const u = stop.unit;
+  return (
+    <div className="mt-1 space-y-3">
+      <p className="text-sm font-bold text-stone-500">
+        Unit {u.position} · {u.title}
+      </p>
+      <ul className="grid gap-2">
+        {u.lessons.map((x, i) => (
+          <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.status === "locked" ? "border-stone-100 bg-stone-50" : "border-stone-200 bg-white"}`}>
+            <div className="min-w-0 flex-1">
+              <p className={`truncate text-sm font-extrabold ${x.status === "locked" ? "text-stone-400" : ""}`}>{x.title}</p>
+              <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
+                {[0, 1, 2].map((k) => (
+                  <span key={k} className={`size-3 rounded-full border-2 ${k < x.parts ? "border-[#d9381e] bg-[#d9381e]" : "border-stone-300 bg-white"}`} />
+                ))}
+              </span>
+            </div>
+            {x.href ? (
+              <Link href={x.href} className={`${x.status === "done" ? btn.white : btn.green} h-auto px-3 py-1.5 text-sm`}>
+                {x.replay ? "Practice" : x.parts ? "Continue" : "Start"}
+              </Link>
+            ) : (
+              <Lock className="size-4 text-stone-300" strokeWidth={3} aria-label="Locked" />
+            )}
+          </li>
+        ))}
+      </ul>
+      {startTalk ? (
+        <form action={startTalk} className="flex items-center gap-3 rounded-2xl bg-kappa-soft px-3 py-2">
+          <MessageCircle className="size-5 text-kappa-strong" strokeWidth={3} aria-hidden />
+          <p className="flex-1 text-sm font-extrabold text-kappa-strong">Talk with Kappa</p>
+          <input type="hidden" name="unitId" value={u.id} />
+          {u.talk === "locked" ? (
+            <span className="text-xs font-bold text-stone-500">Finish the lessons first</span>
+          ) : (
+            <button className={`${btn.white} h-auto px-3 py-1.5 text-sm`}>{u.talk === "done" ? "Talk again" : "Start"}</button>
+          )}
+        </form>
       ) : null}
     </div>
   );

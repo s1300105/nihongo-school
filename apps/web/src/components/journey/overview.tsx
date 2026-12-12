@@ -13,17 +13,23 @@ import { N5_GATE, N5_TOWNS, type JourneyTown } from "@/lib/journey";
 export function RegionOverview({
   current,
   nextOpen,
+  openAll = false,
+  linkBase = "/journey?map=",
   onClose,
 }: {
   /** the number of the town you are in */
   current: number;
   /** whether its way out is open (all its places done), so the next town can be visited */
   nextOpen: boolean;
+  /** every built town can be visited (the trial) */
+  openAll?: boolean;
+  /** where a town's map is: this and its map's name */
+  linkBase?: string;
   onClose: () => void;
 }) {
   const towns = N5_TOWNS;
   const stateOf = (t: JourneyTown) =>
-    t.number < current ? "done" : t.number === current ? "current" : t.number === current + 1 && nextOpen ? "open" : "locked";
+    t.number < current ? "done" : t.number === current ? "current" : (t.number === current + 1 && nextOpen) || openAll ? "open" : "locked";
   const points: [number, number][] = [...towns.map((t) => t.at), N5_GATE.at];
   const reached = towns.findIndex((t) => t.number === current);
   // On a narrow screen the drawing scrolls sideways: start with the current town in the middle.
@@ -145,7 +151,11 @@ export function RegionOverview({
             return (
               <li key={t.number} className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2" style={style}>
                 {can ? (
-                  <Link href={`/journey?map=${t.map}${state === "open" ? "&done=0&arrive=1" : ""}`} className="flex flex-col items-center" aria-label={t.name}>
+                  <Link
+                    href={`${linkBase}${t.map}${state === "open" ? `${linkBase.startsWith("/journey") ? "&done=0" : ""}&arrive=1` : ""}`}
+                    className="flex flex-col items-center"
+                    aria-label={t.name}
+                  >
                     {body}
                   </Link>
                 ) : (

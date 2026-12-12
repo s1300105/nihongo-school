@@ -32,54 +32,63 @@ export const N5_GATE = { name: "Spring Gate", at: [935, 80] as [number, number] 
 
 export const townOfMap = (map: string) => N5_TOWNS.find((t) => t.map === map);
 
-/** What a place on the town map holds: a unit of the rank, with its lessons and talk, and how far along it is.
- * soon: no unit there yet, or its lessons are not made yet (a place you may visit, with nothing to play). */
-export type StopLesson = { title: string; status: LessonStatus; parts: number; href: string | null; replay: boolean };
+/** How many lessons each place holds (for now): the rank's lessons fill the places three by three, in order. */
+export const LESSONS_PER_PLACE = 3;
+
+/** What a place on the town map holds: three of the rank's lessons in order, with how far along they are,
+ * and the talks of the units whose last lesson is here. soon: no lesson made for it yet (a place you may
+ * visit, with nothing to play). `next` is the lesson to start on arriving: its first not done, else its first. */
+export type StopLesson = {
+  title: string;
+  unit: string;
+  status: LessonStatus;
+  parts: number;
+  href: string | null;
+  replay: boolean;
+};
+export type StopTalk = { unitId: string; unit: string; state: "locked" | "ready" | "done" };
 export type Stop = {
   state: "done" | "current" | "open" | "locked" | "soon";
-  unit?: { id: string; position: number; title: string; goal: string; lessons: StopLesson[]; talk: "locked" | "ready" | "done" };
+  lessons: StopLesson[];
+  talks: StopTalk[];
+  next: string | null;
 };
 
-/** The places of a town, from the rank's path: its units in order, from where the towns before it end. */
+/** The places of a town, from the rank's path: three lessons each, from where the towns before it end. */
 export function townStops(units: PathUnit[], town: JourneyTown, towns = N5_TOWNS): Stop[] {
+  const all = units.flatMap((u) => u.items.map((x, k) => ({ u, x, last: k === u.items.length - 1 })));
   const from = towns.filter((t) => t.number < town.number).reduce((n, t) => n + t.places, 0);
   return Array.from({ length: town.places }, (_, i) => {
-    const u = units[from + i];
-    if (!u) return { state: "soon" as const };
-    const made = u.items.some((x) => x.set);
-    const state =
-      u.state === "done"
+    const mine = all.slice((from + i) * LESSONS_PER_PLACE, (from + i + 1) * LESSONS_PER_PLACE);
+    const lessons: StopLesson[] = mine.map(({ u, x }) => ({
+      title: x.set?.title ?? "Coming soon",
+      unit: `Unit ${u.position} · ${u.title}`,
+      status: x.status,
+      parts: x.parts,
+      replay: x.status === "done",
+      href: x.set && x.status !== "locked" ? `/lesson/${x.set.code}?part=${x.nextPart}` : null,
+    }));
+    const talks = mine.filter((m) => m.last).map(({ u }) => ({ unitId: u.id, unit: `Unit ${u.position} · ${u.title}`, state: u.talk.state }));
+    const made = mine.filter((m) => m.x.set);
+    const state: Stop["state"] = !made.length
+      ? "soon"
+      : made.every((m) => m.x.status === "done") // (lessons not made yet do not count)
         ? "done"
-        : u.state === "current"
+        : made.some((m) => m.x.status === "current")
           ? "current"
-          : !made
-            ? "soon" // its lessons are not made yet: you can go and look, nothing to play
-            : u.items.some((x) => x.status === "open")
-              ? "open"
-              : "locked";
-    return {
-      state,
-      unit: {
-        id: u.id,
-        position: u.position,
-        title: u.title,
-        goal: u.goal,
-        talk: u.talk.state,
-        lessons: u.items.map((x) => ({
-          title: x.set?.title ?? "Coming soon",
-          status: x.status,
-          parts: x.parts,
-          replay: x.status === "done",
-          href: x.set && x.status !== "locked" ? `/lesson/${x.set.code}?part=${x.nextPart}` : null,
-        })),
-      },
-    };
+          : made.some((m) => m.x.status === "open")
+            ? "open"
+            : "locked";
+    const playable = lessons.filter((x) => x.href);
+    const next = (playable.find((x) => x.status !== "done") ?? playable[0])?.href ?? null;
+    return { state, lessons, talks, next };
   });
 }
 
-/** The town where the rank's path is now: the one holding its current unit (else the first). */
+/** The town where the rank's path is now: the one holding its current lesson (else the first). */
 export function currentTown(units: PathUnit[], towns = N5_TOWNS) {
-  const at = units.findIndex((u) => u.state === "current");
+  const all = units.flatMap((u) => u.items);
+  const at = Math.floor(all.findIndex((x) => x.status === "current") / LESSONS_PER_PLACE);
   let from = 0;
   for (const t of towns) {
     if (at >= from && at < from + t.places) return t;

@@ -70,18 +70,16 @@ G68,N の ほうが N より,X is more ... than Y,川より 海の ほうが 大
 G69,N の 中で N が いちばん,the most ... of all,果物の 中で りんごが いちばん 好きです。,Of all fruit I like apples best.,wikibooks:〜のなかで〜がいちばん〜
 G70,〜く なる／〜に なる,become,暖かく なりました。,It has got warm.,wikibooks:〜く/ 〜になる
 G71,〜つもりです,plan to,あした 山に 登るつもりです。,I plan to climb the mountain tomorrow.,wikibooks:つもりです
-G72,〜たほうが いいです,had better,薬を 飲んだほうが いいです。,You'd better take medicine.,wikibooks:〜ほうがいい
-G73,〜でしょう,probably,あしたは 雨でしょう。,It will probably rain tomorrow.,wikibooks:でしょう
-G74,〜んです,explaining (it's that ...),頭が 痛いんです。,It's that I have a headache.,wikibooks:〜んです
-G75,〜すぎます,too much,食べすぎました。,I ate too much.,wikibooks:〜すぎる
-G76,〜ので,because (softer),雨なので、行きません。,"It's raining, so I won't go.",wikibooks:ので
-G77,〜なくちゃ いけない,have to (casual),もう 帰らなくちゃ いけない。,I have to go home now.,wikibooks:〜なくちゃいけない
-G78,ふつうの話し方（だ・ない・た）,plain style speech,あした 行く？ ― うん、行く。,Going tomorrow? - Yeah.,added
-G79,いつ／どうして／どう,when / why / how,どうして 来なかったんですか。,Why didn't you come?,added
-G80,何か・だれか・どこか,something / someone / somewhere,何か 飲みますか。,Will you drink something?,added
-G81,何も・だれも〜ない,nothing / no one,何も 買いませんでした。,I bought nothing.,added
-G82,に（会う・乗る・入る）,に with some verbs,電車に 乗ります。,I get on the train.,added
-G83,を（出る・降りる・渡る）,を for leaving / crossing a place,橋を 渡ります。,I cross the bridge.,added
-G84,〜く／〜に（動詞の前）,adverbs from adjectives,ゆっくり、しずかに 歩いてください。,Please walk slowly and quietly.,added
-G85,〜だけ,only,一つだけ ください。,"Just one, please.",added
-G86,〜とき,when (time clause),ひまな とき、散歩します。,"When I'm free, I take a walk.",added
+G72,〜でしょう,probably,あしたは 雨でしょう。,It will probably rain tomorrow.,wikibooks:でしょう
+G73,〜んです,explaining (it's that ...),頭が 痛いんです。,It's that I have a headache.,wikibooks:〜んです
+G74,〜すぎます,too much,食べすぎました。,I ate too much.,wikibooks:〜すぎる
+G75,〜ので,because (softer),雨なので、行きません。,"It's raining, so I won't go.",wikibooks:ので
+G76,〜なくちゃ いけない,have to (casual),もう 帰らなくちゃ いけない。,I have to go home now.,wikibooks:〜なくちゃいけない
+G77,ふつうの話し方（だ・ない・た）,plain style speech,あした 行く？ ― うん、行く。,Going tomorrow? - Yeah.,added
+G78,いつ／どうして／どう,when / why / how,どうして 来なかったんですか。,Why didn't you come?,added
+G79,何か・だれか・どこか,something / someone / somewhere,何か 飲みますか。,Will you drink something?,added
+G80,何も・だれも〜ない,nothing / no one,何も 買いませんでした。,I bought nothing.,added
+G81,に（会う・乗る・入る）,に with some verbs,電車に 乗ります。,I get on the train.,added
+G82,を（出る・降りる・渡る）,を for leaving / crossing a place,橋を 渡ります。,I cross the bridge.,added
+G83,〜く／〜に（動詞の前）,adverbs from adjectives,ゆっくり、しずかに 歩いてください。,Please walk slowly and quietly.,added
+G84,〜だけ,only,一つだけ ください。,"Just one, please.",added

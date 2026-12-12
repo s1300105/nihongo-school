@@ -9,6 +9,7 @@ first, and a tier for each word:
   skip  = not taught in N5 (old, or the same word as another row)
 
 Words N5 scenes need that the list lacks are added at the end (source "added").
+Kana (kana.csv) are the characters and rules taught in Kappa's Pond.
 Grammar is the 40 N5 patterns of data/levels/grammar.csv, split into single teaching points and supplemented.
 
 Run:  python3 -I tools/syllabus/build_n5.py   (from the repository root)
@@ -17,6 +18,7 @@ The inputs are CC BY-SA 4.0 (see data/levels/SOURCES.md), so the outputs are too
 
 import csv
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -151,8 +153,11 @@ ADD = [
     ("温泉", "おんせん", "noun", "hot spring", "use", "場面の語"),
 ]
 
-# Grammar teaching points: (id, pattern, meaning, example, example_en, source pattern in grammar.csv or "").
-# The order is a first draft; the syllabus (places) decides the real order.
+# Grammar teaching points: (draft id, pattern, meaning, example, example_en, source pattern in grammar.csv or "").
+# The order is a first draft; the syllabus (places) decides the real order. Ids are given again in order (G01...).
+# N5 patterns of grammar.csv taught later instead (decided 2026-12-12).
+NOT_N5 = {"〜ほうがいい": "N4 で教える"}
+
 GRAMMAR = [
     ("G01", "N は N です", "X is Y", "わたしは ケンです。", "I am Ken.", "は|です"),
     ("G02", "N じゃないです", "X is not Y", "わたしは 学生じゃないです。", "I'm not a student.", ""),
@@ -225,7 +230,6 @@ GRAMMAR = [
     ("G69", "N の 中で N が いちばん", "the most ... of all", "果物の 中で りんごが いちばん 好きです。", "Of all fruit I like apples best.", "〜のなかで〜がいちばん〜"),
     ("G70", "〜く なる／〜に なる", "become", "暖かく なりました。", "It has got warm.", "〜く/ 〜になる"),
     ("G71", "〜つもりです", "plan to", "あした 山に 登るつもりです。", "I plan to climb the mountain tomorrow.", "つもりです"),
-    ("G72", "〜たほうが いいです", "had better", "薬を 飲んだほうが いいです。", "You'd better take medicine.", "〜ほうがいい"),
     ("G73", "〜でしょう", "probably", "あしたは 雨でしょう。", "It will probably rain tomorrow.", "でしょう"),
     ("G74", "〜んです", "explaining (it's that ...)", "頭が 痛いんです。", "It's that I have a headache.", "〜んです"),
     ("G75", "〜すぎます", "too much", "食べすぎました。", "I ate too much.", "〜すぎる"),
@@ -239,8 +243,48 @@ GRAMMAR = [
     ("G83", "を（出る・降りる・渡る）", "を for leaving / crossing a place", "橋を 渡ります。", "I cross the bridge.", ""),
     ("G84", "〜く／〜に（動詞の前）", "adverbs from adjectives", "ゆっくり、しずかに 歩いてください。", "Please walk slowly and quietly.", ""),
     ("G85", "〜だけ", "only", "一つだけ ください。", "Just one, please.", ""),
-    ("G86", "〜とき", "when (time clause)", "ひまな とき、散歩します。", "When I'm free, I take a walk.", ""),
 ]
+
+
+# Kana, taught in Kappa's Pond as items of the same lessons (docs/教材の構成.md). Voiced marks, small ya/yu/yo,
+# small tsu and long vowels are taught as rules, not one character at a time.
+HIRAGANA = """あ a い i う u え e お o か ka き ki く ku け ke こ ko さ sa し shi す su せ se そ so た ta ち chi つ tsu
+て te と to な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ま ma み mi む mu め me も mo や ya ゆ yu よ yo
+ら ra り ri る ru れ re ろ ro わ wa を wo ん n"""
+KANA_RULES = [
+    ("゛", "濁点（か→が、さ→ざ、た→だ、は→ば）"),
+    ("゜", "半濁点（は→ぱ）"),
+    ("ゃゅょ", "小さい や・ゆ・よ（き＋ゃ→きゃ）"),
+    ("っ", "小さい つ：つまる音（きって）"),
+    ("ー・ああ", "のばす音"),
+]
+KATAKANA_EXTRA = [("ティ・ファ など", "外来語の音（ティ、ファ、ウィ など）")]
+
+
+def kana_rows():
+    pairs = HIRAGANA.split()
+    rows = []
+    for script in ("hiragana", "katakana"):
+        for ch, romaji in zip(pairs[::2], pairs[1::2]):
+            if script == "katakana":
+                ch = chr(ord(ch) + 0x60)
+            rows.append({"script": script, "kind": "char", "kana": ch, "romaji": romaji, "note": ""})
+        for mark, note in KANA_RULES:
+            if script == "katakana":
+                kata = lambda t: re.sub("[ぁ-ゖ]", lambda m: chr(ord(m[0]) + 0x60), t)
+                mark = kata(mark)
+                note = re.sub("（.*）", lambda m: kata(m[0]), note)  # the examples, not the explanation
+                if mark.startswith("ー"):
+                    mark, note = "ー", "のばす音（カタカナは ー で書く）"
+            rows.append({"script": script, "kind": "rule", "kana": mark, "romaji": "", "note": note})
+        if script == "hiragana":
+            rows.append({"script": script, "kind": "rule", "kana": "は・へ・を", "romaji": "wa e o",
+                         "note": "助詞の は・へ・を の読み方"})
+    for mark, note in KATAKANA_EXTRA:
+        rows.append({"script": "katakana", "kind": "rule", "kana": mark, "romaji": "", "note": note})
+    for i, r in enumerate(rows, 1):
+        r["id"] = f"K{i:03d}"
+    return rows
 
 
 def main():
@@ -275,7 +319,8 @@ def main():
     gsrc = {r["pattern"] for r in csv.DictReader(open(os.path.join(ROOT, "data", "levels", "grammar.csv"), encoding="utf-8")) if r["jlpt"] == "5"}
     used = set()
     grammar = []
-    for gid, pattern, meaning, ex, ex_en, source in GRAMMAR:
+    for i, (_, pattern, meaning, ex, ex_en, source) in enumerate(GRAMMAR, 1):
+        gid = f"G{i:02d}"
         names = [s for s in source.split("|") if s]
         for n in names:
             if n not in gsrc:
@@ -283,7 +328,7 @@ def main():
             used.add(n)
         grammar.append({"id": gid, "pattern": pattern, "meaning_en": meaning, "example_ja": ex, "example_en": ex_en,
                         "source": "wikibooks:" + "|".join(names) if names else "added"})
-    missing = gsrc - used
+    missing = gsrc - used - set(NOT_N5)
     if missing:
         sys.exit(f"N5 patterns not placed: {sorted(missing)}")
 
@@ -298,9 +343,15 @@ def main():
         w.writeheader()
         w.writerows(grammar)
 
+    kana = kana_rows()
+    with open(os.path.join(OUT, "kana.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["id", "script", "kind", "kana", "romaji", "note"])
+        w.writeheader()
+        w.writerows(kana)
+
     count = {t: sum(1 for w in words if w["tier"] == t) for t in ("use", "know", "skip")}
     print(f"words {len(words)}: use {count['use']}, know {count['know']}, skip {count['skip']} "
-          f"(added {len(ADD)}); grammar {len(grammar)} (from the list {len(gsrc)})")
+          f"(added {len(ADD)}); grammar {len(grammar)} (from the list {len(gsrc)}); kana {len(kana)}")
 
 
 if __name__ == "__main__":

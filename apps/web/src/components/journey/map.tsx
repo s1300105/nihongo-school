@@ -4,7 +4,6 @@ import { Check, Lock, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
@@ -15,14 +14,18 @@ import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
 import { createNature } from "./nature";
 import { dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
+import { createWorld, type TileInfo } from "./world";
 
-/** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
+/** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places, and
+ * the files of its model (tiles, loaded by distance, and the kit of trees, grass and rocks). */
 type Region = {
   road: [number, number, number][];
   towns: { id: string; name: string; host: CharacterId; at: [number, number] }[];
   places: { town: string; name: string; t: number }[];
   size: [number, number];
   zones?: Zone[];
+  tiles: TileInfo[];
+  kit: string;
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
@@ -30,6 +33,10 @@ const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
 const FADE = 0.45; // seconds to fade through white between the map and the journey
+// How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
+// little more than the view; on the journey, far into the haze.
+const REACH_MAP = 50;
+const REACH_JOURNEY = 80;
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
 const KAPPA_MAP_SCALE = 2.3;
 const KAPPA_STRIDE = 0.48; // metres its walk covers per second at normal speed (see the handoff)
@@ -84,7 +91,7 @@ export function JourneyMap({
 
   useEffect(() => {
     let live = true;
-    fetch(`/world/${regionId}-path.json`)
+    fetch(`/world/${regionId}/region.json`)
       .then((r) => r.json())
       .then((r: Region) => live && setRegion(r));
     return () => {
@@ -103,6 +110,7 @@ export function JourneyMap({
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
     renderer.toneMappingExposure = 1.02;
+    renderer.info.autoReset = false; // counted over a whole frame (all its passes), for the figures below
 
     const scene = new THREE.Scene();
     const airy: THREE.Object3D[] = []; // things in the air, kept out of the ambient occlusion
@@ -150,33 +158,43 @@ export function JourneyMap({
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const nature = createNature(anisotropy); // wind in the leaves and grass, ripples and foam on the water
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`/world/${regionId}.glb`, (gltf) => {
-      gltf.scene.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (!mesh.isMesh) return;
+    const detail = groundDetail(); // fine grit and speckle over the painted ground, shared by every tile
+    const dressed = new WeakSet<THREE.Material>();
+    const drop = (list: THREE.Object3D[], o: THREE.Object3D) => {
+      const i = list.indexOf(o);
+      if (i >= 0) list.splice(i, 1);
+    };
+    const world = createWorld({
+      base: `/world/${regionId}`,
+      tiles: region.tiles,
+      kit: region.kit,
+      scene,
+      dress: (mesh) => {
         const mats = [mesh.material].flat() as THREE.MeshStandardMaterial[];
-        // Water is flat: it would only shadow itself (a speckle), so it only takes shadows.
-        mesh.castShadow = !mats.some((m) => m.name === "water");
-        mesh.receiveShadow = true;
+        mesh.receiveShadow = true; // (water and grass cast none: see nature)
         if (mats.some((m) => m.name === "soil")) {
           sides.push(mesh);
           mesh.visible = false; // the fields beyond meet the region's edge, so its earth walls stay hidden
         }
         for (const m of mats) {
-          if (m.name !== "ground") m.vertexColors = false; // only the ground is painted per vertex
+          if (dressed.has(m)) continue; // the kit's materials are shared by every copy
+          dressed.add(m);
+          // only the ground, the plain-coloured "paint" and foliage (below) are coloured per vertex
+          if (m.name !== "ground" && m.name !== "paint") m.vertexColors = false;
           if (m.name === "ground") {
-            m.map = groundDetail(); // fine grit and speckle over the painted ground
+            m.map = detail;
             m.needsUpdate = true;
           }
           dressMaterial(m, anisotropy); // roof tiles, wood grain, plaster, thatch, stone, paper and cloth
         }
         if (nature.dress(mesh)) airy.push(mesh);
-      });
-      scene.add(gltf.scene);
-      ready3d = true;
-      setReady(true);
+      },
+      release: (mesh) => {
+        drop(airy, mesh);
+        drop(sides, mesh);
+      },
+      retire: (m) => nature.retire(m),
     });
-
     // The road, and where each place and town is on it.
     const road = new THREE.CatmullRomCurve3(region.road.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
     const length = road.getLength();
@@ -240,6 +258,20 @@ export function JourneyMap({
     let trip = { from: u, to: u, place: 0 };
     const look = new THREE.Vector3();
     const focus = road.getPointAt(u).clone();
+    // The map shows once the tiles around the kappa are in; the rest come as you look around.
+    const firstLoad = () =>
+      world.want([focus], REACH_MAP).then(
+        () => {
+          ready3d = true;
+          setReady(true);
+        },
+        (e) => {
+          console.error("journey map: the region did not load; trying again", e);
+          retry = window.setTimeout(firstLoad, 3000);
+        },
+      );
+    let retry = 0;
+    void firstLoad();
     const pan = new THREE.Vector3();
     let distance = 1;
     goTo.current = (i: number) => {
@@ -248,12 +280,20 @@ export function JourneyMap({
       if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
       trip = { from: u, to, place: i };
       phase = { kind: "to-journey", t: 0 };
+      // the tiles along the way, loaded while the screen fades (it stays white until they are in)
+      routeReady = false;
+      const along: THREE.Vector3[] = [];
+      const steps = Math.max(2, Math.ceil((Math.abs(to - u) * length) / 8));
+      for (let k = 0; k <= steps; k++) along.push(road.getPointAt(u + ((to - u) * k) / steps));
+      const go = () => (routeReady = true); // (if some fail to load, the journey goes on without them)
+      world.want(along, 40).then(go, go);
     };
     skip.current = () => {
       if (phase.kind === "journey") phase = { kind: "to-map", t: 0 };
     };
 
     let onJourney = false;
+    let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
       scene.background = null;
@@ -359,11 +399,25 @@ export function JourneyMap({
     };
 
     let last = performance.now();
+    let counted = 0;
     let facing = 1;
     let raf = 0;
     const frame = (now: number) => {
       const dt = Math.min(0.25, (now - last) / 1000); // slow devices walk at the same pace, in bigger steps
       last = now;
+      // What a frame costs, on the element for checking (data-tiles, data-calls, data-triangles, data-bytes).
+      if ((counted += dt) > 1) {
+        counted = 0;
+        const s = world.stats();
+        Object.assign(box.dataset, {
+          tiles: `${s.tiles}/${s.of}`,
+          batches: String(s.batches),
+          calls: String(renderer.info.render.calls),
+          triangles: String(renderer.info.render.triangles),
+          bytes: String(s.bytes),
+        });
+      }
+      renderer.info.reset();
       if (ready3d) watch(dt);
 
       // Fading through white, between the map and the journey.
@@ -372,8 +426,9 @@ export function JourneyMap({
         const f = Math.min(1, phase.t / FADE);
         if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
         if (f >= 1) {
-          if (phase.kind === "to-journey") enterJourney();
-          else if (phase.kind === "to-map") leaveJourney();
+          if (phase.kind === "to-journey") {
+            if (routeReady || phase.t > 6) enterJourney(); // (a slow network: go anyway after a while)
+          } else if (phase.kind === "to-map") leaveJourney();
           else phase = { kind: "map" };
         }
       }
@@ -403,6 +458,7 @@ export function JourneyMap({
         camera.lookAt(look);
         aimSun(look);
         breathe(eye, dt, true);
+        world.update(dt, eye, REACH_JOURNEY);
         scenery.update(dt, eye, now / 1000);
         if (kappa) {
           // The kappa leads: it walks down the middle of the road just ahead, in the centre of the view.
@@ -456,6 +512,7 @@ export function JourneyMap({
       camera.lookAt(focus);
       aimSun(focus);
       breathe(focus, dt, false);
+      world.update(dt, focus, REACH_MAP);
       finish.render();
 
       // The HTML on top: the kappa, the places and the towns.
@@ -507,6 +564,8 @@ export function JourneyMap({
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       box.removeEventListener("wheel", wheel);
+      clearTimeout(retry);
+      world.dispose();
       finish.dispose();
       renderer.dispose();
     };

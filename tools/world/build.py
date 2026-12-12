@@ -1,12 +1,18 @@
 """
 Builds a region of the journey map (a diorama) in Blender and exports it for the web.
 
-    python tools/world/build.py tools/world/n5.json apps/web/public/world/n5.glb [preview.png]
+    python tools/world/build.py tools/world/n5.json out/dir
 
 Needs Blender as a Python module (`pip install bpy`). The layout (road, river, towns, places) comes from the
-JSON file; the road is written next to the model as <name>-path.json so the app walks the kappa along the
-same line. Map coordinates: x left to right, z towards the viewer, y up, in metres (the kappa is 1 m tall).
+JSON file. Map coordinates: x left to right, z towards the viewer, y up, in metres (the kappa is 1 m tall).
 Blender is z-up, so a map point (x, z) is Blender (x, -z); the glTF export turns it back to y-up.
+
+So that a region can be large and there can be many of them, the app never loads a whole region: it is cut
+into square tiles (TILE metres), each its own file, and the app loads the tiles near where you look. Things
+repeated everywhere (trees, bushes, rocks, grass tufts, flowers) are not in the tiles: a few variants of each
+are built once into the kit, and each tile lists where its copies stand (the app draws them instanced).
+Writes into the out dir: tile-<i>-<j>.glb for each tile, kit.glb, and region.json (the road, towns, places,
+zones, and the tiles with their bounds).
 """
 
 import json
@@ -35,6 +41,7 @@ def hexcol(h, a=1.0):
 
 
 MATS = {}
+MAT_INFO = {}  # name: (colour, roughness, emission)
 UV_STEP = 2.4  # see project_uvs
 UV_SPAN = 48.0  # metres; keep in step with UV_SPAN in apps/web/src/components/journey/surfaces.ts
 
@@ -42,6 +49,7 @@ UV_SPAN = 48.0  # metres; keep in step with UV_SPAN in apps/web/src/components/j
 def mat(name, color, rough=0.85, emit=None, vcol=False):
     if name in MATS:
         return MATS[name]
+    MAT_INFO[name] = (color, rough, emit)
     m = bpy.data.materials.new(name)
     try:
         m.use_nodes = True
@@ -345,8 +353,7 @@ def noise(x, z):
 
 # ---------------------------------------------------------------- the region
 
-layout_path, out_path = sys.argv[1], sys.argv[2]
-preview_path = sys.argv[3] if len(sys.argv) > 3 else None
+layout_path, out_dir = sys.argv[1], sys.argv[2].rstrip("/")
 L = json.load(open(layout_path))
 W, D = L["size"]
 X0, X1, Z0, Z1 = -W / 2, W / 2, -D / 2, D / 2
@@ -409,7 +416,12 @@ def base_height(x, z):
     return h
 
 
+FLAT = False  # while the kit is built: its variants stand on flat ground at the origin
+
+
 def height(x, z):
+    if FLAT:
+        return 0.0
     base = base_height(x, z)
     h = noise(x, z) * 0.12
     dr = dist_to(river, x, z)
@@ -545,6 +557,30 @@ def water():
 
 # ---------------------------------------------------------------- props
 
+# ---------------------------------------------------------------- the kit: things repeated everywhere
+
+KIT = {}  # kind: (builder, number of variants)
+PLACED = []  # (kind, variant, x, y, z, turn, scale): where each copy stands
+BUILDING_KIT = False
+
+
+def kit(kind, variants):
+    """A prop built a few times into the kit, not into the tiles: calling it only notes where a copy stands
+    (a random variant, turned at random, scaled by s). The builder must take (x, z, s) and stand its prop on
+    height(x, z); it is run at the origin on flat ground for each variant."""
+    def wrap(build):
+        KIT[kind] = (build, variants)
+
+        def place_copy(x, z, s=1.0, y=None):
+            if BUILDING_KIT:
+                return build(x, z, s)
+            PLACED.append((kind, random.randrange(variants), x, height(x, z) if y is None else y, z,
+                           random.uniform(0, 2 * math.pi), s))
+        return place_copy
+    return wrap
+
+
+@kit("cherry", 3)
 def cherry(x, z, s=1.0):
     y = height(x, z)
     cylinder("trunk", "wood_dark", 0.13 * s, 1.5 * s, (x, z, y - 0.1), segs=8)
@@ -580,6 +616,7 @@ def needle_tier(name, key, r, h, at, segs=14):
     return place(ob, x, z, y)
 
 
+@kit("pine", 3)
 def pine(x, z, s=1.0):
     y = height(x, z)
     cylinder("trunk", "wood_dark", 0.12 * s, 0.8 * s, (x, z, y - 0.1), segs=8)
@@ -587,6 +624,7 @@ def pine(x, z, s=1.0):
         needle_tier("pine", "pine", r * s, h * s, (x, z, y + (0.6 + k * 0.6) * s), segs=11)
 
 
+@kit("bush", 3)
 def bush(x, z, s=1.0):
     blob("bush", "leaf", 0.45 * s, (x, z, height(x, z) + 0.2 * s), scale=(1.2, 1.0, 0.8))
 
@@ -814,17 +852,25 @@ def toro(x, z, s=1.0):
     blob("toro_tip", "stone", 0.06 * s, (x, z, y + 1.22 * s), sub=1)
 
 
+@kit("bamboo", 3)
+def bamboo(x, z, s=1.0):
+    """One culm, 4 m tall at s = 1, with tufts of leaves near the top."""
+    y = height(x, z)
+    h = 4.0 * s
+    cylinder("bamboo", "bamboo", 0.05, h, (x, z, y - 0.05), segs=6)
+    for k in range(3):
+        blob("bamboo_leaves", "bamboo_leaf", random.uniform(0.3, 0.45),
+             (x + random.uniform(-0.35, 0.35), z + random.uniform(-0.35, 0.35), y + h - 0.3 - k * 0.55),
+             sub=1, scale=(1.4, 1.4, 0.55))
+
+
 def bamboo_grove(x, z, n=10, spread=1.4):
     for _ in range(n):
         bx, bz = x + random.uniform(-spread, spread), z + random.uniform(-spread, spread)
-        h = random.uniform(3.2, 4.8)
-        cylinder("bamboo", "bamboo", 0.05, h, (bx, bz, height(bx, bz) - 0.05), segs=6)
-        for k in range(3):
-            blob("bamboo_leaves", "bamboo_leaf", random.uniform(0.3, 0.45),
-                 (bx + random.uniform(-0.35, 0.35), bz + random.uniform(-0.35, 0.35), height(bx, bz) + h - 0.3 - k * 0.55),
-                 sub=1, scale=(1.4, 1.4, 0.55))
+        bamboo(bx, bz, random.uniform(0.8, 1.2))
 
 
+@kit("maple", 3)
 def maple(x, z, s=1.0):
     y = height(x, z)
     cylinder("trunk", "wood_dark", 0.1 * s, 1.3 * s, (x, z, y - 0.1), segs=8)
@@ -843,8 +889,9 @@ def iris_clump(x, z):
         blob("iris", "iris", 0.07, (ix, iz, y + h - 0.02), sub=1, scale=(1, 1, 0.8))
 
 
-def mossy_rock(x, z, s=1.0, y=None):
-    y = height(x, z) if y is None else y
+@kit("mossy_rock", 3)
+def mossy_rock(x, z, s=1.0):
+    y = height(x, z)
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.32 * s)
     for v in bm.verts:  # each stone its own shape
@@ -1005,6 +1052,7 @@ def stone_wall(a, b, h=0.7):
     box("wall_cap", "tile", (L_ + 0.1, 0.7, 0.12), (mx, mz, height(mx, mz) + h + 0.04), -hd)
 
 
+@kit("cedar", 3)
 def cedar(x, z, s=1.0):
     y = height(x, z)
     cylinder("cedar_trunk", "cedar_bark", 0.16 * s, 2.0 * s, (x, z, y - 0.1), segs=7)
@@ -1098,6 +1146,7 @@ def guard_house(x, z, th):
 
 # ---------------------------------------------------------------- the kappa's home
 
+@kit("willow", 3)
 def willow(x, z, s=1.0):
     """A weeping willow: a leaning trunk and long hanging strands."""
     y = height(x, z)
@@ -1515,6 +1564,7 @@ def dress():
 
 # ---------------------------------------------------------------- what marks each area
 
+@kit("hydrangea", 3)
 def hydrangea(x, z, s=1.0):
     y = height(x, z)
     blob("hydrangea_leaves", "leaf", 0.45 * s, (x, z, y + 0.3 * s), sub=1, scale=(1.3, 1.3, 0.8))
@@ -1581,6 +1631,7 @@ def tamagaki(cx, cz, w, d, th, gap=2.4):
         box("tamagaki_rail", "torii", (0.1, d, 0.1), (px, pz, height(px, pz) + 0.8), th)
 
 
+@kit("mountain_rock", 3)
 def mountain_rock(x, z, s=1.0):
     y = height(x, z)
     blob("crag", "rock_mountain", 1.1 * s, (x, z, y + 0.4 * s), sub=1, scale=(1.3, 1.1, 1.5), smooth=False)
@@ -1690,13 +1741,68 @@ def road_surfaces():
                  scale=(1.25, 1.05, 0.22), smooth=False)
 
 
+GRASS_TALL = {"grass": 1.0, "grass_lush": 1.5, "grass_dark": 1.0, "grass_gold": 1.2}
+
+
+def grass_tuft(key):
+    """A tuft of four flat blades leaning out, dark at the root and light at the tip, at the origin."""
+    bm = bmesh.new()
+    col, uv = bm.loops.layers.color.new("Col"), bm.loops.layers.uv.new("UVMap")
+    material(key)  # makes sure its colour is known
+    base = srgb(LEAF_COL[key])
+    tall = GRASS_TALL[key]
+    tint = random.uniform(0.9, 1.08)
+    phase = random.random()
+    for k in range(4):
+        a = random.uniform(0, 2 * math.pi)
+        hh = random.uniform(0.24, 0.46) * tall
+        lean = random.uniform(0.18, 0.5)
+        ox, oz = math.cos(a) * 0.04, math.sin(a) * 0.04
+        side = (-math.sin(a), math.cos(a))  # the blade's width runs across its lean
+        pts = []
+        for f, wd in ((0.0, 0.03), (0.55, 0.02), (1.0, 0.0)):
+            out = math.sin(lean) * hh * f ** 1.6  # it bends more towards the tip
+            cx, cz = ox + math.cos(a) * out, oz + math.sin(a) * out
+            cy = -0.03 + math.cos(lean) * hh * f
+            pts.append([B(cx + side[0] * wd / 2, cz + side[1] * wd / 2, cy),
+                        B(cx - side[0] * wd / 2, cz - side[1] * wd / 2, cy)])
+        v0, v1 = bm.verts.new(pts[0][0]), bm.verts.new(pts[0][1])
+        m0, m1 = bm.verts.new(pts[1][0]), bm.verts.new(pts[1][1])
+        tip = bm.verts.new(pts[2][0])
+        frac_of = {v0: 0.0, v1: 0.0, m0: 0.55, m1: 0.55, tip: 1.0}
+        for face in (bm.faces.new((v0, v1, m1, m0)), bm.faces.new((m0, m1, tip))):
+            for loop in face.loops:
+                f = frac_of[loop.vert]
+                shade = (0.7 + 0.3 * f ** 0.8) * tint  # (in sRGB, so a gentle range is already a clear change)
+                warm = 0.1 * f  # tips a touch lighter and yellower, as if catching the sun
+                loop[col] = (min(1, base[0] * shade + warm * 0.6), min(1, base[1] * shade + warm * 0.5),
+                             min(1, base[2] * shade), 1.0)
+                loop[uv].uv = (phase, f)  # the wind's phase and weight
+    n = len(bm.verts)
+    ob = to_obj(bm, key, key)
+    ob.data.normals_split_custom_set_from_vertices([(0.0, 0.0, 1.0)] * n)
+    ob["painted"] = True
+    return ob
+
+
+def flower(key):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=0, radius=0.05)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, 0.06)), verts=bm.verts)
+    return to_obj(bm, key, key)
+
+
+for _key in GRASS_TALL:
+    KIT[_key] = (lambda x, z, s, key=_key: grass_tuft(key), 3)
+for _key in ("clover", "flower_yellow"):
+    KIT[_key] = (lambda x, z, s, key=_key: flower(key), 1)
+
+
 def ground_cover():
     """Tufts of grass everywhere but the road and water (lush by the kappa's pool, golden by the gate, dark
-    under the cedars), clover and little flowers, and puddles in the wet ground of the kappa's home."""
-    tufts = {"grass": bmesh.new(), "grass_lush": bmesh.new(), "grass_dark": bmesh.new(), "grass_gold": bmesh.new()}
-    flowers = {"clover": bmesh.new(), "flower_yellow": bmesh.new()}
-    layers = {k: (bm.loops.layers.color.new("Col"), bm.loops.layers.uv.new("UVMap")) for k, bm in tufts.items()}
-    for _ in range(7500):
+    under the cedars), clover and little flowers, and puddles in the wet ground of the kappa's home. The
+    tufts and flowers are kit copies (see kit)."""
+    for _ in range(9000):
         x, z = random.uniform(X0 + 0.5, X1 - 0.5), random.uniform(Z0 + 0.5, Z1 - 0.5)
         if dist_to(road, x, z) < 1.3 or dist_to(river, x, z) < RIVER_W + 0.6 or pond_dist(x, z) < 0.6:
             continue
@@ -1707,56 +1813,10 @@ def ground_cover():
             continue
         key = {"pond": "grass_lush", "shrine": "grass_dark", "gate": "grass_gold"}.get(zone, "grass") if w > 0.35 else "grass"
         y = height(x, z)
-        tall = 1.5 if key == "grass_lush" else 1.2 if key == "grass_gold" else 1.0
-        bm = tufts[key]
-        col, uv = layers[key]
-        material(key)  # makes sure its colour is known
-        base = srgb(LEAF_COL[key])
-        tint = random.uniform(0.9, 1.08)
-        phase = random.random()
-        for k in range(4):  # four flat blades leaning out, dark at the root and light at the tip
-            a = random.uniform(0, 2 * math.pi)
-            hh = random.uniform(0.24, 0.46) * tall
-            lean = random.uniform(0.18, 0.5)
-            ox, oz = x + math.cos(a) * 0.04, z + math.sin(a) * 0.04
-            side = (-math.sin(a), math.cos(a))  # the blade's width runs across its lean
-            pts = []
-            for f, wd in ((0.0, 0.03), (0.55, 0.02), (1.0, 0.0)):
-                out = math.sin(lean) * hh * f ** 1.6  # it bends more towards the tip
-                cx, cz = ox + math.cos(a) * out, oz + math.sin(a) * out
-                cy = y - 0.03 + math.cos(lean) * hh * f
-                pts.append([B(cx + side[0] * wd / 2, cz + side[1] * wd / 2, cy),
-                            B(cx - side[0] * wd / 2, cz - side[1] * wd / 2, cy), f])
-            v0, v1 = bm.verts.new(pts[0][0]), bm.verts.new(pts[0][1])
-            m0, m1 = bm.verts.new(pts[1][0]), bm.verts.new(pts[1][1])
-            tip = bm.verts.new(pts[2][0])
-            frac_of = {v0: 0.0, v1: 0.0, m0: 0.55, m1: 0.55, tip: 1.0}
-            for face in (bm.faces.new((v0, v1, m1, m0)), bm.faces.new((m0, m1, tip))):
-                for loop in face.loops:
-                    f = frac_of[loop.vert]
-                    shade = (0.7 + 0.3 * f ** 0.8) * tint  # (in sRGB, so a gentle range is already a clear change)
-                    warm = 0.1 * f  # tips a touch lighter and yellower, as if catching the sun
-                    loop[col] = (min(1, base[0] * shade + warm * 0.6), min(1, base[1] * shade + warm * 0.5),
-                                 min(1, base[2] * shade), 1.0)
-                    loop[uv].uv = (phase, f)
+        PLACED.append((key, random.randrange(3), x, y, z, random.uniform(0, 2 * math.pi), random.uniform(0.85, 1.15)))
         if random.random() < (0.14 if zone in ("pond", "gate") else 0.045):
             fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
-            geom = bmesh.ops.create_icosphere(flowers[fk], subdivisions=0, radius=0.05)
-            bmesh.ops.translate(flowers[fk], vec=B(x + 0.12, z, y + 0.06), verts=geom["verts"])
-    for key, bm in tufts.items():
-        if not bm.verts:
-            bm.free()
-            continue
-        n = len(bm.verts)
-        ob = to_obj(bm, key, key)
-        # the blades take the light like the ground under them: their normals point up
-        ob.data.normals_split_custom_set_from_vertices([(0.0, 0.0, 1.0)] * n)
-        ob["painted"] = True
-    for key, bm in flowers.items():
-        if bm.verts:
-            to_obj(bm, key, key)
-        else:
-            bm.free()
+            PLACED.append((fk, 0, x + 0.12, y, z, 0.0, 1.0))
     # puddles in the kappa's wet ground
     px, pz = pond_at
     for _ in range(10):
@@ -1787,6 +1847,7 @@ def paint_foliage():
     """Bakes light and shade into the foliage's vertex colours: darker low down and deep inside a crown,
     lighter on its top and outer bulges, each crown a little different in hue. The texture coordinates carry
     what the app's wind needs: u a phase for the tree, v how far it sways (0 at the ground)."""
+    bpy.context.view_layer.update()  # so each object's matrix_world is where it was placed
     for ob in [o for o in COLL.objects if o.type == "MESH" and not o.get("painted")]:
         name = ob.data.materials[0].name if ob.data.materials else ""
         if name not in LEAF_COL:
@@ -1796,7 +1857,7 @@ def paint_foliage():
         world = [mw @ v.co for v in ob.data.vertices]
         centre = sum(world, Vector()) / len(world)
         zmin, zmax = min(v.z for v in world), max(v.z for v in world)
-        ground = height(ob.location.x, -ob.location.y)
+        ground = height(ob.location.x, -ob.location.y)  # (0 for the kit, built on flat ground)
         base = srgb(LEAF_COL[name])
         tint = (random.uniform(0.93, 1.05), random.uniform(0.95, 1.05), random.uniform(0.9, 1.04))
         phase = (math.sin(ob.location.x * 0.37 + ob.location.y * 0.21) * 0.5 + 0.5)
@@ -1886,22 +1947,7 @@ def shore_foam():
 shore_foam()
 paint_foliage()
 
-# One mesh per material keeps the web scene cheap. Joining gives every part the ground's colour
-# attribute, so the others get it first, in white (their own colour then shows unchanged).
-bpy.ops.object.select_all(action="DESELECT")
-static = [o for o in COLL.objects if o.type == "MESH"]
-for o in static:
-    if "Col" not in o.data.color_attributes:
-        a = o.data.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
-        for d in a.data:
-            d.color = (1.0, 1.0, 1.0, 1.0)
-for o in static:
-    o.select_set(True)
-bpy.context.view_layer.objects.active = static[0]
-bpy.ops.object.join()
-world = bpy.context.view_layer.objects.active
-world.name = "region"
-bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# ---------------------------------------------------------------- tiles and kit, and export
 
 # Texture coordinates for the materials the app lays a surface on (roof tiles, wood grain, plaster, thatch,
 # stone, cloth): in metres, each face projected flat onto itself. On a roof, u runs along the eave and v up the
@@ -1930,7 +1976,7 @@ def project_uvs(ob):
     up = Vector((0, 0, 1))
     for f in bm.faces:
         name = names[f.material_index]
-        if name == "ground" or name in LEAF_COL or name == "shore_foam":
+        if name in ("ground", "shore_foam", "foliage") or name in LEAF_COL:
             continue  # these wrote their own (the ground's planar, the wind's weights, the foam's band)
         kind = UV_KIND.get(name)
         if kind is None:
@@ -1955,51 +2001,201 @@ def project_uvs(ob):
     bm.free()
 
 
-project_uvs(world)
 
-bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", export_apply=True, export_vertex_color="MATERIAL",
-                          export_yup=True, export_cameras=False, export_lights=False)
+# Plain-coloured things (no surface, not lit, not foliage, not shiny) share one material, "paint", with
+# their colour in the vertex colours: a tile then draws in a few dozen calls, not one per colour.
+NOT_PLAIN = {"ground", "soil", "soil_dark", "water", "shore_foam", "falls", "paint"}
 
-# The road, for the app: map coordinates with the ground height.
-path_out = out_path.rsplit(".", 1)[0] + "-path.json"
+
+def plain(name):
+    info = MAT_INFO.get(name)
+    return (info is not None and name not in NOT_PLAIN and name not in UV_KIND and name not in LEAF_COL
+            and info[2] is None and info[1] >= 0.45)
+
+
+def paint_plain(objs):
+    paint = mat("paint", "#ffffff", 0.8, vcol=True)
+    for ob in objs:
+        if not ob.data.materials or not plain(ob.data.materials[0].name):
+            continue
+        rgb = srgb(MAT_INFO[ob.data.materials[0].name][0])
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        col = bm.loops.layers.color.get("Col") or bm.loops.layers.color.new("Col")
+        for f in bm.faces:
+            for loop in f.loops:
+                loop[col] = (*rgb, 1.0)
+        bm.to_mesh(ob.data)
+        bm.free()
+        ob.data.materials[0] = paint
+
+
+def with_colour(ob):
+    """Joining gives every part the colour attribute: the others get it first, in white (no change)."""
+    if "Col" not in ob.data.color_attributes:
+        a = ob.data.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+        for d in a.data:
+            d.color = (1.0, 1.0, 1.0, 1.0)
+
+
+def join(objs, name):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        with_colour(o)
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    if len(objs) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = name
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return ob
+
+
+def export(ob, path):
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
+                              export_vertex_color="MATERIAL", export_extras=True, export_yup=True,
+                              export_cameras=False, export_lights=False)
+
+
+TILE = 48.0  # metres; the ground's grid (0.5 m) meets the tiles' edges exactly, so they join without seams
+COLS, ROWS = math.ceil(W / TILE), math.ceil(D / TILE)
+
+
+def tile_of(x, z):
+    return (min(COLS - 1, max(0, int((x - X0) // TILE))), min(ROWS - 1, max(0, int((z - Z0) // TILE))))
+
+
+def split_by_tiles(ob):
+    """A big thing (the ground, the river, a long wall) is cut along the tiles' edges: each face goes to the
+    tile its centre is in. Returns {tile: object}."""
+    out = {}
+    mw = ob.matrix_world
+    keys = {}
+    for f in ob.data.polygons:
+        c = mw @ f.center
+        keys.setdefault(tile_of(c.x, -c.y), []).append(f.index)
+    for key, faces in keys.items():
+        part = ob.copy()
+        part.data = ob.data.copy()
+        COLL.objects.link(part)
+        keep = set(faces)
+        bm = bmesh.new()
+        bm.from_mesh(part.data)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context="FACES")
+        bm.to_mesh(part.data)
+        bm.free()
+        out[key] = part
+    bpy.data.objects.remove(ob, do_unlink=True)
+    return out
+
+
+def r3(v):
+    return round(v, 3)
+
+
+# The tiles: everything built so far but the kit's copies.
+bpy.context.view_layer.update()  # so each object's matrix_world is where it was placed
+world = [o for o in COLL.objects if o.type == "MESH"]
+paint_plain(world)
+by_tile = {}
+for ob in world:
+    xs = [(ob.matrix_world @ Vector(c)) for c in ob.bound_box]
+    span = max(max(v.x for v in xs) - min(v.x for v in xs), max(v.y for v in xs) - min(v.y for v in xs))
+    if span > 6.0:
+        for key, part in split_by_tiles(ob).items():
+            by_tile.setdefault(key, []).append(part)
+    else:
+        c = sum(xs, Vector()) / 8
+        by_tile.setdefault(tile_of(c.x, -c.y), []).append(ob)
+
+copies = {}
+for kind, v, x, y, z, turn, sc in PLACED:
+    copies.setdefault(tile_of(x, z), {}).setdefault(kind, []).append([r3(x), r3(y), r3(z), r3(turn), r3(sc), v])
+
+tiles, triangles = [], 0
+for (i, j), objs in sorted(by_tile.items()):
+    ob = join(objs, f"tile-{i}-{j}")
+    project_uvs(ob)
+    ob["kit"] = json.dumps(copies.get((i, j), {}), separators=(",", ":"))  # where its kit copies stand
+    name = f"tile-{i}-{j}.glb"
+    export(ob, f"{out_dir}/{name}")
+    triangles += sum(len(p.vertices) - 2 for p in ob.data.polygons)
+    tiles.append({"id": f"{i}-{j}", "file": name,
+                  "rect": [X0 + i * TILE, Z0 + j * TILE, min(X1, X0 + (i + 1) * TILE), min(Z1, Z0 + (j + 1) * TILE)],
+                  "copies": sum(len(c) for c in copies.get((i, j), {}).values())})
+    bpy.data.objects.remove(ob, do_unlink=True)
+print("tiles:", len(tiles), "triangles:", triangles, "copies:", len(PLACED))
+road_out = [[r3(x), r3(walk_height(x, z)), r3(z)] for x, z in road]  # (before the ground goes flat for the kit)
+
+# A tree in the kit is drawn in one call: its leaves, trunk and flowers share one material, "foliage", with
+# their colours in the vertex colours (the trunk loses its grain, which hardly shows). How far each part sways
+# goes into its wind weight, as a share of the most any foliage sways (a willow's).
+TREES = {"cherry", "maple", "pine", "cedar", "bush", "willow", "hydrangea", "bamboo"}
+SWAY_SHARE = {"willow": 1.0, "bamboo_leaf": 0.62, "reed": 0.44, "cedar": 0.22, "pine": 0.22}
+
+
+def one_material(objs):
+    foliage = mat("foliage", "#ffffff", 0.9, vcol=True)
+    for ob in objs:
+        name = ob.data.materials[0].name
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        col = bm.loops.layers.color.get("Col") or bm.loops.layers.color.new("Col")
+        uv = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.new("UVMap")
+        leafy_part = name in LEAF_COL
+        share = SWAY_SHARE.get(name, 0.375)
+        rgb = srgb(MAT_INFO[name][0]) if name in MAT_INFO and name != "paint" else None
+        for f in bm.faces:
+            for loop in f.loops:
+                if leafy_part:
+                    loop[uv].uv = (loop[uv].uv.x, loop[uv].uv.y * share)
+                else:  # a trunk or a flower: its own colour, and it stays still
+                    if rgb:
+                        shade = 0.85 + 0.15 * max(0.0, f.normal.z)
+                        loop[col] = (rgb[0] * shade, rgb[1] * shade, rgb[2] * shade, 1.0)
+                    loop[uv].uv = (0.0, 0.0)
+        bm.to_mesh(ob.data)
+        bm.free()
+        ob.data.materials[0] = foliage
+
+
+# The kit: each variant of each kind, built at the origin on flat ground, one object named kind__variant.
+FLAT, BUILDING_KIT = True, True
+variants = []
+for kind, (build, n) in KIT.items():
+    if not any(p[0] == kind for p in PLACED):
+        continue
+    for v in range(n):
+        before = set(COLL.objects)
+        build(0.0, 0.0, 1.0)
+        made = [o for o in COLL.objects if o not in before and o.type == "MESH"]
+        paint_foliage()
+        paint_plain(made)
+        if kind in TREES:
+            one_material(made)
+        ob = join(made, f"{kind}__{v}")
+        project_uvs(ob)
+        variants.append(ob)
+bpy.ops.object.select_all(action="DESELECT")
+for ob in variants:
+    ob.select_set(True)
+bpy.ops.export_scene.gltf(filepath=f"{out_dir}/kit.glb", export_format="GLB", use_selection=True, export_apply=True,
+                          export_vertex_color="MATERIAL", export_yup=True, export_cameras=False, export_lights=False)
+print("kit:", len(variants), "variants, triangles:", sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in variants))
+
+# The region, for the app: the road (map coordinates with the ground height), towns, places, zones, tiles.
 json.dump({
-    "road": [[round(x, 3), round(walk_height(x, z), 3), round(z, 3)] for x, z in road],
+    "road": road_out,
     "towns": L["towns"],
     "places": L["places"],
     "zones": [{"id": z_["id"], "at": z_["at"], "r": z_["r"], "mood": z_.get("mood"), "effect": z_.get("effect")} for z_ in ZONES],
     "size": L["size"],
-}, open(path_out, "w"))
-print("wrote", out_path, path_out, "triangles:", sum(len(p.vertices) - 2 for p in world.data.polygons))
-
-if preview_path:
-    scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
-    scene.cycles.device = "CPU"
-    try:
-        scene.cycles.use_denoising = True
-    except Exception:
-        pass
-    scene.render.resolution_x, scene.render.resolution_y = 1280, 720
-    scene.world = bpy.data.worlds.new("sky") if scene.world is None else scene.world
-    scene.world.use_nodes = True
-    bg = scene.world.node_tree.nodes.get("Background")
-    bg.inputs["Color"].default_value = hexcol("#dff1ff")
-    bg.inputs["Strength"].default_value = 0.9
-    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-    sun.data.energy = 3.2
-    sun.data.angle = math.radians(8)
-    sun.rotation_euler = (math.radians(50), math.radians(12), math.radians(-35))
-    COLL.objects.link(sun)
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-    cam.data.lens = 38
-    COLL.objects.link(cam)
-    # Optional: where to look (map x, z) and how far back, as "x,z,distance".
-    look = [float(v) for v in (sys.argv[4] if len(sys.argv) > 4 else "-4,-1,30").split(",")]
-    cam.location = B(look[0] - 2, look[1] + look[2], look[2] * 0.85)
-    target = B(look[0], look[1], 0)
-    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
-    scene.camera = cam
-    scene.render.filepath = preview_path
-    bpy.ops.render.render(write_still=True)
-    print("preview", preview_path)
+    "tile": TILE,
+    "tiles": tiles,
+    "kit": "kit.glb",
+}, open(f"{out_dir}/region.json", "w"))
+print("wrote", out_dir)

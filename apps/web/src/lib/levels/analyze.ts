@@ -16,6 +16,7 @@ export type Token = {
   reading: string; // katakana, may be empty
   pos: string; // 名詞, 動詞, ...
   pos1: string; // 一般, 固有名詞, 非自立, ...
+  cform?: string; // conjugated form: 基本形, 連用形, 連用タ接続, ... ("*" when it does not inflect)
 };
 
 export type VocabEntry = {

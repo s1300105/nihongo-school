@@ -1,0 +1,16 @@
+# Words N5 sets may use without teaching them: names of characters, towns and places of the story.
+# One per line: form | note. Checked by the syllabus check (apps/web/src/lib/syllabus/check.ts).
+かっぱ | 河童（主人公の案内役）
+河童 | 河童
+カッパ | 河童
+たぬき | 狸（市場町の主）
+狸 | 狸
+きつね | 狐（稲荷の町の主）
+狐 | 狐
+てんぐ | 天狗（峠の主）
+天狗 | 天狗
+ちょうちん | 提灯お化け（夜祭りの町の主）
+提灯 | 提灯お化け
+お化け | 提灯お化け
+妖怪 | 妖怪
+稲荷 | 町の名前

@@ -12,6 +12,8 @@ import { adminClient } from "@/lib/server/admin";
 import { LevelAnalyzer } from "../../levels/analyzer";
 import { recheck, regenerate, saveContentJson, saveExpression, schedule, setStatus } from "../../actions";
 import { placeSet } from "../../curriculum/actions";
+import { syllabusPlaces } from "@/lib/server/syllabus";
+import { SyllabusPanel } from "./syllabus";
 
 type Checks = {
   uncertain?: string[];
@@ -81,6 +83,9 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
     s.supabase.from("units").select("id, position, title, lessons").eq("rank", set.level).order("position"),
     s.supabase.from("sets").select("id, code, unit_id, unit_lesson").eq("level", set.level).not("unit_id", "is", null).neq("status", "archived"),
   ]);
+  const places = await syllabusPlaces(s, set.level);
+  const syllabusCheck = set.syllabus_check as Parameters<typeof SyllabusPanel>[0]["check"];
+  const syllabusBlocked = !!set.syllabus_place_id && !syllabusCheck?.ok;
   const unitOf = (units ?? []).find((u) => u.id === set.unit_id);
   const takenBy = new Map((placed ?? []).map((x) => [`${x.unit_id}:${x.unit_lesson}`, x]));
   const canApprove = s.roles.includes("lead_teacher") || s.roles.includes("admin");
@@ -144,6 +149,7 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
           {set.status === "review" ? (
             <>
               {canApprove ? <StatusButton id={id} status="approved" label="承認する（音声とPDFを作成）" primary /> : <span className="text-sm text-stone-500">教材の承認者か管理者の承認を待っています。</span>}
+              {canApprove && syllabusBlocked ? <span className="text-sm text-amber-700">承認するときにシラバスの検査をします。未習のものがあると承認できません。</span> : null}
               <StatusButton id={id} status="draft" label="下書きに戻す" />
             </>
           ) : null}
@@ -187,6 +193,8 @@ export default async function SetPage({ params }: { params: Promise<{ id: string
           </Reveal>
         </div>
       </Card>
+
+      <SyllabusPanel id={id} placeId={set.syllabus_place_id} places={places} check={syllabusCheck} />
 
       {!content ? (
         <Card>

@@ -1,0 +1,289 @@
+/**
+ * The syllabus check (docs/教材の構成.md): a text for a place may use only the words, grammar and kana taught
+ * up to that place, plus the rank's exceptions (names of characters and towns).
+ * Pure functions: tokens come from the tokenizer, the word analysis from lib/levels/analyze.ts, the syllabus
+ * from the syllabus tables (lib/server/syllabus.ts).
+ *
+ * Grammar is found from the main forms only (〜ます, 〜ません, て形, ない形, た形, 〜たい, particles ...); a pattern
+ * the detector does not know is not checked.
+ */
+import type { Analysis, Token } from "@/lib/levels/analyze";
+import { toHiragana } from "@/lib/levels/analyze";
+
+export type SyllabusItem = {
+  kind: "word" | "grammar" | "kana";
+  code: string; // V0001, G01, K001
+  label: string; // written form, grammar pattern, kana (or rule mark)
+  reading: string | null;
+  tier: "use" | "know";
+  seq: number; // order of the place that teaches it
+  place: string; // where it is taught, e.g. "渡し場 3"
+  vocab: { lemma: string; reading: string } | null; // the linked vocab entry
+  script?: "hiragana" | "katakana"; // kana
+  rule?: boolean; // kana: a rule (゛, small ゃ, っ ...) rather than a character
+};
+
+export type Syllabus = { items: SyllabusItem[]; exceptions: string[] };
+
+export type Problem = {
+  kind: "word" | "grammar" | "kana";
+  text: string; // as found in the text
+  why: "later" | "outside"; // taught in a later place / not in the syllabus at all
+  code?: string;
+  label?: string;
+  place?: string;
+  count: number;
+};
+
+/** Grammar found in a text: each hit is satisfied when any one of its codes is taught. */
+export type GrammarHit = { codes: string[]; at: string; index: number; length: number };
+
+const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手"]); // taught as words (G36, G37)
+const QUESTION_WORDS = new Set(["何", "なに", "なん", "誰", "だれ", "どこ", "いつ"]);
+const base = (t?: Token) => (t ? (t.base && t.base !== "*" ? t.base : t.surface) : "");
+const is = (t: Token | undefined, pos: string, b?: string) => !!t && t.pos === pos && (b == null || base(t) === b);
+
+export function detectGrammar(tokens: Token[]): GrammarHit[] {
+  const hits: GrammarHit[] = [];
+  const hit = (at: number, n: number, ...codes: string[]) =>
+    hits.push({ codes, at: tokens.slice(Math.max(0, at - 1), at + n).map((t) => t.surface).join(""), index: at, length: n });
+  tokens.forEach((a, i) => {
+    const prev = tokens[i - 1];
+    const [b, c, d] = [tokens[i + 1], tokens[i + 2], tokens[i + 3]];
+    if (a.pos === "助動詞") {
+      const ab = base(a);
+      if (ab === "ます") {
+        hit(i, 1, "G17");
+        if (a.surface === "ませ" && base(b) === "ん") {
+          hit(i, 2, "G18");
+          if (base(c) === "です" && base(d) === "た") hit(i, 4, "G19");
+          if (c?.surface === "か") hit(i, 3, "G43");
+        }
+        if (a.surface === "まし" && base(b) === "た") hit(i, 2, "G19");
+        if (a.surface === "ましょ" && base(b) === "う") hit(i, 2, c?.surface === "か" ? "G45" : "G44");
+      } else if (ab === "です") {
+        hit(i, 1, "G01");
+        if (a.surface === "でしょ" && base(b) === "う") hit(i, 2, "G72");
+        if (a.surface === "でし" && base(b) === "た") hit(i, 2, "G19");
+      } else if (ab === "ない") {
+        if (prev?.pos === "動詞") hit(i, 1, "G56");
+        if (prev?.pos === "形容詞") hit(i, 1, "G32");
+        if (a.surface === "なく" && b?.surface === "ちゃ") hit(i, 2, "G76");
+        if (prev?.surface === "じゃ" || prev?.surface === "では") {
+          const stem = tokens[i - 2];
+          hit(i, 1, stem?.pos1 === "形容動詞語幹" && !LEXICAL_NA.has(base(stem)) ? "G35" : "G02");
+        }
+      } else if (ab === "た") {
+        if (prev?.pos === "動詞") {
+          hit(i, 1, "G63");
+          if (base(b) === "こと" && b?.pos1 === "非自立") hit(i, 3, "G65");
+          if (base(b) === "あと" || base(b) === "後") hit(i, 2, "G64");
+        }
+        if (prev?.pos === "形容詞") hit(i, 1, "G33");
+        if (prev && base(prev) === "ない" && tokens[i - 2]?.surface === "じゃ") hit(i, 1, "G35", "G02");
+      } else if (ab === "たい") {
+        hit(i, 1, "G42");
+      } else if (ab === "だ" && a.surface === "だ") {
+        hit(i, 1, "G77");
+      }
+      return;
+    }
+    if (a.pos === "助詞") {
+      const s = a.surface;
+      if (s === "を") hit(i, 1, "G20");
+      else if (s === "は" && a.pos1 === "係助詞") hit(i, 1, "G01");
+      else if (s === "も" && a.pos1 === "係助詞") hit(i, 1, prev && QUESTION_WORDS.has(base(prev)) ? "G80" : "G06");
+      else if (s === "の" && a.pos1 === "連体化") hit(i, 1, "G05");
+      else if (s === "か" && a.pos1.includes("終助詞")) {
+        if (prev && QUESTION_WORDS.has(base(prev)) && b && b.pos !== "記号") hit(i, 1, "G79");
+        else hit(i, 1, "G03");
+      } else if ((s === "ね" || s === "よ") && a.pos1 === "終助詞") hit(i, 1, "G16");
+      else if (s === "と") hit(i, 1, a.pos1 === "並立助詞" ? "G26" : "G25");
+      else if (s === "や" && a.pos1 === "並立助詞") hit(i, 1, "G27");
+      else if (s === "に" && a.pos1 === "格助詞") {
+        if (prev?.pos === "動詞" && (base(b) === "行く" || base(b) === "来る")) hit(i, 2, "G46");
+        else if (base(b) === "なる") hit(i, 2, "G70");
+        else hit(i, 1, "G21", "G22", "G81", "G30");
+      } else if (s === "で" && a.pos1 === "格助詞") hit(i, 1, "G23", "G24");
+      else if (s === "から") hit(i, 1, a.pos1 === "接続助詞" ? "G40" : "G15");
+      else if (s === "まで") hit(i, 1, "G15");
+      else if (s === "が" && a.pos1 === "接続助詞") hit(i, 1, "G41");
+      else if (s === "ので") hit(i, 1, "G75");
+      else if (s === "たり") hit(i, 1, "G66");
+      else if (s === "だけ") hit(i, 1, "G84");
+      else if (s === "より") hit(i, 1, "G68");
+      else if ((s === "て" || s === "で") && a.pos1 === "接続助詞") {
+        if (prev && base(prev) === "ない") {
+          if (base(b) === "くださる") hit(i, 2, "G57");
+          return;
+        }
+        if (prev?.pos !== "動詞") return;
+        hit(i, 1, "G48");
+        if (base(b) === "くださる") hit(i, 2, "G49");
+        else if (b?.surface === "から") hit(i, 2, "G51");
+        else if (b?.surface === "、") hit(i, 2, "G50");
+        else if (base(b) === "いる" && b?.pos1 === "非自立") hit(i, 2, "G52", "G53");
+        else if (b?.surface === "も" && base(c) === "いい") hit(i, 3, "G54");
+        else if (b?.surface === "は" && base(c) === "いける") hit(i, 3, "G55");
+      }
+      return;
+    }
+    if (a.pos === "形容詞" && a.pos1 === "自立") {
+      hit(i, 1, "G31");
+      if (a.cform?.startsWith("連用") && a.surface.endsWith("く")) {
+        if (base(b) === "なる") hit(i, 2, "G70");
+        else if (b?.pos === "動詞") hit(i, 2, "G83");
+      }
+      return;
+    }
+    if (a.pos === "名詞") {
+      if (a.pos1 === "形容動詞語幹" && !LEXICAL_NA.has(base(a))) hit(i, 1, "G34");
+      if (a.pos1 === "非自立" && base(a) === "つもり") hit(i, 1, "G71");
+      if (a.pos1 === "非自立" && a.surface === "ん" && base(b) === "です") hit(i, 2, "G73");
+      return;
+    }
+    if (a.pos === "動詞") {
+      if (a.pos1 === "非自立" && base(a) === "すぎる") hit(i, 1, "G74");
+      if (a.pos1 !== "自立") return;
+      if (base(a) === "ある") hit(i, 1, "G28");
+      if (base(a) === "いる") hit(i, 1, "G29");
+      if (a.cform === "基本形") {
+        hit(i, 1, "G58");
+        if (b?.surface === "の" && c?.surface === "が" && d) {
+          if (base(d) === "好き") hit(i, 4, "G59");
+          if (base(d) === "上手" || base(d) === "下手") hit(i, 4, "G60");
+        }
+        if (b?.surface === "前" || b?.surface === "まえ") hit(i, 2, "G62");
+      }
+    }
+  });
+  return hits;
+}
+
+/** The kana a learner must know to read a character: its base character and any rule (゛, small ゃ ...). */
+function kanaNeeds(ch: string): { script: "hiragana" | "katakana"; chars: string[]; rules: string[] } | null {
+  const code = ch.charCodeAt(0);
+  const kata = code >= 0x30a1 && code <= 0x30fa;
+  const hira = code >= 0x3041 && code <= 0x3096;
+  if (ch === "ー") return { script: "katakana", chars: [], rules: ["ー"] };
+  if (!kata && !hira) return null;
+  const script = kata ? "katakana" : "hiragana";
+  const h = toHiragana(ch);
+  if ("ゃゅょ".includes(h)) return { script, chars: [], rules: [kata ? "ャュョ" : "ゃゅょ"] };
+  if (h === "っ") return { script, chars: [], rules: [kata ? "ッ" : "っ"] };
+  if ("ぁぃぅぇぉゎ".includes(h)) return { script, chars: [], rules: kata ? ["ティ・ファ など"] : [] };
+  const nfd = ch.normalize("NFD");
+  const rules: string[] = [];
+  if (nfd.includes("゙")) rules.push("゛");
+  if (nfd.includes("゚")) rules.push("゜");
+  return { script, chars: [nfd[0]], rules };
+}
+
+type Span = { start: number; end: number; item: SyllabusItem };
+
+/**
+ * Where the syllabus's words appear in the text as written: set phrases the tokenizer splits (いらっしゃいませ,
+ * ください) and words in kana it cuts wrongly (なまえ). Longest first; readings only from three kana up.
+ */
+function wordSpans(text: string, words: SyllabusItem[]): Span[] {
+  const forms: [string, SyllabusItem][] = [];
+  for (const w of words) {
+    if (w.label.length >= 2 && !w.label.startsWith("〜")) forms.push([w.label, w]);
+    if (w.reading && w.reading.length >= 3 && w.reading !== w.label) forms.push([w.reading, w]);
+  }
+  forms.sort((a, b) => b[0].length - a[0].length);
+  const taken = new Array<boolean>(text.length).fill(false);
+  const spans: Span[] = [];
+  for (const [form, item] of forms) {
+    for (let at = text.indexOf(form); at >= 0; at = text.indexOf(form, at + 1)) {
+      if (taken.slice(at, at + form.length).some(Boolean)) continue;
+      taken.fill(true, at, at + form.length);
+      spans.push({ start: at, end: at + form.length, item });
+    }
+  }
+  return spans;
+}
+
+/** Start and end of each piece in the text (pieces in order, as the tokenizer returned them). */
+function offsets(text: string, pieces: string[]): [number, number][] {
+  let cursor = 0;
+  return pieces.map((p) => {
+    const at = text.indexOf(p, cursor);
+    const start = at < 0 ? cursor : at;
+    cursor = start + p.length;
+    return [start, cursor];
+  });
+}
+
+export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, seq: number): Problem[] {
+  const problems = new Map<string, Problem>();
+  const add = (key: string, p: Omit<Problem, "count">) => {
+    const old = problems.get(key);
+    if (old) old.count++;
+    else problems.set(key, { ...p, count: 1 });
+  };
+  const exceptions = new Set(syllabus.exceptions.flatMap((e) => [e, toHiragana(e)]));
+  const words = syllabus.items.filter((x) => x.kind === "word");
+  const spans = wordSpans(text, words);
+  const within = (start: number, end: number) => spans.find((sp) => sp.start <= start && end <= sp.end);
+
+  // Words: by the linked entry (lemma|reading), then by spelling and reading, then by spelling alone.
+  const byKey = new Map<string, SyllabusItem>();
+  const byForm = new Map<string, SyllabusItem[]>();
+  const put = (form: string, item: SyllabusItem) => byForm.set(form, [...(byForm.get(form) ?? []), item]);
+  for (const w of words) {
+    if (w.vocab) byKey.set(`${w.vocab.lemma}|${w.vocab.reading}`, w);
+    if (w.reading) byKey.set(`${w.label}|${w.reading}`, w);
+    for (const f of new Set([w.label, w.vocab?.lemma, w.reading].filter(Boolean) as string[])) put(f, w);
+  }
+  const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
+  const byWordKey = new Map(analysis.words.map((w) => [w.key, w]));
+  const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
+  analysis.segments.forEach((sg, i) => {
+    const w = sg.word ? byWordKey.get(sg.word) : undefined;
+    if (!w) return;
+    if (exceptions.has(w.form) || exceptions.has(w.lemma) || exceptions.has(toHiragana(w.form)) || exceptions.has(sg.text)) return;
+    const forms = [w.form, w.lemma, toHiragana(w.form), w.reading].map((f) => byForm.get(f)).find(Boolean);
+    let found: SyllabusItem | undefined = byKey.get(w.key) ?? byKey.get(`${w.lemma}|${w.reading}`) ?? (forms ? earliest(forms) : undefined);
+    if (!found || found.seq > seq) {
+      // The words as written win over the tokenizer's cut (set phrases, words in kana).
+      const span = within(segOffsets[i][0], segOffsets[i][1]);
+      if (span) found = span.item;
+    }
+    if (!found) add(`w:${w.key}`, { kind: "word", text: w.form, why: "outside" });
+    else if (found.seq > seq) add(`w:${found.code}`, { kind: "word", text: sg.text, why: "later", code: found.code, label: found.label, place: found.place });
+  });
+
+  // Grammar: each hit needs one of its codes taught by this place. Set phrases (ありがとうございます) are words.
+  const grammar = new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g]));
+  const tokOffsets = offsets(text, tokens.map((t) => t.surface));
+  for (const h of detectGrammar(tokens)) {
+    const last = Math.min(tokens.length - 1, h.index + h.length - 1);
+    if (within(tokOffsets[h.index][0], tokOffsets[last][1])) continue;
+    const known = h.codes.map((c) => grammar.get(c)).filter(Boolean) as SyllabusItem[];
+    if (known.length === 0 || known.some((g) => g.seq <= seq)) continue;
+    const g = earliest(known);
+    add(`g:${g.code}`, { kind: "grammar", text: h.at, why: "later", code: g.code, label: g.label, place: g.place });
+  }
+
+  // Kana: only while some kana are still to come (Kappa's Pond).
+  const kana = syllabus.items.filter((x) => x.kind === "kana");
+  if (kana.some((k) => k.seq > seq)) {
+    const char = new Map(kana.filter((k) => !k.rule).map((k) => [k.label, k]));
+    const rule = new Map(kana.filter((k) => k.rule).map((k) => [`${k.script}:${k.label}`, k]));
+    for (const ch of text) {
+      const need = kanaNeeds(ch);
+      if (!need) continue;
+      const items = [
+        ...need.chars.map((c) => char.get(c)),
+        ...need.rules.map((r) => rule.get(`${need.script}:${r}`) ?? (r === "ー" ? rule.get("katakana:ー") : undefined)),
+      ].filter(Boolean) as SyllabusItem[];
+      const late = items.filter((k) => k.seq > seq);
+      if (late.length) {
+        const k = late.reduce((a, b) => (b.seq > a.seq ? b : a));
+        add(`k:${ch}`, { kind: "kana", text: ch, why: "later", code: k.code, label: items.map((x) => x.label).join("＋"), place: k.place });
+      }
+    }
+  }
+  return [...problems.values()];
+}

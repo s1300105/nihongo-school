@@ -359,8 +359,11 @@ W, D = L["size"]
 X0, X1, Z0, Z1 = -W / 2, W / 2, -D / 2, D / 2
 road = resample(catmull(L["road"]))
 river = resample(catmull(L["river"]), 0.5)
-pond_at, pond_r = L["pond"]["at"], L["pond"]["r"]
-MARKET = [p for p in road if -16.5 <= p[0] <= 8.5 and p[1] > -4.0]
+# What dresses it: "n5" is the whole first region in one (the older layout); a town names its own dressing.
+DRESS = L.get("dress", "n5")
+PONDS = L.get("ponds") or [L["pond"]]  # each {"at": [x, z], "r": radius}
+pond_at, pond_r = PONDS[0]["at"], PONDS[0]["r"]
+MARKET = [p for p in road if -16.5 <= p[0] <= 8.5 and p[1] > -4.0] if DRESS == "n5" else []
 
 
 def road_t(x, z):
@@ -369,20 +372,31 @@ def road_t(x, z):
     return best / (len(road) - 1)
 
 
-for p_ in L["places"]:
+for p_ in L["places"] + ([L["exit"]] if L.get("exit") else []):
     p_["t"] = round(road_t(*p_["at"]), 4)
 
 
-def pond_radius(a):
-    """The pool's edge is not a circle: its radius changes with the angle around it."""
-    return pond_r * (1 + 0.16 * math.sin(3 * a + 1.0) + 0.09 * math.sin(5 * a - 0.4))
+def pond_radius(a, p=None):
+    """A pool's edge is not a circle: its radius changes with the angle around it."""
+    p = p or PONDS[0]
+    k = PONDS.index(p) * 1.7  # each pool its own shape
+    return p["r"] * (1 + 0.16 * math.sin(3 * a + 1.0 + k) + 0.09 * math.sin(5 * a - 0.4 + k))
+
+
+def pond_dist_one(p, x, z):
+    a = math.atan2(z - p["at"][1], x - p["at"][0])
+    return math.hypot(x - p["at"][0], z - p["at"][1]) - pond_radius(a, p)
 
 
 def pond_dist(x, z):
-    """Distance outside the pool's edge (negative inside)."""
-    a = math.atan2(z - pond_at[1], x - pond_at[0])
-    return math.hypot(x - pond_at[0], z - pond_at[1]) - pond_radius(a)
-RIVER_W = 1.6
+    """Distance outside the nearest pool's edge (negative inside)."""
+    return min(pond_dist_one(p, x, z) for p in PONDS)
+
+
+def in_pond_bowl(x, z):
+    """True where a pool's banks slope down to it."""
+    return any(pond_dist_one(p, x, z) + p["r"] < p["r"] + 1.2 for p in PONDS)
+RIVER_W = L.get("river_w", 1.6)
 BRIDGE = []
 OCC = []  # (x, z, radius) kept free of trees
 
@@ -404,10 +418,24 @@ def zone_weight(z_, x, z):
     return smoothstep(z_["r"], z_["r"] * 0.55, d)
 
 
+RIM = L.get("rim")  # a town is ringed by high ground, open only where its road leaves ({h, width, gap})
+OPENINGS = L.get("openings", [])  # [x, z] where the rim opens
+BUMPS = L.get("bumps", [])  # [{at, r, h}] hills and crags of its own
+
+
 def base_height(x, z):
-    """The lie of the land: the hills at the back, and a zone's own hill (the shrine's)."""
-    back = smoothstep(Z0 + 13, Z0 + 2, z)
-    h = back * (2.2 + 1.4 * (noise(x * 1.7, z * 1.3) + 0.5))
+    """The lie of the land: the hills at the back (or a town's rim), and a zone's own hill (the shrine's)."""
+    if RIM:
+        edge = min(x - X0, X1 - x, z - Z0, Z1 - z)
+        w = smoothstep(RIM["width"], 0.0, edge) ** 1.4
+        for ox, oz in OPENINGS:
+            w *= smoothstep(RIM["gap"] * 0.45, RIM["gap"], math.hypot(x - ox, z - oz))
+        h = RIM["h"] * w * (0.7 + 0.6 * (noise(x * 0.5, z * 0.5) + 0.5))
+    else:
+        back = smoothstep(Z0 + 13, Z0 + 2, z)
+        h = back * (2.2 + 1.4 * (noise(x * 1.7, z * 1.3) + 0.5))
+    for b in BUMPS:
+        h += b["h"] * smoothstep(b["r"], b["r"] * 0.25, math.hypot(x - b["at"][0], z - b["at"][1])) ** 1.2
     for z_ in ZONES:
         if z_.get("hill"):
             h += z_["hill"] * zone_weight(z_, x, z) ** 0.8
@@ -427,11 +455,14 @@ def height(x, z):
     dr = dist_to(river, x, z)
     if dr < RIVER_W + 1.2:
         h -= 0.75 * (1 - (dr / (RIVER_W + 1.2)) ** 2)
-    dp = pond_dist(x, z) + pond_r
-    if dp < pond_r + 1.2:
-        h -= 0.75 * (1 - (max(0.0, dp) / (pond_r + 1.2)) ** 2)
+    bowl = False
+    for p in PONDS:
+        dp = pond_dist_one(p, x, z) + p["r"]
+        if dp < p["r"] + 1.2:
+            h -= 0.75 * (1 - (max(0.0, dp) / (p["r"] + 1.2)) ** 2)
+            bowl = True
     rd = dist_to(road, x, z)
-    if rd < 2.0 and dr > RIVER_W + 1.2 and dp > pond_r + 1.2:  # the road is smooth (but not across the water)
+    if rd < 2.0 and dr > RIVER_W + 1.2 and not bowl:  # the road is smooth (but not across the water)
         h *= smoothstep(1.0, 2.0, rd)
     return base + h
 
@@ -454,13 +485,20 @@ def ground_colour(x, z, h):
                     c = c.lerp(g, smoothstep(6.5, 5.5, math.hypot(x - 22.5, z + 24.5)))
             elif z_["id"] == "gate":  # golden grass
                 c = c.lerp(Vector(hexcol("#d6c47e")[:3]), w * 0.4 * smoothstep(-0.2, 0.4, noise(x * 1.9, z * 2.2)))
+            if z_.get("patch"):  # a zone's own patches (moss, clover, bare earth): [colour, strength]
+                c = c.lerp(Vector(hexcol(z_["patch"][0])[:3]),
+                           w * z_["patch"][1] * smoothstep(0.05, 0.5, noise(x * 3.1 + 2, z * 2.9 - 1)))
+    if RIM:  # the rim is woodland: dark leaf litter and moss under the trees
+        rim = smoothstep(RIM["width"], RIM["width"] * 0.35, min(x - X0, X1 - x, z - Z0, Z1 - z))
+        floor = Vector(hexcol("#4f6b3a")[:3]).lerp(Vector(hexcol("#6b5a3c")[:3]), 0.5 + noise(x * 2.3, z * 2.1))
+        c = c.lerp(floor, rim * 0.7)
     dr = min(dist_to(river, x, z), pond_dist(x, z) + RIVER_W)
     if dr < RIVER_W + 1.0:
         c = c.lerp(Vector(hexcol("#efe0b4")[:3]), smoothstep(RIVER_W + 1.0, RIVER_W + 0.3, dr))
-    dp = pond_dist(x, z) + pond_r
-    if dp < pond_r + 3.0:
-        c = c.lerp(Vector(hexcol("#7fae5f")[:3]), 0.55 * smoothstep(pond_r + 3.0, pond_r + 0.8, dp))
-    if dist_to(MARKET, x, z) < 3.3 and dr > RIVER_W + 0.6:  # the market street is paved wall to wall
+    dp = pond_dist(x, z)
+    if dp < 3.0:
+        c = c.lerp(Vector(hexcol("#7fae5f")[:3]), 0.55 * smoothstep(3.0, 0.8, dp))
+    if MARKET and dist_to(MARKET, x, z) < 3.3 and dr > RIVER_W + 0.6:  # the market street is paved wall to wall
         stone = Vector(hexcol("#d3ccbd")[:3]).lerp(Vector(hexcol("#b8af9e")[:3]), 0.5 + noise(x * 5.3, z * 4.7) * 0.8)
         return c.lerp(stone, smoothstep(3.3, 2.9, dist_to(MARKET, x, z)))
     rd = dist_to(road, x, z)
@@ -546,13 +584,14 @@ def water():
     inside = [(x, z) for x, z in river if X0 - 1 < x < X1 + 1 and Z0 - 1 < z < Z1 + 1]
     clipped = [(max(X0, min(X1, x)), max(Z0, min(Z1, z))) for x, z in inside]
     ribbon("river", "water", clipped, RIVER_W * 2 + 0.4, -0.3)
-    bm = bmesh.new()
-    ring = [bm.verts.new(B(math.cos(a) * (pond_radius(a) + 0.3), math.sin(a) * (pond_radius(a) + 0.3), 0))
-            for a in (k / 64 * 2 * math.pi for k in range(64))]
-    face = bm.faces.new(ring)
-    if face.normal.z < 0:
-        face.normal_flip()
-    place(to_obj(bm, "pond", "water"), pond_at[0], pond_at[1], -0.3)
+    for p in PONDS:
+        bm = bmesh.new()
+        ring = [bm.verts.new(B(math.cos(a) * (pond_radius(a, p) + 0.3), math.sin(a) * (pond_radius(a, p) + 0.3), 0))
+                for a in (k / 64 * 2 * math.pi for k in range(64))]
+        face = bm.faces.new(ring)
+        if face.normal.z < 0:
+            face.normal_flip()
+        place(to_obj(bm, "pond", "water"), p["at"][0], p["at"][1], -0.3)
 
 
 # ---------------------------------------------------------------- props
@@ -1705,6 +1744,9 @@ def mark_areas():
 
 # ---------------------------------------------------------------- the ground's own character
 
+ZONE_BY_ID = {z_["id"]: z_ for z_ in ZONES}
+
+
 def zone_at(x, z):
     if not ZONES:
         return None, 0.0
@@ -1809,9 +1851,13 @@ def ground_cover():
         if any(math.hypot(x - ox, z - oz) < orr * 0.8 for ox, oz, orr in OCC):
             continue
         zone, w = zone_at(x, z)
-        if zone == "market" and w > 0.4:
+        zd = ZONE_BY_ID.get(zone, {})
+        if (zone == "market" or zd.get("bare")) and w > 0.4:
             continue
-        key = {"pond": "grass_lush", "shrine": "grass_dark", "gate": "grass_gold"}.get(zone, "grass") if w > 0.35 else "grass"
+        if RIM and height(x, z) > RIM["h"] * 0.55:
+            continue  # the high woods are left to the trees
+        key = zd.get("grass") or {"pond": "grass_lush", "shrine": "grass_dark", "gate": "grass_gold"}.get(zone, "grass")
+        key = key if w > 0.35 else "grass"
         y = height(x, z)
         PLACED.append((key, random.randrange(3), x, y, z, random.uniform(0, 2 * math.pi), random.uniform(0.85, 1.15)))
         if random.random() < (0.14 if zone in ("pond", "gate") else 0.045):
@@ -1836,11 +1882,308 @@ def ground_cover():
 
 # ---------------------------------------------------------------- build, join, export
 
+# ---------------------------------------------------------------- towns: each its own file, ringed by woods
+
+def free(x, z, r, road_gap=2.6):
+    """Room for something of radius r: off the road and the water, clear of what is already there."""
+    if not (X0 + 1 < x < X1 - 1 and Z0 + 1 < z < Z1 - 1):
+        return False
+    if dist_to(road, x, z) < road_gap + r or dist_to(river, x, z) < RIVER_W + 0.8 + r or pond_dist(x, z) < 0.9 + r:
+        return False
+    return not any(math.hypot(x - ox, z - oz) < orr + r for ox, oz, orr in OCC)
+
+
+def bridges():
+    """A bridge wherever the road crosses the stream."""
+    near = [dist_to(river, x, z) for x, z in road]
+    for k in range(1, len(road) - 1):
+        if near[k] < 0.9 and near[k] <= near[k - 1] and near[k] <= near[k + 1]:
+            if all(math.hypot(road[k][0] - bx, road[k][1] - bz) > 6 for bx, bz in BRIDGE):
+                bridge(road[k][0], road[k][1], heading(road, k))
+                BRIDGE.append(road[k])
+
+
+def rim_woods(kinds, step=2.6):
+    """The woods on the high ground round the town: what closes it in, so that it is all you see."""
+    edge_w = RIM["width"]
+    z = Z0 + 0.8
+    while z < Z1 - 0.8:
+        x = X0 + 0.8
+        while x < X1 - 0.8:
+            jx, jz = x + random.uniform(-1.0, 1.0), z + random.uniform(-1.0, 1.0)
+            edge = min(jx - X0, X1 - jx, jz - Z0, Z1 - jz)
+            if edge < edge_w * 0.95 and random.random() < 0.85 and free(jx, jz, 0.9, 3.4):
+                kinds[random.randrange(len(kinds))](jx, jz, random.uniform(0.9, 1.5))
+                OCC.append((jx, jz, 1.0))
+            x += step
+        z += step
+
+
+def scatter(zone_id, kinds, n, r=0.9, s=(0.85, 1.2)):
+    z_ = ZONE_BY_ID[zone_id]
+    placed = tries = 0
+    while placed < n and tries < n * 40:
+        tries += 1
+        a, rr = random.uniform(0, 2 * math.pi), z_["r"] * math.sqrt(random.random())
+        x, z = z_["at"][0] + math.cos(a) * rr, z_["at"][1] + math.sin(a) * rr
+        if zone_at(x, z)[0] != zone_id or not free(x, z, r):
+            continue
+        kinds[random.randrange(len(kinds))](x, z, random.uniform(*s))
+        OCC.append((x, z, r))
+        placed += 1
+
+
+def tall_falls(x, z, toward, top):
+    """A waterfall dropping from the crag at (x, z) down into the pool in direction `toward`: a sheet of white
+    streaks between mossy boulders, spray where it lands."""
+    px_, pz_ = -math.sin(toward), math.cos(toward)
+    for k in range(16):  # the rock face either side and behind
+        side = random.choice((-1, 1))
+        off = side * random.uniform(1.0, 3.2)
+        back = random.uniform(-0.6, 1.2)
+        bx, bz = x + px_ * off - math.cos(toward) * back, z + pz_ * off - math.sin(toward) * back
+        s = random.uniform(1.1, 2.0)
+        blob("cliff", random.choice(("moss_stone", "stone_dark")), s, (bx, bz, random.uniform(-0.2, top - 0.8)), sub=1,
+             scale=(1.1, 1.0, 1.2), smooth=False)
+        if random.random() < 0.6:
+            blob("cliff_moss", "moss", s * 0.7, (bx, bz, top - random.uniform(0.0, 1.5)), sub=1, scale=(1.3, 1.1, 0.35))
+    for k in range(13):
+        off = (k - 6) * 0.17 + random.uniform(-0.04, 0.04)
+        ln = top + 0.3 - random.uniform(0.0, 0.7)
+        lx, lz = x + math.cos(toward) * random.uniform(0, 0.15) + px_ * off, z + math.sin(toward) * random.uniform(0, 0.15) + pz_ * off
+        box("falls", "falls", (0.15, 0.08, ln), (lx, lz, top - ln / 2), -toward + math.pi / 2)
+    fx, fz = x + math.cos(toward) * 0.8, z + math.sin(toward) * 0.8
+    for k in range(22):
+        blob("foam", "foam", random.uniform(0.15, 0.36),
+             (fx + px_ * random.uniform(-1.4, 1.4) + math.cos(toward) * random.uniform(-0.3, 0.9),
+              fz + pz_ * random.uniform(-1.4, 1.4) + math.sin(toward) * random.uniform(-0.3, 0.9),
+              -0.25 + random.uniform(0, 0.3)), sub=1, scale=(1.3, 1.3, 0.6))
+
+
+def kakashi(x, z, th):
+    """A scarecrow: a pole, a cross-piece in an old coat, a straw hat."""
+    y = height(x, z)
+    cylinder("kakashi_pole", "bamboo", 0.035, 1.6, (x, z, y - 0.05), segs=5, smooth=False)
+    box("kakashi_arms", "bamboo", (1.1, 0.05, 0.05), (x, z, y + 1.15), th)
+    box("kakashi_coat", "indigo", (0.55, 0.16, 0.5), (x, z, y + 0.95), th)
+    blob("kakashi_head", "cloth", 0.13, (x, z, y + 1.42), sub=1)
+    cylinder("kakashi_hat", "straw", 0.3, 0.16, (x, z, y + 1.5), segs=12, r2=0.04)
+
+
+def sacred_rock(x, z, s=1.0):
+    """A great rock bound with a straw rope and paper streamers: a kami's seat by the falls."""
+    y = height(x, z)
+    blob("great_rock", "moss_stone", 1.0 * s, (x, z, y + 0.55 * s), sub=2, scale=(1.3, 1.1, 0.95), smooth=False)
+    blob("great_rock_moss", "moss", 0.8 * s, (x, z, y + 1.25 * s), sub=1, scale=(1.4, 1.2, 0.3))
+    cylinder("shimenawa", "rope", 1.18 * s, 0.14, (x, z, y + 0.75 * s), segs=18)
+    for k in range(5):
+        a = k / 5 * 2 * math.pi
+        box("shide", "shide", (0.1, 0.02, 0.28), (x + math.cos(a) * 1.22 * s, z + math.sin(a) * 1.22 * s, y + 0.58 * s), -a)
+
+
+def boardwalk(points, y=-0.15):
+    """A plank walk on posts across the marsh."""
+    line = resample(points, 0.55)
+    for k in range(len(line) - 1):
+        (ax, az), (bx, bz) = line[k], line[k + 1]
+        hd = math.atan2(bz - az, bx - ax)
+        mx, mz = (ax + bx) / 2, (az + bz) / 2
+        box("walk_plank", "wood", (0.5, 0.95, 0.07), (mx, mz, max(y, height(mx, mz) + 0.05)), -hd)
+        if k % 3 == 0:
+            for side in (-1, 1):
+                cylinder("walk_post", "timber", 0.045, 0.7,
+                         (mx - math.sin(hd) * side * 0.45, mz + math.cos(hd) * side * 0.45, -0.55), segs=5, smooth=False)
+
+
+def pond_life(p, rocks=24, lilies=14, lotus=6, reeds=22, irises=6, open_from=None):
+    """What lives round a pool: mossy stones on its banks (but where it is left open), lily pads, lotus,
+    irises and reeds."""
+    px, pz = p["at"]
+    for k in range(rocks):
+        a = k / rocks * 2 * math.pi + random.uniform(-0.1, 0.1)
+        if (open_from and open_from[0] < a < open_from[1]) or random.random() < 0.2:
+            continue
+        rr = pond_radius(a, p) + random.uniform(0.1, 0.5)
+        mossy_rock(px + math.cos(a) * rr, pz + math.sin(a) * rr, random.uniform(0.6, 1.4), y=-0.2)
+    for k in range(lilies):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(0.4, p["r"] * 0.8)
+        bm = bmesh.new()
+        rad = random.uniform(0.2, 0.34)
+        notch = random.uniform(0, 2 * math.pi)
+        ring = [bm.verts.new((math.cos(notch + 0.35 + k2 / 10 * 5.6) * rad, math.sin(notch + 0.35 + k2 / 10 * 5.6) * rad, 0))
+                for k2 in range(11)]
+        centre = bm.verts.new((0, 0, 0))
+        for k2 in range(10):
+            bm.faces.new((centre, ring[k2], ring[k2 + 1]))
+        place(to_obj(bm, "lily", "lily"), px + math.cos(a) * rr, pz + math.sin(a) * rr, -0.27)
+    for k in range(lotus):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(0.6, p["r"] * 0.7)
+        blob("lotus", "lotus", 0.12, (px + math.cos(a) * rr, pz + math.sin(a) * rr, -0.17), sub=1, scale=(1, 1, 0.7))
+    for k in range(irises):
+        a = random.uniform(0, 2 * math.pi)
+        x, z = px + math.cos(a) * (pond_radius(a, p) + 0.8), pz + math.sin(a) * (pond_radius(a, p) + 0.8)
+        if dist_to(road, x, z) > 1.6:
+            iris_clump(x, z)
+    for k in range(reeds):
+        a = random.uniform(0, 2 * math.pi)
+        rr = pond_radius(a, p) + random.uniform(-0.15, 0.25)
+        cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.1), (px + math.cos(a) * rr, pz + math.sin(a) * rr, -0.28),
+                 segs=5, smooth=False)
+
+
+def dress_pond_town():
+    """Kappa's Pond, the first town: the kappa's home on its pool, the falls under the crag behind, and the
+    cucumber fields and reed marsh on the way out to the market."""
+    home, basin, marsh = PONDS
+    bridges()
+
+    # ---------------- Kappa's home: the pool, the hut on stilts, the boat, the little shrine and its stone kappa.
+    px, pz = home["at"]
+    pond_life(home, rocks=30, lilies=18, lotus=8, reeds=26, irises=8, open_from=(1.9, 3.0))
+    hut = (px - 4.0, pz + 4.4)  # on the near bank, its plank walk coming out to the path
+    stilt_hut(*hut, facing(-0.15, 1.0))
+    OCC.append((hut[0], hut[1] + 2.0, 3.0))
+    boat(px + 1.0, pz - 1.2, 0.4)
+    for k in range(5):  # stepping stones out to the boat
+        f = k / 4
+        blob("step", "stone", 0.3, (px + 3.6 - f * 2.0, pz + 4.4 - f * 4.0, -0.24), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
+    hx, hz = px + 4.0, pz + home["r"] + 9.0  # the shrine across the path from the pool, facing it
+    th = facing(0, -1)
+    hokora(hx, hz, th)
+    torii(*local(hx, hz, th, 0, 1.2), 0.0, s=0.6)
+    for k in range(6):
+        kappa_statue(*local(hx, hz, th, -2.6 + k * 0.6 + (1.3 if k > 2 else 0), 0.4))
+    OCC.append((hx, hz, 3.2))
+    for tx, tz in ((px + 4.0, pz - 5.6), (px - 7.0, pz - 3.5), (px + 6.4, pz + 6.4)):
+        toro(tx, tz)
+        OCC.append((tx, tz, 0.6))
+    cucumber_trellis(px - 12.0, pz + 2.0, facing(1, 0), n=4)  # the kappa's own patch, behind the hut
+    OCC.append((px - 12.0, pz + 2.0, 3.0))
+    for wx, wz in ((px + 7.5, pz - 2.5), (px - 8.5, pz - 6.5), (px + 2.0, pz - 9.5)):
+        if free(wx, wz, 1.6, 3.6):
+            willow(wx, wz, 1.15)
+            OCC.append((wx, wz, 1.8))
+    fireflies(px, pz, home["r"] + 2.5, 50)
+    bamboo_grove(px - 15.0, pz - 8.0, n=14, spread=2.0)
+    OCC.append((px - 15.0, pz - 8.0, 2.6))
+    for k in range(10):  # little pools among the reeds round the home
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(home["r"] + 4, home["r"] + 11)
+        x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
+        if zone_at(x, z)[0] != "home" or not free(x, z, 1.8):
+            continue
+        bm = bmesh.new()
+        rad = random.uniform(0.9, 1.6)
+        ring = [bm.verts.new((math.cos(t) * rad * random.uniform(0.85, 1.15) * 1.3, math.sin(t) * rad * random.uniform(0.85, 1.15), 0))
+                for t in (k2 / 16 * 2 * math.pi for k2 in range(16))]
+        f = bm.faces.new(ring)
+        if f.normal.z < 0:
+            f.normal_flip()
+        place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi))
+        for j in range(8):
+            b = random.uniform(0, 2 * math.pi)
+            cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.1),
+                     (x + math.cos(b) * rad * 1.2, z + math.sin(b) * rad, height(x, z) - 0.05), segs=5, smooth=False)
+        OCC.append((x, z, rad + 0.6))
+    scatter("home", [hydrangea], 14, r=0.8)
+    scatter("home", [cherry, maple, bush], 10, r=1.0)
+
+    # ---------------- The falls: a crag behind, the water dropping into a deep pool, a sacred rock, maples.
+    bx, bz = basin["at"]
+    top = height(bx, bz - basin["r"] - 2.4)
+    tall_falls(bx, bz - basin["r"] - 0.6, math.pi / 2, max(3.5, top + 1.2))
+    OCC.append((bx, bz - basin["r"] - 1.5, 4.5))
+    pond_life(basin, rocks=34, lilies=4, lotus=0, reeds=10, irises=3)
+    sacred_rock(bx + basin["r"] + 3.2, bz + 1.5, 1.1)
+    OCC.append((bx + basin["r"] + 3.2, bz + 1.5, 2.0))
+    sp = next(p_ for p_ in L["places"] if p_["name"] == "The stepping stones")["at"]
+    i = min(range(len(river)), key=lambda k: math.hypot(river[k][0] - sp[0], river[k][1] - sp[1]))
+    hd = heading(river, i)
+    for k in range(6):  # stepping stones across the stream, by the path
+        off = (k - 2.5) * 0.62
+        x, z = river[i][0] - math.sin(hd) * off, river[i][1] + math.cos(hd) * off
+        blob("step", "step_stone", 0.3, (x + random.uniform(-0.1, 0.1), z + random.uniform(-0.1, 0.1), max(-0.22, height(x, z) - 0.05)),
+             sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
+    scatter("falls", [maple, maple, cedar], 16, r=1.1)
+    scatter("falls", [mossy_rock], 14, r=0.6)
+    for k, (x, z) in enumerate(road):  # the bamboo path: groves either side, stone lanterns
+        if zone_at(x, z)[0] != "falls" or k % 18:
+            continue
+        hd = heading(road, k)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            gx, gz = x + nx * side * 4.2, z + nz * side * 4.2
+            if free(gx, gz, 1.4, 2.6):
+                bamboo_grove(gx, gz, n=8, spread=1.3)
+                OCC.append((gx, gz, 1.8))
+            tx, tz = x + nx * side * 1.8, z + nz * side * 1.8
+            if k % 36 == 0 and free(tx, tz, 0.4, 1.4):
+                toro(tx, tz, 0.9)
+                OCC.append((tx, tz, 0.5))
+
+    # ---------------- The cucumber fields and the reed marsh, the farmhouse, and the gate out to the market.
+    for k, (cx, cz) in enumerate(((10.0, -4.5), (10.0, -1.4), (17.5, -6.0), (17.5, -2.9))):
+        cucumber_trellis(cx, cz, facing(0, 1), n=5)
+        OCC.append((cx, cz, 3.0))
+    kakashi(14.0, -9.0, 0.2)
+    OCC.append((14.0, -9.0, 0.8))
+    for i in range(3):
+        for j in range(2):
+            cx, cz = 24.0 + i * 5.8, -16.0 + j * 4.4
+            if free(cx, cz, 2.6, 2.0):
+                paddy(cx, cz, 5.2, 3.8, 0.04)
+                OCC.append((cx, cz, 3.2))
+    kakashi(30.0, -19.5, -0.3)
+    mx, mz = 31.5, -3.5  # the farmhouse, its garden and well
+    th = facing(0, 1)
+    minka(mx, mz, th, w=3.4, d=2.6)
+    OCC.append((mx, mz, 3.4))
+    gx, gz = local(mx, mz, th, 4.0, 0.4)
+    veg_field(gx, gz, 2.2, 2.6, th)
+    OCC.append((gx, gz, 2.0))
+    well(*local(mx, mz, th, -3.2, 1.0))
+    haystack(*local(mx, mz, th, -3.4, -1.6))
+    haystack(*local(mx, mz, th, 5.6, -2.0))
+    fence(local(mx, mz, th, -4.4, 3.0), local(mx, mz, th, 5.4, 3.0))
+    OCC.append((mx - 3.3, mz, 1.6))
+    qx, qz = marsh["at"]
+    pond_life(marsh, rocks=0, lilies=10, lotus=10, reeds=60, irises=10)
+    boardwalk([(qx - marsh["r"] - 2.0, qz - 1.0), (qx - 1.0, qz + 0.5), (qx + 1.5, qz + 2.5), (qx + marsh["r"] + 2.0, qz + 3.0)])
+    OCC.append((qx, qz, marsh["r"] + 1.0))
+    for k in range(6):
+        a = random.uniform(0, 2 * math.pi)
+        x, z = qx + math.cos(a) * (marsh["r"] + 3.2), qz + math.sin(a) * (marsh["r"] + 3.2)
+        if free(x, z, 1.6, 3.6):
+            willow(x, z, 1.05)
+            OCC.append((x, z, 1.8))
+    scatter("fields", [cherry, cherry, bush], 12, r=1.0)
+    ex, ez = OPENINGS[0]
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (ex - 5.0), road[i][1] - ez))
+    kido(road[k][0], road[k][1], heading(road, k))  # the gate out of town
+    OCC.append((road[k][0], road[k][1], 2.6))
+    for side in (-1, 1):
+        hd = heading(road, k)
+        nobori(road[k][0] - math.sin(hd) * side * 2.6, road[k][1] + math.cos(hd) * side * 2.6, facing(0, 1),
+               "nobori_red" if side > 0 else "nobori_white")
+
+    # ---------------- The woods round it all, closing the town in.
+    rim_woods([cedar, cedar, pine, maple, bamboo, cherry])
+    for _ in range(40):  # and a few more trees among the fields and banks
+        x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
+        if free(x, z, 1.0):
+            (cherry if random.random() < 0.4 else pine if random.random() < 0.5 else bush)(x, z, random.uniform(0.9, 1.2))
+            OCC.append((x, z, 1.0))
+
+
+TOWN_DRESS = {"pond_town": dress_pond_town}
+
 build_ground()
 water()
-dress()
-mark_areas()
-road_surfaces()
+if DRESS == "n5":
+    dress()
+    mark_areas()
+    road_surfaces()
+else:
+    TOWN_DRESS[DRESS]()
 ground_cover()
 
 def paint_foliage():
@@ -1933,15 +2276,16 @@ def shore_foam():
             if d is not None and X0 < x + nx * d < X1 and Z0 < z + nz * d < Z1:
                 pts.append((x + nx * d, z + nz * d, nx, nz))
         band(pts, "river_foam")
-    px, pz = pond_at
-    pts = []
-    for k in range(97):
-        a = k / 96 * 2 * math.pi
-        nx, nz = math.cos(a), math.sin(a)
-        d = shore(px, pz, nx, nz, 0.5, pond_r * 1.5 + 1.2)
-        if d is not None:
-            pts.append((px + nx * d, pz + nz * d, nx, nz))
-    band(pts, "pond_foam")
+    for p in PONDS:
+        px, pz = p["at"]
+        pts = []
+        for k in range(97):
+            a = k / 96 * 2 * math.pi
+            nx, nz = math.cos(a), math.sin(a)
+            d = shore(px, pz, nx, nz, 0.5, p["r"] * 1.5 + 1.2)
+            if d is not None:
+                pts.append((px + nx * d, pz + nz * d, nx, nz))
+        band(pts, "pond_foam")
 
 
 shore_foam()
@@ -2192,8 +2536,12 @@ json.dump({
     "road": road_out,
     "towns": L["towns"],
     "places": L["places"],
-    "zones": [{"id": z_["id"], "at": z_["at"], "r": z_["r"], "mood": z_.get("mood"), "effect": z_.get("effect")} for z_ in ZONES],
+    "zones": [{k: z_[k] for k in ("id", "at", "r", "mood", "effect", "effectAt", "effectR") if k in z_} for z_ in ZONES],
     "size": L["size"],
+    "title": L.get("title"),
+    "rim": RIM,
+    "openings": OPENINGS,
+    "exit": L.get("exit"),
     "tile": TILE,
     "tiles": tiles,
     "kit": "kit.glb",

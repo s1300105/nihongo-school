@@ -14,7 +14,9 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
   const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
   for (const zone of zones) {
-    const [cx, cz] = zone.at;
+    // (a zone may put its effect somewhere of its own: the falls' spray over its pool)
+    const [cx, cz] = zone.effectAt ?? zone.at;
+    const reach = zone.effectR ?? zone.r;
     if (zone.effect === "mist") {
       const tex = softDisc();
       const puffs: { s: THREE.Sprite; a: number; r: number; speed: number; y: number }[] = [];
@@ -23,7 +25,7 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
         const scale = 5 + rand() * 6;
         s.scale.set(scale, scale * 0.45, 1);
         group.add(s);
-        puffs.push({ s, a: rand() * Math.PI * 2, r: rand() * zone.r * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 });
+        puffs.push({ s, a: rand() * Math.PI * 2, r: rand() * reach * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 });
       }
       weights.push({
         zone,
@@ -42,7 +44,7 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
       const palette = ["#7fa35a", "#a8b85c", "#c59b4a", "#6d8f4a"].map((c) => new THREE.Color(c));
       const reset = (i: number, anywhere: boolean) => {
         const a = rand() * Math.PI * 2;
-        const r = Math.sqrt(rand()) * zone.r * 0.9;
+        const r = Math.sqrt(rand()) * reach * 0.9;
         pos[i * 3] = cx + Math.cos(a) * r;
         pos[i * 3 + 1] = anywhere ? 2 + rand() * 9 : 9 + rand() * 3;
         pos[i * 3 + 2] = cz + Math.sin(a) * r;

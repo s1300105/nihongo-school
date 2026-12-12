@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Lock, Play } from "lucide-react";
+import { Check, Lock, LogOut, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -26,6 +26,13 @@ type Region = {
   zones?: Zone[];
   tiles: TileInfo[];
   kit: string;
+  /** A town on its own (tools/world/<region>-<town>.json): its name and place in the region. Its "towns" are
+   * then its areas. */
+  title?: { name: string; number: number; of: number } | null;
+  /** Where the road leaves a town for the next one. */
+  exit?: { name: string; next: string; t: number } | null;
+  rim?: { h: number } | null;
+  openings?: [number, number][];
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
@@ -78,6 +85,7 @@ export function JourneyMap({
   const kappaEl = useRef<HTMLDivElement>(null);
   const kappaFlip = useRef<HTMLDivElement>(null);
   const markerEls = useRef<(HTMLButtonElement | null)[]>([]);
+  const exitEl = useRef<HTMLButtonElement>(null);
   const townEls = useRef<(HTMLDivElement | null)[]>([]);
   const goTo = useRef<(i: number) => void>(() => {});
   const skip = useRef<() => void>(() => {});
@@ -88,6 +96,7 @@ export function JourneyMap({
   const [selected, setSelected] = useState(done);
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
+  const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
 
   useEffect(() => {
     let live = true;
@@ -117,7 +126,7 @@ export function JourneyMap({
     scene.background = new THREE.Color(SKY);
     scene.fog = new THREE.Fog(SKY, 50, 120);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 1400);
-    const scenery = buildScenery(region.size);
+    const scenery = buildScenery(region.size, region.rim, region.openings);
     scene.add(scenery.group);
     scenery.group.visible = true; // the land goes on beyond the region, on the map too
     airy.push(scenery.petals);
@@ -199,6 +208,7 @@ export function JourneyMap({
     const road = new THREE.CatmullRomCurve3(region.road.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
     const length = road.getLength();
     const placeAt = region.places.map((p) => road.getPointAt(p.t));
+    const exitAt = region.exit ? road.getPointAt(region.exit.t) : null;
     const townAt = region.towns.map((t) => {
       const near = placeAt
         .filter((_, i) => region.places[i].town === t.id)
@@ -251,7 +261,8 @@ export function JourneyMap({
     blob.rotation.x = -Math.PI / 2;
     if (!kappa3d) scene.add(blob);
 
-    let u = region.places[done]?.t ?? 0;
+    // where the kappa stands: at the current place (at the last one, once all are done)
+    let u = region.places[Math.min(done, region.places.length - 1)]?.t ?? 0;
     let target = u;
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
@@ -275,7 +286,7 @@ export function JourneyMap({
     const pan = new THREE.Vector3();
     let distance = 1;
     goTo.current = (i: number) => {
-      const to = region.places[i].t;
+      const to = i < 0 ? region.exit!.t : region.places[i].t; // -1: the town's way out
       pan.set(0, 0, 0);
       if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
       trip = { from: u, to, place: i };
@@ -316,6 +327,7 @@ export function JourneyMap({
       finish.journey(false);
       setJourney(false);
       setTitle(null);
+      if (trip.place < 0) setLeaving(true);
       // Back on the map, the kappa walks from where it was to the place.
       u = trip.from;
       target = trip.to;
@@ -336,14 +348,19 @@ export function JourneyMap({
     const move = (e: PointerEvent) => {
       if (!drag) return;
       const k = 0.035 * distance;
-      pan.x = THREE.MathUtils.clamp(pan.x - (e.clientX - drag.x) * k, -region.size[0] / 2, region.size[0] / 2);
-      pan.z = THREE.MathUtils.clamp(pan.z - (e.clientY - drag.y) * k, -region.size[1] / 2, region.size[1] / 2);
+      // a town is all there is: looking around stays well inside its woods
+      const mx = region.rim ? region.size[0] / 2 - 16 : region.size[0] / 2;
+      const mz = region.rim ? region.size[1] / 2 - 12 : region.size[1] / 2;
+      const want = new THREE.Vector3(pan.x - (e.clientX - drag.x) * k, 0, pan.z - (e.clientY - drag.y) * k);
+      const base = road.getPointAt(u);
+      pan.x = THREE.MathUtils.clamp(base.x + want.x, -mx, mx) - base.x;
+      pan.z = THREE.MathUtils.clamp(base.z + want.z, -mz, mz) - base.z;
       drag = { x: e.clientX, y: e.clientY };
     };
     const up = () => (drag = null);
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
-      distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, 1.8);
+      distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, region.rim ? 1.3 : 1.8);
     };
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
@@ -440,9 +457,13 @@ export function JourneyMap({
           if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
           if (phase.t > phase.dur - 1.9 && !phase.titled) {
             phase.titled = true;
-            const p = region.places[trip.place];
-            const town = region.towns.find((t) => t.id === p.town);
-            setTitle({ place: p.name, town: town?.name ?? "" });
+            if (trip.place < 0) {
+              setTitle({ place: region.exit!.next, town: region.exit!.name });
+            } else {
+              const p = region.places[trip.place];
+              const town = region.towns.find((t) => t.id === p.town);
+              setTitle({ place: p.name, town: town?.name ?? "" });
+            }
           }
           if (phase.t >= phase.dur) phase = { kind: "to-map", t: 0 };
         }
@@ -537,6 +558,11 @@ export function JourneyMap({
         const under = Math.abs(region.places[i].t - u) < 0.006;
         el.style.visibility = q.behind || under ? "hidden" : "visible";
       });
+      if (exitEl.current && exitAt) {
+        const q = screen(exitAt);
+        exitEl.current.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
+        exitEl.current.style.visibility = q.behind || Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
+      }
       townAt.forEach((p, i) => {
         const el = townEls.current[i];
         if (!el) return;
@@ -575,6 +601,12 @@ export function JourneyMap({
     if (stateOf(i) === "locked") return;
     setSelected(i);
     goTo.current(i);
+  };
+  const allDone = region ? done >= region.places.length : false;
+  const leave = () => {
+    if (!allDone) return;
+    setLeaving(false);
+    goTo.current(-1);
   };
 
   const place = region?.places[selected];
@@ -635,6 +667,22 @@ export function JourneyMap({
           );
         })}
 
+        {region?.exit ? (
+          <button
+            ref={exitEl}
+            type="button"
+            onClick={leave}
+            aria-label={`${region.exit.name}${allDone ? "" : " (locked)"}`}
+            className={`absolute top-0 left-0 flex items-center gap-1.5 rounded-2xl border-[3px] px-3 py-1.5 text-sm font-black whitespace-nowrap shadow-md ${
+              allDone ? "border-white bg-[#e85d8a] text-white" : "cursor-default border-white bg-stone-300 text-white"
+            }`}
+            style={{ visibility: "hidden" }}
+          >
+            {allDone ? <LogOut className="size-4" strokeWidth={3} aria-hidden /> : <Lock className="size-4" strokeWidth={3} aria-hidden />}
+            {region.exit.name}
+          </button>
+        ) : null}
+
         <div ref={kappaEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: KAPPA_W, visibility: "hidden" }}>
           <div ref={kappaFlip}>
             {kappa3d ? null : <Mascot character="kappa-side" action={walking ? "walk" : "idle"} size={KAPPA_W} />}
@@ -662,6 +710,17 @@ export function JourneyMap({
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
+
+        {leaving && region?.exit && !journey ? (
+          <div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 rounded-3xl border-2 border-white bg-white/95 p-5 text-center shadow-lg sm:inset-x-auto sm:right-4 sm:w-80">
+            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Next town</p>
+            <p className="text-2xl font-black">{region.exit.next}</p>
+            <p className="text-sm font-bold text-stone-500">Coming soon: this town is still being built.</p>
+            <button type="button" onClick={() => setLeaving(false)} className={`${btn.white} mt-1 w-full`}>
+              Stay in {region.title?.name ?? "town"}
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {place && town ? (
@@ -669,7 +728,9 @@ export function JourneyMap({
           <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
-              Town {townIndex + 1} of {region!.towns.length} · {town.name}
+              {region!.title
+                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name} · ${town.name}`
+                : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
             <h2 className="text-2xl font-black">{place.name}</h2>
             <ul className="mt-2 flex flex-wrap gap-2">

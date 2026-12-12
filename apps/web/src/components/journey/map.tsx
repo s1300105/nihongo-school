@@ -2,6 +2,7 @@
 
 import { Check, Lock, LogOut, Map as MapIcon, MessageCircle, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -119,6 +120,9 @@ export function JourneyMap({
     ? Math.max(0, stops.findIndex((x) => x.state === "current") >= 0 ? stops.findIndex((x) => x.state === "current") : stops.findIndex((x) => x.state !== "done"))
     : done;
   const [selected, setSelected] = useState(startAt);
+  const router = useRouter();
+  const stopsRef = useRef(stops);
+  stopsRef.current = stops;
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
@@ -288,7 +292,14 @@ export function JourneyMap({
     if (!kappa3d) scene.add(blob);
 
     // where the kappa stands: at the current place (at the last one, once all are done)
-    let u = arrive ? 0 : (region.places[Math.min(startAt, region.places.length - 1)]?.t ?? 0);
+    // Where the kappa stands: the place last gone into (remembered on this device, so coming back from a lesson
+    // it is where you left it), else the current place (the last one, once all are done).
+    const atKey = `journey-at:${regionId}`;
+    const saved = Number(window.localStorage.getItem(atKey) ?? NaN);
+    const back = stopsRef.current && Number.isInteger(saved) && saved >= 0 && saved < region.places.length && stopsRef.current[saved]?.state !== "locked";
+    const at = back ? saved : startAt;
+    if (back && !arrive) setSelected(saved);
+    let u = arrive ? 0 : (region.places[Math.min(at, region.places.length - 1)]?.t ?? 0);
     let target = u;
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
@@ -317,6 +328,7 @@ export function JourneyMap({
     let distance = 1;
     goTo.current = (i: number) => {
       const to = i < 0 ? region.exit!.t : region.places[i].t; // -1: the town's way out
+      if (i >= 0 && stopsRef.current) window.localStorage.setItem(atKey, String(i));
       pan.set(0, 0, 0);
       if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
       trip = { from: u, to, place: i };
@@ -335,6 +347,7 @@ export function JourneyMap({
 
     let onJourney = false;
     let arriving = false; // the walk in, on coming from the town before
+    let opening = false; // a lesson is opening
     let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
@@ -477,7 +490,14 @@ export function JourneyMap({
         if (f >= 1) {
           if (phase.kind === "to-journey") {
             if (routeReady || phase.t > 6) enterJourney(); // (a slow network: go anyway after a while)
-          } else if (phase.kind === "to-map") leaveJourney();
+          } else if (phase.kind === "to-map") {
+            // Going into a place starts its lesson: the screen stays white while the lesson opens.
+            const lesson = !arriving && trip.place >= 0 ? stopsRef.current?.[trip.place]?.next : null;
+            if (lesson) {
+              if (!opening) router.push(lesson);
+              opening = true;
+            } else leaveJourney();
+          }
           else phase = { kind: "map" };
         }
       }
@@ -838,23 +858,23 @@ export function JourneyMap({
   );
 }
 
-/** A place's unit: its lessons (each with its parts and a way to play it) and the talk at its end. */
+/** A place's lessons (each with its parts and a way to play it) and the talks of the units that end here. */
 function StopDetail({ stop, startTalk }: { stop?: Stop; startTalk?: (formData: FormData) => Promise<void> }) {
-  if (!stop?.unit) return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
-  const u = stop.unit;
+  if (!stop || stop.state === "soon") return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
   return (
-    <div className="mt-1 space-y-3">
-      <p className="text-sm font-bold text-stone-500">
-        Unit {u.position} · {u.title}
-      </p>
+    <div className="mt-2 space-y-3">
       <ul className="grid gap-2">
-        {u.lessons.map((x, i) => (
-          <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.status === "locked" ? "border-stone-100 bg-stone-50" : "border-stone-200 bg-white"}`}>
+        {stop.lessons.map((x, i) => (
+          <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
+            <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-xp/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>
+              {x.status === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : i + 1}
+            </span>
             <div className="min-w-0 flex-1">
-              <p className={`truncate text-sm font-extrabold ${x.status === "locked" ? "text-stone-400" : ""}`}>{x.title}</p>
+              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>{x.title}</p>
+              <p className="truncate text-xs font-bold text-stone-400">{x.unit}</p>
               <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
                 {[0, 1, 2].map((k) => (
-                  <span key={k} className={`size-3 rounded-full border-2 ${k < x.parts ? "border-[#d9381e] bg-[#d9381e]" : "border-stone-300 bg-white"}`} />
+                  <span key={k} className={`size-2.5 rounded-full border-2 ${k < x.parts ? "border-[#d9381e] bg-[#d9381e]" : "border-stone-300 bg-white"}`} />
                 ))}
               </span>
             </div>
@@ -868,18 +888,23 @@ function StopDetail({ stop, startTalk }: { stop?: Stop; startTalk?: (formData: F
           </li>
         ))}
       </ul>
-      {startTalk ? (
-        <form action={startTalk} className="flex items-center gap-3 rounded-2xl bg-kappa-soft px-3 py-2">
-          <MessageCircle className="size-5 text-kappa-strong" strokeWidth={3} aria-hidden />
-          <p className="flex-1 text-sm font-extrabold text-kappa-strong">Talk with Kappa</p>
-          <input type="hidden" name="unitId" value={u.id} />
-          {u.talk === "locked" ? (
-            <span className="text-xs font-bold text-stone-500">Finish the lessons first</span>
-          ) : (
-            <button className={`${btn.white} h-auto px-3 py-1.5 text-sm`}>{u.talk === "done" ? "Talk again" : "Start"}</button>
-          )}
-        </form>
-      ) : null}
+      {startTalk
+        ? stop.talks.map((t) => (
+            <form key={t.unitId} action={startTalk} className="flex items-center gap-3 rounded-2xl bg-kappa-soft px-3 py-2">
+              <MessageCircle className="size-5 shrink-0 text-kappa-strong" strokeWidth={3} aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-extrabold text-kappa-strong">Talk with Kappa</p>
+                <p className="truncate text-xs font-bold text-stone-500">{t.unit}</p>
+              </div>
+              <input type="hidden" name="unitId" value={t.unitId} />
+              {t.state === "locked" ? (
+                <span className="text-xs font-bold text-stone-500">Finish the unit first</span>
+              ) : (
+                <button className={`${btn.white} h-auto px-3 py-1.5 text-sm`}>{t.state === "done" ? "Talk again" : "Start"}</button>
+              )}
+            </form>
+          ))
+        : null}
     </div>
   );
 }

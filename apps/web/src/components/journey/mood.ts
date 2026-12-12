@@ -24,7 +24,15 @@ export type Mood = {
   night?: number;
 };
 
-export type Zone = { id: string; at: [number, number]; r: number; mood?: Mood | null; effect?: string | null };
+export type Zone = {
+  id: string;
+  at: [number, number];
+  r: number;
+  mood?: Mood | null;
+  effect?: string | null;
+  effectAt?: [number, number];
+  effectR?: number;
+};
 
 /** Between the areas: a clear spring day. */
 export const BASE_MOOD: Mood = {

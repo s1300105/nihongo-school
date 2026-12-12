@@ -1,0 +1,47 @@
+{
+  "region": "n5",
+  "town": "market",
+  "comment": "Tanuki's Market, the second town of N5, on its own: in through the gate from Kappa's Pond (left), along the main street of stalls and town houses, over the canal to the fish market and tea house, and up the lane of storehouses and the sake brewery, out under a torii to the shrine town (right, behind). Map coordinates in metres: x left to right, z towards the viewer, y up.",
+  "title": {"name": "Tanuki's Market", "number": 2, "of": 8},
+  "dress": "market_town",
+  "size": [100, 76],
+  "rim": {"h": 5.5, "width": 11, "gap": 13},
+  "openings": [[-50, 6], [8.5, -38], [6, 38], [50, -13]],
+  "river_w": 1.5,
+  "ponds": [],
+  "river": [[8, -44], [8.5, -36], [9, -22], [10, -6], [9.5, 8], [7.5, 24], [6, 36], [6, 44]],
+  "road": [
+    [-52, 6], [-44, 6], [-36, 5.5], [-28, 5], [-20, 4.5], [-12, 4], [-4, 4], [4, 4.5], [12, 3.5], [15.5, -1],
+    [16, -7], [15.5, -13], [18, -18], [24, -20], [31, -19.5], [38, -17], [44, -14], [52, -13]
+  ],
+  "towns": [
+    {"id": "street", "name": "Main Street", "host": "tanuki", "at": [-24, 0]},
+    {"id": "canal", "name": "The Canal", "host": "tanuki", "at": [14, -10]},
+    {"id": "lane", "name": "Storehouse Lane", "host": "tanuki", "at": [32, -24]}
+  ],
+  "places": [
+    {"town": "street", "name": "The town gate", "at": [-40, 5.8]},
+    {"town": "street", "name": "The greengrocer", "at": [-26, 5]},
+    {"town": "street", "name": "Tanuki's shop", "at": [-10, 4]},
+    {"town": "canal", "name": "The fish market", "at": [15.8, -3]},
+    {"town": "canal", "name": "The tea house", "at": [15.6, -12]},
+    {"town": "lane", "name": "The storehouses", "at": [28, -19.8]},
+    {"town": "lane", "name": "The sake brewery", "at": [40, -16]}
+  ],
+  "exit": {"name": "To Inari Shrine Town", "next": "Inari Shrine Town", "at": [46.5, -13.6]},
+  "zones": [
+    {"id": "street", "at": [-22, 4], "r": 22, "ground": ["#cfc7a2", "#bdb58f"], "road": "#bdb5a5", "bare": true,
+     "mood": {"sky": "#e9f0f4", "fog": "#efe8da", "fogNear": 50, "fogFar": 135, "sun": "#ffe6c0", "sunIntensity": 2.8,
+              "hemiSky": "#fff4e6", "hemiGround": "#a89f78", "hemiIntensity": 1.0, "exposure": 1.06,
+              "tint": [1.05, 1.0, 0.93], "saturation": 1.12, "bloom": 0.22, "night": 0}},
+    {"id": "canal", "at": [13, -6], "r": 13, "ground": ["#8fb86a", "#7fa85c"], "road": "#b1a78e", "grass": "grass_lush",
+     "patch": ["#a6c27a", 0.3],
+     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
+              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
+              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
+    {"id": "lane", "at": [32, -19], "r": 15, "ground": ["#bcae8e", "#a99b7c"], "road": "#a39680", "bare": true,
+     "mood": {"sky": "#f0e6d8", "fog": "#efe2cf", "fogNear": 42, "fogFar": 120, "sun": "#ffd6a0", "sunIntensity": 2.5,
+              "hemiSky": "#fff0dc", "hemiGround": "#a08c6a", "hemiIntensity": 0.95, "exposure": 1.04,
+              "tint": [1.07, 0.99, 0.9], "saturation": 1.08, "bloom": 0.28, "night": 0}}
+  ]
+}

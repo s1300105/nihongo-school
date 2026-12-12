@@ -20,6 +20,19 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5
 - 画面は `apps/web/src/components/journey/map.tsx`（three.js）。道の座標の上を河童が歩く。
 - 配置を変えたら作り直して、`apps/web/public/world/<地方>/` を丸ごとコミットする（古いファイルは `build.sh` が消す）。
 
+## 町ごとの地図
+
+- 町は1つずつ別の配置ファイルにする（`n5-pond.json` → `apps/web/public/world/n5-pond/`、`n5-market.json` → `n5-market/`）。アプリは今いる町だけを読み込む。新しい町は `apps/web/src/lib/journey.ts` の町の一覧に `map` を書くと、全体図と前の町の出口からつながる。
+- 配置ファイルの主な項目：
+  - `dress`：飾り付けの関数（`build.py` の `TOWN_DRESS`）
+  - `rim`（町を囲む高台：高さ・幅・出口の隙間）、`openings`（道が町を出るところ）、`bumps`（崖や丘）
+  - `ponds`（池をいくつでも）、`river` と `river_w`（小川）
+  - `towns`（町の中の区域。地図に名前が出る）、`places`（場所5〜8つ）、`exit`（出口と次の町）
+  - `zones`（区域ごとの地面の色・草・空気・霧など。`effectAt` で霧の場所を変えられる）
+  - `title`（町の名前と、地方の中の番号）
+- まわりは高台の林（`rim_woods`）で囲み、アプリはその外側に林の丘を並べる。地図のズームとドラッグは町の中に収まるようにしてある。
+- `n5.json`（`dress` なし）は前の「N5 全体を1つにした地図」で、`/journey?map=n5` で見られる。
+
 ## 軽くする仕組み（地方がいくら大きく、いくつあっても重くならないように）
 
 - **区画に分ける**: 地方を 48m 四方の区画に切り、区画ごとにファイルにする（`tile-<i>-<j>.glb`）。アプリは見ている場所の近くの区画だけを読み込み、遠く離れた区画はメモリから外す（`world.ts`）。旅の前には、通り道の区画を白いフェード中に読み込む。

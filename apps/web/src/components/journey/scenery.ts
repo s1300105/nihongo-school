@@ -7,7 +7,11 @@ import * as THREE from "three";
  */
 export const HORIZON = "#f1ece0";
 
-export function buildScenery(size: [number, number]) {
+/**
+ * `rim`: a town ringed by wooded high ground (tools/world/build.py): the woods then go on outside its edge,
+ * left, right and behind (not in front, where the map's camera stands), except where its road leaves.
+ */
+export function buildScenery(size: [number, number], rim?: { h: number } | null, openings: [number, number][] = []) {
   const group = new THREE.Group();
   const [W, D] = size;
 
@@ -67,7 +71,30 @@ export function buildScenery(size: [number, number]) {
     m.scale.set(r, h, r * (0.7 + rand() * 0.5));
     group.add(m);
   };
-  for (let x = -W / 2 - 10; x <= W / 2 + 10; x += 9) hill(x + rand() * 4, -D / 2 - 12 - rand() * 6, 9 + rand() * 5, 5 + rand() * 5);
+  if (rim) {
+    // Wooded heights hard against the town's edge, a little higher than its rim, so it is all you see.
+    const woods = [new THREE.MeshStandardMaterial({ color: "#4f7a46", roughness: 1 }), new THREE.MeshStandardMaterial({ color: "#5b8650", roughness: 1 })];
+    const height = (r: number) => rim.h + 1.5 + rand() * 4 + r * 0.1;
+    const wood = (x: number, z: number, r: number) => {
+      if (openings.some(([ox, oz]) => Math.hypot(x - ox, z - oz) < r + 10)) return;
+      const m = new THREE.Mesh(hillGeo, woods[Math.floor(rand() * 2)]);
+      m.position.set(x, -0.5, z);
+      m.scale.set(r, height(r), r * (0.8 + rand() * 0.4));
+      group.add(m);
+    };
+    for (let x = -W / 2 - 6; x <= W / 2 + 6; x += 7) {
+      const r = 9 + rand() * 5;
+      wood(x + rand() * 3, -D / 2 - r * 0.45, r);
+    }
+    for (let z = -D / 2; z <= D / 2 - 6; z += 7) {
+      for (const side of [-1, 1]) {
+        const r = 9 + rand() * 5;
+        wood(side * (W / 2 + r * 0.45), z + rand() * 3, r);
+      }
+    }
+  } else {
+    for (let x = -W / 2 - 10; x <= W / 2 + 10; x += 9) hill(x + rand() * 4, -D / 2 - 12 - rand() * 6, 9 + rand() * 5, 5 + rand() * 5);
+  }
   // Rolling hills further out: each kept clear of the region (its own radius past the region's corner).
   const reach = Math.hypot(W / 2, D / 2);
   for (let k = 0; k < 40; k++) {

@@ -1,0 +1,54 @@
+{
+  "region": "n5",
+  "town": "pond",
+  "comment": "Kappa's Pond, the first town of N5, on its own: the kappa's home on its pool (front left), the falls under the crag behind, the bamboo path, and the cucumber fields and reed marsh on the way out to the market (right). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is where the road leaves the town.",
+  "title": {"name": "Kappa's Pond", "number": 1, "of": 8},
+  "dress": "pond_town",
+  "size": [96, 72],
+  "rim": {"h": 5.5, "width": 11, "gap": 13},
+  "openings": [[48, 2]],
+  "bumps": [{"at": [-24, -33], "r": 13, "h": 6.5}],
+  "river_w": 1.1,
+  "ponds": [
+    {"at": [-22, 6], "r": 6.5},
+    {"at": [-24, -21], "r": 4.4},
+    {"at": [26, 20], "r": 5.0}
+  ],
+  "river": [[-24, -21], [-20.5, -13], [-16.5, -6], [-15.5, 0], [-18, 4], [-14, 11], [-6, 16], [4, 19], [14, 19.5], [22, 19], [26, 20]],
+  "road": [
+    [-40, 19], [-34, 17.5], [-27, 17.5], [-19, 17.5], [-13, 14], [-10.5, 8], [-11, 1], [-12.5, -6], [-14, -12],
+    [-11, -18], [-4, -20], [3, -18], [8, -13], [11, -7], [13, 0], [18, 3.5], [26, 4], [34, 3], [41, 2], [49, 2]
+  ],
+  "towns": [
+    {"id": "home", "name": "Kappa's Home", "host": "kappa", "at": [-24, 14]},
+    {"id": "falls", "name": "The Falls", "host": "kappa", "at": [-10, -16]},
+    {"id": "fields", "name": "Cucumber Fields", "host": "kappa", "at": [22, 0]}
+  ],
+  "places": [
+    {"town": "home", "name": "Kappa's hut", "at": [-26, 17.5]},
+    {"town": "home", "name": "The little shrine", "at": [-18, 17.6]},
+    {"town": "falls", "name": "The stepping stones", "at": [-11, 1]},
+    {"town": "falls", "name": "The waterfall", "at": [-14, -12]},
+    {"town": "falls", "name": "The bamboo path", "at": [-1, -19.5]},
+    {"town": "fields", "name": "The cucumber patch", "at": [12, -4]},
+    {"town": "fields", "name": "The farmhouse", "at": [30, 3.5]}
+  ],
+  "exit": {"name": "To Tanuki's Market", "next": "Tanuki's Market", "at": [44, 2]},
+  "zones": [
+    {"id": "home", "at": [-24, 10], "r": 19, "ground": ["#5f9a48", "#4d8a3e"], "road": "#93875c", "grass": "grass_lush",
+     "patch": ["#3f7a35", 0.45],
+     "mood": {"sky": "#cfe4dc", "fog": "#c8ded6", "fogNear": 30, "fogFar": 105, "sun": "#e9f3ff", "sunIntensity": 1.8,
+              "hemiSky": "#e9fff4", "hemiGround": "#5b8c55", "hemiIntensity": 1.15, "exposure": 0.98,
+              "tint": [0.96, 1.02, 1.0], "saturation": 1.04, "bloom": 0.4, "night": 0}},
+    {"id": "falls", "at": [-14, -20], "r": 17, "ground": ["#6a9653", "#5a8549"], "road": "#9a9580", "grass": "grass_dark",
+     "patch": ["#4a7a3c", 0.4], "effect": "mist", "effectAt": [-24, -24], "effectR": 6,
+     "mood": {"sky": "#cddfe0", "fog": "#c2d6d4", "fogNear": 24, "fogFar": 92, "sun": "#eef6ff", "sunIntensity": 1.6,
+              "hemiSky": "#e3f2f0", "hemiGround": "#557a52", "hemiIntensity": 1.12, "exposure": 1.0,
+              "tint": [0.95, 1.01, 1.03], "saturation": 1.0, "bloom": 0.35, "night": 0}},
+    {"id": "fields", "at": [24, 2], "r": 24, "ground": ["#9cc06a", "#8bb25c"], "road": "#c9b07a", "grass": "grass",
+     "patch": ["#c9c27a", 0.3],
+     "mood": {"sky": "#e4efe9", "fog": "#e9eadb", "fogNear": 45, "fogFar": 130, "sun": "#ffe9c4", "sunIntensity": 2.6,
+              "hemiSky": "#fff7e6", "hemiGround": "#93a86a", "hemiIntensity": 1.0, "exposure": 1.04,
+              "tint": [1.04, 1.0, 0.94], "saturation": 1.1, "bloom": 0.25, "night": 0}}
+  ]
+}

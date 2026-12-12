@@ -13,12 +13,12 @@ import * as THREE from "three";
  */
 
 /** The model's texture coordinates are metres divided by this (as UV_SPAN in tools/world/build.py). */
-const UV_SPAN = 48;
+export const UV_SPAN = 48;
 
 type Pixel = { h: number; a: number; r?: number; tint?: [number, number, number] };
 type Painter = (x: number, y: number, u: number, v: number) => Pixel;
 
-type Surface = {
+export type Surface = {
   /** metres covered by one copy, along u and v */
   size: [number, number];
   px: [number, number];
@@ -34,7 +34,7 @@ function random(seed: number) {
 }
 
 /** Smooth value noise that wraps every `cx` by `cy` cells; read it with u, v in [0, 1). */
-function noise(cx: number, cy: number, seed: number) {
+export function noise(cx: number, cy: number, seed: number) {
   const r = random(seed);
   const g = Float32Array.from({ length: cx * cy }, () => r());
   return (u: number, v: number) => {
@@ -59,7 +59,7 @@ function noise(cx: number, cy: number, seed: number) {
 }
 
 /** A few octaves of noise, 0..1 around 0.5. */
-function fbm(cx: number, cy: number, seed: number, octaves = 4) {
+export function fbm(cx: number, cy: number, seed: number, octaves = 4) {
   const layers = Array.from({ length: octaves }, (_, o) => noise(cx << o, cy << o, seed + o * 101));
   return (u: number, v: number) => {
     let sum = 0;
@@ -75,7 +75,7 @@ function fbm(cx: number, cy: number, seed: number, octaves = 4) {
 }
 
 /** One random number per cell of a grid, stable for the same cell. */
-function cells(seed: number) {
+export function cells(seed: number) {
   return (i: number, j: number) => {
     let h = (i * 374761393 + j * 668265263 + seed * 2246822519) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -83,11 +83,11 @@ function cells(seed: number) {
   };
 }
 
-const smooth = (a: number, b: number, x: number) => {
+export const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-const frac = (x: number) => x - Math.floor(x);
+export const frac = (x: number) => x - Math.floor(x);
 
 // ------------------------------------------------------------------ the surfaces
 
@@ -394,7 +394,7 @@ function texture(data: Uint8Array, w: number, h: number) {
   return t;
 }
 
-function bake(s: Surface): Baked {
+export function bake(s: Surface): Baked {
   const hit = baked.get(s);
   if (hit) return hit;
   const [W, H] = s.px;

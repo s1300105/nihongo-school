@@ -59,6 +59,6 @@ cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBな�
 - テストでは本物の外部APIを呼ばない。AIの返事は記録したものか、偽の部品で代用する
 - 生徒の画面の文言は英語、スタッフの画面の文言は日本語
 - XP・きゅうり・リーグなどの報酬は、データベースの関数だけが決めて書く（`docs/ゲームと学び方.md`）。アプリから直接書かない
-- マスコットは Rive のアニメーション `apps/web/public/animations/kappa.riv`（別のチャットで制作。`.riv` は直接いじらず、受け渡しの決まりは `docs/河童アニメーション_受け渡し.md`）。名前と使う名前（アートボード・ステートマシン・`action`）は `apps/web/src/lib/mascot.ts`。画面では `<Mascot action=…>` を使う（妖怪の仲間4体は `character="chochin" | "tengu" | "tanuki" | "kitsune"`）
+- マスコットは Rive のアニメーション `apps/web/public/animations/kappa.riv`（別のチャットで制作。`.riv` は直接いじらず、受け渡しの決まりは `docs/河童アニメーション_受け渡し.md`）。アニメーション担当の文書や依頼とシステム側で決めたことが食い違うときは、アプリの挙動についてはシステム側の決定を優先する（読み込むファイル・組み込み方・配置など。受け渡しの文書の冒頭の枠にまとめてある）。受け取ったがまだ使わない `.riv` は `content/animations/` に置く。名前と使う名前（アートボード・ステートマシン・`action`）は `apps/web/src/lib/mascot.ts`。画面では `<Mascot action=…>` を使う（妖怪の仲間4体は `character="chochin" | "tengu" | "tanuki" | "kitsune"`）
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く
 - コミットは小さく。作業用ブランチで作業し、`main` に直接コミットしない

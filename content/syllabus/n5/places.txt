@@ -1,0 +1,289 @@
+# N5 syllabus: towns and places, in order (docs/教材の構成.md).
+# == town number | map | English name | 日本語名 | 町のテーマ
+# -- place number | English scene | 場面（日本語） | can-do (English)
+# kana:    kana ids from kana.csv (K001-K010 = a range)
+# use:     words taught to be used (written form as in vocab.csv; written:reading when two rows share it)
+# know:    words taught to be understood
+# grammar: grammar ids from grammar.csv
+# Checked by tools/syllabus/check_n5.py: every word, grammar point and kana appears once, grammar comes after
+# what it needs. An AI talk follows every third place of a town (and the town's last place).
+
+== 1 | n5-pond | Kappa's Pond | かっぱ淵 | ひらがな・カタカナ、あいさつ、自己紹介、数字
+-- 1 | Riverbank | 川辺で河童に会う | Say hello and say who you are
+kana: K001-K010
+use: こんにちは はじめまして よろしくおねがいします 私
+grammar: G01
+-- 2 | Stepping stones | 飛び石で名前を聞く | Ask someone's name and answer yes or no
+kana: K011-K020
+use: 名前 〜さん はい いいえ そう
+grammar: G03 G04
+-- 3 | Kappa's hut | 河童の小屋 | Greet at different times of day
+kana: K021-K030
+use: おはよう おはようございます こんばんは さようなら おやすみなさい
+grammar: G05
+-- 4 | Village path | 村の道で自己紹介 | Say where you are from and what you do
+kana: K031-K038 K052
+use: 日本 〜人:じん 人 国 学生 先生
+grammar: G02
+-- 5 | Reed bed | 葦の原で数える | Count from one to five and thank someone
+kana: K039-K051
+use: 一 二 三 四 五 ありがとう ありがとうございます
+grammar: G06
+-- 6 | Fishing rocks | 釣り岩で番号を言う | Count to ten and say numbers
+kana: K053-K067
+use: 六 七 八 九 十 ゼロ 番号
+know: 零
+-- 7 | Lantern lane | 灯りの小道で言葉を聞く | Say which languages you speak
+kana: K068-K082
+use: 日本語 英語 〜語 あなた 何 誰
+grammar: G10
+-- 8 | Old willow | 柳の下で年を聞く | Ask and say age and where someone is from
+kana: K083-K098
+use: 外国人 外国 留学生 〜歳 いくつ 友達
+know: 大使館
+-- 9 | Village gate | 村の門で別れのあいさつ | Apologise, thank and say goodbye politely
+kana: K099-K104
+use: すみません ごめんなさい どうも ええ ようこそ どういたしまして しつれいします
+
+== 2 | n5-market | Tanuki's Market | 狸の市場町 | 買い物、食べ物、値段、これ・この・ここ
+-- 1 | Market gate | 市場の入口 | Ask what things are
+use: これ それ あれ どれ 店 物 パン 水
+grammar: G07
+-- 2 | Fruit stall | 果物の店 | Ask and say prices
+use: りんご みかん 果物 野菜 いくら 円 百 千 万
+grammar: G11
+-- 3 | Counting baskets | かごで数える | Ask for things and say how many
+use: ください おねがいします 一つ 二つ 三つ 四つ 五つ 〜個 全部
+grammar: G12 G13
+-- 4 | Pottery stall | 焼き物の店 | Describe things as big, small, cheap or dear
+use: この その あの どの 高い 安い 大きい 小さい
+know: 大きな 小さな
+grammar: G08 G31
+-- 5 | Tea house | 茶屋 | Order drinks and sweets
+use: お茶 紅茶 コーヒー 牛乳 飲み物 お菓子 甘い おいしい
+know: 飴 砂糖
+grammar: G26
+-- 6 | Food stalls | 屋台 | Say what food you like and dislike
+use: 魚 肉 卵 御飯 カレー しょうゆ 辛い 好き 嫌い 大好き 食べ物
+know: 牛肉 豚肉 とり肉 塩 バター
+grammar: G36
+-- 7 | Market lanes | 市場の路地 | Ask where things are
+use: ここ そこ あそこ どこ トイレ お手洗い 入口 出口
+grammar: G09
+-- 8 | Tableware shop | 食器の店 | Count long and flat things and agree with the seller
+use: 六つ 七つ 八つ 九つ 〜枚 〜本 箸 スプーン フォーク コップ
+know: お皿 ちゃわん カップ ナイフ 箱
+grammar: G16
+-- 9 | Tanuki's counter | 狸の店の帳場 | Say what you buy, eat and drink
+use: 買う 売る 食べる 飲む 買い物 お金 財布 八百屋
+know: いらっしゃいませ 店員
+grammar: G17 G20
+
+== 3 | n5-ferry | The Ferry Landing | 渡し場 | 時間、乗り物、行く・来る、道、場所
+-- 1 | Ferry pier | 渡し場の桟橋 | Say where you go and where you don't go
+use: 船 行く 来る 帰る 駅 町 村
+grammar: G18 G22
+-- 2 | Ferry clock | 渡し場の時計 | Tell the time
+use: 今 〜時 〜分 半 午前 午後 時間 時計 ちょうど
+grammar: G14
+-- 3 | Timetable | 時刻表 | Say when something is open and how long it takes
+use: 始まる 終わる 〜ごろ かかる
+grammar: G15
+-- 4 | Days board | 曜日の板 | Say the days of the week
+use: 月曜日 火曜日 水曜日 木曜日 金曜日 土曜日 日曜日 休み
+grammar: G21
+-- 5 | Boat log | 船の日誌 | Talk about yesterday, today and tomorrow
+use: 今日 明日 昨日 あさって 今週 来週 先週 毎日 毎週
+know: おととい 毎月 毎年
+grammar: G19
+-- 6 | Carriage stand | 乗り物の乗り場 | Say how you travel
+use: 電車 バス タクシー 車 自転車 飛行機 歩く 乗る 降りる
+know: 自動車 地下鉄
+grammar: G24 G81
+-- 7 | River road | 川沿いの道 | Give simple directions
+use: 道 右 左 まっすぐ 曲がる 角 橋 渡る 向こう
+know: 交差点 交番 おまわりさん 警官
+grammar: G82
+-- 8 | Ticket booth | 切符売り場 | Buy a ticket and say how many people
+use: 切符 〜番 一人 二人 〜人:にん 遠い 近い 着く 出る
+grammar: G23
+-- 9 | Lost and found | 落とし物の小屋 | Say where things and people are
+use: ある いる 上 下 中 前 後ろ 隣 横 近く そば
+know: なくす 北 南 東 西
+grammar: G28 G29 G30
+
+== 4 | n5-shrine | Inari Shrine Town | 稲荷の門前町 | 一日の生活、誘う、したいこと
+-- 1 | Morning well | 朝の井戸 | Say what you do in the morning
+use: 起きる 朝 朝御飯 毎朝 洗う 今朝 いってきます いってらっしゃい
+know: 洗濯 掃除
+-- 2 | Shrine office | 社務所 | Talk about work and rest
+use: 仕事 働く 会社 休む 忙しい 暇 医者 大学 学校
+know: 勤める 教室 生徒 クラス 授業 宿題
+grammar: G25
+-- 3 | Evening lanterns | 夕方の灯籠 | Talk about your day until bedtime
+use: 昼 昼御飯 晩 晩御飯 夜 夕方 毎晩 ただいま おかえりなさい
+know: 夕飯 昨夜
+grammar: G27
+-- 4 | Shrine gate | 鳥居の前 | Invite someone and accept
+use: 一緒 散歩 遊ぶ 公園 神社 映画 音楽 聞く
+know: 映画館
+grammar: G43 G44
+-- 5 | Fox's errands | 狐のお使い | Offer to help
+use: 出す 入れる 持つ 置く 使う 作る 取る
+know: 渡す
+grammar: G45
+-- 6 | Wishing board | 絵馬の板 | Say what you want and want to do
+use: 海 欲しい 新しい 写真 撮る カメラ
+grammar: G42 G47
+-- 7 | Study hall | 学びの堂 | Say where you go to do things
+use: 勉強 習う 教える 練習 本 読む 書く 漢字 ページ
+know: 辞書 ノート 鉛筆 ボールペン 図書館 新聞 雑誌 作文 文章 紙 コピー
+grammar: G46
+-- 8 | Shrine steps | 石段 | Say how often you do things
+use: 時々 いつも よく 見る 会う 言う 話す 話 電話 かける
+know: 手紙 はがき 切手 封筒 ポスト 郵便局 ニュース ラジオ
+-- 9 | Fortune stand | おみくじ | Ask when, why and how
+use: いつ どうして なぜ どう いかが 誰か
+grammar: G78
+
+== 5 | n5-tea | Tea Hill Village | 茶畑の里 | 天気、季節、形容詞、好み、比べる
+-- 1 | Tea fields | 茶畑 | Talk about the weather
+use: 天気 晴れ 曇り 雨 雪 風 降る 暑い 寒い
+know: 曇る 晴れる 吹く 涼しい
+grammar: G32
+-- 2 | Four seasons hut | 四季の小屋 | Talk about the seasons and how it was
+use: 春 夏 秋 冬 暖かい 咲く 花 夏休み
+know: さ来年 おととし
+grammar: G33
+-- 3 | Dye house | 染め物の家 | Say colours
+use: 色 青 青い 赤 赤い 白 白い 黒 黒い 黄色 黄色い 緑
+know: 茶色
+-- 4 | Village square | 里の広場 | Describe places with na-adjectives
+use: 静か 賑やか きれい 有名 便利 元気 大切 いろいろ
+know: 立派 丈夫
+grammar: G34 G35
+-- 5 | Tea master's room | 茶師の部屋 | Say what something is not like
+use: 古い 広い 長い 短い 多い 少ない 難しい やさしい 重い 軽い
+know: 狭い 厚い 薄い 太い 細い 丸い
+grammar: G39
+-- 6 | Tea picking | 茶摘み | Say what someone is good or bad at
+use: 上手 下手 歌 歌う 泳ぐ スポーツ 料理 テレビ
+know: ギター 弾く
+grammar: G37
+-- 7 | Reading room | 読み物の部屋 | Say how much you understand
+use: わかる 言葉 意味 質問 問題 少し とても あまり ゆっくり もう一度
+know: 答える テスト
+grammar: G38 G83
+-- 8 | Hilltop view | 丘の上の眺め | Compare two things and pick the best
+use: より いちばん 同じ 違う もっと 低い
+grammar: G68 G69
+-- 9 | Farewell tea | 別れの茶会 | Give reasons and say but
+use: 楽しい おもしろい つまらない いい 悪い でも そして それから
+know: しかし だんだん
+grammar: G40 G41
+
+== 6 | n5-festival | Night Festival | 夜祭りの町 | て形、家族、人のようす、日付
+-- 1 | Festival gate | 祭りの入口 | Ask someone to do something
+use: 祭り 花火 待つ 並ぶ 見せる ちょっと
+know: 並べる
+grammar: G48 G49
+-- 2 | Family stall | 家族の屋台 | Talk about your family
+use: 家族 お父さん お母さん 兄 姉 弟 妹 住む 知る
+grammar: G53
+-- 3 | Grandparents' bench | 祖父母の縁台 | Talk about relatives and children
+use: 両親 兄弟 お兄さん お姉さん おじいさん おばあさん おじさん おばさん
+-- 4 | Crowd | 人ごみ | Describe people
+use: 男 女 大人 若い かわいい 奥さん 子供 男の子 女の子
+know: 大勢 背 結婚 家庭
+grammar: G52
+-- 5 | Costume stall | 着物の店 | Talk about what people wear
+use: 服 着る 脱ぐ 履く 靴 シャツ かばん 傘
+know: めがね 差す 洋服 上着 帽子 靴下 スカート ズボン セーター コート ネクタイ ハンカチ ポケット ボタン 締める
+-- 6 | Game stalls | 遊びの屋台 | Say what you do one after another
+use: 入る 出かける 返す 貸す 借りる 開ける 閉める
+know: 頼む 呼ぶ
+grammar: G50
+-- 7 | Dance stage | 踊りの舞台 | Say what you do after something
+use: パーティー 声 立つ 座る 走る
+know: 鳴く
+grammar: G51
+-- 8 | Calendar shrine | 暦の祠 | Say dates (1st to 10th)
+use: 〜月 一日:ついたち 二日 三日 四日 五日 六日 七日 八日 九日 十日
+-- 9 | Birthday lantern | 誕生日の提灯 | Say birthdays and when things happen
+use: 誕生日 生まれる 二十日 今月 来月 先月 年 一日:いちにち
+know: 二十歳 一月 カレンダー
+
+== 7 | n5-onsen | Hot Spring Town | 温泉町 | 決まり、体、病気、ない形、辞書形
+-- 1 | Bathhouse door | 湯屋の入口 | Ask for permission
+use: 温泉 お風呂 風呂 シャワー 浴びる ホテル 部屋
+know: せっけん
+grammar: G54
+-- 2 | Bath rules | 湯の決まり | Say what is not allowed
+use: 危ない 外 消す つける 押す 引く 止まる
+know: たばこ 吸う 貼る
+grammar: G55
+-- 3 | Body | 体 | Say where it hurts
+use: 体 頭 目 口 手 足 おなか 痛い
+know: 鼻 耳
+grammar: G73
+-- 4 | Inn doctor | 宿の医者 | Talk about being ill and ask someone not to do something
+use: 病気 風邪 薬 病院 大丈夫 疲れる 困る
+know: 死ぬ
+grammar: G56 G57
+-- 5 | Inn room | 宿の部屋 | Talk about things in a room
+use: 窓 ドア いす 机 テーブル 開く 閉まる 明るい 暗い
+know: 電気
+know: ベッド 戸 本棚 花瓶 冷蔵庫 ストーブ スリッパ
+-- 6 | Inn hallway | 宿の廊下 | Say what you will do (plain form)
+use: 荷物 階段 台所 家 建物 こちら そちら あちら どちら どうぞ
+know: 鍵 〜階 廊下 玄関 エレベーター アパート 庭 門
+grammar: G58
+-- 7 | Game room | 遊びの間 | Say what you like doing and can do
+use: できる 絵 動物 犬 猫 鳥
+know: ペット プール
+grammar: G59 G60 G61
+-- 8 | Before bed | 寝る前に | Say what you do before something
+use: 歯 磨く 寝る 熱い 冷たい
+know: ぬるい
+grammar: G62
+-- 9 | Inn dinner | 宿の夕ご飯 | Say you ate too much and explain why
+use: 今晩 すぐに 早い 遅い
+know: 大変
+know: まずい うるさい 汚い
+grammar: G74 G75
+
+== 8 | n5-pass | Tengu's Pass | 天狗の峠 | た形、経験、予定、ふつうの話し方、まとめ
+-- 1 | Foot of the pass | 峠のふもと | Say what you did (plain past)
+use: 登る 山 空 木 川 池
+grammar: G63
+-- 2 | Rest hut | 休み小屋 | Say what you do after eating
+use: お弁当 いただきます ごちそうさまでした お酒 たくさん 半分 切る
+grammar: G64
+-- 3 | Mountain shrine | 山の祠 | Talk about experiences
+use: 初めて 旅行 去年 〜回 こんな
+know: お寺
+grammar: G65
+-- 4 | Trail stories | 道の話 | List things you did
+use: する レストラン 喫茶店 など ところ
+know: デパート 銀行 食堂
+grammar: G66
+-- 5 | Halfway stone | 中ほどの石 | Say already and not yet
+use: もう まだ 次 後 覚える 忘れる
+know: 先 初め
+grammar: G67
+-- 6 | Changing weather | 変わる天気 | Say how things changed
+use: なる 〜ぐらい 嫌 要る
+know: 強い 弱い 消える 飛ぶ
+grammar: G70
+-- 7 | Tengu's map | 天狗の地図 | Say your plans and what will probably happen
+use: 地図 ペン 今年 来年 多分
+know: 方 辺 縦 キロメートル メートル キログラム グラム
+grammar: G71 G72
+-- 8 | Tengu's camp | 天狗の陣 | Talk casually and say you have to go
+use: じゃ では 本当
+know: それでは さあ やる
+grammar: G76 G77
+-- 9 | Summit | 峠の頂 | Ask about something or anyone, say nothing or no one, say only
+use: ありがとうございました あげる どなた また 皆さん みんな 自分
+know: 結構 ほか
+grammar: G79 G80 G84

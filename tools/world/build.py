@@ -1700,6 +1700,60 @@ world = bpy.context.view_layer.objects.active
 world.name = "region"
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
+# Texture coordinates for the materials the app lays a surface on (roof tiles, wood grain, plaster, thatch,
+# stone, cloth): in metres, each face projected flat onto itself. On a roof, u runs along the eave and v up the
+# slope, so the tile rows and thatch strands run downhill; wood turns so its grain runs along the longer side
+# of each face. Each face is shifted by whole steps of UV_STEP to keep the numbers small (the app's texture
+# sizes all divide it, so the shift does not show), then divided by UV_SPAN so they fit in 0..1 and compress
+# to 16 bits (the app multiplies back). Other materials get one constant point: no extra vertices.
+UV_KIND = {
+    **dict.fromkeys(("tile", "tile_ridge", "roof_red", "roof_slate", "thatch", "thatch_dark", "reed_thatch"), "slope"),
+    **dict.fromkeys(("wood", "wood_dark", "timber", "lattice", "board_fence", "torii", "cedar_bark", "bamboo",
+                     "kanban"), "grain"),
+    **dict.fromkeys(("plaster", "wall", "stone", "stone_dark", "moss_stone", "kappa_stone", "rock_mountain",
+                     "slab", "slab_dark", "step_stone", "straw", "shoji", "indigo", "nobori_white", "nobori_red",
+                     "nobori_indigo", "awning_red", "awning_blue", "awning_green", "cloth", "cloth_ochre",
+                     "cloth_green", "kohaku_red", "felt"), "flat"),
+}
+UV_STEP = 2.4
+UV_SPAN = 48.0  # metres; keep in step with UV_SPAN in apps/web/src/components/journey/surfaces.ts
+
+
+def project_uvs(ob):
+    names = [m.name for m in ob.data.materials]
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    uv = bm.loops.layers.uv.get("UVMap") or bm.loops.layers.uv.new("UVMap")
+    up = Vector((0, 0, 1))
+    for f in bm.faces:
+        name = names[f.material_index]
+        if name == "ground":
+            continue
+        kind = UV_KIND.get(name)
+        if kind is None:
+            for loop in f.loops:
+                loop[uv].uv = (0.0, 0.0)
+            continue
+        n = f.normal
+        t = up.cross(n)
+        t = Vector((1, 0, 0)) if t.length < 0.2 else t.normalized()
+        b = n.cross(t)
+        us = [loop.vert.co.dot(t) for loop in f.loops]
+        vs = [loop.vert.co.dot(b) for loop in f.loops]
+        if kind == "grain" and max(us) - min(us) > max(vs) - min(vs):
+            us, vs = vs, [-u for u in us]
+        du = math.floor(min(us) / UV_STEP) * UV_STEP
+        dv = math.floor(min(vs) / UV_STEP) * UV_STEP
+        for loop, u, v in zip(f.loops, us, vs):
+            loop[uv].uv = ((u - du) / UV_SPAN, (v - dv) / UV_SPAN)
+            if loop[uv].uv.x > 1 or loop[uv].uv.y > 1:
+                print("warning: a face wider than UV_SPAN:", name)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+project_uvs(world)
+
 bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", export_apply=True, export_vertex_color="MATERIAL",
                           export_yup=True, export_cameras=False, export_lights=False)
 

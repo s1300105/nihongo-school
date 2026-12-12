@@ -12,6 +12,7 @@ import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
+import { dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places. */
@@ -146,6 +147,7 @@ export function JourneyMap({
     sun.shadow.radius = 3; // soft edges
     scene.add(sun);
 
+    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`/world/${regionId}.glb`, (gltf) => {
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
@@ -165,6 +167,7 @@ export function JourneyMap({
             m.needsUpdate = true;
           }
           if (m.name === "water") Object.assign(m, { roughness: 0.12, metalness: 0.05, envMapIntensity: 0.55 });
+          dressMaterial(m, anisotropy); // roof tiles, wood grain, plaster, thatch, stone, paper and cloth
         }
       });
       scene.add(gltf.scene);

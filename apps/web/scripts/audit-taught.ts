@@ -11,7 +11,7 @@ import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { buildPlace } from "@/lib/syllabus/content";
-import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
 const RANK = "n5";
 const all = process.argv.includes("--all");
@@ -23,9 +23,12 @@ function textsOf(x: Exercise): Seen[] {
   const out: Seen[] = [];
   const add = (text: string | undefined, where: string) => {
     // (labels like 〜個 show the word as a suffix; the check reads them alone as something else)
-    if (text && !text.startsWith("〜") && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where });
+    // (single kana are letters being taught, not words)
+    if (text && !text.startsWith("〜") && !/^[\u3040-\u30ff]$/.test(text) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where });
   };
   switch (x.kind) {
+    case "kana":
+      break; // a kana and its example words, read with their meaning
     case "intro":
       add(x.phrase.expression, "new word card");
       add(x.phrase.exampleJa, "new word card: example");
@@ -36,7 +39,8 @@ function textsOf(x: Exercise): Seen[] {
       for (const m of x.tip.detail?.mistakes ?? []) add(m.right, "grammar: right way");
       break;
     case "choice":
-      if (x.promptJa) add(x.prompt, `choice “${x.label}”: prompt`);
+      // (a kana word to read is a reading drill: its meaning comes with the answer)
+      if (x.promptJa && !(x.label === "How do you read this?" && !/[\u4e00-\u9fff]/.test(x.prompt))) add(x.prompt, `choice “${x.label}”: prompt`);
       // (readings are kana spellings of taught words: tagged alone they are misread, so they are left out)
       if (x.optionsJa && x.label !== "How do you read this?") for (const o of x.options) add(o, `choice “${x.label}”: option`);
       break;
@@ -90,7 +94,7 @@ async function main() {
   const built: (PlaceData & { town: number; number: number })[] = [];
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number)!;
-    const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes });
+    const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes, kanaBefore: kanaBefore(places, place.seq) });
     built.push({ seq: place.seq, content: b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));

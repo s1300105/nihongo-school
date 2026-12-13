@@ -22,8 +22,10 @@ describe("townStops", () => {
       "",
       "",
       "",
+      "",
+      "",
     ]);
-    expect(stops.map((x) => x.state)).toEqual(["done", "current", "locked", "soon", "soon", "soon", "soon"]);
+    expect(stops.map((x) => x.state)).toEqual(["done", "current", "locked", "soon", "soon", "soon", "soon", "soon", "soon"]);
     // the talk of a unit is at the place of its last lesson; arriving starts the first lesson not done
     expect(stops[1].talks.map((t) => [t.unitId, t.state])).toEqual([["U1", "ready"]]);
     expect(stops[1].next).toBe("/lesson/s21?part=1");
@@ -39,9 +41,9 @@ describe("townStops", () => {
   });
 
   it("the second town takes up where the first ends", () => {
-    const many = Array.from({ length: 8 }, (_, i) => unit(i + 1, 3));
+    const many = Array.from({ length: 10 }, (_, i) => unit(i + 1, 3));
     const path = buildPath({ units: many, sets: many.flatMap((_, u) => [1, 2, 3].map((l) => set(u + 1, l))), progress: finished() });
-    expect(townStops(path, N5_TOWNS[1])[0].lessons[0].title).toBe("Set 8.1");
+    expect(townStops(path, N5_TOWNS[1])[0].lessons[0].title).toBe("Set 10.1"); // 9 places × 3 lessons in the first town
   });
 
   it("filling (the trial), every place has three lessons: the slots not made yet take the made ones in turn", () => {

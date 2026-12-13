@@ -4,6 +4,8 @@ import type { PlaceProgress } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { glossaryOf } from "@/lib/syllabus/gloss";
+import { knownFrom } from "@/lib/lesson/script";
+import type { ScriptGateData } from "@/components/play/script";
 
 type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
 
@@ -76,7 +78,20 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   // Words to tap for an explanation: this place's and the recent places' words.
   const seenMap = new Map((seen ?? []).map((x) => [x.code, x.seen]));
   const glossary = glossaryOf([...earlier, { seq: place.seq, content: here.content as BuiltPlace }], place.rank, seenMap);
-  return { place, plays, glossary, ...built };
+  // Kappa's Pond: kana not learned yet are shown in romaji. (Later towns know every kana.)
+  const hereContent = here.content as BuiltPlace;
+  let gate: ScriptGateData | null = null;
+  if (hereContent.kana?.length) {
+    const known = [...earlier.flatMap((p) => p.content.kana ?? []), ...hereContent.kana.filter((k) => lesson === 3 || k.lesson <= lesson)];
+    const k = knownFrom(known.map((x) => ({ label: x.label, script: x.script, rule: x.rule })));
+    gate = {
+      chars: [...k.chars],
+      rules: [...k.rules],
+      readings: [...earlier, { seq: place.seq, content: hereContent }].flatMap((p) => Object.entries(p.content.readings ?? {})),
+      words: glossary.map((e) => [e.label, e.reading || e.label] as [string, string]),
+    };
+  }
+  return { place, plays, glossary, gate, ...built };
 }
 
 /** The words a student has met in place lessons, for speed review: from the rank where they have met the most. */

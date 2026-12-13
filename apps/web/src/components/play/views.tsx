@@ -8,7 +8,9 @@ import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
+import { romajiOf } from "@/lib/lesson/script";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
+import { useGate, useShow, useShowMixed } from "./script";
 import { play, speak, speakAll } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -42,6 +44,7 @@ function optionClass(state: "idle" | "picked" | "right" | "wrong") {
 
 /** Four options to pick from (keys 1–4). */
 function Options({ options, ja, picked, setPicked, checked, answer }: { options: string[]; ja: boolean; picked: number | null; setPicked: (n: number) => void; checked: boolean; answer: number }) {
+  const show = useShow();
   useEffect(() => {
     if (checked) return;
     const onKey = (e: KeyboardEvent) => {
@@ -71,7 +74,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
               className={optionClass(state)}
             >
               <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
-              <span className={ja ? "jp text-xl leading-snug" : ""}>{o}</span>
+              <span className={ja ? "jp text-xl leading-snug" : ""}>{ja ? show(o) : o}</span>
             </button>
           </li>
         );
@@ -82,6 +85,8 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
 
 export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
   const p = x.phrase;
+  const show = useShow();
+  const gate = useGate();
   useEffect(() => {
     speak(p.expression);
   }, [p.expression]);
@@ -93,8 +98,12 @@ export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
       <div className="flex items-center gap-4">
         <SpeakButton text={p.expression} />
         <div className="min-w-0 flex-1">
-          <p className="jp text-3xl font-bold leading-tight sm:text-4xl">{p.expression}</p>
-          {p.reading !== p.expression ? <p className="jp text-lg text-stone-500">{p.reading}</p> : null}
+          <p className="jp text-3xl font-bold leading-tight sm:text-4xl">{show(p.expression)}</p>
+          {gate ? (
+            <p className="text-lg font-semibold text-stone-500">{romajiOf(p.reading || p.expression)}</p>
+          ) : p.reading !== p.expression ? (
+            <p className="jp text-lg text-stone-500">{p.reading}</p>
+          ) : null}
         </div>
         {p.picture ? (
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -149,14 +158,15 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
 }
 
 export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
+  const mixed = useShowMixed();
   return (
     <div className="space-y-5">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
       <MascotSays action="think" size={96}>
-        <span className="jp block text-2xl">{x.tip.pattern}</span>
-        <span className="mt-1 block font-semibold text-stone-600">{x.tip.explanation}</span>
+        <span className="jp block text-2xl">{mixed(x.tip.pattern)}</span>
+        <span className="mt-1 block font-semibold text-stone-600">{mixed(x.tip.explanation)}</span>
       </MascotSays>
       {x.tip.detail ? (
         <GrammarDetail d={x.tip.detail} />
@@ -179,6 +189,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
 
 export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "choice" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer] });
   }, [picked, x, onAnswer]);
@@ -199,7 +210,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
           ) : null}
-          {x.prompt ? <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.prompt}</span> : null}
+          {x.prompt ? <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.promptJa ? show(x.prompt) : x.prompt}</span> : null}
         </span>
       </MascotSays>
       ) : null}
@@ -337,6 +348,7 @@ export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exerci
 /** "Which one is りんご?": pick the picture (keys 1–4). */
 export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "picture" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.prompt} — ${x.meanings[x.answer]}` });
   }, [picked, x, onAnswer]);
@@ -361,7 +373,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />
-          <span className="jp text-2xl">{x.prompt}</span>
+          <span className="jp text-2xl">{show(x.prompt)}</span>
         </span>
       </MascotSays>
       <ul className="grid grid-cols-2 gap-3">
@@ -396,6 +408,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
 export const MATCH_SLIPS = 3;
 
 export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" }>; onDone: (right: boolean) => void }) {
+  const show = useShow();
   const right = useMemo(() => [...x.pairs].sort((a, b) => a.en.localeCompare(b.en)), [x.pairs]);
   const [left, setLeft] = useState<number | null>(null);
   const [rightPick, setRightPick] = useState<number | null>(null);
@@ -459,7 +472,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                 }}
                 className={`jp ${cell(found.has(p.en), left === i, miss?.l === i)}`}
               >
-                {p.ja}
+                {show(p.ja)}
               </button>
             </li>
           ))}
@@ -486,6 +499,7 @@ const TILE =
 
 /** Build the sentence from word tiles: tap a tile to move it in or out, or drag it to any place in the line. */
 export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exercise, { kind: "build" }>; checked: boolean; onAnswer: (a: Answer) => void; isRight: (chosen: string[]) => boolean }) {
+  const show = useShow();
   // Tiles by index, so two equal tiles stay two.
   const [chosen, setChosen] = useState<number[]>([]);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -614,7 +628,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
               {...handlers(i, "answer")}
               className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
             >
-              {x.tiles[i]}
+              {show(x.tiles[i])}
             </button>
           ),
         )}
@@ -624,7 +638,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
           const used = chosen.includes(i) || (lifted === i && drag?.from === "bank");
           return used && !(lifted === i && drag?.from === "bank") ? (
             <span key={i} aria-hidden className="jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent">
-              {t}
+              {show(t)}
             </span>
           ) : (
             <button
@@ -634,7 +648,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
               {...handlers(i, "bank")}
               className={lifted === i ? "jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent" : `${TILE} cursor-grab active:cursor-grabbing`}
             >
-              {t}
+              {show(t)}
             </button>
           );
         })}
@@ -648,7 +662,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
                 className={`${TILE} pointer-events-none fixed z-50 m-0 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
                 style={{ left: drag.x - drag.dx, top: drag.y - drag.dy, transform: "scale(1.05)" }}
               >
-                {x.tiles[drag.tile]}
+                {show(x.tiles[drag.tile])}
               </span>
             </span>,
             document.body,
@@ -711,6 +725,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 /** A picture and a sentence: true or not? */
 export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "truefalse" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<boolean | null>(null);
+  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct });
   }, [picked, x, onAnswer]);
@@ -735,7 +750,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
         <img src={x.picture} alt="" width={160} height={160} className="size-32 object-contain sm:size-40" />
         <div className="flex items-center gap-3">
           <SpeakButton text={x.say} />
-          <span className="jp text-2xl">{x.statement}</span>
+          <span className="jp text-2xl">{show(x.statement)}</span>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -761,6 +776,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
 
 /** Turn two cards at a time to find the pairs. A few misses are fine; many count as a slip. */
 export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory" }>; onDone: (right: boolean) => void }) {
+  const show = useShow();
   const cards = useMemo(() => {
     const all = x.pairs.flatMap((p, i) => [
       { pair: i, side: "ja" as const, text: p.ja },
@@ -827,7 +843,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
                     // eslint-disable-next-line @next/next/no-img-element -- small static picture
                     <img src={c.picture} alt="" width={56} height={56} className="size-10 object-contain" />
                   ) : null}
-                  <span className={c.side === "ja" ? "jp text-lg font-bold leading-tight" : "text-xs font-bold leading-tight"}>{c.text}</span>
+                  <span className={c.side === "ja" ? "jp text-lg font-bold leading-tight" : "text-xs font-bold leading-tight"}>{c.side === "ja" ? show(c.text) : c.text}</span>
                 </span>
               </button>
             </li>
@@ -906,6 +922,7 @@ const recognizerClass = () =>
 /** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
  * without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
+  const show = useShow();
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
@@ -993,7 +1010,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
           <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
         ) : null}
-        <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{item.text}</p>
+        <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{show(item.text)}</p>
         <p className="font-semibold text-stone-500">{item.en}</p>
         <SpeakButton text={item.text} />
       </div>
@@ -1033,6 +1050,42 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
         <button type="button" onClick={onSkip} className="mx-auto block text-sm font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
           Can&apos;t speak now
         </button>
+      ) : null}
+    </div>
+  );
+}
+
+/** A new kana: big, with its sound in romaji, a note and example words (tap to hear). */
+export function KanaView({ x }: { x: Extract<Exercise, { kind: "kana" }> }) {
+  const show = useShow();
+  useEffect(() => {
+    if (!x.rule) speak(x.char);
+  }, [x.char, x.rule]);
+  return (
+    <div className="space-y-6">
+      <p className="inline-flex items-center gap-1.5 rounded-xl bg-sky-100 px-3 py-1 text-sm font-extrabold tracking-wide text-sky-700 uppercase">
+        <Sparkles className="size-4" aria-hidden /> {x.rule ? "New rule" : "New letter"}
+      </p>
+      <div className={`flex flex-col items-center gap-3 rounded-[2rem] p-8 ${CARD}`}>
+        <button type="button" onClick={() => !x.rule && speak(x.char)} className="jp text-8xl leading-none font-bold text-stone-800" aria-label={`Listen to ${x.char}`}>
+          {x.char}
+        </button>
+        {x.romaji ? <p className="text-3xl font-black tracking-wide text-sky-600">{x.romaji}</p> : null}
+        {!x.rule ? <SpeakButton text={x.char} /> : null}
+      </div>
+      {x.note ? <p className="rounded-2xl bg-amber-50 px-4 py-3 text-[15px] leading-relaxed font-semibold text-amber-900 ring-1 ring-amber-200/70">{x.note}</p> : null}
+      {x.examples.length ? (
+        <ul className="grid grid-cols-2 gap-2">
+          {x.examples.map((e) => (
+            <li key={e.kana}>
+              <button type="button" onClick={() => speak(e.kana)} className={`w-full rounded-2xl px-3 py-2.5 text-left transition hover:-translate-y-px ${CARD}`}>
+                <span className="jp block text-2xl">{show(e.kana)}</span>
+                <span className="block text-sm font-bold text-sky-600">{e.romaji}</span>
+                <span className="block text-xs font-semibold text-stone-500">{e.en}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       ) : null}
     </div>
   );

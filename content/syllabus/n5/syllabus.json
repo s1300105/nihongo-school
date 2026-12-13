@@ -8,8 +8,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 1,
-   "sceneEn": "Riverbank",
-   "sceneJa": "川辺で河童に会う",
+   "sceneEn": "Kappa's hut",
+   "sceneJa": "河童の小屋で河童に会う",
    "canDo": "Say hello and say who you are",
    "items": [
     {
@@ -133,8 +133,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 2,
-   "sceneEn": "Stepping stones",
-   "sceneJa": "飛び石で名前を聞く",
+   "sceneEn": "The little shrine",
+   "sceneJa": "小さな祠で名前を聞く",
    "canDo": "Ask someone's name and answer yes or no",
    "items": [
     {
@@ -273,8 +273,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 3,
-   "sceneEn": "Kappa's hut",
-   "sceneJa": "河童の小屋",
+   "sceneEn": "The little bridge",
+   "sceneJa": "小橋で朝と夜のあいさつ",
    "canDo": "Greet at different times of day",
    "items": [
     {
@@ -407,8 +407,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 4,
-   "sceneEn": "Village path",
-   "sceneJa": "村の道で自己紹介",
+   "sceneEn": "The stepping stones",
+   "sceneJa": "飛び石で自己紹介",
    "canDo": "Say where you are from and what you do",
    "items": [
     {
@@ -543,8 +543,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 5,
-   "sceneEn": "Reed bed",
-   "sceneJa": "葦の原で数える",
+   "sceneEn": "The waterfall",
+   "sceneJa": "滝のそばで数える",
    "canDo": "Count from one to five and thank someone",
    "items": [
     {
@@ -716,8 +716,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 6,
-   "sceneEn": "Fishing rocks",
-   "sceneJa": "釣り岩で番号を言う",
+   "sceneEn": "The bamboo path",
+   "sceneJa": "竹の小道で番号を言う",
    "canDo": "Count to ten and say numbers",
    "items": [
     {
@@ -906,8 +906,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 7,
-   "sceneEn": "Lantern lane",
-   "sceneJa": "灯りの小道で言葉を聞く",
+   "sceneEn": "The cucumber patch",
+   "sceneJa": "きゅうり畑で言葉を聞く",
    "canDo": "Say which languages you speak",
    "items": [
     {
@@ -1084,8 +1084,8 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 8,
-   "sceneEn": "Old willow",
-   "sceneJa": "柳の下で年を聞く",
+   "sceneEn": "The farmhouse",
+   "sceneJa": "農家で年を聞く",
    "canDo": "Ask and say age and where someone is from",
    "items": [
     {
@@ -1272,7 +1272,7 @@
    "townEn": "Kappa's Pond",
    "map": "n5-pond",
    "number": 9,
-   "sceneEn": "Village gate",
+   "sceneEn": "The village gate",
    "sceneJa": "村の門で別れのあいさつ",
    "canDo": "Apologise, thank and say goodbye politely",
    "items": [

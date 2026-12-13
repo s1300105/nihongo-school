@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Lightbulb, ListChecks, TriangleAlert, Volume2, X } from "lucide-react";
+import { useShow, useShowMixed } from "@/components/play/script";
 import { speak } from "@/components/play/sound";
 import { Glossed } from "@/components/word-card";
 
@@ -15,6 +16,8 @@ const SECTION = "text-xs font-extrabold tracking-[0.12em] uppercase";
 
 /** A grammar point explained in full: how to make it, what to know, examples and mistakes to avoid. */
 export function GrammarDetail({ d }: { d: GrammarDetailView }) {
+  const show = useShow();
+  const mixed = useShowMixed();
   return (
     <div className="space-y-5">
       {d.form.length ? (
@@ -23,7 +26,7 @@ export function GrammarDetail({ d }: { d: GrammarDetailView }) {
           <ul className="space-y-1.5">
             {d.form.map((f) => (
               <li key={f} className="jp rounded-xl bg-violet-50 px-3 py-2 text-[17px] font-bold text-violet-900 ring-1 ring-violet-200/70">
-                {f}
+                {mixed(f)}
               </li>
             ))}
           </ul>
@@ -38,7 +41,7 @@ export function GrammarDetail({ d }: { d: GrammarDetailView }) {
             {d.points.map((p) => (
               <li key={p} className="flex gap-2 text-[15px] leading-relaxed font-semibold text-stone-700">
                 <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-400" />
-                <span>{p}</span>
+                <span>{mixed(p)}</span>
               </li>
             ))}
           </ul>
@@ -77,13 +80,13 @@ export function GrammarDetail({ d }: { d: GrammarDetailView }) {
               <li key={m.wrong} className="rounded-2xl bg-rose-50/60 p-3 ring-1 ring-rose-200/70">
                 <p className="jp flex items-center gap-2 text-[17px] text-rose-700/80 line-through decoration-rose-400/70">
                   <X className="size-4 shrink-0 text-rose-500" strokeWidth={3} aria-hidden />
-                  {m.wrong}
+                  {show(m.wrong)}
                 </p>
                 <p className="jp flex items-center gap-2 text-[17px] font-bold text-emerald-700">
                   <Check className="size-4 shrink-0 text-emerald-500" strokeWidth={3} aria-hidden />
-                  {m.right}
+                  {show(m.right)}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-stone-600">{m.why}</p>
+                <p className="mt-1 text-sm font-semibold text-stone-600">{mixed(m.why)}</p>
               </li>
             ))}
           </ul>

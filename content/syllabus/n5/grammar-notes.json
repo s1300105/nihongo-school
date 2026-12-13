@@ -569,5 +569,297 @@
         "Use を for the thing you eat, drink or buy."
       ]
     ]
+  },
+  "G01": {
+    "form": [
+      "Noun ＋ は ＋ Noun ＋ です"
+    ],
+    "points": [
+      "は marks what you are talking about (the topic). Here it is read wa, not ha.",
+      "です is the polite \"is / am / are\". It does not change for I, you or they.",
+      "When it is clear who you mean, leave out 私は: こんにちは、かっぱです。",
+      "Japanese has no \"a\" or \"the\": 私はかっぱです is \"I am Kappa\" or \"I am a kappa\"."
+    ],
+    "examples": [
+      [
+        "私はかっぱです。",
+        "I'm Kappa.",
+        ""
+      ],
+      [
+        "私はたぬきです。",
+        "I'm Tanuki.",
+        ""
+      ],
+      [
+        "私はきつねです。",
+        "I'm Kitsune.",
+        ""
+      ],
+      [
+        "はじめまして、私はてんぐです。",
+        "Nice to meet you, I'm Tengu.",
+        ""
+      ],
+      [
+        "こんにちは、かっぱです。",
+        "Hello, I'm Kappa.",
+        "私は left out"
+      ]
+    ],
+    "mistakes": [
+      [
+        "私かっぱです。",
+        "私はかっぱです。",
+        "Keep は: it shows what you are talking about."
+      ],
+      [
+        "私はかっぱ。",
+        "私はかっぱです。",
+        "End with です: it is the polite way to speak."
+      ]
+    ]
+  },
+  "G03": {
+    "form": [
+      "Sentence ＋ か"
+    ],
+    "points": [
+      "Add か at the end and the sentence becomes a question. The word order does not change.",
+      "In speech your voice goes up a little on か.",
+      "Japanese often writes a question with 。, not ？.",
+      "そうですか (falling voice) means \"I see\" — not a real question."
+    ],
+    "examples": [
+      [
+        "かっぱさんですか。",
+        "Are you Mr. Kappa?",
+        ""
+      ],
+      [
+        "名前はたぬきですか。",
+        "Is your name Tanuki?",
+        ""
+      ],
+      [
+        "きつねさんですか。",
+        "Are you Kitsune?",
+        ""
+      ],
+      [
+        "そうですか。",
+        "I see.",
+        "not a question"
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんか。",
+        "かっぱさんですか。",
+        "Polite questions end in ですか."
+      ]
+    ]
+  },
+  "G04": {
+    "form": [
+      "はい、そうです。",
+      "いいえ、＋ the right answer"
+    ],
+    "points": [
+      "はい means yes; はい、そうです is \"Yes, that's right.\"",
+      "いいえ means no. Then say what is right: いいえ、きつねです (No, I'm Kitsune).",
+      "ちがいます (\"that's wrong\") is another way to say no — you will meet it later.",
+      "はい also means \"I'm listening\" or \"here you are\"."
+    ],
+    "examples": [
+      [
+        "はい、そうです。",
+        "Yes, that's right.",
+        ""
+      ],
+      [
+        "いいえ、きつねです。",
+        "No, I'm Kitsune.",
+        ""
+      ],
+      [
+        "はい、名前はたぬきです。",
+        "Yes, my name is Tanuki.",
+        ""
+      ],
+      [
+        "いいえ、私はてんぐです。",
+        "No, I'm Tengu.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "いいえ、そうです。",
+        "はい、そうです。",
+        "そうです agrees, so it goes with はい."
+      ]
+    ]
+  },
+  "G05": {
+    "form": [
+      "Owner ＋ の ＋ Thing"
+    ],
+    "points": [
+      "の joins two nouns like 's or \"of\": 私の名前 (my name).",
+      "The owner comes first, the thing second: かっぱさんの名前 (Kappa's name).",
+      "の can also say what kind: 日本の学生 (a student in Japan) — coming soon.",
+      "You can chain them: 私の友達の名前 (my friend's name)."
+    ],
+    "examples": [
+      [
+        "私の名前はかっぱです。",
+        "My name is Kappa.",
+        ""
+      ],
+      [
+        "たぬきさんの名前はたぬきです。",
+        "Tanuki's name is Tanuki.",
+        ""
+      ],
+      [
+        "きつねさんの名前はきつねですか。",
+        "Is Kitsune's name Kitsune?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "名前の私はかっぱです。",
+        "私の名前はかっぱです。",
+        "The owner comes first: 私の名前 = my name."
+      ]
+    ]
+  },
+  "G02": {
+    "form": [
+      "Noun ＋ じゃないです"
+    ],
+    "points": [
+      "じゃないです means \"is not\". It goes where です would go.",
+      "Answer no with いいえ、〜じゃないです: いいえ、学生じゃないです.",
+      "ではありません means the same and is more formal (later).",
+      "じゃない without です is the casual way, for friends."
+    ],
+    "examples": [
+      [
+        "私は先生じゃないです。",
+        "I'm not a teacher.",
+        ""
+      ],
+      [
+        "たぬきさんは学生じゃないです。",
+        "Tanuki is not a student.",
+        ""
+      ],
+      [
+        "私の国は日本じゃないです。",
+        "My country is not Japan.",
+        ""
+      ],
+      [
+        "いいえ、学生じゃないです。",
+        "No, I'm not a student.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は先生ですじゃない。",
+        "私は先生じゃないです。",
+        "じゃないです takes the place of です."
+      ]
+    ]
+  },
+  "G06": {
+    "form": [
+      "Noun ＋ も ＋ …"
+    ],
+    "points": [
+      "も means \"too, also\". It comes right after the thing that is \"also\".",
+      "も takes the place of は (and of が): not はも.",
+      "With じゃないです it means \"not … either\": 私も日本人じゃないです.",
+      "も can stand after any noun: きつねさんも先生ですか (Is Kitsune a teacher too?)."
+    ],
+    "examples": [
+      [
+        "私も学生です。",
+        "I'm a student too.",
+        ""
+      ],
+      [
+        "たぬきさんも日本人です。",
+        "Tanuki is Japanese too.",
+        ""
+      ],
+      [
+        "きつねさんも先生ですか。",
+        "Is Kitsune a teacher too?",
+        ""
+      ],
+      [
+        "私も日本人じゃないです。",
+        "I'm not Japanese either.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "私はも学生です。",
+        "私も学生です。",
+        "も takes the place of は; don't use both."
+      ]
+    ]
+  },
+  "G10": {
+    "form": [
+      "… は ＋ 何 ＋ ですか",
+      "… は ＋ 誰 ＋ ですか"
+    ],
+    "points": [
+      "何 (what) and 誰 (who) go where the answer will go: 名前は何ですか → 名前はかっぱです.",
+      "何 is read なん before です, の or 語 (何ですか, 何語) and なに elsewhere.",
+      "Keep か at the end: it is still a question.",
+      "誰の means \"whose\": 誰の名前ですか (Whose name is it?)."
+    ],
+    "examples": [
+      [
+        "あなたの名前は何ですか。",
+        "What is your name?",
+        ""
+      ],
+      [
+        "先生は誰ですか。",
+        "Who is the teacher?",
+        ""
+      ],
+      [
+        "何語ですか。",
+        "Which language is it?",
+        "なんご"
+      ],
+      [
+        "あなたは誰ですか。",
+        "Who are you?",
+        ""
+      ],
+      [
+        "誰の名前ですか。",
+        "Whose name is it?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "何はあなたの名前ですか。",
+        "あなたの名前は何ですか。",
+        "Put 何 where the answer goes, not first with は."
+      ]
+    ]
   }
 }

@@ -1,0 +1,52 @@
+{
+  "kana": {
+  },
+  "read": [
+    ["あさ", "morning"],
+    ["いす", "chair"],
+    ["かさ", "umbrella"],
+    ["すし", "sushi"],
+    ["した", "below"],
+    ["つくえ", "desk"],
+    ["とけい", "clock"],
+    ["くつ", "shoes"]
+  ],
+  "words": {
+    "名前": ["name", "名前はかっぱです。", "My name is Kappa."],
+    "〜さん": ["Mr./Ms. (after someone's name, never your own)", "かっぱさんですか。", "Are you Mr. Kappa?"],
+    "はい": ["yes", "はい、そうです。", "Yes, that's right."],
+    "いいえ": ["no", "いいえ、たぬきです。", "No, I'm Tanuki."],
+    "そう": ["so, that way (そうです: that's right)", "はい、そうです。", "Yes, that's right."]
+  },
+  "grammar": {
+    "G03": {"explain": "Put か at the end to make a question: かっぱさんですか (Are you Mr. Kappa?). The order of the words stays the same.", "examples": [["かっぱさんですか。", "Are you Mr. Kappa?"], ["名前はたぬきですか。", "Is your name Tanuki?"]]},
+    "G04": {"explain": "Answer yes with はい、そうです (Yes, that's right). Answer no with いいえ and the right thing: いいえ、きつねです (No, I'm Kitsune).", "examples": [["はい、そうです。", "Yes, that's right."], ["いいえ、たぬきです。", "No, I'm Tanuki."]]}
+  },
+  "sentences": [
+    ["かっぱさんですか。", "Are you Mr. Kappa?"],
+    ["はい、そうです。", "Yes, that's right."],
+    ["たぬきさんですか。", "Are you Tanuki?"],
+    ["いいえ、きつねです。", "No, I'm Kitsune."],
+    ["名前はかっぱです。", "My name is Kappa."],
+    ["名前はたぬきですか。", "Is your name Tanuki?"],
+    ["はい、名前はたぬきです。", "Yes, my name is Tanuki."],
+    ["いいえ、名前はてんぐです。", "No, my name is Tengu."],
+    ["てんぐさんですか。", "Are you Tengu?"],
+    ["そうですか。", "I see. / Is that so?"],
+    ["はい、私はきつねです。", "Yes, I'm Kitsune."],
+    ["いいえ、私はてんぐです。", "No, I'm Tengu."],
+    ["きつねさんですか。はい、そうです。", "Are you Kitsune? Yes, I am."]
+  ],
+  "dialogue": [
+    ["you", "こんにちは。かっぱさんですか。", "Hello. Are you Mr. Kappa?"],
+    ["kappa", "はい、そうです。", "Yes, I am."],
+    ["you", "たぬきさんですか。", "(to another) Are you Tanuki?"],
+    ["kitsune", "いいえ、きつねです。", "No, I'm Kitsune."],
+    ["you", "そうですか。名前はきつねですか。", "I see. Your name is Kitsune?"],
+    ["kitsune", "はい、そうです。よろしくおねがいします。", "Yes. Nice to meet you."]
+  ],
+  "questions": [
+    ["Is the second person Tanuki?", "No, it's Kitsune", "Yes, it's Tanuki", "No, it's Kappa"],
+    ["How does Kappa answer?", "Yes, that's right", "No", "Good night"]
+  ]
+}

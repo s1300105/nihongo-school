@@ -23,7 +23,7 @@
  * AZURE_SPEECH_KEY / SUPABASE_SECRET_KEY to send them yourself elsewhere.
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
+import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 const RANK = "n5";
@@ -114,7 +114,7 @@ async function main() {
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number);
     if (!place) continue;
-    const { errors, built: b } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes });
+    const { errors, built: b } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, kanaBefore: kanaBefore(places, place.seq) });
     if (errors.length) throw new Error(`${town}-${number} has problems; run scripts/syllabus-content.ts`);
     built.push(b);
   }

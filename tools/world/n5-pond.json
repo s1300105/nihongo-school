@@ -27,11 +27,13 @@
   "places": [
     {"town": "home", "name": "Kappa's hut", "at": [-26, 17.5]},
     {"town": "home", "name": "The little shrine", "at": [-18, 17.6]},
+    {"town": "home", "name": "The little bridge", "at": [-11.9, 12.4]},
     {"town": "falls", "name": "The stepping stones", "at": [-11, 1]},
     {"town": "falls", "name": "The waterfall", "at": [-14, -12]},
     {"town": "falls", "name": "The bamboo path", "at": [-1, -19.5]},
     {"town": "fields", "name": "The cucumber patch", "at": [12, -4]},
-    {"town": "fields", "name": "The farmhouse", "at": [30, 3.5]}
+    {"town": "fields", "name": "The farmhouse", "at": [30, 3.5]},
+    {"town": "fields", "name": "The village gate", "at": [39.5, 2.2]}
   ],
   "exit": {"name": "To Tanuki's Market", "next": "Tanuki's Market", "at": [44, 2]},
   "zones": [

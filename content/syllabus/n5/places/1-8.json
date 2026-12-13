@@ -1,0 +1,47 @@
+{
+  "kana": {
+  },
+  "read": [["トマト", "tomato"], ["メロン", "melon"], ["ホテル", "hotel"], ["ミルク", "milk"], ["カメラ", "camera"], ["アメリカ", "America"], ["マスク", "mask"], ["メモ", "memo"], ["アニメ", "anime"]],
+  "words": {
+    "外国人": ["foreigner, a person from another country", "私は外国人です。", "I'm a foreigner."],
+    "外国": ["a foreign country", "先生は外国の人です。", "The teacher is from abroad."],
+    "留学生": ["an overseas (exchange) student", "友達は留学生です。", "My friend is an exchange student."],
+    "〜歳": ["~ years old", "私は十歳です。", "I'm ten (years old)."],
+    "いくつ": ["how many; how old (いくつですか: how old are you?)", "あなたはいくつですか。", "How old are you?"],
+    "友達": ["friend", "友達は留学生です。", "My friend is an exchange student."],
+    "大使館": ["embassy", "大使館の人です。", "He's from the embassy."]
+  },
+  "grammar": {
+  },
+  "sentences": [
+    ["私は外国人です。", "I'm a foreigner."],
+    ["あなたは外国人ですか。", "Are you from another country?"],
+    ["いいえ、私は外国人じゃないです。", "No, I'm not a foreigner."],
+    ["友達は留学生です。", "My friend is an exchange student."],
+    ["私も留学生です。", "I'm an exchange student too."],
+    ["留学生の友達は外国人です。", "My exchange-student friend is a foreigner."],
+    ["あなたはいくつですか。", "How old are you?"],
+    ["私は十歳です。", "I'm ten."],
+    ["友達はいくつですか。", "How old is your friend?"],
+    ["友達は八歳です。", "My friend is eight."],
+    ["友達の国は外国です。", "My friend's country is abroad."],
+    ["先生は外国の人です。", "The teacher is from abroad."],
+    ["外国の先生ですか。", "A teacher from abroad?"],
+    ["大使館の人です。", "He's from the embassy."],
+    ["かっぱさんの友達はたぬきさんです。", "Kappa's friend is Tanuki."],
+    ["たぬきさんは九歳です。", "Tanuki is nine."],
+    ["きつねさんはいくつですか。", "How old is Kitsune?"]
+  ],
+  "dialogue": [
+    ["you", "あなたは留学生ですか。", "Are you an exchange student?"],
+    ["kitsune", "はい、留学生です。外国人です。", "Yes, I'm an exchange student. I'm from abroad."],
+    ["you", "いくつですか。", "How old are you?"],
+    ["kitsune", "十歳です。あなたは？", "I'm ten. And you?"],
+    ["you", "私も十歳です。", "I'm ten too."],
+    ["kitsune", "よろしくおねがいします、友達。", "Nice to meet you, friend."]
+  ],
+  "questions": [
+    ["What is Kitsune?", "An exchange student", "A teacher", "Japanese"],
+    ["How old is Kitsune?", "Ten", "Eight", "Nine"]
+  ]
+}

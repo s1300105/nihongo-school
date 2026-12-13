@@ -1,0 +1,42 @@
+{
+  "kana": {
+  },
+  "read": [["アイス", "ice cream"], ["ココア", "cocoa"], ["キウイ", "kiwi"], ["スイス", "Switzerland"], ["カカオ", "cacao"], ["イカ", "squid"], ["カキ", "oyster"]],
+  "words": {
+    "六": ["six", "六、七、八、九、十。", "Six, seven, eight, nine, ten."],
+    "七": ["seven (also read しち)", "私の番号は七です。", "My number is seven."],
+    "八": ["eight", "いいえ、八です。", "No, it's eight."],
+    "九": ["nine (also read く)", "先生の番号は九ですか。", "Is the teacher's number nine?"],
+    "十": ["ten", "十、九、八、七、六。", "Ten, nine, eight, seven, six."],
+    "ゼロ": ["zero", "ゼロ、一、二、三。", "Zero, one, two, three."],
+    "番号": ["number (a phone or ticket number)", "私の番号は七です。", "My number is seven."],
+    "零": ["zero (written; read れい)", "ゼロは零です。", "Zero is 零."]
+  },
+  "grammar": {
+  },
+  "sentences": [
+    ["六、七、八、九、十。", "Six, seven, eight, nine, ten."],
+    ["私の番号は七です。", "My number is seven."],
+    ["先生の番号は九ですか。", "Is the teacher's number nine?"],
+    ["いいえ、八です。", "No, it's eight."],
+    ["番号はゼロ、六、十です。", "The number is zero, six, ten."],
+    ["たぬきさんの番号は六ですか。", "Is Tanuki's number six?"],
+    ["はい、六です。", "Yes, it's six."],
+    ["十、九、八、七、六。", "Ten, nine, eight, seven, six."],
+    ["ゼロは零です。", "Zero is 零."],
+    ["ゼロ、一、二、三。", "Zero, one, two, three."],
+    ["きつねさんの番号はゼロ、十、八です。", "Kitsune's number is zero, ten, eight."],
+    ["七、八、九。", "Seven, eight, nine."]
+  ],
+  "dialogue": [
+    ["kappa", "私の番号は七です。", "My number is seven."],
+    ["you", "そうですか。私の番号は九です。", "I see. My number is nine."],
+    ["tanuki", "私の番号はゼロ、八です。", "My number is zero, eight."],
+    ["kappa", "ゼロ、八ですか。", "Zero, eight?"],
+    ["tanuki", "はい、そうです。", "Yes, that's right."]
+  ],
+  "questions": [
+    ["What is Kappa's number?", "Seven", "Nine", "Eight"],
+    ["What is your number?", "Nine", "Seven", "Zero"]
+  ]
+}

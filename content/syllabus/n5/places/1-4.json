@@ -1,0 +1,57 @@
+{
+  "kana": {
+    "は・へ・を": {"note": "As particles, は is read wa and へ is read e (を, coming next, is read o). Everywhere else they keep their own sound: はな (hana).", "examples": [["そこは", "as for there", "soko wa"], ["いえへ", "to the house", "ie e"], ["うみへ", "to the sea", "umi e"]]}
+  },
+  "read": [
+    ["やま", "mountain"],
+    ["ゆき", "snow"],
+    ["みみ", "ear"],
+    ["むし", "bug"],
+    ["もも", "peach"],
+    ["ゆめ", "dream"],
+    ["まめ", "bean"],
+    ["うみ", "sea"]
+  ],
+  "words": {
+    "日本": ["Japan", "私は日本の学生です。", "I'm a student in Japan."],
+    "〜人": ["a person from ~ (日本人: a Japanese person)", "私は日本人です。", "I'm Japanese."],
+    "人": ["person", "かっぱさんは日本の人です。", "Kappa is a person from Japan."],
+    "国": ["country", "私の国は日本です。", "My country is Japan."],
+    "学生": ["student", "私は学生です。", "I'm a student."],
+    "先生": ["teacher (also a polite way to call one)", "かっぱさんは先生です。", "Kappa is a teacher."]
+  },
+  "grammar": {
+    "G02": {"explain": "じゃないです means \"is not\": 私は先生じゃないです (I am not a teacher). Put it where です would go.", "examples": [["私は先生じゃないです。", "I'm not a teacher."], ["たぬきさんは学生じゃないです。", "Tanuki is not a student."]]}
+  },
+  "sentences": [
+    ["私は日本人です。", "I'm Japanese."],
+    ["私の国は日本です。", "My country is Japan."],
+    ["かっぱさんは日本の人です。", "Kappa is a person from Japan."],
+    ["私は学生です。", "I'm a student."],
+    ["かっぱさんは先生です。", "Kappa is a teacher."],
+    ["私は先生じゃないです。", "I'm not a teacher."],
+    ["たぬきさんは学生じゃないです。", "Tanuki is not a student."],
+    ["先生は日本人ですか。", "Is the teacher Japanese?"],
+    ["はい、先生は日本人です。", "Yes, the teacher is Japanese."],
+    ["きつねさんは学生ですか。", "Is Kitsune a student?"],
+    ["いいえ、学生じゃないです。先生です。", "No, not a student. A teacher."],
+    ["国は日本ですか。", "Is your country Japan?"],
+    ["私の国は日本じゃないです。", "My country is not Japan."],
+    ["てんぐさんは先生の人ですか。", "Is Tengu the teacher's person (friend)?"],
+    ["私は日本の学生です。", "I'm a student in Japan."],
+    ["先生は日本の人ですか。", "Is the teacher a person from Japan?"],
+    ["てんぐさんは日本の人じゃないです。", "Tengu is not a person from Japan."]
+  ],
+  "dialogue": [
+    ["kappa", "はじめまして。私はかっぱです。先生です。", "Nice to meet you. I'm Kappa. I'm a teacher."],
+    ["you", "はじめまして。私は学生です。", "Nice to meet you. I'm a student."],
+    ["kappa", "国は日本ですか。", "Is your country Japan?"],
+    ["you", "いいえ、日本じゃないです。", "No, it's not Japan."],
+    ["kappa", "そうですか。私は日本人です。", "I see. I'm Japanese."],
+    ["you", "よろしくおねがいします、先生。", "Nice to meet you, teacher."]
+  ],
+  "questions": [
+    ["What is Kappa?", "A teacher", "A student", "A shopkeeper"],
+    ["Is your country Japan?", "No", "Yes", "You don't say"]
+  ]
+}

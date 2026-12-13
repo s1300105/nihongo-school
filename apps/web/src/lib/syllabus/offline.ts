@@ -3,14 +3,14 @@
  * content/syllabus/<rank>/syllabus.json (written by tools/syllabus/check_n5.py --write), words from
  * data/levels/vocab.csv, and kuromoji. Node only (reads files).
  */
-import type { GrammarDetail, WordNote } from "./content";
+import type { GrammarDetail, PlaceItem, WordNote } from "./content";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import kuromoji, { type IpadicFeatures, type Tokenizer } from "kuromoji";
 import { analyze, type Token, type VocabEntry } from "@/lib/levels/analyze";
-import { toTiles } from "@/lib/lesson/tiles";
+import { toTiles, toTileReadings } from "@/lib/lesson/tiles";
 import { checkSyllabus, tagText, type Syllabus, type SyllabusItem } from "./check";
 import type { PlaceFile, SyllabusPlace, Tagger } from "./content";
 
@@ -113,7 +113,7 @@ export async function offlineTagger(rank = "n5"): Promise<{ tag: Tagger; places:
   const tag: Tagger = async (text, seq) => {
     const tokens = toTokens(tk, text);
     const analysis = analyze(tokens, vocab, new Map(), "n5");
-    return { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens) };
+    return { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens), readings: toTileReadings(tokens) };
   };
   return { tag, places, syllabus };
 }
@@ -155,4 +155,9 @@ export function notesFor(rank: string): { notes: Record<string, WordNote>; gramm
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   };
   return { notes: read("word-notes.json"), grammarNotes: read("grammar-notes.json") };
+}
+
+/** The kana taught before a place (for what a kana place may show). */
+export function kanaBefore(places: SyllabusPlace[], seq: number): PlaceItem[] {
+  return places.filter((p) => p.seq < seq).flatMap((p) => p.items.filter((i) => i.kind === "kana"));
 }

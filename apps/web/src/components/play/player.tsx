@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider } from "@/components/word-card";
+import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
@@ -18,6 +19,7 @@ import {
   ComprehendView,
   FillView,
   IntroView,
+  KanaView,
   ListenView,
   MatchView,
   MemoryView,
@@ -44,6 +46,7 @@ export function Player({
   title = "Lesson complete!",
   onGraded,
   glossary = [],
+  gate = null,
 }: {
   exercises: Exercise[];
   finish: (correct: number, total: number) => Promise<Reward | { error: string }>;
@@ -51,6 +54,7 @@ export function Player({
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
+  gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
 }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -146,6 +150,7 @@ export function Player({
   }
 
   return (
+    <ScriptProvider gate={gate}>
     <GlossaryProvider entries={glossary}>
     <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]">
       {/* Top: quit, progress, sound */}
@@ -180,6 +185,8 @@ export function Player({
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
+          ) : x.kind === "kana" ? (
+            <KanaView x={x} />
           ) : x.kind === "story" ? (
             <StoryView x={x} />
           ) : x.kind === "tip" ? (
@@ -264,7 +271,9 @@ export function Player({
                 {!result.right && result.correct ? (
                   <p className="font-bold">
                     <span className="opacity-70">Answer: </span>
-                    <span className="jp">{result.correct}</span>
+                    <span className="jp">
+                      <Shown text={result.correct} />
+                    </span>
                   </p>
                 ) : null}
               </div>
@@ -325,5 +334,6 @@ export function Player({
       </span>
     </div>
     </GlossaryProvider>
+    </ScriptProvider>
   );
 }

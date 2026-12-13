@@ -8,6 +8,7 @@
 import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise, type Line, type Phrase } from "./build";
 import { wordForms } from "@/lib/glossary";
+import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { plain } from "./tiles";
 
@@ -129,7 +130,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
   };
   /** "How do you read this?" for a word written in kanji. */
+  // A place that teaches kana shows text by its reading (romaji for kana not learned yet): no exercise that cuts a
+  // sentence into parts or asks a kanji's reading.
+  const gated = (here.kana ?? []).length > 0;
   const readingOf = (w: BuiltWord): Exercise | null => {
+    if (gated) return null;
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
     const o = options(w.reading, known.filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
     if (o.options.length < 3) return null;
@@ -169,6 +174,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
 
   /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). */
   const fillOf = (s: BuiltSentence, want: "particle" | "word"): Exercise | null => {
+    if (gated) return null;
     const spots: { tile: string; at: number }[] = [];
     let at = 0;
     for (const t of s.tiles) {
@@ -224,6 +230,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   };
   /** The same sentence with a wrong particle: tap it. */
   const spotOf = (s: BuiltSentence): Exercise | null => {
+    if (gated) return null;
     const spots: { tile: string; at: number }[] = [];
     let at = 0;
     for (const t of s.tiles) {
@@ -307,6 +314,56 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
 
   const out: Exercise[] = [];
 
+  // 0. Kana (Kappa's Pond): review earlier kana, then each new kana shown and heard, matched with its romaji, and
+  // words read with the kana known so far.
+  if (gated) {
+    const all = [...earlier.flatMap((p) => p.content.kana ?? []), ...(here.kana ?? [])];
+    const knownKana = all.filter((k) => !here.kana!.includes(k) || lesson === 3 || k.lesson <= lesson);
+    const letters = knownKana.filter((k) => !k.rule);
+    const freshKana = lesson === 3 ? [] : here.kana!.filter((k) => k.lesson === lesson);
+    const known = knownFrom(knownKana.map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
+    const hearKana = (k: (typeof letters)[number]): Exercise => {
+      const others = shuffle(letters.filter((x) => x.script === k.script && x.label !== k.label), rand).slice(0, 3);
+      const all4 = shuffle([k, ...others], rand);
+      return { kind: "listen", say: k.label, options: all4.map((x) => x.label), answer: all4.indexOf(k), meaning: k.romaji };
+    };
+    const reviewKana = letters
+      .filter((k) => !freshKana.includes(k))
+      .sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5))
+      .slice(0, lesson === 3 ? 4 : 2);
+    for (const k of reviewKana) {
+      out.push(hearKana(k));
+      meet([k.code]);
+    }
+    for (const k of freshKana) {
+      if (firstTime) out.push({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] });
+      if (!k.rule) out.push(hearKana(k));
+      meet([k.code, k.code]);
+    }
+    // (one letter per sound: て and テ are both te, and a match needs each answer once)
+    const oneEach = (ks: typeof letters) => [...new Map(ks.map((k) => [k.romaji, k])).values()];
+    const toMatchKana = oneEach(freshKana.filter((k) => !k.rule).length >= 2 ? freshKana.filter((k) => !k.rule) : shuffle(letters, rand)).slice(0, 5);
+    if (toMatchKana.length >= 2) out.push({ kind: "match", pairs: shuffle(toMatchKana, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
+    // Then each new letter the other way round: see it, pick its sound (in a new order).
+    for (const k of shuffle(freshKana.filter((x) => !x.rule), rand)) {
+      const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
+      if (o.options.length >= 3)
+        out.push({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` });
+    }
+    // Read words written only in kana known now (and the examples of the rules just learned).
+    const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
+      canRead(r.kana, known),
+    );
+    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 5 : 4);
+    // Wrong options: the romaji of any reading word of the town so far (only romaji is shown, so nothing unread).
+    const romajiPool = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? [])].map((x) => x.romaji);
+    for (const r of pick) {
+      const o = options(r.romaji, [...readable.map((x) => x.romaji), ...romajiPool]);
+      if (o.options.length < 3) continue;
+      out.push({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` });
+    }
+  }
+
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
   const freshHere = new Set(here.words.filter((w) => lesson !== 3 && w.lesson === lesson).map((w) => w.code));
@@ -376,7 +433,10 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   }
 
   // 4. Match: this lesson's new words, or this place's words that need meeting most.
-  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code))).slice(0, 4);
+  // (each word and each meaning once: a match finds pairs by them)
+  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code)))
+    .filter((w, i, all) => all.findIndex((o) => o.meaning === w.meaning || o.label === w.label) === i)
+    .slice(0, 4);
   if (toMatch.length >= 2) {
     // Lesson 3 turns it into a memory game (cards face down).
     out.push(

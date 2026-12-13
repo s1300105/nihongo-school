@@ -2,13 +2,17 @@
 
 import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useGate, useShow, useShowMixed } from "@/components/play/script";
 import { speak, speakWord } from "@/components/play/sound";
+import { romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
 import { type GlossEntry, glossSegments, wordForms } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
  * history with it. Shared by lessons (tap a word), the dictionary and readings. */
 export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: boolean | null; onSave?: () => void }) {
+  const mixed = useShowMixed();
+  const gate = useGate();
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-4">
@@ -22,6 +26,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
             {entry.level ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-black text-emerald-700">{entry.level}</span> : null}
           </div>
           {entry.reading && entry.reading !== entry.label ? <p className="jp text-lg text-stone-500">{entry.reading}</p> : null}
+          {gate ? <p className="text-base font-semibold text-stone-400">{romajiOf(entry.reading || entry.label)}</p> : null}
           <p className="mt-1 text-lg font-extrabold text-stone-800">{entry.meaning}</p>
           {entry.pos ? <p className="mt-1 text-xs font-extrabold tracking-wide text-stone-400 uppercase">{posLabel(entry)}</p> : null}
         </div>
@@ -37,7 +42,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
       {entry.note ? (
         <p className="flex gap-2 rounded-2xl bg-amber-50 px-4 py-3 text-[15px] leading-relaxed font-semibold text-amber-900 ring-1 ring-amber-200/70">
           <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
-          <span>{entry.note}</span>
+          <span>{mixed(entry.note)}</span>
         </p>
       ) : null}
       <FormsTable entry={entry} />
@@ -203,7 +208,10 @@ export function GlossaryProvider({ entries, children }: { entries: GlossEntry[];
 /** Japanese text whose known words can be tapped (dotted underline). Plain text without a glossary around it. */
 export function Glossed({ text, className = "" }: { text: string; className?: string }) {
   const g = useContext(Glossary);
+  const gate = useGate();
+  const show = useShow();
   const segs = useMemo(() => (g ? glossSegments(text, g.entries) : [{ text }]), [g, text]);
+  if (gate) return <span className={className}>{show(text)}</span>;
   return (
     <span className={className}>
       {segs.map((s, i) =>

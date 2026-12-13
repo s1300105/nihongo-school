@@ -1,0 +1,57 @@
+{
+  "kana": {
+  },
+  "read": [
+    ["なつ", "summer"],
+    ["はな", "flower"],
+    ["ねこ", "cat"],
+    ["ふね", "boat"],
+    ["ほし", "star"],
+    ["ひと", "person"],
+    ["さかな", "fish"],
+    ["にく", "meat"]
+  ],
+  "words": {
+    "おはよう": ["good morning (to friends)", "おはよう、たぬきさん。", "Morning, Tanuki."],
+    "おはようございます": ["good morning (polite)", "おはようございます、かっぱさん。", "Good morning, Mr. Kappa."],
+    "こんばんは": ["good evening", "こんばんは、きつねさん。", "Good evening, Kitsune."],
+    "さようなら": ["goodbye", "さようなら、てんぐさん。", "Goodbye, Tengu."],
+    "おやすみなさい": ["good night (before sleeping)", "おやすみなさい、かっぱさん。", "Good night, Mr. Kappa."]
+  },
+  "grammar": {
+    "G05": {"explain": "の joins two nouns like 's or \"of\": 私の名前 (my name), かっぱさんの名前 (Kappa's name). The owner comes first.", "examples": [["私の名前はかっぱです。", "My name is Kappa."], ["たぬきさんの名前はたぬきです。", "Tanuki's name is Tanuki."]]}
+  },
+  "sentences": [
+    ["おはよう、たぬきさん。", "Morning, Tanuki."],
+    ["おはようございます、かっぱさん。", "Good morning, Mr. Kappa."],
+    ["おはようございます、きつねさん。", "Good morning, Kitsune."],
+    ["おはよう、てんぐさん。", "Morning, Tengu."],
+    ["おはよう、きつねさん。", "Morning, Kitsune."],
+    ["おはようございます、てんぐさん。", "Good morning, Tengu."],
+    ["こんばんは、きつねさん。", "Good evening, Kitsune."],
+    ["こんばんは、てんぐさん。", "Good evening, Tengu."],
+    ["こんばんは。私はかっぱです。", "Good evening. I'm Kappa."],
+    ["さようなら、てんぐさん。", "Goodbye, Tengu."],
+    ["さようなら、たぬきさん。", "Goodbye, Tanuki."],
+    ["はい、さようなら。", "Yes, goodbye."],
+    ["おやすみなさい、かっぱさん。", "Good night, Mr. Kappa."],
+    ["おやすみなさい、きつねさん。", "Good night, Kitsune."],
+    ["はい、おやすみなさい。", "Yes, good night."],
+    ["私の名前はかっぱです。", "My name is Kappa."],
+    ["たぬきさんの名前はたぬきです。", "Tanuki's name is Tanuki."],
+    ["きつねさんの名前はきつねですか。", "Is Kitsune's name Kitsune?"]
+  ],
+  "dialogue": [
+    ["you", "おはようございます、かっぱさん。", "Good morning, Mr. Kappa."],
+    ["kappa", "おはよう。", "Morning."],
+    ["tanuki", "こんばんは、かっぱさん。", "(in the evening) Good evening, Mr. Kappa."],
+    ["kappa", "こんばんは。たぬきさんの名前はたぬきですか。", "Good evening. Your name is Tanuki?"],
+    ["tanuki", "はい、私の名前はたぬきです。", "Yes, my name is Tanuki."],
+    ["you", "おやすみなさい、かっぱさん。", "Good night, Mr. Kappa."],
+    ["kappa", "おやすみなさい。", "Good night."]
+  ],
+  "questions": [
+    ["What do you say to Kappa in the morning?", "Good morning", "Good evening", "Goodbye"],
+    ["What is Tanuki's name?", "Tanuki", "Kappa", "Kitsune"]
+  ]
+}

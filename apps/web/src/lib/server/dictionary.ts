@@ -3,7 +3,7 @@ import type { Session } from "@/lib/auth";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
 import type { BuiltPlace } from "@/lib/syllabus/content";
-import { noteFields } from "./places";
+import { noteFields } from "@/lib/syllabus/gloss";
 
 type VocabRow = { surface: string; reading: string; lemma: string; pos: string | null; jlpt: number | null; meaning_en: string | null; frequency_rank: number | null };
 type ContentRow = { content: BuiltPlace; syllabus_places: { rank: string; scene_en: string; syllabus_towns: { name_en: string } | null } | null };

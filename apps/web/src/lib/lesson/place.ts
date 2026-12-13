@@ -7,6 +7,7 @@
  */
 import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise, type Line, type Phrase } from "./build";
+import { wordForms } from "@/lib/glossary";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { plain } from "./tiles";
 
@@ -84,7 +85,13 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     exampleJa: w.ja,
     exampleEn: w.en,
     ...(w.picture ? { picture: w.picture } : {}),
+    ...(polite(w) ? { polite: polite(w) } : {}),
   });
+  /** A verb's polite form, for its new-word card. */
+  function polite(w: BuiltWord) {
+    if (!(w.pos ?? "").startsWith("verb") && !w.group) return undefined;
+    return wordForms(w).find(([k]) => k === "Polite")?.[1];
+  }
   const options = (answer: string, pool: string[], n = 3) => {
     const others = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand).slice(0, n);
     const all = shuffle([answer, ...others], rand);

@@ -8,7 +8,16 @@
 import type { Voice } from "@/lib/speech";
 import { plain } from "./tiles";
 
-export type Phrase = { position: number; expression: string; reading: string; meaning: string; exampleJa: string; exampleEn: string; picture?: string };
+export type Phrase = {
+  position: number;
+  expression: string;
+  reading: string;
+  meaning: string;
+  exampleJa: string;
+  exampleEn: string;
+  picture?: string;
+  polite?: string; // a verb's polite form (買います for 買う): a verb is shown in its dictionary form, so the card says it
+};
 export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
 /** A sentence to build, with its tiles (from the server's tokenizer) and other accepted answers. */
 export type Sentence = { en: string; ja: string; tiles: string[]; accepted: string[]; position: number | null };

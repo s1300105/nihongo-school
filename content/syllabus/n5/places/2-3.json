@@ -17,7 +17,7 @@
     },
     "G13": {
       "explain": "Count things with 一つ, 二つ, 三つ, 四つ, 五つ. The number goes after を, just before ください: りんごを三つください. For small things you can also say a number and 個: 六個, 十個.",
-      "examples": [["りんごを三つください。", "Three apples, please."], ["みかんを十個ください。", "Ten mandarin oranges, please."]]
+      "examples": [["りんごを三つください。", "Three apples, please."], ["みかんを二つください。", "Two mandarin oranges, please."]]
     }
   },
   "sentences": [

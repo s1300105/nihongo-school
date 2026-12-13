@@ -102,6 +102,12 @@ export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
         ) : null}
       </div>
       <p className="text-xl font-extrabold text-stone-700">{p.meaning}</p>
+      {p.polite ? (
+        <p className="rounded-2xl bg-violet-50 px-4 py-3 text-[15px] font-semibold text-violet-900 ring-1 ring-violet-200/70">
+          <span className="jp font-bold">{p.expression}</span> is the dictionary form, as word cards show verbs. Politely you say{" "}
+          <span className="jp font-bold">{p.polite}</span>.
+        </p>
+      ) : null}
       <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
         <SpeakButton text={p.exampleJa} />
         <div>

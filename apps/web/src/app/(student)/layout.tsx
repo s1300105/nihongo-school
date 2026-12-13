@@ -15,7 +15,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
     { href: "/home", label: "Learn", icon: "home" },
     { href: "/practice", label: "Practice", icon: "practice", badge: due ?? 0 },
     { href: "/leagues", label: "Leagues", icon: "leagues" },
-    { href: "/shop", label: "Shop", icon: "shop" },
+    { href: "/vocabulary", label: "Words", icon: "words" },
     { href: "/profile", label: "Profile", icon: "account" },
   ];
   const staffHome = canOpen("studio", s.roles) ? "/studio" : canOpen("support", s.roles) ? "/support" : "/admin";

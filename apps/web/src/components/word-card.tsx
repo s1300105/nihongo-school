@@ -1,13 +1,14 @@
 "use client";
 
-import { BookOpen, Volume2, X } from "lucide-react";
+import { BookOpen, Bookmark, BookmarkCheck, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { speak, speakWord } from "@/components/play/sound";
+import { isSaved, setSaved } from "@/app/actions/words";
 import { type GlossEntry, glossSegments } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
  * history with it. Shared by lessons (tap a word), the dictionary and readings. */
-export function WordCard({ entry }: { entry: GlossEntry }) {
+export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: boolean | null; onSave?: () => void }) {
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-4">
@@ -42,6 +43,19 @@ export function WordCard({ entry }: { entry: GlossEntry }) {
           <span className="block text-sm font-semibold text-stone-500">{entry.example.en}</span>
         </button>
       ) : null}
+      {onSave ? (
+        <button
+          type="button"
+          onClick={onSave}
+          disabled={saved === null}
+          className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 font-extrabold transition disabled:opacity-60 ${
+            saved ? "bg-emerald-50 text-emerald-700 ring-2 ring-emerald-300" : "bg-white text-stone-700 ring-1 ring-stone-900/[0.1] hover:bg-stone-50"
+          }`}
+        >
+          {saved ? <BookmarkCheck className="size-5" aria-hidden /> : <Bookmark className="size-5" aria-hidden />}
+          {saved ? "In your word list" : "Save to your word list"}
+        </button>
+      ) : null}
       {entry.where || entry.seen ? (
         <p className="flex items-center gap-2 text-sm font-bold text-stone-500">
           <BookOpen className="size-4 text-emerald-600" aria-hidden />
@@ -65,6 +79,27 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [entry]);
+  // Whether the word is in the student's list (null while it is being looked up or saved).
+  const [saved, setSavedState] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!entry) return;
+    let live = true;
+    setSavedState(null);
+    isSaved(entry.label, entry.reading ?? "")
+      .then((v) => live && setSavedState(v))
+      .catch(() => live && setSavedState(false));
+    return () => {
+      live = false;
+    };
+  }, [entry]);
+  const toggle = () => {
+    if (!entry || saved === null) return;
+    const want = !saved;
+    setSavedState(null);
+    setSaved(entry, want)
+      .then((v) => setSavedState(v))
+      .catch(() => setSavedState(!want));
+  };
   if (!entry) return null;
   return (
     <div className="game fixed inset-0 z-[60] flex items-end justify-center bg-black/30 backdrop-blur-[2px] sm:items-center" onClick={onClose} role="dialog" aria-label={`About ${entry.label}`}>
@@ -76,7 +111,7 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-3 right-3 rounded-full p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
           <X className="size-5" aria-hidden />
         </button>
-        <WordCard entry={entry} />
+        <WordCard entry={entry} saved={saved} onSave={toggle} />
       </div>
     </div>
   );

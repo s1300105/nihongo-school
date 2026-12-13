@@ -13,12 +13,12 @@ import { play, speak, speakAll } from "./sound";
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
 export type Answer = { ready: boolean; right: boolean; correct: string };
 
-function SpeakButton({ text, size = "md", slow = false, voice }: { text: string; size?: "md" | "lg"; slow?: boolean; voice?: Voice }) {
+function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text: string; size?: "md" | "lg"; slow?: boolean; voice?: Voice; spoken?: string }) {
   const big = size === "lg";
   return (
     <button
       type="button"
-      onClick={() => speak(text, slow, voice)}
+      onClick={() => speak(text, slow, voice, spoken)}
       aria-label={slow ? "Listen slowly" : "Listen"}
       className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] transition hover:-translate-y-0.5 active:scale-95 ${big ? "size-24 rounded-[1.75rem]" : "size-11 rounded-2xl"}`}
     >
@@ -172,8 +172,8 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer] });
   }, [picked, x, onAnswer]);
   useEffect(() => {
-    if (x.say) speak(x.say, false, x.voice);
-  }, [x.say, x.voice]);
+    if (x.say) speak(x.say, false, x.voice, x.spoken);
+  }, [x.say, x.voice, x.spoken]);
   useEffect(() => {
     if (checked && x.sayAfter) speak(x.sayAfter);
   }, [checked, x.sayAfter]);
@@ -183,7 +183,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
       {x.say || x.picture || x.prompt ? (
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
-          {x.say ? <SpeakButton text={x.say} voice={x.voice} /> : null}
+          {x.say ? <SpeakButton text={x.say} voice={x.voice} spoken={x.spoken} /> : null}
           {x.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />

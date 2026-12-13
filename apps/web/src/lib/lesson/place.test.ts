@@ -90,4 +90,52 @@ describe("buildPlaceLesson", () => {
     const intro = exercises.find((e) => e.kind === "intro");
     expect(intro?.kind === "intro" && intro.phrase.picture).toBeTruthy();
   });
+
+  const late = (lesson: 1 | 2 | 3, meets: number, seed = 1) => {
+    const at = 4; // 2-5
+    const place = market[at];
+    const earlier = market.slice(1, at);
+    const known = market.slice(0, at);
+    const seen = new Map<string, number>();
+    for (const p of known) for (const w of p.content.words) seen.set(w.code, meets);
+    return buildPlaceLesson({
+      place,
+      earlier,
+      before: new Set(known.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])),
+      seen,
+      lesson,
+      firstTime: true,
+      seed,
+    }).exercises;
+  };
+
+  it("asks harder about words met more often: written from memory once well known", () => {
+    const kinds = (meets: number) => [1, 2, 3, 4, 5].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, meets, seed))).map((e) => e.kind);
+    expect(kinds(0)).not.toContain("type");
+    expect(kinds(12)).toContain("type");
+  });
+
+  it("fills gaps with one right answer: never a particle that could stand in for it", () => {
+    const fills = [1, 2, 3, 4, 5, 6].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "fill");
+    expect(fills.length).toBeGreaterThan(0);
+    for (const f of fills) {
+      if (f.kind !== "fill") continue;
+      expect(new Set(f.options).size).toBe(f.options.length);
+      expect(f.before + f.options[f.answer] + f.after).toBe(f.say);
+      if (f.options[f.answer] === "を") expect(f.options).not.toContain("も");
+      if (f.options[f.answer] === "は") expect(f.options).not.toContain("が");
+    }
+  });
+
+  it("asks how you answer a line in the scene, with your lines from other scenes as the wrong ones", () => {
+    const replies = [1, 2, 3].flatMap((seed) => late(3, 5, seed)).filter((e) => e.kind === "choice" && e.label.endsWith("How do you answer?"));
+    expect(replies.length).toBeGreaterThan(0);
+    const scene = new Set(market[4].content.dialogue.map((l) => l.ja));
+    for (const r of replies) if (r.kind === "choice") expect(r.options.filter((o) => scene.has(o))).toEqual([r.options[r.answer]]);
+  });
+
+  it("hears some sentences instead of reading them", () => {
+    const heard = [1, 2, 3].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "build" && e.say);
+    expect(heard.length).toBeGreaterThan(0);
+  });
 });

@@ -5,6 +5,7 @@
  * Part 1 teaches phrases 1–4, part 2 phrases 5–8, part 3 the story (the dialogue) and its sentences.
  * A first play introduces each new phrase before asking about it; a replay asks only.
  */
+import type { Voice } from "@/lib/speech";
 import { plain } from "./tiles";
 
 export type Phrase = { position: number; expression: string; reading: string; meaning: string; exampleJa: string; exampleEn: string; picture?: string };
@@ -18,14 +19,34 @@ export type Exercise =
   | { kind: "intro"; phrase: Phrase }
   | { kind: "story"; lines: Line[] }
   | { kind: "tip"; tip: Tip }
-  | { kind: "choice"; label: string; prompt: string; promptJa: boolean; say?: string; options: string[]; optionsJa: boolean; answer: number }
+  // `say` is read out at the start (in `voice`); `sayAfter` only once answered (when hearing it would give it away).
+  // `picture` shows a picture in place of (or beside) the prompt.
+  | {
+      kind: "choice";
+      label: string;
+      prompt: string;
+      promptJa: boolean;
+      say?: string;
+      voice?: Voice;
+      sayAfter?: string;
+      picture?: string;
+      options: string[];
+      optionsJa: boolean;
+      answer: number;
+      correct?: string; // the answer line when it should say more than the option
+    }
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
   | { kind: "match"; pairs: { ja: string; en: string }[] }
-  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[] }
+  // With `say`, the sentence is heard, not read: the English shows only once answered.
+  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string }
+  // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
+  | { kind: "fill"; before: string; after: string; en: string; options: string[]; answer: number; say: string }
+  // Type the Japanese for a meaning (or a picture); romaji turns into kana. `answers` are the ways to write it.
+  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 export const PARTS = [1, 2, 3] as const;

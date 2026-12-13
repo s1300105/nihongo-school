@@ -83,10 +83,10 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
       <div className="flex flex-1 flex-col items-center justify-center gap-6">
         {/* One mascot for every screen, so it stays put and changes its move. */}
         {screen === "summary" ? (
-          <p className="animate-rise relative rounded-2xl border-2 border-stone-200 bg-white px-4 py-2 shadow-sm" style={{ animationDelay: "800ms" }}>
+          <p className="animate-rise relative rounded-3xl bg-white px-5 py-2.5 shadow-[0_10px_28px_-12px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]" style={{ animationDelay: "800ms" }}>
             <span className="jp block text-xl font-bold">{cheer[0]}</span>
             <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
-            <span aria-hidden className="absolute -bottom-2 left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-stone-200 bg-white" />
+            <span aria-hidden className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
           </p>
         ) : null}
         <Mascot action={MOVE[screen]} once then="fun" size={screen === "summary" ? 220 : 160} />

@@ -1,0 +1,162 @@
+{
+  "id": "yokai-kappa",
+  "series": "Meet the Yokai · #1 Kappa",
+  "scenes": [
+    {
+      "title": "If you meet this monster in Japan…",
+      "sub": "…bow. 🙇",
+      "cast": {
+        "kappa": "mie"
+      },
+      "sfx": "tap",
+      "say": [
+        {
+          "voice": "en",
+          "text": "If you meet this monster in Japan... bow."
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "card": {
+        "ja": "河童",
+        "romaji": "かっぱ · kappa",
+        "en": "a river yokai"
+      },
+      "caption": "This is a kappa, a river monster.",
+      "cast": {
+        "kappa": "wave"
+      },
+      "sfx": "right",
+      "say": [
+        {
+          "voice": "en",
+          "text": "This is a kappa, a river monster."
+        },
+        {
+          "voice": "narrator",
+          "text": "かっぱ"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "card": {
+        "emoji": "💧",
+        "en": "water = power"
+      },
+      "caption": "The dish on its head holds water. That's its power.",
+      "cast": {
+        "kappa": "idle"
+      },
+      "focus": "head",
+      "say": [
+        {
+          "voice": "en",
+          "text": "The dish on its head holds water. That's its power."
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "card": {
+        "emoji": "🙇",
+        "en": "bow to it…"
+      },
+      "caption": "But kappa are very polite. Bow, and it bows back.",
+      "cast": {
+        "kappa": "bow"
+      },
+      "say": [
+        {
+          "voice": "en",
+          "text": "But kappa are very polite. Bow, and it bows back."
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "card": {
+        "emoji": "💦",
+        "en": "…and the water spills"
+      },
+      "caption": "The water spills. No more power.",
+      "cast": {
+        "kappa": "sad"
+      },
+      "focus": "close",
+      "sfx": "wrong",
+      "say": [
+        {
+          "voice": "en",
+          "text": "The water spills. No more power."
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "card": {
+        "emoji": "🥒",
+        "ja": "きゅうり",
+        "romaji": "kyuuri",
+        "en": "cucumber"
+      },
+      "caption": "Its favourite food? Cucumbers.",
+      "cast": {
+        "kappa": "joy"
+      },
+      "rain": "🥒",
+      "sfx": "right",
+      "say": [
+        {
+          "voice": "en",
+          "text": "Its favourite food? Cucumbers."
+        },
+        {
+          "voice": "narrator",
+          "text": "きゅうり"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "card": {
+        "emoji": "🥒",
+        "ja": "かっぱ巻き",
+        "romaji": "kappa-maki",
+        "en": "cucumber sushi roll"
+      },
+      "caption": "So a cucumber sushi roll is called kappa-maki.",
+      "cast": {
+        "kappa": "nod"
+      },
+      "say": [
+        {
+          "voice": "en",
+          "text": "So a cucumber sushi roll is called"
+        },
+        {
+          "voice": "narrator",
+          "text": "かっぱまき"
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "title": "Next: Tengu 👺",
+      "sub": "Follow to meet every yokai",
+      "cast": {
+        "kappa": "wave",
+        "tengu": "wave"
+      },
+      "sfx": "done",
+      "say": [
+        {
+          "voice": "en",
+          "text": "Next time: the tengu."
+        }
+      ],
+      "hold": 1.2
+    }
+  ]
+}

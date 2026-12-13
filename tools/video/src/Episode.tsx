@@ -46,13 +46,14 @@ const glide = (frame: number, from: number, fps: number) => spring({ frame: fram
 
 const Words: React.FC<{ block: Block; size: "card" | "bubble"; lit?: number }> = ({ block, size, lit = 0 }) => {
   const card = size === "card";
-  const long = block.ja.length > 6;
+  const ja = block.ja ?? "";
+  const long = ja.length > 6;
   let seen = 0;
   return (
     <>
       {block.emoji && card ? <div style={{ fontFamily: '"Noto Color Emoji"', fontSize: 120, lineHeight: 1.1 }}>{block.emoji}</div> : null}
       <div style={{ fontFamily: JP, fontWeight: 900, fontSize: card ? (long ? 92 : 136) : 62, lineHeight: 1.3, whiteSpace: "nowrap" }}>
-        {[...block.ja].map((ch, i) => {
+        {[...ja].map((ch, i) => {
           // Each character turns green as it is spoken; spaces do not count.
           const on = ch.trim() !== "" && seen++ < lit;
           return <span key={i} style={{ color: on ? KAPPA_STRONG : INK }}>{ch}</span>;
@@ -118,10 +119,16 @@ export const Episode: React.FC<EpisodeProps> = ({ series, durationInFrames, scen
   // The camera moves in on whoever has the speech bubble, and back out when nobody has.
   const aim = (s?: Scene) => {
     const speaker = cast.find((c) => c.who === s?.bubble?.who);
-    return speaker ? { zoom: ZOOM, x: speaker.home } : { zoom: 1, x: 540 };
+    if (speaker) return { zoom: ZOOM, x: speaker.home, y: GROUND };
+    // Before a second character is on, the first stands in the middle.
+    const x = s && s.from >= second ? cast[0].home : 540;
+    if (s?.focus === "head") return { zoom: 1.35, x, y: GROUND - 300 };
+    if (s?.focus === "close") return { zoom: 1.15, x, y: GROUND };
+    return { zoom: 1, x: 540, y: GROUND };
   };
   const moved = glide(frame, scene.from, fps);
-  const camera = { zoom: interpolate(moved, [0, 1], [aim(before).zoom, aim(scene).zoom]), x: interpolate(moved, [0, 1], [aim(before).x, aim(scene).x]) };
+  const [a, b] = [aim(before), aim(scene)];
+  const camera = { zoom: interpolate(moved, [0, 1], [a.zoom, b.zoom]), x: interpolate(moved, [0, 1], [a.x, b.x]), y: interpolate(moved, [0, 1], [a.y, b.y]) };
 
   // A card that stays from the scene before does not pop again.
   let cardSince = scene.from;
@@ -129,8 +136,9 @@ export const Episode: React.FC<EpisodeProps> = ({ series, durationInFrames, scen
 
   return (
     <AbsoluteFill style={{ fontFamily: LATIN, fontWeight: 800, color: INK, overflow: "hidden" }}>
-      <AbsoluteFill style={{ scale: camera.zoom, transformOrigin: `${camera.x}px ${GROUND}px` }}>
+      <AbsoluteFill style={{ scale: camera.zoom, transformOrigin: `${camera.x}px ${camera.y}px` }}>
         <Background />
+        {scene.rain ? <Rain key={index} emoji={scene.rain} from={scene.from} /> : null}
         {cast.map((c, i) => {
           const x = i === 0 ? interpolate(glide(frame, second, fps), [0, 1], [540, c.home]) : interpolate(glide(frame, c.enterAt, fps), [0, 1], [c.home + 700, c.home]);
           const say = scene.says.find((s) => s.voice === c.who);
@@ -162,6 +170,7 @@ export const Episode: React.FC<EpisodeProps> = ({ series, durationInFrames, scen
       </div>
       {scene.title ? <Title key={index} scene={scene} still={index === 0} /> : null}
       {scene.card ? <Card key={cardSince} block={scene.card} from={cardSince} /> : null}
+      {scene.caption ? <Caption key={index} scene={scene} /> : null}
       <div style={{ position: "absolute", left: 0, top: 0, height: 14, width: (1080 * frame) / durationInFrames, background: BRAND, borderRadius: "0 14px 14px 0" }} />
 
       {scenes.map((s, i) => (
@@ -205,5 +214,35 @@ const Bubble: React.FC<{ block: Block; x: number; from: number; lit: number }> =
       <div style={{ position: "absolute", left: 360 + (x - centre) - 24, bottom: -22, width: 48, height: 48, background: "#fff", rotate: "45deg", borderRadius: 8 }} />
       <div style={{ position: "relative" }}><Words block={block} size="bubble" lit={lit} /></div>
     </div>
+  );
+};
+
+/** What the storyteller says, between the card and the characters; each word turns orange as it is spoken. */
+const Caption: React.FC<{ scene: Scene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const words = (scene.caption ?? "").split(" ");
+  const first = scene.says[0];
+  const last = scene.says.at(-1);
+  const lit = first && last ? Math.ceil(interpolate(frame, [first.from, last.from + last.frames], [0, words.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })) : words.length;
+  return (
+    <div style={{ position: "absolute", left: 80, top: 880, width: 920, textAlign: "center", fontSize: 62, lineHeight: 1.22, fontWeight: 900, WebkitTextStroke: "14px #fff", paintOrder: "stroke fill", scale: usePop(scene.from) }}>
+      {words.map((w, i) => <span key={i} style={{ color: i < lit ? BRAND : INK }}>{w} </span>)}
+    </div>
+  );
+};
+
+/** Emoji falling behind the characters, the same way every time. */
+const Rain: React.FC<{ emoji: string; from: number }> = ({ emoji, from }) => {
+  const frame = useCurrentFrame();
+  return (
+    <>
+      {Array.from({ length: 14 }, (_, i) => {
+        const t = frame - from - i * 4;
+        const x = 60 + ((i * 397) % 960);
+        return t < 0 ? null : (
+          <div key={i} style={{ position: "absolute", left: x, top: -160 + t * (16 + (i % 4) * 3), fontFamily: '"Noto Color Emoji"', fontSize: 96 + (i % 3) * 24, rotate: `${(i * 47) % 360 + t * 3}deg` }}>{emoji}</div>
+        );
+      })}
+    </>
   );
 };

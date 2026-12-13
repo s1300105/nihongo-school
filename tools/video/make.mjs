@@ -19,6 +19,8 @@ const GAP = 0.45; // between two things said in one scene
 // Who speaks with which voice. Changing a voice here changes the character in every episode.
 const VOICES = {
   narrator: { name: "ja-JP-NanamiNeural", rate: "-8%", pitch: "0%" },
+  // The storyteller, in English (the Japanese words in a story are said by `narrator`).
+  en: { name: "en-US-AvaMultilingualNeural", lang: "en-US", rate: "+6%", pitch: "0%" },
   kappa: { name: "ja-JP-AoiNeural", rate: "-5%", pitch: "+6%" },
   tanuki: { name: "ja-JP-DaichiNeural", rate: "-5%", pitch: "-4%" },
 };
@@ -52,7 +54,7 @@ function speech({ voice, text, rate }) {
   const v = VOICES[voice];
   if (!v) throw new Error(`no voice for ${voice}`);
   const ssml =
-    `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${v.name}">` +
+    `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${v.lang ?? "ja-JP"}"><voice name="${v.name}">` +
     `<prosody rate="${rate ?? v.rate}" pitch="${v.pitch}">${xml(text)}</prosody></voice></speak>`;
   const name = `speech/${createHash("sha1").update(ssml).digest("hex")}.mp3`;
   const file = join(PUBLIC, name);
@@ -97,12 +99,14 @@ console.log(`${id}: ${t.toFixed(1)} s, ${props.durationInFrames} frames`);
 
 // In a cloud session Chromium is already there; elsewhere Remotion fetches its own.
 const shell = "/opt/pw-browsers/chromium_headless_shell";
-const out = join(OUT, `${id}.mp4`);
+// With --frames=…, only those frames are drawn, as pictures in a folder.
+const some = process.argv.slice(3).filter((a) => a.startsWith("--frames=") || a.startsWith("--image-format="));
+const out = join(OUT, some.length ? `${id}-frames` : `${id}.mp4`);
 execFileSync("npx", [
   "remotion", "render", "src/index.ts", "Episode", out, `--props=${propsFile}`,
   // One frame at a time: the characters come out wrong when several browser tabs draw at once.
-  "--concurrency=1", "--gl=swangle", "--crf=18", "--log=warn",
+  "--concurrency=1", "--gl=swangle", "--log=warn",
   ...(existsSync(shell) ? [`--browser-executable=${shell}`] : []),
-  ...process.argv.slice(3).filter((a) => a.startsWith("--frames=") || a.startsWith("--image-format=")),
+  ...(some.length ? some : ["--crf=18"]),
 ], { cwd: HERE, stdio: "inherit" });
 console.log(out);

@@ -13,7 +13,8 @@ node make.mjs kyuuri
 ```
 
 The video lands at `.tmp/video/<id>.mp4` (not committed). A 20-second episode takes about two and a half minutes.
-`node make.mjs kyuuri --frames=0,300 --image-format=png` renders only those frames, as pictures, to look at a change quickly.
+`node make.mjs kyuuri --frames=0,300 --image-format=png` renders only those frames, as pictures in `.tmp/video/<id>-frames`,
+to look at a layout quickly (with the current `.riv` the characters are covered by Rive's opening screen there: see below).
 
 | File | What it is |
 |---|---|
@@ -46,10 +47,13 @@ Each scene lasts as long as what is said in it, plus `hold` seconds.
 | Key | Meaning |
 |---|---|
 | `title`, `sub` | Large words at the top |
-| `card` | The word card: `emoji`, `ja`, `romaji`, `en` |
+| `card` | The card at the top: any of `emoji`, `ja`, `romaji`, `en` |
+| `caption` | What the storyteller says, shown under the card; each word turns orange as it is spoken |
+| `focus` | Where the camera goes: `head` (in on the first character's head) or `close` |
+| `rain` | An emoji that falls from the sky behind the characters |
 | `cast` | Who is on and what they do: `{ "kappa": "joy", "tanuki": "idle" }`. The moves are those in `apps/web/src/lib/mascot.ts`; a move plays once, then the character stands. A character stays on from its first scene |
 | `bubble` | A speech bubble over `who`: `ja`, `romaji`, `en` |
-| `say` | What is spoken, in order: `voice` (`narrator`, `kappa`, `tanuki`: set in `make.mjs`), `text`, and `rate` to slow it down |
+| `say` | What is spoken, in order: `voice` (`en` for the English storyteller; `narrator`, `kappa`, `tanuki` in Japanese: set in `make.mjs`), `text`, and `rate` to slow it down |
 | `timer` | With a title: a bar that runs down over the scene (time for the viewer to speak) |
 | `sfx` | A sound from `apps/web/public/sounds` at the start of the scene: `tap`, `right`, `done` |
 
@@ -58,13 +62,18 @@ would otherwise read it wrongly.
 
 `node make.mjs <id> --riv ../../content/animations/kappa.riv` uses the file with all twelve yokai.
 
+Episodes so far: `kyuuri` (a word and a phrase) and `yokai-kappa` (the first of a series that introduces each yokai
+and ends on a Japanese word that comes from it). A story about a yokai is folklore: check each claim against a source
+before publishing.
+
 The camera moves in on whoever has the speech bubble, the Japanese in the bubble turns green as it is spoken,
 and whoever speaks bobs a little.
 
 ## Before publishing a video
 
 - **Rive's watermark.** The current `.riv` is exported on a plan that adds Rive's opening screen: for about the
-  first two seconds each character is a black box with the Rive logo. Do not work around it. Publish only videos
+  first two seconds each character is a black box with the Rive logo (it lasts for a number of drawn frames, so with
+  `--frames` it covers the character in every picture). Do not work around it. Publish only videos
   made from a `.riv` exported without it (`docs/河童アニメーション_受け渡し.md`).
 - **Remotion's licence.** Free for individuals and small teams; a company above that size needs a paid licence.
   Check the terms before the business starts.

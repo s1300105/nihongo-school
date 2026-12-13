@@ -13,6 +13,12 @@ export type GlossEntry = {
   where?: string; // where it was taught, e.g. "Tanuki's Market · Fruit stall"
   seen?: number; // how often the student has met it
   forms?: string[]; // other ways it is written (買います for 買う)
+  pos?: string;
+  note?: string;
+  opposite?: string[];
+  related?: string[];
+  group?: "ru" | "u";
+  more?: { ja: string; en: string }[];
 };
 
 export type GlossSegment = { text: string; entry?: GlossEntry };
@@ -48,4 +54,57 @@ export function glossSegments(text: string, entries: readonly GlossEntry[]): Glo
   }
   if (plain) out.push({ text: plain });
   return out;
+}
+
+/** The polite forms of a verb or an adjective, for its card: [label, form] pairs; none for other words. */
+export function wordForms(e: Pick<GlossEntry, "label" | "pos" | "group"> & { reading?: string }): [string, string][] {
+  const w = e.label;
+  const pos = (e.pos ?? "").toLowerCase();
+  if (pos.startsWith("verb") || e.group) {
+    const stem = verbStem(w, e.group ?? guessGroup(w, e.reading));
+    if (!stem) return [];
+    return [
+      ["Dictionary form", w],
+      ["Polite", `${stem}ます`],
+      ["Not", `${stem}ません`],
+      ["Did", `${stem}ました`],
+      ["Didn't", `${stem}ませんでした`],
+    ];
+  }
+  if (pos.startsWith("i-adj") && w.endsWith("い")) {
+    const base = w === "いい" ? "よ" : w.slice(0, -1);
+    return [
+      ["Is", `${w}です`],
+      ["Is not", `${base}くないです`],
+      ["Was", `${base}かったです`],
+      ["Before a noun", `${w} ＋ noun`],
+    ];
+  }
+  if (pos.startsWith("na-adj") || pos.startsWith("な-adj")) {
+    return [
+      ["Is", `${w}です`],
+      ["Is not", `${w}じゃないです`],
+      ["Before a noun", `${w}な ＋ noun`],
+    ];
+  }
+  return [];
+}
+
+// A verb's group when no one wrote it down: ending in いる or える (by reading) is usually a る-verb.
+const U_VERBS_IN_ERU_IRU = new Set(["帰る", "入る", "知る", "走る", "切る", "要る", "減る", "照る", "散る", "握る", "参る", "滑る", "限る", "喋る", "蹴る", "茂る", "湿る", "焦る", "混じる", "嘲る", "覆る", "遮る", "翻る", "罵る", "練る", "捻る"]);
+const E_I_ROW = /[いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ]$/;
+function guessGroup(w: string, reading?: string): "ru" | "u" {
+  if (!w.endsWith("る") || U_VERBS_IN_ERU_IRU.has(w)) return "u";
+  const r = reading || w;
+  return E_I_ROW.test(r.slice(0, -1)) ? "ru" : "u";
+}
+
+// The ます stem: る-verbs drop る; う-verbs move the last sound to the い-row. (する and くる are irregular.)
+const I_ROW: Record<string, string> = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
+function verbStem(w: string, group?: "ru" | "u"): string | null {
+  if (w.endsWith("する")) return `${w.slice(0, -2)}し`;
+  if (w === "来る" || w === "くる") return w === "来る" ? "来" : "き";
+  const last = w.slice(-1);
+  if (!I_ROW[last]) return null;
+  return group === "ru" ? w.slice(0, -1) : `${w.slice(0, -1)}${I_ROW[last]}`;
 }

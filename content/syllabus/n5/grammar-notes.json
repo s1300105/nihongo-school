@@ -1,0 +1,234 @@
+{
+  "G07": {
+    "form": ["これ／それ／あれ ＋ は ＋ Noun ＋ です", "Noun ＋ は ＋ どれ ＋ ですか"],
+    "points": [
+      "こ is near me (the speaker), そ is near you (the listener), あ is far from both of us, ど asks which.",
+      "これ, それ, あれ, どれ stand alone: they are \"this one\", \"that one\". Don't put a noun right after them: before a noun you use この, その, あの (coming soon).",
+      "In a reply the words flip: when someone asks about それ (near you), you answer with これ (near me).",
+      "どれ asks \"which one?\" when there are three or more things to choose from."
+    ],
+    "examples": [
+      ["これはパンです。", "This is bread.", "near me"],
+      ["それは水です。", "That is water.", "near you"],
+      ["あれは店です。", "That over there is a shop.", "far from both"],
+      ["それは何ですか。", "What is that?", ""],
+      ["私のパンはどれですか。", "Which one is my bread?", ""]
+    ],
+    "mistakes": [
+      ["これパンです。", "これはパンです。", "Keep は after これ: it marks what you are talking about."],
+      ["どれは私のパンですか。", "私のパンはどれですか。", "A question word does not take は. Put the thing first, then ask どれですか."]
+    ]
+  },
+  "G11": {
+    "form": ["Noun ＋ は ＋ いくら ＋ ですか", "Number ＋ 円 ＋ です"],
+    "points": [
+      "いくら means \"how much\" and asks the price. いくらですか on its own is fine when you point at something.",
+      "Answer with a number, 円 (yen) and です: 百円です.",
+      "Big numbers: 百 (ひゃく) 100, 千 (せん) 1,000, 万 (まん) 10,000. Say 一 before 万 (一万, いちまん) but not before 百 or 千.",
+      "Some sounds change: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん, 八千 はっせん."
+    ],
+    "examples": [
+      ["これはいくらですか。", "How much is this?", ""],
+      ["りんごは百円です。", "Apples are 100 yen.", ""],
+      ["みかんは五十円です。", "Mandarin oranges are 50 yen.", ""],
+      ["果物はいくらですか。", "How much is the fruit?", ""],
+      ["それは一万円です。", "That is 10,000 yen.", "一万, not 万"]
+    ],
+    "mistakes": [
+      ["いくらはりんごですか。", "りんごはいくらですか。", "The thing comes first, then はいくらですか."],
+      ["それは万円です。", "それは一万円です。", "Say 一 before 万."]
+    ]
+  },
+  "G12": {
+    "form": ["Noun ＋ を ＋ ください", "Noun ＋ を ＋ おねがいします"],
+    "points": [
+      "ください means \"please give me\". Say the thing, then を, then ください.",
+      "おねがいします is softer and a little more polite. You can use it for things and for services.",
+      "To get someone's attention first, start with すみません: すみません、パンをください。",
+      "Pointing works too: これをください (I'll have this one)."
+    ],
+    "examples": [
+      ["パンをください。", "Bread, please.", ""],
+      ["水をください。", "Water, please.", ""],
+      ["りんごをおねがいします。", "Apples, please.", "softer"],
+      ["すみません、みかんをください。", "Excuse me, mandarin oranges, please.", ""],
+      ["これをください。", "I'll have this, please.", ""]
+    ],
+    "mistakes": [
+      ["ください、パンを。", "パンをください。", "ください always comes last."],
+      ["パンがください。", "パンをください。", "The thing you ask for takes を."]
+    ]
+  },
+  "G13": {
+    "form": ["Noun ＋ を ＋ Count ＋ ください", "Count: 一つ・二つ・三つ … / Number ＋ 個"],
+    "points": [
+      "一つ ひとつ, 二つ ふたつ, 三つ みっつ, 四つ よっつ, 五つ いつつ count most things.",
+      "The count goes after を, right before ください: りんごを三つください.",
+      "〜個 (こ) counts small, round things and works with any number: 十個, 二十個.",
+      "全部 means \"all of it\": 全部ください (I'll take all of them)."
+    ],
+    "examples": [
+      ["りんごを一つください。", "One apple, please.", ""],
+      ["みかんを三つください。", "Three mandarin oranges, please.", ""],
+      ["パンを二つおねがいします。", "Two breads, please.", ""],
+      ["りんごを十個ください。", "Ten apples, please.", "十個 (じっこ / じゅっこ)"],
+      ["全部ください。", "I'll take all of it.", ""]
+    ],
+    "mistakes": [
+      ["三つりんごをください。", "りんごを三つください。", "The count comes after the thing and を."],
+      ["りんごを三ください。", "りんごを三つください。", "Counting things needs つ (or 個)."]
+    ]
+  },
+  "G08": {
+    "form": ["この／その／あの ＋ Noun", "どの ＋ Noun ＋ ですか"],
+    "points": [
+      "この, その, あの, どの always come right before a noun: このりんご \"this apple\".",
+      "これ, それ, あれ, どれ stand alone. Compare: これは百円です / このりんごは百円です.",
+      "The same こ・そ・あ・ど rule: この near me, その near you, あの far from both, どの asks which.",
+      "どの + noun asks \"which (noun)?\": どのりんごですか."
+    ],
+    "examples": [
+      ["このりんごは百円です。", "This apple is 100 yen.", ""],
+      ["そのパンをください。", "That bread, please.", "near you"],
+      ["あの店は大きいです。", "That shop over there is big.", ""],
+      ["どのりんごですか。", "Which apple?", ""],
+      ["このみかんはいくらですか。", "How much is this mandarin orange?", ""]
+    ],
+    "mistakes": [
+      ["このは百円です。", "これは百円です。", "この needs a noun after it. Alone, use これ."],
+      ["これりんごは高いです。", "このりんごは高いです。", "Before a noun, use この, not これ."]
+    ]
+  },
+  "G31": {
+    "form": ["い-adjective ＋ です", "い-adjective ＋ Noun"],
+    "points": [
+      "高い, 安い, 大きい, 小さい are い-adjectives: they end in い.",
+      "Say them with です (高いです), or put them straight before a noun (高いりんご).",
+      "To say \"not ~\", change the last い to くないです: 高い → 高くないです. (いい is special: よくないです.)",
+      "大きな and 小さな mean the same as 大きい and 小さい, but they only go before a noun: 大きなりんご."
+    ],
+    "examples": [
+      ["このりんごは高いです。", "This apple is expensive.", ""],
+      ["あのパンは安いです。", "That bread over there is cheap.", ""],
+      ["大きいりんごをください。", "A big apple, please.", ""],
+      ["この店は小さいです。", "This shop is small.", ""],
+      ["小さなみかんを三つください。", "Three small mandarin oranges, please.", "小さな only before a noun"]
+    ],
+    "mistakes": [
+      ["高いなりんご", "高いりんご", "い-adjectives go straight before a noun, with no な."],
+      ["このりんごは大きなです。", "このりんごは大きいです。", "大きな only goes before a noun."]
+    ]
+  },
+  "G36": {
+    "form": ["Thing ＋ が ＋ 好きです／嫌いです／大好きです", "Thing ＋ は ＋ 好きですか"],
+    "points": [
+      "Say what you like with が: 魚が好きです (I like fish). Not を.",
+      "嫌いです is \"don't like\" — it is quite strong. 大好きです is \"love\".",
+      "Asking: 〜は好きですか (Do you like ~?). は here means \"as for ~\".",
+      "好き also goes before a noun with な: 好きな食べ物 (a food I like, my favorite food)."
+    ],
+    "examples": [
+      ["魚が好きです。", "I like fish.", ""],
+      ["肉が嫌いです。", "I don't like meat.", "strong"],
+      ["カレーが大好きです。", "I love curry.", ""],
+      ["辛い食べ物が好きです。", "I like spicy food.", ""],
+      ["卵は好きですか。", "Do you like eggs?", ""]
+    ],
+    "mistakes": [
+      ["魚を好きです。", "魚が好きです。", "Use が, not を, with 好きです."],
+      ["カレーが大好きいです。", "カレーが大好きです。", "好き, 嫌い, 大好き don't end in い: just add です."]
+    ]
+  },
+  "G26": {
+    "form": ["Noun ＋ と ＋ Noun"],
+    "points": [
+      "と means \"and\". It joins nouns: お茶とお菓子 (tea and sweets).",
+      "It gives the whole list: お茶とお菓子をください means exactly those two things.",
+      "It joins nouns only — not adjectives, and not two sentences.",
+      "For three things: パンと水と牛乳."
+    ],
+    "examples": [
+      ["お茶とお菓子をください。", "Tea and sweets, please.", ""],
+      ["パンと水をください。", "Bread and water, please.", ""],
+      ["紅茶とコーヒーはいくらですか。", "How much are the black tea and the coffee?", ""],
+      ["牛乳と砂糖をおねがいします。", "Milk and sugar, please.", ""]
+    ],
+    "mistakes": [
+      ["お茶です。とお菓子です。", "お茶とお菓子です。", "と joins nouns inside one sentence."]
+    ]
+  },
+  "G09": {
+    "form": ["Place ＋ は ＋ どこ ＋ ですか", "Place ＋ は ＋ ここ／そこ／あそこ ＋ です"],
+    "points": [
+      "ここ here (near me), そこ there (near you), あそこ over there (far from both), どこ where.",
+      "Ask with the place first: トイレはどこですか (Where is the toilet?).",
+      "Answer the same way: トイレはあそこです.",
+      "お手洗い is a more polite word for トイレ."
+    ],
+    "examples": [
+      ["トイレはどこですか。", "Where is the toilet?", ""],
+      ["トイレはあそこです。", "The toilet is over there.", ""],
+      ["入口はここです。", "The entrance is here.", ""],
+      ["出口はそこです。", "The exit is there (near you).", ""],
+      ["お手洗いはどこですか。", "Where is the restroom?", "polite"]
+    ],
+    "mistakes": [
+      ["どこはトイレですか。", "トイレはどこですか。", "Put the place you want first, then はどこですか."]
+    ]
+  },
+  "G16": {
+    "form": ["Sentence ＋ ね", "Sentence ＋ よ"],
+    "points": [
+      "ね at the end asks the other person to agree, or shares a feeling: 高いですね (It's expensive, isn't it?).",
+      "よ tells the other person something they may not know: 安いですよ (It's cheap, you know).",
+      "Shopkeepers use よ a lot to recommend things. Too many よ can sound pushy, so use it gently.",
+      "Say ね with a soft, slightly rising or level voice."
+    ],
+    "examples": [
+      ["高いですね。", "It's expensive, isn't it?", "agree?"],
+      ["このお皿は安いですよ。", "These plates are cheap, you know.", "new information"],
+      ["おいしいですね。", "It's delicious, isn't it?", ""],
+      ["スプーンも安いですよ。", "The spoons are cheap too, you know.", ""]
+    ],
+    "mistakes": []
+  },
+  "G17": {
+    "form": ["Verb (ます form) ＋ ます", "る-verb: 食べる → 食べます", "う-verb: 買う → 買います, 飲む → 飲みます"],
+    "points": [
+      "Polite verbs end in ます. Use them with people you don't know well — shop staff, teachers.",
+      "Word cards show the dictionary form (買う). To make the ます form:",
+      "る-verbs drop る and add ます: 食べる → 食べます.",
+      "う-verbs change the last sound to the い-row and add ます: 買う → 買います, 飲む → 飲みます, 売る → 売ります.",
+      "Not: ません (食べません). Did: ました (食べました). Question: add か (食べますか)."
+    ],
+    "examples": [
+      ["パンを食べます。", "I eat bread.", ""],
+      ["お茶を飲みます。", "I drink tea.", ""],
+      ["果物を買います。", "I buy fruit.", ""],
+      ["この店は魚を売ります。", "This shop sells fish.", ""],
+      ["何を買いますか。", "What will you buy?", ""]
+    ],
+    "mistakes": [
+      ["パンを食べるます。", "パンを食べます。", "Drop る before ます."],
+      ["お茶を飲むます。", "お茶を飲みます。", "む becomes み before ます."]
+    ]
+  },
+  "G20": {
+    "form": ["Thing ＋ を ＋ Verb"],
+    "points": [
+      "を marks the thing an action is done to: what you eat, drink, buy or sell.",
+      "It is written を but said \"o\".",
+      "It comes right after the thing, usually just before the verb: パンを食べます.",
+      "With a question word: 何を食べますか (What do you eat?)."
+    ],
+    "examples": [
+      ["パンを食べます。", "I eat bread.", ""],
+      ["水を飲みます。", "I drink water.", ""],
+      ["何を買いますか。", "What do you buy?", ""],
+      ["お茶とお菓子を買います。", "I buy tea and sweets.", ""]
+    ],
+    "mistakes": [
+      ["パンが食べます。", "パンを食べます。", "Use を for the thing you eat, drink or buy."]
+    ]
+  }
+}

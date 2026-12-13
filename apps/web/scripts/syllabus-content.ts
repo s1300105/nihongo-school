@@ -8,7 +8,7 @@
  *   pnpm exec tsx scripts/syllabus-content.ts --json > /tmp/content.json   # [{ town, place, content }]
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
 const RANK = "n5";
 const args = process.argv.slice(2);
@@ -22,6 +22,7 @@ async function main() {
   const { tag, places } = await offlineTagger(RANK);
   const pictures = pictureCodes();
   const categories = wordCategories(RANK);
+  const { notes, grammarNotes } = notesFor(RANK);
   const out: { town: number; place: number; built: BuiltPlace }[] = [];
   let bad = 0;
   for (const [town, number, file] of placeFiles(RANK)) {
@@ -32,7 +33,7 @@ async function main() {
       bad++;
       continue;
     }
-    const { errors, built } = await buildPlace(place, file, tag, { pictures, categories });
+    const { errors, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes });
     if (errors.length) {
       bad++;
       console.error(errors.join("\n"));

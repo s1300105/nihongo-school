@@ -6,7 +6,7 @@ export default function VocabularyLayout({ children }: { children: React.ReactNo
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
         <h1 className="text-2xl font-black">Words</h1>
-        <p className="font-bold text-stone-500">Look words up, keep the ones you want, and quiz yourself.</p>
+        <p className="font-bold text-stone-500">Look words up, keep the ones you want, read grammar again, and quiz yourself.</p>
       </div>
       <VocabularyTabs />
       {children}

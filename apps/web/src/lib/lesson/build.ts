@@ -12,7 +12,13 @@ export type Phrase = { position: number; expression: string; reading: string; me
 export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
 /** A sentence to build, with its tiles (from the server's tokenizer) and other accepted answers. */
 export type Sentence = { en: string; ja: string; tiles: string[]; accepted: string[]; position: number | null };
-export type Tip = { pattern: string; explanation: string; examples: { ja: string; en: string }[] };
+export type Tip = {
+  pattern: string;
+  explanation: string;
+  examples: { ja: string; en: string }[];
+  // The full explanation, when the grammar point has one.
+  detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
+};
 export type LessonSource = { phrases: Phrase[]; lines: Line[]; sentences: Sentence[]; tip: Tip | null };
 
 export type Exercise =

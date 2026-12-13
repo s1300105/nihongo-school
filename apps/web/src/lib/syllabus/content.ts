@@ -26,6 +26,7 @@ export type PlaceItem = {
   meaning?: string;
   script?: string;
   rule?: boolean;
+  pos?: string;
 };
 export type SyllabusPlace = {
   seq: number;
@@ -64,6 +65,22 @@ export type BuiltWord = {
   picture?: string;
   category?: string; // content/syllabus/<rank>/categories.json, for "which one doesn't belong?"
   forms?: string[]; // other ways the word is written in this place's texts (買います for 買う), for tapping it
+  pos?: string; // part of speech: noun, verb, i-adjective …
+  note?: string; // how the word is used (content/syllabus/<rank>/word-notes.json)
+  opposite?: string[];
+  related?: string[];
+  group?: "ru" | "u"; // verbs: る-verb or う-verb, for its forms
+  more?: { ja: string; en: string }[]; // more sentences with the word, from this place
+};
+
+/** A word's notes (content/syllabus/<rank>/word-notes.json, by label). */
+export type WordNote = { pos?: string; note?: string; opposite?: string[]; related?: string[]; group?: "ru" | "u" };
+/** A grammar point explained in full (content/syllabus/<rank>/grammar-notes.json, by code). */
+export type GrammarDetail = {
+  form: string[];
+  points: string[];
+  examples: [string, string, string?][];
+  mistakes: [string, string, string][];
 };
 
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
@@ -72,7 +89,14 @@ export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles:
 export type BuiltPlace = {
   seq: number;
   words: BuiltWord[];
-  grammar: { code: string; label: string; lesson: 1 | 2; explain: string; examples: { ja: string; en: string }[] }[];
+  grammar: {
+    code: string;
+    label: string;
+    lesson: 1 | 2;
+    explain: string;
+    examples: { ja: string; en: string }[];
+    detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
+  }[];
   sentences: BuiltSentence[];
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
   questions?: { question: string; right: string; wrong: string[] }[];
@@ -102,7 +126,8 @@ export async function buildPlace(
   place: SyllabusPlace,
   file: PlaceFile,
   tag: Tagger,
-  opts: { pictures?: Set<string>; categories?: Map<string, string> } = {}, // word codes that have a picture; label → category
+  // word codes that have a picture; label → category; word notes by label; grammar explained in full by code
+  opts: { pictures?: Set<string>; categories?: Map<string, string>; notes?: Record<string, WordNote>; grammarNotes?: Record<string, GrammarDetail> } = {},
 ): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const where = `${place.townJa} ${place.number}`;
@@ -150,6 +175,7 @@ export async function buildPlace(
       en,
       ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
       ...(opts.categories?.has(w.label) ? { category: opts.categories.get(w.label) } : {}),
+      ...wordNote(w, opts.notes?.[w.label]),
     });
   }
   for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
@@ -164,7 +190,27 @@ export async function buildPlace(
       const t = await checked(ja, `文法 ${g.code} の例文`);
       if (!t.grammar.some((alts) => alts.includes(g.code))) errors.push(`${where} 文法 ${g.code} の例文「${ja}」にその文法が見つからない`);
     }
-    built.grammar.push({ code: g.code, label: g.label, lesson: lesson.get(g.code) ?? 2, explain: entry.explain, examples: entry.examples.map(([ja, en]) => ({ ja, en })) });
+    const d = opts.grammarNotes?.[g.code];
+    let detail: BuiltPlace["grammar"][number]["detail"];
+    if (d) {
+      // The full explanation's sentences are checked like any other: only what is taught by this place.
+      for (const [ja] of d.examples) await checked(ja, `文法 ${g.code} の詳しい例文`);
+      for (const [, right] of d.mistakes) await checked(right, `文法 ${g.code} の正しい言い方`);
+      detail = {
+        form: d.form,
+        points: d.points,
+        examples: d.examples.map(([ja, en, note]) => ({ ja, en, ...(note ? { note } : {}) })),
+        mistakes: d.mistakes.map(([wrong, right, why]) => ({ wrong, right, why })),
+      };
+    }
+    built.grammar.push({
+      code: g.code,
+      label: g.label,
+      lesson: lesson.get(g.code) ?? 2,
+      explain: entry.explain,
+      examples: entry.examples.map(([ja, en]) => ({ ja, en })),
+      ...(detail ? { detail } : {}),
+    });
   }
   for (const k of Object.keys(file.grammar ?? {})) if (!grammar.some((g) => g.code === k)) errors.push(`${where} 文法 ${k} はこのマスで教える文法ではない`);
 
@@ -204,6 +250,21 @@ export async function buildPlace(
   for (const w of built.words) {
     const forms = [...(written.get(w.code) ?? [])].filter((f) => f !== w.label).sort();
     if (forms.length) w.forms = forms;
+    // Up to three more of this place's sentences with the word, shortest first.
+    const more = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja).sort((a, b) => a.ja.length - b.ja.length).slice(0, 3);
+    if (more.length) w.more = more.map((x) => ({ ja: x.ja, en: x.en }));
   }
   return { errors, built };
+}
+
+/** A word's part of speech and notes: the notes file wins over the syllabus (これ is a pronoun, not an interjection). */
+function wordNote(item: PlaceItem, note?: WordNote): Partial<BuiltWord> {
+  const pos = note?.pos ?? item.pos;
+  return {
+    ...(pos ? { pos } : {}),
+    ...(note?.note ? { note: note.note } : {}),
+    ...(note?.opposite?.length ? { opposite: note.opposite } : {}),
+    ...(note?.related?.length ? { related: note.related } : {}),
+    ...(note?.group ? { group: note.group } : {}),
+  };
 }

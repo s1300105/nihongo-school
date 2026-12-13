@@ -364,7 +364,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
 
   // 3. Grammar introduced in this lesson.
   for (const g of here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson)) {
-    if (firstTime) out.push({ kind: "tip", tip: { pattern: g.label, explanation: g.explain, examples: g.examples.slice(0, 2) } });
+    if (firstTime) out.push({ kind: "tip", tip: { pattern: g.label, explanation: g.explain, examples: g.examples.slice(0, 2), ...(g.detail ? { detail: g.detail } : {}) } });
     meet([g.code]);
   }
 

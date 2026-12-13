@@ -4,6 +4,7 @@ import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
+import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
@@ -145,23 +146,27 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
   return (
     <div className="space-y-5">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
-        <Lightbulb className="size-4" aria-hidden /> Tip
+        <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
       <MascotSays action="think" size={96}>
         <span className="jp block text-2xl">{x.tip.pattern}</span>
         <span className="mt-1 block font-semibold text-stone-600">{x.tip.explanation}</span>
       </MascotSays>
-      <ul className="space-y-2">
-        {x.tip.examples.map((e) => (
-          <li key={e.ja} className="flex items-center gap-3 rounded-2xl p-3 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
-            <SpeakButton text={e.ja} />
-            <span>
-              <Glossed text={e.ja} className="jp block text-lg" />
-              <span className="block text-sm font-semibold text-stone-500">{e.en}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {x.tip.detail ? (
+        <GrammarDetail d={x.tip.detail} />
+      ) : (
+        <ul className="space-y-2">
+          {x.tip.examples.map((e) => (
+            <li key={e.ja} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+              <SpeakButton text={e.ja} />
+              <span>
+                <Glossed text={e.ja} className="jp block text-lg" />
+                <span className="block text-sm font-semibold text-stone-500">{e.en}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

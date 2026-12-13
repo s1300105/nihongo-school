@@ -1,0 +1,63 @@
+{
+  "words": {
+    "お茶": ["green tea", "お茶をください。", "Green tea, please."],
+    "紅茶": ["black tea", "紅茶は二百円です。", "Black tea is 200 yen."],
+    "コーヒー": ["coffee", "コーヒーをおねがいします。", "Coffee, please."],
+    "牛乳": ["milk", "牛乳が好きです。", "I like milk."],
+    "飲み物": ["a drink", "飲み物はどれですか。", "Which one is the drink?"],
+    "お菓子": ["sweets", "お菓子が大好きです。", "I love sweets."],
+    "甘い": ["sweet", "このお菓子は甘いです。", "These sweets are sweet."],
+    "おいしい": ["delicious", "このお茶はおいしいです。", "This tea is delicious."],
+    "飴": ["candy", "飴を二つください。", "Two candies, please."],
+    "砂糖": ["sugar", "砂糖をください。", "Sugar, please."]
+  },
+  "grammar": {
+    "G26": {
+      "explain": "と joins two nouns: お茶とお菓子 is \"tea and sweets\". Use it between things, not to join two sentences.",
+      "examples": [["お茶とお菓子をください。", "Tea and sweets, please."], ["コーヒーと紅茶はいくらですか。", "How much are the coffee and the black tea?"]]
+    }
+  },
+  "sentences": [
+    ["お茶をください。", "Green tea, please."],
+    ["これはお茶です。", "This is green tea."],
+    ["このお茶はいくらですか。", "How much is this tea?"],
+    ["紅茶をおねがいします。", "Black tea, please."],
+    ["紅茶は二百円です。", "Black tea is 200 yen."],
+    ["紅茶が好きです。", "I like black tea."],
+    ["コーヒーをください。", "Coffee, please."],
+    ["コーヒーは高いです。", "Coffee is expensive."],
+    ["コーヒーが大好きです。", "I love coffee."],
+    ["牛乳をください。", "Milk, please."],
+    ["牛乳は安いです。", "Milk is cheap."],
+    ["牛乳が嫌いです。", "I don't like milk."],
+    ["飲み物はどれですか。", "Which one is the drink?"],
+    ["飲み物をください。", "A drink, please."],
+    ["日本の飲み物が好きです。", "I like Japanese drinks."],
+    ["お菓子をください。", "Sweets, please."],
+    ["お菓子が大好きです。", "I love sweets."],
+    ["このお菓子は甘いです。", "These sweets are sweet."],
+    ["甘いお菓子が好きです。", "I like sweet sweets."],
+    ["そのコーヒーは甘いですか。", "Is that coffee sweet?"],
+    ["このお茶はおいしいです。", "This tea is delicious."],
+    ["おいしいお菓子をください。", "Delicious sweets, please."],
+    ["このカレーはおいしいです。", "This curry is delicious."],
+    ["お茶とお菓子をください。", "Tea and sweets, please."],
+    ["コーヒーと牛乳をおねがいします。", "Coffee and milk, please."],
+    ["紅茶とお菓子はいくらですか。", "How much are the black tea and the sweets?"],
+    ["パンとコーヒーをください。", "Bread and coffee, please."],
+    ["飴を二つください。", "Two candies, please."],
+    ["砂糖をください。", "Sugar, please."],
+    ["甘い飲み物が好きです。", "I like sweet drinks."],
+    ["このお茶は安いです。", "This tea is cheap."],
+    ["私はコーヒーが好きです。", "I like coffee."],
+    ["先生は紅茶が好きです。", "The teacher likes black tea."]
+  ],
+  "dialogue": [
+    ["you", "すみません、お茶をください。", "Excuse me, green tea, please."],
+    ["tanuki", "お菓子もおいしいです。", "The sweets are delicious too."],
+    ["you", "そのお菓子は甘いですか。", "Are those sweets sweet?"],
+    ["tanuki", "はい、甘いです。", "Yes, they're sweet."],
+    ["you", "お茶とお菓子をください。", "Tea and sweets, please."],
+    ["tanuki", "三百円です。ありがとうございます。", "That's 300 yen. Thank you."]
+  ]
+}

@@ -5,7 +5,8 @@ const chars = (s: string) => [...s].map((label) => ({ label }));
 
 describe("romajiOf", () => {
   it("writes Hepburn romaji", () => {
-    expect(romajiOf("こんにちは")).toBe("konnichiha");
+    expect(romajiOf("こんにちは")).toBe("konnichiwa");
+    expect(romajiOf("ほんは")).toBe("honha");
     expect(romajiOf("きって")).toBe("kitte");
     expect(romajiOf("しゃしん")).toBe("shashin");
     expect(romajiOf("コーヒー")).toBe("koohii");

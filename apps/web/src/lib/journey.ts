@@ -17,7 +17,7 @@ export type JourneyTown = {
 };
 
 export const N5_TOWNS: JourneyTown[] = [
-  { number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 7, at: [105, 440] },
+  { number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 9, at: [105, 440] },
   { number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 9, at: [245, 330] },
   { number: 3, name: "The Ferry Landing", host: "kappa", places: 6, at: [385, 425] },
   { number: 4, name: "Inari Shrine Town", host: "kitsune", places: 6, at: [505, 300] },

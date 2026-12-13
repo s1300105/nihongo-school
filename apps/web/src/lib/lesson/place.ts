@@ -342,13 +342,21 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     }
     const toMatchKana = (freshKana.filter((k) => !k.rule).length >= 2 ? freshKana.filter((k) => !k.rule) : shuffle(letters, rand)).slice(0, 5);
     if (toMatchKana.length >= 2) out.push({ kind: "match", pairs: shuffle(toMatchKana, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
+    // Then each new letter the other way round: see it, pick its sound (in a new order).
+    for (const k of shuffle(freshKana.filter((x) => !x.rule), rand)) {
+      const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
+      if (o.options.length >= 3)
+        out.push({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` });
+    }
     // Read words written only in kana known now (and the examples of the rules just learned).
     const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
       canRead(r.kana, known),
     );
-    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 4 : 3);
+    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 5 : 4);
+    // Wrong options: the romaji of any reading word of the town so far (only romaji is shown, so nothing unread).
+    const romajiPool = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? [])].map((x) => x.romaji);
     for (const r of pick) {
-      const o = options(r.romaji, readable.map((x) => x.romaji));
+      const o = options(r.romaji, [...readable.map((x) => x.romaji), ...romajiPool]);
       if (o.options.length < 3) continue;
       out.push({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` });
     }

@@ -120,9 +120,9 @@ export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 
   const kana = place.items.filter((i) => i.kind === "kana");
   if (kana.length) {
     const out = new Map<string, 1 | 2>();
-    const letters = kana.filter((k) => !k.rule);
-    const first = Math.ceil(letters.length / 2);
-    letters.forEach((k, i) => out.set(k.code, i < first ? 1 : 2));
+    // Letters and rules in teaching order, halved (a place of rules only, like the katakana rules, splits them too).
+    const first = Math.ceil(kana.length / 2);
+    kana.forEach((k, i) => out.set(k.code, i < first ? 1 : 2));
     for (const i of place.items) if (!out.has(i.code)) out.set(i.code, i.kind === "grammar" ? (file?.grammar?.[i.code]?.lesson ?? 2) : 2);
     return out;
   }
@@ -317,6 +317,9 @@ export async function buildPlace(
       return { kana, en, romaji: romajiOf(kana) };
     });
     if ((file.read ?? []).length < 4) errors.push(`${where} 読む語（read）が ${(file.read ?? []).length} 語（4 語以上必要）`);
+    // Lesson 1 teaches only letters: it needs words to read with them (and the kana from before).
+    const atOne = (file.read ?? []).filter(([kana]) => canRead(kana, knownAt(1))).length;
+    if (atOne < 3) errors.push(`${where} 1回目の授業で読める読む語が ${atOne} 語（3 語以上必要：1回目までのかなだけで書ける語を read に足す）`);
     built.readings = readings;
   }
   for (const w of built.words) {

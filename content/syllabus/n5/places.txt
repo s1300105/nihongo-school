@@ -9,39 +9,39 @@
 # what it needs. An AI talk follows every third place of a town (and the town's last place).
 
 == 1 | n5-pond | Kappa's Pond | かっぱ淵 | ひらがな・カタカナ、あいさつ、自己紹介、数字
--- 1 | Riverbank | 川辺で河童に会う | Say hello and say who you are
+-- 1 | Kappa's hut | 河童の小屋で河童に会う | Say hello and say who you are
 kana: K001-K010
 use: こんにちは はじめまして よろしくおねがいします 私
 grammar: G01
--- 2 | Stepping stones | 飛び石で名前を聞く | Ask someone's name and answer yes or no
+-- 2 | The little shrine | 小さな祠で名前を聞く | Ask someone's name and answer yes or no
 kana: K011-K020
 use: 名前 〜さん はい いいえ そう
 grammar: G03 G04
--- 3 | Kappa's hut | 河童の小屋 | Greet at different times of day
+-- 3 | The little bridge | 小橋で朝と夜のあいさつ | Greet at different times of day
 kana: K021-K030
 use: おはよう おはようございます こんばんは さようなら おやすみなさい
 grammar: G05
--- 4 | Village path | 村の道で自己紹介 | Say where you are from and what you do
+-- 4 | The stepping stones | 飛び石で自己紹介 | Say where you are from and what you do
 kana: K031-K038 K052
 use: 日本 〜人:じん 人 国 学生 先生
 grammar: G02
--- 5 | Reed bed | 葦の原で数える | Count from one to five and thank someone
+-- 5 | The waterfall | 滝のそばで数える | Count from one to five and thank someone
 kana: K039-K051
 use: 一 二 三 四 五 ありがとう ありがとうございます
 grammar: G06
--- 6 | Fishing rocks | 釣り岩で番号を言う | Count to ten and say numbers
+-- 6 | The bamboo path | 竹の小道で番号を言う | Count to ten and say numbers
 kana: K053-K067
 use: 六 七 八 九 十 ゼロ 番号
 know: 零
--- 7 | Lantern lane | 灯りの小道で言葉を聞く | Say which languages you speak
+-- 7 | The cucumber patch | きゅうり畑で言葉を聞く | Say which languages you speak
 kana: K068-K082
 use: 日本語 英語 〜語 あなた 何 誰
 grammar: G10
--- 8 | Old willow | 柳の下で年を聞く | Ask and say age and where someone is from
+-- 8 | The farmhouse | 農家で年を聞く | Ask and say age and where someone is from
 kana: K083-K098
 use: 外国人 外国 留学生 〜歳 いくつ 友達
 know: 大使館
--- 9 | Village gate | 村の門で別れのあいさつ | Apologise, thank and say goodbye politely
+-- 9 | The village gate | 村の門で別れのあいさつ | Apologise, thank and say goodbye politely
 kana: K099-K104
 use: すみません ごめんなさい どうも ええ ようこそ どういたしまして しつれいします
 

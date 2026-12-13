@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider } from "@/components/word-card";
-import { ScriptProvider, type ScriptGateData } from "./script";
+import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
@@ -271,7 +271,9 @@ export function Player({
                 {!result.right && result.correct ? (
                   <p className="font-bold">
                     <span className="opacity-70">Answer: </span>
-                    <span className="jp">{result.correct}</span>
+                    <span className="jp">
+                      <Shown text={result.correct} />
+                    </span>
                   </p>
                 ) : null}
               </div>

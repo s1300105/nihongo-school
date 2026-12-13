@@ -1,13 +1,7 @@
 {
   "kana": {
   },
-  "read": [
-    ["アイス", "ice cream"],
-    ["ココア", "cocoa"],
-    ["キウイ", "kiwi"],
-    ["スイス", "Switzerland"],
-    ["カカオ", "cacao"]
-  ],
+  "read": [["アイス", "ice cream"], ["ココア", "cocoa"], ["キウイ", "kiwi"], ["スイス", "Switzerland"], ["カカオ", "cacao"], ["イカ", "squid"], ["カキ", "oyster"]],
   "words": {
     "六": ["six", "六、七、八、九、十。", "Six, seven, eight, nine, ten."],
     "七": ["seven (also read しち)", "私の番号は七です。", "My number is seven."],

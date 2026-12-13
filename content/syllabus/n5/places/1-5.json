@@ -6,16 +6,7 @@
     "っ": {"note": "A small っ doubles the next consonant — a tiny pause: きって kitte (stamp), ざっし zasshi (magazine).", "examples": [["きって", "stamp"], ["ざっし", "magazine"]]},
     "ー・ああ": {"note": "Long vowels: in hiragana you write the vowel again — おかあさん okaasan. えい and おう are a long e and a long o: せんせい sensei, ありがとう arigatō.", "examples": [["おかあさん", "mother"], ["おとうさん", "father"], ["ありがとう", "thank you"]]}
   },
-  "read": [
-    ["りんご", "apple"],
-    ["さくら", "cherry blossoms"],
-    ["くるま", "car"],
-    ["わたし", "I"],
-    ["ほん", "book"],
-    ["みかん", "mandarin orange"],
-    ["ぎゅうにゅう", "milk"],
-    ["おちゃ", "green tea"]
-  ],
+  "read": [["りんご", "apple"], ["さくら", "cherry blossoms"], ["くるま", "car"], ["わたし", "I"], ["ほん", "book"], ["みかん", "mandarin orange"], ["ぎゅうにゅう", "milk"], ["おちゃ", "green tea"], ["よる", "night"], ["いろ", "colour"], ["はる", "spring"]],
   "words": {
     "一": ["one", "一、二、三。", "One, two, three."],
     "二": ["two", "はい、二です。", "Yes, it's two."],

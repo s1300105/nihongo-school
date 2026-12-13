@@ -17,8 +17,12 @@ const YOON: Record<string, string> = { ゃ: "ya", ゅ: "yu", ょ: "yo" };
 const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
 /** Hepburn romaji of a kana word (hiragana or katakana). Particles は・へ・を alone read wa, e, o. */
+/** Words whose は is read wa (an old particle inside a set phrase). */
+const WORD_ROMAJI: Record<string, string> = { こんにちは: "konnichiwa", こんばんは: "konbanwa" };
+
 export function romajiOf(kana: string, particle = false): string {
   if (particle && (kana === "は" || kana === "へ" || kana === "を")) return { は: "wa", へ: "e", を: "o" }[kana]!;
+  if (WORD_ROMAJI[kana]) return WORD_ROMAJI[kana];
   const h = toHira(kana);
   let out = "";
   for (let i = 0; i < h.length; i++) {
@@ -117,6 +121,9 @@ export function gateText(text: string, gate: ScriptGate | null | undefined): str
     if (fine(surface) && (h || !HAS_KANJI.test(surface))) return surface;
     if (canRead(reading, gate.known)) return reading;
     romaji = true;
+    // A tile of a word and its です (かっぱです) reads better apart: kappa desu.
+    const m = reading.match(/^(.+?)(です|でした|じゃないです)$/);
+    if (m) return `${romajiOf(m[1])} ${romajiOf(m[2])}`;
     return romajiOf(reading, PARTICLES.has(surface));
   });
   // Keep the sentence's end punctuation, which the pieces leave out.

@@ -1,16 +1,7 @@
 {
   "kana": {
   },
-  "read": [
-    ["いえ", "house"],
-    ["うえ", "above"],
-    ["かお", "face"],
-    ["あか", "red"],
-    ["あき", "autumn"],
-    ["いけ", "pond"],
-    ["こえ", "voice"],
-    ["えき", "station"]
-  ],
+  "read": [["いえ", "house"], ["うえ", "above"], ["かお", "face"], ["あか", "red"], ["あき", "autumn"], ["いけ", "pond"], ["こえ", "voice"], ["えき", "station"], ["あい", "love"], ["あお", "blue"], ["おおい", "many"]],
   "words": {
     "こんにちは": ["hello (daytime)", "こんにちは、私はかっぱです。", "Hello, I'm Kappa."],
     "はじめまして": ["nice to meet you (first meeting)", "はじめまして、私はたぬきです。", "Nice to meet you, I'm Tanuki."],

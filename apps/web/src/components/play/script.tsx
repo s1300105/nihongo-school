@@ -28,3 +28,15 @@ export function useShow() {
   const g = useContext(Ctx);
   return useCallback((text: string) => gateText(text, g), [g]);
 }
+
+const JP_RUN = /[぀-ヿ一-鿿々〜ー。、？！「」・]+/g;
+
+/** A text that mixes Japanese with English (an answer such as 「たぬき — tanuki」), its Japanese shown as the
+ * learner can read it. */
+export function Shown({ text }: { text: string }) {
+  const g = useContext(Ctx);
+  if (!g) return <>{text}</>;
+  if (g.readings.has(text)) return <>{gateText(text, g)}</>;
+  // Each sentence on its own: the readings are kept per sentence.
+  return <>{text.replace(JP_RUN, (run) => run.split(/(?<=[。？！])/).filter(Boolean).map((x) => gateText(x, g)).join(" "))}</>;
+}

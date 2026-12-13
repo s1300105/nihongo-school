@@ -1,14 +1,7 @@
 {
   "kana": {
   },
-  "read": [
-    ["トマト", "tomato"],
-    ["メロン", "melon"],
-    ["ホテル", "hotel"],
-    ["ミルク", "milk"],
-    ["カメラ", "camera"],
-    ["アメリカ", "America"]
-  ],
+  "read": [["トマト", "tomato"], ["メロン", "melon"], ["ホテル", "hotel"], ["ミルク", "milk"], ["カメラ", "camera"], ["アメリカ", "America"], ["マスク", "mask"], ["メモ", "memo"], ["アニメ", "anime"]],
   "words": {
     "外国人": ["foreigner, a person from another country", "私は外国人です。", "I'm a foreigner."],
     "外国": ["a foreign country", "先生は外国の人です。", "The teacher is from abroad."],

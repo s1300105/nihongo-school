@@ -1,13 +1,7 @@
 {
   "kana": {
   },
-  "read": [
-    ["テニス", "tennis"],
-    ["ネクタイ", "necktie"],
-    ["ナイフ", "knife"],
-    ["テキスト", "textbook"],
-    ["ソフト", "software; soft"]
-  ],
+  "read": [["テニス", "tennis"], ["ネクタイ", "necktie"], ["ナイフ", "knife"], ["テキスト", "textbook"], ["ソフト", "software; soft"], ["テスト", "test"], ["ツナ", "tuna"], ["タイ", "Thailand"]],
   "words": {
     "日本語": ["Japanese (the language)", "私は日本語の学生です。", "I'm a student of Japanese."],
     "英語": ["English (the language)", "はい、英語です。", "Yes, it's English."],

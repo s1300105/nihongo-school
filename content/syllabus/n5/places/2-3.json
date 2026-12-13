@@ -64,5 +64,9 @@
     ["tanuki", "三百円です。", "That's 300 yen."],
     ["you", "みかんも二つください。", "Two mandarin oranges too, please."],
     ["tanuki", "はい、ありがとうございます。", "Sure, thank you."]
+  ],
+  "questions": [
+    ["How many apples do you buy?", "Three", "Two", "One"],
+    ["What else do you buy?", "Two mandarin oranges", "Three mandarin oranges", "Bread"]
   ]
 }

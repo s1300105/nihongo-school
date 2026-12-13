@@ -1,11 +1,30 @@
-import { Dumbbell, Layers, PenLine } from "lucide-react";
+import { Dumbbell, Layers, PenLine, Timer } from "lucide-react";
 import Link from "next/link";
 import { btn, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { phraseOf } from "@/lib/practice-session";
 
-/** Practice: the phrases and fixes that are due, as a quick game; and what is waiting. */
+/** A minute of quick questions on the words met in lessons (Practice → Speed review). */
+function SpeedCard() {
+  return (
+    <Link
+      href="/practice/speed"
+      className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#fff4d6] to-[#ffe7b8] p-5 shadow-[0_12px_30px_-16px_rgba(240,165,0,0.7)] ring-1 ring-amber-900/[0.06] transition hover:-translate-y-0.5"
+    >
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#ffc933] to-[#f0a500] text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
+        <Timer className="size-7" aria-hidden />
+      </span>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="text-xs font-extrabold tracking-[0.12em] text-amber-700 uppercase">Speed review</p>
+        <p className="text-lg font-black text-stone-800">How many words in 60 seconds?</p>
+        <p className="text-sm font-bold text-stone-500">Words from your lessons · up to 10 XP</p>
+      </div>
+    </Link>
+  );
+}
+
+/** Practice: the phrases and fixes that are due, as a quick game; speed review; and what is waiting. */
 export default async function PracticeHub() {
   const s = await requireSession();
   const now = new Date().toISOString();
@@ -25,6 +44,9 @@ export default async function PracticeHub() {
         <Link href="/home" className={btn.green}>
           Go to a lesson
         </Link>
+        <div className="mt-4 w-full max-w-md">
+          <SpeedCard />
+        </div>
       </div>
     );
   }
@@ -41,6 +63,8 @@ export default async function PracticeHub() {
           </Link>
         </div>
       </Tile>
+
+      <SpeedCard />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Tile className="flex items-center gap-4">

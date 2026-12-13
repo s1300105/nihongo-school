@@ -66,5 +66,9 @@
     ["you", "スプーンを五本ください。全部いくらですか。", "Five spoons, please. How much is it all?"],
     ["tanuki", "千円です。", "It's 1,000 yen."],
     ["you", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["How many plates do you buy?", "Five", "Six", "One"],
+    ["How much is it all?", "1,000 yen", "500 yen", "100 yen"]
   ]
 }

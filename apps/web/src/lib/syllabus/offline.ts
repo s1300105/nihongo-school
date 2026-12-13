@@ -136,3 +136,13 @@ export function pictureCodes(): Set<string> {
   if (!existsSync(dir)) return new Set();
   return new Set(readdirSync(dir).filter((f) => /^V\d+\.webp$/.test(f)).map((f) => f.replace(".webp", "")));
 }
+
+/** Word categories (content/syllabus/<rank>/categories.json: { "<category, in English>": [label, ...] }), as label → category. */
+export function wordCategories(rank: string): Map<string, string> {
+  const file = path.join(ROOT, "content/syllabus", rank, "categories.json");
+  const out = new Map<string, string>();
+  if (!existsSync(file)) return out;
+  const data = JSON.parse(readFileSync(file, "utf8")) as Record<string, string[]>;
+  for (const [category, labels] of Object.entries(data)) for (const l of labels) out.set(l, category);
+  return out;
+}

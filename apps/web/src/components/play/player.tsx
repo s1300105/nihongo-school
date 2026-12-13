@@ -9,7 +9,24 @@ import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
 import { play, preloadSounds, setSound, soundOn } from "./sound";
-import { type Answer, BuildView, ChoiceView, FillView, IntroView, ListenView, MatchView, PictureView, StoryView, TipView, TypeView } from "./views";
+import {
+  type Answer,
+  BuildView,
+  ChoiceView,
+  ComprehendView,
+  FillView,
+  IntroView,
+  ListenView,
+  MatchView,
+  MemoryView,
+  PictureView,
+  SayView,
+  SpotView,
+  StoryView,
+  TipView,
+  TrueFalseView,
+  TypeView,
+} from "./views";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
@@ -190,6 +207,31 @@ export function Player({
             <FillView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "type" ? (
             <TypeView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "spot" ? (
+            <SpotView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "truefalse" ? (
+            <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "comprehend" ? (
+            <ComprehendView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "memory" ? (
+            <MemoryView
+              x={x}
+              onDone={(right) => {
+                record(right, false);
+                setResult({ right, correct: "" });
+                setChecked(true);
+              }}
+            />
+          ) : x.kind === "say" ? (
+            <SayView
+              x={x}
+              checked={checked}
+              onAnswer={onAnswer}
+              onSkip={() => {
+                setSkipped((s) => new Set(s).add(index));
+                next();
+              }}
+            />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
           )}
@@ -245,7 +287,7 @@ export function Player({
                 "Continue"
               )}
             </button>
-          ) : x.kind === "match" ? (
+          ) : x.kind === "match" || x.kind === "memory" ? (
             <span />
           ) : (
             <button type="button" onClick={check} disabled={!ready} className={`${btn.green} sm:w-48`}>

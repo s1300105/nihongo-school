@@ -124,3 +124,22 @@ export function typedIsRight(typed: string, answers: readonly string[]): boolean
   const said = bySound(t);
   return answers.some((a) => a.replace(/\s/g, "") === t.replace(/\s/g, "") || (said !== "" && bySound(a) === said));
 }
+
+/** How close two strings are (0–1), by edit distance. */
+function closeness(a: string, b: string) {
+  if (!a || !b) return 0;
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0];
+    d[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const t = d[j];
+      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = t;
+    }
+  }
+  return 1 - d[b.length] / Math.max(a.length, b.length);
+}
+/** Said well enough: what was heard is close to one of the ways to write it (by sound where it can be). */
+export const saidRight = (heard: readonly string[], answers: readonly string[]) =>
+  heard.some((h) => answers.some((a) => closeness(bySound(h), bySound(a)) >= 0.7));

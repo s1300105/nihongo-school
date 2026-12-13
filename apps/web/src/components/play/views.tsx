@@ -1,12 +1,13 @@
 "use client";
 
-import { Heart, Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
+import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
-import { toKana, typedIsRight } from "@/lib/lesson/kana";
+import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
-import { play, speak } from "./sound";
+import { play, speak, speakAll } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
 export type Answer = { ready: boolean; right: boolean; correct: string };
@@ -172,6 +173,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   return (
     <div className="space-y-6">
       <Title>{x.label}</Title>
+      {x.say || x.picture || x.prompt ? (
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
           {x.say ? <SpeakButton text={x.say} voice={x.voice} /> : null}
@@ -182,6 +184,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
           {x.prompt ? <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.prompt}</span> : null}
         </span>
       </MascotSays>
+      ) : null}
       <Options options={x.options} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
     </div>
   );
@@ -240,23 +243,34 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
     onAnswer({ ready: text.trim() !== "", right: typedIsRight(text, x.answers), correct: x.show });
   }, [text, x, onAnswer]);
   useEffect(() => {
-    if (checked) speak(x.say);
-  }, [checked, x.say]);
+    if (checked || x.listen) {
+      const t = setTimeout(() => speak(x.say), x.listen && !checked ? 300 : 0);
+      return () => clearTimeout(t);
+    }
+  }, [checked, x.say, x.listen]);
   useEffect(() => {
     input.current?.focus();
   }, []);
   return (
     <div className="space-y-6">
-      <Title>Type it in Japanese</Title>
-      <MascotSays action="think" size={92}>
-        <span className="flex items-center gap-3">
-          {x.picture ? (
-            // eslint-disable-next-line @next/next/no-img-element -- small static picture
-            <img src={x.picture} alt="" width={96} height={96} className="size-20 object-contain" />
-          ) : null}
-          <span className="text-xl">{x.prompt}</span>
-        </span>
-      </MascotSays>
+      <Title>{x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
+      {x.listen ? (
+        <div className="flex items-end justify-center gap-4">
+          <SpeakButton text={x.say} size="lg" />
+          <SpeakButton text={x.say} slow />
+          {checked ? <p className="self-center font-semibold text-stone-500">{x.prompt}</p> : null}
+        </div>
+      ) : (
+        <MascotSays action="think" size={92}>
+          <span className="flex items-center gap-3">
+            {x.picture ? (
+              // eslint-disable-next-line @next/next/no-img-element -- small static picture
+              <img src={x.picture} alt="" width={96} height={96} className="size-20 object-contain" />
+            ) : null}
+            <span className="text-xl">{x.prompt}</span>
+          </span>
+        </MascotSays>
+      )}
       <input
         ref={input}
         value={text}
@@ -607,14 +621,340 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
           );
         })}
       </div>
-      {drag?.moved ? (
-        <span
-          aria-hidden
-          className={`${TILE} pointer-events-none fixed z-50 scale-105 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
-          style={{ left: drag.x - drag.dx, top: drag.y - drag.dy }}
+      {/* The tile under the pointer, drawn on the page itself: inside the lesson an animated (transformed) parent
+          would make "fixed" relative to it, not to the screen, and the tile would sit away from the pointer. */}
+      {drag?.moved
+        ? createPortal(
+            <span className="game" aria-hidden>
+              <span
+                className={`${TILE} pointer-events-none fixed z-50 m-0 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
+                style={{ left: drag.x - drag.dx, top: drag.y - drag.dy, transform: "scale(1.05)" }}
+              >
+                {x.tiles[drag.tile]}
+              </span>
+            </span>,
+            document.body,
+          )
+        : null}
+    </div>
+  );
+}
+
+
+const CARD = "bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]";
+
+/** A sentence with one wrong particle: tap it. */
+export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "spot" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => {
+    onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say });
+  }, [picked, x, onAnswer]);
+  useEffect(() => {
+    if (checked) speak(x.say);
+  }, [checked, x.say]);
+  return (
+    <div className="space-y-6">
+      <Title>Tap the mistake</Title>
+      <div className={`rounded-3xl p-5 ${CARD}`}>
+        <p className="jp flex flex-wrap items-center gap-x-1 gap-y-2 text-2xl">
+          {x.parts.map((p, i) =>
+            p.tile ? (
+              <button
+                key={i}
+                type="button"
+                disabled={checked}
+                onClick={() => {
+                  setPicked(i);
+                  play("tap");
+                }}
+                className={`relative rounded-xl px-2 py-0.5 transition ${
+                  checked && i === x.wrong
+                    ? "bg-rose-50 text-rose-600 ring-2 ring-rose-400"
+                    : picked === i
+                      ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400"
+                      : "bg-stone-100/80 hover:bg-stone-200/80"
+                }`}
+              >
+                {checked && i === x.wrong ? <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-base font-bold text-emerald-600">{x.right}</span> : null}
+                {p.text}
+              </button>
+            ) : (
+              <span key={i}>{p.text}</span>
+            ),
+          )}
+        </p>
+        <p className="mt-2 font-semibold text-stone-500">{x.en}</p>
+      </div>
+      <p className="text-center text-sm font-semibold text-stone-400">One piece is wrong. Which one?</p>
+    </div>
+  );
+}
+
+/** A picture and a sentence: true or not? */
+export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "truefalse" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [picked, setPicked] = useState<boolean | null>(null);
+  useEffect(() => {
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct });
+  }, [picked, x, onAnswer]);
+  useEffect(() => {
+    speak(x.say);
+  }, [x.say]);
+  const tone = (v: boolean) =>
+    checked
+      ? v === x.answer
+        ? "bg-emerald-50 text-emerald-700 ring-2 ring-emerald-400"
+        : picked === v
+          ? "bg-rose-50 text-rose-600 ring-2 ring-rose-400 animate-shake"
+          : `${CARD} opacity-60`
+      : picked === v
+        ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400"
+        : `${CARD} hover:-translate-y-px`;
+  return (
+    <div className="space-y-6">
+      <Title>True or false?</Title>
+      <div className={`flex flex-col items-center gap-4 rounded-3xl p-6 ${CARD}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static picture */}
+        <img src={x.picture} alt="" width={160} height={160} className="size-32 object-contain sm:size-40" />
+        <div className="flex items-center gap-3">
+          <SpeakButton text={x.say} />
+          <span className="jp text-2xl">{x.statement}</span>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        {[true, false].map((v) => (
+          <button
+            key={String(v)}
+            type="button"
+            disabled={checked}
+            onClick={() => {
+              setPicked(v);
+              play("tap");
+            }}
+            className={`flex flex-col items-center gap-1 rounded-3xl py-5 text-lg font-extrabold transition ${tone(v)}`}
+          >
+            {v ? <Check className="size-9 text-emerald-500" strokeWidth={3} aria-hidden /> : <XIcon className="size-9 text-rose-500" strokeWidth={3} aria-hidden />}
+            {v ? "True" : "False"}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Turn two cards at a time to find the pairs. A few misses are fine; many count as a slip. */
+export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory" }>; onDone: (right: boolean) => void }) {
+  const cards = useMemo(() => {
+    const all = x.pairs.flatMap((p, i) => [
+      { pair: i, side: "ja" as const, text: p.ja },
+      { pair: i, side: "en" as const, text: p.en, picture: p.picture },
+    ]);
+    // A fixed shuffle per exercise, so a re-render does not move the cards.
+    let h = 7;
+    for (const c of all) for (const ch of c.text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return all
+      .map((c, k) => ({ c, k: ((h ^ (k * 2654435761)) >>> 0) % 1000 }))
+      .sort((a, b) => a.k - b.k)
+      .map((v) => v.c);
+  }, [x.pairs]);
+  const [open, setOpen] = useState<number[]>([]);
+  const [found, setFound] = useState<Set<number>>(new Set());
+  const [misses, setMisses] = useState(0);
+  const flip = (i: number) => {
+    if (open.length === 2 || open.includes(i) || found.has(cards[i].pair)) return;
+    const next = [...open, i];
+    setOpen(next);
+    if (cards[i].side === "ja") speak(cards[i].text);
+    else play("tap");
+    if (next.length < 2) return;
+    const [a, b] = next.map((k) => cards[k]);
+    if (a.pair === b.pair && a.side !== b.side) {
+      play("right");
+      const f = new Set(found).add(a.pair);
+      setTimeout(() => {
+        setFound(f);
+        setOpen([]);
+        if (f.size === x.pairs.length) setTimeout(() => onDone(misses <= x.pairs.length + 2), 300);
+      }, 450);
+    } else {
+      setMisses((m) => m + 1);
+      setTimeout(() => setOpen([]), 900);
+    }
+  };
+  return (
+    <div className="space-y-6">
+      <div className="flex items-end justify-between gap-3">
+        <Title>Find the pairs</Title>
+        <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
+      </div>
+      <ul className="grid grid-cols-4 gap-2.5">
+        {cards.map((c, i) => {
+          const shown = open.includes(i) || found.has(c.pair);
+          return (
+            <li key={i} className="aspect-[3/4] [perspective:600px]">
+              <button
+                type="button"
+                onClick={() => flip(i)}
+                aria-label={shown ? c.text : `Card ${i + 1}`}
+                className={`relative size-full transition-transform duration-300 [transform-style:preserve-3d] ${shown ? "[transform:rotateY(180deg)]" : ""}`}
+              >
+                <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#2bbf76] to-[#168049] text-2xl font-black text-white/70 shadow-[0_8px_18px_-10px_rgba(22,128,73,0.8)] [backface-visibility:hidden]">
+                  ?
+                </span>
+                <span
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl p-1.5 text-center [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+                    found.has(c.pair) ? "bg-emerald-50 text-emerald-700 ring-2 ring-emerald-300" : CARD
+                  }`}
+                >
+                  {c.picture ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- small static picture
+                    <img src={c.picture} alt="" width={56} height={56} className="size-10 object-contain" />
+                  ) : null}
+                  <span className={c.side === "ja" ? "jp text-lg font-bold leading-tight" : "text-xs font-bold leading-tight"}>{c.text}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Hear the scene (no text), answer a question; then read it. */
+export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "comprehend" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const [now, setNow] = useState(-1);
+  const [heard, setHeard] = useState(false);
+  useEffect(() => {
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.options[x.answer] });
+  }, [picked, x, onAnswer]);
+  const playAll = () => {
+    setHeard(true);
+    void speakAll(
+      x.lines.map((l) => ({ text: l.ja, voice: voiceOfSpeaker(l.name) })),
+      setNow,
+    );
+  };
+  return (
+    <div className="space-y-6">
+      <Title>Listen and answer</Title>
+      <div className={`flex items-center gap-4 rounded-3xl p-4 ${CARD}`}>
+        <button
+          type="button"
+          onClick={playAll}
+          aria-label="Play the conversation"
+          className="flex size-16 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] transition hover:-translate-y-0.5 active:scale-95"
         >
-          {x.tiles[drag.tile]}
-        </span>
+          <PlayIcon className="ml-1 size-7" fill="currentColor" aria-hidden />
+        </button>
+        <div className="min-w-0">
+          <p className="font-extrabold text-stone-700">{heard ? (now >= 0 ? `Line ${now + 1} of ${x.lines.length}` : "Play it again if you like") : "Play the conversation"}</p>
+          <p className="text-sm font-semibold text-stone-400">{x.lines.length} lines · no text until you answer</p>
+        </div>
+      </div>
+      <p className="text-xl font-extrabold text-stone-800">{x.question}</p>
+      <Options options={x.options} ja={false} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
+      {checked ? (
+        <ul className={`space-y-1.5 rounded-3xl p-4 ${CARD}`}>
+          {x.lines.map((l, i) => (
+            <li key={i} className="text-sm">
+              <span className="font-extrabold text-stone-400">{l.name}: </span>
+              <span className="jp text-base">{l.ja}</span>
+              <span className="block text-stone-500">{l.en}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+type Recognizer = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  start(): void;
+  abort(): void;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+};
+const recognizerClass = () =>
+  typeof window === "undefined"
+    ? undefined
+    : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
+      (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
+
+/** Say it aloud; the browser's speech recognition listens. Browsers without it skip the question. */
+export function SayView({ x, checked, onAnswer, onSkip }: { x: Extract<Exercise, { kind: "say" }>; checked: boolean; onAnswer: (a: Answer) => void; onSkip: () => void }) {
+  const [heard, setHeard] = useState<string[] | null>(null);
+  const [listening, setListening] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const rec = useRef<Recognizer | null>(null);
+  const can = typeof window !== "undefined" && !!recognizerClass();
+  useEffect(() => {
+    onAnswer({ ready: heard !== null, right: heard !== null && saidRight(heard, x.answers), correct: x.text });
+  }, [heard, x, onAnswer]);
+  useEffect(() => () => rec.current?.abort(), []);
+  const listen = () => {
+    const R = recognizerClass();
+    if (!R) return;
+    rec.current?.abort();
+    const r = new R();
+    r.lang = "ja-JP";
+    r.interimResults = false;
+    r.maxAlternatives = 5;
+    r.onresult = (e) => {
+      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
+      setHeard(alts);
+      setProblem(null);
+    };
+    r.onerror = (e) => setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
+    r.onend = () => setListening(false);
+    rec.current = r;
+    setListening(true);
+    setHeard(null);
+    r.start();
+  };
+  return (
+    <div className="space-y-6">
+      <Title>Say it aloud</Title>
+      <div className={`flex items-center gap-4 rounded-3xl p-5 ${CARD}`}>
+        <SpeakButton text={x.text} />
+        <div className="min-w-0">
+          <p className="jp text-2xl">{x.text}</p>
+          <p className="font-semibold text-stone-500">{x.en}</p>
+        </div>
+      </div>
+      {can ? (
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            disabled={checked || listening}
+            onClick={listen}
+            aria-label="Speak"
+            className={`flex size-24 items-center justify-center rounded-full text-white transition ${
+              listening ? "animate-pulse bg-gradient-to-b from-[#fb6b85] to-[#e11d48] shadow-[0_0_0_10px_rgba(251,113,133,0.2)]" : "bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] shadow-[0_10px_24px_-8px_rgba(27,154,91,0.8)] hover:-translate-y-0.5"
+            }`}
+          >
+            <Mic className="size-10" aria-hidden />
+          </button>
+          <p className="text-sm font-bold text-stone-500">{listening ? "Listening…" : heard ? "Tap to try again" : "Tap and speak"}</p>
+          {heard ? (
+            <p className="jp rounded-2xl bg-stone-100 px-4 py-2 text-lg">
+              <span className="mr-2 text-sm font-bold text-stone-400">I heard:</span>
+              {heard[0]}
+            </p>
+          ) : null}
+          {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+        </div>
+      ) : (
+        <p className="rounded-2xl bg-amber-50 px-4 py-3 text-center font-bold text-amber-800">Speaking practice needs Chrome, Edge or Safari.</p>
+      )}
+      {!checked ? (
+        <button type="button" onClick={onSkip} className="mx-auto block text-sm font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
+          Can&apos;t speak now
+        </button>
       ) : null}
     </div>
   );

@@ -7,7 +7,8 @@ import { btn, Cucumber, Ring } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
 import type { KappaAction } from "@/lib/mascot";
-import { play } from "./sound";
+import { CHEERS } from "@/lib/speech";
+import { play, speak } from "./sound";
 
 function Count({ to, ms = 700 }: { to: number; ms?: number }) {
   const [n, setN] = useState(0);
@@ -55,9 +56,17 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
   ];
   const [i, setI] = useState(0);
   const screen = screens[i];
+  // The kappa says a short cheer on the first screen, just after the chime (a recording, with a subtitle).
+  const [cheer] = useState(() => {
+    const list = accuracy === 100 ? CHEERS.perfect : CHEERS.done;
+    return list[Math.floor(Math.random() * list.length)];
+  });
   useEffect(() => {
     play("done");
-  }, [i]);
+    if (i > 0) return;
+    const t = setTimeout(() => speak(cheer[0], false, "aoi"), 900);
+    return () => clearTimeout(t);
+  }, [i, cheer]);
   const last = i === screens.length - 1;
   const next = last ? (
     <Link href={exitHref} className={`${btn.green} w-full sm:w-72`}>
@@ -73,6 +82,13 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
     <div className="flex min-h-[calc(100dvh-2rem)] flex-col items-center justify-between gap-8 px-4 py-8 text-center">
       <div className="flex flex-1 flex-col items-center justify-center gap-6">
         {/* One mascot for every screen, so it stays put and changes its move. */}
+        {screen === "summary" ? (
+          <p className="animate-rise relative rounded-2xl border-2 border-stone-200 bg-white px-4 py-2 shadow-sm" style={{ animationDelay: "800ms" }}>
+            <span className="jp block text-xl font-bold">{cheer[0]}</span>
+            <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
+            <span aria-hidden className="absolute -bottom-2 left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-stone-200 bg-white" />
+          </p>
+        ) : null}
         <Mascot action={MOVE[screen]} once then="fun" size={screen === "summary" ? 220 : 160} />
         {screen === "summary" ? (
           <>

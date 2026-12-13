@@ -64,7 +64,15 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   };
 
   const known = [...words.values()].filter((w) => taught.has(w.word.code)).map((w) => w.word);
-  const phrase = (w: BuiltWord, i: number): Phrase => ({ position: i + 1, expression: w.label, reading: w.reading, meaning: w.meaning, exampleJa: w.ja, exampleEn: w.en });
+  const phrase = (w: BuiltWord, i: number): Phrase => ({
+    position: i + 1,
+    expression: w.label,
+    reading: w.reading,
+    meaning: w.meaning,
+    exampleJa: w.ja,
+    exampleEn: w.en,
+    ...(w.picture ? { picture: w.picture } : {}),
+  });
   const options = (answer: string, pool: string[], n = 3) => {
     const others = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand).slice(0, n);
     const all = shuffle([answer, ...others], rand);
@@ -83,6 +91,16 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     return { kind: "listen", say: w.label, options: o.options, answer: o.answer, meaning: w.meaning };
   };
 
+  /** "Which one is X?" with three other known words' pictures, when the word and three others have one. */
+  const pictureOf = (w: BuiltWord): Exercise | null => {
+    if (!w.picture) return null;
+    const seenPics = new Set([w.picture]);
+    const others = shuffle(known.filter((k) => k.picture && k.code !== w.code), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
+    if (others.length < 3) return null;
+    const all = shuffle([w, ...others.slice(0, 3)], rand);
+    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
+  };
+
   const out: Exercise[] = [];
 
   // 1. Review: two earlier words that most need meeting again.
@@ -90,7 +108,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     .filter((w) => seqOf(w.code) < place.seq)
     .sort((a, b) => need(b.code) * weight(b.code) - need(a.code) * weight(a.code) + (rand() - 0.5));
   reviewable.slice(0, 2).forEach((w, i) => {
-    out.push(i === 0 ? meaningOf(w) : hear(w));
+    out.push(i === 0 ? (pictureOf(w) ?? meaningOf(w)) : hear(w));
     meet([w.code]);
   });
 
@@ -98,7 +116,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
   fresh.forEach((w, i) => {
     if (firstTime) out.push({ kind: "intro", phrase: phrase(w, i) });
-    out.push(w.tier === "know" || i % 2 === 0 ? meaningOf(w) : wordFor(w));
+    out.push(w.tier === "know" || i % 2 === 0 ? (pictureOf(w) ?? meaningOf(w)) : wordFor(w));
     meet([w.code, w.code]);
   });
 

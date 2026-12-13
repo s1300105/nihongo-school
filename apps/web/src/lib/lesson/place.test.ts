@@ -1,17 +1,23 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, placeFiles } from "@/lib/syllabus/offline";
+import { offlineTagger, pictureCodes, placeFiles } from "@/lib/syllabus/offline";
 import { buildPlaceLesson, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
 let built: BuiltPlace;
 let before: Set<string>;
+let market: { seq: number; content: BuiltPlace }[] = [];
 beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
   const place = places.find((p) => p.town === 2 && p.number === 1)!;
   const file = placeFiles("n5").find(([t, n]) => t === 2 && n === 1)![2];
   built = (await buildPlace(place, file, tag)).built;
   before = new Set(places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code)));
+  const pictures = pictureCodes();
+  for (const [t, n, f] of placeFiles("n5").filter(([t]) => t === 2)) {
+    const p = places.find((x) => x.town === t && x.number === n)!;
+    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures })).built });
+  }
 }, 60000);
 
 const input = (lesson: 1 | 2 | 3, extra: Partial<PlaceLessonInput> = {}): PlaceLessonInput => ({
@@ -60,5 +66,28 @@ describe("buildPlaceLesson", () => {
     const mizu = built.words.find((w) => w.label === "水")!.code;
     const count = (seen: Map<string, number>) => buildPlaceLesson(input(3, { seen })).items.filter((c) => c === pan).length;
     expect(count(new Map([[pan, 0], [mizu, 15]]))).toBeGreaterThanOrEqual(count(new Map([[pan, 15], [mizu, 0]])));
+  });
+
+  it("asks to pick the picture for a word that has one, among other known words' pictures", () => {
+    const teaHouse = market[5]; // 2-6: お茶, 紅茶, コーヒー, 牛乳 in lesson 1, all with pictures
+    const { exercises } = buildPlaceLesson({
+      place: teaHouse,
+      earlier: market.slice(0, 5),
+      before: new Set(market.slice(0, 5).flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])),
+      seen: new Map(),
+      lesson: 1,
+      firstTime: true,
+      seed: 3,
+    });
+    const pics = exercises.filter((e) => e.kind === "picture");
+    expect(pics.length).toBeGreaterThan(0);
+    for (const e of pics) {
+      if (e.kind !== "picture") continue;
+      expect(new Set(e.options).size).toBe(4);
+      const word = teaHouse.content.words.concat(market.flatMap((p) => p.content.words)).find((w) => w.label === e.prompt)!;
+      expect(e.options[e.answer]).toBe(word.picture);
+    }
+    const intro = exercises.find((e) => e.kind === "intro");
+    expect(intro?.kind === "intro" && intro.phrase.picture).toBeTruthy();
   });
 });

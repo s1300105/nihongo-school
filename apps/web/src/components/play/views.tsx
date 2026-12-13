@@ -4,6 +4,7 @@ import { Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { MascotSays } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
+import { voiceOfSpeaker } from "@/lib/speech";
 import { play, speak } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -87,10 +88,14 @@ export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
       </p>
       <div className="flex items-center gap-4">
         <SpeakButton text={p.expression} />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="jp text-3xl font-bold leading-tight sm:text-4xl">{p.expression}</p>
           {p.reading !== p.expression ? <p className="jp text-lg text-stone-500">{p.reading}</p> : null}
         </div>
+        {p.picture ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small static picture
+          <img src={p.picture} alt="" width={112} height={112} className="size-24 shrink-0 object-contain sm:size-28" />
+        ) : null}
       </div>
       <p className="text-xl font-extrabold text-stone-700">{p.meaning}</p>
       <div className="flex items-start gap-3 rounded-2xl border-2 border-stone-200 p-4">
@@ -114,7 +119,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white ${l.side === "a" ? "bg-kappa" : "bg-violet-500"}`}>{l.name.slice(0, 2)}</span>
             <button
               type="button"
-              onClick={() => speak(l.ja)}
+              onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
               className={`max-w-[80%] rounded-2xl border-2 px-4 py-2.5 text-left transition hover:brightness-95 ${l.side === "a" ? "rounded-br-md border-kappa/40 bg-kappa-soft" : "rounded-bl-md border-stone-200 bg-white"}`}
             >
               <span className="jp block text-[17px]">{l.ja}</span>
@@ -196,6 +201,63 @@ export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exerci
           Can&apos;t listen now
         </button>
       ) : null}
+    </div>
+  );
+}
+
+/** "Which one is りんご?": pick the picture (keys 1–4). */
+export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "picture" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => {
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.prompt} — ${x.meanings[x.answer]}` });
+  }, [picked, x, onAnswer]);
+  useEffect(() => {
+    speak(x.say);
+  }, [x.say]);
+  useEffect(() => {
+    if (checked) return;
+    const onKey = (e: KeyboardEvent) => {
+      const n = Number(e.key);
+      if (n >= 1 && n <= x.options.length) {
+        setPicked(n - 1);
+        play("tap");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [checked, x.options.length]);
+  return (
+    <div className="space-y-6">
+      <Title>Which one is this?</Title>
+      <MascotSays size={92}>
+        <span className="flex items-center gap-3">
+          <SpeakButton text={x.say} />
+          <span className="jp text-2xl">{x.prompt}</span>
+        </span>
+      </MascotSays>
+      <ul className="grid grid-cols-2 gap-3">
+        {x.options.map((src, i) => {
+          const state = checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
+          return (
+            <li key={src}>
+              <button
+                type="button"
+                disabled={checked}
+                onClick={() => {
+                  setPicked(i);
+                  play("tap");
+                }}
+                aria-label={`Picture ${i + 1}`}
+                className={`${optionClass(state)} relative aspect-square justify-center p-3`}
+              >
+                <span className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-lg border-2 border-current/25 text-sm opacity-60">{i + 1}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- small static picture */}
+                <img src={src} alt="" width={160} height={160} className="size-24 object-contain sm:size-32" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

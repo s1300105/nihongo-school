@@ -137,6 +137,9 @@ export async function buildPlace(
   const labels = words.map((w) => w.label);
   const ambiguous = new Set(labels.filter((l, i) => labels.indexOf(l) !== i));
   const ownLesson2 = new Set([...lesson].filter(([, n]) => n === 2).map(([c]) => c));
+  /** Whether a text needs this place's lesson-2 words or grammar (a grammar hit counts when no alternative is earlier). */
+  const usesLesson2 = (words: string[], grammar: string[][], except?: string) =>
+    words.some((c) => ownLesson2.has(c) && c !== except) || grammar.some((alts) => alts.every((c) => ownLesson2.has(c)) && !alts.includes(except ?? ""));
 
   const problemText = (p: Problem) => (p.why === "outside" ? `${p.text}（シラバスにない）` : `${p.text}（${p.place}で教える${p.label ? `：${p.label}` : ""}）`);
   const written = new Map<string, Set<string>>(); // word code → how it is written in this place's texts
@@ -186,16 +189,24 @@ export async function buildPlace(
       errors.push(`${where} 文法 ${g.code}（${g.label}）の説明か例文（2つ）がない`);
       continue;
     }
+    const grammarLesson = lesson.get(g.code) ?? 2;
+    // A lesson-1 grammar point is explained in lesson 1: its sentences may not use lesson 2's words or grammar.
+    const early = (t: Tagged, ja: string, what: string) => {
+      if (grammarLesson !== 1 || !usesLesson2(t.words, t.grammar, g.code)) return;
+      const late = [...t.words, ...t.grammar.flat()].filter((c) => ownLesson2.has(c) && c !== g.code);
+      errors.push(`${where} 文法 ${g.code}（レッスン1）の${what}「${ja}」がレッスン2の項目を使っている：${[...new Set(late)].join("、")}`);
+    };
     for (const [ja] of entry.examples) {
       const t = await checked(ja, `文法 ${g.code} の例文`);
+      early(t, ja, "例文");
       if (!t.grammar.some((alts) => alts.includes(g.code))) errors.push(`${where} 文法 ${g.code} の例文「${ja}」にその文法が見つからない`);
     }
     const d = opts.grammarNotes?.[g.code];
     let detail: BuiltPlace["grammar"][number]["detail"];
     if (d) {
       // The full explanation's sentences are checked like any other: only what is taught by this place.
-      for (const [ja] of d.examples) await checked(ja, `文法 ${g.code} の詳しい例文`);
-      for (const [, right] of d.mistakes) await checked(right, `文法 ${g.code} の正しい言い方`);
+      for (const [ja] of d.examples) early(await checked(ja, `文法 ${g.code} の詳しい例文`), ja, "詳しい例文");
+      for (const [, right] of d.mistakes) early(await checked(right, `文法 ${g.code} の正しい言い方`), right, "正しい言い方");
       detail = {
         form: d.form,
         points: d.points,
@@ -251,7 +262,9 @@ export async function buildPlace(
     const forms = [...(written.get(w.code) ?? [])].filter((f) => f !== w.label).sort();
     if (forms.length) w.forms = forms;
     // Up to three more of this place's sentences with the word, shortest first.
-    const more = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja).sort((a, b) => a.ja.length - b.ja.length).slice(0, 3);
+    // (a lesson-1 word's card is open in lesson 1: no sentence with lesson 2's words or grammar)
+    const readable = (x: BuiltSentence) => w.lesson !== 1 || !usesLesson2(x.words, x.grammar);
+    const more = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja && readable(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, 3);
     if (more.length) w.more = more.map((x) => ({ ja: x.ja, en: x.en }));
   }
   return { errors, built };

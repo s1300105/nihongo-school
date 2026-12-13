@@ -52,7 +52,7 @@ export type PlaceFile = {
   sentences?: ([string, string] | [string, string, string[]])[];
   dialogue?: [string, string, string][];
   questions?: [string, string, string, string][];
-  kana?: Record<string, { note?: string; examples?: [string, string][] }>;
+  kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
   read?: [string, string][];
 };
 
@@ -307,7 +307,8 @@ export async function buildPlace(
         romaji: k.rule ? "" : romajiOf(k.label),
         lesson: n,
         ...(entry?.note ? { note: entry.note } : {}),
-        ...(entry?.examples?.length ? { examples: entry.examples.map(([kana, en]) => ({ kana, en, romaji: romajiOf(kana) })) } : {}),
+        // (a third element gives the romaji where a particle is read differently: そこは → soko wa)
+        ...(entry?.examples?.length ? { examples: entry.examples.map(([kana, en, romaji]) => ({ kana, en, romaji: romaji ?? romajiOf(kana) })) } : {}),
       };
     });
     for (const k of kanaItems) if (!file.kana?.[k.label] && k.rule) errors.push(`${where} かなの決まり「${k.label}」の説明（note）がない`);

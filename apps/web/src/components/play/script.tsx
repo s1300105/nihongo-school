@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo } from "react";
-import { gateText, type ScriptGate } from "@/lib/lesson/script";
+import { gateLoose, gateText, type ScriptGate } from "@/lib/lesson/script";
 
 /** A script gate as the server sends it (plain arrays). */
 export type ScriptGateData = { chars: string[]; rules: string[]; readings: [string, [string, string][]][]; words: [string, string][] };
@@ -31,12 +31,22 @@ export function useShow() {
 
 const JP_RUN = /[぀-ヿ一-鿿々〜ー。、？！「」・]+/g;
 
-/** A text that mixes Japanese with English (an answer such as 「たぬき — tanuki」), its Japanese shown as the
- * learner can read it. */
-export function Shown({ text }: { text: string }) {
+/** A function for text that mixes Japanese with English (a grammar note, an answer such as 「たぬき — tanuki」):
+ * its Japanese shown as the learner can read it. */
+export function useShowMixed() {
   const g = useContext(Ctx);
-  if (!g) return <>{text}</>;
-  if (g.readings.has(text)) return <>{gateText(text, g)}</>;
-  // Each sentence on its own: the readings are kept per sentence.
-  return <>{text.replace(JP_RUN, (run) => run.split(/(?<=[。？！])/).filter(Boolean).map((x) => gateText(x, g)).join(" "))}</>;
+  return useCallback(
+    (text: string) => {
+      if (!g) return text;
+      if (g.readings.has(text)) return gateText(text, g);
+      // Each sentence on its own: the readings are kept per sentence.
+      return text.replace(JP_RUN, (run) => run.split(/(?<=[。？！])/).filter(Boolean).map((x) => gateLoose(x, g)).join(" "));
+    },
+    [g],
+  );
+}
+
+/** The same, as an element. */
+export function Shown({ text }: { text: string }) {
+  return <>{useShowMixed()(text)}</>;
 }

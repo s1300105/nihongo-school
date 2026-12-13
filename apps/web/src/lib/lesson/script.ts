@@ -111,9 +111,49 @@ const HAS_KANJI = /[一-鿿々]/;
  */
 export function gateText(text: string, gate: ScriptGate | null | undefined): string {
   if (!gate) return text;
+  const pieces = gate.readings.get(text) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
+  return gatePieces(text, pieces, gate);
+}
+
+/** Splits a text the lesson has no readings for into the words it knows (longest first), the rest char by char. */
+function cut(text: string, gate: ScriptGate): [string, string][] {
+  const out: [string, string][] = [];
+  let loose = "";
+  const flush = () => {
+    if (loose) out.push([loose, loose]);
+    loose = "";
+  };
+  for (let i = 0; i < text.length; ) {
+    let hit = 0;
+    for (let n = Math.min(12, text.length - i); n > 0 && !hit; n--) if (gate.words.has(text.slice(i, i + n)) || PARTICLES.has(text.slice(i, i + n))) hit = n;
+    if (!hit) {
+      loose += text[i++];
+      continue;
+    }
+    flush();
+    const w = text.slice(i, i + hit);
+    out.push([w, gate.words.get(w) ?? w]);
+    i += hit;
+  }
+  flush();
+  return out.filter(([s]) => !/^[。、？！?!\s]+$/.test(s));
+}
+
+/**
+ * Like gateText, for Japanese inside an explanation (私はかっぱです in a grammar note): the lesson's readings when
+ * it has the sentence, otherwise the text cut into words it knows.
+ */
+export function gateLoose(text: string, gate: ScriptGate | null | undefined): string {
+  if (!gate) return text;
+  if (gate.readings.has(text) || gate.words.has(text)) return gateText(text, gate);
+  const withStop = `${text}。`;
+  if (gate.readings.has(withStop)) return gateText(withStop, gate).replace(/[.。]$/, "");
+  return gatePieces(text, cut(text, gate), gate);
+}
+
+function gatePieces(text: string, pieces: [string, string][], gate: ScriptGate): string {
   const h = allKnown(gate.known, "h");
   const k = allKnown(gate.known, "k");
-  const pieces = gate.readings.get(text) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
   const fine = (surface: string) => (!HAS_KANJI.test(surface) || h) && canRead(surface.replace(HAS_KANJI, ""), gate.known) && (h || !HAS_KANJI.test(surface));
   if (h && k && pieces.every(([s]) => canRead(s, gate.known))) return text;
   let romaji = false;

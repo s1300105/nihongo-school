@@ -10,7 +10,7 @@ import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
-import { useGate, useShow } from "./script";
+import { useGate, useShow, useShowMixed } from "./script";
 import { play, speak, speakAll } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -158,14 +158,15 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
 }
 
 export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
+  const mixed = useShowMixed();
   return (
     <div className="space-y-5">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
       <MascotSays action="think" size={96}>
-        <span className="jp block text-2xl">{x.tip.pattern}</span>
-        <span className="mt-1 block font-semibold text-stone-600">{x.tip.explanation}</span>
+        <span className="jp block text-2xl">{mixed(x.tip.pattern)}</span>
+        <span className="mt-1 block font-semibold text-stone-600">{mixed(x.tip.explanation)}</span>
       </MascotSays>
       {x.tip.detail ? (
         <GrammarDetail d={x.tip.detail} />

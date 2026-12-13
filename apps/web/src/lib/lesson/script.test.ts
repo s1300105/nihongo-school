@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canRead, gateText, knownFrom, romajiOf, type ScriptGate } from "./script";
+import { canRead, gateLoose, gateText, knownFrom, romajiOf, type ScriptGate } from "./script";
 
 const chars = (s: string) => [...s].map((label) => ({ label }));
 
@@ -40,5 +40,20 @@ describe("gateText", () => {
   });
   it("leaves text as written without a gate", () => {
     expect(gateText("私はかっぱです。", null)).toBe("私はかっぱです。");
+  });
+});
+
+describe("gateLoose", () => {
+  const gate: ScriptGate = {
+    known: knownFrom(chars("あいうえおかきくけこ")),
+    readings: new Map([["私はかっぱです。", [["私", "わたし"], ["は", "は"], ["かっぱ", "かっぱ"], ["です", "です"]]]]),
+    words: new Map([["私", "わたし"], ["かっぱ", "かっぱ"], ["です", "です"], ["こんにちは", "こんにちは"]]),
+  };
+  it("uses the sentence's readings even without its full stop", () => {
+    expect(gateLoose("私はかっぱです", gate)).toBe("watashi wa kappa desu");
+  });
+  it("cuts a text it has no readings for into the words it knows", () => {
+    expect(gateLoose("こんにちは、かっぱです。", gate)).toBe("konnichiwa kappa desu.");
+    expect(gateLoose("です", gate)).toBe("desu");
   });
 });

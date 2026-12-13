@@ -2,7 +2,7 @@
 
 import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { useGate, useShow } from "@/components/play/script";
+import { useGate, useShow, useShowMixed } from "@/components/play/script";
 import { speak, speakWord } from "@/components/play/sound";
 import { romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
@@ -11,6 +11,7 @@ import { type GlossEntry, glossSegments, wordForms } from "@/lib/glossary";
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
  * history with it. Shared by lessons (tap a word), the dictionary and readings. */
 export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: boolean | null; onSave?: () => void }) {
+  const mixed = useShowMixed();
   const gate = useGate();
   return (
     <div className="space-y-4">
@@ -41,7 +42,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
       {entry.note ? (
         <p className="flex gap-2 rounded-2xl bg-amber-50 px-4 py-3 text-[15px] leading-relaxed font-semibold text-amber-900 ring-1 ring-amber-200/70">
           <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
-          <span>{entry.note}</span>
+          <span>{mixed(entry.note)}</span>
         </p>
       ) : null}
       <FormsTable entry={entry} />

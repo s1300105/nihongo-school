@@ -40,7 +40,9 @@ export function toTileReadings(tokens: TileToken[]): string[] {
   let prev: TileToken | undefined;
   for (const t of tokens) {
     if (t.pos === "記号" || !t.surface.trim()) continue;
-    const r = KATA.test(t.surface) ? t.surface : toHira(t.reading && t.reading !== "*" ? t.reading : t.surface);
+    let r = KATA.test(t.surface) ? t.surface : toHira(t.reading && t.reading !== "*" ? t.reading : t.surface);
+    // 日本 is taught as にほん (the dictionary often reads it にっぽん).
+    if (t.surface.startsWith("日本")) r = r.replace(/^にっぽん/, "にほん");
     if ((glues(t, prev) || prev?.pos === "接頭詞") && out.length) out[out.length - 1] += r;
     else out.push(r);
     prev = t;

@@ -340,7 +340,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       if (!k.rule) out.push(hearKana(k));
       meet([k.code, k.code]);
     }
-    const toMatchKana = (freshKana.filter((k) => !k.rule).length >= 2 ? freshKana.filter((k) => !k.rule) : shuffle(letters, rand)).slice(0, 5);
+    // (one letter per sound: て and テ are both te, and a match needs each answer once)
+    const oneEach = (ks: typeof letters) => [...new Map(ks.map((k) => [k.romaji, k])).values()];
+    const toMatchKana = oneEach(freshKana.filter((k) => !k.rule).length >= 2 ? freshKana.filter((k) => !k.rule) : shuffle(letters, rand)).slice(0, 5);
     if (toMatchKana.length >= 2) out.push({ kind: "match", pairs: shuffle(toMatchKana, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
     // Then each new letter the other way round: see it, pick its sound (in a new order).
     for (const k of shuffle(freshKana.filter((x) => !x.rule), rand)) {
@@ -431,7 +433,10 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   }
 
   // 4. Match: this lesson's new words, or this place's words that need meeting most.
-  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code))).slice(0, 4);
+  // (each word and each meaning once: a match finds pairs by them)
+  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code)))
+    .filter((w, i, all) => all.findIndex((o) => o.meaning === w.meaning || o.label === w.label) === i)
+    .slice(0, 4);
   if (toMatch.length >= 2) {
     // Lesson 3 turns it into a memory game (cards face down).
     out.push(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { speechKey, speechLines, speechPath, speechUrl, voiceOfSpeaker } from "./speech";
+import { speechKey, speechLines, speechPath, speechUrl, voiceOfSpeaker, wordLines, wordSpeechText } from "./speech";
 
 describe("speech names", () => {
   it("are stable, depend on voice and text, and ignore outer spaces", () => {
@@ -43,5 +43,24 @@ describe("speechLines", () => {
     expect(find("いらっしゃいませ。", "keita")).toBeTruthy();
     expect(find("これをください。", "keita")).toBeUndefined();
     expect(lines.filter((l) => l.voice === "aoi").length).toBeGreaterThan(0);
+  });
+});
+
+describe("wordLines", () => {
+  it("names a word's recording by writing and reading, so homographs differ, and reads the reading", () => {
+    const lines = wordLines([
+      { label: "店", reading: "みせ" },
+      { label: "店", reading: "てん" },
+      { label: "パン", reading: "パン" },
+      { label: "〜本", reading: "ほん" },
+      { label: "店", reading: "みせ" },
+    ]);
+    expect(lines.map((l) => [l.text, l.say])).toEqual([
+      ["店・みせ", "みせ"],
+      ["店・てん", "てん"],
+      ["パン", "パン"],
+      ["本・ほん", "ほん"],
+    ]);
+    expect(wordSpeechText("店", "みせ")).toBe("店・みせ");
   });
 });

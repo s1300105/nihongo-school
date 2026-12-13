@@ -1,4 +1,4 @@
-import { Flame, Snowflake, Zap } from "lucide-react";
+import { Flame, Search, Snowflake, Zap } from "lucide-react";
 import Link from "next/link";
 import { Pop } from "@/components/pop";
 import { boostLeft, type Game, tierOf } from "@/lib/game";
@@ -13,6 +13,9 @@ export function StatsBar({ g, week }: { g: Game; week: { day: string; xp: number
   const tier = tierOf(g.league_tier);
   return (
     <div className="game flex items-center gap-1">
+      <Link href="/dictionary" aria-label="Look up a word" className={`${chip} text-stone-500`}>
+        <Search className="size-5" strokeWidth={2.6} aria-hidden />
+      </Link>
       <Pop
         label={`${g.streak} day streak`}
         side="end"

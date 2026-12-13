@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
+import { GlossaryProvider } from "@/components/word-card";
+import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
@@ -41,12 +43,14 @@ export function Player({
   exitHref,
   title = "Lesson complete!",
   onGraded,
+  glossary = [],
 }: {
   exercises: Exercise[];
   finish: (correct: number, total: number) => Promise<Reward | { error: string }>;
   exitHref: string;
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
+  glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
 }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -142,6 +146,7 @@ export function Player({
   }
 
   return (
+    <GlossaryProvider entries={glossary}>
     <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]">
       {/* Top: quit, progress, sound */}
       <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
@@ -319,5 +324,6 @@ export function Player({
         {result ? (result.right ? "Correct" : `Not quite. Answer: ${result.correct}`) : `${gradedTotal} questions`}
       </span>
     </div>
+    </GlossaryProvider>
   );
 }

@@ -8,6 +8,9 @@
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
  *
+ * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
+ * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
+ *
  * A line that sounds wrong (a misreading, an odd accent or pause) is fixed in content/syllabus/<rank>/speech-fixes.json:
  *   { "<the text as shown>": { "say": "<what to read instead, e.g. in kana, with 、 for a pause>" } }
  *   { "<the text as shown>": { "ssml": "<SSML inside <voice>, e.g. <prosody> or <break>>" } }
@@ -20,8 +23,8 @@
  * AZURE_SPEECH_KEY / SUPABASE_SECRET_KEY to send them yourself elsewhere.
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, pictureCodes, placeFiles, wordCategories, ROOT } from "@/lib/syllabus/offline";
-import { speechLines, speechPath, VOICES, type SpeechLine } from "@/lib/speech";
+import { loadVocab, offlineTagger, pictureCodes, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
+import { speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 const RANK = "n5";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -32,6 +35,7 @@ const dry = argv.includes("--dry");
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 const outDir = flag("--out");
 const fromDir = flag("--from");
+const lessonsOnly = argv.includes("--lessons-only");
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
@@ -113,9 +117,14 @@ async function main() {
     if (errors.length) throw new Error(`${town}-${number} has problems; run scripts/syllabus-content.ts`);
     built.push(b);
   }
-  const lines = speechLines(built);
+  const words = lessonsOnly
+    ? []
+    : wordLines([...built.flatMap((b) => b.words.map((w) => ({ label: w.label, reading: w.reading }))), ...loadVocab().map((v) => ({ label: v.lemma, reading: v.reading }))]);
+  const lessonLines = speechLines(built);
+  const known = new Set(lessonLines.map((l) => `${l.voice}|${l.text}`));
+  const lines = [...lessonLines, ...words.filter((l) => !known.has(`${l.voice}|${l.text}`))];
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
-  console.error(`${lines.length} lines, ${chars} characters, from ${built.length} places`);
+  console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
   if (dry) {
     for (const l of lines) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}${l.say !== l.text ? `\t(${l.say})` : ""}${fixOf(l) ? "\tFIXED" : ""}`);
     return;
@@ -131,7 +140,12 @@ async function main() {
   const todo = lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
-  for (const l of todo) {
+  // A few at a time: the service answers quickly, and 429s are retried.
+  const queue = [...todo];
+  const worker = async () => {
+    for (let l = queue.shift(); l; l = queue.shift()) await makeOne(l);
+  };
+  const makeOne = async (l: SpeechLine) => {
     const path = speechPath(l.text, l.voice);
     const local = fromDir && join(fromDir, path);
     const file = fixOf(l)?.file;
@@ -146,8 +160,9 @@ async function main() {
     } else {
       await upload(path, mp3);
     }
-    if (++done % 25 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
-  }
+    if (++done % 250 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
+  };
+  await Promise.all(Array.from({ length: Math.min(4, todo.length) }, worker));
 }
 
 main().catch((e) => {

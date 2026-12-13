@@ -13,5 +13,13 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   if (!loaded || !loaded.exercises.length) notFound();
   const finish = finishPlaceLesson.bind(null, id, lesson, loaded.items);
   const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
-  return <Player exercises={loaded.exercises} finish={finish} exitHref={exit} title={lesson === 3 && loaded.plays === 0 ? "Place complete!" : "Lesson complete!"} />;
+  return (
+    <Player
+      exercises={loaded.exercises}
+      finish={finish}
+      exitHref={exit}
+      title={lesson === 3 && loaded.plays === 0 ? "Place complete!" : "Lesson complete!"}
+      glossary={loaded.glossary}
+    />
+  );
 }

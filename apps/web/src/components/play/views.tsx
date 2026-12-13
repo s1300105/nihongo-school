@@ -4,6 +4,7 @@ import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
+import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
@@ -103,7 +104,9 @@ export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
       <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
         <SpeakButton text={p.exampleJa} />
         <div>
-          <p className="jp text-lg">{p.exampleJa}</p>
+          <p className="jp text-lg">
+            <Glossed text={p.exampleJa} />
+          </p>
           <p className="font-semibold text-stone-500">{p.exampleEn}</p>
         </div>
       </div>
@@ -119,14 +122,18 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
         {x.lines.map((l, i) => (
           <li key={i} className={`flex items-end gap-2 ${l.side === "a" ? "flex-row-reverse" : ""}`}>
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white ${l.side === "a" ? "bg-kappa" : "bg-violet-500"}`}>{l.name.slice(0, 2)}</span>
-            <button
-              type="button"
+            <div
               onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
-              className={`max-w-[80%] rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-gradient-to-b from-[#e9faf1] to-[#d9f5e6] ring-1 ring-emerald-600/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
+              className={`max-w-[80%] cursor-pointer rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-gradient-to-b from-[#e9faf1] to-[#d9f5e6] ring-1 ring-emerald-600/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
             >
-              <span className="jp block text-[17px]">{l.ja}</span>
+              <span className="flex items-start gap-2">
+                <Glossed text={l.ja} className="jp block text-[17px]" />
+                <button type="button" onClick={(e) => (e.stopPropagation(), speak(l.ja, false, voiceOfSpeaker(l.name)))} aria-label="Listen" className="mt-1 shrink-0 text-stone-400 hover:text-sky-600">
+                  <Volume2 className="size-4" aria-hidden />
+                </button>
+              </span>
               <span className="block text-sm font-semibold text-stone-500">{l.en}</span>
-            </button>
+            </div>
           </li>
         ))}
       </ol>
@@ -149,7 +156,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
           <li key={e.ja} className="flex items-center gap-3 rounded-2xl p-3 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
             <SpeakButton text={e.ja} />
             <span>
-              <span className="jp block text-lg">{e.ja}</span>
+              <Glossed text={e.ja} className="jp block text-lg" />
               <span className="block text-sm font-semibold text-stone-500">{e.en}</span>
             </span>
           </li>
@@ -859,7 +866,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
           {x.lines.map((l, i) => (
             <li key={i} className="text-sm">
               <span className="font-extrabold text-stone-400">{l.name}: </span>
-              <span className="jp text-base">{l.ja}</span>
+              <Glossed text={l.ja} className="jp text-base" />
               <span className="block text-stone-500">{l.en}</span>
             </li>
           ))}

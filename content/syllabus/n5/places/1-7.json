@@ -1,0 +1,51 @@
+{
+  "kana": {
+  },
+  "read": [
+    ["テニス", "tennis"],
+    ["ネクタイ", "necktie"],
+    ["ナイフ", "knife"],
+    ["テキスト", "textbook"],
+    ["ソフト", "software; soft"]
+  ],
+  "words": {
+    "日本語": ["Japanese (the language)", "私は日本語の学生です。", "I'm a student of Japanese."],
+    "英語": ["English (the language)", "はい、英語です。", "Yes, it's English."],
+    "〜語": ["~ language (日本語, 英語; 何語: which language?)", "何語ですか。", "Which language is it?"],
+    "あなた": ["you (careful: Japanese people use names more)", "あなたは誰ですか。", "Who are you?"],
+    "何": ["what (なに; before です it is often なん)", "あなたの名前は何ですか。", "What is your name?"],
+    "誰": ["who", "先生は誰ですか。", "Who is the teacher?"]
+  },
+  "grammar": {
+    "G10": {"explain": "何 (what) and 誰 (who) go where the answer goes: 名前は何ですか → 名前はかっぱです. The sentence ends with か.", "examples": [["あなたの名前は何ですか。", "What is your name?"], ["先生は誰ですか。", "Who is the teacher?"]]}
+  },
+  "sentences": [
+    ["あなたは誰ですか。", "Who are you?"],
+    ["あなたの名前は何ですか。", "What is your name?"],
+    ["何語ですか。", "Which language is it?"],
+    ["はい、日本語です。", "Yes, it's Japanese."],
+    ["英語ですか。", "Is it English?"],
+    ["はい、英語です。", "Yes, it's English."],
+    ["先生は誰ですか。", "Who is the teacher?"],
+    ["あなたは日本語の先生ですか。", "Are you a Japanese teacher?"],
+    ["いいえ、英語の先生です。", "No, I'm an English teacher."],
+    ["たぬきさんは何語の先生ですか。", "What language does Tanuki teach?"],
+    ["きつねさんの名前は何ですか。", "What is Kitsune's name?"],
+    ["誰の名前ですか。", "Whose name is it?"],
+    ["あなたも学生ですか。", "Are you a student too?"],
+    ["私は日本語の学生です。", "I'm a student of Japanese."],
+    ["あなたは何語の学生ですか。", "Which language are you studying?"]
+  ],
+  "dialogue": [
+    ["tanuki", "あなたは誰ですか。", "Who are you?"],
+    ["you", "私は学生です。", "I'm a student."],
+    ["tanuki", "何語の学生ですか。", "A student of which language?"],
+    ["you", "日本語の学生です。", "Of Japanese."],
+    ["tanuki", "そうですか。先生は誰ですか。", "I see. Who is your teacher?"],
+    ["you", "かっぱさんです。", "Mr. Kappa."]
+  ],
+  "questions": [
+    ["What does Tanuki ask first?", "Who you are", "Your number", "Your age"],
+    ["Who is your teacher?", "Kappa", "Tanuki", "Kitsune"]
+  ]
+}

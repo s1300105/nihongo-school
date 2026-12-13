@@ -1,0 +1,67 @@
+{
+  "kana": {
+    "゛": {"note": "Katakana take ゛ like hiragana: カ ka → ガ ga, テ te → デ de, ヒ hi → ビ bi.", "examples": [["テレビ", "television"], ["ゲーム", "game"]]},
+    "゜": {"note": "And ゜ the same way: ハ ha → パ pa, ヘ he → ペ pe.", "examples": [["パン", "bread"], ["ペン", "pen"]]},
+    "ャュョ": {"note": "Small ャ, ュ, ョ make one sound with the letter before, as in hiragana: シ + ャ → シャ sha.", "examples": [["シャツ", "shirt"], ["ジュース", "juice"]]},
+    "ッ": {"note": "A small ッ doubles the next consonant: ベッド beddo (bed), カップ kappu (cup).", "examples": [["ベッド", "bed"], ["カップ", "cup"]]},
+    "ー": {"note": "Katakana write a long vowel with a dash ー: コーヒー kōhī (coffee), ケーキ kēki (cake).", "examples": [["コーヒー", "coffee"], ["ケーキ", "cake"]]},
+    "ティ・ファ など": {"note": "Some sounds exist only in words from other languages; katakana write them with small letters: ティ ti, ファ fa, ウィ wi.", "examples": [["パーティー", "party"], ["ファン", "fan"]]}
+  },
+  "read": [
+    ["パン", "bread"],
+    ["テレビ", "television"],
+    ["コーヒー", "coffee"],
+    ["ベッド", "bed"],
+    ["シャツ", "shirt"],
+    ["パーティー", "party"],
+    ["ゲーム", "game"],
+    ["ジュース", "juice"]
+  ],
+  "words": {
+    "すみません": ["excuse me; sorry (to get attention, or for a small mistake)", "すみません、先生ですか。", "Excuse me, are you the teacher?"],
+    "ごめんなさい": ["I'm sorry (to friends and family)", "ごめんなさい、たぬきさん。", "I'm sorry, Tanuki."],
+    "どうも": ["thanks (short and casual); どうもありがとう: thank you very much", "どうも、ありがとうございます。", "Thank you very much."],
+    "ええ": ["yes (softer than はい)", "ええ、そうです。", "Yes, that's right."],
+    "ようこそ": ["welcome", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
+    "どういたしまして": ["you're welcome", "どういたしまして、かっぱさん。", "You're welcome, Mr. Kappa."],
+    "しつれいします": ["excuse me (going into or out of a room); goodbye (polite)", "しつれいします、先生。", "Excuse me, teacher."]
+  },
+  "grammar": {
+  },
+  "sentences": [
+    ["すみません、先生ですか。", "Excuse me, are you the teacher?"],
+    ["すみません、名前は何ですか。", "Excuse me, what is your name?"],
+    ["すみません、あなたは誰ですか。", "Excuse me, who are you?"],
+    ["ごめんなさい、たぬきさん。", "I'm sorry, Tanuki."],
+    ["ごめんなさい、かっぱさん。", "I'm sorry, Mr. Kappa."],
+    ["ごめんなさい、私は学生じゃないです。", "Sorry, I'm not a student."],
+    ["どうも、ありがとうございます。", "Thank you very much."],
+    ["どうも、かっぱさん。", "Thanks, Mr. Kappa."],
+    ["どうも、すみません。", "Sorry for the trouble."],
+    ["ええ、そうです。", "Yes, that's right."],
+    ["ええ、日本人です。", "Yes, I'm Japanese."],
+    ["ええ、私も留学生です。", "Yes, I'm an exchange student too."],
+    ["ようこそ、たぬきさん。", "Welcome, Tanuki."],
+    ["ようこそ、きつねさん。", "Welcome, Kitsune."],
+    ["ようこそ、先生。", "Welcome, teacher."],
+    ["どういたしまして、かっぱさん。", "You're welcome, Mr. Kappa."],
+    ["ありがとう。どういたしまして。", "Thanks. — You're welcome."],
+    ["はい、どういたしまして。", "Sure, you're welcome."],
+    ["しつれいします、先生。", "Excuse me, teacher."],
+    ["しつれいします。さようなら。", "Excuse me. Goodbye."],
+    ["はい、しつれいします。", "Yes, goodbye."]
+  ],
+  "dialogue": [
+    ["kappa", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
+    ["tanuki", "どうも、ありがとうございます。", "Thank you very much."],
+    ["kappa", "どういたしまして。", "You're welcome."],
+    ["you", "すみません、先生ですか。", "Excuse me, are you the teacher?"],
+    ["kappa", "ええ、そうです。", "Yes, I am."],
+    ["you", "しつれいします。さようなら。", "Excuse me. Goodbye."],
+    ["kappa", "さようなら。", "Goodbye."]
+  ],
+  "questions": [
+    ["What does Kappa say to Tanuki first?", "Welcome", "Good night", "Sorry"],
+    ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"]
+  ]
+}

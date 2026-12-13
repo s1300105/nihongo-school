@@ -1,0 +1,49 @@
+{
+  "kana": {
+  },
+  "read": [
+    ["いえ", "house"],
+    ["うえ", "above"],
+    ["かお", "face"],
+    ["あか", "red"],
+    ["あき", "autumn"],
+    ["いけ", "pond"],
+    ["こえ", "voice"],
+    ["えき", "station"]
+  ],
+  "words": {
+    "こんにちは": ["hello (daytime)", "こんにちは、私はかっぱです。", "Hello, I'm Kappa."],
+    "はじめまして": ["nice to meet you (first meeting)", "はじめまして、私はたぬきです。", "Nice to meet you, I'm Tanuki."],
+    "よろしくおねがいします": ["please treat me well (said after introducing yourself)", "私はきつねです。よろしくおねがいします。", "I'm Kitsune. Nice to meet you."],
+    "私": ["I, me", "私はかっぱです。", "I'm Kappa."]
+  },
+  "grammar": {
+    "G01": {"explain": "は marks what you talk about and です means \"is\": 私はかっぱです (I am Kappa). は is read wa here.", "examples": [["私はかっぱです。", "I'm Kappa."], ["私はたぬきです。", "I'm Tanuki."]]}
+  },
+  "sentences": [
+    ["私はかっぱです。", "I'm Kappa."],
+    ["私はたぬきです。", "I'm Tanuki."],
+    ["私はきつねです。", "I'm Kitsune."],
+    ["私はてんぐです。", "I'm Tengu."],
+    ["こんにちは、私はかっぱです。", "Hello, I'm Kappa."],
+    ["こんにちは、私はてんぐです。", "Hello, I'm Tengu."],
+    ["こんにちは、たぬきです。", "Hello, I'm Tanuki."],
+    ["はじめまして、私はきつねです。", "Nice to meet you, I'm Kitsune."],
+    ["はじめまして、かっぱです。", "Nice to meet you, I'm Kappa."],
+    ["はじめまして、私はてんぐです。", "Nice to meet you, I'm Tengu."],
+    ["私はたぬきです。よろしくおねがいします。", "I'm Tanuki. Nice to meet you."],
+    ["はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
+    ["こんにちは。よろしくおねがいします。", "Hello. Nice to meet you."]
+  ],
+  "dialogue": [
+    ["kappa", "こんにちは。", "Hello."],
+    ["you", "こんにちは。", "Hello."],
+    ["kappa", "はじめまして、私はかっぱです。", "Nice to meet you, I'm Kappa."],
+    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you."],
+    ["kappa", "よろしくおねがいします。", "Nice to meet you too."]
+  ],
+  "questions": [
+    ["Who do you meet?", "Kappa", "Tanuki", "Kitsune"],
+    ["What do you both say at the end?", "Nice to meet you", "Good night", "Thank you"]
+  ]
+}

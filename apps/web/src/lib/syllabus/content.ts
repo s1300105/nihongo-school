@@ -134,7 +134,7 @@ export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 
     if (out.has(i.code) || i.kind === "kana") continue;
     // A grammar point that is really words (これ／それ) comes with those words.
     const lexical = LEXICAL_GRAMMAR[i.code] ?? [];
-    const withWords = place.items.some((w) => w.kind === "word" && lexical.includes(w.label) && out.get(w.code) === 1);
+    const withWords = place.items.some((w) => w.kind === "word" && (lexical.includes(w.label) || lexical.includes(`${w.label}:${w.reading}`)) && out.get(w.code) === 1);
     out.set(i.code, file?.grammar?.[i.code]?.lesson ?? (i.kind === "grammar" && withWords ? 1 : 2));
   }
   return out;
@@ -175,6 +175,8 @@ export async function buildPlace(
   const checked = async (text: string, what: string) => {
     const t = await tag(text, place.seq);
     if (teachesKana && t.readings) readings[text] = t.tiles.map((tile, i) => [tile, t.readings![i] ?? tile]);
+    // A place that teaches kana shows kana not learned yet in romaji (lib/lesson/script.ts), so kana are not checked.
+    if (teachesKana) t.problems = t.problems.filter((p) => p.kind !== "kana");
     for (const [surface, code] of t.surfaces ?? []) written.set(code, (written.get(code) ?? new Set()).add(surface));
     if (t.problems.length) errors.push(`${where} ${what}「${text}」：未習 ${t.problems.map(problemText).join("、")}`);
     return t;

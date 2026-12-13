@@ -246,6 +246,7 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
     for (const f of new Set([w.label, w.vocab?.lemma, w.reading].filter(Boolean) as string[])) put(f, w);
   }
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
+  const suffixes = words.filter((x) => x.label.startsWith("〜")).map((item) => ({ item, suffix: item.label.slice(1) }));
   const byWordKey = new Map(analysis.words.map((w) => [w.key, w]));
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
   const out: WordHit[] = [];
@@ -262,12 +263,21 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
         : (byKey.get(w.key) ?? byKey.get(`${w.lemma}|${w.reading}`) ?? (forms ? earliest(forms) : undefined));
     // The words as written win over the tokenizer's cut (set phrases, words in kana).
     if ((!found || found.seq > seq) && span) found = span.item;
+    // A word the syllabus has as two parts: a word and a suffix (日本人 = 日本 + 〜人, 英語 is its own word).
+    if (!found) {
+      const split = suffixes.map((x) => ({ x, head: w.form.endsWith(x.suffix) ? w.form.slice(0, -x.suffix.length) : "" })).find(({ head }) => head && byForm.get(head));
+      if (split) {
+        out.push({ text: split.head, form: split.head, key: `${split.head}|`, item: earliest(byForm.get(split.head)!) });
+        out.push({ text: split.x.suffix, form: split.x.suffix, key: `${split.x.item.label}|`, item: split.x.item });
+        return;
+      }
+    }
     out.push({ text: sg.text, form: w.form, key: w.key, item: found });
   });
   return out;
 }
 
-const SKIPPED_POS1 = new Set(["非自立", "接尾", "数"]);
+const SKIPPED_POS1 = new Set(["非自立", "接尾", "数", "固有名詞"]);
 /**
  * Syllabus words the word analysis leaves out: numbers (三, 百), counters and suffixes (〜時, 円, 〜人) and nouns
  * that lean on the word before (誰の物). Only those the syllabus has; outside the words the analysis found.
@@ -280,7 +290,9 @@ function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     byLabel.set(l, [...(byLabel.get(l) ?? []), w]);
   }
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
-  const covered = analysis.segments.flatMap((sg, i) => (sg.word ? [segOffsets[i]] : [])).concat(spans.map((sp) => [sp.start, sp.end] as [number, number]));
+  // (written syllabus words count as covered only when the analysis found a word there: 日本, a proper noun, has none)
+  const found = analysis.segments.flatMap((sg, i) => (sg.word ? [segOffsets[i]] : []));
+  const covered = found.concat(spans.filter((sp) => found.some(([a, b]) => a < sp.end && sp.start < b)).map((sp) => [sp.start, sp.end] as [number, number]));
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
   const out: WordHit[] = [];
   tokens.forEach((t, i) => {
@@ -319,7 +331,8 @@ export const LEXICAL_GRAMMAR: Record<string, string[]> = {
   G10: ["何", "誰"],
   G11: ["いくら", "円"],
   G12: ["ください"],
-  G13: ["一つ", "二つ", "三つ", "四つ", "五つ", "六つ", "七つ", "八つ", "九つ", "〜個", "〜枚", "〜本", "〜人"],
+  // (〜人:にん is the counter 三人; 〜人 read じん, 日本人, is a nationality, not counting)
+  G13: ["一つ", "二つ", "三つ", "四つ", "五つ", "六つ", "七つ", "八つ", "九つ", "〜個", "〜枚", "〜本", "〜人:にん"],
   G14: ["〜時", "〜分", "半"],
   G30: ["上", "下", "中", "前", "後ろ", "隣", "横", "近く", "そば"],
   G36: ["好き", "嫌い", "大好き"],
@@ -345,7 +358,7 @@ export function tagText(
   const found = hits.flatMap((h) => (h.item ? [h.item] : []));
   // How each word is written here (買います for 買う), so readers can tap the word in any form.
   const surfaces = hits.flatMap((h) => (h.item && h.text ? [[h.text, h.item.code] as [string, string]] : []));
-  const labels = new Set(found.map((w) => w.label));
+  const labels = new Set(found.flatMap((w) => [w.label, `${w.label}:${w.reading}`]));
   const lexical = Object.entries(LEXICAL_GRAMMAR)
     .filter(([code, ws]) => codes.has(code) && ws.some((w) => labels.has(w)))
     .map(([code]) => [code]);

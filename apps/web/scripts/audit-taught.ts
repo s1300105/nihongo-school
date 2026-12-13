@@ -23,9 +23,12 @@ function textsOf(x: Exercise): Seen[] {
   const out: Seen[] = [];
   const add = (text: string | undefined, where: string) => {
     // (labels like 〜個 show the word as a suffix; the check reads them alone as something else)
-    if (text && !text.startsWith("〜") && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where });
+    // (single kana are letters being taught, not words)
+    if (text && !text.startsWith("〜") && !/^[\u3040-\u30ff]$/.test(text) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where });
   };
   switch (x.kind) {
+    case "kana":
+      break; // a kana and its example words, read with their meaning
     case "intro":
       add(x.phrase.expression, "new word card");
       add(x.phrase.exampleJa, "new word card: example");
@@ -36,7 +39,8 @@ function textsOf(x: Exercise): Seen[] {
       for (const m of x.tip.detail?.mistakes ?? []) add(m.right, "grammar: right way");
       break;
     case "choice":
-      if (x.promptJa) add(x.prompt, `choice “${x.label}”: prompt`);
+      // (a kana word to read is a reading drill: its meaning comes with the answer)
+      if (x.promptJa && !(x.label === "How do you read this?" && !/[\u4e00-\u9fff]/.test(x.prompt))) add(x.prompt, `choice “${x.label}”: prompt`);
       // (readings are kana spellings of taught words: tagged alone they are misread, so they are left out)
       if (x.optionsJa && x.label !== "How do you read this?") for (const o of x.options) add(o, `choice “${x.label}”: option`);
       break;

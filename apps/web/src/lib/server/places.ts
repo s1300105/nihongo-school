@@ -56,9 +56,12 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
       .not("finished_at", "is", null),
   ]);
   if (!here) return null;
-  const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: { content: BuiltPlace } | null }[])
-    .filter((p) => p.syllabus_content)
-    .map((p) => ({ seq: p.seq, content: p.syllabus_content!.content }));
+  // (an embedded one-to-one row comes as an object, or as a list of one)
+  type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
+  const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
+    const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
+    return c?.content ? [{ seq: p.seq, content: c.content }] : [];
+  });
   const plays = count ?? 0;
   const built = buildPlaceLesson({
     place: { seq: place.seq, content: here.content as BuiltPlace },

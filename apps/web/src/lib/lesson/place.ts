@@ -160,11 +160,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
 
   // 6. Lesson 3 ends with the place's scene and two questions on it.
   if (lesson === 3 && here.dialogue.length) {
-    const lines: Line[] = here.dialogue.map((l) => ({ name: SPEAKER[l.who] ?? l.who, side: l.who === "you" ? "b" : "a", ja: l.ja, en: l.en }));
+    const lines: Line[] = here.dialogue.map((l) => ({ name: SPEAKER[l.who] ?? l.who, side: l.who === "you" ? "a" : "b", ja: l.ja, en: l.en }));
     out.push({ kind: "story", lines });
     for (const l of shuffle(here.dialogue, rand).slice(0, 2)) {
       const o = options(l.en, here.dialogue.map((x) => x.en));
-      out.push({ kind: "choice", label: `What does ${SPEAKER[l.who] ?? l.who} say?`, prompt: l.ja, promptJa: true, say: l.ja, options: o.options, optionsJa: false, answer: o.answer });
+      out.push({ kind: "choice", label: l.who === "you" ? "What do you say?" : `What does ${SPEAKER[l.who] ?? l.who} say?`, prompt: l.ja, promptJa: true, say: l.ja, options: o.options, optionsJa: false, answer: o.answer });
     }
     for (const l of here.dialogue) meet([...l.words, ...l.grammar.map((alts) => alts[0])]);
   }

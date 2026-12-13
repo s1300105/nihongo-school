@@ -199,12 +199,49 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     meet([w.code]);
   });
 
-  // 2. New words: shown then asked (a replay only asks).
+  // Sentences the student can read by the end of this lesson's introductions.
+  const pool: { s: BuiltSentence; seq: number }[] = [];
+  for (const p of [place, ...earlier]) {
+    for (const s of p.content.sentences) {
+      const ok = s.words.every((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => taught.has(c)));
+      if (ok) pool.push({ s, seq: p.seq });
+    }
+  }
+
+  // 2. New words, one at a time, each practised before the next comes: shown (a replay skips the card), asked
+  // two ways, read in a sentence that uses only what is known by then, and the word before it asked again.
   const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
+  const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
+  const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
+  const inContext: BuiltSentence[] = [];
   fresh.forEach((w, i) => {
+    knownNow.add(w.code);
     if (firstTime) out.push({ kind: "intro", phrase: phrase(w, i) });
-    out.push(w.tier === "know" || i % 2 === 0 ? (pictureOf(w) ?? meaningOf(w)) : wordFor(w));
-    meet([w.code, w.code]);
+    out.push(pictureOf(w) ?? meaningOf(w));
+    out.push(w.tier === "know" || i % 2 === 0 ? hear(w) : wordFor(w));
+    meet([w.code, w.code, w.code]);
+    const readable = pool
+      .map((p) => p.s)
+      .filter(
+        (x) =>
+          !inContext.includes(x) &&
+          x.words.includes(w.code) &&
+          x.words.every((c) => knownNow.has(c)) &&
+          x.grammar.every((alts) => alts.some((c) => knownNow.has(c))),
+      )
+      .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
+    const s = readable[0];
+    if (s) {
+      inContext.push(s);
+      const o = options(s.en, pool.map((p) => p.s.en));
+      out.push({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer });
+      meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => knownNow.has(c)) ?? alts[0])]);
+    }
+    if (i > 0) {
+      const before = fresh[i - 1];
+      out.push(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)));
+      meet([before.code]);
+    }
   });
 
   // 3. Grammar introduced in this lesson.
@@ -221,20 +258,13 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   }
 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
-  const pool: { s: BuiltSentence; seq: number }[] = [];
-  for (const p of [place, ...earlier]) {
-    for (const s of p.content.sentences) {
-      const ok = s.words.every((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => taught.has(c)));
-      if (ok) pool.push({ s, seq: p.seq });
-    }
-  }
   const freshCodes = new Set(fresh.map((w) => w.code));
   const chosen: BuiltSentence[] = [];
-  for (let k = 0; k < SENTENCES[lesson] && pool.length; k++) {
+  for (let k = 0; k < Math.max(2, SENTENCES[lesson] - inContext.length) && pool.length; k++) {
     let best = -1;
     let bestScore = -Infinity;
     pool.forEach(({ s }, i) => {
-      if (chosen.includes(s)) return;
+      if (chosen.includes(s) || inContext.includes(s)) return;
       const codes = [...new Set([...s.words, ...s.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])])];
       const score =
         codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2;

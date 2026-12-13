@@ -2,6 +2,7 @@
 
 import { Heart, Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { toKana, typedIsRight } from "@/lib/lesson/kana";
@@ -607,15 +608,21 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
           );
         })}
       </div>
-      {drag?.moved ? (
-        <span
-          aria-hidden
-          className={`${TILE} pointer-events-none fixed z-50 scale-105 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
-          style={{ left: drag.x - drag.dx, top: drag.y - drag.dy }}
-        >
-          {x.tiles[drag.tile]}
-        </span>
-      ) : null}
+      {/* The tile under the pointer, drawn on the page itself: inside the lesson an animated (transformed) parent
+          would make "fixed" relative to it, not to the screen, and the tile would sit away from the pointer. */}
+      {drag?.moved
+        ? createPortal(
+            <span className="game" aria-hidden>
+              <span
+                className={`${TILE} pointer-events-none fixed z-50 m-0 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
+                style={{ left: drag.x - drag.dx, top: drag.y - drag.dy, transform: "scale(1.05)" }}
+              >
+                {x.tiles[drag.tile]}
+              </span>
+            </span>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

@@ -138,4 +138,11 @@ describe("buildPlaceLesson", () => {
     const heard = [1, 2, 3].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "build" && e.say);
     expect(heard.length).toBeGreaterThan(0);
   });
+
+  it("practises each new word (asked twice, and again after the next one) before moving on", () => {
+    const xs = buildPlaceLesson({ ...input(1), place: market[1], earlier: market.slice(0, 1), before: new Set([...before, ...market[0].content.words.map((w) => w.code), ...market[0].content.grammar.map((g) => g.code)]) }).exercises;
+    const intros = xs.flatMap((e, i) => (e.kind === "intro" ? [i] : []));
+    expect(intros.length).toBeGreaterThanOrEqual(3);
+    for (let k = 0; k + 1 < intros.length; k++) expect(intros[k + 1] - intros[k]).toBeGreaterThanOrEqual(4);
+  });
 });

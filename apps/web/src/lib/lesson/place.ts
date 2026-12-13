@@ -379,9 +379,18 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     );
     meet(toMatch.map((w) => w.code));
   }
-  // Say a new word's sentence aloud (lessons 1 and 2; lesson 3 says one of your lines in the scene).
-  const toSay = inContext[inContext.length - 1];
-  if (toSay) out.push({ kind: "say", text: toSay.ja, en: toSay.en, answers: [toSay.ja, ...toSay.accepted] });
+  // Say five words aloud in a row: this lesson's new words, then the words most in need of meeting.
+  const sayWords = [...fresh, ...known.filter((k) => !fresh.includes(k)).sort((a, b) => need(b.code) * weight(b.code) - need(a.code) * weight(a.code))]
+    .filter((w) => !w.label.includes("〜"))
+    .slice(0, 5);
+  if (sayWords.length >= 3) {
+    out.push({
+      kind: "say",
+      unit: "word",
+      items: sayWords.map((w) => ({ text: w.label, en: w.meaning, answers: [...new Set([w.label, w.reading].filter(Boolean))], ...(w.picture ? { picture: w.picture } : {}) })),
+    });
+    meet(sayWords.map((w) => w.code));
+  }
 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
   const freshCodes = new Set(fresh.map((w) => w.code));
@@ -427,6 +436,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     else if (turn === 5) out.push(fillOf(s, "word") ?? spotOf(s) ?? build(s, false));
     else out.push(build(s, false));
   });
+  // Say three sentences aloud: the new words' sentences, then the ones just practised (lessons 1 and 2).
+  if (lesson !== 3) {
+    const toSay = [...new Set([...inContext, ...chosen])].slice(0, 3);
+    if (toSay.length >= 2) out.push({ kind: "say", unit: "sentence", items: toSay.map((x) => ({ text: x.ja, en: x.en, answers: [x.ja, ...x.accepted] })) });
+  }
   // And one picture to match with its sentence, from the sentences the student can read.
   const withPicture = sentenceForPicture(others);
   if (withPicture) out.splice(Math.max(0, out.length - chosen.length), 0, withPicture);
@@ -466,12 +480,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
         correct: `${me.ja} — ${me.en}`,
       });
     }
-    // Say one of your lines aloud.
+    // Play your part: say your lines of the scene aloud, in order.
     const mine = here.dialogue.filter((l) => l.who === "you");
-    if (mine.length) {
-      const l = mine[Math.floor(rand() * mine.length)];
-      out.push({ kind: "say", text: l.ja, en: l.en, answers: [l.ja] });
-    }
+    if (mine.length) out.push({ kind: "say", unit: "sentence", items: mine.slice(0, 4).map((l) => ({ text: l.ja, en: l.en, answers: [l.ja] })) });
     for (const l of here.dialogue) meet([...l.words, ...l.grammar.map((alts) => alts[0])]);
   }
   return { exercises: out, items };

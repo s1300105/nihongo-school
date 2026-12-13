@@ -225,8 +225,11 @@ export function Player({
           ) : x.kind === "say" ? (
             <SayView
               x={x}
-              checked={checked}
-              onAnswer={onAnswer}
+              onDone={(right) => {
+                record(right, false);
+                setResult({ right, correct: "" });
+                setChecked(true);
+              }}
               onSkip={() => {
                 setSkipped((s) => new Set(s).add(index));
                 next();
@@ -287,7 +290,7 @@ export function Player({
                 "Continue"
               )}
             </button>
-          ) : x.kind === "match" || x.kind === "memory" ? (
+          ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" ? (
             <span />
           ) : (
             <button type="button" onClick={check} disabled={!ready} className={`${btn.green} sm:w-48`}>

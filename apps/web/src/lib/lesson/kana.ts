@@ -141,5 +141,14 @@ function closeness(a: string, b: string) {
   return 1 - d[b.length] / Math.max(a.length, b.length);
 }
 /** Said well enough: what was heard is close to one of the ways to write it (by sound where it can be). */
+// Lenient on purpose: recognition of learners' Japanese is rough, and kanji, kana and digits come back mixed.
+// Close enough is about half the sounds right, or the answer heard inside a longer phrase.
+export const SAY_CLOSE = 0.5;
 export const saidRight = (heard: readonly string[], answers: readonly string[]) =>
-  heard.some((h) => answers.some((a) => closeness(bySound(h), bySound(a)) >= 0.7));
+  heard.some((h) =>
+    answers.some((a) => {
+      const x = bySound(h);
+      const y = bySound(a);
+      return closeness(x, y) >= SAY_CLOSE || ((y.length >= 2 || /[\u4e00-\u9fff]/.test(y)) && x.includes(y));
+    }),
+  );

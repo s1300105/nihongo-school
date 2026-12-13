@@ -26,11 +26,7 @@ export function DictionarySearch({ query, results }: { query: string; results: G
 
   const romaji = /[a-z]/i.test(text) ? toKana(text.toLowerCase(), true) : "";
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-black">Words</h1>
-        <p className="font-bold text-stone-500">Look up any word from N5 to N1.</p>
-      </div>
+    <div className="space-y-5">
       <label className="relative block">
         <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-stone-400" aria-hidden />
         <input

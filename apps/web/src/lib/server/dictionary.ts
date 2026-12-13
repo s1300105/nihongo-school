@@ -96,3 +96,38 @@ export async function searchWords(s: Session, query: string): Promise<GlossEntry
     .slice(0, 40)
     .map((x) => x.e);
 }
+
+export type QuizSource = "met" | "n5" | "n4" | "n3" | "n2" | "n1";
+export const QUIZ_SOURCES: QuizSource[] = ["met", "n5", "n4", "n3", "n2", "n1"];
+
+/** Words for a quiz: the ones met in lessons, or a random handful of one JLPT level's words. */
+export async function loadQuizWords(s: Session, source: QuizSource): Promise<{ rank: string; words: GlossEntry[] }> {
+  if (source === "met") {
+    const words = await myWords(s);
+    const rank = (words[0]?.level ?? "N5").toLowerCase();
+    return { rank, words };
+  }
+  const jlpt = Number(source.slice(1));
+  const { count } = await s.supabase.from("vocab").select("id", { count: "exact", head: true }).eq("jlpt", jlpt);
+  const total = count ?? 0;
+  const from = total > 80 ? Math.floor(Math.random() * (total - 80)) : 0;
+  const [{ data }, lessons] = await Promise.all([
+    s.supabase.from("vocab").select("surface, reading, meaning_en").eq("jlpt", jlpt).not("meaning_en", "is", null).order("id").range(from, from + 79),
+    lessonWords(s),
+  ]);
+  const words = ((data ?? []) as { surface: string; reading: string; meaning_en: string }[]).map((v): GlossEntry => {
+    const key = `${v.surface}|${v.reading}`;
+    const lesson = lessons.get(key);
+    return { ...(lesson ?? {}), code: lesson?.code ?? key, label: v.surface, reading: v.reading, meaning: v.meaning_en, level: `N${jlpt}` };
+  });
+  return { rank: source, words };
+}
+
+/** How many words each quiz can draw from (met words; each level's list). */
+export async function quizCounts(s: Session): Promise<Record<QuizSource, number>> {
+  const [met, ...levels] = await Promise.all([
+    myWords(s).then((w) => w.length),
+    ...[5, 4, 3, 2, 1].map((n) => s.supabase.from("vocab").select("id", { count: "exact", head: true }).eq("jlpt", n).then((r) => r.count ?? 0)),
+  ]);
+  return { met, n5: levels[0], n4: levels[1], n3: levels[2], n2: levels[3], n1: levels[4] };
+}

@@ -28,6 +28,7 @@ export type Exercise =
       promptJa: boolean;
       say?: string;
       voice?: Voice;
+      spoken?: string; // what the browser reads when `say` is a recording name with no recording (a word's reading)
       sayAfter?: string;
       picture?: string;
       options: string[];

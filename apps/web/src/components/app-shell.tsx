@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BookA,
   ArrowLeftRight,
   BookOpen,
   ChartLine,
@@ -32,6 +33,7 @@ const ICONS = {
   practice: Dumbbell,
   leagues: Shield,
   shop: ShoppingBag,
+  words: BookA,
   studio: BookOpen,
   levels: Search,
   syllabus: ListChecks,

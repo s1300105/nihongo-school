@@ -8,12 +8,19 @@
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
  *
+ * A line that sounds wrong (a misreading, an odd accent or pause) is fixed in content/syllabus/<rank>/speech-fixes.json:
+ *   { "<the text as shown>": { "say": "<what to read instead, e.g. in kana, with 、 for a pause>" } }
+ *   { "<the text as shown>": { "ssml": "<SSML inside <voice>, e.g. <prosody> or <break>>" } }
+ *   { "<the text as shown>": { "file": "speech-files/<name>.mp3" } }   (a recording made elsewhere: a person, or
+ *     Azure Speech Studio's Audio Content Creation; the path is relative to content/syllabus/<rank>)
+ * A fixed line keeps its name (the player still finds it by its text) and is made again on every run.
+ *
  * Env: SPEECH_REGION (default japaneast), SUPABASE_URL (default the production project). The Azure key
  * (Ocp-Apim-Subscription-Key) and the Supabase secret key (apikey) are added by the session's network proxy; set
  * AZURE_SPEECH_KEY / SUPABASE_SECRET_KEY to send them yourself elsewhere.
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, pictureCodes, placeFiles } from "@/lib/syllabus/offline";
+import { offlineTagger, pictureCodes, placeFiles, ROOT } from "@/lib/syllabus/offline";
 import { speechLines, speechPath, VOICES, type SpeechLine } from "@/lib/speech";
 
 const RANK = "n5";
@@ -31,7 +38,16 @@ const azureKey = process.env.AZURE_SPEECH_KEY;
 const secret = process.env.SUPABASE_SECRET_KEY;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+type Fix = { say?: string; ssml?: string; file?: string; note?: string };
+const fixFile = join(ROOT, "content/syllabus", RANK, "speech-fixes.json");
+const fixes: Record<string, Fix> = existsSync(fixFile) ? JSON.parse(readFileSync(fixFile, "utf8")) : {};
+const fixOf = (l: SpeechLine) => fixes[l.text];
+
 const ssml = (l: SpeechLine) =>
+  fixOf(l)?.ssml !== undefined
+    ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${fixOf(l)!.ssml}</voice></speak>`
+    : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
+const plainSsml = (l: SpeechLine) =>
   `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">` +
   (l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`) +
   `</voice></speak>`;
@@ -79,7 +95,7 @@ async function existing(voice: string): Promise<Set<string>> {
 async function upload(path: string, mp3: Buffer) {
   const r = await fetch(`${supabase}/storage/v1/object/speech/${path}`, {
     method: "POST",
-    headers: { ...auth, "Content-Type": "audio/mpeg", "Cache-Control": "max-age=31536000", "x-upsert": "true" },
+    headers: { ...auth, "Content-Type": "audio/mpeg", "Cache-Control": "max-age=86400", "x-upsert": "true" },
     body: new Uint8Array(mp3),
   });
   if (!r.ok) throw new Error(`upload ${path}: ${r.status} ${await r.text()}`);
@@ -100,7 +116,7 @@ async function main() {
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines, ${chars} characters, from ${built.length} places`);
   if (dry) {
-    for (const l of lines) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}${l.say !== l.text ? `\t(${l.say})` : ""}`);
+    for (const l of lines) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}${l.say !== l.text ? `\t(${l.say})` : ""}${fixOf(l) ? "\tFIXED" : ""}`);
     return;
   }
   const have = new Set<string>();
@@ -109,13 +125,20 @@ async function main() {
   } else {
     for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
   }
-  const todo = lines.filter((l) => !have.has(speechPath(l.text, l.voice)));
-  console.error(`${todo.length} to make (${lines.length - todo.length} already there)`);
+  const unused = Object.keys(fixes).filter((t) => !lines.some((l) => l.text === t));
+  if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
+  const todo = lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
+  console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   for (const l of todo) {
     const path = speechPath(l.text, l.voice);
     const local = fromDir && join(fromDir, path);
-    const mp3 = local && existsSync(local) ? readFileSync(local) : await synthesize(l);
+    const file = fixOf(l)?.file;
+    const mp3 = file
+      ? readFileSync(join(ROOT, "content/syllabus", RANK, file))
+      : local && existsSync(local) && !fixOf(l)
+        ? readFileSync(local)
+        : await synthesize(l);
     if (outDir) {
       mkdirSync(dirname(join(outDir, path)), { recursive: true });
       writeFileSync(join(outDir, path), mp3);

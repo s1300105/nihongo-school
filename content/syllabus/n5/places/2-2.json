@@ -1,0 +1,65 @@
+{
+  "words": {
+    "りんご": ["apple", "これはりんごです。", "This is an apple."],
+    "みかん": ["mandarin orange", "それはみかんですか。", "Is that a mandarin orange?"],
+    "果物": ["fruit", "りんごは果物です。", "Apples are fruit."],
+    "野菜": ["vegetable", "これは野菜です。", "This is a vegetable."],
+    "いくら": ["how much", "これはいくらですか。", "How much is this?"],
+    "円": ["yen", "十円です。", "It's ten yen."],
+    "百": ["hundred", "りんごは百円です。", "Apples are a hundred yen."],
+    "千": ["thousand", "これは千円です。", "This is a thousand yen."],
+    "万": ["ten thousand", "あれは一万円です。", "That over there is ten thousand yen."]
+  },
+  "grammar": {
+    "G11": {
+      "explain": "いくらですか asks the price. Answer with a number and 円 (yen): 百円です. Big numbers: 百 is 100, 千 is 1,000, 万 is 10,000, so 三百 is 300 and 二千 is 2,000.",
+      "examples": [["これはいくらですか。", "How much is this?"], ["みかんは五十円です。", "Mandarin oranges are 50 yen."]]
+    }
+  },
+  "sentences": [
+    ["これはりんごです。", "This is an apple."],
+    ["それはみかんです。", "That is a mandarin orange."],
+    ["りんごは果物です。", "Apples are fruit."],
+    ["みかんも果物です。", "Mandarin oranges are fruit too."],
+    ["これは野菜です。", "This is a vegetable."],
+    ["それは野菜ですか。", "Is that a vegetable?"],
+    ["いいえ、果物です。", "No, it's fruit."],
+    ["りんごはいくらですか。", "How much are the apples?"],
+    ["みかんはいくらですか。", "How much are the mandarin oranges?"],
+    ["これはいくらですか。", "How much is this?"],
+    ["それはいくらですか。", "How much is that?"],
+    ["あれはいくらですか。", "How much is that over there?"],
+    ["りんごは百円です。", "Apples are 100 yen."],
+    ["みかんは五十円です。", "Mandarin oranges are 50 yen."],
+    ["野菜は二百円です。", "The vegetables are 200 yen."],
+    ["果物は千円です。", "The fruit is 1,000 yen."],
+    ["これは三千円です。", "This is 3,000 yen."],
+    ["あれは一万円です。", "That over there is 10,000 yen."],
+    ["パンは百五十円です。", "The bread is 150 yen."],
+    ["水は百円です。", "Water is 100 yen."],
+    ["水は百円ですか。", "Is the water 100 yen?"],
+    ["りんごは百円じゃないです。", "Apples aren't 100 yen."],
+    ["いいえ、六百円です。", "No, it's 600 yen."],
+    ["はい、千円です。", "Yes, it's 1,000 yen."],
+    ["みかんは十円じゃないです。", "Mandarin oranges aren't 10 yen."],
+    ["これは日本のりんごです。", "This is a Japanese apple."],
+    ["それは外国のみかんですか。", "Is that a foreign mandarin orange?"],
+    ["果物の店はどれですか。", "Which one is the fruit shop?"],
+    ["野菜の店はあれです。", "The vegetable shop is that one over there."],
+    ["先生のりんごはどれですか。", "Which one is the teacher's apple?"],
+    ["これは私の野菜です。", "These are my vegetables."],
+    ["野菜は千五百円です。", "The vegetables are 1,500 yen."],
+    ["果物はいくらですか。", "How much is the fruit?"],
+    ["これは二万円です。", "This is 20,000 yen."],
+    ["それは五万円ですか。", "Is that 50,000 yen?"]
+  ],
+  "dialogue": [
+    ["tanuki", "こんにちは。", "Hello."],
+    ["you", "こんにちは。これはりんごですか。", "Hello. Is this an apple?"],
+    ["tanuki", "はい、りんごです。", "Yes, it's an apple."],
+    ["you", "いくらですか。", "How much is it?"],
+    ["tanuki", "百円です。", "It's 100 yen."],
+    ["you", "みかんはいくらですか。", "How much are the mandarin oranges?"],
+    ["tanuki", "みかんは五十円です。", "Mandarin oranges are 50 yen."]
+  ]
+}

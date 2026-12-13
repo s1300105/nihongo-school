@@ -90,7 +90,17 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
     }
     if (a.pos === "助詞") {
       const s = a.surface;
-      if (s === "を") hit(i, 1, "G20");
+      if (s === "を") {
+        // 〜をください／〜をおねがいします is its own point (G12), taught before を with verbs; a number may
+        // come between (りんごを三つください).
+        let j = i + 1;
+        const counted = (t: Token) =>
+          t.pos === "名詞" && (["数", "接尾", "副詞可能"].includes(t.pos1) || /^[一二三四五六七八九十百千万0-9０-９]+(つ|個|枚|本|人)?$/.test(t.surface));
+        while (tokens[j] && counted(tokens[j])) j++;
+        const after = tokens.slice(j, j + 3).map((t) => t.surface).join("");
+        if (base(tokens[j]) === "くださる" || tokens[j]?.surface === "ください" || /^(おねがい|お願い)/.test(after)) hit(i, j - i + 1, "G12");
+        else hit(i, 1, "G20");
+      }
       else if (s === "は" && a.pos1 === "係助詞") hit(i, 1, "G01");
       else if (s === "も" && a.pos1 === "係助詞") hit(i, 1, prev && QUESTION_WORDS.has(base(prev)) ? "G80" : "G06");
       else if (s === "の" && a.pos1 === "連体化") hit(i, 1, "G05");
@@ -291,7 +301,9 @@ function grammarHits(text: string, tokens: Token[], spans: Span[]): GrammarHit[]
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
   return detectGrammar(tokens).filter((h) => {
     const last = Math.min(tokens.length - 1, h.index + h.length - 1);
-    return !spans.some((sp) => sp.start <= tokOffsets[h.index][0] && tokOffsets[last][1] <= sp.end);
+    const [start, end] = [tokOffsets[h.index][0], tokOffsets[last][1]];
+    // only a form buried inside a longer written word (the ませ of いらっしゃいませ), not the word itself (高い)
+    return !spans.some((sp) => sp.start <= start && end <= sp.end && sp.end - sp.start > end - start);
   });
 }
 

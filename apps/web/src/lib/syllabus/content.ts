@@ -4,7 +4,8 @@
  *
  * File format (arrays keep the files short to write):
  *   words:     { "<written>" | "<written>:<reading>": [meaning_en, example_ja, example_en] }   every word the place teaches
- *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]] } }            every grammar point of the place
+ *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
+ *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
  *   dialogue:  [[speaker, ja, en]]                                                             the scene that ends lesson 3
  *
@@ -40,7 +41,7 @@ export type SyllabusPlace = {
 
 export type PlaceFile = {
   words?: Record<string, [string, string, string]>;
-  grammar?: Record<string, { explain: string; examples: [string, string][] }>;
+  grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
   dialogue?: [string, string, string][];
 };
@@ -61,7 +62,7 @@ export type BuiltPlace = {
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
  * "know" words and the grammar) in lesson 2. Lesson 3 brings nothing new. */
-export function lessonOf(place: SyllabusPlace): Map<string, 1 | 2> {
+export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 | 2> {
   const use = place.items.filter((i) => i.kind === "word" && i.tier === "use");
   const first = Math.ceil(use.length / 2);
   const out = new Map<string, 1 | 2>();
@@ -71,7 +72,7 @@ export function lessonOf(place: SyllabusPlace): Map<string, 1 | 2> {
     // A grammar point that is really words (これ／それ) comes with those words.
     const lexical = LEXICAL_GRAMMAR[i.code] ?? [];
     const withWords = place.items.some((w) => w.kind === "word" && lexical.includes(w.label) && out.get(w.code) === 1);
-    out.set(i.code, i.kind === "grammar" && withWords ? 1 : 2);
+    out.set(i.code, file?.grammar?.[i.code]?.lesson ?? (i.kind === "grammar" && withWords ? 1 : 2));
   }
   return out;
 }
@@ -82,7 +83,7 @@ const keyOf = (w: PlaceItem, ambiguous: Set<string>) => (ambiguous.has(w.label) 
 export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tagger): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const where = `${place.townJa} ${place.number}`;
-  const lesson = lessonOf(place);
+  const lesson = lessonOf(place, file);
   const words = place.items.filter((i) => i.kind === "word");
   const grammar = place.items.filter((i) => i.kind === "grammar");
   const labels = words.map((w) => w.label);

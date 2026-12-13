@@ -1,0 +1,68 @@
+{
+  "words": {
+    "ください": ["please (give me)", "パンをください。", "Bread, please."],
+    "おねがいします": ["please (polite)", "りんごをおねがいします。", "An apple, please."],
+    "一つ": ["one (thing)", "りんごを一つください。", "One apple, please."],
+    "二つ": ["two (things)", "みかんを二つください。", "Two mandarin oranges, please."],
+    "三つ": ["three (things)", "三つください。", "Three, please."],
+    "四つ": ["four (things)", "りんごを四つおねがいします。", "Four apples, please."],
+    "五つ": ["five (things)", "みかんを五つください。", "Five mandarin oranges, please."],
+    "〜個": ["(counter for small things)", "りんごを六個ください。", "Six apples, please."],
+    "全部": ["all of it", "全部ください。", "All of it, please."]
+  },
+  "grammar": {
+    "G12": {
+      "explain": "To ask for something, say the thing, then を, then ください: パンをください. おねがいします is a little more polite: りんごをおねがいします.",
+      "examples": [["水をください。", "Water, please."], ["りんごをおねがいします。", "An apple, please."]]
+    },
+    "G13": {
+      "explain": "Count things with 一つ, 二つ, 三つ, 四つ, 五つ. The number goes after を, just before ください: りんごを三つください. For small things you can also say a number and 個: 六個, 十個.",
+      "examples": [["りんごを三つください。", "Three apples, please."], ["みかんを十個ください。", "Ten mandarin oranges, please."]]
+    }
+  },
+  "sentences": [
+    ["パンをください。", "Bread, please."],
+    ["水をください。", "Water, please."],
+    ["りんごをください。", "Apples, please."],
+    ["みかんをおねがいします。", "Mandarin oranges, please."],
+    ["野菜をおねがいします。", "Vegetables, please."],
+    ["果物をおねがいします。", "Fruit, please."],
+    ["りんごを一つください。", "One apple, please."],
+    ["みかんを一つください。", "One mandarin orange, please."],
+    ["パンを一つおねがいします。", "One bread, please."],
+    ["りんごを二つください。", "Two apples, please."],
+    ["みかんを二つおねがいします。", "Two mandarin oranges, please."],
+    ["パンを二つください。", "Two breads, please."],
+    ["りんごを三つください。", "Three apples, please."],
+    ["みかんを三つおねがいします。", "Three mandarin oranges, please."],
+    ["三つください。", "Three, please."],
+    ["りんごを四つください。", "Four apples, please."],
+    ["みかんを四つください。", "Four mandarin oranges, please."],
+    ["四つおねがいします。", "Four, please."],
+    ["りんごを五つください。", "Five apples, please."],
+    ["パンを五つおねがいします。", "Five breads, please."],
+    ["五つください。", "Five, please."],
+    ["みかんを十個ください。", "Ten mandarin oranges, please."],
+    ["りんごを六個おねがいします。", "Six apples, please."],
+    ["七個ください。", "Seven, please."],
+    ["全部ください。", "All of it, please."],
+    ["全部おねがいします。", "All of it, please."],
+    ["りんごを全部ください。", "All the apples, please."],
+    ["りんごは一つ百円です。", "Apples are 100 yen each."],
+    ["みかんは三つ二百円です。", "Mandarin oranges are three for 200 yen."],
+    ["これを二つください。", "Two of these, please."],
+    ["それを一つおねがいします。", "One of those, please."],
+    ["あれを三つください。", "Three of those over there, please."],
+    ["これは全部千円です。", "This is 1,000 yen for all of it."],
+    ["すみません、りんごを二つください。", "Excuse me, two apples, please."]
+  ],
+  "dialogue": [
+    ["tanuki", "こんにちは。", "Hello."],
+    ["you", "すみません、りんごをください。", "Excuse me, apples, please."],
+    ["tanuki", "いくつですか。", "How many?"],
+    ["you", "三つおねがいします。", "Three, please."],
+    ["tanuki", "三百円です。", "That's 300 yen."],
+    ["you", "みかんも二つください。", "Two mandarin oranges too, please."],
+    ["tanuki", "はい、ありがとうございます。", "Sure, thank you."]
+  ]
+}

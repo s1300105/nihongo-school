@@ -4,7 +4,9 @@
  * bucket are skipped, so running it again only makes what is new. Run from apps/web:
  *
  *   pnpm exec tsx scripts/speech.ts --dry          # list what would be made, and how many characters
- *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --out /tmp/speech   # make them into a folder only
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
  *
  * Env: SPEECH_REGION (default japaneast), SUPABASE_URL (default the production project). The Azure key
  * (Ocp-Apim-Subscription-Key) and the Supabase secret key (apikey) are added by the session's network proxy; set
@@ -15,7 +17,14 @@ import { offlineTagger, pictureCodes, placeFiles } from "@/lib/syllabus/offline"
 import { speechLines, speechPath, VOICES, type SpeechLine } from "@/lib/speech";
 
 const RANK = "n5";
-const dry = process.argv.includes("--dry");
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+const argv = process.argv.slice(2);
+const dry = argv.includes("--dry");
+const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
+const outDir = flag("--out");
+const fromDir = flag("--from");
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
@@ -95,12 +104,24 @@ async function main() {
     return;
   }
   const have = new Set<string>();
-  for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
+  if (outDir) {
+    for (const l of lines) if (existsSync(join(outDir, speechPath(l.text, l.voice)))) have.add(speechPath(l.text, l.voice));
+  } else {
+    for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
+  }
   const todo = lines.filter((l) => !have.has(speechPath(l.text, l.voice)));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there)`);
   let done = 0;
   for (const l of todo) {
-    await upload(speechPath(l.text, l.voice), await synthesize(l));
+    const path = speechPath(l.text, l.voice);
+    const local = fromDir && join(fromDir, path);
+    const mp3 = local && existsSync(local) ? readFileSync(local) : await synthesize(l);
+    if (outDir) {
+      mkdirSync(dirname(join(outDir, path)), { recursive: true });
+      writeFileSync(join(outDir, path), mp3);
+    } else {
+      await upload(path, mp3);
+    }
     if (++done % 25 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
   }
 }

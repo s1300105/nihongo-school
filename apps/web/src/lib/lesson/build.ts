@@ -42,11 +42,23 @@ export type Exercise =
   // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
   | { kind: "fill"; before: string; after: string; en: string; options: string[]; answer: number; say: string }
   // Type the Japanese for a meaning (or a picture); romaji turns into kana. `answers` are the ways to write it.
-  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string }
+  // With `listen`, the word is heard instead of read (dictation): type what you hear.
+  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string; listen?: boolean }
+  // A sentence with one wrong particle: tap the piece that is wrong. `parts` are the sentence in pieces (tiles can
+  // be tapped, the rest is punctuation); `wrong` is the index of the wrong one.
+  | { kind: "spot"; parts: { text: string; tile: boolean }[]; wrong: number; right: string; en: string; say: string }
+  // A picture and a sentence about it: true or not?
+  | { kind: "truefalse"; picture: string; statement: string; answer: boolean; correct: string; say: string }
+  // Turn cards two at a time to find the pairs (Japanese and its meaning, with the picture when there is one).
+  | { kind: "memory"; pairs: { ja: string; en: string; picture?: string }[] }
+  // Hear a scene without reading it, then answer a question about it; the text shows once answered.
+  | { kind: "comprehend"; lines: Line[]; question: string; options: string[]; answer: number }
+  // Say it aloud: the browser's speech recognition hears it. `answers` are ways it may come back written.
+  | { kind: "say"; text: string; en: string; answers: string[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 export const PARTS = [1, 2, 3] as const;

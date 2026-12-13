@@ -56,7 +56,7 @@ const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
  * dialogue lines (in the speaker's voice), and the kappa's cheers. No duplicates. */
 export function speechLines(
   places: {
-    words: { label: string; reading: string; ja: string }[];
+    words: { label: string; reading: string; ja: string; picture?: string }[];
     grammar: { examples: { ja: string }[] }[];
     sentences: { ja: string; tiles: string[] }[];
     dialogue: { who: string; ja: string }[];
@@ -75,6 +75,7 @@ export function speechLines(
     for (const w of p.words) {
       add(w.label);
       add(w.ja);
+      if (w.picture) add(`これは${w.label}です。`); // "true or false?" under a picture
     }
     for (const g of p.grammar) for (const e of g.examples) add(e.ja);
     for (const s of p.sentences) {

@@ -146,10 +146,16 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const m = seen.get(w.code) ?? 0;
     if (m < 4) return (turn % 2 === 0 ? pictureOf(w) : null) ?? meaningOf(w);
     if (m < 8 || w.tier === "know") {
-      const pick = [() => wordOfPicture(w) ?? wordFor(w), () => hear(w), () => readingOf(w) ?? meaningOf(w)][turn % 3];
+      const pick = [
+        () => wordOfPicture(w) ?? wordFor(w),
+        () => hear(w),
+        () => trueFalseOf(w) ?? readingOf(w) ?? meaningOf(w),
+        () => readingOf(w) ?? trueFalseOf(w) ?? hear(w),
+      ][turn % 4];
       return pick();
     }
-    return (turn % 3 === 2 ? readingOf(w) : null) ?? typeOf(w) ?? wordFor(w);
+    const pick = [() => typeOf(w), () => listenTypeOf(w), () => readingOf(w) ?? typeOf(w)][turn % 3];
+    return pick() ?? wordFor(w);
   };
   const particlesSeen = new Set<string>();
   for (const p of [place, ...earlier]) for (const s of p.content.sentences) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
@@ -186,6 +192,112 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     return { kind: "fill", before, after, en: s.en, options: all, answer: all.indexOf(spot.tile), say: s.ja };
   };
 
+  /** Type the word you hear (dictation). */
+  const listenTypeOf = (w: BuiltWord): Exercise | null => {
+    const t = typeOf(w);
+    return t && t.kind === "type" ? { ...t, listen: true } : null;
+  };
+  // これは…です can be read once some readable sentence starts that way (これ may come from a place before these).
+  const koreKnown = [place, ...earlier].some((p) => p.content.sentences.some((x) => x.ja.startsWith("これは") && x.words.every((c) => taught.has(c))));
+  /** "これは X です。" under a picture: true or not? (Once これ is known; half the time it names another word.) */
+  const trueFalseOf = (w: BuiltWord): Exercise | null => {
+    if (!w.picture || !koreKnown) return null;
+    const others = known.filter((k) => k.picture && k.code !== w.code && k.picture !== w.picture && !k.label.includes("〜"));
+    const named = rand() < 0.5 || !others.length ? w : others[Math.floor(rand() * others.length)];
+    const statement = `これは${named.label}です。`;
+    const yes = named === w;
+    return {
+      kind: "truefalse",
+      picture: w.picture,
+      statement,
+      answer: yes,
+      correct: yes ? `True — ${w.label} is “${w.meaning}”.` : `False — this is ${w.label} (${w.meaning}).`,
+      say: statement,
+    };
+  };
+  /** The same sentence with a wrong particle: tap it. */
+  const spotOf = (s: BuiltSentence): Exercise | null => {
+    const spots: { tile: string; at: number }[] = [];
+    let at = 0;
+    for (const t of s.tiles) {
+      const i = s.ja.indexOf(t, at);
+      if (i < 0) return null;
+      spots.push({ tile: t, at: i });
+      at = i + t.length;
+    }
+    const fits = spots.map((sp, i) => ({ ...sp, i })).filter((sp) => sp.i > 0 && PARTICLES.has(sp.tile));
+    if (!fits.length) return null;
+    const spot = fits[Math.floor(rand() * fits.length)];
+    const before = s.ja.slice(0, spot.at);
+    const after = s.ja.slice(spot.at + spot.tile.length);
+    const valid = (x: string) => [s.ja, ...s.accepted].some((a) => plain(a) === plain(before + x + after));
+    const wrongs = [...particlesSeen].filter((x) => x !== spot.tile && !(SWAPS[spot.tile] ?? []).includes(x) && !(SWAPS[x] ?? []).includes(spot.tile) && !valid(x));
+    if (!wrongs.length) return null;
+    const wrong = wrongs[Math.floor(rand() * wrongs.length)];
+    const parts: { text: string; tile: boolean }[] = [];
+    let cursor = 0;
+    let wrongIndex = -1;
+    spots.forEach((sp, k) => {
+      if (sp.at > cursor) parts.push({ text: s.ja.slice(cursor, sp.at), tile: false });
+      if (k === spot.i) wrongIndex = parts.length;
+      parts.push({ text: k === spot.i ? wrong : sp.tile, tile: true });
+      cursor = sp.at + sp.tile.length;
+    });
+    if (cursor < s.ja.length) parts.push({ text: s.ja.slice(cursor), tile: false });
+    return { kind: "spot", parts, wrong: wrongIndex, right: spot.tile, en: s.en, say: s.ja };
+  };
+  /** "Which one doesn't belong?": three known words of one kind and one of another. */
+  const oddOneOut = (): Exercise | null => {
+    const byKind = new Map<string, BuiltWord[]>();
+    for (const k of known) if (k.category) byKind.set(k.category, [...(byKind.get(k.category) ?? []), k]);
+    const kinds = shuffle([...byKind.keys()].filter((c) => byKind.get(c)!.length >= 3), rand);
+    for (const main of kinds) {
+      const others = shuffle([...byKind.keys()].filter((c) => c !== main), rand);
+      if (!others.length) continue;
+      const odd = shuffle(byKind.get(others[0])!, rand)[0];
+      const three = shuffle(byKind.get(main)!, rand).slice(0, 3);
+      const all = shuffle([...three, odd], rand);
+      return {
+        kind: "choice",
+        label: "Which one doesn't belong?",
+        prompt: "",
+        promptJa: false,
+        options: all.map((w) => w.label),
+        optionsJa: true,
+        answer: all.indexOf(odd),
+        correct: `${odd.label} (${odd.meaning}) — the others are ${main}`,
+      };
+    }
+    return null;
+  };
+  /** A picture and three or four sentences: which one goes with it? (Each sentence names one pictured word.) */
+  const sentenceForPicture = (sentences: BuiltSentence[]): Exercise | null => {
+    // Grouped by picture, not by word: two words can share one picture (肉 and 牛肉).
+    const pictureOfCode = new Map(known.filter((k) => k.picture).map((k) => [k.code, k.picture!] as const));
+    const groups = new Map<string, BuiltSentence[]>();
+    for (const x of sentences) {
+      const pics = [...new Set(x.words.flatMap((c) => (pictureOfCode.has(c) ? [pictureOfCode.get(c)!] : [])))];
+      if (pics.length === 1) groups.set(pics[0], [...(groups.get(pics[0]) ?? []), x]);
+    }
+    const codes = shuffle([...groups.keys()], rand);
+    if (codes.length < 3) return null;
+    const picked = codes.slice(0, 4).map((c) => ({ c, x: shuffle(groups.get(c)!, rand)[0] }));
+    const target = picked[0];
+    const all = shuffle(picked, rand);
+    return {
+      kind: "choice",
+      label: "Which sentence goes with the picture?",
+      prompt: "",
+      promptJa: true,
+      picture: target.c,
+      sayAfter: target.x.ja,
+      options: all.map((p) => p.x.ja),
+      optionsJa: true,
+      answer: all.indexOf(target),
+      correct: `${target.x.ja} — ${target.x.en}`,
+    };
+  };
+
   const out: Exercise[] = [];
 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
@@ -198,6 +310,10 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     out.push(askWord(w, i + lesson));
     meet([w.code]);
   });
+  if (lesson >= 2) {
+    const odd = oddOneOut();
+    if (odd) out.push(odd);
+  }
 
   // Sentences the student can read by the end of this lesson's introductions.
   const pool: { s: BuiltSentence; seq: number }[] = [];
@@ -218,7 +334,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     knownNow.add(w.code);
     if (firstTime) out.push({ kind: "intro", phrase: phrase(w, i) });
     out.push(pictureOf(w) ?? meaningOf(w));
-    out.push(w.tier === "know" || i % 2 === 0 ? hear(w) : wordFor(w));
+    // Many new words at once (a long list): words to know only are asked once, and fewer looks back.
+    const many = fresh.length > 5;
+    if (!(many && w.tier === "know")) out.push(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)));
     meet([w.code, w.code, w.code]);
     const readable = pool
       .map((p) => p.s)
@@ -230,14 +348,14 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
           x.grammar.every((alts) => alts.some((c) => knownNow.has(c))),
       )
       .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
-    const s = readable[0];
+    const s = many && w.tier === "know" ? undefined : readable[0];
     if (s) {
       inContext.push(s);
       const o = options(s.en, pool.map((p) => p.s.en));
       out.push({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer });
       meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => knownNow.has(c)) ?? alts[0])]);
     }
-    if (i > 0) {
+    if (i > 0 && (!many || i % 2 === 1)) {
       const before = fresh[i - 1];
       out.push(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)));
       meet([before.code]);
@@ -253,9 +371,17 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   // 4. Match: this lesson's new words, or this place's words that need meeting most.
   const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code))).slice(0, 4);
   if (toMatch.length >= 2) {
-    out.push({ kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning })) });
+    // Lesson 3 turns it into a memory game (cards face down).
+    out.push(
+      lesson === 3 && toMatch.length >= 3
+        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, ...(w.picture ? { picture: w.picture } : {}) })) }
+        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning })) },
+    );
     meet(toMatch.map((w) => w.code));
   }
+  // Say a new word's sentence aloud (lessons 1 and 2; lesson 3 says one of your lines in the scene).
+  const toSay = inContext[inContext.length - 1];
+  if (toSay) out.push({ kind: "say", text: toSay.ja, en: toSay.en, answers: [toSay.ja, ...toSay.accepted] });
 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
   const freshCodes = new Set(fresh.map((w) => w.code));
@@ -288,20 +414,32 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...spare], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
   };
   // A different task for each sentence: read it, build it, fill its particle, build it from hearing, fill a word.
+  // A different task for each sentence: read it, build it, fill its particle, build it from hearing, find the
+  // wrong particle, fill a word.
   chosen.forEach((s, i) => {
-    const turn = (i + lesson - 1) % 5;
+    const turn = (i + lesson - 1) % 6;
     if (turn === 0) {
       const o = options(s.en, others.map((x) => x.en));
       out.push({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer });
     } else if (turn === 2) out.push(fillOf(s, "particle") ?? build(s, false));
     else if (turn === 3) out.push(build(s, true));
-    else if (turn === 4) out.push(fillOf(s, "word") ?? fillOf(s, "particle") ?? build(s, false));
+    else if (turn === 4) out.push(spotOf(s) ?? fillOf(s, "particle") ?? build(s, false));
+    else if (turn === 5) out.push(fillOf(s, "word") ?? spotOf(s) ?? build(s, false));
     else out.push(build(s, false));
   });
+  // And one picture to match with its sentence, from the sentences the student can read.
+  const withPicture = sentenceForPicture(others);
+  if (withPicture) out.splice(Math.max(0, out.length - chosen.length), 0, withPicture);
 
   // 6. Lesson 3 ends with the place's scene and two questions on it.
   if (lesson === 3 && here.dialogue.length) {
     const lines: Line[] = here.dialogue.map((l) => ({ name: SPEAKER[l.who] ?? l.who, side: l.who === "you" ? "a" : "b", ja: l.ja, en: l.en }));
+    // First hear the scene without its text and answer a question on it; then read it.
+    const q = here.questions?.length ? here.questions[Math.floor(rand() * here.questions.length)] : null;
+    if (q) {
+      const all = shuffle([q.right, ...q.wrong], rand);
+      out.push({ kind: "comprehend", lines, question: q.question, options: all, answer: all.indexOf(q.right) });
+    }
     out.push({ kind: "story", lines });
     // Then: what a line means, and how you answer someone (pick your reply from your lines in the scenes so far).
     // Wrong replies come from other scenes: lines from this one could fit too.
@@ -327,6 +465,12 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
         answer: o.answer,
         correct: `${me.ja} — ${me.en}`,
       });
+    }
+    // Say one of your lines aloud.
+    const mine = here.dialogue.filter((l) => l.who === "you");
+    if (mine.length) {
+      const l = mine[Math.floor(rand() * mine.length)];
+      out.push({ kind: "say", text: l.ja, en: l.en, answers: [l.ja] });
     }
     for (const l of here.dialogue) meet([...l.words, ...l.grammar.map((alts) => alts[0])]);
   }

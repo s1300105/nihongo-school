@@ -56,5 +56,9 @@
     ["tanuki", "はい、あの大きい店の入口です。", "Yes, at the entrance of that big shop."],
     ["you", "ありがとうございます。", "Thank you."],
     ["tanuki", "どういたしまして。", "You're welcome."]
+  ],
+  "questions": [
+    ["What are you looking for?", "The toilet", "The exit", "A shop"],
+    ["Where is it?", "At the entrance of the big shop", "At the exit of the small shop", "Right here"]
   ]
 }

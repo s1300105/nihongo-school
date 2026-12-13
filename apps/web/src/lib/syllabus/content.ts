@@ -8,6 +8,7 @@
  *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
  *   dialogue:  [[speaker, ja, en]]                                                             the scene that ends lesson 3
+ *   questions: [[question_en, right_en, wrong_en, wrong_en]]                                   about the scene, asked after hearing it
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
@@ -44,13 +45,25 @@ export type PlaceFile = {
   grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
   dialogue?: [string, string, string][];
+  questions?: [string, string, string, string][];
 };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[] };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
-export type BuiltWord = { code: string; label: string; reading: string; meaning: string; tier: "use" | "know"; lesson: 1 | 2; ja: string; en: string; picture?: string };
+export type BuiltWord = {
+  code: string;
+  label: string;
+  reading: string;
+  meaning: string;
+  tier: "use" | "know";
+  lesson: 1 | 2;
+  ja: string;
+  en: string;
+  picture?: string;
+  category?: string; // content/syllabus/<rank>/categories.json, for "which one doesn't belong?"
+};
 
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
@@ -61,6 +74,7 @@ export type BuiltPlace = {
   grammar: { code: string; label: string; lesson: 1 | 2; explain: string; examples: { ja: string; en: string }[] }[];
   sentences: BuiltSentence[];
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
+  questions?: { question: string; right: string; wrong: string[] }[];
 };
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
@@ -87,7 +101,7 @@ export async function buildPlace(
   place: SyllabusPlace,
   file: PlaceFile,
   tag: Tagger,
-  opts: { pictures?: Set<string> } = {}, // word codes that have a picture
+  opts: { pictures?: Set<string>; categories?: Map<string, string> } = {}, // word codes that have a picture; label → category
 ): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const where = `${place.townJa} ${place.number}`;
@@ -132,6 +146,7 @@ export async function buildPlace(
       ja,
       en,
       ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
+      ...(opts.categories?.has(w.label) ? { category: opts.categories.get(w.label) } : {}),
     });
   }
   for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
@@ -177,5 +192,11 @@ export async function buildPlace(
     const t = await checked(ja, "会話");
     built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
   }
+  const questions = file.questions ?? [];
+  for (const q of questions) {
+    if (!Array.isArray(q) || q.length !== 4 || q.some((x) => typeof x !== "string" || !x.trim())) errors.push(`${where} 会話の質問の形が違う：${JSON.stringify(q)}（[質問, 正解, 違う答え, 違う答え]）`);
+    else if (new Set(q.slice(1)).size !== 3) errors.push(`${where} 会話の質問「${q[0]}」の答えが重複している`);
+  }
+  if (questions.length) built.questions = questions.map(([question, right, ...wrong]) => ({ question, right, wrong }));
   return { errors, built };
 }

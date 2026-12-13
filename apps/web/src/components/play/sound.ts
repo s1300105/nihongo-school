@@ -121,3 +121,47 @@ export function speak(text: string, slow = false, voice: Voice = "nanami"): bool
   });
   return true;
 }
+
+/** Reads one line and resolves when it has finished (the recording, or the browser's voice). */
+function speakAndWait(text: string, voice: Voice): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  const viaBrowser = () =>
+    new Promise<void>((done) => {
+      if (!("speechSynthesis" in window)) return done();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP";
+      u.rate = 0.95;
+      const v = window.speechSynthesis.getVoices().find((x) => x.lang.startsWith("ja"));
+      if (v) u.voice = v;
+      u.onend = () => done();
+      u.onerror = () => done();
+      window.speechSynthesis.speak(u);
+    });
+  const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
+  if (!url || missing.has(url)) return viaBrowser();
+  return new Promise((done) => {
+    const a = new Audio(url);
+    current = a;
+    a.onended = () => done();
+    a.onerror = () => {
+      missing.add(url);
+      void viaBrowser().then(done);
+    };
+    a.play().catch(() => done());
+  });
+}
+
+let playing = 0;
+/** Reads lines one after another, each in its voice, with a short pause between; a new call stops the last. */
+export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void): Promise<void> {
+  const me = ++playing;
+  current?.pause();
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  for (let i = 0; i < lines.length; i++) {
+    if (me !== playing) return;
+    onLine?.(i);
+    await speakAndWait(lines[i].text, lines[i].voice);
+    await new Promise((ok) => setTimeout(ok, 350));
+  }
+  if (me === playing) onLine?.(-1);
+}

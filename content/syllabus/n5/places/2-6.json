@@ -59,5 +59,9 @@
     ["tanuki", "はい、甘いです。", "Yes, they're sweet."],
     ["you", "お茶とお菓子をください。", "Tea and sweets, please."],
     ["tanuki", "三百円です。ありがとうございます。", "That's 300 yen. Thank you."]
+  ],
+  "questions": [
+    ["What do you buy?", "Tea and sweets", "Only tea", "Coffee and sweets"],
+    ["How much is it?", "300 yen", "100 yen", "3,000 yen"]
   ]
 }

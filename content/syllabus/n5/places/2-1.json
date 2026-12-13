@@ -57,5 +57,9 @@
     ["tanuki", "いいえ、それは水です。", "No, that's water."],
     ["you", "あれは何ですか。", "What is that over there?"],
     ["tanuki", "あれは私の店です。", "That over there is my shop."]
+  ],
+  "questions": [
+    ["What is the first thing you ask about?", "Bread", "Water", "A shop"],
+    ["What is the thing over there?", "Tanuki's shop", "Water", "Bread"]
   ]
 }

@@ -70,5 +70,9 @@
     ["tanuki", "五百円です。", "It's 500 yen."],
     ["you", "はい、お金です。", "Here, the money."],
     ["tanuki", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["What does the shop sell?", "Tea and sweets", "Fish and meat", "Plates and spoons"],
+    ["How much is the tea?", "500 yen", "300 yen", "1,000 yen"]
   ]
 }

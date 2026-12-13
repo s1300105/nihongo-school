@@ -74,3 +74,21 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   });
   return { place, plays, ...built };
 }
+
+/** The words a student has met in place lessons, for speed review: from the rank where they have met the most. */
+export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"] } | null> {
+  const [{ data: content }, { data: seen }] = await Promise.all([
+    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank)"),
+    s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).range(0, 9999),
+  ]);
+  type Row = { content: BuiltPlace; syllabus_places: { rank: string } | { rank: string }[] };
+  const met = new Set((seen ?? []).map((x) => `${x.rank}|${x.code}`));
+  const byRank = new Map<string, BuiltPlace["words"]>();
+  for (const row of (content ?? []) as unknown as Row[]) {
+    const rank = (Array.isArray(row.syllabus_places) ? row.syllabus_places[0] : row.syllabus_places)?.rank;
+    if (!rank) continue;
+    for (const w of row.content.words ?? []) if (met.has(`${rank}|${w.code}`)) byRank.set(rank, [...(byRank.get(rank) ?? []), w]);
+  }
+  const best = [...byRank.entries()].sort((a, b) => b[1].length - a[1].length)[0];
+  return best ? { rank: best[0], words: best[1] } : null;
+}

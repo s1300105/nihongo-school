@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, pictureCodes, placeFiles } from "@/lib/syllabus/offline";
+import { offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { buildPlaceLesson, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
@@ -16,7 +16,7 @@ beforeAll(async () => {
   const pictures = pictureCodes();
   for (const [t, n, f] of placeFiles("n5").filter(([t]) => t === 2)) {
     const p = places.find((x) => x.town === t && x.number === n)!;
-    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures })).built });
+    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories: wordCategories("n5") })).built });
   }
 }, 60000);
 
@@ -144,5 +144,53 @@ describe("buildPlaceLesson", () => {
     const intros = xs.flatMap((e, i) => (e.kind === "intro" ? [i] : []));
     expect(intros.length).toBeGreaterThanOrEqual(3);
     for (let k = 0; k + 1 < intros.length; k++) expect(intros[k + 1] - intros[k]).toBeGreaterThanOrEqual(4);
+  });
+
+  const many = (meets: number, lessons: (1 | 2 | 3)[] = [1, 2, 3]) =>
+    [1, 2, 3, 4, 5, 6].flatMap((seed) => lessons.flatMap((l) => late(l, meets, seed)));
+
+  it("spots a wrong particle: the sentence differs from the right one in that piece only", () => {
+    const spots = many(5).filter((e) => e.kind === "spot");
+    expect(spots.length).toBeGreaterThan(0);
+    for (const x of spots) {
+      if (x.kind !== "spot") continue;
+      expect(x.parts[x.wrong].tile).toBe(true);
+      expect(x.parts[x.wrong].text).not.toBe(x.right);
+      const fixed = x.parts.map((p, i) => (i === x.wrong ? x.right : p.text)).join("");
+      expect(fixed).toBe(x.say);
+    }
+  });
+
+  it("asks which one doesn't belong, with three of one kind and one of another", () => {
+    const odd = many(5, [2, 3]).filter((e) => e.kind === "choice" && e.label === "Which one doesn't belong?");
+    expect(odd.length).toBeGreaterThan(0);
+    const kind = new Map(market.flatMap((p) => p.content.words).map((w) => [w.label, w.category]));
+    for (const x of odd) {
+      if (x.kind !== "choice") continue;
+      const rest = x.options.filter((_, i) => i !== x.answer).map((o) => kind.get(o));
+      expect(new Set(rest).size).toBe(1);
+      expect(kind.get(x.options[x.answer])).not.toBe(rest[0]);
+    }
+  });
+
+  it("matches a picture with the one sentence that names what it shows", () => {
+    const xs = many(5).filter((e) => e.kind === "choice" && e.label.startsWith("Which sentence"));
+    expect(xs.length).toBeGreaterThan(0);
+    for (const x of xs) if (x.kind === "choice") expect(new Set(x.options).size).toBe(x.options.length);
+  });
+
+  it("lesson 3 hears the scene first, plays a memory game and says a line aloud", () => {
+    const xs = late(3, 5);
+    const kinds = xs.map((e) => e.kind);
+    expect(kinds).toContain("comprehend");
+    expect(kinds.indexOf("comprehend")).toBeLessThan(kinds.indexOf("story"));
+    expect(kinds).toContain("memory");
+    expect(kinds).toContain("say");
+  });
+
+  it("says true or false about a picture, and types words heard once they are well known", () => {
+    const kinds = many(6).map((e) => e.kind);
+    expect(kinds).toContain("truefalse");
+    expect(many(12).some((e) => e.kind === "type" && e.listen)).toBe(true);
   });
 });

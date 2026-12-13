@@ -63,5 +63,9 @@
     ["tanuki", "その小さいりんごは百円です。安いです。", "That small apple is 100 yen. It's cheap."],
     ["you", "その小さいりんごを二つください。", "Two of those small apples, please."],
     ["tanuki", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["Why don't you buy the first apple?", "It's expensive", "It's small", "It's cheap"],
+    ["How much is the small apple?", "100 yen", "200 yen", "300 yen"]
   ]
 }

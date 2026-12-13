@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bySound, toKana, typedIsRight } from "./kana";
+import { bySound, saidRight, toKana, typedIsRight } from "./kana";
 
 describe("toKana", () => {
   it("turns romaji into hiragana", () => {
@@ -36,5 +36,15 @@ describe("typedIsRight", () => {
     expect(typedIsRight("店", ["店", "みせ"])).toBe(true);
     expect(typedIsRight("ten", ["店", "みせ"])).toBe(false);
     expect(typedIsRight("", ["みせ"])).toBe(false);
+  });
+});
+
+describe("saidRight", () => {
+  it("accepts what speech recognition writes when it sounds close enough", () => {
+    expect(saidRight(["りんごを三つください"], ["りんごを三つください。"])).toBe(true);
+    expect(saidRight(["リンゴを3つください"], ["りんごを三つください。"])).toBe(true);
+    expect(saidRight(["パン"], ["パン", "ぱん"])).toBe(true);
+    expect(saidRight(["みかんを二つください"], ["りんごを三つください。"])).toBe(false);
+    expect(saidRight([], ["みせ"])).toBe(false);
   });
 });

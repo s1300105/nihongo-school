@@ -71,5 +71,9 @@
     ["tanuki", "はい、辛いです。", "Yes, it's spicy."],
     ["you", "辛いカレーが大好きです。カレーを一つください。", "I love spicy curry. One curry, please."],
     ["tanuki", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["What do you like?", "Meat", "Fish", "Eggs"],
+    ["What is the curry like?", "Spicy, with meat", "Sweet, with fish", "Cheap, with fish"]
   ]
 }

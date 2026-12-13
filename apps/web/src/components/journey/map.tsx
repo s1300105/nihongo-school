@@ -782,22 +782,16 @@ export function JourneyMap({
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
 
-        {/* At a place, its next lesson is a press away. */}
+        {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
         {stops && ready && !journey && !leaving && !walking && stops[selected]?.next ? (
-          <Link
-            href={stops[selected].next!}
-            className={`${btn.green} absolute bottom-4 left-1/2 max-w-[90%] -translate-x-1/2 gap-2 px-6 text-lg shadow-lg`}
-          >
-            <Play className="size-5 shrink-0" fill="currentColor" aria-hidden />
-            <span className="truncate">{nextLabel(stops[selected])}</span>
-          </Link>
+          <StartCard stop={stops[selected]} />
         ) : null}
 
         {region?.title && !journey ? (
           <button
             type="button"
             onClick={() => setOverview(true)}
-            className="absolute top-3 left-3 flex items-center gap-1.5 rounded-2xl border-2 border-white bg-white/90 px-3 py-1.5 text-sm font-black text-stone-700 shadow-md hover:bg-white"
+            className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/75 px-3.5 py-2 text-sm font-extrabold text-stone-700 shadow-[0_8px_20px_-10px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:bg-white/90"
           >
             <MapIcon className="size-4" strokeWidth={3} aria-hidden />
             N5 map
@@ -871,12 +865,38 @@ export function JourneyMap({
   );
 }
 
-/** What the Start button over the map says for a place: which of its lessons it opens. */
-function nextLabel(stop: Stop) {
+/** The card over the map at a place: its name, how far its lessons are, and a button into the next one. */
+function StartCard({ stop }: { stop: Stop }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
-  if (!x) return "Start";
-  return `${x.replay ? "Practice" : x.parts ? "Continue" : "Start"} · Lesson ${i + 1} of ${stop.lessons.length}`;
+  const verb = !x ? "Start" : x.replay ? "Practice" : x.parts ? "Continue" : "Start";
+  return (
+    <Link
+      href={stop.next!}
+      className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
+    >
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}` : "Next lesson"}</p>
+        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
+        <span className="mt-1.5 flex gap-1" aria-hidden>
+          {stop.lessons.map((l, k) => (
+            <span
+              key={k}
+              className={`h-1.5 rounded-full transition-all ${
+                l.status === "done" ? "w-6 bg-emerald-500" : k === i ? "w-6 bg-gradient-to-r from-emerald-400 to-emerald-200" : "w-3 bg-stone-300/80"
+              }`}
+            />
+          ))}
+        </span>
+      </div>
+      <span className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-8px_rgba(27,154,91,0.85)]">
+        <span className="flex size-8 items-center justify-center rounded-full bg-white/25">
+          <Play className="ml-0.5 size-4" fill="currentColor" aria-hidden />
+        </span>
+        {verb}
+      </span>
+    </Link>
+  );
 }
 
 /** A place's lessons (each with its parts and a way to play it) and the talks of the units that end here. */

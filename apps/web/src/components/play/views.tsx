@@ -1,38 +1,39 @@
 "use client";
 
-import { Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Heart, Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MascotSays } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
-import { voiceOfSpeaker } from "@/lib/speech";
+import { toKana, typedIsRight } from "@/lib/lesson/kana";
+import { type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { play, speak } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
 export type Answer = { ready: boolean; right: boolean; correct: string };
 
-function SpeakButton({ text, size = "md", slow = false }: { text: string; size?: "md" | "lg"; slow?: boolean }) {
+function SpeakButton({ text, size = "md", slow = false, voice }: { text: string; size?: "md" | "lg"; slow?: boolean; voice?: Voice }) {
   const big = size === "lg";
   return (
     <button
       type="button"
-      onClick={() => speak(text, slow)}
+      onClick={() => speak(text, slow, voice)}
       aria-label={slow ? "Listen slowly" : "Listen"}
-      className={`inline-flex shrink-0 items-center justify-center rounded-2xl bg-sky text-white shadow-[0_4px_0_#147aae] transition hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_#147aae] ${big ? "size-24" : "size-11"}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] transition hover:-translate-y-0.5 active:scale-95 ${big ? "size-24 rounded-[1.75rem]" : "size-11 rounded-2xl"}`}
     >
       {slow ? <Snail className={big ? "size-10" : "size-5"} aria-hidden /> : <Volume2 className={big ? "size-11" : "size-5"} aria-hidden />}
     </button>
   );
 }
 
-const Title = ({ children }: { children: React.ReactNode }) => <h2 className="text-2xl font-black text-stone-800 sm:text-[28px]">{children}</h2>;
+const Title = ({ children }: { children: React.ReactNode }) => <h2 className="text-[22px] font-extrabold tracking-tight text-stone-800 sm:text-[26px]">{children}</h2>;
 
 function optionClass(state: "idle" | "picked" | "right" | "wrong") {
-  const base = "flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[17px] font-bold transition";
+  const base = "flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[17px] font-bold transition duration-150";
   return {
-    idle: `${base} border-stone-200 bg-white shadow-[0_3px_0_#e7e5e4] hover:bg-stone-50 active:translate-y-[2px] active:shadow-none`,
-    picked: `${base} border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#7dc6ee]`,
-    right: `${base} border-kappa bg-kappa-soft text-kappa-strong shadow-[0_3px_0_#22a565]`,
-    wrong: `${base} border-rose-400 bg-rose-50 text-rose-600 shadow-[0_3px_0_#fb7185] animate-shake`,
+    idle: `${base} bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] ring-1 ring-stone-900/[0.07] hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.05),0_10px_22px_-10px_rgba(28,25,23,0.25)] active:scale-[0.99]`,
+    picked: `${base} bg-sky-50 text-sky-800 ring-2 ring-sky-400 shadow-[0_8px_20px_-10px_rgba(23,137,198,0.5)]`,
+    right: `${base} bg-emerald-50 text-emerald-800 ring-2 ring-emerald-400 shadow-[0_8px_20px_-10px_rgba(16,185,129,0.5)]`,
+    wrong: `${base} bg-rose-50 text-rose-700 ring-2 ring-rose-400 animate-shake`,
   }[state];
 }
 
@@ -66,7 +67,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
               }}
               className={optionClass(state)}
             >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border-2 border-current/25 text-sm opacity-60">{i + 1}</span>
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
               <span className={ja ? "jp text-xl leading-snug" : ""}>{o}</span>
             </button>
           </li>
@@ -98,7 +99,7 @@ export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
         ) : null}
       </div>
       <p className="text-xl font-extrabold text-stone-700">{p.meaning}</p>
-      <div className="flex items-start gap-3 rounded-2xl border-2 border-stone-200 p-4">
+      <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
         <SpeakButton text={p.exampleJa} />
         <div>
           <p className="jp text-lg">{p.exampleJa}</p>
@@ -120,7 +121,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
             <button
               type="button"
               onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
-              className={`max-w-[80%] rounded-2xl border-2 px-4 py-2.5 text-left transition hover:brightness-95 ${l.side === "a" ? "rounded-br-md border-kappa/40 bg-kappa-soft" : "rounded-bl-md border-stone-200 bg-white"}`}
+              className={`max-w-[80%] rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-gradient-to-b from-[#e9faf1] to-[#d9f5e6] ring-1 ring-emerald-600/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
             >
               <span className="jp block text-[17px]">{l.ja}</span>
               <span className="block text-sm font-semibold text-stone-500">{l.en}</span>
@@ -144,7 +145,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
       </MascotSays>
       <ul className="space-y-2">
         {x.tip.examples.map((e) => (
-          <li key={e.ja} className="flex items-center gap-3 rounded-2xl border-2 border-stone-200 p-3">
+          <li key={e.ja} className="flex items-center gap-3 rounded-2xl p-3 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
             <SpeakButton text={e.ja} />
             <span>
               <span className="jp block text-lg">{e.ja}</span>
@@ -160,21 +161,117 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
 export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "choice" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.options[x.answer] });
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer] });
   }, [picked, x, onAnswer]);
   useEffect(() => {
-    if (x.say) speak(x.say);
-  }, [x.say]);
+    if (x.say) speak(x.say, false, x.voice);
+  }, [x.say, x.voice]);
+  useEffect(() => {
+    if (checked && x.sayAfter) speak(x.sayAfter);
+  }, [checked, x.sayAfter]);
   return (
     <div className="space-y-6">
       <Title>{x.label}</Title>
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
-          {x.say ? <SpeakButton text={x.say} /> : null}
-          <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.prompt}</span>
+          {x.say ? <SpeakButton text={x.say} voice={x.voice} /> : null}
+          {x.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element -- small static picture
+            <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
+          ) : null}
+          {x.prompt ? <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.prompt}</span> : null}
         </span>
       </MascotSays>
       <Options options={x.options} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
+    </div>
+  );
+}
+
+/** A sentence with a gap: pick what goes in it. */
+export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "fill" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => {
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.say });
+  }, [picked, x, onAnswer]);
+  useEffect(() => {
+    if (checked) speak(x.say);
+  }, [checked, x.say]);
+  const gap = picked !== null ? x.options[picked] : "";
+  const state = checked ? (picked === x.answer ? "border-emerald-400 bg-emerald-50 text-emerald-700" : "border-rose-400 bg-rose-50 text-rose-600") : gap ? "border-sky-400 bg-sky-50 text-sky-700" : "border-stone-300 bg-stone-50";
+  return (
+    <div className="space-y-6">
+      <Title>Fill in the gap</Title>
+      <MascotSays action="think" size={92}>
+        <span className="block">
+          <span className="jp text-2xl !leading-[1.9]">
+            {x.before}
+            <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap || "\u00a0"}</span>
+            {x.after}
+          </span>
+          <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
+        </span>
+      </MascotSays>
+      <div className="flex flex-wrap justify-center gap-3">
+        {x.options.map((o, i) => (
+          <button
+            key={o}
+            type="button"
+            disabled={checked}
+            onClick={() => {
+              setPicked(i);
+              play("tap");
+            }}
+            className={`jp min-w-16 ${optionClass(checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle")} justify-center text-xl`}
+            style={{ width: "auto" }}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Type the Japanese: romaji turns into kana as you type. */
+export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const [text, setText] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    onAnswer({ ready: text.trim() !== "", right: typedIsRight(text, x.answers), correct: x.show });
+  }, [text, x, onAnswer]);
+  useEffect(() => {
+    if (checked) speak(x.say);
+  }, [checked, x.say]);
+  useEffect(() => {
+    input.current?.focus();
+  }, []);
+  return (
+    <div className="space-y-6">
+      <Title>Type it in Japanese</Title>
+      <MascotSays action="think" size={92}>
+        <span className="flex items-center gap-3">
+          {x.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element -- small static picture
+            <img src={x.picture} alt="" width={96} height={96} className="size-20 object-contain" />
+          ) : null}
+          <span className="text-xl">{x.prompt}</span>
+        </span>
+      </MascotSays>
+      <input
+        ref={input}
+        value={text}
+        disabled={checked}
+        onChange={(e) => setText(toKana(e.target.value))}
+        lang="ja"
+        autoCapitalize="off"
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        placeholder="Type in romaji or kana"
+        aria-label="Your answer"
+        className="jp w-full rounded-2xl bg-white px-5 py-4 text-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_20px_-12px_rgba(28,25,23,0.25)] ring-1 ring-stone-900/[0.08] outline-none transition focus:ring-2 focus:ring-sky-400 focus-visible:outline-none disabled:bg-stone-50"
+      />
+      <p className="text-sm font-semibold text-stone-400">For example, type “ringo” for りんご.</p>
     </div>
   );
 }
@@ -250,7 +347,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
                 aria-label={`Picture ${i + 1}`}
                 className={`${optionClass(state)} relative aspect-square justify-center p-3`}
               >
-                <span className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-lg border-2 border-current/25 text-sm opacity-60">{i + 1}</span>
+                <span className="absolute top-2 left-2 flex size-6 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- small static picture */}
                 <img src={src} alt="" width={160} height={160} className="size-24 object-contain sm:size-32" />
               </button>
@@ -263,6 +360,9 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
 }
 
 /** Tap pairs that go together. Right when every pair is found without a wrong tap. */
+/** Mistakes a match allows and still counts as right; one more ends it (it comes back later). */
+export const MATCH_SLIPS = 3;
+
 export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" }>; onDone: (right: boolean) => void }) {
   const right = useMemo(() => [...x.pairs].sort((a, b) => a.en.localeCompare(b.en)), [x.pairs]);
   const [left, setLeft] = useState<number | null>(null);
@@ -277,10 +377,15 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
       play("right");
       const next = new Set(found).add(x.pairs[left].en);
       setFound(next);
-      if (next.size === x.pairs.length) setTimeout(() => onDone(slips === 0), 350);
+      if (next.size === x.pairs.length) setTimeout(() => onDone(true), 350);
     } else {
       play("wrong");
       setSlips((n) => n + 1);
+      if (slips + 1 > MATCH_SLIPS) {
+        // Out of tries: show the pairs and end it.
+        setFound(new Set(x.pairs.map((p) => p.en)));
+        setTimeout(() => onDone(false), 600);
+      }
       setMiss({ l: left, r: rightPick });
       setTimeout(() => setMiss(null), 450);
     }
@@ -290,18 +395,25 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   }, [left, rightPick]);
 
   const cell = (done: boolean, picked: boolean, wrong: boolean) =>
-    `w-full rounded-2xl border-2 px-3 py-3.5 text-center text-[16px] font-bold transition ${
+    `w-full rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold transition duration-150 ${
       done
-        ? "border-stone-100 bg-stone-50 text-stone-300"
+        ? "scale-[0.97] bg-stone-100/70 text-stone-300"
         : wrong
-          ? "animate-shake border-rose-400 bg-rose-50 text-rose-600"
+          ? "animate-shake bg-rose-50 text-rose-600 ring-2 ring-rose-400"
           : picked
-            ? "border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#7dc6ee]"
-            : "border-stone-200 bg-white shadow-[0_3px_0_#e7e5e4] hover:bg-stone-50"
+            ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400 shadow-[0_8px_20px_-10px_rgba(23,137,198,0.5)]"
+            : "bg-white ring-1 ring-stone-900/[0.07] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] hover:-translate-y-px"
     }`;
   return (
     <div className="space-y-6">
-      <Title>Tap the matching pairs</Title>
+      <div className="flex items-end justify-between gap-3">
+        <Title>Tap the matching pairs</Title>
+        <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={`${Math.max(0, MATCH_SLIPS - slips)} mistakes left`}>
+          {Array.from({ length: MATCH_SLIPS }, (_, k) => (
+            <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-rose-500 text-rose-500" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
+          ))}
+        </span>
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <ul className="space-y-3">
           {x.pairs.map((p, i) => (
@@ -334,57 +446,176 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   );
 }
 
-/** Build the sentence from word tiles. */
+/** Where a dragged tile is: which tile, where it came from, where the pointer is, and where it would drop. */
+type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; moved: boolean; at: number | null };
+
+const TILE =
+  "jp touch-none select-none rounded-xl bg-white px-3.5 py-1.5 text-lg text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_4px_12px_-4px_rgba(28,25,23,0.14)] ring-1 ring-stone-900/[0.07] transition hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.06),0_8px_18px_-6px_rgba(28,25,23,0.2)]";
+
+/** Build the sentence from word tiles: tap a tile to move it in or out, or drag it to any place in the line. */
 export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exercise, { kind: "build" }>; checked: boolean; onAnswer: (a: Answer) => void; isRight: (chosen: string[]) => boolean }) {
   // Tiles by index, so two equal tiles stay two.
   const [chosen, setChosen] = useState<number[]>([]);
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const answerBox = useRef<HTMLDivElement>(null);
+  const placed = useRef(new Map<number, HTMLElement>());
   useEffect(() => {
     const words = chosen.map((i) => x.tiles[i]);
     onAnswer({ ready: chosen.length > 0, right: isRight(words), correct: x.answer });
   }, [chosen, x, onAnswer, isRight]);
-  const tile = "jp rounded-xl border-2 border-stone-200 bg-white px-3 py-1.5 text-lg shadow-[0_3px_0_#e7e5e4] transition active:translate-y-[2px] active:shadow-none";
+  useEffect(() => {
+    if (!x.say) return;
+    const t = setTimeout(() => speak(x.say!), 300);
+    return () => clearTimeout(t);
+  }, [x.say]);
+
+  const put = (tile: number, at?: number) =>
+    setChosen((c) => {
+      const rest = c.filter((n) => n !== tile);
+      const k = at ?? rest.length;
+      return [...rest.slice(0, k), tile, ...rest.slice(k)];
+    });
+  const take = (tile: number) => setChosen((c) => c.filter((n) => n !== tile));
+  const tap = (tile: number, from: "bank" | "answer") => {
+    if (from === "bank") {
+      put(tile);
+      speak(x.tiles[tile]);
+    } else take(tile);
+    play("tap");
+  };
+
+  // Where in the line a tile let go at (px, py) goes: before the first other tile it comes before, in reading
+  // order; null when it is let go away from the line.
+  const dropAt = (px: number, py: number, tile: number): number | null => {
+    const box = answerBox.current?.getBoundingClientRect();
+    if (!box || px < box.left - 24 || px > box.right + 24 || py < box.top - 40 || py > box.bottom + 40) return null;
+    const others = chosen.filter((n) => n !== tile);
+    for (let k = 0; k < others.length; k++) {
+      const r = placed.current.get(others[k])?.getBoundingClientRect();
+      if (!r) continue;
+      if (py < r.top) return k;
+      if (py <= r.bottom && px < r.left + r.width / 2) return k;
+    }
+    return others.length;
+  };
+
+  const handlers = (tile: number, from: "bank" | "answer") => ({
+    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (checked || e.button > 0) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: r.width, moved: false, at: null });
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (!drag || drag.tile !== tile) return;
+      const moved = drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6;
+      if (!moved) return;
+      setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(e.clientX, e.clientY, tile) });
+    },
+    onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (!drag || drag.tile !== tile) return;
+      const d = drag;
+      setDrag(null);
+      if (!d.moved) return tap(tile, from);
+      const at = dropAt(e.clientX, e.clientY, tile);
+      if (at === null) {
+        if (from === "answer") {
+          take(tile);
+          play("tap");
+        }
+        return;
+      }
+      put(tile, at);
+      play("tap");
+      if (from === "bank") speak(x.tiles[tile]);
+    },
+    onPointerCancel: () => setDrag(null),
+    // Keyboard: Enter or Space taps.
+    onClick: (e: React.MouseEvent) => {
+      if (e.detail === 0 && !checked) tap(tile, from);
+    },
+  });
+
+  const lifted = drag?.moved ? drag.tile : null;
+  // The line as shown: a lifted tile keeps its place in the DOM (it holds the pointer) but is hidden, and a gap
+  // shows where it would drop.
+  const line: (number | "gap")[] = [...chosen];
+  if (drag?.moved && drag.at !== null) {
+    const others = chosen.filter((n) => n !== lifted);
+    const before = others[drag.at];
+    line.splice(before === undefined ? line.length : line.indexOf(before), 0, "gap");
+  }
+
   return (
     <div className="space-y-6">
-      <Title>Write this in Japanese</Title>
-      <MascotSays action="think" size={92}>
-        <span className="text-xl">{x.en}</span>
-      </MascotSays>
-      <div className="flex min-h-[3.75rem] flex-wrap gap-2 border-b-2 border-stone-200 pb-3">
-        {chosen.map((i) => (
-          <button
-            key={i}
-            type="button"
-            disabled={checked}
-            onClick={() => {
-              setChosen((c) => c.filter((n) => n !== i));
-              play("tap");
-            }}
-            className={`${tile} animate-pop`}
-          >
-            {x.tiles[i]}
-          </button>
-        ))}
+      <Title>{x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
+      {x.say ? (
+        <div className="flex items-end justify-center gap-4">
+          <SpeakButton text={x.say} size="lg" />
+          <SpeakButton text={x.say} slow />
+          {checked ? <p className="self-center font-semibold text-stone-500">{x.en}</p> : null}
+        </div>
+      ) : (
+        <MascotSays action="think" size={92}>
+          <span className="text-xl">{x.en}</span>
+        </MascotSays>
+      )}
+      <div
+        ref={answerBox}
+        className={`relative flex min-h-[4.5rem] flex-wrap content-start items-center gap-2 rounded-2xl border-2 border-dashed p-3 transition ${
+          drag?.moved && drag.at !== null ? "border-sky-300 bg-sky-50/50" : "border-stone-200 bg-stone-50/60"
+        }`}
+      >
+        {chosen.length === 0 && !drag?.moved ? <span className="px-1 text-sm font-semibold text-stone-400">Tap or drag the words here</span> : null}
+        {line.map((i) =>
+          i === "gap" ? (
+            <span key="gap" aria-hidden className="h-[2.6rem] rounded-xl border-2 border-dashed border-sky-300 bg-sky-100/60" style={{ width: drag?.w }} />
+          ) : (
+            <button
+              key={i}
+              ref={(el) => {
+                if (el) placed.current.set(i, el);
+                else placed.current.delete(i);
+              }}
+              type="button"
+              disabled={checked}
+              {...handlers(i, "answer")}
+              className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
+            >
+              {x.tiles[i]}
+            </button>
+          ),
+        )}
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-wrap justify-center gap-2.5">
         {x.tiles.map((t, i) => {
-          const used = chosen.includes(i);
-          return (
+          const used = chosen.includes(i) || (lifted === i && drag?.from === "bank");
+          return used && !(lifted === i && drag?.from === "bank") ? (
+            <span key={i} aria-hidden className="jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent">
+              {t}
+            </span>
+          ) : (
             <button
               key={i}
               type="button"
-              disabled={used || checked}
-              onClick={() => {
-                setChosen((c) => [...c, i]);
-                play("tap");
-                speak(t);
-              }}
-              className={used ? "jp rounded-xl border-2 border-stone-200 bg-stone-200 px-3 py-1.5 text-lg text-transparent" : tile}
+              disabled={checked}
+              {...handlers(i, "bank")}
+              className={lifted === i ? "jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent" : `${TILE} cursor-grab active:cursor-grabbing`}
             >
               {t}
             </button>
           );
         })}
       </div>
+      {drag?.moved ? (
+        <span
+          aria-hidden
+          className={`${TILE} pointer-events-none fixed z-50 scale-105 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
+          style={{ left: drag.x - drag.dx, top: drag.y - drag.dy }}
+        >
+          {x.tiles[drag.tile]}
+        </span>
+      ) : null}
     </div>
   );
 }

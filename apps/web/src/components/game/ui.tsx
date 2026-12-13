@@ -1,14 +1,15 @@
-/** Game pieces: chunky press-down buttons, a progress ring, the cucumber. */
+/** Game pieces: soft gradient buttons, a progress ring, the cucumber. */
 
 const press =
-  "inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-extrabold tracking-wide transition active:translate-y-[3px] disabled:pointer-events-none select-none";
+  "inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-extrabold tracking-wide transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none select-none";
+const disabledSoft = "disabled:bg-none disabled:bg-stone-200 disabled:text-stone-400 disabled:shadow-none";
 export const btn = {
-  green: `${press} bg-kappa text-white shadow-[0_4px_0_var(--color-kappa-strong)] hover:brightness-105 active:shadow-[0_1px_0_var(--color-kappa-strong)] disabled:bg-stone-200 disabled:text-stone-400 disabled:shadow-[0_4px_0_#d6d3d1]`,
-  sky: `${press} bg-sky text-white shadow-[0_4px_0_#147aae] hover:brightness-105 active:shadow-[0_1px_0_#147aae]`,
-  red: `${press} bg-rose-500 text-white shadow-[0_4px_0_#be123c] hover:brightness-105 active:shadow-[0_1px_0_#be123c]`,
-  gold: `${press} bg-xp text-amber-950 shadow-[0_4px_0_#c98d00] hover:brightness-105 active:shadow-[0_1px_0_#c98d00] disabled:bg-stone-200 disabled:text-stone-400 disabled:shadow-[0_4px_0_#d6d3d1]`,
-  white: `${press} border-2 border-stone-200 bg-white text-stone-700 shadow-[0_4px_0_#e7e5e4] hover:bg-stone-50 active:shadow-[0_1px_0_#e7e5e4]`,
-  ghost: `${press} text-stone-500 hover:bg-stone-100 hover:text-stone-800 active:translate-y-0`,
+  green: `${press} bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgba(27,154,91,0.7)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_24px_-8px_rgba(27,154,91,0.75)] ${disabledSoft}`,
+  sky: `${press} bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgba(23,137,198,0.7)]`,
+  red: `${press} bg-gradient-to-b from-[#fb6b85] to-[#e11d48] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgba(225,29,72,0.65)]`,
+  gold: `${press} bg-gradient-to-b from-[#ffc933] to-[#f0a500] text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-8px_rgba(240,165,0,0.7)] ${disabledSoft}`,
+  white: `${press} bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_6px_16px_-8px_rgba(28,25,23,0.18)] ring-1 ring-stone-900/[0.08] hover:bg-stone-50`,
+  ghost: `${press} text-stone-500 hover:translate-y-0 hover:bg-stone-100 hover:text-stone-800`,
 };
 
 /** A card that sits on the page like a tile. */

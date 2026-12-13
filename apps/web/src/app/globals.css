@@ -32,7 +32,7 @@
 
 /* Student pages use the rounder game face; Japanese keeps its own font. */
 .game { font-family: var(--font-game); }
-.game .jp { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; }
+.game .jp { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; line-height: 1.6; }
 
 body {
   @apply bg-stone-50 text-stone-900 antialiased;

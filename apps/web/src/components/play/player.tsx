@@ -9,7 +9,7 @@ import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
 import { play, preloadSounds, setSound, soundOn } from "./sound";
-import { type Answer, BuildView, ChoiceView, IntroView, ListenView, MatchView, PictureView, StoryView, TipView } from "./views";
+import { type Answer, BuildView, ChoiceView, FillView, IntroView, ListenView, MatchView, PictureView, StoryView, TipView, TypeView } from "./views";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
@@ -125,14 +125,19 @@ export function Player({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]">
       {/* Top: quit, progress, sound */}
       <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
-        <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="rounded-xl p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-600">
-          <X className="size-7" strokeWidth={2.6} aria-hidden />
+        <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] transition hover:text-stone-700">
+          <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
-        <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-stone-200">
-          <div className="h-full rounded-full bg-kappa transition-[width] duration-500" style={{ width: `${Math.max(3, progress * 100)}%` }} />
+        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-stone-900/[0.07]">
+          <div
+            className="relative h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b] shadow-[0_0_12px_rgba(52,211,153,0.6)] transition-[width] duration-500 ease-out"
+            style={{ width: `${Math.max(3, progress * 100)}%` }}
+          >
+            <span className="absolute inset-x-2 top-[3px] h-[3px] rounded-full bg-white/40" />
+          </div>
         </div>
         {combo >= 3 ? <span className="animate-pop rounded-xl bg-flame px-2 py-0.5 text-sm font-black text-white">{combo} in a row</span> : null}
         <button
@@ -142,9 +147,9 @@ export function Player({
             setSoundState(!sound);
           }}
           aria-label={sound ? "Sound off" : "Sound on"}
-          className="rounded-xl p-1 text-stone-400 hover:bg-stone-100"
+          className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] transition hover:text-stone-700"
         >
-          {sound ? <Volume2 className="size-6" aria-hidden /> : <VolumeX className="size-6" aria-hidden />}
+          {sound ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
         </button>
       </header>
 
@@ -173,14 +178,18 @@ export function Player({
             <MatchView
               x={x}
               onDone={(right) => {
-                // Pairs are all found by the end, so a match does not come back; slips only cost the score.
-                record(right, false);
+                // Up to MATCH_SLIPS mistakes still count as right; past that it comes back at the end.
+                record(right);
                 setResult({ right, correct: "" });
                 setChecked(true);
               }}
             />
           ) : x.kind === "picture" ? (
             <PictureView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "fill" ? (
+            <FillView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "type" ? (
+            <TypeView x={x} checked={checked} onAnswer={onAnswer} />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
           )}
@@ -189,14 +198,14 @@ export function Player({
 
       {/* Bottom: check / feedback */}
       <footer
-        className={`border-t-2 transition-colors ${
-          result ? (result.right ? "border-transparent bg-kappa-soft" : "border-transparent bg-rose-50") : "border-stone-200 bg-white"
+        className={`border-t transition-colors ${
+          result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-stone-900/[0.06] bg-white/80 backdrop-blur"
         }`}
       >
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:py-5">
           {/* The mascot stays beside the button all lesson and reacts to each answer. */}
-          <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-kappa-strong" : "text-rose-600") : ""}`}>
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white">
+          <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-emerald-700" : "text-rose-600") : ""}`}>
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-stone-900/[0.05]">
               <Mascot action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
             </span>
             {result ? (

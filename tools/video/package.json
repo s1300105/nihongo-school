@@ -2,9 +2,24 @@
   "name": "nihongo-video-tools",
   "private": true,
   "type": "module",
-  "description": "Marketing videos rendered from the app's characters. See README.md.",
+  "description": "Marketing videos rendered from the app's characters with Remotion. See README.md.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts"
+  },
   "dependencies": {
     "@fontsource/nunito": "5.2.7",
-    "@fontsource/zen-maru-gothic": "5.2.8"
+    "@fontsource/zen-maru-gothic": "5.2.8",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@rive-app/webgl2-advanced": "2.59.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
   }
 }

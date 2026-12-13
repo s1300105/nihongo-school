@@ -1,0 +1,76 @@
+import "server-only";
+import type { Session } from "@/lib/auth";
+import type { PlaceProgress } from "@/lib/journey";
+import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
+import type { BuiltPlace } from "@/lib/syllabus/content";
+
+type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
+
+/** Every syllabus place of a rank with the student's finished lessons there. */
+export async function loadPlaceProgress(s: Session, rank: string): Promise<PlaceProgress[]> {
+  const [{ data: places }, { data: content }, { data: runs }] = await Promise.all([
+    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map)").eq("rank", rank).order("seq"),
+    s.supabase.from("syllabus_content").select("place_id"),
+    s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", s.userId).not("finished_at", "is", null),
+  ]);
+  const made = new Set((content ?? []).map((c) => c.place_id));
+  return ((places ?? []) as unknown as PlaceRow[]).map((p) => ({
+    id: p.id,
+    seq: p.seq,
+    town: p.syllabus_towns.number,
+    number: p.number,
+    name: p.scene_en,
+    hasContent: made.has(p.id),
+    done: [...new Set((runs ?? []).filter((r) => r.place_id === p.id).map((r) => r.lesson as number))],
+  }));
+}
+
+/** How many places back a lesson draws review sentences from. */
+const LOOK_BACK = 8;
+
+/** One lesson of a place, built for this student (what they have met so far), or null if it has no content. */
+export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2 | 3) {
+  const { data: row } = await s.supabase
+    .from("syllabus_places")
+    .select("id, seq, number, scene_en, rank, syllabus_towns(number, map)")
+    .eq("id", placeId)
+    .maybeSingle();
+  const place = row as unknown as PlaceRow | null;
+  if (!place) return null;
+  const [{ data: here }, { data: recent }, { data: before }, { data: seen }, { count }] = await Promise.all([
+    s.supabase.from("syllabus_content").select("content").eq("place_id", placeId).maybeSingle(),
+    s.supabase
+      .from("syllabus_places")
+      .select("seq, syllabus_content(content)")
+      .eq("rank", place.rank)
+      .lt("seq", place.seq)
+      .gte("seq", place.seq - LOOK_BACK),
+    s.supabase.from("syllabus_items").select("code, syllabus_places!inner(seq)").eq("rank", place.rank).lt("syllabus_places.seq", place.seq).range(0, 4999),
+    s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", place.rank),
+    s.supabase
+      .from("place_runs")
+      .select("id", { count: "exact", head: true })
+      .eq("student_id", s.userId)
+      .eq("place_id", placeId)
+      .eq("lesson", lesson)
+      .not("finished_at", "is", null),
+  ]);
+  if (!here) return null;
+  // (an embedded one-to-one row comes as an object, or as a list of one)
+  type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
+  const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
+    const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
+    return c?.content ? [{ seq: p.seq, content: c.content }] : [];
+  });
+  const plays = count ?? 0;
+  const built = buildPlaceLesson({
+    place: { seq: place.seq, content: here.content as BuiltPlace },
+    earlier,
+    before: new Set((before ?? []).map((b) => b.code)),
+    seen: new Map((seen ?? []).map((x) => [x.code, x.seen])),
+    lesson,
+    firstTime: plays === 0,
+    seed: plays + 1,
+  });
+  return { place, plays, ...built };
+}

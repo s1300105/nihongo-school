@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPath, type PathSet } from "./path";
-import { currentTown, N5_TOWNS, townStops } from "./journey";
+import { currentPlace, currentTown, N5_TOWNS, placeStops, townStops } from "./journey";
 
 const unit = (n: number, lessons = 4) => ({ id: `U${n}`, position: n, title: `Unit ${n}`, goal: "", focus: [], lessons });
 const set = (u: number, l: number): PathSet => ({ id: `S${u}${l}`, code: `s${u}${l}`, title: `Set ${u}.${l}`, material_type: "dialogue", unit_id: `U${u}`, unit_lesson: l });
@@ -52,5 +52,40 @@ describe("townStops", () => {
     expect(stops[3].lessons.map((l) => l.title)).toEqual(["Set 1.2", "Set 1.3", "Set 1.4"]);
     expect(stops[3].talks).toEqual([]); // a stand-in brings no talk
     expect(stops[1].talks.map((t) => t.unitId)).toEqual(["U1"]);
+  });
+});
+
+describe("placeStops", () => {
+  const place = (number: number, done: number[] = [], hasContent = true) => ({
+    id: `p${number}`, seq: 10 + number, town: 2, number, name: `Place ${number}`, hasContent, done,
+  });
+
+  it("opens the first unfinished place and its first unfinished lesson", () => {
+    const places = [place(1, [1, 2, 3]), place(2, [1]), place(3)];
+    const stops = placeStops(places, currentPlace(places));
+    expect(stops.map((s) => s.state)).toEqual(["done", "current", "locked"]);
+    expect(stops[1].lessons.map((l) => l.status)).toEqual(["done", "current", "locked"]);
+    expect(stops[1].next).toBe("/place/p2?lesson=2");
+    expect(stops[2].next).toBeNull();
+  });
+
+  it("skips places with nothing made yet", () => {
+    const places = [place(1, [], false), place(2)];
+    const stops = placeStops(places, currentPlace(places));
+    expect(stops.map((s) => s.state)).toEqual(["soon", "current"]);
+  });
+
+  it("the trial opens every place with lessons", () => {
+    const places = [place(1), place(2), place(3, [], false)];
+    const stops = placeStops(places, currentPlace(places), { openAll: true });
+    expect(stops.map((s) => s.state)).toEqual(["current", "open", "soon"]);
+    expect(stops[1].lessons.every((l) => l.href)).toBe(true);
+  });
+
+  it("a done place can be practised again", () => {
+    const places = [place(1, [1, 2, 3]), place(2)];
+    const stops = placeStops(places, currentPlace(places));
+    expect(stops[0].next).toBe("/place/p1?lesson=1");
+    expect(stops[0].lessons[0].replay).toBe(true);
   });
 });

@@ -22,9 +22,11 @@
   "places": [
     {"town": "street", "name": "The town gate", "at": [-40, 5.8]},
     {"town": "street", "name": "The greengrocer", "at": [-26, 5]},
+    {"town": "street", "name": "The basket stall", "at": [-18, 4.4]},
     {"town": "street", "name": "Tanuki's shop", "at": [-10, 4]},
     {"town": "canal", "name": "The fish market", "at": [15.8, -3]},
     {"town": "canal", "name": "The tea house", "at": [15.6, -12]},
+    {"town": "lane", "name": "The lane corner", "at": [22, -19.6]},
     {"town": "lane", "name": "The storehouses", "at": [28, -19.8]},
     {"town": "lane", "name": "The sake brewery", "at": [40, -16]}
   ],

@@ -8,6 +8,7 @@ inventory gives them; a grammar point comes after the points it needs; places ho
 """
 
 import csv
+import json
 import os
 import re
 import sys
@@ -173,6 +174,32 @@ def write_doc(towns, gmap, kmap):
     open(os.path.join(ROOT, "docs", "N5_シラバス.md"), "w", encoding="utf-8").write("\n".join(lines))
 
 
+def write_json(towns, gmap, kmap):
+    """The syllabus as the TypeScript tools read it (apps/web/scripts/syllabus-content.ts): places in order, each
+    with its items. Generated; do not edit."""
+    places = []
+    seq = 0
+    for t in towns:
+        for p in t["places"]:
+            seq += 1
+            items = [{"kind": "kana", "code": k, "label": kmap[k]["kana"], "script": kmap[k]["script"],
+                      "rule": kmap[k]["kind"] == "rule"} for k in p["kana_ids"]]
+            items += [{"kind": "word", "code": r["id"], "label": r["written"], "reading": r["reading"], "tier": tier,
+                       "meaning": r["meaning_en"], "pos": r["pos"]} for tier, r in p["words"]]
+            items += [{"kind": "grammar", "code": g, "label": gmap[g]["pattern"], "meaning": gmap[g]["meaning_en"]}
+                      for g in p["grammar"]]
+            places.append({"seq": seq, "town": t["number"], "townJa": t["ja"], "townEn": t["en"], "map": t["map"],
+                           "number": p["number"], "sceneEn": p["en"], "sceneJa": p["ja"], "canDo": p["can"],
+                           "items": items})
+    exceptions = []
+    for line in open(os.path.join(DATA, "exceptions.txt"), encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            exceptions.append(line.split("|", 1)[0].strip())
+    with open(os.path.join(DATA, "syllabus.json"), "w", encoding="utf-8") as f:
+        json.dump({"rank": "n5", "places": places, "exceptions": exceptions}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
 def main():
     towns, errors, gmap, kmap = check()
     for t in towns:
@@ -186,7 +213,8 @@ def main():
     print("ok:", sum(len(t["places"]) for t in towns), "places")
     if "--write" in sys.argv:
         write_doc(towns, gmap, kmap)
-        print("wrote docs/N5_シラバス.md")
+        write_json(towns, gmap, kmap)
+        print("wrote docs/N5_シラバス.md and content/syllabus/n5/syllabus.json")
 
 
 if __name__ == "__main__":

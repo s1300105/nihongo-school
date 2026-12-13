@@ -1,0 +1,70 @@
+{
+  "words": {
+    "六つ": ["six (things)", "りんごを六つください。", "Six apples, please."],
+    "七つ": ["seven (things)", "みかんを七つください。", "Seven mandarin oranges, please."],
+    "八つ": ["eight (things)", "卵を八つおねがいします。", "Eight eggs, please."],
+    "九つ": ["nine (things)", "九つください。", "Nine, please."],
+    "〜枚": ["(counter for flat things)", "パンを二枚ください。", "Two slices of bread, please."],
+    "〜本": ["(counter for long things)", "箸を二本ください。", "Two chopsticks, please."],
+    "箸": ["chopsticks", "箸をください。", "Chopsticks, please."],
+    "スプーン": ["spoon", "スプーンを一本ください。", "One spoon, please."],
+    "フォーク": ["fork", "フォークはどこですか。", "Where is the fork?"],
+    "コップ": ["glass (for drinking)", "コップを二つください。", "Two glasses, please."],
+    "お皿": ["plate", "お皿を三枚ください。", "Three plates, please."],
+    "ちゃわん": ["rice bowl", "このちゃわんは高いです。", "This rice bowl is expensive."],
+    "カップ": ["cup", "カップは小さいです。", "The cup is small."],
+    "ナイフ": ["knife", "ナイフをください。", "A knife, please."],
+    "箱": ["box", "箱は大きいです。", "The box is big."]
+  },
+  "grammar": {
+    "G16": {
+      "explain": "ね at the end of a sentence asks the other person to agree: 高いですね (It's expensive, isn't it?). よ tells them something they may not know: 安いですよ (It's cheap, you know).",
+      "examples": [["このお皿は高いですね。", "These plates are expensive, aren't they?"], ["このコップは安いですよ。", "This glass is cheap, you know."]]
+    }
+  },
+  "sentences": [
+    ["りんごを六つください。", "Six apples, please."],
+    ["みかんを六つおねがいします。", "Six mandarin oranges, please."],
+    ["六つください。", "Six, please."],
+    ["卵を七つください。", "Seven eggs, please."],
+    ["七つおねがいします。", "Seven, please."],
+    ["みかんを七つください。", "Seven mandarin oranges, please."],
+    ["卵を八つください。", "Eight eggs, please."],
+    ["八つおねがいします。", "Eight, please."],
+    ["りんごを八つください。", "Eight apples, please."],
+    ["九つください。", "Nine, please."],
+    ["みかんを九つおねがいします。", "Nine mandarin oranges, please."],
+    ["卵を九つください。", "Nine eggs, please."],
+    ["パンを二枚ください。", "Two slices of bread, please."],
+    ["パンを一枚おねがいします。", "One slice of bread, please."],
+    ["パンを三枚ください。", "Three slices of bread, please."],
+    ["箸を二本ください。", "Two chopsticks, please."],
+    ["スプーンを一本ください。", "One spoon, please."],
+    ["フォークを三本おねがいします。", "Three forks, please."],
+    ["箸をください。", "Chopsticks, please."],
+    ["この箸は高いです。", "These chopsticks are expensive."],
+    ["スプーンはどこですか。", "Where is the spoon?"],
+    ["スプーンとフォークをください。", "A spoon and a fork, please."],
+    ["フォークはどこですか。", "Where is the fork?"],
+    ["このフォークは小さいです。", "This fork is small."],
+    ["コップを二つください。", "Two glasses, please."],
+    ["このコップは安いですよ。", "This glass is cheap, you know."],
+    ["大きいコップをください。", "A big glass, please."],
+    ["お皿を三枚ください。", "Three plates, please."],
+    ["このちゃわんは高いですね。", "This rice bowl is expensive, isn't it?"],
+    ["カップは小さいですね。", "The cup is small, isn't it?"],
+    ["ナイフをください。", "A knife, please."],
+    ["箱は大きいですよ。", "The box is big, you know."],
+    ["このお茶はおいしいですね。", "This tea is delicious, isn't it?"],
+    ["りんごは安いですよ。", "The apples are cheap, you know."],
+    ["この店は大きいですね。", "This shop is big, isn't it?"]
+  ],
+  "dialogue": [
+    ["tanuki", "こんにちは。このお皿は安いですよ。", "Hello. These plates are cheap, you know."],
+    ["you", "はい。お皿を五枚ください。", "OK. Five plates, please."],
+    ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too, you know."],
+    ["you", "スプーンを五本ください。全部いくらですか。", "Five spoons, please. How much is it all?"],
+    ["tanuki", "千円です。", "It's 1,000 yen."],
+    ["you", "ありがとうございます。", "Thank you."]
+  ]
+}

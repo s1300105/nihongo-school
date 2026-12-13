@@ -1,0 +1,67 @@
+{
+  "words": {
+    "この": ["this (+ noun)", "このりんごはいくらですか。", "How much is this apple?"],
+    "その": ["that (+ noun, near you)", "そのパンをください。", "That bread, please."],
+    "あの": ["that (+ noun, over there)", "あの店は誰の店ですか。", "Whose shop is that one over there?"],
+    "どの": ["which (+ noun)", "どのりんごですか。", "Which apple?"],
+    "高い": ["expensive", "このりんごは高いです。", "This apple is expensive."],
+    "安い": ["cheap", "そのみかんは安いです。", "Those mandarin oranges are cheap."],
+    "大きい": ["big", "あのりんごは大きいです。", "That apple over there is big."],
+    "小さい": ["small", "このみかんは小さいです。", "This mandarin orange is small."],
+    "大きな": ["big (+ noun)", "大きなりんごです。", "It's a big apple."],
+    "小さな": ["small (+ noun)", "小さな店です。", "It's a small shop."]
+  },
+  "grammar": {
+    "G08": {
+      "explain": "この, その, あの, どの go before a noun: このりんご is \"this apple\", あの店 is \"that shop over there\". これ, それ, あれ stand alone; この, その, あの always need a noun after them.",
+      "examples": [["このりんごはいくらですか。", "How much is this apple?"], ["どのパンですか。", "Which bread?"]]
+    },
+    "G31": {
+      "explain": "高い, 安い, 大きい, 小さい are i-adjectives: they end in い. Say them with です (高いです), or put them before a noun (高いりんご, an expensive apple).",
+      "examples": [["このりんごは高いです。", "This apple is expensive."], ["安いみかんをください。", "Cheap mandarin oranges, please."]]
+    }
+  },
+  "sentences": [
+    ["このりんごはいくらですか。", "How much is this apple?"],
+    ["そのみかんはいくらですか。", "How much are those mandarin oranges?"],
+    ["あのパンはいくらですか。", "How much is that bread over there?"],
+    ["このパンをください。", "This bread, please."],
+    ["そのりんごを二つください。", "Two of those apples, please."],
+    ["あのみかんを三つおねがいします。", "Three of those mandarin oranges over there, please."],
+    ["どのりんごですか。", "Which apple?"],
+    ["どのみかんですか。", "Which mandarin orange?"],
+    ["どの店ですか。", "Which shop?"],
+    ["この店は誰の店ですか。", "Whose shop is this?"],
+    ["その水は私の水です。", "That water is mine."],
+    ["あの人は先生です。", "That person over there is a teacher."],
+    ["このりんごは高いです。", "This apple is expensive."],
+    ["そのみかんは安いです。", "Those mandarin oranges are cheap."],
+    ["あの店は大きいです。", "That shop over there is big."],
+    ["この店は小さいです。", "This shop is small."],
+    ["りんごは高いですか。", "Are the apples expensive?"],
+    ["いいえ、安いです。", "No, they're cheap."],
+    ["安いりんごをください。", "Cheap apples, please."],
+    ["大きいりんごを一つください。", "One big apple, please."],
+    ["小さいみかんを五つください。", "Five small mandarin oranges, please."],
+    ["高いパンはどれですか。", "Which one is the expensive bread?"],
+    ["この野菜は安いです。", "These vegetables are cheap."],
+    ["その果物は高いです。", "That fruit is expensive."],
+    ["あの大きい店は何ですか。", "What is that big shop over there?"],
+    ["これは小さいです。", "This is small."],
+    ["それは大きいです。", "That is big."],
+    ["大きなりんごです。", "It's a big apple."],
+    ["小さな店です。", "It's a small shop."],
+    ["安いパンはどれですか。", "Which one is the cheap bread?"],
+    ["その店は大きい店です。", "That shop is a big shop."],
+    ["このりんごは千円です。", "This apple is 1,000 yen."],
+    ["あのりんごは小さいです。", "That apple over there is small."]
+  ],
+  "dialogue": [
+    ["you", "すみません、このりんごはいくらですか。", "Excuse me, how much is this apple?"],
+    ["tanuki", "それは二百円です。", "That one is 200 yen."],
+    ["you", "高いです。", "That's expensive."],
+    ["tanuki", "その小さいりんごは百円です。安いです。", "That small apple is 100 yen. It's cheap."],
+    ["you", "その小さいりんごを二つください。", "Two of those small apples, please."],
+    ["tanuki", "ありがとうございます。", "Thank you."]
+  ]
+}

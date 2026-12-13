@@ -1,0 +1,163 @@
+/**
+ * The content of a syllabus place (docs/教材の構成.md): written by hand in content/syllabus/<rank>/places/<town>-<place>.json,
+ * checked here, and loaded into the database with each sentence's tiles and tags (tools: apps/web/scripts/syllabus-content.ts).
+ *
+ * File format (arrays keep the files short to write):
+ *   words:     { "<written>" | "<written>:<reading>": [meaning_en, example_ja, example_en] }   every word the place teaches
+ *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
+ *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
+ *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
+ *   dialogue:  [[speaker, ja, en]]                                                             the scene that ends lesson 3
+ *
+ * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
+ */
+import { LEXICAL_GRAMMAR, type Problem } from "./check";
+
+export const MIN_SENTENCES = 30;
+export const MIN_USES = { use: 3, know: 1, grammar: 3 };
+
+export type PlaceItem = {
+  kind: "word" | "grammar" | "kana";
+  code: string;
+  label: string;
+  reading?: string;
+  tier?: "use" | "know";
+  meaning?: string;
+  script?: string;
+  rule?: boolean;
+};
+export type SyllabusPlace = {
+  seq: number;
+  town: number;
+  townJa: string;
+  townEn: string;
+  map: string;
+  number: number;
+  sceneEn: string;
+  sceneJa: string;
+  canDo: string;
+  items: PlaceItem[];
+};
+
+export type PlaceFile = {
+  words?: Record<string, [string, string, string]>;
+  grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
+  sentences?: ([string, string] | [string, string, string[]])[];
+  dialogue?: [string, string, string][];
+};
+
+export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[] };
+/** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
+export type Tagger = (text: string, seq: number) => Promise<Tagged>;
+
+export type BuiltWord = { code: string; label: string; reading: string; meaning: string; tier: "use" | "know"; lesson: 1 | 2; ja: string; en: string };
+export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+export type BuiltPlace = {
+  seq: number;
+  words: BuiltWord[];
+  grammar: { code: string; label: string; lesson: 1 | 2; explain: string; examples: { ja: string; en: string }[] }[];
+  sentences: BuiltSentence[];
+  dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
+};
+
+/** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
+ * "know" words and the grammar) in lesson 2. Lesson 3 brings nothing new. */
+export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 | 2> {
+  const use = place.items.filter((i) => i.kind === "word" && i.tier === "use");
+  const first = Math.ceil(use.length / 2);
+  const out = new Map<string, 1 | 2>();
+  use.forEach((w, i) => out.set(w.code, i < first ? 1 : 2));
+  for (const i of place.items) {
+    if (out.has(i.code) || i.kind === "kana") continue;
+    // A grammar point that is really words (これ／それ) comes with those words.
+    const lexical = LEXICAL_GRAMMAR[i.code] ?? [];
+    const withWords = place.items.some((w) => w.kind === "word" && lexical.includes(w.label) && out.get(w.code) === 1);
+    out.set(i.code, file?.grammar?.[i.code]?.lesson ?? (i.kind === "grammar" && withWords ? 1 : 2));
+  }
+  return out;
+}
+
+const keyOf = (w: PlaceItem, ambiguous: Set<string>) => (ambiguous.has(w.label) ? `${w.label}:${w.reading}` : w.label);
+
+/** Checks a place file and builds what the database stores. Errors say what to fix, in Japanese (staff). */
+export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tagger): Promise<{ errors: string[]; built: BuiltPlace }> {
+  const errors: string[] = [];
+  const where = `${place.townJa} ${place.number}`;
+  const lesson = lessonOf(place, file);
+  const words = place.items.filter((i) => i.kind === "word");
+  const grammar = place.items.filter((i) => i.kind === "grammar");
+  const labels = words.map((w) => w.label);
+  const ambiguous = new Set(labels.filter((l, i) => labels.indexOf(l) !== i));
+  const ownLesson2 = new Set([...lesson].filter(([, n]) => n === 2).map(([c]) => c));
+
+  const problemText = (p: Problem) => (p.why === "outside" ? `${p.text}（シラバスにない）` : `${p.text}（${p.place}で教える${p.label ? `：${p.label}` : ""}）`);
+  const checked = async (text: string, what: string) => {
+    const t = await tag(text, place.seq);
+    if (t.problems.length) errors.push(`${where} ${what}「${text}」：未習 ${t.problems.map(problemText).join("、")}`);
+    return t;
+  };
+
+  const built: BuiltPlace = { seq: place.seq, words: [], grammar: [], sentences: [], dialogue: [] };
+  const known = new Set(Object.keys(file.words ?? {}));
+  for (const w of words) {
+    const key = keyOf(w, ambiguous);
+    const entry = file.words?.[key];
+    known.delete(key);
+    if (!entry) {
+      errors.push(`${where} 語「${key}」のカードがない`);
+      continue;
+    }
+    const [meaning, ja, en] = entry;
+    const t = await checked(ja, `語「${key}」の例文`);
+    if (!t.words.includes(w.code)) errors.push(`${where} 語「${key}」の例文「${ja}」にその語が入っていない`);
+    if (lesson.get(w.code) === 1) {
+      const early = [...t.words, ...t.grammar.flat()].filter((c) => ownLesson2.has(c));
+      if (early.length) errors.push(`${where} 語「${key}」（レッスン1）の例文「${ja}」がレッスン2の項目を使っている：${[...new Set(early)].join("、")}`);
+    }
+    built.words.push({ code: w.code, label: w.label, reading: w.reading ?? "", meaning: meaning || w.meaning || "", tier: w.tier ?? "use", lesson: lesson.get(w.code) ?? 1, ja, en });
+  }
+  for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
+
+  for (const g of grammar) {
+    const entry = file.grammar?.[g.code];
+    if (!entry || !entry.explain || (entry.examples ?? []).length < 2) {
+      errors.push(`${where} 文法 ${g.code}（${g.label}）の説明か例文（2つ）がない`);
+      continue;
+    }
+    for (const [ja] of entry.examples) {
+      const t = await checked(ja, `文法 ${g.code} の例文`);
+      if (!t.grammar.some((alts) => alts.includes(g.code))) errors.push(`${where} 文法 ${g.code} の例文「${ja}」にその文法が見つからない`);
+    }
+    built.grammar.push({ code: g.code, label: g.label, lesson: lesson.get(g.code) ?? 2, explain: entry.explain, examples: entry.examples.map(([ja, en]) => ({ ja, en })) });
+  }
+  for (const k of Object.keys(file.grammar ?? {})) if (!grammar.some((g) => g.code === k)) errors.push(`${where} 文法 ${k} はこのマスで教える文法ではない`);
+
+  const own = new Set(place.items.map((i) => i.code));
+  const uses = new Map<string, number>();
+  const seen = new Set<string>();
+  for (const row of file.sentences ?? []) {
+    const [ja, en, accepted = []] = row;
+    if (seen.has(ja)) errors.push(`${where} 例文「${ja}」が重複している`);
+    seen.add(ja);
+    const t = await checked(ja, "例文");
+    const mine = [...new Set([...t.words, ...t.grammar.flat()])].filter((c) => own.has(c));
+    if (mine.length === 0) errors.push(`${where} 例文「${ja}」にこのマスの語も文法もない`);
+    for (const c of mine) uses.set(c, (uses.get(c) ?? 0) + 1);
+    if (t.tiles.length < 2) errors.push(`${where} 例文「${ja}」が短すぎる（並べ替えにできない）`);
+    built.sentences.push({ ja, en, accepted, tiles: t.tiles, words: t.words, grammar: t.grammar });
+  }
+  if ((file.sentences ?? []).length < MIN_SENTENCES) errors.push(`${where} 例文が ${(file.sentences ?? []).length} 文（${MIN_SENTENCES} 文以上必要）`);
+  for (const i of [...words, ...grammar]) {
+    const need = i.kind === "grammar" ? MIN_USES.grammar : MIN_USES[i.tier ?? "use"];
+    const n = uses.get(i.code) ?? 0;
+    if (n < need) errors.push(`${where} ${i.kind === "grammar" ? "文法" : "語"}「${i.label}」が例文に ${n} 回（${need} 回以上必要）`);
+  }
+
+  const lines = file.dialogue ?? [];
+  if (lines.length < 4 || lines.length > 10) errors.push(`${where} 会話が ${lines.length} 行（4〜10 行）`);
+  for (const [who, ja, en] of lines) {
+    const t = await checked(ja, "会話");
+    built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
+  }
+  return { errors, built };
+}

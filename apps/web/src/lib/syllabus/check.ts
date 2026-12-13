@@ -90,7 +90,17 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
     }
     if (a.pos === "助詞") {
       const s = a.surface;
-      if (s === "を") hit(i, 1, "G20");
+      if (s === "を") {
+        // 〜をください／〜をおねがいします is its own point (G12), taught before を with verbs; a number may
+        // come between (りんごを三つください).
+        let j = i + 1;
+        const counted = (t: Token) =>
+          t.pos === "名詞" && (["数", "接尾", "副詞可能"].includes(t.pos1) || /^[一二三四五六七八九十百千万0-9０-９]+(つ|個|枚|本|人)?$/.test(t.surface));
+        while (tokens[j] && counted(tokens[j])) j++;
+        const after = tokens.slice(j, j + 3).map((t) => t.surface).join("");
+        if (base(tokens[j]) === "くださる" || tokens[j]?.surface === "ください" || /^(おねがい|お願い)/.test(after)) hit(i, j - i + 1, "G12");
+        else hit(i, 1, "G20");
+      }
       else if (s === "は" && a.pos1 === "係助詞") hit(i, 1, "G01");
       else if (s === "も" && a.pos1 === "係助詞") hit(i, 1, prev && QUESTION_WORDS.has(base(prev)) ? "G80" : "G06");
       else if (s === "の" && a.pos1 === "連体化") hit(i, 1, "G05");
@@ -215,19 +225,18 @@ function offsets(text: string, pieces: string[]): [number, number][] {
   });
 }
 
-export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, seq: number): Problem[] {
-  const problems = new Map<string, Problem>();
-  const add = (key: string, p: Omit<Problem, "count">) => {
-    const old = problems.get(key);
-    if (old) old.count++;
-    else problems.set(key, { ...p, count: 1 });
-  };
+type WordHit = { text: string; form: string; key: string; item: SyllabusItem | undefined };
+
+/**
+ * The syllabus word behind each word of the text (undefined when the syllabus does not have it), skipping the
+ * rank's exceptions. seq: the place the text is for; a word the tokenizer resolves to something taught later is
+ * looked up again as written (see wordSpans). A cut inside a longer written syllabus word always takes that word.
+ */
+function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq: number, spans: Span[]): WordHit[] {
   const exceptions = new Set(syllabus.exceptions.flatMap((e) => [e, toHiragana(e)]));
   const words = syllabus.items.filter((x) => x.kind === "word");
-  const spans = wordSpans(text, words);
   const within = (start: number, end: number) => spans.find((sp) => sp.start <= start && end <= sp.end);
-
-  // Words: by the linked entry (lemma|reading), then by spelling and reading, then by spelling alone.
+  // By the linked entry (lemma|reading), then by spelling and reading, then by spelling alone.
   const byKey = new Map<string, SyllabusItem>();
   const byForm = new Map<string, SyllabusItem[]>();
   const put = (form: string, item: SyllabusItem) => byForm.set(form, [...(byForm.get(form) ?? []), item]);
@@ -239,27 +248,129 @@ export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis,
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
   const byWordKey = new Map(analysis.words.map((w) => [w.key, w]));
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
+  const out: WordHit[] = [];
   analysis.segments.forEach((sg, i) => {
     const w = sg.word ? byWordKey.get(sg.word) : undefined;
     if (!w) return;
     if (exceptions.has(w.form) || exceptions.has(w.lemma) || exceptions.has(toHiragana(w.form)) || exceptions.has(sg.text)) return;
+    const [start, end] = segOffsets[i];
+    const span = within(start, end);
     const forms = [w.form, w.lemma, toHiragana(w.form), w.reading].map((f) => byForm.get(f)).find(Boolean);
-    let found: SyllabusItem | undefined = byKey.get(w.key) ?? byKey.get(`${w.lemma}|${w.reading}`) ?? (forms ? earliest(forms) : undefined);
-    if (!found || found.seq > seq) {
-      // The words as written win over the tokenizer's cut (set phrases, words in kana).
-      const span = within(segOffsets[i][0], segOffsets[i][1]);
-      if (span) found = span.item;
-    }
-    if (!found) add(`w:${w.key}`, { kind: "word", text: w.form, why: "outside" });
-    else if (found.seq > seq) add(`w:${found.code}`, { kind: "word", text: sg.text, why: "later", code: found.code, label: found.label, place: found.place });
+    let found: SyllabusItem | undefined =
+      span && span.end - span.start > end - start
+        ? span.item
+        : (byKey.get(w.key) ?? byKey.get(`${w.lemma}|${w.reading}`) ?? (forms ? earliest(forms) : undefined));
+    // The words as written win over the tokenizer's cut (set phrases, words in kana).
+    if ((!found || found.seq > seq) && span) found = span.item;
+    out.push({ text: sg.text, form: w.form, key: w.key, item: found });
   });
+  return out;
+}
 
-  // Grammar: each hit needs one of its codes taught by this place. Set phrases (ありがとうございます) are words.
-  const grammar = new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g]));
+const SKIPPED_POS1 = new Set(["非自立", "接尾", "数"]);
+/**
+ * Syllabus words the word analysis leaves out: numbers (三, 百), counters and suffixes (〜時, 円, 〜人) and nouns
+ * that lean on the word before (誰の物). Only those the syllabus has; outside the words the analysis found.
+ */
+function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, spans: Span[]): WordHit[] {
+  const byLabel = new Map<string, SyllabusItem[]>();
+  for (const w of syllabus.items) {
+    if (w.kind !== "word") continue;
+    const l = w.label.replace(/^〜/, "");
+    byLabel.set(l, [...(byLabel.get(l) ?? []), w]);
+  }
+  const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
+  const covered = analysis.segments.flatMap((sg, i) => (sg.word ? [segOffsets[i]] : [])).concat(spans.map((sp) => [sp.start, sp.end] as [number, number]));
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
-  for (const h of detectGrammar(tokens)) {
+  const out: WordHit[] = [];
+  tokens.forEach((t, i) => {
+    if (t.pos !== "名詞" || !SKIPPED_POS1.has(t.pos1)) return;
+    const [start, end] = tokOffsets[i];
+    if (covered.some(([a, b]) => a <= start && end <= b)) return;
+    const items = byLabel.get(t.surface) ?? byLabel.get(t.base) ?? [];
+    if (!items.length) return;
+    const reading = toHiragana(t.reading);
+    const item = items.find((x) => x.reading === reading) ?? items[0];
+    out.push({ text: t.surface, form: t.surface, key: `${item.label}|${item.reading}`, item });
+  });
+  return out;
+}
+
+/** Grammar hits outside set phrases (ありがとうございます is a word, not 〜ます). */
+function grammarHits(text: string, tokens: Token[], spans: Span[]): GrammarHit[] {
+  const tokOffsets = offsets(text, tokens.map((t) => t.surface));
+  return detectGrammar(tokens).filter((h) => {
     const last = Math.min(tokens.length - 1, h.index + h.length - 1);
-    if (within(tokOffsets[h.index][0], tokOffsets[last][1])) continue;
+    const [start, end] = [tokOffsets[h.index][0], tokOffsets[last][1]];
+    // only a form buried inside a longer written word (the ませ of いらっしゃいませ), not the word itself (高い)
+    return !spans.some((sp) => sp.start <= start && end <= sp.end && sp.end - sp.start > end - start);
+  });
+}
+
+/**
+ * Grammar points that are really words (これ／それ, いくら, 好きです …): a text has them when it has one of these
+ * words. Only for tagging and coverage; the check itself already judges the words.
+ */
+export const LEXICAL_GRAMMAR: Record<string, string[]> = {
+  G04: ["はい", "いいえ", "ええ"],
+  G07: ["これ", "それ", "あれ", "どれ"],
+  G08: ["この", "その", "あの", "どの"],
+  G09: ["ここ", "そこ", "あそこ", "どこ"],
+  G10: ["何", "誰"],
+  G11: ["いくら", "円"],
+  G12: ["ください"],
+  G13: ["一つ", "二つ", "三つ", "四つ", "五つ", "六つ", "七つ", "八つ", "九つ", "〜個", "〜枚", "〜本", "〜人"],
+  G14: ["〜時", "〜分", "半"],
+  G30: ["上", "下", "中", "前", "後ろ", "隣", "横", "近く", "そば"],
+  G36: ["好き", "嫌い", "大好き"],
+  G37: ["上手", "下手"],
+  G38: ["わかる"],
+  G39: ["とても", "あまり"],
+  G47: ["欲しい"],
+  G61: ["できる"],
+  G69: ["いちばん"],
+  G78: ["いつ", "どうして", "どう", "なぜ"],
+};
+
+/** What a text contains from the syllabus: word codes (in order, repeats kept) and grammar hits (alternatives). */
+export function tagText(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus): { words: string[]; grammar: string[][] } {
+  const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"));
+  const codes = new Set(syllabus.items.filter((x) => x.kind === "grammar").map((g) => g.code));
+  const found = [...resolveWords(text, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)].flatMap((h) =>
+    h.item ? [h.item] : [],
+  );
+  const labels = new Set(found.map((w) => w.label));
+  const lexical = Object.entries(LEXICAL_GRAMMAR)
+    .filter(([code, ws]) => codes.has(code) && ws.some((w) => labels.has(w)))
+    .map(([code]) => [code]);
+  return {
+    words: found.map((w) => w.code),
+    grammar: [
+      ...grammarHits(text, tokens, spans)
+        .map((h) => h.codes.filter((c) => codes.has(c)))
+        .filter((c) => c.length > 0),
+      ...lexical,
+    ],
+  };
+}
+
+export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, seq: number): Problem[] {
+  const problems = new Map<string, Problem>();
+  const add = (key: string, p: Omit<Problem, "count">) => {
+    const old = problems.get(key);
+    if (old) old.count++;
+    else problems.set(key, { ...p, count: 1 });
+  };
+  const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"));
+  const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
+  for (const h of [...resolveWords(text, analysis, syllabus, seq, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)]) {
+    if (!h.item) add(`w:${h.key}`, { kind: "word", text: h.form, why: "outside" });
+    else if (h.item.seq > seq) add(`w:${h.item.code}`, { kind: "word", text: h.text, why: "later", code: h.item.code, label: h.item.label, place: h.item.place });
+  }
+
+  // Grammar: each hit needs one of its codes taught by this place.
+  const grammar = new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g]));
+  for (const h of grammarHits(text, tokens, spans)) {
     const known = h.codes.map((c) => grammar.get(c)).filter(Boolean) as SyllabusItem[];
     if (known.length === 0 || known.some((g) => g.seq <= seq)) continue;
     const g = earliest(known);

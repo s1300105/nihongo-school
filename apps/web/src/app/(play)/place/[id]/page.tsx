@@ -1,0 +1,17 @@
+import { notFound } from "next/navigation";
+import { Player } from "@/components/play/player";
+import { requireSession } from "@/lib/auth";
+import { loadPlaceLesson } from "@/lib/server/places";
+import { finishPlaceLesson } from "./actions";
+
+/** One lesson of a syllabus place, played full screen (docs/教材の構成.md). */
+export default async function PlaceLessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lesson?: string }> }) {
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
+  const lesson = ([1, 2, 3].includes(Number(sp.lesson)) ? Number(sp.lesson) : 1) as 1 | 2 | 3;
+  const s = await requireSession();
+  const loaded = await loadPlaceLesson(s, id, lesson);
+  if (!loaded || !loaded.exercises.length) notFound();
+  const finish = finishPlaceLesson.bind(null, id, lesson, loaded.items);
+  const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
+  return <Player exercises={loaded.exercises} finish={finish} exitHref={exit} title={lesson === 3 && loaded.plays === 0 ? "Place complete!" : "Lesson complete!"} />;
+}

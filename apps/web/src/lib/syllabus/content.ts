@@ -50,7 +50,10 @@ export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
-export type BuiltWord = { code: string; label: string; reading: string; meaning: string; tier: "use" | "know"; lesson: 1 | 2; ja: string; en: string };
+export type BuiltWord = { code: string; label: string; reading: string; meaning: string; tier: "use" | "know"; lesson: 1 | 2; ja: string; en: string; picture?: string };
+
+/** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
+export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
 export type BuiltPlace = {
   seq: number;
@@ -80,7 +83,12 @@ export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 
 const keyOf = (w: PlaceItem, ambiguous: Set<string>) => (ambiguous.has(w.label) ? `${w.label}:${w.reading}` : w.label);
 
 /** Checks a place file and builds what the database stores. Errors say what to fix, in Japanese (staff). */
-export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tagger): Promise<{ errors: string[]; built: BuiltPlace }> {
+export async function buildPlace(
+  place: SyllabusPlace,
+  file: PlaceFile,
+  tag: Tagger,
+  opts: { pictures?: Set<string> } = {}, // word codes that have a picture
+): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const where = `${place.townJa} ${place.number}`;
   const lesson = lessonOf(place, file);
@@ -114,7 +122,17 @@ export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tag
       const early = [...t.words, ...t.grammar.flat()].filter((c) => ownLesson2.has(c));
       if (early.length) errors.push(`${where} 語「${key}」（レッスン1）の例文「${ja}」がレッスン2の項目を使っている：${[...new Set(early)].join("、")}`);
     }
-    built.words.push({ code: w.code, label: w.label, reading: w.reading ?? "", meaning: meaning || w.meaning || "", tier: w.tier ?? "use", lesson: lesson.get(w.code) ?? 1, ja, en });
+    built.words.push({
+      code: w.code,
+      label: w.label,
+      reading: w.reading ?? "",
+      meaning: meaning || w.meaning || "",
+      tier: w.tier ?? "use",
+      lesson: lesson.get(w.code) ?? 1,
+      ja,
+      en,
+      ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
+    });
   }
   for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
 

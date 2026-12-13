@@ -9,7 +9,7 @@ import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
 import { play, setSound, soundOn } from "./sound";
-import { type Answer, BuildView, ChoiceView, IntroView, ListenView, MatchView, StoryView, TipView } from "./views";
+import { type Answer, BuildView, ChoiceView, IntroView, ListenView, MatchView, PictureView, StoryView, TipView } from "./views";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
@@ -176,6 +176,8 @@ export function Player({
                 setChecked(true);
               }}
             />
+          ) : x.kind === "picture" ? (
+            <PictureView x={x} checked={checked} onAnswer={onAnswer} />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
           )}

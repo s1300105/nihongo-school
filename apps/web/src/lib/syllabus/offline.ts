@@ -129,3 +129,10 @@ export function placeFiles(rank = "n5"): [number, number, PlaceFile][] {
     })
     .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 }
+
+/** Word codes that have a picture in apps/web/public/words (a stand-in or an illustration). */
+export function pictureCodes(): Set<string> {
+  const dir = path.join(ROOT, "apps/web/public/words");
+  if (!existsSync(dir)) return new Set();
+  return new Set(readdirSync(dir).filter((f) => /^V\d+\.webp$/.test(f)).map((f) => f.replace(".webp", "")));
+}

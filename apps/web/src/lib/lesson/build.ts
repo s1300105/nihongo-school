@@ -7,7 +7,7 @@
  */
 import { plain } from "./tiles";
 
-export type Phrase = { position: number; expression: string; reading: string; meaning: string; exampleJa: string; exampleEn: string };
+export type Phrase = { position: number; expression: string; reading: string; meaning: string; exampleJa: string; exampleEn: string; picture?: string };
 export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
 /** A sentence to build, with its tiles (from the server's tokenizer) and other accepted answers. */
 export type Sentence = { en: string; ja: string; tiles: string[]; accepted: string[]; position: number | null };
@@ -21,9 +21,11 @@ export type Exercise =
   | { kind: "choice"; label: string; prompt: string; promptJa: boolean; say?: string; options: string[]; optionsJa: boolean; answer: number }
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
   | { kind: "match"; pairs: { ja: string; en: string }[] }
-  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[] };
+  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[] }
+  // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
+  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 export const PARTS = [1, 2, 3] as const;

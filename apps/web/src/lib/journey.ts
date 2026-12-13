@@ -18,7 +18,7 @@ export type JourneyTown = {
 
 export const N5_TOWNS: JourneyTown[] = [
   { number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 7, at: [105, 440] },
-  { number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 7, at: [245, 330] },
+  { number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 9, at: [245, 330] },
   { number: 3, name: "The Ferry Landing", host: "kappa", places: 6, at: [385, 425] },
   { number: 4, name: "Inari Shrine Town", host: "kitsune", places: 6, at: [505, 300] },
   { number: 5, name: "Tea Hill Village", host: "kitsune", places: 6, at: [640, 400] },
@@ -48,6 +48,7 @@ export type StopLesson = {
 };
 export type StopTalk = { unitId: string; unit: string; state: "locked" | "ready" | "done" };
 export type Stop = {
+  name?: string; // the place's name when it is not the map's (a syllabus place's scene)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
   talks: StopTalk[];
@@ -109,4 +110,60 @@ export function currentTown(units: PathUnit[], towns = N5_TOWNS) {
     from += t.places;
   }
   return towns[0];
+}
+
+/** A syllabus place with how far the student is: which of its three lessons they have finished. */
+export type PlaceProgress = { id: string; seq: number; town: number; number: number; name: string; hasContent: boolean; done: number[] };
+
+/** The place to play next: the first place (in the rank's order) with lessons made and not all three done. */
+export const currentPlace = (places: PlaceProgress[]) =>
+  [...places].sort((a, b) => a.seq - b.seq).find((p) => p.hasContent && [1, 2, 3].some((n) => !p.done.includes(n))) ?? null;
+
+/**
+ * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, played in order. Places
+ * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
+ * `openAll` (the trial) opens every place and lesson that has content.
+ */
+export function placeStops(places: PlaceProgress[], current: PlaceProgress | null, opts: { openAll?: boolean } = {}): Stop[] {
+  return [...places]
+    .sort((a, b) => a.number - b.number)
+    .map((p) => {
+      const isDone = [1, 2, 3].every((n) => p.done.includes(n));
+      const ahead = !current || p.seq > current.seq;
+      const lessons: StopLesson[] = [1, 2, 3].map((n) => {
+        const done = p.done.includes(n);
+        const firstOpen = [1, 2, 3].find((k) => !p.done.includes(k));
+        const status: LessonStatus = !p.hasContent
+          ? "locked"
+          : done
+            ? "done"
+            : current?.id === p.id && n === firstOpen
+              ? "current"
+              : opts.openAll || (current?.id === p.id && n < (firstOpen ?? 4))
+                ? "open"
+                : "locked";
+        return {
+          title: `Lesson ${n}`,
+          unit: p.name,
+          status,
+          parts: 0,
+          replay: done,
+          href: status === "locked" ? null : `/place/${p.id}?lesson=${n}`,
+        };
+      });
+      const state: Stop["state"] = !p.hasContent
+        ? "soon"
+        : isDone
+          ? "done"
+          : current?.id === p.id
+            ? "current"
+            : opts.openAll
+              ? "open"
+              : ahead
+                ? "locked"
+                : "open";
+      const ready = lessons.filter((x) => x.href);
+      const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
+      return { name: p.name, state, lessons, talks: [], next };
+    });
 }

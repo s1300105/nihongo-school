@@ -7,10 +7,11 @@ import { btn, Ring, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { tierOf } from "@/lib/game";
-import { currentTown, N5_TOWNS, townStops } from "@/lib/journey";
+import { currentPlace, currentTown, N5_TOWNS, placeStops, townStops } from "@/lib/journey";
 import { nextLesson } from "@/lib/path";
 import { loadGame } from "@/lib/server/game";
 import { loadPath, OPEN_ALL } from "@/lib/server/path";
+import { loadPlaceProgress } from "@/lib/server/places";
 import { loadRankProgress } from "@/lib/server/rank";
 import { startTalk } from "./actions";
 import { ScrollToNext } from "./scroll-to-next";
@@ -51,10 +52,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   // N5 is a journey through towns, each a 3D map whose places are the rank's units (docs/旅の構成.md). A town
   // is the one where the path is now, or one picked from the region's map (built, and reached or open). Only
   // N5's towns are built so far: for the trial, the other ranks borrow them (their own units in the places).
-  const here = student.level === "n5" || OPEN_ALL ? currentTown(units) : null;
+  // A town whose syllabus places have lessons made (docs/教材の構成.md) shows those places; the others still show
+  // the rank's units, until their places are written.
+  const onJourney = student.level === "n5" || OPEN_ALL;
+  const progress = onJourney ? await loadPlaceProgress(s, "n5") : [];
+  const nowPlace = currentPlace(progress);
+  const here = onJourney ? ((nowPlace && N5_TOWNS.find((t) => t.number === nowPlace.town)) ?? currentTown(units)) : null;
   const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (OPEN_ALL || t.number <= (here?.number ?? 1) + 1)) : undefined;
   const town = here ? (picked ?? (here.map ? here : N5_TOWNS[0])) : null;
-  const stops = town ? townStops(units, town, { fill: OPEN_ALL }) : null; // (the trial: three to try at every place)
+  const townPlaces = town ? progress.filter((p) => p.town === town.number) : [];
+  const stops = town
+    ? townPlaces.some((p) => p.hasContent)
+      ? placeStops(townPlaces, nowPlace, { openAll: OPEN_ALL })
+      : townStops(units, town, { fill: OPEN_ALL }) // (the trial: three to try at every place)
+    : null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">

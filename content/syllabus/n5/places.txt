@@ -49,32 +49,32 @@ use: すみません ごめんなさい どうも ええ ようこそ どうい�
 -- 1 | Market gate | 市場の入口 | Ask what things are
 use: これ それ あれ どれ 店 物 パン 水
 grammar: G07
--- 2 | Fruit stall | 果物の店 | Ask and say prices
+-- 2 | The greengrocer | 八百屋の店先 | Ask and say prices
 use: りんご みかん 果物 野菜 いくら 円 百 千 万
 grammar: G11
--- 3 | Counting baskets | かごで数える | Ask for things and say how many
+-- 3 | The basket stall | かご屋 | Ask for things and say how many
 use: ください おねがいします 一つ 二つ 三つ 四つ 五つ 〜個 全部
 grammar: G12 G13
--- 4 | Pottery stall | 焼き物の店 | Describe things as big, small, cheap or dear
+-- 4 | Tanuki's shop | 狸の店 | Describe things as big, small, cheap or dear
 use: この その あの どの 高い 安い 大きい 小さい
 know: 大きな 小さな
 grammar: G08 G31
--- 5 | Tea house | 茶屋 | Order drinks and sweets
-use: お茶 紅茶 コーヒー 牛乳 飲み物 お菓子 甘い おいしい
-know: 飴 砂糖
-grammar: G26
--- 6 | Food stalls | 屋台 | Say what food you like and dislike
+-- 5 | The fish market | 魚市場の屋台 | Say what food you like and dislike
 use: 魚 肉 卵 御飯 カレー しょうゆ 辛い 好き 嫌い 大好き 食べ物
 know: 牛肉 豚肉 とり肉 塩 バター
 grammar: G36
--- 7 | Market lanes | 市場の路地 | Ask where things are
+-- 6 | The tea house | 茶屋 | Order drinks and sweets
+use: お茶 紅茶 コーヒー 牛乳 飲み物 お菓子 甘い おいしい
+know: 飴 砂糖
+grammar: G26
+-- 7 | The lane corner | 路地の角 | Ask where things are
 use: ここ そこ あそこ どこ トイレ お手洗い 入口 出口
 grammar: G09
--- 8 | Tableware shop | 食器の店 | Count long and flat things and agree with the seller
+-- 8 | The storehouse | 蔵の前 | Count long and flat things and agree with the seller
 use: 六つ 七つ 八つ 九つ 〜枚 〜本 箸 スプーン フォーク コップ
 know: お皿 ちゃわん カップ ナイフ 箱
 grammar: G16
--- 9 | Tanuki's counter | 狸の店の帳場 | Say what you buy, eat and drink
+-- 9 | The sake brewery | 酒蔵の帳場 | Say what you buy, eat and drink
 use: 買う 売る 食べる 飲む 買い物 お金 財布 八百屋
 know: いらっしゃいませ 店員
 grammar: G17 G20

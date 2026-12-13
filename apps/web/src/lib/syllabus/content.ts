@@ -54,9 +54,9 @@ export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles:
 export type BuiltPlace = {
   seq: number;
   words: BuiltWord[];
-  grammar: { code: string; label: string; explain: string; examples: { ja: string; en: string }[] }[];
+  grammar: { code: string; label: string; lesson: 1 | 2; explain: string; examples: { ja: string; en: string }[] }[];
   sentences: BuiltSentence[];
-  dialogue: { who: string; ja: string; en: string }[];
+  dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
 };
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
@@ -127,7 +127,7 @@ export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tag
       const t = await checked(ja, `文法 ${g.code} の例文`);
       if (!t.grammar.some((alts) => alts.includes(g.code))) errors.push(`${where} 文法 ${g.code} の例文「${ja}」にその文法が見つからない`);
     }
-    built.grammar.push({ code: g.code, label: g.label, explain: entry.explain, examples: entry.examples.map(([ja, en]) => ({ ja, en })) });
+    built.grammar.push({ code: g.code, label: g.label, lesson: lesson.get(g.code) ?? 2, explain: entry.explain, examples: entry.examples.map(([ja, en]) => ({ ja, en })) });
   }
   for (const k of Object.keys(file.grammar ?? {})) if (!grammar.some((g) => g.code === k)) errors.push(`${where} 文法 ${k} はこのマスで教える文法ではない`);
 
@@ -155,8 +155,8 @@ export async function buildPlace(place: SyllabusPlace, file: PlaceFile, tag: Tag
   const lines = file.dialogue ?? [];
   if (lines.length < 4 || lines.length > 10) errors.push(`${where} 会話が ${lines.length} 行（4〜10 行）`);
   for (const [who, ja, en] of lines) {
-    await checked(ja, "会話");
-    built.dialogue.push({ who, ja, en });
+    const t = await checked(ja, "会話");
+    built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
   }
   return { errors, built };
 }

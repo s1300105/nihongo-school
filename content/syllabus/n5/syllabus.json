@@ -1481,8 +1481,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 2,
-   "sceneEn": "Fruit stall",
-   "sceneJa": "果物の店",
+   "sceneEn": "The greengrocer",
+   "sceneJa": "八百屋の店先",
    "canDo": "Ask and say prices",
    "items": [
     {
@@ -1581,8 +1581,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 3,
-   "sceneEn": "Counting baskets",
-   "sceneJa": "かごで数える",
+   "sceneEn": "The basket stall",
+   "sceneJa": "かご屋",
    "canDo": "Ask for things and say how many",
    "items": [
     {
@@ -1687,8 +1687,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 4,
-   "sceneEn": "Pottery stall",
-   "sceneJa": "焼き物の店",
+   "sceneEn": "Tanuki's shop",
+   "sceneJa": "狸の店",
    "canDo": "Describe things as big, small, cheap or dear",
    "items": [
     {
@@ -1802,117 +1802,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 5,
-   "sceneEn": "Tea house",
-   "sceneJa": "茶屋",
-   "canDo": "Order drinks and sweets",
-   "items": [
-    {
-     "kind": "word",
-     "code": "V0120",
-     "label": "お茶",
-     "reading": "おちゃ",
-     "tier": "use",
-     "meaning": "green tea",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0230",
-     "label": "紅茶",
-     "reading": "こうちゃ",
-     "tier": "use",
-     "meaning": "black tea",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0642",
-     "label": "コーヒー",
-     "reading": "コーヒー",
-     "tier": "use",
-     "meaning": "Coffee",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0204",
-     "label": "牛乳",
-     "reading": "ぎゅうにゅう",
-     "tier": "use",
-     "meaning": "Milk",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0454",
-     "label": "飲み物",
-     "reading": "のみもの",
-     "tier": "use",
-     "meaning": "a drink",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0108",
-     "label": "お菓子",
-     "reading": "おかし",
-     "tier": "use",
-     "meaning": "sweets,  candy",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0032",
-     "label": "甘い",
-     "reading": "あまい",
-     "tier": "use",
-     "meaning": "sweet",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0100",
-     "label": "おいしい",
-     "reading": "おいしい",
-     "tier": "use",
-     "meaning": "delicious",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0035",
-     "label": "飴",
-     "reading": "あめ",
-     "tier": "know",
-     "meaning": "candy",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0262",
-     "label": "砂糖",
-     "reading": "さとう",
-     "tier": "know",
-     "meaning": "Sugar",
-     "pos": "noun"
-    },
-    {
-     "kind": "grammar",
-     "code": "G26",
-     "label": "N と N",
-     "meaning": "and (between nouns)"
-    }
-   ]
-  },
-  {
-   "seq": 15,
-   "town": 2,
-   "townJa": "狸の市場町",
-   "townEn": "Tanuki's Market",
-   "map": "n5-market",
-   "number": 6,
-   "sceneEn": "Food stalls",
-   "sceneJa": "屋台",
+   "sceneEn": "The fish market",
+   "sceneJa": "魚市場の屋台",
    "canDo": "Say what food you like and dislike",
    "items": [
     {
@@ -2068,14 +1959,123 @@
    ]
   },
   {
+   "seq": 15,
+   "town": 2,
+   "townJa": "狸の市場町",
+   "townEn": "Tanuki's Market",
+   "map": "n5-market",
+   "number": 6,
+   "sceneEn": "The tea house",
+   "sceneJa": "茶屋",
+   "canDo": "Order drinks and sweets",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V0120",
+     "label": "お茶",
+     "reading": "おちゃ",
+     "tier": "use",
+     "meaning": "green tea",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0230",
+     "label": "紅茶",
+     "reading": "こうちゃ",
+     "tier": "use",
+     "meaning": "black tea",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0642",
+     "label": "コーヒー",
+     "reading": "コーヒー",
+     "tier": "use",
+     "meaning": "Coffee",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0204",
+     "label": "牛乳",
+     "reading": "ぎゅうにゅう",
+     "tier": "use",
+     "meaning": "Milk",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0454",
+     "label": "飲み物",
+     "reading": "のみもの",
+     "tier": "use",
+     "meaning": "a drink",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0108",
+     "label": "お菓子",
+     "reading": "おかし",
+     "tier": "use",
+     "meaning": "sweets,  candy",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0032",
+     "label": "甘い",
+     "reading": "あまい",
+     "tier": "use",
+     "meaning": "sweet",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V0100",
+     "label": "おいしい",
+     "reading": "おいしい",
+     "tier": "use",
+     "meaning": "delicious",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V0035",
+     "label": "飴",
+     "reading": "あめ",
+     "tier": "know",
+     "meaning": "candy",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0262",
+     "label": "砂糖",
+     "reading": "さとう",
+     "tier": "know",
+     "meaning": "Sugar",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G26",
+     "label": "N と N",
+     "meaning": "and (between nouns)"
+    }
+   ]
+  },
+  {
    "seq": 16,
    "town": 2,
    "townJa": "狸の市場町",
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 7,
-   "sceneEn": "Market lanes",
-   "sceneJa": "市場の路地",
+   "sceneEn": "The lane corner",
+   "sceneJa": "路地の角",
    "canDo": "Ask where things are",
    "items": [
     {
@@ -2165,8 +2165,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 8,
-   "sceneEn": "Tableware shop",
-   "sceneJa": "食器の店",
+   "sceneEn": "The storehouse",
+   "sceneJa": "蔵の前",
    "canDo": "Count long and flat things and agree with the seller",
    "items": [
     {
@@ -2319,8 +2319,8 @@
    "townEn": "Tanuki's Market",
    "map": "n5-market",
    "number": 9,
-   "sceneEn": "Tanuki's counter",
-   "sceneJa": "狸の店の帳場",
+   "sceneEn": "The sake brewery",
+   "sceneJa": "酒蔵の帳場",
    "canDo": "Say what you buy, eat and drink",
    "items": [
     {

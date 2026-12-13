@@ -506,7 +506,7 @@ export function JourneyMap({
             } else {
               const p = region.places[trip.place];
               const town = region.towns.find((t) => t.id === p.town);
-              setTitle({ place: p.name, town: town?.name ?? "" });
+              setTitle({ place: stopsRef.current?.[trip.place]?.name ?? p.name, town: town?.name ?? "" });
             }
           }
           if (phase.t >= phase.dur) phase = { kind: "to-map", t: 0 };
@@ -700,7 +700,7 @@ export function JourneyMap({
               ref={(el) => void (markerEls.current[i] = el)}
               type="button"
               onClick={() => choose(i)}
-              aria-label={`${p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
+              aria-label={`${stops?.[i]?.name ?? p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
               className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] shadow-md transition-[width,height] ${
                 state === "done"
@@ -834,7 +834,7 @@ export function JourneyMap({
                 ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name} · ${town.name}`
                 : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
-            <h2 className="text-2xl font-black">{place.name}</h2>
+            <h2 className="text-2xl font-black">{stops?.[selected]?.name ?? place.name}</h2>
             {stops ? (
               <StopDetail stop={stops[selected]} startTalk={startTalk} />
             ) : (

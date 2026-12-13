@@ -1,6 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import type { PlaceProgress } from "@/lib/journey";
+import type { GlossEntry } from "@/lib/glossary";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
@@ -72,7 +73,28 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
     firstTime: plays === 0,
     seed: plays + 1,
   });
-  return { place, plays, ...built };
+  // Words to tap for an explanation: this place's and the recent places' words.
+  const seenMap = new Map((seen ?? []).map((x) => [x.code, x.seen]));
+  const glossary = glossaryOf([...earlier, { seq: place.seq, content: here.content as BuiltPlace }], place.rank, seenMap);
+  return { place, plays, glossary, ...built };
+}
+
+/** Glossary entries for the words of some places (newest place wins for a word taught twice). */
+export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, number>): GlossEntry[] {
+  const out = new Map<string, GlossEntry>();
+  for (const p of [...places].sort((a, b) => a.seq - b.seq))
+    for (const w of p.content.words ?? [])
+      out.set(w.code, {
+        code: w.code,
+        label: w.label,
+        reading: w.reading,
+        meaning: w.meaning,
+        ...(w.picture ? { picture: w.picture } : {}),
+        ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
+        level: rank.toUpperCase(),
+        ...(seen.get(w.code) ? { seen: seen.get(w.code) } : {}),
+      });
+  return [...out.values()];
 }
 
 /** The words a student has met in place lessons, for speed review: from the rank where they have met the most. */

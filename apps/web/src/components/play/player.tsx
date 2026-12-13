@@ -8,7 +8,7 @@ import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
-import { play, setSound, soundOn } from "./sound";
+import { play, preloadSounds, setSound, soundOn } from "./sound";
 import { type Answer, BuildView, ChoiceView, IntroView, ListenView, MatchView, PictureView, StoryView, TipView } from "./views";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
@@ -48,7 +48,10 @@ export function Player({
   const started = useRef(Date.now());
   const [seconds, setSeconds] = useState(0);
 
-  useEffect(() => setSoundState(soundOn()), []);
+  useEffect(() => {
+    setSoundState(soundOn());
+    preloadSounds();
+  }, []);
 
   const index = queue[pos];
   const x = exercises[index];

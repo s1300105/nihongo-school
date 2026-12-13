@@ -1,0 +1,91 @@
+/**
+ * Recorded speech (Azure neural voices), stored in the public "speech" bucket. A file's name comes from its voice
+ * and text, so the player can find a recording from the text alone and fall back to the browser's voice when there
+ * is none. apps/web/scripts/speech.ts makes the files with the same names.
+ */
+
+/** The voices: who reads what. */
+export const VOICES = {
+  nanami: "ja-JP-NanamiNeural", // words, sentences, your lines
+  keita: "ja-JP-KeitaNeural", // the other side of a dialogue
+  aoi: "ja-JP-AoiNeural", // the kappa's short cheers
+} as const;
+export type Voice = keyof typeof VOICES;
+
+/** Who speaks a dialogue line: you in the default voice, everyone else in the other one. */
+export const voiceOfSpeaker = (who: string): Voice => (who.toLowerCase() === "you" ? "nanami" : "keita");
+
+/** Short lines the kappa says when a lesson ends (Japanese, English). */
+export const CHEERS = {
+  done: [
+    ["やったね！", "You did it!"],
+    ["おつかれさま！", "Good work!"],
+    ["いいね！", "Nice!"],
+  ],
+  perfect: [
+    ["かんぺき！", "Perfect!"],
+    ["すごい！", "Amazing!"],
+  ],
+} as const;
+
+// Two 32-bit FNV-1a hashes side by side: short, stable, the same in the browser and in Node.
+function fnv(s: string, seed: number) {
+  let h = seed >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+export const speechText = (text: string) => text.trim();
+export const speechKey = (text: string, voice: Voice) => {
+  const s = `${voice}|${speechText(text)}`;
+  return fnv(s, 0x811c9dc5) + fnv(s, 0x2b2d4f97);
+};
+export const speechPath = (text: string, voice: Voice = "nanami") => `${voice}/${speechKey(text, voice)}.mp3`;
+export const speechUrl = (base: string, text: string, voice: Voice = "nanami") => `${base}/storage/v1/object/public/speech/${speechPath(text, voice)}`;
+
+/** One recording to make: the text the player looks it up by, the voice, and what the voice says (a word's reading
+ * for a word written in kanji, so 店 is read みせ, not てん; a lone particle は as わ). */
+export type SpeechLine = { text: string; voice: Voice; say: string };
+
+const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
+
+/** Every line a place's lessons can play: words and their examples, grammar examples, sentences and their tiles,
+ * dialogue lines (in the speaker's voice), and the kappa's cheers. No duplicates. */
+export function speechLines(
+  places: {
+    words: { label: string; reading: string; ja: string }[];
+    grammar: { examples: { ja: string }[] }[];
+    sentences: { ja: string; tiles: string[] }[];
+    dialogue: { who: string; ja: string }[];
+  }[],
+): SpeechLine[] {
+  const reading = new Map<string, string>();
+  for (const p of places) for (const w of p.words) if (w.reading && w.reading !== w.label) reading.set(speechText(w.label), w.reading);
+  const out = new Map<string, SpeechLine>();
+  const add = (raw: string, voice: Voice = "nanami") => {
+    const text = speechText(raw);
+    if (!text) return;
+    const key = `${voice}|${text}`;
+    if (!out.has(key)) out.set(key, { text, voice, say: reading.get(text) ?? PARTICLE_SAY[text] ?? text });
+  };
+  for (const p of places) {
+    for (const w of p.words) {
+      add(w.label);
+      add(w.ja);
+    }
+    for (const g of p.grammar) for (const e of g.examples) add(e.ja);
+    for (const s of p.sentences) {
+      add(s.ja);
+      for (const t of s.tiles) add(t);
+    }
+    for (const l of p.dialogue) {
+      add(l.ja, voiceOfSpeaker(l.who));
+      add(l.ja); // also spoken in the default voice where a line is a question's prompt
+    }
+  }
+  for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
+  return [...out.values()];
+}

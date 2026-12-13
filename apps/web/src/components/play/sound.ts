@@ -1,10 +1,13 @@
 "use client";
 
 /**
- * Sounds and speech for the lesson player, made in the browser (no audio files): a bright chime for a right
- * answer, a soft low note for a wrong one, a fanfare at the end. Japanese is read aloud by the browser's
- * speech engine. Sound can be turned off (kept in localStorage).
+ * Sounds and speech for the lesson player. Sound effects are short files in public/sounds (made by
+ * tools/sounds/make.py), with tones made in the browser if a file cannot play. Japanese is read from recordings
+ * (lib/speech.ts: the public "speech" bucket); a text with no recording is read by the browser's speech engine.
+ * Sound effects can be turned off (kept in localStorage).
  */
+import { speechUrl, type Voice } from "@/lib/speech";
+
 const KEY = "sound-off";
 export const soundOn = () => typeof window !== "undefined" && localStorage.getItem(KEY) !== "1";
 export const setSound = (on: boolean) => localStorage.setItem(KEY, on ? "0" : "1");
@@ -31,27 +34,53 @@ function tone(freq: number, start: number, length: number, type: OscillatorType 
   o.stop(a.currentTime + start + length + 0.05);
 }
 
-export function play(kind: "right" | "wrong" | "done" | "tap") {
+const FILES = { right: "/sounds/right.mp3", wrong: "/sounds/wrong.mp3", done: "/sounds/done.mp3", tap: "/sounds/tap.mp3" } as const;
+const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35 } as const;
+type Kind = keyof typeof FILES;
+const loaded = new Map<Kind, HTMLAudioElement>();
+function sample(kind: Kind) {
+  let a = loaded.get(kind);
+  if (!a) {
+    a = new Audio(FILES[kind]);
+    a.preload = "auto";
+    loaded.set(kind, a);
+  }
+  return a;
+}
+/** Starts loading the effects (call once the player is on screen). */
+export function preloadSounds() {
+  if (typeof window === "undefined") return;
+  (Object.keys(FILES) as Kind[]).forEach((k) => sample(k).load());
+}
+
+/** The tones used before the files, kept for when a file cannot play. */
+function synth(kind: Kind) {
+  if (kind === "right") {
+    tone(784, 0, 0.12, "triangle");
+    tone(1175, 0.09, 0.22, "triangle");
+  } else if (kind === "wrong") {
+    tone(220, 0, 0.25, "sine", 0.1);
+    tone(196, 0.12, 0.3, "sine", 0.08);
+  } else if (kind === "tap") {
+    tone(660, 0, 0.05, "triangle", 0.05);
+  } else {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.1));
+  }
+}
+
+export function play(kind: Kind) {
   if (!soundOn()) return;
   try {
-    if (kind === "right") {
-      tone(784, 0, 0.12, "triangle");
-      tone(1175, 0.09, 0.22, "triangle");
-    } else if (kind === "wrong") {
-      tone(220, 0, 0.25, "sine", 0.1);
-      tone(196, 0.12, 0.3, "sine", 0.08);
-    } else if (kind === "tap") {
-      tone(660, 0, 0.05, "triangle", 0.05);
-    } else {
-      [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.1));
-    }
+    const a = sample(kind).cloneNode(true) as HTMLAudioElement; // (a copy, so quick taps can overlap)
+    a.volume = VOLUME[kind];
+    a.play().catch(() => synth(kind));
   } catch {
     // Sound is a nicety; never let it break the lesson.
   }
 }
 
-/** Reads Japanese aloud. Returns false when the browser cannot. */
-export function speak(text: string, slow = false): boolean {
+/** The browser's own voice, for text with no recording. */
+function browserSpeak(text: string, slow: boolean): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -61,5 +90,34 @@ export function speak(text: string, slow = false): boolean {
   const voice = synth.getVoices().find((v) => v.lang.startsWith("ja"));
   if (voice) u.voice = voice;
   synth.speak(u);
+  return true;
+}
+
+const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+const missing = new Set<string>(); // recordings that are not there: go straight to the browser's voice
+let current: HTMLAudioElement | null = null;
+
+/** Reads Japanese aloud: the recording if there is one, else the browser's voice. Returns false when neither can. */
+export function speak(text: string, slow = false, voice: Voice = "nanami"): boolean {
+  if (typeof window === "undefined") return false;
+  current?.pause();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
+  if (!url || missing.has(url)) return browserSpeak(text, slow);
+  const a = new Audio(url);
+  a.playbackRate = slow ? 0.7 : 1;
+  current = a;
+  let fell = false;
+  const fallback = () => {
+    if (fell) return;
+    fell = true;
+    missing.add(url);
+    if (current === a) browserSpeak(text, slow);
+  };
+  a.addEventListener("error", fallback);
+  a.play().catch((e: unknown) => {
+    if ((e as { name?: string })?.name === "NotAllowedError") return; // (no user gesture yet: stay quiet)
+    fallback();
+  });
   return true;
 }

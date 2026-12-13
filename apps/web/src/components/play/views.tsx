@@ -4,6 +4,7 @@ import { Lightbulb, Snail, Sparkles, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { MascotSays } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
+import { voiceOfSpeaker } from "@/lib/speech";
 import { play, speak } from "./sound";
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -118,7 +119,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white ${l.side === "a" ? "bg-kappa" : "bg-violet-500"}`}>{l.name.slice(0, 2)}</span>
             <button
               type="button"
-              onClick={() => speak(l.ja)}
+              onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
               className={`max-w-[80%] rounded-2xl border-2 px-4 py-2.5 text-left transition hover:brightness-95 ${l.side === "a" ? "rounded-br-md border-kappa/40 bg-kappa-soft" : "rounded-bl-md border-stone-200 bg-white"}`}
             >
               <span className="jp block text-[17px]">{l.ja}</span>

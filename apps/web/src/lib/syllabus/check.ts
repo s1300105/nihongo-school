@@ -333,18 +333,25 @@ export const LEXICAL_GRAMMAR: Record<string, string[]> = {
 };
 
 /** What a text contains from the syllabus: word codes (in order, repeats kept) and grammar hits (alternatives). */
-export function tagText(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus): { words: string[]; grammar: string[][] } {
+export function tagText(
+  text: string,
+  tokens: Token[],
+  analysis: Analysis,
+  syllabus: Syllabus,
+): { words: string[]; grammar: string[][]; surfaces: [string, string][] } {
   const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"));
   const codes = new Set(syllabus.items.filter((x) => x.kind === "grammar").map((g) => g.code));
-  const found = [...resolveWords(text, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)].flatMap((h) =>
-    h.item ? [h.item] : [],
-  );
+  const hits = [...resolveWords(text, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)];
+  const found = hits.flatMap((h) => (h.item ? [h.item] : []));
+  // How each word is written here (買います for 買う), so readers can tap the word in any form.
+  const surfaces = hits.flatMap((h) => (h.item && h.text ? [[h.text, h.item.code] as [string, string]] : []));
   const labels = new Set(found.map((w) => w.label));
   const lexical = Object.entries(LEXICAL_GRAMMAR)
     .filter(([code, ws]) => codes.has(code) && ws.some((w) => labels.has(w)))
     .map(([code]) => [code]);
   return {
     words: found.map((w) => w.code),
+    surfaces,
     grammar: [
       ...grammarHits(text, tokens, spans)
         .map((h) => h.codes.filter((c) => codes.has(c)))

@@ -48,7 +48,7 @@ export type PlaceFile = {
   questions?: [string, string, string, string][];
 };
 
-export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[] };
+export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][] };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
@@ -63,6 +63,7 @@ export type BuiltWord = {
   en: string;
   picture?: string;
   category?: string; // content/syllabus/<rank>/categories.json, for "which one doesn't belong?"
+  forms?: string[]; // other ways the word is written in this place's texts (買います for 買う), for tapping it
 };
 
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
@@ -113,8 +114,10 @@ export async function buildPlace(
   const ownLesson2 = new Set([...lesson].filter(([, n]) => n === 2).map(([c]) => c));
 
   const problemText = (p: Problem) => (p.why === "outside" ? `${p.text}（シラバスにない）` : `${p.text}（${p.place}で教える${p.label ? `：${p.label}` : ""}）`);
+  const written = new Map<string, Set<string>>(); // word code → how it is written in this place's texts
   const checked = async (text: string, what: string) => {
     const t = await tag(text, place.seq);
+    for (const [surface, code] of t.surfaces ?? []) written.set(code, (written.get(code) ?? new Set()).add(surface));
     if (t.problems.length) errors.push(`${where} ${what}「${text}」：未習 ${t.problems.map(problemText).join("、")}`);
     return t;
   };
@@ -198,5 +201,9 @@ export async function buildPlace(
     else if (new Set(q.slice(1)).size !== 3) errors.push(`${where} 会話の質問「${q[0]}」の答えが重複している`);
   }
   if (questions.length) built.questions = questions.map(([question, right, ...wrong]) => ({ question, right, wrong }));
+  for (const w of built.words) {
+    const forms = [...(written.get(w.code) ?? [])].filter((f) => f !== w.label).sort();
+    if (forms.length) w.forms = forms;
+  }
   return { errors, built };
 }

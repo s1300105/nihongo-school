@@ -90,3 +90,21 @@ export function speechLines(
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
   return [...out.values()];
 }
+
+/**
+ * The recording name of a word said on its own (word cards, the dictionary): its writing and reading together, so
+ * 店（みせ） and 店（てん） are two recordings. The voice reads the reading.
+ */
+export const wordSpeechText = (label: string, reading?: string) => (reading && reading !== label ? `${label}・${reading}` : label);
+
+/** One recording per word (writing + reading), for word cards and the dictionary. */
+export function wordLines(words: readonly { label: string; reading?: string }[]): SpeechLine[] {
+  const out = new Map<string, SpeechLine>();
+  for (const w of words) {
+    const label = w.label.replace(/^〜/, "").trim();
+    if (!label) continue;
+    const text = wordSpeechText(label, w.reading);
+    if (!out.has(text)) out.set(text, { text, voice: "nanami", say: w.reading || label });
+  }
+  return [...out.values()];
+}

@@ -6,7 +6,7 @@
  * (lib/speech.ts: the public "speech" bucket); a text with no recording is read by the browser's speech engine.
  * Sound effects can be turned off (kept in localStorage).
  */
-import { speechUrl, type Voice } from "@/lib/speech";
+import { speechUrl, type Voice, wordSpeechText } from "@/lib/speech";
 
 const KEY = "sound-off";
 export const soundOn = () => typeof window !== "undefined" && localStorage.getItem(KEY) !== "1";
@@ -97,13 +97,17 @@ const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const missing = new Set<string>(); // recordings that are not there: go straight to the browser's voice
 let current: HTMLAudioElement | null = null;
 
-/** Reads Japanese aloud: the recording if there is one, else the browser's voice. Returns false when neither can. */
-export function speak(text: string, slow = false, voice: Voice = "nanami"): boolean {
+/**
+ * Reads Japanese aloud: the recording if there is one, else the browser's voice. `spoken` is what the browser
+ * reads instead of `text` when the text is a recording name (a word's writing and reading). Returns false when
+ * neither can.
+ */
+export function speak(text: string, slow = false, voice: Voice = "nanami", spoken?: string): boolean {
   if (typeof window === "undefined") return false;
   current?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
-  if (!url || missing.has(url)) return browserSpeak(text, slow);
+  if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow);
   const a = new Audio(url);
   a.playbackRate = slow ? 0.7 : 1;
   current = a;
@@ -112,7 +116,7 @@ export function speak(text: string, slow = false, voice: Voice = "nanami"): bool
     if (fell) return;
     fell = true;
     missing.add(url);
-    if (current === a) browserSpeak(text, slow);
+    if (current === a) browserSpeak(spoken ?? text, slow);
   };
   a.addEventListener("error", fallback);
   a.play().catch((e: unknown) => {
@@ -165,3 +169,6 @@ export async function speakAll(lines: { text: string; voice: Voice }[], onLine?:
   }
   if (me === playing) onLine?.(-1);
 }
+
+/** A word said on its own, by its writing and reading (店 as みせ, not てん). */
+export const speakWord = (label: string, reading?: string) => speak(wordSpeechText(label, reading), false, "nanami", reading || label);

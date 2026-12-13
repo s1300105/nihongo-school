@@ -31,6 +31,7 @@ async function lessonWords(s: Session) {
         ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
         ...(place ? { level: place.rank.toUpperCase(), where: [town?.name_en, place.scene_en].filter(Boolean).join(" · ") } : {}),
         ...(met.get(w.code) ? { seen: met.get(w.code) } : {}),
+        ...(w.forms?.length ? { forms: w.forms } : {}),
       });
     }
   }

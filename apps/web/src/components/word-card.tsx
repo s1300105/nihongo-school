@@ -2,7 +2,7 @@
 
 import { BookOpen, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { speak } from "@/components/play/sound";
+import { speak, speakWord } from "@/components/play/sound";
 import { type GlossEntry, glossSegments } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
@@ -25,7 +25,7 @@ export function WordCard({ entry }: { entry: GlossEntry }) {
         </div>
         <button
           type="button"
-          onClick={() => speak(entry.label)}
+          onClick={() => speakWord(entry.label, entry.reading)}
           aria-label="Listen"
           className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] active:scale-95"
         >
@@ -60,7 +60,7 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
   // Read the word once when its card opens (not again when the page around it re-renders).
   useEffect(() => {
     if (!entry) return;
-    speak(entry.label);
+    speakWord(entry.label, entry.reading);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close.current();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

@@ -93,6 +93,7 @@ export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, 
         ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
         level: rank.toUpperCase(),
         ...(seen.get(w.code) ? { seen: seen.get(w.code) } : {}),
+        ...(w.forms?.length || out.get(w.code)?.forms?.length ? { forms: [...new Set([...(out.get(w.code)?.forms ?? []), ...(w.forms ?? [])])] } : {}),
       });
   return [...out.values()];
 }

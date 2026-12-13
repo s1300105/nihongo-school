@@ -32,6 +32,8 @@ export type LessonSource = { phrases: Phrase[]; lines: Line[]; sentences: Senten
 
 export type Exercise =
   | { kind: "intro"; phrase: Phrase }
+  // A new kana letter (or a rule: ゛, small ゃ…): the letter, its romaji, a note and example words.
+  | { kind: "kana"; char: string; romaji: string; rule: boolean; note?: string; examples: { kana: string; en: string; romaji: string }[] }
   | { kind: "story"; lines: Line[] }
   | { kind: "tip"; tip: Tip }
   // `say` is read out at the start (in `voice`); `sayAfter` only once answered (when hearing it would give it away).

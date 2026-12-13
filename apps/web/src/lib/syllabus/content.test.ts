@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPlace } from "./content";
-import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
+import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
 
 // Every place file in content/syllabus/n5/places must pass the syllabus check before it can be loaded.
 describe("N5 place content", async () => {
@@ -10,7 +10,7 @@ describe("N5 place content", async () => {
     const place = places.find((p) => p.town === town && p.number === number);
     expect(place, `no syllabus place ${town}-${number}`).toBeTruthy();
     // With the word notes and the full grammar explanations, whose sentences are checked too.
-    const { errors, built } = await buildPlace(place!, file, tag!, { pictures: pictureCodes(), categories: wordCategories("n5"), ...notesFor("n5") });
+    const { errors, built } = await buildPlace(place!, file, tag!, { pictures: pictureCodes(), categories: wordCategories("n5"), ...notesFor("n5"), kanaBefore: kanaBefore(places, place!.seq) });
     expect(errors).toEqual([]);
     for (const g of built.grammar) expect(g.detail, `${town}-${number} ${g.code} has no full explanation`).toBeTruthy();
   }, 60000);

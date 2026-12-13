@@ -20,6 +20,7 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
       exitHref={exit}
       title={lesson === 3 && loaded.plays === 0 ? "Place complete!" : "Lesson complete!"}
       glossary={loaded.glossary}
+      gate={loaded.gate}
     />
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Lightbulb, ListChecks, TriangleAlert, Volume2, X } from "lucide-react";
+import { useShow } from "@/components/play/script";
 import { speak } from "@/components/play/sound";
 import { Glossed } from "@/components/word-card";
 
@@ -15,6 +16,7 @@ const SECTION = "text-xs font-extrabold tracking-[0.12em] uppercase";
 
 /** A grammar point explained in full: how to make it, what to know, examples and mistakes to avoid. */
 export function GrammarDetail({ d }: { d: GrammarDetailView }) {
+  const show = useShow();
   return (
     <div className="space-y-5">
       {d.form.length ? (
@@ -77,11 +79,11 @@ export function GrammarDetail({ d }: { d: GrammarDetailView }) {
               <li key={m.wrong} className="rounded-2xl bg-rose-50/60 p-3 ring-1 ring-rose-200/70">
                 <p className="jp flex items-center gap-2 text-[17px] text-rose-700/80 line-through decoration-rose-400/70">
                   <X className="size-4 shrink-0 text-rose-500" strokeWidth={3} aria-hidden />
-                  {m.wrong}
+                  {show(m.wrong)}
                 </p>
                 <p className="jp flex items-center gap-2 text-[17px] font-bold text-emerald-700">
                   <Check className="size-4 shrink-0 text-emerald-500" strokeWidth={3} aria-hidden />
-                  {m.right}
+                  {show(m.right)}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-stone-600">{m.why}</p>
               </li>

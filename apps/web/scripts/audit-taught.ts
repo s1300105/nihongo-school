@@ -11,7 +11,7 @@ import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { buildPlace } from "@/lib/syllabus/content";
-import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
 const RANK = "n5";
 const all = process.argv.includes("--all");
@@ -90,7 +90,7 @@ async function main() {
   const built: (PlaceData & { town: number; number: number })[] = [];
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number)!;
-    const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes });
+    const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes, kanaBefore: kanaBefore(places, place.seq) });
     built.push({ seq: place.seq, content: b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));

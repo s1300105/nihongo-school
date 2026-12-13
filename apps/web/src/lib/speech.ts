@@ -60,6 +60,8 @@ export function speechLines(
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
     dialogue: { who: string; ja: string }[];
+    kana?: { label: string; rule: boolean; examples?: { kana: string }[] }[];
+    read?: { kana: string }[];
   }[],
 ): SpeechLine[] {
   const reading = new Map<string, string>();
@@ -85,6 +87,11 @@ export function speechLines(
       add(s.ja);
       for (const t of s.tiles) add(t);
     }
+    for (const k of p.kana ?? []) {
+      if (!k.rule) add(k.label); // a kana letter said on its own
+      for (const e of k.examples ?? []) add(e.kana);
+    }
+    for (const r of p.read ?? []) add(r.kana);
     for (const l of p.dialogue) {
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt

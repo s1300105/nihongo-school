@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { canRead, gateText, knownFrom, romajiOf, type ScriptGate } from "./script";
+
+const chars = (s: string) => [...s].map((label) => ({ label }));
+
+describe("romajiOf", () => {
+  it("writes Hepburn romaji", () => {
+    expect(romajiOf("こんにちは")).toBe("konnichiha");
+    expect(romajiOf("きって")).toBe("kitte");
+    expect(romajiOf("しゃしん")).toBe("shashin");
+    expect(romajiOf("コーヒー")).toBe("koohii");
+    expect(romajiOf("は", true)).toBe("wa");
+    expect(romajiOf("ほんや")).toBe("hon'ya");
+  });
+});
+
+describe("canRead", () => {
+  it("needs every letter, and the rule for marks and small letters", () => {
+    const k = knownFrom(chars("あいうえおかきくけこ"));
+    expect(canRead("あい", k)).toBe(true);
+    expect(canRead("かお", k)).toBe(true);
+    expect(canRead("かさ", k)).toBe(false);
+    expect(canRead("かぎ", k)).toBe(false);
+    const k2 = knownFrom([...chars("あいうえおかきくけこ"), { label: "゛", rule: true, script: "hiragana" }]);
+    expect(canRead("かぎ", k2)).toBe(true);
+    expect(canRead("カキ", k2)).toBe(false); // katakana not learned yet
+  });
+});
+
+describe("gateText", () => {
+  const gate = (known: string): ScriptGate => ({
+    known: knownFrom(chars(known)),
+    readings: new Map([["私は かっぱです。".replace(" ", ""), [["私", "わたし"], ["は", "は"], ["かっぱ", "かっぱ"], ["です", "です"]]]]),
+    words: new Map([["私", "わたし"]]),
+  });
+  it("shows what cannot be read yet in romaji, and the rest in kana", () => {
+    expect(gateText("私はかっぱです。", gate("あいうえおかきくけこ"))).toBe("watashi wa kappa desu.");
+    expect(gateText("私", gate("あいうえおかきくけこさしすせそたちつてとわ"))).toBe("わたし");
+  });
+  it("leaves text as written without a gate", () => {
+    expect(gateText("私はかっぱです。", null)).toBe("私はかっぱです。");
+  });
+});

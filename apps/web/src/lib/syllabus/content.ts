@@ -9,12 +9,17 @@
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
  *   dialogue:  [[speaker, ja, en]]                                                             the scene that ends lesson 3
  *   questions: [[question_en, right_en, wrong_en, wrong_en]]                                   about the scene, asked after hearing it
+ *   kana:      { "<kana or rule>": { "note"?: "...", "examples"?: [[kana word, meaning_en]] } }   (kana places) how each is shown
+ *   read:      [[kana word, meaning_en]]                                                       (kana places) words to read with the kana so far
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
+import { canRead, knownFrom, romajiOf } from "@/lib/lesson/script";
 import { LEXICAL_GRAMMAR, type Problem } from "./check";
 
 export const MIN_SENTENCES = 30;
+/** Places that teach kana have few words to write sentences with. */
+export const MIN_SENTENCES_KANA = 10;
 export const MIN_USES = { use: 3, know: 1, grammar: 3 };
 
 export type PlaceItem = {
@@ -47,9 +52,11 @@ export type PlaceFile = {
   sentences?: ([string, string] | [string, string, string[]])[];
   dialogue?: [string, string, string][];
   questions?: [string, string, string, string][];
+  kana?: Record<string, { note?: string; examples?: [string, string][] }>;
+  read?: [string, string][];
 };
 
-export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][] };
+export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
@@ -100,11 +107,25 @@ export type BuiltPlace = {
   sentences: BuiltSentence[];
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
   questions?: { question: string; right: string; wrong: string[] }[];
+  // Places that teach kana: the kana (letters and rules) in teaching order, words to read, and each text's readings.
+  kana?: { code: string; label: string; script: "hiragana" | "katakana"; rule: boolean; romaji: string; lesson: 1 | 2; note?: string; examples?: { kana: string; en: string; romaji: string }[] }[];
+  read?: { kana: string; en: string; romaji: string }[];
+  readings?: Record<string, [string, string][]>;
 };
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
  * "know" words and the grammar) in lesson 2. Lesson 3 brings nothing new. */
 export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 | 2> {
+  // A place that teaches kana: the first half of its kana in lesson 1; the rest, its words and grammar in lesson 2.
+  const kana = place.items.filter((i) => i.kind === "kana");
+  if (kana.length) {
+    const out = new Map<string, 1 | 2>();
+    const letters = kana.filter((k) => !k.rule);
+    const first = Math.ceil(letters.length / 2);
+    letters.forEach((k, i) => out.set(k.code, i < first ? 1 : 2));
+    for (const i of place.items) if (!out.has(i.code)) out.set(i.code, i.kind === "grammar" ? (file?.grammar?.[i.code]?.lesson ?? 2) : 2);
+    return out;
+  }
   const use = place.items.filter((i) => i.kind === "word" && i.tier === "use");
   const first = Math.ceil(use.length / 2);
   const out = new Map<string, 1 | 2>();
@@ -127,7 +148,13 @@ export async function buildPlace(
   file: PlaceFile,
   tag: Tagger,
   // word codes that have a picture; label → category; word notes by label; grammar explained in full by code
-  opts: { pictures?: Set<string>; categories?: Map<string, string>; notes?: Record<string, WordNote>; grammarNotes?: Record<string, GrammarDetail> } = {},
+  opts: {
+    pictures?: Set<string>;
+    categories?: Map<string, string>;
+    notes?: Record<string, WordNote>;
+    grammarNotes?: Record<string, GrammarDetail>;
+    kanaBefore?: PlaceItem[]; // the kana taught at earlier places, for what kana places may show
+  } = {},
 ): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const where = `${place.townJa} ${place.number}`;
@@ -143,8 +170,11 @@ export async function buildPlace(
 
   const problemText = (p: Problem) => (p.why === "outside" ? `${p.text}（シラバスにない）` : `${p.text}（${p.place}で教える${p.label ? `：${p.label}` : ""}）`);
   const written = new Map<string, Set<string>>(); // word code → how it is written in this place's texts
+  const teachesKana = place.items.some((i) => i.kind === "kana");
+  const readings: Record<string, [string, string][]> = {};
   const checked = async (text: string, what: string) => {
     const t = await tag(text, place.seq);
+    if (teachesKana && t.readings) readings[text] = t.tiles.map((tile, i) => [tile, t.readings![i] ?? tile]);
     for (const [surface, code] of t.surfaces ?? []) written.set(code, (written.get(code) ?? new Set()).add(surface));
     if (t.problems.length) errors.push(`${where} ${what}「${text}」：未習 ${t.problems.map(problemText).join("、")}`);
     return t;
@@ -239,7 +269,8 @@ export async function buildPlace(
     if (t.tiles.length < 2) errors.push(`${where} 例文「${ja}」が短すぎる（並べ替えにできない）`);
     built.sentences.push({ ja, en, accepted, tiles: t.tiles, words: t.words, grammar: t.grammar });
   }
-  if ((file.sentences ?? []).length < MIN_SENTENCES) errors.push(`${where} 例文が ${(file.sentences ?? []).length} 文（${MIN_SENTENCES} 文以上必要）`);
+  const minSentences = teachesKana ? MIN_SENTENCES_KANA : MIN_SENTENCES;
+  if ((file.sentences ?? []).length < minSentences) errors.push(`${where} 例文が ${(file.sentences ?? []).length} 文（${minSentences} 文以上必要）`);
   for (const i of [...words, ...grammar]) {
     const need = i.kind === "grammar" ? MIN_USES.grammar : MIN_USES[i.tier ?? "use"];
     const n = uses.get(i.code) ?? 0;
@@ -258,6 +289,34 @@ export async function buildPlace(
     else if (new Set(q.slice(1)).size !== 3) errors.push(`${where} 会話の質問「${q[0]}」の答えが重複している`);
   }
   if (questions.length) built.questions = questions.map(([question, right, ...wrong]) => ({ question, right, wrong }));
+  if (teachesKana) {
+    // Kana in teaching order; their examples and the words to read must be readable with the kana known by then.
+    const kanaItems = place.items.filter((i) => i.kind === "kana");
+    const knownAt = (n: 1 | 2) => knownFrom([...(opts.kanaBefore ?? []), ...kanaItems.filter((k) => (lesson.get(k.code) ?? 2) <= n)]);
+    built.kana = kanaItems.map((k) => {
+      const entry = file.kana?.[k.label];
+      const n = lesson.get(k.code) ?? 2;
+      for (const [kana] of entry?.examples ?? []) if (!canRead(kana, knownAt(n))) errors.push(`${where} かな「${k.label}」の例「${kana}」が、まだ習っていないかなを使っている`);
+      return {
+        code: k.code,
+        label: k.label,
+        script: (k.script === "katakana" ? "katakana" : "hiragana") as "hiragana" | "katakana",
+        rule: !!k.rule,
+        romaji: k.rule ? "" : romajiOf(k.label),
+        lesson: n,
+        ...(entry?.note ? { note: entry.note } : {}),
+        ...(entry?.examples?.length ? { examples: entry.examples.map(([kana, en]) => ({ kana, en, romaji: romajiOf(kana) })) } : {}),
+      };
+    });
+    for (const k of kanaItems) if (!file.kana?.[k.label] && k.rule) errors.push(`${where} かなの決まり「${k.label}」の説明（note）がない`);
+    for (const label of Object.keys(file.kana ?? {})) if (!kanaItems.some((k) => k.label === label)) errors.push(`${where} かな「${label}」はこのマスで教えるかなではない`);
+    built.read = (file.read ?? []).map(([kana, en]) => {
+      if (!canRead(kana, knownAt(2))) errors.push(`${where} 読む語「${kana}」が、まだ習っていないかなを使っている`);
+      return { kana, en, romaji: romajiOf(kana) };
+    });
+    if ((file.read ?? []).length < 4) errors.push(`${where} 読む語（read）が ${(file.read ?? []).length} 語（4 語以上必要）`);
+    built.readings = readings;
+  }
   for (const w of built.words) {
     const forms = [...(written.get(w.code) ?? [])].filter((f) => f !== w.label).sort();
     if (forms.length) w.forms = forms;

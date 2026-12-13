@@ -185,7 +185,18 @@ describe("buildPlaceLesson", () => {
     expect(kinds).toContain("comprehend");
     expect(kinds.indexOf("comprehend")).toBeLessThan(kinds.indexOf("story"));
     expect(kinds).toContain("memory");
-    expect(kinds).toContain("say");
+    const says = xs.filter((e) => e.kind === "say");
+    expect(says.some((e) => e.kind === "say" && e.unit === "word" && e.items.length >= 3)).toBe(true);
+    expect(says.some((e) => e.kind === "say" && e.unit === "sentence")).toBe(true);
+  });
+
+  it("lessons 1 and 2 say about five words in a row and a few sentences", () => {
+    for (const l of [1, 2] as const) {
+      const says = late(l, 5).filter((e) => e.kind === "say");
+      const words = says.find((e) => e.kind === "say" && e.unit === "word");
+      expect(words?.kind === "say" && words.items.length).toBe(5);
+      expect(says.some((e) => e.kind === "say" && e.unit === "sentence" && e.items.length >= 2)).toBe(true);
+    }
   });
 
   it("says true or false about a picture, and types words heard once they are well known", () => {

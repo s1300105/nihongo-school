@@ -53,8 +53,9 @@ export type Exercise =
   | { kind: "memory"; pairs: { ja: string; en: string; picture?: string }[] }
   // Hear a scene without reading it, then answer a question about it; the text shows once answered.
   | { kind: "comprehend"; lines: Line[]; question: string; options: string[]; answer: number }
-  // Say it aloud: the browser's speech recognition hears it. `answers` are ways it may come back written.
-  | { kind: "say"; text: string; en: string; answers: string[] }
+  // Say a run of words or sentences aloud, one after another; the browser's speech recognition hears each.
+  // `answers` are ways each may come back written. Right when at least half are said well enough.
+  | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number };
 

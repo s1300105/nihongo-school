@@ -885,20 +885,50 @@ const recognizerClass = () =>
     : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
       (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
 
-/** Say it aloud; the browser's speech recognition listens. Browsers without it skip the question. */
-export function SayView({ x, checked, onAnswer, onSkip }: { x: Extract<Exercise, { kind: "say" }>; checked: boolean; onAnswer: (a: Answer) => void; onSkip: () => void }) {
-  const [heard, setHeard] = useState<string[] | null>(null);
+/** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
+ * without speech recognition skip the whole run. */
+export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
+  const [at, setAt] = useState(0);
+  const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
+  const [tries, setTries] = useState(0);
+  const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [finished, setFinished] = useState(false);
   const rec = useRef<Recognizer | null>(null);
   const can = typeof window !== "undefined" && !!recognizerClass();
-  useEffect(() => {
-    onAnswer({ ready: heard !== null, right: heard !== null && saidRight(heard, x.answers), correct: x.text });
-  }, [heard, x, onAnswer]);
+  const item = x.items[Math.min(at, x.items.length - 1)];
+
   useEffect(() => () => rec.current?.abort(), []);
+  useEffect(() => {
+    if (finished) return;
+    const t = setTimeout(() => speak(item.text), 250);
+    return () => clearTimeout(t);
+  }, [item.text, finished]);
+
+  const mark = (ok: boolean) => {
+    const next = marks.map((m, i) => (i === at ? ok : m));
+    setMarks(next);
+    play(ok ? "right" : "wrong");
+    setTimeout(
+      () => {
+        setHeard(null);
+        setTries(0);
+        setProblem(null);
+        if (at + 1 < x.items.length) setAt(at + 1);
+        else {
+          setFinished(true);
+          const good = next.filter(Boolean).length;
+          onDone(good >= Math.ceil(x.items.length / 2));
+        }
+      },
+      ok ? 650 : 1000,
+    );
+  };
+
   const listen = () => {
     const R = recognizerClass();
-    if (!R) return;
+    if (!R || finished) return;
     rec.current?.abort();
     const r = new R();
     r.lang = "ja-JP";
@@ -906,52 +936,82 @@ export function SayView({ x, checked, onAnswer, onSkip }: { x: Extract<Exercise,
     r.maxAlternatives = 5;
     r.onresult = (e) => {
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(alts);
+      setHeard(alts[0] ?? "");
       setProblem(null);
+      if (saidRight(alts, item.answers)) mark(true);
+      else if (tries + 1 >= 2) mark(false);
+      else setTries(tries + 1);
     };
-    r.onerror = (e) => setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
+    r.onerror = (e) =>
+      setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
     r.onend = () => setListening(false);
     rec.current = r;
     setListening(true);
     setHeard(null);
     r.start();
   };
+
+  const state = marks[at];
   return (
     <div className="space-y-6">
-      <Title>Say it aloud</Title>
-      <div className={`flex items-center gap-4 rounded-3xl p-5 ${CARD}`}>
-        <SpeakButton text={x.text} />
-        <div className="min-w-0">
-          <p className="jp text-2xl">{x.text}</p>
-          <p className="font-semibold text-stone-500">{x.en}</p>
-        </div>
+      <div className="flex items-end justify-between gap-3">
+        <Title>{x.unit === "word" ? "Say each word" : "Say each sentence"}</Title>
+        <span className="flex gap-1.5 pb-2" aria-label={`${at + 1} of ${x.items.length}`}>
+          {marks.map((m, i) => (
+            <span
+              key={i}
+              className={`h-2 rounded-full transition-all ${m === true ? "w-5 bg-emerald-500" : m === false ? "w-5 bg-rose-400" : i === at ? "w-5 bg-sky-400" : "w-2 bg-stone-300"}`}
+            />
+          ))}
+        </span>
+      </div>
+      <div
+        key={at}
+        className={`animate-rise flex flex-col items-center gap-3 rounded-3xl p-6 text-center transition ${
+          state === true ? "bg-emerald-50 ring-2 ring-emerald-400" : state === false ? "bg-rose-50 ring-2 ring-rose-300" : CARD
+        }`}
+      >
+        {item.picture ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small static picture
+          <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
+        ) : null}
+        <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{item.text}</p>
+        <p className="font-semibold text-stone-500">{item.en}</p>
+        <SpeakButton text={item.text} />
       </div>
       {can ? (
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
-            disabled={checked || listening}
+            disabled={finished || listening || state !== null}
             onClick={listen}
             aria-label="Speak"
-            className={`flex size-24 items-center justify-center rounded-full text-white transition ${
+            className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
               listening ? "animate-pulse bg-gradient-to-b from-[#fb6b85] to-[#e11d48] shadow-[0_0_0_10px_rgba(251,113,133,0.2)]" : "bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] shadow-[0_10px_24px_-8px_rgba(27,154,91,0.8)] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10" aria-hidden />
           </button>
-          <p className="text-sm font-bold text-stone-500">{listening ? "Listening…" : heard ? "Tap to try again" : "Tap and speak"}</p>
-          {heard ? (
+          <p className="text-sm font-bold text-stone-500">
+            {state === true ? "Nice!" : state === false ? "Let's go on" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
+          </p>
+          {heard !== null ? (
             <p className="jp rounded-2xl bg-stone-100 px-4 py-2 text-lg">
               <span className="mr-2 text-sm font-bold text-stone-400">I heard:</span>
-              {heard[0]}
+              {heard || "…"}
             </p>
           ) : null}
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+          {!finished && state === null ? (
+            <button type="button" onClick={() => mark(false)} className="text-xs font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
+              Skip this one
+            </button>
+          ) : null}
         </div>
       ) : (
         <p className="rounded-2xl bg-amber-50 px-4 py-3 text-center font-bold text-amber-800">Speaking practice needs Chrome, Edge or Safari.</p>
       )}
-      {!checked ? (
+      {!finished ? (
         <button type="button" onClick={onSkip} className="mx-auto block text-sm font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
           Can&apos;t speak now
         </button>

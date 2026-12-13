@@ -1,0 +1,131 @@
+/**
+ * The syllabus check without the database, for the content tools and tests: the syllabus from
+ * content/syllabus/<rank>/syllabus.json (written by tools/syllabus/check_n5.py --write), words from
+ * data/levels/vocab.csv, and kuromoji. Node only (reads files).
+ */
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import kuromoji, { type IpadicFeatures, type Tokenizer } from "kuromoji";
+import { analyze, type Token, type VocabEntry } from "@/lib/levels/analyze";
+import { toTiles } from "@/lib/lesson/tiles";
+import { checkSyllabus, tagText, type Syllabus, type SyllabusItem } from "./check";
+import type { PlaceFile, SyllabusPlace, Tagger } from "./content";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+
+/** A small CSV reader (quoted fields, doubled quotes). */
+export function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") {
+      row.push(field);
+      field = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else field += c;
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  const [head, ...body] = rows;
+  return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+export function loadVocab(): VocabEntry[] {
+  return parseCsv(readFileSync(path.join(ROOT, "data/levels/vocab.csv"), "utf8")).map((r) => ({
+    id: `${r.lemma}|${r.reading}`,
+    lemma: r.lemma,
+    reading: r.reading,
+    variants: r.variants ? r.variants.split("|") : [],
+    jlpt: r.jlpt ? Number(r.jlpt) : null,
+    pos: r.pos || null,
+    meaning_en: r.meaning_en || null,
+    common: r.common === "1",
+    frequency_rank: r.frequency_rank ? Number(r.frequency_rank) : null,
+    usually_kana: r.usually_kana === "1",
+    first_set_code: null,
+  }));
+}
+
+export function loadPlaces(rank = "n5"): { places: SyllabusPlace[]; exceptions: string[] } {
+  return JSON.parse(readFileSync(path.join(ROOT, "content/syllabus", rank, "syllabus.json"), "utf8"));
+}
+
+/** The syllabus as the check needs it, words linked to vocab entries by spelling and reading. */
+export function toSyllabus(places: SyllabusPlace[], exceptions: string[], vocab: VocabEntry[]): Syllabus {
+  const byReading = new Map<string, VocabEntry[]>();
+  for (const v of vocab) byReading.set(v.reading, [...(byReading.get(v.reading) ?? []), v]);
+  const items: SyllabusItem[] = [];
+  for (const p of places) {
+    for (const i of p.items) {
+      const link =
+        i.kind === "word"
+          ? (byReading.get(i.reading ?? "") ?? []).find((v) => v.lemma === i.label) ?? (byReading.get(i.reading ?? "") ?? []).find((v) => v.variants.includes(i.label))
+          : undefined;
+      items.push({
+        kind: i.kind,
+        code: i.code,
+        label: i.label,
+        reading: i.reading ?? null,
+        tier: i.tier ?? "use",
+        seq: p.seq,
+        place: `${p.townJa} ${p.number}`,
+        vocab: link ? { lemma: link.lemma, reading: link.reading } : null,
+        script: i.script as SyllabusItem["script"],
+        rule: i.rule,
+      });
+    }
+  }
+  return { items, exceptions };
+}
+
+export async function tokenizer(): Promise<Tokenizer<IpadicFeatures>> {
+  const dir = path.join(path.dirname(createRequire(import.meta.url).resolve("kuromoji/package.json")), "dict");
+  return new Promise((ok, fail) => kuromoji.builder({ dicPath: dir }).build((e, t) => (e ? fail(e) : ok(t))));
+}
+
+export const toTokens = (tk: Tokenizer<IpadicFeatures>, text: string): Token[] =>
+  tk.tokenize(text).map((x) => ({ surface: x.surface_form, base: x.basic_form, reading: x.reading ?? "", pos: x.pos, pos1: x.pos_detail_1, cform: x.conjugated_form }));
+
+/** A tagger over the whole syllabus (one tokenizer, one vocab list). */
+export async function offlineTagger(rank = "n5"): Promise<{ tag: Tagger; places: SyllabusPlace[]; syllabus: Syllabus }> {
+  const [{ places, exceptions }, vocab, tk] = [loadPlaces(rank), loadVocab(), await tokenizer()];
+  const syllabus = toSyllabus(places, exceptions, vocab);
+  const tag: Tagger = async (text, seq) => {
+    const tokens = toTokens(tk, text);
+    const analysis = analyze(tokens, vocab, new Map(), "n5");
+    return { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens) };
+  };
+  return { tag, places, syllabus };
+}
+
+/** The place files that exist, as [town, place, file]. */
+export function placeFiles(rank = "n5"): [number, number, PlaceFile][] {
+  const dir = path.join(ROOT, "content/syllabus", rank, "places");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => /^\d+-\d+\.json$/.test(f))
+    .map((f) => {
+      const [town, place] = f.replace(".json", "").split("-").map(Number);
+      return [town, place, JSON.parse(readFileSync(path.join(dir, f), "utf8")) as PlaceFile] as [number, number, PlaceFile];
+    })
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}

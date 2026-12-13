@@ -1,0 +1,52 @@
+{
+  "id": "kyuuri",
+  "series": "Japanese in 20 seconds",
+  "scenes": [
+    {
+      "title": "What does Kappa love?",
+      "sub": "Learn 1 word + 1 phrase",
+      "cast": { "kappa": "wave" },
+      "sfx": "tap",
+      "hold": 2.4
+    },
+    {
+      "card": { "emoji": "🥒", "ja": "きゅうり", "romaji": "kyuuri", "en": "cucumber" },
+      "cast": { "kappa": "joy" },
+      "sfx": "right",
+      "say": [
+        { "voice": "narrator", "text": "きゅうり", "rate": "-25%" },
+        { "voice": "narrator", "text": "きゅうり" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "card": { "emoji": "🥒", "ja": "きゅうり", "romaji": "kyuuri", "en": "cucumber" },
+      "cast": { "kappa": "idle", "tanuki": "think" },
+      "bubble": { "who": "tanuki", "ja": "なにが すきですか。", "romaji": "Nani ga suki desu ka?", "en": "What do you like?" },
+      "say": [{ "voice": "tanuki", "text": "なにが好きですか。" }],
+      "hold": 0.7
+    },
+    {
+      "card": { "emoji": "🥒", "ja": "きゅうり", "romaji": "kyuuri", "en": "cucumber" },
+      "cast": { "kappa": "joy", "tanuki": "idle" },
+      "bubble": { "who": "kappa", "ja": "きゅうりが すきです！", "romaji": "Kyuuri ga suki desu!", "en": "I like cucumbers!" },
+      "say": [{ "voice": "kappa", "text": "きゅうりが好きです！" }],
+      "hold": 0.9
+    },
+    {
+      "title": "Your turn!",
+      "sub": "Say it out loud",
+      "cast": { "kappa": "nod", "tanuki": "idle" },
+      "bubble": { "who": "kappa", "ja": "〇〇が すきです。", "romaji": "___ ga suki desu.", "en": "I like ___." },
+      "sfx": "tap",
+      "hold": 3.6
+    },
+    {
+      "title": "Follow for more",
+      "sub": "A new word every day",
+      "cast": { "kappa": "bow", "tanuki": "fun" },
+      "sfx": "done",
+      "hold": 2.8
+    }
+  ]
+}

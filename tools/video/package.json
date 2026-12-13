@@ -1,0 +1,10 @@
+{
+  "name": "nihongo-video-tools",
+  "private": true,
+  "type": "module",
+  "description": "Marketing videos rendered from the app's characters. See README.md.",
+  "dependencies": {
+    "@fontsource/nunito": "5.2.7",
+    "@fontsource/zen-maru-gothic": "5.2.8"
+  }
+}

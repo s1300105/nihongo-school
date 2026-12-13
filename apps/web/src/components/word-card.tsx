@@ -1,10 +1,10 @@
 "use client";
 
-import { BookOpen, Bookmark, BookmarkCheck, Volume2, X } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { speak, speakWord } from "@/components/play/sound";
 import { isSaved, setSaved } from "@/app/actions/words";
-import { type GlossEntry, glossSegments } from "@/lib/glossary";
+import { type GlossEntry, glossSegments, wordForms } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
  * history with it. Shared by lessons (tap a word), the dictionary and readings. */
@@ -23,6 +23,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           </div>
           {entry.reading && entry.reading !== entry.label ? <p className="jp text-lg text-stone-500">{entry.reading}</p> : null}
           <p className="mt-1 text-lg font-extrabold text-stone-800">{entry.meaning}</p>
+          {entry.pos ? <p className="mt-1 text-xs font-extrabold tracking-wide text-stone-400 uppercase">{posLabel(entry)}</p> : null}
         </div>
         <button
           type="button"
@@ -33,6 +34,13 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           <Volume2 className="size-5" aria-hidden />
         </button>
       </div>
+      {entry.note ? (
+        <p className="flex gap-2 rounded-2xl bg-amber-50 px-4 py-3 text-[15px] leading-relaxed font-semibold text-amber-900 ring-1 ring-amber-200/70">
+          <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
+          <span>{entry.note}</span>
+        </p>
+      ) : null}
+      <FormsTable entry={entry} />
       {entry.example ? (
         <button
           type="button"
@@ -42,6 +50,37 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           <span className="jp block text-lg">{entry.example.ja}</span>
           <span className="block text-sm font-semibold text-stone-500">{entry.example.en}</span>
         </button>
+      ) : null}
+      {entry.more?.length ? (
+        <div className="space-y-1.5">
+          <p className="text-xs font-extrabold tracking-[0.12em] text-sky-600 uppercase">More examples</p>
+          {entry.more.map((m) => (
+            <button key={m.ja} type="button" onClick={() => speak(m.ja)} className="block w-full rounded-xl px-3 py-2 text-left hover:bg-stone-50">
+              <span className="jp block text-[17px]">{m.ja}</span>
+              <span className="block text-sm font-semibold text-stone-500">{m.en}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {entry.opposite?.length || entry.related?.length ? (
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-stone-500">
+          {entry.opposite?.length ? (
+            <span className="flex items-center gap-1.5">
+              <ArrowLeftRight className="size-4 text-rose-400" aria-hidden /> Opposite:
+              {entry.opposite.map((o) => (
+                <span key={o} className="jp rounded-lg bg-rose-50 px-2 py-0.5 text-base text-rose-700">{o}</span>
+              ))}
+            </span>
+          ) : null}
+          {entry.related?.length ? (
+            <span className="flex flex-wrap items-center gap-1.5">
+              <Link2 className="size-4 text-sky-400" aria-hidden /> See also:
+              {entry.related.map((o) => (
+                <span key={o} className="jp rounded-lg bg-sky-50 px-2 py-0.5 text-base text-sky-700">{o}</span>
+              ))}
+            </span>
+          ) : null}
+        </div>
       ) : null}
       {onSave ? (
         <button
@@ -63,6 +102,36 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           {entry.seen ? ` · met ${entry.seen} time${entry.seen === 1 ? "" : "s"}` : ""}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+const POS: Record<string, string> = {
+  "i-adjective": "い-adjective",
+  "na-adjective": "な-adjective",
+  "pre-noun adjectival": "pre-noun word",
+  numeric: "number",
+};
+function posLabel(e: GlossEntry) {
+  const p = POS[e.pos ?? ""] ?? e.pos ?? "";
+  return e.group ? `${p} · ${e.group === "ru" ? "る-verb" : "う-verb"}` : p;
+}
+
+/** A verb's or an adjective's polite forms. */
+function FormsTable({ entry }: { entry: GlossEntry }) {
+  const forms = wordForms(entry);
+  if (!forms.length) return null;
+  return (
+    <div className="space-y-1.5">
+      <p className="text-xs font-extrabold tracking-[0.12em] text-violet-600 uppercase">Forms</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl bg-violet-50/70 px-4 py-3 ring-1 ring-violet-200/60">
+        {forms.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-sm font-bold text-violet-500">{k}</dt>
+            <dd className="jp text-[17px] font-bold text-violet-950">{v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -104,7 +173,7 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
   return (
     <div className="game fixed inset-0 z-[60] flex items-end justify-center bg-black/30 backdrop-blur-[2px] sm:items-center" onClick={onClose} role="dialog" aria-label={`About ${entry.label}`}>
       <div
-        className="animate-rise relative w-full max-w-md rounded-t-[2rem] bg-white p-6 pt-12 pb-8 shadow-2xl sm:rounded-[2rem]"
+        className="animate-rise relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] bg-white p-6 pt-12 pb-8 shadow-2xl sm:rounded-[2rem]"
         onClick={(e) => e.stopPropagation()}
       >
         <span aria-hidden className="absolute top-2.5 left-1/2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-stone-200 sm:hidden" />

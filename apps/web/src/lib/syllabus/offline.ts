@@ -3,6 +3,7 @@
  * content/syllabus/<rank>/syllabus.json (written by tools/syllabus/check_n5.py --write), words from
  * data/levels/vocab.csv, and kuromoji. Node only (reads files).
  */
+import type { GrammarDetail, WordNote } from "./content";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -145,4 +146,13 @@ export function wordCategories(rank: string): Map<string, string> {
   const data = JSON.parse(readFileSync(file, "utf8")) as Record<string, string[]>;
   for (const [category, labels] of Object.entries(data)) for (const l of labels) out.set(l, category);
   return out;
+}
+
+/** Word notes and full grammar explanations for a rank (content/syllabus/<rank>/word-notes.json, grammar-notes.json). */
+export function notesFor(rank: string): { notes: Record<string, WordNote>; grammarNotes: Record<string, GrammarDetail> } {
+  const read = (f: string) => {
+    const file = path.join(ROOT, "content/syllabus", rank, f);
+    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  };
+  return { notes: read("word-notes.json"), grammarNotes: read("grammar-notes.json") };
 }

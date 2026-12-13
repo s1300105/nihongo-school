@@ -57,7 +57,7 @@ const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
 export function speechLines(
   places: {
     words: { label: string; reading: string; ja: string; picture?: string }[];
-    grammar: { examples: { ja: string }[] }[];
+    grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
     dialogue: { who: string; ja: string }[];
   }[],
@@ -77,7 +77,10 @@ export function speechLines(
       add(w.ja);
       if (w.picture) add(`これは${w.label}です。`); // "true or false?" under a picture
     }
-    for (const g of p.grammar) for (const e of g.examples) add(e.ja);
+    for (const g of p.grammar) {
+      for (const e of g.examples) add(e.ja);
+      for (const e of g.detail?.examples ?? []) add(e.ja);
+    }
     for (const s of p.sentences) {
       add(s.ja);
       for (const t of s.tiles) add(t);

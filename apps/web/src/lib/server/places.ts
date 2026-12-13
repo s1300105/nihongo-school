@@ -93,6 +93,7 @@ export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, 
         ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
         level: rank.toUpperCase(),
         ...(seen.get(w.code) ? { seen: seen.get(w.code) } : {}),
+        ...noteFields(w),
         ...(w.forms?.length || out.get(w.code)?.forms?.length ? { forms: [...new Set([...(out.get(w.code)?.forms ?? []), ...(w.forms ?? [])])] } : {}),
       });
   return [...out.values()];
@@ -114,4 +115,16 @@ export async function loadMetWords(s: Session): Promise<{ rank: string; words: B
   }
   const best = [...byRank.entries()].sort((a, b) => b[1].length - a[1].length)[0];
   return best ? { rank: best[0], words: best[1] } : null;
+}
+
+/** The explaining parts of a word for its card. */
+export function noteFields(w: BuiltPlace["words"][number]): Partial<GlossEntry> {
+  return {
+    ...(w.pos ? { pos: w.pos } : {}),
+    ...(w.note ? { note: w.note } : {}),
+    ...(w.opposite?.length ? { opposite: w.opposite } : {}),
+    ...(w.related?.length ? { related: w.related } : {}),
+    ...(w.group ? { group: w.group } : {}),
+    ...(w.more?.length ? { more: w.more } : {}),
+  };
 }

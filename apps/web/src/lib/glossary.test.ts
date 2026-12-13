@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type GlossEntry, glossSegments } from "./glossary";
+import { type GlossEntry, glossSegments, wordForms } from "./glossary";
 
 const e = (label: string): GlossEntry => ({ code: label, label, reading: label, meaning: label });
 
@@ -25,5 +25,16 @@ describe("glossSegments", () => {
     const segs = glossSegments("お茶を買います。", [buy, e("お茶")]);
     expect(segs.find((x) => x.text === "買います")?.entry?.label).toBe("買う");
     expect(segs.map((x) => x.text).join("")).toBe("お茶を買います。");
+  });
+
+  it("gives a verb's and an adjective's polite forms", () => {
+    expect(wordForms({ label: "食べる", reading: "たべる", pos: "verb" }).map((f) => f[1])).toEqual(["食べる", "食べます", "食べません", "食べました", "食べませんでした"]);
+    expect(wordForms({ label: "買う", pos: "verb", group: "u" })[1][1]).toBe("買います");
+    expect(wordForms({ label: "飲む", pos: "verb" })[1][1]).toBe("飲みます");
+    expect(wordForms({ label: "帰る", reading: "かえる", pos: "verb" })[1][1]).toBe("帰ります");
+    expect(wordForms({ label: "勉強する", pos: "verb" })[1][1]).toBe("勉強します");
+    expect(wordForms({ label: "高い", pos: "i-adjective" })[1][1]).toBe("高くないです");
+    expect(wordForms({ label: "好き", pos: "な-adjective" })[1][1]).toBe("好きじゃないです");
+    expect(wordForms({ label: "店", pos: "noun" })).toEqual([]);
   });
 });

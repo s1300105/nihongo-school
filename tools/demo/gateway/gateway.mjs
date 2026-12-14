@@ -1,5 +1,5 @@
-// Demo-only stand-in for Supabase (REST subset, auth user lookup, storage signed URLs) and for the
-// Claude Messages API (scripted replies). Runs locally; never used in production.
+// Demo-only stand-in for Supabase (REST subset, auth user lookup, storage signed URLs).
+// Runs locally; never used in production.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -400,46 +400,6 @@ async function auth(req, res, url) {
   return send(res, 400, { code: 400, msg: "not supported in demo" });
 }
 
-// ---------------------------------------------------------------- fake Claude
-function scriptedReply(messages) {
-  const last = messages[messages.length - 1];
-  const text = typeof last.content === "string" ? last.content : last.content.map((b) => b.text ?? "").join("");
-  const tail = text.split("\n\n").pop();
-  if (tail.includes("[STEP 1] Session start")) {
-    return "Hi Emma! Let's warm up with this week's expressions. 🌸\n\n**1.** \"I have a reservation.\" — How would you say this in Japanese?";
-  }
-  if (tail.startsWith("[STEP 1]")) {
-    return "✅ いいですね！ 「予約しています」 is exactly right — ている shows the reservation is still in place.\n\n**2.** \"Could I leave my luggage here?\"";
-  }
-  if (tail.startsWith("[STEP 2")) {
-    if (tail.includes("(Start role-play")) {
-      return "（旅館のスタッフ）いらっしゃいませ。ようこそ、さくら旅館へ。ご予約のお名前をお願いします。";
-    }
-    return "（旅館のスタッフ）エマ様ですね。少々お待ちください。……申し訳ございません、お名前が見つかりません。ご予約はいつなさいましたか。\n\n💡 Tip: try 「〜で予約しているんですが」 to explain how you booked.";
-  }
-  return "Great work today! お疲れさまでした。\n\nYou used 予約している and 預ける naturally. Next time, watch the particle in 「大浴場はどこですか」. (I'm writing your summary now.)";
-}
-
-async function claude(req, res) {
-  const body = JSON.parse((await readBody(req)).toString());
-  const text = scriptedReply(body.messages);
-  const usage = { input_tokens: 1800, output_tokens: Math.ceil(text.length / 2), cache_read_input_tokens: 1500, cache_creation_input_tokens: 0 };
-  const message = { id: `msg_demo_${Date.now()}`, type: "message", role: "assistant", model: body.model, content: [{ type: "text", text }], stop_reason: "end_turn", stop_sequence: null, usage };
-  if (!body.stream) return send(res, 200, message);
-  res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
-  const ev = (type, data) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`);
-  ev("message_start", { message: { ...message, content: [], stop_reason: null, usage: { ...usage, output_tokens: 1 } } });
-  ev("content_block_start", { index: 0, content_block: { type: "text", text: "" } });
-  for (const piece of text.match(/[\s\S]{1,6}/g)) {
-    ev("content_block_delta", { index: 0, delta: { type: "text_delta", text: piece } });
-    await new Promise((r) => setTimeout(r, 25));
-  }
-  ev("content_block_stop", { index: 0 });
-  ev("message_delta", { delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: usage.output_tokens } });
-  ev("message_stop", {});
-  res.end();
-}
-
 // ---------------------------------------------------------------- server
 await loadSchema();
 http.createServer(async (req, res) => {
@@ -452,7 +412,6 @@ http.createServer(async (req, res) => {
     if (url.pathname.startsWith("/rest/v1/")) return await rest(req, res, url);
     if (url.pathname.startsWith("/storage/v1/")) return await storage(req, res, url);
     if (url.pathname.startsWith("/auth/v1/")) return await auth(req, res, url);
-    if (url.pathname === "/claude/v1/messages") return await claude(req, res);
     return send(res, 404, { error: "not found" });
   } catch (e) {
     if (!e.status) console.error(e);

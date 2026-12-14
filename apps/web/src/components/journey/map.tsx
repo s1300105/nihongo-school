@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Lock, LogOut, Map as MapIcon, MessageCircle, MoreHorizontal, Play, Star } from "lucide-react";
+import { Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -79,25 +79,22 @@ export function JourneyMap({
   stops,
   exitOpen,
   openAll = false,
-  linkBase = "/journey?map=",
-  startTalk,
+  linkBase = "/home?town=",
 }: {
   region?: string;
   done?: number;
   kappa3d?: boolean;
   /** Just come from the town before: play the walk in from the town's entrance to its first place. */
   arrive?: boolean;
-  /** What each place holds (the home: the rank's units, lessons and progress). Left out, a made-up preview
+  /** What each place holds (the home: its lessons and progress). Left out, a made-up preview
    * where the first `done` places are done. */
   stops?: Stop[];
   /** Whether the town's way out is open (by default: once all its places are done). */
   exitOpen?: boolean;
-  /** Every town that is built can be visited from the region's map (the trial). */
+  /** Every town that is built can be visited from the region's map (an admin). */
   openAll?: boolean;
   /** Where a town's map is: this and its map's name (the home: "/home?town="). */
   linkBase?: string;
-  /** Starts the talk at the end of a unit (a server action, given the unit's id as "unitId"). */
-  startTalk?: (formData: FormData) => Promise<void>;
   /** Leave out to pick it from how fast the device draws. */
   quality?: Quality;
 }) {
@@ -830,7 +827,7 @@ export function JourneyMap({
             </p>
             <h2 className="text-2xl font-black">{stops?.[selected]?.name ?? place.name}</h2>
             {stops ? (
-              <StopDetail stop={stops[selected]} startTalk={startTalk} />
+              <StopDetail stop={stops[selected]} />
             ) : (
             <ul className="mt-2 flex flex-wrap gap-2">
               {[1, 2, 3].map((n) => {
@@ -899,8 +896,8 @@ function StartCard({ stop }: { stop: Stop }) {
   );
 }
 
-/** A place's lessons (each with its parts and a way to play it) and the talks of the units that end here. */
-function StopDetail({ stop, startTalk }: { stop?: Stop; startTalk?: (formData: FormData) => Promise<void> }) {
+/** A place's lessons, each with its parts and a way to play it. */
+function StopDetail({ stop }: { stop?: Stop }) {
   if (!stop || stop.state === "soon") return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
   return (
     <div className="mt-2 space-y-3">
@@ -929,23 +926,6 @@ function StopDetail({ stop, startTalk }: { stop?: Stop; startTalk?: (formData: F
           </li>
         ))}
       </ul>
-      {startTalk
-        ? stop.talks.map((t) => (
-            <form key={t.unitId} action={startTalk} className="flex items-center gap-3 rounded-2xl bg-kappa-soft px-3 py-2">
-              <MessageCircle className="size-5 shrink-0 text-kappa-strong" strokeWidth={3} aria-hidden />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-extrabold text-kappa-strong">Talk with Kappa</p>
-                <p className="truncate text-xs font-bold text-stone-500">{t.unit}</p>
-              </div>
-              <input type="hidden" name="unitId" value={t.unitId} />
-              {t.state === "locked" ? (
-                <span className="text-xs font-bold text-stone-500">Finish the unit first</span>
-              ) : (
-                <button className={`${btn.white} h-auto px-3 py-1.5 text-sm`}>{t.state === "done" ? "Talk again" : "Start"}</button>
-              )}
-            </form>
-          ))
-        : null}
     </div>
   );
 }

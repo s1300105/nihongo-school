@@ -3,7 +3,7 @@
   python3 -I tools/syllabus/syllabus_sql.py > /tmp/syllabus.sql
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f /tmp/syllabus.sql
 
-Run again after editing: towns and places are updated in place (sets stay in their place), the items and
+Run again after editing: towns and places are updated in place, the items and
 exceptions of the rank are replaced. Words are linked to the vocab table by JMdict number or spelling.
 The syllabus is checked first (check_n5.py); nothing is written if it has problems.
 """

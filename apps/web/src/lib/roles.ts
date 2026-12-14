@@ -1,23 +1,11 @@
-export const ROLES = ["student", "lead_teacher", "content_creator", "support", "admin"] as const;
+/**
+ * Two roles: every account is a student; an admin also gets the admin pages (students, content, accounts) and
+ * may go anywhere on the map at once. Data access is enforced separately by RLS.
+ */
+export const ROLES = ["student", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
-export const STAFF_ROLES: Role[] = ["lead_teacher", "content_creator", "support", "admin"];
-
-/** Which staff areas each role may open. Data access is enforced separately by RLS. */
-export const AREA_ROLES: Record<string, Role[]> = {
-  studio: ["content_creator", "lead_teacher", "admin"],
-  support: ["support", "admin"],
-  admin: ["admin"],
-};
-
-export function canOpen(area: string, roles: readonly string[]): boolean {
-  const allowed = AREA_ROLES[area];
-  return !!allowed && roles.some((r) => (allowed as string[]).includes(r));
-}
-
-export function isStaff(roles: readonly string[]): boolean {
-  return roles.some((r) => (STAFF_ROLES as string[]).includes(r));
-}
+export const isAdmin = (roles: readonly string[]) => roles.includes("admin");
 
 export function rolesFromClaims(claims: Record<string, unknown> | null | undefined): Role[] {
   const raw = claims?.app_roles;

@@ -9,11 +9,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from .ai import AI, PermanentAIError
 from .config import Settings
 from .db import ConnFactory, transaction
 from .mail import Mailer
-from .speech import ASR, TTS
 from .storage import Storage
 
 log = logging.getLogger("worker")
@@ -27,10 +25,7 @@ class PermanentError(Exception):
 class Context:
     settings: Settings
     db: ConnFactory
-    ai: AI
     storage: Storage
-    tts: TTS
-    asr: ASR
     mailer: Mailer
     extra: dict[str, Any] = field(default_factory=dict)
 
@@ -67,7 +62,7 @@ def run_once(ctx: Context, types: list[str] | None = None, lock_seconds: int = 9
             raise PermanentError(f"no handler for job type {job_type}")
         log.info("job %s %s start (attempt %s)", job_type, job_id, row["attempts"])
         handler(ctx, row["payload"] or {})
-    except (PermanentError, PermanentAIError) as exc:
+    except PermanentError as exc:
         log.error("job %s %s failed permanently: %s", job_type, job_id, exc)
         with transaction(ctx.db) as conn:
             conn.execute("select public.fail_job(%s, %s, false)", (job_id, str(exc)))

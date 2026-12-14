@@ -1,4 +1,4 @@
-"""Entry point: `uv run nihongo-worker` (all job types) or `--types set.generate,set.tts`."""
+"""Entry point: `uv run nihongo-worker` (all job types) or `--types data.export,data.delete`."""
 
 from __future__ import annotations
 
@@ -6,12 +6,10 @@ import argparse
 import logging
 
 from . import jobs  # noqa: F401 - registers handlers
-from .ai import AI
 from .config import Settings
 from .db import connect_factory
 from .mail import make_mailer
 from .runtime import Context, run_forever, run_once
-from .speech import make_asr, make_tts
 from .storage import LocalStorage, SupabaseStorage
 
 
@@ -24,10 +22,7 @@ def build_context(settings: Settings) -> Context:
     return Context(
         settings=settings,
         db=db,
-        ai=AI(settings, db),
         storage=storage,
-        tts=make_tts(settings.azure_speech_key, settings.azure_speech_region),
-        asr=make_asr(settings.asr_provider),
         mailer=make_mailer(settings.resend_api_key, settings.email_from),
     )
 

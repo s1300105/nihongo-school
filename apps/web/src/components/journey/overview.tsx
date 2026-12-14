@@ -14,7 +14,7 @@ export function RegionOverview({
   current,
   nextOpen,
   openAll = false,
-  linkBase = "/journey?map=",
+  linkBase = "/home?town=",
   onClose,
 }: {
   /** the number of the town you are in */
@@ -152,7 +152,7 @@ export function RegionOverview({
               <li key={t.number} className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2" style={style}>
                 {can ? (
                   <Link
-                    href={`${linkBase}${t.map}${state === "open" ? `${linkBase.startsWith("/journey") ? "&done=0" : ""}&arrive=1` : ""}`}
+                    href={`${linkBase}${t.map}${state === "open" ? "&arrive=1" : ""}`}
                     className="flex flex-col items-center"
                     aria-label={t.name}
                   >

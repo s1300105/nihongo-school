@@ -1,6 +1,6 @@
 import "server-only";
 import type { DevAccounts } from "@/lib/dev-switch";
-import { isStaff, type Role } from "@/lib/roles";
+import { isAdmin, type Role } from "@/lib/roles";
 import { adminClient } from "@/lib/server/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,7 +30,7 @@ export async function devAccounts(): Promise<DevAccounts> {
   return {
     student: pick(
       students,
-      students.filter((r) => !isStaff(roles(r))),
+      students.filter((r) => !isAdmin(roles(r))),
     ),
     admin: pick(admins, admins),
   };

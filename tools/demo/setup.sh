@@ -10,7 +10,7 @@ export DB_TEST_DIR="${DEMO_PG_DIR:-$ROOT/.tmp/demo-pg}" DB_TEST_PORT="${DEMO_PG_
 "$ROOT/scripts/db-test.sh" --serve >/dev/null
 RUN=()
 [[ "$(id -u)" == "0" ]] && RUN=(runuser -u postgres --)
-# The migrations seed some rows (material types, units, ...); data.sql holds them all, so start empty.
+# The migrations seed some rows (achievements, the syllabus, ...); data.sql holds them all, so start empty.
 {
   echo "do \$\$ begin execute (select 'truncate ' || string_agg(format('%I.%I', schemaname, tablename), ', ') || ' cascade'"
   echo "  from pg_tables where schemaname in ('public', 'auth')); end \$\$;"
@@ -26,9 +26,6 @@ cat > "$HERE/web.env" <<ENV
 NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321
 NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON
 SUPABASE_SERVICE_ROLE_KEY=$SERVICE
-ANTHROPIC_API_KEY=demo-key
-ANTHROPIC_BASE_URL=http://localhost:54321/claude
-ANTHROPIC_MODEL=demo-model
 NEXT_TELEMETRY_DISABLED=1
 ENV
 echo "demo database: PGHOST=$DB_TEST_DIR PGPORT=$DB_TEST_PORT; web env: $HERE/web.env"

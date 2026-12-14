@@ -1,6 +1,6 @@
 -- The game: lessons, XP, the streak and freezes, the daily goal, cucumbers and the shop, achievements, leagues.
 begin;
-select plan(33);
+select plan(30);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
@@ -9,30 +9,29 @@ create function pg_temp.id(n text) returns uuid language sql stable as $$ select
 update public.profiles set timezone = 'Asia/Tokyo' where id in (pg_temp.id('a'), pg_temp.id('b'), pg_temp.id('c'));
 update public.students set level = 'n5' where id in (pg_temp.id('a'), pg_temp.id('b'), pg_temp.id('c'));
 
-insert into public.sets (id, code, material_type, level, title, status) values
-  ('00000000-0000-0000-0000-000000000901', 'S901', 'dialogue', 'n5', 'One', 'published'),
-  ('00000000-0000-0000-0000-000000000902', 'S902', 'dialogue', 'n5', 'Draft', 'draft');
-insert into public.set_expressions (set_id, position, expression, reading, meaning_en, example_ja, example_en) values
-  ('00000000-0000-0000-0000-000000000901', 1, 'はじめまして', 'はじめまして', 'nice to meet you', 'はじめまして。', 'Nice to meet you.'),
-  ('00000000-0000-0000-0000-000000000901', 2, 'よろしく', 'よろしく', 'please treat me well', 'よろしく。', 'Nice to meet you.');
+insert into public.syllabus_towns (id, rank, number, name_en, name_ja)
+values ('00000000-0000-0000-0000-000000000901', 'n5', 1, 'Pond', 'かっぱ淵');
+insert into public.syllabus_places (id, town_id, rank, number, seq, scene_en, scene_ja, can_do_en)
+values ('00000000-0000-0000-0000-000000000911', '00000000-0000-0000-0000-000000000901', 'n5', 1, 1, 'Hut', '小屋', 'Greet'),
+       ('00000000-0000-0000-0000-000000000912', '00000000-0000-0000-0000-000000000901', 'n5', 2, 2, 'Falls', '滝', 'Ask');
+insert into public.syllabus_content (place_id, content) values ('00000000-0000-0000-0000-000000000911', '{"sentences": []}');
 
 ------------------------------------------------------------------------------
 -- A lesson
 ------------------------------------------------------------------------------
 select tests.login(pg_temp.id('a'));
-select throws_ok($$ select public.start_lesson('00000000-0000-0000-0000-000000000902', 1::smallint) $$, '42501', null, 'a draft cannot be played');
-create temp table run as select public.start_lesson('00000000-0000-0000-0000-000000000901', 1::smallint) as id;
+select throws_ok($$ select public.start_place_lesson('00000000-0000-0000-0000-000000000912', 1::smallint) $$, '42501', null, 'a place with no lessons cannot be played');
+create temp table run as select public.start_place_lesson('00000000-0000-0000-0000-000000000911', 1::smallint) as id;
 grant select on run to authenticated;
-select throws_ok($$ select public.finish_lesson((select id from run), 11, 10) $$, '22023', null, 'a result cannot be better than perfect');
-create temp table r1 as select public.finish_lesson((select id from run), 10, 10) as j;
+select throws_ok($$ select public.finish_place_lesson((select id from run), 11, 10, '{}') $$, '22023', null, 'a result cannot be better than perfect');
+create temp table r1 as select public.finish_place_lesson((select id from run), 10, 10, '{}') as j;
 grant select on r1 to authenticated;
 select is(((select j from r1) ->> 'xp')::int, 15, 'a lesson without a slip gives 15 XP');
 select is(((select j from r1) ->> 'coins')::int, 10, 'and 10 cucumbers');
 select is(((select j from r1) ->> 'streak')::int, 1, 'the first day starts a streak');
 select is(((select j from r1) ->> 'streak_before')::int, 0, 'from nothing');
 select ok((select j from r1) -> 'achievements' @> '[{"key": "explorer", "level": 1}]', 'the first lesson unlocks an achievement');
-select throws_ok($$ select public.finish_lesson((select id from run), 10, 10) $$, 'P0001', 'already finished', 'a run gives XP once');
-select is((select count(*)::int from public.cards where kind = 'expression'), 2, 'the lesson''s phrases go into review');
+select throws_ok($$ select public.finish_place_lesson((select id from run), 10, 10, '{}') $$, 'P0001', null, 'a run gives XP once');
 select is((select today_xp from public.my_game()), 15, 'today''s XP');
 select is((select coins from public.my_game()), 30, 'cucumbers: 10 for the lesson, 20 for two first achievement levels');
 select throws_ok($$ insert into public.xp_events (student_id, amount, kind, day) values (auth.uid(), 999, 'bonus', current_date) $$,
@@ -41,11 +40,6 @@ select throws_ok($$ update public.students set league_tier = 5 where id = auth.u
                  '42501', null, 'nor move up a league');
 select lives_ok($$ update public.students set daily_goal = 30 where id = auth.uid() $$, 'but can change their daily goal');
 select throws_ok($$ select public.grant_xp(auth.uid(), 100, 'bonus', null) $$, '42501', null, 'grant_xp is not callable from the app');
-
--- Review XP: counted from the reviews in the database.
-insert into public.card_reviews (card_id, rating) select id, 3 from public.cards where student_id = auth.uid();
-select is((public.claim_review_xp() ->> 'xp')::int, 2, 'two reviews give 2 XP');
-select is((public.claim_review_xp() ->> 'xp')::int, 0, 'and only once');
 
 -- The shop.
 select throws_ok($$ select public.buy('streak_freeze') $$, 'P0001', 'not enough cucumbers', 'nothing on credit');

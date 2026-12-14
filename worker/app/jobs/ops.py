@@ -1,4 +1,4 @@
-"""Operations jobs: notify.send, retention.purge, data.export, data.delete."""
+"""Operations jobs: notify.send, data.export, data.delete."""
 
 from __future__ import annotations
 
@@ -11,12 +11,9 @@ from ..runtime import Context, job
 from .common import require
 
 SUBJECTS = {
-    "review_ready": "New review cards are ready",
     "export_ready": "Your data export is ready",
-    "set_published": "This week's set is ready",
 }
 LINKS = {
-    "review_ready": "/review",
     "export_ready": "/account",
 }
 
@@ -47,37 +44,19 @@ def send_notification(ctx: Context, payload: dict) -> None:
         conn.execute("update public.notifications set sent_at = now() where id = %s", (nid,))
 
 
-@job("retention.purge")
-def purge(ctx: Context, payload: dict) -> None:
-    with transaction(ctx.db) as conn:
-        audio = conn.execute(
-            """select id, audio_path from public.practice_messages
-               where audio_path is not null and created_at < now() - interval '30 days'"""
-        ).fetchall()
-    if audio:
-        ctx.storage.delete("practice-audio", [a["audio_path"] for a in audio])
-    with transaction(ctx.db) as conn:
-        if audio:
-            conn.execute(
-                "update public.practice_messages set audio_path = null where id = any(%s)", ([a["id"] for a in audio],)
-            )
-        conn.execute(
-            "insert into public.audit_log (action, details) values ('retention.purge', %s)",
-            (Jsonb({"practice_audio": len(audio)}),),
-        )
-
-
 EXPORT_TABLES = {
     "profiles": "id",
     "students": "id",
     "placement_tests": "student_id",
-    "prep_progress": "student_id",
-    "practice_sessions": "student_id",
-    "mistakes": "student_id",
-    "cards": "student_id",
-    "drills": "student_id",
-    "diary_entries": "student_id",
-    "student_items": "student_id",
+    "place_runs": "student_id",
+    "item_exposures": "student_id",
+    "item_memory": "student_id",
+    "memory_reviews": "student_id",
+    "speed_rounds": "student_id",
+    "xp_events": "student_id",
+    "coin_events": "student_id",
+    "student_achievements": "student_id",
+    "saved_words": "student_id",
     "subscriptions": "student_id",
     "notifications": "user_id",
 }
@@ -93,11 +72,6 @@ def export_data(ctx: Context, payload: dict) -> None:
         out = {}
         for table, col in EXPORT_TABLES.items():
             out[table] = conn.execute(f"select * from public.{table} where {col} = %s", (uid,)).fetchall()
-        out["practice_messages"] = conn.execute(
-            """select m.* from public.practice_messages m join public.practice_sessions s on s.id = m.session_id
-               where s.student_id = %s order by m.created_at""",
-            (uid,),
-        ).fetchall()
     path = f"{uid}/{rid}.json"
     ctx.storage.upload(
         "exports", path, json.dumps(out, ensure_ascii=False, default=str, indent=1).encode(), "application/json"
@@ -120,14 +94,6 @@ def delete_data(ctx: Context, payload: dict) -> None:
     with transaction(ctx.db) as conn:
         req = require(conn.execute("select * from public.data_requests where id = %s", (rid,)).fetchone(), "request")
         uid = req["user_id"]
-        audio = conn.execute(
-            """select m.audio_path from public.practice_messages m
-               join public.practice_sessions s on s.id = m.session_id
-               where s.student_id = %s and m.audio_path is not null""",
-            (uid,),
-        ).fetchall()
-    ctx.storage.delete("practice-audio", [a["audio_path"] for a in audio])
-    with transaction(ctx.db) as conn:
         conn.execute(
             "insert into public.audit_log (action, target_type, target_id) values ('data.delete', 'user', %s)", (uid,)
         )

@@ -1,4 +1,4 @@
-# Words N5 sets may use without teaching them: names of characters, towns and places of the story.
+# Words N5 lessons may use without teaching them: names of characters, towns and places of the story.
 # One per line: form | note. Checked by the syllabus check (apps/web/src/lib/syllabus/check.ts).
 かっぱ | 河童（主人公の案内役）
 河童 | 河童

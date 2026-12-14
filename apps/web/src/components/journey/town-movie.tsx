@@ -2,7 +2,7 @@
 
 import { FastForward, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Movie } from "@/lib/movies";
+import { clipFor, type Movie } from "@/lib/movies";
 
 /** How long the clip may take to start before the arrival goes on without it (a slow network, a missing file). */
 const START_WITHIN_MS = 10_000;
@@ -14,7 +14,8 @@ const FADE_MS = 450;
  * The clip played on the way into a town, over the whole screen (docs/町の移動の動画.md). It plays with sound
  * where the browser allows, else muted with a button to turn the sound on. It ends by itself, on Skip or Escape,
  * and also when it cannot play (then at once) or does not start in time. With reduced motion asked for, it is
- * skipped. onDone is called once, after the clip has faded out.
+ * skipped. onDone is called once, after the clip has faded out. On a screen taller than wide it plays the tall clip,
+ * where the town has one (chosen once, when it starts).
  */
 export function TownMovie({ movie, label, onDone }: { movie: Movie; label: string; onDone: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -42,6 +43,9 @@ export function TownMovie({ movie, label, onDone }: { movie: Movie; label: strin
       finish(false);
       return;
     }
+    const clip = clipFor(movie, window.innerWidth, window.innerHeight);
+    if (clip.poster) v.poster = clip.poster;
+    v.src = clip.src;
     v.muted = false;
     v.play().catch(() => {
       // No sound without a tap on this browser: play muted, with a button for the sound.
@@ -62,6 +66,7 @@ export function TownMovie({ movie, label, onDone }: { movie: Movie; label: strin
       window.clearTimeout(late);
       window.removeEventListener("keydown", key);
     };
+    // The clip is chosen once: a new movie is not passed while one plays.
   }, [finish]);
 
   const soundOn = () => {
@@ -82,8 +87,6 @@ export function TownMovie({ movie, label, onDone }: { movie: Movie; label: strin
     >
       <video
         ref={video}
-        src={movie.src}
-        poster={movie.poster}
         playsInline
         preload="auto"
         disablePictureInPicture

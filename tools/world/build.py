@@ -2423,27 +2423,51 @@ def dress_market_town():
             toro(lx, lz, 0.9)
             OCC.append((lx, lz, 0.5))
 
-    # ---------------- Storehouse lane: white storehouses either side, the sake brewery, casks and rice bales.
+    # ---------------- Storehouse lane, busy to the end: the sake brewery, stalls and food stalls all along the
+    # lane, white storehouses and shop fronts behind them, lanterns across, casks and rice bales.
     sx, sz, sth = beside("The sake brewery", 5.2, 1)
     sakagura(sx, sz, sth)
     OCC.append((sx, sz, 3.6))
+    ex, ez = OPENINGS[-1]  # the way out, to the shrine: its torii first, so the stalls keep clear of it
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (ex - 5.0), road[i][1] - ez))
+    torii(road[k][0], road[k][1], heading(road, k) + math.pi / 2, s=1.0)
+    OCC.append((road[k][0], road[k][1], 2.4))
+    lane_end = (road[k][0] - 2.0, road[k][1])
+    stall_row(place_at("The lane corner"), lane_end, gap=2.25)
     pts = [p_ for p_ in road if zone_at(*p_)[0] == "lane"]
     for k, (x0, z0) in enumerate(pts[::11]):
         i = pts.index((x0, z0))
         hd = heading(pts, i)
         nx, nz = -math.sin(hd), math.cos(hd)
         for side in (1, -1):
-            bx, bz = x0 + nx * side * 4.4, z0 + nz * side * 4.4
-            if free(bx, bz, 1.7, 2.6):
-                kura(bx, bz, facing(-nx * side, -nz * side), w=2.6 + (k % 2) * 0.4, sign=k % 3 == 0)
+            bx, bz = x0 + nx * side * 5.0, z0 + nz * side * 5.0
+            th = facing(-nx * side, -nz * side)
+            if (k + (side > 0)) % 3 == 1 and free(bx, bz, 1.3, 2.9):  # a shop front between the storehouses
+                machiya(bx, bz, th, w=2.5, shop=True)
+                OCC.append((bx, bz, 1.7))
+            elif free(bx, bz, 1.5, 2.9):
+                kura(bx, bz, th, w=2.6 + (k % 2) * 0.4, sign=k % 3 == 0)
                 OCC.append((bx, bz, 2.3))
             elif free(bx, bz, 0.8, 2.0) and k % 2:
-                tawara_stack(bx, bz, facing(-nx * side, -nz * side))
+                tawara_stack(bx, bz, th)
                 OCC.append((bx, bz, 1.0))
-    ex, ez = OPENINGS[-1]  # the way out, to the shrine
-    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (ex - 5.0), road[i][1] - ez))
-    torii(road[k][0], road[k][1], heading(road, k) + math.pi / 2, s=1.0)
-    OCC.append((road[k][0], road[k][1], 2.4))
+        if k % 2 == 0:  # lanterns strung across the lane
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
+    for k, (x0, z0) in enumerate(pts[::30]):  # banners along it
+        hd = heading(pts, k * 30)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        side = 1 if k % 2 else -1
+        nobori(x0 + nx * side * 1.55, z0 + nz * side * 1.55, facing(-nx * side, -nz * side),
+               ("nobori_red", "nobori_indigo", "nobori_white")[k % 3])
+    for side in (1, -1):  # food stalls under lanterns by the torii, last thing before the way out
+        x0, z0 = lane_end
+        i = min(range(len(road)), key=lambda j: math.hypot(road[j][0] - x0, road[j][1] - z0))
+        hd = heading(road, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        yx, yz = road[i][0] + nx * side * 2.6, road[i][1] + nz * side * 2.6
+        if free(yx, yz, 0.9, 1.6):
+            yatai(yx, yz, facing(-nx * side, -nz * side), "nobori_red" if side > 0 else "indigo")
+            OCC.append((yx, yz, 1.2))
 
     # ---------------- The woods round it all, and trees in what open ground is left.
     rim_woods([cedar, pine, maple, cherry, bamboo, cedar])

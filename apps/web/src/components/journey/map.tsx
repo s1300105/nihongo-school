@@ -7,9 +7,11 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
-import { N5_TOWNS, type Stop } from "@/lib/journey";
+import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId } from "@/lib/mascot";
+import { townMovie } from "@/lib/movies";
 import { RegionOverview } from "./overview";
+import { TownMovie } from "./town-movie";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
@@ -84,7 +86,8 @@ export function JourneyMap({
   region?: string;
   done?: number;
   kappa3d?: boolean;
-  /** Just come from the town before: play the walk in from the town's entrance to its first place. */
+  /** Just come from the town before: play the clip of the trip (if the town has one, lib/movies.ts), then the walk
+   * in from the town's entrance to its first place. */
   arrive?: boolean;
   /** What each place holds (the home: its lessons and progress). Left out, a made-up preview
    * where the first `done` places are done. */
@@ -122,6 +125,22 @@ export function JourneyMap({
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
   const [overview, setOverview] = useState(false); // the region's 2D map
+  // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it, and
+  // the walk in starts once both are done (whichever comes last starts it).
+  const arrivalTown = arrive ? townOfMap(regionId) : undefined;
+  const movie = townMovie(arrivalTown?.number);
+  const [playingMovie, setPlayingMovie] = useState(!!movie);
+  const movieOver = useRef(!movie);
+  const walkIn = useRef<(() => void) | null>(null);
+  const endMovie = () => {
+    movieOver.current = true;
+    setPlayingMovie(false);
+    // A reload does not play the trip again.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("arrive");
+    window.history.replaceState(window.history.state, "", url);
+    walkIn.current?.();
+  };
 
   useEffect(() => {
     let live = true;
@@ -308,8 +327,13 @@ export function JourneyMap({
           ready3d = true;
           setReady(true);
           if (arrive && region.places.length) {
-            arriving = true;
-            goTo.current(0); // the walk in from the entrance
+            // the walk in from the entrance, once the clip of the trip (if any) is over
+            walkIn.current = () => {
+              walkIn.current = null;
+              arriving = true;
+              goTo.current(0);
+            };
+            if (movieOver.current) walkIn.current();
           }
         },
         (e) => {
@@ -778,6 +802,7 @@ export function JourneyMap({
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
+        {movie && playingMovie ? <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} onDone={endMovie} /> : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
         {stops && ready && !journey && !leaving && !walking && stops[selected]?.next ? (

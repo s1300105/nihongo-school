@@ -1,0 +1,123 @@
+"use client";
+
+import { FastForward, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Movie } from "@/lib/movies";
+
+/** How long the clip may take to start before the arrival goes on without it (a slow network, a missing file). */
+const START_WITHIN_MS = 10_000;
+/** The skip button comes after a moment, so the tap that started the trip does not skip the clip. */
+const SKIP_AFTER_MS = 700;
+const FADE_MS = 450;
+
+/**
+ * The clip played on the way into a town, over the whole screen (docs/町の移動の動画.md). It plays with sound
+ * where the browser allows, else muted with a button to turn the sound on. It ends by itself, on Skip or Escape,
+ * and also when it cannot play (then at once) or does not start in time. With reduced motion asked for, it is
+ * skipped. onDone is called once, after the clip has faded out.
+ */
+export function TownMovie({ movie, label, onDone }: { movie: Movie; label: string; onDone: () => void }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
+  const [canSkip, setCanSkip] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const done = useRef(false);
+  const started = useRef(false);
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+
+  const finish = useCallback((fade = true) => {
+    if (done.current) return;
+    done.current = true;
+    video.current?.pause();
+    setLeaving(true);
+    window.setTimeout(() => doneRef.current(), fade ? FADE_MS : 0);
+  }, []);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish(false);
+      return;
+    }
+    v.muted = false;
+    v.play().catch(() => {
+      // No sound without a tap on this browser: play muted, with a button for the sound.
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => finish(false));
+    });
+    const skip = window.setTimeout(() => setCanSkip(true), SKIP_AFTER_MS);
+    const late = window.setTimeout(() => {
+      if (!started.current) finish(false);
+    }, START_WITHIN_MS);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") finish();
+    };
+    window.addEventListener("keydown", key);
+    return () => {
+      window.clearTimeout(skip);
+      window.clearTimeout(late);
+      window.removeEventListener("keydown", key);
+    };
+  }, [finish]);
+
+  const soundOn = () => {
+    const v = video.current;
+    if (!v) return;
+    v.muted = false;
+    setMuted(false);
+    void v.play().catch(() => {});
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black transition-opacity ease-out"
+      style={{ opacity: leaving ? 0 : 1, transitionDuration: `${FADE_MS}ms` }}
+    >
+      <video
+        ref={video}
+        src={movie.src}
+        poster={movie.poster}
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        className="size-full object-contain"
+        onPlaying={() => (started.current = true)}
+        onTimeUpdate={(e) => {
+          const v = e.currentTarget;
+          if (v.duration) setProgress(v.currentTime / v.duration);
+        }}
+        onEnded={() => finish()}
+        onError={() => finish(false)}
+      />
+      <div className="absolute top-4 right-4 flex gap-2" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+        {muted ? (
+          <button
+            type="button"
+            onClick={soundOn}
+            className="flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-sm font-extrabold text-white ring-1 ring-white/30 backdrop-blur-md transition hover:bg-white/25"
+          >
+            <Volume2 className="size-4" strokeWidth={3} aria-hidden /> Sound on
+          </button>
+        ) : null}
+        <button
+          type="button"
+          onClick={() => finish()}
+          disabled={!canSkip}
+          className="flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-sm font-extrabold text-white ring-1 ring-white/30 backdrop-blur-md transition hover:bg-white/25 disabled:opacity-0"
+        >
+          Skip <FastForward className="size-4" strokeWidth={3} aria-hidden />
+        </button>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10" aria-hidden>
+        <div className="h-full bg-white/60" style={{ width: `${progress * 100}%` }} />
+      </div>
+    </div>
+  );
+}

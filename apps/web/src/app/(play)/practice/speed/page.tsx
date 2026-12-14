@@ -8,6 +8,6 @@ import { SpeedRound } from "./speed-round";
 export default async function SpeedReview() {
   const s = await requireSession();
   const met = await loadMetWords(s);
-  const questions = met && met.words.length >= SPEED_MIN_WORDS ? speedQuestions(met.words, Math.floor(Date.now() / 1000)) : [];
+  const questions = met && met.words.length >= SPEED_MIN_WORDS ? speedQuestions(met.words, Math.floor(Date.now() / 1000), 80, met.sentences) : [];
   return <SpeedRound questions={questions} finish={met ? finishSpeedRound.bind(null, met.rank) : null} need={SPEED_MIN_WORDS} />;
 }

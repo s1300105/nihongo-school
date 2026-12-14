@@ -100,7 +100,10 @@ describe("buildPlaceLesson", () => {
     for (const e of pics) {
       if (e.kind !== "picture") continue;
       expect(new Set(e.options).size).toBe(4);
-      const word = teaHouse.content.words.concat(market.flatMap((p) => p.content.words)).find((w) => w.label === e.prompt)!;
+      // The word is asked in a sentence, highlighted there.
+      expect(e.mark && e.prompt.includes(e.mark)).toBeTruthy();
+      expect(e.prompt.length).toBeGreaterThan(e.mark!.length);
+      const word = teaHouse.content.words.concat(market.flatMap((p) => p.content.words)).find((w) => w.label === e.mark)!;
       expect(e.options[e.answer]).toBe(word.picture);
     }
     const intro = exercises.find((e) => e.kind === "intro");
@@ -177,15 +180,22 @@ describe("buildPlaceLesson", () => {
     }
   });
 
-  it("asks which one doesn't belong, with three of one kind and one of another", () => {
-    const odd = many(5, [2, 3]).filter((e) => e.kind === "choice" && e.label === "Which one doesn't belong?");
-    expect(odd.length).toBeGreaterThan(0);
-    const kind = new Map(market.flatMap((p) => p.content.words).map((w) => [w.label, w.category]));
-    for (const x of odd) {
-      if (x.kind !== "choice") continue;
-      const rest = x.options.filter((_, i) => i !== x.answer).map((o) => kind.get(o));
-      expect(new Set(rest).size).toBe(1);
-      expect(kind.get(x.options[x.answer])).not.toBe(rest[0]);
+  it("never asks a word on its own: new words come in a sentence, highlighted, and are asked in sentences", () => {
+    for (const lesson of [1, 2, 3] as const) {
+      const xs = late(lesson, 5);
+      const labels = new Set(market.flatMap((p) => p.content.words.map((w) => w.label)));
+      for (const e of xs) {
+        if (e.kind === "intro") {
+          expect(e.phrase.mark && e.phrase.exampleJa.includes(e.phrase.mark)).toBeTruthy();
+        }
+        if (e.kind === "choice" && e.promptJa) expect(labels.has(e.prompt)).toBe(false);
+        if (e.kind === "picture") expect(labels.has(e.prompt)).toBe(false);
+        if (e.kind === "listen") expect(e.options.every((o) => !labels.has(o))).toBe(true);
+        if (e.kind === "match" || e.kind === "memory") expect(e.pairs.every((p) => !labels.has(p.ja))).toBe(true);
+        if (e.kind === "type") expect(e.before).toBeDefined();
+        if (e.kind === "say") expect(e.unit).toBe("sentence");
+      }
+      expect(xs.some((e) => e.kind === "choice" && e.label === "Which one doesn't belong?")).toBe(false);
     }
   });
 
@@ -202,16 +212,13 @@ describe("buildPlaceLesson", () => {
     expect(kinds.indexOf("comprehend")).toBeLessThan(kinds.indexOf("story"));
     expect(kinds).toContain("memory");
     const says = xs.filter((e) => e.kind === "say");
-    expect(says.some((e) => e.kind === "say" && e.unit === "word" && e.items.length >= 3)).toBe(true);
-    expect(says.some((e) => e.kind === "say" && e.unit === "sentence")).toBe(true);
+    expect(says.some((e) => e.kind === "say" && e.unit === "sentence" && e.items.length >= 2)).toBe(true);
   });
 
-  it("lessons 1 and 2 say about five words in a row and a few sentences", () => {
+  it("lessons 1 and 2 say a few sentences in a row", () => {
     for (const l of [1, 2] as const) {
       const says = late(l, 5).filter((e) => e.kind === "say");
-      const words = says.find((e) => e.kind === "say" && e.unit === "word");
-      expect(words?.kind === "say" && words.items.length).toBe(5);
-      expect(says.some((e) => e.kind === "say" && e.unit === "sentence" && e.items.length >= 2)).toBe(true);
+      expect(says.some((e) => e.kind === "say" && e.unit === "sentence" && e.items.length >= 3)).toBe(true);
     }
   });
 

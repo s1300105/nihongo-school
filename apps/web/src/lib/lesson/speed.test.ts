@@ -3,14 +3,16 @@ import type { BuiltWord } from "@/lib/syllabus/content";
 import { speedQuestions } from "./speed";
 
 const word = (n: number, picture = false): BuiltWord => ({
+  category: "things",
+  pos: "noun",
   code: `V${n}`,
   label: `語${n}`,
   reading: `ご${n}`,
-  meaning: `meaning ${n}`,
+  meaning: ["apple", "bread", "water", "tea", "fish", "rice", "milk", "egg", "cake", "salt", "soup", "meat"][n],
   tier: "use",
   lesson: 1,
-  ja: "",
-  en: "",
+  ja: `これは語${n}です。`,
+  en: `This is thing ${n}.`,
   ...(picture ? { picture: `/words/V${n}.webp` } : {}),
 });
 
@@ -29,7 +31,9 @@ describe("speedQuestions", () => {
       expect(q.answer).toBeGreaterThanOrEqual(0);
       if (i > 0) expect(q.code).not.toBe(qs[i - 1].code);
     });
-    expect(qs.some((q) => q.picture)).toBe(true);
+    // Words come in sentences: a Japanese prompt is a sentence with the word highlighted.
+    for (const q of qs) if (q.promptJa) expect(q.mark && q.prompt.includes(q.mark) && q.prompt.length > q.mark.length).toBeTruthy();
+    expect(qs.some((q) => !q.promptJa && q.optionsJa)).toBe(true);
     expect(speedQuestions(words, 7, 40)).toEqual(qs);
   });
 });

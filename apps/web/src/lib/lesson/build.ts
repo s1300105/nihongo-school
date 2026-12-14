@@ -17,6 +17,7 @@ export type Phrase = {
   exampleEn: string;
   picture?: string;
   polite?: string; // a verb's polite form (買います for 買う): a verb is shown in its dictionary form, so the card says it
+  mark?: string; // the word as it stands in the example sentence: shown in the sentence, highlighted (place lessons)
 };
 export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
 /** A sentence to build, with its tiles (from the server's tokenizer) and other accepted answers. */
@@ -48,6 +49,7 @@ export type Exercise =
       spoken?: string; // what the browser reads when `say` is a recording name with no recording (a word's reading)
       sayAfter?: string;
       picture?: string;
+      mark?: string; // the piece of a Japanese prompt to highlight (the word asked about)
       options: string[];
       optionsJa: boolean;
       answer: number;
@@ -58,15 +60,16 @@ export type Exercise =
   // With `say`, the sentence is heard, not read: the English shows only once answered.
   | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string }
   // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
-  | { kind: "fill"; before: string; after: string; en: string; options: string[]; answer: number; say: string }
+  | { kind: "fill"; before: string; after: string; en: string; options: string[]; answer: number; say: string; picture?: string }
   // Type the Japanese for a meaning (or a picture); romaji turns into kana. `answers` are the ways to write it.
   // With `listen`, the word is heard instead of read (dictation): type what you hear.
-  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string; listen?: boolean }
+  // With `before` and `after`, the word is the gap in a sentence (`prompt` is then the sentence's English).
+  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string; listen?: boolean; before?: string; after?: string }
   // A sentence with one wrong particle: tap the piece that is wrong. `parts` are the sentence in pieces (tiles can
   // be tapped, the rest is punctuation); `wrong` is the index of the wrong one.
   | { kind: "spot"; parts: { text: string; tile: boolean }[]; wrong: number; right: string; en: string; say: string }
   // A picture and a sentence about it: true or not?
-  | { kind: "truefalse"; picture: string; statement: string; answer: boolean; correct: string; say: string }
+  | { kind: "truefalse"; picture: string; statement: string; answer: boolean; correct: string; say: string; mark?: string }
   // Turn cards two at a time to find the pairs (Japanese and its meaning, with the picture when there is one).
   | { kind: "memory"; pairs: { ja: string; en: string; picture?: string }[] }
   // Hear a scene without reading it, then answer a question about it; the text shows once answered.
@@ -75,7 +78,8 @@ export type Exercise =
   // `answers` are ways each may come back written. Right when at least half are said well enough.
   | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
-  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number }
+  // `prompt` may be a sentence, with `mark` the word to find a picture for.
+  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string }
   // Kappa's homework: a sentence of Kappa's diary with one mistake. Tap the wrong piece (`parts[wrong]`), then pick
   // what it should be (`options[answer]`); right only when both are right. `right` is the corrected sentence, `en`
   // what Kappa wanted to say, `why` the explanation shown after checking.

@@ -4,6 +4,7 @@
  * context's `rand`, in the order the parts are called, so a seeded lesson stays the same.
  */
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
+import { wordForms } from "@/lib/glossary";
 import { shuffle, type Exercise } from "./build";
 import { plain } from "./tiles";
 
@@ -35,6 +36,56 @@ export function tileSpots(s: Pick<BuiltSentence, "ja" | "tiles">): { tile: strin
 export const stillRight = (s: Pick<BuiltSentence, "ja" | "accepted">, before: string, after: string, x: string) =>
   [s.ja, ...s.accepted].some((a) => plain(a) === plain(before + x + after));
 
+/** A word in a sentence: the sentence, the word as it stands there, and where. */
+/** Parts of speech a word can be swapped within, to make a wrong sentence that is still a sentence. */
+const SWAPPABLE = new Set(["noun", "pronoun", "verb", "i-adjective", "na-adjective", "numeric", "pre-noun adjectival", "adverb"]);
+
+export type InSentence = { s: BuiltSentence; mark: string; at: number };
+
+/** The ways a word can stand in a sentence: as written, its forms in this place's texts, its polite forms. */
+function waysOf(w: BuiltWord): string[] {
+  const label = w.label.replace(/〜/g, "");
+  const forms = wordForms(w)
+    .map(([, f]) => f)
+    .filter((f) => !f.includes("＋"))
+    // (without its です: the highlight is the word, not the copula)
+    .map((f) => f.replace(/です$/, ""));
+  return [...new Set([label, ...(w.forms ?? []), ...forms])].filter(Boolean).sort((a, b) => b.length - a.length);
+}
+
+/** Where a word stands in a text (the longest way it is written there), or null. */
+export function markOf(text: string, w: BuiltWord): { mark: string; at: number } | null {
+  for (const way of waysOf(w)) {
+    const at = text.indexOf(way);
+    if (at >= 0) return { mark: way, at };
+  }
+  return null;
+}
+
+/** Which form of the word `mark` is (Polite, Not, Did… / Is, Is not…), or "" for the word as written. */
+function formKind(w: BuiltWord, mark: string): string {
+  if (mark === w.label.replace(/〜/g, "")) return "";
+  for (const [kind, f] of wordForms(w)) if (f === mark || f.replace(/です$/, "") === mark) return `${kind}${f === mark ? "" : "-"}`;
+  return "";
+}
+/** The word in that form (the same kind as formKind gives). */
+function formOf(w: BuiltWord, kind: string): string | undefined {
+  const bare = kind.endsWith("-");
+  const f = wordForms(w).find(([k]) => k === kind.replace(/-$/, ""))?.[1];
+  return f && bare ? f.replace(/です$/, "") : f;
+}
+/** How the word as it stands is read (in kana), when it can be worked out from the word's reading. */
+function readingOfMark(w: BuiltWord, mark: string): string | undefined {
+  const label = w.label.replace(/〜/g, "");
+  const reading = (w.reading || label).replace(/〜/g, "");
+  if (mark === label) return reading;
+  // 買います from 買う (かう): the kanji stem stays, the kana ending changes.
+  const stem = label.slice(0, -1);
+  if (mark.startsWith(stem) && reading.endsWith(label.slice(-1))) return reading.slice(0, -1) + mark.slice(stem.length);
+  if (mark.startsWith(label)) return reading + mark.slice(label.length);
+  return undefined;
+}
+
 export type KitContext = {
   rand: () => number;
   /** Words the student knows: the answers' company (wrong options). */
@@ -62,60 +113,152 @@ export function makeKit(ctx: KitContext) {
     const all = shuffle([answer, ...others], rand);
     return { options: all, answer: all.indexOf(answer) };
   };
-  const meaningOf = (w: BuiltWord): Exercise => {
-    const o = options(w.meaning, known.map((k) => k.meaning));
-    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer };
+  // Words are never asked on their own: each is asked in a sentence it stands in, highlighted there (its meaning
+  // is a tap away). The sentence is one the student can read that has the word — used as few times as can be —
+  // or else the word's own example.
+  const used = new Map<string, number>();
+  // While new words come one by one, only sentences readable so far (set with `only`).
+  let readable: ((s: BuiltSentence) => boolean) | null = null;
+  const only = (f: ((s: BuiltSentence) => boolean) | null) => {
+    readable = f;
   };
-  const wordFor = (w: BuiltWord): Exercise => {
-    const o = options(w.label, known.filter((k) => k.tier === "use").map((k) => k.label));
-    return { kind: "choice", label: "How do you say this?", prompt: w.meaning, promptJa: false, options: o.options, optionsJa: true, answer: o.answer };
+  /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
+  const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean): InSentence | null => {
+    const found = ctx.sentences
+      .filter((x) => x.words.includes(w.code) && (!ok || ok(x)) && (!readable || readable(x)))
+      .flatMap((x) => {
+        const m = markOf(x.ja, w);
+        return m ? [{ s: x, ...m }] : [];
+      });
+    if (found.length) {
+      const fewest = Math.min(...found.map((f) => used.get(f.s.ja) ?? 0));
+      const least = found.filter((f) => (used.get(f.s.ja) ?? 0) === fewest).sort((p, q) => p.s.ja.length - q.s.ja.length);
+      const pick = least[Math.floor(rand() * Math.min(3, least.length))];
+      used.set(pick.s.ja, fewest + 1);
+      return pick;
+    }
+    const m = w.ja ? markOf(w.ja, w) : null;
+    return m ? { s: { ja: w.ja, en: w.en, accepted: [], tiles: [], words: [w.code], grammar: [] }, ...m } : null;
   };
-  const hear = (w: BuiltWord): Exercise => {
-    const o = options(w.label, known.map((k) => k.label));
-    return { kind: "listen", say: w.label, options: o.options, answer: o.answer, meaning: w.meaning };
+  /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
+  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = known) => {
+    const before = c.s.ja.slice(0, c.at);
+    const after = c.s.ja.slice(c.at + c.mark.length);
+    const kind = formKind(w, c.mark);
+    // Only a word of the same part of speech can stand in (a noun for a noun, a verb for a verb…), and not set
+    // phrases or suffixes: anything else would make a sentence no one says.
+    if (!SWAPPABLE.has(w.pos ?? "")) return [];
+    const forms = pool
+      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || formKind(k, formOf(k, kind) ?? "") === kind))
+      .map((k) => ({ k, f: kind ? formOf(k, kind) : k.label }))
+      .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f));
+    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
+    return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
+      .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
+      .slice(0, n);
   };
 
-  /** "Which one is X?" with three other known words' pictures, when the word and three others have one. */
+  /** What the sentence means (the word highlighted in it). */
+  const meaningOf = (w: BuiltWord): Exercise => {
+    const c = inSentence(w);
+    if (!c) {
+      const o = options(w.meaning, known.map((k) => k.meaning));
+      return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer };
+    }
+    // (wrong meanings: other readable sentences', and when there are few, known words' example sentences')
+    const pool = ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.en);
+    const o = options(c.s.en, pool.length >= 3 ? pool : [...pool, ...known.filter((k) => k.en && k.code !== w.code).map((k) => k.en)]);
+    return { kind: "choice", label: "What does this mean?", prompt: c.s.ja, promptJa: true, mark: c.mark, say: c.s.ja, options: o.options, optionsJa: false, answer: o.answer };
+  };
+  /** The word missing from its sentence, the English telling which (and a picture when there is one). */
+  const gapOf = (w: BuiltWord, withPicture: boolean): Exercise | null => {
+    // (a suffix such as 〜個 is not a word to put in alone)
+    if (gated || w.label.includes("〜")) return null;
+    const c = inSentence(w);
+    if (!c) return null;
+    const others = standIns(w, c).map((x) => x.f);
+    if (others.length < 2) return null;
+    const all = shuffle([c.mark, ...others], rand);
+    return {
+      kind: "fill",
+      before: c.s.ja.slice(0, c.at),
+      after: c.s.ja.slice(c.at + c.mark.length),
+      en: c.s.en,
+      options: all,
+      answer: all.indexOf(c.mark),
+      say: c.s.ja,
+      ...(withPicture && w.picture ? { picture: w.picture } : {}),
+    };
+  };
+  const wordFor = (w: BuiltWord): Exercise => gapOf(w, false) ?? meaningOf(w);
+  /** Wrong sentences for a word's sentence: the same sentence with other words in the word's place — or, while
+   * kana are being learned (no sentence is cut then), other sentences the student can read. */
+  const otherSentences = (w: BuiltWord, c: InSentence) => {
+    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
+    const before = c.s.ja.slice(0, c.at);
+    const after = c.s.ja.slice(c.at + c.mark.length);
+    return standIns(w, c).map((x) => before + x.f + after);
+  };
+  /** Hear the sentence; pick it among the same sentence with other words in the word's place. */
+  const hear = (w: BuiltWord): Exercise => {
+    const c = inSentence(w);
+    const others = c ? otherSentences(w, c) : [];
+    if (!c || others.length < 2) return meaningOf(w);
+    const all = shuffle([c.s.ja, ...others], rand);
+    return { kind: "listen", say: c.s.ja, options: all, answer: all.indexOf(c.s.ja), meaning: c.s.en };
+  };
+  /** The sentence and four known words' pictures: which one is the highlighted word? */
   const pictureOf = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
     const seenPics = new Set([w.picture]);
     const others = shuffle(known.filter((k) => k.picture && k.code !== w.code), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
+    const c = inSentence(w);
+    if (!c) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
+    return { kind: "picture", prompt: c.s.ja, mark: c.mark, say: c.s.ja, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
   };
-
-  /** "What is this?" with a picture and four Japanese words. */
-  const wordOfPicture = (w: BuiltWord): Exercise | null => {
-    if (!w.picture) return null;
-    const o = options(w.label, known.filter((k) => k.picture !== w.picture).map((k) => k.label));
-    if (o.options.length < 3) return null;
-    return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
-  };
-  /** "How do you read this?" for a word written in kanji. */
+  /** A picture and its sentence with the word missing: which word goes in? */
+  const wordOfPicture = (w: BuiltWord): Exercise | null => (w.picture ? gapOf(w, true) : null);
+  /** "How do you read the highlighted word?" for a word written in kanji, in its sentence. */
   const readingOf = (w: BuiltWord): Exercise | null => {
     if (gated) return null;
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
+    const c = inSentence(w, (x) => x.ja.includes(w.label));
+    if (!c || c.mark !== w.label) return null;
     const o = options(w.reading, known.filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
     if (o.options.length < 3) return null;
-    return { kind: "choice", label: "How do you read this?", prompt: w.label, promptJa: true, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };
+    return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };
   };
-  /** Type the word for its meaning (and picture). */
+  /** Type the word missing from its sentence (the English and a picture tell which). */
   const typeOf = (w: BuiltWord): Exercise | null => {
-    if (/[A-Za-z0-9０-９]/.test(w.label)) return null;
+    if (gated || w.label.includes("〜") || /[A-Za-z0-9０-９]/.test(w.label)) return null;
+    const c = inSentence(w);
+    if (!c) return null;
+    const reading = readingOfMark(w, c.mark);
     return {
       kind: "type",
-      prompt: w.meaning,
+      prompt: c.s.en,
+      before: c.s.ja.slice(0, c.at),
+      after: c.s.ja.slice(c.at + c.mark.length),
       ...(w.picture ? { picture: w.picture } : {}),
-      answers: [...new Set([w.label, w.reading])],
-      show: w.reading && w.reading !== w.label ? `${w.label}（${w.reading}）` : w.label,
-      say: w.label,
+      answers: [...new Set([c.mark, reading].filter((x): x is string => !!x))],
+      show: reading && reading !== c.mark ? `${c.mark}（${reading}）` : c.mark,
+      say: c.s.ja,
     };
   };
-  /** Type the word you hear (dictation). */
+  /** Hear the sentence and type the word missing from it. */
   const listenTypeOf = (w: BuiltWord): Exercise | null => {
     const t = typeOf(w);
     return t && t.kind === "type" ? { ...t, listen: true } : null;
+  };
+  /** The English of a sentence: pick its Japanese among the same sentence with other words in the word's place. */
+  const sentenceFor = (w: BuiltWord): Exercise => {
+    const c = inSentence(w);
+    const others = c ? otherSentences(w, c) : [];
+    if (!c || others.length < 2) return meaningOf(w);
+    const all = shuffle([c.s.ja, ...others], rand);
+    return { kind: "choice", label: "How do you say this?", prompt: c.s.en, promptJa: false, options: all, optionsJa: true, answer: all.indexOf(c.s.ja), sayAfter: c.s.ja };
   };
 
   /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). */
@@ -146,8 +289,10 @@ export function makeKit(ctx: KitContext) {
 
   /** "これは X です。" under a picture: true or not? (Once これ is known; half the time it names another word.) */
   const trueFalseOf = (w: BuiltWord): Exercise | null => {
-    if (!w.picture || !ctx.koreKnown) return null;
-    const others = known.filter((k) => k.picture && k.code !== w.code && k.picture !== w.picture && !k.label.includes("〜"));
+    // (これは X です names a thing: nouns only)
+    const isThing = (k: BuiltWord) => !k.pos || k.pos === "noun";
+    if (!w.picture || !ctx.koreKnown || !isThing(w)) return null;
+    const others = known.filter((k) => k.picture && isThing(k) && k.code !== w.code && k.picture !== w.picture && !k.label.includes("〜"));
     const named = rand() < 0.5 || !others.length ? w : others[Math.floor(rand() * others.length)];
     const statement = `これは${named.label}です。`;
     const yes = named === w;
@@ -158,6 +303,7 @@ export function makeKit(ctx: KitContext) {
       answer: yes,
       correct: yes ? `True — ${w.label} is “${w.meaning}”.` : `False — this is ${w.label} (${w.meaning}).`,
       say: statement,
+      mark: named.label,
     };
   };
   /** The same sentence with a wrong particle: tap it. */
@@ -257,6 +403,9 @@ export function makeKit(ctx: KitContext) {
 
   return {
     options,
+    only,
+    inSentence,
+    sentenceFor,
     meaningOf,
     wordFor,
     hear,

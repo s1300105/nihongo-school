@@ -2,7 +2,8 @@ import "server-only";
 import type { Session } from "@/lib/auth";
 import type { PlaceProgress } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
-import type { BuiltPlace } from "@/lib/syllabus/content";
+import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
+import { readableSentences } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
 import type { ScriptGateData } from "@/components/play/script";
@@ -94,20 +95,25 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   return { place, plays, glossary, gate, ...built };
 }
 
-/** The words a student has met in place lessons, for speed review: from the rank where they have met the most. */
-export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"] } | null> {
+/** The words a student has met in place lessons, for speed review: from the rank where they have met the most,
+ * with the sentences they can read (to ask the words in). */
+export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"]; sentences: BuiltSentence[] } | null> {
   const [{ data: content }, { data: seen }] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank)"),
+    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank, seq)"),
     s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).range(0, 9999),
   ]);
-  type Row = { content: BuiltPlace; syllabus_places: { rank: string } | { rank: string }[] };
+  type Row = { content: BuiltPlace; syllabus_places: { rank: string; seq: number } | { rank: string; seq: number }[] };
   const met = new Set((seen ?? []).map((x) => `${x.rank}|${x.code}`));
   const byRank = new Map<string, BuiltPlace["words"]>();
+  const placesOf = new Map<string, PlaceData[]>();
   for (const row of (content ?? []) as unknown as Row[]) {
-    const rank = (Array.isArray(row.syllabus_places) ? row.syllabus_places[0] : row.syllabus_places)?.rank;
-    if (!rank) continue;
-    for (const w of row.content.words ?? []) if (met.has(`${rank}|${w.code}`)) byRank.set(rank, [...(byRank.get(rank) ?? []), w]);
+    const pl = Array.isArray(row.syllabus_places) ? row.syllabus_places[0] : row.syllabus_places;
+    if (!pl?.rank) continue;
+    placesOf.set(pl.rank, [...(placesOf.get(pl.rank) ?? []), { seq: pl.seq, content: row.content }]);
+    for (const w of row.content.words ?? []) if (met.has(`${pl.rank}|${w.code}`)) byRank.set(pl.rank, [...(byRank.get(pl.rank) ?? []), w]);
   }
   const best = [...byRank.entries()].sort((a, b) => b[1].length - a[1].length)[0];
-  return best ? { rank: best[0], words: best[1] } : null;
+  if (!best) return null;
+  const metHere = new Set((seen ?? []).filter((x) => x.rank === best[0]).map((x) => x.code));
+  return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], metHere) };
 }

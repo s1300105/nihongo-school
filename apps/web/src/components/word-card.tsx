@@ -206,16 +206,33 @@ export function GlossaryProvider({ entries, children }: { entries: GlossEntry[];
 }
 
 /** Japanese text whose known words can be tapped (dotted underline). Plain text without a glossary around it. */
-export function Glossed({ text, className = "" }: { text: string; className?: string }) {
+export function Glossed({ text, className = "", mark }: { text: string; className?: string; mark?: string }) {
   const g = useContext(Glossary);
   const gate = useGate();
   const show = useShow();
+  const mixed = useShowMixed();
   const segs = useMemo(() => (g ? glossSegments(text, g.entries) : [{ text }]), [g, text]);
-  if (gate) return <span className={className}>{show(text)}</span>;
+  // The highlighted word (a new word, or the word asked about): from where it stands to its end.
+  const at = mark ? text.indexOf(mark) : -1;
+  if (gate) {
+    if (at < 0) return <span className={className}>{show(text)}</span>;
+    return (
+      <span className={className}>
+        {mixed(text.slice(0, at))}
+        <span className={MARK}>{mixed(mark!)}</span>
+        {mixed(text.slice(at + mark!.length))}
+      </span>
+    );
+  }
+  let pos = 0;
   return (
     <span className={className}>
-      {segs.map((s, i) =>
-        s.entry && g ? (
+      {segs.map((s, i) => {
+        const from = pos;
+        pos += s.text.length;
+        const marked = at >= 0 && from < at + mark!.length && pos > at;
+        const cls = marked ? MARK : "";
+        return s.entry && g ? (
           <button
             key={i}
             type="button"
@@ -223,14 +240,19 @@ export function Glossed({ text, className = "" }: { text: string; className?: st
               e.stopPropagation();
               g.open(s.entry!);
             }}
-            className="cursor-help rounded-sm underline decoration-emerald-500/60 decoration-dotted decoration-2 underline-offset-[5px] transition hover:bg-emerald-100/70"
+            className={`cursor-help rounded-sm underline decoration-emerald-500/60 decoration-dotted decoration-2 underline-offset-[5px] transition hover:bg-emerald-100/70 ${cls}`}
           >
             {s.text}
           </button>
         ) : (
-          <span key={i}>{s.text}</span>
-        ),
-      )}
+          <span key={i} className={cls}>
+            {s.text}
+          </span>
+        );
+      })}
     </span>
   );
 }
+
+/** How a highlighted word looks in its sentence. */
+const MARK = "rounded-md bg-amber-200/80 px-0.5 font-bold text-amber-950 decoration-amber-700/60";

@@ -84,7 +84,40 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
 }
 
 export function IntroView({ x }: { x: Extract<Exercise, { kind: "intro" }> }) {
-  const p = x.phrase;
+  return x.phrase.mark ? <NewWordInSentence p={x.phrase} /> : <PhraseCard p={x.phrase} />;
+}
+
+/** A new word, met in a sentence: the sentence with the word highlighted, and what the sentence means. The word's
+ * own meaning is a tap away (its card). */
+function NewWordInSentence({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }) {
+  useEffect(() => {
+    speak(p.exampleJa);
+  }, [p.exampleJa]);
+  return (
+    <div className="space-y-6">
+      <p className="inline-flex items-center gap-1.5 rounded-xl bg-violet-100 px-3 py-1 text-sm font-extrabold tracking-wide text-violet-700 uppercase">
+        <Sparkles className="size-4" aria-hidden /> New word
+      </p>
+      <div className="flex items-start gap-4 rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+        <SpeakButton text={p.exampleJa} />
+        <div className="min-w-0 flex-1 space-y-2">
+          <p className="jp text-3xl leading-snug sm:text-4xl">
+            <Glossed text={p.exampleJa} mark={p.mark} />
+          </p>
+          <p className="text-lg font-semibold text-stone-600">{p.exampleEn}</p>
+        </div>
+        {p.picture ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small static picture
+          <img src={p.picture} alt="" width={112} height={112} className="size-20 shrink-0 object-contain sm:size-24" />
+        ) : null}
+      </div>
+      <p className="text-sm font-semibold text-stone-400">Tap a word to see what it means.</p>
+    </div>
+  );
+}
+
+/** A phrase card (set lessons): the phrase, its reading and meaning, and an example. */
+function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }) {
   const show = useShow();
   const gate = useGate();
   useEffect(() => {
@@ -210,7 +243,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
           ) : null}
-          {x.prompt ? <span className={x.promptJa ? "jp text-2xl" : "text-xl"}>{x.promptJa ? show(x.prompt) : x.prompt}</span> : null}
+          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" /> : <span className="text-xl">{x.prompt}</span> : null}
         </span>
       </MascotSays>
       ) : null}
@@ -234,13 +267,19 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
     <div className="space-y-6">
       <Title>Fill in the gap</Title>
       <MascotSays action="think" size={92}>
-        <span className="block">
-          <span className="jp text-2xl !leading-[1.9]">
-            {x.before}
-            <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap || "\u00a0"}</span>
-            {x.after}
+        <span className="flex items-center gap-3">
+          {x.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element -- small static picture
+            <img src={x.picture} alt="" width={96} height={96} className="size-20 shrink-0 object-contain" />
+          ) : null}
+          <span className="block">
+            <span className="jp text-2xl !leading-[1.9]">
+              <Glossed text={x.before} />
+              <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap || "\u00a0"}</span>
+              <Glossed text={x.after} />
+            </span>
+            <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
           </span>
-          <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
         </span>
       </MascotSays>
       <div className="flex flex-wrap justify-center gap-3">
@@ -282,8 +321,28 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   }, []);
   return (
     <div className="space-y-6">
-      <Title>{x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
-      {x.listen ? (
+      <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
+      {x.before !== undefined ? (
+        <MascotSays action="think" size={92}>
+          <span className="flex items-center gap-3">
+            {x.listen ? <SpeakButton text={x.say} /> : null}
+            {x.picture ? (
+              // eslint-disable-next-line @next/next/no-img-element -- small static picture
+              <img src={x.picture} alt="" width={96} height={96} className="size-20 shrink-0 object-contain" />
+            ) : null}
+            <span className="block">
+              <span className="jp text-2xl !leading-[1.9]">
+                <Glossed text={x.before} />
+                <span className="mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 px-2 align-middle">
+                  {checked ? x.answers[0] : "\u00a0"}
+                </span>
+                <Glossed text={x.after ?? ""} />
+              </span>
+              {!x.listen || checked ? <span className="mt-1 block font-semibold text-stone-500">{x.prompt}</span> : null}
+            </span>
+          </span>
+        </MascotSays>
+      ) : x.listen ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
           <SpeakButton text={x.say} slow />
@@ -369,11 +428,11 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   }, [checked, x.options.length]);
   return (
     <div className="space-y-6">
-      <Title>Which one is this?</Title>
+      <Title>{x.mark ? "Which picture is the highlighted word?" : "Which one is this?"}</Title>
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />
-          <span className="jp text-2xl">{show(x.prompt)}</span>
+          <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" />
         </span>
       </MascotSays>
       <ul className="grid grid-cols-2 gap-3">
@@ -829,7 +888,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
         <img src={x.picture} alt="" width={160} height={160} className="size-32 object-contain sm:size-40" />
         <div className="flex items-center gap-3">
           <SpeakButton text={x.say} />
-          <span className="jp text-2xl">{show(x.statement)}</span>
+          <Glossed text={x.statement} mark={x.mark} className="jp text-2xl" />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">

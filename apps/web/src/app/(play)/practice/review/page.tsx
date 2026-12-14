@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { btn } from "@/components/game/ui";
+import { Mascot } from "@/components/mascot";
+import { Player } from "@/components/play/player";
+import { requireSession } from "@/lib/auth";
+import { loadReview } from "@/lib/server/review";
+import { finishMemoryReview } from "./actions";
+
+/** The memory review: what is due again, asked the way each item's memory calls for (docs/ゲームと学び方.md). */
+export default async function MemoryReviewPage() {
+  const s = await requireSession();
+  const review = await loadReview(s, Math.floor(Date.now() / 1000));
+  if (!review || !review.exercises.length) {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 p-6 text-center">
+        <Mascot action="think" size={170} />
+        <h1 className="text-2xl font-black">Nothing to review yet</h1>
+        <p className="max-w-sm font-bold text-stone-500">Words, grammar and kana from your lessons come back here when it is time.</p>
+        <Link href="/home" className={btn.green}>
+          Go to a lesson
+        </Link>
+      </div>
+    );
+  }
+  const homework: number[] = []; // Kappa's homework comes next
+  return (
+    <Player
+      exercises={review.exercises}
+      finish={finishMemoryReview.bind(null, review.rank, review.tested, homework)}
+      exitHref="/practice"
+      title="Review complete!"
+      glossary={review.glossary}
+      gate={review.gate}
+      notes={review.notes}
+    />
+  );
+}

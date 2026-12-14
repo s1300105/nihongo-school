@@ -48,6 +48,7 @@ export function Player({
   onGraded,
   glossary = [],
   gate = null,
+  notes,
 }: {
   exercises: Exercise[];
   finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
@@ -56,6 +57,7 @@ export function Player({
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
+  notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
 }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -276,6 +278,11 @@ export function Player({
                     <span className="jp">
                       <Shown text={result.correct} />
                     </span>
+                  </p>
+                ) : null}
+                {!result.right && notes?.[index] ? (
+                  <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
+                    <Shown text={notes[index]!} />
                   </p>
                 ) : null}
               </div>

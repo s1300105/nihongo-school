@@ -30,12 +30,12 @@ select public.complete_job((select id from public.jobs where dedupe_key = 'k2'))
 select is((select status from public.jobs where dedupe_key = 'k2'), 'done'::public.job_status, 'complete_job marks done');
 
 -- The token hook adds the user's roles.
-create temp table hooked as select tests.create_user('hooked', '{content_creator}') as id;
+create temp table hooked as select tests.create_user('hooked', '{admin}') as id;
 select is(
   (select public.custom_access_token_hook(jsonb_build_object(
      'user_id', (select id from hooked), 'claims', '{"sub":"x"}'::jsonb))
      -> 'claims' -> 'app_roles'),
-  '["student", "content_creator"]'::jsonb, 'token hook adds app_roles');
+  '["student", "admin"]'::jsonb, 'token hook adds app_roles');
 
 select * from finish();
 rollback;

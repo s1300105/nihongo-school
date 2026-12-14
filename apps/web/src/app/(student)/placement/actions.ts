@@ -12,7 +12,7 @@ export async function submitPlacement(answers: (number | null)[]) {
     .from("placement_tests")
     .insert({ student_id: s.userId, answers, score, suggested_level: level });
   if (error) throw new Error(error.message);
-  // The first result sets the level; later changes go through support (students.level is guarded).
+  // The first result sets the level; later an admin changes it (students.level is guarded).
   const admin = adminClient();
   await admin.from("students").update({ level }).eq("id", s.userId).is("level", null);
   redirect(`/placement?done=${level}`);

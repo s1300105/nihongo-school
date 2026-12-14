@@ -2,7 +2,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { canOpen, type Role, rolesFromClaims } from "@/lib/roles";
+import { isAdmin, type Role, rolesFromClaims } from "@/lib/roles";
 
 export type Session = {
   userId: string;
@@ -31,8 +31,9 @@ export async function requireSession(): Promise<Session> {
   return s;
 }
 
-export async function requireArea(area: string): Promise<Session> {
+/** The signed-in admin; anyone else goes home. */
+export async function requireAdmin(): Promise<Session> {
   const s = await requireSession();
-  if (!canOpen(area, s.roles)) redirect("/home");
+  if (!isAdmin(s.roles)) redirect("/home");
   return s;
 }

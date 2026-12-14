@@ -1,11 +1,11 @@
--- Item memory and memory reviews: read by the student (and support), never written by a student directly;
+-- Item memory and memory reviews: read by the student (and an admin), never written by a student directly;
 -- the review reward gives XP for the first three reviews of a day and cucumbers for fixed homework.
 begin;
 select plan(13);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
-insert into ids values ('a', tests.create_user('a')), ('b', tests.create_user('b')), ('s', tests.create_user('s', array['support']::public.app_role[]));
+insert into ids values ('a', tests.create_user('a')), ('b', tests.create_user('b')), ('s', tests.create_user('s', array['admin']::public.app_role[]));
 create function pg_temp.id(n text) returns uuid language sql stable as $$ select id from ids where name = n $$;
 
 insert into public.item_memory (student_id, rank, code, due_at, stability, reps)
@@ -29,7 +29,7 @@ select is((public.finish_memory_review('n5', 3, 4, 0, 0)->>'xp')::int, 4, 'the t
 select is((public.finish_memory_review('n5', 9, 9, 2, 2)->>'xp')::int, 0, 'the fourth gives nothing');
 
 select tests.login(pg_temp.id('s'));
-select is((select count(*)::int from public.item_memory), 2, 'support reads every student''s memory');
+select is((select count(*)::int from public.item_memory), 2, 'an admin reads every student''s memory');
 
 select * from finish();
 rollback;

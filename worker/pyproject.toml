@@ -1,20 +1,12 @@
 [project]
 name = "nihongo-worker"
 version = "0.1.0"
-description = "Background jobs: material generation, recordings, lesson analysis, reports"
+description = "Background jobs: notifications and data requests"
 requires-python = ">=3.12"
 dependencies = [
-  "anthropic>=0.70",
   "psycopg[binary,pool]>=3.2",
-  "jsonschema>=4.23",
   "httpx>=0.27",
-  "sudachipy>=0.6.9",
-  "sudachidict-core>=20250129",
-  "fsrs>=5.1",
 ]
-
-[project.optional-dependencies]
-pdf = ["playwright>=1.55"]
 
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.7"]

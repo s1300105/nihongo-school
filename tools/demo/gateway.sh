@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the demo gateway (a stand-in for Supabase and the Claude API) on port 54321.
+# Starts the demo gateway (a stand-in for Supabase) on port 54321.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"

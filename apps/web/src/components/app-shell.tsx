@@ -3,22 +3,14 @@
 import {
   BookA,
   ArrowLeftRight,
-  BookOpen,
-  ChartLine,
   Dumbbell,
   House,
-  Layers,
-  ListChecks,
   LogOut,
-  Route,
   type LucideIcon,
-  Search,
   Settings,
   ShoppingBag,
   Shield,
-  Trophy,
   UserRound,
-  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,19 +18,11 @@ import { usePathname } from "next/navigation";
 // Icons are named here because server layouts cannot pass components to a client component.
 const ICONS = {
   home: House,
-  roadmap: Route,
-  review: Layers,
-  progress: ChartLine,
   account: UserRound,
   practice: Dumbbell,
   leagues: Shield,
   shop: ShoppingBag,
   words: BookA,
-  studio: BookOpen,
-  levels: Search,
-  syllabus: ListChecks,
-  ranks: Trophy,
-  support: Users,
   admin: Settings,
   switch: ArrowLeftRight,
 } satisfies Record<string, LucideIcon>;

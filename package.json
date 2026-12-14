@@ -6,7 +6,6 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "schemas:gen": "pnpm --filter @nihongo/schemas gen"
+    "test": "pnpm -r test"
   }
 }

@@ -1,6 +1,6 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
-import { isStaff } from "@/lib/roles";
+import { isAdmin } from "@/lib/roles";
 import { currentPlace, placeStops, type PlaceProgress } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
@@ -11,12 +11,12 @@ import type { ScriptGateData } from "@/components/play/script";
 
 type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
 
-/** Every syllabus place of a rank with the student's finished lessons there. */
-export async function loadPlaceProgress(s: Session, rank: string): Promise<PlaceProgress[]> {
+/** Every syllabus place of a rank with the student's finished lessons there (another student's, for an admin). */
+export async function loadPlaceProgress(s: Session, rank: string, studentId = s.userId): Promise<PlaceProgress[]> {
   const [{ data: places }, { data: content }, { data: runs }] = await Promise.all([
     s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map)").eq("rank", rank).order("seq"),
     s.supabase.from("syllabus_content").select("place_id"),
-    s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", s.userId).not("finished_at", "is", null),
+    s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", studentId).not("finished_at", "is", null),
   ]);
   const made = new Set((content ?? []).map((c) => c.place_id));
   return ((places ?? []) as unknown as PlaceRow[]).map((p) => ({
@@ -119,10 +119,10 @@ export async function loadMetWords(s: Session): Promise<{ rank: string; words: B
   return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], metHere) };
 }
 
-/** Whether the student may play this lesson of a place now: staff always; a student once it is unlocked (every
+/** Whether the student may play this lesson of a place now: an admin always; a student once it is unlocked (every
  * place before it finished, and the lessons before it in the place). Replays of finished lessons stay open. */
 export async function mayPlayPlace(s: Session, placeId: string, lesson: 1 | 2 | 3): Promise<boolean> {
-  if (isStaff(s.roles)) return true;
+  if (isAdmin(s.roles)) return true;
   const { data: row } = await s.supabase.from("syllabus_places").select("rank").eq("id", placeId).maybeSingle();
   if (!row) return false;
   const progress = await loadPlaceProgress(s, row.rank as string);

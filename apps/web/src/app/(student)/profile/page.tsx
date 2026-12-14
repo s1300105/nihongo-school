@@ -18,7 +18,7 @@ export default async function Profile() {
     s.supabase.from("profiles").select("display_name, created_at").eq("id", s.userId).single(),
     s.supabase.from("students").select("level").eq("id", s.userId).single(),
     s.supabase.rpc("my_achievements"),
-    s.supabase.from("lesson_runs").select("id", { count: "exact", head: true }).eq("student_id", s.userId).not("finished_at", "is", null),
+    s.supabase.from("place_runs").select("id", { count: "exact", head: true }).eq("student_id", s.userId).not("finished_at", "is", null),
   ]);
   const name = profile?.display_name || "Learner";
   const tier = tierOf(g.league_tier);

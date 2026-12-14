@@ -1,11 +1,10 @@
 import type { CharacterId } from "@/lib/mascot";
-import type { LessonStatus, PathUnit } from "@/lib/path";
 
 /**
  * The towns of each region of the journey (docs/旅の構成.md), in order. A town with a `map` has its 3D map
  * built (tools/world/<map>.json → public/world/<map>/); the others are still to come. `at` is where the town
- * sits on the region's 2D overview (a 1000 × 560 drawing); `places` how many places (units) it holds, the
- * rank's units filling the towns in order. Names are working names.
+ * sits on the region's 2D overview (a 1000 × 560 drawing); `places` how many places it holds. Names are working
+ * names.
  */
 export type JourneyTown = {
   number: number;
@@ -32,12 +31,15 @@ export const N5_GATE = { name: "Spring Gate", at: [935, 80] as [number, number] 
 
 export const townOfMap = (map: string) => N5_TOWNS.find((t) => t.map === map);
 
-/** How many lessons each place holds (for now): the rank's lessons fill the places three by three, in order. */
+/** How many lessons each place holds. */
 export const LESSONS_PER_PLACE = 3;
 
-/** What a place on the town map holds: three of the rank's lessons in order, with how far along they are,
- * and the talks of the units whose last lesson is here. soon: no lesson made for it yet (a place you may
- * visit, with nothing to play). `next` is the lesson to start on arriving: its first not done, else its first. */
+/** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
+export type LessonStatus = "done" | "current" | "open" | "locked";
+
+/** What a place on the town map holds: its three lessons, with how far along they are. soon: no lesson made for it
+ * yet (a place you may visit, with nothing to play). `next` is the lesson to start on arriving: its first not done,
+ * else its first. */
 export type StopLesson = {
   title: string;
   unit: string;
@@ -46,71 +48,12 @@ export type StopLesson = {
   href: string | null;
   replay: boolean;
 };
-export type StopTalk = { unitId: string; unit: string; state: "locked" | "ready" | "done" };
 export type Stop = {
   name?: string; // the place's name when it is not the map's (a syllabus place's scene)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
-  talks: StopTalk[];
   next: string | null;
 };
-
-/**
- * The places of a town, from the rank's path: three lessons each, from where the towns before it end.
- * `fill` (the trial): a slot with no lesson made yet takes one of the lessons that are, in turn, so every
- * place has three to try; as lessons are made they take their own slots.
- */
-export function townStops(units: PathUnit[], town: JourneyTown, opts: { towns?: JourneyTown[]; fill?: boolean } = {}): Stop[] {
-  const towns = opts.towns ?? N5_TOWNS;
-  const all = units.flatMap((u) => u.items.map((x, k) => ({ u, x, last: k === u.items.length - 1 })));
-  const made = all.filter((m) => m.x.set && m.x.status !== "locked");
-  const from = towns.filter((t) => t.number < town.number).reduce((n, t) => n + t.places, 0);
-  return Array.from({ length: town.places }, (_, i) => {
-    const start = (from + i) * LESSONS_PER_PLACE;
-    const own = all.slice(start, start + LESSONS_PER_PLACE);
-    const mine = Array.from({ length: opts.fill && made.length ? LESSONS_PER_PLACE : own.length }, (_, j) => {
-      const real = own[j];
-      if (real?.x.set || !opts.fill || !made.length) return real;
-      return { ...made[(start + j) % made.length], last: false }; // a stand-in, played again here
-    }).filter((m): m is (typeof all)[number] => !!m);
-    const lessons: StopLesson[] = mine.map(({ u, x }) => ({
-      title: x.set?.title ?? "Coming soon",
-      unit: `Unit ${u.position} · ${u.title}`,
-      status: x.status,
-      parts: x.parts,
-      replay: x.status === "done",
-      href: x.set && x.status !== "locked" ? `/lesson/${x.set.code}?part=${x.nextPart}` : null,
-    }));
-    const talks = own
-      .filter((m) => m.last && m.u.items.some((x) => x.set)) // (a unit with no lessons made has nothing to talk about yet)
-      .map(({ u }) => ({ unitId: u.id, unit: `Unit ${u.position} · ${u.title}`, state: u.talk.state }));
-    const playable = mine.filter((m) => m.x.set);
-    const state: Stop["state"] = !playable.length
-      ? "soon"
-      : playable.every((m) => m.x.status === "done") // (lessons not made yet do not count)
-        ? "done"
-        : playable.some((m) => m.x.status === "current")
-          ? "current"
-          : playable.some((m) => m.x.status === "open")
-            ? "open"
-            : "locked";
-    const ready = lessons.filter((x) => x.href);
-    const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-    return { state, lessons, talks, next };
-  });
-}
-
-/** The town where the rank's path is now: the one holding its current lesson (else the first). */
-export function currentTown(units: PathUnit[], towns = N5_TOWNS) {
-  const all = units.flatMap((u) => u.items);
-  const at = Math.floor(all.findIndex((x) => x.status === "current") / LESSONS_PER_PLACE);
-  let from = 0;
-  for (const t of towns) {
-    if (at >= from && at < from + t.places) return t;
-    from += t.places;
-  }
-  return towns[0];
-}
 
 /** A syllabus place with how far the student is: which of its three lessons they have finished. */
 export type PlaceProgress = { id: string; seq: number; town: number; number: number; name: string; hasContent: boolean; done: number[] };
@@ -122,7 +65,7 @@ export const currentPlace = (places: PlaceProgress[]) =>
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, played in order. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
- * `openAll` (the trial) opens every place and lesson that has content.
+ * `openAll` (an admin) opens every place and lesson that has content.
  */
 export function placeStops(places: PlaceProgress[], current: PlaceProgress | null, opts: { openAll?: boolean } = {}): Stop[] {
   return [...places]
@@ -164,6 +107,6 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
                 : "open";
       const ready = lessons.filter((x) => x.href);
       const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-      return { name: p.name, state, lessons, talks: [], next };
+      return { name: p.name, state, lessons, next };
     });
 }

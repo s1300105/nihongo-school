@@ -15,6 +15,7 @@
 | `supabase/tests/` | アクセス制限のテスト | SQL |
 | `content/syllabus/` | ランクごとの教える語彙と文法の一覧（`n5/vocab.csv`・`grammar.csv`）。`python3 -I tools/syllabus/build_n5.py` で作る。町とマスへの割り当ては `n5/places.txt`（`python3 -I tools/syllabus/check_n5.py --write` で検査し、`docs/N5_シラバス.md` を作る）。データベースへは `python3 -I tools/syllabus/syllabus_sql.py` の SQL で入れる。方針は `docs/教材の構成.md` | CSV・Python |
 | `tools/demo/` | 手元のデモ（偽のデータとSupabaseの代役）。使い方は `tools/demo/README.md` | Shell・JS |
+| `tools/movies/` | 町と町のあいだの動画（mp4）を変換して `apps/web/public/movies/` に置く `prepare.sh`。一覧は `apps/web/src/lib/movies.ts`、決まりは `docs/町の移動の動画.md` | Shell |
 
 ## コマンド
 

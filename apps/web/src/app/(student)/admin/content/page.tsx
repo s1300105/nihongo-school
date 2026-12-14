@@ -1,7 +1,8 @@
-import { ChevronRight, Image as ImageIcon } from "lucide-react";
+import { ChevronRight, Film, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
 import { requireAdmin } from "@/lib/auth";
+import { townMovie } from "@/lib/movies";
 import { loadContentOverview } from "@/lib/server/admin-pages";
 
 /** N5's towns and places: which have their lessons written, and what each holds. */
@@ -10,9 +11,10 @@ export default async function AdminContent() {
   const towns = await loadContentOverview(s);
   return (
     <div className="space-y-6">
-      <p className="text-sm font-bold text-stone-500">場所を開くと、教材の中身、問題の見本（作り直しも）、音声の確認ができます。レッスンはそこから実際に遊べます。</p>
+      <p className="text-sm font-bold text-stone-500">場所を開くと、教材の中身、問題の見本（作り直しも）、音声の確認ができます。レッスンはそこから実際に遊べます。町と町のあいだの動画も、町ごとに再生できます。</p>
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
+        const movie = t.number > 1 ? townMovie(t.number) : undefined;
         return (
           <Tile key={t.number} className="p-0">
             <div className="flex items-center justify-between border-b-2 border-stone-100 px-5 py-3">
@@ -23,6 +25,18 @@ export default async function AdminContent() {
                 {made}/{t.places.length} か所{t.map ? "" : "・地図はまだ"}
               </span>
             </div>
+            {t.number > 1 ? (
+              // The clip of the trip from the town before (docs/町の移動の動画.md).
+              <details className="group border-b-2 border-stone-100 px-5 py-2.5 text-sm">
+                <summary className={`flex cursor-pointer list-none items-center gap-2 font-extrabold ${movie ? "text-stone-700" : "text-stone-400"}`}>
+                  <Film className="size-4" aria-hidden />
+                  町{t.number - 1}から来るときの動画：{movie ? "あり（押すと再生）" : "なし（届いたら入れる）"}
+                </summary>
+                {movie ? (
+                  <video src={movie.src} poster={movie.poster} controls playsInline preload="none" className="mt-3 aspect-video w-full max-w-xl rounded-2xl bg-black" />
+                ) : null}
+              </details>
+            ) : null}
             <ul className="divide-y divide-stone-100">
               {t.places.map((p) => (
                 <li key={p.id}>

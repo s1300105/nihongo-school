@@ -1,12 +1,17 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import { buildPath, type PathSet, type PathUnitInfo } from "@/lib/path";
+import { isStaff } from "@/lib/roles";
 
 /**
- * For the trial: while the development account switcher is on (DEV_SWITCH=1), every lesson, talk and place on
- * the journey can be visited, whatever has been done. It goes when the switcher goes, before launch.
+ * For the trial: while the development account switcher is on (DEV_SWITCH=1), every rank is shown the N5 journey
+ * (only N5's towns are built). It goes when the switcher goes, before launch.
  */
-export const OPEN_ALL = process.env.DEV_SWITCH === "1";
+export const TRIAL = process.env.DEV_SWITCH === "1";
+
+/** Staff (admin, editors, support…) can visit every town, place and lesson at once, to check them. Students unlock
+ * them in order, by finishing what comes before. */
+export const openAllFor = (s: Session) => isStaff(s.roles);
 
 /** The signed-in student's path through a rank: every unit, lesson and talk, with their progress. */
 export async function loadPath(s: Session, opts: { rank: string }) {
@@ -26,6 +31,6 @@ export async function loadPath(s: Session, opts: { rank: string }) {
     units: (units ?? []) as PathUnitInfo[],
     sets: (sets ?? []) as PathSet[],
     progress: { parts, talks: new Set((talks ?? []).map((t) => t.unit_id as string)) },
-    openAll: OPEN_ALL,
+    openAll: openAllFor(s),
   });
 }

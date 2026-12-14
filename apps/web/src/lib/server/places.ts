@@ -1,6 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
-import type { PlaceProgress } from "@/lib/journey";
+import { isStaff } from "@/lib/roles";
+import { currentPlace, placeStops, type PlaceProgress } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { readableSentences } from "@/lib/lesson/review";
@@ -116,4 +117,18 @@ export async function loadMetWords(s: Session): Promise<{ rank: string; words: B
   if (!best) return null;
   const metHere = new Set((seen ?? []).filter((x) => x.rank === best[0]).map((x) => x.code));
   return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], metHere) };
+}
+
+/** Whether the student may play this lesson of a place now: staff always; a student once it is unlocked (every
+ * place before it finished, and the lessons before it in the place). Replays of finished lessons stay open. */
+export async function mayPlayPlace(s: Session, placeId: string, lesson: 1 | 2 | 3): Promise<boolean> {
+  if (isStaff(s.roles)) return true;
+  const { data: row } = await s.supabase.from("syllabus_places").select("rank").eq("id", placeId).maybeSingle();
+  if (!row) return false;
+  const progress = await loadPlaceProgress(s, row.rank as string);
+  const place = progress.find((p) => p.id === placeId);
+  if (!place) return false;
+  const stops = placeStops(progress.filter((p) => p.town === place.town), currentPlace(progress));
+  const stop = stops[[...progress.filter((p) => p.town === place.town)].sort((a, b) => a.number - b.number).findIndex((p) => p.id === placeId)];
+  return !!stop && stop.lessons[lesson - 1]?.status !== "locked";
 }

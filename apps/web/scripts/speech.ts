@@ -13,6 +13,9 @@
  * loudness); it is stored under the default voice's name, so the player finds it as before. Needs ffmpeg.
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --letters   # make every letter again (after a change here)
  *
+ * The kappa's lines (voice aoi) are read at rate -10%, as in its videos (docs/河童アニメーション_受け渡し.md).
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --kappa     # make every kappa line again
+ *
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
  * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
  *
@@ -43,6 +46,7 @@ const outDir = flag("--out");
 const fromDir = flag("--from");
 const lessonsOnly = argv.includes("--lessons-only");
 const lettersOnly = argv.includes("--letters");
+const kappaOnly = argv.includes("--kappa");
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
@@ -77,10 +81,16 @@ const ssml = (l: SpeechLine) =>
   fixOf(l)?.ssml !== undefined
     ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${fixOf(l)!.ssml}</voice></speak>`
     : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
-const plainSsml = (l: SpeechLine) =>
-  `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${isLetter(l) ? LETTER_VOICE : VOICES[l.voice]}">` +
-  (l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`) +
-  `</voice></speak>`;
+/** The kappa (voice aoi) speaks a little slower, as in its videos (docs/河童アニメーション_受け渡し.md). */
+const KAPPA_RATE = "-10%";
+const plainSsml = (l: SpeechLine) => {
+  const body = l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`;
+  return (
+    `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${isLetter(l) ? LETTER_VOICE : VOICES[l.voice]}">` +
+    (l.voice === "aoi" ? `<prosody rate="${KAPPA_RATE}">${body}</prosody>` : body) +
+    `</voice></speak>`
+  );
+};
 
 async function synthesize(l: SpeechLine): Promise<Buffer> {
   for (let attempt = 1; ; attempt++) {
@@ -153,7 +163,7 @@ async function main() {
   const lessonLines = speechLines(built);
   const known = new Set(lessonLines.map((l) => `${l.voice}|${l.text}`));
   const all = [...lessonLines, ...words.filter((l) => !known.has(`${l.voice}|${l.text}`))];
-  const lines = lettersOnly ? all.filter(isLetter) : all;
+  const lines = lettersOnly ? all.filter(isLetter) : kappaOnly ? all.filter((l) => l.voice === "aoi") : all;
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
   if (dry) {
@@ -168,7 +178,7 @@ async function main() {
   }
   const unused = Object.keys(fixes).filter((t) => !lines.some((l) => l.text === t));
   if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
-  const todo = lettersOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
+  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

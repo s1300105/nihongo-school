@@ -22,7 +22,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const { talk, town: townParam, arrive } = await searchParams;
   const s = await requireSession();
   const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
-  if (!student?.level) {
+  // Staff need no placement: without a level of their own they see N5's journey, every place open.
+  const openAll = openAllFor(s);
+  const level = student?.level ?? (openAll ? "n5" : null);
+  if (!level) {
     return (
       <div className="flex flex-col items-center gap-6 py-10 text-center">
         <Mascot action="wave" once size={190} />
@@ -38,7 +41,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   }
 
   const [units, rank, { g }, { data: league }] = await Promise.all([
-    loadPath(s, { rank: student.level }),
+    loadPath(s, { rank: level }),
     loadRankProgress(s),
     loadGame(s),
     s.supabase.rpc("my_league"),
@@ -56,8 +59,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   // the rank's units, until their places are written.
   // Staff can go anywhere at once (to check everything); a student unlocks the next place, and the next town, by
   // finishing what comes before.
-  const openAll = openAllFor(s);
-  const onJourney = student.level === "n5" || TRIAL || openAll;
+  const onJourney = level === "n5" || TRIAL || openAll;
   const progress = onJourney ? await loadPlaceProgress(s, "n5") : [];
   const nowPlace = currentPlace(progress);
   const here = onJourney ? ((nowPlace && N5_TOWNS.find((t) => t.number === nowPlace.town)) ?? currentTown(units)) : null;

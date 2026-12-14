@@ -100,10 +100,8 @@ describe("buildPlaceLesson", () => {
     for (const e of pics) {
       if (e.kind !== "picture") continue;
       expect(new Set(e.options).size).toBe(4);
-      // The word is asked in a sentence, highlighted there.
-      expect(e.mark && e.prompt.includes(e.mark)).toBeTruthy();
-      expect(e.prompt.length).toBeGreaterThan(e.mark!.length);
-      const word = teaHouse.content.words.concat(market.flatMap((p) => p.content.words)).find((w) => w.label === e.mark)!;
+      // Pictures go with single words.
+      const word = teaHouse.content.words.concat(market.flatMap((p) => p.content.words)).find((w) => w.label === e.prompt)!;
       expect(e.options[e.answer]).toBe(word.picture);
     }
     const intro = exercises.find((e) => e.kind === "intro");
@@ -180,7 +178,7 @@ describe("buildPlaceLesson", () => {
     }
   });
 
-  it("never asks a word on its own: new words come in a sentence, highlighted, and are asked in sentences", () => {
+  it("asks words in sentences (pictures and pairs aside): new words come in a sentence, highlighted", () => {
     for (const lesson of [1, 2, 3] as const) {
       const xs = late(lesson, 5);
       const labels = new Set(market.flatMap((p) => p.content.words.map((w) => w.label)));
@@ -189,9 +187,10 @@ describe("buildPlaceLesson", () => {
           expect(e.phrase.mark && e.phrase.exampleJa.includes(e.phrase.mark)).toBeTruthy();
         }
         if (e.kind === "choice" && e.promptJa) expect(labels.has(e.prompt)).toBe(false);
-        if (e.kind === "picture") expect(labels.has(e.prompt)).toBe(false);
         if (e.kind === "listen") expect(e.options.every((o) => !labels.has(o))).toBe(true);
-        if (e.kind === "match" || e.kind === "memory") expect(e.pairs.every((p) => !labels.has(p.ja))).toBe(true);
+        // (pictures, and matching pairs, are single words)
+        if (e.kind === "picture") expect(labels.has(e.prompt)).toBe(true);
+        if (e.kind === "match" || e.kind === "memory") expect(e.pairs.every((p) => labels.has(p.ja))).toBe(true);
         if (e.kind === "type") expect(e.before).toBeDefined();
         if (e.kind === "say") expect(e.unit).toBe("sentence");
       }

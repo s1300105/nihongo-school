@@ -224,14 +224,27 @@ export function Glossed({ text, className = "", mark }: { text: string; classNam
       </span>
     );
   }
+  // Each piece of text, with exactly the highlighted characters marked (a piece may hold more than the word: words
+  // that cannot be tapped stay in one plain piece).
   let pos = 0;
+  const marked = (t: string, from: number) => {
+    if (at < 0) return t;
+    const a = Math.max(0, at - from);
+    const b = Math.min(t.length, at + mark!.length - from);
+    if (b <= 0 || a >= t.length) return t;
+    return (
+      <>
+        {t.slice(0, a)}
+        <span className={MARK}>{t.slice(a, b)}</span>
+        {t.slice(b)}
+      </>
+    );
+  };
   return (
     <span className={className}>
       {segs.map((s, i) => {
         const from = pos;
         pos += s.text.length;
-        const marked = at >= 0 && from < at + mark!.length && pos > at;
-        const cls = marked ? MARK : "";
         return s.entry && g ? (
           <button
             key={i}
@@ -240,14 +253,12 @@ export function Glossed({ text, className = "", mark }: { text: string; classNam
               e.stopPropagation();
               g.open(s.entry!);
             }}
-            className={`cursor-help rounded-sm underline decoration-emerald-500/60 decoration-dotted decoration-2 underline-offset-[5px] transition hover:bg-emerald-100/70 ${cls}`}
+            className="cursor-help rounded-sm underline decoration-emerald-500/60 decoration-dotted decoration-2 underline-offset-[5px] transition hover:bg-emerald-100/70"
           >
-            {s.text}
+            {marked(s.text, from)}
           </button>
         ) : (
-          <span key={i} className={cls}>
-            {s.text}
-          </span>
+          <span key={i}>{marked(s.text, from)}</span>
         );
       })}
     </span>

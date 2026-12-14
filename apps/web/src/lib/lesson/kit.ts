@@ -207,19 +207,22 @@ export function makeKit(ctx: KitContext) {
     const all = shuffle([c.s.ja, ...others], rand);
     return { kind: "listen", say: c.s.ja, options: all, answer: all.indexOf(c.s.ja), meaning: c.s.en };
   };
-  /** The sentence and four known words' pictures: which one is the highlighted word? */
+  /** "Which one is X?" with three other known words' pictures (pictures go with single words). */
   const pictureOf = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
     const seenPics = new Set([w.picture]);
     const others = shuffle(known.filter((k) => k.picture && k.code !== w.code), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
-    const c = inSentence(w);
-    if (!c) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: c.s.ja, mark: c.mark, say: c.s.ja, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
+    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
   };
-  /** A picture and its sentence with the word missing: which word goes in? */
-  const wordOfPicture = (w: BuiltWord): Exercise | null => (w.picture ? gapOf(w, true) : null);
+  /** "What is this?" with a picture and four Japanese words. */
+  const wordOfPicture = (w: BuiltWord): Exercise | null => {
+    if (!w.picture) return null;
+    const o = options(w.label, known.filter((k) => k.picture !== w.picture).map((k) => k.label));
+    if (o.options.length < 3) return null;
+    return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
+  };
   /** "How do you read the highlighted word?" for a word written in kanji, in its sentence. */
   const readingOf = (w: BuiltWord): Exercise | null => {
     if (gated) return null;

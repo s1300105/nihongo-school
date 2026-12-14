@@ -95,7 +95,7 @@ describe("buildReview", () => {
     expect([...weak.get("word")!].every((k) => ["choice:What does this mean?", "picture", "listen"].includes(k))).toBe(true);
     expect([...(weak.get("grammar") ?? [])].every((k) => k === "choice:What does this mean?")).toBe(true);
     const mid = kinds("mid");
-    expect([...mid.get("word")!].every((k) => ["choice:How do you say this?", "choice:What is this?", "choice:How do you read this?", "truefalse"].includes(k))).toBe(true);
+    expect([...mid.get("word")!].every((k) => ["fill", "choice:How do you read the highlighted word?", "truefalse", "choice:What does this mean?"].includes(k))).toBe(true);
     expect([...(mid.get("grammar") ?? [])].every((k) => ["fill", "build"].includes(k))).toBe(true);
     const strong = kinds("strong");
     expect(strong.get("word")!.has("type")).toBe(true);
@@ -162,7 +162,8 @@ describe("buildReview", () => {
     for (let seed = 1; seed <= 8; seed++) {
       const r = review("mid", seed, true);
       expect(r.exercises.some((x) => x.kind === "fill" || x.kind === "spot" || x.kind === "fix")).toBe(false);
-      expect(r.exercises.some((x) => x.kind === "choice" && x.label === "How do you read this?")).toBe(false);
+      expect(r.exercises.some((x) => x.kind === "choice" && x.label === "How do you read the highlighted word?")).toBe(false);
+      expect(r.exercises.some((x) => x.kind === "type" && x.before !== undefined)).toBe(false);
     }
   });
 });

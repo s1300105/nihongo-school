@@ -42,7 +42,7 @@ function textsOf(x: Exercise): Seen[] {
       // (a kana word to read is a reading drill: its meaning comes with the answer)
       if (x.promptJa && !(x.label === "How do you read this?" && !/[\u4e00-\u9fff]/.test(x.prompt))) add(x.prompt, `choice “${x.label}”: prompt`);
       // (readings are kana spellings of taught words: tagged alone they are misread, so they are left out)
-      if (x.optionsJa && x.label !== "How do you read this?") for (const o of x.options) add(o, `choice “${x.label}”: option`);
+      if (x.optionsJa && !x.label.startsWith("How do you read")) for (const o of x.options) add(o, `choice “${x.label}”: option`);
       break;
     case "listen":
       for (const o of x.options) add(o, "listen: option");
@@ -59,7 +59,8 @@ function textsOf(x: Exercise): Seen[] {
       // (options are particles or words of taught sentences)
       break;
     case "type":
-      add(x.answers[0], "type: answer");
+      // (a word typed into its sentence: the sentence is what the student reads)
+      add(x.before !== undefined ? `${x.before}${x.answers[0]}${x.after ?? ""}` : x.answers[0], "type: answer");
       break;
     case "spot":
       add(x.say, "spot: sentence");

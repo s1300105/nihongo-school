@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { RewardScreens } from "@/components/play/reward";
+import { Glossed } from "@/components/word-card";
 import { play, preloadSounds, speak } from "@/components/play/sound";
 import type { Reward } from "@/lib/game";
 import { SPEED_SECONDS, type SpeedQuestion } from "@/lib/lesson/speed";
@@ -198,7 +199,15 @@ export function SpeedRound({
                 // eslint-disable-next-line @next/next/no-img-element -- small static picture
                 <img src={q.picture} alt="" width={112} height={112} className="size-24 object-contain" />
               ) : null}
-              {q.prompt ? <p className={q.promptJa ? "jp text-4xl font-bold" : "text-2xl font-extrabold"}>{q.prompt}</p> : null}
+              {q.prompt ? (
+                q.promptJa ? (
+                  <p className="jp text-3xl font-bold leading-snug">
+                    <Glossed text={q.prompt} mark={q.mark} />
+                  </p>
+                ) : (
+                  <p className="text-2xl font-extrabold">{q.prompt}</p>
+                )
+              ) : null}
             </div>
             <div className="grid grid-cols-2 gap-3">
               {q.options.map((o, k) => (

@@ -112,7 +112,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     gated,
     koreKnown,
   });
-  const { options, meaningOf, wordFor, hear, pictureOf, wordOfPicture, readingOf, typeOf, listenTypeOf, fillOf, trueFalseOf, spotOf, oddOneOut, sentenceForPicture, build } = kit;
+  const { options, meaningOf, wordFor, hear, pictureOf, wordOfPicture, readingOf, typeOf, listenTypeOf, fillOf, trueFalseOf, spotOf, sentenceForPicture, build } = kit;
 
   /** Harder the more often the word has been met: recognise it, then pick it from its meaning or sound, then
    * write it. Words to know only are never asked to be written. */
@@ -203,20 +203,21 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     add(askWord(w, i + lesson), [w.code]);
     meet([w.code]);
   });
-  if (lesson >= 2) {
-    const odd = oddOneOut();
-    if (odd) add(odd.x, odd.words.map((w) => w.code));
-  }
 
-  // 2. New words, one at a time, each practised before the next comes: shown (a replay skips the card), asked
-  // two ways, read in a sentence that uses only what is known by then, and the word before it asked again.
+  // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a
+  // replay skips the card), asked two ways, read in another sentence, and the word before it asked again. Every
+  // sentence uses only what is known by then.
   const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
   const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
   const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
   const inContext: BuiltSentence[] = [];
+  kit.only((x) => x.words.every((c) => knownNow.has(c)) && x.grammar.every((alts) => alts.some((c) => knownNow.has(c))));
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
-    if (firstTime) add({ kind: "intro", phrase: phrase(w, i) });
+    if (firstTime) {
+      const c = kit.inSentence(w);
+      add({ kind: "intro", phrase: { ...phrase(w, i), ...(c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : {}) } });
+    }
     add(pictureOf(w) ?? meaningOf(w), [w.code]);
     // Many new words at once (a long list): words to know only are asked once, and fewer looks back.
     const many = fresh.length > 5;
@@ -245,6 +246,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       meet([before.code]);
     }
   });
+  kit.only(null);
 
   // 3. Grammar introduced in this lesson.
   for (const g of here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson)) {
@@ -252,31 +254,24 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     meet([g.code]);
   }
 
-  // 4. Match: this lesson's new words, or this place's words that need meeting most.
-  // (each word and each meaning once: a match finds pairs by them)
-  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code)))
-    .filter((w, i, all) => all.findIndex((o) => o.meaning === w.meaning || o.label === w.label) === i)
+  // 4. Match: sentences with this lesson's new words (or with this place's words that need meeting most), each
+  // with its English. (each sentence and each meaning once: a match finds pairs by them)
+  const matchWords = fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code));
+  const toMatch = matchWords
+    .flatMap((w) => {
+      const c = kit.inSentence(w);
+      return c ? [{ w, ja: c.s.ja, en: c.s.en }] : [];
+    })
+    .filter((x, i, all) => all.findIndex((o) => o.ja === x.ja || o.en === x.en) === i)
     .slice(0, 4);
   if (toMatch.length >= 2) {
     // Lesson 3 turns it into a memory game (cards face down).
     add(
       lesson === 3 && toMatch.length >= 3
-        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, ...(w.picture ? { picture: w.picture } : {}) })) }
-        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning })) },
+        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((x) => ({ ja: x.ja, en: x.en, ...(x.w.picture ? { picture: x.w.picture } : {}) })) }
+        : { kind: "match", pairs: shuffle(toMatch, rand).map((x) => ({ ja: x.ja, en: x.en })) },
     );
-    meet(toMatch.map((w) => w.code));
-  }
-  // Say five words aloud in a row: this lesson's new words, then the words most in need of meeting.
-  const sayWords = [...fresh, ...known.filter((k) => !fresh.includes(k)).sort((a, b) => need(b.code) * weight(b.code) - need(a.code) * weight(a.code))]
-    .filter((w) => !w.label.includes("〜"))
-    .slice(0, 5);
-  if (sayWords.length >= 3) {
-    add({
-      kind: "say",
-      unit: "word",
-      items: sayWords.map((w) => ({ text: w.label, en: w.meaning, answers: [...new Set([w.label, w.reading].filter(Boolean))], ...(w.picture ? { picture: w.picture } : {}) })),
-    });
-    meet(sayWords.map((w) => w.code));
+    meet(toMatch.map((x) => x.w.code));
   }
 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
@@ -313,11 +308,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     else if (turn === 5) add(fillOf(s, "word") ?? spotOf(s) ?? build(s, false), codesOf(s));
     else add(build(s, false), codesOf(s));
   });
-  // Say three sentences aloud: the new words' sentences, then the ones just practised (lessons 1 and 2).
-  if (lesson !== 3) {
-    const toSay = [...new Set([...inContext, ...chosen])].slice(0, 3);
-    if (toSay.length >= 2) add({ kind: "say", unit: "sentence", items: toSay.map((x) => ({ text: x.ja, en: x.en, answers: [x.ja, ...x.accepted] })) });
-  }
+  // Say four sentences aloud in a row: the new words' sentences, then the ones just practised.
+  const toSay = [...new Set([...inContext, ...chosen])].slice(0, 4);
+  if (toSay.length >= 2) add({ kind: "say", unit: "sentence", items: toSay.map((x) => ({ text: x.ja, en: x.en, answers: [x.ja, ...x.accepted] })) });
   // And one picture to match with its sentence, from the sentences the student can read.
   const withPicture = sentenceForPicture(others);
   if (withPicture) {

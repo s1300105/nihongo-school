@@ -18,6 +18,7 @@ import {
   ChoiceView,
   ComprehendView,
   FillView,
+  FixView,
   IntroView,
   KanaView,
   ListenView,
@@ -37,7 +38,8 @@ const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfe
 /**
  * Plays a list of exercises: one at a time, a check button, a feedback bar, wrong answers come back at the end.
  * The score is first tries: `correct` of `total` graded exercises. At the end `finish` saves it and returns the
- * reward to show. `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
+ * reward to show; it also gets each exercise's first try (null when not graded or skipped), for item memory.
+ * `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
  */
 export function Player({
   exercises,
@@ -47,14 +49,16 @@ export function Player({
   onGraded,
   glossary = [],
   gate = null,
+  notes,
 }: {
   exercises: Exercise[];
-  finish: (correct: number, total: number) => Promise<Reward | { error: string }>;
+  finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
   exitHref: string;
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
+  notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
 }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -116,7 +120,8 @@ export function Player({
     setSeconds(Math.round((Date.now() - started.current) / 1000));
     const counted = exercises.map((e, i) => ({ e, i })).filter(({ e, i }) => isGraded(e) && !skipped.has(i));
     const correct = counted.filter(({ i }) => first.get(i)).length;
-    const out = await finish(correct, Math.max(1, counted.length));
+    const firsts = exercises.map((e, i) => (isGraded(e) && !skipped.has(i) && first.has(i) ? first.get(i)! : null));
+    const out = await finish(correct, Math.max(1, counted.length), firsts);
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);
@@ -221,6 +226,8 @@ export function Player({
             <TypeView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "fix" ? (
+            <FixView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "truefalse" ? (
             <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "comprehend" ? (
@@ -274,6 +281,11 @@ export function Player({
                     <span className="jp">
                       <Shown text={result.correct} />
                     </span>
+                  </p>
+                ) : null}
+                {!result.right && notes?.[index] ? (
+                  <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
+                    <Shown text={notes[index]!} />
                   </p>
                 ) : null}
               </div>

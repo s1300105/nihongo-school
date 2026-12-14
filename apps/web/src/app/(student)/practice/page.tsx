@@ -1,9 +1,30 @@
-import { Dumbbell, Layers, PenLine, Timer } from "lucide-react";
+import { Brain, Dumbbell, Layers, PenLine, Timer } from "lucide-react";
 import Link from "next/link";
 import { btn, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { phraseOf } from "@/lib/practice-session";
+import { reviewDue } from "@/lib/server/review";
+
+/** The memory review: the words, grammar and kana from lessons that are due again. */
+function ReviewCard({ due }: { due: number }) {
+  return (
+    <Tile className="flex flex-col items-center gap-4 py-7 text-center sm:flex-row sm:text-left">
+      <Mascot action={due ? "wave" : "fun"} size={130} />
+      <div className="flex-1">
+        <p className="flex items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.12em] text-kappa-strong uppercase sm:justify-start">
+          <Brain className="size-4" aria-hidden /> Review
+        </p>
+        <h1 className="text-2xl font-black">{due ? `${due} to review` : "All caught up!"}</h1>
+        <p className="mt-1 font-bold text-stone-500">{REVIEW_LINE}</p>
+        <Link href="/practice/review" className={`${btn.green} mt-4 w-full sm:w-auto`}>
+          <Dumbbell className="size-5" aria-hidden /> {due ? "Start" : "Practice anyway"}
+        </Link>
+      </div>
+    </Tile>
+  );
+}
+const REVIEW_LINE = "Words, grammar and kana from your lessons, just before you forget them. Ends with Kappa's homework.";
 
 /** A minute of quick questions on the words met in lessons (Practice → Speed review). */
 function SpeedCard() {
@@ -28,14 +49,15 @@ function SpeedCard() {
 export default async function PracticeHub() {
   const s = await requireSession();
   const now = new Date().toISOString();
-  const [{ count: due }, { count: total }, { data: mistakes }] = await Promise.all([
+  const [{ count: due }, { count: total }, { data: mistakes }, review] = await Promise.all([
     s.supabase.from("cards").select("id", { count: "exact", head: true }).eq("student_id", s.userId).lte("due_at", now),
     s.supabase.from("cards").select("id", { count: "exact", head: true }).eq("student_id", s.userId),
     s.supabase.from("cards").select("id, front, back").eq("student_id", s.userId).eq("kind", "mistake").order("created_at", { ascending: false }).limit(5),
+    reviewDue(s),
   ]);
   const dueN = due ?? 0;
 
-  if (!total) {
+  if (!total && !review) {
     return (
       <div className="flex flex-col items-center gap-5 py-12 text-center">
         <Mascot action="think" size={170} />
@@ -53,6 +75,19 @@ export default async function PracticeHub() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
+      {review ? <ReviewCard due={review.due} /> : null}
+
+      <SpeedCard />
+
+      {total ? <Cards dueN={dueN} total={total} mistakes={mistakes ?? []} /> : null}
+    </div>
+  );
+}
+
+/** The phrases and fixes from the older set lessons (for students who have cards). */
+function Cards({ dueN, total, mistakes }: { dueN: number; total: number; mistakes: { id: string; front: string; back: string }[] }) {
+  return (
+    <>
       <Tile className="flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:text-left">
         <Mascot action={dueN ? "wave" : "fun"} size={140} />
         <div className="flex-1">
@@ -63,8 +98,6 @@ export default async function PracticeHub() {
           </Link>
         </div>
       </Tile>
-
-      <SpeedCard />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Tile className="flex items-center gap-4">
@@ -104,6 +137,6 @@ export default async function PracticeHub() {
           Talk with me at the end of each unit, and your fixes show up here.
         </MascotSays>
       )}
-    </div>
+    </>
   );
 }

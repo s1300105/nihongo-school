@@ -56,6 +56,22 @@ describe("buildPlaceLesson", () => {
     expect(buildPlaceLesson(input(1, { firstTime: false })).exercises.some((e) => e.kind === "intro")).toBe(false);
   });
 
+  it("names, for each exercise, the items its answer tests", () => {
+    for (const lesson of [1, 2, 3] as const) {
+      const { exercises, tested } = buildPlaceLesson(input(lesson, { earlier: market.filter((m) => m.seq < built.seq) }));
+      expect(tested).toHaveLength(exercises.length);
+      exercises.forEach((e, i) => {
+        if (["intro", "tip", "story", "kana", "match", "memory", "say"].includes(e.kind)) expect(tested[i]).toEqual([]);
+        else expect(tested[i].length).toBeGreaterThan(0);
+      });
+    }
+    // A sentence's exercise tests its words and grammar.
+    const { exercises, tested } = buildPlaceLesson(input(2));
+    const i = exercises.findIndex((e) => e.kind === "build");
+    const s = built.sentences.find((x) => exercises[i].kind === "build" && x.ja === (exercises[i] as { answer: string }).answer)!;
+    expect(tested[i]).toEqual(expect.arrayContaining(s.words));
+  });
+
   it("counts each item as often as it came up", () => {
     const { items } = buildPlaceLesson(input(2));
     expect(items.filter((c) => c === built.words.find((w) => w.label === "パン")!.code).length).toBeGreaterThanOrEqual(2);

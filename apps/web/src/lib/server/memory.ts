@@ -1,0 +1,34 @@
+import "server-only";
+import { MEMORY_MAX_ITEMS, scheduleMemory, type Memory, type MemoryGrade } from "@/lib/memory";
+import { adminClient } from "./admin";
+
+const RANKS = new Set(["n5", "n4", "n3", "n2", "n1"]);
+
+/**
+ * Writes one session's grades into the student's item memory (FSRS, lib/memory.ts). Only codes of the rank's
+ * syllabus are kept, at most MEMORY_MAX_ITEMS. The caller has checked who the student is (their session):
+ * this writes with the service role, as students cannot write memory themselves.
+ */
+export async function recordMemory(studentId: string, rank: string, grades: Map<string, MemoryGrade>, now = new Date()): Promise<number> {
+  if (!RANKS.has(rank) || !grades.size) return 0;
+  const db = adminClient();
+  const asked = [...grades.keys()].filter((c) => /^[A-Z]\d{2,5}$/.test(c)).slice(0, MEMORY_MAX_ITEMS);
+  if (!asked.length) return 0;
+  const [{ data: real, error: e1 }, { data: rows, error: e2 }] = await Promise.all([
+    db.from("syllabus_items").select("code").eq("rank", rank).in("code", asked),
+    db.from("item_memory").select("code, fsrs, due_at, stability, reps, lapses, last_grade, last_review_at").eq("student_id", studentId).eq("rank", rank).in("code", asked),
+  ]);
+  if (e1 || e2) throw e1 ?? e2;
+  const valid = new Set((real ?? []).map((r) => r.code as string));
+  const before = new Map(((rows ?? []) as Memory[]).map((m) => [m.code, m]));
+  const out = [];
+  for (const code of asked) {
+    if (!valid.has(code)) continue;
+    const next = await scheduleMemory(before.get(code)?.fsrs, grades.get(code)!, now);
+    out.push({ student_id: studentId, rank, code, ...next, updated_at: now.toISOString() });
+  }
+  if (!out.length) return 0;
+  const { error } = await db.from("item_memory").upsert(out, { onConflict: "student_id,rank,code" });
+  if (error) throw error;
+  return out.length;
+}

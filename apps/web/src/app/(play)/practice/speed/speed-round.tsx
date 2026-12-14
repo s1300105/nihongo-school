@@ -19,7 +19,7 @@ export function SpeedRound({
   need,
 }: {
   questions: SpeedQuestion[];
-  finish: ((items: string[], correct: number, total: number) => Promise<Reward | { error: string }>) | null;
+  finish: ((items: string[], correct: number, total: number, oks: boolean[]) => Promise<Reward | { error: string }>) | null;
   need: number;
 }) {
   const [phase, setPhase] = useState<Phase>("ready");
@@ -27,6 +27,7 @@ export function SpeedRound({
   const [left, setLeft] = useState(SPEED_SECONDS);
   const [right, setRight] = useState(0);
   const [asked, setAsked] = useState<string[]>([]);
+  const [oks, setOks] = useState<boolean[]>([]); // each answer right or not, in the order of `asked`
   const [combo, setCombo] = useState(0);
   const [best, setBest] = useState(0);
   const [flash, setFlash] = useState<{ picked: number; ok: boolean } | null>(null);
@@ -39,7 +40,7 @@ export function SpeedRound({
   const save = useCallback(async () => {
     if (!finish) return;
     setPhase("saving");
-    const out = await finish(asked, right, asked.length);
+    const out = await finish(asked, right, asked.length, oks);
     if ("error" in out) {
       setError(out.error);
       setPhase("done");
@@ -47,7 +48,7 @@ export function SpeedRound({
       setReward(out);
       setPhase("done");
     }
-  }, [finish, asked, right]);
+  }, [finish, asked, right, oks]);
 
   useEffect(() => {
     if (phase !== "playing") return;
@@ -73,6 +74,7 @@ export function SpeedRound({
     const ok = k === q.answer;
     setFlash({ picked: k, ok });
     setAsked((a) => [...a, q.code]);
+    setOks((a) => [...a, ok]);
     play(ok ? "right" : "wrong");
     if (ok) {
       setRight((n) => n + 1);

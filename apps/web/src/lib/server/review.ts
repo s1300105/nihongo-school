@@ -47,10 +47,13 @@ export async function reviewDue(s: Session): Promise<{ due: number; reviewable: 
 export async function loadReview(s: Session, seed: number) {
   const st = await loadMemoryState(s);
   if (!st) return null;
-  // Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji.
+  // Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the
+  // pond's lessons, for a student who has met nothing beyond the pond (later places show every kana, and their
+  // sentences have no readings to show in romaji).
   const kanaItems = st.places.flatMap((p) => p.content.kana ?? []);
   const known = knownFrom(kanaItems.filter((k) => st.met.has(k.code)).map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
-  const gated = kanaItems.length > 0 && !(allKnown(known, "h") && allKnown(known, "k"));
+  const beyondPond = st.places.some((p) => !(p.content.kana ?? []).length && [...p.content.words, ...p.content.grammar].some((i) => st.met.has(i.code) && !inPond(st.places, i.code)));
+  const gated = kanaItems.length > 0 && !beyondPond && !(allKnown(known, "h") && allKnown(known, "k"));
   const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap);
   const gate: ScriptGateData | null = gated
@@ -62,4 +65,9 @@ export async function loadReview(s: Session, seed: number) {
       }
     : null;
   return { rank: st.rank, gated, glossary, gate, ...built };
+}
+
+/** Whether an item is taught in a place that teaches kana (Kappa's Pond). */
+function inPond(places: PlaceData[], code: string) {
+  return places.some((p) => (p.content.kana ?? []).length > 0 && [...p.content.words, ...p.content.grammar].some((i) => i.code === code));
 }

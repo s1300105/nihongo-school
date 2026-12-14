@@ -1,13 +1,19 @@
 {
   "region": "n5",
   "town": "pond",
-  "comment": "Kappa's Pond, the first town of N5, on its own: the kappa's home on its pool (front left), the falls under the crag behind, the bamboo path, and the cucumber fields and reed marsh on the way out to the market (right). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is where the road leaves the town.",
+  "comment": "Kappa's Pond, the first town of N5, on its own, and wild country more than a village: the kappa's home on its pool (front left), a great fall from the crag behind, mountains along the back, an old forest of giant cedars round a sacred camphor inside the road's loop, the bamboo path, and the cucumber fields, wildflower meadows and reed marsh on the way out to the market (right). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is where the road leaves the town.",
   "title": {"name": "Kappa's Pond", "number": 1, "of": 8},
   "dress": "pond_town",
   "size": [96, 72],
-  "rim": {"h": 5.5, "width": 11, "gap": 13},
+  "rim": {"h": 6.5, "width": 11, "gap": 13},
   "openings": [[48, 2]],
-  "bumps": [{"at": [-24, -33], "r": 13, "h": 6.5}],
+  "bumps": [
+    {"at": [-24, -34], "r": 13, "h": 12},
+    {"at": [2, -41], "r": 18, "h": 10},
+    {"at": [32, -40], "r": 16, "h": 9},
+    {"at": [-51, -12], "r": 14, "h": 8},
+    {"at": [51, -24], "r": 12, "h": 7}
+  ],
   "river_w": 1.1,
   "ponds": [
     {"at": [-22, 6], "r": 6.5},
@@ -38,7 +44,7 @@
   "exit": {"name": "To Tanuki's Market", "next": "Tanuki's Market", "at": [44, 2]},
   "zones": [
     {"id": "home", "at": [-24, 10], "r": 19, "ground": ["#5f9a48", "#4d8a3e"], "road": "#93875c", "grass": "grass_lush",
-     "patch": ["#3f7a35", 0.45],
+     "patch": ["#3f7a35", 0.45], "flowers": 0.1,
      "mood": {"sky": "#cfe4dc", "fog": "#c8ded6", "fogNear": 30, "fogFar": 105, "sun": "#e9f3ff", "sunIntensity": 1.8,
               "hemiSky": "#e9fff4", "hemiGround": "#5b8c55", "hemiIntensity": 1.15, "exposure": 0.98,
               "tint": [0.96, 1.02, 1.0], "saturation": 1.04, "bloom": 0.4, "night": 0}},
@@ -47,8 +53,13 @@
      "mood": {"sky": "#cddfe0", "fog": "#c2d6d4", "fogNear": 24, "fogFar": 92, "sun": "#eef6ff", "sunIntensity": 1.6,
               "hemiSky": "#e3f2f0", "hemiGround": "#557a52", "hemiIntensity": 1.12, "exposure": 1.0,
               "tint": [0.95, 1.01, 1.03], "saturation": 1.0, "bloom": 0.35, "night": 0}},
+    {"id": "forest", "at": [-1, -5], "r": 10, "ground": ["#4f7d3e", "#5d8a47"], "road": "#8d8a74", "grass": "grass_dark",
+     "patch": ["#3c6a33", 0.5], "effect": "leaves",
+     "mood": {"sky": "#cfe0d6", "fog": "#c3d6c8", "fogNear": 26, "fogFar": 96, "sun": "#fff2d6", "sunIntensity": 2.0,
+              "hemiSky": "#e6f5e4", "hemiGround": "#4f7a46", "hemiIntensity": 1.05, "exposure": 0.98,
+              "tint": [0.98, 1.02, 0.97], "saturation": 1.06, "bloom": 0.4, "night": 0}},
     {"id": "fields", "at": [24, 2], "r": 24, "ground": ["#9cc06a", "#8bb25c"], "road": "#c9b07a", "grass": "grass",
-     "patch": ["#c9c27a", 0.3],
+     "patch": ["#c9c27a", 0.3], "flowers": 0.2,
      "mood": {"sky": "#e4efe9", "fog": "#e9eadb", "fogNear": 45, "fogFar": 130, "sun": "#ffe9c4", "sunIntensity": 2.6,
               "hemiSky": "#fff7e6", "hemiGround": "#93a86a", "hemiIntensity": 1.0, "exposure": 1.04,
               "tint": [1.04, 1.0, 0.94], "saturation": 1.1, "bloom": 0.25, "night": 0}}

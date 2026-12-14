@@ -428,7 +428,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   }, [checked, x.options.length]);
   return (
     <div className="space-y-6">
-      <Title>{x.mark ? "Which picture is the highlighted word?" : "Which one is this?"}</Title>
+      <Title>Which one is this?</Title>
       <MascotSays size={92}>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />

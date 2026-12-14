@@ -254,24 +254,19 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     meet([g.code]);
   }
 
-  // 4. Match: sentences with this lesson's new words (or with this place's words that need meeting most), each
-  // with its English. (each sentence and each meaning once: a match finds pairs by them)
-  const matchWords = fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code));
-  const toMatch = matchWords
-    .flatMap((w) => {
-      const c = kit.inSentence(w);
-      return c ? [{ w, ja: c.s.ja, en: c.s.en }] : [];
-    })
-    .filter((x, i, all) => all.findIndex((o) => o.ja === x.ja || o.en === x.en) === i)
+  // 4. Match: this lesson's new words (or this place's words that need meeting most) with their meanings — pairs
+  // and pictures go with single words. (each word and each meaning once: a match finds pairs by them)
+  const toMatch = (fresh.length >= 2 ? fresh : here.words.filter((w) => taught.has(w.code)).sort((a, b) => need(b.code) - need(a.code)))
+    .filter((w, i, all) => all.findIndex((o) => o.meaning === w.meaning || o.label === w.label) === i)
     .slice(0, 4);
   if (toMatch.length >= 2) {
     // Lesson 3 turns it into a memory game (cards face down).
     add(
       lesson === 3 && toMatch.length >= 3
-        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((x) => ({ ja: x.ja, en: x.en, ...(x.w.picture ? { picture: x.w.picture } : {}) })) }
-        : { kind: "match", pairs: shuffle(toMatch, rand).map((x) => ({ ja: x.ja, en: x.en })) },
+        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, ...(w.picture ? { picture: w.picture } : {}) })) }
+        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning })) },
     );
-    meet(toMatch.map((x) => x.w.code));
+    meet(toMatch.map((w) => w.code));
   }
 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.

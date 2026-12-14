@@ -80,8 +80,11 @@ export function play(kind: Kind) {
 }
 
 /** The browser's own voice, for text with no recording. */
-function browserSpeak(text: string, slow: boolean): boolean {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaking()): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    end();
+    return false;
+  }
   const synth = window.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -89,8 +92,41 @@ function browserSpeak(text: string, slow: boolean): boolean {
   u.rate = slow ? 0.6 : 0.95;
   const voice = synth.getVoices().find((v) => v.lang.startsWith("ja"));
   if (voice) u.voice = voice;
+  u.onend = end;
+  u.onerror = end;
   synth.speak(u);
   return true;
+}
+
+// Whether Japanese is being read aloud now: the lesson moves on only once it has finished. Each reading takes a
+// turn (a newer one replaces it); a turn ends when its audio ends, fails or is replaced, and at the latest after
+// MAX_SPEAK_MS (so a stalled recording never holds the lesson).
+let turn = 0;
+let speakingNow = false;
+const listeners = new Set<() => void>();
+const MAX_SPEAK_MS = 15000;
+let guard: ReturnType<typeof setTimeout> | null = null;
+function setSpeaking(on: boolean) {
+  if (guard) clearTimeout(guard);
+  guard = on ? setTimeout(() => setSpeaking(false), MAX_SPEAK_MS) : null;
+  if (speakingNow === on) return;
+  speakingNow = on;
+  for (const l of listeners) l();
+}
+/** Starts a reading's turn; the returned function ends it (only if no newer reading has started). */
+function beginSpeaking(): () => void {
+  const me = ++turn;
+  setSpeaking(true);
+  return () => {
+    if (me === turn) setSpeaking(false);
+  };
+}
+export const isSpeaking = () => speakingNow;
+export function onSpeakingChange(l: () => void) {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
 }
 
 const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -106,8 +142,9 @@ export function speak(text: string, slow = false, voice: Voice = "nanami", spoke
   if (typeof window === "undefined") return false;
   current?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const end = beginSpeaking();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
-  if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow);
+  if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow, end);
   const a = new Audio(url);
   a.playbackRate = slow ? 0.7 : 1;
   current = a;
@@ -116,11 +153,16 @@ export function speak(text: string, slow = false, voice: Voice = "nanami", spoke
     if (fell) return;
     fell = true;
     missing.add(url);
-    if (current === a) browserSpeak(spoken ?? text, slow);
+    if (current === a) browserSpeak(spoken ?? text, slow, end);
+    else end();
   };
   a.addEventListener("error", fallback);
+  a.addEventListener("ended", end);
+  a.addEventListener("pause", () => {
+    if (!a.ended && current !== a) end();
+  });
   a.play().catch((e: unknown) => {
-    if ((e as { name?: string })?.name === "NotAllowedError") return; // (no user gesture yet: stay quiet)
+    if ((e as { name?: string })?.name === "NotAllowedError") return end(); // (no user gesture yet: stay quiet)
     fallback();
   });
   return true;
@@ -161,12 +203,15 @@ export async function speakAll(lines: { text: string; voice: Voice }[], onLine?:
   const me = ++playing;
   current?.pause();
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  const end = beginSpeaking();
   for (let i = 0; i < lines.length; i++) {
-    if (me !== playing) return;
+    if (me !== playing) return end();
     onLine?.(i);
+    setSpeaking(true); // (each line renews the guard: a long scene is not cut short)
     await speakAndWait(lines[i].text, lines[i].voice);
     await new Promise((ok) => setTimeout(ok, 350));
   }
+  end();
   if (me === playing) onLine?.(-1);
 }
 

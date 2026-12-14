@@ -1143,19 +1143,19 @@ def yatai(x, z, th, cloth="indigo", goods="chochin"):
         blob("goods", goods if goods != "chochin" else "fruit_red", 0.1, (px, pz, y + 0.95), sub=1)
 
 
-def sacred_tree(x, z):
-    """A great camphor tree with a straw rope and paper streamers."""
+def sacred_tree(x, z, s=1.0):
+    """A great camphor tree with a straw rope and paper streamers (s: how great; the rope stays at hand height)."""
     y = height(x, z)
-    cylinder("trunk", "cedar_bark", 0.55, 3.2, (x, z, y - 0.1), segs=12, r2=0.4)
+    cylinder("trunk", "cedar_bark", 0.55 * s, 3.2 * s, (x, z, y - 0.1), segs=12, r2=0.4 * s)
     for k in range(7):
         a = k / 7 * 2 * math.pi
-        blob("canopy", "leaf", 1.5, (x + math.cos(a) * 1.4, z + math.sin(a) * 1.4, y + 3.6 + random.uniform(-0.3, 0.5)),
+        blob("canopy", "leaf", 1.5 * s, (x + math.cos(a) * 1.4 * s, z + math.sin(a) * 1.4 * s, y + (3.6 + random.uniform(-0.3, 0.5)) * s),
              sub=1, scale=(1.2, 1.2, 0.8))
-    blob("canopy", "leaf", 1.8, (x, z, y + 4.4), sub=1, scale=(1.2, 1.2, 0.8))
-    cylinder("shimenawa", "rope", 0.6, 0.18, (x, z, y + 1.5), segs=16)
+    blob("canopy", "leaf", 1.8 * s, (x, z, y + 4.4 * s), sub=1, scale=(1.2, 1.2, 0.8))
+    cylinder("shimenawa", "rope", 0.6 * s, 0.18, (x, z, y + 1.5), segs=16)
     for k in range(4):
         a = k / 4 * 2 * math.pi + 0.4
-        box("shide", "shide", (0.12, 0.02, 0.3), (x + math.cos(a) * 0.62, z + math.sin(a) * 0.62, y + 1.25), -a)
+        box("shide", "shide", (0.12, 0.02, 0.3), (x + math.cos(a) * 0.62 * s, z + math.sin(a) * 0.62 * s, y + 1.25), -a)
 
 
 def shrine_hall(x, z, th, w=4.6, d=3.6):
@@ -1860,7 +1860,7 @@ def ground_cover():
         key = key if w > 0.35 else "grass"
         y = height(x, z)
         PLACED.append((key, random.randrange(3), x, y, z, random.uniform(0, 2 * math.pi), random.uniform(0.85, 1.15)))
-        if random.random() < (0.14 if zone in ("pond", "gate") else 0.045):
+        if random.random() < zd.get("flowers", 0.14 if zone in ("pond", "gate") else 0.045):
             fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
             PLACED.append((fk, 0, x + 0.12, y, z, 0.0, 1.0))
     # puddles in the kappa's wet ground
@@ -1903,8 +1903,10 @@ def bridges():
                 BRIDGE.append(road[k])
 
 
-def rim_woods(kinds, step=2.6):
-    """The woods on the high ground round the town: what closes it in, so that it is all you see."""
+def rim_woods(kinds, step=2.6, back=None):
+    """The woods on the high ground round the town: what closes it in, so that it is all you see. `back`: a
+    (low, high) scale for the trees behind the town (z < 0), growing towards the back edge: a tall old forest
+    where the map's camera looks over it, kept low in front where it would hide the town."""
     edge_w = RIM["width"]
     z = Z0 + 0.8
     while z < Z1 - 0.8:
@@ -1913,7 +1915,11 @@ def rim_woods(kinds, step=2.6):
             jx, jz = x + random.uniform(-1.0, 1.0), z + random.uniform(-1.0, 1.0)
             edge = min(jx - X0, X1 - jx, jz - Z0, Z1 - jz)
             if edge < edge_w * 0.95 and random.random() < 0.85 and free(jx, jz, 0.9, 3.4):
-                kinds[random.randrange(len(kinds))](jx, jz, random.uniform(0.9, 1.5))
+                kind = kinds[random.randrange(len(kinds))]  # (drawn in this order, so other towns come out as before)
+                s = random.uniform(0.9, 1.5)
+                if back and jz < 0:
+                    s = s + (random.uniform(*back) - s) * smoothstep(0.0, Z0 * 0.6, jz)
+                kind(jx, jz, s)
                 OCC.append((jx, jz, 1.0))
             x += step
         z += step
@@ -1933,13 +1939,14 @@ def scatter(zone_id, kinds, n, r=0.9, s=(0.85, 1.2)):
         placed += 1
 
 
-def tall_falls(x, z, toward, top):
+def tall_falls(x, z, toward, top, wide=1.0):
     """A waterfall dropping from the crag at (x, z) down into the pool in direction `toward`: a sheet of white
-    streaks between mossy boulders, spray where it lands."""
+    streaks between mossy boulders, spray where it lands. `wide` widens the sheet; the rock face grows with
+    the drop, so a tall fall has cliffs all the way up."""
     px_, pz_ = -math.sin(toward), math.cos(toward)
-    for k in range(16):  # the rock face either side and behind
+    for k in range(int(16 * max(1.0, top / 4.0) * wide)):  # the rock face either side and behind
         side = random.choice((-1, 1))
-        off = side * random.uniform(1.0, 3.2)
+        off = side * random.uniform(1.0, 3.2) * wide
         back = random.uniform(-0.6, 1.2)
         bx, bz = x + px_ * off - math.cos(toward) * back, z + pz_ * off - math.sin(toward) * back
         s = random.uniform(1.1, 2.0)
@@ -1947,16 +1954,16 @@ def tall_falls(x, z, toward, top):
              scale=(1.1, 1.0, 1.2), smooth=False)
         if random.random() < 0.6:
             blob("cliff_moss", "moss", s * 0.7, (bx, bz, top - random.uniform(0.0, 1.5)), sub=1, scale=(1.3, 1.1, 0.35))
-    for k in range(13):
-        off = (k - 6) * 0.17 + random.uniform(-0.04, 0.04)
+    for k in range(int(13 * wide)):
+        off = (k - (int(13 * wide) - 1) / 2) * 0.17 + random.uniform(-0.04, 0.04)
         ln = top + 0.3 - random.uniform(0.0, 0.7)
         lx, lz = x + math.cos(toward) * random.uniform(0, 0.15) + px_ * off, z + math.sin(toward) * random.uniform(0, 0.15) + pz_ * off
         box("falls", "falls", (0.15, 0.08, ln), (lx, lz, top - ln / 2), -toward + math.pi / 2)
     fx, fz = x + math.cos(toward) * 0.8, z + math.sin(toward) * 0.8
-    for k in range(22):
+    for k in range(int(22 * wide)):
         blob("foam", "foam", random.uniform(0.15, 0.36),
-             (fx + px_ * random.uniform(-1.4, 1.4) + math.cos(toward) * random.uniform(-0.3, 0.9),
-              fz + pz_ * random.uniform(-1.4, 1.4) + math.sin(toward) * random.uniform(-0.3, 0.9),
+             (fx + px_ * random.uniform(-1.4, 1.4) * wide + math.cos(toward) * random.uniform(-0.3, 0.9),
+              fz + pz_ * random.uniform(-1.4, 1.4) * wide + math.sin(toward) * random.uniform(-0.3, 0.9),
               -0.25 + random.uniform(0, 0.3)), sub=1, scale=(1.3, 1.3, 0.6))
 
 
@@ -2032,10 +2039,33 @@ def pond_life(p, rocks=24, lilies=14, lotus=6, reeds=22, irises=6, open_from=Non
 
 
 def dress_pond_town():
-    """Kappa's Pond, the first town: the kappa's home on its pool, the falls under the crag behind, and the
-    cucumber fields and reed marsh on the way out to the market."""
+    """Kappa's Pond, the first town: wild country more than a village. The kappa's home on its pool, a great
+    fall dropping from the crag behind, an old forest of giant cedars round a sacred camphor, boulders along
+    the stream, and the cucumber fields and reed marsh on the way out to the market, under the mountains."""
     home, basin, marsh = PONDS
     bridges()
+
+    # ---------------- The old forest inside the road's loop: a sacred camphor, tall cedars round it, mossy boulders.
+    # (The map's camera looks from the front, so what is tall here stands on the near side of the glade: the
+    # bamboo path behind it stays in sight. The giants stand at the back, under the mountains.)
+    fz_ = ZONE_BY_ID["forest"]
+    fx, fz = fz_["at"]
+    sacred_tree(fx, fz, 1.25)
+    OCC.append((fx, fz, 3.4))
+    for k in range(7):
+        a = 0.12 * math.pi + k / 6 * 0.76 * math.pi + random.uniform(-0.1, 0.1)  # the near half of the ring
+        rr = random.uniform(5.0, 7.4)
+        x, z = fx + math.cos(a) * rr, fz + math.sin(a) * rr
+        if free(x, z, 1.1, 2.2):
+            cedar(x, z, random.uniform(1.5, 1.9))
+            OCC.append((x, z, 1.3))
+    for k in range(12):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(3.2, 8.5)
+        x, z = fx + math.cos(a) * rr, fz + math.sin(a) * rr
+        if free(x, z, 0.8, 1.8):
+            mossy_rock(x, z, random.uniform(1.3, 2.4))
+            OCC.append((x, z, 0.9))
+    scatter("forest", [hydrangea, bush], 10, r=0.6)
 
     # ---------------- Kappa's home: the pool, the hut on stilts, the boat, the little shrine and its stone kappa.
     px, pz = home["at"]
@@ -2090,7 +2120,7 @@ def dress_pond_town():
     # ---------------- The falls: a crag behind, the water dropping into a deep pool, a sacred rock, maples.
     bx, bz = basin["at"]
     top = height(bx, bz - basin["r"] - 2.4)
-    tall_falls(bx, bz - basin["r"] - 0.6, math.pi / 2, max(3.5, top + 1.2))
+    tall_falls(bx, bz - basin["r"] - 0.6, math.pi / 2, max(3.5, top + 1.2), wide=1.5)
     OCC.append((bx, bz - basin["r"] - 1.5, 4.5))
     pond_life(basin, rocks=34, lilies=4, lotus=0, reeds=10, irises=3)
     sacred_rock(bx + basin["r"] + 3.2, bz + 1.5, 1.1)
@@ -2103,8 +2133,13 @@ def dress_pond_town():
         x, z = river[i][0] - math.sin(hd) * off, river[i][1] + math.cos(hd) * off
         blob("step", "step_stone", 0.3, (x + random.uniform(-0.1, 0.1), z + random.uniform(-0.1, 0.1), max(-0.22, height(x, z) - 0.05)),
              sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
-    scatter("falls", [maple, maple, cedar], 16, r=1.1)
-    scatter("falls", [mossy_rock], 14, r=0.6)
+    for _ in range(200):  # giant cedars about the falls, behind the path (where they hide nothing from the map)
+        x, z = random.uniform(bx - 16, bx + 26), random.uniform(Z0 + 9, -24.0)
+        if zone_at(x, z)[0] == "falls" and free(x, z, 1.5, 3.0):
+            cedar(x, z, random.uniform(1.9, 2.7))
+            OCC.append((x, z, 1.7))
+    scatter("falls", [maple, maple, cedar], 14, r=1.1)
+    scatter("falls", [mossy_rock], 14, r=0.8, s=(1.0, 2.0))
     for k, (x, z) in enumerate(road):  # the bamboo path: groves either side, stone lanterns
         if zone_at(x, z)[0] != "falls" or k % 18:
             continue
@@ -2165,8 +2200,31 @@ def dress_pond_town():
         nobori(road[k][0] - math.sin(hd) * side * 2.6, road[k][1] + math.cos(hd) * side * 2.6, facing(0, 1),
                "nobori_red" if side > 0 else "nobori_white")
 
-    # ---------------- The woods round it all, closing the town in.
-    rim_woods([cedar, cedar, pine, maple, bamboo, cherry])
+    # ---------------- Boulders and little rapids down the stream.
+    for k in range(0, len(river), 14):
+        x, z = river[k]
+        hd = heading(river, k)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            bx_, bz_ = x + nx * side * (RIVER_W + 1.5), z + nz * side * (RIVER_W + 1.5)
+            if random.random() < 0.6 and free(bx_, bz_, 0.5, 1.6) and not any(math.hypot(bx_ - a, bz_ - b) < 4 for a, b in BRIDGE):
+                mossy_rock(bx_, bz_, random.uniform(1.0, 1.9))
+                OCC.append((bx_, bz_, 0.9))
+        if k % 28 == 0 and not any(math.hypot(x - a, z - b) < 4 for a, b in BRIDGE):
+            for j in range(5):
+                o = random.uniform(-0.6, 0.6)
+                blob("foam", "foam", random.uniform(0.1, 0.22), (x + nx * o, z + nz * o, height(x, z) + 0.08), sub=1,
+                     scale=(1.4, 1.0, 0.4))
+
+    # ---------------- Crags on the mountainsides behind.
+    for _ in range(140):
+        x, z = random.uniform(X0 + 2, X1 - 2), random.uniform(Z0 + 2, 0)
+        if height(x, z) > 4.0 and free(x, z, 1.4, 4.0):
+            mountain_rock(x, z, random.uniform(1.4, 2.6))
+            OCC.append((x, z, 1.8))
+
+    # ---------------- The woods round it all, closing the town in: an old forest of giant cedars behind.
+    rim_woods([cedar, cedar, cedar, pine, maple, bamboo, cherry], back=(1.6, 2.6))
     for _ in range(40):  # and a few more trees among the fields and banks
         x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
         if free(x, z, 1.0):

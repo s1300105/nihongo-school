@@ -1,7 +1,7 @@
 {
   "region": "n5",
   "town": "market",
-  "comment": "Tanuki's Market, the second town of N5, on its own: in through the gate from Kappa's Pond (left), along the main street of stalls and town houses, over the canal to the fish market and tea house, and up the lane of storehouses and the sake brewery, out under a torii to the shrine town (right, behind). Map coordinates in metres: x left to right, z towards the viewer, y up.",
+  "comment": "Tanuki's Market, the second town of N5, on its own: in through the gate from Kappa's Pond (left), along the main street of stalls and town houses, over the canal to the market squares, the fish market and tea house, and up the lane of storehouses and the sake brewery, out under a torii to the shrine town (right, behind). Map coordinates in metres: x left to right, z towards the viewer, y up.",
   "title": {"name": "Tanuki's Market", "number": 2, "of": 8},
   "dress": "market_town",
   "size": [100, 76],
@@ -44,6 +44,23 @@
     {"id": "lane", "at": [32, -19], "r": 15, "ground": ["#bcae8e", "#a99b7c"], "road": "#a39680", "bare": true,
      "mood": {"sky": "#f0e6d8", "fog": "#efe2cf", "fogNear": 42, "fogFar": 120, "sun": "#ffd6a0", "sunIntensity": 2.5,
               "hemiSky": "#fff0dc", "hemiGround": "#a08c6a", "hemiIntensity": 0.95, "exposure": 1.04,
-              "tint": [1.07, 0.99, 0.9], "saturation": 1.08, "bloom": 0.28, "night": 0}}
+              "tint": [1.07, 0.99, 0.9], "saturation": 1.08, "bloom": 0.28, "night": 0}},
+    {"id": "square", "at": [25, 9], "r": 13, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
+     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
+              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
+              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
+    {"id": "square_west", "at": [0.5, 15], "r": 9, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
+     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
+              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
+              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
+    {"id": "square_north", "at": [28.5, -8.5], "r": 10, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
+     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
+              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
+              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}}
+  ],
+  "squares": [
+    {"at": [25, 9], "size": [18, 14], "comment": "the morning market over the bridge, by the road"},
+    {"at": [0.5, 15], "size": [10, 10], "turn": -90, "comment": "by the end of main street, open towards it"},
+    {"at": [28.5, -8.5], "size": [11, 9], "comment": "between the fish market and storehouse lane"}
   ]
 }

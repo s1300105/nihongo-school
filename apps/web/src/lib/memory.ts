@@ -1,0 +1,87 @@
+/**
+ * Memory of syllabus items (words, grammar points, kana): when each is due again and how well it is held
+ * (docs/ゲームと学び方.md, 練習). Pure: the server (lib/server/memory.ts) reads and writes the rows.
+ *
+ * Each lesson or review gives every item it tested one grade, from the first answers to the questions that tested
+ * it: all right → Good, some right → Hard, none right → Again. One grade a session: reviewing the same item many
+ * times at the same moment would bend its intervals.
+ */
+import { DefaultScheduler, Rating } from "ts-fsrs";
+
+export type MemoryGrade = 1 | 2 | 3; // Again, Hard, Good
+
+/** A stored memory row, as the server reads it. */
+export type Memory = {
+  code: string;
+  fsrs: Record<string, unknown>;
+  due_at: string;
+  stability: number;
+  reps: number;
+  lapses: number;
+  last_grade: number | null;
+  last_review_at: string | null;
+};
+
+/** The most items one session may write, and the shortest wait before an item is due again (days). */
+export const MEMORY_MAX_ITEMS = 200;
+export const MIN_DAYS = 1;
+
+/** One grade per item: Good if every first answer that tested it was right, Again if none was, else Hard. */
+export function gradesFrom(tested: readonly (readonly string[])[], firsts: readonly (boolean | null | undefined)[]): Map<string, MemoryGrade> {
+  const tally = new Map<string, { right: number; wrong: number }>();
+  tested.forEach((codes, i) => {
+    const r = firsts[i];
+    if (r === null || r === undefined) return;
+    for (const c of new Set(codes)) {
+      const t = tally.get(c) ?? { right: 0, wrong: 0 };
+      if (r) t.right++;
+      else t.wrong++;
+      tally.set(c, t);
+    }
+  });
+  const out = new Map<string, MemoryGrade>();
+  for (const [c, t] of tally) out.set(c, t.wrong === 0 ? 3 : t.right === 0 ? 1 : 2);
+  return out;
+}
+
+let schedulerPromise: ReturnType<typeof DefaultScheduler> | null = null;
+/** Day-based: no short learning steps (the student comes back tomorrow at the earliest), 90% retention, fuzz. */
+function scheduler() {
+  // enableShortTerm is an option of the scheduler's learning-steps part; the typed options do not list it.
+  schedulerPromise ??= DefaultScheduler({ enableFuzz: true, desiredRetention: 0.9, enableShortTerm: false } as never);
+  return schedulerPromise;
+}
+
+function revive(stored: Record<string, unknown>) {
+  const card: Record<string, unknown> = { ...stored };
+  for (const k of ["dueAt", "lastReviewAt"]) if (typeof card[k] === "string") card[k] = new Date(card[k] as string);
+  return card;
+}
+
+/** The next state of an item after one grade. Never due sooner than a day later, even after Again. */
+export async function scheduleMemory(stored: Record<string, unknown> | null | undefined, grade: MemoryGrade, now = new Date()) {
+  const s = await scheduler();
+  const card = stored && Object.keys(stored).length ? revive(stored) : s.newCard({ now });
+  const grades = { 1: Rating.Again, 2: Rating.Hard, 3: Rating.Good } as const;
+  const next = JSON.parse(JSON.stringify(s.review({ card: card as never, grade: grades[grade], now }).card)) as Record<string, unknown>;
+  const earliest = new Date(now.getTime() + MIN_DAYS * 86_400_000);
+  if (new Date(next.dueAt as string) < earliest) next.dueAt = earliest.toISOString();
+  return {
+    fsrs: next,
+    due_at: next.dueAt as string,
+    stability: Number(next.stability ?? 0),
+    reps: Number(next.reps ?? 0),
+    lapses: Number(next.lapses ?? 0),
+    last_grade: grade,
+    last_review_at: now.toISOString(),
+  };
+}
+
+export type Strength = "weak" | "mid" | "strong";
+
+/** How well an item is held: weak (not yet scheduled, under 2 days' stability, or just forgotten), mid (2–10 days),
+ * strong (10 days or more). */
+export function strengthOf(m: Pick<Memory, "stability" | "last_grade"> | null | undefined): Strength {
+  if (!m || m.last_grade === 1 || m.stability < 2) return "weak";
+  return m.stability < 10 ? "mid" : "strong";
+}

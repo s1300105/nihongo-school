@@ -37,7 +37,8 @@ const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfe
 /**
  * Plays a list of exercises: one at a time, a check button, a feedback bar, wrong answers come back at the end.
  * The score is first tries: `correct` of `total` graded exercises. At the end `finish` saves it and returns the
- * reward to show. `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
+ * reward to show; it also gets each exercise's first try (null when not graded or skipped), for item memory.
+ * `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
  */
 export function Player({
   exercises,
@@ -49,7 +50,7 @@ export function Player({
   gate = null,
 }: {
   exercises: Exercise[];
-  finish: (correct: number, total: number) => Promise<Reward | { error: string }>;
+  finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
   exitHref: string;
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
@@ -116,7 +117,8 @@ export function Player({
     setSeconds(Math.round((Date.now() - started.current) / 1000));
     const counted = exercises.map((e, i) => ({ e, i })).filter(({ e, i }) => isGraded(e) && !skipped.has(i));
     const correct = counted.filter(({ i }) => first.get(i)).length;
-    const out = await finish(correct, Math.max(1, counted.length));
+    const firsts = exercises.map((e, i) => (isGraded(e) && !skipped.has(i) && first.has(i) ? first.get(i)! : null));
+    const out = await finish(correct, Math.max(1, counted.length), firsts);
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);

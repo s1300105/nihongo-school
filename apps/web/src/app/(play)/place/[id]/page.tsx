@@ -11,7 +11,7 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const s = await requireSession();
   const loaded = await loadPlaceLesson(s, id, lesson);
   if (!loaded || !loaded.exercises.length) notFound();
-  const finish = finishPlaceLesson.bind(null, id, lesson, loaded.items);
+  const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested);
   const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
   return (
     <Player

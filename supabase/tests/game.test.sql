@@ -83,6 +83,9 @@ select is((select name from public.my_league() where is_me), 'Anna B.', 'by firs
 select tests.logout();
 
 -- Move this week back and close it: the leader climbs and gets cucumbers.
+-- (XP dated "two days ago" above falls in last week on a Monday or Tuesday: count all of it in this week first)
+update public.xp_events set created_at = public.league_week()::timestamp at time zone 'UTC'
+  where created_at < public.league_week()::timestamp at time zone 'UTC';
 update public.league_groups set week_start = week_start - 7;
 update public.league_members set week_start = week_start - 7;
 update public.xp_events set created_at = created_at - interval '7 days';

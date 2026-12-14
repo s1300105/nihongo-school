@@ -2230,9 +2230,10 @@ def chaya(x, z, th):
     nodate(*local(x, z, th, 1.9, 2.0), th + 0.25)
 
 
-def street(zone_id, stalls=True, step=13):
-    """A town street along the road through a zone: paving wall to wall, stalls in front of town houses on
-    both sides, banners and lanterns strung across. Returns the road points it covers."""
+def street(zone_id, stalls=True, step=12, stall_step=9):
+    """A town street along the road through a zone: paving wall to wall, stalls close together on both sides,
+    a row of shop fronts right behind them and town houses further back, banners and lanterns strung across.
+    Returns the road points it covers."""
     pts = [p_ for p_ in road if zone_at(*p_)[0] == zone_id and zone_weight(ZONE_BY_ID[zone_id], *p_) > 0.35]
     for i in range(0, len(pts), 3):  # stone slabs, in rows across the street
         x0, z0 = pts[i]
@@ -2246,30 +2247,96 @@ def street(zone_id, stalls=True, step=13):
                 continue
             box("slab", "slab" if (i // 3 + j) % 3 else "slab_dark", (0.56 + random.uniform(-0.04, 0.06), 0.54, 0.06),
                 (sx, sz, height(sx, sz) + random.uniform(0.0, 0.025)), -hd)
-    kinds = ("veg", "fish", "pottery", "cloth", "sweets")
+    if stalls:  # the stalls, almost shoulder to shoulder
+        for k, (x0, z0) in enumerate(pts[::stall_step]):
+            hd = heading(pts, k * stall_step)
+            nx, nz = -math.sin(hd), math.cos(hd)
+            for side in (1, -1):
+                sx, sz = x0 + nx * side * 2.35, z0 + nz * side * 2.35
+                if free(sx, sz, 0.85, 1.4):
+                    market_stall(sx, sz, facing(-nx * side, -nz * side), STALL_KINDS[(k * 2 + (side > 0)) % len(STALL_KINDS)])
+                    OCC.append((sx, sz, 1.0))
     houses = []
     for k, (x0, z0) in enumerate(pts[::step]):
-        i = pts.index((x0, z0))
-        hd = heading(pts, i)
+        hd = heading(pts, k * step)
         nx, nz = -math.sin(hd), math.cos(hd)
         for side in (1, -1):
             th = facing(-nx * side, -nz * side)
-            sx, sz = x0 + nx * side * 2.35, z0 + nz * side * 2.35
-            if stalls and free(sx, sz, 0.9, 1.4):
-                market_stall(sx, sz, th, kinds[(k * 2 + (side > 0)) % len(kinds)])
-                OCC.append((sx, sz, 1.4))
-            for row, off in ((0, 4.7), (1, 8.4)):
+            for row, off in ((0, 4.9), (1, 8.6)):  # shop fronts behind the stalls, then town houses
+                if (k + row * 2 + (side > 0)) % 4 == 3:
+                    continue  # an alley between the houses now and then
                 bx, bz = x0 + nx * side * off, z0 + nz * side * off
-                if not free(bx, bz, 1.6, off - 1.8) or any(math.hypot(bx - hx, bz - hz) < 3.3 for hx, hz in houses):
+                if not free(bx, bz, 1.3, off - 1.6) or any(math.hypot(bx - hx, bz - hz) < 2.9 for hx, hz in houses):
                     continue
                 houses.append((bx, bz))
-                machiya(bx, bz, th, w=2.5 + (k % 2) * 0.3, shop=row == 0)
-                OCC.append((bx, bz, 2.2))
-                if row == 0 and k % 2 == 0:
+                machiya(bx, bz, th, w=2.3 + ((k * 7 + side) % 3) * 0.2, d=2.0 + (k % 2) * 0.4, shop=row == 0)
+                OCC.append((bx, bz, 1.6))
+                if row == 0 and k % 3 == 0:
                     nobori(*local(bx, bz, th, -1.35, 1.6), th, ("nobori_red", "nobori_indigo", "nobori_white")[(k + side) % 3])
         if k % 2 == 1:  # lanterns strung across the street
             lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
     return pts
+
+
+STALL_KINDS = ("veg", "fish", "pottery", "cloth", "sweets")
+
+
+def stall_row(a, b, gap=2.3, off=2.35, sides=(1, -1), kinds=STALL_KINDS):
+    """Stalls along the road between two map points (the nearest road points to them), on both sides where
+    there is room, facing the road."""
+    ia, ib = (min(range(len(road)), key=lambda i: math.hypot(road[i][0] - p_[0], road[i][1] - p_[1])) for p_ in (a, b))
+    n = max(1, round(gap / 0.25))
+    for k, i in enumerate(range(min(ia, ib), max(ia, ib), n)):
+        x0, z0 = road[i]
+        hd = heading(road, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in sides:
+            sx, sz = x0 + nx * side * off, z0 + nz * side * off
+            if free(sx, sz, 0.85, off - 0.95):
+                market_stall(sx, sz, facing(-nx * side, -nz * side), kinds[(k * 2 + (side > 0)) % len(kinds)])
+                OCC.append((sx, sz, 1.0))
+
+
+def morning_market(cx, cz, w, d, th=0.0):
+    """A paved market square (w by d metres, turned th): stalls round three sides facing in, double rows back
+    to back down the middle (two in a deep square), lanterns strung across, banners at the open side (its -x
+    side in its own frame, which th turns towards the road)."""
+    y0 = height(cx, cz)
+    nx_, nz_ = int(w / 0.58), int(d / 0.58)
+    for a in range(nx_):  # the paving
+        for b in range(nz_):
+            lx, lf = -w / 2 + (a + 0.5) * w / nx_, -d / 2 + (b + 0.5) * d / nz_
+            px, pz = local(cx, cz, th, lx, lf)
+            box("slab", "slab" if (a + b * 2) % 3 else "slab_dark", (0.56 + random.uniform(-0.04, 0.06), 0.54, 0.06),
+                (px, pz, height(px, pz) + random.uniform(0.0, 0.025)), th)
+    kinds = ("veg", "fish", "sweets", "pottery", "veg", "cloth")
+    spots = []
+    n = int((w - 2.6) / 2.25)
+    for k in range(n):  # the back and the front: facing in
+        lx = -w / 2 + 2.4 + k * 2.25
+        spots += [(lx, -d / 2 + 0.9, 0.0), (lx, d / 2 - 0.9, math.pi)]
+    for k in range(int((d - 4.2) / 2.25)):  # the far side
+        spots.append((w / 2 - 0.9, -d / 2 + 2.6 + k * 2.25, -math.pi / 2))
+    middles = [-2.4, 2.4] if d >= 13 else [0.0] if d >= 10 else []
+    for mf in middles:  # rows down the middle, back to back
+        for k in range(int((w - 5.0) / 2.25)):
+            lx = -w / 2 + 3.4 + k * 2.25
+            spots += [(lx, mf - 0.75, math.pi), (lx, mf + 0.75, 0.0)]
+    for k, (lx, lf, turn) in enumerate(spots):
+        px, pz = local(cx, cz, th, lx, lf)
+        market_stall(px, pz, th + turn, kinds[k % len(kinds)])
+    aisles = [-d / 4, d / 4] if len(middles) < 2 else [-d / 2 + 2.9, 0.0, d / 2 - 2.9]
+    for lx in (-w / 2 + 2.2, 0.0, w / 2 - 2.4):  # lanterns across, over the aisles
+        for lf in aisles:
+            lantern_line(local(cx, cz, th, lx - 1.6, lf), local(cx, cz, th, lx + 1.6, lf), n=5, h=2.6)
+    for lf in (-d / 2 + 0.2, d / 2 - 0.2):  # banners where the road comes in
+        nobori(*local(cx, cz, th, -w / 2 + 0.3, lf), th - math.pi / 2, "nobori_red" if lf < 0 else "nobori_indigo")
+    taru(*local(cx, cz, th, -w / 2 + 1.0, -d / 2 + 2.2))
+    taru(*local(cx, cz, th, -w / 2 + 1.3, d / 2 - 2.0))
+    cart(*local(cx, cz, th, w / 2 - 2.2, d / 2 - 2.6), th + 0.4)
+    for a in range(int(w / 2) + 1):  # keep trees and grass off it
+        for b in range(int(d / 2) + 1):
+            OCC.append((*local(cx, cz, th, -w / 2 + a * 2, -d / 2 + b * 2), 1.5))
 
 
 def place_at(name):
@@ -2287,9 +2354,9 @@ def beside(name, off, side=1):
 
 
 def dress_market_town():
-    """Tanuki's Market, the second town: a busy main street of stalls and town houses inside its gate, the
-    canal with its fish market, tea house and cherry trees, and the lane of white storehouses and the sake
-    brewery on the way out to the shrine."""
+    """Tanuki's Market, the second town: a busy main street of stalls and shop fronts inside its gate, on over
+    the bridge to the morning market's square and the stalls by the canal with its fish market, tea house and
+    cherry trees, and the lane of white storehouses and the sake brewery on the way out to the shrine."""
     bridges()
 
     # ---------------- The way in: the town gate, its walls and banners.
@@ -2319,6 +2386,7 @@ def dress_market_town():
     market_stall(*local(vx, vz, vth, 2.1, 0), vth, "veg")
     OCC.extend([(vx, vz, 1.4), (*local(vx, vz, vth, 2.1, 0), 1.4)])
     street("street")
+    stall_row(place_at("Tanuki's shop"), (BRIDGE[0][0] - 3.2, BRIDGE[0][1]))  # on down to the bridge
     wx, wz, _ = beside("The greengrocer", 9.5, 1)
     if free(wx, wz, 0.6):
         well(wx, wz)
@@ -2331,6 +2399,10 @@ def dress_market_town():
     cx, cz, cth = beside("The tea house", 4.8, -1)
     chaya(cx, cz, cth)
     OCC.append((cx, cz, 3.0))
+    # The market squares (by the end of main street, and over the bridge), and stalls all along the road.
+    for sq in L["squares"]:
+        morning_market(*sq["at"], *sq["size"], math.radians(sq.get("turn", 0)))
+    stall_row((BRIDGE[0][0] + 3.0, BRIDGE[0][1]), place_at("The lane corner"))
     for k, (x, z) in enumerate(river[::6]):
         i = river.index((x, z))
         if zone_at(x, z)[0] != "canal":

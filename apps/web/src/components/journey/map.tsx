@@ -48,6 +48,8 @@ const FADE = 0.45; // seconds to fade through white between the map and the jour
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
 const REACH_JOURNEY = 80;
+/** How big a picture the water mirrors the world in, of the frame's size, at each quality (none at low). */
+const MIRROR: Record<Quality, number> = { high: 0.5, medium: 0.35, low: 0 };
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
 const KAPPA_MAP_SCALE = 2.3;
 const KAPPA_STRIDE = 0.48; // metres its walk covers per second at normal speed (see the handoff)
@@ -559,6 +561,7 @@ export function JourneyMap({
           setGait(v > 0.15 ? "walk" : "idle", THREE.MathUtils.clamp(v / KAPPA_STRIDE, 0.8, 4));
           mixer?.update(dt);
         }
+        nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
         finish.render();
         raf = requestAnimationFrame(safeFrame);
         return;
@@ -599,6 +602,7 @@ export function JourneyMap({
       aimSun(focus);
       breathe(focus, dt, false);
       world.update(dt, focus, REACH_MAP);
+      nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
       finish.render();
 
       // The HTML on top: the kappa, the places and the towns.
@@ -658,6 +662,7 @@ export function JourneyMap({
       clearTimeout(retry);
       world.dispose();
       finish.dispose();
+      nature.dispose();
       renderer.dispose();
     };
   }, [region, regionId, startAt, kappa3d, forced, arrive]);

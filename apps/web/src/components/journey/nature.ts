@@ -24,6 +24,12 @@ const SWAY: Record<string, number> = {
   foliage: 0.16,
 };
 const SWAY_FOLIAGE = 0.06;
+
+/** The level of the river and the pools (WATER_LEVEL in tools/world/build.py). */
+const WATER_LEVEL = -0.3;
+/** Water over the shallows (mostly see-through, over the sandy bed) and where it is deep. */
+const SHALLOW = "#6a9f8e";
+const DEEP = "#1f5a6a";
 const SWAY_GRASS = 0.06;
 
 /** Ripples: soft swells crossed by finer wavelets. */
@@ -135,9 +141,23 @@ export function createNature(anisotropy: number) {
   let flowing: { tex: THREE.Texture; du: number; dv: number; owner: THREE.Material }[] = [];
   let foams: THREE.MeshStandardMaterial[] = [];
   const done = new WeakSet<THREE.Material>(); // materials already made living
-  const waters = new WeakMap<THREE.Material, THREE.MeshPhysicalMaterial>(); // the model's water → ours
+  // the model's water → ours: with its depth in its colours, or without (shaded as deep)
+  const waters = new WeakMap<THREE.Material, { depth?: THREE.MeshPhysicalMaterial; deep?: THREE.MeshPhysicalMaterial }>();
 
-  function makeWater(from: THREE.Material) {
+  // The world mirrored in the water: the scene drawn again from below the water's plane, into a smaller picture
+  // that the water looks up (see mirror()).
+  const mirrorCam = new THREE.PerspectiveCamera();
+  let mirrorTarget: THREE.WebGLRenderTarget | null = null;
+  const mirrorU = {
+    uMirror: { value: null as THREE.Texture | null },
+    uMirrorMatrix: { value: new THREE.Matrix4() },
+    uMirrorOn: { value: 0 },
+    uLevel: { value: WATER_LEVEL },
+  };
+  let ours: THREE.MeshPhysicalMaterial[] = []; // the water materials made here (hidden while the mirror draws)
+
+  /** `deep` water has no depth of its own in its colours (a well, the kit's): it is shaded as deep. */
+  function makeWater(from: THREE.Material, deep: boolean) {
     const r = bake(ripples);
     const a = copy(r.normal, ripples.size, anisotropy);
     const b = copy(r.normal, [1.3, 1.3], anisotropy);
@@ -145,25 +165,165 @@ export function createNature(anisotropy: number) {
     b.rotation = 0.9;
     const water = new THREE.MeshPhysicalMaterial({
       name: "water",
-      color: new THREE.Color("#2c7489"),
-      roughness: 0.1,
+      color: new THREE.Color("#ffffff"), // the colour comes from the depth, below
+      roughness: 0.08,
       map: tone,
       metalness: 0,
       normalMap: a,
-      normalScale: new THREE.Vector2(1.2, 1.2),
+      normalScale: new THREE.Vector2(1.0, 1.0),
       clearcoat: 0.6,
       clearcoatRoughness: 0.05,
       clearcoatNormalMap: b,
       clearcoatNormalScale: new THREE.Vector2(0.6, 0.6),
       envMapIntensity: 0.7,
+      transparent: true, // the bed shows through the shallows
+      vertexColors: !deep,
     });
+    water.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, mirrorU, {
+        uShallow: { value: new THREE.Color(SHALLOW) },
+        uDeep: { value: new THREE.Color(DEEP) },
+      });
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nuniform mat4 uMirrorMatrix;\nvarying vec4 vMirror;\nvarying float vLevel;")
+        .replace(
+          "#include <project_vertex>",
+          `#include <project_vertex>
+          {
+            #if defined( USE_BATCHING )
+              mat4 toWorld = modelMatrix * batchingMatrix;
+            #elif defined( USE_INSTANCING )
+              mat4 toWorld = modelMatrix * instanceMatrix;
+            #else
+              mat4 toWorld = modelMatrix;
+            #endif
+            vec4 wp = toWorld * vec4(transformed, 1.0);
+            vMirror = uMirrorMatrix * wp;
+            vLevel = wp.y;
+          }`,
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+          uniform sampler2D uMirror;
+          uniform float uMirrorOn;
+          uniform float uLevel;
+          uniform vec3 uShallow;
+          uniform vec3 uDeep;
+          varying vec4 vMirror;
+          varying float vLevel;`,
+        )
+        .replace(
+          "#include <color_fragment>",
+          `// the depth over the bed, in the colours as 0 (at the bank) to 1 (half a metre or more)
+          #ifdef USE_COLOR
+            float deep = smoothstep(0.0, 1.0, clamp(vColor.r, 0.0, 1.0));
+          #else
+            float deep = 1.0;
+          #endif
+          diffuseColor.rgb *= mix(uShallow, uDeep, deep);
+          diffuseColor.a = mix(0.36, 0.94, deep);`,
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `{
+            // more of the sky and the banks the lower you look across the water, more of the bed straight down
+            float facing = saturate(dot(normal, normalize(vViewPosition)));
+            float fresnel = pow(1.0 - facing, 3.0);
+            float onPlane = 1.0 - smoothstep(0.03, 0.12, abs(vLevel - uLevel)); // pools higher up have no mirror
+            float k = uMirrorOn * onPlane * (0.3 + 0.6 * fresnel);
+            if (k > 0.0) {
+              vec2 wobble = (normal - nonPerturbedNormal).xy * 0.12; // the ripples break the reflection up
+              vec3 seen = texture2DProj(uMirror, vec4(vMirror.xy + wobble * vMirror.w, vMirror.zw)).rgb;
+              outgoingLight = mix(outgoingLight, seen * 0.92, k);
+            }
+            diffuseColor.a = mix(diffuseColor.a, 1.0, max(k, fresnel * 0.6));
+          }
+          #include <opaque_fragment>`,
+        );
+    };
+    water.customProgramCacheKey = () => `water-${deep}`;
     flowing.push(
       { tex: a, du: 0.018, dv: 0.011, owner: from },
       { tex: tone, du: 0.018, dv: 0.011, owner: from },
       { tex: b, du: -0.026, dv: 0.017, owner: from },
     );
-    waters.set(from, water);
+    const made = waters.get(from) ?? {};
+    made[deep ? "deep" : "depth"] = water;
+    waters.set(from, made);
+    ours.push(water);
     return water;
+  }
+
+  const eye = new THREE.Vector3();
+  const ahead = new THREE.Vector3();
+  const up = new THREE.Vector3();
+  const plane = new THREE.Plane();
+  const clip = new THREE.Vector4();
+  const q = new THREE.Vector4();
+  const px = new THREE.Vector2();
+
+  /**
+   * Draws the world as the water mirrors it, before the frame (`scale` of the frame's size; 0 for none). The
+   * camera is mirrored in the water's plane and the near plane tilted onto it (Lengyel's oblique clipping, as
+   * three's Reflector does), so nothing under the water is in the reflection. All the big water lies on that
+   * one plane; pools higher up show only the sky.
+   */
+  function mirror(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, scale: number) {
+    mirrorU.uMirrorOn.value = 0;
+    if (scale <= 0 || !ours.length) return;
+    renderer.getDrawingBufferSize(px);
+    const w = Math.max(1, Math.round(px.x * scale));
+    const h = Math.max(1, Math.round(px.y * scale));
+    if (!mirrorTarget) mirrorTarget = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
+    else if (mirrorTarget.width !== w || mirrorTarget.height !== h) mirrorTarget.setSize(w, h);
+
+    camera.updateMatrixWorld();
+    eye.setFromMatrixPosition(camera.matrixWorld);
+    if (eye.y <= WATER_LEVEL) return;
+    ahead.set(0, 0, -1).transformDirection(camera.matrixWorld).add(eye);
+    up.set(0, 1, 0).transformDirection(camera.matrixWorld);
+    mirrorCam.position.set(eye.x, 2 * WATER_LEVEL - eye.y, eye.z);
+    mirrorCam.up.set(up.x, -up.y, up.z);
+    mirrorCam.lookAt(ahead.x, 2 * WATER_LEVEL - ahead.y, ahead.z);
+    mirrorCam.far = camera.far;
+    mirrorCam.updateMatrixWorld();
+    const pm = mirrorCam.projectionMatrix;
+    pm.copy(camera.projectionMatrix);
+    pm.elements[8] *= -1; // the picture is mirrored left to right
+    pm.elements[12] *= -1;
+    mirrorU.uMirrorMatrix.value
+      .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
+      .multiply(pm)
+      .multiply(mirrorCam.matrixWorldInverse);
+    plane.normal.set(0, 1, 0);
+    plane.constant = -WATER_LEVEL;
+    plane.applyMatrix4(mirrorCam.matrixWorldInverse);
+    clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const e = pm.elements;
+    q.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]);
+    clip.multiplyScalar(2 / clip.dot(q));
+    e[2] = clip.x;
+    e[6] = clip.y;
+    e[10] = clip.z + 1;
+    e[14] = clip.w;
+    mirrorCam.projectionMatrixInverse.copy(pm).invert();
+
+    for (const m of ours) m.visible = false;
+    for (const m of foams) m.visible = false;
+    const before = renderer.getRenderTarget();
+    const shadows = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false; // the sun's shadows are already drawn for this frame
+    renderer.setRenderTarget(mirrorTarget);
+    renderer.clear();
+    renderer.render(scene, mirrorCam);
+    renderer.setRenderTarget(before);
+    renderer.shadowMap.autoUpdate = shadows;
+    for (const m of ours) m.visible = true;
+    for (const m of foams) m.visible = true;
+    mirrorU.uMirror.value = mirrorTarget.texture;
+    mirrorU.uMirrorOn.value = 1;
   }
 
   /** Gives a drawn mesh of the world its living material, if it has one (the material once, however many
@@ -179,7 +339,8 @@ export function createNature(anisotropy: number) {
     } else if (FOLIAGE.has(name)) {
       if (first) addWind(m, time, SWAY[name] ?? SWAY_FOLIAGE, false);
     } else if (name === "water") {
-      mesh.material = waters.get(m) ?? makeWater(m);
+      const deep = !mesh.geometry.getAttribute("color");
+      mesh.material = waters.get(m)?.[deep ? "deep" : "depth"] ?? makeWater(m, deep);
       mesh.castShadow = false;
     } else if (name === "shore_foam") {
       if (first) {
@@ -228,9 +389,18 @@ export function createNature(anisotropy: number) {
     for (const f of flowing) if (f.owner === m) f.tex.dispose();
     flowing = flowing.filter((f) => f.owner !== m);
     foams = foams.filter((f) => f !== m);
-    waters.get(m)?.dispose();
+    const made = waters.get(m);
+    for (const w of [made?.depth, made?.deep]) {
+      if (!w) continue;
+      w.dispose();
+      ours = ours.filter((o) => o !== w);
+    }
     waters.delete(m);
   }
 
-  return { dress, update, retire };
+  function dispose() {
+    mirrorTarget?.dispose();
+  }
+
+  return { dress, update, retire, mirror, dispose };
 }

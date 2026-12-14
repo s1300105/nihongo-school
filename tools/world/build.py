@@ -92,7 +92,7 @@ M = {
     "ground": lambda: mat("ground", "#ffffff", 0.95, vcol=True),
     "soil": lambda: mat("soil", "#b4875c", 0.95),
     "soil_dark": lambda: mat("soil_dark", "#9a7049", 0.95),
-    "water": lambda: mat("water", "#86cdee", 0.15),
+    "water": lambda: mat("water", "#86cdee", 0.15, vcol=True),  # its colours hold its depth (see depth_colours)
     "wood": lambda: mat("wood", "#a8774f", 0.8),
     "wood_dark": lambda: mat("wood_dark", "#6e4c33", 0.8),
     "wall": lambda: mat("wall", "#fff4e2", 0.9),
@@ -512,6 +512,8 @@ def ground_colour(x, z, h):
     dp = pond_dist(x, z)
     if dp < 3.0:
         c = c.lerp(Vector(hexcol("#7fae5f")[:3]), 0.55 * smoothstep(3.0, 0.8, dp))
+    if h < WATER_LEVEL:  # the bed: wet sand going to silt, darker the deeper it lies
+        c = c.lerp(Vector(hexcol("#7d6f4e")[:3]), 0.85 * smoothstep(WATER_LEVEL + 0.02, WATER_LEVEL - 0.2, h))
     if MARKET and dist_to(MARKET, x, z) < 3.3 and dr > RIVER_W + 0.6:  # the market street is paved wall to wall
         stone = Vector(hexcol("#d3ccbd")[:3]).lerp(Vector(hexcol("#b8af9e")[:3]), 0.5 + noise(x * 5.3, z * 4.7) * 0.8)
         return c.lerp(stone, smoothstep(3.3, 2.9, dist_to(MARKET, x, z)))
@@ -574,19 +576,21 @@ def build_ground():
     to_obj(bm, "sides", "soil")
 
 
-def ribbon(name, key, line, width, y):
+def ribbon(name, key, line, width, y, across=1):
+    """A strip along a line, `across` faces wide."""
     bm = bmesh.new()
-    left, right = [], []
+    rows = []
     for k, (x, z) in enumerate(line):
         a = line[max(0, k - 1)]
         b = line[min(len(line) - 1, k + 1)]
         dx, dz = b[0] - a[0], b[1] - a[1]
         n = math.hypot(dx, dz) or 1
         px, pz = -dz / n * width / 2, dx / n * width / 2
-        left.append(bm.verts.new(B(x + px, z + pz, y)))
-        right.append(bm.verts.new(B(x - px, z - pz, y)))
+        rows.append([bm.verts.new(B(x + px * (1 - 2 * i / across), z + pz * (1 - 2 * i / across), y))
+                     for i in range(across + 1)])
     for k in range(len(line) - 1):
-        bm.faces.new((left[k], left[k + 1], right[k + 1], right[k]))
+        for i in range(across):
+            bm.faces.new((rows[k][i], rows[k + 1][i], rows[k + 1][i + 1], rows[k][i + 1]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces:
         if f.normal.z < 0:
@@ -594,24 +598,53 @@ def ribbon(name, key, line, width, y):
     return to_obj(bm, name, key, smooth=True)
 
 
+WATER_LEVEL = -0.3
+
+
+def water_depth(x, z):
+    """How deep the water is over the ground, 0 at the bank to 1 at half a metre or more."""
+    return max(0.0, min(1.0, (WATER_LEVEL - height(x, z)) / 0.5))
+
+
+def depth_colours(ob, depth, at=(0.0, 0.0)):
+    """Writes the water's depth at each corner into its colour, (d, d, d) for a depth d from 0 at the bank to 1
+    deep (or a function of the map point): the app shades the water by it, clear over the shallows and dark
+    where it is deep. Water with no colour of its own (white once joined) counts as deep."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    col = bm.loops.layers.color.get("Col") or bm.loops.layers.color.new("Col")
+    for f in bm.faces:
+        for loop in f.loops:
+            co = loop.vert.co
+            d = depth(co.x + at[0], -co.y + at[1]) if callable(depth) else depth
+            loop[col] = (d, d, d, 1.0)
+    bm.to_mesh(ob.data)
+    bm.free()
+    return ob
+
+
 def water():
     inside = [(x, z) for x, z in river if X0 - 1 < x < X1 + 1 and Z0 - 1 < z < Z1 + 1]
     clipped = [(max(X0, min(X1, x)), max(Z0, min(Z1, z))) for x, z in inside]
-    ribbon("river", "water", clipped, RIVER_W * 2 + 0.4, -0.3)
+    depth_colours(ribbon("river", "water", clipped, RIVER_W * 2 + 0.4, WATER_LEVEL, across=6), water_depth)
+    rings = (1.0, 0.86, 0.7, 0.5, 0.28)  # of the way out to the edge: rings round the middle, for the depth
     for p in PONDS:
         bm = bmesh.new()
-        ring = [bm.verts.new(B(math.cos(a) * (pond_radius(a, p) + 0.3), math.sin(a) * (pond_radius(a, p) + 0.3), 0))
-                for a in (k / 64 * 2 * math.pi for k in range(64))]
-        if p["r"] <= 7:
-            faces = [bm.faces.new(ring)]
-        else:  # a big pool's edge bends in and out too far for one face: a fan of triangles from its middle
-            mid = bm.verts.new((0, 0, 0))
-            faces = [bm.faces.new((mid, ring[k], ring[(k + 1) % 64])) for k in range(64)]
+        angles = [k / 64 * 2 * math.pi for k in range(64)]
+        grid = [[bm.verts.new(B(math.cos(a) * (pond_radius(a, p) + 0.3) * f, math.sin(a) * (pond_radius(a, p) + 0.3) * f, 0))
+                 for a in angles] for f in rings]
+        mid = bm.verts.new((0, 0, 0))
+        faces = []
+        for outer, inner in zip(grid, grid[1:]):
+            for k in range(64):
+                faces.append(bm.faces.new((outer[k], outer[(k + 1) % 64], inner[(k + 1) % 64], inner[k])))
+        faces += [bm.faces.new((mid, grid[-1][k], grid[-1][(k + 1) % 64])) for k in range(64)]
         for face in faces:
             face.normal_update()
             if face.normal.z < 0:
                 face.normal_flip()
-        place(to_obj(bm, "pond", "water"), p["at"][0], p["at"][1], -0.3)
+        ob = place(to_obj(bm, "pond", "water"), p["at"][0], p["at"][1], WATER_LEVEL)
+        depth_colours(ob, water_depth, p["at"])
 
 
 # ---------------------------------------------------------------- props
@@ -1714,7 +1747,7 @@ def mark_areas():
         f = bm.faces.new(ring)
         if f.normal.z < 0:
             f.normal_flip()
-        place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi))
+        depth_colours(place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi)), 0.95)
         for j in range(10):
             b = random.uniform(0, 2 * math.pi)
             cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.1), (x + math.cos(b) * rad * 1.2, z + math.sin(b) * rad, height(x, z) - 0.05), segs=5, smooth=False)
@@ -1900,7 +1933,7 @@ def ground_cover():
         for f in bm.faces:
             if f.normal.z < 0:
                 f.normal_flip()
-        place(to_obj(bm, "puddle", "water"), x, z, height(x, z) + 0.03, rot=random.uniform(0, math.pi))
+        depth_colours(place(to_obj(bm, "puddle", "water"), x, z, height(x, z) + 0.03, rot=random.uniform(0, math.pi)), 0.9)
 
 
 # ---------------------------------------------------------------- build, join, export
@@ -2337,7 +2370,7 @@ def dress_pond_town():
         f = bm.faces.new(ring)
         if f.normal.z < 0:
             f.normal_flip()
-        place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi))
+        depth_colours(place(to_obj(bm, "pool", "water"), x, z, height(x, z) + 0.04, rot=random.uniform(0, math.pi)), 0.95)
         for j in range(8):
             b = random.uniform(0, 2 * math.pi)
             cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.1),

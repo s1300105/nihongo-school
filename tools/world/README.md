@@ -27,6 +27,7 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5
   - `dress`：飾り付けの関数（`build.py` の `TOWN_DRESS`）
   - `rim`（町を囲む高台：高さ・幅・出口の隙間）、`openings`（道が町を出るところ）、`bumps`（崖や丘）
   - `ponds`（池をいくつでも）、`river` と `river_w`（小川）
+  - 池と川の水面は高さ −0.3 の一枚の平面。水面の頂点の色に、その下の地面までの深さ（岸で0、0.5 m以上で1）が入っていて、アプリは浅いところを透けた明るい色、深いところを暗い色で塗り、その平面に映る景色（鏡像）を重ねる。池の水面は深さが分かるよう同心円状に、川は幅方向に6つに分けてある。小さな水たまりや溜め池は深さ一定。
   - `towns`（町の中の区域。地図に名前が出る）、`places`（場所5〜8つ）、`exit`（出口と次の町）
   - `zones`（区域ごとの地面の色・草・空気・霧など。`effectAt` で霧の場所を変えられる。`flowers` は草むらに咲く花の割合（0〜1、なければ0.045）、`flower_kinds` はその区域に咲く花の色（`clover`・`flower_yellow`・`flower_pink`・`flower_violet`・`flower_red`）。`effect` は `mist`・`leaves`・`fireworks`・`butterflies`・`dragonflies`）
   - `house`（河童の池の町だけ：入口近くの河童の家の位置）

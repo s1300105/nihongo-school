@@ -3,8 +3,9 @@ import type { Zone } from "./mood";
 
 /**
  * What moves in the air of each area (the region file's `zones[].effect`): mist drifting low over the kappa's
- * wetland, leaves falling in the shrine's woods, fireworks over the festival at night. Each runs only near its
- * area, so a device only pays for what can be seen.
+ * wetland, leaves falling in the shrine's woods, fireworks over the festival at night, butterflies over the
+ * meadows and dragonflies darting over a pond. Each runs only near its area, so a device only pays for what can be
+ * seen.
  */
 export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
   const group = new THREE.Group();
@@ -70,6 +71,71 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
             pos[i * 3 + 1] -= (0.45 + (i % 5) * 0.08) * dt;
             pos[i * 3 + 2] += Math.cos(time * 1.1 + i * 0.7) * 0.4 * dt;
             if (pos[i * 3 + 1] < 2.5) reset(i, false);
+          }
+          geo.attributes.position.needsUpdate = true;
+        },
+      });
+    } else if (zone.effect === "butterflies" || zone.effect === "dragonflies") {
+      // Each flier wanders round a spot of its own: butterflies flutter low and slow over the flowers, dragonflies
+      // dart about over the water, hanging still a moment between darts.
+      const dragon = zone.effect === "dragonflies";
+      const N = dragon ? 26 : 40;
+      const pos = new Float32Array(N * 3);
+      const col = new Float32Array(N * 3);
+      const palette = (dragon ? ["#d8422f", "#3f7fd0", "#d8422f", "#6a9a3a"] : ["#ffffff", "#f6d548", "#f39a3a", "#ffffff", "#b9a4f0"]).map(
+        (c) => new THREE.Color(c),
+      );
+      const home = new Float32Array(N * 2);
+      const at = new Float32Array(N * 2); // where a dragonfly is now, and where it darts to
+      const to = new Float32Array(N * 2);
+      const wait = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const a = rand() * Math.PI * 2;
+        const r = Math.sqrt(rand()) * reach * 0.85;
+        home[i * 2] = cx + Math.cos(a) * r;
+        home[i * 2 + 1] = cz + Math.sin(a) * r;
+        at[i * 2] = to[i * 2] = home[i * 2];
+        at[i * 2 + 1] = to[i * 2 + 1] = home[i * 2 + 1];
+        wait[i] = rand() * 2;
+        const c = palette[i % palette.length];
+        col.set([c.r, c.g, c.b], i * 3);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({ size: dragon ? 0.2 : 0.22, vertexColors: true, map: wingTexture(dragon), transparent: true, depthWrite: false, opacity: 0 });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      group.add(pts);
+      weights.push({
+        zone,
+        run: (dt, near, time) => {
+          mat.opacity = near;
+          if (near <= 0) return;
+          for (let i = 0; i < N; i++) {
+            if (dragon) {
+              wait[i] -= dt;
+              if (wait[i] <= 0) {
+                const a = rand() * Math.PI * 2;
+                to[i * 2] = home[i * 2] + Math.cos(a) * (1 + rand() * 3);
+                to[i * 2 + 1] = home[i * 2 + 1] + Math.sin(a) * (1 + rand() * 3);
+                wait[i] = 0.8 + rand() * 1.8;
+              }
+              const k = 1 - Math.exp(-dt * 6);
+              at[i * 2] += (to[i * 2] - at[i * 2]) * k;
+              at[i * 2 + 1] += (to[i * 2 + 1] - at[i * 2 + 1]) * k;
+              pos.set([at[i * 2], 0.7 + 0.25 * Math.sin(time * 0.9 + i * 2.3), at[i * 2 + 1]], i * 3);
+            } else {
+              const t = time * (0.35 + (i % 4) * 0.06) + i * 1.7;
+              pos.set(
+                [
+                  home[i * 2] + Math.sin(t) * 1.6 + Math.sin(t * 2.3) * 0.5,
+                  0.45 + 0.35 * Math.abs(Math.sin(t * 3.1)) + 0.1 * Math.sin(time * 14 + i),
+                  home[i * 2 + 1] + Math.cos(t * 0.8) * 1.6 + Math.sin(t * 1.9) * 0.4,
+                ],
+                i * 3,
+              );
+            }
           }
           geo.attributes.position.needsUpdate = true;
         },
@@ -167,5 +233,29 @@ function leafTexture() {
   g.beginPath();
   g.ellipse(16, 16, 13, 6, 0.7, 0, Math.PI * 2);
   g.fill();
+  return new THREE.CanvasTexture(c);
+}
+
+/** A flier seen from above: a butterfly's four round wings, or a dragonfly's long body and narrow wings. */
+function wingTexture(dragon: boolean) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 32;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffffff";
+  if (dragon) {
+    g.fillRect(15, 4, 2, 24);
+    for (const [y, r] of [[11, -0.25], [15, 0.25]] as const) {
+      g.beginPath();
+      g.ellipse(9, y, 7, 2, r, 0, Math.PI * 2);
+      g.ellipse(23, y, 7, 2, -r, 0, Math.PI * 2);
+      g.fill();
+    }
+  } else {
+    for (const [x, y, rx, ry] of [[10, 12, 7, 6], [22, 12, 7, 6], [11, 21, 5, 4], [21, 21, 5, 4]]) {
+      g.beginPath();
+      g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
   return new THREE.CanvasTexture(c);
 }

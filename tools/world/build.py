@@ -85,7 +85,7 @@ def leafy(name, color, rough=0.9):
     return mat(name, "#ffffff", rough, vcol=True)
 
 
-LEAFY = ("cherry", "cherry_deep", "leaf", "pine", "maple", "cedar", "willow", "bamboo_leaf", "reed",
+LEAFY = ("cherry", "cherry_deep", "leaf", "pine", "maple", "cedar", "willow", "bamboo_leaf", "reed", "zelkova", "persimmon_leaf",
          "grass", "grass_lush", "grass_dark", "grass_gold")
 
 M = {
@@ -188,6 +188,20 @@ M = {
     "hydrangea_purple": lambda: mat("hydrangea_purple", "#a983d4", 0.8),
     "board_fence": lambda: mat("board_fence", "#5a4232", 0.85),
     "rock_mountain": lambda: mat("rock_mountain", "#8c8a82", 0.95),
+    # the wild things of the kappa's country
+    "flower_pink": lambda: mat("flower_pink", "#f39bc0", 0.8),
+    "flower_violet": lambda: mat("flower_violet", "#9b7fe0", 0.8),
+    "flower_red": lambda: mat("flower_red", "#e0392b", 0.8),
+    "fern": lambda: leafy("fern", "#4f9140", 0.9),
+    "susuki_leaf": lambda: leafy("susuki_leaf", "#8fae5a", 0.9),
+    "susuki": lambda: mat("susuki", "#e6dcc0", 0.95),
+    "zelkova": lambda: leafy("zelkova", "#5c9c4c", 0.9),
+    "persimmon_leaf": lambda: leafy("persimmon_leaf", "#6d9c3c", 0.9),
+    "persimmon": lambda: mat("persimmon", "#f08a2a", 0.5),
+    "mushroom_cap": lambda: mat("mushroom_cap", "#c8553d", 0.6),
+    "mushroom_stem": lambda: mat("mushroom_stem", "#f1e8d6", 0.8),
+    "heron": lambda: mat("heron", "#f4f3ee", 0.8),
+    "beak": lambda: mat("beak", "#e0b23a", 0.6),
 }
 
 
@@ -588,9 +602,15 @@ def water():
         bm = bmesh.new()
         ring = [bm.verts.new(B(math.cos(a) * (pond_radius(a, p) + 0.3), math.sin(a) * (pond_radius(a, p) + 0.3), 0))
                 for a in (k / 64 * 2 * math.pi for k in range(64))]
-        face = bm.faces.new(ring)
-        if face.normal.z < 0:
-            face.normal_flip()
+        if p["r"] <= 7:
+            faces = [bm.faces.new(ring)]
+        else:  # a big pool's edge bends in and out too far for one face: a fan of triangles from its middle
+            mid = bm.verts.new((0, 0, 0))
+            faces = [bm.faces.new((mid, ring[k], ring[(k + 1) % 64])) for k in range(64)]
+        for face in faces:
+            face.normal_update()
+            if face.normal.z < 0:
+                face.normal_flip()
         place(to_obj(bm, "pond", "water"), p["at"][0], p["at"][1], -0.3)
 
 
@@ -1836,7 +1856,7 @@ def flower(key):
 
 for _key in GRASS_TALL:
     KIT[_key] = (lambda x, z, s, key=_key: grass_tuft(key), 3)
-for _key in ("clover", "flower_yellow"):
+for _key in ("clover", "flower_yellow", "flower_pink", "flower_violet", "flower_red"):
     KIT[_key] = (lambda x, z, s, key=_key: flower(key), 1)
 
 
@@ -1861,7 +1881,10 @@ def ground_cover():
         y = height(x, z)
         PLACED.append((key, random.randrange(3), x, y, z, random.uniform(0, 2 * math.pi), random.uniform(0.85, 1.15)))
         if random.random() < zd.get("flowers", 0.14 if zone in ("pond", "gate") else 0.045):
-            fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
+            if zd.get("flower_kinds"):  # a zone's own wildflowers
+                fk = random.choice(zd["flower_kinds"])
+            else:
+                fk = "clover" if zone == "pond" or random.random() < 0.5 else "flower_yellow"
             PLACED.append((fk, 0, x + 0.12, y, z, 0.0, 1.0))
     # puddles in the kappa's wet ground
     px, pz = pond_at
@@ -2038,6 +2061,171 @@ def pond_life(p, rocks=24, lilies=14, lotus=6, reeds=22, irises=6, open_from=Non
                  segs=5, smooth=False)
 
 
+# ---------------------------------------------------------------- the wild things of the kappa's country
+
+@kit("fern", 3)
+def fern(x, z, s=1.0):
+    """A clump of fern: arching fronds spread out from the middle, a few younger ones standing up inside."""
+    y = height(x, z)
+    n = random.randint(7, 9)
+    for k in range(n):
+        a = k / n * 2 * math.pi + random.uniform(-0.2, 0.2)
+        ln = random.uniform(0.85, 1.15) * s
+        f = blob("fern", "fern", 0.11 * ln, (x + math.cos(a) * 0.3 * ln, z + math.sin(a) * 0.3 * ln, y + 0.2 * ln), sub=1,
+                 scale=(3.2, 0.9, 0.3))
+        f.rotation_euler = (0, -random.uniform(0.35, 0.6), -a)  # (Blender's y is the map's -z)
+    for k in range(3):
+        a = random.uniform(0, 2 * math.pi)
+        f = blob("fern", "fern", 0.08 * s, (x + math.cos(a) * 0.08 * s, z + math.sin(a) * 0.08 * s, y + 0.3 * s), sub=1,
+                 scale=(3.0, 0.8, 0.3))
+        f.rotation_euler = (0, -1.1, -a)
+
+
+@kit("susuki", 3)
+def susuki(x, z, s=1.0):
+    """Japanese pampas grass: a fountain of long thin leaves and pale silky plumes nodding over it."""
+    y = height(x, z)
+    for k in range(12):
+        a = random.uniform(0, 2 * math.pi)
+        rod("susuki_leaf", "susuki_leaf", 0.025 * s, random.uniform(0.7, 1.1) * s, (x, z, y - 0.05), a,
+            random.uniform(0.9, 1.3), segs=4)
+    for k in range(6):
+        a = random.uniform(0, 2 * math.pi)
+        el = random.uniform(1.1, 1.4)
+        ln = random.uniform(1.1, 1.5) * s
+        rod("susuki_stem", "susuki_leaf", 0.012 * s, ln, (x, z, y - 0.05), a, el, segs=4)
+        ex, ez, ey = x + math.cos(a) * math.cos(el) * ln, z + math.sin(a) * math.cos(el) * ln, y + math.sin(el) * ln
+        blob("susuki_plume", "susuki", 0.07 * s, (ex + math.cos(a) * 0.08 * s, ez + math.sin(a) * 0.08 * s, ey + 0.05 * s),
+             sub=1, scale=(1.0, 1.0, 3.2))
+
+
+@kit("zelkova", 3)
+def zelkova(x, z, s=1.0):
+    """A great zelkova standing alone in the fields: a short trunk forking into upswept limbs, and a broad
+    crown like an opened fan."""
+    y = height(x, z)
+    cylinder("trunk", "cedar_bark", 0.28 * s, 1.6 * s, (x, z, y - 0.1), segs=10, r2=0.22 * s)
+    for k in range(4):
+        a = k / 4 * 2 * math.pi + random.uniform(-0.3, 0.3)
+        rod("limb", "cedar_bark", 0.12 * s, 2.0 * s, (x, z, y + 1.4 * s), a, 1.05, segs=7)
+    for k in range(7):
+        a = k / 7 * 2 * math.pi + random.uniform(-0.2, 0.2)
+        blob("crown", "zelkova", random.uniform(1.0, 1.3) * s,
+             (x + math.cos(a) * 1.9 * s, z + math.sin(a) * 1.9 * s, y + random.uniform(3.4, 4.0) * s), scale=(1.2, 1.2, 0.75))
+    blob("crown", "zelkova", 1.5 * s, (x, z, y + 4.3 * s), scale=(1.3, 1.3, 0.7))
+
+
+@kit("persimmon", 2)
+def persimmon(x, z, s=1.0):
+    """A persimmon tree by the house, hung with orange fruit."""
+    y = height(x, z)
+    cylinder("trunk", "wood_dark", 0.13 * s, 1.4 * s, (x, z, y - 0.1), segs=8, r2=0.1 * s)
+    for k in range(3):
+        a = k * 2.1 + random.random()
+        blob("crown", "persimmon_leaf", random.uniform(0.7, 0.85) * s,
+             (x + math.cos(a) * 0.45 * s, z + math.sin(a) * 0.45 * s, y + random.uniform(1.8, 2.2) * s), scale=(1.15, 1.15, 0.85))
+    for k in range(10):
+        a, up = random.uniform(0, 2 * math.pi), random.uniform(-0.6, 0.4)
+        blob("fruit", "persimmon", 0.08 * s, (x + math.cos(a) * math.cos(up) * 1.0 * s, z + math.sin(a) * math.cos(up) * 1.0 * s,
+                                              y + 2.0 * s + math.sin(up) * 0.8 * s), sub=1, scale=(1, 1, 0.8))
+
+
+@kit("mushrooms", 3)
+def mushrooms(x, z, s=1.0):
+    """A ring of little mushrooms in the moss."""
+    y = height(x, z)
+    for k in range(random.randint(3, 5)):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(0.0, 0.25) * s
+        mx, mz = x + math.cos(a) * rr, z + math.sin(a) * rr
+        h = random.uniform(0.08, 0.18) * s
+        cylinder("mushroom_stem", "mushroom_stem", 0.022 * s, h, (mx, mz, y - 0.02), segs=6, smooth=False)
+        blob("mushroom_cap", random.choice(("mushroom_cap", "mushroom_cap", "mushroom_stem")), random.uniform(0.05, 0.08) * s,
+             (mx, mz, y + h), sub=1, scale=(1.0, 1.0, 0.55))
+
+
+mushrooms_ = mushrooms  # (for where a count is called `mushrooms`)
+
+
+def fallen_log(x, z, th, s=1.0):
+    """A great old trunk lying in the forest, grown over with moss, mushrooms and fern."""
+    y = height(x, z)
+    ln = 4.2 * s
+    sx, sz = x - math.cos(th) * ln / 2, z - math.sin(th) * ln / 2
+    rod("log", "cedar_bark", 0.36 * s, ln, (sx, sz, y + 0.28 * s), th, 0.0, segs=10)
+    for k in range(5):
+        f = (k + 0.5) / 5
+        blob("log_moss", "moss", 0.3 * s, (sx + math.cos(th) * ln * f, sz + math.sin(th) * ln * f, y + 0.58 * s), sub=1,
+             scale=(1.5, 1.2, 0.35))
+    blob("root_plate", "cedar_bark", 0.6 * s, (sx, sz, y + 0.45 * s), sub=1, scale=(0.4, 1.3, 1.2))
+    for k in range(2):
+        side = 1 if k else -1
+        mushrooms(x - math.sin(th) * side * 0.5 * s, z + math.cos(th) * side * 0.5 * s, 0.9)
+        fern(x + math.cos(th) * side * 1.2 * s - math.sin(th) * side * 0.7, z + math.sin(th) * side * 1.2 * s + math.cos(th) * side * 0.7,
+             random.uniform(0.9, 1.2))
+
+
+def stump(x, z, s=1.0):
+    y = height(x, z)
+    cylinder("stump", "cedar_bark", 0.4 * s, 0.5 * s, (x, z, y - 0.1), segs=10, r2=0.34 * s)
+    cylinder("stump_top", "wood", 0.33 * s, 0.03, (x, z, y + 0.39 * s), segs=10, smooth=False)
+    blob("stump_moss", "moss", 0.22 * s, (x + 0.2 * s, z, y + 0.3 * s), sub=1, scale=(1.3, 1.1, 0.4))
+
+
+def heron(x, z, th, y=None):
+    """A grey heron (here white, an egret) standing in the shallows on its long legs."""
+    y = height(x, z) if y is None else y
+    for side in (-1, 1):
+        lx, lz = local(x, z, th, side * 0.05, 0)
+        cylinder("heron_leg", "black", 0.012, 0.42, (lx, lz, y - 0.05), segs=4, smooth=False)
+    fwd = math.pi / 2 - th  # the map direction it faces
+    bx, bz = local(x, z, th, 0, -0.08)
+    rod("heron_body", "heron", 0.13, 0.42, (bx, bz, y + 0.5), fwd, 0.35, segs=8)
+    rod("heron_tail", "heron", 0.07, 0.2, (bx, bz, y + 0.5), fwd + math.pi, -0.3, segs=6)
+    nx, nz = local(x, z, th, 0, 0.28)
+    rod("heron_neck", "heron", 0.035, 0.34, (nx, nz, y + 0.62), fwd, 1.25, segs=5)
+    hx, hz = local(x, z, th, 0, 0.36)
+    blob("heron_head", "heron", 0.055, (hx, hz, y + 0.96), sub=1)
+    rod("heron_beak", "beak", 0.015, 0.2, (*local(x, z, th, 0, 0.39), y + 0.96), fwd, -0.15, segs=4)
+
+
+def rock_island(x, z, s=1.0):
+    """A little island of mossy rocks in the pond with a pine leaning out over the water."""
+    for k in range(6):
+        a, rr = k / 6 * 2 * math.pi + random.uniform(-0.3, 0.3), random.uniform(0.3, 0.8) * s
+        r = random.uniform(0.6, 0.9) * s
+        blob("island_rock", random.choice(("moss_stone", "stone_dark")), r, (x + math.cos(a) * rr, z + math.sin(a) * rr, -0.45),
+             sub=1, scale=(1.2, 1.1, 0.8), smooth=False)
+    blob("island_rock", "moss_stone", 0.9 * s, (x, z, -0.2), sub=1, scale=(1.3, 1.2, 0.9), smooth=False)
+    top = -0.2 + 0.9 * s * 0.9
+    blob("island_moss", "moss", 0.7 * s, (x, z, top - 0.12), sub=1, scale=(1.3, 1.2, 0.35))
+    pine(x + 0.2, z - 0.1, 0.9 * s, y=top - 0.05)
+    for k in range(14):  # reeds at its foot
+        a = random.uniform(0, 2 * math.pi)
+        rr = random.uniform(1.0, 1.4) * s
+        cylinder("reed", "reed", 0.025, random.uniform(0.5, 1.0), (x + math.cos(a) * rr, z + math.sin(a) * rr, -0.28),
+                 segs=5, smooth=False)
+
+
+def wild_floor(zone_id, logs, stumps, ferns, mushrooms):
+    """The floor of a wood: fallen trunks, stumps, fern and mushrooms, where there is room."""
+    z_ = ZONE_BY_ID[zone_id]
+    for n, r, make in ((logs, 2.4, lambda x, z: fallen_log(x, z, random.uniform(0, math.pi), random.uniform(0.9, 1.2))),
+                       (stumps, 0.6, lambda x, z: stump(x, z, random.uniform(0.9, 1.3)))):
+        for _ in range(n * 60):
+            if n <= 0:
+                break
+            a, rr = random.uniform(0, 2 * math.pi), z_["r"] * math.sqrt(random.random())
+            x, z = z_["at"][0] + math.cos(a) * rr, z_["at"][1] + math.sin(a) * rr
+            if zone_at(x, z)[0] == zone_id and free(x, z, r, 1.6):
+                make(x, z)
+                OCC.append((x, z, r))
+                n -= 1
+    if ferns:
+        scatter(zone_id, [fern], ferns, r=0.45, s=(0.8, 1.4))
+    if mushrooms:
+        scatter(zone_id, [mushrooms_], mushrooms, r=0.25, s=(0.8, 1.3))
+
+
 def dress_pond_town():
     """Kappa's Pond, the first town: wild country more than a village. The kappa's home on its pool, a great
     fall dropping from the crag behind, an old forest of giant cedars round a sacred camphor, boulders along
@@ -2066,36 +2254,77 @@ def dress_pond_town():
             mossy_rock(x, z, random.uniform(1.3, 2.4))
             OCC.append((x, z, 0.9))
     scatter("forest", [hydrangea, bush], 10, r=0.6)
+    wild_floor("forest", logs=2, stumps=2, ferns=34, mushrooms=16)
 
-    # ---------------- Kappa's home: the pool, the hut on stilts, the boat, the little shrine and its stone kappa.
+    # ---------------- Kappa's home, where the road comes in: a thatched house with its garden by a great pond, a
+    # cascade falling into the pond from the slope behind, the hut on stilts, a rock island, the little shrine.
     px, pz = home["at"]
-    pond_life(home, rocks=30, lilies=18, lotus=8, reeds=26, irises=8, open_from=(1.9, 3.0))
-    hut = (px - 4.0, pz + 4.4)  # on the near bank, its plank walk coming out to the path
+
+    def bank(a, off):  # a point off the pond's edge (outside if off > 0) at angle a round it
+        rr = pond_radius(a, home) + off
+        return px + math.cos(a) * rr, pz + math.sin(a) * rr
+
+    pond_life(home, rocks=46, lilies=36, lotus=20, reeds=44, irises=14, open_from=(1.7, 2.6))
+    hx, hz = L.get("house", [px - 11.5, pz + 9.5])  # the house, facing the road
+    th = facing(0, 1)
+    minka(hx, hz, th, w=4.2, d=3.0)
+    OCC.append((hx, hz, 3.6))
+    well(*local(hx, hz, th, 3.4, 0.6))
+    OCC.append((*local(hx, hz, th, 3.4, 0.6), 0.6))
+    for k, (lx, lf) in enumerate(((-3.3, -0.8), (3.1, -2.4))):
+        persimmon(*local(hx, hz, th, lx, lf), 1.05)
+        OCC.append((*local(hx, hz, th, lx, lf), 1.2))
+    haystack(*local(hx, hz, th, -3.4, 1.6))
+    fence(local(hx, hz, th, -4.6, 2.9), local(hx, hz, th, -1.6, 2.9))
+    fence(local(hx, hz, th, 1.8, 2.9), local(hx, hz, th, 4.6, 2.9))
+    for k in range(4):  # stepping stones from the door to the road
+        sx, sz = local(hx, hz, th, 0.2 * (k % 2), 2.1 + k * 0.62)
+        blob("step", "step_stone", 0.26, (sx, sz, height(sx, sz) - 0.02), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
+    cucumber_trellis(*local(hx, hz, th, -1.0, -3.6), facing(1, 0), n=4)  # the kappa's own patch, behind the house
+    OCC.append((*local(hx, hz, th, -1.0, -3.6), 2.6))
+    # a jetty from the garden out into the pond, the boat tied up at its end
+    a_j = math.atan2(hz - pz, hx - px)
+    jx, jz = bank(a_j, 0.4)
+    ex, ez = bank(a_j, -2.6)
+    boardwalk([(jx, jz), (ex, ez)])
+    boat(ex + math.cos(a_j - 1.2) * 1.0, ez + math.sin(a_j - 1.2) * 1.0, a_j)
+    OCC.append((jx, jz, 1.2))
+    hut = bank(1.85, -1.6)  # the hut on stilts, in the water by the road, its plank walk out to the path
     stilt_hut(*hut, facing(-0.15, 1.0))
     OCC.append((hut[0], hut[1] + 2.0, 3.0))
-    boat(px + 1.0, pz - 1.2, 0.4)
-    for k in range(5):  # stepping stones out to the boat
-        f = k / 4
-        blob("step", "stone", 0.3, (px + 3.6 - f * 2.0, pz + 4.4 - f * 4.0, -0.24), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
-    hx, hz = px + 4.0, pz + home["r"] + 9.0  # the shrine across the path from the pool, facing it
+    rock_island(px + 1.5, pz - 2.0, 1.1)
+    for k in range(6):  # stepping stones across the shallows to the island
+        f = k / 5
+        sx, sz = px + 5.4 - f * 3.2, pz + 3.6 - f * 4.2
+        blob("step", "stone", 0.3, (sx, sz, -0.24), sub=1, scale=(1.3, 1.1, 0.35), smooth=False)
+    for a in (0.3, 3.4, 4.6):  # herons in the shallows
+        x, z = bank(a, -1.2)
+        heron(x, z, random.uniform(0, 2 * math.pi), y=-0.3)
+    # the cascade into the pond from the slope behind it (the bump in the map), between mossy rocks
+    fa = math.pi * 1.06
+    cx, cz = bank(fa, 0.9)
+    tall_falls(cx, cz, fa + math.pi, max(3.2, height(*bank(fa, 3.5)) + 0.8), wide=0.8)
+    OCC.append((*bank(fa, 2.0), 3.6))
+    sx, sz = px + 4.0, 21.5  # the shrine across the path from the pond, facing it
     th = facing(0, -1)
-    hokora(hx, hz, th)
-    torii(*local(hx, hz, th, 0, 1.2), 0.0, s=0.6)
+    hokora(sx, sz, th)
+    torii(*local(sx, sz, th, 0, 1.2), 0.0, s=0.6)
     for k in range(6):
-        kappa_statue(*local(hx, hz, th, -2.6 + k * 0.6 + (1.3 if k > 2 else 0), 0.4))
-    OCC.append((hx, hz, 3.2))
-    for tx, tz in ((px + 4.0, pz - 5.6), (px - 7.0, pz - 3.5), (px + 6.4, pz + 6.4)):
-        toro(tx, tz)
-        OCC.append((tx, tz, 0.6))
-    cucumber_trellis(px - 12.0, pz + 2.0, facing(1, 0), n=4)  # the kappa's own patch, behind the hut
-    OCC.append((px - 12.0, pz + 2.0, 3.0))
-    for wx, wz in ((px + 7.5, pz - 2.5), (px - 8.5, pz - 6.5), (px + 2.0, pz - 9.5)):
-        if free(wx, wz, 1.6, 3.6):
-            willow(wx, wz, 1.15)
+        kappa_statue(*local(sx, sz, th, -2.6 + k * 0.6 + (1.3 if k > 2 else 0), 0.4))
+    OCC.append((sx, sz, 3.2))
+    for a in (-0.4, 0.6, 2.9, 4.2):  # stone lanterns round the pond
+        tx, tz = bank(a, 1.5)
+        if free(tx, tz, 0.4, 1.4):
+            toro(tx, tz)
+            OCC.append((tx, tz, 0.6))
+    for a in (-0.2, 0.25, 3.9, 4.4, 5.0):  # willows hanging over the water
+        wx, wz = bank(a, 2.4)
+        if free(wx, wz, 1.4, 3.0):
+            willow(wx, wz, random.uniform(1.1, 1.3))
             OCC.append((wx, wz, 1.8))
     fireflies(px, pz, home["r"] + 2.5, 50)
-    bamboo_grove(px - 15.0, pz - 8.0, n=14, spread=2.0)
-    OCC.append((px - 15.0, pz - 8.0, 2.6))
+    bamboo_grove(px - 14.0, pz - 12.0, n=14, spread=2.0)
+    OCC.append((px - 14.0, pz - 12.0, 2.6))
     for k in range(10):  # little pools among the reeds round the home
         a, rr = random.uniform(0, 2 * math.pi), random.uniform(home["r"] + 4, home["r"] + 11)
         x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
@@ -2116,6 +2345,8 @@ def dress_pond_town():
         OCC.append((x, z, rad + 0.6))
     scatter("home", [hydrangea], 14, r=0.8)
     scatter("home", [cherry, maple, bush], 10, r=1.0)
+    scatter("home", [fern], 10, r=0.5)
+    scatter("home", [susuki], 6, r=0.6)
 
     # ---------------- The falls: a crag behind, the water dropping into a deep pool, a sacred rock, maples.
     bx, bz = basin["at"]
@@ -2140,6 +2371,7 @@ def dress_pond_town():
             OCC.append((x, z, 1.7))
     scatter("falls", [maple, maple, cedar], 14, r=1.1)
     scatter("falls", [mossy_rock], 14, r=0.8, s=(1.0, 2.0))
+    wild_floor("falls", logs=1, stumps=2, ferns=24, mushrooms=8)
     for k, (x, z) in enumerate(road):  # the bamboo path: groves either side, stone lanterns
         if zone_at(x, z)[0] != "falls" or k % 18:
             continue
@@ -2191,6 +2423,16 @@ def dress_pond_town():
             willow(x, z, 1.05)
             OCC.append((x, z, 1.8))
     scatter("fields", [cherry, cherry, bush], 12, r=1.0)
+    for x, z in ((21.0, -8.5), (40.5, -9.0), (15.0, -24.0), (44.0, -20.0)):  # great zelkovas, behind the road
+        if free(x, z, 2.4, 3.0):
+            zelkova(x, z, random.uniform(1.0, 1.2))
+            OCC.append((x, z, 2.6))
+    scatter("fields", [susuki], 24, r=0.6)
+    scatter("fields", [mountain_rock], 4, r=1.2, s=(1.0, 1.5))  # boulders left in the meadows
+    wild_floor("fields", logs=0, stumps=1, ferns=0, mushrooms=0)
+    for a in (0.8, 3.3):  # herons in the marsh
+        x, z = qx + math.cos(a) * (marsh["r"] - 1.2), qz + math.sin(a) * (marsh["r"] - 1.2)
+        heron(x, z, random.uniform(0, 2 * math.pi), y=-0.3)
     ex, ez = OPENINGS[0]
     k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] - (ex - 5.0), road[i][1] - ez))
     kido(road[k][0], road[k][1], heading(road, k))  # the gate out of town
@@ -2841,8 +3083,10 @@ road_out = [[r3(x), r3(walk_height(x, z)), r3(z)] for x, z in road]  # (before t
 # A tree in the kit is drawn in one call: its leaves, trunk and flowers share one material, "foliage", with
 # their colours in the vertex colours (the trunk loses its grain, which hardly shows). How far each part sways
 # goes into its wind weight, as a share of the most any foliage sways (a willow's).
-TREES = {"cherry", "maple", "pine", "cedar", "bush", "willow", "hydrangea", "bamboo"}
-SWAY_SHARE = {"willow": 1.0, "bamboo_leaf": 0.62, "reed": 0.44, "cedar": 0.22, "pine": 0.22}
+TREES = {"cherry", "maple", "pine", "cedar", "bush", "willow", "hydrangea", "bamboo",
+         "fern", "susuki", "zelkova", "persimmon", "mushrooms"}
+SWAY_SHARE = {"willow": 1.0, "bamboo_leaf": 0.62, "reed": 0.44, "cedar": 0.22, "pine": 0.22, "susuki_leaf": 0.9,
+              "fern": 0.5, "zelkova": 0.3}
 
 
 def one_material(objs):

@@ -22,7 +22,7 @@ export default async function MemoryReviewPage() {
       </div>
     );
   }
-  const homework: number[] = []; // Kappa's homework comes next
+  const homework = review.exercises.flatMap((x, i) => (x.kind === "fix" ? [i] : []));
   return (
     <Player
       exercises={review.exercises}

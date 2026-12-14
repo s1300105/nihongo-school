@@ -14,11 +14,15 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
+import { makeHomework } from "./homework";
 import { strengthOf, type Memory, type Strength } from "@/lib/memory";
 
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
 export const REVIEW_MAX = 10;
 export const REVIEW_MIN = 6;
+/** Kappa's homework at the end: this many sentences at most, and none when fewer than HOMEWORK_MIN can be made. */
+export const HOMEWORK_MAX = 3;
+export const HOMEWORK_MIN = 2;
 
 type Kana = NonNullable<PlaceData["content"]["kana"]>[number];
 type Grammar = PlaceData["content"]["grammar"][number];
@@ -66,11 +70,11 @@ export type ReviewInput = {
   memory: Map<string, Memory>;
   now: Date;
   seed: number;
-  gated: boolean; // not every kana learned yet: no sentence cut into pieces
+  gated: boolean; // not every kana learned yet: no sentence cut into pieces, no homework
 };
 
 export type BuiltReview = {
-  exercises: Exercise[];
+  exercises: Exercise[]; // the review, then Kappa's homework (kind "fix")
   tested: string[][]; // the items each exercise's answer tests
   notes: (string | null)[]; // what to show when an exercise is answered wrong
   items: ReviewItem[];
@@ -148,6 +152,29 @@ export function buildReview(input: ReviewInput): BuiltReview {
     tested.push([it.code]);
     notes.push(note);
   });
+  // Kappa's homework: sentences broken where today's weak items are (weaker items weigh more).
+  if (!input.gated && exercises.length) {
+    const weak = new Map(items.map((it) => {
+      const m = input.memory.get(it.code);
+      return [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, m?.lapses ?? 0)] as const;
+    }));
+    const hw = makeHomework({
+      sentences,
+      words,
+      known,
+      grammarLabels: new Map([...grammar.values()].map((g) => [g.code, g.label])),
+      particles,
+      weak,
+      rand,
+      count: HOMEWORK_MAX,
+    });
+    if (hw.length >= HOMEWORK_MIN)
+      for (const h of hw) {
+        exercises.push(h.x);
+        tested.push(h.codes);
+        notes.push(null);
+      }
+  }
   return { exercises, tested, notes, items, dueCount, sentences, kit, rand };
 }
 

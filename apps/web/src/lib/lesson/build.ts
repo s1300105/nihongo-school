@@ -75,9 +75,24 @@ export type Exercise =
   // `answers` are ways each may come back written. Right when at least half are said well enough.
   | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
-  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number };
+  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number }
+  // Kappa's homework: a sentence of Kappa's diary with one mistake. Tap the wrong piece (`parts[wrong]`), then pick
+  // what it should be (`options[answer]`); right only when both are right. `right` is the corrected sentence, `en`
+  // what Kappa wanted to say, `why` the explanation shown after checking.
+  | {
+      kind: "fix";
+      parts: { text: string; tile: boolean }[];
+      wrong: number;
+      options: string[];
+      answer: number;
+      right: string;
+      en: string;
+      say: string;
+      why: string;
+      errorType: "particle" | "word" | "form";
+    };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say", "fix"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 export const PARTS = [1, 2, 3] as const;

@@ -3,7 +3,8 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { buildReview, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { buildReview, HOMEWORK_MAX, HOMEWORK_MIN, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
 let market: PlaceData[] = [];
@@ -67,9 +68,10 @@ describe("buildReview", () => {
 
   it("asks one exercise per item, each testing that item, with a note for a mistake", () => {
     const r = review("weak");
-    expect(r.exercises.length).toBe(r.items.length);
-    expect(r.exercises.length).toBeGreaterThanOrEqual(REVIEW_MIN);
-    expect(r.exercises.length).toBeLessThanOrEqual(REVIEW_MAX);
+    const main = r.exercises.filter((x) => x.kind !== "fix");
+    expect(main.length).toBe(r.items.length);
+    expect(main.length).toBeGreaterThanOrEqual(REVIEW_MIN);
+    expect(main.length).toBeLessThanOrEqual(REVIEW_MAX);
     r.items.forEach((it, i) => {
       expect(r.tested[i]).toEqual([it.code]);
       expect(r.notes[i]).toBeTruthy();
@@ -115,10 +117,51 @@ describe("buildReview", () => {
     }
   });
 
-  it("cuts no sentence into pieces while kana are still being learned", () => {
+  it("ends with two or three sentences of Kappa's homework, each testing the item it breaks", () => {
+    for (let seed = 1; seed <= 10; seed++) {
+      const r = review("weak", seed);
+      const hw = r.exercises.map((x, i) => ({ x, i })).filter(({ x }) => x.kind === "fix");
+      expect(hw.length).toBeGreaterThanOrEqual(HOMEWORK_MIN);
+      expect(hw.length).toBeLessThanOrEqual(HOMEWORK_MAX);
+      expect(r.exercises.slice(-hw.length).every((x) => x.kind === "fix")).toBe(true);
+      for (const { i } of hw) expect(r.tested[i].length).toBeGreaterThan(0);
+    }
+  });
+
+  it("each homework mistake makes the sentence wrong, and only the right option puts it right", () => {
+    // (a student who has met all of the market: some sentences use other forms of adjectives by then)
+    const all = new Set([...met, ...market.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])]);
+    const types = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const m of [met, all]) {
+        // (due on different days, so different items come up)
+        const memory = new Map([...m].map((c, i) => mem(c, -1 - ((i * 7 + seed * 13) % 11), 1 + (seed % 3) * 8)));
+        const r = buildReview({ places: market, met: m, memory, now, seed, gated: false });
+        for (const x of r.exercises) {
+          if (x.kind !== "fix") continue;
+          types.add(x.errorType);
+          const s = r.sentences.find((y) => y.ja === x.right)!;
+          // Only words the student has met, in the sentence and in the options.
+          expect(s.words.every((c) => m.has(c))).toBe(true);
+          const ways = [s.ja, ...s.accepted].map(plain);
+          const broken = x.parts.map((p) => p.text).join("");
+          expect(ways).not.toContain(plain(broken));
+          const fixedWith = (o: string) => plain(x.parts.map((p, k) => (k === x.wrong ? o : p.text)).join(""));
+          expect(fixedWith(x.options[x.answer])).toBe(plain(s.ja));
+          x.options.forEach((o, k) => {
+            if (k !== x.answer) expect(ways).not.toContain(fixedWith(o));
+          });
+          expect(x.why.length).toBeGreaterThan(10);
+        }
+      }
+    }
+    expect([...types].sort()).toEqual(["form", "particle", "word"]);
+  });
+
+  it("gives no homework and cuts no sentence into pieces while kana are still being learned", () => {
     for (let seed = 1; seed <= 8; seed++) {
       const r = review("mid", seed, true);
-      expect(r.exercises.some((x) => x.kind === "fill" || x.kind === "spot")).toBe(false);
+      expect(r.exercises.some((x) => x.kind === "fill" || x.kind === "spot" || x.kind === "fix")).toBe(false);
       expect(r.exercises.some((x) => x.kind === "choice" && x.label === "How do you read this?")).toBe(false);
     }
   });

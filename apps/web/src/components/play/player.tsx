@@ -18,6 +18,7 @@ import {
   ChoiceView,
   ComprehendView,
   FillView,
+  FixView,
   IntroView,
   KanaView,
   ListenView,
@@ -225,6 +226,8 @@ export function Player({
             <TypeView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
+          ) : x.kind === "fix" ? (
+            <FixView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "truefalse" ? (
             <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "comprehend" ? (

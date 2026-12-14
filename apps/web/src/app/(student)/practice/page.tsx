@@ -24,7 +24,7 @@ function ReviewCard({ due }: { due: number }) {
     </Tile>
   );
 }
-const REVIEW_LINE = "Words, grammar and kana from your lessons, just before you forget them.";
+const REVIEW_LINE = "Words, grammar and kana from your lessons, just before you forget them. Ends with Kappa's homework.";
 
 /** A minute of quick questions on the words met in lessons (Practice → Speed review). */
 function SpeedCard() {

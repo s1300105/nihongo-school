@@ -30,10 +30,22 @@ export default async function AdminContent() {
               <details className="group border-b-2 border-stone-100 px-5 py-2.5 text-sm">
                 <summary className={`flex cursor-pointer list-none items-center gap-2 font-extrabold ${movie ? "text-stone-700" : "text-stone-400"}`}>
                   <Film className="size-4" aria-hidden />
-                  町{t.number - 1}から来るときの動画：{movie ? "あり（押すと再生）" : "なし（届いたら入れる）"}
+                  町{t.number - 1}から来るときの動画：
+                  {movie ? `あり（横長${movie.portrait ? "・縦長" : "だけ"}。押すと再生）` : "なし（届いたら入れる）"}
                 </summary>
                 {movie ? (
-                  <video src={movie.src} poster={movie.poster} controls playsInline preload="none" className="mt-3 aspect-video w-full max-w-xl rounded-2xl bg-black" />
+                  <div className="mt-3 flex flex-wrap items-start gap-3">
+                    <figure className="w-full max-w-xl">
+                      <video src={movie.src} poster={movie.poster} controls playsInline preload="none" className="aspect-video w-full rounded-2xl bg-black" />
+                      <figcaption className="mt-1 text-xs font-bold text-stone-400">横長（パソコン・横向きの画面）</figcaption>
+                    </figure>
+                    {movie.portrait ? (
+                      <figure className="w-40">
+                        <video src={movie.portrait.src} poster={movie.portrait.poster} controls playsInline preload="none" className="aspect-[9/16] w-full rounded-2xl bg-black" />
+                        <figcaption className="mt-1 text-xs font-bold text-stone-400">縦長（縦向きのスマホ）</figcaption>
+                      </figure>
+                    ) : null}
+                  </div>
                 ) : null}
               </details>
             ) : null}

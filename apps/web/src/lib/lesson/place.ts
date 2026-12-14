@@ -10,7 +10,7 @@ import { isGraded, rng, shuffle, type Exercise, type Line, type Phrase } from ".
 import { wordForms } from "@/lib/glossary";
 import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
-import { plain } from "./tiles";
+import { makeKit, PARTICLES } from "./kit";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -28,16 +28,6 @@ export const TARGET = { use: 15, know: 6, grammar: 12 };
 const RECENT = 3; // places that count as "the last few"
 const SENTENCES = { 1: 5, 2: 5, 3: 6 } as const;
 
-// Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
-const PARTICLES = new Set(["は", "が", "を", "に", "へ", "で", "と", "も", "の", "から", "まで", "や"]);
-const SWAPS: Record<string, string[]> = { は: ["が", "も"], が: ["は", "も"], も: ["は", "が", "を"], を: ["は", "も"], に: ["へ"], へ: ["に"], と: ["や"], や: ["と"] };
-/** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
-const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
-const overlaps = (a: string, b: string) => {
-  const A = meaningWords(a);
-  return [...meaningWords(b)].some((w) => A.has(w));
-};
-const KANJI = /[\u4e00-\u9fff]/;
 
 const SPEAKER: Record<string, string> = { you: "You", kappa: "Kappa", tanuki: "Tanuki", kitsune: "Kitsune", tengu: "Tengu", chochin: "Chochin" };
 
@@ -95,65 +85,35 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     if (!(w.pos ?? "").startsWith("verb") && !w.group) return undefined;
     return wordForms(w).find(([k]) => k === "Polite")?.[1];
   }
-  const options = (answer: string, pool: string[], n = 3) => {
-    const others = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand).slice(0, n);
-    const all = shuffle([answer, ...others], rand);
-    return { options: all, answer: all.indexOf(answer) };
-  };
-  const meaningOf = (w: BuiltWord): Exercise => {
-    const o = options(w.meaning, known.map((k) => k.meaning));
-    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer };
-  };
-  const wordFor = (w: BuiltWord): Exercise => {
-    const o = options(w.label, known.filter((k) => k.tier === "use").map((k) => k.label));
-    return { kind: "choice", label: "How do you say this?", prompt: w.meaning, promptJa: false, options: o.options, optionsJa: true, answer: o.answer };
-  };
-  const hear = (w: BuiltWord): Exercise => {
-    const o = options(w.label, known.map((k) => k.label));
-    return { kind: "listen", say: w.label, options: o.options, answer: o.answer, meaning: w.meaning };
-  };
-
-  /** "Which one is X?" with three other known words' pictures, when the word and three others have one. */
-  const pictureOf = (w: BuiltWord): Exercise | null => {
-    if (!w.picture) return null;
-    const seenPics = new Set([w.picture]);
-    const others = shuffle(known.filter((k) => k.picture && k.code !== w.code), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
-    if (others.length < 3) return null;
-    const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
-  };
-
-
-  /** "What is this?" with a picture and four Japanese words. */
-  const wordOfPicture = (w: BuiltWord): Exercise | null => {
-    if (!w.picture) return null;
-    const o = options(w.label, known.filter((k) => k.picture !== w.picture).map((k) => k.label));
-    if (o.options.length < 3) return null;
-    return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
-  };
-  /** "How do you read this?" for a word written in kanji. */
+  const particlesSeen = new Set<string>();
+  for (const p of [place, ...earlier]) for (const s of p.content.sentences) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
+  // これは…です can be read once some readable sentence starts that way (これ may come from a place before these).
+  const koreKnown = [place, ...earlier].some((p) => p.content.sentences.some((x) => x.ja.startsWith("これは") && x.words.every((c) => taught.has(c))));
   // A place that teaches kana shows text by its reading (romaji for kana not learned yet): no exercise that cuts a
   // sentence into parts or asks a kanji's reading.
   const gated = (here.kana ?? []).length > 0;
-  const readingOf = (w: BuiltWord): Exercise | null => {
-    if (gated) return null;
-    if (!KANJI.test(w.label) || w.reading === w.label) return null;
-    const o = options(w.reading, known.filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
-    if (o.options.length < 3) return null;
-    return { kind: "choice", label: "How do you read this?", prompt: w.label, promptJa: true, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };
-  };
-  /** Type the word for its meaning (and picture). */
-  const typeOf = (w: BuiltWord): Exercise | null => {
-    if (/[A-Za-z0-9０-９]/.test(w.label)) return null;
-    return {
-      kind: "type",
-      prompt: w.meaning,
-      ...(w.picture ? { picture: w.picture } : {}),
-      answers: [...new Set([w.label, w.reading])],
-      show: w.reading && w.reading !== w.label ? `${w.label}（${w.reading}）` : w.label,
-      say: w.label,
-    };
-  };
+
+  // Sentences the student can read by the end of this lesson's introductions.
+  const pool: { s: BuiltSentence; seq: number }[] = [];
+  for (const p of [place, ...earlier]) {
+    for (const s of p.content.sentences) {
+      const ok = s.words.every((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => taught.has(c)));
+      if (ok) pool.push({ s, seq: p.seq });
+    }
+  }
+  const others = pool.map((p) => p.s);
+  const kit = makeKit({
+    rand,
+    known,
+    wordByCode: new Map([...words].map(([c, v]) => [c, v.word])),
+    isCore: (k) => k.tier === "use" || seqOf(k.code) === place.seq,
+    particles: particlesSeen,
+    sentences: others,
+    gated,
+    koreKnown,
+  });
+  const { options, meaningOf, wordFor, hear, pictureOf, wordOfPicture, readingOf, typeOf, listenTypeOf, fillOf, trueFalseOf, spotOf, oddOneOut, sentenceForPicture, build } = kit;
+
   /** Harder the more often the word has been met: recognise it, then pick it from its meaning or sound, then
    * write it. Words to know only are never asked to be written. */
   const askWord = (w: BuiltWord, turn: number): Exercise => {
@@ -171,151 +131,6 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const pick = [() => typeOf(w), () => listenTypeOf(w), () => readingOf(w) ?? typeOf(w)][turn % 3];
     return pick() ?? wordFor(w);
   };
-  const particlesSeen = new Set<string>();
-  for (const p of [place, ...earlier]) for (const s of p.content.sentences) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
-
-  /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). */
-  const fillOf = (s: BuiltSentence, want: "particle" | "word"): Exercise | null => {
-    if (gated) return null;
-    const spots: { tile: string; at: number }[] = [];
-    let at = 0;
-    for (const t of s.tiles) {
-      const i = s.ja.indexOf(t, at);
-      if (i < 0) return null;
-      spots.push({ tile: t, at: i });
-      at = i + t.length;
-    }
-    const labels = new Map(s.words.map((c) => [words.get(c)?.word.label, c] as const));
-    const fits = spots.filter((sp, i) => (want === "particle" ? i > 0 && PARTICLES.has(sp.tile) : labels.has(sp.tile) && !sp.tile.includes("〜")));
-    if (!fits.length) return null;
-    const spot = fits[Math.floor(rand() * fits.length)];
-    const before = s.ja.slice(0, spot.at);
-    const after = s.ja.slice(spot.at + spot.tile.length);
-    const valid = (x: string) => [s.ja, ...s.accepted].some((a) => plain(a) === plain(before + x + after));
-    const own = new Set(s.tiles);
-    const meant = words.get(labels.get(spot.tile) ?? "")?.word.meaning ?? "";
-    const pool =
-      want === "particle"
-        ? [...particlesSeen].filter((x) => !(SWAPS[spot.tile] ?? []).includes(x))
-        : known
-            .filter((k) => (k.tier === "use" || seqOf(k.code) === place.seq) && !k.label.includes("〜") && !overlaps(k.meaning, meant))
-            .map((k) => k.label)
-            .filter((x) => !own.has(x));
-    const others = shuffle([...new Set(pool.filter((x) => x !== spot.tile && !valid(x)))], rand).slice(0, 3);
-    if (others.length < 2) return null;
-    const all = shuffle([spot.tile, ...others], rand);
-    return { kind: "fill", before, after, en: s.en, options: all, answer: all.indexOf(spot.tile), say: s.ja };
-  };
-
-  /** Type the word you hear (dictation). */
-  const listenTypeOf = (w: BuiltWord): Exercise | null => {
-    const t = typeOf(w);
-    return t && t.kind === "type" ? { ...t, listen: true } : null;
-  };
-  // これは…です can be read once some readable sentence starts that way (これ may come from a place before these).
-  const koreKnown = [place, ...earlier].some((p) => p.content.sentences.some((x) => x.ja.startsWith("これは") && x.words.every((c) => taught.has(c))));
-  /** "これは X です。" under a picture: true or not? (Once これ is known; half the time it names another word.) */
-  const trueFalseOf = (w: BuiltWord): Exercise | null => {
-    if (!w.picture || !koreKnown) return null;
-    const others = known.filter((k) => k.picture && k.code !== w.code && k.picture !== w.picture && !k.label.includes("〜"));
-    const named = rand() < 0.5 || !others.length ? w : others[Math.floor(rand() * others.length)];
-    const statement = `これは${named.label}です。`;
-    const yes = named === w;
-    return {
-      kind: "truefalse",
-      picture: w.picture,
-      statement,
-      answer: yes,
-      correct: yes ? `True — ${w.label} is “${w.meaning}”.` : `False — this is ${w.label} (${w.meaning}).`,
-      say: statement,
-    };
-  };
-  /** The same sentence with a wrong particle: tap it. */
-  const spotOf = (s: BuiltSentence): Exercise | null => {
-    if (gated) return null;
-    const spots: { tile: string; at: number }[] = [];
-    let at = 0;
-    for (const t of s.tiles) {
-      const i = s.ja.indexOf(t, at);
-      if (i < 0) return null;
-      spots.push({ tile: t, at: i });
-      at = i + t.length;
-    }
-    const fits = spots.map((sp, i) => ({ ...sp, i })).filter((sp) => sp.i > 0 && PARTICLES.has(sp.tile));
-    if (!fits.length) return null;
-    const spot = fits[Math.floor(rand() * fits.length)];
-    const before = s.ja.slice(0, spot.at);
-    const after = s.ja.slice(spot.at + spot.tile.length);
-    const valid = (x: string) => [s.ja, ...s.accepted].some((a) => plain(a) === plain(before + x + after));
-    const wrongs = [...particlesSeen].filter((x) => x !== spot.tile && !(SWAPS[spot.tile] ?? []).includes(x) && !(SWAPS[x] ?? []).includes(spot.tile) && !valid(x));
-    if (!wrongs.length) return null;
-    const wrong = wrongs[Math.floor(rand() * wrongs.length)];
-    const parts: { text: string; tile: boolean }[] = [];
-    let cursor = 0;
-    let wrongIndex = -1;
-    spots.forEach((sp, k) => {
-      if (sp.at > cursor) parts.push({ text: s.ja.slice(cursor, sp.at), tile: false });
-      if (k === spot.i) wrongIndex = parts.length;
-      parts.push({ text: k === spot.i ? wrong : sp.tile, tile: true });
-      cursor = sp.at + sp.tile.length;
-    });
-    if (cursor < s.ja.length) parts.push({ text: s.ja.slice(cursor), tile: false });
-    return { kind: "spot", parts, wrong: wrongIndex, right: spot.tile, en: s.en, say: s.ja };
-  };
-  /** "Which one doesn't belong?": three known words of one kind and one of another. */
-  const oddOneOut = (): { x: Exercise; codes: string[] } | null => {
-    const byKind = new Map<string, BuiltWord[]>();
-    for (const k of known) if (k.category) byKind.set(k.category, [...(byKind.get(k.category) ?? []), k]);
-    const kinds = shuffle([...byKind.keys()].filter((c) => byKind.get(c)!.length >= 3), rand);
-    for (const main of kinds) {
-      const others = shuffle([...byKind.keys()].filter((c) => c !== main), rand);
-      if (!others.length) continue;
-      const odd = shuffle(byKind.get(others[0])!, rand)[0];
-      const three = shuffle(byKind.get(main)!, rand).slice(0, 3);
-      const all = shuffle([...three, odd], rand);
-      const x: Exercise = {
-        kind: "choice",
-        label: "Which one doesn't belong?",
-        prompt: "",
-        promptJa: false,
-        options: all.map((w) => w.label),
-        optionsJa: true,
-        answer: all.indexOf(odd),
-        correct: `${odd.label} (${odd.meaning}) — the others are ${main}`,
-      };
-      return { x, codes: all.map((w) => w.code) };
-    }
-    return null;
-  };
-  /** A picture and three or four sentences: which one goes with it? (Each sentence names one pictured word.) */
-  const sentenceForPicture = (sentences: BuiltSentence[]): { x: Exercise; s: BuiltSentence } | null => {
-    // Grouped by picture, not by word: two words can share one picture (肉 and 牛肉).
-    const pictureOfCode = new Map(known.filter((k) => k.picture).map((k) => [k.code, k.picture!] as const));
-    const groups = new Map<string, BuiltSentence[]>();
-    for (const x of sentences) {
-      const pics = [...new Set(x.words.flatMap((c) => (pictureOfCode.has(c) ? [pictureOfCode.get(c)!] : [])))];
-      if (pics.length === 1) groups.set(pics[0], [...(groups.get(pics[0]) ?? []), x]);
-    }
-    const codes = shuffle([...groups.keys()], rand);
-    if (codes.length < 3) return null;
-    const picked = codes.slice(0, 4).map((c) => ({ c, x: shuffle(groups.get(c)!, rand)[0] }));
-    const target = picked[0];
-    const all = shuffle(picked, rand);
-    const x: Exercise = {
-      kind: "choice",
-      label: "Which sentence goes with the picture?",
-      prompt: "",
-      promptJa: true,
-      picture: target.c,
-      sayAfter: target.x.ja,
-      options: all.map((p) => p.x.ja),
-      optionsJa: true,
-      answer: all.indexOf(target),
-      correct: `${target.x.ja} — ${target.x.en}`,
-    };
-    return { x, s: target.x };
-  };
-
   const out: Exercise[] = [];
   const tested: string[][] = [];
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
@@ -390,16 +205,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   });
   if (lesson >= 2) {
     const odd = oddOneOut();
-    if (odd) add(odd.x, odd.codes);
-  }
-
-  // Sentences the student can read by the end of this lesson's introductions.
-  const pool: { s: BuiltSentence; seq: number }[] = [];
-  for (const p of [place, ...earlier]) {
-    for (const s of p.content.sentences) {
-      const ok = s.words.every((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => taught.has(c)));
-      if (ok) pool.push({ s, seq: p.seq });
-    }
+    if (odd) add(odd.x, odd.words.map((w) => w.code));
   }
 
   // 2. New words, one at a time, each practised before the next comes: shown (a replay skips the card), asked
@@ -494,16 +300,6 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     chosen.push(s);
     meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])]);
   }
-  const others = pool.map((p) => p.s);
-  const build = (s: BuiltSentence, heard: boolean): Exercise => {
-    const own = new Set(s.tiles.map(plain));
-    const spare = shuffle([...new Set(others.filter((o) => o !== s).flatMap((o) => o.tiles))].filter((t) => !own.has(plain(t))), rand).slice(
-      0,
-      Math.min(3, Math.max(2, Math.ceil(s.tiles.length / 2))),
-    );
-    return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...spare], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
-  };
-  // A different task for each sentence: read it, build it, fill its particle, build it from hearing, fill a word.
   // A different task for each sentence: read it, build it, fill its particle, build it from hearing, find the
   // wrong particle, fill a word.
   chosen.forEach((s, i) => {

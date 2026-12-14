@@ -2032,9 +2032,8 @@ def pond_life(p, rocks=24, lilies=14, lotus=6, reeds=22, irises=6, open_from=Non
 
 
 def dress_pond_town():
-    """Kappa's Pond, the first town: the kappa's home on its pool with food stalls by its shrine, the falls
-    under the crag behind, the village market square, and the cucumber fields, reed marsh and village street of
-    farm stalls on the way out to the market."""
+    """Kappa's Pond, the first town: the kappa's home on its pool, the falls under the crag behind, and the
+    cucumber fields and reed marsh on the way out to the market."""
     home, basin, marsh = PONDS
     bridges()
 
@@ -2055,17 +2054,6 @@ def dress_pond_town():
     for k in range(6):
         kappa_statue(*local(hx, hz, th, -2.6 + k * 0.6 + (1.3 if k > 2 else 0), 0.4))
     OCC.append((hx, hz, 3.2))
-    # food stalls under lanterns along the path by the kappa's hut and shrine: a little festival
-    food = lambda x, z, th, k: yatai(x, z, th, ("nobori_red", "indigo", "cloth_green")[k % 3], ("chochin", "dango", "fruit_red")[k % 3])
-    stall_row(place_at("Kappa's hut"), (hx + 3.6, road[0][1]), gap=2.3, off=2.6, make=food, room=0.95)
-    stall_row((road[0][0] + 5.0, road[0][1]), place_at("Kappa's hut"), gap=2.3, off=2.6, make=food, room=0.95)
-    lit = [i for i, (x, z) in enumerate(road) if road[0][0] + 3.0 < x < hx + 2.0 and z > hz - 8.0]
-    for k in lit[:-10:14]:  # lanterns strung along the stalls
-        (x0, z0), (x1, z1) = road[k], road[k + 10]
-        hd = heading(road, k)
-        nx, nz = -math.sin(hd), math.cos(hd)
-        for side in (1, -1):
-            lantern_line((x0 + nx * side * 3.2, z0 + nz * side * 3.2), (x1 + nx * side * 3.2, z1 + nz * side * 3.2), n=5, h=2.6)
     for tx, tz in ((px + 4.0, pz - 5.6), (px - 7.0, pz - 3.5), (px + 6.4, pz + 6.4)):
         toro(tx, tz)
         OCC.append((tx, tz, 0.6))
@@ -2176,35 +2164,6 @@ def dress_pond_town():
         hd = heading(road, k)
         nobori(road[k][0] - math.sin(hd) * side * 2.6, road[k][1] + math.cos(hd) * side * 2.6, facing(0, 1),
                "nobori_red" if side > 0 else "nobori_white")
-
-    # ---------------- The village, busy: the village market square inside the loop of the road, and the village
-    # street of farm stalls and thatched houses out to the gate.
-    for sq in L.get("squares", []):
-        cx, cz = sq["at"]
-        th = math.radians(sq.get("turn", 0))
-        w, d = sq["size"]
-        for lx in (-w / 2 + 1.8, 0.0, w / 2 - 1.8):  # thatched houses along two sides, facing in
-            for lf in (-d / 2 - 2.3, d / 2 + 2.3):
-                hx_, hz_ = local(cx, cz, th, lx, lf)
-                if free(hx_, hz_, 1.6, 2.6):
-                    minka(hx_, hz_, th + (0.0 if lf < 0 else math.pi), w=3.0, d=2.3)
-                    OCC.append((hx_, hz_, 2.0))
-        morning_market(cx, cz, w, d, th)
-    gate = place_at("The village gate")
-    stall_row((18.0, 3.5), (gate[0] - 3.0, gate[1]), gap=2.35, kinds=("veg", "veg", "sweets", "pottery", "cloth"))
-    vk = [i for i, (x, z) in enumerate(road) if 17.0 < x < gate[0] - 2.0]
-    for n_, i in enumerate(vk[::13]):  # thatched houses behind the stalls, the odd one set back
-        x0, z0 = road[i]
-        hd = heading(road, i)
-        nx, nz = -math.sin(hd), math.cos(hd)
-        for side in (1, -1):
-            off = 6.2 if (n_ + (side > 0)) % 3 else 9.0
-            bx, bz = x0 + nx * side * off, z0 + nz * side * off
-            if free(bx, bz, 1.7, off - 1.8):
-                minka(bx, bz, facing(-nx * side, -nz * side), w=2.8 + (n_ % 2) * 0.4, d=2.3)
-                OCC.append((bx, bz, 2.2))
-        if n_ % 2 == 0:
-            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
 
     # ---------------- The woods round it all, closing the town in.
     rim_woods([cedar, cedar, pine, maple, bamboo, cherry])
@@ -2322,9 +2281,9 @@ def street(zone_id, stalls=True, step=12, stall_step=9):
 STALL_KINDS = ("veg", "fish", "pottery", "cloth", "sweets")
 
 
-def stall_row(a, b, gap=2.3, off=2.35, sides=(1, -1), kinds=STALL_KINDS, make=None, room=0.85):
+def stall_row(a, b, gap=2.3, off=2.35, sides=(1, -1), kinds=STALL_KINDS):
     """Stalls along the road between two map points (the nearest road points to them), on both sides where
-    there is room, facing the road. `make(x, z, th, k)` builds something else instead (a food stall)."""
+    there is room, facing the road."""
     ia, ib = (min(range(len(road)), key=lambda i: math.hypot(road[i][0] - p_[0], road[i][1] - p_[1])) for p_ in (a, b))
     n = max(1, round(gap / 0.25))
     for k, i in enumerate(range(min(ia, ib), max(ia, ib), n)):
@@ -2333,13 +2292,9 @@ def stall_row(a, b, gap=2.3, off=2.35, sides=(1, -1), kinds=STALL_KINDS, make=No
         nx, nz = -math.sin(hd), math.cos(hd)
         for side in sides:
             sx, sz = x0 + nx * side * off, z0 + nz * side * off
-            if free(sx, sz, room, off - room - 0.1):
-                th = facing(-nx * side, -nz * side)
-                if make:
-                    make(sx, sz, th, k * 2 + (side > 0))
-                else:
-                    market_stall(sx, sz, th, kinds[(k * 2 + (side > 0)) % len(kinds)])
-                OCC.append((sx, sz, room + 0.15))
+            if free(sx, sz, 0.85, off - 0.95):
+                market_stall(sx, sz, facing(-nx * side, -nz * side), kinds[(k * 2 + (side > 0)) % len(kinds)])
+                OCC.append((sx, sz, 1.0))
 
 
 def morning_market(cx, cz, w, d, th=0.0):

@@ -8,6 +8,11 @@
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
  *
+ * A kana letter said on its own (あ, カ) is read by the HD voice (ja-JP-Nanami:DragonHDLatestNeural), which sounds less
+ * like a machine on so short a sound, then cleaned up with ffmpeg (silence trimmed, soft start and end, even
+ * loudness); it is stored under the default voice's name, so the player finds it as before. Needs ffmpeg.
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --letters   # make every letter again (after a change here)
+ *
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
  * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
  *
@@ -27,6 +32,7 @@ import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFile
 import { speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 const RANK = "n5";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -36,10 +42,30 @@ const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 
 const outDir = flag("--out");
 const fromDir = flag("--from");
 const lessonsOnly = argv.includes("--lessons-only");
+const lettersOnly = argv.includes("--letters");
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
 const secret = process.env.SUPABASE_SECRET_KEY;
+
+/** A kana letter said on its own: read by the HD voice and cleaned up (see above). */
+const LETTER = /^[ぁ-ゖァ-ヺ]$/;
+const LETTER_VOICE = "ja-JP-Nanami:DragonHDLatestNeural";
+const isLetter = (l: SpeechLine) => LETTER.test(l.text) && !fixOf(l);
+const LETTER_FILTER = [
+  "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.08",
+  "afade=t=in:d=0.012",
+  "areverse,afade=t=in:d=0.04,areverse",
+  "adelay=120",
+  "apad=pad_dur=0.15",
+  "loudnorm=I=-18:TP=-2",
+].join(",");
+
+function polish(mp3: Buffer): Buffer {
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-i", "pipe:0", "-af", LETTER_FILTER, "-ar", "24000", "-ac", "1", "-b:a", "48k", "-f", "mp3", "pipe:1"], { input: mp3, maxBuffer: 1 << 24 });
+  if (r.status !== 0 || !r.stdout?.length) throw new Error(`ffmpeg: ${r.stderr?.toString().slice(0, 300) ?? r.error}`);
+  return r.stdout;
+}
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 type Fix = { say?: string; ssml?: string; file?: string; note?: string };
@@ -52,7 +78,7 @@ const ssml = (l: SpeechLine) =>
     ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${fixOf(l)!.ssml}</voice></speak>`
     : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
 const plainSsml = (l: SpeechLine) =>
-  `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">` +
+  `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP"><voice name="${isLetter(l) ? LETTER_VOICE : VOICES[l.voice]}">` +
   (l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`) +
   `</voice></speak>`;
 
@@ -68,7 +94,10 @@ async function synthesize(l: SpeechLine): Promise<Buffer> {
       },
       body: ssml(l),
     });
-    if (r.ok) return Buffer.from(await r.arrayBuffer());
+    if (r.ok) {
+      const mp3 = Buffer.from(await r.arrayBuffer());
+      return isLetter(l) ? polish(mp3) : mp3;
+    }
     // The free tier allows 20 requests a minute: wait and try again when it says so.
     if (r.status === 429 && attempt < 8) {
       await new Promise((ok) => setTimeout(ok, 4000 * attempt));
@@ -123,7 +152,8 @@ async function main() {
     : wordLines([...built.flatMap((b) => b.words.map((w) => ({ label: w.label, reading: w.reading }))), ...loadVocab().map((v) => ({ label: v.lemma, reading: v.reading }))]);
   const lessonLines = speechLines(built);
   const known = new Set(lessonLines.map((l) => `${l.voice}|${l.text}`));
-  const lines = [...lessonLines, ...words.filter((l) => !known.has(`${l.voice}|${l.text}`))];
+  const all = [...lessonLines, ...words.filter((l) => !known.has(`${l.voice}|${l.text}`))];
+  const lines = lettersOnly ? all.filter(isLetter) : all;
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
   if (dry) {
@@ -138,7 +168,7 @@ async function main() {
   }
   const unused = Object.keys(fixes).filter((t) => !lines.some((l) => l.text === t));
   if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
-  const todo = lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
+  const todo = lettersOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

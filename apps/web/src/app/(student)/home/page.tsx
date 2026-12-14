@@ -10,7 +10,7 @@ import { tierOf } from "@/lib/game";
 import { currentPlace, currentTown, N5_TOWNS, placeStops, townStops } from "@/lib/journey";
 import { nextLesson } from "@/lib/path";
 import { loadGame } from "@/lib/server/game";
-import { loadPath, OPEN_ALL } from "@/lib/server/path";
+import { loadPath, openAllFor, TRIAL } from "@/lib/server/path";
 import { loadPlaceProgress } from "@/lib/server/places";
 import { loadRankProgress } from "@/lib/server/rank";
 import { startTalk } from "./actions";
@@ -54,17 +54,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   // N5's towns are built so far: for the trial, the other ranks borrow them (their own units in the places).
   // A town whose syllabus places have lessons made (docs/教材の構成.md) shows those places; the others still show
   // the rank's units, until their places are written.
-  const onJourney = student.level === "n5" || OPEN_ALL;
+  // Staff can go anywhere at once (to check everything); a student unlocks the next place, and the next town, by
+  // finishing what comes before.
+  const openAll = openAllFor(s);
+  const onJourney = student.level === "n5" || TRIAL || openAll;
   const progress = onJourney ? await loadPlaceProgress(s, "n5") : [];
   const nowPlace = currentPlace(progress);
   const here = onJourney ? ((nowPlace && N5_TOWNS.find((t) => t.number === nowPlace.town)) ?? currentTown(units)) : null;
-  const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (OPEN_ALL || t.number <= (here?.number ?? 1) + 1)) : undefined;
+  const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (openAll || t.number <= (here?.number ?? 1))) : undefined;
   const town = here ? (picked ?? (here.map ? here : N5_TOWNS[0])) : null;
   const townPlaces = town ? progress.filter((p) => p.town === town.number) : [];
   const stops = town
     ? townPlaces.some((p) => p.hasContent)
-      ? placeStops(townPlaces, nowPlace, { openAll: OPEN_ALL })
-      : townStops(units, town, { fill: OPEN_ALL }) // (the trial: three to try at every place)
+      ? placeStops(townPlaces, nowPlace, { openAll })
+      : townStops(units, town, { fill: openAll }) // (staff: three to try at every place)
     : null;
 
   return (
@@ -81,8 +84,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
             key={town.map}
             region={town.map}
             stops={stops}
-            exitOpen={OPEN_ALL || stops.every((x) => x.state === "done")}
-            openAll={OPEN_ALL}
+            exitOpen={openAll || stops.every((x) => x.state === "done")}
+            openAll={openAll}
             linkBase="/home?town="
             startTalk={startTalk}
             arrive={arrive === "1"}

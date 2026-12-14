@@ -1,7 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
-import { loadPlaceLesson } from "@/lib/server/places";
+import { loadPlaceLesson, mayPlayPlace } from "@/lib/server/places";
 import { finishPlaceLesson } from "./actions";
 
 /** One lesson of a syllabus place, played full screen (docs/教材の構成.md). */
@@ -9,6 +9,8 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const lesson = ([1, 2, 3].includes(Number(sp.lesson)) ? Number(sp.lesson) : 1) as 1 | 2 | 3;
   const s = await requireSession();
+  // A student plays places in order: a lesson not unlocked yet sends them back to the map.
+  if (!(await mayPlayPlace(s, id, lesson))) redirect("/home");
   const loaded = await loadPlaceLesson(s, id, lesson);
   if (!loaded || !loaded.exercises.length) notFound();
   const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested);

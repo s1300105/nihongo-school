@@ -1,7 +1,7 @@
 {
   "region": "n5",
   "town": "pond",
-  "comment": "Kappa's Pond, the first town of N5, on its own: the kappa's home on its pool (front left), the falls under the crag behind, the bamboo path, and the cucumber fields and reed marsh on the way out to the market (right). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is where the road leaves the town.",
+  "comment": "Kappa's Pond, the first town of N5, on its own: the kappa's home on its pool (front left), the falls under the crag behind, the bamboo path, the village market square inside the loop of the road, and the cucumber fields, reed marsh and village street of farm stalls on the way out to the market (right). Food stalls line the path by the kappa's hut and shrine. Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is where the road leaves the town.",
   "title": {"name": "Kappa's Pond", "number": 1, "of": 8},
   "dress": "pond_town",
   "size": [96, 72],
@@ -51,6 +51,13 @@
      "patch": ["#c9c27a", 0.3],
      "mood": {"sky": "#e4efe9", "fog": "#e9eadb", "fogNear": 45, "fogFar": 130, "sun": "#ffe9c4", "sunIntensity": 2.6,
               "hemiSky": "#fff7e6", "hemiGround": "#93a86a", "hemiIntensity": 1.0, "exposure": 1.04,
+              "tint": [1.04, 1.0, 0.94], "saturation": 1.1, "bloom": 0.25, "night": 0}},
+    {"id": "square", "at": [-0.5, -3], "r": 10, "ground": ["#c4bb92", "#b3aa82"], "road": "#c9b07a", "bare": true,
+     "mood": {"sky": "#e4efe9", "fog": "#e9eadb", "fogNear": 45, "fogFar": 130, "sun": "#ffe9c4", "sunIntensity": 2.6,
+              "hemiSky": "#fff7e6", "hemiGround": "#93a86a", "hemiIntensity": 1.0, "exposure": 1.04,
               "tint": [1.04, 1.0, 0.94], "saturation": 1.1, "bloom": 0.25, "night": 0}}
+  ],
+  "squares": [
+    {"at": [-0.5, -3], "size": [11, 10], "turn": 180, "comment": "the village market inside the loop of the road, open towards the cucumber fields"}
   ]
 }

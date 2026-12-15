@@ -4,7 +4,7 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Memory } from "@/lib/memory";
 import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
-import { buildHomework, buildReview, pickReview, reviewables } from "@/lib/lesson/review";
+import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
@@ -33,23 +33,15 @@ export async function loadMemoryState(s: Session) {
   return { rank, met, places, memory, seenMap };
 }
 
-/** How many items are due for review now (0 when the student has met nothing reviewable). */
-export async function reviewDue(s: Session): Promise<{ due: number; reviewable: number } | null> {
+/** How many items are due for review now, and whether the review ends with Kappa's homework (not while kana are being
+ * learned). Null when the student has met nothing reviewable. */
+export async function reviewDue(s: Session): Promise<{ due: number; reviewable: number; homework: boolean } | null> {
   const st = await loadMemoryState(s);
   if (!st) return null;
   const { words, grammar, kana } = reviewables(st.places);
   const codes = [...st.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
   if (!codes.length) return null;
-  return { due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length };
-}
-
-/** Kappa's homework on its own for this student: none while kana are being learned (no gate needed). */
-export async function loadHomework(s: Session, seed: number) {
-  const st = await loadMemoryState(s);
-  if (!st) return null;
-  const { gated } = isGated(st);
-  const built = buildHomework({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated });
-  return { rank: st.rank, gated, glossary: glossaryOf(st.places, st.rank, st.seenMap), ...built };
+  return { due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length, homework: !isGated(st).gated };
 }
 
 /** Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the

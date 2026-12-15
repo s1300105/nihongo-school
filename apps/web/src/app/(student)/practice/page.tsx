@@ -1,157 +1,133 @@
-import { Brain, Check, Dumbbell, Lock, NotebookPen, Phone, Timer } from "lucide-react";
+import { Lock, PenLine, Phone, Play, Timer } from "lucide-react";
 import Link from "next/link";
-import { btn, Tile } from "@/components/game/ui";
-import { Mascot } from "@/components/mascot";
+import { btn } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
-import { listCalls, type CallEntry } from "@/lib/server/calls";
+import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
 import { reviewDue } from "@/lib/server/review";
 import { CHARACTERS } from "@/lib/mascot";
 
-/** The memory review: the words, grammar and kana from lessons that are due again. */
-function ReviewCard({ due }: { due: number }) {
-  return (
-    <Tile className="flex flex-col items-center gap-4 py-7 text-center sm:flex-row sm:text-left">
-      <Mascot action={due ? "wave" : "fun"} size={130} />
-      <div className="flex-1">
-        <p className="flex items-center justify-center gap-1.5 text-xs font-extrabold tracking-[0.12em] text-kappa-strong uppercase sm:justify-start">
-          <Brain className="size-4" aria-hidden /> Review
-        </p>
-        <h1 className="text-2xl font-black">{due ? `${due} to review` : "All caught up!"}</h1>
-        <p className="mt-1 font-bold text-stone-500">{REVIEW_LINE}</p>
-        <Link href="/practice/review" className={`${btn.green} mt-4 w-full sm:w-auto`}>
-          <Dumbbell className="size-5" aria-hidden /> {due ? "Start" : "Practice anyway"}
-        </Link>
-      </div>
-    </Tile>
-  );
-}
-const REVIEW_LINE = "Words, grammar and kana from your lessons, just before you forget them. Ends with Kappa's homework.";
+/** A big scene: words and buttons on the left, a character standing on the right (in the top corner on a phone). */
+const scene = "relative overflow-hidden rounded-[32px] shadow-[0_24px_48px_-32px_rgba(20,30,20,0.8)] sm:min-h-[340px]";
+const words = "relative z-10 flex flex-col p-7 text-white sm:absolute sm:inset-y-0 sm:left-0 sm:max-w-[60%] sm:p-11";
+const figure = "absolute top-4 right-3 z-0 w-32 sm:top-auto sm:right-14 sm:bottom-[-36px] sm:w-[300px]";
+/** The lines beside the character on a phone keep clear of it. */
+const clear = "pr-28 sm:pr-0";
+const outline =
+  "inline-flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-white/60 px-5 text-base font-black text-white transition hover:bg-white/10 sm:text-[17px]";
+const big = "h-14 px-7 text-lg";
 
-/** A minute of quick questions on the words met in lessons (Practice → Speed review). */
-function SpeedCard() {
+/** Day at Kappa's pond: the memory review, which ends with Kappa's homework; a minute of speed review beside it. */
+function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>> }) {
   return (
-    <Link
-      href="/practice/speed"
-      className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#fff4d6] to-[#ffe7b8] p-5 shadow-[0_12px_30px_-16px_rgba(240,165,0,0.7)] ring-1 ring-amber-900/[0.06] transition hover:-translate-y-0.5"
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#ffc933] to-[#f0a500] text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
-        <Timer className="size-7" aria-hidden />
-      </span>
-      <div className="min-w-0 flex-1 text-left">
-        <p className="text-xs font-extrabold tracking-[0.12em] text-amber-700 uppercase">Speed review</p>
-        <p className="text-lg font-black text-stone-800">How many words in 60 seconds?</p>
-        <p className="text-sm font-bold text-stone-500">Words from your lessons · up to 10 XP</p>
-      </div>
-    </Link>
-  );
-}
-
-/** Kappa's homework on its own: Kappa hands in sentences, sure they are perfect; the student finds the mistakes. */
-function HomeworkCard() {
-  return (
-    <Link
-      href="/practice/homework"
-      className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#fffaf0] to-[#ffe9e4] p-5 shadow-[0_12px_30px_-16px_rgba(225,29,72,0.45)] ring-1 ring-rose-900/[0.06] transition hover:-translate-y-0.5"
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#fb7185] to-[#e11d48] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
-        <NotebookPen className="size-7" aria-hidden />
-      </span>
-      <div className="min-w-0 flex-1 text-left">
-        <p className="text-xs font-extrabold tracking-[0.12em] text-rose-600 uppercase">Kappa&apos;s homework</p>
-        <p className="text-lg font-black text-stone-800">Kappa says it&apos;s perfect. Is it?</p>
-        <p className="text-sm font-bold text-stone-500">Find each mistake and say why · up to 10 XP</p>
-      </div>
-    </Link>
-  );
-}
-
-/** Phone calls: the town's characters call once a place is done; call them back here as often as you like. Shows the
- * calls opened so far (newest first) and the next one to open. */
-function CallsCard({ calls }: { calls: CallEntry[] }) {
-  const open = calls.filter((c) => c.open).reverse();
-  const next = calls.find((c) => !c.open);
-  if (!open.length && !next) return null;
-  return (
-    <div className="space-y-3 rounded-3xl bg-gradient-to-br from-[#e6f7ef] to-[#d3efe2] p-5 shadow-[0_12px_30px_-16px_rgba(27,154,91,0.55)] ring-1 ring-emerald-900/[0.06]">
-      <div className="flex items-center gap-4">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
-          <Phone className="size-7" aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1 text-left">
-          <p className="text-xs font-extrabold tracking-[0.12em] text-emerald-700 uppercase">Phone calls</p>
-          <p className="text-lg font-black text-stone-800">Talk with Kappa and friends</p>
-          <p className="text-sm font-bold text-stone-500">Say your part out loud · up to 20 XP</p>
+    <section className={`${scene} bg-[#2d4a2f]`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
+      <img src="/scenes/village.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,42,26,0.85)_0,rgba(14,42,26,0.45)_100%)] sm:bg-[linear-gradient(90deg,rgba(14,42,26,0.82)_0,rgba(14,42,26,0.4)_48%,rgba(14,42,26,0)_75%)]"
+      />
+      <div className={words}>
+        <p className={`${clear} text-lg font-black text-[#c9f0d6]`}>Kappa&apos;s pond</p>
+        {!review ? (
+          <>
+            <h1 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>Nothing to review yet</h1>
+            <p className="mt-3 max-w-sm font-bold text-[#e6f2e9]">What you learn in town comes back here, just before you forget it.</p>
+          </>
+        ) : review.due ? (
+          <>
+            <h1 className={`${clear} mt-1 flex flex-wrap items-baseline gap-x-3`}>
+              <span className="text-6xl leading-none font-black sm:text-[88px]">{review.due}</span>
+              <span className="text-xl font-black sm:text-2xl">due today</span>
+            </h1>
+            {review.homework ? (
+              <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
+                <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Ends with Kappa&apos;s homework
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <h1 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>All caught up!</h1>
+            <p className="mt-3 font-bold text-[#e6f2e9]">Nothing is due. You can still practice.</p>
+          </>
+        )}
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
+          {review ? (
+            <>
+              <Link href="/practice/review" className={`${btn.green} ${big}`}>
+                <Play className="size-5 fill-current" aria-hidden /> {review.due ? "Start review" : "Practice anyway"}
+              </Link>
+              <Link href="/practice/speed" className={outline}>
+                <Timer className="size-5" strokeWidth={2.4} aria-hidden /> 60s speed round
+              </Link>
+            </>
+          ) : (
+            <Link href="/home" className={`${btn.green} ${big}`}>
+              Go to a lesson
+            </Link>
+          )}
         </div>
       </div>
-      <ul className="space-y-2">
-        {open.slice(0, 4).map((c) => (
-          <li key={c.placeId}>
-            <Link href={`/call/${c.placeId}?from=practice`} className="flex items-center gap-3 rounded-2xl bg-white/80 p-2.5 pr-3 transition hover:bg-white">
-              <Avatar who={c.from} />
-              <div className="min-w-0 flex-1">
-                <p className="font-black text-stone-800">{CHARACTERS[c.from].name}</p>
-                <p className="truncate text-sm font-semibold text-stone-500">{c.about}</p>
-              </div>
-              {c.done ? <Check className="size-5 shrink-0 text-emerald-500" strokeWidth={3} aria-label="Done before" /> : null}
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white" aria-hidden>
-                <Phone className="size-5" />
-              </span>
-            </Link>
-          </li>
-        ))}
-        {next ? (
-          <li className="flex items-center gap-3 rounded-2xl bg-white/40 p-2.5 pr-3 text-stone-400">
-            <span className="grayscale opacity-60">
-              <Avatar who={next.from} />
-            </span>
-            <p className="min-w-0 flex-1 text-sm font-bold">Finish {next.place} and {CHARACTERS[next.from].name} will call you.</p>
-            <Lock className="size-5 shrink-0" aria-hidden />
-          </li>
-        ) : null}
-      </ul>
-    </div>
-  );
-}
-
-function Avatar({ who }: { who: CallEntry["from"] }) {
-  return (
-    <span className="block size-11 shrink-0 overflow-hidden rounded-full bg-[#effaf4] ring-2 ring-white">
       {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
-      <img src={CHARACTERS[who].still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
-    </span>
+      <img src={CHARACTERS.kappa.still} alt="" className={figure} />
+    </section>
   );
 }
 
-/** Practice: the memory review of what is due, then the other ways to review (Kappa's homework, speed). */
+/** Evening in town: one phone call — the newest not made yet, else the newest (calls open as places are done); the
+ * others are a tap away. */
+function CallScene({ calls }: { calls: CallEntry[] }) {
+  const open = calls.filter((c) => c.open);
+  const latest = open.filter((c) => !c.done).at(-1) ?? open.at(-1);
+  const next = calls.find((c) => !c.open);
+  const who = latest?.from ?? next?.from;
+  if (!who) return null;
+  const name = CHARACTERS[who].name;
+  return (
+    <section
+      className={`${scene} bg-[radial-gradient(circle_at_76%_58%,rgba(255,200,120,0.45)_0,rgba(255,200,120,0)_210px),radial-gradient(circle_at_10%_18%,rgba(255,196,110,0.22)_0,rgba(255,196,110,0)_120px),linear-gradient(180deg,#2a2f6e_0,#4a3a78_55%,#7a4a6e_100%)]`}
+    >
+      <div className={words}>
+        <p className={`${clear} flex items-center gap-2.5 text-lg font-black text-[#d6dcff]`}>
+          Phone call
+          {latest && !latest.done ? <span className="rounded-full bg-[#22a565] px-2.5 py-0.5 text-xs tracking-[0.08em] text-white">NEW</span> : null}
+        </p>
+        <h2 className={`${clear} mt-2 text-4xl leading-none font-black sm:text-5xl`}>{name}</h2>
+        <p className="mt-4 max-w-sm text-[17px] leading-snug font-extrabold text-[#e8e4ff]">
+          {latest ? aboutLine(latest) : `Finish ${next!.place} and ${name} will call you.`}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
+          {latest ? (
+            <Link href={`/call/${latest.placeId}?from=practice`} className={`${btn.green} ${big}`}>
+              <Phone className="size-5" strokeWidth={2.4} aria-hidden /> Call
+            </Link>
+          ) : (
+            <span className="inline-flex h-14 items-center gap-2 rounded-2xl bg-white/15 px-6 text-lg font-black text-white/80">
+              <Lock className="size-5" aria-hidden /> Not yet
+            </span>
+          )}
+          {open.length > 1 ? (
+            <Link href="/practice/calls" className={outline}>
+              Earlier calls
+            </Link>
+          ) : null}
+        </div>
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
+      <img src={CHARACTERS[who].still} alt="" className={`${figure} ${latest ? "" : "opacity-60 grayscale"}`} />
+    </section>
+  );
+}
+
+/** Practice: two scenes — the review at Kappa's pond (with Kappa's homework at the end) and the newest phone call. */
 export default async function PracticeHub() {
   const s = await requireSession();
   const [review, calls] = await Promise.all([reviewDue(s), listCalls(s)]);
-
-  if (!review) {
-    return (
-      <div className="flex flex-col items-center gap-5 py-12 text-center">
-        <Mascot action="think" size={170} />
-        <h1 className="text-2xl font-black">Nothing to review yet</h1>
-        <p className="max-w-sm font-bold text-stone-500">Words, grammar and kana from your lessons come here, so you never forget them.</p>
-        <Link href="/home" className={btn.green}>
-          Go to a lesson
-        </Link>
-        <div className="mt-4 w-full max-w-md">
-          <SpeedCard />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <ReviewCard due={review.due} />
-      <section className="space-y-3">
-        <h2 className="px-1 text-sm font-extrabold tracking-[0.12em] text-stone-500 uppercase">More ways to review</h2>
-        <HomeworkCard />
-        <CallsCard calls={calls} />
-        <SpeedCard />
-      </section>
+    <div className="mx-auto max-w-4xl space-y-7">
+      <h1 className="text-3xl font-black sm:text-4xl">Practice</h1>
+      <ReviewScene review={review} />
+      <CallScene calls={calls} />
     </div>
   );
 }

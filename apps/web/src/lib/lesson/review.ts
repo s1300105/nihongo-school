@@ -23,8 +23,6 @@ export const REVIEW_MIN = 6;
 /** Kappa's homework at the end: this many sentences at most, and none when fewer than HOMEWORK_MIN can be made. */
 export const HOMEWORK_MAX = 3;
 export const HOMEWORK_MIN = 2;
-/** Kappa's homework on its own (Practice → Kappa's homework): this many sentences at most. */
-export const HOMEWORK_SOLO = 5;
 
 type Kana = NonNullable<PlaceData["content"]["kana"]>[number];
 type Grammar = PlaceData["content"]["grammar"][number];
@@ -206,30 +204,4 @@ function askKana(kit: Kit, rand: () => number, k: Kana, knownKana: Kana[], stren
   const o = kit.options(k.romaji, same.map((x) => x.romaji));
   if (o.options.length < 3) return null;
   return { kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` };
-}
-
-/**
- * Kappa's homework on its own (Practice → Kappa's homework): up to HOMEWORK_SOLO sentences, the ones about the
- * student's weakest items first — every item met, not only today's (weaker, more often forgotten and due ones weigh
- * more). None while kana are being learned, and none when the student can read fewer than HOMEWORK_MIN.
- */
-export function buildHomework(input: ReviewInput) {
-  const empty = { exercises: [] as Exercise[], tested: [] as string[][], notes: [] as (string | null)[] };
-  if (input.gated) return empty;
-  const rand = rng(input.seed * 71 + 5);
-  const { words, grammar } = reviewables(input.places);
-  const t = input.now.getTime();
-  const weak = new Map(
-    [...input.met]
-      .filter((c) => words.has(c) || grammar.has(c))
-      .map((c) => {
-        const m = input.memory.get(c);
-        const due = !m || new Date(m.due_at).getTime() <= t;
-        return [c, ({ weak: 3, mid: 2, strong: 1 } as const)[strengthOf(m ?? null)] + Math.min(3, m?.lapses ?? 0) + (due ? 1 : 0)] as const;
-      }),
-  );
-  const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
-  const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, strong, rand, count: HOMEWORK_SOLO });
-  if (hw.length < HOMEWORK_MIN) return empty;
-  return { exercises: hw.map((h) => h.x as Exercise), tested: hw.map((h) => h.codes), notes: hw.map(() => null) };
 }

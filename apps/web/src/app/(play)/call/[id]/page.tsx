@@ -13,7 +13,7 @@ export default async function CallPage({ params, searchParams }: { params: Promi
   const s = await requireSession();
   const loaded = await loadCall(s, id);
   if (!loaded) notFound();
-  const exit = sp.from === "practice" ? "/practice" : loaded.exit;
+  const exit = sp.from === "practice" ? "/practice" : sp.from === "calls" ? "/practice/calls" : loaded.exit;
   return (
     <CallScreen
       call={loaded.call}

@@ -47,3 +47,9 @@ export async function listCalls(s: Session): Promise<CallEntry[]> {
     })
     .sort((a, b) => a.seq - b.seq);
 }
+
+/** What a call is about, for a line under the caller's name ("Tanuki calls: the shop is open!" → "The shop is open!"). */
+export function aboutLine(c: Pick<CallEntry, "about">) {
+  const m = c.about.match(/^\S+ calls: (.)(.*)$/);
+  return m ? m[1].toUpperCase() + m[2] : c.about;
+}

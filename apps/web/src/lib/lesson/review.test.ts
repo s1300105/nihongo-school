@@ -3,7 +3,7 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { buildHomework, buildReview, HOMEWORK_MAX, HOMEWORK_MIN, HOMEWORK_SOLO, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { buildReview, HOMEWORK_MAX, HOMEWORK_MIN, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -180,15 +180,16 @@ describe("buildReview", () => {
   });
 });
 
-describe("buildHomework (Kappa's homework on its own)", () => {
+describe("Kappa's homework in the review: right or wrong first", () => {
   it("marks right or wrong first only when every item the mistake is about is known well, and Kappa is sometimes right", () => {
+    const fixes = (memory: Map<string, Memory>, seed: number) =>
+      buildReview({ places: market, met, memory, now, seed, gated: false }).exercises.flatMap((x) => (x.kind === "fix" ? [x] : []));
     let graded = 0;
     let handedRight = 0;
-    for (let seed = 1; seed <= 30; seed++) {
+    for (let seed = 1; seed <= 40; seed++) {
       // strong: long stability, last answered well
       const strong = new Map([...met].map((c) => mem(c, 5, 40)));
-      for (const x of buildHomework({ places: market, met, memory: strong, now, seed, gated: false }).exercises) {
-        if (x.kind !== "fix") continue;
+      for (const x of fixes(strong, seed)) {
         const codes = market.flatMap((p) => p.content.homework ?? []).find((h) => h.ja === x.right)!.codes;
         expect(!!x.grade).toBe(codes.every((c) => strong.has(c)));
         if (!x.grade) continue;
@@ -196,31 +197,10 @@ describe("buildHomework (Kappa's homework on its own)", () => {
         if (x.grade.handedRight) handedRight += 1;
       }
       const weak = new Map([...met].map((c) => mem(c, -1, 1)));
-      for (const x of buildHomework({ places: market, met, memory: weak, now, seed, gated: false }).exercises) if (x.kind === "fix") expect(x.grade).toBeUndefined();
+      for (const x of fixes(weak, seed)) expect(x.grade).toBeUndefined();
     }
     expect(graded).toBeGreaterThan(20);
     expect(handedRight).toBeGreaterThan(0);
     expect(handedRight).toBeLessThan(graded);
-  });
-
-  it("gives up to five sentences, all homework, each testing what its mistake is about, and differs by seed", () => {
-    const seen = new Set<string>();
-    for (let seed = 1; seed <= 10; seed++) {
-      const memory = new Map([...met].map((c, i) => mem(c, (i % 9) - 4, 1 + (i % 4) * 6)));
-      const hw = buildHomework({ places: market, met, memory, now, seed, gated: false });
-      expect(hw.exercises.length).toBeGreaterThanOrEqual(HOMEWORK_MIN);
-      expect(hw.exercises.length).toBeLessThanOrEqual(HOMEWORK_SOLO);
-      expect(hw.exercises.every((x) => x.kind === "fix")).toBe(true);
-      expect(hw.tested).toHaveLength(hw.exercises.length);
-      for (const t of hw.tested) expect(t.length).toBeGreaterThan(0);
-      expect(new Set(hw.exercises.map((x) => (x.kind === "fix" ? x.right : ""))).size).toBe(hw.exercises.length);
-      seen.add(JSON.stringify(hw.exercises.map((x) => (x.kind === "fix" ? x.right : ""))));
-    }
-    expect(seen.size).toBeGreaterThan(1);
-  });
-
-  it("gives none while kana are still being learned", () => {
-    const hw = buildHomework({ places: market, met, memory: new Map(), now, seed: 3, gated: true });
-    expect(hw.exercises).toHaveLength(0);
   });
 });

@@ -82,6 +82,22 @@ const falling: Surface = {
   },
 };
 
+/** A fall's sheet of water: streaks running down it, bunched into ropes, flecked with white. */
+const sheet: Surface = {
+  size: [0.8, 3.2],
+  px: [64, 256],
+  relief: 0,
+  painter() {
+    const lanes = noise(24, 3, 231);
+    const ropes = noise(9, 2, 232);
+    const fleck = noise(40, 48, 233);
+    return (_x, _y, u, v) => {
+      const a = smooth(0.25, 0.85, lanes(u, v) * 0.55 + ropes(u, v) * 0.45) * 0.8 + smooth(0.62, 0.9, fleck(u, v)) * 0.35;
+      return { h: 0, a: Math.min(1, a) };
+    };
+  },
+};
+
 function copy(t: THREE.Texture, size: [number, number], anisotropy: number) {
   const c = t.clone();
   c.repeat.set(UV_SPAN / size[0], UV_SPAN / size[1]);
@@ -326,6 +342,52 @@ export function createNature(anisotropy: number) {
     mirrorU.uMirrorOn.value = 1;
   }
 
+  /**
+   * A fall's sheet and its spray (falls_sheet in tools/world/build.py): its colours hold how much water there is
+   * (r), how white it has churned (g) and whether it is spray (b). Two layers of streaks run down it at
+   * different speeds; where the water thins they part into strands, and the churned water glows white even in
+   * the shade of the rocks.
+   */
+  function makeCascade(m: THREE.MeshStandardMaterial) {
+    const t = bake(sheet);
+    const fast = copy(t.map, sheet.size, anisotropy);
+    const slow = copy(t.map, [1.3, 4.6], anisotropy);
+    Object.assign(m, {
+      color: new THREE.Color("#ffffff"),
+      map: fast,
+      alphaMap: slow,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      roughness: 0.3,
+      metalness: 0,
+      emissive: new THREE.Color("#ffffff"),
+      vertexColors: true,
+    });
+    m.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <map_fragment>", "")
+        .replace("#include <alphamap_fragment>", "")
+        .replace(
+          "#include <color_fragment>",
+          `float body = vColor.r;
+          float churn = vColor.g;
+          float spray = vColor.b;
+          float s1 = texture2D(map, vMapUv).r;
+          float s2 = texture2D(alphaMap, vAlphaMapUv).r;
+          float streak = mix(s1 * 0.6 + s2 * 0.4, s2, spray);
+          diffuseColor.rgb = mix(vec3(0.6, 0.79, 0.86), vec3(1.0), clamp(churn * 0.75 + (streak - 0.5) * 0.9, 0.0, 1.0));
+          float cover = smoothstep(0.15, 0.75, streak + body * 0.55 - 0.35);
+          diffuseColor.a = mix(body * mix(0.5, 1.0, cover) * mix(0.65, 1.0, churn),
+                               body * smoothstep(0.2, 0.9, streak) * 0.5, spray);`,
+        )
+        .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance *= diffuseColor.rgb * (0.12 + 0.3 * churn);");
+    };
+    m.customProgramCacheKey = () => "cascade";
+    m.needsUpdate = true;
+    flowing.push({ tex: fast, du: 0, dv: -1.2, owner: m }, { tex: slow, du: 0, dv: -0.6, owner: m });
+  }
+
   /** Gives a drawn mesh of the world its living material, if it has one (the material once, however many
    * meshes share it). True for see-through foam, which stays out of the ambient occlusion. */
   function dress(mesh: THREE.Mesh): boolean {
@@ -363,6 +425,11 @@ export function createNature(anisotropy: number) {
       }
       mesh.castShadow = false;
       mesh.renderOrder = 1;
+      return true;
+    } else if (name === "cascade") {
+      if (first) makeCascade(m);
+      mesh.castShadow = false;
+      mesh.renderOrder = 2; // over the pool and its foam
       return true;
     } else if (name === "falls" && first) {
       const f = bake(falling);

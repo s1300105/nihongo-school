@@ -163,6 +163,7 @@ M = {
     "willow": lambda: leafy("willow", "#a3c96a", 0.9),
     "falls": lambda: mat("falls", "#bfe6f6", 0.15, emit="#9fd8f0"),
     "foam": lambda: mat("foam", "#ffffff", 0.6),
+    "cascade": lambda: mat("cascade", "#e8f6fb", 0.2, vcol=True),  # a fall's sheet and spray (see falls_sheet)
     "shore_foam": lambda: mat("shore_foam", "#ffffff", 0.7),
     "reed_thatch": lambda: mat("reed_thatch", "#c2a868", 0.95),
     "firefly": lambda: mat("firefly", "#fff7a0", 0.5, emit="#f4ff7a"),
@@ -2004,23 +2005,207 @@ def tall_falls(x, z, toward, top, wide=1.0):
         side = random.choice((-1, 1))
         off = side * random.uniform(1.0, 3.2) * wide
         back = random.uniform(-0.6, 1.2)
-        bx, bz = x + px_ * off - math.cos(toward) * back, z + pz_ * off - math.sin(toward) * back
         s = random.uniform(1.1, 2.0)
-        blob("cliff", random.choice(("moss_stone", "stone_dark")), s, (bx, bz, random.uniform(-0.2, top - 0.8)), sub=1,
-             scale=(1.1, 1.0, 1.2), smooth=False)
+        off += side * (s * 0.75 + 0.3 * wide)  # each boulder clear of the falling water, so none hides part of it
+        bx, bz = x + px_ * off - math.cos(toward) * back, z + pz_ * off - math.sin(toward) * back
+        near = pz_ * off > 0.5  # on the side the map looks from: kept low, so it does not hide the water behind it
+        key, by = random.choice(("moss_stone", "stone_dark")), random.uniform(-0.2, top - 0.8)
+        if near:
+            by, s = min(by, top * 0.3), s * 0.8
+        blob("cliff", key, s, (bx, bz, by), sub=1, scale=(1.1, 1.0, 1.2), smooth=False)
         if random.random() < 0.6:
-            blob("cliff_moss", "moss", s * 0.7, (bx, bz, top - random.uniform(0.0, 1.5)), sub=1, scale=(1.3, 1.1, 0.35))
-    for k in range(int(13 * wide)):
-        off = (k - (int(13 * wide) - 1) / 2) * 0.17 + random.uniform(-0.04, 0.04)
-        ln = top + 0.3 - random.uniform(0.0, 0.7)
-        lx, lz = x + math.cos(toward) * random.uniform(0, 0.15) + px_ * off, z + math.sin(toward) * random.uniform(0, 0.15) + pz_ * off
-        box("falls", "falls", (0.15, 0.08, ln), (lx, lz, top - ln / 2), -toward + math.pi / 2)
-    fx, fz = x + math.cos(toward) * 0.8, z + math.sin(toward) * 0.8
-    for k in range(int(22 * wide)):
-        blob("foam", "foam", random.uniform(0.15, 0.36),
+            my = top - random.uniform(0.0, 1.5)
+            blob("cliff_moss", "moss", s * 0.7, (bx, bz, min(my, by + s * 0.9) if near else my), sub=1, scale=(1.3, 1.1, 0.35))
+    for k in range(int(13 * wide)):  # (the draws its streaks once took, so the town's later draws are as they were)
+        random.uniform(-0.04, 0.04), random.uniform(0.0, 0.7), random.uniform(0, 0.15), random.uniform(0, 0.15)
+    land = falls_sheet(x, z, toward, top, 1.8 * wide)
+    fx, fz = x + math.cos(toward) * (land - 0.3), z + math.sin(toward) * (land - 0.3)  # the foam where it lands
+    for k in range(int(22 * wide)):  # churned water just under the surface, seen through it as pale billows
+        r = random.uniform(0.15, 0.36)
+        blob("foam", "foam", r,
              (fx + px_ * random.uniform(-1.4, 1.4) * wide + math.cos(toward) * random.uniform(-0.3, 0.9),
               fz + pz_ * random.uniform(-1.4, 1.4) * wide + math.sin(toward) * random.uniform(-0.3, 0.9),
-              -0.25 + random.uniform(0, 0.3)), sub=1, scale=(1.3, 1.3, 0.6))
+              WATER_LEVEL - 0.12 - r * 0.35 - random.uniform(0, 0.3) * 0.1), sub=1, scale=(1.3, 1.3, 0.6))
+
+
+def fall_path(x, z, tx, tz, top, speed):
+    """Where water thrown off a brink at (x, z, top) along (tx, tz) goes: it drops in an arc, and where it meets
+    the slope below it slides down over it, until it is in the pool. A list of (out, y, sliding)."""
+    out, y, vo, vy = 0.0, top, speed, 0.0
+    pts = [(out, y, 0.0)]
+    dt = 0.01
+    for _ in range(3000):
+        out_n = out + vo * dt
+        vy -= 9.8 * dt
+        y_n = y + vy * dt
+        g = height(x + tx * out_n, z + tz * out_n)
+        sliding = 0.0
+        if y_n < g + 0.08 and g < WATER_LEVEL + 0.03:  # it has reached the pool
+            pts.append((out_n, WATER_LEVEL - 0.05, 1.0))
+            break
+        if g > WATER_LEVEL and y_n < g + 0.08:  # on the slope: it runs down over the ground
+            y_n = g + 0.08
+            vy = min(0.0, (y_n - y) / dt)
+            vo = min(4.0, vo + 2.0 * dt)
+            sliding = 1.0
+        out, y = out_n, y_n
+        pts.append((out, y, sliding))
+        if y <= WATER_LEVEL - 0.05 or out > 14:
+            break
+    return pts
+
+
+def falls_sheet(x, z, toward, top, span):
+    """A fall's water as one sheet, `span` metres wide: it runs over the brink at (x, z, top), is thrown a little
+    out from it and drops in an arc, sliding down the slope wherever it meets it, spreading and tearing into
+    strands before it plunges into the pool, where spray rises and a ring of churned foam spreads out. u runs
+    across the sheet in metres and v down it (both divided by UV_SPAN); the colours hold how much water there is
+    (r, 0 to 1), how white it has churned (g) and whether it is spray (b). It draws on its own random numbers,
+    so the town's are untouched."""
+    rng = random.Random(int(x * 1000) * 7919 + int(z * 1000))
+    tx, tz = math.cos(toward), math.sin(toward)
+    ax, az = -math.sin(toward), math.cos(toward)
+    cols = max(6, int(span / 0.12))
+    # each strand of the sheet a little fuller or thinner, thrown a little further or less (smoothed across)
+    raw = [rng.random() for _ in range(cols + 3)]
+    full = [0.45 + 0.55 * (raw[i] + raw[i + 1] + raw[i + 2]) / 3 for i in range(cols + 1)]
+    throw = [0.75 + 0.5 * rng.random() for _ in range(cols + 1)]
+    lip = height(x, z)
+    if lip < top - 0.6:
+        # the brink stands in the air: build the crag it pours off, a wall of boulders up to it, and one above
+        # behind it that the stream comes out from under (with the global random numbers put back after)
+        saved = random.getstate()
+        random.seed(rng.random())
+        y = lip + 0.3
+        while True:
+            last = y >= top - 1.3
+            for a in (-0.42, 0.0, 0.42):
+                r = rng.uniform(0.75, 1.0)
+                back = r * 1.05 + 0.15
+                cy = top - r * 0.95 if last else y
+                blob("brink_rock", rng.choice(("moss_stone", "stone_dark")), r,
+                     (x - tx * back + ax * a * span * 1.1, z - tz * back + az * a * span * 1.1, cy),
+                     sub=1, scale=(1.15, 1.15, 1.0), smooth=False)
+            if last:
+                break
+            y += 1.0
+        for a in (-0.3, 0.3):
+            r = rng.uniform(0.9, 1.1)
+            blob("brink_rock", "moss_stone", r, (x - tx * (2.2 + r * 0.6) + ax * a * span, z - tz * (2.2 + r * 0.6) + az * a * span,
+                                          top + 0.45 - r * 0.6), sub=1, scale=(1.2, 1.2, 1.0), smooth=False)
+            blob("brink_moss", "moss", r * 0.8, (x - tx * (2.2 + r * 0.6) + ax * a * span, z - tz * (2.2 + r * 0.6) + az * a * span,
+                                                top + 0.45 + r * 0.25), sub=1, scale=(1.3, 1.2, 0.35))
+        random.setstate(saved)
+    rows = 30
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new("Col")
+    uv = bm.loops.layers.uv.new("UVMap")
+    grid, info, lands = [], [], []
+    for i in range(cols + 1):
+        a = i / cols - 0.5  # across, -0.5 to 0.5
+        sx, sz = x + ax * a * span, z + az * a * span
+        path = fall_path(sx, sz, tx, tz, top, 0.9 * throw[i])
+        dist = [0.0]
+        for (o0, y0, _), (o1, y1, _) in zip(path, path[1:]):
+            dist.append(dist[-1] + math.hypot(o1 - o0, y1 - y0))
+        total = dist[-1] or 1.0
+        lands.append(path[-1][0])
+        # first the stream on top, running to the brink: from where it comes out of the ground behind (or, if the
+        # ground there lies lower, from a little way back, fading in), then down the path at even steps
+        back = 2.2  # (under the crag's top boulders, when it was built)
+        for b in (0.3, 0.6, 0.9, 1.2, 1.6, 2.0, 2.2):
+            if height(sx - tx * b, sz - tz * b) > top - 0.02:
+                back = b
+                break
+        steps = [(-back + (back - 0.15) * q / 3, top + 0.03 - 0.01 * q / 3, 0.0, 0.0, 0.15 * q) for q in range(4)]
+        brink_in = height(sx - tx * back, sz - tz * back) > top - 0.02  # it comes out of the ground: no edge shows
+        k = 0
+        for r in range(rows + 1):
+            d = total * r / rows
+            while k < len(dist) - 2 and dist[k + 1] < d:
+                k += 1
+            t = (d - dist[k]) / max(1e-6, dist[k + 1] - dist[k])
+            o = path[k][0] + (path[k + 1][0] - path[k][0]) * t
+            y = path[k][1] + (path[k + 1][1] - path[k][1]) * t
+            slide = max(path[k][2], path[k + 1][2])
+            steps.append((o, y, r / rows, slide, 0.15 + d))
+        col_verts, col_info = [], []
+        for j, (o, y, f, slide, run) in enumerate(steps):
+            w = span * (1 + 0.3 * f * f) + 0.1 * math.sin(i * 2.3)  # the sheet spreads as it falls
+            px, pz = x + tx * o + ax * a * w, z + tz * o + az * a * w
+            col_verts.append(bm.verts.new(B(px, pz, y)))
+            edge = smoothstep(0.0, 0.16, 0.5 - abs(a))
+            thin = 1 - 0.3 * smoothstep(0.5, 1.0, f) * (1 - full[i])  # thinner strands low down, but none gives out
+            water = max(0.0, min(1.0, edge * full[i] ** 0.5 * thin))
+            if j < 4:  # the smooth stream over the brink
+                water *= 0.85 if j or brink_in else 0.0
+            churn = 0.12 if j < 4 else min(1.0, 0.3 + 0.7 * smoothstep(0.0, 0.7, f) + 0.35 * slide)
+            col_info.append((water, churn, ((a + 0.5) * w + 1.0) / UV_SPAN, (run + 1.0) / UV_SPAN))
+        grid.append(col_verts)
+        info.append(col_info)
+    for i in range(cols):
+        for j in range(len(grid[i]) - 1):
+            quad = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
+            face = bm.faces.new([grid[ii][jj] for ii, jj in quad])
+            for loop, (ii, jj) in zip(face.loops, quad):
+                water, churn, u, v = info[ii][jj]
+                loop[col] = (water, churn, 0.0, 1.0)
+                loop[uv].uv = (u, v)
+    land = sorted(lands)[len(lands) // 2]
+    drop = top - WATER_LEVEL
+    # spray: crossed veils standing where it plunges, thickest low down in the middle
+    lx, lz = x + tx * land, z + tz * land
+    for k in range(4):  # (faint, and fading out to every edge and at the ground, so they read as a haze)
+        b = toward + math.pi / 2 + (k - 1.5) * 0.6
+        bx, bz = math.cos(b), math.sin(b)
+        half = span * (0.45 + 0.08 * k)
+        h = 0.8 + 0.3 * drop / 4
+        vs = []
+        for i in range(7):
+            a = i / 6 * 2 - 1
+            vs.append([bm.verts.new(B(lx + bx * a * half, lz + bz * a * half, WATER_LEVEL + hy)) for hy in (0.0, h * 0.45, h)])
+        for i in range(6):
+            for m in range(2):
+                face = bm.faces.new((vs[i][m], vs[i + 1][m], vs[i + 1][m + 1], vs[i][m + 1]))
+                for loop in face.loops:
+                    ii = next(ii for ii in (i, i + 1) if loop.vert in vs[ii])
+                    mm = vs[ii].index(loop.vert)
+                    a = ii / 6 * 2 - 1
+                    thick = (1 - abs(a) ** 1.5) * (0.25, 0.4, 0.0)[mm]
+                    loop[col] = (thick, 1.0, 1.0, 1.0)
+                    # (v grows upwards here, so as the app runs the streaks down the sheet, the spray rises)
+                    loop[uv].uv = ((ii * half / 3 + 1.0 + k * 1.3) / UV_SPAN, (1.0 + (0.0, h * 0.45, h)[mm]) / UV_SPAN)
+    to_obj(bm, "cascade", "cascade")["painted"] = True
+    # the churned water spreading out over the pool from where it lands: white at the middle, thinning to nothing at
+    # its edge (no rim), its streaks running outwards (v grows with the distance out)
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new("Col")
+    uv = bm.loops.layers.uv.new("UVMap")
+    ring = []
+    radii = (0.0, 0.25, 0.5, 0.75, 1.0)  # (the middle is one point, used once)
+    for q, rr in enumerate(radii):
+        row = []
+        for k in range(25 if rr else 1):
+            a = k / 24 * 2 * math.pi
+            ca, sa = math.cos(a), math.sin(a)
+            # stretched across the fall, and pushed out ahead of it
+            ox = ax * ca * span * 1.05 + tx * (sa * span * 0.7 + 0.35 * rr)
+            oz = az * ca * span * 1.05 + tz * (sa * span * 0.7 + 0.35 * rr)
+            row.append((bm.verts.new(B(lx + ox * rr, lz + oz * rr, WATER_LEVEL + 0.015)),
+                        (1 - rr) ** 1.6 * 0.95, (k / 24 * span * 4 + 1.0) / UV_SPAN, (rr * span * 8 + 1.0) / UV_SPAN))  # (v long: the streaks spread slowly)
+        ring.append(row)
+    for q in range(len(radii) - 1):
+        for k in range(24):
+            if q == 0:
+                cells = (ring[0][0], ring[1][k], ring[1][k + 1])
+            else:
+                cells = (ring[q][k], ring[q + 1][k], ring[q + 1][k + 1], ring[q][k + 1])
+            face = bm.faces.new([c[0] for c in cells])
+            for loop, c in zip(face.loops, cells):
+                loop[col] = (c[1], 1.0, 0.0, 1.0)
+                loop[uv].uv = (c[2], c[3])
+    to_obj(bm, "plunge", "cascade")["painted"] = True
+    return land
 
 
 def kakashi(x, z, th):
@@ -2335,7 +2520,7 @@ def dress_pond_town():
         heron(x, z, random.uniform(0, 2 * math.pi), y=-0.3)
     # the cascade into the pond from the slope behind it (the bump in the map), between mossy rocks
     fa = math.pi * 1.06
-    cx, cz = bank(fa, 0.9)
+    cx, cz = bank(fa, 0.4)  # (its brink just off the bank, so it drops straight into the pond)
     tall_falls(cx, cz, fa + math.pi, max(3.2, height(*bank(fa, 3.5)) + 0.8), wide=0.8)
     OCC.append((*bank(fa, 2.0), 3.6))
     sx, sz = px + 4.0, 21.5  # the shrine across the path from the pond, facing it
@@ -2958,7 +3143,7 @@ def project_uvs(ob):
     up = Vector((0, 0, 1))
     for f in bm.faces:
         name = names[f.material_index]
-        if name in ("ground", "shore_foam", "foliage") or name in LEAF_COL:
+        if name in ("ground", "shore_foam", "cascade", "foliage") or name in LEAF_COL:
             continue  # these wrote their own (the ground's planar, the wind's weights, the foam's band)
         kind = UV_KIND.get(name)
         if kind is None:
@@ -2986,7 +3171,7 @@ def project_uvs(ob):
 
 # Plain-coloured things (no surface, not lit, not foliage, not shiny) share one material, "paint", with
 # their colour in the vertex colours: a tile then draws in a few dozen calls, not one per colour.
-NOT_PLAIN = {"ground", "soil", "soil_dark", "water", "shore_foam", "falls", "paint"}
+NOT_PLAIN = {"ground", "soil", "soil_dark", "water", "shore_foam", "falls", "cascade", "paint"}
 
 
 def plain(name):

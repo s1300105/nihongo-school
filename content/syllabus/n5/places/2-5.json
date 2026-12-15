@@ -77,7 +77,7 @@
     ["What is the curry like?", "Spicy, with meat", "Sweet, with fish", "Cheap, with fish"]
   ],
   "homework": [
-    ["私は魚[を]好きです。", "が", "I like fish.", ["魚 is the thing Kappa likes", "魚 is the thing Kappa eats"], ["so it takes が: 〜が好きです", "so it takes を, like a thing you eat"]],
-    ["私は辛いカレーが[好き]です。", "嫌い", "I don't like spicy curry.", ["Kappa wants to say “don't like”", "Kappa wants to say “like”"], ["so the word is 嫌い", "so the word is 好き"]]
+    ["私は魚[を]好きです。", "が", "I like fish.", "好き is {a word for how you feel|an action, like eating}, so the thing you like takes が."],
+    ["私は辛いカレーが[好き]です。", "嫌い", "I don't like spicy curry.", "Kappa wants to say {“don't like”|“like”}, so the word is 嫌い."]
   ]
 }

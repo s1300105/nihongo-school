@@ -63,8 +63,8 @@
     ["What is the thing over there?", "Tanuki's shop", "Water", "Bread"]
   ],
   "homework": [
-    ["[それ]はパンです。", "これ", "This (in my hand) is bread.", ["the bread is right by Kappa", "the bread is by the other person"], ["so it's これ, for things near you", "so it's それ, for things near them"]],
-    ["[これ]は店です。", "あれ", "That over there is a shop.", ["the shop is far from both people", "the shop is right by Kappa"], ["so it's あれ, “that over there”", "so it's これ, “this”"]],
-    ["パンは[何]ですか。", "どれ", "Which one is the bread?", ["Kappa is choosing from several things", "Kappa doesn't know what bread is"], ["so the question word is どれ, “which one”", "so the question word is 何, “what”"]]
+    ["[それ]はパンです。", "これ", "This (in my hand) is bread.", "The bread is {right by Kappa|by the other person}, so it's {これ, for things near you|それ, for things near them}."],
+    ["[これ]は店です。", "あれ", "That over there is a shop.", "The shop is {far from both people|right by Kappa}, so it's {あれ, “that over there”|これ, “this”}."],
+    ["パンは[何]ですか。", "どれ", "Which one is the bread?", "Kappa is {choosing from several things|asking what bread is}, so the question word is {どれ, “which one”|何, “what”}."]
   ]
 }

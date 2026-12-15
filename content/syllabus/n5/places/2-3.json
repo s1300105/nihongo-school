@@ -70,7 +70,7 @@
     ["What else do you buy?", "Two mandarin oranges", "Three mandarin oranges", "Bread"]
   ],
   "homework": [
-    ["パン[が]ください。", "を", "Bread, please.", ["パン is the thing Kappa asks for", "パン is what the sentence is about"], ["so it takes を before ください", "so it takes は before ください"]],
-    ["りんごを[三]ください。", "三つ", "Three apples, please.", ["Kappa is counting things", "Kappa is saying a plain number"], ["so it's 三つ, with the counter つ", "so the number 三 alone is fine"]]
+    ["パン[が]ください。", "を", "Bread, please.", "パン is {the thing Kappa asks for|the one doing something}, so it takes を: “thing を ください”."],
+    ["りんごを[三]ください。", "三つ", "Three apples, please.", "Kappa is {counting things|saying a plain number}, so the number needs {the counter つ|nothing after it}."]
   ]
 }

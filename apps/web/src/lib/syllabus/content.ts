@@ -11,11 +11,11 @@
  *   questions: [[question_en, right_en, wrong_en, wrong_en]]                                   about the scene, asked after hearing it
  *   kana:      { "<kana or rule>": { "note"?: "...", "examples"?: [[kana word, meaning_en]] } }   (kana places) how each is shown
  *   read:      [[kana word, meaning_en]]                                                       (kana places) words to read with the kana so far
- *   homework:  [[kappa, fix, en, [because, because_wrong], [so, so_wrong]]]                       Kappa's homework (docs/ゲームと学び方.md)
+ *   homework:  [[kappa, fix, en, reason]]                                                          Kappa's homework (docs/ゲームと学び方.md)
  *              kappa: the sentence as Kappa writes it, the one mistake in brackets: "私[わ]かっぱです。"; fix: what goes in
- *              place of the brackets ("" when the bracketed piece should go); en: what Kappa wanted to say. The reason is two
- *              halves: a "because" (what is going on in the sentence) and a "so" (the rule, ending with the fix), each with
- *              a wrong one beside it: "「私」 is what the sentence is about" + "so it's written は, though it sounds like “wa”".
+ *              place of the brackets ("" when the bracketed piece should go); en: what Kappa wanted to say; reason: why the
+ *              right answer is right, with one or two blanks to fill, the right choice first:
+ *              "「あの大きい店」 is {the topic of the question|the one doing something}, so it takes は, which marks {the topic|who does it}."
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
@@ -59,7 +59,7 @@ export type PlaceFile = {
   questions?: [string, string, string, string][];
   kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
   read?: [string, string][];
-  homework?: [string, string, string, [string, string], [string, string]][];
+  homework?: [string, string, string, string][];
 };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
@@ -99,6 +99,29 @@ export type GrammarDetail = {
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+/** A piece of a homework reason: fixed text, or a blank with its choices (the right one first). */
+export type ReasonPart = { text: string } | { options: string[] };
+
+/**
+ * A reason with blanks, "… is {right|wrong}, so …", in parts; null when a blank is empty or has fewer than two
+ * choices, or there are no blanks or more than two.
+ */
+export function reasonParts(reason: string): ReasonPart[] | null {
+  const parts: ReasonPart[] = [];
+  let at = 0;
+  for (const m of reason.matchAll(/\{([^{}]*)\}/g)) {
+    if (m.index > at) parts.push({ text: reason.slice(at, m.index) });
+    const options = m[1].split("|").map((o) => o.trim());
+    if (options.length < 2 || options.length > 3 || options.some((o) => !o) || new Set(options).size !== options.length) return null;
+    parts.push({ options });
+    at = m.index + m[0].length;
+  }
+  if (at < reason.length) parts.push({ text: reason.slice(at) });
+  const blanks = parts.filter((p) => "options" in p).length;
+  if (blanks < 1 || blanks > 2 || /[{}|]/.test(parts.map((p) => ("text" in p ? p.text : "")).join(""))) return null;
+  return parts;
+}
+
 /** A sentence of Kappa's homework, ready to show: the sentence as Kappa wrote it in tappable parts, the wrong part, what
  * it should be (`fix`, "" when it should go), the right sentence, and the reason halves (the right one first). */
 export type BuiltHomework = {
@@ -107,8 +130,8 @@ export type BuiltHomework = {
   fix: string;
   ja: string;
   en: string;
-  because: [string, string];
-  so: [string, string];
+  reason: ReasonPart[]; // the reason with its blanks (each blank's right choice first)
+  why: string; // the whole reason, as it reads with the right choices
   words: string[];
   grammar: string[][];
   codes: string[]; // the items the mistake is about (what a right answer tests)
@@ -368,10 +391,10 @@ export async function buildPlace(
   const homework: BuiltHomework[] = [];
   const hwSeen = new Set<string>();
   for (const row of file.homework ?? []) {
-    const [kappa, fix, en, because, so] = row ?? [];
+    const [kappa, fix, en, reason] = row ?? [];
     const bad = (why: string) => errors.push(`${where} 宿題「${kappa}」：${why}`);
-    if (typeof kappa !== "string" || typeof fix !== "string" || typeof en !== "string" || !en.trim() || !Array.isArray(because) || !Array.isArray(so)) {
-      errors.push(`${where} 宿題の形が違う：${JSON.stringify(row)}（[河童の文, 直し, 英語, [理由, 違う理由], [so…, 違う so…]]）`);
+    if (typeof kappa !== "string" || typeof fix !== "string" || typeof en !== "string" || !en.trim() || typeof reason !== "string") {
+      errors.push(`${where} 宿題の形が違う：${JSON.stringify(row)}（[河童の文, 直し, 英語, 理由]）`);
       continue;
     }
     const ja = kappa.replace(/\[[^\]]*\]/, fix);
@@ -389,18 +412,21 @@ export async function buildPlace(
     const k = await tag(kappa.replace(/[[\]]/g, ""), place.seq);
     const late = k.problems.filter((x) => x.kind === "word" && x.why === "later");
     if (late.length) bad(`間違いの文に未習の語：${late.map(problemText).join("、")}`);
-    const cards = [...because, ...so];
-    if (because.length !== 2 || so.length !== 2 || cards.some((c) => typeof c !== "string" || !c.trim())) bad("理由は [正しい, 違う] の2つずつ");
-    else if (new Set(cards).size !== 4) bad("理由のカードが重複している");
-    else if (so.some((c) => !/^so /.test(c))) bad("後半のカードは「so 」で始める");
-    else if (because.some((c) => /^so /i.test(c))) bad("前半のカードは「so」で始めない");
-    else if (cards.some((c) => c.length > 80)) bad("理由のカードが長すぎる（80文字まで）");
+    const rp = reasonParts(reason);
+    if (!rp) {
+      bad("理由の空欄は1〜2か所、{正しい|違う} の形で選択肢は2〜3つ（同じものなし）");
+      continue;
+    }
+    if (rp.some((p) => "options" in p && p.options.some((o) => o.length > 45))) bad("理由の選択肢が長すぎる（45文字まで）");
+    const why = rp.map((p) => ("text" in p ? p.text : p.options[0])).join("");
+    if (why.length > 160) bad("理由が長すぎる（160文字まで）");
+    if (!/[.!?]$/.test(why)) bad("理由は . で終える");
     // What a right answer tests: the grammar points of the sentence that the mistake is in, else the words of the part.
     const piece = `${hp.fix}${wrongText}`;
     const grammarCodes = [...new Set(t.grammar.map((alts) => alts[0]))];
     const pieceWords = [...new Set([...(t.surfaces ?? []), ...(k.surfaces ?? [])].filter(([surface]) => surface && piece.includes(surface)).map(([, c]) => c))];
     const codes = pieceWords.length ? pieceWords : grammarCodes.length ? grammarCodes : t.words;
-    homework.push({ ...hp, en, because: because as [string, string], so: so as [string, string], words: t.words, grammar: t.grammar, codes });
+    homework.push({ ...hp, en, reason: rp, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes });
   }
   if (homework.length) built.homework = homework;
 

@@ -1,9 +1,8 @@
 /**
  * Kappa's homework (docs/ゲームと学び方.md): sentences Kappa hands in, sure each is perfect, each with one mistake
  * a learner really makes. They are written by hand in the place files ("homework", checked by
- * lib/syllabus/content.ts), with the reason the right answer is right in two halves — a "because" (what is going on in
- * the sentence) and a "so" (the rule) — and a wrong one beside each. The student taps the mistake, then makes the
- * reason from two of the four cards.
+ * lib/syllabus/content.ts), with the reason the right answer is right as a sentence with one or two blanks, each with
+ * a wrong choice beside the right one. The student taps the mistake, then fills the blanks.
  *
  * Only sentences the student can read are given (every word met, and some known form of every grammar point), the
  * ones about the student's weak items first.
@@ -30,27 +29,22 @@ export function readableHomework(places: readonly PlaceData[], met: ReadonlySet<
   return out;
 }
 
-/** One homework sentence as an exercise: the four reason cards shuffled. */
+/** One homework sentence as an exercise: each blank's choices shuffled. */
 export function fixOf(h: BuiltHomework, rand: () => number): FixExercise {
-  const all = [
-    { text: h.because[0], half: "because" as const },
-    { text: h.because[1], half: "because" as const },
-    { text: h.so[0], half: "so" as const },
-    { text: h.so[1], half: "so" as const },
-  ];
-  const cards = shuffle(all, rand);
-  const reason = `${h.because[0]}, ${h.so[0]}.`;
   return {
     kind: "fix",
     parts: h.parts,
     wrong: h.wrong,
     fix: h.fix,
-    cards,
-    answer: [cards.indexOf(all[0]), cards.indexOf(all[2])],
+    reason: h.reason.map((p) => {
+      if ("text" in p) return { text: p.text };
+      const options = shuffle(p.options, rand);
+      return { options, answer: options.indexOf(p.options[0]) };
+    }),
     right: h.ja,
     en: h.en,
     say: h.ja,
-    why: reason.charAt(0).toUpperCase() + reason.slice(1),
+    why: h.why,
   };
 }
 

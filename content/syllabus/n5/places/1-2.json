@@ -50,8 +50,8 @@
     ["How does Kappa answer?", "Yes, that's right", "No", "Good night"]
   ],
   "homework": [
-    ["私はかっぱ[さん]です。", "", "I'm Kappa.", ["さん is a polite title for other people", "さん is a polite way to talk about yourself"], ["so you never put it on your own name", "so you put it on your own name too"]],
-    ["[いいえ]、そうです。", "はい", "Yes, that's right.", ["そうです means “that's right”", "そうです means “that's not right”"], ["so it goes with はい, “yes”", "so it goes with いいえ, “no”"]],
-    ["たぬきさん[です]。", "ですか", "Are you Tanuki?", ["Kappa is asking a question", "Kappa is telling someone who they are"], ["so it ends with ですか: か makes it a question", "so it ends with です, like a statement"]]
+    ["私はかっぱ[さん]です。", "", "I'm Kappa.", "さん is a polite title you use {only for other people|for anyone, you too}, so it never goes on your own name."],
+    ["[いいえ]、そうです。", "はい", "Yes, that's right.", "そうです means {“that's right”|“that's wrong”}, so the answer before it is {はい, “yes”|いいえ, “no”}."],
+    ["たぬきさん[です]。", "ですか", "Are you Tanuki?", "Kappa is {asking a question|telling someone who they are}, so the sentence needs {か at the end|nothing after です}."]
   ]
 }

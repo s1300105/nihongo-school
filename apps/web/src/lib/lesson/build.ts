@@ -75,17 +75,16 @@ export type Exercise =
   // `prompt` may be a sentence, with `mark` the word to find a picture for.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string }
   // Kappa's homework: a sentence Kappa hands in, sure it is perfect, with one mistake. Tap the wrong piece
-  // (`parts[wrong]`; it should be `fix`, "" when it should go), then say why the right one is right: one "because"
-  // card and one "so" card out of four (`answer`: their indexes), which make one reason together. Right only when
-  // the piece and both cards are right. `right` is the corrected sentence, `en` what Kappa wanted to say, `why` the
-  // whole reason, shown after checking.
+  // (`parts[wrong]`; it should be `fix`, "" when it should go), then fill the blanks of the reason the right one is
+  // right (`reason`: fixed text, and blanks with their choices and the right one). Right only when the first tap
+  // found the mistake and every blank is right. `right` is the corrected sentence, `en` what Kappa wanted to say,
+  // `why` the whole reason, shown after checking.
   | {
       kind: "fix";
       parts: { text: string; tile: boolean }[];
       wrong: number;
       fix: string;
-      cards: { text: string; half: "because" | "so" }[];
-      answer: [number, number];
+      reason: ({ text: string } | { options: string[]; answer: number })[];
       right: string;
       en: string;
       say: string;

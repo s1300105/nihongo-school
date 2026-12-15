@@ -1,0 +1,49 @@
+import "server-only";
+import type { Session } from "@/lib/auth";
+import { isAdmin } from "@/lib/roles";
+import type { BuiltCall, Caller } from "@/lib/syllabus/content";
+import { loadPlaceLesson } from "./places";
+
+/** Whether the student has finished a place (its third lesson), which opens the place's phone call. */
+async function placeDone(s: Session, placeId: string) {
+  const { count } = await s.supabase
+    .from("place_runs")
+    .select("id", { count: "exact", head: true })
+    .eq("student_id", s.userId)
+    .eq("place_id", placeId)
+    .eq("lesson", 3)
+    .not("finished_at", "is", null);
+  return (count ?? 0) > 0;
+}
+
+/** A place's phone call, ready to play, with how its Japanese is shown (kana not learned yet in romaji) and the words
+ * to tap. Null when the place has no call, or the student has not finished the place (an admin may always listen). */
+export async function loadCall(s: Session, placeId: string) {
+  const admin = isAdmin(s.roles);
+  if (!admin && !(await placeDone(s, placeId))) return null;
+  const loaded = await loadPlaceLesson(s, placeId, 3);
+  if (!loaded?.call) return null;
+  const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
+  return { call: loaded.call as BuiltCall, place: { id: placeId, name: loaded.place.scene_en }, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin };
+}
+
+export type CallEntry = { placeId: string; from: Caller; about: string; place: string; seq: number; open: boolean; done: boolean };
+
+/** Every place with a phone call, in order: open once the place is done, done once the student has finished the call. */
+export async function listCalls(s: Session): Promise<CallEntry[]> {
+  const [{ data: rows }, { data: runs }, { data: calls }] = await Promise.all([
+    s.supabase.from("syllabus_content").select("place_id, call:content->call, syllabus_places!inner(seq, scene_en)").not("content->call", "is", null),
+    s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null),
+    s.supabase.from("call_runs").select("place_id").eq("student_id", s.userId),
+  ]);
+  type Row = { place_id: string; call: BuiltCall | null; syllabus_places: { seq: number; scene_en: string } | { seq: number; scene_en: string }[] };
+  const finished = new Set((runs ?? []).map((r) => r.place_id));
+  const called = new Set((calls ?? []).map((r) => r.place_id));
+  return ((rows ?? []) as unknown as Row[])
+    .flatMap((r) => {
+      const p = Array.isArray(r.syllabus_places) ? r.syllabus_places[0] : r.syllabus_places;
+      if (!r.call || !p) return [];
+      return [{ placeId: r.place_id, from: r.call.from, about: r.call.about, place: p.scene_en, seq: p.seq, open: finished.has(r.place_id), done: called.has(r.place_id) }];
+    })
+    .sort((a, b) => a.seq - b.seq);
+}

@@ -1,9 +1,11 @@
-import { Brain, Dumbbell, NotebookPen, Timer } from "lucide-react";
+import { Brain, Check, Dumbbell, Lock, NotebookPen, Phone, Timer } from "lucide-react";
 import Link from "next/link";
 import { btn, Tile } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
+import { listCalls, type CallEntry } from "@/lib/server/calls";
 import { reviewDue } from "@/lib/server/review";
+import { CHARACTERS } from "@/lib/mascot";
 
 /** The memory review: the words, grammar and kana from lessons that are due again. */
 function ReviewCard({ due }: { due: number }) {
@@ -63,10 +65,67 @@ function HomeworkCard() {
   );
 }
 
+/** Phone calls: the town's characters call once a place is done; call them back here as often as you like. Shows the
+ * calls opened so far (newest first) and the next one to open. */
+function CallsCard({ calls }: { calls: CallEntry[] }) {
+  const open = calls.filter((c) => c.open).reverse();
+  const next = calls.find((c) => !c.open);
+  if (!open.length && !next) return null;
+  return (
+    <div className="space-y-3 rounded-3xl bg-gradient-to-br from-[#e6f7ef] to-[#d3efe2] p-5 shadow-[0_12px_30px_-16px_rgba(27,154,91,0.55)] ring-1 ring-emerald-900/[0.06]">
+      <div className="flex items-center gap-4">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+          <Phone className="size-7" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1 text-left">
+          <p className="text-xs font-extrabold tracking-[0.12em] text-emerald-700 uppercase">Phone calls</p>
+          <p className="text-lg font-black text-stone-800">Talk with Kappa and friends</p>
+          <p className="text-sm font-bold text-stone-500">Say your part out loud · up to 20 XP</p>
+        </div>
+      </div>
+      <ul className="space-y-2">
+        {open.slice(0, 4).map((c) => (
+          <li key={c.placeId}>
+            <Link href={`/call/${c.placeId}?from=practice`} className="flex items-center gap-3 rounded-2xl bg-white/80 p-2.5 pr-3 transition hover:bg-white">
+              <Avatar who={c.from} />
+              <div className="min-w-0 flex-1">
+                <p className="font-black text-stone-800">{CHARACTERS[c.from].name}</p>
+                <p className="truncate text-sm font-semibold text-stone-500">{c.about}</p>
+              </div>
+              {c.done ? <Check className="size-5 shrink-0 text-emerald-500" strokeWidth={3} aria-label="Done before" /> : null}
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white" aria-hidden>
+                <Phone className="size-5" />
+              </span>
+            </Link>
+          </li>
+        ))}
+        {next ? (
+          <li className="flex items-center gap-3 rounded-2xl bg-white/40 p-2.5 pr-3 text-stone-400">
+            <span className="grayscale opacity-60">
+              <Avatar who={next.from} />
+            </span>
+            <p className="min-w-0 flex-1 text-sm font-bold">Finish {next.place} and {CHARACTERS[next.from].name} will call you.</p>
+            <Lock className="size-5 shrink-0" aria-hidden />
+          </li>
+        ) : null}
+      </ul>
+    </div>
+  );
+}
+
+function Avatar({ who }: { who: CallEntry["from"] }) {
+  return (
+    <span className="block size-11 shrink-0 overflow-hidden rounded-full bg-[#effaf4] ring-2 ring-white">
+      {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
+      <img src={CHARACTERS[who].still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
+    </span>
+  );
+}
+
 /** Practice: the memory review of what is due, then the other ways to review (Kappa's homework, speed). */
 export default async function PracticeHub() {
   const s = await requireSession();
-  const review = await reviewDue(s);
+  const [review, calls] = await Promise.all([reviewDue(s), listCalls(s)]);
 
   if (!review) {
     return (
@@ -90,6 +149,7 @@ export default async function PracticeHub() {
       <section className="space-y-3">
         <h2 className="px-1 text-sm font-extrabold tracking-[0.12em] text-stone-500 uppercase">More ways to review</h2>
         <HomeworkCard />
+        <CallsCard calls={calls} />
         <SpeedCard />
       </section>
     </div>

@@ -129,6 +129,32 @@ def swish():
     return finish(out * np.sin(np.pi * t / length), 0.4)
 
 
+def ring():
+    """A friendly ringtone, one ring (the call screen repeats it): a marimba figure played twice."""
+    t = np.zeros(int(RATE * 1.5))
+    figure = [1318.5, 1568.0, 2093.0, 1568.0]  # E6 G6 C7 G6
+    for r in range(2):
+        for i, f in enumerate(figure):
+            place(t, note(f, 0.5, MARIMBA, 0.12), r * 0.52 + i * 0.1)
+    return finish(t, 0.5)
+
+
+def connect():
+    """The line opens: two soft notes up."""
+    t = np.zeros(int(RATE * 0.6))
+    place(t, note(880.0, 0.45, WOOD, 0.1), 0)
+    place(t, note(1318.5, 0.5, WOOD, 0.12), 0.09)
+    return finish(t, 0.45)
+
+
+def hangup():
+    """The call ends: two soft notes down."""
+    t = np.zeros(int(RATE * 0.7))
+    place(t, note(1046.5, 0.45, WOOD, 0.12), 0)
+    place(t, note(659.3, 0.6, WOOD, 0.16), 0.14)
+    return finish(t, 0.45)
+
+
 def write(name, x):
     os.makedirs(OUT, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
@@ -143,6 +169,6 @@ def write(name, x):
 
 
 if __name__ == "__main__":
-    for name, make in [("right", right), ("wrong", wrong), ("tap", tap), ("done", done), ("scribble", scribble), ("sparkle", sparkle), ("swish", swish)]:
+    for name, make in [("right", right), ("wrong", wrong), ("tap", tap), ("done", done), ("scribble", scribble), ("sparkle", sparkle), ("swish", swish), ("ring", ring), ("connect", connect), ("hangup", hangup)]:
         write(name, make())
     print("wrote", sorted(os.listdir(OUT)))

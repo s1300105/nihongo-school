@@ -67,6 +67,9 @@ function selectList(table, spec, a) {
       continue;
     }
     if (raw === "*") { out.push(`${a}.*`); continue; }
+    // A key of a json column (content->call), named after the key as PostgREST does.
+    const j = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)->([a-z_][a-z0-9_]*)$/);
+    if (j && schema.cols[table]?.has(j[2])) { out.push(`${a}."${j[2]}"->'${j[3]}' as "${j[1] || j[3]}"`); continue; }
     const c = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)$/);
     if (!c || !schema.cols[table]?.has(c[2])) throw httpError(400, "PGRST100", `bad select item ${raw} on ${table}`);
     out.push(`${a}."${c[2]}" as "${c[1] || c[2]}"`);
@@ -128,12 +131,13 @@ function whereClause(table, params, a, values) {
       conds.push(`exists (select 1 from public."${rel}" r1 where r1."${fk.fc}" = ${a}."${fk.c}" and ${inner})`);
       continue;
     }
-    if (!IDENT.test(key) || !schema.cols[table]?.has(key)) throw httpError(400, "PGRST100", `bad filter column ${key}`);
+    const path = key.match(/^([a-z_][a-z0-9_]*)->([a-z_][a-z0-9_]*)$/); // a key of a json column
+    if (!(path ? schema.cols[table]?.has(path[1]) : IDENT.test(key) && schema.cols[table]?.has(key))) throw httpError(400, "PGRST100", `bad filter column ${key}`);
     let v = raw, neg = false;
     if (v.startsWith("not.")) { neg = true; v = v.slice(4); }
     const dot = v.indexOf(".");
     const op = v.slice(0, dot), val = v.slice(dot + 1);
-    const col = `${a}."${key}"`;
+    const col = path ? `${a}."${path[1]}"->'${path[2]}'` : `${a}."${key}"`;
     let sql;
     if (OPS[op]) { values.push(val); sql = `${col} ${OPS[op]} $${values.length}`; }
     else if (op === "like" || op === "ilike") { values.push(val.replace(/\*/g, "%")); sql = `${col}::text ${op} $${values.length}`; }

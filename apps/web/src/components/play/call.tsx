@@ -1,0 +1,617 @@
+"use client";
+
+import { Check, Languages, Lightbulb, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { btn } from "@/components/game/ui";
+import { Mascot } from "@/components/mascot";
+import { GlossaryProvider, Glossed } from "@/components/word-card";
+import type { Reward } from "@/lib/game";
+import type { GlossEntry } from "@/lib/glossary";
+import { saidRight, withNumbersRead } from "@/lib/lesson/kana";
+import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
+import { voiceOfCaller } from "@/lib/speech";
+import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
+import { RewardScreens } from "./reward";
+import { ScriptProvider, useShow, type ScriptGateData } from "./script";
+import { play, preloadSounds, speak, speakAll } from "./sound";
+import { recognizerClass, type Recognizer } from "./views";
+
+/**
+ * A phone call from one of the town's characters (docs/ゲームと学び方.md). The caller talks (recordings in its voice, with
+ * subtitles); on each of your turns the screen says what to say in English, and you say it in Japanese: the browser
+ * hears it (two tries, a hint shows the words), or, with no microphone, you tap the right one of three. Then a short
+ * look back at what to say next time, and the reward.
+ */
+
+type Turn = Extract<BuiltCallLine, { who: "you" }>;
+type Said = { line: Turn; ok: boolean; heard: string | null };
+type Bubble = { who: "them"; ja: string; en: string } | { who: "you"; ja: string; ok: boolean; heard: string | null };
+
+const RING_EVERY_MS = 2600;
+const EN_KEY = "call-english";
+
+const isTurn = (l: BuiltCallLine | undefined): l is Turn => l?.who === "you";
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+export function CallScreen(props: {
+  call: BuiltCall;
+  place: string;
+  incoming: boolean;
+  exitHref: string;
+  gate: ScriptGateData | null;
+  glossary: GlossEntry[];
+  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+}) {
+  return (
+    <ScriptProvider gate={props.gate}>
+      <GlossaryProvider entries={props.glossary}>
+        <Call {...props} />
+      </GlossaryProvider>
+    </ScriptProvider>
+  );
+}
+
+function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof CallScreen>[0]) {
+  const router = useRouter();
+  const who = CHARACTERS[call.from];
+  const voice = voiceOfCaller(call.from);
+  const turns = useMemo(() => call.lines.filter(isTurn), [call.lines]);
+
+  const [phase, setPhase] = useState<"ringing" | "dialing" | "talking" | "ended">(incoming ? "ringing" : "dialing");
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
+  const [said, setSaid] = useState<Said[]>([]);
+  const [talking, setTalking] = useState(false);
+  const [action, setAction] = useState<YokaiAction>("idle");
+  const [seconds, setSeconds] = useState(0);
+  const [english, setEnglish] = useState(true);
+  const [reward, setReward] = useState<Reward | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const alive = useRef(true);
+
+  useEffect(() => {
+    alive.current = true;
+    preloadSounds();
+    setEnglish(localStorage.getItem(EN_KEY) !== "0");
+    return () => {
+      alive.current = false;
+      void speakAll([]); // (stops the caller)
+    };
+  }, []);
+
+  // The phone rings until it is answered (or, when you are the one calling, until the line opens by itself).
+  useEffect(() => {
+    if (phase !== "ringing" && phase !== "dialing") return;
+    let stop = play("ring");
+    const t = setInterval(() => {
+      stop = play("ring");
+    }, RING_EVERY_MS);
+    const open = phase === "dialing" ? setTimeout(() => connect(), RING_EVERY_MS + 1400) : null;
+    return () => {
+      clearInterval(t);
+      if (open) clearTimeout(open);
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- connect is stable enough: it only starts the call
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "talking") return;
+    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [phase]);
+
+  /** The caller says its lines from `from` on, up to your next turn (or the end of the call). */
+  const run = useCallback(
+    async (from: number) => {
+      setAt(-1);
+      let end = from;
+      while (end < call.lines.length && !isTurn(call.lines[end])) end++;
+      const mine = call.lines.slice(from, end) as Extract<BuiltCallLine, { en: string }>[];
+      if (mine.length) {
+        setTalking(true);
+        await speakAll(
+          mine.map((l) => ({ text: l.ja, voice })),
+          (i) => {
+            if (i >= 0) setBubbles((b) => [...b, { who: "them", ja: mine[i].ja, en: mine[i].en }]);
+          },
+        );
+        if (!alive.current) return;
+        setTalking(false);
+      }
+      if (end < call.lines.length) {
+        setAction("idle");
+        setAt(end);
+      } else {
+        setTimeout(() => {
+          if (!alive.current) return;
+          play("hangup");
+          setPhase("ended");
+        }, 700);
+      }
+    },
+    [call.lines, voice],
+  );
+
+  const connect = useCallback(() => {
+    play("connect");
+    setPhase("talking");
+    setAction("wave");
+    setTimeout(() => void run(0), 700);
+  }, [run]);
+
+  const answered = (ok: boolean, heard: string | null) => {
+    const line = call.lines[at] as Turn;
+    setSaid((s) => [...s, { line, ok, heard }]);
+    setBubbles((b) => [...b, { who: "you", ja: line.ja, ok, heard }]);
+    setAction(ok ? "nod" : "think");
+    const next = at + 1;
+    setAt(-1);
+    setTimeout(() => void run(next), ok ? 600 : 300);
+  };
+
+  const hangUp = () => {
+    void speakAll([]);
+    play("hangup");
+    router.push(exitHref);
+  };
+
+  const save = async () => {
+    setSaving(true);
+    const out = await finish(said.filter((s) => s.ok).length, turns.length);
+    setSaving(false);
+    if ("error" in out) setError(out.error);
+    else setReward(out);
+  };
+
+  if (reward) {
+    const right = said.filter((s) => s.ok).length;
+    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title="Call complete!" exitHref={exitHref} />;
+  }
+
+  if (phase === "ringing" || phase === "dialing") {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-between bg-gradient-to-b from-[#134e3a] via-[#0f3a2c] to-[#0b2a20] px-6 pt-16 pb-12 text-white">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <p className="text-sm font-extrabold tracking-[0.14em] text-emerald-200/80 uppercase">{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
+          <h1 className="text-4xl font-black">{who.name}</h1>
+          <p className="max-w-xs font-bold text-emerald-100/80">{call.about}</p>
+        </div>
+        <div className="relative flex size-56 items-center justify-center">
+          <span className="absolute inset-0 animate-ping rounded-full bg-emerald-300/15 [animation-duration:2.2s]" />
+          <span className="absolute inset-5 animate-ping rounded-full bg-emerald-300/15 [animation-delay:0.5s] [animation-duration:2.2s]" />
+          <span className="relative size-44 overflow-hidden rounded-full bg-[#effaf4] ring-4 ring-white/20">
+            {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
+            <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
+          </span>
+        </div>
+        {phase === "ringing" ? (
+          <div className="flex w-full max-w-xs items-start justify-between">
+            <RoundButton label="Later" onClick={() => router.push(exitHref)} tone="red">
+              <PhoneOff className="size-8" aria-hidden />
+            </RoundButton>
+            <RoundButton label="Answer" onClick={connect} tone="green" wiggle>
+              <Phone className="size-8" aria-hidden />
+            </RoundButton>
+          </div>
+        ) : (
+          <RoundButton label="Cancel" onClick={() => router.push(exitHref)} tone="red">
+            <PhoneOff className="size-8" aria-hidden />
+          </RoundButton>
+        )}
+      </div>
+    );
+  }
+
+  const turn = at >= 0 ? (call.lines[at] as Turn) : null;
+  return (
+    <div className="flex h-dvh flex-col bg-gradient-to-b from-[#134e3a] via-[#0f3a2c] to-[#0b2a20] text-white">
+      <header className="mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5">
+        <span className="size-11 shrink-0 overflow-hidden rounded-full bg-[#effaf4]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
+          <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-black">{who.name}</p>
+          <p className="text-sm font-bold text-emerald-200/80 tabular-nums">{phase === "ended" ? "Call ended" : clock(seconds)}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            localStorage.setItem(EN_KEY, english ? "0" : "1");
+            setEnglish(!english);
+          }}
+          aria-pressed={english}
+          aria-label="English subtitles"
+          className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition ${english ? "bg-white/15 text-white" : "bg-white/5 text-white/50"}`}
+        >
+          <Languages className="size-4" aria-hidden /> EN
+        </button>
+        {phase === "talking" ? (
+          <button type="button" onClick={hangUp} aria-label="Hang up" className="flex size-10 items-center justify-center rounded-full bg-rose-500 text-white shadow-lg transition hover:bg-rose-600">
+            <PhoneOff className="size-5" aria-hidden />
+          </button>
+        ) : null}
+      </header>
+
+      {phase === "ended" ? (
+        <Ended
+          call={call}
+          said={said}
+          seconds={seconds}
+          saving={saving}
+          error={error}
+          exitHref={exitHref}
+          onFinish={save}
+          voice={voice}
+          place={place}
+          action={said.every((s) => s.ok) ? "joy" : "wave"}
+        />
+      ) : (
+        <>
+          <div className="relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2">
+            <CallerMascot who={call.from} action={action} size={150} />
+            <Voice on={talking} />
+          </div>
+          <Transcript bubbles={bubbles} english={english} voice={voice} />
+          {turn ? <YourTurn key={at} line={turn} onAnswered={answered} /> : <div className="h-6 shrink-0" />}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** The caller, moving: the kappa or one of the yokai (the moves they share). */
+function CallerMascot({ who, action, size }: { who: Caller; action: YokaiAction; size: number }) {
+  return who === "kappa" ? <Mascot action={action} size={size} /> : <Mascot character={who} action={action} size={size} />;
+}
+
+/** Three little bars that move while the caller speaks. */
+function Voice({ on }: { on: boolean }) {
+  return (
+    <span className={`flex h-4 items-end gap-1 transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden>
+      {[0, 1, 2, 3].map((i) => (
+        <span key={i} className="w-1.5 animate-pulse rounded-full bg-emerald-300" style={{ height: `${[8, 14, 10, 16][i]}px`, animationDelay: `${i * 0.15}s` }} />
+      ))}
+    </span>
+  );
+}
+
+function RoundButton({ label, onClick, tone, wiggle = false, children }: { label: string; onClick: () => void; tone: "red" | "green"; wiggle?: boolean; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className="flex flex-col items-center gap-2 font-bold text-white/90">
+      <span
+        className={`flex size-20 items-center justify-center rounded-full text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.6)] transition active:scale-95 ${
+          tone === "red" ? "bg-rose-500 hover:bg-rose-600" : "bg-emerald-500 hover:bg-emerald-400"
+        } ${wiggle ? "animate-wiggle" : ""}`}
+      >
+        {children}
+      </span>
+      {label}
+    </button>
+  );
+}
+
+/** What has been said so far: the caller's lines on the left (tap a word, or hear it again), yours on the right. */
+function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller> }) {
+  const end = useRef<HTMLDivElement>(null);
+  const show = useShow();
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); // (newer browsers return a promise: not a cleanup)
+  }, [bubbles.length, english]);
+  return (
+    <div className="mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
+      {bubbles.map((b, i) =>
+        b.who === "them" ? (
+          <div key={i} className="animate-rise flex items-start gap-2">
+            <div className="max-w-[85%] rounded-3xl rounded-tl-md bg-white px-4 py-2.5 text-stone-800 shadow-sm">
+              <Glossed text={b.ja} className="jp text-lg leading-snug" />
+              {english ? <p className="text-sm font-semibold text-stone-500">{b.en}</p> : null}
+            </div>
+            <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20">
+              <Volume2 className="size-4" aria-hidden />
+            </button>
+          </div>
+        ) : (
+          <div key={i} className="animate-rise flex flex-col items-end gap-1">
+            <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
+              <p className="jp text-lg leading-snug">{show(b.ja)}</p>
+            </div>
+            {b.heard !== null && !b.ok ? <p className="jp text-xs font-bold text-white/60">You said: {b.heard || "…"}</p> : null}
+          </div>
+        ),
+      )}
+      <div ref={end} />
+    </div>
+  );
+}
+
+/**
+ * Your turn: what to say, in English. Say it (two tries; a hint shows and reads the words), or tap the right one of
+ * three when the browser cannot hear (or you cannot talk now). Tapping counts only when the first tap is right.
+ */
+function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, heard: string | null) => void }) {
+  const show = useShow();
+  const [canHear, setCanHear] = useState(false);
+  const [mode, setMode] = useState<"talk" | "tap">("talk");
+  const [tries, setTries] = useState(0);
+  const [heard, setHeard] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [hint, setHint] = useState(false);
+  const [missed, setMissed] = useState(false);
+  const [done, setDone] = useState(false);
+  const [wrongTaps, setWrongTaps] = useState<string[]>([]);
+  const rec = useRef<Recognizer | null>(null);
+  const options = useMemo(() => shuffle([line.ja, ...line.wrong]), [line]);
+
+  useEffect(() => {
+    const can = !!recognizerClass();
+    setCanHear(can);
+    const quiet = localStorage.getItem(MODE_KEY) === "tap";
+    if (!can || quiet) setMode("tap");
+    return () => rec.current?.abort();
+  }, []);
+
+  const finish = (ok: boolean, what: string | null) => {
+    if (done) return;
+    setDone(true);
+    play(ok ? "right" : "wrong");
+    setTimeout(() => onAnswered(ok, what), ok ? 500 : 200);
+  };
+
+  const listen = () => {
+    const R = recognizerClass();
+    if (!R || done) return;
+    rec.current?.abort();
+    const r = new R();
+    r.lang = "ja-JP";
+    r.interimResults = false;
+    r.maxAlternatives = 5;
+    r.onresult = (e) => {
+      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
+      setHeard(alts[0] ?? "");
+      setProblem(null);
+      if (saidRight(alts.flatMap(withNumbersRead), line.answers)) finish(true, alts[0] ?? "");
+      else if (tries + 1 >= 2) {
+        setTries(2);
+        setMissed(true);
+        play("wrong");
+        speak(line.ja);
+      } else setTries(tries + 1);
+    };
+    r.onerror = (e) =>
+      setProblem(e.error === "not-allowed" ? "Allow the microphone to talk, or tap your answer instead." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
+    r.onend = () => setListening(false);
+    rec.current = r;
+    setListening(true);
+    setHeard(null);
+    r.start();
+    // A recognizer that never answers must not leave the mic stuck on "Listening…".
+    setTimeout(() => {
+      if (rec.current !== r) return;
+      r.abort();
+      setListening(false);
+    }, LISTEN_MS);
+  };
+
+  const tap = (o: string) => {
+    if (done || missed || wrongTaps.includes(o)) return;
+    speak(o);
+    if (o === line.ja) {
+      if (wrongTaps.length) {
+        setDone(true);
+        setTimeout(() => onAnswered(false, null), 900);
+      } else finish(true, null);
+    } else {
+      play("wrong");
+      setWrongTaps([...wrongTaps, o]);
+    }
+  };
+
+  const switchMode = (to: "talk" | "tap") => {
+    rec.current?.abort();
+    localStorage.setItem(MODE_KEY, to);
+    setMode(to);
+  };
+
+  return (
+    <div className="animate-rise shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-7 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)]">
+      <div className="mx-auto max-w-xl space-y-4">
+        <div>
+          <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
+          <p className="text-xl font-black">{line.task}</p>
+        </div>
+
+        {missed ? (
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 ring-1 ring-amber-200">
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-extrabold tracking-wide text-amber-700 uppercase">You could say</p>
+                <p className="jp text-xl">{show(line.ja)}</p>
+              </div>
+              <button type="button" onClick={() => speak(line.ja)} aria-label="Listen" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-200/70 text-amber-900">
+                <Volume2 className="size-5" aria-hidden />
+              </button>
+            </div>
+            <button type="button" onClick={() => onAnswered(false, heard)} className={`${btn.green} w-full`}>
+              Go on
+            </button>
+          </div>
+        ) : mode === "talk" ? (
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              disabled={listening || done}
+              onClick={listen}
+              aria-label="Speak"
+              className={`flex size-20 shrink-0 items-center justify-center rounded-full text-white transition disabled:opacity-70 ${
+                done
+                  ? "bg-emerald-500"
+                  : listening
+                    ? "animate-pulse bg-gradient-to-b from-[#fb6b85] to-[#e11d48] shadow-[0_0_0_10px_rgba(251,113,133,0.2)]"
+                    : "bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] shadow-[0_10px_24px_-8px_rgba(27,154,91,0.8)] hover:-translate-y-0.5"
+              }`}
+            >
+              {done ? <Check className="size-9" strokeWidth={3} aria-hidden /> : <Mic className="size-9" aria-hidden />}
+            </button>
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
+              {heard !== null && !done ? (
+                <p className="jp text-base">
+                  <span className="mr-1.5 text-xs font-bold text-stone-400">I heard:</span>
+                  {heard || "…"}
+                </p>
+              ) : null}
+              {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+              {hint ? (
+                <button type="button" onClick={() => speak(line.ja)} className="jp flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-1.5 text-left text-lg text-sky-900 ring-1 ring-sky-200">
+                  {show(line.ja)} <Volume2 className="size-4 shrink-0" aria-hidden />
+                </button>
+              ) : null}
+            </div>
+          </div>
+        ) : (
+          <div className="grid gap-2.5">
+            {options.map((o) => {
+              const wrong = wrongTaps.includes(o);
+              const right = done && o === line.ja;
+              return (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={() => tap(o)}
+                  disabled={wrong || done}
+                  className={`jp flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-lg ring-2 transition ${
+                    right ? "bg-emerald-50 ring-emerald-400" : wrong ? "animate-shake bg-rose-50 text-stone-400 ring-rose-200" : "bg-white ring-stone-200 hover:ring-emerald-300"
+                  }`}
+                >
+                  <span className="flex-1">{show(o)}</span>
+                  {right ? <Check className="size-5 text-emerald-500" strokeWidth={3} aria-hidden /> : wrong ? <X className="size-5 text-rose-400" aria-hidden /> : null}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {!missed && !done ? (
+          <div className="flex items-center justify-between gap-3 text-sm font-extrabold text-stone-400">
+            {mode === "talk" ? (
+              <button type="button" onClick={() => (setHint(true), speak(line.ja))} disabled={hint} className="flex items-center gap-1.5 hover:text-stone-600 disabled:opacity-50">
+                <Lightbulb className="size-4" aria-hidden /> Hint
+              </button>
+            ) : (
+              <span />
+            )}
+            {canHear ? (
+              <button type="button" onClick={() => switchMode(mode === "talk" ? "tap" : "talk")} className="hover:text-stone-600">
+                {mode === "talk" ? "Can't talk now? Tap instead" : "Talk instead"}
+              </button>
+            ) : (
+              <span className="text-right text-xs">This browser can&apos;t hear you, so tap your answer.</span>
+            )}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+const MODE_KEY = "call-mode";
+const LISTEN_MS = 10000;
+
+/** The end of the call: how it went, what to say next time, the call's new words, then the reward. */
+function Ended({
+  call,
+  said,
+  seconds,
+  saving,
+  error,
+  exitHref,
+  onFinish,
+  voice,
+  place,
+  action,
+}: {
+  call: BuiltCall;
+  said: Said[];
+  seconds: number;
+  saving: boolean;
+  error: string | null;
+  exitHref: string;
+  onFinish: () => void;
+  voice: ReturnType<typeof voiceOfCaller>;
+  place: string;
+  action: YokaiAction;
+}) {
+  const show = useShow();
+  const right = said.filter((s) => s.ok).length;
+  const missed = said.filter((s) => !s.ok);
+  return (
+    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
+      <div className="flex flex-col items-center pt-2 text-center">
+        <CallerMascot who={call.from} action={action} size={140} />
+        <h1 className="mt-1 text-3xl font-black">{right === said.length ? "Perfect call!" : "Call ended"}</h1>
+        <p className="font-bold text-emerald-100/80">
+          {clock(seconds)} · {right} of {said.length} said right · {place}
+        </p>
+      </div>
+      <div className="mt-5 space-y-3 rounded-3xl bg-white p-5 text-stone-800">
+        {missed.length ? (
+          <>
+            <p className="text-xs font-extrabold tracking-[0.14em] text-amber-700 uppercase">Next time, say</p>
+            {missed.slice(0, 3).map((m, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-stone-500">{m.line.task}</p>
+                  <p className="jp text-lg">{show(m.line.ja)}</p>
+                </div>
+                <button type="button" onClick={() => speak(m.line.ja)} aria-label="Listen" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+                  <Volume2 className="size-5" aria-hidden />
+                </button>
+              </div>
+            ))}
+          </>
+        ) : (
+          <p className="font-bold text-stone-600">You said everything right. {CHARACTERS[call.from].name} understood every word!</p>
+        )}
+        {call.new.length ? (
+          <div className="border-t border-stone-100 pt-3">
+            <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-700 uppercase">Phone words</p>
+            {call.new.map((w) => (
+              <button key={w.word} type="button" onClick={() => speak(w.word, false, voice)} className="flex w-full items-center gap-2 py-1 text-left">
+                <span className="jp text-lg">{show(w.word)}</span>
+                <span className="text-sm font-semibold text-stone-500">{w.meaning}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <div className="mt-auto pt-6">
+        {error ? (
+          <div className="space-y-3 text-center">
+            <p className="font-bold text-rose-200">{error}</p>
+            <Link href={exitHref} className={`${btn.green} w-full`}>
+              Back
+            </Link>
+          </div>
+        ) : (
+          <button type="button" onClick={onFinish} disabled={saving} className={`${btn.green} w-full`}>
+            {saving ? "Saving…" : "Finish"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}

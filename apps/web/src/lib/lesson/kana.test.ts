@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bySound, saidRight, toKana, typedIsRight } from "./kana";
+import { bySound, numberReading, saidRight, toKana, typedIsRight, withNumbersRead } from "./kana";
 
 describe("toKana", () => {
   it("turns romaji into hiragana", () => {
@@ -49,5 +49,24 @@ describe("saidRight", () => {
     expect(saidRight(["えーと店です"], ["店", "みせ"])).toBe(true); // the word inside a longer phrase
     expect(saidRight(["くつ"], ["店", "みせ"])).toBe(false);
     expect(saidRight([], ["みせ"])).toBe(false);
+  });
+});
+
+describe("numbers heard as digits", () => {
+  it("reads numbers the Japanese way", () => {
+    expect(numberReading(300)).toBe("さんびゃく");
+    expect(numberReading(1500)).toBe("せんごひゃく");
+    expect(numberReading(8600)).toBe("はっせんろっぴゃく");
+    expect(numberReading(12)).toBe("じゅうに");
+    expect(numberReading(10000)).toBe("いちまん");
+    expect(numberReading(0)).toBe("ゼロ");
+  });
+  it("lets a phone number or a price said aloud match the answer", () => {
+    expect(withNumbersRead("592ですか")).toContain("ごきゅうにですか");
+    expect(withNumbersRead("5 9 2 ですか")).toContain("ごきゅうに ですか");
+    expect(withNumbersRead("300円です")).toContain("さんびゃく円です");
+    expect(saidRight(withNumbersRead("592ですか"), ["五、九、二ですか。", "ご、きゅう、にですか。"])).toBe(true);
+    expect(saidRight(withNumbersRead("704ですか"), ["七、ゼロ、四ですか。", "なな、ぜろ、よんですか。"])).toBe(true);
+    expect(withNumbersRead("こんにちは")).toEqual(["こんにちは"]);
   });
 });

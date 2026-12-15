@@ -15,11 +15,14 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   if (!loaded || !loaded.exercises.length) notFound();
   const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested);
   const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
+  // The first time a place with a phone call is done, its character calls right away (answer, or later from Practice).
+  const ring = lesson === 3 && loaded.plays === 0 && loaded.call ? `/call/${id}?ring=1` : undefined;
   return (
     <Player
       exercises={loaded.exercises}
       finish={finish}
       exitHref={exit}
+      doneHref={ring}
       title={lesson === 3 && loaded.plays === 0 ? "Place complete!" : "Lesson complete!"}
       glossary={loaded.glossary}
       gate={loaded.gate}

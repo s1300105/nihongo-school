@@ -60,5 +60,10 @@
   "questions": [
     ["What are you looking for?", "The toilet", "The exit", "A shop"],
     ["Where is it?", "At the entrance of the big shop", "At the exit of the small shop", "Right here"]
+  ],
+  "homework": [
+    ["トイレは[何]ですか。", "どこ", "Where is the toilet?", ["Kappa is asking for a place", "Kappa is asking what something is"], ["so the question word is どこ, “where”", "so the question word is 何, “what”"]],
+    ["入口は[あれ]です。", "あそこ", "The entrance is over there.", ["Kappa is pointing to a place", "Kappa is pointing to a thing"], ["so it's あそこ, for a place over there", "so it's あれ, for a thing over there"]],
+    ["[ここ]は出口ですか。", "あそこ", "Is that the exit over there?", ["the exit is far from both people", "the exit is right where Kappa stands"], ["so it's あそこ, “over there”", "so it's ここ, “here”"]]
   ]
 }

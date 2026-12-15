@@ -16,13 +16,16 @@ describe("exerciseSummary", () => {
         kind: "fix",
         parts: [{ text: "りんご", tile: true }, { text: "に", tile: true }, { text: "たべます", tile: true }],
         wrong: 1,
-        cards: [{ text: "を", why: "marks the thing you act on" }, { text: "へ", why: "the way you are going" }],
-        answer: 0,
+        fix: "を",
+        cards: [
+          { text: "りんご is what you eat", half: "because" },
+          { text: "so it takes を", half: "so" },
+        ],
+        answer: [0, 1],
         right: "りんごをたべます",
         en: "",
         say: "",
         why: "",
-        errorType: "particle",
       }).answer,
     ).toBe("に → を（りんごをたべます）");
   });

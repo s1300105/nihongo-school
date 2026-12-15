@@ -14,7 +14,7 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
-import { makeHomework } from "./homework";
+import { makeHomework, readableHomework } from "./homework";
 import { strengthOf, type Memory, type Strength } from "@/lib/memory";
 
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
@@ -154,22 +154,13 @@ export function buildReview(input: ReviewInput): BuiltReview {
     tested.push([it.code]);
     notes.push(note);
   });
-  // Kappa's homework: sentences broken where today's weak items are (weaker items weigh more).
+  // Kappa's homework: the sentences about today's weak items first (weaker items weigh more).
   if (!input.gated && exercises.length) {
     const weak = new Map(items.map((it) => {
       const m = input.memory.get(it.code);
       return [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, m?.lapses ?? 0)] as const;
     }));
-    const hw = makeHomework({
-      sentences,
-      words,
-      known,
-      grammarLabels: new Map([...grammar.values()].map((g) => [g.code, g.label])),
-      particles,
-      weak,
-      rand,
-      count: HOMEWORK_MAX,
-    });
+    const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, rand, count: HOMEWORK_MAX });
     if (hw.length >= HOMEWORK_MIN)
       for (const h of hw) {
         exercises.push(h.x);
@@ -217,18 +208,15 @@ function askKana(kit: Kit, rand: () => number, k: Kana, knownKana: Kana[], stren
 }
 
 /**
- * Kappa's homework on its own (Practice → Kappa's homework): up to HOMEWORK_SOLO sentences, each broken where the
- * student's items are weakest — every item met, not only today's (weaker, more often forgotten and due ones weigh
- * more). None while kana are being learned, and none when fewer than HOMEWORK_MIN sentences can be broken.
+ * Kappa's homework on its own (Practice → Kappa's homework): up to HOMEWORK_SOLO sentences, the ones about the
+ * student's weakest items first — every item met, not only today's (weaker, more often forgotten and due ones weigh
+ * more). None while kana are being learned, and none when the student can read fewer than HOMEWORK_MIN.
  */
 export function buildHomework(input: ReviewInput) {
   const empty = { exercises: [] as Exercise[], tested: [] as string[][], notes: [] as (string | null)[] };
   if (input.gated) return empty;
   const rand = rng(input.seed * 71 + 5);
   const { words, grammar } = reviewables(input.places);
-  const known = [...words.values()].filter((w) => input.met.has(w.code));
-  const sentences = readableSentences(input.places, input.met);
-  const particles = new Set(sentences.flatMap((s) => s.tiles.filter((t) => PARTICLES.has(t))));
   const t = input.now.getTime();
   const weak = new Map(
     [...input.met]
@@ -239,16 +227,7 @@ export function buildHomework(input: ReviewInput) {
         return [c, ({ weak: 3, mid: 2, strong: 1 } as const)[strengthOf(m ?? null)] + Math.min(3, m?.lapses ?? 0) + (due ? 1 : 0)] as const;
       }),
   );
-  const hw = makeHomework({
-    sentences,
-    words,
-    known,
-    grammarLabels: new Map([...grammar.values()].map((g) => [g.code, g.label])),
-    particles,
-    weak,
-    rand,
-    count: HOMEWORK_SOLO,
-  });
+  const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, rand, count: HOMEWORK_SOLO });
   if (hw.length < HOMEWORK_MIN) return empty;
   return { exercises: hw.map((h) => h.x as Exercise), tested: hw.map((h) => h.codes), notes: hw.map(() => null) };
 }

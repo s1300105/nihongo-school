@@ -41,5 +41,10 @@
   "questions": [
     ["What does Tanuki ask first?", "Who you are", "Your number", "Your age"],
     ["Who is your teacher?", "Kappa", "Tanuki", "Kitsune"]
+  ],
+  "homework": [
+    ["あなたは[何]ですか。", "誰", "Who are you?", ["Kappa is asking about a person", "Kappa is asking about a thing"], ["so the question word is 誰, “who”", "so the question word is 何, “what”"]],
+    ["あなたの名前は[誰]ですか。", "何", "What is your name?", ["a name is a thing, not a person", "a name belongs to a person"], ["so the question word is 何, “what”", "so the question word is 誰, “who”"]],
+    ["日本[人]ですか。", "語", "Is it Japanese (the language)?", ["Kappa is asking about a language", "Kappa is asking about a person"], ["so it takes 語: 日本語", "so it takes 人: 日本人"]]
   ]
 }

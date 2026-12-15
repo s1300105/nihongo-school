@@ -74,5 +74,10 @@
   "questions": [
     ["What does the shop sell?", "Tea and sweets", "Fish and meat", "Plates and spoons"],
     ["How much is the tea?", "500 yen", "300 yen", "1,000 yen"]
+  ],
+  "homework": [
+    ["お茶を[食べます]。", "飲みます", "I drink tea.", ["お茶 is a drink", "お茶 is a food"], ["so the verb is 飲みます, “drink”", "so the verb is 食べます, “eat”"]],
+    ["私はりんご[が]買います。", "を", "I buy apples.", ["りんご is what Kappa buys", "りんご is the one doing the buying"], ["so it takes を, right before the verb", "so it takes が, for who does it"]],
+    ["八百屋は野菜を[買います]。", "売ります", "The greengrocer sells vegetables.", ["the greengrocer gives vegetables for money", "the greengrocer pays money for vegetables"], ["so the verb is 売ります, “sell”", "so the verb is 買います, “buy”"]]
   ]
 }

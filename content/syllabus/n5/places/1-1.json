@@ -36,5 +36,9 @@
   "questions": [
     ["Who do you meet?", "Kappa", "Tanuki", "Kitsune"],
     ["What do you both say at the end?", "Nice to meet you", "Good night", "Thank you"]
+  ],
+  "homework": [
+    ["私[わ]かっぱです。", "は", "I'm Kappa.", ["「私」 is what the sentence is about", "「私」 is the one doing something"], ["so it's written は, though it sounds like “wa”", "so it's written わ, just as it sounds"]],
+    ["こんにち[わ]、私はたぬきです。", "は", "Hello, I'm Tanuki.", ["こんにちは is a set greeting with an old spelling", "こんにちは is こんにち plus a word that sounds like “wa”"], ["so it always ends in は, read “wa”", "so its end is written as it sounds, わ"]]
   ]
 }

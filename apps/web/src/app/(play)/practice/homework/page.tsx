@@ -8,7 +8,7 @@ import { finishMemoryReview } from "../review/actions";
 
 /**
  * Kappa's homework on its own (docs/ゲームと学び方.md): Kappa hands in sentences, sure each is perfect; the student
- * circles each mistake and picks the card that fixes it. Saved like a memory review whose every exercise is homework.
+ * circles each mistake and makes the reason from two cards. Saved like a memory review whose every exercise is homework.
  */
 export default async function HomeworkPage() {
   const s = await requireSession();

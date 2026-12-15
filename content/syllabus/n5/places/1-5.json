@@ -50,5 +50,9 @@
   "questions": [
     ["What do you count after three?", "Four, five", "One, two", "Six, seven"],
     ["Who is a student too?", "Tanuki", "Kappa", "Kitsune"]
+  ],
+  "homework": [
+    ["かっぱさんは学生です。私[は]学生です。", "も", "Kappa is a student. I'm a student too.", ["the same thing is true for 私", "私 is different from かっぱさん"], ["so は changes to も, “too”", "so it keeps は, like the first sentence"]],
+    ["[ありがとう]、先生。", "ありがとうございます", "Thank you very much, teacher.", ["Kappa is thanking a teacher", "Kappa is thanking a close friend"], ["so the polite ありがとうございます fits", "so the short ありがとう fits"]]
   ]
 }

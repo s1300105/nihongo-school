@@ -72,13 +72,18 @@ function Hanamaru() {
 
 /**
  * Kappa's homework: Kappa writes a sentence (one mistake in it) and hands it in, sure it is perfect. The student
- * taps the mistake with a red pen, then picks the card that puts it right and says why.
+ * taps the mistake with a red pen (Kappa writes the right piece above it), then says why the right piece is right:
+ * one "because" card and one "so" card out of four, which make one reason together. Right only when the first tap
+ * found the mistake and both cards are right.
  */
 export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void }) {
   const show = useShow();
   const [phase, setPhase] = useState<Phase>("writing");
-  const [picked, setPicked] = useState<number | null>(null);
-  const [choice, setChoice] = useState<number | null>(null);
+  const [found, setFound] = useState(false);
+  const [slips, setSlips] = useState<number[]>([]); // pieces tapped that were right all along
+  const [shake, setShake] = useState<number | null>(null);
+  const [because, setBecause] = useState<number | null>(null);
+  const [so, setSo] = useState<number | null>(null);
   const shown = useMemo(() => x.parts.map((p) => [...show(p.text)]), [x.parts, show]);
   const total = shown.reduce((n, p) => n + p.length, 0);
   const [written, setWritten] = useState(0);
@@ -113,35 +118,86 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
     setWritten(total);
     setPhase("check");
   }, [total]);
-
   useEffect(() => {
-    onAnswer({ ready: phase === "check" && picked !== null && choice !== null, right: picked === x.wrong && choice === x.answer, correct: x.right });
-  }, [phase, picked, choice, x, onAnswer]);
+    if (shake === null) return;
+    const t = setTimeout(() => setShake(null), 500);
+    return () => clearTimeout(t);
+  }, [shake]);
+
+  const [rb, rs] = x.answer;
+  useEffect(() => {
+    onAnswer({ ready: phase === "check" && found && because !== null && so !== null, right: slips.length === 0 && because === rb && so === rs, correct: x.right });
+  }, [phase, found, slips.length, because, so, rb, rs, x.right, onAnswer]);
   useEffect(() => {
     if (checked) speak(x.say);
   }, [checked, x.say]);
-  // Keys 1–4 pick a card once a piece is circled.
+
+  const pick = (i: number) => {
+    if (checked) return;
+    const c = x.cards[i];
+    if (c.half === "because") setBecause((b) => (b === i ? null : i));
+    else setSo((v) => (v === i ? null : i));
+    play("tap");
+  };
+  // Keys 1–4 pick a card once the mistake is found.
   useEffect(() => {
-    if (checked || picked === null) return;
+    if (checked || !found) return;
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
-      if (n >= 1 && n <= x.cards.length) {
-        setChoice(n - 1);
-        play("tap");
-      }
+      if (n >= 1 && n <= x.cards.length) pick(n - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [checked, picked, x.cards.length]);
+  }, [checked, found, x.cards]);
 
-  const right = checked && picked === x.wrong && choice === x.answer;
+  const tap = (i: number) => {
+    if (found || checked) return;
+    if (i === x.wrong) {
+      setFound(true);
+      play("tap");
+      return;
+    }
+    // A right piece: Kappa says so; after two such taps the mistake is shown.
+    const next = slips.includes(i) ? slips : [...slips, i];
+    setSlips(next);
+    setShake(i);
+    play("wrong");
+    if (next.length >= 2) setFound(true);
+  };
+
+  const deleted = x.fix === "";
+  const wrongText = x.parts[x.wrong].text;
+  const right = checked && slips.length === 0 && because === rb && so === rs;
   const kappa: { action: KappaAction; once?: boolean; then?: KappaAction; say: string; sub?: string } = checked
     ? right
       ? { action: "surprise", once: true, then: "nod", say: THANKS[line % THANKS.length] }
-      : { action: "think", say: "Hmm… so where was my mistake?", sub: "Here's how it should be." }
+      : { action: "think", say: "Hmm… so that's why.", sub: "Read the reason once more." }
     : phase === "writing"
       ? { action: "think", say: "Homework time… let me write it down." }
-      : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? "Can you check it, teacher?" : undefined };
+      : found
+        ? slips.length >= 2
+          ? { action: "sad", say: "Oh… it was this part!", sub: "So why is it this way?" }
+          : { action: "surprise", once: true, then: "think", say: "Eh?! That part is wrong?", sub: "But why? Tell me!" }
+        : slips.length
+          ? { action: "shake", once: true, then: "idle", say: "That part looks right to me!", sub: "Look again, teacher." }
+          : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? "Can you check it, teacher?" : undefined };
+
+  /** A slot of the reason: the card put there, or a dashed space. */
+  const slot = (i: number | null, half: "because" | "so", rightIdx: number) => {
+    const c = i === null ? null : x.cards[i];
+    const tone = !checked ? (c ? "border-transparent bg-sky-50 text-sky-900 ring-2 ring-sky-300" : "border-dashed border-stone-300 bg-white/60 text-stone-400") : i === rightIdx ? "border-transparent bg-emerald-50 text-emerald-900 ring-2 ring-emerald-400" : "animate-shake border-transparent bg-rose-50 text-rose-800 ring-2 ring-rose-300";
+    return (
+      <button
+        type="button"
+        disabled={checked || i === null}
+        onClick={() => (half === "because" ? setBecause(null) : setSo(null))}
+        aria-label={c ? `Take back: ${c.text}` : half === "because" ? "The first half of the reason" : "The second half of the reason"}
+        className={`min-h-11 rounded-xl border-2 px-3 py-2 text-left text-[15px] leading-snug font-bold transition ${tone}`}
+      >
+        {c ? c.text : half === "because" ? "what is going on…" : "so…"}
+      </button>
+    );
+  };
 
   let count = 0; // letters drawn so far, across the pieces
   return (
@@ -186,30 +242,24 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                   {penMark}
                 </span>
               );
-            const isWrong = checked && i === x.wrong;
+            const isWrong = found && i === x.wrong;
+            const slip = slips.includes(i);
             return (
               <button
                 key={i}
                 type="button"
-                disabled={phase !== "check" || checked}
-                aria-label={phase === "check" ? `Mark ${show(p.text)} as the mistake` : undefined}
-                onClick={() => {
-                  setPicked(i);
-                  setChoice(null);
-                  play("tap");
-                }}
-                className={`relative rounded-lg px-1 py-0.5 transition ${
-                  isWrong ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : phase === "check" && !checked ? "hover:bg-amber-100/70" : ""
+                disabled={phase !== "check" || found || checked}
+                aria-label={phase === "check" && !found ? `Mark ${show(p.text)} as the mistake` : undefined}
+                onClick={() => tap(i)}
+                className={`relative rounded-lg px-1 py-0.5 transition ${shake === i ? "animate-shake" : ""} ${
+                  isWrong ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : slip ? "text-stone-400" : phase === "check" && !found ? "hover:bg-amber-100/70" : ""
                 }`}
               >
                 {text}
                 {penMark}
-                {/* (once checked, only the real mistake keeps its circle) */}
-                {(picked === i && !checked) || isWrong ? <PenCircle /> : null}
-                {isWrong ? (
-                  <span className="animate-pop absolute -top-7 left-1/2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">
-                    {show(x.cards[x.answer].text)}
-                  </span>
+                {isWrong ? <PenCircle /> : null}
+                {isWrong && !deleted ? (
+                  <span className="animate-pop absolute -top-7 left-1/2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{show(x.fix)}</span>
                 ) : null}
               </button>
             );
@@ -222,55 +272,57 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
 
       {phase === "writing" ? (
         <p className="text-center text-sm font-bold text-stone-400">Tap the page to skip</p>
-      ) : phase === "check" && !checked ? (
-        picked === null ? (
-          <p className="animate-rise text-center font-black text-stone-700">
-            <span className="text-rose-600">Red pen ready!</span> Tap the part that is wrong.
-          </p>
-        ) : (
-          <div className="animate-rise space-y-2.5">
-            <p className="font-black text-stone-700">Why is it wrong? Pick the card that fixes it.</p>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {x.cards.map((c, i) => (
-                <button
-                  key={c.text}
-                  type="button"
-                  onClick={() => {
-                    setChoice(i);
-                    play("tap");
-                  }}
-                  className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"} ${
-                    choice === i ? "bg-sky-50 ring-2 ring-sky-400 shadow-[0_8px_20px_-10px_rgba(23,137,198,0.5)]" : "bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
-                  }`}
-                >
-                  <span className="jp min-w-[3.5rem] shrink-0 text-center text-2xl font-bold text-rose-600">{show(c.text)}</span>
-                  <span className="text-[15px] leading-snug font-semibold text-stone-600">{c.why}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )
+      ) : phase === "check" && !found ? (
+        <p className="animate-rise text-center font-black text-stone-700">
+          <span className="text-rose-600">Red pen ready!</span> Tap the part that is wrong.
+        </p>
       ) : null}
 
-      {checked ? (
-        <div className="animate-rise space-y-2">
-          <div className="grid gap-2 sm:grid-cols-2">
-            {x.cards.map((c, i) =>
-              i === x.answer || i === choice ? (
-                <div
-                  key={c.text}
-                  className={`flex items-center gap-3 rounded-2xl px-4 py-3 ${i === x.answer ? "bg-emerald-50 ring-2 ring-emerald-400" : "animate-shake bg-rose-50 ring-2 ring-rose-300"}`}
-                >
-                  <span className={`jp min-w-[3.5rem] shrink-0 text-center text-2xl font-bold ${i === x.answer ? "text-emerald-700" : "text-rose-600"}`}>{show(c.text)}</span>
-                  <span className="text-[15px] leading-snug font-semibold text-stone-600">{c.why}</span>
-                </div>
-              ) : null,
+      {found ? (
+        <div className="animate-rise space-y-3">
+          <p className="font-black text-stone-700">
+            {deleted ? (
+              <>
+                Why no <span className="jp text-rose-600">{show(wrongText)}</span>? Make the reason from two cards.
+              </>
+            ) : (
+              <>
+                Why <span className="jp text-rose-600">{show(x.fix)}</span>? Make the reason from two cards.
+              </>
             )}
+          </p>
+          {/* the reason, as it is being made: "<because>, <so>." */}
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 rounded-2xl bg-amber-50/70 px-3 py-3 ring-1 ring-amber-900/10">
+            {slot(because, "because", rb)}
+            <span className="text-lg font-black text-stone-400">,</span>
+            {slot(so, "so", rs)}
+            <span className="text-lg font-black text-stone-400">.</span>
           </div>
-          <div className="rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
-            <p className="jp text-xl font-bold text-emerald-800">{show(x.right)}</p>
-            <p className="text-sm font-semibold text-emerald-900/80">{x.why}</p>
-          </div>
+          {!checked ? (
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {x.cards.map((c, i) => {
+                const used = i === because || i === so;
+                return (
+                  <button
+                    key={c.text}
+                    type="button"
+                    onClick={() => pick(i)}
+                    aria-pressed={used}
+                    className={`rounded-2xl px-4 py-3 text-left text-[15px] leading-snug font-semibold transition ${i % 2 ? "rotate-[0.5deg]" : "-rotate-[0.5deg]"} ${
+                      used ? "bg-stone-100 text-stone-400 ring-1 ring-stone-200" : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
+                    }`}
+                  >
+                    {c.text}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
+              <p className="jp text-xl font-bold text-emerald-800">{show(x.right)}</p>
+              <p className="text-sm font-semibold text-emerald-900/80">{x.why}</p>
+            </div>
+          )}
         </div>
       ) : null}
     </div>

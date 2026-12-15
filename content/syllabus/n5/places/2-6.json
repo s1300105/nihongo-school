@@ -84,5 +84,26 @@
       ["you", "はい、おねがいします。", "Say yes, please.", ["はい、そうです。", "はい、ありがとうございます。"], ["いいえ、コーヒーです。", "はい、紅茶をおねがいします。"]],
       ["tanuki", "はい！さようなら！", "Great! Bye!"]
     ]
-  }
+  },
+  "translate": [
+    ["Black tea and sweets, please.", "[お茶]とお菓子をください。", "紅茶", "コーヒー", "The teacher wrote “black tea”, so it is 紅茶; お茶 is green tea."],
+    ["These sweets are delicious.", "このお菓子は[甘い]です。", "おいしい", "辛い", "The teacher wrote “delicious”, so it is おいしい; 甘い means sweet."],
+    ["Two candies, please.", "飴を[三つ]ください。", "二つ", "二円", "The teacher wrote two candies, so it is 二つ; 三つ is three."],
+    ["I like sweet drinks.", "甘い[お菓子]が好きです。", "飲み物", "食べ物", "The teacher wrote “drinks”, so it is 飲み物; お菓子 are sweets."]
+  ],
+  "essay": [
+    {"title": "Green tea and sweets for 300 yen", "lines": [
+      ["お茶は百円です。", "Green tea is 100 yen."],
+      ["お菓子は二百円です。", "The sweets are 200 yen."],
+      ["[コーヒー]とお菓子をください。", "お茶", "紅茶", "Green tea and sweets, please.", "The title says green tea and sweets, so it is お茶."],
+      ["全部、[二百円]です。", "三百円", "三千円", "That's 300 yen in all.", "The tea is 100 yen and the sweets are 200 yen, so it is 三百円 in all."],
+      ["このお菓子は甘いです。", "These sweets are sweet."]
+    ]},
+    {"title": "Evening at the tea house", "lines": [
+      ["たぬきさん、[おはようございます]。", "こんばんは", "こんにちは", "Good evening, Tanuki.", "The title says it is evening, so it is こんばんは; おはようございます is for the morning."],
+      ["紅茶とお菓子をください。", "Black tea and sweets, please."],
+      ["お菓子はおいしいです。", "The sweets are delicious."],
+      ["紅茶もおいしいです。", "The black tea is delicious too."]
+    ]}
+  ]
 }

@@ -17,6 +17,13 @@
  *              third choice ("ハ"); en: what Kappa wanted to say; reason: why the right answer is right, shown after
  *              answering. Either "pair: A / B", comparing the right word with Kappa's in the wording of
  *              explanations.json ("pair: の / は"), or a short sentence: "あの大きい店 is the thing you ask about, so it takes は."
+ *   translate: [[source_en, kappa, fix, alt, reason]]                                         Kappa's translations (docs/ゲームと学び方.md)
+ *              the teacher's English and Kappa's Japanese for it, which is good Japanese but says something else: one
+ *              piece in brackets changes the meaning ("りんごが[あります]。" for "I don't have apples."); fix, alt and
+ *              reason as in homework. Kappa's sentence is checked like any other sentence (it must be good Japanese).
+ *   essay:     [{ title, lines: [[ja, en] | [kappa, fix, alt, en, reason]] }]                   Kappa's essays (docs/ゲームと学び方.md)
+ *              a diary, letter or note of ESSAY.lines sentences; ESSAY.mistakes of them are written like homework, with a
+ *              mistake that shows only against the rest of the essay (きのう … 行きます; 100円のりんご3つ … 200円).
  *   call:      { from, about, new?, lines }       a phone call from a character once the place is done (docs/ゲームと学び方.md)
  *              from: kappa | chochin | tengu | tanuki | kitsune (who calls); about: one English line for the ringing
  *              screen; new: { "<word>": meaning_en } for words met only on the phone (もしもし), allowed though no place
@@ -68,6 +75,8 @@ export type PlaceFile = {
   kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
   read?: [string, string][];
   homework?: [string, string, string, string, string][];
+  translate?: [string, string, string, string, string][];
+  essay?: { title: string; lines: ([string, string] | [string, string, string, string, string])[] }[];
   call?: { from: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
 };
 
@@ -154,6 +163,19 @@ export type BuiltHomework = {
   grammar: string[][];
   codes: string[]; // the items the mistake is about (what a right answer tests)
 };
+/** A sentence of a Kappa's essay: in parts, with its mistake when Kappa made one there. */
+export type BuiltEssayLine = {
+  parts: { text: string; tile: boolean }[];
+  ja: string;
+  en: string;
+  words: string[];
+  grammar: string[][];
+  mistake?: { wrong: number; fix: string; alt: string; why: string; codes: string[] };
+};
+export type BuiltEssay = { title: string; lines: BuiltEssayLine[] };
+/** How long an essay is, and how many of its sentences have a mistake. */
+export const ESSAY = { lines: [3, 5], mistakes: [1, 2], title: 40 } as const;
+
 export type BuiltPlace = {
   seq: number;
   words: BuiltWord[];
@@ -173,6 +195,8 @@ export type BuiltPlace = {
   read?: { kana: string; en: string; romaji: string }[];
   readings?: Record<string, [string, string][]>;
   homework?: BuiltHomework[];
+  translate?: BuiltHomework[]; // en is the teacher's English
+  essay?: BuiltEssay[];
   call?: BuiltCall;
 };
 
@@ -183,17 +207,7 @@ export type BuiltPlace = {
  * one pair or the tiles do not fit the sentence.
  */
 export function homeworkParts(kappa: string, fix: string, lessonTiles: string[]) {
-  // Lesson tiles keep です and さん on their word (かっぱさんです); the homework shows them apart, so a mistake can be one of them.
-  const tiles = lessonTiles.flatMap((t) => {
-    const out: string[] = [];
-    let rest = t;
-    const tail = rest.length > 2 && rest.endsWith("です") ? "です" : "";
-    rest = rest.slice(0, rest.length - tail.length);
-    if (rest.length > 2 && rest.endsWith("さん")) out.push(rest.slice(0, -2), "さん");
-    else out.push(rest);
-    if (tail) out.push(tail);
-    return out;
-  });
+  const tiles = pieceTiles(lessonTiles);
   const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(kappa);
   if (!m) return null;
   const [, pre, x, post] = m;
@@ -238,6 +252,36 @@ export function homeworkParts(kappa: string, fix: string, lessonTiles: string[])
   }
   gap(ja.length);
   return { ja, parts, wrong, fix: ja.slice(start, end) };
+}
+
+/** Lesson tiles keep です and さん on their word (かっぱさんです); Kappa's pages show them apart, so a mistake can be one of them. */
+function pieceTiles(lessonTiles: string[]) {
+  return lessonTiles.flatMap((t) => {
+    const out: string[] = [];
+    let rest = t;
+    const tail = rest.length > 2 && rest.endsWith("です") ? "です" : "";
+    rest = rest.slice(0, rest.length - tail.length);
+    if (rest.length > 2 && rest.endsWith("さん")) out.push(rest.slice(0, -2), "さん");
+    else out.push(rest);
+    if (tail) out.push(tail);
+    return out;
+  });
+}
+
+/** A right sentence in the pieces Kappa's pages show (tiles to tap, and the punctuation between them). Null when the
+ * tiles do not fit the sentence. */
+export function sentenceParts(ja: string, lessonTiles: string[]) {
+  const parts: { text: string; tile: boolean }[] = [];
+  let at = 0;
+  for (const t of pieceTiles(lessonTiles)) {
+    const i = ja.indexOf(t, at);
+    if (i < 0) return null;
+    if (i > at) parts.push({ text: ja.slice(at, i), tile: false });
+    parts.push({ text: t, tile: true });
+    at = i + t.length;
+  }
+  if (at < ja.length) parts.push({ text: ja.slice(at), tile: false });
+  return parts;
 }
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
@@ -408,29 +452,22 @@ export async function buildPlace(
     if (n < need) errors.push(`${where} ${i.kind === "grammar" ? "文法" : "語"}「${i.label}」が例文に ${n} 回（${need} 回以上必要）`);
   }
 
-  // Kappa's homework: the right sentence is checked like any other; the mistake must be one part of it.
-  const homework: BuiltHomework[] = [];
-  const hwSeen = new Set<string>();
-  for (const row of file.homework ?? []) {
-    const [kappa, fix, alt, en, reason] = row ?? [];
-    const bad = (why: string) => errors.push(`${where} 宿題「${kappa}」：${why}`);
-    if (typeof kappa !== "string" || typeof fix !== "string" || typeof alt !== "string" || typeof en !== "string" || !en.trim() || typeof reason !== "string" || !reason.trim()) {
-      errors.push(`${where} 宿題の形が違う：${JSON.stringify(row)}（[河童の文, 直し, 違う直し, 英語, 理由]）`);
-      continue;
-    }
+  // Kappa's pages: the right sentence is checked like any other; the mistake must be one part of it.
+  // `what` names the kind of page in errors; `sound`: Kappa's own sentence must be good Japanese too (translations).
+  const kappaRow = async (kappa: string, fix: string, alt: string, en: string, reason: string, what: string, sound = false): Promise<BuiltHomework | null> => {
+    const bad = (why: string) => errors.push(`${where} ${what}「${kappa}」：${why}`);
     const ja = kappa.replace(/\[[^\]]*\]/, fix);
-    if (hwSeen.has(ja)) bad("同じ文の宿題が重複している");
-    hwSeen.add(ja);
-    const t = await checked(ja, "宿題");
+    const t = await checked(ja, what);
     const hp = homeworkParts(kappa, fix, t.tiles);
     if (!hp) {
       bad("[ ] が1組でないか、部品に分けられない");
-      continue;
+      return null;
     }
     const wrongText = hp.parts[hp.wrong].text;
     if (wrongText === hp.fix) bad("直す前と直したあとが同じ");
     // The broken sentence may not use words the place has not taught either (its grammar is wrong on purpose).
-    const k = await tag(kappa.replace(/[[\]]/g, ""), place.seq);
+    const plain = kappa.replace(/[[\]]/g, "");
+    const k = sound ? await checked(plain, `${what}（河童の文）`) : await tag(plain, place.seq);
     const late = k.problems.filter((x) => x.kind === "word" && x.why === "later");
     if (late.length) bad(`間違いの文に未習の語：${late.map(problemText).join("、")}`);
     // The third choice: another wrong correction, of the same piece.
@@ -443,14 +480,14 @@ export async function buildPlace(
     const ex = expandReason(reason, opts.explanations);
     if (ex.error) {
       bad(ex.error);
-      continue;
+      return null;
     }
     if (ex.pair) {
       // a pair compares the right word (in the right sentence) with Kappa's (in Kappa's sentence), both taught by now
       const [a, b] = ex.pair;
       const term = (k: string) => k.split(":")[0];
       if (!ja.includes(term(a))) bad(`「${term(a)}」が正しい文にない（pair: 正しい言葉 / 河童の言葉）`);
-      if (!kappa.replace(/[[\]]/g, "").includes(term(b))) bad(`「${term(b)}」が河童の文にない（pair: 正しい言葉 / 河童の言葉）`);
+      if (!plain.includes(term(b))) bad(`「${term(b)}」が河童の文にない（pair: 正しい言葉 / 河童の言葉）`);
       for (const k of [a, b]) {
         const [ft, fp] = opts.explanations![k].from.split("-").map(Number);
         if (ft > place.town || (ft === place.town && fp > place.number)) bad(`説明「${k}」は ${opts.explanations![k].from} で教えるので、ここではまだ使えない`);
@@ -465,9 +502,73 @@ export async function buildPlace(
     const grammarCodes = [...new Set(t.grammar.map((alts) => alts[0]))];
     const pieceWords = [...new Set([...(t.surfaces ?? []), ...(k.surfaces ?? [])].filter(([surface]) => surface && piece.includes(surface)).map(([, c]) => c))];
     const codes = pieceWords.length ? pieceWords : grammarCodes.length ? grammarCodes : t.words;
-    homework.push({ ...hp, alt, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes });
+    return { ...hp, alt, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes };
+  };
+  const isText = (x: unknown) => typeof x === "string" && !!x.trim();
+  const fixShape = (row: unknown[]) => row.length === 5 && typeof row[1] === "string" && typeof row[2] === "string" && [row[0], row[3], row[4]].every(isText);
+
+  const homework: BuiltHomework[] = [];
+  const hwSeen = new Set<string>();
+  for (const row of file.homework ?? []) {
+    if (!Array.isArray(row) || !fixShape(row)) {
+      errors.push(`${where} 宿題の形が違う：${JSON.stringify(row)}（[河童の文, 直し, 違う直し, 英語, 理由]）`);
+      continue;
+    }
+    const [kappa, fix, alt, en, reason] = row;
+    const ja = kappa.replace(/\[[^\]]*\]/, fix);
+    if (hwSeen.has(ja)) errors.push(`${where} 宿題「${kappa}」：同じ文の宿題が重複している`);
+    hwSeen.add(ja);
+    const h = await kappaRow(kappa, fix, alt, en, reason, "宿題");
+    if (h) homework.push(h);
   }
   if (homework.length) built.homework = homework;
+
+  // Kappa's translations: the teacher's English, and Kappa's good Japanese that says something else.
+  const translate: BuiltHomework[] = [];
+  for (const row of file.translate ?? []) {
+    if (!Array.isArray(row) || row.length !== 5 || !row.every(isText)) {
+      errors.push(`${where} 翻訳の形が違う：${JSON.stringify(row)}（[先生の英語, 河童の文, 直し, 違う直し, 理由]）`);
+      continue;
+    }
+    const [source, kappa, fix, alt, reason] = row;
+    if (!/[.?!]$/.test(source.trim())) errors.push(`${where} 翻訳「${kappa}」：先生の英語は . ? ! で終える`);
+    const ja = kappa.replace(/\[[^\]]*\]/, fix);
+    if (hwSeen.has(ja)) errors.push(`${where} 翻訳「${kappa}」：同じ正しい文が宿題か翻訳にもある`);
+    hwSeen.add(ja);
+    const h = await kappaRow(kappa, fix, alt, source.trim(), reason, "翻訳", true);
+    if (h) translate.push(h);
+  }
+  if (translate.length) built.translate = translate;
+
+  // Kappa's essays: a few sentences, one or two with a mistake that shows only against the others.
+  const essays: BuiltEssay[] = [];
+  for (const e of file.essay ?? []) {
+    const lines = Array.isArray(e?.lines) ? e.lines : [];
+    const name = typeof e?.title === "string" ? e.title : "";
+    const bad = (why: string) => errors.push(`${where} 作文「${name}」：${why}`);
+    if (!name.trim() || name.length > ESSAY.title) bad(`題（title）が空か ${ESSAY.title} 字を超える`);
+    if (lines.length < ESSAY.lines[0] || lines.length > ESSAY.lines[1]) bad(`${lines.length} 文（${ESSAY.lines[0]}〜${ESSAY.lines[1]} 文）`);
+    const built: BuiltEssayLine[] = [];
+    for (const row of lines) {
+      if (Array.isArray(row) && row.length === 2 && row.every(isText)) {
+        const [ja, en] = row;
+        if (/[[\]]/.test(ja)) bad(`「${ja}」：間違いのある文は [河童の文, 直し, 違う直し, 英語, 理由] で書く`);
+        const t = await checked(ja, "作文");
+        const parts = sentenceParts(ja, t.tiles);
+        if (!parts) bad(`「${ja}」を部品に分けられない`);
+        else built.push({ parts, ja, en, words: t.words, grammar: t.grammar });
+      } else if (Array.isArray(row) && fixShape(row)) {
+        const [kappa, fix, alt, en, reason] = row as [string, string, string, string, string];
+        const h = await kappaRow(kappa, fix, alt, en, reason, "作文");
+        if (h) built.push({ parts: h.parts, ja: h.ja, en: h.en, words: h.words, grammar: h.grammar, mistake: { wrong: h.wrong, fix: h.fix, alt: h.alt, why: h.why, codes: h.codes } });
+      } else bad(`文の形が違う：${JSON.stringify(row)}（[日本語, 英語] か [河童の文, 直し, 違う直し, 英語, 理由]）`);
+    }
+    const mistakes = built.filter((l) => l.mistake).length;
+    if (built.length === lines.length && (mistakes < ESSAY.mistakes[0] || mistakes > ESSAY.mistakes[1])) bad(`間違いが ${mistakes} か所（${ESSAY.mistakes[0]}〜${ESSAY.mistakes[1]} か所）`);
+    if (new Set(built.map((l) => l.ja)).size !== built.length) bad("同じ文が2回ある");
+    essays.push({ title: name.trim(), lines: built });
+  }
+  if (essays.length) built.essay = essays;
 
   const lines = file.dialogue ?? [];
   if (lines.length < 4 || lines.length > 10) errors.push(`${where} 会話が ${lines.length} 行（4〜10 行）`);

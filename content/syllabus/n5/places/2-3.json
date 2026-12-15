@@ -90,5 +90,26 @@
       ["you", "ありがとうございます。", "Thank Tanuki.", ["ありがとう。"], ["いくらですか。", "ようこそ。"]],
       ["tanuki", "ありがとうございます。しつれいします。", "Thank you! Goodbye."]
     ]
-  }
+  },
+  "translate": [
+    ["Four mandarin oranges, please.", "みかんを[五つ]おねがいします。", "四つ", "四円", "The teacher wrote four, so it is 四つ; 五つ is five."],
+    ["One of those over there, please.", "[それ]を一つください。", "あれ", "これ", "The teacher wrote “those over there”, so it is あれ; それ is near the other person."],
+    ["How many?", "[いくら]ですか。", "いくつ", "何", "The teacher asked how many, so it is いくつ; いくら asks the price."],
+    ["This is 1,000 yen for all of it.", "これは[一つ]千円です。", "全部", "三つ", "The teacher wrote “all of it”, so it is 全部; 一つ千円 is 1,000 yen for each one."]
+  ],
+  "essay": [
+    {"title": "Three apples, two mandarins", "lines": [
+      ["りんごは一つ百円です。", "Apples are 100 yen each."],
+      ["みかんは一つ五十円です。", "Mandarin oranges are 50 yen each."],
+      ["りんごを三つください。", "Three apples, please."],
+      ["[りんご]を二つおねがいします。", "みかん", "パン", "Two mandarin oranges, please.", "The title says three apples and two mandarins, so the two are みかん."],
+      ["全部、[三百円]です。", "四百円", "五百円", "That's 400 yen in all.", "Three apples are 300 yen and two mandarins are 100 yen, so it is 四百円 in all."]
+    ]},
+    {"title": "Five mandarins, 250 yen", "lines": [
+      ["これはたぬきさんのみかんです。", "These are Tanuki's mandarin oranges."],
+      ["一つ五十円です。", "They're 50 yen each."],
+      ["みかんを[三つ]ください。", "五つ", "五", "Five mandarin oranges, please.", "The title says five mandarins, and five at 50 yen each is 250 yen, so it is 五つ."],
+      ["全部、二百五十円です。", "That's 250 yen in all."]
+    ]}
+  ]
 }

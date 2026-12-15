@@ -66,5 +66,25 @@
     ["[それ]はパンです。", "これ", "あれ", "This (in my hand) is bread.", "pair: これ / それ"],
     ["[これ]は店です。", "あれ", "それ", "That over there is a shop.", "pair: あれ / これ"],
     ["パンは[何]ですか。", "どれ", "誰", "Which one is the bread?", "pair: どれ / 何"]
+  ],
+  "translate": [
+    ["That one by you is water.", "[あれ]は水です。", "それ", "これ", "pair: それ / あれ"],
+    ["Is this your bread?", "これは[私]のパンですか。", "あなた", "友達", "The teacher wrote “your”, so it is あなた; 私 means “my”."],
+    ["That over there isn't a shop.", "あれは店[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"],
+    ["Is that water too?", "それ[は]水ですか。", "も", "の", "pair: も / は"]
+  ],
+  "essay": [
+    {"title": "Japanese bread and foreign bread", "lines": [
+      ["これは私のパンです。", "This is my bread."],
+      ["日本のパンです。", "It's Japanese bread."],
+      ["それは友達のパンです。", "That is my friend's bread."],
+      ["友達のパン[も]外国のパンです。", "は", "の", "My friend's bread is foreign bread.", "Kappa's bread is the Japanese one and his friend's is the foreign one, so it is は; も (too) would make Kappa's bread foreign as well."]
+    ]},
+    {"title": "All from Japan", "lines": [
+      ["これは日本のパンです。", "This is Japanese bread."],
+      ["それは[外国]の水です。", "日本", "日本人", "That is Japanese water.", "The title says it is all from Japan, so the water is 日本の水 too."],
+      ["あれは友達の店です。", "That over there is my friend's shop."],
+      ["友達も[外国人]です。", "日本人", "外国", "My friend is Japanese too.", "The title says they are all from Japan, so Kappa's friend is 日本人, a Japanese person."]
+    ]}
   ]
 }

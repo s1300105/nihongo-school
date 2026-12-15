@@ -33,8 +33,8 @@ export async function loadMemoryState(s: Session) {
   return { rank, met, places, memory, seenMap };
 }
 
-/** How many items are due for review now, and whether the review ends with Kappa's homework (not while kana are being
- * learned). Null when the student has met nothing reviewable. */
+/** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are
+ * being learned). Null when the student has met nothing reviewable. */
 export async function reviewDue(s: Session): Promise<{ due: number; reviewable: number; homework: boolean } | null> {
   const st = await loadMemoryState(s);
   if (!st) return null;

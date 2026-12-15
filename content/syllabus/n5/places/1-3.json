@@ -73,5 +73,22 @@
       ["you", "おやすみなさい、きつねさん。", "Say good night.", ["おやすみなさい。"], ["おはよう。", "はじめまして。"]],
       ["kitsune", "さようなら。", "Bye."]
     ]
-  }
+  },
+  "translate": [
+    ["Good night, Tengu.", "[さようなら]、てんぐさん。", "おやすみなさい", "こんばんは", "pair: おやすみなさい / さようなら"],
+    ["Yes, it's my name.", "はい、[てんぐさん]の名前です。", "私", "きつねさん", "The teacher wrote “my name”, so it is 私の名前; てんぐさんの名前 is Tengu’s name."],
+    ["Good morning, Kitsune.", "[こんばんは]、きつねさん。", "おはようございます", "おやすみなさい", "The teacher wrote “Good morning”, so it is おはようございます; こんばんは is for the evening."]
+  ],
+  "essay": [
+    {
+      "title": "An evening note to Tengu",
+      "lines": [
+        ["[こんにちは]、てんぐさん。", "こんばんは", "おはよう", "Good evening, Tengu.", "The title says it is evening, and Kappa ends with おやすみなさい, so it is こんばんは."],
+        ["はじめまして。", "Nice to meet you."],
+        ["私の名前はかっぱです。", "My name is Kappa."],
+        ["よろしくおねがいします。", "Please treat me well."],
+        ["おやすみなさい。", "Good night."]
+      ]
+    }
+  ]
 }

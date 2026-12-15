@@ -46,5 +46,21 @@
     ["先生は[何]ですか。", "誰", "あなた", "Who is the teacher?", "pair: 誰 / 何"],
     ["あなたの名前は[誰]ですか。", "何", "あなた", "What is your name?", "pair: 何 / 誰"],
     ["日本[人]ですか。", "語", "", "Is it Japanese (the language)?", "pair: 日本語 / 日本人"]
+  ],
+  "translate": [
+    ["Whose name is it?", "[あなた]の名前ですか。", "誰", "私", "The teacher wrote “Whose”, so it is 誰の. あなたの means “your”."],
+    ["Who is your teacher?", "あなたの[学生]は誰ですか。", "先生", "名前", "The teacher wrote “your teacher”, so it is 先生. 学生 is a student."],
+    ["Are you a student too?", "あなた[は]学生ですか。", "も", "の", "pair: も / は"]
+  ],
+  "essay": [
+    {
+      "title": "My English teacher",
+      "lines": [
+        ["私の先生はたぬきさんです。", "My teacher is Tanuki."],
+        ["たぬきさんは[日本語]の先生です。", "英語", "日本", "Tanuki is an English teacher.", "The title says English teacher, and Kappa is a student of English, so Tanuki teaches 英語."],
+        ["私は英語の学生です。", "I'm a student of English."],
+        ["先生は日本人です。", "My teacher is Japanese."]
+      ]
+    }
   ]
 }

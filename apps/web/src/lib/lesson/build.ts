@@ -92,9 +92,27 @@ export type Exercise =
       en: string;
       say: string;
       why: string;
+    }
+  // A page of Kappa's notebook to correct (lib/lesson/notebook.ts): his translation of the teacher's English
+  // (`source`), or an essay of a few sentences. Kappa's text is `lines`, each in `parts`; a line keeps its `mistake`
+  // when Kappa made one there (`parts[wrong]` should be `fix`, "" when it should go), and nobody says how many there
+  // are (none at all now and then). The student marks the pieces that are wrong, then picks each one's correction of
+  // `options` (`fix` and another wrong one). Right: every mistake marked, nothing else, and every correction right.
+  | {
+      kind: "mark";
+      page: "translate" | "essay";
+      title: string;
+      source?: string;
+      lines: {
+        parts: { text: string; tile: boolean }[];
+        right: string;
+        en: string;
+        mistake?: { wrong: number; fix: string; options: string[]; why: string };
+      }[];
+      say: string;
     };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say", "fix"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say", "fix", "mark"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 /** A small seeded random generator (mulberry32). */

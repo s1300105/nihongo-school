@@ -1,7 +1,8 @@
 /**
  * The memory review (Practice → Review, docs/ゲームと学び方.md): the items due again (words, grammar points, kana,
- * mixed), each asked in a way that fits how well it is held, from the same exercise parts as place lessons
- * (lib/lesson/kit.ts). Pure and seeded; the server (lib/server/review.ts) loads the student's memory and content.
+ * mixed). A student who reads every kana corrects Kappa's notebook: his homework, translations and essays chosen to
+ * cover those items (lib/lesson/notebook.ts). While kana are being learned, each item is asked in a way that fits
+ * how well it is held, from the same exercise parts as place lessons (lib/lesson/kit.ts):
  *
  *   weak (new to memory, under 2 days, just forgotten): recognise it — meaning, picture, hear it; a grammar point
  *     in a sentence to understand; a kana heard among others
@@ -14,15 +15,12 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
-import { makeHomework, readableHomework } from "./homework";
+import { makeNotebook } from "./notebook";
 import { strengthOf, type Memory, type Strength } from "@/lib/memory";
 
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
 export const REVIEW_MAX = 10;
 export const REVIEW_MIN = 6;
-/** Kappa's homework at the end: this many sentences at most, and none when fewer than HOMEWORK_MIN can be made. */
-export const HOMEWORK_MAX = 3;
-export const HOMEWORK_MIN = 2;
 
 type Kana = NonNullable<PlaceData["content"]["kana"]>[number];
 type Grammar = PlaceData["content"]["grammar"][number];
@@ -70,11 +68,11 @@ export type ReviewInput = {
   memory: Map<string, Memory>;
   now: Date;
   seed: number;
-  gated: boolean; // not every kana learned yet: no sentence cut into pieces, no homework
+  gated: boolean; // not every kana learned yet: no sentence cut into pieces, no notebook
 };
 
 export type BuiltReview = {
-  exercises: Exercise[]; // the review, then Kappa's homework (kind "fix")
+  exercises: Exercise[]; // the review: Kappa's notebook (kinds "fix" and "mark"), or while kana are learned, questions
   tested: string[][]; // the items each exercise's answer tests
   notes: (string | null)[]; // what to show when an exercise is answered wrong
   items: ReviewItem[];
@@ -118,6 +116,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
     koreKnown: sentences.some((s) => s.ja.startsWith("これは")),
   });
   const knownKana = [...kana.values()].filter((k) => input.met.has(k.code));
+  if (!input.gated) return { ...notebookReview(input, picked, kana, rand), dueCount, sentences, kit, rand };
   const used = new Set<BuiltSentence>();
   const items: ReviewItem[] = [];
   const exercises: Exercise[] = [];
@@ -152,22 +151,21 @@ export function buildReview(input: ReviewInput): BuiltReview {
     tested.push([it.code]);
     notes.push(note);
   });
-  // Kappa's homework: the sentences about today's weak items first (weaker items weigh more).
-  if (!input.gated && exercises.length) {
-    const weak = new Map(items.map((it) => {
-      const m = input.memory.get(it.code);
-      return [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, m?.lapses ?? 0)] as const;
-    }));
-    const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
-    const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, strong, rand, count: HOMEWORK_MAX });
-    if (hw.length >= HOMEWORK_MIN)
-      for (const h of hw) {
-        exercises.push(h.x);
-        tested.push(h.codes);
-        notes.push(null);
-      }
-  }
   return { exercises, tested, notes, items, dueCount, sentences, kit, rand };
+}
+
+/** The review as Kappa's notebook: the items it covers, its pages and what each page tests. */
+function notebookReview(input: ReviewInput, picked: { code: string; due: boolean; strength: Strength }[], kana: Map<string, Kana>, rand: () => number) {
+  const weight = new Map(picked.map((it) => [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, input.memory.get(it.code)?.lapses ?? 0)]));
+  const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
+  const kanaLabels = new Map(picked.filter((it) => kana.has(it.code)).map((it) => [it.code, kana.get(it.code)!.label]));
+  const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, rand });
+  const { words, grammar } = reviewables(input.places);
+  const covered = new Set(pages.flatMap((p) => p.covers));
+  const items: ReviewItem[] = picked
+    .filter((it) => covered.has(it.code))
+    .map((it) => ({ ...it, kind: words.has(it.code) ? "word" : grammar.has(it.code) ? "grammar" : "kana" }));
+  return { exercises: pages.map((p) => p.x), tested: pages.map((p) => p.tested), notes: pages.map(() => null), items };
 }
 
 /** A word asked the way its strength calls for (words to know only are never written). */

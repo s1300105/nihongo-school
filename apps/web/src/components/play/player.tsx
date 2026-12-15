@@ -32,6 +32,7 @@ import {
   TypeView,
 } from "./views";
 import { FixView, HomeworkIntro } from "./homework";
+import { MarkView } from "./notebook";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
@@ -115,10 +116,11 @@ export function Player({
   const check = useCallback(() => {
     if (!graded || checked || !answer.current.ready) return;
     const right = answer.current.right;
-    record(right);
+    // (a page of Kappa's notebook is put right on the spot, not asked again)
+    record(right, x.kind !== "mark");
     setResult({ right, correct: answer.current.correct });
     setChecked(true);
-  }, [graded, checked, record]);
+  }, [graded, checked, record, x.kind]);
 
   const save = useCallback(async () => {
     setSaving(true);
@@ -243,6 +245,8 @@ export function Player({
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "fix" ? (
             introSeen ? <FixView x={x} checked={checked} onAnswer={onAnswer} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
+          ) : x.kind === "mark" ? (
+            introSeen ? <MarkView x={x} checked={checked} onAnswer={onAnswer} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
           ) : x.kind === "truefalse" ? (
             <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "comprehend" ? (

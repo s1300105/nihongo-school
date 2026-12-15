@@ -54,5 +54,21 @@
   "homework": [
     ["かっぱさんは学生です。私[は]学生です。", "も", "の", "Kappa is a student. I'm a student too.", "pair: も / は"],
     ["[ありがとう]、先生。", "ありがとうございます", "さようなら", "Thank you very much, teacher.", "pair: ありがとうございます / ありがとう"]
+  ],
+  "translate": [
+    ["Is it four?", "[五]ですか。", "四", "三", "The teacher wrote “four”, so it is 四. 五 is five."],
+    ["Is Kitsune a teacher too?", "きつねさんも[学生]ですか。", "先生", "日本人", "The teacher wrote “teacher”, so it is 先生. 学生 is a student."],
+    ["No, it's three.", "[はい]、三です。", "いいえ", "そう", "pair: いいえ / はい"]
+  ],
+  "essay": [
+    {
+      "title": "Kappa's friends",
+      "lines": [
+        ["たぬきさんは日本人です。", "Tanuki is Japanese."],
+        ["てんぐさんも日本人です。", "Tengu is Japanese too."],
+        ["きつねさん[も]日本人じゃないです。", "は", "の", "Kitsune is not Japanese.", "Here も would mean “not … either”, but Tanuki and Tengu are Japanese. Only Kitsune is not, so it is は."],
+        ["きつねさんの国は日本じゃないです。", "Kitsune's country is not Japan."]
+      ]
+    }
   ]
 }

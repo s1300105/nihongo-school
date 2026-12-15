@@ -75,5 +75,26 @@
     ["お皿を二[本]ください。", "枚", "円", "Two plates, please.", "pair: 枚 / 本"],
     ["スプーンを三[枚]ください。", "本", "百", "Three spoons, please.", "pair: 本 / 枚"],
     ["このりんごは安いです[ね]。", "よ", "か", "This apple is cheap, you know.", "pair: よ / ね"]
+  ],
+  "translate": [
+    ["Seven eggs, please.", "卵を[九つ]ください。", "七つ", "七本", "The teacher wrote seven, so it is 七つ; 九つ is nine."],
+    ["This rice bowl is expensive, isn't it?", "このちゃわんは高いです[よ]。", "ね", "か", "pair: ね / よ"],
+    ["That cup over there is small.", "[この]カップは小さいです。", "あの", "その", "The teacher wrote “over there”, so it is あの; この is near you."],
+    ["Where is the box?", "[箸]はどこですか。", "箱", "コップ", "The teacher wrote “box”, so it is 箱; 箸 (chopsticks) looks a lot like it."]
+  ],
+  "essay": [
+    {"title": "Plates and spoons for five", "lines": [
+      ["お皿を五枚ください。", "Five plates, please."],
+      ["スプーンを[三本]ください。", "五本", "五枚", "Five spoons, please.", "The title says plates and spoons for five, so it is 五本, like the 五枚 plates."],
+      ["お皿は一枚百円です。", "Plates are 100 yen each."],
+      ["スプーンは一本百円です。", "Spoons are 100 yen each."],
+      ["全部、[五百円]です。", "千円", "千五百円", "That's 1,000 yen in all.", "Five plates are 500 yen and five spoons are 500 yen, so it is 千円 in all."]
+    ]},
+    {"title": "My friend's cup is the big one", "lines": [
+      ["これは私のカップです。", "This is my cup."],
+      ["小さいです。", "It's small."],
+      ["それは友達のカップです。", "That is my friend's cup."],
+      ["[この]カップは大きいですよ。", "その", "あの", "That cup is big, you know.", "Kappa's own cup, これ, is small, and the title says the big one is his friend's, それ, so it is その."]
+    ]}
   ]
 }

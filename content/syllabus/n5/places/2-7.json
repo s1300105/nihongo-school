@@ -65,5 +65,25 @@
     ["トイレは[何]ですか。", "どこ", "誰", "Where is the toilet?", "pair: どこ / 何"],
     ["先生は[あれ]です。", "あそこ", "ここ", "The teacher is over there.", "pair: あそこ:place / あれ:thing"],
     ["[ここ]は出口ですか。", "あそこ", "どこ", "Is that the exit over there?", "pair: あそこ / ここ"]
+  ],
+  "translate": [
+    ["Where is the entrance?", "[出口]はどこですか。", "入口", "お手洗い", "The teacher wrote “entrance”, so it is 入口; 出口 is the exit."],
+    ["The bread is there, by you.", "パンは[あそこ]です。", "そこ", "ここ", "The teacher wrote “there, by you”, so it is そこ; あそこ is far from you both."],
+    ["Is the restroom here?", "お手洗いはここ[です]。", "ですか", "じゃないです", "pair: ですか / です"],
+    ["The food here is delicious.", "[そこ]の食べ物はおいしいです。", "ここ", "あそこ", "The teacher wrote “here”, so it is ここ; そこ is a place near the other person."]
+  ],
+  "essay": [
+    {"title": "Where is the big shop's restroom?", "lines": [
+      ["すみません、お手洗いは[どれ]ですか。", "どこ", "何", "Excuse me, where is the restroom?", "The title asks where the restroom is, and the answer is a place, あそこ, so it is どこ."],
+      ["お手洗いはあそこです。", "The restroom is over there."],
+      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop.", "The title says the big shop, so it is 大きい."],
+      ["ありがとうございます。", "Thank you."]
+    ]},
+    {"title": "Kappa is at the entrance", "lines": [
+      ["ここはたぬきさんの店です。", "This is Tanuki's shop."],
+      ["入口は[あそこ]です。", "ここ", "そこ", "The entrance is here.", "The title says Kappa is at the entrance, so the entrance is ここ."],
+      ["出口はあそこです。", "The exit is over there."],
+      ["トイレはどこですか。", "Where is the toilet?"]
+    ]}
   ]
 }

@@ -52,11 +52,13 @@ describe("the kappa's clips", () => {
     expect(exists(CHARACTERS[id].still)).toBe(true);
   });
 
-  it("picks the smallest width that is sharp on the screen", () => {
+  it("picks the smallest width that is sharp enough on the screen", () => {
     expect(pickWidth(96, 2)).toBe(240);
-    expect(pickWidth(96, 3)).toBe(480);
+    expect(pickWidth(96, 3)).toBe(240);
     expect(pickWidth(240, 1)).toBe(240);
-    expect(pickWidth(340, 2)).toBe(960);
+    expect(pickWidth(340, 1)).toBe(480);
+    expect(pickWidth(340, 3)).toBe(480);
+    expect(pickWidth(420, 2)).toBe(960);
   });
 
   it("joins standing to the walk and back", () => {

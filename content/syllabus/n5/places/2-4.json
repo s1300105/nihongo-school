@@ -67,5 +67,12 @@
   "questions": [
     ["Why don't you buy the first apple?", "It's expensive", "It's small", "It's cheap"],
     ["How much is the small apple?", "100 yen", "200 yen", "300 yen"]
+  ],
+  "homework": [
+    ["あの大きい店[が]何ですか。", "は", "What is that big shop over there?", ["「あの大きい店」 is what the question is about", "「あの大きい店」 is the one doing something"], ["so it takes は, which marks the topic", "so it takes が, which marks who does it"]],
+    ["[これ]りんごはいくらですか。", "この", "How much is this apple?", ["a noun comes right after it: りんご", "it stands alone for the thing"], ["so it's この, which goes before a noun", "so it's これ, which stands alone"]],
+    ["[この]は百円です。", "これ", "This is 100 yen.", ["no noun comes after it, just は", "a noun comes after it"], ["so it's これ, which stands alone", "so it's この, which needs a noun"]],
+    ["高い[な]りんごです。", "", "It's an expensive apple.", ["高い is an i-adjective: it ends in い", "高い needs a joining word before a noun"], ["so it goes right before りんご, nothing between", "so な joins it to りんご"]],
+    ["あの店は[大きな]です。", "大きい", "That shop is big.", ["it ends the sentence, before です", "it comes before a noun"], ["so it's 大きい: 大きな only goes before a noun", "so 大きな is fine here"]]
   ]
 }

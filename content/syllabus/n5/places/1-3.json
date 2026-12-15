@@ -53,5 +53,11 @@
   "questions": [
     ["What do you say to Kappa in the morning?", "Good morning", "Good evening", "Goodbye"],
     ["What is Tanuki's name?", "Tanuki", "Kappa", "Kitsune"]
+  ],
+  "homework": [
+    ["こんばん[わ]、かっぱさん。", "は", "Good evening, Kappa.", ["こんばんは is a set greeting, like こんにちは", "こんばんは is こんばん plus a word that sounds like “wa”"], ["so it ends in は, read “wa”", "so it ends in わ, as it sounds"]],
+    ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", ["Kappa is meeting Kitsune in the evening", "Kappa is going to bed now"], ["so the greeting is こんばんは", "so the greeting is おやすみなさい"]],
+    ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", ["Kappa has just met Tanuki in the morning", "Kappa is leaving Tanuki"], ["so the greeting is おはよう", "so the greeting is さようなら"]],
+    ["私[は]名前はかっぱです。", "の", "My name is Kappa.", ["the name belongs to 私: “my name”", "私 is what the sentence is about"], ["so の joins 私 and 名前", "so 私 takes は, just like 名前"]]
   ]
 }

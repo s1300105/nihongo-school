@@ -117,7 +117,7 @@ describe("buildReview", () => {
     }
   });
 
-  it("ends with two or three sentences of Kappa's homework, each testing the item it breaks", () => {
+  it("ends with two or three sentences of Kappa's homework, each testing what its mistake is about", () => {
     for (let seed = 1; seed <= 10; seed++) {
       const r = review("weak", seed);
       const hw = r.exercises.map((x, i) => ({ x, i })).filter(({ x }) => x.kind === "fix");
@@ -128,41 +128,47 @@ describe("buildReview", () => {
     }
   });
 
-  it("each homework mistake makes the sentence wrong, and only the right option puts it right", () => {
-    // (a student who has met all of the market: some sentences use other forms of adjectives by then)
+  it("each homework sentence is a written one the student can read, with one wrong piece and a two-card reason", () => {
     const all = new Set([...met, ...market.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])]);
-    const types = new Set<string>();
+    const written = market.flatMap((p) => p.content.homework ?? []);
+    expect(written.length).toBeGreaterThan(10);
+    const shown = new Set<string>();
     for (let seed = 1; seed <= 40; seed++) {
       for (const m of [met, all]) {
-        // (due on different days, so different items come up)
         const memory = new Map([...m].map((c, i) => mem(c, -1 - ((i * 7 + seed * 13) % 11), 1 + (seed % 3) * 8)));
         const r = buildReview({ places: market, met: m, memory, now, seed, gated: false });
         for (const x of r.exercises) {
           if (x.kind !== "fix") continue;
-          types.add(x.errorType);
-          const s = r.sentences.find((y) => y.ja === x.right)!;
-          // Only words the student has met, in the sentence and in the options.
-          expect(s.words.every((c) => m.has(c))).toBe(true);
-          const ways = [s.ja, ...s.accepted].map(plain);
+          shown.add(x.right);
+          const h = written.find((y) => y.ja === x.right)!;
+          // Only sentences whose words the student has met.
+          expect(h.words.every((c) => m.has(c))).toBe(true);
+          // Kappa's sentence differs from the right one in the wrong piece only, and the fix puts it right.
           const broken = x.parts.map((p) => p.text).join("");
-          expect(ways).not.toContain(plain(broken));
-          const fixedWith = (o: string) => plain(x.parts.map((p, k) => (k === x.wrong ? o : p.text)).join(""));
-          expect(fixedWith(x.cards[x.answer].text)).toBe(plain(s.ja));
-          x.cards.forEach((c, k) => {
-            if (k !== x.answer) expect(ways).not.toContain(fixedWith(c.text));
-          });
-          expect(x.why.length).toBeGreaterThan(10);
-          // Two to four cards, each a different piece with a reason; the piece Kappa wrote only when nothing else is.
-          expect(x.cards.length).toBeGreaterThanOrEqual(2);
-          expect(x.cards.length).toBeLessThanOrEqual(4);
-          expect(new Set(x.cards.map((c) => c.text)).size).toBe(x.cards.length);
-          expect(new Set(x.cards.map((c) => c.why)).size).toBe(x.cards.length);
-          for (const c of x.cards) expect(c.why.length).toBeGreaterThan(2);
-          if (x.cards.length > 2) expect(x.cards.some((c) => c.text === x.parts[x.wrong].text)).toBe(false);
+          expect(plain(broken)).not.toBe(plain(x.right));
+          expect(x.parts[x.wrong].tile).toBe(true);
+          expect(plain(x.parts.map((p, k) => (k === x.wrong ? x.fix : p.text)).join(""))).toBe(plain(x.right));
+          // Four cards: two "because", two "so"; the answer is one of each, and the reason is them together.
+          expect(x.cards).toHaveLength(4);
+          expect(x.cards.filter((c) => c.half === "because")).toHaveLength(2);
+          const [b, so] = x.answer;
+          expect(x.cards[b].half).toBe("because");
+          expect(x.cards[so].half).toBe("so");
+          expect(x.cards[so].text.startsWith("so ")).toBe(true);
+          expect(x.why.toLowerCase()).toBe(`${x.cards[b].text}, ${x.cards[so].text}.`.toLowerCase());
         }
       }
     }
-    expect([...types].sort()).toEqual(["form", "particle", "word"]);
+    expect(shown.size).toBeGreaterThan(5);
+  });
+
+  it("every written homework sentence has its mistake in one tappable piece", () => {
+    for (const h of market.flatMap((p) => p.content.homework ?? [])) {
+      expect(h.parts[h.wrong].tile).toBe(true);
+      expect(h.parts[h.wrong].text).not.toBe(h.fix);
+      expect(h.codes.length).toBeGreaterThan(0);
+      expect(plain(h.parts.map((p, k) => (k === h.wrong ? h.fix : p.text)).join(""))).toBe(plain(h.ja));
+    }
   });
 
   it("gives no homework and cuts no sentence into pieces while kana are still being learned", () => {
@@ -176,7 +182,7 @@ describe("buildReview", () => {
 });
 
 describe("buildHomework (Kappa's homework on its own)", () => {
-  it("gives up to five sentences, all homework, each testing what it breaks, and differs by seed", () => {
+  it("gives up to five sentences, all homework, each testing what its mistake is about, and differs by seed", () => {
     const seen = new Set<string>();
     for (let seed = 1; seed <= 10; seed++) {
       const memory = new Map([...met].map((c, i) => mem(c, (i % 9) - 4, 1 + (i % 4) * 6)));

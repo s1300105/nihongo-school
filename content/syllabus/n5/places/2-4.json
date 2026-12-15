@@ -69,10 +69,10 @@
     ["How much is the small apple?", "100 yen", "200 yen", "300 yen"]
   ],
   "homework": [
-    ["あの大きい店[が]何ですか。", "は", "What is that big shop over there?", "は marks {what you ask or talk about|who does something}, and が marks {who does something|what you ask or talk about}."],
-    ["[これ]りんごはいくらですか。", "この", "How much is this apple?", "この is used {right before a noun: このりんご|alone: これは}, and これ is used {alone: これは|right before a noun: このりんご}."],
-    ["[この]は百円です。", "これ", "This is 100 yen.", "これ is used {alone: これは|right before a noun: このりんご}, and この is used {right before a noun: このりんご|alone: これは}."],
-    ["高い[な]りんごです。", "", "It's an expensive apple.", "Words like 高い go {straight|with な} before a noun."],
+    ["あの大きい店[が]何ですか。", "は", "What is that big shop over there?", "あの大きい店 is {the thing you ask about|the answer to 何}, so it takes は, like 名前は何ですか."],
+    ["[これ]りんごはいくらですか。", "この", "How much is this apple?", "pair: この / これ:alone"],
+    ["[この]は百円です。", "これ", "This is 100 yen.", "pair: これ:alone / この"],
+    ["高い[な]りんごです。", "", "It's an expensive apple.", "Words like 高い go {right before the noun, nothing between|before the noun, with な between}: 高いりんご."],
     ["あの店は[大きな]です。", "大きい", "That shop is big.", "大きい can go {at the end, before です|only right before a noun}, but 大きな can go {only right before a noun|at the end, before です}."]
   ]
 }

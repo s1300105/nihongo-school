@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlace } from "./content";
+import { buildPlace, expandReason } from "./content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
 
 // Every place file in content/syllabus/n5/places must pass the syllabus check before it can be loaded.
@@ -23,6 +23,25 @@ describe("N5 place content", async () => {
     const bad = { ...grammarNotes, [code]: { ...grammarNotes[code], examples: [["これは電車です。", "This is a train."]] as [string, string][] } };
     const { errors } = await buildPlace(place, file, tag!, { notes, grammarNotes: bad });
     expect(errors.some((e) => e.includes("電車"))).toBe(true);
+  }, 60000);
+  it("words homework pairs from the explanation table, and refuses what it cannot", async () => {
+    const { explanations } = notesFor("n5");
+    for (const [k, e] of Object.entries(explanations)) {
+      expect(e.verb && e.use && /^\d+-\d+$/.test(e.from), `explanations.json ${k}`).toBeTruthy();
+      expect(e.use.length, `explanations.json ${k} is too long for a choice`).toBeLessThanOrEqual(45);
+    }
+    expect(expandReason("pair: の / は", explanations).reason).toBe(
+      `の ${explanations["の"].verb} {${explanations["の"].use}|${explanations["は"].use}}, and は ${explanations["は"].verb} {${explanations["は"].use}|${explanations["の"].use}}.`,
+    );
+    expect(expandReason("pair: の / ないもの", explanations).error).toBeTruthy();
+    expect(expandReason("pair: の / 何", explanations).error).toMatch(/動詞/);
+    expect(expandReason("X is {a|b}.", explanations)).toEqual({ reason: "X is {a|b}." });
+    // a sense taught later may not be used yet
+    const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
+    const place = places.find((p) => p.town === town && p.number === number)!;
+    const early = { ...file, homework: [["パン[が]ください。", "を", "Bread, please.", "pair: を / が:like"] as [string, string, string, string]] };
+    const { errors } = await buildPlace(place, early, tag!, { explanations });
+    expect(errors.some((e) => e.includes("2-5 で教える"))).toBe(true);
   }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
 });

@@ -22,7 +22,7 @@ async function main() {
   const { tag, places } = await offlineTagger(RANK);
   const pictures = pictureCodes();
   const categories = wordCategories(RANK);
-  const { notes, grammarNotes } = notesFor(RANK);
+  const { notes, grammarNotes, explanations } = notesFor(RANK);
   const out: { town: number; place: number; built: BuiltPlace }[] = [];
   let bad = 0;
   for (const [town, number, file] of placeFiles(RANK)) {
@@ -33,7 +33,7 @@ async function main() {
       bad++;
       continue;
     }
-    const { errors, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, kanaBefore: kanaBefore(places, place.seq) });
+    const { errors, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
     if (errors.length) {
       bad++;
       console.error(errors.join("\n"));

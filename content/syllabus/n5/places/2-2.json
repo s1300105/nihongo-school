@@ -12,7 +12,7 @@
   },
   "grammar": {
     "G11": {
-      "explain": "いくらですか asks the price. Answer with a number and 円 (yen): 百円です. Big numbers: 百 is 100, 千 is 1,000, 万 is 10,000, so 三百 is 300 and 二千 is 2,000.",
+      "explain": "いくらですか asks the price. Answer with a number and 円 (yen): 百円です. Big numbers: 百 is 100, 千 is 1,000, 一万 is 10,000 (万 needs 一), so 三百 is 300 and 二千 is 2,000.",
       "examples": [["これはいくらですか。", "How much is this?"], ["みかんはいくらですか。", "How much are the mandarin oranges?"]]
     }
   },
@@ -67,8 +67,8 @@
     ["How much are the mandarin oranges?", "50 yen", "100 yen", "500 yen"]
   ],
   "homework": [
-    ["りんごは[いくつ]ですか。", "いくら", "How much are the apples?", "いくら asks {the price|how many}, and いくつ asks {how many|the price}."],
-    ["[万]円です。", "一万", "It's 10,000 yen.", "You can say 百 and 千 alone, but 万 needs {一 before it: 一万|nothing before it}."],
-    ["りんごは[野菜]です。", "果物", "Apples are fruit.", "果物 means {fruit, like apples|vegetables}, and 野菜 means {vegetables|fruit, like apples}."]
+    ["りんごは[いくつ]ですか。", "いくら", "How much are the apples?", "pair: いくら / いくつ"],
+    ["[万]円です。", "一万", "It's 10,000 yen.", "100 is 百 and 1,000 is 千, but 10,000 is {一万, with 一|万 alone}."],
+    ["りんごは[野菜]です。", "果物", "Apples are fruit.", "pair: 果物 / 野菜"]
   ]
 }

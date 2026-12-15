@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { buildPlaceLesson, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
@@ -11,12 +11,12 @@ beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
   const place = places.find((p) => p.town === 2 && p.number === 1)!;
   const file = placeFiles("n5").find(([t, n]) => t === 2 && n === 1)![2];
-  built = (await buildPlace(place, file, tag)).built;
+  built = (await buildPlace(place, file, tag, { explanations: notesFor("n5").explanations })).built;
   before = new Set(places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code)));
   const pictures = pictureCodes();
   for (const [t, n, f] of placeFiles("n5").filter(([t]) => t === 2)) {
     const p = places.find((x) => x.town === t && x.number === n)!;
-    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories: wordCategories("n5") })).built });
+    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories: wordCategories("n5"), explanations: notesFor("n5").explanations })).built });
   }
 }, 60000);
 

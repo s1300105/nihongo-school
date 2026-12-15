@@ -55,9 +55,9 @@
     ["What is Tanuki's name?", "Tanuki", "Kappa", "Kitsune"]
   ],
   "homework": [
-    ["こんばん[わ]、かっぱさん。", "は", "Good evening, Kappa.", "The “wa” at the end of こんばんは is written は because {it is an old set greeting|it sounds like “ha”}."],
-    ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", "こんばんは is for {meeting someone in the evening|going to bed}, and おやすみなさい is for {going to bed|meeting someone in the evening}."],
-    ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", "おはよう is for {meeting someone in the morning|saying goodbye}, and さようなら is for {saying goodbye|meeting someone in the morning}."],
-    ["私[は]名前はかっぱです。", "の", "My name is Kappa.", "の is for {joining two words: “my name”|what you talk about}, and は is for {what you talk about|joining two words: “my name”}."]
+    ["こんばん[わ]、かっぱさん。", "は", "Good evening, Kappa.", "The “wa” in こんばんは is written は because {it began as the same は as in 私は|it sounds like “ha”}."],
+    ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", "pair: こんばんは / おやすみなさい"],
+    ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", "pair: おはよう / さようなら"],
+    ["[私]名前はかっぱです。", "私の", "My name is Kappa.", "To say “my name”, join 私 and 名前 with {の, like ’s|nothing at all}: 私の名前."]
   ]
 }

@@ -13,10 +13,10 @@ beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
   const pictures = pictureCodes();
   const categories = wordCategories("n5");
-  const { notes, grammarNotes } = notesFor("n5");
+  const { notes, grammarNotes, explanations } = notesFor("n5");
   for (const [t, n, f] of placeFiles("n5").filter(([t]) => t === 2)) {
     const p = places.find((x) => x.town === t && x.number === n)!;
-    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, kanaBefore: kanaBefore(places, p.seq) })).built });
+    market.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
   }
   market = market.sort((a, b) => a.seq - b.seq);
   // Met: every item of the first four market places, and everything taught before the market.

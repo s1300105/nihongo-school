@@ -50,8 +50,8 @@
     ["How does Kappa answer?", "Yes, that's right", "No", "Good night"]
   ],
   "homework": [
-    ["私はかっぱ[さん]です。", "", "I'm Kappa.", "さん goes on {other people's|your own} names, never on {your own|other people's} name."],
-    ["[いいえ]、そうです。", "はい", "Yes, that's right.", "はい says {“yes, that's right”|“no, that's wrong”}, and いいえ says {“no, that's wrong”|“yes, that's right”}."],
-    ["たぬきさん[です]。", "ですか", "Are you Tanuki?", "ですか is for {asking|telling}, and です is for {telling|asking}."]
+    ["私はかっぱ[さん]です。", "", "I'm Kappa.", "さん goes on {other people’s|your own} names, never on {your own|other people’s} name."],
+    ["[いいえ]、そうです。", "はい", "Yes, that's right.", "そうです means “that’s right”, so it goes with {はい, “yes”|いいえ, “no”}."],
+    ["たぬきさん[です]。", "ですか", "Are you Tanuki?", "pair: ですか / です"]
   ]
 }

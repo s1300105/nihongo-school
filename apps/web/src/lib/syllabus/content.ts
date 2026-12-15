@@ -14,9 +14,9 @@
  *   homework:  [[kappa, fix, en, reason]]                                                          Kappa's homework (docs/ゲームと学び方.md)
  *              kappa: the sentence as Kappa writes it, the one mistake in brackets: "私[わ]かっぱです。"; fix: what goes in
  *              place of the brackets ("" when the bracketed piece should go); en: what Kappa wanted to say; reason: why the
- *              right answer is right, with one or two blanks to fill, the right choice first; mostly what the right word
- *              and Kappa's word are each for: "は marks {what you ask or talk about|who does something}, and が marks
- *              {who does something|what you ask or talk about}."
+ *              right answer is right. Either "pair: A / B", comparing the right word with Kappa's in the wording of
+ *              explanations.json ("pair: の / は"), or a sentence with one or two blanks, the right choice first:
+ *              "あの大きい店 is {the thing you ask about|the answer to 何}, so it takes は."
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
@@ -100,6 +100,28 @@ export type GrammarDetail = {
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+/** What a word or grammar point is for, in the one wording homework reasons use (content/syllabus/<rank>/explanations.json). */
+export type Explanation = { verb: string; use: string; from: string };
+
+/**
+ * A reason written "pair: A / B" (keys of the explanation table) as the sentence it stands for:
+ * "A <verb> {use of A|use of B}, and B <verb> {use of B|use of A}." Other reasons are returned as they are.
+ */
+export function expandReason(
+  reason: string,
+  table: Record<string, Explanation> | undefined,
+): { reason: string; pair?: [string, string]; error?: string } {
+  const m = /^pair:\s*(\S+)\s*\/\s*(\S+)\s*$/.exec(reason);
+  if (!m) return { reason };
+  const [a, b] = [m[1], m[2]];
+  const ea = table?.[a];
+  const eb = table?.[b];
+  if (!ea || !eb) return { reason, error: `説明の表に「${!ea ? a : b}」がない` };
+  if (ea.verb !== eb.verb) return { reason, error: `「${a}」と「${b}」の説明の動詞が違う（${ea.verb} / ${eb.verb}）` };
+  const term = (k: string) => k.split(":")[0];
+  return { reason: `${term(a)} ${ea.verb} {${ea.use}|${eb.use}}, and ${term(b)} ${eb.verb} {${eb.use}|${ea.use}}.`, pair: [a, b] };
+}
+
 /** A piece of a homework reason: fixed text, or a blank with its choices (the right one first). */
 export type ReasonPart = { text: string } | { options: string[] };
 
@@ -263,6 +285,7 @@ export async function buildPlace(
     notes?: Record<string, WordNote>;
     grammarNotes?: Record<string, GrammarDetail>;
     kanaBefore?: PlaceItem[]; // the kana taught at earlier places, for what kana places may show
+    explanations?: Record<string, Explanation>; // the wording of homework reasons written "pair: A / B"
   } = {},
 ): Promise<{ errors: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
@@ -413,7 +436,23 @@ export async function buildPlace(
     const k = await tag(kappa.replace(/[[\]]/g, ""), place.seq);
     const late = k.problems.filter((x) => x.kind === "word" && x.why === "later");
     if (late.length) bad(`間違いの文に未習の語：${late.map(problemText).join("、")}`);
-    const rp = reasonParts(reason);
+    const ex = expandReason(reason, opts.explanations);
+    if (ex.error) {
+      bad(ex.error);
+      continue;
+    }
+    if (ex.pair) {
+      // a pair compares the right word (in the right sentence) with Kappa's (in Kappa's sentence), both taught by now
+      const [a, b] = ex.pair;
+      const term = (k: string) => k.split(":")[0];
+      if (!ja.includes(term(a))) bad(`「${term(a)}」が正しい文にない（pair: 正しい言葉 / 河童の言葉）`);
+      if (!kappa.replace(/[[\]]/g, "").includes(term(b))) bad(`「${term(b)}」が河童の文にない（pair: 正しい言葉 / 河童の言葉）`);
+      for (const k of [a, b]) {
+        const [ft, fp] = opts.explanations![k].from.split("-").map(Number);
+        if (ft > place.town || (ft === place.town && fp > place.number)) bad(`説明「${k}」は ${opts.explanations![k].from} で教えるので、ここではまだ使えない`);
+      }
+    }
+    const rp = reasonParts(ex.reason);
     if (!rp) {
       bad("理由の空欄は1〜2か所、{正しい|違う} の形で選択肢は2〜3つ（同じものなし）");
       continue;

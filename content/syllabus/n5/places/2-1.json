@@ -63,8 +63,8 @@
     ["What is the thing over there?", "Tanuki's shop", "Water", "Bread"]
   ],
   "homework": [
-    ["[それ]はパンです。", "これ", "This (in my hand) is bread.", "これ is for things {near you|near the other person}, and それ is for things {near the other person|near you}."],
-    ["[これ]は店です。", "あれ", "That over there is a shop.", "あれ is for things {far from you both|near you}, and これ is for things {near you|far from you both}."],
-    ["パンは[何]ですか。", "どれ", "Which one is the bread?", "どれ asks {“which one?”|“what?”}, and 何 asks {“what?”|“which one?”}."]
+    ["[それ]はパンです。", "これ", "This (in my hand) is bread.", "pair: これ / それ"],
+    ["[これ]は店です。", "あれ", "That over there is a shop.", "pair: あれ / これ"],
+    ["パンは[何]ですか。", "どれ", "Which one is the bread?", "pair: どれ / 何"]
   ]
 }

@@ -65,6 +65,6 @@
     ["How much is it?", "300 yen", "100 yen", "3,000 yen"]
   ],
   "homework": [
-    ["お茶[も]お菓子をください。", "と", "Tea and sweets, please.", "と means {“and”, joining two things|“too, also”}, and も means {“too, also”|“and”, joining two things}."]
+    ["パン[の]りんごをください。", "と", "Bread and apples, please.", "pair: と / の"]
   ]
 }

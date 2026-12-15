@@ -31,7 +31,7 @@ else
 fi
 ffmpeg -v error -y -i "$IN" \
   -vf "$SCALE:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -profile:v high -preset slow -crf 22 -movflags +faststart \
+  -c:v libx264 -profile:v high -preset slow -crf 26 -movflags +faststart \
   "${AUDIO[@]}" "$OUT/$NAME.mp4"
 ffmpeg -v error -y -i "$OUT/$NAME.mp4" -frames:v 1 -q:v 3 "$OUT/$NAME.jpg"
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
@@ -269,7 +270,8 @@ export function JourneyMap({
     let gait: { idle?: THREE.AnimationAction; walk?: THREE.AnimationAction; on: "idle" | "walk" } = { on: "idle" };
     let yaw = 0;
     if (kappa3d) {
-      new GLTFLoader().load("/world/kappa.glb", (gltf) => {
+      // Packed with meshopt like the map's tiles (tools/world/pack-kappa.sh).
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("/world/kappa.glb", (gltf) => {
         kappa = gltf.scene;
         kappa.traverse((o) => {
           if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true;

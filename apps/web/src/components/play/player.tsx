@@ -51,6 +51,7 @@ export function Player({
   doneHref,
   gate = null,
   notes,
+  scene,
 }: {
   exercises: Exercise[];
   finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
@@ -61,6 +62,7 @@ export function Player({
   doneHref?: string; // where Continue goes after the reward (else exitHref): a phone call ringing, after a place
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
+  scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
 }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -163,13 +165,20 @@ export function Player({
   return (
     <ScriptProvider gate={gate}>
     <GlossaryProvider entries={glossary}>
-    <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]">
+    <div className={`relative flex min-h-dvh flex-col ${scene ? "bg-[#f7f3ea]" : "bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]"}`}>
+      {scene ? (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 overflow-hidden sm:h-44">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
+          <img src={scene.image} alt="" className="size-full object-cover object-[50%_40%]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,243,234,0)_0,rgba(247,243,234,0.55)_45%,#f7f3ea_100%)]" />
+        </div>
+      ) : null}
       {/* Top: quit, progress, sound */}
-      <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
+      <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
         <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] transition hover:text-stone-700">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
-        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-stone-900/[0.07]">
+        <div className={`relative h-3 flex-1 overflow-hidden rounded-full ${scene ? "bg-white/80 shadow-sm" : "bg-stone-900/[0.07]"}`}>
           <div
             className="relative h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b] shadow-[0_0_12px_rgba(52,211,153,0.6)] transition-[width] duration-500 ease-out"
             style={{ width: `${Math.max(3, progress * 100)}%` }}
@@ -192,7 +201,7 @@ export function Player({
       </header>
 
       {/* The exercise */}
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8" key={`${index}-${pos}`}>
+      <main className={`relative mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 sm:pt-20" : "py-8"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />

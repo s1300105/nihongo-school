@@ -5,6 +5,9 @@
  * another word of its kind (the English then says otherwise), or a verb or adjective put in a form the English
  * does not mean. The sentences are picked for the student's weak items of the day, and the kind of mistake for
  * what the item is (a grammar point → its particle, a verb or adjective → its form, a word → the word).
+ *
+ * The student fixes it with a reason card: the piece it should be and why — a particle with what it does, a word or
+ * a form with what it means. The other cards are other pieces, each with its own (true) reason that does not fit.
  */
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { wordForms } from "@/lib/glossary";
@@ -41,6 +44,23 @@ export type HomeworkInput = {
   count?: number;
 };
 
+/** What each particle does, short, for the reason cards. */
+export const PARTICLE_REASON: Record<string, string> = {
+  は: "marks what you are talking about",
+  が: "marks who does it, or what there is",
+  を: "marks the thing you act on",
+  に: "a time, a place you go to, or where something is",
+  へ: "the way you are going",
+  で: "where you do something, or what you use",
+  と: "“and” between things, or “with” someone",
+  も: "“too”, “also”",
+  の: "joins two nouns: A の B is “A's B”",
+  から: "“from”",
+  まで: "“until”, “as far as”",
+  や: "“and so on”, in a list",
+};
+
+type Card = FixExercise["cards"][number];
 type Made = { x: FixExercise; codes: string[] };
 
 /** The homework: up to `count` (3) sentences, each with one mistake; fewer when not enough sentences can be broken. */
@@ -97,11 +117,15 @@ function partsWith(s: BuiltSentence, spots: { tile: string; at: number }[], at: 
   return { parts, wrong };
 }
 
-function fix(s: BuiltSentence, spots: { tile: string; at: number }[], at: number, wrongText: string, others: string[], errorType: ErrorType, why: string, rand: () => number): FixExercise {
+/** The exercise: `right` is the card that puts it right, `others` the other cards (best first). The piece Kappa
+ * wrote is offered only when there are no others (offering what is already there reads as "leave it"). */
+function fix(s: BuiltSentence, spots: { tile: string; at: number }[], at: number, wrongText: string, right: Card, others: Card[], errorType: ErrorType, why: string, rand: () => number): FixExercise {
   const { parts, wrong } = partsWith(s, spots, at, wrongText);
-  const right = spots[at].tile;
-  const options = shuffle([right, ...others.slice(0, 3)], rand);
-  return { kind: "fix", parts, wrong, options, answer: options.indexOf(right), right: s.ja, en: s.en, say: s.ja, why, errorType };
+  const seen = new Set([right.text]);
+  const fresh = others.filter((c) => c.text !== wrongText && !seen.has(c.text) && seen.add(c.text));
+  const pool = fresh.length ? fresh : others.filter((c) => c.text === wrongText);
+  const cards = shuffle([right, ...pool.slice(0, 3)], rand);
+  return { kind: "fix", parts, wrong, cards, answer: cards.indexOf(right), right: s.ja, en: s.en, say: s.ja, why, errorType };
 }
 
 const where = (s: BuiltSentence, spots: { tile: string; at: number }[], i: number) => ({
@@ -115,8 +139,9 @@ function particleError(s: BuiltSentence, input: HomeworkInput): Made | null {
   const fits = spots.map((sp, i) => ({ ...sp, i })).filter((sp) => sp.i > 0 && PARTICLES.has(sp.tile));
   for (const spot of shuffle(fits, input.rand)) {
     const { before, after } = where(s, spots, spot.i);
+    if (!PARTICLE_REASON[spot.tile]) continue;
     const wrongs = [...input.particles].filter(
-      (x) => x !== spot.tile && !(SWAPS[spot.tile] ?? []).includes(x) && !(SWAPS[x] ?? []).includes(spot.tile) && !stillRight(s, before, after, x),
+      (x) => x !== spot.tile && PARTICLE_REASON[x] && !(SWAPS[spot.tile] ?? []).includes(x) && !(SWAPS[x] ?? []).includes(spot.tile) && !stillRight(s, before, after, x),
     );
     if (!wrongs.length) continue;
     const wrong = wrongs[Math.floor(input.rand() * wrongs.length)];
@@ -124,7 +149,8 @@ function particleError(s: BuiltSentence, input: HomeworkInput): Made | null {
     const others = shuffle(wrongs, input.rand);
     const why = `Kappa wrote ${wrong}, but here it's ${spot.tile}${ROLE[spot.tile] ? `: ${ROLE[spot.tile]}` : ""}.`;
     const codes = s.grammar.map((alts) => alts[0]).filter((c) => (input.grammarLabels.get(c) ?? "").includes(spot.tile));
-    return { x: fix(s, spots, spot.i, wrong, others, "particle", why, input.rand), codes: codes.length ? codes : s.grammar.map((alts) => alts[0]) };
+    const card = (p: string): Card => ({ text: p, why: PARTICLE_REASON[p] });
+    return { x: fix(s, spots, spot.i, wrong, card(spot.tile), others.map(card), "particle", why, input.rand), codes: codes.length ? codes : s.grammar.map((alts) => alts[0]) };
   }
   return null;
 }
@@ -143,12 +169,13 @@ function wordError(s: BuiltSentence, input: HomeworkInput): Made | null {
     const kin = input.known.filter((k) => w.category && k.category === w.category && ok(k));
     const wrongWord = shuffle(opposite, input.rand)[0] ?? shuffle(kin, input.rand)[0];
     if (!wrongWord) continue;
-    const others = shuffle([...new Set([...kin, ...opposite].filter((k) => k !== wrongWord).map((k) => k.label))], input.rand);
-    const fillers = shuffle(input.known.filter((k) => ok(k) && k !== wrongWord && k.tier === "use").map((k) => k.label), input.rand);
-    const pool = [...new Set([wrongWord.label, ...others, ...fillers])].filter((x) => x !== w.label);
+    const others = shuffle([...new Set([...kin, ...opposite].filter((k) => k !== wrongWord))], input.rand);
+    const fillers = shuffle(input.known.filter((k) => ok(k) && k !== wrongWord && k.tier === "use"), input.rand);
+    const pool = [...new Set([wrongWord, ...others, ...fillers])].filter((k) => k.label !== w.label);
     if (pool.length < 3) continue;
+    const card = (k: BuiltWord): Card => ({ text: k.label, why: `means “${k.meaning}”` });
     const why = `Kappa wrote ${wrongWord.label} (“${wrongWord.meaning}”), but Kappa wanted to say “${w.meaning}”: ${w.label}.`;
-    return { x: fix(s, spots, spot.i, wrongWord.label, pool, "word", why, input.rand), codes: [w.code] };
+    return { x: fix(s, spots, spot.i, wrongWord.label, card(w), pool.map(card), "word", why, input.rand), codes: [w.code] };
   }
   return null;
 }
@@ -186,9 +213,10 @@ function formError(s: BuiltSentence, input: HomeworkInput, metKinds: Set<string>
     const wrongs = forms.filter(([, f]) => f !== right && !stillRight(s, before, after, f));
     if (!wrongs.length) continue;
     const [wrongKind, wrong] = wrongs[Math.floor(input.rand() * wrongs.length)];
-    const others = shuffle(wrongs.map(([, f]) => f), input.rand);
-    const why = `Kappa wrote ${wrong} (“${FORM_EN[wrongKind] ?? wrongKind.toLowerCase()}”), but Kappa wanted to say “${FORM_EN[kind] ?? kind.toLowerCase()}”: ${right}.`;
-    return { x: fix(s, spots, i, wrong, others, "form", why, input.rand), codes: [w.code] };
+    const says = (k: string) => FORM_EN[k] ?? k.toLowerCase();
+    const card = ([k, f]: [string, string]): Card => ({ text: f, why: `says “${says(k)}”` });
+    const why = `Kappa wrote ${wrong} (“${says(wrongKind)}”), but Kappa wanted to say “${says(kind)}”: ${right}.`;
+    return { x: fix(s, spots, i, wrong, card([kind, right]), shuffle(wrongs, input.rand).map(card), "form", why, input.rand), codes: [w.code] };
   }
   return null;
 }

@@ -1,4 +1,4 @@
-import { Brain, Dumbbell, Timer } from "lucide-react";
+import { Brain, Dumbbell, NotebookPen, Timer } from "lucide-react";
 import Link from "next/link";
 import { btn, Tile } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
@@ -44,7 +44,26 @@ function SpeedCard() {
   );
 }
 
-/** Practice: the memory review of what is due, and the speed review. */
+/** Kappa's homework on its own: Kappa hands in sentences, sure they are perfect; the student finds the mistakes. */
+function HomeworkCard() {
+  return (
+    <Link
+      href="/practice/homework"
+      className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#fffaf0] to-[#ffe9e4] p-5 shadow-[0_12px_30px_-16px_rgba(225,29,72,0.45)] ring-1 ring-rose-900/[0.06] transition hover:-translate-y-0.5"
+    >
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#fb7185] to-[#e11d48] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+        <NotebookPen className="size-7" aria-hidden />
+      </span>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="text-xs font-extrabold tracking-[0.12em] text-rose-600 uppercase">Kappa&apos;s homework</p>
+        <p className="text-lg font-black text-stone-800">Kappa says it&apos;s perfect. Is it?</p>
+        <p className="text-sm font-bold text-stone-500">Find each mistake and say why · up to 10 XP</p>
+      </div>
+    </Link>
+  );
+}
+
+/** Practice: the memory review of what is due, then the other ways to review (Kappa's homework, speed). */
 export default async function PracticeHub() {
   const s = await requireSession();
   const review = await reviewDue(s);
@@ -68,7 +87,11 @@ export default async function PracticeHub() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <ReviewCard due={review.due} />
-      <SpeedCard />
+      <section className="space-y-3">
+        <h2 className="px-1 text-sm font-extrabold tracking-[0.12em] text-stone-500 uppercase">More ways to review</h2>
+        <HomeworkCard />
+        <SpeedCard />
+      </section>
     </div>
   );
 }

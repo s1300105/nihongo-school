@@ -62,7 +62,7 @@ export function exerciseSummary(e: Exercise): { kind: string; prompt: string; an
     case "picture":
       return { kind, prompt: e.prompt, answer: e.meanings[e.answer] ?? "" };
     case "fix":
-      return { kind, prompt: e.parts.map((p) => p.text).join(""), answer: `${e.parts[e.wrong]?.text ?? ""} → ${e.options[e.answer] ?? ""}（${e.right}）` };
+      return { kind, prompt: e.parts.map((p) => p.text).join(""), answer: `${e.parts[e.wrong]?.text ?? ""} → ${e.cards[e.answer]?.text ?? ""}（${e.right}）` };
   }
 }
 

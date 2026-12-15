@@ -4,7 +4,7 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Memory } from "@/lib/memory";
 import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
-import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
+import { buildHomework, buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
@@ -43,17 +43,30 @@ export async function reviewDue(s: Session): Promise<{ due: number; reviewable: 
   return { due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length };
 }
 
+/** Kappa's homework on its own for this student: none while kana are being learned (no gate needed). */
+export async function loadHomework(s: Session, seed: number) {
+  const st = await loadMemoryState(s);
+  if (!st) return null;
+  const { gated } = isGated(st);
+  const built = buildHomework({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated });
+  return { rank: st.rank, gated, glossary: glossaryOf(st.places, st.rank, st.seenMap), ...built };
+}
+
+/** Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the
+ * pond's lessons, for a student who has met nothing beyond the pond (later places show every kana, and their
+ * sentences have no readings to show in romaji). */
+function isGated(st: NonNullable<Awaited<ReturnType<typeof loadMemoryState>>>) {
+  const kanaItems = st.places.flatMap((p) => p.content.kana ?? []);
+  const known = knownFrom(kanaItems.filter((k) => st.met.has(k.code)).map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
+  const beyondPond = st.places.some((p) => !(p.content.kana ?? []).length && [...p.content.words, ...p.content.grammar].some((i) => st.met.has(i.code) && !inPond(st.places, i.code)));
+  return { gated: kanaItems.length > 0 && !beyondPond && !(allKnown(known, "h") && allKnown(known, "k")), known };
+}
+
 /** A memory review for this student, with the words to tap and, while kana are being learned, the kana gate. */
 export async function loadReview(s: Session, seed: number) {
   const st = await loadMemoryState(s);
   if (!st) return null;
-  // Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the
-  // pond's lessons, for a student who has met nothing beyond the pond (later places show every kana, and their
-  // sentences have no readings to show in romaji).
-  const kanaItems = st.places.flatMap((p) => p.content.kana ?? []);
-  const known = knownFrom(kanaItems.filter((k) => st.met.has(k.code)).map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
-  const beyondPond = st.places.some((p) => !(p.content.kana ?? []).length && [...p.content.words, ...p.content.grammar].some((i) => st.met.has(i.code) && !inPond(st.places, i.code)));
-  const gated = kanaItems.length > 0 && !beyondPond && !(allKnown(known, "h") && allKnown(known, "k"));
+  const { gated, known } = isGated(st);
   const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap);
   const gate: ScriptGateData | null = gated

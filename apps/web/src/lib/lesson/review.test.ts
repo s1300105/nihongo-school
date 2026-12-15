@@ -3,7 +3,7 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { buildReview, HOMEWORK_MAX, HOMEWORK_MIN, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { buildHomework, buildReview, HOMEWORK_MAX, HOMEWORK_MIN, HOMEWORK_SOLO, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -147,11 +147,18 @@ describe("buildReview", () => {
           const broken = x.parts.map((p) => p.text).join("");
           expect(ways).not.toContain(plain(broken));
           const fixedWith = (o: string) => plain(x.parts.map((p, k) => (k === x.wrong ? o : p.text)).join(""));
-          expect(fixedWith(x.options[x.answer])).toBe(plain(s.ja));
-          x.options.forEach((o, k) => {
-            if (k !== x.answer) expect(ways).not.toContain(fixedWith(o));
+          expect(fixedWith(x.cards[x.answer].text)).toBe(plain(s.ja));
+          x.cards.forEach((c, k) => {
+            if (k !== x.answer) expect(ways).not.toContain(fixedWith(c.text));
           });
           expect(x.why.length).toBeGreaterThan(10);
+          // Two to four cards, each a different piece with a reason; the piece Kappa wrote only when nothing else is.
+          expect(x.cards.length).toBeGreaterThanOrEqual(2);
+          expect(x.cards.length).toBeLessThanOrEqual(4);
+          expect(new Set(x.cards.map((c) => c.text)).size).toBe(x.cards.length);
+          expect(new Set(x.cards.map((c) => c.why)).size).toBe(x.cards.length);
+          for (const c of x.cards) expect(c.why.length).toBeGreaterThan(2);
+          if (x.cards.length > 2) expect(x.cards.some((c) => c.text === x.parts[x.wrong].text)).toBe(false);
         }
       }
     }
@@ -165,5 +172,28 @@ describe("buildReview", () => {
       expect(r.exercises.some((x) => x.kind === "choice" && x.label === "How do you read the highlighted word?")).toBe(false);
       expect(r.exercises.some((x) => x.kind === "type" && x.before !== undefined)).toBe(false);
     }
+  });
+});
+
+describe("buildHomework (Kappa's homework on its own)", () => {
+  it("gives up to five sentences, all homework, each testing what it breaks, and differs by seed", () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 10; seed++) {
+      const memory = new Map([...met].map((c, i) => mem(c, (i % 9) - 4, 1 + (i % 4) * 6)));
+      const hw = buildHomework({ places: market, met, memory, now, seed, gated: false });
+      expect(hw.exercises.length).toBeGreaterThanOrEqual(HOMEWORK_MIN);
+      expect(hw.exercises.length).toBeLessThanOrEqual(HOMEWORK_SOLO);
+      expect(hw.exercises.every((x) => x.kind === "fix")).toBe(true);
+      expect(hw.tested).toHaveLength(hw.exercises.length);
+      for (const t of hw.tested) expect(t.length).toBeGreaterThan(0);
+      expect(new Set(hw.exercises.map((x) => (x.kind === "fix" ? x.right : ""))).size).toBe(hw.exercises.length);
+      seen.add(JSON.stringify(hw.exercises.map((x) => (x.kind === "fix" ? x.right : ""))));
+    }
+    expect(seen.size).toBeGreaterThan(1);
+  });
+
+  it("gives none while kana are still being learned", () => {
+    const hw = buildHomework({ places: market, met, memory: new Map(), now, seed: 3, gated: true });
+    expect(hw.exercises).toHaveLength(0);
   });
 });

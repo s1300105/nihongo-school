@@ -16,7 +16,7 @@ describe("exerciseSummary", () => {
         kind: "fix",
         parts: [{ text: "りんご", tile: true }, { text: "に", tile: true }, { text: "たべます", tile: true }],
         wrong: 1,
-        options: ["を", "へ"],
+        cards: [{ text: "を", why: "marks the thing you act on" }, { text: "へ", why: "the way you are going" }],
         answer: 0,
         right: "りんごをたべます",
         en: "",

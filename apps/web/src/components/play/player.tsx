@@ -18,7 +18,6 @@ import {
   ChoiceView,
   ComprehendView,
   FillView,
-  FixView,
   IntroView,
   KanaView,
   ListenView,
@@ -32,6 +31,7 @@ import {
   TrueFalseView,
   TypeView,
 } from "./views";
+import { FixView } from "./homework";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 

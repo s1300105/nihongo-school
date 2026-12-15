@@ -70,8 +70,8 @@
     ["What else do you buy?", "Two mandarin oranges", "Three mandarin oranges", "Bread"]
   ],
   "homework": [
-    ["パン[が]ください。", "を", "Bread, please.", "With ください, {the thing you ask for|the person you ask} takes を: パンをください."],
-    ["りんごを[三]ください。", "三つ", "Three apples, please.", "To count things, put {つ or 個 after 三|nothing after 三}: りんごを三つ, 三個."]
+    ["パン[が]ください。", "を", "の", "Bread, please.", "With ください, the thing you ask for takes を: パンをください."],
+    ["りんごを[三]ください。", "三つ", "三円", "Three apples, please.", "To count things, put つ or 個 after 三: りんごを三つ, 三個."]
   ],
   "call": {
     "from": "tanuki",

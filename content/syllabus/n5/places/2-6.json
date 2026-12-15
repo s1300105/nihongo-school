@@ -65,7 +65,7 @@
     ["How much is it?", "300 yen", "100 yen", "3,000 yen"]
   ],
   "homework": [
-    ["パン[の]りんごをください。", "と", "Bread and apples, please.", "pair: と / の"]
+    ["パン[の]りんごをください。", "と", "を", "Bread and apples, please.", "pair: と / の"]
   ],
   "call": {
     "from": "tanuki",

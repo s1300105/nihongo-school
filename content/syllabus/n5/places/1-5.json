@@ -52,7 +52,7 @@
     ["Who is a student too?", "Tanuki", "Kappa", "Kitsune"]
   ],
   "homework": [
-    ["かっぱさんは学生です。私[は]学生です。", "も", "Kappa is a student. I'm a student too.", "pair: も / は"],
-    ["[ありがとう]、先生。", "ありがとうございます", "Thank you very much, teacher.", "pair: ありがとうございます / ありがとう"]
+    ["かっぱさんは学生です。私[は]学生です。", "も", "の", "Kappa is a student. I'm a student too.", "pair: も / は"],
+    ["[ありがとう]、先生。", "ありがとうございます", "さようなら", "Thank you very much, teacher.", "pair: ありがとうございます / ありがとう"]
   ]
 }

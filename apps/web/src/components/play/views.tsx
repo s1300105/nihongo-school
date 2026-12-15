@@ -32,7 +32,7 @@ function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text:
 
 const Title = ({ children }: { children: React.ReactNode }) => <h2 className="text-[22px] font-extrabold tracking-tight text-stone-800 sm:text-[26px]">{children}</h2>;
 
-function optionClass(state: "idle" | "picked" | "right" | "wrong") {
+export function optionClass(state: "idle" | "picked" | "right" | "wrong") {
   const base = "flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[17px] font-bold transition duration-150";
   return {
     idle: `${base} bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] ring-1 ring-stone-900/[0.07] hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.05),0_10px_22px_-10px_rgba(28,25,23,0.25)] active:scale-[0.99]`,

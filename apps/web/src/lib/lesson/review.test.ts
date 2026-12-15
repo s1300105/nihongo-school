@@ -128,7 +128,7 @@ describe("buildReview", () => {
     }
   });
 
-  it("each homework sentence is a written one the student can read, with one wrong piece and a reason to fill in", () => {
+  it("each homework sentence is a written one the student can read, with three sentences to pick from and a reason", () => {
     const all = new Set([...met, ...market.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])]);
     const written = market.flatMap((p) => p.content.homework ?? []);
     expect(written.length).toBeGreaterThan(10);
@@ -148,18 +148,13 @@ describe("buildReview", () => {
           expect(plain(broken)).not.toBe(plain(x.right));
           expect(x.parts[x.wrong].tile).toBe(true);
           expect(plain(x.parts.map((p, k) => (k === x.wrong ? x.fix : p.text)).join(""))).toBe(plain(x.right));
-          // The reason: one or two blanks, each with the right choice among two or three; read with the right
-          // choices, it is the whole reason.
-          const blanks = x.reason.filter((p) => "options" in p);
-          expect(blanks.length).toBeGreaterThanOrEqual(1);
-          expect(blanks.length).toBeLessThanOrEqual(2);
-          for (const b of blanks) {
-            expect(b.options.length).toBeGreaterThanOrEqual(2);
-            expect(b.answer).toBeGreaterThanOrEqual(0);
-            expect(b.answer).toBeLessThan(b.options.length);
-          }
-          const read = x.reason.map((p) => ("text" in p ? p.text : p.options[p.answer])).join("");
-          expect(x.why.toLowerCase()).toBe(read.toLowerCase());
+          // Three sentences to pick from: the right correction (the answer), the other one, and Kappa's as it is.
+          expect(x.options).toHaveLength(3);
+          expect(x.options[x.answer]).toEqual({ piece: x.fix });
+          expect(x.options.filter((o) => o.asIs)).toEqual([{ piece: x.parts[x.wrong].text, asIs: true }]);
+          expect(new Set(x.options.map((o) => o.piece)).size).toBe(3);
+          expect(x.why).toBe(h.why);
+          expect(x.why).not.toMatch(/[{}|]/);
         }
       }
     }
@@ -186,6 +181,28 @@ describe("buildReview", () => {
 });
 
 describe("buildHomework (Kappa's homework on its own)", () => {
+  it("marks right or wrong first only when every item the mistake is about is known well, and Kappa is sometimes right", () => {
+    let graded = 0;
+    let handedRight = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      // strong: long stability, last answered well
+      const strong = new Map([...met].map((c) => mem(c, 5, 40)));
+      for (const x of buildHomework({ places: market, met, memory: strong, now, seed, gated: false }).exercises) {
+        if (x.kind !== "fix") continue;
+        const codes = market.flatMap((p) => p.content.homework ?? []).find((h) => h.ja === x.right)!.codes;
+        expect(!!x.grade).toBe(codes.every((c) => strong.has(c)));
+        if (!x.grade) continue;
+        graded += 1;
+        if (x.grade.handedRight) handedRight += 1;
+      }
+      const weak = new Map([...met].map((c) => mem(c, -1, 1)));
+      for (const x of buildHomework({ places: market, met, memory: weak, now, seed, gated: false }).exercises) if (x.kind === "fix") expect(x.grade).toBeUndefined();
+    }
+    expect(graded).toBeGreaterThan(20);
+    expect(handedRight).toBeGreaterThan(0);
+    expect(handedRight).toBeLessThan(graded);
+  });
+
   it("gives up to five sentences, all homework, each testing what its mistake is about, and differs by seed", () => {
     const seen = new Set<string>();
     for (let seed = 1; seed <= 10; seed++) {

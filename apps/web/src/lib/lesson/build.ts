@@ -74,17 +74,20 @@ export type Exercise =
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   // `prompt` may be a sentence, with `mark` the word to find a picture for.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string }
-  // Kappa's homework: a sentence Kappa hands in, sure it is perfect, with one mistake. Tap the wrong piece
-  // (`parts[wrong]`; it should be `fix`, "" when it should go), then fill the blanks of the reason the right one is
-  // right (`reason`: fixed text, and blanks with their choices and the right one). Right only when the first tap
-  // found the mistake and every blank is right. `right` is the corrected sentence, `en` what Kappa wanted to say,
-  // `why` the whole reason, shown after checking.
+  // Kappa's homework: a sentence Kappa hands in, sure it is perfect. Kappa's sentence is `parts` with one mistake,
+  // `parts[wrong]` (it should be `fix`, "" when it should go). Pick the right sentence: each of `options` is Kappa's
+  // sentence with its wrong part put as `piece` (one is `fix`; `asIs` keeps Kappa's own); `answer` is the right one.
+  // With `grade`, the student first marks the handed-in sentence right or wrong: Kappa hands in the right sentence
+  // when `grade.handedRight` (then "right" is the answer), else his own, and after "wrong" picks among the options
+  // that change it. `right` is the corrected sentence, `en` what Kappa wanted to say, `why` why, shown after checking.
   | {
       kind: "fix";
       parts: { text: string; tile: boolean }[];
       wrong: number;
       fix: string;
-      reason: ({ text: string } | { options: string[]; answer: number })[];
+      options: { piece: string; asIs?: boolean }[];
+      answer: number;
+      grade?: { handedRight: boolean };
       right: string;
       en: string;
       say: string;

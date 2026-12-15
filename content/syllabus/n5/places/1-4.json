@@ -55,8 +55,8 @@
     ["Is your country Japan?", "No", "Yes", "You don't say"]
   ],
   "homework": [
-    ["私は[日本]です。", "日本人", "I'm Japanese.", "pair: 日本人 / 日本"],
-    ["私は先生[です]。", "じゃないです", "I'm not a teacher.", "pair: じゃないです / です:is"],
-    ["かっぱさん[の]先生です。", "は", "Kappa is a teacher.", "pair: は / の"]
+    ["私は[日本]です。", "日本人", "日本の", "I'm Japanese.", "pair: 日本人 / 日本"],
+    ["私は先生[です]。", "じゃないです", "ですか", "I'm not a teacher.", "pair: じゃないです / です:is"],
+    ["かっぱさん[の]先生です。", "は", "です", "Kappa is a teacher.", "pair: は / の"]
   ]
 }

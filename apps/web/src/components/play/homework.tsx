@@ -8,7 +8,7 @@ import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { useShow } from "./script";
 import { play, speak } from "./sound";
-import type { Answer } from "./views";
+import { optionClass, type Answer } from "./views";
 
 type Fix = Extract<Exercise, { kind: "fix" }>;
 /** Kappa writes the sentence, hands it in (sure it is perfect), then the student checks it. */
@@ -21,12 +21,6 @@ const PROUD = [
   "Here! My best Japanese ever!",
 ];
 const THANKS = ["Eh?! You're right… Thank you, teacher!", "Oh no, you found it! I'll remember that.", "Ah… so that's my mistake. Thanks!"];
-
-/** The colours of the blanks of a reason, first and second. */
-const BLANK = [
-  { badge: "bg-sky-500", fill: "bg-sky-100", ink: "text-sky-900", ring: "ring-sky-400", line: "border-sky-400" },
-  { badge: "bg-amber-500", fill: "bg-amber-100", ink: "text-amber-900", ring: "ring-amber-400", line: "border-amber-400" },
-];
 
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -169,23 +163,30 @@ function Hanamaru() {
 }
 
 /**
- * Kappa's homework: Kappa writes a sentence (one mistake in it) and hands it in, sure it is perfect. The student
- * taps the mistake with a red pen (Kappa writes the right piece above it), then says why the right piece is right:
- * fills the one or two blanks of the reason the right piece is right. Right only when the first tap found the
- * mistake and every blank is right.
+ * Kappa's homework: Kappa writes a sentence and hands it in, sure it is perfect. The student picks the right sentence
+ * among three, each with the changed piece marked: the right correction, a wrong one, and Kappa's sentence as it is.
+ * For items the student knows well (`x.grade`), the student first marks the sentence right (○) or wrong (✗); Kappa
+ * now and then hands in the right sentence, and after ✗ the student picks the right correction of two. After
+ * checking, the red pen corrects the page and the reason is shown in a line.
  */
 export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void }) {
   const show = useShow();
   const [phase, setPhase] = useState<Phase>("writing");
-  const [found, setFound] = useState(false);
-  const [slips, setSlips] = useState<number[]>([]); // pieces tapped that were right all along
-  const [shake, setShake] = useState<number | null>(null);
-  const blanks = useMemo(() => x.reason.flatMap((p, i) => ("options" in p ? [{ at: i, options: p.options, answer: p.answer }] : [])), [x.reason]);
-  const [chosen, setChosen] = useState<(number | null)[]>(() => blanks.map(() => null));
-  const shown = useMemo(() => x.parts.map((p) => [...show(p.text)]), [x.parts, show]);
+  const [verdict, setVerdict] = useState<"ok" | "wrong" | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const handedRight = !!x.grade?.handedRight;
+  // The sentence Kappa hands in: his own, or (now and then, when marking first) the right one.
+  const handed = useMemo(() => x.parts.map((p, i) => (handedRight && i === x.wrong ? { ...p, text: x.fix } : p)), [x.parts, x.wrong, x.fix, handedRight]);
+  const shown = useMemo(() => handed.map((p) => [...show(p.text)]), [handed, show]);
   const total = shown.reduce((n, p) => n + p.length, 0);
   const [written, setWritten] = useState(0);
   const line = hash(x.right);
+  // The sentences to pick from: all three, or after ✗ only the two that change Kappa's sentence.
+  const options = useMemo(() => (x.grade ? x.options.filter((o) => !o.asIs) : x.options), [x.grade, x.options]);
+  const answer = options.findIndex((o) => !o.asIs && o.piece === x.fix);
+  const before = x.parts.slice(0, x.wrong).map((p) => p.text).join("");
+  const after = x.parts.slice(x.wrong + 1).map((p) => p.text).join("");
+  const picking = phase === "check" && (!x.grade || (verdict === "wrong" && !handedRight));
 
   // Writing: a letter at a time; then Kappa hands it in; then it is the student's turn.
   useEffect(() => {
@@ -216,90 +217,81 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
     setWritten(total);
     setPhase("check");
   }, [total]);
-  useEffect(() => {
-    if (shake === null) return;
-    const t = setTimeout(() => setShake(null), 500);
-    return () => clearTimeout(t);
-  }, [shake]);
 
-  const filled = chosen.every((c) => c !== null);
-  const blanksRight = blanks.every((b, k) => chosen[k] === b.answer);
+  const ready = phase === "check" && (verdict === "ok" || (verdict === "wrong" && handedRight) || picked !== null);
+  const right = x.grade ? (handedRight ? verdict === "ok" : verdict === "wrong" && picked === answer) : picked === answer;
   useEffect(() => {
-    onAnswer({ ready: phase === "check" && found && filled, right: slips.length === 0 && blanksRight, correct: x.right });
-  }, [phase, found, filled, slips.length, blanksRight, x.right, onAnswer]);
+    onAnswer({ ready, right, correct: x.right });
+  }, [ready, right, x.right, onAnswer]);
   useEffect(() => {
     if (checked) speak(x.say);
   }, [checked, x.say]);
 
-  const choose = (k: number, o: number) => {
-    if (checked) return;
-    setChosen((c) => c.map((v, j) => (j === k ? (v === o ? null : o) : v)));
+  const mark = (v: "ok" | "wrong") => {
+    if (checked || phase !== "check") return;
+    setVerdict(v);
+    setPicked(null);
     play("tap");
   };
-  // Number keys pick the choices in order (1, 2 for the first blank, then on), once the mistake is found.
+  const pick = (i: number) => {
+    if (checked || !picking) return;
+    setPicked(i);
+    play("tap");
+  };
+  // Keys: 1/2 (or O/X) mark the sentence; then the number keys pick a sentence.
   useEffect(() => {
-    if (checked || !found) return;
-    const keys = blanks.flatMap((b, k) => b.options.map((_, o) => [k, o] as const));
+    if (checked || phase !== "check") return;
     const onKey = (e: KeyboardEvent) => {
-      const hit = keys[Number(e.key) - 1];
-      if (hit) choose(hit[0], hit[1]);
+      const k = e.key.toLowerCase();
+      if (x.grade && verdict === null) {
+        if (k === "1" || k === "o") mark("ok");
+        else if (k === "2" || k === "x") mark("wrong");
+        return;
+      }
+      const n = Number(k);
+      if (n >= 1 && n <= options.length) pick(n - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [checked, found, blanks]);
+  });
 
-  const tap = (i: number) => {
-    if (found || checked) return;
-    if (i === x.wrong) {
-      setFound(true);
-      play("tap");
-      return;
-    }
-    // A right piece: Kappa says so; after two such taps the mistake is shown.
-    const next = slips.includes(i) ? slips : [...slips, i];
-    setSlips(next);
-    setShake(i);
-    play("wrong");
-    if (next.length >= 2) setFound(true);
-  };
-
-  const deleted = x.fix === "";
-  const wrongText = x.parts[x.wrong].text;
-  const right = checked && slips.length === 0 && blanksRight;
+  const won = checked && right;
   const kappa: { action: KappaAction; once?: boolean; then?: KappaAction; say: string; sub?: string } = checked
-    ? right
-      ? { action: "surprise", once: true, then: "nod", say: THANKS[line % THANKS.length] }
-      : { action: "think", say: "Hmm… so that's why.", sub: "Read the reason once more." }
+    ? won
+      ? handedRight
+        ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
+        : { action: "surprise", once: true, then: "nod", say: THANKS[line % THANKS.length] }
+      : handedRight && verdict === "wrong"
+        ? { action: "shake", once: true, then: "idle", say: "Hey! It was right this time!" }
+        : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the reason once more." }
     : phase === "writing"
       ? { action: "think", say: "Homework time… let me write it down." }
-      : found
-        ? slips.length >= 2
-          ? { action: "sad", say: "Oh… it was this part!", sub: "So why is it this way?" }
-          : { action: "surprise", once: true, then: "think", say: "Eh?! That part is wrong?", sub: "But why? Tell me!" }
-        : slips.length
-          ? { action: "shake", once: true, then: "idle", say: "That part looks right to me!", sub: "Look again, teacher." }
-          : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? "Can you check it, teacher?" : undefined };
+      : verdict === "wrong" && !handedRight
+        ? { action: "surprise", once: true, then: "think", say: "Eh?! There's a mistake?", sub: "Then which one is right?" }
+        : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? (x.grade ? "Is it right, teacher?" : "Which one is right, teacher?") : undefined };
 
-  /** A blank of the reason, inline in its sentence: its number while empty, then the choice put there. */
-  const slot = (k: number) => {
-    const b = blanks[k];
-    const c = chosen[k];
-    const tone = BLANK[k % BLANK.length];
-    const look = !checked
-      ? c === null
-        ? `border-b-2 border-dashed ${tone.line} text-stone-400`
-        : `${tone.fill} ${tone.ink}`
-      : c === b.answer
-        ? "bg-emerald-100 text-emerald-900"
-        : "animate-shake bg-rose-100 text-rose-800 line-through decoration-rose-400";
+  /** One of the sentences to pick from, with the piece that differs from Kappa's marked. */
+  const option = (o: { piece: string; asIs?: boolean }, i: number) => {
+    const state = checked ? (i === answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
+    const tone = state === "right" ? "bg-emerald-200/80 text-emerald-900" : state === "wrong" ? "bg-rose-200/80 text-rose-900" : "bg-amber-200/70 text-amber-950";
     return (
-      <span key={`b${k}`} className={`mx-0.5 rounded-md px-1.5 py-0.5 font-extrabold [box-decoration-break:clone] ${look}`}>
-        <span className={`mr-1 inline-grid size-5 place-items-center rounded-full align-[0.1em] text-[11px] font-black text-white ${checked ? (c === b.answer ? "bg-emerald-500" : "bg-rose-400") : tone.badge}`}>{k + 1}</span>
-        {c === null ? "\u2003\u2003\u2003" : b.options[c]}
-      </span>
+      <li key={i}>
+        <button type="button" disabled={checked} onClick={() => pick(i)} className={optionClass(state)}>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span className="jp text-xl leading-snug">
+              {show(before)}
+              {o.piece ? <span className={`mx-px rounded-md px-1 font-black ${tone}`}>{show(o.piece)}</span> : null}
+              {show(after)}
+            </span>
+            {o.asIs ? <span className="text-xs font-extrabold tracking-wide text-stone-400 uppercase">Kappa&apos;s, as it is</span> : null}
+          </span>
+        </button>
+      </li>
     );
   };
 
+  const deleted = x.fix === "";
   let count = 0; // letters drawn so far, across the pieces
   return (
     <div className="space-y-5">
@@ -318,51 +310,33 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
         {/* ruled lines and the red margin */}
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[1.4rem] bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_calc(2.75rem-1px),#dbe7f3_calc(2.75rem-1px),#dbe7f3_2.75rem)] bg-[position:0_0.9rem]" />
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-px bg-rose-300/80" />
-        {right ? <Hanamaru /> : null}
+        {won ? <Hanamaru /> : null}
         <p className="relative mb-1 text-xs font-extrabold tracking-[0.14em] text-amber-700/80 uppercase">Kappa&apos;s homework</p>
-        <p className="jp relative flex flex-wrap items-center gap-y-5 pt-5 pb-1 text-2xl">
-          {x.parts.map((p, i) => {
+        <p className="jp relative pt-4 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
+          {handed.map((p, i) => {
             const letters = shown[i];
             const from = count;
             count += letters.length;
-            const pen = phase === "writing" && written >= from && written < count + (i === x.parts.length - 1 ? 1 : 0);
-            const text = letters.map((ch, k) => (
-              <span key={k} className={`transition-opacity duration-150 ${from + k < written ? "opacity-100" : "opacity-0"}`}>
-                {ch}
-              </span>
-            ));
-            const penMark = pen ? (
-              <span aria-hidden className="relative inline-block w-0 align-top">
-                <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
-              </span>
-            ) : null;
-            if (!p.tile)
-              return (
-                <span key={i} className="relative">
-                  {text}
-                  {penMark}
-                </span>
-              );
-            const isWrong = found && i === x.wrong;
-            const slip = slips.includes(i);
+            const pen = phase === "writing" && written >= from && written < count + (i === handed.length - 1 ? 1 : 0);
+            // After checking, the red pen corrects Kappa's mistake (when he made one).
+            const corrected = checked && !handedRight && i === x.wrong;
             return (
-              <button
-                key={i}
-                type="button"
-                disabled={phase !== "check" || found || checked}
-                aria-label={phase === "check" && !found ? `Mark ${show(p.text)} as the mistake` : undefined}
-                onClick={() => tap(i)}
-                className={`relative rounded-lg px-1 py-0.5 transition ${shake === i ? "animate-shake" : ""} ${
-                  isWrong ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : slip ? "text-stone-400" : phase === "check" && !found ? "hover:bg-amber-100/70" : ""
-                }`}
-              >
-                {text}
-                {penMark}
-                {isWrong ? <PenCircle /> : null}
-                {isWrong && !deleted ? (
+              <span key={i} className={`relative px-0.5 ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
+                {letters.map((ch, k) => (
+                  <span key={k} className={`transition-opacity duration-150 ${from + k < written ? "opacity-100" : "opacity-0"}`}>
+                    {ch}
+                  </span>
+                ))}
+                {pen ? (
+                  <span aria-hidden className="relative inline-block w-0 align-top">
+                    <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
+                  </span>
+                ) : null}
+                {corrected ? <PenCircle /> : null}
+                {corrected && !deleted ? (
                   <span className="animate-pop absolute -top-7 left-1/2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{show(x.fix)}</span>
                 ) : null}
-              </button>
+              </span>
             );
           })}
         </p>
@@ -371,74 +345,57 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
         </p>
       </div>
 
-      {phase === "writing" ? (
-        <p className="text-center text-sm font-bold text-stone-400">Tap the page to skip</p>
-      ) : phase === "check" && !found ? (
-        <p className="animate-rise text-center font-black text-stone-700">
-          <span className="text-rose-600">Red pen ready!</span> Tap the part that is wrong.
-        </p>
+      {phase === "writing" ? <p className="text-center text-sm font-bold text-stone-400">Tap the page to skip</p> : null}
+
+      {/* Marking first: is Kappa's sentence right? */}
+      {phase === "check" && x.grade ? (
+        <div className="animate-rise grid grid-cols-2 gap-3" role="group" aria-label="Is Kappa's sentence right?">
+          {(
+            [
+              ["ok", "○", "It's right"],
+              ["wrong", "✕", "Has a mistake"],
+            ] as const
+          ).map(([v, sign, label]) => {
+            const on = verdict === v;
+            const truth = checked && (v === "ok") === handedRight;
+            return (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={on}
+                disabled={checked}
+                onClick={() => mark(v)}
+                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3.5 text-base font-black whitespace-nowrap transition sm:gap-2.5 sm:px-4 sm:text-[17px] ${
+                  truth
+                    ? "bg-emerald-100 text-emerald-800 ring-2 ring-emerald-400"
+                    : checked && on
+                      ? "bg-rose-100 text-rose-700 ring-2 ring-rose-300"
+                      : on
+                        ? "bg-sky-100 text-sky-900 ring-2 ring-sky-400"
+                        : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
+                }`}
+              >
+                <span className={`text-2xl leading-none ${v === "ok" ? "text-emerald-500" : "text-rose-500"}`}>{sign}</span>
+                {label}
+              </button>
+            );
+          })}
+        </div>
       ) : null}
 
-      {found ? (
+      {/* Pick the right sentence. */}
+      {picking ? (
         <div className="animate-rise space-y-3">
-          <p className="font-black text-stone-700">
-            {deleted ? (
-              <>
-                Why no <span className="jp text-rose-600">{show(wrongText)}</span>? Fill in the reason.
-              </>
-            ) : (
-              <>
-                Why <span className="jp text-rose-600">{show(x.fix)}</span>? Fill in the reason.
-              </>
-            )}
-          </p>
-          {/* the reason, with its blanks in place */}
-          <p className="rounded-2xl bg-amber-50/70 px-4 py-3.5 text-[17px] leading-[2.1] font-semibold text-stone-700 ring-1 ring-amber-900/10">
-            {(() => {
-              let k = -1;
-              return x.reason.map((p, i) => {
-                if ("text" in p) return <span key={i}>{p.text}</span>;
-                k += 1;
-                return slot(k);
-              });
-            })()}
-          </p>
-          {!checked ? (
-            <div className="space-y-2.5">
-              {blanks.map((b, k) => {
-                const tone = BLANK[k % BLANK.length];
-                return (
-                  <div key={k} className="flex items-start gap-2.5">
-                    <span className={`mt-2.5 grid size-6 shrink-0 place-items-center rounded-full text-xs font-black text-white ${tone.badge}`}>{k + 1}</span>
-                    <div role="group" aria-label={`Blank ${k + 1}`} className="flex flex-1 flex-wrap gap-2">
-                      {b.options.map((o, j) => {
-                        const on = chosen[k] === j;
-                        return (
-                          <button
-                            key={o}
-                            type="button"
-                            aria-pressed={on}
-                            aria-label={`Blank ${k + 1}: ${o}`}
-                            onClick={() => choose(k, j)}
-                            className={`rounded-xl px-3.5 py-2.5 text-left text-[15px] leading-snug font-bold transition ${
-                              on ? `${tone.fill} ${tone.ink} ring-2 ${tone.ring}` : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
-                            }`}
-                          >
-                            {o}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
-              <p className="jp text-xl font-bold text-emerald-800">{show(x.right)}</p>
-              <p className="text-sm font-semibold text-emerald-900/80">{x.why}</p>
-            </div>
-          )}
+          <p className="font-black text-stone-700">{x.grade ? "Which correction is right?" : "Which sentence is right?"}</p>
+          <ul className="grid gap-3">{options.map(option)}</ul>
+        </div>
+      ) : null}
+
+      {checked ? (
+        <div className="animate-rise rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
+          {handedRight ? <p className="text-sm font-extrabold text-emerald-700">Kappa got this one right.</p> : null}
+          <p className="jp text-xl font-bold text-emerald-800">{show(x.right)}</p>
+          <p className="text-sm font-semibold text-emerald-900/80">{x.why}</p>
         </div>
       ) : null}
     </div>

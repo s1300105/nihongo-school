@@ -250,7 +250,9 @@ export function createNature(anisotropy: number) {
             float onPlane = 1.0 - smoothstep(0.03, 0.12, abs(vLevel - uLevel)); // pools higher up have no mirror
             float k = uMirrorOn * onPlane * (0.3 + 0.6 * fresnel);
             if (k > 0.0) {
-              vec2 wobble = (normal - nonPerturbedNormal).xy * 0.12; // the ripples break the reflection up
+              // the ripples break the reflection up; more than this and neighbouring pixels see far-apart parts of
+              // the mirror, so the reflection turns to grain that flickers as the ripples move
+              vec2 wobble = (normal - nonPerturbedNormal).xy * 0.05;
               vec3 seen = texture2DProj(uMirror, vec4(vMirror.xy + wobble * vMirror.w, vMirror.zw)).rgb;
               outgoingLight = mix(outgoingLight, seen * 0.92, k);
             }
@@ -292,7 +294,8 @@ export function createNature(anisotropy: number) {
     renderer.getDrawingBufferSize(px);
     const w = Math.max(1, Math.round(px.x * scale));
     const h = Math.max(1, Math.round(px.y * scale));
-    if (!mirrorTarget) mirrorTarget = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
+    // multisampled like the frame: without it the reflected edges come out jagged and shimmer as the view moves
+    if (!mirrorTarget) mirrorTarget = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
     else if (mirrorTarget.width !== w || mirrorTarget.height !== h) mirrorTarget.setSize(w, h);
 
     camera.updateMatrixWorld();

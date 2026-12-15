@@ -318,7 +318,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                 return (
                   <div key={k} className="flex items-start gap-2.5">
                     <span className={`mt-2.5 grid size-6 shrink-0 place-items-center rounded-full text-xs font-black text-white ${tone.badge}`}>{k + 1}</span>
-                    <div className="flex flex-1 flex-wrap gap-2">
+                    <div role="group" aria-label={`Blank ${k + 1}`} className="flex flex-1 flex-wrap gap-2">
                       {b.options.map((o, j) => {
                         const on = chosen[k] === j;
                         return (
@@ -326,6 +326,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                             key={o}
                             type="button"
                             aria-pressed={on}
+                            aria-label={`Blank ${k + 1}: ${o}`}
                             onClick={() => choose(k, j)}
                             className={`rounded-xl px-3.5 py-2.5 text-left text-[15px] leading-snug font-bold transition ${
                               on ? `${tone.fill} ${tone.ink} ring-2 ${tone.ring}` : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"

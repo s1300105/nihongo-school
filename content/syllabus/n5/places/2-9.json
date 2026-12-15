@@ -76,8 +76,8 @@
     ["How much is the tea?", "500 yen", "300 yen", "1,000 yen"]
   ],
   "homework": [
-    ["お茶を[食べます]。", "飲みます", "I drink tea.", "お茶 is {a drink|a food}, so the verb is {飲みます, “drink”|食べます, “eat”}."],
-    ["私はりんご[が]買います。", "を", "I buy apples.", "りんご is {what Kappa buys|the one doing the buying}, so it takes {を, before the verb|が, for who does it}."],
-    ["八百屋は野菜を[買います]。", "売ります", "The greengrocer sells vegetables.", "The greengrocer {gives vegetables for money|pays money for vegetables}, so the verb is {売ります, “sell”|買います, “buy”}."]
+    ["お茶を[食べます]。", "飲みます", "I drink tea.", "飲みます is for {drinks|food}, and 食べます is for {food|drinks}."],
+    ["私はりんご[が]買います。", "を", "I buy apples.", "を marks {what you buy, eat or drink|who does something}, and が marks {who does something|what you buy, eat or drink}."],
+    ["八百屋は野菜を[買います]。", "売ります", "The greengrocer sells vegetables.", "売ります means {“sell”|“buy”}, and 買います means {“buy”|“sell”}."]
   ]
 }

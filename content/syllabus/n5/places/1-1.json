@@ -38,7 +38,7 @@
     ["What do you both say at the end?", "Nice to meet you", "Good night", "Thank you"]
   ],
   "homework": [
-    ["私[わ]かっぱです。", "は", "I'm Kappa.", "This “wa” is {a particle that marks the topic|part of the word かっぱ}, and that particle is always written {with は|as it sounds}."],
-    ["こんにち[わ]、私はたぬきです。", "は", "Hello, I'm Tanuki.", "こんにちは is {a greeting from long ago|a new word}, so it keeps {the old spelling with は|the spelling わ, as it sounds}."]
+    ["私[わ]かっぱです。", "は", "I'm Kappa.", "は writes the “wa” that {comes after what you talk about|is inside a word}, and わ writes the “wa” that {is inside a word|comes after what you talk about}."],
+    ["こんにち[わ]、私はたぬきです。", "は", "Hello, I'm Tanuki.", "The “wa” at the end of こんにちは is written は because {it is an old set greeting|it sounds like “ha”}."]
   ]
 }

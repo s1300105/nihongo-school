@@ -55,8 +55,8 @@
     ["Is your country Japan?", "No", "Yes", "You don't say"]
   ],
   "homework": [
-    ["私は[日本]です。", "日本人", "I'm Japanese.", "Kappa is talking about {a person|a country}, and 日本 alone means {the country|its people}, so it needs 人."],
-    ["私は先生[です]。", "じゃないです", "I'm not a teacher.", "Kappa wants to say {“is not”|“is”}, so です becomes じゃないです."],
-    ["かっぱさん[の]先生です。", "は", "Kappa is a teacher.", "かっぱさん is {who the sentence is about|the owner of the teacher}, so it takes {は, which marks the topic|の, which joins two nouns}."]
+    ["私は[日本]です。", "日本人", "I'm Japanese.", "日本人 means {a Japanese person|Japan, the country}, and 日本 means {Japan, the country|a Japanese person}."],
+    ["私は先生[です]。", "じゃないです", "I'm not a teacher.", "じゃないです means {“is not”|“is”}, and です means {“is”|“is not”}."],
+    ["かっぱさん[の]先生です。", "は", "Kappa is a teacher.", "は is for {what you talk about|joining two words: “A's B”}, and の is for {joining two words: “A's B”|what you talk about}."]
   ]
 }

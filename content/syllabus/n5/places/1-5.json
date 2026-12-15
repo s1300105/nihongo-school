@@ -52,7 +52,7 @@
     ["Who is a student too?", "Tanuki", "Kappa", "Kitsune"]
   ],
   "homework": [
-    ["かっぱさんは学生です。私[は]学生です。", "も", "Kappa is a student. I'm a student too.", "The same thing is {true for 私 too|different for 私}, so は changes to も, “too”."],
-    ["[ありがとう]、先生。", "ありがとうございます", "Thank you very much, teacher.", "Kappa is thanking {a teacher|a close friend}, so it should be {polite: ありがとうございます|short: ありがとう}."]
+    ["かっぱさんは学生です。私[は]学生です。", "も", "Kappa is a student. I'm a student too.", "も is for {saying “too”|what you talk about}, and は is for {what you talk about|saying “too”}."],
+    ["[ありがとう]、先生。", "ありがとうございます", "Thank you very much, teacher.", "ありがとうございます is for {teachers and people you don't know well|friends}, and ありがとう is for {friends|teachers and people you don't know well}."]
   ]
 }

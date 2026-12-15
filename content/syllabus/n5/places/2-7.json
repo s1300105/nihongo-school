@@ -62,8 +62,8 @@
     ["Where is it?", "At the entrance of the big shop", "At the exit of the small shop", "Right here"]
   ],
   "homework": [
-    ["トイレは[何]ですか。", "どこ", "Where is the toilet?", "Kappa is asking for {a place|what something is}, so the question word is {どこ, “where”|何, “what”}."],
-    ["入口は[あれ]です。", "あそこ", "The entrance is over there.", "Kappa is pointing to {a place|a thing}, so it's {あそこ, for places|あれ, for things}."],
-    ["[ここ]は出口ですか。", "あそこ", "Is that the exit over there?", "The exit is {far from both people|right where Kappa stands}, so it's {あそこ, “over there”|ここ, “here”}."]
+    ["トイレは[何]ですか。", "どこ", "Where is the toilet?", "どこ asks {“where?”|“what?”}, and 何 asks {“what?”|“where?”}."],
+    ["入口は[あれ]です。", "あそこ", "The entrance is over there.", "あそこ is for {a place over there|a thing over there}, and あれ is for {a thing over there|a place over there}."],
+    ["[ここ]は出口ですか。", "あそこ", "Is that the exit over there?", "あそこ means {over there|here}, and ここ means {here|over there}."]
   ]
 }

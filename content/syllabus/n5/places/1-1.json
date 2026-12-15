@@ -40,5 +40,20 @@
   "homework": [
     ["私[わ]かっぱです。", "は", "の", "I'm Kappa.", "When は comes after what you talk about, it is read “wa”: 私はかっぱです."],
     ["[こんにちわ]、私はたぬきです。", "こんにちは", "こんちには", "Hello, I'm Tanuki.", "The “wa” in こんにちは is written は because it began as the same は as in 私は."]
+  ],
+  "translate": [
+    ["Hello, I'm Tengu.", "[はじめまして]、私はてんぐです。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."],
+    ["I'm Kitsune. Nice to meet you.", "私は[たぬき]です。よろしくおねがいします。", "きつね", "てんぐ", "The teacher wrote “Kitsune”, so it is きつね."]
+  ],
+  "essay": [
+    {
+      "title": "Hello from Kappa",
+      "lines": [
+        ["こんにちは。", "Hello."],
+        ["はじめまして。", "Nice to meet you."],
+        ["私は[たぬき]です。", "かっぱ", "きつね", "I'm Kappa.", "The title says the note is from Kappa, so he writes his own name: かっぱ."],
+        ["よろしくおねがいします。", "Please treat me well."]
+      ]
+    }
   ]
 }

@@ -50,6 +50,49 @@ describe("N5 place content", async () => {
     const blanks = { ...file, homework: [["パン[が]ください。", "を", "の", "Bread, please.", "It takes {を|が}."] as [string, string, string, string, string]] };
     expect((await buildPlace(place, blanks, tag!, { explanations })).errors.some((e) => e.includes("ふつうの文"))).toBe(true);
   }, 60000);
+  it("checks Kappa's translations: good Japanese that says something else", async () => {
+    const { explanations } = notesFor("n5");
+    const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
+    const place = places.find((p) => p.town === town && p.number === number)!;
+    const row = ["This is bread.", "[それ]はパンです。", "これ", "あれ", "pair: これ / それ"] as [string, string, string, string, string];
+    const { errors, built } = await buildPlace(place, { ...file, homework: [], translate: [row] }, tag!, { explanations });
+    expect(errors).toEqual([]);
+    expect(built.translate?.[0]).toMatchObject({ ja: "これはパンです。", en: "This is bread.", fix: "これ", alt: "あれ" });
+    expect(built.translate?.[0].parts[built.translate[0].wrong].text).toBe("それ");
+    // Kappa's own sentence is checked like any other: a word not taught yet is refused.
+    const late = { ...file, translate: [["This is bread.", "[電車]はパンです。", "これ", "あれ", "This one is in my hand."] as [string, string, string, string, string]] };
+    expect((await buildPlace(place, late, tag!, { explanations })).errors.some((e) => e.includes("翻訳") && e.includes("電車"))).toBe(true);
+    const shape = { ...file, translate: [["", "[それ]はパンです。", "これ", "あれ", "x."]] as unknown as [string, string, string, string, string][] };
+    expect((await buildPlace(place, shape, tag!, { explanations })).errors.some((e) => e.includes("翻訳の形"))).toBe(true);
+  }, 60000);
+  it("checks Kappa's essays: their length, their mistakes, their words", async () => {
+    const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
+    const place = places.find((p) => p.town === town && p.number === number)!;
+    const essay = {
+      title: "At the bakery",
+      lines: [
+        ["これはパンです。", "This is bread."],
+        ["パンは[二つ]です。", "一つ", "三つ", "There is one bread.", "Kappa wrote one bread in the first sentence."],
+        ["パンをください。", "Bread, please."],
+      ] as ([string, string] | [string, string, string, string, string])[],
+    };
+    const { errors, built } = await buildPlace(place, { ...file, essay: [essay] }, tag!);
+    expect(errors).toEqual([]);
+    const lines = built.essay![0].lines;
+    expect(lines.map((l) => l.ja)).toEqual(["これはパンです。", "パンは一つです。", "パンをください。"]);
+    expect(lines[1].mistake).toMatchObject({ fix: "一つ", alt: "三つ" });
+    expect(lines[1].parts[lines[1].mistake!.wrong].text).toBe("二つ");
+    expect(lines[0].parts.map((p) => p.text).join("")).toBe("これはパンです。");
+    expect(lines[0].parts.filter((p) => p.tile).length).toBeGreaterThan(1);
+    const none = { title: "At the bakery", lines: [essay.lines[0], essay.lines[2], ["パンは一つです。", "One bread."]] as [string, string][] };
+    expect((await buildPlace(place, { ...file, essay: [none] }, tag!)).errors.some((e) => e.includes("間違いが 0"))).toBe(true);
+    const short = { title: "", lines: essay.lines.slice(0, 2) };
+    const said = (await buildPlace(place, { ...file, essay: [short] }, tag!)).errors.join("\n");
+    expect(said).toMatch(/題/);
+    expect(said).toMatch(/2 文/);
+    const late = { title: "Train", lines: [...essay.lines.slice(0, 2), ["これは電車です。", "This is a train."]] as [string, string][] };
+    expect((await buildPlace(place, { ...file, essay: [late] }, tag!)).errors.some((e) => e.includes("作文") && e.includes("電車"))).toBe(true);
+  }, 60000);
   it("has a phone call at every third place", () => {
     for (const [town, number, file] of files) expect(!!file.call, `${town}-${number}`).toBe(number % 3 === 0);
   });

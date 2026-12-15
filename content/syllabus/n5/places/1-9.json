@@ -84,5 +84,21 @@
       ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。"], ["ごめんなさい。", "ようこそ。"]],
       ["kitsune", "しつれいします。", "Goodbye. (the polite way to end a call)"]
     ]
-  }
+  },
+  "translate": [
+    ["You're welcome, Mr. Kappa.", "[ありがとう]、かっぱさん。", "どういたしまして", "ようこそ", "The teacher wrote “You’re welcome”, so it is どういたしまして. ありがとう means “thanks”."],
+    ["Welcome, Tengu.", "[こんにちは]、てんぐさん。", "ようこそ", "どうも", "The teacher wrote “Welcome”, so it is ようこそ. こんにちは is “hello”."],
+    ["Yes, I'm an exchange student too.", "ええ、私[は]留学生です。", "も", "の", "pair: も / は"]
+  ],
+  "essay": [
+    {
+      "title": "A note to my teacher",
+      "lines": [
+        ["こんにちは、先生。", "Hello, teacher."],
+        ["かっぱです。", "It's Kappa."],
+        ["どうも、[ありがとう]。", "ありがとうございます", "どういたしまして", "Thank you very much.", "pair: ありがとうございます / ありがとう"],
+        ["しつれいします。", "Goodbye."]
+      ]
+    }
+  ]
 }

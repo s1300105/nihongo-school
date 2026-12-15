@@ -117,14 +117,14 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
 }
 
 /** A red pen circle around a piece, drawn in one stroke. */
-function PenCircle() {
+export function PenCircle({ color = "#e11d48" }: { color?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 40" preserveAspectRatio="none" className="pointer-events-none absolute -inset-x-2.5 -inset-y-2 h-[calc(100%+16px)] w-[calc(100%+20px)] overflow-visible">
       <path
         d="M 10 24 C 4 8, 90 0, 96 17 C 101 33, 18 42, 5 27 C 0 19, 22 7, 46 6"
         pathLength={1}
         fill="none"
-        stroke="#e11d48"
+        stroke={color}
         strokeWidth={2.6}
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
@@ -135,7 +135,7 @@ function PenCircle() {
 }
 
 /** はなまる: the flower circle a Japanese teacher draws on good work, a spiral inside a ring of petals. */
-function Hanamaru() {
+export function Hanamaru() {
   const d = useMemo(() => {
     const spiral: string[] = [];
     for (let i = 0; i <= 120; i++) {

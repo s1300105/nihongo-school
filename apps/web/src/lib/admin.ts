@@ -23,7 +23,10 @@ export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
   say: "言ってみる",
   picture: "絵を選ぶ",
   fix: "河童の宿題",
+  mark: "河童のノート（翻訳・作文）",
 };
+
+const x0 = (source?: string) => (source ? `「${source}」→ ` : "");
 
 /** One exercise in a line or two: what is asked, and the answer. */
 export function exerciseSummary(e: Exercise): { kind: string; prompt: string; answer: string } {
@@ -61,6 +64,12 @@ export function exerciseSummary(e: Exercise): { kind: string; prompt: string; an
       return { kind, prompt: e.items.map((i) => i.text).join(" / "), answer: "" };
     case "picture":
       return { kind, prompt: e.prompt, answer: e.meanings[e.answer] ?? "" };
+    case "mark":
+      return {
+        kind,
+        prompt: `${x0(e.source)}${e.lines.map((l) => l.parts.map((p) => p.text).join("")).join(" / ")}`,
+        answer: e.lines.filter((l) => l.mistake).map((l) => `${l.parts[l.mistake!.wrong]?.text ?? ""} → ${l.mistake!.fix || "（消す）"}`).join("、") || "（間違いなし）",
+      };
     case "fix":
       return { kind, prompt: e.parts.map((p) => p.text).join(""), answer: `${e.parts[e.wrong]?.text ?? ""} → ${e.fix || "（消す）"}（${e.right}）` };
   }

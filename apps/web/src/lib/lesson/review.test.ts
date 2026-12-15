@@ -3,7 +3,8 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { buildReview, HOMEWORK_MAX, HOMEWORK_MIN, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { NOTEBOOK } from "./notebook";
+import { buildReview, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -60,15 +61,16 @@ describe("pickReview", () => {
 });
 
 describe("buildReview", () => {
-  const review = (strength: "weak" | "mid" | "strong", seed = 1, gated = false) => {
+  // While kana are being learned (gated), one question per item; else Kappa's notebook.
+  const review = (strength: "weak" | "mid" | "strong", seed = 1, gated = true) => {
     const stability = { weak: 1, mid: 5, strong: 20 }[strength];
     const memory = new Map([...met].map((c) => mem(c, -1, stability)));
     return buildReview({ places: market, met, memory, now, seed, gated });
   };
 
-  it("asks one exercise per item, each testing that item, with a note for a mistake", () => {
+  it("while kana are learned: asks one exercise per item, each testing that item, with a note for a mistake", () => {
     const r = review("weak");
-    const main = r.exercises.filter((x) => x.kind !== "fix");
+    const main = r.exercises;
     expect(main.length).toBe(r.items.length);
     expect(main.length).toBeGreaterThanOrEqual(REVIEW_MIN);
     expect(main.length).toBeLessThanOrEqual(REVIEW_MAX);
@@ -78,7 +80,7 @@ describe("buildReview", () => {
     });
   });
 
-  it("recognition while weak, a choice to produce when middling, writing when strong", () => {
+  it("while kana are learned: recognition while weak, a choice to produce when middling, writing when strong", () => {
     const kinds = (strength: "weak" | "mid" | "strong") => {
       const out = new Map<string, Set<string>>();
       for (let seed = 1; seed <= 12; seed++) {
@@ -98,8 +100,9 @@ describe("buildReview", () => {
     expect([...mid.get("word")!].every((k) => ["fill", "choice:How do you read the highlighted word?", "truefalse", "choice:What does this mean?"].includes(k))).toBe(true);
     expect([...(mid.get("grammar") ?? [])].every((k) => ["fill", "build"].includes(k))).toBe(true);
     const strong = kinds("strong");
-    expect(strong.get("word")!.has("type")).toBe(true);
-    expect(strong.get("word")!.has("type:listen")).toBe(true);
+    // (writing is not asked while kana are learned: a strong word gets the middling questions, never the weak ones)
+    expect([...strong.get("word")!].some((k) => k.startsWith("type"))).toBe(false);
+    expect([...strong.get("word")!].some((k) => k === "listen" || k === "picture")).toBe(false);
     expect([...(strong.get("grammar") ?? [])].every((k) => ["build", "spot"].includes(k))).toBe(true);
   });
 
@@ -109,7 +112,7 @@ describe("buildReview", () => {
     expect(unmet.length).toBeGreaterThan(0);
     for (let seed = 1; seed <= 10; seed++) {
       for (const strength of ["weak", "mid", "strong"] as const) {
-        const r = review(strength, seed);
+        const r = review(strength, seed, seed % 2 === 0);
         const text = JSON.stringify(r.exercises);
         for (const w of unmet) if (w.label.length > 1 && !met.has(w.code)) expect(text.includes(`"${w.label}"`)).toBe(false);
         for (const s of r.sentences) expect(s.words.every((c) => met.has(c))).toBe(true);
@@ -117,15 +120,61 @@ describe("buildReview", () => {
     }
   });
 
-  it("ends with two or three sentences of Kappa's homework, each testing what its mistake is about", () => {
-    for (let seed = 1; seed <= 10; seed++) {
-      const r = review("weak", seed);
-      const hw = r.exercises.map((x, i) => ({ x, i })).filter(({ x }) => x.kind === "fix");
-      expect(hw.length).toBeGreaterThanOrEqual(HOMEWORK_MIN);
-      expect(hw.length).toBeLessThanOrEqual(HOMEWORK_MAX);
-      expect(r.exercises.slice(-hw.length).every((x) => x.kind === "fix")).toBe(true);
-      for (const { i } of hw) expect(r.tested[i].length).toBeGreaterThan(0);
+  it("is Kappa's notebook once every kana is read: homework, then translations, then essays, each page testing something", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = review((["weak", "mid", "strong"] as const)[seed % 3], seed, false);
+      const kinds = r.exercises.map((x) => (x.kind === "mark" ? x.page : x.kind));
+      expect(kinds.every((k) => k === "fix" || k === "translate" || k === "essay")).toBe(true);
+      expect(kinds.join(",")).toBe([...kinds].sort((a, b) => ["fix", "translate", "essay"].indexOf(a) - ["fix", "translate", "essay"].indexOf(b)).join(","));
+      expect(kinds.filter((k) => k === "fix").length).toBeGreaterThanOrEqual(NOTEBOOK.min.fix);
+      expect(kinds.filter((k) => k === "fix").length).toBeLessThanOrEqual(NOTEBOOK.max.fix);
+      expect(r.exercises.length).toBeLessThanOrEqual(NOTEBOOK.pages + NOTEBOOK.extra);
+      r.tested.forEach((t) => expect(t.length).toBeGreaterThan(0));
+      expect(r.notes.every((n) => n === null)).toBe(true);
+      // the items said to be reviewed are the ones the pages test
+      const tested = new Set(r.tested.flat());
+      for (const it of r.items) expect(tested.has(it.code)).toBe(true);
     }
+  });
+
+  it("covers today's items: most of them are tested by some page", () => {
+    let items = 0;
+    let picked = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = review("weak", seed, false);
+      items += r.items.length;
+      picked += Math.min(REVIEW_MAX, [...met].length);
+    }
+    expect(items / picked).toBeGreaterThan(0.6);
+  });
+
+  it("a translation or essay page: mistakes in tappable pieces, two corrections to pick from, the right text when put right", () => {
+    const all = new Set([...met, ...market.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])]);
+    let marks = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const memory = new Map([...all].map((c, i) => mem(c, -1 - ((i * 7 + seed * 13) % 11), 1 + (seed % 3) * 8)));
+      const r = buildReview({ places: market, met: all, memory, now, seed, gated: false });
+      for (const x of r.exercises) {
+        if (x.kind !== "mark") continue;
+        marks += 1;
+        if (x.page === "translate") expect(x.source).toBeTruthy();
+        expect(x.lines.length).toBeGreaterThan(0);
+        for (const l of x.lines) {
+          const shown = l.parts.map((p) => p.text).join("");
+          if (!l.mistake) {
+            expect(plain(shown)).toBe(plain(l.right));
+            continue;
+          }
+          expect(l.parts[l.mistake.wrong].tile).toBe(true);
+          expect(plain(shown)).not.toBe(plain(l.right));
+          expect(plain(l.parts.map((p, k) => (k === l.mistake!.wrong ? l.mistake!.fix : p.text)).join(""))).toBe(plain(l.right));
+          expect(l.mistake.options).toHaveLength(2);
+          expect(l.mistake.options).toContain(l.mistake.fix);
+          expect(l.mistake.why).toMatch(/[.!?]$/);
+        }
+      }
+    }
+    if (market.some((p) => p.content.translate?.length || p.content.essay?.length)) expect(marks).toBeGreaterThan(10);
   });
 
   it("each homework sentence is a written one the student can read, with three sentences to pick from and a reason", () => {

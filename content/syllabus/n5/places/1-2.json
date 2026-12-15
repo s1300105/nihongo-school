@@ -53,5 +53,21 @@
     ["私はかっぱ[さん]です。", "", "の", "I'm Kappa.", "さん goes on other people’s names, never on your own name."],
     ["[いいえ]、そうです。", "はい", "こんにちは", "Yes, that's right.", "そうです means “that’s right”, so it goes with はい, “yes”."],
     ["たぬきさん[です]。", "ですか", "かです", "Are you Tanuki?", "pair: ですか / です"]
+  ],
+  "translate": [
+    ["No, I'm Kitsune.", "[はい]、きつねです。", "いいえ", "そう", "pair: いいえ / はい"],
+    ["Are you Tengu?", "[きつね]さんですか。", "てんぐ", "たぬき", "The teacher wrote “Tengu”, so it is てんぐ."],
+    ["Hello. Is your name Tanuki?", "[はじめまして]。名前はたぬきですか。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."]
+  ],
+  "essay": [
+    {
+      "title": "A note to Kitsune",
+      "lines": [
+        ["こんにちは、きつねさん。", "Hello, Kitsune."],
+        ["はじめまして。", "Nice to meet you."],
+        ["名前はかっぱです。", "My name is Kappa."],
+        ["[たぬき]さん、よろしくおねがいします。", "きつね", "てんぐ", "Kitsune, nice to meet you.", "The note is to Kitsune, and Kappa says hello to きつねさん at the start, so it is きつね here too."]
+      ]
+    }
   ]
 }

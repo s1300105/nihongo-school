@@ -58,5 +58,22 @@
     ["私は[日本]です。", "日本人", "日本の", "I'm Japanese.", "pair: 日本人 / 日本"],
     ["私は先生[です]。", "じゃないです", "ですか", "I'm not a teacher.", "pair: じゃないです / です:is"],
     ["かっぱさん[の]先生です。", "は", "です", "Kappa is a teacher.", "pair: は / の"]
+  ],
+  "translate": [
+    ["Tengu is a teacher.", "てんぐさんは[学生]です。", "先生", "日本人", "The teacher wrote “teacher”, so it is 先生. 学生 is a student."],
+    ["My country is Japan.", "[先生]の国は日本です。", "私", "かっぱさん", "The teacher wrote “my country”, so it is 私の国. 先生の国 is the teacher’s country."],
+    ["Is Kitsune a student?", "きつねさんは学生[です]。", "ですか", "じゃないです", "pair: ですか / です"]
+  ],
+  "essay": [
+    {
+      "title": "Kappa from Japan",
+      "lines": [
+        ["はじめまして、かっぱです。", "Nice to meet you, I'm Kappa."],
+        ["私は日本人です。", "I'm Japanese."],
+        ["私の国は日本[じゃないです]。", "です", "ですか", "My country is Japan.", "The title says Kappa is from Japan, and he wrote that he is Japanese, so his country is Japan: 日本です."],
+        ["学生じゃないです。先生です。", "I'm not a student. I'm a teacher."],
+        ["よろしくおねがいします。", "Please treat me well."]
+      ]
+    }
   ]
 }

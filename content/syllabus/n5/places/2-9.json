@@ -99,5 +99,26 @@
       ["you", "はい。ありがとうございます。", "Say OK, and thank Tanuki.", ["ありがとうございます。", "はい、ありがとう。"], ["ごめんなさい。", "いいえ、高いです。"]],
       ["tanuki", "さようなら！", "Bye!"]
     ]
-  }
+  },
+  "translate": [
+    ["I drink milk.", "牛乳を[買います]。", "飲みます", "食べます", "The teacher wrote “drink”, so it is 飲みます; 買います means buy."],
+    ["What will you buy?", "何を[食べます]か。", "買います", "売ります", "The teacher wrote “buy”, so it is 買います; 食べます means eat."],
+    ["Where is my wallet?", "[お金]はどこですか。", "財布", "八百屋", "The teacher wrote “wallet”, so it is 財布; お金 is money."],
+    ["The greengrocer sells fruit too.", "八百屋は果物[を]売ります。", "も", "が", "The teacher wrote “fruit too”, so it is 果物も; も takes the place of を."]
+  ],
+  "essay": [
+    {"title": "Kappa buys three apples", "lines": [
+      ["私は買い物が大好きです。", "I love shopping."],
+      ["八百屋はおいしいりんごを売ります。", "The greengrocer sells delicious apples."],
+      ["りんごを三つ[売ります]。", "買います", "飲みます", "I buy three apples.", "The title says Kappa buys the apples; the greengrocer is the one who sells, so it is 買います."],
+      ["りんごは一つ百円です。", "Apples are 100 yen each."],
+      ["全部、[二百円]です。", "三百円", "三千円", "That's 300 yen in all.", "The title says three apples, and three at 100 yen each are 三百円 in all."]
+    ]},
+    {"title": "Kappa buys green tea", "lines": [
+      ["私はコーヒーが嫌いです。", "I don't like coffee."],
+      ["お茶が大好きです。", "I love green tea."],
+      ["たぬきさんの店はお茶とコーヒーを売ります。", "Tanuki's shop sells green tea and coffee."],
+      ["私は[コーヒー]を買います。", "お茶", "紅茶", "I buy green tea.", "The title says Kappa buys green tea, and he doesn't like coffee, so it is お茶."]
+    ]}
+  ]
 }

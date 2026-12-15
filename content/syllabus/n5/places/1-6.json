@@ -54,5 +54,20 @@
       ["you", "ありがとうございます。", "Thank Kappa.", ["ありがとう。"], ["さようなら。", "はい、そうです。"]],
       ["kappa", "いいえ。さようなら。", "No problem. Bye!"]
     ]
-  }
+  },
+  "translate": [
+    ["My number is ten.", "私の番号は[七]です。", "十", "九", "The teacher wrote “ten”, so it is 十. 七 is seven."],
+    ["Is Kitsune's number six?", "きつねさんの番号は六[です]。", "ですか", "じゃないです", "pair: ですか / です"],
+    ["Tengu's number is not seven.", "てんぐさんの番号は七[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"]
+  ],
+  "essay": [
+    {
+      "title": "Same number as Tanuki",
+      "lines": [
+        ["たぬきさんの番号は七です。", "Tanuki's number is seven."],
+        ["私の番号も[九]です。", "七", "十", "My number is seven too.", "The title says Kappa’s number is the same as Tanuki’s, and も means “too”, so it is 七, like Tanuki’s."],
+        ["きつねさんの番号は八です。", "Kitsune's number is eight."]
+      ]
+    }
+  ]
 }

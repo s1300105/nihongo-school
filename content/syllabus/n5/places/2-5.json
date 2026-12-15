@@ -79,5 +79,25 @@
   "homework": [
     ["私は魚[を]好きです。", "が", "の", "I like fish.", "pair: が:like / を:ask"],
     ["私は辛いカレーが[好き]です。", "嫌い", "大好き", "I don't like spicy curry.", "pair: 嫌い / 好き"]
+  ],
+  "translate": [
+    ["I love curry.", "カレーが[好き]です。", "大好き", "嫌い", "The teacher wrote “love”, so it is 大好き; 好き is only “like”."],
+    ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "とり肉", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
+    ["Do you like fish?", "魚が好き[です]。", "ですか", "じゃないです", "pair: ですか / です"],
+    ["Tanuki likes fish.", "[私]は魚が好きです。", "たぬきさん", "あなた", "The teacher wrote “Tanuki”, so it is たぬきさん; 私 is “I”."]
+  ],
+  "essay": [
+    {"title": "Kappa loves fish, not meat", "lines": [
+      ["私は魚が大好きです。", "I love fish."],
+      ["肉[も]嫌いです。", "は", "の", "I don't like meat.", "Kappa loves fish, so meat is the first thing he doesn't like: は, not も (too)."],
+      ["魚は安いです。", "Fish is cheap."],
+      ["たぬきさん、[肉]をください。", "魚", "とり肉", "Tanuki, fish, please.", "Kappa loves fish and doesn't like meat, so he asks for 魚."]
+    ]},
+    {"title": "Kappa doesn't like spicy food", "lines": [
+      ["これはたぬきさんのカレーです。", "This is Tanuki's curry."],
+      ["このカレーは辛いです。", "This curry is spicy."],
+      ["私は辛い食べ物が嫌いです。", "I don't like spicy food."],
+      ["このカレーが[大好き]です。", "嫌い", "好き", "I don't like this curry.", "This curry is spicy and Kappa doesn't like spicy food, so it is 嫌い."]
+    ]}
   ]
 }

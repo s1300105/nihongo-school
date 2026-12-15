@@ -18,7 +18,7 @@ const outline =
 const big = "h-14 px-7 text-lg";
 const soft = "inline-flex h-14 items-center justify-center rounded-2xl border-2 px-5 text-base font-black transition sm:text-[17px]";
 
-/** Day at Kappa's pond: the memory review, which ends with Kappa's homework; a minute of speed review beside it. */
+/** Day at Kappa's pond: the memory review, where the student corrects Kappa's notebook; a minute of speed review beside it. */
 function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>> }) {
   return (
     <section className={`${scene} bg-[#2d4a2f] shadow-[0_24px_48px_-32px_rgba(20,30,20,0.8)]`}>
@@ -43,7 +43,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
             </h1>
             {review.homework ? (
               <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
-                <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Ends with Kappa&apos;s homework
+                <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Correct Kappa&apos;s notebook
               </p>
             ) : null}
           </>
@@ -122,7 +122,7 @@ function CallScene({ calls }: { calls: CallEntry[] }) {
   );
 }
 
-/** Practice: two scenes — the review at Kappa's pond (with Kappa's homework at the end) and the newest phone call. */
+/** Practice: two scenes — the review at Kappa's pond (correcting Kappa's notebook) and the newest phone call. */
 export default async function PracticeHub() {
   const s = await requireSession();
   const [review, calls] = await Promise.all([reviewDue(s), listCalls(s)]);

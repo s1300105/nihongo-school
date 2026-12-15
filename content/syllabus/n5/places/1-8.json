@@ -46,5 +46,22 @@
   ],
   "homework": [
     ["友達は[外国]です。", "外国人", "大使館", "My friend is a foreigner.", "pair: 外国人 / 外国"]
+  ],
+  "translate": [
+    ["How old is Kitsune?", "きつねさんは[誰]ですか。", "いくつ", "何", "The teacher wrote “How old”, so it is いくつ. 誰 means “who”."],
+    ["My friend is from the embassy.", "友達は[外国]の人です。", "大使館", "日本", "The teacher wrote “from the embassy”, so it is 大使館. 外国の人 is a person from another country."],
+    ["I'm not an exchange student.", "私は留学生[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"]
+  ],
+  "essay": [
+    {
+      "title": "My friend from abroad",
+      "lines": [
+        ["私の友達はきつねさんです。", "My friend is Kitsune."],
+        ["きつねさんは留学生です。", "Kitsune is an exchange student."],
+        ["[日本人]です。", "外国人", "外国", "Kitsune is a foreigner.", "The title says Kitsune is from abroad, and Kitsune is an exchange student, so it is 外国人."],
+        ["十歳です。", "Kitsune is ten."],
+        ["私も十歳です。", "I'm ten too."]
+      ]
+    }
   ]
 }

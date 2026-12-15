@@ -82,6 +82,53 @@ def done():
     return finish(t, 0.75)
 
 
+def band(x, low, high):
+    """Keeps the part of a sound between two frequencies (a plain FFT mask, soft at the edges)."""
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / RATE)
+    mask = np.clip((f - low * 0.8) / (low * 0.4), 0, 1) * np.clip((high * 1.2 - f) / (high * 0.4), 0, 1)
+    return np.fft.irfft(spec * mask, len(x))
+
+
+def scribble():
+    """A pencil on paper, quick strokes (Kappa writing his homework)."""
+    rng = np.random.default_rng(7)
+    length = 1.5
+    t = np.arange(int(RATE * length)) / RATE
+    grit = band(rng.standard_normal(len(t)), 2500, 7000)
+    strokes = np.zeros_like(t)
+    at = 0.0
+    while at < length - 0.08:  # strokes of 60-140 ms with short lifts between
+        d = rng.uniform(0.06, 0.14)
+        i, j = int(at * RATE), int(min(length, at + d) * RATE)
+        strokes[i:j] = np.sin(np.linspace(0, np.pi, j - i)) ** 0.6 * rng.uniform(0.6, 1.0)
+        at += d + rng.uniform(0.015, 0.05)
+    fade = np.minimum(1, (length - t) / 0.25)
+    return finish(grit * strokes * fade, 0.35)
+
+
+def sparkle():
+    """A little twinkle (Kappa, very pleased with himself)."""
+    t = np.zeros(int(RATE * 0.9))
+    for i, f in enumerate([1568.0, 2093.0, 2637.0, 3136.0]):  # G6 C7 E7 G7
+        place(t, note(f, 0.7, BELL, 0.18), i * 0.045)
+    return finish(t, 0.4)
+
+
+def swish():
+    """Air moving: the notebook pushed toward the student."""
+    rng = np.random.default_rng(3)
+    length = 0.45
+    t = np.arange(int(RATE * length)) / RATE
+    out = np.zeros_like(t)
+    n = 6  # a rising sweep, made of overlapping bands
+    for k in range(n):
+        centre = 500 * (2.2 ** (k / (n - 1) * 2))
+        bump = np.exp(-(((t / length) - (0.25 + 0.5 * k / (n - 1))) ** 2) / 0.02)
+        out += band(rng.standard_normal(len(t)), centre * 0.7, centre * 1.4) * bump
+    return finish(out * np.sin(np.pi * t / length), 0.4)
+
+
 def write(name, x):
     os.makedirs(OUT, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
@@ -96,6 +143,6 @@ def write(name, x):
 
 
 if __name__ == "__main__":
-    for name, make in [("right", right), ("wrong", wrong), ("tap", tap), ("done", done)]:
+    for name, make in [("right", right), ("wrong", wrong), ("tap", tap), ("done", done), ("scribble", scribble), ("sparkle", sparkle), ("swish", swish)]:
         write(name, make())
     print("wrote", sorted(os.listdir(OUT)))

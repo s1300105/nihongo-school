@@ -1,6 +1,21 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { calmer, CHARACTER_IDS, CHARACTERS, KAPPA_ACTIONS, KAPPA_LOOP_MS, KAPPA_PROPERTY, YOKAI_ACTIONS } from "./mascot";
+import {
+  calmer,
+  CHARACTER_IDS,
+  CHARACTERS,
+  CLIP_MS,
+  clipMove,
+  clipsBetween,
+  clipUrl,
+  isClipped,
+  KAPPA_ACTIONS,
+  KAPPA_LOOP_MS,
+  KAPPA_PROPERTY,
+  type KappaClip,
+  SIDE_ACTIONS,
+  YOKAI_ACTIONS,
+} from "./mascot";
 
 // The animation file is made outside this repository; these are the names the app relies on.
 const riv = readFileSync(new URL("../../public/animations/kappa.riv", import.meta.url)).toString("latin1");
@@ -11,7 +26,7 @@ describe("kappa.riv", () => {
     expect(riv).toContain(KAPPA_PROPERTY);
   });
 
-  it.each(CHARACTER_IDS)("has the %s's artboard and state machine, and a still for it", (id) => {
+  it.each(CHARACTER_IDS.filter((id) => !isClipped(id)))("has the %s's artboard and state machine, and a still for it", (id) => {
     const c = CHARACTERS[id];
     expect(riv).toContain(c.artboard);
     expect(riv).toContain(c.machine);
@@ -20,6 +35,38 @@ describe("kappa.riv", () => {
 
   it("has every move the app can ask for", () => {
     for (const a of KAPPA_ACTIONS) expect(riv).toContain(a);
+  });
+});
+
+const exists = (path: string) => existsSync(new URL(`../../public${path}`, import.meta.url));
+
+describe("the kappa's clips", () => {
+  const joins: KappaClip[] = ["walk_in", "walk_out"];
+  it.each([
+    ["kappa", [...KAPPA_ACTIONS, ...joins]],
+    ["kappa-side", [...SIDE_ACTIONS, ...joins]],
+  ] as const)("has every clip of the %s as WebM and WebP, and a still", (id, clips) => {
+    for (const c of clips) for (const ext of ["webm", "webp"] as const) expect(exists(clipUrl(id, c, ext)), `${id} ${c}.${ext}`).toBe(true);
+    expect(CHARACTERS[id].still).toContain("/mascot/");
+    expect(exists(CHARACTERS[id].still)).toBe(true);
+  });
+
+  it("knows how long every clip lasts", () => {
+    for (const c of [...KAPPA_ACTIONS, "walk_in", "walk_out"] as const) expect(CLIP_MS[c]).toBeGreaterThan(0);
+  });
+
+  it("joins standing to the walk and back", () => {
+    expect(clipsBetween(null, "walk")).toEqual(["walk_in", "walk"]);
+    expect(clipsBetween("idle", "walk")).toEqual(["walk_in", "walk"]);
+    expect(clipsBetween("walk", "idle")).toEqual(["walk_out", "idle"]);
+    expect(clipsBetween("walk", "joy")).toEqual(["walk_out", "joy"]);
+    expect(clipsBetween("idle", "wave")).toEqual(["wave"]);
+  });
+
+  it("stands the side view still for a move it does not have", () => {
+    expect(clipMove("kappa-side", "wave")).toBe("idle");
+    expect(clipMove("kappa-side", "joy")).toBe("joy");
+    expect(clipMove("kappa", "wave")).toBe("wave");
   });
 });
 

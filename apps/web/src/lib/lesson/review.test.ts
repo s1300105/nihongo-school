@@ -128,7 +128,7 @@ describe("buildReview", () => {
     }
   });
 
-  it("each homework sentence is a written one the student can read, with one wrong piece and a two-card reason", () => {
+  it("each homework sentence is a written one the student can read, with one wrong piece and a reason to fill in", () => {
     const all = new Set([...met, ...market.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])]);
     const written = market.flatMap((p) => p.content.homework ?? []);
     expect(written.length).toBeGreaterThan(10);
@@ -148,14 +148,18 @@ describe("buildReview", () => {
           expect(plain(broken)).not.toBe(plain(x.right));
           expect(x.parts[x.wrong].tile).toBe(true);
           expect(plain(x.parts.map((p, k) => (k === x.wrong ? x.fix : p.text)).join(""))).toBe(plain(x.right));
-          // Four cards: two "because", two "so"; the answer is one of each, and the reason is them together.
-          expect(x.cards).toHaveLength(4);
-          expect(x.cards.filter((c) => c.half === "because")).toHaveLength(2);
-          const [b, so] = x.answer;
-          expect(x.cards[b].half).toBe("because");
-          expect(x.cards[so].half).toBe("so");
-          expect(x.cards[so].text.startsWith("so ")).toBe(true);
-          expect(x.why.toLowerCase()).toBe(`${x.cards[b].text}, ${x.cards[so].text}.`.toLowerCase());
+          // The reason: one or two blanks, each with the right choice among two or three; read with the right
+          // choices, it is the whole reason.
+          const blanks = x.reason.filter((p) => "options" in p);
+          expect(blanks.length).toBeGreaterThanOrEqual(1);
+          expect(blanks.length).toBeLessThanOrEqual(2);
+          for (const b of blanks) {
+            expect(b.options.length).toBeGreaterThanOrEqual(2);
+            expect(b.answer).toBeGreaterThanOrEqual(0);
+            expect(b.answer).toBeLessThan(b.options.length);
+          }
+          const read = x.reason.map((p) => ("text" in p ? p.text : p.options[p.answer])).join("");
+          expect(x.why.toLowerCase()).toBe(read.toLowerCase());
         }
       }
     }

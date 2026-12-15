@@ -17,11 +17,7 @@ describe("exerciseSummary", () => {
         parts: [{ text: "りんご", tile: true }, { text: "に", tile: true }, { text: "たべます", tile: true }],
         wrong: 1,
         fix: "を",
-        cards: [
-          { text: "りんご is what you eat", half: "because" },
-          { text: "so it takes を", half: "so" },
-        ],
-        answer: [0, 1],
+        reason: [{ text: "りんご is " }, { options: ["what you eat", "who eats"], answer: 0 }, { text: ", so it takes を." }],
         right: "りんごをたべます",
         en: "",
         say: "",

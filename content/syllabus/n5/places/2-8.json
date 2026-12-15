@@ -72,8 +72,8 @@
     ["How much is it all?", "1,000 yen", "500 yen", "100 yen"]
   ],
   "homework": [
-    ["お皿を二[本]ください。", "枚", "Two plates, please.", ["a plate is flat and thin", "a plate is long and thin"], ["so it's counted with 枚", "so it's counted with 本"]],
-    ["スプーンを三[枚]ください。", "本", "Three spoons, please.", ["a spoon is long and thin", "a spoon is flat and thin"], ["so it's counted with 本", "so it's counted with 枚"]],
-    ["このりんごは安いです[ね]。", "よ", "This apple is cheap, you know.", ["Kappa is telling the shopper something new", "Kappa wants the shopper to agree"], ["so it ends with よ", "so it ends with ね"]]
+    ["お皿を二[本]ください。", "枚", "Two plates, please.", "A plate is {flat and thin|long and thin}, so it's counted with {枚|本}."],
+    ["スプーンを三[枚]ください。", "本", "Three spoons, please.", "A spoon is {long and thin|flat and thin}, so it's counted with {本|枚}."],
+    ["このりんごは安いです[ね]。", "よ", "This apple is cheap, you know.", "Kappa is {telling the shopper something new|asking the shopper to agree}, so it ends with {よ|ね}."]
   ]
 }

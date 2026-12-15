@@ -65,6 +65,6 @@
     ["How much is it?", "300 yen", "100 yen", "3,000 yen"]
   ],
   "homework": [
-    ["お茶[も]お菓子をください。", "と", "Tea and sweets, please.", ["Kappa is joining two things: お茶 and お菓子", "Kappa means “tea as well”"], ["so と goes between them", "so も goes after お茶"]]
+    ["お茶[も]お菓子をください。", "と", "Tea and sweets, please.", "Kappa is {joining two things in a list|saying “tea as well”}, so と goes between お茶 and お菓子."]
   ]
 }

@@ -21,6 +21,12 @@ const PROUD = [
 ];
 const THANKS = ["Eh?! You're right… Thank you, teacher!", "Oh no, you found it! I'll remember that.", "Ah… so that's my mistake. Thanks!"];
 
+/** The colours of the blanks of a reason, first and second. */
+const BLANK = [
+  { badge: "bg-sky-500", fill: "bg-sky-100", ink: "text-sky-900", ring: "ring-sky-400", line: "border-sky-400" },
+  { badge: "bg-amber-500", fill: "bg-amber-100", ink: "text-amber-900", ring: "ring-amber-400", line: "border-amber-400" },
+];
+
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -73,8 +79,8 @@ function Hanamaru() {
 /**
  * Kappa's homework: Kappa writes a sentence (one mistake in it) and hands it in, sure it is perfect. The student
  * taps the mistake with a red pen (Kappa writes the right piece above it), then says why the right piece is right:
- * one "because" card and one "so" card out of four, which make one reason together. Right only when the first tap
- * found the mistake and both cards are right.
+ * fills the one or two blanks of the reason the right piece is right. Right only when the first tap found the
+ * mistake and every blank is right.
  */
 export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void }) {
   const show = useShow();
@@ -82,8 +88,8 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
   const [found, setFound] = useState(false);
   const [slips, setSlips] = useState<number[]>([]); // pieces tapped that were right all along
   const [shake, setShake] = useState<number | null>(null);
-  const [because, setBecause] = useState<number | null>(null);
-  const [so, setSo] = useState<number | null>(null);
+  const blanks = useMemo(() => x.reason.flatMap((p, i) => ("options" in p ? [{ at: i, options: p.options, answer: p.answer }] : [])), [x.reason]);
+  const [chosen, setChosen] = useState<(number | null)[]>(() => blanks.map(() => null));
   const shown = useMemo(() => x.parts.map((p) => [...show(p.text)]), [x.parts, show]);
   const total = shown.reduce((n, p) => n + p.length, 0);
   const [written, setWritten] = useState(0);
@@ -124,31 +130,31 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
     return () => clearTimeout(t);
   }, [shake]);
 
-  const [rb, rs] = x.answer;
+  const filled = chosen.every((c) => c !== null);
+  const blanksRight = blanks.every((b, k) => chosen[k] === b.answer);
   useEffect(() => {
-    onAnswer({ ready: phase === "check" && found && because !== null && so !== null, right: slips.length === 0 && because === rb && so === rs, correct: x.right });
-  }, [phase, found, slips.length, because, so, rb, rs, x.right, onAnswer]);
+    onAnswer({ ready: phase === "check" && found && filled, right: slips.length === 0 && blanksRight, correct: x.right });
+  }, [phase, found, filled, slips.length, blanksRight, x.right, onAnswer]);
   useEffect(() => {
     if (checked) speak(x.say);
   }, [checked, x.say]);
 
-  const pick = (i: number) => {
+  const choose = (k: number, o: number) => {
     if (checked) return;
-    const c = x.cards[i];
-    if (c.half === "because") setBecause((b) => (b === i ? null : i));
-    else setSo((v) => (v === i ? null : i));
+    setChosen((c) => c.map((v, j) => (j === k ? (v === o ? null : o) : v)));
     play("tap");
   };
-  // Keys 1–4 pick a card once the mistake is found.
+  // Number keys pick the choices in order (1, 2 for the first blank, then on), once the mistake is found.
   useEffect(() => {
     if (checked || !found) return;
+    const keys = blanks.flatMap((b, k) => b.options.map((_, o) => [k, o] as const));
     const onKey = (e: KeyboardEvent) => {
-      const n = Number(e.key);
-      if (n >= 1 && n <= x.cards.length) pick(n - 1);
+      const hit = keys[Number(e.key) - 1];
+      if (hit) choose(hit[0], hit[1]);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [checked, found, x.cards]);
+  }, [checked, found, blanks]);
 
   const tap = (i: number) => {
     if (found || checked) return;
@@ -167,7 +173,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
 
   const deleted = x.fix === "";
   const wrongText = x.parts[x.wrong].text;
-  const right = checked && slips.length === 0 && because === rb && so === rs;
+  const right = checked && slips.length === 0 && blanksRight;
   const kappa: { action: KappaAction; once?: boolean; then?: KappaAction; say: string; sub?: string } = checked
     ? right
       ? { action: "surprise", once: true, then: "nod", say: THANKS[line % THANKS.length] }
@@ -182,20 +188,23 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
           ? { action: "shake", once: true, then: "idle", say: "That part looks right to me!", sub: "Look again, teacher." }
           : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? "Can you check it, teacher?" : undefined };
 
-  /** A slot of the reason: the card put there, or a dashed space. */
-  const slot = (i: number | null, half: "because" | "so", rightIdx: number) => {
-    const c = i === null ? null : x.cards[i];
-    const tone = !checked ? (c ? "border-transparent bg-sky-50 text-sky-900 ring-2 ring-sky-300" : "border-dashed border-stone-300 bg-white/60 text-stone-400") : i === rightIdx ? "border-transparent bg-emerald-50 text-emerald-900 ring-2 ring-emerald-400" : "animate-shake border-transparent bg-rose-50 text-rose-800 ring-2 ring-rose-300";
+  /** A blank of the reason, inline in its sentence: its number while empty, then the choice put there. */
+  const slot = (k: number) => {
+    const b = blanks[k];
+    const c = chosen[k];
+    const tone = BLANK[k % BLANK.length];
+    const look = !checked
+      ? c === null
+        ? `border-b-2 border-dashed ${tone.line} text-stone-400`
+        : `${tone.fill} ${tone.ink}`
+      : c === b.answer
+        ? "bg-emerald-100 text-emerald-900"
+        : "animate-shake bg-rose-100 text-rose-800 line-through decoration-rose-400";
     return (
-      <button
-        type="button"
-        disabled={checked || i === null}
-        onClick={() => (half === "because" ? setBecause(null) : setSo(null))}
-        aria-label={c ? `Take back: ${c.text}` : half === "because" ? "The first half of the reason" : "The second half of the reason"}
-        className={`min-h-11 rounded-xl border-2 px-3 py-2 text-left text-[15px] leading-snug font-bold transition ${tone}`}
-      >
-        {c ? c.text : half === "because" ? "what is going on…" : "so…"}
-      </button>
+      <span key={`b${k}`} className={`mx-0.5 rounded-md px-1.5 py-0.5 font-extrabold [box-decoration-break:clone] ${look}`}>
+        <span className={`mr-1 inline-grid size-5 place-items-center rounded-full align-[0.1em] text-[11px] font-black text-white ${checked ? (c === b.answer ? "bg-emerald-500" : "bg-rose-400") : tone.badge}`}>{k + 1}</span>
+        {c === null ? "\u2003\u2003\u2003" : b.options[c]}
+      </span>
     );
   };
 
@@ -283,37 +292,51 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
           <p className="font-black text-stone-700">
             {deleted ? (
               <>
-                Why no <span className="jp text-rose-600">{show(wrongText)}</span>? Make the reason from two cards.
+                Why no <span className="jp text-rose-600">{show(wrongText)}</span>? Fill in the reason.
               </>
             ) : (
               <>
-                Why <span className="jp text-rose-600">{show(x.fix)}</span>? Make the reason from two cards.
+                Why <span className="jp text-rose-600">{show(x.fix)}</span>? Fill in the reason.
               </>
             )}
           </p>
-          {/* the reason, as it is being made: "<because>, <so>." */}
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 rounded-2xl bg-amber-50/70 px-3 py-3 ring-1 ring-amber-900/10">
-            {slot(because, "because", rb)}
-            <span className="text-lg font-black text-stone-400">,</span>
-            {slot(so, "so", rs)}
-            <span className="text-lg font-black text-stone-400">.</span>
-          </div>
+          {/* the reason, with its blanks in place */}
+          <p className="rounded-2xl bg-amber-50/70 px-4 py-3.5 text-[17px] leading-[2.1] font-semibold text-stone-700 ring-1 ring-amber-900/10">
+            {(() => {
+              let k = -1;
+              return x.reason.map((p, i) => {
+                if ("text" in p) return <span key={i}>{p.text}</span>;
+                k += 1;
+                return slot(k);
+              });
+            })()}
+          </p>
           {!checked ? (
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {x.cards.map((c, i) => {
-                const used = i === because || i === so;
+            <div className="space-y-2.5">
+              {blanks.map((b, k) => {
+                const tone = BLANK[k % BLANK.length];
                 return (
-                  <button
-                    key={c.text}
-                    type="button"
-                    onClick={() => pick(i)}
-                    aria-pressed={used}
-                    className={`rounded-2xl px-4 py-3 text-left text-[15px] leading-snug font-semibold transition ${i % 2 ? "rotate-[0.5deg]" : "-rotate-[0.5deg]"} ${
-                      used ? "bg-stone-100 text-stone-400 ring-1 ring-stone-200" : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
-                    }`}
-                  >
-                    {c.text}
-                  </button>
+                  <div key={k} className="flex items-start gap-2.5">
+                    <span className={`mt-2.5 grid size-6 shrink-0 place-items-center rounded-full text-xs font-black text-white ${tone.badge}`}>{k + 1}</span>
+                    <div className="flex flex-1 flex-wrap gap-2">
+                      {b.options.map((o, j) => {
+                        const on = chosen[k] === j;
+                        return (
+                          <button
+                            key={o}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => choose(k, j)}
+                            className={`rounded-xl px-3.5 py-2.5 text-left text-[15px] leading-snug font-bold transition ${
+                              on ? `${tone.fill} ${tone.ink} ring-2 ${tone.ring}` : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
+                            }`}
+                          >
+                            {o}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>

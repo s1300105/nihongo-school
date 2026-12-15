@@ -14,8 +14,9 @@
  *   homework:  [[kappa, fix, en, reason]]                                                          Kappa's homework (docs/ゲームと学び方.md)
  *              kappa: the sentence as Kappa writes it, the one mistake in brackets: "私[わ]かっぱです。"; fix: what goes in
  *              place of the brackets ("" when the bracketed piece should go); en: what Kappa wanted to say; reason: why the
- *              right answer is right, with one or two blanks to fill, the right choice first:
- *              "「あの大きい店」 is {the topic of the question|the one doing something}, so it takes は, which marks {the topic|who does it}."
+ *              right answer is right, with one or two blanks to fill, the right choice first; mostly what the right word
+ *              and Kappa's word are each for: "は marks {what you ask or talk about|who does something}, and が marks
+ *              {who does something|what you ask or talk about}."
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */

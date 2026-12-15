@@ -55,9 +55,9 @@
     ["What is Tanuki's name?", "Tanuki", "Kappa", "Kitsune"]
   ],
   "homework": [
-    ["こんばん[わ]、かっぱさん。", "は", "Good evening, Kappa.", "こんばんは is {a set greeting, like こんにちは|こんばん plus a new word}, so it ends {in は, read “wa”|in わ, as it sounds}."],
-    ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", "Kappa is {meeting Kitsune in the evening|going to bed now}, and おやすみなさい is only for {going to bed|meeting someone}."],
-    ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", "Kappa has {just met Tanuki in the morning|to leave Tanuki now}, and さようなら is for {saying goodbye|saying hello}."],
-    ["私[は]名前はかっぱです。", "の", "My name is Kappa.", "私 is {the owner of the name|a second topic}, so の joins 私 and 名前: “my name”."]
+    ["こんばん[わ]、かっぱさん。", "は", "Good evening, Kappa.", "The “wa” at the end of こんばんは is written は because {it is an old set greeting|it sounds like “ha”}."],
+    ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", "こんばんは is for {meeting someone in the evening|going to bed}, and おやすみなさい is for {going to bed|meeting someone in the evening}."],
+    ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", "おはよう is for {meeting someone in the morning|saying goodbye}, and さようなら is for {saying goodbye|meeting someone in the morning}."],
+    ["私[は]名前はかっぱです。", "の", "My name is Kappa.", "の is for {joining two words: “my name”|what you talk about}, and は is for {what you talk about|joining two words: “my name”}."]
   ]
 }

@@ -67,8 +67,8 @@
     ["How much are the mandarin oranges?", "50 yen", "100 yen", "500 yen"]
   ],
   "homework": [
-    ["りんごは[いくつ]ですか。", "いくら", "How much are the apples?", "Kappa is asking {the price|how many there are}, so it's {いくら, “how much”|いくつ, “how many”}."],
-    ["[万]円です。", "一万", "It's 10,000 yen.", "Unlike 百 and 千, 万 {never stands alone|works the same way}, so 10,000 is {一万|just 万}."],
-    ["りんごは[野菜]です。", "果物", "Apples are fruit.", "An apple is {sweet and grows on a tree|something you cook}, so it's {果物, “fruit”|野菜, “vegetable”}."]
+    ["りんごは[いくつ]ですか。", "いくら", "How much are the apples?", "いくら asks {the price|how many}, and いくつ asks {how many|the price}."],
+    ["[万]円です。", "一万", "It's 10,000 yen.", "You can say 百 and 千 alone, but 万 needs {一 before it: 一万|nothing before it}."],
+    ["りんごは[野菜]です。", "果物", "Apples are fruit.", "果物 means {fruit, like apples|vegetables}, and 野菜 means {vegetables|fruit, like apples}."]
   ]
 }

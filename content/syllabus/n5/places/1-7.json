@@ -43,8 +43,8 @@
     ["Who is your teacher?", "Kappa", "Tanuki", "Kitsune"]
   ],
   "homework": [
-    ["あなたは[何]ですか。", "誰", "Who are you?", "Kappa is asking about {a person|a thing}, so the question word is {誰, “who”|何, “what”}."],
-    ["あなたの名前は[誰]ですか。", "何", "What is your name?", "Kappa is asking for {a name, which is a thing|the person with the name}, so the question word is {何, “what”|誰, “who”}."],
-    ["日本[人]ですか。", "語", "Is it Japanese (the language)?", "Kappa is asking about {a language|a person}, so it takes {語, for languages|人, for people}."]
+    ["あなたは[何]ですか。", "誰", "Who are you?", "誰 asks about {people|things}, and 何 asks about {things|people}."],
+    ["あなたの名前は[誰]ですか。", "何", "What is your name?", "何 asks about {things, like a name|people}, and 誰 asks about {people|things, like a name}."],
+    ["日本[人]ですか。", "語", "Is it Japanese (the language)?", "日本語 means {the Japanese language|a Japanese person}, and 日本人 means {a Japanese person|the Japanese language}."]
   ]
 }

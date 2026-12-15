@@ -45,6 +45,6 @@
     ["How old is Kitsune?", "Ten", "Eight", "Nine"]
   ],
   "homework": [
-    ["友達は[外国]です。", "外国人", "My friend is a foreigner.", "The friend is {a person|a place}, and 外国 alone means {a foreign country|a foreign person}, so it needs 人."]
+    ["友達は[外国]です。", "外国人", "My friend is a foreigner.", "外国人 means {a person from another country|another country}, and 外国 means {another country|a person from another country}."]
   ]
 }

@@ -32,6 +32,7 @@ export default async function MemoryReviewPage() {
       glossary={review.glossary}
       gate={review.gate}
       notes={review.notes}
+      scene={{ image: "/scenes/village.jpg" }}
     />
   );
 }

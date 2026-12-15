@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider, Glossed } from "@/components/word-card";
+import { CALLER_LOOK } from "@/lib/caller-look";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import { saidRight, withNumbersRead } from "@/lib/lesson/kana";
@@ -56,6 +57,7 @@ export function CallScreen(props: {
 function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof CallScreen>[0]) {
   const router = useRouter();
   const who = CHARACTERS[call.from];
+  const look = CALLER_LOOK[call.from];
   const voice = voiceOfCaller(call.from);
   const turns = useMemo(() => call.lines.filter(isTurn), [call.lines]);
 
@@ -174,22 +176,23 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
 
   if (phase === "ringing" || phase === "dialing") {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-between bg-gradient-to-b from-[#134e3a] via-[#0f3a2c] to-[#0b2a20] px-6 pt-16 pb-12 text-white">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-sm font-extrabold tracking-[0.14em] text-emerald-200/80 uppercase">{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 ${look.bg} ${look.ink}`}>
+        <Glow />
+        <div className="relative flex flex-col items-center gap-2 text-center">
+          <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
           <h1 className="text-4xl font-black">{who.name}</h1>
-          <p className="max-w-xs font-bold text-emerald-100/80">{call.about}</p>
+          <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
         </div>
         <div className="relative flex size-56 items-center justify-center">
-          <span className="absolute inset-0 animate-ping rounded-full bg-emerald-300/15 [animation-duration:2.2s]" />
-          <span className="absolute inset-5 animate-ping rounded-full bg-emerald-300/15 [animation-delay:0.5s] [animation-duration:2.2s]" />
-          <span className="relative size-44 overflow-hidden rounded-full bg-[#effaf4] ring-4 ring-white/20">
+          <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s]" />
+          <span className="absolute inset-5 animate-ping rounded-full bg-white/50 [animation-delay:0.5s] [animation-duration:2.2s]" />
+          <span className="relative size-44 overflow-hidden rounded-full bg-white ring-4 ring-white shadow-[0_18px_36px_-20px_rgba(120,80,40,0.6)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
             <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
           </span>
         </div>
         {phase === "ringing" ? (
-          <div className="flex w-full max-w-xs items-start justify-between">
+          <div className="relative flex w-full max-w-xs items-start justify-between">
             <RoundButton label="Later" onClick={() => router.push(exitHref)} tone="red">
               <PhoneOff className="size-8" aria-hidden />
             </RoundButton>
@@ -198,9 +201,11 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
             </RoundButton>
           </div>
         ) : (
-          <RoundButton label="Cancel" onClick={() => router.push(exitHref)} tone="red">
-            <PhoneOff className="size-8" aria-hidden />
-          </RoundButton>
+          <div className="relative">
+            <RoundButton label="Cancel" onClick={() => router.push(exitHref)} tone="red">
+              <PhoneOff className="size-8" aria-hidden />
+            </RoundButton>
+          </div>
         )}
       </div>
     );
@@ -208,15 +213,16 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
 
   const turn = at >= 0 ? (call.lines[at] as Turn) : null;
   return (
-    <div className="flex h-dvh flex-col bg-gradient-to-b from-[#134e3a] via-[#0f3a2c] to-[#0b2a20] text-white">
-      <header className="mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5">
-        <span className="size-11 shrink-0 overflow-hidden rounded-full bg-[#effaf4]">
+    <div className={`relative flex h-dvh flex-col ${look.bg} ${look.ink}`}>
+      <Glow />
+      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5">
+        <span className="size-11 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
           <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-black">{who.name}</p>
-          <p className="text-sm font-bold text-emerald-200/80 tabular-nums">{phase === "ended" ? "Call ended" : clock(seconds)}</p>
+          <p className={`text-sm font-bold tabular-nums ${look.sub}`}>{phase === "ended" ? "Call ended" : clock(seconds)}</p>
         </div>
         <button
           type="button"
@@ -226,7 +232,7 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
           }}
           aria-pressed={english}
           aria-label="English subtitles"
-          className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition ${english ? "bg-white/15 text-white" : "bg-white/5 text-white/50"}`}
+          className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition ${english ? "bg-white text-stone-700 shadow-sm" : "bg-white/40 text-stone-400"}`}
         >
           <Languages className="size-4" aria-hidden /> EN
         </button>
@@ -249,6 +255,7 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
           voice={voice}
           place={place}
           action={said.every((s) => s.ok) ? "joy" : "wave"}
+          sub={look.sub}
         />
       ) : (
         <>
@@ -256,12 +263,17 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
-          <Transcript bubbles={bubbles} english={english} voice={voice} />
+          <Transcript bubbles={bubbles} english={english} voice={voice} sub={look.sub} />
           {turn ? <YourTurn key={at} line={turn} onAnswered={answered} /> : <div className="h-6 shrink-0" />}
         </>
       )}
     </div>
   );
+}
+
+/** A soft light behind the caller, over their color. */
+function Glow() {
+  return <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(255,255,255,0.85)_0,rgba(255,255,255,0)_260px)]" />;
 }
 
 /** The caller, moving: the kappa or one of the yokai (the moves they share). */
@@ -274,7 +286,7 @@ function Voice({ on }: { on: boolean }) {
   return (
     <span className={`flex h-4 items-end gap-1 transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden>
       {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="w-1.5 animate-pulse rounded-full bg-emerald-300" style={{ height: `${[8, 14, 10, 16][i]}px`, animationDelay: `${i * 0.15}s` }} />
+        <span key={i} className="w-1.5 animate-pulse rounded-full bg-[#22a565]/70" style={{ height: `${[8, 14, 10, 16][i]}px`, animationDelay: `${i * 0.15}s` }} />
       ))}
     </span>
   );
@@ -282,7 +294,7 @@ function Voice({ on }: { on: boolean }) {
 
 function RoundButton({ label, onClick, tone, wiggle = false, children }: { label: string; onClick: () => void; tone: "red" | "green"; wiggle?: boolean; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="flex flex-col items-center gap-2 font-bold text-white/90">
+    <button type="button" onClick={onClick} className="flex flex-col items-center gap-2 font-bold">
       <span
         className={`flex size-20 items-center justify-center rounded-full text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.6)] transition active:scale-95 ${
           tone === "red" ? "bg-rose-500 hover:bg-rose-600" : "bg-emerald-500 hover:bg-emerald-400"
@@ -296,14 +308,14 @@ function RoundButton({ label, onClick, tone, wiggle = false, children }: { label
 }
 
 /** What has been said so far: the caller's lines on the left (tap a word, or hear it again), yours on the right. */
-function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller> }) {
+function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller>; sub: string }) {
   const end = useRef<HTMLDivElement>(null);
   const show = useShow();
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); // (newer browsers return a promise: not a cleanup)
   }, [bubbles.length, english]);
   return (
-    <div className="mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
+    <div className="relative mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
       {bubbles.map((b, i) =>
         b.who === "them" ? (
           <div key={i} className="animate-rise flex items-start gap-2">
@@ -311,7 +323,7 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
               <Glossed text={b.ja} className="jp text-lg leading-snug" />
               {english ? <p className="text-sm font-semibold text-stone-500">{b.en}</p> : null}
             </div>
-            <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20">
+            <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
               <Volume2 className="size-4" aria-hidden />
             </button>
           </div>
@@ -320,7 +332,7 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
             <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
               <p className="jp text-lg leading-snug">{show(b.ja)}</p>
             </div>
-            {b.heard !== null && !b.ok ? <p className="jp text-xs font-bold text-white/60">You said: {b.heard || "…"}</p> : null}
+            {b.heard !== null && !b.ok ? <p className={`jp text-xs font-bold ${sub}`}>You said: {b.heard || "…"}</p> : null}
           </div>
         ),
       )}
@@ -419,7 +431,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   };
 
   return (
-    <div className="animate-rise shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-7 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)]">
+    <div className="animate-rise relative shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-7 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
       <div className="mx-auto max-w-xl space-y-4">
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
@@ -534,6 +546,7 @@ function Ended({
   voice,
   place,
   action,
+  sub,
 }: {
   call: BuiltCall;
   said: Said[];
@@ -545,20 +558,21 @@ function Ended({
   voice: ReturnType<typeof voiceOfCaller>;
   place: string;
   action: YokaiAction;
+  sub: string;
 }) {
   const show = useShow();
   const right = said.filter((s) => s.ok).length;
   const missed = said.filter((s) => !s.ok);
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
+    <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
       <div className="flex flex-col items-center pt-2 text-center">
         <CallerMascot who={call.from} action={action} size={140} />
         <h1 className="mt-1 text-3xl font-black">{right === said.length ? "Perfect call!" : "Call ended"}</h1>
-        <p className="font-bold text-emerald-100/80">
+        <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}
         </p>
       </div>
-      <div className="mt-5 space-y-3 rounded-3xl bg-white p-5 text-stone-800">
+      <div className="mt-5 space-y-3 rounded-3xl bg-white p-5 text-stone-800 shadow-[0_14px_30px_-22px_rgba(120,80,40,0.5)]">
         {missed.length ? (
           <>
             <p className="text-xs font-extrabold tracking-[0.14em] text-amber-700 uppercase">Next time, say</p>
@@ -592,7 +606,7 @@ function Ended({
       <div className="mt-auto pt-6">
         {error ? (
           <div className="space-y-3 text-center">
-            <p className="font-bold text-rose-200">{error}</p>
+            <p className="font-bold text-rose-600">{error}</p>
             <Link href={exitHref} className={`${btn.green} w-full`}>
               Back
             </Link>

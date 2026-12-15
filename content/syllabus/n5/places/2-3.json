@@ -71,6 +71,6 @@
   ],
   "homework": [
     ["パン[が]ください。", "を", "Bread, please.", "With ください, {the thing you ask for|the person you ask} takes を: パンをください."],
-    ["りんごを[三]ください。", "三つ", "Three apples, please.", "To count things, 三 needs {つ or 個: 三つ, 三個|nothing: 三 alone} after it: りんごを三つ."]
+    ["りんごを[三]ください。", "三つ", "Three apples, please.", "To count things, put {つ or 個 after 三|nothing after 三}: りんごを三つ, 三個."]
   ]
 }

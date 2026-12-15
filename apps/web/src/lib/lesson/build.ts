@@ -74,14 +74,15 @@ export type Exercise =
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   // `prompt` may be a sentence, with `mark` the word to find a picture for.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string }
-  // Kappa's homework: a sentence of Kappa's diary with one mistake. Tap the wrong piece (`parts[wrong]`), then pick
-  // what it should be (`options[answer]`); right only when both are right. `right` is the corrected sentence, `en`
-  // what Kappa wanted to say, `why` the explanation shown after checking.
+  // Kappa's homework: a sentence Kappa hands in, sure it is perfect, with one mistake. Tap the wrong piece
+  // (`parts[wrong]`), then pick the card that puts it right and says why (`cards[answer]`: the piece it should be,
+  // and the reason); right only when both are right. `right` is the corrected sentence, `en` what Kappa wanted to
+  // say, `why` the full explanation shown after checking.
   | {
       kind: "fix";
       parts: { text: string; tile: boolean }[];
       wrong: number;
-      options: string[];
+      cards: { text: string; why: string }[];
       answer: number;
       right: string;
       en: string;

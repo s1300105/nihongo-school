@@ -13,16 +13,22 @@
  *   ...
  *   clip?.stop();
  *
- * Pick the width from how big the kappa is drawn: the smallest of 240 / 480 / 960 that is at least
- * `size * devicePixelRatio` (size = the CSS width of the 480 x 390 box), e.g. `pickWidth(size)`.
+ * Pick the width from how big the kappa is drawn (size = the CSS width of the 480 x 390 box), e.g. `pickWidth(size)`:
+ * the smallest of 240 / 480 / 960 that covers `size` at a density of at most 1.5 pixels per CSS pixel, drawn
+ * up to 1.25 times larger. The kappa is a soft render, so the sharper files of a 3x phone screen are not
+ * worth their size: a 92 px kappa takes the 240 file, the 340 px landing kappa the 480 file.
  */
 
 import type { ClipWidth } from "./mascot";
 
 export type StackedWidth = ClipWidth;
 
-export const pickWidth = (cssWidth: number, dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1): StackedWidth =>
-  cssWidth * dpr <= 240 ? 240 : cssWidth * dpr <= 480 ? 480 : 960;
+const MAX_DENSITY = 1.5;
+const UPSCALE = 1.25;
+export const pickWidth = (cssWidth: number, dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1): StackedWidth => {
+  const need = (cssWidth * Math.min(dpr, MAX_DENSITY)) / UPSCALE;
+  return need <= 240 ? 240 : need <= 480 ? 480 : 960;
+};
 
 export type StackedOptions = {
   /** Repeat (idle, walk, think, sleep) or play once and hold the last frame (everything else). */
@@ -174,8 +180,30 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
   video.addEventListener("ended", ended);
   const lost = () => stopped || options.onBlocked?.();
   canvas.addEventListener("webglcontextlost", lost);
-  // A play cut short by stop() is not a refusal.
-  video.play().then(next, () => stopped || options.onBlocked?.());
+
+  // Out of sight (scrolled away, or another tab) the clip pauses, so it neither decodes nor draws.
+  let inView = true;
+  let held = false;
+  const sync = () => {
+    if (stopped) return;
+    const show = inView && !document.hidden;
+    if (!show && !video.paused) {
+      held = true;
+      video.pause();
+    } else if (show && held) {
+      held = false;
+      if (!video.ended) video.play().catch(() => undefined);
+    }
+  };
+  const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((entries) => {
+    inView = entries[entries.length - 1].isIntersecting;
+    sync();
+  });
+  observer?.observe(container);
+  document.addEventListener("visibilitychange", sync);
+
+  // A play cut short by stop(), or paused because the clip went out of sight, is not a refusal.
+  video.play().then(next, () => stopped || held || options.onBlocked?.());
 
   return {
     video,
@@ -186,6 +214,8 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
       else cancelAnimationFrame(frameRequest);
       video.removeEventListener("ended", ended);
       canvas.removeEventListener("webglcontextlost", lost);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       video.pause();
       video.removeAttribute("src");
       video.load();

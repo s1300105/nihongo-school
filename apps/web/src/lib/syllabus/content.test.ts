@@ -28,20 +28,27 @@ describe("N5 place content", async () => {
     const { explanations } = notesFor("n5");
     for (const [k, e] of Object.entries(explanations)) {
       expect(e.verb && e.use && /^\d+-\d+$/.test(e.from), `explanations.json ${k}`).toBeTruthy();
-      expect(e.use.length, `explanations.json ${k} is too long for a choice`).toBeLessThanOrEqual(45);
+      expect(e.use.length, `explanations.json ${k} is too long`).toBeLessThanOrEqual(45);
     }
     expect(expandReason("pair: の / は", explanations).reason).toBe(
-      `の ${explanations["の"].verb} {${explanations["の"].use}|${explanations["は"].use}}, and は ${explanations["は"].verb} {${explanations["は"].use}|${explanations["の"].use}}.`,
+      `の ${explanations["の"].verb} ${explanations["の"].use}, and は ${explanations["は"].verb} ${explanations["は"].use}.`,
     );
     expect(expandReason("pair: の / ないもの", explanations).error).toBeTruthy();
     expect(expandReason("pair: の / 何", explanations).error).toMatch(/動詞/);
-    expect(expandReason("X is {a|b}.", explanations)).toEqual({ reason: "X is {a|b}." });
+    expect(expandReason("X is a.", explanations)).toEqual({ reason: "X is a." });
     // a sense taught later may not be used yet
     const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
     const place = places.find((p) => p.town === town && p.number === number)!;
-    const early = { ...file, homework: [["パン[が]ください。", "を", "Bread, please.", "pair: を / が:like"] as [string, string, string, string]] };
+    const early = { ...file, homework: [["パン[が]ください。", "を", "の", "Bread, please.", "pair: を / が:like"] as [string, string, string, string, string]] };
     const { errors } = await buildPlace(place, early, tag!, { explanations });
     expect(errors.some((e) => e.includes("2-5 で教える"))).toBe(true);
+    // the third choice must be another correction, and use only words taught so far
+    const sameAlt = { ...file, homework: [["パン[が]ください。", "を", "を", "Bread, please.", "With ください, the thing you ask for takes を."] as [string, string, string, string, string]] };
+    expect((await buildPlace(place, sameAlt, tag!, { explanations })).errors.some((e) => e.includes("違う直し"))).toBe(true);
+    const lateAlt = { ...file, homework: [["パン[が]ください。", "を", "電車", "Bread, please.", "With ください, the thing you ask for takes を."] as [string, string, string, string, string]] };
+    expect((await buildPlace(place, lateAlt, tag!, { explanations })).errors.some((e) => e.includes("違う直しの文に未習の語"))).toBe(true);
+    const blanks = { ...file, homework: [["パン[が]ください。", "を", "の", "Bread, please.", "It takes {を|が}."] as [string, string, string, string, string]] };
+    expect((await buildPlace(place, blanks, tag!, { explanations })).errors.some((e) => e.includes("ふつうの文"))).toBe(true);
   }, 60000);
   it("has a phone call at every third place", () => {
     for (const [town, number, file] of files) expect(!!file.call, `${town}-${number}`).toBe(number % 3 === 0);

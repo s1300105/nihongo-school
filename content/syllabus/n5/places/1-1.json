@@ -38,7 +38,7 @@
     ["What do you both say at the end?", "Nice to meet you", "Good night", "Thank you"]
   ],
   "homework": [
-    ["私[わ]かっぱです。", "は", "I'm Kappa.", "When は comes after what you talk about, it is read {“wa”|“ha”}: 私はかっぱです."],
-    ["こんにち[わ]、私はたぬきです。", "は", "Hello, I'm Tanuki.", "The “wa” in こんにちは is written は because {it began as the same は as in 私は|it sounds like “ha”}."]
+    ["私[わ]かっぱです。", "は", "の", "I'm Kappa.", "When は comes after what you talk about, it is read “wa”: 私はかっぱです."],
+    ["[こんにちわ]、私はたぬきです。", "こんにちは", "こんちには", "Hello, I'm Tanuki.", "The “wa” in こんにちは is written は because it began as the same は as in 私は."]
   ]
 }

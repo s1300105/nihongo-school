@@ -160,7 +160,8 @@ export function buildReview(input: ReviewInput): BuiltReview {
       const m = input.memory.get(it.code);
       return [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, m?.lapses ?? 0)] as const;
     }));
-    const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, rand, count: HOMEWORK_MAX });
+    const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
+    const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, strong, rand, count: HOMEWORK_MAX });
     if (hw.length >= HOMEWORK_MIN)
       for (const h of hw) {
         exercises.push(h.x);
@@ -227,7 +228,8 @@ export function buildHomework(input: ReviewInput) {
         return [c, ({ weak: 3, mid: 2, strong: 1 } as const)[strengthOf(m ?? null)] + Math.min(3, m?.lapses ?? 0) + (due ? 1 : 0)] as const;
       }),
   );
-  const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, rand, count: HOMEWORK_SOLO });
+  const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
+  const hw = makeHomework({ items: readableHomework(input.places, input.met), weak, strong, rand, count: HOMEWORK_SOLO });
   if (hw.length < HOMEWORK_MIN) return empty;
   return { exercises: hw.map((h) => h.x as Exercise), tested: hw.map((h) => h.codes), notes: hw.map(() => null) };
 }

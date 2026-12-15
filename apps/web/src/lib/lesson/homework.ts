@@ -1,8 +1,9 @@
 /**
  * Kappa's homework (docs/ゲームと学び方.md): sentences Kappa hands in, sure each is perfect, each with one mistake
  * a learner really makes. They are written by hand in the place files ("homework", checked by
- * lib/syllabus/content.ts), with the reason the right answer is right as a sentence with one or two blanks, each with
- * a wrong choice beside the right one. The student taps the mistake, then fills the blanks.
+ * lib/syllabus/content.ts), with another wrong way to correct it and why the right answer is right. The student picks
+ * the right sentence among three: the right one, the other wrong correction, and Kappa's own. For items the student
+ * knows well, the student first marks the sentence right or wrong (Kappa now and then hands in the right one).
  *
  * Only sentences the student can read are given (every word met, and some known form of every grammar point), the
  * ones about the student's weak items first.
@@ -29,18 +30,23 @@ export function readableHomework(places: readonly PlaceData[], met: ReadonlySet<
   return out;
 }
 
-/** One homework sentence as an exercise: each blank's choices shuffled. */
-export function fixOf(h: BuiltHomework, rand: () => number): FixExercise {
+/** How often Kappa hands in the right sentence, when the student marks it right or wrong first. */
+export const HANDED_RIGHT = 0.4;
+
+/**
+ * One homework sentence as an exercise: the three sentences to pick from, shuffled. With `grade`, the student marks
+ * the handed-in sentence first; Kappa hands in the right one now and then.
+ */
+export function fixOf(h: BuiltHomework, rand: () => number, grade = false): FixExercise {
+  const options = shuffle([{ piece: h.fix }, { piece: h.alt }, { piece: h.parts[h.wrong].text, asIs: true }], rand);
   return {
     kind: "fix",
     parts: h.parts,
     wrong: h.wrong,
     fix: h.fix,
-    reason: h.reason.map((p) => {
-      if ("text" in p) return { text: p.text };
-      const options = shuffle(p.options, rand);
-      return { options, answer: options.indexOf(p.options[0]) };
-    }),
+    options,
+    answer: options.findIndex((o) => !o.asIs && o.piece === h.fix),
+    ...(grade ? { grade: { handedRight: rand() < HANDED_RIGHT } } : {}),
     right: h.ja,
     en: h.en,
     say: h.ja,
@@ -51,13 +57,15 @@ export function fixOf(h: BuiltHomework, rand: () => number): FixExercise {
 export type HomeworkInput = {
   items: BuiltHomework[]; // the homework sentences the student can read
   weak: Map<string, number>; // items and how weak each is (higher: weaker)
+  strong?: ReadonlySet<string>; // items the student knows well: a sentence whose mistake is about these is marked right or wrong first
   rand: () => number;
   count?: number;
 };
 
 /**
  * The homework: up to `count` (3) sentences, mostly the ones whose mistake is about the weakest items (an item the
- * sentence only uses counts a little), with some luck; never the same correction twice.
+ * sentence only uses counts a little), with some luck; never the same correction twice. A sentence whose mistake is
+ * only about items the student knows well is marked right or wrong first.
  */
 export function makeHomework(input: HomeworkInput): Made[] {
   const { rand, weak } = input;
@@ -74,7 +82,7 @@ export function makeHomework(input: HomeworkInput): Made[] {
     const key = `${h.parts[h.wrong].text}→${h.fix}`;
     if (fixes.has(key)) continue;
     fixes.add(key);
-    out.push({ x: fixOf(h, rand), codes: h.codes });
+    out.push({ x: fixOf(h, rand, !!input.strong && h.codes.length > 0 && h.codes.every((c) => input.strong!.has(c))), codes: h.codes });
   }
   return out;
 }

@@ -77,7 +77,7 @@
     ["What is the curry like?", "Spicy, with meat", "Sweet, with fish", "Cheap, with fish"]
   ],
   "homework": [
-    ["私は魚[を]好きです。", "が", "I like fish.", "pair: が:like / を:ask"],
-    ["私は辛いカレーが[好き]です。", "嫌い", "I don't like spicy curry.", "pair: 嫌い / 好き"]
+    ["私は魚[を]好きです。", "が", "の", "I like fish.", "pair: が:like / を:ask"],
+    ["私は辛いカレーが[好き]です。", "嫌い", "大好き", "I don't like spicy curry.", "pair: 嫌い / 好き"]
   ]
 }

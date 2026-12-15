@@ -43,8 +43,8 @@
     ["Who is your teacher?", "Kappa", "Tanuki", "Kitsune"]
   ],
   "homework": [
-    ["先生は[何]ですか。", "誰", "Who is the teacher?", "pair: 誰 / 何"],
-    ["あなたの名前は[誰]ですか。", "何", "What is your name?", "pair: 何 / 誰"],
-    ["日本[人]ですか。", "語", "Is it Japanese (the language)?", "pair: 日本語 / 日本人"]
+    ["先生は[何]ですか。", "誰", "あなた", "Who is the teacher?", "pair: 誰 / 何"],
+    ["あなたの名前は[誰]ですか。", "何", "あなた", "What is your name?", "pair: 何 / 誰"],
+    ["日本[人]ですか。", "語", "", "Is it Japanese (the language)?", "pair: 日本語 / 日本人"]
   ]
 }

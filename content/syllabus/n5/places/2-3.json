@@ -70,7 +70,7 @@
     ["What else do you buy?", "Two mandarin oranges", "Three mandarin oranges", "Bread"]
   ],
   "homework": [
-    ["パン[が]ください。", "を", "Bread, please.", "を marks {the thing you ask for|who does something}, and が marks {who does something|the thing you ask for}."],
-    ["りんごを[三]ください。", "三つ", "Three apples, please.", "三つ is {for counting things|just the number 3}, and 三 is {just the number 3|for counting things}."]
+    ["パン[が]ください。", "を", "Bread, please.", "With ください, {the thing you ask for|the person you ask} takes を: パンをください."],
+    ["りんごを[三]ください。", "三つ", "Three apples, please.", "To count things, 三 needs {つ or 個: 三つ, 三個|nothing: 三 alone} after it: りんごを三つ."]
   ]
 }

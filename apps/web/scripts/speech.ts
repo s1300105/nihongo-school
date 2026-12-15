@@ -148,12 +148,12 @@ async function main() {
   const { tag, places } = await offlineTagger(RANK);
   const pictures = pictureCodes();
   const categories = wordCategories(RANK);
-  const { notes, grammarNotes } = notesFor(RANK);
+  const { notes, grammarNotes, explanations } = notesFor(RANK);
   const built: BuiltPlace[] = [];
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number);
     if (!place) continue;
-    const { errors, built: b } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, kanaBefore: kanaBefore(places, place.seq) });
+    const { errors, built: b } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
     if (errors.length) throw new Error(`${town}-${number} has problems; run scripts/syllabus-content.ts`);
     built.push(b);
   }

@@ -65,6 +65,6 @@
     ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"]
   ],
   "homework": [
-    ["[ごめんなさい]、名前は何ですか。", "すみません", "Excuse me, what is your name?", "すみません is for {getting someone's attention|saying sorry}, and ごめんなさい is for {saying sorry|getting someone's attention}."]
+    ["[ごめんなさい]、名前は何ですか。", "すみません", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for {getting someone’s attention|saying sorry to a friend}."]
   ]
 }

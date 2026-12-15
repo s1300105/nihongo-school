@@ -10,6 +10,12 @@ const config: NextConfig = {
         source: "/world/:region/:file([a-z0-9-]+\\.[0-9a-f]{8}\\.glb)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // The kappa's clips keep their names when they are made again, so not for good: an hour, then the browser
+        // shows what it has and checks for a newer one in the background (no round trip before the kappa moves).
+        source: "/animations/mascot/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=2592000" }],
+      },
     ];
   },
 };

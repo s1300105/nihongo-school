@@ -9,7 +9,7 @@
  * Framework-free: the app's <Clip> can call it from an effect and call `stop()` in the cleanup.
  *
  *   const clip = playStacked(box, "/animations/mascot/kappa_joy.240.mp4", { loop: false, onEnded, onFirstFrame });
- *   if (!clip) showTheStill();          // no WebGL: keep the still picture
+ *   if (!clip) showTheStill();          // no WebGL, or only software WebGL: keep the still picture
  *   ...
  *   clip?.stop();
  *
@@ -17,7 +17,9 @@
  * `size * devicePixelRatio` (size = the CSS width of the 480 x 390 box), e.g. `pickWidth(size)`.
  */
 
-export type StackedWidth = 240 | 480 | 960;
+import type { ClipWidth } from "./mascot";
+
+export type StackedWidth = ClipWidth;
 
 export const pickWidth = (cssWidth: number, dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1): StackedWidth =>
   cssWidth * dpr <= 240 ? 240 : cssWidth * dpr <= 480 ? 480 : 960;
@@ -29,7 +31,10 @@ export type StackedOptions = {
   onEnded?: () => void;
   /** The first frame is on the canvas: the moment to hide the still or the clip underneath. */
   onFirstFrame?: () => void;
-  /** The browser refused to play (for example iOS in Low Power Mode): keep the still picture. */
+  /**
+   * The browser refused to play (for example iOS in Low Power Mode), or took the canvas's WebGL away (too many
+   * on the page, or the GPU was reset): keep the still picture.
+   */
   onBlocked?: () => void;
 };
 
@@ -48,10 +53,40 @@ void main() {
   gl_FragColor = vec4(min(c, vec3(a)), a);
 }`;
 
+/**
+ * Software WebGL (SwiftShader, llvmpipe, Microsoft's basic renderer) copies and shades every frame on the CPU:
+ * measured in headless Chromium, a 480-wide clip took about a third of the main thread. There the still is better.
+ */
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+function softwareRenderer(gl: WebGLRenderingContext): boolean {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  return typeof name === "string" && SOFTWARE.test(name);
+}
+
+let supported: boolean | undefined;
+/** Whether clips can play here at all (WebGL on a GPU). Asked once; the test context is given back at once. */
+export function stackedSupported(): boolean {
+  if (supported === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    supported = !!gl && !softwareRenderer(gl);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return supported;
+}
+
 export function playStacked(container: HTMLElement, src: string, options: StackedOptions = {}): StackedClip | null {
   const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
-  if (!gl) return null;
+  // failIfMajorPerformanceCaveat: no WebGL when the browser would draw it on the CPU (no GPU, or a blocked one).
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    failIfMajorPerformanceCaveat: true,
+  });
+  if (!gl || softwareRenderer(gl)) return null;
 
   const fill = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
   canvas.style.cssText = fill;
@@ -96,9 +131,12 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
   let frameRequest = 0;
   const hasFrameCallback = "requestVideoFrameCallback" in video;
 
+  let drawnAt = -1;
   const draw = () => {
     if (stopped) return;
-    if (video.readyState >= 2 && video.videoWidth) {
+    // Without requestVideoFrameCallback this runs every screen frame: copy only frames that are new.
+    if (video.readyState >= 2 && video.videoWidth && video.currentTime !== drawnAt) {
+      drawnAt = video.currentTime;
       const w = video.videoWidth;
       const h = video.videoHeight / 2;
       if (canvas.width !== w || canvas.height !== h) {
@@ -125,6 +163,7 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
   };
 
   const ended = () => {
+    if (stopped) return;
     // A once-only clip holds its last frame (standing): draw it one more time, then report.
     if (!video.loop) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
@@ -133,7 +172,10 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
     options.onEnded?.();
   };
   video.addEventListener("ended", ended);
-  video.play().then(next, () => options.onBlocked?.());
+  const lost = () => stopped || options.onBlocked?.();
+  canvas.addEventListener("webglcontextlost", lost);
+  // A play cut short by stop() is not a refusal.
+  video.play().then(next, () => stopped || options.onBlocked?.());
 
   return {
     video,
@@ -143,6 +185,7 @@ export function playStacked(container: HTMLElement, src: string, options: Stacke
       if (hasFrameCallback) video.cancelVideoFrameCallback(frameRequest);
       else cancelAnimationFrame(frameRequest);
       video.removeEventListener("ended", ended);
+      canvas.removeEventListener("webglcontextlost", lost);
       video.pause();
       video.removeAttribute("src");
       video.load();

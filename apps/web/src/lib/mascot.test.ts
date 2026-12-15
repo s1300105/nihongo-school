@@ -4,7 +4,7 @@ import {
   calmer,
   CHARACTER_IDS,
   CHARACTERS,
-  CLIP_MS,
+  CLIP_WIDTHS,
   clipMove,
   clipsBetween,
   clipUrl,
@@ -16,6 +16,7 @@ import {
   SIDE_ACTIONS,
   YOKAI_ACTIONS,
 } from "./mascot";
+import { pickWidth } from "./stacked-alpha";
 
 // The animation file is made outside this repository; these are the names the app relies on.
 const riv = readFileSync(new URL("../../public/animations/kappa.riv", import.meta.url)).toString("latin1");
@@ -45,14 +46,17 @@ describe("the kappa's clips", () => {
   it.each([
     ["kappa", [...KAPPA_ACTIONS, ...joins]],
     ["kappa-side", [...SIDE_ACTIONS, ...joins]],
-  ] as const)("has every clip of the %s as WebM and WebP, and a still", (id, clips) => {
-    for (const c of clips) for (const ext of ["webm", "webp"] as const) expect(exists(clipUrl(id, c, ext)), `${id} ${c}.${ext}`).toBe(true);
+  ] as const)("has every clip of the %s at every width, and a still", (id, clips) => {
+    for (const c of clips) for (const w of CLIP_WIDTHS) expect(exists(clipUrl(id, c, w)), `${id} ${c}.${w}`).toBe(true);
     expect(CHARACTERS[id].still).toContain("/mascot/");
     expect(exists(CHARACTERS[id].still)).toBe(true);
   });
 
-  it("knows how long every clip lasts", () => {
-    for (const c of [...KAPPA_ACTIONS, "walk_in", "walk_out"] as const) expect(CLIP_MS[c]).toBeGreaterThan(0);
+  it("picks the smallest width that is sharp on the screen", () => {
+    expect(pickWidth(96, 2)).toBe(240);
+    expect(pickWidth(96, 3)).toBe(480);
+    expect(pickWidth(240, 1)).toBe(240);
+    expect(pickWidth(340, 2)).toBe(960);
   });
 
   it("joins standing to the walk and back", () => {

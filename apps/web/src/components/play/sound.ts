@@ -42,8 +42,11 @@ const FILES = {
   scribble: "/sounds/scribble.mp3", // Kappa's homework: a pencil, the notebook handed over, Kappa pleased with himself
   swish: "/sounds/swish.mp3",
   sparkle: "/sounds/sparkle.mp3",
+  ring: "/sounds/ring.mp3", // phone calls: one ring, the line opening, hanging up
+  connect: "/sounds/connect.mp3",
+  hangup: "/sounds/hangup.mp3",
 } as const;
-const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35, scribble: 0.5, swish: 0.5, sparkle: 0.45 } as const;
+const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35, scribble: 0.5, swish: 0.5, sparkle: 0.45, ring: 0.5, connect: 0.5, hangup: 0.5 } as const;
 type Kind = keyof typeof FILES;
 const loaded = new Map<Kind, HTMLAudioElement>();
 function sample(kind: Kind) {
@@ -73,6 +76,14 @@ function synth(kind: Kind) {
     tone(660, 0, 0.05, "triangle", 0.05);
   } else if (kind === "sparkle") {
     [1568, 2093, 2637].forEach((f, i) => tone(f, i * 0.05, 0.2, "sine", 0.04));
+  } else if (kind === "ring") {
+    [1318, 1568, 2093, 1568].forEach((f, i) => tone(f, i * 0.1, 0.2, "triangle", 0.06));
+  } else if (kind === "connect") {
+    tone(880, 0, 0.15, "triangle", 0.06);
+    tone(1318, 0.09, 0.2, "triangle", 0.06);
+  } else if (kind === "hangup") {
+    tone(1046, 0, 0.15, "triangle", 0.06);
+    tone(659, 0.14, 0.25, "triangle", 0.06);
   } else if (kind === "scribble") {
     // no tone sounds like a pencil: stay quiet
   } else {
@@ -183,9 +194,14 @@ export function speak(text: string, slow = false, voice: Voice = "nanami", spoke
   return true;
 }
 
-/** Reads one line and resolves when it has finished (the recording, or the browser's voice). */
+/** Reads one line and resolves when it has finished (the recording, or the browser's voice), or when it has taken
+ * far longer than such a line could: a browser voice that never says it has ended must not hold the scene or call. */
 function speakAndWait(text: string, voice: Voice): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
+  const limit = Math.min(MAX_SPEAK_MS, 3000 + text.length * 350);
+  return Promise.race([speakAndWaitOnce(text, voice), new Promise<void>((done) => setTimeout(done, limit))]);
+}
+function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
   const viaBrowser = () =>
     new Promise<void>((done) => {
       if (!("speechSynthesis" in window)) return done();

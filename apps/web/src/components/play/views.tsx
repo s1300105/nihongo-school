@@ -962,7 +962,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   );
 }
 
-type Recognizer = {
+export type Recognizer = {
   lang: string;
   interimResults: boolean;
   maxAlternatives: number;
@@ -972,7 +972,7 @@ type Recognizer = {
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
 };
-const recognizerClass = () =>
+export const recognizerClass = () =>
   typeof window === "undefined"
     ? undefined
     : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??

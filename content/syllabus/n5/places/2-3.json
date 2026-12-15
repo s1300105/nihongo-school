@@ -72,5 +72,23 @@
   "homework": [
     ["パン[が]ください。", "を", "Bread, please.", "With ください, {the thing you ask for|the person you ask} takes を: パンをください."],
     ["りんごを[三]ください。", "三つ", "Three apples, please.", "To count things, put {つ or 個 after 三|nothing after 三}: りんごを三つ, 三個."]
-  ]
+  ],
+  "call": {
+    "from": "tanuki",
+    "about": "Tanuki calls: the shop is open! Order some fruit.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tanuki", "もしもし、たぬきの店です。", "Hello, this is Tanuki's shop."],
+      ["you", "こんにちは。りんごをください。", "Say hello and ask for apples.", ["りんごをください。", "こんにちは。りんごをおねがいします。", "りんごをおねがいします。"], ["こんにちは。みかんをください。", "こんにちは。りんごはいくらですか。"]],
+      ["tanuki", "はい。いくつですか。", "Sure. How many?"],
+      ["you", "三つおねがいします。", "Ask for three.", ["三つください。", "三つです。", "りんごを三つください。", "りんごを三つおねがいします。"], ["三百円です。", "三つですか。"]],
+      ["tanuki", "三つ、三百円です。", "Three, that's 300 yen."],
+      ["you", "みかんもください。", "Ask for mandarin oranges too.", ["みかんもおねがいします。"], ["みかんは何ですか。", "りんごもください。"]],
+      ["tanuki", "いくつですか。", "How many?"],
+      ["you", "二つおねがいします。", "Ask for two.", ["二つください。", "二つです。", "みかんを二つください。", "みかんを二つおねがいします。"], ["二百円です。", "二つですか。"]],
+      ["tanuki", "全部、五百円です。", "That's 500 yen in all."],
+      ["you", "ありがとうございます。", "Thank Tanuki.", ["ありがとう。"], ["いくらですか。", "ようこそ。"]],
+      ["tanuki", "ありがとうございます。しつれいします。", "Thank you! Goodbye."]
+    ]
+  }
 }

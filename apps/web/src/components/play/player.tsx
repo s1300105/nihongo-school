@@ -48,6 +48,7 @@ export function Player({
   title = "Lesson complete!",
   onGraded,
   glossary = [],
+  doneHref,
   gate = null,
   notes,
 }: {
@@ -57,6 +58,7 @@ export function Player({
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
+  doneHref?: string; // where Continue goes after the reward (else exitHref): a phone call ringing, after a place
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
 }) {
@@ -155,7 +157,7 @@ export function Player({
   if (reward) {
     const total = [...first.values()].length;
     const right = [...first.values()].filter(Boolean).length;
-    return <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={exitHref} />;
+    return <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} />;
   }
 
   return (

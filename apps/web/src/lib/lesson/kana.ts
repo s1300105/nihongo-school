@@ -152,3 +152,35 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
       return closeness(x, y) >= SAY_CLOSE || ((y.length >= 2 || /[\u4e00-\u9fff]/.test(y)) && x.includes(y));
     }),
   );
+
+const DIGIT = ["ゼロ", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];
+const HUNDRED: Record<number, string> = { 1: "ひゃく", 3: "さんびゃく", 6: "ろっぴゃく", 8: "はっぴゃく" };
+const THOUSAND: Record<number, string> = { 1: "せん", 3: "さんぜん", 8: "はっせん" };
+/** A number read in Japanese (0–99,999,999): 300 → さんびゃく, 1500 → せんごひゃく. */
+export function numberReading(n: number): string {
+  if (n === 0) return DIGIT[0];
+  const under10000 = (x: number) => {
+    const [th, h, t, o] = [Math.floor(x / 1000), Math.floor(x / 100) % 10, Math.floor(x / 10) % 10, x % 10];
+    return (
+      (th ? (THOUSAND[th] ?? DIGIT[th] + "せん") : "") +
+      (h ? (HUNDRED[h] ?? DIGIT[h] + "ひゃく") : "") +
+      (t ? (t === 1 ? "" : DIGIT[t]) + "じゅう" : "") +
+      (o ? DIGIT[o] : "")
+    );
+  };
+  const man = Math.floor(n / 10000);
+  return (man ? under10000(man) + "まん" : "") + under10000(n % 10000);
+}
+/**
+ * What was heard, with its numbers in kana as well: speech recognition writes "592" or "5 9 2" where a learner said
+ * ご、きゅう、に (a phone number, digit by digit) or 300 for さんびゃく. Gives the text as heard, then with each run of
+ * digits read digit by digit, then read as one number.
+ */
+export function withNumbersRead(heard: string): string[] {
+  const t = heard.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
+  if (!/\d/.test(t)) return [heard];
+  const runs = /\d+(?:[\s,、・-]+\d+)*/g;
+  const digits = t.replace(runs, (r) => [...r.replace(/\D/g, "")].map((d) => DIGIT[+d]).join(""));
+  const whole = t.replace(/\d+/g, (r) => (r.length <= 8 ? numberReading(+r) : r));
+  return [...new Set([heard, digits, whole])];
+}

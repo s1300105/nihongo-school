@@ -43,5 +43,36 @@ describe("N5 place content", async () => {
     const { errors } = await buildPlace(place, early, tag!, { explanations });
     expect(errors.some((e) => e.includes("2-5 で教える"))).toBe(true);
   }, 60000);
+  it("has a phone call at every third place", () => {
+    for (const [town, number, file] of files) expect(!!file.call, `${town}-${number}`).toBe(number % 3 === 0);
+  });
+  it("checks a phone call: its words, its new words, and its turns", async () => {
+    const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
+    const place = places.find((p) => p.town === town && p.number === number)!;
+    const call = {
+      from: "tanuki",
+      about: "Tanuki needs bread.",
+      new: { もしもし: "hello (on the phone)" },
+      lines: [
+        ["tanuki", "もしもし、パンをください。", "Hello, bread, please."],
+        ["you", "一つですか。", "Ask if it is one.", [], ["電車ですか。", "二つです。"]],
+        ["tanuki", "はい、一つです。", "Yes, one."],
+        ["you", "はい。", "Say yes.", [], ["いいえ。", "これです。"]],
+        ["tanuki", "ありがとうございます。", "Thank you."],
+        ["you", "さようなら。", "Say goodbye.", [], ["こんにちは。", "すみません。"]],
+        ["tanuki", "さようなら。", "Bye."],
+      ],
+    };
+    const { errors, built } = await buildPlace(place, { ...file, call }, tag!);
+    expect(errors.filter((e) => e.includes("電話"))).toEqual([expect.stringContaining("電車")]); // wrong answers are checked too
+    expect(built.call?.lines[1]).toMatchObject({ who: "you", ja: "一つですか。", wrong: ["電車ですか。", "二つです。"] });
+    expect((built.call?.lines[1] as { answers: string[] }).answers.length).toBeGreaterThan(1); // with its reading
+    const bad = { ...call, from: "oni", new: {}, lines: [call.lines[1], ...call.lines.slice(2, 4)] };
+    const r = await buildPlace(place, { ...file, call: bad }, tag!);
+    const said = r.errors.join("\n");
+    expect(said).toMatch(/oni/);
+    expect(said).toMatch(/もしもし|行（/);
+    expect(said).toMatch(/相手が話し始め/);
+  }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
 });

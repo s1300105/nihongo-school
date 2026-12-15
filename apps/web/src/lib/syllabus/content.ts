@@ -17,6 +17,13 @@
  *              right answer is right. Either "pair: A / B", comparing the right word with Kappa's in the wording of
  *              explanations.json ("pair: の / は"), or a sentence with one or two blanks, the right choice first:
  *              "あの大きい店 is {the thing you ask about|the answer to 何}, so it takes は."
+ *   call:      { from, about, new?, lines }       a phone call from a character once the place is done (docs/ゲームと学び方.md)
+ *              from: kappa | chochin | tengu | tanuki | kitsune (who calls); about: one English line for the ringing
+ *              screen; new: { "<word>": meaning_en } for words met only on the phone (もしもし), allowed though no place
+ *              teaches them; lines in order, the caller first and last:
+ *                [caller, ja, en]                                        what the caller says
+ *                ["you", ja, task_en, [other accepted ja], [wrong, wrong]]  your turn: ja is the answer to give, task_en
+ *                what to say ("Ask for tea and sweets."), the wrong pair is for answering by tapping instead of talking
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
@@ -61,7 +68,18 @@ export type PlaceFile = {
   kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
   read?: [string, string][];
   homework?: [string, string, string, string][];
+  call?: { from: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
 };
+
+/** Who can call: the kappa and the yokai of the towns. */
+export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune"] as const;
+export type Caller = (typeof CALLERS)[number];
+/** A line of a phone call: the caller's, or your turn (the answer to give with the others that count and their
+ * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
+export type BuiltCallLine =
+  | { who: Caller; ja: string; en: string }
+  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[] };
+export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
@@ -178,6 +196,7 @@ export type BuiltPlace = {
   read?: { kana: string; en: string; romaji: string }[];
   readings?: Record<string, [string, string][]>;
   homework?: BuiltHomework[];
+  call?: BuiltCall;
 };
 
 /**
@@ -304,8 +323,9 @@ export async function buildPlace(
   const written = new Map<string, Set<string>>(); // word code → how it is written in this place's texts
   const teachesKana = place.items.some((i) => i.kind === "kana");
   const readings: Record<string, [string, string][]> = {};
-  const checked = async (text: string, what: string) => {
+  const checked = async (text: string, what: string, allow?: Set<string>) => {
     const t = await tag(text, place.seq);
+    if (allow) t.problems = t.problems.filter((p) => !allow.has(p.text));
     if (teachesKana && t.readings) readings[text] = t.tiles.map((tile, i) => [tile, t.readings![i] ?? tile]);
     // A place that teaches kana shows kana not learned yet in romaji (lib/lesson/script.ts), so kana are not checked.
     if (teachesKana) t.problems = t.problems.filter((p) => p.kind !== "kana");
@@ -476,6 +496,7 @@ export async function buildPlace(
     const t = await checked(ja, "会話");
     built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
   }
+  if (file.call) built.call = await buildCall(file.call, where, checked, errors);
   const questions = file.questions ?? [];
   for (const q of questions) {
     if (!Array.isArray(q) || q.length !== 4 || q.some((x) => typeof x !== "string" || !x.trim())) errors.push(`${where} 会話の質問の形が違う：${JSON.stringify(q)}（[質問, 正解, 違う答え, 違う答え]）`);
@@ -536,4 +557,62 @@ function wordNote(item: PlaceItem, note?: WordNote): Partial<BuiltWord> {
     ...(note?.related?.length ? { related: note.related } : {}),
     ...(note?.group ? { group: note.group } : {}),
   };
+}
+
+/** The limits of a phone call: how many lines and turns, and how long its English lines may be. */
+export const CALL = { lines: [5, 14], turns: [3, 6], about: 80, task: 60 } as const;
+
+/** Checks a place's phone call and makes it ready to play. Every Japanese line (the wrong answers too) may use only
+ * what has been taught by the place, besides the call's own new words. */
+async function buildCall(
+  call: NonNullable<PlaceFile["call"]>,
+  where: string,
+  checked: (text: string, what: string, allow?: Set<string>) => Promise<Tagged>,
+  errors: string[],
+): Promise<BuiltCall | undefined> {
+  const from = call.from as Caller;
+  if (!CALLERS.includes(from)) errors.push(`${where} 電話をかける人「${call.from}」がいない（${CALLERS.join("・")}）`);
+  if (!call.about?.trim() || call.about.length > CALL.about) errors.push(`${where} 電話の about が空か ${CALL.about} 字を超える`);
+  const fresh = Object.entries(call.new ?? {});
+  for (const [word, meaning] of fresh) if (!word.trim() || !meaning?.trim()) errors.push(`${where} 電話の新しい語「${word}」の意味がない`);
+  const allow = new Set(fresh.map(([w]) => w));
+  const rows = call.lines ?? [];
+  const turns = rows.filter((r) => r[0] === "you").length;
+  if (rows.length < CALL.lines[0] || rows.length > CALL.lines[1]) errors.push(`${where} 電話が ${rows.length} 行（${CALL.lines[0]}〜${CALL.lines[1]} 行）`);
+  if (turns < CALL.turns[0] || turns > CALL.turns[1]) errors.push(`${where} 電話であなたが話すのが ${turns} 回（${CALL.turns[0]}〜${CALL.turns[1]} 回）`);
+  if (rows.length && (rows[0][0] === "you" || rows[rows.length - 1][0] === "you")) errors.push(`${where} 電話は相手が話し始め、相手が話し終える`);
+  const lines: BuiltCallLine[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (row[0] === "you") {
+      const [, ja, task, accepted, wrong] = row as [string, string, string, string[], string[]];
+      if (row.length !== 5 || typeof ja !== "string" || typeof task !== "string" || !Array.isArray(accepted) || !Array.isArray(wrong)) {
+        errors.push(`${where} 電話の行の形が違う：${JSON.stringify(row)}（["you", 答え, 何を言うか, [ほかに正しい答え], [違う答え, 違う答え]]）`);
+        continue;
+      }
+      if (rows[i - 1]?.[0] === "you") errors.push(`${where} 電話であなたが続けて話す：「${ja}」`);
+      if (!task.trim() || task.length > CALL.task || !/[.?!]$/.test(task)) errors.push(`${where} 電話の「${ja}」の task は ${CALL.task} 字以内の英語の文（. で終わる）`);
+      if (wrong.length !== 2 || new Set([ja, ...accepted, ...wrong]).size !== 3 + accepted.length) errors.push(`${where} 電話の「${ja}」の違う答えは、答えと別の 2 つ`);
+      const answers = [ja, ...accepted];
+      const readings: string[] = [];
+      for (const a of answers) {
+        const t = await checked(a, "電話の答え", allow);
+        if (t.readings?.length) readings.push(t.readings.join(""));
+      }
+      for (const w of wrong) await checked(w, "電話の違う答え", allow);
+      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong });
+    } else {
+      const [who, ja, en] = row as string[];
+      if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {
+        errors.push(`${where} 電話の行の形が違う：${JSON.stringify(row)}（[話す人, 日本語, 英語]）`);
+        continue;
+      }
+      if (who !== call.from) errors.push(`${where} 電話の「${ja}」を話すのが「${who}」（電話の相手は ${call.from} だけ）`);
+      await checked(ja, "電話", allow);
+      lines.push({ who: from, ja, en });
+    }
+  }
+  for (const [word] of fresh) if (!rows.some((r) => r.some((x) => typeof x === "string" && x.includes(word)))) errors.push(`${where} 電話の新しい語「${word}」が電話の中にない`);
+  if (!lines.length) return undefined;
+  return { from, about: call.about, new: fresh.map(([word, meaning]) => ({ word, meaning })), lines };
 }

@@ -59,5 +59,19 @@
     ["[おやすみなさい]、きつねさん。", "こんばんは", "Good evening, Kitsune.", "pair: こんばんは / おやすみなさい"],
     ["[さようなら]、たぬきさん。", "おはよう", "Morning, Tanuki.", "pair: おはよう / さようなら"],
     ["[私]名前はかっぱです。", "私の", "My name is Kappa.", "To say “my name”, join 私 and 名前 with {の, like ’s|nothing at all}: 私の名前."]
-  ]
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "Kitsune calls in the evening, looking for Tanuki.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし、こんばんは。たぬきさんですか。", "Hello? Good evening. Is that Tanuki?"],
+      ["you", "いいえ。", "Say no, it isn't.", [], ["はい、そうです。", "こんばんは。"]],
+      ["kitsune", "そうですか。きつねです。", "Oh, I see. This is Kitsune."],
+      ["you", "こんばんは、きつねさん。", "Say good evening to Kitsune.", ["きつねさん、こんばんは。", "こんばんは。"], ["おはようございます、きつねさん。", "さようなら、きつねさん。"]],
+      ["kitsune", "おやすみなさい。", "Good night."],
+      ["you", "おやすみなさい、きつねさん。", "Say good night.", ["おやすみなさい。"], ["おはよう。", "はじめまして。"]],
+      ["kitsune", "さようなら。", "Bye."]
+    ]
+  }
 }

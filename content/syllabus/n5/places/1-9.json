@@ -66,5 +66,23 @@
   ],
   "homework": [
     ["[ごめんなさい]、名前は何ですか。", "すみません", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for {getting someone’s attention|saying sorry to a friend}."]
-  ]
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "Kitsune calls for a chat.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし。きつねです。", "Hello, this is Kitsune."],
+      ["you", "こんにちは、きつねさん。", "Say hello to Kitsune.", ["もしもし、こんにちは。", "こんにちは。"], ["しつれいします。", "ごめんなさい。"]],
+      ["kitsune", "学生ですか。", "Are you a student?"],
+      ["you", "はい、学生です。", "Say yes, you're a student.", ["はい、そうです。", "ええ、学生です。", "ええ、そうです。"], ["いいえ、先生です。", "はい、先生です。"]],
+      ["kitsune", "私も学生です。留学生です。先生は誰ですか。", "I'm a student too, an exchange student. Who's your teacher?"],
+      ["you", "かっぱさんです。", "Say your teacher is Kappa.", ["かっぱ先生です。", "先生はかっぱ先生です。", "先生はかっぱさんです。", "私の先生はかっぱさんです。"], ["たぬきさんです。", "きつねさんです。"]],
+      ["kitsune", "そうですか。かっぱさんは日本語の先生ですか。", "Oh. Does Kappa teach Japanese?"],
+      ["you", "ええ、日本語の先生です。", "Say yes, Kappa teaches Japanese.", ["はい、日本語の先生です。", "はい、そうです。", "ええ、そうです。"], ["いいえ、英語の先生です。", "ええ、英語の学生です。"]],
+      ["kitsune", "どうもありがとうございます。", "Thank you very much."],
+      ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。"], ["ごめんなさい。", "ようこそ。"]],
+      ["kitsune", "しつれいします。", "Goodbye. (the polite way to end a call)"]
+    ]
+  }
 }

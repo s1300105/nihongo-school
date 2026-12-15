@@ -79,5 +79,25 @@
     ["お茶を[食べます]。", "飲みます", "I drink tea.", "pair: 飲みます / 食べます"],
     ["私はりんご[が]買います。", "を", "I buy apples.", "pair: を / が:like"],
     ["八百屋は野菜を[買います]。", "売ります", "The greengrocer sells vegetables.", "pair: 売ります / 買います"]
-  ]
+  ],
+  "call": {
+    "from": "tanuki",
+    "about": "Tanuki is shopping for you at the big greengrocer's.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tanuki", "もしもし、たぬきです。ここは八百屋です。", "Hello, it's Tanuki. I'm at the greengrocer's."],
+      ["you", "こんにちは、たぬきさん。", "Say hello to Tanuki.", ["もしもし、こんにちは。", "こんにちは。"], ["いらっしゃいませ。", "おやすみなさい。"]],
+      ["tanuki", "何を買いますか。", "What are we buying?"],
+      ["you", "りんごとみかんをおねがいします。", "Ask for apples and mandarin oranges.", ["りんごとみかんをください。", "りんごとみかんを買います。"], ["りんごとみかんを売ります。", "りんごとみかんを食べます。"]],
+      ["tanuki", "いくつ買いますか。", "How many are we buying?"],
+      ["you", "りんごを四つ、みかんを五つおねがいします。", "Ask for four apples and five mandarin oranges.", ["りんごを四つ、みかんを五つください。"], ["りんごを五つ、みかんを四つおねがいします。", "りんごを四本、みかんを五本おねがいします。"]],
+      ["tanuki", "はい。飲み物も買いますか。", "OK. Are we buying drinks too?"],
+      ["you", "はい、牛乳をおねがいします。", "Say yes: milk, please.", ["はい、牛乳をください。", "はい、牛乳を買います。"], ["いいえ、牛乳を飲みます。", "はい、牛乳を売ります。"]],
+      ["tanuki", "全部、千五百円です。", "That's 1,500 yen in all."],
+      ["you", "高いですね。", "Say that's expensive.", ["高いです。"], ["安いですね。", "小さいですね。"]],
+      ["tanuki", "ここの果物はおいしいですよ！", "The fruit here is really good!"],
+      ["you", "はい。ありがとうございます。", "Say OK, and thank Tanuki.", ["ありがとうございます。", "はい、ありがとう。"], ["ごめんなさい。", "いいえ、高いです。"]],
+      ["tanuki", "さようなら！", "Bye!"]
+    ]
+  }
 }

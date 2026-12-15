@@ -14,6 +14,8 @@ export type Voice = keyof typeof VOICES;
 
 /** Who speaks a dialogue line: you in the default voice, everyone else in the other one. */
 export const voiceOfSpeaker = (who: string): Voice => (who.toLowerCase() === "you" ? "nanami" : "keita");
+/** Who speaks on the phone: the kappa in its own voice, the yokai in the other one, you in the default voice. */
+export const voiceOfCaller = (who: string): Voice => (who === "kappa" ? "aoi" : voiceOfSpeaker(who));
 
 /** Short lines the kappa says when a lesson ends (Japanese, English). */
 export const CHEERS = {
@@ -53,7 +55,7 @@ export type SpeechLine = { text: string; voice: Voice; say: string };
 const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
 
 /** Every line a place's lessons can play: words and their examples, grammar examples, sentences and their tiles,
- * dialogue lines (in the speaker's voice), and the kappa's cheers. No duplicates. */
+ * dialogue lines (in the speaker's voice), phone calls (in the caller's voice), and the kappa's cheers. No duplicates. */
 export function speechLines(
   places: {
     words: { label: string; reading: string; ja: string; picture?: string }[];
@@ -62,6 +64,7 @@ export function speechLines(
     dialogue: { who: string; ja: string }[];
     kana?: { label: string; rule: boolean; examples?: { kana: string }[] }[];
     read?: { kana: string }[];
+    call?: { lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
   }[],
 ): SpeechLine[] {
   const reading = new Map<string, string>();
@@ -95,6 +98,10 @@ export function speechLines(
     for (const l of p.dialogue) {
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt
+    }
+    for (const l of p.call?.lines ?? []) {
+      add(l.ja, voiceOfCaller(l.who));
+      if ("wrong" in l) for (const w of l.wrong) add(w); // read when tapped, answering without talking
     }
   }
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");

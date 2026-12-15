@@ -38,5 +38,21 @@
   "questions": [
     ["What is Kappa's number?", "Seven", "Nine", "Eight"],
     ["What is your number?", "Nine", "Seven", "Zero"]
-  ]
+  ],
+  "call": {
+    "from": "kappa",
+    "about": "Kappa calls with your friends' phone numbers.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kappa", "もしもし、かっぱです。", "Hello, it's Kappa."],
+      ["you", "こんにちは、かっぱさん。", "Say hello to Kappa.", ["かっぱさん、こんにちは。", "もしもし、こんにちは。", "こんにちは。"], ["おやすみなさい、かっぱさん。", "はじめまして。"]],
+      ["kappa", "たぬきさんの番号は五、九、二です。", "Tanuki's number is 5-9-2."],
+      ["you", "五、九、二ですか。", "Say the number back to check it.", [], ["五、九、八ですか。", "二、九、五ですか。"]],
+      ["kappa", "はい、そうです。きつねさんの番号は七、ゼロ、四です。", "Yes. And Kitsune's number is 7-0-4."],
+      ["you", "七、ゼロ、四ですか。", "Check Kitsune's number too.", [], ["七、ゼロ、一ですか。", "四、ゼロ、七ですか。"]],
+      ["kappa", "はい、そうです。", "Yes, that's right."],
+      ["you", "ありがとうございます。", "Thank Kappa.", ["ありがとう。"], ["さようなら。", "はい、そうです。"]],
+      ["kappa", "いいえ。さようなら。", "No problem. Bye!"]
+    ]
+  }
 }

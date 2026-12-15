@@ -93,7 +93,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
       words: glossary.map((e) => [e.label, e.reading || e.label] as [string, string]),
     };
   }
-  return { place, plays, glossary, gate, ...built };
+  return { place, plays, glossary, gate, call: hereContent.call, ...built };
 }
 
 /** The words a student has met in place lessons, for speed review: from the rank where they have met the most,

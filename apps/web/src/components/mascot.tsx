@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { preload } from "react-dom";
-import { Alignment, Fit, Layout, RuntimeLoader, useRive, useViewModelInstanceEnum } from "@rive-app/react-webgl2";
+import { Alignment, Fit, Layout, RuntimeLoader, useRive, useViewModelInstanceEnum } from "@rive-app/react-canvas-lite";
 import {
   calmer,
   CHARACTERS,
@@ -27,7 +27,7 @@ import { pickWidth, playStacked, stackedSupported } from "@/lib/stacked-alpha";
 
 // Rive's engine, served from this site rather than a public CDN. The path is the same on the server and in
 // the browser, so the server can ask the browser to start fetching it with the page.
-const RIVE_WASM = new URL("@rive-app/webgl2/rive.wasm", import.meta.url).pathname;
+const RIVE_WASM = new URL("@rive-app/canvas-lite/rive.wasm", import.meta.url).pathname;
 RuntimeLoader.setWasmUrl(RIVE_WASM);
 
 const LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter });

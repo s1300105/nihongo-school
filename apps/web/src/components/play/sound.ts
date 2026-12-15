@@ -34,8 +34,16 @@ function tone(freq: number, start: number, length: number, type: OscillatorType 
   o.stop(a.currentTime + start + length + 0.05);
 }
 
-const FILES = { right: "/sounds/right.mp3", wrong: "/sounds/wrong.mp3", done: "/sounds/done.mp3", tap: "/sounds/tap.mp3" } as const;
-const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35 } as const;
+const FILES = {
+  right: "/sounds/right.mp3",
+  wrong: "/sounds/wrong.mp3",
+  done: "/sounds/done.mp3",
+  tap: "/sounds/tap.mp3",
+  scribble: "/sounds/scribble.mp3", // Kappa's homework: a pencil, the notebook handed over, Kappa pleased with himself
+  swish: "/sounds/swish.mp3",
+  sparkle: "/sounds/sparkle.mp3",
+} as const;
+const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35, scribble: 0.5, swish: 0.5, sparkle: 0.45 } as const;
 type Kind = keyof typeof FILES;
 const loaded = new Map<Kind, HTMLAudioElement>();
 function sample(kind: Kind) {
@@ -61,21 +69,28 @@ function synth(kind: Kind) {
   } else if (kind === "wrong") {
     tone(220, 0, 0.25, "sine", 0.1);
     tone(196, 0.12, 0.3, "sine", 0.08);
-  } else if (kind === "tap") {
+  } else if (kind === "tap" || kind === "swish") {
     tone(660, 0, 0.05, "triangle", 0.05);
+  } else if (kind === "sparkle") {
+    [1568, 2093, 2637].forEach((f, i) => tone(f, i * 0.05, 0.2, "sine", 0.04));
+  } else if (kind === "scribble") {
+    // no tone sounds like a pencil: stay quiet
   } else {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.1));
   }
 }
 
-export function play(kind: Kind) {
-  if (!soundOn()) return;
+/** Plays an effect; the function it returns stops it (for a long one, such as the pencil, cut short). */
+export function play(kind: Kind): () => void {
+  if (!soundOn()) return () => {};
   try {
     const a = sample(kind).cloneNode(true) as HTMLAudioElement; // (a copy, so quick taps can overlap)
     a.volume = VOLUME[kind];
     a.play().catch(() => synth(kind));
+    return () => a.pause();
   } catch {
     // Sound is a nicety; never let it break the lesson.
+    return () => {};
   }
 }
 

@@ -31,7 +31,7 @@ import {
   TrueFalseView,
   TypeView,
 } from "./views";
-import { FixView } from "./homework";
+import { FixView, HomeworkIntro } from "./homework";
 
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
@@ -72,6 +72,7 @@ export function Player({
   const [saving, setSaving] = useState(false);
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
+  const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
   const answer = useRef<Answer>({ ready: false, right: false, correct: "" });
   const [ready, setReady] = useState(false);
   const started = useRef(Date.now());
@@ -230,7 +231,7 @@ export function Player({
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "fix" ? (
-            <FixView x={x} checked={checked} onAnswer={onAnswer} />
+            introSeen ? <FixView x={x} checked={checked} onAnswer={onAnswer} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
           ) : x.kind === "truefalse" ? (
             <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "comprehend" ? (

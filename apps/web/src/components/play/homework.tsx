@@ -1,7 +1,8 @@
 "use client";
 
 import { Pencil } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
 import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
@@ -29,6 +30,97 @@ const BLANK = [
 
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The clip of Kappa writing his homework and handing it in (tools/movies/homework.sh makes it). */
+const INTRO = { src: "/movies/kappa-homework.mp4", poster: "/movies/kappa-homework.jpg" };
+/** Moments of the clip (seconds) and their sounds: the pencil starts, Kappa preens, the notebook comes forward. */
+const INTRO_CUES = [
+  [0.4, "scribble"],
+  [2.45, "sparkle"],
+  [3.2, "swish"],
+] as const;
+
+/**
+ * Before the first homework sentence, once: Kappa writes his homework at full speed, is very pleased with himself
+ * and pushes the notebook toward the student. A tap or a key skips it; it is not shown to people who ask for less
+ * motion, and a clip that cannot play is skipped. Then it fades into the first sentence.
+ */
+export function HomeworkIntro({ onDone }: { onDone: () => void }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [leaving, setLeaving] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const over = useRef(false);
+  const stops = useRef<(() => void)[]>([]);
+  const done = useRef(onDone);
+  done.current = onDone;
+  const finish = useCallback((fade = true) => {
+    if (over.current) return;
+    over.current = true;
+    stops.current.forEach((stop) => stop());
+    video.current?.pause();
+    if (!fade) return done.current();
+    setLeaving(true);
+    setTimeout(() => done.current(), 450);
+  }, []);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!mounted) return;
+    if (reducedMotion()) return finish(false);
+    const v = video.current;
+    if (!v) return finish(false);
+    let cue = 0;
+    let frame = 0;
+    const tick = () => {
+      for (; cue < INTRO_CUES.length && v.currentTime >= INTRO_CUES[cue][0]; cue++) stops.current.push(play(INTRO_CUES[cue][1]));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    v.play().catch(() => finish(false));
+    const stalled = setTimeout(() => finish(), 9000);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+        e.preventDefault();
+        finish();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(stalled);
+      window.removeEventListener("keydown", onKey);
+      stops.current.forEach((stop) => stop());
+    };
+  }, [mounted, finish]);
+  if (!mounted) return null;
+  // Over the whole page (a portal, so the lesson's own animation cannot move it), on the colour the clip is made on.
+  return createPortal(
+    <div
+      onClick={() => finish()}
+      className={`fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center bg-[#effaf4] px-4 transition-opacity duration-[450ms] ${leaving ? "opacity-0" : "opacity-100"}`}
+    >
+      <video
+        ref={video}
+        src={INTRO.src}
+        poster={INTRO.poster}
+        muted
+        playsInline
+        preload="auto"
+        onEnded={() => setTimeout(() => finish(), 350)}
+        aria-label="Kappa writes his homework and hands it to you"
+        // edges faded into the page, so the clip has no visible box (and the table it stands on fades out below)
+        style={{
+          maskImage: "linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 3%, black 80%, transparent)",
+          maskComposite: "intersect",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 3%, black 80%, transparent)",
+          WebkitMaskComposite: "source-in",
+        }}
+        className="aspect-[4/3] w-full max-w-[640px]"
+      />
+      <p className="mt-3 text-sm font-semibold text-stone-400">Tap to skip</p>
+    </div>,
+    document.body,
+  );
+}
 
 /** A red pen circle around a piece, drawn in one stroke. */
 function PenCircle() {

@@ -7,7 +7,6 @@ import {
   calmer,
   CHARACTERS,
   type CharacterId,
-  CLIP_MS,
   clipMove,
   clipsBetween,
   clipUrl,
@@ -24,6 +23,7 @@ import {
   type YokaiAction,
   type YokaiId,
 } from "@/lib/mascot";
+import { pickWidth, playStacked, stackedSupported } from "@/lib/stacked-alpha";
 
 // Rive's engine, served from this site rather than a public CDN. The path is the same on the server and in
 // the browser, so the server can ask the browser to start fetching it with the page.
@@ -61,7 +61,12 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
   // The animation plays in the browser only. Until it has drawn, the character stands still in a picture.
   const client = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [ready, setReady] = useState<CharacterId | null>(null);
-  const shown = ready === character;
+  // The kappa's clips cannot play here (no WebGL, WebGL drawn on the CPU, or the browser will not play video):
+  // it stays a still, and none of its clips are fetched.
+  const [failed, setFailed] = useState(false);
+  const playable = useSyncExternalStore(noSubscribe, stackedSupported, () => false);
+  const still = clipped && (failed || !playable);
+  const shown = ready === character && !still;
   return (
     <div
       aria-hidden
@@ -72,11 +77,20 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
         // eslint-disable-next-line @next/next/no-img-element -- a small still, shown only while the animation loads
         <img src={CHARACTERS[character].still} alt="" draggable={false} className="absolute inset-0 size-full object-contain object-bottom" />
       )}
-      {client ? (
+      {client && !still ? (
         <div className={`absolute inset-0 ${shown ? "" : "opacity-0"}`}>
           {/* Rive keeps the artboard it loaded first, so another character is a new one. */}
           {clipped ? (
-            <Kappa key={character} id={character} action={action} once={once} then={then} onReady={() => setReady(character)} />
+            <Kappa
+              key={character}
+              id={character}
+              action={action}
+              once={once}
+              then={then}
+              size={size}
+              onReady={() => setReady(character)}
+              onFailed={() => setFailed(true)}
+            />
           ) : (
             <Character key={character} character={character} action={action} once={once} then={then} onReady={() => setReady(character)} />
           )}
@@ -135,22 +149,14 @@ function Character({
   return <RiveComponent />;
 }
 
-// Safari cannot show a VP9 clip's clear background, so it gets the same frames as an animated WebP.
-const webmAlpha = () =>
-  document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== "" &&
-  !/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-
-// Each clip is fetched once; every play gets its own object URL, so a WebP plays from its first frame again
-// (a browser shares an animated image between the pictures with the same address).
-const clipFiles = new Map<string, Promise<Blob>>();
-const clipFile = (url: string) => {
-  let file = clipFiles.get(url);
-  if (!file) {
-    file = fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${url}: ${r.status}`))));
-    file.catch(() => clipFiles.delete(url));
-    clipFiles.set(url, file);
-  }
-  return file;
+// Clips the kappa will play next, fetched ahead into the browser's cache (once each per page).
+const fetched = new Set<string>();
+const fetchAhead = (url: string) => {
+  if (fetched.has(url)) return;
+  fetched.add(url);
+  fetch(url, { priority: "low" })
+    .then((r) => r.arrayBuffer())
+    .catch(() => fetched.delete(url));
 };
 
 type Play = { n: number; clips: KappaClip[]; step: number };
@@ -165,17 +171,21 @@ function Kappa({
   action,
   once,
   then,
+  size,
   onReady,
+  onFailed,
 }: {
   id: KappaId;
   action: KappaAction;
   once: boolean;
   then: KappaAction;
+  size: number;
   onReady: () => void;
+  onFailed: () => void;
 }) {
   const reduced = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false);
-  const webm = useSyncExternalStore(noSubscribe, webmAlpha, () => true);
-  const ext = webm ? "webm" : "webp";
+  // Only drawn in the browser, so the screen's pixel ratio is known: the smallest clip that is sharp at this size.
+  const width = pickWidth(size);
   // `finished` is the move whose one play has ended; a new move starts it over.
   const [finished, setFinished] = useState<KappaAction | null>(null);
   const [current, setCurrent] = useState(action);
@@ -183,7 +193,8 @@ function Kappa({
     setCurrent(action);
     setFinished(null);
   }
-  const move = clipMove(id, reduced ? calmer(once && finished === action ? then : action) : once && finished === action ? then : action);
+  const want = once && finished === action ? then : action;
+  const move = clipMove(id, reduced ? calmer(want) : want);
 
   // What is playing: each new move is a new play, its clips one after another.
   const [shown, setShown] = useState(move);
@@ -196,23 +207,24 @@ function Kappa({
   const last = play.step === play.clips.length - 1;
   const key = `${play.n}.${play.step}`;
 
-  // The clips of the move, the move after a one-off, and the joins of the walk: fetched before they are needed.
+  // Only what comes next is fetched ahead: the rest of this move, the move after a one-off, the stop of a walk.
   useEffect(() => {
-    const next: KappaClip[] = [...play.clips, clipMove(id, "idle"), clipMove(id, then)];
+    const next: KappaClip[] = play.clips.slice(play.step + 1);
+    if (once) next.push(clipMove(id, then));
     if (move === "walk") next.push("walk_out");
-    for (const c of next) clipFile(clipUrl(id, c, ext)).catch(() => {});
-  }, [play, id, ext, then, move]);
+    for (const c of next) fetchAhead(clipUrl(id, c, width));
+  }, [play, id, width, once, then, move]);
 
   // A clip has ended: the next clip of the move, or, for a one-off, the move after it.
   const ended = (k: string) => {
     if (k !== key) return;
     if (!last) setPlay((p) => (`${p.n}.${p.step}` === k ? { ...p, step: p.step + 1 } : p));
-    else if (once && current === action) setFinished(action);
+    else if (once) setFinished(action);
   };
 
   // The clips on screen: the one playing, and under it the one before until the new one has drawn.
   const [layers, setLayers] = useState<{ key: string; clip: KappaClip; loop: boolean }[]>([]);
-  const loop = last && LOOPING_CLIPS.has(clip) && !(once && clip === move && move === action);
+  const loop = last && LOOPING_CLIPS.has(clip) && !(once && move === action);
   if (layers.at(-1)?.key !== key) setLayers((l) => [...l.slice(-1), { key, clip, loop }]);
   const drawn = (k: string) => {
     setLayers((l) => (l.at(-1)?.key === k ? l.slice(-1) : l));
@@ -222,69 +234,58 @@ function Kappa({
   return (
     <div className="absolute inset-0">
       {layers.map((l) => (
-        <Clip key={l.key} id={id} clip={l.clip} ext={ext} loop={l.loop} onDrawn={() => drawn(l.key)} onEnded={() => ended(l.key)} />
+        <Clip
+          key={l.key}
+          url={clipUrl(id, l.clip, width)}
+          clip={l.clip}
+          loop={l.loop}
+          onDrawn={() => drawn(l.key)}
+          onEnded={() => ended(l.key)}
+          onFailed={onFailed}
+        />
       ))}
     </div>
   );
 }
 
-/** One clip, from its own object URL. A WebP tells nothing when it ends, so the clip's length stands in. */
+/**
+ * One clip, drawn by lib/stacked-alpha.ts on a clear canvas from its H.264 video (hardware-decoded everywhere,
+ * Safari too). Without WebGL, or when the browser will not play (iOS in Low Power Mode), the kappa stays a still.
+ */
 function Clip({
-  id,
+  url,
   clip,
-  ext,
   loop,
   onDrawn,
   onEnded,
+  onFailed,
 }: {
-  id: KappaId;
+  url: string;
   clip: KappaClip;
-  ext: "webm" | "webp";
   loop: boolean;
   onDrawn: () => void;
   onEnded: () => void;
+  onFailed: () => void;
 }) {
-  const [src, setSrc] = useState<string | null>(null);
-  const events = useRef({ onDrawn, onEnded });
+  const box = useRef<HTMLDivElement>(null);
+  const events = useRef({ onDrawn, onEnded, onFailed });
   useEffect(() => {
-    events.current = { onDrawn, onEnded };
+    events.current = { onDrawn, onEnded, onFailed };
   });
   useEffect(() => {
-    let url: string | null = null;
-    let gone = false;
-    clipFile(clipUrl(id, clip, ext)).then(
-      (blob) => {
-        if (gone) return;
-        url = URL.createObjectURL(blob);
-        setSrc(url);
-      },
-      // Not fetched (offline): the clip counts as played, so the moves after it still come.
-      () => gone || events.current.onEnded(),
-    );
-    return () => {
-      gone = true;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [id, clip, ext]);
-  const [started, setStarted] = useState(false);
-  useEffect(() => {
-    if (!started || ext === "webm" || loop) return;
-    const t = setTimeout(() => events.current.onEnded(), CLIP_MS[clip]);
-    return () => clearTimeout(t);
-  }, [started, ext, loop, clip]);
-  const start = () => {
-    setStarted(true);
-    // Shown once its first frame is on screen.
-    requestAnimationFrame(() => requestAnimationFrame(() => events.current.onDrawn()));
-  };
-  if (!src) return null;
-  const className = "absolute inset-0 size-full object-contain object-bottom";
-  return ext === "webm" ? (
-    <video src={src} data-clip={clip} autoPlay muted playsInline loop={loop} onPlaying={start} onEnded={() => events.current.onEnded()} className={className} />
-  ) : (
-    // eslint-disable-next-line @next/next/no-img-element -- an animated WebP from an object URL
-    <img src={src} data-clip={clip} alt="" draggable={false} onLoad={start} className={className} />
-  );
+    const played = playStacked(box.current!, url, {
+      loop,
+      onFirstFrame: () => events.current.onDrawn(),
+      onEnded: () => events.current.onEnded(),
+      onBlocked: () => events.current.onFailed(),
+    });
+    if (!played) {
+      events.current.onFailed();
+      return;
+    }
+    return () => played.stop();
+  }, [url, loop]);
+  return <div ref={box} data-clip={clip} className="absolute inset-0" />;
 }
 
 /** A character (the kappa unless said otherwise) saying something, in a speech bubble beside it. */

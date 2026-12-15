@@ -34,9 +34,10 @@ export type KappaId = "kappa" | "kappa-side";
 export const isClipped = (id: CharacterId): id is KappaId => id === "kappa" || id === "kappa-side";
 
 /**
- * The kappa's clips: `${MASCOT_CLIPS}/${id}_${clip}.webm` (VP9 with a clear background) and the same frames as an
- * animated .webp for Safari, which cannot show a clear VP9. Every clip starts and ends standing, so one can follow
- * another; walking starts with walk_in and stops with walk_out, which join standing to the stride.
+ * The kappa's clips: `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`, "stacked alpha" H.264 (the picture on top, its
+ * clearness below; lib/stacked-alpha.ts puts them together on a clear canvas), each 240, 480 and 960 wide. Every
+ * clip starts and ends standing, so one can follow another; walking starts with walk_in and stops with walk_out,
+ * which join standing to the stride.
  */
 export const MASCOT_CLIPS = "/animations/mascot";
 export type KappaClip = KappaAction | "walk_in" | "walk_out";
@@ -44,19 +45,14 @@ export type KappaClip = KappaAction | "walk_in" | "walk_out";
 export const SIDE_ACTIONS: ReadonlySet<KappaAction> = new Set(["idle", "walk", "joy", "anger", "sad", "fun"]);
 /** These clips repeat; the rest play once and hold their last frame, standing. */
 export const LOOPING_CLIPS: ReadonlySet<KappaClip> = new Set(["idle", "walk", "think", "sleep"]);
-/** How long each clip lasts. */
-export const CLIP_MS: Record<KappaClip, number> = {
-  idle: 3000, walk: 1000, walk_in: 267, walk_out: 267,
-  joy: 2000, anger: 1600, sad: 4000, fun: 2000,
-  spinpose: 2500, twirl: 2000, bow: 2000, mie: 2833,
-  wave: 2000, nod: 1500, shake: 1500, think: 2500, surprise: 1500, sleep: 4000,
-};
+export const CLIP_WIDTHS = [240, 480, 960] as const;
+export type ClipWidth = (typeof CLIP_WIDTHS)[number];
 /** The move the clips can show: the side view stands for a move it does not have. */
 export const clipMove = (id: KappaId, a: KappaAction): KappaAction => (id === "kappa-side" && !SIDE_ACTIONS.has(a) ? "idle" : a);
 /** What plays on the way from one move to the next: into and out of the walk, its joins first. */
 export const clipsBetween = (from: KappaAction | null, to: KappaAction): KappaClip[] =>
   to === "walk" ? (from === "walk" ? ["walk"] : ["walk_in", "walk"]) : from === "walk" ? ["walk_out", to] : [to];
-export const clipUrl = (id: KappaId, clip: KappaClip, ext: "webm" | "webp") => `${MASCOT_CLIPS}/${id}_${clip}.${ext}`;
+export const clipUrl = (id: KappaId, clip: KappaClip, width: ClipWidth) => `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`;
 
 type Character = { name: string; artboard: string; machine: string; still: string };
 const character = (name: string, artboard: string, id: CharacterId): Character => ({

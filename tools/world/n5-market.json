@@ -11,8 +11,8 @@
   "ponds": [],
   "river": [[8, -44], [8.5, -36], [9, -22], [10, -6], [9.5, 8], [7.5, 24], [6, 36], [6, 44]],
   "road": [
-    [-52, 6], [-44, 6], [-36, 5.5], [-28, 5], [-20, 4.5], [-12, 4], [-4, 4], [4, 4.5], [12, 3.5], [15.5, -1],
-    [16, -7], [15.5, -13], [18, -18], [24, -20], [31, -19.5], [38, -17], [44, -14], [52, -13]
+    [-52, 6], [-44, 6], [-36, 5.5], [-28, 5], [-20, 4.5], [-12, 4], [-4, 4], [4, 4.5], [12, 3.5],
+    [15.5, -1], [16, -7], [15.5, -13], [18, -18], [24, -20], [31, -19.5], [38, -17], [44, -14], [52, -13]
   ],
   "towns": [
     {"id": "street", "name": "Main Street", "host": "tanuki", "at": [-24, 0]},
@@ -32,35 +32,19 @@
   ],
   "exit": {"name": "To Inari Shrine Town", "next": "Inari Shrine Town", "at": [46.5, -13.6]},
   "zones": [
-    {"id": "street", "at": [-22, 4], "r": 22, "ground": ["#cfc7a2", "#bdb58f"], "road": "#bdb5a5", "bare": true,
-     "mood": {"sky": "#e9f0f4", "fog": "#efe8da", "fogNear": 50, "fogFar": 135, "sun": "#ffe6c0", "sunIntensity": 2.8,
-              "hemiSky": "#fff4e6", "hemiGround": "#a89f78", "hemiIntensity": 1.0, "exposure": 1.06,
-              "tint": [1.05, 1.0, 0.93], "saturation": 1.12, "bloom": 0.22, "night": 0}},
-    {"id": "canal", "at": [13, -6], "r": 13, "ground": ["#8fb86a", "#7fa85c"], "road": "#b1a78e", "grass": "grass_lush",
-     "patch": ["#a6c27a", 0.3],
-     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
-              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
-              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
-    {"id": "lane", "at": [32, -19], "r": 15, "ground": ["#bcae8e", "#a99b7c"], "road": "#a39680", "bare": true,
-     "mood": {"sky": "#f0e6d8", "fog": "#efe2cf", "fogNear": 42, "fogFar": 120, "sun": "#ffd6a0", "sunIntensity": 2.5,
-              "hemiSky": "#fff0dc", "hemiGround": "#a08c6a", "hemiIntensity": 0.95, "exposure": 1.04,
-              "tint": [1.07, 0.99, 0.9], "saturation": 1.08, "bloom": 0.28, "night": 0}},
-    {"id": "square", "at": [25, 9], "r": 13, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
-     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
-              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
-              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
-    {"id": "square_west", "at": [0.5, 15], "r": 9, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
-     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
-              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
-              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}},
-    {"id": "square_north", "at": [28.5, -8.5], "r": 10, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true,
-     "mood": {"sky": "#e2eef0", "fog": "#e4ece6", "fogNear": 45, "fogFar": 125, "sun": "#fff0d6", "sunIntensity": 2.4,
-              "hemiSky": "#f2fbf6", "hemiGround": "#86a072", "hemiIntensity": 1.05, "exposure": 1.03,
-              "tint": [1.0, 1.01, 1.0], "saturation": 1.08, "bloom": 0.25, "night": 0}}
+    {"id": "street", "at": [-22, 4], "r": 22, "ground": ["#cfc7a2", "#bdb58f"], "road": "#bdb5a5", "bare": true, "mood": {"sky": "#d7e7f5", "fog": "#e6eae9", "fogNear": 53.5, "fogFar": 145.5, "sun": "#ffeecf", "sunIntensity": 2.94, "hemiSky": "#fff4e2", "hemiGround": "#b1a279", "hemiIntensity": 1.035, "exposure": 1.088, "tint": [1.057, 1.0, 0.923], "saturation": 1.141, "bloom": 0.206, "night": 0.0}},
+    {"id": "canal", "at": [13, -6], "r": 13, "ground": ["#8fb86a", "#7fa85c"], "road": "#b1a78e", "grass": "grass_lush", "patch": ["#a6c27a", 0.3], "mood": {"sky": "#d5e6f4", "fog": "#e3ebed", "fogNear": 52.0, "fogFar": 142.5, "sun": "#fff1d6", "sunIntensity": 2.82, "hemiSky": "#fbf6e7", "hemiGround": "#a7a378", "hemiIntensity": 1.05, "exposure": 1.079, "tint": [1.042, 1.003, 0.944], "saturation": 1.129, "bloom": 0.215, "night": 0.0}},
+    {"id": "lane", "at": [32, -19], "r": 15, "ground": ["#bcae8e", "#a99b7c"], "road": "#a39680", "bare": true, "mood": {"sky": "#d9e4ec", "fog": "#e6e8e6", "fogNear": 51.1, "fogFar": 141.0, "sun": "#ffe9c6", "sunIntensity": 2.85, "hemiSky": "#fff3df", "hemiGround": "#af9d75", "hemiIntensity": 1.02, "exposure": 1.082, "tint": [1.063, 0.997, 0.914], "saturation": 1.129, "bloom": 0.224, "night": 0.0}},
+    {"id": "square", "at": [25, 9], "r": 13, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true, "mood": {"sky": "#d5e6f4", "fog": "#e3ebed", "fogNear": 52.0, "fogFar": 142.5, "sun": "#fff1d6", "sunIntensity": 2.82, "hemiSky": "#fbf6e7", "hemiGround": "#a7a378", "hemiIntensity": 1.05, "exposure": 1.079, "tint": [1.042, 1.003, 0.944], "saturation": 1.129, "bloom": 0.215, "night": 0.0}},
+    {"id": "square_west", "at": [0.5, 15], "r": 9, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true, "mood": {"sky": "#d5e6f4", "fog": "#e3ebed", "fogNear": 52.0, "fogFar": 142.5, "sun": "#fff1d6", "sunIntensity": 2.82, "hemiSky": "#fbf6e7", "hemiGround": "#a7a378", "hemiIntensity": 1.05, "exposure": 1.079, "tint": [1.042, 1.003, 0.944], "saturation": 1.129, "bloom": 0.215, "night": 0.0}},
+    {"id": "square_north", "at": [28.5, -8.5], "r": 10, "ground": ["#cbc3a0", "#b9b18d"], "road": "#b1a78e", "bare": true, "mood": {"sky": "#d5e6f4", "fog": "#e3ebed", "fogNear": 52.0, "fogFar": 142.5, "sun": "#fff1d6", "sunIntensity": 2.82, "hemiSky": "#fbf6e7", "hemiGround": "#a7a378", "hemiIntensity": 1.05, "exposure": 1.079, "tint": [1.042, 1.003, 0.944], "saturation": 1.129, "bloom": 0.215, "night": 0.0}}
   ],
   "squares": [
     {"at": [25, 9], "size": [18, 14], "comment": "the morning market over the bridge, by the road"},
     {"at": [0.5, 15], "size": [10, 10], "turn": -90, "comment": "by the end of main street, open towards it"},
     {"at": [28.5, -8.5], "size": [11, 9], "comment": "between the fish market and storehouse lane"}
-  ]
+  ],
+  "mood": {"sky": "#cfe3f5", "fog": "#e2ebf0", "fogNear": 55, "fogFar": 150, "sun": "#fff1d6", "sunIntensity": 3.0, "hemiSky": "#fff4e0", "hemiGround": "#b5a47a", "hemiIntensity": 1.05, "exposure": 1.1, "tint": [1.06, 1.0, 0.92], "saturation": 1.15, "bloom": 0.2, "night": 0},
+  "atmos": {"sun": [-10, 34, 12], "shadowSoft": 2, "skyTop": "#4f9de8", "env": ["#6fb0ee", "#f6ecd8", "#a89a70"], "land": {"field": "#bcc277", "hills": ["#aab56b", "#9eaa62"], "woods": ["#5a7d44", "#66894c"]}, "clouds": {"n": 24, "color": "#ffffff", "y": 60, "glow": 0.35}, "tint": {"ground": [1.12, 1.0, 0.8], "grass": [1.04, 1.0, 0.92], "foliage": [1.03, 1.0, 0.94]}, "wind": 1.0, "contrast": 1.06, "vignette": 0.22, "haze": -0.25, "air": ["birds", "motes"], "airColor": "#fff0c8"},
+  "palette": {"ground": ["#c9b98a", 0.22], "grass": "#a8b766", "grass_lush": "#8faa55", "grass_dark": "#728e4a", "leaf": "#86ae5a"}
 }

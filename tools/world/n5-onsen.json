@@ -26,7 +26,12 @@
     {"at": [8, -36], "r": 14, "h": 2.0},
     {"at": [40, -58], "r": 11, "h": 5.0}
   ],
-  "road": [[-56.6, 0.8], [-51, 1.5], [-45.5, 1.9], [-40, 0.8], [-34.5, -2.4], [-30, -4.3], [-23, -3.6], [-17, -1.2], [-12.5, 3.2], [-9.5, 8.6], [-7.5, 13.0], [-4.5, 15.6], [-1.4, 14.2], [4.2, 10.6], [9.8, 6.9], [15, 3.0], [20.2, -1.4], [25, -6.1], [29.7, -10.9], [33.6, -16], [37.4, -21.2], [42.5, -22.4], [48, -20.6], [53.5, -21.8], [57.5, -26.5], [60, -31.5], [64.5, -37.5], [70, -42.5], [76, -47], [86, -52]],
+  "road": [
+    [-56.6, 0.8], [-51, 1.5], [-45.5, 1.9], [-40, 0.8], [-34.5, -2.4], [-30, -4.3], [-23, -3.6], [-17, -1.2], [-12.5, 3.2],
+    [-9.5, 8.6], [-7.5, 13.0], [-4.5, 15.6], [-1.4, 14.2], [4.2, 10.6], [9.8, 6.9], [15, 3.0], [20.2, -1.4], [25, -6.1],
+    [29.7, -10.9], [33.6, -16], [37.4, -21.2], [42.5, -22.4], [48, -20.6], [53.5, -21.8], [57.5, -26.5], [60, -31.5], [64.5, -37.5],
+    [70, -42.5], [76, -47], [86, -52]
+  ],
   "towns": [
     {"id": "square", "name": "Bathhouse Square", "host": "tanuki", "at": [-30, -8]},
     {"id": "street", "name": "The Inn Street", "host": "tanuki", "at": [14, 2]},
@@ -54,5 +59,6 @@
     {"id": "kawara", "at": [-41, 38], "r": 10, "ground": ["#cfc8b8", "#b6ae9e"], "road": "#cfc6b4", "bare": true, "effect": "mist", "effectR": 7, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
     {"id": "hill", "at": [55, -22], "r": 15, "ground": ["#7da35c", "#6c934f"], "road": "#c4b89c", "grass": "grass_lush", "flowers": 0.06, "flower_kinds": ["flower_violet", "clover"], "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
     {"id": "grove", "at": [42, 30], "r": 18, "ground": ["#5f8a4a", "#52793f"], "road": "#b9ad92", "grass": "grass_dark", "effect": "dragonflies", "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}}
-  ]
+  ],
+  "atmos": {"sun": [-36, 7, -14], "shadowSoft": 5, "skyTop": "#2a3276", "env": ["#3a4486", "#e48a6a", "#2e2a2a"], "land": {"field": "#3d5a3e", "hills": ["#3a5236", "#33492f"], "woods": ["#2a4430", "#2f4a32"], "forest": "#2e3e50", "rock": "#5a6078", "snow": "#c8c0d8"}, "clouds": {"n": 18, "color": "#e8a08a", "y": 60, "glow": 0.5}, "tint": {"ground": [0.95, 0.92, 0.96], "grass": [0.86, 0.88, 1.0], "foliage": [0.86, 0.88, 1.0]}, "wind": 0.5, "wet": 0.4, "contrast": 1.04, "vignette": 0.38, "haze": 0.45, "air": ["groundmist"]}
 }

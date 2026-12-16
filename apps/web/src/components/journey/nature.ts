@@ -165,7 +165,7 @@ function addWind(m: THREE.MeshStandardMaterial, time: { value: number }, sway: n
   m.needsUpdate = true;
 }
 
-export function createNature(anisotropy: number) {
+export function createNature(anisotropy: number, wind = 1) {
   const time = { value: 0 };
   let flowing: { tex: THREE.Texture; du: number; dv: number; owner: THREE.Material }[] = [];
   let foams: THREE.MeshStandardMaterial[] = [];
@@ -412,10 +412,10 @@ export function createNature(anisotropy: number) {
     const first = !done.has(m);
     done.add(m);
     if (GRASS.has(name)) {
-      if (first) addWind(m, time, SWAY_GRASS, true);
+      if (first) addWind(m, time, SWAY_GRASS * wind, true);
       mesh.castShadow = false; // thousands of thin blades would only streak the ground with hatching
     } else if (FOLIAGE.has(name)) {
-      if (first) addWind(m, time, SWAY[name] ?? SWAY_FOLIAGE, false);
+      if (first) addWind(m, time, (SWAY[name] ?? SWAY_FOLIAGE) * wind, false);
     } else if (name === "water") {
       const deep = !mesh.geometry.getAttribute("color");
       mesh.material = waters.get(m)?.[deep ? "deep" : "depth"] ?? makeWater(m, deep);

@@ -50,6 +50,7 @@ UV_SPAN = 48.0  # metres; keep in step with UV_SPAN in apps/web/src/components/j
 def mat(name, color, rough=0.85, emit=None, vcol=False):
     if name in MATS:
         return MATS[name]
+    color = PALETTE[name] if not vcol and isinstance(PALETTE.get(name), str) else color
     MAT_INFO[name] = (color, rough, emit)
     m = bpy.data.materials.new(name)
     try:
@@ -80,9 +81,12 @@ def srgb(h):
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
+PALETTE = {}  # a town's own colours for some materials (its layout's "palette": the pass's dry alpine grass)
+
+
 def leafy(name, color, rough=0.9):
     """Foliage and grass: the colour goes into the vertex colours (shaded light to dark), the material is white."""
-    LEAF_COL[name] = color
+    LEAF_COL[name] = PALETTE.get(name, color) if isinstance(PALETTE.get(name, color), str) else color
     return mat(name, "#ffffff", rough, vcol=True)
 
 
@@ -391,6 +395,7 @@ def noise(x, z):
 
 layout_path, out_dir = sys.argv[1], sys.argv[2].rstrip("/")
 L = json.load(open(layout_path))
+PALETTE.update(L.get("palette", {}))
 W, D = L["size"]
 X0, X1, Z0, Z1 = -W / 2, W / 2, -D / 2, D / 2
 road = resample(catmull(L["road"]))
@@ -546,6 +551,9 @@ def ground_colour(x, z, h):
             if z_.get("patch"):  # a zone's own patches (moss, clover, bare earth): [colour, strength]
                 c = c.lerp(Vector(hexcol(z_["patch"][0])[:3]),
                            w * z_["patch"][1] * smoothstep(0.05, 0.5, noise(x * 3.1 + 2, z * 2.9 - 1)))
+    if "ground" in PALETTE:  # a town's own cast over all its land (dry alpine turf, sun-baked lots, wet green)
+        tone, k = PALETTE["ground"]
+        c = c.lerp(Vector(hexcol(tone)[:3]), k * (0.75 + 0.5 * noise(x * 1.3 + 7, z * 1.1 - 3)))
     if RIM:  # the rim is woodland: dark leaf litter and moss under the trees
         rim = smoothstep(RIM["width"], RIM["width"] * 0.35, min(x - X0, X1 - x, z - Z0, Z1 - z))
         floor = Vector(hexcol("#4f6b3a")[:3]).lerp(Vector(hexcol("#6b5a3c")[:3]), 0.5 + noise(x * 2.3, z * 2.1))
@@ -4405,6 +4413,7 @@ json.dump({
     "zones": [{k: z_[k] for k in ("id", "at", "r", "mood", "effect", "effectAt", "effectR", "steam") if k in z_} for z_ in ZONES],
     "mood": L.get("mood"),  # the town's own air between its areas (the app's clear spring day if none)
     "weather": L.get("weather"),  # e.g. "rain": falls all over the town
+    "atmos": L.get("atmos"),  # the town's own hour and weather (apps/web/src/components/journey/atmos.ts)
     "size": L["size"],
     "title": L.get("title"),
     "rim": RIM,

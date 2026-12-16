@@ -25,7 +25,8 @@
   "river": [[-24, -21], [-20.5, -13], [-16.5, -6], [-15.5, 0], [-18, 4], [-14, 11], [-6, 16], [4, 19], [14, 19.5], [22, 19], [26, 20]],
   "road": [
     [-40, 19], [-34, 17.5], [-27, 17.5], [-19, 17.5], [-13, 14], [-10.5, 8], [-11, 1], [-12.5, -6], [-14, -12],
-    [-11, -18], [-4, -20], [3, -18], [8, -13], [11, -7], [13, 0], [18, 3.5], [26, 4], [34, 3], [41, 2], [49, 2]
+    [-11, -18], [-4, -20], [3, -18], [8, -13], [11, -7], [13, 0], [18, 3.5], [26, 4], [34, 3],
+    [41, 2], [49, 2]
   ],
   "towns": [
     {"id": "home", "name": "Kappa's Home", "host": "kappa", "at": [-24, 14]},
@@ -45,27 +46,11 @@
   ],
   "exit": {"name": "To Tanuki's Market", "next": "Tanuki's Market", "at": [44, 2]},
   "zones": [
-    {"id": "home", "at": [-24, 10], "r": 19, "ground": ["#5f9a48", "#4d8a3e"], "road": "#93875c", "grass": "grass_lush",
-     "patch": ["#3f7a35", 0.45], "flowers": 0.12,
-     "flower_kinds": ["clover", "clover", "flower_violet", "flower_pink"], "effect": "dragonflies", "effectAt": [-23, 3], "effectR": 11,
-     "mood": {"sky": "#cfe4dc", "fog": "#c8ded6", "fogNear": 30, "fogFar": 105, "sun": "#e9f3ff", "sunIntensity": 1.8,
-              "hemiSky": "#e9fff4", "hemiGround": "#5b8c55", "hemiIntensity": 1.15, "exposure": 0.98,
-              "tint": [0.96, 1.02, 1.0], "saturation": 1.04, "bloom": 0.4, "night": 0}},
-    {"id": "falls", "at": [-14, -20], "r": 17, "ground": ["#6a9653", "#5a8549"], "road": "#9a9580", "grass": "grass_dark",
-     "patch": ["#4a7a3c", 0.4], "effect": "mist", "effectAt": [-24, -24], "effectR": 6,
-     "mood": {"sky": "#cddfe0", "fog": "#c2d6d4", "fogNear": 24, "fogFar": 92, "sun": "#eef6ff", "sunIntensity": 1.6,
-              "hemiSky": "#e3f2f0", "hemiGround": "#557a52", "hemiIntensity": 1.12, "exposure": 1.0,
-              "tint": [0.95, 1.01, 1.03], "saturation": 1.0, "bloom": 0.35, "night": 0}},
-    {"id": "forest", "at": [-1, -5], "r": 10, "ground": ["#4f7d3e", "#5d8a47"], "road": "#8d8a74", "grass": "grass_dark",
-     "patch": ["#3c6a33", 0.5], "effect": "leaves",
-     "mood": {"sky": "#cfe0d6", "fog": "#c3d6c8", "fogNear": 26, "fogFar": 96, "sun": "#fff2d6", "sunIntensity": 2.0,
-              "hemiSky": "#e6f5e4", "hemiGround": "#4f7a46", "hemiIntensity": 1.05, "exposure": 0.98,
-              "tint": [0.98, 1.02, 0.97], "saturation": 1.06, "bloom": 0.4, "night": 0}},
-    {"id": "fields", "at": [24, 2], "r": 24, "ground": ["#9cc06a", "#8bb25c"], "road": "#c9b07a", "grass": "grass",
-     "patch": ["#c9c27a", 0.3], "flowers": 0.22,
-     "flower_kinds": ["flower_yellow", "flower_yellow", "clover", "flower_pink", "flower_violet", "flower_red"], "effect": "butterflies",
-     "mood": {"sky": "#e4efe9", "fog": "#e9eadb", "fogNear": 45, "fogFar": 130, "sun": "#ffe9c4", "sunIntensity": 2.6,
-              "hemiSky": "#fff7e6", "hemiGround": "#93a86a", "hemiIntensity": 1.0, "exposure": 1.04,
-              "tint": [1.04, 1.0, 0.94], "saturation": 1.1, "bloom": 0.25, "night": 0}}
-  ]
+    {"id": "home", "at": [-24, 10], "r": 19, "ground": ["#5f9a48", "#4d8a3e"], "road": "#93875c", "grass": "grass_lush", "patch": ["#3f7a35", 0.45], "flowers": 0.12, "flower_kinds": ["clover", "clover", "flower_violet", "flower_pink"], "effect": "dragonflies", "effectAt": [-23, 3], "effectR": 11, "mood": {"sky": "#d0e5de", "fog": "#cadfd8", "fogNear": 31.2, "fogFar": 108.0, "sun": "#ecf4ff", "sunIntensity": 1.86, "hemiSky": "#e9fef3", "hemiGround": "#5b8c55", "hemiIntensity": 1.135, "exposure": 0.986, "tint": [0.963, 1.02, 1.003], "saturation": 1.046, "bloom": 0.376, "night": 0.0}},
+    {"id": "falls", "at": [-14, -20], "r": 17, "ground": ["#6a9653", "#5a8549"], "road": "#9a9580", "grass": "grass_dark", "patch": ["#4a7a3c", 0.4], "effect": "mist", "effectAt": [-24, -24], "effectR": 6, "mood": {"sky": "#cee1e1", "fog": "#c5dad6", "fogNear": 27.0, "fogFar": 98.9, "sun": "#eff6ff", "sunIntensity": 1.72, "hemiSky": "#e4f5f1", "hemiGround": "#577f53", "hemiIntensity": 1.114, "exposure": 1.0, "tint": [0.956, 1.013, 1.024], "saturation": 1.018, "bloom": 0.341, "night": 0.0}},
+    {"id": "forest", "at": [-1, -5], "r": 10, "ground": ["#4f7d3e", "#5d8a47"], "road": "#8d8a74", "grass": "grass_dark", "patch": ["#3c6a33", 0.5], "effect": "leaves", "mood": {"sky": "#d0e2da", "fog": "#c6dace", "fogNear": 28.4, "fogFar": 101.7, "sun": "#fbf3e2", "sunIntensity": 2.0, "hemiSky": "#e7f7e8", "hemiGround": "#537f4a", "hemiIntensity": 1.065, "exposure": 0.986, "tint": [0.977, 1.02, 0.982], "saturation": 1.06, "bloom": 0.376, "night": 0.0}},
+    {"id": "fields", "at": [24, 2], "r": 24, "ground": ["#9cc06a", "#8bb25c"], "road": "#c9b07a", "grass": "grass", "patch": ["#c9c27a", 0.3], "flowers": 0.22, "flower_kinds": ["flower_yellow", "flower_yellow", "clover", "flower_pink", "flower_violet", "flower_red"], "effect": "butterflies", "mood": {"sky": "#dfede7", "fog": "#e1e8db", "fogNear": 41.7, "fogFar": 125.5, "sun": "#fbedd6", "sunIntensity": 2.42, "hemiSky": "#f8f8ea", "hemiGround": "#82a064", "hemiIntensity": 1.03, "exposure": 1.028, "tint": [1.019, 1.006, 0.961], "saturation": 1.088, "bloom": 0.271, "night": 0.0}}
+  ],
+  "mood": {"sky": "#d2e7e3", "fog": "#cde2dc", "fogNear": 34, "fogFar": 115, "sun": "#f2f6ff", "sunIntensity": 2.0, "hemiSky": "#e8fbf2", "hemiGround": "#5b8c55", "hemiIntensity": 1.1, "exposure": 1.0, "tint": [0.97, 1.02, 1.01], "saturation": 1.06, "bloom": 0.32, "night": 0},
+  "atmos": {"sun": [30, 17, -14], "shadowSoft": 4, "skyTop": "#9cc9e2", "env": ["#a6d2ea", "#e6f3ee", "#5f9a58"], "land": {"field": "#8cbf78", "hills": ["#7fb36c", "#72a862"], "woods": ["#456f42", "#4f7b49"]}, "clouds": {"n": 10, "color": "#f4fbff", "glow": 0.3}, "tint": {"ground": [0.9, 1.02, 0.98], "grass": [0.86, 1.04, 0.98], "foliage": [0.88, 1.03, 1.0]}, "wind": 0.8, "contrast": 0.97, "vignette": 0.3, "haze": 0.25, "air": ["groundmist"]}
 }

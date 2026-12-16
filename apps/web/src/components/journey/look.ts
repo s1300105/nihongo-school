@@ -22,14 +22,16 @@ const Grade = {
     saturation: { value: 1.12 },
     tint: { value: new THREE.Vector3(1.03, 1.0, 0.95) },
     vignette: { value: 0.28 },
+    contrast: { value: 1.0 },
   },
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float saturation; uniform vec3 tint; uniform float vignette; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float saturation; uniform vec3 tint; uniform float vignette; uniform float contrast; varying vec2 vUv;
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
       float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
       c.rgb = mix(vec3(l), c.rgb, saturation) * tint;
+      c.rgb = max(vec3(0.0), (c.rgb - 0.5) * contrast + 0.5);
       float d = distance(vUv, vec2(0.5));
       c.rgb *= mix(1.0, smoothstep(0.9, 0.3, d), vignette);
       gl_FragColor = c;
@@ -37,7 +39,7 @@ const Grade = {
 };
 
 /** A sky-coloured environment for reflections: blue above, a warm haze at the horizon, green below. */
-export function skyEnvironment(renderer: THREE.WebGLRenderer) {
+export function skyEnvironment(renderer: THREE.WebGLRenderer, colors?: [string, string, string]) {
   const env = new THREE.Scene();
   env.add(
     new THREE.Mesh(
@@ -45,9 +47,9 @@ export function skyEnvironment(renderer: THREE.WebGLRenderer) {
       new THREE.ShaderMaterial({
         side: THREE.BackSide,
         uniforms: {
-          top: { value: new THREE.Color("#8cc2ee") },
-          horizon: { value: new THREE.Color("#f4eee2") },
-          bottom: { value: new THREE.Color("#7fa868") },
+          top: { value: new THREE.Color(colors?.[0] ?? "#8cc2ee") },
+          horizon: { value: new THREE.Color(colors?.[1] ?? "#f4eee2") },
+          bottom: { value: new THREE.Color(colors?.[2] ?? "#7fa868") },
         },
         vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
         fragmentShader:
@@ -112,6 +114,7 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   composer.addPass(grade);
 
   let quality: Quality = "high";
+  let vignette = 0.28;
   const apply = () => {
     ao.enabled = quality === "high";
     bloom.enabled = quality !== "low";
@@ -128,11 +131,17 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       grade.uniforms.saturation.value = saturation;
       bloom.strength = bloomStrength;
     },
+    /** The town's own grade: contrast and the map's vignette. */
+    look(contrast = 1, mapVignette = 0.28) {
+      grade.uniforms.contrast.value = contrast;
+      vignette = mapVignette;
+      grade.uniforms.vignette.value = vignette;
+    },
     /** On the journey: focus on the kappa, blur what lies far beyond, a stronger vignette. */
     journey(on: boolean, focus = 5) {
       dof.enabled = on && quality === "high";
       (dof.uniforms as Record<string, { value: number }>).focus.value = focus;
-      grade.uniforms.vignette.value = on ? 0.5 : 0.28;
+      grade.uniforms.vignette.value = on ? Math.max(0.5, vignette) : vignette;
     },
     render() {
       if (quality === "low") renderer.render(scene, camera);

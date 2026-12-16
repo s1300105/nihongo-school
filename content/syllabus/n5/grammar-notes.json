@@ -22,9 +22,9 @@
         "near you"
       ],
       [
-        "はい、それは日本語です。",
-        "Yes, that is Japanese.",
-        ""
+        "はい、これは日本語です。",
+        "Yes, this is Japanese.",
+        "near me"
       ],
       [
         "あれは何ですか。",
@@ -41,7 +41,7 @@
       [
         "これ何ですか。",
         "これは何ですか。",
-        "Keep は after これ: it marks what you are talking about."
+        "In polite speech, keep は after これ: it marks what you are talking about."
       ],
       [
         "どれは私の名前ですか。",
@@ -160,8 +160,8 @@
     "points": [
       "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ and 五つ いつつ come in the next lesson.",
       "The count goes after を, right before ください: りんごを三つください.",
-      "〜個 (こ) counts small, round things and works with any number: 十個, 二十個. (You will meet it in the next lesson.)",
-      "全部 means \"all of it\": 全部ください (I'll take all of them). (Also coming in the next lesson.)"
+      "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ. (You will meet it in the next lesson.)",
+      "全部 means \"all; everything\": 全部ください (I'll take all of them). (Also coming in the next lesson.)"
     ],
     "examples": [
       [
@@ -176,7 +176,7 @@
       ],
       [
         "パンを二つおねがいします。",
-        "Two breads, please.",
+        "Two bread rolls, please.",
         ""
       ],
       [
@@ -226,8 +226,8 @@
         "near you"
       ],
       [
-        "あの店は先生の店です。",
-        "That shop over there is my teacher's shop.",
+        "あの店はたぬきさんの店です。",
+        "That shop over there is Tanuki's shop.",
         ""
       ],
       [
@@ -262,7 +262,7 @@
     "points": [
       "高い, 安い, 大きい, 小さい are い-adjectives: they end in い.",
       "Say them with です (高いです), or put them straight before a noun (高いりんご).",
-      "To say \"not ~\", change the last い to くないです: 高い → 高くないです. (いい is special: よくないです.)",
+      "Not every word that ends in い is an い-adjective: 嫌い (coming soon) only looks like one.",
       "大きな and 小さな mean the same as 大きい and 小さい, but they only go before a noun: 大きなりんご."
     ],
     "examples": [
@@ -312,9 +312,8 @@
     ],
     "points": [
       "Say what you like with が: 魚が好きです (I like fish). Not を.",
-      "嫌いです is \"don't like\" — it is quite strong. 大好きです is \"love\".",
-      "Asking: 〜は好きですか (Do you like ~?). は here means \"as for ~\".",
-      "好き also goes before a noun with な: 好きな食べ物 (a food I like, my favorite food)."
+      "嫌いです is \"don't like\" — it is strong, close to \"hate\". Softer: 好きじゃないです. 大好きです is \"love\".",
+      "Asking: 〜は好きですか (Do you like ~?). は here means \"as for ~\"."
     ],
     "examples": [
       [
@@ -352,7 +351,7 @@
       [
         "カレーが大好きいです。",
         "カレーが大好きです。",
-        "好き, 嫌い, 大好き don't end in い: just add です."
+        "好き, 嫌い, 大好き are not い-adjectives (嫌い only looks like one): just add です."
       ]
     ]
   },
@@ -361,7 +360,7 @@
       "Noun ＋ と ＋ Noun"
     ],
     "points": [
-      "と means \"and\". It joins nouns: お茶とお菓子 (tea and sweets).",
+      "と means \"and\". It joins nouns: お茶とお菓子 (green tea and sweets).",
       "It gives the whole list: お茶とお菓子をください means exactly those two things.",
       "It joins nouns only — not adjectives, and not two sentences.",
       "For three things: パンと水と牛乳."
@@ -369,7 +368,7 @@
     "examples": [
       [
         "お茶とお菓子をください。",
-        "Tea and sweets, please.",
+        "Green tea and sweets, please.",
         ""
       ],
       [
@@ -405,7 +404,9 @@
       "ここ here (near me), そこ there (near you), あそこ over there (far from both), どこ where.",
       "Ask with the thing first: 店はどこですか (Where is the shop?).",
       "Answer the same way: 店はあそこです.",
-      "Soon you will ask for the toilet: トイレはどこですか."
+      "Ask for the toilet: トイレはどこですか.",
+      "ここは店です means \"this place is a shop\": ここは X です says what the place is.",
+      "Put の after them for \"the … here / there\": ここの食べ物 (the food here), あそこの店 (the shop over there), どこのパン (bread from where?)."
     ],
     "examples": [
       [
@@ -498,7 +499,7 @@
       ],
       [
         "お茶を飲みます。",
-        "I drink tea.",
+        "I drink green tea.",
         ""
       ],
       [
@@ -507,8 +508,8 @@
         ""
       ],
       [
-        "この店は魚を売ります。",
-        "This shop sells fish.",
+        "このカップを売ります。",
+        "I'll sell this cup.",
         ""
       ],
       [
@@ -538,7 +539,7 @@
       "を marks the thing an action is done to: what you eat, drink, buy or sell.",
       "It is written を but said \"o\".",
       "It comes right after the thing, usually just before the verb: パンを食べます.",
-      "With a question word: 何を食べますか (What do you eat?)."
+      "With a question word: 何を食べますか (What will you eat?)."
     ],
     "examples": [
       [
@@ -553,12 +554,12 @@
       ],
       [
         "何を買いますか。",
-        "What do you buy?",
+        "What will you buy?",
         ""
       ],
       [
         "お茶とお菓子を買います。",
-        "I buy tea and sweets.",
+        "I buy green tea and sweets.",
         ""
       ]
     ],
@@ -633,12 +634,12 @@
     "examples": [
       [
         "かっぱさんですか。",
-        "Are you Mr. Kappa?",
+        "Are you Kappa?",
         ""
       ],
       [
-        "名前はたぬきですか。",
-        "Is your name Tanuki?",
+        "てんぐさんですか。",
+        "Are you Tengu?",
         ""
       ],
       [
@@ -708,8 +709,7 @@
     "points": [
       "の joins two nouns like 's or \"of\": 私の名前 (my name).",
       "The owner comes first, the thing second: かっぱさんの名前 (Kappa's name).",
-      "の can also say what kind: 日本の学生 (a student in Japan) — coming soon.",
-      "You can chain them: 私の友達の名前 (my friend's name)."
+      "の can also say what kind, as in \"a student from Japan\" — coming soon."
     ],
     "examples": [
       [
@@ -718,13 +718,13 @@
         ""
       ],
       [
-        "たぬきさんの名前はたぬきです。",
-        "Tanuki's name is Tanuki.",
+        "たぬきさんの名前ですか。",
+        "Is it Tanuki's name?",
         ""
       ],
       [
-        "きつねさんの名前はきつねですか。",
-        "Is Kitsune's name Kitsune?",
+        "いいえ、私の名前です。",
+        "No, it's my name.",
         ""
       ]
     ],
@@ -823,13 +823,13 @@
     ],
     "points": [
       "何 (what) and 誰 (who) go where the answer will go: 名前は何ですか → 名前はかっぱです.",
-      "何 is read なん before です, の or 語 (何ですか, 何語) and なに elsewhere.",
+      "何 is read なん before です and の and before counters (何ですか, 何語, 何歳), and なに mostly when a particle follows (何が, 何を — later).",
       "Keep か at the end: it is still a question.",
       "誰の means \"whose\": 誰の名前ですか (Whose name is it?)."
     ],
     "examples": [
       [
-        "あなたの名前は何ですか。",
+        "名前は何ですか。",
         "What is your name?",
         ""
       ],
@@ -844,8 +844,8 @@
         "なんご"
       ],
       [
-        "あなたは誰ですか。",
-        "Who are you?",
+        "誰の番号ですか。",
+        "Whose number is it?",
         ""
       ],
       [
@@ -856,8 +856,8 @@
     ],
     "mistakes": [
       [
-        "何はあなたの名前ですか。",
-        "あなたの名前は何ですか。",
+        "何は名前ですか。",
+        "名前は何ですか。",
         "Put 何 where the answer goes, not first with は."
       ]
     ]

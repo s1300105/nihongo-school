@@ -227,6 +227,15 @@
     },
     {
      "kind": "word",
+     "code": "V0696",
+     "label": "そう",
+     "reading": "そう",
+     "tier": "use",
+     "meaning": "so; that way (そうです)",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
      "code": "V0458",
      "label": "はい",
      "reading": "はい",
@@ -242,15 +251,6 @@
      "tier": "use",
      "meaning": "no",
      "pos": "interjection"
-    },
-    {
-     "kind": "word",
-     "code": "V0696",
-     "label": "そう",
-     "reading": "そう",
-     "tier": "use",
-     "meaning": "so; that way (そうです)",
-     "pos": "adverb"
     },
     {
      "kind": "grammar",
@@ -908,7 +908,7 @@
    "number": 7,
    "sceneEn": "The cucumber patch",
    "sceneJa": "きゅうり畑で言葉を聞く",
-   "canDo": "Say which languages you speak",
+   "canDo": "Ask what and who; say which language you study or teach",
    "items": [
     {
      "kind": "kana",
@@ -1836,7 +1836,7 @@
     {
      "kind": "word",
      "code": "V0254",
-     "label": "御飯",
+     "label": "ご飯",
      "reading": "ごはん",
      "tier": "use",
      "meaning": "cooked rice,  meal",
@@ -3455,7 +3455,7 @@
     {
      "kind": "word",
      "code": "V0012",
-     "label": "朝御飯",
+     "label": "朝ご飯",
      "reading": "あさごはん",
      "tier": "use",
      "meaning": "breakfast",
@@ -3703,7 +3703,7 @@
     {
      "kind": "word",
      "code": "V0501",
-     "label": "昼御飯",
+     "label": "昼ご飯",
      "reading": "ひるごはん",
      "tier": "use",
      "meaning": "midday meal",
@@ -3721,7 +3721,7 @@
     {
      "kind": "word",
      "code": "V0488",
-     "label": "晩御飯",
+     "label": "晩ご飯",
      "reading": "ばんごはん",
      "tier": "use",
      "meaning": "evening meal",

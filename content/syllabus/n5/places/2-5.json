@@ -3,7 +3,7 @@
     "魚": ["fish", "この魚はいくらですか。", "How much is this fish?"],
     "肉": ["meat", "その肉は高いです。", "That meat is expensive."],
     "卵": ["egg", "卵を六個ください。", "Six eggs, please."],
-    "御飯": ["rice, a meal", "ご飯をください。", "Rice, please."],
+    "ご飯": ["rice, a meal", "ご飯をください。", "Rice, please."],
     "カレー": ["curry", "このカレーは安いです。", "This curry is cheap."],
     "しょうゆ": ["soy sauce", "しょうゆをください。", "Soy sauce, please."],
     "辛い": ["spicy", "このカレーは辛いです。", "This curry is spicy."],
@@ -19,14 +19,14 @@
   },
   "grammar": {
     "G36": {
-      "explain": "Say what you like with 〜が好きです: 魚が好きです (I like fish). 嫌いです means \"don't like\", 大好きです means \"love\". The thing you like takes が, not を.",
+      "explain": "Say what you like with 〜が好きです: 魚が好きです (I like fish). 大好きです means \"love\". 嫌いです means \"don't like\", but it is strong, close to \"hate\"; 好きじゃないです is softer. The thing you like takes が, not を.",
       "examples": [["魚が好きです。", "I like fish."], ["肉が嫌いです。", "I don't like meat."]]
     }
   },
   "sentences": [
     ["これは魚です。", "This is fish."],
     ["この魚はいくらですか。", "How much is this fish?"],
-    ["魚を二つください。", "Two fish, please."],
+    ["この魚を二つください。", "Two of these fish, please."],
     ["その肉は高いです。", "That meat is expensive."],
     ["肉をください。", "Meat, please."],
     ["この肉は安いです。", "This meat is cheap."],
@@ -38,7 +38,7 @@
     ["カレーをください。", "Curry, please."],
     ["このカレーはいくらですか。", "How much is this curry?"],
     ["しょうゆをください。", "Soy sauce, please."],
-    ["このしょうゆは小さいです。", "This soy sauce is small."],
+    ["このしょうゆは安いです。", "This soy sauce is cheap."],
     ["しょうゆはいくらですか。", "How much is the soy sauce?"],
     ["このカレーは辛いです。", "This curry is spicy."],
     ["辛いカレーをください。", "Spicy curry, please."],
@@ -59,13 +59,27 @@
     ["とり肉は安いです。", "Chicken is cheap."],
     ["塩をください。", "Salt, please."],
     ["バターは高いです。", "Butter is expensive."],
-    ["あなたは何が好きですか。", "What do you like?"],
+    ["何が好きですか。", "What do you like?"],
     ["魚は好きですか。", "Do you like fish?"],
-    ["いいえ、嫌いです。", "No, I don't like it."]
+    ["いいえ、好きじゃないです。", "No, I don't like it."],
+    ["ご飯は好きですか。", "Do you like rice?"],
+    ["かっぱさんは肉が嫌いです。", "Kappa doesn't like meat."],
+    ["牛肉が大好きです。", "I love beef."],
+    ["この牛肉はいくらですか。", "How much is this beef?"],
+    ["豚肉は安いです。", "Pork is cheap."],
+    ["豚肉のカレーが好きです。", "I like pork curry."],
+    ["とり肉が好きです。", "I like chicken."],
+    ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"],
+    ["これは塩ですか。", "Is this salt?"],
+    ["塩はいくらですか。", "How much is the salt?"],
+    ["このバターは安いです。", "This butter is cheap."],
+    ["バターが嫌いです。", "I don't like butter."],
+    ["食べ物は何が好きですか。", "What food do you like?"],
+    ["これはしょうゆですか。", "Is this soy sauce?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。この魚は安いです。", "Hello. This fish is cheap."],
-    ["you", "魚は嫌いです。肉が好きです。", "I don't like fish. I like meat."],
+    ["you", "すみません、魚は好きじゃないです。肉が好きです。", "Sorry, I don't like fish. I like meat."],
     ["tanuki", "そのカレーは肉のカレーです。", "That curry is meat curry."],
     ["you", "辛いですか。", "Is it spicy?"],
     ["tanuki", "はい、辛いです。", "Yes, it's spicy."],
@@ -74,24 +88,26 @@
   ],
   "questions": [
     ["What do you like?", "Meat", "Fish", "Eggs"],
-    ["What is the curry like?", "Spicy, with meat", "Sweet, with fish", "Cheap, with fish"]
+    ["What is the curry like?", "Spicy, with meat", "Spicy, with fish", "Sweet, with meat"]
   ],
   "homework": [
     ["私は魚[を]好きです。", "が", "の", "I like fish.", "pair: が:like / を:ask"],
-    ["私は辛いカレーが[好き]です。", "嫌い", "大好き", "I don't like spicy curry.", "pair: 嫌い / 好き"]
+    ["私は辛いカレーが[好き]です。", "嫌い", "大好き", "I don't like spicy curry.", "pair: 嫌い / 好き"],
+    ["私は肉[を]嫌いです。", "が", "の", "I don't like meat.", "pair: が:like / を:ask"],
+    ["果物が大好き[い]です。", "", "な", "I love fruit.", "大好き is not an い-adjective: just add です."]
   ],
   "translate": [
     ["I love curry.", "カレーが[好き]です。", "大好き", "嫌い", "The teacher wrote “love”, so it is 大好き; 好き is only “like”."],
     ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "とり肉", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
-    ["Do you like fish?", "魚が好き[です]。", "ですか", "じゃないです", "pair: ですか / です"],
+    ["Do you like fish?", "魚は好き[です]。", "ですか", "じゃないです", "pair: ですか / です"],
     ["Tanuki likes fish.", "[私]は魚が好きです。", "たぬきさん", "あなた", "The teacher wrote “Tanuki”, so it is たぬきさん; 私 is “I”."]
   ],
   "essay": [
     {"title": "Kappa loves fish, not meat", "lines": [
       ["私は魚が大好きです。", "I love fish."],
-      ["肉[も]嫌いです。", "は", "の", "I don't like meat.", "Kappa loves fish, so meat is the first thing he doesn't like: は, not も (too)."],
+      ["肉[も]嫌いです。", "は", "の", "I don't like meat.", "も means “too”, but Kappa loves fish, so meat is not one more thing he doesn't like: use は, not も."],
       ["魚は安いです。", "Fish is cheap."],
-      ["たぬきさん、[肉]をください。", "魚", "とり肉", "Tanuki, fish, please.", "Kappa loves fish and doesn't like meat, so he asks for 魚."]
+      ["たぬきさん、[肉]をください。", "魚", "とり肉", "Tanuki, some fish, please.", "Kappa loves fish and doesn't like meat, so he asks for 魚."]
     ]},
     {"title": "Kappa doesn't like spicy food", "lines": [
       ["これはたぬきさんのカレーです。", "This is Tanuki's curry."],

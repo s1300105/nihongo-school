@@ -7,7 +7,7 @@
  *   pnpm exec tsx scripts/syllabus-content.ts --sql > /tmp/content.sql
  *   pnpm exec tsx scripts/syllabus-content.ts --json > /tmp/content.json   # [{ town, place, content }]
  */
-import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
+import { buildPlace, meaningClashes, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
 const RANK = "n5";
@@ -41,6 +41,13 @@ async function main() {
       console.error(`${town}-${number} ok: ${built.sentences.length} sentences, ${built.words.length} words`);
     }
     out.push({ town, place: number, built });
+  }
+  if (!only.size) {
+    const clashes = meaningClashes(out.map(({ town, place, built }) => ({ name: `${town}-${place}`, ...built })));
+    if (clashes.length) {
+      console.error(clashes.join("\n"));
+      bad++;
+    }
   }
   if (bad) {
     console.error(`${bad} place(s) have problems`);

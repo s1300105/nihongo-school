@@ -15,7 +15,7 @@ use: こんにちは はじめまして よろしくおねがいします 私
 grammar: G01
 -- 2 | The little shrine | 小さな祠で名前を聞く | Ask someone's name and answer yes or no
 kana: K011-K020
-use: 名前 〜さん はい いいえ そう
+use: 名前 〜さん そう はい いいえ
 grammar: G03 G04
 -- 3 | The little bridge | 小橋で朝と夜のあいさつ | Greet at different times of day
 kana: K021-K030
@@ -33,7 +33,7 @@ grammar: G06
 kana: K053-K067
 use: 六 七 八 九 十 ゼロ 番号
 know: 零
--- 7 | The cucumber patch | きゅうり畑で言葉を聞く | Say which languages you speak
+-- 7 | The cucumber patch | きゅうり畑で言葉を聞く | Ask what and who; say which language you study or teach
 kana: K068-K082
 use: 日本語 英語 〜語 あなた 何 誰
 grammar: G10
@@ -60,7 +60,7 @@ use: この その あの どの 高い 安い 大きい 小さい
 know: 大きな 小さな
 grammar: G08 G31
 -- 5 | The fish market | 魚市場の屋台 | Say what food you like and dislike
-use: 魚 肉 卵 御飯 カレー しょうゆ 辛い 好き 嫌い 大好き 食べ物
+use: 魚 肉 卵 ご飯 カレー しょうゆ 辛い 好き 嫌い 大好き 食べ物
 know: 牛肉 豚肉 とり肉 塩 バター
 grammar: G36
 -- 6 | The tea house | 茶屋 | Order drinks and sweets
@@ -114,14 +114,14 @@ grammar: G28 G29 G30
 
 == 4 | n5-shrine | Inari Shrine Town | 稲荷の門前町 | 一日の生活、誘う、したいこと
 -- 1 | Morning well | 朝の井戸 | Say what you do in the morning
-use: 起きる 朝 朝御飯 毎朝 洗う 今朝 いってきます いってらっしゃい
+use: 起きる 朝 朝ご飯 毎朝 洗う 今朝 いってきます いってらっしゃい
 know: 洗濯 掃除
 -- 2 | Shrine office | 社務所 | Talk about work and rest
 use: 仕事 働く 会社 休む 忙しい 暇 医者 大学 学校
 know: 勤める 教室 生徒 クラス 授業 宿題
 grammar: G25
 -- 3 | Evening lanterns | 夕方の灯籠 | Talk about your day until bedtime
-use: 昼 昼御飯 晩 晩御飯 夜 夕方 毎晩 ただいま おかえりなさい
+use: 昼 昼ご飯 晩 晩ご飯 夜 夕方 毎晩 ただいま おかえりなさい
 know: 夕飯 昨夜
 grammar: G27
 -- 4 | Shrine gate | 鳥居の前 | Invite someone and accept

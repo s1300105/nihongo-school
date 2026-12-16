@@ -5,13 +5,13 @@
     "あれ": ["that (over there)", "あれは何ですか。", "What is that over there?"],
     "どれ": ["which one", "どれですか。", "Which one?"],
     "店": ["shop", "あれは店です。", "That over there is a shop."],
-    "物": ["thing", "これは誰の物ですか。", "Whose thing is this?"],
+    "物": ["thing", "これは誰の物ですか。", "Whose is this?"],
     "パン": ["bread", "これはパンです。", "This is bread."],
     "水": ["water", "それは水ですか。", "Is that water?"]
   },
   "grammar": {
     "G07": {
-      "explain": "これ is a thing near you, それ is a thing near the other person, あれ is a thing far from both of you. どれ asks \"which one?\". They take は like any noun: これは〜です.",
+      "explain": "これ is a thing near me (the speaker), それ is a thing near you (the listener), あれ is a thing far from both of us. どれ asks \"which one?\". They take は like any noun: これは〜です.",
       "examples": [["これは何ですか。", "What is this?"], ["あれは何ですか。", "What is that over there?"]]
     }
   },
@@ -31,30 +31,30 @@
     ["私の水はどれですか。", "Which one is my water?"],
     ["先生のパンはどれですか。", "Which one is the teacher's bread?"],
     ["これは私のパンです。", "This is my bread."],
-    ["それはあなたの水ですか。", "Is that your water?"],
-    ["あれは先生の店です。", "That over there is the teacher's shop."],
+    ["それはかっぱさんの水ですか。", "Is that Kappa's water?"],
+    ["あれはたぬきさんの店です。", "That over there is Tanuki's shop."],
     ["これは日本のパンです。", "This is Japanese bread."],
     ["それは外国のパンです。", "That is foreign bread."],
     ["それも水ですか。", "Is that water too?"],
     ["これもパンです。", "This is bread too."],
     ["あれは友達の店ですか。", "Is that your friend's shop over there?"],
-    ["これは誰の物ですか。", "Whose thing is this?"],
-    ["それは友達の物です。", "That is my friend's thing."],
+    ["これは誰の物ですか。", "Whose is this?"],
+    ["それは友達の物です。", "That belongs to my friend."],
     ["あれは私の物じゃないです。", "That over there isn't mine."],
     ["これは水じゃないです。", "This isn't water."],
     ["これはパンじゃないです。", "This isn't bread."],
     ["あれは日本の店ですか。", "Is that a Japanese shop over there?"],
     ["これは誰の店ですか。", "Whose shop is this?"],
-    ["あれは留学生の店です。", "That over there is the exchange student's shop."],
+    ["あれは日本の店じゃないです。", "That over there isn't a Japanese shop."],
     ["店の名前は何ですか。", "What is the shop's name?"],
-    ["これは店の水です。", "This is the shop's water."]
+    ["これは友達の水です。", "This is my friend's water."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],
     ["you", "こんにちは。これは何ですか。", "Hello. What is this?"],
     ["tanuki", "それはパンです。", "That's bread."],
     ["you", "それもパンですか。", "Is that bread too?"],
-    ["tanuki", "いいえ、それは水です。", "No, that's water."],
+    ["tanuki", "いいえ、これは水です。", "No, this is water."],
     ["you", "あれは何ですか。", "What is that over there?"],
     ["tanuki", "あれは私の店です。", "That over there is my shop."]
   ],
@@ -69,7 +69,7 @@
   ],
   "translate": [
     ["That one by you is water.", "[あれ]は水です。", "それ", "これ", "pair: それ / あれ"],
-    ["Is this your bread?", "これは[私]のパンですか。", "あなた", "友達", "The teacher wrote “your”, so it is あなた; 私 means “my”."],
+    ["Is this my friend's bread?", "これは[私]のパンですか。", "友達", "先生", "The teacher wrote “my friend's”, so it is 友達; 私の means “my”, not “my friend's”."],
     ["That over there isn't a shop.", "あれは店[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"],
     ["Is that water too?", "それ[は]水ですか。", "も", "の", "pair: も / は"]
   ],
@@ -82,9 +82,9 @@
     ]},
     {"title": "All from Japan", "lines": [
       ["これは日本のパンです。", "This is Japanese bread."],
-      ["それは[外国]の水です。", "日本", "日本人", "That is Japanese water.", "The title says it is all from Japan, so the water is 日本の水 too."],
+      ["それは[外国]の水です。", "日本", "日本語", "That is Japanese water.", "The title says it is all from Japan, so the water is 日本の水 too."],
       ["あれは友達の店です。", "That over there is my friend's shop."],
-      ["友達も[外国人]です。", "日本人", "外国", "My friend is Japanese too.", "The title says they are all from Japan, so Kappa's friend is 日本人, a Japanese person."]
+      ["友達は[外国人]です。", "日本人", "外国", "My friend is Japanese.", "The title says they are all from Japan, so Kappa's friend is 日本人, a Japanese person."]
     ]}
   ]
 }

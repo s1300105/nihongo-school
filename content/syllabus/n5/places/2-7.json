@@ -2,7 +2,7 @@
   "words": {
     "ここ": ["here", "ここは果物の店です。", "This is the fruit shop."],
     "そこ": ["there (near you)", "そこは魚の店ですか。", "Is that the fish shop there?"],
-    "あそこ": ["over there", "あそこは先生の店です。", "Over there is the teacher's shop."],
+    "あそこ": ["over there", "あそこはたぬきさんの店です。", "Over there is Tanuki's shop."],
     "どこ": ["where", "店はどこですか。", "Where is the shop?"],
     "トイレ": ["toilet", "トイレはどこですか。", "Where is the toilet?"],
     "お手洗い": ["restroom (polite)", "お手洗いはあそこです。", "The restroom is over there."],
@@ -11,7 +11,7 @@
   },
   "grammar": {
     "G09": {
-      "explain": "ここ is \"here\", そこ is \"there\" (near the other person), あそこ is \"over there\", and どこ asks \"where\": 店はどこですか. Answer with the place: あそこです.",
+      "explain": "ここ is \"here\", そこ is \"there\" (near the other person), あそこ is \"over there\", and どこ asks \"where\": 店はどこですか. Answer with the place: あそこです. ここは店です means \"this place is a shop\". Put の after them to say \"the … here/there\": ここの食べ物 (the food here), あそこの店 (the shop over there).",
       "examples": [["店はどこですか。", "Where is the shop?"], ["魚の店はあそこです。", "The fish shop is over there."]]
     }
   },
@@ -20,15 +20,15 @@
     ["ここは果物の店です。", "This is the fruit shop."],
     ["そこは魚の店ですか。", "Is that the fish shop there?"],
     ["はい、そこです。", "Yes, it's there."],
-    ["あそこは先生の店です。", "Over there is the teacher's shop."],
+    ["あそこはたぬきさんの店です。", "Over there is Tanuki's shop."],
     ["店はどこですか。", "Where is the shop?"],
     ["魚の店はどこですか。", "Where is the fish shop?"],
     ["りんごはどこですか。", "Where are the apples?"],
     ["パンはここです。", "The bread is here."],
-    ["お茶はそこです。", "The tea is there."],
+    ["お茶はそこです。", "The green tea is there."],
     ["カレーの店はあそこです。", "The curry shop is over there."],
-    ["あそこは何ですか。", "What is over there?"],
-    ["ここはどこですか。", "Where is this?"],
+    ["あそこは何ですか。", "What is that place over there?"],
+    ["ここはどこですか。", "Where are we?"],
     ["そこは高い店です。", "That place is an expensive shop."],
     ["あそこの店は安いです。", "The shop over there is cheap."],
     ["トイレはどこですか。", "Where is the toilet?"],
@@ -46,8 +46,8 @@
     ["入口と出口はどこですか。", "Where are the entrance and the exit?"],
     ["あの店の入口は小さいです。", "That shop's entrance is small."],
     ["ここの食べ物はおいしいです。", "The food here is delicious."],
-    ["そこのお菓子は甘いです。", "The sweets there are sweet."],
-    ["どこの店ですか。", "Which shop is it from?"]
+    ["そこのお菓子は安いですか。", "Are the sweets there cheap?"],
+    ["これはどこのパンですか。", "Where is this bread from?"]
   ],
   "dialogue": [
     ["you", "すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],
@@ -73,11 +73,11 @@
     ["The food here is delicious.", "[そこ]の食べ物はおいしいです。", "ここ", "あそこ", "The teacher wrote “here”, so it is ここ; そこ is a place near the other person."]
   ],
   "essay": [
-    {"title": "Where is the big shop's restroom?", "lines": [
-      ["すみません、お手洗いは[どれ]ですか。", "どこ", "何", "Excuse me, where is the restroom?", "The title asks where the restroom is, and the answer is a place, あそこ, so it is どこ."],
-      ["お手洗いはあそこです。", "The restroom is over there."],
-      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop.", "The title says the big shop, so it is 大きい."],
-      ["ありがとうございます。", "Thank you."]
+    {"title": "Note: the restroom is at the big shop", "lines": [
+      ["ここは小さい店です。", "This is a small shop."],
+      ["お手洗いは[そこ]です。", "あそこ", "どこ", "The restroom is over there.", "The next line says あの店, a shop far from you both, so it is あそこ; そこ is near you."],
+      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop.", "The title says the restroom is at the big shop, so it is 大きい."],
+      ["あの店のパンはおいしいです。", "That shop's bread is delicious."]
     ]},
     {"title": "Kappa is at the entrance", "lines": [
       ["ここはたぬきさんの店です。", "This is Tanuki's shop."],

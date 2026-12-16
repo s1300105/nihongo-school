@@ -5,14 +5,14 @@
     "果物": ["fruit", "りんごは果物です。", "Apples are fruit."],
     "野菜": ["vegetable", "これは野菜です。", "This is a vegetable."],
     "いくら": ["how much", "これはいくらですか。", "How much is this?"],
-    "円": ["yen", "十円です。", "It's ten yen."],
-    "百": ["hundred", "りんごは百円です。", "Apples are a hundred yen."],
-    "千": ["thousand", "これは千円です。", "This is a thousand yen."],
-    "万": ["ten thousand", "あれは一万円です。", "That over there is ten thousand yen."]
+    "円": ["yen", "十円です。", "It's 10 yen."],
+    "百": ["hundred", "りんごは百円です。", "Apples are 100 yen."],
+    "千": ["thousand", "これは千円です。", "This is 1,000 yen."],
+    "万": ["ten thousand", "あれは一万円です。", "That over there is 10,000 yen."]
   },
   "grammar": {
     "G11": {
-      "explain": "いくらですか asks the price. Answer with a number and 円 (yen): 百円です. Big numbers: 百 is 100, 千 is 1,000, 一万 is 10,000 (万 needs 一), so 三百 is 300 and 二千 is 2,000.",
+      "explain": "いくらですか asks the price. Next lesson you answer with a number and 円 (yen): 百円です. Big numbers: 百 is 100, 千 is 1,000, 一万 is 10,000 (万 needs 一). Some change their sound: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん.",
       "examples": [["これはいくらですか。", "How much is this?"], ["みかんはいくらですか。", "How much are the mandarin oranges?"]]
     }
   },
@@ -50,8 +50,9 @@
     ["これは私の野菜です。", "These are my vegetables."],
     ["野菜は千五百円です。", "The vegetables are 1,500 yen."],
     ["果物はいくらですか。", "How much is the fruit?"],
-    ["これは二万円です。", "This is 20,000 yen."],
-    ["それは五万円ですか。", "Is that 50,000 yen?"]
+    ["これは二千円です。", "This is 2,000 yen."],
+    ["それは一万円ですか。", "Is that 10,000 yen?"],
+    ["いいえ、一万円じゃないです。", "No, it isn't 10,000 yen."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],
@@ -86,9 +87,9 @@
     ]},
     {"title": "A 1,000-yen apple and a 100-yen apple", "lines": [
       ["これは日本のりんごです。", "This is a Japanese apple."],
-      ["日本のりんごは千円です。", "Japanese apples are 1,000 yen."],
+      ["日本のりんごは[百円]です。", "千円", "一万円", "Japanese apples are 1,000 yen.", "The title says one apple is 1,000 yen and one is 100 yen. The foreign apple is 100 yen, so the Japanese apple is 千円."],
       ["それは外国のりんごです。", "That is a foreign apple."],
-      ["外国のりんご[も]百円です。", "は", "の", "Foreign apples are 100 yen.", "Japanese apples are 1,000 yen, so it is は; も (too) would mean Japanese apples are 100 yen as well."]
+      ["外国のりんごは百円です。", "Foreign apples are 100 yen."]
     ]}
   ]
 }

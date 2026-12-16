@@ -1,10 +1,10 @@
 {
   "kana": {
-    "゛": {"note": "Two small strokes (゛) make a sound \"voiced\": か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba.", "examples": [["かぎ", "key"], ["かぜ", "wind"], ["でんわ", "telephone"]]},
+    "゛": {"note": "Two small strokes (゛) make a sound \"voiced\": か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba. One changes more: し shi → じ ji, as in じゃないです.", "examples": [["かぎ", "key"], ["かぜ", "wind"], ["でんわ", "telephone"]]},
     "゜": {"note": "A small circle (゜) on は-row letters makes p: は ha → ぱ pa, ひ hi → ぴ pi, ふ fu → ぷ pu.", "examples": [["さんぽ", "a walk"], ["えんぴつ", "pencil"]]},
     "ゃゅょ": {"note": "A small ゃ, ゅ or ょ after an い-sound letter makes one sound: き + ゃ → きゃ kya, し + ゅ → しゅ shu, ち + ょ → ちょ cho.", "examples": [["でんしゃ", "train"], ["きょう", "today"], ["しゅくだい", "homework"]]},
     "っ": {"note": "A small っ doubles the next consonant — a tiny pause: きって kitte (stamp), ざっし zasshi (magazine).", "examples": [["きって", "stamp"], ["ざっし", "magazine"]]},
-    "ー・ああ": {"note": "Long vowels: in hiragana you write the vowel again — おかあさん okaasan. えい and おう are a long e and a long o: せんせい sensei, ありがとう arigatō.", "examples": [["おかあさん", "mother"], ["おとうさん", "father"], ["ありがとう", "thank you"]]}
+    "ー・ああ": {"note": "Long vowels: in hiragana you write the vowel again — おかあさん okaasan. えい and おう are a long e and a long o: せんせい sensei, ありがとう arigatou. (Katakana use a dash ー instead: later.)", "examples": [["おかあさん", "mother"], ["おとうさん", "father"], ["ありがとう", "thank you"]]}
   },
   "read": [["りんご", "apple"], ["さくら", "cherry blossoms"], ["くるま", "car"], ["わたし", "I"], ["ほん", "book"], ["みかん", "mandarin orange"], ["ぎゅうにゅう", "milk"], ["おちゃ", "green tea"], ["よる", "night"], ["いろ", "colour"], ["はる", "spring"]],
   "words": {
@@ -12,7 +12,7 @@
     "二": ["two", "はい、二です。", "Yes, it's two."],
     "三": ["three", "三ですか。", "Is it three?"],
     "四": ["four (also read し)", "いいえ、四です。", "No, it's four."],
-    "五": ["five", "四、五。", "Four, five."],
+    "五": ["five", "はい、五です。", "Yes, it's five."],
     "ありがとう": ["thanks", "ありがとう、たぬきさん。", "Thanks, Tanuki."],
     "ありがとうございます": ["thank you (polite)", "ありがとうございます、先生。", "Thank you, teacher."]
   },
@@ -33,7 +33,7 @@
     ["ありがとうございます、先生。", "Thank you, teacher."],
     ["はい、ありがとうございます。", "Yes, thank you."],
     ["ありがとう、きつねさん。", "Thanks, Kitsune."],
-    ["ありがとうございます、かっぱさん。", "Thank you, Mr. Kappa."],
+    ["ありがとうございます、かっぱさん。", "Thank you, Kappa."],
     ["私も学生です。", "I'm a student too."],
     ["たぬきさんも日本人です。", "Tanuki is Japanese too."],
     ["きつねさんも先生ですか。", "Is Kitsune a teacher too?"],
@@ -42,32 +42,33 @@
   "dialogue": [
     ["kappa", "一、二、三。", "One, two, three."],
     ["you", "四、五。", "Four, five."],
-    ["kappa", "はい、そうです。", "Yes, that's right."],
-    ["tanuki", "私も学生です。一、二、三、四、五。", "I'm a student too. One, two, three, four, five."],
-    ["kappa", "ありがとう、たぬきさん。", "Thanks, Tanuki."],
-    ["you", "ありがとうございます、先生。", "Thank you, teacher."]
+    ["kappa", "はい、そうです。ありがとうございます。", "Yes, that's right. Thank you."],
+    ["tanuki", "私も。一、二、三、四、五。", "Me too! One, two, three, four, five."],
+    ["kappa", "はい、そうです。ありがとう、たぬきさん。", "Yes, that's right. Thanks, Tanuki."]
   ],
   "questions": [
-    ["What do you count after three?", "Four, five", "One, two", "Six, seven"],
-    ["Who is a student too?", "Tanuki", "Kappa", "Kitsune"]
+    ["What do you say after three?", "Four, five", "One, two", "Six, seven"],
+    ["Who counts too?", "Tanuki", "Kitsune", "Tengu"],
+    ["Whom does Kappa thank politely?", "You", "Tanuki", "Kitsune"]
   ],
   "homework": [
-    ["かっぱさんは学生です。私[は]学生です。", "も", "の", "Kappa is a student. I'm a student too.", "pair: も / は"],
-    ["[ありがとう]、先生。", "ありがとうございます", "さようなら", "Thank you very much, teacher.", "pair: ありがとうございます / ありがとう"]
+    ["きつねさんは日本人です。私[は]日本人です。", "も", "はも", "Kitsune is Japanese. I'm Japanese too.", "pair: も / は"],
+    ["[ありがとう]、先生。", "ありがとうございます", "さようなら", "Thank you, teacher.", "pair: ありがとうございます / ありがとう"]
   ],
   "translate": [
     ["Is it four?", "[五]ですか。", "四", "三", "The teacher wrote “four”, so it is 四. 五 is five."],
-    ["Is Kitsune a teacher too?", "きつねさんも[学生]ですか。", "先生", "日本人", "The teacher wrote “teacher”, so it is 先生. 学生 is a student."],
+    ["Is Kitsune a teacher too?", "きつねさんも[学生]ですか。", "先生", "日本人", "The English says “teacher”, so it is 先生. 学生 is a student."],
     ["No, it's three.", "[はい]、三です。", "いいえ", "そう", "pair: いいえ / はい"]
   ],
   "essay": [
     {
       "title": "Kappa's friends",
       "lines": [
-        ["たぬきさんは日本人です。", "Tanuki is Japanese."],
-        ["てんぐさんも日本人です。", "Tengu is Japanese too."],
-        ["きつねさん[も]日本人じゃないです。", "は", "の", "Kitsune is not Japanese.", "Here も would mean “not … either”, but Tanuki and Tengu are Japanese. Only Kitsune is not, so it is は."],
-        ["きつねさんの国は日本じゃないです。", "Kitsune's country is not Japan."]
+        ["きつねさんは先生です。", "Kitsune is a teacher."],
+        ["きつねさんは日本人です。", "Kitsune is Japanese."],
+        ["たぬきさんも日本人です。", "Tanuki is Japanese too."],
+        ["たぬきさん[も]先生じゃないです。", "は", "はも", "Tanuki is not a teacher.", "Here も would mean “not a teacher either”, but Kitsune is a teacher, so it is は."],
+        ["てんぐさんも日本人です。", "Tengu is Japanese too."]
       ]
     }
   ]

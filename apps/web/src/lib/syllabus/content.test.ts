@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlace, expandReason } from "./content";
+import { buildPlace, expandReason, meaningClashes, sameEnglish } from "./content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
 
 // Every place file in content/syllabus/n5/places must pass the syllabus check before it can be loaded.
@@ -125,4 +125,20 @@ describe("N5 place content", async () => {
     expect(said).toMatch(/相手が話し始め/);
   }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
+  it("has no two Japanese for one English across places, unless accepted for each other", async () => {
+    const built = [];
+    for (const [town, number, file] of files) {
+      const place = places.find((p) => p.town === town && p.number === number)!;
+      built.push({ name: `${town}-${number}`, ...(await buildPlace(place, file, tag!, { kanaBefore: kanaBefore(places, place.seq) })).built });
+    }
+    expect(meaningClashes(built)).toEqual([]);
+  }, 120000);
+  it("finds the same English said with other Japanese", () => {
+    expect(sameEnglish("Thanks, Mr. Kappa.")).toBe(sameEnglish("thanks, kappa"));
+    expect(sameEnglish("An apple, please.")).toBe(sameEnglish("Apple, please"));
+    const one = (ja: string, en: string, accepted: string[] = []) => ({ name: "x", sentences: [{ ja, en, accepted }], words: [] });
+    expect(meaningClashes([one("コーヒーをください。", "Coffee, please."), one("コーヒーをおねがいします。", "Coffee, please.")])).toHaveLength(1);
+    expect(meaningClashes([one("コーヒーをください。", "Coffee, please.", ["コーヒーをおねがいします。"]), one("コーヒーをおねがいします。", "Coffee, please.")])).toEqual([]);
+    expect(meaningClashes([one("おはよう。", "Morning."), one("おはようございます。", "Good morning.")])).toEqual([]);
+  });
 });

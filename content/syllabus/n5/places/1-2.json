@@ -13,41 +13,41 @@
   ],
   "words": {
     "名前": ["name", "名前はかっぱです。", "My name is Kappa."],
-    "〜さん": ["Mr./Ms. (after someone's name, never your own)", "かっぱさんですか。", "Are you Mr. Kappa?"],
-    "はい": ["yes", "はい、そうです。", "Yes, that's right."],
+    "〜さん": ["polite word after someone's name (never your own)", "こんにちは、たぬきさん。", "Hello, Tanuki."],
+    "はい": ["yes", "はい、私はきつねです。", "Yes, I'm Kitsune."],
     "いいえ": ["no", "いいえ、たぬきです。", "No, I'm Tanuki."],
-    "そう": ["so, that way (そうです: that's right)", "はい、そうです。", "Yes, that's right."]
+    "そう": ["so, that way (そうです: that's right)", "そうです。", "That's right."]
   },
   "grammar": {
-    "G03": {"explain": "Put か at the end to make a question: かっぱさんですか (Are you Mr. Kappa?). The order of the words stays the same.", "examples": [["かっぱさんですか。", "Are you Mr. Kappa?"], ["名前はたぬきですか。", "Is your name Tanuki?"]]},
-    "G04": {"explain": "Answer yes with はい、そうです (Yes, that's right). Answer no with いいえ and the right thing: いいえ、きつねです (No, I'm Kitsune).", "examples": [["はい、そうです。", "Yes, that's right."], ["いいえ、たぬきです。", "No, I'm Tanuki."]]}
+    "G03": {"explain": "Put か at the end to make a question: かっぱさんですか (Are you Kappa?). The order of the words stays the same.", "examples": [["かっぱさんですか。", "Are you Kappa?"], ["てんぐさんですか。", "Are you Tengu?"]]},
+    "G04": {"explain": "Answer yes with はい、そうです (Yes, that's right). Answer no with いいえ and the right thing: いいえ、きつねです (No, I'm Kitsune).", "lesson": 2, "examples": [["はい、そうです。", "Yes, that's right."], ["いいえ、たぬきです。", "No, I'm Tanuki."]]}
   },
   "sentences": [
-    ["かっぱさんですか。", "Are you Mr. Kappa?"],
+    ["かっぱさんですか。", "Are you Kappa?"],
     ["はい、そうです。", "Yes, that's right."],
     ["たぬきさんですか。", "Are you Tanuki?"],
-    ["いいえ、きつねです。", "No, I'm Kitsune."],
+    ["いいえ、きつねです。", "No, I'm Kitsune.", ["いいえ、私はきつねです。"]],
     ["名前はかっぱです。", "My name is Kappa."],
-    ["名前はたぬきですか。", "Is your name Tanuki?"],
+    ["名前はきつねです。よろしくおねがいします。", "My name is Kitsune. Please treat me well."],
     ["はい、名前はたぬきです。", "Yes, my name is Tanuki."],
     ["いいえ、名前はてんぐです。", "No, my name is Tengu."],
     ["てんぐさんですか。", "Are you Tengu?"],
-    ["そうですか。", "I see. / Is that so?"],
-    ["はい、私はきつねです。", "Yes, I'm Kitsune."],
-    ["いいえ、私はてんぐです。", "No, I'm Tengu."],
-    ["きつねさんですか。はい、そうです。", "Are you Kitsune? Yes, I am."]
+    ["そうですか。", "I see."],
+    ["はい、私はきつねです。", "Yes, I'm Kitsune.", ["はい、きつねです。"]],
+    ["いいえ、私はてんぐです。", "No, I'm Tengu.", ["いいえ、てんぐです。"]],
+    ["はい、そうです。きつねです。", "Yes, that's right. I'm Kitsune.", ["はい、そうです。私はきつねです。"]]
   ],
   "dialogue": [
-    ["you", "こんにちは。かっぱさんですか。", "Hello. Are you Mr. Kappa?"],
-    ["kappa", "はい、そうです。", "Yes, I am."],
-    ["you", "たぬきさんですか。", "(to another) Are you Tanuki?"],
+    ["you", "こんにちは、かっぱさん。", "Hello, Kappa."],
+    ["kappa", "こんにちは。", "Hello."],
+    ["you", "たぬきさんですか。", "(to the other one) Are you Tanuki?"],
     ["kitsune", "いいえ、きつねです。", "No, I'm Kitsune."],
-    ["you", "そうですか。名前はきつねですか。", "I see. Your name is Kitsune?"],
-    ["kitsune", "はい、そうです。よろしくおねがいします。", "Yes. Nice to meet you."]
+    ["you", "そうですか。はじめまして。", "I see. Nice to meet you."],
+    ["kitsune", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."]
   ],
   "questions": [
-    ["Is the second person Tanuki?", "No, it's Kitsune", "Yes, it's Tanuki", "No, it's Kappa"],
-    ["How does Kappa answer?", "Yes, that's right", "No", "Good night"]
+    ["Is the other person Tanuki?", "No, it's Kitsune", "Yes, it's Tanuki", "No, it's Kappa"],
+    ["Who do you say hello to first?", "Kappa", "Kitsune", "Tanuki"]
   ],
   "homework": [
     ["私はかっぱ[さん]です。", "", "の", "I'm Kappa.", "さん goes on other people’s names, never on your own name."],
@@ -57,16 +57,16 @@
   "translate": [
     ["No, I'm Kitsune.", "[はい]、きつねです。", "いいえ", "そう", "pair: いいえ / はい"],
     ["Are you Tengu?", "[きつね]さんですか。", "てんぐ", "たぬき", "The teacher wrote “Tengu”, so it is てんぐ."],
-    ["Hello. Is your name Tanuki?", "[はじめまして]。名前はたぬきですか。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."]
+    ["Hello. Are you Tanuki?", "[はじめまして]。たぬきさんですか。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."]
   ],
   "essay": [
     {
-      "title": "A note to Kitsune",
+      "title": "A note to Tanuki",
       "lines": [
-        ["こんにちは、きつねさん。", "Hello, Kitsune."],
+        ["こんにちは、たぬきさん。", "Hello, Tanuki."],
         ["はじめまして。", "Nice to meet you."],
         ["名前はかっぱです。", "My name is Kappa."],
-        ["[たぬき]さん、よろしくおねがいします。", "きつね", "てんぐ", "Kitsune, nice to meet you.", "The note is to Kitsune, and Kappa says hello to きつねさん at the start, so it is きつね here too."]
+        ["[きつね]さん、よろしくおねがいします。", "たぬき", "てんぐ", "Tanuki, please treat me well.", "The note is to Tanuki, and Kappa says hello to たぬきさん at the start, so it is たぬき here too."]
       ]
     }
   ]

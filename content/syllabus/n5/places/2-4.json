@@ -27,12 +27,12 @@
     ["あのパンはいくらですか。", "How much is that bread over there?"],
     ["このパンをください。", "This bread, please."],
     ["そのりんごを二つください。", "Two of those apples, please."],
-    ["あのみかんを三つおねがいします。", "Three of those mandarin oranges over there, please."],
+    ["あのみかんを三つおねがいします。", "Three of those mandarin oranges over there, please.", ["あのみかんを三つください。"]],
     ["どのりんごですか。", "Which apple?"],
     ["どのみかんですか。", "Which mandarin orange?"],
     ["どの店ですか。", "Which shop?"],
-    ["この店は誰の店ですか。", "Whose shop is this?"],
-    ["その水は私の水です。", "That water is mine."],
+    ["この店は誰の店ですか。", "Whose shop is this?", ["これは誰の店ですか。"]],
+    ["その水は高いですか。", "Is that water expensive?"],
     ["あの人は先生です。", "That person over there is a teacher."],
     ["このりんごは高いです。", "This apple is expensive."],
     ["そのみかんは安いです。", "Those mandarin oranges are cheap."],
@@ -46,21 +46,25 @@
     ["高いパンはどれですか。", "Which one is the expensive bread?"],
     ["この野菜は安いです。", "These vegetables are cheap."],
     ["その果物は高いです。", "That fruit is expensive."],
-    ["あの大きい店は何ですか。", "What is that big shop over there?"],
+    ["あの大きい店は何の店ですか。", "What kind of shop is that big one over there?"],
     ["これは小さいです。", "This is small."],
     ["それは大きいです。", "That is big."],
     ["大きなりんごです。", "It's a big apple."],
     ["小さな店です。", "It's a small shop."],
     ["安いパンはどれですか。", "Which one is the cheap bread?"],
-    ["その店は大きい店です。", "That shop is a big shop."],
+    ["あの大きな店は誰の店ですか。", "Whose is that big shop over there?"],
     ["このりんごは千円です。", "This apple is 1,000 yen."],
-    ["あのりんごは小さいです。", "That apple over there is small."]
+    ["あのりんごは小さいです。", "That apple over there is small."],
+    ["大きなみかんを三つください。", "Three big mandarin oranges, please."],
+    ["小さなみかんは安いです。", "Small mandarin oranges are cheap."],
+    ["この小さな店はたぬきさんの店です。", "This small shop is Tanuki's shop."],
+    ["たぬきさんの店はどの店ですか。", "Which shop is Tanuki's?"]
   ],
   "dialogue": [
     ["you", "すみません、このりんごはいくらですか。", "Excuse me, how much is this apple?"],
     ["tanuki", "それは二百円です。", "That one is 200 yen."],
     ["you", "高いです。", "That's expensive."],
-    ["tanuki", "その小さいりんごは百円です。安いです。", "That small apple is 100 yen. It's cheap."],
+    ["tanuki", "この小さいりんごは百円です。安いです。", "This small apple is 100 yen. It's cheap."],
     ["you", "その小さいりんごを二つください。", "Two of those small apples, please."],
     ["tanuki", "ありがとうございます。", "Thank you."]
   ],
@@ -69,11 +73,11 @@
     ["How much is the small apple?", "100 yen", "200 yen", "300 yen"]
   ],
   "homework": [
-    ["あの大きい店[が]何ですか。", "は", "を", "What is that big shop over there?", "あの大きい店 is the thing you ask about, so it takes は, like 名前は何ですか."],
+    ["あの大きい店[が]何の店ですか。", "は", "を", "What kind of shop is that big one over there?", "あの大きい店 is the thing you ask about, so it takes は, like 名前は何ですか."],
     ["[これ]りんごはいくらですか。", "この", "これの", "How much is this apple?", "pair: この / これ:alone"],
     ["[この]は百円です。", "これ", "あれ", "This is 100 yen.", "pair: これ:alone / この"],
     ["高い[な]りんごです。", "", "の", "It's an expensive apple.", "Words like 高い go right before the noun, nothing between: 高いりんご."],
-    ["あの店は[大きな]です。", "大きい", "小さい", "That shop is big.", "大きい can go at the end, before です, but 大きな can go only right before a noun."]
+    ["あの店は[大きな]です。", "大きい", "小さい", "That shop over there is big.", "大きい can go at the end, before です, but 大きな can go only right before a noun."]
   ],
   "translate": [
     ["This apple is cheap.", "このりんごは[高い]です。", "安い", "小さい", "The teacher wrote “cheap”, so it is 安い; 高い means expensive."],
@@ -87,7 +91,7 @@
       ["そのりんごは百円です。", "That apple is 100 yen."],
       ["[大きい]です。", "小さい", "小さな", "It's small.", "Kappa buys two of そのりんご, and the title says they are small apples, so it is 小さい."],
       ["[この]りんごを二つください。", "その", "あの", "Two of those apples, please.", "Two apples for 200 yen are 100 yen each, and the 100-yen apple is そのりんご, so it is その; このりんご is 1,000 yen."],
-      ["全部、二百円です。", "That's 200 yen in all."]
+      ["二百円です。", "That's 200 yen."]
     ]},
     {"title": "Cheap bread and expensive bread", "lines": [
       ["このパンは百円です。", "This bread is 100 yen."],

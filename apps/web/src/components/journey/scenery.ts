@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { Atmos } from "./atmos";
 
 /**
  * What lies beyond the diorama, for the first-person journey: a sky with clouds, fields and hills around the
@@ -11,9 +12,12 @@ export const HORIZON = "#f1ece0";
  * `rim`: a town ringed by wooded high ground (tools/world/build.py): the woods then go on outside its edge,
  * left, right and behind (not in front, where the map's camera stands), except where its road leaves.
  */
-export function buildScenery(size: [number, number], rim?: { h: number } | null, openings: [number, number][] = []) {
+export function buildScenery(size: [number, number], rim?: { h: number } | null, openings: [number, number][] = [], atmos?: Atmos | null) {
   const group = new THREE.Group();
   const [W, D] = size;
+  const land = atmos?.land ?? {};
+  const sea = atmos?.clouds?.sea; // a sea of cloud below the town: the fields and hills round it are cloud
+  const seaDark = sea ? "#" + new THREE.Color(sea).multiplyScalar(0.92).getHexString() : undefined;
 
   // The sky: a dome that fades from blue overhead to a warm haze at the horizon.
   const skyTop = new THREE.Color("#7fb6e6");
@@ -54,7 +58,7 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
   const hd = D / 2 - 0.05;
   hole.moveTo(-hw, -hd).lineTo(-hw, hd).lineTo(hw, hd).lineTo(hw, -hd).lineTo(-hw, -hd);
   ground.holes.push(hole);
-  const field = new THREE.Mesh(new THREE.ShapeGeometry(ground), new THREE.MeshStandardMaterial({ color: "#93bb76", roughness: 1 }));
+  const field = new THREE.Mesh(new THREE.ShapeGeometry(ground), new THREE.MeshStandardMaterial({ color: land.field ?? sea ?? "#93bb76", roughness: 1, emissive: sea ?? "#000000", emissiveIntensity: sea ? 0.25 : 0 }));
   field.rotation.x = -Math.PI / 2;
   field.position.y = -0.04;
   field.receiveShadow = true;
@@ -63,7 +67,8 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
   const rand = mulberry(11);
 
   // Low green hills, thick behind the region so its back edge never shows.
-  const hillMat = [new THREE.MeshStandardMaterial({ color: "#86b26c", roughness: 1 }), new THREE.MeshStandardMaterial({ color: "#7aa863", roughness: 1 })];
+  const hillCols = land.hills ?? (sea && seaDark ? [sea, seaDark] : ["#86b26c", "#7aa863"]);
+  const hillMat = hillCols.map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1, emissive: sea ? color : "#000000", emissiveIntensity: sea ? 0.25 : 0 }));
   const hillGeo = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   const hill = (x: number, z: number, r: number, h: number) => {
     const m = new THREE.Mesh(hillGeo, hillMat[Math.floor(rand() * 2)]);
@@ -73,7 +78,7 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
   };
   if (rim) {
     // Wooded heights hard against the town's edge, a little higher than its rim, so it is all you see.
-    const woods = [new THREE.MeshStandardMaterial({ color: "#4f7a46", roughness: 1 }), new THREE.MeshStandardMaterial({ color: "#5b8650", roughness: 1 })];
+    const woods = (land.woods ?? ["#4f7a46", "#5b8650"]).map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
     const height = (r: number) => rim.h + 1.5 + rand() * 4 + r * 0.1;
     const wood = (x: number, z: number, r: number) => {
       if (openings.some(([ox, oz]) => Math.hypot(x - ox, z - oz) < r + 10)) return;
@@ -104,11 +109,26 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
     hill(Math.cos(a) * r, Math.sin(a) * r, size, 6 + rand() * 14);
   }
 
+  if (sea) {
+    // The sea of cloud: soft, flattened billows all round below the town's edge.
+    const billow = new THREE.SphereGeometry(1, 16, 8);
+    const seaMat = new THREE.MeshStandardMaterial({ color: sea, roughness: 1, emissive: sea, emissiveIntensity: 0.35 });
+    for (let k = 0; k < 140; k++) {
+      const a = rand() * Math.PI * 2;
+      const r = reach + 4 + rand() * 170;
+      const m = new THREE.Mesh(billow, seaMat);
+      const s = 7 + rand() * 12;
+      m.position.set(Math.cos(a) * r, -1 + rand() * 2, Math.sin(a) * r);
+      m.scale.set(s * 1.4, s * 0.28, s);
+      group.add(m);
+    }
+  }
+
   // Far mountains, pale in the haze; the great one stands beyond the road's end. Each is a cone roughened by
   // noise, coloured from forest at its foot through bare rock to snow (on the tall ones).
-  const forest = new THREE.Color("#5f8a6f");
-  const rockCol = new THREE.Color("#8c9ba3");
-  const snowCol = new THREE.Color("#f7f8fb");
+  const forest = new THREE.Color(land.forest ?? "#5f8a6f");
+  const rockCol = new THREE.Color(land.rock ?? "#8c9ba3");
+  const snowCol = new THREE.Color(land.snow ?? "#f7f8fb");
   const mountainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true });
   const mountain = (x: number, z: number, r: number, h: number, capped: boolean) => {
     const geo = new THREE.ConeGeometry(r, h, 22, 8, true);
@@ -142,9 +162,10 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
   }
 
   // Clouds: soft white clusters high up.
-  const cloudMat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.25 });
+  const cloudCol = atmos?.clouds?.color ?? "#ffffff";
+  const cloudMat = new THREE.MeshStandardMaterial({ color: cloudCol, roughness: 1, emissive: cloudCol, emissiveIntensity: atmos?.clouds?.glow ?? 0.25 });
   const puff = new THREE.SphereGeometry(1, 14, 10);
-  for (let k = 0; k < 16; k++) {
+  for (let k = 0; k < (atmos?.clouds?.n ?? 16); k++) {
     const a = rand() * Math.PI * 2;
     const r = 160 + rand() * 260;
     const cloud = new THREE.Group();
@@ -155,7 +176,7 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
       p.scale.set(s * 1.3, s * 0.55, s);
       cloud.add(p);
     }
-    cloud.position.set(Math.cos(a) * r, 70 + rand() * 50, Math.sin(a) * r);
+    cloud.position.set(Math.cos(a) * r, (atmos?.clouds?.y ?? 70) + rand() * 50, Math.sin(a) * r);
     group.add(cloud);
   }
 
@@ -195,7 +216,7 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
   /** Tints the sky to an area's air: the horizon takes its haze, the zenith leans towards it. */
   const tintSky = (haze: THREE.Color, sky: THREE.Color, night = 0) => {
     skyHorizon.copy(haze);
-    skyTop.set("#7fb6e6").lerp(sky, 0.45 + night * 0.5);
+    skyTop.set(atmos?.skyTop ?? "#7fb6e6").lerp(sky, (atmos?.skyTop ? 0.15 : 0.45) + night * 0.5);
     (sky_.material as THREE.ShaderMaterial).uniforms.night.value = night;
   };
   return { group, update, tintSky, petals };

@@ -14,6 +14,7 @@ import { townMovie } from "@/lib/movies";
 import { RegionOverview } from "./overview";
 import { TownMovie } from "./town-movie";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
+import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./mood";
 import { createNature } from "./nature";
@@ -42,6 +43,8 @@ type Region = {
   mood?: Mood | null;
   /** Weather over the whole town: "rain" (soft rain with bright spells and a rainbow). */
   weather?: string | null;
+  /** The town's own hour and weather: sun, sky, land, hues, wind, wetness, grade, haze, what moves in its air. */
+  atmos?: Atmos | null;
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
@@ -177,7 +180,8 @@ export function JourneyMap({
     scene.background = new THREE.Color(SKY);
     scene.fog = new THREE.Fog(SKY, 50, 120);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 1400);
-    const scenery = buildScenery(region.size, region.rim, region.openings);
+    const atmos = region.atmos ?? null;
+    const scenery = buildScenery(region.size, region.rim, region.openings, atmos);
     scene.add(scenery.group);
     scenery.group.visible = true; // the land goes on beyond the region, on the map too
     airy.push(scenery.petals);
@@ -186,7 +190,7 @@ export function JourneyMap({
     let ready3d = false;
     const sides: THREE.Object3D[] = []; // the diorama's earth walls, hidden on the journey
 
-    scene.environment = skyEnvironment(renderer); // the sky in water, roofs and leaves
+    scene.environment = skyEnvironment(renderer, atmos?.env); // the sky in water, roofs and leaves
     scene.environmentIntensity = 0.4;
     const hemi = new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0);
     scene.add(hemi);
@@ -198,7 +202,11 @@ export function JourneyMap({
     if (region.weather === "rain") scenery.petals.visible = false; // no cherry petals in the rainy season
     scene.add(effects.group);
     airy.push(effects.group);
+    const townAir = buildAir(atmos, region.size);
+    scene.add(townAir.group);
+    airy.push(townAir.group);
     const finish = createLook(renderer, scene, camera, airy);
+    finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
     if (forced) finish.quality = forced;
     const watch = forced ? () => {} : adapt((q) => (finish.quality = q));
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
@@ -207,7 +215,7 @@ export function JourneyMap({
     sun.shadow.mapSize.set(2048, 2048);
     // The shadow covers the area around where you look, and moves with it (the region is too big for one).
     Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 });
-    const SUN_OFFSET = new THREE.Vector3(-24, 26, 18);
+    const SUN_OFFSET = sunOffset(atmos);
     scene.add(sun.target);
     const aimSun = (at: THREE.Vector3) => {
       sun.target.position.copy(at);
@@ -215,11 +223,11 @@ export function JourneyMap({
     };
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
-    sun.shadow.radius = 3; // soft edges
+    sun.shadow.radius = atmos?.shadowSoft ?? 3; // soft edges
     scene.add(sun);
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const nature = createNature(anisotropy); // wind in the leaves and grass, ripples and foam on the water
+    const nature = createNature(anisotropy, atmos?.wind ?? 1); // wind in the leaves and grass, ripples and foam on the water
     const detail = groundDetail(); // fine grit and speckle over the painted ground, shared by every tile
     const dressed = new WeakSet<THREE.Material>();
     const drop = (list: THREE.Object3D[], o: THREE.Object3D) => {
@@ -248,6 +256,7 @@ export function JourneyMap({
             m.needsUpdate = true;
           }
           dressMaterial(m, anisotropy); // roof tiles, wood grain, plaster, thatch, stone, paper and cloth
+          dressForAtmos(m, atmos); // the town's hues, and wet in the rain
         }
         if (nature.dress(mesh)) airy.push(mesh);
       },
@@ -487,6 +496,7 @@ export function JourneyMap({
       renderer.toneMappingExposure = air.exposure + 0.04 * clear;
       finish.air(air.tint, air.saturation, air.bloom);
       effects.update(dt, at, performance.now() / 1000, camera.getWorldDirection(lookDir));
+      townAir.update(dt, at, performance.now() / 1000);
       nature.update(dt);
       if (onJourney) {
         journeyFog.color.copy(air.fog);
@@ -499,8 +509,9 @@ export function JourneyMap({
         (scene.background as THREE.Color | null)?.copy?.(air.sky);
         if (mapFog instanceof THREE.Fog) {
           mapFog.color.copy(air.sky);
-          mapFog.near = Math.max(45, air.fogNear + 25);
-          mapFog.far = Math.max(150, air.fogFar + 70);
+          const haze = atmos?.haze ?? 0; // thicker in the rain and steam, clearer on the mountain
+          mapFog.near = THREE.MathUtils.lerp(Math.max(45, air.fogNear + 25), haze > 0 ? 18 : 90, Math.abs(haze));
+          mapFog.far = THREE.MathUtils.lerp(Math.max(150, air.fogFar + 70), haze > 0 ? 105 : 260, Math.abs(haze));
         }
       }
     };

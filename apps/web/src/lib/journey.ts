@@ -19,11 +19,11 @@ export const N5_TOWNS: JourneyTown[] = [
   { number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 9, at: [105, 440] },
   { number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 9, at: [245, 330] },
   { number: 3, name: "Inari Shrine Town", host: "kitsune", map: "n5-shrine", places: 9, at: [385, 425] },
-  { number: 4, name: "Tea Hill Village", host: "kitsune", places: 9, at: [505, 300] },
-  { number: 5, name: "Night Festival", host: "chochin", places: 9, at: [640, 400] },
+  { number: 4, name: "Tea Hill Village", host: "kitsune", map: "n5-tea", places: 9, at: [505, 300] },
+  { number: 5, name: "Night Festival", host: "chochin", map: "n5-festival", places: 9, at: [640, 400] },
   { number: 6, name: "The Ferry Landing", host: "kappa", map: "n5-ferry", places: 9, at: [745, 265] },
-  { number: 7, name: "Hot Spring Town", host: "tanuki", places: 6, at: [865, 360] },
-  { number: 8, name: "Tengu's Pass", host: "tengu", places: 5, at: [880, 175] },
+  { number: 7, name: "Hot Spring Town", host: "tanuki", map: "n5-onsen", places: 9, at: [865, 360] },
+  { number: 8, name: "Tengu's Pass", host: "tengu", map: "n5-pass", places: 9, at: [880, 175] },
 ];
 
 /** The region's last step: the gate and its test, after the last town. */

@@ -32,6 +32,8 @@ export type Zone = {
   effect?: string | null;
   effectAt?: [number, number];
   effectR?: number;
+  /** Where hot water steams in this area: [x, z, y, size?] each (see steamColumns in effects.ts). */
+  steam?: number[][];
 };
 
 /** Between the areas: a clear spring day. */

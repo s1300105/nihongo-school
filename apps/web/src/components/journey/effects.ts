@@ -19,6 +19,8 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[], weath
     // (a zone may put its effect somewhere of its own: the falls' spray over its pool)
     const [cx, cz] = zone.effectAt ?? zone.at;
     const reach = zone.effectR ?? zone.r;
+    // (and hot water anywhere in it may steam, besides: see steamColumns)
+    if (zone.steam?.length) weights.push({ zone, run: steamColumns(group, zone.steam, rand) });
     if (zone.effect === "mist") {
       const tex = softDisc();
       const puffs: { s: THREE.Sprite; a: number; r: number; speed: number; y: number }[] = [];
@@ -350,6 +352,67 @@ function streakTexture() {
   g.lineTo(14, 30);
   g.stroke();
   return new THREE.CanvasTexture(c);
+}
+
+/**
+ * Steam rising off hot water (a zone's `steam`: [x, z, y, size?] for each spring, pool or vent): soft puffs
+ * that swell, lean with the breeze and thin out as they climb, then start again at the water. A zone's steam is
+ * drawn all at once, as points whose size and fade each puff sets for itself.
+ */
+function steamColumns(group: THREE.Group, vents: number[][], rand: () => number) {
+  const PER = 7;
+  const N = vents.length * PER;
+  const pos = new Float32Array(N * 3);
+  const size = new Float32Array(N);
+  const alpha = new Float32Array(N);
+  const age = new Float32Array(N);
+  const life = new Float32Array(N);
+  const lean = new Float32Array(N * 2);
+  for (let i = 0; i < N; i++) {
+    age[i] = rand();
+    life[i] = 3.2 + rand() * 2.6;
+    lean[i * 2] = (rand() - 0.5) * 0.8;
+    lean[i * 2 + 1] = (rand() - 0.5) * 0.8;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("size", new THREE.BufferAttribute(size, 1));
+  geo.setAttribute("alpha", new THREE.BufferAttribute(alpha, 1));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: softDisc() }, opacity: { value: 0 }, scale: { value: 400 } },
+    vertexShader: `attribute float size; attribute float alpha; varying float vAlpha; uniform float scale;
+      void main() { vAlpha = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = size * projectionMatrix[1][1] * scale / max(0.5, -mv.z); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform sampler2D map; uniform float opacity; varying float vAlpha;
+      void main() { float a = texture2D(map, gl_PointCoord).a * vAlpha * opacity; if (a < 0.004) discard;
+        gl_FragColor = vec4(0.86, 0.89, 0.93, a); }`,
+    transparent: true,
+    depthWrite: false,
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  group.add(pts);
+  return (dt: number, near: number, time: number) => {
+    mat.uniforms.opacity.value = near;
+    if (near <= 0) return;
+    mat.uniforms.scale.value = (window.innerHeight / 2) * Math.min(window.devicePixelRatio, 2); // half the screen's height, in pixels
+    for (let i = 0; i < N; i++) {
+      age[i] += dt / life[i];
+      if (age[i] >= 1) age[i] -= 1;
+      const v = vents[Math.floor(i / PER)];
+      const s = v[3] ?? 1;
+      const t = age[i];
+      const sway = Math.sin(time * 0.6 + i * 1.3) * 0.25 * t;
+      pos[i * 3] = v[0] + (lean[i * 2] + 0.9) * t * 1.6 * s + sway;
+      pos[i * 3 + 1] = v[2] + 0.15 + t * 3.4 * s;
+      pos[i * 3 + 2] = v[1] + lean[i * 2 + 1] * t * 1.6 * s - sway * 0.5;
+      size[i] = (0.7 + t * 2.4) * s;
+      alpha[i] = Math.min(1, t * 6) * (1 - t) * 0.34;
+    }
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.size.needsUpdate = true;
+    geo.attributes.alpha.needsUpdate = true;
+  };
 }
 
 function softDisc() {

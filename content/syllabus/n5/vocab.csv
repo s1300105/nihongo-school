@@ -10,7 +10,7 @@ V0008,開く,あく,verb,"to open,  to become open",use,jlpt5,,1586270
 V0009,開ける,あける,verb,to open,use,jlpt5,,1202450
 V0010,あげる,あげる,verb,to give,use,jlpt5,,1352320
 V0011,朝,あさ,adverb,morning,use,jlpt5,,1428280
-V0012,朝御飯,あさごはん,noun,breakfast,use,jlpt5,,1586330
+V0012,朝ご飯,あさごはん,noun,breakfast,use,jlpt5,,1586330
 V0013,あさって,あさって,adverb,day after tomorrow,use,jlpt5,,1584640
 V0014,足,あし,noun,"foot,  leg",use,jlpt5,,1404630
 V0015,明日,あした,adverb,tomorrow,use,jlpt5,,1584660
@@ -252,7 +252,7 @@ V0250,五,ご,numeric,Five,use,jlpt5,,1268060
 V0251,午後,ごご,adverb,afternoon,use,jlpt5,,1268990
 V0252,午前,ごぜん,adverb,morning,use,jlpt5,,1269060
 V0253,ごちそうさまでした,ごちそうさまでした,expression,(said after eating),use,jlpt5,,
-V0254,御飯,ごはん,noun,"cooked rice,  meal",use,jlpt5,,1270590
+V0254,ご飯,ごはん,noun,"cooked rice,  meal",use,jlpt5,,1270590
 V0255,ごめんなさい,ごめんなさい,expression,"I beg your pardon, excuse me",use,jlpt5,,1270680
 V0256,さあ,さあ,interjection,well…,know,jlpt5,,1005110
 V0257,財布,さいふ,noun,Wallet,use,jlpt5,,1296970
@@ -486,7 +486,7 @@ V0484,半,はん,noun,half,use,jlpt5,,1478750
 V0485,半分,はんぶん,adverb,half minute,use,jlpt5,,1479890
 V0486,晩,ばん,adverb,evening,use,jlpt5,,1482110
 V0487,番号,ばんごう,noun,number,use,jlpt5,,1482290
-V0488,晩御飯,ばんごはん,noun,evening meal,use,jlpt5,,1601340
+V0488,晩ご飯,ばんごはん,noun,evening meal,use,jlpt5,,1601340
 V0489,東,ひがし,noun,east,know,jlpt5,,1447440
 V0490,引く,ひく,verb,to pull,use,jlpt5,,1169250
 V0491,弾く,ひく,verb,"to play an instrument with strings,  including piano",know,jlpt5,,1419370
@@ -499,7 +499,7 @@ V0497,一月,ひとつき,noun,one month,know,jlpt5,,1162130
 V0498,暇,ひま,noun,free time,use,jlpt5,,1577280
 V0499,百,ひゃく,numeric,hundred,use,jlpt5,,1488000
 V0500,昼,ひる,noun,"noon,  daytime",use,jlpt5,,1426250
-V0501,昼御飯,ひるごはん,noun,midday meal,use,jlpt5,,1602340
+V0501,昼ご飯,ひるごはん,noun,midday meal,use,jlpt5,,1602340
 V0502,広い,ひろい,i-adjective,"spacious, wide",use,jlpt5,,1278410
 V0503,病院,びょういん,noun,hospital,use,jlpt5,,1490220
 V0504,病気,びょうき,noun,illness,use,jlpt5,,1490230

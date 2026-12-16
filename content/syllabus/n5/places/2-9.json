@@ -1,88 +1,92 @@
 {
   "words": {
     "買う": ["to buy", "りんごを買います。", "I buy apples."],
-    "売る": ["to sell", "この店は魚を売ります。", "This shop sells fish."],
+    "売る": ["to sell", "このカップを売ります。", "I'll sell this cup."],
     "食べる": ["to eat", "パンを食べます。", "I eat bread."],
-    "飲む": ["to drink", "お茶を飲みます。", "I drink tea."],
+    "飲む": ["to drink", "お茶を飲みます。", "I drink green tea."],
     "買い物": ["shopping", "買い物が好きです。", "I like shopping."],
     "お金": ["money", "お金はここです。", "The money is here."],
     "財布": ["wallet", "これは私の財布です。", "This is my wallet."],
-    "八百屋": ["greengrocer", "八百屋は野菜を売ります。", "The greengrocer sells vegetables."],
+    "八百屋": ["greengrocer", "八百屋はどこですか。", "Where is the greengrocer?"],
     "いらっしゃいませ": ["welcome (said in shops)", "いらっしゃいませ。", "Welcome!"],
     "店員": ["shop clerk", "あの人は店員です。", "That person is a shop clerk."]
   },
   "grammar": {
     "G17": {
-      "explain": "When you speak politely, verbs end in ます: 食べます (eat), 飲みます (drink), 買います (buy), 売ります (sell). The word card shows the plain form (食べる, 買う); ます is how you say it to people. It is for things you do and will do.",
-      "examples": [["パンを食べます。", "I eat bread."], ["お茶を飲みます。", "I drink tea."]],
+      "explain": "When you speak politely, verbs end in ます: 食べます (eat), 飲みます (drink), 買います (buy), 売ります (sell). The word card shows the plain form (食べる, 買う); ます is the polite way to say it. It is for things you do and will do. 売る ends in る but is a う-verb: 売ります, not 売ます.",
+      "examples": [["パンを食べます。", "I eat bread."], ["お茶を飲みます。", "I drink green tea."]],
       "lesson": 1
     },
     "G20": {
       "explain": "を marks what you eat, drink, buy or sell. It comes right after the thing, before the verb: パンを食べます.",
-      "examples": [["りんごを買います。", "I buy apples."], ["この店は魚を売ります。", "This shop sells fish."]],
+      "examples": [["りんごを買います。", "I buy apples."], ["このカップを売ります。", "I'll sell this cup."]],
       "lesson": 1
     }
   },
   "sentences": [
     ["パンを食べます。", "I eat bread."],
     ["りんごを食べます。", "I eat apples."],
-    ["魚を食べます。", "I eat fish."],
-    ["カレーを食べます。", "I eat curry."],
-    ["お茶を飲みます。", "I drink tea."],
-    ["コーヒーを飲みます。", "I drink coffee."],
+    ["魚を食べますか。", "Do you eat fish?"],
+    ["何を食べますか。", "What will you eat?"],
+    ["辛いカレーを食べます。", "I eat spicy curry."],
+    ["私は肉を食べます。", "I eat meat."],
+    ["お茶を飲みます。", "I drink green tea."],
+    ["コーヒーを飲みますか。", "Do you drink coffee?"],
     ["水を飲みます。", "I drink water."],
     ["牛乳を飲みます。", "I drink milk."],
-    ["りんごを買います。", "I buy apples."],
-    ["パンを買います。", "I buy bread."],
-    ["お菓子を買います。", "I buy sweets."],
-    ["この店は魚を売ります。", "This shop sells fish."],
-    ["あの店は果物を売ります。", "That shop over there sells fruit."],
-    ["たぬきの店はお茶を売ります。", "Tanuki's shop sells tea."],
-    ["何を食べますか。", "What will you eat?"],
     ["何を飲みますか。", "What will you drink?"],
+    ["先生は紅茶を飲みます。", "The teacher drinks black tea."],
+    ["りんごを買います。", "I buy apples."],
+    ["お菓子を買います。", "I buy sweets."],
     ["何を買いますか。", "What will you buy?"],
-    ["私は肉を食べます。", "I eat meat."],
-    ["先生はコーヒーを飲みます。", "The teacher drinks coffee."],
-    ["辛いカレーを食べます。", "I eat spicy curry."],
+    ["かっぱさんは何を買いますか。", "What will Kappa buy?"],
     ["おいしいパンを買います。", "I buy delicious bread."],
-    ["お茶とお菓子を買います。", "I buy tea and sweets."],
+    ["お茶とお菓子を買います。", "I buy green tea and sweets."],
+    ["八百屋は野菜を売ります。", "The greengrocer sells vegetables."],
+    ["八百屋は果物も売ります。", "The greengrocer sells fruit too."],
+    ["この箱を売ります。百円です。", "I'll sell this box. It's 100 yen."],
+    ["その財布を売りますか。", "Will you sell that wallet?"],
     ["買い物が好きです。", "I like shopping."],
     ["買い物が大好きです。", "I love shopping."],
     ["買い物は好きですか。", "Do you like shopping?"],
+    ["友達は買い物が嫌いです。", "My friend doesn't like shopping."],
     ["お金はここです。", "The money is here."],
     ["お金はどこですか。", "Where is the money?"],
     ["それは私のお金です。", "That is my money."],
+    ["たぬきさんのお金ですか。", "Is it Tanuki's money?"],
     ["財布はどこですか。", "Where is the wallet?"],
     ["これは私の財布です。", "This is my wallet."],
     ["財布は小さいです。", "The wallet is small."],
     ["その財布は高いですね。", "That wallet is expensive, isn't it?"],
-    ["八百屋は野菜を売ります。", "The greengrocer sells vegetables."],
     ["八百屋はどこですか。", "Where is the greengrocer?"],
     ["八百屋はあそこですよ。", "The greengrocer is over there, you know."],
-    ["店員は誰ですか。", "Who is the shop clerk?"],
-    ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap, you know."]
+    ["店員さんはどこですか。", "Where is the shop clerk?"],
+    ["あの店員さんは留学生です。", "That shop clerk is an international student."],
+    ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap, you know."],
+    ["いらっしゃいませ。このパンはおいしいですよ。", "Welcome! This bread is delicious, you know."],
+    ["ここの水を飲みますか。", "Do you drink the water here?"]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。", "Welcome!"],
-    ["you", "こんにちは。この店は何を売りますか。", "Hello. What does this shop sell?"],
-    ["tanuki", "お茶とお菓子を売ります。", "We sell tea and sweets."],
-    ["you", "お茶を買います。いくらですか。", "I'll buy tea. How much is it?"],
+    ["you", "こんにちは。この店は何の店ですか。", "Hello. What kind of shop is this?"],
+    ["tanuki", "お茶とお菓子の店です。ここの水はおいしいですよ。", "It's a green tea and sweets shop. The water here is delicious, you know."],
+    ["you", "お茶を買います。いくらですか。", "I'll buy green tea. How much is it?"],
     ["tanuki", "五百円です。", "It's 500 yen."],
-    ["you", "はい、お金です。", "Here, the money."],
+    ["you", "はい、五百円です。", "Here's 500 yen."],
     ["tanuki", "ありがとうございます。", "Thank you."]
   ],
   "questions": [
-    ["What does the shop sell?", "Tea and sweets", "Fish and meat", "Plates and spoons"],
-    ["How much is the tea?", "500 yen", "300 yen", "1,000 yen"]
+    ["What kind of shop is it?", "A green tea and sweets shop", "A fish and meat shop", "A plate and spoon shop"],
+    ["How much is the green tea?", "500 yen", "300 yen", "1,000 yen"]
   ],
   "homework": [
-    ["お茶を[食べます]。", "飲みます", "売ります", "I drink tea.", "pair: 飲みます / 食べます"],
+    ["お茶を[食べます]。", "飲みます", "売ります", "I drink green tea.", "pair: 飲みます / 食べます"],
     ["私はりんご[が]買います。", "を", "の", "I buy apples.", "pair: を / が:like"],
     ["八百屋は野菜を[買います]。", "売ります", "食べます", "The greengrocer sells vegetables.", "pair: 売ります / 買います"]
   ],
   "call": {
     "from": "tanuki",
-    "about": "Tanuki is shopping for you at the big greengrocer's.",
+    "about": "Tanuki is shopping for you at the greengrocer's.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。ここは八百屋です。", "Hello, it's Tanuki. I'm at the greengrocer's."],
@@ -90,14 +94,14 @@
       ["tanuki", "何を買いますか。", "What are we buying?"],
       ["you", "りんごとみかんをおねがいします。", "Ask for apples and mandarin oranges.", ["りんごとみかんをください。", "りんごとみかんを買います。"], ["りんごとみかんを売ります。", "りんごとみかんを食べます。"]],
       ["tanuki", "いくつ買いますか。", "How many are we buying?"],
-      ["you", "りんごを四つ、みかんを五つおねがいします。", "Ask for four apples and five mandarin oranges.", ["りんごを四つ、みかんを五つください。"], ["りんごを五つ、みかんを四つおねがいします。", "りんごを四本、みかんを五本おねがいします。"]],
+      ["you", "りんごを六つ、みかんを八つおねがいします。", "Ask for six apples and eight mandarin oranges.", ["りんごを六つ、みかんを八つください。"], ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。"]],
       ["tanuki", "はい。飲み物も買いますか。", "OK. Are we buying drinks too?"],
       ["you", "はい、牛乳をおねがいします。", "Say yes: milk, please.", ["はい、牛乳をください。", "はい、牛乳を買います。"], ["いいえ、牛乳を飲みます。", "はい、牛乳を売ります。"]],
-      ["tanuki", "全部、千五百円です。", "That's 1,500 yen in all."],
+      ["tanuki", "千五百円です。", "It's 1,500 yen."],
       ["you", "高いですね。", "Say that's expensive.", ["高いです。"], ["安いですね。", "小さいですね。"]],
-      ["tanuki", "ここの果物はおいしいですよ！", "The fruit here is really good!"],
+      ["tanuki", "ここの果物はおいしいですよ！", "The fruit here is delicious, you know!"],
       ["you", "はい。ありがとうございます。", "Say OK, and thank Tanuki.", ["ありがとうございます。", "はい、ありがとう。"], ["ごめんなさい。", "いいえ、高いです。"]],
-      ["tanuki", "さようなら！", "Bye!"]
+      ["tanuki", "はい、しつれいします。", "OK, goodbye."]
     ]
   },
   "translate": [
@@ -109,15 +113,15 @@
   "essay": [
     {"title": "Kappa buys three apples", "lines": [
       ["私は買い物が大好きです。", "I love shopping."],
-      ["八百屋はおいしいりんごを売ります。", "The greengrocer sells delicious apples."],
+      ["八百屋のりんごはおいしいです。", "The greengrocer's apples are delicious."],
       ["りんごを三つ[売ります]。", "買います", "飲みます", "I buy three apples.", "The title says Kappa buys the apples; the greengrocer is the one who sells, so it is 買います."],
       ["りんごは一つ百円です。", "Apples are 100 yen each."],
-      ["全部、[二百円]です。", "三百円", "三千円", "That's 300 yen in all.", "The title says three apples, and three at 100 yen each are 三百円 in all."]
+      ["[二百円]です。", "三百円", "三千円", "That's 300 yen in all.", "The title says three apples, and three at 100 yen each are 三百円 in all."]
     ]},
     {"title": "Kappa buys green tea", "lines": [
       ["私はコーヒーが嫌いです。", "I don't like coffee."],
       ["お茶が大好きです。", "I love green tea."],
-      ["たぬきさんの店はお茶とコーヒーを売ります。", "Tanuki's shop sells green tea and coffee."],
+      ["たぬきさんの店のお茶はおいしいです。", "The green tea at Tanuki's shop is delicious."],
       ["私は[コーヒー]を買います。", "お茶", "紅茶", "I buy green tea.", "The title says Kappa buys green tea, and he doesn't like coffee, so it is お茶."]
     ]}
   ]

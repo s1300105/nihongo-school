@@ -8,64 +8,66 @@
     "ティ・ファ など": {"note": "Some sounds exist only in words from other languages; katakana write them with small letters: ティ ti, ファ fa, ウィ wi.", "examples": [["パーティー", "party"], ["ファン", "fan"]]}
   },
   "read": [
-    ["パン", "bread"],
-    ["テレビ", "television"],
-    ["コーヒー", "coffee"],
-    ["ベッド", "bed"],
-    ["シャツ", "shirt"],
-    ["パーティー", "party"],
-    ["ゲーム", "game"],
-    ["ジュース", "juice"]
+    ["ピアノ", "piano"],
+    ["バス", "bus"],
+    ["ジャズ", "jazz"],
+    ["ドラマ", "drama (TV series)"],
+    ["チーズ", "cheese"],
+    ["ニュース", "news"],
+    ["チケット", "ticket"],
+    ["フォーク", "fork"]
   ],
   "words": {
     "すみません": ["excuse me; sorry (to get attention, or for a small mistake)", "すみません、先生ですか。", "Excuse me, are you the teacher?"],
     "ごめんなさい": ["I'm sorry (to friends and family)", "ごめんなさい、たぬきさん。", "I'm sorry, Tanuki."],
-    "どうも": ["thanks (short and casual); どうもありがとう: thank you very much", "どうも、ありがとうございます。", "Thank you very much."],
-    "ええ": ["yes (softer than はい)", "ええ、そうです。", "Yes, that's right."],
-    "ようこそ": ["welcome", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
-    "どういたしまして": ["you're welcome", "どういたしまして、かっぱさん。", "You're welcome, Mr. Kappa."],
-    "しつれいします": ["excuse me (going into or out of a room); goodbye (polite)", "しつれいします、先生。", "Excuse me, teacher."]
+    "どうも": ["very much (with thanks or sorry: どうもありがとう, どうもすみません)", "どうもありがとうございます。", "Thank you very much."],
+    "ええ": ["yes (softer, more conversational than はい)", "ええ、留学生です。", "Yes, I'm an exchange student."],
+    "ようこそ": ["welcome (to someone arriving)", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
+    "どういたしまして": ["you're welcome", "どういたしまして、かっぱさん。", "You're welcome, Kappa."],
+    "しつれいします": ["excuse me (going into or out of a room); goodbye (polite, also to end a call)", "しつれいします、先生。", "Excuse me, teacher."]
   },
   "grammar": {
   },
   "sentences": [
     ["すみません、先生ですか。", "Excuse me, are you the teacher?"],
     ["すみません、名前は何ですか。", "Excuse me, what is your name?"],
-    ["すみません、あなたは誰ですか。", "Excuse me, who are you?"],
+    ["すみません、たぬきさんですか。", "Excuse me, are you Tanuki?"],
     ["ごめんなさい、たぬきさん。", "I'm sorry, Tanuki."],
-    ["ごめんなさい、かっぱさん。", "I'm sorry, Mr. Kappa."],
-    ["ごめんなさい、私は学生じゃないです。", "Sorry, I'm not a student."],
-    ["どうも、ありがとうございます。", "Thank you very much."],
-    ["どうも、かっぱさん。", "Thanks, Mr. Kappa."],
-    ["どうも、すみません。", "Sorry for the trouble."],
-    ["ええ、そうです。", "Yes, that's right."],
+    ["ごめんなさい、かっぱさん。", "I'm sorry, Kappa."],
+    ["ごめんなさい、私は先生じゃないです。", "Sorry, I'm not the teacher."],
+    ["どうもありがとうございます。", "Thank you very much."],
+    ["どうもありがとう、かっぱさん。", "Thanks a lot, Kappa."],
+    ["どうもすみません。", "Sorry for the trouble."],
+    ["ええ、そうです。", "Yes, that's right.", ["はい、そうです。"]],
     ["ええ、日本人です。", "Yes, I'm Japanese."],
     ["ええ、私も留学生です。", "Yes, I'm an exchange student too."],
     ["ようこそ、たぬきさん。", "Welcome, Tanuki."],
     ["ようこそ、きつねさん。", "Welcome, Kitsune."],
     ["ようこそ、先生。", "Welcome, teacher."],
-    ["どういたしまして、かっぱさん。", "You're welcome, Mr. Kappa."],
-    ["ありがとう。どういたしまして。", "Thanks. — You're welcome."],
-    ["はい、どういたしまして。", "Sure, you're welcome."],
+    ["どういたしまして、かっぱさん。", "You're welcome, Kappa."],
+    ["どういたしまして、きつねさん。", "You're welcome, Kitsune."],
+    ["いいえ、どういたしまして。", "Not at all, you're welcome."],
     ["しつれいします、先生。", "Excuse me, teacher."],
-    ["しつれいします。さようなら。", "Excuse me. Goodbye."],
-    ["はい、しつれいします。", "Yes, goodbye."]
+    ["しつれいします。さようなら。", "I'll be going now. Goodbye."],
+    ["はい、しつれいします。", "Yes, goodbye.", ["はい、さようなら。"]]
   ],
   "dialogue": [
     ["kappa", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
-    ["tanuki", "どうも、ありがとうございます。", "Thank you very much."],
+    ["tanuki", "どうもありがとうございます。", "Thank you very much."],
     ["kappa", "どういたしまして。", "You're welcome."],
-    ["you", "すみません、先生ですか。", "Excuse me, are you the teacher?"],
-    ["kappa", "ええ、そうです。", "Yes, I am."],
-    ["you", "しつれいします。さようなら。", "Excuse me. Goodbye."],
-    ["kappa", "さようなら。", "Goodbye."]
+    ["tanuki", "ごめんなさい、かっぱさん。", "(bumping into Kappa) I'm sorry, Kappa."],
+    ["kappa", "いいえ。", "That's all right."],
+    ["you", "どうもありがとうございます、先生。しつれいします。", "(to Kitsune) Thank you very much, teacher. I'll be going now."],
+    ["kitsune", "はい、さようなら。", "OK, goodbye."]
   ],
   "questions": [
     ["What does Kappa say to Tanuki first?", "Welcome", "Good night", "Sorry"],
-    ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"]
+    ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"],
+    ["Who do you thank as you leave?", "Kitsune", "Kappa", "Tanuki"]
   ],
   "homework": [
-    ["[ごめんなさい]、名前は何ですか。", "すみません", "ありがとう", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for getting someone’s attention."]
+    ["[ごめんなさい]、名前は何ですか。", "すみません", "ありがとう", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for getting someone’s attention."],
+    ["[ようこそ]、たぬきさん。", "どういたしまして", "すみません", "You're welcome, Tanuki.", "ようこそ is “welcome!” to someone who arrives; the answer to thanks is どういたしまして."]
   ],
   "call": {
     "from": "kitsune",
@@ -73,22 +75,20 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kitsune", "もしもし。きつねです。", "Hello, this is Kitsune."],
-      ["you", "こんにちは、きつねさん。", "Say hello to Kitsune.", ["もしもし、こんにちは。", "こんにちは。"], ["しつれいします。", "ごめんなさい。"]],
-      ["kitsune", "学生ですか。", "Are you a student?"],
-      ["you", "はい、学生です。", "Say yes, you're a student.", ["はい、そうです。", "ええ、学生です。", "ええ、そうです。"], ["いいえ、先生です。", "はい、先生です。"]],
-      ["kitsune", "私も学生です。留学生です。先生は誰ですか。", "I'm a student too, an exchange student. Who's your teacher?"],
-      ["you", "かっぱさんです。", "Say your teacher is Kappa.", ["かっぱ先生です。", "先生はかっぱ先生です。", "先生はかっぱさんです。", "私の先生はかっぱさんです。"], ["たぬきさんです。", "きつねさんです。"]],
-      ["kitsune", "そうですか。かっぱさんは日本語の先生ですか。", "Oh. Does Kappa teach Japanese?"],
-      ["you", "ええ、日本語の先生です。", "Say yes, Kappa teaches Japanese.", ["はい、日本語の先生です。", "はい、そうです。", "ええ、そうです。"], ["いいえ、英語の先生です。", "ええ、英語の学生です。"]],
-      ["kitsune", "どうもありがとうございます。", "Thank you very much."],
-      ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。"], ["ごめんなさい。", "ようこそ。"]],
-      ["kitsune", "しつれいします。", "Goodbye. (the polite way to end a call)"]
+      ["you", "こんにちは、先生。", "Say hello to your teacher.", ["こんにちは、きつねさん。", "もしもし、こんにちは。", "こんにちは。"], ["しつれいします。", "ごめんなさい。"]],
+      ["kitsune", "友達も留学生ですか。", "Is your friend an exchange student too?"],
+      ["you", "はい、友達も留学生です。", "Say yes, your friend is an exchange student too.", ["はい、そうです。", "ええ、そうです。", "ええ、友達も留学生です。", "はい、留学生です。", "ええ、留学生です。"], ["いいえ、先生です。", "はい、友達は日本人です。"]],
+      ["kitsune", "そうですか。友達は大使館の人ですか。", "I see. Is your friend from the embassy?"],
+      ["you", "いいえ、大使館の人じゃないです。", "Say no, your friend isn't from the embassy.", ["いいえ、友達は大使館の人じゃないです。", "いいえ、留学生です。"], ["はい、大使館の人です。", "ええ、そうです。"]],
+      ["kitsune", "そうですか。どうもありがとうございます。", "I see. Thank you very much."],
+      ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。", "どういたしまして、先生。"], ["ごめんなさい。", "ようこそ。"]],
+      ["kitsune", "はい。しつれいします。", "OK. Goodbye. (the polite way to end a call)"]
     ]
   },
   "translate": [
-    ["You're welcome, Mr. Kappa.", "[ありがとう]、かっぱさん。", "どういたしまして", "ようこそ", "The teacher wrote “You’re welcome”, so it is どういたしまして. ありがとう means “thanks”."],
-    ["Welcome, Tengu.", "[こんにちは]、てんぐさん。", "ようこそ", "どうも", "The teacher wrote “Welcome”, so it is ようこそ. こんにちは is “hello”."],
-    ["Yes, I'm an exchange student too.", "ええ、私[は]留学生です。", "も", "の", "pair: も / は"]
+    ["You're welcome, Kappa.", "[ありがとう]、かっぱさん。", "どういたしまして", "ようこそ", "The teacher wrote “You’re welcome”, so it is どういたしまして. ありがとう means “thanks”."],
+    ["Welcome, Tengu.", "[こんにちは]、てんぐさん。", "ようこそ", "ごめんなさい", "The teacher wrote “Welcome”, so it is ようこそ. こんにちは is “hello”."],
+    ["(going out of the room) Excuse me, teacher.", "[ようこそ]、先生。", "しつれいします", "ごめんなさい", "The teacher wrote “Excuse me” going out of the room, so it is しつれいします. ようこそ is “welcome”."]
   ],
   "essay": [
     {
@@ -96,7 +96,7 @@
       "lines": [
         ["こんにちは、先生。", "Hello, teacher."],
         ["かっぱです。", "It's Kappa."],
-        ["どうも、[ありがとう]。", "ありがとうございます", "どういたしまして", "Thank you very much.", "pair: ありがとうございます / ありがとう"],
+        ["どうも[ありがとう]。", "ありがとうございます", "どういたしまして", "Thank you very much.", "pair: ありがとうございます / ありがとう"],
         ["しつれいします。", "Goodbye."]
       ]
     }

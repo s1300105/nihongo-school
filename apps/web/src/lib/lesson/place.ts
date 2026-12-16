@@ -56,6 +56,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   }
   const met = new Map(seen);
   const need = (code: string) => Math.max(0, (tiers.get(code) ?? 0) - (met.get(code) ?? 0));
+  const share = (code: string) => need(code) / (tiers.get(code) || 1);
   const seqOf = (code: string) => words.get(code)?.seq ?? [...earlier, place].find((p) => p.content.grammar.some((g) => g.code === code))?.seq ?? 0;
   const weight = (code: string) => {
     const s = seqOf(code);
@@ -198,8 +199,13 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const freshHere = new Set(here.words.filter((w) => lesson !== 3 && w.lesson === lesson).map((w) => w.code));
   const reviewable = known
     .filter((w) => !freshHere.has(w.code) && (seqOf(w.code) < place.seq || here.words.some((h) => h.code === w.code && h.lesson < lesson)))
-    .sort((a, b) => need(b.code) * weight(b.code) - need(a.code) * weight(a.code) + (rand() - 0.5));
-  reviewable.slice(0, lesson + 1).forEach((w, i) => {
+    // (by how much of its target is still missing, so a word to know only comes back as often as a word to use)
+    .sort((a, b) => share(b.code) * weight(b.code) - share(a.code) * weight(a.code) + (rand() - 0.5) * 0.2);
+  // (and one more word to know only, still short of its target: such words are met in few sentences)
+  const toReview = reviewable.slice(0, lesson + 1);
+  const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
+  if (knowOnly) toReview.push(knowOnly);
+  toReview.forEach((w, i) => {
     add(askWord(w, i + lesson), [w.code]);
     meet([w.code]);
   });

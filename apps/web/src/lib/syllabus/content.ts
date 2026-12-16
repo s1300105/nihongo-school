@@ -127,6 +127,41 @@ export type GrammarDetail = {
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+/** English as a choice question tells it apart: case, punctuation, articles and Mr./Ms. aside. */
+export const sameEnglish = (en: string) =>
+  en
+    .toLowerCase()
+    .replace(/\b(mr|ms|mrs)\.?\s/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\b(a|an|the)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * Sentences and word examples, across places, that the same English stands for with different Japanese not accepted
+ * for each other (the third field of a sentence). Lessons put a sentence's English or Japanese among other
+ * sentences' as choices, so such a pair can make a question with two right answers (docs/教材の書き方.md).
+ */
+export function meaningClashes(places: { name: string; sentences: Pick<BuiltSentence, "ja" | "en" | "accepted">[]; words: Pick<BuiltWord, "ja" | "en">[] }[]): string[] {
+  const byEnglish = new Map<string, { ja: string; en: string; accepted: string[]; where: string }[]>();
+  for (const p of places)
+    for (const s of [...p.sentences, ...p.words.map((w) => ({ ja: w.ja, en: w.en, accepted: [] as string[] }))]) {
+      const key = sameEnglish(s.en);
+      const list = byEnglish.get(key) ?? [];
+      if (!list.some((x) => x.ja === s.ja)) list.push({ ...s, where: p.name });
+      byEnglish.set(key, list);
+    }
+  const out: string[] = [];
+  for (const list of byEnglish.values())
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const [a, b] = [list[i], list[j]];
+        if (a.accepted.includes(b.ja) || b.accepted.includes(a.ja)) continue;
+        out.push(`${a.where}「${a.ja}」(${a.en}) と ${b.where}「${b.ja}」(${b.en}) は同じ英語：英語を変えるか、一方の3つ目の欄にもう一方を書く`);
+      }
+  return out;
+}
+
 /** What a word or grammar point is for, in the one wording homework reasons use (content/syllabus/<rank>/explanations.json). */
 export type Explanation = { verb: string; use: string; from: string };
 
@@ -285,24 +320,18 @@ export function sentenceParts(ja: string, lessonTiles: string[]) {
 }
 
 /** Which lesson introduces each item: the first half of the place's "use" words in lesson 1, the rest (with the
- * "know" words and the grammar) in lesson 2. Lesson 3 brings nothing new. */
+ * "know" words and the grammar) in lesson 2. A place that teaches kana also halves its kana the same way (its words
+ * are shown in romaji until their kana are learned). Lesson 3 brings nothing new. */
 export function lessonOf(place: SyllabusPlace, file?: PlaceFile): Map<string, 1 | 2> {
-  // A place that teaches kana: the first half of its kana in lesson 1; the rest, its words and grammar in lesson 2.
+  const out = new Map<string, 1 | 2>();
+  // Letters and rules in teaching order, halved (a place of rules only, like the katakana rules, splits them too).
   const kana = place.items.filter((i) => i.kind === "kana");
-  if (kana.length) {
-    const out = new Map<string, 1 | 2>();
-    // Letters and rules in teaching order, halved (a place of rules only, like the katakana rules, splits them too).
-    const first = Math.ceil(kana.length / 2);
-    kana.forEach((k, i) => out.set(k.code, i < first ? 1 : 2));
-    for (const i of place.items) if (!out.has(i.code)) out.set(i.code, i.kind === "grammar" ? (file?.grammar?.[i.code]?.lesson ?? 2) : 2);
-    return out;
-  }
+  kana.forEach((k, i) => out.set(k.code, i < Math.ceil(kana.length / 2) ? 1 : 2));
   const use = place.items.filter((i) => i.kind === "word" && i.tier === "use");
   const first = Math.ceil(use.length / 2);
-  const out = new Map<string, 1 | 2>();
   use.forEach((w, i) => out.set(w.code, i < first ? 1 : 2));
   for (const i of place.items) {
-    if (out.has(i.code) || i.kind === "kana") continue;
+    if (out.has(i.code)) continue;
     // A grammar point that is really words (これ／それ) comes with those words.
     const lexical = LEXICAL_GRAMMAR[i.code] ?? [];
     const withWords = place.items.some((w) => w.kind === "word" && (lexical.includes(w.label) || lexical.includes(`${w.label}:${w.reading}`)) && out.get(w.code) === 1);

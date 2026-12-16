@@ -5,9 +5,10 @@ import type { Zone } from "./mood";
  * What moves in the air of each area (the region file's `zones[].effect`): mist drifting low over the kappa's
  * wetland, leaves falling in the shrine's woods, fireworks over the festival at night, butterflies over the
  * meadows and dragonflies darting over a pond. Each runs only near its area, so a device only pays for what can be
- * seen.
+ * seen. A town's weather (the region file's `weather`) falls everywhere: "rain" is a soft rain around where you
+ * are, easing off now and then for a bright spell with a rainbow (`clear` says how bright, 0 to 1).
  */
-export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
+export function buildEffects(zones: (Zone & { effect?: string | null })[], weather?: string | null) {
   const group = new THREE.Group();
   const updates: ((dt: number, near: number, time: number) => void)[] = [];
   const weights: { zone: Zone; run: (dt: number, near: number, time: number) => void }[] = [];
@@ -201,15 +202,154 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[]) {
     }
   }
 
-  /** Runs each area's effect by how near `at` is to it (0 far, 1 in it). */
-  const update = (dt: number, at: THREE.Vector3, time: number) => {
+  const rain = weather === "rain" ? buildRain(group, rand) : null;
+
+  /** Runs each area's effect by how near `at` is to it (0 far, 1 in it); `look` is where the camera faces. */
+  const update = (dt: number, at: THREE.Vector3, time: number, look?: THREE.Vector3) => {
     for (const { zone, run } of weights) {
       const d = Math.hypot(at.x - zone.at[0], at.z - zone.at[1]);
       run(dt, THREE.MathUtils.smoothstep(zone.r * 1.6 - d, 0, zone.r * 0.8), time);
     }
     for (const u of updates) u(dt, 1, time);
+    rain?.update(dt, at, time, look);
   };
-  return { group, update };
+  return { group, update, clear: () => rain?.clear ?? 0 };
+}
+
+/** How hard it rains over a minute: a long shower, easing to a drizzle for a bright spell, then rain again. */
+const SHOWER = 60;
+function rainfall(time: number) {
+  const t = time % SHOWER;
+  if (t < 38) return 1;
+  if (t < 43) return THREE.MathUtils.lerp(1, 0.08, THREE.MathUtils.smoothstep(t, 38, 43));
+  if (t < 55) return 0.08;
+  return THREE.MathUtils.lerp(0.08, 1, THREE.MathUtils.smoothstep(t, 55, 60));
+}
+
+/** Soft rain falling all round `at` (the drops wrap round it as it moves), and a rainbow in the bright spells. */
+function buildRain(group: THREE.Group, rand: () => number) {
+  const N = 2400;
+  const R = 24; // the drops fill a box this far each way round where you are
+  const TOP = 17;
+  const WIND = 1.1; // metres a second sideways: the rain slants a little
+  const pos = new Float32Array(N * 3);
+  const speed = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    pos.set([(rand() * 2 - 1) * R, rand() * TOP, (rand() * 2 - 1) * R], i * 3);
+    speed[i] = 9 + rand() * 4;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ size: 1.1, color: "#eef4f8", map: streakTexture(), transparent: true, depthWrite: false, opacity: 0 });
+  const drops = new THREE.Points(geo, mat);
+  drops.frustumCulled = false;
+  group.add(drops);
+  let placed = false;
+
+  // The rainbow: an arc of soft bands far off, a little to one side of where you look; it follows you, as a
+  // rainbow does (on the map, which looks down, it is out of sight; on the walk it stands over the land).
+  const bowMat = new THREE.MeshBasicMaterial({ map: rainbowTexture(), transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const bow = new THREE.Mesh(new THREE.PlaneGeometry(170, 85), bowMat);
+  bow.geometry.translate(0, 42.5, 0); // its foot on its origin
+  bow.frustumCulled = false;
+  group.add(bow);
+  const away = new THREE.Vector2(0.45, -0.9).normalize(); // where it stands, eased towards where you look
+  const want = new THREE.Vector2();
+
+  const state = {
+    clear: 0,
+    update(dt: number, at: THREE.Vector3, time: number, look?: THREE.Vector3) {
+      const fall = rainfall(time);
+      state.clear = THREE.MathUtils.clamp((1 - fall) / 0.92, 0, 1);
+      mat.opacity = 0.8 * fall;
+      bowMat.opacity = 0.42 * THREE.MathUtils.smoothstep(state.clear, 0.55, 1);
+      bow.visible = bowMat.opacity > 0.005;
+      if (look && Math.hypot(look.x, look.z) > 0.1) {
+        want.set(look.x, look.z).normalize().rotateAround(new THREE.Vector2(), 0.35);
+        away.lerp(want, 1 - Math.exp(-dt * 0.8)).normalize();
+      }
+      bow.position.set(at.x + away.x * 170, at.y - 52, at.z + away.y * 170); // its arch a little over the land
+      bow.lookAt(at.x, at.y - 52, at.z);
+      if (!placed) {
+        for (let i = 0; i < N; i++) {
+          pos[i * 3] += at.x;
+          pos[i * 3 + 1] += at.y;
+          pos[i * 3 + 2] += at.z;
+        }
+        placed = true;
+      }
+      if (fall <= 0.01) return;
+      for (let i = 0; i < N; i++) {
+        let x = pos[i * 3] + WIND * dt;
+        let y = pos[i * 3 + 1] - speed[i] * dt;
+        let z = pos[i * 3 + 2];
+        if (y < at.y - 0.6) {
+          y += TOP;
+          x = at.x + (rand() * 2 - 1) * R;
+          z = at.z + (rand() * 2 - 1) * R;
+        }
+        if (x - at.x > R) x -= 2 * R;
+        else if (x - at.x < -R) x += 2 * R;
+        if (z - at.z > R) z -= 2 * R;
+        else if (z - at.z < -R) z += 2 * R;
+        pos.set([x, y, z], i * 3);
+      }
+      geo.attributes.position.needsUpdate = true;
+    },
+  };
+  return state;
+}
+
+/** A rainbow on a transparent sheet: seven soft bands round the middle of its bottom edge, fading at the foot. */
+function rainbowTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext("2d")!;
+  const grad = g.createRadialGradient(256, 256, 0, 256, 256, 256);
+  const bands = ["#8a5cc0", "#5a62c4", "#4c9bd6", "#6dbb57", "#f2d04a", "#ee8a35", "#d8473b"];
+  grad.addColorStop(0, "rgba(255,255,255,0)");
+  grad.addColorStop(0.8, "rgba(255,255,255,0)");
+  bands.forEach((b, i) => grad.addColorStop(0.82 + (i / (bands.length - 1)) * 0.14, b));
+  grad.addColorStop(0.99, "rgba(216,71,59,0)");
+  grad.addColorStop(1, "rgba(216,71,59,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 256);
+  // soft at the inner edge too, and fading towards the ground
+  g.globalCompositeOperation = "destination-in";
+  const inner = g.createRadialGradient(256, 256, 0, 256, 256, 256);
+  inner.addColorStop(0, "rgba(0,0,0,0)");
+  inner.addColorStop(0.8, "rgba(0,0,0,0)");
+  inner.addColorStop(0.86, "rgba(0,0,0,1)");
+  inner.addColorStop(1, "rgba(0,0,0,1)");
+  g.fillStyle = inner;
+  g.fillRect(0, 0, 512, 256);
+  const foot = g.createLinearGradient(0, 256, 0, 150);
+  foot.addColorStop(0, "rgba(0,0,0,0)");
+  foot.addColorStop(1, "rgba(0,0,0,1)");
+  g.fillStyle = foot;
+  g.fillRect(0, 0, 512, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/** A raindrop as it falls: a thin bright streak, leaning a little with the wind, fading at its ends. */
+function streakTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 32;
+  const g = c.getContext("2d")!;
+  const grad = g.createLinearGradient(0, 2, 0, 30);
+  grad.addColorStop(0, "rgba(255,255,255,0)");
+  grad.addColorStop(0.6, "rgba(255,255,255,0.9)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.strokeStyle = grad;
+  g.lineWidth = 2.6;
+  g.beginPath();
+  g.moveTo(18, 2);
+  g.lineTo(14, 30);
+  g.stroke();
+  return new THREE.CanvasTexture(c);
 }
 
 function softDisc() {

@@ -88,8 +88,9 @@ export function newAir(m: Mood = BASE_MOOD): Air {
   };
 }
 
-/** The mood at a map point: each area weighs in near its centre, the base fills the rest. */
-export function moodAt(zones: Zone[], x: number, z: number, out: Air) {
+/** The mood at a map point: each area weighs in near its centre, the base (the town's own air, or a clear
+ * spring day) fills the rest. */
+export function moodAt(zones: Zone[], x: number, z: number, out: Air, baseMood: Mood = BASE_MOOD) {
   const parts: [Mood, number][] = [];
   let total = 0;
   for (const zone of zones) {
@@ -102,7 +103,7 @@ export function moodAt(zones: Zone[], x: number, z: number, out: Air) {
     }
   }
   const base = Math.max(0, 1 - total);
-  parts.push([BASE_MOOD, base]);
+  parts.push([baseMood, base]);
   const sum = total + base;
   const target = newAir(BASE_MOOD);
   const zero = (a: Air) => {

@@ -45,6 +45,12 @@ describe("detectGrammar", () => {
     expect(codes(text)).toEqual(expect.arrayContaining(expected));
   });
 
+  it("takes を before a verb of crossing or leaving as G82 (or the object, G20)", () => {
+    const hit = detectGrammar(tokens("橋を渡ります。")).find((h) => h.at.includes("を"));
+    expect(hit?.codes).toEqual(["G82", "G20"]);
+    expect(codes("パンを食べます。")).not.toContain("G82");
+  });
+
   it("does not take 好き for a na-adjective lesson", () => {
     expect(codes("魚が好きです。")).not.toContain("G34");
   });
@@ -74,6 +80,9 @@ const syllabus: Syllabus = {
     word("V4", "飲む", "のむ", 3),
     item("word", "V5", "いらっしゃいませ", 1, { reading: "いらっしゃいませ" }),
     word("V6", "名前", "なまえ", 1),
+    item("word", "V7", "三", 1, { reading: "さん" }),
+    item("word", "V8", "〜時", 1, { reading: "じ" }),
+    item("word", "V9", "半", 4, { reading: "はん" }),
     item("grammar", "G01", "N は N です", 1),
     item("grammar", "G17", "〜ます", 3),
     item("grammar", "G20", "を", 3),
@@ -117,6 +126,11 @@ describe("checkSyllabus", () => {
   it("takes set phrases and kana words as written, not as the tokenizer cuts them", () => {
     expect(check("いらっしゃいませ。", 1).filter((x) => x.kind !== "kana")).toEqual([]);
     expect(check("なまえです。", 1).filter((x) => x.kind !== "kana")).toEqual([]);
+  });
+
+  it("reads 時半 as 〜時 and 半", () => {
+    expect(check("三時半です。", 3).filter((x) => x.kind === "word").map((x) => [x.text, x.code])).toEqual([["半", "V9"]]);
+    expect(check("三時半です。", 4).filter((x) => x.kind === "word")).toEqual([]);
   });
 
   it("finds kana and kana rules not learned yet", () => {

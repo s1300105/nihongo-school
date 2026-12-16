@@ -1,0 +1,104 @@
+{
+  "words": {
+    "船": ["boat", "あれは船です。", "That over there is a boat."],
+    "行く": ["to go", "どこに行きますか。", "Where are you going?"],
+    "来る": ["to come", "たぬきさんも来ます。", "Tanuki is coming too."],
+    "帰る": ["to go back, to go home", "たぬきさんは店に帰ります。", "Tanuki goes back to the shop."],
+    "駅": ["station", "駅はどこですか。", "Where is the station?"],
+    "町": ["town", "あの町は大きいですね。", "That town over there is big, isn't it?"],
+    "村": ["village", "かっぱさんは村に帰ります。", "Kappa goes back to the village."]
+  },
+  "grammar": {
+    "G22": {
+      "explain": "に after a place marks where you go, come or go back to: 町に行きます (I go to the town). へ, read え, means the same here: 町へ行きます. To ask where, put どこ in the place: どこに行きますか.",
+      "examples": [["どこに行きますか。", "Where are you going?"], ["友達は国に帰ります。", "My friend is going back to their country."]],
+      "lesson": 1
+    },
+    "G18": {
+      "explain": "To say you don't do something, change ます to ません: 行きます (go) → 行きません (don't go). It works the same for every verb: 食べません, 来ません, 帰りません. Nouns still take じゃないです: 学生じゃないです.",
+      "examples": [["駅には行きません。", "I'm not going to the station."], ["私は肉を食べません。", "I don't eat meat."]]
+    }
+  },
+  "sentences": [
+    ["船は町に行きます。", "The boat goes to the town.", ["船は町へ行きます。"]],
+    ["この船は町へ行きますか。", "Does this boat go to the town?", ["この船は町に行きますか。"]],
+    ["船は村に行きません。", "The boat doesn't go to the village.", ["船は村へ行きません。"]],
+    ["あの船は大きいですね。", "That boat over there is big, isn't it?"],
+    ["あれは船ですか。", "Is that over there a boat?"],
+    ["私は船が大好きです。", "I love boats."],
+    ["船は好きですか。", "Do you like boats?"],
+    ["どこに行きますか。", "Where are you going?", ["どこへ行きますか。"]],
+    ["町に行きます。", "I'm going to the town.", ["町へ行きます。"]],
+    ["私も町へ行きます。", "I'm going to the town too.", ["私も町に行きます。"]],
+    ["かっぱさんは町に行きます。", "Kappa is going to the town.", ["かっぱさんは町へ行きます。"]],
+    ["たぬきさんも町に行きますか。", "Is Tanuki going to the town too?", ["たぬきさんも町へ行きますか。"]],
+    ["いいえ、たぬきさんは行きません。", "No, Tanuki isn't going."],
+    ["駅には行きません。", "I'm not going to the station.", ["駅へは行きません。"]],
+    ["友達は駅に行きます。", "My friend is going to the station.", ["友達は駅へ行きます。"]],
+    ["あの人は駅に行きますか。", "Is that person going to the station?", ["あの人は駅へ行きますか。"]],
+    ["友達も来ますか。", "Is your friend coming too?"],
+    ["はい、友達も来ます。", "Yes, my friend is coming too."],
+    ["たぬきさんは来ません。", "Tanuki isn't coming."],
+    ["かっぱさんは駅に来ません。", "Kappa isn't coming to the station.", ["かっぱさんは駅へ来ません。"]],
+    ["外国の人も村に来ますか。", "Do people from other countries come to the village too?", ["外国の人も村へ来ますか。"]],
+    ["友達は国に帰ります。", "My friend is going back to their country.", ["友達は国へ帰ります。"]],
+    ["かっぱさんは村に帰ります。", "Kappa goes back to the village.", ["かっぱさんは村へ帰ります。"]],
+    ["私は村に帰りません。", "I'm not going back to the village.", ["私は村へ帰りません。"]],
+    ["たぬきさんは店に帰ります。", "Tanuki goes back to the shop.", ["たぬきさんは店へ帰ります。"]],
+    ["きつねさんは村に帰りますか。", "Is Kitsune going back to the village?", ["きつねさんは村へ帰りますか。"]],
+    ["駅はどこですか。", "Where is the station?"],
+    ["駅はあそこです。", "The station is over there."],
+    ["あれは駅ですか。", "Is that over there the station?"],
+    ["駅のパンは安いですよ。", "The bread at the station is cheap, you know."],
+    ["町の店は高いですか。", "Are the shops in the town expensive?"],
+    ["この村は小さいです。", "This village is small."],
+    ["村の水はおいしいですよ。", "The water in the village is delicious, you know."],
+    ["ここは町じゃないです。村です。", "This isn't a town. It's a village."],
+    ["町には行きません。村に帰ります。", "I'm not going to the town. I'm going back to the village.", ["町へは行きません。村へ帰ります。"]],
+    ["友達はコーヒーを飲みません。", "My friend doesn't drink coffee."],
+    ["私は肉を食べません。", "I don't eat meat."],
+    ["たぬきさんは魚を売りません。", "Tanuki doesn't sell fish."],
+    ["きつねさんは辛いカレーを食べません。", "Kitsune doesn't eat spicy curry."],
+    ["かっぱさんはお菓子を買いません。", "Kappa isn't buying sweets."]
+  ],
+  "dialogue": [
+    ["tanuki", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
+    ["you", "町に行きます。", "I'm going to the town."],
+    ["tanuki", "かっぱさんも町に行きますか。", "Are you going to the town too, Kappa?"],
+    ["kappa", "はい、私も行きます。村には帰りません。", "Yes, I'm going too. I'm not going back to the village."],
+    ["you", "この船は町に行きますか。", "Does this boat go to the town?"],
+    ["tanuki", "はい、行きます。駅には行きませんよ。", "Yes, it does. It doesn't go to the station, you know."],
+    ["you", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["Where are you going?", "To the town", "To the station", "Back to the village"],
+    ["Is Kappa going back to the village?", "No, he's going to the town too", "Yes, he's going back to the village", "No, he's going to the station"],
+    ["Does this boat go to the station?", "No, only to the town", "Yes, to the station", "Yes, to the station and the town"]
+  ],
+  "homework": [
+    ["町[を]行きます。", "に", "の", "I'm going to the town.", "pair: に:to / を"],
+    ["私は肉を[食べますじゃないです]。", "食べません", "食べます", "I don't eat meat.", "For a verb, “not” is ません in place of ます: 食べません. じゃないです is for nouns: 学生じゃないです."],
+    ["私は村に[帰るません]。", "帰りません", "帰ります", "I'm not going back to the village.", "帰る is a う-verb, like 売る: る becomes り before ます and ません, so 帰ります, 帰りません."],
+    ["私[は]町へ行きます。", "も", "を", "I'm going to the town too.", "pair: も / は"]
+  ],
+  "translate": [
+    ["I'm not going to the station.", "駅には[行きます]。", "行きません", "来ません", "The teacher wrote “not going”, so it is 行きません; 行きます means you are going."],
+    ["Tanuki is going back to the shop.", "たぬきさんは店に[行きます]。", "帰ります", "来ます", "pair: 帰ります / 行きます"],
+    ["Is Tanuki coming too?", "たぬきさん[は]来ますか。", "も", "を", "pair: も / は"],
+    ["The boat doesn't go to the village.", "船は[町]に行きません。", "村", "駅", "The teacher wrote “village”, so it is 村; 町 is a town."]
+  ],
+  "essay": [
+    {"title": "To the town, not to the station", "lines": [
+      ["私は町に行きます。", "I'm going to the town."],
+      ["船は町に行きます。", "The boat goes to the town."],
+      ["駅には[行きます]。", "行きません", "帰ります", "I'm not going to the station.", "The title says Kappa is not going to the station, so it is 行きません."],
+      ["友達も町に行きます。", "My friend is going to the town too."]
+    ]},
+    {"title": "Tanuki goes back to the shop", "lines": [
+      ["たぬきさんは店の人です。", "Tanuki is a shopkeeper."],
+      ["たぬきさんは町に行きません。", "Tanuki isn't going to the town."],
+      ["たぬきさんは[村]に帰ります。", "店", "駅", "Tanuki goes back to the shop.", "The title says Tanuki goes back to the shop, so it is 店; 村 is the village."],
+      ["たぬきさんの店のお菓子はおいしいです。", "The sweets at Tanuki's shop are delicious."]
+    ]}
+  ]
+}

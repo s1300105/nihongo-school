@@ -412,16 +412,33 @@ def in_pond_bowl(x, z):
     """True where a pool's banks slope down to it."""
     return any(pond_dist_one(p, x, z) + p["r"] < p["r"] + 1.2 for p in PONDS)
 RIVER_W = L.get("river_w", 1.6)
+# Little streams besides the river ({"line": [[x, z], ...], "w": half its width}), each cut into the ground and
+# filled like the river, and piers out over the water ({"line": [[x, z], ...], "w": width, "y": the deck's height}).
+CREEKS = [{"line": resample(catmull(c["line"]), 0.5), "w": c["w"]} for c in L.get("creeks", [])]
+PIERS = L.get("piers", [])
 BRIDGE = []
 OCC = []  # (x, z, radius) kept free of trees
 
 
+def creek_dist(x, z):
+    """Distance from the nearest creek's edge, counted as if it were the river's (so RIVER_W checks hold)."""
+    return min((dist_to(c["line"], x, z) - c["w"] + RIVER_W for c in CREEKS), default=1e9)
+
+
+def water_dist(x, z):
+    """Distance from the river or the nearest creek, counted against RIVER_W."""
+    return min(dist_to(river, x, z), creek_dist(x, z))
+
+
 def walk_height(x, z):
-    """The ground under the road, or the arch of the bridge."""
+    """The ground under the road, the arch of the bridge, or the deck of a pier."""
     for bx, bz in BRIDGE:
         d = math.hypot(x - bx, z - bz)
         if d < 2.1:
             return 0.05 + math.cos(d / 2.1 * math.pi / 2) * 0.55 + 0.06
+    for p in PIERS:
+        if dist_to(p["line"], x, z) < p["w"] / 2 + 0.6:
+            return max(p["y"] + 0.04, height(x, z))
     return max(height(x, z), -0.3)
 
 
@@ -470,6 +487,11 @@ def height(x, z):
     dr = dist_to(river, x, z)
     if dr < RIVER_W + 1.2:
         h -= 0.75 * (1 - (dr / (RIVER_W + 1.2)) ** 2)
+    for c in CREEKS:
+        dc = dist_to(c["line"], x, z)
+        if dc < c["w"] + 1.2:
+            h -= 0.75 * (1 - (dc / (c["w"] + 1.2)) ** 2)
+            dr = min(dr, dc - c["w"] + RIVER_W)
     bowl = False
     for p in PONDS:
         dp = pond_dist_one(p, x, z) + p["r"]
@@ -507,7 +529,7 @@ def ground_colour(x, z, h):
         rim = smoothstep(RIM["width"], RIM["width"] * 0.35, min(x - X0, X1 - x, z - Z0, Z1 - z))
         floor = Vector(hexcol("#4f6b3a")[:3]).lerp(Vector(hexcol("#6b5a3c")[:3]), 0.5 + noise(x * 2.3, z * 2.1))
         c = c.lerp(floor, rim * 0.7)
-    dr = min(dist_to(river, x, z), pond_dist(x, z) + RIVER_W)
+    dr = min(water_dist(x, z), pond_dist(x, z) + RIVER_W)
     if dr < RIVER_W + 1.0:
         c = c.lerp(Vector(hexcol("#efe0b4")[:3]), smoothstep(RIVER_W + 1.0, RIVER_W + 0.3, dr))
     dp = pond_dist(x, z)
@@ -628,6 +650,10 @@ def water():
     inside = [(x, z) for x, z in river if X0 - 1 < x < X1 + 1 and Z0 - 1 < z < Z1 + 1]
     clipped = [(max(X0, min(X1, x)), max(Z0, min(Z1, z))) for x, z in inside]
     depth_colours(ribbon("river", "water", clipped, RIVER_W * 2 + 0.4, WATER_LEVEL, across=6), water_depth)
+    for c in CREEKS:
+        line = [(max(X0, min(X1, x)), max(Z0, min(Z1, z))) for x, z in c["line"]
+                if X0 - 1 < x < X1 + 1 and Z0 - 1 < z < Z1 + 1]
+        depth_colours(ribbon("creek", "water", line, c["w"] * 2 + 0.4, WATER_LEVEL, across=2), water_depth)
     rings = (1.0, 0.86, 0.7, 0.5, 0.28)  # of the way out to the edge: rings round the middle, for the depth
     for p in PONDS:
         bm = bmesh.new()
@@ -1900,7 +1926,7 @@ def ground_cover():
     tufts and flowers are kit copies (see kit)."""
     for _ in range(9000):
         x, z = random.uniform(X0 + 0.5, X1 - 0.5), random.uniform(Z0 + 0.5, Z1 - 0.5)
-        if dist_to(road, x, z) < 1.3 or dist_to(river, x, z) < RIVER_W + 0.6 or pond_dist(x, z) < 0.6:
+        if dist_to(road, x, z) < 1.3 or water_dist(x, z) < RIVER_W + 0.6 or pond_dist(x, z) < 0.6:
             continue
         if any(math.hypot(x - ox, z - oz) < orr * 0.8 for ox, oz, orr in OCC):
             continue
@@ -1945,7 +1971,7 @@ def free(x, z, r, road_gap=2.6):
     """Room for something of radius r: off the road and the water, clear of what is already there."""
     if not (X0 + 1 < x < X1 - 1 and Z0 + 1 < z < Z1 - 1):
         return False
-    if dist_to(road, x, z) < road_gap + r or dist_to(river, x, z) < RIVER_W + 0.8 + r or pond_dist(x, z) < 0.9 + r:
+    if dist_to(road, x, z) < road_gap + r or water_dist(x, z) < RIVER_W + 0.8 + r or pond_dist(x, z) < 0.9 + r:
         return False
     return not any(math.hypot(x - ox, z - oz) < orr + r for ox, oz, orr in OCC)
 
@@ -2997,7 +3023,515 @@ def dress_market_town():
             OCC.append((x, z, 1.0))
 
 
-TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town}
+# ---------------------------------------------------------------- the ferry landing
+
+def jetty(line, w=2.0, y=0.12):
+    """A plank pier on posts out over the water, mooring posts at its end."""
+    pts = resample([tuple(p) for p in line], 0.45)
+    for k in range(len(pts) - 1):
+        (ax, az), (bx, bz) = pts[k], pts[k + 1]
+        hd = math.atan2(bz - az, bx - ax)
+        mx, mz = (ax + bx) / 2, (az + bz) / 2
+        box("pier_plank", "wood", (0.43, w, 0.08), (mx, mz, y), -hd, bevel=0.01)
+        if k % 4 == 0:
+            for side in (-1, 1):
+                px, pz = mx - math.sin(hd) * side * (w / 2 - 0.05), mz + math.cos(hd) * side * (w / 2 - 0.05)
+                cylinder("pier_post", "timber", 0.07, 1.5, (px, pz, y - 1.3), segs=6, smooth=False)
+    for side in (-1, 1):  # the beams under the planks, along each side
+        (ax, az), (bx, bz) = pts[0], pts[-1]
+        hd = math.atan2(bz - az, bx - ax)
+        ln = math.hypot(bx - ax, bz - az)
+        mx, mz = (ax + bx) / 2 - math.sin(hd) * side * (w / 2 - 0.1), (az + bz) / 2 + math.cos(hd) * side * (w / 2 - 0.1)
+        box("pier_beam", "wood_dark", (ln, 0.12, 0.14), (mx, mz, y - 0.1), -hd)
+    (ax, az), (bx, bz) = pts[-2], pts[-1]
+    hd = math.atan2(bz - az, bx - ax)
+    for side in (-1, 1):
+        px, pz = bx - math.sin(hd) * side * (w / 2 + 0.1), bz + math.cos(hd) * side * (w / 2 + 0.1)
+        cylinder("mooring_post", "timber", 0.11, 1.9, (px, pz, y - 1.2), segs=8)
+        cylinder("mooring_rope", "rope", 0.14, 0.1, (px, pz, y + 0.45), segs=8)
+
+
+def ferry_boat(x, z, th, roof=True, y=-0.3):
+    """A ferry: a long flat-bottomed boat with a roofed cabin for the passengers, the ferryman's pole and a lantern
+    at the bow. th: the way its bow points (a map direction in radians)."""
+    rot = -th
+    hull = blob("ferry_hull", "wood", 0.5, (x, z, y + 0.06), sub=2, scale=(5.2, 1.45, 0.55))
+    hull.rotation_euler = (0, 0, rot)
+    for side in (-1, 1):
+        box("ferry_gunwale", "wood_dark", (4.6, 0.1, 0.1), (x - math.sin(th) * side * 0.62, z + math.cos(th) * side * 0.62, y + 0.3), rot)
+    box("ferry_deck", "wood", (4.4, 1.15, 0.06), (x, z, y + 0.26), rot)
+    for k in (-1, 1):  # benches
+        bx, bz = x + math.cos(th) * k * 0.5, z + math.sin(th) * k * 0.5
+        box("ferry_bench", "wood_dark", (0.24, 1.1, 0.18), (bx, bz, y + 0.38), rot)
+    if roof:
+        for lx in (-1.0, 1.0):
+            for lf in (-0.5, 0.5):
+                px, pz = x + math.cos(th) * lx - math.sin(th) * lf, z + math.sin(th) * lx + math.cos(th) * lf
+                cylinder("ferry_post", "timber", 0.045, 1.15, (px, pz, y + 0.28), segs=6, smooth=False)
+        gable_roof("ferry_roof", "thatch", 2.3, 1.15, 0.42, (x, z, y + 1.42), rot, overhang=0.25)
+        bx, bz = x + math.cos(th) * 2.0, z + math.sin(th) * 2.0
+        cylinder("ferry_lantern_pole", "timber", 0.03, 1.2, (bx, bz, y + 0.3), segs=5, smooth=False)
+        chochin_red(bx, bz, y + 1.3, 0.9)
+    sx, sz = x - math.cos(th) * 2.1, z - math.sin(th) * 2.1
+    rod("ferry_pole", "bamboo", 0.035, 4.2, (sx, sz, y - 0.6), th + math.pi + 0.3, 1.2)
+
+
+def sailboat(x, z, th, y=-0.3):
+    """A river cargo boat under a tall square sail of white cloth."""
+    rot = -th
+    hull = blob("sail_hull", "wood_dark", 0.5, (x, z, y + 0.05), sub=2, scale=(4.2, 1.2, 0.5))
+    hull.rotation_euler = (0, 0, rot)
+    box("sail_deck", "wood", (3.6, 0.95, 0.06), (x, z, y + 0.24), rot)
+    cylinder("mast", "timber", 0.06, 4.4, (x, z, y + 0.2), segs=6)
+    box("sail_yard", "timber", (0.06, 2.4, 0.06), (x, z, y + 4.4), rot)
+    sx, sz = x - math.cos(th) * 0.12, z - math.sin(th) * 0.12
+    for k in range(4):  # the sail in its cloth panels
+        px, pz = sx - math.sin(th) * (k - 1.5) * 0.56, sz + math.cos(th) * (k - 1.5) * 0.56
+        box("sail", "nobori_white", (0.03, 0.54, 3.3), (px, pz, y + 2.7), rot)
+    for k in range(3):
+        blob("cargo", "straw", 0.22, (x + math.cos(th) * (0.8 + k * 0.45), z + math.sin(th) * (0.8 + k * 0.45), y + 0.42), sub=1,
+             scale=(1.3, 1.0, 0.8))
+
+
+def joyato(x, z, th, s=1.0):
+    """The landing's tall stone lantern (joyato), lit at night for the boats: a stepped stone base, a tall
+    shaft, a wooden light house with paper sides and a little roof."""
+    y = height(x, z)
+    for k, (w, h) in enumerate(((1.6, 0.35), (1.25, 0.3), (0.95, 0.3))):
+        box("joyato_base", "stone", (w * s, w * s, h * s), (x, z, y + (0.17 + k * 0.32) * s), th, bevel=0.03)
+    box("joyato_shaft", "stone", (0.5 * s, 0.5 * s, 2.0 * s), (x, z, y + 2.0 * s), th, bevel=0.03)
+    box("joyato_ledge", "stone_dark", (0.95 * s, 0.95 * s, 0.14 * s), (x, z, y + 3.06 * s), th)
+    box("joyato_light", "shoji", (0.7 * s, 0.7 * s, 0.75 * s), (x, z, y + 3.5 * s), th)
+    box("joyato_frame", "wood_dark", (0.78 * s, 0.78 * s, 0.08 * s), (x, z, y + 3.9 * s), th)
+    hip_roof("joyato_roof", "tile", 0.8 * s, 0.8 * s, 0.5 * s, (x, z, y + 3.92 * s), th, overhang=0.25 * s)
+    blob("joyato_glow", "toro_light", 0.18 * s, (x, z, y + 3.5 * s), sub=1)
+
+
+def clock_post(x, z, th):
+    """The landing's clock: a white face with black hands in a roofed box, high on a timber post, so the
+    passengers can see it from the pier."""
+    y = height(x, z)
+    box("clock_base", "stone", (0.8, 0.8, 0.4), (x, z, y + 0.2), th, bevel=0.03)
+    box("clock_post", "timber", (0.24, 0.24, 2.7), (x, z, y + 1.7), th)
+    box("clock_case", "wood_dark", (1.05, 0.42, 1.05), (x, z, y + 3.4), th, bevel=0.03)
+    gable_roof("clock_roof", "tile", 1.0, 0.42, 0.35, (x, z, y + 3.93), th, overhang=0.2)
+    for side in (1, -1):  # a face each way, its hands at about ten past nine
+        fx, fz = local(x, z, th, 0, side * 0.22)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.42, radius2=0.42, depth=0.03)
+        face = to_obj(bm, "clock_face", "shoji", smooth=True)
+        place(face, fx, fz, y + 3.4, th)
+        face.rotation_euler = (math.pi / 2, 0, th)
+        hx, hz = local(x, z, th, 0, side * 0.245)
+        for k in range(12):  # the hour marks
+            a = k / 12 * 2 * math.pi
+            mx, mz = local(hx, hz, th, math.cos(a) * 0.34 * side, 0)
+            box("clock_mark", "black", (0.04, 0.02, 0.06), (mx, mz, y + 3.4 + math.sin(a) * 0.34), th, tilt=0)
+        for ang, ln in ((math.pi, 0.22), (math.pi / 2 - 0.35, 0.33)):  # hour hand at nine, minute hand at two
+            cx_, cz_ = local(hx, hz, th, math.cos(ang) * ln / 2 * side, 0)
+            hand = box("clock_hand", "black", (ln, 0.02, 0.035), (cx_, cz_, y + 3.4 + math.sin(ang) * ln / 2), th)
+            hand.rotation_euler = (0, -ang * side, th)
+        blob("clock_pin", "black", 0.035, (hx, hz, y + 3.4), sub=1)
+
+
+def notice_board(x, z, th, w=2.4, kind="times"):
+    """A big notice board on two posts under a little roof: the timetable (rows of times), or the days board
+    (a coloured plaque for each day of the week, the closed day hung with a red tag)."""
+    y = height(x, z)
+    for lx in (-w / 2 + 0.1, w / 2 - 0.1):
+        cylinder("board_post", "timber", 0.08, 2.6, (*local(x, z, th, lx, 0), y), segs=6, smooth=False)
+    box("board", "kanban", (w, 0.08, 1.3), (x, z, y + 1.75), th, bevel=0.02)
+    box("board_frame", "wood_dark", (w + 0.12, 0.1, 0.1), (x, z, y + 2.42), th)
+    box("board_frame", "wood_dark", (w + 0.12, 0.1, 0.1), (x, z, y + 1.08), th)
+    gable_roof("board_roof", "tile", w + 0.1, 0.35, 0.28, (x, z, y + 2.5), th, overhang=0.18)
+    fx, fz = local(x, z, th, 0, 0.05)
+    if kind == "times":
+        for row in range(5):  # five sailings: a time and a line of writing on each row
+            ry = y + 2.25 - row * 0.24
+            box("board_time", "black", (0.3, 0.02, 0.1), (*local(fx, fz, th, -w / 2 + 0.35, 0), ry), th)
+            box("board_text", "black", (w * 0.5, 0.02, 0.035), (*local(fx, fz, th, 0.15, 0), ry), th)
+            box("board_dot", "nobori_red", (0.08, 0.02, 0.08), (*local(fx, fz, th, w / 2 - 0.25, 0), ry), th)
+    else:
+        colours = ("nobori_white", "nobori_red", "nobori_indigo", "awning_green", "cloth_ochre", "cloth", "nobori_red")
+        for k, c in enumerate(colours):
+            px, pz = local(fx, fz, th, -w / 2 + 0.25 + k * (w - 0.5) / 6, 0)
+            box("day_plaque", c, (0.24, 0.03, 0.62), (px, pz, y + 1.95), th, bevel=0.01)
+            box("day_mark", "black", (0.1, 0.035, 0.1), (px, pz, y + 2.05), th)
+            if k == 2:  # Wednesday: closed
+                box("closed_tag", "kohaku_red", (0.3, 0.04, 0.16), (px, pz, y + 1.55), th, tilt=0.15)
+
+
+def boatmen_hut(x, z, th):
+    """The boatmen's hut on the bank: an open front with the ferry's log book on a desk, a bench outside,
+    oars in a rack, a lantern by the door."""
+    y = height(x, z)
+    box("hut_floor", "wood", (3.4, 2.6, 0.35), (x, z, y + 0.17), th)
+    for lx, lf, sx, sf in ((0, -1.2, 3.4, 0.12), (-1.65, 0, 0.12, 2.5), (1.65, 0, 0.12, 2.5)):
+        box("hut_wall", "board_fence", (sx, sf, 1.8), (*local(x, z, th, lx, lf), y + 1.25), th)
+    for lx in (-1.65, 1.65):
+        cylinder("hut_post", "timber", 0.07, 2.2, (*local(x, z, th, lx, 1.25), y + 0.3), segs=6, smooth=False)
+    gable_roof("hut_roof", "thatch", 3.4, 2.6, 0.9, (x, z, y + 2.2), th, overhang=0.4)
+    box("log_desk", "wood_dark", (1.3, 0.6, 0.65), (*local(x, z, th, 0, 0.2), y + 0.67), th)
+    box("log_book", "shoji", (0.42, 0.3, 0.06), (*local(x, z, th, -0.1, 0.25), y + 1.03), th)
+    box("log_book", "indigo", (0.44, 0.32, 0.03), (*local(x, z, th, -0.1, 0.25), y + 0.995), th)
+    box("hut_bench", "wood", (1.5, 0.4, 0.42), (*local(x, z, th, 0.7, 1.9), y + 0.21), th)
+    for k in range(3):  # oars leaning on the wall
+        rod("oar", "wood", 0.03, 2.1, (*local(x, z, th, 1.9, -0.8 + k * 0.35), y), th + math.pi / 2, 1.3)
+    nobori(*local(x, z, th, -2.1, 1.4), th, "nobori_indigo")
+    chochin_red(*local(x, z, th, 1.3, 1.35), y + 1.9, 1.0)
+
+
+def upturned_boat(x, z, th):
+    """A small boat pulled up on the bank, upside down to keep the rain out."""
+    y = height(x, z)
+    hull = blob("hull", "wood_dark", 0.42, (x, z, y + 0.12), sub=2, scale=(2.6, 0.85, 0.5))
+    hull.rotation_euler = (0, 0, -th)
+    for k in (-1, 1):
+        box("trestle", "timber", (0.1, 0.9, 0.2), (x + math.cos(th) * k * 0.7, z + math.sin(th) * k * 0.7, y + 0.08), -th)
+
+
+def rickshaw(x, z, th):
+    """A rickshaw waiting for a fare: two tall wheels, a seat with a folding hood, the shafts resting on the
+    ground in front. th: the way it faces."""
+    y = height(x, z)
+    for side in (-1, 1):
+        px, pz = local(x, z, th, side * 0.55, 0)
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.6, radius2=0.6, depth=0.06)
+        wheel = to_obj(bm, "rickshaw_wheel", "black", smooth=True)
+        place(wheel, px, pz, y + 0.6, th)
+        wheel.rotation_euler = (math.pi / 2, 0, th + math.pi / 2)
+        cylinder("rickshaw_hub", "wood_dark", 0.08, 0.14, (px, pz, y + 0.53), segs=8)
+    box("rickshaw_seat", "kohaku_red", (1.0, 0.6, 0.18), (*local(x, z, th, 0, 0.05), y + 0.85), th, bevel=0.03)
+    box("rickshaw_back", "black", (1.0, 0.12, 0.6), (*local(x, z, th, 0, -0.3), y + 1.2), th, bevel=0.02)
+    box("rickshaw_hood", "indigo", (1.05, 0.55, 0.06), (*local(x, z, th, 0, -0.15), y + 1.62), th, tilt=0.5)
+    box("rickshaw_foot", "black", (0.8, 0.5, 0.06), (*local(x, z, th, 0, 0.55), y + 0.5), th)
+    for side in (-1, 1):  # the shafts, down to the ground in front
+        a = local(x, z, th, side * 0.45, 0.4)
+        rod("rickshaw_shaft", "black", 0.03, 1.9, (*a, y + 0.75), math.atan2(math.cos(th), math.sin(th)), -0.38)
+
+
+def waiting_shelter(x, z, th, w=3.2):
+    """A roof on posts with a bench under it, where people wait for a ride."""
+    y = height(x, z)
+    for lx in (-w / 2, w / 2):
+        for lf in (-0.6, 0.6):
+            cylinder("shelter_post", "timber", 0.07, 2.2, (*local(x, z, th, lx, lf), y), segs=6, smooth=False)
+    gable_roof("shelter_roof", "tile", w, 1.2, 0.5, (x, z, y + 2.2), th, overhang=0.3)
+    box("shelter_bench", "wood", (w - 0.4, 0.45, 0.42), (*local(x, z, th, 0, -0.3), y + 0.21), th)
+    box("shelter_sign", "kanban", (0.9, 0.05, 0.32), (*local(x, z, th, 0, 0.75), y + 2.05), th)
+
+
+def signpost(x, z, th):
+    """A stone way-marker with a wooden post beside it, its boards pointing right and left."""
+    y = height(x, z)
+    box("way_stone", "stone", (0.26, 0.26, 1.3), (x, z, y + 0.6), th, bevel=0.03)
+    blob("way_stone_top", "stone", 0.15, (x, z, y + 1.27), sub=1, scale=(1, 1, 0.6))
+    px, pz = local(x, z, th, 0.6, 0)
+    cylinder("sign_post", "timber", 0.06, 2.3, (px, pz, y), segs=6, smooth=False)
+    for k, (dx, hy) in enumerate(((0.55, 2.0), (-0.55, 1.7), (0.5, 1.4))):
+        bx, bz = local(px, pz, th, dx, 0.02)
+        box("sign_board", "kanban", (0.95, 0.04, 0.2), (bx, bz, y + hy), th, bevel=0.01)
+        tx, tz = local(px, pz, th, dx + (0.52 if dx > 0 else -0.52), 0.02)
+        box("sign_tip", "kanban", (0.14, 0.04, 0.14), (tx, tz, y + hy), th, tilt=0)
+
+
+def ticket_booth(x, z, th):
+    """The ferry's ticket booth: a little wooden office with a window and counter, a noren over it, a sign on
+    the roof, and posts with a rope where the queue waits."""
+    y = height(x, z)
+    box("booth_floor", "stone", (2.6, 2.0, 0.25), (x, z, y + 0.12), th)
+    box("booth", "wood_dark", (2.2, 1.7, 2.0), (x, z, y + 1.25), th, bevel=0.02)
+    box("booth_band", "plaster", (2.24, 1.74, 0.5), (x, z, y + 2.0), th)
+    fx, fz = local(x, z, th, 0, 0.86)
+    box("booth_window", "shoji", (1.2, 0.04, 0.6), (fx, fz, y + 1.35), th)
+    box("booth_counter", "wood", (1.4, 0.35, 0.06), (*local(x, z, th, 0, 1.0), y + 1.02), th)
+    box("booth_noren", "indigo", (1.3, 0.03, 0.32), (*local(x, z, th, 0, 0.92), y + 1.82), th)
+    hip_roof("booth_roof", "tile", 2.2, 1.7, 0.7, (x, z, y + 2.25), th, overhang=0.45)
+    box("booth_sign", "kanban", (1.4, 0.06, 0.45), (*local(x, z, th, 0, 0.4), y + 3.05), th, bevel=0.02)
+    box("booth_sign_text", "black", (0.9, 0.07, 0.12), (*local(x, z, th, 0, 0.4), y + 3.05), th)
+    for k in range(3):  # the queue's posts and rope
+        px, pz = local(x, z, th, 1.5 + k * 0.9, 1.6)
+        cylinder("queue_post", "timber", 0.05, 0.85, (px, pz, y), segs=6, smooth=False)
+        if k:
+            qx, qz = local(x, z, th, 1.05 + k * 0.9, 1.6)
+            box("queue_rope", "kohaku_red", (0.9, 0.03, 0.03), (qx, qz, y + 0.75), th)
+    chochin_red(*local(x, z, th, -1.25, 1.1), y + 1.9, 1.0)
+
+
+def lost_and_found(x, z, th):
+    """The lost-and-found hut: a small shed with shelves out front holding what people left on the ferry: an
+    umbrella, a straw hat, bags, a box, a pair of sandals."""
+    y = height(x, z)
+    box("lost_hut", "board_fence", (2.4, 1.8, 1.8), (x, z, y + 0.9), th, bevel=0.02)
+    gable_roof("lost_roof", "thatch", 2.4, 1.8, 0.8, (x, z, y + 1.8), th, overhang=0.45)
+    box("lost_door", "shoji", (0.8, 0.04, 1.3), (*local(x, z, th, -0.6, 0.91), y + 0.7), th)
+    box("lost_sign", "kanban", (0.32, 0.05, 0.9), (*local(x, z, th, 0.15, 0.94), y + 1.15), th)
+    sx, sz = local(x, z, th, 0.75, 1.25)
+    for k, hy in enumerate((0.35, 0.8, 1.25)):  # three shelves
+        box("lost_shelf", "wood", (1.2, 0.5, 0.05), (sx, sz, y + hy), th)
+    for lx in (-0.58, 0.58):
+        for lf in (-0.22, 0.22):
+            cylinder("shelf_leg", "timber", 0.03, 1.3, (*local(sx, sz, th, lx, lf), y), segs=5, smooth=False)
+    cylinder("umbrella", "parasol", 0.08, 1.0, (*local(sx, sz, th, -0.4, 0), y + 0.38), segs=8, r2=0.02)
+    cylinder("straw_hat", "straw", 0.26, 0.14, (*local(sx, sz, th, 0.2, 0), y + 1.28), segs=12, r2=0.03)
+    blob("bag", "indigo", 0.14, (*local(sx, sz, th, 0.3, 0), y + 0.92), sub=1, scale=(1.2, 0.8, 1.0))
+    blob("bag", "cloth_ochre", 0.12, (*local(sx, sz, th, -0.05, 0), y + 0.9), sub=1, scale=(1.3, 0.8, 0.9))
+    box("lost_box", "wood_dark", (0.3, 0.25, 0.2), (*local(sx, sz, th, 0.35, 0), y + 0.48), th)
+    for k in (-1, 1):
+        box("sandal", "straw", (0.1, 0.24, 0.03), (*local(sx, sz, th, 0.05 + k * 0.07, 0), y + 0.39), th)
+    box("lost_bench", "wood", (1.2, 0.4, 0.42), (*local(x, z, th, -1.6, 1.0), y + 0.21), th + 0.3)
+
+
+def gangi(x, z, th, w=4.0, steps=5):
+    """Stone steps down the bank into the water, where boats tie up. th faces out over the water."""
+    for k in range(steps):
+        px, pz = local(x, z, th, 0, k * 0.42)
+        top = 0.3 - k * 0.16
+        box("gangi_step", "stone", (w, 0.45, 0.5), (px, pz, top - 0.25), th, bevel=0.02)
+
+
+def reeds(x, z, n=9):
+    """A clump of reeds and bulrushes by the water."""
+    y = max(height(x, z), -0.32)
+    for _ in range(n):
+        a, rr = random.uniform(0, 2 * math.pi), random.uniform(0, 0.35)
+        px, pz = x + math.cos(a) * rr, z + math.sin(a) * rr
+        ln = random.uniform(0.9, 1.6)
+        rod("reed", "reed", 0.018, ln, (px, pz, y - 0.05), random.uniform(0, 2 * math.pi), math.radians(random.uniform(75, 88)), segs=4)
+        if random.random() < 0.35:
+            blob("bulrush", "wood_dark", 0.05, (px, pz, y + ln * 0.9), sub=1, scale=(1, 1, 2.6))
+
+
+def bank_line(side=1, step=1.0):
+    """Points along the near (side 1) or far bank of the river, at the water's edge, with the way out over it."""
+    out = []
+    for k in range(0, len(river), max(1, int(step / 0.5))):
+        x, z = river[k]
+        hd = heading(river, k)
+        nx, nz = -math.sin(hd) * side, math.cos(hd) * side
+        if X0 + 1 < x < X1 - 1:
+            out.append((x + nx * (RIVER_W - 0.4), z + nz * (RIVER_W - 0.4), nx, nz))
+    return out
+
+
+def dress_ferry_town():
+    """The Ferry Landing, the third town: the road comes down through rice fields to the great river; at the
+    landing a jetty with the ferry moored, a tall stone lantern, the clock and the boards of sailing times and
+    days, warehouses and a tea house for those who wait; along the bank the boatmen's hut with boats pulled up;
+    inland the carriage stand with its rickshaws; the river road over the creek, willows and the way-marker; the
+    ticket booth and the lost-and-found hut, and the jetty out to the ferry for Inari Shrine Town, whose torii
+    stands on the far bank."""
+    for c in CREEKS:  # a bridge where the road crosses a creek; keep the woods off the creeks
+        near = [dist_to(c["line"], x, z) for x, z in road]
+        k = min(range(1, len(road) - 1), key=lambda i: near[i])
+        if near[k] < 0.9:
+            bridge(road[k][0], road[k][1], heading(road, k))
+            BRIDGE.append(road[k])
+            OCC.append((road[k][0], road[k][1], 2.4))
+        for x, z in c["line"][::4]:
+            OCC.append((x, z, c["w"] + 0.8))
+    for p in PIERS:
+        jetty(p["line"], p["w"], p["y"])
+        for x, z in resample([tuple(q) for q in p["line"]], 1.0):
+            OCC.append((x, z, p["w"] / 2 + 0.6))
+
+    # ---------------- The landing: the arrival pier and its ferry, the stone lantern, the steps into the water.
+    (ax, az), (bx, bz) = PIERS[0]["line"]
+    out = math.atan2(bz - az, bx - ax)
+    px_, pz_ = -math.sin(out), math.cos(out)
+    ferry_boat(bx - math.cos(out) * 2.4 + px_ * 1.9, bz - math.sin(out) * 2.4 + pz_ * 1.9, out)
+    boat(bx - math.cos(out) * 4.6 - px_ * 1.7, bz - math.sin(out) * 4.6 - pz_ * 1.7, -out)
+    joyato(ax - px_ * 2.6, az - pz_ * 2.6, out)
+    OCC.append((ax - px_ * 2.6, az - pz_ * 2.6, 1.2))
+    gx, gz = ax + px_ * 4.0 + math.cos(out) * 1.0, az + pz_ * 4.0 + math.sin(out) * 1.0
+    gangi(gx, gz, facing(math.cos(out), math.sin(out)), w=3.2)
+    OCC.append((gx, gz, 2.0))
+    cx, cz, cth = beside("Ferry clock", 2.6, -1)
+    clock_post(cx, cz, cth)
+    OCC.append((cx, cz, 0.9))
+    tx, tz, tth = beside("Timetable", 2.5, -1)
+    notice_board(tx, tz, tth, kind="times")
+    OCC.append((tx, tz, 1.5))
+    # Warehouses and a tea house behind the landing, facing the road.
+    for name, off, w in (("Ferry clock", 6.0, 3.0), ("Timetable", 6.2, 2.6)):
+        hx, hz, hth = beside(name, off, 1)
+        if free(hx, hz, 1.6, 2.6):
+            kura(hx, hz, hth, w=w, sign=name == "Ferry clock")
+            OCC.append((hx, hz, 2.3))
+    hx, hz, hth = beside("Ferry pier", 5.2, -1)
+    if free(hx, hz, 1.8, 2.5):
+        chaya(hx, hz, hth)
+        OCC.append((hx, hz, 3.0))
+    for name, side in (("Ferry clock", 1), ("Timetable", 1), ("Days board", 1)):
+        x, z, th = beside(name, 1.7, side)
+        toro(x + 1.2, z, 0.9)
+        OCC.append((x + 1.2, z, 0.5))
+
+    # The landing town: shop fronts and storehouses along the inland side of the road, rice bales and casks
+    # stacked on the bank side, waiting to be loaded.
+    pts = [p_ for p_ in road if zone_at(*p_)[0] in ("landing", "square")]
+    for k, (x0, z0) in enumerate(pts[::22]):
+        i = road.index((x0, z0))
+        hd = heading(road, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        bx, bz = x0 + nx * 5.4, z0 + nz * 5.4
+        th = facing(-nx, -nz)
+        if k % 3 != 2 and free(bx, bz, 1.4, 3.6):
+            machiya(bx, bz, th, w=2.6, shop=k % 2 == 0)
+            OCC.append((bx, bz, 1.8))
+        elif free(bx, bz, 1.5, 3.6):
+            kura(bx, bz, th, w=2.6)
+            OCC.append((bx, bz, 2.2))
+        cx_, cz_ = x0 + nx * 9.0, z0 + nz * 9.0  # a second row behind
+        if k % 2 and free(cx_, cz_, 1.6, 3.0):
+            minka(cx_, cz_, th, w=3.0, d=2.2)
+            OCC.append((cx_, cz_, 2.4))
+        rx_, rz_ = x0 - nx * 3.0, z0 - nz * 3.0
+        if k % 2 == 0 and free(rx_, rz_, 0.6, 2.3):
+            (tawara_stack(rx_, rz_, th) if k % 4 == 0 else taru(rx_, rz_))
+            OCC.append((rx_, rz_, 0.9))
+
+    # ---------------- Boatmen's square: the days board, the boatmen's hut with boats pulled up on the bank.
+    dx, dz, dth = beside("Days board", 2.4, -1)
+    notice_board(dx, dz, dth, w=2.2, kind="days")
+    OCC.append((dx, dz, 1.4))
+    hx, hz, hth = beside("Boat log", 4.0, -1)
+    boatmen_hut(hx, hz, hth)
+    OCC.append((hx, hz, 2.6))
+    for k in range(3):
+        ux, uz = local(hx, hz, hth, -3.4 - k * 1.3, 1.0 + k * 0.4)
+        if free(ux, uz, 0.6, 1.4):
+            upturned_boat(ux, uz, hth + math.pi / 2 + random.uniform(-0.2, 0.2))
+            OCC.append((ux, uz, 1.3))
+    for k in range(2):
+        tawara_stack(*local(hx, hz, hth, 2.8 + k * 0.9, 1.6), hth)
+    lantern_line(beside("Days board", 2.0, 1)[:2], beside("Boat log", 2.0, 1)[:2], n=8, h=2.6)
+
+    # ---------------- The carriage stand: rickshaws in a row, a shelter, a cart and a well.
+    sx, sz, sth = beside("Carriage stand", 4.6, -1)
+    waiting_shelter(sx, sz, sth)
+    OCC.append((sx, sz, 2.0))
+    for k in range(3):
+        rx, rz = local(sx, sz, sth, -1.9 + k * 1.5, 1.3)
+        rickshaw(rx, rz, sth + math.pi / 2)
+        OCC.append((rx, rz, 0.9))
+    cx, cz, cth = beside("Carriage stand", 3.4, 1)
+    if free(cx, cz, 1.0, 1.8):
+        cart(cx, cz, cth + 0.4)
+        OCC.append((cx, cz, 1.2))
+    wx, wz, _ = beside("Carriage stand", 7.5, 1)
+    if free(wx, wz, 0.6):
+        well(wx, wz)
+        OCC.append((wx, wz, 0.8))
+    nobori(*local(sx, sz, sth, 2.3, 0.9), sth, "nobori_red")
+
+    # ---------------- The river road: the way-marker, willows over the creek, the ticket booth, lost and found.
+    mx, mz, mth = beside("River road", 2.0, 1)
+    signpost(mx, mz, mth)
+    OCC.append((mx, mz, 0.9))
+    bx, bz, bth = beside("Ticket booth", 3.0, 1)
+    ticket_booth(bx, bz, bth)
+    OCC.append((bx, bz, 2.4))
+    lx, lz, lth = beside("Lost and found", 3.3, 1)
+    lost_and_found(lx, lz, lth)
+    OCC.append((lx, lz, 2.2))
+    for k in range(2):
+        x, z, th = beside("Ticket booth", 1.6, -1 if k else 1)
+        nobori(x - 1.5 * k, z + 1.0, th, ("nobori_indigo", "nobori_white")[k])
+    c = CREEKS[0]
+    for k, (x, z) in enumerate(c["line"][6::9]):
+        i = c["line"].index((x, z))
+        hd = heading(c["line"], i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            wx, wz = x + nx * side * (c["w"] + 2.2), z + nz * side * (c["w"] + 2.2)
+            if Z0 + 12 < wz < Z1 - 12 and free(wx, wz, 1.0, 2.9):
+                (willow if (k + side) % 3 else cherry)(wx, wz, random.uniform(0.95, 1.15))
+                OCC.append((wx, wz, 1.4))
+        if k % 2 == 0:
+            rx, rz = x + nx * (c["w"] + 0.3), z + nz * (c["w"] + 0.3)
+            if Z0 + 12 < rz < Z1 - 12:
+                reeds(rx, rz, 7)
+    hx, hz = min(c["line"], key=lambda q: abs(q[1] - 20))
+    heron(hx + 0.4, hz, 0.8, y=-0.3)
+
+    # ---------------- The river: willows, pines and reeds along the near bank, boats under sail, a ferry on its
+    # way over, and on the far bank the torii of Inari Shrine Town, its landing and a few houses.
+    for k, (x, z, nx, nz) in enumerate(bank_line(1, 1.0)):
+        if k % 7 == 0:
+            tx, tz = x - nx * 2.6, z - nz * 2.6
+            if free(tx, tz, 1.0, 2.9):
+                (willow if k % 3 else pine)(tx, tz, random.uniform(0.95, 1.2))
+                OCC.append((tx, tz, 1.3))
+        if k % 3 == 1 and free(x - nx * 0.6, z - nz * 0.6, 0.1, 1.2) and all(dist_to(p["line"], x, z) > 3 for p in PIERS):
+            reeds(x - nx * 0.2, z - nz * 0.2, random.randint(5, 9))
+    rx = lambda x_: min(range(len(river)), key=lambda i: abs(river[i][0] - x_))
+    for x_, off, kind in ((-12, -1.5, "sail"), (8, 2.0, "ferry"), (22, -2.6, "sail"), (-38, 2.5, "boat"), (2, -3.5, "boat")):
+        i = rx(x_)
+        hd = heading(river, i)
+        x, z = river[i][0] - math.sin(hd) * off, river[i][1] + math.cos(hd) * off
+        if kind == "sail":
+            sailboat(x, z, hd + random.uniform(-0.15, 0.15))
+        elif kind == "ferry":
+            ferry_boat(x, z, hd + math.pi / 2 - 0.25)
+        else:
+            boat(x, z, -hd + random.uniform(-0.3, 0.3))
+    for x_ in (-18, 30):
+        i = rx(x_)
+        hd = heading(river, i)
+        heron(river[i][0] + math.sin(hd) * (RIVER_W - 0.6), river[i][1] - math.cos(hd) * (RIVER_W - 0.6), hd, y=-0.3)
+    # The far bank: Inari's landing and torii straight over from the jetty, a hokora and a few houses.
+    (ax, az), (bx, bz) = PIERS[1]["line"]
+    i = rx(bx)
+    hd = heading(river, i)
+    fx, fz = river[i][0] + math.sin(hd) * (RIVER_W + 2.6), river[i][1] - math.cos(hd) * (RIVER_W + 2.6)
+    torii(fx, fz, hd, s=1.5)
+    OCC.append((fx, fz, 2.6))
+    for k, dx_ in enumerate((-5.5, 5.0, -10.5)):
+        hx, hz = fx + math.cos(hd) * dx_, fz + math.sin(hd) * dx_ - 1.2
+        if k == 0:
+            hokora(hx, hz, facing(math.sin(hd), -math.cos(hd)) + math.pi)
+        else:
+            machiya(hx, hz, facing(math.sin(hd), -math.cos(hd)) + math.pi, w=2.6, shop=False)
+        OCC.append((hx, hz, 2.0))
+    gx, gz = river[i][0] + math.sin(hd) * (RIVER_W - 0.6), river[i][1] - math.cos(hd) * (RIVER_W - 0.6)
+    gangi(gx, gz, facing(-math.sin(hd), math.cos(hd)), w=3.0, steps=4)
+    for k in range(5):  # red torii lanterns along the far bank
+        lx_ = fx + math.cos(hd) * (k - 2) * 2.4
+        lz_ = fz + math.sin(hd) * (k - 2) * 2.4 + 1.6
+        if k != 2:
+            nobori(lx_, lz_, facing(math.sin(hd), -math.cos(hd)) + math.pi, "nobori_red")
+
+    # ---------------- Rice fields on the way in, a farmhouse and scarecrow; the woods round it all.
+    for k, (cx, cz, w, d) in enumerate(((-28, 20, 7, 5), (-20, 22, 6, 5), (-28, 27, 7, 4.5), (-12, 21, 5, 4.5))):
+        if free(cx, cz, 2.5, 3.0):
+            paddy(cx, cz, w, d, 0.05 * k)
+            for a in range(int(w / 2) + 1):
+                for b in range(int(d / 2) + 1):
+                    OCC.append((cx - w / 2 + a * 2, cz - d / 2 + b * 2, 1.4))
+    if free(-38, 22, 2.0):
+        minka(-38, 22, facing(0.4, -1))
+        OCC.append((-38, 22, 3.0))
+    if free(-16, 27.5, 0.6):
+        kakashi(-16, 27.5, 0.3)
+        OCC.append((-16, 27.5, 0.6))
+    for k in range(3):
+        hx, hz = -6 + k * 3.5, 14 + (k % 2) * 2.5
+        if free(hx, hz, 0.8):
+            haystack(hx, hz)
+            OCC.append((hx, hz, 0.9))
+    rim_woods([cedar, pine, cedar, maple, bamboo, pine])
+    scatter("riverside", [cherry, bush, willow], 8, r=1.0)
+    scatter("fields", [bush, pine, persimmon], 10, r=1.0)
+    for _ in range(30):
+        x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
+        if zone_at(x, z)[0] not in ("landing", "square") and free(x, z, 1.0):
+            (pine if random.random() < 0.4 else cherry if random.random() < 0.5 else bush)(x, z, random.uniform(0.9, 1.2))
+            OCC.append((x, z, 1.0))
+
+
+TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town, "ferry_town": dress_ferry_town}
 
 build_ground()
 water()

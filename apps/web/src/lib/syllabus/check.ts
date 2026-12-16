@@ -40,6 +40,8 @@ export type GrammarHit = { codes: string[]; at: string; index: number; length: n
 
 const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手"]); // taught as words (G36, G37)
 const QUESTION_WORDS = new Set(["何", "なに", "なん", "誰", "だれ", "どこ", "いつ"]);
+// verbs whose を marks a place gone through or left (G82)
+const PLACE_VERBS = new Set(["渡る", "降りる", "出る", "曲がる", "歩く", "通る", "走る", "飛ぶ"]);
 const base = (t?: Token) => (t ? (t.base && t.base !== "*" ? t.base : t.surface) : "");
 const is = (t: Token | undefined, pos: string, b?: string) => !!t && t.pos === pos && (b == null || base(t) === b);
 
@@ -98,7 +100,10 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
           t.pos === "名詞" && (["数", "接尾", "副詞可能"].includes(t.pos1) || /^[一二三四五六七八九十百千万0-9０-９]+(つ|個|枚|本|人)?$/.test(t.surface));
         while (tokens[j] && counted(tokens[j])) j++;
         const after = tokens.slice(j, j + 3).map((t) => t.surface).join("");
+        // を for the place you cross, leave or go along (橋を渡る, 船を降りる, 道を歩く): G82, or else the object (G20)
+        const verb = tokens.slice(i + 1, i + 4).find((t) => t.pos === "動詞");
         if (base(tokens[j]) === "くださる" || tokens[j]?.surface === "ください" || /^(おねがい|お願い)/.test(after)) hit(i, j - i + 1, "G12");
+        else if (verb && PLACE_VERBS.has(base(verb))) hit(i, 1, "G82", "G20");
         else hit(i, 1, "G20");
       }
       else if (s === "は" && a.pos1 === "係助詞") hit(i, 1, "G01");
@@ -263,6 +268,9 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
         : (byKey.get(w.key) ?? byKey.get(`${w.lemma}|${w.reading}`) ?? (forms ? earliest(forms) : undefined));
     // The words as written win over the tokenizer's cut (set phrases, words in kana).
     if ((!found || found.seq > seq) && span) found = span.item;
+    // ... and a syllabus word written exactly as the piece wins over another reading of it (休み, the day off, not
+    // 休む's stem in 金曜日も休みですか).
+    if (span && span.start === start && span.end === end && sg.text === span.item.label && found?.label !== sg.text) found = span.item;
     // A word the syllabus has as two parts: a word and a suffix (日本人 = 日本 + 〜人, 英語 is its own word).
     if (!found) {
       const split = suffixes.map((x) => ({ x, head: w.form.endsWith(x.suffix) ? w.form.slice(0, -x.suffix.length) : "" })).find(({ head }) => head && byForm.get(head));
@@ -299,6 +307,14 @@ function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     if (t.pos !== "名詞" || !SKIPPED_POS1.has(t.pos1)) return;
     const [start, end] = tokOffsets[i];
     if (covered.some(([a, b]) => a <= start && end <= b)) return;
+    // 三時半: the tokenizer joins 時半 into one piece; it is 〜時 and 半
+    if (t.surface === "時半" && byLabel.get("時") && byLabel.get("半")) {
+      for (const l of ["時", "半"]) {
+        const item = byLabel.get(l)![0];
+        out.push({ text: l, form: l, key: `${item.label}|${item.reading}`, item });
+      }
+      return;
+    }
     const items = byLabel.get(t.surface) ?? byLabel.get(t.base) ?? [];
     if (!items.length) return;
     const reading = toHiragana(t.reading);

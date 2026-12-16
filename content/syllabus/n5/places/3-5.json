@@ -1,0 +1,106 @@
+{
+  "words": {
+    "今日": ["today", "今日、村へ帰ります。", "I'll go back to the village today."],
+    "明日": ["tomorrow", "明日は船が休みです。", "The ferry is closed tomorrow."],
+    "昨日": ["yesterday", "昨日は月曜日でした。", "Yesterday was Monday."],
+    "あさって": ["the day after tomorrow", "あさって稲荷の町へ行きます。", "I'll go to Inari town the day after tomorrow."],
+    "今週": ["this week", "今週、友達が村へ来ます。", "My friend is coming to the village this week."],
+    "来週": ["next week", "かっぱさんは来週村に帰ります。", "Kappa will go back to the village next week."],
+    "先週": ["last week", "先週、友達が来ました。", "My friend came last week."],
+    "毎日": ["every day", "毎日お茶を飲みます。", "I drink green tea every day."],
+    "毎週": ["every week", "毎週、町に行きます。", "I go to town every week."],
+    "おととい": ["the day before yesterday", "おとといは日曜日でした。", "The day before yesterday was Sunday."],
+    "毎月": ["every month", "毎月、村に帰ります。", "I go back to the village every month."],
+    "毎年": ["every year", "友達は毎年日本に来ます。", "My friend comes to Japan every year."]
+  },
+  "grammar": {
+    "G19": {
+      "explain": "To say what happened, change ます to ました: 行きます → 行きました (went). For “did not”, say ませんでした: 来ませんでした (didn't come). The past of です is でした: 昨日は月曜日でした (Yesterday was Monday).",
+      "examples": [["昨日駅へ行きました。", "I went to the station yesterday."], ["昨日、友達は来ませんでした。", "My friend didn't come yesterday."]],
+      "lesson": 1
+    }
+  },
+  "sentences": [
+    ["今日、何時に帰りますか。", "What time will you go home today?"],
+    ["今日も船が来ますか。", "Is the ferry coming today too?"],
+    ["たぬきさんは今日来ません。", "Tanuki isn't coming today."],
+    ["今日、駅に行きました。", "I went to the station today."],
+    ["明日は水曜日ですね。", "Tomorrow is Wednesday, isn't it?"],
+    ["明日は何時に来ますか。", "What time will you come tomorrow?"],
+    ["明日、先生が来ます。", "The teacher is coming tomorrow."],
+    ["明日は行きません。", "I won't go tomorrow."],
+    ["昨日は何を食べましたか。", "What did you eat yesterday?"],
+    ["昨日はカレーを食べました。", "I ate curry yesterday."],
+    ["かっぱさんは昨日村に帰りました。", "Kappa went back to the village yesterday."],
+    ["昨日はどこに行きましたか。", "Where did you go yesterday?"],
+    ["昨日は九時に帰りました。", "I went home at 9:00 yesterday."],
+    ["あさっては木曜日です。", "The day after tomorrow is Thursday."],
+    ["あさって、友達が来ます。", "My friend is coming the day after tomorrow."],
+    ["あさっては休みですか。", "Are you off the day after tomorrow?"],
+    ["あさっての午前十一時に行きます。", "I'll go at 11:00 a.m. the day after tomorrow."],
+    ["今週は駅に行きません。", "I won't go to the station this week."],
+    ["今週の土曜日は休みです。", "I'm off this Saturday."],
+    ["友達は今週稲荷の町に行きました。", "My friend went to Inari town this week."],
+    ["今週は魚を買いませんでした。", "I didn't buy fish this week."],
+    ["来週、村に帰ります。", "I'll go back to the village next week."],
+    ["来週の月曜日に来ますか。", "Will you come next Monday?"],
+    ["たぬきさんは来週も来ますよ。", "Tanuki is coming next week too, you know."],
+    ["先週の水曜日は船が休みでした。", "The ferry was closed last Wednesday."],
+    ["先週は町に行きませんでした。", "I didn't go to town last week."],
+    ["先週、何を買いましたか。", "What did you buy last week?"],
+    ["先生は先週来ました。", "The teacher came last week."],
+    ["毎日駅に行きます。", "I go to the station every day."],
+    ["かっぱさんは毎日魚を食べます。", "Kappa eats fish every day."],
+    ["毎日七時に帰ります。", "I go home at 7:00 every day."],
+    ["船は毎日来ますか。", "Does the ferry come every day?"],
+    ["いいえ、毎日は来ません。水曜日は休みです。", "No, not every day. It's closed on Wednesdays."],
+    ["毎週、日曜日に村に帰ります。", "Every Sunday I go back to the village."],
+    ["友達は毎週来ます。", "My friend comes every week."],
+    ["毎週、お菓子を買います。", "I buy sweets every week."],
+    ["おととい、きつねさんは稲荷の町に行きました。", "Kitsune went to Inari town the day before yesterday."],
+    ["おとといは休みでした。", "I was off the day before yesterday."],
+    ["たぬきさんは毎月村に来ます。", "Tanuki comes to the village every month."],
+    ["毎月、友達が来ます。", "My friend comes every month."],
+    ["毎年、日本に来ますか。", "Do you come to Japan every year?"],
+    ["先生は毎年稲荷の町に行きます。", "The teacher goes to Inari town every year."]
+  ],
+  "dialogue": [
+    ["you", "たぬきさん、明日は水曜日ですね。", "Tanuki, tomorrow is Wednesday, isn't it?"],
+    ["tanuki", "はい。明日は船が休みですよ。", "Yes. The ferry is closed tomorrow, you know."],
+    ["you", "そうですか。昨日、きつねさんは稲荷の町に行きましたか。", "I see. Did Kitsune go to Inari town yesterday?"],
+    ["tanuki", "いいえ、おととい行きました。日曜日の三時の船でした。", "No, the day before yesterday. It was the 3:00 ferry on Sunday."],
+    ["kappa", "あさって行きますよ。木曜日です。", "We'll go the day after tomorrow, you know. On Thursday."],
+    ["you", "はい、あさってですね。", "OK, the day after tomorrow, then."]
+  ],
+  "questions": [
+    ["What day is it tomorrow?", "Wednesday", "Tuesday", "Sunday"],
+    ["When did Kitsune go to Inari town?", "The day before yesterday", "Yesterday", "Last week"],
+    ["When will Kappa and you go?", "The day after tomorrow", "Tomorrow", "Next week"]
+  ],
+  "homework": [
+    ["昨日、駅に[行きます]。", "行きました", "行きません", "I went to the station yesterday.", "pair: ました / ます"],
+    ["昨日は月曜日[です]。", "でした", "ました", "Yesterday was Monday.", "pair: でした / です:is"],
+    ["明日、友達が[来ました]。", "来ます", "来ませんでした", "My friend is coming tomorrow.", "pair: ます / ました"],
+    ["昨日は魚を[食べません]。", "食べませんでした", "食べました", "I didn't eat fish yesterday.", "For “didn't”, add でした to ません: 食べませんでした."]
+  ],
+  "translate": [
+    ["I'll go the day after tomorrow.", "[明日]行きます。", "あさって", "昨日", "The teacher wrote “the day after tomorrow”, so it is あさって; 明日 is tomorrow."],
+    ["My friend is coming next week.", "友達は[今週]来ます。", "来週", "先週", "The teacher wrote “next week”, so it is 来週; 今週 is this week."],
+    ["I didn't go to town yesterday.", "昨日、町に[行きました]。", "行きませんでした", "行きません", "The teacher wrote “didn't go”, so it is 行きませんでした; 行きました means went."],
+    ["I drink green tea every day.", "[毎週]お茶を飲みます。", "毎日", "毎月", "The teacher wrote “every day”, so it is 毎日; 毎週 is every week."]
+  ],
+  "essay": [
+    {"title": "Yesterday at the ferry", "lines": [
+      ["昨日は月曜日でした。", "Yesterday was Monday."],
+      ["私は駅に行きました。", "I went to the station."],
+      ["九時の船が[来ます]。", "来ました", "来ません", "The 9:00 ferry came.", "The title says yesterday, so it is past: 来ました."],
+      ["船は三十分かかりました。", "The ferry took 30 minutes."]
+    ]},
+    {"title": "The ferry is closed tomorrow", "lines": [
+      ["昨日は月曜日でした。", "Yesterday was Monday."],
+      ["明日は[木曜日]です。", "水曜日", "火曜日", "Tomorrow is Wednesday.", "Yesterday was Monday, so today is Tuesday and tomorrow is 水曜日."],
+      ["船は水曜日が休みです。", "The ferry is closed on Wednesdays."],
+      ["[明日]、稲荷の町に行きます。", "あさって", "昨日", "I'll go to Inari town the day after tomorrow.", "The title says the ferry is closed tomorrow, so Kappa goes the day after: あさって."]
+    ]}
+  ]
+}

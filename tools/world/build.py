@@ -4493,7 +4493,7 @@ json.dump({
     "road": road_out,
     "towns": L["towns"],
     "places": L["places"],
-    "zones": [{k: z_[k] for k in ("id", "at", "r", "mood", "effect", "effectAt", "effectR") if k in z_} for z_ in ZONES],
+    "zones": [{k: z_[k] for k in ("id", "at", "r", "mood", "effect", "effectAt", "effectR", "steam") if k in z_} for z_ in ZONES],
     "mood": L.get("mood"),  # the town's own air between its areas (the app's clear spring day if none)
     "weather": L.get("weather"),  # e.g. "rain": falls all over the town
     "size": L["size"],

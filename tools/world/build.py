@@ -141,6 +141,8 @@ M = {
     "bamboo_leaf": lambda: leafy("bamboo_leaf", "#78ad52", 0.9),
     "maple": lambda: leafy("maple", "#97c95e", 0.9),
     "iris": lambda: mat("iris", "#6d4fb0", 0.7),
+    "iris_pale": lambda: mat("iris_pale", "#a991e0", 0.7),
+    "iris_white": lambda: mat("iris_white", "#f1edf7", 0.7),
     "lily": lambda: mat("lily", "#4f9550", 0.8),
     "lotus": lambda: mat("lotus", "#f5b8c8", 0.7),
     "cucumber": lambda: mat("cucumber", "#4f8f34", 0.6),
@@ -3774,7 +3776,12 @@ def dress_ferry_town():
         for j in range(9):
             lx, lf = -6.4 + i * 0.98 + random.uniform(-0.15, 0.15), -3.9 + j * 0.98 + random.uniform(-0.15, 0.15)
             if not on_walk(lx, lf):
-                iris_clump(*local(ix, iz, ith, lx, lf))
+                px, pz = local(ix, iz, ith, lx, lf)
+                for b in range(3):  # sword leaves and big open flowers, purple, lilac or white
+                    cylinder("iris_leaf", "reed", 0.03, random.uniform(0.55, 0.8), (px + random.uniform(-0.18, 0.18), pz + random.uniform(-0.18, 0.18), yi), segs=4, smooth=False)
+                for b in range(2):
+                    blob("iris_flower", ("iris", "iris_pale", "iris_white", "iris")[(i + j + b) % 4], 0.13,
+                         (px + random.uniform(-0.2, 0.2), pz + random.uniform(-0.2, 0.2), yi + random.uniform(0.6, 0.8)), sub=1, scale=(1, 1, 0.7))
     for k in range(14):
         OCC.append((*local(ix, iz, ith, -6.5 + k, -3.5), 1.2))
         OCC.append((*local(ix, iz, ith, -6.5 + k, 0.0), 1.2))

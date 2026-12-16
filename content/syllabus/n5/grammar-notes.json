@@ -1012,7 +1012,7 @@
       "They come right after the time or place: 九時から五時まで.",
       "A start time takes から: 九時から始まります.",
       "まで with a place says how far: 町まで (as far as the town).",
-      "Each can stand alone: 船は五時までです (The boats run until 5:00)."
+      "Each can stand alone: 電車は五時までです (The trains run until 5:00)."
     ],
     "examples": [
       [
@@ -1021,8 +1021,8 @@
         ""
       ],
       [
-        "船は午前九時から午後五時までです。",
-        "The boats run from 9:00 a.m. to 5:00 p.m.",
+        "電車は午前九時から午後五時までです。",
+        "The trains run from 9:00 a.m. to 5:00 p.m.",
         ""
       ],
       [
@@ -1031,8 +1031,8 @@
         ""
       ],
       [
-        "船は町まで行きます。",
-        "The boat goes as far as the town.",
+        "電車は町まで行きます。",
+        "The train goes as far as the town.",
         ""
       ]
     ],

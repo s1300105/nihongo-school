@@ -15,7 +15,7 @@ import { RegionOverview } from "./overview";
 import { TownMovie } from "./town-movie";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { buildEffects } from "./effects";
-import { easeAir, groundDetail, moodAt, newAir, type Zone } from "./mood";
+import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./mood";
 import { createNature } from "./nature";
 import { dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
@@ -38,6 +38,10 @@ type Region = {
   exit?: { name: string; next: string; t: number } | null;
   rim?: { h: number } | null;
   openings?: [number, number][];
+  /** The town's own air between its areas (a clear spring day if none). */
+  mood?: Mood | null;
+  /** Weather over the whole town: "rain" (soft rain with bright spells and a rainbow). */
+  weather?: string | null;
 };
 
 const SKY = "#e6f0ea"; // a soft spring haze
@@ -186,10 +190,12 @@ export function JourneyMap({
     scene.environmentIntensity = 0.4;
     const hemi = new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0);
     scene.add(hemi);
-    const air = newAir();
-    const airTarget = newAir();
+    const baseMood = region.mood ?? undefined;
+    const air = newAir(baseMood);
+    const airTarget = newAir(baseMood);
     const zones = region.zones ?? [];
-    const effects = buildEffects(zones);
+    const effects = buildEffects(zones, region.weather);
+    if (region.weather === "rain") scenery.petals.visible = false; // no cherry petals in the rainy season
     scene.add(effects.group);
     airy.push(effects.group);
     const finish = createLook(renderer, scene, camera, airy);
@@ -452,18 +458,20 @@ export function JourneyMap({
       return { x: ((v.x + 1) / 2) * size.w, y: ((1 - v.y) / 2) * size.h, behind: v.z > 1 };
     };
 
+    const lookDir = new THREE.Vector3();
     /** Takes on the air of the area at `at`, gradually. */
     const breathe = (at: THREE.Vector3, dt: number, onJourney: boolean) => {
-      moodAt(zones, at.x, at.z, airTarget);
+      moodAt(zones, at.x, at.z, airTarget, baseMood);
       easeAir(air, airTarget, 1 - Math.exp(-dt * 1.6));
+      const clear = effects.clear(); // a bright spell between showers: the sun comes through
       sun.color.copy(air.sun);
-      sun.intensity = air.sunIntensity;
+      sun.intensity = air.sunIntensity * (1 + 0.6 * clear);
       hemi.color.copy(air.hemiSky);
       hemi.groundColor.copy(air.hemiGround);
       hemi.intensity = air.hemiIntensity;
-      renderer.toneMappingExposure = air.exposure;
+      renderer.toneMappingExposure = air.exposure + 0.04 * clear;
       finish.air(air.tint, air.saturation, air.bloom);
-      effects.update(dt, at, performance.now() / 1000);
+      effects.update(dt, at, performance.now() / 1000, camera.getWorldDirection(lookDir));
       nature.update(dt);
       if (onJourney) {
         journeyFog.color.copy(air.fog);

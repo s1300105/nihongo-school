@@ -203,6 +203,16 @@ M = {
     "mushroom_stem": lambda: mat("mushroom_stem", "#f1e8d6", 0.8),
     "heron": lambda: mat("heron", "#f4f3ee", 0.8),
     "beak": lambda: mat("beak", "#e0b23a", 0.6),
+    "hydrangea_pink": lambda: mat("hydrangea_pink", "#e8a0c8", 0.8),
+    "hydrangea_deep": lambda: mat("hydrangea_deep", "#5c74d6", 0.8),
+    "hydrangea_leaf": lambda: leafy("hydrangea_leaf", "#3f8a3e", 0.9),
+    "kasa_red": lambda: mat("kasa_red", "#c8402f", 0.55),
+    "kasa_indigo": lambda: mat("kasa_indigo", "#2f4f8f", 0.55),
+    "kasa_ochre": lambda: mat("kasa_ochre", "#e0a93c", 0.55),
+    "kasa_green": lambda: mat("kasa_green", "#4f8f5a", 0.55),
+    "kasa_white": lambda: mat("kasa_white", "#f3ead6", 0.55),
+    "frog": lambda: mat("frog", "#6fb043", 0.5),
+    "puddle": lambda: mat("puddle", "#93a6ae", 0.05),
 }
 
 
@@ -3315,6 +3325,112 @@ def bank_line(side=1, step=1.0):
     return out
 
 
+# ---------------- The rainy season (tsuyu), for the ferry town: hydrangeas, oiled-paper umbrellas, teru teru
+# bozu under the eaves, frogs, and puddles on the roads.
+@kit("ajisai", 4)
+def ajisai(x, z, s=1.0):
+    """A hydrangea bush in the rain: a mound of dark leaves crowned with round heads of one colour family,
+    blue, violet or pink (each variant its own)."""
+    y = height(x, z)
+    blob("ajisai_leaves", "hydrangea_leaf", 0.55 * s, (x, z, y + 0.38 * s), sub=1, scale=(1.35, 1.35, 0.85))
+    tone = AJISAI_TONES[len(KIT_SEEN.setdefault("ajisai", [])) % len(AJISAI_TONES)]
+    KIT_SEEN["ajisai"].append(1)
+    for k in range(12):
+        a = k * 2.4 + random.uniform(-0.25, 0.25)
+        r = (0.18 + 0.45 * math.sqrt((k + 0.5) / 12)) * s
+        blob("ajisai_head", tone[k % len(tone)], random.uniform(0.15, 0.2) * s,
+             (x + math.cos(a) * r, z + math.sin(a) * r, y + (0.95 - 0.55 * r / s) * s + random.uniform(-0.04, 0.06) * s), sub=2)
+
+
+AJISAI_TONES = (("hydrangea_blue", "hydrangea_deep"), ("hydrangea_purple", "hydrangea_blue"),
+                ("hydrangea_pink", "hydrangea_purple"), ("hydrangea_deep", "hydrangea_purple", "hydrangea_blue"))
+KIT_SEEN = {}
+
+
+def bangasa(x, z, th, key, y=None, tilt=0.0, handle=True, s=1.0):
+    """An oiled-paper umbrella, open: a shallow cone of coloured paper in flat panels, a dark cap on top and a
+    bamboo handle. tilt leans it over (towards its turn th)."""
+    y = height(x, z) if y is None else y
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=False, segments=14, radius1=0.62 * s, radius2=0.04 * s, depth=0.26 * s)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, 0.13 * s)), verts=bm.verts)
+    cap = bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.06 * s, radius2=0.03 * s, depth=0.06 * s)
+    bmesh.ops.translate(bm, vec=Vector((0, 0, 0.27 * s)), verts=cap["verts"])
+    if handle:
+        stick = bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.018 * s, radius2=0.018 * s, depth=0.8 * s)
+        bmesh.ops.translate(bm, vec=Vector((0, 0, -0.28 * s)), verts=stick["verts"])
+    ob = to_obj(bm, "bangasa", key)
+    return place(ob, x, z, y, th, tilt=tilt)
+
+
+KASA = ("kasa_red", "kasa_indigo", "kasa_ochre", "kasa_green", "kasa_white", "kasa_red")
+
+
+def kasa_yard(cx, cz, th, cols=4, rows=3, gap=1.45):
+    """Umbrellas opened out on the ground to dry, row on row, as an umbrella maker does between showers."""
+    n = 0
+    for i in range(cols):
+        for j in range(rows):
+            x, z = local(cx, cz, th, (i - (cols - 1) / 2) * gap, (j - (rows - 1) / 2) * gap)
+            if free(x, z, 0.6, 2.2):
+                bangasa(x, z, th + random.uniform(-0.6, 0.6), KASA[(i * rows + j) % len(KASA)],
+                        y=height(x, z) + 0.12, tilt=random.uniform(0.25, 0.5), handle=False)
+                OCC.append((x, z, 0.7))
+                n += 1
+    return n
+
+
+def teruteru(x, z, y):
+    """A teru teru bozu hung under the eaves to ask for fine weather: a round cloth head and a flared robe."""
+    cylinder("teru_string", "rope", 0.006, 0.16, (x, z, y + 0.07), segs=4)
+    blob("teru_head", "cloth", 0.085, (x, z, y), sub=1)
+    cylinder("teru_robe", "cloth", 0.13, 0.17, (x, z, y - 0.24), segs=10, r2=0.035)
+
+
+def frog(x, z, th, y=None):
+    """A little green frog, sitting up."""
+    y = height(x, z) if y is None else y
+    blob("frog", "frog", 0.1, (x, z, y + 0.07), sub=1, scale=(1.0, 1.25, 0.75))
+    for side in (-1, 1):
+        blob("frog_eye", "frog", 0.04, (*local(x, z, th, side * 0.05, 0.06), y + 0.14), sub=1)
+        blob("frog_pupil", "black", 0.018, (*local(x, z, th, side * 0.06, 0.09), y + 0.155), sub=1)
+
+
+def lily_frog(x, z, th, frog_on=True):
+    """A lily pad on still water, a frog on it."""
+    cylinder("lily_pad", "lily", 0.32, 0.02, (x, z, WATER_LEVEL + 0.01), segs=10)
+    if frog_on:
+        frog(x, z, th, y=WATER_LEVEL + 0.02)
+
+
+def puddle(x, z, r, th):
+    """A shallow puddle on the road, a flat ragged disc that mirrors the grey sky."""
+    bm = bmesh.new()
+    bmesh.ops.create_circle(bm, cap_ends=True, segments=12, radius=r)
+    for v in bm.verts:
+        v.co.x *= 1 + random.uniform(-0.18, 0.18)
+        v.co.y *= 0.65 * (1 + random.uniform(-0.18, 0.18))
+    ob = to_obj(bm, "puddle", "puddle")
+    return place(ob, x, z, height(x, z) + 0.03, th)
+
+
+def ajisai_lane(points, off, every=1.3, sides=(1, -1), road_gap=1.5):
+    """Hydrangeas along a stretch of road: a bush every so often on each side, where there is room."""
+    n = 0
+    for k in range(0, len(points), max(1, int(every / 0.25))):
+        x0, z0 = points[k]
+        i = road.index((x0, z0))
+        hd = heading(road, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in sides:
+            x, z = x0 + nx * side * off, z0 + nz * side * off
+            if free(x, z, 0.45, road_gap):
+                ajisai(x, z, random.uniform(0.85, 1.15))
+                OCC.append((x, z, 0.6))
+                n += 1
+    return n
+
+
 def dress_ferry_town():
     """The Ferry Landing, the third town: the road comes down through rice fields to the great river; at the
     landing a jetty with the ferry moored, a tall stone lantern, the clock and the boards of sailing times and
@@ -3363,10 +3479,30 @@ def dress_ferry_town():
     if free(hx, hz, 1.8, 2.5):
         chaya(hx, hz, hth)
         OCC.append((hx, hz, 3.0))
+        for k, lx in enumerate((-1.45, 1.45)):  # umbrellas left open by the door to drip
+            bangasa(*local(hx, hz, hth, lx, 1.5), hth + 0.4 * k, KASA[k + 1], y=height(hx, hz) + 0.5, tilt=1.0)
     for name, side in (("Ferry clock", 1), ("Timetable", 1), ("Days board", 1)):
         x, z, th = beside(name, 1.7, side)
         toro(x + 1.2, z, 0.9)
         OCC.append((x + 1.2, z, 0.5))
+
+    # The umbrella maker (before the houses take the room): a shop with umbrellas stood open out front, and
+    # beside it the best open ground near the square for its yard of umbrellas drying between showers.
+    kx, kz, kth = beside("Boat log", 5.6, 1)
+    if free(kx, kz, 1.4, 3.0):
+        machiya(kx, kz, kth, w=2.8, shop=True)
+        OCC.append((kx, kz, 1.9))
+        for k, lx in enumerate((-1.0, 0.0, 1.0)):
+            bangasa(*local(kx, kz, kth, lx, 1.9), kth + 0.3 * (k - 1), KASA[k + 2], y=height(kx, kz) + 0.55, tilt=0.9)
+    best = None
+    for name, sides in (("Days board", (1, -1)), ("Boat log", (1,)), ("Carriage stand", (1,))):  # (clear of the
+        for side in sides:  # boards, the boatmen's hut and the rickshaw shelter, placed below)
+            for off in (5.5, 6.5, 7.5, 8.5):
+                yx, yz, yth = beside(name, off, side)
+                fit = sum(free(*local(yx, yz, yth, (i - 1.5) * 1.45, (j - 1) * 1.45), 0.6, 2.2) for i in range(4) for j in range(3))
+                if best is None or fit > best[0]:
+                    best = (fit, yx, yz, yth)
+    print("umbrella yard:", kasa_yard(*best[1:]), "umbrellas")
 
     # The landing town: shop fronts and storehouses along the inland side of the road, rice bales and casks
     # stacked on the bank side, waiting to be loaded.
@@ -3416,6 +3552,9 @@ def dress_ferry_town():
         rx, rz = local(sx, sz, sth, -1.9 + k * 1.5, 1.3)
         rickshaw(rx, rz, sth + math.pi / 2)
         OCC.append((rx, rz, 0.9))
+    for lx in (-1.1, 0.0, 1.1):  # teru teru bozu under the shelter's eaves, asking for fine weather
+        teruteru(*local(sx, sz, sth, lx, 0.82), height(sx, sz) + 1.95)
+    bangasa(*local(sx, sz, sth, 1.2, -0.25), sth, "kasa_indigo", y=height(sx, sz) + 0.75, tilt=1.2)
     cx, cz, cth = beside("Carriage stand", 3.4, 1)
     if free(cx, cz, 1.0, 1.8):
         cart(cx, cz, cth + 0.4)
@@ -3433,6 +3572,8 @@ def dress_ferry_town():
     bx, bz, bth = beside("Ticket booth", 3.0, 1)
     ticket_booth(bx, bz, bth)
     OCC.append((bx, bz, 2.4))
+    for lx in (-0.75, 0.75):
+        teruteru(*local(bx, bz, bth, lx, 1.25), height(bx, bz) + 2.05)
     lx, lz, lth = beside("Lost and found", 3.3, 1)
     lost_and_found(lx, lz, lth)
     OCC.append((lx, lz, 2.2))
@@ -3447,8 +3588,17 @@ def dress_ferry_town():
         for side in (-1, 1):
             wx, wz = x + nx * side * (c["w"] + 2.2), z + nz * side * (c["w"] + 2.2)
             if Z0 + 12 < wz < Z1 - 12 and free(wx, wz, 1.0, 2.9):
-                (willow if (k + side) % 3 else cherry)(wx, wz, random.uniform(0.95, 1.15))
-                OCC.append((wx, wz, 1.4))
+                if (k + side) % 3:
+                    willow(wx, wz, random.uniform(0.95, 1.15))
+                    OCC.append((wx, wz, 1.4))
+                else:
+                    for j in range(3):  # a bank of hydrangeas down to the water
+                        ax_, az_ = wx + nx * side * (j - 1) * 0.9 - nz * 0.4 * j, wz + nz * side * (j - 1) * 0.9 + nx * 0.4 * j
+                        if free(ax_, az_, 0.4, 1.8):
+                            ajisai(ax_, az_, random.uniform(0.9, 1.15))
+                            OCC.append((ax_, az_, 0.6))
+        if k % 3 == 1 and Z0 + 12 < z < Z1 - 12:
+            lily_frog(x + nx * 0.3, z + nz * 0.3, random.uniform(0, 2 * math.pi), frog_on=k % 2 == 1)
         if k % 2 == 0:
             rx, rz = x + nx * (c["w"] + 0.3), z + nz * (c["w"] + 0.3)
             if Z0 + 12 < rz < Z1 - 12:
@@ -3521,13 +3671,27 @@ def dress_ferry_town():
         if free(hx, hz, 0.8):
             haystack(hx, hz)
             OCC.append((hx, hz, 0.9))
+    # The rainy season: hydrangeas lining the roads, puddles on them, frogs about.
+    for zid, every, sides in (("landing", 2.6, (1,)), ("square", 2.2, (1, -1)), ("riverside", 1.6, (1, -1)), ("fields", 4.0, (1, -1))):
+        ajisai_lane([p_ for p_ in road if zone_at(*p_)[0] == zid], 2.15, every, sides)
+    for k in range(8, len(road) - 8, 34):
+        x0, z0 = road[k]
+        if water_dist(x0, z0) > RIVER_W + 2.5 and all(math.hypot(x0 - bx_, z0 - bz_) > 3 for bx_, bz_ in BRIDGE) \
+                and all(dist_to(p["line"], x0, z0) > 3 for p in PIERS):
+            hd = heading(road, k)
+            off = random.uniform(-0.7, 0.7)
+            puddle(x0 - math.sin(hd) * off, z0 + math.cos(hd) * off, random.uniform(0.35, 0.75), -hd + random.uniform(-0.4, 0.4))
+    for _ in range(14):
+        x, z = random.uniform(X0 + 8, X1 - 8), random.uniform(Z0 + 8, Z1 - 8)
+        if free(x, z, 0.2, 1.8) and water_dist(x, z) < RIVER_W + 4:
+            frog(x, z, random.uniform(0, 2 * math.pi))
     rim_woods([cedar, pine, cedar, maple, bamboo, pine])
-    scatter("riverside", [cherry, bush, willow], 8, r=1.0)
+    scatter("riverside", [ajisai, bush, willow], 8, r=1.0)
     scatter("fields", [bush, pine, persimmon], 10, r=1.0)
     for _ in range(30):
         x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
         if zone_at(x, z)[0] not in ("landing", "square") and free(x, z, 1.0):
-            (pine if random.random() < 0.4 else cherry if random.random() < 0.5 else bush)(x, z, random.uniform(0.9, 1.2))
+            (pine if random.random() < 0.4 else ajisai if random.random() < 0.5 else bush)(x, z, random.uniform(0.9, 1.2))
             OCC.append((x, z, 1.0))
 
 
@@ -3835,7 +3999,7 @@ road_out = [[r3(x), r3(walk_height(x, z)), r3(z)] for x, z in road]  # (before t
 # A tree in the kit is drawn in one call: its leaves, trunk and flowers share one material, "foliage", with
 # their colours in the vertex colours (the trunk loses its grain, which hardly shows). How far each part sways
 # goes into its wind weight, as a share of the most any foliage sways (a willow's).
-TREES = {"cherry", "maple", "pine", "cedar", "bush", "willow", "hydrangea", "bamboo",
+TREES = {"cherry", "maple", "pine", "cedar", "bush", "willow", "hydrangea", "ajisai", "bamboo",
          "fern", "susuki", "zelkova", "persimmon", "mushrooms"}
 SWAY_SHARE = {"willow": 1.0, "bamboo_leaf": 0.62, "reed": 0.44, "cedar": 0.22, "pine": 0.22, "susuki_leaf": 0.9,
               "fern": 0.5, "zelkova": 0.3}
@@ -3896,6 +4060,8 @@ json.dump({
     "towns": L["towns"],
     "places": L["places"],
     "zones": [{k: z_[k] for k in ("id", "at", "r", "mood", "effect", "effectAt", "effectR") if k in z_} for z_ in ZONES],
+    "mood": L.get("mood"),  # the town's own air between its areas (the app's clear spring day if none)
+    "weather": L.get("weather"),  # e.g. "rain": falls all over the town
     "size": L["size"],
     "title": L.get("title"),
     "rim": RIM,

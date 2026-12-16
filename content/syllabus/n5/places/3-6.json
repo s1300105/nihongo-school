@@ -1,0 +1,124 @@
+{
+  "words": {
+    "電車": ["train", "電車で町へ行きます。", "I go to town by train."],
+    "バス": ["bus", "バスで駅へ行きます。", "I go to the station by bus."],
+    "タクシー": ["taxi", "タクシーで帰ります。", "I'll go home by taxi."],
+    "車": ["car", "車で村へ帰ります。", "I go back to the village by car."],
+    "自転車": ["bicycle", "これは友達の自転車です。", "This is my friend's bicycle."],
+    "飛行機": ["plane", "飛行機で日本に来ました。", "I came to Japan by plane."],
+    "歩く": ["to walk", "駅まで歩きます。", "I walk to the station."],
+    "乗る": ["to get on, to ride (a train, bus, boat)", "電車に乗ります。", "I get on the train."],
+    "降りる": ["to get off (a train, bus, boat)", "私も降ります。", "I'm getting off too."],
+    "自動車": ["car, automobile", "あれは日本の自動車です。", "That over there is a Japanese car."],
+    "地下鉄": ["subway, underground train", "友達は地下鉄に乗ります。", "My friend takes the subway."]
+  },
+  "grammar": {
+    "G24": {
+      "explain": "で after a vehicle says how you travel: バスで行きます (I go by bus), 電車で帰ります (I go home by train). The vehicle comes first, then で, then the verb.",
+      "examples": [["バスで行きます。", "I go by bus."], ["電車で帰ります。", "I go home by train."]],
+      "lesson": 1
+    },
+    "G81": {
+      "explain": "乗る (get on, ride) takes に for what you get on: 電車に乗ります (I get on the train), not 電車を. で says how you travel, に says what you get on. 降りる (get off) works another way, which comes in the next place.",
+      "examples": [["バスに乗ります。", "I get on the bus."], ["タクシーに乗りますか。", "Will you take a taxi?"]]
+    }
+  },
+  "sentences": [
+    ["電車は九時半に来ます。", "The train comes at 9:30."],
+    ["電車で村に帰りますか。", "Will you go back to the village by train?"],
+    ["友達は電車で来ました。", "My friend came by train."],
+    ["毎日電車に乗ります。", "I ride the train every day."],
+    ["バスは何時に来ますか。", "What time does the bus come?"],
+    ["駅からバスに乗ります。", "I'll take the bus from the station."],
+    ["たぬきさんはバスで来ません。", "Tanuki doesn't come by bus."],
+    ["バスは安いですか。", "Is the bus cheap?"],
+    ["タクシーで駅に行きました。", "I went to the station by taxi."],
+    ["先生はタクシーに乗りました。", "The teacher took a taxi."],
+    ["タクシーは高いですね。", "Taxis are expensive, aren't they?"],
+    ["私はタクシーには乗りません。", "I don't take taxis."],
+    ["車で駅に来ました。", "I came to the station by car."],
+    ["あの車は大きいですね。", "That car over there is big, isn't it?"],
+    ["先生の車はどれですか。", "Which one is the teacher's car?"],
+    ["かっぱさんは車に乗りません。", "Kappa doesn't ride in cars."],
+    ["自転車で駅に行きます。", "I go to the station by bicycle."],
+    ["自転車で五分かかります。", "It takes five minutes by bicycle."],
+    ["たぬきさんは自転車で来ました。", "Tanuki came by bicycle."],
+    ["この自転車はいくらですか。", "How much is this bicycle?"],
+    ["飛行機で帰ります。", "I'll go home by plane."],
+    ["友達は飛行機で日本に来ます。", "My friend is coming to Japan by plane."],
+    ["昨日、飛行機に乗りました。", "I took a plane yesterday."],
+    ["飛行機は何時ですか。", "What time is the plane?"],
+    ["駅から歩きます。", "I'll walk from the station."],
+    ["村まで歩きますか。", "Will you walk to the village?"],
+    ["かっぱさんは毎日歩きます。", "Kappa walks every day."],
+    ["村から駅まで歩きます。一時間かかります。", "I walk from the village to the station. It takes an hour."],
+    ["昨日は歩きませんでした。バスに乗りました。", "I didn't walk yesterday. I took the bus."],
+    ["一時の船に乗ります。", "I'll take the 1:00 ferry."],
+    ["かっぱさんも船に乗ります。", "Kappa is taking the ferry too."],
+    ["午後三時の船に乗りました。", "I took the 3:00 p.m. ferry."],
+    ["降りますか。", "Are you getting off?"],
+    ["はい、降ります。", "Yes, I'm getting off."],
+    ["かっぱさん、降りますよ。", "Kappa, we're getting off!"],
+    ["友達は降りませんでした。", "My friend didn't get off."],
+    ["地下鉄は安いですか。", "Is the subway cheap?"],
+    ["地下鉄で帰りますか。", "Will you go home by subway?"],
+    ["この自動車は高いです。", "This car is expensive."],
+    ["あの自動車は安いですよ。", "That car over there is cheap, you know."]
+  ],
+  "dialogue": [
+    ["kappa", "電車で来ましたか。", "Did you come by train?"],
+    ["you", "はい。かっぱさんも電車で来ましたか。", "Yes. Did you come by train too, Kappa?"],
+    ["kappa", "いいえ、私は村から歩きました。", "No, I walked from the village."],
+    ["you", "駅からバスに乗りますか。", "Are we taking a bus from the station?"],
+    ["kappa", "いいえ、歩きます。バスは高いですよ。", "No, we'll walk. The bus is expensive, you know."],
+    ["you", "はい。船は十一時ですね。", "OK. The ferry is at 11:00, right?"],
+    ["kappa", "はい、十一時の船に乗ります。", "Yes, we'll take the 11:00 ferry."]
+  ],
+  "questions": [
+    ["How did you come?", "By train", "By bus", "On foot"],
+    ["How did Kappa come?", "He walked", "By train", "By taxi"],
+    ["Why don't they take the bus?", "It's expensive", "It doesn't come", "It's closed today"]
+  ],
+  "homework": [
+    ["電車[に]帰ります。", "で", "を", "I go home by train.", "pair: で:means / に:ride"],
+    ["タクシー[を]乗ります。", "に", "の", "I'll take a taxi.", "乗る takes に for what you get on: タクシーに乗ります."],
+    ["昨日、バスに[乗ります]。", "乗りました", "乗りません", "I took the bus yesterday.", "pair: ました / ます"],
+    ["村まで[歩くます]。", "歩きます", "歩かます", "I walk to the village.", "歩く is a う-verb: く becomes き before ます, so it is 歩きます."]
+  ],
+  "translate": [
+    ["I'll go by bus.", "[電車]で行きます。", "バス", "タクシー", "The teacher wrote bus, so it is バス; 電車 is a train."],
+    ["I go to the station by bicycle.", "[車]で駅に行きます。", "自転車", "飛行機", "The teacher wrote bicycle, so it is 自転車 (じてんしゃ); 車 is a car."],
+    ["I'll walk to the station.", "駅まで[行きます]。", "歩きます", "降ります", "The teacher wrote walk, so it is 歩きます; 行きます only means go."],
+    ["Kappa is getting off too.", "かっぱさんも[乗ります]。", "降ります", "歩きます", "The teacher wrote “getting off”, so it is 降ります; 乗ります means get on."]
+  ],
+  "essay": [
+    {"title": "To the station by bus", "lines": [
+      ["私は村から駅に行きます。", "I go from the village to the station."],
+      ["[電車]に乗ります。", "バス", "飛行機", "I take the bus.", "The title says by bus, so it is バス."],
+      ["バスは三十分かかります。", "The bus takes 30 minutes."],
+      ["バスは二百円です。", "The bus is 200 yen."]
+    ]},
+    {"title": "Yesterday I walked to the station", "lines": [
+      ["昨日はバスに乗りませんでした。", "I didn't take the bus yesterday."],
+      ["駅まで[歩きます]。", "歩きました", "歩きません", "I walked to the station.", "The title says yesterday, so it is past: 歩きました."],
+      ["一時間かかりました。", "It took an hour."],
+      ["駅から電車に乗りました。", "I took the train from the station."]
+    ]}
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "Kitsune calls from Inari town to ask when you are coming.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし、きつねです。明日、稲荷の町に来ますか。", "Hello, it's Kitsune. Are you coming to Inari town tomorrow?"],
+      ["you", "いいえ、明日は船が休みです。", "Say no: the ferry is closed tomorrow.", ["いいえ、明日は休みです。", "明日は船が休みです。"], ["はい、明日行きます。", "いいえ、昨日は船が休みでした。"]],
+      ["kitsune", "そうですか。明日は水曜日ですね。あさっては来ますか。", "I see. Tomorrow is Wednesday, isn't it? Are you coming the day after tomorrow?"],
+      ["you", "はい、あさって行きます。", "Say yes, you'll go the day after tomorrow.", ["あさって行きます。", "はい、行きます。"], ["いいえ、あさっては行きません。", "はい、昨日行きました。"]],
+      ["kitsune", "何時に船に乗りますか。", "What time will you get on the ferry?"],
+      ["you", "十一時の船に乗ります。", "Say you'll take the 11:00 ferry.", ["十一時に乗ります。", "午前十一時の船に乗ります。"], ["十一時の船を乗ります。", "十時の船に乗ります。"]],
+      ["kitsune", "村から駅まで、バスで行きますか。", "Are you going from the village to the station by bus?"],
+      ["you", "いいえ、電車で行きます。", "Say no, you'll go by train.", ["電車で行きます。"], ["いいえ、電車に行きます。", "はい、バスで行きます。"]],
+      ["kitsune", "はい、あさってですね。しつれいします。", "OK, the day after tomorrow, then. Goodbye."]
+    ]
+  }
+}

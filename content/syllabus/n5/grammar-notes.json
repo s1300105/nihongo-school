@@ -861,5 +861,646 @@
         "Put 何 where the answer goes, not first with は."
       ]
     ]
+  },
+  "G22": {
+    "form": [
+      "Place ＋ に ＋ 行きます／来ます／帰ります",
+      "Place ＋ へ ＋ 行きます／来ます／帰ります"
+    ],
+    "points": [
+      "に after a place marks where you go to, come to, or go back to: 店に帰ります.",
+      "へ, read え, means the same with these verbs: 国へ帰ります.",
+      "Ask where with どこに: どこに行きますか.",
+      "Not を: を marks what you eat, drink, buy or sell, not where you go."
+    ],
+    "examples": [
+      [
+        "どこに行きますか。",
+        "Where are you going?",
+        ""
+      ],
+      [
+        "たぬきさんは店に帰ります。",
+        "Tanuki goes back to the shop.",
+        ""
+      ],
+      [
+        "友達は国へ帰ります。",
+        "My friend is going back to their country.",
+        "へ = え"
+      ],
+      [
+        "かっぱさんも来ます。",
+        "Kappa is coming too.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "店を帰ります。",
+        "店に帰ります。",
+        "Where you go back to takes に (or へ), not を."
+      ]
+    ]
+  },
+  "G18": {
+    "form": [
+      "Verb (ます form) ＋ ません",
+      "行きます → 行きません, 食べます → 食べません"
+    ],
+    "points": [
+      "ません is the \"not\" of ます: 行きません (I don't go / I'm not going).",
+      "It works the same for every verb: 来ません, 帰りません, 飲みません.",
+      "Nouns take じゃないです instead: 学生じゃないです. Verbs never do.",
+      "は often comes in for contrast: 駅には行きません (I'm not going to the station, at least)."
+    ],
+    "examples": [
+      [
+        "駅には行きません。",
+        "I'm not going to the station.",
+        ""
+      ],
+      [
+        "私は肉を食べません。",
+        "I don't eat meat.",
+        ""
+      ],
+      [
+        "たぬきさんは来ません。",
+        "Tanuki isn't coming.",
+        ""
+      ],
+      [
+        "私は村に帰りません。",
+        "I'm not going back to the village.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は肉を食べますじゃないです。",
+        "私は肉を食べません。",
+        "Verbs say \"not\" with ません; じゃないです is for nouns."
+      ],
+      [
+        "私は村に帰るません。",
+        "私は村に帰りません。",
+        "Make the ます form first (帰ります), then change ます to ません."
+      ]
+    ]
+  },
+  "G14": {
+    "form": [
+      "Number ＋ 時 (＋ number ＋ 分)",
+      "Number ＋ 時半",
+      "何時ですか"
+    ],
+    "points": [
+      "The hour takes 時: 三時 (3:00). Minutes follow with 分: 三時十分 (3:10).",
+      "半 after the hour is half past: 三時半 (3:30).",
+      "午前 (a.m.) and 午後 (p.m.) go before the time: 午前九時.",
+      "Readings to watch: 四時 よじ, 七時 しちじ, 九時 くじ; 分 is ぷん after some numbers: 十分 じゅっぷん, 四十分 よんじゅっぷん.",
+      "Ask with 何時ですか (なんじ)."
+    ],
+    "examples": [
+      [
+        "今、何時ですか。",
+        "What time is it now?",
+        "なんじ"
+      ],
+      [
+        "今、九時です。",
+        "It's 9:00 now.",
+        "くじ"
+      ],
+      [
+        "四時二十分です。",
+        "It's 4:20.",
+        "よじ にじゅっぷん"
+      ],
+      [
+        "午前十一時です。",
+        "It's 11:00 a.m.",
+        ""
+      ],
+      [
+        "九時ですか。いいえ、九時半です。",
+        "Is it 9:00? No, it's 9:30.",
+        "くじはん"
+      ]
+    ],
+    "mistakes": [
+      [
+        "九分です。",
+        "九時です。",
+        "時 is the hour; 分 is minutes."
+      ],
+      [
+        "九時午前です。",
+        "午前九時です。",
+        "午前 and 午後 go before the time."
+      ]
+    ]
+  },
+  "G15": {
+    "form": [
+      "Time ＋ から ＋ Time ＋ まで",
+      "Place ＋ まで"
+    ],
+    "points": [
+      "から means \"from\", まで means \"until\" (a time) or \"as far as\" (a place).",
+      "They come right after the time or place: 九時から五時まで.",
+      "A start time takes から: 九時から始まります.",
+      "まで with a place says how far: 町まで (as far as the town).",
+      "Each can stand alone: 船は五時までです (The boats run until 5:00)."
+    ],
+    "examples": [
+      [
+        "日本語の時間は九時から十二時までです。",
+        "Japanese class is from 9:00 to 12:00.",
+        ""
+      ],
+      [
+        "船は午前九時から午後五時までです。",
+        "The boats run from 9:00 a.m. to 5:00 p.m.",
+        ""
+      ],
+      [
+        "日本語の時間は九時から始まります。",
+        "Japanese class starts at 9:00.",
+        ""
+      ],
+      [
+        "船は町まで行きます。",
+        "The boat goes as far as the town.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "九時まで始まります。",
+        "九時から始まります。",
+        "A start time takes から (from), not まで (until)."
+      ],
+      [
+        "九時から五時からです。",
+        "九時から五時までです。",
+        "The end time takes まで."
+      ]
+    ]
+  },
+  "G21": {
+    "form": [
+      "Time ＋ に ＋ verb: 九時に行きます",
+      "Day ＋ に ＋ verb: 金曜日に来ます"
+    ],
+    "points": [
+      "に after a clock time or a day of the week says when something happens: 七時に帰ります (I go home at 7:00).",
+      "今 (now) takes no に: 今行きます. Words like “today”, “tomorrow” and “every day” (next place) take no に either.",
+      "With は after the day, the day becomes the topic: 水曜日は行きません (On Wednesdays I don't go). は is common with negatives like this.",
+      "〜ごろ (about) is often said without に: 九時ごろ帰ります."
+    ],
+    "examples": [
+      [
+        "九時に駅に行きます。",
+        "I go to the station at 9:00.",
+        ""
+      ],
+      [
+        "金曜日に友達が来ます。",
+        "My friend comes on Friday.",
+        ""
+      ],
+      [
+        "午後五時に帰ります。",
+        "I go home at 5:00 p.m.",
+        "a.m. / p.m. come before the time"
+      ],
+      [
+        "水曜日は行きません。",
+        "I don't go on Wednesdays.",
+        "は with a negative"
+      ]
+    ],
+    "mistakes": [
+      [
+        "今に行きます。",
+        "今行きます。",
+        "今 (now) takes no に."
+      ],
+      [
+        "九時で帰ります。",
+        "九時に帰ります。",
+        "A time takes に, not で."
+      ]
+    ]
+  },
+  "G19": {
+    "form": [
+      "Verb ます → ました (did)",
+      "Verb ません → ませんでした (didn't)",
+      "です → でした (was)"
+    ],
+    "points": [
+      "For things that happened, change ます to ました: 行きます → 行きました (went), 食べます → 食べました (ate).",
+      "For things that did not happen, add でした to ません: 来ません → 来ませんでした (didn't come).",
+      "The past of です is でした: 昨日は月曜日でした (Yesterday was Monday).",
+      "Questions work the same way: add か (食べましたか).",
+      "“Wasn't” for nouns comes later; for now, say what was."
+    ],
+    "examples": [
+      [
+        "昨日、駅に行きました。",
+        "I went to the station yesterday.",
+        ""
+      ],
+      [
+        "昨日は月曜日でした。",
+        "Yesterday was Monday.",
+        "です → でした"
+      ],
+      [
+        "友達は来ませんでした。",
+        "My friend didn't come.",
+        "ません → ませんでした"
+      ],
+      [
+        "昨日は何を食べましたか。",
+        "What did you eat yesterday?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "昨日、駅に行きます。",
+        "昨日、駅に行きました。",
+        "昨日 is past: use ました."
+      ],
+      [
+        "昨日は月曜日です。",
+        "昨日は月曜日でした。",
+        "The past of です is でした."
+      ],
+      [
+        "食べませんました。",
+        "食べませんでした。",
+        "The past of ません is ませんでした."
+      ]
+    ]
+  },
+  "G24": {
+    "form": [
+      "Vehicle ＋ で ＋ 行きます／来ます／帰ります"
+    ],
+    "points": [
+      "で after a vehicle says how you travel: バスで行きます (I go by bus).",
+      "The vehicle comes first, then で, then the verb: 電車で町へ行きます.",
+      "Going on foot takes no で: you just say “walk” (歩く, the next lesson).",
+      "で has other uses too, which come later."
+    ],
+    "examples": [
+      [
+        "バスで駅へ行きます。",
+        "I go to the station by bus.",
+        ""
+      ],
+      [
+        "電車で帰ります。",
+        "I go home by train.",
+        ""
+      ],
+      [
+        "友達はタクシーで来ました。",
+        "My friend came by taxi.",
+        ""
+      ],
+      [
+        "車で村へ帰ります。",
+        "I go back to the village by car.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "バスに行きます。",
+        "バスで行きます。",
+        "How you travel takes で, not に."
+      ],
+      [
+        "電車を帰ります。",
+        "電車で帰ります。",
+        "The vehicle takes で."
+      ]
+    ]
+  },
+  "G81": {
+    "form": [
+      "Vehicle ＋ に ＋ 乗ります"
+    ],
+    "points": [
+      "乗る (get on, ride) marks what you get on with に: 電車に乗ります (I get on the train).",
+      "Don't use を with 乗る: 電車を乗ります is wrong.",
+      "で says how you travel (バスで行きます); に with 乗る says what you get on (バスに乗ります).",
+      "降りる (get off) uses を for what you get off; that comes in the next place."
+    ],
+    "examples": [
+      [
+        "電車に乗ります。",
+        "I get on the train.",
+        ""
+      ],
+      [
+        "駅からバスに乗ります。",
+        "I take the bus from the station.",
+        ""
+      ],
+      [
+        "九時の船に乗ります。",
+        "I'll take the 9:00 ferry.",
+        ""
+      ],
+      [
+        "タクシーには乗りません。",
+        "I don't take taxis.",
+        "には with a negative"
+      ]
+    ],
+    "mistakes": [
+      [
+        "バスを乗ります。",
+        "バスに乗ります。",
+        "乗る takes に, not を."
+      ],
+      [
+        "電車で乗ります。",
+        "電車に乗ります。",
+        "With 乗る, what you get on takes に."
+      ]
+    ]
+  },
+  "G82": {
+    "form": [
+      "Place ＋ を ＋ 渡る／歩く／曲がる (the place you go across, along or round)",
+      "Place ＋ を ＋ 降りる (the place you get off or leave)"
+    ],
+    "points": [
+      "With verbs of moving, を marks the place you go across, along or through: 橋を渡ります, 道を歩きます, 角を曲がります.",
+      "It also marks the place you get off or leave: 船を降ります.",
+      "The place you go to takes に: 向こうに行きます. Compare 橋を渡ります (cross the bridge).",
+      "When you turn, the corner takes を and the way you turn takes に: 角を右に曲がります.",
+      "This を is not the を for a thing you eat or buy (パンを食べます); it is the place your path goes through."
+    ],
+    "examples": [
+      [
+        "橋を渡ります。",
+        "We cross the bridge.",
+        ""
+      ],
+      [
+        "毎日この道を歩きます。",
+        "I walk along this road every day.",
+        ""
+      ],
+      [
+        "角を右に曲がります。",
+        "You turn right at the corner.",
+        ""
+      ],
+      [
+        "船を降ります。",
+        "We get off the boat.",
+        ""
+      ],
+      [
+        "交差点を渡ります。",
+        "We go across the intersection.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "橋に渡ります。",
+        "橋を渡ります。",
+        "The place you go across takes を."
+      ],
+      [
+        "角を右を曲がります。",
+        "角を右に曲がります。",
+        "The way you turn takes に."
+      ],
+      [
+        "船に降ります。",
+        "船を降ります。",
+        "The boat you get off takes を."
+      ]
+    ]
+  },
+  "G23": {
+    "form": [
+      "Place ＋ で ＋ verb",
+      "どこで ＋ verb ＋ か"
+    ],
+    "points": [
+      "で after a place says where something happens: 駅で切符を買います (I buy a ticket at the station).",
+      "Ask where with どこで: どこで降りますか (Where do we get off?).",
+      "The place you go to takes に (駅に行きます); the place where you do something takes で.",
+      "で also means \"by\": バスで行きます. The word before it tells you which: a place, or a way of travelling."
+    ],
+    "examples": [
+      [
+        "駅で切符を買います。",
+        "I buy a ticket at the station.",
+        ""
+      ],
+      [
+        "切符はどこで買いますか。",
+        "Where do I buy a ticket?",
+        ""
+      ],
+      [
+        "村で魚を食べました。",
+        "I ate fish in the village.",
+        ""
+      ],
+      [
+        "どこで降りますか。",
+        "Where do we get off?",
+        ""
+      ],
+      [
+        "駅で電車に乗ります。",
+        "I get on the train at the station.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "駅に切符を買います。",
+        "駅で切符を買います。",
+        "Where you do something takes で."
+      ],
+      [
+        "駅で行きます。",
+        "駅に行きます。",
+        "Where you go to takes に."
+      ]
+    ]
+  },
+  "G28": {
+    "form": [
+      "Thing ＋ が ＋ あります",
+      "Place ＋ に ＋ thing ＋ が ＋ あります",
+      "Thing ＋ は ＋ place ＋ に ＋ あります"
+    ],
+    "points": [
+      "あります says that a thing is there: 切符があります (there is a ticket).",
+      "It also says that you have something: お金があります (I have money).",
+      "Not there, or don't have: ありません. Was there: ありました.",
+      "Ask what is there with 何が: 箱の中に何がありますか. Ask where with どこに: 財布はどこにありますか.",
+      "For people and animals, use います."
+    ],
+    "examples": [
+      [
+        "箱の中に切符があります。",
+        "There is a ticket in the box.",
+        ""
+      ],
+      [
+        "お金がありません。",
+        "I don't have any money.",
+        ""
+      ],
+      [
+        "切符はありますか。",
+        "Do you have the tickets?",
+        ""
+      ],
+      [
+        "私の財布はどこにありますか。",
+        "Where is my wallet?",
+        ""
+      ],
+      [
+        "箱の中に何がありますか。",
+        "What is in the box?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "財布は箱の中にいます。",
+        "財布は箱の中にあります。",
+        "A wallet is a thing, so it is あります."
+      ],
+      [
+        "駅の前でバスがあります。",
+        "駅の前にバスがあります。",
+        "The place where a thing is takes に, not で."
+      ]
+    ]
+  },
+  "G29": {
+    "form": [
+      "Person or animal ＋ が ＋ います",
+      "Place ＋ に ＋ person ＋ が ＋ います",
+      "Person ＋ は ＋ place ＋ に ＋ います"
+    ],
+    "points": [
+      "います says that a person or an animal is there: かっぱさんがいます.",
+      "Not there: いません. Was there: いました. Wasn't there: いませんでした.",
+      "Ask who is there with 誰が: 駅の前に誰がいますか. Ask where with どこに: かっぱさんはどこにいますか.",
+      "Things take あります, even things that move, like a bus or a boat."
+    ],
+    "examples": [
+      [
+        "あそこにかっぱさんがいます。",
+        "Kappa is over there.",
+        ""
+      ],
+      [
+        "かっぱさんはどこにいますか。",
+        "Where is Kappa?",
+        ""
+      ],
+      [
+        "たぬきさんは駅の前にいます。",
+        "Tanuki is in front of the station.",
+        ""
+      ],
+      [
+        "先生は駅にいませんでした。",
+        "The teacher wasn't at the station.",
+        ""
+      ],
+      [
+        "船の中に友達がいます。",
+        "My friend is in the boat.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんは船の前にあります。",
+        "かっぱさんは船の前にいます。",
+        "Kappa is a living being, so it is います."
+      ],
+      [
+        "駅の前に誰がありますか。",
+        "駅の前に誰がいますか。",
+        "誰 asks about a person, so it is います."
+      ]
+    ]
+  },
+  "G30": {
+    "form": [
+      "Thing ＋ の ＋ 上／下／中／前 ＋ に ＋ あります／います",
+      "Thing ＋ の ＋ 上／下／中／前 ＋ です"
+    ],
+    "points": [
+      "A place word comes after the thing it is about, joined with の: 箱の上 (on the box), 箱の下 (under the box), 箱の中 (in the box), 駅の前 (in front of the station).",
+      "Then add に and あります or います: 時計は箱の上にあります.",
+      "With です you can leave out に and あります: 切符は財布の上です.",
+      "The order is the other way round from English: 箱の上 is \"the box's top\", so: on the box.",
+      "More place words come in the next lesson: behind, next to, beside, near."
+    ],
+    "examples": [
+      [
+        "時計は箱の上にあります。",
+        "The watch is on top of the box.",
+        ""
+      ],
+      [
+        "財布は箱の下にあります。",
+        "The wallet is under the box.",
+        ""
+      ],
+      [
+        "お金は財布の中にあります。",
+        "The money is in the wallet.",
+        ""
+      ],
+      [
+        "たぬきさんは駅の前にいます。",
+        "Tanuki is in front of the station.",
+        ""
+      ],
+      [
+        "切符は財布の上ですよ。",
+        "The ticket is on top of the wallet, you know.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "時計は箱に上にあります。",
+        "時計は箱の上にあります。",
+        "Join the thing and the place word with の."
+      ],
+      [
+        "時計は上の箱にあります。",
+        "時計は箱の上にあります。",
+        "The thing comes first: 箱の上 is on the box; 上の箱 is the box on top."
+      ]
+    ]
   }
 }

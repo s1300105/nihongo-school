@@ -1,0 +1,97 @@
+{
+  "words": {
+    "月曜日": ["Monday", "月曜日は町へ行きます。", "On Monday I'll go to town."],
+    "火曜日": ["Tuesday", "火曜日は村へ帰ります。", "On Tuesday I'll go back to the village."],
+    "水曜日": ["Wednesday", "水曜日は船が来ません。", "The ferry doesn't come on Wednesdays."],
+    "木曜日": ["Thursday", "木曜日は友達が来ます。", "On Thursday my friend is coming."],
+    "金曜日": ["Friday", "金曜日に駅に行きます。", "I'll go to the station on Friday."],
+    "土曜日": ["Saturday", "土曜日にパンを買います。", "I'll buy bread on Saturday."],
+    "日曜日": ["Sunday", "たぬきさんの店は日曜日が休みです。", "Tanuki's shop is closed on Sundays."],
+    "休み": ["day off; closed (day)", "船は水曜日が休みです。", "The ferry is closed on Wednesdays."]
+  },
+  "grammar": {
+    "G21": {
+      "explain": "に after a time or a day says when something happens: 九時に行きます (I go at 9:00), 金曜日に来ます (I come on Friday). 今 (now) takes no に: 今行きます. With は in place of に, the day becomes the topic: 日曜日は行きません (On Sundays I don't go).",
+      "examples": [["七時に帰ります。", "I go home at 7:00."], ["土曜日に友達が来ます。", "My friend comes on Saturday."]]
+    }
+  },
+  "sentences": [
+    ["船は月曜日も来ますか。", "Does the ferry come on Mondays too?"],
+    ["はい、月曜日も来ます。", "Yes, it comes on Mondays too."],
+    ["月曜日の午前九時に行きます。", "I'll go at 9:00 a.m. on Monday."],
+    ["先生は月曜日に来ます。", "The teacher comes on Monday."],
+    ["火曜日は休みですか。", "Are you off on Tuesday?"],
+    ["いいえ、火曜日は休みじゃないです。", "No, I'm not off on Tuesday."],
+    ["たぬきさんは火曜日に村に来ます。", "Tanuki comes to the village on Tuesday."],
+    ["火曜日の十時に来ます。", "I'll come at 10:00 on Tuesday."],
+    ["水曜日は行きません。木曜日に行きます。", "I won't go on Wednesday. I'll go on Thursday."],
+    ["水曜日も船が来ますか。", "Does the ferry come on Wednesdays too?"],
+    ["いいえ、水曜日は来ません。", "No, it doesn't come on Wednesdays."],
+    ["船の休みは水曜日です。", "The ferry's day off is Wednesday."],
+    ["水曜日に駅に行きます。", "I'll go to the station on Wednesday."],
+    ["木曜日に稲荷の町に行きます。", "I'll go to Inari town on Thursday."],
+    ["かっぱさんは木曜日に町に行きます。", "Kappa goes to the town on Thursday."],
+    ["木曜日は駅に行きません。", "I won't go to the station on Thursday."],
+    ["友達は金曜日に来ます。", "My friend comes on Friday."],
+    ["金曜日は午後五時に帰ります。", "On Friday I go home at 5:00 p.m."],
+    ["金曜日も休みですか。", "Is Friday a day off too?"],
+    ["金曜日は休みじゃないです。", "Friday isn't a day off."],
+    ["土曜日は休みです。", "Saturday is my day off."],
+    ["土曜日に何を買いますか。", "What will you buy on Saturday?"],
+    ["先生は土曜日に帰りません。", "The teacher doesn't go home on Saturday."],
+    ["たぬきさんの店は土曜日も休みですか。", "Is Tanuki's shop closed on Saturdays too?"],
+    ["日曜日に村に来ますか。", "Will you come to the village on Sunday?"],
+    ["日曜日の午後に帰ります。", "I'll go home on Sunday afternoon."],
+    ["休みは日曜日です。", "My day off is Sunday."],
+    ["日曜日は店に行きません。", "I don't go to the shop on Sundays."],
+    ["友達は月曜日は来ません。", "My friend isn't coming on Monday."],
+    ["七時に帰ります。", "I go home at 7:00."],
+    ["何時に帰りますか。", "What time will you go home?"],
+    ["かっぱさんは三時に来ます。", "Kappa comes at 3:00."],
+    ["午後一時に駅に行きます。", "I'll go to the station at 1:00 p.m."],
+    ["友達は四時半に来ます。", "My friend comes at 4:30."],
+    ["何時に来ますか。", "What time are you coming?"],
+    ["九時ごろ村に帰ります。", "I'll go back to the village at about 9:00."],
+    ["月曜日から金曜日まで町に行きます。", "From Monday to Friday I go to town."],
+    ["日曜日はお茶を飲みます。", "On Sundays I drink green tea."]
+  ],
+  "dialogue": [
+    ["you", "かっぱさん、水曜日に稲荷の町に行きますか。", "Kappa, are we going to Inari town on Wednesday?"],
+    ["kappa", "いいえ、水曜日は船が休みです。", "No, the ferry is closed on Wednesdays."],
+    ["you", "そうですか。木曜日は来ますか。", "I see. Does it come on Thursday?"],
+    ["kappa", "はい。木曜日の午前十一時に行きます。", "Yes. We'll go at 11:00 a.m. on Thursday."],
+    ["tanuki", "私も木曜日の八時半に来ますよ。", "I'll come too, at 8:30 on Thursday, you know."],
+    ["you", "ありがとうございます、たぬきさん。", "Thank you, Tanuki."]
+  ],
+  "questions": [
+    ["Which day is the ferry closed?", "Wednesday", "Thursday", "Monday"],
+    ["What time will they go on Thursday?", "11:00 a.m.", "9:00 a.m.", "8:30 a.m."],
+    ["Who will come at 8:30?", "Tanuki", "Kappa", "Kitsune"]
+  ],
+  "homework": [
+    ["金曜日[で]駅に行きます。", "に", "を", "I'll go to the station on Friday.", "A day takes に to say when: 金曜日に."],
+    ["[水曜日]に友達が来ます。", "木曜日", "火曜日", "My friend comes on Thursday.", "Thursday is 木曜日 (もくようび), the tree day; 水曜日 (すいようび) is Wednesday."],
+    ["今[に]帰ります。", "", "で", "I'm going home now.", "今 (now) takes no に: 今帰ります."],
+    ["日曜日は駅に[行きます]。", "行きません", "帰ります", "I don't go to the station on Sundays.", "Kappa wanted to say he doesn't go, so it is 行きません, not 行きます."]
+  ],
+  "translate": [
+    ["I'll go on Tuesday.", "[木曜日]に行きます。", "火曜日", "金曜日", "The teacher wrote Tuesday, so it is 火曜日 (かようび); 木曜日 is Thursday."],
+    ["The shop is closed on Sundays.", "店は[土曜日]が休みです。", "日曜日", "月曜日", "The teacher wrote Sunday, so it is 日曜日; 土曜日 is Saturday."],
+    ["I'll go home at 4:00.", "[七時]に帰ります。", "四時", "四分", "The teacher wrote 4:00, so it is 四時 (よじ); 七時 is 7:00."],
+    ["My friend comes on Monday too.", "友達は月曜日[に]来ます。", "も", "を", "pair: も / に:time"]
+  ],
+  "essay": [
+    {"title": "The ferry's day off is Wednesday", "lines": [
+      ["私は稲荷の町に行きます。", "I'm going to Inari town."],
+      ["船は[木曜日]が休みです。", "水曜日", "火曜日", "The ferry is closed on Wednesdays.", "The title says the ferry's day off is Wednesday, so it is 水曜日."],
+      ["水曜日は行きません。", "I won't go on Wednesday."],
+      ["木曜日の十一時に行きます。", "I'll go at 11:00 on Thursday."]
+    ]},
+    {"title": "Home at 5:00 on Friday", "lines": [
+      ["金曜日の午後は駅に行きます。", "On Friday afternoon I'll go to the station."],
+      ["駅から村まで三十分かかります。", "It takes 30 minutes from the station to the village."],
+      ["[五時]に駅から帰ります。", "四時半", "五時半", "I'll head home from the station at 4:30.", "The title says Kappa is home at 5:00, and the way takes 30 minutes, so he leaves at 四時半 (4:30)."],
+      ["六時にご飯を食べます。", "I have a meal at 6:00."]
+    ]}
+  ]
+}

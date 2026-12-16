@@ -1,0 +1,138 @@
+{
+  "words": {
+    "ある": ["to be, to exist (things); to have", "箱の中に切符があります。", "There is a ticket in the box."],
+    "いる": ["to be, to exist (people and animals)", "あそこにかっぱさんがいます。", "Kappa is over there."],
+    "上": ["on, on top of; above", "時計は箱の上にあります。", "The watch is on top of the box."],
+    "下": ["under, below", "財布は箱の下にあります。", "The wallet is under the box."],
+    "中": ["in, inside", "お金は財布の中にあります。", "The money is in the wallet."],
+    "前": ["in front of", "たぬきさんは駅の前にいます。", "Tanuki is in front of the station."],
+    "後ろ": ["behind, at the back", "自転車は交番の後ろにあります。", "The bicycle is behind the police box."],
+    "隣": ["next to; next door", "交番は駅の隣にあります。", "The police box is next to the station."],
+    "横": ["beside, at the side of", "かっぱさんはたぬきさんの横にいます。", "Kappa is beside Tanuki."],
+    "近く": ["near, nearby", "駅の近くに店があります。", "There is a shop near the station."],
+    "そば": ["by, close to", "船のそばにたぬきさんがいます。", "Tanuki is by the boat."],
+    "なくす": ["to lose (something)", "財布をなくしました。", "I lost my wallet."],
+    "北": ["north", "交番は駅の北にあります。", "The police box is north of the station."],
+    "南": ["south", "店は駅の南にあります。", "The shop is south of the station."],
+    "東": ["east", "橋は村の東にあります。", "The bridge is east of the village."],
+    "西": ["west", "町の西に駅があります。", "There is a station to the west of the town."]
+  },
+  "grammar": {
+    "G28": {
+      "explain": "あります says that a thing is somewhere, or that you have it: 切符があります (there is a ticket; I have a ticket). The thing takes が, and the place takes に: 箱の中に切符があります. Not there: ありません.",
+      "examples": [["箱の中に切符があります。", "There is a ticket in the box."], ["お金がありません。", "I don't have any money."]],
+      "lesson": 1
+    },
+    "G29": {
+      "explain": "います is the same as あります, but for people and animals: かっぱさんがいます (Kappa is here). Things take あります, even things that move, like a bus or a boat: 船があります. Not there: いません.",
+      "examples": [["あそこにかっぱさんがいます。", "Kappa is over there."], ["先生は駅にいませんでした。", "The teacher wasn't at the station."]],
+      "lesson": 1
+    },
+    "G30": {
+      "explain": "To say where something is, put the place word after の: 箱の上 (on the box), 箱の中 (in the box), 駅の前 (in front of the station). Then add に and あります or います: 時計は箱の上にあります. 上, 下, 中 and 前 are nouns, so join them to the thing with の: 箱の上, not 箱に上.",
+      "examples": [["時計は箱の上にあります。", "The watch is on top of the box."], ["たぬきさんは駅の前にいます。", "Tanuki is in front of the station."]]
+    }
+  },
+  "sentences": [
+    ["私の財布はどこにありますか。", "Where is my wallet?"],
+    ["切符はありますか。", "Do you have the tickets?"],
+    ["はい、二枚あります。", "Yes, I have two."],
+    ["お金がありません。", "I don't have any money."],
+    ["この店にパンはありません。", "This shop has no bread."],
+    ["箱の中に何がありますか。", "What is in the box?"],
+    ["財布の中にお金がありませんでした。", "There was no money in the wallet."],
+    ["かっぱさんはどこにいますか。", "Where is Kappa?"],
+    ["きつねさんは向こうの町にいます。", "Kitsune is in the town on the other side."],
+    ["船の中に友達がいます。", "My friend is in the boat."],
+    ["先生は駅にいませんでした。", "The teacher wasn't at the station."],
+    ["交番におまわりさんがいます。", "There is a police officer at the police box."],
+    ["たぬきさんは今、店にいません。", "Tanuki isn't at the shop now."],
+    ["時計は入口の上にあります。", "The clock is above the entrance."],
+    ["箱の上にお皿があります。", "There's a plate on the box."],
+    ["切符は財布の上ですよ。", "The ticket is on top of the wallet, you know."],
+    ["自転車は橋の下にあります。", "The bicycle is under the bridge."],
+    ["かっぱさんは橋の下にいます。", "Kappa is under the bridge."],
+    ["スプーンは箱の下にありました。", "The spoon was under the box."],
+    ["コップの中に水があります。", "There's water in the glass."],
+    ["駅の前にバスがあります。", "There's a bus in front of the station."],
+    ["交番の前に誰がいますか。", "Who is in front of the police box?"],
+    ["私の前に友達がいます。", "My friend is in front of me."],
+    ["たぬきさんは私の後ろにいます。", "Tanuki is behind me."],
+    ["店の後ろにトイレがあります。", "There's a toilet behind the shop."],
+    ["後ろの人は留学生です。", "The person behind is an international student."],
+    ["隣の店は八百屋です。", "The shop next door is a greengrocer."],
+    ["たぬきさんの隣は誰ですか。", "Who is next to Tanuki?"],
+    ["トイレは入口の隣です。", "The toilet is next to the entrance."],
+    ["財布はコップの横にあります。", "The wallet is beside the glass."],
+    ["自転車は車の横です。", "The bicycle is beside the car."],
+    ["先生は友達の横にいました。", "The teacher was beside my friend."],
+    ["駅の近くに交番があります。", "There's a police box near the station."],
+    ["近くに店はありますか。", "Is there a shop nearby?"],
+    ["私は今、駅の近くにいます。", "I'm near the station now."],
+    ["橋のそばに店があります。", "There's a shop by the bridge."],
+    ["財布は時計のそばにありました。", "The wallet was by the watch."],
+    ["船のそばに自転車があります。", "There's a bicycle by the boat."],
+    ["かっぱさんは財布をなくしました。", "Kappa lost his wallet."],
+    ["切符をなくしましたか。", "Did you lose your ticket?"],
+    ["町は北ですか、南ですか。", "Is the town to the north or to the south?"],
+    ["村の南に駅があります。", "There's a station to the south of the village."],
+    ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"],
+    ["東の橋を渡ります。", "We cross the east bridge."],
+    ["西の道を歩きます。", "We walk along the west road."]
+  ],
+  "dialogue": [
+    ["you", "すみません、時計をなくしました。", "Excuse me, I lost my watch."],
+    ["tanuki", "時計ですか。この箱の中に時計が三つありますよ。", "A watch? There are three watches in this box, you know."],
+    ["you", "その小さい時計です。", "It's that small watch."],
+    ["tanuki", "これですね。", "This one, right?"],
+    ["you", "はい、ありがとうございます。かっぱさんはどこにいますか。", "Yes, thank you. Where is Kappa?"],
+    ["tanuki", "かっぱさんは船の前にいますよ。", "Kappa is in front of the boat, you know."]
+  ],
+  "questions": [
+    ["What did you lose?", "A watch", "A wallet", "A ticket"],
+    ["How many watches are in the box?", "Three", "Two", "Five"],
+    ["Where is Kappa?", "In front of the boat", "Under the bridge", "Next to the station"]
+  ],
+  "homework": [
+    ["かっぱさんは船の前に[あります]。", "います", "ありません", "Kappa is in front of the boat.", "pair: います / あります"],
+    ["財布は箱の中に[います]。", "あります", "いません", "The wallet is in the box.", "pair: あります / います"],
+    ["時計は箱[に]上にあります。", "の", "を", "The watch is on top of the box.", "上 is a place word, a noun, so it takes の after the thing: 箱の上."],
+    ["駅の前[で]バスがあります。", "に", "を", "There's a bus in front of the station.", "pair: に:at / で:place"]
+  ],
+  "translate": [
+    ["The wallet is under the box.", "財布は箱の[上]にあります。", "下", "前", "The teacher wrote “under”, so it is 下; 上 means on top."],
+    ["Tanuki is behind me.", "たぬきさんは私の[前]にいます。", "後ろ", "上", "The teacher wrote “behind”, so it is 後ろ; 前 means in front."],
+    ["There are three tickets in the box.", "箱の中に切符が[二枚]あります。", "三枚", "三人", "The teacher wrote three tickets, so it is 三枚; 二枚 is two."],
+    ["Kitsune is in the town on the other side.", "きつねさんは向こうの町に[いません]。", "います", "あります", "The teacher wrote “is”, not “isn't”, so it is います."]
+  ],
+  "essay": [
+    {"title": "Where is my watch?", "lines": [
+      ["昨日、時計をなくしました。", "Yesterday I lost my watch."],
+      ["船の中にありませんでした。", "It wasn't in the boat."],
+      ["交番の前にも[いませんでした]。", "ありませんでした", "ありました", "It wasn't in front of the police box either.", "It is the watch, a thing, so it is ありませんでした, like the line before; います is for people and animals."],
+      ["時計は橋の下にありました。", "The watch was under the bridge."]
+    ]},
+    {"title": "Tanuki stands between my friend and me", "lines": [
+      ["船の前に三人います。", "There are three of us in front of the boat."],
+      ["私の右にたぬきさんがいます。", "Tanuki is on my right."],
+      ["たぬきさんの右に友達がいます。", "My friend is on Tanuki's right."],
+      ["友達は[私]の隣にいます。", "たぬきさん", "きつねさん", "My friend is next to Tanuki.", "Tanuki stands between Kappa and his friend, so the friend is next to Tanuki, not next to Kappa."]
+    ]}
+  ],
+  "call": {
+    "from": "kappa",
+    "about": "Kappa has lost his wallet, and the boat leaves soon.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kappa", "もしもし、かっぱです。財布をなくしました。私の財布はどこにありますか。", "Hello, it's Kappa. I've lost my wallet. Where is my wallet?"],
+      ["you", "船の中にありますよ。", "Tell Kappa it's in the boat.", ["財布は船の中にあります。", "船の中にあります。"], ["船の中にいますよ。", "船の後ろにありますよ。"]],
+      ["kappa", "ありがとうございます！ 今、どこにいますか。", "Thank you! Where are you now?"],
+      ["you", "交番の前にいます。", "Say you're in front of the police box.", ["今、交番の前にいます。"], ["交番の前にあります。", "交番の後ろにいます。"]],
+      ["kappa", "切符はありますか。", "Do you have the tickets?"],
+      ["you", "はい、二枚あります。", "Say yes, you have two.", ["はい、あります。", "はい、切符は二枚あります。"], ["はい、二枚います。", "いいえ、ありません。"]],
+      ["kappa", "船は十一時に出ますよ。", "The boat leaves at 11:00, you know."],
+      ["you", "はい、今行きます。", "Say OK, you're coming now.", ["今行きます。"], ["はい、今帰ります。", "はい、昨日行きました。"]],
+      ["kappa", "はい、しつれいします。", "OK, goodbye."]
+    ]
+  }
+}

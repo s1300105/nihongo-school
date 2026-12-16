@@ -1,0 +1,102 @@
+{
+  "words": {
+    "切符": ["ticket", "切符を一枚ください。", "One ticket, please."],
+    "〜番": ["number ... (in a row or list)", "私は三番です。", "I'm number 3."],
+    "一人": ["one person; alone", "切符はひとり五百円です。", "Tickets are 500 yen per person."],
+    "二人": ["two people", "ふたりです。", "There are two of us."],
+    "〜人": ["(counter for people)", "何人ですか。", "How many people?"],
+    "遠い": ["far", "私の国は遠いです。", "My country is far away."],
+    "近い": ["near, close", "駅は近いですよ。", "The station is near, you know."],
+    "着く": ["to arrive, to get to", "船は九時半に向こうに着きます。", "The boat arrives on the other side at 9:30."],
+    "出る": ["to leave, to go out; to set off", "船は九時に出ます。", "The boat leaves at 9:00."]
+  },
+  "grammar": {
+    "G23": {
+      "explain": "で after a place says where something happens: 駅で切符を買います (I buy a ticket at the station). The place you go to takes に (駅に行きます); the place where you do something takes で. You already know で for \"by\": バスで行きます.",
+      "examples": [["切符はどこで買いますか。", "Where do I buy a ticket?"], ["たぬきさんの店でパンを買いました。", "I bought bread at Tanuki's shop."]]
+    }
+  },
+  "sentences": [
+    ["切符を二枚ください。", "Two tickets, please.", ["切符を二枚おねがいします。"]],
+    ["切符はいくらですか。", "How much is a ticket?"],
+    ["切符はここで買います。", "We buy the tickets here."],
+    ["私の切符はこれです。", "My ticket is this one."],
+    ["たぬきさんは切符を売ります。", "Tanuki sells the tickets."],
+    ["かっぱさんの切符はどこですか。", "Where is Kappa's ticket?"],
+    ["友達は六番です。", "My friend is number 6."],
+    ["何番ですか。", "What number are you?"],
+    ["駅から三番のバスに乗ります。", "I take the number 3 bus from the station."],
+    ["何番のバスに乗りますか。", "Which number bus do we take?"],
+    ["切符を一枚ください。ひとりです。", "One ticket, please. It's for one person.", ["切符を一枚おねがいします。ひとりです。"]],
+    ["友達はひとりで来ました。", "My friend came alone."],
+    ["きつねさんはひとりで町に行きました。", "Kitsune went to the town alone."],
+    ["ひとりですか。", "Just one person?"],
+    ["ふたりで千円です。", "It's 1,000 yen for two people."],
+    ["ふたりで行きます。", "The two of us go together."],
+    ["ふたりですか。", "Are there two of you?"],
+    ["三人ですね。", "Three people, right?"],
+    ["四人で二千円です。", "It's 2,000 yen for four people."],
+    ["船に五人乗りました。", "Five people got on the boat."],
+    ["駅は遠いですか。", "Is the station far?"],
+    ["向こうの町は遠いですか。", "Is the town on the other side far?"],
+    ["飛行機で行きます。遠いですよ。", "I'm going by plane. It's far, you know."],
+    ["村は近いです。", "The village is near."],
+    ["駅は近いですね。", "The station is near, isn't it?"],
+    ["交番は近いですか。", "Is the police box near?"],
+    ["何時に着きますか。", "What time do we arrive?"],
+    ["十一時半に着きます。", "We arrive at 11:30."],
+    ["きつねさんは日曜日に町に着きました。", "Kitsune arrived in the town on Sunday."],
+    ["五時の船は五時半に着きます。", "The 5:00 boat arrives at 5:30."],
+    ["電車は四時に駅に着きました。", "The train arrived at the station at 4:00."],
+    ["船は何時に出ますか。", "What time does the boat leave?"],
+    ["水曜日は船が出ません。", "The boat doesn't leave on Wednesdays."],
+    ["駅を出ます。", "I leave the station."],
+    ["毎日八時に村を出ます。", "I leave the village at 8:00 every day."],
+    ["船は一時に出ました。", "The boat left at 1:00."],
+    ["駅で電車に乗ります。", "I get on the train at the station."],
+    ["向こうの町で何を買いますか。", "What will you buy in the town on the other side?"],
+    ["村で魚を食べました。", "I ate fish in the village."],
+    ["どこで降りますか。", "Where do we get off?"],
+    ["切符を二枚ください。ふたりです。", "Two tickets, please. It's for two people.", ["切符を二枚おねがいします。ふたりです。"]]
+  ],
+  "dialogue": [
+    ["kappa", "切符はここで買います。", "We buy the tickets here."],
+    ["tanuki", "いらっしゃいませ。何人ですか。", "Welcome! How many people?"],
+    ["you", "ふたりです。切符を二枚ください。", "Two people. Two tickets, please."],
+    ["tanuki", "千円です。", "That's 1,000 yen."],
+    ["you", "船は何時に出ますか。", "What time does the boat leave?"],
+    ["tanuki", "十一時に出ます。十一時半に向こうに着きますよ。", "It leaves at 11:00. It arrives on the other side at 11:30, you know."],
+    ["you", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["How many tickets do you buy?", "Two", "One", "Three"],
+    ["How much do the tickets cost?", "1,000 yen", "500 yen", "1,500 yen"],
+    ["When does the boat arrive on the other side?", "At 11:30", "At 11:00", "At 12:00"]
+  ],
+  "homework": [
+    ["駅[に]切符を買います。", "で", "を", "I buy a ticket at the station.", "pair: で:place / に:to"],
+    ["切符を[ふたり]ください。", "二枚", "二本", "Two tickets, please.", "Tickets are thin and flat, so they take 枚: 二枚. ふたり counts people."],
+    ["船は九時に[着きます]。", "出ます", "乗ります", "The boat leaves at 9:00.", "pair: 出ます / 着きます"],
+    ["[何番]ですか。", "何人", "何本", "How many people?", "何人 (なんにん) asks how many people; 何番 (なんばん) asks which number."]
+  ],
+  "translate": [
+    ["The boat arrives at 9:30.", "船は九時半に[出ます]。", "着きます", "乗ります", "pair: 着きます / 出ます"],
+    ["Is the station near?", "駅は[遠い]ですか。", "近い", "高い", "The teacher wrote “near”, so it is 近い; 遠い means far."],
+    ["Three tickets, please.", "切符を[二枚]ください。", "三枚", "三人", "The teacher wrote three, so it is 三枚; 二枚 is two."],
+    ["Where do we get off?", "どこで[乗ります]か。", "降ります", "買います", "The teacher wrote “get off”, so it is 降ります; 乗ります means get on."]
+  ],
+  "essay": [
+    {"title": "Two tickets for my friend and me", "lines": [
+      ["友達も私も船に乗ります。", "My friend and I are both taking the boat."],
+      ["切符はひとり五百円です。", "Tickets are 500 yen per person."],
+      ["切符を[三枚]買いました。", "二枚", "ふたり", "I bought two tickets.", "The title says two tickets, for Kappa and his friend, so it is 二枚."],
+      ["全部で[五百円]でした。", "千円", "二千円", "It was 1,000 yen in all.", "Two tickets at 500 yen each are 千円 in all."]
+    ]},
+    {"title": "The 11:00 boat", "lines": [
+      ["今日、十一時の船に乗りました。", "Today I took the 11:00 boat."],
+      ["船は十一時ちょうどに出ました。", "The boat left at exactly 11:00."],
+      ["向こうまで三十分かかりました。", "It took 30 minutes to the other side."],
+      ["船は[十二時]に向こうに着きました。", "十一時半", "十時半", "The boat arrived on the other side at 11:30.", "The boat left at 11:00 and took 30 minutes, so it arrived at 十一時半."]
+    ]}
+  ]
+}

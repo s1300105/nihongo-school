@@ -114,7 +114,8 @@ export type BuiltWord = {
   more?: { ja: string; en: string }[]; // more sentences with the word, from this place
 };
 
-/** A word's notes (content/syllabus/<rank>/word-notes.json, by label). */
+/** A word's notes (content/syllabus/<rank>/word-notes.json, by label, or by label:reading where one label has two
+ * readings: 〜人:にん, the counter, beside 〜人 read じん). */
 export type WordNote = { pos?: string; note?: string; opposite?: string[]; related?: string[]; group?: "ru" | "u" };
 /** A grammar point explained in full (content/syllabus/<rank>/grammar-notes.json, by code). */
 export type GrammarDetail = {
@@ -412,7 +413,7 @@ export async function buildPlace(
       en,
       ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
       ...(opts.categories?.has(w.label) ? { category: opts.categories.get(w.label) } : {}),
-      ...wordNote(w, opts.notes?.[w.label]),
+      ...wordNote(w, opts.notes?.[`${w.label}:${w.reading}`] ?? opts.notes?.[w.label]),
     });
   }
   for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);

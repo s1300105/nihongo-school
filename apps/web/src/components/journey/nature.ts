@@ -31,6 +31,11 @@ const WATER_LEVEL = -0.3;
 const SHALLOW = "#6a9f8e";
 const DEEP = "#1f5a6a";
 const SWAY_GRASS = 0.06;
+/** Grass farther than GRASS_TONE_FROM metres from the eye is darkened, down to GRASS_FAR_TONE of its colour by
+ * GRASS_TONE_TO (see addWind): close up, on the journey, it is as bright as ever. */
+const GRASS_TONE_FROM = 15;
+const GRASS_TONE_TO = 35;
+const GRASS_FAR_TONE = 0.6;
 
 /** Ripples: soft swells crossed by finer wavelets. */
 const ripples: Surface = {
@@ -139,12 +144,20 @@ function addWind(m: THREE.MeshStandardMaterial, time: { value: number }, sway: n
       );
     if (grass) {
       // both sides of a blade take the light as the ground does: its normal points straight up
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <normal_fragment_begin>",
-        `#include <normal_fragment_begin>
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <normal_fragment_begin>",
+          `#include <normal_fragment_begin>
         normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
         nonPerturbedNormal = normal;`,
-      );
+        )
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+        // far off (the map's view) a blade is a pixel wide or less, and bright blades on the darker ground
+        // sparkle as they sway or the view moves: there they are toned down towards the ground
+        diffuseColor.rgb *= mix(1.0, ${GRASS_FAR_TONE.toFixed(2)}, smoothstep(${GRASS_TONE_FROM.toFixed(1)}, ${GRASS_TONE_TO.toFixed(1)}, length(vViewPosition)));`,
+        );
     }
   };
   m.customProgramCacheKey = () => `wind-${sway}-${grass}`;

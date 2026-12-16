@@ -1,0 +1,58 @@
+{
+  "region": "n5",
+  "town": "onsen",
+  "comment": "Hot Spring Town, the seventh town of N5, on an early-summer evening at blue hour, the lamps just lit and steam rising everywhere: off the ferry from the Ferry Landing at the landing on the great river (left), up into Bathhouse Square with the grand old bathhouse under its curved roofs and the steaming hot-water field (yubatake) before it, the board of bath rules by the rock baths, the steaming valley (jigokudani) behind; down over the hot creek to the footbath in the bath garden; along the Inn Street up the creek between three-storey wooden inns, gas lamps, willows and red bridges, past the clinic and the game room; up to the hillside inn with its garden and its dining hall, and out up the path to Tengu's Pass (back right). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`.",
+  "title": {"name": "Hot Spring Town", "number": 7, "of": 8},
+  "dress": "onsen_town",
+  "size": [160, 124],
+  "rim": {"h": 9.0, "width": 15, "gap": 15},
+  "openings": [[-80, -31], [-72, -24], [-45, 62], [80, -50]],
+  "river_w": 5.0,
+  "river": [[-93, -42], [-79, -32], [-65, -20], [-56.5, -5], [-53, 12], [-50.5, 30], [-47, 48], [-44, 72]],
+  "creeks": [
+    {"line": [[40, -44.5], [38, -34], [33, -24], [26, -14], [17, -5], [7, 3], [-4, 10], [-15, 16], [-27, 20], [-39, 21], [-49, 19], [-56, 16.5]], "w": 1.5}
+  ],
+  "piers": [
+    {"line": [[-47.8, 1.9], [-57.2, 0.7]], "w": 2.4, "y": 0.12}
+  ],
+  "ponds": [
+    {"at": [40, -47.5], "r": 3.6},
+    {"at": [50, -13], "r": 3.2}
+  ],
+  "bumps": [
+    {"at": [-30, -42], "r": 20, "h": 2.2},
+    {"at": [60, -30], "r": 15, "h": 1.4},
+    {"at": [44, 34], "r": 16, "h": 2.4},
+    {"at": [8, -36], "r": 14, "h": 2.0},
+    {"at": [40, -58], "r": 11, "h": 5.0}
+  ],
+  "road": [[-56.6, 0.8], [-51, 1.5], [-45.5, 1.9], [-40, 0.8], [-34.5, -2.4], [-30, -4.3], [-23, -3.6], [-17, -1.2], [-12.5, 3.2], [-9.5, 8.6], [-7.5, 13.0], [-4.5, 15.6], [-1.4, 14.2], [4.2, 10.6], [9.8, 6.9], [15, 3.0], [20.2, -1.4], [25, -6.1], [29.7, -10.9], [33.6, -16], [37.4, -21.2], [42.5, -22.4], [48, -20.6], [53.5, -21.8], [57.5, -26.5], [60, -31.5], [64.5, -37.5], [70, -42.5], [76, -47], [86, -52]],
+  "towns": [
+    {"id": "square", "name": "Bathhouse Square", "host": "tanuki", "at": [-30, -8]},
+    {"id": "street", "name": "The Inn Street", "host": "tanuki", "at": [14, 2]},
+    {"id": "hill", "name": "The Hillside Inn", "host": "tanuki", "at": [54, -24]}
+  ],
+  "places": [
+    {"town": "square", "name": "Bathhouse door", "at": [-30, -4.4]},
+    {"town": "square", "name": "Bath rules", "at": [-18, -1.6]},
+    {"town": "square", "name": "Body", "at": [-4.6, 15.6]},
+    {"town": "street", "name": "Inn doctor", "at": [4.2, 10.6]},
+    {"town": "street", "name": "Inn room", "at": [13.6, 4.2]},
+    {"town": "street", "name": "Inn hallway", "at": [22.6, -3.6]},
+    {"town": "street", "name": "Game room", "at": [31.6, -13.4]},
+    {"town": "hill", "name": "Before bed", "at": [48, -20.6]},
+    {"town": "hill", "name": "Inn dinner", "at": [59, -29.5]}
+  ],
+  "exit": {"name": "To Tengu's Pass", "next": "Tengu's Pass", "at": [73.5, -45.2]},
+  "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55},
+  "zones": [
+    {"id": "square", "at": [-29, -6], "r": 15, "ground": ["#bdb6a8", "#aaa294"], "road": "#d6cdbc", "bare": true, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "jigoku", "at": [-30, -40], "r": 17, "ground": ["#d9cf98", "#c2b57c"], "road": "#cfc6a8", "bare": true, "patch": ["#efe9c4", 0.5], "effect": "mist", "effectR": 15, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "street", "at": [15, -2], "r": 24, "ground": ["#a39b8c", "#938b7c"], "road": "#cdc3b0", "bare": true, "effect": "mist", "effectAt": [12, 2], "effectR": 16, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "uptown", "at": [8, -28], "r": 15, "ground": ["#9c9688", "#8c8678"], "road": "#c8bfac", "bare": true, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "garden", "at": [-17, 31], "r": 14, "ground": ["#79a35a", "#6a944e"], "road": "#c9bfa6", "grass": "grass_lush", "flowers": 0.08, "flower_kinds": ["flower_violet", "clover", "flower_pink"], "effect": "mist", "effectAt": [-19, 30], "effectR": 9, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "kawara", "at": [-41, 38], "r": 10, "ground": ["#cfc8b8", "#b6ae9e"], "road": "#cfc6b4", "bare": true, "effect": "mist", "effectR": 7, "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "hill", "at": [55, -22], "r": 15, "ground": ["#7da35c", "#6c934f"], "road": "#c4b89c", "grass": "grass_lush", "flowers": 0.06, "flower_kinds": ["flower_violet", "clover"], "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}},
+    {"id": "grove", "at": [42, 30], "r": 18, "ground": ["#5f8a4a", "#52793f"], "road": "#b9ad92", "grass": "grass_dark", "effect": "dragonflies", "mood": {"sky": "#56609a", "fog": "#5e6596", "fogNear": 48, "fogFar": 158, "sun": "#ff9c6a", "sunIntensity": 1.05, "hemiSky": "#8890c8", "hemiGround": "#4a3e44", "hemiIntensity": 0.95, "exposure": 1.16, "tint": [1.03, 0.96, 1.04], "saturation": 1.18, "bloom": 0.62, "night": 0.55}}
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "region": "n5",
   "town": "ferry",
-  "comment": "The Ferry Landing, the third town of N5, in the rainy season (tsuyu): soft rain, hydrangeas along the roads, umbrellas drying, frogs and puddles; in from Tanuki's Market (left) through the rice fields, down to the great river at the landing with its stone lantern, its clock and its boards of times and days, along the bank past the boatmen's hut, inland to the carriage stand, over the creek on the river road, to the ticket booth and the lost-and-found hut, and out along the jetty to the ferry over the river to Inari Shrine Town (behind, on the far bank). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is at the end of the jetty.",
-  "title": {"name": "The Ferry Landing", "number": 3, "of": 8},
+  "comment": "The Ferry Landing, the sixth town of N5, in the rainy season (tsuyu): soft rain, hydrangeas along the roads, umbrellas drying, frogs and puddles; in from the Night Festival (left) through the rice fields, down to the great river at the landing with its stone lantern, its clock and its boards, along the bank past the boatmen's hut, inland to the boat shed, over the creek on the river road, to the ticket booth and the boatman's hut at the jetty, and out along the jetty to the ferry over the river to Hot Spring Town (behind, on the far bank, its steam rising). Map coordinates in metres: x left to right, z towards the viewer, y up. Places are put on the road nearest their `at`; the exit is at the end of the jetty.",
+  "title": {"name": "The Ferry Landing", "number": 6, "of": 8},
   "dress": "ferry_town",
   "size": [100, 80],
   "rim": {"h": 5.0, "width": 11, "gap": 13},
@@ -26,17 +26,17 @@
     {"id": "riverside", "name": "The River Road", "host": "kappa", "at": [26, 2]}
   ],
   "places": [
-    {"town": "landing", "name": "Ferry pier", "at": [-32.6, -7]},
-    {"town": "landing", "name": "Ferry clock", "at": [-25, -12.2]},
-    {"town": "landing", "name": "Timetable", "at": [-17, -14.3]},
-    {"town": "square", "name": "Days board", "at": [-10, -15.6]},
-    {"town": "square", "name": "Boat log", "at": [-3, -16.1]},
-    {"town": "square", "name": "Carriage stand", "at": [6.2, 1]},
+    {"town": "landing", "name": "Landing", "at": [-32.6, -7]},
+    {"town": "landing", "name": "Boatman's family", "at": [-25, -12.2]},
+    {"town": "landing", "name": "Waiting shelter", "at": [-17, -14.3]},
+    {"town": "square", "name": "Boatmen's square", "at": [-10, -15.6]},
+    {"town": "square", "name": "Umbrella maker", "at": [-3, -16.1]},
+    {"town": "square", "name": "Boat shed", "at": [6.2, 1]},
     {"town": "riverside", "name": "River road", "at": [15, 5]},
     {"town": "riverside", "name": "Ticket booth", "at": [26.4, -7.5]},
-    {"town": "riverside", "name": "Lost and found", "at": [32.4, -11.8]}
+    {"town": "riverside", "name": "Jetty", "at": [32.4, -11.8]}
   ],
-  "exit": {"name": "To Inari Shrine Town", "next": "Inari Shrine Town", "at": [35.85, -20.4]},
+  "exit": {"name": "To Hot Spring Town", "next": "Hot Spring Town", "at": [35.85, -20.4]},
   "weather": "rain",
   "mood": {"sky": "#cdd8dc", "fog": "#d2dbdb", "fogNear": 34, "fogFar": 112, "sun": "#eef1ee", "sunIntensity": 1.5,
            "hemiSky": "#eef4f6", "hemiGround": "#7d9872", "hemiIntensity": 1.38, "exposure": 1.07,

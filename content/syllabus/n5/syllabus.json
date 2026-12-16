@@ -2430,21 +2430,21 @@
   {
    "seq": 19,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 1,
-   "sceneEn": "Ferry pier",
-   "sceneJa": "渡し場の桟橋",
+   "sceneEn": "Signpost",
+   "sceneJa": "町の入口の道しるべ",
    "canDo": "Say where you go and where you don't go",
    "items": [
     {
      "kind": "word",
-     "code": "V0715",
-     "label": "船",
-     "reading": "ふね",
+     "code": "V0393",
+     "label": "電車",
+     "reading": "でんしゃ",
      "tier": "use",
-     "meaning": "boat; ship",
+     "meaning": "electric train",
      "pos": "noun"
     },
     {
@@ -2502,6 +2502,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0716",
+     "label": "神社",
+     "reading": "じんじゃ",
+     "tier": "use",
+     "meaning": "shrine",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G18",
      "label": "〜ません",
@@ -2518,12 +2527,12 @@
   {
    "seq": 20,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 2,
-   "sceneEn": "Ferry clock",
-   "sceneJa": "渡し場の時計",
+   "sceneEn": "Approach clock",
+   "sceneJa": "参道の時計",
    "canDo": "Tell the time",
    "items": [
     {
@@ -2618,12 +2627,12 @@
   {
    "seq": 21,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 3,
    "sceneEn": "Timetable",
-   "sceneJa": "時刻表",
+   "sceneJa": "参道の時刻表",
    "canDo": "Say when something is open and how long it takes",
    "items": [
     {
@@ -2673,12 +2682,12 @@
   {
    "seq": 22,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 4,
    "sceneEn": "Days board",
-   "sceneJa": "曜日の板",
+   "sceneJa": "社務所の曜日の札",
    "canDo": "Say the days of the week",
    "items": [
     {
@@ -2764,12 +2773,12 @@
   {
    "seq": 23,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 5,
-   "sceneEn": "Boat log",
-   "sceneJa": "船の日誌",
+   "sceneEn": "Fox's diary",
+   "sceneJa": "狐の日記",
    "canDo": "Talk about yesterday, today and tomorrow",
    "items": [
     {
@@ -2891,21 +2900,21 @@
   {
    "seq": 24,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 6,
-   "sceneEn": "Carriage stand",
-   "sceneJa": "乗り物の乗り場",
+   "sceneEn": "Rickshaw stand",
+   "sceneJa": "人力車の乗り場",
    "canDo": "Say how you travel",
    "items": [
     {
      "kind": "word",
-     "code": "V0393",
-     "label": "電車",
-     "reading": "でんしゃ",
+     "code": "V0715",
+     "label": "船",
+     "reading": "ふね",
      "tier": "use",
-     "meaning": "electric train",
+     "meaning": "boat; ship",
      "pos": "noun"
     },
     {
@@ -3015,12 +3024,12 @@
   {
    "seq": 25,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 7,
-   "sceneEn": "River road",
-   "sceneJa": "川沿いの道",
+   "sceneEn": "Torii path",
+   "sceneJa": "千本鳥居の道",
    "canDo": "Give simple directions",
    "items": [
     {
@@ -3151,12 +3160,12 @@
   {
    "seq": 26,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 8,
-   "sceneEn": "Ticket booth",
-   "sceneJa": "切符売り場",
+   "sceneEn": "Ticket window",
+   "sceneJa": "駅の切符売り場",
    "canDo": "Buy a ticket and say how many people",
    "items": [
     {
@@ -3251,12 +3260,12 @@
   {
    "seq": 27,
    "town": 3,
-   "townJa": "渡し場",
-   "townEn": "The Ferry Landing",
-   "map": "n5-ferry",
+   "townJa": "稲荷の門前町",
+   "townEn": "Inari Shrine Town",
+   "map": "n5-shrine",
    "number": 9,
    "sceneEn": "Lost and found",
-   "sceneJa": "落とし物の小屋",
+   "sceneJa": "駅の落とし物係",
    "canDo": "Say where things and people are",
    "items": [
     {
@@ -3426,9 +3435,9 @@
   {
    "seq": 28,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 1,
    "sceneEn": "Morning well",
    "sceneJa": "朝の井戸",
@@ -3529,12 +3538,12 @@
   {
    "seq": 29,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 2,
-   "sceneEn": "Shrine office",
-   "sceneJa": "社務所",
+   "sceneEn": "Tea factory",
+   "sceneJa": "製茶場",
    "canDo": "Talk about work and rest",
    "items": [
     {
@@ -3683,12 +3692,12 @@
   {
    "seq": 30,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 3,
-   "sceneEn": "Evening lanterns",
-   "sceneJa": "夕方の灯籠",
+   "sceneEn": "Farmhouse evening",
+   "sceneJa": "農家の夕方",
    "canDo": "Talk about your day until bedtime",
    "items": [
     {
@@ -3801,12 +3810,12 @@
   {
    "seq": 31,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 4,
-   "sceneEn": "Shrine gate",
-   "sceneJa": "鳥居の前",
+   "sceneEn": "Hill path",
+   "sceneJa": "丘の小道",
    "canDo": "Invite someone and accept",
    "items": [
     {
@@ -3843,15 +3852,6 @@
      "reading": "こうえん",
      "tier": "use",
      "meaning": "Park",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0716",
-     "label": "神社",
-     "reading": "じんじゃ",
-     "tier": "use",
-     "meaning": "shrine",
      "pos": "noun"
     },
     {
@@ -3907,12 +3907,12 @@
   {
    "seq": 32,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 5,
-   "sceneEn": "Fox's errands",
-   "sceneJa": "狐のお使い",
+   "sceneEn": "Tea shop errands",
+   "sceneJa": "茶屋のお使い",
    "canDo": "Offer to help",
    "items": [
     {
@@ -3998,12 +3998,12 @@
   {
    "seq": 33,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 6,
-   "sceneEn": "Wishing board",
-   "sceneJa": "絵馬の板",
+   "sceneEn": "Lookout bench",
+   "sceneJa": "見晴らしの縁台",
    "canDo": "Say what you want and want to do",
    "items": [
     {
@@ -4077,12 +4077,12 @@
   {
    "seq": 34,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 7,
-   "sceneEn": "Study hall",
-   "sceneJa": "学びの堂",
+   "sceneEn": "Village school",
+   "sceneJa": "里の寺子屋",
    "canDo": "Say where you go to do things",
    "items": [
     {
@@ -4276,12 +4276,12 @@
   {
    "seq": 35,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 8,
-   "sceneEn": "Shrine steps",
-   "sceneJa": "石段",
+   "sceneEn": "Post office",
+   "sceneJa": "里の郵便局",
    "canDo": "Say how often you do things",
    "items": [
     {
@@ -4451,12 +4451,12 @@
   {
    "seq": 36,
    "town": 4,
-   "townJa": "稲荷の門前町",
-   "townEn": "Inari Shrine Town",
-   "map": "n5-shrine",
+   "townJa": "茶畑の里",
+   "townEn": "Tea Hill Village",
+   "map": "n5-tea",
    "number": 9,
-   "sceneEn": "Fortune stand",
-   "sceneJa": "おみくじ",
+   "sceneEn": "Tasting room",
+   "sceneJa": "利き茶の部屋",
    "canDo": "Ask when, why and how",
    "items": [
     {
@@ -4524,12 +4524,12 @@
   {
    "seq": 37,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 1,
-   "sceneEn": "Tea fields",
-   "sceneJa": "茶畑",
+   "sceneEn": "Evening sky",
+   "sceneJa": "夕暮れの空",
    "canDo": "Talk about the weather",
    "items": [
     {
@@ -4660,14 +4660,32 @@
   {
    "seq": 38,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 2,
-   "sceneEn": "Four seasons hut",
-   "sceneJa": "四季の小屋",
+   "sceneEn": "Lanterns of the seasons",
+   "sceneJa": "四季の灯籠",
    "canDo": "Talk about the seasons and how it was",
    "items": [
+    {
+     "kind": "word",
+     "code": "V0718",
+     "label": "祭り",
+     "reading": "まつり",
+     "tier": "use",
+     "meaning": "festival",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0719",
+     "label": "花火",
+     "reading": "はなび",
+     "tier": "use",
+     "meaning": "fireworks",
+     "pos": "noun"
+    },
     {
      "kind": "word",
      "code": "V0480",
@@ -4769,12 +4787,12 @@
   {
    "seq": 39,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 3,
-   "sceneEn": "Dye house",
-   "sceneJa": "染め物の家",
+   "sceneEn": "Lantern stall",
+   "sceneJa": "提灯の屋台",
    "canDo": "Say colours",
    "items": [
     {
@@ -4899,12 +4917,12 @@
   {
    "seq": 40,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 4,
-   "sceneEn": "Village square",
-   "sceneJa": "里の広場",
+   "sceneEn": "Festival street",
+   "sceneJa": "祭りの通り",
    "canDo": "Describe places with na-adjectives",
    "items": [
     {
@@ -5014,12 +5032,12 @@
   {
    "seq": 41,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 5,
-   "sceneEn": "Tea master's room",
-   "sceneJa": "茶師の部屋",
+   "sceneEn": "Mask stall",
+   "sceneJa": "お面の屋台",
    "canDo": "Say what something is not like",
    "items": [
     {
@@ -5177,12 +5195,12 @@
   {
    "seq": 42,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 6,
-   "sceneEn": "Tea picking",
-   "sceneJa": "茶摘み",
+   "sceneEn": "Drum stage",
+   "sceneJa": "太鼓の舞台",
    "canDo": "Say what someone is good or bad at",
    "items": [
     {
@@ -5286,12 +5304,12 @@
   {
    "seq": 43,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 7,
-   "sceneEn": "Reading room",
-   "sceneJa": "読み物の部屋",
+   "sceneEn": "Riddle lanterns",
+   "sceneJa": "謎かけの灯籠",
    "canDo": "Say how much you understand",
    "items": [
     {
@@ -5419,12 +5437,12 @@
   {
    "seq": 44,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 8,
-   "sceneEn": "Hilltop view",
-   "sceneJa": "丘の上の眺め",
+   "sceneEn": "Fireworks hill",
+   "sceneJa": "花火の丘",
    "canDo": "Compare two things and pick the best",
    "items": [
     {
@@ -5498,12 +5516,12 @@
   {
    "seq": 45,
    "town": 5,
-   "townJa": "茶畑の里",
-   "townEn": "Tea Hill Village",
-   "map": "n5-tea",
+   "townJa": "夜祭りの町",
+   "townEn": "Night Festival",
+   "map": "n5-festival",
    "number": 9,
-   "sceneEn": "Farewell tea",
-   "sceneJa": "別れの茶会",
+   "sceneEn": "Festival's end",
+   "sceneJa": "祭りの終わり",
    "canDo": "Give reasons and say but",
    "items": [
     {
@@ -5613,32 +5631,14 @@
   {
    "seq": 46,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 1,
-   "sceneEn": "Festival gate",
-   "sceneJa": "祭りの入口",
+   "sceneEn": "Landing",
+   "sceneJa": "渡し場の乗り場",
    "canDo": "Ask someone to do something",
    "items": [
-    {
-     "kind": "word",
-     "code": "V0718",
-     "label": "祭り",
-     "reading": "まつり",
-     "tier": "use",
-     "meaning": "festival",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0719",
-     "label": "花火",
-     "reading": "はなび",
-     "tier": "use",
-     "meaning": "fireworks",
-     "pos": "noun"
-    },
     {
      "kind": "word",
      "code": "V0542",
@@ -5701,12 +5701,12 @@
   {
    "seq": 47,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 2,
-   "sceneEn": "Family stall",
-   "sceneJa": "家族の屋台",
+   "sceneEn": "Boatman's family",
+   "sceneJa": "船頭の家族",
    "canDo": "Talk about your family",
    "items": [
     {
@@ -5801,12 +5801,12 @@
   {
    "seq": 48,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 3,
-   "sceneEn": "Grandparents' bench",
-   "sceneJa": "祖父母の縁台",
+   "sceneEn": "Waiting shelter",
+   "sceneJa": "待合の小屋",
    "canDo": "Talk about relatives and children",
    "items": [
     {
@@ -5886,12 +5886,12 @@
   {
    "seq": 49,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 4,
-   "sceneEn": "Crowd",
-   "sceneJa": "人ごみ",
+   "sceneEn": "Boatmen's square",
+   "sceneJa": "船頭の広場",
    "canDo": "Describe people",
    "items": [
     {
@@ -6022,12 +6022,12 @@
   {
    "seq": 50,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 5,
-   "sceneEn": "Costume stall",
-   "sceneJa": "着物の店",
+   "sceneEn": "Umbrella maker",
+   "sceneJa": "番傘屋",
    "canDo": "Talk about what people wear",
    "items": [
     {
@@ -6242,12 +6242,12 @@
   {
    "seq": 51,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 6,
-   "sceneEn": "Game stalls",
-   "sceneJa": "遊びの屋台",
+   "sceneEn": "Boat shed",
+   "sceneJa": "船小屋",
    "canDo": "Say what you do one after another",
    "items": [
     {
@@ -6342,12 +6342,12 @@
   {
    "seq": 52,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 7,
-   "sceneEn": "Dance stage",
-   "sceneJa": "踊りの舞台",
+   "sceneEn": "River road",
+   "sceneJa": "川沿いの道",
    "canDo": "Say what you do after something",
    "items": [
     {
@@ -6415,12 +6415,12 @@
   {
    "seq": 53,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 8,
-   "sceneEn": "Calendar shrine",
-   "sceneJa": "暦の祠",
+   "sceneEn": "Ticket booth",
+   "sceneJa": "切符売り場",
    "canDo": "Say dates (1st to 10th)",
    "items": [
     {
@@ -6527,12 +6527,12 @@
   {
    "seq": 54,
    "town": 6,
-   "townJa": "夜祭りの町",
-   "townEn": "Night Festival",
-   "map": "n5-festival",
+   "townJa": "梅雨の渡し場",
+   "townEn": "The Ferry Landing",
+   "map": "n5-ferry",
    "number": 9,
-   "sceneEn": "Birthday lantern",
-   "sceneJa": "誕生日の提灯",
+   "sceneEn": "Jetty",
+   "sceneJa": "桟橋の先",
    "canDo": "Say birthdays and when things happen",
    "items": [
     {

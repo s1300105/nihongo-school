@@ -1,12 +1,13 @@
 {
   "words": {
-    "船": ["boat", "あれは船です。", "That over there is a boat."],
+    "電車": ["train", "あれは電車です。", "That over there is a train."],
     "行く": ["to go", "どこに行きますか。", "Where are you going?"],
     "来る": ["to come", "たぬきさんも来ます。", "Tanuki is coming too."],
     "帰る": ["to go back, to go home", "たぬきさんは店に帰ります。", "Tanuki goes back to the shop."],
     "駅": ["station", "駅はどこですか。", "Where is the station?"],
     "町": ["town", "あの町は大きいですね。", "That town over there is big, isn't it?"],
-    "村": ["village", "かっぱさんは村に帰ります。", "Kappa goes back to the village."]
+    "村": ["village", "かっぱさんは村に帰ります。", "Kappa goes back to the village."],
+    "神社": ["shrine", "神社はあそこです。", "The shrine is over there."]
   },
   "grammar": {
     "G22": {
@@ -20,13 +21,13 @@
     }
   },
   "sentences": [
-    ["船は町に行きます。", "The boat goes to the town.", ["船は町へ行きます。"]],
-    ["この船は町へ行きますか。", "Does this boat go to the town?", ["この船は町に行きますか。"]],
-    ["船は村に行きません。", "The boat doesn't go to the village.", ["船は村へ行きません。"]],
-    ["あの船は大きいですね。", "That boat over there is big, isn't it?"],
-    ["あれは船ですか。", "Is that over there a boat?"],
-    ["私は船が大好きです。", "I love boats."],
-    ["船は好きですか。", "Do you like boats?"],
+    ["電車は町に行きます。", "The train goes to the town.", ["電車は町へ行きます。"]],
+    ["この電車は町へ行きますか。", "Does this train go to the town?", ["この電車は町に行きますか。"]],
+    ["電車は村に行きません。", "The train doesn't go to the village.", ["電車は村へ行きません。"]],
+    ["あの電車は小さいですね。", "That train over there is small, isn't it?"],
+    ["あれは電車ですか。", "Is that over there a train?"],
+    ["私は電車が大好きです。", "I love trains."],
+    ["電車は好きですか。", "Do you like trains?"],
     ["どこに行きますか。", "Where are you going?", ["どこへ行きますか。"]],
     ["町に行きます。", "I'm going to the town.", ["町へ行きます。"]],
     ["私も町へ行きます。", "I'm going to the town too.", ["私も町に行きます。"]],
@@ -46,6 +47,10 @@
     ["私は村に帰りません。", "I'm not going back to the village.", ["私は村へ帰りません。"]],
     ["たぬきさんは店に帰ります。", "Tanuki goes back to the shop.", ["たぬきさんは店へ帰ります。"]],
     ["きつねさんは村に帰りますか。", "Is Kitsune going back to the village?", ["きつねさんは村へ帰りますか。"]],
+    ["神社に行きます。", "I'm going to the shrine.", ["神社へ行きます。"]],
+    ["きつねさんは神社に帰ります。", "Kitsune goes back to the shrine.", ["きつねさんは神社へ帰ります。"]],
+    ["あれは神社ですか。", "Is that over there a shrine?"],
+    ["この町の神社は大きいですね。", "The shrine in this town is big, isn't it?"],
     ["駅はどこですか。", "Where is the station?"],
     ["駅はあそこです。", "The station is over there."],
     ["あれは駅ですか。", "Is that over there the station?"],
@@ -53,7 +58,7 @@
     ["町の店は高いですか。", "Are the shops in the town expensive?"],
     ["この村は小さいです。", "This village is small."],
     ["村の水はおいしいですよ。", "The water in the village is delicious, you know."],
-    ["ここは町じゃないです。村です。", "This isn't a town. It's a village."],
+    ["ここは駅じゃないです。神社です。", "This isn't the station. It's the shrine."],
     ["町には行きません。村に帰ります。", "I'm not going to the town. I'm going back to the village.", ["町へは行きません。村へ帰ります。"]],
     ["友達はコーヒーを飲みません。", "My friend doesn't drink coffee."],
     ["私は肉を食べません。", "I don't eat meat."],
@@ -63,17 +68,17 @@
   ],
   "dialogue": [
     ["tanuki", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
-    ["you", "町に行きます。", "I'm going to the town."],
-    ["tanuki", "かっぱさんも町に行きますか。", "Are you going to the town too, Kappa?"],
+    ["you", "神社に行きます。", "I'm going to the shrine."],
+    ["tanuki", "かっぱさんも神社に行きますか。", "Are you going to the shrine too, Kappa?"],
     ["kappa", "はい、私も行きます。村には帰りません。", "Yes, I'm going too. I'm not going back to the village."],
-    ["you", "この船は町に行きますか。", "Does this boat go to the town?"],
-    ["tanuki", "はい、行きます。駅には行きませんよ。", "Yes, it does. It doesn't go to the station, you know."],
-    ["you", "ありがとうございます。", "Thank you."]
+    ["you", "たぬきさんも神社に行きますか。", "Are you going to the shrine too, Tanuki?"],
+    ["tanuki", "いいえ、私は行きません。駅に行きます。", "No, I'm not going. I'm going to the station."],
+    ["you", "そうですか。さようなら。", "I see. Goodbye."]
   ],
   "questions": [
-    ["Where are you going?", "To the town", "To the station", "Back to the village"],
-    ["Is Kappa going back to the village?", "No, he's going to the town too", "Yes, he's going back to the village", "No, he's going to the station"],
-    ["Does this boat go to the station?", "No, only to the town", "Yes, to the station", "Yes, to the station and the town"]
+    ["Where are you going?", "To the shrine", "To the station", "Back to the village"],
+    ["Is Kappa going back to the village?", "No, he's going to the shrine too", "Yes, he's going back to the village", "No, he's going to the station"],
+    ["Where is Tanuki going?", "To the station", "To the shrine", "Back to the shop"]
   ],
   "homework": [
     ["町[を]行きます。", "に", "の", "I'm going to the town.", "pair: に:to / を"],
@@ -85,14 +90,14 @@
     ["I'm not going to the station.", "駅には[行きます]。", "行きません", "来ません", "The teacher wrote “not going”, so it is 行きません; 行きます means you are going."],
     ["Tanuki is going back to the shop.", "たぬきさんは店に[行きます]。", "帰ります", "来ます", "pair: 帰ります / 行きます"],
     ["Is Tanuki coming too?", "たぬきさん[は]来ますか。", "も", "を", "pair: も / は"],
-    ["The boat doesn't go to the village.", "船は[町]に行きません。", "村", "駅", "The teacher wrote “village”, so it is 村; 町 is a town."]
+    ["The train doesn't go to the village.", "電車は[町]に行きません。", "村", "駅", "The teacher wrote “village”, so it is 村; 町 is a town."]
   ],
   "essay": [
-    {"title": "To the town, not to the station", "lines": [
-      ["私は町に行きます。", "I'm going to the town."],
-      ["船は町に行きます。", "The boat goes to the town."],
+    {"title": "To the shrine, not to the station", "lines": [
+      ["私は神社に行きます。", "I'm going to the shrine."],
+      ["村にも行きます。", "I'm going to the village too."],
       ["駅には[行きます]。", "行きません", "帰ります", "I'm not going to the station.", "The title says Kappa is not going to the station, so it is 行きません."],
-      ["友達も町に行きます。", "My friend is going to the town too."]
+      ["友達も神社に行きます。", "My friend is going to the shrine too."]
     ]},
     {"title": "Tanuki goes back to the shop", "lines": [
       ["たぬきさんは店の人です。", "Tanuki is a shopkeeper."],

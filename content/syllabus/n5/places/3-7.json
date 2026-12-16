@@ -8,7 +8,7 @@
     "角": ["corner (of a street)", "角を右に曲がります。", "You turn right at the corner."],
     "橋": ["bridge", "橋を渡ります。", "We cross the bridge."],
     "渡る": ["to cross, to go across", "道を渡ります。", "I cross the road."],
-    "向こう": ["the other side, the far side", "町は向こうです。", "The town is on the other side."],
+    "向こう": ["the other side, the far side", "駅は向こうです。", "The station is on the other side."],
     "交差点": ["crossroads, intersection", "交差点を左に曲がります。", "You turn left at the intersection."],
     "交番": ["police box (a small police station)", "交番はどこですか。", "Where is the police box?"],
     "おまわりさん": ["police officer (friendly word)", "おまわりさん、駅はどこですか。", "Officer, where is the station?"],
@@ -16,7 +16,7 @@
   },
   "grammar": {
     "G82": {
-      "explain": "With verbs of moving, を marks the place you cross, go along or leave: 橋を渡ります (cross the bridge), 道を歩きます (walk along the road), 船を降ります (get off the boat). It is the place your path goes through, not a thing you eat or buy. The place you go to still takes に: 駅に行きます.",
+      "explain": "With verbs of moving, を marks the place you cross, go along or leave: 橋を渡ります (cross the bridge), 道を歩きます (walk along the road), 電車を降ります (get off the train). It is the place your path goes through, not a thing you eat or buy. The place you go to still takes に: 駅に行きます.",
       "examples": [["小さい橋を渡ります。", "We cross a small bridge."], ["毎日この道を歩きます。", "I walk along this road every day."]]
     }
   },
@@ -44,17 +44,17 @@
     ["きつねさんは角を左に曲がりました。", "Kitsune turned left at the corner."],
     ["交番は角ですか。", "Is the police box on the corner?"],
     ["小さい橋を渡ります。", "We cross a small bridge."],
-    ["この橋は大きいですね。", "This bridge is big, isn't it?"],
+    ["この橋は小さいですね。", "This bridge is small, isn't it?"],
     ["橋はどこですか。", "Where is the bridge?"],
     ["かっぱさんは橋を渡りました。", "Kappa crossed the bridge."],
     ["先生は橋を渡りませんでした。", "The teacher didn't cross the bridge."],
     ["自転車で橋を渡ります。", "I cross the bridge by bicycle."],
     ["交差点を渡ります。", "We go across the intersection."],
     ["橋の向こうは駅です。", "The station is on the other side of the bridge."],
-    ["船で向こうに行きます。", "We go to the other side by boat."],
-    ["向こうまで三十分かかります。", "It takes 30 minutes to the other side."],
-    ["きつねさんは日曜日に向こうに行きました。", "Kitsune went to the other side on Sunday."],
-    ["向こうの町は大きいですか。", "Is the town on the other side big?"],
+    ["神社から駅まで、橋を渡ります。", "From the shrine to the station, you cross a bridge."],
+    ["橋の向こうまで五分かかります。", "It takes five minutes to the other side of the bridge."],
+    ["きつねさんは日曜日に橋の向こうの駅に行きました。", "Kitsune went to the station on the other side of the bridge on Sunday."],
+    ["橋の向こうの駅は小さいですね。", "The station on the other side of the bridge is small, isn't it?"],
     ["交差点はあそこです。", "The intersection is over there."],
     ["交番は橋の向こうです。", "The police box is on the other side of the bridge."],
     ["おまわりさんは交番に帰りました。", "The police officer went back to the police box."],
@@ -64,18 +64,18 @@
     ["駅から橋まで歩きます。", "I walk from the station to the bridge."]
   ],
   "dialogue": [
-    ["you", "すみません、船はどこですか。", "Excuse me, where is the boat?"],
+    ["you", "すみません、駅はどこですか。", "Excuse me, where is the station?"],
     ["tanuki", "この道をまっすぐ行きます。", "You go straight along this road."],
     ["you", "まっすぐですね。", "Straight ahead, right?"],
     ["tanuki", "はい。交差点を左に曲がります。", "Yes. You turn left at the intersection."],
     ["you", "交差点を左ですね。橋を渡りますか。", "Left at the intersection, right? Do I cross the bridge?"],
-    ["tanuki", "はい、小さい橋を渡ります。船は橋の向こうですよ。", "Yes, you cross a small bridge. The boat is on the other side of the bridge, you know."],
+    ["tanuki", "はい、小さい橋を渡ります。駅は橋の向こうですよ。", "Yes, you cross a small bridge. The station is on the other side of the bridge, you know."],
     ["you", "ありがとうございます。", "Thank you."]
   ],
   "questions": [
-    ["What are you looking for?", "The boat", "The station", "The police box"],
+    ["What are you looking for?", "The station", "The train", "The police box"],
     ["Which way do you turn at the intersection?", "Left", "Right", "You don't turn; you go straight"],
-    ["Where is the boat?", "On the other side of the bridge", "On the corner", "At the station"]
+    ["Where is the station?", "On the other side of the bridge", "On the corner", "Next to the shrine"]
   ],
   "homework": [
     ["かっぱさんは橋[に]渡ります。", "を", "の", "Kappa crosses the bridge.", "pair: を:place / に:to"],
@@ -85,22 +85,22 @@
   "translate": [
     ["You turn left at the corner.", "角を[右]に曲がります。", "左", "まっすぐ", "The teacher wrote “left”, so it is 左; 右 is right."],
     ["We cross the bridge.", "[道]を渡ります。", "橋", "箸", "The teacher wrote “bridge”, so it is 橋; 道 is a road. 箸 (chopsticks) sounds like 橋 but is another word."],
-    ["The town is on the other side.", "[村]は向こうです。", "町", "駅", "The teacher wrote “town”, so it is 町; 村 is a village."],
+    ["The station is on the other side.", "[村]は向こうです。", "駅", "町", "The teacher wrote “station”, so it is 駅; 村 is a village."],
     ["I don't cross the road.", "道を[渡ります]。", "渡りません", "渡りました", "pair: ません / ます"]
   ],
   "essay": [
-    {"title": "Yesterday I walked to the boat", "lines": [
-      ["昨日、駅から船まで歩きました。", "Yesterday I walked from the station to the boat."],
+    {"title": "Yesterday I walked to the station", "lines": [
+      ["昨日、神社から駅まで歩きました。", "Yesterday I walked from the shrine to the station."],
       ["道をまっすぐ行きました。", "I went straight along the road."],
       ["角を左に[曲がります]。", "曲がりました", "曲がりません", "I turned left at the corner.", "The title says yesterday, and the other lines are in the past, so it is 曲がりました."],
       ["小さい橋を渡りました。", "I crossed a small bridge."],
-      ["船は橋の向こうでした。", "The boat was on the other side of the bridge."]
+      ["駅は橋の向こうでした。", "The station was on the other side of the bridge."]
     ]},
     {"title": "My way: left first, then right", "lines": [
       ["私は毎日この道を歩きます。", "I walk along this road every day."],
       ["交差点を左に曲がります。", "I turn left at the intersection."],
       ["角を[左]に曲がります。", "右", "まっすぐ", "I turn right at the corner.", "The title says left first, then right; the first turn is left, so the corner is 右."],
-      ["橋の向こうは村です。", "The village is on the other side of the bridge."]
+      ["橋の向こうは駅です。", "The station is on the other side of the bridge."]
     ]}
   ]
 }

@@ -213,6 +213,14 @@ M = {
     "kasa_white": lambda: mat("kasa_white", "#f3ead6", 0.55),
     "frog": lambda: mat("frog", "#6fb043", 0.5),
     "puddle": lambda: mat("puddle", "#93a6ae", 0.05),
+    "fuji": lambda: mat("fuji", "#9a7ccc", 0.8),
+    "fuji_pale": lambda: mat("fuji_pale", "#c6b3e8", 0.8),
+    "fox_white": lambda: mat("fox_white", "#f2ede3", 0.7),
+    "rail": lambda: mat("rail", "#76716b", 0.35),
+    "train_cream": lambda: mat("train_cream", "#ecdfc2", 0.6),
+    "train_green": lambda: mat("train_green", "#3d6b4c", 0.55),
+    "ema": lambda: mat("ema", "#e3c896", 0.8),
+    "tea": lambda: mat("tea", "#4d7d36", 0.85),
 }
 
 
@@ -3436,8 +3444,8 @@ def dress_ferry_town():
     landing a jetty with the ferry moored, a tall stone lantern, the clock and the boards of sailing times and
     days, warehouses and a tea house for those who wait; along the bank the boatmen's hut with boats pulled up;
     inland the carriage stand with its rickshaws; the river road over the creek, willows and the way-marker; the
-    ticket booth and the lost-and-found hut, and the jetty out to the ferry for Inari Shrine Town, whose torii
-    stands on the far bank."""
+    ticket booth and the boatman's hut at the jetty, and the jetty out to the ferry for Hot Spring Town, whose inn
+    and indigo banners stand on the far bank."""
     for c in CREEKS:  # a bridge where the road crosses a creek; keep the woods off the creeks
         near = [dist_to(c["line"], x, z) for x, z in road]
         k = min(range(1, len(road) - 1), key=lambda i: near[i])
@@ -3463,39 +3471,39 @@ def dress_ferry_town():
     gx, gz = ax + px_ * 4.0 + math.cos(out) * 1.0, az + pz_ * 4.0 + math.sin(out) * 1.0
     gangi(gx, gz, facing(math.cos(out), math.sin(out)), w=3.2)
     OCC.append((gx, gz, 2.0))
-    cx, cz, cth = beside("Ferry clock", 2.6, -1)
+    cx, cz, cth = beside("Boatman's family", 2.6, -1)
     clock_post(cx, cz, cth)
     OCC.append((cx, cz, 0.9))
-    tx, tz, tth = beside("Timetable", 2.5, -1)
+    tx, tz, tth = beside("Waiting shelter", 2.5, -1)
     notice_board(tx, tz, tth, kind="times")
     OCC.append((tx, tz, 1.5))
     # Warehouses and a tea house behind the landing, facing the road.
-    for name, off, w in (("Ferry clock", 6.0, 3.0), ("Timetable", 6.2, 2.6)):
+    for name, off, w in (("Boatman's family", 6.0, 3.0), ("Waiting shelter", 6.2, 2.6)):
         hx, hz, hth = beside(name, off, 1)
         if free(hx, hz, 1.6, 2.6):
-            kura(hx, hz, hth, w=w, sign=name == "Ferry clock")
+            kura(hx, hz, hth, w=w, sign=name == "Boatman's family")
             OCC.append((hx, hz, 2.3))
-    hx, hz, hth = beside("Ferry pier", 5.2, -1)
+    hx, hz, hth = beside("Landing", 5.2, -1)
     if free(hx, hz, 1.8, 2.5):
         chaya(hx, hz, hth)
         OCC.append((hx, hz, 3.0))
         for k, lx in enumerate((-1.45, 1.45)):  # umbrellas left open by the door to drip
             bangasa(*local(hx, hz, hth, lx, 1.5), hth + 0.4 * k, KASA[k + 1], y=height(hx, hz) + 0.5, tilt=1.0)
-    for name, side in (("Ferry clock", 1), ("Timetable", 1), ("Days board", 1)):
+    for name, side in (("Boatman's family", 1), ("Waiting shelter", 1), ("Boatmen's square", 1)):
         x, z, th = beside(name, 1.7, side)
         toro(x + 1.2, z, 0.9)
         OCC.append((x + 1.2, z, 0.5))
 
     # The umbrella maker (before the houses take the room): a shop with umbrellas stood open out front, and
     # beside it the best open ground near the square for its yard of umbrellas drying between showers.
-    kx, kz, kth = beside("Boat log", 5.6, 1)
+    kx, kz, kth = beside("Umbrella maker", 5.6, 1)
     if free(kx, kz, 1.4, 3.0):
         machiya(kx, kz, kth, w=2.8, shop=True)
         OCC.append((kx, kz, 1.9))
         for k, lx in enumerate((-1.0, 0.0, 1.0)):
             bangasa(*local(kx, kz, kth, lx, 1.9), kth + 0.3 * (k - 1), KASA[k + 2], y=height(kx, kz) + 0.55, tilt=0.9)
     best = None
-    for name, sides in (("Days board", (1, -1)), ("Boat log", (1,)), ("Carriage stand", (1,))):  # (clear of the
+    for name, sides in (("Boatmen's square", (1, -1)), ("Umbrella maker", (1,)), ("Boat shed", (1,))):  # (clear of the
         for side in sides:  # boards, the boatmen's hut and the rickshaw shelter, placed below)
             for off in (5.5, 6.5, 7.5, 8.5):
                 yx, yz, yth = beside(name, off, side)
@@ -3529,10 +3537,10 @@ def dress_ferry_town():
             OCC.append((rx_, rz_, 0.9))
 
     # ---------------- Boatmen's square: the days board, the boatmen's hut with boats pulled up on the bank.
-    dx, dz, dth = beside("Days board", 2.4, -1)
+    dx, dz, dth = beside("Boatmen's square", 2.4, -1)
     notice_board(dx, dz, dth, w=2.2, kind="days")
     OCC.append((dx, dz, 1.4))
-    hx, hz, hth = beside("Boat log", 4.0, -1)
+    hx, hz, hth = beside("Umbrella maker", 4.0, -1)
     boatmen_hut(hx, hz, hth)
     OCC.append((hx, hz, 2.6))
     for k in range(3):
@@ -3542,10 +3550,10 @@ def dress_ferry_town():
             OCC.append((ux, uz, 1.3))
     for k in range(2):
         tawara_stack(*local(hx, hz, hth, 2.8 + k * 0.9, 1.6), hth)
-    lantern_line(beside("Days board", 2.0, 1)[:2], beside("Boat log", 2.0, 1)[:2], n=8, h=2.6)
+    lantern_line(beside("Boatmen's square", 2.0, 1)[:2], beside("Umbrella maker", 2.0, 1)[:2], n=8, h=2.6)
 
     # ---------------- The carriage stand: rickshaws in a row, a shelter, a cart and a well.
-    sx, sz, sth = beside("Carriage stand", 4.6, -1)
+    sx, sz, sth = beside("Boat shed", 4.6, -1)
     waiting_shelter(sx, sz, sth)
     OCC.append((sx, sz, 2.0))
     for k in range(3):
@@ -3555,11 +3563,11 @@ def dress_ferry_town():
     for lx in (-1.1, 0.0, 1.1):  # teru teru bozu under the shelter's eaves, asking for fine weather
         teruteru(*local(sx, sz, sth, lx, 0.82), height(sx, sz) + 1.95)
     bangasa(*local(sx, sz, sth, 1.2, -0.25), sth, "kasa_indigo", y=height(sx, sz) + 0.75, tilt=1.2)
-    cx, cz, cth = beside("Carriage stand", 3.4, 1)
+    cx, cz, cth = beside("Boat shed", 3.4, 1)
     if free(cx, cz, 1.0, 1.8):
         cart(cx, cz, cth + 0.4)
         OCC.append((cx, cz, 1.2))
-    wx, wz, _ = beside("Carriage stand", 7.5, 1)
+    wx, wz, _ = beside("Boat shed", 7.5, 1)
     if free(wx, wz, 0.6):
         well(wx, wz)
         OCC.append((wx, wz, 0.8))
@@ -3574,7 +3582,7 @@ def dress_ferry_town():
     OCC.append((bx, bz, 2.4))
     for lx in (-0.75, 0.75):
         teruteru(*local(bx, bz, bth, lx, 1.25), height(bx, bz) + 2.05)
-    lx, lz, lth = beside("Lost and found", 3.3, 1)
+    lx, lz, lth = beside("Jetty", 3.3, 1)
     lost_and_found(lx, lz, lth)
     OCC.append((lx, lz, 2.2))
     for k in range(2):
@@ -3607,7 +3615,7 @@ def dress_ferry_town():
     heron(hx + 0.4, hz, 0.8, y=-0.3)
 
     # ---------------- The river: willows, pines and reeds along the near bank, boats under sail, a ferry on its
-    # way over, and on the far bank the torii of Inari Shrine Town, its landing and a few houses.
+    # way over, and on the far bank Hot Spring Town's inn, its landing and a few houses.
     for k, (x, z, nx, nz) in enumerate(bank_line(1, 1.0)):
         if k % 7 == 0:
             tx, tz = x - nx * 2.6, z - nz * 2.6
@@ -3631,12 +3639,12 @@ def dress_ferry_town():
         i = rx(x_)
         hd = heading(river, i)
         heron(river[i][0] + math.sin(hd) * (RIVER_W - 0.6), river[i][1] - math.cos(hd) * (RIVER_W - 0.6), hd, y=-0.3)
-    # The far bank: Inari's landing and torii straight over from the jetty, a hokora and a few houses.
+    # The far bank: Hot Spring Town's landing straight over from the jetty, a big inn, a hokora and a few houses.
     (ax, az), (bx, bz) = PIERS[1]["line"]
     i = rx(bx)
     hd = heading(river, i)
     fx, fz = river[i][0] + math.sin(hd) * (RIVER_W + 2.6), river[i][1] - math.cos(hd) * (RIVER_W + 2.6)
-    torii(fx, fz, hd, s=1.5)
+    minka(fx, fz, facing(math.sin(hd), -math.cos(hd)) + math.pi, w=4.4, d=3.0)
     OCC.append((fx, fz, 2.6))
     for k, dx_ in enumerate((-5.5, 5.0, -10.5)):
         hx, hz = fx + math.cos(hd) * dx_, fz + math.sin(hd) * dx_ - 1.2
@@ -3647,11 +3655,11 @@ def dress_ferry_town():
         OCC.append((hx, hz, 2.0))
     gx, gz = river[i][0] + math.sin(hd) * (RIVER_W - 0.6), river[i][1] - math.cos(hd) * (RIVER_W - 0.6)
     gangi(gx, gz, facing(-math.sin(hd), math.cos(hd)), w=3.0, steps=4)
-    for k in range(5):  # red torii lanterns along the far bank
+    for k in range(5):  # the inns' indigo banners along the far bank
         lx_ = fx + math.cos(hd) * (k - 2) * 2.4
         lz_ = fz + math.sin(hd) * (k - 2) * 2.4 + 1.6
         if k != 2:
-            nobori(lx_, lz_, facing(math.sin(hd), -math.cos(hd)) + math.pi, "nobori_red")
+            nobori(lx_, lz_, facing(math.sin(hd), -math.cos(hd)) + math.pi, "nobori_indigo")
 
     # ---------------- Rice fields on the way in, a farmhouse and scarecrow; the woods round it all.
     for k, (cx, cz, w, d) in enumerate(((-28, 20, 7, 5), (-20, 22, 6, 5), (-28, 27, 7, 4.5), (-12, 21, 5, 4.5))):
@@ -3695,7 +3703,425 @@ def dress_ferry_town():
             OCC.append((x, z, 1.0))
 
 
-TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town, "ferry_town": dress_ferry_town}
+# ---------------- Inari Shrine Town (n5-shrine): wisteria, foxes, a thousand torii and the little station.
+def fuji_dana(x, z, th, w=3.6, d=2.6):
+    """A wisteria trellis: four posts and a lattice of poles, the vine's leaves on top and its long purple
+    clusters hanging down through it, low enough to walk under."""
+    y = height(x, z)
+    top = 2.35
+    for lx in (-w / 2, w / 2):
+        for lf in (-d / 2, d / 2):
+            cylinder("fuji_post", "timber", 0.07, top, (*local(x, z, th, lx, lf), y), segs=6, smooth=False)
+    for k in range(4):
+        lf = -d / 2 + k * d / 3
+        box("fuji_pole", "bamboo", (w + 0.4, 0.06, 0.06), (*local(x, z, th, 0, lf), y + top), th)
+    for k in range(4):
+        lx = -w / 2 + k * w / 3
+        box("fuji_pole", "bamboo", (0.06, d + 0.4, 0.06), (*local(x, z, th, lx, 0), y + top + 0.05), th)
+    for k in range(5):
+        blob("fuji_leaves", "leaf", 0.7, (*local(x, z, th, -w / 2 + k * w / 4, random.uniform(-0.3, 0.3)), y + top + 0.2),
+             sub=1, scale=(1.3, 1.6, 0.35))
+    for i in range(7):
+        for j in range(4):
+            lx = -w / 2 + 0.25 + i * (w - 0.5) / 6 + random.uniform(-0.12, 0.12)
+            lf = -d / 2 + 0.25 + j * (d - 0.5) / 3 + random.uniform(-0.12, 0.12)
+            ln = random.uniform(0.5, 0.95)
+            cylinder("fuji_cluster", "fuji" if (i + j) % 3 else "fuji_pale", 0.13, ln, (*local(x, z, th, lx, lf), y + top - ln),
+                     segs=6, r2=0.09)
+            blob("fuji_tip", "fuji_pale" if (i + j) % 3 else "fuji", 0.09, (*local(x, z, th, lx, lf), y + top - ln), sub=1,
+                 scale=(1, 1, 1.6))
+
+
+def fox_statue(x, z, th, s=1.0, key="fox_white"):
+    """A stone fox, the messenger of Inari, sitting on a pedestal with its red bib, tail curled up behind."""
+    y = height(x, z)
+    box("fox_pedestal", "stone", (0.62 * s, 0.62 * s, 0.75 * s), (x, z, y + 0.37 * s), th, bevel=0.03)
+    top = y + 0.75 * s
+    blob("fox_body", key, 0.24 * s, (*local(x, z, th, 0, -0.02 * s), top + 0.3 * s), sub=2, scale=(0.85, 0.9, 1.45))
+    hx, hz = local(x, z, th, 0, 0.06 * s)
+    blob("fox_head", key, 0.17 * s, (hx, hz, top + 0.72 * s), sub=2, scale=(0.9, 1.0, 0.95))
+    sx, sz = local(x, z, th, 0, 0.24 * s)
+    snout = cylinder("fox_snout", key, 0.08 * s, 0.2 * s, (sx, sz, top + 0.68 * s), segs=8, r2=0.02 * s)
+    snout.rotation_euler = (-math.pi / 2 + 0.25, 0, th)
+    for side in (-1, 1):
+        ex, ez = local(x, z, th, side * 0.09 * s, 0.03 * s)
+        cylinder("fox_ear", key, 0.06 * s, 0.17 * s, (ex, ez, top + 0.82 * s), segs=6, r2=0.005, smooth=False)
+        ix, iz = local(x, z, th, side * 0.09 * s, 0.07 * s)
+        cylinder("fox_ear_in", "torii", 0.03 * s, 0.1 * s, (ix, iz, top + 0.84 * s), segs=5, r2=0.004, smooth=False)
+    tx, tz = local(x, z, th, 0.12 * s, -0.26 * s)
+    blob("fox_tail", key, 0.13 * s, (tx, tz, top + 0.45 * s), sub=1, scale=(0.9, 0.9, 2.6))
+    blob("fox_tail_tip", key, 0.11 * s, (*local(x, z, th, 0.14 * s, -0.24 * s), top + 0.85 * s), sub=1)
+    cylinder("fox_bib", "torii", 0.2 * s, 0.14 * s, (*local(x, z, th, 0, 0.06 * s), top + 0.5 * s), segs=10, r2=0.13 * s)
+
+
+def ema_board(x, z, th, w=2.0):
+    """The wishing board: rows of small wooden plaques hung on a roofed rack."""
+    y = height(x, z)
+    for lx in (-w / 2, w / 2):
+        cylinder("ema_post", "timber", 0.06, 1.9, (*local(x, z, th, lx, 0), y), segs=6, smooth=False)
+    gable_roof("ema_roof", "tile", w + 0.1, 0.4, 0.25, (x, z, y + 1.9), th, overhang=0.15)
+    for row, hy in enumerate((1.6, 1.25, 0.9)):
+        box("ema_bar", "wood_dark", (w, 0.05, 0.05), (*local(x, z, th, 0, 0), y + hy + 0.12), th)
+        for k in range(7):
+            px, pz = local(x, z, th, -w / 2 + 0.17 + k * (w - 0.34) / 6 + (row % 2) * 0.08, 0.04)
+            box("ema", "ema", (0.17, 0.02, 0.12), (px, pz, y + hy), th + random.uniform(-0.15, 0.15))
+
+
+def diary_pavilion(x, z, th):
+    """A little open pavilion by the shrine where the fox keeps its diary: a desk with a big open book and a brush
+    stand, a cushion, a lantern."""
+    y = height(x, z)
+    box("pav_floor", "wood", (2.6, 2.2, 0.3), (x, z, y + 0.15), th)
+    for lx in (-1.2, 1.2):
+        for lf in (-1.0, 1.0):
+            cylinder("pav_post", "torii", 0.07, 2.1, (*local(x, z, th, lx, lf), y + 0.3), segs=8, smooth=False)
+    hip_roof("pav_roof", "copper", 2.6, 2.2, 0.9, (x, z, y + 2.35), th, overhang=0.45)
+    box("pav_desk", "wood_dark", (1.1, 0.55, 0.35), (*local(x, z, th, 0, 0.1), y + 0.48), th)
+    box("diary", "shoji", (0.56, 0.36, 0.05), (*local(x, z, th, 0, 0.12), y + 0.68), th)
+    box("diary_cover", "kohaku_red", (0.58, 0.38, 0.03), (*local(x, z, th, 0, 0.12), y + 0.65), th)
+    cylinder("brush", "black", 0.015, 0.26, (*local(x, z, th, 0.42, 0.12), y + 0.66), segs=5, smooth=False)
+    box("cushion", "indigo", (0.55, 0.55, 0.1), (*local(x, z, th, 0, -0.5), y + 0.35), th, bevel=0.03)
+    chochin_red(*local(x, z, th, 1.2, 1.0), y + 2.0, 1.0)
+
+
+def mask_stall(x, z, th):
+    """A stall of fox masks: white faces with red markings hung in rows on a board behind the counter."""
+    yatai(x, z, th, "nobori_white", "fruit_orange")
+    y = height(x, z)
+    for row, hy in enumerate((1.25, 1.55)):
+        for k in range(5):
+            px, pz = local(x, z, th, -0.7 + k * 0.35, -0.3)
+            blob("mask", "fox_white", 0.12, (px, pz, y + hy), sub=1, scale=(0.9, 0.4, 1.1))
+            for side in (-1, 1):
+                ex, ez = local(px, pz, th, side * 0.06, 0.02)
+                cylinder("mask_ear", "torii", 0.035, 0.09, (ex, ez, y + hy + 0.1), segs=5, r2=0.004, smooth=False)
+
+
+def station_house(x, z, th, w=5.2, d=2.8):
+    """The little country station: a wooden building with a plaster band and a tiled roof, the name board on
+    top, the ticket window with its counter facing the road, a bench and a clock under the eaves."""
+    y = height(x, z)
+    box("station_floor", "stone", (w + 0.8, d + 0.8, 0.25), (x, z, y + 0.12), th)
+    box("station", "board_fence", (w, d, 2.1), (x, z, y + 1.3), th, bevel=0.02)
+    box("station_band", "plaster", (w + 0.04, d + 0.04, 0.6), (x, z, y + 2.05), th)
+    hip_roof("station_roof", "tile", w, d, 1.0, (x, z, y + 2.35), th, overhang=0.6)
+    box("station_name", "kanban", (2.4, 0.08, 0.5), (*local(x, z, th, 0, d / 2 + 0.25), y + 2.75), th, bevel=0.02)
+    box("station_name_text", "black", (1.7, 0.09, 0.14), (*local(x, z, th, 0, d / 2 + 0.25), y + 2.75), th)
+    wx, wz = local(x, z, th, -1.1, d / 2 + 0.02)
+    box("ticket_window", "shoji", (1.2, 0.04, 0.6), (wx, wz, y + 1.4), th)
+    box("ticket_counter", "wood", (1.4, 0.35, 0.06), (*local(x, z, th, -1.1, d / 2 + 0.16), y + 1.05), th)
+    box("ticket_noren", "indigo", (1.3, 0.03, 0.3), (*local(x, z, th, -1.1, d / 2 + 0.08), y + 1.85), th)
+    box("station_door", "shoji", (1.2, 0.04, 1.6), (*local(x, z, th, 1.1, d / 2 + 0.02), y + 1.05), th)
+    box("station_bench", "wood", (1.6, 0.42, 0.42), (*local(x, z, th, 1.1, d / 2 + 0.65), y + 0.21), th)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.26, radius2=0.26, depth=0.05)
+    face = to_obj(bm, "station_clock", "shoji", smooth=True)
+    cx, cz = local(x, z, th, 0, d / 2 + 0.05)
+    place(face, cx, cz, y + 2.05, th)
+    face.rotation_euler = (math.pi / 2, 0, th)
+    chochin_red(*local(x, z, th, -2.4, d / 2 + 0.5), y + 1.9, 1.0)
+
+
+def rails(points, y=0.03):
+    """A single track along the points: sleepers across, two rails on them."""
+    for i in range(0, len(points) - 1, 3):
+        x, z = points[i]
+        hd = heading(points, i)
+        box("sleeper", "timber", (0.22, 1.5, 0.08), (x, z, height(x, z) + y), -hd)
+    for i in range(0, len(points) - 4, 4):
+        (ax, az), (bx, bz) = points[i], points[i + 4]
+        hd = math.atan2(bz - az, bx - ax)
+        ln = math.hypot(bx - ax, bz - az)
+        mx, mz = (ax + bx) / 2, (az + bz) / 2
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (-1, 1):
+            box("rail", "rail", (ln + 0.02, 0.06, 0.08), (mx + nx * side * 0.5, mz + nz * side * 0.5, height(mx, mz) + y + 0.08), -hd)
+
+
+def little_train(x, z, hd):
+    """The one-car country train that runs to Tea Hill Village: cream and green, windows all along, a lamp at
+    each end, standing on the track. hd: the way the track runs."""
+    y = height(x, z) + 0.15
+    box("train_under", "black", (6.0, 1.7, 0.4), (x, z, y + 0.35), -hd)
+    box("train_body", "train_cream", (6.4, 2.0, 1.4), (x, z, y + 1.25), -hd, bevel=0.06)
+    box("train_band", "train_green", (6.44, 2.04, 0.5), (x, z, y + 0.7), -hd, bevel=0.04)
+    box("train_roof", "stone_dark", (6.5, 2.1, 0.22), (x, z, y + 2.02), -hd, bevel=0.08)
+    nx, nz = -math.sin(hd), math.cos(hd)
+    cx, cz = math.cos(hd), math.sin(hd)
+    for side in (-1, 1):
+        for k in range(6):
+            wx, wz = x + cx * (-2.5 + k * 1.0) + nx * side * 1.01, z + cz * (-2.5 + k * 1.0) + nz * side * 1.01
+            box("train_window", "black", (0.7, 0.04, 0.55), (wx, wz, y + 1.45), -hd)
+        for k in (-2.2, -1.2, 1.2, 2.2):
+            px, pz = x + cx * k + nx * side * 0.78, z + cz * k + nz * side * 0.78
+            bm = bmesh.new()
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.3, radius2=0.3, depth=0.08)
+            wheel = to_obj(bm, "train_wheel", "black", smooth=True)
+            place(wheel, px, pz, y + 0.22, -hd)
+            wheel.rotation_euler = (math.pi / 2, 0, -hd)
+    for end in (-1, 1):
+        ex, ez = x + cx * end * 3.22, z + cz * end * 3.22
+        box("train_front_window", "black", (0.04, 1.4, 0.5), (ex, ez, y + 1.45), -hd)
+        blob("train_lamp", "toro_light", 0.1, (ex, ez, y + 1.95), sub=1)
+
+
+def tea_field(cx, cz, w, d, th=0.0):
+    """A small tea garden: rows of round-topped tea bushes, clipped low, with paths between (a first glimpse of
+    Tea Hill Village, the next town)."""
+    rows = int(d / 1.2)
+    for r in range(rows + 1):
+        lf = -d / 2 + r * d / max(rows, 1)
+        n = int(w / 0.75)
+        for k in range(n + 1):
+            lx = -w / 2 + k * w / n
+            x, z = local(cx, cz, th, lx, lf)
+            if dist_to(road, x, z) < 2.0 or water_dist(x, z) < RIVER_W + 1.0 or pond_dist(x, z) < 1.0 \
+                    or any(math.hypot(x - ox, z - oz) < orr + 0.3 for ox, oz, orr in OCC):
+                continue
+            blob("tea_bush", "tea", 0.45, (x, z, height(x, z) + 0.22), sub=1, scale=(1.0, 0.85, 0.75))
+        for k in range(0, n + 1, 2):
+            x, z = local(cx, cz, th, -w / 2 + k * w / n, lf)
+            OCC.append((x, z, 0.9))
+
+
+def dress_shrine_town():
+    """Inari Shrine Town, the third town: in past the way-marker into the approach street of shops, stone
+    lanterns, wisteria trellises and fox masks, with its clock and timetable; under the great torii up to the
+    shrine on its rise, the hall behind its vermilion fence, the fox statues, the shrine office with its days
+    board and the wishing board, the fox's diary pavilion; past the rickshaw stand and over the stream, up
+    through the tunnel of a thousand torii over the hill, and down to the little station, its ticket window,
+    the lost-and-found and the one-car train waiting at the platform for Tea Hill Village."""
+    bridges()
+    for bx_, bz_ in BRIDGE:
+        OCC.append((bx_, bz_, 2.4))
+
+    # ---------------- The way in: the way-marker, banners and lanterns at the start of the approach.
+    mx, mz, mth = beside("Signpost", 2.0, 1)
+    signpost(mx, mz, mth)
+    OCC.append((mx, mz, 0.9))
+    for side in (1, -1):
+        x, z, th = beside("Signpost", 2.4, side)
+        x, z = x - 3.0, z
+        toro(x, z, 1.25)
+        OCC.append((x, z, 0.6))
+        nobori(x + 1.0, z, th, "nobori_red")
+
+    # ---------------- The approach: the clock, the timetable, wisteria, the mask stall and the inari-zushi stall.
+    cx, cz, cth = beside("Approach clock", 2.6, -1)
+    clock_post(cx, cz, cth)
+    OCC.append((cx, cz, 0.9))
+    tx, tz, tth = beside("Timetable", 2.5, -1)
+    notice_board(tx, tz, tth, kind="times")
+    OCC.append((tx, tz, 1.4))
+    for name, off, side in (("Approach clock", 5.2, 1), ("Timetable", 5.0, 1), ("Signpost", 6.5, -1)):
+        x, z, th = beside(name, off, side)
+        if free(x, z, 1.8, 3.0):
+            fuji_dana(x, z, th)
+            OCC.append((x, z, 2.4))
+    sx, sz, sth = beside("Approach clock", 2.4, 1)
+    sx, sz = local(sx, sz, sth, 3.0, 0)
+    if free(sx, sz, 0.9, 1.4):
+        mask_stall(sx, sz, sth)
+        OCC.append((sx, sz, 1.1))
+    sx, sz, sth = beside("Timetable", 2.4, -1)
+    sx, sz = local(sx, sz, sth, -3.2, 0)
+    if free(sx, sz, 0.9, 1.4):
+        yatai(sx, sz, sth, "nobori_red", "fruit_orange")  # inari-zushi, the foxes' favourite
+        OCC.append((sx, sz, 1.1))
+    cx, cz, cth = beside("Timetable", 5.4, -1)
+    if free(cx, cz, 1.8, 3.0):
+        chaya(cx, cz, cth)
+        OCC.append((cx, cz, 3.0))
+    pts = street("approach", stalls=False)
+    for k, (x0, z0) in enumerate(pts[::26]):  # stone lanterns down both sides
+        i = pts.index((x0, z0))
+        hd = heading(pts, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (1, -1):
+            lx, lz = x0 + nx * side * 2.3, z0 + nz * side * 2.3
+            if free(lx, lz, 0.35, 1.9):
+                toro(lx, lz, 1.05)
+                OCC.append((lx, lz, 0.5))
+
+    # ---------------- The shrine: the great torii, the hall in its fence, foxes, office, wishing board, diary.
+    k = min(range(len(road)), key=lambda i: math.hypot(road[i][0] + 8.6, road[i][1] + 4.6))
+    torii(road[k][0], road[k][1], heading(road, k) + math.pi / 2, s=1.7)
+    OCC.append((road[k][0], road[k][1], 2.0))
+    for side in (-1, 1):  # foxes guarding the way up
+        hd = heading(road, k)
+        fx, fz = road[k][0] + math.cos(hd) * 1.6 - math.sin(hd) * side * 2.2, road[k][1] + math.sin(hd) * 1.6 + math.cos(hd) * side * 2.2
+        fox_statue(fx, fz, facing(-math.cos(hd), -math.sin(hd)), 1.1)
+        OCC.append((fx, fz, 0.6))
+    hx, hz, hth = 1.5, -23.0, facing(0, 1)
+    shrine_hall(hx, hz, hth, w=5.0, d=3.8)
+    OCC.append((hx, hz, 4.6))
+    tamagaki(hx, hz + 0.4, 10.5, 8.2, hth, gap=2.6)
+    for side in (-1, 1):
+        fx, fz = hx + side * 2.2, hz + 5.6
+        fox_statue(fx, fz, facing(-side * 0.3, 1), 1.0)
+        OCC.append((fx, fz, 0.6))
+        toro(hx + side * 3.6, hz + 5.4, 1.2)
+        OCC.append((hx + side * 3.6, hz + 5.4, 0.6))
+    sacred_tree(hx + 9.0, hz + 0.5)
+    OCC.append((hx + 9.0, hz + 0.5, 3.0))
+    ox, oz, oth = beside("Days board", 4.6, 1)
+    if free(ox, oz, 1.5, 3.0):
+        machiya(ox, oz, oth, w=3.2, shop=False)  # the shrine office
+        OCC.append((ox, oz, 2.0))
+    dx, dz, dth = beside("Days board", 2.2, 1)
+    notice_board(dx, dz, dth, w=2.2, kind="days")
+    OCC.append((dx, dz, 1.4))
+    ex, ez, eth = beside("Days board", 2.6, -1)
+    ema_board(ex, ez, eth)
+    OCC.append((ex, ez, 1.3))
+    px, pz, pth = beside("Fox's diary", 3.4, -1)
+    diary_pavilion(px, pz, pth)
+    OCC.append((px, pz, 2.0))
+    fox_statue(*local(px, pz, pth, 1.9, 0.9), pth, 0.8)
+    fx, fz, fth = beside("Fox's diary", 6.0, -1)
+    if free(fx, fz, 1.8, 3.0):
+        fuji_dana(fx, fz, fth, w=3.2, d=2.4)
+        OCC.append((fx, fz, 2.2))
+    for x, z in ((hx - 9.5, hz - 2), (hx - 12, hz + 3), (hx + 13, hz - 4), (hx + 4, hz - 6.5), (hx - 4, hz - 6.5)):
+        if free(x, z, 1.2, 2.0):
+            cedar(x, z, 1.5)
+            OCC.append((x, z, 1.4))
+
+    # ---------------- The rickshaw stand: a shelter, rickshaws in a row, a banner.
+    sx, sz, sth = beside("Rickshaw stand", 4.6, -1)
+    waiting_shelter(sx, sz, sth)
+    OCC.append((sx, sz, 2.0))
+    for k in range(3):
+        rx, rz = local(sx, sz, sth, -1.9 + k * 1.5, 1.3)
+        rickshaw(rx, rz, sth + math.pi / 2)
+        OCC.append((rx, rz, 0.9))
+    nobori(*local(sx, sz, sth, 2.3, 0.9), sth, "nobori_red")
+
+    # ---------------- Torii hill: a tunnel of a thousand torii over the hill, a little shrine and its foxes on top.
+    tunnel = [i for i in range(len(road)) if 20.5 <= road[i][0] <= 34.6 and road[i][1] < -11.5]
+    for i in tunnel[::4]:
+        x, z = road[i]
+        if all(math.hypot(x - bx_, z - bz_) > 3 for bx_, bz_ in BRIDGE):
+            torii(x, z, heading(road, i) + math.pi / 2, s=1.0)
+    for i in tunnel:
+        OCC.append((road[i][0], road[i][1], 1.4))
+    kx, kz, kth = beside("Torii path", 3.0, 1)
+    hokora(kx, kz, kth)
+    OCC.append((kx, kz, 0.9))
+    for side in (-1, 1):
+        fox_statue(*local(kx, kz, kth, side * 1.0, 0.5), kth, 0.6)
+
+    # ---------------- The station: the station house with its ticket window, the lost-and-found, the platform
+    # edge, the track and the train for Tea Hill Village.
+    sx, sz, sth = beside("Ticket window", 3.6, -1)
+    station_house(sx, sz, sth)
+    OCC.append((sx, sz, 3.0))
+    lx, lz, lth = beside("Lost and found", 3.3, -1)
+    if free(lx, lz, 1.2, 2.0):
+        lost_and_found(lx, lz, lth)
+        OCC.append((lx, lz, 2.2))
+    track = []
+    plat = []
+    for i in range(len(road)):
+        x, z = road[i]
+        if x < 38.0:
+            continue
+        hd = heading(road, i)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        track.append((x + nx * 3.4, z + nz * 3.4))
+        plat.append((x + nx * 2.1, z + nz * 2.1, hd))
+    rails(track)
+    for x, z in track[::3]:
+        OCC.append((x, z, 1.0))
+    for k in range(0, len(plat), 4):  # the platform's edge stones along the track
+        x, z, hd = plat[k]
+        box("platform_edge", "slab", (1.05, 0.5, 0.3), (x, z, height(x, z) + 0.1), -hd)
+    j = min(range(len(track)), key=lambda i: abs(track[i][0] - 47.0))
+    little_train(track[j][0], track[j][1], heading(track, j))
+    for k, name in enumerate(("Ticket window", "Lost and found")):
+        x, z, th = beside(name, 1.8, 1)
+        nobori(x, z, th, ("nobori_indigo", "nobori_white")[k])
+    fx, fz, fth = beside("Lost and found", 6.5, -1)
+    if free(fx, fz, 1.8, 3.0):
+        fuji_dana(fx, fz, fth)
+        OCC.append((fx, fz, 2.4))
+
+    # ---------------- The shrine pond below the town: lilies and lotus, irises, a stone lantern and a fox,
+    # cherry trees round it; town houses along the roads; fields, a farmhouse, and woods round it all.
+    pond = PONDS[0]
+    pond_life(pond, rocks=28, lilies=16, lotus=9, reeds=12, irises=9)
+    px, pz = pond["at"]
+    for a, item in ((0.9, "toro"), (2.2, "fox"), (4.1, "cherry"), (5.2, "cherry"), (3.2, "cherry"), (0.1, "maple")):
+        rr = pond_radius(a, pond) + 2.2
+        x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
+        if free(x, z, 0.8, 2.0):
+            if item == "toro":
+                toro(x, z, 1.2)
+            elif item == "fox":
+                fox_statue(x, z, facing(px - x, pz - z), 0.8)
+            else:
+                (cherry if item == "cherry" else maple)(x, z, random.uniform(1.0, 1.2))
+            OCC.append((x, z, 1.2))
+    houses = []
+    for k in range(0, len(road), 24):
+        x0, z0 = road[k]
+        if zone_at(x0, z0)[0] in ("shrine", "hill"):
+            continue
+        hd = heading(road, k)
+        nx, nz = -math.sin(hd), math.cos(hd)
+        for side in (1, -1):
+            for off in (5.2, 9.2):
+                bx, bz = x0 + nx * side * off, z0 + nz * side * off
+                if not free(bx, bz, 1.5, off - 1.7) or any(math.hypot(bx - hx_, bz - hz_) < 3.4 for hx_, hz_ in houses):
+                    continue
+                houses.append((bx, bz))
+                th = facing(-nx * side, -nz * side)
+                if (k // 24 + side) % 3 == 0:
+                    minka(bx, bz, th, w=3.0, d=2.3)
+                else:
+                    machiya(bx, bz, th, w=2.6, shop=off < 6)
+                OCC.append((bx, bz, 1.9))
+    for cx, cz, w, d, th in ((29, 18, 13, 8, 0.15), (7, 28, 10, 6, -0.1), (40, 22, 8, 6, 0.3)):
+        tea_field(cx, cz, w, d, th)
+    for x, z, th in ((22, 6, facing(0.3, -1)), (26.5, 4, facing(-0.2, -1)), (-14, 12, facing(0.5, -1)), (2, 6.5, facing(0, -1)),
+                     (-24, 14, facing(0.2, -1)), (10, 14, facing(-0.4, -1))):
+        if free(x, z, 1.7, 2.6):
+            minka(x, z, th, w=3.0, d=2.3)
+            OCC.append((x, z, 2.0))
+    for k, (cx, cz, w, d) in enumerate(((-30, 22, 7, 5), (-21, 23, 6, 5), (-38, 28, 6, 4.5), (-10, 27, 6, 4.5))):
+        if free(cx, cz, 2.5, 3.0):
+            veg_field(cx, cz, w, d, 0.05 * k) if k % 2 else paddy(cx, cz, w, d, 0.05 * k)
+            for a in range(int(w / 2) + 1):
+                for b_ in range(int(d / 2) + 1):
+                    OCC.append((cx - w / 2 + a * 2, cz - d / 2 + b_ * 2, 1.4))
+    if free(-40, 21, 2.0):
+        minka(-40, 21, facing(0.4, -1))
+        OCC.append((-40, 21, 3.0))
+    for k, (x, z) in enumerate(river[::10]):
+        for side in (-1, 1):
+            wx, wz = x + side * 3.0, z
+            if Z0 + 12 < wz < Z1 - 12 and free(wx, wz, 1.0, 2.6):
+                willow(wx, wz, random.uniform(0.95, 1.15))
+                OCC.append((wx, wz, 1.4))
+    rim_woods([cedar, pine, cedar, maple, bamboo, cedar], back=(1.3, 2.0))
+    scatter("hill", [cedar, bamboo, maple], 16, r=1.0)
+    scatter("fields", [bush, pine, persimmon], 10, r=1.0)
+    scatter("station", [cherry, bush, maple], 6, r=1.0)
+    for _ in range(90):
+        x, z = random.uniform(X0 + 6, X1 - 6), random.uniform(Z0 + 6, Z1 - 6)
+        if zone_at(x, z)[0] not in ("approach", "shrine") and free(x, z, 1.0):
+            r_ = random.random()
+            (pine if r_ < 0.25 else cherry if r_ < 0.45 else maple if r_ < 0.55 else bush)(x, z, random.uniform(0.9, 1.2))
+            OCC.append((x, z, 1.0))
+    for _ in range(6):
+        x, z = random.uniform(X0 + 10, X1 - 10), random.uniform(6, Z1 - 10)
+        if free(x, z, 2.0):
+            bamboo_grove(x, z)
+            OCC.append((x, z, 2.2))
+
+
+TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town, "ferry_town": dress_ferry_town,
+              "shrine_town": dress_shrine_town}
 
 build_ground()
 water()

@@ -8,7 +8,7 @@
   "grammar": {
     "G15": {
       "explain": "から means “from” and まで means “until” or “as far as”. They come right after a time or a place: 九時から五時まで (from 9:00 until 5:00), 町まで (as far as the town). A start time takes から: 九時から始まります.",
-      "examples": [["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."], ["船は午前九時から午後五時までです。", "The boats run from 9:00 a.m. to 5:00 p.m."]],
+      "examples": [["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."], ["電車は午前九時から午後五時までです。", "The trains run from 9:00 a.m. to 5:00 p.m."]],
       "lesson": 1
     }
   },
@@ -33,15 +33,15 @@
     ["三時ごろお茶を飲みます。", "I drink green tea around 3:00."],
     ["町まで三十分かかります。", "It takes 30 minutes to the town."],
     ["町まで何分かかりますか。", "How many minutes does it take to the town?"],
-    ["船は何分かかりますか。", "How many minutes does the boat take?"],
-    ["船は三十分かかります。", "The boat takes 30 minutes."],
+    ["電車は何分かかりますか。", "How many minutes does the train take?"],
+    ["電車は三十分かかります。", "The train takes 30 minutes."],
     ["時間はかかりますか。", "Does it take long?"],
     ["駅まで時間はかかりませんよ。", "It doesn't take long to the station, you know."],
-    ["船は九時からですか。", "Do the boats run from 9:00?"],
+    ["電車は九時からですか。", "Do the trains run from 9:00?"],
     ["はい、午前九時から午後五時までです。", "Yes, from 9:00 a.m. to 5:00 p.m."],
-    ["船は五時までです。", "The boats run until 5:00."],
-    ["船は五時までですか。", "Do the boats run until 5:00?"],
-    ["船は町まで行きます。", "The boat goes as far as the town."],
+    ["電車は五時までです。", "The trains run until 5:00."],
+    ["電車は五時までですか。", "Do the trains run until 5:00?"],
+    ["電車は町まで行きます。", "The train goes as far as the town."],
     ["店は何時から何時までですか。", "From what time to what time is the shop open?"],
     ["八百屋は十時から七時までです。", "The greengrocer is open from 10:00 to 7:00."],
     ["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."],
@@ -51,24 +51,24 @@
     ["たぬきさんの店は何時からですか。", "From what time is Tanuki's shop open?"]
   ],
   "dialogue": [
-    ["you", "すみません。船は何時から何時までですか。", "Excuse me. From what time to what time do the boats run?"],
+    ["you", "すみません。電車は何時から何時までですか。", "Excuse me. From what time to what time do the trains run?"],
     ["tanuki", "午前九時から午後五時までです。", "From 9:00 a.m. to 5:00 p.m."],
     ["you", "町まで何分かかりますか。", "How many minutes does it take to the town?"],
     ["tanuki", "三十分かかります。", "It takes 30 minutes."],
-    ["kappa", "今、十時半です。十一時の船ですね。", "It's 10:30 now. So it's the 11:00 boat, right?"],
+    ["kappa", "今、十時半です。十一時の電車ですね。", "It's 10:30 now. So it's the 11:00 train, right?"],
     ["you", "はい。十一時から十一時半までですね。", "Yes. From 11:00 to 11:30, right?"],
     ["tanuki", "はい、そうです。", "Yes, that's right."]
   ],
   "questions": [
     ["How long does it take to the town?", "30 minutes", "10 minutes", "An hour"],
-    ["Until what time do the boats run?", "5:00 p.m.", "9:00 a.m.", "11:30 a.m."],
+    ["Until what time do the trains run?", "5:00 p.m.", "9:00 a.m.", "11:30 a.m."],
     ["What time is it now?", "10:30", "11:00", "9:00"]
   ],
   "homework": [
     ["日本語の時間は九時[まで]始まります。", "から", "を", "Japanese class starts at 9:00.", "pair: から / まで"],
     ["町まで何分[かかるます]か。", "かかります", "かかりません", "How many minutes does it take to the town?", "かかる is a う-verb: る becomes り before ます, so かかります."],
-    ["船は町まで三十分[ごろ]かかります。", "", "を", "The boat takes 30 minutes to the town.", "ごろ goes with a time on the clock, like 三時ごろ; it is not for how long something takes."],
-    ["船は九時から五時[から]です。", "まで", "に", "The boats run from 9:00 to 5:00.", "pair: まで / から"]
+    ["電車は町まで三十分[ごろ]かかります。", "", "を", "The train takes 30 minutes to the town.", "ごろ goes with a time on the clock, like 三時ごろ; it is not for how long something takes."],
+    ["電車は九時から五時[から]です。", "まで", "に", "The trains run from 9:00 to 5:00.", "pair: まで / から"]
   ],
   "translate": [
     ["It takes 30 minutes to the town.", "町まで[三分]かかります。", "三十分", "三十時", "The teacher wrote 30 minutes, so it is 三十分; 三分 is 3 minutes."],
@@ -77,10 +77,10 @@
     ["Kitsune comes around 3:00.", "きつねさんは三時ごろ[帰ります]。", "来ます", "始まります", "pair: 来ます / 帰ります"]
   ],
   "essay": [
-    {"title": "Kappa takes the 11:00 boat", "lines": [
-      ["船は午前十一時です。", "The boat is at 11:00 a.m."],
+    {"title": "Kappa takes the 11:00 train", "lines": [
+      ["電車は午前十一時です。", "The train is at 11:00 a.m."],
       ["町まで三十分かかります。", "It takes 30 minutes to the town."],
-      ["十一時から[十二時]までです。", "十一時半", "十二時半", "It's from 11:00 to 11:30.", "The boat leaves at 11:00 and takes 30 minutes, so it is 十一時半 (11:30)."],
+      ["十一時から[十二時]までです。", "十一時半", "十二時半", "It's from 11:00 to 11:30.", "The train leaves at 11:00 and takes 30 minutes, so it is 十一時半 (11:30)."],
       ["町は大きいですよ。", "The town is big, you know."]
     ]},
     {"title": "Japanese class: 9:00 to 12:00", "lines": [
@@ -92,14 +92,14 @@
   ],
   "call": {
     "from": "tanuki",
-    "about": "Tanuki calls from the ferry pier about the boat time.",
+    "about": "Tanuki calls from the station about the train time.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。", "Hello, it's Tanuki."],
       ["you", "こんにちは、たぬきさん。", "Say hello to Tanuki.", ["もしもし、こんにちは。", "こんにちは。", "おはようございます、たぬきさん。", "おはようございます。"], ["おやすみなさい。", "いらっしゃいませ。"]],
       ["tanuki", "何時ごろ来ますか。", "Around what time are you coming?"],
       ["you", "十時半ごろ行きます。", "Say you'll be there around 10:30.", ["十時半ごろです。"], ["十時半ごろ帰ります。", "十一時半ごろ行きます。"]],
-      ["tanuki", "船は十一時ですよ。町まで三十分かかります。", "The boat is at 11:00, you know. It takes 30 minutes to the town."],
+      ["tanuki", "電車は十一時ですよ。町まで三十分かかります。", "The train is at 11:00, you know. It takes 30 minutes to the town."],
       ["you", "三十分ですね。", "Check: 30 minutes?", ["三十分ですか。"], ["三時ですね。", "十三分ですね。"]],
       ["tanuki", "はい。かっぱさんも来ますか。", "Yes. Is Kappa coming too?"],
       ["you", "はい、かっぱさんも行きます。", "Say yes, Kappa is coming too.", ["はい、行きます。"], ["いいえ、かっぱさんは行きません。", "はい、かっぱさんも帰ります。"]],

@@ -260,6 +260,21 @@ export function JourneyMap({
     // The road, and where each place and town is on it.
     const road = new THREE.CatmullRomCurve3(region.road.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
     const length = road.getLength();
+    // The road's height every metre or so, for how high the ground is where the map is dragged to: in a tall
+    // town (Tengu's Pass climbs some 24 m) the view keeps to the ground it looks at, not the kappa's height.
+    const ground = road.getSpacedPoints(Math.max(64, Math.round(length)));
+    const groundY = (x: number, z: number) => {
+      let best = Infinity;
+      let y = 0;
+      for (const p of ground) {
+        const d = (p.x - x) ** 2 + (p.z - z) ** 2;
+        if (d < best) {
+          best = d;
+          y = p.y;
+        }
+      }
+      return y;
+    };
     const placeAt = region.places.map((p) => road.getPointAt(p.t));
     const exitAt = region.exit ? road.getPointAt(region.exit.t) : null;
     const townAt = region.towns.map((t) => {
@@ -605,6 +620,7 @@ export function JourneyMap({
 
       // The camera follows the kappa from above and in front.
       const want = at.clone().add(pan);
+      if (pan.x !== 0 || pan.z !== 0) want.y = groundY(want.x, want.z);
       focus.lerp(want, 1 - Math.exp(-dt * 3));
       const eye = focus.clone().add(new THREE.Vector3(0, 19 * distance, 24 * distance));
       camera.position.lerp(eye, 1 - Math.exp(-dt * 3));

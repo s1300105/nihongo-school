@@ -16,6 +16,7 @@ zones, and the tiles with their bounds).
 """
 
 import json
+import os
 import math
 import random
 import sys
@@ -4122,6 +4123,13 @@ def dress_shrine_town():
 
 TOWN_DRESS = {"pond_town": dress_pond_town, "market_town": dress_market_town, "ferry_town": dress_ferry_town,
               "shrine_town": dress_shrine_town}
+
+# A town may keep its dressing in a file of its own, tools/world/towns/<dress>.py, run here with all of this
+# file's helpers at hand; it defines dress_<dress>().
+_TOWN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "towns", f"{DRESS}.py")
+if DRESS not in TOWN_DRESS and os.path.exists(_TOWN_FILE):
+    exec(compile(open(_TOWN_FILE, encoding="utf-8").read(), _TOWN_FILE, "exec"), globals())
+    TOWN_DRESS[DRESS] = globals()[f"dress_{DRESS}"]
 
 build_ground()
 water()

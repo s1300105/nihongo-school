@@ -124,10 +124,12 @@ function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaki
   return true;
 }
 
-// Whether Japanese is being read aloud now: the lesson moves on only once it has finished. Each reading takes a
-// turn (a newer one replaces it); a turn ends when its audio ends, fails or is replaced, and at the latest after
-// MAX_SPEAK_MS (so a stalled recording never holds the lesson).
+// Whether Japanese is being read aloud now. Each reading takes a turn (a newer one replaces it); a turn ends when
+// its audio ends, fails, is replaced or stopped, and at the latest after MAX_SPEAK_MS (so a stalled recording
+// never counts as speaking for long).
 let turn = 0;
+let current: HTMLAudioElement | null = null;
+let playing = 0; // (speakAll's runs: a newer one, or a stop, ends the last)
 let speakingNow = false;
 const listeners = new Set<() => void>();
 const MAX_SPEAK_MS = 15000;
@@ -148,6 +150,16 @@ function beginSpeaking(): () => void {
   };
 }
 export const isSpeaking = () => speakingNow;
+/** Stops whatever is being read aloud (a reading or a run of lines), as when the lesson moves on. */
+export function stopSpeaking() {
+  if (typeof window === "undefined") return;
+  ++playing;
+  current?.pause();
+  current = null;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  ++turn;
+  setSpeaking(false);
+}
 export function onSpeakingChange(l: () => void) {
   listeners.add(l);
   return () => {
@@ -157,7 +169,6 @@ export function onSpeakingChange(l: () => void) {
 
 const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const missing = new Set<string>(); // recordings that are not there: go straight to the browser's voice
-let current: HTMLAudioElement | null = null;
 
 /**
  * Reads Japanese aloud: the recording if there is one, else the browser's voice. `spoken` is what the browser
@@ -228,7 +239,6 @@ function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
   });
 }
 
-let playing = 0;
 /** Reads lines one after another, each in its voice, with a short pause between; a new call stops the last. */
 export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void): Promise<void> {
   const me = ++playing;

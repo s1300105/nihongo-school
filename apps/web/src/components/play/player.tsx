@@ -2,7 +2,7 @@
 
 import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider } from "@/components/word-card";
@@ -11,7 +11,7 @@ import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { RewardScreens } from "./reward";
-import { isSpeaking, onSpeakingChange, play, preloadSounds, setSound, soundOn } from "./sound";
+import { play, preloadSounds, setSound, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   BuildView,
@@ -134,10 +134,9 @@ export function Player({
     else setReward(out);
   }, [exercises, finish, first, skipped]);
 
-  // The lesson moves on only once the Japanese being read aloud has finished.
-  const speaking = useSyncExternalStore(onSpeakingChange, isSpeaking, () => false);
+  // The lesson moves on at once, even while Japanese is being read aloud: the reading stops there.
   const next = useCallback(() => {
-    if (isSpeaking()) return;
+    stopSpeaking();
     setChecked(false);
     setResult(null);
     setReady(false);
@@ -322,7 +321,7 @@ export function Player({
               </button>
             </div>
           ) : !graded || checked ? (
-            <button type="button" onClick={next} disabled={speaking} className={`${result && !result.right ? btn.red : btn.green} sm:w-48 disabled:opacity-60`} autoFocus>
+            <button type="button" onClick={next} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
               {result ? (
                 result.right ? (
                   <>

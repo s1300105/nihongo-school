@@ -7,8 +7,8 @@ import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { Hanamaru, PenCircle } from "./homework";
 import { useShow } from "./script";
-import { play, speak } from "./sound";
-import { optionClass, type Answer } from "./views";
+import { play } from "./sound";
+import { HearIt, optionClass, type Answer } from "./views";
 
 type Mark = Extract<Exercise, { kind: "mark" }>;
 /** The student marks the wrong pieces, then corrects the ones that are wrong indeed. */
@@ -47,9 +47,6 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
   useEffect(() => {
     onAnswer({ ready, right, correct });
   }, [ready, right, correct, onAnswer]);
-  useEffect(() => {
-    if (checked && x.page === "translate") speak(x.say);
-  }, [checked, x.page, x.say]);
 
   const toggle = (k: string) => {
     if (checked || phase !== "mark") return;
@@ -202,6 +199,8 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
           })}
         </div>
       ) : null}
+
+      {checked && x.page === "translate" ? <HearIt text={x.say} /> : null}
 
       {/* After checking: the right text and every mistake's reason */}
       {checked ? (

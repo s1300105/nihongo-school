@@ -30,6 +30,19 @@ function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text:
   );
 }
 
+/**
+ * After an answer, the Japanese it was about, to hear on a tap. It is not read out by itself: the lesson moves on
+ * at once, and before the answer it would give the answer away.
+ */
+export function HearIt({ text, voice, spoken }: { text: string; voice?: Voice; spoken?: string }) {
+  return (
+    <div className="flex animate-rise items-center justify-center gap-2 text-sm font-extrabold text-sky-700">
+      <SpeakButton text={text} voice={voice} spoken={spoken} />
+      Listen
+    </div>
+  );
+}
+
 const Title = ({ children }: { children: React.ReactNode }) => <h2 className="text-[22px] font-extrabold tracking-tight text-stone-800 sm:text-[26px]">{children}</h2>;
 
 export function optionClass(state: "idle" | "picked" | "right" | "wrong") {
@@ -229,9 +242,6 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   useEffect(() => {
     if (x.say) speak(x.say, false, x.voice, x.spoken);
   }, [x.say, x.voice, x.spoken]);
-  useEffect(() => {
-    if (checked && x.sayAfter) speak(x.sayAfter);
-  }, [checked, x.sayAfter]);
   return (
     <div className="space-y-6">
       <Title>{x.label}</Title>
@@ -248,6 +258,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
       </MascotSays>
       ) : null}
       <Options options={x.options} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
+      {checked && x.sayAfter ? <HearIt text={x.sayAfter} /> : null}
     </div>
   );
 }
@@ -258,9 +269,6 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.say });
   }, [picked, x, onAnswer]);
-  useEffect(() => {
-    if (checked) speak(x.say);
-  }, [checked, x.say]);
   const gap = picked !== null ? x.options[picked] : "";
   const state = checked ? (picked === x.answer ? "border-emerald-400 bg-emerald-50 text-emerald-700" : "border-rose-400 bg-rose-50 text-rose-600") : gap ? "border-sky-400 bg-sky-50 text-sky-700" : "border-stone-300 bg-stone-50";
   return (
@@ -299,6 +307,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
           </button>
         ))}
       </div>
+      {checked ? <HearIt text={x.say} /> : null}
     </div>
   );
 }
@@ -311,11 +320,10 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
     onAnswer({ ready: text.trim() !== "", right: typedIsRight(text, x.answers), correct: x.show });
   }, [text, x, onAnswer]);
   useEffect(() => {
-    if (checked || x.listen) {
-      const t = setTimeout(() => speak(x.say), x.listen && !checked ? 300 : 0);
-      return () => clearTimeout(t);
-    }
-  }, [checked, x.say, x.listen]);
+    if (!x.listen) return;
+    const t = setTimeout(() => speak(x.say), 300);
+    return () => clearTimeout(t);
+  }, [x.say, x.listen]);
   useEffect(() => {
     input.current?.focus();
   }, []);
@@ -374,6 +382,7 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
         className="jp w-full rounded-2xl bg-white px-5 py-4 text-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_20px_-12px_rgba(28,25,23,0.25)] ring-1 ring-stone-900/[0.08] outline-none transition focus:ring-2 focus:ring-sky-400 focus-visible:outline-none disabled:bg-stone-50"
       />
       <p className="text-sm font-semibold text-stone-400">For example, type “ringo” for りんご.</p>
+      {checked && !x.listen ? <HearIt text={x.say} /> : null}
     </div>
   );
 }
@@ -740,9 +749,6 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say });
   }, [picked, x, onAnswer]);
-  useEffect(() => {
-    if (checked) speak(x.say);
-  }, [checked, x.say]);
   return (
     <div className="space-y-6">
       <Title>Tap the mistake</Title>
@@ -776,7 +782,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
         </p>
         <p className="mt-2 font-semibold text-stone-500">{x.en}</p>
       </div>
-      <p className="text-center text-sm font-semibold text-stone-400">One piece is wrong. Which one?</p>
+      {checked ? <HearIt text={x.say} /> : <p className="text-center text-sm font-semibold text-stone-400">One piece is wrong. Which one?</p>}
     </div>
   );
 }

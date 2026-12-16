@@ -7,8 +7,8 @@ import { MascotSays } from "@/components/mascot";
 import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { useShow } from "./script";
-import { play, speak } from "./sound";
-import { optionClass, type Answer } from "./views";
+import { play } from "./sound";
+import { HearIt, optionClass, type Answer } from "./views";
 
 type Fix = Extract<Exercise, { kind: "fix" }>;
 /** Kappa writes the sentence, hands it in (sure it is perfect), then the student checks it. */
@@ -223,9 +223,6 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
   useEffect(() => {
     onAnswer({ ready, right, correct: x.right });
   }, [ready, right, x.right, onAnswer]);
-  useEffect(() => {
-    if (checked) speak(x.say);
-  }, [checked, x.say]);
 
   const mark = (v: "ok" | "wrong") => {
     if (checked || phase !== "check") return;
@@ -390,6 +387,8 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
           <ul className="grid gap-3">{options.map(option)}</ul>
         </div>
       ) : null}
+
+      {checked ? <HearIt text={x.say} /> : null}
 
       {checked ? (
         <div className="animate-rise rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">

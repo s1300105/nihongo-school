@@ -1,0 +1,95 @@
+{
+  "words": {
+    "起きる": ["to get up, to wake up", "きつねさんは五時に起きます。", "Kitsune gets up at 5:00."],
+    "朝": ["morning", "朝はお茶を飲みます。", "In the morning I drink green tea."],
+    "朝ご飯": ["breakfast", "朝ご飯は七時です。", "Breakfast is at 7:00."],
+    "毎朝": ["every morning", "毎朝六時半に起きます。", "I get up at 6:30 every morning."],
+    "洗う": ["to wash", "かっぱさんはコップを洗います。", "Kappa washes the cups."],
+    "今朝": ["this morning", "今朝、何時に起きましたか。", "What time did you get up this morning?"],
+    "いってきます": ["I'm heading out (said when you leave home)", "駅に行きます。いってきます。", "I'm going to the station. I'm heading out."],
+    "いってらっしゃい": ["take care, see you (said to someone leaving home)", "いってらっしゃい、きつねさん。", "Take care, Kitsune."],
+    "洗濯": ["the washing, laundry", "洗濯は終わりましたか。", "Is the washing done?"],
+    "掃除": ["cleaning", "掃除は九時からです。", "The cleaning starts at 9:00."]
+  },
+  "sentences": [
+    ["何時に起きますか。", "What time do you get up?"],
+    ["きつねさんは毎朝五時に起きます。", "Kitsune gets up at 5:00 every morning."],
+    ["かっぱさんは七時に起きました。", "Kappa got up at 7:00."],
+    ["明日は六時に起きます。", "Tomorrow I'll get up at 6:00."],
+    ["日曜日は九時ごろ起きます。", "On Sundays I get up around 9:00."],
+    ["かっぱさん、起きましたか。", "Kappa, are you up?"],
+    ["朝のお茶はおいしいですね。", "Morning green tea is delicious, isn't it?"],
+    ["朝の電車は七時に出ます。", "The morning train leaves at 7:00."],
+    ["朝は村の道を歩きます。", "In the morning I walk along the village road."],
+    ["朝ご飯は何時ですか。", "What time is breakfast?"],
+    ["朝ご飯はご飯と魚です。", "Breakfast is rice and fish."],
+    ["朝ご飯を食べましたか。", "Did you eat breakfast?"],
+    ["かっぱさんは朝ご飯を食べませんでした。", "Kappa didn't eat breakfast."],
+    ["朝ご飯にパンを食べます。", "I have bread for breakfast."],
+    ["明日の朝ご飯は何ですか。", "What's for breakfast tomorrow?"],
+    ["毎朝、お茶を飲みますか。", "Do you drink green tea every morning?"],
+    ["毎朝、駅まで歩きます。", "I walk to the station every morning."],
+    ["かっぱさんは毎朝、牛乳を飲みます。", "Kappa drinks milk every morning."],
+    ["お皿を洗います。", "I wash the plates."],
+    ["朝ご飯の前に、野菜を洗います。", "I wash the vegetables before breakfast."],
+    ["りんごを水で洗いました。", "I washed the apples in water."],
+    ["ちゃわんは私が洗います。", "I'll wash the bowls."],
+    ["かっぱさんは毎朝、きつねさんのコップを洗います。", "Every morning Kappa washes Kitsune's cup."],
+    ["毎朝、コップとお皿を洗います。", "Every morning I wash the cups and the plates."],
+    ["今朝は五時に起きました。", "This morning I got up at 5:00."],
+    ["今朝の朝ご飯は魚でした。", "This morning's breakfast was fish."],
+    ["今朝、コーヒーを飲みませんでした。", "I didn't drink coffee this morning."],
+    ["今朝、きつねさんは駅に行きました。", "This morning Kitsune went to the station."],
+    ["今朝は何を食べましたか。", "What did you eat this morning?"],
+    ["きつねさん、いってきます。", "I'm heading out, Kitsune."],
+    ["店に行きます。いってきます。", "I'm going to the shop. I'm heading out."],
+    ["いってきます。三時に帰ります。", "I'm heading out. I'll be back at 3:00."],
+    ["はい、いってらっしゃい。", "OK, take care."],
+    ["いってらっしゃい、かっぱさん。", "Take care, Kappa."],
+    ["かっぱさん、いってらっしゃい。駅は向こうですよ。", "Take care, Kappa. The station is that way, you know."],
+    ["はい、洗濯は終わりました。", "Yes, the washing is done."],
+    ["洗濯は八時からです。", "The washing starts at 8:00."],
+    ["私は掃除が嫌いです。", "I don't like cleaning."],
+    ["掃除は何時に終わりますか。", "What time does the cleaning end?"],
+    ["毎朝、洗濯と掃除があります。", "Every morning there's washing and cleaning to do."]
+  ],
+  "dialogue": [
+    ["kitsune", "おはようございます。今朝は何時に起きましたか。", "Good morning. What time did you get up this morning?"],
+    ["you", "六時半に起きました。きつねさんは？", "I got up at 6:30. How about you, Kitsune?"],
+    ["kitsune", "私は毎朝五時に起きます。朝ご飯は七時ですよ。", "I get up at 5:00 every morning. Breakfast is at 7:00, you know."],
+    ["you", "お皿は私が洗います。", "I'll wash the plates."],
+    ["kitsune", "ありがとうございます。私は店でパンを買います。いってきます。", "Thank you. I'll buy bread at the shop. I'm heading out."],
+    ["you", "いってらっしゃい。", "Take care."]
+  ],
+  "questions": [
+    ["What time did you get up this morning?", "At 6:30", "At 5:00", "At 7:00"],
+    ["What time is breakfast?", "At 7:00", "At 6:30", "At 5:00"],
+    ["What is Kitsune going to do?", "Buy bread at the shop", "Wash the plates", "Go to the station"]
+  ],
+  "homework": [
+    ["毎朝六時[を]起きます。", "に", "で", "I get up at 6:00 every morning.", "A clock time takes に: 六時に起きます."],
+    ["今朝、六時に[起きます]。", "起きました", "起きません", "I got up at 6:00 this morning.", "pair: ました / ます"],
+    ["きつねさん、[いってらっしゃい]。", "いってきます", "おやすみなさい", "I'm heading out, Kitsune.", "pair: いってきます / いってらっしゃい"],
+    ["お皿を[洗るます]。", "洗います", "洗いません", "I wash the plates.", "洗う is a う-verb: う becomes い before ます, so 洗います."]
+  ],
+  "translate": [
+    ["I got up at 5:00 this morning.", "今朝、[六時]に起きました。", "五時", "五分", "The teacher wrote 5:00, so it is 五時; 六時 is 6:00."],
+    ["Did you eat breakfast?", "朝ご飯を[食べます]か。", "食べました", "食べません", "pair: ました / ます"],
+    ["Take care, Kappa.", "[いってきます]、かっぱさん。", "いってらっしゃい", "おはよう", "pair: いってらっしゃい / いってきます"],
+    ["I don't like cleaning.", "私は[洗濯]が嫌いです。", "掃除", "朝ご飯", "The teacher wrote cleaning, so it is 掃除 (そうじ); 洗濯 is the washing."]
+  ],
+  "essay": [
+    {"title": "Breakfast at 7:00", "lines": [
+      ["毎朝六時半に起きます。", "I get up at 6:30 every morning."],
+      ["朝ご飯の前に、コップを洗います。", "I wash the cups before breakfast."],
+      ["朝ご飯は[六時]です。", "七時", "七分", "Breakfast is at 7:00.", "The title says breakfast is at 7:00, so it is 七時; and at 6:00 Kappa is not up yet."],
+      ["今朝の朝ご飯は魚でした。", "This morning's breakfast was fish."]
+    ]},
+    {"title": "Washing at 8:00, cleaning at 9:00", "lines": [
+      ["毎朝、洗濯と掃除があります。", "Every morning there's washing and cleaning to do."],
+      ["洗濯は八時からです。", "The washing starts at 8:00."],
+      ["[洗濯]は九時からです。", "掃除", "朝ご飯", "The cleaning starts at 9:00.", "The title says the cleaning is at 9:00, so it is 掃除; the washing is at 8:00."],
+      ["掃除は十時ごろ終わります。", "The cleaning ends around 10:00."]
+    ]}
+  ]
+}

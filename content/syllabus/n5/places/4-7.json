@@ -1,0 +1,109 @@
+{
+  "words": {
+    "勉強": ["study, studying", "日本語の勉強は好きですか。", "Do you like studying Japanese?"],
+    "習う": ["to learn (from someone), to take lessons", "きつねさんに日本語を習います。", "I learn Japanese from Kitsune."],
+    "教える": ["to teach; to tell", "きつねさんは村の学校で日本語を教えます。", "Kitsune teaches Japanese at the village school."],
+    "練習": ["practice", "今日の練習は二時からです。", "Today's practice starts at 2:00."],
+    "本": ["book", "これは日本語の本です。", "This is a Japanese book."],
+    "読む": ["to read", "毎晩、本を読みます。", "I read a book every night."],
+    "書く": ["to write", "名前を書きます。", "I'll write my name."],
+    "漢字": ["kanji, Chinese characters", "漢字を習います。", "I learn kanji."],
+    "ページ": ["page", "今日は二十ページから読みます。", "Today we read from page 20."],
+    "辞書": ["dictionary", "辞書を使います。", "I use a dictionary."],
+    "ノート": ["notebook", "ノートに漢字を書きます。", "I write kanji in my notebook."],
+    "鉛筆": ["pencil", "鉛筆で書きます。", "I write with a pencil."],
+    "ボールペン": ["ballpoint pen", "ボールペンで名前を書きます。", "I write my name with a ballpoint pen."],
+    "図書館": ["library", "図書館に本を読みに行きます。", "I go to the library to read books."],
+    "新聞": ["newspaper", "毎朝、新聞を読みます。", "I read the newspaper every morning."],
+    "雑誌": ["magazine", "雑誌を買いに行きます。", "I'm going to buy a magazine."],
+    "作文": ["composition, essay (school writing)", "かっぱさんは作文を書きました。", "Kappa wrote a composition."],
+    "文章": ["a piece of writing, a passage", "この文章を読みましょう。", "Let's read this passage."],
+    "紙": ["paper", "紙に名前を書きます。", "I write my name on the paper."],
+    "コピー": ["copy, photocopy", "このページのコピーをください。", "A copy of this page, please."]
+  },
+  "grammar": {
+    "G46": {
+      "explain": "To say what you go somewhere to do, take the verb's ます form, drop ます and add に行きます: 読みます → 読みに行きます (go to read). 図書館に本を読みに行きます (I go to the library to read books). It works with 来ます too: 漢字を習いに来ました (I came to learn kanji). The place you go to can come first: 図書館に.",
+      "examples": [["図書館に本を読みに行きます。", "I go to the library to read books."], ["学校に漢字を習いに来ました。", "I came to the school to learn kanji."]]
+    }
+  },
+  "sentences": [
+    ["勉強の時間は一時からです。", "Study time starts at 1:00."],
+    ["かっぱさんは勉強が大好きです。", "Kappa loves studying."],
+    ["今日の勉強は終わりました。", "We're done studying for today."],
+    ["かっぱさんは何を習いますか。", "What is Kappa learning?"],
+    ["友達は大学で英語を習います。", "My friend learns English at the university."],
+    ["私はきつねさんに日本語を習いました。", "I learned Japanese from Kitsune."],
+    ["きつねさんは午後、学校で教えます。", "Kitsune teaches at the school in the afternoon."],
+    ["私は友達に英語を教えます。", "I teach my friend English."],
+    ["誰が教えますか。", "Who teaches?"],
+    ["練習は毎日ありますか。", "Is there practice every day?"],
+    ["日本語の練習は毎晩です。", "Japanese practice is every evening."],
+    ["その本は誰の本ですか。", "Whose book is that?"],
+    ["新しい本が欲しいです。", "I want a new book."],
+    ["本は箱の中にあります。", "The books are in the box."],
+    ["新聞を読みますか。", "Do you read the newspaper?"],
+    ["この漢字は何ですか。", "What is this kanji?"],
+    ["漢字の練習は毎日です。", "Kanji practice is every day."],
+    ["かっぱさんは漢字を三つ書きました。", "Kappa wrote three kanji."],
+    ["何ページですか。", "What page is it?"],
+    ["十五ページを読みましょう。", "Let's read page 15."],
+    ["辞書はありますか。", "Do you have a dictionary?"],
+    ["鉛筆を二本ください。", "Two pencils, please."],
+    ["私のボールペンはどこですか。", "Where's my ballpoint pen?"],
+    ["ノートと鉛筆を出しましょう。", "Let's take out our notebooks and pencils."],
+    ["町の図書館は大きいです。", "The library in the town is big."],
+    ["この雑誌はいくらですか。", "How much is this magazine?"],
+    ["作文は明日までです。", "The composition is due tomorrow."],
+    ["この文章は誰が書きましたか。", "Who wrote this passage?"],
+    ["紙を一枚ください。", "One sheet of paper, please."],
+    ["コピーは十円です。", "A copy is 10 yen."],
+    ["学校に漢字を習いに来ました。", "I came to the school to learn kanji."],
+    ["町に本を買いに行きます。", "I'm going to the town to buy books."],
+    ["作文はノートに書きました。", "I wrote the composition in my notebook."],
+    ["その本は百ページです。", "That book has 100 pages."],
+    ["そのページのコピーが欲しいです。", "I want a copy of that page."],
+    ["新聞を買いに行きました。", "I went to buy a newspaper."],
+    ["明日、図書館に雑誌を読みに行きませんか。", "Would you like to go to the library tomorrow to read magazines?"],
+    ["何を習いに来ましたか。", "What did you come to learn?"]
+  ],
+  "dialogue": [
+    ["kitsune", "こんにちは。今日の勉強は漢字です。", "Hello. Today's lesson is kanji."],
+    ["kappa", "きつねさん、私も漢字を習いに来ました！", "Kitsune, I've come to learn kanji too!"],
+    ["kitsune", "ようこそ。二十ページを読みましょう。", "Welcome. Let's read page 20."],
+    ["you", "すみません、辞書を使いますか。", "Excuse me, do we use a dictionary?"],
+    ["kitsune", "いいえ。ノートと鉛筆を出しましょう。", "No. Let's take out our notebooks and pencils."],
+    ["kappa", "はい！ ノートに漢字を書きます。", "OK! I'll write kanji in my notebook."]
+  ],
+  "questions": [
+    ["Why did Kappa come to the school?", "To learn kanji", "To teach Japanese", "To read the newspaper"],
+    ["Which page do they read?", "Page 20", "Page 10", "Page 2"],
+    ["What do they take out?", "Notebooks and pencils", "Dictionaries", "Paper and ballpoint pens"]
+  ],
+  "homework": [
+    ["図書館に雑誌を[読む]に行きます。", "読み", "読みます", "I go to the library to read magazines.", "Before に行きます, use the verb without ます: 読みます → 読みに行きます."],
+    ["きつねさんは日本語を[習います]。", "教えます", "読みます", "Kitsune teaches Japanese.", "pair: 教えます / 習います"],
+    ["鉛筆[を]書きます。", "で", "に", "I write with a pencil.", "What you write with takes で: 鉛筆で書きます."],
+    ["毎晩、本[が]読みます。", "を", "に", "I read a book every night.", "What you read takes を: 本を読みます."]
+  ],
+  "translate": [
+    ["I came to the school to learn kanji.", "学校に漢字を[読み]に来ました。", "習い", "書き", "The teacher wrote “learn”, so it is 習い (from 習います); 読み means read."],
+    ["I write my name with a ballpoint pen.", "[鉛筆]で名前を書きます。", "ボールペン", "ノート", "The teacher wrote ballpoint pen, so it is ボールペン; 鉛筆 is a pencil."],
+    ["Today we read from page 20.", "今日は[十]ページから読みます。", "二十", "二", "The teacher wrote 20, so it is 二十 (にじゅう); 十 is 10."],
+    ["I go to the library to read books.", "図書館に本を[買い]に行きます。", "読み", "書き", "The teacher wrote “read”, so it is 読み; 買い means buy."]
+  ],
+  "essay": [
+    {"title": "Saturday at the library", "lines": [
+      ["土曜日、町の図書館に行きました。", "On Saturday I went to the library in the town."],
+      ["図書館で日本語の本を読みました。", "I read a Japanese book at the library."],
+      ["雑誌も[買いました]。", "読みました", "書きました", "I read a magazine too.", "At a library you read things, and も (too) goes with the line before, so it is 読みました."],
+      ["五時に村に帰りました。", "I went back to the village at 5:00."]
+    ]},
+    {"title": "Kitsune teaches, I learn", "lines": [
+      ["きつねさんは日本語の先生です。", "Kitsune is a Japanese teacher."],
+      ["午後、学校で日本語を教えます。", "In the afternoon she teaches Japanese at the school."],
+      ["私はきつねさんに漢字を[教えます]。", "習います", "読みます", "I learn kanji from Kitsune.", "Kitsune is the teacher, so you learn from her: 習います. 教えます means teach."],
+      ["ノートに漢字を書きます。", "I write kanji in my notebook."]
+    ]}
+  ]
+}

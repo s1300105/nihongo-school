@@ -1,0 +1,97 @@
+{
+  "words": {
+    "出す": ["to put out, to take out; to serve", "お茶とお菓子を出します。", "I'll serve green tea and sweets."],
+    "入れる": ["to put in; to make (tea or coffee)", "お茶を入れます。", "I'll make some green tea."],
+    "持つ": ["to hold, to carry; to have with you", "かっぱさんは箱を持ちます。", "Kappa carries the box."],
+    "置く": ["to put, to place", "お皿はここに置きます。", "I'll put the plates here."],
+    "使う": ["to use", "このちゃわんを使います。", "I'll use this bowl."],
+    "作る": ["to make", "きつねさんはお菓子を作ります。", "Kitsune makes sweets."],
+    "取る": ["to take, to pick up; to pass (to someone)", "あの箱を取ります。", "I'll get that box over there."],
+    "渡す": ["to hand (over)", "店の人にお金を渡します。", "I hand the money to the shopkeeper."]
+  },
+  "grammar": {
+    "G45": {
+      "explain": "ましょうか offers to do something for someone: 持ちましょうか (shall I carry it?). Put it on the verb in place of ます: 持ちます → 持ちましょうか. It also asks what to do together: 何を作りましょうか (what shall we make?). To say yes: はい、おねがいします.",
+      "examples": [["お茶を入れましょうか。", "Shall I make some green tea?"], ["その箱を持ちましょうか。", "Shall I carry that box?"]]
+    }
+  },
+  "sentences": [
+    ["店の前に箱を出します。", "I'll put the boxes out in front of the shop."],
+    ["財布からお金を出しました。", "I took the money out of my wallet."],
+    ["かっぱさんはお菓子を出しました。", "Kappa served the sweets."],
+    ["箱にりんごを入れます。", "I put the apples in the box."],
+    ["コーヒーに砂糖を入れますか。", "Do you take sugar in your coffee?"],
+    ["お茶は私が入れます。", "I'll make the green tea."],
+    ["パンは箱の中に入れました。", "I put the bread in the box."],
+    ["その箱は私が持ちます。", "I'll carry that box."],
+    ["財布を持ちましたか。", "Have you got your wallet?"],
+    ["かっぱさんはコップを二つ持ちました。", "Kappa carried two cups."],
+    ["コップは箱の上に置きました。", "I put the cups on top of the box."],
+    ["お茶はどこに置きますか。", "Where do I put the green tea?"],
+    ["お菓子はお皿の上に置きます。", "I put the sweets on the plate."],
+    ["箸を使いますか。", "Do you use chopsticks?"],
+    ["スプーンは使いません。", "I don't use a spoon."],
+    ["大きいちゃわんを使いました。", "I used the big bowl."],
+    ["毎朝、朝ご飯を作ります。", "I make breakfast every morning."],
+    ["お菓子をきつねさんと作りました。", "I made sweets with Kitsune."],
+    ["何を作りますか。", "What are you making?"],
+    ["箱の中からお皿を取ります。", "I take the plates out of the box."],
+    ["かっぱさんはお菓子を一つ取りました。", "Kappa took one sweet."],
+    ["切符をかっぱさんに渡しました。", "I handed the ticket to Kappa."],
+    ["このお金をきつねさんに渡します。", "I'll give this money to Kitsune."],
+    ["店の人はお菓子を箱に入れました。", "The shopkeeper put the sweets in a box."],
+    ["お茶を入れましょうか。", "Shall I make some green tea?"],
+    ["持ちましょうか。", "Shall I carry it?"],
+    ["その箱を持ちましょうか。", "Shall I carry that box?"],
+    ["お皿を出しましょうか。", "Shall I put out the plates?"],
+    ["どこに置きましょうか。", "Where shall I put it?"],
+    ["何を作りましょうか。", "What shall I make?"],
+    ["その塩を取りましょうか。", "Shall I pass you that salt?"],
+    ["一緒に作りましょうか。", "Shall we make it together?"],
+    ["お皿を洗いましょうか。", "Shall I wash the plates?"],
+    ["コップをいくつ出しましょうか。", "How many cups shall I put out?"],
+    ["三つ出します。", "I'll put out three."],
+    ["私の箸を使いませんか。", "Would you like to use my chopsticks?"],
+    ["お金は財布に入れましょう。", "Let's put the money in the wallet."],
+    ["お皿を三枚取りました。", "I took three plates."]
+  ],
+  "dialogue": [
+    ["kitsune", "お茶の店は十時からです。今、九時半です。", "The tea shop opens at 10:00. It's 9:30 now."],
+    ["you", "お皿を出しましょうか。", "Shall I put out the plates?"],
+    ["kitsune", "はい、おねがいします。お皿はこの箱の中にあります。", "Yes, please. The plates are in this box."],
+    ["kappa", "私がお茶を入れましょうか。", "Shall I make the green tea?"],
+    ["kitsune", "ありがとうございます。この大きいちゃわんを使います。", "Thank you. We use this big bowl."],
+    ["you", "その箱は私が持ちます。", "I'll carry that box."]
+  ],
+  "questions": [
+    ["What time does the tea shop open?", "10:00", "9:30", "9:00"],
+    ["Where are the plates?", "In this box", "On top of the box", "Under the box"],
+    ["What does Kappa offer to do?", "Make the green tea", "Carry the box", "Put out the plates"]
+  ],
+  "homework": [
+    ["お茶を[入れるましょうか]。", "入れましょうか", "入れましたか", "Shall I make some green tea?", "入れる is a る-verb: drop る and add ましょうか, so 入れましょうか."],
+    ["箱[を]りんごを入れます。", "に", "で", "I put the apples in the box.", "With 入れる, the place the thing goes into takes に: 箱に入れます."],
+    ["コップは箱の上[で]置きました。", "に", "を", "I put the cups on top of the box.", "With 置く, the place where the thing ends up takes に: 箱の上に置きました."],
+    ["持ち[ます]か。", "ましょう", "ません", "Shall I carry it?", "To offer to do something, use ましょうか: 持ちましょうか. 持ちますか only asks if they will carry it."]
+  ],
+  "translate": [
+    ["Shall I put out the plates?", "お皿を[出しませんか]。", "出しましょうか", "出しました", "pair: ましょうか / ませんか"],
+    ["I put the plates on the box.", "お皿を箱の[中]に置きました。", "上", "下", "The teacher wrote “on the box”, so it is 上; 中 is inside."],
+    ["Kitsune makes sweets.", "きつねさんはお菓子を[買います]。", "作ります", "使います", "The teacher wrote “makes”, so it is 作ります; 買います means buys."],
+    ["Shall I carry that box?", "[この]箱を持ちましょうか。", "その", "あの", "The teacher wrote “that box”, so it is その箱; この箱 is this box."]
+  ],
+  "essay": [
+    {"title": "Five cups", "lines": [
+      ["コップは五つあります。", "There are five cups."],
+      ["三つは箱の上に置きました。", "I put three on top of the box."],
+      ["[三つ]は箱の中に入れました。", "二つ", "二本", "I put two in the box.", "There are five cups and three are on the box, so two are in it: 二つ."],
+      ["お皿は私が出します。", "I'll put out the plates."]
+    ]},
+    {"title": "Kappa makes the tea", "lines": [
+      ["店の朝は忙しいです。", "Mornings at the shop are busy."],
+      ["きつねさんはお菓子を作ります。", "Kitsune makes the sweets."],
+      ["かっぱさんは[お菓子]を入れます。", "お茶", "お皿", "Kappa makes the green tea.", "The title says Kappa makes the tea, and tea is what you 入れる: お茶を入れます. The sweets are Kitsune's."],
+      ["私はお皿を出します。", "I put out the plates."]
+    ]}
+  ]
+}

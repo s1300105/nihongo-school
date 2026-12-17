@@ -1,0 +1,319 @@
+"use client";
+
+import { Check, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { btn } from "@/components/game/ui";
+import { FixView } from "@/components/play/homework";
+import { MarkView } from "@/components/play/notebook";
+import { ScriptProvider, Shown as ShownText, type ScriptGateData } from "@/components/play/script";
+import { stopSpeaking } from "@/components/play/sound";
+import {
+  type Answer,
+  BuildView,
+  ChoiceView,
+  ComprehendView,
+  FillView,
+  IntroView,
+  KanaView,
+  ListenView,
+  MatchView,
+  MemoryView,
+  PictureView,
+  SayView,
+  SpotView,
+  StoryView,
+  TipView,
+  TrueFalseView,
+  TypeView,
+} from "@/components/play/views";
+import { GlossaryProvider } from "@/components/word-card";
+import { PARTS, shownOf, type Review, type Step } from "@/lib/admin-review";
+import type { GlossEntry } from "@/lib/glossary";
+import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import type { BuiltCall } from "@/lib/syllabus/content";
+import { ReviewPanel, statusOf, StatusDot, useReviews } from "./review-panel";
+
+const CALLER: Record<string, string> = { kappa: "Kappa", tanuki: "Tanuki", kitsune: "Kitsune", chochin: "Chochin", tengu: "Tengu" };
+
+/** The call as text, for the review's snapshot. */
+const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `あなた：${l.ja}` : `${CALLER[l.who] ?? l.who}：${l.ja}`)).join(" / ");
+
+/**
+ * A place walked through step by step as a student meets it (its three lessons, the phone call, Kappa's notebook),
+ * each screen shown with the lesson's own parts, a Check button as in the lesson, and a review panel under it.
+ * The list beside it shows every step in order with its review.
+ */
+export function ReviewWalk({
+  placeId,
+  steps,
+  call,
+  glossary,
+  gates,
+  reviews: initial,
+}: {
+  placeId: string;
+  steps: Step[];
+  call: BuiltCall | null;
+  glossary: GlossEntry[];
+  gates: (ScriptGateData | null)[];
+  reviews: Review[];
+}) {
+  const { reviews, set } = useReviews(initial);
+  const [at, setAt] = useState(0);
+  const step = steps[at];
+  const frame = useRef<HTMLDivElement>(null);
+  const go = useCallback(
+    (i: number) => {
+      stopSpeaking();
+      setAt(Math.max(0, Math.min(steps.length - 1, i)));
+      // Bring the new screen into view when its top has scrolled away (after saving far below it).
+      const top = frame.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) frame.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    },
+    [steps.length],
+  );
+  // ← and → walk the steps (not while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (e.key === "ArrowRight") go(at + 1);
+      if (e.key === "ArrowLeft") go(at - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [at, go]);
+
+  const done = steps.filter((s) => reviews.has(s.key)).length;
+  const problems = steps.filter((s) => reviews.get(s.key)?.verdict === "problem" && !reviews.get(s.key)?.resolved).length;
+  const nextOpen = steps.findIndex((s, i) => i > at && !reviews.has(s.key));
+  const gate = step?.kind === "exercise" ? gates[step.lesson - 1] : null;
+
+  if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div ref={frame} className="min-w-0 scroll-mt-20 space-y-4">
+        <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
+          <span className="rounded-full bg-stone-100 px-3 py-1 text-stone-600">
+            確認 {done}/{steps.length}
+          </span>
+          {problems ? <span className="rounded-full bg-rose-100 px-3 py-1 text-rose-700">未対応の問題 {problems}</span> : null}
+          <span className="text-stone-400">← → で前後の画面へ</span>
+          {nextOpen >= 0 ? (
+            <button type="button" onClick={() => go(nextOpen)} className="ml-auto rounded-xl bg-stone-100 px-3 py-1.5 font-extrabold text-stone-600 hover:bg-stone-200">
+              次の未確認へ
+            </button>
+          ) : null}
+        </div>
+
+        {/* The screen, as in the lesson */}
+        <ScriptProvider gate={gate}>
+          <GlossaryProvider entries={glossary}>
+            <Screen key={`${at}`} step={step} call={call} index={at} count={steps.length} />
+          </GlossaryProvider>
+        </ScriptProvider>
+
+        <div className="flex items-center justify-between gap-3">
+          <button type="button" onClick={() => go(at - 1)} disabled={at === 0} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
+            <ChevronLeft className="size-4" aria-hidden /> 前へ
+          </button>
+          <span className="text-sm font-extrabold text-stone-500">
+            {step.part}・{step.n}
+          </span>
+          <button type="button" onClick={() => go(at + 1)} disabled={at === steps.length - 1} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
+            次へ <ChevronRight className="size-4" aria-hidden />
+          </button>
+        </div>
+
+        <ReviewPanel
+          key={step.key}
+          placeId={placeId}
+          item={step.key}
+          shown={shownOf(step, call ? callText(call) : "")}
+          review={reviews.get(step.key)}
+          onChange={(r) => set(step.key, r)}
+          onSaved={(verdict) => {
+            // "問題なし" moves on to the next screen, as a student would.
+            if (verdict === "ok" && at < steps.length - 1) go(at + 1);
+          }}
+        />
+      </div>
+
+      {/* Every step, in order */}
+      <nav aria-label="画面の一覧" className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
+        {PARTS.map((part) => {
+          const mine = steps.map((s, i) => [s, i] as const).filter(([s]) => s.part === part);
+          if (!mine.length) return null;
+          return (
+            <div key={part} className="mb-3">
+              <p className="mb-1 text-xs font-black tracking-wider text-stone-400">{part}</p>
+              <ol className="space-y-0.5">
+                {mine.map(([s, i]) => (
+                  <li key={s.key + i}>
+                    <button
+                      type="button"
+                      onClick={() => go(i)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs font-bold ${i === at ? "bg-kappa/15 text-stone-900" : "text-stone-600 hover:bg-stone-100"}`}
+                    >
+                      <StatusDot status={statusOf(reviews.get(s.key))} />
+                      <span className="w-5 shrink-0 text-right text-stone-400">{s.n}</span>
+                      <span className="shrink-0">{s.kind === "call" ? "電話" : shownOf(s).kind}</span>
+                      {s.kind !== "call" && <span className="truncate font-medium text-stone-400">{shownOf(s).text.replace(/^[^：]*：/, "")}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+/** One screen in a frame like the lesson's, with its Check button and feedback bar. */
+function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | null; index: number; count: number }) {
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
+  const x = step.kind === "call" ? null : step.x;
+  const graded = x ? isGraded(x) : false;
+  const onAnswer = useCallback((a: Answer) => setAnswer(a), []);
+  const onDone = useCallback((right: boolean) => setResult({ right, correct: "" }), []);
+  const check = () => answer?.ready && setResult({ right: answer.right, correct: answer.correct });
+  const checked = !!result;
+  const progress = (index + 1) / count;
+  const view = useMemo(() => (x ? viewOf(x, checked, onAnswer, onDone, () => setResult({ right: true, correct: "" })) : null), [x, checked, onAnswer, onDone]);
+
+  return (
+    <div className="overflow-hidden rounded-3xl bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9] ring-1 ring-stone-900/[0.08]">
+      <div className="flex items-center gap-3 px-5 pt-5">
+        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-stone-900/[0.07]">
+          <div className="h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b]" style={{ width: `${Math.max(3, progress * 100)}%` }} />
+        </div>
+        <span className="text-xs font-extrabold text-stone-400">{step.kind === "call" ? "電話" : shownOf(step).kind}</span>
+      </div>
+      <div className="mx-auto w-full max-w-2xl px-4 py-7">{step.kind === "call" ? call ? <CallTranscript call={call} /> : null : view}</div>
+      {x ? (
+        <div className={`border-t px-5 py-4 ${result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-stone-900/[0.06] bg-white/80"}`}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className={`min-w-0 flex-1 ${result ? (result.right ? "text-emerald-700" : "text-rose-600") : "text-stone-400"}`}>
+              {result ? (
+                <>
+                  <p className="text-xl font-black">{result.right ? "Correct!" : "Not quite"}</p>
+                  {!result.right && result.correct ? (
+                    <p className="font-bold">
+                      <span className="opacity-70">Answer: </span>
+                      <span className="jp">
+                        <ShownText text={result.correct} />
+                      </span>
+                    </p>
+                  ) : null}
+                </>
+              ) : graded ? (
+                <p className="text-sm font-bold">答えて Check を押すと、生徒と同じ表示になります。</p>
+              ) : null}
+            </div>
+            {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? (
+              <button type="button" onClick={check} disabled={!answer?.ready} className={`${btn.green} sm:w-44`}>
+                Check
+              </button>
+            ) : result ? (
+              <button type="button" onClick={() => (setResult(null), setAnswer(null))} className={`${btn.white} sm:w-44`}>
+                もう一度
+              </button>
+            ) : null}
+          </div>
+          <p className="jp mt-2 text-xs font-bold text-stone-500">正解：{shownOf(step).answer || "（なし）"}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, onDone: (right: boolean) => void, onSkip: () => void) {
+  switch (x.kind) {
+    case "intro":
+      return <IntroView x={x} />;
+    case "kana":
+      return <KanaView x={x} />;
+    case "story":
+      return <StoryView x={x} />;
+    case "tip":
+      return <TipView x={x} />;
+    case "choice":
+      return <ChoiceView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "listen":
+      return <ListenView x={x} checked={checked} onAnswer={onAnswer} onSkip={onSkip} />;
+    case "match":
+      return <MatchView x={x} onDone={onDone} />;
+    case "picture":
+      return <PictureView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "fill":
+      return <FillView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "type":
+      return <TypeView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "spot":
+      return <SpotView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "fix":
+      return <FixView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "mark":
+      return <MarkView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "truefalse":
+      return <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "comprehend":
+      return <ComprehendView x={x} checked={checked} onAnswer={onAnswer} />;
+    case "memory":
+      return <MemoryView x={x} onDone={onDone} />;
+    case "say":
+      return <SayView x={x} onDone={onDone} onSkip={onSkip} />;
+    case "build":
+      return <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />;
+  }
+}
+
+/** The phone call as a chat: the caller's lines, and on your turns what to say, the answer, what else counts, and the wrong choices. */
+function CallTranscript({ call }: { call: BuiltCall }) {
+  const name = CALLER[call.from] ?? call.from;
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-stone-900/[0.06]">
+        <span className="flex size-10 items-center justify-center rounded-full bg-kappa text-white">
+          <Phone className="size-5" aria-hidden />
+        </span>
+        <div>
+          <p className="font-black">{name} is calling</p>
+          <p className="text-sm font-bold text-stone-500">{call.about}</p>
+        </div>
+      </div>
+      {call.new.length ? (
+        <p className="text-xs font-bold text-stone-500">
+          電話だけの言葉：
+          {call.new.map((w) => (
+            <span key={w.word} className="jp mr-2">
+              {w.word}（{w.meaning}）
+            </span>
+          ))}
+        </p>
+      ) : null}
+      {call.lines.map((l, i) =>
+        l.who === "you" ? (
+          <div key={i} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-emerald-50 px-4 py-2.5 ring-1 ring-emerald-200">
+            <p className="text-xs font-extrabold text-emerald-700">あなたの番：{l.task}</p>
+            <p className="jp mt-0.5 text-lg font-bold">
+              <Check className="mr-1 inline size-4 text-emerald-600" aria-hidden />
+              {l.ja}
+            </p>
+            {l.answers.filter((a) => a !== l.ja).length ? <p className="jp text-xs font-bold text-stone-500">ほかに正しい：{l.answers.filter((a) => a !== l.ja).join(" ／ ")}</p> : null}
+            <p className="jp text-xs font-bold text-rose-500">違う答え：{l.wrong.join(" ／ ")}</p>
+          </div>
+        ) : (
+          <div key={i} className="max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-2.5 shadow-sm ring-1 ring-stone-900/[0.06]">
+            <p className="text-xs font-extrabold text-stone-400">{CALLER[l.who] ?? l.who}</p>
+            <p className="jp text-lg font-bold">{l.ja}</p>
+            <p className="text-sm text-stone-500">{l.en}</p>
+          </div>
+        ),
+      )}
+    </div>
+  );
+}

@@ -49,7 +49,7 @@ function fixed(parts: Parts, wrong: number, fix: string): Parts {
 }
 
 /** A translation page: Kappa's own, or (now and then) the right one. */
-function translatePage(h: BuiltHomework, rand: () => number): MarkExercise {
+export function translatePage(h: BuiltHomework, rand: () => number): MarkExercise {
   const keep = rand() >= TRANSLATE_RIGHT;
   const line: Line = keep
     ? { parts: h.parts, right: h.ja, en: h.en, mistake: { wrong: h.wrong, fix: h.fix, options: shuffle([h.fix, h.alt], rand), why: h.why } }
@@ -58,7 +58,7 @@ function translatePage(h: BuiltHomework, rand: () => number): MarkExercise {
 }
 
 /** An essay page: each of Kappa's mistakes is there or (now and then) already put right. */
-function essayPage(e: BuiltEssay, rand: () => number): MarkExercise {
+export function essayPage(e: BuiltEssay, rand: () => number): MarkExercise {
   const lines: Line[] = e.lines.map((l) => {
     const m = l.mistake;
     if (!m) return { parts: l.parts, right: l.ja, en: l.en };

@@ -1,37 +1,44 @@
-import { ArrowLeft, Play, RefreshCw } from "lucide-react";
+import { ArrowLeft, ListChecks, Play, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btn, Tile } from "@/components/game/ui";
-import { exerciseSummary } from "@/lib/admin";
+import { stepsOf } from "@/lib/admin-review";
 import { requireAdmin } from "@/lib/auth";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
-import { loadPlacePreview } from "@/lib/server/admin-pages";
+import { loadPlaceReview } from "@/lib/server/admin-pages";
 import { AudioCheck } from "./audio-check";
-
-const LESSONS = [1, 2, 3] as const;
+import { MaterialList } from "./review-panel";
+import { ReviewWalk } from "./review-walk";
 
 /**
- * One place's content (words, grammar, sentences, the scene), one of its lessons as a newcomer would get it
- * (another seed remakes the questions), and its recordings.
+ * One place for review, in the order a student meets it: lessons 1-3 screen by screen (shown with the lesson's own
+ * parts), the phone call, and Kappa's notebook pages it adds to reviews. Each screen, and each word, grammar point
+ * and sentence below, can be marked fine or as a problem (what kind, and a comment). Another seed remakes the
+ * questions.
  */
-export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ lesson?: string; seed?: string }> }) {
+export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ seed?: string }> }) {
   const { placeId } = await params;
   const q = await searchParams;
-  const lesson = (LESSONS as readonly number[]).includes(Number(q.lesson)) ? (Number(q.lesson) as 1 | 2 | 3) : 1;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
   const s = await requireAdmin();
-  const d = await loadPlacePreview(s, placeId, lesson, seed);
+  const d = await loadPlaceReview(s, placeId, seed);
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
-  const at = (l: number, sd: number) => `/admin/content/${placeId}?lesson=${l}&seed=${sd}`;
+  const steps = content ? stepsOf(d.lessons, !!content.call, d.notebook) : [];
+  const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
     <div className="space-y-6">
-      <Link href="/admin/content" className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
-        <ArrowLeft className="size-4" aria-hidden /> 教材の一覧
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/admin/content" className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
+          <ArrowLeft className="size-4" aria-hidden /> 教材の一覧
+        </Link>
+        <Link href="/admin/content/issues" className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
+          <ListChecks className="size-4" aria-hidden /> 問題の一覧
+        </Link>
+      </div>
       <div>
         <p className="text-xs font-extrabold tracking-wider text-[#b83b66]">
           町{town.number} {town.name_ja}・場所 {place.number}
@@ -48,49 +55,33 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         </Tile>
       ) : (
         <>
-          <Tile className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-black">レッスンの見本</h3>
-              <div className="flex flex-wrap gap-2">
-                {LESSONS.map((l) => (
-                  <Link key={l} href={at(l, 1)} className={`rounded-xl px-3 py-1.5 text-sm font-extrabold ${l === lesson ? "bg-kappa text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"}`}>
-                    レッスン{l}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <p className="text-sm font-bold text-stone-500">はじめてこの場所に来た生徒が受ける問題です（{d.exercises.length} 問・見本 {seed}）。</p>
+          <Tile className="space-y-2">
+            <p className="text-sm font-bold text-stone-600">
+              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → 2 → 3{content.call ? " → 電話" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+            </p>
             <div className="flex flex-wrap gap-2">
-              <Link href={at(lesson, seed + 1)} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
-                <RefreshCw className="size-4" aria-hidden /> 問題を作り直す
+              <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
+                <RefreshCw className="size-4" aria-hidden /> 問題を作り直す（見本 {seed} → {seed + 1}）
               </Link>
-              <Link href={`/place/${placeId}?lesson=${lesson}`} className={`${btn.green} h-auto px-4 py-2 text-sm`}>
+              <Link href={`/place/${placeId}?lesson=1`} className={`${btn.green} h-auto px-4 py-2 text-sm`}>
                 <Play className="size-4" aria-hidden /> 実際に遊ぶ
               </Link>
             </div>
-            <p className="text-xs font-bold text-stone-400">「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
-            <ol className="divide-y divide-stone-100 rounded-2xl border-2 border-stone-100">
-              {d.exercises.map((e, i) => {
-                const x = exerciseSummary(e);
-                return (
-                  <li key={i} className="flex gap-3 px-3 py-2 text-sm">
-                    <span className="w-6 shrink-0 text-right font-bold text-stone-400">{i + 1}</span>
-                    <span className="w-24 shrink-0 font-extrabold text-stone-600">{x.kind}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="jp block font-bold">{x.prompt}</span>
-                      {x.answer ? <span className="jp block text-kappa-strong">→ {x.answer}</span> : null}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
+            <p className="text-xs font-bold text-stone-400">問題は生徒ごとに少しずつ変わります（見本の番号で作り直せます）。「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
           </Tile>
 
-          <Tile>
-            <h3 className="font-black">語（{content.words.length}）</h3>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {content.words.map((w) => (
-                <li key={w.code} className="flex items-start gap-3 rounded-2xl bg-stone-50 px-3 py-2">
+          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} glossary={d.glossary} gates={d.gates} reviews={d.reviews} />
+
+          <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
+          <MaterialList
+            placeId={placeId}
+            title="語"
+            reviews={byItem("word:")}
+            rows={content.words.map((w) => ({
+              item: `word:${w.code}`,
+              shown: { where: "語", kind: "語", text: `${w.label}（${w.reading}）${w.meaning}`, answer: `${w.ja} ${w.en}` },
+              body: (
+                <div className="flex items-start gap-3">
                   {w.picture ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={picturePath(w.code)} alt="" className="size-10 shrink-0 rounded-lg object-contain" />
@@ -98,39 +89,28 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                   <div className="min-w-0">
                     <p className="jp font-black">
                       {w.label} <span className="font-bold text-stone-400">{w.reading !== w.label ? w.reading : ""}</span>
+                      <span className="ml-2 text-sm font-bold text-stone-600">{w.meaning}</span>
                     </p>
-                    <p className="text-sm font-bold text-stone-600">{w.meaning}</p>
                     <p className="text-xs font-bold text-stone-400">
                       レッスン{w.lesson}・{w.tier === "use" ? "使う語" : "知っていればよい語"}
                       {w.pos ? `・${w.pos}` : ""}
                     </p>
-                    <p className="jp mt-1 text-sm">{w.ja}</p>
+                    <p className="jp text-sm">{w.ja}</p>
                     <p className="text-xs text-stone-500">{w.en}</p>
                   </div>
-                </li>
-              ))}
-            </ul>
-          </Tile>
-
-          {content.kana?.length ? (
-            <Tile>
-              <h3 className="font-black">かな（{content.kana.length}）</h3>
-              <p className="jp mt-2 text-lg font-bold">
-                {content.kana.map((k) => (
-                  <span key={k.code} className="mr-3 inline-block" title={k.romaji}>
-                    {k.label}
-                    <span className="ml-0.5 text-xs text-stone-400">{k.romaji}</span>
-                  </span>
-                ))}
-              </p>
-            </Tile>
-          ) : null}
-
-          <Tile>
-            <h3 className="font-black">文法（{content.grammar.length}）</h3>
-            <ul className="mt-3 space-y-3">
-              {content.grammar.map((g) => (
-                <li key={g.code} className="rounded-2xl bg-stone-50 px-4 py-3">
+                </div>
+              ),
+            }))}
+          />
+          <MaterialList
+            placeId={placeId}
+            title="文法"
+            reviews={byItem("grammar:")}
+            rows={content.grammar.map((g) => ({
+              item: `grammar:${g.code}`,
+              shown: { where: "文法", kind: "文法", text: `${g.label}：${g.explain}` },
+              body: (
+                <div>
                   <p className="jp font-black">
                     {g.label} <span className="text-xs font-bold text-stone-400">レッスン{g.lesson}</span>
                   </p>
@@ -142,33 +122,25 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                       </li>
                     ))}
                   </ul>
-                </li>
-              ))}
-            </ul>
-          </Tile>
-
-          <Tile>
-            <h3 className="font-black">会話（{content.dialogue.length}）</h3>
-            <ul className="mt-3 space-y-1 text-sm">
-              {content.dialogue.map((l, i) => (
-                <li key={i}>
-                  <span className="mr-2 font-extrabold text-stone-500">{l.who}</span>
-                  <span className="jp font-bold">{l.ja}</span> <span className="text-stone-400">{l.en}</span>
-                </li>
-              ))}
-            </ul>
-          </Tile>
-
-          <Tile>
-            <h3 className="font-black">文（{content.sentences.length}）</h3>
-            <ol className="mt-3 space-y-1 text-sm">
-              {content.sentences.map((x, i) => (
-                <li key={i}>
-                  <span className="jp font-bold">{x.ja}</span> <span className="text-stone-400">{x.en}</span>
-                </li>
-              ))}
-            </ol>
-          </Tile>
+                </div>
+              ),
+            }))}
+          />
+          <MaterialList
+            placeId={placeId}
+            title="例文"
+            reviews={byItem("sentence:")}
+            rows={content.sentences.map((x) => ({
+              item: `sentence:${x.ja}`.slice(0, 600),
+              shown: { where: "例文", kind: "例文", text: x.ja, answer: x.en },
+              body: (
+                <p className="text-sm">
+                  <span className="jp font-bold">{x.ja}</span> <span className="text-stone-500">{x.en}</span>
+                  {x.accepted.length ? <span className="jp block text-xs text-stone-400">ほかの正解：{x.accepted.join(" ／ ")}</span> : null}
+                </p>
+              ),
+            }))}
+          />
 
           <Tile>
             <h3 className="mb-3 font-black">音声</h3>

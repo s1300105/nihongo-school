@@ -1,0 +1,116 @@
+{
+  "words": {
+    "体": ["body", "温泉は体にいいです。", "Hot springs are good for the body."],
+    "頭": ["head", "かっぱさんの頭にはお皿があります。", "Kappa has a plate on his head."],
+    "目": ["eye", "かっぱさんの目は大きいですね。", "Kappa's eyes are big, aren't they?"],
+    "口": ["mouth", "口を開けてください。", "Please open your mouth."],
+    "手": ["hand", "手を洗ってください。", "Please wash your hands."],
+    "足": ["foot; leg", "足が痛いんです。", "My feet hurt, you see."],
+    "おなか": ["stomach, belly", "おなかが痛いです。", "I have a stomachache."],
+    "痛い": ["painful; it hurts", "頭が痛いです。", "I have a headache."],
+    "鼻": ["nose", "かっぱさんの鼻は小さいですね。", "Kappa's nose is small, isn't it?"],
+    "耳": ["ear", "耳に水が入りました。", "Water got in my ear."]
+  },
+  "grammar": {
+    "G73": {
+      "explain": "んです after a sentence gives the reason or the story behind what is happening: 足が痛いんです (My feet hurt, you see). After an い-adjective, put んです straight on: 痛いんです. After a noun or a な-adjective, put な in between: 有名なんです. As a question, んですか asks for the story: どこが痛いんですか (Where does it hurt?).",
+      "examples": [["頭が痛いんです。", "I have a headache, you see."], ["どこが痛いんですか。", "Where does it hurt?"]]
+    }
+  },
+  "sentences": [
+    ["体を洗ってから、お風呂に入ります。", "I wash my body, then get into the bath."],
+    ["かっぱさんの体は緑です。", "Kappa's body is green."],
+    ["友達は体が大きいです。", "My friend is big."],
+    ["お風呂の中で体を洗ってはいけません。", "You must not wash your body in the bath."],
+    ["頭と体を洗います。", "I wash my hair and my body."],
+    ["頭を洗ってもいいですか。", "May I wash my hair?"],
+    ["頭が痛いんです。", "I have a headache, you see."],
+    ["友達は頭が痛いんですか。", "Does your friend have a headache?"],
+    ["目を開けてください。", "Please open your eyes."],
+    ["せっけんが目に入りました。", "Soap got in my eyes."],
+    ["目が痛いんです。", "My eyes hurt, you see."],
+    ["かっぱさんの口は黄色いです。", "Kappa's mouth is yellow."],
+    ["口の中が痛いんです。", "The inside of my mouth hurts, you see."],
+    ["シャワーで耳を洗います。", "I wash my ears in the shower."],
+    ["手を見せてください。", "Please show me your hand."],
+    ["右の手が痛いんです。", "My right hand hurts, you see."],
+    ["手と足を洗ってください。", "Please wash your hands and feet."],
+    ["今日、三時間歩きました。足が痛いんです。", "I walked for three hours today. My feet hurt, you see."],
+    ["足を見せてください。", "Please show me your foot."],
+    ["お風呂に足を入れます。", "I put my feet into the bath."],
+    ["かっぱさんの足は短いですね。", "Kappa's legs are short, aren't they?"],
+    ["おなかが痛いんですか。", "Does your stomach hurt?"],
+    ["かっぱさんはおなかが痛いんです。りんごを五つ食べました。", "Kappa has a stomachache, you see. He ate five apples."],
+    ["おなかと頭が痛いんです。", "My stomach and my head hurt, you see."],
+    ["どこが痛いんですか。", "Where does it hurt?"],
+    ["痛いですか。", "Does it hurt?"],
+    ["いいえ、あまり痛くないです。", "No, it doesn't hurt much."],
+    ["とても痛いんです。", "It really hurts, you see."],
+    ["足が痛いんですか。", "Do your feet hurt?"],
+    ["鼻が赤いですね。", "Your nose is red, isn't it?"],
+    ["鼻に水が入りました。", "Water got up my nose."],
+    ["鼻と口を見せてください。", "Please show me your nose and mouth."],
+    ["耳が痛いんです。", "My ear hurts, you see."],
+    ["かっぱさんの耳はどこですか。", "Where are Kappa's ears?"],
+    ["友達は来ません。頭が痛いんです。", "My friend isn't coming. They have a headache, you see."],
+    ["いいえ、暑いんです。", "No, I'm hot, you see."],
+    ["このお風呂は有名なんです。", "This bath is famous, you see."],
+    ["温泉は高いんですか。", "Is the hot spring expensive?"],
+    ["いいえ、安いんです。四百円です。", "No, it's cheap, you see. It's 400 yen."]
+  ],
+  "dialogue": [
+    ["kappa", "足が痛いんです。今日、三時間歩きました。", "My feet hurt, you see. I walked for three hours today."],
+    ["you", "私も足が痛いです。お風呂に足を入れましょう。", "My feet hurt too. Let's put our feet in the bath."],
+    ["kappa", "友達はどこですか。", "Where's your friend?"],
+    ["you", "ホテルにいます。頭が痛いんです。", "At the hotel. They have a headache, you see."],
+    ["kappa", "頭ですか。おなかも痛いんですか。", "Their head? Does their stomach hurt too?"],
+    ["you", "いいえ、おなかは痛くないです。", "No, their stomach doesn't hurt."]
+  ],
+  "questions": [
+    ["Why do Kappa's feet hurt?", "He walked for three hours", "He ran in the bath", "He swam for an hour"],
+    ["Where is the friend?", "At the hotel", "In the bath", "At the station"],
+    ["What hurts the friend?", "Their head", "Their stomach", "Their feet"]
+  ],
+  "homework": [
+    ["頭が[痛いな]んです。", "痛い", "痛く", "I have a headache, you see.", "痛い is an い-adjective: it goes straight before んです, with no な: 痛いんです."],
+    ["おなか[を]痛いです。", "が", "で", "I have a stomachache.", "What hurts takes が: おなかが痛いです."],
+    ["お風呂に足を[入りました]。", "入れました", "入れりました", "I put my feet into the bath.", "You put your feet in, so it is 入れる (put in), with を: 足を入れました. 入る is for going in yourself."],
+    ["かっぱさんの体は[緑い]です。", "緑", "緑の", "Kappa's body is green.", "緑 is a noun, so it takes です with no い: 緑です."]
+  ],
+  "translate": [
+    ["My feet hurt.", "[手]が痛いです。", "足", "頭", "The teacher wrote “feet”, so it is 足; 手 means hand."],
+    ["Please open your mouth.", "[目]を開けてください。", "口", "耳", "The teacher wrote “mouth”, so it is 口; 目 means eye."],
+    ["Does your stomach hurt?", "おなかが[痛いんです]。", "痛いんですか", "痛くないです", "The teacher wrote a question, so it ends with か: 痛いんですか."],
+    ["Water got in my ear.", "[鼻]に水が入りました。", "耳", "口", "The teacher wrote “ear”, so it is 耳; 鼻 means nose."]
+  ],
+  "essay": [
+    {"title": "Three hours on foot", "lines": [
+      ["今日、友達と三時間歩きました。", "Today I walked with my friend for three hours."],
+      ["[手]が痛いんです。", "足", "頭", "My feet hurt, you see.", "Kappa walked for three hours and then put his feet in the hot spring, so it is his feet that hurt: 足."],
+      ["それから、温泉に足を入れました。", "Then I put my feet in the hot spring."],
+      ["温泉は体にいいです。", "Hot springs are good for the body."]
+    ]},
+    {"title": "Soap in my eyes", "lines": [
+      ["お風呂で頭を洗いました。", "I washed my hair in the bath."],
+      ["せっけんが目に入りました。", "Soap got in my eyes."],
+      ["[耳]が痛いんです。", "目", "鼻", "My eyes hurt, you see.", "The soap got in Kappa's eyes, so it is his eyes that hurt: 目."],
+      ["シャワーで目を洗いました。", "I washed my eyes with the shower."]
+    ]}
+  ],
+  "call": {
+    "from": "tanuki",
+    "about": "Tanuki calls from the hotel: your friend is not feeling well.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tanuki", "もしもし、たぬきです。今、どこにいますか。", "Hello, it's Tanuki. Where are you now?"],
+      ["you", "温泉の外にいます。", "Say you're outside the hot spring.", ["今、温泉の外にいます。", "外にいます。"], ["温泉の外にあります。", "ホテルの中にいます。"]],
+      ["tanuki", "お友達はホテルの部屋にいますよ。頭が痛いんですか。", "Your friend is in the hotel room, you know. Do they have a headache?"],
+      ["you", "はい、頭が痛いんです。", "Say yes, they have a headache.", ["はい、頭が痛いです。", "はい、痛いんです。"], ["はい、おなかが痛いんです。", "いいえ、頭は痛くないです。"]],
+      ["tanuki", "ホテルには医者がいますよ。六時半に部屋に来ます。", "There's a doctor at the hotel, you know. They'll come to the room at 6:30."],
+      ["you", "ありがとうございます。六時半に帰ります。", "Thank him. Say you'll be back at 6:30.", ["六時半に帰ります。", "ありがとうございます。六時半にホテルに帰ります。"], ["ありがとうございます。七時半に帰ります。", "ありがとうございます。六時半に来ました。"]],
+      ["tanuki", "かっぱさんも元気ですか。", "Is Kappa well too?"],
+      ["you", "はい。でも、足が痛いんです。", "Say yes, but his feet hurt.", ["はい、でも足が痛いんです。", "はい。でも、足が痛いです。"], ["はい。でも、手が痛いんです。", "いいえ、足は痛くないです。"]],
+      ["tanuki", "温泉は体にいいですよ。はい、しつれいします。", "Hot springs are good for the body, you know. OK, goodbye."]
+    ]
+  }
+}

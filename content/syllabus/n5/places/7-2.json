@@ -1,0 +1,99 @@
+{
+  "words": {
+    "危ない": ["dangerous", "ここは危ないです。", "It's dangerous here."],
+    "外": ["outside", "外にもお風呂があります。", "There's a bath outside too."],
+    "消す": ["to turn off; to put out", "テレビを消します。", "I turn off the TV."],
+    "つける": ["to turn on", "テレビをつけます。", "I turn on the TV."],
+    "押す": ["to push; to press", "ボタンを押してください。", "Please press the button."],
+    "引く": ["to pull", "ここを引いてください。", "Please pull here."],
+    "止まる": ["to stop (by itself)", "時計が止まりました。", "The clock has stopped."],
+    "たばこ": ["cigarette; tobacco", "たばこは外で吸ってください。", "Please smoke outside."],
+    "吸う": ["to smoke; to breathe in", "ここでたばこを吸ってはいけません。", "You must not smoke here."],
+    "貼る": ["to stick, to put up (paper)", "入口に紙を貼ります。", "I'll put a sheet of paper up at the entrance."]
+  },
+  "grammar": {
+    "G55": {
+      "explain": "To say something is not allowed, take the て-form and add はいけません: 泳いではいけません (You must not swim). It is what rules and signs say. The は is read わ. To ask if you may, you already know てもいいですか; the answer no is いいえ、〜てはいけません.",
+      "examples": [["お風呂で泳いではいけません。", "You must not swim in the bath."], ["ここで写真を撮ってはいけません。", "You must not take photos here."]]
+    }
+  },
+  "sentences": [
+    ["お風呂で走ってはいけません。危ないですよ。", "You must not run in the bath. It's dangerous, you know."],
+    ["この道は危ないですね。", "This road is dangerous, isn't it?"],
+    ["危ないです！止まってください！", "It's dangerous! Please stop!"],
+    ["子供はひとりで入ってはいけません。危ないですから。", "Children must not go in alone, because it's dangerous."],
+    ["外は涼しいですね。", "It's cool outside, isn't it?"],
+    ["外で待ってください。", "Please wait outside."],
+    ["外のお風呂に入りたいです。", "I want to go into the outdoor bath."],
+    ["テレビを消してください。", "Please turn off the TV."],
+    ["ラジオを消してもいいですか。", "May I turn off the radio?"],
+    ["たばこを消してください。", "Please put out your cigarette."],
+    ["テレビをつけてもいいですか。", "May I turn on the TV?"],
+    ["ラジオをつけましょうか。", "Shall I turn on the radio?"],
+    ["かっぱさんはテレビをつけました。", "Kappa turned on the TV."],
+    ["シャワーは、このボタンを押します。", "For the shower, you press this button."],
+    ["人を押してはいけません。", "You must not push people."],
+    ["自転車を押して歩きます。", "I walk, pushing my bicycle."],
+    ["かばんを引いて歩きます。", "I walk, pulling my bag."],
+    ["押してはいけません。引いてください。", "You must not push. Please pull."],
+    ["バスはホテルの前に止まります。", "The bus stops in front of the hotel."],
+    ["シャワーの水が止まりました。", "The water in the shower has stopped."],
+    ["バスが止まりました。", "The bus has stopped."],
+    ["友達はたばこを吸いません。", "My friend doesn't smoke."],
+    ["たばこを吸ってもいいですか。", "May I smoke?"],
+    ["いいえ、温泉の中で吸ってはいけません。", "No, you must not smoke inside the hot spring."],
+    ["たぬきさんは入口に紙を貼りました。", "Tanuki put up a sheet of paper at the entrance."],
+    ["ここに紙を貼ってはいけません。", "You must not stick paper here."],
+    ["部屋に写真を貼ってもいいですか。", "May I put up photos in the room?"],
+    ["お風呂で泳いではいけません。", "You must not swim in the bath."],
+    ["お風呂の中で写真を撮ってはいけません。", "You must not take photos in the bath."],
+    ["靴で入ってはいけません。", "You must not go in with your shoes on."],
+    ["お風呂の中でせっけんを使ってはいけません。", "You must not use soap in the bath."],
+    ["このかばんは重いですから、引いて歩きます。", "This bag is heavy, so I pull it as I walk."],
+    ["ここを引いて、シャワーを浴びます。", "You pull here and take a shower."],
+    ["いいえ、泳いではいけません。", "No, you must not swim."],
+    ["たぬきさんは外にいますか。", "Is Tanuki outside?"],
+    ["外で写真を撮ってもいいですか。", "May I take photos outside?"],
+    ["お風呂でテレビを見てはいけません。", "You must not watch TV in the bath."],
+    ["夜十一時にテレビを消します。", "I turn off the TV at 11:00 at night."]
+  ],
+  "dialogue": [
+    ["kappa", "このお風呂で泳いでもいいですか。", "May I swim in this bath?"],
+    ["tanuki", "いいえ、泳いではいけません。危ないですよ。", "No, you must not swim. It's dangerous, you know."],
+    ["you", "外で写真を撮ってもいいですか。", "May I take photos outside?"],
+    ["tanuki", "はい、外はいいですよ。でも、お風呂の中で撮ってはいけません。", "Yes, outside is fine. But you must not take photos in the bath."],
+    ["kappa", "シャワーはボタンを押しますか。", "For the shower, do I press a button?"],
+    ["tanuki", "いいえ、ここを引いてください。", "No, please pull here."]
+  ],
+  "questions": [
+    ["May Kappa swim in the bath?", "No, it's not allowed", "Yes, he may", "Only outside"],
+    ["Where may you take photos?", "Outside", "In the bath", "In the shower"],
+    ["How do you turn on the shower?", "You pull here", "You press a button", "You push here"]
+  ],
+  "homework": [
+    ["ここで[泳ぐては]いけません。", "泳いでは", "泳ぎては", "You must not swim here.", "泳ぐ ends in ぐ: its て-form is 泳いで, so 泳いではいけません."],
+    ["お風呂で写真を撮っては[いいです]。", "いけません", "いけます", "You must not take photos in the bath.", "Not allowed is てはいけません. To say you may, it is てもいいです, with も."],
+    ["写真は外[に]撮ってください。", "で", "を", "Please take photos outside.", "pair: で:place / に:at"],
+    ["ボタンを[押すて]ください。", "押して", "押いて", "Please press the button.", "押す ends in す: its て-form is 押して."]
+  ],
+  "translate": [
+    ["You must not run here.", "ここで[走ってもいいです]。", "走ってはいけません", "走ってください", "The teacher wrote “must not”, so it is 走ってはいけません; 走ってもいいです means you may run."],
+    ["Please turn off the TV.", "テレビを[つけて]ください。", "消して", "押して", "The teacher wrote “turn off”, so it is 消して; つけて means turn on."],
+    ["Please smoke outside.", "たばこは[中]で吸ってください。", "外", "前", "The teacher wrote “outside”, so it is 外; 中 means inside."],
+    ["The bus stops in front of the hotel.", "バスはホテルの[後ろ]に止まります。", "前", "横", "The teacher wrote “in front of”, so it is 前; 後ろ means behind."]
+  ],
+  "essay": [
+    {"title": "Three things you must not do in the bath", "lines": [
+      ["ホテルの温泉はきれいです。", "The hotel's hot spring is clean."],
+      ["お風呂で泳いではいけません。", "You must not swim in the bath."],
+      ["お風呂で写真を撮ってはいけません。", "You must not take photos in the bath."],
+      ["お風呂で走って[もいいです]。", "はいけません", "ください", "You must not run in the bath.", "The title says these are things you must not do, so it is 走ってはいけません; 走ってもいいです means you may run."]
+    ]},
+    {"title": "A photo outside, not in the bath", "lines": [
+      ["お風呂の中で写真を撮ってはいけません。", "You must not take photos in the bath."],
+      ["私は友達の写真を[中]で撮りました。", "外", "前", "I took a photo of my friend outside.", "The title says the photo was taken outside, not in the bath, so it is 外; 中 means inside."],
+      ["外は涼しいです。", "It's cool outside."],
+      ["いい写真です。", "It's a good photo."]
+    ]}
+  ]
+}

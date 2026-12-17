@@ -1,0 +1,104 @@
+{
+  "words": {
+    "病気": ["illness; ill", "友達は病気ですか。", "Is your friend ill?"],
+    "風邪": ["a cold", "風邪を引きました。", "I caught a cold."],
+    "薬": ["medicine", "薬を飲みます。", "I take medicine."],
+    "病院": ["hospital", "病院はどこですか。", "Where is the hospital?"],
+    "大丈夫": ["all right, OK", "大丈夫ですか。", "Are you all right?"],
+    "疲れる": ["to get tired", "疲れました。", "I'm tired."],
+    "困る": ["to be in trouble, to not know what to do", "困りましたね。", "That's a problem, isn't it?"],
+    "死ぬ": ["to die", "魚が死にました。", "The fish died."]
+  },
+  "grammar": {
+    "G56": {
+      "explain": "The ない-form is the plain “not” of a verb, and you make it from the dictionary form. る-verbs drop る and add ない: 食べる → 食べない. う-verbs change the last sound to the あ-sound and add ない: 飲む → 飲まない, 入る → 入らない, and う becomes わ: 吸う → 吸わない. 来る → 来ない (こない). You use it first in ないでください.",
+      "examples": [["お風呂に入らないでください。", "Please don't get in the bath."], ["どうして病院に行かないんですか。", "Why aren't you going to the hospital?"]]
+    },
+    "G57": {
+      "explain": "To ask someone not to do something, put でください after the ない-form: 入らないでください (Please don't go in). It is softer than てはいけません, which says a rule. Compare: 入ってください (please go in), 入らないでください (please don't go in).",
+      "examples": [["写真を撮らないでください。", "Please don't take photos."], ["今日、外に出ないでください。", "Please don't go outside today."]]
+    }
+  },
+  "sentences": [
+    ["友達は病気です。", "My friend is ill."],
+    ["重い病気じゃないです。風邪です。", "It isn't a serious illness. It's a cold."],
+    ["病気ですから、部屋で休みます。", "I'm ill, so I'll rest in the room."],
+    ["病気の友達に薬を持って来ました。", "I brought medicine for my sick friend."],
+    ["風邪ですか。", "Is it a cold?"],
+    ["はい、風邪ですね。", "Yes, it's a cold."],
+    ["昨日、雨の中を歩きました。風邪を引きました。", "Yesterday I walked in the rain. I caught a cold."],
+    ["かっぱさんは風邪を引きません。", "Kappa doesn't catch colds."],
+    ["風邪の薬はありますか。", "Do you have any cold medicine?"],
+    ["この薬を飲んでください。", "Please take this medicine."],
+    ["晩ご飯を食べてから、薬を飲んでください。", "Please take the medicine after eating dinner."],
+    ["薬は甘いですか。", "Is the medicine sweet?"],
+    ["いいえ、この薬は甘くないです。", "No, this medicine isn't sweet."],
+    ["薬はかばんの中にあります。", "The medicine is in my bag."],
+    ["病院に行きますか。", "Will you go to the hospital?"],
+    ["この町に病院はありますか。", "Is there a hospital in this town?"],
+    ["病院はホテルの近くにあります。", "The hospital is near the hotel."],
+    ["どうして病院に行かないんですか。", "Why aren't you going to the hospital?"],
+    ["風邪ですから、ホテルで休みます。", "It's a cold, so I'll rest at the hotel."],
+    ["はい、大丈夫です。", "Yes, I'm all right."],
+    ["友達は大丈夫ですか。", "Is your friend all right?"],
+    ["大丈夫ですよ。重い病気じゃないです。", "It's all right. It isn't a serious illness."],
+    ["足は大丈夫ですか。", "Are your feet all right?"],
+    ["疲れましたか。", "Are you tired?"],
+    ["はい、とても疲れました。", "Yes, I'm very tired."],
+    ["三時間歩きましたから、疲れました。", "I walked for three hours, so I'm tired."],
+    ["友達は疲れています。", "My friend is tired."],
+    ["お金がありません。困りました。", "I have no money. I'm in trouble."],
+    ["かっぱさんは困っています。", "Kappa is in trouble."],
+    ["薬がありません。困りましたね。", "There's no medicine. That's a problem, isn't it?"],
+    ["風邪では死にませんよ。", "You won't die of a cold, you know."],
+    ["友達は死にません。大丈夫ですよ。", "Your friend won't die. They're all right, you know."],
+    ["今日、もう一度お風呂に入らないでください。", "Please don't take another bath today."],
+    ["お風呂に入らないでください。シャワーはいいですよ。", "Please don't get in the bath. A shower is fine."],
+    ["今日、外に出ないでください。", "Please don't go outside today."],
+    ["走らないでください。危ないですよ。", "Please don't run. It's dangerous, you know."],
+    ["ここでたばこを吸わないでください。", "Please don't smoke here."],
+    ["写真を撮らないでください。", "Please don't take photos."],
+    ["この薬はご飯の前に飲まないでください。", "Please don't take this medicine before meals."],
+    ["かばんをここに置かないでください。", "Please don't put your bag here."]
+  ],
+  "dialogue": [
+    ["tanuki", "お友達は大丈夫ですか。", "Is your friend all right?"],
+    ["you", "はい、風邪です。重い病気じゃないです。", "Yes, it's a cold. It isn't a serious illness."],
+    ["kappa", "病院に行きますか。", "Will they go to the hospital?"],
+    ["you", "いいえ、行きません。この薬を飲みます。", "No, they won't. They'll take this medicine."],
+    ["tanuki", "今日、もう一度お風呂に入らないでくださいね。", "Please don't take another bath today, OK?"],
+    ["you", "はい。友達はとても疲れています。部屋で休みます。", "OK. My friend is very tired. They'll rest in the room."]
+  ],
+  "questions": [
+    ["What's wrong with the friend?", "They have a cold", "They have a stomachache", "They hurt their foot"],
+    ["Will the friend go to the hospital?", "No, they'll take medicine", "Yes, tonight", "Yes, with Kappa"],
+    ["What mustn't the friend do today?", "Take another bath", "Take a shower", "Take the medicine"]
+  ],
+  "homework": [
+    ["ここに[入るないで]ください。", "入らないで", "入りないで", "Please don't come in here.", "入る is a う-verb: る becomes ら before ない, so 入らないで."],
+    ["私はとても[疲れるました]。", "疲れました", "疲れりました", "I'm very tired.", "疲れる is a る-verb: take off る and add ました, so 疲れました."],
+    ["薬[が]飲んでください。", "を", "に", "Please take the medicine.", "The medicine is what you take, so it takes を: 薬を飲んでください."],
+    ["お風呂に[入らなくて]ください。", "入らないで", "入らない", "Please don't get in the bath.", "Please don't is the ない-form, then で and ください: 入らないでください."]
+  ],
+  "translate": [
+    ["Please don't go outside today.", "今日、外に[出てください]。", "出ないでください", "出てもいいです", "The teacher wrote “don't”, so it is 出ないでください; 出てください asks them to go out."],
+    ["Is your friend all right?", "友達は[病気]ですか。", "大丈夫", "風邪", "The teacher wrote “all right”, so it is 大丈夫; 病気 means ill."],
+    ["The hospital is near the hotel.", "病院はホテルの[隣]にあります。", "近く", "後ろ", "The teacher wrote “near”, so it is 近く; 隣 means right next to."],
+    ["Kappa is tired.", "かっぱさんは[困って]います。", "疲れて", "休んで", "The teacher wrote “tired”, so it is 疲れています; 困っています means he is in trouble."]
+  ],
+  "essay": [
+    {"title": "Medicine after dinner", "lines": [
+      ["六時半に医者が部屋に来ました。", "At 6:30 the doctor came to the room."],
+      ["友達は風邪です。", "My friend has a cold."],
+      ["晩ご飯を食べてから、薬を飲みます。", "My friend will take the medicine after eating dinner."],
+      ["晩ご飯は八時からです。", "Dinner starts at 8:00."],
+      ["友達は[七時]に薬を飲みます。", "九時", "七時半", "My friend will take the medicine at 9:00.", "Dinner starts at 8:00 and the medicine comes after dinner, so it is 9:00; 7:00 is before dinner."]
+    ]},
+    {"title": "A tired kappa", "lines": [
+      ["今日、三時間歩きました。", "Today I walked for three hours."],
+      ["とても疲れました。", "I'm very tired."],
+      ["足も痛いんです。", "My feet hurt too, you see."],
+      ["部屋で[走ります]。", "休みます", "泳ぎます", "I'll rest in the room.", "Kappa is very tired and his feet hurt, so he will rest: 休みます."]
+    ]}
+  ]
+}

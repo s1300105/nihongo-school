@@ -1,0 +1,103 @@
+{
+  "words": {
+    "できる": ["can (do); to be able to", "日本語ができますか。", "Can you speak Japanese?"],
+    "絵": ["picture, painting, drawing", "これはきれいな絵ですね。", "This is a beautiful picture, isn't it?"],
+    "動物": ["animal", "この絵の動物は何ですか。", "What is the animal in this picture?"],
+    "犬": ["dog", "ホテルに犬がいます。", "There's a dog at the hotel."],
+    "猫": ["cat", "ホテルの猫はかわいいですね。", "The hotel's cat is cute, isn't it?"],
+    "鳥": ["bird", "庭に鳥がいます。", "There's a bird in the garden."],
+    "ペット": ["pet", "ペットがいますか。", "Do you have a pet?"],
+    "プール": ["swimming pool", "このホテルにプールはありません。", "This hotel has no swimming pool."]
+  },
+  "grammar": {
+    "G61": {
+      "explain": "できます says you can do something. What you can do takes が: 日本語ができます (I can speak Japanese), ギターができます (I can play the guitar). Can't: できません. It also says something can be done in a place: ここでスポーツはできません.",
+      "examples": [["ギターができます。", "I can play the guitar."], ["かっぱさんは英語ができません。", "Kappa can't speak English."]]
+    },
+    "G59": {
+      "explain": "To say you like doing something, put の after the dictionary form, then が好きです: 読むのが好きです (I like reading). The の turns the action into a thing you can like. Any verb works: 泳ぐのが好きです, 写真を撮るのが好きです.",
+      "examples": [["本を読むのが好きです。", "I like reading books."], ["犬と遊ぶのが好きです。", "I like playing with dogs."]]
+    },
+    "G60": {
+      "explain": "It works the same with 上手 (good at) and 下手 (bad at): dictionary form, の, が, then 上手です or 下手です. かっぱさんは泳ぐのが上手です (Kappa is good at swimming). Say 上手 about other people; about yourself, 下手です sounds modest and is fine.",
+      "examples": [["かっぱさんは泳ぐのが上手です。", "Kappa is good at swimming."], ["私は料理を作るのが下手です。", "I'm bad at cooking."]]
+    }
+  },
+  "sentences": [
+    ["私は日本語が少しできます。", "I can speak a little Japanese."],
+    ["友達は料理ができます。", "My friend can cook."],
+    ["かっぱさんは英語ができません。", "Kappa can't speak English."],
+    ["何ができますか。", "What can you do?"],
+    ["たぬきさんはギターができますか。", "Can Tanuki play the guitar?"],
+    ["ここでスポーツはできません。", "You can't do sports here."],
+    ["部屋に動物の絵があります。", "There's a picture of animals in the room."],
+    ["この絵はたぬきさんの絵ですか。", "Is this picture Tanuki's?"],
+    ["絵を見るのが好きです。", "I like looking at pictures."],
+    ["たぬきさんは絵をかくのが上手です。", "Tanuki is good at drawing pictures."],
+    ["私は絵が下手です。", "I'm bad at drawing."],
+    ["動物が好きですか。", "Do you like animals?"],
+    ["温泉の近くに動物がいます。", "There are animals near the hot spring."],
+    ["いちばん好きな動物は何ですか。", "What's your favourite animal?"],
+    ["犬と遊ぶのが好きです。", "I like playing with dogs."],
+    ["私の家にも犬がいます。", "There's a dog at my house too."],
+    ["その犬は大きいですね。", "That dog is big, isn't it?"],
+    ["猫は魚が好きです。", "Cats like fish."],
+    ["猫が絵の前にいます。", "A cat is in front of the picture."],
+    ["猫と犬と、どちらが好きですか。", "Which do you like, cats or dogs?"],
+    ["鳥の絵がきれいですね。", "The picture of the bird is beautiful, isn't it?"],
+    ["鳥の声が好きです。", "I like the birds' song."],
+    ["あの鳥は何ですか。", "What's that bird over there?"],
+    ["私のペットは猫です。", "My pet is a cat."],
+    ["ホテルにペットと来てもいいですか。", "May I come to the hotel with a pet?"],
+    ["プールで泳ぐのが好きです。", "I like swimming in a pool."],
+    ["温泉はプールじゃないです。泳いではいけません。", "The hot spring isn't a pool. You must not swim."],
+    ["本を読むのが好きです。", "I like reading books."],
+    ["写真を撮るのが好きです。", "I like taking photos."],
+    ["温泉に入るのが好きですか。", "Do you like going in hot springs?"],
+    ["友達は歌を歌うのが好きです。", "My friend likes singing songs."],
+    ["かっぱさんは泳ぐのが上手です。", "Kappa is good at swimming."],
+    ["たぬきさんは歌うのが下手です。", "Tanuki is bad at singing."],
+    ["私は料理を作るのが下手です。", "I'm bad at cooking."],
+    ["友達は写真を撮るのが上手です。", "My friend is good at taking photos."],
+    ["日本語を話すのが好きです。", "I like speaking Japanese."],
+    ["かっぱさんは歌うのが好きですか。", "Does Kappa like singing?"]
+  ],
+  "dialogue": [
+    ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may have fun in this room. There's a TV, books and more."],
+    ["kappa", "きれいな絵ですね。動物の絵ですか。", "What a beautiful picture. Is it a picture of animals?"],
+    ["tanuki", "はい、犬と猫と鳥です。私は絵をかくのが好きです。", "Yes, a dog, a cat and a bird. I like drawing pictures."],
+    ["you", "たぬきさんの絵ですか。上手ですね。", "Is it your picture, Tanuki? You're good."],
+    ["tanuki", "ありがとうございます。かっぱさんは何ができますか。", "Thank you. What can you do, Kappa?"],
+    ["kappa", "私は泳ぐのが上手です。でも、ここにプールはありませんね。", "I'm good at swimming. But there's no pool here, is there?"]
+  ],
+  "questions": [
+    ["Who drew the picture?", "Tanuki", "Kappa", "Your friend"],
+    ["What animals are in the picture?", "A dog, a cat and a bird", "Two dogs and a cat", "Three birds"],
+    ["What is Kappa good at?", "Swimming", "Drawing", "Singing"]
+  ],
+  "homework": [
+    ["本を[読む]が好きです。", "読むの", "読みの", "I like reading books.", "Before が好き, a verb needs の after it: 読むのが好きです."],
+    ["かっぱさんは[泳ぎます]のが上手です。", "泳ぐ", "泳いで", "Kappa is good at swimming.", "Before の, a verb takes its dictionary form: 泳ぐのが上手です."],
+    ["私は英語[を]できます。", "が", "に", "I can speak English.", "With できます, what you can do takes が: 英語ができます."],
+    ["ホテルに猫が[あります]。", "います", "いません", "There's a cat at the hotel.", "pair: います / あります"]
+  ],
+  "translate": [
+    ["I like dogs.", "[猫]が好きです。", "犬", "鳥", "The teacher wrote “dogs”, so it is 犬; 猫 means cat."],
+    ["Kappa can't speak English.", "かっぱさんは英語が[できます]。", "できません", "わかります", "The teacher wrote “can't”, so it is できません; できます means he can."],
+    ["My friend is good at taking photos.", "友達は写真を撮るのが[下手]です。", "上手", "好き", "The teacher wrote “good at”, so it is 上手; 下手 means bad at."],
+    ["This hotel has no swimming pool.", "このホテルにプールは[あります]。", "ありません", "いません", "The teacher wrote “no pool”, so it is ありません; あります says there is one."]
+  ],
+  "essay": [
+    {"title": "Three pictures by Tanuki", "lines": [
+      ["一階の部屋に、たぬきさんの絵が三枚あります。", "In the room on the 1st floor there are three of Tanuki's pictures."],
+      ["一枚は動物の絵です。", "One is a picture of animals."],
+      ["犬と猫と鳥がいます。", "There are a dog, a cat and a bird in it."],
+      ["温泉の絵は[三枚]です。", "二枚", "二本", "There are two pictures of the hot spring.", "There are three pictures and one is of animals, so the hot spring pictures are 二枚."]
+    ]},
+    {"title": "Good at swimming, bad at singing", "lines": [
+      ["私は[歌う]のが上手です。", "泳ぐ", "読む", "I'm good at swimming.", "The title says Kappa is good at swimming and bad at singing, so it is 泳ぐ."],
+      ["でも、歌うのは下手です。", "But I'm bad at singing."],
+      ["プールで泳ぐのが大好きです。", "I love swimming in a pool."]
+    ]}
+  ]
+}

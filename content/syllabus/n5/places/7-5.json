@@ -1,0 +1,105 @@
+{
+  "words": {
+    "窓": ["window", "窓を開けてください。", "Please open the window."],
+    "ドア": ["door", "ドアを閉めてください。", "Please close the door."],
+    "いす": ["chair", "いすに座ってください。", "Please sit on the chair."],
+    "机": ["desk", "机の上に本があります。", "There's a book on the desk."],
+    "テーブル": ["table", "テーブルの上にお茶があります。", "There's tea on the table."],
+    "開く": ["to open (by itself)", "ドアが開きます。", "The door opens."],
+    "閉まる": ["to close, to shut (by itself)", "ドアが閉まりました。", "The door closed."],
+    "明るい": ["bright, light", "この部屋は明るいですね。", "This room is bright, isn't it?"],
+    "暗い": ["dark", "外は暗いですね。", "It's dark outside, isn't it?"],
+    "電気": ["electric light; electricity", "電気をつけてください。", "Please turn on the light."],
+    "ベッド": ["bed", "ベッドが三つあります。", "There are three beds."],
+    "戸": ["sliding door; door (Japanese style)", "戸を引いてください。", "Please slide the door open."],
+    "本棚": ["bookshelf", "本棚に本があります。", "There are books on the bookshelf."],
+    "花瓶": ["vase", "花瓶に花があります。", "There are flowers in the vase."],
+    "冷蔵庫": ["refrigerator, fridge", "冷蔵庫に牛乳があります。", "There's milk in the fridge."],
+    "ストーブ": ["heater, stove (for warming a room)", "夏ですから、ストーブはつけません。", "It's summer, so we don't turn on the heater."],
+    "スリッパ": ["slippers", "スリッパを履いてください。", "Please put on slippers."]
+  },
+  "sentences": [
+    ["窓を開けてもいいですか。", "May I open the window?"],
+    ["窓の外に何がありますか。", "What's outside the window?"],
+    ["この部屋の窓は大きいですね。", "This room's window is big, isn't it?"],
+    ["窓が開きました。", "The window opened."],
+    ["窓は閉まっています。", "The window is closed."],
+    ["ドアが開きません。", "The door won't open."],
+    ["ドアは閉まっていますか。", "Is the door closed?"],
+    ["ドアの前にスリッパがあります。", "There are slippers in front of the door."],
+    ["このドアは押してください。", "Please push this door."],
+    ["いすが三つあります。", "There are three chairs."],
+    ["窓の前にテーブルといすがあります。", "There's a table and chairs in front of the window."],
+    ["このいすに座ってもいいですか。", "May I sit on this chair?"],
+    ["机の上に何がありますか。", "What's on the desk?"],
+    ["机で手紙を書きます。", "I write a letter at the desk."],
+    ["かっぱさんは机の横にいます。", "Kappa is beside the desk."],
+    ["テーブルにお茶を置きます。", "I put the tea on the table."],
+    ["テーブルは窓の前です。", "The table is in front of the window."],
+    ["このテーブルは小さいですね。", "This table is small, isn't it?"],
+    ["温泉は午前六時に開きます。", "The hot spring opens at 6:00 a.m."],
+    ["店は何時に開きますか。", "What time does the shop open?"],
+    ["温泉は午後十一時に閉まります。", "The hot spring closes at 11:00 p.m."],
+    ["窓が閉まりません。", "The window won't close."],
+    ["窓が大きいですから、部屋が明るいです。", "The window is big, so the room is bright."],
+    ["電気をつけました。明るいですね。", "I turned on the light. It's bright, isn't it?"],
+    ["明るい部屋が好きです。", "I like bright rooms."],
+    ["部屋が暗いです。電気をつけてください。", "The room is dark. Please turn on the light."],
+    ["暗い道は危ないです。", "Dark roads are dangerous."],
+    ["この部屋は少し暗いです。", "This room is a little dark."],
+    ["電気を消してもいいですか。", "May I turn off the light?"],
+    ["電気はドアの横です。", "The light switch is beside the door."],
+    ["かっぱさんはベッドの上にいます。", "Kappa is on the bed."],
+    ["ベッドの横に机があります。", "There's a desk beside the bed."],
+    ["この戸を開けてもいいですか。", "May I open this sliding door?"],
+    ["戸が閉まっています。", "The sliding door is closed."],
+    ["本棚の本を読んでもいいですか。", "May I read the books on the bookshelf?"],
+    ["本棚は机の隣です。", "The bookshelf is next to the desk."],
+    ["テーブルの上の花瓶はきれいですね。", "The vase on the table is pretty, isn't it?"],
+    ["この花瓶は古いです。", "This vase is old."],
+    ["冷蔵庫の中に何がありますか。", "What's in the fridge?"],
+    ["冷蔵庫の水を飲んでもいいですか。", "May I drink the water in the fridge?"],
+    ["ストーブは本棚の横にあります。", "The heater is beside the bookshelf."],
+    ["冬はストーブをつけます。", "In winter we turn on the heater."],
+    ["かっぱさんのスリッパはどれですか。", "Which slippers are Kappa's?"]
+  ],
+  "dialogue": [
+    ["tanuki", "ここがお部屋です。", "This is your room."],
+    ["kappa", "明るい部屋ですね。窓が大きいです。", "What a bright room. The window is big."],
+    ["you", "ベッドはいくつありますか。", "How many beds are there?"],
+    ["tanuki", "三つあります。冷蔵庫に水と牛乳がありますよ。", "There are three. There's water and milk in the fridge, you know."],
+    ["you", "外は暗いですね。電気をつけてもいいですか。", "It's dark outside, isn't it? May I turn on the light?"],
+    ["tanuki", "はい、いいですよ。電気はドアの横です。", "Yes, go ahead. The light switch is beside the door."]
+  ],
+  "questions": [
+    ["How many beds are in the room?", "Three", "Two", "Four"],
+    ["What is in the fridge?", "Water and milk", "Tea and milk", "Water and tea"],
+    ["Where is the light switch?", "Beside the door", "Beside the window", "Beside the bed"]
+  ],
+  "homework": [
+    ["窓[を]開きました。", "が", "に", "The window opened.", "開く means it opens by itself, so the window takes が: 窓が開きました. With を, it is 開ける: 窓を開けました."],
+    ["ドアを[閉まって]ください。", "閉めて", "閉まりて", "Please close the door.", "You close the door yourself, so it is 閉める: 閉めてください. 閉まる is for a door that closes by itself."],
+    ["[明るいな]部屋が好きです。", "明るい", "明るく", "I like bright rooms.", "明るい is an い-adjective: it goes straight before a noun, with no な: 明るい部屋."],
+    ["いす[を]座ってください。", "に", "で", "Please sit on the chair.", "座る takes に for what you sit on: いすに座ってください."]
+  ],
+  "translate": [
+    ["The room is dark.", "部屋が[明るい]です。", "暗い", "広い", "The teacher wrote “dark”, so it is 暗い; 明るい means bright."],
+    ["There are three beds.", "ベッドが[二つ]あります。", "三つ", "三人", "The teacher wrote three beds, so it is 三つ; 二つ is two."],
+    ["The door closed.", "ドアが[開きました]。", "閉まりました", "閉めました", "The teacher wrote “closed”, so it is 閉まりました; 開きました means it opened."],
+    ["The vase is on the table.", "花瓶は[机]の上にあります。", "テーブル", "いす", "The teacher wrote “table”, so it is テーブル; 机 is a desk."]
+  ],
+  "essay": [
+    {"title": "What's in the fridge", "lines": [
+      ["部屋に冷蔵庫があります。", "There's a fridge in the room."],
+      ["冷蔵庫の中に牛乳が二本あります。", "There are two bottles of milk in the fridge."],
+      ["水も一本あります。", "There's one bottle of water too."],
+      ["全部で[二本]です。", "三本", "三つ", "That's three bottles in all.", "Two bottles of milk and one of water make three. Bottles are long things, so they take 本: 三本."]
+    ]},
+    {"title": "Dark outside, bright inside", "lines": [
+      ["今、午後七時です。", "It's 7:00 p.m. now."],
+      ["外は暗いです。", "It's dark outside."],
+      ["部屋の電気を[消しました]。", "つけました", "開けました", "I turned on the light in the room.", "The title says it is bright inside, and the room is bright, so the light is on: つけました."],
+      ["部屋は明るいです。", "The room is bright."]
+    ]}
+  ]
+}

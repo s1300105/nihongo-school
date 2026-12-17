@@ -1,0 +1,101 @@
+{
+  "words": {
+    "温泉": ["hot spring; a hot-spring bath", "この町の温泉は有名です。", "The hot springs of this town are famous."],
+    "お風呂": ["bath (the usual, polite word)", "お風呂はどこですか。", "Where is the bath?"],
+    "風呂": ["bath (plain; on signs)", "風呂は午前六時からです。", "The bath is open from 6:00 a.m."],
+    "シャワー": ["shower", "シャワーはあそこです。", "The showers are over there."],
+    "浴びる": ["to take (a shower)", "毎朝シャワーを浴びます。", "I take a shower every morning."],
+    "ホテル": ["hotel", "ホテルは温泉の隣です。", "The hotel is next to the hot spring."],
+    "部屋": ["room", "私の部屋はどこですか。", "Where is my room?"],
+    "せっけん": ["soap", "せっけんはシャワーの横にあります。", "The soap is beside the shower."]
+  },
+  "grammar": {
+    "G54": {
+      "explain": "To ask if you may do something, take the て-form and add もいいですか: 入ってもいいですか (May I go in?). To say yes: はい、いいですよ, or the whole verb again: はい、入ってもいいですよ (Yes, you may go in). Without か it gives permission: 使ってもいいです (You may use it).",
+      "examples": [["入ってもいいですか。", "May I go in?"], ["はい、使ってもいいですよ。", "Yes, you may use it."]]
+    }
+  },
+  "sentences": [
+    ["この町には温泉があります。", "There are hot springs in this town."],
+    ["温泉に入りたいです。", "I want to go into the hot spring."],
+    ["あれは温泉ですか。", "Is that over there the hot spring?"],
+    ["はい、あれは有名な温泉ですよ。", "Yes, that's a famous hot spring, you know."],
+    ["温泉は午前六時から午後十一時までです。", "The hot spring is open from 6:00 a.m. to 11:00 p.m."],
+    ["かっぱさんと一緒に温泉に行きます。", "I'm going to the hot spring with Kappa."],
+    ["温泉の入口で靴を脱ぎます。", "We take off our shoes at the entrance of the hot spring."],
+    ["温泉の前で写真を撮ってもいいですか。", "May I take a photo in front of the hot spring?"],
+    ["お風呂は大きいですね。", "The bath is big, isn't it?"],
+    ["一緒にお風呂に入りましょう。", "Let's get in the bath together."],
+    ["かっぱさんはお風呂が大好きです。", "Kappa loves baths."],
+    ["今、お風呂に入ってもいいですか。", "May I get in the bath now?"],
+    ["このホテルにお風呂はありますか。", "Does this hotel have a bath?"],
+    ["一時間お風呂に入りました。", "I was in the bath for an hour."],
+    ["風呂は右です。", "The bath is on the right.", ["お風呂は右です。"]],
+    ["風呂の時間は午後十一時までです。", "Bath time is until 11:00 p.m.", ["お風呂の時間は午後十一時までです。"]],
+    ["このホテルの風呂は広いです。", "This hotel's bath is spacious.", ["このホテルのお風呂は広いです。"]],
+    ["シャワーはどこにありますか。", "Where are the showers?"],
+    ["シャワーは入口の右にあります。", "The showers are to the right of the entrance."],
+    ["シャワーを浴びてもいいですか。", "May I take a shower?"],
+    ["はい、浴びてもいいですよ。", "Yes, you may take one."],
+    ["シャワーを浴びてから、お風呂に入ります。", "After taking a shower, I get into the bath."],
+    ["友達は今、シャワーを浴びています。", "My friend is taking a shower now."],
+    ["シャワーを浴びたいです。", "I want to take a shower."],
+    ["ホテルはどこですか。", "Where is the hotel?"],
+    ["あのホテルは古いですね。", "That hotel over there is old, isn't it?"],
+    ["たぬきさんはホテルの入口にいます。", "Tanuki is at the hotel entrance."],
+    ["ホテルの部屋で休みたいです。", "I want to rest in the hotel room."],
+    ["部屋は広いですか。", "Is the room spacious?"],
+    ["部屋に入ってもいいですか。", "May I go into the room?"],
+    ["部屋にシャワーがあります。", "There's a shower in the room."],
+    ["部屋で写真を撮ってもいいですか。", "May I take photos in the room?"],
+    ["せっけんはありますか。", "Is there any soap?"],
+    ["このせっけんを使ってもいいですか。", "May I use this soap?"],
+    ["せっけんは百円です。", "The soap is 100 yen."],
+    ["入ってもいいですか。", "May I go in?"],
+    ["ここで待ってもいいですか。", "May I wait here?"],
+    ["かばんをここに置いてもいいですか。", "May I put my bag here?"],
+    ["はい、そこに置いてもいいですよ。", "Yes, you may put it there."],
+    ["かっぱさんも温泉に入ってもいいですか。", "May Kappa go into the hot spring too?"],
+    ["はい、かっぱさんも入ってもいいですよ。", "Yes, Kappa may go in too."]
+  ],
+  "dialogue": [
+    ["tanuki", "いらっしゃいませ。温泉ですか。", "Welcome. Are you here for the hot spring?"],
+    ["you", "はい。今、入ってもいいですか。", "Yes. May we go in now?"],
+    ["tanuki", "はい、いいですよ。温泉は午後十一時までです。", "Yes, that's fine. The hot spring is open until 11:00 p.m."],
+    ["kappa", "シャワーを浴びてもいいですか。", "May I take a shower?"],
+    ["tanuki", "はい。シャワーは入口の右にあります。せっけんは百円です。", "Yes. The showers are to the right of the entrance. Soap is 100 yen."],
+    ["you", "せっけんを一つください。", "One bar of soap, please."]
+  ],
+  "questions": [
+    ["Until what time is the hot spring open?", "Until 11:00 p.m.", "Until 10:00 p.m.", "Until 6:00 a.m."],
+    ["Where are the showers?", "To the right of the entrance", "To the left of the entrance", "In the hotel room"],
+    ["How much is the soap?", "100 yen", "200 yen", "400 yen"]
+  ],
+  "homework": [
+    ["お風呂に[入るも]いいですか。", "入っても", "入りても", "May I get in the bath?", "Before もいいですか, the verb takes its て-form: 入って, so 入ってもいいですか."],
+    ["お風呂[を]入ります。", "に", "で", "I get into the bath.", "入る takes に for what you go into: お風呂に入ります, 部屋に入ります."],
+    ["せっけんを[使うて]もいいですか。", "使って", "使いて", "May I use the soap?", "使う is a う-verb: う becomes って in the て-form, so 使って."],
+    ["部屋[で]シャワーがあります。", "に", "を", "There's a shower in the room.", "pair: に:at / で:place"]
+  ],
+  "translate": [
+    ["May I take a shower?", "シャワーを[浴びますか]。", "浴びてもいいですか", "浴びてください", "The teacher wrote “May I…?”, so it is 浴びてもいいですか; 浴びますか asks “Will you take one?”."],
+    ["The bath is big.", "お風呂は[小さい]です。", "大きい", "高い", "The teacher wrote “big”, so it is 大きい; 小さい means small."],
+    ["May I use this soap?", "[その]せっけんを使ってもいいですか。", "この", "あの", "The teacher wrote “this”, so it is この; その is that one, near you."],
+    ["The hotel is next to the hot spring.", "ホテルは温泉の[前]です。", "隣", "後ろ", "The teacher wrote “next to”, so it is 隣; 前 means in front of."]
+  ],
+  "essay": [
+    {"title": "Soap for three", "lines": [
+      ["今日、ホテルの温泉に来ました。", "Today I came to the hotel's hot spring."],
+      ["友達ふたりと一緒です。", "I'm with two friends."],
+      ["せっけんは一つ百円です。", "Soap is 100 yen a bar."],
+      ["三人のせっけんを買いました。", "I bought soap for the three of us."],
+      ["[二百円]でした。", "三百円", "四百円", "It was 300 yen.", "Three bars of soap at 100 yen each come to 300 yen, so it is 三百円."]
+    ]},
+    {"title": "An hour in the bath", "lines": [
+      ["温泉は午前六時から午後十一時までです。", "The hot spring is open from 6:00 a.m. to 11:00 p.m."],
+      ["友達と私は午後五時に来ました。", "My friend and I came at 5:00 p.m."],
+      ["一時間お風呂に入りました。", "We were in the bath for an hour."],
+      ["[午後五時]に出ました。", "午後六時", "午前六時", "We came out at 6:00 p.m.", "They came at 5:00 p.m. and stayed in the bath for an hour, so they came out at 6:00 p.m."]
+    ]}
+  ]
+}

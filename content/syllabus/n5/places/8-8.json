@@ -95,5 +95,20 @@
       ["今晩、言葉を覚えるつもりです。", "Tonight I plan to learn the words."],
       ["それでは、おやすみなさい。", "Well then, good night."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tengu",
+    "about": "Tengu swoops down out of the morning sky onto the trail in front of you.",
+    "lines": [
+      ["tengu", "おはよう！上から飛んで来た。よく寝た？", "Morning! I flew down from the top. Did you sleep well?"],
+      ["you", "はい、よく寝ました。", "Say yes, you slept well.", ["よく寝ました。"], ["いいえ、寝ませんでした。", "はい、よく食べました。"]],
+      ["tengu", "いいね。朝ご飯はもう食べた？", "Good. Have you had breakfast yet?"],
+      ["you", "はい、もう食べました。", "Say yes, you already have.", ["もう食べました。", "はい、食べました。"], ["いいえ、まだ食べていません。", "はい、もう寝ました。"]],
+      ["tengu", "そうか。お酒は持って来た？", "I see. Did you bring the sake?"],
+      ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],
+      ["tengu", "本当？ありがとう！テストのあとで飲む。じゃ、私は上に帰らなくちゃいけない。", "Really? Thanks! I'll drink it after the test. Well then, I have to go back up to the top."],
+      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
+      ["tengu", "テストは九時だ。忘れないで！", "The test is at 9:00. Don't forget!"]
+    ]
+  }
 }

@@ -47,7 +47,22 @@ const MOVE: Record<Screen, KappaAction> = { summary: "spinpose", streak: "joy", 
  * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today), the daily goal
  * (when it was just met) and new achievements, one screen each.
  */
-export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { reward: Reward; accuracy: number | null; seconds: number | null; title: string; exitHref: string }) {
+export function RewardScreens({
+  reward,
+  accuracy,
+  seconds,
+  title,
+  exitHref,
+  onContinue,
+}: {
+  reward: Reward;
+  accuracy: number | null;
+  seconds: number | null;
+  title: string;
+  exitHref: string;
+  /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). */
+  onContinue?: () => void;
+}) {
   const screens: Screen[] = [
     "summary",
     ...(reward.streak > reward.streak_before ? (["streak"] as const) : []),
@@ -69,9 +84,15 @@ export function RewardScreens({ reward, accuracy, seconds, title, exitHref }: { 
   }, [i, cheer]);
   const last = i === screens.length - 1;
   const next = last ? (
-    <Link href={exitHref} className={`${btn.green} w-full sm:w-72`}>
-      Continue
-    </Link>
+    onContinue ? (
+      <button type="button" onClick={onContinue} className={`${btn.green} w-full sm:w-72`} autoFocus>
+        Continue
+      </button>
+    ) : (
+      <Link href={exitHref} className={`${btn.green} w-full sm:w-72`}>
+        Continue
+      </Link>
+    )
   ) : (
     <button type="button" onClick={() => setI(i + 1)} className={`${btn.green} w-full sm:w-72`} autoFocus>
       Continue

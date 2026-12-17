@@ -82,7 +82,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   const glossary = glossaryOf([...earlier, { seq: place.seq, content: here.content as BuiltPlace }], place.rank, seenMap);
   const hereContent = here.content as BuiltPlace;
   const gate = scriptGate(earlier, { seq: place.seq, content: hereContent }, lesson, glossary);
-  return { place, plays, glossary, gate, call: hereContent.call, ...built };
+  return { place, plays, glossary, gate, call: hereContent.call, meet: hereContent.meet, ...built };
 }
 
 /** Kappa's Pond: kana not learned yet by this lesson are shown in romaji (null in later towns: every kana is known). */

@@ -26,7 +26,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
-  const steps = content ? stepsOf(d.lessons, !!content.call, d.notebook) : [];
+  const steps = content ? stepsOf(d.lessons, !!content.call, d.notebook, !!content.meet) : [];
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
@@ -57,7 +57,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         <>
           <Tile className="space-y-2">
             <p className="text-sm font-bold text-stone-600">
-              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → 2 → 3{content.call ? " → 電話" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → 2 → 3{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
             <div className="flex flex-wrap gap-2">
               <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
@@ -70,7 +70,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             <p className="text-xs font-bold text-stone-400">問題は生徒ごとに少しずつ変わります（見本の番号で作り直せます）。「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
           </Tile>
 
-          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} glossary={d.glossary} gates={d.gates} reviews={d.reviews} />
+          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary} gates={d.gates} reviews={d.reviews} />
 
           <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
           <MaterialList

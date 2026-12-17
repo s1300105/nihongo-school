@@ -47,6 +47,7 @@ export function ReviewWalk({
   placeId,
   steps,
   call,
+  meet,
   glossary,
   gates,
   reviews: initial,
@@ -54,6 +55,7 @@ export function ReviewWalk({
   placeId: string;
   steps: Step[];
   call: BuiltCall | null;
+  meet: BuiltCall | null;
   glossary: GlossEntry[];
   gates: (ScriptGateData | null)[];
   reviews: Review[];
@@ -109,7 +111,7 @@ export function ReviewWalk({
         {/* The screen, as in the lesson */}
         <ScriptProvider gate={gate}>
           <GlossaryProvider entries={glossary}>
-            <Screen key={`${at}`} step={step} call={call} index={at} count={steps.length} />
+            <Screen key={`${at}`} step={step} call={step.kind === "meet" ? meet : call} index={at} count={steps.length} />
           </GlossaryProvider>
         </ScriptProvider>
 
@@ -129,7 +131,7 @@ export function ReviewWalk({
           key={step.key}
           placeId={placeId}
           item={step.key}
-          shown={shownOf(step, call ? callText(call) : "")}
+          shown={shownOf(step, step.kind === "meet" ? (meet ? callText(meet) : "") : call ? callText(call) : "")}
           review={reviews.get(step.key)}
           onChange={(r) => set(step.key, r)}
           onSaved={(verdict) => {
@@ -157,8 +159,8 @@ export function ReviewWalk({
                     >
                       <StatusDot status={statusOf(reviews.get(s.key))} />
                       <span className="w-5 shrink-0 text-right text-stone-400">{s.n}</span>
-                      <span className="shrink-0">{s.kind === "call" ? "電話" : shownOf(s).kind}</span>
-                      {s.kind !== "call" && <span className="truncate font-medium text-stone-400">{shownOf(s).text.replace(/^[^：]*：/, "")}</span>}
+                      <span className="shrink-0">{s.kind === "call" ? "電話" : s.kind === "meet" ? "出会い" : shownOf(s).kind}</span>
+                      {s.kind !== "call" && s.kind !== "meet" && <span className="truncate font-medium text-stone-400">{shownOf(s).text.replace(/^[^：]*：/, "")}</span>}
                     </button>
                   </li>
                 ))}
@@ -175,7 +177,7 @@ export function ReviewWalk({
 function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | null; index: number; count: number }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
-  const x = step.kind === "call" ? null : step.x;
+  const x = step.kind === "call" || step.kind === "meet" ? null : step.x;
   const graded = x ? isGraded(x) : false;
   const onAnswer = useCallback((a: Answer) => setAnswer(a), []);
   const onDone = useCallback((right: boolean) => setResult({ right, correct: "" }), []);
@@ -190,9 +192,9 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
         <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-stone-900/[0.07]">
           <div className="h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b]" style={{ width: `${Math.max(3, progress * 100)}%` }} />
         </div>
-        <span className="text-xs font-extrabold text-stone-400">{step.kind === "call" ? "電話" : shownOf(step).kind}</span>
+        <span className="text-xs font-extrabold text-stone-400">{step.kind === "call" ? "電話" : step.kind === "meet" ? "出会い（道で）" : shownOf(step).kind}</span>
       </div>
-      <div className="mx-auto w-full max-w-2xl px-4 py-7">{step.kind === "call" ? call ? <CallTranscript call={call} /> : null : view}</div>
+      <div className="mx-auto w-full max-w-2xl px-4 py-7">{step.kind === "call" || step.kind === "meet" ? call ? <CallTranscript call={call} meet={step.kind === "meet"} /> : null : view}</div>
       {x ? (
         <div className={`border-t px-5 py-4 ${result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-stone-900/[0.06] bg-white/80"}`}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -272,22 +274,22 @@ function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, on
 }
 
 /** The phone call as a chat: the caller's lines, and on your turns what to say, the answer, what else counts, and the wrong choices. */
-function CallTranscript({ call }: { call: BuiltCall }) {
+function CallTranscript({ call, meet = false }: { call: BuiltCall; meet?: boolean }) {
   const name = CALLER[call.from] ?? call.from;
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-stone-900/[0.06]">
-        <span className="flex size-10 items-center justify-center rounded-full bg-kappa text-white">
-          <Phone className="size-5" aria-hidden />
+        <span className={`flex size-10 items-center justify-center rounded-full text-white ${meet ? "bg-rose-500" : "bg-kappa"}`}>
+          {meet ? <span className="text-xl font-black">!</span> : <Phone className="size-5" aria-hidden />}
         </span>
         <div>
-          <p className="font-black">{name} is calling</p>
+          <p className="font-black">{meet ? `${name} steps out onto the road` : `${name} is calling`}</p>
           <p className="text-sm font-bold text-stone-500">{call.about}</p>
         </div>
       </div>
       {call.new.length ? (
         <p className="text-xs font-bold text-stone-500">
-          電話だけの言葉：
+          {meet ? "出会いだけの言葉：" : "電話だけの言葉："}
           {call.new.map((w) => (
             <span key={w.word} className="jp mr-2">
               {w.word}（{w.meaning}）

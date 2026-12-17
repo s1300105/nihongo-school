@@ -2,14 +2,19 @@
 
 import { Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
+import { RoadTalk } from "@/components/play/call";
+import type { ScriptGateData } from "@/components/play/script";
+import type { Reward } from "@/lib/game";
+import type { GlossEntry } from "@/lib/glossary";
+import type { BuiltCall } from "@/lib/syllabus/content";
 import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
-import { CHARACTERS, type CharacterId, type YokaiId } from "@/lib/mascot";
+import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
 import { RegionOverview } from "./overview";
@@ -74,9 +79,41 @@ const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
 const MEET_AT = 0.42;
 const MEET_AHEAD = 9.5;
+/** The kappa's lead on the journey (metres ahead of the eye), and how close it walks up to the yokai to talk. */
+const KAPPA_LEAD = 4.6;
+const MEET_GAP = 2.3;
+/** The talk's shot: behind the kappa and to its right (metres), after a beat, over a glide (seconds). */
+const SHOT_UP = 1.7;
+/** Where the talk's camera may stand (to the side, back), best first: the first one with a clear view of the two of
+ * them is taken (a narrow street with stalls leaves only the ones near the middle of the road). */
+const SHOTS: [number, number][] = [
+  [2.1, 2.6],
+  [-2.1, 2.6],
+  [1.5, 2.8],
+  [-1.5, 2.8],
+  [1, 3],
+  [-1, 3],
+  [0.5, 3.2],
+  [-0.5, 3.2],
+];
+const MEET_BEAT = 1.1;
+const GLIDE = 2.4;
+const PULL_BACK = 1.4;
+/** To talk, the two of them stand a little apart across the road (metres), so that from behind the kappa both are
+ * seen: the yokai steps towards the camera's side, the kappa away from it. */
+const YOKAI_ASIDE = 0.7;
+const KAPPA_ASIDE = 0.35;
 
-/** A yokai waiting on the road (docs/ゲームと学び方.md): the next walk stops halfway and it steps out to talk. */
-export type MeetOnRoad = { href: string; who: YokaiId; about: string };
+/** A yokai waiting on the road (docs/ゲームと学び方.md): the next walk stops halfway, it steps out, the camera comes
+ * in close behind the kappa and the two of them talk there on the map. */
+export type MeetOnRoad = {
+  who: YokaiId;
+  call: BuiltCall;
+  place: string;
+  gate: ScriptGateData | null;
+  glossary: GlossEntry[];
+  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+};
 
 type State = Stop["state"];
 
@@ -139,7 +176,17 @@ export function JourneyMap({
   const meetRef = useRef(meet);
   meetRef.current = meet;
   const walkOn = useRef<() => void>(() => {});
-  const [meeting, setMeeting] = useState(false); // a yokai has stepped out onto the road
+  const themAnchor = useRef<HTMLDivElement>(null);
+  const youAnchor = useRef<HTMLDivElement>(null);
+  const yokaiTalking = useRef(false);
+  // A yokai on the road: it has stepped out ("out"), the camera is in and you talk ("talk"), or you walk on ("leaving").
+  const [meeting, setMeeting] = useState<"no" | "out" | "talk" | "leaving">("no");
+  const [met, setMet] = useState<MeetOnRoad | null>(null); // (kept: the page may drop it once the talk is saved)
+  const [yokaiAction, setYokaiAction] = useState<YokaiAction | null>(null);
+  const onTalkAction = useCallback((a: YokaiAction, talking: boolean) => {
+    setYokaiAction(a);
+    yokaiTalking.current = talking;
+  }, []);
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
@@ -334,12 +381,112 @@ export function JourneyMap({
         scene.add(kappa);
       });
     }
-    // A yokai waiting on the road: on the next walk to a place it steps out halfway, and the walk stops until you talk
-    // (another page) or walk on. In 3D once it has a model (lib/yokai.ts); else drawn in 2D over the scene.
+    // A yokai waiting on the road: on the next walk to a place it steps out halfway and the walk stops. The kappa walks
+    // up to it, the camera glides in behind the kappa, and you talk there (RoadTalk), or walk on. In 3D once it has a
+    // model (lib/yokai.ts); else drawn in 2D over the scene.
     const waiting = meetRef.current;
-    let meetState: "waiting" | "met" | "gone" = waiting ? "waiting" : "gone";
-    const meetAt = new THREE.Vector3();
+    let meetState: "waiting" | "met" | "leaving" | "gone" = waiting ? "waiting" : "gone";
+    const meetBase = new THREE.Vector3(); // where it steps out (the middle of the road)
+    const meetAt = new THREE.Vector3(); // where it stands now
+    const lane = new THREE.Vector3(); // across the road there, to the right going forward
     let meetFor = 0; // seconds since it stepped out
+    let leaveFor = 0; // seconds since you walked on
+    let shot = 0; // how far the camera has come in for the talk (0 to 1)
+    let approach = 0; // how far the kappa has walked up to the yokai (metres added to its lead)
+    let approachFrom = 0; // …and when you walk on, from how much, and from where on the walk, it eases back
+    let resumeAt = 0;
+    let talkOn = false;
+    let yokaiClip = "";
+    let shotSide = SHOTS[0][0];
+    let shotBack = SHOTS[0][1];
+    let aside = 0; // how far the two of them have stepped apart (0 to 1)
+    // the shot being chosen: where the kappa will stand, the place in SHOTS being checked, its rays and the next one
+    let plan: { kp: THREE.Vector3; next: number; rays: [THREE.Vector3, THREE.Vector3][] | null; ray: number; t: number } | null = null;
+    const ray = new THREE.Raycaster();
+    /** Whether anything solid stands between two points: the meshes of `solid` (the scene's, without the kappa, the
+     * yokai, sprites or the air's particles), gathered once for each meeting. */
+    let solid: THREE.Object3D[] = [];
+    const blocked = (a: THREE.Vector3, b: THREE.Vector3) => {
+      const d = b.clone().sub(a);
+      const far = d.length();
+      ray.set(a, d.normalize());
+      ray.far = far;
+      return solid.some((o) => {
+        try {
+          return ray.intersectObject(o, false).length > 0;
+        } catch {
+          return false; // (an object that cannot be hit by a ray does not block)
+        }
+      });
+    };
+    /** The rays that must be clear for a camera at `at` looking at `aim`: to `aim` and to both heads, up over it (no
+     * roof within 3 m), and across its view (no post or stall's edge within 2 m). Each is [from, to]. */
+    const shotRays = (at: THREE.Vector3, aim: THREE.Vector3, heads: THREE.Vector3[]) => {
+      const fwd = aim.clone().sub(at).normalize();
+      const side = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+      const up = new THREE.Vector3().crossVectors(side, fwd);
+      const rays: [THREE.Vector3, THREE.Vector3][] = [aim, ...heads].map((p) => [p, at]);
+      rays.push([at, at.clone().add(new THREE.Vector3(0, 3, 0))]);
+      for (const x of [-0.75, -0.35, 0, 0.35, 0.75])
+        for (const y of [-0.25, 0.1, 0.45]) rays.push([at, at.clone().addScaledVector(fwd.clone().addScaledVector(side, x).addScaledVector(up, y).normalize(), 2)]);
+      return rays;
+    };
+    /** The talk's shot, chosen over the first frames of the meeting (a place or two a frame, so the walk does not
+     * stutter): the first place in SHOTS behind the kappa (`kp`: where it will stand, in the middle of the road) with a
+     * clear view of both heads and of the point between them, and nothing right in front of it. */
+    const planShot = (kp: THREE.Vector3) => {
+      solid = [];
+      const skip = new Set<THREE.Object3D>([kappa, yokai, blob].filter((o): o is THREE.Object3D => !!o));
+      scene.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || (o as THREE.Sprite).isSprite || !m.visible || !m.geometry) return;
+        for (let q: THREE.Object3D | null = o; q; q = q.parent) if (skip.has(q) || !q.visible) return;
+        solid.push(o);
+      });
+      plan = { kp, next: 0, ray: 0, rays: null, t: 0 };
+    };
+    /** Where the two of them and the camera would be with the shot (side, back): the kappa, the yokai, the camera. */
+    const shotAt = (kpMid: THREE.Vector3, side: number, back: number) => {
+      const sign = Math.sign(side) || 1;
+      const kp = kpMid.clone().addScaledVector(lane, -sign * KAPPA_ASIDE);
+      const yp = meetBase.clone().addScaledVector(lane, sign * YOKAI_ASIDE);
+      const f = yp.clone().sub(kp).setY(0).normalize();
+      const at = kp.clone().addScaledVector(f, -back).addScaledVector(new THREE.Vector3(-f.z, 0, f.x), side);
+      at.y = Math.max(kp.y + SHOT_UP, groundY(at.x, at.z) + 0.8);
+      return { kp, yp, at, aim: kp.clone().lerp(yp, 0.5).add(new THREE.Vector3(0, 0.85, 0)) };
+    };
+    /** Checks rays for the shot until `budget` milliseconds have gone (a few each frame): a blocked ray moves on to the
+     * next place in SHOTS; all clear, that place is taken. */
+    const tryShot = (budget: number) => {
+      const t0 = performance.now();
+      while (plan && performance.now() - t0 < budget) {
+        if (!plan.rays) {
+          const { kp, yp, at, aim } = shotAt(plan.kp, ...SHOTS[plan.next]);
+          plan.rays = shotRays(at, aim, [kp.clone().add(new THREE.Vector3(0, 1, 0)), yp.clone().add(new THREE.Vector3(0, 1.2, 0))]);
+          plan.ray = 0;
+        }
+        let hit = false;
+        try {
+          hit = blocked(...plan.rays[plan.ray]);
+        } catch {
+          hit = false;
+        }
+        plan.ray++;
+        const done = !hit && plan.ray >= plan.rays.length;
+        if (hit) {
+          plan.next++;
+          plan.rays = null;
+        }
+        if (done || plan.next >= SHOTS.length) {
+          [shotSide, shotBack] = done ? SHOTS[plan.next] : [0.5, 3.2];
+          plan.t += performance.now() - t0;
+          box.dataset.shot = `${done ? SHOTS[plan.next].join(",") : "none clear"} in ${Math.round(plan.t)} ms`; // (for checking)
+          plan = null;
+          return;
+        }
+      }
+      if (plan) plan.t += performance.now() - t0;
+    };
     let yokai: THREE.Object3D | null = null;
     let yokaiMixer: THREE.AnimationMixer | null = null;
     let yokaiClips: THREE.AnimationClip[] = [];
@@ -374,13 +521,39 @@ export function JourneyMap({
         a.setLoop(THREE.LoopOnce, 1);
         a.clampWhenFinished = true;
         a.play();
-        if (idle) yokaiMixer.addEventListener("finished", () => yokaiMixer?.clipAction(idle).reset().fadeIn(0.2).play());
-      } else if (idle) yokaiMixer.clipAction(idle).play();
+        yokaiClip = "appear";
+        yokaiMixer.addEventListener("finished", () => {
+          if (yokaiClip === "appear") yokaiClip = ""; // (the frame then picks "idle" or "talk", fading from it)
+        });
+      } else if (idle) {
+        yokaiMixer.clipAction(idle).play();
+        yokaiClip = "idle";
+      }
+    };
+    /** The 3D yokai's clip: "talk" while it speaks (if it has one), else "idle". */
+    const yokaiPlay = (name: string) => {
+      if (!yokaiMixer || name === yokaiClip) return;
+      const clip = yokaiClips.find((a) => a.name === name);
+      if (!clip) return;
+      const before = yokaiClips.find((a) => a.name === (yokaiClip || "appear"));
+      if (before) yokaiMixer.clipAction(before).fadeOut(0.2);
+      yokaiMixer.clipAction(clip).reset().fadeIn(0.2).play();
+      yokaiClip = name;
+    };
+    /** The kappa's extra lead after a meeting, easing away by the end of the walk (if the walk left is long enough
+     * that it never walks backwards; else it keeps it). */
+    const easeBack = (eased: number) => {
+      const left = Math.abs(trip.to - trip.from) * length * (1 - resumeAt);
+      return left > approachFrom * 1.5 ? approachFrom * Math.max(0, 1 - (eased - resumeAt) / Math.max(1e-3, 1 - resumeAt)) : approachFrom;
     };
     walkOn.current = () => {
-      meetState = "gone";
-      if (yokai) yokai.visible = false;
-      setMeeting(false);
+      if (meetState !== "met") return;
+      meetState = "leaving";
+      leaveFor = 0;
+      talkOn = false;
+      approachFrom = approach;
+      setTitle(null);
+      setMeeting("leaving");
     };
 
     /** Idle or walk, blending over a fifth of a second; `pace` is the walk's speed (1 = its own). */
@@ -484,6 +657,7 @@ export function JourneyMap({
     };
     const leaveJourney = () => {
       onJourney = false;
+      approach = approachFrom = 0; // (a kappa that walked up to a yokai leads by the usual distance again)
       scene.background = new THREE.Color(SKY);
       scene.fog = mapFog;
       camera.fov = 32;
@@ -621,7 +795,8 @@ export function JourneyMap({
 
       // The journey: at eye level along the road, looking ahead, with petals drifting by.
       if (phase.kind === "journey" || (phase.kind === "to-map" && onJourney)) {
-        const stopped = meetState === "met"; // a yokai is in the way: the walk waits
+        // A yokai is in the way: the walk waits (and, once you walk on, starts again as the yokai goes).
+        const stopped = meetState === "met" || (meetState === "leaving" && leaveFor < 0.5);
         if (phase.kind === "journey") {
           if (!stopped) phase.t += dt;
           if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
@@ -644,53 +819,132 @@ export function JourneyMap({
         const dir = Math.sign(trip.to - trip.from) || 1;
         const uc = trip.from + (trip.to - trip.from) * eased;
         // Halfway to a place, the yokai waiting on the road steps out in front of the kappa.
-        if (meetState === "waiting" && phase.kind === "journey" && trip.place >= 0 && !arriving && k >= MEET_AT) {
+        if (meetState === "waiting" && phase.kind === "journey" && trip.place >= 0 && !arriving && k >= MEET_AT && waiting) {
           meetState = "met";
           meetFor = 0;
-          meetAt.copy(road.getPointAt(THREE.MathUtils.clamp(uc + (dir * MEET_AHEAD) / length, 0, 1)));
+          const um = THREE.MathUtils.clamp(uc + (dir * MEET_AHEAD) / length, 0, 1);
+          meetBase.copy(road.getPointAt(um));
+          meetAt.copy(meetBase);
+          const t = road.getTangentAt(um).multiplyScalar(dir);
+          lane.set(-t.z, 0, t.x).normalize();
+          aside = 0;
           stepOut();
-          setTitle(null);
-          setMeeting(true);
+          planShot(road.getPointAt(THREE.MathUtils.clamp(uc + (dir * (MEET_AHEAD - MEET_GAP)) / length, 0, 1)));
+          setMet(waiting);
+          setYokaiAction(null);
+          setTitle({ place: `${CHARACTERS[waiting.who].name} steps out!`, town: "On the road" });
+          setMeeting("out");
         }
+        // The meeting: after a beat the kappa walks up to the yokai and the camera glides in behind it; once you walk
+        // on it pulls back, and the kappa's extra lead eases away over the rest of the walk.
+        let walkingUp = 0;
+        if (meetState === "met") {
+          if (plan) tryShot(6);
+          meetFor = plan ? Math.min(MEET_BEAT, meetFor + dt) : meetFor + dt; // (the beat waits for the shot)
+          const g = THREE.MathUtils.clamp((meetFor - MEET_BEAT) / GLIDE, 0, 1);
+          shot = g * g * (3 - 2 * g);
+          const a = THREE.MathUtils.clamp((meetFor - MEET_BEAT) / (GLIDE * 0.75), 0, 1);
+          const was = approach;
+          approach = Math.max(0, MEET_AHEAD - KAPPA_LEAD - MEET_GAP) * a * a * (3 - 2 * a);
+          aside = a * a * (3 - 2 * a);
+          walkingUp = (approach - was) / Math.max(dt, 1e-3);
+          if (g >= 1 && !talkOn) {
+            talkOn = true;
+            setTitle(null);
+            setMeeting("talk");
+          }
+        } else if (meetState === "leaving") {
+          leaveFor += dt;
+          const g = Math.min(1, leaveFor / PULL_BACK);
+          shot = 1 - g * g * (3 - 2 * g);
+          if (leaveFor < 0.5) resumeAt = eased;
+          approach = easeBack(eased);
+          if (g >= 1 && leaveFor > 0.5) {
+            meetState = "gone";
+            if (yokai) yokai.visible = false;
+            setMeeting("no");
+            setMet(null);
+          }
+        } else if (meetState === "gone" && approachFrom > 0) approach = easeBack(eased);
+        const ka = THREE.MathUtils.clamp(uc + (dir * (KAPPA_LEAD + approach)) / length, 0, 1);
+        // (the kappa's step aside goes with its walk up to the yokai, and back with it)
+        const sign = Math.sign(shotSide) || 1;
+        const walkedUp = approachFrom || Math.max(1e-3, MEET_AHEAD - KAPPA_LEAD - MEET_GAP);
+        const kp = road.getPointAt(ka).addScaledVector(lane, meetState === "waiting" ? 0 : -sign * KAPPA_ASIDE * Math.min(1, approach / walkedUp));
+        if (meetState === "met") meetAt.copy(meetBase).addScaledVector(lane, sign * YOKAI_ASIDE * aside);
         const ahead = THREE.MathUtils.clamp(uc + (dir * 9) / length, 0, 1);
-        const stride = phase.kind === "journey" ? phase.t : 0;
+        const stride = phase.kind === "journey" && !stopped ? phase.t : 0;
         const eye = road.getPointAt(uc).add(new THREE.Vector3(0, EYE + Math.sin(stride * 8) * 0.03, 0));
         look.lerp(road.getPointAt(ahead).add(new THREE.Vector3(0, EYE - 0.75, 0)), 1 - Math.exp(-dt * 2.5));
-        camera.position.copy(eye);
-        camera.lookAt(look);
+        if (shot > 0) {
+          // The talk's shot: a little behind the kappa and to its right, looking past it at the yokai.
+          const f = meetAt.clone().sub(kp).setY(0);
+          const gap = f.length();
+          f.normalize();
+          const right = new THREE.Vector3(-f.z, 0, f.x);
+          const at = kp.clone().addScaledVector(f, -shotBack).addScaledVector(right, shotSide);
+          at.y = Math.max(kp.y + SHOT_UP, groundY(at.x, at.z) + 0.8);
+          const aim = kp.clone().addScaledVector(f, gap * 0.5).add(new THREE.Vector3(0, 0.85, 0));
+          camera.position.copy(eye).lerp(at, shot);
+          camera.lookAt(look.clone().lerp(aim, shot));
+        } else {
+          camera.position.copy(eye);
+          camera.lookAt(look);
+        }
         aimSun(look);
         breathe(eye, dt, true);
         world.update(dt, eye, REACH_JOURNEY);
         scenery.update(dt, eye, now / 1000);
         if (kappa) {
           // The kappa leads: it walks down the middle of the road just ahead, in the centre of the view.
-          const ka = THREE.MathUtils.clamp(uc + (dir * 4.6) / length, 0, 1);
-          const p = road.getPointAt(ka);
           const tan = road.getTangentAt(ka).multiplyScalar(dir);
-          kappa.position.copy(p);
+          kappa.position.copy(kp);
           kappa.scale.setScalar(1.15);
           yaw = Math.atan2(tan.x, tan.z);
+          if (meetState === "met" && aside > 0) {
+            // walking up to the yokai, it turns to face it
+            const to = Math.atan2(meetAt.x - kp.x, meetAt.z - kp.z);
+            yaw += Math.atan2(Math.sin(to - yaw), Math.cos(to - yaw)) * aside;
+          }
           kappa.rotation.y = yaw;
-          const v = phase.kind === "journey" && !stopped ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : 0;
+          const v = phase.kind === "journey" && !stopped ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : walkingUp;
           setGait(v > 0.15 ? "walk" : "idle", THREE.MathUtils.clamp(v / KAPPA_STRIDE, 0.8, 4));
           mixer?.update(dt);
         }
-        if (meetState === "met") {
-          // It hops up onto the road over half a second, facing you.
-          meetFor += dt;
+        if (meetState === "met" || meetState === "leaving") {
+          // It hops up onto the road over half a second, facing between you and the kappa; when you walk on it
+          // shrinks away in half a second.
           const hop = Math.min(1, meetFor / 0.5);
           const rise = (1 - hop) * (1 - hop) * -0.8;
-          if (yokai) {
+          const gone = meetState === "leaving" ? Math.min(1, leaveFor / 0.5) : 0;
+          const face = kp.clone().lerp(camera.position, 0.4);
+          if (yokai && yokaiModel) {
             yokai.position.copy(meetAt).add(new THREE.Vector3(0, rise, 0));
-            yokai.rotation.y = Math.atan2(camera.position.x - meetAt.x, camera.position.z - meetAt.z);
+            yokai.rotation.y = Math.atan2(face.x - meetAt.x, face.z - meetAt.z);
+            yokai.scale.setScalar(yokaiModel.height * (1 - gone));
+            yokai.visible = gone < 1;
+            if (yokaiClip !== "appear") yokaiPlay(yokaiTalking.current && yokaiClips.some((c) => c.name === "talk") ? "talk" : "idle");
             yokaiMixer?.update(dt);
           } else if (yokaiEl.current) {
             const feet = screen(meetAt);
             const head = screen(meetAt.clone().add(new THREE.Vector3(0, YOKAI_2D_HEIGHT, 0)));
-            const s = THREE.MathUtils.clamp(Math.abs(feet.y - head.y) / YOKAI_BODY, 0.2, 3);
-            yokaiEl.current.style.visibility = feet.behind ? "hidden" : "visible";
+            const s = THREE.MathUtils.clamp(Math.abs(feet.y - head.y) / YOKAI_BODY, 0.2, 4) * (1 - gone);
+            yokaiEl.current.style.visibility = feet.behind || gone >= 1 ? "hidden" : "visible";
             yokaiEl.current.style.transform = `translate(${feet.x - (YOKAI_W / 2) * s}px, ${feet.y - YOKAI_FEET_Y * s}px) scale(${s})`;
           }
+          // The talk's bubbles: over the yokai's head and over the kappa's, kept on the screen.
+          const bubbleAt = (el: HTMLDivElement | null, p: THREE.Vector3) => {
+            if (!el) return;
+            const q = screen(p);
+            const w = box.clientWidth;
+            const h = box.clientHeight;
+            const x = THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
+            const y = THREE.MathUtils.clamp(q.y, h * 0.09 + 120, h * 0.62);
+            el.style.visibility = talkOn && !q.behind ? "visible" : "hidden";
+            el.style.transform = `translate(${x}px, ${y}px)`;
+          };
+          bubbleAt(themAnchor.current, meetAt.clone().add(new THREE.Vector3(0, (yokaiModel?.height ?? YOKAI_2D_HEIGHT * 0.85) + 0.2, 0)));
+          bubbleAt(youAnchor.current, kp.clone().add(new THREE.Vector3(0, 1.15 + 0.25, 0)));
         }
         nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
         finish.render();
@@ -925,28 +1179,40 @@ export function JourneyMap({
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
-            {meeting && meet && !YOKAI_MODELS[meet.who] ? (
+            {met && meeting !== "no" && !YOKAI_MODELS[met.who] ? (
               <div ref={yokaiEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: YOKAI_W, visibility: "hidden" }}>
                 <div className="relative animate-meet-pop">
-                  <span className="absolute top-0 right-6 flex size-10 items-center justify-center rounded-full bg-white text-2xl font-black text-rose-500 shadow-lg" aria-hidden>
-                    !
-                  </span>
-                  <Mascot character={meet.who} action="surprise" once then="wave" size={YOKAI_W} />
+                  {meeting === "out" ? (
+                    <span className="absolute top-0 right-6 flex size-10 items-center justify-center rounded-full bg-white text-2xl font-black text-rose-500 shadow-lg" aria-hidden>
+                      !
+                    </span>
+                  ) : null}
+                  {yokaiAction ? (
+                    <Mascot character={met.who} action={yokaiAction} size={YOKAI_W} />
+                  ) : (
+                    <Mascot character={met.who} action="surprise" once then="wave" size={YOKAI_W} />
+                  )}
                 </div>
               </div>
             ) : null}
-            {meeting && meet ? (
-              <div className="absolute inset-x-4 bottom-[calc(9vh+16px)] mx-auto flex max-w-md flex-col gap-3 rounded-3xl bg-white/95 p-5 text-center shadow-xl animate-rise sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
-                <p className="text-xs font-extrabold tracking-[0.2em] text-rose-500 uppercase">On the road</p>
-                <p className="text-2xl font-black">{CHARACTERS[meet.who].name} steps out!</p>
-                <p className="font-bold text-stone-500">{meet.about}</p>
-                <Link href={meet.href} className={`${btn.green} w-full`}>
-                  Talk to {CHARACTERS[meet.who].name}
-                </Link>
-                <button type="button" onClick={() => walkOn.current()} className="text-sm font-extrabold text-stone-400 hover:text-stone-600">
-                  Walk on
-                </button>
-              </div>
+            {met && (meeting === "out" || meeting === "talk") ? (
+              <RoadTalk
+                call={met.call}
+                place={met.place}
+                gate={met.gate}
+                glossary={met.glossary}
+                finish={met.finish}
+                start={meeting === "talk"}
+                anchors={{ them: themAnchor, you: youAnchor }}
+                onAction={onTalkAction}
+                onLeave={() => walkOn.current()}
+                onDone={() => walkOn.current()}
+              />
+            ) : null}
+            {met && meeting === "out" ? (
+              <button type="button" onClick={() => walkOn.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
+                Walk on
+              </button>
             ) : null}
             {title ? (
               <div className="pointer-events-none absolute inset-x-0 top-[15vh] flex flex-col items-center text-center text-white animate-rise" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
@@ -954,7 +1220,7 @@ export function JourneyMap({
                 <p className="mt-1 text-4xl font-black sm:text-5xl">{title.place}</p>
               </div>
             ) : null}
-            {meeting ? null : (
+            {meeting !== "no" ? null : (
               <button type="button" onClick={() => skip.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
                 Skip
               </button>

@@ -38,7 +38,7 @@ cd worker && TEST_DATABASE_URL=... uv run pytest   # Pythonのテスト（DBな�
 | URL | 誰が | 中身 |
 |---|---|---|
 | `/home` `/practice` `/vocabulary` `/leagues` `/shop` `/profile` `/account` | 生徒 | N5の旅の地図、練習、単語、リーグ、ショップ、プロフィール、プランと設定 |
-| `/place/[id]` `/practice/review` `/practice/speed` `/quiz` | 生徒（全画面） | マスのレッスン、記憶の復習、スピード、単語クイズ |
+| `/place/[id]` `/practice/review` `/practice/speed` `/quiz` `/call/[id]` `/meet/[id]` | 生徒（全画面） | マスのレッスン、記憶の復習、スピード、単語クイズ、電話、道での出会い（はじめては町の地図の上で） |
 | `/admin` | 管理者 | 生徒の一覧と進み具合（`/admin/students/[id]`。ランク・管理者の権限・進み具合のリセット） |
 | `/admin/content` | 管理者 | 町とマスの教材を生徒が見る順に1画面ずつ確認し、問題なし／問題ありを記録。録音の有無の確認 |
 | `/admin/content/issues` | 管理者 | 教材の確認で記録した問題の一覧（対応済みにする、文章でコピー） |

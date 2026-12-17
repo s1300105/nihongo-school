@@ -58,15 +58,13 @@ export function CallScreen(props: {
   );
 }
 
-function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
-  const meet = mode === "meet";
-  const router = useRouter();
-  const who = CHARACTERS[call.from];
-  const look = CALLER_LOOK[call.from];
+/** A talk's course, shared by the call screen and a meeting on the map: the other side's lines, your turns, the end. */
+function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promise<Reward | { error: string }>, opts: { meet: boolean; start: "meeting" | "ringing" | "dialing" }) {
+  const { meet } = opts;
   const voice = voiceOfCaller(call.from);
   const turns = useMemo(() => call.lines.filter(isTurn), [call.lines]);
 
-  const [phase, setPhase] = useState<"meeting" | "ringing" | "dialing" | "talking" | "ended">(meet ? "meeting" : incoming ? "ringing" : "dialing");
+  const [phase, setPhase] = useState<"meeting" | "ringing" | "dialing" | "talking" | "ended">(opts.start);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
   const [said, setSaid] = useState<Said[]>([]);
@@ -88,22 +86,6 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
       void speakAll([]); // (stops the caller)
     };
   }, []);
-
-  // The phone rings until it is answered (or, when you are the one calling, until the line opens by itself).
-  useEffect(() => {
-    if (phase !== "ringing" && phase !== "dialing") return;
-    let stop = play("ring");
-    const t = setInterval(() => {
-      stop = play("ring");
-    }, RING_EVERY_MS);
-    const open = phase === "dialing" ? setTimeout(() => connect(), RING_EVERY_MS + 1400) : null;
-    return () => {
-      clearInterval(t);
-      if (open) clearTimeout(open);
-      stop();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- connect is stable enough: it only starts the call
-  }, [phase]);
 
   useEffect(() => {
     if (phase !== "talking") return;
@@ -160,18 +142,51 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
     setTimeout(() => void run(next), ok ? 600 : 300);
   };
 
-  const hangUp = () => {
-    void speakAll([]);
-    if (!meet) play("hangup");
-    router.push(exitHref);
-  };
-
   const save = async () => {
     setSaving(true);
     const out = await finish(said.filter((s) => s.ok).length, turns.length);
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);
+  };
+
+  const toggleEnglish = () => {
+    localStorage.setItem(EN_KEY, english ? "0" : "1");
+    setEnglish(!english);
+  };
+
+  const turn = at >= 0 ? (call.lines[at] as Turn) : null;
+  return { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
+}
+
+function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
+  const meet = mode === "meet";
+  const router = useRouter();
+  const who = CHARACTERS[call.from];
+  const look = CALLER_LOOK[call.from];
+  const t = useTalk(call, finish, { meet, start: meet ? "meeting" : incoming ? "ringing" : "dialing" });
+  const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
+
+  // The phone rings until it is answered (or, when you are the one calling, until the line opens by itself).
+  useEffect(() => {
+    if (phase !== "ringing" && phase !== "dialing") return;
+    let stop = play("ring");
+    const i = setInterval(() => {
+      stop = play("ring");
+    }, RING_EVERY_MS);
+    const open = phase === "dialing" ? setTimeout(() => connect(), RING_EVERY_MS + 1400) : null;
+    return () => {
+      clearInterval(i);
+      if (open) clearTimeout(open);
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- connect is stable enough: it only starts the call
+  }, [phase]);
+
+  const hangUp = () => {
+    void speakAll([]);
+    if (!meet) play("hangup");
+    router.push(exitHref);
   };
 
   if (reward) {
@@ -244,7 +259,6 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
     );
   }
 
-  const turn = at >= 0 ? (call.lines[at] as Turn) : null;
   return (
     <div className={`relative flex h-dvh flex-col ${look.bg} ${look.ink}`}>
       <Glow />
@@ -259,10 +273,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
         </div>
         <button
           type="button"
-          onClick={() => {
-            localStorage.setItem(EN_KEY, english ? "0" : "1");
-            setEnglish(!english);
-          }}
+          onClick={toggleEnglish}
           aria-pressed={english}
           aria-label="English subtitles"
           className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition ${english ? "bg-white text-stone-700 shadow-sm" : "bg-white/40 text-stone-400"}`}
@@ -302,6 +313,139 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * A meeting on the town's map (docs/ゲームと学び方.md): the talk plays over the scene, where the camera has come in close
+ * behind the kappa. What the yokai says shows in a bubble over its head and what you say over the kappa's: the map
+ * moves `anchors.them` and `anchors.you` to the two of them every frame. `start` begins the talk (once the camera is
+ * there); `onLeave` walks on without it; `onDone` walks on after the reward.
+ */
+export function RoadTalk(props: {
+  call: BuiltCall;
+  place: string;
+  gate: ScriptGateData | null;
+  glossary: GlossEntry[];
+  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+  start: boolean;
+  anchors: { them: React.RefObject<HTMLDivElement | null>; you: React.RefObject<HTMLDivElement | null> };
+  onAction: (a: YokaiAction, talking: boolean) => void;
+  onLeave: () => void;
+  onDone: () => void;
+}) {
+  return (
+    <ScriptProvider gate={props.gate}>
+      <GlossaryProvider entries={props.glossary}>
+        <Road {...props} />
+      </GlossaryProvider>
+    </ScriptProvider>
+  );
+}
+
+function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
+  const t = useTalk(call, finish, { meet: true, start: "meeting" });
+  const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
+  const show = useShow();
+
+  useEffect(() => {
+    if (start && phase === "meeting") connect();
+  }, [start, phase, connect]);
+  useEffect(() => onAction(action, talking), [action, talking, onAction]);
+
+  // The last thing each of you said, in a bubble over its head (yours until your next turn).
+  const them = [...bubbles].reverse().find((b) => b.who === "them");
+  const you = turn || phase !== "talking" ? null : [...bubbles].reverse().find((b) => b.who === "you");
+
+  if (reward) {
+    const right = said.filter((s) => s.ok).length;
+    return (
+      <div className="absolute inset-0 z-30 overflow-y-auto bg-white">
+        <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title="Talk complete!" exitHref="/home" onContinue={onDone} />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div ref={anchors.them} className="pointer-events-none absolute top-0 left-0 z-10" style={{ visibility: "hidden" }}>
+        {them && phase === "talking" && them.who === "them" ? (
+          <div key={bubbles.lastIndexOf(them)} className="pointer-events-auto absolute bottom-0 left-0 w-max max-w-[min(27rem,86vw)] -translate-x-1/2 animate-rise">
+            <div className="relative rounded-3xl bg-white px-4 py-2.5 text-stone-800 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)]">
+              <span aria-hidden className="absolute -bottom-1.5 left-1/2 size-4 -translate-x-1/2 rotate-45 bg-white" />
+              <div className="relative flex items-start gap-2">
+                <div className="min-w-0">
+                  <Glossed text={them.ja} className="jp text-lg leading-snug" />
+                  {english ? <p className="text-sm font-semibold text-stone-500">{them.en}</p> : null}
+                </div>
+                <button type="button" onClick={() => speak(them.ja, false, voice)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
+                  <Volume2 className="size-4" aria-hidden />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </div>
+      <div ref={anchors.you} className="pointer-events-none absolute top-0 left-0 z-10" style={{ visibility: "hidden" }}>
+        {you && you.who === "you" ? (
+          <div key={bubbles.lastIndexOf(you)} className="absolute bottom-0 left-0 w-max max-w-[min(20rem,75vw)] -translate-x-1/2 animate-rise">
+            <div className={`relative rounded-3xl px-4 py-2.5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)] ${you.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
+              <span aria-hidden className={`absolute -bottom-1.5 left-1/2 size-4 -translate-x-1/2 rotate-45 ${you.ok ? "bg-emerald-500" : "bg-amber-100"}`} />
+              <p className="jp relative text-lg leading-snug">{show(you.ja)}</p>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      {phase === "talking" ? (
+        <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleEnglish}
+            aria-pressed={english}
+            aria-label="English subtitles"
+            className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold backdrop-blur transition ${english ? "bg-white text-stone-700 shadow-sm" : "bg-white/50 text-stone-500"}`}
+          >
+            <Languages className="size-4" aria-hidden /> EN
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void speakAll([]);
+              onLeave();
+            }}
+            aria-label="Leave"
+            className="flex size-10 items-center justify-center rounded-full bg-white/80 text-stone-600 shadow-lg backdrop-blur transition hover:bg-white"
+          >
+            <X className="size-5" aria-hidden />
+          </button>
+        </div>
+      ) : null}
+
+      {phase === "ended" ? (
+        <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-[78%] flex-col rounded-t-[2rem] bg-[#fdf6ea]/95 pt-5 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur animate-rise">
+          <Ended
+            call={call}
+            said={said}
+            seconds={seconds}
+            saving={saving}
+            error={error}
+            exitHref="/home"
+            onFinish={save}
+            voice={voice}
+            place={place}
+            action="wave"
+            sub="text-stone-500"
+            meet
+            mascot={false}
+          />
+        </div>
+      ) : turn ? (
+        <div className="absolute inset-x-0 bottom-0 z-20">
+          <YourTurn key={at} line={turn} onAnswered={answered} />
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -582,6 +726,7 @@ function Ended({
   action,
   sub,
   meet,
+  mascot = true,
 }: {
   call: BuiltCall;
   said: Said[];
@@ -595,6 +740,7 @@ function Ended({
   action: YokaiAction;
   sub: string;
   meet: boolean;
+  mascot?: boolean;
 }) {
   const show = useShow();
   const right = said.filter((s) => s.ok).length;
@@ -602,7 +748,7 @@ function Ended({
   return (
     <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
       <div className="flex flex-col items-center pt-2 text-center">
-        <CallerMascot who={call.from} action={action} size={140} />
+        {mascot ? <CallerMascot who={call.from} action={action} size={140} /> : null}
         <h1 className="mt-1 text-3xl font-black">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}

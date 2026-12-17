@@ -82,15 +82,6 @@ export function ButtonLink({
   );
 }
 
-export function Empty({ children, icon: Icon }: { children: React.ReactNode; icon?: LucideIcon }) {
-  return (
-    <div className="flex items-center gap-3 rounded-xl border border-dashed border-stone-200 bg-stone-50/60 px-4 py-5 text-sm text-stone-500">
-      {Icon ? <Icon className="size-5 shrink-0 text-stone-400" aria-hidden /> : null}
-      <div>{children}</div>
-    </div>
-  );
-}
-
 /** Title row at the top of a page: what this page is, and its main actions. */
 export function PageHeader({
   title,

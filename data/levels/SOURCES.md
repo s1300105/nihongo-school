@@ -18,7 +18,7 @@ JLPT（日本語能力試験）は2010年以降、公式の語彙・文法リス
 
 ## 守ること
 
-- サービスの画面にこれらのデータを表示するときは、出典を表示する（「語彙・文法のレベル：Jonathan Waller の JLPT Resources、JMdict（EDRDG）、Wikibooks JLPT Guide をもとに作成」）。教材スタジオのレベル調査の画面に表示している。
+- サービスの画面にこれらのデータを表示するときは、出典を表示する（「語彙・文法のレベル：Jonathan Waller の JLPT Resources、JMdict（EDRDG）、Wikibooks JLPT Guide をもとに作成」）。単語の画面（`apps/web/src/app/(student)/vocabulary/search.tsx`）に表示している。
 - これらを加工したデータを外に配布する場合は、CC BY-SA 4.0 で配布する。
 - 頻度の目安（`frequency_rank`）は、JMdict の nf タグ（新聞の頻度順で500語ずつの区切り）から計算した概数。
 - 日本語教育語彙表（JEV）など、再配布できないデータはここに置かない（`data/private/` に置いて、コミットしない）。

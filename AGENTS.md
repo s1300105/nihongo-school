@@ -1,0 +1,110 @@
+# 開発の決まり（どの AI・どのチャットも共通）
+
+このリポジトリは、英語で日本語を学ぶゲーム型の学習サービスです。生徒は妖怪の国を河童と一緒に旅しながら、一人で学びます（講師のレッスンも AI の会話もありません）。
+Claude・ほかの AI・人のどれが作業するときも、この文書の決まりに従ってください。
+
+> **このリポジトリは公開されています。** 秘密の値（鍵・パスワード）、利用者の個人情報、メールアドレスを、コード・文書・コミットメッセージに書かないでください。
+
+## 1. 最初に読むもの
+
+| 順 | 文書 | 中身 |
+|---|---|---|
+| 1 | [README.md](README.md) | 全体の地図、文書の一覧 |
+| 2 | この文書 | 構成、コマンド、決まりごと |
+| 3 | [docs/世界観.md](docs/世界観.md) | **世界・キャラクター・見た目・話し方の正**。町・キャラクター・素材・画面・教材の文を作る前に必ず読む |
+| 4 | [docs/軽さと品質.md](docs/軽さと品質.md) | **重さの目安と、下げない品質**。読み込む物・ファイル・3D を足す前に必ず読む |
+| 5 | [docs/やり取りの決まり.md](docs/やり取りの決まり.md) | チャット・AI の間の受け渡し（ブランチ、依頼の文書） |
+| 6 | [docs/依頼/README.md](docs/依頼/README.md) | いま出ている依頼 |
+
+仕事に合わせて読むもの：
+- 生徒の学び方・画面・ゲームの仕組み → [docs/ゲームと学び方.md](docs/ゲームと学び方.md)
+- 技術・データ・本番への反映 → [docs/システム構成.md](docs/システム構成.md)
+- 教材 → [docs/教材の構成.md](docs/教材の構成.md)、[docs/教材の書き方.md](docs/教材の書き方.md)、[docs/N5_シラバス.md](docs/N5_シラバス.md)
+- キャラクターの動画 → [docs/キャラクター素材の受け渡し.md](docs/キャラクター素材の受け渡し.md)
+- 町の地図 → [tools/world/README.md](tools/world/README.md)、町の移動の動画 → [docs/町の移動の動画.md](docs/町の移動の動画.md)
+
+## 2. いちばん大事な 2 つ
+
+1. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
+2. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
+
+## 3. 構成
+
+| 場所 | 中身 | 言語 |
+|---|---|---|
+| `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
+| `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`） | TypeScript |
+| `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
+| `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
+| `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と場所への割り当て（`n5/places.txt`）、場所ごとの教材 | CSV・JSON |
+| `content/animations/` | 受け取ったがアプリが読まないアニメーション（保管用） | — |
+| `data/levels/` | N5〜N1 の語彙の一覧（辞書と単語クイズ）。出典は `SOURCES.md` | CSV |
+| `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |
+| `tools/world/` | 町の 3D の地図を作る Blender のスクリプト | Python |
+| `tools/syllabus/` | 語彙と文法の一覧を作る・割り当てを検査する・DB へ入れる SQL | Python |
+| `tools/movies/`・`tools/sounds/` | 動画をアプリ用に変換する・効果音を作る | Shell・Python |
+| `tools/demo/` | 手元のデモ（偽のデータと Supabase の代役）。使い方は `tools/demo/README.md` | Shell・JS |
+
+## 4. コマンド
+
+```bash
+pnpm install                 # TypeScript の依存
+pnpm -r typecheck            # 型の確認
+pnpm -r test                 # TypeScript のテスト（教材の検査も入っている）
+pnpm build                   # Next.js の本番ビルド（NEXT_PUBLIC_SUPABASE_URL などのダミー値が必要）
+cd worker && uv sync         # Python の依存
+cd worker && uv run ruff check . && uv run ruff format --check .
+scripts/db-test.sh           # 手元の Postgres に全マイグレーションを当て、pgTAP を流す
+scripts/db-test.sh --serve   # テスト用の DB を立てたままにし、TEST_DATABASE_URL を表示する
+cd worker && TEST_DATABASE_URL=... uv run pytest
+python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当てを検査し、docs/N5_シラバス.md を作り直す
+```
+
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
+
+## 5. 画面の場所（apps/web/src/app）
+
+| URL | 誰が | 中身 |
+|---|---|---|
+| `/`・`/login`・`/legal`・`/auth/*`・`/api/auth/link/*` | だれでも | トップ、ログイン、規約、ログインの処理 |
+| `/placement` | 生徒 | ランクがまだない生徒の最初の確認 |
+| `/home` | 生徒 | 今いる町の 3D の地図（場所とレッスン） |
+| `/practice`・`/practice/calls` | 生徒 | 練習の入口（記憶の復習と電話）、前の電話 |
+| `/vocabulary`・`/vocabulary/{list,grammar,quiz}` | 生徒 | 辞書、保存した単語、文法、単語クイズの入口 |
+| `/leagues`・`/shop`・`/profile`・`/account` | 生徒 | リーグ、ショップ、プロフィール、プランと設定（Paddle） |
+| `/place/[id]`・`/practice/review`・`/practice/speed`・`/quiz`・`/call/[id]`・`/meet/[id]` | 生徒（全画面） | 場所のレッスン、記憶の復習、早押し、単語クイズ、電話、道での出会い |
+| `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（ランク・権限・リセット） |
+| `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
+| `/api/webhooks/paddle` | Paddle | 支払いの通知 |
+
+## 6. 決まりごと
+
+### データベース
+- **表を変えるときは、新しいマイグレーションファイルを足す。** 既存のマイグレーションは書き換えない。
+- **表を足したら、必ずアクセス制限（RLS）を有効にし、`supabase/tests/` にテストを足す。**
+- service role の鍵（制限を通らない鍵）は、`worker/` と Next.js のサーバー側（`apps/web/src/lib/server/`）だけで使う。ブラウザに出るコードで使わない。
+- 役割は `student` と `admin` だけ。管理者だけの書き込みは `require_admin()` で確かめる関数（`admin_*`）を通し、`audit_log` に残す。
+- XP・きゅうり・連続日数・リーグなどの報酬は、データベースの関数だけが決めて書く。アプリから直接書かない。
+
+### 画面と文言
+- 生徒の画面の文言は**英語**、管理者の画面は**日本語**。
+- キャラクターは `<Mascot character=… action=…>` で出す（id と動きの名前は `apps/web/src/lib/mascot.ts`、使い分けは `docs/ゲームと学び方.md`）。同じ画面にマスコットを何体も並べない。
+- 重い部品（three.js、Rive）は、使う画面で必要になってから読み込む。
+- Next.js は 16 で、学習データの頃の Next.js と API や決まりが違うことがある。コードを書く前に `apps/web/node_modules/next/dist/docs/` の該当する説明を読み、非推奨の警告に従う。
+
+### 教材
+- 場所に置いた教材は、その場所までに教える語・文法・かなだけで書く（検査は `apps/web/src/lib/syllabus/check.ts`。CI のテストで止まる）。
+- 登場人物と町の事実は `docs/教材の書き方.md` と `docs/世界観.md` に合わせる。
+
+### 素材（キャラクター・町・動画）
+- キャラクターの動画は、アニメーション担当が作って渡す（`docs/キャラクター素材の受け渡し.md`）。アプリの側で動画の中身を変えたり、別の形式に変換し直したりしない。`.riv` は直接いじらない。
+- 町の地図は `tools/world/` のスクリプトで作り直せるようにする（できた glb を手で直さない）。
+- 素材の名前は変えず、消さず、増やすだけ（`docs/世界観.md` の 6 節）。
+
+### 進め方
+- テストでは本物の外部 API を呼ばない。
+- 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く。
+- `main` に直接コミットしない。作業用ブランチで作業し、PR で入れる。コミットは小さく。
+- 決まったことは、チャットの中に置いたままにせず、文書にしてコミットする（`docs/やり取りの決まり.md`）。
+- 文書と食い違うことをユーザーに頼まれたら、ユーザーの指示に従い、同じ PR で文書も直す。

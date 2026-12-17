@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
  * Development only: with DEV_SWITCH=1 there is no sign-in form. Anyone who opens the app picks an
  * account (a student or an admin) and is signed in as it at once, and can switch at any time.
  * It is on in production only for the trial period, while every account is a test one. Remove the
- * whole feature before the service opens to real students (see CLAUDE.md).
+ * whole feature before the service opens to real students (see AGENTS.md).
  */
 export const devSwitchOn = () => process.env.DEV_SWITCH === "1";
 

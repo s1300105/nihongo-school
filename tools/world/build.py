@@ -1,7 +1,7 @@
 """
 Builds a region of the journey map (a diorama) in Blender and exports it for the web.
 
-    python tools/world/build.py tools/world/n5.json out/dir
+    python tools/world/build.py tools/world/n5-pond.json out/dir
 
 Needs Blender as a Python module (`pip install bpy`). The layout (road, river, towns, places) comes from the
 JSON file. Map coordinates: x left to right, z towards the viewer, y up, in metres (the kappa is 1 m tall).

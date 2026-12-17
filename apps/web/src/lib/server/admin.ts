@@ -11,13 +11,3 @@ export function adminClient() {
   if (!key) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set");
   return createClient(publicEnv.supabaseUrl(), key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
-
-export async function enqueue(type: string, payload: Record<string, unknown>, dedupeKey?: string) {
-  const { data, error } = await adminClient().rpc("enqueue", {
-    p_type: type,
-    p_payload: payload,
-    p_dedupe_key: dedupeKey ?? null,
-  });
-  if (error) throw error;
-  return data as string;
-}

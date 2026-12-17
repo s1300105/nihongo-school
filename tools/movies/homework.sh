@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares the delivered "Kappa hands in his homework" clip (docs/河童の宿題アニメーション_依頼.md, A) for the web:
+# Prepares the delivered "Kappa hands in his homework" clip for the web:
 #   tools/movies/homework.sh <delivered.webm>
 # The clip comes with a clear background (VP9 with alpha). Not every browser shows that (Safari does not), so it
 # is laid on the colour the app shows it on (#effaf4, the top of the lesson page) and made an ordinary H.264 mp4

@@ -13,7 +13,7 @@
  * loudness); it is stored under the default voice's name, so the player finds it as before. Needs ffmpeg.
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --letters   # make every letter again (after a change here)
  *
- * The kappa's lines (voice aoi) are read at rate -10%, as in its videos (docs/河童アニメーション_受け渡し.md).
+ * The kappa's lines (voice aoi) are read at rate -10%, as in its videos (docs/キャラクター素材の受け渡し.md).
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --kappa     # make every kappa line again
  *
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
@@ -81,7 +81,7 @@ const ssml = (l: SpeechLine) =>
   fixOf(l)?.ssml !== undefined
     ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${fixOf(l)!.ssml}</voice></speak>`
     : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
-/** The kappa (voice aoi) speaks a little slower, as in its videos (docs/河童アニメーション_受け渡し.md). */
+/** The kappa (voice aoi) speaks a little slower, as in its videos (docs/キャラクター素材の受け渡し.md). */
 const KAPPA_RATE = "-10%";
 const plainSsml = (l: SpeechLine) => {
   const body = l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`;

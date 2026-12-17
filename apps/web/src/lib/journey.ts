@@ -1,7 +1,7 @@
 import type { CharacterId } from "@/lib/mascot";
 
 /**
- * The towns of each region of the journey (docs/旅の構成.md), in order. A town with a `map` has its 3D map
+ * The towns of each region of the journey (docs/世界観.md), in order. A town with a `map` has its 3D map
  * built (tools/world/<map>.json → public/world/<map>/); the others are still to come. `at` is where the town
  * sits on the region's 2D overview (a 1000 × 560 drawing); `places` how many places it holds. Names are working
  * names.
@@ -30,9 +30,6 @@ export const N5_TOWNS: JourneyTown[] = [
 export const N5_GATE = { name: "Spring Gate", at: [935, 80] as [number, number] };
 
 export const townOfMap = (map: string) => N5_TOWNS.find((t) => t.map === map);
-
-/** How many lessons each place holds. */
-export const LESSONS_PER_PLACE = 3;
 
 /** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
 export type LessonStatus = "done" | "current" | "open" | "locked";

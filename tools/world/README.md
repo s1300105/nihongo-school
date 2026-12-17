@@ -1,10 +1,10 @@
 # 旅の地図の箱庭（3D）
 
-Home の地図の3Dの箱庭を、Blender で作るスクリプトです（`docs/旅の構成.md`）。
+Home の地図の3Dの箱庭を、Blender で作るスクリプトです（町の設定は `docs/世界観.md`、重さの目安は `docs/軽さと品質.md`）。
 
 | ファイル | 中身 |
 |---|---|
-| `n5.json` | N5 の地方の配置（道・川・池・町・場所）。座標はメートル（x は左右、z は手前、河童の背丈が1） |
+| `n5-<町>.json` | 町ごとの配置（道・川・池・区域・場所）。座標はメートル（x は左右、z は手前、河童の背丈が1） |
 | `build.py` | 配置を読んで箱庭を組み立て、区画（タイル）ごとの `.glb`、部品セット `kit.glb`、`region.json` を書き出す |
 | `build.sh` | `build.py` を走らせ、できた `.glb` を圧縮し、名前にハッシュを付けて `apps/web/public/world/<地方>/` に置く |
 
@@ -13,7 +13,7 @@ pip install bpy
 ```
 
 ```bash
-BPY_PYTHON=path/to/python tools/world/build.sh n5
+BPY_PYTHON=path/to/python tools/world/build.sh n5-pond
 ```
 
 - Blender で組み立てたあと、gltf-transform で圧縮（meshopt）する。アプリは three.js の MeshoptDecoder で読む。
@@ -44,7 +44,7 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5
 - `n5-onsen.json`（湯の町、町7：初夏の夕暮れ、深い谷の温泉町。左の川の渡し場に船で着き、♨の看板と提灯の歓迎門をくぐると湯畑の広場。唐破風を重ねた大湯（`bathhouse`、♨の暖簾・赤いガラスの塔）、湯畑（`yubatake`、乳白の青緑の湯が木の樋を流れる）、湯の石碑（`yu_monument`）・飲泉所（`nomiyu`）・信楽の狸・温泉卵（`egg_steamer`）と饅頭屋（`manju_stall`）・赤い野点傘・広場に渡した提灯の列・入浴の決まりの札（`rules_board`）・露天風呂（`rotenburo`）。裏は地獄谷（硫黄の地面・噴気・青と赤の湯の池・湯に浸かる猿・木道）。石段を下りて小川の足湯（`ashiyu`）と湯の庭・河原の湯。小川沿いは銀山温泉のような宿の通り：赤い欄干の三・四階建ての宿（`ryokan`）・ガス灯・柳・赤い橋（`red_bridge`）、くすり屋の金の瓢箪（`medicine_shop`）、射的と卓球の遊技場（`game_room`）、裏の石段の小路と上の宿。小川の頭の滝、丘の宿の池と月見台・蛍・大広間（`hall_ryokan`）、湯の社。出口は右奥の山道で天狗の峠へ。湯気は区域の `steam` で立つ）
 - `n5-festival.json`（夏の夜祭りの町、町5。町の飾りは `towns/festival_town.py`）：入口は夕焼け、奥へ進むと夜。大きな祭りの門と大提灯・風鈴の棚（`chime_arbour`）・四季の大灯籠（`season_lantern`）・色とりどりの提灯の店（`lantern_shop`）。道の両側に屋台（`fest_stall`：金魚すくい・ヨーヨー・りんご飴・たこ焼き・かき氷・射的・綿あめ・焼きそば。軒に裸電球）がすき間なく並び、上には赤と白の提灯の綱が交差する（`street_of_stalls`・`lamp_string`。提灯は部品 `lamp_red`/`lamp_paper`/`lamp_gold`）。お面の店（`mask_shop`）、広場の櫓（`big_yagura`）から放射状に張った提灯と太鼓の舞台（`drum_stage`）。赤い太鼓橋（`big_bridge`。橋の上は `walk_height` で弧に沿って歩く）を渡り、謎かけ行灯（`andon_lamp`）の坂を花火の丘へ（ゴザ・見物台・打ち上げの台。花火は区域の `effect`）。祭りの終わりは川の雁木で、灯籠流し（`toro_float`）が川下へ流れ、屋形船（`yakatabune`）が浮かぶ。裏に神社の提灯の参道・献灯の棚・神輿（`mikoshi`）、灯りのともる五重塔（`pagoda`）、前に灯りのともる町家の路地（`lit_machiya`）・蛍の池と田んぼ・川沿いの遊歩道。道ぞいの地面は提灯の明かりで温かい色にしてある（`ground_colour` を町のファイルで包む）。出口は右の「渡し場へ」
 - `n5-pass.json`（天狗の峠、町8、160×124 m）：飾り付けは `towns/pass_town.py`。地面もこの町だけのもので、麓から峠まで約24 m 登る。段の間は崖（`ESC`。灰色の岩肌に層になった岩棚 `cliff_ledges`、割れ目のつつじと松）で、道はつづら折りの曲がり角の斜面を石段（`stone_steps`）で登る。麓の村（茶屋・赤い鳥居と天狗の石像・幟・崖を登る石段と祠 `cliff_stair`・崖の上の棚田）、休み小屋（茅葺き・軒の草鞋 `rest_hut`）、滝つぼの山の社（`hokora_big`・注連縄の大杉 `great_cedar`）、杉の登り道と六地蔵、中腹の石（`halfway_stone`）、天気の変わる曲がり角（蓑と笠の小屋 `weather_shelter`・区域の灰色の霧）、つつじの斜面（`tsutsuji`、桃・赤・紅の3種）に天狗の地図の看板（`tengu_map_board`）、天狗の陣（陣幕・幟・羽団扇・天狗の面・篝火 `tengu_camp`）、峠の大鳥居（`great_torii`）と石積み（`cairn`）、その先は雲海（`cloud_bank`）で、出口は春の関所の門。高さで木を植え分ける（`fill_mountain`：麓は雑木とつつじ、中ほどは杉林、上はつつじと松、峠はすすきと低い松）。高低差の大きい町なので、地図をドラッグしたときは見る先の高さを道の高さに合わせる（`map.tsx`）
-- `n5.json`（`dress` なし）は前の「N5 全体を1つにした地図」で、`/journey?map=n5` で見られる。
+- 前の「N5 全体を1つにした地図」（`n5.json`）は 2026-12-17 に消した。`build.py` の `DRESS == "n5"` の分岐はその名残で、町の地図では通らない。
 
 ## 軽くする仕組み（地方がいくら大きく、いくつあっても重くならないように）
 

@@ -2,7 +2,7 @@
  * The characters: the kappa (the main character, who learns alongside the student) and four yokai friends.
  * All five are 3D, rendered as clips with a clear background (public/animations/mascot/). The Rive file
  * public/animations/kappa.riv is kept for guest yokai that have no clips (none in the app yet). Both are made
- * outside this repository (see docs/河童アニメーション_受け渡し.md and docs/3D妖怪マスコット_置き換え依頼.md). The app
+ * outside this repository (see docs/キャラクター素材の受け渡し.md). The app
  * relies only on the names below; a new export with the same names needs no code change.
  */
 export const MASCOT_NAME = "Kappa";

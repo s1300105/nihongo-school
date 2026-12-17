@@ -1,5 +1,5 @@
 /**
- * Vocabulary and kanji level analysis of a Japanese text, for the studio's level research tool.
+ * Vocabulary and kanji level analysis of a Japanese text, used by the syllabus check (lib/syllabus/check.ts, offline.ts).
  * Pure functions: tokens come from the tokenizer (lib/server/tokenizer.ts), entries from lookup_vocab().
  */
 
@@ -8,7 +8,6 @@ export const RANKS: Level[] = ["n5", "n4", "n3", "n2", "n1"];
 
 /** Easiest JLPT level (5 = N5) a word may have and still count as "at the level". */
 export const LEVEL_JLPT: Record<Level, number> = { n5: 5, n4: 4, n3: 3, n2: 2, n1: 1 };
-export const LEVEL_JA: Record<Level, string> = { n5: "N5", n4: "N4（N4まで）", n3: "N3（N3まで）", n2: "N2（N2まで）", n1: "N1（N1まで）" };
 
 export type Token = {
   surface: string;

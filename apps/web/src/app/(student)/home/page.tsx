@@ -43,7 +43,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const tier = tierOf(g.league_tier);
   const goalMet = g.today_xp >= g.daily_goal;
 
-  // The journey through N5's towns, each a 3D map whose places hold three lessons each (docs/旅の構成.md). Only
+  // The journey through N5's towns, each a 3D map whose places hold three lessons each (docs/世界観.md, docs/ゲームと学び方.md). Only
   // N5's towns are built so far, so every rank walks them. The town shown is the one where the student is now, or
   // one picked from the region's map (reached, or any for an admin). Students unlock the next place, and the next
   // town, by finishing what comes before; an admin can go anywhere at once (to check everything).

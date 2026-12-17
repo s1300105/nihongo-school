@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Builds a region (default n5) and compresses it for the web, into apps/web/public/world/<region>/.
-#   tools/world/build.sh [region]
+# Builds one town's map and compresses it for the web, into apps/web/public/world/<region>/.
+#   tools/world/build.sh n5-pond      (the name of a tools/world/<region>.json)
 # Needs Blender as a Python module (`pip install bpy`, or BPY_PYTHON pointing at a Python that has it) and Node.
 #
 # Each model file gets its content's hash in its name (tile-0-1.3f9a1c2e.glb), so browsers may keep it for
 # good: a changed file has a new name. region.json names the files and is fetched fresh.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-region="${1:-n5}"
+region="${1:?usage: tools/world/build.sh <region, e.g. n5-pond>}"
 python="${BPY_PYTHON:-python}"
 raw="$(mktemp -d)"
 "$python" tools/world/build.py "tools/world/${region}.json" "$raw"

@@ -135,7 +135,7 @@ type Phase =
   | { kind: "to-map"; t: number }
   | { kind: "back"; t: number };
 export function JourneyMap({
-  region: regionId = "n5",
+  region: regionId,
   done = 4,
   kappa3d = true,
   quality: forced,
@@ -146,7 +146,7 @@ export function JourneyMap({
   linkBase = "/home?town=",
   meet,
 }: {
-  region?: string;
+  region: string;
   done?: number;
   kappa3d?: boolean;
   /** Just come from the town before: play the clip of the trip (if the town has one, lib/movies.ts), then the walk

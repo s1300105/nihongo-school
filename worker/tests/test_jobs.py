@@ -6,11 +6,8 @@ import json
 import uuid
 
 from app.runtime import HANDLERS, run_once
-from tools.import_dictionary import main as import_main
 
 from .conftest import DB_URL
-
-FIXTURES = __import__("app.config", fromlist=["REPO_ROOT"]).REPO_ROOT / "data" / "fixtures"
 
 
 def make_user(sql, name, roles=()):
@@ -36,21 +33,8 @@ def job_rows(sql, type_):
     return sql("select status, last_error from public.jobs where type = %s", (type_,))
 
 
-def import_fixtures():
-    import_main(["vocab", str(FIXTURES / "vocab_sample.csv"), "--source", "test", "--database-url", DB_URL])
-    import_main(["grammar", str(FIXTURES / "grammar_sample.csv"), "--source", "test", "--database-url", DB_URL])
-
-
 def test_every_documented_job_has_a_handler():
     assert {"notify.send", "data.export", "data.delete"} <= set(HANDLERS)
-
-
-def test_dictionary_import(db, sql):
-    import_fixtures()
-    import_fixtures()  # idempotent
-    assert sql("select count(*) as n from public.vocab")[0]["n"] == 40
-    assert sql("select jlpt from public.vocab where lemma = '預ける'")[0]["jlpt"] == 3
-    assert sql("select count(*) as n from public.grammar")[0]["n"] == 12
 
 
 def test_notification_is_emailed_once(db, sql, ctx):

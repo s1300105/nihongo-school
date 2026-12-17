@@ -9,6 +9,6 @@ export type DevAccounts = Record<Seat, DevAccount[]>;
 
 /** Which seat a page belongs to. */
 export function seatOf(path: string): Seat {
-  if (/^\/(admin|studio|support)(\/|$)/.test(path)) return "admin";
+  if (/^\/admin(\/|$)/.test(path)) return "admin";
   return "student";
 }

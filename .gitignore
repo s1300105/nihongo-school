@@ -20,3 +20,6 @@ __pycache__/
 data/private/
 .tmp/
 *.log
+
+# Written by `next dev` on every run; the same advice is in the root AGENTS.md
+apps/web/AGENTS.md

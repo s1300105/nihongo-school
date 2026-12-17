@@ -98,5 +98,20 @@
       ["公園で[遊びました]。", "遊びましょう", "遊びませんでした", "Let's play in the park.", "Kappa is inviting you for tomorrow, so it is 遊びましょう (let's play), not the past."],
       ["三時に行きましょう。", "Let's go at 3:00."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki springs out from the tea bushes, just off the train from his town.",
+    "lines": [
+      ["tanuki", "こんにちは！たぬきです。今日、電車で来ました。一緒に公園で遊びませんか。", "Hello! It's Tanuki. I came by train today. Do you want to hang out in the park together?"],
+      ["you", "すみません、今は忙しいです。", "Say sorry, you're busy now.", ["すみません、今、忙しいです。"], ["はい、一緒に遊びましょう。", "すみません、明日は忙しいです。"]],
+      ["tanuki", "そうですか。昼ご飯は一緒に食べませんか。", "I see. How about having lunch together?"],
+      ["you", "はい、食べましょう。", "Say yes, let's eat.", ["はい、一緒に食べましょう。", "ええ、食べましょう。"], ["いいえ、食べません。", "はい、食べました。"]],
+      ["tanuki", "昼ご飯は何時ですか。", "What time is lunch?"],
+      ["you", "十二時です。", "Say it's at 12:00.", ["昼ご飯は十二時です。", "十二時ですよ。"], ["二時です。", "晩ご飯は十二時です。"]],
+      ["tanuki", "はい、十二時ですね。", "OK, 12:00."],
+      ["you", "どこで食べますか。", "Ask where you'll eat.", ["昼ご飯はどこで食べますか。"], ["何時に食べますか。", "どこで遊びますか。"]],
+      ["tanuki", "公園で食べましょう！お菓子もありますよ。さようなら！", "Let's eat in the park! There are sweets too. Bye!"]
+    ]
+  }
 }

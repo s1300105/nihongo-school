@@ -7810,6 +7810,15 @@
      "pos": "verb"
     },
     {
+     "kind": "word",
+     "code": "V0025",
+     "label": "後",
+     "reading": "あと",
+     "tier": "use",
+     "meaning": "afterwards",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G64",
      "label": "〜たあとで",
@@ -8017,15 +8026,6 @@
      "reading": "つぎ",
      "tier": "use",
      "meaning": "next",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0025",
-     "label": "後",
-     "reading": "あと",
-     "tier": "use",
-     "meaning": "afterwards",
      "pos": "noun"
     },
     {

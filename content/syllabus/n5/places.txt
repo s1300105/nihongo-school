@@ -257,7 +257,7 @@ grammar: G74 G75
 use: 登る 山 空 木 川 池
 grammar: G63
 -- 2 | Rest hut | 休み小屋 | Say what you do after eating
-use: お弁当 いただきます ごちそうさまでした お酒 たくさん 半分 切る
+use: お弁当 いただきます ごちそうさまでした お酒 たくさん 半分 切る 後
 grammar: G64
 -- 3 | Mountain shrine | 山の祠 | Talk about experiences
 use: 初めて 旅行 去年 〜回 こんな
@@ -268,7 +268,7 @@ use: する レストラン 喫茶店 など ところ
 know: デパート 銀行 食堂
 grammar: G66
 -- 5 | Halfway stone | 中ほどの石 | Say already and not yet
-use: もう まだ 次 後 覚える 忘れる
+use: もう まだ 次 覚える 忘れる
 know: 先 初め
 grammar: G67
 -- 6 | Changing weather | 変わる天気 | Say how things changed

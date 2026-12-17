@@ -6,8 +6,8 @@ const choice = (prompt: string, answer: string): Exercise => ({ kind: "choice", 
 const tip: Exercise = { kind: "tip", tip: { pattern: "N は N です", explanation: "is", examples: [] } } as unknown as Exercise;
 
 describe("admin review", () => {
-  it("walks a place in a student's order: lessons 1-3, the call, Kappa's notebook", () => {
-    const steps = stepsOf([[tip, choice("店", "shop")], [choice("水", "water")], [choice("パン", "bread")]], true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }]);
+  it("walks a place in a student's order: lessons 1-3, the call, the meeting on the road, Kappa's notebook", () => {
+    const steps = stepsOf([[tip, choice("店", "shop")], [choice("水", "water")], [choice("パン", "bread")]], true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }], true);
     expect(steps.map((s) => `${s.part}・${s.n}`)).toEqual([
       `${PARTS[0]}・1`,
       `${PARTS[0]}・2`,
@@ -15,9 +15,11 @@ describe("admin review", () => {
       `${PARTS[2]}・1`,
       `${PARTS[3]}・1`,
       `${PARTS[4]}・1`,
+      `${PARTS[5]}・1`,
     ]);
     expect(steps[4].key).toBe("call");
-    expect(steps[5].key).toBe("homework:私はかっぱです。");
+    expect(steps[5].key).toBe("meet");
+    expect(steps[6].key).toBe("homework:私はかっぱです。");
   });
 
   it("keys a screen by its lesson, kind, question and answer, so the same screen keeps its review", () => {

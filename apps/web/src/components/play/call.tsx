@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Languages, Lightbulb, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
+import { Check, Languages, Lightbulb, MessageCircle, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -24,6 +24,9 @@ import { recognizerClass, type Recognizer } from "./views";
  * subtitles); on each of your turns the screen says what to say in English, and you say it in Japanese: the browser
  * hears it (two tries, a hint shows the words), or, with no microphone, you tap the right one of three. Then a short
  * look back at what to say next time, and the reward.
+ *
+ * `mode` "meet": the same talk face to face, with a yokai who stepped out on the road (the town's map stopped the walk
+ * for it): no ringing, the yokai pops up and you talk or walk on.
  */
 
 type Turn = Extract<BuiltCallLine, { who: "you" }>;
@@ -41,6 +44,7 @@ export function CallScreen(props: {
   place: string;
   incoming: boolean;
   exitHref: string;
+  mode?: "call" | "meet";
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
   finish: (said: number, total: number) => Promise<Reward | { error: string }>;
@@ -54,14 +58,15 @@ export function CallScreen(props: {
   );
 }
 
-function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof CallScreen>[0]) {
+function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
+  const meet = mode === "meet";
   const router = useRouter();
   const who = CHARACTERS[call.from];
   const look = CALLER_LOOK[call.from];
   const voice = voiceOfCaller(call.from);
   const turns = useMemo(() => call.lines.filter(isTurn), [call.lines]);
 
-  const [phase, setPhase] = useState<"ringing" | "dialing" | "talking" | "ended">(incoming ? "ringing" : "dialing");
+  const [phase, setPhase] = useState<"meeting" | "ringing" | "dialing" | "talking" | "ended">(meet ? "meeting" : incoming ? "ringing" : "dialing");
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
   const [said, setSaid] = useState<Said[]>([]);
@@ -130,20 +135,20 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
       } else {
         setTimeout(() => {
           if (!alive.current) return;
-          play("hangup");
+          if (!meet) play("hangup");
           setPhase("ended");
         }, 700);
       }
     },
-    [call.lines, voice],
+    [call.lines, voice, meet],
   );
 
   const connect = useCallback(() => {
-    play("connect");
+    if (!meet) play("connect");
     setPhase("talking");
     setAction("wave");
     setTimeout(() => void run(0), 700);
-  }, [run]);
+  }, [run, meet]);
 
   const answered = (ok: boolean, heard: string | null) => {
     const line = call.lines[at] as Turn;
@@ -157,7 +162,7 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
 
   const hangUp = () => {
     void speakAll([]);
-    play("hangup");
+    if (!meet) play("hangup");
     router.push(exitHref);
   };
 
@@ -171,7 +176,35 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
 
   if (reward) {
     const right = said.filter((s) => s.ok).length;
-    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title="Call complete!" exitHref={exitHref} />;
+    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
+  }
+
+  if (phase === "meeting") {
+    // Out of the blue: the yokai hops out onto the road and speaks to you.
+    return (
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 ${look.bg} ${look.ink}`}>
+        <Glow />
+        <div className="relative flex flex-col items-center gap-2 text-center">
+          <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
+          <h1 className="text-4xl font-black">{who.name}!</h1>
+          <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
+        </div>
+        <div className="relative animate-meet-pop">
+          <span className="absolute -top-2 right-2 flex size-12 items-center justify-center rounded-full bg-white text-3xl font-black text-rose-500 shadow-lg" aria-hidden>
+            !
+          </span>
+          <CallerMascot who={call.from} action="wave" size={240} />
+        </div>
+        <div className="relative flex w-full max-w-xs flex-col items-center gap-3">
+          <button type="button" onClick={connect} className={`${btn.green} w-full`}>
+            <MessageCircle className="size-5" aria-hidden /> Talk
+          </button>
+          <Link href={exitHref} className="text-sm font-extrabold opacity-60 hover:opacity-100">
+            Not now
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   if (phase === "ringing" || phase === "dialing") {
@@ -222,7 +255,7 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-black">{who.name}</p>
-          <p className={`text-sm font-bold tabular-nums ${look.sub}`}>{phase === "ended" ? "Call ended" : clock(seconds)}</p>
+          <p className={`text-sm font-bold tabular-nums ${look.sub}`}>{phase === "ended" ? (meet ? "Talk over" : "Call ended") : clock(seconds)}</p>
         </div>
         <button
           type="button"
@@ -237,8 +270,8 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
           <Languages className="size-4" aria-hidden /> EN
         </button>
         {phase === "talking" ? (
-          <button type="button" onClick={hangUp} aria-label="Hang up" className="flex size-10 items-center justify-center rounded-full bg-rose-500 text-white shadow-lg transition hover:bg-rose-600">
-            <PhoneOff className="size-5" aria-hidden />
+          <button type="button" onClick={hangUp} aria-label={meet ? "Leave" : "Hang up"} className="flex size-10 items-center justify-center rounded-full bg-rose-500 text-white shadow-lg transition hover:bg-rose-600">
+            {meet ? <X className="size-5" aria-hidden /> : <PhoneOff className="size-5" aria-hidden />}
           </button>
         ) : null}
       </header>
@@ -256,6 +289,7 @@ function Call({ call, place, incoming, exitHref, finish }: Parameters<typeof Cal
           place={place}
           action={said.every((s) => s.ok) ? "joy" : "wave"}
           sub={look.sub}
+          meet={meet}
         />
       ) : (
         <>
@@ -547,6 +581,7 @@ function Ended({
   place,
   action,
   sub,
+  meet,
 }: {
   call: BuiltCall;
   said: Said[];
@@ -559,6 +594,7 @@ function Ended({
   place: string;
   action: YokaiAction;
   sub: string;
+  meet: boolean;
 }) {
   const show = useShow();
   const right = said.filter((s) => s.ok).length;
@@ -567,7 +603,7 @@ function Ended({
     <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
       <div className="flex flex-col items-center pt-2 text-center">
         <CallerMascot who={call.from} action={action} size={140} />
-        <h1 className="mt-1 text-3xl font-black">{right === said.length ? "Perfect call!" : "Call ended"}</h1>
+        <h1 className="mt-1 text-3xl font-black">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}
         </p>
@@ -593,7 +629,7 @@ function Ended({
         )}
         {call.new.length ? (
           <div className="border-t border-stone-100 pt-3">
-            <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-700 uppercase">Phone words</p>
+            <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-700 uppercase">{meet ? "New words" : "Phone words"}</p>
             {call.new.map((w) => (
               <button key={w.word} type="button" onClick={() => speak(w.word, false, voice)} className="flex w-full items-center gap-2 py-1 text-left">
                 <span className="jp text-lg">{show(w.word)}</span>

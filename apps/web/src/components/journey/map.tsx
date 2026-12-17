@@ -9,7 +9,8 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
-import { CHARACTERS, type CharacterId } from "@/lib/mascot";
+import { CHARACTERS, type CharacterId, type YokaiId } from "@/lib/mascot";
+import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
 import { RegionOverview } from "./overview";
 import { TownMovie } from "./town-movie";
@@ -66,6 +67,16 @@ const KAPPA_HEIGHT = 2.6; // how tall the kappa looks in the world, in metres (l
 const KAPPA_W = 150;
 const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
+// A yokai met on the road, drawn in 2D until it has a 3D model (lib/yokai.ts): the same artboard as the kappa's.
+const YOKAI_W = 220;
+const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
+const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
+/** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
+const MEET_AT = 0.42;
+const MEET_AHEAD = 9.5;
+
+/** A yokai waiting on the road (docs/ゲームと学び方.md): the next walk stops halfway and it steps out to talk. */
+export type MeetOnRoad = { href: string; who: YokaiId; about: string };
 
 type State = Stop["state"];
 
@@ -92,6 +103,7 @@ export function JourneyMap({
   exitOpen,
   openAll = false,
   linkBase = "/home?town=",
+  meet,
 }: {
   region?: string;
   done?: number;
@@ -110,6 +122,8 @@ export function JourneyMap({
   linkBase?: string;
   /** Leave out to pick it from how fast the device draws. */
   quality?: Quality;
+  /** A yokai waiting on the road: the next walk to a place stops halfway for it. */
+  meet?: MeetOnRoad | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -121,6 +135,11 @@ export function JourneyMap({
   const goTo = useRef<(i: number) => void>(() => {});
   const skip = useRef<() => void>(() => {});
   const fadeEl = useRef<HTMLDivElement>(null);
+  const yokaiEl = useRef<HTMLDivElement>(null);
+  const meetRef = useRef(meet);
+  meetRef.current = meet;
+  const walkOn = useRef<() => void>(() => {});
+  const [meeting, setMeeting] = useState(false); // a yokai has stepped out onto the road
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
@@ -315,6 +334,55 @@ export function JourneyMap({
         scene.add(kappa);
       });
     }
+    // A yokai waiting on the road: on the next walk to a place it steps out halfway, and the walk stops until you talk
+    // (another page) or walk on. In 3D once it has a model (lib/yokai.ts); else drawn in 2D over the scene.
+    const waiting = meetRef.current;
+    let meetState: "waiting" | "met" | "gone" = waiting ? "waiting" : "gone";
+    const meetAt = new THREE.Vector3();
+    let meetFor = 0; // seconds since it stepped out
+    let yokai: THREE.Object3D | null = null;
+    let yokaiMixer: THREE.AnimationMixer | null = null;
+    let yokaiClips: THREE.AnimationClip[] = [];
+    const yokaiModel = waiting ? YOKAI_MODELS[waiting.who] : undefined;
+    if (yokaiModel) {
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
+        yokaiModel.url,
+        (gltf) => {
+          yokai = gltf.scene;
+          yokai.traverse((o) => {
+            if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true;
+          });
+          yokai.scale.setScalar(yokaiModel.height);
+          yokai.visible = false;
+          yokaiMixer = new THREE.AnimationMixer(yokai);
+          yokaiClips = gltf.animations;
+          scene.add(yokai);
+        },
+        undefined,
+        (e) => console.error("journey map: the yokai's model did not load; it is drawn in 2D", e),
+      );
+    }
+    /** The yokai steps out: it plays "appear" (if it has one), then "idle". */
+    const stepOut = () => {
+      if (!yokai || !yokaiMixer) return;
+      yokai.visible = true;
+      const clip = (name: string) => yokaiClips.find((a) => a.name === name);
+      const idle = clip("idle");
+      const appear = clip("appear");
+      if (appear) {
+        const a = yokaiMixer.clipAction(appear);
+        a.setLoop(THREE.LoopOnce, 1);
+        a.clampWhenFinished = true;
+        a.play();
+        if (idle) yokaiMixer.addEventListener("finished", () => yokaiMixer?.clipAction(idle).reset().fadeIn(0.2).play());
+      } else if (idle) yokaiMixer.clipAction(idle).play();
+    };
+    walkOn.current = () => {
+      meetState = "gone";
+      if (yokai) yokai.visible = false;
+      setMeeting(false);
+    };
+
     /** Idle or walk, blending over a fifth of a second; `pace` is the walk's speed (1 = its own). */
     const setGait = (on: "idle" | "walk", pace = 1) => {
       if (gait.walk) gait.walk.timeScale = pace;
@@ -553,8 +621,9 @@ export function JourneyMap({
 
       // The journey: at eye level along the road, looking ahead, with petals drifting by.
       if (phase.kind === "journey" || (phase.kind === "to-map" && onJourney)) {
+        const stopped = meetState === "met"; // a yokai is in the way: the walk waits
         if (phase.kind === "journey") {
-          phase.t += dt;
+          if (!stopped) phase.t += dt;
           if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
           if (phase.t > phase.dur - 1.9 && !phase.titled) {
             phase.titled = true;
@@ -574,6 +643,15 @@ export function JourneyMap({
         const eased = k * k * (3 - 2 * k);
         const dir = Math.sign(trip.to - trip.from) || 1;
         const uc = trip.from + (trip.to - trip.from) * eased;
+        // Halfway to a place, the yokai waiting on the road steps out in front of the kappa.
+        if (meetState === "waiting" && phase.kind === "journey" && trip.place >= 0 && !arriving && k >= MEET_AT) {
+          meetState = "met";
+          meetFor = 0;
+          meetAt.copy(road.getPointAt(THREE.MathUtils.clamp(uc + (dir * MEET_AHEAD) / length, 0, 1)));
+          stepOut();
+          setTitle(null);
+          setMeeting(true);
+        }
         const ahead = THREE.MathUtils.clamp(uc + (dir * 9) / length, 0, 1);
         const stride = phase.kind === "journey" ? phase.t : 0;
         const eye = road.getPointAt(uc).add(new THREE.Vector3(0, EYE + Math.sin(stride * 8) * 0.03, 0));
@@ -593,9 +671,26 @@ export function JourneyMap({
           kappa.scale.setScalar(1.15);
           yaw = Math.atan2(tan.x, tan.z);
           kappa.rotation.y = yaw;
-          const v = phase.kind === "journey" ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : 0;
+          const v = phase.kind === "journey" && !stopped ? (Math.abs(trip.to - trip.from) * length * 6 * k * (1 - k)) / phase.dur : 0;
           setGait(v > 0.15 ? "walk" : "idle", THREE.MathUtils.clamp(v / KAPPA_STRIDE, 0.8, 4));
           mixer?.update(dt);
+        }
+        if (meetState === "met") {
+          // It hops up onto the road over half a second, facing you.
+          meetFor += dt;
+          const hop = Math.min(1, meetFor / 0.5);
+          const rise = (1 - hop) * (1 - hop) * -0.8;
+          if (yokai) {
+            yokai.position.copy(meetAt).add(new THREE.Vector3(0, rise, 0));
+            yokai.rotation.y = Math.atan2(camera.position.x - meetAt.x, camera.position.z - meetAt.z);
+            yokaiMixer?.update(dt);
+          } else if (yokaiEl.current) {
+            const feet = screen(meetAt);
+            const head = screen(meetAt.clone().add(new THREE.Vector3(0, YOKAI_2D_HEIGHT, 0)));
+            const s = THREE.MathUtils.clamp(Math.abs(feet.y - head.y) / YOKAI_BODY, 0.2, 3);
+            yokaiEl.current.style.visibility = feet.behind ? "hidden" : "visible";
+            yokaiEl.current.style.transform = `translate(${feet.x - (YOKAI_W / 2) * s}px, ${feet.y - YOKAI_FEET_Y * s}px) scale(${s})`;
+          }
         }
         nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
         finish.render();
@@ -830,15 +925,40 @@ export function JourneyMap({
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
+            {meeting && meet && !YOKAI_MODELS[meet.who] ? (
+              <div ref={yokaiEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: YOKAI_W, visibility: "hidden" }}>
+                <div className="relative animate-meet-pop">
+                  <span className="absolute top-0 right-6 flex size-10 items-center justify-center rounded-full bg-white text-2xl font-black text-rose-500 shadow-lg" aria-hidden>
+                    !
+                  </span>
+                  <Mascot character={meet.who} action="surprise" once then="wave" size={YOKAI_W} />
+                </div>
+              </div>
+            ) : null}
+            {meeting && meet ? (
+              <div className="absolute inset-x-4 bottom-[calc(9vh+16px)] mx-auto flex max-w-md flex-col gap-3 rounded-3xl bg-white/95 p-5 text-center shadow-xl animate-rise sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
+                <p className="text-xs font-extrabold tracking-[0.2em] text-rose-500 uppercase">On the road</p>
+                <p className="text-2xl font-black">{CHARACTERS[meet.who].name} steps out!</p>
+                <p className="font-bold text-stone-500">{meet.about}</p>
+                <Link href={meet.href} className={`${btn.green} w-full`}>
+                  Talk to {CHARACTERS[meet.who].name}
+                </Link>
+                <button type="button" onClick={() => walkOn.current()} className="text-sm font-extrabold text-stone-400 hover:text-stone-600">
+                  Walk on
+                </button>
+              </div>
+            ) : null}
             {title ? (
               <div className="pointer-events-none absolute inset-x-0 top-[15vh] flex flex-col items-center text-center text-white animate-rise" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
                 <p className="text-sm font-extrabold tracking-[0.3em] uppercase opacity-90">{title.town}</p>
                 <p className="mt-1 text-4xl font-black sm:text-5xl">{title.place}</p>
               </div>
             ) : null}
-            <button type="button" onClick={() => skip.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
-              Skip
-            </button>
+            {meeting ? null : (
+              <button type="button" onClick={() => skip.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
+                Skip
+              </button>
+            )}
           </>
         ) : null}
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />

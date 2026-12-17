@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Lock, Phone } from "lucide-react";
+import { ArrowLeft, Check, Lock, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
@@ -13,10 +13,12 @@ function Face({ who, dim = false }: { who: CallEntry["from"]; dim?: boolean }) {
   );
 }
 
-/** Every phone call opened so far, newest first, to call again as often as the student likes; then the next to open. */
+/** Every phone call opened so far, newest first, to call again as often as the student likes; then the next to open.
+ * Below, the yokai met on the road so far, to talk to again (the ones not met yet stay a surprise). */
 export default async function CallsPage() {
   const s = await requireSession();
-  const calls = await listCalls(s);
+  const [calls, meets] = await Promise.all([listCalls(s), listCalls(s, "meet")]);
+  const met = meets.filter((m) => m.done).reverse();
   const open = calls.filter((c) => c.open).reverse();
   const next = calls.find((c) => !c.open);
   return (
@@ -63,6 +65,30 @@ export default async function CallsPage() {
         ) : null}
       </ul>
       {!open.length && !next ? <p className="font-bold text-stone-500">No phone calls yet.</p> : null}
+      {met.length ? (
+        <>
+          <h2 className="pt-2 text-xl font-black">Met on the road</h2>
+          <ul className="space-y-3">
+            {met.map((m) => (
+              <li key={m.placeId}>
+                <Link
+                  href={`/meet/${m.placeId}?from=calls`}
+                  className="flex items-center gap-4 rounded-3xl bg-white p-4 pr-5 shadow-[0_14px_30px_-22px_rgba(28,25,23,0.6)] ring-1 ring-stone-900/[0.06] transition hover:-translate-y-0.5"
+                >
+                  <Face who={m.from} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-lg font-black text-stone-800">{CHARACTERS[m.from].name}</p>
+                    <p className="font-semibold text-stone-500">{m.about}</p>
+                  </div>
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f59e0b] to-[#d97706] text-white" aria-hidden>
+                    <MessageCircle className="size-5" strokeWidth={2.4} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </div>
   );
 }

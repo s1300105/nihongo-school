@@ -99,5 +99,18 @@
       ["そのパンは千円です。", "That bread is 1,000 yen."],
       ["[安い]です。", "高い", "百円", "It's expensive.", "The 100-yen bread is the cheap one, so the 1,000-yen bread is the expensive one: 高い."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki pops out from behind a fruit cart with mandarins to sell.",
+    "lines": [
+      ["tanuki", "こんにちは！みかんです。安いです。", "Hello! Mandarins! They're cheap."],
+      ["you", "すみません、いくらですか。", "Ask how much they are.", ["いくらですか。"], ["どのみかんですか。", "ありがとうございます。"]],
+      ["tanuki", "この大きいみかんは二百円です。その小さいみかんは百円です。", "This big mandarin is 200 yen. That small one is 100 yen."],
+      ["you", "小さいみかんを二つください。", "Ask for two small ones.", ["その小さいみかんを二つください。"], ["大きいみかんを二つください。", "小さいみかんを三つください。"]],
+      ["tanuki", "はい、二百円です。", "Okay, that's 200 yen."],
+      ["you", "はい、ありがとうございます。", "Say okay and thank Tanuki.", ["ありがとうございます。"], ["いいえ、高いです。", "大きいみかんをください。"]],
+      ["tanuki", "ありがとうございます！さようなら！", "Thank you! Bye!"]
+    ]
+  }
 }

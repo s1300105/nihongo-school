@@ -31,6 +31,10 @@
  *                [caller, ja, en]                                        what the caller says
  *                ["you", ja, task_en, [other accepted ja], [wrong, wrong]]  your turn: ja is the answer to give, task_en
  *                what to say ("Ask for tea and sweets."), the wrong pair is for answering by tapping instead of talking
+ *   meet:      { who, about, new?, lines }        a yokai met on the road, out of the blue (docs/ゲームと学び方.md)
+ *              once the place is done, the next walk on the town's map stops halfway: who (chochin | tengu | tanuki |
+ *              kitsune) steps out and talks to you face to face. about: one English line for the moment you meet
+ *              ("Tanuki jumps out from behind a stall."); new and lines as in a call. Not at a place with a call.
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
@@ -78,11 +82,14 @@ export type PlaceFile = {
   translate?: [string, string, string, string, string][];
   essay?: { title: string; lines: ([string, string] | [string, string, string, string, string])[] }[];
   call?: { from: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
+  meet?: { who: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
 };
 
 /** Who can call: the kappa and the yokai of the towns. */
 export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune"] as const;
 export type Caller = (typeof CALLERS)[number];
+/** Who can be met on the road: the yokai of the towns (the kappa walks with you). */
+export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisfies readonly Caller[];
 /** A line of a phone call: the caller's, or your turn (the answer to give with the others that count and their
  * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
 export type BuiltCallLine =
@@ -234,6 +241,8 @@ export type BuiltPlace = {
   translate?: BuiltHomework[]; // en is the teacher's English
   essay?: BuiltEssay[];
   call?: BuiltCall;
+  /** A yokai met on the road after the place (the same shape as a call: `from` is who you meet). */
+  meet?: BuiltCall;
 };
 
 /**
@@ -607,6 +616,11 @@ export async function buildPlace(
     built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
   }
   if (file.call) built.call = await buildCall(file.call, where, checked, errors);
+  if (file.meet) {
+    if (file.call) errors.push(`${where} 電話のある場所に出会いは置かない（続けて会話が二つになる）`);
+    const { who, ...rest } = file.meet;
+    built.meet = await buildCall({ from: who, ...rest }, where, checked, errors, "meet");
+  }
   const questions = file.questions ?? [];
   for (const q of questions) {
     if (!Array.isArray(q) || q.length !== 4 || q.some((x) => typeof x !== "string" || !x.trim())) errors.push(`${where} 会話の質問の形が違う：${JSON.stringify(q)}（[質問, 正解, 違う答え, 違う答え]）`);
@@ -679,50 +693,54 @@ async function buildCall(
   where: string,
   checked: (text: string, what: string, allow?: Set<string>) => Promise<Tagged>,
   errors: string[],
+  kind: "call" | "meet" = "call",
 ): Promise<BuiltCall | undefined> {
   const from = call.from as Caller;
-  if (!CALLERS.includes(from)) errors.push(`${where} 電話をかける人「${call.from}」がいない（${CALLERS.join("・")}）`);
-  if (!call.about?.trim() || call.about.length > CALL.about) errors.push(`${where} 電話の about が空か ${CALL.about} 字を超える`);
+  // The messages say 電話 for a call and 出会い for a meeting; the rules are the same.
+  const err = (m: string) => errors.push(kind === "call" ? m : m.replaceAll("電話をかける人", "出会う妖怪").replaceAll("電話の相手", "出会う相手").replaceAll("電話", "出会い"));
+  const allowed: readonly Caller[] = kind === "call" ? CALLERS : MEETERS;
+  if (!allowed.includes(from)) err(`${where} 電話をかける人「${call.from}」がいない（${allowed.join("・")}）`);
+  if (!call.about?.trim() || call.about.length > CALL.about) err(`${where} 電話の about が空か ${CALL.about} 字を超える`);
   const fresh = Object.entries(call.new ?? {});
-  for (const [word, meaning] of fresh) if (!word.trim() || !meaning?.trim()) errors.push(`${where} 電話の新しい語「${word}」の意味がない`);
+  for (const [word, meaning] of fresh) if (!word.trim() || !meaning?.trim()) err(`${where} 電話の新しい語「${word}」の意味がない`);
   const allow = new Set(fresh.map(([w]) => w));
   const rows = call.lines ?? [];
   const turns = rows.filter((r) => r[0] === "you").length;
-  if (rows.length < CALL.lines[0] || rows.length > CALL.lines[1]) errors.push(`${where} 電話が ${rows.length} 行（${CALL.lines[0]}〜${CALL.lines[1]} 行）`);
-  if (turns < CALL.turns[0] || turns > CALL.turns[1]) errors.push(`${where} 電話であなたが話すのが ${turns} 回（${CALL.turns[0]}〜${CALL.turns[1]} 回）`);
-  if (rows.length && (rows[0][0] === "you" || rows[rows.length - 1][0] === "you")) errors.push(`${where} 電話は相手が話し始め、相手が話し終える`);
+  if (rows.length < CALL.lines[0] || rows.length > CALL.lines[1]) err(`${where} 電話が ${rows.length} 行（${CALL.lines[0]}〜${CALL.lines[1]} 行）`);
+  if (turns < CALL.turns[0] || turns > CALL.turns[1]) err(`${where} 電話であなたが話すのが ${turns} 回（${CALL.turns[0]}〜${CALL.turns[1]} 回）`);
+  if (rows.length && (rows[0][0] === "you" || rows[rows.length - 1][0] === "you")) err(`${where} 電話は相手が話し始め、相手が話し終える`);
   const lines: BuiltCallLine[] = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
     if (row[0] === "you") {
       const [, ja, task, accepted, wrong] = row as [string, string, string, string[], string[]];
       if (row.length !== 5 || typeof ja !== "string" || typeof task !== "string" || !Array.isArray(accepted) || !Array.isArray(wrong)) {
-        errors.push(`${where} 電話の行の形が違う：${JSON.stringify(row)}（["you", 答え, 何を言うか, [ほかに正しい答え], [違う答え, 違う答え]]）`);
+        err(`${where} 電話の行の形が違う：${JSON.stringify(row)}（["you", 答え, 何を言うか, [ほかに正しい答え], [違う答え, 違う答え]]）`);
         continue;
       }
-      if (rows[i - 1]?.[0] === "you") errors.push(`${where} 電話であなたが続けて話す：「${ja}」`);
-      if (!task.trim() || task.length > CALL.task || !/[.?!]$/.test(task)) errors.push(`${where} 電話の「${ja}」の task は ${CALL.task} 字以内の英語の文（. で終わる）`);
-      if (wrong.length !== 2 || new Set([ja, ...accepted, ...wrong]).size !== 3 + accepted.length) errors.push(`${where} 電話の「${ja}」の違う答えは、答えと別の 2 つ`);
+      if (rows[i - 1]?.[0] === "you") err(`${where} 電話であなたが続けて話す：「${ja}」`);
+      if (!task.trim() || task.length > CALL.task || !/[.?!]$/.test(task)) err(`${where} 電話の「${ja}」の task は ${CALL.task} 字以内の英語の文（. で終わる）`);
+      if (wrong.length !== 2 || new Set([ja, ...accepted, ...wrong]).size !== 3 + accepted.length) err(`${where} 電話の「${ja}」の違う答えは、答えと別の 2 つ`);
       const answers = [ja, ...accepted];
       const readings: string[] = [];
       for (const a of answers) {
-        const t = await checked(a, "電話の答え", allow);
+        const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
         if (t.readings?.length) readings.push(t.readings.join(""));
       }
-      for (const w of wrong) await checked(w, "電話の違う答え", allow);
+      for (const w of wrong) await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
       lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong });
     } else {
       const [who, ja, en] = row as string[];
       if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {
-        errors.push(`${where} 電話の行の形が違う：${JSON.stringify(row)}（[話す人, 日本語, 英語]）`);
+        err(`${where} 電話の行の形が違う：${JSON.stringify(row)}（[話す人, 日本語, 英語]）`);
         continue;
       }
-      if (who !== call.from) errors.push(`${where} 電話の「${ja}」を話すのが「${who}」（電話の相手は ${call.from} だけ）`);
-      await checked(ja, "電話", allow);
+      if (who !== call.from) err(`${where} 電話の「${ja}」を話すのが「${who}」（電話の相手は ${call.from} だけ）`);
+      await checked(ja, kind === "call" ? "電話" : "出会い", allow);
       lines.push({ who: from, ja, en });
     }
   }
-  for (const [word] of fresh) if (!rows.some((r) => r.some((x) => typeof x === "string" && x.includes(word)))) errors.push(`${where} 電話の新しい語「${word}」が電話の中にない`);
+  for (const [word] of fresh) if (!rows.some((r) => r.some((x) => typeof x === "string" && x.includes(word)))) err(`${where} 電話の新しい語「${word}」が電話の中にない`);
   if (!lines.length) return undefined;
   return { from, about: call.about, new: fresh.map(([word, meaning]) => ({ word, meaning })), lines };
 }

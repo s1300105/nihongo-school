@@ -124,6 +124,28 @@ describe("N5 place content", async () => {
     expect(said).toMatch(/もしもし|行（/);
     expect(said).toMatch(/相手が話し始め/);
   }, 60000);
+  it("checks a meeting on the road like a call, with a yokai of the towns and never at a place with a call", async () => {
+    const [town, number, file] = files.find(([t, n]) => t === 2 && n === 3)!;
+    const place = places.find((p) => p.town === town && p.number === number)!;
+    const lines = [
+      ["tanuki", "こんにちは。パンです。", "Hello. Bread!"],
+      ["you", "いくらですか。", "Ask how much it is.", [], ["電車ですか。", "二つです。"]],
+      ["tanuki", "百円です。", "100 yen."],
+      ["you", "一つください。", "Ask for one.", [], ["二つください。", "いいえ。"]],
+      ["tanuki", "ありがとうございます。", "Thank you."],
+      ["you", "さようなら。", "Say goodbye.", [], ["こんにちは。", "すみません。"]],
+      ["tanuki", "さようなら。", "Bye."],
+    ];
+    const meet = { who: "tanuki", about: "Tanuki jumps out with bread.", lines };
+    const { errors, built } = await buildPlace(place, { ...file, call: undefined, meet }, tag!);
+    expect(errors.filter((e) => e.includes("出会い"))).toEqual([expect.stringContaining("電車")]);
+    expect(built.meet).toMatchObject({ from: "tanuki", about: meet.about });
+    expect(built.meet?.lines).toHaveLength(7);
+    const r = await buildPlace(place, { ...file, meet: { ...meet, who: "kappa" } }, tag!); // (2-3 has a call)
+    const said = r.errors.join("\n");
+    expect(said).toMatch(/出会う妖怪「kappa」/);
+    expect(said).toMatch(/電話のある場所に出会いは置かない/);
+  }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
   it("has no two Japanese for one English across places, unless accepted for each other", async () => {
     const built = [];

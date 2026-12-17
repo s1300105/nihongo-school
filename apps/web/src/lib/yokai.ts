@@ -1,0 +1,18 @@
+import type { YokaiId } from "@/lib/mascot";
+
+/**
+ * The yokai's 3D models on the town maps, where one steps out onto the road (the meeting: docs/ゲームと学び方.md).
+ * The models come from the animation team; until a yokai has one, it is drawn in 2D (its animation from kappa.riv)
+ * over the scene at the same spot. To add one: put the file in public/world/yokai/<id>.glb (packed like the kappa:
+ * tools/world/pack-kappa.sh) and add it here. What the map expects of a model:
+ *   - 1 m tall, standing on its origin, facing +Z (as kappa.glb);
+ *   - clips by name: "idle" (looping); optional "appear" (played once as it steps out, then idle) and "talk".
+ */
+export type YokaiModel = { url: string; /** how tall it stands on the road, in metres */ height: number };
+
+export const YOKAI_MODELS: Partial<Record<YokaiId, YokaiModel>> = {
+  // tanuki: { url: "/world/yokai/tanuki.glb", height: 1.4 },
+};
+
+/** How tall a yokai stands on the road when drawn in 2D, in metres (a little shorter than the kappa on the walk). */
+export const YOKAI_2D_HEIGHT = 1.7;

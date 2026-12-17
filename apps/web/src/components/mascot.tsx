@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { preload } from "react-dom";
-import { Alignment, Fit, Layout, RuntimeLoader, useRive, useViewModelInstanceEnum } from "@rive-app/react-canvas-lite";
+import dynamic from "next/dynamic";
 import {
   calmer,
   CHARACTERS,
@@ -13,10 +13,8 @@ import {
   isClipped,
   type KappaAction,
   type KappaClip,
-  type KappaId,
+  type ClippedId,
   KAPPA_HEIGHT,
-  KAPPA_LOOP_MS,
-  KAPPA_PROPERTY,
   KAPPA_RIV,
   KAPPA_WIDTH,
   LOOPING_CLIPS,
@@ -27,13 +25,14 @@ import { pickWidth, playStacked, stackedSupported } from "@/lib/stacked-alpha";
 
 // Rive's engine, served from this site rather than a public CDN. The path is the same on the server and in
 // the browser, so the server can ask the browser to start fetching it with the page.
-const RIVE_WASM = new URL("@rive-app/canvas-lite/rive.wasm", import.meta.url).pathname;
-RuntimeLoader.setWasmUrl(RIVE_WASM);
+export const RIVE_WASM = new URL("@rive-app/canvas-lite/rive.wasm", import.meta.url).pathname;
 
-const LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter });
+// Rive draws only characters that have no clips (none of the regular five), so its runtime (about 70 KB of
+// script, gzipped) is a separate chunk, fetched only when such a character is on the page.
+const Character = dynamic(() => import("./mascot-rive"), { ssr: false });
 
-const motionQuery = () => window.matchMedia("(prefers-reduced-motion: reduce)");
-const subscribeMotion = (cb: () => void) => {
+export const motionQuery = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+export const subscribeMotion = (cb: () => void) => {
   const q = motionQuery();
   q.addEventListener("change", cb);
   return () => q.removeEventListener("change", cb);
@@ -44,16 +43,17 @@ const noSubscribe = () => () => {};
 type Who =
   | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
   | { character: YokaiId; action?: YokaiAction; then?: YokaiAction };
-type MascotProps = Who & { once?: boolean; size?: number; className?: string };
+type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; className?: string };
 
 /**
  * A character, animated: the kappa unless `character` says otherwise. `action` picks the move; with `once`, it
  * plays one loop and then does `then`. Purely decorative, so hidden from screen readers. `size` is the width;
- * the height follows the artboard, so characters of the same size stand on the same ground.
+ * the height follows the artboard, so characters of the same size stand on the same ground. `zoom` is how much
+ * larger a parent may scale it up (the yokai on the map, close up in a talk), so the clip it plays stays sharp there.
  */
-export function Mascot({ character = "kappa", action = "idle", once = false, then = "idle", size = 96, className = "" }: MascotProps) {
+export function Mascot({ character = "kappa", action = "idle", once = false, then = "idle", size = 96, zoom = 1, className = "" }: MascotProps) {
   const clipped = isClipped(character);
-  // A yokai: start fetching the engine and the animation (one file for every yokai) with the page.
+  // A character drawn from kappa.riv (none of the regular five): start fetching the engine and the file with the page.
   if (!clipped) {
     preload(RIVE_WASM, { as: "fetch", crossOrigin: "anonymous" });
     preload(KAPPA_RIV, { as: "fetch", crossOrigin: "anonymous" });
@@ -61,7 +61,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
   // The animation plays in the browser only. Until it has drawn, the character stands still in a picture.
   const client = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [ready, setReady] = useState<CharacterId | null>(null);
-  // The kappa's clips cannot play here (no WebGL, WebGL drawn on the CPU, or the browser will not play video):
+  // The clips cannot play here (no WebGL, WebGL drawn on the CPU, or the browser will not play video):
   // it stays a still, and none of its clips are fetched.
   const [failed, setFailed] = useState(false);
   const playable = useSyncExternalStore(noSubscribe, stackedSupported, () => false);
@@ -87,7 +87,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
               action={action}
               once={once}
               then={then}
-              size={size}
+              drawnAt={size * zoom}
               onReady={() => setReady(character)}
               onFailed={() => setFailed(true)}
             />
@@ -100,56 +100,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
   );
 }
 
-function Character({
-  character,
-  action,
-  once,
-  then,
-  onReady,
-}: {
-  character: CharacterId;
-  action: KappaAction;
-  once: boolean;
-  then: KappaAction;
-  onReady: () => void;
-}) {
-  const reduced = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false);
-  // `finished` is the move whose one loop has played; a new move starts it over.
-  const [finished, setFinished] = useState<KappaAction | null>(null);
-  const [current, setCurrent] = useState(action);
-  if (current !== action) {
-    setCurrent(action);
-    setFinished(null);
-  }
-  const { rive, RiveComponent } = useRive({
-    src: KAPPA_RIV,
-    artboard: CHARACTERS[character].artboard,
-    stateMachine: CHARACTERS[character].machine,
-    layout: LAYOUT,
-    autoplay: true,
-    autoBind: true,
-    // Swap the still for the animation once its first frames are on the canvas.
-    onLoad: () => requestAnimationFrame(() => requestAnimationFrame(onReady)),
-  });
-  const { setValue } = useViewModelInstanceEnum(KAPPA_PROPERTY, rive?.viewModelInstance);
-
-  // A one-off move goes back to `then` after one loop.
-  useEffect(() => {
-    const ms = KAPPA_LOOP_MS[action];
-    if (!once || !ms) return;
-    const t = setTimeout(() => setFinished(action), ms);
-    return () => clearTimeout(t);
-  }, [action, once]);
-  const move = once && finished === action ? then : action;
-
-  useEffect(() => {
-    setValue(reduced ? calmer(move) : move);
-  }, [move, reduced, setValue]);
-
-  return <RiveComponent />;
-}
-
-// Clips the kappa will play next, fetched ahead into the browser's cache (once each per page).
+// Clips a character will play next, fetched ahead into the browser's cache (once each per page).
 const fetched = new Set<string>();
 const fetchAhead = (url: string) => {
   if (fetched.has(url)) return;
@@ -159,10 +110,21 @@ const fetchAhead = (url: string) => {
     .catch(() => fetched.delete(url));
 };
 
+/**
+ * Fetch a character's clips ahead, at low priority, into the browser's cache: the moves a scene is about to ask for
+ * (a yokai about to step out on the map), at the width they are `drawn` at (size × zoom). Nothing when clips cannot play here.
+ */
+export function prefetchMascot(id: CharacterId, moves: readonly KappaAction[], drawn: number) {
+  if (!isClipped(id) || !stackedSupported()) return;
+  const width = pickWidth(drawn);
+  for (const m of moves) fetchAhead(clipUrl(id, clipMove(id, m), width));
+  fetchAhead(CHARACTERS[id].still);
+}
+
 type Play = { n: number; clips: KappaClip[]; step: number };
 
 /**
- * The 3D kappa, from its clips. A move is a list of clips (walking starts and stops with its joins); each plays
+ * A 3D character (the kappa or a yokai), from its clips. A move is a list of clips (walking starts and stops with its joins); each plays
  * to its end and the next follows, and the last repeats or holds its last frame, standing. The clip that was on
  * stays under a new one until the new one has drawn, so nothing flickers in between.
  */
@@ -171,21 +133,22 @@ function Kappa({
   action,
   once,
   then,
-  size,
+  drawnAt,
   onReady,
   onFailed,
 }: {
-  id: KappaId;
+  id: ClippedId;
   action: KappaAction;
   once: boolean;
   then: KappaAction;
-  size: number;
+  /** The largest CSS width it is drawn at. */
+  drawnAt: number;
   onReady: () => void;
   onFailed: () => void;
 }) {
   const reduced = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false);
   // Only drawn in the browser, so the screen's pixel ratio is known: the smallest clip that is sharp at this size.
-  const width = pickWidth(size);
+  const width = pickWidth(drawnAt);
   // `finished` is the move whose one play has ended; a new move starts it over.
   const [finished, setFinished] = useState<KappaAction | null>(null);
   const [current, setCurrent] = useState(action);
@@ -250,7 +213,7 @@ function Kappa({
 
 /**
  * One clip, drawn by lib/stacked-alpha.ts on a clear canvas from its H.264 video (hardware-decoded everywhere,
- * Safari too). Without WebGL, or when the browser will not play (iOS in Low Power Mode), the kappa stays a still.
+ * Safari too). Without WebGL, or when the browser will not play (iOS in Low Power Mode), the character stays a still.
  */
 function Clip({
   url,

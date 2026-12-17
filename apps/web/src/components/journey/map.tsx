@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { btn } from "@/components/game/ui";
-import { Mascot } from "@/components/mascot";
+import { Mascot, prefetchMascot } from "@/components/mascot";
 import { RoadTalk } from "@/components/play/call";
 import type { ScriptGateData } from "@/components/play/script";
 import type { Reward } from "@/lib/game";
@@ -74,6 +74,10 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 // A yokai met on the road, drawn in 2D until it has a 3D model (lib/yokai.ts): the same artboard as the kappa's.
 const YOKAI_W = 220;
+/** Close up in a talk the yokai is scaled up to about 1.7 times YOKAI_W: its clips are picked for that size (the 480 file). */
+const YOKAI_ZOOM = 1.75;
+/** The moves a yokai on the road uses: it pops out surprised, waves, then nods or thinks as the talk goes. */
+const MEET_MOVES: readonly YokaiAction[] = ["surprise", "wave", "idle", "nod", "think"];
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
@@ -199,6 +203,14 @@ export function JourneyMap({
   stopsRef.current = stops;
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
+  // A yokai waits on the road: once the map is up, fetch the few clips it steps out and talks with (low priority,
+  // a few hundred KB), so it moves the moment it appears instead of standing as a still while a clip loads.
+  const meetWho = meet?.who;
+  useEffect(() => {
+    if (!ready || !meetWho || YOKAI_MODELS[meetWho]) return;
+    const t = setTimeout(() => prefetchMascot(meetWho, MEET_MOVES, YOKAI_W * YOKAI_ZOOM), 1500);
+    return () => clearTimeout(t);
+  }, [ready, meetWho]);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
   const [overview, setOverview] = useState(false); // the region's 2D map
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it, and
@@ -1188,9 +1200,9 @@ export function JourneyMap({
                     </span>
                   ) : null}
                   {yokaiAction ? (
-                    <Mascot character={met.who} action={yokaiAction} size={YOKAI_W} />
+                    <Mascot character={met.who} action={yokaiAction} size={YOKAI_W} zoom={YOKAI_ZOOM} />
                   ) : (
-                    <Mascot character={met.who} action="surprise" once then="wave" size={YOKAI_W} />
+                    <Mascot character={met.who} action="surprise" once then="wave" size={YOKAI_W} zoom={YOKAI_ZOOM} />
                   )}
                 </div>
               </div>

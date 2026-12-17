@@ -15,10 +15,12 @@ import {
   type KappaClip,
   SIDE_ACTIONS,
   YOKAI_ACTIONS,
+  type YokaiId,
 } from "./mascot";
 import { pickWidth } from "./stacked-alpha";
 
 // The animation file is made outside this repository; these are the names the app relies on.
+const YOKAI_IDS: YokaiId[] = ["chochin", "tengu", "tanuki", "kitsune"];
 const riv = readFileSync(new URL("../../public/animations/kappa.riv", import.meta.url)).toString("latin1");
 
 describe("kappa.riv", () => {
@@ -27,11 +29,10 @@ describe("kappa.riv", () => {
     expect(riv).toContain(KAPPA_PROPERTY);
   });
 
-  it.each(CHARACTER_IDS.filter((id) => !isClipped(id)))("has the %s's artboard and state machine, and a still for it", (id) => {
-    const c = CHARACTERS[id];
-    expect(riv).toContain(c.artboard);
-    expect(riv).toContain(c.machine);
-    expect(existsSync(new URL(`../../public${c.still}`, import.meta.url))).toBe(true);
+  // Kept for guest yokai; the regular four still have their artboards there.
+  it.each(YOKAI_IDS)("still has the %s's artboard and state machine", (id) => {
+    expect(riv).toContain(CHARACTERS[id].artboard);
+    expect(riv).toContain(CHARACTERS[id].machine);
   });
 
   it("has every move the app can ask for", () => {
@@ -41,7 +42,17 @@ describe("kappa.riv", () => {
 
 const exists = (path: string) => existsSync(new URL(`../../public${path}`, import.meta.url));
 
-describe("the kappa's clips", () => {
+describe("the clips", () => {
+  it("plays every character from clips", () => {
+    expect(CHARACTER_IDS.filter((id) => !isClipped(id))).toEqual([]);
+  });
+
+  it.each(YOKAI_IDS)("has every move of the %s but walking at every width, and a still", (id) => {
+    for (const a of YOKAI_ACTIONS) for (const w of CLIP_WIDTHS) expect(exists(clipUrl(id, a, w)), `${id} ${a}.${w}`).toBe(true);
+    expect(CHARACTERS[id].still).toBe(`/animations/mascot/${id}-idle.webp`);
+    expect(exists(CHARACTERS[id].still)).toBe(true);
+  });
+
   const joins: KappaClip[] = ["walk_in", "walk_out"];
   it.each([
     ["kappa", [...KAPPA_ACTIONS, ...joins]],

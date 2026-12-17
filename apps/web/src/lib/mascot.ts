@@ -1,9 +1,9 @@
 /**
  * The characters: the kappa (the main character, who learns alongside the student) and four yokai friends.
- * The kappa is the 3D kappa of the short videos, rendered as clips with a clear background
- * (public/animations/mascot/); the yokai live in one Rive file, public/animations/kappa.riv. Both are made
- * outside this repository (see docs/河童アニメーション_受け渡し.md). The app relies only on the names below; a new
- * export with the same names needs no code change.
+ * All five are 3D, rendered as clips with a clear background (public/animations/mascot/). The Rive file
+ * public/animations/kappa.riv is kept for guest yokai that have no clips (none in the app yet). Both are made
+ * outside this repository (see docs/河童アニメーション_受け渡し.md and docs/3D妖怪マスコット_置き換え依頼.md). The app
+ * relies only on the names below; a new export with the same names needs no code change.
  */
 export const MASCOT_NAME = "Kappa";
 
@@ -29,15 +29,17 @@ export type YokaiId = "chochin" | "tengu" | "tanuki" | "kitsune";
 /** "kappa-side" is the kappa seen from the side, the one that walks along the journey map. */
 export type CharacterId = "kappa" | "kappa-side" | YokaiId;
 
-/** The kappa, front and side, is played from clips; the yokai from kappa.riv. */
-export type KappaId = "kappa" | "kappa-side";
-export const isClipped = (id: CharacterId): id is KappaId => id === "kappa" || id === "kappa-side";
+/** The characters played from clips: the kappa, front and side, and the four yokai. Any other is drawn from kappa.riv. */
+export type ClippedId = "kappa" | "kappa-side" | YokaiId;
+const CLIPPED: ReadonlySet<CharacterId> = new Set<ClippedId>(["kappa", "kappa-side", "chochin", "tengu", "tanuki", "kitsune"]);
+export const isClipped = (id: CharacterId): id is ClippedId => CLIPPED.has(id);
 
 /**
- * The kappa's clips: `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`, "stacked alpha" H.264 (the picture on top, its
+ * The clips: `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`, "stacked alpha" H.264 (the picture on top, its
  * clearness below; lib/stacked-alpha.ts puts them together on a clear canvas), each 240, 480 and 960 wide. Every
- * clip starts and ends standing, so one can follow another; walking starts with walk_in and stops with walk_out,
- * which join standing to the stride.
+ * clip starts and ends standing, so one can follow another; the kappa's walk starts with walk_in and stops with
+ * walk_out, which join standing to the stride. The yokai have every move but walking, in the same frame and on the
+ * same ground as the kappa.
  */
 export const MASCOT_CLIPS = "/animations/mascot";
 export type KappaClip = KappaAction | "walk_in" | "walk_out";
@@ -48,11 +50,11 @@ export const LOOPING_CLIPS: ReadonlySet<KappaClip> = new Set(["idle", "walk", "t
 export const CLIP_WIDTHS = [240, 480, 960] as const;
 export type ClipWidth = (typeof CLIP_WIDTHS)[number];
 /** The move the clips can show: the side view stands for a move it does not have. */
-export const clipMove = (id: KappaId, a: KappaAction): KappaAction => (id === "kappa-side" && !SIDE_ACTIONS.has(a) ? "idle" : a);
+export const clipMove = (id: ClippedId, a: KappaAction): KappaAction => (id === "kappa-side" && !SIDE_ACTIONS.has(a) ? "idle" : a);
 /** What plays on the way from one move to the next: into and out of the walk, its joins first. */
 export const clipsBetween = (from: KappaAction | null, to: KappaAction): KappaClip[] =>
   to === "walk" ? (from === "walk" ? ["walk"] : ["walk_in", "walk"]) : from === "walk" ? ["walk_out", to] : [to];
-export const clipUrl = (id: KappaId, clip: KappaClip, width: ClipWidth) => `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`;
+export const clipUrl = (id: ClippedId, clip: KappaClip, width: ClipWidth) => `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`;
 
 type Character = { name: string; artboard: string; machine: string; still: string };
 const character = (name: string, artboard: string, id: CharacterId): Character => ({
@@ -72,7 +74,7 @@ export const CHARACTERS: Record<CharacterId, Character> = {
 };
 export const CHARACTER_IDS = Object.keys(CHARACTERS) as CharacterId[];
 
-/** How long one loop of each yokai move lasts in kappa.riv, to play it once and then go back. */
+/** How long one loop of each move lasts in kappa.riv, to play it once and then go back (clips end on their own). */
 export const KAPPA_LOOP_MS: Partial<Record<KappaAction, number>> = {
   joy: 1600, anger: 1600, sad: 4000, fun: 2000,
   spinpose: 2500, twirl: 2000, bow: 2833, mie: 2833,

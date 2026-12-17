@@ -97,5 +97,20 @@
       ["一時間お風呂に入りました。", "We were in the bath for an hour."],
       ["[午後五時]に出ました。", "午後六時", "午前六時", "We came out at 6:00 p.m.", "They came at 5:00 p.m. and stayed in the bath for an hour, so they came out at 6:00 p.m."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune is cooling off on a bench outside the hot spring after a bath.",
+    "lines": [
+      ["kitsune", "こんにちは！私も温泉に来ました。いいお風呂でしたよ。", "Hello! I came to the hot spring too. It was a nice bath, you know."],
+      ["you", "隣に座ってもいいですか。", "Ask if you may sit next to Kitsune.", ["きつねさん、隣に座ってもいいですか。", "先生、隣に座ってもいいですか。"], ["隣に座ってください。", "隣に立ってもいいですか。"]],
+      ["kitsune", "はい、いいですよ。今から温泉に入りますか。", "Yes, that's fine. Are you going in the hot spring now?"],
+      ["you", "はい、今から入ります。", "Say yes, you're going in now.", ["はい、入ります。", "今から入ります。", "はい、今から温泉に入ります。"], ["いいえ、入りません。", "はい、今出ました。"]],
+      ["kitsune", "ここの温泉は午後十一時までです。ゆっくり入ってくださいね。", "The hot spring here is open until 11:00 p.m. Take your time in the bath, OK?"],
+      ["you", "きつねさんの写真を撮ってもいいですか。", "Ask if you may take a photo of Kitsune.", ["先生の写真を撮ってもいいですか。", "写真を撮ってもいいですか。"], ["写真を撮ってください。", "きつねさんの写真を見てもいいですか。"]],
+      ["kitsune", "はい、いいですよ。温泉の前で撮ってください。", "Yes, that's fine. Please take it in front of the hot spring."],
+      ["you", "ありがとうございます。", "Thank Kitsune.", ["きつねさん、ありがとうございます。", "先生、ありがとうございます。", "どうもありがとうございます。"], ["どういたしまして。", "ごめんなさい。"]],
+      ["kitsune", "どういたしまして。さようなら！", "You're welcome. Goodbye!"]
+    ]
+  }
 }

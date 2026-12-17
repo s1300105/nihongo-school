@@ -100,5 +100,20 @@
       ["足も痛いんです。", "My feet hurt too, you see."],
       ["部屋で[走ります]。", "休みます", "泳ぎます", "I'll rest in the room.", "Kappa is very tired and his feet hurt, so he will rest: 休みます."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki trudges out of a side door of the hotel, holding his head.",
+    "lines": [
+      ["tanuki", "こんばんは…。頭が痛いです。とても疲れました。", "Good evening... My head hurts. I'm so tired."],
+      ["you", "大丈夫ですか。", "Ask if he's all right.", ["たぬきさん、大丈夫ですか。"], ["はい、大丈夫です。", "おなかが痛いですか。"]],
+      ["tanuki", "はい、大丈夫です。病気じゃないです。でも、今日、とても忙しかったです。", "Yes, I'm all right. I'm not ill. But I was very busy today."],
+      ["you", "薬を飲みましたか。", "Ask if he has taken any medicine.", ["薬は飲みましたか。", "たぬきさん、薬を飲みましたか。"], ["病院に行きましたか。", "薬を買いましたか。"]],
+      ["tanuki", "いいえ、飲みませんでした。部屋に薬があります。今から部屋まで走ります！", "No, I didn't. There's medicine in my room. I'll run to my room now!"],
+      ["you", "走らないでください。危ないですよ。", "Ask him not to run. Say it's dangerous.", ["走らないでください。危ないです。", "たぬきさん、走らないでください。危ないですよ。"], ["走ってください。危ないですよ。", "歩かないでください。危ないですよ。"]],
+      ["tanuki", "はい、わかりました。ゆっくり歩きます。", "OK, I understand. I'll walk slowly."],
+      ["you", "薬を飲んでから、少し休んでください。", "Ask him to take the medicine and then rest a little.", ["薬を飲んでから少し休んでください。", "薬を飲んでから、休んでください。"], ["薬を飲んでから、働いてください。", "薬を飲まないでください。"]],
+      ["tanuki", "はい、ありがとうございます！さようなら！", "OK, thank you! Goodbye!"]
+    ]
+  }
 }

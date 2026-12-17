@@ -105,5 +105,18 @@
       ["傘は[差しています]。", "差していません", "買っています", "I'm not putting up an umbrella.", "The title says no umbrella today, so it is 差していません."],
       ["私は雨が大好きです。", "I love rain."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune hurries out of the rain under a big umbrella with a question.",
+    "lines": [
+      ["kitsune", "こんにちは！今日の夜、船の人の家族とご飯を食べますね。何を着ますか。", "Hello! We're having dinner with the boatman's family tonight, aren't we? What will you wear?"],
+      ["you", "白いシャツを着ます。", "Say you'll wear a white shirt.", ["私は白いシャツを着ます。"], ["白いシャツを脱ぎます。", "黒いシャツを着ます。"]],
+      ["kitsune", "いいですね。靴は何を履きますか。", "Nice. What shoes will you wear?"],
+      ["you", "黒い靴を履きます。", "Say you'll wear black shoes.", ["黒い靴です。"], ["黒い靴を脱ぎます。", "白い靴を履きます。"]],
+      ["kitsune", "雨ですから、古い靴を履いてください。", "It's raining, so please wear old shoes."],
+      ["you", "わかりました。きつねさんは何を着ますか。", "Say OK and ask what Kitsune will wear.", ["きつねさんは何を着ますか。"], ["わかりました。きつねさんは何を食べますか。", "わかりました。かっぱさんは何を着ますか。"]],
+      ["kitsune", "私はこの黒い上着を着ます。それから、傘を差してください！さようなら！", "I'll wear this black jacket. And please put up your umbrella! Bye!"]
+    ]
+  }
 }

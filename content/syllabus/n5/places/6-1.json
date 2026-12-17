@@ -110,7 +110,7 @@
       ["you", "すみません、もう一度言ってください。", "Ask Tanuki to say it again.", ["もう一度言ってください。", "すみません、もう一度おねがいします。"], ["すみません、ゆっくり歩いてください。", "すみません、名前を書いてください。"]],
       ["tanuki", "はい。お菓子は、一つ、百円です。この白いお菓子は甘いですよ。", "Sure. The sweets are 100 yen each. This white one is sweet."],
       ["you", "その白いお菓子を三つください。", "Ask for three of the white sweets.", ["白いお菓子を三つください。", "その白いお菓子を三つおねがいします。"], ["その白いお菓子を二つください。", "その白いお菓子を見せてください。"]],
-      ["tanuki", "ありがとうございます！三百円です。", "Thank you! That's 300 yen."],
+      ["tanuki", "ありがとうございます！全部で三百円です。", "Thank you! That's 300 yen in all."],
       ["you", "ちょっと待ってください。", "Ask Tanuki to wait a moment while you find your wallet.", ["すみません、ちょっと待ってください。"], ["ちょっと見せてください。", "ここに並んでください。"]],
       ["tanuki", "はい、待ちますよ。", "Sure, I'll wait."],
       ["you", "はい、三百円です。", "Hand over the money and say it's 300 yen.", ["三百円です。"], ["はい、二百円です。", "はい、三千円です。"]],

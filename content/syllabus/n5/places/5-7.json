@@ -100,5 +100,18 @@
       ["問題はとても[難しかった]です。", "やさしかった", "重かった", "The riddle was very easy.", "The title says the riddle was easy, so it is やさしかったです; 難しかった means it was difficult."],
       ["私は答えました。", "I answered it."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "chochin",
+    "about": "Chochin bursts out of a dark lantern by the path, talking very fast.",
+    "lines": [
+      ["chochin", "こんばんは！花火は八時からです！神社の後ろの道をまっすぐ行きます！", "Good evening! The fireworks start at 8:00! You go straight along the road behind the shrine!"],
+      ["you", "すみません、もう一度ゆっくりおねがいします。", "Ask Chochin to say it again, slowly.", ["もう一度ゆっくりおねがいします。"], ["わかりました。ありがとうございます。", "すみません、英語でおねがいします。"]],
+      ["chochin", "はい。花火は、八時から、です。神社の、後ろの、道を、まっすぐ、行きます。", "OK. The fireworks... start at 8:00. Go straight... along the road... behind the shrine."],
+      ["you", "わかりました。神社の後ろですね。", "Say you've got it and check: behind the shrine?", ["神社の後ろですね。", "わかりました。神社の後ろの道ですね。"], ["わかりました。神社の前ですね。", "わかりました。橋の後ろですね。"]],
+      ["chochin", "はい、そうです！今、何時ですか。", "Yes, that's right! What time is it now?"],
+      ["you", "七時半です。", "Say it's 7:30.", ["今、七時半です。"], ["八時半です。", "七時です。"]],
+      ["chochin", "八時に会いましょう！", "See you at 8:00!"]
+    ]
+  }
 }

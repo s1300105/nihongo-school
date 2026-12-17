@@ -96,5 +96,18 @@
       ["かっぱさんの財布は青いです。", "Kappa's wallet is blue."],
       ["私の財布も[赤い]です。", "青い", "青", "My wallet is blue too.", "も (too) says my wallet is like Kappa's, and the title says the same colour, so it is 青い."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki pops out on the path down the hill with a tray of homemade sweets.",
+    "lines": [
+      ["tanuki", "こんばんは！たぬきのお菓子ですよ！白いお菓子と黄色いお菓子があります。", "Good evening! Tanuki's sweets! I have white ones and yellow ones."],
+      ["you", "いくらですか。", "Ask how much they are.", ["すみません、いくらですか。", "お菓子はいくらですか。"], ["いくつですか。", "何時ですか。"]],
+      ["tanuki", "白は百円、黄色は二百円です。白より黄色のほうが大きいです。", "The white ones are 100 yen and the yellow ones are 200 yen. The yellow ones are bigger than the white ones."],
+      ["you", "黄色を一つと白を一つください。", "Ask for one yellow one and one white one.", ["黄色を一つと、白を一つください。", "白を一つと黄色を一つください。", "黄色いお菓子を一つと白いお菓子を一つください。", "黄色を一つと白を一つおねがいします。"], ["黄色を二つください。", "黄色を一つと白を二つください。"]],
+      ["tanuki", "はい、三百円です。花火はどうでしたか。", "Okay, that's 300 yen. How were the fireworks?"],
+      ["you", "黄色い花火がいちばんきれいでした。", "Say the yellow fireworks were the prettiest.", ["黄色がいちばんきれいでした。", "黄色い花火がいちばんきれいでしたね。"], ["赤い花火がいちばんきれいでした。", "黄色い花火はきれいじゃなかったです。"]],
+      ["tanuki", "私は赤い花火のほうが好きです！ありがとうございます！さようなら！", "I like the red ones better! Thank you! Bye!"]
+    ]
+  }
 }

@@ -4,7 +4,12 @@ import { currentPlace } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { type Memory, strengthOf } from "@/lib/memory";
 import type { BuiltPlace } from "@/lib/syllabus/content";
-import { loadPlaceProgress } from "@/lib/server/places";
+import { loadPlaceProgress, scriptGate } from "@/lib/server/places";
+import type { Review, Shown } from "@/lib/admin-review";
+import type { Exercise } from "@/lib/lesson/build";
+import { fixOf } from "@/lib/lesson/homework";
+import { essayPage, translatePage } from "@/lib/lesson/notebook";
+import { glossaryOf } from "@/lib/syllabus/gloss";
 
 /**
  * What the admin pages read. An admin reads other students' rows with their own client: the policies let an
@@ -92,11 +97,20 @@ type PlaceRow = { id: string; seq: number; number: number; scene_en: string; sce
 
 /** The towns and places of N5, with what each place's content holds (or that it has none yet). */
 export async function loadContentOverview(s: Session) {
-  const [{ data: towns }, { data: places }, { data: content }] = await Promise.all([
+  const [{ data: towns }, { data: places }, { data: content }, { data: reviews }] = await Promise.all([
     s.supabase.from("syllabus_towns").select("number, name_en, name_ja, map").eq("rank", "n5").order("number"),
     s.supabase.from("syllabus_places").select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(number, name_en, name_ja, map)").eq("rank", "n5").order("seq"),
     s.supabase.from("syllabus_content").select("place_id, content, updated_at"),
+    s.supabase.from("content_reviews").select("place_id, verdict, resolved").range(0, 49999),
   ]);
+  const review = new Map<string, { ok: number; open: number; fixed: number }>();
+  for (const r of reviews ?? []) {
+    const c = review.get(r.place_id as string) ?? { ok: 0, open: 0, fixed: 0 };
+    if (r.verdict === "ok") c.ok++;
+    else if (r.resolved) c.fixed++;
+    else c.open++;
+    review.set(r.place_id as string, c);
+  }
   const byPlace = new Map((content ?? []).map((c) => [c.place_id as string, c as { content: BuiltPlace; updated_at: string }]));
   const rows = ((places ?? []) as unknown as PlaceRow[]).map((p) => {
     const c = byPlace.get(p.id);
@@ -109,6 +123,7 @@ export async function loadContentOverview(s: Session) {
       canDo: p.can_do_en,
       made: !!c,
       updated: c?.updated_at ?? null,
+      review: review.get(p.id) ?? { ok: 0, open: 0, fixed: 0 },
       counts: c
         ? {
             words: c.content.words.length,
@@ -128,10 +143,12 @@ export async function loadContentOverview(s: Session) {
 const LOOK_BACK = 8;
 
 /**
- * One place's content, and one of its lessons built as a student meeting it for the first time would get it
- * (with this seed: another seed remakes the questions).
+ * One place for review, in the order a student meets it: its three lessons as a newcomer gets them (each lesson
+ * after the ones before, with this seed: another seed remakes the questions), the phone call, and every page of
+ * Kappa's notebook it adds to reviews (homework, translations, essays, each with Kappa's mistakes in). With the
+ * admins' reviews of the place.
  */
-export async function loadPlacePreview(s: Session, placeId: string, lesson: 1 | 2 | 3, seed: number) {
+export async function loadPlaceReview(s: Session, placeId: string, seed: number) {
   const { data: row } = await s.supabase
     .from("syllabus_places")
     .select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(number, name_en, name_ja, map)")
@@ -139,26 +156,74 @@ export async function loadPlacePreview(s: Session, placeId: string, lesson: 1 | 
     .maybeSingle();
   const place = row as unknown as PlaceRow | null;
   if (!place) return null;
-  const [{ data: here }, { data: recent }, { data: before }] = await Promise.all([
+  const [{ data: here }, { data: recent }, { data: before }, { data: reviews }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, updated_at").eq("place_id", placeId).maybeSingle(),
     s.supabase.from("syllabus_places").select("seq, syllabus_content(content)").eq("rank", place.rank).lt("seq", place.seq).gte("seq", place.seq - LOOK_BACK),
     s.supabase.from("syllabus_items").select("code, syllabus_places!inner(seq)").eq("rank", place.rank).lt("syllabus_places.seq", place.seq).range(0, 4999),
+    s.supabase.from("content_reviews").select("item, verdict, issues, comment, resolved, updated_at, shown").eq("place_id", placeId),
   ]);
-  if (!here) return { place, content: null, exercises: [] };
+  const reviewed: Review[] = (reviews ?? []).map((r) => ({
+    item: r.item as string,
+    verdict: r.verdict as Review["verdict"],
+    issues: (r.issues ?? []) as Review["issues"],
+    comment: (r.comment ?? "") as string,
+    resolved: !!r.resolved,
+    updatedAt: r.updated_at as string,
+    shown: (r.shown ?? {}) as Shown,
+  }));
+  if (!here) return { place, content: null, lessons: [] as Exercise[][], notebook: [], glossary: [], gates: [], reviews: reviewed };
   type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
   const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
     const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
     return c?.content ? [{ seq: p.seq, content: c.content }] : [];
   });
   const content = here.content as BuiltPlace;
-  const { exercises } = buildPlaceLesson({
-    place: { seq: place.seq, content },
-    earlier,
-    before: new Set((before ?? []).map((b) => b.code as string)),
-    seen: new Map(),
-    lesson,
-    firstTime: true,
-    seed,
-  });
-  return { place, content, updated: here.updated_at as string, exercises };
+  const mine: PlaceData = { seq: place.seq, content };
+  const beforeCodes = new Set((before ?? []).map((b) => b.code as string));
+  // Each lesson as it comes after the ones before: what they showed counts as met.
+  const seen = new Map<string, number>();
+  const lessons: Exercise[][] = [];
+  for (const lesson of [1, 2, 3] as const) {
+    const built = buildPlaceLesson({ place: mine, earlier, before: beforeCodes, seen: new Map(seen), lesson, firstTime: true, seed });
+    lessons.push(built.exercises);
+    for (const code of built.items) seen.set(code, (seen.get(code) ?? 0) + 1);
+  }
+  const glossary = glossaryOf([...earlier, mine], place.rank, seen);
+  const gates = ([1, 2, 3] as const).map((l) => scriptGate(earlier, mine, l, glossary));
+  // Kappa's pages, each with every mistake in (a steady "random" keeps them all and orders the choices).
+  const steady = () => 0.5;
+  const notebook = [
+    ...(content.homework ?? []).map((h) => ({ key: `homework:${h.ja}`, x: fixOf(h, steady) as Exercise })),
+    ...(content.translate ?? []).map((h) => ({ key: `translate:${h.ja}`, x: translatePage(h, steady) as Exercise })),
+    ...(content.essay ?? []).map((e) => ({ key: `essay:${e.title}`, x: essayPage(e, steady) as Exercise })),
+  ];
+  return { place, content, updated: here.updated_at as string, lessons, notebook, glossary, gates, reviews: reviewed };
+}
+
+/** Every problem the admins have marked, open ones first, with where it is (for the list of problems). */
+export async function loadContentIssues(s: Session) {
+  const { data } = await s.supabase
+    .from("content_reviews")
+    .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(number, seq, scene_ja, syllabus_towns!inner(number, name_ja))")
+    .eq("verdict", "problem")
+    .order("updated_at", { ascending: false })
+    .range(0, 4999);
+  type Row = {
+    place_id: string;
+    item: string;
+    issues: string[];
+    comment: string;
+    resolved: boolean;
+    updated_at: string;
+    shown: Shown;
+    syllabus_places: { number: number; seq: number; scene_ja: string; syllabus_towns: { number: number; name_ja: string } };
+  };
+  return ((data ?? []) as unknown as Row[])
+    .map((r) => ({
+      placeId: r.place_id,
+      seq: r.syllabus_places.seq,
+      place: `町${r.syllabus_places.syllabus_towns.number} ${r.syllabus_places.syllabus_towns.name_ja}・場所${r.syllabus_places.number} ${r.syllabus_places.scene_ja}`,
+      review: { item: r.item, verdict: "problem" as const, issues: r.issues as Review["issues"], comment: r.comment, resolved: r.resolved, updatedAt: r.updated_at, shown: r.shown },
+    }))
+    .sort((a, b) => Number(a.review.resolved) - Number(b.review.resolved) || a.seq - b.seq);
 }

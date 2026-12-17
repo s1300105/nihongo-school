@@ -1,4 +1,4 @@
-import { ChevronRight, Film, Image as ImageIcon } from "lucide-react";
+import { AlertTriangle, Check, ChevronRight, Film, Image as ImageIcon, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -9,9 +9,15 @@ import { loadContentOverview } from "@/lib/server/admin-pages";
 export default async function AdminContent() {
   const s = await requireAdmin();
   const towns = await loadContentOverview(s);
+  const open = towns.flatMap((t) => t.places).reduce((n, p) => n + p.review.open, 0);
   return (
     <div className="space-y-6">
-      <p className="text-sm font-bold text-stone-500">場所を開くと、教材の中身、問題の見本（作り直しも）、音声の確認ができます。レッスンはそこから実際に遊べます。町と町のあいだの動画も、町ごとに再生できます。</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="max-w-2xl text-sm font-bold text-stone-500">場所を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町と町のあいだの動画も、町ごとに再生できます。</p>
+        <Link href="/admin/content/issues" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-extrabold text-stone-700 shadow-sm ring-1 ring-stone-200 hover:bg-stone-50">
+          <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
+        </Link>
+      </div>
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
         const movie = t.number > 1 ? townMovie(t.number) : undefined;
@@ -60,6 +66,23 @@ export default async function AdminContent() {
                       </span>
                       <span className="block truncate text-xs font-bold text-stone-400">{p.canDo}</span>
                     </span>
+                    {p.review.ok || p.review.open || p.review.fixed ? (
+                      <span className="flex shrink-0 items-center gap-2 text-xs font-extrabold">
+                        {p.review.ok ? (
+                          <span className="inline-flex items-center gap-0.5 text-emerald-600" title="問題なし">
+                            <Check className="size-3.5" aria-hidden />
+                            {p.review.ok}
+                          </span>
+                        ) : null}
+                        {p.review.open ? (
+                          <span className="inline-flex items-center gap-0.5 text-rose-600" title="問題あり（未対応）">
+                            <AlertTriangle className="size-3.5" aria-hidden />
+                            {p.review.open}
+                          </span>
+                        ) : null}
+                        {p.review.fixed ? <span className="text-amber-600" title="対応済み">済{p.review.fixed}</span> : null}
+                      </span>
+                    ) : null}
                     {p.counts ? (
                       <span className="hidden shrink-0 text-xs font-bold text-stone-500 sm:block">
                         語 {p.counts.words}・文法 {p.counts.grammar}・文 {p.counts.sentences}・会話 {p.counts.dialogue}

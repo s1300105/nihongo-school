@@ -8,12 +8,15 @@ import { tierOf } from "@/lib/game";
 import { currentPlace, N5_TOWNS, placeStops } from "@/lib/journey";
 import { loadGame } from "@/lib/server/game";
 import { openAllFor } from "@/lib/server/path";
+import { finishMeet } from "@/app/(play)/meet/[id]/actions";
+import { loadCall, pendingMeet } from "@/lib/server/calls";
 import { loadPlaceProgress } from "@/lib/server/places";
+import type { YokaiId } from "@/lib/mascot";
 
 type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string }> }) {
-  const { town: townParam, arrive } = await searchParams;
+export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string; meet?: string }> }) {
+  const { town: townParam, arrive, meet: meetParam } = await searchParams;
   const s = await requireSession();
   const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
   // An admin needs no placement: without a level of their own they see N5's journey, every place open.
@@ -53,6 +56,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     nowPlace,
     { openAll },
   );
+  // A yokai waiting on the road in this town (a place done, its meeting not had yet): the next walk stops for it.
+  // An admin can try it with ?meet=1.
+  const waiting = await pendingMeet(
+    s,
+    progress.filter((p) => p.town === town.number).map((p) => p.id),
+    { any: openAll && meetParam === "1" },
+  );
+  const talk = waiting ? await loadCall(s, waiting.placeId, "meet") : null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
@@ -69,6 +80,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           openAll={openAll}
           linkBase="/home?town="
           arrive={arrive === "1"}
+          meet={
+            waiting && talk
+              ? { who: waiting.from as YokaiId, call: talk.call, place: talk.place.name, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }
+              : null
+          }
         />
       </div>
 

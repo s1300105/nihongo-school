@@ -93,5 +93,18 @@
       ["電車の時間です。", "It's time for the train."],
       ["一時の電車は小さいです。", "The 1:00 train is small."]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune hurries along the lower approach with a travel bag and stops you.",
+    "lines": [
+      ["kitsune", "こんにちは！すみません、今、何時ですか。", "Hello! Excuse me, what time is it now?"],
+      ["you", "二時半です。", "Tell her it's half past two.", ["今、二時半です。", "午後二時半です。", "二時三十分です。"], ["二時です。", "三時半です。"]],
+      ["kitsune", "二時半ですか。私の電車は三時です。", "Half past two? My train is at three."],
+      ["you", "午後三時の電車ですか。", "Check: the 3 p.m. train?", ["三時の電車ですか。", "三時ですか。"], ["午前三時の電車ですか。", "午後二時の電車ですか。"]],
+      ["kitsune", "はい。町に行きます。時間ですよ！", "Yes. I'm going to the town. It's time to go!"],
+      ["you", "さようなら、きつねさん。", "Say goodbye to Kitsune.", ["さようなら。", "きつねさん、さようなら。"], ["おはようございます。", "おやすみなさい。"]],
+      ["kitsune", "ありがとうございます。さようなら！", "Thank you. Goodbye!"]
+    ]
+  }
 }

@@ -85,5 +85,18 @@
       ["出口はあそこです。", "The exit is over there."],
       ["トイレはどこですか。", "Where is the toilet?"]
     ]}
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki pops out of a narrow lane, calling out to everyone about cheap fish.",
+    "lines": [
+      ["tanuki", "こんにちは！ここは魚の店です。魚は安いです！", "Hello! This is the fish shop. The fish is cheap!"],
+      ["you", "すみません、出口はどこですか。", "Ask where the exit is.", ["出口はどこですか。"], ["すみません、入口はどこですか。", "すみません、魚はいくらですか。"]],
+      ["tanuki", "出口ですか。出口はあそこです。", "The exit? It's over there."],
+      ["you", "入口もあそこですか。", "Ask if the entrance is over there too.", [], ["入口はここですか。", "出口もここですか。"]],
+      ["tanuki", "いいえ、入口はそこです。", "No, the entrance is right there, near you."],
+      ["you", "ありがとうございます。", "Thank Tanuki.", ["どうもありがとうございます。", "ありがとう。"], ["ごめんなさい。", "いいえ、入口はここです。"]],
+      ["tanuki", "どういたしまして！さようなら！", "You're welcome! Bye!"]
+    ]
+  }
 }

@@ -81,5 +81,18 @@
         ["よろしくおねがいします。", "Please treat me well."]
       ]
     }
-  ]
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki hops across the stepping stones and greets you for the first time.",
+    "lines": [
+      ["tanuki", "こんにちは！はじめまして。私はたぬきです。", "Hello! Nice to meet you. I'm Tanuki."],
+      ["you", "はじめまして。よろしくおねがいします。", "Greet him: it's your first meeting.", ["はじめまして。", "はじめまして、よろしくおねがいします。"], ["おやすみなさい。", "さようなら。"]],
+      ["tanuki", "先生ですか。", "Are you a teacher?"],
+      ["you", "いいえ、先生じゃないです。学生です。", "Say no, you're not a teacher. You're a student.", ["いいえ、学生です。", "いいえ、私は学生です。", "いいえ、先生じゃないです。私は学生です。"], ["はい、先生です。", "いいえ、学生じゃないです。"]],
+      ["tanuki", "そうですか。日本人ですか。", "I see. Are you Japanese?"],
+      ["you", "いいえ、日本人じゃないです。", "Say no, you're not Japanese.", ["いいえ、私は日本人じゃないです。"], ["はい、日本人です。", "いいえ、学生じゃないです。"]],
+      ["tanuki", "そうですか。私は日本のたぬきです。よろしくおねがいします！さようなら！", "I see. I'm a Japanese tanuki. Please treat me well! Goodbye!"]
+    ]
+  }
 }

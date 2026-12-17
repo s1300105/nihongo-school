@@ -1,0 +1,100 @@
+{
+  "words": {
+    "いちばん": ["most, best, number one", "花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"],
+    "同じ": ["the same", "同じ色ですね。", "It's the same colour, isn't it?"],
+    "違う": ["to be different; to be wrong", "色が違います。", "The colours are different."],
+    "もっと": ["more", "もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
+    "低い": ["low", "ここは低いですね。", "It's low here, isn't it?"]
+  },
+  "grammar": {
+    "G68": {
+      "explain": "To compare two things, say Aより Bのほうが, then the adjective: 夏より冬のほうが寒いです (winter is colder than summer). より means “than” and goes after the thing that is less. ほう means “side”: Bのほうが is “B is the one that is more”.",
+      "examples": [["夏より冬のほうが寒いです。", "Winter is colder than summer."], ["春より秋のほうが好きです。", "I like autumn better than spring."]],
+      "lesson": 1
+    },
+    "G69": {
+      "explain": "To pick the most of a group, say group の中で, then X が いちばん and the adjective: 花火の中で青がいちばん好きです (of all the fireworks, I like blue best). Ask with 何, どれ, 誰 or どこ: 何がいちばん好きですか.",
+      "examples": [["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"], ["誰がいちばん歌が上手ですか。", "Who is the best singer?"]]
+    }
+  },
+  "sentences": [
+    ["赤い花火より青い花火のほうがきれいです。", "The blue fireworks are prettier than the red ones."],
+    ["夏より冬のほうが寒いです。", "Winter is colder than summer."],
+    ["昨日より今日のほうが暑いです。", "Today is hotter than yesterday."],
+    ["バスより電車のほうが便利です。", "The train is more convenient than the bus."],
+    ["かっぱさんより提灯さんのほうが歌が上手です。", "Chochin is better at singing than Kappa."],
+    ["春より秋のほうが好きです。", "I like autumn better than spring."],
+    ["おととしの花火より今日の花火のほうが大きいです。", "Today's fireworks are bigger than the ones the year before last."],
+    ["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"],
+    ["青がいちばん好きです。", "I like blue best."],
+    ["春と夏と秋と冬の中で、どれがいちばん好きですか。", "Of spring, summer, autumn and winter, which do you like best?"],
+    ["夏がいちばん好きです。", "I like summer best."],
+    ["この町でいちばん有名な店はどこですか。", "Which is the most famous shop in this town?"],
+    ["ここがいちばんきれいですよ。", "This is the prettiest spot, you know."],
+    ["飲み物の中でお茶がいちばん好きです。", "Of all drinks, I like green tea best."],
+    ["祭りの中で花火がいちばん好きです。", "Of everything at the festival, I like the fireworks best."],
+    ["誰がいちばん歌が上手ですか。", "Who is the best singer?"],
+    ["提灯さんがいちばん上手です。", "Chochin is the best at it."],
+    ["たぬきさんの店がいちばん安いです。", "Tanuki's stall is the cheapest."],
+    ["同じ色ですね。", "It's the same colour, isn't it?"],
+    ["私も同じです。", "Same here."],
+    ["かっぱさんと同じ花火が好きです。", "I like the same fireworks as Kappa."],
+    ["同じ店ですか。", "Is it the same stall?"],
+    ["色が違います。", "The colours are different."],
+    ["いいえ、違います。", "No, that's not right."],
+    ["この店とあの店は違います。", "This stall and that one over there are different."],
+    ["おととしの花火と違いますね。", "It's different from the fireworks the year before last, isn't it?"],
+    ["もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
+    ["もっとゆっくりおねがいします。", "More slowly, please."],
+    ["もっと食べますか。", "Will you eat more?"],
+    ["もっと前に行きましょう。", "Let's go further forward.", ["もっと前へ行きましょう。"]],
+    ["ここは低いですね。", "It's low here, isn't it?"],
+    ["あそこよりここのほうが低いです。", "It's lower here than over there."],
+    ["この提灯は低いですね。", "This lantern is hanging low, isn't it?"],
+    ["低い橋を渡ります。", "We cross a low bridge."],
+    ["かっぱさんよりたぬきさんのほうが料理が上手です。", "Tanuki is a better cook than Kappa."],
+    ["赤より白のほうが好きですか。", "Do you like white better than red?"],
+    ["店の中でどれがいちばん安いですか。", "Which one in the stall is the cheapest?"],
+    ["提灯さんは私より歌が上手です。", "Chochin sings better than I do."],
+    ["明日も今日と同じ天気ですよ。", "Tomorrow the weather will be the same as today, you know."],
+    ["もっと近くで見ましょう。", "Let's watch from closer."]
+  ],
+  "dialogue": [
+    ["chochin", "八時です！花火が始まりますよ。", "It's 8:00! The fireworks are starting, you know."],
+    ["kappa", "赤い花火より青い花火のほうがきれいですね。", "The blue fireworks are prettier than the red ones, aren't they?"],
+    ["you", "私は黄色い花火がいちばん好きです。", "I like the yellow fireworks best."],
+    ["chochin", "私も同じです！", "Same here!"],
+    ["kappa", "ここは低いですね。あそこに行きましょう。", "It's low here, isn't it? Let's go over there."],
+    ["chochin", "はい！今日の花火がいちばんきれいです！", "OK! Tonight's fireworks are the prettiest ever!"]
+  ],
+  "questions": [
+    ["Which fireworks does Kappa find prettier?", "The blue ones", "The red ones", "The yellow ones"],
+    ["Which fireworks do Chochin and you like best?", "The yellow ones", "The blue ones", "The red ones"],
+    ["Why does Kappa want to move?", "Where they are is low", "It's too crowded", "It's cold"]
+  ],
+  "homework": [
+    ["赤い花火[から]青い花火のほうがきれいです。", "より", "まで", "The blue fireworks are prettier than the red ones.", "To compare, use より (than) after the thing that is less: 赤い花火より. から means “from”."],
+    ["春より秋のほう[を]好きです。", "が", "に", "I like autumn better than spring.", "With 好き, what you like takes が, so 秋のほうが好きです."],
+    ["花火の中[に]何色がいちばん好きですか。", "で", "を", "Of all the fireworks, what colour do you like best?", "To say “of all” a group, use の中で: 花火の中で."],
+    ["同じ[の]色です。", "", "な", "It's the same colour.", "同じ goes straight before a noun, with no の or な: 同じ色."]
+  ],
+  "translate": [
+    ["Winter is colder than summer.", "夏より冬のほうが[暑い]です。", "寒い", "涼しい", "The teacher wrote “colder”, so it is 寒い; 暑い means hot."],
+    ["I like blue best.", "[赤]がいちばん好きです。", "青", "黒", "The teacher wrote “blue”, so it is 青; 赤 is red."],
+    ["This lantern is low.", "この提灯は[高い]です。", "低い", "短い", "The teacher wrote “low”, so it is 低い; 高い means high."],
+    ["I want to see bigger fireworks.", "もっと[小さい]花火を見たいです。", "大きい", "大きく", "The teacher wrote “bigger”, so it is もっと大きい; 小さい means small."]
+  ],
+  "essay": [
+    {"title": "Who sings better?", "lines": [
+      ["提灯さんは歌が上手です。", "Chochin is good at singing."],
+      ["かっぱさんは歌が下手です。", "Kappa is bad at singing."],
+      ["かっぱさんより提灯さんのほうが歌が[下手]です。", "上手", "同じ", "Chochin is better at singing than Kappa.", "Chochin sings well and Kappa doesn't, so Chochin is the one who is 上手."]
+    ]},
+    {"title": "Kappa and I: the same colour", "lines": [
+      ["私は青が好きです。", "I like blue."],
+      ["かっぱさんも青が好きです。", "Kappa likes blue too."],
+      ["かっぱさんの財布は青いです。", "Kappa's wallet is blue."],
+      ["私の財布も[赤い]です。", "青い", "青", "My wallet is blue too.", "も (too) says my wallet is like Kappa's, and the title says the same colour, so it is 青い."]
+    ]}
+  ]
+}

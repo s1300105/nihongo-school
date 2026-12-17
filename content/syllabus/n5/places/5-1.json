@@ -1,0 +1,106 @@
+{
+  "words": {
+    "天気": ["weather", "今日、天気はどうですか。", "How's the weather today?"],
+    "晴れ": ["clear weather, sunny weather", "夜も晴れですね。", "It's clear in the evening too, isn't it?"],
+    "曇り": ["cloudy weather", "明日は曇りですか。", "Will it be cloudy tomorrow?"],
+    "雨": ["rain", "昨日は雨でした。", "Yesterday was rainy."],
+    "雪": ["snow", "雪は好きですか。", "Do you like snow?"],
+    "風": ["wind", "今日、風はありませんね。", "There's no wind today, is there?"],
+    "降る": ["to fall (rain, snow)", "雨がふりますか。", "Will it rain?"],
+    "暑い": ["hot (weather)", "昼は暑いですね。", "It's hot in the daytime, isn't it?"],
+    "寒い": ["cold (weather)", "寒いですか。", "Are you cold?"],
+    "曇る": ["to cloud over, to get cloudy", "明日はくもりますか。", "Will it cloud over tomorrow?"],
+    "晴れる": ["to clear up, to be sunny", "明日ははれますよ。", "It'll be sunny tomorrow, you know."],
+    "吹く": ["to blow (wind)", "昨日は風が吹きました。", "It was windy yesterday."],
+    "涼しい": ["cool (pleasantly, not cold)", "夜は涼しいですね。", "It's cool at night, isn't it?"]
+  },
+  "grammar": {
+    "G32": {
+      "explain": "To say an い-adjective is not so, drop the last い and add くないです: 寒い → 寒くないです (it isn't cold), 暑い → 暑くないです (it isn't hot). Don't use じゃないです here: じゃないです is for nouns, like 雨じゃないです.",
+      "examples": [["夜は寒くないです。", "It isn't cold at night."], ["このカレーは辛くないです。", "This curry isn't spicy."]]
+    }
+  },
+  "sentences": [
+    ["今日、天気はどうですか。", "How's the weather today?"],
+    ["明日の天気はどうですか。", "What will the weather be like tomorrow?"],
+    ["昨日の天気は雨でした。", "Yesterday the weather was rainy."],
+    ["村の天気はどうですか。", "How's the weather in the village?"],
+    ["夜も晴れですね。", "It's clear in the evening too, isn't it?"],
+    ["明日も晴れですか。", "Will it be clear tomorrow too?"],
+    ["はい、明日も晴れです。", "Yes, it will be clear tomorrow too."],
+    ["明日は曇りですか。", "Will it be cloudy tomorrow?"],
+    ["いいえ、曇りじゃないです。", "No, it won't be cloudy."],
+    ["おとといは曇りでした。", "The day before yesterday was cloudy."],
+    ["昨日は雨でした。", "Yesterday was rainy."],
+    ["提灯さんは雨が嫌いです。", "Chochin hates rain."],
+    ["雨は好きですか。", "Do you like rain?"],
+    ["今日、雨はふりませんよ。", "It won't rain today, you know."],
+    ["雪は好きですか。", "Do you like snow?"],
+    ["私の国では雪がふりません。", "It doesn't snow in my country."],
+    ["村に雪はふりますか。", "Does it snow in the village?"],
+    ["はい、雪もふります。", "Yes, it snows too."],
+    ["今日、風はありませんね。", "There's no wind today, is there?"],
+    ["提灯さんは風も嫌いです。", "Chochin hates wind too."],
+    ["昨日は風が吹きました。", "It was windy yesterday."],
+    ["明日、風は吹きますか。", "Will it be windy tomorrow?"],
+    ["今日、風は吹きませんね。", "The wind isn't blowing today, is it?"],
+    ["雨がふりますか。", "Will it rain?"],
+    ["昨日は雨がふりました。", "It rained yesterday."],
+    ["明日、雨はふりません。", "It won't rain tomorrow."],
+    ["昼は暑いですね。", "It's hot in the daytime, isn't it?"],
+    ["暑いですね。水を飲みましょう。", "It's hot, isn't it? Let's drink some water."],
+    ["夜は暑くないですよ。", "It isn't hot at night, you know."],
+    ["寒いですか。", "Are you cold?"],
+    ["いいえ、寒くないです。", "No, I'm not cold."],
+    ["私の国は寒いです。", "My country is cold."],
+    ["夜は涼しいですね。", "It's cool at night, isn't it?"],
+    ["村の朝は涼しいです。", "Mornings in the village are cool."],
+    ["明日はくもりますか。", "Will it cloud over tomorrow?"],
+    ["いいえ、くもりません。", "No, it won't cloud over."],
+    ["明日ははれますよ。", "It'll be sunny tomorrow, you know."],
+    ["昨日の夜ははれました。", "It cleared up last night."],
+    ["このカレーは辛くないです。", "This curry isn't spicy."],
+    ["その店は高くないですよ。", "That shop isn't expensive, you know."],
+    ["駅は遠くないです。", "The station isn't far."],
+    ["このお菓子は甘くないです。", "These sweets aren't sweet."]
+  ],
+  "dialogue": [
+    ["chochin", "こんばんは！ようこそ！", "Good evening! Welcome!"],
+    ["kappa", "こんばんは。今日の夜は涼しいですね。", "Good evening. It's cool this evening, isn't it?"],
+    ["chochin", "はい。昨日は雨でした。風も吹きました。", "Yes. Yesterday it rained. The wind blew too."],
+    ["you", "提灯さんは雨が好きですか。", "Do you like rain, Chochin?"],
+    ["chochin", "いいえ、雨も風も嫌いです！明日の天気はどうですか。", "No, I hate rain and wind! What will the weather be like tomorrow?"],
+    ["you", "明日も晴れですよ。雨はふりません。", "It'll be clear tomorrow too, you know. It won't rain."]
+  ],
+  "questions": [
+    ["What was the weather like yesterday?", "It rained, and the wind blew", "It was clear and cool", "It snowed"],
+    ["How does Chochin feel about rain and wind?", "Chochin hates both", "Chochin likes both", "Chochin likes rain but hates wind"],
+    ["What will the weather be like tomorrow?", "Clear, with no rain", "Rainy", "Cloudy and windy"]
+  ],
+  "homework": [
+    ["夜は[寒いじゃない]です。", "寒くない", "寒いない", "It isn't cold at night.", "寒い is an い-adjective: drop い and add くない, so 寒くないです. じゃないです is for nouns, like 雨じゃないです."],
+    ["明日、雨[を]ふりますか。", "が", "で", "Will it rain tomorrow?", "With 降る, the rain or snow that falls takes が: 雨がふります."],
+    ["昨日は雨[です]。", "でした", "ました", "Yesterday was rainy.", "昨日 is yesterday, the past, so 雨です becomes 雨でした."],
+    ["私は雪[を]好きです。", "が", "に", "I like snow.", "pair: が:like / を"]
+  ],
+  "translate": [
+    ["This curry isn't spicy.", "このカレーは[辛い]です。", "辛くない", "甘くない", "The teacher wrote “isn't spicy”, so it is 辛くないです; 辛いです means it is spicy."],
+    ["Will it snow tomorrow?", "明日は[雨]がふりますか。", "雪", "風", "The teacher wrote “snow”, so it is 雪; 雨 is rain."],
+    ["It's cool at night.", "夜は[暑い]です。", "涼しい", "寒い", "The teacher wrote “cool”, so it is 涼しい; 暑い is hot and 寒い is cold."],
+    ["The day before yesterday was cloudy.", "おとといは[晴れ]でした。", "曇り", "雨", "The teacher wrote “cloudy”, so it is 曇り; 晴れ is clear weather."]
+  ],
+  "essay": [
+    {"title": "Rain yesterday, clear today", "lines": [
+      ["昨日は雨でした。", "Yesterday was rainy."],
+      ["風も吹きました。", "The wind blew too."],
+      ["今日の天気は[雨]です。", "晴れ", "雪", "Today the weather is clear.", "The title says it is clear today, so it is 晴れ; it was 雨 yesterday."],
+      ["夜は涼しいです。", "It's cool at night."]
+    ]},
+    {"title": "No rain tomorrow", "lines": [
+      ["提灯さんは雨が嫌いです。", "Chochin hates rain."],
+      ["明日の天気は晴れです。", "Tomorrow the weather will be clear."],
+      ["雨は[ふります]。", "ふりません", "ふりました", "It won't rain.", "Tomorrow will be clear, and the title says no rain, so it is ふりません."],
+      ["風も吹きません。", "It won't be windy either."]
+    ]}
+  ]
+}

@@ -5132,6 +5132,24 @@
     },
     {
      "kind": "word",
+     "code": "V0403",
+     "label": "とても",
+     "reading": "とても",
+     "tier": "use",
+     "meaning": "very",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V0033",
+     "label": "あまり",
+     "reading": "あまり",
+     "tier": "use",
+     "meaning": "not very",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
      "code": "V0316",
      "label": "狭い",
      "reading": "せまい",
@@ -5368,24 +5386,6 @@
     },
     {
      "kind": "word",
-     "code": "V0403",
-     "label": "とても",
-     "reading": "とても",
-     "tier": "use",
-     "meaning": "very",
-     "pos": "adverb"
-    },
-    {
-     "kind": "word",
-     "code": "V0033",
-     "label": "あまり",
-     "reading": "あまり",
-     "tier": "use",
-     "meaning": "not very",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0592",
      "label": "ゆっくり",
      "reading": "ゆっくり",
@@ -5445,15 +5445,6 @@
    "sceneJa": "花火の丘",
    "canDo": "Compare two things and pick the best",
    "items": [
-    {
-     "kind": "word",
-     "code": "V0604",
-     "label": "より",
-     "reading": "より",
-     "tier": "use",
-     "meaning": "Used for comparison.",
-     "pos": "particle"
-    },
     {
      "kind": "word",
      "code": "V0060",

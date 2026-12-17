@@ -1,0 +1,106 @@
+{
+  "words": {
+    "静か": ["quiet", "この道は静かですね。", "This street is quiet, isn't it?"],
+    "賑やか": ["lively, busy (with people)", "賑やかな祭りが好きです。", "I like lively festivals."],
+    "きれい": ["pretty, beautiful; clean", "提灯がきれいですね。", "The lanterns are pretty, aren't they?"],
+    "有名": ["famous", "この祭りは有名です。", "This festival is famous."],
+    "便利": ["convenient, handy", "この箱は便利です。", "This box is handy."],
+    "元気": ["well, healthy, full of energy", "提灯さんは元気じゃないです。", "Chochin isn't in good spirits."],
+    "大切": ["important, precious", "祭りは提灯さんの大切な仕事です。", "The festival is Chochin's important work."],
+    "いろいろ": ["all kinds of, various", "いろいろな店があります。", "There are all kinds of stalls."],
+    "立派": ["splendid, grand", "立派な神社ですね。", "What a splendid shrine."],
+    "丈夫": ["sturdy, strong", "この箱は丈夫です。", "This box is sturdy."]
+  },
+  "grammar": {
+    "G34": {
+      "explain": "静か, 賑やか, きれい and 有名 are な-adjectives. With です they are like nouns: 静かです (it's quiet). Before a noun they take な: 静かな町 (a quiet town). きれい ends in い, but it is a な-adjective too: きれいな花.",
+      "examples": [["静かな町です。", "It's a quiet town."], ["この祭りは有名です。", "This festival is famous."]],
+      "lesson": 1
+    },
+    "G35": {
+      "explain": "A な-adjective changes like a noun. Not: 静かじゃないです (it isn't quiet). Past: 静かでした (it was quiet). Not, in the past: 静かじゃなかったです. Never くない or かった: those are for い-adjectives only.",
+      "examples": [["道は賑やかじゃないです。", "The street isn't lively."], ["昨日の夜は賑やかじゃなかったです。", "Last night wasn't lively."]]
+    }
+  },
+  "sentences": [
+    ["この道は静かですね。", "This street is quiet, isn't it?"],
+    ["今日の祭りは静かです。", "The festival is quiet today."],
+    ["静かな町です。", "It's a quiet town."],
+    ["夜の神社は静かです。", "The shrine is quiet at night."],
+    ["昨日の夜は静かでした。", "It was quiet last night."],
+    ["賑やかな祭りが好きです。", "I like lively festivals."],
+    ["たぬきさんの町は賑やかでした。", "Tanuki's town was lively."],
+    ["祭りは賑やかじゃないです。", "The festival isn't lively."],
+    ["賑やかな店ですね。", "What a lively stall."],
+    ["提灯がきれいですね。", "The lanterns are pretty, aren't they?"],
+    ["きれいな花ですね。", "What a pretty flower."],
+    ["花火はきれいでした。", "The fireworks were beautiful."],
+    ["この道はきれいです。", "This street is clean."],
+    ["この祭りは有名です。", "This festival is famous."],
+    ["有名な神社ですか。", "Is it a famous shrine?"],
+    ["この店のお菓子は有名です。", "This shop's sweets are famous."],
+    ["この箱は便利です。", "This box is handy."],
+    ["自転車は便利ですね。", "Bicycles are convenient, aren't they?"],
+    ["駅の近くの店は便利です。", "The shops near the station are convenient."],
+    ["提灯さんは元気じゃないです。", "Chochin isn't in good spirits."],
+    ["元気ですか。", "Are you well?"],
+    ["かっぱさんはいつも元気です。", "Kappa is always full of energy."],
+    ["たぬきさんも元気でした。", "Tanuki was well too."],
+    ["祭りは提灯さんの大切な仕事です。", "The festival is Chochin's important work."],
+    ["お金は大切です。", "Money is important."],
+    ["この財布は大切な物です。", "This wallet is precious to me."],
+    ["いろいろな店があります。", "There are all kinds of stalls."],
+    ["いろいろな色の提灯があります。", "There are lanterns in all different colours."],
+    ["いろいろな食べ物を食べました。", "I ate all kinds of food."],
+    ["立派な神社ですね。", "What a splendid shrine."],
+    ["あの神社は立派です。", "That shrine over there is grand."],
+    ["この箱は丈夫です。", "This box is sturdy."],
+    ["丈夫な自転車ですね。", "What a sturdy bicycle."],
+    ["道は賑やかじゃないです。", "The street isn't lively."],
+    ["昨日の夜は賑やかじゃなかったです。", "Last night wasn't lively."],
+    ["この町は静かじゃないです。", "This town isn't quiet."],
+    ["その店は有名じゃないです。", "That shop isn't famous."],
+    ["昨日は元気じゃなかったです。", "I wasn't well yesterday."],
+    ["有名な祭りですよ。一緒に来ませんか。", "It's a famous festival, you know. Won't you come with us?"],
+    ["祭りはきれいですよ。一緒に行きましょう。", "The festival is beautiful, you know. Let's go together."]
+  ],
+  "dialogue": [
+    ["kappa", "祭りの道は静かですね。", "The festival street is quiet, isn't it?"],
+    ["chochin", "はい。昨日の夜も賑やかじゃなかったです。", "Yes. Last night wasn't lively either."],
+    ["you", "提灯さん、元気ですか。", "Chochin, are you all right?"],
+    ["chochin", "元気じゃないです。私は賑やかな祭りが好きです。", "I'm not in good spirits. I like lively festivals."],
+    ["kappa", "町の人に会いに行きましょう。", "Let's go and see the people of the town."],
+    ["you", "はい、行きましょう！祭りは大切ですね。", "Yes, let's go! The festival is important, isn't it?"]
+  ],
+  "questions": [
+    ["Was the festival lively last night?", "No, it wasn't", "Yes, it was very lively", "There was no festival last night"],
+    ["How is Chochin feeling?", "Not in good spirits", "Full of energy", "Cold"],
+    ["What does Kappa suggest?", "Going to see the people of the town", "Going back to the village", "Buying more lanterns"]
+  ],
+  "homework": [
+    ["静か[の]町です。", "な", "だ", "It's a quiet town.", "静か is a な-adjective: before a noun it takes な, so 静かな町."],
+    ["この祭りは有名[な]です。", "", "い", "This festival is famous.", "Before です, a な-adjective takes no な: 有名です. な comes only before a noun: 有名な祭り."],
+    ["この道はきれい[くない]です。", "じゃない", "ない", "This street isn't clean.", "きれい ends in い, but it is a な-adjective, so “not” is きれいじゃないです. くないです is for い-adjectives."],
+    ["昨日の夜は静か[だったです]。", "でした", "かったです", "It was quiet last night.", "静か is a な-adjective: its past is 静かでした, like 雨でした. かったです is only for い-adjectives."]
+  ],
+  "translate": [
+    ["That shrine over there is famous.", "あの神社は[静か]です。", "有名", "元気", "The teacher wrote “famous”, so it is 有名; 静か means quiet."],
+    ["The street isn't lively.", "道は[賑やか]です。", "賑やかじゃない", "賑やかくない", "The teacher wrote “isn't”, so it is 賑やかじゃないです. 賑やか is a な-adjective, so not くない."],
+    ["The festival is quiet today.", "今日の祭りは[賑やか]です。", "静か", "きれい", "The teacher wrote “quiet”, so it is 静か; 賑やか means lively."],
+    ["There are all kinds of stalls.", "[有名]な店があります。", "いろいろ", "元気", "The teacher wrote “all kinds of”, so it is いろいろな; 有名な means famous."]
+  ],
+  "essay": [
+    {"title": "A quiet festival", "lines": [
+      ["祭りに行きました。", "I went to the festival."],
+      ["道は[賑やか]でした。", "静か", "元気", "The street was quiet.", "The title says the festival was quiet, and no one came, so it is 静かでした."],
+      ["人が来ませんでした。", "No one came."],
+      ["提灯さんは元気じゃなかったです。", "Chochin wasn't in good spirits."]
+    ]},
+    {"title": "A splendid shrine", "lines": [
+      ["神社に行きました。", "I went to the shrine."],
+      ["大きい神社でした。", "It was a big shrine."],
+      ["[静か]な神社でした。", "立派", "丈夫", "It was a splendid shrine.", "The title says the shrine is splendid, so it is 立派な神社."],
+      ["神社の花もきれいでした。", "The flowers at the shrine were pretty too."]
+    ]}
+  ]
+}

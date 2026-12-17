@@ -1502,5 +1502,302 @@
         "The thing comes first: 箱の上 is on the box; 上の箱 is the box on top."
       ]
     ]
+  },
+  "G48": {
+    "form": [
+      "る-verb: drop る, add て — 食べる → 食べて",
+      "う-verb ending in う, つ, る → って — 買う → 買って, 待つ → 待って, 乗る → 乗って",
+      "う-verb ending in む, ぶ → んで — 飲む → 飲んで, 並ぶ → 並んで",
+      "う-verb ending in く → いて, ぐ → いで — 書く → 書いて, 泳ぐ → 泳いで",
+      "う-verb ending in す → して — 話す → 話して",
+      "Special: 行く → 行って, 来る → 来て"
+    ],
+    "points": [
+      "The て-form joins a verb to what comes next. On its own it is not a whole sentence: ください, a comma and another verb, and more come after it.",
+      "The ます-form helps you check: 食べます → 食べて, 待ちます → 待って, 飲みます → 飲んで.",
+      "Some verbs end in る but are う-verbs: 帰る → 帰って, 乗る → 乗って, 終わる → 終わって.",
+      "行く is the one く-verb that takes って: 行って, not 行いて."
+    ],
+    "examples": [
+      [
+        "駅で待ってください。",
+        "Please wait at the station.",
+        "待つ → 待って"
+      ],
+      [
+        "ここに並んでください。",
+        "Please line up here.",
+        "並ぶ → 並んで"
+      ],
+      [
+        "もう一度言ってください。",
+        "Please say it again.",
+        "言う → 言って"
+      ],
+      [
+        "名前を書いてください。",
+        "Please write your name.",
+        "書く → 書いて"
+      ],
+      [
+        "ゆっくり話してください。",
+        "Please speak slowly.",
+        "話す → 話して"
+      ],
+      [
+        "駅に来てください。",
+        "Please come to the station.",
+        "来る → 来て"
+      ]
+    ],
+    "mistakes": [
+      [
+        "駅に行いてください。",
+        "駅に行ってください。",
+        "行く is special: 行って."
+      ],
+      [
+        "ここで待ちてください。",
+        "ここで待ってください。",
+        "待つ ends in つ, so it is 待って."
+      ],
+      [
+        "水を飲みてください。",
+        "水を飲んでください。",
+        "飲む ends in む, so it is 飲んで."
+      ]
+    ]
+  },
+  "G49": {
+    "form": [
+      "Verb て-form ＋ ください"
+    ],
+    "points": [
+      "て-form + ください asks someone to do something: 待ってください (please wait).",
+      "It is polite, so you can say it to anyone: a friend, a shop assistant, a teacher.",
+      "For a thing you want, it is still Noun をください: 水をください. For an action, use the て-form.",
+      "ください comes after the て-form, never after ます."
+    ],
+    "examples": [
+      [
+        "ここで待ってください。",
+        "Please wait here.",
+        ""
+      ],
+      [
+        "船に乗ってください。",
+        "Please get on the boat.",
+        ""
+      ],
+      [
+        "橋を渡ってください。",
+        "Please cross the bridge.",
+        ""
+      ],
+      [
+        "写真を撮ってください。",
+        "Please take a photo.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここで待ちますください。",
+        "ここで待ってください。",
+        "ください follows the て-form, not ます."
+      ],
+      [
+        "ここで待つください。",
+        "ここで待ってください。",
+        "Put the verb in the て-form before ください."
+      ]
+    ]
+  },
+  "G53": {
+    "form": [
+      "Verb て-form ＋ います (a state that goes on)",
+      "Place ＋ に ＋ 住んでいます",
+      "知っています ／ 知りません"
+    ],
+    "points": [
+      "With some verbs, ています tells a state that goes on: 住んでいます (live), 知っています (know).",
+      "The place where you live takes に: 村に住んでいます.",
+      "“Do you know?” is 知っていますか. Yes: はい、知っています. No: いいえ、知りません (not 知っていません).",
+      "ています has one more use, for what someone is doing right now. It comes soon."
+    ],
+    "examples": [
+      [
+        "兄は国に住んでいます。",
+        "My older brother lives in my home country.",
+        ""
+      ],
+      [
+        "かっぱさんは村に住んでいます。",
+        "Kappa lives in the village.",
+        ""
+      ],
+      [
+        "この人を知っていますか。",
+        "Do you know this person?",
+        ""
+      ],
+      [
+        "いいえ、知りません。",
+        "No, I don't know.",
+        "not 知っていません"
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は村に住みます。",
+        "私は村に住んでいます。",
+        "住みます means you will live there; where you live now is 住んでいます."
+      ],
+      [
+        "いいえ、知っていません。",
+        "いいえ、知りません。",
+        "“I don't know” is 知りません."
+      ],
+      [
+        "姉は町で住んでいます。",
+        "姉は町に住んでいます。",
+        "The place you live takes に."
+      ]
+    ]
+  },
+  "G52": {
+    "form": [
+      "Verb て-form ＋ います (doing now)",
+      "今、Verb て-form ＋ います"
+    ],
+    "points": [
+      "て-form + います says what someone is doing right now: お茶を飲んでいます (I'm drinking tea).",
+      "Compare お茶を飲みます (I drink tea, usually or later) with 今、お茶を飲んでいます (I'm drinking tea now).",
+      "It is the same form as 住んでいます and 知っています. With verbs of doing, it means “now”.",
+      "To ask about an action, name it: 何を飲んでいますか, 何を読んでいますか."
+    ],
+    "examples": [
+      [
+        "今、お茶を飲んでいます。",
+        "I'm drinking tea now.",
+        ""
+      ],
+      [
+        "子供が雨の中で遊んでいます。",
+        "Children are playing in the rain.",
+        ""
+      ],
+      [
+        "雨が降っていますね。",
+        "It's raining, isn't it?",
+        ""
+      ],
+      [
+        "女の子は歌を歌っています。",
+        "The girl is singing a song.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "今、お茶を飲みています。",
+        "今、お茶を飲んでいます。",
+        "飲む ends in む, so its て-form is 飲んで."
+      ],
+      [
+        "今、雨が降ります。",
+        "今、雨が降っています。",
+        "For rain falling now, use ています."
+      ]
+    ]
+  },
+  "G50": {
+    "form": [
+      "Verb て-form、Verb",
+      "The last verb says when: 〜て、〜ます ／ 〜て、〜ました"
+    ],
+    "points": [
+      "The て-form joins actions in the order they happen: 傘を借りて、出かけます (I borrow an umbrella and go out).",
+      "Only the last verb shows the time: 借りて、出かけました is all in the past.",
+      "You can join three or more: 起きて、朝ご飯を食べて、出かけます."
+    ],
+    "examples": [
+      [
+        "傘を借りて、出かけます。",
+        "I'll borrow an umbrella and go out.",
+        ""
+      ],
+      [
+        "朝起きて、朝ご飯を食べます。",
+        "I get up in the morning and eat breakfast.",
+        ""
+      ],
+      [
+        "船に乗って、向こうに行きます。",
+        "I'll get on the boat and go across.",
+        ""
+      ],
+      [
+        "箱を開けて、お皿を出しました。",
+        "I opened the box and took out the plates.",
+        "past: only the last verb"
+      ]
+    ],
+    "mistakes": [
+      [
+        "傘を借ります、出かけます。",
+        "傘を借りて、出かけます。",
+        "Join two actions with the て-form, not ます."
+      ],
+      [
+        "傘を借りました、出かけました。",
+        "傘を借りて、出かけました。",
+        "Only the last verb takes ました."
+      ]
+    ]
+  },
+  "G51": {
+    "form": [
+      "Verb て-form ＋ から、Verb"
+    ],
+    "points": [
+      "て-form + から means “after doing”: ご飯を食べてから、出かけます (I go out after eating).",
+      "It makes clear the first action is over before the second starts.",
+      "から has other uses: after a time it means “from” (九時から), and after です or ます it gives a reason (雨ですから). After the て-form it means “after”."
+    ],
+    "examples": [
+      [
+        "ご飯を食べてから、出かけます。",
+        "I'll go out after eating.",
+        ""
+      ],
+      [
+        "靴を脱いでから、入ってください。",
+        "Please take off your shoes before you come in.",
+        "shoes off first"
+      ],
+      [
+        "お茶を飲んでから、歌を歌いました。",
+        "I sang a song after drinking some tea.",
+        ""
+      ],
+      [
+        "パーティーが終わってから、お皿を洗います。",
+        "I'll wash the plates after the party ends.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "ご飯を食べますから、出かけます。",
+        "ご飯を食べてから、出かけます。",
+        "ますから gives a reason; “after” is the て-form + から."
+      ],
+      [
+        "ご飯を食べから、出かけます。",
+        "ご飯を食べてから、出かけます。",
+        "Keep the て: 食べてから."
+      ]
+    ]
   }
 }

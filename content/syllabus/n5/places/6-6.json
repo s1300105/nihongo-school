@@ -1,0 +1,115 @@
+{
+  "words": {
+    "入る": ["to go in, to come in, to enter", "中に入ってください。", "Please come inside."],
+    "出かける": ["to go out", "三時に出かけます。", "I'll go out at 3:00."],
+    "返す": ["to give back, to return", "明日、傘を返します。", "I'll give the umbrella back tomorrow."],
+    "貸す": ["to lend", "傘を貸してください。", "Please lend me an umbrella."],
+    "借りる": ["to borrow", "お兄さんに傘を借りました。", "I borrowed an umbrella from the older brother."],
+    "開ける": ["to open", "箱を開けてください。", "Please open the box."],
+    "閉める": ["to close, to shut", "店は五時に閉めます。", "We close the shop at 5:00."],
+    "頼む": ["to ask (someone to do something), to ask for", "お兄さんに頼みましょう。", "Let's ask the older brother."],
+    "呼ぶ": ["to call (someone over)", "かっぱさんを呼んでください。", "Please call Kappa over."]
+  },
+  "grammar": {
+    "G50": {
+      "explain": "To say two things you do one after the other, put the first verb in the て-form, then a comma: 傘を借りて、出かけます (I borrow an umbrella and go out). Only the last verb says when: 借りて、出かけました is all in the past.",
+      "examples": [["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."], ["中に入って、お茶を飲みます。", "I'll go inside and have some tea."]]
+    }
+  },
+  "sentences": [
+    ["雨ですから、中に入りましょう。", "It's raining, so let's go inside."],
+    ["船の中に入ります。", "I'll go inside the boat."],
+    ["お兄さんは船の中に入りました。", "The older brother went inside the boat."],
+    ["何時に出かけますか。", "What time are you going out?"],
+    ["雨の日は出かけません。", "I don't go out on rainy days."],
+    ["かっぱさんは朝から出かけています。", "Kappa has been out since the morning."],
+    ["傘を差して、出かけます。", "I'll put up my umbrella and go out."],
+    ["この本を返してください。", "Please give this book back."],
+    ["お兄さんに傘を返しました。", "I gave the umbrella back to the older brother."],
+    ["図書館に本を返します。", "I'll return the book to the library."],
+    ["明日の朝、返します。", "I'll give it back tomorrow morning."],
+    ["お兄さんは私に傘を貸しました。", "The older brother lent me an umbrella."],
+    ["この自転車を貸します。", "I'll lend you this bicycle."],
+    ["たぬきさん、お金を貸してください。", "Tanuki, please lend me some money."],
+    ["お兄さん、ちょっと傘を貸してください。", "Excuse me, could you lend me an umbrella for a while?"],
+    ["お皿とコップを借ります。", "I'll borrow plates and cups."],
+    ["友達にカメラを借りました。", "I borrowed a camera from my friend."],
+    ["この傘は誰に借りましたか。", "Who did you borrow this umbrella from?"],
+    ["お皿を何枚借りますか。", "How many plates will you borrow?"],
+    ["本を借りて、読みました。", "I borrowed a book and read it."],
+    ["かばんを開けてください。", "Please open your bag."],
+    ["この箱を開けましょうか。", "Shall I open this box?"],
+    ["店は九時に開けます。", "We open the shop at 9:00."],
+    ["お兄さんは箱を開けて、お皿を出しました。", "The older brother opened the box and took out the plates."],
+    ["かばんを閉めてください。", "Please close your bag."],
+    ["たぬきさんは店を閉めて、出かけました。", "Tanuki closed the shop and went out."],
+    ["箱を閉めました。", "I closed the box."],
+    ["おばあさんにお茶を頼みました。", "I asked Grandma for some tea."],
+    ["友達に写真を頼みました。", "I asked my friend to take a photo."],
+    ["お兄さんを呼びましょう。", "Let's call the older brother over."],
+    ["おばあさんが呼んでいます。", "Grandma is calling us."],
+    ["朝起きて、朝ご飯を食べます。", "I get up in the morning and eat breakfast."],
+    ["船に乗って、向こうに行きます。", "I'll get on the boat and go across."],
+    ["駅で降りて、歩きます。", "I'll get off at the station and walk."],
+    ["お茶を飲んで、休みます。", "I'll have some tea and rest."],
+    ["中に入って、靴を脱ぎます。", "I go inside and take off my shoes."],
+    ["コップを洗って、返します。", "I'll wash the cups and give them back."],
+    ["かばんを開けて、切符を出しました。", "I opened my bag and took out my ticket."],
+    ["お兄さんに頼んで、お皿を借りました。", "I asked the older brother and borrowed some plates."],
+    ["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."]
+  ],
+  "dialogue": [
+    ["kitsune", "雨ですね。中に入りましょう。", "It's raining. Let's go inside."],
+    ["tanuki", "お皿とコップがありますよ。", "There are plates and cups here."],
+    ["kitsune", "お兄さんに頼んで、お皿を借りましょう。", "Let's ask the older brother and borrow some plates."],
+    ["you", "何枚借りますか。", "How many shall we borrow?"],
+    ["kitsune", "十枚借りて、明日返します。", "We'll borrow ten and give them back tomorrow."],
+    ["tanuki", "お兄さん、コップも貸してください。", "Excuse me, please lend us cups too."]
+  ],
+  "questions": [
+    ["What do they borrow?", "Plates and cups", "Umbrellas and hats", "A boat"],
+    ["How many plates do they borrow?", "Ten", "Two", "Five"],
+    ["When will they give them back?", "Tomorrow", "Tonight", "Next week"]
+  ],
+  "homework": [
+    ["お兄さん[を]傘を借りました。", "に", "で", "I borrowed an umbrella from the older brother.", "With 借りる, the person you borrow from takes に: お兄さんに借りました."],
+    ["お兄さん、傘を[借りて]ください。", "貸して", "返して", "Please lend me an umbrella.", "You ask the other person to lend, so it is 貸してください; 借りる is what you do yourself."],
+    ["中に[入りて]ください。", "入って", "入んで", "Please come inside.", "入る is a う-verb, like 帰る: its て-form is 入って."],
+    ["箱を[開けます]、お皿を出しました。", "開けて", "開けって", "I opened the box and took out the plates.", "To join two actions, put the first verb in the て-form: 開けて、出しました."]
+  ],
+  "translate": [
+    ["I'll lend you this bicycle.", "この自転車を[借ります]。", "貸します", "返します", "pair: 貸します / 借ります"],
+    ["Please close your bag.", "かばんを[開けて]ください。", "閉めて", "置いて", "The teacher wrote “close”, so it is 閉めて; 開けて means open."],
+    ["I'll give the umbrella back tomorrow.", "明日、傘を[借ります]。", "返します", "貸します", "pair: 返します / 借ります"],
+    ["Tanuki closed the shop and went out.", "たぬきさんは店を[開けて]、出かけました。", "閉めて", "出して", "The teacher wrote “closed”, so it is 閉めて; 開けて means opened."]
+  ],
+  "essay": [
+    {"title": "Ten plates and ten cups", "lines": [
+      ["お兄さんにお皿を借りました。", "I borrowed plates from the older brother."],
+      ["お皿は十枚です。", "There are ten plates."],
+      ["コップも[九つ]借りました。", "十個", "十枚", "I borrowed ten cups too.", "The title says ten cups, so it is 十個."],
+      ["明日の朝、[借ります]。", "返します", "貸します", "I'll give them back tomorrow morning.", "Kappa has already borrowed them, so tomorrow he gives them back: 返します."]
+    ]},
+    {"title": "Borrowed in the morning, back by evening", "lines": [
+      ["朝、お兄さんに傘を借りて、出かけました。", "In the morning I borrowed an umbrella from the older brother and went out."],
+      ["雨の中を歩いて、駅に行きました。", "I walked through the rain to the station."],
+      ["夕方、お兄さんに傘を[借りました]。", "返しました", "貸しました", "In the evening I gave the umbrella back to the older brother.", "The title says the umbrella went back by evening, so it is 返しました."]
+    ]}
+  ],
+  "call": {
+    "from": "kappa",
+    "about": "Kappa checks on the plates for tonight.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kappa", "もしもし、かっぱです。お皿を借りましたか。", "Hello, it's Kappa. Did you borrow the plates?"],
+      ["you", "はい、十枚借りました。", "Say yes, you borrowed ten.", ["はい、借りました。", "十枚借りました。"], ["はい、十枚貸しました。", "はい、十本借りました。"]],
+      ["kappa", "ありがとうございます。コップもありますか。", "Thank you. Do you have cups too?"],
+      ["you", "いいえ、コップはありません。", "Say no, you don't have cups.", ["いいえ、ありません。", "コップはありません。"], ["はい、コップもあります。", "いいえ、コップはいません。"]],
+      ["kappa", "そうですか。お兄さんに頼んで、コップも借りてください。", "I see. Please ask the older brother and borrow cups too."],
+      ["you", "わかりました。コップも借ります。", "Say OK, you'll borrow cups too.", ["はい、コップも借ります。", "わかりました。"], ["わかりました。コップも貸します。", "わかりました。コップも返します。"]],
+      ["kappa", "それから、六時に船の前に来てください。", "And please come to the front of the boat at 6:00."],
+      ["you", "六時ですね。わかりました。", "Check: 6:00? Then say OK.", ["六時ですね。", "六時ですか。"], ["四時ですね。わかりました。", "六分ですね。わかりました。"]],
+      ["kappa", "はい、しつれいします。", "OK, goodbye."]
+    ]
+  }
+}

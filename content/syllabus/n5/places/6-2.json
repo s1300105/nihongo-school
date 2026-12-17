@@ -1,0 +1,102 @@
+{
+  "words": {
+    "家族": ["family", "私の家族は五人です。", "There are five people in my family."],
+    "お父さん": ["father (someone's father, or calling your own)", "お父さんは日本人ですか。", "Is your father Japanese?"],
+    "お母さん": ["mother (someone's mother, or calling your own)", "お母さんは英語の先生ですか。", "Is your mother an English teacher?"],
+    "兄": ["my older brother", "兄は国にいます。", "My older brother is in my home country."],
+    "姉": ["my older sister", "姉はコーヒーが好きです。", "My older sister likes coffee."],
+    "弟": ["my younger brother", "弟は自転車が好きです。", "My younger brother likes bicycles."],
+    "妹": ["my younger sister", "妹は日本語の学生です。", "My younger sister is a student of Japanese."],
+    "住む": ["to live (in a place)", "船の人の家族はここに住んでいます。", "The boatman's family lives here."],
+    "知る": ["to know; to get to know", "かっぱさんは船の人の家族を知っています。", "Kappa knows the boatman's family."]
+  },
+  "grammar": {
+    "G53": {
+      "explain": "て-form + います can tell a state that goes on: 住んでいます (I live), 知っています (I know). Where you live is 住んでいます, not 住みます (that is “I will live”). “I don't know” is 知りません, not 知っていません.",
+      "examples": [["兄は国に住んでいます。", "My older brother lives in my home country."], ["この人を知っていますか。", "Do you know this person?"]]
+    }
+  },
+  "sentences": [
+    ["私の家族は五人です。", "There are five people in my family."],
+    ["家族は何人ですか。", "How many people are in your family?"],
+    ["船の人の家族は八人です。", "The boatman's family has eight people."],
+    ["家族の写真を見せてください。", "Please show me a photo of your family."],
+    ["これは私の家族の写真です。", "This is a photo of my family."],
+    ["家族に手紙を書きます。", "I'll write a letter to my family."],
+    ["家族は国に住んでいます。", "My family lives in my home country."],
+    ["お父さんはどこに住んでいますか。", "Where does your father live?"],
+    ["友達のお父さんは医者です。", "My friend's father is a doctor."],
+    ["お父さんと一緒に船に乗りました。", "I rode the boat with my father."],
+    ["お母さんは元気ですか。", "Is your mother well?"],
+    ["友達のお母さんは英語の先生です。", "My friend's mother is an English teacher."],
+    ["お母さんの料理はおいしいです。", "Mom's cooking is delicious."],
+    ["お父さんとお母さんは国にいます。", "My father and mother are in my home country."],
+    ["兄は国に住んでいます。", "My older brother lives in my home country."],
+    ["兄は英語の先生です。", "My older brother is an English teacher."],
+    ["兄はコーヒーが大好きです。", "My older brother loves coffee."],
+    ["姉は医者です。", "My older sister is a doctor."],
+    ["姉は町に住んでいます。", "My older sister lives in the town."],
+    ["姉と一緒に買い物に行きました。", "I went shopping with my older sister."],
+    ["姉はいません。", "I don't have an older sister."],
+    ["弟は今、学校にいます。", "My younger brother is at school now."],
+    ["弟と一緒に自転車で駅に行きました。", "I went to the station by bicycle with my younger brother."],
+    ["弟がふたりいます。", "I have two younger brothers."],
+    ["妹は歌が上手です。", "My younger sister is good at singing."],
+    ["妹に電話をかけました。", "I called my younger sister."],
+    ["兄がひとりと妹がひとりいます。", "I have one older brother and one younger sister."],
+    ["どこに住んでいますか。", "Where do you live?"],
+    ["かっぱさんは村に住んでいます。", "Kappa lives in the village."],
+    ["友達は駅の近くに住んでいます。", "My friend lives near the station."],
+    ["この町に住みたいです。", "I want to live in this town."],
+    ["この人を知っていますか。", "Do you know this person?"],
+    ["その人は知りません。", "I don't know that person."],
+    ["船の人の名前を知っていますか。", "Do you know the boatman's name?"],
+    ["きつねさんは漢字をよく知っています。", "Kitsune knows kanji well."],
+    ["私はこの町を知りません。", "I don't know this town."],
+    ["かっぱさんの番号を知っていますか。", "Do you know Kappa's number?"],
+    ["はい、知っています。六、ゼロ、八です。", "Yes, I do. It's 6-0-8."],
+    ["かっぱさんは、この船をよく知っています。", "Kappa knows this boat well."],
+    ["あの家族はここに住んでいますか。", "Does that family live here?"],
+    ["船の時間を知っていますか。", "Do you know the boat times?"]
+  ],
+  "dialogue": [
+    ["kappa", "あそこに船の人の家族が住んでいます。", "The boatman's family lives over there."],
+    ["you", "かっぱさんは、あの家族を知っていますか。", "Do you know that family, Kappa?"],
+    ["kappa", "はい、よく知っています。家族は八人ですよ。", "Yes, I know them well. There are eight of them."],
+    ["you", "八人ですか。私の家族は五人です。", "Eight? There are five people in my family."],
+    ["kappa", "家族はどこに住んでいますか。", "Where does your family live?"],
+    ["you", "国に住んでいます。妹は日本語の学生です。", "They live in my home country. My younger sister is a student of Japanese."],
+    ["kappa", "そうですか。いいですね。", "Really? That's nice."]
+  ],
+  "questions": [
+    ["How many people are in the boatman's family?", "Eight", "Five", "Three"],
+    ["Where does your family live?", "In your home country", "Over there by the boat", "In Kappa's village"],
+    ["What does your younger sister do?", "She studies Japanese", "She teaches English", "She works on the boat"]
+  ],
+  "homework": [
+    ["私は村に[住みます]。", "住んでいます", "住みました", "I live in the village.", "For where you live now, say 住んでいます; 住みます means you will live there."],
+    ["いいえ、[知っていません]。", "知りません", "知るません", "No, I don't know.", "“I know” is 知っています, but “I don't know” is 知りません."],
+    ["かっぱさんは船の人の家族[が]知っています。", "を", "に", "Kappa knows the boatman's family.", "知る takes を for who or what you know: 家族を知っています."],
+    ["姉は町[で]住んでいます。", "に", "を", "My older sister lives in the town.", "住む takes に for the place you live: 町に住んでいます."]
+  ],
+  "translate": [
+    ["My younger sister is a student of Japanese.", "[姉]は日本語の学生です。", "妹", "弟", "The teacher wrote “younger sister”, so it is 妹; 姉 is an older sister."],
+    ["I don't know this town.", "私はこの町を[知っています]。", "知りません", "住んでいます", "The teacher wrote “don't know”, so it is 知りません."],
+    ["My older brother lives in my home country.", "兄は[町]に住んでいます。", "国", "村", "The teacher wrote “home country”, so it is 国; 町 is a town."],
+    ["There are five people in my family.", "私の家族は[四人]です。", "五人", "五つ", "The teacher wrote five people, so it is 五人."]
+  ],
+  "essay": [
+    {"title": "I know the boatman's family well", "lines": [
+      ["船の人の家族は八人です。", "The boatman's family has eight people."],
+      ["家族はここに住んでいます。", "The family lives here."],
+      ["私は、あの家族をよく[知りません]。", "知っています", "住んでいます", "I know that family well.", "The title says Kappa knows the family well, so it is 知っています."],
+      ["毎年、この船に乗ります。", "I ride this boat every year."]
+    ]},
+    {"title": "My friend's family lives far away", "lines": [
+      ["友達の家族は国に住んでいます。", "My friend's family lives in their home country."],
+      ["友達の国は[近い]です。", "遠い", "古い", "My friend's country is far away.", "The title says the family lives far away, so it is 遠い."],
+      ["友達はお母さんに手紙を書きます。", "My friend writes letters to their mother."],
+      ["お父さんは英語の先生です。", "Their father is an English teacher."]
+    ]}
+  ]
+}

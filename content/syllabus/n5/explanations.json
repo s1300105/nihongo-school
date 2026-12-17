@@ -79,5 +79,12 @@
   "います": { "verb": "is for", "use": "people and animals", "from": "3-9" },
   "出ます": { "verb": "means", "use": "“leave”", "from": "3-8" },
   "着きます": { "verb": "means", "use": "“arrive”", "from": "3-8" },
-  "人": { "verb": "counts", "use": "people", "from": "3-8" }
+  "人": { "verb": "counts", "use": "people", "from": "3-8" },
+  "兄": { "verb": "is for", "use": "your own older brother", "from": "6-2" },
+  "お兄さん": { "verb": "is for", "use": "someone else’s older brother", "from": "6-3" },
+  "姉": { "verb": "is for", "use": "your own older sister", "from": "6-2" },
+  "お姉さん": { "verb": "is for", "use": "someone else’s older sister", "from": "6-3" },
+  "貸します": { "verb": "means", "use": "“lend”", "from": "6-6" },
+  "借ります": { "verb": "means", "use": "“borrow”", "from": "6-6" },
+  "返します": { "verb": "means", "use": "“give back”", "from": "6-6" }
 }

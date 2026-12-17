@@ -1,0 +1,110 @@
+{
+  "words": {
+    "両親": ["parents", "両親は国に住んでいます。", "My parents live in my home country."],
+    "兄弟": ["brothers and sisters", "兄弟はいますか。", "Do you have any brothers or sisters?"],
+    "お兄さん": ["older brother (someone else's)", "お兄さんは学生ですか。", "Is your older brother a student?"],
+    "お姉さん": ["older sister (someone else's)", "お姉さんはどこに住んでいますか。", "Where does your older sister live?"],
+    "おじいさん": ["grandfather; old man", "おじいさんは船が大好きです。", "Grandpa loves boats."],
+    "おばあさん": ["grandmother; old woman", "おばあさんのお茶はおいしいですね。", "Grandma's tea is delicious, isn't it?"],
+    "おじさん": ["uncle; man (middle-aged)", "おじさんは医者です。", "My uncle is a doctor."],
+    "おばさん": ["aunt; woman (middle-aged)", "おばさんは町に住んでいます。", "My aunt lives in the town."]
+  },
+  "sentences": [
+    ["両親に電話をかけます。", "I'll call my parents."],
+    ["両親は元気です。", "My parents are well."],
+    ["友達は両親と一緒に日本に来ました。", "My friend came to Japan with their parents."],
+    ["両親と兄弟は国にいます。", "My parents, brothers and sisters are in my home country."],
+    ["おじいさんとおばあさんは、船の人の両親です。", "Grandpa and Grandma are the boatman's parents."],
+    ["兄弟は何人ですか。", "How many brothers and sisters do you have?"],
+    ["私は兄弟がいません。", "I don't have any brothers or sisters."],
+    ["友達は兄弟が多いです。", "My friend has a lot of brothers and sisters."],
+    ["兄弟と一緒に遊びました。", "I played with my brothers and sisters."],
+    ["お兄さんはどこに住んでいますか。", "Where does your older brother live?"],
+    ["お兄さんに会いました。", "I met your older brother."],
+    ["あの家族のお兄さんも船の人です。", "The older brother in that family is a boatman too."],
+    ["お兄さんがいますか。", "Do you have an older brother?"],
+    ["あの家族のお姉さんは店の人です。", "The older sister in that family works at a shop."],
+    ["お姉さんにこの写真を見せてください。", "Please show this photo to your older sister."],
+    ["お姉さんも日本語が上手ですね。", "Your older sister is good at Japanese too, isn't she?"],
+    ["きつねさんは、お姉さんの名前を知っています。", "Kitsune knows your older sister's name."],
+    ["おじいさんとおばあさんは、ここに住んでいます。", "Grandpa and Grandma live here."],
+    ["おじいさんは毎朝、船を洗います。", "Grandpa washes the boat every morning."],
+    ["おじいさんは元気ですか。", "Is your grandfather well?"],
+    ["おじいさんと一緒に船を待ちました。", "I waited for the boat with Grandpa."],
+    ["おばあさんはお茶とお菓子を並べました。", "Grandma set out tea and sweets."],
+    ["おばあさん、ありがとうございます。", "Thank you, Grandma."],
+    ["おばあさんは料理が上手です。", "Grandma is good at cooking."],
+    ["雨ですから、おばあさんとここで待ちます。", "It's raining, so I'll wait here with Grandma."],
+    ["おじさんの車は大きいです。", "My uncle's car is big."],
+    ["おじさんは町に住んでいます。", "My uncle lives in the town."],
+    ["おじさんに手紙を書きました。", "I wrote a letter to my uncle."],
+    ["おばさんは歌が上手です。", "My aunt is good at singing."],
+    ["おばさんの店は駅の前にあります。", "My aunt's shop is in front of the station."],
+    ["おばさんにお菓子を買いました。", "I bought sweets for my aunt."],
+    ["おじさんとおばさんは村に住んでいます。", "My uncle and aunt live in the village."],
+    ["私の兄は英語の先生です。きつねさんのお兄さんは？", "My older brother is an English teacher. What about your older brother, Kitsune?"],
+    ["お兄さんとお姉さんは、どこにいますか。", "Where are the older brother and sister?"],
+    ["ご両親はどこに住んでいますか。", "Where do your parents live?"],
+    ["おばあさんの家族は八人です。", "Grandma's family has eight people."],
+    ["おじいさんは雨の日も船に乗ります。", "Grandpa rides the boat on rainy days too."],
+    ["お兄さんは何歳ですか。", "How old is your older brother?"],
+    ["おじさんは毎年、日本に来ます。", "My uncle comes to Japan every year."],
+    ["おじいさんは、お兄さんと一緒に船に乗ります。", "Grandpa rides the boat with the older brother."]
+  ],
+  "dialogue": [
+    ["kitsune", "兄弟はいますか。", "Do you have any brothers or sisters?"],
+    ["you", "はい、私のお兄さんがひとりいます。", "Yes, I have one older brother, my “oniisan”."],
+    ["kitsune", "「私のお兄さん」じゃないですよ。「私の兄」です。", "Not “my oniisan”. For your own brother, it's “my ani”."],
+    ["you", "そうですか。兄がひとりと妹がひとりいます。", "I see. I have one older brother and one younger sister."],
+    ["kitsune", "ご両親はどこに住んでいますか。", "Where do your parents live?"],
+    ["you", "国に住んでいます。", "They live in my home country."],
+    ["kitsune", "そうですか。おばあさんのお茶を飲みましょう。", "I see. Let's have some of Grandma's tea."]
+  ],
+  "questions": [
+    ["What does Kitsune correct?", "For your own brother, say 兄", "For your own brother, say お兄さん", "For your own sister, say 姉"],
+    ["How many brothers and sisters do you have?", "Two: an older brother and a younger sister", "One older brother", "None"],
+    ["Where do your parents live?", "In your home country", "In the town", "Here"]
+  ],
+  "homework": [
+    ["私の[お兄さん]は英語の先生です。", "兄", "お姉さん", "My older brother is an English teacher.", "pair: 兄 / お兄さん"],
+    ["[姉]はどこに住んでいますか。", "お姉さん", "兄", "Where does your older sister live?", "pair: お姉さん / 姉"],
+    ["おじいさんは毎朝、船[に]洗います。", "を", "で", "Grandpa washes the boat every morning.", "洗う takes を for what you wash: 船を洗います."],
+    ["兄弟は[何本]ですか。", "何人", "何時", "How many brothers and sisters do you have?", "Count people with 人: 兄弟は何人ですか."]
+  ],
+  "translate": [
+    ["Do you have any brothers or sisters?", "[両親]はいますか。", "兄弟", "おじさん", "The teacher wrote “brothers or sisters”, so it is 兄弟; 両親 are your parents."],
+    ["Grandma's tea is delicious.", "[おじいさん]のお茶はおいしいです。", "おばあさん", "おばさん", "The teacher wrote “Grandma”, so it is おばあさん; おじいさん is Grandpa."],
+    ["My aunt lives in the town.", "[おばあさん]は町に住んでいます。", "おばさん", "おじさん", "The teacher wrote “aunt”, so it is おばさん, with a short ば; おばあさん, with ばあ, is a grandmother."],
+    ["My uncle is a doctor.", "[おじいさん]は医者です。", "おじさん", "おばさん", "The teacher wrote “uncle”, so it is おじさん, with a short じ; おじいさん, with じい, is a grandfather."]
+  ],
+  "essay": [
+    {"title": "The boatman's parents", "lines": [
+      ["おじいさんとおばあさんは、ここに住んでいます。", "Grandpa and Grandma live here."],
+      ["ふたりは船の人の[兄弟]です。", "両親", "おじさん", "They are the boatman's parents.", "The title says they are the boatman's parents, so it is 両親; 兄弟 are brothers and sisters."],
+      ["おばあさんのお茶はおいしいです。", "Grandma's tea is delicious."],
+      ["おじいさんは船が大好きです。", "Grandpa loves boats."]
+    ]},
+    {"title": "My friend's brother and sister", "lines": [
+      ["友達は兄弟が[ひとり]います。", "ふたり", "二つ", "My friend has two brothers and sisters.", "The title says a brother and a sister: that is ふたり (two people)."],
+      ["お兄さんは英語の先生です。", "The older brother is an English teacher."],
+      ["妹さんは日本語の学生です。", "The younger sister is a student of Japanese."],
+      ["ご両親は国に住んでいます。", "Their parents live in their home country."]
+    ]}
+  ],
+  "call": {
+    "from": "kappa",
+    "about": "Kappa calls from the boat: no boat today because of the rain.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kappa", "もしもし、かっぱです。今、どこにいますか。", "Hello, it's Kappa. Where are you now?"],
+      ["you", "船の近くにいます。", "Say you're near the boat.", ["今、船の近くにいます。", "船の近くです。"], ["船の近くにあります。", "駅の近くにいます。"]],
+      ["kappa", "誰と一緒ですか。", "Who are you with?"],
+      ["you", "おじいさんとおばあさんと一緒です。", "Say you're with Grandpa and Grandma.", ["おじいさんとおばあさんです。"], ["おじさんとおばさんと一緒です。", "お兄さんとお姉さんと一緒です。"]],
+      ["kappa", "そうですか。雨ですから、今日、船は出ません。", "I see. It's raining, so the boat isn't leaving today."],
+      ["you", "明日の船に乗りますか。", "Ask if you'll take tomorrow's boat.", ["明日、船に乗りますか。"], ["昨日の船に乗りましたか。", "明日の電車に乗りますか。"]],
+      ["kappa", "はい、明日の十時の船に乗ります。", "Yes, we'll take the 10:00 boat tomorrow."],
+      ["you", "わかりました。ここで待ちます。", "Say OK, you'll wait here.", ["ここで待ちます。", "はい、ここで待ちます。"], ["ここで並びます。", "ここで待ってください。"]],
+      ["kappa", "はい、しつれいします。", "OK, goodbye."]
+    ]
+  }
+}

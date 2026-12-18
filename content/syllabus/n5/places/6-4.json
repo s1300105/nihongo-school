@@ -17,14 +17,14 @@
   "grammar": {
     "G52": {
       "explain": "て-form + います also says what someone is doing right now: お茶を飲んでいます (I'm drinking tea). 今 often comes with it. Without ている, 飲みます is what you do usually or will do.",
-      "examples": [["今、お茶を飲んでいます。", "I'm drinking tea now."], ["子供が雨の中で遊んでいます。", "Children are playing in the rain."]]
+      "examples": [["今、お茶を飲んでいます。", "I'm drinking green tea now."], ["子供が雨の中で遊んでいます。", "Children are playing in the rain."]]
     }
   },
   "sentences": [
     ["男の先生と女の先生がいます。", "There's a male teacher and a female teacher."],
-    ["あの船の人は男ですか、女ですか。", "Is that boatman a man or a woman?"],
+    ["あの船の人は男ですか、女ですか。", "Is the person on the boat over there a man or a woman?"],
     ["男の店員は若いです。", "The male shop assistant is young."],
-    ["女の船の人もいます。", "There are female boatmen too."],
+    ["女の船の人もいます。", "Women work on the boat too."],
     ["女の留学生がふたり、話しています。", "Two female international students are talking."],
     ["女の医者は誰ですか。", "Who is the female doctor?"],
     ["大人ふたりと子供ひとりです。", "Two adults and one child."],
@@ -39,8 +39,8 @@
     ["このかわいいお菓子はいくらですか。", "How much are these cute sweets?"],
     ["船の人の奥さんは切符を売っています。", "The boatman's wife is selling tickets."],
     ["奥さんは元気ですか。", "Is your wife well?"],
-    ["あの人の奥さんは英語が上手です。", "That man's wife is good at English."],
-    ["奥さんは今、お茶を入れています。", "His wife is making tea now."],
+    ["あの人の奥さんは英語が上手です。", "The wife of that man over there is good at English."],
+    ["奥さんは今、お茶を入れています。", "His wife is making green tea now."],
     ["子供が雨の中で遊んでいます。", "Children are playing in the rain."],
     ["船の人には子供が四人います。", "The boatman has four children."],
     ["子供は何人いますか。", "How many children do you have?"],
@@ -62,15 +62,15 @@
     ["きつねさんは誰を待っていますか。", "Who is Kitsune waiting for?"],
     ["たぬきさんは今、お菓子を売っています。", "Tanuki is selling sweets now."],
     ["かっぱさんは船の写真を撮っています。", "Kappa is taking photos of the boat."],
-    ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking tea with Grandma."]
+    ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking green tea with Grandma."]
   ],
   "dialogue": [
     ["tanuki", "あの背が高い人は誰ですか。", "Who's that tall person over there?"],
     ["you", "あの家族のお兄さんです。若い船の人ですよ。", "He's the older brother of that family. He's a young boatman."],
-    ["tanuki", "あの人は？", "And that person?"],
+    ["tanuki", "あの人は？", "And that person over there?"],
     ["you", "船の人の奥さんです。切符を売っています。", "She's the boatman's wife. She's selling tickets."],
     ["tanuki", "男の子と女の子が遊んでいますね。かわいいですね。", "A boy and a girl are playing. They're cute."],
-    ["you", "あの男の子と女の子も、あの家族の子供です。", "That boy and girl are that family's children too."],
+    ["you", "あの男の子と女の子も、あの家族の子供です。", "That boy and girl over there are that family's children too."],
     ["tanuki", "にぎやかな家庭ですね。", "What a lively household."]
   ],
   "questions": [

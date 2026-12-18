@@ -104,7 +104,7 @@
     "lines": [
       ["kitsune", "こんにちは！郵便局に手紙を出しに行きます。どこに行きますか。", "Hello! I'm going to the post office to mail a letter. Where are you going?"],
       ["you", "お茶の店にお茶を飲みに行きます。", "Say you're going to the tea shop to drink green tea.", ["お茶を飲みにお茶の店に行きます。"], ["お茶の店にお茶を買いに行きます。", "郵便局にお茶を飲みに行きます。"]],
-      ["kitsune", "そうですか。よくお茶の店に行きますか。", "I see. Do you often go to the tea shop?"],
+      ["kitsune", "そうですか。よくお茶の店に行きますか。", "I see. Do you often go to the green tea shop?"],
       ["you", "はい、よく行きます。", "Say yes, you go there often.", ["よく行きます。", "はい、よく行きますよ。"], ["はい、時々行きます。", "はい、よく行きました。"]],
       ["kitsune", "私も時々行きます。郵便局ではがきも買います。一枚いくらですか。", "I go sometimes too. I'll buy postcards at the post office too. How much is one?"],
       ["you", "八十五円です。", "Say it's 85 yen.", ["一枚八十五円です。", "はがきは一枚八十五円です。"], ["百七十円です。", "八十円です。"]],

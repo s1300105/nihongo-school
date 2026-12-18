@@ -9,7 +9,7 @@
   },
   "grammar": {
     "G77": {
-      "explain": "Plain style is how friends and family talk. Verbs: 行く for 行きます, 行かない for 行きません, 行った for 行きました. い-adjectives just drop です: 寒い, 寒くない. Nouns and な-adjectives take だ for です: 明日はテストだ. A question just rises, with no か: 寒くない？ An older person or a teacher may end a plain question with か (質問はあるか。), but you just let yours rise. To teachers and people you don't know, keep です・ます: 質問はありますか。",
+      "explain": "Plain style is how friends and family talk. Verbs: 行く for 行きます, 行かない for 行きません, 行った for 行きました. い-adjectives just drop です: 寒い, 寒くない. Nouns and な-adjectives take だ for です: 明日はテストだ. んです becomes んだ: まだ覚えていないんだ. A question just rises, with no か: 寒くない？ Tengu asks 質問はあるか。 (‘Any questions?’), which can sound blunt; with friends, say 質問はある？ with a rising tone. When Tengu says そうか (‘I see’), he’s acknowledging the answer. For now, use 〜てください for polite requests: たくさん食べてください. To teachers and people you don't know, keep です・ます: 質問はありますか。",
       "examples": [["明日はテストだ。", "The test is tomorrow."], ["ここは静かだね。", "It's quiet here, isn't it?"]]
     },
     "G76": {
@@ -58,7 +58,7 @@
     ["かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"]
   ],
   "dialogue": [
-    ["tengu", "さあ、晩ご飯だ。たくさん食べて。", "Come on, it's dinner. Eat a lot."],
+    ["tengu", "さあ、晩ご飯だ。たくさん食べてください。", "Come on, it's dinner. Please eat a lot."],
     ["you", "かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"],
     ["kappa", "大丈夫じゃない。まだ言葉を覚えていないんだ。", "I'm not OK. I still haven't learned the words."],
     ["tengu", "じゃ、今晩覚えなくちゃいけない。テストは明日の九時だ。", "Then you have to learn them tonight. The test is at 9:00 tomorrow."],
@@ -108,7 +108,7 @@
       ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],
       ["tengu", "本当？ありがとう！テストの後で飲む。じゃ、私は上に行かなくちゃいけない。", "Really? Thanks! I'll drink it after the test. Well then, I have to go up to the top."],
       ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
-      ["tengu", "テストは九時だ。忘れないで！", "The test is at 9:00. Don't forget!"]
+      ["tengu", "テストは九時だ。忘れないでください！", "The test is at 9:00. Please don't forget!"]
     ]
   }
 }

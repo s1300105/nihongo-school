@@ -1,6 +1,6 @@
 {
   "words": {
-    "昼": ["noon; daytime", "昼はお茶の会社で働きます。", "In the daytime I work at the tea company."],
+    "昼": ["noon; daytime", "昼はお茶の会社で働きます。", "In the daytime I work at the green tea company."],
     "昼ご飯": ["lunch", "昼ご飯は十二時です。", "Lunch is at 12:00."],
     "晩": ["evening", "晩はお茶を飲みません。", "I don't drink green tea in the evening."],
     "晩ご飯": ["dinner, evening meal", "晩ご飯は七時です。", "Dinner is at 7:00."],
@@ -35,7 +35,7 @@
     ["晩ご飯の前に、野菜を洗います。", "I wash the vegetables before dinner."],
     ["夜は村の店は休みです。", "At night the village shop is closed."],
     ["夜の電車は何時ですか。", "What time is the night train?"],
-    ["夜はお茶の会社も休みです。", "At night the tea company is closed too."],
+    ["夜はお茶の会社も休みです。", "At night the green tea company is closed too."],
     ["夜は九時ごろ帰ります。", "At night I get home around 9:00."],
     ["夕方、村の道を歩きました。", "I walked along the village road in the early evening."],
     ["夕方は忙しいですか。", "Are you busy in the early evening?"],

@@ -38,7 +38,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
 - **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す。依頼は、受ける側のフォルダ（`docs/依頼/app/`・`content/`・`assets/`・`review/`）に置く。`docs/依頼/` はどの担当も書いてよい。各担当は、作業を始める前に自分のフォルダを見る。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
-- **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** ただし、`docs/依頼/` だけを変える依頼専用の PR は、CI が通れば自動で `main` に入る（3 節「依頼の決まり」の 3）。 教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
+- **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** ただし、`docs/依頼/` だけを変える依頼専用の PR は、CI が通れば自動で `main` に入る（3 節「依頼の決まり」の 3）。教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
 - **点検の組み合わせ：**
   - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる
   - 素材の PR（nihongo-assets）→ nihongo-app が点検（世界観と重さ）して入れる

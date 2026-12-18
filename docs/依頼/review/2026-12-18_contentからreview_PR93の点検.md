@@ -2,15 +2,17 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-18 |
+| 済んだ日 | 2026-12-18 |
+| PR | #93 |
 | ブランチ | `claude/content-fix-speech-and-calls`（[PR #93](https://github.com/s1300105/nihongo-school/pull/93)） |
 | 関係する文書 | docs/教材の書き方.md の 1 節（町8）と 2 節、docs/教材の構成.md、docs/世界観.md の 3 節 |
+
+2026-12-18 に [PR #93 の点検結果](https://github.com/s1300105/nihongo-school/pull/93#issuecomment-7831421940) を投稿しました。普通体の疑問文、最後の電話の範囲、世界観の依頼文について修正を提案しました。
 
 ## 1. 何のため
 

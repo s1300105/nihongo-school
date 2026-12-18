@@ -253,7 +253,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
           ) : null}
-          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" /> : <span className="text-xl">{x.prompt}</span> : null}
+          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
       </MascotSays>
       ) : null}
@@ -313,7 +313,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 }
 
 /** Type the Japanese: romaji turns into kana as you type. */
-export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void; onNoSound?: () => void }) {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -383,7 +383,17 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
       />
       <p className="text-sm font-semibold text-stone-400">For example, type “ringo” for りんご.</p>
       {checked && !x.listen ? <HearIt text={x.say} /> : null}
+      {x.listen && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
     </div>
+  );
+}
+
+/** "Can't listen now": the rest of the lesson is asked without sound. */
+function NoSoundButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="mx-auto block text-sm font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
+      Can&apos;t listen now
+    </button>
   );
 }
 
@@ -508,7 +518,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   }, [left, rightPick]);
 
   const cell = (done: boolean, picked: boolean, wrong: boolean) =>
-    `w-full rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold transition duration-150 ${
+    `w-full min-w-0 rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold break-words transition duration-150 ${
       done
         ? "scale-[0.97] bg-stone-100/70 text-stone-300"
         : wrong
@@ -566,7 +576,19 @@ const TILE =
   "jp touch-none select-none rounded-xl bg-white px-3.5 py-1.5 text-lg text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_4px_12px_-4px_rgba(28,25,23,0.14)] ring-1 ring-stone-900/[0.07] transition hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.06),0_8px_18px_-6px_rgba(28,25,23,0.2)]";
 
 /** Build the sentence from word tiles: tap a tile to move it in or out, or drag it to any place in the line. */
-export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exercise, { kind: "build" }>; checked: boolean; onAnswer: (a: Answer) => void; isRight: (chosen: string[]) => boolean }) {
+export function BuildView({
+  x,
+  checked,
+  onAnswer,
+  isRight,
+  onNoSound,
+}: {
+  x: Extract<Exercise, { kind: "build" }>;
+  checked: boolean;
+  onAnswer: (a: Answer) => void;
+  isRight: (chosen: string[]) => boolean;
+  onNoSound?: () => void;
+}) {
   const show = useShow();
   // Tiles by index, so two equal tiles stay two.
   const [chosen, setChosen] = useState<number[]>([]);
@@ -674,6 +696,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
           <span className="text-xl">{x.en}</span>
         </MascotSays>
       )}
+      {x.say && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
       <div
         ref={answerBox}
         className={`relative flex min-h-[4.5rem] flex-wrap content-start items-center gap-2 rounded-2xl border-2 border-dashed p-3 transition ${
@@ -855,6 +878,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
       .sort((a, b) => a.k - b.k)
       .map((v) => v.c);
   }, [x.pairs]);
+  const long = cards.some((c) => c.side === "ja" && /[a-z]{7,}/.test(show(c.text)));
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [misses, setMisses] = useState(0);
@@ -885,7 +909,8 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
         <Title>Find the pairs</Title>
         <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
       </div>
-      <ul className="grid grid-cols-4 gap-2.5">
+      {/* (romaji is long: three cards a row then, so a word fits on its card) */}
+      <ul className={`grid gap-2.5 ${long ? "grid-cols-3" : "grid-cols-4"}`}>
         {cards.map((c, i) => {
           const shown = open.includes(i) || found.has(c.pair);
           return (
@@ -908,7 +933,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
                     // eslint-disable-next-line @next/next/no-img-element -- small static picture
                     <img src={c.picture} alt="" width={56} height={56} className="size-10 object-contain" />
                   ) : null}
-                  <span className={c.side === "ja" ? "jp text-lg font-bold leading-tight" : "text-xs font-bold leading-tight"}>{c.side === "ja" ? show(c.text) : c.text}</span>
+                  <span className={`max-w-full break-words ${c.side === "ja" ? `jp font-bold leading-tight ${long ? "text-sm" : "text-lg"}` : "text-xs font-bold leading-tight"}`}>{c.side === "ja" ? show(c.text) : c.text}</span>
                 </span>
               </button>
             </li>

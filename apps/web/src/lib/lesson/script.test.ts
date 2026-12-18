@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canRead, gateLoose, gateText, knownFrom, romajiOf, type ScriptGate } from "./script";
+import { canRead, gateLoose, gateMarked, gateText, knownFrom, romajiOf, type ScriptGate } from "./script";
 
 const chars = (s: string) => [...s].map((label) => ({ label }));
 
@@ -55,5 +55,33 @@ describe("gateLoose", () => {
   it("cuts a text it has no readings for into the words it knows", () => {
     expect(gateLoose("こんにちは、かっぱです。", gate)).toBe("konnichiwa kappa desu.");
     expect(gateLoose("です", gate)).toBe("desu");
+  });
+});
+
+// review-2 (2026-12-18): the highlighted word was shown apart from the rest, which lost the spaces between them
+// (konnichiwa.yoroshikuonegaishimasu。) and ran off a phone's screen.
+describe("gateMarked", () => {
+  const text = "こんにちは。よろしくおねがいします。";
+  const gate: ScriptGate = {
+    known: knownFrom(chars("あいうえおかきくけこ")),
+    readings: new Map([[text, [["こんにちは", "こんにちは"], ["よろしく", "よろしく"], ["おねがい", "おねがい"], ["します", "します"]]]]),
+    words: new Map(),
+  };
+  it("cuts the whole text's reading at the word, keeping its spaces and stop", () => {
+    const m = gateMarked(text, text.indexOf("よろしくおねがいします"), "よろしくおねがいします", gate)!;
+    expect(m).toEqual({ before: "konnichiwa ", mark: "yoroshiku onegai shimasu", after: "." });
+    expect(m.before + m.mark + m.after).toBe(gateText(text, gate));
+  });
+  it("marks a word at the start", () => {
+    const m = gateMarked(text, 0, "こんにちは", gate)!;
+    expect(m.before + m.mark + m.after).toBe(gateText(text, gate));
+    expect(m.mark).toBe("konnichiwa");
+  });
+  it("gives the text as written once it can all be read", () => {
+    const all: ScriptGate = { ...gate, known: knownFrom([{ label: "゛", rule: true, script: "hiragana" }, { label: "゛", rule: true, script: "katakana" }, ...chars("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン")]) };
+    expect(gateMarked(text, 6, "よろしく", all)).toEqual({ before: "こんにちは。", mark: "よろしく", after: "おねがいします。" });
+  });
+  it("has nothing for a text without readings", () => {
+    expect(gateMarked("ほかの文。", 0, "ほか", gate)).toBeNull();
   });
 });

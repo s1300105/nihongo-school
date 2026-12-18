@@ -151,13 +151,41 @@ export function gateLoose(text: string, gate: ScriptGate | null | undefined): st
   return gatePieces(text, cut(text, gate), gate);
 }
 
-function gatePieces(text: string, pieces: [string, string][], gate: ScriptGate): string {
+/**
+ * A text as the learner can see it, cut where a highlighted word stands (`at`, `mark` in the text): the same
+ * spacing and romaji as gateText gives the whole text, so the word's edges keep their spaces and stops. The
+ * highlight covers every piece the word touches. Null when the text has no readings (show it in parts then).
+ */
+export function gateMarked(text: string, at: number, mark: string, gate: ScriptGate): { before: string; mark: string; after: string } | null {
+  const pieces = gate.readings.get(text);
+  if (!pieces) return null;
+  const whole = gatePieces(text, pieces, gate);
+  if (whole === text) return { before: text.slice(0, at), mark, after: text.slice(at + mark.length) };
+  const shown = gateShown(pieces, gate);
+  const sep = shown.romaji ? " " : "";
+  const end = whole.slice(shown.parts.join(sep).length);
+  let from = 0;
+  const hit: boolean[] = [];
+  for (const [surface] of pieces) {
+    const i = text.indexOf(surface, from);
+    if (i < 0) return null;
+    hit.push(i < at + mark.length && i + surface.length > at);
+    from = i + surface.length;
+  }
+  const first = hit.indexOf(true);
+  const last = hit.lastIndexOf(true);
+  if (first < 0) return null;
+  const join = (a: number, b: number) => shown.parts.slice(a, b).join(sep);
+  const before = join(0, first);
+  const after = join(last + 1, pieces.length);
+  return { before: before ? before + sep : "", mark: join(first, last + 1), after: (after ? sep + after : "") + end };
+}
+
+function gateShown(pieces: [string, string][], gate: ScriptGate): { parts: string[]; romaji: boolean } {
   const h = allKnown(gate.known, "h");
-  const k = allKnown(gate.known, "k");
   const fine = (surface: string) => (!HAS_KANJI.test(surface) || h) && canRead(surface.replace(HAS_KANJI, ""), gate.known) && (h || !HAS_KANJI.test(surface));
-  if (h && k && pieces.every(([s]) => canRead(s, gate.known))) return text;
   let romaji = false;
-  const shown = pieces.map(([surface, reading]) => {
+  const parts = pieces.map(([surface, reading]) => {
     if (fine(surface) && (h || !HAS_KANJI.test(surface))) return surface;
     if (canRead(reading, gate.known)) return reading;
     romaji = true;
@@ -166,6 +194,14 @@ function gatePieces(text: string, pieces: [string, string][], gate: ScriptGate):
     if (m) return `${romajiOf(m[1])} ${romajiOf(m[2])}`;
     return romajiOf(reading, PARTICLES.has(surface));
   });
+  return { parts, romaji };
+}
+
+function gatePieces(text: string, pieces: [string, string][], gate: ScriptGate): string {
+  const h = allKnown(gate.known, "h");
+  const k = allKnown(gate.known, "k");
+  if (h && k && pieces.every(([s]) => canRead(s, gate.known))) return text;
+  const { parts: shown, romaji } = gateShown(pieces, gate);
   // Keep the sentence's end punctuation, which the pieces leave out.
   const end = /[。？！?!、]$/.test(text) && !pieces.some(([s]) => /[。？！?!]$/.test(s)) ? text.slice(-1) : "";
   return romaji ? `${shown.join(" ")}${end ? (end === "。" ? "." : end === "？" ? "?" : end) : ""}` : `${shown.join("")}${end}`;

@@ -28,7 +28,6 @@
 | 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 出した | — |
 | 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 出した | — |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
-| 2026-12-18 | review → app | [電話の回答欄が出ても、相手の最後のせりふを見える位置に保つ](app/2026-12-18_reviewからapp_電話の直前のせりふ.md) | 受けた | 2026-12-18 |
 
 ## 済み・取り下げ
 
@@ -38,6 +37,7 @@
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 済み | 2026-12-18 | 2026-12-18 | — |
+| 2026-12-18 | review → app | [電話の回答欄が出ても、相手の最後のせりふを見える位置に保つ](app/2026-12-18_reviewからapp_電話の直前のせりふ.md) | 済み | 2026-12-18 | 2026-12-18 | [#160](https://github.com/s1300105/nihongo-school/pull/160) |
 | 2026-12-18 | review → app | [聞き取りの自動生成選択肢で文脈に合わない置換を避ける](app/2026-12-18_reviewからapp_聞き取りの選択肢.md) | 済み | 2026-12-18 | 2026-12-18 | [#133](https://github.com/s1300105/nihongo-school/pull/133) |
 | 2026-12-18 | review → app | [町1の初回レッスン完了時の例外、文字切れ、デモ教材のずれ](app/2026-12-18_reviewからapp_町1の完了画面と文字切れ.md) | 済み | 2026-12-18 | 2026-12-18 | [#134](https://github.com/s1300105/nihongo-school/pull/134)、[#135](https://github.com/s1300105/nihongo-school/pull/135) |
 | 2026-12-18 | review → app | [末尾のスキップで保存が繰り返される問題、点数のずれ、聞き取りの誤答](app/2026-12-18_reviewからapp_末尾のスキップと聞き取りの誤答.md) | 済み | 2026-12-18 | 2026-12-18 | [#152](https://github.com/s1300105/nihongo-school/pull/152) |

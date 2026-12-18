@@ -34,6 +34,14 @@ import {
 import { FixView, HomeworkIntro } from "./homework";
 import { MarkView } from "./notebook";
 
+/** The exercise as it is asked without sound: heard sentences and words given as text instead. */
+function quiet(x: Exercise, noSound: boolean): Exercise {
+  if (!x || !noSound) return x; // (x is missing past the end of the queue)
+  if (x.kind === "build" && x.say) return { kind: "build", en: x.en, tiles: x.tiles, answer: x.answer, accepted: x.accepted };
+  if (x.kind === "type" && x.listen) return { ...x, listen: false };
+  return x;
+}
+
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
 /**
@@ -42,18 +50,15 @@ const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfe
  * reward to show; it also gets each exercise's first try (null when not graded or skipped), for item memory.
  * `onGraded` hears each graded exercise's first try (practice uses it to schedule cards).
  */
-export function Player({
-  exercises,
-  finish,
-  exitHref,
-  title = "Lesson complete!",
-  onGraded,
-  glossary = [],
-  doneHref,
-  gate = null,
-  notes,
-  scene,
-}: {
+export function Player(props: PlayerProps) {
+  // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
+  // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
+  const [frozen] = useState(props);
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene }} />;
+}
+
+type PlayerProps = {
   exercises: Exercise[];
   finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
   exitHref: string;
@@ -64,7 +69,20 @@ export function Player({
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
   scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
-}) {
+};
+
+function Play({
+  exercises,
+  finish,
+  exitHref,
+  title,
+  onGraded,
+  glossary,
+  doneHref,
+  gate,
+  notes,
+  scene,
+}: PlayerProps & { title: string; glossary: GlossEntry[]; gate: ScriptGateData | null }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [checked, setChecked] = useState(false);
@@ -88,8 +106,11 @@ export function Player({
     preloadSounds();
   }, []);
 
+  // After "Can't listen now", the rest of the lesson asks nothing by ear: what can be read is shown as text
+  // (the English to write, the word to type), and a "tap what you hear" is left out like the one skipped.
+  const [noSound, setNoSound] = useState(false);
   const index = queue[pos];
-  const x = exercises[index];
+  const x = quiet(exercises[index], noSound);
   const graded = x ? isGraded(x) : false;
   const gradedTotal = useMemo(() => exercises.filter(isGraded).length, [exercises]);
   const doneSteps = pos + (checked ? 1 : 0);
@@ -117,10 +138,10 @@ export function Player({
     if (!graded || checked || !answer.current.ready) return;
     const right = answer.current.right;
     // (a page of Kappa's notebook is put right on the spot, not asked again)
-    record(right, x.kind !== "mark");
+    record(right, x?.kind !== "mark");
     setResult({ right, correct: answer.current.correct });
     setChecked(true);
-  }, [graded, checked, record, x.kind]);
+  }, [graded, checked, record, x?.kind]);
 
   const save = useCallback(async () => {
     setSaving(true);
@@ -144,6 +165,13 @@ export function Player({
     if (pos + 1 >= queue.length) void save();
     else setPos((p) => p + 1);
   }, [pos, queue.length, save]);
+
+  useEffect(() => {
+    if (noSound && x?.kind === "listen" && !checked) {
+      setSkipped((s) => new Set(s).add(index));
+      next();
+    }
+  }, [noSound, x?.kind, checked, index, next]);
 
   // Enter checks, then continues.
   useEffect(() => {
@@ -220,6 +248,7 @@ export function Player({
               checked={checked}
               onAnswer={onAnswer}
               onSkip={() => {
+                setNoSound(true);
                 setSkipped((s) => new Set(s).add(index));
                 next();
               }}
@@ -239,7 +268,7 @@ export function Player({
           ) : x.kind === "fill" ? (
             <FillView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "type" ? (
-            <TypeView x={x} checked={checked} onAnswer={onAnswer} />
+            <TypeView x={x} checked={checked} onAnswer={onAnswer} onNoSound={() => setNoSound(true)} />
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "fix" ? (
@@ -273,7 +302,7 @@ export function Player({
               }}
             />
           ) : (
-            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
+            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
           )}
         </div>
       </main>

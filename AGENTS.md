@@ -23,12 +23,24 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 - キャラクターの動画 → [docs/キャラクター素材の受け渡し.md](docs/キャラクター素材の受け渡し.md)
 - 町の地図 → [tools/world/README.md](tools/world/README.md)、町の移動の動画 → [docs/町の移動の動画.md](docs/町の移動の動画.md)
 
-## 2. いちばん大事な 2 つ
+## 2. 分担（Claude Code と Codex）
+
+| AI | 担当 | 持ち場 |
+|---|---|---|
+| **Claude Code** | 開発の本体：アプリ・データベース・教材・文書。`main` への取り込みと本番への反映 | 下の Codex の持ち場以外のすべて |
+| **Codex** | 3D の素材作り（町の地図、キャラクターの動画、町の移動の動画）と、Claude の大きな PR の点検 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/` |
+
+- 自分の持ち場でない所を変えたいときは、変えずに依頼を出す（`docs/依頼/`）。たとえば素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`）は Claude Code の持ち場。
+- `main` への取り込みと本番（データベース・Vercel）への反映は Claude Code だけがする。Codex は PR を出し、CI と点検が通ったら Claude Code が入れる。
+- ブランチの名前は `claude/…` と `codex/…`。
+- GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）は、RTX 3090 のあるデスクトップでする。それ以外はクラウドでよい。
+
+## 3. いちばん大事な 2 つ
 
 1. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
 2. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
 
-## 3. 構成
+## 4. 構成
 
 | 場所 | 中身 | 言語 |
 |---|---|---|
@@ -46,7 +58,7 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 | `tools/movies/`・`tools/sounds/` | 動画をアプリ用に変換する・効果音を作る | Shell・Python |
 | `tools/demo/` | 手元のデモ（偽のデータと Supabase の代役）。使い方は `tools/demo/README.md` | Shell・JS |
 
-## 4. コマンド
+## 5. コマンド
 
 ```bash
 pnpm install                 # TypeScript の依存
@@ -63,7 +75,7 @@ python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当て
 
 - `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
 
-## 5. 画面の場所（apps/web/src/app）
+## 6. 画面の場所（apps/web/src/app）
 
 | URL | 誰が | 中身 |
 |---|---|---|
@@ -78,7 +90,7 @@ python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当て
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |
 
-## 6. 決まりごと
+## 7. 決まりごと
 
 ### データベース
 - **表を変えるときは、新しいマイグレーションファイルを足す。** 既存のマイグレーションは書き換えない。
@@ -98,7 +110,7 @@ python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当て
 - 登場人物と町の事実は `docs/教材の書き方.md` と `docs/世界観.md` に合わせる。
 
 ### 素材（キャラクター・町・動画）
-- キャラクターの動画は、アニメーション担当が作って渡す（`docs/キャラクター素材の受け渡し.md`）。アプリの側で動画の中身を変えたり、別の形式に変換し直したりしない。`.riv` は直接いじらない。
+- キャラクターの動画は、Codex が作って渡す（`docs/キャラクター素材の受け渡し.md`）。アプリの側で動画の中身を変えたり、別の形式に変換し直したりしない。`.riv` は直接いじらない。
 - 町の地図は `tools/world/` のスクリプトで作り直せるようにする（できた glb を手で直さない）。
 - 素材の名前は変えず、消さず、増やすだけ（`docs/世界観.md` の 6 節）。
 

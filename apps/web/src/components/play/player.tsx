@@ -34,6 +34,14 @@ import {
 import { FixView, HomeworkIntro } from "./homework";
 import { MarkView } from "./notebook";
 
+/** The exercise as it is asked without sound: heard sentences and words given as text instead. */
+function quiet(x: Exercise, noSound: boolean): Exercise {
+  if (!x || !noSound) return x; // (x is missing past the end of the queue)
+  if (x.kind === "build" && x.say) return { kind: "build", en: x.en, tiles: x.tiles, answer: x.answer, accepted: x.accepted };
+  if (x.kind === "type" && x.listen) return { ...x, listen: false };
+  return x;
+}
+
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
 /**
@@ -98,8 +106,11 @@ function Play({
     preloadSounds();
   }, []);
 
+  // After "Can't listen now", the rest of the lesson asks nothing by ear: what can be read is shown as text
+  // (the English to write, the word to type), and a "tap what you hear" is left out like the one skipped.
+  const [noSound, setNoSound] = useState(false);
   const index = queue[pos];
-  const x = exercises[index];
+  const x = quiet(exercises[index], noSound);
   const graded = x ? isGraded(x) : false;
   const gradedTotal = useMemo(() => exercises.filter(isGraded).length, [exercises]);
   const doneSteps = pos + (checked ? 1 : 0);
@@ -154,6 +165,13 @@ function Play({
     if (pos + 1 >= queue.length) void save();
     else setPos((p) => p + 1);
   }, [pos, queue.length, save]);
+
+  useEffect(() => {
+    if (noSound && x?.kind === "listen" && !checked) {
+      setSkipped((s) => new Set(s).add(index));
+      next();
+    }
+  }, [noSound, x?.kind, checked, index, next]);
 
   // Enter checks, then continues.
   useEffect(() => {
@@ -230,6 +248,7 @@ function Play({
               checked={checked}
               onAnswer={onAnswer}
               onSkip={() => {
+                setNoSound(true);
                 setSkipped((s) => new Set(s).add(index));
                 next();
               }}
@@ -249,7 +268,7 @@ function Play({
           ) : x.kind === "fill" ? (
             <FillView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "type" ? (
-            <TypeView x={x} checked={checked} onAnswer={onAnswer} />
+            <TypeView x={x} checked={checked} onAnswer={onAnswer} onNoSound={() => setNoSound(true)} />
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "fix" ? (
@@ -283,7 +302,7 @@ function Play({
               }}
             />
           ) : (
-            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />
+            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
           )}
         </div>
       </main>

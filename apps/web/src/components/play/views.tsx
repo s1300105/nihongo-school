@@ -313,7 +313,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 }
 
 /** Type the Japanese: romaji turns into kana as you type. */
-export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void; onNoSound?: () => void }) {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -383,7 +383,17 @@ export function TypeView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
       />
       <p className="text-sm font-semibold text-stone-400">For example, type “ringo” for りんご.</p>
       {checked && !x.listen ? <HearIt text={x.say} /> : null}
+      {x.listen && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
     </div>
+  );
+}
+
+/** "Can't listen now": the rest of the lesson is asked without sound. */
+function NoSoundButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="mx-auto block text-sm font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
+      Can&apos;t listen now
+    </button>
   );
 }
 
@@ -566,7 +576,19 @@ const TILE =
   "jp touch-none select-none rounded-xl bg-white px-3.5 py-1.5 text-lg text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_4px_12px_-4px_rgba(28,25,23,0.14)] ring-1 ring-stone-900/[0.07] transition hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.06),0_8px_18px_-6px_rgba(28,25,23,0.2)]";
 
 /** Build the sentence from word tiles: tap a tile to move it in or out, or drag it to any place in the line. */
-export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exercise, { kind: "build" }>; checked: boolean; onAnswer: (a: Answer) => void; isRight: (chosen: string[]) => boolean }) {
+export function BuildView({
+  x,
+  checked,
+  onAnswer,
+  isRight,
+  onNoSound,
+}: {
+  x: Extract<Exercise, { kind: "build" }>;
+  checked: boolean;
+  onAnswer: (a: Answer) => void;
+  isRight: (chosen: string[]) => boolean;
+  onNoSound?: () => void;
+}) {
   const show = useShow();
   // Tiles by index, so two equal tiles stay two.
   const [chosen, setChosen] = useState<number[]>([]);
@@ -674,6 +696,7 @@ export function BuildView({ x, checked, onAnswer, isRight }: { x: Extract<Exerci
           <span className="text-xl">{x.en}</span>
         </MascotSays>
       )}
+      {x.say && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
       <div
         ref={answerBox}
         className={`relative flex min-h-[4.5rem] flex-wrap content-start items-center gap-2 rounded-2xl border-2 border-dashed p-3 transition ${

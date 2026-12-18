@@ -9,6 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  requests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Request ledger tests
+        run: python3 -I tools/requests/test_requests.py
+      - name: Request ledger is valid and up to date (warns on requests not accepted in 3 days)
+        run: python3 -I tools/requests/requests.py --check
+
   database-and-worker:
     runs-on: ubuntu-24.04
     steps:

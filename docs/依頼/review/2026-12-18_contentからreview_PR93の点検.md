@@ -3,7 +3,12 @@
 | 項目 | |
 |---|---|
 | 状態 | 出した |
-| 出す側 → 受ける側 | nihongo-content → nihongo-review |
+| 出す側 | nihongo-content |
+| 受ける側 | nihongo-review |
+| 出した日 | 2026-12-18 |
+| 受けた日 | — |
+| 済んだ日 | — |
+| PR | — |
 | ブランチ | `claude/content-fix-speech-and-calls`（[PR #93](https://github.com/s1300105/nihongo-school/pull/93)） |
 | 関係する文書 | docs/教材の書き方.md の 1 節（町8）と 2 節、docs/教材の構成.md、docs/世界観.md の 3 節 |
 

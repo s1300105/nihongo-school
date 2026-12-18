@@ -1,0 +1,633 @@
+id,written,reading,pos,meaning_en,tier,source,note,jmdict_seq
+V1001,あ,あ,interjection,Ah,use,jlpt4,,2394370
+V1002,ああ,ああ,adverb,like that,use,jlpt4,,2085080
+V1003,あいさつ,あいさつ,noun,to greet,use,jlpt4,,1151120
+V1004,間,あいだ,noun,a space,use,jlpt4,,1215230
+V1005,合う,あう,verb,to match,use,jlpt4,,1284430
+V1006,あかちゃん,あかちゃん,noun,infant,use,jlpt4,,1383260
+V1007,赤ん坊,あかんぼう,noun,baby,skip,jlpt4,あかちゃん と同じ（あかちゃんを教える）,1383310
+V1008,上がる,あがる,verb,to rise,use,jlpt4,,1352290
+V1009,浅い,あさい,i-adjective,"shallow, superficial",use,jlpt4,,1390800
+V1010,味,あじ,noun,flavour,use,jlpt4,,1526960
+V1011,遊び,あそび,noun,play,use,jlpt4,,1542070
+V1012,集まる,あつまる,verb,to gather,use,jlpt4,,1333550
+V1013,集める,あつめる,verb,to collect something,use,jlpt4,,1333560
+V1014,謝る,あやまる,verb,to apologize,use,jlpt4,,1323010
+V1015,安心,あんしん,na-adjective,relief,use,jlpt4,,1153890
+V1016,安全,あんぜん,na-adjective,safety,use,jlpt4,,1153930
+V1017,あんな,あんな,pre-noun adjectival,such,use,jlpt4,,1000590
+V1018,案内,あんない,noun,to guide,use,jlpt4,,1154860
+V1019,以下,いか,,less than,know,jlpt4,,1155060
+V1020,以外,いがい,,with the exception of,use,jlpt4,,1155090
+V1021,医学,いがく,noun,medical science,know,jlpt4,,1159810
+V1022,生きる,いきる,verb,to live,use,jlpt4,,1378520
+V1023,意見,いけん,noun,opinion,use,jlpt4,,1156530
+V1024,石,いし,noun,stone,use,jlpt4,,1382440
+V1025,いじめる,いじめる,verb,to tease,use,jlpt4,,1195140
+V1026,以上,いじょう,,"more than, this is all",use,jlpt4,,1155120
+V1027,急ぐ,いそぐ,verb,to hurry,use,jlpt4,,1228650
+V1028,いたす,いたす,verb,(humble) to do,know,jlpt4,,1421900
+V1029,いただく,いただく,verb,(humble) to receive,use,jlpt4,,1587290
+V1030,一度,いちど,adverb,once,use,jlpt4,,1576250
+V1031,一生懸命,いっしょうけんめい,na-adjective,with utmost effort,use,jlpt4,,1164010
+V1032,一杯,いっぱい,noun,full,use,jlpt4,,1165670
+V1033,糸,いと,noun,thread,use,jlpt4,,1311450
+V1034,以内,いない,adverb,within,know,jlpt4,,1155180
+V1035,田舎,いなか,noun,countryside,use,jlpt4,,1442750
+V1036,祈る,いのる,verb,to pray,use,jlpt4,,1222770
+V1037,いらっしゃる,いらっしゃる,verb,"(respectful) to be, to come or to go",know,jlpt4,,1000940
+V1038,植える,うえる,verb,"to plant, to grow",use,jlpt4,,1357250
+V1039,伺う,うかがう,verb,to visit,know,jlpt4,,1305700
+V1040,受付,うけつけ,noun,receipt,use,jlpt4,,1588060
+V1041,受ける,うける,verb,to take a lesson or test,use,jlpt4,,1329590
+V1042,動く,うごく,verb,to move,use,jlpt4,,1451210
+V1043,嘘,うそ,noun,a lie,use,jlpt4,,1172400
+V1044,うち,うち,adverb,within,use,jlpt4,,1457730
+V1045,打つ,うつ,verb,to hit,use,jlpt4,,1408810
+V1046,美しい,うつくしい,i-adjective,beautiful,use,jlpt4,,1486360
+V1047,写す,うつす,verb,to copy or photograph,use,jlpt4,,1588320
+V1048,移る,うつる,verb,to move house or transfer,use,jlpt4,,1158210
+V1049,腕,うで,noun,arm,use,jlpt4,,1562850
+V1050,うまい,うまい,i-adjective,delicious,use,jlpt4,,1310460
+V1051,裏,うら,noun,reverse side,use,jlpt4,,1550190
+V1052,売り場,うりば,noun,place where things are sold,use,jlpt4,,1588550
+V1053,うれしい,うれしい,i-adjective,glad,use,jlpt4,,1219510
+V1054,うん,うん,interjection,(informal) yes,use,jlpt4,,1001090
+V1055,運転,うんてん,noun,to drive,use,jlpt4,,1172830
+V1056,運転手,うんてんしゅ,noun,driver,use,jlpt4,,1172870
+V1057,運動,うんどう,noun,to exercise,use,jlpt4,,1172910
+V1058,枝,えだ,noun,"branch,  twig",use,jlpt4,,1310530
+V1059,選ぶ,えらぶ,verb,to choose,use,jlpt4,,1588730
+V1060,遠慮,えんりょ,noun,"to be reserved,  to be restrained",use,jlpt4,,1178450
+V1061,おいでになる,おいでになる,verb,(respectful) to be,know,jlpt4,,1001180
+V1062,お祝い,おいわい,noun,congratulation,use,jlpt4,,1612770
+V1063,おかげ,おかげ,noun,owing to,use,jlpt4,,1001640
+V1064,おかしい,おかしい,i-adjective,strange or funny,use,jlpt4,,1190860
+V1065,お金持ち,おかねもち,noun,rich man,use,jlpt4,,2429350
+V1066,億,おく,numeric,one hundred million,use,jlpt4,,1182620
+V1067,屋上,おくじょう,noun,rooftop,use,jlpt4,,1182710
+V1068,贈り物,おくりもの,noun,gift,use,jlpt4,,1589030
+V1069,送る,おくる,verb,to send,use,jlpt4,,1402730
+V1070,遅れる,おくれる,verb,to be late,use,jlpt4,,1589040
+V1071,起こす,おこす,verb,to wake,use,jlpt4,,1223660
+V1072,行う,おこなう,verb,to do,use,jlpt4,,1589060
+V1073,怒る,おこる,verb,"to get angry, to be angry",use,jlpt4,,1445690
+V1074,押し入れ,おしいれ,noun,closet,use,jlpt4,,1589110
+V1075,お嬢さん,おじょうさん,noun,young lady,know,jlpt4,,1002170
+V1076,お宅,おたく,noun,(polite) your house,use,jlpt4,,1002400
+V1077,落ちる,おちる,verb,to fall or drop,use,jlpt4,,1548550
+V1078,おっしゃる,おっしゃる,verb,(respectful) to say,know,jlpt4,,1238840
+V1079,夫,おっと,noun,husband,know,jlpt4,,1496480
+V1080,おつり,おつり,noun,"change from purchase,  balance",use,jlpt4,,1270550
+V1081,音,おと,noun,"sound, note",use,jlpt4,,1576900
+V1082,落とす,おとす,verb,to drop,use,jlpt4,,1589260
+V1083,踊り,おどり,noun,a dance,use,jlpt4,,1546880
+V1084,踊る,おどる,verb,to dance,use,jlpt4,,1538440
+V1085,驚く,おどろく,verb,to be surprised,use,jlpt4,,1238680
+V1086,お祭り,おまつり,noun,festival,use,jlpt4,,1604135
+V1087,お見舞い,おみまい,noun,"calling on someone who is ill, enquiry",use,jlpt4,,1001870
+V1088,お土産,おみやげ,noun,souvenir,use,jlpt4,,1002500
+V1089,思い出す,おもいだす,verb,to remember,use,jlpt4,,1309260
+V1090,思う,おもう,verb,"to think, to feel",use,jlpt4,,1589350
+V1091,おもちゃ,おもちゃ,noun,toy,use,jlpt4,,1217070
+V1092,表,おもて,noun,the front,use,jlpt4,,1489340
+V1093,親,おや,noun,parents,use,jlpt4,,1365040
+V1094,泳ぎ方,およぎかた,noun,way of swimming,use,jlpt4,,2005990
+V1095,折る,おる,verb,to break or to fold,use,jlpt4,,1385910
+V1096,お礼,おれい,noun,expression of gratitude,use,jlpt4,,1270810
+V1097,折れる,おれる,verb,to break or be folded,use,jlpt4,,1385920
+V1098,終わり,おわり,noun,the end,use,jlpt4,,1589590
+V1099,海岸,かいがん,noun,coast,use,jlpt4,,1201280
+V1100,会議,かいぎ,noun,meeting,know,jlpt4,,1198360
+V1101,会議室,かいぎしつ,noun,meeting room,know,jlpt4,,1198380
+V1102,会場,かいじょう,noun,assembly hall or meeting place,use,jlpt4,,1198660
+V1103,会話,かいわ,noun,conversation,use,jlpt4,,1198880
+V1104,帰り,かえり,noun,return,use,jlpt4,,1221250
+V1105,変える,かえる,verb,to change,use,jlpt4,,1510650
+V1106,科学,かがく,noun,science,know,jlpt4,,1192700
+V1107,鏡,かがみ,noun,mirror,use,jlpt4,,1238550
+V1108,飾る,かざる,verb,to decorate,use,jlpt4,,1357210
+V1109,火事,かじ,noun,fire,know,jlpt4,,1193950
+V1110,堅い,かたい,i-adjective,hard,use,jlpt4,,1257110
+V1111,形,かたち,noun,shape,use,jlpt4,,1250220
+V1112,片付ける,かたづける,verb,to tidy up,use,jlpt4,,1511790
+V1113,課長,かちょう,noun,section manager,know,jlpt4,,1195840
+V1114,格好,かっこう,noun,appearance,use,jlpt4,,1590480
+V1115,勝つ,かつ,verb,to win,use,jlpt4,,1346150
+V1116,家内,かない,noun,housewife,know,jlpt4,,1192420
+V1117,悲しい,かなしい,i-adjective,sad,use,jlpt4,,1483190
+V1118,必ず,かならず,adverb,"certainly, necessarily",use,jlpt4,,1487400
+V1119,金持ち,かねもち,noun,rich man,use,jlpt4,,1242970
+V1120,彼女,かのじょ,pronoun,"she, girlfriend",use,jlpt4,,1483150
+V1121,壁,かべ,noun,wall,use,jlpt4,,1509290
+V1122,かまう,かまう,verb,to mind,use,jlpt4,,1279680
+V1123,髪,かみ,noun,hair,use,jlpt4,,1477950
+V1124,噛む,かむ,verb,"to bite, to chew",use,jlpt4,,1209240
+V1125,通う,かよう,verb,to commute,use,jlpt4,,1432850
+V1126,彼,かれ,pronoun,"he, boyfriend",use,jlpt4,,1483070
+V1127,彼ら,かれら,pronoun,they,know,jlpt4,,1483090
+V1128,乾く,かわく,verb,to get dry,use,jlpt4,,1209650
+V1129,代わり,かわり,noun,"substitute, alternate",use,jlpt4,,1590770
+V1130,変わる,かわる,verb,to change,use,jlpt4,,1510790
+V1131,考える,かんがえる,verb,to consider,use,jlpt4,,1281020
+V1132,関係,かんけい,noun,relationship,know,jlpt4,,1215810
+V1133,看護婦,かんごふ,noun,female nurse,skip,jlpt4,古い（今は看護師）,1213870
+V1134,簡単,かんたん,na-adjective,simple,use,jlpt4,,1214330
+V1135,気,き,noun,"spirit, mood",use,jlpt4,,1221520
+V1136,機会,きかい,noun,opportunity,use,jlpt4,,1220800
+V1137,危険,きけん,na-adjective,danger,use,jlpt4,,1218560
+V1138,聞こえる,きこえる,verb,to be heard,use,jlpt4,,1591150
+V1139,汽車,きしゃ,noun,steam train,know,jlpt4,,1222700
+V1140,季節,きせつ,noun,season,use,jlpt4,,1222840
+V1141,規則,きそく,noun,regulations,know,jlpt4,,1223021
+V1142,きっと,きっと,adverb,surely,use,jlpt4,,1003430
+V1143,絹,きぬ,noun,silk,use,jlpt4,,1258710
+V1144,厳しい,きびしい,i-adjective,strict,use,jlpt4,,1262530
+V1145,気分,きぶん,noun,mood,use,jlpt4,,1222590
+V1146,決まる,きまる,verb,to be decided,use,jlpt4,,1591420
+V1147,君,きみ,pronoun,(informal) You (used by men towards women),know,jlpt4,,1247250
+V1148,決める,きめる,verb,to decide,use,jlpt4,,1254180
+V1149,気持ち,きもち,noun,"feeling, mood",use,jlpt4,,1591430
+V1150,着物,きもの,noun,kimono,use,jlpt4,,1423240
+V1151,客,きゃく,noun,"guest, customer",use,jlpt4,,1226630
+V1152,急,きゅう,na-adjective,"urgent,  steep",use,jlpt4,,1228560
+V1153,急行,きゅうこう,noun,"speedy,  express",use,jlpt4,,1228690
+V1154,教育,きょういく,noun,education,know,jlpt4,,1236950
+V1155,教会,きょうかい,noun,church,know,jlpt4,,1237030
+V1156,競争,きょうそう,noun,competition,use,jlpt4,,1234140
+V1157,興味,きょうみ,noun,an interest,use,jlpt4,,1238410
+V1158,木綿,もめん,noun,cotton,use,jlpt4,,1534870
+V1159,近所,きんじょ,noun,neighbourhood,use,jlpt4,,1242350
+V1160,技術,ぎじゅつ,noun,"art, technology, skill",know,jlpt4,,1225130
+V1161,空気,くうき,noun,"air, atmosphere",use,jlpt4,,1245470
+V1162,空港,くうこう,noun,airport,know,jlpt4,,1245570
+V1163,草,くさ,noun,grass,use,jlpt4,,1401910
+V1164,くださる,くださる,verb,(respectful) to give,use,jlpt4,,1184280
+V1165,首,くび,noun,neck,use,jlpt4,,1592270
+V1166,雲,くも,noun,cloud,use,jlpt4,,1173100
+V1167,比べる,くらべる,verb,to compare,use,jlpt4,,1483540
+V1168,くれる,くれる,verb,to give,use,jlpt4,,1269130
+V1169,暮れる,くれる,verb,"to get dark, to come to an end",use,jlpt4,,1514960
+V1170,〜君,くん,suffix,suffix for familiar young male,know,jlpt4,,1247260
+V1171,具合,ぐあい,noun,"condition, health",use,jlpt4,,1592500
+V1172,毛,け,noun,hair or fur,use,jlpt4,,1533820
+V1173,計画,けいかく,noun,to plan,use,jlpt4,,1252090
+V1174,経験,けいけん,noun,to experience,know,jlpt4,,1251270
+V1175,警察,けいさつ,noun,police,know,jlpt4,,1252390
+V1176,経済,けいざい,noun,"finance, economy",know,jlpt4,,1251320
+V1177,怪我,けが,noun,to injure,use,jlpt4,,1200220
+V1178,景色,けしき,noun,"scene, landscape",use,jlpt4,,1250870
+V1179,消しゴム,けしゴム,noun,eraser,use,jlpt4,,1350080
+V1180,決して,けっして,adverb,never,use,jlpt4,,1254130
+V1181,けれど,けれど,particle,however,use,jlpt4,,2853889
+V1182,喧嘩,けんか,noun,to quarrel,use,jlpt4,,1257040
+V1183,研究,けんきゅう,noun,research,know,jlpt4,,1258520
+V1184,研究室,けんきゅうしつ,noun,"study room, laboratory",know,jlpt4,,1258570
+V1185,見物,けんぶつ,noun,sightseeing,use,jlpt4,,1260000
+V1186,下宿,げしゅく,noun,lodging,know,jlpt4,,1185290
+V1187,原因,げんいん,noun,"cause, source",know,jlpt4,,1261190
+V1188,子,こ,noun,child,use,jlpt4,,1307770
+V1189,こう,こう,adverb,this way,use,jlpt4,,1004310
+V1190,郊外,こうがい,noun,outskirts,use,jlpt4,,1282490
+V1191,講義,こうぎ,noun,lecture,know,jlpt4,,1282260
+V1192,工業,こうぎょう,noun,the manufacturing industry,know,jlpt4,,1278040
+V1193,高校,こうこう,noun,high school,use,jlpt4,,1283500
+V1194,高校生,こうこうせい,noun,high school student,use,jlpt4,,1283510
+V1195,工場,こうじょう,noun,factory,use,jlpt4,,1578700
+V1196,校長,こうちょう,noun,headmaster,know,jlpt4,,1279590
+V1197,交通,こうつう,noun,"traffic, transportation",know,jlpt4,,1272280
+V1198,高等学校,こうとうがっこう,noun,high school,skip,jlpt4,高校 と同じ（高校を教える）,1283860
+V1199,講堂,こうどう,noun,auditorium,know,jlpt4,,1282340
+V1200,公務員,こうむいん,noun,government worker,know,jlpt4,,1274820
+V1201,国際,こくさい,noun,international,know,jlpt4,,1286400
+V1202,心,こころ,noun,"core, heart",use,jlpt4,,1360480
+V1203,故障,こしょう,noun,to break-down,use,jlpt4,,1267180
+V1204,答,こたえ,noun,response,use,jlpt4,,1449530
+V1205,こと,こと,particle,"thing, matter",use,jlpt4,,2524270
+V1206,小鳥,ことり,noun,small bird,use,jlpt4,,1348530
+V1207,このあいだ,このあいだ,adverb,"the other day, recently",use,jlpt4,,1004690
+V1208,このごろ,このごろ,adverb,"these days, nowadays",use,jlpt4,,1004710
+V1209,細かい,こまかい,i-adjective,"small,  fine",use,jlpt4,,1295530
+V1210,込む,こむ,verb,to be crowded,use,jlpt4,,1593410
+V1211,米,こめ,noun,uncooked rice,use,jlpt4,,1508750
+V1212,これから,これから,expression,after this,use,jlpt4,,1004790
+V1213,怖い,こわい,i-adjective,frightening,use,jlpt4,,1593480
+V1214,壊す,こわす,verb,to break,use,jlpt4,,1199890
+V1215,壊れる,こわれる,verb,to be broken,use,jlpt4,,1199900
+V1216,今度,こんど,adverb,"now, next time",use,jlpt4,,1289370
+V1217,今夜,こんや,adverb,tonight,use,jlpt4,,1289520
+V1218,ございます,ございます,expression,"to be (polite),  to exist",skip,jlpt4,ございますと同じ（N5 で教えた）,1612690
+V1219,ございます,ございます,expression,(polite) to be; to exist,skip,jlpt4,N5 で教えた（ありがとうございます など）,
+V1220,御主人,ごしゅじん,noun,(honorable) your husband,know,jlpt4,,1270390
+V1221,ご存じ,ごぞんじ,noun,"knowing, acquaintance",know,jlpt4,,1593570
+V1222,ごちそう,ごちそう,noun,a feast,use,jlpt4,,1593590
+V1223,ごみ,ごみ,noun,rubbish,use,jlpt4,,1369900
+V1224,ごらんになる,ごらんになる,verb,(respectful) to see,know,jlpt4,,2217040
+V1225,最近,さいきん,adverb,"latest, nowadays",use,jlpt4,,1293780
+V1226,最後,さいご,noun,"last, end",use,jlpt4,,1293810
+V1227,最初,さいしょ,adverb,"beginning, first",use,jlpt4,,1293990
+V1228,坂,さか,noun,"slope, hill",use,jlpt4,,1297110
+V1229,盛ん,さかん,na-adjective,"popularity, prosperous",use,jlpt4,,1379750
+V1230,探す,さがす,verb,to look for,use,jlpt4,,1593670
+V1231,下がる,さがる,verb,"to get down, to descend",use,jlpt4,,1184160
+V1232,下げる,さげる,verb,"to hang, to lower, to move back",use,jlpt4,,1184170
+V1233,差し上げる,さしあげる,verb,(polite) to give,use,jlpt4,,1291270
+V1234,さっき,さっき,adverb,some time ago,use,jlpt4,,1005180
+V1235,寂しい,さびしい,i-adjective,lonely,use,jlpt4,,1579720
+V1236,さ来月,さらいげつ,adverb,the month after next,use,jlpt4,,1293640
+V1237,さ来週,さらいしゅう,adverb,the week after next,use,jlpt4,,1293650
+V1238,騒ぐ,さわぐ,verb,"to make noise, to be excited",use,jlpt4,,1403040
+V1239,触る,さわる,verb,to touch,use,jlpt4,,1357980
+V1240,産業,さんぎょう,noun,industry,know,jlpt4,,1303770
+V1241,残念,ざんねん,na-adjective,disappointment,use,jlpt4,,1304680
+V1242,市,し,noun,city,know,jlpt4,,1308090
+V1243,試合,しあい,noun,"match, game",use,jlpt4,,1312420
+V1244,仕方,しかた,noun,method,use,jlpt4,,1594110
+V1245,叱る,しかる,pre-noun adjectival,a particular,use,jlpt4,,1394730
+V1246,試験,しけん,noun,examination,know,jlpt4,,1312350
+V1247,下着,したぎ,noun,underwear,use,jlpt4,,1185930
+V1248,支度,したく,noun,to prepare,use,jlpt4,,1310260
+V1249,しっかり,しっかり,adverb,"firmly, steadily",use,jlpt4,,1594400
+V1250,失敗,しっぱい,noun,"failure, mistake",use,jlpt4,,1320140
+V1251,品物,しなもの,noun,goods,use,jlpt4,,1490670
+V1252,しばらく,しばらく,adverb,little while,use,jlpt4,,1304420
+V1253,島,しま,noun,island,use,jlpt4,,1446760
+V1254,市民,しみん,noun,citizen,know,jlpt4,,1308690
+V1255,社会,しゃかい,noun,"society, public",know,jlpt4,,1322700
+V1256,社長,しゃちょう,noun,company president,know,jlpt4,,1322920
+V1257,習慣,しゅうかん,noun,"custom, manners",use,jlpt4,,1333090
+V1258,出席,しゅっせき,noun,to attend,know,jlpt4,,1339460
+V1259,出発,しゅっぱつ,noun,to depart,use,jlpt4,,1340000
+V1260,趣味,しゅみ,noun,hobby,use,jlpt4,,1329000
+V1261,紹介,しょうかい,noun,introduction,use,jlpt4,,1351430
+V1262,小学校,しょうがっこう,noun,elementary school,use,jlpt4,,1347870
+V1263,小説,しょうせつ,noun,novel,use,jlpt4,,1348430
+V1264,招待,しょうたい,noun,to invite,use,jlpt4,,1349610
+V1265,承知,しょうち,noun,to consent,know,jlpt4,,1349480
+V1266,将来,しょうらい,adverb,"future, prospects",use,jlpt4,,1347710
+V1267,食事,しょくじ,noun,to have a meal,use,jlpt4,,1358490
+V1268,食料品,しょくりょうひん,noun,groceries,use,jlpt4,,1358680
+V1269,知らせる,しらせる,verb,to notify,use,jlpt4,,1420410
+V1270,調べる,しらべる,verb,to investigate,use,jlpt4,,1429060
+V1271,親切,しんせつ,na-adjective,kindness,use,jlpt4,,1365250
+V1272,心配,しんぱい,na-adjective,to worry,use,jlpt4,,1360930
+V1273,新聞社,しんぶんしゃ,noun,newspaper company,know,jlpt4,,1362400
+V1274,字,じ,noun,character,use,jlpt4,,1315130
+V1275,事故,じこ,noun,accident,know,jlpt4,,1313850
+V1276,地震,じしん,noun,earthquake,know,jlpt4,,1421210
+V1277,時代,じだい,noun,era,know,jlpt4,,1316300
+V1278,辞典,じてん,noun,dictionary,use,jlpt4,,1595270
+V1279,事務所,じむしょ,noun,office,know,jlpt4,,1314400
+V1280,じゃま,じゃま,na-adjective,"hindrance, intrusion",use,jlpt4,,1323500
+V1281,住所,じゅうしょ,noun,"an address, a residence",use,jlpt4,,1334080
+V1282,柔道,じゅうどう,noun,judo,use,jlpt4,,1335440
+V1283,十分,じゅうぶん,na-adjective,enough,use,jlpt4,,1335080
+V1284,準備,じゅんび,noun,to prepare,use,jlpt4,,1341670
+V1285,自由,じゆう,na-adjective,freedom,use,jlpt4,,1318720
+V1286,女性,じょせい,noun,woman,use,jlpt4,,1345250
+V1287,人口,じんこう,noun,population,know,jlpt4,,1367300
+V1288,神社,じんじゃ,noun,Shinto shrine,skip,jlpt4,N5 で教えた,1364670
+V1289,水泳,すいえい,noun,swimming,use,jlpt4,,1371320
+V1290,水道,すいどう,noun,water supply,know,jlpt4,,1371920
+V1291,数学,すうがく,noun,"mathematics, arithmetic",know,jlpt4,,1372980
+V1292,過ぎる,すぎる,verb,to exceed,use,jlpt4,,1195970
+V1293,空く,すく,verb,to become empty,use,jlpt4,,1586265
+V1294,すごい,すごい,i-adjective,terrific,use,jlpt4,,1374550
+V1295,進む,すすむ,verb,to make progress,use,jlpt4,,1365980
+V1296,すっかり,すっかり,adverb,completely,use,jlpt4,,1006110
+V1297,すっと,すっと,adverb,"straight, all of a sudden",use,jlpt4,,1006140
+V1298,捨てる,すてる,verb,to throw away,use,jlpt4,,1322320
+V1299,砂,すな,noun,sand,use,jlpt4,,1291500
+V1300,すばらしい,すばらしい,i-adjective,wonderful,use,jlpt4,,1397300
+V1301,滑る,すべる,verb,"to slide, to slip",use,jlpt4,,1208640
+V1302,隅,すみ,noun,"corner, nook",use,jlpt4,,1246440
+V1303,済む,すむ,verb,to finish,use,jlpt4,,1295070
+V1304,すり,すり,noun,pickpocket,skip,jlpt4,どろぼう で足りる,1567450
+V1305,すると,すると,conjunction,then,use,jlpt4,,1006280
+V1306,ずいぶん,ずいぶん,adverb,extremely,use,jlpt4,,1372800
+V1307,生活,せいかつ,noun,to live,use,jlpt4,,1378860
+V1308,生産,せいさん,noun,to produce,know,jlpt4,,1378990
+V1309,政治,せいじ,noun,"politics, government",know,jlpt4,,1375970
+V1310,西洋,せいよう,noun,western countries,know,jlpt4,,1381100
+V1311,世界,せかい,noun,the world,use,jlpt4,,1373860
+V1312,席,せき,noun,seat,use,jlpt4,,1382250
+V1313,説明,せつめい,noun,explanation,use,jlpt4,,1386460
+V1314,背中,せなか,noun,back of the body,use,jlpt4,,1472800
+V1315,世話,せわ,noun,to look after,use,jlpt4,,1374300
+V1316,線,せん,noun,line,use,jlpt4,,1391780
+V1317,戦争,せんそう,noun,war,know,jlpt4,,1390360
+V1318,先輩,せんぱい,noun,senior,use,jlpt4,,1388410
+V1319,ぜひ,ぜひ,adverb,without fail,use,jlpt4,,1374530
+V1320,全然,ぜんぜん,adverb,not entirely (used in a negative sentence),use,jlpt4,,1395620
+V1321,そう,そう,na-adjective,really,skip,jlpt4,N5 で教えた,1006610
+V1322,相談,そうだん,noun,to discuss,use,jlpt4,,1401210
+V1323,育てる,そだてる,verb,"to rear, to bring up",use,jlpt4,,1160570
+V1324,卒業,そつぎょう,noun,graduation,know,jlpt4,,1405890
+V1325,祖父,そふ,noun,grandfather,know,jlpt4,,1396840
+V1326,祖母,そぼ,noun,grandmother,know,jlpt4,,1396860
+V1327,それで,それで,conjunction,because of that,use,jlpt4,,1007000
+V1328,それに,それに,conjunction,moreover,use,jlpt4,,1007040
+V1329,それほど,それほど,adverb,to that extent,use,jlpt4,,1007060
+V1330,そろそろ,そろそろ,adverb,"gradually, soon",use,jlpt4,,1345605
+V1331,そんな,そんな,pre-noun adjectival,that sort of,use,jlpt4,,1007130
+V1332,そんなに,そんなに,adverb,"so much, like that",use,jlpt4,,2008740
+V1333,退院,たいいん,noun,to leave hospital,use,jlpt4,,1411300
+V1334,たいてい,たいてい,na-adjective,usually,use,jlpt4,,1414580
+V1335,台風,たいふう,noun,typhoon,know,jlpt4,,1596780
+V1336,倒れる,たおれる,verb,to break down,use,jlpt4,,1445790
+V1337,確か,たしか,na-adjective,definite,use,jlpt4,,1596930
+V1338,足す,たす,verb,to add a number,use,jlpt4,,1404700
+V1339,訪ねる,たずねる,verb,to visit,use,jlpt4,,1518070
+V1340,尋ねる,たずねる,verb,to ask,skip,jlpt4,訪ねる と同じ読み。聞く で足りる,1369940
+V1341,畳,たたみ,noun,Japanese straw mat,use,jlpt4,,1356750
+V1342,正しい,ただしい,i-adjective,correct,use,jlpt4,,1376600
+V1343,立てる,たてる,verb,to stand something up,use,jlpt4,,1551530
+V1344,建てる,たてる,verb,to build,use,jlpt4,,1257330
+V1345,例えば,たとえば,adverb,for example,use,jlpt4,,1556370
+V1346,棚,たな,noun,shelves,use,jlpt4,,1416700
+V1347,楽しみ,たのしみ,na-adjective,joy,use,jlpt4,,1207250
+V1348,楽しむ,たのしむ,verb,to enjoy oneself,use,jlpt4,,1207270
+V1349,たまに,たまに,adverb,occasionally,use,jlpt4,,1634500
+V1350,ため,ため,adverb,in order to,use,jlpt4,,1157080
+V1351,足りる,たりる,verb,to be enough,use,jlpt4,,1404740
+V1352,大学生,だいがくせい,noun,university student,use,jlpt4,,1413260
+V1353,大事,だいじ,na-adjective,"important, valuable, serious matter",use,jlpt4,,1413940
+V1354,だいたい,だいたい,adverb,generally,use,jlpt4,,1414470
+V1355,だいぶ,だいぶ,adverb,greatly,use,jlpt4,,1414920
+V1356,だから,だから,conjunction,"so, therefore",use,jlpt4,,1007310
+V1357,だめ,だめ,na-adjective,no good,use,jlpt4,,1409110
+V1358,男性,だんせい,noun,male,use,jlpt4,,1420160
+V1359,暖房,だんぼう,noun,heating,know,jlpt4,,1419860
+V1360,血,ち,noun,blood,use,jlpt4,,1255060
+V1361,力,ちから,noun,"strength, power",use,jlpt4,,1554820
+V1362,ちっとも,ちっとも,adverb,not at all (used with a negative verb),use,jlpt4,,1007560
+V1363,ちゃん,ちゃん,suffix,suffix for familiar female person,use,jlpt4,,1007660
+V1364,注意,ちゅうい,noun,caution,use,jlpt4,,1426530
+V1365,昼間,ひるま,adverb,"daytime,  during the day",use,jlpt4,,1581710
+V1366,中学校,ちゅうがっこう,noun,"junior high school, middle school",use,jlpt4,,1423650
+V1367,注射,ちゅうしゃ,noun,injection,know,jlpt4,,1426590
+V1368,駐車場,ちゅうしゃじょう,noun,parking lot,know,jlpt4,,1426920
+V1369,地理,ちり,noun,geography,know,jlpt4,,1421540
+V1370,捕まえる,つかまえる,verb,to seize,use,jlpt4,,1597780
+V1371,月,つき,noun,moon,use,jlpt4,,1255430
+V1372,付く,つく,verb,to be attached,use,jlpt4,,1495740
+V1373,漬ける,つける,verb,"to soak, to pickle",use,jlpt4,,1433680
+V1374,都合,つごう,noun,"circumstances, convenience",use,jlpt4,,1444980
+V1375,伝える,つたえる,verb,to report,use,jlpt4,,1441870
+V1376,包む,つつむ,verb,to wrap,use,jlpt4,,1584060
+V1377,続く,つづく,verb,to be continued,use,jlpt4,,1405790
+V1378,続ける,つづける,verb,to continue,use,jlpt4,,1405800
+V1379,妻,つま,noun,(humble) wife,know,jlpt4,,1294330
+V1380,つもり,つもり,noun,intention,skip,jlpt4,文法で教えた（N5 の G71 つもりです）,1382980
+V1381,釣る,つる,verb,to fish,use,jlpt4,,1434120
+V1382,連れる,つれる,verb,to lead,use,jlpt4,,1559290
+V1383,丁寧,ていねい,na-adjective,polite,use,jlpt4,,1427360
+V1384,適当,てきとう,na-adjective,suitability,use,jlpt4,,1437450
+V1385,手伝う,てつだう,verb,to assist,use,jlpt4,,1328190
+V1386,手袋,てぶくろ,noun,glove,use,jlpt4,,1328090
+V1387,寺,てら,noun,temple,skip,jlpt4,N5 で教えた（お寺）,1315240
+V1388,点,てん,noun,"point, dot",use,jlpt4,,1441390
+V1389,店員,てんいん,noun,shop assistant,skip,jlpt4,N5 で教えた,1440670
+V1390,天気予報,てんきよほう,noun,weather forecast,use,jlpt4,,1438770
+V1391,展覧会,てんらんかい,noun,exhibition,use,jlpt4,,1440660
+V1392,できるだけ,できるだけ,adverb,as much as possible,use,jlpt4,,1340460
+V1393,電灯,でんとう,noun,electric light,know,jlpt4,,1443660
+V1394,電報,でんぽう,noun,telegram,skip,jlpt4,古い,1443760
+V1395,都,と,noun,metropolitan,skip,jlpt4,東京都の と。町の教材では使わない,1621470
+V1396,とうとう,とうとう,adverb,"finally,  after all",use,jlpt4,,1449890
+V1397,遠く,とおく,adverb,distant,use,jlpt4,,1177820
+V1398,通る,とおる,verb,to go through,use,jlpt4,,1433030
+V1399,特に,とくに,adverb,"particularly, especially",use,jlpt4,,1454670
+V1400,特別,とくべつ,na-adjective,special,use,jlpt4,,1455280
+V1401,とこや,とこや,noun,barber,use,jlpt4,,1349410
+V1402,途中,とちゅう,adverb,on the way,use,jlpt4,,1582200
+V1403,特急,とっきゅう,noun,limited express train (faster than an express train),use,jlpt4,,1454750
+V1404,届ける,とどける,verb,to reach,use,jlpt4,,1457210
+V1405,泊まる,とまる,verb,to lodge at,use,jlpt4,,1474850
+V1406,止める,とめる,verb,to stop something,use,jlpt4,,1310670
+V1407,取り替える,とりかえる,verb,to exchange,use,jlpt4,,1326830
+V1408,道具,どうぐ,noun,"tool, means",use,jlpt4,,1454180
+V1409,動物園,どうぶつえん,noun,zoo,use,jlpt4,,1451490
+V1410,泥棒,どろぼう,noun,thief,know,jlpt4,,1599340
+V1411,どんどん,どんどん,adverb,more and more,use,jlpt4,,1009320
+V1412,直す,なおす,verb,"to fix, to repair",use,jlpt4,,1599390
+V1413,直る,なおる,verb,"to be fixed, to be repaired",use,jlpt4,,2846390
+V1414,治る,なおる,verb,"to be cured, to heal",use,jlpt4,,1599400
+V1415,なかなか,なかなか,na-adjective,considerably,use,jlpt4,,1599420
+V1416,泣く,なく,verb,to weep,use,jlpt4,,1229840
+V1417,なくなる,なくなる,verb,"to disappear, to get lost",use,jlpt4,,1529550
+V1418,亡くなる,なくなる,verb,to die,use,jlpt4,,1518540
+V1419,投げる,なげる,verb,to throw or cast away,use,jlpt4,,1447000
+V1420,なさる,なさる,verb,(respectful) to do,know,jlpt4,,1157090
+V1421,鳴る,なる,verb,to sound,use,jlpt4,,1532910
+V1422,なるべく,なるべく,adverb,as much as possible,use,jlpt4,,1375620
+V1423,なるほど,なるほど,interjection,now I understand,use,jlpt4,,1375820
+V1424,慣れる,なれる,verb,to grow accustomed to,use,jlpt4,,1212670
+V1425,におい,におい,noun,a smell,use,jlpt4,,1599760
+V1426,二階建て,にかいだて,noun,two storied,use,jlpt4,,1599800
+V1427,苦い,にがい,i-adjective,bitter,use,jlpt4,,1244310
+V1428,逃げる,にげる,verb,to escape,use,jlpt4,,1450330
+V1429,日記,にっき,noun,journal,use,jlpt4,,1463930
+V1430,入院,にゅういん,noun,to hospitalise,use,jlpt4,,1465720
+V1431,入学,にゅうがく,noun,to enter school or university,know,jlpt4,,1465850
+V1432,似る,にる,verb,to be similar,use,jlpt4,,1314600
+V1433,人形,にんぎょう,noun,"doll,  figure",use,jlpt4,,1367120
+V1434,盗む,ぬすむ,verb,to steal,use,jlpt4,,1448440
+V1435,塗る,ぬる,verb,"to paint, to plaster",use,jlpt4,,1444270
+V1436,ぬれる,ぬれる,verb,to get wet,use,jlpt4,,1467620
+V1437,ねだん,ねだん,noun,price,use,jlpt4,,1600160
+V1438,ねっしん,ねっしん,na-adjective,enthusiasm,use,jlpt4,,1467910
+V1439,熱,ねつ,noun,fever,use,jlpt4,,1467710
+V1440,寝坊,ねぼう,na-adjective,sleeping in late,use,jlpt4,,1360320
+V1441,眠い,ねむい,i-adjective,sleepy,use,jlpt4,,1529330
+V1442,眠る,ねむる,verb,to sleep,use,jlpt4,,1529390
+V1443,残る,のこる,verb,to remain,use,jlpt4,,1304510
+V1444,喉,のど,noun,throat,use,jlpt4,,1600280
+V1445,乗り換える,のりかえる,verb,to change between buses or trains,use,jlpt4,,1600470
+V1446,乗り物,のりもの,noun,vehicle,use,jlpt4,,1600530
+V1447,葉,は,noun,leaf,use,jlpt4,,1546550
+V1448,拝見,はいけん,noun,(humble) to look at,know,jlpt4,,1472270
+V1449,歯医者,はいしゃ,noun,dentist,use,jlpt4,,1313080
+V1450,運ぶ,はこぶ,verb,to transport,use,jlpt4,,1172660
+V1451,始める,はじめる,verb,to begin,use,jlpt4,,1307550
+V1452,はず,はず,auxiliary,it should be so,skip,jlpt4,文法で教える（〜はずです）,1476430
+V1453,恥ずかしい,はずかしい,i-adjective,embarrassed,use,jlpt4,,1421630
+V1454,はっきり,はっきり,adverb,clearly,use,jlpt4,,1010150
+V1455,発音,はつおん,noun,pronunciation,know,jlpt4,,1477170
+V1456,花見,はなみ,noun,cherry-blossom viewing,use,jlpt4,,1194660
+V1457,林,はやし,noun,"woods, forester",use,jlpt4,,1555440
+V1458,払う,はらう,verb,to pay,use,jlpt4,,1501620
+V1459,反対,はんたい,na-adjective,opposition,use,jlpt4,,1480670
+V1460,場合,ばあい,noun,situation,know,jlpt4,,1355810
+V1461,倍,ばい,noun,double,use,jlpt4,,1473230
+V1462,場所,ばしょ,noun,location,use,jlpt4,,1355850
+V1463,番組,ばんぐみ,noun,television or radio program,use,jlpt4,,1482340
+V1464,日,ひ,noun,"day,  sun",use,jlpt4,,1463770
+V1465,火,ひ,noun,fire,use,jlpt4,,1193610
+V1466,冷える,ひえる,verb,to grow cold,use,jlpt4,,1556630
+V1467,光,ひかり,noun,light,use,jlpt4,,1272780
+V1468,光る,ひかる,verb,"to shine, to glitter",use,jlpt4,,1272820
+V1469,引き出し,ひきだし,noun,"drawer, drawing out",use,jlpt4,,1601650
+V1470,引き出す,ひきだす,verb,to withdraw,use,jlpt4,,1601660
+V1471,ひげ,ひげ,noun,beard,use,jlpt4,,1601810
+V1472,飛行場,ひこうじょう,noun,airport,know,jlpt4,,1485520
+V1473,久しぶり,ひさしぶり,na-adjective,after a long time,use,jlpt4,,1227370
+V1474,非常に,ひじょうに,adverb,extremely,use,jlpt4,,1484930
+V1475,引っ越す,ひっこす,verb,to move house,use,jlpt4,,1169340
+V1476,必要,ひつよう,na-adjective,necessary,use,jlpt4,,1487660
+V1477,ひどい,ひどい,i-adjective,awful,use,jlpt4,,1602060
+V1478,開く,ひらく,verb,to open an event,use,jlpt4,,1202440
+V1479,昼休み,ひるやすみ,adverb,noon break,use,jlpt4,,1426290
+V1480,拾う,ひろう,verb,"to pick up, to gather",use,jlpt4,,1332570
+V1481,美術館,びじゅつかん,noun,art gallery,use,jlpt4,,1486460
+V1482,びっくり,びっくり,adverb,to be surprised,use,jlpt4,,1226360
+V1483,増える,ふえる,verb,to increase,use,jlpt4,,1602440
+V1484,深い,ふかい,i-adjective,deep,use,jlpt4,,1362640
+V1485,複雑,ふくざつ,na-adjective,"complexity, complication",use,jlpt4,,1501350
+V1486,復習,ふくしゅう,noun,revision,know,jlpt4,,1500800
+V1487,普通,ふつう,na-adjective,"usually,  or a train that stops at every station",use,jlpt4,,1497190
+V1488,太る,ふとる,verb,to become fat,use,jlpt4,,1408220
+V1489,布団,ふとん,noun,"Japanese bedding,  futon",use,jlpt4,,1496890
+V1490,舟,ふね,noun,ship,skip,jlpt4,N5 の 船 と同じ（ふね）,1602800
+V1491,不便,ふべん,na-adjective,inconvenience,use,jlpt4,,1494860
+V1492,踏む,ふむ,verb,to step on,use,jlpt4,,1450270
+V1493,降り出す,ふりだす,verb,to start to rain,use,jlpt4,,1282770
+V1494,部長,ぶちょう,noun,head of a section,know,jlpt4,,1499460
+V1495,ぶどう,ぶどう,noun,grapes,use,jlpt4,,1499230
+V1496,文化,ぶんか,noun,culture,use,jlpt4,,1505120
+V1497,文学,ぶんがく,noun,literature,know,jlpt4,,1505190
+V1498,文法,ぶんぽう,noun,grammar,know,jlpt4,,1505600
+V1499,変,へん,na-adjective,strange,use,jlpt4,,1510640
+V1500,返事,へんじ,noun,reply,use,jlpt4,,1512220
+V1501,別,べつ,noun,different,use,jlpt4,,1509430
+V1502,放送,ほうそう,noun,to broadcast,know,jlpt4,,1516750
+V1503,法律,ほうりつ,noun,law,know,jlpt4,,1517480
+V1504,星,ほし,noun,star,use,jlpt4,,1376310
+V1505,ほとんど,ほとんど,adverb,mostly,use,jlpt4,,1522050
+V1506,ほど,ほど,adverb,extent,use,jlpt4,,1436510
+V1507,ほめる,ほめる,verb,to praise,use,jlpt4,,1603550
+V1508,翻訳,ほんやく,noun,translation,know,jlpt4,,1523400
+V1509,貿易,ぼうえき,noun,trade,know,jlpt4,,1520120
+V1510,僕,ぼく,pronoun,I (used by males),know,jlpt4,,1521400
+V1511,参る,まいる,verb,"(humble) to go, to come",know,jlpt4,,1302070
+V1512,負ける,まける,verb,to lose,use,jlpt4,,1497980
+V1513,まじめ,まじめ,na-adjective,serious,use,jlpt4,,1364360
+V1514,まず,まず,adverb,first of all,use,jlpt4,,1387240
+V1515,または,または,conjunction,"or, otherwise",use,jlpt4,,1524990
+V1516,間違える,まちがえる,verb,to make a mistake,use,jlpt4,,1215330
+V1517,間に合う,まにあう,verb,to be in time for,use,jlpt4,,1215260
+V1518,周り,まわり,noun,surroundings,use,jlpt4,,1604290
+V1519,回る,まわる,verb,to go around,use,jlpt4,,1604300
+V1520,漫画,まんが,noun,comic,use,jlpt4,,1526920
+V1521,真ん中,まんなか,noun,middle,use,jlpt4,,1604350
+V1522,見える,みえる,verb,to be in sight,use,jlpt4,,1259140
+V1523,湖,みずうみ,noun,lake,use,jlpt4,,1267280
+V1524,味噌,みそ,noun,bean paste,use,jlpt4,,1527040
+V1525,見つかる,みつかる,verb,to be discovered,use,jlpt4,,1604550
+V1526,見つける,みつける,verb,to discover,use,jlpt4,,1604570
+V1527,港,みなと,noun,harbour,use,jlpt4,,1279990
+V1528,向かう,むかう,verb,to face,use,jlpt4,,1604800
+V1529,迎える,むかえる,verb,to go out to meet,use,jlpt4,,1253190
+V1530,昔,むかし,adverb,"olden days,  former",use,jlpt4,,1382370
+V1531,虫,むし,noun,insect,use,jlpt4,,1426680
+V1532,息子,むすこ,noun,(humble) son,know,jlpt4,,1404390
+V1533,娘,むすめ,noun,(humble) daughter,know,jlpt4,,1531190
+V1534,無理,むり,na-adjective,impossible,use,jlpt4,,1530970
+V1535,召し上がる,めしあがる,verb,(polite) to eat,know,jlpt4,,1346370
+V1536,珍しい,めずらしい,i-adjective,rare,use,jlpt4,,1431850
+V1537,申し上げる,もうしあげる,verb,"(humble) to say, to tell",know,jlpt4,,1362950
+V1538,申す,もうす,verb,"(humble) to be called, to say",know,jlpt4,,1363090
+V1539,もうすぐ,もうすぐ,adverb,soon,use,jlpt4,,2015610
+V1540,もし,もし,interjection,if,use,jlpt4,,2607730
+V1541,もちろん,もちろん,adverb,of course,use,jlpt4,,1535780
+V1542,最も,もっとも,adverb,extremely,use,jlpt4,,1293700
+V1543,戻る,もどる,verb,to turn back,use,jlpt4,,1535880
+V1544,もらう,もらう,verb,to receive,use,jlpt4,,1535910
+V1545,森,もり,noun,forest,use,jlpt4,,1362490
+V1546,焼く,やく,verb,"to bake, to grill",use,jlpt4,,1350600
+V1547,約束,やくそく,noun,promise,use,jlpt4,,1538130
+V1548,役に立つ,やくにたつ,verb,to be helpful,use,jlpt4,,1537980
+V1549,焼ける,やける,verb,"to burn, to be roasted",use,jlpt4,,1350610
+V1550,優しい,やさしい,i-adjective,kind,use,jlpt4,,1539040
+V1551,痩せる,やせる,verb,to become thin,use,jlpt4,,1605510
+V1552,やっと,やっと,adverb,at last,use,jlpt4,,1012800
+V1553,やっぱり,やっぱり,adverb,"as I thought, absolutely",use,jlpt4,,1012810
+V1554,やはり,やはり,adverb,"as I thought, absolutely",use,jlpt4,,2772770
+V1555,止む,やむ,verb,to stop,use,jlpt4,,1310640
+V1556,やめる,やめる,verb,to stop,use,jlpt4,,1310680
+V1557,柔らかい,やわらかい,i-adjective,soft,use,jlpt4,,1605630
+V1558,湯,ゆ,noun,hot water,use,jlpt4,,1448580
+V1559,輸出,ゆしゅつ,noun,to export,know,jlpt4,,1538820
+V1560,輸入,ゆにゅう,noun,to import,know,jlpt4,,1538870
+V1561,指,ゆび,noun,finger,use,jlpt4,,1309650
+V1562,指輪,ゆびわ,noun,finger ring,use,jlpt4,,1310050
+V1563,夢,ゆめ,noun,dream,use,jlpt4,,1529410
+V1564,揺れる,ゆれる,verb,"to shake, to sway",use,jlpt4,,1545710
+V1565,用,よう,noun,use,use,jlpt4,,1546200
+V1566,用意,ようい,noun,preparation,use,jlpt4,,1546220
+V1567,用事,ようじ,noun,things to do,use,jlpt4,,1546300
+V1568,汚れる,よごれる,verb,to get dirty,use,jlpt4,,1179005
+V1569,予習,よしゅう,noun,preparation for a lesson,know,jlpt4,,1543070
+V1570,予定,よてい,noun,arrangement,use,jlpt4,,1543240
+V1571,予約,よやく,noun,reservation,use,jlpt4,,1543750
+V1572,寄る,よる,verb,to visit,use,jlpt4,,1219680
+V1573,喜ぶ,よろこぶ,verb,to be delighted,use,jlpt4,,1218760
+V1574,よろしい,よろしい,i-adjective,"(respectful) OK, all right",use,jlpt4,,1224880
+V1575,理由,りゆう,noun,reason,know,jlpt4,,1550140
+V1576,両方,りょうほう,noun,both sides,use,jlpt4,,1554010
+V1577,旅館,りょかん,noun,Japanese hotel,use,jlpt4,,1553130
+V1578,利用,りよう,noun,utilization,use,jlpt4,,1549660
+V1579,留守,るす,noun,absence,use,jlpt4,,1552760
+V1580,冷房,れいぼう,noun,air conditioning,know,jlpt4,,1557290
+V1581,歴史,れきし,noun,history,use,jlpt4,,1558050
+V1582,連絡,れんらく,noun,contact,use,jlpt4,,1559900
+V1583,沸かす,わかす,verb,"to boil, to heat",use,jlpt4,,1501660
+V1584,別れる,わかれる,verb,to separate,use,jlpt4,,1606590
+V1585,沸く,わく,verb,"to boil,  to grow hot, to get excited",use,jlpt4,,1606680
+V1586,訳,わけ,noun,"meaning, reason",use,jlpt4,,1538330
+V1587,忘れ物,わすれもの,noun,lost article,use,jlpt4,,1519230
+V1588,笑う,わらう,verb,"to laugh, to smile",use,jlpt4,,1351360
+V1589,割合,わりあい,noun,"rate, ratio, percentage",know,jlpt4,,1606810
+V1590,割れる,われる,verb,to break,use,jlpt4,,1208020
+V1591,アクセサリー,アクセサリー,noun,accessory,know,jlpt4,,1015220
+V1592,アジア,アジア,noun,Asia,know,jlpt4,,1015840
+V1593,アナウンサー,アナウンサー,noun,announcer,know,jlpt4,,1017330
+V1594,アフリカ,アフリカ,noun,Africa,know,jlpt4,,1929050
+V1595,アメリカ,アメリカ,noun,America,know,jlpt4,,1149830
+V1596,アルコール,アルコール,noun,alcohol,know,jlpt4,,1019280
+V1597,アルバイト,アルバイト,noun,part-time job,know,jlpt4,,1019420
+V1598,エスカレーター,エスカレーター,noun,escalator,know,jlpt4,,1028580
+V1599,オートバイ,オートバイ,noun,motorcycle,know,jlpt4,,1032030
+V1600,カーテン,カーテン,noun,curtain,use,jlpt4,,1036290
+V1601,ガス,ガス,noun,petrol,know,jlpt4,,1040060
+V1602,ガソリン,ガソリン,noun,petrol,know,jlpt4,,1040250
+V1603,ガソリンスタンド,ガソリンスタンド,noun,petrol station,know,jlpt4,,1040260
+V1604,ガラス,ガラス,noun,a glass pane,use,jlpt4,,1040380
+V1605,ケーキ,ケーキ,noun,cake,use,jlpt4,,1047860
+V1606,コンサート,コンサート,noun,concert,use,jlpt4,,1051970
+V1607,コンピュータ,コンピュータ,noun,computer,know,jlpt4,,1053350
+V1608,サラダ,サラダ,noun,salad,use,jlpt4,,1057850
+V1609,サンダル,サンダル,noun,sandal,use,jlpt4,,1058480
+V1610,サンドイッチ,サンドイッチ,noun,sandwich,use,jlpt4,,1058580
+V1611,ジャム,ジャム,noun,jam,use,jlpt4,,1065680
+V1612,スクリーン,スクリーン,noun,screen,know,jlpt4,,1068550
+V1613,ステレオ,ステレオ,noun,stereo,skip,jlpt4,古い,1070650
+V1614,ステーキ,ステーキ,noun,steak,use,jlpt4,,1070280
+V1615,スーツ,スーツ,noun,suit,use,jlpt4,,1066680
+V1616,スーツケース,スーツケース,noun,suitcase,use,jlpt4,,1066690
+V1617,ソフト,ソフト,na-adjective,soft,know,jlpt4,,1075500
+V1618,タイプ,タイプ,noun,"type, style",skip,jlpt4,古い（タイプライター）,1075940
+V1619,チェック,チェック,noun,to check,know,jlpt4,,1077550
+V1620,テキスト,テキスト,noun,"text, text book",know,jlpt4,,1079290
+V1621,テニス,テニス,noun,tennis,use,jlpt4,,1080000
+V1622,ハンドバッグ,ハンドバッグ,noun,handbag,know,jlpt4,,1096770
+V1623,パソコン,パソコン,noun,personal computer,know,jlpt4,,1101570
+V1624,パート,パート,noun,part time,know,jlpt4,,1100810
+V1625,ビル,ビル,noun,building or bill,know,jlpt4,,1106010
+V1626,ピアノ,ピアノ,noun,piano,use,jlpt4,,1106400
+V1627,ファックス,ファックス,noun,fax,skip,jlpt4,古い,1108180
+V1628,プレゼント,プレゼント,noun,present,use,jlpt4,,1116840
+V1629,ベル,ベル,noun,bell,use,jlpt4,,1120010
+V1630,リポート,リポート,noun,report,know,jlpt4,,1145990
+V1631,レジ,レジ,noun,register,know,jlpt4,,1145130
+V1632,ワープロ,ワープロ,noun,word processor,skip,jlpt4,古い,1148520

@@ -1,0 +1,67 @@
+id,pattern,meaning_en,example_ja,example_en,source
+G101,〜ほうがいい（〜たほうがいい／〜ないほうがいい）,had better,早く 寝たほうがいいですよ。,You'd better go to bed early.,added
+G102,意向形（〜よう／〜おう）,let's (plain),一緒に 行こう。,Let's go together.,wikibooks:〜よう|〜おう
+G103,〜ようと思っています,be thinking of doing,来年、日本に 住もうと 思っています。,I'm thinking of living in Japan next year.,added
+G104,〜予定です,be scheduled to,九時に 出発する予定です。,We're scheduled to leave at 9.,added
+G105,〜ことにする,decide to,毎朝 歩くことにしました。,I decided to walk every morning.,wikibooks:〜ことにする
+G106,〜ことになる,it has been decided that,来月 引っ越すことになりました。,It's been decided that I'll move next month.,added
+G107,〜とき,when,子供のとき、よく 川で 泳ぎました。,"When I was a child, I often swam in the river.",added
+G108,〜ながら,while (doing two things),音楽を 聞きながら 歩きます。,I walk while listening to music.,wikibooks:〜ながら
+G109,〜ているあいだに,while (something else happens),寝ているあいだに 雪が 降りました。,It snowed while I was asleep.,"wikibooks:〜ているあいだに,〜"
+G110,〜までに,by (a time),五時までに 帰ります。,I'll be back by 5.,added
+G111,可能形（〜られる／〜える）,can (potential form),漢字が 少し 読めます。,I can read a little kanji.,added
+G112,〜ことができる,can (do),ここで 泳ぐことが できます。,You can swim here.,added
+G113,見える／聞こえる,can be seen / heard,山が 見えます。,I can see the mountain.,added
+G114,〜ようになる,come to (be able to),日本語が 話せるようになりました。,I've become able to speak Japanese.,added
+G115,〜ようにする,make a point of,毎日 野菜を 食べるようにしています。,I make a point of eating vegetables every day.,added
+G116,〜く／〜にする,make (something) ...,部屋を きれいにしました。,I made the room clean.,wikibooks:〜く/ 〜にする
+G117,あげる・くれる・もらう（物）,give / receive (things),友達が 本を くれました。,My friend gave me a book.,added
+G118,〜てあげる,do for someone,妹に 本を 読んであげました。,I read a book to my little sister.,wikibooks:〜てあげる
+G119,〜てくれる,someone does for me,友達が 駅まで 送ってくれました。,My friend took me to the station.,wikibooks:〜てくれる
+G120,〜てもらう,have someone do for me,医者に 見てもらいました。,I had the doctor look at me.,wikibooks:〜てもらう
+G121,〜てくれてありがとう,thank you for doing,手伝ってくれて ありがとう。,Thanks for helping.,wikibooks:〜てくれてありがとう
+G122,〜ていただけませんか,could you please,写真を 撮っていただけませんか。,Could you please take a photo?,wikibooks:〜ていただけませんか
+G123,〜てほしい,want someone to do,もっと ゆっくり 話してほしいです。,I want you to speak more slowly.,wikibooks:〜てほしい
+G124,〜てみる,try doing,この お茶を 飲んでみてください。,Please try this tea.,wikibooks:てみる
+G125,〜ておく,do in advance,切符を 買っておきます。,I'll buy the tickets in advance.,wikibooks:〜ておく
+G126,〜てある,has been done (and stays),窓が 開けてあります。,The window has been left open.,wikibooks:〜てある
+G127,〜てしまう,end up doing / finish,傘を 忘れてしまいました。,I went and forgot my umbrella.,wikibooks:〜てしまう
+G128,自動詞と他動詞（開く／開ける）,intransitive and transitive verbs,ドアが 開きました。ドアを 開けました。,The door opened. I opened the door.,added
+G129,〜ている（結果の状態）,state after a change,電気が ついています。,The light is on.,added
+G130,〜たら,if / when (conditional),駅に 着いたら、電話してください。,Call me when you get to the station.,wikibooks:〜たら
+G131,〜ば／〜れば,if,急げば、間に合います。,"If you hurry, you'll make it.",wikibooks:〜ば/〜れば
+G132,〜と（いつも そうなる）,whenever / if (then always),春に なると、花が 咲きます。,"When spring comes, the flowers bloom.",wikibooks:Dictionary form+と
+G133,〜なら,if (it's the case that),温泉に 行くなら、この 町が いいですよ。,"If you're going to a hot spring, this town is good.",wikibooks:なら
+G134,〜ても,even if,雨が 降っても、行きます。,"Even if it rains, I'll go.",wikibooks:〜ても
+G135,〜たらどうですか,why don't you,少し 休んだらどうですか。,Why don't you rest a little?,wikibooks:〜たらどうですか
+G136,〜ばよかった,I wish I had,もっと 早く 来ればよかった。,I wish I'd come earlier.,wikibooks:〜ばよかった
+G137,〜てよかった,I'm glad that,みんなに 会えてよかったです。,I'm glad I could meet everyone.,wikibooks:〜てよかった
+G138,〜といいです（ね）,I hope,あした 晴れるといいですね。,I hope it's sunny tomorrow.,wikibooks:〜といいです
+G139,〜なくてもいい,don't have to,靴を 脱がなくてもいいです。,You don't have to take off your shoes.,wikibooks:〜なくてもいい
+G140,〜なければならない,must,九時までに 着かなければなりません。,We must arrive by 9.,added
+G141,〜ないで（〜する）,without doing / don't,朝ご飯を 食べないで 出かけました。,I went out without eating breakfast.,wikibooks:〜ないで
+G142,〜なさい,do (an order),早く 寝なさい。,Go to bed early.,wikibooks:〜なさい
+G143,〜し、〜し,and also (listing reasons),安いし、おいしいし、この 店が 好きです。,"It's cheap and tasty, so I like this shop.",wikibooks:〜し
+G144,〜のに,even though,約束したのに、来ませんでした。,"Even though we promised, they didn't come.",wikibooks:のに
+G145,〜かもしれない,might,あしたは 雪が 降るかもしれません。,It might snow tomorrow.,wikibooks:〜かもしれない
+G146,〜はずです,should be (expected),バスは もうすぐ 来るはずです。,The bus should come soon.,wikibooks:〜はずです
+G147,〜そうです（様子）,looks like,この ケーキは おいしそうです。,This cake looks delicious.,wikibooks:そうです|〜そうです
+G148,〜そうです（伝聞）,I hear that,天気予報に よると、あしたは 雨だそうです。,"According to the forecast, it'll rain tomorrow.",added
+G149,〜ようです／〜みたい,it seems,誰も いないみたいです。,It seems nobody is here.,wikibooks:〜みたい
+G150,〜のような N／〜のように,like (a),雪のように 白い 花,a flower as white as snow,wikibooks:〜のような|〜のように
+G151,〜がる,(someone else) seems to want / feel,妹が 猫を ほしがっています。,My sister wants a cat.,wikibooks:〜がる
+G152,〜やすい／〜にくい,easy / hard to do,この 道は 歩きやすいです。,This road is easy to walk on.,wikibooks:〜やすい|〜にくい
+G153,〜かた（〜方）,how to do,この 字の 書き方を 教えてください。,Please teach me how to write this character.,added
+G154,〜という N,an N called,「かっぱ淵」という 村を 知っていますか。,Do you know a village called Kappa's Pond?,wikibooks:〜という〜
+G155,〜か（どうか）,whether,あした 来るか どうか わかりません。,I don't know whether they'll come tomorrow.,wikibooks:〜かどうか
+G156,疑問詞＋か（文の中の質問）,embedded questions,駅は どこか 教えてください。,Please tell me where the station is.,added
+G157,〜こと／〜の（名詞にする）,turning a verb into a noun,趣味は 写真を 撮ることです。,My hobby is taking photos.,added
+G158,〜しかない,only (with a negative),お金が 百円しか ありません。,I only have 100 yen.,wikibooks:しかない
+G159,数＋も,as many as,三時間も 待ちました。,I waited as long as three hours.,wikibooks:Number+も
+G160,期間＋に＋回数,times per (period),一週間に 二回 温泉に 入ります。,I go in the hot spring twice a week.,wikibooks:(period)に(frequency)
+G161,〜がほしい（ふつうの形）,want (plain),新しい 靴が ほしい。,I want new shoes.,wikibooks:〜がほしい
+G162,受け身（〜られる）,passive,先生に ほめられました。,I was praised by the teacher.,wikibooks:〜られる
+G163,使役（〜させる）,make / let (someone) do,子供に 野菜を 食べさせます。,I make the children eat vegetables.,wikibooks:〜させる
+G164,〜てすみません,sorry for doing,遅れて すみません。,Sorry I'm late.,wikibooks:〜てすみません
+G165,尊敬語（いらっしゃる・お〜になる）,respectful speech,先生は もう お帰りになりました。,The teacher has already gone home.,added
+G166,謙譲語（参る・お〜する）,humble speech,お荷物を お持ちします。,Let me carry your luggage.,added

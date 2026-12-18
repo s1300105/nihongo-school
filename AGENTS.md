@@ -23,17 +23,27 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 - キャラクターの動画 → [docs/キャラクター素材の受け渡し.md](docs/キャラクター素材の受け渡し.md)
 - 町の地図 → [tools/world/README.md](tools/world/README.md)、町の移動の動画 → [docs/町の移動の動画.md](docs/町の移動の動画.md)
 
-## 2. 分担（Claude Code と Codex）
+## 2. 分担（4 つのプロジェクト）
 
-| AI | 担当 | 持ち場 |
-|---|---|---|
-| **Claude Code** | 開発の本体：アプリ・データベース・教材・文書。`main` への取り込みと本番への反映 | 下の Codex の持ち場以外のすべて |
-| **Codex** | 3D の素材作り（町の地図、キャラクターの動画、町の移動の動画）と、Claude の大きな PR の点検 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/` |
+Claude Code と Codex に、プロジェクトを 2 つずつ作って分担します。各プロジェクトの説明と指示の文は [docs/AIプロジェクトの設定.md](docs/AIプロジェクトの設定.md) にあります。
 
-- 自分の持ち場でない所を変えたいときは、変えずに依頼を出す（`docs/依頼/`）。たとえば素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`）は Claude Code の持ち場。
-- `main` への取り込みと本番（データベース・Vercel）への反映は Claude Code だけがする。Codex は PR を出し、CI と点検が通ったら Claude Code が入れる。
-- ブランチの名前は `claude/…` と `codex/…`。
-- GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）は、RTX 3090 のあるデスクトップでする。それ以外はクラウドでよい。
+| プロジェクト | AI | 役割 | 持ち場（変えてよい所） | 場所 | ブランチ |
+|---|---|---|---|---|---|
+| **nihongo-app** | Claude Code | 開発・取りまとめ：アプリ、データベース、文書、世界観の番人。全員の PR の点検、`main` への取り込み、本番への反映、録音の作成 | ほかの 3 つの持ち場以外のすべて（`apps/web/src/`・`supabase/`・`worker/`・`docs/`・`AGENTS.md`・`.github/` など） | クラウド | `claude/app-…`（`claude/build-foundation` も） |
+| **nihongo-content** | Claude Code | 教材：町と場所の教材を書く・検査する。教えた語の点検 | `content/syllabus/`・`tools/syllabus/`・`docs/N5_シラバス.md`・`docs/教材の書き方.md`・`docs/教材の構成.md` | クラウド | `claude/content-…` |
+| **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
+| **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
+
+- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す（`docs/依頼/`）。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
+- **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** 教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
+- **点検の組み合わせ：**
+  - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる
+  - 素材の PR（nihongo-assets）→ nihongo-app が点検（世界観と重さ）して入れる
+  - nihongo-app の大きな PR → nihongo-review が点検
+  - Short の台本 → nihongo-app（または nihongo-content）が日本語と世界観を点検
+- **世界観の番人は nihongo-app。** `docs/世界観.md` を変えたいときは、どのプロジェクトも案の PR を出し、ユーザーが決める。
+- GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）はデスクトップで。それ以外はクラウドでよい。
+- 同じプロジェクトの中でいくつものチャットを同時に使ってもよい。そのときも、同じファイルを 2 つのチャットで同時に直さない。
 
 ## 3. いちばん大事な 2 つ
 
@@ -110,7 +120,7 @@ python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当て
 - 登場人物と町の事実は `docs/教材の書き方.md` と `docs/世界観.md` に合わせる。
 
 ### 素材（キャラクター・町・動画）
-- キャラクターの動画は、Codex が作って渡す（`docs/キャラクター素材の受け渡し.md`）。アプリの側で動画の中身を変えたり、別の形式に変換し直したりしない。`.riv` は直接いじらない。
+- キャラクターの動画は、nihongo-assets（Codex）が作って渡す（`docs/キャラクター素材の受け渡し.md`）。アプリの側で動画の中身を変えたり、別の形式に変換し直したりしない。`.riv` は直接いじらない。
 - 町の地図は `tools/world/` のスクリプトで作り直せるようにする（できた glb を手で直さない）。
 - 素材の名前は変えず、消さず、増やすだけ（`docs/世界観.md` の 6 節）。
 

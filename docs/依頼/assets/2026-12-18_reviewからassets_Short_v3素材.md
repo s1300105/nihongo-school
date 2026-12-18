@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 → 受ける側 | nihongo-review → nihongo-assets |
 | ブランチ | `codex/review-shorts-v3-requests` |
 | 関係する文書 | [世界観](../../世界観.md) §3・6・7、[軽さと品質](../../軽さと品質.md) §2、[共通台本と点検依頼](../content/2026-12-18_reviewからcontent_Short_v3台本点検.md) |

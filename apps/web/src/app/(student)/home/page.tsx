@@ -37,7 +37,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
-  const [{ g }, { data: league }, progress] = await Promise.all([loadGame(s), s.supabase.rpc("my_league"), loadPlaceProgress(s, "n5")]);
+  const [{ g }, { data: league }, progress, { data: gates }] = await Promise.all([
+    loadGame(s),
+    s.supabase.rpc("my_league"),
+    loadPlaceProgress(s, "n5"),
+    // the gates passed, for the journey's overview
+    s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
+  ]);
   const board = (league ?? []) as LeagueRow[];
   const me = board.find((r) => r.is_me);
   const tier = tierOf(g.league_tier);
@@ -80,6 +86,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           exitOpen={openAll || stops.every((x) => x.state === "done")}
           openAll={openAll}
           linkBase="/home?town="
+          passed={[...new Set((gates ?? []).map((x) => x.rank))]}
           arrive={arrive === "1"}
           meet={
             waiting && talk

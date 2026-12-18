@@ -147,7 +147,10 @@ export function JourneyMap({
   openAll = false,
   linkBase = "/home?town=",
   meet,
+  passed = [],
 }: {
+  /** The ranks whose gate the student has passed (the journey's overview). */
+  passed?: readonly string[];
   region: string;
   done?: number;
   kappa3d?: boolean;
@@ -1272,7 +1275,7 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} onClose={() => setOverview(false)} />
         ) : null}
 
         {leaving && region?.exit && !journey ? (

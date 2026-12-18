@@ -6,7 +6,7 @@
 # know:    words taught to be understood
 # grammar: grammar ids from grammar.csv
 # Checked by tools/syllabus/check_n5.py: every word, grammar point and kana appears once, grammar comes after
-# what it needs. An AI talk follows every third place of a town (and the town's last place).
+# what it needs. A scripted phone call follows every third place of a town (and the town's last place).
 
 == 1 | n5-pond | Kappa's Pond | かっぱ淵 | ひらがな・カタカナ、あいさつ、自己紹介、数字
 -- 1 | Kappa's hut | 河童の小屋で河童に会う | Say hello and say who you are

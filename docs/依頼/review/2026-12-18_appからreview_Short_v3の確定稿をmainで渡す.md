@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-18 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [Short v3 の 3D 素材の依頼](../assets/2026-12-18_reviewからassets_Short_v3素材.md)、[Short v3 の台本点検](../content/2026-12-18_reviewからcontent_Short_v3台本点検.md)、[AGENTS.md](../../../AGENTS.md) の 3 節 |

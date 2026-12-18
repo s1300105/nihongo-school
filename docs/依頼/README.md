@@ -25,7 +25,6 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-18 | content → review | [PR #113（町8の話し方）の点検](review/2026-12-18_contentからreview_PR113の点検.md) | 出した | — |
-| 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 作業中 | 2026-12-18 |
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -34,6 +33,7 @@
 |---|---|---|---|---|---|---|
 | 2026-12-18 | ユーザー → assets | [3D の素材作りを Codex に引き継ぐ](assets/2026-12-18_アニメーションからCodex_3D素材の引き継ぎ.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |
+| 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | content → review | [PR #93（教材の文書：電話の書き方と町8のくだけた話し方）の点検](review/2026-12-18_contentからreview_PR93の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#93](https://github.com/s1300105/nihongo-school/pull/93) |
 | 2026-12-18 | content → app | [世界観.md に「N5 の最後（8-8・8-9）はくだけた形も使う」と書き足す](app/2026-12-18_contentからapp_N5のくだけた話し方.md) | 済み | 2026-12-18 | 2026-12-18 | [#103](https://github.com/s1300105/nihongo-school/pull/103) |
 | 2026-12-18 | app → review | [Short v3 の確定稿と音声の時刻を main で渡し、PR #90 を閉じる](review/2026-12-18_appからreview_Short_v3の確定稿をmainで渡す.md) | 済み | 2026-12-18 | 2026-12-18 | [#106](https://github.com/s1300105/nihongo-school/pull/106) |

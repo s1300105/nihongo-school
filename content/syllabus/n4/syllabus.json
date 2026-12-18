@@ -1,0 +1,6858 @@
+{
+ "rank": "n4",
+ "places": [
+  {
+   "seq": 1,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 1,
+   "sceneEn": "The pier",
+   "sceneJa": "桟橋で一反木綿に会う",
+   "canDo": "Meet someone new and say what they are called",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1527",
+     "label": "港",
+     "reading": "みなと",
+     "tier": "use",
+     "meaning": "harbour",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1473",
+     "label": "久しぶり",
+     "reading": "ひさしぶり",
+     "tier": "use",
+     "meaning": "after a long time",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1261",
+     "label": "紹介",
+     "reading": "しょうかい",
+     "tier": "use",
+     "meaning": "introduction",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1003",
+     "label": "あいさつ",
+     "reading": "あいさつ",
+     "tier": "use",
+     "meaning": "greeting",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1054",
+     "label": "うん",
+     "reading": "うん",
+     "tier": "use",
+     "meaning": "(informal) yes",
+     "pos": "interjection"
+    },
+    {
+     "kind": "word",
+     "code": "V1536",
+     "label": "珍しい",
+     "reading": "めずらしい",
+     "tier": "use",
+     "meaning": "rare",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1099",
+     "label": "海岸",
+     "reading": "かいがん",
+     "tier": "use",
+     "meaning": "coast",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1147",
+     "label": "君",
+     "reading": "きみ",
+     "tier": "know",
+     "meaning": "(informal) You (used by men towards women)",
+     "pos": "pronoun"
+    },
+    {
+     "kind": "word",
+     "code": "V1170",
+     "label": "〜君",
+     "reading": "くん",
+     "tier": "know",
+     "meaning": "suffix for familiar young male",
+     "pos": "suffix"
+    },
+    {
+     "kind": "grammar",
+     "code": "G154",
+     "label": "〜という N",
+     "meaning": "an N called"
+    }
+   ]
+  },
+  {
+   "seq": 2,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 2,
+   "sceneEn": "The warehouse",
+   "sceneJa": "倉庫で荷物を数える",
+   "canDo": "Say who gave what to whom",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1068",
+     "label": "贈り物",
+     "reading": "おくりもの",
+     "tier": "use",
+     "meaning": "gift",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1628",
+     "label": "プレゼント",
+     "reading": "プレゼント",
+     "tier": "use",
+     "meaning": "present",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1544",
+     "label": "もらう",
+     "reading": "もらう",
+     "tier": "use",
+     "meaning": "to receive",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1168",
+     "label": "くれる",
+     "reading": "くれる",
+     "tier": "use",
+     "meaning": "to give (to me or someone in my group)",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1251",
+     "label": "品物",
+     "reading": "しなもの",
+     "tier": "use",
+     "meaning": "goods",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1069",
+     "label": "送る",
+     "reading": "おくる",
+     "tier": "use",
+     "meaning": "to send",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1404",
+     "label": "届ける",
+     "reading": "とどける",
+     "tier": "use",
+     "meaning": "to reach",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1509",
+     "label": "貿易",
+     "reading": "ぼうえき",
+     "tier": "know",
+     "meaning": "trade",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1559",
+     "label": "輸出",
+     "reading": "ゆしゅつ",
+     "tier": "know",
+     "meaning": "to export",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1560",
+     "label": "輸入",
+     "reading": "ゆにゅう",
+     "tier": "know",
+     "meaning": "to import",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G117",
+     "label": "あげる・くれる・もらう（物）",
+     "meaning": "give / receive (things)"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 3,
+   "sceneEn": "The sail loft",
+   "sceneJa": "帆布の店で布を選ぶ",
+   "canDo": "Say what you want in plain speech",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1376",
+     "label": "包む",
+     "reading": "つつむ",
+     "tier": "use",
+     "meaning": "to wrap",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1033",
+     "label": "糸",
+     "reading": "いと",
+     "tier": "use",
+     "meaning": "thread",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1158",
+     "label": "木綿",
+     "reading": "もめん",
+     "tier": "use",
+     "meaning": "cotton",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1143",
+     "label": "絹",
+     "reading": "きぬ",
+     "tier": "use",
+     "meaning": "silk",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1059",
+     "label": "選ぶ",
+     "reading": "えらぶ",
+     "tier": "use",
+     "meaning": "to choose",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1557",
+     "label": "柔らかい",
+     "reading": "やわらかい",
+     "tier": "use",
+     "meaning": "soft",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1110",
+     "label": "堅い",
+     "reading": "かたい",
+     "tier": "use",
+     "meaning": "hard",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1209",
+     "label": "細かい",
+     "reading": "こまかい",
+     "tier": "use",
+     "meaning": "small,  fine",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1195",
+     "label": "工場",
+     "reading": "こうじょう",
+     "tier": "use",
+     "meaning": "factory",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G161",
+     "label": "〜がほしい（ふつうの形）",
+     "meaning": "want (plain)"
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 4,
+   "sceneEn": "The cart road",
+   "sceneJa": "荷車で配りに行く",
+   "canDo": "Say what you will do for someone",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1450",
+     "label": "運ぶ",
+     "reading": "はこぶ",
+     "tier": "use",
+     "meaning": "to transport",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1385",
+     "label": "手伝う",
+     "reading": "てつだう",
+     "tier": "use",
+     "meaning": "to assist",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1027",
+     "label": "急ぐ",
+     "reading": "いそぐ",
+     "tier": "use",
+     "meaning": "to hurry",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1402",
+     "label": "途中",
+     "reading": "とちゅう",
+     "tier": "use",
+     "meaning": "on the way",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1281",
+     "label": "住所",
+     "reading": "じゅうしょ",
+     "tier": "use",
+     "meaning": "an address, a residence",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1230",
+     "label": "探す",
+     "reading": "さがす",
+     "tier": "use",
+     "meaning": "to look for",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1516",
+     "label": "間違える",
+     "reading": "まちがえる",
+     "tier": "use",
+     "meaning": "to make a mistake",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1055",
+     "label": "運転",
+     "reading": "うんてん",
+     "tier": "use",
+     "meaning": "to drive",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1056",
+     "label": "運転手",
+     "reading": "うんてんしゅ",
+     "tier": "use",
+     "meaning": "driver",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1197",
+     "label": "交通",
+     "reading": "こうつう",
+     "tier": "know",
+     "meaning": "traffic, transportation",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G118",
+     "label": "〜てあげる",
+     "meaning": "do for someone"
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 5,
+   "sceneEn": "The fish shed",
+   "sceneJa": "漁師の小屋で受け取る",
+   "canDo": "Say what someone did for you",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1164",
+     "label": "くださる",
+     "reading": "くださる",
+     "tier": "use",
+     "meaning": "(respectful) to give (to me or someone in my group)",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1029",
+     "label": "いただく",
+     "reading": "いただく",
+     "tier": "use",
+     "meaning": "(humble) to receive",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1233",
+     "label": "差し上げる",
+     "reading": "さしあげる",
+     "tier": "use",
+     "meaning": "(humble) to give (to someone)",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1381",
+     "label": "釣る",
+     "reading": "つる",
+     "tier": "use",
+     "meaning": "to fish",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1211",
+     "label": "米",
+     "reading": "こめ",
+     "tier": "use",
+     "meaning": "uncooked rice",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1524",
+     "label": "味噌",
+     "reading": "みそ",
+     "tier": "use",
+     "meaning": "bean paste",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1373",
+     "label": "漬ける",
+     "reading": "つける",
+     "tier": "use",
+     "meaning": "to soak, to pickle",
+     "pos": "verb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G119",
+     "label": "〜てくれる",
+     "meaning": "someone does for me"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 6,
+   "sceneEn": "The harbor office",
+   "sceneJa": "港の受付で頼む",
+   "canDo": "Say what you had someone do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1040",
+     "label": "受付",
+     "reading": "うけつけ",
+     "tier": "use",
+     "meaning": "receipt",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1582",
+     "label": "連絡",
+     "reading": "れんらく",
+     "tier": "use",
+     "meaning": "contact",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1269",
+     "label": "知らせる",
+     "reading": "しらせる",
+     "tier": "use",
+     "meaning": "to notify",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1500",
+     "label": "返事",
+     "reading": "へんじ",
+     "tier": "use",
+     "meaning": "reply",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1567",
+     "label": "用事",
+     "reading": "ようじ",
+     "tier": "use",
+     "meaning": "things to do",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1252",
+     "label": "しばらく",
+     "reading": "しばらく",
+     "tier": "use",
+     "meaning": "little while",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1579",
+     "label": "留守",
+     "reading": "るす",
+     "tier": "use",
+     "meaning": "absence",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1210",
+     "label": "込む",
+     "reading": "こむ",
+     "tier": "use",
+     "meaning": "to be crowded",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1279",
+     "label": "事務所",
+     "reading": "じむしょ",
+     "tier": "know",
+     "meaning": "office",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1100",
+     "label": "会議",
+     "reading": "かいぎ",
+     "tier": "know",
+     "meaning": "meeting",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1101",
+     "label": "会議室",
+     "reading": "かいぎしつ",
+     "tier": "know",
+     "meaning": "meeting room",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1256",
+     "label": "社長",
+     "reading": "しゃちょう",
+     "tier": "know",
+     "meaning": "company president",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G120",
+     "label": "〜てもらう",
+     "meaning": "have someone do for me"
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 7,
+   "sceneEn": "The sailing ship",
+   "sceneJa": "帆船で荷物を取り替える",
+   "canDo": "Thank someone for what they did",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1096",
+     "label": "お礼",
+     "reading": "おれい",
+     "tier": "use",
+     "meaning": "expression of gratitude",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1407",
+     "label": "取り替える",
+     "reading": "とりかえる",
+     "tier": "use",
+     "meaning": "to exchange",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1525",
+     "label": "見つかる",
+     "reading": "みつかる",
+     "tier": "use",
+     "meaning": "to be discovered",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1526",
+     "label": "見つける",
+     "reading": "みつける",
+     "tier": "use",
+     "meaning": "to discover",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1587",
+     "label": "忘れ物",
+     "reading": "わすれもの",
+     "tier": "use",
+     "meaning": "lost article",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1480",
+     "label": "拾う",
+     "reading": "ひろう",
+     "tier": "use",
+     "meaning": "to pick up, to gather",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1082",
+     "label": "落とす",
+     "reading": "おとす",
+     "tier": "use",
+     "meaning": "to drop",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1616",
+     "label": "スーツケース",
+     "reading": "スーツケース",
+     "tier": "use",
+     "meaning": "suitcase",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G121",
+     "label": "〜てくれてありがとう",
+     "meaning": "thank you for doing"
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 8,
+   "sceneEn": "The warehouse clock",
+   "sceneJa": "倉庫の時計の下で",
+   "canDo": "Say by when something must be done",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1517",
+     "label": "間に合う",
+     "reading": "まにあう",
+     "tier": "use",
+     "meaning": "to be in time for",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1070",
+     "label": "遅れる",
+     "reading": "おくれる",
+     "tier": "use",
+     "meaning": "to be late",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1330",
+     "label": "そろそろ",
+     "reading": "そろそろ",
+     "tier": "use",
+     "meaning": "gradually, soon",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1539",
+     "label": "もうすぐ",
+     "reading": "もうすぐ",
+     "tier": "use",
+     "meaning": "soon",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1234",
+     "label": "さっき",
+     "reading": "さっき",
+     "tier": "use",
+     "meaning": "some time ago",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1216",
+     "label": "今度",
+     "reading": "こんど",
+     "tier": "use",
+     "meaning": "now, next time",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1226",
+     "label": "最後",
+     "reading": "さいご",
+     "tier": "use",
+     "meaning": "last, end",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1227",
+     "label": "最初",
+     "reading": "さいしょ",
+     "tier": "use",
+     "meaning": "beginning, first",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1259",
+     "label": "出発",
+     "reading": "しゅっぱつ",
+     "tier": "use",
+     "meaning": "to depart",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1153",
+     "label": "急行",
+     "reading": "きゅうこう",
+     "tier": "use",
+     "meaning": "speedy,  express",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1403",
+     "label": "特急",
+     "reading": "とっきゅう",
+     "tier": "use",
+     "meaning": "limited express train (faster than an express train)",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1139",
+     "label": "汽車",
+     "reading": "きしゃ",
+     "tier": "know",
+     "meaning": "steam train",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1162",
+     "label": "空港",
+     "reading": "くうこう",
+     "tier": "know",
+     "meaning": "airport",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1472",
+     "label": "飛行場",
+     "reading": "ひこうじょう",
+     "tier": "know",
+     "meaning": "airport",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G110",
+     "label": "〜までに",
+     "meaning": "by (a time)"
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "town": 1,
+   "townJa": "港の倉庫街",
+   "townEn": "Harbor Town",
+   "map": "n4-harbor",
+   "number": 9,
+   "sceneEn": "The pier at noon",
+   "sceneJa": "昼の桟橋で伝言を伝える",
+   "canDo": "Pass on a message",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1375",
+     "label": "伝える",
+     "reading": "つたえる",
+     "tier": "use",
+     "meaning": "to report",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1573",
+     "label": "喜ぶ",
+     "reading": "よろこぶ",
+     "tier": "use",
+     "meaning": "to be delighted",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1053",
+     "label": "うれしい",
+     "reading": "うれしい",
+     "tier": "use",
+     "meaning": "glad",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1015",
+     "label": "安心",
+     "reading": "あんしん",
+     "tier": "use",
+     "meaning": "relief",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1088",
+     "label": "お土産",
+     "reading": "おみやげ",
+     "tier": "use",
+     "meaning": "souvenir",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1529",
+     "label": "迎える",
+     "reading": "むかえる",
+     "tier": "use",
+     "meaning": "to go out to meet",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1104",
+     "label": "帰り",
+     "reading": "かえり",
+     "tier": "use",
+     "meaning": "return",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1543",
+     "label": "戻る",
+     "reading": "もどる",
+     "tier": "use",
+     "meaning": "to turn back",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1273",
+     "label": "新聞社",
+     "reading": "しんぶんしゃ",
+     "tier": "know",
+     "meaning": "newspaper company",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G168",
+     "label": "〜と言っていました（伝言）",
+     "meaning": "said that (passing on a message)"
+    }
+   ]
+  },
+  {
+   "seq": 10,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 1,
+   "sceneEn": "The sandy beach",
+   "sceneJa": "砂浜で唐傘おばけに会う",
+   "canDo": "Say what you can see and hear",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1299",
+     "label": "砂",
+     "reading": "すな",
+     "tier": "use",
+     "meaning": "sand",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1522",
+     "label": "見える",
+     "reading": "みえる",
+     "tier": "use",
+     "meaning": "to be in sight",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1138",
+     "label": "聞こえる",
+     "reading": "きこえる",
+     "tier": "use",
+     "meaning": "to be heard",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1081",
+     "label": "音",
+     "reading": "おと",
+     "tier": "use",
+     "meaning": "sound, note",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1161",
+     "label": "空気",
+     "reading": "くうき",
+     "tier": "use",
+     "meaning": "air, atmosphere",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1178",
+     "label": "景色",
+     "reading": "けしき",
+     "tier": "use",
+     "meaning": "scene, landscape",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1397",
+     "label": "遠く",
+     "reading": "とおく",
+     "tier": "use",
+     "meaning": "distant",
+     "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G113",
+     "label": "見える／聞こえる",
+     "meaning": "can be seen / heard"
+    }
+   ]
+  },
+  {
+   "seq": 11,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 2,
+   "sceneEn": "The teahouse",
+   "sceneJa": "よしず張りの茶屋で注文する",
+   "canDo": "Say how food looks",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1010",
+     "label": "味",
+     "reading": "あじ",
+     "tier": "use",
+     "meaning": "flavour",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1050",
+     "label": "うまい",
+     "reading": "うまい",
+     "tier": "use",
+     "meaning": "delicious",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1427",
+     "label": "苦い",
+     "reading": "にがい",
+     "tier": "use",
+     "meaning": "bitter",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1425",
+     "label": "におい",
+     "reading": "におい",
+     "tier": "use",
+     "meaning": "a smell",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1605",
+     "label": "ケーキ",
+     "reading": "ケーキ",
+     "tier": "use",
+     "meaning": "cake",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1610",
+     "label": "サンドイッチ",
+     "reading": "サンドイッチ",
+     "tier": "use",
+     "meaning": "sandwich",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1608",
+     "label": "サラダ",
+     "reading": "サラダ",
+     "tier": "use",
+     "meaning": "salad",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1611",
+     "label": "ジャム",
+     "reading": "ジャム",
+     "tier": "use",
+     "meaning": "jam",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1614",
+     "label": "ステーキ",
+     "reading": "ステーキ",
+     "tier": "use",
+     "meaning": "steak",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G147",
+     "label": "〜そうです（様子）",
+     "meaning": "looks like"
+    }
+   ]
+  },
+  {
+   "seq": 12,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 3,
+   "sceneEn": "The shaved-ice flag",
+   "sceneJa": "かき氷の旗の下でうわさを聞く",
+   "canDo": "Pass on what you heard",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1043",
+     "label": "嘘",
+     "reading": "うそ",
+     "tier": "use",
+     "meaning": "a lie",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1085",
+     "label": "驚く",
+     "reading": "おどろく",
+     "tier": "use",
+     "meaning": "to be surprised",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1482",
+     "label": "びっくり",
+     "reading": "びっくり",
+     "tier": "use",
+     "meaning": "to be surprised",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1294",
+     "label": "すごい",
+     "reading": "すごい",
+     "tier": "use",
+     "meaning": "terrific",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1306",
+     "label": "ずいぶん",
+     "reading": "ずいぶん",
+     "tier": "use",
+     "meaning": "extremely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1474",
+     "label": "非常に",
+     "reading": "ひじょうに",
+     "tier": "use",
+     "meaning": "extremely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1225",
+     "label": "最近",
+     "reading": "さいきん",
+     "tier": "use",
+     "meaning": "latest, nowadays",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1208",
+     "label": "このごろ",
+     "reading": "このごろ",
+     "tier": "use",
+     "meaning": "these days, nowadays",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1502",
+     "label": "放送",
+     "reading": "ほうそう",
+     "tier": "know",
+     "meaning": "to broadcast",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1593",
+     "label": "アナウンサー",
+     "reading": "アナウンサー",
+     "tier": "know",
+     "meaning": "announcer",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G148",
+     "label": "〜そうです（伝聞）",
+     "meaning": "I hear that"
+    }
+   ]
+  },
+  {
+   "seq": 13,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 4,
+   "sceneEn": "The pine grove",
+   "sceneJa": "松林で人を見かける",
+   "canDo": "Say what something seems to be",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1457",
+     "label": "林",
+     "reading": "はやし",
+     "tier": "use",
+     "meaning": "woods, forester",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1545",
+     "label": "森",
+     "reading": "もり",
+     "tier": "use",
+     "meaning": "forest",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1163",
+     "label": "草",
+     "reading": "くさ",
+     "tier": "use",
+     "meaning": "grass",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1058",
+     "label": "枝",
+     "reading": "えだ",
+     "tier": "use",
+     "meaning": "branch,  twig",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1447",
+     "label": "葉",
+     "reading": "は",
+     "tier": "use",
+     "meaning": "leaf",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1531",
+     "label": "虫",
+     "reading": "むし",
+     "tier": "use",
+     "meaning": "insect",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1206",
+     "label": "小鳥",
+     "reading": "ことり",
+     "tier": "use",
+     "meaning": "small bird",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1172",
+     "label": "毛",
+     "reading": "け",
+     "tier": "use",
+     "meaning": "hair or fur",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1024",
+     "label": "石",
+     "reading": "いし",
+     "tier": "use",
+     "meaning": "stone",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G149",
+     "label": "〜ようです／〜みたい",
+     "meaning": "it seems"
+    }
+   ]
+  },
+  {
+   "seq": 14,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 5,
+   "sceneEn": "The shell beach",
+   "sceneJa": "貝がらの浜",
+   "canDo": "Say what something is like",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1111",
+     "label": "形",
+     "reading": "かたち",
+     "tier": "use",
+     "meaning": "shape",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1468",
+     "label": "光る",
+     "reading": "ひかる",
+     "tier": "use",
+     "meaning": "to shine, to glitter",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1467",
+     "label": "光",
+     "reading": "ひかり",
+     "tier": "use",
+     "meaning": "light",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1046",
+     "label": "美しい",
+     "reading": "うつくしい",
+     "tier": "use",
+     "meaning": "beautiful",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1432",
+     "label": "似る",
+     "reading": "にる",
+     "tier": "use",
+     "meaning": "to be similar",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1107",
+     "label": "鏡",
+     "reading": "かがみ",
+     "tier": "use",
+     "meaning": "mirror",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1167",
+     "label": "比べる",
+     "reading": "くらべる",
+     "tier": "use",
+     "meaning": "to compare",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1300",
+     "label": "すばらしい",
+     "reading": "すばらしい",
+     "tier": "use",
+     "meaning": "wonderful",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "grammar",
+     "code": "G150",
+     "label": "〜のような N／〜のように",
+     "meaning": "like (a)"
+    }
+   ]
+  },
+  {
+   "seq": 15,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 6,
+   "sceneEn": "The swimming place",
+   "sceneJa": "浮き輪で泳ぐ所",
+   "canDo": "Give two or three reasons",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1289",
+     "label": "水泳",
+     "reading": "すいえい",
+     "tier": "use",
+     "meaning": "swimming",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1094",
+     "label": "泳ぎ方",
+     "reading": "およぎかた",
+     "tier": "use",
+     "meaning": "way of swimming",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1009",
+     "label": "浅い",
+     "reading": "あさい",
+     "tier": "use",
+     "meaning": "shallow, superficial",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1484",
+     "label": "深い",
+     "reading": "ふかい",
+     "tier": "use",
+     "meaning": "deep",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1137",
+     "label": "危険",
+     "reading": "きけん",
+     "tier": "use",
+     "meaning": "danger",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1016",
+     "label": "安全",
+     "reading": "あんぜん",
+     "tier": "use",
+     "meaning": "safety",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1213",
+     "label": "怖い",
+     "reading": "こわい",
+     "tier": "use",
+     "meaning": "frightening",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1621",
+     "label": "テニス",
+     "reading": "テニス",
+     "tier": "use",
+     "meaning": "tennis",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G143",
+     "label": "〜し、〜し",
+     "meaning": "and also (listing reasons)"
+    }
+   ]
+  },
+  {
+   "seq": 16,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 7,
+   "sceneEn": "The lookout hut",
+   "sceneJa": "浜の見張り小屋",
+   "canDo": "Give advice",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1364",
+     "label": "注意",
+     "reading": "ちゅうい",
+     "tier": "use",
+     "meaning": "caution",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1439",
+     "label": "熱",
+     "reading": "ねつ",
+     "tier": "use",
+     "meaning": "fever",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1171",
+     "label": "具合",
+     "reading": "ぐあい",
+     "tier": "use",
+     "meaning": "condition, health",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1145",
+     "label": "気分",
+     "reading": "きぶん",
+     "tier": "use",
+     "meaning": "mood",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1441",
+     "label": "眠い",
+     "reading": "ねむい",
+     "tier": "use",
+     "meaning": "sleepy",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1177",
+     "label": "怪我",
+     "reading": "けが",
+     "tier": "use",
+     "meaning": "to injure",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1249",
+     "label": "しっかり",
+     "reading": "しっかり",
+     "tier": "use",
+     "meaning": "firmly, steadily",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1488",
+     "label": "太る",
+     "reading": "ふとる",
+     "tier": "use",
+     "meaning": "to become fat",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1551",
+     "label": "痩せる",
+     "reading": "やせる",
+     "tier": "use",
+     "meaning": "to become thin",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1444",
+     "label": "喉",
+     "reading": "のど",
+     "tier": "use",
+     "meaning": "throat",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1360",
+     "label": "血",
+     "reading": "ち",
+     "tier": "use",
+     "meaning": "blood",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1367",
+     "label": "注射",
+     "reading": "ちゅうしゃ",
+     "tier": "know",
+     "meaning": "injection",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1021",
+     "label": "医学",
+     "reading": "いがく",
+     "tier": "know",
+     "meaning": "medical science",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1596",
+     "label": "アルコール",
+     "reading": "アルコール",
+     "tier": "know",
+     "meaning": "alcohol",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G101",
+     "label": "〜ほうがいい（〜たほうがいい／〜ないほうがいい）",
+     "meaning": "had better"
+    }
+   ]
+  },
+  {
+   "seq": 17,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 8,
+   "sceneEn": "The teahouse bench",
+   "sceneJa": "茶屋の縁台で確かめる",
+   "canDo": "Ask whether something happened",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1337",
+     "label": "確か",
+     "reading": "たしか",
+     "tier": "use",
+     "meaning": "definite",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1270",
+     "label": "調べる",
+     "reading": "しらべる",
+     "tier": "use",
+     "meaning": "to investigate",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1342",
+     "label": "正しい",
+     "reading": "ただしい",
+     "tier": "use",
+     "meaning": "correct",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1023",
+     "label": "意見",
+     "reading": "いけん",
+     "tier": "use",
+     "meaning": "opinion",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1459",
+     "label": "反対",
+     "reading": "はんたい",
+     "tier": "use",
+     "meaning": "opposition",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1182",
+     "label": "喧嘩",
+     "reading": "けんか",
+     "tier": "use",
+     "meaning": "to quarrel",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1181",
+     "label": "けれど",
+     "reading": "けれど",
+     "tier": "use",
+     "meaning": "however",
+     "pos": "particle"
+    },
+    {
+     "kind": "word",
+     "code": "V1187",
+     "label": "原因",
+     "reading": "げんいん",
+     "tier": "know",
+     "meaning": "cause, source",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1132",
+     "label": "関係",
+     "reading": "かんけい",
+     "tier": "know",
+     "meaning": "relationship",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G155",
+     "label": "〜か（どうか）",
+     "meaning": "whether"
+    }
+   ]
+  },
+  {
+   "seq": 18,
+   "town": 2,
+   "townJa": "浜の茶屋",
+   "townEn": "Beach Teahouse",
+   "map": "n4-beach",
+   "number": 9,
+   "sceneEn": "The beach at evening",
+   "sceneJa": "夕方の浜で仲直り",
+   "canDo": "Ask who did what, inside a sentence",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1089",
+     "label": "思い出す",
+     "reading": "おもいだす",
+     "tier": "use",
+     "meaning": "to remember",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1204",
+     "label": "答",
+     "reading": "こたえ",
+     "tier": "use",
+     "meaning": "response",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1313",
+     "label": "説明",
+     "reading": "せつめい",
+     "tier": "use",
+     "meaning": "explanation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1586",
+     "label": "訳",
+     "reading": "わけ",
+     "tier": "use",
+     "meaning": "meaning, reason",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1588",
+     "label": "笑う",
+     "reading": "わらう",
+     "tier": "use",
+     "meaning": "to laugh, to smile",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1149",
+     "label": "気持ち",
+     "reading": "きもち",
+     "tier": "use",
+     "meaning": "feeling, mood",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1575",
+     "label": "理由",
+     "reading": "りゆう",
+     "tier": "know",
+     "meaning": "reason",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G156",
+     "label": "疑問詞＋か（文の中の質問）",
+     "meaning": "embedded questions"
+    }
+   ]
+  },
+  {
+   "seq": 19,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 1,
+   "sceneEn": "The wet stone lane",
+   "sceneJa": "夕立のあとの石畳",
+   "canDo": "Suggest doing something in plain speech",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1228",
+     "label": "坂",
+     "reading": "さか",
+     "tier": "use",
+     "meaning": "slope, hill",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1301",
+     "label": "滑る",
+     "reading": "すべる",
+     "tier": "use",
+     "meaning": "to slide, to slip",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1436",
+     "label": "ぬれる",
+     "reading": "ぬれる",
+     "tier": "use",
+     "meaning": "to get wet",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1128",
+     "label": "乾く",
+     "reading": "かわく",
+     "tier": "use",
+     "meaning": "to get dry",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1555",
+     "label": "止む",
+     "reading": "やむ",
+     "tier": "use",
+     "meaning": "to stop",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1493",
+     "label": "降り出す",
+     "reading": "ふりだす",
+     "tier": "use",
+     "meaning": "to start to rain",
+     "pos": "verb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G102",
+     "label": "意向形（〜よう／〜おう）",
+     "meaning": "let's (plain)"
+    }
+   ]
+  },
+  {
+   "seq": 20,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 2,
+   "sceneEn": "The mansion gate",
+   "sceneJa": "屋敷の門で座敷わらしに会う",
+   "canDo": "Say what you are thinking of doing",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1475",
+     "label": "引っ越す",
+     "reading": "ひっこす",
+     "tier": "use",
+     "meaning": "to move house",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1048",
+     "label": "移る",
+     "reading": "うつる",
+     "tier": "use",
+     "meaning": "to move house or transfer",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1131",
+     "label": "考える",
+     "reading": "かんがえる",
+     "tier": "use",
+     "meaning": "to consider",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1090",
+     "label": "思う",
+     "reading": "おもう",
+     "tier": "use",
+     "meaning": "to think, to feel",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1235",
+     "label": "寂しい",
+     "reading": "さびしい",
+     "tier": "use",
+     "meaning": "lonely",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1035",
+     "label": "田舎",
+     "reading": "いなか",
+     "tier": "use",
+     "meaning": "countryside",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1159",
+     "label": "近所",
+     "reading": "きんじょ",
+     "tier": "use",
+     "meaning": "neighbourhood",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1076",
+     "label": "お宅",
+     "reading": "おたく",
+     "tier": "use",
+     "meaning": "(polite) your house",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1584",
+     "label": "別れる",
+     "reading": "わかれる",
+     "tier": "use",
+     "meaning": "to separate",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1186",
+     "label": "下宿",
+     "reading": "げしゅく",
+     "tier": "know",
+     "meaning": "lodging",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G103",
+     "label": "〜ようと思っています",
+     "meaning": "be thinking of doing"
+    }
+   ]
+  },
+  {
+   "seq": 21,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 3,
+   "sceneEn": "The storehouse",
+   "sceneJa": "蔵で古い物を片付ける",
+   "canDo": "Say what changes and what you change",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1112",
+     "label": "片付ける",
+     "reading": "かたづける",
+     "tier": "use",
+     "meaning": "to tidy up",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1214",
+     "label": "壊す",
+     "reading": "こわす",
+     "tier": "use",
+     "meaning": "to break",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1215",
+     "label": "壊れる",
+     "reading": "こわれる",
+     "tier": "use",
+     "meaning": "to be broken",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1590",
+     "label": "割れる",
+     "reading": "われる",
+     "tier": "use",
+     "meaning": "to break",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1336",
+     "label": "倒れる",
+     "reading": "たおれる",
+     "tier": "use",
+     "meaning": "to break down",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1568",
+     "label": "汚れる",
+     "reading": "よごれる",
+     "tier": "use",
+     "meaning": "to get dirty",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1298",
+     "label": "捨てる",
+     "reading": "すてる",
+     "tier": "use",
+     "meaning": "to throw away",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1223",
+     "label": "ごみ",
+     "reading": "ごみ",
+     "tier": "use",
+     "meaning": "rubbish",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G128",
+     "label": "自動詞と他動詞（開く／開ける）",
+     "meaning": "intransitive and transitive verbs"
+    }
+   ]
+  },
+  {
+   "seq": 22,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 4,
+   "sceneEn": "The tatami room",
+   "sceneJa": "畳の部屋",
+   "canDo": "Say what has been put there and stays",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1341",
+     "label": "畳",
+     "reading": "たたみ",
+     "tier": "use",
+     "meaning": "Japanese straw mat",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1074",
+     "label": "押し入れ",
+     "reading": "おしいれ",
+     "tier": "use",
+     "meaning": "closet",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1489",
+     "label": "布団",
+     "reading": "ふとん",
+     "tier": "use",
+     "meaning": "Japanese bedding,  futon",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1346",
+     "label": "棚",
+     "reading": "たな",
+     "tier": "use",
+     "meaning": "shelves",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1469",
+     "label": "引き出し",
+     "reading": "ひきだし",
+     "tier": "use",
+     "meaning": "drawer, drawing out",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1108",
+     "label": "飾る",
+     "reading": "かざる",
+     "tier": "use",
+     "meaning": "to decorate",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1433",
+     "label": "人形",
+     "reading": "にんぎょう",
+     "tier": "use",
+     "meaning": "doll,  figure",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1004",
+     "label": "間",
+     "reading": "あいだ",
+     "tier": "use",
+     "meaning": "a space",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1359",
+     "label": "暖房",
+     "reading": "だんぼう",
+     "tier": "know",
+     "meaning": "heating",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1580",
+     "label": "冷房",
+     "reading": "れいぼう",
+     "tier": "know",
+     "meaning": "air conditioning",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G126",
+     "label": "〜てある",
+     "meaning": "has been done (and stays)"
+    }
+   ]
+  },
+  {
+   "seq": 23,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 5,
+   "sceneEn": "The veranda",
+   "sceneJa": "縁側で話す",
+   "canDo": "Say how something is after a change",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1372",
+     "label": "付く",
+     "reading": "つく",
+     "tier": "use",
+     "meaning": "to be attached",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1077",
+     "label": "落ちる",
+     "reading": "おちる",
+     "tier": "use",
+     "meaning": "to fall or drop",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1097",
+     "label": "折れる",
+     "reading": "おれる",
+     "tier": "use",
+     "meaning": "to break or be folded",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1095",
+     "label": "折る",
+     "reading": "おる",
+     "tier": "use",
+     "meaning": "to break or to fold",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1130",
+     "label": "変わる",
+     "reading": "かわる",
+     "tier": "use",
+     "meaning": "to change",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1105",
+     "label": "変える",
+     "reading": "かえる",
+     "tier": "use",
+     "meaning": "to change",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1443",
+     "label": "残る",
+     "reading": "のこる",
+     "tier": "use",
+     "meaning": "to remain",
+     "pos": "verb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G129",
+     "label": "〜ている（結果の状態）",
+     "meaning": "state after a change"
+    }
+   ]
+  },
+  {
+   "seq": 24,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 6,
+   "sceneEn": "The garden",
+   "sceneJa": "打ち水をする庭",
+   "canDo": "Say what you do when something happens",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1466",
+     "label": "冷える",
+     "reading": "ひえる",
+     "tier": "use",
+     "meaning": "to grow cold",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1558",
+     "label": "湯",
+     "reading": "ゆ",
+     "tier": "use",
+     "meaning": "hot water",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1583",
+     "label": "沸かす",
+     "reading": "わかす",
+     "tier": "use",
+     "meaning": "to boil, to heat",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1585",
+     "label": "沸く",
+     "reading": "わく",
+     "tier": "use",
+     "meaning": "to boil,  to grow hot, to get excited",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1293",
+     "label": "空く",
+     "reading": "すく",
+     "tier": "use",
+     "meaning": "to become empty",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1038",
+     "label": "植える",
+     "reading": "うえる",
+     "tier": "use",
+     "meaning": "to plant, to grow",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1323",
+     "label": "育てる",
+     "reading": "そだてる",
+     "tier": "use",
+     "meaning": "to rear, to bring up",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1406",
+     "label": "止める",
+     "reading": "とめる",
+     "tier": "use",
+     "meaning": "to stop something",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1451",
+     "label": "始める",
+     "reading": "はじめる",
+     "tier": "use",
+     "meaning": "to begin",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1290",
+     "label": "水道",
+     "reading": "すいどう",
+     "tier": "know",
+     "meaning": "water supply",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1601",
+     "label": "ガス",
+     "reading": "ガス",
+     "tier": "know",
+     "meaning": "petrol",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G107",
+     "label": "〜とき",
+     "meaning": "when"
+    }
+   ]
+  },
+  {
+   "seq": 25,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 7,
+   "sceneEn": "The family room",
+   "sceneJa": "家族の写真の部屋",
+   "canDo": "Say what happened while something else went on",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1530",
+     "label": "昔",
+     "reading": "むかし",
+     "tier": "use",
+     "meaning": "olden days,  former",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1093",
+     "label": "親",
+     "reading": "おや",
+     "tier": "use",
+     "meaning": "parents",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1188",
+     "label": "子",
+     "reading": "こ",
+     "tier": "use",
+     "meaning": "child",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1006",
+     "label": "あかちゃん",
+     "reading": "あかちゃん",
+     "tier": "use",
+     "meaning": "infant",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1022",
+     "label": "生きる",
+     "reading": "いきる",
+     "tier": "use",
+     "meaning": "to live",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1418",
+     "label": "亡くなる",
+     "reading": "なくなる",
+     "tier": "use",
+     "meaning": "to die",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1047",
+     "label": "写す",
+     "reading": "うつす",
+     "tier": "use",
+     "meaning": "to copy or photograph",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1325",
+     "label": "祖父",
+     "reading": "そふ",
+     "tier": "know",
+     "meaning": "grandfather",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1326",
+     "label": "祖母",
+     "reading": "そぼ",
+     "tier": "know",
+     "meaning": "grandmother",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1079",
+     "label": "夫",
+     "reading": "おっと",
+     "tier": "know",
+     "meaning": "husband",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1379",
+     "label": "妻",
+     "reading": "つま",
+     "tier": "know",
+     "meaning": "(humble) wife",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1532",
+     "label": "息子",
+     "reading": "むすこ",
+     "tier": "know",
+     "meaning": "(humble) son",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1533",
+     "label": "娘",
+     "reading": "むすめ",
+     "tier": "know",
+     "meaning": "(humble) daughter",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1116",
+     "label": "家内",
+     "reading": "かない",
+     "tier": "know",
+     "meaning": "housewife",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1220",
+     "label": "御主人",
+     "reading": "ごしゅじん",
+     "tier": "know",
+     "meaning": "(honorable) your husband",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1075",
+     "label": "お嬢さん",
+     "reading": "おじょうさん",
+     "tier": "know",
+     "meaning": "young lady",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G109",
+     "label": "〜ているあいだに",
+     "meaning": "while (something else happens)"
+    }
+   ]
+  },
+  {
+   "seq": 26,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 8,
+   "sceneEn": "The mosquito net",
+   "sceneJa": "蚊帳の部屋で決める",
+   "canDo": "Say what you decided",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1148",
+     "label": "決める",
+     "reading": "きめる",
+     "tier": "use",
+     "meaning": "to decide",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1146",
+     "label": "決まる",
+     "reading": "きまる",
+     "tier": "use",
+     "meaning": "to be decided",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1322",
+     "label": "相談",
+     "reading": "そうだん",
+     "tier": "use",
+     "meaning": "to discuss",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1266",
+     "label": "将来",
+     "reading": "しょうらい",
+     "tier": "use",
+     "meaning": "future, prospects",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1173",
+     "label": "計画",
+     "reading": "けいかく",
+     "tier": "use",
+     "meaning": "to plan",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1570",
+     "label": "予定",
+     "reading": "よてい",
+     "tier": "use",
+     "meaning": "arrangement",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1556",
+     "label": "やめる",
+     "reading": "やめる",
+     "tier": "use",
+     "meaning": "to stop",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1378",
+     "label": "続ける",
+     "reading": "つづける",
+     "tier": "use",
+     "meaning": "to continue",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1377",
+     "label": "続く",
+     "reading": "つづく",
+     "tier": "use",
+     "meaning": "to be continued",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1324",
+     "label": "卒業",
+     "reading": "そつぎょう",
+     "tier": "know",
+     "meaning": "graduation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1431",
+     "label": "入学",
+     "reading": "にゅうがく",
+     "tier": "know",
+     "meaning": "to enter school or university",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G105",
+     "label": "〜ことにする",
+     "meaning": "decide to"
+    }
+   ]
+  },
+  {
+   "seq": 27,
+   "town": 3,
+   "townJa": "古い屋敷町",
+   "townEn": "Old Mansion Lane",
+   "map": "n4-mansion",
+   "number": 9,
+   "sceneEn": "The mansion at night",
+   "sceneJa": "夜の屋敷で予定を話す",
+   "canDo": "Say what is planned and what has been decided",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1547",
+     "label": "約束",
+     "reading": "やくそく",
+     "tier": "use",
+     "meaning": "promise",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1237",
+     "label": "さ来週",
+     "reading": "さらいしゅう",
+     "tier": "use",
+     "meaning": "the week after next",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1236",
+     "label": "さ来月",
+     "reading": "さらいげつ",
+     "tier": "use",
+     "meaning": "the month after next",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1217",
+     "label": "今夜",
+     "reading": "こんや",
+     "tier": "use",
+     "meaning": "tonight",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1212",
+     "label": "これから",
+     "reading": "これから",
+     "tier": "use",
+     "meaning": "after this",
+     "pos": "expression"
+    },
+    {
+     "kind": "word",
+     "code": "V1285",
+     "label": "自由",
+     "reading": "じゆう",
+     "tier": "use",
+     "meaning": "freedom",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1303",
+     "label": "済む",
+     "reading": "すむ",
+     "tier": "use",
+     "meaning": "to finish",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1565",
+     "label": "用",
+     "reading": "よう",
+     "tier": "use",
+     "meaning": "use",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1277",
+     "label": "時代",
+     "reading": "じだい",
+     "tier": "know",
+     "meaning": "era",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1034",
+     "label": "以内",
+     "reading": "いない",
+     "tier": "know",
+     "meaning": "within",
+     "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G104",
+     "label": "〜予定です",
+     "meaning": "be scheduled to"
+    },
+    {
+     "kind": "grammar",
+     "code": "G106",
+     "label": "〜ことになる",
+     "meaning": "it has been decided that"
+    }
+   ]
+  },
+  {
+   "seq": 28,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 1,
+   "sceneEn": "The cape road",
+   "sceneJa": "岬の道でアマビエに会う",
+   "canDo": "Say what might happen",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1166",
+     "label": "雲",
+     "reading": "くも",
+     "tier": "use",
+     "meaning": "cloud",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1390",
+     "label": "天気予報",
+     "reading": "てんきよほう",
+     "tier": "use",
+     "meaning": "weather forecast",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1169",
+     "label": "暮れる",
+     "reading": "くれる",
+     "tier": "use",
+     "meaning": "to get dark, to come to an end",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1371",
+     "label": "月",
+     "reading": "つき",
+     "tier": "use",
+     "meaning": "moon",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1564",
+     "label": "揺れる",
+     "reading": "ゆれる",
+     "tier": "use",
+     "meaning": "to shake, to sway",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1140",
+     "label": "季節",
+     "reading": "きせつ",
+     "tier": "use",
+     "meaning": "season",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1335",
+     "label": "台風",
+     "reading": "たいふう",
+     "tier": "know",
+     "meaning": "typhoon",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1276",
+     "label": "地震",
+     "reading": "じしん",
+     "tier": "know",
+     "meaning": "earthquake",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G145",
+     "label": "〜かもしれない",
+     "meaning": "might"
+    }
+   ]
+  },
+  {
+   "seq": 29,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 2,
+   "sceneEn": "The lighthouse",
+   "sceneJa": "石の灯台",
+   "canDo": "Say what to do beforehand",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1284",
+     "label": "準備",
+     "reading": "じゅんび",
+     "tier": "use",
+     "meaning": "to prepare",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1566",
+     "label": "用意",
+     "reading": "ようい",
+     "tier": "use",
+     "meaning": "preparation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1248",
+     "label": "支度",
+     "reading": "したく",
+     "tier": "use",
+     "meaning": "to prepare",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1476",
+     "label": "必要",
+     "reading": "ひつよう",
+     "tier": "use",
+     "meaning": "necessary",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1351",
+     "label": "足りる",
+     "reading": "たりる",
+     "tier": "use",
+     "meaning": "to be enough",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1283",
+     "label": "十分",
+     "reading": "じゅうぶん",
+     "tier": "use",
+     "meaning": "enough",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1393",
+     "label": "電灯",
+     "reading": "でんとう",
+     "tier": "know",
+     "meaning": "electric light",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G125",
+     "label": "〜ておく",
+     "meaning": "do in advance"
+    }
+   ]
+  },
+  {
+   "seq": 30,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 3,
+   "sceneEn": "The fishing village",
+   "sceneJa": "岬の漁村",
+   "canDo": "Say what you will do if something happens",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1428",
+     "label": "逃げる",
+     "reading": "にげる",
+     "tier": "use",
+     "meaning": "to escape",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1465",
+     "label": "火",
+     "reading": "ひ",
+     "tier": "use",
+     "meaning": "fire",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1540",
+     "label": "もし",
+     "reading": "もし",
+     "tier": "use",
+     "meaning": "if",
+     "pos": "interjection"
+    },
+    {
+     "kind": "word",
+     "code": "V1483",
+     "label": "増える",
+     "reading": "ふえる",
+     "tier": "use",
+     "meaning": "to increase",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1202",
+     "label": "心",
+     "reading": "こころ",
+     "tier": "use",
+     "meaning": "core, heart",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1417",
+     "label": "なくなる",
+     "reading": "なくなる",
+     "tier": "use",
+     "meaning": "to disappear, to get lost",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1032",
+     "label": "一杯",
+     "reading": "いっぱい",
+     "tier": "use",
+     "meaning": "full",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1109",
+     "label": "火事",
+     "reading": "かじ",
+     "tier": "know",
+     "meaning": "fire",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1460",
+     "label": "場合",
+     "reading": "ばあい",
+     "tier": "know",
+     "meaning": "situation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1275",
+     "label": "事故",
+     "reading": "じこ",
+     "tier": "know",
+     "meaning": "accident",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G130",
+     "label": "〜たら",
+     "meaning": "if / when (conditional)"
+    }
+   ]
+  },
+  {
+   "seq": 31,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 4,
+   "sceneEn": "The net-drying yard",
+   "sceneJa": "網干し場",
+   "canDo": "Say \"if\" with ば",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1361",
+     "label": "力",
+     "reading": "ちから",
+     "tier": "use",
+     "meaning": "strength, power",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1419",
+     "label": "投げる",
+     "reading": "なげる",
+     "tier": "use",
+     "meaning": "to throw or cast away",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1045",
+     "label": "打つ",
+     "reading": "うつ",
+     "tier": "use",
+     "meaning": "to hit",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1232",
+     "label": "下げる",
+     "reading": "さげる",
+     "tier": "use",
+     "meaning": "to hang, to lower, to move back",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1008",
+     "label": "上がる",
+     "reading": "あがる",
+     "tier": "use",
+     "meaning": "to rise",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1231",
+     "label": "下がる",
+     "reading": "さがる",
+     "tier": "use",
+     "meaning": "to get down, to descend",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1343",
+     "label": "立てる",
+     "reading": "たてる",
+     "tier": "use",
+     "meaning": "to stand something up",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1589",
+     "label": "割合",
+     "reading": "わりあい",
+     "tier": "know",
+     "meaning": "rate, ratio, percentage",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1019",
+     "label": "以下",
+     "reading": "いか",
+     "tier": "know",
+     "meaning": "less than",
+     "pos": ""
+    },
+    {
+     "kind": "grammar",
+     "code": "G131",
+     "label": "〜ば／〜れば",
+     "meaning": "if"
+    }
+   ]
+  },
+  {
+   "seq": 32,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 5,
+   "sceneEn": "The boat shed",
+   "sceneJa": "舟小屋で道具を直す",
+   "canDo": "Say what always happens when you do something",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1408",
+     "label": "道具",
+     "reading": "どうぐ",
+     "tier": "use",
+     "meaning": "tool, means",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1412",
+     "label": "直す",
+     "reading": "なおす",
+     "tier": "use",
+     "meaning": "to fix, to repair",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1413",
+     "label": "直る",
+     "reading": "なおる",
+     "tier": "use",
+     "meaning": "to be fixed, to be repaired",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1203",
+     "label": "故障",
+     "reading": "こしょう",
+     "tier": "use",
+     "meaning": "to break-down",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1421",
+     "label": "鳴る",
+     "reading": "なる",
+     "tier": "use",
+     "meaning": "to sound",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1629",
+     "label": "ベル",
+     "reading": "ベル",
+     "tier": "use",
+     "meaning": "bell",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1042",
+     "label": "動く",
+     "reading": "うごく",
+     "tier": "use",
+     "meaning": "to move",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1160",
+     "label": "技術",
+     "reading": "ぎじゅつ",
+     "tier": "know",
+     "meaning": "art, technology, skill",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1192",
+     "label": "工業",
+     "reading": "こうぎょう",
+     "tier": "know",
+     "meaning": "the manufacturing industry",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G132",
+     "label": "〜と（いつも そうなる）",
+     "meaning": "whenever / if (then always)"
+    }
+   ]
+  },
+  {
+   "seq": 33,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 6,
+   "sceneEn": "The lookout",
+   "sceneJa": "見張り台",
+   "canDo": "Say \"if that's so\"",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1576",
+     "label": "両方",
+     "reading": "りょうほう",
+     "tier": "use",
+     "meaning": "both sides",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1501",
+     "label": "別",
+     "reading": "べつ",
+     "tier": "use",
+     "meaning": "different",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1515",
+     "label": "または",
+     "reading": "または",
+     "tier": "use",
+     "meaning": "or, otherwise",
+     "pos": "conjunction"
+    },
+    {
+     "kind": "word",
+     "code": "V1129",
+     "label": "代わり",
+     "reading": "かわり",
+     "tier": "use",
+     "meaning": "substitute, alternate",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1374",
+     "label": "都合",
+     "reading": "つごう",
+     "tier": "use",
+     "meaning": "circumstances, convenience",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1534",
+     "label": "無理",
+     "reading": "むり",
+     "tier": "use",
+     "meaning": "impossible",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1357",
+     "label": "だめ",
+     "reading": "だめ",
+     "tier": "use",
+     "meaning": "no good",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1265",
+     "label": "承知",
+     "reading": "しょうち",
+     "tier": "know",
+     "meaning": "to consent",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G133",
+     "label": "〜なら",
+     "meaning": "if (it's the case that)"
+    }
+   ]
+  },
+  {
+   "seq": 34,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 7,
+   "sceneEn": "The cape shrine",
+   "sceneJa": "岬の祠で祈る",
+   "canDo": "Say \"even if\"",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1036",
+     "label": "祈る",
+     "reading": "いのる",
+     "tier": "use",
+     "meaning": "to pray",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1272",
+     "label": "心配",
+     "reading": "しんぱい",
+     "tier": "use",
+     "meaning": "to worry",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1180",
+     "label": "決して",
+     "reading": "けっして",
+     "tier": "use",
+     "meaning": "never",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1142",
+     "label": "きっと",
+     "reading": "きっと",
+     "tier": "use",
+     "meaning": "surely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1118",
+     "label": "必ず",
+     "reading": "かならず",
+     "tier": "use",
+     "meaning": "certainly, necessarily",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1353",
+     "label": "大事",
+     "reading": "だいじ",
+     "tier": "use",
+     "meaning": "important, valuable, serious matter",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1155",
+     "label": "教会",
+     "reading": "きょうかい",
+     "tier": "know",
+     "meaning": "church",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G134",
+     "label": "〜ても",
+     "meaning": "even if"
+    }
+   ]
+  },
+  {
+   "seq": 35,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 8,
+   "sceneEn": "The storm shelter",
+   "sceneJa": "嵐の前の小屋",
+   "canDo": "Say what you must do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1121",
+     "label": "壁",
+     "reading": "かべ",
+     "tier": "use",
+     "meaning": "wall",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1604",
+     "label": "ガラス",
+     "reading": "ガラス",
+     "tier": "use",
+     "meaning": "a glass pane",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1600",
+     "label": "カーテン",
+     "reading": "カーテン",
+     "tier": "use",
+     "meaning": "curtain",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1098",
+     "label": "終わり",
+     "reading": "おわり",
+     "tier": "use",
+     "meaning": "the end",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1477",
+     "label": "ひどい",
+     "reading": "ひどい",
+     "tier": "use",
+     "meaning": "awful",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1388",
+     "label": "点",
+     "reading": "てん",
+     "tier": "use",
+     "meaning": "point, dot",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1519",
+     "label": "回る",
+     "reading": "まわる",
+     "tier": "use",
+     "meaning": "to go around",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1141",
+     "label": "規則",
+     "reading": "きそく",
+     "tier": "know",
+     "meaning": "regulations",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G140",
+     "label": "〜なければならない",
+     "meaning": "must"
+    }
+   ]
+  },
+  {
+   "seq": 36,
+   "town": 4,
+   "townJa": "灯台の岬",
+   "townEn": "Lighthouse Cape",
+   "map": "n4-cape",
+   "number": 9,
+   "sceneEn": "After the storm",
+   "sceneJa": "嵐のあとの岬",
+   "canDo": "Say what you don't have to do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1396",
+     "label": "とうとう",
+     "reading": "とうとう",
+     "tier": "use",
+     "meaning": "finally,  after all",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1552",
+     "label": "やっと",
+     "reading": "やっと",
+     "tier": "use",
+     "meaning": "at last",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1296",
+     "label": "すっかり",
+     "reading": "すっかり",
+     "tier": "use",
+     "meaning": "completely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1241",
+     "label": "残念",
+     "reading": "ざんねん",
+     "tier": "use",
+     "meaning": "disappointment",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1355",
+     "label": "だいぶ",
+     "reading": "だいぶ",
+     "tier": "use",
+     "meaning": "greatly",
+     "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G139",
+     "label": "〜なくてもいい",
+     "meaning": "don't have to"
+    }
+   ]
+  },
+  {
+   "seq": 37,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 1,
+   "sceneEn": "The ferry",
+   "sceneJa": "渡し舟で島へ",
+   "canDo": "Try doing something",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1253",
+     "label": "島",
+     "reading": "しま",
+     "tier": "use",
+     "meaning": "island",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1528",
+     "label": "向かう",
+     "reading": "むかう",
+     "tier": "use",
+     "meaning": "to face",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1295",
+     "label": "進む",
+     "reading": "すすむ",
+     "tier": "use",
+     "meaning": "to make progress",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1445",
+     "label": "乗り換える",
+     "reading": "のりかえる",
+     "tier": "use",
+     "meaning": "to change between buses or trains",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1446",
+     "label": "乗り物",
+     "reading": "のりもの",
+     "tier": "use",
+     "meaning": "vehicle",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1599",
+     "label": "オートバイ",
+     "reading": "オートバイ",
+     "tier": "know",
+     "meaning": "motorcycle",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G124",
+     "label": "〜てみる",
+     "meaning": "try doing"
+    }
+   ]
+  },
+  {
+   "seq": 38,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 2,
+   "sceneEn": "The little port",
+   "sceneJa": "島の港で人魚に会う",
+   "canDo": "Say what you can and can't do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1424",
+     "label": "慣れる",
+     "reading": "なれる",
+     "tier": "use",
+     "meaning": "to grow accustomed to",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1392",
+     "label": "できるだけ",
+     "reading": "できるだけ",
+     "tier": "use",
+     "meaning": "as much as possible",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1422",
+     "label": "なるべく",
+     "reading": "なるべく",
+     "tier": "use",
+     "meaning": "as much as possible",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1314",
+     "label": "背中",
+     "reading": "せなか",
+     "tier": "use",
+     "meaning": "back of the body",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1049",
+     "label": "腕",
+     "reading": "うで",
+     "tier": "use",
+     "meaning": "arm",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1561",
+     "label": "指",
+     "reading": "ゆび",
+     "tier": "use",
+     "meaning": "finger",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1165",
+     "label": "首",
+     "reading": "くび",
+     "tier": "use",
+     "meaning": "neck",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1510",
+     "label": "僕",
+     "reading": "ぼく",
+     "tier": "know",
+     "meaning": "I (used by males)",
+     "pos": "pronoun"
+    },
+    {
+     "kind": "word",
+     "code": "V1127",
+     "label": "彼ら",
+     "reading": "かれら",
+     "tier": "know",
+     "meaning": "they",
+     "pos": "pronoun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G111",
+     "label": "可能形（〜られる／〜える）",
+     "meaning": "can (potential form)"
+    }
+   ]
+  },
+  {
+   "seq": 39,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 3,
+   "sceneEn": "The stone steps",
+   "sceneJa": "石段の坂道",
+   "canDo": "Say what is easy or hard to do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1152",
+     "label": "急",
+     "reading": "きゅう",
+     "tier": "use",
+     "meaning": "urgent,  steep",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1492",
+     "label": "踏む",
+     "reading": "ふむ",
+     "tier": "use",
+     "meaning": "to step on",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1398",
+     "label": "通る",
+     "reading": "とおる",
+     "tier": "use",
+     "meaning": "to go through",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1302",
+     "label": "隅",
+     "reading": "すみ",
+     "tier": "use",
+     "meaning": "corner, nook",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1521",
+     "label": "真ん中",
+     "reading": "まんなか",
+     "tier": "use",
+     "meaning": "middle",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1518",
+     "label": "周り",
+     "reading": "まわり",
+     "tier": "use",
+     "meaning": "surroundings",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1368",
+     "label": "駐車場",
+     "reading": "ちゅうしゃじょう",
+     "tier": "know",
+     "meaning": "parking lot",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1625",
+     "label": "ビル",
+     "reading": "ビル",
+     "tier": "know",
+     "meaning": "building or bill",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1598",
+     "label": "エスカレーター",
+     "reading": "エスカレーター",
+     "tier": "know",
+     "meaning": "escalator",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G152",
+     "label": "〜やすい／〜にくい",
+     "meaning": "easy / hard to do"
+    }
+   ]
+  },
+  {
+   "seq": 40,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 4,
+   "sceneEn": "The tangerine terraces",
+   "sceneJa": "段々畑のみかん",
+   "canDo": "Do two things at once",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1495",
+     "label": "ぶどう",
+     "reading": "ぶどう",
+     "tier": "use",
+     "meaning": "grapes",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1464",
+     "label": "日",
+     "reading": "ひ",
+     "tier": "use",
+     "meaning": "day,  sun",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1365",
+     "label": "昼間",
+     "reading": "ひるま",
+     "tier": "use",
+     "meaning": "daytime,  during the day",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1307",
+     "label": "生活",
+     "reading": "せいかつ",
+     "tier": "use",
+     "meaning": "to live",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1057",
+     "label": "運動",
+     "reading": "うんどう",
+     "tier": "use",
+     "meaning": "to exercise",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1005",
+     "label": "合う",
+     "reading": "あう",
+     "tier": "use",
+     "meaning": "to match",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1134",
+     "label": "簡単",
+     "reading": "かんたん",
+     "tier": "use",
+     "meaning": "simple",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "grammar",
+     "code": "G108",
+     "label": "〜ながら",
+     "meaning": "while (doing two things)"
+    }
+   ]
+  },
+  {
+   "seq": 41,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 5,
+   "sceneEn": "The crossroads",
+   "sceneJa": "島の辻で道を聞く",
+   "canDo": "Explain how to do something and how to get there",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1018",
+     "label": "案内",
+     "reading": "あんない",
+     "tier": "use",
+     "meaning": "to guide",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1462",
+     "label": "場所",
+     "reading": "ばしょ",
+     "tier": "use",
+     "meaning": "location",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1316",
+     "label": "線",
+     "reading": "せん",
+     "tier": "use",
+     "meaning": "line",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1092",
+     "label": "表",
+     "reading": "おもて",
+     "tier": "use",
+     "meaning": "the front",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1051",
+     "label": "裏",
+     "reading": "うら",
+     "tier": "use",
+     "meaning": "reverse side",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1426",
+     "label": "二階建て",
+     "reading": "にかいだて",
+     "tier": "use",
+     "meaning": "two storied",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1067",
+     "label": "屋上",
+     "reading": "おくじょう",
+     "tier": "use",
+     "meaning": "rooftop",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1369",
+     "label": "地理",
+     "reading": "ちり",
+     "tier": "know",
+     "meaning": "geography",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1242",
+     "label": "市",
+     "reading": "し",
+     "tier": "know",
+     "meaning": "city",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1254",
+     "label": "市民",
+     "reading": "しみん",
+     "tier": "know",
+     "meaning": "citizen",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1287",
+     "label": "人口",
+     "reading": "じんこう",
+     "tier": "know",
+     "meaning": "population",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G153",
+     "label": "〜かた（〜方）",
+     "meaning": "how to do"
+    }
+   ]
+  },
+  {
+   "seq": 42,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 6,
+   "sceneEn": "The island school",
+   "sceneJa": "島の小学校",
+   "canDo": "Say what you have come to be able to do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1262",
+     "label": "小学校",
+     "reading": "しょうがっこう",
+     "tier": "use",
+     "meaning": "elementary school",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1366",
+     "label": "中学校",
+     "reading": "ちゅうがっこう",
+     "tier": "use",
+     "meaning": "junior high school, middle school",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1193",
+     "label": "高校",
+     "reading": "こうこう",
+     "tier": "use",
+     "meaning": "high school",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1194",
+     "label": "高校生",
+     "reading": "こうこうせい",
+     "tier": "use",
+     "meaning": "high school student",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1352",
+     "label": "大学生",
+     "reading": "だいがくせい",
+     "tier": "use",
+     "meaning": "university student",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1318",
+     "label": "先輩",
+     "reading": "せんぱい",
+     "tier": "use",
+     "meaning": "senior",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1274",
+     "label": "字",
+     "reading": "じ",
+     "tier": "use",
+     "meaning": "character",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1520",
+     "label": "漫画",
+     "reading": "まんが",
+     "tier": "use",
+     "meaning": "comic",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1196",
+     "label": "校長",
+     "reading": "こうちょう",
+     "tier": "know",
+     "meaning": "headmaster",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1199",
+     "label": "講堂",
+     "reading": "こうどう",
+     "tier": "know",
+     "meaning": "auditorium",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1246",
+     "label": "試験",
+     "reading": "しけん",
+     "tier": "know",
+     "meaning": "examination",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1569",
+     "label": "予習",
+     "reading": "よしゅう",
+     "tier": "know",
+     "meaning": "preparation for a lesson",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1486",
+     "label": "復習",
+     "reading": "ふくしゅう",
+     "tier": "know",
+     "meaning": "revision",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1154",
+     "label": "教育",
+     "reading": "きょういく",
+     "tier": "know",
+     "meaning": "education",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G114",
+     "label": "〜ようになる",
+     "meaning": "come to (be able to)"
+    }
+   ]
+  },
+  {
+   "seq": 43,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 7,
+   "sceneEn": "The island shop",
+   "sceneJa": "島の店",
+   "canDo": "Say what you can do with ことができる",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1052",
+     "label": "売り場",
+     "reading": "うりば",
+     "tier": "use",
+     "meaning": "place where things are sold",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1437",
+     "label": "ねだん",
+     "reading": "ねだん",
+     "tier": "use",
+     "meaning": "price",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1458",
+     "label": "払う",
+     "reading": "はらう",
+     "tier": "use",
+     "meaning": "to pay",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1080",
+     "label": "おつり",
+     "reading": "おつり",
+     "tier": "use",
+     "meaning": "change from purchase,  balance",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1461",
+     "label": "倍",
+     "reading": "ばい",
+     "tier": "use",
+     "meaning": "double",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1338",
+     "label": "足す",
+     "reading": "たす",
+     "tier": "use",
+     "meaning": "to add a number",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1066",
+     "label": "億",
+     "reading": "おく",
+     "tier": "use",
+     "meaning": "one hundred million",
+     "pos": "numeric"
+    },
+    {
+     "kind": "word",
+     "code": "V1631",
+     "label": "レジ",
+     "reading": "レジ",
+     "tier": "know",
+     "meaning": "register",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G112",
+     "label": "〜ことができる",
+     "meaning": "can (do)"
+    }
+   ]
+  },
+  {
+   "seq": 44,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 8,
+   "sceneEn": "The hilltop",
+   "sceneJa": "見晴らしの丘",
+   "canDo": "Say what you make a point of doing",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1257",
+     "label": "習慣",
+     "reading": "しゅうかん",
+     "tier": "use",
+     "meaning": "custom, manners",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1334",
+     "label": "たいてい",
+     "reading": "たいてい",
+     "tier": "use",
+     "meaning": "usually",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1349",
+     "label": "たまに",
+     "reading": "たまに",
+     "tier": "use",
+     "meaning": "occasionally",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1354",
+     "label": "だいたい",
+     "reading": "だいたい",
+     "tier": "use",
+     "meaning": "generally",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1487",
+     "label": "普通",
+     "reading": "ふつう",
+     "tier": "use",
+     "meaning": "usually,  or a train that stops at every station",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1291",
+     "label": "数学",
+     "reading": "すうがく",
+     "tier": "know",
+     "meaning": "mathematics, arithmetic",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1106",
+     "label": "科学",
+     "reading": "かがく",
+     "tier": "know",
+     "meaning": "science",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G115",
+     "label": "〜ようにする",
+     "meaning": "make a point of"
+    }
+   ]
+  },
+  {
+   "seq": 45,
+   "town": 5,
+   "townJa": "みかんの島",
+   "townEn": "Island Village",
+   "map": "n4-island",
+   "number": 9,
+   "sceneEn": "The port at dusk",
+   "sceneJa": "夕方の港",
+   "canDo": "Say how you make something",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1499",
+     "label": "変",
+     "reading": "へん",
+     "tier": "use",
+     "meaning": "strange",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1435",
+     "label": "塗る",
+     "reading": "ぬる",
+     "tier": "use",
+     "meaning": "to paint, to plaster",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1454",
+     "label": "はっきり",
+     "reading": "はっきり",
+     "tier": "use",
+     "meaning": "clearly",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1496",
+     "label": "文化",
+     "reading": "ぶんか",
+     "tier": "use",
+     "meaning": "culture",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1581",
+     "label": "歴史",
+     "reading": "れきし",
+     "tier": "use",
+     "meaning": "history",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1344",
+     "label": "建てる",
+     "reading": "たてる",
+     "tier": "use",
+     "meaning": "to build",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1317",
+     "label": "戦争",
+     "reading": "せんそう",
+     "tier": "know",
+     "meaning": "war",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G116",
+     "label": "〜く／〜にする",
+     "meaning": "make (something) ..."
+    }
+   ]
+  },
+  {
+   "seq": 46,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 1,
+   "sceneEn": "The castle gate",
+   "sceneJa": "城の門で鬼に会う",
+   "canDo": "Say what you want someone to do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1086",
+     "label": "お祭り",
+     "reading": "おまつり",
+     "tier": "use",
+     "meaning": "festival",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1083",
+     "label": "踊り",
+     "reading": "おどり",
+     "tier": "use",
+     "meaning": "a dance",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1084",
+     "label": "踊る",
+     "reading": "おどる",
+     "tier": "use",
+     "meaning": "to dance",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1102",
+     "label": "会場",
+     "reading": "かいじょう",
+     "tier": "use",
+     "meaning": "assembly hall or meeting place",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1012",
+     "label": "集まる",
+     "reading": "あつまる",
+     "tier": "use",
+     "meaning": "to gather",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1013",
+     "label": "集める",
+     "reading": "あつめる",
+     "tier": "use",
+     "meaning": "to collect something",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1229",
+     "label": "盛ん",
+     "reading": "さかん",
+     "tier": "use",
+     "meaning": "popularity, prosperous",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1310",
+     "label": "西洋",
+     "reading": "せいよう",
+     "tier": "know",
+     "meaning": "western countries",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1201",
+     "label": "国際",
+     "reading": "こくさい",
+     "tier": "know",
+     "meaning": "international",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G123",
+     "label": "〜てほしい",
+     "meaning": "want someone to do"
+    }
+   ]
+  },
+  {
+   "seq": 47,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 2,
+   "sceneEn": "The drum tower",
+   "sceneJa": "太鼓の櫓",
+   "canDo": "Ask very politely",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1031",
+     "label": "一生懸命",
+     "reading": "いっしょうけんめい",
+     "tier": "use",
+     "meaning": "with utmost effort",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1438",
+     "label": "ねっしん",
+     "reading": "ねっしん",
+     "tier": "use",
+     "meaning": "enthusiasm",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1453",
+     "label": "恥ずかしい",
+     "reading": "はずかしい",
+     "tier": "use",
+     "meaning": "embarrassed",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1060",
+     "label": "遠慮",
+     "reading": "えんりょ",
+     "tier": "use",
+     "meaning": "to be reserved,  to be restrained",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1243",
+     "label": "試合",
+     "reading": "しあい",
+     "tier": "use",
+     "meaning": "match, game",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1115",
+     "label": "勝つ",
+     "reading": "かつ",
+     "tier": "use",
+     "meaning": "to win",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1512",
+     "label": "負ける",
+     "reading": "まける",
+     "tier": "use",
+     "meaning": "to lose",
+     "pos": "verb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G122",
+     "label": "〜ていただけませんか",
+     "meaning": "could you please"
+    }
+   ]
+  },
+  {
+   "seq": 48,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 3,
+   "sceneEn": "The float street",
+   "sceneJa": "山車の通り",
+   "canDo": "Say who makes or lets whom do something",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1382",
+     "label": "連れる",
+     "reading": "つれる",
+     "tier": "use",
+     "meaning": "to lead",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1238",
+     "label": "騒ぐ",
+     "reading": "さわぐ",
+     "tier": "use",
+     "meaning": "to make noise, to be excited",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1245",
+     "label": "叱る",
+     "reading": "しかる",
+     "tier": "use",
+     "meaning": "to scold",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1073",
+     "label": "怒る",
+     "reading": "おこる",
+     "tier": "use",
+     "meaning": "to get angry, to be angry",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1025",
+     "label": "いじめる",
+     "reading": "いじめる",
+     "tier": "use",
+     "meaning": "to tease",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1416",
+     "label": "泣く",
+     "reading": "なく",
+     "tier": "use",
+     "meaning": "to weep",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1255",
+     "label": "社会",
+     "reading": "しゃかい",
+     "tier": "know",
+     "meaning": "society, public",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G163",
+     "label": "使役（〜させる）",
+     "meaning": "make / let (someone) do"
+    }
+   ]
+  },
+  {
+   "seq": 49,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 4,
+   "sceneEn": "The goldfish stall",
+   "sceneJa": "金魚すくいの屋台",
+   "canDo": "Tell someone what to do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1370",
+     "label": "捕まえる",
+     "reading": "つかまえる",
+     "tier": "use",
+     "meaning": "to seize",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1239",
+     "label": "触る",
+     "reading": "さわる",
+     "tier": "use",
+     "meaning": "to touch",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1124",
+     "label": "噛む",
+     "reading": "かむ",
+     "tier": "use",
+     "meaning": "to bite, to chew",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1156",
+     "label": "競争",
+     "reading": "きょうそう",
+     "tier": "use",
+     "meaning": "competition",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1091",
+     "label": "おもちゃ",
+     "reading": "おもちゃ",
+     "tier": "use",
+     "meaning": "toy",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G142",
+     "label": "〜なさい",
+     "meaning": "do (an order)"
+    }
+   ]
+  },
+  {
+   "seq": 50,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 5,
+   "sceneEn": "The bon dance ring",
+   "sceneJa": "盆踊りの輪",
+   "canDo": "Say what someone else seems to want or feel",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1348",
+     "label": "楽しむ",
+     "reading": "たのしむ",
+     "tier": "use",
+     "meaning": "to enjoy oneself",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1347",
+     "label": "楽しみ",
+     "reading": "たのしみ",
+     "tier": "use",
+     "meaning": "joy",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1011",
+     "label": "遊び",
+     "reading": "あそび",
+     "tier": "use",
+     "meaning": "play",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1117",
+     "label": "悲しい",
+     "reading": "かなしい",
+     "tier": "use",
+     "meaning": "sad",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1260",
+     "label": "趣味",
+     "reading": "しゅみ",
+     "tier": "use",
+     "meaning": "hobby",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1157",
+     "label": "興味",
+     "reading": "きょうみ",
+     "tier": "use",
+     "meaning": "an interest",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1626",
+     "label": "ピアノ",
+     "reading": "ピアノ",
+     "tier": "use",
+     "meaning": "piano",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1606",
+     "label": "コンサート",
+     "reading": "コンサート",
+     "tier": "use",
+     "meaning": "concert",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G151",
+     "label": "〜がる",
+     "meaning": "(someone else) seems to want / feel"
+    }
+   ]
+  },
+  {
+   "seq": 51,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 6,
+   "sceneEn": "The fan shop",
+   "sceneJa": "うちわの店",
+   "canDo": "Do one thing without doing another",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1114",
+     "label": "格好",
+     "reading": "かっこう",
+     "tier": "use",
+     "meaning": "appearance",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1150",
+     "label": "着物",
+     "reading": "きもの",
+     "tier": "use",
+     "meaning": "kimono",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1247",
+     "label": "下着",
+     "reading": "したぎ",
+     "tier": "use",
+     "meaning": "underwear",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1609",
+     "label": "サンダル",
+     "reading": "サンダル",
+     "tier": "use",
+     "meaning": "sandal",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1615",
+     "label": "スーツ",
+     "reading": "スーツ",
+     "tier": "use",
+     "meaning": "suit",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1386",
+     "label": "手袋",
+     "reading": "てぶくろ",
+     "tier": "use",
+     "meaning": "glove",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1562",
+     "label": "指輪",
+     "reading": "ゆびわ",
+     "tier": "use",
+     "meaning": "finger ring",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1123",
+     "label": "髪",
+     "reading": "かみ",
+     "tier": "use",
+     "meaning": "hair",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1591",
+     "label": "アクセサリー",
+     "reading": "アクセサリー",
+     "tier": "know",
+     "meaning": "accessory",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1622",
+     "label": "ハンドバッグ",
+     "reading": "ハンドバッグ",
+     "tier": "know",
+     "meaning": "handbag",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G141",
+     "label": "〜ないで（〜する）",
+     "meaning": "without doing / don't"
+    }
+   ]
+  },
+  {
+   "seq": 52,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 7,
+   "sceneEn": "The canal",
+   "sceneJa": "城下の水路",
+   "canDo": "Say \"only\" and \"not at all\"",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1030",
+     "label": "一度",
+     "reading": "いちど",
+     "tier": "use",
+     "meaning": "once",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1505",
+     "label": "ほとんど",
+     "reading": "ほとんど",
+     "tier": "use",
+     "meaning": "mostly",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1320",
+     "label": "全然",
+     "reading": "ぜんぜん",
+     "tier": "use",
+     "meaning": "not entirely (used in a negative sentence)",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1362",
+     "label": "ちっとも",
+     "reading": "ちっとも",
+     "tier": "use",
+     "meaning": "not at all (used with a negative verb)",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1329",
+     "label": "それほど",
+     "reading": "それほど",
+     "tier": "use",
+     "meaning": "to that extent",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1332",
+     "label": "そんなに",
+     "reading": "そんなに",
+     "tier": "use",
+     "meaning": "so much, like that",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1506",
+     "label": "ほど",
+     "reading": "ほど",
+     "tier": "use",
+     "meaning": "extent",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1612",
+     "label": "スクリーン",
+     "reading": "スクリーン",
+     "tier": "know",
+     "meaning": "screen",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G158",
+     "label": "〜しか…ない（限定）",
+     "meaning": "only (with a negative)"
+    }
+   ]
+  },
+  {
+   "seq": 53,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 8,
+   "sceneEn": "The food stalls",
+   "sceneJa": "祭りの屋台",
+   "canDo": "Say \"as many as\"",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1267",
+     "label": "食事",
+     "reading": "しょくじ",
+     "tier": "use",
+     "meaning": "to have a meal",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1222",
+     "label": "ごちそう",
+     "reading": "ごちそう",
+     "tier": "use",
+     "meaning": "a feast",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1268",
+     "label": "食料品",
+     "reading": "しょくりょうひん",
+     "tier": "use",
+     "meaning": "groceries",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1541",
+     "label": "もちろん",
+     "reading": "もちろん",
+     "tier": "use",
+     "meaning": "of course",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1319",
+     "label": "ぜひ",
+     "reading": "ぜひ",
+     "tier": "use",
+     "meaning": "without fail",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1264",
+     "label": "招待",
+     "reading": "しょうたい",
+     "tier": "use",
+     "meaning": "to invite",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1062",
+     "label": "お祝い",
+     "reading": "おいわい",
+     "tier": "use",
+     "meaning": "congratulation",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G159",
+     "label": "数＋も",
+     "meaning": "as many as"
+    }
+   ]
+  },
+  {
+   "seq": 54,
+   "town": 6,
+   "townJa": "夏祭りの城下町",
+   "townEn": "Summer Festival",
+   "map": "n4-festival",
+   "number": 9,
+   "sceneEn": "Festival night",
+   "sceneJa": "宵宮の夜",
+   "canDo": "Talk about the festival",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1456",
+     "label": "花見",
+     "reading": "はなみ",
+     "tier": "use",
+     "meaning": "cherry-blossom viewing",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1463",
+     "label": "番組",
+     "reading": "ばんぐみ",
+     "tier": "use",
+     "meaning": "television or radio program",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1391",
+     "label": "展覧会",
+     "reading": "てんらんかい",
+     "tier": "use",
+     "meaning": "exhibition",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1481",
+     "label": "美術館",
+     "reading": "びじゅつかん",
+     "tier": "use",
+     "meaning": "art gallery",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1411",
+     "label": "どんどん",
+     "reading": "どんどん",
+     "tier": "use",
+     "meaning": "more and more",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1400",
+     "label": "特別",
+     "reading": "とくべつ",
+     "tier": "use",
+     "meaning": "special",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1282",
+     "label": "柔道",
+     "reading": "じゅうどう",
+     "tier": "use",
+     "meaning": "judo",
+     "pos": "noun"
+    }
+   ]
+  },
+  {
+   "seq": 55,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 1,
+   "sceneEn": "The highway",
+   "sceneJa": "街道の並木",
+   "canDo": "Say why you are traveling",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1339",
+     "label": "訪ねる",
+     "reading": "たずねる",
+     "tier": "use",
+     "meaning": "to visit",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1572",
+     "label": "寄る",
+     "reading": "よる",
+     "tier": "use",
+     "meaning": "to visit",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1405",
+     "label": "泊まる",
+     "reading": "とまる",
+     "tier": "use",
+     "meaning": "to lodge at",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1185",
+     "label": "見物",
+     "reading": "けんぶつ",
+     "tier": "use",
+     "meaning": "sightseeing",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1350",
+     "label": "ため",
+     "reading": "ため",
+     "tier": "use",
+     "meaning": "in order to",
+     "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G167",
+     "label": "〜ために（目的）",
+     "meaning": "in order to"
+    }
+   ]
+  },
+  {
+   "seq": 56,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 2,
+   "sceneEn": "The inn entrance",
+   "sceneJa": "旅籠ののれんで猫又に会う",
+   "canDo": "Book a room",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1577",
+     "label": "旅館",
+     "reading": "りょかん",
+     "tier": "use",
+     "meaning": "Japanese hotel",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1571",
+     "label": "予約",
+     "reading": "よやく",
+     "tier": "use",
+     "meaning": "reservation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1151",
+     "label": "客",
+     "reading": "きゃく",
+     "tier": "use",
+     "meaning": "guest, customer",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1312",
+     "label": "席",
+     "reading": "せき",
+     "tier": "use",
+     "meaning": "seat",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1383",
+     "label": "丁寧",
+     "reading": "ていねい",
+     "tier": "use",
+     "meaning": "polite",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1574",
+     "label": "よろしい",
+     "reading": "よろしい",
+     "tier": "use",
+     "meaning": "(respectful) OK, all right",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1271",
+     "label": "親切",
+     "reading": "しんせつ",
+     "tier": "use",
+     "meaning": "kindness",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1315",
+     "label": "世話",
+     "reading": "せわ",
+     "tier": "use",
+     "meaning": "to look after",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1122",
+     "label": "かまう",
+     "reading": "かまう",
+     "tier": "use",
+     "meaning": "to mind",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1619",
+     "label": "チェック",
+     "reading": "チェック",
+     "tier": "know",
+     "meaning": "to check",
+     "pos": "noun"
+    }
+   ]
+  },
+  {
+   "seq": 57,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 3,
+   "sceneEn": "The mix-up",
+   "sceneJa": "部屋が足りない",
+   "canDo": "Say sorry for what you did",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1014",
+     "label": "謝る",
+     "reading": "あやまる",
+     "tier": "use",
+     "meaning": "to apologize",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1250",
+     "label": "失敗",
+     "reading": "しっぱい",
+     "tier": "use",
+     "meaning": "failure, mistake",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1280",
+     "label": "じゃま",
+     "reading": "じゃま",
+     "tier": "use",
+     "meaning": "hindrance, intrusion",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1491",
+     "label": "不便",
+     "reading": "ふべん",
+     "tier": "use",
+     "meaning": "inconvenience",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1244",
+     "label": "仕方",
+     "reading": "しかた",
+     "tier": "use",
+     "meaning": "method",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1384",
+     "label": "適当",
+     "reading": "てきとう",
+     "tier": "use",
+     "meaning": "suitability",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1485",
+     "label": "複雑",
+     "reading": "ふくざつ",
+     "tier": "use",
+     "meaning": "complexity, complication",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1258",
+     "label": "出席",
+     "reading": "しゅっせき",
+     "tier": "know",
+     "meaning": "to attend",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G164",
+     "label": "〜てすみません",
+     "meaning": "sorry for doing"
+    }
+   ]
+  },
+  {
+   "seq": 58,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 4,
+   "sceneEn": "The courier yard",
+   "sceneJa": "問屋場",
+   "canDo": "Say what was done to you",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1434",
+     "label": "盗む",
+     "reading": "ぬすむ",
+     "tier": "use",
+     "meaning": "to steal",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1507",
+     "label": "ほめる",
+     "reading": "ほめる",
+     "tier": "use",
+     "meaning": "to praise",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1071",
+     "label": "起こす",
+     "reading": "おこす",
+     "tier": "use",
+     "meaning": "to wake",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1065",
+     "label": "お金持ち",
+     "reading": "おかねもち",
+     "tier": "use",
+     "meaning": "rich man",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1119",
+     "label": "金持ち",
+     "reading": "かねもち",
+     "tier": "use",
+     "meaning": "rich man",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1126",
+     "label": "彼",
+     "reading": "かれ",
+     "tier": "use",
+     "meaning": "he, boyfriend",
+     "pos": "pronoun"
+    },
+    {
+     "kind": "word",
+     "code": "V1120",
+     "label": "彼女",
+     "reading": "かのじょ",
+     "tier": "use",
+     "meaning": "she, girlfriend",
+     "pos": "pronoun"
+    },
+    {
+     "kind": "word",
+     "code": "V1410",
+     "label": "泥棒",
+     "reading": "どろぼう",
+     "tier": "know",
+     "meaning": "thief",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1175",
+     "label": "警察",
+     "reading": "けいさつ",
+     "tier": "know",
+     "meaning": "police",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1503",
+     "label": "法律",
+     "reading": "ほうりつ",
+     "tier": "know",
+     "meaning": "law",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1309",
+     "label": "政治",
+     "reading": "せいじ",
+     "tier": "know",
+     "meaning": "politics, government",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G162",
+     "label": "受け身（〜られる）",
+     "meaning": "passive"
+    }
+   ]
+  },
+  {
+   "seq": 59,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 5,
+   "sceneEn": "The inn kitchen",
+   "sceneJa": "旅籠の台所",
+   "canDo": "Say what you finished or ended up doing",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1546",
+     "label": "焼く",
+     "reading": "やく",
+     "tier": "use",
+     "meaning": "to bake, to grill",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1549",
+     "label": "焼ける",
+     "reading": "やける",
+     "tier": "use",
+     "meaning": "to burn, to be roasted",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1401",
+     "label": "とこや",
+     "reading": "とこや",
+     "tier": "use",
+     "meaning": "barber",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1471",
+     "label": "ひげ",
+     "reading": "ひげ",
+     "tier": "use",
+     "meaning": "beard",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1179",
+     "label": "消しゴム",
+     "reading": "けしゴム",
+     "tier": "use",
+     "meaning": "eraser",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1597",
+     "label": "アルバイト",
+     "reading": "アルバイト",
+     "tier": "know",
+     "meaning": "part-time job",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1624",
+     "label": "パート",
+     "reading": "パート",
+     "tier": "know",
+     "meaning": "part time",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G127",
+     "label": "〜てしまう",
+     "meaning": "end up doing / finish"
+    }
+   ]
+  },
+  {
+   "seq": 60,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 6,
+   "sceneEn": "The lantern hall",
+   "sceneJa": "行灯の廊下",
+   "canDo": "Say \"even though\"",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1414",
+     "label": "治る",
+     "reading": "なおる",
+     "tier": "use",
+     "meaning": "to be cured, to heal",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1430",
+     "label": "入院",
+     "reading": "にゅういん",
+     "tier": "use",
+     "meaning": "to hospitalise",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1333",
+     "label": "退院",
+     "reading": "たいいん",
+     "tier": "use",
+     "meaning": "to leave hospital",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1087",
+     "label": "お見舞い",
+     "reading": "おみまい",
+     "tier": "use",
+     "meaning": "calling on someone who is ill, enquiry",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1449",
+     "label": "歯医者",
+     "reading": "はいしゃ",
+     "tier": "use",
+     "meaning": "dentist",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1200",
+     "label": "公務員",
+     "reading": "こうむいん",
+     "tier": "know",
+     "meaning": "government worker",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G144",
+     "label": "〜のに",
+     "meaning": "even though"
+    }
+   ]
+  },
+  {
+   "seq": 61,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 7,
+   "sceneEn": "The headquarters inn",
+   "sceneJa": "本陣で客を迎える",
+   "canDo": "Speak humbly about yourself",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1286",
+     "label": "女性",
+     "reading": "じょせい",
+     "tier": "use",
+     "meaning": "woman",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1358",
+     "label": "男性",
+     "reading": "だんせい",
+     "tier": "use",
+     "meaning": "male",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1144",
+     "label": "厳しい",
+     "reading": "きびしい",
+     "tier": "use",
+     "meaning": "strict",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1513",
+     "label": "まじめ",
+     "reading": "まじめ",
+     "tier": "use",
+     "meaning": "serious",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1511",
+     "label": "参る",
+     "reading": "まいる",
+     "tier": "know",
+     "meaning": "(humble) to go, to come",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1538",
+     "label": "申す",
+     "reading": "もうす",
+     "tier": "know",
+     "meaning": "(humble) to be called, to say",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1537",
+     "label": "申し上げる",
+     "reading": "もうしあげる",
+     "tier": "know",
+     "meaning": "(humble) to say, to tell",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1039",
+     "label": "伺う",
+     "reading": "うかがう",
+     "tier": "know",
+     "meaning": "to visit",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1448",
+     "label": "拝見",
+     "reading": "はいけん",
+     "tier": "know",
+     "meaning": "(humble) to look at",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1028",
+     "label": "いたす",
+     "reading": "いたす",
+     "tier": "know",
+     "meaning": "(humble) to do",
+     "pos": "verb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G166",
+     "label": "謙譲語（参る・お〜する）",
+     "meaning": "humble speech"
+    }
+   ]
+  },
+  {
+   "seq": 62,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 8,
+   "sceneEn": "The guest room",
+   "sceneJa": "本陣の客間",
+   "canDo": "Understand respectful speech",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1550",
+     "label": "優しい",
+     "reading": "やさしい",
+     "tier": "use",
+     "meaning": "kind",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1363",
+     "label": "ちゃん",
+     "reading": "ちゃん",
+     "tier": "use",
+     "meaning": "suffix for familiar female person",
+     "pos": "suffix"
+    },
+    {
+     "kind": "word",
+     "code": "V1103",
+     "label": "会話",
+     "reading": "かいわ",
+     "tier": "use",
+     "meaning": "conversation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1037",
+     "label": "いらっしゃる",
+     "reading": "いらっしゃる",
+     "tier": "know",
+     "meaning": "(respectful) to be, to come or to go",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1078",
+     "label": "おっしゃる",
+     "reading": "おっしゃる",
+     "tier": "know",
+     "meaning": "(respectful) to say",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1535",
+     "label": "召し上がる",
+     "reading": "めしあがる",
+     "tier": "know",
+     "meaning": "(polite) to eat",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1224",
+     "label": "ごらんになる",
+     "reading": "ごらんになる",
+     "tier": "know",
+     "meaning": "(respectful) to see",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1420",
+     "label": "なさる",
+     "reading": "なさる",
+     "tier": "know",
+     "meaning": "(respectful) to do",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1061",
+     "label": "おいでになる",
+     "reading": "おいでになる",
+     "tier": "know",
+     "meaning": "(respectful) to be",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1221",
+     "label": "ご存じ",
+     "reading": "ごぞんじ",
+     "tier": "know",
+     "meaning": "knowing, acquaintance",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G165",
+     "label": "尊敬語（いらっしゃる・お〜になる）",
+     "meaning": "respectful speech"
+    }
+   ]
+  },
+  {
+   "seq": 63,
+   "town": 7,
+   "townJa": "猫又の宿場町",
+   "townEn": "Post Town",
+   "map": "n4-post",
+   "number": 9,
+   "sceneEn": "The starry night",
+   "sceneJa": "星空の宿場",
+   "canDo": "Talk about the day at the inn",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1504",
+     "label": "星",
+     "reading": "ほし",
+     "tier": "use",
+     "meaning": "star",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1135",
+     "label": "気",
+     "reading": "き",
+     "tier": "use",
+     "meaning": "spirit, mood",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1205",
+     "label": "こと",
+     "reading": "こと",
+     "tier": "use",
+     "meaning": "thing, matter",
+     "pos": "particle"
+    },
+    {
+     "kind": "word",
+     "code": "V1409",
+     "label": "動物園",
+     "reading": "どうぶつえん",
+     "tier": "use",
+     "meaning": "zoo",
+     "pos": "noun"
+    }
+   ]
+  },
+  {
+   "seq": 64,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 1,
+   "sceneEn": "The pass teahouse",
+   "sceneJa": "峠の茶屋で獏に会う",
+   "canDo": "Suggest what someone could do",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1563",
+     "label": "夢",
+     "reading": "ゆめ",
+     "tier": "use",
+     "meaning": "dream",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1442",
+     "label": "眠る",
+     "reading": "ねむる",
+     "tier": "use",
+     "meaning": "to sleep",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1440",
+     "label": "寝坊",
+     "reading": "ねぼう",
+     "tier": "use",
+     "meaning": "sleeping in late",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1064",
+     "label": "おかしい",
+     "reading": "おかしい",
+     "tier": "use",
+     "meaning": "strange or funny",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "grammar",
+     "code": "G135",
+     "label": "〜たらどうですか",
+     "meaning": "why don't you"
+    }
+   ]
+  },
+  {
+   "seq": 65,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 2,
+   "sceneEn": "The signpost",
+   "sceneJa": "石の道しるべ",
+   "canDo": "Say what should be so",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1026",
+     "label": "以上",
+     "reading": "いじょう",
+     "tier": "use",
+     "meaning": "more than, this is all",
+     "pos": ""
+    },
+    {
+     "kind": "word",
+     "code": "V1020",
+     "label": "以外",
+     "reading": "いがい",
+     "tier": "use",
+     "meaning": "with the exception of",
+     "pos": ""
+    },
+    {
+     "kind": "word",
+     "code": "V1189",
+     "label": "こう",
+     "reading": "こう",
+     "tier": "use",
+     "meaning": "this way",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1331",
+     "label": "そんな",
+     "reading": "そんな",
+     "tier": "use",
+     "meaning": "that sort of",
+     "pos": "pre-noun adjectival"
+    },
+    {
+     "kind": "word",
+     "code": "V1017",
+     "label": "あんな",
+     "reading": "あんな",
+     "tier": "use",
+     "meaning": "such",
+     "pos": "pre-noun adjectival"
+    },
+    {
+     "kind": "word",
+     "code": "V1002",
+     "label": "ああ",
+     "reading": "ああ",
+     "tier": "use",
+     "meaning": "like that",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1176",
+     "label": "経済",
+     "reading": "けいざい",
+     "tier": "know",
+     "meaning": "finance, economy",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1240",
+     "label": "産業",
+     "reading": "さんぎょう",
+     "tier": "know",
+     "meaning": "industry",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1308",
+     "label": "生産",
+     "reading": "せいさん",
+     "tier": "know",
+     "meaning": "to produce",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G146",
+     "label": "〜はずです",
+     "meaning": "should be (expected)"
+    }
+   ]
+  },
+  {
+   "seq": 66,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 3,
+   "sceneEn": "The pampas grass",
+   "sceneJa": "すすきの原",
+   "canDo": "Say what you wish you had done",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1136",
+     "label": "機会",
+     "reading": "きかい",
+     "tier": "use",
+     "meaning": "opportunity",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1072",
+     "label": "行う",
+     "reading": "おこなう",
+     "tier": "use",
+     "meaning": "to do",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1041",
+     "label": "受ける",
+     "reading": "うける",
+     "tier": "use",
+     "meaning": "to take a lesson or test",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1292",
+     "label": "過ぎる",
+     "reading": "すぎる",
+     "tier": "use",
+     "meaning": "to exceed",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1174",
+     "label": "経験",
+     "reading": "けいけん",
+     "tier": "know",
+     "meaning": "to experience",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1183",
+     "label": "研究",
+     "reading": "けんきゅう",
+     "tier": "know",
+     "meaning": "research",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1184",
+     "label": "研究室",
+     "reading": "けんきゅうしつ",
+     "tier": "know",
+     "meaning": "study room, laboratory",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G136",
+     "label": "〜ばよかった",
+     "meaning": "I wish I had"
+    }
+   ]
+  },
+  {
+   "seq": 67,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 4,
+   "sceneEn": "The memories",
+   "sceneJa": "旅の思い出",
+   "canDo": "Say you are glad something happened",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1063",
+     "label": "おかげ",
+     "reading": "おかげ",
+     "tier": "use",
+     "meaning": "owing to",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1548",
+     "label": "役に立つ",
+     "reading": "やくにたつ",
+     "tier": "use",
+     "meaning": "to be helpful",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1578",
+     "label": "利用",
+     "reading": "りよう",
+     "tier": "use",
+     "meaning": "utilization",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1207",
+     "label": "このあいだ",
+     "reading": "このあいだ",
+     "tier": "use",
+     "meaning": "the other day, recently",
+     "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G137",
+     "label": "〜てよかった",
+     "meaning": "I'm glad that"
+    }
+   ]
+  },
+  {
+   "seq": 68,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 5,
+   "sceneEn": "The diary",
+   "sceneJa": "旅の日記",
+   "canDo": "Talk about doing things as a noun",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1429",
+     "label": "日記",
+     "reading": "にっき",
+     "tier": "use",
+     "meaning": "journal",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1263",
+     "label": "小説",
+     "reading": "しょうせつ",
+     "tier": "use",
+     "meaning": "novel",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1278",
+     "label": "辞典",
+     "reading": "じてん",
+     "tier": "use",
+     "meaning": "dictionary",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1470",
+     "label": "引き出す",
+     "reading": "ひきだす",
+     "tier": "use",
+     "meaning": "to withdraw",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1508",
+     "label": "翻訳",
+     "reading": "ほんやく",
+     "tier": "know",
+     "meaning": "translation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1630",
+     "label": "リポート",
+     "reading": "リポート",
+     "tier": "know",
+     "meaning": "report",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1620",
+     "label": "テキスト",
+     "reading": "テキスト",
+     "tier": "know",
+     "meaning": "text, text book",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1498",
+     "label": "文法",
+     "reading": "ぶんぽう",
+     "tier": "know",
+     "meaning": "grammar",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1455",
+     "label": "発音",
+     "reading": "はつおん",
+     "tier": "know",
+     "meaning": "pronunciation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1497",
+     "label": "文学",
+     "reading": "ぶんがく",
+     "tier": "know",
+     "meaning": "literature",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1191",
+     "label": "講義",
+     "reading": "こうぎ",
+     "tier": "know",
+     "meaning": "lecture",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G157",
+     "label": "〜こと／〜の（名詞にする）",
+     "meaning": "turning a verb into a noun"
+    }
+   ]
+  },
+  {
+   "seq": 69,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 6,
+   "sceneEn": "The evening bell",
+   "sceneJa": "夕暮れの鐘",
+   "canDo": "Say how often",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1125",
+     "label": "通う",
+     "reading": "かよう",
+     "tier": "use",
+     "meaning": "to commute",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1479",
+     "label": "昼休み",
+     "reading": "ひるやすみ",
+     "tier": "use",
+     "meaning": "noon break",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1478",
+     "label": "開く",
+     "reading": "ひらく",
+     "tier": "use",
+     "meaning": "to open an event",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1190",
+     "label": "郊外",
+     "reading": "こうがい",
+     "tier": "use",
+     "meaning": "outskirts",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1623",
+     "label": "パソコン",
+     "reading": "パソコン",
+     "tier": "know",
+     "meaning": "personal computer",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1607",
+     "label": "コンピュータ",
+     "reading": "コンピュータ",
+     "tier": "know",
+     "meaning": "computer",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1617",
+     "label": "ソフト",
+     "reading": "ソフト",
+     "tier": "know",
+     "meaning": "soft",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1113",
+     "label": "課長",
+     "reading": "かちょう",
+     "tier": "know",
+     "meaning": "section manager",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1494",
+     "label": "部長",
+     "reading": "ぶちょう",
+     "tier": "know",
+     "meaning": "head of a section",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G160",
+     "label": "期間＋に＋回数",
+     "meaning": "times per (period)"
+    }
+   ]
+  },
+  {
+   "seq": 70,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 7,
+   "sceneEn": "The last slope",
+   "sceneJa": "峠の最後の坂",
+   "canDo": "Say what you hope for",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1311",
+     "label": "世界",
+     "reading": "せかい",
+     "tier": "use",
+     "meaning": "the world",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1542",
+     "label": "最も",
+     "reading": "もっとも",
+     "tier": "use",
+     "meaning": "extremely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1415",
+     "label": "なかなか",
+     "reading": "なかなか",
+     "tier": "use",
+     "meaning": "considerably",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1554",
+     "label": "やはり",
+     "reading": "やはり",
+     "tier": "use",
+     "meaning": "as I thought, absolutely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1595",
+     "label": "アメリカ",
+     "reading": "アメリカ",
+     "tier": "know",
+     "meaning": "America",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1592",
+     "label": "アジア",
+     "reading": "アジア",
+     "tier": "know",
+     "meaning": "Asia",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1594",
+     "label": "アフリカ",
+     "reading": "アフリカ",
+     "tier": "know",
+     "meaning": "Africa",
+     "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G138",
+     "label": "〜といいです（ね）",
+     "meaning": "I hope"
+    }
+   ]
+  },
+  {
+   "seq": 71,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 8,
+   "sceneEn": "The view of the old capital",
+   "sceneJa": "古都の屋根が見える所",
+   "canDo": "Talk about the whole journey",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1399",
+     "label": "特に",
+     "reading": "とくに",
+     "tier": "use",
+     "meaning": "particularly, especially",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1345",
+     "label": "例えば",
+     "reading": "たとえば",
+     "tier": "use",
+     "meaning": "for example",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1553",
+     "label": "やっぱり",
+     "reading": "やっぱり",
+     "tier": "use",
+     "meaning": "as I thought, absolutely",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1423",
+     "label": "なるほど",
+     "reading": "なるほど",
+     "tier": "use",
+     "meaning": "now I understand",
+     "pos": "interjection"
+    },
+    {
+     "kind": "word",
+     "code": "V1044",
+     "label": "うち",
+     "reading": "うち",
+     "tier": "use",
+     "meaning": "within",
+     "pos": "adverb"
+    }
+   ]
+  },
+  {
+   "seq": 72,
+   "town": 8,
+   "townJa": "獏の峠",
+   "townEn": "Dream Pass",
+   "map": "n4-dream",
+   "number": 9,
+   "sceneEn": "The summer's end",
+   "sceneJa": "夏の終わりの峠",
+   "canDo": "Say goodbye and thank your friends",
+   "items": [
+    {
+     "kind": "word",
+     "code": "V1327",
+     "label": "それで",
+     "reading": "それで",
+     "tier": "use",
+     "meaning": "because of that",
+     "pos": "conjunction"
+    },
+    {
+     "kind": "word",
+     "code": "V1328",
+     "label": "それに",
+     "reading": "それに",
+     "tier": "use",
+     "meaning": "moreover",
+     "pos": "conjunction"
+    },
+    {
+     "kind": "word",
+     "code": "V1305",
+     "label": "すると",
+     "reading": "すると",
+     "tier": "use",
+     "meaning": "then",
+     "pos": "conjunction"
+    },
+    {
+     "kind": "word",
+     "code": "V1356",
+     "label": "だから",
+     "reading": "だから",
+     "tier": "use",
+     "meaning": "so, therefore",
+     "pos": "conjunction"
+    },
+    {
+     "kind": "word",
+     "code": "V1514",
+     "label": "まず",
+     "reading": "まず",
+     "tier": "use",
+     "meaning": "first of all",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1001",
+     "label": "あ",
+     "reading": "あ",
+     "tier": "use",
+     "meaning": "Ah",
+     "pos": "interjection"
+    },
+    {
+     "kind": "word",
+     "code": "V1297",
+     "label": "すっと",
+     "reading": "すっと",
+     "tier": "use",
+     "meaning": "straight, all of a sudden",
+     "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1523",
+     "label": "湖",
+     "reading": "みずうみ",
+     "tier": "use",
+     "meaning": "lake",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1602",
+     "label": "ガソリン",
+     "reading": "ガソリン",
+     "tier": "know",
+     "meaning": "petrol",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1603",
+     "label": "ガソリンスタンド",
+     "reading": "ガソリンスタンド",
+     "tier": "know",
+     "meaning": "petrol station",
+     "pos": "noun"
+    }
+   ]
+  }
+ ],
+ "exceptions": []
+}

@@ -169,7 +169,9 @@ def write_doc(towns, gmap, kmap):
             gram = "<br>".join(f"{g} {gmap[g]['pattern']}" for g in p["grammar"])
             lines.append(f"| {p['number']} | {p['ja']} | {p['can']} | {use_w} | {know_w} | {gram} |")
             if i % 3 == 0 or i == len(t["places"]):
-                lines.append(f"| 📞 | 電話 | マス{max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す | | | |")
+                last = i == len(t["places"])
+                note = ("。町のまとめも兼ねる" + ("。N5 の旅全体も振り返る" if t is towns[-1] else "")) if last else ""
+                lines.append(f"| 📞 | 電話 | マス{max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す{note} | | | |")
         lines.append("")
     open(os.path.join(ROOT, "docs", "N5_シラバス.md"), "w", encoding="utf-8").write("\n".join(lines))
 

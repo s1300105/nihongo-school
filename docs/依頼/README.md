@@ -28,13 +28,13 @@
 | 2026-12-18 | app → review | [町1の完了画面と文字切れの直しを再点検する](review/2026-12-18_appからreview_町1の再点検.md) | 受けた | 2026-12-18 |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
 | 2026-12-18 | content → review | [PR #141（N4 の語彙と文法の一覧）の点検](review/2026-12-18_contentからreview_PR141の点検.md) | 受けた | 2026-12-18 |
-| 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 受けた | 2026-12-18 |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-18 | ユーザー → assets | [3D の素材作りを Codex に引き継ぐ](assets/2026-12-18_アニメーションからCodex_3D素材の引き継ぎ.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
+| 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | review → app | [聞き取りの自動生成選択肢で文脈に合わない置換を避ける](app/2026-12-18_reviewからapp_聞き取りの選択肢.md) | 済み | 2026-12-18 | 2026-12-18 | [#133](https://github.com/s1300105/nihongo-school/pull/133) |

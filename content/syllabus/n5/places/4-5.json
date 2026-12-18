@@ -56,7 +56,7 @@
     ["お皿を三枚取りました。", "I took three plates."]
   ],
   "dialogue": [
-    ["kitsune", "お茶の店は十時からです。今、九時半です。", "The tea shop opens at 10:00. It's 9:30 now."],
+    ["kitsune", "お茶の店は十時からです。今、九時半です。", "The green tea shop opens at 10:00. It's 9:30 now."],
     ["you", "お皿を出しましょうか。", "Shall I put out the plates?"],
     ["kitsune", "はい、おねがいします。お皿はこの箱の中にあります。", "Yes, please. The plates are in this box."],
     ["kappa", "私がお茶を入れましょうか。", "Shall I make the green tea?"],

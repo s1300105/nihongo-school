@@ -14,7 +14,7 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 | 3 | [docs/世界観.md](docs/世界観.md) | **世界・キャラクター・見た目・話し方の正**。町・キャラクター・素材・画面・教材の文を作る前に必ず読む |
 | 4 | [docs/軽さと品質.md](docs/軽さと品質.md) | **重さの目安と、下げない品質**。読み込む物・ファイル・3D を足す前に必ず読む |
 | 5 | [docs/やり取りの決まり.md](docs/やり取りの決まり.md) | チャット・AI の間の受け渡し（ブランチ、依頼の文書） |
-| 6 | [docs/依頼/README.md](docs/依頼/README.md) | いま出ている依頼 |
+| 6 | `docs/依頼/<自分>/`（一覧は [docs/依頼/README.md](docs/依頼/README.md)） | 自分あての依頼（`app/`・`content/`・`assets/`・`review/`） |
 
 仕事に合わせて読むもの：
 - 生徒の学び方・画面・ゲームの仕組み → [docs/ゲームと学び方.md](docs/ゲームと学び方.md)
@@ -34,7 +34,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
-- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す（`docs/依頼/`）。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
+- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す。依頼は、受ける側のフォルダ（`docs/依頼/app/`・`content/`・`assets/`・`review/`）に置く。`docs/依頼/` はどの担当も書いてよい。各担当は、作業を始める前に自分のフォルダを見る。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
 - **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** 教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
 - **点検の組み合わせ：**
   - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる

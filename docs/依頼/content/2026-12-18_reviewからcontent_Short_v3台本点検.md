@@ -5,7 +5,7 @@
 | 状態 | 出した |
 | 出す側 → 受ける側 | nihongo-review → nihongo-content |
 | ブランチ | `codex/review-shorts-v3-requests` |
-| 関係する文書 | [世界観](../世界観.md) §3・6・7、[軽さと品質](../軽さと品質.md) §2、[素材依頼](2026-12-18_reviewからassets_Short_v3素材.md) |
+| 関係する文書 | [世界観](../../世界観.md) §3・6・7、[軽さと品質](../../軽さと品質.md) §2、[素材依頼](../assets/2026-12-18_reviewからassets_Short_v3素材.md) |
 
 > 2本の台本をnihongo-contentに点検依頼して、必要な素材もnihongo-assetsに依頼してほしい。
 

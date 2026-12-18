@@ -11,6 +11,7 @@ import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
 import { play, preloadSounds, setSound, soundOn, stopSpeaking } from "./sound";
 import {
@@ -152,35 +153,54 @@ function Play({
     setChecked(true);
   }, [graded, checked, record, x?.kind, once]);
 
-  const save = useCallback(async () => {
-    setSaving(true);
-    setSeconds(Math.round((Date.now() - started.current) / 1000));
-    const counted = exercises.map((e, i) => ({ e, i })).filter(({ e, i }) => isGraded(e) && !skipped.has(i));
-    const correct = counted.filter(({ i }) => first.get(i)).length;
-    const firsts = exercises.map((e, i) => (isGraded(e) && !skipped.has(i) && first.has(i) ? first.get(i)! : null));
-    const out = await finish(correct, Math.max(1, counted.length), firsts);
-    setSaving(false);
-    if ("error" in out) setError(out.error);
-    else setReward(out);
-  }, [exercises, finish, first, skipped]);
+  // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
+  // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).
+  const [saver] = useState(() => onceSaver<Reward | { error: string }>((out) => "error" in out));
+  const saveWith = useCallback(
+    (skippedNow: ReadonlySet<number>) => async () => {
+      setSaving(true);
+      setError(null);
+      setSeconds(Math.round((Date.now() - started.current) / 1000));
+      const { correct, total, firsts } = tally(exercises, first, skippedNow);
+      try {
+        const out = await finish(correct, total, firsts);
+        if ("error" in out) setError(out.error);
+        else setReward(out);
+        return out;
+      } catch {
+        const out = { error: "Could not save. Check your connection." };
+        setError(out.error);
+        return out;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [exercises, finish, first],
+  );
 
   // The lesson moves on at once, even while Japanese is being read aloud: the reading stops there.
-  const next = useCallback(() => {
-    stopSpeaking();
-    setChecked(false);
-    setResult(null);
-    setReady(false);
-    answer.current = { ready: false, right: false, correct: "" };
-    if (pos + 1 >= queue.length) void save();
-    else setPos((p) => p + 1);
-  }, [pos, queue.length, save]);
+  const next = useCallback(
+    (skippedNow: ReadonlySet<number> = skipped) => {
+      stopSpeaking();
+      setChecked(false);
+      setResult(null);
+      setReady(false);
+      answer.current = { ready: false, right: false, correct: "" };
+      if (pos + 1 >= queue.length) void saver.request(saveWith(skippedNow));
+      else setPos((p) => p + 1);
+    },
+    [pos, queue.length, saver, saveWith, skipped],
+  );
+  /** Leave this question out (can't listen or speak now) and go on. */
+  const skip = useCallback(() => {
+    const now = new Set(skipped).add(index);
+    setSkipped(now);
+    next(now);
+  }, [skipped, index, next]);
 
   useEffect(() => {
-    if (noSound && x?.kind === "listen" && !checked) {
-      setSkipped((s) => new Set(s).add(index));
-      next();
-    }
-  }, [noSound, x?.kind, checked, index, next]);
+    if (noSound && x?.kind === "listen" && !checked && saver.state === "idle") skip();
+  }, [noSound, x?.kind, checked, saver, skip]);
 
   // A test goes on as soon as an answer is in, before anything shows whether it was right.
   useLayoutEffect(() => {
@@ -264,8 +284,7 @@ function Play({
               onAnswer={onAnswer}
               onSkip={() => {
                 setNoSound(true);
-                setSkipped((s) => new Set(s).add(index));
-                next();
+                skip();
               }}
             />
           ) : x.kind === "match" ? (
@@ -311,10 +330,7 @@ function Play({
                 setResult({ right, correct: "" });
                 setChecked(true);
               }}
-              onSkip={() => {
-                setSkipped((s) => new Set(s).add(index));
-                next();
-              }}
+              onSkip={skip}
             />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
@@ -360,12 +376,12 @@ function Play({
           ) : error ? (
             <div className="flex items-center gap-3">
               <p className="text-sm font-bold text-rose-600">{error}</p>
-              <button type="button" onClick={() => void save()} className={btn.red}>
+              <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.red}>
                 Try again
               </button>
             </div>
           ) : !graded || checked ? (
-            <button type="button" onClick={next} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
+            <button type="button" onClick={() => next()} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
               {result ? (
                 result.right ? (
                   <>

@@ -60,3 +60,26 @@ describe("hear", () => {
     }
   });
 });
+
+// review (2026-12-18, 5-2): a verb of the same kind may still not fit the sentence's subject (春に花が話します).
+describe("hear a verb", () => {
+  const v = (code: string, label: string, reading: string, meaning: string): BuiltWord => ({ ...w(code, label, meaning, "actions"), reading, pos: "verb" });
+  const bloom = v("V0900", "咲く", "さく", "to bloom");
+  const verbs = [bloom, v("V0901", "話す", "はなす", "to talk"), v("V0902", "会う", "あう", "to meet"), v("V0903", "聞く", "きく", "to listen")];
+  const spring = sentence("春に花が咲きます。", "Flowers bloom in spring.", ["V0900"]);
+
+  it("asks the meaning when no other sentence with another verb is in the content", () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const x = kitFor(verbs, [spring], seed).hear(bloom);
+      expect(x.kind).toBe("choice");
+    }
+  });
+
+  it("uses other verbs only in sentences the content has", () => {
+    const more = [sentence("春に花が咲きます。", "Flowers bloom in spring.", ["V0900"]), sentence("春に花が聞きます。", "x", ["V0903"]), sentence("春に花が会います。", "y", ["V0902"])];
+    for (const seed of [1, 2, 3]) {
+      const x = kitFor(verbs, more, seed).hear(bloom);
+      if (x.kind === "listen") for (const o of x.options) expect(more.map((s) => s.ja)).toContain(o);
+    }
+  });
+});

@@ -2,15 +2,17 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
 | 受けた日 | 2026-12-18 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-18 |
+| PR | #129 |
 | ブランチ | `claude/content-town4-8-fixes`（[PR #129](https://github.com/s1300105/nihongo-school/pull/129)） |
 | 関係する文書 | [町4〜8の教材点検（content あて）](../content/2026-12-18_reviewからcontent_町4〜8の教材点検.md)、[教材の書き方.md](../../教材の書き方.md) の 2・3 節 |
+
+[点検結果](https://github.com/s1300105/nihongo-school/pull/129#issuecomment-7832941607) を投稿しました。電話の終わりのお題と新茶の英訳を提案しました。
 
 ## 何のため
 

@@ -27,7 +27,7 @@
 | 2026-12-18 | app → assets | [単語の絵（ステッカー風）の渡し方](assets/2026-12-18_appからassets_単語の絵の渡し方.md) | 受けた | 2026-12-18 |
 | 2026-12-18 | assets → app | [単語の絵の範囲を計画に反映し、重複した依頼を整理する](app/2026-12-18_assetsからapp_単語の絵の範囲の反映.md) | 出した | — |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 出した | — |
-| 2026-12-18 | content → review | [PR #129（町4〜8の点検の直し）の点検](review/2026-12-18_contentからreview_PR129の点検.md) | 受けた | 2026-12-18 |
+| 2026-12-18 | review → app | [町1の初回レッスン完了時の例外、文字切れ、デモ教材のずれ](app/2026-12-18_reviewからapp_町1の完了画面と文字切れ.md) | 出した | — |
 | 2026-12-18 | review → app | [聞き取りの自動生成選択肢で文脈に合わない置換を避ける](app/2026-12-18_reviewからapp_聞き取りの選択肢.md) | 出した | — |
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 受けた | 2026-12-18 |
 
@@ -39,6 +39,7 @@
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | content → review | [PR #93（教材の文書：電話の書き方と町8のくだけた話し方）の点検](review/2026-12-18_contentからreview_PR93の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#93](https://github.com/s1300105/nihongo-school/pull/93) |
+| 2026-12-18 | content → review | [PR #129（町4〜8の点検の直し）の点検](review/2026-12-18_contentからreview_PR129の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | content → review | [PR #113（町8の話し方）の点検](review/2026-12-18_contentからreview_PR113の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#113](https://github.com/s1300105/nihongo-school/pull/113) |
 | 2026-12-18 | content → app | [世界観.md に「N5 の最後（8-8・8-9）はくだけた形も使う」と書き足す](app/2026-12-18_contentからapp_N5のくだけた話し方.md) | 済み | 2026-12-18 | 2026-12-18 | [#103](https://github.com/s1300105/nihongo-school/pull/103) |
 | 2026-12-18 | assets → content | [絵で意味が伝わる語の一覧と構図を素材担当に渡す（content-2）](content/2026-12-18_assetsからcontent_絵で伝わる語の構図.md) | 済み | 2026-12-18 | 2026-12-18 | — |

@@ -43,7 +43,8 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
   - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる
   - 素材の PR（nihongo-assets）→ nihongo-app が点検（世界観と重さ）して入れる
   - nihongo-app の大きな PR → nihongo-review が点検
-  - Short の台本 → nihongo-app（または nihongo-content）が日本語と世界観を点検
+  - Short の台本 → nihongo-content（または nihongo-app）が日本語と世界観を点検
+  - 点検を頼むのも、依頼の文書（受ける側のフォルダ）でする。チャットで頼まない。
 - **世界観の番人は nihongo-app。** `docs/世界観.md` を変えたいときは、どのプロジェクトも案の PR を出し、ユーザーが決める。
 - GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）はデスクトップで。それ以外はクラウドでよい。
 - 同じプロジェクトの中でいくつものチャットを同時に使ってもよい。そのときも、同じファイルを 2 つのチャットで同時に直さない。

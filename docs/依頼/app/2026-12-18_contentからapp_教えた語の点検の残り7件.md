@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-18 |
-| 受けた日 | |
+| 受けた日 | 2026-12-18 |
 | 済んだ日 | |
 | PR | |
 | 関係する文書 | [教材の書き方](../../教材の書き方.md)、`apps/web/scripts/audit-taught.ts`、`apps/web/src/lib/syllabus/check.ts` |

@@ -1,9 +1,10 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
+import type { YokaiId } from "@/lib/mascot";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
@@ -12,6 +13,21 @@ import { romajiOf } from "@/lib/lesson/script";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { useGate, useShow, useShowMixed } from "./script";
 import { play, speak, speakAll } from "./sound";
+
+/** Who asks the questions beside each prompt: the kappa, or the tengu at his gate (one character on a screen). */
+export const AskerContext = createContext<"kappa" | YokaiId>("kappa");
+function Says({ action, size, children }: { action?: "think"; size: number; children: React.ReactNode }) {
+  const who = useContext(AskerContext);
+  return who === "kappa" ? (
+    <MascotSays action={action} size={size}>
+      {children}
+    </MascotSays>
+  ) : (
+    <MascotSays character={who} action={action} size={size}>
+      {children}
+    </MascotSays>
+  );
+}
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
 export type Answer = { ready: boolean; right: boolean; correct: string };
@@ -210,10 +226,10 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
-      <MascotSays action="think" size={96}>
+      <Says action="think" size={96}>
         <span className="jp block text-2xl">{mixed(x.tip.pattern)}</span>
         <span className="mt-1 block font-semibold text-stone-600">{mixed(x.tip.explanation)}</span>
-      </MascotSays>
+      </Says>
       {x.tip.detail ? (
         <GrammarDetail d={x.tip.detail} />
       ) : (
@@ -246,7 +262,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
     <div className="space-y-6">
       <Title>{x.label}</Title>
       {x.say || x.picture || x.prompt ? (
-      <MascotSays size={92}>
+      <Says size={92}>
         {/* On a narrow phone the play button goes above the sentence, so a romaji word is not cut letter by letter. */}
         <span className="flex flex-col items-start gap-2 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-3">
           {x.say ? <SpeakButton text={x.say} voice={x.voice} spoken={x.spoken} /> : null}
@@ -256,7 +272,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
           ) : null}
           {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
-      </MascotSays>
+      </Says>
       ) : null}
       <Options options={x.options} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked && x.sayAfter ? <HearIt text={x.sayAfter} /> : null}
@@ -275,7 +291,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   return (
     <div className="space-y-6">
       <Title>Fill in the gap</Title>
-      <MascotSays action="think" size={92}>
+      <Says action="think" size={92}>
         <span className="flex items-center gap-3">
           {x.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -290,7 +306,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
             <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
           </span>
         </span>
-      </MascotSays>
+      </Says>
       <div className="flex flex-wrap justify-center gap-3">
         {x.options.map((o, i) => (
           <button
@@ -332,7 +348,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
     <div className="space-y-6">
       <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
       {x.before !== undefined ? (
-        <MascotSays action="think" size={92}>
+        <Says action="think" size={92}>
           <span className="flex items-center gap-3">
             {x.listen ? <SpeakButton text={x.say} /> : null}
             {x.picture ? (
@@ -350,7 +366,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
               {!x.listen || checked ? <span className="mt-1 block font-semibold text-stone-500">{x.prompt}</span> : null}
             </span>
           </span>
-        </MascotSays>
+        </Says>
       ) : x.listen ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
@@ -358,7 +374,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
           {checked ? <p className="self-center font-semibold text-stone-500">{x.prompt}</p> : null}
         </div>
       ) : (
-        <MascotSays action="think" size={92}>
+        <Says action="think" size={92}>
           <span className="flex items-center gap-3">
             {x.picture ? (
               // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -366,7 +382,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
             ) : null}
             <span className="text-xl">{x.prompt}</span>
           </span>
-        </MascotSays>
+        </Says>
       )}
       <input
         ref={input}
@@ -449,12 +465,12 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   return (
     <div className="space-y-6">
       <Title>Which one is this?</Title>
-      <MascotSays size={92}>
+      <Says size={92}>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />
           <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" />
         </span>
-      </MascotSays>
+      </Says>
       <ul className="grid grid-cols-2 gap-3">
         {x.options.map((src, i) => {
           const state = checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
@@ -693,9 +709,9 @@ export function BuildView({
           {checked ? <p className="self-center font-semibold text-stone-500">{x.en}</p> : null}
         </div>
       ) : (
-        <MascotSays action="think" size={92}>
+        <Says action="think" size={92}>
           <span className="text-xl">{x.en}</span>
-        </MascotSays>
+        </Says>
       )}
       {x.say && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
       <div

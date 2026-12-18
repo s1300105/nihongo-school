@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentPlace, placeStops } from "./journey";
+import { currentPlace, placeStops, reachedTown } from "./journey";
 
 describe("placeStops", () => {
   const place = (number: number, done: number[] = [], hasContent = true) => ({
@@ -33,5 +33,15 @@ describe("placeStops", () => {
     const stops = placeStops(places, currentPlace(places));
     expect(stops[0].next).toBe("/place/p1?lesson=1");
     expect(stops[0].lessons[0].replay).toBe(true);
+  });
+
+  // review of #147: with every place done, the map went back to town 1 and the gate could not be reached.
+  it("once every place is done, the last town is reached and all its stops are done (its way out open)", () => {
+    const all = [1, 2, 8].flatMap((town) => [1, 2].map((n) => ({ id: `t${town}p${n}`, seq: town * 9 + n, town, number: n, name: "", hasContent: true, done: [1, 2, 3] })));
+    expect(reachedTown(all)).toBe(8);
+    const stops = placeStops(all.filter((p) => p.town === 8), currentPlace(all));
+    expect(stops.every((x) => x.state === "done")).toBe(true);
+    expect(reachedTown([place(1, [1]), place(2)])).toBe(2);
+    expect(reachedTown([])).toBe(1);
   });
 });

@@ -1076,6 +1076,8 @@ export function JourneyMap({
   };
   const allDone = exitOpen ?? (region ? (stops ? stops.every((x) => x.state === "done") : done >= region.places.length) : false);
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
+  // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
+  const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
   const leave = () => {
     if (!allDone) return;
     setLeaving(false);
@@ -1265,9 +1267,13 @@ export function JourneyMap({
 
         {leaving && region?.exit && !journey ? (
           <div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 rounded-3xl border-2 border-white bg-white/95 p-5 text-center shadow-lg sm:inset-x-auto sm:right-4 sm:w-80">
-            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Next town</p>
-            <p className="text-2xl font-black">{region.exit.next}</p>
-            {nextTown?.map ? (
+            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">{atGate ? "The tengu's test" : "Next town"}</p>
+            <p className="text-2xl font-black">{atGate ? "The Spring Gate" : region.exit.next}</p>
+            {atGate ? (
+              <Link href="/gate/n5" className={`${btn.green} mt-1 w-full`}>
+                Go to the gate
+              </Link>
+            ) : nextTown?.map ? (
               <Link href={`${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1`} className={`${btn.green} mt-1 w-full`}>
                 Go to {nextTown.name}
               </Link>

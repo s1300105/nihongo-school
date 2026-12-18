@@ -1,0 +1,114 @@
+{
+  "words": {
+    "じゃ": ["well then, so (casual)", "じゃ、行きましょう。", "OK, let's go."],
+    "では": ["well then (polite)", "では、しつれいします。", "Well then, I'll be going."],
+    "本当": ["true, real", "本当ですか。", "Really?"],
+    "それでは": ["well then (polite, to end or start something)", "それでは、おやすみなさい。", "Well then, good night."],
+    "さあ": ["come on, now then", "さあ、晩ご飯を食べましょう。", "Come on, let's eat dinner."],
+    "やる": ["to do (casual)", "明日、テストをやる。", "We'll do the test tomorrow."]
+  },
+  "grammar": {
+    "G77": {
+      "explain": "Plain style is how friends and family talk. Verbs: 行く for 行きます, 行かない for 行きません, 行った for 行きました. い-adjectives just drop です: 寒い, 寒くない. Nouns and な-adjectives take だ for です: 明日はテストだ. A question just rises, with no か: 寒くない？ To teachers and people you don't know, keep です・ます.",
+      "examples": [["明日はテストだ。", "The test is tomorrow."], ["ここは静かだね。", "It's quiet here, isn't it?"]]
+    },
+    "G76": {
+      "explain": "なくちゃいけない is a casual way to say you have to do something. Take the ない-form and change ない to なくちゃ, then add いけない: 寝ない → 寝なくちゃいけない (I have to go to bed). To someone you speak politely to, end with いけません.",
+      "examples": [["もう寝なくちゃいけない。", "I have to go to bed now."], ["明日は早く起きなくちゃいけない。", "I have to get up early tomorrow."]]
+    }
+  },
+  "sentences": [
+    ["じゃ、行きましょう。", "OK, let's go."],
+    ["じゃ、私も行く。", "Then I'll go too."],
+    ["じゃ、寝るね。", "OK, I'm going to bed."],
+    ["じゃ、明日ね。", "See you tomorrow, then."],
+    ["では、しつれいします。", "Well then, I'll be going."],
+    ["では、地図を見てください。", "Now, please look at the map."],
+    ["では、晩ご飯にしましょう。", "Well then, let's have dinner."],
+    ["では、明日の朝、上で会いましょう。", "Well then, let's meet at the top tomorrow morning."],
+    ["本当ですか。", "Really?"],
+    ["本当？ 寒くない。", "Really? I'm not cold."],
+    ["それは本当の話です。", "That's a true story."],
+    ["てんぐさんは空を飛ぶ。本当だ。", "Tengu flies. It's true."],
+    ["それでは、おやすみなさい。", "Well then, good night."],
+    ["それでは、テストの話をする。", "Now then, I'll tell you about the test."],
+    ["さあ、晩ご飯を食べましょう。", "Come on, let's eat dinner."],
+    ["さあ、寝る時間だ。", "Come on, it's time for bed."],
+    ["さあ、晩ご飯だ。", "Come on, it's dinner."],
+    ["明日、テストをやる。", "We'll do the test tomorrow."],
+    ["宿題はもうやった？", "Have you done your homework yet?"],
+    ["まだやっていない。", "I haven't done it yet."],
+    ["もう寝なくちゃいけない。", "I have to go to bed now."],
+    ["明日は早く起きなくちゃいけない。", "I have to get up early tomorrow."],
+    ["今晩、言葉を覚えなくちゃいけない。", "I have to learn the words tonight."],
+    ["もう行かなくちゃいけません。", "I have to go now."],
+    ["八時にここを出なくちゃいけない。", "We have to leave here at 8:00."],
+    ["明日はテストだ。", "The test is tomorrow."],
+    ["明日のテストは九時だ。", "Tomorrow's test is at 9:00."],
+    ["疲れた？ じゃ、ここで休みましょう。", "Tired? Then let's rest here."],
+    ["大きい家だね。", "It's a big house, isn't it?"],
+    ["それでは、明日の九時に。", "Well then, at 9:00 tomorrow."],
+    ["ここは静かだね。", "It's quiet here, isn't it?"],
+    ["私は元気だよ。", "I'm fine, you know."],
+    ["じゃ、明日、何時に起きる？", "So what time will you get up tomorrow?"],
+    ["六時に起きなくちゃいけない。", "I have to get up at 6:00."],
+    ["テストは難しくないよ。本当だ。", "The test isn't hard, you know. It's true."],
+    ["それ、私のペンだ。", "That's my pen."],
+    ["大丈夫じゃない。まだ言葉を覚えていないんだ。", "I'm not OK. I still haven't learned the words."],
+    ["かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"]
+  ],
+  "dialogue": [
+    ["tengu", "さあ、晩ご飯だ。たくさん食べて。", "Come on, it's dinner. Eat a lot."],
+    ["you", "かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"],
+    ["kappa", "大丈夫じゃない。まだ言葉を覚えていないんだ。", "I'm not OK. I still haven't learned the words."],
+    ["tengu", "じゃ、今晩覚えなくちゃいけない。テストは明日の九時だ。", "Then you have to learn them tonight. The test is at 9:00 tomorrow."],
+    ["kappa", "本当？ 九時？ もう寝なくちゃいけない。", "Really? At 9:00? I have to go to bed now."],
+    ["kitsune", "それでは、おやすみなさい。", "Well then, good night."]
+  ],
+  "questions": [
+    ["How does Kappa feel about the test?", "Not ready: he hasn't learned the words", "Fine: it's easy", "Happy: he has learned the words"],
+    ["When is the test?", "At 9:00 tomorrow", "At 9:00 tonight", "At 6:00 tomorrow"],
+    ["What does Tengu say Kappa has to do tonight?", "Learn the words", "Eat dinner", "Climb to the top"]
+  ],
+  "homework": [
+    ["もう[寝なくて]いけない。", "寝なくちゃ", "寝ないちゃ", "I have to go to bed now.", "Change the ない of 寝ない to なくちゃ, then add いけない: 寝なくちゃいけない."],
+    ["明日はテストだ[です]。", "", "か", "The test is tomorrow.", "だ is the plain です: use one of them, not both. Here it is テストだ."],
+    ["ちょっと[寒いだ]。", "寒い", "寒く", "I'm a little cold.", "An い-adjective takes no だ in plain style: just 寒い."],
+    ["宿題はもう[やるた]？", "やった", "やりた", "Have you done your homework yet?", "やる is a う-verb: its past is やった."]
+  ],
+  "translate": [
+    ["Is the test at 9:00 tomorrow?", "テストは明日の[七時]？", "九時", "九分", "The teacher wrote 9:00, so it is 九時; 七時 is 7:00."],
+    ["I have to get up early tomorrow.", "明日は[遅く]起きなくちゃいけない。", "早く", "早い", "The teacher wrote early, so it is 早く; 遅く means late."],
+    ["Really? I'm not cold.", "本当？ [寒い]。", "寒くない", "寒くなかった", "The teacher wrote “not cold”, so it is 寒くない."],
+    ["Tomorrow's test is at 9:00.", "[昨日]のテストは九時だ。", "明日", "来年", "The teacher wrote tomorrow, so it is 明日; 昨日 is yesterday."]
+  ],
+  "essay": [
+    {"title": "Kappa's diary at Tengu's house", "lines": [
+      ["今日、てんぐさんに会った。", "Today I met Tengu."],
+      ["晩ご飯はおいしかった。", "Dinner was delicious."],
+      ["明日はテストだ。でも、まだ言葉を[覚えた]。", "覚えていない", "覚えない", "The test is tomorrow. But I haven't learned the words yet.", "Kappa has to learn the words tonight, so he has not learned them yet: まだ覚えていない."],
+      ["今晩、覚えなくちゃいけない。", "I have to learn them tonight."]
+    ]},
+    {"title": "A note to Kitsune, my teacher", "lines": [
+      ["きつねさん、お弁当をありがとうございます。", "Kitsune, thank you for the bento."],
+      ["明日のテストは九時[だ]。", "です", "だよ", "Tomorrow's test is at 9:00.", "Kappa writes to his teacher, so he writes politely, like the other lines: 九時です."],
+      ["今晩、言葉を覚えるつもりです。", "Tonight I plan to learn the words."],
+      ["それでは、おやすみなさい。", "Well then, good night."]
+    ]}
+  ],
+  "meet": {
+    "who": "tengu",
+    "about": "Tengu swoops down out of the morning sky onto the trail in front of you.",
+    "lines": [
+      ["tengu", "おはよう！上から飛んで来た。よく寝た？", "Morning! I flew down from the top. Did you sleep well?"],
+      ["you", "はい、よく寝ました。", "Say yes, you slept well.", ["よく寝ました。"], ["いいえ、寝ませんでした。", "はい、よく食べました。"]],
+      ["tengu", "いいね。朝ご飯はもう食べた？", "Good. Have you had breakfast yet?"],
+      ["you", "はい、もう食べました。", "Say yes, you already have.", ["もう食べました。", "はい、食べました。"], ["いいえ、まだ食べていません。", "はい、もう寝ました。"]],
+      ["tengu", "そうか。お酒は持って来た？", "I see. Did you bring the sake?"],
+      ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],
+      ["tengu", "本当？ありがとう！テストの後で飲む。じゃ、私は上に行かなくちゃいけない。", "Really? Thanks! I'll drink it after the test. Well then, I have to go up to the top."],
+      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
+      ["tengu", "テストは九時だ。忘れないで！", "The test is at 9:00. Don't forget!"]
+    ]
+  }
+}

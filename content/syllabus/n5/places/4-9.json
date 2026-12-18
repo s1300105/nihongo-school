@@ -1,0 +1,108 @@
+{
+  "words": {
+    "いつ": ["when", "いつ村に来ましたか。", "When did you come to the village?"],
+    "どうして": ["why", "どうして日本に来ましたか。", "Why did you come to Japan?"],
+    "なぜ": ["why", "なぜ毎年この村に来ますか。", "Why do you come to this village every year?"],
+    "どう": ["how; how about", "新しいお茶はどうですか。", "How is the new green tea?"],
+    "いかが": ["how (polite); would you like …?", "お茶はいかがですか。", "Would you like some green tea?"],
+    "誰か": ["someone, somebody", "誰かが来ました。", "Someone came."]
+  },
+  "grammar": {
+    "G78": {
+      "explain": "いつ asks when; どうして and なぜ both ask why (なぜ sounds a little more formal). Put the question word where the answer goes: いつ来ましたか。― 先週、来ました. To answer why, you can say what you came to do: どうして来ましたか。― 漢字を習いに来ました.",
+      "examples": [["いつ町に行きますか。", "When are you going to the town?"], ["どうして昨日、来ませんでしたか。", "Why didn't you come yesterday?"]]
+    }
+  },
+  "sentences": [
+    ["郵便局はいつ休みですか。", "When is the post office closed?"],
+    ["いつ町に行きますか。", "When are you going to the town?"],
+    ["晩ご飯はいつですか。", "When is dinner?"],
+    ["きつねさんの授業はいつですか。", "When is Kitsune's class?"],
+    ["休みはいつですか。", "When is your day off?"],
+    ["いつ海に行きますか。", "When are we going to the sea?"],
+    ["いつ写真を撮りましたか。", "When did you take the photo?"],
+    ["新しいお茶はいつ作りましたか。", "When did you make the new green tea?"],
+    ["どうして毎朝五時に起きますか。", "Why do you get up at 5:00 every morning?"],
+    ["どうして昨日、来ませんでしたか。", "Why didn't you come yesterday?"],
+    ["かっぱさん、どうして毎晩電話をかけますか。", "Kappa, why do you call every night?"],
+    ["どうして新しいカメラが欲しいですか。", "Why do you want a new camera?"],
+    ["どうして郵便局に行きましたか。", "Why did you go to the post office?"],
+    ["どうしてですか。", "Why?", ["なぜですか。"]],
+    ["なぜ漢字を習いますか。", "Why are you learning kanji?"],
+    ["なぜ朝ご飯を食べませんでしたか。", "Why didn't you eat breakfast?"],
+    ["なぜこの会社で働きますか。", "Why do you work at this company?"],
+    ["なぜ映画館に行きませんでしたか。", "Why didn't you go to the cinema?"],
+    ["村はどうですか。", "How do you like the village?"],
+    ["日本語の勉強はどうですか。", "How are your Japanese studies going?"],
+    ["昨日の映画はどうでしたか。", "How was the movie yesterday?"],
+    ["この写真はどうですか。", "What do you think of this photo?"],
+    ["明日の三時はどうですか。", "How about 3:00 tomorrow?"],
+    ["お茶はどうでしたか。", "How was the green tea?"],
+    ["駅までどう行きますか。", "How do I get to the station?"],
+    ["新しいお茶はいかがですか。", "Would you like some of the new green tea?"],
+    ["お菓子もいかがですか。", "Would you like some sweets too?"],
+    ["コーヒーはいかがですか。", "Would you like some coffee?"],
+    ["あそこに誰かがいます。", "Someone is over there."],
+    ["誰かに会いましたか。", "Did you meet anyone?"],
+    ["誰かが電話をかけました。", "Someone made a phone call."],
+    ["誰かが私のカメラを使いました。", "Someone used my camera."],
+    ["朝、誰かが店の前に箱を置きました。", "In the morning someone put a box in front of the shop."]
+  ],
+  "dialogue": [
+    ["kitsune", "これは新しいお茶です。", "This is the new green tea."],
+    ["you", "ありがとうございます。いつ作りましたか。", "Thank you. When did you make it?"],
+    ["kitsune", "先週、作りました。お茶はどうですか。", "We made it last week. How is the tea?"],
+    ["you", "甘いです。おいしいですね。", "It's sweet. It's delicious, isn't it?"],
+    ["kappa", "きつねさん、どうして毎年この村に来ますか。", "Kitsune, why do you come to this village every year?"],
+    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make tea with the village people. And I come to drink the new tea, you know."]
+  ],
+  "questions": [
+    ["When was the tea made?", "Last week", "Yesterday", "This morning"],
+    ["What do you say about the tea?", "It's sweet and delicious", "It's spicy", "It's expensive"],
+    ["Why does Kitsune come to the village every year?", "To make tea and drink the new tea", "To teach Japanese", "To see the sea"]
+  ],
+  "homework": [
+    ["[いつ]日本に来ましたか。", "どうして", "どこ", "Why did you come to Japan?", "pair: どうして / いつ"],
+    ["新しいお茶は[どこ]ですか。", "どう", "何", "How is the new green tea?", "pair: どう / どこ"],
+    ["[誰]が来ました。", "誰か", "何", "Someone came.", "誰 asks who; 誰か means someone, so “someone came” is 誰かが来ました."],
+    ["なぜ昨日、学校に[来ません]か。", "来ませんでした", "来ました", "Why didn't you come to school yesterday?", "昨日 is in the past, so it is 来ませんでした."]
+  ],
+  "translate": [
+    ["When did you come to the village?", "[どうして]村に来ましたか。", "いつ", "どこ", "The teacher wrote “when”, so it is いつ; どうして means why."],
+    ["When are we going to the sea?", "[なぜ]海に行きますか。", "いつ", "どこ", "The teacher wrote “when”, so it is いつ; なぜ means why."],
+    ["How was the movie?", "映画は[どこ]でしたか。", "どう", "誰", "The teacher wrote “how”, so it is どう; どこ means where."],
+    ["Why didn't you come yesterday?", "どうして昨日、[来ました]か。", "来ませんでした", "来ます", "The teacher wrote “didn't come”, so it is 来ませんでした."]
+  ],
+  "essay": [
+    {"title": "Kitsune asks how the tea is", "lines": [
+      ["きつねさんは新しいお茶を入れました。", "Kitsune made the new green tea."],
+      ["私はお茶を飲みました。", "I drank the tea."],
+      ["きつねさんは「お茶は[いつ]ですか」と聞きました。", "どう", "どこ", "Kitsune asked, “How is the tea?”", "The title says Kitsune asks how the tea is, so it is どう; いつ asks when."],
+      ["私は「甘いです」と言いました。", "I said, “It's sweet.”"]
+    ]},
+    {"title": "To the next town tomorrow", "lines": [
+      ["明日、隣の町にきつねさんと行きます。", "Tomorrow I'm going to the next town with Kitsune."],
+      ["町まで一時間かかります。", "It takes an hour to the town."],
+      ["[四時]に村を出ます。", "五時", "五分", "We leave the village at 5:00.", "It takes an hour and they get to the town at 6:00, so they leave the village at 5:00: 五時."],
+      ["六時に町に着きます。", "We arrive in the town at 6:00."]
+    ]}
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "On your last day, Kitsune calls about the village and the next town.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし、きつねです。今、どこにいますか。", "Hello, it's Kitsune. Where are you now?"],
+      ["you", "郵便局の前にいます。", "Say you're in front of the post office.", ["今、郵便局の前にいます。"], ["郵便局の前にあります。", "学校の前にいます。"]],
+      ["kitsune", "そうですか。この村はどうでしたか。", "I see. How did you like this village?"],
+      ["you", "大好きです。", "Say you love it.", ["この村が大好きです。", "村が大好きです。"], ["嫌いです。", "大きいです。"]],
+      ["kitsune", "ありがとうございます。明日の夕方、隣の町に行きます。一緒に行きませんか。", "Thank you. Tomorrow evening I'm going to the next town. Would you like to come with me?"],
+      ["you", "はい、一緒に行きましょう。", "Say yes, let's go together.", ["はい、行きましょう。", "ええ、一緒に行きましょう。"], ["いいえ、行きません。", "はい、一緒に行きました。"]],
+      ["kitsune", "隣の町で何が見たいですか。", "What do you want to see in the next town?"],
+      ["you", "夜の町が見たいです。", "Say you want to see the town at night.", ["夜の町を見たいです。"], ["夜の町を見ました。", "朝の町が見たいです。"]],
+      ["kitsune", "そうですか。五時に村を出ましょうか。", "I see. Shall we leave the village at 5:00?"],
+      ["you", "はい、五時に出ましょう。", "Say yes, let's leave at 5:00.", ["五時に出ましょう。", "はい、出ましょう。"], ["はい、五時に出ました。", "はい、五時に着きましょう。"]],
+      ["kitsune", "はい。かっぱさんにも電話をかけます。しつれいします。", "OK. I'll call Kappa too. Goodbye."]
+    ]
+  }
+}

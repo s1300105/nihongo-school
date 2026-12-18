@@ -1,0 +1,119 @@
+{
+  "words": {
+    "昼": ["noon; daytime", "昼はお茶の会社で働きます。", "In the daytime I work at the tea company."],
+    "昼ご飯": ["lunch", "昼ご飯は十二時です。", "Lunch is at 12:00."],
+    "晩": ["evening", "晩はお茶を飲みません。", "I don't drink green tea in the evening."],
+    "晩ご飯": ["dinner, evening meal", "晩ご飯は七時です。", "Dinner is at 7:00."],
+    "夜": ["night", "夜はコーヒーを飲みません。", "I don't drink coffee at night."],
+    "夕方": ["late afternoon, early evening", "夕方、きつねさんが帰ります。", "Kitsune comes home in the early evening."],
+    "毎晩": ["every evening, every night", "かっぱさんは毎晩、牛乳を飲みます。", "Kappa drinks milk every night."],
+    "ただいま": ["I'm home (said when you come home)", "きつねさん、ただいま。", "Kitsune, I'm home."],
+    "おかえりなさい": ["welcome home (said to someone coming home)", "おかえりなさい、きつねさん。", "Welcome home, Kitsune."],
+    "夕飯": ["dinner, supper", "今日の夕飯は何ですか。", "What's for dinner today?"],
+    "昨夜": ["last night", "昨夜、九時に帰りました。", "I got home at 9:00 last night."]
+  },
+  "grammar": {
+    "G27": {
+      "explain": "や joins nouns like と, but it says the list is not complete: 魚や野菜 means “fish, vegetables and other things like that”. と lists all of them: 魚と野菜 is just fish and vegetables.",
+      "examples": [["晩ご飯は魚や野菜です。", "For dinner there's fish, vegetables and so on."], ["店でパンやりんごを買いました。", "I bought things like bread and apples at the shop."]]
+    }
+  },
+  "sentences": [
+    ["昼ご飯は何を食べましたか。", "What did you eat for lunch?"],
+    ["昼ご飯にカレーを食べました。", "I had curry for lunch."],
+    ["今日の昼ご飯はパンでした。", "Today's lunch was bread."],
+    ["きつねさんは昼ご飯を食べませんでした。", "Kitsune didn't eat lunch."],
+    ["昼は忙しいです。", "I'm busy during the day."],
+    ["きつねさんは昼、学校に行きます。", "Kitsune goes to the school at midday."],
+    ["昼の電車は一時に出ます。", "The midday train leaves at 1:00."],
+    ["晩は何時に帰りますか。", "What time will you be home in the evening?"],
+    ["明日の晩は暇がありますか。", "Do you have free time tomorrow evening?"],
+    ["日曜日の晩、町に行きます。", "On Sunday evening I'm going to the town."],
+    ["晩ご飯は何ですか。", "What's for dinner?"],
+    ["晩ご飯を食べましたか。", "Did you have dinner?"],
+    ["晩ご飯は何時ですか。", "What time is dinner?"],
+    ["晩ご飯の前に、野菜を洗います。", "I wash the vegetables before dinner."],
+    ["夜は村の店は休みです。", "At night the village shop is closed."],
+    ["夜の電車は何時ですか。", "What time is the night train?"],
+    ["夜はお茶の会社も休みです。", "At night the tea company is closed too."],
+    ["夜は九時ごろ帰ります。", "At night I get home around 9:00."],
+    ["夕方、村の道を歩きました。", "I walked along the village road in the early evening."],
+    ["夕方は忙しいですか。", "Are you busy in the early evening?"],
+    ["かっぱさんは夕方、駅から帰ります。", "Kappa comes back from the station in the early evening."],
+    ["夕方の電車で帰ります。", "I'll go home on the early evening train."],
+    ["毎晩、何時に帰りますか。", "What time do you get home every night?"],
+    ["毎晩、宿題があります。", "There's homework every night."],
+    ["毎晩、七時に晩ご飯を食べます。", "I eat dinner at 7:00 every night."],
+    ["ただいま帰りました。", "I'm back."],
+    ["ただいま。晩ご飯は何ですか。", "I'm home. What's for dinner?"],
+    ["かっぱさん、ただいま。", "Kappa, I'm home."],
+    ["おかえりなさい。晩ご飯は七時ですよ。", "Welcome home. Dinner is at 7:00, you know."],
+    ["おかえりなさい。仕事は終わりましたか。", "Welcome home. Is your work done?"],
+    ["おかえりなさい、かっぱさん。昼ご飯は食べましたか。", "Welcome home, Kappa. Did you eat lunch?"],
+    ["夕飯は魚と野菜です。", "Dinner is fish and vegetables."],
+    ["夕飯は七時ごろです。", "Dinner is around 7:00."],
+    ["昨夜の晩ご飯はカレーでした。", "Last night's dinner was curry."],
+    ["昨夜はコーヒーを飲みませんでした。", "I didn't drink coffee last night."],
+    ["晩ご飯は魚や野菜です。", "For dinner there's fish, vegetables and so on."],
+    ["店でパンやりんごを買いました。", "I bought things like bread and apples at the shop."],
+    ["昼ご飯にパンや果物を食べました。", "For lunch I ate things like bread and fruit."],
+    ["お茶やコーヒーを飲みます。", "I drink things like green tea and coffee."],
+    ["村に学校や店があります。", "In the village there are things like a school and shops."],
+    ["箱の中にお皿やコップがあります。", "There are plates, cups and so on in the box."]
+  ],
+  "dialogue": [
+    ["kitsune", "ただいま帰りました。", "I'm back."],
+    ["you", "おかえりなさい、きつねさん。仕事は終わりましたか。", "Welcome home, Kitsune. Is your work done?"],
+    ["kitsune", "はい、終わりました。今日は昼ご飯を食べませんでした。", "Yes, it is. I didn't eat lunch today."],
+    ["you", "晩ご飯は七時ですよ。魚や野菜があります。", "Dinner is at 7:00, you know. There's fish, vegetables and so on."],
+    ["kitsune", "七時ですね。ありがとうございます。", "7:00, right? Thank you."],
+    ["kappa", "きつねさん、おかえりなさい！", "Welcome home, Kitsune!"]
+  ],
+  "questions": [
+    ["Did Kitsune eat lunch today?", "No, she didn't", "Yes, she had bread", "Yes, she had curry"],
+    ["What time is dinner?", "7:00", "12:00", "9:00"],
+    ["What is there for dinner?", "Fish, vegetables and so on", "Curry", "Bread and apples"]
+  ],
+  "homework": [
+    ["[ただいま]、きつねさん。", "おかえりなさい", "いってきます", "Welcome home, Kitsune.", "pair: おかえりなさい / ただいま"],
+    ["晩ご飯は七時[に]です。", "", "で", "Dinner is at 7:00.", "With です after a time, leave out に: 晩ご飯は七時です."],
+    ["昨夜、九時に[帰ります]。", "帰りました", "帰りません", "I got home at 9:00 last night.", "昨夜 (last night) is in the past, so it is 帰りました."],
+    ["かっぱさんは毎晩、牛乳[が]飲みます。", "を", "に", "Kappa drinks milk every night.", "What you drink takes を: 牛乳を飲みます."]
+  ],
+  "translate": [
+    ["Lunch is at 12:00.", "[晩ご飯]は十二時です。", "昼ご飯", "朝ご飯", "The teacher wrote lunch, so it is 昼ご飯; 晩ご飯 is dinner."],
+    ["I drink milk every night.", "[毎朝]、牛乳を飲みます。", "毎晩", "昨夜", "The teacher wrote “every night”, so it is 毎晩; 毎朝 is every morning."],
+    ["I bought things like fish and meat.", "魚[と]肉を買いました。", "や", "の", "The teacher wrote “things like”, so it is や: there were other things too. と lists all of them."],
+    ["I don't drink coffee at night.", "夜はコーヒーを[飲みます]。", "飲みません", "飲みました", "The teacher wrote “don't drink”, so it is 飲みません."]
+  ],
+  "essay": [
+    {"title": "Last night's dinner", "lines": [
+      ["昨夜、きつねさんは七時に帰りました。", "Last night Kitsune came home at 7:00."],
+      ["晩ご飯は魚や野菜でした。", "Dinner was fish, vegetables and so on."],
+      ["かっぱさんは牛乳を[飲みます]。", "飲みました", "飲みません", "Kappa drank milk.", "The essay is about last night, so it is past: 飲みました."],
+      ["おいしい晩ご飯でした。", "It was a delicious dinner."]
+    ]},
+    {"title": "Lunch at 12:00, dinner at 7:00", "lines": [
+      ["昼は忙しいです。", "I'm busy during the day."],
+      ["昼ご飯は十二時です。", "Lunch is at 12:00."],
+      ["[昼ご飯]は七時です。", "晩ご飯", "朝ご飯", "Dinner is at 7:00.", "The title says dinner is at 7:00, so it is 晩ご飯; lunch is at 12:00."],
+      ["夜はお茶を飲みません。", "I don't drink green tea at night."]
+    ]}
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "Kitsune calls from the school in the evening.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし、きつねです。今、学校にいます。", "Hello, it's Kitsune. I'm at the school now."],
+      ["you", "こんばんは、きつねさん。", "Say good evening to Kitsune.", ["こんばんは。", "もしもし、こんばんは。"], ["おはようございます。", "おかえりなさい。"]],
+      ["kitsune", "今日は忙しいです。生徒の宿題がありますよ。晩ご飯は何時ですか。", "I'm busy today. I have the pupils' homework, you know. What time is dinner?"],
+      ["you", "七時です。", "Say it's at 7:00.", ["晩ご飯は七時です。", "七時ですよ。"], ["七分です。", "昼ご飯は七時です。"]],
+      ["kitsune", "私は八時ごろ帰ります。晩ご飯は何ですか。", "I'll be home around 8:00. What's for dinner?"],
+      ["you", "魚や野菜です。", "Say fish, vegetables and so on.", ["魚や野菜ですよ。", "晩ご飯は魚や野菜です。"], ["肉やパンです。", "魚や野菜を買いません。"]],
+      ["kitsune", "ありがとうございます。明日の朝は何時に起きますか。", "Thank you. What time are you getting up tomorrow morning?"],
+      ["you", "六時に起きます。", "Say you'll get up at 6:00.", ["明日は六時に起きます。", "六時です。"], ["六時に起きました。", "九時に起きます。"]],
+      ["kitsune", "はい、六時ですね。しつれいします。", "OK, 6:00, then. Goodbye."]
+    ]
+  }
+}

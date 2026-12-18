@@ -1,0 +1,113 @@
+{
+  "words": {
+    "初めて": ["for the first time", "この神社に初めて来ました。", "This is my first time at this shrine."],
+    "旅行": ["trip, travel", "旅行は楽しいですね。", "Traveling is fun, isn't it?"],
+    "去年": ["last year", "去年、この神社に来ました。", "I came to this shrine last year."],
+    "〜回": ["… times (how often)", "この山に二回登ったことがあります。", "I've climbed this mountain twice."],
+    "こんな": ["like this, this kind of", "こんな大きい木を見たことがありますか。", "Have you ever seen a tree this big?"],
+    "お寺": ["(Buddhist) temple", "これはお寺じゃないです。神社です。", "This isn't a temple. It's a shrine."]
+  },
+  "grammar": {
+    "G65": {
+      "explain": "To say you have done something at some time in your life, put the ta-form before ことがあります: 登ったことがあります (I have climbed one). Never: ことがありません. To ask: ことがありますか. It is about experience, so it is not for things you just did today.",
+      "examples": [["山に登ったことがありますか。", "Have you ever climbed a mountain?"], ["いいえ、てんぐさんに会ったことがありません。", "No, I've never met Tengu."]]
+    }
+  },
+  "sentences": [
+    ["この神社に初めて来ました。", "This is my first time at this shrine."],
+    ["山に登るのは初めてです。", "This is my first time climbing a mountain."],
+    ["初めててんぐさんに会います。", "I'll meet Tengu for the first time."],
+    ["かっぱさんも初めてですか。", "Is it your first time too, Kappa?"],
+    ["去年、初めて日本に来ました。", "I came to Japan for the first time last year."],
+    ["旅行は楽しいですね。", "Traveling is fun, isn't it?"],
+    ["かっぱさんと旅行に来ました。", "I came on a trip with Kappa."],
+    ["旅行の写真をたくさん撮りました。", "I took a lot of photos on the trip."],
+    ["私たちの旅行は長いですね。", "Our trip is a long one, isn't it?"],
+    ["来週、友達も旅行に来ます。", "My friend is coming on a trip next week too."],
+    ["去年、この神社に来ました。", "I came to this shrine last year."],
+    ["去年の春に日本に来ました。", "I came to Japan last spring."],
+    ["去年は雪が多かったです。", "There was a lot of snow last year."],
+    ["去年、てんぐさんに会いました。", "I met Tengu last year."],
+    ["一日に三回ご飯を食べます。", "I eat three times a day."],
+    ["毎年一回、旅行に行きます。", "I go on a trip once every year."],
+    ["何回ですか。", "How many times?"],
+    ["この山に二回登ったことがあります。", "I've climbed this mountain twice."],
+    ["きつねさんは、この神社に何回来ましたか。", "How many times has Kitsune come to this shrine?"],
+    ["こんな高い山は初めてです。", "This is my first time on a mountain this high."],
+    ["こんな大きい木を見たことがありますか。", "Have you ever seen a tree this big?"],
+    ["こんな静かな神社が好きです。", "I like quiet shrines like this."],
+    ["こんなきれいな水は初めてです。", "This is the first time I've seen water this clean."],
+    ["これはお寺じゃないです。神社です。", "This isn't a temple. It's a shrine."],
+    ["村にお寺がありますか。", "Is there a temple in the village?"],
+    ["お寺に行ったことがありますか。", "Have you ever been to a temple?"],
+    ["山に登ったことがありますか。", "Have you ever climbed a mountain?"],
+    ["はい、二回登ったことがあります。", "Yes, I've climbed one twice."],
+    ["てんぐさんに会ったことがありますか。", "Have you ever met Tengu?"],
+    ["いいえ、てんぐさんに会ったことがありません。", "No, I've never met Tengu."],
+    ["温泉に入ったことがあります。", "I've been in a hot spring."],
+    ["飛行機に乗ったことがありますか。", "Have you ever been on a plane?"],
+    ["かっぱさんは電車に乗ったことがあります。", "Kappa has been on a train."],
+    ["日本の山に登ったことがありません。", "I've never climbed a mountain in Japan."],
+    ["きつねさんは、この神社に来たことがあります。", "Kitsune has been to this shrine before."],
+    ["お寺で写真を撮ったことがありますか。", "Have you ever taken photos at a temple?"],
+    ["こんな古い神社に来たことがありません。", "I've never been to a shrine this old."],
+    ["去年、ここで大きい木の写真を撮りました。", "Last year I took a photo of the big tree here."]
+  ],
+  "dialogue": [
+    ["kitsune", "この神社は古いですよ。", "This shrine is old, you know."],
+    ["you", "きつねさんは、この神社に来たことがありますか。", "Kitsune, have you ever been to this shrine?"],
+    ["kitsune", "はい、去年、一回来ました。", "Yes, I came once, last year."],
+    ["kappa", "私は初めてです。こんな大きい木を見たことがありません。", "It's my first time. I've never seen a tree this big."],
+    ["you", "私もです。かっぱさんは、てんぐさんに会ったことがありますか。", "Me neither. Kappa, have you ever met Tengu?"],
+    ["kappa", "はい。てんぐさんは時々私の村に来ますよ。", "Yes. Tengu sometimes comes to my village, you know."]
+  ],
+  "questions": [
+    ["When did Kitsune come to this shrine before?", "Last year", "Yesterday", "Never"],
+    ["What has Kappa never seen before?", "A tree this big", "A shrine", "Tengu"],
+    ["Where does Tengu sometimes come?", "To Kappa's village", "To the hot spring town", "To the temple"]
+  ],
+  "homework": [
+    ["山に[登りた]ことがあります。", "登った", "登って", "I've climbed a mountain before.", "Before ことがあります comes the ta-form: 登る → 登った."],
+    ["お寺に行ったこと[を]ありますか。", "が", "に", "Have you ever been to a temple?", "This pattern always says ことがあります, with が."],
+    ["この山に二[個]登ったことがあります。", "回", "本", "I've climbed this mountain twice.", "回 counts how many times you do something; 個 counts small things."],
+    ["去年、この神社に[来ます]。", "来ました", "来ましょう", "I came to this shrine last year.", "去年 is last year, so it is past: 来ました."]
+  ],
+  "translate": [
+    ["I've met Tengu twice.", "てんぐさんに[一回]会ったことがあります。", "二回", "二人", "The teacher wrote twice, so it is 二回; 一回 is once."],
+    ["Have you ever been to a temple in Japan?", "日本の[神社]に行ったことがありますか。", "お寺", "お茶", "The teacher wrote temple, so it is お寺; 神社 is a shrine."],
+    ["I've never climbed a mountain.", "山に登ったことが[あります]。", "ありません", "います", "The teacher wrote “never”, so it is ありません."],
+    ["I came to Japan last year.", "[先週]、日本に来ました。", "去年", "明日", "The teacher wrote last year, so it is 去年; 先週 is last week."]
+  ],
+  "essay": [
+    {"title": "Kitsune and the mountain shrine", "lines": [
+      ["きつねさんは去年、この神社に来ました。", "Kitsune came to this shrine last year."],
+      ["今日も、きつねさんは神社に来ました。", "Today Kitsune came to the shrine again."],
+      ["きつねさんは、この神社に[三回]来たことがあります。", "二回", "二つ", "Kitsune has been to this shrine twice.", "Kitsune came last year and again today: that is two times, 二回."],
+      ["私は初めてです。", "It's my first time."]
+    ]},
+    {"title": "My friend's plane", "lines": [
+      ["友達は去年、飛行機で日本に来ました。", "My friend came to Japan by plane last year."],
+      ["友達は飛行機に三回乗ったことがあります。", "My friend has been on a plane three times."],
+      ["私は飛行機に乗ったことが[あります]。", "ありません", "いません", "I've never been on a plane.", "Kappa wants to ride one someday, so he has never been on one: ありません."],
+      ["いつか乗りたいです。", "I want to ride one someday."]
+    ]}
+  ],
+  "call": {
+    "from": "tengu",
+    "about": "Tengu calls from up on the mountain to ask where you are.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tengu", "もしもし。てんぐです。", "Hello. This is Tengu."],
+      ["you", "こんにちは、てんぐさん。", "Say hello to Tengu.", ["もしもし、こんにちは。", "こんにちは。"], ["こんばんは、てんぐさん。", "ごちそうさまでした。"]],
+      ["tengu", "今、どこにいますか。", "Where are you now?"],
+      ["you", "神社にいます。", "Say you're at the shrine.", ["今、神社にいます。"], ["神社に行きます。", "お寺にいます。"]],
+      ["tengu", "そうですか。山に登ったことがありますか。", "I see. Have you ever climbed a mountain?"],
+      ["you", "いいえ、初めてです。", "Say no, it's your first time.", ["いいえ、登ったことがありません。", "初めてです。"], ["はい、二回登りました。", "いいえ、去年です。"]],
+      ["tengu", "私は毎日登りますよ。お弁当を食べましたか。", "I climb it every day, you know. Did you eat your bento?"],
+      ["you", "はい、食べました。おいしかったです。", "Say yes, and it was delicious.", ["はい、食べました。"], ["いいえ、食べませんでした。", "はい、切りました。"]],
+      ["tengu", "四時ごろ、上で会いましょう。", "Let's meet up there around 4:00."],
+      ["you", "はい、四時ごろ行きます。", "Say OK, you'll be there around 4:00.", ["はい、四時ごろです。"], ["はい、四時に寝ます。", "はい、九時ごろ行きます。"]],
+      ["tengu", "はい。しつれいします。", "Good. Goodbye."]
+    ]
+  }
+}

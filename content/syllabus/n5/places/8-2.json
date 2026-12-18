@@ -1,0 +1,99 @@
+{
+  "words": {
+    "お弁当": ["boxed lunch, bento", "ここでお弁当を食べましょう。", "Let's eat our bento here."],
+    "いただきます": ["(said before you eat or drink) let's eat; I'll have some", "はい、いただきます。", "Yes, I'll have some, thank you."],
+    "ごちそうさまでした": ["(said after eating) thank you for the meal", "ごちそうさまでした。おいしかったです。", "Thank you for the meal. It was delicious."],
+    "お酒": ["alcohol; sake (rice wine)", "てんぐさんはお酒が好きです。", "Tengu likes sake."],
+    "たくさん": ["a lot, many, much", "お弁当にご飯がたくさんあります。", "There's a lot of rice in the bento."],
+    "半分": ["half", "りんごを半分に切ります。", "I'll cut the apple in half."],
+    "切る": ["to cut", "たぬきさんはりんごを切ります。", "Tanuki cuts the apple."],
+    "後": ["after; later", "ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea."]
+  },
+  "grammar": {
+    "G64": {
+      "explain": "To say you do one thing after another, put the ta-form before あとで: 食べたあとで (after eating). The second thing comes next: 食べたあとで、休みます. Past or not goes on the last verb: 食べたあとで、休みました (we rested). After a noun, use の: ご飯の後で. 後 is often written あと.",
+      "examples": [["お弁当を食べたあとで、少し休みます。", "After eating our bento, we rest a little."], ["りんごを切ったあとで、手を洗いました。", "After cutting the apple, I washed my hands."]]
+    }
+  },
+  "sentences": [
+    ["ここでお弁当を食べましょう。", "Let's eat our bento here."],
+    ["きつねさんがお弁当を作りました。", "Kitsune made the bentos."],
+    ["たぬきさんのお弁当は大きいですね。", "Tanuki's bento is big, isn't it?"],
+    ["お弁当はかばんの中にあります。", "The bentos are in the bag."],
+    ["十二時にお弁当を食べます。", "We eat our bento at 12:00."],
+    ["今日のお弁当は何ですか。", "What's in today's bento?"],
+    ["はい、いただきます。", "Yes, I'll have some, thank you."],
+    ["お茶ですか。いただきます。", "Green tea? I'll have some, thank you."],
+    ["お弁当です。いただきます。", "Here's the bento. Let's eat!"],
+    ["ごちそうさまでした。おいしかったです。", "Thank you for the meal. It was delicious."],
+    ["きつねさん、お弁当、ごちそうさまでした。", "Kitsune, thank you for the bento meal."],
+    ["ごちそうさまでした。とてもおいしいお弁当でした。", "Thank you for the meal. It was a very good bento."],
+    ["てんぐさんはお酒が好きです。", "Tengu likes sake."],
+    ["かっぱさんはお酒を飲みません。", "Kappa doesn't drink alcohol."],
+    ["子供はお酒を飲んではいけません。", "Children must not drink alcohol."],
+    ["たぬきさんはてんぐさんのお酒を持っています。", "Tanuki is carrying Tengu's sake."],
+    ["このお酒は高かったです。", "This sake was expensive."],
+    ["お弁当にご飯がたくさんあります。", "There's a lot of rice in the bento."],
+    ["たくさん食べてください。", "Please eat a lot."],
+    ["たぬきさんは荷物がたくさんあります。", "Tanuki has a lot of luggage."],
+    ["木の上に鳥がたくさんいます。", "There are a lot of birds up in the trees."],
+    ["今日もたくさん歩きました。", "We walked a lot today too."],
+    ["りんごを半分に切ります。", "I'll cut the apple in half."],
+    ["お弁当を半分食べました。", "I ate half of my bento."],
+    ["このお菓子を半分どうぞ。", "Have half of this sweet."],
+    ["水を半分飲みました。", "I drank half of the water."],
+    ["たぬきさんはりんごを切ります。", "Tanuki cuts the apple."],
+    ["ナイフで切ってください。", "Please cut it with a knife."],
+    ["パンを切りましょうか。", "Shall I cut the bread?"],
+    ["かっぱさんはナイフで手を切りました。", "Kappa cut his hand with a knife."],
+    ["ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea."],
+    ["お弁当を食べたあとで、少し休みます。", "After eating our bento, we rest a little."],
+    ["食べたあとで、神社に行きます。", "After eating, we go to the shrine.", ["食べたあとで、神社へ行きます。"]],
+    ["りんごを切ったあとで、手を洗いました。", "After cutting the apple, I washed my hands."],
+    ["写真を撮ったあとで、お弁当を食べました。", "After taking photos, we ate our bento."],
+    ["歯を磨いたあとで、寝ます。", "I go to bed after brushing my teeth."],
+    ["山に登ったあとで、温泉に入りたいです。", "After climbing the mountain, I want to get in a hot spring."],
+    ["朝ご飯を食べたあとで、村を出ました。", "We left the village after eating breakfast."],
+    ["あとで電話をかけます。", "I'll call later."],
+    ["お茶の後で、少し歩きましょう。", "After the tea, let's walk a little."]
+  ],
+  "dialogue": [
+    ["kitsune", "十二時ですね。ここでお弁当を食べましょう。", "It's 12:00. Let's eat our bento here."],
+    ["you", "はい。いただきます。", "OK. Let's eat!"],
+    ["tanuki", "りんごもありますよ。半分に切りましょうか。", "There are apples too, you know. Shall I cut one in half?"],
+    ["you", "ありがとうございます。たぬきさん、その大きい箱は何ですか。", "Thank you. Tanuki, what's that big box?"],
+    ["tanuki", "てんぐさんのお酒です。私は飲みませんよ。", "It's sake for Tengu. I don't drink it, you know."],
+    ["kitsune", "食べたあとで、少し休みます。それから、神社に行きますよ。", "After eating, we rest a little. Then we go to the shrine."]
+  ],
+  "questions": [
+    ["What time is it?", "12:00", "7:00", "4:00"],
+    ["What is in Tanuki's big box?", "Sake for Tengu", "Apples", "Bentos"],
+    ["What will they do after eating?", "Rest a little", "Go back to the village", "Cut more apples"]
+  ],
+  "homework": [
+    ["お弁当を[食べる]あとで、休みます。", "食べた", "食べて", "After eating our bento, we rest.", "Before あとで the verb is always in the ta-form: 食べたあとで."],
+    ["たぬきさんはりんごを[切ます]。", "切ります", "切るます", "Tanuki cuts the apple.", "切る looks like a る-verb, but it is a う-verb: 切ります, 切った."],
+    ["ご飯[を]後で、お茶を飲みます。", "の", "に", "After the meal, we drink green tea.", "A noun joins 後 with の: ご飯の後で."],
+    ["ごちそうさまでした。[おいしいです]。", "おいしかったです", "おいしくないです", "Thank you for the meal. It was delicious.", "The meal is over, so it is past: おいしかったです."]
+  ],
+  "translate": [
+    ["Tanuki cuts the apple in half.", "たぬきさんはりんごを[三つ]に切ります。", "半分", "半", "The teacher wrote “in half”, so it is 半分; 三つに切ります is to cut it into three."],
+    ["After eating, we rest a little.", "[食べる前に]、少し休みます。", "食べたあとで", "食べてあとで", "The teacher wrote “after”, so it is 食べたあとで; 食べる前に means before eating."],
+    ["Kappa doesn't drink alcohol.", "かっぱさんはお酒を[飲みます]。", "飲みません", "飲みました", "The teacher wrote “doesn't”, so it is 飲みません."],
+    ["I ate half of my bento.", "お弁当を[全部]食べました。", "半分", "半", "The teacher wrote half, so it is 半分; 全部 means all of it."]
+  ],
+  "essay": [
+    {"title": "Kitsune's bentos", "lines": [
+      ["今朝、きつねさんはお弁当を四つ作りました。", "This morning Kitsune made four bentos."],
+      ["たぬきさんと、きつねさんと、友達と、私のお弁当です。", "They're for Tanuki, Kitsune, my friend and me."],
+      ["十二時に、[三人]でお弁当を食べました。", "四人", "四つ", "At 12:00 the four of us ate our bentos.", "There are four bentos, for Tanuki, Kitsune, Kappa's friend and Kappa, so it is 四人."],
+      ["ごちそうさまでした。とてもおいしかったです。", "Thank you for the meal. It was very good."]
+    ]},
+    {"title": "After lunch at the rest hut", "lines": [
+      ["お弁当を食べたあとで、お茶を飲みました。", "After eating our bento, we drank green tea."],
+      ["たぬきさんはりんごを切りました。", "Tanuki cut an apple."],
+      ["りんごを食べたあとで、少し休みました。", "After eating the apple, we rested a little."],
+      ["一時に、神社に[行きます]。", "行きました", "行きましょう", "At 1:00 we went to the shrine.", "Kappa writes about what already happened, like the lines before, so it is past: 行きました."]
+    ]}
+  ]
+}

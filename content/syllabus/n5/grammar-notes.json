@@ -1502,5 +1502,2496 @@
         "The thing comes first: 箱の上 is on the box; 上の箱 is the box on top."
       ]
     ]
+  },
+  "G25": {
+    "form": [
+      "Person ＋ と ＋ Verb",
+      "誰 ＋ と ＋ Verb ＋ か"
+    ],
+    "points": [
+      "と after a person says who you do something with: きつねさんと働きます (I work with Kitsune).",
+      "The person with と can come just before the verb, or before the place: 大学に友達と行きます, 友達と大学に行きます.",
+      "To ask who with: 誰と行きますか.",
+      "Between two nouns, と still means “and”: パンと卵 (bread and eggs)."
+    ],
+    "examples": [
+      [
+        "きつねさんと働きます。",
+        "I work with Kitsune.",
+        ""
+      ],
+      [
+        "大学に友達と行きます。",
+        "I go to the university with my friend.",
+        ""
+      ],
+      [
+        "昨日、駅にきつねさんと行きました。",
+        "Yesterday I went to the station with Kitsune.",
+        ""
+      ],
+      [
+        "誰と働きますか。",
+        "Who do you work with?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "きつねさんに働きます。",
+        "きつねさんと働きます。",
+        "The person you do something with takes と, not に."
+      ],
+      [
+        "友達を学校に行きます。",
+        "学校に友達と行きます。",
+        "“With my friend” is 友達と; を marks the thing a verb acts on."
+      ]
+    ]
+  },
+  "G27": {
+    "form": [
+      "Noun ＋ や ＋ Noun ＋ を／が／です …"
+    ],
+    "points": [
+      "や joins nouns like と, but it says there are other things too: 魚や野菜 (fish, vegetables and so on).",
+      "と gives the whole list: 魚と野菜 is fish and vegetables, and nothing else.",
+      "Use や only between nouns, not between verbs or adjectives.",
+      "The list still takes its particle before the verb: パンやりんごを買いました."
+    ],
+    "examples": [
+      [
+        "晩ご飯は魚や野菜です。",
+        "For dinner there's fish, vegetables and so on.",
+        ""
+      ],
+      [
+        "店でパンやりんごを買いました。",
+        "I bought things like bread and apples at the shop.",
+        ""
+      ],
+      [
+        "お茶やコーヒーを飲みます。",
+        "I drink things like green tea and coffee.",
+        ""
+      ],
+      [
+        "村に学校や店があります。",
+        "In the village there are things like a school and shops.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "魚や野菜買いました。",
+        "魚や野菜を買いました。",
+        "The list still needs を before the verb."
+      ],
+      [
+        "朝ご飯を食べますや、お茶を飲みます。",
+        "朝ご飯を食べます。お茶も飲みます。",
+        "や joins nouns only, not verbs."
+      ]
+    ]
+  },
+  "G43": {
+    "form": [
+      "Verb (ます form) → ませんか",
+      "一緒に ＋ Verb ＋ ませんか"
+    ],
+    "points": [
+      "ませんか invites someone: 行きませんか (would you like to go?). It looks like a “not” question, but it is a friendly, polite offer.",
+      "Put it in place of ます: 飲みます → 飲みませんか.",
+      "一緒に (together) makes it clear you want them to join you: 一緒に散歩に行きませんか.",
+      "To say yes: はい、行きましょう. To say no politely, start with すみません: すみません、今日は忙しいです."
+    ],
+    "examples": [
+      [
+        "一緒に散歩に行きませんか。",
+        "Would you like to go for a walk together?",
+        ""
+      ],
+      [
+        "お茶を飲みませんか。",
+        "Won't you have some green tea?",
+        ""
+      ],
+      [
+        "日曜日、映画に行きませんか。",
+        "Would you like to go to a movie on Sunday?",
+        ""
+      ],
+      [
+        "すみません、今日は忙しいです。",
+        "Sorry, I'm busy today.",
+        "a polite no"
+      ]
+    ],
+    "mistakes": [
+      [
+        "一緒に公園に行きますか。",
+        "一緒に公園に行きませんか。",
+        "行きますか only asks if they are going; to invite, use ませんか."
+      ],
+      [
+        "映画に行くませんか。",
+        "映画に行きませんか。",
+        "ませんか goes where ます goes: 行きます → 行きませんか."
+      ]
+    ]
+  },
+  "G44": {
+    "form": [
+      "Verb (ます form) → ましょう"
+    ],
+    "points": [
+      "ましょう means “let's”: 行きましょう (let's go).",
+      "Put it in place of ます: 歩きます → 歩きましょう.",
+      "It is the usual way to say yes to an invitation: 行きませんか。― はい、行きましょう.",
+      "It also makes a suggestion: 三時に駅に行きましょう (let's go to the station at 3:00)."
+    ],
+    "examples": [
+      [
+        "公園に行きましょう。",
+        "Let's go to the park.",
+        ""
+      ],
+      [
+        "一緒に行きましょう。",
+        "Let's go together.",
+        ""
+      ],
+      [
+        "映画館まで歩きましょう。",
+        "Let's walk to the cinema.",
+        ""
+      ],
+      [
+        "はい、行きましょう。",
+        "Yes, let's go.",
+        "saying yes to an invitation"
+      ]
+    ],
+    "mistakes": [
+      [
+        "公園に行くましょう。",
+        "公園に行きましょう。",
+        "ましょう goes where ます goes: 行きます → 行きましょう."
+      ],
+      [
+        "音楽を聞きましょうます。",
+        "音楽を聞きましょう。",
+        "ましょう takes the place of ます; don't use both."
+      ]
+    ]
+  },
+  "G45": {
+    "form": [
+      "Verb (ます form) → ましょうか",
+      "何／どこ … ＋ Verb ＋ ましょうか"
+    ],
+    "points": [
+      "ましょうか offers to do something for the other person: 持ちましょうか (shall I carry it?).",
+      "Put it in place of ます: 入れます → 入れましょうか.",
+      "With a question word, it asks what to do: 何を作りましょうか (what shall we make?), どこに置きましょうか (where shall I put it?).",
+      "To say yes: はい、おねがいします. Without か, ましょう is “let's”; with か it is “shall I, shall we”."
+    ],
+    "examples": [
+      [
+        "お茶を入れましょうか。",
+        "Shall I make some green tea?",
+        ""
+      ],
+      [
+        "その箱を持ちましょうか。",
+        "Shall I carry that box?",
+        ""
+      ],
+      [
+        "どこに置きましょうか。",
+        "Where shall I put it?",
+        ""
+      ],
+      [
+        "はい、おねがいします。",
+        "Yes, please.",
+        "saying yes to an offer"
+      ]
+    ],
+    "mistakes": [
+      [
+        "お皿を出しますか。",
+        "お皿を出しましょうか。",
+        "出しますか asks if they will put them out; to offer, use ましょうか."
+      ],
+      [
+        "持つましょうか。",
+        "持ちましょうか。",
+        "ましょうか goes where ます goes: 持ちます → 持ちましょうか."
+      ]
+    ]
+  },
+  "G47": {
+    "form": [
+      "Noun ＋ が ＋ 欲しいです",
+      "何 ＋ が ＋ 欲しいですか"
+    ],
+    "points": [
+      "欲しいです says you want a thing: お茶が欲しいです (I want some green tea).",
+      "The thing you want takes が: 財布が欲しいです.",
+      "欲しい is an い-adjective, so it goes like 大きい: 新しい財布が欲しいです.",
+      "Say it about yourself, or ask the person you are talking to: 何が欲しいですか. Japanese says it another way about other people, which comes at a later level."
+    ],
+    "examples": [
+      [
+        "お茶が欲しいです。",
+        "I want some green tea.",
+        ""
+      ],
+      [
+        "新しい財布が欲しいです。",
+        "I want a new wallet.",
+        ""
+      ],
+      [
+        "何が欲しいですか。",
+        "What do you want?",
+        ""
+      ],
+      [
+        "水が欲しいです。",
+        "I want some water.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "新しい財布を欲しいです。",
+        "新しい財布が欲しいです。",
+        "With 欲しい, the thing you want takes が."
+      ],
+      [
+        "お茶が欲しいます。",
+        "お茶が欲しいです。",
+        "欲しい is an adjective, so it takes です, not ます."
+      ]
+    ]
+  },
+  "G42": {
+    "form": [
+      "Verb (ます form) → たいです",
+      "Noun ＋ を／が ＋ Verb-たいです"
+    ],
+    "points": [
+      "たいです says you want to do something: 行きたいです (I want to go).",
+      "Put たい in place of ます: 撮ります → 撮りたいです, 飲みます → 飲みたいです.",
+      "The thing can take を or が: 写真を撮りたいです, 写真が撮りたいです.",
+      "Like 欲しい, use it about yourself, or in a question to the person you are talking to: どこに行きたいですか.",
+      "欲しい is for things (カメラが欲しいです); たい is for doing (写真を撮りたいです)."
+    ],
+    "examples": [
+      [
+        "海に行きたいです。",
+        "I want to go to the sea.",
+        ""
+      ],
+      [
+        "写真を撮りたいです。",
+        "I want to take photos.",
+        ""
+      ],
+      [
+        "何が食べたいですか。",
+        "What do you want to eat?",
+        ""
+      ],
+      [
+        "新しいお茶が飲みたいです。",
+        "I want to drink the new green tea.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "海に行くたいです。",
+        "海に行きたいです。",
+        "たい goes where ます goes: 行きます → 行きたいです."
+      ],
+      [
+        "写真を撮りますたいです。",
+        "写真を撮りたいです。",
+        "たい takes the place of ます; don't use both."
+      ]
+    ]
+  },
+  "G46": {
+    "form": [
+      "Verb (ます form without ます) ＋ に ＋ 行きます／来ます",
+      "Place ＋ に ＋ … Verb ＋ に ＋ 行きます"
+    ],
+    "points": [
+      "This says what you go or come somewhere to do: 読みに行きます (go to read).",
+      "Take the ます form and drop ます: 読みます → 読み. Then add に行きます: 本を読みに行きます.",
+      "The place you go to can come first: 図書館に本を読みに行きます (I go to the library to read books).",
+      "It works with 来ます too: 漢字を習いに来ました (I came to learn kanji).",
+      "Some nouns take に行きます straight away: 散歩に行きます, 買い物に行きます."
+    ],
+    "examples": [
+      [
+        "図書館に本を読みに行きます。",
+        "I go to the library to read books.",
+        ""
+      ],
+      [
+        "学校に漢字を習いに来ました。",
+        "I came to the school to learn kanji.",
+        ""
+      ],
+      [
+        "新聞を買いに行きました。",
+        "I went to buy a newspaper.",
+        ""
+      ],
+      [
+        "町に本を買いに行きます。",
+        "I'm going to the town to buy books.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "本を読むに行きます。",
+        "本を読みに行きます。",
+        "Use the ます form without ます: 読み, not 読む."
+      ],
+      [
+        "図書館で本を読みに行きます。",
+        "図書館に本を読みに行きます。",
+        "The place you go to takes に, not で."
+      ]
+    ]
+  },
+  "G78": {
+    "form": [
+      "いつ ＋ … ＋ か",
+      "どうして／なぜ ＋ … ＋ か"
+    ],
+    "points": [
+      "いつ means “when”: いつ町に行きますか (when are you going to the town?).",
+      "どうして and なぜ both mean “why”. どうして is the everyday word; なぜ sounds a little more formal.",
+      "The question word goes where the answer would go: 晩ご飯はいつですか。― 七時です.",
+      "A clock time takes に (七時に), but いつ takes no に: いつ来ましたか.",
+      "To answer why, you can say what you came to do: どうして来ましたか。― 漢字を習いに来ました.",
+      "One more question word, for “how”, comes in the next lesson."
+    ],
+    "examples": [
+      [
+        "いつ町に行きますか。",
+        "When are you going to the town?",
+        ""
+      ],
+      [
+        "晩ご飯はいつですか。",
+        "When is dinner?",
+        ""
+      ],
+      [
+        "どうして昨日、来ませんでしたか。",
+        "Why didn't you come yesterday?",
+        ""
+      ],
+      [
+        "なぜ漢字を習いますか。",
+        "Why are you learning kanji?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "いつに来ましたか。",
+        "いつ来ましたか。",
+        "いつ takes no に."
+      ],
+      [
+        "何日本に来ましたか。",
+        "どうして日本に来ましたか。",
+        "To ask why, use どうして or なぜ; 何 asks what."
+      ]
+    ]
+  },
+  "G32": {
+    "form": [
+      "い-adjective without its last い ＋ くないです",
+      "寒い → 寒くないです"
+    ],
+    "points": [
+      "To say an い-adjective is not so, drop the last い and add くないです: 寒い → 寒くないです (it isn't cold), 高い → 高くないです (it isn't expensive).",
+      "じゃないです is for nouns: 雨じゃないです. Don't put it after an い-adjective: not 寒いじゃないです.",
+      "You may also hear 寒くありません. It means the same, a little more formal."
+    ],
+    "examples": [
+      [
+        "夜は寒くないです。",
+        "It isn't cold at night.",
+        ""
+      ],
+      [
+        "このカレーは辛くないです。",
+        "This curry isn't spicy.",
+        ""
+      ],
+      [
+        "駅は遠くないです。",
+        "The station isn't far.",
+        ""
+      ],
+      [
+        "いいえ、寒くないです。",
+        "No, I'm not cold.",
+        "answering 寒いですか"
+      ],
+      [
+        "今日の夜は暑くないです。",
+        "It isn't hot this evening.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "夜は寒いじゃないです。",
+        "夜は寒くないです。",
+        "寒い is an い-adjective: change い to くない. じゃないです is for nouns."
+      ],
+      [
+        "夜は寒いくないです。",
+        "夜は寒くないです。",
+        "Drop the last い first: 寒い → 寒 → 寒くない."
+      ]
+    ]
+  },
+  "G33": {
+    "form": [
+      "い-adjective without its last い ＋ かったです",
+      "暑い → 暑かったです",
+      "Not, in the past: 暑くなかったです"
+    ],
+    "points": [
+      "For the past, drop the last い and add かったです: 暑い → 暑かったです (it was hot), 大きい → 大きかったです (it was big).",
+      "End with です, not でした: かった already says the past. Not 暑かったでした.",
+      "でした is for nouns: 雨でした (it was rainy). Not 暑いでした.",
+      "Not, in the past: drop い and add くなかったです: 寒くなかったです (it wasn't cold)."
+    ],
+    "examples": [
+      [
+        "今日の昼は暑かったです。",
+        "It was hot in the daytime today.",
+        ""
+      ],
+      [
+        "花火は大きかったです。",
+        "The fireworks were big.",
+        ""
+      ],
+      [
+        "おととしの冬は暖かかったです。",
+        "The winter before last was warm.",
+        ""
+      ],
+      [
+        "祭りのお菓子はおいしかったです。",
+        "The festival sweets were delicious.",
+        ""
+      ],
+      [
+        "昨日の夜は寒くなかったです。",
+        "It wasn't cold last night.",
+        "not, in the past"
+      ]
+    ],
+    "mistakes": [
+      [
+        "昨日は暑いでした。",
+        "昨日は暑かったです。",
+        "暑い is an い-adjective: its past is 暑かったです. でした is for nouns."
+      ],
+      [
+        "花火は大きかったでした。",
+        "花火は大きかったです。",
+        "かった already says the past, so end with です."
+      ]
+    ]
+  },
+  "G34": {
+    "form": [
+      "な-adjective ＋ です",
+      "な-adjective ＋ な ＋ Noun"
+    ],
+    "points": [
+      "静か, 賑やか, きれい and 有名 are な-adjectives. With です they work like nouns: 静かです (it's quiet).",
+      "Before a noun they take な: 静かな町 (a quiet town), 賑やかな祭り (a lively festival).",
+      "No な before です: 有名です, not 有名なです.",
+      "きれい ends in い, but it is a な-adjective: きれいな花, not きれい花."
+    ],
+    "examples": [
+      [
+        "静かな町です。",
+        "It's a quiet town.",
+        ""
+      ],
+      [
+        "この祭りは有名です。",
+        "This festival is famous.",
+        ""
+      ],
+      [
+        "賑やかな祭りが好きです。",
+        "I like lively festivals.",
+        ""
+      ],
+      [
+        "きれいな花ですね。",
+        "What a pretty flower.",
+        "きれい takes な"
+      ],
+      [
+        "提灯がきれいですね。",
+        "The lanterns are pretty, aren't they?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "静かの町です。",
+        "静かな町です。",
+        "Before a noun, a な-adjective takes な, not の."
+      ],
+      [
+        "この祭りは有名なです。",
+        "この祭りは有名です。",
+        "な comes only before a noun; before です there is none."
+      ]
+    ]
+  },
+  "G35": {
+    "form": [
+      "な-adjective ＋ じゃないです (is not)",
+      "な-adjective ＋ でした (was)",
+      "な-adjective ＋ じゃなかったです (was not)"
+    ],
+    "points": [
+      "A な-adjective changes like a noun: 静かじゃないです, 静かでした, 静かじゃなかったです, just like 雨じゃないです and 雨でした.",
+      "Never くない or かった: those are for い-adjectives. Not 静かくないです, not 静かかったです.",
+      "きれい looks like an い-adjective, but it is not: きれいじゃないです, きれいでした."
+    ],
+    "examples": [
+      [
+        "道は賑やかじゃないです。",
+        "The street isn't lively.",
+        ""
+      ],
+      [
+        "昨日の夜は静かでした。",
+        "It was quiet last night.",
+        ""
+      ],
+      [
+        "昨日の夜は賑やかじゃなかったです。",
+        "Last night wasn't lively.",
+        ""
+      ],
+      [
+        "提灯さんは元気じゃないです。",
+        "Chochin isn't in good spirits.",
+        ""
+      ],
+      [
+        "花火はきれいでした。",
+        "The fireworks were beautiful.",
+        "きれい: でした"
+      ]
+    ],
+    "mistakes": [
+      [
+        "道は賑やかくないです。",
+        "道は賑やかじゃないです。",
+        "賑やか is a な-adjective: “not” is じゃないです."
+      ],
+      [
+        "昨日の夜は静かかったです。",
+        "昨日の夜は静かでした。",
+        "The past of a な-adjective is でした."
+      ],
+      [
+        "この道はきれいくないです。",
+        "この道はきれいじゃないです。",
+        "きれい is a な-adjective, though it ends in い."
+      ]
+    ]
+  },
+  "G39": {
+    "form": [
+      "とても ＋ adjective",
+      "あまり ＋ “not” form (〜くないです／〜じゃないです)"
+    ],
+    "points": [
+      "とても means “very”. Put it right before the adjective: とても重いです (it's very heavy).",
+      "あまり means “not very”, and it needs a “not” form after it: あまり高くないです (it's not very expensive), あまり賑やかじゃないです.",
+      "Not あまり高いです, and not とても高くないです: あまり goes with “not”, とても without it."
+    ],
+    "examples": [
+      [
+        "この箱はとても重いです。",
+        "This box is very heavy.",
+        ""
+      ],
+      [
+        "日本語はとても難しいです。",
+        "Japanese is very difficult.",
+        ""
+      ],
+      [
+        "このカレーはあまり辛くないです。",
+        "This curry isn't very spicy.",
+        ""
+      ],
+      [
+        "祭りはあまり賑やかじゃないです。",
+        "The festival isn't very lively.",
+        "な-adjective"
+      ],
+      [
+        "あまり高くないですよ。",
+        "It's not very expensive, you know.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "あまり高いです。",
+        "あまり高くないです。",
+        "あまり needs a “not” form after it."
+      ],
+      [
+        "とても高くないです。",
+        "あまり高くないです。",
+        "For “not very”, use あまり."
+      ]
+    ]
+  },
+  "G37": {
+    "form": [
+      "Person ＋ は ＋ skill ＋ が ＋ 上手です／下手です"
+    ],
+    "points": [
+      "The skill takes が, not を: 歌が上手です (is good at singing), 歌が下手です (is bad at singing).",
+      "No な before です: 上手です, not 上手なです.",
+      "上手 is praise, for other people. About yourself, say 下手です or 上手じゃないです: 上手です about yourself sounds like boasting."
+    ],
+    "examples": [
+      [
+        "提灯さんは歌が上手です。",
+        "Chochin is good at singing.",
+        ""
+      ],
+      [
+        "私は歌が下手です。",
+        "I'm bad at singing.",
+        ""
+      ],
+      [
+        "かっぱさんは歌が上手ですね。",
+        "Kappa, you're good at singing!",
+        "praising"
+      ],
+      [
+        "友達は日本語が上手です。",
+        "My friend is good at Japanese.",
+        ""
+      ],
+      [
+        "私は歌が上手じゃないです。",
+        "I'm not good at singing.",
+        "about yourself"
+      ]
+    ],
+    "mistakes": [
+      [
+        "提灯さんは歌を上手です。",
+        "提灯さんは歌が上手です。",
+        "The skill takes が, not を."
+      ],
+      [
+        "歌が上手なです。",
+        "歌が上手です。",
+        "No な before です."
+      ]
+    ]
+  },
+  "G38": {
+    "form": [
+      "Thing ＋ が ＋ わかります",
+      "わかりません (don't understand)",
+      "わかりました (I see, I've got it)"
+    ],
+    "points": [
+      "What you understand takes が, not を: 日本語がわかります (I understand Japanese).",
+      "Not: わかりません. To ask: この言葉がわかりますか.",
+      "わかりました means “I've got it” or “I see”, said the moment you understand."
+    ],
+    "examples": [
+      [
+        "この言葉がわかりますか。",
+        "Do you understand this word?",
+        ""
+      ],
+      [
+        "意味がわかりません。",
+        "I don't understand the meaning.",
+        ""
+      ],
+      [
+        "英語がわかりますか。",
+        "Do you understand English?",
+        ""
+      ],
+      [
+        "はい、わかります。",
+        "Yes, I understand.",
+        ""
+      ],
+      [
+        "わかりました。雪ですね！",
+        "I've got it. It's snow, right?",
+        "わかりました: got it"
+      ]
+    ],
+    "mistakes": [
+      [
+        "日本語をわかります。",
+        "日本語がわかります。",
+        "With わかる, what you understand takes が."
+      ],
+      [
+        "意味がわかるません。",
+        "意味がわかりません。",
+        "わかる is a う-verb: る becomes り before ません."
+      ]
+    ]
+  },
+  "G83": {
+    "form": [
+      "い-adjective without its last い ＋ く ＋ verb"
+    ],
+    "points": [
+      "Before a verb, an い-adjective says how you do it: change い to く. 大きい → 大きく書きます (write it big).",
+      "More: やさしく言います (say it simply), 短く話します (keep it short), 安く売ります (sell it cheap).",
+      "ゆっくり is already a word for “how”: put it before the verb as it is, with no に: ゆっくり話します."
+    ],
+    "examples": [
+      [
+        "大きく書きます。",
+        "I'll write it big.",
+        ""
+      ],
+      [
+        "漢字を小さく書きました。",
+        "I wrote the kanji small.",
+        ""
+      ],
+      [
+        "やさしく言いましょうか。",
+        "Shall I say it simply?",
+        ""
+      ],
+      [
+        "短く話します。",
+        "I'll keep it short.",
+        ""
+      ],
+      [
+        "たぬきさんは安く売ります。",
+        "Tanuki sells things cheap.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "大きい書きます。",
+        "大きく書きます。",
+        "Before a verb, change い to く."
+      ],
+      [
+        "ゆっくりに話します。",
+        "ゆっくり話します。",
+        "ゆっくり goes before the verb as it is."
+      ]
+    ]
+  },
+  "G68": {
+    "form": [
+      "A ＋ より ＋ B ＋ の ＋ ほう ＋ が ＋ adjective",
+      "B ＋ は ＋ A ＋ より ＋ adjective"
+    ],
+    "points": [
+      "より means “than”, and it goes after the thing that is less: 夏より冬のほうが寒いです (winter is colder than summer).",
+      "Bのほうが marks the one that is more: ほう means “side”, so “winter's side is cold”.",
+      "Another way to say it: 冬は夏より寒いです.",
+      "The adjective doesn't change: 寒いです. Japanese has no “-er” ending."
+    ],
+    "examples": [
+      [
+        "夏より冬のほうが寒いです。",
+        "Winter is colder than summer.",
+        ""
+      ],
+      [
+        "春より秋のほうが好きです。",
+        "I like autumn better than spring.",
+        ""
+      ],
+      [
+        "バスより電車のほうが便利です。",
+        "The train is more convenient than the bus.",
+        ""
+      ],
+      [
+        "提灯さんは私より歌が上手です。",
+        "Chochin sings better than I do.",
+        "B は A より"
+      ],
+      [
+        "赤い花火より青い花火のほうがきれいです。",
+        "The blue fireworks are prettier than the red ones.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "夏から冬のほうが寒いです。",
+        "夏より冬のほうが寒いです。",
+        "“Than” is より; から means “from”."
+      ],
+      [
+        "春より秋のほうを好きです。",
+        "春より秋のほうが好きです。",
+        "With 好き, use が."
+      ]
+    ]
+  },
+  "G69": {
+    "form": [
+      "Group ＋ の中で ＋ X ＋ が ＋ いちばん ＋ adjective",
+      "Group ＋ の中で ＋ 何／どれ／誰／どこ ＋ が ＋ いちばん ＋ adjective ＋ ですか"
+    ],
+    "points": [
+      "いちばん means “most” or “best”: いちばん好きです (I like it best), いちばん安いです (it's the cheapest).",
+      "の中で says the group: 花火の中で (of all the fireworks), 飲み物の中で (of all drinks).",
+      "Ask with 何, どれ, 誰 or どこ, and give them が: 何がいちばん好きですか. Not 何は."
+    ],
+    "examples": [
+      [
+        "花火の中で何色がいちばん好きですか。",
+        "Of all the fireworks, what colour do you like best?",
+        ""
+      ],
+      [
+        "青がいちばん好きです。",
+        "I like blue best.",
+        ""
+      ],
+      [
+        "飲み物の中でお茶がいちばん好きです。",
+        "Of all drinks, I like green tea best.",
+        ""
+      ],
+      [
+        "誰がいちばん歌が上手ですか。",
+        "Who is the best singer?",
+        ""
+      ],
+      [
+        "たぬきさんの店がいちばん安いです。",
+        "Tanuki's stall is the cheapest.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "花火の中に何色がいちばん好きですか。",
+        "花火の中で何色がいちばん好きですか。",
+        "For “of all” a group, say の中で, with で."
+      ],
+      [
+        "何はいちばん好きですか。",
+        "何がいちばん好きですか。",
+        "A question word takes が, not は."
+      ]
+    ]
+  },
+  "G40": {
+    "form": [
+      "Reason (〜です／〜ます) ＋ から、 ＋ result",
+      "どうしてですか ― Reason ＋ から。"
+    ],
+    "points": [
+      "から after a sentence gives the reason: the reason first, then から, then the result. 人が来ましたから、提灯さんは元気です (people came, so Chochin is in good spirits).",
+      "Keep です or ます before から: 好きですから, 晴れですから, 来ましたから.",
+      "Answering どうして (why)? Give the reason with から and stop there: 花火がありますから.",
+      "After a time or a place, から means “from”: 九時から, 駅から."
+    ],
+    "examples": [
+      [
+        "人が来ましたから、提灯さんは元気です。",
+        "People came, so Chochin is in good spirits.",
+        ""
+      ],
+      [
+        "祭りは楽しいですから、毎年来ます。",
+        "The festival is fun, so I come every year.",
+        ""
+      ],
+      [
+        "明日は晴れですから、船に乗りましょう。",
+        "Tomorrow will be clear, so let's take the boat.",
+        ""
+      ],
+      [
+        "花火がありますから。",
+        "Because there are fireworks.",
+        "answering どうして"
+      ],
+      [
+        "提灯さんは雨が嫌いですから、晴れの夜が好きです。",
+        "Chochin hates rain, so Chochin loves clear nights.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "明日は晴れから、船に乗ります。",
+        "明日は晴れですから、船に乗ります。",
+        "After a noun, add です before から."
+      ],
+      [
+        "から人が来ました、提灯さんは元気です。",
+        "人が来ましたから、提灯さんは元気です。",
+        "から comes after the reason, not before it."
+      ]
+    ]
+  },
+  "G41": {
+    "form": [
+      "Sentence (〜です／〜ます) ＋ が、 ＋ sentence",
+      "Sentence。 でも、 sentence。"
+    ],
+    "points": [
+      "が after です or ます joins two sentences with “but”: 難しいですが、おもしろいです (it's difficult, but it's interesting).",
+      "でも also means “but”, and it starts a new sentence: 難しいです。でも、おもしろいです.",
+      "This が is not the が of 好き or あります: it comes after です or ます, and a comma follows it.",
+      "しかし means “however”. It is used more in writing than in talk."
+    ],
+    "examples": [
+      [
+        "日本語は難しいですが、おもしろいです。",
+        "Japanese is difficult, but it's interesting.",
+        ""
+      ],
+      [
+        "夜は涼しいですが、昼は暑いです。",
+        "It's cool at night, but hot in the daytime.",
+        ""
+      ],
+      [
+        "花火はきれいでしたが、少し短かったです。",
+        "The fireworks were beautiful but a little short.",
+        ""
+      ],
+      [
+        "日本語は難しいです。でも、楽しいです。",
+        "Japanese is difficult. But it's fun.",
+        "でも starts a sentence"
+      ],
+      [
+        "雨は嫌いですが、提灯さんも一緒に行きます。",
+        "Chochin hates rain, but Chochin is coming with us too.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "日本語は難しいですでも、おもしろいです。",
+        "日本語は難しいですが、おもしろいです。",
+        "Inside one sentence, “but” is が; でも starts a new sentence."
+      ],
+      [
+        "この店は高いが、おいしいです。",
+        "この店は高いですが、おいしいです。",
+        "In polite talk, keep です before が."
+      ]
+    ]
+  },
+  "G48": {
+    "form": [
+      "る-verb: drop る, add て — 食べる → 食べて",
+      "う-verb ending in う, つ, る → って — 買う → 買って, 待つ → 待って, 乗る → 乗って",
+      "う-verb ending in む, ぶ → んで — 飲む → 飲んで, 並ぶ → 並んで",
+      "う-verb ending in く → いて, ぐ → いで — 書く → 書いて, 泳ぐ → 泳いで",
+      "う-verb ending in す → して — 話す → 話して",
+      "Special: 行く → 行って, 来る → 来て"
+    ],
+    "points": [
+      "The て-form joins a verb to what comes next. On its own it is not a whole sentence: ください, a comma and another verb, and more come after it.",
+      "The ます-form helps you check: 食べます → 食べて, 待ちます → 待って, 飲みます → 飲んで.",
+      "Some verbs end in る but are う-verbs: 帰る → 帰って, 乗る → 乗って, 終わる → 終わって.",
+      "行く is the one く-verb that takes って: 行って, not 行いて."
+    ],
+    "examples": [
+      [
+        "駅で待ってください。",
+        "Please wait at the station.",
+        "待つ → 待って"
+      ],
+      [
+        "ここに並んでください。",
+        "Please line up here.",
+        "並ぶ → 並んで"
+      ],
+      [
+        "もう一度言ってください。",
+        "Please say it again.",
+        "言う → 言って"
+      ],
+      [
+        "名前を書いてください。",
+        "Please write your name.",
+        "書く → 書いて"
+      ],
+      [
+        "ゆっくり話してください。",
+        "Please speak slowly.",
+        "話す → 話して"
+      ],
+      [
+        "駅に来てください。",
+        "Please come to the station.",
+        "来る → 来て"
+      ]
+    ],
+    "mistakes": [
+      [
+        "駅に行いてください。",
+        "駅に行ってください。",
+        "行く is special: 行って."
+      ],
+      [
+        "ここで待ちてください。",
+        "ここで待ってください。",
+        "待つ ends in つ, so it is 待って."
+      ],
+      [
+        "水を飲みてください。",
+        "水を飲んでください。",
+        "飲む ends in む, so it is 飲んで."
+      ]
+    ]
+  },
+  "G49": {
+    "form": [
+      "Verb て-form ＋ ください"
+    ],
+    "points": [
+      "て-form + ください asks someone to do something: 待ってください (please wait).",
+      "It is polite, so you can say it to anyone: a friend, a shop assistant, a teacher.",
+      "For a thing you want, it is still Noun をください: 水をください. For an action, use the て-form.",
+      "ください comes after the て-form, never after ます."
+    ],
+    "examples": [
+      [
+        "ここで待ってください。",
+        "Please wait here.",
+        ""
+      ],
+      [
+        "船に乗ってください。",
+        "Please get on the boat.",
+        ""
+      ],
+      [
+        "橋を渡ってください。",
+        "Please cross the bridge.",
+        ""
+      ],
+      [
+        "写真を撮ってください。",
+        "Please take a photo.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここで待ちますください。",
+        "ここで待ってください。",
+        "ください follows the て-form, not ます."
+      ],
+      [
+        "ここで待つください。",
+        "ここで待ってください。",
+        "Put the verb in the て-form before ください."
+      ]
+    ]
+  },
+  "G53": {
+    "form": [
+      "Verb て-form ＋ います (a state that goes on)",
+      "Place ＋ に ＋ 住んでいます",
+      "知っています ／ 知りません"
+    ],
+    "points": [
+      "With some verbs, ています tells a state that goes on: 住んでいます (live), 知っています (know).",
+      "The place where you live takes に: 村に住んでいます.",
+      "“Do you know?” is 知っていますか. Yes: はい、知っています. No: いいえ、知りません (not 知っていません).",
+      "ています has one more use, for what someone is doing right now. It comes soon."
+    ],
+    "examples": [
+      [
+        "兄は国に住んでいます。",
+        "My older brother lives in my home country.",
+        ""
+      ],
+      [
+        "かっぱさんは村に住んでいます。",
+        "Kappa lives in the village.",
+        ""
+      ],
+      [
+        "この人を知っていますか。",
+        "Do you know this person?",
+        ""
+      ],
+      [
+        "いいえ、知りません。",
+        "No, I don't know.",
+        "not 知っていません"
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は村に住みます。",
+        "私は村に住んでいます。",
+        "住みます means you will live there; where you live now is 住んでいます."
+      ],
+      [
+        "いいえ、知っていません。",
+        "いいえ、知りません。",
+        "“I don't know” is 知りません."
+      ],
+      [
+        "姉は町で住んでいます。",
+        "姉は町に住んでいます。",
+        "The place you live takes に."
+      ]
+    ]
+  },
+  "G52": {
+    "form": [
+      "Verb て-form ＋ います (doing now)",
+      "今、Verb て-form ＋ います"
+    ],
+    "points": [
+      "て-form + います says what someone is doing right now: お茶を飲んでいます (I'm drinking tea).",
+      "Compare お茶を飲みます (I drink tea, usually or later) with 今、お茶を飲んでいます (I'm drinking tea now).",
+      "It is the same form as 住んでいます and 知っています. With verbs of doing, it means “now”.",
+      "To ask about an action, name it: 何を飲んでいますか, 何を読んでいますか."
+    ],
+    "examples": [
+      [
+        "今、お茶を飲んでいます。",
+        "I'm drinking tea now.",
+        ""
+      ],
+      [
+        "子供が雨の中で遊んでいます。",
+        "Children are playing in the rain.",
+        ""
+      ],
+      [
+        "雨が降っていますね。",
+        "It's raining, isn't it?",
+        ""
+      ],
+      [
+        "女の子は歌を歌っています。",
+        "The girl is singing a song.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "今、お茶を飲みています。",
+        "今、お茶を飲んでいます。",
+        "飲む ends in む, so its て-form is 飲んで."
+      ],
+      [
+        "今、雨が降ります。",
+        "今、雨が降っています。",
+        "For rain falling now, use ています."
+      ]
+    ]
+  },
+  "G50": {
+    "form": [
+      "Verb て-form、Verb",
+      "The last verb says when: 〜て、〜ます ／ 〜て、〜ました"
+    ],
+    "points": [
+      "The て-form joins actions in the order they happen: 傘を借りて、出かけます (I borrow an umbrella and go out).",
+      "Only the last verb shows the time: 借りて、出かけました is all in the past.",
+      "You can join three or more: 起きて、朝ご飯を食べて、出かけます."
+    ],
+    "examples": [
+      [
+        "傘を借りて、出かけます。",
+        "I'll borrow an umbrella and go out.",
+        ""
+      ],
+      [
+        "朝起きて、朝ご飯を食べます。",
+        "I get up in the morning and eat breakfast.",
+        ""
+      ],
+      [
+        "船に乗って、向こうに行きます。",
+        "I'll get on the boat and go across.",
+        ""
+      ],
+      [
+        "箱を開けて、お皿を出しました。",
+        "I opened the box and took out the plates.",
+        "past: only the last verb"
+      ]
+    ],
+    "mistakes": [
+      [
+        "傘を借ります、出かけます。",
+        "傘を借りて、出かけます。",
+        "Join two actions with the て-form, not ます."
+      ],
+      [
+        "傘を借りました、出かけました。",
+        "傘を借りて、出かけました。",
+        "Only the last verb takes ました."
+      ]
+    ]
+  },
+  "G51": {
+    "form": [
+      "Verb て-form ＋ から、Verb"
+    ],
+    "points": [
+      "て-form + から means “after doing”: ご飯を食べてから、出かけます (I go out after eating).",
+      "It makes clear the first action is over before the second starts.",
+      "から has other uses: after a time it means “from” (九時から), and after です or ます it gives a reason (雨ですから). After the て-form it means “after”."
+    ],
+    "examples": [
+      [
+        "ご飯を食べてから、出かけます。",
+        "I'll go out after eating.",
+        ""
+      ],
+      [
+        "靴を脱いでから、入ってください。",
+        "Please take off your shoes before you come in.",
+        "shoes off first"
+      ],
+      [
+        "お茶を飲んでから、歌を歌いました。",
+        "I sang a song after drinking some tea.",
+        ""
+      ],
+      [
+        "パーティーが終わってから、お皿を洗います。",
+        "I'll wash the plates after the party ends.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "ご飯を食べますから、出かけます。",
+        "ご飯を食べてから、出かけます。",
+        "ますから gives a reason; “after” is the て-form + から."
+      ],
+      [
+        "ご飯を食べから、出かけます。",
+        "ご飯を食べてから、出かけます。",
+        "Keep the て: 食べてから."
+      ]
+    ]
+  },
+  "G54": {
+    "form": [
+      "Verb て-form ＋ もいいですか",
+      "Verb て-form ＋ もいいです（よ）"
+    ],
+    "points": [
+      "Take the て-form and add もいいですか to ask if you may: 入って → 入ってもいいですか (May I go in?).",
+      "To say yes: はい、いいですよ, or say the verb again: はい、入ってもいいですよ.",
+      "Without か it gives permission: 使ってもいいです (You may use it).",
+      "Here も does not mean \"too\": てもいい together means \"it is all right if you …\".",
+      "To say no, people often say すみません; the rule form, てはいけません, comes in the next place."
+    ],
+    "examples": [
+      [
+        "シャワーを浴びてもいいですか。",
+        "May I take a shower?",
+        ""
+      ],
+      [
+        "はい、浴びてもいいですよ。",
+        "Yes, you may take one.",
+        "saying yes"
+      ],
+      [
+        "部屋で写真を撮ってもいいですか。",
+        "May I take photos in the room?",
+        ""
+      ],
+      [
+        "かばんをここに置いてもいいですか。",
+        "May I put my bag here?",
+        ""
+      ],
+      [
+        "せっけんを使ってもいいです。",
+        "You may use the soap.",
+        "giving permission"
+      ]
+    ],
+    "mistakes": [
+      [
+        "お風呂に入るもいいですか。",
+        "お風呂に入ってもいいですか。",
+        "Use the て-form before もいいですか, not the dictionary form."
+      ],
+      [
+        "写真を撮ってはいいですか。",
+        "写真を撮ってもいいですか。",
+        "Asking if you may is てもいい, with も."
+      ]
+    ]
+  },
+  "G55": {
+    "form": [
+      "Verb て-form ＋ はいけません"
+    ],
+    "points": [
+      "てはいけません says something is not allowed: 泳いではいけません (You must not swim).",
+      "The は is read わ.",
+      "It is what rules and signs say, and what people in charge say, like the hotel staff.",
+      "To answer てもいいですか with no: いいえ、〜てはいけません."
+    ],
+    "examples": [
+      [
+        "お風呂で泳いではいけません。",
+        "You must not swim in the bath.",
+        ""
+      ],
+      [
+        "ここでたばこを吸ってはいけません。",
+        "You must not smoke here.",
+        ""
+      ],
+      [
+        "靴で入ってはいけません。",
+        "You must not go in with your shoes on.",
+        ""
+      ],
+      [
+        "いいえ、泳いではいけません。",
+        "No, you must not swim.",
+        "answering てもいいですか"
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここで泳ぐてはいけません。",
+        "ここで泳いではいけません。",
+        "Use the て-form: 泳ぐ → 泳いで."
+      ],
+      [
+        "お風呂で走ってはいいです。",
+        "お風呂で走ってはいけません。",
+        "ては goes with いけません; to say you may, it is てもいいです."
+      ]
+    ]
+  },
+  "G73": {
+    "form": [
+      "い-adjective ＋ んです",
+      "Noun / な-adjective ＋ な ＋ んです",
+      "… んですか"
+    ],
+    "points": [
+      "んです explains: it gives the reason or the story behind something. 足が痛いんです: My feet hurt, you see (that is why…).",
+      "After an い-adjective, put んです straight on: 痛いんです.",
+      "After a noun or a な-adjective, put な in between: 有名なんです.",
+      "んですか asks for the story: どこが痛いんですか (Where does it hurt?).",
+      "For a plain fact with nothing to explain, です is enough."
+    ],
+    "examples": [
+      [
+        "頭が痛いんです。",
+        "I have a headache, you see.",
+        ""
+      ],
+      [
+        "どこが痛いんですか。",
+        "Where does it hurt?",
+        "asking for the story"
+      ],
+      [
+        "このお風呂は有名なんです。",
+        "This bath is famous, you see.",
+        "な-adjective ＋ な"
+      ],
+      [
+        "友達は来ません。頭が痛いんです。",
+        "My friend isn't coming. They have a headache, you see.",
+        "giving the reason"
+      ]
+    ],
+    "mistakes": [
+      [
+        "頭が痛いなんです。",
+        "頭が痛いんです。",
+        "An い-adjective takes んです with no な."
+      ],
+      [
+        "このお風呂は有名んです。",
+        "このお風呂は有名なんです。",
+        "A な-adjective needs な before んです."
+      ]
+    ]
+  },
+  "G56": {
+    "form": [
+      "る-verb: 〜る → 〜ない（浴びる → 浴びない）",
+      "う-verb: last sound → あ-sound ＋ ない（飲む → 飲まない）",
+      "〜う → 〜わない（吸う → 吸わない）",
+      "来る → 来ない（こない）"
+    ],
+    "points": [
+      "The ない-form is the plain \"not\" of a verb. You make it from the dictionary form.",
+      "る-verbs drop る and add ない: 浴びる → 浴びない, 食べる → 食べない.",
+      "う-verbs change the last sound to the あ-sound: 飲む → 飲まない, 入る → 入らない, 行く → 行かない.",
+      "A verb ending in う takes わ, not あ: 吸う → 吸わない, 使う → 使わない.",
+      "来る becomes 来ない, read こない.",
+      "In polite talk you still say ません. The ない-form goes inside patterns, like ないでください."
+    ],
+    "examples": [
+      [
+        "お風呂に入らないでください。",
+        "Please don't get in the bath.",
+        "入る → 入らない"
+      ],
+      [
+        "ここでたばこを吸わないでください。",
+        "Please don't smoke here.",
+        "吸う → 吸わない"
+      ],
+      [
+        "写真を撮らないでください。",
+        "Please don't take photos.",
+        "撮る → 撮らない"
+      ],
+      [
+        "どうして病院に行かないんですか。",
+        "Why aren't you going to the hospital?",
+        "行く → 行かない"
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここでたばこを吸あないでください。",
+        "ここでたばこを吸わないでください。",
+        "A verb ending in う takes わ: 吸わない."
+      ],
+      [
+        "お風呂に入りないでください。",
+        "お風呂に入らないでください。",
+        "入る is a う-verb: る becomes ら, so 入らない."
+      ]
+    ]
+  },
+  "G57": {
+    "form": [
+      "Verb ない-form ＋ でください"
+    ],
+    "points": [
+      "ないでください asks someone not to do something: 入らないでください (Please don't go in).",
+      "Compare: 入ってください (please go in), 入らないでください (please don't go in).",
+      "It is softer than てはいけません, which states a rule.",
+      "Make the ない-form first, then add でください."
+    ],
+    "examples": [
+      [
+        "写真を撮らないでください。",
+        "Please don't take photos.",
+        ""
+      ],
+      [
+        "今日、外に出ないでください。",
+        "Please don't go outside today.",
+        ""
+      ],
+      [
+        "走らないでください。危ないですよ。",
+        "Please don't run. It's dangerous, you know.",
+        ""
+      ],
+      [
+        "かばんをここに置かないでください。",
+        "Please don't put your bag here.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "お風呂に入らなくてください。",
+        "お風呂に入らないでください。",
+        "It is ない, then で: 入らないでください."
+      ],
+      [
+        "ここに入るないでください。",
+        "ここに入らないでください。",
+        "Make the ない-form first: 入る → 入らない."
+      ]
+    ]
+  },
+  "G58": {
+    "form": [
+      "Verb (dictionary form)。",
+      "Verb (dictionary form) ＋ Noun"
+    ],
+    "points": [
+      "The dictionary form is the plain form of a verb, the one on word cards: 行く, 食べる, 起きる.",
+      "You have been turning it into ます: 行く → 行きます. ます is polite; the dictionary form is plain.",
+      "In notes, plans and diaries, people write it as it is: 明日、六時に起きる.",
+      "It goes right before a noun to say more about it: 台所に行く階段 (the stairs that go to the kitchen).",
+      "When you talk to people, keep using ます.",
+      "Patterns like 〜のが好き and 〜前に are built on it; they come in the next places."
+    ],
+    "examples": [
+      [
+        "明日、六時に起きる。",
+        "Tomorrow I'll get up at 6:00.",
+        "a note"
+      ],
+      [
+        "八時にホテルを出る。",
+        "I'll leave the hotel at 8:00.",
+        "a note"
+      ],
+      [
+        "これは台所に行く階段です。",
+        "These are the stairs that go to the kitchen.",
+        "before a noun"
+      ],
+      [
+        "私たちが使う部屋は三階です。",
+        "The room we're using is on the 3rd floor.",
+        "before a noun"
+      ]
+    ],
+    "mistakes": [
+      [
+        "台所に行きます階段はどこですか。",
+        "台所に行く階段はどこですか。",
+        "Before a noun, use the dictionary form, not ます."
+      ],
+      [
+        "明日、六時に起きるます。",
+        "明日、六時に起きます。",
+        "Write 起きる or 起きます, not both."
+      ]
+    ]
+  },
+  "G61": {
+    "form": [
+      "Noun ＋ が ＋ できます／できません"
+    ],
+    "points": [
+      "できます means can: 日本語ができます (I can speak Japanese).",
+      "What you can do takes が, not を: 料理ができます.",
+      "Can't: できません.",
+      "It also says something can be done in a place: ここでスポーツはできません."
+    ],
+    "examples": [
+      [
+        "日本語ができますか。",
+        "Can you speak Japanese?",
+        ""
+      ],
+      [
+        "友達は料理ができます。",
+        "My friend can cook.",
+        ""
+      ],
+      [
+        "ギターができます。",
+        "I can play the guitar.",
+        ""
+      ],
+      [
+        "かっぱさんは英語ができません。",
+        "Kappa can't speak English.",
+        "can't"
+      ],
+      [
+        "ここでスポーツはできません。",
+        "You can't do sports here.",
+        "in a place"
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は英語をできます。",
+        "私は英語ができます。",
+        "What you can do takes が."
+      ],
+      [
+        "友達は料理ができるです。",
+        "友達は料理ができます。",
+        "できる is a verb: polite, it is できます."
+      ]
+    ]
+  },
+  "G59": {
+    "form": [
+      "Verb (dictionary form) ＋ の ＋ が好きです"
+    ],
+    "points": [
+      "の after the dictionary form turns an action into a thing: 読むの (reading).",
+      "Then use it like any liked thing: 読むのが好きです (I like reading).",
+      "Keep が before 好き, as in 魚が好きです.",
+      "The verb keeps its own words: 本を読むのが好きです, 犬と遊ぶのが好きです.",
+      "Not liked: 〜のが好きじゃないです. Liked a lot: 〜のが大好きです."
+    ],
+    "examples": [
+      [
+        "本を読むのが好きです。",
+        "I like reading books.",
+        ""
+      ],
+      [
+        "写真を撮るのが好きです。",
+        "I like taking photos.",
+        ""
+      ],
+      [
+        "犬と遊ぶのが好きです。",
+        "I like playing with dogs.",
+        ""
+      ],
+      [
+        "温泉に入るのが好きですか。",
+        "Do you like going in hot springs?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "本を読むが好きです。",
+        "本を読むのが好きです。",
+        "A verb needs の before が好き."
+      ],
+      [
+        "本を読みますのが好きです。",
+        "本を読むのが好きです。",
+        "Before の, use the dictionary form."
+      ]
+    ]
+  },
+  "G60": {
+    "form": [
+      "Verb (dictionary form) ＋ の ＋ が上手です／下手です"
+    ],
+    "points": [
+      "Like 〜のが好き: dictionary form, の, が, then 上手です (good at) or 下手です (bad at).",
+      "かっぱさんは泳ぐのが上手です: Kappa is good at swimming.",
+      "上手 praises, so use it about other people. About yourself, 下手です sounds modest and is fine.",
+      "With a noun you already know the short way: 料理が上手です."
+    ],
+    "examples": [
+      [
+        "かっぱさんは泳ぐのが上手です。",
+        "Kappa is good at swimming.",
+        ""
+      ],
+      [
+        "友達は写真を撮るのが上手です。",
+        "My friend is good at taking photos.",
+        ""
+      ],
+      [
+        "たぬきさんは歌うのが下手です。",
+        "Tanuki is bad at singing.",
+        ""
+      ],
+      [
+        "私は料理を作るのが下手です。",
+        "I'm bad at cooking.",
+        "modest, about yourself"
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんは泳ぐが上手です。",
+        "かっぱさんは泳ぐのが上手です。",
+        "A verb needs の before が上手."
+      ],
+      [
+        "かっぱさんは泳ぐのを上手です。",
+        "かっぱさんは泳ぐのが上手です。",
+        "上手 takes が, like 好き."
+      ]
+    ]
+  },
+  "G62": {
+    "form": [
+      "Verb (dictionary form) ＋ 前に、…",
+      "Noun ＋ の ＋ 前に、…"
+    ],
+    "points": [
+      "前に after the dictionary form says \"before doing\": 寝る前に (before going to bed).",
+      "The verb before 前に stays in the dictionary form, even when you talk about the past.",
+      "With a noun, use の: 晩ご飯の前に (before dinner).",
+      "前 also means \"in front of\" (駅の前); with に after a verb it is about time."
+    ],
+    "examples": [
+      [
+        "寝る前に、歯を磨きます。",
+        "I brush my teeth before going to bed.",
+        ""
+      ],
+      [
+        "お風呂に入る前に、シャワーを浴びます。",
+        "I take a shower before getting into the bath.",
+        ""
+      ],
+      [
+        "晩ご飯を食べる前に、手を洗ってください。",
+        "Please wash your hands before eating dinner.",
+        ""
+      ],
+      [
+        "電車に乗る前に、切符を買います。",
+        "I buy a ticket before getting on the train.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "寝ます前に、歯を磨きます。",
+        "寝る前に、歯を磨きます。",
+        "Before 前に, use the dictionary form."
+      ],
+      [
+        "寝る前で、歯を磨きます。",
+        "寝る前に、歯を磨きます。",
+        "前 takes に when it is about time."
+      ]
+    ]
+  },
+  "G74": {
+    "form": [
+      "Verb ます-stem ＋ すぎます",
+      "い-adjective without い ＋ すぎます"
+    ],
+    "points": [
+      "すぎます means too much: more than is good.",
+      "Verbs: take the ます-form, drop ます, add すぎます: 食べます → 食べすぎます. Past: 食べすぎました.",
+      "い-adjectives drop the い: 熱い → 熱すぎます, 多い → 多すぎます, 小さい → 小さすぎます."
+    ],
+    "examples": [
+      [
+        "食べすぎました。",
+        "I ate too much.",
+        ""
+      ],
+      [
+        "お茶を飲みすぎました。",
+        "I drank too much tea.",
+        ""
+      ],
+      [
+        "このお風呂は熱すぎます。",
+        "This bath is too hot.",
+        "い-adjective"
+      ],
+      [
+        "料理が多すぎます。",
+        "There's too much food.",
+        "い-adjective"
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんは食べるすぎました。",
+        "かっぱさんは食べすぎました。",
+        "すぎます goes on the ます-stem: 食べ."
+      ],
+      [
+        "このお風呂は熱いすぎます。",
+        "このお風呂は熱すぎます。",
+        "Drop the い of an い-adjective."
+      ]
+    ]
+  },
+  "G75": {
+    "form": [
+      "Verb / い-adjective ＋ ので、…",
+      "Noun / な-adjective ＋ な ＋ ので、…"
+    ],
+    "points": [
+      "ので gives a reason, like から, but sounds softer and more polite.",
+      "The reason comes first: おいしいので、食べすぎました.",
+      "After a verb or an い-adjective, put ので straight on.",
+      "After a noun or a な-adjective, put な in between: 風邪なので, 静かなので.",
+      "ので is a good choice when you explain politely, for example why you can't do something."
+    ],
+    "examples": [
+      [
+        "おいしいので、食べすぎました。",
+        "It's delicious, so I ate too much.",
+        ""
+      ],
+      [
+        "友達は風邪なので、少し食べました。",
+        "My friend has a cold, so they ate a little.",
+        "noun ＋ な"
+      ],
+      [
+        "このホテルは静かなので、好きです。",
+        "This hotel is quiet, so I like it.",
+        "な-adjective ＋ な"
+      ],
+      [
+        "うるさいので、窓を閉めます。",
+        "It's noisy, so I'll close the window.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "風邪ので、少し食べました。",
+        "風邪なので、少し食べました。",
+        "After a noun, put な before ので."
+      ],
+      [
+        "おいしいなので、食べすぎました。",
+        "おいしいので、食べすぎました。",
+        "An い-adjective takes ので with no な."
+      ]
+    ]
+  },
+  "G63": {
+    "form": [
+      "Verb te-form: て → た, で → だ",
+      "登って → 登った, 食べて → 食べた, 飲んで → 飲んだ",
+      "来る → 来た, 行く → 行った"
+    ],
+    "points": [
+      "The ta-form is the plain past: it means the same as ました, but it is what you say to friends or write in a diary.",
+      "If you know the te-form, you know the ta-form: just change て to た and で to だ (飲んで → 飲んだ, 泳いで → 泳いだ).",
+      "行く is special, as in the te-form: 行った, not 行いた.",
+      "To a teacher or someone you have just met, keep ました: 山に登りました.",
+      "The ta-form also builds new patterns: 〜たあとで, 〜たことがあります, 〜たり."
+    ],
+    "examples": [
+      [
+        "昨日、温泉の町から来た。",
+        "We came from the hot spring town yesterday.",
+        "来る → 来た"
+      ],
+      [
+        "今朝、六時に起きた。",
+        "I got up at 6:00 this morning.",
+        "起きて → 起きた"
+      ],
+      [
+        "池のそばで写真を撮った。",
+        "I took a photo by the pond.",
+        "撮って → 撮った"
+      ],
+      [
+        "かっぱさんは池に行った。",
+        "Kappa went to the pond.",
+        "行く → 行った"
+      ]
+    ],
+    "mistakes": [
+      [
+        "山に登るた。",
+        "山に登った。",
+        "Make the te-form first: 登って → 登った."
+      ],
+      [
+        "朝ご飯を食べった。",
+        "朝ご飯を食べた。",
+        "A る-verb just drops る: 食べる → 食べた."
+      ],
+      [
+        "池に行いた。",
+        "池に行った。",
+        "行く is special: 行った."
+      ]
+    ]
+  },
+  "G64": {
+    "form": [
+      "Verb ta-form ＋ あとで、…",
+      "Noun ＋ の ＋ 後で、…"
+    ],
+    "points": [
+      "The first thing happens, then the second: 食べたあとで、休みます (after eating, we rest).",
+      "The verb before あとで is always in the ta-form, even for the future: 明日、食べたあとで行きます.",
+      "Past or not is shown by the last verb: 食べたあとで、休みました (we rested).",
+      "After a noun, use の: ご飯の後で, お茶の後で.",
+      "It is close to 〜てから; あとで puts a little more weight on “afterwards”."
+    ],
+    "examples": [
+      [
+        "お弁当を食べたあとで、少し休みます。",
+        "After eating our bento, we rest a little.",
+        ""
+      ],
+      [
+        "りんごを切ったあとで、手を洗いました。",
+        "After cutting the apple, I washed my hands.",
+        "the past is on 洗いました"
+      ],
+      [
+        "ご飯の後で、お茶を飲みます。",
+        "After the meal, we drink green tea.",
+        "noun ＋ の後で"
+      ],
+      [
+        "山に登ったあとで、温泉に入りたいです。",
+        "After climbing the mountain, I want to get in a hot spring.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "お弁当を食べるあとで、休みます。",
+        "お弁当を食べたあとで、休みます。",
+        "Before あとで, use the ta-form: 食べた."
+      ],
+      [
+        "ご飯後で、お茶を飲みます。",
+        "ご飯の後で、お茶を飲みます。",
+        "A noun joins 後で with の."
+      ]
+    ]
+  },
+  "G65": {
+    "form": [
+      "Verb ta-form ＋ ことがあります (have done)",
+      "Verb ta-form ＋ ことがありません (have never done)"
+    ],
+    "points": [
+      "It talks about experience: something you have done at least once in your life.",
+      "Ask with か: 山に登ったことがありますか (have you ever climbed a mountain?).",
+      "How many times goes before the verb: 二回登ったことがあります.",
+      "It is not for what you did today or just now: for that, say 登りました."
+    ],
+    "examples": [
+      [
+        "山に登ったことがありますか。",
+        "Have you ever climbed a mountain?",
+        ""
+      ],
+      [
+        "はい、二回登ったことがあります。",
+        "Yes, I've climbed one twice.",
+        "二回 = twice"
+      ],
+      [
+        "いいえ、てんぐさんに会ったことがありません。",
+        "No, I've never met Tengu.",
+        "never: ありません"
+      ],
+      [
+        "温泉に入ったことがあります。",
+        "I've been in a hot spring.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "山に登ることがあります。",
+        "山に登ったことがあります。",
+        "For “have done”, use the ta-form before こと."
+      ],
+      [
+        "お寺に行ったことをありますか。",
+        "お寺に行ったことがありますか。",
+        "It is always ことがあります, with が."
+      ]
+    ]
+  },
+  "G66": {
+    "form": [
+      "Verb ta-form ＋ り、Verb ta-form ＋ り ＋ します",
+      "見たり、歌ったりします／しました"
+    ],
+    "points": [
+      "It gives a few examples of what you do, not the whole list: we watched fireworks, sang songs and so on.",
+      "Every verb in the list takes たり (or だり), and the list ends with します.",
+      "Past or not goes on します at the end: 見たり、歌ったりしました.",
+      "A te-form in で gives だり: 飲んだり, 読んだり."
+    ],
+    "examples": [
+      [
+        "祭りの町で、花火を見たり、歌を歌ったりしました。",
+        "In the festival town we watched fireworks, sang songs and so on.",
+        ""
+      ],
+      [
+        "日曜日は、本を読んだり、テレビを見たりします。",
+        "On Sundays I read books, watch TV and so on.",
+        "読んで → 読んだり"
+      ],
+      [
+        "山で、写真を撮ったり、お弁当を食べたりしました。",
+        "On the mountain we took photos, ate our bentos and so on.",
+        ""
+      ],
+      [
+        "喫茶店で、コーヒーを飲んだり、話したりします。",
+        "At coffee shops we drink coffee, chat and so on.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "花火を見たり、歌を歌ったります。",
+        "花火を見たり、歌を歌ったりします。",
+        "The list ends with します."
+      ],
+      [
+        "本を読んだり、テレビを見ます。",
+        "本を読んだり、テレビを見たりします。",
+        "Every verb in the list takes たり."
+      ]
+    ]
+  },
+  "G67": {
+    "form": [
+      "もう ＋ Verb ました (already)",
+      "まだ ＋ Verb ていません (not yet)",
+      "まだです (not yet: short answer)"
+    ],
+    "points": [
+      "もう with a past verb says it has already happened: もう食べました.",
+      "まだ with 〜ていません says it has not happened yet: まだ食べていません.",
+      "“Not yet” is not まだ食べませんでした: that sounds like it is over and never happened.",
+      "Answer a もう question with はい、もう…ました or いいえ、まだです."
+    ],
+    "examples": [
+      [
+        "もうお弁当を食べました。",
+        "I've already eaten my bento.",
+        ""
+      ],
+      [
+        "上にはまだ着いていません。",
+        "We haven't got to the top yet.",
+        "まだ ＋ ていません"
+      ],
+      [
+        "お茶はもう飲みましたか。",
+        "Have you drunk your tea already?",
+        ""
+      ],
+      [
+        "まだ一時半です。",
+        "It's still only 1:30.",
+        "まだ ＋ noun: still"
+      ]
+    ],
+    "mistakes": [
+      [
+        "まだ食べませんでした。",
+        "まだ食べていません。",
+        "For “not yet”, use まだ with 〜ていません."
+      ],
+      [
+        "もう食べます。",
+        "もう食べました。",
+        "With もう for “already”, the verb is past."
+      ]
+    ]
+  },
+  "G70": {
+    "form": [
+      "い-adjective: 〜い → 〜く ＋ なる (寒い → 寒くなる)",
+      "な-adjective / noun ＋ に ＋ なる (静かになる, 雨になる)",
+      "いい → よくなる"
+    ],
+    "points": [
+      "なる means “become, get”: it says something has changed.",
+      "An い-adjective changes its い to く before なる: 暗い → 暗くなりました.",
+      "A な-adjective or a noun takes に: 元気になりました, 曇りになりました.",
+      "なりました says the change has happened: it is often “has got” in English."
+    ],
+    "examples": [
+      [
+        "空が暗くなりました。",
+        "The sky has got dark.",
+        "暗い → 暗く"
+      ],
+      [
+        "二時ごろ、曇りになりました。",
+        "Around 2:00 it clouded over.",
+        "noun ＋ に"
+      ],
+      [
+        "かっぱさんは元気になりました。",
+        "Kappa has got his energy back.",
+        "な-adjective ＋ に"
+      ],
+      [
+        "日本語が上手になりました。",
+        "Your Japanese has got good.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "空が暗いになりました。",
+        "空が暗くなりました。",
+        "An い-adjective takes く, not に."
+      ],
+      [
+        "曇りくなりました。",
+        "曇りになりました。",
+        "A noun takes に before なる."
+      ]
+    ]
+  },
+  "G71": {
+    "form": [
+      "Verb dictionary form ＋ つもりです (plan to)",
+      "Verb ない-form ＋ つもりです (plan not to)"
+    ],
+    "points": [
+      "It says what you have decided to do: 明日、上に行くつもりです.",
+      "The verb before it is in the dictionary form: 行くつもり, not 行きますつもり.",
+      "It is about plans: use it for yourself, or when you ask about someone's plans.",
+      "For an idea you have right now with others, say 〜ましょう instead."
+    ],
+    "examples": [
+      [
+        "今晩、ここで寝るつもりです。",
+        "We plan to sleep here tonight.",
+        ""
+      ],
+      [
+        "来年も日本語を勉強するつもりです。",
+        "I plan to study Japanese next year too.",
+        ""
+      ],
+      [
+        "明日の朝、上の門に行くつもりです。",
+        "Tomorrow morning we plan to go to the gate at the top.",
+        ""
+      ],
+      [
+        "友達は来年、国に帰るつもりです。",
+        "My friend plans to go back to their country next year.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "明日、行きますつもりです。",
+        "明日、行くつもりです。",
+        "つもり takes the dictionary form."
+      ],
+      [
+        "明日、行ったつもりです。",
+        "明日、行くつもりです。",
+        "A plan is for later: use the dictionary form, not the ta-form."
+      ]
+    ]
+  },
+  "G72": {
+    "form": [
+      "Verb dictionary form ＋ でしょう",
+      "い-adjective ＋ でしょう (寒いでしょう)",
+      "Noun / な-adjective ＋ でしょう (雨でしょう)"
+    ],
+    "points": [
+      "でしょう says what you think will probably happen or is probably true. Weather reports use it a lot.",
+      "It comes straight after the word: 寒いでしょう, 雨でしょう, 晴れるでしょう. No です before it.",
+      "多分 (probably) often comes earlier in the sentence: 明日は多分晴れるでしょう.",
+      "It sounds soft and a little formal."
+    ],
+    "examples": [
+      [
+        "明日は多分晴れるでしょう。",
+        "It will probably be sunny tomorrow.",
+        ""
+      ],
+      [
+        "上は寒いでしょう。",
+        "It's probably cold at the top.",
+        "寒い ＋ でしょう"
+      ],
+      [
+        "テストは多分難しいでしょう。",
+        "The test will probably be hard.",
+        ""
+      ],
+      [
+        "たぬきさんは多分疲れたでしょう。",
+        "Tanuki is probably tired.",
+        "past ＋ でしょう"
+      ]
+    ],
+    "mistakes": [
+      [
+        "上は寒いですでしょう。",
+        "上は寒いでしょう。",
+        "No です before でしょう."
+      ],
+      [
+        "明日は晴れますでしょう。",
+        "明日は晴れるでしょう。",
+        "A verb takes the dictionary form before でしょう."
+      ]
+    ]
+  },
+  "G76": {
+    "form": [
+      "Verb ない-form: ない → なくちゃ ＋ いけない",
+      "寝ない → 寝なくちゃいけない",
+      "polite: 〜なくちゃいけません"
+    ],
+    "points": [
+      "It says you have to do something: もう寝なくちゃいけない (I have to go to bed now).",
+      "Make the ない-form, then change ない to なくちゃ: 行かない → 行かなくちゃ.",
+      "It is casual talk; to someone you speak politely to, end it with いけません.",
+      "It is handy for leaving: もう行かなくちゃいけない (I have to go now)."
+    ],
+    "examples": [
+      [
+        "もう寝なくちゃいけない。",
+        "I have to go to bed now.",
+        "寝ない → 寝なくちゃ"
+      ],
+      [
+        "明日は早く起きなくちゃいけない。",
+        "I have to get up early tomorrow.",
+        ""
+      ],
+      [
+        "今晩、言葉を覚えなくちゃいけない。",
+        "I have to learn the words tonight.",
+        ""
+      ],
+      [
+        "もう行かなくちゃいけません。",
+        "I have to go now.",
+        "polite: いけません"
+      ]
+    ],
+    "mistakes": [
+      [
+        "もう寝なくていけない。",
+        "もう寝なくちゃいけない。",
+        "It is なくちゃ, with ちゃ."
+      ],
+      [
+        "もう寝るなくちゃいけない。",
+        "もう寝なくちゃいけない。",
+        "Start from the ない-form: 寝ない → 寝なくちゃ."
+      ]
+    ]
+  },
+  "G77": {
+    "form": [
+      "Verbs: 行く (行きます), 行かない (行きません), 行った (行きました)",
+      "い-adjectives: 寒い, 寒くない, 寒かった (drop です)",
+      "Nouns / な-adjectives: テストだ (です → だ), 静かだ"
+    ],
+    "points": [
+      "Plain style is how friends and family talk to each other. It says the same as です・ます, only closer.",
+      "い-adjectives just drop です: 寒いです → 寒い. Never add だ to them: 寒いだ is wrong.",
+      "Nouns and な-adjectives change です to だ: 明日はテストだ, ここは静かだ.",
+      "A question just rises at the end, usually with no か: 寒くない？ 何時に起きる？",
+      "To teachers, older people and people you don't know, keep です・ます."
+    ],
+    "examples": [
+      [
+        "明日はテストだ。",
+        "The test is tomorrow.",
+        "です → だ"
+      ],
+      [
+        "ここは静かだね。",
+        "It's quiet here, isn't it?",
+        ""
+      ],
+      [
+        "じゃ、明日、何時に起きる？",
+        "So what time will you get up tomorrow?",
+        "a question that rises"
+      ],
+      [
+        "宿題はもうやった？",
+        "Have you done your homework yet?",
+        "やりました → やった"
+      ]
+    ],
+    "mistakes": [
+      [
+        "ちょっと寒いだ。",
+        "ちょっと寒い。",
+        "An い-adjective takes no だ."
+      ],
+      [
+        "明日はテストだです。",
+        "明日はテストだ。",
+        "だ is the plain です: use one, not both."
+      ]
+    ]
+  },
+  "G79": {
+    "form": [
+      "何か (something), 誰か (someone), どこか (somewhere)",
+      "Question word ＋ か"
+    ],
+    "points": [
+      "A question word + か means “some …”: 何か, 誰か, どこか.",
+      "In a question it is “any …”: 何か質問はありますか (are there any questions?).",
+      "が and を after 何か and 誰か are usually dropped: 何か飲みますか.",
+      "Compare: 何を飲みますか asks “what?”; 何か飲みますか asks “yes or no: something?”."
+    ],
+    "examples": [
+      [
+        "何か飲みますか。",
+        "Would you like something to drink?",
+        "yes-or-no question"
+      ],
+      [
+        "誰か来ましたか。",
+        "Did someone come?",
+        ""
+      ],
+      [
+        "どこかで休みましょう。",
+        "Let's rest somewhere.",
+        ""
+      ],
+      [
+        "ほかに誰かいますか。",
+        "Is anyone else there?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "何を質問はありますか。",
+        "何か質問はありますか。",
+        "“Any questions?” is 何か: question word + か."
+      ]
+    ]
+  },
+  "G80": {
+    "form": [
+      "誰も ＋ not-verb (no one)",
+      "何も ＋ not-verb (nothing)"
+    ],
+    "points": [
+      "A question word + も with a not-verb means “no …”: 誰もいません (there is no one).",
+      "The verb must be in the not-form: 誰も来ませんでした, never 誰も来ました.",
+      "Like this, 何も means nothing: 何も食べませんでした (I ate nothing).",
+      "が and を drop after 誰も and 何も."
+    ],
+    "examples": [
+      [
+        "神社には誰もいませんでした。",
+        "There was no one at the shrine.",
+        ""
+      ],
+      [
+        "誰も来ませんでした。",
+        "No one came.",
+        ""
+      ],
+      [
+        "まだ誰も起きていません。",
+        "No one is up yet.",
+        ""
+      ],
+      [
+        "ほかに誰もいませんでした。",
+        "There was no one else.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "神社には誰もいました。",
+        "神社には誰もいませんでした。",
+        "誰も (no one) goes with a not-verb."
+      ],
+      [
+        "誰がも来ませんでした。",
+        "誰も来ませんでした。",
+        "が drops: just 誰も."
+      ]
+    ]
+  },
+  "G84": {
+    "form": [
+      "Noun / number ＋ だけ (only, just)"
+    ],
+    "points": [
+      "だけ comes right after the word it limits: 一つだけ (just one), てんぐさんだけ (only Tengu).",
+      "が and を after だけ are often dropped: 一つだけください.",
+      "It can come before です: テストは一時間だけです (the test is only an hour)."
+    ],
+    "examples": [
+      [
+        "一つだけください。",
+        "Just one, please.",
+        ""
+      ],
+      [
+        "てんぐさんだけ空を飛びます。",
+        "Only Tengu flies.",
+        ""
+      ],
+      [
+        "五分だけ休みましょう。",
+        "Let's rest for just five minutes.",
+        ""
+      ],
+      [
+        "お酒は一本だけです。",
+        "There's only one bottle of sake.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "だけ一つください。",
+        "一つだけください。",
+        "だけ comes after the word it is about."
+      ]
+    ]
   }
 }

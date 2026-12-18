@@ -1,0 +1,113 @@
+{
+  "words": {
+    "海": ["sea", "あれは海ですよ。", "That over there is the sea, you know."],
+    "欲しい": ["want (a thing)", "お茶が欲しいです。", "I want some green tea."],
+    "新しい": ["new", "新しいお茶はおいしいです。", "New green tea is delicious."],
+    "写真": ["photo", "これは海の写真です。", "This is a photo of the sea."],
+    "撮る": ["to take (a photo)", "写真を撮ります。", "I'll take a photo."],
+    "カメラ": ["camera", "これは私のカメラです。", "This is my camera."]
+  },
+  "grammar": {
+    "G47": {
+      "explain": "To say you want a thing, use が欲しいです: お茶が欲しいです (I want some green tea). The thing takes が. 欲しい is an い-adjective, like 大きい: 新しい財布が欲しいです. Say it about yourself, or ask the person you are talking to: 何が欲しいですか.",
+      "examples": [["お茶が欲しいです。", "I want some green tea."], ["新しい財布が欲しいです。", "I want a new wallet."]]
+    },
+    "G42": {
+      "explain": "To say you want to do something, put たいです on the verb in place of ます: 行きます → 行きたいです (I want to go). The thing you want to eat, drink or take can take を or が: 写真を撮りたいです. Like 欲しい, say it about yourself, or ask the person you are talking to.",
+      "examples": [["海に行きたいです。", "I want to go to the sea."], ["写真を撮りたいです。", "I want to take photos."]]
+    }
+  },
+  "sentences": [
+    ["海は遠いですか。", "Is the sea far?"],
+    ["海まで電車で一時間かかります。", "It takes an hour by train to the sea."],
+    ["海は大きいですね。", "The sea is big, isn't it?"],
+    ["村に海はありません。", "There's no sea in the village."],
+    ["ここから海までは遠いです。", "It's far from here to the sea."],
+    ["水が欲しいです。", "I want some water."],
+    ["何が欲しいですか。", "What do you want?"],
+    ["新しい財布が欲しいです。", "I want a new wallet."],
+    ["新しい自転車が欲しいです。", "I want a new bicycle."],
+    ["お菓子が欲しいですか。", "Would you like some sweets?"],
+    ["この店は新しいですか。", "Is this shop new?"],
+    ["村の駅は新しいですね。", "The village station is new, isn't it?"],
+    ["新しいお茶はいくらですか。", "How much is the new green tea?"],
+    ["写真は好きですか。", "Do you like photos?"],
+    ["これは誰の写真ですか。", "Whose photo is this?"],
+    ["新しい写真はありますか。", "Do you have any new photos?"],
+    ["ここで写真を撮りましょう。", "Let's take a photo here."],
+    ["写真を撮りましょうか。", "Shall I take a photo?"],
+    ["かっぱさんの写真を撮りました。", "I took a photo of Kappa."],
+    ["公園で写真を撮りませんか。", "Would you like to take photos in the park?"],
+    ["新しいカメラで写真を撮りました。", "I took a photo with my new camera."],
+    ["新しいカメラが欲しいです。", "I want a new camera."],
+    ["そのカメラは高いですか。", "Is that camera expensive?"],
+    ["私のカメラは小さいです。", "My camera is small."],
+    ["カメラはどこにありますか。", "Where's the camera?"],
+    ["カメラを持ちましたか。", "Have you got the camera?"],
+    ["海に行きたいです。", "I want to go to the sea."],
+    ["写真を撮りたいです。", "I want to take photos."],
+    ["何が食べたいですか。", "What do you want to eat?"],
+    ["新しいお茶が飲みたいです。", "I want to drink the new green tea."],
+    ["どこに行きたいですか。", "Where do you want to go?"],
+    ["明日は休みたいです。", "I want to rest tomorrow."],
+    ["町の映画館に行きたいです。", "I want to go to the cinema in the town."],
+    ["日本の音楽を聞きたいです。", "I want to listen to Japanese music."],
+    ["かっぱさんと一緒に写真を撮りたいです。", "I want to take a photo together with Kappa."],
+    ["海で遊びたいです。", "I want to play in the sea."],
+    ["一緒に海に行きませんか。", "Would you like to go to the sea together?"],
+    ["海の写真が欲しいです。", "I want a photo of the sea."]
+  ],
+  "dialogue": [
+    ["kappa", "きつねさん、あれは何ですか。", "Kitsune, what's that over there?"],
+    ["kitsune", "あれは海ですよ。電車で一時間かかります。", "That over there is the sea, you know. It's an hour by train."],
+    ["kappa", "海に行きたいです！", "I want to go to the sea!"],
+    ["you", "私も行きたいです。ここで写真を撮りましょうか。", "I want to go too. Shall I take a photo here?"],
+    ["kappa", "はい！ 私は新しいカメラが欲しいです。", "Yes! I want a new camera."],
+    ["kitsune", "三人の写真を撮りましょう。", "Let's take a photo of the three of us."]
+  ],
+  "questions": [
+    ["What is that over there?", "The sea", "A park", "A station"],
+    ["How long does it take to the sea by train?", "An hour", "30 minutes", "Three hours"],
+    ["What does Kappa want?", "A new camera", "A new wallet", "Some green tea"]
+  ],
+  "homework": [
+    ["新しい[の]自転車が欲しいです。", "", "な", "I want a new bicycle.", "An い-adjective goes right before the noun, with nothing between: 新しい自転車."],
+    ["写真を[撮るたい]です。", "撮りたい", "撮ります", "I want to take photos.", "たい goes where ます goes: 撮ります → 撮りたいです."],
+    ["新しい財布[を]欲しいです。", "が", "に", "I want a new wallet.", "With 欲しい, the thing you want takes が: 財布が欲しいです."],
+    ["海の写真[に]撮りました。", "を", "で", "I took a photo of the sea.", "What you take with 撮る takes を: 写真を撮りました."]
+  ],
+  "translate": [
+    ["I want a new camera.", "新しいカメラが[あります]。", "欲しいです", "撮りたいです", "The teacher wrote “want”, so it is 欲しいです; あります means you have one."],
+    ["I want to go to the sea.", "[町]に行きたいです。", "海", "駅", "The teacher wrote sea, so it is 海 (うみ); 町 is a town."],
+    ["Shall I take a photo?", "写真を[撮りましょう]。", "撮りましょうか", "撮りません", "pair: ましょうか / ましょう"],
+    ["I want to take a photo of Kappa.", "かっぱさんの写真を[撮りました]。", "撮りたいです", "撮ります", "The teacher wrote “want to take”, so it is 撮りたいです: たい says what you want to do."]
+  ],
+  "essay": [
+    {"title": "I want to go to the sea", "lines": [
+      ["あそこに海があります。", "There's the sea over there."],
+      ["海まで電車で一時間かかります。", "It takes an hour by train to the sea."],
+      ["来週、海に[行きました]。", "行きたいです", "行きませんでした", "I want to go to the sea next week.", "The title says Kappa wants to go, and 来週 is next week, so it is 行きたいです."],
+      ["海の写真を撮りたいです。", "I want to take photos of the sea."]
+    ]},
+    {"title": "My new camera", "lines": [
+      ["これは私のカメラです。", "This is my camera."],
+      ["先週、町で買いました。", "I bought it in the town last week."],
+      ["新しいカメラ[が欲しい]です。", "", "を欲しい", "It's a new camera.", "Kappa bought the camera last week, so he has it: it is 新しいカメラです, not a camera he wants."],
+      ["明日、海の写真を撮りたいです。", "Tomorrow I want to take photos of the sea."]
+    ]}
+  ],
+  "call": {
+    "from": "kitsune",
+    "about": "Kitsune calls to invite you for a walk to the park.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["kitsune", "もしもし、きつねです。夕方、一緒に散歩に行きませんか。", "Hello, it's Kitsune. Would you like to go for a walk together this evening?"],
+      ["you", "はい、行きましょう。", "Say yes, let's go.", ["はい、一緒に行きましょう。", "ええ、行きましょう。"], ["いいえ、行きません。", "はい、行きました。"]],
+      ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea, you know."],
+      ["you", "お茶を持ちましょうか。", "Offer to carry the tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
+      ["kitsune", "ありがとうございます。カメラはありますか。", "Thank you. Do you have your camera?"],
+      ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
+      ["kitsune", "はい。五時に行きましょう。しつれいします。", "OK. Let's go at 5:00. Goodbye."]
+    ]
+  }
+}

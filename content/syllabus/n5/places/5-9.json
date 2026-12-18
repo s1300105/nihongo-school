@@ -1,0 +1,123 @@
+{
+  "words": {
+    "楽しい": ["fun, enjoyable", "祭りは楽しかったです。", "The festival was fun."],
+    "おもしろい": ["interesting; funny", "提灯さんの問題はおもしろかったです。", "Chochin's riddles were interesting."],
+    "つまらない": ["boring, dull", "テレビはつまらないです。", "TV is boring."],
+    "いい": ["good, nice", "いい祭りでしたね。", "It was a good festival, wasn't it?"],
+    "悪い": ["bad", "昨日は天気が悪かったです。", "The weather was bad yesterday."],
+    "でも": ["but (starting a new sentence)", "花火はきれいでした。でも、少し短かったです。", "The fireworks were beautiful. But they were a little short."],
+    "そして": ["and, and then", "歌を歌いました。そして、花火を見ました。", "We sang songs. And then we watched the fireworks."],
+    "それから": ["after that, and then", "それから、船に乗りました。", "After that, we got on a boat."],
+    "しかし": ["however (in writing)", "昨日は雨でした。しかし、今日の天気は晴れです。", "Yesterday it rained. However, today the weather is clear."],
+    "だんだん": ["little by little, gradually", "だんだん人が来ました。", "Little by little, people came."]
+  },
+  "grammar": {
+    "G40": {
+      "explain": "から after a sentence gives the reason, and the result comes after it: 人が来ましたから、提灯さんは元気です (people came, so Chochin is in good spirits). Keep です or ます before から: 好きですから, 晴れですから. Asked どうして (why)? You can answer with the reason and から alone: 花火が好きですから.",
+      "examples": [["人が来ましたから、提灯さんは元気です。", "People came, so Chochin is in good spirits."], ["祭りは楽しいですから、毎年来ます。", "The festival is fun, so I come every year."]]
+    },
+    "G41": {
+      "explain": "が after です or ます joins two sentences with “but”: 日本語は難しいですが、おもしろいです (Japanese is difficult, but it's interesting). でも also means “but”, and it starts a new sentence: 難しいです。でも、おもしろいです.",
+      "examples": [["日本語は難しいですが、おもしろいです。", "Japanese is difficult, but it's interesting."], ["夜は涼しいですが、昼は暑いです。", "It's cool at night, but hot in the daytime."]]
+    }
+  },
+  "sentences": [
+    ["祭りは楽しかったです。", "The festival was fun."],
+    ["楽しい夜でしたね。", "It was a fun night, wasn't it?"],
+    ["日本語の勉強は楽しいです。", "Studying Japanese is fun."],
+    ["提灯さんの問題はおもしろかったです。", "Chochin's riddles were interesting."],
+    ["この本はおもしろいですか。", "Is this book interesting?"],
+    ["たぬきさんの話はおもしろいです。", "Tanuki's stories are funny."],
+    ["テレビはつまらないです。", "TV is boring."],
+    ["この映画はつまらなかったです。", "This film was boring."],
+    ["つまらない祭りじゃなかったです。", "It wasn't a boring festival."],
+    ["いい祭りでしたね。", "It was a good festival, wasn't it?"],
+    ["いい天気ですね。", "It's nice weather, isn't it?"],
+    ["この歌はいいですね。", "This song is nice, isn't it?"],
+    ["昨日は天気が悪かったです。", "The weather was bad yesterday."],
+    ["天気は悪くないです。", "The weather isn't bad."],
+    ["それは悪い言葉です。", "That's a bad word."],
+    ["花火はきれいでした。でも、少し短かったです。", "The fireworks were beautiful. But they were a little short."],
+    ["日本語は難しいです。でも、楽しいです。", "Japanese is difficult. But it's fun."],
+    ["雨は嫌いです。でも、雪は好きです。", "I hate rain. But I like snow."],
+    ["歌を歌いました。そして、花火を見ました。", "We sang songs. And then we watched the fireworks."],
+    ["町は静かです。そして、きれいです。", "The town is quiet. And it's pretty."],
+    ["この店は安いです。そして、おいしいです。", "This stall is cheap. And the food is good."],
+    ["それから、船に乗りました。", "After that, we got on a boat."],
+    ["お菓子を食べました。それから、歌を聞きました。", "I ate some sweets. After that, I listened to the singing."],
+    ["それから、どこに行きますか。", "Where will you go after that?", ["それから、どこへ行きますか。"]],
+    ["昨日は雨でした。しかし、今日の天気は晴れです。", "Yesterday it rained. However, today the weather is clear."],
+    ["祭りは静かでした。しかし、だんだん人が来ました。", "The festival was quiet. However, little by little, people came."],
+    ["だんだん人が来ました。", "Little by little, people came."],
+    ["だんだんわかりました。", "Little by little, I understood."],
+    ["人が来ましたから、提灯さんは元気です。", "People came, so Chochin is in good spirits."],
+    ["祭りは楽しいですから、毎年来ます。", "The festival is fun, so I come every year."],
+    ["提灯さんは雨が嫌いですから、晴れの夜が好きです。", "Chochin hates rain, so Chochin loves clear nights."],
+    ["どうして祭りは楽しいですか。", "Why are festivals fun?"],
+    ["花火がありますから。", "Because there are fireworks."],
+    ["明日は晴れですから、船に乗りましょう。", "Tomorrow will be clear, so let's take the boat."],
+    ["花火はきれいでしたが、少し短かったです。", "The fireworks were beautiful but a little short."],
+    ["日本語は難しいですが、おもしろいです。", "Japanese is difficult, but it's interesting."],
+    ["たぬきさんの店は小さいですが、有名です。", "Tanuki's stall is small, but it's famous."],
+    ["夜は涼しいですが、昼は暑いです。", "It's cool at night, but hot in the daytime."],
+    ["雨は嫌いですが、提灯さんも一緒に行きます。", "Chochin hates rain, but Chochin is coming with us too."],
+    ["楽しいですよ。提灯さんも一緒に行きませんか。", "It'll be fun, you know. Won't you come with us too, Chochin?"]
+  ],
+  "dialogue": [
+    ["chochin", "今日の祭りはとても楽しかったです！", "Today's festival was great fun!"],
+    ["you", "花火はきれいでした。そして、問題もおもしろかったです。", "The fireworks were beautiful. And the riddles were interesting too."],
+    ["chochin", "人が来ましたから、私は元気です！", "People came, so I'm full of energy!"],
+    ["kappa", "明日、私たちは船に乗ります。提灯さんも一緒に行きませんか。", "Tomorrow we're taking the boat. Won't you come with us, Chochin?"],
+    ["chochin", "雨と風は嫌いです。でも、行きます！", "I hate rain and wind. But I'll come!"],
+    ["you", "いいですね。一緒に行きましょう！", "Great. Let's go together!"]
+  ],
+  "questions": [
+    ["Why is Chochin full of energy?", "Because people came", "Because it's clear", "Because the fireworks were big"],
+    ["What are you doing tomorrow?", "Taking the boat", "Coming back to the festival", "Going back to the village"],
+    ["Will Chochin come with you?", "Yes, though Chochin hates rain and wind", "No, Chochin is staying", "Only if it doesn't rain"]
+  ],
+  "homework": [
+    ["明日は晴れ[から]、船に乗ります。", "ですから", "のから", "Tomorrow will be clear, so we'll take the boat.", "After a noun like 晴れ, add です before から: 晴れですから (because it will be clear)."],
+    ["祭りは[楽しいでした]。", "楽しかったです", "楽しかったでした", "The festival was fun.", "楽しい is an い-adjective: its past is 楽しかったです. でした is for nouns, like 雨でした."],
+    ["日本語は難しいです[でも]、おもしろいです。", "が", "を", "Japanese is difficult, but it's interesting.", "To join two sentences into one with “but”, put が after です: 難しいですが、. でも starts a new sentence."],
+    ["昨日は天気が[悪かったでした]。", "悪かったです", "悪いでした", "The weather was bad yesterday.", "悪かった already says the past, so add です, not でした: 悪かったです."]
+  ],
+  "translate": [
+    ["This film was boring.", "この映画は[おもしろかった]です。", "つまらなかった", "つまらない", "The teacher wrote “boring”, so it is つまらなかった; おもしろかった means it was interesting."],
+    ["The weather isn't bad.", "天気は[悪い]です。", "悪くない", "悪いじゃない", "The teacher wrote “isn't bad”, so it is 悪くないです; 悪いです means it is bad."],
+    ["After that, we got on a boat.", "それから、[電車]に乗りました。", "船", "バス", "The teacher wrote “boat”, so it is 船; 電車 is a train."],
+    ["Tanuki's stall is small, but it's famous.", "たぬきさんの店は[大きい]ですが、有名です。", "小さい", "狭い", "The teacher wrote “small”, so it is 小さい; 大きい means big."]
+  ],
+  "essay": [
+    {"title": "A fun festival night", "lines": [
+      ["祭りは静かでした。", "The festival was quiet."],
+      ["しかし、だんだん人が来ました。", "However, little by little, people came."],
+      ["歌を歌いました。そして、花火を見ました。", "We sang songs. And then we watched the fireworks."],
+      ["祭りはとても[つまらなかった]です。", "楽しかった", "楽しい", "The festival was great fun.", "The title says it was a fun night, so it is 楽しかったです; つまらなかった means it was boring."]
+    ]},
+    {"title": "Chochin is coming with us", "lines": [
+      ["提灯さんは雨と風が嫌いです。", "Chochin hates rain and wind."],
+      ["明日の天気は晴れです。", "Tomorrow the weather will be clear."],
+      ["風も吹きません。", "It won't be windy either."],
+      ["提灯さんも一緒に[行きません]。", "行きます", "行きました", "Chochin is coming with us too.", "Tomorrow will be clear with no wind, and the title says Chochin is coming, so it is 行きます."]
+    ]}
+  ],
+  "call": {
+    "from": "chochin",
+    "about": "After the festival, Chochin calls about the night and tomorrow's boat.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["chochin", "もしもし、提灯です！今日の祭りはどうでしたか。", "Hello, it's Chochin! How was today's festival?"],
+      ["you", "とても楽しかったです。", "Say it was great fun.", ["楽しかったです。", "とても楽しかったです！"], ["とてもつまらなかったです。", "とても楽しいでした。"]],
+      ["chochin", "何がいちばん好きでしたか。", "What did you like best?"],
+      ["you", "花火がいちばん好きでした。", "Say you liked the fireworks best.", ["花火です。", "花火がいちばん好きです。"], ["花火がいちばん嫌いでした。", "歌がいちばん好きでした。"]],
+      ["chochin", "私もです！明日、船に乗りますね。天気はどうですか。", "Me too! Tomorrow you're taking the boat, right? How's the weather?"],
+      ["you", "明日も晴れですよ。", "Say it'll be clear tomorrow too.", ["明日も晴れです。", "晴れです。"], ["明日は雨ですよ。", "昨日も晴れでしたよ。"]],
+      ["chochin", "雨は嫌いですが、私も一緒に行きます！", "I hate rain, but I'm coming with you too!"],
+      ["you", "どうしてですか。", "Ask why.", ["なぜですか。"], ["いつですか。", "どこですか。"]],
+      ["chochin", "かっぱさんと一緒ですから、楽しいです！", "I'll be with Kappa, so it'll be fun!"],
+      ["you", "はい、一緒に行きましょう。", "Say yes, let's go together.", ["一緒に行きましょう。", "はい、行きましょう。"], ["いいえ、行きません。", "はい、一緒に帰りましょう。"]],
+      ["chochin", "明日、会いましょう！しつれいします。", "See you tomorrow! Goodbye."]
+    ]
+  }
+}

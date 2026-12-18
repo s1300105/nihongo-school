@@ -1,0 +1,122 @@
+{
+  "words": {
+    "服": ["clothes", "新しい服が欲しいです。", "I want new clothes."],
+    "着る": ["to wear, to put on (a shirt, a coat)", "女の子は赤い服を着ています。", "The girl is wearing red clothes."],
+    "脱ぐ": ["to take off (clothes, shoes)", "暑いですから、服を一枚脱ぎます。", "It's hot, so I'll take off a layer."],
+    "履く": ["to wear, to put on (shoes, socks, trousers, a skirt)", "何を履きますか。", "What will you wear on your feet?"],
+    "靴": ["shoes", "ここで靴を脱いでください。", "Please take off your shoes here."],
+    "シャツ": ["shirt", "白いシャツを着ています。", "I'm wearing a white shirt."],
+    "かばん": ["bag", "かばんの中に何がありますか。", "What's in the bag?"],
+    "傘": ["umbrella", "この傘はいくらですか。", "How much is this umbrella?"],
+    "めがね": ["glasses", "おじいさんはめがねをかけています。", "Grandpa is wearing glasses."],
+    "差す": ["to put up (an umbrella)", "雨ですから、傘を差します。", "It's raining, so I'll put up my umbrella."],
+    "洋服": ["Western clothes; clothes", "町の店で洋服を買いました。", "I bought Western clothes at a shop in the town."],
+    "上着": ["jacket", "上着を脱いでください。", "Please take off your jacket."],
+    "帽子": ["hat, cap", "この帽子は高いですね。", "This hat is expensive, isn't it?"],
+    "靴下": ["socks", "白い靴下を履きます。", "I'll put on white socks."],
+    "スカート": ["skirt", "女の子は青いスカートを履いています。", "The girl is wearing a blue skirt."],
+    "ズボン": ["trousers, pants", "黒いズボンを履いています。", "I'm wearing black trousers."],
+    "セーター": ["sweater", "今朝は寒いですから、セーターを着ます。", "It's cold this morning, so I'll wear a sweater."],
+    "コート": ["coat", "雨の日はコートを着ます。", "On rainy days I wear a coat."],
+    "ネクタイ": ["necktie", "あの男の店員はネクタイを締めています。", "That male shop assistant over there is wearing a tie."],
+    "ハンカチ": ["handkerchief", "ハンカチを持っていますか。", "Do you have a handkerchief?"],
+    "ポケット": ["pocket", "切符をポケットに入れました。", "I put my ticket in my pocket."],
+    "ボタン": ["button", "このシャツのボタンは白いです。", "The buttons on this shirt are white."],
+    "締める": ["to tie, to put on (a tie, a belt)", "お父さんは毎朝ネクタイを締めます。", "My father puts on a tie every morning."]
+  },
+  "sentences": [
+    ["この服はちょっと高いですね。", "These clothes are a little expensive, aren't they?"],
+    ["雨の日は、古い服を着ます。", "On rainy days I wear old clothes."],
+    ["子供の服はどこにありますか。", "Where are the children's clothes?"],
+    ["何を着ますか。", "What will you wear?"],
+    ["今朝は寒いですから、上着を着ます。", "It's cold this morning, so I'll put on a jacket."],
+    ["このセーターはかわいいですね。", "This sweater is cute, isn't it?"],
+    ["暑いですから、上着を脱ぎます。", "It's hot, so I'll take off my jacket."],
+    ["神社では帽子を脱ぎます。", "At shrines, I take off my hat."],
+    ["靴下も脱いでください。", "Please take off your socks too."],
+    ["靴を履いてください。", "Please put on your shoes."],
+    ["雨の日は古い靴を履きます。", "On rainy days I wear old shoes."],
+    ["このズボンは長いです。", "These trousers are long."],
+    ["スカートとシャツを買いました。", "I bought a skirt and a shirt."],
+    ["この靴は大きいです。", "These shoes are big."],
+    ["靴はどこに置きますか。", "Where do I put my shoes?"],
+    ["このシャツはいくらですか。", "How much is this shirt?"],
+    ["兄は青いシャツが好きです。", "My older brother likes blue shirts."],
+    ["お兄さんは黒いシャツを着ています。", "The older brother is wearing a black shirt."],
+    ["かばんに傘を入れます。", "I'll put the umbrella in my bag."],
+    ["このかばんは重いですね。", "This bag is heavy, isn't it?"],
+    ["たぬきさんのかばんは大きいです。", "Tanuki's bag is big."],
+    ["めがねはかばんの中にあります。", "My glasses are in my bag."],
+    ["傘を差してください。", "Please put up your umbrella."],
+    ["提灯さんに傘を買いました。", "I bought an umbrella for Chochin."],
+    ["赤い傘と青い傘があります。", "There are red umbrellas and blue umbrellas."],
+    ["かっぱさんは傘を差しません。雨が好きですから。", "Kappa doesn't put up an umbrella. He likes rain."],
+    ["あの家族のお姉さんは、この店で傘を作っています。", "The older sister in that family makes umbrellas at this shop."],
+    ["この店の傘は、とてもきれいですね。", "The umbrellas in this shop are really beautiful, aren't they?"],
+    ["洋服は町の店で買います。", "I buy Western clothes at shops in the town."],
+    ["たぬきさんは帽子が欲しいです。", "Tanuki wants a hat."],
+    ["きつねさんのハンカチは白いです。", "Kitsune's handkerchief is white."],
+    ["このコートはポケットが大きいです。", "This coat has big pockets."],
+    ["雨の日も、ネクタイを締めますか。", "Do you wear a tie on rainy days too?"],
+    ["靴下は何色ですか。", "What colour are your socks?"],
+    ["このシャツは、ボタンが黒いです。", "This shirt has black buttons."],
+    ["おじいさんは新聞を読みますから、めがねをかけます。", "Grandpa reads the newspaper, so he puts on his glasses."],
+    ["あの人のコートは長いですね。", "That person's coat is long, isn't it?"],
+    ["黒いズボンと白い靴下を履きます。", "I'll wear black trousers and white socks."],
+    ["セーターを着ていますから、寒くないです。", "I'm wearing a sweater, so I'm not cold."],
+    ["ハンカチと財布をポケットに入れました。", "I put my handkerchief and wallet in my pocket."],
+    ["帽子を取ってください。", "Please take off your hat."]
+  ],
+  "dialogue": [
+    ["chochin", "雨は嫌いです。傘が欲しいです。", "I hate rain. I want an umbrella."],
+    ["you", "この赤い傘はどうですか。", "How about this red umbrella?"],
+    ["chochin", "きれいですね。いくらですか。", "It's pretty. How much is it?"],
+    ["tanuki", "三千円ですよ。ちょっと高いですね。", "It's 3,000 yen. A little expensive, isn't it?"],
+    ["kappa", "私は傘を差しません。雨が大好きですから。", "I don't put up an umbrella. I love rain."],
+    ["chochin", "この赤い傘をください。", "I'll take this red umbrella, please."]
+  ],
+  "questions": [
+    ["Why does Chochin want an umbrella?", "Chochin hates rain", "Chochin's umbrella is old", "It's a present for Kappa"],
+    ["How much is the red umbrella?", "3,000 yen", "300 yen", "1,500 yen"],
+    ["Why doesn't Kappa put up an umbrella?", "He loves rain", "He has no money", "He lost his umbrella"]
+  ],
+  "homework": [
+    ["白いシャツを[履いています]。", "着ています", "脱ぎています", "I'm wearing a white shirt.", "Shirts, coats and sweaters take 着る: 着ています. 履く is for shoes, socks and trousers."],
+    ["黒いズボンを[着ています]。", "履いています", "締めています", "I'm wearing black trousers.", "Trousers, skirts, shoes and socks take 履く: 履いています."],
+    ["上着を[脱ぎて]ください。", "脱いで", "脱って", "Please take off your jacket.", "脱ぐ ends in ぐ, and ぐ becomes いで in the て-form: 脱いで."],
+    ["靴を[履きて]ください。", "履いて", "履んで", "Please put on your shoes.", "履く ends in く, and く becomes いて in the て-form: 履いて."]
+  ],
+  "translate": [
+    ["The girl is wearing a blue skirt.", "女の子は[赤い]スカートを履いています。", "青い", "黒い", "The teacher wrote “blue”, so it is 青い; 赤い is red."],
+    ["Please take off your shoes here.", "ここで靴を[履いて]ください。", "脱いで", "置いて", "The teacher wrote “take off”, so it is 脱いで; 履いて means put on."],
+    ["What's in the bag?", "[傘]の中に何がありますか。", "かばん", "靴", "The teacher wrote “bag”, so it is かばん; 傘 is an umbrella."],
+    ["Kappa doesn't put up an umbrella.", "かっぱさんは傘を[差します]。", "差しません", "買いません", "The teacher wrote “doesn't”, so it is 差しません."]
+  ],
+  "essay": [
+    {"title": "A red umbrella for Chochin", "lines": [
+      ["提灯さんは雨が嫌いです。", "Chochin hates rain."],
+      ["この店で傘を買いました。", "I bought an umbrella at this shop."],
+      ["傘は三千円でした。", "The umbrella was 3,000 yen."],
+      ["提灯さんは[青い]傘を差しています。", "赤い", "白い", "Chochin is holding up the red umbrella.", "The title says the umbrella is red, so it is 赤い."]
+    ]},
+    {"title": "No umbrella for me today", "lines": [
+      ["今日も雨が降っています。", "It's raining again today."],
+      ["私は青い服を着ています。", "I'm wearing blue clothes."],
+      ["傘は[差しています]。", "差していません", "買っています", "I'm not putting up an umbrella.", "The title says no umbrella today, so it is 差していません."],
+      ["私は雨が大好きです。", "I love rain."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune hurries out of the rain under a big umbrella with a question.",
+    "lines": [
+      ["kitsune", "こんにちは！今日の夜、船の人の家族とご飯を食べますね。何を着ますか。", "Hello! We're having dinner with the boatman's family tonight, aren't we? What will you wear?"],
+      ["you", "白いシャツを着ます。", "Say you'll wear a white shirt.", ["私は白いシャツを着ます。"], ["白いシャツを脱ぎます。", "黒いシャツを着ます。"]],
+      ["kitsune", "いいですね。靴は何を履きますか。", "Nice. What shoes will you wear?"],
+      ["you", "黒い靴を履きます。", "Say you'll wear black shoes.", ["黒い靴です。"], ["黒い靴を脱ぎます。", "白い靴を履きます。"]],
+      ["kitsune", "黒い靴ですか。雨ですから、古い靴を履いてください。", "Black shoes? It's raining, so please wear old shoes."],
+      ["you", "わかりました。きつねさんは何を着ますか。", "Say OK and ask what Kitsune will wear.", ["きつねさんは何を着ますか。"], ["わかりました。きつねさんは何を食べますか。", "わかりました。かっぱさんは何を着ますか。"]],
+      ["kitsune", "私はこの黒い上着を着ます。それから、傘を差してください！六時に会いましょう！", "I'll wear this black jacket. And please put up your umbrella! See you at 6:00!"]
+    ]
+  }
+}

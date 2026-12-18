@@ -1,0 +1,99 @@
+{
+  "words": {
+    "する": ["to do", "日曜日は何をしますか。", "What do you do on Sundays?"],
+    "レストラン": ["restaurant", "町のレストランで晩ご飯を食べました。", "We had dinner at a restaurant in the town."],
+    "喫茶店": ["coffee shop, café", "喫茶店でコーヒーを飲みます。", "I drink coffee at a coffee shop."],
+    "など": ["and so on, and the like", "デパートで、パンや果物などを買いました。", "At the department store I bought bread, fruit and so on."],
+    "ところ": ["place, spot", "ここはいいところですね。", "This is a nice place, isn't it?"],
+    "デパート": ["department store", "町にデパートがあります。", "There's a department store in the town."],
+    "銀行": ["bank", "銀行は駅の前にあります。", "The bank is in front of the station."],
+    "食堂": ["cafeteria, dining hall; simple restaurant", "学校の食堂でカレーを食べました。", "I had curry in the school cafeteria."]
+  },
+  "grammar": {
+    "G66": {
+      "explain": "To give a few of the things you do (not all of them), put the ta-form + り after each one and end with します: 花火を見たり、歌を歌ったりしました (we watched fireworks, sang songs and so on). Past or not goes on the last します. A te-form in で gives だり: 飲んだり.",
+      "examples": [["祭りの町で、花火を見たり、歌を歌ったりしました。", "In the festival town we watched fireworks, sang songs and so on."], ["日曜日は、本を読んだり、テレビを見たりします。", "On Sundays I read books, watch TV and so on."]]
+    }
+  },
+  "sentences": [
+    ["日曜日は何をしますか。", "What do you do on Sundays?"],
+    ["毎朝、散歩をします。", "I take a walk every morning."],
+    ["毎日、日本語の勉強をします。", "I study Japanese every day."],
+    ["明日、何をしましょうか。", "What shall we do tomorrow?"],
+    ["昨日、買い物をしました。", "I did some shopping yesterday."],
+    ["かっぱさんは毎日、歌の練習をします。", "Kappa practices singing every day."],
+    ["友達と電話で話をしました。", "I talked with my friend on the phone."],
+    ["町のレストランで晩ご飯を食べました。", "We had dinner at a restaurant in the town."],
+    ["このレストランは高いですね。", "This restaurant is expensive, isn't it?"],
+    ["村にレストランはありません。", "There are no restaurants in the village."],
+    ["たぬきさんの友達はレストランで働いています。", "Tanuki's friend works at a restaurant."],
+    ["喫茶店でコーヒーを飲みます。", "I drink coffee at a coffee shop."],
+    ["駅の近くに喫茶店があります。", "There's a coffee shop near the station."],
+    ["喫茶店で友達に会いました。", "I met my friend at a coffee shop."],
+    ["静かな喫茶店が好きです。", "I like quiet coffee shops."],
+    ["デパートで、パンや果物などを買いました。", "At the department store I bought bread, fruit and so on."],
+    ["レストランで、魚や肉などを食べました。", "At the restaurant we ate fish, meat and so on."],
+    ["たぬきさんの町は、魚や野菜などの店が多いところです。", "Tanuki's town is a place with lots of fish shops, vegetable shops and so on."],
+    ["この山は、木や花などが多いところです。", "This mountain is a place with lots of trees, flowers and so on."],
+    ["ここはいいところですね。", "This is a nice place, isn't it?"],
+    ["静かなところで休みましょう。", "Let's rest somewhere quiet."],
+    ["休むところがありますか。", "Is there a place to rest?"],
+    ["温泉の町はいいところでした。", "The hot spring town was a nice place."],
+    ["町にデパートがあります。", "There's a department store in the town."],
+    ["デパートで服を買いました。", "I bought clothes at a department store."],
+    ["デパートの中にレストランがあります。", "There's a restaurant inside the department store."],
+    ["銀行は駅の前にあります。", "The bank is in front of the station."],
+    ["銀行は三時までです。", "The bank is open until 3:00."],
+    ["銀行の隣に喫茶店があります。", "There's a coffee shop next to the bank."],
+    ["学校の食堂でカレーを食べました。", "I had curry in the school cafeteria."],
+    ["駅の食堂は安いですよ。", "The station cafeteria is cheap, you know."],
+    ["食堂で昼ご飯を食べましょう。", "Let's have lunch at the cafeteria."],
+    ["祭りの町で、花火を見たり、歌を歌ったりしました。", "In the festival town we watched fireworks, sang songs and so on."],
+    ["たぬきさんの町で、果物を買ったり、お菓子を食べたりしました。", "In Tanuki's town we bought fruit, ate sweets and so on."],
+    ["温泉の町で、温泉に入ったり、犬と遊んだりしました。", "In the hot spring town we got in the hot springs, played with a dog and so on."],
+    ["日曜日は、本を読んだり、テレビを見たりします。", "On Sundays I read books, watch TV and so on."],
+    ["山で、写真を撮ったり、お弁当を食べたりしました。", "On the mountain we took photos, ate our bentos and so on."],
+    ["喫茶店で、コーヒーを飲んだり、話したりします。", "At coffee shops we drink coffee, chat and so on."],
+    ["毎晩、日本語を勉強したり、手紙を書いたりします。", "Every evening I study Japanese, write letters and so on."],
+    ["道で、歌を歌ったり、話をしたりしました。", "On the path we sang songs, talked and so on."]
+  ],
+  "dialogue": [
+    ["tanuki", "国の町に、デパートがありますか。", "Are there department stores in the towns in your country?"],
+    ["you", "はい、デパートや銀行やレストランなどがあります。", "Yes, there are department stores, banks, restaurants and so on."],
+    ["tanuki", "いいですね。日曜日は何をしますか。", "Nice. What do you do on Sundays?"],
+    ["you", "喫茶店でコーヒーを飲んだり、本を読んだりします。", "I drink coffee at a coffee shop, read books and so on."],
+    ["kappa", "私は池で泳いだり、魚と遊んだりします。", "I swim in the pond, play with the fish and so on."],
+    ["tanuki", "私は日曜日も店にいますよ。", "I'm at my shop on Sundays too, you know."]
+  ],
+  "questions": [
+    ["What is there in the towns of the student's country?", "Department stores, banks and restaurants", "Temples and shrines", "Ponds and rivers"],
+    ["What does the student do on Sundays?", "Drinks coffee at a coffee shop and reads", "Swims in a pond", "Works at a shop"],
+    ["Where is Tanuki on Sundays?", "At the shop", "At a coffee shop", "At the bank"]
+  ],
+  "homework": [
+    ["花火を見たり、歌を歌ったり[ます]。", "します", "でした", "We watch fireworks, sing songs and so on.", "The list of things ends with します: 歌ったりします."],
+    ["本を読んだり、テレビを[見る]りします。", "見た", "見て", "I read books, watch TV and so on.", "Before り comes the ta-form: 見る → 見たり."],
+    ["昨日、買い物を[します]。", "しました", "しましょう", "I did some shopping yesterday.", "昨日 is yesterday, so it is past: しました."],
+    ["喫茶店[に]コーヒーを飲みます。", "で", "を", "I drink coffee at a coffee shop.", "pair: で:place / に:at"]
+  ],
+  "translate": [
+    ["There's a bank next to the station.", "駅の隣に[食堂]があります。", "銀行", "お金", "The teacher wrote bank, so it is 銀行; 食堂 is a cafeteria."],
+    ["I drank coffee at a coffee shop.", "[レストラン]でコーヒーを飲みました。", "喫茶店", "コーヒー", "The teacher wrote coffee shop, so it is 喫茶店; レストラン is a restaurant."],
+    ["On Sundays I read books, watch TV and so on.", "日曜日は、本を読んだり、テレビを見たり[しました]。", "します", "しましょう", "The teacher wrote about every Sunday, not about the past, so it is します."],
+    ["This is a quiet place.", "ここは[賑やかな]ところです。", "静かな", "静か", "The teacher wrote quiet, so it is 静かな; 賑やか means lively."]
+  ],
+  "essay": [
+    {"title": "A day in the hot spring town", "lines": [
+      ["温泉の町は、とてもいいところでした。", "The hot spring town was a very nice place."],
+      ["朝、温泉に入ったり、散歩をしたりしました。", "In the morning we got in the hot springs, took walks and so on."],
+      ["夜は、本を読んだり、話したり[します]。", "しました", "しましょう", "In the evening we read books, talked and so on.", "Kappa writes about a day in the hot spring town that is over, so it is しました."],
+      ["私は温泉が大好きです。", "I love hot springs."]
+    ]},
+    {"title": "Tanuki and the bank", "lines": [
+      ["駅の前に銀行があります。", "There's a bank in front of the station."],
+      ["銀行は土曜日と日曜日が休みです。", "The bank is closed on Saturdays and Sundays."],
+      ["日曜日は、たぬきさんは銀行に[行きます]。", "行きません", "行きました", "On Sundays Tanuki doesn't go to the bank.", "The bank is closed on Sundays, so Tanuki 行きません."],
+      ["日曜日は、店でお菓子を売ったり、本を読んだりします。", "On Sundays he sells sweets at his shop, reads books and so on."]
+    ]}
+  ]
+}

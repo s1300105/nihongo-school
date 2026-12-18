@@ -1,0 +1,113 @@
+{
+  "words": {
+    "地図": ["map", "これはこの山の地図です。", "This is a map of this mountain."],
+    "ペン": ["pen", "てんぐさんはペンで地図に書きます。", "Tengu writes on the map with a pen."],
+    "今年": ["this year", "今年は、たくさん旅行をしました。", "I've traveled a lot this year."],
+    "来年": ["next year", "来年は、もっと日本語を勉強します。", "Next year I'll study Japanese even more."],
+    "多分": ["probably, maybe", "明日は多分晴れるでしょう。", "It will probably be sunny tomorrow."],
+    "方": ["person (polite word for 人)", "あの方が、てんぐさんです。", "That person over there is Tengu."],
+    "辺": ["area, (around) here", "この辺は寒いですね。", "It's cold around here, isn't it?"],
+    "縦": ["length from top to bottom; vertical", "この地図は縦が一メートルです。", "This map is 1 meter tall."],
+    "キロメートル": ["kilometer", "村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
+    "メートル": ["meter", "ここから上まで五百メートルです。", "It's 500 meters from here to the top."],
+    "キログラム": ["kilogram", "たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
+    "グラム": ["gram", "このお菓子は五百グラムです。", "These sweets weigh 500 grams."]
+  },
+  "grammar": {
+    "G71": {
+      "explain": "To say what you plan to do, put the dictionary form before つもりです: 寝るつもりです (I plan to sleep). Ask with か: 行くつもりですか. It is for your own plans, decided already; for an idea right now, 〜ましょう is better.",
+      "examples": [["今晩、ここで寝るつもりです。", "We plan to sleep here tonight."], ["来年も日本語を勉強するつもりです。", "I plan to study Japanese next year too."]]
+    },
+    "G72": {
+      "explain": "でしょう says what you think will probably happen or probably is: 明日は晴れるでしょう (it will probably be sunny tomorrow). It comes right after a verb's dictionary form, an い-adjective or a noun: 寒いでしょう, 雨でしょう (no です before it). 多分 (probably) often comes with it.",
+      "examples": [["明日は多分晴れるでしょう。", "It will probably be sunny tomorrow."], ["上は寒いでしょう。", "It's probably cold at the top."]]
+    }
+  },
+  "sentences": [
+    ["これはこの山の地図です。", "This is a map of this mountain."],
+    ["てんぐさんの地図は大きいですね。", "Tengu's map is big, isn't it?"],
+    ["地図を見てください。", "Please look at the map."],
+    ["地図で神社はどこですか。", "Where is the shrine on the map?"],
+    ["地図の上に、村と川と池があります。", "The village, the river and the pond are on the map."],
+    ["てんぐさんはペンで地図に書きます。", "Tengu writes on the map with a pen."],
+    ["ペンを貸してください。", "Please lend me a pen."],
+    ["赤いペンで書きました。", "I wrote it with a red pen."],
+    ["このペンは私のです。", "This pen is mine."],
+    ["今年は、たくさん旅行をしました。", "I've traveled a lot this year."],
+    ["今年の春に、かっぱさんに会いました。", "I met Kappa this spring."],
+    ["今年は雪が少なかったです。", "There wasn't much snow this year."],
+    ["今年、初めててんぐさんに会いました。", "This year I met Tengu for the first time."],
+    ["来年は、もっと日本語を勉強します。", "Next year I'll study Japanese even more."],
+    ["来年も、てんぐさんに会いたいです。", "I want to see Tengu next year too."],
+    ["友達は来年、国に帰るつもりです。", "My friend plans to go back to their country next year."],
+    ["明日は多分晴れるでしょう。", "It will probably be sunny tomorrow."],
+    ["たぬきさんは多分疲れたでしょう。", "Tanuki is probably tired."],
+    ["多分、四時ごろ着くでしょう。", "We'll probably arrive around 4:00."],
+    ["テストは多分難しいでしょう。", "The test will probably be hard."],
+    ["あの方が、てんぐさんです。", "That person over there is Tengu."],
+    ["この方は、てんぐさんの友達です。", "This person is a friend of Tengu's."],
+    ["あの方は、この山に住んでいます。", "That person lives on this mountain."],
+    ["この辺は寒いですね。", "It's cold around here, isn't it?"],
+    ["この辺に水がありますか。", "Is there any water around here?"],
+    ["神社はこの辺です。", "The shrine is around here."],
+    ["この地図は縦が一メートルです。", "This map is 1 meter tall."],
+    ["日本語は縦に書きますか。", "Do you write Japanese vertically?"],
+    ["地図は縦に長いです。", "The map is long from top to bottom."],
+    ["村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
+    ["毎日、五キロメートル歩きます。", "I walk 5 kilometers every day."],
+    ["駅まで何キロメートルですか。", "How many kilometers is it to the station?"],
+    ["ここから上まで五百メートルです。", "It's 500 meters from here to the top."],
+    ["上は、あと五百メートルです。", "There are only 500 meters left to the top."],
+    ["この木は二十メートルぐらいです。", "This tree is about 20 meters tall."],
+    ["たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
+    ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
+    ["私の荷物は何キログラムですか。", "How many kilograms does my luggage weigh?"],
+    ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
+    ["肉を三百グラムください。", "300 grams of meat, please."],
+    ["今晩、ここで寝るつもりです。", "We plan to sleep here tonight."],
+    ["明日の朝、上の門に行くつもりです。", "Tomorrow morning we plan to go to the gate at the top."],
+    ["来年も日本語を勉強するつもりです。", "I plan to study Japanese next year too."],
+    ["てんぐさんは明日、テストをするつもりです。", "Tengu plans to give a test tomorrow."],
+    ["上は寒いでしょう。", "It's probably cold at the top."],
+    ["明日は風が強いでしょう。", "It will probably be windy tomorrow."]
+  ],
+  "dialogue": [
+    ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],
+    ["kitsune", "てんぐさん、私の学生です。", "Tengu, this is my student."],
+    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
+    ["tengu", "これはこの山の地図です。ここから上まで五百メートルです。", "This is a map of this mountain. It's 500 meters from here to the top."],
+    ["tengu", "今晩、ここで寝てください。明日の朝、上でテストをするつもりです。", "Please sleep here tonight. Tomorrow morning I plan to give a test at the top."],
+    ["kappa", "テストですか。多分難しいでしょう。", "A test? It'll probably be hard."]
+  ],
+  "questions": [
+    ["How far is it from here to the top?", "500 meters", "10 kilometers", "1 meter"],
+    ["Where will they sleep tonight?", "At Tengu's camp", "At the top", "In the village"],
+    ["When is the test?", "Tomorrow morning", "Tonight", "Next year"]
+  ],
+  "homework": [
+    ["明日、上に[行った]つもりです。", "行く", "行って", "I plan to go to the top tomorrow.", "Before つもりです comes the dictionary form: 行くつもりです."],
+    ["上は寒い[です]でしょう。", "", "だ", "It's probably cold at the top.", "でしょう comes right after the adjective, with no です: 寒いでしょう."],
+    ["村から上まで十[キログラム]です。", "キロメートル", "グラム", "It's 10 kilometers from the village to the top.", "キロメートル measures how far; キログラム measures how heavy."],
+    ["てんぐさんはペン[に]地図に書きます。", "で", "を", "Tengu writes on the map with a pen.", "The thing you use, like a pen, takes で: ペンで書きます."]
+  ],
+  "translate": [
+    ["It's 500 meters from here to the top.", "ここから上まで[五十]メートルです。", "五百", "五千", "The teacher wrote 500, so it is 五百; 五十 is 50."],
+    ["I plan to study Japanese next year too.", "[今年]も日本語を勉強するつもりです。", "来年", "去年", "The teacher wrote next year, so it is 来年; 今年 is this year."],
+    ["It will probably rain tomorrow.", "明日は多分[雪]でしょう。", "雨", "雨い", "The teacher wrote rain, so it is 雨; 雪 is snow."],
+    ["This map is 1 meter tall.", "この地図は縦が[一キロメートル]です。", "一メートル", "一グラム", "The teacher wrote 1 meter, so it is 一メートル; 一キロメートル is 1,000 meters."]
+  ],
+  "essay": [
+    {"title": "Kappa reads Tengu's map", "lines": [
+      ["村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
+      ["一時半に、半分のところに着きました。", "At 1:30 we reached the halfway point."],
+      ["そこから上まで、[十]キロメートルでした。", "五", "五十", "From there it was 5 kilometers to the top.", "The whole way is 10 kilometers, so from the halfway point it is 五キロメートル."],
+      ["明日の朝、上に行くつもりです。", "Tomorrow morning we plan to go to the top."]
+    ]},
+    {"title": "Plans for tonight", "lines": [
+      ["今晩、てんぐさんのところで寝ます。", "Tonight we'll sleep at Tengu's place."],
+      ["明日の朝、上でテストがあります。", "Tomorrow morning there's a test at the top."],
+      ["私は今晩、言葉を[覚えた]つもりです。", "覚える", "覚えて", "Tonight I plan to learn the words.", "A plan is for later, and つもりです takes the dictionary form: 覚えるつもりです."],
+      ["テストは多分難しいでしょう。", "The test will probably be hard."]
+    ]}
+  ]
+}

@@ -1,7 +1,8 @@
-# Auto-merge request-only PRs (every changed file is under docs/依頼/) once CI passes.
-# Requests must not wait for someone to merge them (AGENTS.md section 3, request rules).
+# Auto-merge request-only and plan-only PRs (every changed file is under docs/依頼/ or is
+# docs/計画.md) once CI passes. Requests and plan updates must not wait for someone to merge
+# them (AGENTS.md section 3, request rules 3 and 9).
 # Rules: same-repository branch, opened by the repository owner, not a draft,
-# CI green on the current head, and no file deleted or changed outside docs/依頼/.
+# CI green on the current head, and no file deleted or changed outside docs/依頼/ and docs/計画.md.
 name: Auto-merge request PRs
 
 on:
@@ -21,7 +22,7 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     steps:
-      - name: Merge if the PR only touches docs/依頼/
+      - name: Merge if the PR only touches docs/依頼/ and docs/計画.md
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -39,11 +40,12 @@ jobs:
             echo "PR #$pr is not eligible (author=$author draft=$draft repo=$head_repo)"; exit 0
           fi
           bad=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" \
-            --jq '.[] | select((.filename | startswith("docs/依頼/") | not) or .status == "removed"
-                               or ((.previous_filename // "docs/依頼/") | startswith("docs/依頼/") | not)) | .filename')
+            --jq 'def ok: startswith("docs/依頼/") or . == "docs/計画.md";
+                  .[] | select((.filename | ok | not) or .status == "removed"
+                               or ((.previous_filename // "docs/計画.md") | ok | not)) | .filename')
           count=$(gh api "repos/$REPO/pulls/$pr" --jq '.changed_files')
           if [ -n "$bad" ] || [ "$count" -gt 100 ]; then
-            echo "PR #$pr changes more than requests; a person (nihongo-app) merges it:"; echo "$bad"; exit 0
+            echo "PR #$pr changes more than requests and the plan; nihongo-app merges it:"; echo "$bad"; exit 0
           fi
           gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA"
-          echo "Merged request PR #$pr"
+          echo "Merged request/plan PR #$pr"

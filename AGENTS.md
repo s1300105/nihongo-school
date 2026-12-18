@@ -18,6 +18,7 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 | 5 | [docs/やり取りの決まり.md](docs/やり取りの決まり.md) | チャット・AI の間の受け渡し（ブランチ、依頼の文書） |
 | 6 | [docs/AIプロジェクトの設定.md](docs/AIプロジェクトの設定.md) の自分の節 | **自分のプロジェクトへの指示**。プロジェクトの設定の欄には短い固定の文だけを貼り、指示はここで伝える |
 | 7 | `docs/依頼/<自分>/`（一覧は [docs/依頼/README.md](docs/依頼/README.md)） | 自分あての依頼（`app/`・`content/`・`assets/`・`review/`） |
+| 8 | [docs/計画.md](docs/計画.md) の自分の節 | **次の仕事の計画**。依頼がなくなったら、ここの次の項目に進む |
 
 仕事に合わせて読むもの：
 - 生徒の学び方・画面・ゲームの仕組み → [docs/ゲームと学び方.md](docs/ゲームと学び方.md)
@@ -37,7 +38,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
-- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す。依頼は、受ける側のフォルダ（`docs/依頼/app/`・`content/`・`assets/`・`review/`）に置く。`docs/依頼/` はどの担当も書いてよい。各担当は、作業を始める前に自分のフォルダを見る。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
+- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す。依頼は、受ける側のフォルダ（`docs/依頼/app/`・`content/`・`assets/`・`review/`）に置く。`docs/依頼/` はどの担当も書いてよい。`docs/計画.md` は、自分の節の状態と PR の欄だけ、どの担当も書いてよい。各担当は、作業を始める前に自分のフォルダを見る。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
 - **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** ただし、`docs/依頼/` だけを変える依頼専用の PR は、CI が通れば自動で `main` に入る（3 節「依頼の決まり」の 3）。教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
 - **点検の組み合わせ：**
   - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる
@@ -53,7 +54,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 
 1. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
 2. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
-3. **依頼の決まりを守る。** 担当の間のやり取りは、チャットではなく、リポジトリの依頼の文書だけで行います。どの担当も、下の決まりを守ります。
+3. **依頼の決まりを守る。** 担当の間のやり取りは、チャットではなく、リポジトリの依頼の文書だけで行います。どの担当も、下の決まりを守ります。依頼がなくなったら、待たずに [docs/計画.md](docs/計画.md) の自分の節の次の項目に進みます（下の 9）。
 
 ### 依頼の決まり（全員が守る）
 
@@ -82,6 +83,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 6. **一覧の表は手で直さない。** 記録欄を変えたら `python3 -I tools/requests/requests.py` を実行し、作り直した `docs/依頼/README.md`（全体の一覧）と各フォルダの `README.md` も一緒にコミットする。食い違うと CI が止まる。「出した」のまま 3 日を過ぎた依頼は、CI が警告を出す。
 7. **済んだ依頼のファイルは消さない。** 記録として残す。ずっと残る決まりは、決まりの文書（世界観・軽さと品質・キャラクター素材の受け渡し など）に移す。
 8. **決められないことは、依頼の文書に「決めてほしいこと」として書き、ユーザーに聞く。**
+9. **依頼がなくなったら、計画の次の項目に進む。** 1 で見て出ている依頼がなく、今の作業も終わったら、[docs/計画.md](docs/計画.md) の自分の節の表を上から見て、進められる最初の項目に取りかかる（使い方は計画の 1 節）。取りかかるときは、その項目を「作業中」にする **計画専用の PR**（`docs/計画.md` だけを変える）を出す。これも CI が通れば自動で `main` に入る。済んだら、作業の PR の中で「済み」にする。変えてよいのは自分の節の状態と PR の欄（と、表の最後に足す項目）だけ。順番を変える・ほかの担当の項目を足すのは nihongo-app かユーザー。
 
 ## 4. 構成
 
@@ -100,7 +102,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `tools/syllabus/` | 語彙と文法の一覧を作る・割り当てを検査する・DB へ入れる SQL | Python |
 | `tools/requests/` | 依頼の記録欄を検査し、`docs/依頼/` の一覧を作り直す（CI でも走る） | Python |
 | `tools/movies/`・`tools/sounds/` | 動画をアプリ用に変換する・効果音を作る | Shell・Python |
-| `.github/workflows/requests-automerge.yml` | `docs/依頼/` だけを変える PR を、CI が通ったら自動で `main` に入れる | YAML |
+| `.github/workflows/requests-automerge.yml` | `docs/依頼/` と `docs/計画.md` だけを変える PR を、CI が通ったら自動で `main` に入れる | YAML |
 | `.github/CODEOWNERS` | 持ち場を GitHub の形で書いたもの（今は全担当が同じアカウントなので、自動の点検の依頼は効かない） | — |
 | `tools/demo/` | 手元のデモ（偽のデータと Supabase の代役）。使い方は `tools/demo/README.md` | Shell・JS |
 

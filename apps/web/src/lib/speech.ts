@@ -30,6 +30,42 @@ export const CHEERS = {
   ],
 } as const;
 
+/** What the tengu says at his gate (docs/ゲームと学び方.md, 関所), by rank: before the test, after a pass, after a fail.
+ * Only words and forms the student has learned by then (at N5's gate: N5 words and the plain style, G77). */
+export const GATE_LINES = {
+  n5: {
+    before: [
+      ["よく来た。", "You made it."],
+      ["この門の先は、夏の国だ。", "Past this gate is the summer land."],
+      ["夏の国に行きたい？それでは、テストだ。", "Want to go there? Then it's a test."],
+    ],
+    pass: [
+      ["よくできた。", "Well done."],
+      ["夏の国に行ってもいい。", "You may go on to the summer land."],
+    ],
+    // between the parts of the test
+    grammar: [["言葉は、ここまでだ。次。", "That's all for words. Next."]],
+    reading: [["次は、読む、聞く。よく聞いて。", "Next: reading and listening. Listen well."]],
+    fail: [
+      ["まだだ。", "Not yet."],
+      ["もう一度勉強して、また来て。", "Study some more, and come again."],
+    ],
+  },
+} as const;
+
+/** What a town's host says when the student first comes into the town (docs/ゲームと学び方.md, 町に着いたとき), by town
+ * number (N5; the first town has none: the journey starts there). Only words and forms learned before the town's
+ * first place, and です・ます (docs/世界観.md: the plain style comes at 8-8). Checked in lib/journey.test.ts. */
+export const ARRIVAL_LINES: Record<number, { who: "kappa" | "tanuki" | "kitsune" | "chochin" | "tengu"; lines: readonly (readonly [string, string])[] }> = {
+  2: { who: "tanuki", lines: [["ようこそ。", "Welcome!"], ["こんにちは。わたしはたぬきです。", "Hello. I'm Tanuki."]] },
+  3: { who: "kitsune", lines: [["こんにちは。ようこそ。", "Hello, and welcome."], ["ここは神社の町です。", "This is the shrine town."]] },
+  4: { who: "kitsune", lines: [["おはようございます。", "Good morning."], ["ここはお茶の村です。", "This is the tea village."]] },
+  5: { who: "chochin", lines: [["こんばんは！ようこそ！", "Good evening! Welcome!"]] },
+  6: { who: "kappa", lines: [["雨ですね。", "It's raining, huh."], ["舟に乗りましょう。", "Let's take the ferry."]] },
+  7: { who: "tanuki", lines: [["ここは温泉の町です。", "This is the hot spring town."], ["ゆっくり休んでください。", "Take your time and rest."]] },
+  8: { who: "tengu", lines: [["よく来ましたね。", "So, you have come."], ["わたしは天狗です。", "I am the tengu."], ["上に門があります。", "The gate is up at the top."]] },
+};
+
 // Two 32-bit FNV-1a hashes side by side: short, stable, the same in the browser and in Node.
 function fnv(s: string, seed: number) {
   let h = seed >>> 0;
@@ -108,6 +144,8 @@ export function speechLines(
     }
   }
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
+  for (const gate of Object.values(GATE_LINES)) for (const list of Object.values(gate)) for (const [ja] of list) add(ja, voiceOfCaller("tengu"));
+  for (const town of Object.values(ARRIVAL_LINES)) for (const [ja] of town.lines) add(ja, voiceOfCaller(town.who));
   return [...out.values()];
 }
 

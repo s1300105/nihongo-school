@@ -1,4 +1,4 @@
-import { BookOpen, Flame, Layers, Map, MessagesSquare, Settings, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { BookOpen, DoorOpen, Flame, Layers, Map, MessagesSquare, Settings, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { RankTile } from "@/components/game/rank";
 import { Bar, Tile } from "@/components/game/ui";
@@ -7,7 +7,7 @@ import { type Achievement, DAILY_GOALS, describe, nextLevel, tierOf } from "@/li
 import { loadGame } from "@/lib/server/game";
 import { setDailyGoal } from "./actions";
 
-const ICONS: Record<string, LucideIcon> = { flame: Flame, zap: Zap, map: Map, target: Target, messages: MessagesSquare, layers: Layers, trophy: Trophy };
+const ICONS: Record<string, LucideIcon> = { flame: Flame, zap: Zap, map: Map, target: Target, messages: MessagesSquare, layers: Layers, trophy: Trophy, gate: DoorOpen };
 const ACH_COLORS = ["bg-flame", "bg-xp", "bg-kappa", "bg-rose-500", "bg-violet-500", "bg-sky", "bg-amber-500"];
 
 /** The student's profile: stats, the week, the daily goal and achievements. Settings are one tap away. */

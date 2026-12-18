@@ -9,7 +9,7 @@
   },
   "grammar": {
     "G77": {
-      "explain": "Plain style is how friends and family talk. Verbs: 行く for 行きます, 行かない for 行きません, 行った for 行きました. い-adjectives just drop です: 寒い, 寒くない. Nouns and な-adjectives take だ for です: 明日はテストだ. んです becomes んだ: まだ覚えていないんだ. A question just rises, with no か: 寒くない？ An older person or a teacher may end a plain question with か (質問はあるか。) or say そうか (I see), but you just let yours rise. To ask someone to do something, keep 〜てください: たくさん食べてください. To teachers and people you don't know, keep です・ます: 質問はありますか。",
+      "explain": "Plain style is how friends and family talk. Verbs: 行く for 行きます, 行かない for 行きません, 行った for 行きました. い-adjectives just drop です: 寒い, 寒くない. Nouns and な-adjectives take だ for です: 明日はテストだ. んです becomes んだ: まだ覚えていないんだ. A question just rises, with no か: 寒くない？ Tengu asks 質問はあるか。 (‘Any questions?’), which can sound blunt; with friends, say 質問はある？ with a rising tone. When Tengu says そうか (‘I see’), he’s acknowledging the answer. For now, use 〜てください for polite requests: たくさん食べてください. To teachers and people you don't know, keep です・ます: 質問はありますか。",
       "examples": [["明日はテストだ。", "The test is tomorrow."], ["ここは静かだね。", "It's quiet here, isn't it?"]]
     },
     "G76": {

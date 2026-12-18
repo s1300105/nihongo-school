@@ -40,15 +40,27 @@ export type Problem = {
 export type GrammarHit = { codes: string[]; at: string; index: number; length: number };
 
 // taught as words (G36, G37), or words the tokenizer files as na-adjectives but the syllabus teaches as an adverb
-// or a noun (お茶はいかがですか, 暇です)
-const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手", "いかが", "暇"]);
+// or a noun (お茶はいかがですか, 暇です; colours: その財布は黄色ですか)
+const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手", "いかが", "暇", "黄色", "茶色"]);
 const QUESTION_WORDS = new Set(["何", "なに", "なん", "誰", "だれ", "どこ", "いつ"]);
 // question word + か／も: taught as grammar (G79 何か, G80 何も〜ない), which the grammar check judges
 const QUESTION_COMPOUNDS = new Set(["何か", "なにか", "誰か", "だれか", "どこか", "何も", "なにも", "誰も", "だれも", "どこも"]);
 // verbs whose を marks a place gone through or left (G82)
 const PLACE_VERBS = new Set(["渡る", "降りる", "出る", "曲がる", "歩く", "通る", "走る", "飛ぶ"]);
+// words the syllabus teaches under another spelling (よかった is the past of いい, which the tokenizer files as よい)
+const SAME_WORD = new Map([
+  ["よい", "いい"],
+  ["良い", "いい"],
+]);
 const base = (t?: Token) => (t ? (t.base && t.base !== "*" ? t.base : t.surface) : "");
 const is = (t: Token | undefined, pos: string, b?: string) => !!t && t.pos === pos && (b == null || base(t) === b);
+
+/** A word in kana the tokenizer cut into pieces (ちゃわ + ん), followed by を／が／は／も: a noun it did not know. */
+function nounFollows(tokens: Token[], at: number): boolean {
+  let j = at;
+  while (tokens[j] && /^[\u3041-\u3096\u30a1-\u30fc]+$/.test(tokens[j].surface) && tokens[j].pos !== "助詞") j++;
+  return j - at >= 2 && tokens[j]?.pos === "助詞" && ["を", "が", "は", "も"].includes(tokens[j].surface);
+}
 
 export function detectGrammar(tokens: Token[]): GrammarHit[] {
   const hits: GrammarHit[] = [];
@@ -119,7 +131,9 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
         if (prev && QUESTION_WORDS.has(base(prev)) && b && b.pos !== "記号") hit(i, 1, "G79");
         else hit(i, 1, "G03");
       } else if ((s === "ね" || s === "よ") && a.pos1 === "終助詞") hit(i, 1, "G16");
-      else if (s === "と") hit(i, 1, a.pos1 === "並立助詞" ? "G26" : "G25");
+      // (と between two nouns joins them, though the tokenizer reads it as with when it cuts the second noun, in
+      // kana, into pieces: スプーンとちゃわんをください)
+      else if (s === "と") hit(i, 1, ...(a.pos1 === "並立助詞" ? ["G26"] : prev?.pos === "名詞" && nounFollows(tokens, i + 1) ? ["G26", "G25"] : ["G25"]));
       else if (s === "や" && a.pos1 === "並立助詞") hit(i, 1, "G27");
       else if (s === "に" && a.pos1 === "格助詞") {
         if (prev?.pos === "動詞" && (base(b) === "行く" || base(b) === "来る")) hit(i, 2, "G46");
@@ -267,7 +281,7 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
     if (exceptions.has(w.form) || exceptions.has(w.lemma) || exceptions.has(toHiragana(w.form)) || exceptions.has(sg.text)) return;
     const [start, end] = segOffsets[i];
     const span = within(start, end);
-    const forms = [w.form, w.lemma, toHiragana(w.form), w.reading].map((f) => byForm.get(f)).find(Boolean);
+    const forms = [w.form, w.lemma, toHiragana(w.form), w.reading, SAME_WORD.get(w.lemma)].map((f) => (f ? byForm.get(f) : undefined)).find(Boolean);
     let found: SyllabusItem | undefined =
       span && span.end - span.start > end - start
         ? span.item

@@ -16,21 +16,21 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 const RANK = "n5";
 const all = process.argv.includes("--all");
 
-type Seen = { text: string; where: string };
+type Seen = { text: string; where: string; code?: string }; // code: a word card, shown by its number
 
 /** Every Japanese text an exercise shows (wrong answers on purpose — the struck-out half of a mistake — left out). */
 function textsOf(x: Exercise): Seen[] {
   const out: Seen[] = [];
-  const add = (text: string | undefined, where: string) => {
+  const add = (text: string | undefined, where: string, code?: string) => {
     // (labels like 〜個 show the word as a suffix; the check reads them alone as something else)
     // (single kana are letters being taught, not words)
-    if (text && !text.startsWith("〜") && !/^[\u3040-\u30ff]$/.test(text) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where });
+    if (text && !text.startsWith("〜") && !/^[\u3040-\u30ff]$/.test(text) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) out.push({ text, where, ...(code ? { code } : {}) });
   };
   switch (x.kind) {
     case "kana":
       break; // a kana and its example words, read with their meaning
     case "intro":
-      add(x.phrase.expression, "new word card");
+      add(x.phrase.expression, "new word card", x.phrase.code);
       add(x.phrase.exampleJa, "new word card: example");
       break;
     case "tip":
@@ -48,7 +48,7 @@ function textsOf(x: Exercise): Seen[] {
       for (const o of x.options) add(o, "listen: option");
       break;
     case "match":
-      for (const p of x.pairs) add(p.ja, "match");
+      for (const p of x.pairs) add(p.ja, "match", p.code);
       break;
     case "build":
       add(x.answer, x.say ? "build from hearing: answer" : "build: answer");
@@ -69,7 +69,7 @@ function textsOf(x: Exercise): Seen[] {
       add(x.statement, "true/false");
       break;
     case "memory":
-      for (const p of x.pairs) add(p.ja, "memory");
+      for (const p of x.pairs) add(p.ja, "memory", p.code);
       break;
     case "comprehend":
       for (const l of x.lines) add(l.ja, "listening: scene");
@@ -130,12 +130,17 @@ async function main() {
         if (e.example) shown.push({ text: e.example.ja, where: `word card ${e.label}: example` });
         for (const m of e.more ?? []) shown.push({ text: m.ja, where: `word card ${e.label}: more examples` });
       }
-      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}`, x])).values()) {
+      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}`, x])).values()) {
         texts++;
+        const name = `${p.town}-${p.number}`;
+        // A word card is the word it was made from (一日: ついたち at 6-8, いちにち at 6-9, written the same).
+        if (s.code) {
+          if (!taught.has(s.code)) findings.set(`${name}|${lesson}|${s.text}|${s.code}`, { place: name, lesson, where: s.where, text: s.text, code: s.code, why: `${labelOf.get(s.code)} (taught at ${placeOf.get(s.code)})` });
+          continue;
+        }
         const key = `${p.seq}|${s.text}`;
         if (!cache.has(key)) cache.set(key, await tag(s.text, p.seq));
         const t = cache.get(key)!;
-        const name = `${p.town}-${p.number}`;
         for (const c of t.words)
           if (taught.has(c) && !contentPlaces.has(placeOf.get(c) ?? "")) noLessonUse.set(c, (noLessonUse.get(c) ?? 0) + 1);
         for (const alts of t.grammar)

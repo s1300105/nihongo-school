@@ -20,6 +20,26 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5-pond
 - 画面は `apps/web/src/components/journey/map.tsx`（three.js）。道の座標の上を河童が歩く。
 - 配置を変えたら作り直して、`apps/web/public/world/<地方>/` を丸ごとコミットする（古いファイルは `build.sh` が消す）。
 
+### 地面の軽量化（2026-12-18）
+
+`build.sh` は glTF Transform 4.5.1 で圧縮し、ハッシュを計算する前に `ground/reduce.js` を通す。
+Node.js 22 と npm を使用。初回は `tools/world/ground/` に meshoptimizer 1.0.1 をインストールする。アプリの依存関係は増えない。
+
+- 元の 0.5 m 間隔の地面から、法線と頂点色を考慮して三角形を減らす。元の頂点の位置、色、法線、UV をそのまま使う。
+- 区画の境界、道のサンプルから 2 m 未満、水位 −0.3 m から上下 12 cm 未満の頂点を残す。
+- 元の格子点で高さの差が 5 mm を超える面や、上から見て反転した面、細すぎる面は、その周辺を固定してやり直す。8 回で通らないときはその区画の元の地面を残す。全区画で境界の辺と向きも検査する。
+- 変換対象はこの生成手順で作った未軽量化の区画だけ。出力済みの区画には重ねて実行しない。データの形式が変わって検査で止まったときは公開用の区画を差し替えない。
+- 池のない町には池の周りの水たまりを作らない。池の仮座標を使うと、区画の座標の範囲が広がり、圧縮時に市場町の端の地形が一点につぶれる。
+
+今回の比較では、公開版 `439019d` の圧縮済み区画を一時フォルダに取り出し、地面だけを変換した。
+市場町の `tile-2-1` は上記の修正後に Blender 4.5.17 LTS で再生成し、圧縮してから比較した。
+既存の圧縮済みファイルから試すときは、別の場所に複製した区画を次のように渡す（ファイルを上書きする）。公開時は `build.sh` の手順でハッシュと `region.json` も更新する。
+
+```bash
+npm ci --prefix tools/world/ground --ignore-scripts
+node tools/world/ground/reduce.js "$copy/region.json" "$copy"/tile-*.glb
+```
+
 ## 町ごとの地図
 
 - 町は1つずつ別の配置ファイルにする（`n5-pond.json` → `apps/web/public/world/n5-pond/`、`n5-market.json` → `n5-market/`）。アプリは今いる町だけを読み込む。新しい町は `apps/web/src/lib/journey.ts` の町の一覧に `map` を書くと、全体図と前の町の出口からつながる。

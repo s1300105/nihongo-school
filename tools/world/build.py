@@ -1982,14 +1982,18 @@ def ground_cover():
         x, z = px + math.cos(a) * rr, pz + math.sin(a) * rr
         if dist_to(road, x, z) < 1.5 or any(math.hypot(x - ox, z - oz) < orr for ox, oz, orr in OCC):
             continue
-        bm = bmesh.new()
-        ring = [bm.verts.new((math.cos(t) * random.uniform(0.35, 0.6) * 1.4, math.sin(t) * random.uniform(0.35, 0.6), 0))
+        # Keep the same random draws for the later foliage and kit, even without a pond.
+        ring = [(math.cos(t) * random.uniform(0.35, 0.6) * 1.4, math.sin(t) * random.uniform(0.35, 0.6), 0)
                 for t in (k / 12 * 2 * math.pi for k in range(12))]
-        bm.faces.new(ring)
+        turn = random.uniform(0, math.pi)
+        if not PONDS:
+            continue  # The no-pond sentinel would destroy position precision across the last tile.
+        bm = bmesh.new()
+        bm.faces.new([bm.verts.new(v) for v in ring])
         for f in bm.faces:
             if f.normal.z < 0:
                 f.normal_flip()
-        depth_colours(place(to_obj(bm, "puddle", "water"), x, z, height(x, z) + 0.03, rot=random.uniform(0, math.pi)), 0.9)
+        depth_colours(place(to_obj(bm, "puddle", "water"), x, z, height(x, z) + 0.03, rot=turn), 0.9)
 
 
 # ---------------------------------------------------------------- build, join, export

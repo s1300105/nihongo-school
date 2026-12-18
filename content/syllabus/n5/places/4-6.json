@@ -104,9 +104,9 @@
       ["kitsune", "もしもし、きつねです。夕方、一緒に散歩に行きませんか。", "Hello, it's Kitsune. Would you like to go for a walk together this evening?"],
       ["you", "はい、行きましょう。", "Say yes, let's go.", ["はい、一緒に行きましょう。", "ええ、行きましょう。"], ["いいえ、行きません。", "はい、行きました。"]],
       ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea, you know."],
-      ["you", "お茶を持ちましょうか。", "Offer to carry the tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
+      ["you", "お茶を持ちましょうか。", "Offer to carry the green tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
       ["kitsune", "ありがとうございます。カメラはありますか。", "Thank you. Do you have your camera?"],
-      ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
+      ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、海の写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
       ["kitsune", "はい。五時に行きましょう。しつれいします。", "OK. Let's go at 5:00. Goodbye."]
     ]
   }

@@ -36,7 +36,7 @@
     ["いいえ、たぬきさんは行きません。", "No, Tanuki isn't going."],
     ["駅には行きません。", "I'm not going to the station.", ["駅へは行きません。"]],
     ["友達は駅に行きます。", "My friend is going to the station.", ["友達は駅へ行きます。"]],
-    ["あの人は駅に行きますか。", "Is that person going to the station?", ["あの人は駅へ行きますか。"]],
+    ["あの人は駅に行きますか。", "Is that person over there going to the station?", ["あの人は駅へ行きますか。"]],
     ["友達も来ますか。", "Is your friend coming too?"],
     ["はい、友達も来ます。", "Yes, my friend is coming too."],
     ["たぬきさんは来ません。", "Tanuki isn't coming."],

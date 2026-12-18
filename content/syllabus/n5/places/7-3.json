@@ -107,7 +107,7 @@
       ["tanuki", "お友達はホテルの部屋にいますよ。頭が痛いんですか。", "Your friend is in the hotel room, you know. Do they have a headache?"],
       ["you", "はい、頭が痛いんです。", "Say yes, they have a headache.", ["はい、頭が痛いです。", "はい、痛いんです。"], ["はい、おなかが痛いんです。", "いいえ、頭は痛くないです。"]],
       ["tanuki", "ホテルには医者がいますよ。六時半に部屋に来ます。", "There's a doctor at the hotel, you know. They'll come to the room at 6:30."],
-      ["you", "ありがとうございます。六時半に帰ります。", "Thank him. Say you'll be back at 6:30.", ["六時半に帰ります。", "ありがとうございます。六時半にホテルに帰ります。"], ["ありがとうございます。七時半に帰ります。", "ありがとうございます。六時半に来ました。"]],
+      ["you", "ありがとうございます。六時半に帰ります。", "Thank him. Say you'll be back at 6:30.", ["ありがとうございます。六時半にホテルに帰ります。"], ["ありがとうございます。七時半に帰ります。", "ありがとうございます。六時半に来ました。"]],
       ["tanuki", "かっぱさんも元気ですか。", "Is Kappa well too?"],
       ["you", "はい。でも、足が痛いんです。", "Say yes, but his feet hurt.", ["はい、でも足が痛いんです。", "はい。でも、足が痛いです。"], ["はい。でも、手が痛いんです。", "いいえ、足は痛くないです。"]],
       ["tanuki", "温泉は体にいいですよ。はい、しつれいします。", "Hot springs are good for the body, you know. OK, goodbye."]

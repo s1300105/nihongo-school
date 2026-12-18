@@ -253,7 +253,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
           ) : null}
-          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" /> : <span className="text-xl">{x.prompt}</span> : null}
+          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
       </MascotSays>
       ) : null}
@@ -518,7 +518,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   }, [left, rightPick]);
 
   const cell = (done: boolean, picked: boolean, wrong: boolean) =>
-    `w-full rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold transition duration-150 ${
+    `w-full min-w-0 rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold break-words transition duration-150 ${
       done
         ? "scale-[0.97] bg-stone-100/70 text-stone-300"
         : wrong
@@ -878,6 +878,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
       .sort((a, b) => a.k - b.k)
       .map((v) => v.c);
   }, [x.pairs]);
+  const long = cards.some((c) => c.side === "ja" && /[a-z]{7,}/.test(show(c.text)));
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [misses, setMisses] = useState(0);
@@ -908,7 +909,8 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
         <Title>Find the pairs</Title>
         <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
       </div>
-      <ul className="grid grid-cols-4 gap-2.5">
+      {/* (romaji is long: three cards a row then, so a word fits on its card) */}
+      <ul className={`grid gap-2.5 ${long ? "grid-cols-3" : "grid-cols-4"}`}>
         {cards.map((c, i) => {
           const shown = open.includes(i) || found.has(c.pair);
           return (
@@ -931,7 +933,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
                     // eslint-disable-next-line @next/next/no-img-element -- small static picture
                     <img src={c.picture} alt="" width={56} height={56} className="size-10 object-contain" />
                   ) : null}
-                  <span className={c.side === "ja" ? "jp text-lg font-bold leading-tight" : "text-xs font-bold leading-tight"}>{c.side === "ja" ? show(c.text) : c.text}</span>
+                  <span className={`max-w-full break-words ${c.side === "ja" ? `jp font-bold leading-tight ${long ? "text-sm" : "text-lg"}` : "text-xs font-bold leading-tight"}`}>{c.side === "ja" ? show(c.text) : c.text}</span>
                 </span>
               </button>
             </li>

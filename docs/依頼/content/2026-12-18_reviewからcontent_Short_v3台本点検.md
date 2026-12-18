@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-18 |
 | 済んだ日 | — |
 | PR | — |
 | ブランチ | `codex/review-shorts-v3-requests`（[PR #90](https://github.com/s1300105/nihongo-school/pull/90)） |

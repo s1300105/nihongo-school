@@ -147,7 +147,7 @@ def write_doc(towns, gmap, kmap):
     know = sum(1 for t in towns for p in t["places"] for w in p["words"] if w[0] == "know")
     talks = sum((len(t["places"]) + 2) // 3 for t in towns)
     lines += ["## 全体", "",
-              "| 町 | マス | 使う語 | わかる語 | 文法 | かな | AI との会話 |", "|---|---|---|---|---|---|---|"]
+              "| 町 | マス | 使う語 | わかる語 | 文法 | かな | 電話 |", "|---|---|---|---|---|---|---|"]
     for t in towns:
         ps = t["places"]
         lines.append(f"| {t['number']}. {t['ja']}（{t['en']}） | {len(ps)} | "
@@ -156,7 +156,7 @@ def write_doc(towns, gmap, kmap):
                      f"{sum(len(p['grammar']) for p in ps)} | {sum(len(p['kana_ids']) for p in ps)} | {(len(ps) + 2) // 3} |")
     lines += [f"| **合計** | **{places}** | **{use}** | **{know}** | **{len(gmap)}** | **{len(kmap)}** | **{talks}** |", "",
               f"レッスンは1マス3つで **{places * 3}**、1レッスン4分で約 **{places * 3 * 4 / 60:.0f}時間**。",
-              "AI との会話は、町の3マスごと（区域の終わり）と町の最後に置く。", ""]
+              "電話（人が書いた台本。AI の会話ではない）は、町の3マスごと（区域の終わり）に置く。", ""]
     for t in towns:
         lines += [f"## {t['number']}. {t['ja']}（{t['en']}）", "", f"テーマ：{t['theme']}", "",
                   "| マス | 場面 | できること | 使う語 | わかる語 | 文法 |", "|---|---|---|---|---|---|"]
@@ -169,7 +169,7 @@ def write_doc(towns, gmap, kmap):
             gram = "<br>".join(f"{g} {gmap[g]['pattern']}" for g in p["grammar"])
             lines.append(f"| {p['number']} | {p['ja']} | {p['can']} | {use_w} | {know_w} | {gram} |")
             if i % 3 == 0 or i == len(t["places"]):
-                lines.append(f"| 💬 | AI との会話 | マス{max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面で話す | | | |")
+                lines.append(f"| 📞 | 電話 | マス{max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す | | | |")
         lines.append("")
     open(os.path.join(ROOT, "docs", "N5_シラバス.md"), "w", encoding="utf-8").write("\n".join(lines))
 

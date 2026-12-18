@@ -1,0 +1,97 @@
+{
+  "words": {
+    "登る": ["to climb, to go up", "今日、この山に登ります。", "Today we're climbing this mountain."],
+    "山": ["mountain", "あの山は高いですね。", "That mountain over there is high, isn't it?"],
+    "空": ["sky", "空が青いですね。", "The sky is blue, isn't it?"],
+    "木": ["tree; wood", "村に大きい木があります。", "There's a big tree in the village."],
+    "川": ["river", "村の近くに川があります。", "There's a river near the village."],
+    "池": ["pond", "池に魚がいます。", "There are fish in the pond."]
+  },
+  "grammar": {
+    "G63": {
+      "explain": "The ta-form is the plain past: what you say to friends, or write in a diary. Make the te-form, then change て to た: 登って → 登った (climbed), 食べて → 食べた (ate), 行って → 行った, 来て → 来た. A te-form in で ends in だ: 飲んで → 飲んだ. To your teacher, keep ました.",
+      "examples": [["昨日、温泉の町から来た。", "We came from the hot spring town yesterday."], ["今朝、六時に起きた。", "I got up at 6:00 this morning."]]
+    }
+  },
+  "sentences": [
+    ["今日、この山に登ります。", "Today we're climbing this mountain."],
+    ["山の上まで登りましょう。", "Let's climb to the top of the mountain."],
+    ["私も山に登りたいです。", "I want to climb the mountain too."],
+    ["山に登るのが好きですか。", "Do you like climbing mountains?"],
+    ["私は山に登るのが大好きです。", "I love climbing mountains."],
+    ["ゆっくり登ってください。", "Please climb slowly."],
+    ["階段を登ります。", "We climb the steps."],
+    ["あの山は高いですね。", "That mountain over there is high, isn't it?"],
+    ["てんぐさんはこの山にいます。", "Tengu is on this mountain."],
+    ["山は寒いですよ。", "It's cold in the mountains, you know."],
+    ["七時に村を出て、山に登ります。", "We leave the village at 7:00 and climb the mountain."],
+    ["空が青いですね。", "The sky is blue, isn't it?"],
+    ["空がきれいですね。", "The sky is beautiful, isn't it?"],
+    ["空に鳥がいます。", "There's a bird in the sky."],
+    ["今朝の空は青かったです。", "The sky was blue this morning."],
+    ["村に大きい木があります。", "There's a big tree in the village."],
+    ["この山は木が多いですね。", "This mountain has a lot of trees, doesn't it?"],
+    ["木の上に鳥がいます。", "There's a bird up in the tree."],
+    ["大きい木のそばで休みましょう。", "Let's rest by the big tree."],
+    ["村の近くに川があります。", "There's a river near the village."],
+    ["川の水は冷たいです。", "The river water is cold."],
+    ["橋を渡って、川の向こうに行きます。", "We cross the bridge and go to the other side of the river."],
+    ["川で泳いではいけません。", "You must not swim in the river."],
+    ["池に魚がいます。", "There are fish in the pond."],
+    ["かっぱさんは池が好きです。", "Kappa likes ponds."],
+    ["村の池は小さいですが、きれいです。", "The village pond is small, but it's pretty."],
+    ["池と川と、どちらが好きですか。", "Which do you like better, ponds or rivers?"],
+    ["昨日、温泉の町から来た。", "We came from the hot spring town yesterday.", ["昨日、温泉の町から来ました。"]],
+    ["夕方、山の村に着いた。", "In the evening we arrived at the mountain village.", ["夕方、山の村に着きました。"]],
+    ["今朝、六時に起きた。", "I got up at 6:00 this morning.", ["今朝、六時に起きました。"]],
+    ["川で手を洗った。", "I washed my hands in the river.", ["川で手を洗いました。"]],
+    ["池で魚を見た。", "I saw fish in the pond.", ["池で魚を見ました。"]],
+    ["池のそばで写真を撮った。", "I took a photo by the pond.", ["池のそばで写真を撮りました。"]],
+    ["かっぱさんは池に行った。", "Kappa went to the pond.", ["かっぱさんは池に行きました。", "かっぱさんは池へ行った。", "かっぱさんは池へ行きました。"]],
+    ["たぬきさんは村でお菓子を買った。", "Tanuki bought sweets in the village.", ["たぬきさんは村でお菓子を買いました。"]],
+    ["提灯さんも来た。", "Chochin came too.", ["提灯さんも来ました。"]],
+    ["村の人に会った。", "I met a person from the village.", ["村の人に会いました。"]],
+    ["昨日、温泉の町を出た。", "We left the hot spring town yesterday.", ["昨日、温泉の町を出ました。"]],
+    ["きつねさんは山の写真を撮った。", "Kitsune took a photo of the mountain.", ["きつねさんは山の写真を撮りました。"]],
+    ["私は川の水を飲みました。", "I drank the river water."]
+  ],
+  "dialogue": [
+    ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there, you know."],
+    ["you", "高い山ですね。てんぐさんの家に何時ごろ着きますか。", "It's a high mountain, isn't it? Around what time do we get to Tengu's house?"],
+    ["kitsune", "午後四時ごろです。七時に村を出ます。てんぐさんは山の上に住んでいますよ。", "Around 4:00 p.m. We leave the village at 7:00. Tengu lives at the top of the mountain, you know."],
+    ["you", "かっぱさん、朝ご飯を食べましたか。", "Kappa, did you eat breakfast?"],
+    ["kappa", "はい、池のそばで食べました。池に大きい魚がいましたよ。", "Yes, I ate by the pond. There was a big fish in the pond, you know."],
+    ["you", "空もきれいですね。", "The sky is beautiful too, isn't it?"]
+  ],
+  "questions": [
+    ["Where does Tengu live?", "At the top of the mountain", "By the pond", "In the village"],
+    ["Around what time will they get to Tengu's house?", "4:00 p.m.", "7:00 a.m.", "12:00"],
+    ["Where did Kappa eat breakfast?", "By the pond", "By the river", "By a big tree"]
+  ],
+  "homework": [
+    ["昨日、山に[登るた]。", "登った", "登りた", "I climbed the mountain yesterday.", "登る is a う-verb: like its te-form 登って, its past is 登った."],
+    ["朝ご飯を[食べった]。", "食べた", "食べるた", "I ate breakfast.", "食べる is a る-verb: drop る and add た, so 食べた."],
+    ["かっぱさんは池に[行きた]。", "行った", "行いた", "Kappa went to the pond.", "行く is special: its past is 行った, like its te-form 行って."],
+    ["池[で]魚がいます。", "に", "を", "There are fish in the pond.", "pair: に:at / で:place"]
+  ],
+  "translate": [
+    ["I got up at 6:00 this morning.", "今朝、[七時]に起きた。", "六時", "六分", "The teacher wrote 6:00, so it is 六時; 七時 is 7:00."],
+    ["There's a big tree by the river.", "川のそばに大きい[池]があります。", "木", "山", "The teacher wrote a tree, so it is 木; 池 is a pond."],
+    ["Kappa came from the hot spring town.", "かっぱさんは温泉の町[に]来た。", "から", "を", "The teacher wrote “from”, so it is から; に is for the place you come to."],
+    ["The sky is blue today.", "今日、空は[白い]です。", "青い", "黒い", "The teacher wrote blue, so it is 青い; 白い is white."]
+  ],
+  "essay": [
+    {"title": "Kappa's diary, last night", "lines": [
+      ["今日、温泉の町を出た。", "Today we left the hot spring town."],
+      ["夕方、山の村に着いた。", "In the evening we arrived at the mountain village."],
+      ["村の池で魚を[見る]。", "見た", "見った", "I saw fish in the village pond.", "Kappa writes about today, about what already happened, so it is past: 見た."],
+      ["明日、山に登る。", "Tomorrow we climb the mountain."]
+    ]},
+    {"title": "We left the village at 7:00", "lines": [
+      ["今朝、六時に起きた。", "I got up at 6:00 this morning."],
+      ["川で手を洗った。", "I washed my hands in the river."],
+      ["六時半に朝ご飯を食べた。", "I ate breakfast at 6:30."],
+      ["[六時半]に村を出た。", "七時", "七分", "We left the village at 7:00.", "The title says 7:00, so it is 七時."]
+    ]}
+  ]
+}

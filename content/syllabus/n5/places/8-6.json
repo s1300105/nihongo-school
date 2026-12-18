@@ -1,0 +1,114 @@
+{
+  "words": {
+    "なる": ["to become, to get (dark, cold …)", "空が暗くなりました。", "The sky has got dark."],
+    "〜ぐらい": ["about (an amount, a length of time)", "三十分ぐらいで、空が青くなりました。", "In about 30 minutes, the sky turned blue."],
+    "嫌": ["unpleasant, awful; not wanted", "雨は嫌ですね。", "Rain is no fun, is it?"],
+    "要る": ["to need", "傘は要りますか。", "Do we need umbrellas?"],
+    "強い": ["strong", "風が強いですね。", "The wind is strong, isn't it?"],
+    "弱い": ["weak", "風が弱くなりました。", "The wind has got weaker."],
+    "消える": ["to go out (a light); to disappear", "電気が消えました。", "The light went out."],
+    "飛ぶ": ["to fly", "てんぐさんは空を飛びます。", "Tengu flies through the sky."]
+  },
+  "grammar": {
+    "G70": {
+      "explain": "なる means “become”. An い-adjective changes い to く before it: 暗い → 暗くなりました (it has got dark). A な-adjective or a noun takes に: 静かになりました, 曇りになりました (it has clouded over). The past なりました says the change has happened.",
+      "examples": [["空が暗くなりました。", "The sky has got dark."], ["二時ごろ、曇りになりました。", "Around 2:00 it clouded over."]],
+      "lesson": 1
+    }
+  },
+  "sentences": [
+    ["空が暗くなりました。", "The sky has got dark."],
+    ["二時ごろ、曇りになりました。", "Around 2:00 it clouded over."],
+    ["雨になりました。", "It's turned rainy."],
+    ["寒くなりましたね。", "It's got cold, hasn't it?"],
+    ["空が青くなりました。", "The sky has turned blue."],
+    ["いい天気になりました。", "The weather has turned nice."],
+    ["雨の後で、山が静かになりました。", "After the rain, the mountain went quiet."],
+    ["日本語が上手になりました。", "Your Japanese has got good."],
+    ["かっぱさんは元気になりました。", "Kappa has got his energy back."],
+    ["三十分ぐらいで、空が青くなりました。", "In about 30 minutes, the sky turned blue."],
+    ["雨は三十分ぐらい強く降りました。", "It rained hard for about 30 minutes."],
+    ["てんぐさんの家まで二時間ぐらいかかります。コートが要りますよ。", "It takes about two hours to Tengu's house. You'll need a coat, you know."],
+    ["てんぐさんは毎日、二時間ぐらい飛びます。", "Tengu flies for about two hours every day."],
+    ["お菓子が五つぐらい要ります。", "We need about five sweets."],
+    ["雨は嫌ですね。", "Rain is no fun, is it?"],
+    ["提灯さんは雨が嫌です。", "Chochin hates rain."],
+    ["寒いのは嫌です。", "I hate being cold."],
+    ["嫌な天気ですね。", "What nasty weather."],
+    ["もう歩くのは嫌です。", "I'm sick of walking."],
+    ["傘は要りますか。", "Do we need umbrellas?"],
+    ["はい、傘が要ります。", "Yes, we need umbrellas."],
+    ["もうコートは要りません。", "We don't need our coats any more."],
+    ["山の上では、コートが要りますよ。", "You'll need a coat at the top of the mountain, you know."],
+    ["お金は要りません。", "You don't need any money."],
+    ["風が強いですね。", "The wind is strong, isn't it?"],
+    ["雨が強くなりました。", "The rain has got heavier."],
+    ["てんぐさんは強いですよ。", "Tengu is strong, you know."],
+    ["風が弱くなりました。", "The wind has got weaker."],
+    ["雨が弱くなりました。", "The rain has eased off."],
+    ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],
+    ["電気が消えました。", "The light went out."],
+    ["雨で、向こうの山が消えました。", "In the rain, the mountain over there disappeared."],
+    ["提灯さんが消えました。どこですか。", "Chochin has vanished. Where is he?"],
+    ["てんぐさんは空を飛びます。", "Tengu flies through the sky."],
+    ["風で、たぬきさんの帽子が飛びました。", "Tanuki's hat blew away in the wind."],
+    ["鳥が空を飛んでいます。", "Birds are flying in the sky."],
+    ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."],
+    ["雨が降ってきました。傘が要りますね。", "It's started to rain. We need umbrellas, don't we?"]
+  ],
+  "dialogue": [
+    ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has got stronger too."],
+    ["kappa", "雨が降ってきました。傘が要りますね。", "It's started to rain. We need umbrellas, don't we?"],
+    ["you", "ここで少し待ちましょう。", "Let's wait here a little."],
+    ["tanuki", "提灯さんは、雨と風に弱いですよ。", "Chochin can't stand rain and wind, you know."],
+    ["kitsune", "三十分ぐらい待ちましたね。いい天気になりましたよ。", "We've waited about 30 minutes, haven't we? The weather has turned nice, you know."],
+    ["you", "空が青くなりましたね。", "The sky has turned blue, hasn't it?"]
+  ],
+  "questions": [
+    ["What happened to the weather first?", "It clouded over and got windy", "It snowed", "It got hot"],
+    ["What can't Chochin stand?", "Rain and wind", "The cold", "Walking"],
+    ["How long did they wait?", "About 30 minutes", "About two hours", "About five minutes"]
+  ],
+  "homework": [
+    ["空が[暗い]なりました。", "暗く", "暗いに", "The sky has got dark.", "An い-adjective changes い to く before なる: 暗い → 暗くなりました."],
+    ["曇り[く]なりました。", "に", "が", "It's clouded over.", "A noun takes に before なる: 曇りになりました."],
+    ["雨は三十分[ごろ]降りました。", "ぐらい", "まで", "It rained for about 30 minutes.", "ごろ is for a time on the clock; for how long, use ぐらい: 三十分ぐらい."],
+    ["てんぐさんは空[で]飛びます。", "を", "が", "Tengu flies through the sky.", "pair: を:place / で:place"]
+  ],
+  "translate": [
+    ["The wind has got stronger.", "風が[弱く]なりました。", "強く", "強い", "The teacher wrote stronger, so it is 強く; 弱く means weaker."],
+    ["We waited about 30 minutes.", "[三分]ぐらい待ちました。", "三十分", "三十時", "The teacher wrote 30 minutes, so it is 三十分; 三分 is 3 minutes."],
+    ["Do we need umbrellas?", "傘は[ありますか]。", "要りますか", "要るますか", "The teacher wrote “need”, so it is 要りますか; ありますか asks if there are any."],
+    ["It's got cold.", "[暑く]なりました。", "寒く", "寒い", "The teacher wrote cold, so it is 寒く; 暑く is hot."]
+  ],
+  "essay": [
+    {"title": "The rain on the mountain", "lines": [
+      ["二時ごろ、曇りになりました。", "Around 2:00 it clouded over."],
+      ["それから、雨が降りました。", "Then it rained."],
+      ["雨は三十分ぐらい強く降りました。", "It rained hard for about 30 minutes."],
+      ["二時半ごろ、[雨]になりました。", "晴れ", "晴れる", "Around 2:30 it turned sunny.", "The rain fell for only about 30 minutes, so at 2:30 the weather changed to 晴れ (sunny)."]
+    ]},
+    {"title": "Chochin and the wind", "lines": [
+      ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],
+      ["今日、山で風が強くなりました。", "Today on the mountain the wind got strong."],
+      ["提灯さんは、風が[好き]です。", "嫌", "嫌な", "Chochin hates the wind.", "Chochin can't stand rain and wind, so the wind is 嫌 for him."],
+      ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."]
+    ]}
+  ],
+  "call": {
+    "from": "tengu",
+    "about": "Tengu calls to ask how you are after the rain.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tengu", "もしもし、てんぐです。雨は大丈夫ですか。", "Hello, this is Tengu. Are you all right in the rain?"],
+      ["you", "はい、大丈夫です。三十分ぐらい待ちました。", "Say you're fine; you waited about 30 minutes.", ["はい、大丈夫です。", "大丈夫です。三十分ぐらい待ちました。"], ["いいえ、雨が好きです。", "はい、三十分ぐらい寝ました。"]],
+      ["tengu", "今、天気はどうですか。", "How's the weather now?"],
+      ["you", "いい天気になりました。", "Say the weather has turned nice.", ["晴れになりました。", "もう晴れました。"], ["まだ雨です。", "雪になりました。"]],
+      ["tengu", "上は風が強いですよ。寒いです。コートはありますか。", "The wind is strong up here, you know. It's cold. Do you have coats?"],
+      ["you", "はい、あります。", "Say yes, you do.", ["はい、コートがあります。"], ["いいえ、要ります。", "はい、います。"]],
+      ["tengu", "提灯さんは元気ですか。", "Is Chochin all right?"],
+      ["you", "はい、元気になりました。", "Say yes, he's feeling better now.", ["はい、元気です。"], ["いいえ、元気になりました。", "はい、雨になりました。"]],
+      ["tengu", "そうですか。上で待っています。しつれいします。", "I see. I'm waiting up here. Goodbye."]
+    ]
+  }
+}

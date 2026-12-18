@@ -1,0 +1,128 @@
+{
+  "words": {
+    "ありがとうございました": ["thank you (for what you did)", "てんぐさん、ありがとうございました。", "Thank you for everything, Tengu."],
+    "あげる": ["to give (to someone)", "たぬきさんはてんぐさんにお酒をあげました。", "Tanuki gave Tengu the sake."],
+    "どなた": ["who (polite)", "あの方はどなたですか。", "May I ask who that person is?"],
+    "また": ["again", "また会いましょう。", "Let's meet again."],
+    "皆さん": ["everyone (when you speak to them)", "皆さん、おはようございます。", "Good morning, everyone."],
+    "みんな": ["everyone, all (of us)", "みんなで山に登りました。", "We all climbed the mountain together."],
+    "自分": ["oneself; (by) yourself", "自分の名前を書いてください。", "Please write your own name."],
+    "結構": ["fine, enough; (said to say no) no, thank you", "お茶はもう結構です。", "No more green tea for me, thank you."],
+    "ほか": ["other, else", "ほかの質問はありますか。", "Do you have any other questions?"]
+  },
+  "grammar": {
+    "G79": {
+      "explain": "A question word + か means “some …”: 何か (something), 誰か (someone), どこか (somewhere). In a question it is “any”: 何か質問はありますか (are there any questions?). Use 何か before a verb with no particle: 何か飲みますか.",
+      "examples": [["何か飲みますか。", "Would you like something to drink?"], ["どこかで休みましょう。", "Let's rest somewhere."]]
+    },
+    "G80": {
+      "explain": "A question word + も with a not-verb means “no …”: 誰もいません (there is no one), 何も食べませんでした (I ate nothing). The verb is always in the not-form: 誰も来ませんでした (no one came).",
+      "examples": [["神社には誰もいませんでした。", "There was no one at the shrine."], ["まだ誰も起きていません。", "No one is up yet."]]
+    },
+    "G84": {
+      "explain": "だけ means “only, just”. It comes right after the word it is about: 一つだけ (just one), てんぐさんだけ (only Tengu). It can stand before です or ください: 一時間だけです, 一つだけください.",
+      "examples": [["一つだけください。", "Just one, please."], ["てんぐさんだけ空を飛びます。", "Only Tengu flies."]]
+    }
+  },
+  "sentences": [
+    ["てんぐさん、ありがとうございました。", "Thank you for everything, Tengu."],
+    ["きつねさん、お弁当をありがとうございました。", "Thank you for the bento, Kitsune."],
+    ["皆さん、ありがとうございました。", "Thank you, everyone."],
+    ["昨日はどうもありがとうございました。", "Thank you very much for yesterday."],
+    ["たぬきさんはてんぐさんにお酒をあげました。", "Tanuki gave Tengu the sake."],
+    ["かっぱさんに、りんごを一つあげます。", "I'll give Kappa an apple."],
+    ["このペンをあげます。", "I'll give you this pen."],
+    ["何をあげましょうか。", "What shall we give?"],
+    ["あの方はどなたですか。", "May I ask who that person is?"],
+    ["すみません、どなたですか。", "Excuse me, may I ask who you are?"],
+    ["この地図はどなたのですか。", "May I ask whose map this is?"],
+    ["また会いましょう。", "Let's meet again."],
+    ["また来てください。", "Please come again."],
+    ["来年、また来ます。", "I'll come again next year."],
+    ["また風が強くなりました。", "The wind has got strong again."],
+    ["皆さん、おはようございます。", "Good morning, everyone."],
+    ["皆さん、ここが山の上です。", "Everyone, this is the top of the mountain."],
+    ["皆さん、こちらへどうぞ。", "This way, everyone."],
+    ["みんなで山に登りました。", "We all climbed the mountain together."],
+    ["みんな元気です。", "Everyone is well."],
+    ["みんなで写真を撮りましょう。", "Let's all take a photo together."],
+    ["みんな、ありがとう。", "Thanks, everyone."],
+    ["テストに自分の名前を書きます。", "I write my own name on the test."],
+    ["自分の名前を書いてください。", "Please write your own name."],
+    ["自分のお弁当を作りました。", "I made my own bento."],
+    ["自分の荷物は自分で持ちます。", "I carry my own luggage myself."],
+    ["お茶はもう結構です。", "No more green tea for me, thank you."],
+    ["いいえ、結構です。", "No, thank you."],
+    ["ほかの質問はありますか。", "Do you have any other questions?"],
+    ["ほかの人はどこですか。", "Where are the others?"],
+    ["何か飲みますか。", "Would you like something to drink?"],
+    ["何か質問はありますか。", "Are there any questions?"],
+    ["どこかで休みましょう。", "Let's rest somewhere."],
+    ["神社には誰もいませんでした。", "There was no one at the shrine."],
+    ["誰も来ませんでした。", "No one came."],
+    ["まだ誰も起きていません。", "No one is up yet."],
+    ["一つだけください。", "Just one, please."],
+    ["てんぐさんだけ空を飛びます。", "Only Tengu flies."],
+    ["五分だけ休みましょう。", "Let's rest for just five minutes."],
+    ["テストは一時間だけです。", "The test is only an hour long."],
+    ["お酒は一本だけです。", "There's only one bottle of sake."],
+    ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."]
+  ],
+  "dialogue": [
+    ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],
+    ["you", "空が青いですね。てんぐさん、ありがとうございました。", "The sky is blue, isn't it? Thank you for everything, Tengu."],
+    ["tanuki", "てんぐさん、これをあげます。お酒です。", "Tengu, this is for you. It's sake."],
+    ["tengu", "ありがとう。でも、テストの後で飲む。", "Thank you. But I'll drink it after the test."],
+    ["tengu", "テストは九時に始まる。自分でやるんだ。何か質問はあるか。", "The test starts at 9:00. You do it by yourselves. Any questions?"],
+    ["you", "いいえ、ありません。", "No, none."]
+  ],
+  "questions": [
+    ["What does Tanuki give Tengu?", "Sake", "Apples", "A map"],
+    ["When will Tengu drink it?", "After the test", "Right now", "Tonight"],
+    ["What time does the test start?", "9:00", "8:00", "5:00"]
+  ],
+  "homework": [
+    ["神社には誰も[いました]。", "いませんでした", "いませんか", "There was no one at the shrine.", "誰も (no one) always goes with a not-verb: 誰もいませんでした."],
+    ["たぬきさんはてんぐさん[を]お酒をあげました。", "に", "が", "Tanuki gave Tengu the sake.", "The person you give something to takes に: てんぐさんにあげました."],
+    ["自分[に]名前を書いてください。", "の", "を", "Please write your own name.", "自分 is a noun, so it joins 名前 with の: 自分の名前."],
+    ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person is?", "To ask who someone is, say どなたですか, with no の."]
+  ],
+  "translate": [
+    ["Only Tengu flies.", "てんぐさん[も]空を飛びます。", "だけ", "まで", "The teacher wrote “only”, so it is だけ; も means too."],
+    ["We all climbed the mountain together.", "[ふたり]で山に登りました。", "みんな", "みんなさん", "The teacher wrote “all”, so it is みんな; ふたり is two people."],
+    ["I'll come again next year.", "[今年]、また来ます。", "来年", "去年", "The teacher wrote next year, so it is 来年; 今年 is this year."],
+    ["Let's rest for just five minutes.", "[三十分]だけ休みましょう。", "五分", "五時", "The teacher wrote five minutes, so it is 五分; 三十分 is 30 minutes."]
+  ],
+  "essay": [
+    {"title": "At the top of the mountain", "lines": [
+      ["今朝、八時半に山の上に着きました。", "This morning at 8:30 we reached the top of the mountain."],
+      ["上には、てんぐさんだけいました。", "Only Tengu was at the top."],
+      ["ほかに[誰かいました]。", "誰もいませんでした", "誰もいました", "There was no one else.", "Only Tengu was there, so there was no one else: 誰もいませんでした."],
+      ["たぬきさんはてんぐさんにお酒をあげました。", "Tanuki gave Tengu the sake."]
+    ]},
+    {"title": "Before Tengu's test", "lines": [
+      ["皆さん、ありがとうございました。", "Thank you, everyone."],
+      ["今年の春から、みんなで旅行をしました。", "We've all traveled together since this spring."],
+      ["今日、テストが[ありました]。", "あります", "ありません", "Today there is a test.", "Kappa writes before the test, as the title says, so the test is still to come: あります."],
+      ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."]
+    ]}
+  ],
+  "call": {
+    "from": "tengu",
+    "about": "Before the test, Tengu calls to ask about your whole journey.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tengu", "もしもし、てんぐだ。", "Hello, it's Tengu."],
+      ["you", "おはようございます、てんぐさん。", "Say good morning to Tengu.", ["もしもし、おはようございます。", "おはようございます。"], ["こんばんは、てんぐさん。", "ごちそうさまでした。"]],
+      ["tengu", "旅行は、どこから始まった？", "Where did your journey start?"],
+      ["you", "かっぱさんの村から始まりました。", "Say it started at Kappa's village.", ["かっぱさんの村からです。"], ["かっぱさんの村で終わりました。", "温泉の町から始まりました。"]],
+      ["tengu", "旅行は、どうだった？", "How was the journey?"],
+      ["you", "楽しかったです。買い物をしたり、祭りを見たりしました。", "Say it was fun: you shopped, saw festivals and so on.", ["買い物をしたり、祭りを見たりしました。"], ["楽しかったです。買い物をしたり、祭りを見たりします。", "つまらなかったです。買い物だけしました。"]],
+      ["tengu", "日本語はどうだ？", "And how is your Japanese?"],
+      ["you", "少し上手になりました。", "Say it has got a little better.", ["上手になりました。"], ["少し下手になりました。", "少し上手になります。"]],
+      ["tengu", "テストは九時から、上の門でやる。自分でやるんだ。", "The test is at the gate at the top, from 9:00. You do it by yourself."],
+      ["you", "はい、わかりました。ありがとうございました。", "Say you understand, and thank him for everything.", ["わかりました。ありがとうございました。"], ["はい、わかりません。", "はい、ごちそうさまでした。"]],
+      ["tengu", "じゃ、上の門で待っている。", "Well then, I'll be waiting at the gate at the top."]
+    ]
+  }
+}

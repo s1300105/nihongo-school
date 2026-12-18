@@ -145,7 +145,7 @@ export function makeKit(ctx: KitContext) {
     return m ? { s: { ja: w.ja, en: w.en, accepted: [], tiles: [], words: [w.code], grammar: [] }, ...m } : null;
   };
   /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
-  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = known) => {
+  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = known, sameKindOnly = false) => {
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
     const kind = formKind(w, c.mark);
@@ -161,6 +161,9 @@ export function makeKit(ctx: KitContext) {
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f));
     const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
+    // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
+    // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です)
+    if (sameKindOnly) return shuffle(sameKind, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
     return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);
@@ -205,7 +208,7 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
-    return standIns(w, c).map((x) => before + x.f + after);
+    return standIns(w, c, 3, known, true).map((x) => before + x.f + after);
   };
   /** Hear the sentence; pick it among the same sentence with other words in the word's place. */
   const hear = (w: BuiltWord): Exercise => {

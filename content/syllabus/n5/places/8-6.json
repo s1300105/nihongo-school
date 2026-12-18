@@ -32,7 +32,7 @@
     ["てんぐさんは毎日、二時間ぐらい飛びます。", "Tengu flies for about two hours every day."],
     ["お菓子が五つぐらい要ります。", "We need about five sweets."],
     ["雨は嫌ですね。", "Rain is no fun, is it?"],
-    ["提灯さんは雨が嫌です。", "Chochin hates rain."],
+    ["提灯さんは雨が嫌です。", "Chochin hates rain.", ["提灯さんは雨が嫌いです。"]],
     ["寒いのは嫌です。", "I hate being cold."],
     ["嫌な天気ですね。", "What nasty weather."],
     ["もう歩くのは嫌です。", "I'm sick of walking."],

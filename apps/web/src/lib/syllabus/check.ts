@@ -38,8 +38,12 @@ export type Problem = {
 /** Grammar found in a text: each hit is satisfied when any one of its codes is taught. */
 export type GrammarHit = { codes: string[]; at: string; index: number; length: number };
 
-const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手"]); // taught as words (G36, G37)
+// taught as words (G36, G37), or words the tokenizer files as na-adjectives but the syllabus teaches as an adverb
+// or a noun (お茶はいかがですか, 暇です)
+const LEXICAL_NA = new Set(["好き", "嫌い", "大好き", "上手", "下手", "いかが", "暇"]);
 const QUESTION_WORDS = new Set(["何", "なに", "なん", "誰", "だれ", "どこ", "いつ"]);
+// question word + か／も: taught as grammar (G79 何か, G80 何も〜ない), which the grammar check judges
+const QUESTION_COMPOUNDS = new Set(["何か", "なにか", "誰か", "だれか", "どこか", "何も", "なにも", "誰も", "だれも", "どこも"]);
 // verbs whose を marks a place gone through or left (G82)
 const PLACE_VERBS = new Set(["渡る", "降りる", "出る", "曲がる", "歩く", "通る", "走る", "飛ぶ"]);
 const base = (t?: Token) => (t ? (t.base && t.base !== "*" ? t.base : t.surface) : "");
@@ -86,7 +90,8 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
       } else if (ab === "たい") {
         hit(i, 1, "G42");
       } else if (ab === "だ" && a.surface === "だ") {
-        hit(i, 1, "G77");
+        // after a verb it is the past ending (泳いだ, 読んだ), not plain だ
+        hit(i, 1, prev?.pos === "動詞" ? "G63" : "G77");
       }
       return;
     }
@@ -270,7 +275,9 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
     if ((!found || found.seq > seq) && span) found = span.item;
     // ... and a syllabus word written exactly as the piece wins over another reading of it (休み, the day off, not
     // 休む's stem in 金曜日も休みですか).
-    if (span && span.start === start && span.end === end && sg.text === span.item.label && found?.label !== sg.text) found = span.item;
+    // Not for a verb stem before ます／たい (十二時から一時まで休みます is 休む).
+    const verbStem = w.lemma !== sg.text && /^(ま[すせしょ]|た[いくかけ])/.test(analysis.segments[i + 1]?.text ?? "");
+    if (span && span.start === start && span.end === end && sg.text === span.item.label && found?.label !== sg.text && !verbStem) found = span.item;
     // A word the syllabus has as two parts: a word and a suffix (日本人 = 日本 + 〜人, 英語 is its own word).
     if (!found) {
       const split = suffixes.map((x) => ({ x, head: w.form.endsWith(x.suffix) ? w.form.slice(0, -x.suffix.length) : "" })).find(({ head }) => head && byForm.get(head));
@@ -286,6 +293,7 @@ function resolveWords(text: string, analysis: Analysis, syllabus: Syllabus, seq:
 }
 
 const SKIPPED_POS1 = new Set(["非自立", "接尾", "数", "固有名詞"]);
+const PARTICLE_WORDS = new Set(["など", "ぐらい", "くらい"]);
 /**
  * Syllabus words the word analysis leaves out: numbers (三, 百), counters and suffixes (〜時, 円, 〜人) and nouns
  * that lean on the word before (誰の物). Only those the syllabus has; outside the words the analysis found.
@@ -303,7 +311,31 @@ function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabu
   const covered = found.concat(spans.filter((sp) => found.some(([a, b]) => a < sp.end && sp.start < b)).map((sp) => [sp.start, sp.end] as [number, number]));
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
   const out: WordHit[] = [];
+  // Dates and ages the syllabus has as words (七日, 二十日, 二十歳): numbers + 日 or 歳, which the tokenizer cuts
+  // into pieces. 一日 is ついたち after a month (六月一日), いちにち on its own.
+  const joined = new Set<number>();
   tokens.forEach((t, i) => {
+    if (joined.has(i) || t.pos !== "名詞" || t.pos1 !== "数" || tokens[i - 1]?.pos1 === "数") return;
+    let j = i;
+    while (tokens[j + 1]?.pos === "名詞" && tokens[j + 1].pos1 === "数") j++;
+    const tail = tokens[j + 1];
+    if (!tail || tail.pos1 !== "接尾" || !["日", "歳"].includes(tail.surface)) return;
+    const label = tokens.slice(i, j + 2).map((x) => x.surface).join("");
+    const items = (byLabel.get(label) ?? []).filter((x) => x.label === label);
+    if (!items.length) return;
+    const afterMonth = !!tokens[i - 1]?.surface.endsWith("月");
+    const item = items.find((x) => x.reading === (afterMonth ? "ついたち" : "いちにち")) ?? items[0];
+    for (let k = i; k <= j + 1; k++) joined.add(k);
+    out.push({ text: label, form: label, key: `${item.label}|${item.reading}`, item });
+  });
+  tokens.forEach((t, i) => {
+    if (joined.has(i)) return;
+    // particles the syllabus teaches as words (パンや果物など, 三十分ぐらい)
+    if (t.pos === "助詞" && PARTICLE_WORDS.has(t.surface)) {
+      const item = byLabel.get(t.surface)?.[0];
+      if (item) out.push({ text: t.surface, form: t.surface, key: `${item.label}|${item.reading}`, item });
+      return;
+    }
     if (t.pos !== "名詞" || !SKIPPED_POS1.has(t.pos1)) return;
     const [start, end] = tokOffsets[i];
     if (covered.some(([a, b]) => a <= start && end <= b)) return;
@@ -355,6 +387,7 @@ export const LEXICAL_GRAMMAR: Record<string, string[]> = {
   G37: ["上手", "下手"],
   G38: ["わかる"],
   G39: ["とても", "あまり"],
+  G67: ["もう", "まだ"],
   G47: ["欲しい"],
   G61: ["できる"],
   G69: ["いちばん"],
@@ -400,6 +433,7 @@ export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis,
   const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"));
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
   for (const h of [...resolveWords(text, analysis, syllabus, seq, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)]) {
+    if (!h.item && QUESTION_COMPOUNDS.has(h.form)) continue; // grammar G79/G80, judged below
     if (!h.item) add(`w:${h.key}`, { kind: "word", text: h.form, why: "outside" });
     else if (h.item.seq > seq) add(`w:${h.item.code}`, { kind: "word", text: h.text, why: "later", code: h.item.code, label: h.item.label, place: h.item.place });
   }

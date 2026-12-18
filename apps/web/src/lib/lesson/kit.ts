@@ -66,10 +66,14 @@ export function markOf(text: string, w: BuiltWord): { mark: string; at: number }
 function formKind(w: BuiltWord, mark: string): string {
   if (mark === w.label.replace(/〜/g, "")) return "";
   for (const [kind, f] of wordForms(w)) if (f === mark || f.replace(/です$/, "") === mark) return `${kind}${f === mark ? "" : "-"}`;
-  return "";
+  // a verb's stem, before ましょう, たい … (吹きましょう)
+  const polite = wordForms(w).find(([k]) => k === "Polite")?.[1];
+  if (polite && polite.slice(0, -2) === mark) return "Stem";
+  return mark ? "Other" : "";
 }
 /** The word in that form (the same kind as formKind gives). */
 function formOf(w: BuiltWord, kind: string): string | undefined {
+  if (kind === "Stem") return wordForms(w).find(([k]) => k === "Polite")?.[1].slice(0, -2);
   const bare = kind.endsWith("-");
   const f = wordForms(w).find(([k]) => k === kind.replace(/-$/, ""))?.[1];
   return f && bare ? f.replace(/です$/, "") : f;
@@ -148,9 +152,13 @@ export function makeKit(ctx: KitContext) {
     // Only a word of the same part of speech can stand in (a noun for a noun, a verb for a verb…), and not set
     // phrases or suffixes: anything else would make a sentence no one says.
     if (!SWAPPABLE.has(w.pos ?? "")) return [];
+    // A form the word's card does not have (吹い of 吹いて, 高く): another word's dictionary form would not fit
+    // there (吹くて). A verb stem only before ます／たい, where every verb's stem fits (not before て: 吹いて).
+    if (kind === "Other" && wordForms(w).length) return [];
+    if (kind === "Stem" && !/^(ま[すせしょ]|た[いくか]|なが)/.test(after)) return [];
     const forms = pool
-      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || formKind(k, formOf(k, kind) ?? "") === kind))
-      .map((k) => ({ k, f: kind ? formOf(k, kind) : k.label }))
+      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
+      .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f));
     const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]

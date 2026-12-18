@@ -73,7 +73,7 @@
     ["門はどちらですか。", "Which way is the gate?"],
     ["お茶をどうぞ。", "Please have some tea."],
     ["どうぞ、座ってください。", "Please, have a seat."],
-    ["明日、六時に起きる。", "Tomorrow I'll get up at 6:00.", ["明日、六時に起きます。"]],
+    ["明日、六時に起きる。", "Tomorrow I'll get up at 6:00.", ["明日、六時に起きます。", "明日は六時に起きます。"]],
     ["七時に朝ご飯を食べる。", "I'll eat breakfast at 7:00.", ["七時に朝ご飯を食べます。"]],
     ["八時にホテルを出る。", "I'll leave the hotel at 8:00.", ["八時にホテルを出ます。"]],
     ["私たちが使う部屋は三階です。", "The room we're using is on the 3rd floor."],

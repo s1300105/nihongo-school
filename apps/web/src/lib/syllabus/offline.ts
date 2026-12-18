@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import kuromoji, { type IpadicFeatures, type Tokenizer } from "kuromoji";
-import { analyze, type Token, type VocabEntry } from "@/lib/levels/analyze";
+import { analyze, type Level, type Token, type VocabEntry } from "@/lib/levels/analyze";
 import { toTiles, toTileReadings } from "@/lib/lesson/tiles";
 import { checkSyllabus, tagText, type Syllabus, type SyllabusItem } from "./check";
 import type { PlaceFile, SyllabusPlace, Tagger } from "./content";
@@ -106,13 +106,31 @@ export async function tokenizer(): Promise<Tokenizer<IpadicFeatures>> {
 export const toTokens = (tk: Tokenizer<IpadicFeatures>, text: string): Token[] =>
   tk.tokenize(text).map((x) => ({ surface: x.surface_form, base: x.basic_form, reading: x.reading ?? "", pos: x.pos, pos1: x.pos_detail_1, cform: x.conjugated_form }));
 
-/** A tagger over the whole syllabus (one tokenizer, one vocab list). */
+const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
+
+/** What a rank's places may use besides their own: every item of the ranks before it (N5 for N4), placed before
+ * the rank's first place (their seq far below it), so they count as taught. */
+export function earlierPlaces(rank: string): { places: SyllabusPlace[]; exceptions: string[] } {
+  const before = RANK_ORDER.slice(0, Math.max(0, RANK_ORDER.indexOf(rank)));
+  const out = { places: [] as SyllabusPlace[], exceptions: [] as string[] };
+  before.forEach((r, k) => {
+    if (!existsSync(path.join(ROOT, "content/syllabus", r, "syllabus.json"))) return;
+    const { places, exceptions } = loadPlaces(r);
+    const shift = (before.length - k) * 100000;
+    out.places.push(...places.map((p) => ({ ...p, seq: p.seq - shift })));
+    out.exceptions.push(...exceptions);
+  });
+  return out;
+}
+
+/** A tagger over the whole syllabus (one tokenizer, one vocab list). From N4 on, the ranks before count as taught. */
 export async function offlineTagger(rank = "n5"): Promise<{ tag: Tagger; places: SyllabusPlace[]; syllabus: Syllabus }> {
   const [{ places, exceptions }, vocab, tk] = [loadPlaces(rank), loadVocab(), await tokenizer()];
-  const syllabus = toSyllabus(places, exceptions, vocab);
+  const earlier = earlierPlaces(rank);
+  const syllabus = toSyllabus([...earlier.places, ...places], [...earlier.exceptions, ...exceptions], vocab);
   const tag: Tagger = async (text, seq) => {
     const tokens = toTokens(tk, text);
-    const analysis = analyze(tokens, vocab, new Map(), "n5");
+    const analysis = analyze(tokens, vocab, new Map(), rank as Level);
     return { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens), readings: toTileReadings(tokens) };
   };
   return { tag, places, syllabus };

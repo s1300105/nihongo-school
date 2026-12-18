@@ -3,6 +3,7 @@ import type { Session } from "@/lib/auth";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "@/lib/lesson/place";
 import { buildGate } from "@/lib/lesson/gate";
+import { adminClient } from "./admin";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
@@ -22,7 +23,7 @@ export async function gateState(s: Session, rank: GateRank): Promise<"open" | "p
 export async function gateRuns(s: Session, rank: GateRank) {
   const { data } = await s.supabase
     .from("gate_runs")
-    .select("id, words, grammar, reading, passed, missed, xp, coins, created_at")
+    .select("id, test_id, words, grammar, reading, passed, wrong, missed, xp, coins, created_at")
     .eq("student_id", s.userId)
     .eq("rank", rank)
     .order("created_at", { ascending: false })
@@ -46,17 +47,20 @@ export async function loadGate(s: Session, rank: GateRank, seed: number) {
   const memory = new Map(((rows ?? []) as (Pick<Memory, "stability" | "last_grade" | "lapses"> & { code: string })[]).map((m) => [m.code, m]));
   const built = buildGate({ places, memory, seed });
   const glossary = glossaryOf(places, rank, new Map((seen ?? []).map((x) => [x.code as string, x.seen as number])));
-  return { ...built, glossary };
+  // The test is kept on the server (its parts, items and answers), so the result is scored against what was given.
+  const { data: test, error } = await adminClient()
+    .from("gate_tests")
+    .insert({ student_id: s.userId, rank, parts: built.parts, tested: built.tested, answers: built.answers })
+    .select("id")
+    .single();
+  if (error || !test) throw new Error(`gate test not saved: ${error?.message}`);
+  return { exercises: built.exercises, testId: test.id as string, glossary };
 }
 
-/** A readable name for each item code (for the list of what to practise after a test). */
-export async function itemNames(s: Session, rank: GateRank, codes: string[]) {
-  if (!codes.length) return new Map<string, string>();
-  const { data: content } = await s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank)").eq("syllabus_places.rank", rank);
-  const names = new Map<string, string>();
-  for (const r of (content ?? []) as unknown as { content: BuiltPlace }[]) {
-    for (const w of r.content.words) if (codes.includes(w.code)) names.set(w.code, `${w.label} — ${w.meaning}`);
-    for (const g of r.content.grammar) if (codes.includes(g.code)) names.set(g.code, `${g.label} — ${g.explain.split(/(?<=[.:])\s/)[0]}`);
-  }
-  return names;
+/** The questions answered wrong in a finished test, each with its right answer (shown in the result). */
+export async function wrongAnswers(s: Session, testId: string | null, wrong: number[]) {
+  if (!testId || !wrong.length) return [];
+  const { data } = await s.supabase.from("gate_tests").select("answers").eq("id", testId).maybeSingle();
+  const answers = ((data?.answers ?? []) as { q: string; a: string }[]);
+  return wrong.flatMap((i) => (answers[i]?.a ? [answers[i]] : []));
 }

@@ -5,7 +5,7 @@ import { btn } from "@/components/game/ui";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
 import { GATE_PARTS, GATE_PASS, GATE_TOTAL, type GatePart } from "@/lib/lesson/gate";
-import { gateRuns, gateState, isGateRank, itemNames, loadGate } from "@/lib/server/gate";
+import { gateRuns, gateState, isGateRank, loadGate, wrongAnswers } from "@/lib/server/gate";
 import { GATE_LINES } from "@/lib/speech";
 import { finishGate } from "./actions";
 import { TenguScene } from "./tengu-scene";
@@ -27,8 +27,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     const runs = await gateRuns(s, rank);
     const r = runs.find((x) => x.id === run);
     if (!r) notFound();
-    const missed = (r.missed as string[]) ?? [];
-    const names = await itemNames(s, rank, missed);
+    const wrong = await wrongAnswers(s, r.test_id as string | null, (r.wrong as number[]) ?? []);
     const score: Record<GatePart, number> = { words: r.words, grammar: r.grammar, reading: r.reading };
     return (
       <TenguScene lines={r.passed ? lines.pass : lines.fail} action={r.passed ? "mie" : "shake"}>
@@ -52,11 +51,16 @@ export default async function GatePage({ params, searchParams }: { params: Promi
               +{r.xp} XP · +{r.coins} cucumbers
             </p>
           ) : null}
-          {missed.length ? (
-            <details className="mt-3">
-              <summary className="cursor-pointer font-extrabold text-stone-600">To practise ({missed.length})</summary>
-              <ul className="jp mt-2 grid gap-1 text-sm font-semibold text-stone-600">
-                {missed.map((c) => (names.get(c) ? <li key={c}>{names.get(c)}</li> : null))}
+          {wrong.length ? (
+            <details className="mt-3" open={!r.passed}>
+              <summary className="cursor-pointer font-extrabold text-stone-600">The right answers ({wrong.length} missed)</summary>
+              <ul className="jp mt-2 grid max-h-72 gap-2 overflow-y-auto text-sm">
+                {wrong.map((w, i) => (
+                  <li key={i} className="rounded-xl bg-stone-50 px-3 py-2">
+                    <span className="block font-semibold break-words text-stone-500">{w.q}</span>
+                    <span className="block font-black break-words text-kappa-strong">{w.a}</span>
+                  </li>
+                ))}
               </ul>
             </details>
           ) : null}
@@ -116,7 +120,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     return (
       <Player
         exercises={gate.exercises}
-        finish={finishGate.bind(null, rank, gate.parts, gate.tested)}
+        finish={finishGate.bind(null, gate.testId)}
         exitHref={`/gate/${rank}`}
         title="The Spring Gate"
         glossary={gate.glossary}

@@ -59,6 +59,15 @@ export type PlaceProgress = { id: string; seq: number; town: number; number: num
 export const currentPlace = (places: PlaceProgress[]) =>
   [...places].sort((a, b) => a.seq - b.seq).find((p) => p.hasContent && [1, 2, 3].some((n) => !p.done.includes(n))) ?? null;
 
+/** The furthest town reached: the current place's, or once every place is done, the last town (whose way out is the
+ * gate). 1 before anything is played. */
+export function reachedTown(places: PlaceProgress[]): number {
+  const now = currentPlace(places);
+  if (now) return now.town;
+  const done = places.filter((p) => p.hasContent && [1, 2, 3].every((n) => p.done.includes(n)));
+  return done.length ? Math.max(...done.map((p) => p.town)) : 1;
+}
+
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, played in order. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;

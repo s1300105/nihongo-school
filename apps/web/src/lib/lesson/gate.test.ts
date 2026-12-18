@@ -4,6 +4,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
+import { GATE_BETWEEN } from "./gate";
 import { buildGate, GATE_PARTS, GATE_TOTAL, scoreGate, spread, weightOf } from "./gate";
 
 // Every N5 place, built as the database stores it.
@@ -12,7 +13,7 @@ let problems: string[] = [];
 beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
   const last = Math.max(...places.map((p) => p.seq));
-  for (const list of Object.values(GATE_LINES.n5))
+  for (const list of [...Object.values(GATE_LINES.n5), Object.values(GATE_BETWEEN)])
     for (const [ja] of list) for (const p of (await tag(ja, last + 1)).problems) problems.push(`${ja}: ${JSON.stringify(p)}`);
   const pictures = pictureCodes();
   const categories = wordCategories("n5");
@@ -28,12 +29,18 @@ describe("the tengu's gate", () => {
   it("has 30 graded questions, 10 in each part, none spoken or typed", () => {
     for (const seed of [1, 2, 3, 4, 5]) {
       const g = buildGate({ places: all, memory: new Map(), seed });
-      expect(g.exercises).toHaveLength(GATE_TOTAL);
-      expect(g.exercises.every(isGraded)).toBe(true);
+      expect(g.exercises.filter(isGraded)).toHaveLength(GATE_TOTAL);
+      expect(g.exercises.filter((x) => x.kind === "story")).toHaveLength(2);
+      expect(g.parts.every((p, i) => (p === null) === (g.exercises[i].kind === "story"))).toBe(true);
+      expect(g.answers.every((a, i) => !isGraded(g.exercises[i]) || (a.q && a.a))).toBe(true);
       expect(g.exercises.some((x) => x.kind === "say" || x.kind === "type")).toBe(false);
       for (const p of Object.keys(GATE_PARTS) as (keyof typeof GATE_PARTS)[]) expect(g.parts.filter((x) => x === p)).toHaveLength(GATE_PARTS[p].count);
-      expect(g.tested.every((t) => t.length > 0)).toBe(true);
-      expect(g.exercises.filter((x) => x.kind === "listen")).toHaveLength(5);
+      expect(g.tested.every((t, i) => t.length > 0 || g.parts[i] === null)).toBe(true);
+      const listens = g.exercises.filter((x) => x.kind === "listen");
+      expect(listens).toHaveLength(5);
+      // every option heard is a sentence of the content (nothing given away without listening)
+      const content = new Set(all.flatMap((p) => p.content.sentences.map((s) => s.ja)));
+      for (const x of listens) if (x.kind === "listen") for (const o of x.options) expect(content.has(o)).toBe(true);
     }
   });
 

@@ -1,7 +1,7 @@
 -- The gates between regions (docs/ゲームと学び方.md, 関所): at the end of a rank's towns the student takes the tengu's
 -- test. 30 questions in three parts (words, grammar, reading and listening); 24 right passes. The first pass moves the
 -- student up a rank and gives a big reward. After a fail the gate opens again once a memory review is done. Each
--- try is saved here; written only by finish_gate_test.
+-- try is saved here; written only by finish_gate_test, which only the server calls.
 
 create table public.gate_runs (
   id uuid primary key default gen_random_uuid(),
@@ -63,42 +63,88 @@ language sql immutable set search_path = public as $$
   select case p_rank when 'n5' then 'n4'::public.level when 'n4' then 'n3' when 'n3' then 'n2' when 'n2' then 'n1' end;
 $$;
 
--- Whether the caller may take a gate's test now, and if not, why: 'places' (the rank's last place is not done),
--- 'review' (the last try failed and no memory review has been done since). An admin may always take it.
-create function public.gate_state(p_rank public.level) returns text
+-- A test handed out: its questions' parts, the items each tests and each question's right answer, kept on the server
+-- (written by the server when the test starts) so the result is scored against the test that was given, and each
+-- test is finished once. A student reads their own only once finished (the answers are shown in the result).
+create table public.gate_tests (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references public.students (id) on delete cascade,
+  rank public.level not null,
+  parts jsonb not null,                       -- per exercise: 'words' | 'grammar' | 'reading' | null (the tengu's word)
+  tested jsonb not null,                      -- per exercise: the item codes it tests
+  answers jsonb not null,                     -- per exercise: { q, a }
+  created_at timestamptz not null default now(),
+  finished_at timestamptz
+);
+create index gate_tests_student_idx on public.gate_tests (student_id, created_at);
+alter table public.gate_tests enable row level security;
+create policy gate_tests_own on public.gate_tests for select to authenticated
+  using ((student_id = auth.uid() and finished_at is not null) or public.has_app_role('admin'));
+grant select on public.gate_tests to authenticated;
+grant all on public.gate_tests to service_role;
+revoke insert, update, delete, truncate on public.gate_tests from authenticated;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke all on public.gate_tests from anon;
+  end if;
+end $$;
+
+alter table public.gate_runs
+  add column test_id uuid references public.gate_tests (id) on delete set null,
+  add column wrong integer[] not null default '{}';  -- the indices of the questions answered wrong
+
+-- Whether a student may take a gate's test now, and if not, why: 'places' (not every place of the rank with
+-- lessons is done), 'review' (the last try failed and no memory review of that rank has been done since). An admin
+-- may always take it.
+create function public.gate_state_of(p_student uuid, p_rank public.level) returns text
 language plpgsql stable security definer set search_path = public as $$
 declare
-  v_last_place uuid;
+  v_admin boolean;
   v_last record;
 begin
-  if auth.uid() is null then
+  if p_student is null then
     return 'places';
   end if;
-  select id into v_last_place from public.syllabus_places where rank = p_rank order by seq desc limit 1;
-  if not public.has_app_role('admin') and (v_last_place is null or not exists (
-    select 1 from public.place_runs
-    where student_id = auth.uid() and place_id = v_last_place and lesson = 3 and finished_at is not null)) then
+  v_admin := exists (select 1 from public.user_roles where user_id = p_student and role = 'admin');
+  if not v_admin and exists (
+    select 1 from public.syllabus_places p
+    join public.syllabus_content c on c.place_id = p.id
+    where p.rank = p_rank and not exists (
+      select 1 from public.place_runs r
+      where r.student_id = p_student and r.place_id = p.id and r.lesson = 3 and r.finished_at is not null)) then
+    return 'places';
+  end if;
+  if not exists (select 1 from public.syllabus_places p join public.syllabus_content c on c.place_id = p.id where p.rank = p_rank) then
     return 'places';
   end if;
   select passed, created_at into v_last from public.gate_runs
-  where student_id = auth.uid() and rank = p_rank order by created_at desc limit 1;
-  if found and not v_last.passed and not public.has_app_role('admin') and not exists (
-    select 1 from public.memory_reviews where student_id = auth.uid() and created_at >= v_last.created_at) then
+  where student_id = p_student and rank = p_rank order by created_at desc limit 1;
+  if found and not v_last.passed and not v_admin and not exists (
+    select 1 from public.memory_reviews
+    where student_id = p_student and rank = p_rank and created_at >= v_last.created_at) then
     return 'review';
   end if;
   return 'open';
 end;
 $$;
 
--- Finish a gate's test: p_words, p_grammar and p_reading of 10 each answered right, p_missed the items of the
--- questions answered wrong. 24 or more passes. The first pass: 50 XP, 50 cucumbers, and the student's rank moves up
--- (never down). Other tries give no XP (the test is not a way to earn it).
-create function public.finish_gate_test(p_rank public.level, p_words integer, p_grammar integer, p_reading integer,
-                                        p_missed jsonb default '[]') returns jsonb
+-- The caller's own state, for the gate's page.
+create function public.gate_state(p_rank public.level) returns text
+language sql stable security definer set search_path = public as $$
+  select public.gate_state_of(auth.uid(), p_rank);
+$$;
+
+-- Finish a gate's test (called by the server, which scores the answers against the stored test): p_words, p_grammar
+-- and p_reading right in each part, p_wrong the questions answered wrong, p_missed their items. 24 or more passes.
+-- The first pass: 50 XP, 50 cucumbers, and the student's rank moves up (never down). Other tries give no XP. The
+-- student's row is locked first, so two saves at once cannot both be the first pass.
+create function public.finish_gate_test(p_student uuid, p_test uuid, p_words integer, p_grammar integer, p_reading integer,
+                                        p_wrong integer[] default '{}', p_missed jsonb default '[]') returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
+  v_test public.gate_tests;
   v_run uuid;
-  v_state text;
   v_passed boolean;
   v_first boolean;
   v_xp integer := 0;
@@ -106,73 +152,64 @@ declare
   v_streak integer;
   v_level public.level;
   v_new jsonb;
+  v_state text;
 begin
-  if auth.uid() is null or not exists (select 1 from public.students where id = auth.uid()) then
+  perform 1 from public.students where id = p_student for update;
+  if not found then
     raise exception 'only students play' using errcode = '42501';
   end if;
-  if public.rank_after(p_rank) is null then
-    raise exception 'no such gate' using errcode = '22023';
+  select * into v_test from public.gate_tests where id = p_test and student_id = p_student for update;
+  if not found or v_test.finished_at is not null then
+    raise exception 'no such test' using errcode = '42501';
   end if;
-  if p_words not between 0 and 10 or p_grammar not between 0 and 10 or p_reading not between 0 and 10
-     or jsonb_typeof(coalesce(p_missed, '[]')) <> 'array' or jsonb_array_length(coalesce(p_missed, '[]')) > 30 then
+  if p_words not between 0 and (select count(*) from jsonb_array_elements_text(v_test.parts) x where x = 'words')
+     or p_grammar not between 0 and (select count(*) from jsonb_array_elements_text(v_test.parts) x where x = 'grammar')
+     or p_reading not between 0 and (select count(*) from jsonb_array_elements_text(v_test.parts) x where x = 'reading')
+     or jsonb_typeof(coalesce(p_missed, '[]')) <> 'array' or jsonb_array_length(coalesce(p_missed, '[]')) > 60
+     or coalesce(array_length(p_wrong, 1), 0) > 40 then
     raise exception 'bad result' using errcode = '22023';
   end if;
-  v_state := public.gate_state(p_rank);
+  v_state := public.gate_state_of(p_student, v_test.rank);
   if v_state <> 'open' then
     raise exception 'the gate is not open: %', v_state using errcode = '42501';
   end if;
-  v_streak := public.streak_of(auth.uid());
+  update public.gate_tests set finished_at = now() where id = p_test;
+  v_streak := public.streak_of(p_student);
   v_passed := p_words + p_grammar + p_reading >= 24;
-  v_first := v_passed and not exists (select 1 from public.gate_runs where student_id = auth.uid() and rank = p_rank and passed);
-  insert into public.gate_runs (student_id, rank, words, grammar, reading, passed, missed, day)
-  values (auth.uid(), p_rank, p_words, p_grammar, p_reading, v_passed, coalesce(p_missed, '[]'), public.local_day(auth.uid()))
+  v_first := v_passed and not exists (select 1 from public.gate_runs where student_id = p_student and rank = v_test.rank and passed);
+  insert into public.gate_runs (student_id, rank, test_id, words, grammar, reading, passed, wrong, missed, day)
+  values (p_student, v_test.rank, p_test, p_words, p_grammar, p_reading, v_passed, coalesce(p_wrong, '{}'),
+          coalesce(p_missed, '[]'), public.local_day(p_student))
   returning id into v_run;
   if v_first then
-    v_xp := public.grant_xp(auth.uid(), 50, 'rank_test', v_run);
+    v_xp := public.grant_xp(p_student, 50, 'rank_test', v_run);
     v_coins := 50;
-    insert into public.coin_events (student_id, amount, reason, ref) values (auth.uid(), v_coins, 'gate', v_run::text);
+    insert into public.coin_events (student_id, amount, reason, ref) values (p_student, v_coins, 'gate', v_run::text);
     update public.gate_runs set xp = v_xp, coins = v_coins where id = v_run;
-    -- Up a rank, never down (a student placed higher keeps their rank). The rank is otherwise an admin's to change
-    -- (guard_students); this one change is the gate's.
-    select level into v_level from public.students where id = auth.uid();
-    if v_level is null or v_level <= p_rank then
-      perform set_config('app.gate_passed', 'on', true);
-      update public.students set level = public.rank_after(p_rank) where id = auth.uid();
-      perform set_config('app.gate_passed', '', true);
+    -- Up a rank, never down (a student placed higher keeps their rank).
+    select level into v_level from public.students where id = p_student;
+    if v_level is null or v_level <= v_test.rank then
+      update public.students set level = public.rank_after(v_test.rank) where id = p_student;
     end if;
   end if;
-  select coalesce(jsonb_agg(to_jsonb(a)), '[]') into v_new from public.check_achievements(auth.uid()) a;
-  return public.reward_summary(auth.uid(), v_xp, v_coins, v_streak)
+  select coalesce(jsonb_agg(to_jsonb(a)), '[]') into v_new from public.check_achievements(p_student) a;
+  return public.reward_summary(p_student, v_xp, v_coins, v_streak)
     || jsonb_build_object('achievements', v_new, 'run', v_run, 'passed', v_passed, 'first', v_first);
 end;
 $$;
 
--- A student's rank and status: only an admin (or the server) changes them, and the gate's function moves a rank up.
-create or replace function public.guard_students()
-returns trigger
-language plpgsql set search_path = public
-as $$
-begin
-  if auth.uid() is not null
-     and not public.has_app_role('admin')
-     and (new.level is distinct from old.level or new.status is distinct from old.status)
-     and not (coalesce(current_setting('app.gate_passed', true), '') = 'on'
-              and new.status is not distinct from old.status
-              and new.level = public.rank_after(coalesce(old.level, 'n5'))) then
-    raise exception 'only an admin can change rank or status';
-  end if;
-  return new;
-end;
-$$;
-
-revoke all on function public.finish_gate_test(public.level, integer, integer, integer, jsonb) from public;
+-- Only the server scores and saves a test (and so moves a rank up); a student reads the gate's state.
+revoke all on function public.finish_gate_test(uuid, uuid, integer, integer, integer, integer[], jsonb) from public;
+revoke all on function public.gate_state_of(uuid, public.level) from public;
 revoke all on function public.gate_state(public.level) from public;
 do $$
 begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
-    revoke all on function public.finish_gate_test(public.level, integer, integer, integer, jsonb) from anon;
+    revoke all on function public.finish_gate_test(uuid, uuid, integer, integer, integer, integer[], jsonb) from anon, authenticated;
+    revoke all on function public.gate_state_of(uuid, public.level) from anon, authenticated;
     revoke all on function public.gate_state(public.level) from anon;
-    grant execute on function public.finish_gate_test(public.level, integer, integer, integer, jsonb) to authenticated, service_role;
+    grant execute on function public.finish_gate_test(uuid, uuid, integer, integer, integer, integer[], jsonb) to service_role;
+    grant execute on function public.gate_state_of(uuid, public.level) to service_role;
     grant execute on function public.gate_state(public.level) to authenticated, service_role;
   end if;
 end $$;
@@ -195,6 +232,7 @@ begin
   delete from public.call_runs where student_id = p_student;
   delete from public.meet_runs where student_id = p_student;
   delete from public.gate_runs where student_id = p_student;
+  delete from public.gate_tests where student_id = p_student;
   if p_game then
     delete from public.xp_events where student_id = p_student;
     delete from public.coin_events where student_id = p_student;

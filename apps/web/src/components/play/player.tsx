@@ -2,7 +2,7 @@
 
 import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { YokaiId } from "@/lib/mascot";
@@ -134,8 +134,11 @@ function Play({
         onGraded?.(index, right);
       }
       if (!right && again && !once) setQueue((q) => [...q, index]);
-      setCombo((c) => (right ? c + 1 : 0));
-      play(right ? "right" : "wrong");
+      // (a test shows nothing of right or wrong until the end)
+      if (!once) {
+        setCombo((c) => (right ? c + 1 : 0));
+        play(right ? "right" : "wrong");
+      }
     },
     [first, index, onGraded, once],
   );
@@ -145,9 +148,9 @@ function Play({
     const right = answer.current.right;
     // (a page of Kappa's notebook is put right on the spot, not asked again)
     record(right, x?.kind !== "mark");
-    setResult({ right, correct: answer.current.correct });
+    if (!once) setResult({ right, correct: answer.current.correct });
     setChecked(true);
-  }, [graded, checked, record, x?.kind]);
+  }, [graded, checked, record, x?.kind, once]);
 
   const save = useCallback(async () => {
     setSaving(true);
@@ -178,6 +181,11 @@ function Play({
       next();
     }
   }, [noSound, x?.kind, checked, index, next]);
+
+  // A test goes on as soon as an answer is in, before anything shows whether it was right.
+  useLayoutEffect(() => {
+    if (once && checked && graded) next();
+  }, [once, checked, graded, next]);
 
   // Enter checks, then continues.
   useEffect(() => {

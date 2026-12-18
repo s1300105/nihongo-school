@@ -15,6 +15,7 @@ import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { reviewables } from "./review";
 import { strengthOf, type Memory } from "@/lib/memory";
+import { GATE_LINES } from "@/lib/speech";
 
 export type GatePart = "words" | "grammar" | "reading";
 export const GATE_PARTS: Record<GatePart, { count: number; title: string }> = {
@@ -34,9 +35,16 @@ export type GateInput = {
 };
 
 export type BuiltGate = {
-  exercises: Exercise[];
-  parts: GatePart[]; // the part each exercise belongs to
+  exercises: Exercise[]; // the 30 questions, and before the second and third parts a word from the tengu
+  parts: (GatePart | null)[]; // the part each exercise belongs to (null: the tengu's word)
   tested: string[][]; // the items each exercise tests
+  answers: { q: string; a: string }[]; // each exercise's question and right answer, shown at the end
+};
+
+/** What the tengu says between the parts (lib/speech.ts GATE_LINES, recorded with the rest). */
+export const GATE_BETWEEN: Record<Exclude<GatePart, "words">, readonly [string, string]> = {
+  grammar: GATE_LINES.n5.grammar[0],
+  reading: GATE_LINES.n5.reading[0],
 };
 
 /** How much more often an item comes up: weak ones three times as often as strong ones, more if often forgotten. */
@@ -103,12 +111,18 @@ export function buildGate(input: GateInput): BuiltGate {
   const weight = (code: string) => weightOf(input.memory.get(code));
 
   const exercises: Exercise[] = [];
-  const parts: GatePart[] = [];
+  const parts: (GatePart | null)[] = [];
   const tested: string[][] = [];
   const add = (part: GatePart, x: Exercise, codes: string[]) => {
     exercises.push(x);
     parts.push(part);
     tested.push(codes);
+  };
+  const between = (part: Exclude<GatePart, "words">) => {
+    const [ja, en] = GATE_BETWEEN[part];
+    exercises.push({ kind: "story", lines: [{ name: "Tengu", side: "a", ja, en }] });
+    parts.push(null);
+    tested.push([]);
   };
 
   // Words: those that stand in a sentence (so each can be asked in one), from every town.
@@ -127,6 +141,7 @@ export function buildGate(input: GateInput): BuiltGate {
   });
 
   // Grammar: a point in one of its sentences, each sentence once.
+  between("grammar");
   const used = new Set<BuiltSentence>();
   const withSentence = [...grammar.values()].filter((g) => sentences.some((s) => s.grammar.some((alts) => alts.includes(g.code)) && s.tiles.length >= 3));
   const pickedGrammar = spread(group(withSentence, (g) => grammarTown.get(g.code) ?? 1), GATE_PARTS.grammar.count, (g) => weight(g.code), rand);
@@ -139,6 +154,7 @@ export function buildGate(input: GateInput): BuiltGate {
     add("grammar", x, [g.code]);
   });
 
+  between("reading");
   // Reading: sentences long enough to read, the weaker their words the likelier, from every town.
   const toRead = sentences.filter((s) => !used.has(s) && s.ja.length >= 8 && s.words.length >= 2);
   const sentenceWeight = (s: BuiltSentence) => Math.max(...s.words.map(weight));
@@ -147,24 +163,47 @@ export function buildGate(input: GateInput): BuiltGate {
     add("reading", kit.sentenceMeaning(s), [...s.words]);
   });
   // Listening: a word's sentence heard, picked among the same sentence with other words in its place.
-  // (When too few words can stand in its place, the sentence is picked among other sentences of about its length.)
+  // The other sentences must all be in the content: another word put in the word's place can make a sentence no
+  // one says, given away without listening (木に魚がいます, review of #147). Else the sentence is picked among other
+  // sentences of about its length.
+  const inContent = new Set(sentences.map((y) => y.ja));
   forListening.forEach((w) => {
     const x = kit.hear(w);
-    if (x.kind === "listen") return add("reading", x, [w.code]);
+    if (x.kind === "listen" && x.options.every((o) => inContent.has(o))) return add("reading", x, [w.code]);
     const s = shuffle(sentences.filter((y) => y.words.includes(w.code)), rand)[0];
     const others = shuffle(sentences.filter((y) => y !== s && Math.abs(y.ja.length - s.ja.length) <= 4), rand).slice(0, 3);
     const options = shuffle([s.ja, ...others.map((y) => y.ja)], rand);
     add("reading", { kind: "listen", say: s.ja, options, answer: options.indexOf(s.ja), meaning: s.en }, [w.code]);
   });
 
-  return { exercises, parts, tested };
+  return { exercises, parts, tested, answers: exercises.map(answerOf) };
+}
+
+/** A question and its right answer, in a line each (for the list of what was missed). */
+export function answerOf(x: Exercise): { q: string; a: string } {
+  switch (x.kind) {
+    case "choice":
+      return { q: x.prompt || x.label, a: x.correct ?? x.options[x.answer] };
+    case "fill":
+      return { q: `${x.before}＿${x.after} (${x.en})`, a: x.say };
+    case "build":
+      return { q: x.en, a: x.answer };
+    case "spot":
+      return { q: x.parts.map((p) => p.text).join(""), a: `${x.right} (${x.en})` };
+    case "listen":
+      return { q: "What did you hear?", a: `${x.say} (${x.meaning})` };
+    case "picture":
+      return { q: x.prompt, a: x.meanings[x.answer] };
+    default:
+      return { q: "", a: "" };
+  }
 }
 
 /** The result by part, from the first answers (true right, false wrong, null not asked). */
-export function scoreGate(parts: readonly GatePart[], firsts: readonly (boolean | null)[]) {
+export function scoreGate(parts: readonly (GatePart | null)[], firsts: readonly (boolean | null)[]) {
   const score: Record<GatePart, number> = { words: 0, grammar: 0, reading: 0 };
   parts.forEach((p, i) => {
-    if (firsts[i]) score[p]++;
+    if (p && firsts[i]) score[p]++;
   });
   return score;
 }

@@ -10,6 +10,22 @@
 
 > **このリポジトリは公開されています。** 秘密の値や個人情報は書かないでください。
 
+## AI の担当と、指示の伝え方
+
+このリポジトリは、4 つの AI の担当が分担して作ります。**担当への指示と、担当の間のやり取りは、すべてこのリポジトリで伝えます**（チャットで個別に伝えません）。
+
+| 役割名 | AI | 担当 | 自分への指示 | 自分あての依頼 |
+|---|---|---|---|---|
+| nihongo-app | Claude Code | 開発・取りまとめ、`main` への取り込み、本番への反映 | [設定.md の節](docs/AIプロジェクトの設定.md#nihongo-app-の指示) | [docs/依頼/app/](docs/依頼/app/README.md) |
+| nihongo-content | Claude Code | 教材 | [設定.md の節](docs/AIプロジェクトの設定.md#nihongo-content-の指示) | [docs/依頼/content/](docs/依頼/content/README.md) |
+| nihongo-assets | Codex | 3D の素材 | [設定.md の節](docs/AIプロジェクトの設定.md#nihongo-assets-の指示) | [docs/依頼/assets/](docs/依頼/assets/README.md) |
+| nihongo-review | Codex | 点検とマーケティング用の Short | [設定.md の節](docs/AIプロジェクトの設定.md#nihongo-review-の指示) | [docs/依頼/review/](docs/依頼/review/README.md) |
+
+- **自分がどの担当か**は、プロジェクトとチャットの名前に書いた役割名でわかります。
+- **各プロジェクトの設定の欄**には、4 つとも同じ短い文だけを貼ります（[貼る文](docs/AIプロジェクトの設定.md#設定に貼る文4-つ共通)）。その文が「作業の前に AGENTS.md と自分の指示の節を読む」ように指示します。
+- **指示を変えるとき**は [docs/AIプロジェクトの設定.md](docs/AIプロジェクトの設定.md) を直す PR を出すだけです。`main` に入れば、次の作業から全担当に伝わります。設定の欄は貼り替えません。
+- **担当の間の依頼**は、受ける側のフォルダに置きます（[AGENTS.md](AGENTS.md) の 3 節「依頼の決まり」。全体の一覧は [docs/依頼/README.md](docs/依頼/README.md)）。
+
 ## はじめて触る人へ（どのチャット・どの AI も）
 
 1. [AGENTS.md](AGENTS.md)：開発の決まり（構成・コマンド・決まりごと）。**作業の前に必ず読む**

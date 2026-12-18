@@ -9,15 +9,18 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 region="${1:?usage: tools/world/build.sh <region, e.g. n5-pond>}"
 python="${BPY_PYTHON:-python}"
+if [[ ! -d tools/world/ground/node_modules/meshoptimizer ]]; then
+  npm ci --prefix tools/world/ground --ignore-scripts --no-audit --no-fund
+fi
 raw="$(mktemp -d)"
 "$python" tools/world/build.py "tools/world/${region}.json" "$raw"
 
-out="apps/web/public/world/${region}"
-rm -rf "$out"
+out="$raw/packed"
 mkdir -p "$out"
 for f in "$raw"/*.glb; do
-  ${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4} meshopt --quantize-texcoord 16 "$f" "$out/$(basename "$f")" >/dev/null
+  ${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4.5.1} meshopt --quantize-texcoord 16 "$f" "$out/$(basename "$f")" >/dev/null
 done
+node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys
 out, src = sys.argv[1], sys.argv[2]
@@ -34,4 +37,10 @@ json.dump(region, open(os.path.join(out, "region.json"), "w"), separators=(",", 
 total = sum(t["bytes"] for t in region["tiles"]) + kit_bytes
 print(f"{len(region['tiles'])} tiles, kit {kit_bytes / 1e6:.2f} MB, all {total / 1e6:.2f} MB")
 PY
-ls -l "$out"
+dest="apps/web/public/world/${region}"
+mkdir -p "$dest"
+cp "$out"/*.glb "$out/region.json" "$dest/"
+for f in "$dest"/{tile-*,kit.*}.glb; do
+  if [[ -f "$f" && ! -f "$out/${f##*/}" ]]; then rm "$f"; fi
+done
+ls -l "$dest"

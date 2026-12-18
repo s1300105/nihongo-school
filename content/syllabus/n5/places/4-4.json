@@ -1,0 +1,117 @@
+{
+  "words": {
+    "一緒": ["together (一緒に: together, with someone)", "かっぱさんと一緒に行きます。", "I'm going together with Kappa."],
+    "散歩": ["a walk, a stroll", "毎朝、散歩に行きます。", "I go for a walk every morning."],
+    "遊ぶ": ["to play; to have fun, to hang out", "かっぱさんは公園で遊びます。", "Kappa plays in the park."],
+    "公園": ["park", "あそこに公園があります。", "There's a park over there."],
+    "映画": ["movie, film", "映画は好きですか。", "Do you like movies?"],
+    "音楽": ["music", "音楽が大好きです。", "I love music."],
+    "聞く": ["to listen, to hear; to ask", "毎晩、音楽を聞きます。", "I listen to music every night."],
+    "映画館": ["cinema, movie theater", "町に映画館があります。", "There's a cinema in the town."]
+  },
+  "grammar": {
+    "G43": {
+      "explain": "To invite someone, ask with ませんか: 行きませんか (won't you come? would you like to go?). It is a question in the “not” form, but it is a friendly, polite invitation. 一緒に (together) often goes with it: 一緒に行きませんか.",
+      "examples": [["一緒に散歩に行きませんか。", "Would you like to go for a walk together?"], ["お茶を飲みませんか。", "Won't you have some green tea?"]]
+    },
+    "G44": {
+      "explain": "ましょう means “let's”: 行きましょう (let's go). Put it on the verb in place of ます: 行きます → 行きましょう. It is also the way to say yes to an invitation: 行きませんか。― はい、行きましょう。",
+      "examples": [["公園に行きましょう。", "Let's go to the park."], ["はい、一緒に行きましょう。", "Yes, let's go together."]]
+    }
+  },
+  "sentences": [
+    ["一緒に駅まで歩きます。", "We walk to the station together."],
+    ["きつねさんも一緒ですか。", "Is Kitsune with you too?"],
+    ["友達と一緒に昼ご飯を食べました。", "I had lunch together with my friend."],
+    ["散歩は好きですか。", "Do you like walks?"],
+    ["きつねさんは夕方、散歩に行きます。", "Kitsune goes for a walk in the early evening."],
+    ["昨日、公園まで散歩に行きました。", "Yesterday I went for a walk as far as the park."],
+    ["日曜日は友達と遊びます。", "On Sunday I'll hang out with my friends."],
+    ["かっぱさん、昨日はどこで遊びましたか。", "Kappa, where did you play yesterday?"],
+    ["かっぱさんは毎日、公園で遊びます。", "Kappa plays in the park every day."],
+    ["公園は駅の近くですか。", "Is the park near the station?"],
+    ["公園でお茶を飲みます。", "I drink green tea in the park."],
+    ["公園は大きいですね。", "The park is big, isn't it?"],
+    ["日本の映画が大好きです。", "I love Japanese movies."],
+    ["昨日、友達と映画に行きました。", "Yesterday I went to a movie with my friend."],
+    ["映画は何時からですか。", "What time does the movie start?"],
+    ["映画館は駅の前にあります。", "The cinema is in front of the station."],
+    ["日本の音楽は好きですか。", "Do you like Japanese music?"],
+    ["音楽の時間は三時からです。", "Music class starts at 3:00."],
+    ["かっぱさんは音楽を聞きません。", "Kappa doesn't listen to music."],
+    ["一緒に散歩に行きませんか。", "Would you like to go for a walk together?"],
+    ["公園に行きませんか。", "Would you like to go to the park?"],
+    ["日曜日、映画に行きませんか。", "Would you like to go to a movie on Sunday?"],
+    ["一緒に音楽を聞きませんか。", "Would you like to listen to music together?"],
+    ["お茶を飲みませんか。", "Won't you have some green tea?"],
+    ["公園で遊びませんか。", "Do you want to play in the park?"],
+    ["公園に行きましょう。", "Let's go to the park."],
+    ["一緒に行きましょう。", "Let's go together."],
+    ["ここで休みましょう。", "Let's rest here."],
+    ["映画館まで歩きましょう。", "Let's walk to the cinema."],
+    ["三時に駅に行きましょう。", "Let's go to the station at 3:00."],
+    ["散歩に行きましょう。", "Let's go for a walk."],
+    ["はい、行きましょう。", "Yes, let's go."],
+    ["ええ、一緒に音楽を聞きましょう。", "Sure, let's listen to music together."],
+    ["かっぱさんと一緒に音楽を聞きます。", "I listen to music together with Kappa."],
+    ["明日、一緒に遊びましょう。", "Let's hang out together tomorrow."],
+    ["映画館は高いですか。", "Is the cinema expensive?"],
+    ["その映画は何時に終わりますか。", "What time does that movie end?"],
+    ["夕方は散歩の時間です。", "Early evening is time for a walk."],
+    ["すみません、今日は映画館に行きません。", "Sorry, I'm not going to the cinema today."]
+  ],
+  "dialogue": [
+    ["kitsune", "一緒に散歩に行きませんか。", "Would you like to go for a walk together?"],
+    ["you", "はい、行きましょう。どこに行きますか。", "Yes, let's go. Where are we going?"],
+    ["kitsune", "この道をまっすぐ行きます。公園がありますよ。", "We go straight along this path. There's a park, you know."],
+    ["kappa", "公園で遊びましょう！", "Let's play in the park!"],
+    ["you", "公園でお茶を飲みませんか。", "Shall we have green tea in the park?"],
+    ["kitsune", "ええ、飲みましょう。", "Yes, let's."]
+  ],
+  "questions": [
+    ["What does Kitsune invite you to do?", "Go for a walk", "Go to a movie", "Listen to music"],
+    ["What does Kappa want to do in the park?", "Play", "Rest", "Drink coffee"],
+    ["What do you suggest doing in the park?", "Drinking green tea", "Eating lunch", "Listening to music"]
+  ],
+  "homework": [
+    ["公園[に]遊びます。", "で", "を", "I play in the park.", "pair: で:place / に:to"],
+    ["音楽[が]聞きます。", "を", "に", "I listen to music.", "What you listen to takes を: 音楽を聞きます."],
+    ["散歩に[行くましょう]。", "行きましょう", "行かましょう", "Let's go for a walk.", "ましょう goes where ます goes: 行きます → 行きましょう."],
+    ["かっぱさん[に]一緒に行きます。", "と", "を", "I'm going together with Kappa.", "一緒に goes with と for the person: かっぱさんと一緒に (together with Kappa)."]
+  ],
+  "translate": [
+    ["Let's go to the park.", "公園に[行きませんか]。", "行きましょう", "行きました", "pair: ましょう / ませんか"],
+    ["Would you like to go to a movie?", "映画に[行きましょう]。", "行きませんか", "行きます", "pair: ませんか / ましょう"],
+    ["I listen to music every night.", "毎晩、音楽を[聞きました]。", "聞きます", "聞きません", "pair: ます / ました"],
+    ["Kappa plays in the park.", "かっぱさんは[駅]で遊びます。", "公園", "映画館", "The teacher wrote park, so it is 公園 (こうえん); 駅 is a station."]
+  ],
+  "essay": [
+    {"title": "A movie in the town on Sunday", "lines": [
+      ["日曜日、友達と町に行きます。", "On Sunday I'm going to the town with my friend."],
+      ["町に映画館があります。", "There's a cinema in the town."],
+      ["一緒に[公園]に行きます。", "映画館", "駅", "We'll go to the cinema together.", "The title says they see a movie, so they go to the 映画館 (cinema), not the park."],
+      ["映画は三時からです。", "The movie starts at 3:00."]
+    ]},
+    {"title": "Kappa's invitation", "lines": [
+      ["私は公園が大好きです。", "I love the park."],
+      ["明日、一緒に公園に行きませんか。", "Would you like to go to the park together tomorrow?"],
+      ["公園で[遊びました]。", "遊びましょう", "遊びませんでした", "Let's play in the park.", "Kappa is inviting you for tomorrow, so it is 遊びましょう (let's play), not the past."],
+      ["三時に行きましょう。", "Let's go at 3:00."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki springs out from the tea bushes, just off the train from his town.",
+    "lines": [
+      ["tanuki", "こんにちは！たぬきです。今日、電車で来ました。一緒に公園で遊びませんか。", "Hello! It's Tanuki. I came by train today. Do you want to hang out in the park together?"],
+      ["you", "すみません、今、きつねさんと散歩に行きます。", "Say sorry, you're going for a walk with Kitsune now.", ["すみません、今からきつねさんと散歩に行きます。"], ["すみません、明日、きつねさんと散歩に行きます。", "はい、一緒に遊びましょう。"]],
+      ["tanuki", "そうですか。昼ご飯は一緒に食べませんか。", "I see. How about having lunch together?"],
+      ["you", "はい、食べましょう。", "Say yes, let's eat.", ["はい、一緒に食べましょう。", "ええ、食べましょう。"], ["いいえ、食べません。", "はい、食べました。"]],
+      ["tanuki", "昼ご飯は何時ですか。", "What time is lunch?"],
+      ["you", "十二時です。", "Say it's at 12:00.", ["昼ご飯は十二時です。", "十二時ですよ。"], ["二時です。", "晩ご飯は十二時です。"]],
+      ["tanuki", "はい、十二時ですね。", "OK, 12:00."],
+      ["you", "どこで食べますか。", "Ask where you'll eat.", ["昼ご飯はどこで食べますか。"], ["何時に食べますか。", "どこで遊びますか。"]],
+      ["tanuki", "公園で食べましょう！お菓子もありますよ。さようなら！", "Let's eat in the park! There are sweets too. Bye!"]
+    ]
+  }
+}

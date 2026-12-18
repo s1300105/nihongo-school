@@ -1,0 +1,114 @@
+{
+  "words": {
+    "時々": ["sometimes", "時々、町に行きます。", "I sometimes go to the town."],
+    "いつも": ["always; usually", "いつも六時に起きます。", "I always get up at 6:00."],
+    "よく": ["often", "かっぱさんはよく公園で遊びます。", "Kappa often plays in the park."],
+    "見る": ["to see, to look at, to watch", "毎週、映画を見ます。", "I watch a movie every week."],
+    "会う": ["to meet, to see (a person)", "駅で友達に会います。", "I'm meeting my friend at the station."],
+    "言う": ["to say", "先生に「ありがとうございます」と言いました。", "I said “thank you” to the teacher."],
+    "話す": ["to speak, to talk", "友達と日本語で話します。", "I speak Japanese with my friend."],
+    "話": ["talk, story; something to talk about", "きつねさんの話を聞きます。", "I listen to Kitsune's story."],
+    "電話": ["telephone; phone call", "電話は郵便局の前にあります。", "The telephone is in front of the post office."],
+    "かける": ["to make (a phone call)", "毎週、国の友達に電話をかけます。", "I call my friend back home every week."],
+    "手紙": ["letter", "友達に手紙を書きます。", "I write a letter to my friend."],
+    "はがき": ["postcard", "はがきを三枚ください。", "Three postcards, please."],
+    "切手": ["(postage) stamp", "切手はいくらですか。", "How much are stamps?"],
+    "封筒": ["envelope", "封筒に手紙を入れます。", "I put the letter in the envelope."],
+    "ポスト": ["mailbox, postbox", "ポストは郵便局の前にあります。", "The mailbox is in front of the post office."],
+    "郵便局": ["post office", "郵便局は何時からですか。", "What time does the post office open?"],
+    "ニュース": ["news", "毎朝、ラジオでニュースを聞きます。", "Every morning I listen to the news on the radio."],
+    "ラジオ": ["radio", "ラジオで音楽を聞きます。", "I listen to music on the radio."]
+  },
+  "sentences": [
+    ["時々、きつねさんと散歩に行きます。", "I sometimes go for a walk with Kitsune."],
+    ["時々、コーヒーを飲みます。", "I sometimes drink coffee."],
+    ["国の友達に時々手紙を書きます。", "I sometimes write letters to my friend back home."],
+    ["きつねさんはいつも忙しいです。", "Kitsune is always busy."],
+    ["いつも何時に晩ご飯を食べますか。", "What time do you usually eat dinner?"],
+    ["かっぱさんはいつも牛乳を飲みます。", "Kappa always drinks milk."],
+    ["よく映画を見ますか。", "Do you often watch movies?"],
+    ["私はよく図書館に行きます。", "I often go to the library."],
+    ["よく友達に会いますか。", "Do you often see your friends?"],
+    ["昨日、海を見ました。", "I saw the sea yesterday."],
+    ["写真を見ましょう。", "Let's look at the photos."],
+    ["今朝のニュースを見ましたか。", "Did you see this morning's news?"],
+    ["時々、ニュースを見ます。", "I sometimes watch the news."],
+    ["郵便局の前できつねさんに会いました。", "I met Kitsune in front of the post office."],
+    ["明日、誰に会いますか。", "Who are you meeting tomorrow?"],
+    ["日曜日に会いませんか。", "Would you like to meet on Sunday?"],
+    ["かっぱさんは「ただいま」と言いました。", "Kappa said “I'm home.”"],
+    ["きつねさんは「いってらっしゃい」と言いました。", "Kitsune said “Take care.”"],
+    ["電話番号を言います。", "I'll say my phone number."],
+    ["きつねさんは英語も話しますか。", "Does Kitsune speak English too?"],
+    ["電話で話しました。", "We talked on the phone."],
+    ["友達とよく話します。", "I often talk with my friend."],
+    ["きつねさん、話があります。", "Kitsune, there's something I want to talk about."],
+    ["村の話を聞きました。", "I heard a story about the village."],
+    ["電話番号は何番ですか。", "What's your phone number?"],
+    ["夜、きつねさんに電話をかけました。", "I called Kitsune at night."],
+    ["誰に電話をかけますか。", "Who are you calling?"],
+    ["かっぱさんは毎晩、たぬきさんに電話をかけます。", "Kappa calls Tanuki every night."],
+    ["先生の話を聞きましょう。", "Let's listen to what the teacher says."],
+    ["郵便局は九時から五時までです。", "The post office is open from 9:00 to 5:00."],
+    ["郵便局は土曜日と日曜日は休みです。", "The post office is closed on Saturdays and Sundays."],
+    ["はがきは一枚八十五円です。", "A postcard is 85 yen."],
+    ["切手を五枚ください。", "Five stamps, please."],
+    ["封筒はありますか。", "Do you have envelopes?"],
+    ["手紙は封筒の中です。", "The letter is in the envelope."],
+    ["はがきをポストに入れました。", "I put the postcard in the mailbox."],
+    ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
+    ["毎晩、ラジオを聞きます。", "I listen to the radio every night."]
+  ],
+  "dialogue": [
+    ["kappa", "誰にはがきを書きますか。", "Who are you writing postcards to?"],
+    ["you", "国の友達に書きます。よく手紙を書きます。", "To my friend back home. I often write letters."],
+    ["kappa", "電話もかけますか。", "Do you call too?"],
+    ["you", "はい、時々かけます。かっぱさんは？", "Yes, sometimes. How about you, Kappa?"],
+    ["kappa", "私はいつもたぬきさんに電話をかけます！", "I always call Tanuki!"],
+    ["kitsune", "かっぱさんは毎晩、たぬきさんと話しますよ。", "Kappa talks with Tanuki every night, you know."]
+  ],
+  "questions": [
+    ["Who are you writing postcards to?", "Your friend back home", "Kitsune", "Kappa"],
+    ["How often do you call your friend?", "Sometimes", "Every night", "Never"],
+    ["Who does Kappa always call?", "Tanuki", "Kitsune", "His friend"]
+  ],
+  "homework": [
+    ["駅で友達[を]会います。", "に", "で", "I'm meeting my friend at the station.", "会う takes に for the person you meet: 友達に会います."],
+    ["国の友達に電話を[書きます]。", "かけます", "話します", "I call my friend back home.", "A phone call is 電話をかけます; 書きます is for writing, like a letter."],
+    ["かっぱさんは「ただいま」と[言うました]。", "言いました", "言いません", "Kappa said “I'm home.”", "言う is a う-verb: う becomes い before ます, so 言いました."],
+    ["時々、映画を[見るます]。", "見ます", "見ります", "I sometimes watch movies.", "見る is a る-verb: drop る and add ます, so 見ます."]
+  ],
+  "translate": [
+    ["I sometimes go to the town.", "[いつも]、町に行きます。", "時々", "毎朝", "The teacher wrote “sometimes”, so it is 時々 (ときどき); いつも means always."],
+    ["Kappa often plays in the park.", "かっぱさんは[時々]公園で遊びます。", "よく", "いつも", "The teacher wrote “often”, so it is よく; 時々 means sometimes."],
+    ["I met Kitsune in front of the post office.", "郵便局の前できつねさんに[会います]。", "会いました", "会いません", "pair: ました / ます"],
+    ["I listen to the news on the radio every morning.", "毎朝、ラジオで[音楽]を聞きます。", "ニュース", "映画", "The teacher wrote news, so it is ニュース; 音楽 is music."]
+  ],
+  "essay": [
+    {"title": "Two postcards", "lines": [
+      ["はがきは一枚八十五円です。", "A postcard is 85 yen."],
+      ["郵便局ではがきを二枚買いました。", "I bought two postcards at the post office."],
+      ["全部で[八十五円]でした。", "百七十円", "百五十円", "It was 170 yen in all.", "Two postcards at 85 yen each make 170 yen: 百七十円."],
+      ["国の友達に書きます。", "I'll write to my friend back home."]
+    ]},
+    {"title": "Kappa calls Tanuki at 9:00", "lines": [
+      ["かっぱさんは毎晩、たぬきさんに電話をかけます。", "Kappa calls Tanuki every night."],
+      ["いつも九時です。", "It's always at 9:00."],
+      ["昨夜も[八時]に電話をかけました。", "九時", "九分", "Last night he called at 9:00 too.", "Kappa always calls at 9:00, and 昨夜も (last night too) says it was the same, so it is 九時."],
+      ["たぬきさんはいつも店にいます。", "Tanuki is always at his shop."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune hurries round a bend in the village road with a letter in hand.",
+    "lines": [
+      ["kitsune", "こんにちは！郵便局に手紙を出しに行きます。どこに行きますか。", "Hello! I'm going to the post office to mail a letter. Where are you going?"],
+      ["you", "お茶の店にお茶を飲みに行きます。", "Say you're going to the tea shop to drink green tea.", ["お茶を飲みにお茶の店に行きます。"], ["お茶の店にお茶を買いに行きます。", "郵便局にお茶を飲みに行きます。"]],
+      ["kitsune", "そうですか。よくお茶の店に行きますか。", "I see. Do you often go to the tea shop?"],
+      ["you", "はい、よく行きます。", "Say yes, you go there often.", ["よく行きます。", "はい、よく行きますよ。"], ["はい、時々行きます。", "はい、よく行きました。"]],
+      ["kitsune", "私も時々行きます。郵便局ではがきも買います。一枚いくらですか。", "I go sometimes too. I'll buy postcards at the post office too. How much is one?"],
+      ["you", "八十五円です。", "Say it's 85 yen.", ["一枚八十五円です。", "はがきは一枚八十五円です。"], ["百七十円です。", "八十円です。"]],
+      ["kitsune", "ありがとうございます。二枚買います。さようなら！", "Thank you. I'll buy two. Bye!"]
+    ]
+  }
+}

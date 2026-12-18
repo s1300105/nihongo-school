@@ -1502,5 +1502,421 @@
         "The thing comes first: 箱の上 is on the box; 上の箱 is the box on top."
       ]
     ]
+  },
+  "G25": {
+    "form": [
+      "Person ＋ と ＋ Verb",
+      "誰 ＋ と ＋ Verb ＋ か"
+    ],
+    "points": [
+      "と after a person says who you do something with: きつねさんと働きます (I work with Kitsune).",
+      "The person with と can come just before the verb, or before the place: 大学に友達と行きます, 友達と大学に行きます.",
+      "To ask who with: 誰と行きますか.",
+      "Between two nouns, と still means “and”: パンと卵 (bread and eggs)."
+    ],
+    "examples": [
+      [
+        "きつねさんと働きます。",
+        "I work with Kitsune.",
+        ""
+      ],
+      [
+        "大学に友達と行きます。",
+        "I go to the university with my friend.",
+        ""
+      ],
+      [
+        "昨日、駅にきつねさんと行きました。",
+        "Yesterday I went to the station with Kitsune.",
+        ""
+      ],
+      [
+        "誰と働きますか。",
+        "Who do you work with?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "きつねさんに働きます。",
+        "きつねさんと働きます。",
+        "The person you do something with takes と, not に."
+      ],
+      [
+        "友達を学校に行きます。",
+        "学校に友達と行きます。",
+        "“With my friend” is 友達と; を marks the thing a verb acts on."
+      ]
+    ]
+  },
+  "G27": {
+    "form": [
+      "Noun ＋ や ＋ Noun ＋ を／が／です …"
+    ],
+    "points": [
+      "や joins nouns like と, but it says there are other things too: 魚や野菜 (fish, vegetables and so on).",
+      "と gives the whole list: 魚と野菜 is fish and vegetables, and nothing else.",
+      "Use や only between nouns, not between verbs or adjectives.",
+      "The list still takes its particle before the verb: パンやりんごを買いました."
+    ],
+    "examples": [
+      [
+        "晩ご飯は魚や野菜です。",
+        "For dinner there's fish, vegetables and so on.",
+        ""
+      ],
+      [
+        "店でパンやりんごを買いました。",
+        "I bought things like bread and apples at the shop.",
+        ""
+      ],
+      [
+        "お茶やコーヒーを飲みます。",
+        "I drink things like green tea and coffee.",
+        ""
+      ],
+      [
+        "村に学校や店があります。",
+        "In the village there are things like a school and shops.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "魚や野菜買いました。",
+        "魚や野菜を買いました。",
+        "The list still needs を before the verb."
+      ],
+      [
+        "朝ご飯を食べますや、お茶を飲みます。",
+        "朝ご飯を食べます。お茶も飲みます。",
+        "や joins nouns only, not verbs."
+      ]
+    ]
+  },
+  "G43": {
+    "form": [
+      "Verb (ます form) → ませんか",
+      "一緒に ＋ Verb ＋ ませんか"
+    ],
+    "points": [
+      "ませんか invites someone: 行きませんか (would you like to go?). It looks like a “not” question, but it is a friendly, polite offer.",
+      "Put it in place of ます: 飲みます → 飲みませんか.",
+      "一緒に (together) makes it clear you want them to join you: 一緒に散歩に行きませんか.",
+      "To say yes: はい、行きましょう. To say no politely, start with すみません: すみません、今日は忙しいです."
+    ],
+    "examples": [
+      [
+        "一緒に散歩に行きませんか。",
+        "Would you like to go for a walk together?",
+        ""
+      ],
+      [
+        "お茶を飲みませんか。",
+        "Won't you have some green tea?",
+        ""
+      ],
+      [
+        "日曜日、映画に行きませんか。",
+        "Would you like to go to a movie on Sunday?",
+        ""
+      ],
+      [
+        "すみません、今日は忙しいです。",
+        "Sorry, I'm busy today.",
+        "a polite no"
+      ]
+    ],
+    "mistakes": [
+      [
+        "一緒に公園に行きますか。",
+        "一緒に公園に行きませんか。",
+        "行きますか only asks if they are going; to invite, use ませんか."
+      ],
+      [
+        "映画に行くませんか。",
+        "映画に行きませんか。",
+        "ませんか goes where ます goes: 行きます → 行きませんか."
+      ]
+    ]
+  },
+  "G44": {
+    "form": [
+      "Verb (ます form) → ましょう"
+    ],
+    "points": [
+      "ましょう means “let's”: 行きましょう (let's go).",
+      "Put it in place of ます: 歩きます → 歩きましょう.",
+      "It is the usual way to say yes to an invitation: 行きませんか。― はい、行きましょう.",
+      "It also makes a suggestion: 三時に駅に行きましょう (let's go to the station at 3:00)."
+    ],
+    "examples": [
+      [
+        "公園に行きましょう。",
+        "Let's go to the park.",
+        ""
+      ],
+      [
+        "一緒に行きましょう。",
+        "Let's go together.",
+        ""
+      ],
+      [
+        "映画館まで歩きましょう。",
+        "Let's walk to the cinema.",
+        ""
+      ],
+      [
+        "はい、行きましょう。",
+        "Yes, let's go.",
+        "saying yes to an invitation"
+      ]
+    ],
+    "mistakes": [
+      [
+        "公園に行くましょう。",
+        "公園に行きましょう。",
+        "ましょう goes where ます goes: 行きます → 行きましょう."
+      ],
+      [
+        "音楽を聞きましょうます。",
+        "音楽を聞きましょう。",
+        "ましょう takes the place of ます; don't use both."
+      ]
+    ]
+  },
+  "G45": {
+    "form": [
+      "Verb (ます form) → ましょうか",
+      "何／どこ … ＋ Verb ＋ ましょうか"
+    ],
+    "points": [
+      "ましょうか offers to do something for the other person: 持ちましょうか (shall I carry it?).",
+      "Put it in place of ます: 入れます → 入れましょうか.",
+      "With a question word, it asks what to do: 何を作りましょうか (what shall we make?), どこに置きましょうか (where shall I put it?).",
+      "To say yes: はい、おねがいします. Without か, ましょう is “let's”; with か it is “shall I, shall we”."
+    ],
+    "examples": [
+      [
+        "お茶を入れましょうか。",
+        "Shall I make some green tea?",
+        ""
+      ],
+      [
+        "その箱を持ちましょうか。",
+        "Shall I carry that box?",
+        ""
+      ],
+      [
+        "どこに置きましょうか。",
+        "Where shall I put it?",
+        ""
+      ],
+      [
+        "はい、おねがいします。",
+        "Yes, please.",
+        "saying yes to an offer"
+      ]
+    ],
+    "mistakes": [
+      [
+        "お皿を出しますか。",
+        "お皿を出しましょうか。",
+        "出しますか asks if they will put them out; to offer, use ましょうか."
+      ],
+      [
+        "持つましょうか。",
+        "持ちましょうか。",
+        "ましょうか goes where ます goes: 持ちます → 持ちましょうか."
+      ]
+    ]
+  },
+  "G47": {
+    "form": [
+      "Noun ＋ が ＋ 欲しいです",
+      "何 ＋ が ＋ 欲しいですか"
+    ],
+    "points": [
+      "欲しいです says you want a thing: お茶が欲しいです (I want some green tea).",
+      "The thing you want takes が: 財布が欲しいです.",
+      "欲しい is an い-adjective, so it goes like 大きい: 新しい財布が欲しいです.",
+      "Say it about yourself, or ask the person you are talking to: 何が欲しいですか. Japanese says it another way about other people, which comes at a later level."
+    ],
+    "examples": [
+      [
+        "お茶が欲しいです。",
+        "I want some green tea.",
+        ""
+      ],
+      [
+        "新しい財布が欲しいです。",
+        "I want a new wallet.",
+        ""
+      ],
+      [
+        "何が欲しいですか。",
+        "What do you want?",
+        ""
+      ],
+      [
+        "水が欲しいです。",
+        "I want some water.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "新しい財布を欲しいです。",
+        "新しい財布が欲しいです。",
+        "With 欲しい, the thing you want takes が."
+      ],
+      [
+        "お茶が欲しいます。",
+        "お茶が欲しいです。",
+        "欲しい is an adjective, so it takes です, not ます."
+      ]
+    ]
+  },
+  "G42": {
+    "form": [
+      "Verb (ます form) → たいです",
+      "Noun ＋ を／が ＋ Verb-たいです"
+    ],
+    "points": [
+      "たいです says you want to do something: 行きたいです (I want to go).",
+      "Put たい in place of ます: 撮ります → 撮りたいです, 飲みます → 飲みたいです.",
+      "The thing can take を or が: 写真を撮りたいです, 写真が撮りたいです.",
+      "Like 欲しい, use it about yourself, or in a question to the person you are talking to: どこに行きたいですか.",
+      "欲しい is for things (カメラが欲しいです); たい is for doing (写真を撮りたいです)."
+    ],
+    "examples": [
+      [
+        "海に行きたいです。",
+        "I want to go to the sea.",
+        ""
+      ],
+      [
+        "写真を撮りたいです。",
+        "I want to take photos.",
+        ""
+      ],
+      [
+        "何が食べたいですか。",
+        "What do you want to eat?",
+        ""
+      ],
+      [
+        "新しいお茶が飲みたいです。",
+        "I want to drink the new green tea.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "海に行くたいです。",
+        "海に行きたいです。",
+        "たい goes where ます goes: 行きます → 行きたいです."
+      ],
+      [
+        "写真を撮りますたいです。",
+        "写真を撮りたいです。",
+        "たい takes the place of ます; don't use both."
+      ]
+    ]
+  },
+  "G46": {
+    "form": [
+      "Verb (ます form without ます) ＋ に ＋ 行きます／来ます",
+      "Place ＋ に ＋ … Verb ＋ に ＋ 行きます"
+    ],
+    "points": [
+      "This says what you go or come somewhere to do: 読みに行きます (go to read).",
+      "Take the ます form and drop ます: 読みます → 読み. Then add に行きます: 本を読みに行きます.",
+      "The place you go to can come first: 図書館に本を読みに行きます (I go to the library to read books).",
+      "It works with 来ます too: 漢字を習いに来ました (I came to learn kanji).",
+      "Some nouns take に行きます straight away: 散歩に行きます, 買い物に行きます."
+    ],
+    "examples": [
+      [
+        "図書館に本を読みに行きます。",
+        "I go to the library to read books.",
+        ""
+      ],
+      [
+        "学校に漢字を習いに来ました。",
+        "I came to the school to learn kanji.",
+        ""
+      ],
+      [
+        "新聞を買いに行きました。",
+        "I went to buy a newspaper.",
+        ""
+      ],
+      [
+        "町に本を買いに行きます。",
+        "I'm going to the town to buy books.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "本を読むに行きます。",
+        "本を読みに行きます。",
+        "Use the ます form without ます: 読み, not 読む."
+      ],
+      [
+        "図書館で本を読みに行きます。",
+        "図書館に本を読みに行きます。",
+        "The place you go to takes に, not で."
+      ]
+    ]
+  },
+  "G78": {
+    "form": [
+      "いつ ＋ … ＋ か",
+      "どうして／なぜ ＋ … ＋ か"
+    ],
+    "points": [
+      "いつ means “when”: いつ町に行きますか (when are you going to the town?).",
+      "どうして and なぜ both mean “why”. どうして is the everyday word; なぜ sounds a little more formal.",
+      "The question word goes where the answer would go: 晩ご飯はいつですか。― 七時です.",
+      "A clock time takes に (七時に), but いつ takes no に: いつ来ましたか.",
+      "To answer why, you can say what you came to do: どうして来ましたか。― 漢字を習いに来ました.",
+      "One more question word, for “how”, comes in the next lesson."
+    ],
+    "examples": [
+      [
+        "いつ町に行きますか。",
+        "When are you going to the town?",
+        ""
+      ],
+      [
+        "晩ご飯はいつですか。",
+        "When is dinner?",
+        ""
+      ],
+      [
+        "どうして昨日、来ませんでしたか。",
+        "Why didn't you come yesterday?",
+        ""
+      ],
+      [
+        "なぜ漢字を習いますか。",
+        "Why are you learning kanji?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "いつに来ましたか。",
+        "いつ来ましたか。",
+        "いつ takes no に."
+      ],
+      [
+        "何日本に来ましたか。",
+        "どうして日本に来ましたか。",
+        "To ask why, use どうして or なぜ; 何 asks what."
+      ]
+    ]
   }
 }

@@ -16,7 +16,7 @@
 2. [docs/世界観.md](docs/世界観.md)：世界・キャラクター・見た目の決まり。**世界観をそろえるための正**
 3. [docs/軽さと品質.md](docs/軽さと品質.md)：重さの目安と、下げない品質。**重くしないための正**
 4. [docs/やり取りの決まり.md](docs/やり取りの決まり.md)：チャット・AI の間の受け渡しは、すべてこのリポジトリを通す
-5. [docs/依頼/README.md](docs/依頼/README.md)：いま出ている依頼
+5. [docs/依頼/README.md](docs/依頼/README.md)：依頼の置き場（受ける側ごとのフォルダ）。守る決まりは AGENTS.md の 3 節「依頼の決まり」
 
 ## 文書の一覧（docs/）
 
@@ -34,7 +34,7 @@
 | [教材の書き方.md](docs/教材の書き方.md) | 教材の文の書き方、登場人物と町の事実 | 教材 |
 | [N5_シラバス.md](docs/N5_シラバス.md) | N5 の町と場所ごとに教える語・文法・かな（作られる文書） | 教材 |
 | [N5_語彙と文法.md](docs/N5_語彙と文法.md) | N5 で教える語彙と文法の一覧の決め方（使う語・わかる語） | 教材 |
-| [依頼/](docs/依頼/README.md) | チャット・AI の間の依頼 | 全員 |
+| [依頼/](docs/依頼/README.md) | チャット・AI の間の依頼。受ける側ごとのフォルダ（`app/`・`content/`・`assets/`・`review/`） | 全員 |
 
 ほかに、町の地図の作り方は [tools/world/README.md](tools/world/README.md)、手元のデモは [tools/demo/README.md](tools/demo/README.md) にあります。
 

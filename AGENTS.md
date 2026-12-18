@@ -14,7 +14,7 @@ Claude・ほかの AI・人のどれが作業するときも、この文書の�
 | 3 | [docs/世界観.md](docs/世界観.md) | **世界・キャラクター・見た目・話し方の正**。町・キャラクター・素材・画面・教材の文を作る前に必ず読む |
 | 4 | [docs/軽さと品質.md](docs/軽さと品質.md) | **重さの目安と、下げない品質**。読み込む物・ファイル・3D を足す前に必ず読む |
 | 5 | [docs/やり取りの決まり.md](docs/やり取りの決まり.md) | チャット・AI の間の受け渡し（ブランチ、依頼の文書） |
-| 6 | [docs/依頼/README.md](docs/依頼/README.md) | いま出ている依頼 |
+| 6 | `docs/依頼/<自分>/`（一覧は [docs/依頼/README.md](docs/依頼/README.md)） | 自分あての依頼（`app/`・`content/`・`assets/`・`review/`） |
 
 仕事に合わせて読むもの：
 - 生徒の学び方・画面・ゲームの仕組み → [docs/ゲームと学び方.md](docs/ゲームと学び方.md)
@@ -34,7 +34,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
-- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す（`docs/依頼/`）。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
+- **自分の持ち場の外は変えない。** 変えてほしいときは、変えずに依頼を出す。依頼は、受ける側のフォルダ（`docs/依頼/app/`・`content/`・`assets/`・`review/`）に置く。`docs/依頼/` はどの担当も書いてよい。各担当は、作業を始める前に自分のフォルダを見る。素材を読み込むコード（`components/journey/`、`components/mascot*.tsx`、`lib/mascot.ts`、`lib/journey.ts`）は nihongo-app の持ち場。
 - **`main` への取り込みと本番（データベース・Storage・Vercel）への反映は nihongo-app だけがする。** 教材を本番のデータベースに入れるのと、録音を作って入れるのも nihongo-app。ほかの 3 つは PR を出す。
 - **点検の組み合わせ：**
   - 教材の PR（nihongo-content）→ nihongo-review が点検 → nihongo-app が入れる
@@ -45,10 +45,29 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 - GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）はデスクトップで。それ以外はクラウドでよい。
 - 同じプロジェクトの中でいくつものチャットを同時に使ってもよい。そのときも、同じファイルを 2 つのチャットで同時に直さない。
 
-## 3. いちばん大事な 2 つ
+## 3. いちばん大事な 3 つ
 
 1. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
 2. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
+3. **依頼の決まりを守る。** 担当の間のやり取りは、チャットではなく、リポジトリの依頼の文書だけで行います。どの担当も、下の決まりを守ります。
+
+### 依頼の決まり（全員が守る）
+
+| 受ける側 | 依頼の置き場 |
+|---|---|
+| nihongo-app | `docs/依頼/app/` |
+| nihongo-content | `docs/依頼/content/` |
+| nihongo-assets | `docs/依頼/assets/` |
+| nihongo-review | `docs/依頼/review/` |
+
+1. **作業を始める前に、自分のフォルダを見る。** 出ている依頼があれば、先に答える。
+2. **自分の持ち場の外を変えたいときは、変えずに依頼を出す。** 受ける側のフォルダに、1 件 1 ファイルで置く。`docs/依頼/` だけは、どの担当も書いてよい（持ち場の例外）。依頼だけを出すときは、依頼の文書だけの PR を出す。
+3. **ファイル名は `<出した日>_<出す側>から<受ける側>_<中身>.md`。** いくつもの担当に頼むときは、受ける側ごとに 1 件ずつ分ける。
+4. **依頼の頭に記録欄を書く。** 状態・出す側・受ける側・出した日・受けた日・済んだ日・PR の行（形は [docs/やり取りの決まり.md](docs/やり取りの決まり.md) の 4 節）。どの担当がどの担当に、いつ出し、いつ受けられ、いつ済んだかは、この記録欄だけが正。
+5. **状態は 出した → 受けた → 作業中 → 済み（または 取り下げ）。** 受ける側は、依頼を読んだらすぐ「受けた」と受けた日を書き、終わったら「済み」と済んだ日と PR を書く（PR がなければ「なし」）。状態を変えるのは受ける側だけ。
+6. **一覧の表は手で直さない。** 記録欄を変えたら `python3 -I tools/requests/requests.py` を実行し、作り直した `docs/依頼/README.md`（全体の一覧）と各フォルダの `README.md` も一緒にコミットする。食い違うと CI が止まる。「出した」のまま 3 日を過ぎた依頼は、CI が警告を出す。
+7. **済んだ依頼のファイルは消さない。** 記録として残す。ずっと残る決まりは、決まりの文書（世界観・軽さと品質・キャラクター素材の受け渡し など）に移す。
+8. **決められないことは、依頼の文書に「決めてほしいこと」として書き、ユーザーに聞く。**
 
 ## 4. 構成
 
@@ -65,6 +84,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |
 | `tools/world/` | 町の 3D の地図を作る Blender のスクリプト | Python |
 | `tools/syllabus/` | 語彙と文法の一覧を作る・割り当てを検査する・DB へ入れる SQL | Python |
+| `tools/requests/` | 依頼の記録欄を検査し、`docs/依頼/` の一覧を作り直す（CI でも走る） | Python |
 | `tools/movies/`・`tools/sounds/` | 動画をアプリ用に変換する・効果音を作る | Shell・Python |
 | `tools/demo/` | 手元のデモ（偽のデータと Supabase の代役）。使い方は `tools/demo/README.md` | Shell・JS |
 
@@ -81,6 +101,7 @@ scripts/db-test.sh           # 手元の Postgres に全マイグレーション
 scripts/db-test.sh --serve   # テスト用の DB を立てたままにし、TEST_DATABASE_URL を表示する
 cd worker && TEST_DATABASE_URL=... uv run pytest
 python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当てを検査し、docs/N5_シラバス.md を作り直す
+python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
 
 - `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。

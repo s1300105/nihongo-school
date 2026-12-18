@@ -30,6 +30,29 @@ export const CHEERS = {
   ],
 } as const;
 
+/** What the tengu says at his gate (docs/ゲームと学び方.md, 関所), by rank: before the test, after a pass, after a fail.
+ * Only words and forms the student has learned by then (at N5's gate: N5 words and the plain style, G77). */
+export const GATE_LINES = {
+  n5: {
+    before: [
+      ["よく来た。", "You made it."],
+      ["この門の先は、夏の国だ。", "Past this gate is the summer land."],
+      ["夏の国に行きたい？それでは、テストだ。", "Want to go there? Then it's a test."],
+    ],
+    pass: [
+      ["よくできた。", "Well done."],
+      ["夏の国に行ってもいい。", "You may go on to the summer land."],
+    ],
+    // between the parts of the test
+    grammar: [["言葉は、ここまでだ。次。", "That's all for words. Next."]],
+    reading: [["次は、読む、聞く。よく聞いて。", "Next: reading and listening. Listen well."]],
+    fail: [
+      ["まだだ。", "Not yet."],
+      ["もう一度勉強して、また来て。", "Study some more, and come again."],
+    ],
+  },
+} as const;
+
 // Two 32-bit FNV-1a hashes side by side: short, stable, the same in the browser and in Node.
 function fnv(s: string, seed: number) {
   let h = seed >>> 0;
@@ -108,6 +131,7 @@ export function speechLines(
     }
   }
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
+  for (const gate of Object.values(GATE_LINES)) for (const list of Object.values(gate)) for (const [ja] of list) add(ja, voiceOfCaller("tengu"));
   return [...out.values()];
 }
 

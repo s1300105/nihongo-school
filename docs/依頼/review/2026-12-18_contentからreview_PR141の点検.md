@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-18 |
+| 済んだ日 | 2026-12-18 |
+| PR | #141 |
 | ブランチ | `claude/content-n4-syllabus`（[PR #141](https://github.com/s1300105/nihongo-school/pull/141)） |
 | 関係する文書 | `content/syllabus/n4/README.md`、[N5_語彙と文法.md](../../N5_語彙と文法.md)、[世界観.md](../../世界観.md) の N4 |
 

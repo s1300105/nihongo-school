@@ -2,15 +2,17 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
 | 受けた日 | 2026-12-18 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-18 |
+| PR | #113 |
 | ブランチ | `claude/content-town8-speech`（[PR #113](https://github.com/s1300105/nihongo-school/pull/113)） |
 | 関係する文書 | [世界観.md](../../世界観.md) の 3 節、[教材の書き方.md](../../教材の書き方.md) の 1 節（町8の「話し方」） |
+
+[点検結果](https://github.com/s1300105/nihongo-school/pull/113#issuecomment-7832322976) を投稿しました。
 
 ## 何のため
 

@@ -24,8 +24,8 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-18 | app → assets | [PR #94 の記録を main に移したので、#94 を閉じる](assets/2026-12-18_appからassets_PR94の記録をmainに移した.md) | 出した | — |
-| 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 受けた | 2026-12-18 |
+| 2026-12-18 | app → assets | [PR #94 の記録を main に移したので、#94 を閉じる](assets/2026-12-18_appからassets_PR94の記録をmainに移した.md) | 受けた | 2026-12-18 |
+| 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 作業中 | 2026-12-18 |
 
 ## 済み・取り下げ
 

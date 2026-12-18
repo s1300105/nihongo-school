@@ -1,7 +1,7 @@
 id,written,reading,pos,meaning_en,tier,source,note,jmdict_seq
 V1001,あ,あ,interjection,Ah,use,jlpt4,,2394370
 V1002,ああ,ああ,adverb,like that,use,jlpt4,,2085080
-V1003,あいさつ,あいさつ,noun,to greet,use,jlpt4,,1151120
+V1003,あいさつ,あいさつ,noun,greeting,use,jlpt4,,1151120
 V1004,間,あいだ,noun,a space,use,jlpt4,,1215230
 V1005,合う,あう,verb,to match,use,jlpt4,,1284430
 V1006,あかちゃん,あかちゃん,noun,infant,use,jlpt4,,1383260
@@ -162,11 +162,11 @@ V1160,技術,ぎじゅつ,noun,"art, technology, skill",know,jlpt4,,1225130
 V1161,空気,くうき,noun,"air, atmosphere",use,jlpt4,,1245470
 V1162,空港,くうこう,noun,airport,know,jlpt4,,1245570
 V1163,草,くさ,noun,grass,use,jlpt4,,1401910
-V1164,くださる,くださる,verb,(respectful) to give,use,jlpt4,,1184280
+V1164,くださる,くださる,verb,(respectful) to give (to me or someone in my group),use,jlpt4,,1184280
 V1165,首,くび,noun,neck,use,jlpt4,,1592270
 V1166,雲,くも,noun,cloud,use,jlpt4,,1173100
 V1167,比べる,くらべる,verb,to compare,use,jlpt4,,1483540
-V1168,くれる,くれる,verb,to give,use,jlpt4,,1269130
+V1168,くれる,くれる,verb,to give (to me or someone in my group),use,jlpt4,,1269130
 V1169,暮れる,くれる,verb,"to get dark, to come to an end",use,jlpt4,,1514960
 V1170,〜君,くん,suffix,suffix for familiar young male,know,jlpt4,,1247260
 V1171,具合,ぐあい,noun,"condition, health",use,jlpt4,,1592500
@@ -231,7 +231,7 @@ V1229,盛ん,さかん,na-adjective,"popularity, prosperous",use,jlpt4,,1379750
 V1230,探す,さがす,verb,to look for,use,jlpt4,,1593670
 V1231,下がる,さがる,verb,"to get down, to descend",use,jlpt4,,1184160
 V1232,下げる,さげる,verb,"to hang, to lower, to move back",use,jlpt4,,1184170
-V1233,差し上げる,さしあげる,verb,(polite) to give,use,jlpt4,,1291270
+V1233,差し上げる,さしあげる,verb,(humble) to give (to someone),use,jlpt4,,1291270
 V1234,さっき,さっき,adverb,some time ago,use,jlpt4,,1005180
 V1235,寂しい,さびしい,i-adjective,lonely,use,jlpt4,,1579720
 V1236,さ来月,さらいげつ,adverb,the month after next,use,jlpt4,,1293640
@@ -243,7 +243,7 @@ V1241,残念,ざんねん,na-adjective,disappointment,use,jlpt4,,1304680
 V1242,市,し,noun,city,know,jlpt4,,1308090
 V1243,試合,しあい,noun,"match, game",use,jlpt4,,1312420
 V1244,仕方,しかた,noun,method,use,jlpt4,,1594110
-V1245,叱る,しかる,pre-noun adjectival,a particular,use,jlpt4,,1394730
+V1245,叱る,しかる,verb,to scold,use,jlpt4,,
 V1246,試験,しけん,noun,examination,know,jlpt4,,1312350
 V1247,下着,したぎ,noun,underwear,use,jlpt4,,1185930
 V1248,支度,したく,noun,to prepare,use,jlpt4,,1310260
@@ -413,7 +413,7 @@ V1411,どんどん,どんどん,adverb,more and more,use,jlpt4,,1009320
 V1412,直す,なおす,verb,"to fix, to repair",use,jlpt4,,1599390
 V1413,直る,なおる,verb,"to be fixed, to be repaired",use,jlpt4,,2846390
 V1414,治る,なおる,verb,"to be cured, to heal",use,jlpt4,,1599400
-V1415,なかなか,なかなか,na-adjective,considerably,use,jlpt4,,1599420
+V1415,なかなか,なかなか,adverb,considerably,use,jlpt4,,1599420
 V1416,泣く,なく,verb,to weep,use,jlpt4,,1229840
 V1417,なくなる,なくなる,verb,"to disappear, to get lost",use,jlpt4,,1529550
 V1418,亡くなる,なくなる,verb,to die,use,jlpt4,,1518540

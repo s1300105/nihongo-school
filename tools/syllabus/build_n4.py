@@ -66,6 +66,18 @@ FIX = {
     "しばらく": ("しばらく", "しばらく"),
 }
 
+# Written form -> fields to replace (pos, meaning_en, jmdict_seq). For rows whose word FIX replaces (然る is
+# another word; 叱る takes its place, so its part of speech, meaning and dictionary number change too), and for
+# meanings that must show the direction of giving (G117) or the part of speech the lessons practise.
+OVERRIDE = {
+    "叱る": {"pos": "verb", "meaning_en": "to scold", "jmdict_seq": ""},
+    "くれる": {"meaning_en": "to give (to me or someone in my group)"},
+    "くださる": {"meaning_en": "(respectful) to give (to me or someone in my group)"},
+    "差し上げる": {"meaning_en": "(humble) to give (to someone)"},
+    "あいさつ": {"meaning_en": "greeting"},
+    "なかなか": {"pos": "adverb"},
+}
+
 # Not taught in N4.
 SKIP = {
     "看護婦": "古い（今は看護師）",
@@ -163,11 +175,11 @@ GRAMMAR = [
     ("〜がる", "(someone else) seems to want / feel", "妹が 猫を ほしがっています。", "My sister wants a cat.", "〜がる"),
     ("〜やすい／〜にくい", "easy / hard to do", "この 道は 歩きやすいです。", "This road is easy to walk on.", "〜やすい|〜にくい"),
     ("〜かた（〜方）", "how to do", "この 字の 書き方を 教えてください。", "Please teach me how to write this character.", ""),
-    ("〜という N", "an N called", "「かっぱ淵」という 村を 知っていますか。", "Do you know a village called Kappa's Pond?", "〜という〜"),
+    ("〜という N", "an N called", "「かっぱ淵」という 町を 知っていますか。", "Do you know a town called Kappa's Pond?", "〜という〜"),
     ("〜か（どうか）", "whether", "あした 来るか どうか わかりません。", "I don't know whether they'll come tomorrow.", "〜かどうか"),
-    ("疑問詞＋か（文の中の質問）", "embedded questions", "駅は どこか 教えてください。", "Please tell me where the station is.", ""),
+    ("疑問詞＋か（文の中の質問）", "embedded questions", "駅が どこに あるか 教えてください。", "Please tell me where the station is.", ""),
     ("〜こと／〜の（名詞にする）", "turning a verb into a noun", "趣味は 写真を 撮ることです。", "My hobby is taking photos.", ""),
-    ("〜しかない", "only (with a negative)", "お金が 百円しか ありません。", "I only have 100 yen.", "しかない"),
+    ("〜しか…ない（限定）", "only (with a negative)", "お金が 百円しか ありません。", "I only have 100 yen.", "しかない"),
     ("数＋も", "as many as", "三時間も 待ちました。", "I waited as long as three hours.", "Number+も"),
     ("期間＋に＋回数", "times per (period)", "一週間に 二回 温泉に 入ります。", "I go in the hot spring twice a week.", "(period)に(frequency)"),
     ("〜がほしい（ふつうの形）", "want (plain)", "新しい 靴が ほしい。", "I want new shoes.", "〜がほしい"),
@@ -176,6 +188,8 @@ GRAMMAR = [
     ("〜てすみません", "sorry for doing", "遅れて すみません。", "Sorry I'm late.", "〜てすみません"),
     ("尊敬語（いらっしゃる・お〜になる）", "respectful speech", "先生は もう お帰りになりました。", "The teacher has already gone home.", ""),
     ("謙譲語（参る・お〜する）", "humble speech", "お荷物を お持ちします。", "Let me carry your luggage.", ""),
+    ("〜ために（目的）", "in order to", "温泉に 入るために、この 町に 来ました。", "I came to this town to go in the hot spring.", ""),
+    ("〜と言っていました（伝言）", "said that (passing on a message)", "きつねさんが、たぬきさんは あした 来ると 言っていました。", "Kitsune said Tanuki would come tomorrow.", ""),
 ]
 
 
@@ -197,8 +211,15 @@ def main():
             tier, note = "know", ""
         else:
             tier, note = "use", ""
-        words.append({"written": written, "reading": read, "pos": r["pos"], "meaning_en": r["meaning_en"],
-                      "tier": tier, "source": "jlpt4", "note": note, "jmdict_seq": r["jmdict_seq"]})
+        word = {"written": written, "reading": read, "pos": r["pos"], "meaning_en": r["meaning_en"],
+                "tier": tier, "source": "jlpt4", "note": note, "jmdict_seq": r["jmdict_seq"]}
+        word.update(OVERRIDE.get(written, {}))
+        words.append(word)
+    for written in OVERRIDE:
+        if sum(1 for w in words if w["written"] == written) != 1:
+            sys.exit(f"OVERRIDE {written}: not exactly one row")
+    if any(w["written"] == "叱る" and (w["pos"] != "verb" or w["jmdict_seq"]) for w in words):
+        sys.exit("叱る must be a verb with no dictionary number until it is checked")
     for i, w in enumerate(words, FIRST_WORD):
         w["id"] = f"V{i:04d}"
 

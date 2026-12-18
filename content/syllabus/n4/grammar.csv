@@ -52,11 +52,11 @@ G150,〜のような N／〜のように,like (a),雪のように 白い 花,a f
 G151,〜がる,(someone else) seems to want / feel,妹が 猫を ほしがっています。,My sister wants a cat.,wikibooks:〜がる
 G152,〜やすい／〜にくい,easy / hard to do,この 道は 歩きやすいです。,This road is easy to walk on.,wikibooks:〜やすい|〜にくい
 G153,〜かた（〜方）,how to do,この 字の 書き方を 教えてください。,Please teach me how to write this character.,added
-G154,〜という N,an N called,「かっぱ淵」という 村を 知っていますか。,Do you know a village called Kappa's Pond?,wikibooks:〜という〜
+G154,〜という N,an N called,「かっぱ淵」という 町を 知っていますか。,Do you know a town called Kappa's Pond?,wikibooks:〜という〜
 G155,〜か（どうか）,whether,あした 来るか どうか わかりません。,I don't know whether they'll come tomorrow.,wikibooks:〜かどうか
-G156,疑問詞＋か（文の中の質問）,embedded questions,駅は どこか 教えてください。,Please tell me where the station is.,added
+G156,疑問詞＋か（文の中の質問）,embedded questions,駅が どこに あるか 教えてください。,Please tell me where the station is.,added
 G157,〜こと／〜の（名詞にする）,turning a verb into a noun,趣味は 写真を 撮ることです。,My hobby is taking photos.,added
-G158,〜しかない,only (with a negative),お金が 百円しか ありません。,I only have 100 yen.,wikibooks:しかない
+G158,〜しか…ない（限定）,only (with a negative),お金が 百円しか ありません。,I only have 100 yen.,wikibooks:しかない
 G159,数＋も,as many as,三時間も 待ちました。,I waited as long as three hours.,wikibooks:Number+も
 G160,期間＋に＋回数,times per (period),一週間に 二回 温泉に 入ります。,I go in the hot spring twice a week.,wikibooks:(period)に(frequency)
 G161,〜がほしい（ふつうの形）,want (plain),新しい 靴が ほしい。,I want new shoes.,wikibooks:〜がほしい
@@ -65,3 +65,5 @@ G163,使役（〜させる）,make / let (someone) do,子供に 野菜を 食べ
 G164,〜てすみません,sorry for doing,遅れて すみません。,Sorry I'm late.,wikibooks:〜てすみません
 G165,尊敬語（いらっしゃる・お〜になる）,respectful speech,先生は もう お帰りになりました。,The teacher has already gone home.,added
 G166,謙譲語（参る・お〜する）,humble speech,お荷物を お持ちします。,Let me carry your luggage.,added
+G167,〜ために（目的）,in order to,温泉に 入るために、この 町に 来ました。,I came to this town to go in the hot spring.,added
+G168,〜と言っていました（伝言）,said that (passing on a message),きつねさんが、たぬきさんは あした 来ると 言っていました。,Kitsune said Tanuki would come tomorrow.,added

@@ -10,14 +10,16 @@ Claude Code と Codex に作る 4 つのプロジェクトの「指示」と「�
 
 ## 設定に貼る文（4 つ共通）
 
-`<名前>` を `nihongo-app`・`nihongo-content`・`nihongo-assets`・`nihongo-review` に置き換えて、プロジェクトの指示（カスタム指示）の欄に貼ります。
+4 つのプロジェクトの指示（カスタム指示）の欄に、**同じ文をそのまま**貼ります。自分がどの担当かは、プロジェクトとチャットの名前に書いた役割名（`nihongo-app`・`nihongo-content`・`nihongo-assets`・`nihongo-review`）でわかります。
 
 ```text
-あなたは nihongo-school（GitHub の s1300105/nihongo-school）の <名前> です。ユーザーとは日本語でやり取りしてください。
+あなたは nihongo-school（GitHub の s1300105/nihongo-school）を分担して作る 4 つの担当のひとつです。ユーザーとは日本語でやり取りしてください。
+
+自分がどの担当かは、このプロジェクトとチャットの名前に書かれた役割名（nihongo-app・nihongo-content・nihongo-assets・nihongo-review）でわかります。
 
 作業を始める前に、毎回、main の最新（git fetch してから）の次の 2 つを読み、そこに書かれた指示に従ってください。
 1. AGENTS.md（全員が守る決まり。とくに 2 節の分担と 3 節の依頼の決まり）
-2. docs/AIプロジェクトの設定.md の「<名前> の指示」の節（あなたへの指示）
+2. docs/AIプロジェクトの設定.md の、自分の役割名の節（あなたへの指示）
 
 指示はリポジトリで伝えます。この欄の文とリポジトリの指示が食い違うときは、リポジトリに従ってください。
 ```

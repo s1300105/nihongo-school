@@ -8,6 +8,7 @@
  * the detector does not know is not checked.
  */
 import type { Analysis, Token } from "@/lib/levels/analyze";
+import { detectN4Grammar } from "./grammar-n4";
 import { toHiragana } from "@/lib/levels/analyze";
 
 export type SyllabusItem = {
@@ -359,7 +360,7 @@ function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabu
 /** Grammar hits outside set phrases (ありがとうございます is a word, not 〜ます). */
 function grammarHits(text: string, tokens: Token[], spans: Span[]): GrammarHit[] {
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
-  return detectGrammar(tokens).filter((h) => {
+  return [...detectGrammar(tokens), ...detectN4Grammar(tokens)].filter((h) => {
     const last = Math.min(tokens.length - 1, h.index + h.length - 1);
     const [start, end] = [tokOffsets[h.index][0], tokOffsets[last][1]];
     // only a form buried inside a longer written word (the ませ of いらっしゃいませ), not the word itself (高い)

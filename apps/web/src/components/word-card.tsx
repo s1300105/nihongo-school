@@ -4,7 +4,7 @@ import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Vo
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useGate, useShow, useShowMixed } from "@/components/play/script";
 import { speak, speakWord } from "@/components/play/sound";
-import { romajiOf } from "@/lib/lesson/script";
+import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
 import { type GlossEntry, glossSegments, wordForms } from "@/lib/glossary";
 
@@ -216,6 +216,16 @@ export function Glossed({ text, className = "", mark }: { text: string; classNam
   const at = mark ? text.indexOf(mark) : -1;
   if (gate) {
     if (at < 0) return <span className={className}>{show(text)}</span>;
+    // (the whole sentence's reading, cut at the word: its spaces and stops stay — konnichiwa. yoroshiku …)
+    const cutAt = gateMarked(text, at, mark!, gate);
+    if (cutAt)
+      return (
+        <span className={className}>
+          {cutAt.before}
+          <span className={MARK}>{cutAt.mark}</span>
+          {cutAt.after}
+        </span>
+      );
     return (
       <span className={className}>
         {mixed(text.slice(0, at))}

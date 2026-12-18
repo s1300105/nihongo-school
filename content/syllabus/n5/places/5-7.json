@@ -1,0 +1,117 @@
+{
+  "words": {
+    "わかる": ["to understand", "この言葉がわかりますか。", "Do you understand this word?"],
+    "言葉": ["word; language", "この言葉の意味は何ですか。", "What does this word mean?"],
+    "意味": ["meaning", "意味がわかりません。", "I don't understand the meaning."],
+    "質問": ["question (that you ask someone)", "質問があります。", "I have a question."],
+    "問題": ["problem; question (on a test), riddle", "この問題は難しいです。", "This riddle is difficult."],
+    "少し": ["a little, a bit", "日本語が少しわかります。", "I understand a little Japanese."],
+    "ゆっくり": ["slowly", "ゆっくりおねがいします。", "Slowly, please."],
+    "もう一度": ["once more, again", "もう一度おねがいします。", "Once more, please."],
+    "答える": ["to answer", "その質問に答えます。", "I'll answer that question."],
+    "テスト": ["test", "明日、テストがあります。", "There's a test tomorrow."]
+  },
+  "grammar": {
+    "G38": {
+      "explain": "わかります means “understand”. What you understand takes が, not を: 日本語がわかります (I understand Japanese). Not: わかりません. When you have just got it: わかりました (I see, I've got it).",
+      "examples": [["この言葉がわかりますか。", "Do you understand this word?"], ["意味がわかりません。", "I don't understand the meaning."]]
+    },
+    "G83": {
+      "explain": "Before a verb, an い-adjective changes its last い to く and says how you do it: 大きい → 大きく書きます (write it big), やさしい → やさしく言います (say it simply). Some words already work this way as they are: ゆっくり話します (speak slowly).",
+      "examples": [["大きく書きます。", "I'll write it big."], ["やさしく言いましょうか。", "Shall I say it simply?"]]
+    }
+  },
+  "sentences": [
+    ["この言葉がわかりますか。", "Do you understand this word?"],
+    ["はい、わかります。", "Yes, I understand."],
+    ["日本語が少しわかります。", "I understand a little Japanese."],
+    ["英語がわかりますか。", "Do you understand English?"],
+    ["たぬきさんの話はよくわかりません。", "I don't really understand what Tanuki is saying."],
+    ["この言葉の意味は何ですか。", "What does this word mean?"],
+    ["日本の言葉は難しいです。", "Japanese words are difficult."],
+    ["新しい言葉を習いました。", "I learned a new word."],
+    ["提灯さんの言葉はやさしいです。", "Chochin uses simple words."],
+    ["意味がわかりません。", "I don't understand the meaning."],
+    ["「祭り」の意味は何ですか。", "What does 祭り mean?"],
+    ["辞書で意味を見ます。", "I look up the meaning in a dictionary."],
+    ["質問があります。", "I have a question."],
+    ["質問はありますか。", "Do you have any questions?"],
+    ["その質問に答えます。", "I'll answer that question."],
+    ["きつねさんの質問は難しかったです。", "Kitsune's question was difficult."],
+    ["この問題は難しいです。", "This riddle is difficult."],
+    ["問題を読みます。", "I'll read the riddle."],
+    ["問題は三つあります。", "There are three riddles."],
+    ["この問題がわかりますか。", "Can you work out this riddle?"],
+    ["夜は少し涼しいですね。", "It's a little cool at night, isn't it?"],
+    ["漢字は少し難しいです。", "Kanji is a little difficult."],
+    ["お茶を少しください。", "A little tea, please.", ["お茶を少しおねがいします。"]],
+    ["ゆっくりおねがいします。", "Slowly, please."],
+    ["ゆっくり話します。", "I'll speak slowly."],
+    ["ゆっくり歩きましょう。", "Let's walk slowly."],
+    ["提灯さんはゆっくり読みました。", "Chochin read it slowly."],
+    ["もう一度おねがいします。", "Once more, please."],
+    ["もう一度言います。", "I'll say it again."],
+    ["もう一度読みましょうか。", "Shall I read it once more?"],
+    ["かっぱさんが答えました。", "Kappa answered."],
+    ["明日、テストがあります。", "There's a test tomorrow."],
+    ["テストは難しかったです。", "The test was difficult."],
+    ["大きく書きます。", "I'll write it big."],
+    ["やさしく言いましょうか。", "Shall I say it simply?"],
+    ["漢字を小さく書きました。", "I wrote the kanji small."],
+    ["短く話します。", "I'll keep it short."],
+    ["たぬきさんは安く売ります。", "Tanuki sells things cheap."],
+    ["問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],
+    ["わかりました。雪ですね！", "I've got it. It's snow, right?"]
+  ],
+  "dialogue": [
+    ["chochin", "問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],
+    ["you", "すみません、もう一度ゆっくりおねがいします。", "Sorry, once more, slowly, please."],
+    ["chochin", "はい。冬に、ふります。白いです。", "OK. It falls... in winter. It's white."],
+    ["you", "わかりました。雪ですね！", "I've got it. It's snow, right?"],
+    ["chochin", "はい、そうです！日本語が上手ですね。", "Yes, that's right! Your Japanese is good."],
+    ["kappa", "私はわかりませんでした。問題は難しいですね。", "I didn't get it. The riddles are hard, aren't they?"]
+  ],
+  "questions": [
+    ["What is the answer to the riddle?", "Snow", "Rain", "Fireworks"],
+    ["What do you ask Chochin to do?", "Say it again, slowly", "Write it big", "Give the answer"],
+    ["Did Kappa get the answer?", "No, he didn't", "Yes, he got it first", "He didn't hear the riddle"]
+  ],
+  "homework": [
+    ["日本語[を]少しわかります。", "が", "に", "I understand a little Japanese.", "With わかる, what you understand takes が: 日本語がわかります."],
+    ["[ゆっくりに]話します。", "ゆっくり", "ゆっくりな", "I'll speak slowly.", "ゆっくり already means “slowly”: put it before the verb as it is, with no に."],
+    ["大き[い]書きます。", "く", "な", "I'll write it big.", "Before a verb, an い-adjective changes its い to く: 大きく書きます."],
+    ["質問[を]答えます。", "に", "が", "I'll answer the question.", "答える takes に for what you answer: 質問に答えます."]
+  ],
+  "translate": [
+    ["I understand a little English.", "英語が[よく]わかります。", "少し", "あまり", "The teacher wrote “a little”, so it is 少し; よく means well."],
+    ["Once more, please.", "[ゆっくり]おねがいします。", "もう一度", "少し", "The teacher wrote “once more”, so it is もう一度; ゆっくり means slowly."],
+    ["I don't understand this word.", "この言葉が[わかります]。", "わかりません", "わかりました", "The teacher wrote “don't understand”, so it is わかりません."],
+    ["I'll write it small.", "[大きく]書きます。", "小さく", "小さい", "The teacher wrote “small”, so it is 小さく; 大きく means big. Before a verb, 小さい becomes 小さく."]
+  ],
+  "essay": [
+    {"title": "Kappa's test", "lines": [
+      ["今日、テストがありました。", "Today there was a test."],
+      ["問題は五つでした。", "There were five questions."],
+      ["三つはわかりました。", "I understood three."],
+      ["二つは[わかりました]。", "わかりませんでした", "わかります", "I didn't understand two.", "Kappa understood three of the five, so the other two he didn't: わかりませんでした."]
+    ]},
+    {"title": "The riddle was easy", "lines": [
+      ["提灯さんの問題を読みました。", "I read Chochin's riddle."],
+      ["問題はとても[難しかった]です。", "やさしかった", "重かった", "The riddle was very easy.", "The title says the riddle was easy, so it is やさしかったです; 難しかった means it was difficult."],
+      ["私は答えました。", "I answered it."]
+    ]}
+  ],
+  "meet": {
+    "who": "chochin",
+    "about": "Chochin bursts out of a dark lantern by the path, talking very fast.",
+    "lines": [
+      ["chochin", "こんばんは！花火は八時からです！神社の後ろの道をまっすぐ行きます！", "Good evening! The fireworks start at 8:00! You go straight along the road behind the shrine!"],
+      ["you", "すみません、もう一度ゆっくりおねがいします。", "Ask Chochin to say it again, slowly.", ["もう一度ゆっくりおねがいします。"], ["わかりました。ありがとうございます。", "すみません、英語でおねがいします。"]],
+      ["chochin", "はい。花火は、八時から、です。神社の、後ろの、道を、まっすぐ、行きます。", "OK. The fireworks... start at 8:00. Go straight... along the road... behind the shrine."],
+      ["you", "わかりました。神社の後ろですね。", "Say you've got it and check: behind the shrine?", ["神社の後ろですね。", "わかりました。神社の後ろの道ですね。"], ["わかりました。神社の前ですね。", "わかりました。橋の後ろですね。"]],
+      ["chochin", "はい、そうです！今、何時ですか。", "Yes, that's right! What time is it now?"],
+      ["you", "七時半です。", "Say it's 7:30.", ["今、七時半です。"], ["八時半です。", "七時です。"]],
+      ["chochin", "八時に会いましょう！", "See you at 8:00!"]
+    ]
+  }
+}

@@ -1918,5 +1918,616 @@
         "To ask why, use どうして or なぜ; 何 asks what."
       ]
     ]
+  },
+  "G32": {
+    "form": [
+      "い-adjective without its last い ＋ くないです",
+      "寒い → 寒くないです"
+    ],
+    "points": [
+      "To say an い-adjective is not so, drop the last い and add くないです: 寒い → 寒くないです (it isn't cold), 高い → 高くないです (it isn't expensive).",
+      "じゃないです is for nouns: 雨じゃないです. Don't put it after an い-adjective: not 寒いじゃないです.",
+      "You may also hear 寒くありません. It means the same, a little more formal."
+    ],
+    "examples": [
+      [
+        "夜は寒くないです。",
+        "It isn't cold at night.",
+        ""
+      ],
+      [
+        "このカレーは辛くないです。",
+        "This curry isn't spicy.",
+        ""
+      ],
+      [
+        "駅は遠くないです。",
+        "The station isn't far.",
+        ""
+      ],
+      [
+        "いいえ、寒くないです。",
+        "No, I'm not cold.",
+        "answering 寒いですか"
+      ],
+      [
+        "今日の夜は暑くないです。",
+        "It isn't hot this evening.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "夜は寒いじゃないです。",
+        "夜は寒くないです。",
+        "寒い is an い-adjective: change い to くない. じゃないです is for nouns."
+      ],
+      [
+        "夜は寒いくないです。",
+        "夜は寒くないです。",
+        "Drop the last い first: 寒い → 寒 → 寒くない."
+      ]
+    ]
+  },
+  "G33": {
+    "form": [
+      "い-adjective without its last い ＋ かったです",
+      "暑い → 暑かったです",
+      "Not, in the past: 暑くなかったです"
+    ],
+    "points": [
+      "For the past, drop the last い and add かったです: 暑い → 暑かったです (it was hot), 大きい → 大きかったです (it was big).",
+      "End with です, not でした: かった already says the past. Not 暑かったでした.",
+      "でした is for nouns: 雨でした (it was rainy). Not 暑いでした.",
+      "Not, in the past: drop い and add くなかったです: 寒くなかったです (it wasn't cold)."
+    ],
+    "examples": [
+      [
+        "今日の昼は暑かったです。",
+        "It was hot in the daytime today.",
+        ""
+      ],
+      [
+        "花火は大きかったです。",
+        "The fireworks were big.",
+        ""
+      ],
+      [
+        "おととしの冬は暖かかったです。",
+        "The winter before last was warm.",
+        ""
+      ],
+      [
+        "祭りのお菓子はおいしかったです。",
+        "The festival sweets were delicious.",
+        ""
+      ],
+      [
+        "昨日の夜は寒くなかったです。",
+        "It wasn't cold last night.",
+        "not, in the past"
+      ]
+    ],
+    "mistakes": [
+      [
+        "昨日は暑いでした。",
+        "昨日は暑かったです。",
+        "暑い is an い-adjective: its past is 暑かったです. でした is for nouns."
+      ],
+      [
+        "花火は大きかったでした。",
+        "花火は大きかったです。",
+        "かった already says the past, so end with です."
+      ]
+    ]
+  },
+  "G34": {
+    "form": [
+      "な-adjective ＋ です",
+      "な-adjective ＋ な ＋ Noun"
+    ],
+    "points": [
+      "静か, 賑やか, きれい and 有名 are な-adjectives. With です they work like nouns: 静かです (it's quiet).",
+      "Before a noun they take な: 静かな町 (a quiet town), 賑やかな祭り (a lively festival).",
+      "No な before です: 有名です, not 有名なです.",
+      "きれい ends in い, but it is a な-adjective: きれいな花, not きれい花."
+    ],
+    "examples": [
+      [
+        "静かな町です。",
+        "It's a quiet town.",
+        ""
+      ],
+      [
+        "この祭りは有名です。",
+        "This festival is famous.",
+        ""
+      ],
+      [
+        "賑やかな祭りが好きです。",
+        "I like lively festivals.",
+        ""
+      ],
+      [
+        "きれいな花ですね。",
+        "What a pretty flower.",
+        "きれい takes な"
+      ],
+      [
+        "提灯がきれいですね。",
+        "The lanterns are pretty, aren't they?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "静かの町です。",
+        "静かな町です。",
+        "Before a noun, a な-adjective takes な, not の."
+      ],
+      [
+        "この祭りは有名なです。",
+        "この祭りは有名です。",
+        "な comes only before a noun; before です there is none."
+      ]
+    ]
+  },
+  "G35": {
+    "form": [
+      "な-adjective ＋ じゃないです (is not)",
+      "な-adjective ＋ でした (was)",
+      "な-adjective ＋ じゃなかったです (was not)"
+    ],
+    "points": [
+      "A な-adjective changes like a noun: 静かじゃないです, 静かでした, 静かじゃなかったです, just like 雨じゃないです and 雨でした.",
+      "Never くない or かった: those are for い-adjectives. Not 静かくないです, not 静かかったです.",
+      "きれい looks like an い-adjective, but it is not: きれいじゃないです, きれいでした."
+    ],
+    "examples": [
+      [
+        "道は賑やかじゃないです。",
+        "The street isn't lively.",
+        ""
+      ],
+      [
+        "昨日の夜は静かでした。",
+        "It was quiet last night.",
+        ""
+      ],
+      [
+        "昨日の夜は賑やかじゃなかったです。",
+        "Last night wasn't lively.",
+        ""
+      ],
+      [
+        "提灯さんは元気じゃないです。",
+        "Chochin isn't in good spirits.",
+        ""
+      ],
+      [
+        "花火はきれいでした。",
+        "The fireworks were beautiful.",
+        "きれい: でした"
+      ]
+    ],
+    "mistakes": [
+      [
+        "道は賑やかくないです。",
+        "道は賑やかじゃないです。",
+        "賑やか is a な-adjective: “not” is じゃないです."
+      ],
+      [
+        "昨日の夜は静かかったです。",
+        "昨日の夜は静かでした。",
+        "The past of a な-adjective is でした."
+      ],
+      [
+        "この道はきれいくないです。",
+        "この道はきれいじゃないです。",
+        "きれい is a な-adjective, though it ends in い."
+      ]
+    ]
+  },
+  "G39": {
+    "form": [
+      "とても ＋ adjective",
+      "あまり ＋ “not” form (〜くないです／〜じゃないです)"
+    ],
+    "points": [
+      "とても means “very”. Put it right before the adjective: とても重いです (it's very heavy).",
+      "あまり means “not very”, and it needs a “not” form after it: あまり高くないです (it's not very expensive), あまり賑やかじゃないです.",
+      "Not あまり高いです, and not とても高くないです: あまり goes with “not”, とても without it."
+    ],
+    "examples": [
+      [
+        "この箱はとても重いです。",
+        "This box is very heavy.",
+        ""
+      ],
+      [
+        "日本語はとても難しいです。",
+        "Japanese is very difficult.",
+        ""
+      ],
+      [
+        "このカレーはあまり辛くないです。",
+        "This curry isn't very spicy.",
+        ""
+      ],
+      [
+        "祭りはあまり賑やかじゃないです。",
+        "The festival isn't very lively.",
+        "な-adjective"
+      ],
+      [
+        "あまり高くないですよ。",
+        "It's not very expensive, you know.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "あまり高いです。",
+        "あまり高くないです。",
+        "あまり needs a “not” form after it."
+      ],
+      [
+        "とても高くないです。",
+        "あまり高くないです。",
+        "For “not very”, use あまり."
+      ]
+    ]
+  },
+  "G37": {
+    "form": [
+      "Person ＋ は ＋ skill ＋ が ＋ 上手です／下手です"
+    ],
+    "points": [
+      "The skill takes が, not を: 歌が上手です (is good at singing), 歌が下手です (is bad at singing).",
+      "No な before です: 上手です, not 上手なです.",
+      "上手 is praise, for other people. About yourself, say 下手です or 上手じゃないです: 上手です about yourself sounds like boasting."
+    ],
+    "examples": [
+      [
+        "提灯さんは歌が上手です。",
+        "Chochin is good at singing.",
+        ""
+      ],
+      [
+        "私は歌が下手です。",
+        "I'm bad at singing.",
+        ""
+      ],
+      [
+        "かっぱさんは歌が上手ですね。",
+        "Kappa, you're good at singing!",
+        "praising"
+      ],
+      [
+        "友達は日本語が上手です。",
+        "My friend is good at Japanese.",
+        ""
+      ],
+      [
+        "私は歌が上手じゃないです。",
+        "I'm not good at singing.",
+        "about yourself"
+      ]
+    ],
+    "mistakes": [
+      [
+        "提灯さんは歌を上手です。",
+        "提灯さんは歌が上手です。",
+        "The skill takes が, not を."
+      ],
+      [
+        "歌が上手なです。",
+        "歌が上手です。",
+        "No な before です."
+      ]
+    ]
+  },
+  "G38": {
+    "form": [
+      "Thing ＋ が ＋ わかります",
+      "わかりません (don't understand)",
+      "わかりました (I see, I've got it)"
+    ],
+    "points": [
+      "What you understand takes が, not を: 日本語がわかります (I understand Japanese).",
+      "Not: わかりません. To ask: この言葉がわかりますか.",
+      "わかりました means “I've got it” or “I see”, said the moment you understand."
+    ],
+    "examples": [
+      [
+        "この言葉がわかりますか。",
+        "Do you understand this word?",
+        ""
+      ],
+      [
+        "意味がわかりません。",
+        "I don't understand the meaning.",
+        ""
+      ],
+      [
+        "英語がわかりますか。",
+        "Do you understand English?",
+        ""
+      ],
+      [
+        "はい、わかります。",
+        "Yes, I understand.",
+        ""
+      ],
+      [
+        "わかりました。雪ですね！",
+        "I've got it. It's snow, right?",
+        "わかりました: got it"
+      ]
+    ],
+    "mistakes": [
+      [
+        "日本語をわかります。",
+        "日本語がわかります。",
+        "With わかる, what you understand takes が."
+      ],
+      [
+        "意味がわかるません。",
+        "意味がわかりません。",
+        "わかる is a う-verb: る becomes り before ません."
+      ]
+    ]
+  },
+  "G83": {
+    "form": [
+      "い-adjective without its last い ＋ く ＋ verb"
+    ],
+    "points": [
+      "Before a verb, an い-adjective says how you do it: change い to く. 大きい → 大きく書きます (write it big).",
+      "More: やさしく言います (say it simply), 短く話します (keep it short), 安く売ります (sell it cheap).",
+      "ゆっくり is already a word for “how”: put it before the verb as it is, with no に: ゆっくり話します."
+    ],
+    "examples": [
+      [
+        "大きく書きます。",
+        "I'll write it big.",
+        ""
+      ],
+      [
+        "漢字を小さく書きました。",
+        "I wrote the kanji small.",
+        ""
+      ],
+      [
+        "やさしく言いましょうか。",
+        "Shall I say it simply?",
+        ""
+      ],
+      [
+        "短く話します。",
+        "I'll keep it short.",
+        ""
+      ],
+      [
+        "たぬきさんは安く売ります。",
+        "Tanuki sells things cheap.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "大きい書きます。",
+        "大きく書きます。",
+        "Before a verb, change い to く."
+      ],
+      [
+        "ゆっくりに話します。",
+        "ゆっくり話します。",
+        "ゆっくり goes before the verb as it is."
+      ]
+    ]
+  },
+  "G68": {
+    "form": [
+      "A ＋ より ＋ B ＋ の ＋ ほう ＋ が ＋ adjective",
+      "B ＋ は ＋ A ＋ より ＋ adjective"
+    ],
+    "points": [
+      "より means “than”, and it goes after the thing that is less: 夏より冬のほうが寒いです (winter is colder than summer).",
+      "Bのほうが marks the one that is more: ほう means “side”, so “winter's side is cold”.",
+      "Another way to say it: 冬は夏より寒いです.",
+      "The adjective doesn't change: 寒いです. Japanese has no “-er” ending."
+    ],
+    "examples": [
+      [
+        "夏より冬のほうが寒いです。",
+        "Winter is colder than summer.",
+        ""
+      ],
+      [
+        "春より秋のほうが好きです。",
+        "I like autumn better than spring.",
+        ""
+      ],
+      [
+        "バスより電車のほうが便利です。",
+        "The train is more convenient than the bus.",
+        ""
+      ],
+      [
+        "提灯さんは私より歌が上手です。",
+        "Chochin sings better than I do.",
+        "B は A より"
+      ],
+      [
+        "赤い花火より青い花火のほうがきれいです。",
+        "The blue fireworks are prettier than the red ones.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "夏から冬のほうが寒いです。",
+        "夏より冬のほうが寒いです。",
+        "“Than” is より; から means “from”."
+      ],
+      [
+        "春より秋のほうを好きです。",
+        "春より秋のほうが好きです。",
+        "With 好き, use が."
+      ]
+    ]
+  },
+  "G69": {
+    "form": [
+      "Group ＋ の中で ＋ X ＋ が ＋ いちばん ＋ adjective",
+      "Group ＋ の中で ＋ 何／どれ／誰／どこ ＋ が ＋ いちばん ＋ adjective ＋ ですか"
+    ],
+    "points": [
+      "いちばん means “most” or “best”: いちばん好きです (I like it best), いちばん安いです (it's the cheapest).",
+      "の中で says the group: 花火の中で (of all the fireworks), 飲み物の中で (of all drinks).",
+      "Ask with 何, どれ, 誰 or どこ, and give them が: 何がいちばん好きですか. Not 何は."
+    ],
+    "examples": [
+      [
+        "花火の中で何色がいちばん好きですか。",
+        "Of all the fireworks, what colour do you like best?",
+        ""
+      ],
+      [
+        "青がいちばん好きです。",
+        "I like blue best.",
+        ""
+      ],
+      [
+        "飲み物の中でお茶がいちばん好きです。",
+        "Of all drinks, I like green tea best.",
+        ""
+      ],
+      [
+        "誰がいちばん歌が上手ですか。",
+        "Who is the best singer?",
+        ""
+      ],
+      [
+        "たぬきさんの店がいちばん安いです。",
+        "Tanuki's stall is the cheapest.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "花火の中に何色がいちばん好きですか。",
+        "花火の中で何色がいちばん好きですか。",
+        "For “of all” a group, say の中で, with で."
+      ],
+      [
+        "何はいちばん好きですか。",
+        "何がいちばん好きですか。",
+        "A question word takes が, not は."
+      ]
+    ]
+  },
+  "G40": {
+    "form": [
+      "Reason (〜です／〜ます) ＋ から、 ＋ result",
+      "どうしてですか ― Reason ＋ から。"
+    ],
+    "points": [
+      "から after a sentence gives the reason: the reason first, then から, then the result. 人が来ましたから、提灯さんは元気です (people came, so Chochin is in good spirits).",
+      "Keep です or ます before から: 好きですから, 晴れですから, 来ましたから.",
+      "Answering どうして (why)? Give the reason with から and stop there: 花火がありますから.",
+      "After a time or a place, から means “from”: 九時から, 駅から."
+    ],
+    "examples": [
+      [
+        "人が来ましたから、提灯さんは元気です。",
+        "People came, so Chochin is in good spirits.",
+        ""
+      ],
+      [
+        "祭りは楽しいですから、毎年来ます。",
+        "The festival is fun, so I come every year.",
+        ""
+      ],
+      [
+        "明日は晴れですから、船に乗りましょう。",
+        "Tomorrow will be clear, so let's take the boat.",
+        ""
+      ],
+      [
+        "花火がありますから。",
+        "Because there are fireworks.",
+        "answering どうして"
+      ],
+      [
+        "提灯さんは雨が嫌いですから、晴れの夜が好きです。",
+        "Chochin hates rain, so Chochin loves clear nights.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "明日は晴れから、船に乗ります。",
+        "明日は晴れですから、船に乗ります。",
+        "After a noun, add です before から."
+      ],
+      [
+        "から人が来ました、提灯さんは元気です。",
+        "人が来ましたから、提灯さんは元気です。",
+        "から comes after the reason, not before it."
+      ]
+    ]
+  },
+  "G41": {
+    "form": [
+      "Sentence (〜です／〜ます) ＋ が、 ＋ sentence",
+      "Sentence。 でも、 sentence。"
+    ],
+    "points": [
+      "が after です or ます joins two sentences with “but”: 難しいですが、おもしろいです (it's difficult, but it's interesting).",
+      "でも also means “but”, and it starts a new sentence: 難しいです。でも、おもしろいです.",
+      "This が is not the が of 好き or あります: it comes after です or ます, and a comma follows it.",
+      "しかし means “however”. It is used more in writing than in talk."
+    ],
+    "examples": [
+      [
+        "日本語は難しいですが、おもしろいです。",
+        "Japanese is difficult, but it's interesting.",
+        ""
+      ],
+      [
+        "夜は涼しいですが、昼は暑いです。",
+        "It's cool at night, but hot in the daytime.",
+        ""
+      ],
+      [
+        "花火はきれいでしたが、少し短かったです。",
+        "The fireworks were beautiful but a little short.",
+        ""
+      ],
+      [
+        "日本語は難しいです。でも、楽しいです。",
+        "Japanese is difficult. But it's fun.",
+        "でも starts a sentence"
+      ],
+      [
+        "雨は嫌いですが、提灯さんも一緒に行きます。",
+        "Chochin hates rain, but Chochin is coming with us too.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "日本語は難しいですでも、おもしろいです。",
+        "日本語は難しいですが、おもしろいです。",
+        "Inside one sentence, “but” is が; でも starts a new sentence."
+      ],
+      [
+        "この店は高いが、おいしいです。",
+        "この店は高いですが、おいしいです。",
+        "In polite talk, keep です before が."
+      ]
+    ]
   }
 }

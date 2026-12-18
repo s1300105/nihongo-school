@@ -602,7 +602,7 @@ V0600,四日,よっか,noun,"four days,  fouth day of the month",use,jlpt5,,1307
 V0601,四つ,よっつ,numeric,four,use,jlpt5,,1307040
 V0602,呼ぶ,よぶ,verb,"to call out, to invite",know,jlpt5,,1266440
 V0603,読む,よむ,verb,to read,use,jlpt5,,1456360
-V0604,より,より,particle,Used for comparison.,use,jlpt5,,1013190
+V0604,より,より,particle,Used for comparison.,skip,jlpt5,比べる言い方は文法で教える（G68）,1013190
 V0605,よろしくおねがいします,よろしくおねがいします,expression,please treat me well; thank you in advance,use,jlpt5,,
 V0606,弱い,よわい,i-adjective,weak,know,jlpt5,,1324520
 V0607,来月,らいげつ,adverb,next month,use,jlpt5,,1547900

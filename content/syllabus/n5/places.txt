@@ -163,7 +163,7 @@ use: 静か 賑やか きれい 有名 便利 元気 大切 いろいろ
 know: 立派 丈夫
 grammar: G34 G35
 -- 5 | Mask stall | お面の屋台 | Say what something is not like
-use: 古い 広い 長い 短い 多い 少ない 難しい やさしい 重い 軽い
+use: 古い 広い 長い 短い 多い 少ない 難しい やさしい 重い 軽い とても あまり
 know: 狭い 厚い 薄い 太い 細い 丸い
 grammar: G39
 -- 6 | Drum stage | 太鼓の舞台 | Say what someone is good or bad at
@@ -171,11 +171,11 @@ use: 上手 下手 歌 歌う 泳ぐ スポーツ 料理 テレビ
 know: ギター 弾く
 grammar: G37
 -- 7 | Riddle lanterns | 謎かけの灯籠 | Say how much you understand
-use: わかる 言葉 意味 質問 問題 少し とても あまり ゆっくり もう一度
+use: わかる 言葉 意味 質問 問題 少し ゆっくり もう一度
 know: 答える テスト
 grammar: G38 G83
 -- 8 | Fireworks hill | 花火の丘 | Compare two things and pick the best
-use: より いちばん 同じ 違う もっと 低い
+use: いちばん 同じ 違う もっと 低い
 grammar: G68 G69
 -- 9 | Festival's end | 祭りの終わり | Give reasons and say but
 use: 楽しい おもしろい つまらない いい 悪い でも そして それから

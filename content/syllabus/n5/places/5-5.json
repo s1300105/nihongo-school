@@ -1,0 +1,117 @@
+{
+  "words": {
+    "古い": ["old (things, not people)", "この店は古いです。", "This stall is old."],
+    "広い": ["wide, spacious, big (a place)", "この道は広いですね。", "This street is wide, isn't it?"],
+    "長い": ["long", "この箸は長いです。", "These chopsticks are long."],
+    "短い": ["short (length, time)", "夏休みは短いです。", "The summer holidays are short."],
+    "多い": ["many, a lot", "有名な祭りは人が多いです。", "Famous festivals have a lot of people."],
+    "少ない": ["few, not many, little", "今日の祭りは人が少ないですね。", "There aren't many people at the festival today, are there?"],
+    "難しい": ["difficult", "漢字は難しいです。", "Kanji is difficult."],
+    "やさしい": ["easy, simple", "この本はやさしいです。", "This book is easy."],
+    "重い": ["heavy", "この箱は重いです。", "This box is heavy."],
+    "軽い": ["light (not heavy)", "この財布は軽いです。", "This wallet is light."],
+    "とても": ["very", "とても重いです。", "It's very heavy."],
+    "あまり": ["(not) very, (not) much — with a “not” form", "あまり高くないです。", "It's not very expensive."],
+    "狭い": ["narrow, cramped, small (a place)", "この店は狭いですね。", "This stall is cramped, isn't it?"],
+    "厚い": ["thick (paper, a book)", "厚い本ですね。", "What a thick book."],
+    "薄い": ["thin (paper, a plate)", "この紙は薄いです。", "This paper is thin."],
+    "太い": ["thick, fat (a pen, a stick)", "この鉛筆は太いです。", "This pencil is thick."],
+    "細い": ["thin, slender (a pen, a stick)", "この箸は細いです。", "These chopsticks are thin."],
+    "丸い": ["round", "提灯は丸いです。", "Lanterns are round."]
+  },
+  "grammar": {
+    "G39": {
+      "explain": "とても means “very”: とても重いです (it's very heavy). あまり means “not very”, and it goes with a “not” form: あまり高くないです (it's not very expensive). Don't put あまり with a plain adjective: not あまり高いです.",
+      "examples": [["この箱はとても重いです。", "This box is very heavy."], ["このカレーはあまり辛くないです。", "This curry isn't very spicy."]]
+    }
+  },
+  "sentences": [
+    ["この店は古いです。", "This stall is old."],
+    ["古い神社ですね。", "What an old shrine."],
+    ["この祭りは古いですか。", "Is this festival old?"],
+    ["はい、とても古いです。", "Yes, it's very old."],
+    ["この道は広いですね。", "This street is wide, isn't it?"],
+    ["神社は広いです。", "The shrine is spacious."],
+    ["あまり広くないです。", "It's not very spacious."],
+    ["この箸は長いです。", "These chopsticks are long."],
+    ["長い道ですね。", "What a long road."],
+    ["夏休みは長いですか。", "Are the summer holidays long?"],
+    ["夏休みは短いです。", "The summer holidays are short."],
+    ["いいえ、とても短いです。", "No, they're very short."],
+    ["この鉛筆は短いですね。", "This pencil is short, isn't it?"],
+    ["有名な祭りは人が多いです。", "Famous festivals have a lot of people."],
+    ["この町は店が多いですね。", "This town has a lot of shops, doesn't it?"],
+    ["おととしの祭りは人が多かったです。", "There were a lot of people at the festival the year before last."],
+    ["今日の祭りは人が少ないですね。", "There aren't many people at the festival today, are there?"],
+    ["村は店が少ないです。", "There aren't many shops in the village."],
+    ["昨日の祭りは人が少なかったです。", "There weren't many people at the festival yesterday."],
+    ["漢字は難しいです。", "Kanji is difficult."],
+    ["日本語はとても難しいです。", "Japanese is very difficult."],
+    ["英語は難しくないです。", "English isn't difficult."],
+    ["日本語はやさしいですか。", "Is Japanese easy?"],
+    ["この本はやさしいです。", "This book is easy."],
+    ["この漢字はやさしいですよ。", "This kanji is easy, you know."],
+    ["この箱は重いです。", "This box is heavy."],
+    ["とても重いです。", "It's very heavy."],
+    ["重いですか。", "Is it heavy?"],
+    ["この財布は軽いです。", "This wallet is light."],
+    ["このきつねはとても軽いですよ。", "This fox mask is very light, you know."],
+    ["カメラは軽いですか。", "Is the camera light?"],
+    ["花火はとてもきれいでした。", "The fireworks were very beautiful."],
+    ["かっぱさんはとても元気です。", "Kappa is very energetic."],
+    ["あまり高くないです。", "It's not very expensive."],
+    ["このカレーはあまり辛くないです。", "This curry isn't very spicy."],
+    ["今日の夜はあまり暑くないです。", "It's not very hot this evening."],
+    ["祭りはあまり賑やかじゃないです。", "The festival isn't very lively."],
+    ["この店は狭いですね。", "This stall is cramped, isn't it?"],
+    ["狭い道です。", "It's a narrow street."],
+    ["厚い本ですね。", "What a thick book."],
+    ["この紙は厚いです。", "This paper is thick."],
+    ["この紙は薄いです。", "This paper is thin."],
+    ["このお皿は薄いですね。", "This plate is thin, isn't it?"],
+    ["この鉛筆は太いです。", "This pencil is thick."],
+    ["このボールペンは太いですね。", "This ballpoint pen is thick, isn't it?"],
+    ["この箸は細いです。", "These chopsticks are thin."],
+    ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
+    ["提灯は丸いです。", "Lanterns are round."],
+    ["丸いお皿ですね。", "What a round plate."]
+  ],
+  "dialogue": [
+    ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks, you know."],
+    ["kappa", "かっぱは私ですね！", "The kappa one is me!"],
+    ["you", "このきつねはいくらですか。", "How much is this fox mask?"],
+    ["tanuki", "千円です。あまり高くないですよ。とても軽いです。", "It's 1,000 yen. It's not very expensive, you know. It's very light."],
+    ["you", "このきつねをください。", "This fox mask, please."],
+    ["tanuki", "ありがとうございます！", "Thank you!"]
+  ],
+  "questions": [
+    ["What does Tanuki sell?", "Masks", "Lanterns", "Sweets"],
+    ["How much is the fox mask?", "1,000 yen", "100 yen", "10,000 yen"],
+    ["What does Tanuki say about the fox mask?", "It's very light and not very expensive", "It's very heavy and expensive", "It's old and cheap"]
+  ],
+  "homework": [
+    ["あまり[高い]です。", "高くない", "高かった", "It's not very expensive.", "あまり goes with a “not” form: あまり高くないです (not very expensive)."],
+    ["このきつねは[とても]高くないです。", "あまり", "よく", "This fox mask isn't very expensive.", "With a “not” form, use あまり: あまり高くないです. とても (very) goes with a plain adjective: とても高いです."],
+    ["古い[な]店です。", "", "の", "It's an old stall.", "古い is an い-adjective: it goes straight before the noun, with no な: 古い店."],
+    ["今日の祭りは人[を]少ないです。", "が", "に", "There aren't many people at the festival today.", "With 多い and 少ない, what there is a lot of or not much of takes が: 人が少ないです."]
+  ],
+  "translate": [
+    ["This box is heavy.", "この箱は[軽い]です。", "重い", "厚い", "The teacher wrote “heavy”, so it is 重い; 軽い means light."],
+    ["This curry isn't very spicy.", "このカレーはあまり[甘く]ないです。", "辛く", "高く", "The teacher wrote “spicy”, so it is 辛くない; 甘くない means not sweet."],
+    ["This kanji is easy.", "この漢字は[難しい]です。", "やさしい", "軽い", "The teacher wrote “easy”, so it is やさしい; 難しい means difficult."],
+    ["This street is wide.", "この道は[狭い]です。", "広い", "長い", "The teacher wrote “wide”, so it is 広い; 狭い means narrow."]
+  ],
+  "essay": [
+    {"title": "A heavy box", "lines": [
+      ["たぬきさんの箱を持ちました。", "I carried Tanuki's box."],
+      ["箱はとても[軽かった]です。", "重かった", "厚かった", "The box was very heavy.", "The title says the box was heavy, so it is 重かったです; 軽かった means it was light."],
+      ["お皿が十枚ありました。", "There were ten plates in it."]
+    ]},
+    {"title": "Not many people", "lines": [
+      ["今日、祭りに行きました。", "Today I went to the festival."],
+      ["人は[多かった]です。", "少なかった", "多い", "There weren't many people.", "The title says there were not many people, so it is 少なかったです."],
+      ["道は静かでした。", "The street was quiet."],
+      ["提灯さんは元気じゃなかったです。", "Chochin wasn't in good spirits."]
+    ]}
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "words": {
+    "上手": ["good at, skilful", "提灯さんは歌が上手です。", "Chochin is good at singing."],
+    "下手": ["bad at, unskilful", "私は歌が下手です。", "I'm bad at singing."],
+    "歌": ["song; singing", "日本の歌が好きです。", "I like Japanese songs."],
+    "歌う": ["to sing", "一緒に歌いましょう。", "Let's sing together."],
+    "泳ぐ": ["to swim", "かっぱさんはよく泳ぎます。", "Kappa often swims."],
+    "スポーツ": ["sport, sports", "スポーツが好きですか。", "Do you like sports?"],
+    "料理": ["cooking; food, a dish", "たぬきさんは料理が上手です。", "Tanuki is a good cook."],
+    "テレビ": ["television, TV", "毎晩テレビを見ます。", "I watch TV every night."],
+    "ギター": ["guitar", "友達はギターが上手です。", "My friend is good at the guitar."],
+    "弾く": ["to play (the guitar, the piano)", "ギターを弾きます。", "I play the guitar."]
+  },
+  "grammar": {
+    "G37": {
+      "explain": "To say someone is good at something, the skill takes が: 歌が上手です (is good at singing). Bad at: 歌が下手です. 上手 is for praising others; about yourself, say 下手です or 上手じゃないです.",
+      "examples": [["かっぱさんは歌が上手ですね。", "Kappa, you're good at singing!"], ["私は歌が下手です。", "I'm bad at singing."]]
+    }
+  },
+  "sentences": [
+    ["提灯さんは歌が上手です。", "Chochin is good at singing."],
+    ["歌が上手ですね。", "You're good at singing!"],
+    ["たぬきさんは料理が上手です。", "Tanuki is a good cook."],
+    ["友達は日本語が上手です。", "My friend is good at Japanese."],
+    ["かっぱさんはスポーツが上手です。", "Kappa is good at sports."],
+    ["私は歌が下手です。", "I'm bad at singing."],
+    ["私は料理が下手です。", "I'm a bad cook."],
+    ["たぬきさんはスポーツが下手です。", "Tanuki is bad at sports."],
+    ["私はギターが下手です。", "I'm bad at the guitar."],
+    ["私は歌が上手じゃないです。", "I'm not good at singing."],
+    ["何が上手ですか。", "What are you good at?"],
+    ["かっぱさんは何が下手ですか。", "What is Kappa bad at?"],
+    ["日本の歌が好きです。", "I like Japanese songs."],
+    ["七時から歌があります。", "There's singing from 7:00."],
+    ["この歌は有名です。", "This song is famous."],
+    ["祭りの歌を習いました。", "I learned a festival song."],
+    ["一緒に歌いましょう。", "Let's sing together."],
+    ["何を歌いますか。", "What will you sing?"],
+    ["祭りの歌を歌います。", "I'll sing a festival song."],
+    ["昨日、友達と歌いました。", "I sang with my friend yesterday."],
+    ["かっぱさんはよく泳ぎます。", "Kappa often swims."],
+    ["海で泳ぎたいです。", "I want to swim in the sea."],
+    ["私は泳ぎません。", "I don't swim."],
+    ["夏休みに海で泳ぎました。", "I swam in the sea during the summer holidays."],
+    ["スポーツが好きですか。", "Do you like sports?"],
+    ["どのスポーツが好きですか。", "Which sport do you like?"],
+    ["テレビでスポーツを見ます。", "I watch sports on TV."],
+    ["日本の料理はおいしいです。", "Japanese food is delicious."],
+    ["晩ご飯の料理を作ります。", "I'll cook dinner."],
+    ["料理が好きですか。", "Do you like cooking?"],
+    ["毎晩テレビを見ます。", "I watch TV every night."],
+    ["テレビで祭りを見ました。", "I saw the festival on TV."],
+    ["かっぱさんはテレビが大好きです。", "Kappa loves TV."],
+    ["友達はギターが上手です。", "My friend is good at the guitar."],
+    ["ギターを弾きます。", "I play the guitar."],
+    ["提灯さんもギターを弾きますか。", "Do you play the guitar too, Chochin?"],
+    ["ギターを弾きましょう。", "Let's play the guitar."],
+    ["私はギターを弾きません。", "I don't play the guitar."],
+    ["提灯さんは歌がとても上手です。", "Chochin is very good at singing."],
+    ["かっぱさんの料理はあまりおいしくないです。", "Kappa's cooking isn't very tasty."]
+  ],
+  "dialogue": [
+    ["chochin", "七時から歌があります。一緒に歌いませんか。", "There's singing from 7:00. Won't you sing with me?"],
+    ["you", "私は歌が下手です。", "I'm bad at singing."],
+    ["kappa", "提灯さんは歌が上手ですよ。", "Chochin is good at singing, you know."],
+    ["chochin", "かっぱさんは何が上手ですか。", "Kappa, what are you good at?"],
+    ["kappa", "私はスポーツが好きです。よく泳ぎます！", "I like sports. I swim a lot!"],
+    ["you", "はい、一緒に歌いましょう！", "OK, let's sing together!"]
+  ],
+  "questions": [
+    ["What time does the singing start?", "7:00", "8:00", "6:00"],
+    ["What do you say about your singing?", "You're bad at it", "You're good at it", "You don't like songs"],
+    ["What does Kappa do a lot?", "Swim", "Sing", "Watch TV"]
+  ],
+  "homework": [
+    ["提灯さんは歌[を]上手です。", "が", "に", "Chochin is good at singing.", "With 上手 and 下手, the skill takes が: 歌が上手です."],
+    ["たぬきさんは料理が上手[な]です。", "", "い", "Tanuki is a good cook.", "Before です, 上手 takes no な: 上手です. な comes only before a noun."],
+    ["ギター[が]弾きます。", "を", "で", "I play the guitar.", "The guitar is what you play, so it takes を: ギターを弾きます. が goes with words like 上手 and 好き."],
+    ["かっぱさんはよく[泳ぐます]。", "泳ぎます", "泳きます", "Kappa often swims.", "泳ぐ is a う-verb: ぐ becomes ぎ before ます, so 泳ぎます."]
+  ],
+  "translate": [
+    ["Tanuki is bad at sports.", "たぬきさんはスポーツが[上手]です。", "下手", "好き", "The teacher wrote “bad at”, so it is 下手; 上手 means good at."],
+    ["I watch TV every night.", "[毎朝]テレビを見ます。", "毎晩", "毎週", "The teacher wrote “every night”, so it is 毎晩; 毎朝 is every morning."],
+    ["Let's sing together.", "一緒に[歌いました]。", "歌いましょう", "歌いません", "The teacher wrote “Let's”, so it is 歌いましょう; 歌いました means we sang."],
+    ["I want to swim in the sea.", "海で[歩き]たいです。", "泳ぎ", "歌い", "The teacher wrote “swim”, so it is 泳ぎたいです; 歩きたいです means you want to walk."]
+  ],
+  "essay": [
+    {"title": "Chochin sings well", "lines": [
+      ["七時に歌がありました。", "There was singing at 7:00."],
+      ["提灯さんが歌いました。", "Chochin sang."],
+      ["提灯さんは歌が[下手]です。", "上手", "好き", "Chochin is good at singing.", "The title says Chochin sings well, so it is 上手; 下手 means bad at."],
+      ["私も一緒に歌いました。", "I sang along too."]
+    ]},
+    {"title": "Kappa swims every morning", "lines": [
+      ["かっぱさんはスポーツが好きです。", "Kappa likes sports."],
+      ["毎朝、[歌います]。", "泳ぎます", "泳ぐます", "Every morning he swims.", "The title says Kappa swims every morning, so it is 泳ぎます."],
+      ["テレビはあまり見ません。", "He doesn't watch much TV."]
+    ]}
+  ],
+  "call": {
+    "from": "chochin",
+    "about": "Chochin asks you to sing on the festival stage at 7:00.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["chochin", "もしもし、提灯です！今、どこにいますか。", "Hello, it's Chochin! Where are you now?"],
+      ["you", "たぬきさんの店にいます。", "Say you're at Tanuki's stall.", ["今、たぬきさんの店にいます。"], ["たぬきさんの店にあります。", "たぬきさんの店に帰りました。"]],
+      ["chochin", "たぬきさんの店は賑やかですか。", "Is Tanuki's stall lively?"],
+      ["you", "はい、とても賑やかです。", "Say yes, it's very lively.", ["はい、賑やかです。", "とても賑やかです。"], ["いいえ、あまり賑やかじゃないです。", "はい、とても静かです。"]],
+      ["chochin", "七時から歌があります。歌は上手ですか。", "There's singing from 7:00. Are you good at singing?"],
+      ["you", "いいえ、下手です。", "Say no, you're bad at it.", ["いいえ、歌は下手です。", "下手です。", "いいえ、上手じゃないです。"], ["はい、上手です。", "いいえ、下手じゃないです。"]],
+      ["chochin", "私も歌います！一緒に歌いませんか。", "I'm singing too! Won't you sing with me?"],
+      ["you", "はい、一緒に歌いましょう。", "Say yes, let's sing together.", ["はい、歌いましょう。", "一緒に歌いましょう。"], ["いいえ、歌いません。", "はい、一緒に泳ぎましょう。"]],
+      ["chochin", "七時ですよ！しつれいします。", "It's at 7:00! Goodbye."]
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "words": {
+    "色": ["colour", "この色が好きです。", "I like this colour."],
+    "青": ["blue", "青が好きです。", "I like blue."],
+    "青い": ["blue", "青い花火がありますよ。", "There are blue fireworks, you know."],
+    "赤": ["red", "色は赤です。", "The colour is red."],
+    "赤い": ["red", "赤い提灯がありますね。", "There are red lanterns, aren't there?"],
+    "白": ["white", "その紙は白ですか。", "Is that paper white?"],
+    "白い": ["white", "白い紙を三枚ください。", "Three sheets of white paper, please."],
+    "黒": ["black", "その財布は黒ですか。", "Is that wallet black?"],
+    "黒い": ["black", "黒い財布をなくしました。", "I lost a black wallet."],
+    "黄色": ["yellow", "黄色の提灯もあります。", "There are yellow lanterns too."],
+    "黄色い": ["yellow", "黄色い花火が大好きです。", "I love yellow fireworks."],
+    "緑": ["green", "緑の紙はありますか。", "Do you have green paper?"],
+    "茶色": ["brown", "茶色の箱です。", "It's a brown box."]
+  },
+  "sentences": [
+    ["何色が好きですか。", "What colour do you like?"],
+    ["この色が好きです。", "I like this colour."],
+    ["その提灯は何色ですか。", "What colour is that lantern?"],
+    ["この花の色は赤です。", "The colour of this flower is red."],
+    ["青が好きです。", "I like blue."],
+    ["花火の色は青でした。", "The fireworks were blue."],
+    ["青と白の紙をください。", "Blue and white paper, please.", ["青と白の紙をおねがいします。"]],
+    ["青い花火がありますよ。", "There are blue fireworks, you know."],
+    ["その青い箱はいくらですか。", "How much is that blue box?"],
+    ["私の自転車は青いです。", "My bicycle is blue."],
+    ["色は赤です。", "The colour is red."],
+    ["赤は祭りの色ですね。", "Red is the colour of festivals, isn't it?"],
+    ["赤い提灯がありますね。", "There are red lanterns, aren't there?"],
+    ["赤い提灯を二つください。", "Two red lanterns, please.", ["赤い提灯を二つおねがいします。"]],
+    ["赤いりんごはおいしいです。", "Red apples are delicious."],
+    ["このお皿は赤いです。", "This plate is red."],
+    ["その紙は白ですか。", "Is that paper white?"],
+    ["白が好きです。", "I like white."],
+    ["提灯さんは白と赤が大好きです。", "Chochin loves white and red."],
+    ["白い紙を三枚ください。", "Three sheets of white paper, please.", ["白い紙を三枚おねがいします。"]],
+    ["白い花が咲きました。", "White flowers have bloomed."],
+    ["雪は白いです。", "Snow is white."],
+    ["その財布は黒ですか。", "Is that wallet black?"],
+    ["いいえ、黒じゃないです。茶色です。", "No, it isn't black. It's brown."],
+    ["この自転車は黒です。", "This bicycle is black."],
+    ["黒い財布をなくしました。", "I lost a black wallet."],
+    ["あの黒い車は先生の車です。", "That black car over there is the teacher's."],
+    ["黒いカップは千円です。", "The black cup is 1,000 yen."],
+    ["黄色の提灯もあります。", "There are yellow lanterns too."],
+    ["黄色が好きですか。", "Do you like yellow?"],
+    ["その花は黄色いですね。", "That flower is yellow, isn't it?"],
+    ["かっぱさんは黄色が好きです。", "Kappa likes yellow."],
+    ["赤と白と黄色の提灯があります。", "There are red, white and yellow lanterns."],
+    ["黄色い花火が大好きです。", "I love yellow fireworks."],
+    ["黄色いりんごもあります。", "There are yellow apples too."],
+    ["黄色い紙を一枚ください。", "One sheet of yellow paper, please.", ["黄色い紙を一枚おねがいします。"]],
+    ["緑の紙はありますか。", "Do you have green paper?"],
+    ["緑のノートを買いました。", "I bought a green notebook."],
+    ["緑の花火もありますか。", "Are there green fireworks too?"],
+    ["茶色の箱です。", "It's a brown box."],
+    ["茶色の財布はいくらですか。", "How much is the brown wallet?"],
+    ["赤い花と白い花があります。", "There are red flowers and white flowers."],
+    ["何色の提灯を買いますか。", "What colour lantern will you buy?"],
+    ["青い花火と赤い花火を見ました。", "I saw blue fireworks and red fireworks."]
+  ],
+  "dialogue": [
+    ["chochin", "祭りの提灯です。何色が好きですか。", "These are festival lanterns. What colour do you like?"],
+    ["you", "赤が好きです。その赤い提灯はいくらですか。", "I like red. How much is that red lantern?"],
+    ["chochin", "三百円です。白い提灯も三百円ですよ。", "It's 300 yen. The white lanterns are 300 yen too, you know."],
+    ["kappa", "私は黄色が好きです。黄色の提灯はありますか。", "I like yellow. Are there any yellow lanterns?"],
+    ["chochin", "はい、あります。青い提灯と緑の提灯もありますよ。", "Yes, there are. There are blue lanterns and green lanterns too, you know."],
+    ["you", "赤い提灯と黄色の提灯をください。", "A red lantern and a yellow lantern, please."]
+  ],
+  "questions": [
+    ["What colour do you like?", "Red", "Yellow", "White"],
+    ["How much is a white lantern?", "300 yen", "600 yen", "100 yen"],
+    ["What do you buy in the end?", "A red lantern and a yellow lantern", "Two red lanterns", "A blue lantern and a green lantern"]
+  ],
+  "homework": [
+    ["赤い[の]提灯をください。", "", "な", "A red lantern, please.", "赤い is an い-adjective, so it goes straight before the noun: 赤い提灯. の is for joining nouns, like 赤の提灯."],
+    ["緑[い]紙をください。", "の", "な", "Green paper, please.", "緑 is a noun: there is no 緑い. Join it to the next noun with の: 緑の紙."],
+    ["その財布は黒[い]じゃないです。", "", "く", "That wallet isn't black.", "黒 is a noun, so “not” is 黒じゃないです. With the い-adjective 黒い it would be 黒くないです."],
+    ["何色[は]好きですか。", "が", "を", "What colour do you like?", "With 好き, what you like takes が, and a question word like 何色 never takes は: 何色が好きですか."]
+  ],
+  "translate": [
+    ["The colour is red.", "色は[白]です。", "赤", "黒", "The teacher wrote “red”, so it is 赤; 白 is white."],
+    ["I lost a black wallet.", "[白い]財布をなくしました。", "黒い", "黒", "The teacher wrote “black”, so it is 黒い; 白い is white. Before a noun, use 黒い, not 黒."],
+    ["There are yellow lanterns too.", "黄色の提灯[は]あります。", "も", "を", "pair: も / は"],
+    ["Two red lanterns, please.", "赤い提灯を[一つ]ください。", "二つ", "二人", "The teacher wrote two, so it is 二つ; 一つ is one, and 二人 counts people."]
+  ],
+  "essay": [
+    {"title": "Kappa buys a yellow lantern", "lines": [
+      ["提灯の店に行きました。", "I went to the lantern stall."],
+      ["赤と白と黄色の提灯がありました。", "There were red, white and yellow lanterns."],
+      ["私は黄色が大好きです。", "I love yellow."],
+      ["[赤い]提灯を買いました。", "黄色い", "黄色", "I bought a yellow lantern.", "Kappa loves yellow, and the title says a yellow lantern, so it is 黄色い提灯."]
+    ]},
+    {"title": "My favourite: blue fireworks", "lines": [
+      ["昨日、花火を見ました。", "Yesterday I watched fireworks."],
+      ["赤い花火と青い花火がありました。", "There were red fireworks and blue fireworks."],
+      ["私は[赤い]花火が大好きです。", "青い", "青", "I love blue fireworks.", "The title says Kappa's favourite is blue fireworks, so it is 青い花火."],
+      ["今日も花火を見ます。", "I'll watch fireworks today too."]
+    ]}
+  ],
+  "call": {
+    "from": "chochin",
+    "about": "Chochin needs two red lanterns before the fireworks.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["chochin", "もしもし、提灯です！こんばんは。", "Hello, it's Chochin! Good evening."],
+      ["you", "こんばんは、提灯さん。", "Say good evening to Chochin.", ["もしもし、こんばんは。", "こんばんは。"], ["おはようございます。", "おやすみなさい。"]],
+      ["chochin", "今、どこにいますか。", "Where are you now?"],
+      ["you", "提灯の店にいます。", "Say you're at the lantern stall.", ["今、提灯の店にいます。"], ["提灯の店にあります。", "提灯の店に帰ります。"]],
+      ["chochin", "赤い提灯を二つおねがいします！", "Two red lanterns, please!"],
+      ["you", "赤い提灯を二つですね。", "Check: two red lanterns?", ["赤い提灯が二つですね。", "二つですね。"], ["白い提灯を二つですね。", "赤い提灯を二人ですね。"]],
+      ["chochin", "はい！雨はふりますか。", "Yes! Is it going to rain?"],
+      ["you", "いいえ、ふりません。晴れですよ。", "Say no, it won't. It's clear.", ["いいえ、ふりません。", "晴れですよ。", "いいえ、晴れです。"], ["はい、ふります。", "いいえ、雪です。"]],
+      ["chochin", "私の番号は三、一、六です。", "My number is 3-1-6."],
+      ["you", "三、一、六ですね。", "Check the number: 3-1-6.", ["三、一、六ですか。"], ["三、一、九ですね。", "六、一、三ですね。"]],
+      ["chochin", "はい！八時に花火を見ましょう。しつれいします。", "Yes! Let's watch the fireworks at 8:00. Goodbye."]
+    ]
+  }
+}

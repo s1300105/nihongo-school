@@ -46,11 +46,11 @@ def label(draw,y,text,size,color=ink,width=900,stroke=0,chip=False,progress=None
 
 # Start time, situation, spoken text and reading, or two lines of display copy.
 cards = ([
- (0,None,'Why is Kappa','scared to bow?'),
+ (0,None,'2 ways to say','“Thank you” in Japanese'),
  (2,'With friends  ·  Thanks!','ありがとう！','Arigatou'),
  (5,'To be polite  ·  Thank you!','ありがとうございます！','Arigatou gozaimasu'),
  (8,'Your turn!','ありがとうございます！','Arigatou gozaimasu'),
- (11,None,"Kappa’s power is in","the water on its head!"),
+ (11,'visual','',''),
  (12.7,'Phew! That was close!','ふう…。あぶなかったです！','Fuu… Abunakatta desu!'),
  (15.5,'recap','ありがとう · Thanks','ありがとうございます · Thank you'),
  (17.38,'end','Learn Japanese','with Kappa!')
@@ -70,6 +70,8 @@ def title(i,progress):
     start,tag,top,bottom=cards[i]
     layer=Image.new('RGBA',(1080,570))
     d=ImageDraw.Draw(layer)
+    if tag == 'visual':
+        return layer
     if tag in (None,'end','recap'):
         label(d,144,('nihongo-school' if tag=='end' else 'QUICK REVIEW' if tag=='recap' else 'YOUR TURN' if start==12.5 else '3   Thanks' if start==16.5 else 'nihongo-school'),51 if tag=='end' else 42,teal,chip=True)
         label(d,266,top,108,ink,stroke=9)

@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-18 |
 | 済んだ日 | — |
 | PR | — |
 | ブランチ | `claude/content-town8-speech`（[PR #113](https://github.com/s1300105/nihongo-school/pull/113)） |

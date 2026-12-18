@@ -1,0 +1,49 @@
+# Auto-merge request-only PRs (every changed file is under docs/依頼/) once CI passes.
+# Requests must not wait for someone to merge them (AGENTS.md section 3, request rules).
+# Rules: same-repository branch, opened by the repository owner, not a draft,
+# CI green on the current head, and no file deleted or changed outside docs/依頼/.
+name: Auto-merge request PRs
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Merge if the PR only touches docs/依頼/
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$BRANCH" --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then echo "No open PR for $BRANCH"; exit 0; fi
+          info=$(gh api "repos/$REPO/pulls/$pr" --jq '[.head.sha, .user.login, (.draft|tostring), .head.repo.full_name] | @tsv')
+          IFS=$'\t' read -r head author draft head_repo <<<"$info"
+          if [ "$head" != "$SHA" ]; then echo "PR #$pr moved on to $head; CI for that commit decides"; exit 0; fi
+          if [ "$author" != "$OWNER" ] || [ "$draft" = "true" ] || [ "$head_repo" != "$REPO" ]; then
+            echo "PR #$pr is not eligible (author=$author draft=$draft repo=$head_repo)"; exit 0
+          fi
+          bad=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" \
+            --jq '.[] | select((.filename | startswith("docs/依頼/") | not) or .status == "removed"
+                               or ((.previous_filename // "docs/依頼/") | startswith("docs/依頼/") | not)) | .filename')
+          count=$(gh api "repos/$REPO/pulls/$pr" --jq '.changed_files')
+          if [ -n "$bad" ] || [ "$count" -gt 100 ]; then
+            echo "PR #$pr changes more than requests; a person (nihongo-app) merges it:"; echo "$bad"; exit 0
+          fi
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA"
+          echo "Merged request PR #$pr"

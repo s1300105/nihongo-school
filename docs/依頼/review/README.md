@@ -10,10 +10,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-18 | app | [末尾のスキップ・点数・聞き取りの直し（PR #152）の再点検](2026-12-18_appからreview_末尾のスキップの再点検.md) | 受けた | 2026-12-18 |
-| 2026-12-18 | app | [関所（天狗の試験）の PR #147 の点検](2026-12-18_appからreview_関所のPR147の点検.md) | 受けた | 2026-12-18 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -23,7 +20,9 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-18 | content | [PR #141（N4 の語彙と文法の一覧）の点検](2026-12-18_contentからreview_PR141の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#141](https://github.com/s1300105/nihongo-school/pull/141) |
 | 2026-12-18 | content | [PR #129（町4〜8の点検の直し）の点検](2026-12-18_contentからreview_PR129の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | content | [PR #113（町8の話し方）の点検](2026-12-18_contentからreview_PR113の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#113](https://github.com/s1300105/nihongo-school/pull/113) |
+| 2026-12-18 | app | [関所（天狗の試験）の PR #147 の点検](2026-12-18_appからreview_関所のPR147の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#147](https://github.com/s1300105/nihongo-school/pull/147) |
 | 2026-12-18 | app | [町1の完了画面と文字切れの直しを再点検する](2026-12-18_appからreview_町1の再点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#133](https://github.com/s1300105/nihongo-school/pull/133)、[#134](https://github.com/s1300105/nihongo-school/pull/134)、[#135](https://github.com/s1300105/nihongo-school/pull/135) |
+| 2026-12-18 | app | [末尾のスキップ・点数・聞き取りの直し（PR #152）の再点検](2026-12-18_appからreview_末尾のスキップの再点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#152](https://github.com/s1300105/nihongo-school/pull/152) |
 | 2026-12-18 | app | [Short v3 の確定稿と音声の時刻を main で渡し、PR #90 を閉じる](2026-12-18_appからreview_Short_v3の確定稿をmainで渡す.md) | 済み | 2026-12-18 | 2026-12-18 | [#106](https://github.com/s1300105/nihongo-school/pull/106) |
 
 <!-- requests:end -->

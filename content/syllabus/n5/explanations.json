@@ -91,5 +91,12 @@
   "習います": { "verb": "means", "use": "“learn (from someone)”", "from": "4-7" },
   "どうして": { "verb": "means", "use": "“why”", "from": "4-9" },
   "いつ": { "verb": "means", "use": "“when”", "from": "4-9" },
-  "どう": { "verb": "means", "use": "“how”", "from": "4-9" }
+  "どう": { "verb": "means", "use": "“how”", "from": "4-9" },
+  "兄": { "verb": "is for", "use": "your own older brother", "from": "6-2" },
+  "お兄さん": { "verb": "is for", "use": "someone else’s older brother", "from": "6-3" },
+  "姉": { "verb": "is for", "use": "your own older sister", "from": "6-2" },
+  "お姉さん": { "verb": "is for", "use": "someone else’s older sister", "from": "6-3" },
+  "貸します": { "verb": "means", "use": "“lend”", "from": "6-6" },
+  "借ります": { "verb": "means", "use": "“borrow”", "from": "6-6" },
+  "返します": { "verb": "means", "use": "“give back”", "from": "6-6" }
 }

@@ -1,0 +1,120 @@
+{
+  "words": {
+    "待つ": ["to wait, to wait for", "ここで待ってください。", "Please wait here."],
+    "並ぶ": ["to line up, to stand in line", "ここに並んでください。", "Please line up here."],
+    "見せる": ["to show", "切符を見せてください。", "Please show me your ticket."],
+    "ちょっと": ["a little; a moment", "ちょっと待ってください。", "Please wait a moment."],
+    "並べる": ["to set out in a row, to line (things) up", "たぬきさんはお菓子を並べます。", "Tanuki sets out the sweets in a row."]
+  },
+  "grammar": {
+    "G48": {
+      "explain": "The て-form joins a verb to what comes next. る-verbs drop る and add て: 食べる → 食べて. う-verbs change their last sound: う, つ, る → って (買って, 待って, 乗って); む, ぶ → んで (飲んで, 並んで); く → いて (書いて); ぐ → いで (泳いで); す → して (話して). Two are special: 行く → 行って, 来る → 来て.",
+      "examples": [["船に乗ってください。", "Please get on the boat."], ["名前を書いてください。", "Please write your name."]],
+      "lesson": 1
+    },
+    "G49": {
+      "explain": "て-form + ください asks someone to do something: 待ってください (please wait). It is polite, so you can say it to anyone. To ask for a thing, it is still Noun をください: 水をください.",
+      "examples": [["駅の前で待ってください。", "Please wait in front of the station."], ["船の前に並んでください。", "Please line up in front of the boat."]],
+      "lesson": 1
+    }
+  },
+  "sentences": [
+    ["ちょっと待ってください。", "Please wait a moment."],
+    ["ここで待ってください。", "Please wait here."],
+    ["船の前で待ってください。", "Please wait in front of the boat."],
+    ["雨ですね。ここで待ちましょう。", "It's raining, isn't it? Let's wait here."],
+    ["船の人を待ちます。", "I'll wait for the boatman."],
+    ["誰を待ちますか。", "Who are you waiting for?"],
+    ["きつねさんを待ちます。", "I'm waiting for Kitsune."],
+    ["かっぱさんは雨の中で船を待ちました。", "Kappa waited for the boat in the rain."],
+    ["友達を三十分待ちました。", "I waited 30 minutes for my friend."],
+    ["一緒に待ちませんか。", "Won't you wait with us?"],
+    ["ここに並んでください。", "Please line up here."],
+    ["船の前に並んでください。", "Please line up in front of the boat."],
+    ["ここに並びましょう。", "Let's line up here."],
+    ["きつねさんはいちばん前に並びました。", "Kitsune lined up at the very front."],
+    ["かっぱさんの後ろに並びます。", "I'll line up behind Kappa."],
+    ["たぬきさんは並びません。", "Tanuki doesn't line up."],
+    ["たぬきさん、並んでください。", "Tanuki, please get in line."],
+    ["どこに並びますか。", "Where do we line up?"],
+    ["船の人に切符を見せます。", "I show my ticket to the boatman."],
+    ["かっぱさんは船の人に切符を見せました。", "Kappa showed his ticket to the boatman."],
+    ["その写真を見せてください。", "Please show me that photo."],
+    ["あの時計を見せてください。", "Please show me that clock over there."],
+    ["友達に村の写真を見せました。", "I showed my friend photos of the village."],
+    ["ちょっと見せてください。", "Please let me see it for a moment."],
+    ["ちょっと来てください。", "Please come here for a moment."],
+    ["今朝はちょっと寒いですね。", "It's a little cold this morning, isn't it?"],
+    ["この船はちょっと小さいです。", "This boat is a little small."],
+    ["お菓子はちょっと高いですね。", "The sweets are a little expensive, aren't they?"],
+    ["ちょっと休みましょう。", "Let's rest a little."],
+    ["たぬきさんは船の前にお菓子を並べました。", "Tanuki set out sweets in front of the boat."],
+    ["りんごを並べてください。", "Please set out the apples in a row."],
+    ["お茶とお菓子を並べます。", "I'll set out the tea and sweets."],
+    ["船に乗ってください。", "Please get on the boat."],
+    ["ここで降りてください。", "Please get off here."],
+    ["もう一度言ってください。", "Please say it again."],
+    ["ゆっくり話してください。", "Please speak slowly."],
+    ["名前を書いてください。", "Please write your name."],
+    ["写真を撮ってください。", "Please take a photo."],
+    ["橋を渡ってください。", "Please cross the bridge."],
+    ["かっぱさん、船の写真を撮ってください。", "Kappa, please take a photo of the boat."],
+    ["船は十時に出ます。ここで待ってください。", "The boat leaves at 10:00. Please wait here."],
+    ["雨の中で一時間待ちました。", "I waited an hour in the rain."]
+  ],
+  "dialogue": [
+    ["kitsune", "十時の船はここです。ここに並んでください。", "The 10:00 boat is here. Please line up here."],
+    ["you", "はい。かっぱさんも並んでください。", "OK. Kappa, please line up too."],
+    ["kappa", "ちょっと待ってください。船の写真を撮ります。", "Wait a moment. I'm taking a photo of the boat."],
+    ["you", "その写真を見せてください。", "Please show me that photo."],
+    ["kappa", "はい、これです。大きい船ですね。", "Sure, here. It's a big boat, isn't it?"],
+    ["tanuki", "私はここでお菓子を並べます。", "I'll set out my sweets here."],
+    ["kitsune", "たぬきさん、並んでください。", "Tanuki, please get in line."]
+  ],
+  "questions": [
+    ["What time is the boat?", "10:00", "9:00", "12:00"],
+    ["What does Kappa do before he lines up?", "He takes a photo of the boat", "He buys sweets", "He shows his ticket"],
+    ["What does Kitsune ask Tanuki to do?", "Get in line", "Set out the sweets", "Take a photo"]
+  ],
+  "homework": [
+    ["ちょっと[待ちて]ください。", "待って", "待んで", "Please wait a moment.", "待つ ends in つ, and つ becomes って in the て-form: 待って."],
+    ["ここに[並びて]ください。", "並んで", "並って", "Please line up here.", "並ぶ ends in ぶ, and ぶ becomes んで in the て-form: 並んで."],
+    ["かっぱさん、写真を[見せって]ください。", "見せて", "見せんで", "Kappa, please show me the photo.", "見せる is a る-verb: drop る and add て, so 見せて."],
+    ["駅に[行いて]ください。", "行って", "行んで", "Please go to the station.", "Most く-verbs take いて (書いて), but 行く is special: 行って."]
+  ],
+  "translate": [
+    ["Please wait here.", "ここで[並んで]ください。", "待って", "見せて", "The teacher wrote “wait”, so it is 待って; 並んで means “line up”."],
+    ["Please show me your ticket.", "切符を[買って]ください。", "見せて", "並べて", "The teacher wrote “show”, so it is 見せて; 買って means “buy”."],
+    ["Please line up behind Kappa.", "かっぱさんの[前]に並んでください。", "後ろ", "横", "The teacher wrote “behind”, so it is 後ろ; 前 is in front."],
+    ["The boat is a little small.", "この船は[とても]小さいです。", "ちょっと", "あまり", "The teacher wrote “a little”, so it is ちょっと; とても means “very”."]
+  ],
+  "essay": [
+    {"title": "Waiting for the 10:00 boat", "lines": [
+      ["今、九時です。", "It's 9:00 now."],
+      ["船は十時に出ます。", "The boat leaves at 10:00."],
+      ["船の前で[三十分]待ちます。", "一時間", "十時間", "I'll wait an hour in front of the boat.", "It is 9:00 and the boat leaves at 10:00, so Kappa waits 一時間 (an hour)."],
+      ["きつねさんと一緒に並びます。", "I'll line up with Kitsune."]
+    ]},
+    {"title": "Three sweets from Tanuki", "lines": [
+      ["たぬきさんは船の前にお菓子を並べました。", "Tanuki set out sweets in front of the boat."],
+      ["お菓子は一つ百円です。", "The sweets are 100 yen each."],
+      ["私はお菓子を[二つ]買いました。", "三つ", "三本", "I bought three sweets.", "The title says three sweets, so it is 三つ."],
+      ["全部で三百円でした。", "It was 300 yen in all."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki pops out from under the eaves with a tray of sweets, talking very fast.",
+    "lines": [
+      ["tanuki", "いらっしゃいませ！雨の日のお菓子です！一つ百円ですよ！", "Welcome! Rainy-day sweets! 100 yen each!"],
+      ["you", "すみません、もう一度言ってください。", "Ask Tanuki to say it again.", ["もう一度言ってください。", "すみません、もう一度おねがいします。"], ["すみません、ゆっくり歩いてください。", "すみません、名前を書いてください。"]],
+      ["tanuki", "はい。お菓子は、一つ、百円です。この白いお菓子は甘いですよ。", "Sure. The sweets are 100 yen each. This white one is sweet."],
+      ["you", "その白いお菓子を三つください。", "Ask for three of the white sweets.", ["白いお菓子を三つください。", "その白いお菓子を三つおねがいします。"], ["その白いお菓子を二つください。", "その白いお菓子を見せてください。"]],
+      ["tanuki", "ありがとうございます！全部で三百円です。", "Thank you! That's 300 yen in all."],
+      ["you", "ちょっと待ってください。", "Ask Tanuki to wait a moment while you find your wallet.", ["すみません、ちょっと待ってください。"], ["ちょっと見せてください。", "ここに並んでください。"]],
+      ["tanuki", "はい、待ちますよ。", "Sure, I'll wait."],
+      ["you", "はい、三百円です。", "Hand over the money and say it's 300 yen.", ["三百円です。"], ["はい、二百円です。", "はい、三千円です。"]],
+      ["tanuki", "ありがとうございます！明日も来てください！", "Thank you! Please come tomorrow too!"]
+    ]
+  }
+}

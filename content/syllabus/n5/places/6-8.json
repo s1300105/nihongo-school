@@ -1,0 +1,98 @@
+{
+  "words": {
+    "〜月": ["month (with a number: 六月, June)", "六月は雨が多いです。", "There's a lot of rain in June."],
+    "一日": ["the 1st (of a month)", "六月一日から、雨が多いです。", "Since June 1st, there's been a lot of rain."],
+    "二日": ["the 2nd (of a month)", "テストは七月二日です。", "The test is on July 2nd."],
+    "三日": ["the 3rd (of a month)", "三月三日は女の子の祭りです。", "March 3rd is the girls' festival."],
+    "四日": ["the 4th (of a month)", "船は六月四日、休みでした。", "The boat didn't run on June 4th."],
+    "五日": ["the 5th (of a month)", "五月五日は男の子の祭りです。", "May 5th is the boys' festival."],
+    "六日": ["the 6th (of a month)", "友達は八月六日に日本に来ます。", "My friend comes to Japan on August 6th."],
+    "七日": ["the 7th (of a month)", "パーティーは七月七日です。", "The party is on July 7th."],
+    "八日": ["the 8th (of a month)", "八日と九日は雨でした。", "It rained on the 8th and the 9th."],
+    "九日": ["the 9th (of a month)", "九日は女の子のパーティーでした。", "The 9th was the girl's party."],
+    "十日": ["the 10th (of a month)", "十日の十時の船に乗ります。", "We'll take the 10:00 boat on the 10th."]
+  },
+  "sentences": [
+    ["六月は、よく雨が降りますね。", "It often rains in June, doesn't it?"],
+    ["七月は暑いです。", "July is hot."],
+    ["六月と七月は雨が多いです。", "There's a lot of rain in June and July."],
+    ["四月に日本に来ました。", "I came to Japan in April."],
+    ["四月一日に日本に来ました。", "I came to Japan on April 1st."],
+    ["日本語の授業は四月一日から始まりました。", "Japanese classes started on April 1st."],
+    ["六月一日から五日まで、雨でした。", "It rained from June 1st to the 5th."],
+    ["友達は五月二日に国に帰りました。", "My friend went back to their country on May 2nd."],
+    ["二日と三日は、店は休みです。", "The shop is closed on the 2nd and 3rd."],
+    ["二日の朝、駅に着きました。", "I arrived at the station on the morning of the 2nd."],
+    ["二日は休みですか。", "Is the 2nd a day off?"],
+    ["三日に手紙を書きました。", "I wrote a letter on the 3rd."],
+    ["船は六月三日と四日は休みでした。", "The boat didn't run on June 3rd and 4th."],
+    ["三日の夜、友達に電話をかけました。", "I called my friend on the night of the 3rd."],
+    ["四日は雨と風でした。", "On the 4th there was rain and wind."],
+    ["四日から六日まで、町に行きます。", "I'll go to the town from the 4th to the 6th."],
+    ["五日に友達に会います。", "I'll meet my friend on the 5th."],
+    ["五月五日は休みです。", "May 5th is a holiday."],
+    ["五日の午後、たぬきさんの店に行きました。", "On the afternoon of the 5th, I went to Tanuki's shop."],
+    ["六日は晴れでした。", "It was sunny on the 6th."],
+    ["六日に本を返します。", "I'll return the book on the 6th."],
+    ["六日と七日は、日本語のテストです。", "The 6th and 7th are Japanese tests."],
+    ["七月七日に村に帰ります。", "I'll go back to the village on July 7th."],
+    ["七日の切符はありますか。", "Are there tickets for the 7th?"],
+    ["七日から十日まで休みです。", "I'm off from the 7th to the 10th."],
+    ["八日に船に乗りましたか。", "Did you ride the boat on the 8th?"],
+    ["おじさんは八日から十日まで、ここにいます。", "My uncle is here from the 8th to the 10th."],
+    ["八月八日は暑かったです。", "It was hot on August 8th."],
+    ["九日の夜、パーティーに行きました。", "On the night of the 9th, I went to a party."],
+    ["九日は雨でしたから、船は休みでした。", "It was raining on the 9th, so the boat didn't run."],
+    ["九日の夜は楽しかったです。", "The night of the 9th was fun."],
+    ["九月九日に国に帰ります。", "I'll go back to my country on September 9th."],
+    ["十日の切符を五枚ください。", "Five tickets for the 10th, please."],
+    ["十日は晴れますか。", "Will it clear up on the 10th?"],
+    ["十日に向こうの町に行きます。", "On the 10th we'll go to the town on the other side."],
+    ["六月十日は晴れました。", "It cleared up on June 10th."],
+    ["六月十日の十時の船をおねがいします。", "The 10:00 boat on June 10th, please."],
+    ["十日の切符はいくらですか。", "How much are the tickets for the 10th?"],
+    ["十日の朝、切符を買いました。", "I bought the tickets on the morning of the 10th."],
+    ["三月一日から五月五日まで、日本語を習いました。", "I learned Japanese from March 1st to May 5th."]
+  ],
+  "dialogue": [
+    ["tanuki", "いらっしゃいませ。いつの切符ですか。", "Welcome. When are the tickets for?"],
+    ["you", "六月十日の十時の船をおねがいします。", "The 10:00 boat on June 10th, please."],
+    ["tanuki", "何枚ですか。", "How many?"],
+    ["you", "大人三枚と子供二枚、おねがいします。", "Three adults and two children, please."],
+    ["tanuki", "大人は三百円、子供は百円です。全部で千百円です。", "Adults are 300 yen and children 100 yen. That's 1,100 yen in all."],
+    ["you", "はい、千百円です。", "Here, 1,100 yen."],
+    ["tanuki", "ありがとうございます。十日の十時ですよ。", "Thank you. It's the 10th, at 10:00."]
+  ],
+  "questions": [
+    ["What date are the tickets for?", "June 10th", "June 9th", "July 10th"],
+    ["How many tickets do you buy?", "Five: three adults and two children", "Three: all adults", "Two: both children"],
+    ["How much is it in all?", "1,100 yen", "1,500 yen", "300 yen"]
+  ],
+  "homework": [
+    ["[十日六月]に船に乗ります。", "六月十日", "十日の六月", "I'll ride the boat on June 10th.", "In Japanese the month comes first, then the day: 六月十日."],
+    ["六月[よんにち]に来ました。", "四日", "四月", "I came on June 4th.", "The 4th is 四日, read よっか; よんにち is not a date."],
+    ["友達は八月[むっか]に来ます。", "六日", "六月", "My friend comes on August 6th.", "The 6th is 六日, read むいか, not むっか."],
+    ["[九月]の夜、パーティーに行きました。", "九日", "九時", "On the night of the 9th, I went to a party.", "A day of the month is 日: 九日 (ここのか) is the 9th. 九月 is September."]
+  ],
+  "translate": [
+    ["The boat didn't run on June 3rd and 4th.", "船は六月三日と[五日]は休みでした。", "四日", "四月", "The teacher wrote the 4th, so it is 四日 (よっか); 五日 is the 5th."],
+    ["I came to Japan in April.", "[四日]に日本に来ました。", "四月", "四時", "The teacher wrote “April”, so it is 四月; 四日 is the 4th of a month."],
+    ["Five tickets for the 10th, please.", "[七日]の切符を五枚ください。", "十日", "十月", "The teacher wrote the 10th, so it is 十日 (とおか); 七日 is the 7th."],
+    ["It rained from June 1st to the 5th.", "六月一日から[八日]まで、雨でした。", "五日", "五月", "The teacher wrote the 5th, so it is 五日 (いつか); 八日 is the 8th."]
+  ],
+  "essay": [
+    {"title": "No boat on the 3rd and 4th", "lines": [
+      ["六月三日は雨が降りました。", "It rained on June 3rd."],
+      ["四日も雨でした。", "It rained on the 4th too."],
+      ["船は三日と[五日]は休みでした。", "四日", "四月", "The boat didn't run on the 3rd and 4th.", "The title says no boat on the 3rd and 4th, so it is 四日."],
+      ["五日は晴れました。", "It cleared up on the 5th."]
+    ]},
+    {"title": "Tickets on the morning of the 10th", "lines": [
+      ["九日の夜は、女の子のパーティーでした。", "The night of the 9th was the girl's party."],
+      ["[九日]の朝、切符を買いました。", "十日", "十月", "On the morning of the 10th, I bought tickets.", "The title says Kappa bought the tickets on the morning of the 10th, so it is 十日."],
+      ["大人は三百円、子供は百円です。", "Adults are 300 yen and children 100 yen."],
+      ["大人三枚と子供二枚を買いました。", "I bought three adult tickets and two child tickets."],
+      ["全部で[千五百円]でした。", "千百円", "千三百円", "It was 1,100 yen in all.", "Three adults at 300 yen and two children at 100 yen make 千百円."]
+    ]}
+  ]
+}

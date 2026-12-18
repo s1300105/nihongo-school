@@ -1,0 +1,107 @@
+{
+  "words": {
+    "男": ["man, male", "男の学生が三人います。", "There are three male students."],
+    "女": ["woman, female", "女の先生はやさしいです。", "The female teacher is kind."],
+    "大人": ["adult, grown-up", "大人は三百円です。", "Adults are 300 yen."],
+    "若い": ["young", "あの船の人は若いですね。", "That boatman over there is young, isn't he?"],
+    "かわいい": ["cute", "かわいいお菓子ですね。", "What cute sweets."],
+    "奥さん": ["wife (someone else's)", "船の人の奥さんは切符を売ります。", "The boatman's wife sells tickets."],
+    "子供": ["child", "子供は百円です。", "Children are 100 yen."],
+    "男の子": ["boy", "男の子が雨の中で遊んでいます。", "A boy is playing in the rain."],
+    "女の子": ["girl", "女の子は歌を歌っています。", "The girl is singing a song."],
+    "大勢": ["a lot of people, a crowd", "大勢の人が並んでいます。", "A lot of people are lining up."],
+    "背": ["height (of a person)", "お兄さんは背が高いです。", "The older brother is tall."],
+    "結婚": ["marriage, wedding", "これは両親の結婚の写真です。", "This is a photo of my parents' wedding."],
+    "家庭": ["home, household", "にぎやかな家庭ですね。", "It's a lively household, isn't it?"]
+  },
+  "grammar": {
+    "G52": {
+      "explain": "て-form + います also says what someone is doing right now: お茶を飲んでいます (I'm drinking tea). 今 often comes with it. Without ている, 飲みます is what you do usually or will do.",
+      "examples": [["今、お茶を飲んでいます。", "I'm drinking tea now."], ["子供が雨の中で遊んでいます。", "Children are playing in the rain."]]
+    }
+  },
+  "sentences": [
+    ["男の先生と女の先生がいます。", "There's a male teacher and a female teacher."],
+    ["あの船の人は男ですか、女ですか。", "Is that boatman a man or a woman?"],
+    ["男の店員は若いです。", "The male shop assistant is young."],
+    ["女の船の人もいます。", "There are female boatmen too."],
+    ["女の留学生がふたり、話しています。", "Two female international students are talking."],
+    ["女の医者は誰ですか。", "Who is the female doctor?"],
+    ["大人ふたりと子供ひとりです。", "Two adults and one child."],
+    ["かっぱさんは大人ですか。", "Is Kappa an adult?"],
+    ["いいえ、かっぱさんは子供です。", "No, Kappa is a child."],
+    ["大人も子供も雨の中で待っています。", "Adults and children alike are waiting in the rain."],
+    ["若い船の人が船を洗っています。", "A young boatman is washing the boat."],
+    ["あの家族のお兄さんは若いですね。", "The older brother in that family is young, isn't he?"],
+    ["若い人が大勢並んでいます。", "A lot of young people are lining up."],
+    ["この写真はかわいいですね。", "This photo is cute, isn't it?"],
+    ["あの女の子はかわいいですね。", "That girl over there is cute, isn't she?"],
+    ["このかわいいお菓子はいくらですか。", "How much are these cute sweets?"],
+    ["船の人の奥さんは切符を売っています。", "The boatman's wife is selling tickets."],
+    ["奥さんは元気ですか。", "Is your wife well?"],
+    ["あの人の奥さんは英語が上手です。", "That man's wife is good at English."],
+    ["奥さんは今、お茶を入れています。", "His wife is making tea now."],
+    ["子供が雨の中で遊んでいます。", "Children are playing in the rain."],
+    ["船の人には子供が四人います。", "The boatman has four children."],
+    ["子供は何人いますか。", "How many children do you have?"],
+    ["男の子は九歳です。たぬきさんと同じです。", "The boy is nine. The same as Tanuki."],
+    ["男の子が船の前で待っています。", "A boy is waiting in front of the boat."],
+    ["あの男の子はお菓子を食べていますね。", "That boy over there is eating sweets, isn't he?"],
+    ["女の子と男の子が一緒に遊んでいます。", "A girl and a boy are playing together."],
+    ["女の子はお母さんを待っています。", "The girl is waiting for her mother."],
+    ["雨の中で大勢の人が待っています。", "A lot of people are waiting in the rain."],
+    ["駅にも大勢の人がいました。", "There were a lot of people at the station too."],
+    ["背が高い人は誰ですか。", "Who is the tall person?"],
+    ["お兄さんは背が高いですね。", "The older brother is tall, isn't he?"],
+    ["お姉さんの結婚はいつですか。", "When is your older sister's wedding?"],
+    ["友達の結婚の写真を見ました。", "I saw the photos of my friend's wedding."],
+    ["船の人の家庭は、いつもにぎやかです。", "The boatman's household is always lively."],
+    ["静かな家庭が好きです。", "I like a quiet home."],
+    ["今、何を読んでいますか。", "What are you reading now?"],
+    ["雨が降っていますね。", "It's raining, isn't it?"],
+    ["きつねさんは誰を待っていますか。", "Who is Kitsune waiting for?"],
+    ["たぬきさんは今、お菓子を売っています。", "Tanuki is selling sweets now."],
+    ["かっぱさんは船の写真を撮っています。", "Kappa is taking photos of the boat."],
+    ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking tea with Grandma."]
+  ],
+  "dialogue": [
+    ["tanuki", "あの背が高い人は誰ですか。", "Who's that tall person over there?"],
+    ["you", "あの家族のお兄さんです。若い船の人ですよ。", "He's the older brother of that family. He's a young boatman."],
+    ["tanuki", "あの人は？", "And that person?"],
+    ["you", "船の人の奥さんです。切符を売っています。", "She's the boatman's wife. She's selling tickets."],
+    ["tanuki", "男の子と女の子が遊んでいますね。かわいいですね。", "A boy and a girl are playing. They're cute."],
+    ["you", "あの男の子と女の子も、あの家族の子供です。", "That boy and girl are that family's children too."],
+    ["tanuki", "にぎやかな家庭ですね。", "What a lively household."]
+  ],
+  "questions": [
+    ["Who is the tall person?", "The older brother of the boatman's family", "The boatman", "A man waiting for the boat"],
+    ["What is the boatman's wife doing?", "Selling tickets", "Making tea", "Playing with the children"],
+    ["What are the boy and the girl doing?", "Playing", "Singing", "Selling sweets"]
+  ],
+  "homework": [
+    ["子供が雨の中で[遊びています]。", "遊んでいます", "遊っています", "Children are playing in the rain.", "遊ぶ ends in ぶ, so its て-form is 遊んで: 遊んでいます."],
+    ["男の子が船の前で[待ちています]。", "待っています", "待んでいます", "A boy is waiting in front of the boat.", "待つ ends in つ, so its て-form is 待って: 待っています."],
+    ["[かわいいな]女の子ですね。", "かわいい", "かわいく", "What a cute girl.", "かわいい is an い-adjective, so it goes right before the noun: かわいい女の子."],
+    ["お兄さんは背が[大きい]です。", "高い", "長い", "The older brother is tall.", "For people, “tall” is 背が高い."]
+  ],
+  "translate": [
+    ["A boy is playing in the rain.", "[女の子]が雨の中で遊んでいます。", "男の子", "男", "The teacher wrote “a boy”, so it is 男の子; 女の子 is a girl."],
+    ["Children are 100 yen.", "[大人]は百円です。", "子供", "女の子", "The teacher wrote “children”, so it is 子供; 大人 means adults."],
+    ["The boatman's wife is selling tickets.", "船の人の奥さんは切符を[買っています]。", "売っています", "見せています", "The teacher wrote “selling”, so it is 売っています; 買っています means buying."],
+    ["Kappa is taking photos of the boat.", "かっぱさんは船の写真を[撮りました]。", "撮っています", "撮ります", "The teacher wrote “is taking”, so it is 撮っています, happening now; 撮りました is the past."]
+  ],
+  "essay": [
+    {"title": "The boatman has four children", "lines": [
+      ["船の人には子供が[三人]います。", "四人", "四つ", "The boatman has four children.", "The title says four children, so it is 四人."],
+      ["お兄さんとお姉さんと男の子と女の子です。", "An older brother, an older sister, a boy and a girl."],
+      ["お兄さんは若い船の人です。", "The older brother is a young boatman."],
+      ["男の子と女の子は、今、雨の中で遊んでいます。", "The boy and the girl are playing in the rain now."]
+    ]},
+    {"title": "At the square right now", "lines": [
+      ["今、雨が降っています。", "It's raining now."],
+      ["船の人の奥さんは切符を売っています。", "The boatman's wife is selling tickets."],
+      ["たぬきさんはお菓子を[売りました]。", "売っています", "買っています", "Tanuki is selling sweets.", "The title says “right now”, so it is 売っています, happening now; 売りました is the past."],
+      ["大勢の人が並んでいます。", "A lot of people are lining up."]
+    ]}
+  ]
+}

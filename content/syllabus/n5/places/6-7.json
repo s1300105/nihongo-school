@@ -1,0 +1,98 @@
+{
+  "words": {
+    "パーティー": ["party", "パーティーは六時からです。", "The party starts at 6:00."],
+    "声": ["voice", "きれいな声ですね。", "What a beautiful voice."],
+    "立つ": ["to stand, to stand up", "ここに立ってください。", "Please stand here."],
+    "座る": ["to sit, to sit down", "ここに座ってください。", "Please sit here."],
+    "走る": ["to run", "子供が道を走っています。", "A child is running along the road."],
+    "鳴く": ["to call, to croak, to sing (animals, birds)", "雨の日は、よく鳴きます。", "They call a lot on rainy days."]
+  },
+  "grammar": {
+    "G51": {
+      "explain": "て-form + から means “after doing”: ご飯を食べてから、出かけます (I go out after eating). The first thing comes first in the sentence too. From here, the て-form joins actions three ways: てください, て、 and てから.",
+      "examples": [["ご飯を食べてから、出かけます。", "I'll go out after eating."], ["傘を返してから、パーティーに行きます。", "I'll go to the party after returning the umbrella."]]
+    }
+  },
+  "sentences": [
+    ["パーティーは何時からですか。", "What time does the party start?"],
+    ["パーティーは六時から八時までです。", "The party is from 6:00 to 8:00."],
+    ["夜、パーティーがあります。", "There's a party in the evening."],
+    ["パーティーに行きませんか。", "Won't you come to the party?"],
+    ["パーティーで歌を歌います。", "I'll sing a song at the party."],
+    ["女の子のパーティーは楽しいですね。", "The girl's party is fun, isn't it?"],
+    ["子供はパーティーが大好きです。", "Children love parties."],
+    ["大きい声で話してください。", "Please speak in a loud voice."],
+    ["おばあさんの声はやさしいです。", "Grandma's voice is gentle."],
+    ["あれは誰の声ですか。", "Whose voice is that?"],
+    ["女の子は大きい声で歌っています。", "The girl is singing in a loud voice."],
+    ["かっぱさんは歌が上手ですね。いい声です。", "Kappa is good at singing, isn't he? He has a nice voice."],
+    ["船の前に立ちました。", "I stood in front of the boat."],
+    ["お兄さんは船の上に立っています。", "The older brother is standing on the boat."],
+    ["立って、歌を歌いましょう。", "Let's stand up and sing a song."],
+    ["女の子は立って、大きい声で歌いました。", "The girl stood up and sang in a loud voice."],
+    ["どこに座りますか。", "Where will you sit?"],
+    ["おじいさんの隣に座りました。", "I sat next to Grandpa."],
+    ["提灯さんは傘の下に座っています。", "Chochin is sitting under an umbrella."],
+    ["座って、お茶を飲みましょう。", "Let's sit down and have some tea."],
+    ["男の子と女の子が走っています。", "A boy and a girl are running."],
+    ["雨の中を走りました。", "I ran through the rain."],
+    ["走ってください。船が出ますよ。", "Please run! The boat is leaving!"],
+    ["たぬきさんは走りません。歩きます。", "Tanuki doesn't run. He walks."],
+    ["駅まで走りました。", "I ran to the station."],
+    ["何が鳴いていますか。", "What's making that call?"],
+    ["いい声で鳴いていますね。", "They're calling with lovely voices, aren't they?"],
+    ["傘を返してから、パーティーに行きます。", "I'll go to the party after returning the umbrella."],
+    ["靴を脱いでから、入ってください。", "Please take off your shoes before you come in."],
+    ["お茶を飲んでから、歌を歌いました。", "I sang a song after drinking some tea."],
+    ["朝ご飯を食べてから、船に乗ります。", "I'll get on the boat after breakfast."],
+    ["手紙を書いてから、出かけます。", "I'll go out after writing a letter."],
+    ["パーティーが終わってから、お皿を洗います。", "I'll wash the plates after the party ends."],
+    ["服を着てから、出かけました。", "I went out after getting dressed."],
+    ["座ってから、話しましょう。", "Let's talk after we sit down."],
+    ["切符を買ってから、並んでください。", "Please line up after you buy your ticket."],
+    ["雨の中で、子供が走って遊んでいます。", "Children are running and playing in the rain."],
+    ["道は長いですから、ちょっと座りましょう。", "The road is long, so let's sit down for a bit."],
+    ["お兄さんは立って、船を見ています。", "The older brother is standing and watching the boat."],
+    ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party."]
+  ],
+  "dialogue": [
+    ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],
+    ["you", "何が鳴いていますか。", "What's making that call?"],
+    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They call a lot on rainy days. They're my friends."],
+    ["chochin", "雨は嫌いです。ちょっと座って、休みませんか。", "I hate rain. Won't we sit and rest a bit?"],
+    ["kappa", "パーティーに行ってから、座りましょう。", "Let's sit down after we get to the party."],
+    ["you", "男の子と女の子が走っていますね。", "A boy and a girl are running, aren't they?"],
+    ["kappa", "船の人の子供です。一緒に走りましょう。", "They're the boatman's children. Let's run with them!"]
+  ],
+  "questions": [
+    ["What time does the party start?", "6:00", "8:00", "4:00"],
+    ["What does Kappa say about the calls?", "They're his friends", "They're too loud", "He doesn't know what they are"],
+    ["Who is running?", "The boatman's children", "Kappa and Chochin", "The boatman"]
+  ],
+  "homework": [
+    ["ご飯を[食べるから]、出かけます。", "食べてから", "食べてまで", "I'll go out after eating.", "“After eating” is the て-form + から: 食べてから."],
+    ["おじいさんの隣に[座りて]ください。", "座って", "座んで", "Please sit next to Grandpa.", "座る is a う-verb: its て-form is 座って."],
+    ["子供が道を[走りています]。", "走っています", "走んでいます", "A child is running along the road.", "走る is a う-verb, like 帰る: 走って, so 走っています."],
+    ["大きい声[を]話してください。", "で", "が", "Please speak in a loud voice.", "How you speak takes で: 大きい声で話します."]
+  ],
+  "translate": [
+    ["Please sit here.", "ここに[立って]ください。", "座って", "並んで", "The teacher wrote “sit”, so it is 座って; 立って means stand."],
+    ["Whose voice is that?", "あれは[何]の声ですか。", "誰", "どこ", "The teacher wrote “whose”, so it is 誰の; 何の asks what sound it is."],
+    ["A boy and a girl are running.", "男の子と女の子が[歩いて]います。", "走って", "立って", "The teacher wrote “running”, so it is 走って; 歩いて means walking."],
+    ["The party is from 6:00 to 8:00.", "パーティーは六時から[八分]までです。", "八時", "八人", "The teacher wrote 8:00, so it is 八時; 八分 is 8 minutes."]
+  ],
+  "essay": [
+    {"title": "Off to the party at 5:30", "lines": [
+      ["パーティーは六時からです。", "The party starts at 6:00."],
+      ["傘を返してから、出かけます。", "I'll go out after returning the umbrella."],
+      ["[六時半]に出かけます。", "五時半", "五分半", "I'll leave at 5:30.", "The title says Kappa leaves at 5:30, so it is 五時半."],
+      ["道を歩いて、三十分かかります。", "It's a 30-minute walk along the road."]
+    ]},
+    {"title": "I sang first, then sat down", "lines": [
+      ["女の子のパーティーに行きました。", "I went to the girl's party."],
+      ["私は立って、歌を歌いました。", "I stood up and sang a song."],
+      ["歌を歌ってから、[立ちました]。", "座りました", "走りました", "After singing, I sat down.", "The title says Kappa sat down after singing, so it is 座りました."],
+      ["女の子もいい声で歌いました。", "The girl sang in a lovely voice too."]
+    ]}
+  ]
+}

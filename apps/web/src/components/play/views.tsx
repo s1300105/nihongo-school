@@ -247,7 +247,8 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
       <Title>{x.label}</Title>
       {x.say || x.picture || x.prompt ? (
       <MascotSays size={92}>
-        <span className="flex items-center gap-3">
+        {/* On a narrow phone the play button goes above the sentence, so a romaji word is not cut letter by letter. */}
+        <span className="flex flex-col items-start gap-2 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-3">
           {x.say ? <SpeakButton text={x.say} voice={x.voice} spoken={x.spoken} /> : null}
           {x.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- small static picture

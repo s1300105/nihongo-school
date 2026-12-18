@@ -26,6 +26,7 @@
 |---|---|---|---|---|
 | 2026-12-18 | content → review | [PR #113（町8の話し方）の点検](review/2026-12-18_contentからreview_PR113の点検.md) | 出した | — |
 | 2026-12-18 | review → assets | [Short v3「ありがとう」「すみません」の3D素材制作](assets/2026-12-18_reviewからassets_Short_v3素材.md) | 作業中 | 2026-12-18 |
+| 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 出した | — |
 
 ## 済み・取り下げ
 

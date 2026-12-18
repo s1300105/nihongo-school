@@ -51,10 +51,10 @@
   "dialogue": [
     ["kitsune", "これは新しいお茶です。", "This is the new green tea."],
     ["you", "ありがとうございます。いつ作りましたか。", "Thank you. When did you make it?"],
-    ["kitsune", "先週、作りました。お茶はどうですか。", "We made it last week. How is the tea?"],
+    ["kitsune", "先週、作りました。お茶はどうですか。", "We made it last week. How is the green tea?"],
     ["you", "甘いです。おいしいですね。", "It's sweet. It's delicious, isn't it?"],
     ["kappa", "きつねさん、どうして毎年この村に来ますか。", "Kitsune, why do you come to this village every year?"],
-    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make tea with the village people. And I come to drink the new tea, you know."]
+    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make green tea with the village people. And I come to drink the new green tea, you know."]
   ],
   "questions": [
     ["When was the tea made?", "Last week", "Yesterday", "This morning"],
@@ -76,8 +76,8 @@
   "essay": [
     {"title": "Kitsune asks how the tea is", "lines": [
       ["きつねさんは新しいお茶を入れました。", "Kitsune made the new green tea."],
-      ["私はお茶を飲みました。", "I drank the tea."],
-      ["きつねさんは「お茶は[いつ]ですか」と聞きました。", "どう", "どこ", "Kitsune asked, “How is the tea?”", "The title says Kitsune asks how the tea is, so it is どう; いつ asks when."],
+      ["私はお茶を飲みました。", "I drank the green tea."],
+      ["きつねさんは「お茶は[いつ]ですか」と聞きました。", "どう", "どこ", "Kitsune asked, “How is the green tea?”", "The title says Kitsune asks how the tea is, so it is どう; いつ asks when."],
       ["私は「甘いです」と言いました。", "I said, “It's sweet.”"]
     ]},
     {"title": "To the next town tomorrow", "lines": [

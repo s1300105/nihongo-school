@@ -2,7 +2,7 @@
   "words": {
     "ありがとうございました": ["thank you (for what you did)", "てんぐさん、ありがとうございました。", "Thank you for everything, Tengu."],
     "あげる": ["to give (to someone)", "たぬきさんはてんぐさんにお酒をあげました。", "Tanuki gave Tengu the sake."],
-    "どなた": ["who (polite)", "あの方はどなたですか。", "May I ask who that person is?"],
+    "どなた": ["who (polite)", "あの方はどなたですか。", "May I ask who that person over there is?"],
     "また": ["again", "また会いましょう。", "Let's meet again."],
     "皆さん": ["everyone (when you speak to them)", "皆さん、おはようございます。", "Good morning, everyone."],
     "みんな": ["everyone, all (of us)", "みんなで山に登りました。", "We all climbed the mountain together."],
@@ -33,7 +33,7 @@
     ["かっぱさんに、りんごを一つあげます。", "I'll give Kappa an apple."],
     ["このペンをあげます。", "I'll give you this pen."],
     ["何をあげましょうか。", "What shall we give?"],
-    ["あの方はどなたですか。", "May I ask who that person is?"],
+    ["あの方はどなたですか。", "May I ask who that person over there is?"],
     ["すみません、どなたですか。", "Excuse me, may I ask who you are?"],
     ["この地図はどなたのですか。", "May I ask whose map this is?"],
     ["また会いましょう。", "Let's meet again."],
@@ -85,7 +85,7 @@
     ["神社には誰も[いました]。", "いませんでした", "いませんか", "There was no one at the shrine.", "誰も (no one) always goes with a not-verb: 誰もいませんでした."],
     ["たぬきさんはてんぐさん[を]お酒をあげました。", "に", "が", "Tanuki gave Tengu the sake.", "The person you give something to takes に: てんぐさんにあげました."],
     ["自分[に]名前を書いてください。", "の", "を", "Please write your own name.", "自分 is a noun, so it joins 名前 with の: 自分の名前."],
-    ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person is?", "To ask who someone is, say どなたですか, with no の."]
+    ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person over there is?", "To ask who someone is, say どなたですか, with no の."]
   ],
   "translate": [
     ["Only Tengu flies.", "てんぐさん[も]空を飛びます。", "だけ", "まで", "The teacher wrote “only”, so it is だけ; も means too."],
@@ -122,7 +122,9 @@
       ["you", "少し上手になりました。", "Say it has got a little better.", ["上手になりました。"], ["少し下手になりました。", "少し上手になります。"]],
       ["tengu", "テストは九時から、上の門でやる。自分でやるんだ。", "The test is at the gate at the top, from 9:00. You do it by yourself."],
       ["you", "はい、わかりました。ありがとうございました。", "Say you understand, and thank him for everything.", ["わかりました。ありがとうございました。"], ["はい、わかりません。", "はい、ごちそうさまでした。"]],
-      ["tengu", "じゃ、上の門で待っている。", "Well then, I'll be waiting at the gate at the top."]
+      ["tengu", "じゃ、上の門で待っている。", "Well then, I'll be waiting at the gate at the top."],
+      ["you", "はい、しつれいします。", "Say goodbye politely.", ["しつれいします。"], ["はい、さようなら。", "はい、おやすみなさい。"]],
+      ["tengu", "では、九時に。", "See you at 9:00, then."]
     ]
   }
 }

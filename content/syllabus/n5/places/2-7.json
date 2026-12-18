@@ -44,7 +44,7 @@
     ["出口はそこです。", "The exit is there."],
     ["出口はここじゃないです。", "The exit isn't here."],
     ["入口と出口はどこですか。", "Where are the entrance and the exit?"],
-    ["あの店の入口は小さいです。", "That shop's entrance is small."],
+    ["あの店の入口は小さいです。", "That shop over there has a small entrance."],
     ["ここの食べ物はおいしいです。", "The food here is delicious."],
     ["そこのお菓子は安いですか。", "Are the sweets there cheap?"],
     ["これはどこのパンですか。", "Where is this bread from?"]
@@ -53,7 +53,7 @@
     ["you", "すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],
     ["tanuki", "トイレはあそこです。", "The toilet is over there."],
     ["you", "あそこですか。", "Over there?"],
-    ["tanuki", "はい、あの大きい店の入口です。", "Yes, at the entrance of that big shop."],
+    ["tanuki", "はい、あの大きい店の入口です。", "Yes, at the entrance of that big shop over there."],
     ["you", "ありがとうございます。", "Thank you."],
     ["tanuki", "どういたしまして。", "You're welcome."]
   ],
@@ -76,8 +76,8 @@
     {"title": "Note: the restroom is at the big shop", "lines": [
       ["ここは小さい店です。", "This is a small shop."],
       ["お手洗いは[そこ]です。", "あそこ", "どこ", "The restroom is over there.", "The next line says あの店, a shop far from you both, so it is あそこ; そこ is near you."],
-      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop.", "The title says the restroom is at the big shop, so it is 大きい."],
-      ["あの店のパンはおいしいです。", "That shop's bread is delicious."]
+      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop over there.", "The title says the restroom is at the big shop, so it is 大きい."],
+      ["あの店のパンはおいしいです。", "The bread at that shop over there is delicious."]
     ]},
     {"title": "Kappa is at the entrance", "lines": [
       ["ここはたぬきさんの店です。", "This is Tanuki's shop."],

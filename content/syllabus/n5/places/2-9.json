@@ -9,7 +9,7 @@
     "財布": ["wallet", "これは私の財布です。", "This is my wallet."],
     "八百屋": ["greengrocer", "八百屋はどこですか。", "Where is the greengrocer?"],
     "いらっしゃいませ": ["welcome (said in shops)", "いらっしゃいませ。", "Welcome!"],
-    "店員": ["shop clerk", "あの人は店員です。", "That person is a shop clerk."]
+    "店員": ["shop clerk", "あの人は店員です。", "That person over there is a shop clerk."]
   },
   "grammar": {
     "G17": {
@@ -61,7 +61,7 @@
     ["八百屋はどこですか。", "Where is the greengrocer?"],
     ["八百屋はあそこですよ。", "The greengrocer is over there, you know."],
     ["店員さんはどこですか。", "Where is the shop clerk?"],
-    ["あの店員さんは留学生です。", "That shop clerk is an international student."],
+    ["あの店員さんは留学生です。", "That shop clerk over there is an international student."],
     ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap, you know."],
     ["いらっしゃいませ。このパンはおいしいですよ。", "Welcome! This bread is delicious, you know."],
     ["ここの水を飲みますか。", "Do you drink the water here?"]

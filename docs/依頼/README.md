@@ -29,6 +29,7 @@
 | 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 出した | — |
 | 2026-12-18 | content → app | [教えた語の点検（audit-taught）に残る 7 件を、アプリの側で直してほしい](app/2026-12-18_contentからapp_教えた語の点検の残り7件.md) | 出した | — |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
+| 2026-12-18 | content → review | [N4 の町と場所への割り当ての案（#167）の点検](review/2026-12-18_contentからreview_N4の割り当ての点検.md) | 出した | — |
 
 ## 済み・取り下げ
 

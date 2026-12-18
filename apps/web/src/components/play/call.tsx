@@ -487,13 +487,49 @@ function RoundButton({ label, onClick, tone, wiggle = false, children }: { label
 
 /** What has been said so far: the caller's lines on the left (tap a word, or hear it again), yours on the right. */
 function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller>; sub: string }) {
+  const box = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  // Whether the talk follows its last line. A new line follows it again; scrolling up by hand (wheel, touch, keys,
+  // the scroll bar) stops it until the student is back at the end.
+  const follow = useRef(true);
+  const byHand = useRef(false);
   const show = useShow();
   useEffect(() => {
+    follow.current = true;
+    byHand.current = false;
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); // (newer browsers return a promise: not a cleanup)
   }, [bubbles.length, english]);
+  // The answer area below comes in (and changes its height) after the caller's line: the talk gets shorter, so keep
+  // the caller's last line and its button in view.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const seen = new ResizeObserver(() => {
+      if (follow.current) el.scrollTop = el.scrollHeight;
+    });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+  const hand = () => {
+    byHand.current = true;
+  };
+  const scrolled = () => {
+    const el = box.current;
+    if (!el) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 32) follow.current = true;
+    else if (byHand.current) follow.current = false;
+  };
   return (
-    <div className="relative mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
+    <div
+      ref={box}
+      onScroll={scrolled}
+      onWheel={hand}
+      onTouchMove={hand}
+      onPointerDown={hand}
+      onKeyDown={hand}
+      className="relative mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3"
+      aria-live="polite"
+    >
       {bubbles.map((b, i) =>
         b.who === "them" ? (
           <div key={i} className="animate-rise flex items-start gap-2">

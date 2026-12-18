@@ -2826,5 +2826,572 @@
         "Keep the て: 食べてから."
       ]
     ]
+  },
+  "G54": {
+    "form": [
+      "Verb て-form ＋ もいいですか",
+      "Verb て-form ＋ もいいです（よ）"
+    ],
+    "points": [
+      "Take the て-form and add もいいですか to ask if you may: 入って → 入ってもいいですか (May I go in?).",
+      "To say yes: はい、いいですよ, or say the verb again: はい、入ってもいいですよ.",
+      "Without か it gives permission: 使ってもいいです (You may use it).",
+      "Here も does not mean \"too\": てもいい together means \"it is all right if you …\".",
+      "To say no, people often say すみません; the rule form, てはいけません, comes in the next place."
+    ],
+    "examples": [
+      [
+        "シャワーを浴びてもいいですか。",
+        "May I take a shower?",
+        ""
+      ],
+      [
+        "はい、浴びてもいいですよ。",
+        "Yes, you may take one.",
+        "saying yes"
+      ],
+      [
+        "部屋で写真を撮ってもいいですか。",
+        "May I take photos in the room?",
+        ""
+      ],
+      [
+        "かばんをここに置いてもいいですか。",
+        "May I put my bag here?",
+        ""
+      ],
+      [
+        "せっけんを使ってもいいです。",
+        "You may use the soap.",
+        "giving permission"
+      ]
+    ],
+    "mistakes": [
+      [
+        "お風呂に入るもいいですか。",
+        "お風呂に入ってもいいですか。",
+        "Use the て-form before もいいですか, not the dictionary form."
+      ],
+      [
+        "写真を撮ってはいいですか。",
+        "写真を撮ってもいいですか。",
+        "Asking if you may is てもいい, with も."
+      ]
+    ]
+  },
+  "G55": {
+    "form": [
+      "Verb て-form ＋ はいけません"
+    ],
+    "points": [
+      "てはいけません says something is not allowed: 泳いではいけません (You must not swim).",
+      "The は is read わ.",
+      "It is what rules and signs say, and what people in charge say, like the hotel staff.",
+      "To answer てもいいですか with no: いいえ、〜てはいけません."
+    ],
+    "examples": [
+      [
+        "お風呂で泳いではいけません。",
+        "You must not swim in the bath.",
+        ""
+      ],
+      [
+        "ここでたばこを吸ってはいけません。",
+        "You must not smoke here.",
+        ""
+      ],
+      [
+        "靴で入ってはいけません。",
+        "You must not go in with your shoes on.",
+        ""
+      ],
+      [
+        "いいえ、泳いではいけません。",
+        "No, you must not swim.",
+        "answering てもいいですか"
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここで泳ぐてはいけません。",
+        "ここで泳いではいけません。",
+        "Use the て-form: 泳ぐ → 泳いで."
+      ],
+      [
+        "お風呂で走ってはいいです。",
+        "お風呂で走ってはいけません。",
+        "ては goes with いけません; to say you may, it is てもいいです."
+      ]
+    ]
+  },
+  "G73": {
+    "form": [
+      "い-adjective ＋ んです",
+      "Noun / な-adjective ＋ な ＋ んです",
+      "… んですか"
+    ],
+    "points": [
+      "んです explains: it gives the reason or the story behind something. 足が痛いんです: My feet hurt, you see (that is why…).",
+      "After an い-adjective, put んです straight on: 痛いんです.",
+      "After a noun or a な-adjective, put な in between: 有名なんです.",
+      "んですか asks for the story: どこが痛いんですか (Where does it hurt?).",
+      "For a plain fact with nothing to explain, です is enough."
+    ],
+    "examples": [
+      [
+        "頭が痛いんです。",
+        "I have a headache, you see.",
+        ""
+      ],
+      [
+        "どこが痛いんですか。",
+        "Where does it hurt?",
+        "asking for the story"
+      ],
+      [
+        "このお風呂は有名なんです。",
+        "This bath is famous, you see.",
+        "な-adjective ＋ な"
+      ],
+      [
+        "友達は来ません。頭が痛いんです。",
+        "My friend isn't coming. They have a headache, you see.",
+        "giving the reason"
+      ]
+    ],
+    "mistakes": [
+      [
+        "頭が痛いなんです。",
+        "頭が痛いんです。",
+        "An い-adjective takes んです with no な."
+      ],
+      [
+        "このお風呂は有名んです。",
+        "このお風呂は有名なんです。",
+        "A な-adjective needs な before んです."
+      ]
+    ]
+  },
+  "G56": {
+    "form": [
+      "る-verb: 〜る → 〜ない（浴びる → 浴びない）",
+      "う-verb: last sound → あ-sound ＋ ない（飲む → 飲まない）",
+      "〜う → 〜わない（吸う → 吸わない）",
+      "来る → 来ない（こない）"
+    ],
+    "points": [
+      "The ない-form is the plain \"not\" of a verb. You make it from the dictionary form.",
+      "る-verbs drop る and add ない: 浴びる → 浴びない, 食べる → 食べない.",
+      "う-verbs change the last sound to the あ-sound: 飲む → 飲まない, 入る → 入らない, 行く → 行かない.",
+      "A verb ending in う takes わ, not あ: 吸う → 吸わない, 使う → 使わない.",
+      "来る becomes 来ない, read こない.",
+      "In polite talk you still say ません. The ない-form goes inside patterns, like ないでください."
+    ],
+    "examples": [
+      [
+        "お風呂に入らないでください。",
+        "Please don't get in the bath.",
+        "入る → 入らない"
+      ],
+      [
+        "ここでたばこを吸わないでください。",
+        "Please don't smoke here.",
+        "吸う → 吸わない"
+      ],
+      [
+        "写真を撮らないでください。",
+        "Please don't take photos.",
+        "撮る → 撮らない"
+      ],
+      [
+        "どうして病院に行かないんですか。",
+        "Why aren't you going to the hospital?",
+        "行く → 行かない"
+      ]
+    ],
+    "mistakes": [
+      [
+        "ここでたばこを吸あないでください。",
+        "ここでたばこを吸わないでください。",
+        "A verb ending in う takes わ: 吸わない."
+      ],
+      [
+        "お風呂に入りないでください。",
+        "お風呂に入らないでください。",
+        "入る is a う-verb: る becomes ら, so 入らない."
+      ]
+    ]
+  },
+  "G57": {
+    "form": [
+      "Verb ない-form ＋ でください"
+    ],
+    "points": [
+      "ないでください asks someone not to do something: 入らないでください (Please don't go in).",
+      "Compare: 入ってください (please go in), 入らないでください (please don't go in).",
+      "It is softer than てはいけません, which states a rule.",
+      "Make the ない-form first, then add でください."
+    ],
+    "examples": [
+      [
+        "写真を撮らないでください。",
+        "Please don't take photos.",
+        ""
+      ],
+      [
+        "今日、外に出ないでください。",
+        "Please don't go outside today.",
+        ""
+      ],
+      [
+        "走らないでください。危ないですよ。",
+        "Please don't run. It's dangerous, you know.",
+        ""
+      ],
+      [
+        "かばんをここに置かないでください。",
+        "Please don't put your bag here.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "お風呂に入らなくてください。",
+        "お風呂に入らないでください。",
+        "It is ない, then で: 入らないでください."
+      ],
+      [
+        "ここに入るないでください。",
+        "ここに入らないでください。",
+        "Make the ない-form first: 入る → 入らない."
+      ]
+    ]
+  },
+  "G58": {
+    "form": [
+      "Verb (dictionary form)。",
+      "Verb (dictionary form) ＋ Noun"
+    ],
+    "points": [
+      "The dictionary form is the plain form of a verb, the one on word cards: 行く, 食べる, 起きる.",
+      "You have been turning it into ます: 行く → 行きます. ます is polite; the dictionary form is plain.",
+      "In notes, plans and diaries, people write it as it is: 明日、六時に起きる.",
+      "It goes right before a noun to say more about it: 台所に行く階段 (the stairs that go to the kitchen).",
+      "When you talk to people, keep using ます.",
+      "Patterns like 〜のが好き and 〜前に are built on it; they come in the next places."
+    ],
+    "examples": [
+      [
+        "明日、六時に起きる。",
+        "Tomorrow I'll get up at 6:00.",
+        "a note"
+      ],
+      [
+        "八時にホテルを出る。",
+        "I'll leave the hotel at 8:00.",
+        "a note"
+      ],
+      [
+        "これは台所に行く階段です。",
+        "These are the stairs that go to the kitchen.",
+        "before a noun"
+      ],
+      [
+        "私たちが使う部屋は三階です。",
+        "The room we're using is on the 3rd floor.",
+        "before a noun"
+      ]
+    ],
+    "mistakes": [
+      [
+        "台所に行きます階段はどこですか。",
+        "台所に行く階段はどこですか。",
+        "Before a noun, use the dictionary form, not ます."
+      ],
+      [
+        "明日、六時に起きるます。",
+        "明日、六時に起きます。",
+        "Write 起きる or 起きます, not both."
+      ]
+    ]
+  },
+  "G61": {
+    "form": [
+      "Noun ＋ が ＋ できます／できません"
+    ],
+    "points": [
+      "できます means can: 日本語ができます (I can speak Japanese).",
+      "What you can do takes が, not を: 料理ができます.",
+      "Can't: できません.",
+      "It also says something can be done in a place: ここでスポーツはできません."
+    ],
+    "examples": [
+      [
+        "日本語ができますか。",
+        "Can you speak Japanese?",
+        ""
+      ],
+      [
+        "友達は料理ができます。",
+        "My friend can cook.",
+        ""
+      ],
+      [
+        "ギターができます。",
+        "I can play the guitar.",
+        ""
+      ],
+      [
+        "かっぱさんは英語ができません。",
+        "Kappa can't speak English.",
+        "can't"
+      ],
+      [
+        "ここでスポーツはできません。",
+        "You can't do sports here.",
+        "in a place"
+      ]
+    ],
+    "mistakes": [
+      [
+        "私は英語をできます。",
+        "私は英語ができます。",
+        "What you can do takes が."
+      ],
+      [
+        "友達は料理ができるです。",
+        "友達は料理ができます。",
+        "できる is a verb: polite, it is できます."
+      ]
+    ]
+  },
+  "G59": {
+    "form": [
+      "Verb (dictionary form) ＋ の ＋ が好きです"
+    ],
+    "points": [
+      "の after the dictionary form turns an action into a thing: 読むの (reading).",
+      "Then use it like any liked thing: 読むのが好きです (I like reading).",
+      "Keep が before 好き, as in 魚が好きです.",
+      "The verb keeps its own words: 本を読むのが好きです, 犬と遊ぶのが好きです.",
+      "Not liked: 〜のが好きじゃないです. Liked a lot: 〜のが大好きです."
+    ],
+    "examples": [
+      [
+        "本を読むのが好きです。",
+        "I like reading books.",
+        ""
+      ],
+      [
+        "写真を撮るのが好きです。",
+        "I like taking photos.",
+        ""
+      ],
+      [
+        "犬と遊ぶのが好きです。",
+        "I like playing with dogs.",
+        ""
+      ],
+      [
+        "温泉に入るのが好きですか。",
+        "Do you like going in hot springs?",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "本を読むが好きです。",
+        "本を読むのが好きです。",
+        "A verb needs の before が好き."
+      ],
+      [
+        "本を読みますのが好きです。",
+        "本を読むのが好きです。",
+        "Before の, use the dictionary form."
+      ]
+    ]
+  },
+  "G60": {
+    "form": [
+      "Verb (dictionary form) ＋ の ＋ が上手です／下手です"
+    ],
+    "points": [
+      "Like 〜のが好き: dictionary form, の, が, then 上手です (good at) or 下手です (bad at).",
+      "かっぱさんは泳ぐのが上手です: Kappa is good at swimming.",
+      "上手 praises, so use it about other people. About yourself, 下手です sounds modest and is fine.",
+      "With a noun you already know the short way: 料理が上手です."
+    ],
+    "examples": [
+      [
+        "かっぱさんは泳ぐのが上手です。",
+        "Kappa is good at swimming.",
+        ""
+      ],
+      [
+        "友達は写真を撮るのが上手です。",
+        "My friend is good at taking photos.",
+        ""
+      ],
+      [
+        "たぬきさんは歌うのが下手です。",
+        "Tanuki is bad at singing.",
+        ""
+      ],
+      [
+        "私は料理を作るのが下手です。",
+        "I'm bad at cooking.",
+        "modest, about yourself"
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんは泳ぐが上手です。",
+        "かっぱさんは泳ぐのが上手です。",
+        "A verb needs の before が上手."
+      ],
+      [
+        "かっぱさんは泳ぐのを上手です。",
+        "かっぱさんは泳ぐのが上手です。",
+        "上手 takes が, like 好き."
+      ]
+    ]
+  },
+  "G62": {
+    "form": [
+      "Verb (dictionary form) ＋ 前に、…",
+      "Noun ＋ の ＋ 前に、…"
+    ],
+    "points": [
+      "前に after the dictionary form says \"before doing\": 寝る前に (before going to bed).",
+      "The verb before 前に stays in the dictionary form, even when you talk about the past.",
+      "With a noun, use の: 晩ご飯の前に (before dinner).",
+      "前 also means \"in front of\" (駅の前); with に after a verb it is about time."
+    ],
+    "examples": [
+      [
+        "寝る前に、歯を磨きます。",
+        "I brush my teeth before going to bed.",
+        ""
+      ],
+      [
+        "お風呂に入る前に、シャワーを浴びます。",
+        "I take a shower before getting into the bath.",
+        ""
+      ],
+      [
+        "晩ご飯を食べる前に、手を洗ってください。",
+        "Please wash your hands before eating dinner.",
+        ""
+      ],
+      [
+        "電車に乗る前に、切符を買います。",
+        "I buy a ticket before getting on the train.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "寝ます前に、歯を磨きます。",
+        "寝る前に、歯を磨きます。",
+        "Before 前に, use the dictionary form."
+      ],
+      [
+        "寝る前で、歯を磨きます。",
+        "寝る前に、歯を磨きます。",
+        "前 takes に when it is about time."
+      ]
+    ]
+  },
+  "G74": {
+    "form": [
+      "Verb ます-stem ＋ すぎます",
+      "い-adjective without い ＋ すぎます"
+    ],
+    "points": [
+      "すぎます means too much: more than is good.",
+      "Verbs: take the ます-form, drop ます, add すぎます: 食べます → 食べすぎます. Past: 食べすぎました.",
+      "い-adjectives drop the い: 熱い → 熱すぎます, 多い → 多すぎます, 小さい → 小さすぎます."
+    ],
+    "examples": [
+      [
+        "食べすぎました。",
+        "I ate too much.",
+        ""
+      ],
+      [
+        "お茶を飲みすぎました。",
+        "I drank too much tea.",
+        ""
+      ],
+      [
+        "このお風呂は熱すぎます。",
+        "This bath is too hot.",
+        "い-adjective"
+      ],
+      [
+        "料理が多すぎます。",
+        "There's too much food.",
+        "い-adjective"
+      ]
+    ],
+    "mistakes": [
+      [
+        "かっぱさんは食べるすぎました。",
+        "かっぱさんは食べすぎました。",
+        "すぎます goes on the ます-stem: 食べ."
+      ],
+      [
+        "このお風呂は熱いすぎます。",
+        "このお風呂は熱すぎます。",
+        "Drop the い of an い-adjective."
+      ]
+    ]
+  },
+  "G75": {
+    "form": [
+      "Verb / い-adjective ＋ ので、…",
+      "Noun / な-adjective ＋ な ＋ ので、…"
+    ],
+    "points": [
+      "ので gives a reason, like から, but sounds softer and more polite.",
+      "The reason comes first: おいしいので、食べすぎました.",
+      "After a verb or an い-adjective, put ので straight on.",
+      "After a noun or a な-adjective, put な in between: 風邪なので, 静かなので.",
+      "ので is a good choice when you explain politely, for example why you can't do something."
+    ],
+    "examples": [
+      [
+        "おいしいので、食べすぎました。",
+        "It's delicious, so I ate too much.",
+        ""
+      ],
+      [
+        "友達は風邪なので、少し食べました。",
+        "My friend has a cold, so they ate a little.",
+        "noun ＋ な"
+      ],
+      [
+        "このホテルは静かなので、好きです。",
+        "This hotel is quiet, so I like it.",
+        "な-adjective ＋ な"
+      ],
+      [
+        "うるさいので、窓を閉めます。",
+        "It's noisy, so I'll close the window.",
+        ""
+      ]
+    ],
+    "mistakes": [
+      [
+        "風邪ので、少し食べました。",
+        "風邪なので、少し食べました。",
+        "After a noun, put な before ので."
+      ],
+      [
+        "おいしいなので、食べすぎました。",
+        "おいしいので、食べすぎました。",
+        "An い-adjective takes ので with no な."
+      ]
+    ]
   }
 }

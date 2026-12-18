@@ -1,0 +1,122 @@
+{
+  "words": {
+    "今晩": ["tonight, this evening", "今晩、ホテルで晩ご飯を食べます。", "Tonight we'll eat dinner at the hotel."],
+    "すぐに": ["right away, at once", "すぐに行きます。", "I'll go right away."],
+    "早い": ["early", "明日の朝は早いです。", "Tomorrow morning is an early start."],
+    "遅い": ["late; slow", "晩ご飯は八時です。少し遅いですね。", "Dinner is at 8:00. That's a little late, isn't it?"],
+    "大変": ["hard, tough; a lot of trouble", "大変な一日でしたね。", "It was a hard day, wasn't it?"],
+    "まずい": ["tasting bad", "まずい薬ですね。", "This medicine tastes bad, doesn't it?"],
+    "うるさい": ["noisy, loud", "隣の部屋はうるさいですね。", "The room next door is noisy, isn't it?"],
+    "汚い": ["dirty", "テーブルが汚いです。", "The table is dirty."]
+  },
+  "grammar": {
+    "G74": {
+      "explain": "すぎます means too much. Put it on the ます-stem of a verb: 食べます → 食べすぎます (eat too much), 食べすぎました (ate too much). With an い-adjective, drop the い: 熱い → 熱すぎます (too hot). It always says more than is good.",
+      "examples": [["食べすぎました。", "I ate too much."], ["このお風呂は熱すぎます。", "This bath is too hot."]]
+    },
+    "G75": {
+      "explain": "ので gives a reason, like から, but sounds softer and more polite: おいしいので、食べすぎました (It was delicious, so I ate too much). The reason comes first. After an い-adjective or a verb, put ので straight on; after a noun or a な-adjective, put な in between: 風邪なので, 静かなので.",
+      "examples": [["おいしいので、食べすぎました。", "It's delicious, so I ate too much."], ["友達は風邪なので、少し食べました。", "My friend has a cold, so they ate a little."]]
+    }
+  },
+  "sentences": [
+    ["今晩の料理は何ですか。", "What's the food tonight?"],
+    ["今晩、外のお風呂に入ります。", "Tonight I'll go into the outdoor bath."],
+    ["今晩、友達はお風呂に入りません。", "My friend won't take a bath tonight."],
+    ["すぐに来てください。", "Please come right away."],
+    ["友達は晩ご飯を食べてから、すぐに薬を飲みます。", "My friend will take the medicine right after eating dinner."],
+    ["たぬきさんはすぐに来ました。", "Tanuki came right away."],
+    ["お風呂から出て、すぐに寝ます。", "I'll go to bed right after getting out of the bath."],
+    ["かっぱさんは食べるのが早いです。", "Kappa eats fast."],
+    ["早く寝てください。", "Please go to bed early."],
+    ["六時は早いですね。", "6:00 is early, isn't it?"],
+    ["遅いですから、寝ましょう。", "It's late, so let's go to bed."],
+    ["かっぱさん、遅いですよ。", "Kappa, you're late, you know."],
+    ["遅い時間に食べすぎました。", "I ate too much at a late hour."],
+    ["階段で三階まで行きました。大変でした。", "We went up to the 3rd floor by the stairs. It was hard work."],
+    ["料理を作るのは大変です。", "Cooking is hard work."],
+    ["この料理はまずくないです。とてもおいしいです。", "This food doesn't taste bad. It's very good."],
+    ["まずいお茶は飲みたくないです。", "I don't want to drink tea that tastes bad."],
+    ["うるさいので、窓を閉めます。", "It's noisy, so I'll close the window."],
+    ["かっぱさん、うるさいですよ。", "Kappa, you're being noisy, you know."],
+    ["手が汚いですよ。洗ってください。", "Your hands are dirty, you know. Please wash them."],
+    ["汚い靴で入らないでください。", "Please don't come in with dirty shoes."],
+    ["かっぱさんはご飯を食べすぎました。", "Kappa ate too much rice."],
+    ["お茶を飲みすぎました。", "I drank too much tea."],
+    ["料理が多すぎます。", "There's too much food."],
+    ["歩きすぎました。足が痛いんです。", "I walked too much. My feet hurt, you see."],
+    ["このテーブルは小さすぎます。", "This table is too small."],
+    ["おいしいので、食べすぎました。", "It's delicious, so I ate too much."],
+    ["友達は風邪なので、少し食べました。", "My friend has a cold, so they ate a little."],
+    ["明日は早いので、六時に起きます。", "We start early tomorrow, so I'll get up at 6:00."],
+    ["このホテルは静かなので、好きです。", "This hotel is quiet, so I like it."],
+    ["魚が好きなので、魚を食べます。", "I like fish, so I'll have the fish."],
+    ["疲れましたので、早く寝ます。", "I'm tired, so I'll go to bed early."],
+    ["今晩の魚はおいしいですね。", "The fish tonight is delicious, isn't it?"],
+    ["すぐに医者を呼んでください。", "Please call the doctor right away."],
+    ["かっぱさんはすぐに寝ました。", "Kappa went to sleep right away."],
+    ["朝ご飯は七時です。あまり早くないです。", "Breakfast is at 7:00. It's not very early."],
+    ["大変です！かっぱさんがいません。", "Oh no! Kappa isn't here."],
+    ["廊下で子供がうるさいです。", "The children in the hallway are noisy."],
+    ["汚い手で食べないでください。", "Please don't eat with dirty hands."],
+    ["高すぎますから、買いません。", "It's too expensive, so I won't buy it."],
+    ["暑いので、窓を開けます。", "It's hot, so I'll open the window."]
+  ],
+  "dialogue": [
+    ["tanuki", "晩ご飯です。今晩は魚と肉と野菜です。どうぞ。", "Here's dinner. Tonight it's fish, meat and vegetables. Please, go ahead."],
+    ["kappa", "とてもおいしいです！", "It's really good!"],
+    ["you", "友達は風邪なので、少し食べます。", "My friend has a cold, so they'll eat a little."],
+    ["kappa", "おいしいので、食べすぎました。おなかが痛いんです。", "It's delicious, so I ate too much. My stomach hurts, you see."],
+    ["you", "明日は早いので、今晩は早く寝ます。", "We start early tomorrow, so tonight we'll go to bed early."],
+    ["tanuki", "はい。おやすみなさい。", "OK. Good night."]
+  ],
+  "questions": [
+    ["What's for dinner tonight?", "Fish, meat and vegetables", "Fish, eggs and rice", "Curry and vegetables"],
+    ["Why does the friend eat only a little?", "They have a cold", "The food tastes bad", "They ate too much"],
+    ["Why does Kappa's stomach hurt?", "He ate too much", "He has a cold", "The fish tasted bad"]
+  ],
+  "homework": [
+    ["[食べるすぎ]ました。", "食べすぎ", "食べてすぎ", "I ate too much.", "すぎます goes on the ます-stem: 食べます → 食べすぎます, 食べすぎました."],
+    ["このお風呂は[熱いすぎ]ます。", "熱すぎ", "熱くすぎ", "This bath is too hot.", "With an い-adjective, drop the い and add すぎます: 熱い → 熱すぎます."],
+    ["風邪[ので]、少し食べました。", "なので", "がので", "I have a cold, so I ate a little.", "After a noun, ので needs な in between: 風邪なので."],
+    ["明日は[遅い]ので、早く寝ます。", "早い", "うるさい", "We start early tomorrow, so I'll go to bed early.", "Going to bed early fits an early start, so it is 早い; 遅い means late."]
+  ],
+  "translate": [
+    ["It's late, so let's go to bed.", "[早い]ですから、寝ましょう。", "遅い", "大変", "The teacher wrote “late”, so it is 遅い; 早い means early."],
+    ["The room next door is noisy.", "隣の部屋は[静か]です。", "うるさい", "汚い", "The teacher wrote “noisy”, so it is うるさい; 静か means quiet."],
+    ["I drank too much tea.", "お茶を[飲みました]。", "飲みすぎました", "飲みませんでした", "The teacher wrote “too much”, so it is 飲みすぎました; 飲みました only says you drank it."],
+    ["Tonight I'll go into the outdoor bath.", "[明日]、外のお風呂に入ります。", "今晩", "今朝", "The teacher wrote “tonight”, so it is 今晩; 明日 means tomorrow."]
+  ],
+  "essay": [
+    {"title": "Too much dinner", "lines": [
+      ["今晩、ホテルの部屋で晩ご飯を食べました。", "Tonight we ate dinner in the hotel room."],
+      ["魚と肉と野菜とご飯です。", "There was fish, meat, vegetables and rice."],
+      ["とてもおいしかったので、[少し食べました]。", "食べすぎました", "食べませんでした", "It was very good, so I ate too much.", "The title says too much, and Kappa's stomach hurts after it, so it is 食べすぎました."],
+      ["おなかが痛いんです。", "My stomach hurts, you see."]
+    ]},
+    {"title": "An early start tomorrow", "lines": [
+      ["明日、六時に起きます。", "Tomorrow I'll get up at 6:00."],
+      ["七時に朝ご飯を食べます。", "I'll eat breakfast at 7:00."],
+      ["明日は早いので、今晩は[遅く]寝ます。", "早く", "早い", "We start early tomorrow, so tonight I'll go to bed early.", "An early start means going to bed early, so it is 早く; 遅く means late."],
+      ["おやすみなさい。", "Good night."]
+    ]}
+  ],
+  "call": {
+    "from": "tanuki",
+    "about": "Tanuki calls after dinner to look back on the day and plan tomorrow.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["tanuki", "もしもし、たぬきです。晩ご飯はどうでしたか。", "Hello, it's Tanuki. How was dinner?"],
+      ["you", "とてもおいしかったです。", "Say it was very good.", ["おいしかったです。", "とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
+      ["tanuki", "そうですか。かっぱさんは大丈夫ですか。", "I see. Is Kappa all right?"],
+      ["you", "かっぱさんは食べすぎました。", "Say Kappa ate too much.", ["食べすぎました。", "かっぱさんはご飯を食べすぎました。"], ["かっぱさんは飲みすぎました。", "かっぱさんは食べませんでした。"]],
+      ["tanuki", "おなかが痛いんですね。お友達の風邪はどうですか。", "His stomach hurts, then. How is your friend's cold?"],
+      ["you", "薬を飲みました。今、寝ています。", "Say they took the medicine and are sleeping now.", ["薬を飲んで、今、寝ています。", "今、寝ています。"], ["薬を飲みませんでした。", "今、お風呂に入っています。"]],
+      ["tanuki", "足はどうですか。今晩、外のお風呂に入りますか。", "How are your feet? Will you go into the outdoor bath tonight?"],
+      ["you", "足は大丈夫です。十時に入ります。", "Say your feet are fine and you'll go in at 10:00.", ["大丈夫です。十時に入ります。", "足は大丈夫です。今晩、十時に入ります。"], ["足は大丈夫です。十時に入りました。", "足が痛いんです。十時に入ります。"]],
+      ["tanuki", "明日は早いですよ。七時に朝ご飯です。八時にホテルを出ますね。", "Tomorrow is an early start, you know. Breakfast is at 7:00. You'll leave the hotel at 8:00, right?"],
+      ["you", "はい、八時に出ます。", "Say yes, you'll leave at 8:00.", ["八時に出ます。", "はい、八時です。"], ["はい、七時に出ます。", "はい、八時に着きます。"]],
+      ["tanuki", "明日は天狗さんに会いに行きますね。早く寝てください。しつれいします。", "Tomorrow you're off to see Tengu, right? Go to bed early. Goodbye."]
+    ]
+  }
+}

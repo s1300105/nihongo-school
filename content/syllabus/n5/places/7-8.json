@@ -1,0 +1,93 @@
+{
+  "words": {
+    "歯": ["tooth, teeth", "歯が白いですね。", "Your teeth are white, aren't they?"],
+    "磨く": ["to brush (teeth); to polish", "毎晩、歯を磨きます。", "I brush my teeth every night."],
+    "寝る": ["to go to bed; to sleep", "毎晩、十一時に寝ます。", "I go to bed at 11:00 every night."],
+    "熱い": ["hot (to the touch)", "このお茶は熱いです。", "This tea is hot."],
+    "冷たい": ["cold (to the touch)", "冷たい水をください。", "Cold water, please."],
+    "ぬるい": ["lukewarm, not hot enough", "このお風呂はぬるいです。", "This bath is lukewarm."]
+  },
+  "grammar": {
+    "G62": {
+      "explain": "To say you do something before something else, put 前に after the dictionary form: 寝る前に、歯を磨きます (I brush my teeth before going to bed). The verb before 前に stays in the dictionary form even when the sentence is about the past. With a noun, use の: 晩ご飯の前に (before dinner).",
+      "examples": [["寝る前に、歯を磨きます。", "I brush my teeth before going to bed."], ["お風呂に入る前に、シャワーを浴びます。", "I take a shower before getting into the bath."]]
+    }
+  },
+  "sentences": [
+    ["歯を見せてください。", "Please show me your teeth."],
+    ["かっぱさんに歯はありますか。", "Does Kappa have teeth?"],
+    ["甘いお菓子は歯に悪いです。", "Sweet snacks are bad for your teeth."],
+    ["歯が痛いんです。", "My tooth hurts, you see."],
+    ["歯を磨いてから、寝ます。", "I brush my teeth, then go to bed."],
+    ["かっぱさんは頭のお皿を磨きます。", "Kappa polishes the plate on his head."],
+    ["朝ご飯を食べてから、歯を磨きます。", "I brush my teeth after eating breakfast."],
+    ["何時に寝ますか。", "What time do you go to bed?"],
+    ["友達は九時に寝ます。", "My friend will go to bed at 9:00."],
+    ["私は十時半に寝ます。", "I'll go to bed at 10:30."],
+    ["かっぱさんは寝ています。", "Kappa is sleeping."],
+    ["ベッドで寝るのが好きです。", "I like sleeping in a bed."],
+    ["熱いお茶をどうぞ。", "Have some hot tea."],
+    ["お風呂が熱いです。", "The bath is hot."],
+    ["熱いですよ。ゆっくり飲んでください。", "It's hot, you know. Please drink it slowly."],
+    ["熱いお風呂は好きじゃないです。", "I don't like hot baths."],
+    ["冷蔵庫に冷たい牛乳があります。", "There's cold milk in the fridge."],
+    ["手が冷たいですね。", "Your hands are cold, aren't they?"],
+    ["冷たい水を飲みたいです。", "I want to drink cold water."],
+    ["この水は冷たくないです。", "This water isn't cold."],
+    ["お茶がぬるいです。", "The tea is lukewarm."],
+    ["ぬるいお風呂が好きです。", "I like lukewarm baths."],
+    ["外のお風呂は少しぬるいです。", "The outdoor bath is a little lukewarm."],
+    ["お風呂は熱いですか、ぬるいですか。", "Is the bath hot or lukewarm?"],
+    ["寝る前に、歯を磨きます。", "I brush my teeth before going to bed."],
+    ["寝る前に、外のお風呂に入ります。", "I'll go into the outdoor bath before going to bed."],
+    ["寝る前に、本を読みます。", "I read a book before going to bed."],
+    ["寝る前に、冷たい水を飲みます。", "I drink cold water before going to bed."],
+    ["寝る前に、テレビを消してください。", "Please turn off the TV before going to bed."],
+    ["晩ご飯を食べる前に、手を洗ってください。", "Please wash your hands before eating dinner."],
+    ["お風呂に入る前に、シャワーを浴びます。", "I take a shower before getting into the bath."],
+    ["出かける前に、鍵を閉めてください。", "Please lock the door before going out."],
+    ["電車に乗る前に、切符を買います。", "I buy a ticket before getting on the train."],
+    ["食べる前に、写真を撮ってもいいですか。", "May I take a photo before eating?"],
+    ["夜十時に外のお風呂に入って、十時半に寝ます。", "At 10:00 at night I'll go into the outdoor bath, and I'll go to bed at 10:30."],
+    ["お風呂から出て、歯を磨きます。", "I'll get out of the bath and brush my teeth."],
+    ["熱い牛乳を飲みたいです。", "I want to drink hot milk."]
+  ],
+  "dialogue": [
+    ["tanuki", "熱いお茶をどうぞ。冷たい水もありますよ。", "Have some hot tea. There's cold water too, you know."],
+    ["kappa", "私は冷たい水がいいです。", "I'd like the cold water."],
+    ["you", "外のお風呂は十一時までですか。", "Is the outdoor bath open until 11:00?"],
+    ["tanuki", "はい。でも、少しぬるいですよ。", "Yes. But it's a little lukewarm, you know."],
+    ["you", "ぬるいお風呂は好きです。寝る前に入ります。", "I like lukewarm baths. I'll go in before going to bed."],
+    ["kappa", "私も入ります。それから、歯を磨いて寝ます。", "I'll go in too. Then I'll brush my teeth and go to bed."]
+  ],
+  "questions": [
+    ["What does Kappa want to drink?", "Cold water", "Hot tea", "Cold milk"],
+    ["What is the outdoor bath like?", "A little lukewarm", "Very hot", "Cold"],
+    ["When will you go into the outdoor bath?", "Before going to bed", "Before dinner", "Tomorrow morning"]
+  ],
+  "homework": [
+    ["[寝ます]前に、歯を磨きます。", "寝る", "寝て", "I brush my teeth before going to bed.", "Before 前に, a verb takes its dictionary form: 寝る前に."],
+    ["お風呂に入る前[で]、シャワーを浴びます。", "に", "を", "I take a shower before getting into the bath.", "The time when something happens takes に: 入る前に, like 九時に."],
+    ["お茶が[暑い]です。", "熱い", "厚い", "The tea is hot.", "Tea is hot to the touch, so it is 熱い; 暑い is for hot weather."],
+    ["歯を[磨きて]から、寝ます。", "磨いて", "磨くて", "I brush my teeth, then go to bed.", "磨く ends in く: its て-form is 磨いて."]
+  ],
+  "translate": [
+    ["The bath is lukewarm.", "お風呂が[熱い]です。", "ぬるい", "冷たい", "The teacher wrote “lukewarm”, so it is ぬるい; 熱い means hot."],
+    ["I want to drink cold milk.", "[熱い]牛乳を飲みたいです。", "冷たい", "ぬるい", "The teacher wrote “cold”, so it is 冷たい; 熱い means hot."],
+    ["I take a shower before going to bed.", "[出かける]前に、シャワーを浴びます。", "寝る", "起きる", "The teacher wrote “before going to bed”, so it is 寝る; 出かける means go out."],
+    ["My friend will go to bed at 9:00.", "友達は九時に[起きます]。", "寝ます", "出ます", "The teacher wrote “go to bed”, so it is 寝ます; 起きます means get up."]
+  ],
+  "essay": [
+    {"title": "Hot tea, cold water", "lines": [
+      ["たぬきさんは熱いお茶と冷たい水を持って来ました。", "Tanuki brought hot tea and cold water."],
+      ["友達は熱いお茶を飲みました。", "My friend drank the hot tea."],
+      ["私は[熱い]水を飲みました。", "冷たい", "ぬるい", "I drank the cold water.", "Tanuki brought hot tea and cold water, so the water Kappa drank was 冷たい."],
+      ["おいしかったです。", "It was good."]
+    ]},
+    {"title": "Bath, teeth, bed", "lines": [
+      ["夜十時に外のお風呂に入ります。", "At 10:00 at night I'll go into the outdoor bath."],
+      ["お風呂から出て、歯を磨きます。", "I'll get out of the bath and brush my teeth."],
+      ["それから、十時半に[起きます]。", "寝ます", "出ます", "Then I'll go to bed at 10:30.", "This is the night: bath, teeth, then bed, as the title says, so it is 寝ます."]
+    ]}
+  ]
+}

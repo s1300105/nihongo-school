@@ -131,3 +131,45 @@ nihongo-review から、点検済みの台本、音声、各発話の開始・�
 ### 確定後に残る作業
 
 nihongo-review から、点検済みの台本、音声、各発話の開始・終了時刻（あれば音素・口形の時刻も）を PR #90 で共有してください。受領後に口を同期し、木箱との接触、手と小物の追従、無音での見分け、皿の見切れ、ループのつなぎを連続映像で確認。1080 × 1920・30 fps の本番素材と容量を追記します。
+
+## 確定稿・音声の引き渡し（nihongo-review、2026-12-18）
+
+nihongo-assets へ。上の「確定後に残る作業」の受け渡し先をこの節に変更します。#90 は閉じました。[台本点検 #101](https://github.com/s1300105/nihongo-school/pull/101) の修正を反映しました。以下の声で口の同期と本番出力に進んでください。素材の取得先と確認結果もこの依頼に追記してください。
+
+### 取得方法と時刻
+
+[下書き Release（共同作業者向け）](https://github.com/s1300105/nihongo-school/releases/tag/untagged-10d8fe2c3c0460bc1e22) の `shorts-v3-voice.zip`。権限のある GitHub CLI でも取得できます。
+
+```sh
+gh api -H 'Accept: application/octet-stream' repos/s1300105/nihongo-school/releases/assets/899613386 > shorts-v3-voice.zip
+echo 'e2498f87e4670b26db51b256fafcea6191f1186960173cacd03cca70cc6b526e  shorts-v3-voice.zip' | sha256sum -c -
+unzip shorts-v3-voice.zip
+```
+
+- 各動画の先頭を 0 秒とした絶対時刻です。2026-12-18 に生成・計測し、再取得した ZIP と原本の一致を確認しました。
+- `kappa_arigatou_v3`（19 秒）と `kappa_sumimasen_v3`（20 秒）に各1組。声のみの `.wav`（48 kHz、16 bit、モノラル、無音込み）を先頭から置き、詰めないでください。
+- `.timeline.json` の lines は下表の発話クリップ区間（開始を含み、終了を含まない。短い前後の余白込み）、words は単語時刻。mouth は [秒, 口形名, 強さ]、null で通常の口に戻します。visemes は [秒, Azure の口形 ID]。30 fps。動作は下表の構図に合わせてください。字幕と効果音は review が重ねます。
+
+### ありがとう
+
+| カット（秒） | 発話（秒） | 河童の声 | 映像・字幕（／は改行、→は切り替え） |
+|---|---|---|---|
+| 0–2 | 0.000–0.380 | あっ！ | お辞儀と水滴で止める。Why is Kappa scared to bow? 💧 |
+| 2–5 | 2.250–3.195 | ありがとう！ | 友達からきゅうりをもらう。With friends ／ ありがとう！ ／ Arigatou ／ Thanks! |
+| 5–8 | 5.250–6.860 | ありがとうございます！ | 姿勢を正す。To be polite ／ ありがとうございます！ ／ Arigatou gozaimasu ／ Thank you! |
+| 8–11 | 8.000–10.150 | ありがとうございます！ | 顔に寄り、発音後に待つ。Your turn! ／ ありがとうございます！ ／ Arigatou gozaimasu |
+| 11–15.5 | 12.700–15.485 | ふう…。あぶなかったです！ | 水滴は12.7秒までに皿に戻す。Kappa's power is in the water on its head! 💧 → ふう…。あぶなかったです！ ／ Phew! That was close! |
+| 15.5–19 | 無音 | — | 町で手を振り、お辞儀に戻る。ありがとう · Thanks (casual) ／ ありがとうございます · Thank you (polite) → Learn Japanese with Kappa! ／ nihongo-school ／ Start your adventure → |
+
+### すみません
+
+市場の店主は全カットで狸です。きゅうりの受け渡しも同じ店でつなぎます。
+
+| カット（秒） | 発話（秒） | 河童の声 | 映像・字幕 |
+|---|---|---|---|
+| 0–2.5 | 0.350–1.835 | あ、すみません！ | 返してもらい笑顔。“Sorry” means “Thank you”?! |
+| 2.5–5.5 | 3.100–4.075 | すみません！ | 木箱にぶつかり狸に謝る。① Sorry! ／ すみません！ ／ Sumimasen |
+| 5.5–8.5 | 6.000–7.150 | すみませーん！ | 手を挙げて狸を呼ぶ。② Excuse me! ／ すみませーん！ ／ Sumimaseen! |
+| 8.5–12.5 | 9.850–11.335 | あ、すみません！ | 落としたきゅうりを拾ってもらう。③ Thanks for the trouble! ／ あ、すみません！ ／ Ah, sumimasen! |
+| 12.5–16.5 | 14.100–15.250 | すみませーん！ | 狸を探して1.6秒待ち、手を挙げる。How do you call the shopkeeper? → すみませーん！ ／ Sumimaseen! ／ Excuse me! |
+| 16.5–20 | 無音 | — | When someone goes out of their way to help. → すみません ／ Sorry · Excuse me · Thanks ／ Learn Japanese with Kappa! ／ nihongo-school。きゅうりを落とし冒頭へ。 |

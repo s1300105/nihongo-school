@@ -17,8 +17,10 @@ import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
+import { ARRIVAL_LINES } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { TownMovie } from "./town-movie";
+import { ArrivalGreeting } from "./arrival";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { buildEffects } from "./effects";
@@ -220,6 +222,12 @@ export function JourneyMap({
   const [playingMovie, setPlayingMovie] = useState(!!movie);
   const movieOver = useRef(!movie);
   const walkIn = useRef<(() => void) | null>(null);
+  // Once the walk in is over, the town's host says welcome (towns with lines; lib/speech.ts ARRIVAL_LINES).
+  const [greeting, setGreeting] = useState(false);
+  const greet = useRef(() => {});
+  greet.current = () => {
+    if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
+  };
   const endMovie = () => {
     movieOver.current = true;
     setPlayingMovie(false);
@@ -678,6 +686,7 @@ export function JourneyMap({
       setJourney(false);
       setTitle(null);
       if (trip.place < 0) setLeaving(true);
+      if (arriving) greet.current();
       arriving = false;
       // Back on the map, the kappa walks from where it was to the place.
       u = trip.from;
@@ -1247,7 +1256,8 @@ export function JourneyMap({
         {movie && playingMovie ? <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} onDone={endMovie} /> : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
-        {stops && ready && !journey && !leaving && !walking && stops[selected]?.next ? (
+        {greeting && arrivalTown && !journey ? <ArrivalGreeting town={arrivalTown.number} onDone={() => setGreeting(false)} /> : null}
+        {stops && ready && !journey && !leaving && !walking && !greeting && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
         ) : null}
 
@@ -1289,7 +1299,12 @@ export function JourneyMap({
 
       {place && town ? (
         <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
-          <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+          {greeting ? (
+            // the host is greeting over the map: one of it on the screen
+            <div className="size-24 shrink-0" aria-hidden />
+          ) : (
+            <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+          )}
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
               {region!.title

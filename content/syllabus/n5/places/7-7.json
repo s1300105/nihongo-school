@@ -91,7 +91,7 @@
     {"title": "Three pictures by Tanuki", "lines": [
       ["一階の部屋に、たぬきさんの絵が三枚あります。", "In the room on the 1st floor there are three of Tanuki's pictures."],
       ["一枚は動物の絵です。", "One is a picture of animals."],
-      ["犬と猫と鳥がいます。", "There are a dog, a cat and a bird in it."],
+      ["犬と猫と鳥がいます。", "The picture shows a dog, a cat and a bird."],
       ["温泉の絵は[三枚]です。", "二枚", "二本", "There are two pictures of the hot spring.", "There are three pictures and one is of animals, so the hot spring pictures are 二枚."]
     ]},
     {"title": "Good at swimming, bad at singing", "lines": [

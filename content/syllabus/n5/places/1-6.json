@@ -4,7 +4,7 @@
   },
   "read": [["アイス", "ice cream"], ["ココア", "cocoa"], ["キウイ", "kiwi"], ["スイス", "Switzerland"], ["カカオ", "cacao"], ["イカ", "squid"], ["カキ", "oyster"]],
   "words": {
-    "六": ["six", "六、七、八。", "Six, seven, eight."],
+    "六": ["six", "六です。", "It's six."],
     "七": ["seven (also read しち)", "七ですか。いいえ、六です。", "Is it seven? No, it's six."],
     "八": ["eight", "いいえ、八です。", "No, it's eight."],
     "九": ["nine (also read く)", "七、八、九。", "Seven, eight, nine."],

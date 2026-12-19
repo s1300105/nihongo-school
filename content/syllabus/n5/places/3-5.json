@@ -113,7 +113,7 @@
       ["you", "いいえ、明日行きます。", "Say no, you'll go tomorrow.", ["明日行きます。", "いいえ、明日神社に行きます。"], ["いいえ、昨日行きました。", "はい、今日行きます。"]],
       ["tanuki", "明日ですね。私も明日、神社に行きます。", "Tomorrow, then. I'm going to the shrine tomorrow too."],
       ["you", "何時に行きますか。", "Ask what time he's going.", ["たぬきさんは何時に行きますか。", "何時ですか。"], ["何時に帰りますか。", "どこに行きますか。"]],
-      ["tanuki", "午後五時ごろ行きます。さようなら！", "Around 5 p.m. Bye!"]
+      ["tanuki", "午後五時ごろ行きます。さようなら！", "I'll go around 5:00 p.m. Bye!"]
     ]
   }
 }

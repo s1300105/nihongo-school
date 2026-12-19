@@ -1,5 +1,6 @@
 "use client";
 
+import "@fontsource/klee-one/600.css";
 import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -13,7 +14,7 @@ import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
-import { play, preloadSounds, setSound, soundOn, stopSpeaking } from "./sound";
+import { play, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   AskerContext,
@@ -112,7 +113,8 @@ function Play({
 
   useEffect(() => {
     setSoundState(soundOn());
-    preloadSounds();
+    const homework = exercises.some((e) => e.kind === "fix" || e.kind === "mark");
+    preloadSounds(homework ? [...SOUNDS.lesson, ...SOUNDS.homework] : SOUNDS.lesson);
   }, []);
 
   // After "Can't listen now", the rest of the lesson asks nothing by ear: what can be read is shown as text
@@ -225,35 +227,34 @@ function Play({
   if (reward) {
     const total = [...first.values()].length;
     const right = [...first.values()].filter(Boolean).length;
-    return <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} />;
+    return (
+      <div className="notebook min-h-dvh">
+        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} />
+      </div>
+    );
   }
 
   return (
     <ScriptProvider gate={gate}>
     <GlossaryProvider entries={glossary}>
     <AskerContext value={character ?? "kappa"}>
-    <div className={`relative flex min-h-dvh flex-col ${scene ? "bg-[#f7f3ea]" : "bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]"}`}>
+    <div className="notebook relative flex min-h-dvh flex-col pl-3.5 sm:pl-5">
+      {/* The notebook's binding down the left edge: the green cover and its stitch holes. */}
+      <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-10 w-3.5 bg-[#3f5a3a] bg-[radial-gradient(circle,#f4ecdb_3px,transparent_3.5px)] bg-[length:100%_120px] bg-[position:0_40px] sm:w-5" />
       {scene ? (
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 overflow-hidden sm:h-44">
           {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
           <img src={scene.image} alt="" className="size-full object-cover object-[50%_40%]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,243,234,0)_0,rgba(247,243,234,0.55)_45%,#f7f3ea_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,236,219,0)_0,rgba(244,236,219,0.55)_45%,#f4ecdb_100%)]" />
         </div>
       ) : null}
-      {/* Top: quit, progress, sound */}
+      {/* Top: quit, the stamps so far, sound */}
       <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
-        <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] transition hover:text-stone-700">
+        <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-stone-500 ring-[1.5px] ring-stone-300 transition hover:text-stone-800">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
-        <div className={`relative h-3 flex-1 overflow-hidden rounded-full ${scene ? "bg-white/80 shadow-sm" : "bg-stone-900/[0.07]"}`}>
-          <div
-            className="relative h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b] shadow-[0_0_12px_rgba(52,211,153,0.6)] transition-[width] duration-500 ease-out"
-            style={{ width: `${Math.max(3, progress * 100)}%` }}
-          >
-            <span className="absolute inset-x-2 top-[3px] h-[3px] rounded-full bg-white/40" />
-          </div>
-        </div>
-        {combo >= 3 ? <span className="animate-pop rounded-xl bg-flame px-2 py-0.5 text-sm font-black text-white">{combo} in a row</span> : null}
+        <Stamps done={doneSteps} total={queue.length} progress={progress} />
+        {combo >= 3 ? <span className="jp shrink-0 animate-pop rounded-lg border-2 border-[#c8402a] px-2 text-sm text-[#c8402a]">{combo} in a row</span> : null}
         <button
           type="button"
           onClick={() => {
@@ -261,7 +262,7 @@ function Play({
             setSoundState(!sound);
           }}
           aria-label={sound ? "Sound off" : "Sound on"}
-          className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] transition hover:text-stone-700"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-stone-500 ring-[1.5px] ring-stone-300 transition hover:text-stone-800"
         >
           {sound ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
         </button>
@@ -342,20 +343,14 @@ function Play({
       </main>
 
       {/* Bottom: check / feedback */}
-      <footer
-        className={`border-t transition-colors ${
-          result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-stone-900/[0.06] bg-white/80 backdrop-blur"
-        }`}
-      >
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:py-5">
-          {/* The mascot stays beside the button all lesson and reacts to each answer. */}
-          <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-emerald-700" : "text-rose-600") : ""}`}>
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-stone-900/[0.05]">
-              <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
-            </span>
+      <footer className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4">
+          {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
+          <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
+            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0" />
             {result ? (
-              <div className="animate-rise">
-                <p className="text-2xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
+              <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
+                <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
                 {!result.right && result.correct ? (
                   <p className="font-bold">
                     <span className="opacity-70">Answer: </span>
@@ -373,18 +368,18 @@ function Play({
             ) : null}
           </div>
           {saving ? (
-            <button type="button" disabled className={`${btn.green} sm:w-48`}>
+            <button type="button" disabled className={`${btn.cover} sm:w-48`}>
               Saving…
             </button>
           ) : error ? (
             <div className="flex items-center gap-3">
               <p className="text-sm font-bold text-rose-600">{error}</p>
-              <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.red}>
+              <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.ai}>
                 Try again
               </button>
             </div>
           ) : !graded || checked ? (
-            <button type="button" onClick={() => next()} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
+            <button type="button" onClick={() => next()} className={`${result && !result.right ? btn.ai : btn.cover} sm:w-48`} autoFocus>
               {result ? (
                 result.right ? (
                   <>
@@ -400,7 +395,7 @@ function Play({
           ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" ? (
             <span />
           ) : (
-            <button type="button" onClick={check} disabled={!ready} className={`${btn.green} sm:w-48`}>
+            <button type="button" onClick={check} disabled={!ready} className={`${btn.cover} sm:w-48`}>
               Check
             </button>
           )}
@@ -409,14 +404,14 @@ function Play({
 
       {quit ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Quit">
-          <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center">
+          <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center ring-[1.5px] ring-stone-200">
             <Mascot character={character} action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
-            <button type="button" onClick={() => setQuit(false)} className={`${btn.green} mt-5 w-full`}>
+            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`}>
               Keep learning
             </button>
-            <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-500`}>
+            <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-600`}>
               <Flag className="size-4" aria-hidden /> End lesson
             </Link>
           </div>
@@ -429,5 +424,31 @@ function Play({
     </AskerContext>
     </GlossaryProvider>
     </ScriptProvider>
+  );
+}
+
+/**
+ * How far the lesson has come, as the notebook's stamps: one vermilion stamp for each question done, an empty
+ * circle for each still to come. A long queue (many come back after wrong answers) shows as a red cord instead.
+ */
+function Stamps({ done, total, progress }: { done: number; total: number; progress: number }) {
+  const label = `${Math.min(done, total)} of ${total} done`;
+  if (total > 30)
+    return (
+      <div role="img" aria-label={label} className="relative h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#e2d5b8]">
+        <div className="h-full rounded-full bg-[#c8402a] transition-[width] duration-500 ease-out" style={{ width: `${Math.max(3, progress * 100)}%` }} />
+      </div>
+    );
+  return (
+    <div role="img" aria-label={label} className="flex min-w-0 flex-1 items-center justify-end gap-[3px] sm:gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={`aspect-square max-w-4 min-w-1 flex-1 rounded-full transition-colors duration-300 ${
+            i < done ? "bg-[#c8402a]" : i === done ? "border-2 border-[#c8402a]/60" : "border-[1.5px] border-dashed border-[#b49d74]"
+          }`}
+        />
+      ))}
+    </div>
   );
 }

@@ -61,3 +61,83 @@ ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
 .link { @apply font-medium text-brand underline-offset-4 hover:underline; }
 
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/*
+ * Kappa's notebook (河童の帳面): the look of every lesson (components/play/player.tsx). The page is washi paper,
+ * the answers are wooden tags (木札), a right answer gets the vermilion stamp (朱の判子), a wrong one an indigo
+ * note. Inside `.notebook` the usual colours are swapped for the notebook's, so the exercises keep their classes:
+ * white is paper, stone is ink and paper shades, sky is the notebook's green cover, emerald (right) is vermilion,
+ * rose (wrong) is indigo, violet (new word) is wood. docs/世界観.md 5 節「画面」.
+ */
+.notebook {
+  --color-white: #fffaf0;
+  --color-stone-50: #f7f0e1;
+  --color-stone-100: #efe5d0;
+  --color-stone-200: #e2d5b8;
+  --color-stone-300: #cbb994;
+  --color-stone-400: #8a775a;
+  --color-stone-500: #6b5a40;
+  --color-stone-600: #5a4b33;
+  --color-stone-700: #46392a;
+  --color-stone-800: #2f271d;
+  --color-stone-900: #22201b;
+  --color-sky-50: #eaf0e2;
+  --color-sky-100: #dde7d2;
+  --color-sky-200: #c7d7b8;
+  --color-sky-300: #a9bf98;
+  --color-sky-400: #6f8f5e;
+  --color-sky-500: #557a48;
+  --color-sky-600: #4a6a3f;
+  --color-sky-700: #3f5a3a;
+  --color-sky-800: #2f4a2b;
+  --color-emerald-50: #fbece6;
+  --color-emerald-100: #f7d9ce;
+  --color-emerald-300: #e9a493;
+  --color-emerald-400: #d0603f;
+  --color-emerald-500: #c8402a;
+  --color-emerald-600: #b03724;
+  --color-emerald-700: #9a3020;
+  --color-emerald-800: #7f281b;
+  --color-rose-50: #e9eef5;
+  --color-rose-100: #d8e1ee;
+  --color-rose-300: #9fb1c9;
+  --color-rose-400: #5e7aa0;
+  --color-rose-500: #3f5d86;
+  --color-rose-600: #34507a;
+  --color-rose-700: #2f4a6b;
+  --color-violet-50: #f6ecd8;
+  --color-violet-100: #efdcb6;
+  --color-violet-200: #e2c690;
+  --color-violet-300: #cfa96a;
+  --color-violet-400: #b38a4e;
+  --color-violet-500: #9c7a44;
+  --color-violet-600: #86663a;
+  --color-violet-700: #7a5a2b;
+  --color-violet-900: #4a3518;
+  --color-kappa: #3f5a3a;
+  --color-sky: #3f5a3a;
+  color: var(--color-stone-900);
+  background-color: #f4ecdb;
+  /* paper fibres */
+  background-image: radial-gradient(rgb(150 120 70 / 0.07) 1px, transparent 1.5px), radial-gradient(rgb(150 120 70 / 0.05) 1px, transparent 1.5px);
+  background-size: 7px 9px, 11px 5px;
+  background-position: 0 0, 3px 4px;
+}
+/* Japanese is written by hand in the notebook: a textbook hand (Klee One), as learners are taught to write it. */
+.notebook .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-weight: 600; }
+/* The vermilion stamp on a right answer. */
+.nb-stamp { position: relative; padding-right: 4.5rem; }
+.nb-stamp::after {
+  content: "よし";
+  position: absolute; right: 0.6rem; top: 50%;
+  width: 3.1rem; height: 3.1rem; margin-top: -1.55rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #c8402a; border-radius: 9999px;
+  color: #c8402a; font-family: "Klee One", serif; font-weight: 600; font-size: 1.05rem;
+  background: rgb(255 250 240 / 0.6);
+  transform: rotate(-12deg);
+  animation: stamp 0.28s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes stamp { from { transform: rotate(-12deg) scale(1.8); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nb-stamp::after { animation: none; } }
+.notebook :focus-visible { outline-color: #3f5a3a; }

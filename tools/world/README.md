@@ -20,6 +20,10 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5-pond
 - 画面は `apps/web/src/components/journey/map.tsx`（three.js）。道の座標の上を河童が歩く。
 - 配置を変えたら作り直して、`apps/web/public/world/<地方>/` を丸ごとコミットする（古いファイルは `build.sh` が消す）。
 
+### 全8町の描画負荷（2026-12-19）
+
+区画と部品は地面の軽量化後に `ground/batches.js` で処理する。地図用河童の変換、検査方法と全16地点の結果は [描画負荷の比較](描画負荷の比較.md) を参照。
+
 ### 地面の軽量化（2026-12-18）
 
 `build.sh` は glTF Transform 4.5.1 で圧縮し、ハッシュを計算する前に `ground/reduce.js` を通す。

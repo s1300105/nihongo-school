@@ -37,7 +37,7 @@ export const GATE_LINES = {
     before: [
       ["よく来た。", "You made it."],
       ["この門の先は、夏の国だ。", "Past this gate is the summer land."],
-      ["夏の国に行きたい？それでは、テストだ。", "Want to go there? Then it's a test."],
+      ["夏の国に行きたい？それでは、テストだ。", "Want to go to the summer land? Then take this test."],
     ],
     pass: [
       ["よくできた。", "Well done."],
@@ -63,7 +63,7 @@ export const ARRIVAL_LINES: Record<number, { who: "kappa" | "tanuki" | "kitsune"
   5: { who: "chochin", lines: [["こんばんは！ようこそ！", "Good evening! Welcome!"]] },
   6: { who: "kappa", lines: [["雨ですね。", "It's raining, huh."], ["舟に乗りましょう。", "Let's take the ferry."]] },
   7: { who: "tanuki", lines: [["ここは温泉の町です。", "This is the hot spring town."], ["ゆっくり休んでください。", "Take your time and rest."]] },
-  8: { who: "tengu", lines: [["よく来ましたね。", "So, you have come."], ["わたしは天狗です。", "I am the tengu."], ["上に門があります。", "The gate is up at the top."]] },
+  8: { who: "tengu", lines: [["よく来ましたね。", "So, you have come."], ["わたしは天狗です。", "I'm Tengu."], ["上に門があります。", "The gate is up at the top."]] },
 };
 
 // Two 32-bit FNV-1a hashes side by side: short, stable, the same in the browser and in Node.
@@ -95,7 +95,7 @@ const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
  * cheers. No duplicates. */
 export function speechLines(
   places: {
-    words: { label: string; reading: string; ja: string; picture?: string }[];
+    words: { label: string; reading: string; ja: string; picture?: string; pos?: string }[];
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
     dialogue: { who: string; ja: string }[];
@@ -118,7 +118,7 @@ export function speechLines(
     for (const w of p.words) {
       add(w.label);
       add(w.ja);
-      if (w.picture) add(`これは${w.label}です。`); // "true or false?" under a picture
+      if (w.picture && (!w.pos || w.pos === "noun")) add(`これは${w.label}です。`); // "true or false?" under a picture (nouns only: lib/lesson/kit.ts)
     }
     for (const g of p.grammar) {
       for (const e of g.examples) add(e.ja);

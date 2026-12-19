@@ -9,6 +9,9 @@ export const btn = {
   red: `${press} bg-gradient-to-b from-[#fb6b85] to-[#e11d48] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgba(225,29,72,0.65)]`,
   gold: `${press} bg-gradient-to-b from-[#ffc933] to-[#f0a500] text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-8px_rgba(240,165,0,0.7)] ${disabledSoft}`,
   white: `${press} bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_6px_16px_-8px_rgba(28,25,23,0.18)] ring-1 ring-stone-900/[0.08] hover:bg-stone-50`,
+  // Kappa's notebook (the lessons): the green cover, and indigo after a wrong answer.
+  cover: `${press} bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] hover:bg-[#46653f] active:shadow-[0_2px_0_#2a3d27] disabled:bg-[#e2d5b8] disabled:text-[#8a775a] disabled:shadow-none`,
+  ai: `${press} bg-[#2f4a6b] text-[#fffaf0] shadow-[0_4px_0_#1f3350] hover:bg-[#36547a] active:shadow-[0_2px_0_#1f3350]`,
   ghost: `${press} text-stone-500 hover:translate-y-0 hover:bg-stone-100 hover:text-stone-800`,
 };
 

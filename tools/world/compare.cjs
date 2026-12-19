@@ -1,0 +1,197 @@
+const { chromium } = require("playwright-core"),
+  fs = require("fs"),
+  path = require("path");
+(async () => {
+  const base = path.resolve(__dirname, "../../apps/web/src");
+  const [before, after, out] = process.argv.slice(2);
+  if (!out)
+    throw Error(
+      "Expected two public/world directories and an output directory",
+    );
+  for (const name of ["before", "after"])
+    fs.mkdirSync(path.join(out, name), { recursive: true });
+  for (const name of ["before", "after"])
+    fs.writeFileSync(path.join(out, name + ".log"), "");
+  // Load a fresh page for both runs, even when the asset folders match.
+  const reuse = process.argv.includes("--reuse");
+  const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
+  const code = (
+    await require("esbuild").build({
+      nodePaths: require.resolve.paths("three"),
+      stdin: {
+        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<JourneyMap region={region} done={+d} quality={q}/>)`,
+        loader: "tsx",
+        resolveDir: base,
+      },
+      jsx: "automatic",
+      bundle: true,
+      write: false,
+      define: { "process.env.NODE_ENV": '"production"' },
+      plugins: [
+        {
+          name: "ui",
+          setup(b) {
+            b.onLoad({ filter: /journey\/map\.tsx$/ }, (a) => ({
+              loader: "tsx",
+              contents:
+                `import {measureFrame} from ${hook};\n` +
+                fs
+                  .readFileSync(a.path, "utf8")
+                  .replace(
+                    /nature\.mirror\(renderer, scene, camera, MIRROR\[finish\.quality\]\);\s*finish\.render\(\);/g,
+                    "measureFrame(renderer,scene,camera,nature,finish,MIRROR[finish.quality]);",
+                  )
+                  .replace(
+                    "const dt = Math.min(0.25, (now - last) / 1000)",
+                    "const dt = ready3d ? 0.05 : 0",
+                  )
+                  .replaceAll(
+                    "performance.now() / 1000",
+                    "(window.tick||0)*0.05",
+                  )
+                  .replace(
+                    "frame(now);",
+                    `if(!ready3d||!kappa){raf=requestAnimationFrame(safeFrame);return}
+ window.tick=(window.tick||0)+1;
+ const gl=renderer.getContext(), ext=gl.getExtension("EXT_disjoint_timer_query_webgl2")
+ window.samples??=[];window.pending??=[]
+ if(ext) {
+ while(window.pending.length&&gl.getQueryParameter(window.pending[0],gl.QUERY_RESULT_AVAILABLE)){
+ const q=window.pending.shift();if(!gl.getParameter(ext.GPU_DISJOINT_EXT))window.samples.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);gl.deleteQuery(q)}
+ if(window.tick>50){const q=gl.createQuery();gl.beginQuery(ext.TIME_ELAPSED_EXT,q);window.pending.push(q)}
+ }
+ frame(window.tick*50);
+ if(ext&&window.tick>50)gl.endQuery(ext.TIME_ELAPSED_EXT)
+ if(window.tick===46){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+ const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+ const image=document.createElement("canvas");image.width=w;image.height=h;
+ const ctx=image.getContext("2d"),data=ctx.createImageData(w,h);
+ for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
+ ctx.putImageData(data,0,0);window.shot=image.toDataURL();
+ window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles}}
+ if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
+                  ),
+            }));
+
+            b.onResolve(
+              {
+                filter:
+                  /^(next\/navigation|next\/link|lucide-react|@\/components\/.*|\.\/(overview|arrival|town-movie))$/,
+              },
+              (a) => ({ path: a.path, namespace: "ui" }),
+            );
+            b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
+              contents:
+                "const f=()=>null;export default f;export {f as useRouter,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+            }));
+            b.onResolve({ filter: /^@\/lib/ }, (a) => ({
+              path: base + a.path.slice(1) + ".ts",
+            }));
+          },
+        },
+      ],
+    })
+  ).outputFiles[0].text;
+  const browser = await chromium.launch({
+    channel: "chrome",
+    headless: true,
+    args: [
+      "--enable-gpu",
+      "--use-angle=gl",
+      "--ozone-platform=x11",
+      "--disable-background-timer-throttling",
+    ],
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1000, height: 750 },
+    });
+    await page.addInitScript(() => {
+      let seed = 128;
+      Math.random = () =>
+        (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    });
+    page.on("pageerror", (e) => console.log("error", e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") console.log(m.text().slice(0, 250));
+    });
+    let folder;
+    await page.route("**/*", (r) => {
+      const u = new URL(r.request().url()),
+        p = u.pathname;
+      if (u.origin !== "http://localhost") return r.abort();
+      if (p === "/")
+        return r.fulfill({
+          contentType: "text/html",
+          body: '<style>body{margin:0}.touch-none{width:960px;height:560px;position:relative;overflow:hidden}canvas{width:100%;height:100%}</style><body><script src="/app.js"></script>',
+        });
+      if (p === "/app.js")
+        return r.fulfill({ contentType: "text/javascript", body: code });
+      if (!p.startsWith("/world/")) return r.fulfill({ status: 204 });
+      return r.fulfill({ path: path.join(folder, p.slice(7)) });
+    });
+    let index = process.argv.includes("--reverse") ? 1 : 0;
+    for (const d of [0, 4])
+      for (const t of [
+        "pond",
+        "market",
+        "shrine",
+        "tea",
+        "festival",
+        "ferry",
+        "onsen",
+        "pass",
+      ]) {
+        const order = ["before", "after"];
+        if (index++ % 2) order.reverse();
+        if (
+          process.argv.includes("--focus") &&
+          !(
+            t === "onsen" ||
+            (d === 4 && ["pass", "tea", "festival"].includes(t))
+          )
+        )
+          continue;
+        for (const phase of order) {
+          folder = phase === "before" ? before : after;
+          const q = "high," + d;
+          await page.goto(
+            "http://localhost/?n5-" +
+              t +
+              "," +
+              q +
+              (reuse && phase === "after" ? ",reuse" : ""),
+          );
+          await page.waitForFunction(() => window.finished, null, {
+            timeout: 30000,
+          });
+          const shot = Buffer.from(
+            (await page.evaluate(() => window.shot)).split(",")[1],
+            "base64",
+          );
+          if (shot.length < 50000) throw Error("Empty frame " + t);
+          fs.writeFileSync(path.join(out, phase, t + q + ".png"), shot);
+          const stats = await page.evaluate(() => {
+            const el = document.querySelector("[data-tiles]"),
+              gl = el.querySelector("canvas").getContext("webgl2");
+            return {
+              ...el.dataset,
+              ...window.cost,
+              mirrorSkipped: window.mirrorSkipped,
+              samples: window.samples,
+              gpu: gl.getParameter(37446),
+            };
+          });
+          if (reuse && typeof stats.mirrorSkipped !== "boolean")
+            throw Error("The map render hook was not reached");
+          console.log(phase, t, q, JSON.stringify(stats));
+          fs.appendFileSync(
+            path.join(out, phase + ".log"),
+            [phase, t, q, JSON.stringify(stats)].join(" ") + "\n",
+          );
+        }
+      }
+  } finally {
+    await browser.close();
+  }
+})();

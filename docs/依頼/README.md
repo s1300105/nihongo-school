@@ -25,9 +25,10 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 受けた | 2026-12-19 |
-| 2026-12-19 | content → review | [N5 の語順と日英の添削（#232）の再点検](review/2026-12-19_contentからreview_N5の添削の再点検.md) | 受けた | 2026-12-19 |
 | 2026-12-19 | review → app | [初回カードの表示順で未習の例文を止める](app/2026-12-19_reviewからapp_N5の初回表示と添削.md) | 出した | — |
+| 2026-12-19 | review → app | [N5本番の絵の問題の録音不足と読みの再収録](app/2026-12-19_reviewからapp_N5の英文と本番音声.md) | 出した | — |
 | 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 受けた | 2026-12-19 |
+| 2026-12-19 | review → content | [N5の発音説明と英文の訂正、録音の読み指定](content/2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -41,6 +42,7 @@
 | 2026-12-19 | review → app | [春の関所に合格したことをホームでも示してください](app/2026-12-19_reviewからapp_春の関所の合格後の案内.md) | 済み | 2026-12-19 | 2026-12-19 | [#216](https://github.com/s1300105/nihongo-school/pull/216) |
 | 2026-12-19 | review → app | [通常レッスンで電話の効果音を先読みしない](app/2026-12-19_reviewからapp_レッスンの効果音の先読み.md) | 済み | 2026-12-19 | 2026-12-19 | [#227](https://github.com/s1300105/nihongo-school/pull/227) |
 | 2026-12-19 | review → app | [デモでレッスンを終えると、保存に失敗することがある](app/2026-12-19_reviewからapp_デモの保存応答.md) | 済み | 2026-12-19 | 2026-12-19 | [#187](https://github.com/s1300105/nihongo-school/pull/187) |
+| 2026-12-19 | content → review | [N5 の語順と日英の添削（#232）の再点検](review/2026-12-19_contentからreview_N5の添削の再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |
 | 2026-12-19 | content → review | [N4 のゲスト 8 体の設定（#177）の点検](review/2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#177](https://github.com/s1300105/nihongo-school/pull/177) |
 | 2026-12-19 | assets → app | [道で出会う妖怪4体の3Dモデルを登録する](app/2026-12-19_assetsからapp_道で出会う妖怪4体の登録.md) | 済み | 2026-12-19 | 2026-12-19 | [#211](https://github.com/s1300105/nihongo-school/pull/211) |
 | 2026-12-19 | assets → app | [町3〜8の移動動画を登録して再生を確認する](app/2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 済み | 2026-12-19 | 2026-12-19 | [#200](https://github.com/s1300105/nihongo-school/pull/200) |

@@ -121,6 +121,7 @@ export function makeKit(ctx: KitContext) {
   // is a tap away). The sentence is one the student can read that has the word — used as few times as can be —
   // or else the word's own example.
   const used = new Map<string, number>();
+  const sentenceSet = new Set(ctx.sentences.map((x) => x.ja));
   // While new words come one by one, only sentences readable so far (set with `only`).
   let readable: ((s: BuiltSentence) => boolean) | null = null;
   const only = (f: ((s: BuiltSentence) => boolean) | null) => {
@@ -208,7 +209,10 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
-    return standIns(w, c, 3, known, true).map((x) => before + x.f + after);
+    const all = standIns(w, c, 3 * (w.pos === "verb" ? 10 : 1), known, true).map((x) => before + x.f + after);
+    // A verb of the same kind still may not fit its subject or object (春に花が話します): only sentences the
+    // content has. Too few, and the caller asks the meaning instead.
+    return (w.pos === "verb" ? all.filter((x) => sentenceSet.has(x)) : all).slice(0, 3);
   };
   /** Hear the sentence; pick it among the same sentence with other words in the word's place. */
   const hear = (w: BuiltWord): Exercise => {

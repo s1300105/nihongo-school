@@ -17,8 +17,10 @@ import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
+import { ARRIVAL_LINES } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { TownMovie } from "./town-movie";
+import { ArrivalGreeting } from "./arrival";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { buildEffects } from "./effects";
@@ -145,7 +147,10 @@ export function JourneyMap({
   openAll = false,
   linkBase = "/home?town=",
   meet,
+  passed = [],
 }: {
+  /** The ranks whose gate the student has passed (the journey's overview). */
+  passed?: readonly string[];
   region: string;
   done?: number;
   kappa3d?: boolean;
@@ -220,6 +225,12 @@ export function JourneyMap({
   const [playingMovie, setPlayingMovie] = useState(!!movie);
   const movieOver = useRef(!movie);
   const walkIn = useRef<(() => void) | null>(null);
+  // Once the walk in is over, the town's host says welcome (towns with lines; lib/speech.ts ARRIVAL_LINES).
+  const [greeting, setGreeting] = useState(false);
+  const greet = useRef(() => {});
+  greet.current = () => {
+    if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
+  };
   const endMovie = () => {
     movieOver.current = true;
     setPlayingMovie(false);
@@ -678,6 +689,7 @@ export function JourneyMap({
       setJourney(false);
       setTitle(null);
       if (trip.place < 0) setLeaving(true);
+      if (arriving) greet.current();
       arriving = false;
       // Back on the map, the kappa walks from where it was to the place.
       u = trip.from;
@@ -1076,6 +1088,8 @@ export function JourneyMap({
   };
   const allDone = exitOpen ?? (region ? (stops ? stops.every((x) => x.state === "done") : done >= region.places.length) : false);
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
+  // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
+  const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
   const leave = () => {
     if (!allDone) return;
     setLeaving(false);
@@ -1245,7 +1259,8 @@ export function JourneyMap({
         {movie && playingMovie ? <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} onDone={endMovie} /> : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
-        {stops && ready && !journey && !leaving && !walking && stops[selected]?.next ? (
+        {greeting && arrivalTown && !journey ? <ArrivalGreeting town={arrivalTown.number} onDone={() => setGreeting(false)} /> : null}
+        {stops && ready && !journey && !leaving && !walking && !greeting && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
         ) : null}
 
@@ -1260,14 +1275,18 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} onClose={() => setOverview(false)} />
         ) : null}
 
         {leaving && region?.exit && !journey ? (
           <div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 rounded-3xl border-2 border-white bg-white/95 p-5 text-center shadow-lg sm:inset-x-auto sm:right-4 sm:w-80">
-            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Next town</p>
-            <p className="text-2xl font-black">{region.exit.next}</p>
-            {nextTown?.map ? (
+            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">{atGate ? "The tengu's test" : "Next town"}</p>
+            <p className="text-2xl font-black">{atGate ? "The Spring Gate" : region.exit.next}</p>
+            {atGate ? (
+              <Link href="/gate/n5" className={`${btn.green} mt-1 w-full`}>
+                Go to the gate
+              </Link>
+            ) : nextTown?.map ? (
               <Link href={`${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1`} className={`${btn.green} mt-1 w-full`}>
                 Go to {nextTown.name}
               </Link>
@@ -1283,7 +1302,12 @@ export function JourneyMap({
 
       {place && town ? (
         <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
-          <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+          {greeting ? (
+            // the host is greeting over the map: one of it on the screen
+            <div className="size-24 shrink-0" aria-hidden />
+          ) : (
+            <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+          )}
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
               {region!.title

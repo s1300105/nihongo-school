@@ -2,18 +2,21 @@
 
 import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
+import type { YokaiId } from "@/lib/mascot";
 import { GlossaryProvider } from "@/components/word-card";
 import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
 import { play, preloadSounds, setSound, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
+  AskerContext,
   BuildView,
   ChoiceView,
   ComprehendView,
@@ -54,8 +57,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character }} />;
 }
 
 type PlayerProps = {
@@ -69,6 +72,8 @@ type PlayerProps = {
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
   scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
+  once?: boolean; // a test (the tengu's gate): what is answered wrong is not asked again
+  character?: "kappa" | YokaiId; // who asks and reacts (the kappa; the tengu at his gate)
 };
 
 function Play({
@@ -82,6 +87,8 @@ function Play({
   gate,
   notes,
   scene,
+  once,
+  character,
 }: PlayerProps & { title: string; glossary: GlossEntry[]; gate: ScriptGateData | null }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -127,11 +134,14 @@ function Play({
         setFirst((m) => new Map(m).set(index, right));
         onGraded?.(index, right);
       }
-      if (!right && again) setQueue((q) => [...q, index]);
-      setCombo((c) => (right ? c + 1 : 0));
-      play(right ? "right" : "wrong");
+      if (!right && again && !once) setQueue((q) => [...q, index]);
+      // (a test shows nothing of right or wrong until the end)
+      if (!once) {
+        setCombo((c) => (right ? c + 1 : 0));
+        play(right ? "right" : "wrong");
+      }
     },
-    [first, index, onGraded],
+    [first, index, onGraded, once],
   );
 
   const check = useCallback(() => {
@@ -139,39 +149,63 @@ function Play({
     const right = answer.current.right;
     // (a page of Kappa's notebook is put right on the spot, not asked again)
     record(right, x?.kind !== "mark");
-    setResult({ right, correct: answer.current.correct });
+    if (!once) setResult({ right, correct: answer.current.correct });
     setChecked(true);
-  }, [graded, checked, record, x?.kind]);
+  }, [graded, checked, record, x?.kind, once]);
 
-  const save = useCallback(async () => {
-    setSaving(true);
-    setSeconds(Math.round((Date.now() - started.current) / 1000));
-    const counted = exercises.map((e, i) => ({ e, i })).filter(({ e, i }) => isGraded(e) && !skipped.has(i));
-    const correct = counted.filter(({ i }) => first.get(i)).length;
-    const firsts = exercises.map((e, i) => (isGraded(e) && !skipped.has(i) && first.has(i) ? first.get(i)! : null));
-    const out = await finish(correct, Math.max(1, counted.length), firsts);
-    setSaving(false);
-    if ("error" in out) setError(out.error);
-    else setReward(out);
-  }, [exercises, finish, first, skipped]);
+  // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
+  // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).
+  const [saver] = useState(() => onceSaver<Reward | { error: string }>((out) => "error" in out));
+  const saveWith = useCallback(
+    (skippedNow: ReadonlySet<number>) => async () => {
+      setSaving(true);
+      setError(null);
+      setSeconds(Math.round((Date.now() - started.current) / 1000));
+      const { correct, total, firsts } = tally(exercises, first, skippedNow);
+      try {
+        const out = await finish(correct, total, firsts);
+        if ("error" in out) setError(out.error);
+        else setReward(out);
+        return out;
+      } catch {
+        const out = { error: "Could not save. Check your connection." };
+        setError(out.error);
+        return out;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [exercises, finish, first],
+  );
 
   // The lesson moves on at once, even while Japanese is being read aloud: the reading stops there.
-  const next = useCallback(() => {
-    stopSpeaking();
-    setChecked(false);
-    setResult(null);
-    setReady(false);
-    answer.current = { ready: false, right: false, correct: "" };
-    if (pos + 1 >= queue.length) void save();
-    else setPos((p) => p + 1);
-  }, [pos, queue.length, save]);
+  const next = useCallback(
+    (skippedNow: ReadonlySet<number> = skipped) => {
+      stopSpeaking();
+      setChecked(false);
+      setResult(null);
+      setReady(false);
+      answer.current = { ready: false, right: false, correct: "" };
+      if (pos + 1 >= queue.length) void saver.request(saveWith(skippedNow));
+      else setPos((p) => p + 1);
+    },
+    [pos, queue.length, saver, saveWith, skipped],
+  );
+  /** Leave this question out (can't listen or speak now) and go on. */
+  const skip = useCallback(() => {
+    const now = new Set(skipped).add(index);
+    setSkipped(now);
+    next(now);
+  }, [skipped, index, next]);
 
   useEffect(() => {
-    if (noSound && x?.kind === "listen" && !checked) {
-      setSkipped((s) => new Set(s).add(index));
-      next();
-    }
-  }, [noSound, x?.kind, checked, index, next]);
+    if (noSound && x?.kind === "listen" && !checked && saver.state === "idle") skip();
+  }, [noSound, x?.kind, checked, saver, skip]);
+
+  // A test goes on as soon as an answer is in, before anything shows whether it was right.
+  useLayoutEffect(() => {
+    if (once && checked && graded) next();
+  }, [once, checked, graded, next]);
 
   // Enter checks, then continues.
   useEffect(() => {
@@ -194,6 +228,7 @@ function Play({
   return (
     <ScriptProvider gate={gate}>
     <GlossaryProvider entries={glossary}>
+    <AskerContext value={character ?? "kappa"}>
     <div className={`relative flex min-h-dvh flex-col ${scene ? "bg-[#f7f3ea]" : "bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9]"}`}>
       {scene ? (
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 overflow-hidden sm:h-44">
@@ -249,8 +284,7 @@ function Play({
               onAnswer={onAnswer}
               onSkip={() => {
                 setNoSound(true);
-                setSkipped((s) => new Set(s).add(index));
-                next();
+                skip();
               }}
             />
           ) : x.kind === "match" ? (
@@ -296,10 +330,7 @@ function Play({
                 setResult({ right, correct: "" });
                 setChecked(true);
               }}
-              onSkip={() => {
-                setSkipped((s) => new Set(s).add(index));
-                next();
-              }}
+              onSkip={skip}
             />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
@@ -317,7 +348,7 @@ function Play({
           {/* The mascot stays beside the button all lesson and reacts to each answer. */}
           <div className={`flex min-w-0 flex-1 items-center gap-4 ${result ? (result.right ? "text-emerald-700" : "text-rose-600") : ""}`}>
             <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-stone-900/[0.05]">
-              <Mascot action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
+              <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={60} />
             </span>
             {result ? (
               <div className="animate-rise">
@@ -345,12 +376,12 @@ function Play({
           ) : error ? (
             <div className="flex items-center gap-3">
               <p className="text-sm font-bold text-rose-600">{error}</p>
-              <button type="button" onClick={() => void save()} className={btn.red}>
+              <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.red}>
                 Try again
               </button>
             </div>
           ) : !graded || checked ? (
-            <button type="button" onClick={next} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
+            <button type="button" onClick={() => next()} className={`${result && !result.right ? btn.red : btn.green} sm:w-48`} autoFocus>
               {result ? (
                 result.right ? (
                   <>
@@ -376,7 +407,7 @@ function Play({
       {quit ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Quit">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center">
-            <Mascot action="sad" size={130} className="mx-auto" />
+            <Mascot character={character} action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
             <button type="button" onClick={() => setQuit(false)} className={`${btn.green} mt-5 w-full`}>
@@ -392,6 +423,7 @@ function Play({
         {result ? (result.right ? "Correct" : `Not quite. Answer: ${result.correct}`) : `${gradedTotal} questions`}
       </span>
     </div>
+    </AskerContext>
     </GlossaryProvider>
     </ScriptProvider>
   );

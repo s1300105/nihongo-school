@@ -5,7 +5,7 @@ import { btn, Ring, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { tierOf } from "@/lib/game";
-import { currentPlace, N5_TOWNS, placeStops } from "@/lib/journey";
+import { currentPlace, N5_TOWNS, placeStops, reachedTown } from "@/lib/journey";
 import { loadGame } from "@/lib/server/game";
 import { openAllFor } from "@/lib/server/path";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
@@ -37,7 +37,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
-  const [{ g }, { data: league }, progress] = await Promise.all([loadGame(s), s.supabase.rpc("my_league"), loadPlaceProgress(s, "n5")]);
+  const [{ g }, { data: league }, progress, { data: gates }] = await Promise.all([
+    loadGame(s),
+    s.supabase.rpc("my_league"),
+    loadPlaceProgress(s, "n5"),
+    // the gates passed, for the journey's overview
+    s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
+  ]);
   const board = (league ?? []) as LeagueRow[];
   const me = board.find((r) => r.is_me);
   const tier = tierOf(g.league_tier);
@@ -48,7 +54,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   // one picked from the region's map (reached, or any for an admin). Students unlock the next place, and the next
   // town, by finishing what comes before; an admin can go anywhere at once (to check everything).
   const nowPlace = currentPlace(progress);
-  const here = (nowPlace && N5_TOWNS.find((t) => t.number === nowPlace.town)) ?? N5_TOWNS[0];
+  // (once every place is done, the last town: its way out is the Spring Gate)
+  const here = N5_TOWNS.find((t) => t.number === reachedTown(progress)) ?? N5_TOWNS[0];
   const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (openAll || t.number <= here.number)) : undefined;
   const town = picked ?? (here.map ? here : N5_TOWNS[0]);
   const stops = placeStops(
@@ -79,6 +86,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           exitOpen={openAll || stops.every((x) => x.state === "done")}
           openAll={openAll}
           linkBase="/home?town="
+          passed={[...new Set((gates ?? []).map((x) => x.rank))]}
           arrive={arrive === "1"}
           meet={
             waiting && talk

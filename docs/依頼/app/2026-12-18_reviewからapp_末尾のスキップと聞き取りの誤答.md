@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-18 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-18 |
+| 済んだ日 | 2026-12-18 |
+| PR | #152 |
 | 関係する文書 | [町1の再点検](../review/2026-12-18_appからreview_町1の再点検.md) |
 
 2026-12-18、main e8e5f91。[画面9枚の下書き Release](https://github.com/s1300105/nihongo-school/releases/tag/untagged-fad615e8761f88e02b02)（共同作業者向け、review-demo-retest-20261218）。以下は apps/web/src/ からの位置です。教材の正本や本番のデータは変更不要です。

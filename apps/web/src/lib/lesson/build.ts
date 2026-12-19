@@ -15,6 +15,7 @@ export type Phrase = {
   picture?: string;
   polite?: string; // a verb's polite form (買います for 買う): a verb is shown in its dictionary form, so the card says it
   mark?: string; // the word as it stands in the example sentence: shown in the sentence, highlighted (place lessons)
+  code?: string; // the syllabus word (place lessons)
 };
 export type Line = { name: string; side: "a" | "b"; ja: string; en: string };
 export type Tip = {
@@ -50,7 +51,7 @@ export type Exercise =
       correct?: string; // the answer line when it should say more than the option
     }
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
-  | { kind: "match"; pairs: { ja: string; en: string }[] }
+  | { kind: "match"; pairs: { ja: string; en: string; code?: string }[] } // code: the syllabus word (none for kana)
   // With `say`, the sentence is heard, not read: the English shows only once answered.
   | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string }
   // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
@@ -65,7 +66,7 @@ export type Exercise =
   // A picture and a sentence about it: true or not?
   | { kind: "truefalse"; picture: string; statement: string; answer: boolean; correct: string; say: string; mark?: string }
   // Turn cards two at a time to find the pairs (Japanese and its meaning, with the picture when there is one).
-  | { kind: "memory"; pairs: { ja: string; en: string; picture?: string }[] }
+  | { kind: "memory"; pairs: { ja: string; en: string; picture?: string; code?: string }[] }
   // Hear a scene without reading it, then answer a question about it; the text shows once answered.
   | { kind: "comprehend"; lines: Line[]; question: string; options: string[]; answer: number }
   // Say a run of words or sentences aloud, one after another; the browser's speech recognition hears each.

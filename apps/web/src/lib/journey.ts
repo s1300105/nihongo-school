@@ -29,6 +29,29 @@ export const N5_TOWNS: JourneyTown[] = [
 /** The region's last step: the gate and its test, after the last town. */
 export const N5_GATE = { name: "Spring Gate", at: [935, 80] as [number, number] };
 
+/**
+ * The journey's regions, one per rank, from the spring river up to the summit gate (docs/世界観.md, 2 節): its
+ * season, its gate at the end, and where it sits on the journey's 2D overview (a 1000 × 560 drawing). Only N5's
+ * towns are built so far.
+ */
+export type JourneyRegion = { rank: "n5" | "n4" | "n3" | "n2" | "n1"; name: string; season: string; gate: string; at: [number, number] };
+export const REGIONS: JourneyRegion[] = [
+  { rank: "n5", name: "By the River", season: "Spring", gate: "Spring Gate", at: [130, 455] },
+  { rank: "n4", name: "The Summer Coast", season: "Summer", gate: "Summer Gate", at: [390, 400] },
+  { rank: "n3", name: "The Old Capital", season: "Autumn", gate: "Autumn Gate", at: [620, 330] },
+  { rank: "n2", name: "Snow Country", season: "Winter", gate: "Winter Gate", at: [450, 200] },
+  { rank: "n1", name: "Tengu Mountain", season: "New Year", gate: "Summit Gate", at: [720, 140] },
+];
+/** The end of the journey: the gate home, on the mountain's top. */
+export const SUMMIT = { name: "The Gate Home", at: [880, 62] as [number, number] };
+
+/** Where a region stands: its gate passed, the one you are in, or still ahead. */
+export type RegionState = "done" | "current" | "locked";
+export function regionStates(passed: readonly string[]): RegionState[] {
+  const here = REGIONS.findIndex((r) => !passed.includes(r.rank));
+  return REGIONS.map((_, i) => (here < 0 || i < here ? "done" : i === here ? "current" : "locked"));
+}
+
 export const townOfMap = (map: string) => N5_TOWNS.find((t) => t.map === map);
 
 /** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
@@ -58,6 +81,15 @@ export type PlaceProgress = { id: string; seq: number; town: number; number: num
 /** The place to play next: the first place (in the rank's order) with lessons made and not all three done. */
 export const currentPlace = (places: PlaceProgress[]) =>
   [...places].sort((a, b) => a.seq - b.seq).find((p) => p.hasContent && [1, 2, 3].some((n) => !p.done.includes(n))) ?? null;
+
+/** The furthest town reached: the current place's, or once every place is done, the last town (whose way out is the
+ * gate). 1 before anything is played. */
+export function reachedTown(places: PlaceProgress[]): number {
+  const now = currentPlace(places);
+  if (now) return now.town;
+  const done = places.filter((p) => p.hasContent && [1, 2, 3].every((n) => p.done.includes(n)));
+  return done.length ? Math.max(...done.map((p) => p.town)) : 1;
+}
 
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, played in order. Places

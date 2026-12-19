@@ -1,4 +1,4 @@
-import { BookOpen, Flame, Layers, Map, MessagesSquare, Settings, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronRight, DoorOpen, Flame, Layers, Map, MessagesSquare, Settings, Target, Trophy, Users, Zap, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { RankTile } from "@/components/game/rank";
 import { Bar, Tile } from "@/components/game/ui";
@@ -7,7 +7,7 @@ import { type Achievement, DAILY_GOALS, describe, nextLevel, tierOf } from "@/li
 import { loadGame } from "@/lib/server/game";
 import { setDailyGoal } from "./actions";
 
-const ICONS: Record<string, LucideIcon> = { flame: Flame, zap: Zap, map: Map, target: Target, messages: MessagesSquare, layers: Layers, trophy: Trophy };
+const ICONS: Record<string, LucideIcon> = { flame: Flame, zap: Zap, map: Map, target: Target, messages: MessagesSquare, layers: Layers, trophy: Trophy, gate: DoorOpen };
 const ACH_COLORS = ["bg-flame", "bg-xp", "bg-kappa", "bg-rose-500", "bg-violet-500", "bg-sky", "bg-amber-500"];
 
 /** The student's profile: stats, the week, the daily goal and achievements. Settings are one tap away. */
@@ -58,6 +58,15 @@ export default async function Profile() {
           </li>
         ))}
       </ul>
+
+      <Link href="/profile/friends" className="flex items-center gap-3 rounded-3xl border-2 border-stone-200 bg-white p-4 transition hover:bg-stone-50">
+        <Users className="size-7 text-kappa" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <p className="font-black">Friends</p>
+          <p className="text-sm font-bold text-stone-400">The friends you have met on your journey</p>
+        </div>
+        <ChevronRight className="size-5 text-stone-400" aria-hidden />
+      </Link>
 
       <Tile>
         <h2 className="mb-4 font-black">This week</h2>

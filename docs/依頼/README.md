@@ -24,11 +24,9 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-18 | app → assets | [単語の絵（ステッカー風）の渡し方](assets/2026-12-18_appからassets_単語の絵の渡し方.md) | 作業中 | 2026-12-18 |
 | 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 受けた | 2026-12-19 |
-| 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 出した | — |
-| 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
-| 2026-12-18 | content → review | [N4 の町と場所への割り当ての案（#167）の点検](review/2026-12-18_contentからreview_N4の割り当ての点検.md) | 出した | — |
+| 2026-12-19 | review → app | [デモでレッスンを終えると、保存に失敗することがある](app/2026-12-19_reviewからapp_デモの保存応答.md) | 受けた | 2026-12-19 |
+| 2026-12-19 | review → app | [関所の回答をサーバーで採点し、直後の復習で誤答を優先する](app/2026-12-19_reviewからapp_関所の採点と復習順.md) | 受けた | 2026-12-19 |
 
 ## 済み・取り下げ
 
@@ -46,14 +44,18 @@
 | 2026-12-18 | content → review | [PR #141（N4 の語彙と文法の一覧）の点検](review/2026-12-18_contentからreview_PR141の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#141](https://github.com/s1300105/nihongo-school/pull/141) |
 | 2026-12-18 | content → review | [PR #129（町4〜8の点検の直し）の点検](review/2026-12-18_contentからreview_PR129の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | content → review | [PR #113（町8の話し方）の点検](review/2026-12-18_contentからreview_PR113の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#113](https://github.com/s1300105/nihongo-school/pull/113) |
+| 2026-12-18 | content → review | [N4 の町と場所への割り当ての案（#167）の点検](review/2026-12-18_contentからreview_N4の割り当ての点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#167](https://github.com/s1300105/nihongo-school/pull/167) |
+| 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 済み | 2026-12-18 | 2026-12-18 | [#138](https://github.com/s1300105/nihongo-school/pull/138) |
 | 2026-12-18 | content → app | [教えた語の点検（audit-taught）に残る 7 件を、アプリの側で直してほしい](app/2026-12-18_contentからapp_教えた語の点検の残り7件.md) | 済み | 2026-12-18 | 2026-12-18 | [#171](https://github.com/s1300105/nihongo-school/pull/171) |
 | 2026-12-18 | content → app | [世界観.md に「N5 の最後（8-8・8-9）はくだけた形も使う」と書き足す](app/2026-12-18_contentからapp_N5のくだけた話し方.md) | 済み | 2026-12-18 | 2026-12-18 | [#103](https://github.com/s1300105/nihongo-school/pull/103) |
 | 2026-12-18 | assets → content | [絵で意味が伝わる語の一覧と構図を素材担当に渡す（content-2）](content/2026-12-18_assetsからcontent_絵で伝わる語の構図.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | assets → app | [単語の絵の範囲を計画に反映し、重複した依頼を整理する](app/2026-12-18_assetsからapp_単語の絵の範囲の反映.md) | 済み | 2026-12-18 | 2026-12-18 | なし（この依頼の受領の PR で計画を直した。[#116](https://github.com/s1300105/nihongo-school/pull/116) は閉じた） |
+| 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#147](https://github.com/s1300105/nihongo-school/pull/147) |
 | 2026-12-18 | app → review | [関所（天狗の試験）の PR #147 の点検](review/2026-12-18_appからreview_関所のPR147の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#147](https://github.com/s1300105/nihongo-school/pull/147) |
 | 2026-12-18 | app → review | [町1の完了画面と文字切れの直しを再点検する](review/2026-12-18_appからreview_町1の再点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#133](https://github.com/s1300105/nihongo-school/pull/133)、[#134](https://github.com/s1300105/nihongo-school/pull/134)、[#135](https://github.com/s1300105/nihongo-school/pull/135) |
 | 2026-12-18 | app → review | [末尾のスキップ・点数・聞き取りの直し（PR #152）の再点検](review/2026-12-18_appからreview_末尾のスキップの再点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#152](https://github.com/s1300105/nihongo-school/pull/152) |
 | 2026-12-18 | app → review | [Short v3 の確定稿と音声の時刻を main で渡し、PR #90 を閉じる](review/2026-12-18_appからreview_Short_v3の確定稿をmainで渡す.md) | 済み | 2026-12-18 | 2026-12-18 | [#106](https://github.com/s1300105/nihongo-school/pull/106) |
+| 2026-12-18 | app → assets | [単語の絵（ステッカー風）の渡し方](assets/2026-12-18_appからassets_単語の絵の渡し方.md) | 済み | 2026-12-18 | 2026-12-18 | [#138](https://github.com/s1300105/nihongo-school/pull/138) |
 | 2026-12-18 | app → assets | [PR #94 の記録を main に移したので、#94 を閉じる](assets/2026-12-18_appからassets_PR94の記録をmainに移した.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-13 | app → assets | [単語のイラスト：アニメーション担当への依頼（絵のタッチを決める段階）](assets/2026-12-13_システムからアニメーション_単語イラスト.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
 

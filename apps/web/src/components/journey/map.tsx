@@ -220,11 +220,14 @@ export function JourneyMap({
   // A yokai waits on the road: once the map is up, fetch the few clips it steps out and talks with (low priority,
   // a few hundred KB), so it moves the moment it appears instead of standing as a still while a clip loads.
   const meetWho = meet?.who;
+  // Its 3D model did not load (lib/yokai.ts): it is drawn in 2D instead, so it never goes missing from the road.
+  const [yokaiIn2D, setYokaiIn2D] = useState(false);
+  const yokaiIs3D = (who: YokaiId) => !!YOKAI_MODELS[who] && !yokaiIn2D;
   useEffect(() => {
-    if (!ready || !meetWho || YOKAI_MODELS[meetWho]) return;
+    if (!ready || !meetWho || (YOKAI_MODELS[meetWho] && !yokaiIn2D)) return;
     const t = setTimeout(() => prefetchMascot(meetWho, MEET_MOVES, YOKAI_W * YOKAI_ZOOM), 1500);
     return () => clearTimeout(t);
-  }, [ready, meetWho]);
+  }, [ready, meetWho, yokaiIn2D]);
   const [overview, setOverview] = useState(showJourney); // the region's 2D map
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it (carried
   // on from where it was, if it began on the page before), and once both are done (whichever comes last) the kappa
@@ -547,7 +550,10 @@ export function JourneyMap({
           scene.add(yokai);
         },
         undefined,
-        (e) => console.error("journey map: the yokai's model did not load; it is drawn in 2D", e),
+        (e) => {
+          console.error("journey map: the yokai's model did not load; it is drawn in 2D", e);
+          setYokaiIn2D(true);
+        },
       );
     }
     /** The yokai steps out: it plays "appear" (if it has one), then "idle". */
@@ -979,7 +985,7 @@ export function JourneyMap({
             el.style.visibility = talkOn && !q.behind ? "visible" : "hidden";
             el.style.transform = `translate(${x}px, ${y}px)`;
           };
-          bubbleAt(themAnchor.current, meetAt.clone().add(new THREE.Vector3(0, (yokaiModel?.height ?? YOKAI_2D_HEIGHT * 0.85) + 0.2, 0)));
+          bubbleAt(themAnchor.current, meetAt.clone().add(new THREE.Vector3(0, (yokai && yokaiModel ? yokaiModel.height : YOKAI_2D_HEIGHT * 0.85) + 0.2, 0)));
           bubbleAt(youAnchor.current, kp.clone().add(new THREE.Vector3(0, 1.15 + 0.25, 0)));
         }
         nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
@@ -1233,7 +1239,7 @@ export function JourneyMap({
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
-            {met && meeting !== "no" && !YOKAI_MODELS[met.who] ? (
+            {met && meeting !== "no" && !yokaiIs3D(met.who) ? (
               <div ref={yokaiEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: YOKAI_W, visibility: "hidden" }}>
                 <div className="relative animate-meet-pop">
                   {meeting === "out" ? (

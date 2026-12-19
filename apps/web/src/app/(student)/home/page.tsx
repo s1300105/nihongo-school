@@ -15,8 +15,8 @@ import type { YokaiId } from "@/lib/mascot";
 
 type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string; meet?: string }> }) {
-  const { town: townParam, arrive, meet: meetParam } = await searchParams;
+export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string; meet?: string; journey?: string }> }) {
+  const { town: townParam, arrive, meet: meetParam, journey } = await searchParams;
   const s = await requireSession();
   const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
   // An admin needs no placement: without a level of their own they see N5's journey, every place open.
@@ -88,6 +88,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           linkBase="/home?town="
           passed={[...new Set((gates ?? []).map((x) => x.rank))]}
           arrive={arrive === "1"}
+          showJourney={journey === "1"}
           meet={
             waiting && talk
               ? { who: waiting.from as YokaiId, call: talk.call, place: talk.place.name, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }

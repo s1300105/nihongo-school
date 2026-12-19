@@ -233,14 +233,17 @@ describe("buildPlaceLesson", () => {
 });
 
 describe("a new word's card, the first time", () => {
-  // 1-5 teaches 一, 二, 三 one after another; 一's own example is 一、二、三。
+  // 1-5 teaches 一, 二, 三 one after another. Give 一 the example 一、二、三。, which uses 二 before it is taught.
   it("shows no example with words still to come: the word, its reading and meaning only", async () => {
     const { tag, places } = await offlineTagger("n5");
     const place = places.find((p) => p.town === 1 && p.number === 5)!;
     const file = placeFiles("n5").find(([t, n]) => t === 1 && n === 5)![2];
     const content = (await buildPlace(place, file, tag, { explanations: notesFor("n5").explanations })).built;
     const ichi = content.words.find((w) => w.label === "一")!;
-    expect(ichi.ja).toContain("二");
+    const later = content.words.filter((w) => w.label === "二" || w.label === "三").map((w) => w.code);
+    expect(later).toHaveLength(2);
+    ichi.ja = "一、二、三。";
+    ichi.uses = { words: [ichi.code, ...later], grammar: [] };
     const before15 = new Set(places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code)));
     for (const seed of [1, 2, 3, 4]) {
       const { exercises } = buildPlaceLesson({ place: { seq: content.seq, content }, earlier: [], before: before15, seen: new Map(), lesson: ichi.lesson, firstTime: true, seed });

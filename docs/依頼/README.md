@@ -25,7 +25,6 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 受けた | 2026-12-19 |
-| 2026-12-19 | assets → app | [河童の宿題の提出動画を反映](app/2026-12-19_assetsからapp_河童の宿題の提出動画を反映.md) | 出した | — |
 | 2026-12-19 | content → app | [N5の録音の読み直し（109文）](app/2026-12-19_contentからapp_N5の録音の読み直し.md) | 受けた | 2026-12-19 |
 | 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 受けた | 2026-12-19 |
 | 2026-12-19 | review → content | [N5の発音説明と英文の訂正、録音の読み指定](content/2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 受けた | 2026-12-19 |
@@ -49,6 +48,7 @@
 | 2026-12-19 | content → review | [N4 のゲスト 8 体の設定（#177）の点検](review/2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#177](https://github.com/s1300105/nihongo-school/pull/177) |
 | 2026-12-19 | assets → app | [道で出会う妖怪4体の3Dモデルを登録する](app/2026-12-19_assetsからapp_道で出会う妖怪4体の登録.md) | 済み | 2026-12-19 | 2026-12-19 | [#211](https://github.com/s1300105/nihongo-school/pull/211) |
 | 2026-12-19 | assets → app | [町3〜8の移動動画を登録して再生を確認する](app/2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 済み | 2026-12-19 | 2026-12-19 | [#200](https://github.com/s1300105/nihongo-school/pull/200) |
+| 2026-12-19 | assets → app | [河童の宿題の提出動画を反映](app/2026-12-19_assetsからapp_河童の宿題の提出動画を反映.md) | 済み | 2026-12-19 | 2026-12-19 | [[#247](https://github.com/s1300105/nihongo-school/pull/247)](https://github.com/s1300105/nihongo-school[#247](https://github.com/s1300105/nihongo-school/pull/247)) |
 | 2026-12-19 | assets → app | [町の地図で影と反射の重複描画を省く](app/2026-12-19_assetsからapp_地図の影と反射の重複描画を省く.md) | 済み | 2026-12-19 | 2026-12-19 | [#225](https://github.com/s1300105/nihongo-school/pull/225) |
 | 2026-12-18 | ユーザー → assets | [3D の素材作りを Codex に引き継ぐ](assets/2026-12-18_アニメーションからCodex_3D素材の引き継ぎ.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |

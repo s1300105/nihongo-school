@@ -46,6 +46,26 @@ describe("speechLines", () => {
   });
 });
 
+describe("speechLines under a picture", () => {
+  it("says これは X です only for things (as lib/lesson/kit.ts asks it: nouns, or words with no part of speech)", () => {
+    const lines = speechLines([
+      {
+        words: [
+          { label: "犬", reading: "いぬ", ja: "犬です。", picture: "dog", pos: "noun" },
+          { label: "本", reading: "ほん", ja: "本です。", picture: "book" },
+          { label: "飛ぶ", reading: "とぶ", ja: "鳥が飛びます。", picture: "fly", pos: "verb" },
+          { label: "暑い", reading: "あつい", ja: "暑いです。", picture: "hot", pos: "i-adjective" },
+        ],
+        grammar: [],
+        sentences: [],
+        dialogue: [],
+      },
+    ]);
+    const said = lines.map((l) => l.text).filter((t) => t.startsWith("これは"));
+    expect(said.sort()).toEqual(["これは本です。", "これは犬です。"].sort());
+  });
+});
+
 describe("wordLines", () => {
   it("names a word's recording by writing and reading, so homographs differ, and reads the reading", () => {
     const lines = wordLines([

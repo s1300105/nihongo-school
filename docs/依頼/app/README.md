@@ -10,9 +10,7 @@ nihongo-app（Claude Code。開発・取りまとめ）に頼みたいことを�
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-19 | content | [N5の録音の読み直し（109文）](2026-12-19_contentからapp_N5の録音の読み直し.md) | 受けた | 2026-12-19 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -27,6 +25,7 @@ nihongo-app（Claude Code。開発・取りまとめ）に頼みたいことを�
 | 2026-12-19 | review | [デモでレッスンを終えると、保存に失敗することがある](2026-12-19_reviewからapp_デモの保存応答.md) | 済み | 2026-12-19 | 2026-12-19 | [#187](https://github.com/s1300105/nihongo-school/pull/187) |
 | 2026-12-19 | review | [N5本番の絵の問題の録音不足と読みの再収録](2026-12-19_reviewからapp_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#238](https://github.com/s1300105/nihongo-school/pull/238)、[#243](https://github.com/s1300105/nihongo-school/pull/243) |
 | 2026-12-19 | review | [初回カードの表示順で未習の例文を止める](2026-12-19_reviewからapp_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#245](https://github.com/s1300105/nihongo-school/pull/245) |
+| 2026-12-19 | content | [N5の録音の読み直し（109文）](2026-12-19_contentからapp_N5の録音の読み直し.md) | 済み | 2026-12-19 | 2026-12-19 | — |
 | 2026-12-19 | assets | [道で出会う妖怪4体の3Dモデルを登録する](2026-12-19_assetsからapp_道で出会う妖怪4体の登録.md) | 済み | 2026-12-19 | 2026-12-19 | [#211](https://github.com/s1300105/nihongo-school/pull/211) |
 | 2026-12-19 | assets | [町3〜8の移動動画を登録して再生を確認する](2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 済み | 2026-12-19 | 2026-12-19 | [#200](https://github.com/s1300105/nihongo-school/pull/200) |
 | 2026-12-19 | assets | [河童の宿題の提出動画を反映](2026-12-19_assetsからapp_河童の宿題の提出動画を反映.md) | 済み | 2026-12-19 | 2026-12-19 | [[#247](https://github.com/s1300105/nihongo-school/pull/247)](https://github.com/s1300105/nihongo-school[#247](https://github.com/s1300105/nihongo-school/pull/247)) |

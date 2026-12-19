@@ -199,10 +199,11 @@ export function JourneyMap({
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
-  // the place you are at: the current one (else the first not done, else the last)
-  const startAt = stops
-    ? Math.max(0, stops.findIndex((x) => x.state === "current") >= 0 ? stops.findIndex((x) => x.state === "current") : stops.findIndex((x) => x.state !== "done"))
-    : done;
+  // the place you are at: the current one (else the first not done, else — the town done — the last)
+  const current = stops ? stops.findIndex((x) => x.state === "current") : -1;
+  const notDone = stops ? stops.findIndex((x) => x.state !== "done") : -1;
+  const townDone = !!stops?.length && notDone < 0;
+  const startAt = stops ? (current >= 0 ? current : notDone >= 0 ? notDone : stops.length - 1) : done;
   const [selected, setSelected] = useState(startAt);
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
@@ -217,6 +218,8 @@ export function JourneyMap({
     return () => clearTimeout(t);
   }, [ready, meetWho]);
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
+  // Every place of the town done: the way on (the next town, or the gate) is shown at once, not only at the exit.
+  const offeredWayOn = useRef(false);
   const [overview, setOverview] = useState(false); // the region's 2D map
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it, and
   // the walk in starts once both are done (whichever comes last starts it).
@@ -1090,6 +1093,11 @@ export function JourneyMap({
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
   // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
   const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
+  useEffect(() => {
+    if (!ready || !townDone || !region?.exit || arrive || offeredWayOn.current) return;
+    offeredWayOn.current = true;
+    setLeaving(true);
+  }, [ready, townDone, region, arrive]);
   const leave = () => {
     if (!allDone) return;
     setLeaving(false);

@@ -12,6 +12,9 @@ const { chromium } = require("playwright-core"),
     fs.mkdirSync(path.join(out, name), { recursive: true });
   for (const name of ["before", "after"])
     fs.writeFileSync(path.join(out, name + ".log"), "");
+  // Load a fresh page for both runs, even when the asset folders match.
+  const reuse = process.argv.includes("--reuse");
+  const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
   const code = (
     await require("esbuild").build({
       nodePaths: require.resolve.paths("three"),
@@ -30,16 +33,25 @@ const { chromium } = require("playwright-core"),
           setup(b) {
             b.onLoad({ filter: /journey\/map\.tsx$/ }, (a) => ({
               loader: "tsx",
-              contents: fs
-                .readFileSync(a.path, "utf8")
-                .replace(
-                  "const dt = Math.min(0.25, (now - last) / 1000)",
-                  "const dt = ready3d ? 0.05 : 0",
-                )
-                .replaceAll("performance.now() / 1000", "(window.tick||0)*0.05")
-                .replace(
-                  "frame(now);",
-                  `if(!ready3d||!kappa){raf=requestAnimationFrame(safeFrame);return}
+              contents:
+                `import {measureFrame} from ${hook};\n` +
+                fs
+                  .readFileSync(a.path, "utf8")
+                  .replace(
+                    /nature\.mirror\(renderer, scene, camera, MIRROR\[finish\.quality\]\);\s*finish\.render\(\);/g,
+                    "measureFrame(renderer,scene,camera,nature,finish,MIRROR[finish.quality]);",
+                  )
+                  .replace(
+                    "const dt = Math.min(0.25, (now - last) / 1000)",
+                    "const dt = ready3d ? 0.05 : 0",
+                  )
+                  .replaceAll(
+                    "performance.now() / 1000",
+                    "(window.tick||0)*0.05",
+                  )
+                  .replace(
+                    "frame(now);",
+                    `if(!ready3d||!kappa){raf=requestAnimationFrame(safeFrame);return}
  window.tick=(window.tick||0)+1;
  const gl=renderer.getContext(), ext=gl.getExtension("EXT_disjoint_timer_query_webgl2")
  window.samples??=[];window.pending??=[]
@@ -58,19 +70,19 @@ const { chromium } = require("playwright-core"),
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles}}
  if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
-                ),
+                  ),
             }));
 
             b.onResolve(
               {
                 filter:
-                  /^(next\/link|lucide-react|@\/components\/.*|\.\/(overview|arrival|town-movie))$/,
+                  /^(next\/navigation|next\/link|lucide-react|@\/components\/.*|\.\/(overview|arrival|town-movie))$/,
               },
               (a) => ({ path: a.path, namespace: "ui" }),
             );
             b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
               contents:
-                "const f=()=>null;export default f;export {f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+                "const f=()=>null;export default f;export {f as useRouter,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
             }));
             b.onResolve({ filter: /^@\/lib/ }, (a) => ({
               path: base + a.path.slice(1) + ".ts",
@@ -132,10 +144,24 @@ const { chromium } = require("playwright-core"),
       ]) {
         const order = ["before", "after"];
         if (index++ % 2) order.reverse();
+        if (
+          process.argv.includes("--focus") &&
+          !(
+            t === "onsen" ||
+            (d === 4 && ["pass", "tea", "festival"].includes(t))
+          )
+        )
+          continue;
         for (const phase of order) {
           folder = phase === "before" ? before : after;
           const q = "high," + d;
-          await page.goto("http://localhost/?n5-" + t + "," + q);
+          await page.goto(
+            "http://localhost/?n5-" +
+              t +
+              "," +
+              q +
+              (reuse && phase === "after" ? ",reuse" : ""),
+          );
           await page.waitForFunction(() => window.finished, null, {
             timeout: 30000,
           });
@@ -151,10 +177,13 @@ const { chromium } = require("playwright-core"),
             return {
               ...el.dataset,
               ...window.cost,
+              mirrorSkipped: window.mirrorSkipped,
               samples: window.samples,
               gpu: gl.getParameter(37446),
             };
           });
+          if (reuse && typeof stats.mirrorSkipped !== "boolean")
+            throw Error("The map render hook was not reached");
           console.log(phase, t, q, JSON.stringify(stats));
           fs.appendFileSync(
             path.join(out, phase + ".log"),

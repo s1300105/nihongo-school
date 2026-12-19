@@ -11,6 +11,7 @@ import { wordForms } from "@/lib/glossary";
 import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { makeKit, PARTICLES } from "./kit";
+import { plain } from "./tiles";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -28,6 +29,33 @@ export const TARGET = { use: 15, know: 6, grammar: 12 };
 const RECENT = 3; // places that count as "the last few"
 const SENTENCES = { 1: 5, 2: 5, 3: 6 } as const;
 
+
+/** How each one is called in a line (their name with さん, or 先生 for Kitsune, the teacher). */
+const CALLED: Record<string, RegExp> = {
+  kappa: /かっぱさん|河童さん/,
+  tanuki: /たぬきさん|狸さん/,
+  kitsune: /きつねさん|狐さん|先生/,
+  tengu: /てんぐさん|天狗さん/,
+  chochin: /ちょうちんさん|提灯さん/,
+};
+type DialogueLine = { who: string; ja: string; turn?: boolean; wrong?: boolean };
+/** A line of yours shown as a mistake: marked so, or the next line quotes it to correct it (「私のお兄さん」じゃないです). */
+export function shownWrong(lines: DialogueLine[], j: number) {
+  const l = lines[j];
+  if (l.wrong) return true;
+  const next = lines[j + 1];
+  if (!next || next.who === "you") return false;
+  return [...next.ja.matchAll(/「([^」]+)」/g)].some((m) => m[1].length >= 2 && l.ja.includes(m[1]));
+}
+/** Whether line j is your answer to the line before it: not a turn of the scene, not a mistake shown, and not said to
+ * someone else (おやすみなさい、かっぱさん after Tanuki speaks). */
+export function answers(lines: DialogueLine[], j: number) {
+  const me = lines[j];
+  const to = lines[j - 1];
+  if (!to || me.who !== "you" || to.who === "you" || me.turn || shownWrong(lines, j)) return false;
+  const called = Object.keys(CALLED).filter((w) => CALLED[w].test(me.ja));
+  return !called.length || called.includes(to.who);
+}
 
 const SPEAKER: Record<string, string> = { you: "You", kappa: "Kappa", tanuki: "Tanuki", kitsune: "Kitsune", tengu: "Tengu", chochin: "Chochin" };
 
@@ -195,6 +223,13 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     }
   }
 
+  // What is known before this lesson's new words (and grammar) come: the review and each new word's practice use
+  // only that, and it grows as each new word is shown.
+  const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
+  const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
+  const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
+  kit.only((x) => x.words.every((c) => knownNow.has(c)) && x.grammar.every((alts) => alts.some((c) => knownNow.has(c))), knownNow);
+
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
   const freshHere = new Set(here.words.filter((w) => lesson !== 3 && w.lesson === lesson).map((w) => w.code));
@@ -214,15 +249,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a
   // replay skips the card), asked two ways, read in another sentence, and the word before it asked again. Every
   // sentence uses only what is known by then.
-  const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
-  const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
-  const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
   const inContext: BuiltSentence[] = [];
-  kit.only((x) => x.words.every((c) => knownNow.has(c)) && x.grammar.every((alts) => alts.some((c) => knownNow.has(c))));
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
     if (firstTime) {
-      const c = kit.inSentence(w);
+      const c = kit.inSentence(w, undefined, true);
       // (no sentence readable yet: the word, its reading and meaning only, unless the content cannot tell)
       const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
       add({ kind: "intro", phrase: { ...phrase(w, i), ...example } });
@@ -334,16 +365,26 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     }
     add({ kind: "story", lines });
     // Then: what a line means, and how you answer someone (pick your reply from your lines in the scenes so far).
-    // Wrong replies come from other scenes: lines from this one could fit too.
-    const yours = [...new Set(earlier.flatMap((p) => p.content.dialogue.filter((l) => l.who === "you").map((l) => l.ja)))];
-    const replies = here.dialogue.flatMap((l, j) => (l.who === "you" && j > 0 && here.dialogue[j - 1].who !== "you" ? [{ to: here.dialogue[j - 1], me: l }] : []));
+    // Wrong replies come from other scenes: lines from this one could fit too. Only a line that answers the one
+    // before it is asked (not one that turns to someone else, or a mistake the scene then corrects), and a wrong
+    // reply is never one that answered the same words elsewhere, or the same words said back (こんにちは).
+    const replies = here.dialogue.flatMap((l, j) => (j > 0 && answers(here.dialogue, j) ? [{ to: here.dialogue[j - 1], me: l }] : []));
+    const yoursFor = (to: { ja: string }) => [
+      ...new Set(
+        earlier.flatMap((p) =>
+          p.content.dialogue.flatMap((l, j) =>
+            l.who === "you" && !shownWrong(p.content.dialogue, j) && plain(l.ja) !== plain(to.ja) && !(j > 0 && plain(p.content.dialogue[j - 1].ja) === plain(to.ja)) ? [l.ja] : [],
+          ),
+        ),
+      ),
+    ];
     const asked = shuffle(replies, rand).slice(0, 2);
     for (const l of shuffle(here.dialogue, rand).slice(0, asked.length ? 1 : 2)) {
       const o = options(l.en, here.dialogue.map((x) => x.en));
       add({ kind: "choice", label: l.who === "you" ? "What do you say?" : `What does ${SPEAKER[l.who] ?? l.who} say?`, prompt: l.ja, promptJa: true, say: l.ja, voice: voiceOfSpeaker(l.who), options: o.options, optionsJa: false, answer: o.answer }, codesOf(l));
     }
     for (const { to, me } of asked) {
-      const o = options(me.ja, yours);
+      const o = options(me.ja, yoursFor(to));
       if (o.options.length < 3) continue;
       add({
         kind: "choice",
@@ -359,7 +400,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       }, codesOf(me));
     }
     // Play your part: say your lines of the scene aloud, in order.
-    const mine = here.dialogue.filter((l) => l.who === "you");
+    const mine = here.dialogue.filter((l, j) => l.who === "you" && !shownWrong(here.dialogue, j));
     if (mine.length) add({ kind: "say", unit: "sentence", items: mine.slice(0, 4).map((l) => ({ text: l.ja, en: l.en, answers: [l.ja] })) });
     for (const l of here.dialogue) meet([...l.words, ...l.grammar.map((alts) => alts[0])]);
   }

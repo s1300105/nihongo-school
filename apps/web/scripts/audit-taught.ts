@@ -16,7 +16,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 const RANK = "n5";
 const all = process.argv.includes("--all");
 
-type Seen = { text: string; where: string; code?: string; known?: Set<string> }; // code: a word card, shown by its number
+type Seen = { text: string; where: string; code?: string; known?: Set<string>; at?: string }; // code: a word card, shown by its number
 // known: what is known when the text is shown, where less than the whole lesson (a new word's card comes before the
 // lesson's later new words and before its grammar is explained)
 
@@ -125,13 +125,18 @@ async function main() {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
             const { exercises } = buildPlaceLesson({ place: p, earlier, before, seen, lesson, firstTime, seed });
-            // Before each new word's card, the lesson's later new words are not known yet. (Its grammar, explained right
-            // after the new words, is: a word's example is written to show it.)
-            const later = new Set(lesson === 3 ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            // The first time through, what comes before each new word's card (the review, the words before it and
+            // their practice) does not know the lesson's later new words yet, nor (until it is explained, after the
+            // new words) the lesson's grammar. A new word's card may show its grammar: its example is written to show
+            // it. A replay knows the whole lesson.
+            const later = new Set(lesson === 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            const unexplained = new Set(lesson === 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
             for (const x of exercises) {
               if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
-              const known = new Set([...taught].filter((c) => !later.has(c)));
-              shown.push(...textsOf(x).map((t) => (x.kind === "intro" && t.where.endsWith("example") ? { ...t, known } : t)));
+              if (x.kind === "tip" || x.kind === "match" || x.kind === "memory") unexplained.clear();
+              const known = new Set([...taught].filter((c) => !later.has(c) && !unexplained.has(c)));
+              const card = new Set([...taught].filter((c) => !later.has(c)));
+              shown.push(...textsOf(x).map((t) => ({ ...t, known: x.kind === "intro" && t.where.endsWith("example") ? card : known, at: x.kind })));
             }
           }
       // Word cards a student can open by tapping: their example and more examples.
@@ -140,13 +145,22 @@ async function main() {
         if (e.example) shown.push({ text: e.example.ja, where: `word card ${e.label}: example` });
         for (const m of e.more ?? []) shown.push({ text: m.ja, where: `word card ${e.label}: more examples` });
       }
-      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}|${x.known ? [...x.known].length : ""}`, x])).values()) {
+      const wordsByLabel = new Map<string, string[]>();
+      for (const q of [...earlier, p]) for (const w of q.content.words) wordsByLabel.set(w.label, [...(wordsByLabel.get(w.label) ?? []), w.code]);
+      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}|${x.known ? [...x.known].sort().join(",") : ""}`, x])).values()) {
         texts++;
         const taught = s.known ?? taughtAll;
         const name = `${p.town}-${p.number}`;
         // A word card is the word it was made from (一日: ついたち at 6-8, いちにち at 6-9, written the same).
         if (s.code) {
           if (!taught.has(s.code)) findings.set(`${name}|${lesson}|${s.text}|${s.code}`, { place: name, lesson, where: s.where, text: s.text, code: s.code, why: `${labelOf.get(s.code)} (taught at ${placeOf.get(s.code)})` });
+          continue;
+        }
+        // A word shown alone (an option, a picture's word) is the word of that spelling that is known: 一日 is
+        // ついたち at 6-8 and いちにち at 6-9 (by its number, not by how the check reads it).
+        const same = wordsByLabel.get(s.text);
+        if (same) {
+          if (!same.some((c) => taught.has(c))) findings.set(`${name}|${lesson}|${s.text}|${same[0]}`, { place: name, lesson, where: s.where, text: s.text, code: same[0], why: `${labelOf.get(same[0])} (taught at ${placeOf.get(same[0])})` });
           continue;
         }
         const key = `${p.seq}|${s.text}`;

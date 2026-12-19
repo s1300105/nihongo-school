@@ -21,6 +21,8 @@ for f in "$raw"/*.glb; do
   ${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4.5.1} meshopt --quantize-texcoord 16 "$f" "$out/$(basename "$f")" >/dev/null
 done
 node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
+# Preserve the surface while tightening the bounds used by BatchedMesh.
+node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys
 out, src = sys.argv[1], sys.argv[2]

@@ -84,6 +84,32 @@ FIX = {
     "上げる": ("あげる", "あげる"),
     "浴びる": ("浴びる", "あびる"),
     "あびる": ("浴びる", "あびる"),
+    "御飯": ("ご飯", "ごはん"),
+    "朝御飯": ("朝ご飯", "あさごはん"),
+    "昼御飯": ("昼ご飯", "ひるごはん"),
+    "晩御飯": ("晩ご飯", "ばんごはん"),
+}
+
+# written_reading (after FIX) -> meaning_en. The source list's meaning is wrong for a learner, mistyped, or carries
+# dictionary marks. The meanings follow the place files (content/syllabus/n5/places/).
+MEANING = {
+    "好き_すき": "like",
+    "大好き_だいすき": "love, like a lot",
+    "一日_いちにち": "one day, all day",
+    "一日_ついたち": "the 1st (of a month)",
+    "忙しい_いそがしい": "busy",
+    "着る_きる": "to wear or put on (a shirt, coat, etc.)",
+    "ぬるい_ぬるい": "lukewarm",
+    "四日_よっか": "four days, the 4th (of a month)",
+    "ありがとう_ありがとう": "Thank you",
+    "おはよう_おはよう": "Good morning",
+    "こんにちは_こんにちは": "hello, good day (daytime greeting)",
+    "六_ろく": "six",
+    "お母さん_おかあさん": "mother (someone else's, or what you call your own)",
+    "お父さん_おとうさん": "father (someone else's, or what you call your own)",
+    "お兄さん_おにいさん": "older brother (someone else's, or what you call your own)",
+    "お姉さん_おねえさん": "older sister (someone else's, or what you call your own)",
+    "奥さん_おくさん": "wife (someone else's)",
 }
 
 # Not taught in N5: old things, and second rows of one word (the reason is shown in the review document).
@@ -105,6 +131,7 @@ SKIP = {
     "私_わたくし": "わたしと同じ（わたしを教える）",
     "何_なん": "なにと同じ語（読み分けは文法で教える）",
     "キロ": "キログラム・キロメートルの略",
+    "より": "比べる言い方は文法で教える（G68）",
 }
 
 # Taught to be understood, not used.
@@ -309,7 +336,8 @@ def main():
         if lemma == "方":
             tier = "know" if reading == "かた" else "skip"
             note = "" if reading == "かた" else "比べる言い方は文法で教える（G68）"
-        words.append({"written": written, "reading": read, "pos": r["pos"], "meaning_en": r["meaning_en"],
+        meaning = MEANING.get(f"{written}_{read}", r["meaning_en"])
+        words.append({"written": written, "reading": read, "pos": r["pos"], "meaning_en": meaning,
                       "tier": tier, "source": "jlpt5", "note": note, "jmdict_seq": r["jmdict_seq"]})
     for written, reading, pos, meaning, tier, note in ADD:
         words.append({"written": written, "reading": reading, "pos": pos, "meaning_en": meaning,

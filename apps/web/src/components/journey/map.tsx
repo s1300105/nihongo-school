@@ -1,7 +1,8 @@
 "use client";
 
-import { Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
+import { ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -19,7 +20,7 @@ import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
 import { ARRIVAL_LINES } from "@/lib/speech";
 import { RegionOverview } from "./overview";
-import { TownMovie } from "./town-movie";
+import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
@@ -148,14 +149,17 @@ export function JourneyMap({
   linkBase = "/home?town=",
   meet,
   passed = [],
+  showJourney = false,
 }: {
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
+  /** Open on the whole journey (the overview's Journey view): after passing a gate. */
+  showJourney?: boolean;
   region: string;
   done?: number;
   kappa3d?: boolean;
-  /** Just come from the town before: play the clip of the trip (if the town has one, lib/movies.ts), then the walk
-   * in from the town's entrance to its first place. */
+  /** Just come from the town before: play the clip of the trip (if the town has one, lib/movies.ts; carried on if it
+   * began on the page before), then the kappa stands at the town's first place. */
   arrive?: boolean;
   /** What each place holds (the home: its lessons and progress). Left out, a made-up preview
    * where the first `done` places are done. */
@@ -199,11 +203,15 @@ export function JourneyMap({
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
-  // the place you are at: the current one (else the first not done, else — the town done — the last)
-  const current = stops ? stops.findIndex((x) => x.state === "current") : -1;
-  const notDone = stops ? stops.findIndex((x) => x.state !== "done") : -1;
-  const townDone = !!stops?.length && notDone < 0;
-  const startAt = stops ? (current >= 0 ? current : notDone >= 0 ? notDone : stops.length - 1) : done;
+  // the place you are at: the current one (else the first not done, else the last: by the way out)
+  const firstOpen = stops ? stops.findIndex((x) => x.state === "current") : -1;
+  const startAt = stops
+    ? firstOpen >= 0
+      ? firstOpen
+      : stops.some((x) => x.state !== "done")
+        ? stops.findIndex((x) => x.state !== "done")
+        : Math.max(0, stops.length - 1)
+    : done;
   const [selected, setSelected] = useState(startAt);
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
@@ -217,31 +225,38 @@ export function JourneyMap({
     const t = setTimeout(() => prefetchMascot(meetWho, MEET_MOVES, YOKAI_W * YOKAI_ZOOM), 1500);
     return () => clearTimeout(t);
   }, [ready, meetWho]);
-  const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
-  // Every place of the town done: the way on (the next town, or the gate) is shown at once, not only at the exit.
-  const offeredWayOn = useRef(false);
-  const [overview, setOverview] = useState(false); // the region's 2D map
-  // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it, and
-  // the walk in starts once both are done (whichever comes last starts it).
+  const [overview, setOverview] = useState(showJourney); // the region's 2D map
+  // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it (carried
+  // on from where it was, if it began on the page before), and once both are done (whichever comes last) the kappa
+  // is at the town's first place.
   const arrivalTown = arrive ? townOfMap(regionId) : undefined;
   const movie = townMovie(arrivalTown?.number);
-  const [playingMovie, setPlayingMovie] = useState(!!movie);
-  const movieOver = useRef(!movie);
-  const walkIn = useRef<(() => void) | null>(null);
-  // Once the walk in is over, the town's host says welcome (towns with lines; lib/speech.ts ARRIVAL_LINES).
+  const [carried] = useState(() => (arrive ? tripInto(regionId) : null));
+  const [playingMovie, setPlayingMovie] = useState(!!movie && !carried?.over);
+  const movieOver = useRef(!movie || !!carried?.over);
+  const arrived = useRef<(() => void) | null>(null);
+  // Once arrived, the town's host says welcome (towns with lines; lib/speech.ts ARRIVAL_LINES).
   const [greeting, setGreeting] = useState(false);
   const greet = useRef(() => {});
   greet.current = () => {
     if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
   };
+  const closeOverview = () => {
+    setOverview(false);
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("journey")) return;
+    url.searchParams.delete("journey");
+    window.history.replaceState(window.history.state, "", url);
+  };
   const endMovie = () => {
     movieOver.current = true;
     setPlayingMovie(false);
+    endTrip();
     // A reload does not play the trip again.
     const url = new URL(window.location.href);
     url.searchParams.delete("arrive");
     window.history.replaceState(window.history.state, "", url);
-    walkIn.current?.();
+    arrived.current?.();
   };
 
   useEffect(() => {
@@ -613,8 +628,12 @@ export function JourneyMap({
     const saved = Number(window.localStorage.getItem(atKey) ?? NaN);
     const back = stopsRef.current && Number.isInteger(saved) && saved >= 0 && saved < region.places.length && stopsRef.current[saved]?.state !== "locked";
     const at = back ? saved : startAt;
-    if (back && !arrive) setSelected(saved);
-    let u = arrive ? 0 : (region.places[Math.min(at, region.places.length - 1)]?.t ?? 0);
+    if (arrive) {
+      // just arrived: at the town's first place (no walk in from the entrance)
+      setSelected(0);
+      if (stopsRef.current) window.localStorage.setItem(atKey, "0");
+    } else if (back) setSelected(saved);
+    let u = region.places[arrive ? 0 : Math.min(at, region.places.length - 1)]?.t ?? 0;
     let target = u;
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
@@ -627,14 +646,14 @@ export function JourneyMap({
         () => {
           ready3d = true;
           setReady(true);
-          if (arrive && region.places.length) {
-            // the walk in from the entrance, once the clip of the trip (if any) is over
-            walkIn.current = () => {
-              walkIn.current = null;
-              arriving = true;
-              goTo.current(0);
+          if (arrive) {
+            // the welcome, once the clip of the trip (if any) is over too
+            arrived.current = () => {
+              arrived.current = null;
+              endTrip();
+              greet.current();
             };
-            if (movieOver.current) walkIn.current();
+            if (movieOver.current) arrived.current();
           }
         },
         (e) => {
@@ -647,8 +666,8 @@ export function JourneyMap({
     const pan = new THREE.Vector3();
     let distance = 1;
     goTo.current = (i: number) => {
-      const to = i < 0 ? region.exit!.t : region.places[i].t; // -1: the town's way out
-      if (i >= 0 && stopsRef.current) window.localStorage.setItem(atKey, String(i));
+      const to = region.places[i].t;
+      if (stopsRef.current) window.localStorage.setItem(atKey, String(i));
       pan.set(0, 0, 0);
       if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
       trip = { from: u, to, place: i };
@@ -666,7 +685,6 @@ export function JourneyMap({
     };
 
     let onJourney = false;
-    let arriving = false; // the walk in, on coming from the town before
     let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
@@ -691,9 +709,6 @@ export function JourneyMap({
       finish.journey(false);
       setJourney(false);
       setTitle(null);
-      if (trip.place < 0) setLeaving(true);
-      if (arriving) greet.current();
-      arriving = false;
       // Back on the map, the kappa walks from where it was to the place.
       u = trip.from;
       target = trip.to;
@@ -829,15 +844,9 @@ export function JourneyMap({
           if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
           if (phase.t > phase.dur - 1.9 && !phase.titled) {
             phase.titled = true;
-            if (trip.place < 0) {
-              setTitle({ place: region.exit!.next, town: region.exit!.name });
-            } else if (arriving && region.title) {
-              setTitle({ place: region.title.name, town: `Town ${region.title.number} of ${region.title.of}` });
-            } else {
-              const p = region.places[trip.place];
-              const town = region.towns.find((t) => t.id === p.town);
-              setTitle({ place: stopsRef.current?.[trip.place]?.name ?? p.name, town: town?.name ?? "" });
-            }
+            const p = region.places[trip.place];
+            const town = region.towns.find((t) => t.id === p.town);
+            setTitle({ place: stopsRef.current?.[trip.place]?.name ?? p.name, town: town?.name ?? "" });
           }
           if (phase.t >= phase.dur) phase = { kind: "to-map", t: 0 };
         }
@@ -846,7 +855,7 @@ export function JourneyMap({
         const dir = Math.sign(trip.to - trip.from) || 1;
         const uc = trip.from + (trip.to - trip.from) * eased;
         // Halfway to a place, the yokai waiting on the road steps out in front of the kappa.
-        if (meetState === "waiting" && phase.kind === "journey" && trip.place >= 0 && !arriving && k >= MEET_AT && waiting) {
+        if (meetState === "waiting" && phase.kind === "journey" && k >= MEET_AT && waiting) {
           meetState = "met";
           meetFor = 0;
           const um = THREE.MathUtils.clamp(uc + (dir * MEET_AHEAD) / length, 0, 1);
@@ -1093,15 +1102,26 @@ export function JourneyMap({
   const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
   // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
   const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
+  // Every place done: a card to the next town (the gate, in the last town). Going there starts the clip of the trip at
+  // once, here, while the next town's page loads behind it; that page carries it on and puts the kappa at its first
+  // place (no walk to the way out, nor in from the entrance).
+  const townDone = region ? (stops ? stops.length > 0 && stops.every((x) => x.state === "done") : done >= region.places.length) : false;
+  const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1` : null;
+  const router = useRouter();
+  const [departing, setDeparting] = useState<"movie" | "cover" | null>(null);
+  const departMovie = nextTown?.map ? townMovie(nextTown.number) : undefined;
   useEffect(() => {
-    if (!ready || !townDone || !region?.exit || arrive || offeredWayOn.current) return;
-    offeredWayOn.current = true;
-    setLeaving(true);
-  }, [ready, townDone, region, arrive]);
+    if (townDone && nextHref) router.prefetch(nextHref);
+  }, [townDone, nextHref, router]);
   const leave = () => {
-    if (!allDone) return;
-    setLeaving(false);
-    goTo.current(-1);
+    if (!allDone || departing) return;
+    if (atGate) return router.push("/gate/n5");
+    if (!nextHref || !nextTown?.map) return;
+    if (departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      beginTrip(nextTown.map);
+      setDeparting("movie");
+    }
+    router.push(nextHref);
   };
 
   const place = region?.places[selected];
@@ -1264,12 +1284,29 @@ export function JourneyMap({
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
-        {movie && playingMovie ? <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} onDone={endMovie} /> : null}
+        {movie && playingMovie ? (
+          <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} from={carried?.seconds} onDone={endMovie} />
+        ) : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
         {greeting && arrivalTown && !journey ? <ArrivalGreeting town={arrivalTown.number} onDone={() => setGreeting(false)} /> : null}
-        {stops && ready && !journey && !leaving && !walking && !greeting && stops[selected]?.next ? (
+        {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
+          <NextTownCard gate={atGate} name={atGate ? "The Spring Gate" : (nextTown?.name ?? region.exit.next)} open={atGate || !!nextHref} busy={!!departing} onGo={leave} />
+        ) : stops && ready && !journey && !walking && !greeting && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
+        ) : null}
+        {departing === "movie" && departMovie ? (
+          <TownMovie
+            movie={departMovie}
+            label={`On the way to ${nextTown?.name ?? "the next town"}`}
+            onDone={() => {
+              // over before the next town is in: it does not play again there
+              tripOver();
+              setDeparting("cover");
+            }}
+          />
+        ) : departing === "cover" ? (
+          <div aria-hidden className="fixed inset-0 z-[100] bg-black" />
         ) : null}
 
         {region?.title && !journey ? (
@@ -1283,29 +1320,9 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={showJourney ? "journey" : "region"} onClose={closeOverview} />
         ) : null}
 
-        {leaving && region?.exit && !journey ? (
-          <div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 rounded-3xl border-2 border-white bg-white/95 p-5 text-center shadow-lg sm:inset-x-auto sm:right-4 sm:w-80">
-            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">{atGate ? "The tengu's test" : "Next town"}</p>
-            <p className="text-2xl font-black">{atGate ? "The Spring Gate" : region.exit.next}</p>
-            {atGate ? (
-              <Link href="/gate/n5" className={`${btn.green} mt-1 w-full`}>
-                Go to the gate
-              </Link>
-            ) : nextTown?.map ? (
-              <Link href={`${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1`} className={`${btn.green} mt-1 w-full`}>
-                Go to {nextTown.name}
-              </Link>
-            ) : (
-              <p className="text-sm font-bold text-stone-500">Coming soon: this town is still being built.</p>
-            )}
-            <button type="button" onClick={() => setLeaving(false)} className={`${btn.white} w-full`}>
-              Stay in {region.title?.name ?? "town"}
-            </button>
-          </div>
-        ) : null}
       </div>
 
       {place && town ? (
@@ -1354,6 +1371,30 @@ export function JourneyMap({
             </Link>
           )}
         </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** The card over the map once every place in the town is done: the next town (or the gate), and a button to go. */
+function NextTownCard({ gate, name, open, busy, onGo }: { gate: boolean; name: string; open: boolean; busy: boolean; onGo: () => void }) {
+  return (
+    <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">{gate ? "The tengu's test" : "Next town"}</p>
+        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
+        {open ? null : <p className="mt-0.5 text-xs font-bold text-stone-500">Coming soon: this town is still being built.</p>}
+      </div>
+      {open ? (
+        <button
+          type="button"
+          onClick={onGo}
+          disabled={busy}
+          className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition hover:-translate-y-0.5"
+        >
+          Go
+          <ArrowRight className="size-5" strokeWidth={3} aria-hidden />
+        </button>
       ) : null}
     </div>
   );

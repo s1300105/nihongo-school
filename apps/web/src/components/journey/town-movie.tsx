@@ -11,13 +11,39 @@ const SKIP_AFTER_MS = 700;
 const FADE_MS = 450;
 
 /**
+ * A trip that started in the town before: its clip began playing there the moment "Go to …" was pressed, while the
+ * next town's page loaded behind it. The arriving page carries the clip on from the same moment, or (if it was
+ * already over or skipped) does not play it again.
+ */
+let trip: { map: string; at: number; over: boolean } | null = null;
+/** The trip to a town's map begins now (its clip plays on the page you leave from). */
+export const beginTrip = (map: string) => {
+  trip = { map, at: performance.now(), over: false };
+};
+/** The clip of the trip ended or was skipped before you got there. */
+export const tripOver = () => {
+  if (trip) trip.over = true;
+};
+/** The trip into this map begun in the last minute, if any: how many seconds of its clip have played, or over. */
+export const tripInto = (map: string): { seconds: number; over: boolean } | null => {
+  if (!trip || trip.map !== map) return null;
+  const ms = performance.now() - trip.at;
+  return ms < 60_000 ? { seconds: ms / 1000, over: trip.over } : null;
+};
+/** The arrival is over: a later visit plays its clip from the start. */
+export const endTrip = () => {
+  trip = null;
+};
+
+/**
  * The clip played on the way into a town, over the whole screen (docs/町の移動の動画.md). It plays with sound
  * where the browser allows, else muted with a button to turn the sound on. It ends by itself, on Skip or Escape,
  * and also when it cannot play (then at once) or does not start in time. With reduced motion asked for, it is
  * skipped. onDone is called once, after the clip has faded out. On a screen taller than wide it plays the tall clip,
- * where the town has one (chosen once, when it starts).
+ * where the town has one (chosen once, when it starts). `from` starts it that many seconds in (a trip carried on from
+ * the page before).
  */
-export function TownMovie({ movie, label, onDone }: { movie: Movie; label: string; onDone: () => void }) {
+export function TownMovie({ movie, label, onDone, from = 0 }: { movie: Movie; label: string; onDone: () => void; from?: number }) {
   const video = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(false);
   const [canSkip, setCanSkip] = useState(false);
@@ -46,6 +72,7 @@ export function TownMovie({ movie, label, onDone }: { movie: Movie; label: strin
     const clip = clipFor(movie, window.innerWidth, window.innerHeight);
     if (clip.poster) v.poster = clip.poster;
     v.src = clip.src;
+    if (from > 0) v.currentTime = from;
     v.muted = false;
     v.play().catch(() => {
       // No sound without a tap on this browser: play muted, with a button for the sound.
@@ -91,6 +118,10 @@ export function TownMovie({ movie, label, onDone }: { movie: Movie; label: strin
         preload="auto"
         disablePictureInPicture
         className="size-full object-contain"
+        onLoadedMetadata={(e) => {
+          // carried on from the page before, the clip may already be over
+          if (from > 0 && from >= e.currentTarget.duration - 0.3) finish(false);
+        }}
         onPlaying={() => (started.current = true)}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;

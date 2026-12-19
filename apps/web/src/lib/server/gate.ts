@@ -50,17 +50,24 @@ export async function loadGate(s: Session, rank: GateRank, seed: number) {
   // The test is kept on the server (its parts, items and answers), so the result is scored against what was given.
   const { data: test, error } = await adminClient()
     .from("gate_tests")
-    .insert({ student_id: s.userId, rank, parts: built.parts, tested: built.tested, answers: built.answers })
+    .insert({ student_id: s.userId, rank, parts: built.parts, tested: built.tested, answers: built.answers, keys: built.keys })
     .select("id")
     .single();
   if (error || !test) throw new Error(`gate test not saved: ${error?.message}`);
   return { exercises: built.exercises, testId: test.id as string, glossary };
 }
 
-/** The questions answered wrong in a finished test, each with its right answer (shown in the result). */
+/** The questions answered wrong in a finished test, each with its right answer (shown in the result). The tests are
+ * read on the server only: a student's own, once finished. */
 export async function wrongAnswers(s: Session, testId: string | null, wrong: number[]) {
   if (!testId || !wrong.length) return [];
-  const { data } = await s.supabase.from("gate_tests").select("answers").eq("id", testId).maybeSingle();
+  const { data } = await adminClient()
+    .from("gate_tests")
+    .select("answers")
+    .eq("id", testId)
+    .eq("student_id", s.userId)
+    .not("finished_at", "is", null)
+    .maybeSingle();
   const answers = ((data?.answers ?? []) as { q: string; a: string }[]);
   return wrong.flatMap((i) => (answers[i]?.a ? [answers[i]] : []));
 }

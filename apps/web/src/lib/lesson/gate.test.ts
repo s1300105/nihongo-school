@@ -5,7 +5,7 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { GATE_BETWEEN } from "./gate";
-import { buildGate, GATE_PARTS, GATE_TOTAL, scoreGate, spread, weightOf } from "./gate";
+import { buildGate, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
 
 // Every N5 place, built as the database stores it.
 let all: PlaceData[] = [];
@@ -73,5 +73,27 @@ describe("the tengu's gate", () => {
 
   it("scores by part", () => {
     expect(scoreGate(["words", "words", "grammar", "reading"], [true, false, true, null])).toEqual({ words: 1, grammar: 1, reading: 0 });
+  });
+});
+
+describe("gradeGate", () => {
+  it("scores the answers given against the keys kept on the server", () => {
+    const keys = [{ pick: 2 }, null, { accepted: ["パンを食べます。"] }, { pick: 0 }, { pick: 1 }];
+    expect(gradeGate(keys, [2, null, ["パン", "を", "食べます", "。"], 1, null])).toEqual([true, null, true, false, false]);
+    // (a true from the browser is not an answer)
+    expect(gradeGate([{ pick: 1 }], [true as unknown as number])).toEqual([false]);
+  });
+
+  it("keeps a key for every question of a test, and none for the tengu's lines", () => {
+    const built = buildGate({ places: all, memory: new Map(), seed: 3 });
+    expect(built.keys).toHaveLength(built.exercises.length);
+    built.exercises.forEach((x, i) => expect(built.keys[i] === null).toBe(built.parts[i] === null));
+    // the right answers score 30 of 30, the boundary is the database's (24)
+    const right = built.exercises.map((x) => {
+      const k = keyOf(x);
+      return !k ? null : "pick" in k ? k.pick : x.kind === "build" ? [x.answer] : null;
+    });
+    expect(gradeGate(built.keys, right).filter((f) => f === true)).toHaveLength(GATE_TOTAL);
+    expect(gradeGate(built.keys, []).filter((f) => f === true)).toHaveLength(0);
   });
 });

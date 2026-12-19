@@ -82,7 +82,7 @@
     ]},
     {"title": "To the next town tomorrow", "lines": [
       ["明日、隣の町にきつねさんと行きます。", "Tomorrow I'm going to the next town with Kitsune."],
-      ["町まで一時間かかります。", "It takes an hour to the town."],
+      ["町まで一時間かかります。", "It takes an hour to get to town."],
       ["[四時]に村を出ます。", "五時", "五分", "We leave the village at 5:00.", "It takes an hour and they get to the town at 6:00, so they leave the village at 5:00: 五時."],
       ["六時に町に着きます。", "We arrive in the town at 6:00."]
     ]}

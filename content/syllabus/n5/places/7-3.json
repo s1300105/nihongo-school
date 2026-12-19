@@ -69,7 +69,7 @@
   "questions": [
     ["Why do Kappa's feet hurt?", "He walked for three hours", "He ran in the bath", "He swam for an hour"],
     ["Where is the friend?", "At the hotel", "In the bath", "At the station"],
-    ["What hurts the friend?", "Their head", "Their stomach", "Their feet"]
+    ["Which part of your friend's body hurts?", "Their head", "Their stomach", "Their feet"]
   ],
   "homework": [
     ["頭が[痛いな]んです。", "痛い", "痛く", "I have a headache, you see.", "痛い is an い-adjective: it goes straight before んです, with no な: 痛いんです."],

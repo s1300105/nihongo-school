@@ -85,10 +85,10 @@
       ["きつねさんは、この神社に[三回]来たことがあります。", "二回", "二つ", "Kitsune has been to this shrine twice.", "Kitsune came last year and again today: that is two times, 二回."],
       ["私は初めてです。", "It's my first time."]
     ]},
-    {"title": "My friend's plane", "lines": [
+    {"title": "My friend has flown. I've never flown.", "lines": [
       ["友達は去年、飛行機で日本に来ました。", "My friend came to Japan by plane last year."],
       ["友達は飛行機に三回乗ったことがあります。", "My friend has been on a plane three times."],
-      ["私は飛行機に乗ったことが[あります]。", "ありません", "いません", "I've never been on a plane.", "Kappa wants to ride one someday, so he has never been on one: ありません."],
+      ["私は飛行機に乗ったことが[あります]。", "ありません", "いません", "I've never been on a plane.", "The title says “I've never flown”, so it is 乗ったことがありません: ありません."],
       ["いつか乗りたいです。", "I want to ride one someday."]
     ]}
   ],
@@ -104,8 +104,8 @@
       ["tengu", "そうですか。山に登ったことがありますか。", "I see. Have you ever climbed a mountain?"],
       ["you", "いいえ、初めてです。", "Say no, it's your first time.", ["いいえ、登ったことがありません。", "初めてです。"], ["はい、二回登りました。", "いいえ、去年です。"]],
       ["tengu", "私は毎日登りますよ。お弁当を食べましたか。", "I climb it every day, you know. Did you eat your bento?"],
-      ["you", "はい、食べました。おいしかったです。", "Say yes, and it was delicious.", ["はい、食べました。"], ["いいえ、食べませんでした。", "はい、切りました。"]],
-      ["tengu", "四時ごろ、上で会いましょう。", "Let's meet up there around 4:00."],
+      ["you", "はい、食べました。おいしかったです。", "Say yes, and it was delicious.", ["はい。おいしかったです。"], ["いいえ、食べませんでした。", "はい、切りました。"]],
+      ["tengu", "四時ごろ、私の家で会いましょう。", "Let's meet at my house around 4:00."],
       ["you", "はい、四時ごろ行きます。", "Say OK, you'll be there around 4:00.", ["はい、四時ごろです。"], ["はい、四時に寝ます。", "はい、九時ごろ行きます。"]],
       ["tengu", "はい。しつれいします。", "Good. Goodbye."]
     ]

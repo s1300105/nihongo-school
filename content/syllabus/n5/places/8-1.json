@@ -58,13 +58,13 @@
   "dialogue": [
     ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there, you know."],
     ["you", "高い山ですね。てんぐさんの家に何時ごろ着きますか。", "It's a high mountain, isn't it? Around what time do we get to Tengu's house?"],
-    ["kitsune", "午後四時ごろです。七時に村を出ます。てんぐさんは山の上に住んでいますよ。", "Around 4:00 p.m. We leave the village at 7:00. Tengu lives at the top of the mountain, you know."],
+    ["kitsune", "午後四時ごろです。七時に村を出ます。てんぐさんはこの山に住んでいますよ。", "Around 4:00 p.m. We leave the village at 7:00. Tengu lives on this mountain, you know."],
     ["you", "かっぱさん、朝ご飯を食べましたか。", "Kappa, did you eat breakfast?"],
     ["kappa", "はい、池のそばで食べました。池に大きい魚がいましたよ。", "Yes, I ate by the pond. There was a big fish in the pond, you know."],
     ["you", "空もきれいですね。", "The sky is beautiful too, isn't it?"]
   ],
   "questions": [
-    ["Where does Tengu live?", "At the top of the mountain", "By the pond", "In the village"],
+    ["Where does Tengu live?", "On the mountain", "By the pond", "In the village"],
     ["Around what time will they get to Tengu's house?", "4:00 p.m.", "7:00 a.m.", "12:00"],
     ["Where did Kappa eat breakfast?", "By the pond", "By the river", "By a big tree"]
   ],

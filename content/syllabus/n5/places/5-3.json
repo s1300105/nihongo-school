@@ -58,7 +58,10 @@
     ["茶色の財布はいくらですか。", "How much is the brown wallet?"],
     ["赤い花と白い花があります。", "There are red flowers and white flowers."],
     ["何色の提灯を買いますか。", "What colour lantern will you buy?"],
-    ["青い花火と赤い花火を見ました。", "I saw blue fireworks and red fireworks."]
+    ["青い花火と赤い花火を見ました。", "I saw blue fireworks and red fireworks."],
+    ["青と緑の花火を見ました。", "I saw blue and green fireworks."],
+    ["私の時計は黒です。", "My watch is black."],
+    ["黒い紙を二枚ください。", "Two sheets of black paper, please."]
   ],
   "dialogue": [
     ["chochin", "祭りの提灯です。何色が好きですか。", "These are festival lanterns. What colour do you like?"],

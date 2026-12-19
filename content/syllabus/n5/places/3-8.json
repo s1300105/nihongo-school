@@ -95,7 +95,7 @@
     {"title": "The 11:00 train", "lines": [
       ["今日、十一時の電車に乗りました。", "Today I took the 11:00 train."],
       ["電車は十一時ちょうどに出ました。", "The train left at exactly 11:00."],
-      ["町まで三十分かかりました。", "It took 30 minutes to the town."],
+      ["町まで三十分かかりました。", "It took 30 minutes to get to town."],
       ["電車は[十二時]に町に着きました。", "十一時半", "十時半", "The train arrived in the town at 11:30.", "The train left at 11:00 and took 30 minutes, so it arrived at 十一時半."]
     ]}
   ]

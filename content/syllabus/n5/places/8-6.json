@@ -28,7 +28,7 @@
     ["かっぱさんは元気になりました。", "Kappa has got his energy back."],
     ["三十分ぐらいで、空が青くなりました。", "In about 30 minutes, the sky turned blue."],
     ["雨は三十分ぐらい強く降りました。", "It rained hard for about 30 minutes."],
-    ["てんぐさんの家まで二時間ぐらいかかります。コートが要りますよ。", "It takes about two hours to Tengu's house. You'll need a coat, you know."],
+    ["てんぐさんの家まで二時間ぐらいかかります。コートが要りますよ。", "It takes about two hours to get to Tengu's house. You'll need a coat, you know."],
     ["てんぐさんは毎日、二時間ぐらい飛びます。", "Tengu flies for about two hours every day."],
     ["お菓子が五つぐらい要ります。", "We need about five sweets."],
     ["雨は嫌ですね。", "Rain is no fun, is it?"],
@@ -54,11 +54,11 @@
     ["風で、たぬきさんの帽子が飛びました。", "Tanuki's hat blew away in the wind."],
     ["鳥が空を飛んでいます。", "Birds are flying in the sky."],
     ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."],
-    ["雨が降ってきました。傘が要りますね。", "It's started to rain. We need umbrellas, don't we?"]
+    ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has got stronger too."],
-    ["kappa", "雨が降ってきました。傘が要りますね。", "It's started to rain. We need umbrellas, don't we?"],
+    ["kappa", "雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
     ["you", "ここで少し待ちましょう。", "Let's wait here a little."],
     ["tanuki", "提灯さんは、雨と風に弱いですよ。", "Chochin can't stand rain and wind, you know."],
     ["kitsune", "三十分ぐらい待ちましたね。いい天気になりましたよ。", "We've waited about 30 minutes, haven't we? The weather has turned nice, you know."],
@@ -82,11 +82,11 @@
     ["It's got cold.", "[暑く]なりました。", "寒く", "寒い", "The teacher wrote cold, so it is 寒く; 暑く is hot."]
   ],
   "essay": [
-    {"title": "The rain on the mountain", "lines": [
+    {"title": "Rain at two, sunshine at half past two", "lines": [
       ["二時ごろ、曇りになりました。", "Around 2:00 it clouded over."],
       ["それから、雨が降りました。", "Then it rained."],
       ["雨は三十分ぐらい強く降りました。", "It rained hard for about 30 minutes."],
-      ["二時半ごろ、[雨]になりました。", "晴れ", "晴れる", "Around 2:30 it turned sunny.", "The rain fell for only about 30 minutes, so at 2:30 the weather changed to 晴れ (sunny)."]
+      ["二時半ごろ、[雨]になりました。", "晴れ", "晴れる", "Around 2:30 it turned sunny.", "The title says sunshine at half past two, so at 2:30 the weather changed to 晴れ (sunny)."]
     ]},
     {"title": "Chochin and the wind", "lines": [
       ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],

@@ -39,7 +39,7 @@
     ["走ってください。船が出ますよ。", "Please run! The boat is leaving!"],
     ["たぬきさんは走りません。歩きます。", "Tanuki doesn't run. He walks."],
     ["駅まで走りました。", "I ran to the station."],
-    ["何が鳴いていますか。", "What's making that call?"],
+    ["何が鳴いていますか。", "What's making that sound?"],
     ["いい声で鳴いていますね。", "They're calling with lovely voices, aren't they?"],
     ["傘を返してから、パーティーに行きます。", "I'll go to the party after returning the umbrella."],
     ["靴を脱いでから、入ってください。", "Please take off your shoes before you come in."],
@@ -57,8 +57,8 @@
   ],
   "dialogue": [
     ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],
-    ["you", "何が鳴いていますか。", "What's making that call?"],
-    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They call a lot on rainy days. They're my friends."],
+    ["you", "何が鳴いていますか。", "What's making that sound?"],
+    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They make a lot of noise on rainy days. They're my friends."],
     ["chochin", "雨は嫌いです。ちょっと座って、休みませんか。", "I hate rain. Won't we sit and rest a bit?"],
     ["kappa", "パーティーに行ってから、座りましょう。", "Let's sit down after we get to the party."],
     ["you", "男の子と女の子が走っていますね。", "A boy and a girl are running, aren't they?"],
@@ -66,7 +66,7 @@
   ],
   "questions": [
     ["What time does the party start?", "6:00", "8:00", "4:00"],
-    ["What does Kappa say about the calls?", "They're his friends", "They're too loud", "He doesn't know what they are"],
+    ["Who does Kappa say is making those sounds?", "His friends", "The boatman's children", "The people at the party"],
     ["Who is running?", "The boatman's children", "Kappa and Chochin", "The boatman"]
   ],
   "homework": [

@@ -69,7 +69,8 @@
     ["来年も日本語を勉強するつもりです。", "I plan to study Japanese next year too."],
     ["てんぐさんは明日、テストをするつもりです。", "Tengu plans to give a test tomorrow."],
     ["上は寒いでしょう。", "It's probably cold at the top."],
-    ["明日は風が強いでしょう。", "It will probably be windy tomorrow."]
+    ["明日は風が強いでしょう。", "It will probably be windy tomorrow."],
+    ["魚を五百グラム買いました。", "I bought 500 grams of fish."]
   ],
   "dialogue": [
     ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],

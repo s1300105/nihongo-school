@@ -31,7 +31,7 @@
     ["毎朝、駅まで歩きます。", "I walk to the station every morning."],
     ["かっぱさんは毎朝、牛乳を飲みます。", "Kappa drinks milk every morning."],
     ["お皿を洗います。", "I wash the plates."],
-    ["朝ご飯の前に、野菜を洗います。", "I wash the vegetables before breakfast."],
+    ["朝、野菜を洗います。", "I wash the vegetables in the morning."],
     ["りんごを水で洗いました。", "I washed the apples in water."],
     ["ちゃわんは私が洗います。", "I'll wash the bowls."],
     ["かっぱさんは毎朝、きつねさんのコップを洗います。", "Every morning Kappa washes Kitsune's cup."],
@@ -81,7 +81,7 @@
   "essay": [
     {"title": "Breakfast at 7:00", "lines": [
       ["毎朝六時半に起きます。", "I get up at 6:30 every morning."],
-      ["朝ご飯の前に、コップを洗います。", "I wash the cups before breakfast."],
+      ["朝、コップを洗います。", "I wash the cups in the morning."],
       ["朝ご飯は[六時]です。", "七時", "七分", "Breakfast is at 7:00.", "The title says breakfast is at 7:00, so it is 七時; and at 6:00 Kappa is not up yet."],
       ["今朝の朝ご飯は魚でした。", "This morning's breakfast was fish."]
     ]},

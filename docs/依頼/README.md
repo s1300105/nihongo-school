@@ -32,7 +32,7 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-19 | review → content | [N5の8町からの電話に答えるShortの台本点検](content/2026-12-19_reviewからcontent_N5の町から電話の台本点検.md) | 済み | 2026-12-19 | 2026-12-19 | — |
-| 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#233](https://github.com/s1300105/nihongo-school/pull/233) |
+| 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |
 | 2026-12-19 | review → app | [関所の回答をサーバーで採点し、直後の復習で誤答を優先する](app/2026-12-19_reviewからapp_関所の採点と復習順.md) | 済み | 2026-12-19 | 2026-12-19 | [#190](https://github.com/s1300105/nihongo-school/pull/190) |
 | 2026-12-19 | review → app | [町を終えたら次の町への出口を見せてください](app/2026-12-19_reviewからapp_町を終えた後の出口案内.md) | 済み | 2026-12-19 | 2026-12-19 | [#192](https://github.com/s1300105/nihongo-school/pull/192) |
 | 2026-12-19 | review → app | [町の途中で次の場所が画面外でも進み方を示してください](app/2026-12-19_reviewからapp_町の途中で次の場所が画面外.md) | 済み | 2026-12-19 | 2026-12-19 | [#213](https://github.com/s1300105/nihongo-school/pull/213) |

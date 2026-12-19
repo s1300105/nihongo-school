@@ -90,7 +90,7 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
   return createPortal(
     <div
       onClick={() => finish()}
-      className={`fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center bg-[#effaf4] px-4 transition-opacity duration-[450ms] ${leaving ? "opacity-0" : "opacity-100"}`}
+      className={`fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center bg-[#f4ecdb] px-4 transition-opacity duration-[450ms] ${leaving ? "opacity-0" : "opacity-100"}`}
     >
       <video
         ref={video}

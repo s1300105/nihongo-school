@@ -142,8 +142,12 @@ export function makeKit(ctx: KitContext) {
       used.set(pick.s.ja, fewest + 1);
       return pick;
     }
+    // (the word's own example, unless it has words not met yet: content built before `uses` was kept is trusted. Its
+    // grammar may be this lesson's, explained right after the new words, as the example was written to show it.)
+    const own = { ja: w.ja, en: w.en, accepted: [], tiles: [], words: w.uses?.words ?? [w.code], grammar: w.uses?.grammar ?? [] };
+    if (w.uses && readable && !readable({ ...own, grammar: [] })) return null;
     const m = w.ja ? markOf(w.ja, w) : null;
-    return m ? { s: { ja: w.ja, en: w.en, accepted: [], tiles: [], words: [w.code], grammar: [] }, ...m } : null;
+    return m ? { s: own, ...m } : null;
   };
   /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
   const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = known, sameKindOnly = false) => {

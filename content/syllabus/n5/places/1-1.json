@@ -5,7 +5,7 @@
   "words": {
     "こんにちは": ["hello (daytime)", "こんにちは。", "Hello."],
     "はじめまして": ["nice to meet you (first meeting)", "こんにちは。はじめまして。", "Hello. Nice to meet you."],
-    "よろしくおねがいします": ["please treat me well (said after introducing yourself)", "私はきつねです。よろしくおねがいします。", "I'm Kitsune. Please treat me well."],
+    "よろしくおねがいします": ["please treat me well (said after introducing yourself)", "きつねです。よろしくおねがいします。", "I'm Kitsune. Please treat me well."],
     "私": ["I, me", "私はかっぱです。", "I'm Kappa."]
   },
   "grammar": {

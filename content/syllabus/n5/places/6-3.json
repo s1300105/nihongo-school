@@ -15,7 +15,7 @@
     ["友達は両親と一緒に日本に来ました。", "My friend came to Japan with their parents."],
     ["両親と兄弟は国にいます。", "My parents, brothers and sisters are in my home country."],
     ["おじいさんとおばあさんは、船の人の両親です。", "Grandpa and Grandma are the boatman's parents."],
-    ["兄弟は何人ですか。", "How many brothers and sisters do you have?"],
+    ["兄弟は何人いますか。", "How many brothers and sisters do you have?"],
     ["私は兄弟がいません。", "I don't have any brothers or sisters."],
     ["友達は兄弟が多いです。", "My friend has a lot of brothers and sisters."],
     ["兄弟と一緒に遊びました。", "I played with my brothers and sisters."],
@@ -69,7 +69,7 @@
     ["私の[お兄さん]は英語の先生です。", "兄", "お姉さん", "My older brother is an English teacher.", "pair: 兄 / お兄さん"],
     ["[姉]はどこに住んでいますか。", "お姉さん", "兄", "Where does your older sister live?", "pair: お姉さん / 姉"],
     ["おじいさんは毎朝、船[に]洗います。", "を", "で", "Grandpa washes the boat every morning.", "洗う takes を for what you wash: 船を洗います."],
-    ["兄弟は[何本]ですか。", "何人", "何時", "How many brothers and sisters do you have?", "Count people with 人: 兄弟は何人ですか."]
+    ["兄弟は[何本]いますか。", "何人", "何時", "How many brothers and sisters do you have?", "Count people with 人: 兄弟は何人いますか."]
   ],
   "translate": [
     ["Do you have any brothers or sisters?", "[両親]はいますか。", "兄弟", "おじさん", "The teacher wrote “brothers or sisters”, so it is 兄弟; 両親 are your parents."],
@@ -85,7 +85,7 @@
       ["おじいさんは船が大好きです。", "Grandpa loves boats."]
     ]},
     {"title": "My friend's brother and sister", "lines": [
-      ["友達は兄弟が[ひとり]います。", "ふたり", "二つ", "My friend has two brothers and sisters.", "The title says a brother and a sister: that is ふたり (two people)."],
+      ["友達は兄弟が[ひとり]います。", "ふたり", "二つ", "My friend has two siblings.", "The title says a brother and a sister: that is ふたり (two people)."],
       ["お兄さんは英語の先生です。", "The older brother is an English teacher."],
       ["妹さんは日本語の学生です。", "The younger sister is a student of Japanese."],
       ["ご両親は国に住んでいます。", "Their parents live in their home country."]

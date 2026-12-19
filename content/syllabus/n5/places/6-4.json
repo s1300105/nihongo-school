@@ -16,7 +16,7 @@
   },
   "grammar": {
     "G52": {
-      "explain": "て-form + います also says what someone is doing right now: お茶を飲んでいます (I'm drinking tea). 今 often comes with it. Without ている, 飲みます is what you do usually or will do.",
+      "explain": "て-form + います also says what someone is doing right now: お茶を飲んでいます (I'm drinking green tea). 今 often comes with it. Without ている, 飲みます describes a habit or a future action.",
       "examples": [["今、お茶を飲んでいます。", "I'm drinking green tea now."], ["子供が雨の中で遊んでいます。", "Children are playing in the rain."]]
     }
   },
@@ -75,7 +75,7 @@
   ],
   "questions": [
     ["Who is the tall person?", "The older brother of the boatman's family", "The boatman", "A man waiting for the boat"],
-    ["What is the boatman's wife doing?", "Selling tickets", "Making tea", "Playing with the children"],
+    ["What is the boatman's wife doing?", "Selling tickets", "Making green tea", "Playing with the children"],
     ["What are the boy and the girl doing?", "Playing", "Singing", "Selling sweets"]
   ],
   "homework": [

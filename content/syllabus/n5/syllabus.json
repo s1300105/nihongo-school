@@ -88,7 +88,7 @@
      "label": "こんにちは",
      "reading": "こんにちは",
      "tier": "use",
-     "meaning": "hello, good day (daytime greeting,  id)",
+     "meaning": "hello, good day (daytime greeting)",
      "pos": "interjection"
     },
     {
@@ -353,7 +353,7 @@
      "label": "おはよう",
      "reading": "おはよう",
      "tier": "use",
-     "meaning": "(abbr) Good morning",
+     "meaning": "good morning (to friends)",
      "pos": "interjection"
     },
     {
@@ -689,7 +689,7 @@
      "label": "ありがとう",
      "reading": "ありがとう",
      "tier": "use",
-     "meaning": "(conj, exp, int) Thank you",
+     "meaning": "thanks",
      "pos": "interjection"
     },
     {
@@ -831,7 +831,7 @@
      "label": "六",
      "reading": "ろく",
      "tier": "use",
-     "meaning": "(num) six",
+     "meaning": "six",
      "pos": "numeric"
     },
     {
@@ -1875,7 +1875,7 @@
      "label": "好き",
      "reading": "すき",
      "tier": "use",
-     "meaning": "Likeable",
+     "meaning": "like",
      "pos": "na-adjective"
     },
     {
@@ -1893,7 +1893,7 @@
      "label": "大好き",
      "reading": "だいすき",
      "tier": "use",
-     "meaning": "to be very likeable",
+     "meaning": "love, like a lot",
      "pos": "na-adjective"
     },
     {
@@ -3588,7 +3588,7 @@
      "label": "忙しい",
      "reading": "いそがしい",
      "tier": "use",
-     "meaning": "busy,  irritated",
+     "meaning": "busy",
      "pos": "i-adjective"
     },
     {
@@ -5715,7 +5715,7 @@
      "label": "お父さん",
      "reading": "おとうさん",
      "tier": "use",
-     "meaning": "(honorable) father",
+     "meaning": "father (someone else's, or what you call your own)",
      "pos": "noun"
     },
     {
@@ -5724,7 +5724,7 @@
      "label": "お母さん",
      "reading": "おかあさん",
      "tier": "use",
-     "meaning": "(honorable) mother",
+     "meaning": "mother (someone else's, or what you call your own)",
      "pos": "noun"
     },
     {
@@ -5824,7 +5824,7 @@
      "label": "お兄さん",
      "reading": "おにいさん",
      "tier": "use",
-     "meaning": "(honorable) older brother",
+     "meaning": "older brother (someone else's, or what you call your own)",
      "pos": "noun"
     },
     {
@@ -5833,7 +5833,7 @@
      "label": "お姉さん",
      "reading": "おねえさん",
      "tier": "use",
-     "meaning": "(honorable) older sister",
+     "meaning": "older sister (someone else's, or what you call your own)",
      "pos": "noun"
     },
     {
@@ -5936,7 +5936,7 @@
      "label": "奥さん",
      "reading": "おくさん",
      "tier": "use",
-     "meaning": "(honorable) wife",
+     "meaning": "wife (someone else's)",
      "pos": "noun"
     },
     {
@@ -6036,7 +6036,7 @@
      "label": "着る",
      "reading": "きる",
      "tier": "use",
-     "meaning": "to put on from the shoulders down",
+     "meaning": "to wear or put on (a shirt, coat, etc.)",
      "pos": "verb"
     },
     {
@@ -6429,7 +6429,7 @@
      "label": "一日",
      "reading": "ついたち",
      "tier": "use",
-     "meaning": "first of month",
+     "meaning": "the 1st (of a month)",
      "pos": "noun"
     },
     {
@@ -6456,7 +6456,7 @@
      "label": "四日",
      "reading": "よっか",
      "tier": "use",
-     "meaning": "four days,  fouth day of the month",
+     "meaning": "four days, the 4th (of a month)",
      "pos": "noun"
     },
     {
@@ -6595,7 +6595,7 @@
      "label": "一日",
      "reading": "いちにち",
      "tier": "use",
-     "meaning": "1. one day,  2. first of month",
+     "meaning": "one day, all day",
      "pos": "adverb"
     },
     {
@@ -7545,7 +7545,7 @@
      "label": "ぬるい",
      "reading": "ぬるい",
      "tier": "know",
-     "meaning": "luke warm",
+     "meaning": "lukewarm",
      "pos": "i-adjective"
     },
     {

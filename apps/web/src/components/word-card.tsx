@@ -124,7 +124,7 @@ function posLabel(e: GlossEntry) {
 
 /** A verb's or an adjective's polite forms. */
 function FormsTable({ entry }: { entry: GlossEntry }) {
-  const forms = wordForms(entry);
+  const forms = wordForms(entry).filter(([k]) => !entry.formsNotYet?.includes(k));
   if (!forms.length) return null;
   return (
     <div className="space-y-1.5">

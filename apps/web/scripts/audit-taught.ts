@@ -16,7 +16,9 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 const RANK = "n5";
 const all = process.argv.includes("--all");
 
-type Seen = { text: string; where: string; code?: string }; // code: a word card, shown by its number
+type Seen = { text: string; where: string; code?: string; known?: Set<string> }; // code: a word card, shown by its number
+// known: what is known when the text is shown, where less than the whole lesson (a new word's card comes before the
+// lesson's later new words and before its grammar is explained)
 
 /** Every Japanese text an exercise shows (wrong answers on purpose — the struck-out half of a mistake — left out). */
 function textsOf(x: Exercise): Seen[] {
@@ -112,9 +114,10 @@ async function main() {
     const before = new Set(places.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
     for (const lesson of [1, 2, 3] as const) {
-      const taught = new Set(before);
-      for (const w of p.content.words) if (lesson === 3 || w.lesson <= lesson) taught.add(w.code);
-      for (const g of p.content.grammar) if (lesson === 3 || g.lesson <= lesson) taught.add(g.code);
+      const taughtAll = new Set(before);
+      for (const w of p.content.words) if (lesson === 3 || w.lesson <= lesson) taughtAll.add(w.code);
+      for (const g of p.content.grammar) if (lesson === 3 || g.lesson <= lesson) taughtAll.add(g.code);
+      const taught = taughtAll;
       const shown: Seen[] = [];
       for (const meets of [0, 6, 12])
         for (const seed of [1, 2, 3, 4])
@@ -122,7 +125,14 @@ async function main() {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
             const { exercises } = buildPlaceLesson({ place: p, earlier, before, seen, lesson, firstTime, seed });
-            for (const x of exercises) shown.push(...textsOf(x));
+            // Before each new word's card, the lesson's later new words are not known yet. (Its grammar, explained right
+            // after the new words, is: a word's example is written to show it.)
+            const later = new Set(lesson === 3 ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            for (const x of exercises) {
+              if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
+              const known = new Set([...taught].filter((c) => !later.has(c)));
+              shown.push(...textsOf(x).map((t) => (x.kind === "intro" && t.where.endsWith("example") ? { ...t, known } : t)));
+            }
           }
       // Word cards a student can open by tapping: their example and more examples.
       for (const e of glossaryOf([...earlier, p], RANK, new Map())) {
@@ -130,8 +140,9 @@ async function main() {
         if (e.example) shown.push({ text: e.example.ja, where: `word card ${e.label}: example` });
         for (const m of e.more ?? []) shown.push({ text: m.ja, where: `word card ${e.label}: more examples` });
       }
-      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}`, x])).values()) {
+      for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}|${x.known ? [...x.known].length : ""}`, x])).values()) {
         texts++;
+        const taught = s.known ?? taughtAll;
         const name = `${p.town}-${p.number}`;
         // A word card is the word it was made from (一日: ついたち at 6-8, いちにち at 6-9, written the same).
         if (s.code) {

@@ -148,9 +148,12 @@ export function JourneyMap({
   linkBase = "/home?town=",
   meet,
   passed = [],
+  showJourney = false,
 }: {
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
+  /** Open on the whole journey (the overview's Journey view): after passing a gate. */
+  showJourney?: boolean;
   region: string;
   done?: number;
   kappa3d?: boolean;
@@ -220,7 +223,7 @@ export function JourneyMap({
   const [leaving, setLeaving] = useState(false); // at the town's way out: the next town is ahead
   // Every place of the town done: the way on (the next town, or the gate) is shown at once, not only at the exit.
   const offeredWayOn = useRef(false);
-  const [overview, setOverview] = useState(false); // the region's 2D map
+  const [overview, setOverview] = useState(showJourney); // the region's 2D map
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it, and
   // the walk in starts once both are done (whichever comes last starts it).
   const arrivalTown = arrive ? townOfMap(regionId) : undefined;
@@ -233,6 +236,13 @@ export function JourneyMap({
   const greet = useRef(() => {});
   greet.current = () => {
     if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
+  };
+  const closeOverview = () => {
+    setOverview(false);
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("journey")) return;
+    url.searchParams.delete("journey");
+    window.history.replaceState(window.history.state, "", url);
   };
   const endMovie = () => {
     movieOver.current = true;
@@ -1094,10 +1104,10 @@ export function JourneyMap({
   // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
   const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
   useEffect(() => {
-    if (!ready || !townDone || !region?.exit || arrive || offeredWayOn.current) return;
+    if (!ready || !townDone || !region?.exit || arrive || showJourney || offeredWayOn.current) return;
     offeredWayOn.current = true;
     setLeaving(true);
-  }, [ready, townDone, region, arrive]);
+  }, [ready, townDone, region, arrive, showJourney]);
   const leave = () => {
     if (!allDone) return;
     setLeaving(false);
@@ -1283,7 +1293,7 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={showJourney ? "journey" : "region"} onClose={closeOverview} />
         ) : null}
 
         {leaving && region?.exit && !journey ? (

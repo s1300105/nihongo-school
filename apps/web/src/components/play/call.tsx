@@ -16,7 +16,7 @@ import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
 import { ScriptProvider, useShow, type ScriptGateData } from "./script";
-import { play, preloadSounds, speak, speakAll } from "./sound";
+import { play, preloadSounds, SOUNDS, speak, speakAll } from "./sound";
 import { recognizerClass, type Recognizer } from "./views";
 
 /**
@@ -79,7 +79,7 @@ function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promi
 
   useEffect(() => {
     alive.current = true;
-    preloadSounds();
+    preloadSounds(SOUNDS.call);
     setEnglish(localStorage.getItem(EN_KEY) !== "0");
     return () => {
       alive.current = false;

@@ -58,10 +58,17 @@ function sample(kind: Kind) {
   }
   return a;
 }
-/** Starts loading the effects (call once the player is on screen). */
-export function preloadSounds() {
+/** The effects each screen plays, loaded ahead (the rest load when first played). */
+export const SOUNDS = {
+  lesson: ["right", "wrong", "tap", "done"],
+  homework: ["scribble", "sparkle", "swish"], // Kappa handing in his homework (only lessons with homework)
+  call: ["ring", "connect", "hangup", "right", "wrong", "done"],
+  speed: ["right", "wrong", "done"],
+} as const satisfies Record<string, readonly Kind[]>;
+/** Starts loading these effects (call once the screen that plays them is up). */
+export function preloadSounds(kinds: readonly Kind[]) {
   if (typeof window === "undefined") return;
-  (Object.keys(FILES) as Kind[]).forEach((k) => sample(k).load());
+  kinds.forEach((k) => sample(k).load());
 }
 
 /** The tones used before the files, kept for when a file cannot play. */

@@ -63,7 +63,8 @@ export function Player(props: PlayerProps) {
 
 type PlayerProps = {
   exercises: Exercise[];
-  finish: (correct: number, total: number, firsts: (boolean | null)[]) => Promise<Reward | { error: string }>;
+  // `given`: what was answered first to each exercise (the tengu's gate scores it on the server)
+  finish: (correct: number, total: number, firsts: (boolean | null)[], given: (number | string[] | null)[]) => Promise<Reward | { error: string }>;
   exitHref: string;
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
@@ -95,6 +96,7 @@ function Play({
   const [checked, setChecked] = useState(false);
   const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
   const [first, setFirst] = useState<Map<number, boolean>>(new Map());
+  const given = useRef(new Map<number, number | string[]>());
   const [skipped, setSkipped] = useState<Set<number>>(new Set());
   const [combo, setCombo] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
@@ -147,11 +149,12 @@ function Play({
   const check = useCallback(() => {
     if (!graded || checked || !answer.current.ready) return;
     const right = answer.current.right;
+    if (!given.current.has(index) && answer.current.given !== undefined) given.current.set(index, answer.current.given);
     // (a page of Kappa's notebook is put right on the spot, not asked again)
     record(right, x?.kind !== "mark");
     if (!once) setResult({ right, correct: answer.current.correct });
     setChecked(true);
-  }, [graded, checked, record, x?.kind, once]);
+  }, [graded, checked, record, x?.kind, once, index]);
 
   // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
   // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).
@@ -163,7 +166,7 @@ function Play({
       setSeconds(Math.round((Date.now() - started.current) / 1000));
       const { correct, total, firsts } = tally(exercises, first, skippedNow);
       try {
-        const out = await finish(correct, total, firsts);
+        const out = await finish(correct, total, firsts, exercises.map((_, i) => (skippedNow.has(i) ? null : (given.current.get(i) ?? null))));
         if ("error" in out) setError(out.error);
         else setReward(out);
         return out;

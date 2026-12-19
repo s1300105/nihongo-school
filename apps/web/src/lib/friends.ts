@@ -14,6 +14,23 @@ export const FRIENDS: readonly Friend[] = [
 ];
 
 /**
+ * The town guests of N4, the summer coast (docs/世界観.md, 4.5 節): one in each town, its main character, who joins
+ * the friends' book once the town is done. N4's towns are not built yet, so they wait as shadows with only where
+ * they are; `color` is the guest's colour, taken from its town (a shadow's tint). Their characters come later.
+ */
+export type Guest = { id: string; name: string; ja: string; role: string; town: number; home: string; color: string };
+export const N4_GUESTS: readonly Guest[] = [
+  { id: "ittan", name: "Ittan-momen", ja: "いったんもめん", role: "Delivery", town: 1, home: "Harbor Town", color: "#d6ccb2" },
+  { id: "karakasa", name: "Kasa-obake", ja: "からかさおばけ", role: "Teahouse parasol", town: 2, home: "Beach Teahouse", color: "#e0525a" },
+  { id: "zashiki", name: "Zashiki-warashi", ja: "ざしきわらし", role: "Old mansion child", town: 3, home: "Old Mansion Lane", color: "#c8423e" },
+  { id: "amabie", name: "Amabie", ja: "アマビエ", role: "Lighthouse keeper", town: 4, home: "Lighthouse Cape", color: "#4fa58a" },
+  { id: "ningyo", name: "Ningyo", ja: "にんぎょ", role: "Island mermaid", town: 5, home: "Island Village", color: "#f0973a" },
+  { id: "oni", name: "Oni", ja: "おに", role: "Festival drummer", town: 6, home: "Summer Festival", color: "#e2573a" },
+  { id: "nekomata", name: "Nekomata", ja: "ねこまた", role: "Innkeeper", town: 7, home: "Post Town", color: "#f2c25a" },
+  { id: "baku", name: "Baku", ja: "ばく", role: "Dream eater", town: 8, home: "Dream Pass", color: "#3d4f86" },
+];
+
+/**
  * Who the student has met, and in which town (its number): the kappa from the start; the others once they have
  * talked with the student (a phone call or a meeting on the road, taken) or the student has finished a place in a
  * town they keep (docs/世界観.md, 主の町). Each is met in the first town where one of those happened.

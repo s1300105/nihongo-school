@@ -11,7 +11,7 @@
  */
 import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
-import { rng, shuffle, type Exercise } from "./build";
+import { buildIsRight, rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { reviewables } from "./review";
 import { strengthOf, type Memory } from "@/lib/memory";
@@ -39,6 +39,7 @@ export type BuiltGate = {
   parts: (GatePart | null)[]; // the part each exercise belongs to (null: the tengu's word)
   tested: string[][]; // the items each exercise tests
   answers: { q: string; a: string }[]; // each exercise's question and right answer, shown at the end
+  keys: GateKey[]; // each exercise's right answer as scored (kept on the server)
 };
 
 /** What the tengu says between the parts (lib/speech.ts GATE_LINES, recorded with the rest). */
@@ -176,7 +177,40 @@ export function buildGate(input: GateInput): BuiltGate {
     add("reading", { kind: "listen", say: s.ja, options, answer: options.indexOf(s.ja), meaning: s.en }, [w.code]);
   });
 
-  return { exercises, parts, tested, answers: exercises.map(answerOf) };
+  return { exercises, parts, tested, answers: exercises.map(answerOf), keys: exercises.map(keyOf) };
+}
+
+/**
+ * What a question of the test takes as its right answer, kept on the server (never sent to the browser) and the
+ * first answers scored against it (gradeGate): the option picked, or for a sentence built, the tiles in order.
+ * Null for what is not a question (the tengu's lines).
+ */
+export type GateKey = { pick: number } | { accepted: string[] } | null;
+export type GateGiven = number | string[] | null;
+export function keyOf(x: Exercise): GateKey {
+  switch (x.kind) {
+    case "choice":
+    case "fill":
+    case "listen":
+    case "picture":
+      return { pick: x.answer };
+    case "spot":
+      return { pick: x.wrong };
+    case "build":
+      return { accepted: x.accepted };
+    default:
+      return null;
+  }
+}
+
+/** The first answer to each question, right or not, from what the student gave (no answer, or a skip: wrong). */
+export function gradeGate(keys: readonly GateKey[], given: readonly GateGiven[]): (boolean | null)[] {
+  return keys.map((k, i) => {
+    if (!k) return null;
+    const g = given[i];
+    if ("pick" in k) return typeof g === "number" && g === k.pick;
+    return Array.isArray(g) && g.length > 0 && g.length <= 40 && g.every((t) => typeof t === "string") && buildIsRight(g, k.accepted);
+  });
 }
 
 /** A question and its right answer, in a line each (for the list of what was missed). */

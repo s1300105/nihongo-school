@@ -3,6 +3,7 @@
 import { Check, Flower2, Leaf, Lock, MountainSnow, Snowflake, Waves, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { btn } from "@/components/game/ui";
 import { CHARACTERS } from "@/lib/mascot";
 import { N5_GATE, N5_TOWNS, REGIONS, regionStates, SUMMIT, type JourneyRegion, type JourneyTown } from "@/lib/journey";
 
@@ -17,8 +18,11 @@ export function RegionOverview({
   openAll = false,
   linkBase = "/home?town=",
   passed = [],
+  startOn = "region",
   onClose,
 }: {
+  /** which view to open on: the region's towns, or the whole journey */
+  startOn?: "region" | "journey";
   /** the ranks whose gate the student has passed */
   passed?: readonly string[];
   /** the number of the town you are in */
@@ -31,8 +35,10 @@ export function RegionOverview({
   linkBase?: string;
   onClose: () => void;
 }) {
-  const [view, setView] = useState<"region" | "journey">("region");
+  const [view, setView] = useState<"region" | "journey">(startOn);
   const towns = N5_TOWNS;
+  // The region the student has reached on the journey: past N5, the next one may not be built yet.
+  const ahead = REGIONS[regionStates(passed).indexOf("current")];
   const stateOf = (t: JourneyTown) =>
     t.number < current ? "done" : t.number === current ? "current" : (t.number === current + 1 && nextOpen) || openAll ? "open" : "locked";
   const points: [number, number][] = [...towns.map((t) => t.at), N5_GATE.at];
@@ -192,6 +198,24 @@ export function RegionOverview({
         </div>
         )}
         </div>
+        {view === "journey" && ahead && ahead.rank !== "n5" ? (
+          <div className="flex flex-col items-center gap-3 border-t-2 border-white/80 bg-white/70 px-5 py-4 text-center sm:flex-row sm:text-left">
+            <div className="flex-1">
+              <p className="text-xs font-extrabold tracking-wider text-[#2f8fc4] uppercase">
+                {ahead.rank.toUpperCase()} · {ahead.name} · Coming soon
+              </p>
+              <p className="font-bold text-stone-600">The {ahead.season.toLowerCase()} land is still being built. Until then, keep your N5 words and talks fresh.</p>
+            </div>
+            <div className="flex w-full gap-2 sm:w-auto">
+              <Link href="/practice/review" className={`${btn.green} flex-1 sm:flex-none`}>
+                Memory review
+              </Link>
+              <Link href="/practice" className={`${btn.ghost} flex-1 sm:flex-none`}>
+                Calls
+              </Link>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );

@@ -253,3 +253,15 @@ describe("Kappa's homework in the review: right or wrong first", () => {
     expect(handedRight).toBeLessThan(graded);
   });
 });
+
+describe("pickReview after a failed gate", () => {
+  it("asks what was missed at the gate first, even with many items never reviewed", () => {
+    const now = new Date("2026-12-19T00:00:00Z");
+    const later = new Date(now.getTime() + 86_400_000).toISOString();
+    const missed = ["M1", "M2", "M3", "M4", "M5", "M6", "M7"];
+    const memory = new Map(missed.map((c) => [c, { due_at: later, stability: 1, lapses: 1, last_grade: 1 }]));
+    const fresh = Array.from({ length: 12 }, (_, i) => `F${i}`);
+    const { items } = pickReview([...fresh, ...missed], memory, now, new Set(missed));
+    expect(items.slice(0, missed.length).map((x) => x.code).sort()).toEqual(missed);
+  });
+});

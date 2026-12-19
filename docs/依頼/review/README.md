@@ -16,6 +16,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | content | [N5の英文と録音の読みの点検](2026-12-19_contentからreview_N5の英文と録音の読みの点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |
 | 2026-12-19 | content | [N5 の語順と日英の添削（#232）の再点検](2026-12-19_contentからreview_N5の添削の再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |
 | 2026-12-19 | content | [N4 のゲスト 8 体の設定（#177）の点検](2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#177](https://github.com/s1300105/nihongo-school/pull/177) |
 | 2026-12-18 | content | [PR #93（教材の文書：電話の書き方と町8のくだけた話し方）の点検](2026-12-18_contentからreview_PR93の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#93](https://github.com/s1300105/nihongo-school/pull/93) |

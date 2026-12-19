@@ -1,5 +1,6 @@
 "use client";
 
+import "@fontsource/klee-one/600.css";
 import { Check, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
@@ -186,17 +187,18 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
   const progress = (index + 1) / count;
   const view = useMemo(() => (x ? viewOf(x, checked, onAnswer, onDone, () => setResult({ right: true, correct: "" })) : null), [x, checked, onAnswer, onDone]);
 
+  // The lesson as students see it: a page of Kappa's notebook (components/play/player.tsx).
   return (
-    <div className="overflow-hidden rounded-3xl bg-gradient-to-b from-[#effaf4] via-[#fafaf9] to-[#fafaf9] ring-1 ring-stone-900/[0.08]">
+    <div className="notebook game overflow-hidden rounded-3xl ring-1 ring-stone-900/[0.08]">
       <div className="flex items-center gap-3 px-5 pt-5">
-        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-stone-900/[0.07]">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#34d399] to-[#1b9a5b]" style={{ width: `${Math.max(3, progress * 100)}%` }} />
+        <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[#e2d5b8]">
+          <div className="h-full rounded-full bg-[#c8402a]" style={{ width: `${Math.max(3, progress * 100)}%` }} />
         </div>
         <span className="text-xs font-extrabold text-stone-400">{step.kind === "call" ? "電話" : step.kind === "meet" ? "出会い（道で）" : shownOf(step).kind}</span>
       </div>
       <div className="mx-auto w-full max-w-2xl px-4 py-7">{step.kind === "call" || step.kind === "meet" ? call ? <CallTranscript call={call} meet={step.kind === "meet"} /> : null : view}</div>
       {x ? (
-        <div className={`border-t px-5 py-4 ${result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-stone-900/[0.06] bg-white/80"}`}>
+        <div className={`border-t px-5 py-4 ${result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-dashed border-stone-300"}`}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className={`min-w-0 flex-1 ${result ? (result.right ? "text-emerald-700" : "text-rose-600") : "text-stone-400"}`}>
               {result ? (
@@ -216,7 +218,7 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
               ) : null}
             </div>
             {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? (
-              <button type="button" onClick={check} disabled={!answer?.ready} className={`${btn.green} sm:w-44`}>
+              <button type="button" onClick={check} disabled={!answer?.ready} className={`${btn.cover} sm:w-44`}>
                 Check
               </button>
             ) : result ? (

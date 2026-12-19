@@ -712,6 +712,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V1179",
+     "label": "消しゴム",
+     "reading": "けしゴム",
+     "tier": "use",
+     "meaning": "eraser",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G121",
      "label": "〜てくれてありがとう",
@@ -809,33 +818,6 @@
      "reading": "しゅっぱつ",
      "tier": "use",
      "meaning": "to depart",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1153",
-     "label": "急行",
-     "reading": "きゅうこう",
-     "tier": "use",
-     "meaning": "speedy,  express",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1403",
-     "label": "特急",
-     "reading": "とっきゅう",
-     "tier": "use",
-     "meaning": "limited express train (faster than an express train)",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1139",
-     "label": "汽車",
-     "reading": "きしゃ",
-     "tier": "know",
-     "meaning": "steam train",
      "pos": "noun"
     },
     {
@@ -1610,24 +1592,6 @@
      "tier": "use",
      "meaning": "firmly, steadily",
      "pos": "adverb"
-    },
-    {
-     "kind": "word",
-     "code": "V1488",
-     "label": "太る",
-     "reading": "ふとる",
-     "tier": "use",
-     "meaning": "to become fat",
-     "pos": "verb"
-    },
-    {
-     "kind": "word",
-     "code": "V1551",
-     "label": "痩せる",
-     "reading": "やせる",
-     "tier": "use",
-     "meaning": "to become thin",
-     "pos": "verb"
     },
     {
      "kind": "word",
@@ -2581,24 +2545,6 @@
      "reading": "かない",
      "tier": "know",
      "meaning": "housewife",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1220",
-     "label": "御主人",
-     "reading": "ごしゅじん",
-     "tier": "know",
-     "meaning": "(honorable) your husband",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1075",
-     "label": "お嬢さん",
-     "reading": "おじょうさん",
-     "tier": "know",
-     "meaning": "young lady",
      "pos": "noun"
     },
     {
@@ -3710,11 +3656,38 @@
     },
     {
      "kind": "word",
+     "code": "V1153",
+     "label": "急行",
+     "reading": "きゅうこう",
+     "tier": "use",
+     "meaning": "speedy,  express",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1403",
+     "label": "特急",
+     "reading": "とっきゅう",
+     "tier": "use",
+     "meaning": "limited express train (faster than an express train)",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
      "code": "V1599",
      "label": "オートバイ",
      "reading": "オートバイ",
      "tier": "know",
      "meaning": "motorcycle",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1139",
+     "label": "汽車",
+     "reading": "きしゃ",
+     "tier": "know",
+     "meaning": "steam train",
      "pos": "noun"
     },
     {
@@ -4416,6 +4389,24 @@
      "tier": "use",
      "meaning": "usually,  or a train that stops at every station",
      "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1488",
+     "label": "太る",
+     "reading": "ふとる",
+     "tier": "use",
+     "meaning": "to become fat",
+     "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1551",
+     "label": "痩せる",
+     "reading": "やせる",
+     "tier": "use",
+     "meaning": "to become thin",
+     "pos": "verb"
     },
     {
      "kind": "word",
@@ -5157,24 +5148,6 @@
    "items": [
     {
      "kind": "word",
-     "code": "V1267",
-     "label": "食事",
-     "reading": "しょくじ",
-     "tier": "use",
-     "meaning": "to have a meal",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1222",
-     "label": "ごちそう",
-     "reading": "ごちそう",
-     "tier": "use",
-     "meaning": "a feast",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V1268",
      "label": "食料品",
      "reading": "しょくりょうひん",
@@ -5216,6 +5189,15 @@
      "reading": "おいわい",
      "tier": "use",
      "meaning": "congratulation",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1258",
+     "label": "出席",
+     "reading": "しゅっせき",
+     "tier": "know",
+     "meaning": "to attend",
      "pos": "noun"
     },
     {
@@ -5359,6 +5341,42 @@
      "pos": "adverb"
     },
     {
+     "kind": "word",
+     "code": "V1087",
+     "label": "お見舞い",
+     "reading": "おみまい",
+     "tier": "use",
+     "meaning": "calling on someone who is ill, enquiry",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1430",
+     "label": "入院",
+     "reading": "にゅういん",
+     "tier": "use",
+     "meaning": "to hospitalise",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1333",
+     "label": "退院",
+     "reading": "たいいん",
+     "tier": "use",
+     "meaning": "to leave hospital",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1414",
+     "label": "治る",
+     "reading": "なおる",
+     "tier": "use",
+     "meaning": "to be cured, to heal",
+     "pos": "verb"
+    },
+    {
      "kind": "grammar",
      "code": "G167",
      "label": "〜ために（目的）",
@@ -5415,15 +5433,6 @@
     },
     {
      "kind": "word",
-     "code": "V1383",
-     "label": "丁寧",
-     "reading": "ていねい",
-     "tier": "use",
-     "meaning": "polite",
-     "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
      "code": "V1574",
      "label": "よろしい",
      "reading": "よろしい",
@@ -5457,6 +5466,24 @@
      "tier": "use",
      "meaning": "to mind",
      "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V1220",
+     "label": "御主人",
+     "reading": "ごしゅじん",
+     "tier": "know",
+     "meaning": "(honorable) your husband",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1075",
+     "label": "お嬢さん",
+     "reading": "おじょうさん",
+     "tier": "know",
+     "meaning": "young lady",
+     "pos": "noun"
     },
     {
      "kind": "word",
@@ -5509,48 +5536,12 @@
     },
     {
      "kind": "word",
-     "code": "V1491",
-     "label": "不便",
-     "reading": "ふべん",
-     "tier": "use",
-     "meaning": "inconvenience",
-     "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V1244",
-     "label": "仕方",
-     "reading": "しかた",
-     "tier": "use",
-     "meaning": "method",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V1384",
      "label": "適当",
      "reading": "てきとう",
      "tier": "use",
      "meaning": "suitability",
      "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V1485",
-     "label": "複雑",
-     "reading": "ふくざつ",
-     "tier": "use",
-     "meaning": "complexity, complication",
-     "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V1258",
-     "label": "出席",
-     "reading": "しゅっせき",
-     "tier": "know",
-     "meaning": "to attend",
-     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -5686,7 +5677,7 @@
    "map": "n4-post",
    "number": 5,
    "sceneEn": "The inn kitchen",
-   "sceneJa": "旅籠の台所",
+   "sceneJa": "旅籠の台所で料理を焼きすぎる",
    "canDo": "Say what you finished or ended up doing",
    "items": [
     {
@@ -5709,29 +5700,20 @@
     },
     {
      "kind": "word",
-     "code": "V1401",
-     "label": "とこや",
-     "reading": "とこや",
+     "code": "V1267",
+     "label": "食事",
+     "reading": "しょくじ",
      "tier": "use",
-     "meaning": "barber",
+     "meaning": "to have a meal",
      "pos": "noun"
     },
     {
      "kind": "word",
-     "code": "V1471",
-     "label": "ひげ",
-     "reading": "ひげ",
+     "code": "V1222",
+     "label": "ごちそう",
+     "reading": "ごちそう",
      "tier": "use",
-     "meaning": "beard",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1179",
-     "label": "消しゴム",
-     "reading": "けしゴム",
-     "tier": "use",
-     "meaning": "eraser",
+     "meaning": "a feast",
      "pos": "noun"
     },
     {
@@ -5768,53 +5750,44 @@
    "map": "n4-post",
    "number": 6,
    "sceneEn": "The lantern hall",
-   "sceneJa": "行灯の廊下",
+   "sceneJa": "予約したのに部屋がない",
    "canDo": "Say \"even though\"",
    "items": [
     {
      "kind": "word",
-     "code": "V1414",
-     "label": "治る",
-     "reading": "なおる",
+     "code": "V1491",
+     "label": "不便",
+     "reading": "ふべん",
      "tier": "use",
-     "meaning": "to be cured, to heal",
-     "pos": "verb"
+     "meaning": "inconvenience",
+     "pos": "na-adjective"
     },
     {
      "kind": "word",
-     "code": "V1430",
-     "label": "入院",
-     "reading": "にゅういん",
+     "code": "V1485",
+     "label": "複雑",
+     "reading": "ふくざつ",
      "tier": "use",
-     "meaning": "to hospitalise",
+     "meaning": "complexity, complication",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1244",
+     "label": "仕方",
+     "reading": "しかた",
+     "tier": "use",
+     "meaning": "method",
      "pos": "noun"
     },
     {
      "kind": "word",
-     "code": "V1333",
-     "label": "退院",
-     "reading": "たいいん",
+     "code": "V1383",
+     "label": "丁寧",
+     "reading": "ていねい",
      "tier": "use",
-     "meaning": "to leave hospital",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1087",
-     "label": "お見舞い",
-     "reading": "おみまい",
-     "tier": "use",
-     "meaning": "calling on someone who is ill, enquiry",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1449",
-     "label": "歯医者",
-     "reading": "はいしゃ",
-     "tier": "use",
-     "meaning": "dentist",
-     "pos": "noun"
+     "meaning": "polite",
+     "pos": "na-adjective"
     },
     {
      "kind": "word",
@@ -6097,6 +6070,33 @@
      "tier": "use",
      "meaning": "zoo",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1401",
+     "label": "とこや",
+     "reading": "とこや",
+     "tier": "use",
+     "meaning": "barber",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1449",
+     "label": "歯医者",
+     "reading": "はいしゃ",
+     "tier": "use",
+     "meaning": "dentist",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1471",
+     "label": "ひげ",
+     "reading": "ひげ",
+     "tier": "use",
+     "meaning": "beard",
+     "pos": "noun"
     }
    ]
   },
@@ -6219,6 +6219,15 @@
      "tier": "use",
      "meaning": "like that",
      "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1523",
+     "label": "湖",
+     "reading": "みずうみ",
+     "tier": "use",
+     "meaning": "lake",
+     "pos": "noun"
     },
     {
      "kind": "word",
@@ -6345,7 +6354,7 @@
    "map": "n4-dream",
    "number": 4,
    "sceneEn": "The memories",
-   "sceneJa": "旅の思い出",
+   "sceneJa": "旅と仕事の思い出",
    "canDo": "Say you are glad something happened",
    "items": [
     {
@@ -6383,6 +6392,51 @@
      "tier": "use",
      "meaning": "the other day, recently",
      "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V1623",
+     "label": "パソコン",
+     "reading": "パソコン",
+     "tier": "know",
+     "meaning": "personal computer",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1607",
+     "label": "コンピュータ",
+     "reading": "コンピュータ",
+     "tier": "know",
+     "meaning": "computer",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1617",
+     "label": "ソフト",
+     "reading": "ソフト",
+     "tier": "know",
+     "meaning": "soft",
+     "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V1113",
+     "label": "課長",
+     "reading": "かちょう",
+     "tier": "know",
+     "meaning": "section manager",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1494",
+     "label": "部長",
+     "reading": "ぶちょう",
+     "tier": "know",
+     "meaning": "head of a section",
+     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -6518,8 +6572,8 @@
    "map": "n4-dream",
    "number": 6,
    "sceneEn": "The evening bell",
-   "sceneJa": "夕暮れの鐘",
-   "canDo": "Say how often",
+   "sceneJa": "夕暮れの鐘で、ふるさとの暮らしを話す",
+   "canDo": "Say how often you do things at home",
    "items": [
     {
      "kind": "word",
@@ -6559,47 +6613,20 @@
     },
     {
      "kind": "word",
-     "code": "V1623",
-     "label": "パソコン",
-     "reading": "パソコン",
+     "code": "V1602",
+     "label": "ガソリン",
+     "reading": "ガソリン",
      "tier": "know",
-     "meaning": "personal computer",
+     "meaning": "petrol",
      "pos": "noun"
     },
     {
      "kind": "word",
-     "code": "V1607",
-     "label": "コンピュータ",
-     "reading": "コンピュータ",
+     "code": "V1603",
+     "label": "ガソリンスタンド",
+     "reading": "ガソリンスタンド",
      "tier": "know",
-     "meaning": "computer",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1617",
-     "label": "ソフト",
-     "reading": "ソフト",
-     "tier": "know",
-     "meaning": "soft",
-     "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V1113",
-     "label": "課長",
-     "reading": "かちょう",
-     "tier": "know",
-     "meaning": "section manager",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1494",
-     "label": "部長",
-     "reading": "ぶちょう",
-     "tier": "know",
-     "meaning": "head of a section",
+     "meaning": "petrol station",
      "pos": "noun"
     },
     {
@@ -6823,33 +6850,6 @@
      "tier": "use",
      "meaning": "straight, all of a sudden",
      "pos": "adverb"
-    },
-    {
-     "kind": "word",
-     "code": "V1523",
-     "label": "湖",
-     "reading": "みずうみ",
-     "tier": "use",
-     "meaning": "lake",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1602",
-     "label": "ガソリン",
-     "reading": "ガソリン",
-     "tier": "know",
-     "meaning": "petrol",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1603",
-     "label": "ガソリンスタンド",
-     "reading": "ガソリンスタンド",
-     "tier": "know",
-     "meaning": "petrol station",
-     "pos": "noun"
     }
    ]
   }

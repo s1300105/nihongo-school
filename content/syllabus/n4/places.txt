@@ -30,11 +30,11 @@ use: 受付 連絡 知らせる 返事 用事 しばらく 留守 込む
 know: 事務所 会議 会議室 社長
 grammar: G120
 -- 7 | The sailing ship | 帆船で荷物を取り替える | Thank someone for what they did
-use: お礼 取り替える 見つかる 見つける 忘れ物 拾う 落とす スーツケース
+use: お礼 取り替える 見つかる 見つける 忘れ物 拾う 落とす スーツケース 消しゴム
 grammar: G121
 -- 8 | The warehouse clock | 倉庫の時計の下で | Say by when something must be done
-use: 間に合う 遅れる そろそろ もうすぐ さっき 今度 最後 最初 出発 急行 特急
-know: 汽車 空港 飛行場
+use: 間に合う 遅れる そろそろ もうすぐ さっき 今度 最後 最初 出発
+know: 空港 飛行場
 grammar: G110
 -- 9 | The pier at noon | 昼の桟橋で伝言を伝える | Pass on a message
 use: 伝える 喜ぶ うれしい 安心 お土産 迎える 帰り 戻る
@@ -62,7 +62,7 @@ grammar: G150
 use: 水泳 泳ぎ方 浅い 深い 危険 安全 怖い テニス
 grammar: G143
 -- 7 | The lookout hut | 浜の見張り小屋 | Give advice
-use: 注意 熱 具合 気分 眠い 怪我 しっかり 太る 痩せる 喉 血
+use: 注意 熱 具合 気分 眠い 怪我 しっかり 喉 血
 know: 注射 医学 アルコール
 grammar: G101
 -- 8 | The teahouse bench | 茶屋の縁台で確かめる | Ask whether something happened
@@ -98,7 +98,7 @@ know: 水道 ガス
 grammar: G107
 -- 7 | The family room | 家族の写真の部屋 | Say what happened while something else went on
 use: 昔 親 子 あかちゃん 生きる 亡くなる 写す
-know: 祖父 祖母 夫 妻 息子 娘 家内 御主人 お嬢さん
+know: 祖父 祖母 夫 妻 息子 娘 家内
 grammar: G109
 -- 8 | The mosquito net | 蚊帳の部屋で決める | Say what you decided
 use: 決める 決まる 相談 将来 計画 予定 やめる 続ける 続く
@@ -148,8 +148,8 @@ grammar: G139
 
 == 5 | n4-island | Island Village | みかんの島 | 人魚 | 島を歩く、やってみる、できる、道案内
 -- 1 | The ferry | 渡し舟で島へ | Try doing something
-use: 島 向かう 進む 乗り換える 乗り物
-know: オートバイ
+use: 島 向かう 進む 乗り換える 乗り物 急行 特急
+know: オートバイ 汽車
 grammar: G124
 -- 2 | The little port | 島の港で人魚に会う | Say what you can and can't do
 use: 慣れる できるだけ なるべく 背中 腕 指 首
@@ -175,7 +175,7 @@ use: 売り場 ねだん 払う おつり 倍 足す 億
 know: レジ
 grammar: G112
 -- 8 | The hilltop | 見晴らしの丘 | Say what you make a point of doing
-use: 習慣 たいてい たまに だいたい 普通
+use: 習慣 たいてい たまに だいたい 普通 太る 痩せる
 know: 数学 科学
 grammar: G115
 -- 9 | The port at dusk | 夕方の港 | Say how you make something
@@ -210,32 +210,33 @@ use: 一度 ほとんど 全然 ちっとも それほど そんなに ほど
 know: スクリーン
 grammar: G158
 -- 8 | The food stalls | 祭りの屋台 | Say "as many as"
-use: 食事 ごちそう 食料品 もちろん ぜひ 招待 お祝い
+use: 食料品 もちろん ぜひ 招待 お祝い
+know: 出席
 grammar: G159
 -- 9 | Festival night | 宵宮の夜 | Talk about the festival
 use: 花見 番組 展覧会 美術館 どんどん 特別 柔道
 
 == 7 | n4-post | Post Town | 猫又の宿場町 | 猫又（旅籠の女将） | 宿、手違い、謝る、敬語の入口
 -- 1 | The highway | 街道の並木 | Say why you are traveling
-use: 訪ねる 寄る 泊まる 見物 ため
+use: 訪ねる 寄る 泊まる 見物 ため お見舞い 入院 退院 治る
 grammar: G167
 -- 2 | The inn entrance | 旅籠ののれんで猫又に会う | Book a room
-use: 旅館 予約 客 席 丁寧 よろしい 親切 世話 かまう
+use: 旅館 予約 客 席 よろしい 親切 世話 かまう
+know: 御主人 お嬢さん
 know: チェック
 -- 3 | The mix-up | 部屋が足りない | Say sorry for what you did
-use: 謝る 失敗 じゃま 不便 仕方 適当 複雑
-know: 出席
+use: 謝る 失敗 じゃま 適当
 grammar: G164
 -- 4 | The courier yard | 問屋場 | Say what was done to you
 use: 盗む ほめる 起こす お金持ち 金持ち 彼 彼女
 know: 泥棒 警察 法律 政治
 grammar: G162
--- 5 | The inn kitchen | 旅籠の台所 | Say what you finished or ended up doing
-use: 焼く 焼ける とこや ひげ 消しゴム
+-- 5 | The inn kitchen | 旅籠の台所で料理を焼きすぎる | Say what you finished or ended up doing
+use: 焼く 焼ける 食事 ごちそう
 know: アルバイト パート
 grammar: G127
--- 6 | The lantern hall | 行灯の廊下 | Say "even though"
-use: 治る 入院 退院 お見舞い 歯医者
+-- 6 | The lantern hall | 予約したのに部屋がない | Say "even though"
+use: 不便 複雑 仕方 丁寧
 know: 公務員
 grammar: G144
 -- 7 | The headquarters inn | 本陣で客を迎える | Speak humbly about yourself
@@ -247,30 +248,31 @@ use: 優しい ちゃん 会話
 know: いらっしゃる おっしゃる 召し上がる ごらんになる なさる おいでになる ご存じ
 grammar: G165
 -- 9 | The starry night | 星空の宿場 | Talk about the day at the inn
-use: 星 気 こと 動物園
+use: 星 気 こと 動物園 とこや 歯医者 ひげ
 
 == 8 | n4-dream | Dream Pass | 獏の峠 | 獏 | 思い出、経験、後悔、旅のまとめ
 -- 1 | The pass teahouse | 峠の茶屋で獏に会う | Suggest what someone could do
 use: 夢 眠る 寝坊 おかしい
 grammar: G135
 -- 2 | The signpost | 石の道しるべ | Say what should be so
-use: 以上 以外 こう そんな あんな ああ
+use: 以上 以外 こう そんな あんな ああ 湖
 know: 経済 産業 生産
 grammar: G146
 -- 3 | The pampas grass | すすきの原 | Say what you wish you had done
 use: 機会 行う 受ける 過ぎる
 know: 経験 研究 研究室
 grammar: G136
--- 4 | The memories | 旅の思い出 | Say you are glad something happened
+-- 4 | The memories | 旅と仕事の思い出 | Say you are glad something happened
 use: おかげ 役に立つ 利用 このあいだ
+know: パソコン コンピュータ ソフト 課長 部長
 grammar: G137
 -- 5 | The diary | 旅の日記 | Talk about doing things as a noun
 use: 日記 小説 辞典 引き出す
 know: 翻訳 リポート テキスト 文法 発音 文学 講義
 grammar: G157
--- 6 | The evening bell | 夕暮れの鐘 | Say how often
+-- 6 | The evening bell | 夕暮れの鐘で、ふるさとの暮らしを話す | Say how often you do things at home
 use: 通う 昼休み 開く 郊外
-know: パソコン コンピュータ ソフト 課長 部長
+know: ガソリン ガソリンスタンド
 grammar: G160
 -- 7 | The last slope | 峠の最後の坂 | Say what you hope for
 use: 世界 最も なかなか やはり
@@ -279,5 +281,4 @@ grammar: G138
 -- 8 | The view of the old capital | 古都の屋根が見える所 | Talk about the whole journey
 use: 特に 例えば やっぱり なるほど うち
 -- 9 | The summer's end | 夏の終わりの峠 | Say goodbye and thank your friends
-use: それで それに すると だから まず あ すっと 湖
-know: ガソリン ガソリンスタンド
+use: それで それに すると だから まず あ すっと

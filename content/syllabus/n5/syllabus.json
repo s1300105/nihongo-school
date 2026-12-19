@@ -2216,15 +2216,6 @@
     },
     {
      "kind": "word",
-     "code": "V0704",
-     "label": "〜本",
-     "reading": "ほん",
-     "tier": "use",
-     "meaning": "(counter for long things)",
-     "pos": "suffix"
-    },
-    {
-     "kind": "word",
      "code": "V0465",
      "label": "箸",
      "reading": "はし",
@@ -2249,6 +2240,15 @@
      "tier": "use",
      "meaning": "fork",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0704",
+     "label": "〜本",
+     "reading": "ほん",
+     "tier": "use",
+     "meaning": "(counter for long things)",
+     "pos": "suffix"
     },
     {
      "kind": "word",
@@ -2537,21 +2537,21 @@
    "items": [
     {
      "kind": "word",
-     "code": "V0071",
-     "label": "今",
-     "reading": "いま",
-     "tier": "use",
-     "meaning": "now",
-     "pos": "adverb"
-    },
-    {
-     "kind": "word",
      "code": "V0698",
      "label": "〜時",
      "reading": "じ",
      "tier": "use",
      "meaning": "... o'clock",
      "pos": "suffix"
+    },
+    {
+     "kind": "word",
+     "code": "V0071",
+     "label": "今",
+     "reading": "いま",
+     "tier": "use",
+     "meaning": "now",
+     "pos": "adverb"
     },
     {
      "kind": "word",
@@ -4733,21 +4733,21 @@
     },
     {
      "kind": "word",
-     "code": "V0259",
-     "label": "咲く",
-     "reading": "さく",
-     "tier": "use",
-     "meaning": "to bloom",
-     "pos": "verb"
-    },
-    {
-     "kind": "word",
      "code": "V0475",
      "label": "花",
      "reading": "はな",
      "tier": "use",
      "meaning": "flower",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0259",
+     "label": "咲く",
+     "reading": "さく",
+     "tier": "use",
+     "meaning": "to bloom",
+     "pos": "verb"
     },
     {
      "kind": "word",
@@ -5223,6 +5223,15 @@
    "items": [
     {
      "kind": "word",
+     "code": "V0086",
+     "label": "歌",
+     "reading": "うた",
+     "tier": "use",
+     "meaning": "song",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
      "code": "V0299",
      "label": "上手",
      "reading": "じょうず",
@@ -5238,15 +5247,6 @@
      "tier": "use",
      "meaning": "unskillful",
      "pos": "na-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0086",
-     "label": "歌",
-     "reading": "うた",
-     "tier": "use",
-     "meaning": "song",
-     "pos": "noun"
     },
     {
      "kind": "word",
@@ -6858,6 +6858,15 @@
     },
     {
      "kind": "word",
+     "code": "V0055",
+     "label": "痛い",
+     "reading": "いたい",
+     "tier": "use",
+     "meaning": "painful",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
      "code": "V0568",
      "label": "目",
      "reading": "め",
@@ -6900,15 +6909,6 @@
      "tier": "use",
      "meaning": "stomach",
      "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0055",
-     "label": "痛い",
-     "reading": "いたい",
-     "tier": "use",
-     "meaning": "painful",
-     "pos": "i-adjective"
     },
     {
      "kind": "word",
@@ -7666,21 +7666,21 @@
    "items": [
     {
      "kind": "word",
-     "code": "V0453",
-     "label": "登る",
-     "reading": "のぼる",
-     "tier": "use",
-     "meaning": "to climb",
-     "pos": "verb"
-    },
-    {
-     "kind": "word",
      "code": "V0584",
      "label": "山",
      "reading": "やま",
      "tier": "use",
      "meaning": "mountain",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0453",
+     "label": "登る",
+     "reading": "のぼる",
+     "tier": "use",
+     "meaning": "to climb",
+     "pos": "verb"
     },
     {
      "kind": "word",

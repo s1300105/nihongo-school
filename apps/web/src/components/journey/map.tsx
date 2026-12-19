@@ -1371,7 +1371,7 @@ function NextTownCard({ gate, name, open, busy, onGo }: { gate: boolean; name: s
   return (
     <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">{gate ? "The tengu's test" : "Town complete · Next town"}</p>
+        <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">{gate ? "The tengu's test" : "Next town"}</p>
         <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
         {open ? null : <p className="mt-0.5 text-xs font-bold text-stone-500">Coming soon: this town is still being built.</p>}
       </div>

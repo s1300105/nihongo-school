@@ -223,7 +223,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     knownNow.add(w.code);
     if (firstTime) {
       const c = kit.inSentence(w);
-      add({ kind: "intro", phrase: { ...phrase(w, i), ...(c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : {}) } });
+      // (no sentence readable yet: the word, its reading and meaning only, unless the content cannot tell)
+      const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
+      add({ kind: "intro", phrase: { ...phrase(w, i), ...example } });
     }
     add(pictureOf(w) ?? meaningOf(w), [w.code]);
     // Many new words at once (a long list): words to know only are asked once, and fewer looks back.

@@ -119,6 +119,7 @@ export type BuiltWord = {
   related?: string[];
   group?: "ru" | "u"; // verbs: る-verb or う-verb, for its forms
   more?: { ja: string; en: string }[]; // more sentences with the word, from this place
+  uses?: { words: string[]; grammar: string[][] }; // what the example (ja) uses: a lesson shows it only once all is known
 };
 
 /** A word's notes (content/syllabus/<rank>/word-notes.json, by label, or by label:reading where one label has two
@@ -420,6 +421,7 @@ export async function buildPlace(
       lesson: lesson.get(w.code) ?? 1,
       ja,
       en,
+      uses: { words: t.words, grammar: t.grammar },
       ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
       ...(opts.categories?.has(w.label) ? { category: opts.categories.get(w.label) } : {}),
       ...wordNote(w, opts.notes?.[`${w.label}:${w.reading}`] ?? opts.notes?.[w.label]),

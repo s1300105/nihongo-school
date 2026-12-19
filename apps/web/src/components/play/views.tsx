@@ -185,15 +185,17 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
           <span className="jp font-bold">{p.polite}</span>.
         </p>
       ) : null}
-      <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
-        <SpeakButton text={p.exampleJa} />
-        <div>
-          <p className="jp text-lg">
-            <Glossed text={p.exampleJa} />
-          </p>
-          <p className="font-semibold text-stone-500">{p.exampleEn}</p>
+      {p.exampleJa ? (
+        <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+          <SpeakButton text={p.exampleJa} />
+          <div>
+            <p className="jp text-lg">
+              <Glossed text={p.exampleJa} />
+            </p>
+            <p className="font-semibold text-stone-500">{p.exampleEn}</p>
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }

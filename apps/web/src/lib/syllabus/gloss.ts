@@ -1,10 +1,11 @@
 /** Word card entries from place content (pure: used by the lesson pages and by the content audit). */
-import type { GlossEntry } from "@/lib/glossary";
+import { formsNotYet, type GlossEntry } from "@/lib/glossary";
 import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace } from "./content";
 
 /** Glossary entries for the words of some places (newest place wins for a word taught twice). */
-export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, number>): GlossEntry[] {
+/** `grammar`: the grammar taught by now, where a card should leave off forms not taught yet (a place's lesson). */
+export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, number>, grammar?: Set<string>): GlossEntry[] {
   const out = new Map<string, GlossEntry>();
   for (const p of [...places].sort((a, b) => a.seq - b.seq))
     for (const w of p.content.words ?? [])
@@ -20,6 +21,11 @@ export function glossaryOf(places: PlaceData[], rank: string, seen: Map<string, 
         ...noteFields(w),
         ...(w.forms?.length || out.get(w.code)?.forms?.length ? { forms: [...new Set([...(out.get(w.code)?.forms ?? []), ...(w.forms ?? [])])] } : {}),
       });
+  if (grammar)
+    for (const e of out.values()) {
+      const hide = formsNotYet(e, grammar);
+      if (hide.length) e.formsNotYet = hide;
+    }
   return [...out.values()];
 }
 

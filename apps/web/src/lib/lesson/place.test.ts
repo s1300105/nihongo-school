@@ -182,11 +182,15 @@ describe("buildPlaceLesson", () => {
     for (const lesson of [1, 2, 3] as const) {
       const xs = late(lesson, 5);
       const labels = new Set(market.flatMap((p) => p.content.words.map((w) => w.label)));
+      const alone = new Set<string>(); // new words no sentence can show yet: asked on their own
       for (const e of xs) {
+        if (e.kind === "intro" && !e.phrase.exampleJa) alone.add(e.phrase.expression);
         if (e.kind === "intro") {
-          expect(e.phrase.mark && e.phrase.exampleJa.includes(e.phrase.mark)).toBeTruthy();
+          // (or no example at all, while no sentence with the word can be read yet: 好き before its grammar)
+          if (e.phrase.exampleJa) expect(e.phrase.mark && e.phrase.exampleJa.includes(e.phrase.mark)).toBeTruthy();
+          else expect(e.phrase.exampleEn).toBe("");
         }
-        if (e.kind === "choice" && e.promptJa) expect(labels.has(e.prompt)).toBe(false);
+        if (e.kind === "choice" && e.promptJa && !alone.has(e.prompt)) expect(labels.has(e.prompt)).toBe(false);
         if (e.kind === "listen") expect(e.options.every((o) => !labels.has(o))).toBe(true);
         // (pictures, and matching pairs, are single words)
         if (e.kind === "picture") expect(labels.has(e.prompt)).toBe(true);
@@ -226,4 +230,22 @@ describe("buildPlaceLesson", () => {
     expect(kinds).toContain("truefalse");
     expect(many(12).some((e) => e.kind === "type" && e.listen)).toBe(true);
   });
+});
+
+describe("a new word's card, the first time", () => {
+  // 1-5 teaches 一, 二, 三 one after another; 一's own example is 一、二、三。
+  it("shows no example with words still to come: the word, its reading and meaning only", async () => {
+    const { tag, places } = await offlineTagger("n5");
+    const place = places.find((p) => p.town === 1 && p.number === 5)!;
+    const file = placeFiles("n5").find(([t, n]) => t === 1 && n === 5)![2];
+    const content = (await buildPlace(place, file, tag, { explanations: notesFor("n5").explanations })).built;
+    const ichi = content.words.find((w) => w.label === "一")!;
+    expect(ichi.ja).toContain("二");
+    const before15 = new Set(places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code)));
+    for (const seed of [1, 2, 3, 4]) {
+      const { exercises } = buildPlaceLesson({ place: { seq: content.seq, content }, earlier: [], before: before15, seen: new Map(), lesson: ichi.lesson, firstTime: true, seed });
+      const card = exercises.find((e) => e.kind === "intro" && e.phrase.code === ichi.code);
+      expect(card?.kind === "intro" && card.phrase.exampleJa).not.toContain("二");
+    }
+  }, 60000);
 });

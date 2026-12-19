@@ -19,7 +19,25 @@ export type GlossEntry = {
   related?: string[];
   group?: "ru" | "u";
   more?: { ja: string; en: string }[];
+  formsNotYet?: string[]; // rows of its forms whose grammar is not taught yet (left off its card): see FORM_GRAMMAR
 };
+
+/** The N5 grammar point each row of a word's forms (wordForms) shows: a card leaves a row off until it is taught
+ * (高くないです waits for G32). Rows not here (the dictionary form) are always shown. */
+export const FORM_GRAMMAR: Record<string, Record<string, string>> = {
+  verb: { Polite: "G17", Not: "G18", Did: "G19", "Didn't": "G19" },
+  "i-adjective": { Is: "G31", "Is not": "G32", Was: "G33", "Before a noun": "G31" },
+  "na-adjective": { Is: "G34", "Is not": "G35", "Before a noun": "G34" },
+};
+/** The rows of a word's forms that need grammar not in `known` (none when `known` is not given). */
+export function formsNotYet(e: Pick<GlossEntry, "label" | "pos" | "group"> & { reading?: string }, known?: Set<string>): string[] {
+  if (!known) return [];
+  const pos = (e.pos ?? "").toLowerCase();
+  const table = pos.startsWith("verb") || e.group ? FORM_GRAMMAR.verb : pos.startsWith("i-adj") ? FORM_GRAMMAR["i-adjective"] : pos.startsWith("na-adj") || pos.startsWith("な-adj") ? FORM_GRAMMAR["na-adjective"] : {};
+  return wordForms(e)
+    .map(([k]) => k)
+    .filter((k) => table[k] && !known.has(table[k]));
+}
 
 export type GlossSegment = { text: string; entry?: GlossEntry };
 // (a word is found by its label or any of its forms; the segment keeps the text as written)

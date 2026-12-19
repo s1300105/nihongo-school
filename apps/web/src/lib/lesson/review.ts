@@ -44,14 +44,22 @@ export function reviewables(places: readonly PlaceData[]) {
  * most REVIEW_MAX; when fewer than REVIEW_MIN are due, the nearest and weakest of the rest are added ("practise
  * anyway"). `dueCount` is how many are due in all.
  */
-export function pickReview(met: Iterable<string>, memory: ReadonlyMap<string, Pick<Memory, "due_at" | "stability" | "lapses" | "last_grade">>, now: Date) {
+export function pickReview(
+  met: Iterable<string>,
+  memory: ReadonlyMap<string, Pick<Memory, "due_at" | "stability" | "lapses" | "last_grade">>,
+  now: Date,
+  first: ReadonlySet<string> = new Set(),
+) {
   const t = now.getTime();
   const all = [...new Set(met)].map((code) => {
     const m = memory.get(code);
     const dueAt = m ? new Date(m.due_at).getTime() : -Infinity;
     return { code, dueAt, m };
   });
-  const due = all.filter((x) => x.dueAt <= t).sort((a, b) => a.dueAt - b.dueAt || a.code.localeCompare(b.code));
+  // (`first`: what was missed at the tengu's gate, asked before anything else in the review after a failed test)
+  const due = all
+    .filter((x) => x.dueAt <= t || first.has(x.code))
+    .sort((a, b) => Number(first.has(b.code)) - Number(first.has(a.code)) || a.dueAt - b.dueAt || a.code.localeCompare(b.code));
   const picked = due.slice(0, REVIEW_MAX).map((x) => ({ code: x.code, due: true, m: x.m }));
   if (picked.length < REVIEW_MIN) {
     // Not due yet: sooner first, and weak ones (low stability, often forgotten) before strong ones.
@@ -69,6 +77,7 @@ export type ReviewInput = {
   now: Date;
   seed: number;
   gated: boolean; // not every kana learned yet: no sentence cut into pieces, no notebook
+  first?: ReadonlySet<string>; // items to ask before anything else (missed at the gate, after a failed test)
 };
 
 export type BuiltReview = {
@@ -101,7 +110,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
   const rand = rng(input.seed * 53 + 11);
   const { words, grammar, kana } = reviewables(input.places);
   const metHere = [...input.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
-  const { items: picked, dueCount } = pickReview(metHere, input.memory, input.now);
+  const { items: picked, dueCount } = pickReview(metHere, input.memory, input.now, input.first);
   const known = [...words.values()].filter((w) => input.met.has(w.code));
   const sentences = readableSentences(input.places, input.met);
   const particles = new Set(sentences.flatMap((s) => s.tiles.filter((t) => PARTICLES.has(t))));
@@ -156,7 +165,10 @@ export function buildReview(input: ReviewInput): BuiltReview {
 
 /** The review as Kappa's notebook: the items it covers, its pages and what each page tests. */
 function notebookReview(input: ReviewInput, picked: { code: string; due: boolean; strength: Strength }[], kana: Map<string, Kana>, rand: () => number) {
-  const weight = new Map(picked.map((it) => [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, input.memory.get(it.code)?.lapses ?? 0)]));
+  // (what was missed at the gate weighs most: its pages come first)
+  const weight = new Map(
+    picked.map((it) => [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, input.memory.get(it.code)?.lapses ?? 0) + (input.first?.has(it.code) ? 10 : 0)]),
+  );
   const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
   const kanaLabels = new Map(picked.filter((it) => kana.has(it.code)).map((it) => [it.code, kana.get(it.code)!.label]));
   const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, rand });

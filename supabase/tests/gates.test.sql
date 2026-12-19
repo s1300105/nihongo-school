@@ -1,7 +1,7 @@
 -- The tengu's gate: open once every place of the rank is done, scored and saved only by the server against a test
 -- it handed out, a pass moves the rank up once with a big reward, a fail closes the gate until a memory review.
 begin;
-select plan(19);
+select plan(20);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated, service_role;
@@ -43,6 +43,7 @@ select throws_ok($$ insert into public.gate_runs (student_id, rank, words, gramm
   '42501', null, 'nor write gate runs');
 select throws_ok($$ update public.students set level = 'n4' where id = auth.uid() $$, 'P0001', null, 'nor change their own rank');
 select is(public.gate_state('n5'), 'open', 'every place done: the gate is open');
+select throws_ok($$ select answers, keys from public.gate_tests $$, '42501', null, 'nor read the tests handed out (their answers)');
 
 -- The server saves.
 select tests.logout();

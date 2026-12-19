@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -180,6 +180,11 @@ export function JourneyMap({
   const kappaEl = useRef<HTMLDivElement>(null);
   const kappaFlip = useRef<HTMLDivElement>(null);
   const markerEls = useRef<(HTMLButtonElement | null)[]>([]);
+  // The place to go on to, when the one picked is done and that next place is off the screen: a button at the map's
+  // edge points the way (its name, and an arrow to its side).
+  const nextHint = useRef<HTMLButtonElement | null>(null);
+  const nextArrow = useRef<{ left: SVGSVGElement | null; right: SVGSVGElement | null }>({ left: null, right: null });
+  const nextIdx = useRef(-1);
   const exitEl = useRef<HTMLButtonElement>(null);
   const townEls = useRef<(HTMLDivElement | null)[]>([]);
   const goTo = useRef<(i: number) => void>(() => {});
@@ -273,6 +278,13 @@ export function JourneyMap({
   }, [regionId]);
 
   const stateOf = (i: number): State => (stops ? (stops[i]?.state ?? "soon") : i < done ? "done" : i === done ? "current" : "locked");
+  // The place to go on to once the one picked is done: the current one, else the first open one not yet done.
+  const nextPlace = (() => {
+    if (!region || stateOf(selected) !== "done") return -1;
+    const all = region.places.map((_, i) => i).filter((i) => i !== selected);
+    return all.find((i) => stateOf(i) === "current") ?? all.find((i) => stateOf(i) === "open") ?? -1;
+  })();
+  nextIdx.current = nextPlace;
 
   useEffect(() => {
     if (!region || !canvas.current || !wrap.current) return;
@@ -1055,6 +1067,24 @@ export function JourneyMap({
         el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
         el.style.visibility = q.behind ? "hidden" : "visible";
       });
+      const hint = nextHint.current;
+      if (hint) {
+        const ni = nextIdx.current;
+        const p = ni >= 0 && u === target && phase.kind === "map" ? placeAt[ni] : undefined;
+        const q = p ? screen(p) : undefined;
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        const off = !!q && (q.behind || q.x < 24 || q.x > w - 24 || q.y < 24 || q.y > h - 24);
+        hint.style.visibility = off ? "visible" : "hidden";
+        if (q && off) {
+          // Behind the camera, the projection is mirrored: its side is the other one.
+          const right = q.behind ? q.x < w / 2 : q.x > w / 2;
+          const y = THREE.MathUtils.clamp(q.behind ? h / 2 : q.y, h * 0.22, h * 0.6);
+          hint.style.transform = right ? `translate(${w - 12}px, ${y}px) translate(-100%, -50%)` : `translate(12px, ${y}px) translate(0, -50%)`;
+          if (nextArrow.current.left) nextArrow.current.left.style.display = right ? "none" : "";
+          if (nextArrow.current.right) nextArrow.current.right.style.display = right ? "" : "none";
+        }
+      }
       if (exitEl.current && exitAt) {
         const q = screen(exitAt);
         exitEl.current.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
@@ -1164,6 +1194,19 @@ export function JourneyMap({
           );
         })}
 
+        {region && nextPlace >= 0 && !journey ? (
+          <button
+            ref={nextHint}
+            type="button"
+            onClick={() => choose(nextPlace)}
+            style={{ visibility: "hidden" }}
+            className="absolute top-0 left-0 z-10 flex max-w-[60%] items-center gap-1.5 rounded-full border-2 border-white bg-xp px-3 py-2 text-sm font-black text-amber-950 shadow-lg"
+          >
+            <ArrowLeft ref={(el) => void (nextArrow.current.left = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
+            <span className="truncate">Next: {stops?.[nextPlace]?.name ?? region.places[nextPlace].name}</span>
+            <ArrowRight ref={(el) => void (nextArrow.current.right = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
+          </button>
+        ) : null}
         {region?.places.map((p, i) => {
           const state = stateOf(i);
           return (

@@ -2,7 +2,7 @@
   "これ": {"pos": "pronoun", "note": "A thing near me (the speaker). Stands alone: これは何ですか。", "related": ["それ", "あれ", "どれ", "この"]},
   "それ": {"pos": "pronoun", "note": "A thing near the person you are talking to.", "related": ["これ", "あれ", "どれ", "その"]},
   "あれ": {"pos": "pronoun", "note": "A thing far from both of us (speaker and listener).", "related": ["これ", "それ", "どれ", "あの"]},
-  "どれ": {"pos": "question word", "note": "\"Which one?\" — out of three or more things. To ask which one is yours, say どれが… or …はどれですか.", "related": ["これ", "それ", "あれ", "どの"]},
+  "どれ": {"pos": "question word", "note": "\"Which one?\" — out of three or more things. For example, パンはどれですか means \"Which one is the bread?\"", "related": ["これ", "それ", "あれ", "どの"]},
   "店": {"note": "A shop or restaurant. Read みせ on its own; in longer words it is often てん (店員, てんいん).", "related": ["八百屋", "店員"]},
   "物": {"note": "A (physical) thing. Often written in kana: もの. Often used after another word: 食べ物 (food, \"thing to eat\"), 飲み物 (drink), 買い物 (shopping).", "related": ["食べ物", "飲み物", "買い物"]},
   "パン": {"note": "Bread. From Portuguese pão. Count rolls and loaves with 一つ or 〜個, slices with 〜枚."},

@@ -353,7 +353,7 @@
      "label": "おはよう",
      "reading": "おはよう",
      "tier": "use",
-     "meaning": "Good morning",
+     "meaning": "good morning (to friends)",
      "pos": "interjection"
     },
     {
@@ -689,7 +689,7 @@
      "label": "ありがとう",
      "reading": "ありがとう",
      "tier": "use",
-     "meaning": "Thank you",
+     "meaning": "thanks",
      "pos": "interjection"
     },
     {

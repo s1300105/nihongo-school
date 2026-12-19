@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type GlossEntry, glossSegments, wordForms } from "./glossary";
+import { formsNotYet, type GlossEntry, glossSegments, wordForms } from "./glossary";
 
 const e = (label: string): GlossEntry => ({ code: label, label, reading: label, meaning: label });
 
@@ -36,5 +36,16 @@ describe("glossSegments", () => {
     expect(wordForms({ label: "高い", pos: "i-adjective" })[1][1]).toBe("高くないです");
     expect(wordForms({ label: "好き", pos: "な-adjective" })[1][1]).toBe("好きじゃないです");
     expect(wordForms({ label: "店", pos: "noun" })).toEqual([]);
+  });
+});
+
+describe("formsNotYet", () => {
+  it("leaves off the rows whose grammar is not taught yet, and none when nothing is said", () => {
+    const takai = { label: "高い", pos: "i-adjective" };
+    expect(formsNotYet(takai)).toEqual([]);
+    expect(formsNotYet(takai, new Set(["G31"]))).toEqual(["Is not", "Was"]);
+    expect(formsNotYet(takai, new Set(["G31", "G32", "G33"]))).toEqual([]);
+    expect(formsNotYet({ label: "飲む", pos: "verb", group: "u" }, new Set(["G17", "G18"]))).toEqual(["Did", "Didn't"]);
+    expect(formsNotYet({ label: "本", pos: "noun" }, new Set())).toEqual([]);
   });
 });

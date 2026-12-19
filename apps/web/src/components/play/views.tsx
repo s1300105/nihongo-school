@@ -40,7 +40,7 @@ function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text:
       type="button"
       onClick={() => speak(text, slow, voice, spoken)}
       aria-label={slow ? "Listen slowly" : "Listen"}
-      className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] transition hover:-translate-y-0.5 active:scale-95 ${big ? "size-24 rounded-[1.75rem]" : "size-11 rounded-2xl"}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_#2a3d27] ${big ? "size-24 rounded-full" : "size-11 rounded-full"}`}
     >
       {slow ? <Snail className={big ? "size-10" : "size-5"} aria-hidden /> : <Volume2 className={big ? "size-11" : "size-5"} aria-hidden />}
     </button>
@@ -60,15 +60,21 @@ export function HearIt({ text, voice, spoken }: { text: string; voice?: Voice; s
   );
 }
 
-const Title = ({ children }: { children: React.ReactNode }) => <h2 className="text-[22px] font-extrabold tracking-tight text-stone-800 sm:text-[26px]">{children}</h2>;
+const Title = ({ children }: { children: React.ReactNode }) => <h2 className="border-b-[1.5px] border-stone-200 pb-2 text-[21px] font-extrabold tracking-tight text-stone-700 sm:text-[24px]">{children}</h2>;
 
+/**
+ * An answer to pick, as a wooden tag (木札) hung in Kappa's notebook: picked, it is held up; right, it gets the
+ * vermilion stamp; wrong, an indigo ring.
+ */
 export function optionClass(state: "idle" | "picked" | "right" | "wrong") {
-  const base = "flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[17px] font-bold transition duration-150";
+  const base =
+    "relative flex w-full items-center gap-3 rounded-[6px_16px_16px_6px] py-3.5 pr-4 pl-9 text-left text-[17px] font-bold text-[#3b2d18] transition duration-150 " +
+    "before:absolute before:top-1/2 before:left-3 before:size-2.5 before:-translate-y-1/2 before:rounded-full before:bg-[#f4ecdb] before:ring-[1.5px] before:ring-[#9c7a44] before:content-['']";
   return {
-    idle: `${base} bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] ring-1 ring-stone-900/[0.07] hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.05),0_10px_22px_-10px_rgba(28,25,23,0.25)] active:scale-[0.99]`,
-    picked: `${base} bg-sky-50 text-sky-800 ring-2 ring-sky-400 shadow-[0_8px_20px_-10px_rgba(23,137,198,0.5)]`,
-    right: `${base} bg-emerald-50 text-emerald-800 ring-2 ring-emerald-400 shadow-[0_8px_20px_-10px_rgba(16,185,129,0.5)]`,
-    wrong: `${base} bg-rose-50 text-rose-700 ring-2 ring-rose-400 animate-shake`,
+    idle: `${base} bg-[#e9cf9e] shadow-[0_3px_0_#b89356] hover:-translate-y-px hover:shadow-[0_4px_0_#b89356] active:translate-y-0.5 active:shadow-[0_1px_0_#b89356]`,
+    picked: `${base} -translate-y-0.5 bg-[#f3dfb5] shadow-[0_5px_0_#b89356] ring-[2.5px] ring-[#3f5a3a]`,
+    right: `${base} nb-stamp bg-[#f3dfb5] shadow-[0_3px_0_#b89356] ring-[2.5px] ring-[#c8402a]`,
+    wrong: `${base} bg-[#e3dccb] text-[#2f4a6b] shadow-[0_3px_0_#b0a17f] ring-[2.5px] ring-[#2f4a6b] animate-shake`,
   }[state];
 }
 
@@ -103,8 +109,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
               }}
               className={optionClass(state)}
             >
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
-              <span className={ja ? "jp text-xl leading-snug" : ""}>{ja ? show(o) : o}</span>
+              <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? show(o) : o}</span>
             </button>
           </li>
         );
@@ -180,15 +185,17 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
           <span className="jp font-bold">{p.polite}</span>.
         </p>
       ) : null}
-      <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
-        <SpeakButton text={p.exampleJa} />
-        <div>
-          <p className="jp text-lg">
-            <Glossed text={p.exampleJa} />
-          </p>
-          <p className="font-semibold text-stone-500">{p.exampleEn}</p>
+      {p.exampleJa ? (
+        <div className="flex items-start gap-3 rounded-3xl p-4 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+          <SpeakButton text={p.exampleJa} />
+          <div>
+            <p className="jp text-lg">
+              <Glossed text={p.exampleJa} />
+            </p>
+            <p className="font-semibold text-stone-500">{p.exampleEn}</p>
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }
@@ -203,7 +210,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white ${l.side === "a" ? "bg-kappa" : "bg-violet-500"}`}>{l.name.slice(0, 2)}</span>
             <div
               onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
-              className={`max-w-[80%] cursor-pointer rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-gradient-to-b from-[#e9faf1] to-[#d9f5e6] ring-1 ring-emerald-600/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
+              className={`max-w-[80%] cursor-pointer rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-[#e6eddc] ring-1 ring-[#3f5a3a]/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
             >
               <span className="flex items-start gap-2">
                 <Glossed text={l.ja} className="jp block text-[17px]" />
@@ -939,7 +946,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
                 aria-label={shown ? c.text : `Card ${i + 1}`}
                 className={`relative size-full transition-transform duration-300 [transform-style:preserve-3d] ${shown ? "[transform:rotateY(180deg)]" : ""}`}
               >
-                <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#2bbf76] to-[#168049] text-2xl font-black text-white/70 shadow-[0_8px_18px_-10px_rgba(22,128,73,0.8)] [backface-visibility:hidden]">
+                <span className="absolute inset-0 flex items-center justify-center rounded-[8px_18px_18px_8px] bg-[#e9cf9e] text-2xl font-black text-[#9c7a44] shadow-[0_4px_0_#b89356] [backface-visibility:hidden]">
                   ?
                 </span>
                 <span
@@ -985,7 +992,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
           type="button"
           onClick={playAll}
           aria-label="Play the conversation"
-          className="flex size-16 shrink-0 items-center justify-center rounded-[1.4rem] bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] transition hover:-translate-y-0.5 active:scale-95"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5"
         >
           <PlayIcon className="ml-1 size-7" fill="currentColor" aria-hidden />
         </button>
@@ -1130,7 +1137,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
-              listening ? "animate-pulse bg-gradient-to-b from-[#fb6b85] to-[#e11d48] shadow-[0_0_0_10px_rgba(251,113,133,0.2)]" : "bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] shadow-[0_10px_24px_-8px_rgba(27,154,91,0.8)] hover:-translate-y-0.5"
+              listening ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10" aria-hidden />

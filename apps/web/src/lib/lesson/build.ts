@@ -10,7 +10,7 @@ export type Phrase = {
   expression: string;
   reading: string;
   meaning: string;
-  exampleJa: string;
+  exampleJa: string; // "" when no example can be read yet (a new word met before what its example uses)
   exampleEn: string;
   picture?: string;
   polite?: string; // a verb's polite form (買います for 買う): a verb is shown in its dictionary form, so the card says it

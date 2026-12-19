@@ -85,16 +85,16 @@ export function RewardScreens({
   const last = i === screens.length - 1;
   const next = last ? (
     onContinue ? (
-      <button type="button" onClick={onContinue} className={`${btn.green} w-full sm:w-72`} autoFocus>
+      <button type="button" onClick={onContinue} className={`${btn.cover} w-full sm:w-72`} autoFocus>
         Continue
       </button>
     ) : (
-      <Link href={exitHref} className={`${btn.green} w-full sm:w-72`}>
+      <Link href={exitHref} className={`${btn.cover} w-full sm:w-72`}>
         Continue
       </Link>
     )
   ) : (
-    <button type="button" onClick={() => setI(i + 1)} className={`${btn.green} w-full sm:w-72`} autoFocus>
+    <button type="button" onClick={() => setI(i + 1)} className={`${btn.cover} w-full sm:w-72`} autoFocus>
       Continue
     </button>
   );

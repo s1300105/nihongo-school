@@ -79,8 +79,10 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   });
   // Words to tap for an explanation: this place's and the recent places' words.
   const seenMap = new Map((seen ?? []).map((x) => [x.code, x.seen]));
-  const glossary = glossaryOf([...earlier, { seq: place.seq, content: here.content as BuiltPlace }], place.rank, seenMap);
   const hereContent = here.content as BuiltPlace;
+  // (a word's card leaves off forms whose grammar is not taught by this lesson: 高くないです before G32)
+  const grammar = new Set([...(before ?? []).map((b) => b.code), ...hereContent.grammar.filter((g) => lesson === 3 || g.lesson <= lesson).map((g) => g.code)]);
+  const glossary = glossaryOf([...earlier, { seq: place.seq, content: hereContent }], place.rank, seenMap, grammar);
   const gate = scriptGate(earlier, { seq: place.seq, content: hereContent }, lesson, glossary);
   return { place, plays, glossary, gate, call: hereContent.call, meet: hereContent.meet, ...built };
 }

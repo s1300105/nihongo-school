@@ -1,7 +1,7 @@
 {
   "region": "n5",
   "town": "pass",
-  "comment": "Tengu's Pass, the eighth and last town of N5, in early summer in the mountains, when the azaleas are out on the slopes: in from Hot Spring Town (left) to the village at the foot of the pass with its terraced fields and its rest hut, past the waterfall and the little mountain shrine by its pool, then up and up: the switchbacks climb from terrace to terrace under the cliffs, through the old cedars with their straw ropes and the jizo on the stone steps, past the great halfway stone, into the cloud where the weather turns, up the azalea slopes to Tengu's painted map and Tengu's camp with its curtains and banners, and over the summit under the great torii, above a sea of cloud, to the Spring Barrier beyond (behind). Map coordinates in metres: x left to right, z towards the viewer, y up. The ground is shaped by tools/world/towns/pass_town.py (terraces between cliffs, each climbed at a hairpin; the road benched into the slope). Places are put on the road nearest their `at`; the exit is past the summit.",
+  "comment": "Tengu's Pass, the eighth and last town of N5, in early summer in the mountains, when the azaleas are out on the slopes: in from Hot Spring Town (left) to the village at the foot of the pass with its terraced fields and its rest hut, past the waterfall and the little mountain shrine by its pool, then up and up: the switchbacks climb from terrace to terrace under the cliffs, through the old cedars with their straw ropes and the jizo on the stone steps, past the great halfway stone, into the cloud where the weather turns, up the azalea slopes to Tengu's painted map and Tengu's camp with its curtains and banners, and over the summit under the great torii, above a sea of cloud, to the Spring Gate beyond (behind). Map coordinates in metres: x left to right, z towards the viewer, y up. The ground is shaped by tools/world/towns/pass_town.py (terraces between cliffs, each climbed at a hairpin; the road benched into the slope). Places are put on the road nearest their `at`; the exit is past the summit.",
   "title": {"name": "Tengu's Pass", "number": 8, "of": 8},
   "dress": "pass_town",
   "size": [160, 124],
@@ -36,7 +36,7 @@
     {"town": "summit", "name": "Tengu's camp", "at": [40, -29]},
     {"town": "summit", "name": "Summit", "at": [19, -49.3]}
   ],
-  "exit": {"name": "To the Spring Barrier", "next": "The Spring Barrier", "at": [8.6, -57.5]},
+  "exit": {"name": "To the Spring Gate", "next": "The Spring Gate", "at": [8.6, -57.5]},
   "mood": {"sky": "#b9d4f2", "fog": "#d2e2f3", "fogNear": 60, "fogFar": 170, "sun": "#fffaf0", "sunIntensity": 3.1, "hemiSky": "#e6f0ff", "hemiGround": "#a8a088", "hemiIntensity": 0.95, "exposure": 1.03, "tint": [0.96, 1.0, 1.06], "saturation": 1.06, "bloom": 0.15, "night": 0},
   "zones": [
     {"id": "foot", "at": [-44, 42], "r": 30, "ground": ["#93bd62", "#82ad56"], "road": "#b5a684", "grass": "grass_lush", "flowers": 0.08, "flower_kinds": ["flower_yellow", "clover", "flower_violet"], "effect": "butterflies", "effectAt": [-40, 48], "effectR": 14, "mood": {"sky": "#c7ddf3", "fog": "#dae6ef", "fogNear": 60.0, "fogFar": 166.0, "sun": "#fff6e5", "sunIntensity": 2.98, "hemiSky": "#ebf2f8", "hemiGround": "#999c78", "hemiIntensity": 0.982, "exposure": 1.042, "tint": [0.976, 1.0, 1.036], "saturation": 1.084, "bloom": 0.17, "night": 0.0}},

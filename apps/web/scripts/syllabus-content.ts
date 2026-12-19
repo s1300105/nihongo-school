@@ -6,6 +6,7 @@
  *   pnpm exec tsx scripts/syllabus-content.ts 2-1 2-2         # check some
  *   pnpm exec tsx scripts/syllabus-content.ts --sql > /tmp/content.sql
  *   pnpm exec tsx scripts/syllabus-content.ts --json > /tmp/content.json   # [{ town, place, content }]
+ *   pnpm exec tsx scripts/syllabus-content.ts --warnings      # also what falls short of the aims (not errors yet)
  */
 import { buildPlace, meaningClashes, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -14,6 +15,7 @@ const RANK = "n5";
 const args = process.argv.slice(2);
 const sql = args.includes("--sql");
 const json = args.includes("--json");
+const showWarnings = args.includes("--warnings");
 const only = new Set(args.filter((a) => /^\d+-\d+$/.test(a)));
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
@@ -25,6 +27,7 @@ async function main() {
   const { notes, grammarNotes, explanations } = notesFor(RANK);
   const out: { town: number; place: number; built: BuiltPlace }[] = [];
   let bad = 0;
+  const warned: string[] = [];
   for (const [town, number, file] of placeFiles(RANK)) {
     if (only.size && !only.has(`${town}-${number}`)) continue;
     const place = places.find((p) => p.town === town && p.number === number);
@@ -33,7 +36,8 @@ async function main() {
       bad++;
       continue;
     }
-    const { errors, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
+    const { errors, warnings, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
+    if (showWarnings) warned.push(...warnings);
     if (errors.length) {
       bad++;
       console.error(errors.join("\n"));
@@ -49,6 +53,7 @@ async function main() {
       bad++;
     }
   }
+  if (showWarnings) console.error(warned.length ? `\n警告（目安に届かない。まだエラーではない）${warned.length} 件:\n${warned.join("\n")}` : "警告なし");
   if (bad) {
     console.error(`${bad} place(s) have problems`);
     process.exit(1);

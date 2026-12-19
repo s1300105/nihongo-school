@@ -57,7 +57,9 @@
     ["手紙は封筒の中です。", "The letter is in the envelope."],
     ["はがきをポストに入れました。", "I put the postcard in the mailbox."],
     ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
-    ["毎晩、ラジオを聞きます。", "I listen to the radio every night."]
+    ["毎晩、ラジオを聞きます。", "I listen to the radio every night."],
+    ["郵便局で切手を三枚買いました。", "I bought three stamps at the post office."],
+    ["あのポストに手紙を入れましょう。", "Let's put the letter in that mailbox over there."]
   ],
   "dialogue": [
     ["kappa", "誰にはがきを書きますか。", "Who are you writing postcards to?"],

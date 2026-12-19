@@ -47,7 +47,8 @@
     ["これは誰の店ですか。", "Whose shop is this?"],
     ["あれは日本の店じゃないです。", "That over there isn't a Japanese shop."],
     ["店の名前は何ですか。", "What is the shop's name?"],
-    ["これは友達の水です。", "This is my friend's water."]
+    ["これは友達の水です。", "This is my friend's water."],
+    ["これはかっぱさんの物ですか。", "Is this Kappa's?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

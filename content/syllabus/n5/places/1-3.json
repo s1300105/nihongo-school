@@ -44,7 +44,10 @@
     ["私の名前はきつねです。", "My name is Kitsune.", ["名前はきつねです。"]],
     ["たぬきさんの名前ですか。", "Is it Tanuki's name?"],
     ["いいえ、私の名前です。", "No, it's my name."],
-    ["はい、きつねさんの名前です。", "Yes, it's Kitsune's name."]
+    ["はい、きつねさんの名前です。", "Yes, it's Kitsune's name."],
+    ["おはよう、かっぱさん。", "Morning, Kappa."],
+    ["きつねさん、さようなら。", "Goodbye, Kitsune."],
+    ["たぬきさん、おやすみなさい。", "Good night, Tanuki."]
   ],
   "dialogue": [
     ["you", "おはようございます、かっぱさん。", "Good morning, Kappa."],

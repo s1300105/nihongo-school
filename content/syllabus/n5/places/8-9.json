@@ -66,7 +66,10 @@
     ["五分だけ休みましょう。", "Let's rest for just five minutes."],
     ["テストは一時間だけです。", "The test is only an hour long."],
     ["お酒は一本だけです。", "There's only one bottle of sake."],
-    ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."]
+    ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."],
+    ["どなたの傘ですか。", "Whose umbrella is it?"],
+    ["ありがとうございます。でも、もう結構です。", "Thank you, but I've had enough."],
+    ["ほかに何かありますか。", "Is there anything else?"]
   ],
   "dialogue": [
     ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],
@@ -117,7 +120,7 @@
       ["tengu", "旅行は、どこから始まった？", "Where did your journey start?"],
       ["you", "かっぱさんの村から始まりました。", "Say it started at Kappa's village.", ["かっぱさんの村からです。"], ["かっぱさんの村で終わりました。", "温泉の町から始まりました。"]],
       ["tengu", "旅行は、どうだった？", "How was the journey?"],
-      ["you", "楽しかったです。買い物をしたり、祭りを見たりしました。", "Say it was fun: you shopped, saw festivals and so on.", ["買い物をしたり、祭りを見たりしました。"], ["楽しかったです。買い物をしたり、祭りを見たりします。", "つまらなかったです。買い物だけしました。"]],
+      ["you", "楽しかったです。買い物をしたり、祭りを見たりしました。", "Say it was fun: you shopped, saw festivals and so on.", ["買い物をしたり、祭りを見たりしました。楽しかったです。"], ["楽しかったです。買い物をしたり、祭りを見たりします。", "つまらなかったです。買い物だけしました。"]],
       ["tengu", "日本語はどうだ？", "And how is your Japanese?"],
       ["you", "少し上手になりました。", "Say it has got a little better.", ["上手になりました。"], ["少し下手になりました。", "少し上手になります。"]],
       ["tengu", "テストは九時から、上の門でやる。自分でやるんだ。", "The test is at the gate at the top, from 9:00. You do it by yourself."],

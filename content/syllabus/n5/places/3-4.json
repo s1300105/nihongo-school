@@ -65,7 +65,7 @@
   ],
   "questions": [
     ["Which day is there no train?", "Wednesday", "Thursday", "Monday"],
-    ["What time will they go on Thursday?", "11:00 a.m.", "9:00 a.m.", "8:30 a.m."],
+    ["What time does Kappa say you'll leave on Thursday?", "11:00 a.m.", "9:00 a.m.", "8:30 a.m."],
     ["Who will come at 8:30?", "Tanuki", "Kappa", "Kitsune"]
   ],
   "homework": [
@@ -89,7 +89,7 @@
     ]},
     {"title": "Home at 5:00 on Friday", "lines": [
       ["金曜日の午後は駅に行きます。", "On Friday afternoon I'll go to the station."],
-      ["駅から村まで一時間かかります。", "It takes an hour from the station to the village."],
+      ["駅から村まで一時間かかります。", "It takes an hour to get from the station to the village."],
       ["[五時]に駅から帰ります。", "四時", "四時半", "I'll head home from the station at 4:00.", "The title says Kappa is home at 5:00, and the way takes an hour, so he leaves at 四時 (4:00)."],
       ["六時にご飯を食べます。", "I have a meal at 6:00."]
     ]}

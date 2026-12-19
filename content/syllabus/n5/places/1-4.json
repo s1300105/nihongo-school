@@ -44,16 +44,17 @@
     ["私は日本の人じゃないです。", "I'm not a person from Japan.", ["私は日本人じゃないです。"]],
     ["日本人ですか。", "Are you Japanese?"],
     ["いいえ、日本人じゃないです。", "No, I'm not Japanese."],
-    ["先生はきつねさんです。", "The teacher is Kitsune."]
+    ["先生はきつねさんです。", "The teacher is Kitsune."],
+    ["たぬきさんの国は日本ですか。", "Is Tanuki from Japan?"]
   ],
   "dialogue": [
-    ["kappa", "はじめまして。私はかっぱです。", "Nice to meet you. I'm Kappa."],
-    ["you", "はじめまして。私は学生です。", "Nice to meet you. I'm a student."],
+    ["kappa", "こんにちは。学生ですか。", "Hello. Are you a student?"],
+    ["you", "はい、学生です。", "Yes, I'm a student."],
     ["kappa", "日本人ですか。", "Are you Japanese?"],
     ["you", "いいえ、日本人じゃないです。かっぱさんは先生ですか。", "No, I'm not Japanese. Kappa, are you a teacher?"],
     ["kappa", "いいえ、先生じゃないです。先生はきつねさんです。", "No, I'm not a teacher. The teacher is Kitsune."],
-    ["kitsune", "はじめまして。私はきつねです。", "Nice to meet you. I'm Kitsune."],
-    ["you", "はじめまして。よろしくおねがいします、先生。", "Nice to meet you. Please treat me well, teacher."]
+    ["kitsune", "こんにちは。", "Hello."],
+    ["you", "こんにちは、先生。よろしくおねがいします。", "Hello, teacher. Please treat me well."]
   ],
   "questions": [
     ["What do you tell Kappa you are?", "A student", "A teacher", "Japanese"],

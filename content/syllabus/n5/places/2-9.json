@@ -42,8 +42,10 @@
     ["かっぱさんは何を買いますか。", "What will Kappa buy?"],
     ["おいしいパンを買います。", "I buy delicious bread."],
     ["お茶とお菓子を買います。", "I buy green tea and sweets."],
-    ["八百屋は野菜を売ります。", "The greengrocer sells vegetables."],
-    ["八百屋は果物も売ります。", "The greengrocer sells fruit too."],
+    ["この野菜を売ります。", "I'll sell these vegetables."],
+    ["この果物も売ります。", "I'll sell this fruit too."],
+    ["八百屋のりんごを買います。", "I'll buy apples at the greengrocer's."],
+    ["あれはたぬきさんの八百屋です。", "That over there is Tanuki's greengrocer's."],
     ["この箱を売ります。百円です。", "I'll sell this box. It's 100 yen."],
     ["その財布を売りますか。", "Will you sell that wallet?"],
     ["買い物が好きです。", "I like shopping."],
@@ -82,7 +84,7 @@
   "homework": [
     ["お茶を[食べます]。", "飲みます", "売ります", "I drink green tea.", "pair: 飲みます / 食べます"],
     ["私はりんご[が]買います。", "を", "の", "I buy apples.", "pair: を / が:like"],
-    ["八百屋は野菜を[買います]。", "売ります", "食べます", "The greengrocer sells vegetables.", "pair: 売ります / 買います"]
+    ["この野菜を[買います]。", "売ります", "食べます", "I'll sell these vegetables.", "pair: 売ります / 買います"]
   ],
   "call": {
     "from": "tanuki",
@@ -108,7 +110,7 @@
     ["I drink milk.", "牛乳を[買います]。", "飲みます", "食べます", "The teacher wrote “drink”, so it is 飲みます; 買います means buy."],
     ["What will you buy?", "何を[食べます]か。", "買います", "売ります", "The teacher wrote “buy”, so it is 買います; 食べます means eat."],
     ["Where is my wallet?", "[お金]はどこですか。", "財布", "八百屋", "The teacher wrote “wallet”, so it is 財布; お金 is money."],
-    ["The greengrocer sells fruit too.", "八百屋は果物[を]売ります。", "も", "が", "The teacher wrote “fruit too”, so it is 果物も; も takes the place of を."]
+    ["I'll sell this fruit too.", "この果物[を]売ります。", "も", "が", "The teacher wrote “fruit too”, so it is 果物も; も takes the place of を."]
   ],
   "essay": [
     {"title": "Kappa buys three apples", "lines": [

@@ -62,7 +62,12 @@
     ["その店は有名じゃないです。", "That shop isn't famous."],
     ["昨日は元気じゃなかったです。", "I wasn't well yesterday."],
     ["有名な祭りですよ。一緒に来ませんか。", "It's a famous festival, you know. Won't you come with us?"],
-    ["祭りはきれいですよ。一緒に行きましょう。", "The festival is beautiful, you know. Let's go together."]
+    ["祭りはきれいですよ。一緒に行きましょう。", "The festival is beautiful, you know. Let's go together."],
+    ["この辞書は便利ですよ。", "This dictionary is useful, you know."],
+    ["友達は大切です。", "Friends are important."],
+    ["いろいろな花が咲きました。", "All kinds of flowers bloomed."],
+    ["立派な学校ですね。", "It's a fine school, isn't it?"],
+    ["この橋は丈夫ですか。", "Is this bridge sturdy?"]
   ],
   "dialogue": [
     ["kappa", "祭りの道は静かですね。", "The festival street is quiet, isn't it?"],

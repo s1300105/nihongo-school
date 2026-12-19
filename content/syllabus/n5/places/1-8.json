@@ -35,7 +35,10 @@
     ["大使館の人ですか。", "Are you from the embassy?"],
     ["いいえ、大使館の人じゃないです。", "No, I'm not from the embassy."],
     ["友達は大使館の人じゃないです。", "My friend isn't from the embassy."],
-    ["かっぱさんの友達はたぬきさんです。", "Kappa's friend is Tanuki."]
+    ["かっぱさんの友達はたぬきさんです。", "Kappa's friend is Tanuki."],
+    ["きつねさんも外国人ですか。", "Is Kitsune a foreigner too?"],
+    ["私の友達は十歳です。", "My friend is ten years old."],
+    ["友達はいくつですか。", "How old is your friend?"]
   ],
   "dialogue": [
     ["you", "かっぱさんはいくつですか。", "How old are you, Kappa?"],

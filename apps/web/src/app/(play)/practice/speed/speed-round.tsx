@@ -7,7 +7,7 @@ import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { RewardScreens } from "@/components/play/reward";
 import { Glossed } from "@/components/word-card";
-import { play, preloadSounds, speak } from "@/components/play/sound";
+import { play, preloadSounds, SOUNDS, speak } from "@/components/play/sound";
 import type { Reward } from "@/lib/game";
 import { SPEED_SECONDS, type SpeedQuestion } from "@/lib/lesson/speed";
 
@@ -36,7 +36,7 @@ export function SpeedRound({
   const [error, setError] = useState<string | null>(null);
   const ends = useRef(0);
 
-  useEffect(() => preloadSounds(), []);
+  useEffect(() => preloadSounds(SOUNDS.speed), []);
 
   const save = useCallback(async () => {
     if (!finish) return;

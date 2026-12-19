@@ -13,7 +13,7 @@ import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
-import { play, preloadSounds, setSound, soundOn, stopSpeaking } from "./sound";
+import { play, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   AskerContext,
@@ -112,7 +112,8 @@ function Play({
 
   useEffect(() => {
     setSoundState(soundOn());
-    preloadSounds();
+    const homework = exercises.some((e) => e.kind === "fix" || e.kind === "mark");
+    preloadSounds(homework ? [...SOUNDS.lesson, ...SOUNDS.homework] : SOUNDS.lesson);
   }, []);
 
   // After "Can't listen now", the rest of the lesson asks nothing by ear: what can be read is shown as text

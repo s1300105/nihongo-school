@@ -1,0 +1,284 @@
+# N4 syllabus: towns and places, in order (案。計画の content-4). Towns and guests: docs/世界観.md 4.5.
+# == town number | map | English name | 日本語名 | guest | 町のテーマ
+# -- place number | English scene | 場面（日本語） | can-do (English)
+# use:     words taught to be used (written form as in vocab.csv; written:reading when two rows share it)
+# know:    words taught to be understood
+# grammar: grammar ids from grammar.csv (N5 grammar is all taught before)
+# Checked by tools/syllabus/check_n4.py. A scripted phone call follows every third place of a town.
+
+== 1 | n4-harbor | Harbor Town | 港の倉庫街 | 一反木綿（配達屋） | 荷物の配達、あげる・くれる・もらう、お礼
+-- 1 | The pier | 桟橋で一反木綿に会う | Meet someone new and say what they are called
+use: 港 久しぶり 紹介 あいさつ うん 珍しい 海岸
+know: 君 〜君
+grammar: G154
+-- 2 | The warehouse | 倉庫で荷物を数える | Say who gave what to whom
+use: 贈り物 プレゼント もらう くれる 品物 送る 届ける
+know: 貿易 輸出 輸入
+grammar: G117
+-- 3 | The sail loft | 帆布の店で布を選ぶ | Say what you want in plain speech
+use: 包む 糸 木綿 絹 選ぶ 柔らかい 堅い 細かい 工場
+grammar: G161
+-- 4 | The cart road | 荷車で配りに行く | Say what you will do for someone
+use: 運ぶ 手伝う 急ぐ 途中 住所 探す 間違える 運転 運転手
+know: 交通
+grammar: G118
+-- 5 | The fish shed | 漁師の小屋で受け取る | Say what someone did for you
+use: くださる いただく 差し上げる 釣る 米 味噌 漬ける
+grammar: G119
+-- 6 | The harbor office | 港の受付で頼む | Say what you had someone do
+use: 受付 連絡 知らせる 返事 用事 しばらく 留守 込む
+know: 事務所 会議 会議室 社長
+grammar: G120
+-- 7 | The sailing ship | 帆船で荷物を取り替える | Thank someone for what they did
+use: お礼 取り替える 見つかる 見つける 忘れ物 拾う 落とす スーツケース 消しゴム
+grammar: G121
+-- 8 | The warehouse clock | 倉庫の時計の下で | Say by when something must be done
+use: 間に合う 遅れる そろそろ もうすぐ さっき 今度 最後 最初 出発
+know: 空港 飛行場
+grammar: G110
+-- 9 | The pier at noon | 昼の桟橋で伝言を伝える | Pass on a message
+use: 伝える 喜ぶ うれしい 安心 お土産 迎える 帰り 戻る
+know: 新聞社
+grammar: G168
+
+== 2 | n4-beach | Beach Teahouse | 浜の茶屋 | 唐傘おばけ（茶屋の日がさ） | うわさ、経験、様子、比べる
+-- 1 | The sandy beach | 砂浜で唐傘おばけに会う | Say what you can see and hear
+use: 砂 見える 聞こえる 音 空気 景色 遠く
+grammar: G113
+-- 2 | The teahouse | よしず張りの茶屋で注文する | Say how food looks
+use: 味 うまい 苦い におい ケーキ サンドイッチ サラダ ジャム ステーキ
+grammar: G147
+-- 3 | The shaved-ice flag | かき氷の旗の下でうわさを聞く | Pass on what you heard
+use: 嘘 驚く びっくり すごい ずいぶん 非常に 最近 このごろ
+know: 放送 アナウンサー
+grammar: G148
+-- 4 | The pine grove | 松林で人を見かける | Say what something seems to be
+use: 林 森 草 枝 葉 虫 小鳥 毛 石
+grammar: G149
+-- 5 | The shell beach | 貝がらの浜 | Say what something is like
+use: 形 光る 光 美しい 似る 鏡 比べる すばらしい
+grammar: G150
+-- 6 | The swimming place | 浮き輪で泳ぐ所 | Give two or three reasons
+use: 水泳 泳ぎ方 浅い 深い 危険 安全 怖い テニス
+grammar: G143
+-- 7 | The lookout hut | 浜の見張り小屋 | Give advice
+use: 注意 熱 具合 気分 眠い 怪我 しっかり 喉 血
+know: 注射 医学 アルコール
+grammar: G101
+-- 8 | The teahouse bench | 茶屋の縁台で確かめる | Ask whether something happened
+use: 確か 調べる 正しい 意見 反対 喧嘩 けれど
+know: 原因 関係
+grammar: G155
+-- 9 | The beach at evening | 夕方の浜で仲直り | Ask who did what, inside a sentence
+use: 思い出す 答 説明 訳 笑う 気持ち
+know: 理由
+grammar: G156
+
+== 3 | n4-mansion | Old Mansion Lane | 古い屋敷町 | 座敷わらし | 迷う、決める、予定、家の中
+-- 1 | The wet stone lane | 夕立のあとの石畳 | Suggest doing something in plain speech
+use: 坂 滑る ぬれる 乾く 止む 降り出す
+grammar: G102
+-- 2 | The mansion gate | 屋敷の門で座敷わらしに会う | Say what you are thinking of doing
+use: 引っ越す 移る 考える 思う 寂しい 田舎 近所 お宅 別れる
+know: 下宿
+grammar: G103
+-- 3 | The storehouse | 蔵で古い物を片付ける | Say what changes and what you change
+use: 片付ける 壊す 壊れる 割れる 倒れる 汚れる 捨てる ごみ
+grammar: G128
+-- 4 | The tatami room | 畳の部屋 | Say what has been put there and stays
+use: 畳 押し入れ 布団 棚 引き出し 飾る 人形 間
+know: 暖房 冷房
+grammar: G126
+-- 5 | The veranda | 縁側で話す | Say how something is after a change
+use: 付く 落ちる 折れる 折る 変わる 変える 残る
+grammar: G129
+-- 6 | The garden | 打ち水をする庭 | Say what you do when something happens
+use: 冷える 湯 沸かす 沸く 空く 植える 育てる 止める 始める
+know: 水道 ガス
+grammar: G107
+-- 7 | The family room | 家族の写真の部屋 | Say what happened while something else went on
+use: 昔 親 子 あかちゃん 生きる 亡くなる 写す
+know: 祖父 祖母 夫 妻 息子 娘 家内
+grammar: G109
+-- 8 | The mosquito net | 蚊帳の部屋で決める | Say what you decided
+use: 決める 決まる 相談 将来 計画 予定 やめる 続ける 続く
+know: 卒業 入学
+grammar: G105
+-- 9 | The mansion at night | 夜の屋敷で予定を話す | Say what is planned and what has been decided
+use: 約束 さ来週 さ来月 今夜 これから 自由 済む 用
+know: 時代 以内
+grammar: G104 G106
+
+== 4 | n4-cape | Lighthouse Cape | 灯台の岬 | アマビエ（灯台守） | 嵐、もしも、前もっての準備
+-- 1 | The cape road | 岬の道でアマビエに会う | Say what might happen
+use: 雲 天気予報 暮れる 月 揺れる 季節
+know: 台風 地震
+grammar: G145
+-- 2 | The lighthouse | 石の灯台 | Say what to do beforehand
+use: 準備 用意 支度 必要 足りる 十分
+know: 電灯
+grammar: G125
+-- 3 | The fishing village | 岬の漁村 | Say what you will do if something happens
+use: 逃げる 火 もし 増える 心 なくなる 一杯
+know: 火事 場合 事故
+grammar: G130
+-- 4 | The net-drying yard | 網干し場 | Say "if" with ば
+use: 力 投げる 打つ 下げる 上がる 下がる 立てる
+know: 割合 以下
+grammar: G131
+-- 5 | The boat shed | 舟小屋で道具を直す | Say what always happens when you do something
+use: 道具 直す 直る 故障 鳴る ベル 動く
+know: 技術 工業
+grammar: G132
+-- 6 | The lookout | 見張り台 | Say "if that's so"
+use: 両方 別 または 代わり 都合 無理 だめ
+know: 承知
+grammar: G133
+-- 7 | The cape shrine | 岬の祠で祈る | Say "even if"
+use: 祈る 心配 決して きっと 必ず 大事
+know: 教会
+grammar: G134
+-- 8 | The storm shelter | 嵐の前の小屋 | Say what you must do
+use: 壁 ガラス カーテン 終わり ひどい 点 回る
+know: 規則
+grammar: G140
+-- 9 | After the storm | 嵐のあとの岬 | Say what you don't have to do
+use: とうとう やっと すっかり 残念 だいぶ
+grammar: G139
+
+== 5 | n4-island | Island Village | みかんの島 | 人魚 | 島を歩く、やってみる、できる、道案内
+-- 1 | The ferry | 渡し舟で島へ | Try doing something
+use: 島 向かう 進む 乗り換える 乗り物 急行 特急
+know: オートバイ 汽車
+grammar: G124
+-- 2 | The little port | 島の港で人魚に会う | Say what you can and can't do
+use: 慣れる できるだけ なるべく 背中 腕 指 首
+know: 僕 彼ら
+grammar: G111
+-- 3 | The stone steps | 石段の坂道 | Say what is easy or hard to do
+use: 急 踏む 通る 隅 真ん中 周り
+know: 駐車場 ビル エスカレーター
+grammar: G152
+-- 4 | The tangerine terraces | 段々畑のみかん | Do two things at once
+use: ぶどう 日 昼間 生活 運動 合う 簡単
+grammar: G108
+-- 5 | The crossroads | 島の辻で道を聞く | Explain how to do something and how to get there
+use: 案内 場所 線 表 裏 二階建て 屋上
+know: 地理 市 市民 人口
+grammar: G153
+-- 6 | The island school | 島の小学校 | Say what you have come to be able to do
+use: 小学校 中学校 高校 高校生 大学生 先輩 字 漫画
+know: 校長 講堂 試験 予習 復習 教育
+grammar: G114
+-- 7 | The island shop | 島の店 | Say what you can do with ことができる
+use: 売り場 ねだん 払う おつり 倍 足す 億
+know: レジ
+grammar: G112
+-- 8 | The hilltop | 見晴らしの丘 | Say what you make a point of doing
+use: 習慣 たいてい たまに だいたい 普通 太る 痩せる
+know: 数学 科学
+grammar: G115
+-- 9 | The port at dusk | 夕方の港 | Say how you make something
+use: 変 塗る はっきり 文化 歴史 建てる
+know: 戦争
+grammar: G116
+
+== 6 | n4-festival | Summer Festival | 夏祭りの城下町 | 鬼（太鼓の打ち手） | 祭り、頼む、させる
+-- 1 | The castle gate | 城の門で鬼に会う | Say what you want someone to do
+use: お祭り 踊り 踊る 会場 集まる 集める 盛ん
+know: 西洋 国際
+grammar: G123
+-- 2 | The drum tower | 太鼓の櫓 | Ask very politely
+use: 一生懸命 ねっしん 恥ずかしい 遠慮 試合 勝つ 負ける
+grammar: G122
+-- 3 | The float street | 山車の通り | Say who makes or lets whom do something
+use: 連れる 騒ぐ 叱る 怒る いじめる 泣く
+know: 社会
+grammar: G163
+-- 4 | The goldfish stall | 金魚すくいの屋台 | Tell someone what to do
+use: 捕まえる 触る 噛む 競争 おもちゃ
+grammar: G142
+-- 5 | The bon dance ring | 盆踊りの輪 | Say what someone else seems to want or feel
+use: 楽しむ 楽しみ 遊び 悲しい 趣味 興味 ピアノ コンサート
+grammar: G151
+-- 6 | The fan shop | うちわの店 | Do one thing without doing another
+use: 格好 着物 下着 サンダル スーツ 手袋 指輪 髪
+know: アクセサリー ハンドバッグ
+grammar: G141
+-- 7 | The canal | 城下の水路 | Say "only" and "not at all"
+use: 一度 ほとんど 全然 ちっとも それほど そんなに ほど
+know: スクリーン
+grammar: G158
+-- 8 | The food stalls | 祭りの屋台 | Say "as many as"
+use: 食料品 もちろん ぜひ 招待 お祝い
+know: 出席
+grammar: G159
+-- 9 | Festival night | 宵宮の夜 | Talk about the festival
+use: 花見 番組 展覧会 美術館 どんどん 特別 柔道
+
+== 7 | n4-post | Post Town | 猫又の宿場町 | 猫又（旅籠の女将） | 宿、手違い、謝る、敬語の入口
+-- 1 | The highway | 街道の並木 | Say why you are traveling
+use: 訪ねる 寄る 泊まる 見物 ため お見舞い 入院 退院 治る
+grammar: G167
+-- 2 | The inn entrance | 旅籠ののれんで猫又に会う | Book a room
+use: 旅館 予約 客 席 よろしい 親切 世話 かまう
+know: 御主人 お嬢さん
+know: チェック
+-- 3 | The mix-up | 部屋が足りない | Say sorry for what you did
+use: 謝る 失敗 じゃま 適当
+grammar: G164
+-- 4 | The courier yard | 問屋場 | Say what was done to you
+use: 盗む ほめる 起こす お金持ち 金持ち 彼 彼女
+know: 泥棒 警察 法律 政治
+grammar: G162
+-- 5 | The inn kitchen | 旅籠の台所で料理を焼きすぎる | Say what you finished or ended up doing
+use: 焼く 焼ける 食事 ごちそう
+know: アルバイト パート
+grammar: G127
+-- 6 | The lantern hall | 予約したのに部屋がない | Say "even though"
+use: 不便 複雑 仕方 丁寧
+know: 公務員
+grammar: G144
+-- 7 | The headquarters inn | 本陣で客を迎える | Speak humbly about yourself
+use: 女性 男性 厳しい まじめ
+know: 参る 申す 申し上げる 伺う 拝見 いたす
+grammar: G166
+-- 8 | The guest room | 本陣の客間 | Understand respectful speech
+use: 優しい ちゃん 会話
+know: いらっしゃる おっしゃる 召し上がる ごらんになる なさる おいでになる ご存じ
+grammar: G165
+-- 9 | The starry night | 星空の宿場で、会った客を振り返る | Talk about the guests you met and what they do
+use: 星 気 こと 動物園 とこや 歯医者 ひげ
+
+== 8 | n4-dream | Dream Pass | 獏の峠 | 獏 | 思い出、経験、後悔、旅のまとめ
+-- 1 | The pass teahouse | 峠の茶屋で獏に会う | Suggest what someone could do
+use: 夢 眠る 寝坊 おかしい
+grammar: G135
+-- 2 | The signpost | 石の道しるべ | Say what should be so
+use: 以上 以外 こう そんな あんな ああ 湖
+know: 経済 産業 生産
+grammar: G146
+-- 3 | The pampas grass | すすきの原 | Say what you wish you had done
+use: 機会 行う 受ける 過ぎる
+know: 経験 研究 研究室
+grammar: G136
+-- 4 | The memories | 旅と仕事の思い出 | Say you are glad something happened
+use: おかげ 役に立つ 利用 このあいだ
+know: パソコン コンピュータ ソフト 課長 部長
+grammar: G137
+-- 5 | The diary | 旅の日記 | Talk about doing things as a noun
+use: 日記 小説 辞典 引き出す
+know: 翻訳 リポート テキスト 文法 発音 文学 講義
+grammar: G157
+-- 6 | The evening bell | 夕暮れの鐘で、ふるさとの暮らしを話す | Say how often you do things at home
+use: 通う 昼休み 開く 郊外
+know: ガソリン ガソリンスタンド
+grammar: G160
+-- 7 | The last slope | 峠の最後の坂 | Say what you hope for
+use: 世界 最も なかなか やはり
+know: アメリカ アジア アフリカ
+grammar: G138
+-- 8 | The view of the old capital | 古都の屋根が見える所 | Talk about the whole journey
+use: 特に 例えば やっぱり なるほど うち
+-- 9 | The summer's end | 夏の終わりの峠 | Say goodbye and thank your friends
+use: それで それに すると だから まず あ すっと

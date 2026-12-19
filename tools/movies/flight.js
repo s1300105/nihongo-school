@@ -22,25 +22,31 @@ import {
 } from "../../apps/web/src/components/journey/scenery";
 import { createWorld } from "../../apps/web/src/components/journey/world";
 
-// Aim, start and end of a short dolly over a local landmark, in map metres.
-const shots = {
-  3: ["shrine", [32, 6, -41], [15, 23, -13], [21, 17, -21]],
-  4: ["tea", [0, 6, -8], [-22, 21, 20], [-11, 16, 15]],
-  5: ["festival", [24, 3, -13], [5, 15, 6], [14, 10, 4]],
-  6: ["ferry", [-41, 1, -12], [-47, 13, 12], [-39, 8, 6]],
-  7: ["onsen", [-30, 5, -11], [-46, 19, 14], [-36, 14, 11]],
-  8: ["pass", [16, 26, -49], [44, 38, -27], [34, 32, -34]],
-};
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { stage } from "./ridge";
 
+// Landmark, ridge viewpoint, close-up and farewell. All distances in metres.
+const shots = {
+  3: ["shrine", [32, 5, -40], [14, 18, -10], "bow", "wave"],
+  4: ["tea", [0, 5, -7], [-20, 19, 21], "nod", "point"],
+  5: ["festival", [24, 3, -13], [4, 16, 10], "clap", "joy"],
+  6: ["ferry", [-41, 1, -12], [-44, 14, 16], "wave", "nod"],
+  7: ["onsen", [-30, 5, -11], [-45, 19, 15], "shy", "clap"],
+  8: ["pass", [16, 26, -49], [45, 40, -25], "point", "cheer"],
+};
 window.setup = async (town) => {
-  let seed = 12345;
+  let seed = 12345 + town * 37;
   Math.random = () =>
     ((seed = Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const [name, aim, a, b] = shots[town],
+  const [name, aim, peak, gesture, farewell] = shots[town],
     base = "/world/n5-" + name;
   const region = await (await fetch(base + "/region.json")).json();
   const { atmos, zones, weather } = region;
-  const renderer = new T.WebGLRenderer({ antialias: true });
+  const renderer = new T.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -102,48 +108,35 @@ window.setup = async (town) => {
   await world.want([new T.Vector3()], 300);
   const stats = world.stats();
   if (stats.tiles !== stats.of) throw Error("Incomplete map");
-  const road = new T.CatmullRomCurve3(
-    region.road.map((p) => new T.Vector3(...p)),
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const actor = await loader.loadAsync("/actor.glb");
+  const kit = await loader.loadAsync(base + "/" + region.kit);
+  const pose = stage(
+    scene,
+    camera,
+    actor,
+    kit.scene,
+    peak,
+    aim,
+    town,
+    gesture,
+    farewell,
   );
-  const start =
-    town === 7
-      ? 0
-      : region.size[0] * -0.5 -
-        region.road[0][0] +
-        ([3, 5].includes(town) ? 1 : 6);
-  const entry = road.getPointAt(start / road.getLength()),
-    ahead = road.getPointAt((start + 9) / road.getLength());
+  const focus = new T.Vector3(...aim);
   const air = newAir(region.mood ?? undefined);
-  const V = (p) => new T.Vector3(...p);
+  moodAt(zones, focus.x, focus.z, air, region.mood ?? undefined);
+  const lightAt = new T.Vector3(...peak).lerp(focus, 0.35);
+  sun.target.position.copy(lightAt);
+  sun.position.copy(lightAt).add(sunOffset(atmos));
   window.resizeMovie = (w, h) => {
     renderer.setSize(w, h);
     look.setSize(w, h);
     camera.aspect = w / h;
   };
   window.frame = (frame) => {
-    const landing = frame >= 84,
-      t = (frame % 84) / 83;
-    const u = landing ? 1 - (1 - t) ** 2 : t;
-    const target = landing ? ahead.clone().add(V([0, 0.75, 0])) : V(aim);
     const eye = camera.position;
-    if (landing)
-      eye
-        .copy(entry)
-        .add(
-          V([
-            ([3, 5].includes(town) ? -0.6 : -4) * (1 - u),
-            1.5 + ([3, 5].includes(town) ? 2 : 4.5) * (1 - u),
-            1 * (1 - u),
-          ]),
-        );
-    else eye.copy(V(a)).lerp(V(b), u);
-    camera.fov = (landing ? 58 : 42) + (camera.aspect < 1 ? 14 : 0);
-    camera.updateProjectionMatrix();
-    camera.lookAt(target);
-    const focus = landing ? entry : target;
-    sun.target.position.copy(focus);
-    sun.position.copy(focus).add(sunOffset(atmos));
-    moodAt(zones, focus.x, focus.z, air, region.mood ?? undefined);
+    const distance = pose(frame);
+    look.journey(distance > 0, distance);
     const clear = effects.clear();
     sun.color.copy(air.sun);
     sun.intensity = air.sunIntensity * (1 + 0.6 * clear);
@@ -151,19 +144,30 @@ window.setup = async (town) => {
     hemi.groundColor.copy(air.hemiGround);
     hemi.intensity = air.hemiIntensity;
     renderer.toneMappingExposure = air.exposure + 0.04 * clear;
-    look.air(air.tint, air.saturation, air.bloom);
+    look.air(air.tint, air.saturation, air.bloom * 0.65);
     scene.fog.color.copy(air.fog);
     scene.fog.near = air.fogNear;
     scene.fog.far = air.fogFar * 3.2;
     scenery.tintSky(air.fog, air.sky, air.night);
-    const dt = 1 / 24,
+    const dt = 1 / 30,
       now = frame * dt;
     effects.update(dt, eye, now, camera.getWorldDirection(new T.Vector3()));
     sky.update(dt, eye, now);
     nature.update(dt);
     scenery.update(dt, eye, now);
-    look.render();
-    return renderer.domElement.toDataURL("image/jpeg", 0.98).split(",")[1];
+    // Read back before advancing the simulation; never write a cleared buffer.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      look.render();
+      const jpeg = renderer.domElement
+        .toDataURL("image/jpeg", 0.98)
+        .split(",")[1];
+      if (
+        jpeg.length >
+        renderer.domElement.width * renderer.domElement.height * 0.02
+      )
+        return jpeg;
+    }
+    throw Error("Empty GPU readback at frame " + frame);
   };
   return stats;
 };

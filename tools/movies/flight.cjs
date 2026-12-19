@@ -2,6 +2,9 @@ const { chromium } = require("playwright-core"),
   fs = require("node:fs"),
   path = require("node:path");
 const [folder, mode, ...towns] = process.argv.slice(2);
+const actor = process.env.KAPPA_GLB;
+if (!actor || !fs.existsSync(actor))
+  throw Error("Set KAPPA_GLB to the video rig");
 const root = path.resolve(__dirname, "../.."),
   pub = path.join(root, "apps/web/public");
 (async () => {
@@ -15,8 +18,11 @@ const root = path.resolve(__dirname, "../.."),
   ).outputFiles[0].text;
   const browser = await chromium.launch({
     channel: "chrome",
-    headless: false,
+    headless: true,
     args: [
+      "--enable-gpu",
+      "--use-angle=gl",
+      "--ozone-platform=x11",
       "--disable-background-timer-throttling",
       "--disable-renderer-backgrounding",
     ],
@@ -38,6 +44,7 @@ const root = path.resolve(__dirname, "../.."),
                 contentType: "text/html",
                 body: '<script src="/app.js"></script>',
               });
+            if (p === "/actor.glb") return r.fulfill({ path: actor });
             if (p === "/app.js")
               return r.fulfill({ contentType: "text/javascript", body: code });
             if (!/^\/world\/n5-[a-z]+\/[a-z0-9.-]+\.(json|glb)$/.test(p))
@@ -59,8 +66,11 @@ const root = path.resolve(__dirname, "../.."),
             tall ? size.reverse() : size,
           );
           for (const f of proof
-            ? [0, 42, 83, 84, 112, 167]
-            : Array.from({ length: 168 }, (_, i) => i)) {
+            ? [
+                24, 45, 74, 90, 112, 134, 160, 165, 179, 201, 211, 225, 245,
+                262, 281,
+              ]
+            : Array.from({ length: 301 }, (_, i) => i)) {
             const data = await page.evaluate((f) => window.frame(f), f);
             fs.writeFileSync(
               path.join(dir, String(f).padStart(3, "0") + ".jpg"),

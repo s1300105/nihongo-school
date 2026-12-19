@@ -29,6 +29,7 @@
 | 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 出した | — |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
 | 2026-12-18 | content → review | [N4 の町と場所への割り当ての案（#167）の点検](review/2026-12-18_contentからreview_N4の割り当ての点検.md) | 出した | — |
+| 2026-12-19 | content → review | [N4 のゲスト 8 体の設定（#177）の点検](review/2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 出した | — |
 
 ## 済み・取り下げ
 

@@ -25,7 +25,6 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 受けた | 2026-12-19 |
-| 2026-12-19 | assets → app | [町の地図で影と反射の重複描画を省く](app/2026-12-19_assetsからapp_地図の影と反射の重複描画を省く.md) | 受けた | 2026-12-19 |
 
 ## 済み・取り下げ
 
@@ -39,6 +38,7 @@
 | 2026-12-19 | content → review | [N4 のゲスト 8 体の設定（#177）の点検](review/2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#177](https://github.com/s1300105/nihongo-school/pull/177) |
 | 2026-12-19 | assets → app | [道で出会う妖怪4体の3Dモデルを登録する](app/2026-12-19_assetsからapp_道で出会う妖怪4体の登録.md) | 済み | 2026-12-19 | 2026-12-19 | [#211](https://github.com/s1300105/nihongo-school/pull/211) |
 | 2026-12-19 | assets → app | [町3〜8の移動動画を登録して再生を確認する](app/2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 済み | 2026-12-19 | 2026-12-19 | [#200](https://github.com/s1300105/nihongo-school/pull/200) |
+| 2026-12-19 | assets → app | [町の地図で影と反射の重複描画を省く](app/2026-12-19_assetsからapp_地図の影と反射の重複描画を省く.md) | 済み | 2026-12-19 | 2026-12-19 | [#224](https://github.com/s1300105/nihongo-school/pull/224) |
 | 2026-12-18 | ユーザー → assets | [3D の素材作りを Codex に引き継ぐ](assets/2026-12-18_アニメーションからCodex_3D素材の引き継ぎ.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |

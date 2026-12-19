@@ -823,6 +823,24 @@ export function JourneyMap({
     let counted = 0;
     let facing = 1;
     let raf = 0;
+    /**
+     * Draws the frame: the water's mirror first (skipped while no water is in view: it would show nowhere), then
+     * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
+     */
+    const draw = () => {
+      const scale = MIRROR[finish.quality];
+      nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
+      const shadows = renderer.shadowMap;
+      if (!shadows.enabled || !shadows.autoUpdate) return finish.render();
+      shadows.autoUpdate = false;
+      shadows.needsUpdate = true;
+      try {
+        finish.render();
+      } finally {
+        shadows.autoUpdate = true;
+        shadows.needsUpdate = false;
+      }
+    };
     const frame = (now: number) => {
       const dt = Math.min(0.25, (now - last) / 1000); // slow devices walk at the same pace, in bigger steps
       last = now;
@@ -1001,8 +1019,7 @@ export function JourneyMap({
           bubbleAt(themAnchor.current, meetAt.clone().add(new THREE.Vector3(0, (yokai && yokaiModel ? yokaiModel.height : YOKAI_2D_HEIGHT * 0.85) + 0.2, 0)));
           bubbleAt(youAnchor.current, kp.clone().add(new THREE.Vector3(0, 1.15 + 0.25, 0)));
         }
-        nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
-        finish.render();
+        draw();
         raf = requestAnimationFrame(safeFrame);
         return;
       }
@@ -1043,8 +1060,7 @@ export function JourneyMap({
       aimSun(focus);
       breathe(focus, dt, false);
       world.update(dt, focus, REACH_MAP);
-      nature.mirror(renderer, scene, camera, MIRROR[finish.quality]);
-      finish.render();
+      draw();
 
       // The HTML on top: the kappa, the places and the towns.
       const feet = screen(at);

@@ -8,7 +8,7 @@
   },
   "read": [["りんご", "apple"], ["さくら", "cherry blossoms"], ["くるま", "car"], ["わたし", "I"], ["ほん", "book"], ["みかん", "mandarin orange"], ["ぎゅうにゅう", "milk"], ["おちゃ", "green tea"], ["よる", "night"], ["いろ", "colour"], ["はる", "spring"]],
   "words": {
-    "一": ["one", "一、二、三。", "One, two, three."],
+    "一": ["one", "一です。", "It's one."],
     "二": ["two", "はい、二です。", "Yes, it's two."],
     "三": ["three", "三ですか。", "Is it three?"],
     "四": ["four (also read し)", "いいえ、四です。", "No, it's four."],

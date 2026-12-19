@@ -18,11 +18,11 @@
     "ズボン": ["trousers, pants", "黒いズボンを履いています。", "I'm wearing black trousers."],
     "セーター": ["sweater", "今朝は寒いですから、セーターを着ます。", "It's cold this morning, so I'll wear a sweater."],
     "コート": ["coat", "雨の日はコートを着ます。", "On rainy days I wear a coat."],
-    "ネクタイ": ["necktie", "あの男の店員はネクタイを締めています。", "That male shop assistant over there is wearing a tie."],
+    "ネクタイ": ["necktie", "これはネクタイです。", "This is a necktie."],
     "ハンカチ": ["handkerchief", "ハンカチを持っていますか。", "Do you have a handkerchief?"],
     "ポケット": ["pocket", "切符をポケットに入れました。", "I put my ticket in my pocket."],
     "ボタン": ["button", "このシャツのボタンは白いです。", "The buttons on this shirt are white."],
-    "締める": ["to tie, to put on (a tie, a belt)", "お父さんは毎朝ネクタイを締めます。", "My father puts on a tie every morning."]
+    "締める": ["to tie, to put on (a tie, a belt)", "兄は毎朝ネクタイを締めます。", "My older brother puts on a tie every morning."]
   },
   "sentences": [
     ["この服はちょっと高いですね。", "These clothes are a little expensive, aren't they?"],

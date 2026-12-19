@@ -71,7 +71,7 @@ grammar: G26
 use: ここ そこ あそこ どこ トイレ お手洗い 入口 出口
 grammar: G09
 -- 8 | The storehouse | 蔵の前 | Count long and flat things and agree with the seller
-use: 六つ 七つ 八つ 九つ 〜枚 〜本 箸 スプーン フォーク コップ
+use: 六つ 七つ 八つ 九つ 〜枚 箸 スプーン フォーク 〜本 コップ
 know: お皿 ちゃわん カップ ナイフ 箱
 grammar: G16
 -- 9 | The sake brewery | 酒蔵の帳場 | Say what you buy, eat and drink
@@ -84,7 +84,7 @@ grammar: G17 G20
 use: 電車 行く 来る 帰る 駅 町 村 神社
 grammar: G18 G22
 -- 2 | Approach clock | 参道の時計 | Tell the time
-use: 今 〜時 〜分 半 午前 午後 時間 時計 ちょうど
+use: 〜時 今 〜分 半 午前 午後 時間 時計 ちょうど
 grammar: G14
 -- 3 | Timetable | 参道の時刻表 | Say when something is open and how long it takes
 use: 始まる 終わる 〜ごろ かかる
@@ -152,7 +152,7 @@ use: 天気 晴れ 曇り 雨 雪 風 降る 暑い 寒い
 know: 曇る 晴れる 吹く 涼しい
 grammar: G32
 -- 2 | Lanterns of the seasons | 四季の灯籠 | Talk about the seasons and how it was
-use: 祭り 花火 春 夏 秋 冬 暖かい 咲く 花 夏休み
+use: 祭り 花火 春 夏 秋 冬 暖かい 花 咲く 夏休み
 know: さ来年 おととし
 grammar: G33
 -- 3 | Lantern stall | 提灯の屋台 | Say colours
@@ -167,7 +167,7 @@ use: 古い 広い 長い 短い 多い 少ない 難しい やさしい 重い 
 know: 狭い 厚い 薄い 太い 細い 丸い
 grammar: G39
 -- 6 | Drum stage | 太鼓の舞台 | Say what someone is good or bad at
-use: 上手 下手 歌 歌う 泳ぐ スポーツ 料理 テレビ
+use: 歌 上手 下手 歌う 泳ぐ スポーツ 料理 テレビ
 know: ギター 弾く
 grammar: G37
 -- 7 | Riddle lanterns | 謎かけの灯籠 | Say how much you understand
@@ -223,7 +223,7 @@ use: 危ない 外 消す つける 押す 引く 止まる
 know: たばこ 吸う 貼る
 grammar: G55
 -- 3 | Body | 体 | Say where it hurts
-use: 体 頭 目 口 手 足 おなか 痛い
+use: 体 頭 痛い 目 口 手 足 おなか
 know: 鼻 耳
 grammar: G73
 -- 4 | Inn doctor | 宿の医者 | Talk about being ill and ask someone not to do something
@@ -254,7 +254,7 @@ grammar: G74 G75
 
 == 8 | n5-pass | Tengu's Pass | 天狗の峠 | た形、経験、予定、ふつうの話し方、まとめ
 -- 1 | Foot of the pass | 峠のふもと | Say what you did (plain past)
-use: 登る 山 空 木 川 池
+use: 山 登る 空 木 川 池
 grammar: G63
 -- 2 | Rest hut | 休み小屋 | Say what you do after eating
 use: お弁当 いただきます ごちそうさまでした お酒 たくさん 半分 切る 後

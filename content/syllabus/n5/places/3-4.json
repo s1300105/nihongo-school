@@ -6,7 +6,7 @@
     "木曜日": ["Thursday", "木曜日は友達が来ます。", "On Thursday my friend is coming."],
     "金曜日": ["Friday", "金曜日に駅に行きます。", "I'll go to the station on Friday."],
     "土曜日": ["Saturday", "土曜日にパンを買います。", "I'll buy bread on Saturday."],
-    "日曜日": ["Sunday", "たぬきさんの店は日曜日が休みです。", "Tanuki's shop is closed on Sundays."],
+    "日曜日": ["Sunday", "日曜日ですか。はい、日曜日です。", "Is it Sunday? Yes, it's Sunday."],
     "休み": ["day off; closed (day)", "電車は水曜日が休みです。", "There's no train on Wednesdays."]
   },
   "grammar": {

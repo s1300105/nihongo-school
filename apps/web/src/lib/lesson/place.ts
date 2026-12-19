@@ -73,6 +73,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const known = [...words.values()].filter((w) => taught.has(w.word.code)).map((w) => w.word);
   const phrase = (w: BuiltWord, i: number): Phrase => ({
     position: i + 1,
+    code: w.code,
     expression: w.label,
     reading: w.reading,
     meaning: w.meaning,
@@ -269,8 +270,8 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     // Lesson 3 turns it into a memory game (cards face down).
     add(
       lesson === 3 && toMatch.length >= 3
-        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, ...(w.picture ? { picture: w.picture } : {}) })) }
-        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning })) },
+        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, code: w.code, ...(w.picture ? { picture: w.picture } : {}) })) }
+        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, code: w.code })) },
     );
     meet(toMatch.map((w) => w.code));
   }

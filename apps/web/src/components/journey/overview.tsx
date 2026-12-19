@@ -1,22 +1,26 @@
 "use client";
 
-import { Check, Lock, X } from "lucide-react";
+import { Check, Flower2, Leaf, Lock, MountainSnow, Snowflake, Waves, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CHARACTERS } from "@/lib/mascot";
-import { N5_GATE, N5_TOWNS, type JourneyTown } from "@/lib/journey";
+import { N5_GATE, N5_TOWNS, REGIONS, regionStates, SUMMIT, type JourneyRegion, type JourneyTown } from "@/lib/journey";
 
 /**
  * The region at a glance: its eight towns along the road by the river, done, current or still ahead, and the
  * gate at the end. A light 2D drawing (the towns themselves are 3D). Tapping a town you have reached opens it.
+ * "Journey" turns it into the whole journey: the five regions up to the gate home on the mountain's top.
  */
 export function RegionOverview({
   current,
   nextOpen,
   openAll = false,
   linkBase = "/home?town=",
+  passed = [],
   onClose,
 }: {
+  /** the ranks whose gate the student has passed */
+  passed?: readonly string[];
   /** the number of the town you are in */
   current: number;
   /** whether its way out is open (all its places done), so the next town can be visited */
@@ -27,6 +31,7 @@ export function RegionOverview({
   linkBase?: string;
   onClose: () => void;
 }) {
+  const [view, setView] = useState<"region" | "journey">("region");
   const towns = N5_TOWNS;
   const stateOf = (t: JourneyTown) =>
     t.number < current ? "done" : t.number === current ? "current" : (t.number === current + 1 && nextOpen) || openAll ? "open" : "locked";
@@ -36,27 +41,44 @@ export function RegionOverview({
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = scroller.current;
-    const here = towns.find((t) => t.number === current);
+    const here = view === "journey" ? REGIONS[Math.max(0, regionStates(passed).indexOf("current"))] : towns.find((t) => t.number === current);
     if (el && here) el.scrollLeft = (here.at[0] / 1000) * el.scrollWidth - el.clientWidth / 2;
-  }, [current, towns]);
+  }, [current, towns, view, passed]);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/45 p-3 backdrop-blur-[2px]" onClick={onClose}>
       <div
         role="dialog"
-        aria-label="N5 map"
+        aria-label={view === "journey" ? "The journey" : "N5 map"}
         className="relative w-full max-w-4xl overflow-hidden rounded-3xl border-4 border-white bg-[#f3efe0] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-4">
           <div>
-            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">N5 · Spring</p>
-            <h2 className="text-xl font-black">By the River</h2>
+            <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">{view === "journey" ? "N5 to N1" : "N5 · Spring"}</p>
+            <h2 className="text-xl font-black">{view === "journey" ? "The Journey" : "By the River"}</h2>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-xl p-2 text-stone-500 hover:bg-stone-200/60">
-            <X className="size-5" strokeWidth={3} />
-          </button>
+          <div className="flex items-center gap-2">
+            <div className="flex rounded-full bg-stone-200/70 p-1 text-sm font-extrabold" role="tablist">
+              {(["region", "journey"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === v}
+                  onClick={() => setView(v)}
+                  className={`rounded-full px-3 py-1 ${view === v ? "bg-white text-stone-800 shadow-sm" : "text-stone-500"}`}
+                >
+                  {v === "region" ? "N5" : "Journey"}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={onClose} aria-label="Close" className="rounded-xl p-2 text-stone-500 hover:bg-stone-200/60">
+              <X className="size-5" strokeWidth={3} />
+            </button>
+          </div>
         </div>
         <div ref={scroller} className="overflow-x-auto">
+        {view === "journey" ? <JourneyDrawing passed={passed} onRegion={() => setView("region")} /> : (
         <div className="relative min-w-[760px]">
         <svg viewBox="0 0 1000 560" className="block w-full" role="img" aria-label="The towns of N5 along the road">
           <defs>
@@ -168,8 +190,128 @@ export function RegionOverview({
           })}
         </ul>
         </div>
+        )}
         </div>
       </div>
+    </div>
+  );
+}
+
+const SEASON: Record<JourneyRegion["rank"], { icon: LucideIcon; ring: string; fill: string }> = {
+  n5: { icon: Flower2, ring: "border-[#e85d8a]", fill: "text-[#e85d8a]" },
+  n4: { icon: Waves, ring: "border-[#2f8fc4]", fill: "text-[#2f8fc4]" },
+  n3: { icon: Leaf, ring: "border-[#d9722b]", fill: "text-[#d9722b]" },
+  n2: { icon: Snowflake, ring: "border-[#7aa7c7]", fill: "text-[#5b8db3]" },
+  n1: { icon: MountainSnow, ring: "border-[#d9381e]", fill: "text-[#d9381e]" },
+};
+
+/**
+ * The whole journey (docs/世界観.md, 2 節): from the spring river by the sea of summer, through the autumn capital
+ * and the snow country, up the tengu's mountain to the gate home on its top. Each region is done (its gate passed),
+ * the one you are in, or still ahead. Only N5 is built: tapping it shows its towns.
+ */
+function JourneyDrawing({ passed, onRegion }: { passed: readonly string[]; onRegion: () => void }) {
+  const states = regionStates(passed);
+  const points: [number, number][] = [...REGIONS.map((r) => r.at), SUMMIT.at];
+  const here = Math.max(0, states.indexOf("current"));
+  return (
+    <div className="relative min-w-[760px]">
+      <svg viewBox="0 0 1000 560" className="block w-full" role="img" aria-label="The five regions, from the river to the mountain's top">
+        <defs>
+          <linearGradient id="jr-sky" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#e3eed2" />
+            <stop offset="0.35" stopColor="#d7ecf2" />
+            <stop offset="0.6" stopColor="#f4e2c8" />
+            <stop offset="0.85" stopColor="#eef3f8" />
+            <stop offset="1" stopColor="#f6f2ea" />
+          </linearGradient>
+        </defs>
+        <rect width="1000" height="560" fill="url(#jr-sky)" />
+        {/* spring: the river and cherry trees */}
+        <path d="M0 520 C 80 480, 160 520, 260 500" fill="none" stroke="#8fc7dc" strokeWidth="18" strokeLinecap="round" />
+        {[[60, 420], [200, 520], [240, 420]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r="13" fill="#f2b8cb" />
+            <circle cx={x + 10} cy={y + 5} r="9" fill="#eda3bb" />
+          </g>
+        ))}
+        {/* summer: the sea, a sail and a lighthouse */}
+        <path d="M280 560 C 330 470, 430 470, 520 520 L 560 560 Z" fill="#9fd3e6" />
+        <path d="M330 520 l 18 -34 l 0 34 Z" fill="#ffffff" stroke="#c8d6de" />
+        <rect x="470" y="452" width="10" height="34" fill="#ffffff" stroke="#c8d6de" />
+        <rect x="468" y="446" width="14" height="8" fill="#d9381e" />
+        {/* autumn: maples and a pagoda */}
+        {[[560, 420], [720, 410], [775, 350]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="14" fill={i % 2 ? "#e39a4a" : "#d9722b"} />
+        ))}
+        <g fill="#8b5a3c">
+          <rect x="707" y="250" width="6" height="44" />
+          <path d="M688 262 h44 l-9 -9 h-26 Z M692 276 h36 l-8 -8 h-20 Z M695 290 h30 l-7 -7 h-16 Z" />
+        </g>
+        {/* winter: snowy hills */}
+        <path d="M330 260 C 380 180, 470 170, 540 250 Z" fill="#f4f7fb" stroke="#d6e1ec" />
+        <path d="M430 250 C 480 200, 540 200, 590 250 Z" fill="#eaf0f7" stroke="#d6e1ec" />
+        {/* the tengu's mountain and the gate home */}
+        <path d="M600 240 L 880 40 L 1000 200 L 1000 260 Z" fill="#9bb7a0" />
+        <path d="M840 70 L 880 40 L 915 75 L 896 70 L 880 82 L 862 70 Z" fill="#f7f8fb" />
+        {/* the road: walked so far in full, the rest dashed */}
+        <path d={curve(points)} fill="none" stroke="#c9a76a" strokeWidth="9" strokeLinecap="round" strokeDasharray="2 16" />
+        <path d={curve(points.slice(0, here + 1))} fill="none" stroke="#c9a76a" strokeWidth="9" strokeLinecap="round" />
+        <g transform={`translate(${SUMMIT.at[0]} ${SUMMIT.at[1]})`}>
+          <rect x="-26" y="-28" width="52" height="7" rx="2" fill="#d9381e" />
+          <rect x="-20" y="-18" width="40" height="5" fill="#d9381e" />
+          <rect x="-17" y="-28" width="6" height="40" fill="#d9381e" />
+          <rect x="11" y="-28" width="6" height="40" fill="#d9381e" />
+          <text y="32" textAnchor="middle" className="fill-stone-700 text-[15px] font-black">{SUMMIT.name}</text>
+        </g>
+      </svg>
+      <ul className="pointer-events-none absolute inset-0">
+        {REGIONS.map((r, i) => {
+          const state = states[i];
+          const { icon: Icon, ring, fill } = SEASON[r.rank];
+          const built = r.rank === "n5";
+          const body = (
+            <>
+              <span
+                className={`relative flex size-14 items-center justify-center rounded-full border-4 bg-white shadow-md ${
+                  state === "current" ? `${ring} ring-4 ring-xp/40` : state === "done" ? "border-kappa" : "border-stone-300"
+                }`}
+              >
+                <Icon className={`size-7 ${state === "locked" ? "text-stone-400" : fill}`} strokeWidth={2.5} aria-hidden />
+                {state === "done" ? (
+                  <span className="absolute -right-1 -bottom-1 rounded-full bg-kappa p-0.5 text-white">
+                    <Check className="size-3.5" strokeWidth={4} />
+                  </span>
+                ) : state === "locked" ? (
+                  <span className="absolute -right-1 -bottom-1 rounded-full bg-stone-400 p-0.5 text-white">
+                    <Lock className="size-3" strokeWidth={3.5} />
+                  </span>
+                ) : null}
+              </span>
+              <span className={`mt-1 rounded-xl px-2 py-0.5 text-center text-xs font-black whitespace-nowrap shadow-sm sm:text-sm ${state === "locked" ? "bg-white/70 text-stone-400" : "bg-white text-stone-800"}`}>
+                {r.rank.toUpperCase()} · {r.name}
+              </span>
+              <span className="text-[10px] font-extrabold text-stone-500 uppercase">
+                {state === "current" && built ? "You are here" : !built && state !== "locked" ? "Coming soon" : r.season}
+              </span>
+            </>
+          );
+          const style = { left: `${(r.at[0] / 1000) * 100}%`, top: `${(r.at[1] / 560) * 100}%` };
+          return (
+            <li key={r.rank} className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2" style={style}>
+              {built ? (
+                <button type="button" onClick={onRegion} className="flex flex-col items-center" aria-label={`${r.name}: its towns`}>
+                  {body}
+                </button>
+              ) : (
+                <span className="flex flex-col items-center" aria-label={`${r.name}${state === "locked" ? " (locked)" : ""}`}>
+                  {body}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

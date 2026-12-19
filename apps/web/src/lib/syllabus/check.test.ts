@@ -53,6 +53,13 @@ describe("detectGrammar", () => {
 
   it("does not take 好き for a na-adjective lesson", () => {
     expect(codes("魚が好きです。")).not.toContain("G34");
+    expect(codes("その財布は黄色ですか。")).not.toContain("G35");
+  });
+
+  it("takes と between two nouns as and, also when the tokenizer cuts the second one", () => {
+    expect(detectGrammar(tokens("スプーンとちゃわんをください。")).find((h) => h.at.includes("と"))?.codes).toContain("G26");
+    expect(codes("友達と行きます。")).toContain("G25");
+    expect(codes("友達と行きます。")).not.toContain("G26");
   });
 });
 
@@ -83,6 +90,7 @@ const syllabus: Syllabus = {
     item("word", "V7", "三", 1, { reading: "さん" }),
     item("word", "V8", "〜時", 1, { reading: "じ" }),
     item("word", "V9", "半", 4, { reading: "はん" }),
+    word("V10", "いい", "いい", 1),
     item("grammar", "G01", "N は N です", 1),
     item("grammar", "G17", "〜ます", 3),
     item("grammar", "G20", "を", 3),
@@ -92,7 +100,7 @@ const syllabus: Syllabus = {
   ],
   exceptions: ["かっぱ"],
 };
-const entries = [entry("私", "わたし"), entry("学生", "がくせい"), entry("水", "みず"), entry("飲む", "のむ"), entry("先生", "せんせい")];
+const entries = [entry("私", "わたし"), entry("学生", "がくせい"), entry("水", "みず"), entry("飲む", "のむ"), entry("先生", "せんせい"), entry("いい", "いい"), entry("良い", "よい")];
 const check = (text: string, seq: number) => {
   const t = tokens(text);
   return checkSyllabus(text, t, analyze(t, entries, new Map(), "n5"), syllabus, seq);
@@ -126,6 +134,10 @@ describe("checkSyllabus", () => {
   it("takes set phrases and kana words as written, not as the tokenizer cuts them", () => {
     expect(check("いらっしゃいませ。", 1).filter((x) => x.kind !== "kana")).toEqual([]);
     expect(check("なまえです。", 1).filter((x) => x.kind !== "kana")).toEqual([]);
+  });
+
+  it("takes よかった as the past of いい", () => {
+    expect(check("よかったです。", 1).filter((x) => x.kind === "word")).toEqual([]);
   });
 
   it("reads 時半 as 〜時 and 半", () => {

@@ -25,10 +25,10 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-18 | app → assets | [単語の絵（ステッカー風）の渡し方](assets/2026-12-18_appからassets_単語の絵の渡し方.md) | 作業中 | 2026-12-18 |
-| 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 出した | — |
-| 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 出した | — |
-| 2026-12-18 | content → app | [教えた語の点検（audit-taught）に残る 7 件を、アプリの側で直してほしい](app/2026-12-18_contentからapp_教えた語の点検の残り7件.md) | 出した | — |
+| 2026-12-18 | app → assets | [関所（天狗の試験）の背景の絵と、町8 の出口の名前](assets/2026-12-18_appからassets_関所の絵と出口の名前.md) | 受けた | 2026-12-19 |
+| 2026-12-18 | app → review | [関所（PR #147）の再点検](review/2026-12-18_appからreview_関所の再点検.md) | 受けた | 2026-12-18 |
 | 2026-12-18 | content → assets | [単語の絵：絵で意味が伝わる 209 語の一覧と構図（content-2）](assets/2026-12-18_contentからassets_単語の絵209語の構図.md) | 受けた | 2026-12-18 |
+| 2026-12-18 | content → review | [N4 の町と場所への割り当ての案（#167）の点検](review/2026-12-18_contentからreview_N4の割り当ての点検.md) | 受けた | 2026-12-18 |
 
 ## 済み・取り下げ
 
@@ -46,6 +46,7 @@
 | 2026-12-18 | content → review | [PR #141（N4 の語彙と文法の一覧）の点検](review/2026-12-18_contentからreview_PR141の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#141](https://github.com/s1300105/nihongo-school/pull/141) |
 | 2026-12-18 | content → review | [PR #129（町4〜8の点検の直し）の点検](review/2026-12-18_contentからreview_PR129の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | content → review | [PR #113（町8の話し方）の点検](review/2026-12-18_contentからreview_PR113の点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#113](https://github.com/s1300105/nihongo-school/pull/113) |
+| 2026-12-18 | content → app | [教えた語の点検（audit-taught）に残る 7 件を、アプリの側で直してほしい](app/2026-12-18_contentからapp_教えた語の点検の残り7件.md) | 済み | 2026-12-18 | 2026-12-18 | [#171](https://github.com/s1300105/nihongo-school/pull/171) |
 | 2026-12-18 | content → app | [世界観.md に「N5 の最後（8-8・8-9）はくだけた形も使う」と書き足す](app/2026-12-18_contentからapp_N5のくだけた話し方.md) | 済み | 2026-12-18 | 2026-12-18 | [#103](https://github.com/s1300105/nihongo-school/pull/103) |
 | 2026-12-18 | assets → content | [絵で意味が伝わる語の一覧と構図を素材担当に渡す（content-2）](content/2026-12-18_assetsからcontent_絵で伝わる語の構図.md) | 済み | 2026-12-18 | 2026-12-18 | — |
 | 2026-12-18 | assets → app | [単語の絵の範囲を計画に反映し、重複した依頼を整理する](app/2026-12-18_assetsからapp_単語の絵の範囲の反映.md) | 済み | 2026-12-18 | 2026-12-18 | なし（この依頼の受領の PR で計画を直した。[#116](https://github.com/s1300105/nihongo-school/pull/116) は閉じた） |

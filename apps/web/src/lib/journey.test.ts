@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentPlace, placeStops, reachedTown } from "./journey";
+import { currentPlace, placeStops, reachedTown, regionStates } from "./journey";
 
 describe("placeStops", () => {
   const place = (number: number, done: number[] = [], hasContent = true) => ({
@@ -43,5 +43,15 @@ describe("placeStops", () => {
     expect(stops.every((x) => x.state === "done")).toBe(true);
     expect(reachedTown([place(1, [1]), place(2)])).toBe(2);
     expect(reachedTown([])).toBe(1);
+  });
+});
+
+describe("regionStates", () => {
+  it("puts a new student in N5, with the rest ahead", () => {
+    expect(regionStates([])).toEqual(["current", "locked", "locked", "locked", "locked"]);
+  });
+  it("moves on once a region's gate is passed", () => {
+    expect(regionStates(["n5"])).toEqual(["done", "current", "locked", "locked", "locked"]);
+    expect(regionStates(["n5", "n4", "n3", "n2", "n1"])).toEqual(["done", "done", "done", "done", "done"]);
   });
 });

@@ -234,6 +234,7 @@ export function JourneyMap({
     return () => clearTimeout(t);
   }, [ready, meetWho, yokaiIn2D]);
   const [overview, setOverview] = useState(showJourney); // the region's 2D map
+  const [overviewOn, setOverviewOn] = useState<"region" | "journey">(showJourney ? "journey" : "region");
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it (carried
   // on from where it was, if it began on the page before), and once both are done (whichever comes last) the kappa
   // is at the town's first place.
@@ -1340,7 +1341,18 @@ export function JourneyMap({
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
         {greeting && arrivalTown && !journey ? <ArrivalGreeting town={arrivalTown.number} onDone={() => setGreeting(false)} /> : null}
         {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
-          <NextTownCard gate={atGate} name={atGate ? "The Spring Gate" : (nextTown?.name ?? region.exit.next)} open={atGate || !!nextHref} busy={!!departing} onGo={leave} />
+          <NextTownCard
+            gate={atGate}
+            passed={atGate && passed.includes("n5")}
+            name={atGate ? "The Spring Gate" : (nextTown?.name ?? region.exit.next)}
+            open={atGate || !!nextHref}
+            busy={!!departing}
+            onGo={leave}
+            onJourney={() => {
+              setOverviewOn("journey");
+              setOverview(true);
+            }}
+          />
         ) : stops && ready && !journey && !walking && !greeting && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
         ) : null}
@@ -1361,7 +1373,10 @@ export function JourneyMap({
         {region?.title && !journey ? (
           <button
             type="button"
-            onClick={() => setOverview(true)}
+            onClick={() => {
+              setOverviewOn("region");
+              setOverview(true);
+            }}
             className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/75 px-3.5 py-2 text-sm font-extrabold text-stone-700 shadow-[0_8px_20px_-10px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:bg-white/90"
           >
             <MapIcon className="size-4" strokeWidth={3} aria-hidden />
@@ -1369,7 +1384,7 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={showJourney ? "journey" : "region"} onClose={closeOverview} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={overviewOn} onClose={closeOverview} />
         ) : null}
 
       </div>
@@ -1426,7 +1441,49 @@ export function JourneyMap({
 }
 
 /** The card over the map once every place in the town is done: the next town (or the gate), and a button to go. */
-function NextTownCard({ gate, name, open, busy, onGo }: { gate: boolean; name: string; open: boolean; busy: boolean; onGo: () => void }) {
+function NextTownCard({
+  gate,
+  passed = false,
+  name,
+  open,
+  busy,
+  onGo,
+  onJourney,
+}: {
+  gate: boolean;
+  /** the gate's test is passed: the card says so, leads to the journey, and the test can be taken again */
+  passed?: boolean;
+  name: string;
+  open: boolean;
+  busy: boolean;
+  onGo: () => void;
+  onJourney?: () => void;
+}) {
+  if (gate && passed) {
+    return (
+      <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1 text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">
+            <Check className="size-3.5" strokeWidth={4} aria-hidden />
+            Passed
+          </p>
+          <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
+          <Link href="/gate/n5" className="mt-0.5 inline-block text-xs font-extrabold text-stone-500 underline-offset-2 hover:underline">
+            Retake test
+          </Link>
+        </div>
+        <button
+          type="button"
+          onClick={onJourney}
+          aria-label="See the journey"
+          className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition hover:-translate-y-0.5"
+        >
+          Journey
+          <ArrowRight className="size-5" strokeWidth={3} aria-hidden />
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
       <div className="min-w-0 flex-1">

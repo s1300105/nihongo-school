@@ -37,7 +37,8 @@ jobs:
         run: sleep 60
       - name: Call the Vercel deploy hook for main
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          # 2026-12-20 に入れた Secret は名前が VERCEL_DEPLOY_HOCK_URL（綴り違い）。正しい名前で入れ直したら、こちらは消してよい。
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL || secrets.VERCEL_DEPLOY_HOCK_URL }}
         run: |
           if [ -z "$HOOK" ]; then
             echo "::error::Secret VERCEL_DEPLOY_HOOK_URL がない。docs/システム構成.md の 6 節の手順で入れる。"

@@ -6032,8 +6032,8 @@
    "map": "n4-post",
    "number": 9,
    "sceneEn": "The starry night",
-   "sceneJa": "星空の宿場",
-   "canDo": "Talk about the day at the inn",
+   "sceneJa": "星空の宿場で、会った客を振り返る",
+   "canDo": "Talk about the guests you met and what they do",
    "items": [
     {
      "kind": "word",

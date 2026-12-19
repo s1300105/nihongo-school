@@ -247,7 +247,7 @@ grammar: G166
 use: 優しい ちゃん 会話
 know: いらっしゃる おっしゃる 召し上がる ごらんになる なさる おいでになる ご存じ
 grammar: G165
--- 9 | The starry night | 星空の宿場 | Talk about the day at the inn
+-- 9 | The starry night | 星空の宿場で、会った客を振り返る | Talk about the guests you met and what they do
 use: 星 気 こと 動物園 とこや 歯医者 ひげ
 
 == 8 | n4-dream | Dream Pass | 獏の峠 | 獏 | 思い出、経験、後悔、旅のまとめ

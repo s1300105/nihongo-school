@@ -4,25 +4,34 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
-import { scoreGate, type GatePart } from "@/lib/lesson/gate";
+import { gradeGate, scoreGate, type GateGiven, type GateKey, type GatePart } from "@/lib/lesson/gate";
 import { gradesFrom } from "@/lib/memory";
 import { adminClient } from "@/lib/server/admin";
 import { recordMemory } from "@/lib/server/memory";
 
 /**
- * Saves a try at the tengu's gate. The test given is read back from the server (its parts and items, not from the
- * browser), the first answers scored against it, and the database checks the gate is open and the test unfinished,
+ * Saves a try at the tengu's gate. The test given is read back from the server (its parts, items and right answers,
+ * not from the browser), the first answers given scored against it (the browser's right or wrong is not used), and
+ * the database checks the gate is open and the test unfinished,
  * decides pass or fail (24 of 30) and the reward. Every item asked gets one grade in the student's memory, and the
  * items missed are put first in the next memory review. Then the result is shown.
  */
-export async function finishGate(testId: string, _correct: number, _total: number, firsts: (boolean | null)[] = []): Promise<Reward | { error: string }> {
+export async function finishGate(
+  testId: string,
+  _correct: number,
+  _total: number,
+  _firsts: (boolean | null)[] = [],
+  given: GateGiven[] = [],
+): Promise<Reward | { error: string }> {
   const s = await requireSession();
   const db = adminClient();
-  const { data: test } = await db.from("gate_tests").select("id, rank, parts, tested, finished_at").eq("id", testId).eq("student_id", s.userId).maybeSingle();
+  const { data: test } = await db.from("gate_tests").select("id, rank, parts, tested, keys, finished_at").eq("id", testId).eq("student_id", s.userId).maybeSingle();
   if (!test || test.finished_at) return { error: "This test is over. Start it again from the gate." };
   const parts = test.parts as (GatePart | null)[];
   const tested = test.tested as string[][];
-  const answered = parts.map((_, i) => firsts[i] ?? null);
+  const keys = test.keys as GateKey[];
+  if (keys.length !== parts.length) return { error: "This test is over. Start it again from the gate." };
+  const answered = gradeGate(keys, Array.isArray(given) ? given.slice(0, parts.length) : []);
   const score = scoreGate(parts, answered);
   const wrong = parts.flatMap((p, i) => (p && !answered[i] ? [i] : []));
   const missed = [...new Set(wrong.flatMap((i) => (tested[i] ?? []).slice(0, 3)))].slice(0, 60);

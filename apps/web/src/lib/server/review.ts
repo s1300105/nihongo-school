@@ -7,6 +7,24 @@ import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
+import { gateState, isGateRank } from "./gate";
+
+/** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
+ * to ask first. Else nothing. */
+async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
+  if (!isGateRank(rank) || (await gateState(s, rank)) !== "review") return new Set();
+  const { data } = await s.supabase
+    .from("gate_runs")
+    .select("missed")
+    .eq("student_id", s.userId)
+    .eq("rank", rank)
+    .eq("passed", false)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const missed = data?.missed;
+  return new Set(Array.isArray(missed) ? missed.filter((c): c is string => typeof c === "string") : []);
+}
 
 /**
  * What the memory review works from: the rank where the student has met the most (as for speed review), that
@@ -59,7 +77,8 @@ export async function loadReview(s: Session, seed: number) {
   const st = await loadMemoryState(s);
   if (!st) return null;
   const { gated, known } = isGated(st);
-  const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated });
+  const first = await missedAtGate(s, st.rank);
+  const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated, first });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap);
   const gate: ScriptGateData | null = gated
     ? {

@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { FriendsBook } from "@/components/friends-book";
 import { requireSession } from "@/lib/auth";
-import { FRIENDS } from "@/lib/friends";
+import { FRIENDS, N4_GUESTS } from "@/lib/friends";
 import { N5_TOWNS } from "@/lib/journey";
 import { loadFriends } from "@/lib/server/friends";
 
@@ -24,11 +24,11 @@ export default async function Friends() {
         <div>
           <h1 className="text-2xl font-black">Friends</h1>
           <p className="font-bold text-stone-400">
-            {friends.filter((f) => f.met).length} of {friends.length} met on your journey
+            {friends.filter((f) => f.met).length} of {friends.length + N4_GUESTS.length} met on your journey
           </p>
         </div>
       </div>
-      <FriendsBook friends={friends} />
+      <FriendsBook friends={friends} guests={N4_GUESTS} />
     </div>
   );
 }

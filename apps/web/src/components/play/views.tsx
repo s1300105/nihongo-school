@@ -30,7 +30,8 @@ function Says({ action, size, children }: { action?: "think"; size: number; chil
 }
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
-export type Answer = { ready: boolean; right: boolean; correct: string };
+// `given`: what was answered (the option picked, or the tiles in order), for a test scored on the server
+export type Answer = { ready: boolean; right: boolean; correct: string; given?: number | string[] };
 
 function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text: string; size?: "md" | "lg"; slow?: boolean; voice?: Voice; spoken?: string }) {
   const big = size === "lg";
@@ -253,7 +254,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   const [picked, setPicked] = useState<number | null>(null);
   const show = useShow();
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer] });
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer], given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   useEffect(() => {
     if (x.say) speak(x.say, false, x.voice, x.spoken);
@@ -284,7 +285,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
 export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "fill" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.say });
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.say, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   const gap = picked !== null ? x.options[picked] : "";
   const state = checked ? (picked === x.answer ? "border-emerald-400 bg-emerald-50 text-emerald-700" : "border-rose-400 bg-rose-50 text-rose-600") : gap ? "border-sky-400 bg-sky-50 text-sky-700" : "border-stone-300 bg-stone-50";
@@ -417,7 +418,7 @@ function NoSoundButton({ onClick }: { onClick: () => void }) {
 export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exercise, { kind: "listen" }>; checked: boolean; onAnswer: (a: Answer) => void; onSkip: () => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.options[x.answer]} — ${x.meaning}` });
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.options[x.answer]} — ${x.meaning}`, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   useEffect(() => {
     const t = setTimeout(() => speak(x.say), 300);
@@ -445,7 +446,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   const [picked, setPicked] = useState<number | null>(null);
   const show = useShow();
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.prompt} — ${x.meanings[x.answer]}` });
+    onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.prompt} — ${x.meanings[x.answer]}`, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   useEffect(() => {
     speak(x.say);
@@ -614,7 +615,7 @@ export function BuildView({
   const placed = useRef(new Map<number, HTMLElement>());
   useEffect(() => {
     const words = chosen.map((i) => x.tiles[i]);
-    onAnswer({ ready: chosen.length > 0, right: isRight(words), correct: x.answer });
+    onAnswer({ ready: chosen.length > 0, right: isRight(words), correct: x.answer, given: words });
   }, [chosen, x, onAnswer, isRight]);
   useEffect(() => {
     if (!x.say) return;
@@ -787,7 +788,7 @@ const CARD = "bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rg
 export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "spot" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
-    onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say });
+    onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   return (
     <div className="space-y-6">

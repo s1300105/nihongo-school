@@ -22,9 +22,7 @@
 
 ## 出ている依頼
 
-| 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-19 | assets → app | [町3〜8の移動動画を登録して再生を確認する](app/2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 受けた | 2026-12-19 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -34,6 +32,7 @@
 | 2026-12-19 | review → app | [町を終えたら次の町への出口を見せてください](app/2026-12-19_reviewからapp_町を終えた後の出口案内.md) | 済み | 2026-12-19 | 2026-12-19 | [#192](https://github.com/s1300105/nihongo-school/pull/192) |
 | 2026-12-19 | review → app | [デモでレッスンを終えると、保存に失敗することがある](app/2026-12-19_reviewからapp_デモの保存応答.md) | 済み | 2026-12-19 | 2026-12-19 | [#187](https://github.com/s1300105/nihongo-school/pull/187) |
 | 2026-12-19 | content → review | [N4 のゲスト 8 体の設定（#177）の点検](review/2026-12-19_contentからreview_N4のゲストの設定の点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#177](https://github.com/s1300105/nihongo-school/pull/177) |
+| 2026-12-19 | assets → app | [町3〜8の移動動画を登録して再生を確認する](app/2026-12-19_assetsからapp_町3〜8の移動動画の組み込み.md) | 済み | 2026-12-19 | 2026-12-19 | [#200](https://github.com/s1300105/nihongo-school/pull/200) |
 | 2026-12-18 | ユーザー → assets | [3D の素材作りを Codex に引き継ぐ](assets/2026-12-18_アニメーションからCodex_3D素材の引き継ぎ.md) | 済み | 2026-12-18 | 2026-12-18 | [#96](https://github.com/s1300105/nihongo-school/pull/96) |
 | 2026-12-18 | review → content | [町4〜8の教材点検で見つけた採点と表現のずれ](content/2026-12-18_reviewからcontent_町4〜8の教材点検.md) | 済み | 2026-12-18 | 2026-12-18 | [#129](https://github.com/s1300105/nihongo-school/pull/129) |
 | 2026-12-18 | review → content | [Short v3「ありがとう」「すみません」の台本点検](content/2026-12-18_reviewからcontent_Short_v3台本点検.md) | 済み | 2026-12-18 | 2026-12-18 | — |

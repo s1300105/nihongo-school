@@ -36,6 +36,14 @@ describe("town movies", () => {
     expect(clipFor(wide, 390, 844).src).toBe(wide.src);
   });
 
+  it("has a wide and a tall clip for every N5 town after the first", () => {
+    for (const t of N5_TOWNS.filter((t) => t.number > 1)) {
+      const m = townMovie(t.number);
+      expect(m?.src, `town ${t.number}`).toBe(`/movies/town-${t.number}.mp4`);
+      expect(m?.portrait?.src).toBe(`/movies/town-${t.number}-portrait.mp4`);
+    }
+  });
+
   it("has none for a missing town", () => {
     expect(townMovie(undefined)).toBeUndefined();
     expect(townMovie(99)).toBeUndefined();

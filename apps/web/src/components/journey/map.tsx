@@ -149,9 +149,12 @@ export function JourneyMap({
   linkBase = "/home?town=",
   meet,
   passed = [],
+  showJourney = false,
 }: {
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
+  /** Open on the whole journey (the overview's Journey view): after passing a gate. */
+  showJourney?: boolean;
   region: string;
   done?: number;
   kappa3d?: boolean;
@@ -222,7 +225,7 @@ export function JourneyMap({
     const t = setTimeout(() => prefetchMascot(meetWho, MEET_MOVES, YOKAI_W * YOKAI_ZOOM), 1500);
     return () => clearTimeout(t);
   }, [ready, meetWho]);
-  const [overview, setOverview] = useState(false); // the region's 2D map
+  const [overview, setOverview] = useState(showJourney); // the region's 2D map
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it (carried
   // on from where it was, if it began on the page before), and once both are done (whichever comes last) the kappa
   // is at the town's first place.
@@ -237,6 +240,13 @@ export function JourneyMap({
   const greet = useRef(() => {});
   greet.current = () => {
     if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
+  };
+  const closeOverview = () => {
+    setOverview(false);
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("journey")) return;
+    url.searchParams.delete("journey");
+    window.history.replaceState(window.history.state, "", url);
   };
   const endMovie = () => {
     movieOver.current = true;
@@ -1310,7 +1320,7 @@ export function JourneyMap({
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} onClose={() => setOverview(false)} />
+          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={showJourney ? "journey" : "region"} onClose={closeOverview} />
         ) : null}
 
       </div>

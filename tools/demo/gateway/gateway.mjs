@@ -1,5 +1,6 @@
 // Demo-only stand-in for Supabase (REST subset, auth user lookup, storage signed URLs).
 // Runs locally; never used in production.
+import { AsyncLocalStorage } from "node:async_hooks";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -179,7 +180,13 @@ function verifyJwt(token) {
   return claims;
 }
 
+// Inside a request's transaction, an answer waits until the transaction is committed: the browser may call again
+// at once (start a lesson, then finish it), and the next call, on another connection, must see what this one wrote.
+const inTransaction = new AsyncLocalStorage();
+
 function send(res, status, body, headers = {}) {
+  const waiting = inTransaction.getStore();
+  if (waiting) { waiting.push(() => send(res, status, body, headers)); return; }
   const h = { "Access-Control-Allow-Origin": "*", ...headers };
   if (body === undefined || body === null) { res.writeHead(status, h); return res.end(); }
   const data = typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -202,8 +209,10 @@ async function asUser(req, fn) {
   try {
     await client.query("begin");
     await client.query("select set_config('role', $1, true), set_config('request.jwt.claims', $2, true)", [role, JSON.stringify(claims)]);
-    const out = await fn(client, role);
+    const waiting = [];
+    const out = await inTransaction.run(waiting, () => fn(client, role));
     await client.query("commit");
+    for (const answer of waiting) answer();
     return out;
   } catch (e) {
     await client.query("rollback").catch(() => {});

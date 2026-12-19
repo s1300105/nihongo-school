@@ -67,8 +67,11 @@ export default async function GatePage({ params, searchParams }: { params: Promi
         </div>
         {r.passed ? (
           <>
-            <p className="font-bold text-stone-600">The summer land is still being built. Keep your N5 words fresh with Practice.</p>
-            <Link href={BACK} className={btn.green}>
+            <p className="font-bold text-stone-600">The road goes on to the summer coast. See where you are on the journey.</p>
+            <Link href={`${BACK}&journey=1`} className={btn.green}>
+              See the journey
+            </Link>
+            <Link href={BACK} className={btn.ghost}>
               Back to the pass
             </Link>
           </>

@@ -13,13 +13,16 @@ export type Clip = {
 export type Movie = Clip & { portrait?: Clip };
 
 /** By the town arrived at: TOWN_MOVIES[2] is the trip from town 1 into town 2. A town with no clip has no entry. */
-export const TOWN_MOVIES: Partial<Record<number, Movie>> = {
-  2: {
-    src: "/movies/town-2.mp4",
-    poster: "/movies/town-2.jpg",
-    portrait: { src: "/movies/town-2-portrait.mp4", poster: "/movies/town-2-portrait.jpg" },
-  },
-};
+const trip = (town: number): Movie => ({
+  src: `/movies/town-${town}.mp4`,
+  poster: `/movies/town-${town}.jpg`,
+  portrait: { src: `/movies/town-${town}-portrait.mp4`, poster: `/movies/town-${town}-portrait.jpg` },
+});
+
+/** By the town arrived at: TOWN_MOVIES[2] is the trip from town 1 into town 2. A town with no clip has no entry. */
+export const TOWN_MOVIES: Partial<Record<number, Movie>> = Object.fromEntries(
+  [2, 3, 4, 5, 6, 7, 8].map((n) => [n, trip(n)]),
+);
 
 /** The clip for a screen of this size: the tall one on a screen taller than wide, where there is one. */
 export const clipFor = (movie: Movie, width: number, height: number): Clip =>

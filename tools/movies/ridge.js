@@ -184,6 +184,10 @@ export function stage(
     if (o.isBone && o.name.startsWith("arm")) paws.push(o);
   });
   if (paws.length !== 2) throw Error("Missing arm bones");
+  // The mixer skips writes for unchanged tracks. Restore the unmodified
+  // pose before sampling so procedural offsets never compound during a hold.
+  const baseHead = head.quaternion.clone();
+  const basePaws = paws.map((paw) => paw.position.clone());
   // Different glances on the approach: shrine, breeze, lights, rain, steam, summit.
   const [yaw, pitch, tilt] = {
     3: [-0.32, 0.13, 0.04],
@@ -208,13 +212,7 @@ export function stage(
   );
   group.add(shadow);
   shadow.rotation.x = -Math.PI / 2 - 0.092;
-  return (f) => {
-    const tall = camera.aspect < 1;
-    const z =
-      f < 106 ? 0.12 + (106 - f) * 0.02 : 0.12 * (1 - smooth(f, 106, 118));
-    const y = height(0, z);
-    pivot.position.set(0, y, z);
-    shadow.position.set(0, y + 0.012, z);
+  function animate(f) {
     const walk = 1 - smooth(f, 108, 122),
       surprise = smooth(f, 170, 174) * (1 - smooth(f, 187, 198));
     const reaction = smooth(f, 187, 198) * (1 - smooth(f, 236, 244)),
@@ -242,7 +240,11 @@ export function stage(
       end,
       (actions[farewell].getClip().duration * Math.max(0, f - 244)) / 56,
     );
+    head.quaternion.copy(baseHead);
+    paws.forEach((paw, i) => paw.position.copy(basePaws[i]));
     mixer.update(0);
+    baseHead.copy(head.quaternion);
+    paws.forEach((paw, i) => basePaws[i].copy(paw.position));
     // Keep the rounded hands touching the silhouette, including the raised pointing hand.
     for (const paw of paws) {
       const high = smooth(paw.position.y, 0.39, 0.79);
@@ -264,6 +266,44 @@ export function stage(
       m.morphTargetInfluences[d.mouth_a] =
         (gesture === "bow" ? 0 : 0.59) * reaction + 0.56 * end;
     }
+  }
+
+  // Average orientations symmetrically to soften fast nods without delaying
+  // the gesture or changing the timing of the score.
+  const poses = Array.from({ length: 301 }, (_, f) => {
+    animate(f);
+    return head.quaternion.clone();
+  });
+  const turns = poses.map((pose, f) => {
+    if (f < 187) return pose;
+    const q = pose.clone();
+    const radius = gesture === "nod" && f < 240 ? 5 : 3;
+    let total = radius + 1;
+    for (let i = 1; i <= radius; i++) {
+      const weight = radius + 1 - i;
+      const mid = poses[f - i].clone().slerp(poses[Math.min(300, f + i)], 0.5);
+      total += 2 * weight;
+      q.slerp(mid, (2 * weight) / total);
+    }
+    return q;
+  });
+
+  // Stop a render if a pose snaps between consecutive frames.
+  for (let f = 1; f < turns.length; f++) {
+    const degrees = T.MathUtils.radToDeg(turns[f - 1].angleTo(turns[f]));
+    if (!Number.isFinite(degrees) || degrees > 5)
+      throw Error(`Head turn at town ${town}, frame ${f}: ${degrees} degrees`);
+  }
+
+  return (f) => {
+    const tall = camera.aspect < 1;
+    const z =
+      f < 106 ? 0.12 + (106 - f) * 0.02 : 0.12 * (1 - smooth(f, 106, 118));
+    const y = height(0, z);
+    pivot.position.set(0, y, z);
+    shadow.position.set(0, y + 0.012, z);
+    animate(f);
+    head.quaternion.copy(turns[f]);
     wind(f);
     let eye, look, fov;
     const close = f < 90 || (f >= 165 && f < 240);

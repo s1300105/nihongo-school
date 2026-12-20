@@ -11,6 +11,10 @@
     "G127": {
       "explain": "Verb (て-form) + しまう. It has two meanings. 1) “finish (doing) completely”: 宿題をもう書いてしまいました “I've already finished my homework”. 2) “end up doing (by mistake)” and feeling sorry about it: 魚を焼きすぎてしまいました “I went and burned the fish”. The past is てしまいました.",
       "examples": [["魚を焼きすぎてしまいました。", "I went and grilled the fish too long."], ["かっぱさんは、ごちそうを全部食べてしまいました。", "Kappa went and ate the whole feast."]]
+    },
+    "G177": {
+      "explain": "Verb (dictionary or ない-form) + ように言う / 頼む: “tell / ask (someone) to do”. The person takes に: 猫又さんは、かっぱさんに魚を焼くように頼みました “Nekomata asked Kappa to grill the fish”. For “not to”, use ないように.",
+      "examples": [["猫又さんは、かっぱさんに魚を焼くように頼みました。", "Nekomata asked Kappa to grill the fish."], ["猫又さんは、魚を焼きすぎないように言いました。", "Nekomata said not to grill the fish too long."]]
     }
   },
   "sentences": [
@@ -44,7 +48,11 @@
     ["客は、食事をとても喜びました。", "The guests were very pleased with the meal."],
     ["パートの人も、いっしょにごちそうを食べました。", "The part-time staff ate the feast together too."],
     ["かっぱさんは、魚を一つ食べてしまいました。", "Kappa went and ate one of the fish."],
-    ["ごちそうを作るのは楽しいです。", "Making a feast is fun."]
+    ["ごちそうを作るのは楽しいです。", "Making a feast is fun."],
+    ["猫又さんは、かっぱさんに魚を焼くように頼みました。", "Nekomata asked Kappa to grill the fish."],
+    ["猫又さんは、魚を焼きすぎないように言いました。", "Nekomata said not to grill the fish too long."],
+    ["客に、食事の前に手を洗うように言いました。", "I told the guests to wash their hands before the meal."],
+    ["パートの人に、ごちそうを運ぶように頼みました。", "I asked the part-time staff to carry the feast."]
   ],
   "dialogue": [
     ["nekomata", "かっぱさん、今夜だけアルバイトしてくれる？客の食事が遅れているんだ。", "Kappa, could you work for me just tonight? The guests' meal is running late."],

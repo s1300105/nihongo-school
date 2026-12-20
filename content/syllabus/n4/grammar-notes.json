@@ -2821,5 +2821,402 @@
     "The plain form goes straight before と."
    ]
   ]
+ },
+ "G170": {
+  "form": [
+   "verb (ます-stem) + はじめる (start to)",
+   "verb (ます-stem) + だす (suddenly start to)",
+   "verb (ます-stem) + おわる (finish)",
+   "verb (ます-stem) + つづける (keep on)"
+  ],
+  "points": [
+   "The first verb is in the ます-stem: 踊ります → 踊りはじめる.",
+   "だす is for something that starts suddenly, often by itself: 雨が降りだしました.",
+   "The new verb conjugates as usual: 打ちつづけました, 食べおわってから."
+  ],
+  "examples": [
+   [
+    "みんなが踊りはじめました。",
+    "Everyone started dancing.",
+    ""
+   ],
+   [
+    "夜、雨が降りだしました。",
+    "At night, it started to rain.",
+    ""
+   ],
+   [
+    "お菓子を食べおわってから、家に帰りました。",
+    "After we finished eating the sweets, we went home.",
+    ""
+   ],
+   [
+    "鬼さんは太鼓を打ちつづけました。",
+    "Oni kept on playing the drum.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "みんなが踊るはじめました。",
+    "みんなが踊りはじめました。",
+    "Use the ます-stem before はじめる."
+   ],
+   [
+    "鬼さんは太鼓を打ってつづけました。",
+    "鬼さんは太鼓を打ちつづけました。",
+    "つづける joins the ます-stem, not the て-form."
+   ]
+  ]
+ },
+ "G173": {
+  "form": [
+   "verb (dictionary form) + ところです (about to)",
+   "verb (ている) + ところです (in the middle of)",
+   "verb (た-form) + ところです (have just done)"
+  ],
+  "points": [
+   "ところ shows the exact point in an action.",
+   "The verb form before ところ decides the meaning: before, during or just after.",
+   "今、着いたところです means you arrived a moment ago."
+  ],
+  "examples": [
+   [
+    "今、着いたところです。",
+    "We've just arrived.",
+    ""
+   ],
+   [
+    "これから予約をチェックするところです。",
+    "I'm just about to check the reservation.",
+    ""
+   ],
+   [
+    "猫又さんは、部屋を掃除しているところです。",
+    "Nekomata is in the middle of cleaning a room.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "今、着くところです。（もう着いた）",
+    "今、着いたところです。",
+    "For “have just done”, use the た-form before ところ."
+   ]
+  ]
+ },
+ "G174": {
+  "form": [
+   "verb / い-adjective (plain form) + らしい",
+   "noun / な-adjective stem + らしい"
+  ],
+  "points": [
+   "It passes on something you heard, or a guess from what you see: “apparently; I hear”.",
+   "With a noun or な-adjective, put らしい straight after it, with no だ.",
+   "Compare そうです (G139): そうです usually quotes a clear source."
+  ],
+  "examples": [
+   [
+    "部屋が足りないらしいです。",
+    "Apparently there aren't enough rooms.",
+    ""
+   ],
+   [
+    "予約を間違えたらしいです。",
+    "Apparently the reservations got mixed up.",
+    ""
+   ],
+   [
+    "猫又さんの失敗らしいです。",
+    "Apparently it's Nekomata's mistake.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "猫又さんの失敗だらしいです。",
+    "猫又さんの失敗らしいです。",
+    "Put らしい straight after a noun, with no だ."
+   ]
+  ]
+ },
+ "G177": {
+  "form": [
+   "(person に) verb (dictionary form) + ように言う / 頼む",
+   "(person に) verb (ない-form) + ように言う / 頼む (not to)"
+  ],
+  "points": [
+   "It reports a request or an order: “tell / ask (someone) to do”.",
+   "The person you tell or ask takes に.",
+   "For “not to do”, use the ない-form: 焼きすぎないように."
+  ],
+  "examples": [
+   [
+    "猫又さんは、かっぱさんに魚を焼くように頼みました。",
+    "Nekomata asked Kappa to grill the fish.",
+    ""
+   ],
+   [
+    "猫又さんは、魚を焼きすぎないように言いました。",
+    "Nekomata said not to grill the fish too long.",
+    ""
+   ],
+   [
+    "客に、食事の前に手を洗うように言いました。",
+    "I told the guests to wash their hands before the meal.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんを魚を焼くように頼みました。",
+    "かっぱさんに魚を焼くように頼みました。",
+    "The person you ask takes に."
+   ]
+  ]
+ },
+ "G178": {
+  "form": [
+   "verb (dictionary form) + 必要があります",
+   "verb (dictionary form) + 必要はありません (no need to)"
+  ],
+  "points": [
+   "It says something is needed: “need to”.",
+   "The negative usually uses は: 必要はありません “there's no need”.",
+   "With a noun: 予約が必要です."
+  ],
+  "examples": [
+   [
+    "この旅館は、予約する必要があります。",
+    "You need to book at this inn.",
+    ""
+   ],
+   [
+    "謝る必要はありません。",
+    "There's no need to apologize.",
+    ""
+   ],
+   [
+    "外で寝るので、布団を出す必要があります。",
+    "We're sleeping outside, so we need to put out futons.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "予約するの必要があります。",
+    "予約する必要があります。",
+    "A verb goes straight before 必要, with no の."
+   ]
+  ]
+ },
+ "G172": {
+  "form": [
+   "verb (た-form) + まま",
+   "noun + の + まま"
+  ],
+  "points": [
+   "Something stays as it is while you do another thing: 窓を開けたまま寝ました.",
+   "Use the た-form before まま: 開けたまま, 着たまま.",
+   "It often shows the state is a little unusual."
+  ],
+  "examples": [
+   [
+    "窓を開けたまま寝ました。",
+    "I slept with the window left open.",
+    ""
+   ],
+   [
+    "電気をつけたまま、星を見ました。",
+    "We looked at the stars with the light still on.",
+    ""
+   ],
+   [
+    "布団は、外に出したままです。",
+    "The futons are still out where we left them.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "窓を開けるまま寝ました。",
+    "窓を開けたまま寝ました。",
+    "Use the た-form before まま."
+   ]
+  ]
+ },
+ "G175": {
+  "form": [
+   "verb (volitional form) + とする"
+  ],
+  "points": [
+   "“Try to”: you make an effort, often without success: 寝ようとしましたが、眠れませんでした.",
+   "With とき, it means “just as I was about to”: 出ようとしたとき.",
+   "Compare てみる (G124): てみる is trying something out to see what happens."
+  ],
+  "examples": [
+   [
+    "寝ようとしましたが、眠れませんでした。",
+    "I tried to sleep, but I couldn't.",
+    ""
+   ],
+   [
+    "獏さんは、起きようとしました。",
+    "Baku tried to get up.",
+    ""
+   ],
+   [
+    "茶屋を出ようとしたとき、獏さんに会いました。",
+    "Just as we were about to leave the teahouse, we met Baku.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "寝るとしましたが、眠れませんでした。",
+    "寝ようとしましたが、眠れませんでした。",
+    "Use the volitional form before とする: 寝よう."
+   ]
+  ]
+ },
+ "G171": {
+  "form": [
+   "noun + ばかり",
+   "verb (て-form) + ばかりいる"
+  ],
+  "points": [
+   "“Nothing but; only” — there is too much of one thing.",
+   "て + ばかりいる: someone keeps doing only one thing: 食べてばかりいます.",
+   "It often sounds like a complaint."
+  ],
+  "examples": [
+   [
+    "獏さんは、夢ばかり食べます。",
+    "Baku eats nothing but dreams.",
+    ""
+   ],
+   [
+    "かっぱさんは、食べてばかりいます。",
+    "Kappa does nothing but eat.",
+    ""
+   ],
+   [
+    "この道は、坂ばかりです。",
+    "This road is nothing but slopes.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんは、食べるばかりいます。",
+    "かっぱさんは、食べてばかりいます。",
+    "Use the て-form before ばかりいる."
+   ]
+  ]
+ },
+ "G176": {
+  "form": [
+   "verb (dictionary form) + ことがあります (sometimes do)",
+   "verb (ない-form) + ことがあります (sometimes don't)"
+  ],
+  "points": [
+   "It says something happens sometimes, not always.",
+   "Compare the N5 form: た-form + ことがあります means “have done before”.",
+   "The dictionary form here, not the た-form."
+  ],
+  "examples": [
+   [
+    "昼休みに、図書館に行くことがあります。",
+    "Sometimes I go to the library on my lunch break.",
+    ""
+   ],
+   [
+    "朝ご飯を食べないことがあります。",
+    "Sometimes I don't eat breakfast.",
+    ""
+   ],
+   [
+    "バスが来ないことがあります。",
+    "Sometimes the bus doesn't come.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "昼休みに、図書館に行ったことがあります。（ときどき）",
+    "昼休みに、図書館に行くことがあります。",
+    "For “sometimes”, use the dictionary form; the た-form means “have done before”."
+   ]
+  ]
+ },
+ "G179": {
+  "form": [
+   "plain form + かな",
+   "plain form + かしら"
+  ],
+  "points": [
+   "“I wonder”: you say it to yourself or to friends, not in polite talk.",
+   "かしら means the same; it sounds softer and older.",
+   "With a noun, put かな straight after it: 雨かな."
+  ],
+  "examples": [
+   [
+    "今夜は眠れるかな。",
+    "I wonder if I can sleep tonight.",
+    ""
+   ],
+   [
+    "明日は晴れるかな。",
+    "I wonder if it'll be sunny tomorrow.",
+    ""
+   ],
+   [
+    "この坂は、いつ終わるのかしら。",
+    "I wonder when this slope will end.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "今夜は眠れますかな。",
+    "今夜は眠れるかな。",
+    "Use the plain form before かな."
+   ]
+  ]
+ },
+ "G169": {
+  "form": [
+   "verb (て-form) + くる",
+   "verb (て-form) + いく"
+  ],
+  "points": [
+   "てくる: a change up to now (眠くなってきました), or going to do something and coming back (買ってきます).",
+   "ていく: a change from now on, away from now (暗くなっていきます, 勉強していきます).",
+   "Think of くる as toward now, いく as away from now."
+  ],
+  "examples": [
+   [
+    "獏さんは、眠くなってきました。",
+    "Baku has been getting sleepy.",
+    ""
+   ],
+   [
+    "これからも、日本語を勉強していきます。",
+    "I'll keep on studying Japanese from now on.",
+    ""
+   ],
+   [
+    "空が、だんだん暗くなっていきます。",
+    "The sky is getting darker and darker.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "これからも、日本語を勉強してきます。",
+    "これからも、日本語を勉強していきます。",
+    "From now on is ていく; てくる is up to now."
+   ]
+  ]
  }
 }

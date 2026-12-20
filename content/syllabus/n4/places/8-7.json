@@ -12,6 +12,10 @@
     "G138": {
       "explain": "Plain form + といいですね: “I hope …”. You say what you wish would happen: 明日、晴れるといいですね “I hope it's sunny tomorrow”. With friends, といいな or といいね. It is about things you can't control, like the weather or other people.",
       "examples": [["獏さんがよく眠れるといいですね。", "I hope Baku can sleep well."], ["明日、晴れるといいですね。", "I hope it's sunny tomorrow."]]
+    },
+    "G179": {
+      "explain": "Plain form + かな: “I wonder”. You say it to yourself or to friends: 今夜は眠れるかな “I wonder if I can sleep tonight”. かしら means the same and sounds softer and older.",
+      "examples": [["今夜は眠れるかな。", "I wonder if I can sleep tonight."], ["坂の上から、古い町が見えるかな。", "I wonder if we can see the old town from the top of the slope."]]
     }
   },
   "sentences": [
@@ -44,7 +48,11 @@
     ["最も好きな夢は、海の夢です。", "My favorite dream is the sea dream."],
     ["アメリカでもアジアでも、人は夢を見ます。", "People dream in America and in Asia alike."],
     ["アフリカの夢は、なかなかおいしかったです。", "The dreams from Africa were quite tasty."],
-    ["この坂を過ぎると、やはり古い町が見えます。", "Past this slope, as expected, you can see the old town."]
+    ["この坂を過ぎると、やはり古い町が見えます。", "Past this slope, as expected, you can see the old town."],
+    ["今夜は眠れるかな。", "I wonder if I can sleep tonight."],
+    ["坂の上から、古い町が見えるかな。", "I wonder if we can see the old town from the top of the slope."],
+    ["明日は晴れるかな。", "I wonder if it'll be sunny tomorrow."],
+    ["この坂は、いつ終わるのかしら。", "I wonder when this slope will end."]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],

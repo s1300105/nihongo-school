@@ -8,6 +8,12 @@
     "歯医者": ["dentist", "お金持ちの客は、歯医者でした。", "The rich guest was a dentist."],
     "ひげ": ["beard; whiskers", "あの男性は、長いひげがあります。", "That man has a long beard."]
   },
+  "grammar": {
+    "G172": {
+      "explain": "Verb (た-form or ない-form) + まま: “as it is; leaving … as is”. Something stays the same while you do another thing: 窓を開けたまま寝ました “I slept with the window open”. With a noun: その まま.",
+      "examples": [["窓を開けたまま寝ました。", "I slept with the window left open."], ["電気をつけたまま、星を見ました。", "We looked at the stars with the light still on."]]
+    }
+  },
   "sentences": [
     ["星がたくさん見えます。", "I can see lots of stars."],
     ["夜の空に、星がきれいです。", "The stars are beautiful in the night sky."],
@@ -38,7 +44,11 @@
     ["動物園の話を聞いて、かっぱさんも行きたくなりました。", "Hearing about the zoo, Kappa wanted to go too."],
     ["星がきれいなので、外で寝るのはいいですね。", "The stars are beautiful, so sleeping outside is nice."],
     ["猫又さんのひげは長いです。", "Nekomata's whiskers are long."],
-    ["歯医者の客も、はなちゃんの家族も、もう寝ました。", "The dentist guest and Hana's family have gone to sleep."]
+    ["歯医者の客も、はなちゃんの家族も、もう寝ました。", "The dentist guest and Hana's family have gone to sleep."],
+    ["窓を開けたまま寝ました。", "I slept with the window left open."],
+    ["電気をつけたまま、星を見ました。", "We looked at the stars with the light still on."],
+    ["かっぱさんは、服を着たまま寝てしまいました。", "Kappa went and fell asleep with his clothes on."],
+    ["布団は、外に出したままです。", "The futons are still out where we left them."]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],

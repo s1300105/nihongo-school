@@ -10,6 +10,10 @@
     "G144": {
       "explain": "Plain form + のに, rest of the sentence: “even though …”. It shows the result is not what you expected, often with surprise or complaint: 予約したのに、部屋がありません “Even though I booked, there's no room”. With a noun or な-adjective, use な + のに: 雨なのに “even though it's raining”.",
       "examples": [["予約したのに、部屋がありません。", "Even though I booked, there's no room."], ["早く寝たのに、眠いです。", "Even though I went to bed early, I'm sleepy."]]
+    },
+    "G178": {
+      "explain": "Verb (dictionary form) + 必要があります: “need to”. The negative 必要はありません means “there's no need to”: 謝る必要はありません. With a noun: 予約が必要です.",
+      "examples": [["この旅館は、予約する必要があります。", "You need to book at this inn."], ["謝る必要はありません。", "There's no need to apologize."]]
     }
   },
   "sentences": [
@@ -42,7 +46,11 @@
     ["遅れたのは、仕方がありません。", "Being late can't be helped."],
     ["丁寧に話すのは、難しいです。", "Speaking politely is difficult."],
     ["急いで来たのに、部屋がありませんでした。", "Even though I hurried here, there was no room."],
-    ["公務員の客は、部屋がなくても怒りませんでした。", "The official guest didn't get angry even without a room."]
+    ["公務員の客は、部屋がなくても怒りませんでした。", "The official guest didn't get angry even without a room."],
+    ["この旅館は、予約する必要があります。", "You need to book at this inn."],
+    ["謝る必要はありません。", "There's no need to apologize."],
+    ["予約の紙を、丁寧に見る必要があります。", "You need to look at the booking sheet carefully."],
+    ["外で寝るので、布団を出す必要があります。", "We're sleeping outside, so we need to put out futons."]
   ],
   "dialogue": [
     ["clerk", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],

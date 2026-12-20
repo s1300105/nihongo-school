@@ -9,6 +9,10 @@
     "G135": {
       "explain": "Verb (た-form) + らどうですか: “why don't you …?”. It gently suggests something to the other person: 少し休んだらどうですか “Why don't you rest a little?”. With friends, just らどう？: お茶を飲んだらどう？",
       "examples": [["少し休んだらどうですか。", "Why don't you rest a little?"], ["早く寝たらどうですか。", "Why don't you go to bed early?"]]
+    },
+    "G175": {
+      "explain": "Verb (volitional form) + とする: “try to; be about to”. You try, but it often doesn't work: 寝ようとしましたが、眠れませんでした “I tried to sleep, but couldn't”.",
+      "examples": [["寝ようとしましたが、眠れませんでした。", "I tried to sleep, but I couldn't."], ["獏さんは、起きようとしました。", "Baku tried to get up."]]
     }
   },
   "sentences": [
@@ -41,7 +45,11 @@
     ["夜おそくまで起きているのは、おかしいです。", "Staying up so late isn't right."],
     ["茶屋で、獏さんは夢の話をしました。", "At the teahouse, Baku talked about dreams."],
     ["獏さんは、茶屋のいすで眠っていました。", "Baku was sleeping on a chair at the teahouse."],
-    ["今夜は、いい夢を見たいです。", "I want to have a nice dream tonight."]
+    ["今夜は、いい夢を見たいです。", "I want to have a nice dream tonight."],
+    ["寝ようとしましたが、眠れませんでした。", "I tried to sleep, but I couldn't."],
+    ["獏さんは、起きようとしました。", "Baku tried to get up."],
+    ["茶屋を出ようとしたとき、獏さんに会いました。", "Just as we were about to leave the teahouse, we met Baku."],
+    ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],

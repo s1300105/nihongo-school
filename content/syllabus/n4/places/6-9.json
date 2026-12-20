@@ -8,6 +8,12 @@
     "特別": ["special", "今夜は特別な夜です。", "Tonight is a special night."],
     "柔道": ["judo", "鬼さんは柔道も上手です。", "Oni is good at judo too."]
   },
+  "grammar": {
+    "G170": {
+      "explain": "Verb (ます-stem) + はじめる / だす / おわる / つづける. はじめる “start to”, だす “suddenly start to”, おわる “finish”, つづける “keep on”: 踊りはじめました “started dancing”, 雨が降りだしました “it started to rain”, 食べおわりました “finished eating”, 打ちつづけました “kept on playing (the drum)”.",
+      "examples": [["みんなが踊りはじめました。", "Everyone started dancing."], ["鬼さんは太鼓を打ちつづけました。", "Oni kept on playing the drum."]]
+    }
+  },
   "sentences": [
     ["春は花見に行きます。", "In spring we go cherry-blossom viewing."],
     ["花見のお弁当を作りました。", "I made a lunch for cherry-blossom viewing."],
@@ -38,7 +44,12 @@
     ["この展覧会は特別です。", "This exhibition is special."],
     ["春の花見に、また来てください。", "Please come again for cherry-blossom viewing in spring."],
     ["番組の人が鬼さんに話を聞きました。", "The program staff interviewed Oni."],
-    ["どんどん踊りましょう。", "Let's keep on dancing."]
+    ["どんどん踊りましょう。", "Let's keep on dancing."],
+    ["みんなが踊りはじめました。", "Everyone started dancing."],
+    ["鬼さんは太鼓を打ちつづけました。", "Oni kept on playing the drum."],
+    ["夜、雨が降りだしました。", "At night, it started to rain."],
+    ["お菓子を食べおわってから、家に帰りました。", "After we finished eating the sweets, we went home."],
+    ["子どもたちは、夜おそくまで歌いつづけました。", "The children kept singing until late at night."]
   ],
   "dialogue": [
     ["oni", "今夜は特別な夜だね。人がどんどん集まってきたよ。", "Tonight is a special night. More and more people are gathering."],

@@ -6,6 +6,12 @@
     "なるほど": ["I see; that makes sense", "なるほど、よくわかりました。", "I see, that makes sense now."],
     "うち": ["home; my house; our", "うちの村は、川のそばにあります。", "My village is by the river."]
   },
+  "grammar": {
+    "G169": {
+      "explain": "Verb (て-form) + くる / いく. てくる: a change up to now, or coming back after doing: 眠くなってきました “I've been getting sleepy”. ていく: a change from now on: これからも勉強していきます “I'll keep studying from now on”.",
+      "examples": [["獏さんは、眠くなってきました。", "Baku has been getting sleepy."], ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."]]
+    }
+  },
   "sentences": [
     ["特に、灯台の町が楽しかったです。", "The lighthouse town was especially fun."],
     ["夏は、特に夜の空がきれいです。", "In summer, the night sky is especially beautiful."],
@@ -36,7 +42,12 @@
     ["例えば、鬼さんの太鼓は、とても大きい音でした。", "For example, Oni's drum made a very big sound."],
     ["獏さんは、やっぱり旅行の話が好きです。", "Baku really does love travel stories."],
     ["うちに帰ったら、また日記を読みます。", "When I get home, I'll read my diary again."],
-    ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is almost over."]
+    ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is almost over."],
+    ["獏さんは、眠くなってきました。", "Baku has been getting sleepy."],
+    ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."],
+    ["夏の間、いろいろな町を歩いてきました。", "All summer, we've walked through all kinds of towns."],
+    ["空が、だんだん暗くなっていきます。", "The sky is getting darker and darker."],
+    ["茶屋で、お茶を買ってきます。", "I'll go buy some tea at the teahouse and come back."]
   ],
   "dialogue": [
     ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],

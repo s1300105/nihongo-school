@@ -11,6 +11,10 @@
     "G160": {
       "explain": "Period + に + number of times: “… times per (period)”. 一週間に二回 “twice a week”, 一日に三回 “three times a day”, 一年に一回 “once a year”. The period comes first, with に, then the count with 回.",
       "examples": [["一週間に二回、プールに通います。", "I go to the pool twice a week."], ["一日に三回、ご飯を食べます。", "I eat three times a day."]]
+    },
+    "G176": {
+      "explain": "Verb (dictionary or ない-form) + ことがあります: “sometimes (do)”. 昼休みに、図書館に行くことがあります “Sometimes I go to the library on my lunch break”. Compare た-form + ことがあります (N5): “have done before”.",
+      "examples": [["昼休みに、図書館に行くことがあります。", "Sometimes I go to the library on my lunch break."], ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."]]
     }
   },
   "sentences": [
@@ -43,7 +47,11 @@
     ["獏さんは、一年に一回、古い町に通います。", "Baku goes to the old town once a year."],
     ["昼休みは、いつも同じ店に通います。", "On my lunch break, I always go to the same shop."],
     ["郊外の家は、ガソリンスタンドから遠いです。", "The house in the suburbs is far from the gas station."],
-    ["夕方、一時間に一回、音が聞こえます。", "In the evening, you hear a sound once an hour."]
+    ["夕方、一時間に一回、音が聞こえます。", "In the evening, you hear a sound once an hour."],
+    ["昼休みに、図書館に行くことがあります。", "Sometimes I go to the library on my lunch break."],
+    ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."],
+    ["郊外から、歩いて学校に通うことがあります。", "Sometimes I walk to school from the suburbs."],
+    ["バスが来ないことがあります。", "Sometimes the bus doesn't come."]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],

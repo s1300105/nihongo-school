@@ -1,0 +1,48 @@
+name: Deploy
+
+# Vercel の本番へのデプロイ。Vercel の Git 連携の自動デプロイは止めてあり（apps/web/vercel.json の
+# git.deploymentEnabled: false）、main でアプリに関わるファイルが変わったときだけ、ここからデプロイフックを呼ぶ。
+# 無料プランは 24 時間で 100 回までで、ビルドを飛ばしたデプロイも 1 回に数えるため（docs/システム構成.md の 6 節）。
+# パスは apps/web/scripts/vercel-ignore-build.sh の APP_PATHS と同じにする。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "!apps/web/scripts/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".nvmrc"
+      - ".node-version"
+  # 手で本番をデプロイし直すとき（上限で止まった後など）。Actions の画面の「Run workflow」から。
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 続けて main に入ったときは、最後の 1 回だけ呼ぶ（デプロイフックは main の最新を作るので、前の分は要らない）。
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  vercel:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Wait briefly so that merges in a row become one deployment
+        if: github.event_name == 'push'
+        run: sleep 60
+      - name: Call the Vercel deploy hook for main
+        env:
+          # 2026-12-20 に入れた Secret は名前が VERCEL_DEPLOY_HOCK_URL（綴り違い）。正しい名前で入れ直したら、こちらは消してよい。
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL || secrets.VERCEL_DEPLOY_HOCK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Secret VERCEL_DEPLOY_HOOK_URL がない。docs/システム構成.md の 6 節の手順で入れる。"
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK" -o /dev/null
+          echo "デプロイを頼んだ（Vercel の画面で進み具合を見る）"

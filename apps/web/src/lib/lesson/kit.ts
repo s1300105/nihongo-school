@@ -19,6 +19,39 @@ export const overlaps = (a: string, b: string) => {
 };
 export const KANJI = /[一-鿿]/;
 
+/** Broader words and the words they also name: a picture of りんご is also 果物, of タクシー also 車. */
+const BROADER: Record<string, string[]> = {
+  果物: ["りんご", "みかん"],
+  肉: ["牛肉", "とり肉"],
+  食べ物: ["パン", "りんご", "みかん", "果物", "野菜", "魚", "肉", "卵", "ご飯", "カレー", "牛肉", "とり肉", "お菓子", "飴", "お弁当"],
+  飲み物: ["水", "お茶", "紅茶", "コーヒー", "牛乳", "お酒"],
+  お菓子: ["飴"],
+  動物: ["犬", "猫", "鳥", "魚"],
+  車: ["タクシー"],
+  服: ["靴", "シャツ", "帽子", "靴下", "ズボン", "コート", "ネクタイ"],
+  建物: ["ホテル", "家", "店", "駅", "学校", "会社", "病院", "郵便局", "お寺", "レストラン", "喫茶店", "デパート", "銀行", "八百屋"],
+  店: ["八百屋", "レストラン", "喫茶店", "デパート"],
+  家族: ["お父さん", "お母さん", "おじいさん", "おばあさん"],
+  子供: ["男の子", "女の子"],
+  男: ["男の子"],
+  女: ["女の子"],
+  病気: ["風邪"],
+  お風呂: ["風呂", "温泉"],
+  風呂: ["お風呂", "温泉"],
+  トイレ: ["お手洗い"],
+  お手洗い: ["トイレ"],
+  ボールペン: ["ペン"],
+  ペン: ["ボールペン"],
+};
+/** Two words one picture could both be right for (the same thing, or one the kind of the other): never offer one
+ * as a wrong answer against the other. */
+export const alike = (a: Pick<BuiltWord, "code" | "label" | "meaning" | "picture">, b: Pick<BuiltWord, "code" | "label" | "meaning" | "picture">) =>
+  a.code === b.code ||
+  (!!a.picture && a.picture === b.picture) ||
+  overlaps(a.meaning, b.meaning) ||
+  (BROADER[a.label] ?? []).includes(b.label) ||
+  (BROADER[b.label] ?? []).includes(a.label);
+
 /** Where each tile of a sentence starts in its text (null if the tiles do not spell it). */
 export function tileSpots(s: Pick<BuiltSentence, "ja" | "tiles">): { tile: string; at: number }[] | null {
   const spots: { tile: string; at: number }[] = [];
@@ -111,7 +144,10 @@ export type KitContext = {
 export type Kit = ReturnType<typeof makeKit>;
 
 export function makeKit(ctx: KitContext) {
-  const { rand, known, gated } = ctx;
+  const { rand, gated } = ctx;
+  // While new words come one by one, only the words met so far (set with `only`).
+  let have: Set<string> | null = null;
+  const knownNow = () => (have ? ctx.known.filter((k) => have!.has(k.code)) : ctx.known);
   const options = (answer: string, pool: string[], n = 3) => {
     const others = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand).slice(0, n);
     const all = shuffle([answer, ...others], rand);
@@ -122,13 +158,15 @@ export function makeKit(ctx: KitContext) {
   // or else the word's own example.
   const used = new Map<string, number>();
   const sentenceSet = new Set(ctx.sentences.map((x) => x.ja));
-  // While new words come one by one, only sentences readable so far (set with `only`).
+  // ... and only sentences readable so far.
   let readable: ((s: BuiltSentence) => boolean) | null = null;
-  const only = (f: ((s: BuiltSentence) => boolean) | null) => {
+  /** From now on, only sentences `f` can read and only the words in `words` (a set that may grow), or (null) all. */
+  const only = (f: ((s: BuiltSentence) => boolean) | null, words: Set<string> | null = null) => {
     readable = f;
+    have = f ? words : null;
   };
   /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
-  const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean): InSentence | null => {
+  const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean, card = false): InSentence | null => {
     const found = ctx.sentences
       .filter((x) => x.words.includes(w.code) && (!ok || ok(x)) && (!readable || readable(x)))
       .flatMap((x) => {
@@ -142,15 +180,16 @@ export function makeKit(ctx: KitContext) {
       used.set(pick.s.ja, fewest + 1);
       return pick;
     }
-    // (the word's own example, unless it has words not met yet: content built before `uses` was kept is trusted. Its
-    // grammar may be this lesson's, explained right after the new words, as the example was written to show it.)
+    // (the word's own example, unless it has words not met yet: content built before `uses` was kept is trusted. On
+    // the word's card its grammar may be this lesson's, explained right after the new words, as the example was
+    // written to show it; a question on it waits until that grammar is explained.)
     const own = { ja: w.ja, en: w.en, accepted: [], tiles: [], words: w.uses?.words ?? [w.code], grammar: w.uses?.grammar ?? [] };
-    if (w.uses && readable && !readable({ ...own, grammar: [] })) return null;
+    if (w.uses && readable && !readable(card ? { ...own, grammar: [] } : own)) return null;
     const m = w.ja ? markOf(w.ja, w) : null;
     return m ? { s: own, ...m } : null;
   };
   /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
-  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = known, sameKindOnly = false) => {
+  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = knownNow(), sameKindOnly = false) => {
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
     const kind = formKind(w, c.mark);
@@ -178,12 +217,12 @@ export function makeKit(ctx: KitContext) {
   const meaningOf = (w: BuiltWord): Exercise => {
     const c = inSentence(w);
     if (!c) {
-      const o = options(w.meaning, known.map((k) => k.meaning));
+      const o = options(w.meaning, knownNow().map((k) => k.meaning));
       return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer };
     }
     // (wrong meanings: other readable sentences', and when there are few, known words' example sentences')
     const pool = ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.en);
-    const o = options(c.s.en, pool.length >= 3 ? pool : [...pool, ...known.filter((k) => k.en && k.code !== w.code).map((k) => k.en)]);
+    const o = options(c.s.en, pool.length >= 3 ? pool : [...pool, ...knownNow().filter((k) => k.en && k.code !== w.code).map((k) => k.en)]);
     return { kind: "choice", label: "What does this mean?", prompt: c.s.ja, promptJa: true, mark: c.mark, say: c.s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** The word missing from its sentence, the English telling which (and a picture when there is one). */
@@ -213,7 +252,7 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
-    const all = standIns(w, c, 3 * (w.pos === "verb" ? 10 : 1), known, true).map((x) => before + x.f + after);
+    const all = standIns(w, c, 3 * (w.pos === "verb" ? 10 : 1), knownNow(), true).map((x) => before + x.f + after);
     // A verb of the same kind still may not fit its subject or object (春に花が話します): only sentences the
     // content has. Too few, and the caller asks the meaning instead.
     return (w.pos === "verb" ? all.filter((x) => sentenceSet.has(x)) : all).slice(0, 3);
@@ -230,7 +269,7 @@ export function makeKit(ctx: KitContext) {
   const pictureOf = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
     const seenPics = new Set([w.picture]);
-    const others = shuffle(known.filter((k) => k.picture && k.code !== w.code), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
+    const others = shuffle(knownNow().filter((k) => k.picture && !alike(k, w)), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
     return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
@@ -238,7 +277,7 @@ export function makeKit(ctx: KitContext) {
   /** "What is this?" with a picture and four Japanese words. */
   const wordOfPicture = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
-    const o = options(w.label, known.filter((k) => k.picture !== w.picture).map((k) => k.label));
+    const o = options(w.label, knownNow().filter((k) => !alike(k, w)).map((k) => k.label));
     if (o.options.length < 3) return null;
     return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
   };
@@ -248,7 +287,7 @@ export function makeKit(ctx: KitContext) {
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
     const c = inSentence(w, (x) => x.ja.includes(w.label));
     if (!c || c.mark !== w.label) return null;
-    const o = options(w.reading, known.filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
+    const o = options(w.reading, knownNow().filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
     if (o.options.length < 3) return null;
     return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };
   };
@@ -299,7 +338,7 @@ export function makeKit(ctx: KitContext) {
     const pool =
       want === "particle"
         ? [...ctx.particles].filter((x) => !(SWAPS[spot.tile] ?? []).includes(x))
-        : known
+        : knownNow()
             .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && !overlaps(k.meaning, meant))
             .map((k) => k.label)
             .filter((x) => !own.has(x));
@@ -314,7 +353,7 @@ export function makeKit(ctx: KitContext) {
     // (これは X です names a thing: nouns only)
     const isThing = (k: BuiltWord) => !k.pos || k.pos === "noun";
     if (!w.picture || !ctx.koreKnown || !isThing(w)) return null;
-    const others = known.filter((k) => k.picture && isThing(k) && k.code !== w.code && k.picture !== w.picture && !k.label.includes("〜"));
+    const others = knownNow().filter((k) => k.picture && isThing(k) && !alike(k, w) && !k.label.includes("〜"));
     const named = rand() < 0.5 || !others.length ? w : others[Math.floor(rand() * others.length)];
     const statement = `これは${named.label}です。`;
     const yes = named === w;
@@ -358,7 +397,7 @@ export function makeKit(ctx: KitContext) {
   /** "Which one doesn't belong?": three known words of one kind and one of another (and the four words). */
   const oddOneOut = (): { x: Exercise; words: BuiltWord[] } | null => {
     const byKind = new Map<string, BuiltWord[]>();
-    for (const k of known) if (k.category) byKind.set(k.category, [...(byKind.get(k.category) ?? []), k]);
+    for (const k of knownNow()) if (k.category) byKind.set(k.category, [...(byKind.get(k.category) ?? []), k]);
     const kinds = shuffle([...byKind.keys()].filter((c) => byKind.get(c)!.length >= 3), rand);
     for (const main of kinds) {
       const others = shuffle([...byKind.keys()].filter((c) => c !== main), rand);
@@ -383,7 +422,7 @@ export function makeKit(ctx: KitContext) {
   /** A picture and three or four sentences: which one goes with it? (Each sentence names one pictured word.) */
   const sentenceForPicture = (sentences: BuiltSentence[]): { x: Exercise; s: BuiltSentence } | null => {
     // Grouped by picture, not by word: two words can share one picture (肉 and 牛肉).
-    const pictureOfCode = new Map(known.filter((k) => k.picture).map((k) => [k.code, k.picture!] as const));
+    const pictureOfCode = new Map(knownNow().filter((k) => k.picture).map((k) => [k.code, k.picture!] as const));
     const groups = new Map<string, BuiltSentence[]>();
     for (const x of sentences) {
       const pics = [...new Set(x.words.flatMap((c) => (pictureOfCode.has(c) ? [pictureOfCode.get(c)!] : [])))];
@@ -391,7 +430,12 @@ export function makeKit(ctx: KitContext) {
     }
     const codes = shuffle([...groups.keys()], rand);
     if (codes.length < 3) return null;
-    const picked = codes.slice(0, 4).map((c) => ({ c, x: shuffle(groups.get(c)!, rand)[0] }));
+    // (the other sentences' pictured words must not also fit the picture: 果物 under a picture of りんご)
+    const wordsOf = (pic: string) => knownNow().filter((k) => k.picture === pic);
+    const target0 = codes[0];
+    const rest = codes.slice(1).filter((c) => !wordsOf(c).some((a) => wordsOf(target0).some((b) => alike(a, b))));
+    if (rest.length < 2) return null;
+    const picked = [target0, ...rest.slice(0, 3)].map((c) => ({ c, x: shuffle(groups.get(c)!, rand)[0] }));
     const target = picked[0];
     const all = shuffle(picked, rand);
     const x: Exercise = {

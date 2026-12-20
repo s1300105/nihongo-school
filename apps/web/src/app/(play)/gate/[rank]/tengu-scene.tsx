@@ -32,16 +32,15 @@ export function TenguScene({
   }, [line, at]);
   return (
     <div className="relative flex min-h-dvh flex-col items-center justify-end overflow-hidden bg-[linear-gradient(180deg,#bfe3f5_0%,#eaf5fb_45%,#fbf3ea_100%)] px-6 pb-10">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[12%] flex justify-center">
-        {/* the great red torii on the summit */}
-        <svg viewBox="0 0 200 140" className="w-[min(80vw,26rem)] opacity-90">
-          <path d="M8 22 Q100 2 192 22 L188 34 Q100 16 12 34 Z" fill="#c8323c" />
-          <rect x="22" y="40" width="156" height="10" rx="2" fill="#c8323c" />
-          <rect x="40" y="28" width="12" height="112" fill="#b52a33" />
-          <rect x="148" y="28" width="12" height="112" fill="#b52a33" />
-          <rect x="94" y="36" width="12" height="16" fill="#3b2f2a" />
-        </svg>
-      </div>
+      {/* the great red torii on the summit, over the sea of clouds (the town map's own torii; the clouds below hold the tengu and his words) */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
+      <img
+        src="/scenes/pass-gate.jpg"
+        alt=""
+        aria-hidden
+        decoding="async"
+        className="pointer-events-none absolute inset-0 size-full object-cover object-top"
+      />
       <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-4 text-center">
         <Mascot character="tengu" action={action} once={action !== "idle"} size={200} />
         <button

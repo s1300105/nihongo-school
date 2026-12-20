@@ -22,7 +22,12 @@
 
 ## 出ている依頼
 
-（今はない）
+| 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
+|---|---|---|---|---|
+| 2026-12-19 | content → review | [N5全町再点検の修正の点検](review/2026-12-19_contentからreview_N5全町再点検の点検.md) | 出した | — |
+| 2026-12-19 | review → content | [N5全8町の会話・学習順・日英の添削と練習文の追加案](content/2026-12-19_reviewからcontent_N5全町再点検.md) | 受けた | 2026-12-19 |
+| 2026-12-20 | content → app | [N4 の町1 の教材（#268）を読み込めるようにしてほしい：電話の相手・話し手の名前・テスト・点検の道具](app/2026-12-20_contentからapp_N4町1の教材の読み込み.md) | 出した | — |
+| 2026-12-20 | content → review | [N4 の町1 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町1の教材の点検.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -38,6 +43,7 @@
 | 2026-12-19 | review → app | [春の関所に合格したことをホームでも示してください](app/2026-12-19_reviewからapp_春の関所の合格後の案内.md) | 済み | 2026-12-19 | 2026-12-19 | [#216](https://github.com/s1300105/nihongo-school/pull/216) |
 | 2026-12-19 | review → app | [通常レッスンで電話の効果音を先読みしない](app/2026-12-19_reviewからapp_レッスンの効果音の先読み.md) | 済み | 2026-12-19 | 2026-12-19 | [#227](https://github.com/s1300105/nihongo-school/pull/227) |
 | 2026-12-19 | review → app | [デモでレッスンを終えると、保存に失敗することがある](app/2026-12-19_reviewからapp_デモの保存応答.md) | 済み | 2026-12-19 | 2026-12-19 | [#187](https://github.com/s1300105/nihongo-school/pull/187) |
+| 2026-12-19 | review → app | [N5の復習で使う語の順番と、絵・会話の採点を直す](app/2026-12-19_reviewからapp_N5全町再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#259](https://github.com/s1300105/nihongo-school/pull/259) |
 | 2026-12-19 | review → app | [N5本番の絵の問題の録音不足と読みの再収録](app/2026-12-19_reviewからapp_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#238](https://github.com/s1300105/nihongo-school/pull/238)、[#243](https://github.com/s1300105/nihongo-school/pull/243) |
 | 2026-12-19 | review → app | [初回カードの表示順で未習の例文を止める](app/2026-12-19_reviewからapp_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#245](https://github.com/s1300105/nihongo-school/pull/245) |
 | 2026-12-19 | content → review | [N5の英文と録音の読みの点検](review/2026-12-19_contentからreview_N5の英文と録音の読みの点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Vercel の「Ignored Build Step」（apps/web/vercel.json の ignoreCommand）。
-# 本番の画面に関わるファイルが変わっていなければビルドしない（ビルドの時間を減らすため。飛ばしたデプロイも Vercel の 1 日 100 回には数えられるので、回数は vercel.json の git.deploymentEnabled で main だけにして減らしている）。
+# 本番の画面に関わるファイルが変わっていなければビルドしない。デプロイそのものは .github/workflows/deploy.yml が同じパスの変更のときだけ頼むので、これは手で頼んだときなどの念のための確かめ。
+# 同じパスを .github/workflows/deploy.yml の paths にも書いている。変えるときは両方を直す。
 # 終了コード：0 = ビルドしない、1 = ビルドする。迷ったときは必ずビルドする。
 # 見なすパスと理由は docs/システム構成.md の 6 節。
 set -u

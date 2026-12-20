@@ -1,14 +1,16 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { buildPlaceLesson, type PlaceLessonInput } from "./place";
+import { answers, buildPlaceLesson, shownWrong, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
 let built: BuiltPlace;
 let before: Set<string>;
 let market: { seq: number; content: BuiltPlace }[] = [];
+let syllabusPlaces: Awaited<ReturnType<typeof offlineTagger>>["places"] = [];
 beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
+  syllabusPlaces = places;
   const place = places.find((p) => p.town === 2 && p.number === 1)!;
   const file = placeFiles("n5").find(([t, n]) => t === 2 && n === 1)![2];
   built = (await buildPlace(place, file, tag, { explanations: notesFor("n5").explanations })).built;
@@ -118,7 +120,8 @@ describe("buildPlaceLesson", () => {
     return buildPlaceLesson({
       place,
       earlier,
-      before: new Set(known.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)])),
+      // (and everything the syllabus teaches before, as in the app: town 1's です and は)
+      before: new Set([...known.flatMap((p) => [...p.content.words.map((w) => w.code), ...p.content.grammar.map((g) => g.code)]), ...syllabusPlaces.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code))]),
       seen,
       lesson,
       firstTime: true,
@@ -182,15 +185,17 @@ describe("buildPlaceLesson", () => {
     for (const lesson of [1, 2, 3] as const) {
       const xs = late(lesson, 5);
       const labels = new Set(market.flatMap((p) => p.content.words.map((w) => w.label)));
-      const alone = new Set<string>(); // new words no sentence can show yet: asked on their own
+      // New words no sentence can ask yet (none readable, or only ones with the lesson's grammar, explained after
+      // the new words): asked on their own.
+      const alone = new Set<string>();
       for (const e of xs) {
-        if (e.kind === "intro" && !e.phrase.exampleJa) alone.add(e.phrase.expression);
+        if (e.kind === "intro") alone.add(e.phrase.expression);
         if (e.kind === "intro") {
           // (or no example at all, while no sentence with the word can be read yet: 好き before its grammar)
           if (e.phrase.exampleJa) expect(e.phrase.mark && e.phrase.exampleJa.includes(e.phrase.mark)).toBeTruthy();
           else expect(e.phrase.exampleEn).toBe("");
         }
-        if (e.kind === "choice" && e.promptJa && !alone.has(e.prompt)) expect(labels.has(e.prompt)).toBe(false);
+        if (e.kind === "choice" && e.promptJa && !alone.has(e.prompt)) expect([e.prompt, labels.has(e.prompt)]).toEqual([e.prompt, false]);
         if (e.kind === "listen") expect(e.options.every((o) => !labels.has(o))).toBe(true);
         // (pictures, and matching pairs, are single words)
         if (e.kind === "picture") expect(labels.has(e.prompt)).toBe(true);
@@ -251,4 +256,68 @@ describe("a new word's card, the first time", () => {
       expect(card?.kind === "intro" && card.phrase.exampleJa).not.toContain("二");
     }
   }, 60000);
+});
+
+describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからapp_N5全町再点検.md)", () => {
+  const built = new Map<string, { seq: number; content: BuiltPlace }>();
+  let places: Awaited<ReturnType<typeof offlineTagger>>["places"];
+  beforeAll(async () => {
+    const t = await offlineTagger("n5");
+    places = t.places;
+    const pictures = pictureCodes();
+    for (const [town, n, f] of placeFiles("n5").filter(([town]) => town <= 3 || town === 6)) {
+      const p = places.find((x) => x.town === town && x.number === n)!;
+      built.set(`${town}-${n}`, { seq: p.seq, content: (await buildPlace(p, f, t.tag, { pictures, categories: wordCategories("n5"), ...notesFor("n5") })).built });
+    }
+  }, 120000);
+  const lessonAt = (name: string, lesson: 1 | 2 | 3, meets: number, seed: number) => {
+    const p = built.get(name)!;
+    const earlier = [...built.values()].filter((q) => q.seq < p.seq).sort((a, b) => a.seq - b.seq).slice(-8);
+    const before = new Set(places.filter((q) => q.seq < p.seq).flatMap((q) => q.items.map((i) => i.code)));
+    const seen = new Map<string, number>();
+    for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
+    return buildPlaceLesson({ place: p, earlier, before, seen, lesson, firstTime: true, seed }).exercises;
+  };
+
+  it("never marks wrong a word that also names the picture (果物 under りんご, 車 under タクシー)", () => {
+    const apple = built.get("2-2")!.content.words.find((w) => w.label === "りんご")!.picture!;
+    const taxi = built.get("3-6")!.content.words.find((w) => w.label === "タクシー")!.picture!;
+    for (const [name, lesson, meets] of [["2-2", 3, 12], ["2-2", 2, 12], ["2-2", 1, 0], ["3-6", 1, 6], ["3-6", 3, 12]] as const)
+      for (const seed of [1, 2, 3, 4]) {
+        for (const x of lessonAt(name, lesson, meets, seed)) {
+          if (x.kind === "truefalse" && !x.answer) expect([x.picture, x.statement]).not.toEqual([apple, "これは果物です。"]);
+          if (x.kind === "truefalse" && !x.answer) expect([x.picture, x.statement]).not.toEqual([taxi, "これは車です。"]);
+          if (x.kind === "picture" && x.prompt === "果物") expect(x.options).not.toContain(apple);
+          if (x.kind === "choice" && x.picture === apple) expect(x.options).not.toContain("果物");
+          if (x.kind === "choice" && x.label === "What is this?" && x.options.includes("大きい")) expect(x.options).not.toContain("大きな");
+        }
+      }
+  });
+
+  it("asks you to answer only lines you answer: not a turn to someone else, nor a mistake the scene corrects", () => {
+    const d = (name: string) => built.get(name)!.content.dialogue;
+    expect(answers(d("1-2"), 2)).toBe(false); // (たぬきさんですか, after Kappa's こんにちは)
+    expect(answers(d("1-2"), 4)).toBe(true); // (そうですか。はじめまして。 to Kitsune)
+    expect(answers(d("1-3"), 5)).toBe(false); // (おやすみなさい、かっぱさん, after Tanuki)
+    const sixThree = d("6-3");
+    const wrong = sixThree.findIndex((l) => l.ja.includes("私のお兄さん"));
+    expect(shownWrong(sixThree, wrong)).toBe(true);
+    expect(answers(sixThree, wrong)).toBe(false);
+    for (const seed of [1, 2, 3, 4])
+      for (const x of lessonAt("6-3", 3, 6, seed)) {
+        if (x.kind === "say") expect(x.items.some((i) => i.text.includes("私のお兄さん"))).toBe(false);
+        if (x.kind === "choice" && x.optionsJa && x.label.endsWith("How do you answer?")) expect(x.options[x.answer]).not.toContain("私のお兄さん");
+      }
+  });
+
+  it("the first time, shows no new word before its card: not in the review, nor in an option", () => {
+    for (const [name, lesson, meets, word] of [["1-1", 2, 0, "私"], ["2-1", 2, 0, "店"], ["3-1", 2, 0, "村"], ["6-5", 2, 0, "靴"]] as const) {
+      const xs = lessonAt(name, lesson, meets, 1);
+      const card = xs.findIndex((x) => x.kind === "intro" && x.phrase.expression === word);
+      expect(card).toBeGreaterThan(0);
+      // (靴 is in 靴下, another of the lesson's words: look for it alone)
+      const has = (x: (typeof xs)[number]) => JSON.stringify(x).replace(/靴下/g, "").includes(word);
+      expect(xs.slice(0, card).filter(has)).toEqual([]);
+    }
+  });
 });

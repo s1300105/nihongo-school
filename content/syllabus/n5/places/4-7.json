@@ -96,7 +96,7 @@
     ["I go to the library to read books.", "図書館に本を[買い]に行きます。", "読み", "書き", "The teacher wrote “read”, so it is 読み; 買い means buy."]
   ],
   "essay": [
-    {"title": "A book and a magazine at the library", "lines": [
+    {"title": "Reading a book and a magazine", "lines": [
       ["土曜日、町の図書館に行きました。", "On Saturday I went to the library in the town."],
       ["図書館で日本語の本を読みました。", "I read a Japanese book at the library."],
       ["雑誌も[買いました]。", "読みました", "書きました", "I read a magazine too.", "The title says you read a book and a magazine, and も (too) goes with 読みました in the line before, so it is 読みました."],

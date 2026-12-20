@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { type Seat, SEATS, seatOf } from "@/lib/dev-switch";
 import { safeNext } from "@/lib/safe-next";
 import { devAccounts, devSwitchOn } from "@/lib/server/dev-switch";
+import { inNativeAppRequest } from "@/lib/server/native";
 import { switchTo } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ const TONE: Record<Seat, string> = { student: "bg-brand", admin: "bg-stone-800" 
 
 /** Development only (DEV_SWITCH=1): the sign-in form is replaced by a choice of accounts. */
 export default async function DevPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  if (!devSwitchOn()) notFound();
+  if (!devSwitchOn() || (await inNativeAppRequest())) notFound();
   const { next } = await searchParams;
   const accounts = await devAccounts();
   return (

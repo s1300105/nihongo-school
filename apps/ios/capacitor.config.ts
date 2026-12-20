@@ -11,6 +11,9 @@ const config: CapacitorConfig = {
     url: "https://nihongoschool.vercel.app/home",
     errorPath: "offline.html",
   },
+  // The site tells the app apart by this mark (apps/web/src/lib/native-ua.ts), to leave out what the
+  // App Store does not allow inside an app (the Paddle checkout, the development switcher).
+  appendUserAgent: "NihongoSchoolApp/1",
   ios: {
     contentInset: "never",
     backgroundColor: "#f7f0e1",

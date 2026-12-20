@@ -26,8 +26,6 @@
 |---|---|---|---|---|
 | 2026-12-19 | review → content | [N5全8町の会話・学習順・日英の添削と練習文の追加案](content/2026-12-19_reviewからcontent_N5全町再点検.md) | 受けた | 2026-12-19 |
 | 2026-12-20 | assets → app | [N4の古い屋敷町と座敷わらしを組み込む](app/2026-12-20_assetsからapp_N4の古い屋敷町と座敷わらしを組み込む.md) | 受けた | 2026-12-21 |
-| 2026-12-20 | assets → app | [N4の浜の茶屋と唐傘おばけを組み込む](app/2026-12-20_assetsからapp_N4の浜の茶屋と唐傘おばけを組み込む.md) | 受けた | 2026-12-20 |
-| 2026-12-20 | assets → app | [N4の港の倉庫街と一反木綿を組み込む](app/2026-12-20_assetsからapp_N4の港の倉庫街と一反木綿を組み込む.md) | 受けた | 2026-12-20 |
 | 2026-12-20 | content → app | [N4 の文法に足した G169〜G179 を、文法の検査で見分けられるようにしてほしい](app/2026-12-20_contentからapp_N4の文法G169〜G179の検査.md) | 受けた | 2026-12-20 |
 | 2026-12-20 | content → app | [N4 の町1 の教材（#268）を読み込めるようにしてほしい：電話の相手・話し手の名前・テスト・点検の道具](app/2026-12-20_contentからapp_N4町1の教材の読み込み.md) | 受けた | 2026-12-20 |
 | 2026-12-20 | content → app | [N4 の町2〜8 の教材（#268）を読み込めるようにしてほしい：電話の相手・話し手の名前・点検の道具](app/2026-12-20_contentからapp_N4町2〜8の教材の読み込み.md) | 受けた | 2026-12-20 |
@@ -47,6 +45,8 @@
 |---|---|---|---|---|---|---|
 | 2026-12-20 | content → review | [N4 の町2〜8 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町2〜8の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-20 | content → review | [N4 の町1 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町1の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
+| 2026-12-20 | assets → app | [N4の港の倉庫街と一反木綿を組み込む](app/2026-12-20_assetsからapp_N4の港の倉庫街と一反木綿を組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#272](https://github.com/s1300105/nihongo-school/pull/272)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
+| 2026-12-20 | assets → app | [N4の浜の茶屋と唐傘おばけを組み込む](app/2026-12-20_assetsからapp_N4の浜の茶屋と唐傘おばけを組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#305](https://github.com/s1300105/nihongo-school/pull/305)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-19 | review → content | [N5の発音説明と英文の訂正、録音の読み指定](content/2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |
 | 2026-12-19 | review → content | [N5の8町からの電話に答えるShortの台本点検](content/2026-12-19_reviewからcontent_N5の町から電話の台本点検.md) | 済み | 2026-12-19 | 2026-12-19 | — |
 | 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |

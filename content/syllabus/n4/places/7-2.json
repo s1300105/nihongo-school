@@ -9,7 +9,7 @@
     "世話": ["care; looking after", "猫又さんは客の世話をします。", "Nekomata looks after the guests."],
     "かまう": ["to mind; to care about", "どこでもかまいません。", "I don't mind where."],
     "御主人": ["(someone's) husband; the master", "御主人は今、病院にいます。", "The master is in hospital now."],
-    "お嬢さん": ["(someone's) daughter; young lady", "あのお嬢さんは、客の家族です。", "That young lady is with a guest's family."],
+    "お嬢さん": ["(someone's) daughter; young lady", "あのお嬢さんは、客の家族です。", "That young lady over there is with a guest's family."],
     "チェック": ["check", "猫又さんは予約をチェックします。", "Nekomata checks the reservations."]
   },
   "sentences": [
@@ -39,7 +39,7 @@
     ["窓を開けてもかまいませんか。", "Do you mind if I open the window?"],
     ["御主人は今、病院にいます。", "The master is in hospital now."],
     ["御主人が退院するまで、猫又さんが一人で働きます。", "Until the master leaves hospital, Nekomata works alone."],
-    ["あのお嬢さんは、客の家族です。", "That young lady is with a guest's family."],
+    ["あのお嬢さんは、客の家族です。", "That young lady over there is with a guest's family."],
     ["お嬢さんが、猫又さんの仕事を手伝いました。", "The young lady helped Nekomata with the work."],
     ["猫又さんは予約をチェックします。", "Nekomata checks the reservations."],
     ["二階の部屋をチェックしました。", "I checked the rooms upstairs."],

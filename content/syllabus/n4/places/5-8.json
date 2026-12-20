@@ -95,7 +95,7 @@
       ["tengu", "たまに来ます。たいてい朝です。", "Once in a while. Usually in the morning."],
       ["you", "私たちは毎日歩くようにします。", "Say you'll make a point of walking every day.", ["毎日歩くようにします。"], ["私たちは毎日歩くようになります。", "私たちは毎日泳ぐようにします。"]],
       ["tengu", "いい習慣ですね。", "A good habit."],
-      ["you", "ありがとうございます。", "Thank Tengu.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["you", "ありがとうございます。", "Thank Tengu.", ["ありがとうございます、天狗さん。"], ["いただきます。", "ごめんなさい。"]],
       ["tengu", "では、また。", "Well then, see you."]
     ]
   }

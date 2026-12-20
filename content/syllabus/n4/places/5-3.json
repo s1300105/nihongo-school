@@ -95,7 +95,7 @@
       ["ningyo", "今、坂の真ん中にいます。この坂は急ですね。", "I'm halfway up the slope now. This slope is steep."],
       ["you", "真ん中の石は歩きやすいですよ。", "Say the stones in the middle are easy to walk on.", ["真ん中は歩きやすいです。"], ["真ん中の石は歩きにくいですよ。", "隅の石は歩きやすいですよ。"]],
       ["ningyo", "ありがとう。上で待っていてください。", "Thanks. Please wait for me at the top."],
-      ["you", "はい、待っています。", "Say yes, you'll wait.", ["待っています。"], ["いいえ、待っています。", "はい、待ちませんでした。"]],
+      ["you", "はい、待っています。しつれいします。", "Say yes, you'll wait, then end the call politely.", ["待っています。しつれいします。"], ["いいえ、待っています。しつれいします。", "はい、待ちませんでした。しつれいします。"]],
       ["ningyo", "では、また。", "See you soon."]
     ]
   }

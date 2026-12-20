@@ -93,7 +93,7 @@
       ["oni", "さっきの子は、もう泣いていない？", "That kid earlier, not crying anymore?"],
       ["you", "はい。笑って帰りました。", "Say yes, the child went home laughing.", ["笑って帰りました。"], ["はい。泣いて帰りました。", "いいえ。笑って帰りました。"]],
       ["oni", "よかった。子どもに太鼓を打たせて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
-      ["you", "鬼さんはやさしいですね。", "Say Oni is kind.", ["やさしいですね。"], ["鬼さんは怖いですね。", "鬼さんはやさしかったでした。"]],
+      ["you", "鬼さんはやさしいですね。しつれいします。", "Say Oni is kind, then end the call politely.", ["やさしいですね。しつれいします。"], ["鬼さんは怖いですね。しつれいします。", "鬼さんはやさしかったでした。しつれいします。"]],
       ["oni", "ありがとう。じゃ、またね。", "Thanks. See you."]
     ]
   }

@@ -40,7 +40,7 @@
     ["うん、私も港は初めて。", "Yeah, it's my first time at the harbour too."],
     ["これは珍しい魚です。", "This is an unusual fish."],
     ["港に珍しい船が来ました。", "An unusual ship came into the harbour."],
-    ["白くて長い妖怪は珍しいです。", "A white, long yokai is unusual."],
+    ["白くて長い妖怪は珍しいです。", "It's unusual to see a long white yokai."],
     ["この町では、雪は珍しいです。", "Snow is rare in this town."],
     ["海岸を歩きました。", "We walked along the coast."],
     ["海岸に人がたくさんいます。", "There are a lot of people on the coast."],
@@ -65,7 +65,7 @@
     ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
     ["ittan", "よろしくおねがいします。港は初めてですか。", "Please treat me well too. Is this your first time at the harbour?"],
     ["you", "はい。あの白い船は何という船ですか。", "Yes. What is that white ship over there called?"],
-    ["ittan", "あれは「白い鳥」という船です。", "That's a ship called the White Bird."],
+    ["ittan", "あれは「白い鳥」という船です。", "That ship over there is called the White Bird."],
     ["kappa", "珍しい船だね。", "That's an unusual ship, isn't it?"]
   ],
   "questions": [
@@ -76,7 +76,7 @@
   "homework": [
     ["これは何[と]魚ですか。", "という", "が", "What is this fish called?", "To ask what something is called, put という between 何 and the noun: 何という魚."],
     ["かっぱ君と海岸[を]行きました。", "に", "が", "I went to the coast with Kappa.", "The place you go to takes に: 海岸に行く."],
-    ["港に珍しい[な]船が来ました。", "", "の", "An unusual ship came into the harbour.", "珍しい is an い-adjective, so it goes straight before the noun: 珍しい魚."],
+    ["港に珍しい[な]船が来ました。", "", "の", "An unusual ship came into the harbour.", "珍しい is an い-adjective, so it goes straight before the noun: 珍しい船."],
     ["久しぶり[を]海に来ました。", "に", "が", "I came to the sea for the first time in a long time.", "久しぶりに (after a long time) comes before the verb with に."]
   ],
   "translate": [

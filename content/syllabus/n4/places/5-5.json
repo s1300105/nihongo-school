@@ -50,7 +50,7 @@
     ["かっぱさんの泳ぎ方は速いです。", "Kappa swims fast."],
     ["学校への道を案内してください。", "Please show me the way to the school."],
     ["屋上は広いです。", "The rooftop is wide."],
-    ["あの二階建ての建物は学校です。", "That two-story building is the school."]
+    ["あの二階建ての建物は学校です。", "That two-story building over there is the school."]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],

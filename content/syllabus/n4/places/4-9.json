@@ -93,7 +93,7 @@
       ["amabie", "風はもう大丈夫？", "Is the wind all right now?"],
       ["you", "はい、だいぶ弱くなりました。", "Say yes, it has got much weaker.", ["だいぶ弱くなりました。"], ["はい、だいぶ強くなりました。", "いいえ、だいぶ弱くなりました。"]],
       ["amabie", "よかった。ありがとう。またね。", "Good. Thank you. See you."],
-      ["you", "はい、また来ます。", "Say you'll come again.", ["また来ます。"], ["はい、また行きます。", "いいえ、また来ます。"]],
+      ["you", "はい、また来ます。しつれいします。", "Say you'll come again, then end the call politely.", ["また来ます。しつれいします。"], ["はい、また行きます。しつれいします。", "いいえ、また来ます。しつれいします。"]],
       ["amabie", "待っているよ。", "I'll be waiting."]
     ]
   }

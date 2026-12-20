@@ -13,7 +13,7 @@
   "grammar": {
     "G149": {
       "explain": "ようです: “it seems …”, from what you see or know. みたい is the casual way to say it. After a noun: 小鳥のようです / 小鳥みたい. After a な-adjective: 静かなようです / 静かみたい. After verbs and い-adjectives, the plain form: いないようです / いないみたい.",
-      "examples": [["あれは犬の毛のようです。", "That seems to be dog fur."], ["あれは小鳥みたい。", "That looks like a small bird."]]
+      "examples": [["あれは犬の毛のようです。", "That over there seems to be dog fur."], ["あれは小鳥みたい。", "That over there looks like a small bird."]]
     }
   },
   "sentences": [
@@ -52,8 +52,8 @@
     ["石の上に座りました。", "I sat on a stone."],
     ["この石は重いです。", "This stone is heavy."],
     ["白い石がたくさんあります。", "There are lots of white stones."],
-    ["あれは犬の毛のようです。", "That seems to be dog fur."],
-    ["あれは小鳥みたい。", "That looks like a small bird."],
+    ["あれは犬の毛のようです。", "That over there seems to be dog fur."],
+    ["あれは小鳥みたい。", "That over there looks like a small bird."],
     ["林の中は涼しいようです。", "It seems cool in the woods."],
     ["カサさんは忙しいようです。", "Kasa seems to be busy."],
     ["雨がふったみたいです。", "It looks like it rained."]
@@ -73,13 +73,13 @@
     ["What does the white fur look like?", "Dog fur", "Bird feathers", "Cotton"]
   ],
   "homework": [
-    ["あれは[小鳥な]ようです。", "小鳥の", "小鳥が", "That seems to be a small bird.", "Before ようです, a noun takes の: 小鳥のようです."],
+    ["あれは[小鳥な]ようです。", "小鳥の", "小鳥が", "That over there seems to be a small bird.", "Before ようです, a noun takes の: 小鳥のようです."],
     ["鳥[を]枝にいます。", "が", "で", "There's a bird on the branch.", "With いる, the one who is there takes が."],
     ["草[で]上に座りました。", "の", "を", "I sat on the grass.", "草の上 is “on top of the grass”, joined with の."],
     ["林[を]鳥がたくさんいます。", "に", "が", "There are a lot of birds in the woods.", "Where something is takes に: 林にいる."]
   ],
   "translate": [
-    ["That looks like a small bird.", "あれは[小鳥だ]。", "小鳥みたい", "小鳥のみたい", "The teacher wrote “looks like”, so it is 小鳥みたい; 小鳥だ says it is one for sure."],
+    ["That over there looks like a small bird.", "あれは[小鳥だ]。", "小鳥みたい", "小鳥のみたい", "The teacher wrote “looks like”, so it is 小鳥みたい; 小鳥だ says it is one for sure."],
     ["I picked up a round stone on the coast.", "海岸で丸い[葉]を拾いました。", "石", "石が", "The teacher wrote “stone”, so it is 石; 葉 is a leaf."],
     ["It's dark in the forest.", "[部屋]の中は暗いです。", "森", "森が", "The teacher wrote “forest”, so it is 森; 部屋 is a room."],
     ["There are insects in the grass.", "草の中に[小鳥]がいます。", "虫", "虫を", "The teacher wrote “insects”, so it is 虫; 小鳥 is a small bird."]
@@ -89,7 +89,7 @@
       ["今日、松の林に行きました。", "Today we went to the pine woods."],
       ["大きい鳥を探しましたが、いませんでした。", "We looked for the big bird, but it wasn't there."],
       ["枝の上に小鳥がいました。", "There was a small bird on a branch."],
-      ["あの鳥は[大きい]鳥のようです。", "小さい", "小さいな", "That bird seems to be a small bird.", "Kappa saw only a small bird on the branch, so it is 小さい."]
+      ["あの鳥は[大きい]鳥のようです。", "小さい", "小さいな", "That bird over there seems to be a small bird.", "Kappa saw only a small bird on the branch, so it is 小さい."]
     ]},
     {"title": "White fur", "lines": [
       ["草の上に白い毛がありました。", "There was white fur on the grass."],

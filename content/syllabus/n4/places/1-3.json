@@ -7,7 +7,7 @@
     "選ぶ": ["to choose", "好きな色を選んでください。", "Please choose a colour you like."],
     "柔らかい": ["soft", "この木綿は柔らかいです。", "This cotton is soft."],
     "堅い": ["hard, firm", "このパンは堅いです。", "This bread is hard."],
-    "細かい": ["small, fine (in detail)", "これは細かい糸です。", "This is fine thread."],
+    "細かい": ["small, fine (in detail)", "細かいお金がありますか。", "Do you have small change?"],
     "工場": ["factory", "この糸は町の工場で作りました。", "This thread was made at a factory in town."]
   },
   "grammar": {
@@ -45,7 +45,7 @@
     ["このいすは堅くて、痛いです。", "This chair is hard, and it hurts."],
     ["その肉は堅かったです。", "That meat was tough."],
     ["堅い箱に入れましょう。", "Let's put it in a hard box."],
-    ["これは細かい糸です。", "This is fine thread."],
+    ["細かいお金はありません。", "I don't have any small change."],
     ["細かいお金がありますか。", "Do you have small change?"],
     ["細かい絵ですね。", "What a detailed picture."],
     ["この地図はとても細かいです。", "This map is very detailed."],
@@ -61,7 +61,7 @@
   "dialogue": [
     ["shop", "いらっしゃいませ。木綿も絹もありますよ。", "Welcome. We have cotton and silk."],
     ["ittan", "こんにちは。工場の糸を持ってきました。これは船の人からのプレゼントです。", "Hello. I've brought the thread from the factory. And this is a present from the man on the ship."],
-    ["shop", "ありがとうございます。細かい、いい糸ですね。", "Thank you. It's fine, good thread."],
+    ["shop", "ありがとうございます。細くて、いい糸ですね。", "Thank you. It's thin, good thread."],
     ["kappa", "この絹、柔らかい！私、これがほしい。", "This silk is so soft! I want it."],
     ["you", "じゃ、かっぱさんにはこの絹のハンカチを選びます。", "Then I'll choose this silk handkerchief for Kappa."],
     ["shop", "プレゼントですか。包みましょうか。", "Is it a present? Shall I wrap it?"],
@@ -93,8 +93,8 @@
     ]},
     {"title": "Ittan's thread", "lines": [
       ["いったんさんは工場から糸を持ってきました。", "Ittan brought thread from the factory."],
-      ["その糸はとても細かいです。", "That thread is very fine."],
-      ["店の人は「[太い]糸ですね」と言いました。", "細かい", "細かいな", "The shop assistant said, “It's fine thread.”", "Kappa wrote that the thread is very fine, so it is 細かい."]
+      ["その糸はとても細いです。", "That thread is very thin."],
+      ["店の人は「[太くて]、いい糸ですね」と言いました。", "細くて", "細いくて", "The shop assistant said, “It's thin, good thread.”", "Kappa wrote that the thread is very thin, so it is 細くて."]
     ]}
   ],
   "call": {

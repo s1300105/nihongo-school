@@ -87,7 +87,7 @@
       ["baku", "今日は、ありがとう。すっとしたよ。", "Thanks for today. I feel refreshed."],
       ["you", "よかったです。それに、私たちも楽しかったです。", "Say you're glad, and you had fun too.", ["私たちも楽しかったです。"], ["よかったです。それで、私たちもつまらなかったです。", "残念です。それに、私たちも楽しかったです。"]],
       ["baku", "古い町でも、いい夢を見てね。", "Have good dreams in the old town too."],
-      ["you", "はい。獏さんも、よく眠れるといいですね。", "Say you hope Baku sleeps well too.", ["獏さんもよく眠れるといいですね。"], ["はい。獏さんも、よく眠れればよかったです。", "いいえ。獏さんも、よく眠れるといいですね。"]],
+      ["you", "はい。獏さんも、よく眠れるといいですね。しつれいします。", "Say you hope Baku sleeps well too, then end the call politely.", ["獏さんもよく眠れるといいですね。しつれいします。"], ["はい。獏さんも、よく眠れればよかったです。しつれいします。", "いいえ。獏さんも、よく眠れるといいですね。しつれいします。"]],
       ["baku", "ありがとう。じゃ、またね。", "Thanks. See you."]
     ]
   }

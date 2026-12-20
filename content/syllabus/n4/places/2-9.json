@@ -100,7 +100,7 @@
       ["karakasa", "明日、その鏡を茶屋に置くよ。いい？", "Tomorrow I'll put that mirror in the teahouse. All right?"],
       ["you", "いいですね。みんなで見ましょう。", "Say that's nice and suggest everyone looks at it.", ["いいですね。じゃ、みんなで見ましょう。"], ["いいえ、見ません。", "いいですね。一人で見ましょう。"]],
       ["karakasa", "ありがとう。じゃ、おやすみなさい。", "Thanks. Good night, then."],
-      ["you", "おやすみなさい。", "Say good night.", ["おやすみなさい、カサさん。"], ["おはようございます。", "いただきます。"]],
+      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、カサさん。しつれいします。"], ["おはようございます。しつれいします。", "いただきます。しつれいします。"]],
       ["karakasa", "おやすみなさい。", "Night."]
     ]
   }

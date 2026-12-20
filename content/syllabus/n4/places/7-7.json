@@ -1,9 +1,9 @@
 {
   "words": {
-    "女性": ["woman", "あの女性は、大きい旅館の人です。", "That woman works at the big inn."],
+    "女性": ["woman", "あの女性は、大きい旅館の人です。", "That woman over there works at the big inn."],
     "男性": ["man", "男性の客が二人来ました。", "Two male guests came."],
-    "厳しい": ["strict; severe", "あの人は厳しいですが、親切です。", "That person is strict, but kind."],
-    "まじめ": ["serious; earnest", "あの男性はとてもまじめです。", "That man is very earnest."],
+    "厳しい": ["strict; severe", "あの人は厳しいですが、親切です。", "That person over there is strict, but kind."],
+    "まじめ": ["serious; earnest", "あの男性はとてもまじめです。", "That man over there is very earnest."],
     "参る": ["to go; to come (humble)", "布団をお借りしに参りました。", "I've come to borrow some futons."],
     "申す": ["to be called; to say (humble)", "旅館の猫又と申します。", "I'm Nekomata, from the inn."],
     "申し上げる": ["to say (very humble)", "お礼を申し上げます。", "I'd like to express my thanks."],
@@ -18,16 +18,16 @@
     }
   },
   "sentences": [
-    ["あの女性は、大きい旅館の人です。", "That woman works at the big inn."],
+    ["あの女性は、大きい旅館の人です。", "That woman over there works at the big inn."],
     ["女性の客は、二階に泊まります。", "The women guests stay upstairs."],
     ["その女性は、とてもきれいな字を書きます。", "That woman writes very neat characters."],
     ["男性の客が二人来ました。", "Two male guests came."],
     ["男性も女性も、この旅館に泊まれます。", "Both men and women can stay at this inn."],
     ["その男性は、旅館で荷物を運びます。", "That man carries luggage at the inn."],
-    ["あの人は厳しいですが、親切です。", "That person is strict, but kind."],
+    ["あの人は厳しいですが、親切です。", "That person over there is strict, but kind."],
     ["厳しい先生に、日本語を習いました。", "I learned Japanese from a strict teacher."],
     ["その旅館は、時間に厳しいです。", "That inn is strict about time."],
-    ["あの男性はとてもまじめです。", "That man is very earnest."],
+    ["あの男性はとてもまじめです。", "That man over there is very earnest."],
     ["まじめに働く人は、ほめられます。", "People who work hard get praised."],
     ["かっぱさんは、まじめに話を聞きました。", "Kappa listened earnestly."],
     ["旅館の猫又と申します。", "I'm Nekomata, from the inn."],
@@ -73,9 +73,9 @@
     ["明日、また[伺いです]。", "伺います", "伺うます", "I'll call on you again tomorrow.", "The ます-form of 伺う is 伺います."]
   ],
   "translate": [
-    ["That woman works at the big inn.", "あの[男性]は、大きい旅館の人です。", "女性", "女性な", "The teacher wrote “woman”, so it is 女性; 男性 is a man."],
+    ["That woman over there works at the big inn.", "あの[男性]は、大きい旅館の人です。", "女性", "女性な", "The teacher wrote “woman”, so it is 女性; 男性 is a man."],
     ["Two male guests came.", "[女性]の客が二人来ました。", "男性", "男性な", "The teacher wrote “male”, so it is 男性."],
-    ["That man is very earnest.", "あの男性はとても[厳しい]です。", "まじめ", "まじめい", "The teacher wrote “earnest”, so it is まじめ; 厳しい is strict."],
+    ["That man over there is very earnest.", "あの男性はとても[厳しい]です。", "まじめ", "まじめい", "The teacher wrote “earnest”, so it is まじめ; 厳しい is strict."],
     ["I learned Japanese from a strict teacher.", "[まじめな]先生に、日本語を習いました。", "厳しい", "厳しいな", "The teacher wrote “strict”, so it is 厳しい."]
   ],
   "essay": [

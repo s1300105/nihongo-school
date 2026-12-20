@@ -124,7 +124,7 @@
       ["ittan", "受付の人は、何をしてくれた？", "What did the clerk do for us?"],
       ["you", "船に連絡してくれました。", "Say the clerk got in touch with the ship for you.", ["船に連絡してもらいました。"], ["船に連絡しませんでした。", "おじいさんに連絡してくれました。"]],
       ["ittan", "じゃ、今から船に行かない？", "Then shall we go to the ship now?"],
-      ["you", "はい、行きます。", "Say yes, you'll go.", ["うん、行く。"], ["いいえ、行きません。", "はい、帰ります。"]],
+      ["you", "はい、行きます。しつれいします。", "Say yes, you'll go, then end the call politely.", ["行きます。しつれいします。"], ["いいえ、行きません。しつれいします。", "はい、帰ります。しつれいします。"]],
       ["ittan", "じゃ、船の前で待っているね。", "Then I'll be waiting in front of the ship."]
     ]
   }

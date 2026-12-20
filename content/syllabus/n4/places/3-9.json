@@ -109,7 +109,7 @@
       ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
       ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
       ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],
-      ["you", "おやすみなさい。", "Say good night.", ["おやすみなさい、ワラシさん。"], ["おはようございます。", "いただきます。"]],
+      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、ワラシさん。しつれいします。"], ["おはようございます。しつれいします。", "いただきます。しつれいします。"]],
       ["zashiki", "おやすみなさい。", "Good night."]
     ]
   }

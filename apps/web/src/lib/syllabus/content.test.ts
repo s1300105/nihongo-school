@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPlace, expandReason, meaningClashes, sameEnglish } from "./content";
+import { GUEST_IDS } from "@/lib/mascot";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
 
 // Every place file in content/syllabus/n5/places must pass the syllabus check before it can be loaded.
@@ -117,10 +118,10 @@ describe("N5 place content", async () => {
     expect(errors.filter((e) => e.includes("電話"))).toEqual([expect.stringContaining("電車")]); // wrong answers are checked too
     expect(built.call?.lines[1]).toMatchObject({ who: "you", ja: "一つですか。", wrong: ["電車ですか。", "二つです。"] });
     expect((built.call?.lines[1] as { answers: string[] }).answers.length).toBeGreaterThan(1); // with its reading
-    const bad = { ...call, from: "oni", new: {}, lines: [call.lines[1], ...call.lines.slice(2, 4)] };
+    const bad = { ...call, from: "nurikabe", new: {}, lines: [call.lines[1], ...call.lines.slice(2, 4)] };
     const r = await buildPlace(place, { ...file, call: bad }, tag!);
     const said = r.errors.join("\n");
-    expect(said).toMatch(/oni/);
+    expect(said).toMatch(/nurikabe/);
     expect(said).toMatch(/もしもし|行（/);
     expect(said).toMatch(/相手が話し始め/);
   }, 60000);
@@ -147,14 +148,6 @@ describe("N5 place content", async () => {
     expect(said).toMatch(/電話のある場所に出会いは置かない/);
   }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
-  it("has no two Japanese for one English across places, unless accepted for each other", async () => {
-    const built = [];
-    for (const [town, number, file] of files) {
-      const place = places.find((p) => p.town === town && p.number === number)!;
-      built.push({ name: `${town}-${number}`, ...(await buildPlace(place, file, tag!, { kanaBefore: kanaBefore(places, place.seq) })).built });
-    }
-    expect(meaningClashes(built)).toEqual([]);
-  }, 120000);
   it("finds the same English said with other Japanese", () => {
     expect(sameEnglish("Thanks, Mr. Kappa.")).toBe(sameEnglish("thanks, kappa"));
     expect(sameEnglish("An apple, please.")).toBe(sameEnglish("Apple, please"));
@@ -163,4 +156,42 @@ describe("N5 place content", async () => {
     expect(meaningClashes([one("コーヒーをください。", "Coffee, please.", ["コーヒーをおねがいします。"]), one("コーヒーをおねがいします。", "Coffee, please.")])).toEqual([]);
     expect(meaningClashes([one("おはよう。", "Morning."), one("おはようございます。", "Good morning.")])).toEqual([]);
   });
+});
+
+// N4's place files (content/syllabus/n4/places) pass the same check, with N4's syllabus and notes.
+describe("N4 place content", async () => {
+  const files = placeFiles("n4");
+  const { tag, places } = files.length ? await offlineTagger("n4") : { tag: null, places: [] };
+  if (!files.length) it("has no place files yet", () => expect(files).toEqual([]));
+  else
+    it.each(files.map(([town, place, file]) => [`${town}-${place}`, town, place, file] as const))("%s", async (_, town, number, file) => {
+      const place = places.find((p) => p.town === town && p.number === number);
+      expect(place, `no syllabus place ${town}-${number}`).toBeTruthy();
+      const { errors, built } = await buildPlace(place!, file, tag!, { pictures: pictureCodes(), categories: wordCategories("n4"), ...notesFor("n4"), kanaBefore: kanaBefore(places, place!.seq) });
+      expect(errors).toEqual([]);
+      for (const g of built.grammar) expect(g.detail, `${town}-${number} ${g.code} has no full explanation`).toBeTruthy();
+    }, 60000);
+  it("has a phone call at every third place, from the town's guest", () => {
+    for (const [town, number, file] of files) {
+      expect(!!file.call, `${town}-${number}`).toBe(number % 3 === 0);
+      if (file.call) expect(file.call.from, `${town}-${number}`).toBe(GUEST_IDS[town - 1]);
+    }
+  });
+});
+
+// One English said with two Japanese is checked across the ranks too: a student who has done N5 meets both.
+describe("both ranks", () => {
+  it("have no two Japanese for one English across places, unless accepted for each other", async () => {
+    const built = [];
+    for (const rank of ["n5", "n4"]) {
+      const files = placeFiles(rank);
+      if (!files.length) continue;
+      const { tag, places } = await offlineTagger(rank);
+      for (const [town, number, file] of files) {
+        const place = places.find((p) => p.town === town && p.number === number)!;
+        built.push({ name: `${rank.toUpperCase()} ${town}-${number}`, ...(await buildPlace(place, file, tag, { kanaBefore: kanaBefore(places, place.seq) })).built });
+      }
+    }
+    expect(meaningClashes(built)).toEqual([]);
+  }, 300000);
 });

@@ -1,0 +1,129 @@
+{
+  "words": {
+    "受付": ["front desk, reception", "港の受付は九時からです。", "The harbour's front desk opens at 9:00."],
+    "連絡": ["contact; (with する) to get in touch", "船に連絡してください。", "Please get in touch with the ship."],
+    "知らせる": ["to let (someone) know", "おじいさんに知らせましょう。", "Let's let the old man know."],
+    "返事": ["reply, answer", "船から返事が来ました。", "A reply came from the ship."],
+    "用事": ["something to do, an errand", "今日は町で用事があります。", "I have something to do in town today."],
+    "しばらく": ["for a while, a little while", "しばらく待ってください。", "Please wait a little while."],
+    "留守": ["being out, not at home", "船の人は今、留守です。", "The man from the ship is out right now."],
+    "込む": ["to be crowded", "朝の受付は込んでいます。", "The front desk is crowded in the morning."],
+    "事務所": ["office", "港の事務所は二階です。", "The harbour office is on the first floor up."],
+    "会議": ["meeting", "船の人は今、会議に出ています。", "The people from the ship are in a meeting now."],
+    "会議室": ["meeting room", "会議室は事務所のとなりです。", "The meeting room is next to the office."],
+    "社長": ["company president, boss", "社長は会議室にいます。", "The boss is in the meeting room."]
+  },
+  "grammar": {
+    "G120": {
+      "explain": "Verb て-form + もらう: have someone do something for you, get it done by them. The one who does it takes に: 受付の人に連絡してもらいました (I had the clerk get in touch). It is the same event as 〜てくれる, told from your side: 受付の人が連絡してくれました.",
+      "examples": [["受付の人に連絡してもらいました。", "I had the clerk get in touch with them."], ["友達に写真を撮ってもらった。", "I had my friend take a photo."]]
+    }
+  },
+  "sentences": [
+    ["港の受付は九時からです。", "The harbour's front desk opens at 9:00."],
+    ["受付で名前を書きました。", "I wrote my name at the front desk."],
+    ["受付の人に聞きましょう。", "Let's ask the person at the front desk."],
+    ["受付はどこですか。", "Where is the front desk?"],
+    ["船に連絡してください。", "Please get in touch with the ship."],
+    ["あとで連絡します。", "I'll get in touch later."],
+    ["友達から連絡がありました。", "I heard from my friend."],
+    ["電話で連絡しました。", "I got in touch by phone."],
+    ["おじいさんに知らせましょう。", "Let's let the old man know."],
+    ["時間を知らせてください。", "Please let me know the time."],
+    ["電話で家族に知らせました。", "I told my family by phone."],
+    ["住所を知らせてください。", "Please let me know your address."],
+    ["船から返事が来ました。", "A reply came from the ship."],
+    ["手紙の返事を書きました。", "I wrote a reply to the letter."],
+    ["まだ返事がありません。", "There's no reply yet."],
+    ["早く返事をください。", "Please reply soon."],
+    ["今日は町で用事があります。", "I have something to do in town today."],
+    ["今日は何の用事ですか。", "What can I do for you today?"],
+    ["用事が終わりました。", "I've finished what I had to do."],
+    ["かっぱさんは用事で出かけました。", "Kappa went out on an errand."],
+    ["しばらく待ってください。", "Please wait a little while."],
+    ["しばらく休みましょう。", "Let's rest for a while."],
+    ["しばらく雨がふりました。", "It rained for a while."],
+    ["しばらく会いませんでしたね。", "We haven't seen each other for a while, have we?"],
+    ["船の人は今、留守です。", "The man from the ship is out right now."],
+    ["おじいさんは留守でした。", "The old man was out."],
+    ["昨日電話しましたが、留守でした。", "I called yesterday, but no one was in."],
+    ["家族はみんな留守です。", "My whole family is out."],
+    ["朝の受付は込んでいます。", "The front desk is crowded in the morning."],
+    ["電車が込んでいました。", "The train was crowded."],
+    ["今日の港は込んでいますね。", "The harbour is crowded today, isn't it?"],
+    ["日曜日の町は込みます。", "The town gets crowded on Sundays."],
+    ["港の事務所は二階です。", "The harbour office is on the first floor up."],
+    ["事務所で働いています。", "I work in an office."],
+    ["事務所に電話しました。", "I called the office."],
+    ["船の人は今、会議に出ています。", "The people from the ship are in a meeting now."],
+    ["会議は九時半までです。", "The meeting goes on until 9:30."],
+    ["会議が長いです。", "The meeting is long."],
+    ["会議室は事務所のとなりです。", "The meeting room is next to the office."],
+    ["会議室に人がたくさんいます。", "There are a lot of people in the meeting room."],
+    ["会議室で待ってください。", "Please wait in the meeting room."],
+    ["社長は会議室にいます。", "The boss is in the meeting room."],
+    ["社長に連絡しました。", "I got in touch with the boss."],
+    ["あの方は船の会社の社長です。", "That person over there is the head of the shipping company."],
+    ["受付の人に連絡してもらいました。", "I had the clerk get in touch with them."],
+    ["友達に写真を撮ってもらった。", "I had my friend take a photo."],
+    ["いったんさんに荷物を運んでもらいました。", "I had Ittan carry the luggage."],
+    ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese."]
+  ],
+  "dialogue": [
+    ["clerk", "おはようございます。今日は何の用事ですか。", "Good morning. What can I do for you today?"],
+    ["ittan", "このかばんは「白い鳥」の人のかばんですか。船に連絡してください。", "Is this bag from someone on the White Bird? Please get in touch with the ship."],
+    ["clerk", "はい。しばらく待ってください。", "Certainly. Please wait a little while."],
+    ["clerk", "船の人は今、会議で留守です。でも、船から返事が来ました。", "The man from the ship is out at a meeting now. But a reply came from the ship."],
+    ["clerk", "そのかばんは船の人のかばんです。船には米と味噌の箱があります。", "That bag belongs to the man from the ship. And there's a box of rice and miso on the ship."],
+    ["you", "じゃ、私たちが船にかばんを届けます。", "Then we'll take the bag to the ship."],
+    ["ittan", "受付の人に連絡してもらって、よかった。", "Good thing we had the clerk get in touch."]
+  ],
+  "questions": [
+    ["Who gets in touch with the ship?", "The clerk at the front desk", "Ittan", "The old man"],
+    ["Why can't the man from the ship come?", "He is at a meeting", "He is fishing", "He is asleep"],
+    ["What is on the ship?", "A box of rice and miso", "A big bag", "A letter"]
+  ],
+  "homework": [
+    ["受付の人[が]連絡してもらいました。", "に", "を", "I had the clerk get in touch with them.", "With 〜てもらう, the person who does it for you takes に: 受付の人にしてもらう."],
+    ["船から返事[を]来ました。", "が", "に", "A reply came from the ship.", "返事 is what comes, the subject of 来ました, so it takes が."],
+    ["会議室で[待ちて]ください。", "待って", "待んで", "Please wait in the meeting room.", "待つ ends in つ, so its て-form is 待って."],
+    ["今日の港は[込みて]いますね。", "込んで", "込って", "The harbour is crowded today, isn't it?", "込む ends in む, so its て-form is 込んで."]
+  ],
+  "translate": [
+    ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで is here."],
+    ["The man from the ship is out right now.", "船の人は今、[元気]です。", "留守", "留守な", "The teacher wrote “out”, so it is 留守; 元気 is well."],
+    ["I wrote a reply to the letter.", "手紙の[住所]を書きました。", "返事", "返事が", "The teacher wrote “a reply”, so it is 返事; 住所 is the address."],
+    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "くれた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた is doing it for them."]
+  ],
+  "essay": [
+    {"title": "At the front desk", "lines": [
+      ["九時に港の受付に行きました。", "We went to the harbour's front desk at 9:00."],
+      ["受付はとても込んでいました。", "The front desk was very crowded."],
+      ["三十分待ちました。", "We waited thirty minutes."],
+      ["[八時]に、船から返事が来ました。", "九時半", "九時半の", "At 9:30 a reply came from the ship.", "Kappa got there at 9:00 and waited thirty minutes, so the reply came at 9:30."]
+    ]},
+    {"title": "The man from the ship", "lines": [
+      ["船の人は今日、会議で留守でした。", "The man from the ship was out at a meeting today."],
+      ["会議は九時半までです。", "The meeting goes on until 9:30."],
+      ["十時には、もう船に[いません]。", "います", "いますか", "By 10:00 he is already on the ship.", "Kappa wrote that the meeting ends at 9:30, so at 10:00 the man is back on the ship."]
+    ]}
+  ],
+  "call": {
+    "from": "ittan",
+    "about": "Ittan calls to thank you and check where to go next.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ittan", "もしもし、いったんだよ。", "Hello, it's Ittan."],
+      ["you", "もしもし、こんにちは。", "Answer the phone and say hello.", ["もしもし。", "こんにちは。"], ["しつれいします。", "おやすみなさい。"]],
+      ["ittan", "今日は手伝ってくれたね。ありがとう。", "You helped me out today. Thanks."],
+      ["you", "どういたしまして。", "Say you're welcome.", ["いいえ、どういたしまして。"], ["ごちそうさまでした。", "はじめまして。"]],
+      ["ittan", "おじいさんの家は、どこにあった？", "Where was the old man's house?"],
+      ["you", "海岸の近くにありました。", "Say it was near the coast.", ["海岸の近くです。"], ["港の近くにありました。", "海岸の近くにありませんでした。"]],
+      ["ittan", "受付の人は、何をしてくれた？", "What did the clerk do for us?"],
+      ["you", "船に連絡してくれました。", "Say the clerk got in touch with the ship for you.", ["船に連絡してもらいました。"], ["船に連絡しませんでした。", "おじいさんに連絡してくれました。"]],
+      ["ittan", "じゃ、今から船に行かない？", "Then shall we go to the ship now?"],
+      ["you", "はい、行きます。", "Say yes, you'll go.", ["うん、行く。"], ["いいえ、行きません。", "はい、帰ります。"]],
+      ["ittan", "じゃ、船の前で待ってるね。", "Then I'll be waiting in front of the ship."]
+    ]
+  }
+}

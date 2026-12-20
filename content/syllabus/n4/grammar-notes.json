@@ -1,0 +1,404 @@
+{
+ "G117": {
+  "form": [
+   "A は B に N を あげる (A gives N to B, not to me)",
+   "A が 私に N を くれる (A gives N to me)",
+   "私は A に／から N を もらう (I get N from A)"
+  ],
+  "points": [
+   "あげる is giving away from me (or from anyone to someone else): 私はかっぱさんに本をあげました.",
+   "くれる is giving toward me or my family: 友達が私にペンをくれました. Never say 私があげてくれる to mean “to me”: use くれる.",
+   "もらう is receiving. The giver takes に or から: 友達にペンをもらいました.",
+   "The same gift can be told two ways: 友達が私にくれました = 私は友達にもらいました."
+  ],
+  "examples": [
+   [
+    "友達が私にペンをくれました。",
+    "My friend gave me a pen.",
+    ""
+   ],
+   [
+    "私は友達にペンをもらいました。",
+    "I got a pen from my friend.",
+    "the giver takes に"
+   ],
+   [
+    "かっぱさんにプレゼントをあげました。",
+    "I gave Kappa a present.",
+    ""
+   ],
+   [
+    "お母さんが手紙をくれました。",
+    "My mother gave me a letter.",
+    "my family: くれる"
+   ]
+  ],
+  "mistakes": [
+   [
+    "友達が私にペンをあげました。",
+    "友達が私にペンをくれました。",
+    "When someone gives to me, use くれる."
+   ],
+   [
+    "私は友達をペンをもらいました。",
+    "私は友達にペンをもらいました。",
+    "The giver takes に (or から), not を."
+   ]
+  ]
+ },
+ "G118": {
+  "form": [
+   "Verb て-form ＋ あげる (do something for someone else)"
+  ],
+  "points": [
+   "It means you do something for someone else's sake: 荷物を運んであげる (I'll carry the luggage for you).",
+   "The one you do it for can take に: かっぱさんに本を読んであげました.",
+   "To someone above you it can sound pushy, as if you are doing them a favour. Offer with 〜ましょうか: 運びましょうか.",
+   "When someone does something for me, it is not あげる but くれる (next places)."
+  ],
+  "examples": [
+   [
+    "荷物を運んであげる。",
+    "I'll carry the luggage for you.",
+    ""
+   ],
+   [
+    "かっぱさんに本を読んであげました。",
+    "I read a book to Kappa.",
+    ""
+   ],
+   [
+    "住所を見てあげます。",
+    "I'll look at the address for you.",
+    ""
+   ],
+   [
+    "友達に地図をかいてあげました。",
+    "I drew my friend a map.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "荷物を運びてあげる。",
+    "荷物を運んであげる。",
+    "Use the て-form: 運ぶ → 運んで."
+   ],
+   [
+    "先生、荷物を運んであげます。",
+    "先生、荷物を運びましょうか。",
+    "To a teacher, offer with 〜ましょうか."
+   ]
+  ]
+ },
+ "G119": {
+  "form": [
+   "A が Verb て-form ＋ くれる (A does something for me)"
+  ],
+  "points": [
+   "Someone does something for me (or my family or group): おじいさんが魚を釣ってくれました.",
+   "The one who does it takes が.",
+   "It shows you are thankful. Japanese often adds it where English just says “did”.",
+   "For something I do for someone else, use 〜てあげる."
+  ],
+  "examples": [
+   [
+    "おじいさんが魚を釣ってくれました。",
+    "The old man caught fish for us.",
+    ""
+   ],
+   [
+    "友達が写真を撮ってくれた。",
+    "My friend took a photo for me.",
+    ""
+   ],
+   [
+    "かっぱさんが荷物を運んでくれました。",
+    "Kappa carried the luggage for me.",
+    ""
+   ],
+   [
+    "お母さんが料理を作ってくれました。",
+    "My mother cooked for me.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "友達が写真を撮ってあげた。",
+    "友達が写真を撮ってくれた。",
+    "Someone did it for me, so it is 〜てくれる."
+   ],
+   [
+    "おじいさんに魚を釣ってくれました。",
+    "おじいさんが魚を釣ってくれました。",
+    "With 〜てくれる, the one who does it takes が."
+   ]
+  ]
+ },
+ "G120": {
+  "form": [
+   "私は A に Verb て-form ＋ もらう (I have A do something for me)"
+  ],
+  "points": [
+   "You get someone to do something for you: 受付の人に連絡してもらいました.",
+   "The one who does it takes に.",
+   "It tells the same event as 〜てくれる, from your side: 受付の人が連絡してくれました = 受付の人に連絡してもらいました.",
+   "It often means you asked for it."
+  ],
+  "examples": [
+   [
+    "受付の人に連絡してもらいました。",
+    "I had the clerk get in touch with them.",
+    ""
+   ],
+   [
+    "友達に写真を撮ってもらった。",
+    "I had my friend take a photo.",
+    ""
+   ],
+   [
+    "いったんさんに荷物を運んでもらいました。",
+    "I had Ittan carry the luggage.",
+    ""
+   ],
+   [
+    "きつねさんに日本語を教えてもらいました。",
+    "Kitsune taught me Japanese.",
+    "literally: I had Kitsune teach me"
+   ]
+  ],
+  "mistakes": [
+   [
+    "受付の人が連絡してもらいました。",
+    "受付の人に連絡してもらいました。",
+    "With 〜てもらう, the one who does it takes に."
+   ],
+   [
+    "友達に写真を撮ってくれた。",
+    "友達に写真を撮ってもらった。",
+    "With に for the doer, the verb is もらう."
+   ]
+  ]
+ },
+ "G121": {
+  "form": [
+   "Verb て-form ＋ くれて ありがとう",
+   "Verb て-form ＋ くれて ありがとうございます (polite)"
+  ],
+  "points": [
+   "Thank someone for something they did for you: 届けてくれてありがとう.",
+   "To someone you speak politely to, end with ありがとうございます.",
+   "It is built on 〜てくれる, so it is always for something done for you."
+  ],
+  "examples": [
+   [
+    "届けてくれてありがとう。",
+    "Thanks for delivering it.",
+    ""
+   ],
+   [
+    "手伝ってくれてありがとうございます。",
+    "Thank you for helping me.",
+    ""
+   ],
+   [
+    "拾ってくれてありがとう。",
+    "Thanks for picking it up.",
+    ""
+   ],
+   [
+    "来てくれてありがとう。",
+    "Thanks for coming.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "手伝ってあげてありがとう。",
+    "手伝ってくれてありがとう。",
+    "The other person helped you, so it is くれて."
+   ],
+   [
+    "届けありがとう。",
+    "届けてくれてありがとう。",
+    "Use the て-form with くれて."
+   ]
+  ]
+ },
+ "G110": {
+  "form": [
+   "Time ＋ までに (by, no later than)"
+  ],
+  "points": [
+   "までに gives a time limit: one action happens before then. 十二時までに届けます.",
+   "まで (without に) is “until”: something goes on all the time up to then. 十二時まで待ちます.",
+   "It goes with days too: 金曜日までに返してください."
+  ],
+  "examples": [
+   [
+    "十二時までに届けます。",
+    "I'll deliver it by 12:00.",
+    ""
+   ],
+   [
+    "明日までに返事をください。",
+    "Please reply by tomorrow.",
+    ""
+   ],
+   [
+    "五時までに家に帰ります。",
+    "I'll be home by 5:00.",
+    ""
+   ],
+   [
+    "金曜日までに本を返してください。",
+    "Please return the book by Friday.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "十二時まで届けます。",
+    "十二時までに届けます。",
+    "For “by” (a time limit), use までに."
+   ],
+   [
+    "五時までに待ちます。",
+    "五時まで待ちます。",
+    "Waiting goes on until 5:00, so it is まで."
+   ]
+  ]
+ },
+ "G154": {
+  "form": [
+   "N1 ＋ という ＋ N2 (an N2 called N1)",
+   "何 ＋ という ＋ N (what … is called)"
+  ],
+  "points": [
+   "Use it to give the name of something the listener may not know: 「白い鳥」という船.",
+   "To ask what something is called: これは何という魚ですか.",
+   "It also works for people and places: いったんという妖怪."
+  ],
+  "examples": [
+   [
+    "これは何という魚ですか。",
+    "What is this fish called?",
+    ""
+   ],
+   [
+    "いったんという妖怪に会いました。",
+    "We met a yokai called Ittan.",
+    ""
+   ],
+   [
+    "あれは「白い鳥」という船です。",
+    "That over there is a ship called the White Bird.",
+    ""
+   ],
+   [
+    "港の近くに「青い海」という店があります。",
+    "Near the harbour there's a shop called the Blue Sea.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "これは何と魚ですか。",
+    "これは何という魚ですか。",
+    "It is という, not just と."
+   ],
+   [
+    "「白い鳥」の船です。",
+    "「白い鳥」という船です。",
+    "To give a name, use という."
+   ]
+  ]
+ },
+ "G161": {
+  "form": [
+   "N ＋ が ＋ ほしい (plain: I want N)",
+   "何が ほしい？ (plain question)"
+  ],
+  "points": [
+   "The plain form of ほしいです, for friends and family: 新しいかばんがほしい.",
+   "The thing you want takes が.",
+   "In a plain question, raise your voice at the end: 何がほしい？",
+   "Like ほしいです, use it for yourself or to ask the listener."
+  ],
+  "examples": [
+   [
+    "新しいかばんがほしい。",
+    "I want a new bag.",
+    ""
+   ],
+   [
+    "かっぱさん、何がほしい？",
+    "Kappa, what do you want?",
+    ""
+   ],
+   [
+    "私、この絹がほしい。",
+    "I want this silk.",
+    ""
+   ],
+   [
+    "絹のハンカチがほしいな。",
+    "I'd like a silk handkerchief.",
+    "な: said to yourself"
+   ]
+  ],
+  "mistakes": [
+   [
+    "新しいかばんをほしい。",
+    "新しいかばんがほしい。",
+    "The thing you want takes が."
+   ],
+   [
+    "何がほしいだ？",
+    "何がほしい？",
+    "ほしい is an い-adjective: no だ."
+   ]
+  ]
+ },
+ "G168": {
+  "form": [
+   "A が「…」と 言っていました (A said “…”)",
+   "A が「…」と 言っていたよ (with friends)"
+  ],
+  "points": [
+   "Use it to pass on what someone said, to a person who wasn't there.",
+   "The words said go in 「」 before と.",
+   "言いました just reports that someone said it. 言っていました sounds like passing on a message."
+  ],
+  "examples": [
+   [
+    "おじいさんが「ありがとう」と言っていました。",
+    "The old man said thank you.",
+    ""
+   ],
+   [
+    "船の人は「また来ます」と言っていたよ。",
+    "The man from the ship said he'll come again.",
+    ""
+   ],
+   [
+    "きつねさんが「十時に来ます」と言っていました。",
+    "Kitsune said, “I'll come at 10:00.”",
+    ""
+   ],
+   [
+    "先生が「明日はテストです」と言っていました。",
+    "The teacher said there's a test tomorrow.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "おじいさんが「ありがとう」を言っていました。",
+    "おじいさんが「ありがとう」と言っていました。",
+    "The words said take と, not を."
+   ]
+  ]
+ }
+}

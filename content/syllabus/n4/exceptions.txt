@@ -1,0 +1,3 @@
+# Words N4 lessons may use without teaching them: names of the town guests and places of the story (docs/世界観.md 4.5).
+# The N5 exceptions (content/syllabus/n5/exceptions.txt) count too. One per line: form | note.
+いったん | 一反木綿（町1 港の倉庫街のゲスト。日本語の文では「いったんさん」、英語は Ittan）

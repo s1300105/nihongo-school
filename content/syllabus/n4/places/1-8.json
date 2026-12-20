@@ -1,0 +1,121 @@
+{
+  "words": {
+    "間に合う": ["to be in time (for)", "十二時に間に合いますか。", "Will we make it by 12:00?"],
+    "遅れる": ["to be late", "電車が五分遅れました。", "The train was five minutes late."],
+    "そろそろ": ["soon, it's about time", "そろそろ行きましょう。", "It's about time we got going."],
+    "もうすぐ": ["very soon", "もうすぐ十一時です。", "It's almost 11:00."],
+    "さっき": ["a little while ago, just now", "さっき、おじいさんに会いました。", "I saw the old man a little while ago."],
+    "今度": ["next time; this coming", "今度、一緒に海に行きましょう。", "Let's go to the sea together next time."],
+    "最後": ["last, the end", "これが最後の荷物です。", "This is the last package."],
+    "最初": ["first, the beginning", "最初の荷物は糸でした。", "The first package was thread."],
+    "出発": ["departure; (with する) to leave, to set off", "船は十一時に出発します。", "The ship leaves at 11:00."],
+    "空港": ["airport", "私の国の空港は大きいです。", "The airport in my country is big."],
+    "飛行場": ["airfield, airport", "飛行場に飛行機がたくさんあります。", "There are a lot of planes at the airfield."]
+  },
+  "grammar": {
+    "G110": {
+      "explain": "Time + までに: by (a time), no later than. 十二時までに届けます (I'll deliver it by 12:00): one action, done before then. Compare まで, “until”: 十二時まで待ちます (I'll wait until 12:00) is all the time up to 12:00.",
+      "examples": [["十二時までに届けます。", "I'll deliver it by 12:00."], ["明日までに返事をください。", "Please reply by tomorrow."]]
+    }
+  },
+  "sentences": [
+    ["十二時に間に合いますか。", "Will we make it by 12:00?"],
+    ["船の出発に間に合いました。", "We were in time for the ship's departure."],
+    ["急いだから、間に合いました。", "We hurried, so we made it in time."],
+    ["電車に間に合いませんでした。", "I didn't make it in time for the train."],
+    ["電車が五分遅れました。", "The train was five minutes late."],
+    ["会議に遅れました。", "I was late for the meeting."],
+    ["船は少し遅れています。", "The ship is running a little late."],
+    ["かっぱさんは朝ご飯に遅れました。", "Kappa was late for breakfast."],
+    ["そろそろ行きましょう。", "It's about time we got going."],
+    ["そろそろ十一時です。", "It's nearly 11:00."],
+    ["そろそろ船が出ます。", "The ship is about to leave."],
+    ["そろそろ昼ご飯の時間だ。", "It's almost lunchtime."],
+    ["もうすぐ十一時です。", "It's almost 11:00."],
+    ["もうすぐ夏休みです。", "The summer holidays are almost here."],
+    ["船はもうすぐ出発します。", "The ship will leave very soon."],
+    ["もうすぐ着きます。", "We'll be there very soon."],
+    ["さっき、おじいさんに会いました。", "I saw the old man a little while ago."],
+    ["さっき雨がふりました。", "It rained a little while ago."],
+    ["さっきの船は「白い鳥」です。", "The ship from just now is the White Bird."],
+    ["さっき何を食べましたか。", "What did you eat just now?"],
+    ["今度、一緒に海に行きましょう。", "Let's go to the sea together next time."],
+    ["今度の日曜日は暇ですか。", "Are you free this coming Sunday?"],
+    ["今度は間違えません。", "Next time I won't get it wrong."],
+    ["今度の船は何時ですか。", "What time is the next ship?"],
+    ["これが最後の荷物です。", "This is the last package."],
+    ["最後に、おじいさんの家に行きます。", "Last, we'll go to the old man's house."],
+    ["最後の電車は十時です。", "The last train is at 10:00."],
+    ["最後にお茶を飲みました。", "At the end we drank green tea."],
+    ["最初の荷物は糸でした。", "The first package was thread."],
+    ["最初に受付に行きました。", "First we went to the front desk."],
+    ["最初は難しかったです。", "It was hard at first."],
+    ["最初の荷物は軽かったです。", "The first package was light."],
+    ["船は十一時に出発します。", "The ship leaves at 11:00."],
+    ["出発の時間は何時ですか。", "What time is the departure?"],
+    ["朝七時に出発しました。", "We set off at 7:00 in the morning."],
+    ["もうすぐ出発です。", "We're leaving very soon."],
+    ["私の国の空港は大きいです。", "The airport in my country is big."],
+    ["空港から電車で町に行きます。", "From the airport, you go into town by train."],
+    ["空港で友達に会いました。", "I met my friend at the airport."],
+    ["飛行場に飛行機がたくさんあります。", "There are a lot of planes at the airfield."],
+    ["飛行場は町から遠いです。", "The airfield is far from town."],
+    ["いったんさんは空を飛びますが、飛行場には行きません。", "Ittan flies, but never goes to an airfield."],
+    ["十二時までに届けます。", "I'll deliver it by 12:00."],
+    ["明日までに返事をください。", "Please reply by tomorrow."],
+    ["五時までに家に帰ります。", "I'll be home by 5:00."],
+    ["金曜日までに本を返してください。", "Please return the book by Friday."]
+  ],
+  "dialogue": [
+    ["ittan", "もうすぐ十一時だ。船がそろそろ出発する。", "It's almost 11:00. The ship's about to leave."],
+    ["you", "おじいさんの荷物は、何時までに届けますか。", "By what time will we deliver the old man's package?"],
+    ["ittan", "十二時までに届けたい。おじいさんは昼ご飯に米を使うから。", "I want to get it there by 12:00. The old man is using the rice for lunch."],
+    ["kappa", "さっき、おじいさんは海岸で魚を釣っていたよ。", "A little while ago, the old man was fishing on the coast."],
+    ["you", "じゃ、急ぎましょう。まだ間に合いますよ。", "Then let's hurry. We can still make it."],
+    ["ittan", "これが今日の最後の荷物だ。今度は間違えない！", "This is the last package of the day. This time I won't get it wrong!"]
+  ],
+  "questions": [
+    ["When does the ship leave?", "At 11:00", "At 12:00", "At 10:30"],
+    ["By what time do they want to deliver the rice?", "By 12:00", "By 11:00", "By tonight"],
+    ["Where did Kappa see the old man a little while ago?", "Fishing on the coast", "At the front desk", "On the ship"]
+  ],
+  "homework": [
+    ["十二時[まで]届けます。", "までに", "から", "I'll deliver it by 12:00.", "For a time limit (by), use までに; まで is “until” and goes with things that last, like waiting."],
+    ["船の出発[を]間に合いました。", "に", "が", "We were in time for the ship's departure.", "What you are in time for takes に: 出発に間に合う."],
+    ["会議[を]遅れました。", "に", "で", "I was late for the meeting.", "What you are late for takes に: 会議に遅れる."],
+    ["最後[を]お茶を飲みました。", "に", "で", "At the end we drank green tea.", "最後に means “at the end, last”, with に."]
+  ],
+  "translate": [
+    ["The ship leaves at 11:00.", "船は十一時に[着きます]。", "出発します", "出発ます", "The teacher wrote “leaves”, so it is 出発します; 着きます is arrives."],
+    ["This is the last package.", "これが[最初]の荷物です。", "最後", "最後な", "The teacher wrote “last”, so it is 最後; 最初 is first."],
+    ["It's almost 11:00.", "[まだ]十一時です。", "もうすぐ", "もうすぐに", "The teacher wrote “almost”, so it is もうすぐ; まだ is still."],
+    ["I'll be home by 5:00.", "[六時]までに家に帰ります。", "五時", "五時に", "The teacher wrote 5:00, so it is 五時; 六時 is 6:00."]
+  ],
+  "essay": [
+    {"title": "Under the clock", "lines": [
+      ["十時半に、港の時計の下に行きました。", "At 10:30 we went under the harbour clock."],
+      ["「白い鳥」は十一時に出発します。", "The White Bird leaves at 11:00."],
+      ["私たちは船の出発を見ました。", "We watched the ship leave."],
+      ["「白い鳥」は[十二時]に出発しました。", "十一時", "十一時の", "The White Bird left at 11:00.", "Kappa wrote that the White Bird leaves at 11:00, so it left at 十一時."]
+    ]},
+    {"title": "The last package", "lines": [
+      ["今日、荷物は四つでした。", "Today there were four packages."],
+      ["最初の荷物は糸でした。", "The first package was thread."],
+      ["[最初]の荷物は米と味噌です。", "最後", "最後な", "The last package is the rice and miso.", "Kappa already wrote that the first package was thread, and the rice and miso are delivered at the end, so it is 最後."],
+      ["米と味噌を届けて、仕事が終わります。", "Once the rice and miso are delivered, the work is done."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune looks up from a scroll by the harbour road.",
+    "lines": [
+      ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
+      ["you", "おじいさんの家へ行きます。", "Say you're going to the old man's house.", ["おじいさんの家です。"], ["おじいさんの家から来ました。", "港へ帰ります。"]],
+      ["kitsune", "何時までに行きますか。", "By what time do you need to get there?"],
+      ["you", "十二時までに行きます。", "Say you'll get there by 12:00.", ["十二時までです。"], ["十二時まで行きます。", "二時までに行きます。"]],
+      ["kitsune", "今、十一時半です。急いでください。", "It's 11:30 now. Please hurry."],
+      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "おはようございます。"]],
+      ["kitsune", "では、また。", "Well then, see you."]
+    ]
+  }
+}

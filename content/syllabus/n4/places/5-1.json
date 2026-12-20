@@ -55,7 +55,7 @@
     ["kappa", "船の人、私も運転してみてもいい？", "Excuse me, may I try steering too?"],
     ["sailor", "いいですよ。ゆっくり進んでくださいね。", "Sure. Go forward slowly."],
     ["kappa", "進んだ！", "It's moving!"],
-    ["you", "島が見えてきました。みかんの木がたくさんありますね。", "The island's come into view. There are lots of tangerine trees."]
+    ["you", "島が見えました。みかんの木がたくさんありますね。", "The island's in view. There are lots of tangerine trees."]
   ],
   "questions": [
     ["What did you change from to get on the boat?", "The express", "A bus", "A motorbike"],

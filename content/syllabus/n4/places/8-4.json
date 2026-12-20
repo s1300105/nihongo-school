@@ -56,7 +56,7 @@
     ["you", "はい。最初に、港の町でいったんさんに会いました。会えてよかったです。", "OK. First, we met Ittan in the port town. I'm glad we met."],
     ["kappa", "このあいだは、鬼さんの太鼓を聞いたね。", "The other day, we heard Oni's drum."],
     ["you", "島まで船を利用して、人魚さんとも泳ぎました。", "We took a boat to the island and swam with Ningyo too."],
-    ["baku", "楽しそう。みんなの話のおかげで、眠くなってきたよ。", "Sounds fun. Thanks to all your stories, I'm starting to feel sleepy."],
+    ["baku", "楽しそう。みんなの話のおかげで、眠くなったよ。", "Sounds fun. Thanks to all your stories, I've gotten sleepy."],
     ["kappa", "よかった！私たちの話が役に立ったね。", "Great! Our stories helped."]
   ],
   "questions": [

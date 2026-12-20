@@ -41,7 +41,7 @@
     ["どんどん踊りましょう。", "Let's keep on dancing."]
   ],
   "dialogue": [
-    ["oni", "今夜は特別な夜だね。人がどんどん集まってきたよ。", "Tonight is a special night. More and more people are gathering."],
+    ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],
     ["you", "鬼さんの太鼓は、町の番組に出ますね。", "Your drumming will be on the town's program, Oni."],
     ["oni", "うん。お祭りの写真も、美術館の展覧会に出るんだ。", "Yeah. The festival photos will be in an exhibition at the art museum too."],
     ["kappa", "鬼さん、すごい！ほかに趣味はある？", "Oni, amazing! Any other hobbies?"],
@@ -87,7 +87,7 @@
       ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
       ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
       ["oni", "寂しいな。春の花見に、ぜひ来てね。", "I'll miss you. Please come for cherry-blossom viewing in spring."],
-      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then end the call politely.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
+      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["oni", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
     ]
   }

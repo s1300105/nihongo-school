@@ -1,0 +1,89 @@
+{
+  "words": {
+    "砂": ["sand", "ここの砂は白いです。", "The sand here is white."],
+    "見える": ["to be seen, can see", "茶屋から海が見えます。", "You can see the sea from the teahouse."],
+    "聞こえる": ["to be heard, can hear", "鳥の声が聞こえます。", "I can hear birds singing."],
+    "音": ["sound", "海の音が好きです。", "I like the sound of the sea."],
+    "空気": ["air", "海の空気はおいしいです。", "The sea air is fresh."],
+    "景色": ["view, scenery", "ここから見る景色はきれいです。", "The view from here is beautiful."],
+    "遠く": ["far away, in the distance", "遠くに船が見えます。", "You can see a ship in the distance."]
+  },
+  "grammar": {
+    "G113": {
+      "explain": "見える: (something) can be seen, is in view. 聞こえる: (something) can be heard. The thing seen or heard takes が: 海が見えます, 音が聞こえます. They are about what reaches your eyes and ears by itself; 見る and 聞く are what you do on purpose.",
+      "examples": [["茶屋から海が見えます。", "You can see the sea from the teahouse."], ["鳥の声が聞こえます。", "I can hear birds singing."]],
+      "lesson": 1
+    }
+  },
+  "sentences": [
+    ["ここの砂は白いです。", "The sand here is white."],
+    ["砂の上を歩きました。", "I walked on the sand."],
+    ["靴に砂が入りました。", "Sand got into my shoes."],
+    ["夏の砂は熱いです。", "The sand is hot in summer."],
+    ["茶屋から海が見えます。", "You can see the sea from the teahouse."],
+    ["白い船が見えます。", "I can see a white ship."],
+    ["暗くて、何も見えません。", "It's dark, and I can't see anything."],
+    ["窓から海岸が見えました。", "I could see the coast from the window."],
+    ["鳥の声が聞こえます。", "I can hear birds singing."],
+    ["かっぱさんの声が聞こえる。", "I can hear Kappa's voice."],
+    ["音が小さくて、聞こえませんでした。", "The sound was too quiet, and I couldn't hear it."],
+    ["電話の声がよく聞こえません。", "I can't hear the voice on the phone well."],
+    ["海の音が好きです。", "I like the sound of the sea."],
+    ["これは何の音ですか。", "What's that sound?"],
+    ["大きい音がしました。", "There was a loud sound."],
+    ["夜の海岸は、音がありません。", "The coast at night has no sound."],
+    ["海の空気はおいしいです。", "The sea air is fresh."],
+    ["朝の空気は冷たいです。", "The morning air is cold."],
+    ["窓を開けて、空気を入れましょう。", "Let's open the window and let in some air."],
+    ["ここは空気がきれいです。", "The air is clean here."],
+    ["ここから見る景色はきれいです。", "The view from here is beautiful."],
+    ["茶屋の景色が好きです。", "I like the view from the teahouse."],
+    ["景色の写真を撮りました。", "I took a photo of the view."],
+    ["海の景色を見ましょう。", "Let's look at the sea view."],
+    ["遠くに船が見えます。", "You can see a ship in the distance."],
+    ["遠くから音が聞こえます。", "I can hear a sound from far away."],
+    ["遠くまで歩きました。", "I walked a long way."],
+    ["船は遠くに行きました。", "The ship went off into the distance."],
+    ["夜は海が見えません。", "You can't see the sea at night."],
+    ["茶屋から子どもの声が聞こえました。", "I could hear children's voices from the teahouse."]
+  ],
+  "dialogue": [
+    ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, of the teahouse."],
+    ["you", "こんにちは。ここから海がよく見えますね。", "Hello. You can see the sea well from here."],
+    ["karakasa", "はい。遠くに白い船も見えますよ。", "Yes. You can see a white ship far away, too."],
+    ["kappa", "海の音が聞こえる！", "I can hear the sea!"],
+    ["karakasa", "ここは景色も空気もいいですよ。どうぞ、休んでください。", "The view and the air are good here. Please, have a rest."],
+    ["you", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["Where does Kasa work?", "At the teahouse", "On a ship", "At the harbour"],
+    ["What can you see far away?", "A white ship", "A mountain", "A town"],
+    ["What does Kappa hear?", "The sea", "Birds", "A bell"]
+  ],
+  "homework": [
+    ["茶屋から海[を]見えます。", "が", "で", "You can see the sea from the teahouse.", "With 見える, what you can see takes が: 海が見える."],
+    ["遠く[を]船が見えます。", "に", "が", "You can see a ship in the distance.", "Where something is takes に: 遠くに見える."],
+    ["靴[で]砂が入りました。", "に", "を", "Sand got into my shoes.", "Where something goes into takes に: 靴に入る."],
+    ["これは何[が]音ですか。", "の", "を", "What's that sound?", "何の音 is “a sound of what”, joined with の."]
+  ],
+  "translate": [
+    ["I can see a white ship.", "白い船が[来ます]。", "見えます", "見ます", "The teacher wrote “can see”, so it is 見えます (with が); 来ます is comes."],
+    ["I like the sound of the sea.", "海の[色]が好きです。", "音", "音を", "The teacher wrote “sound”, so it is 音; 色 is colour."],
+    ["The sand here is white.", "ここの砂は[黒い]です。", "白い", "白いな", "The teacher wrote “white”, so it is 白い; 黒い is black."],
+    ["I walked a long way.", "[近く]まで歩きました。", "遠く", "遠い", "The teacher wrote “a long way”, so it is 遠く; 近く is nearby."]
+  ],
+  "essay": [
+    {"title": "The view from the teahouse", "lines": [
+      ["今日、海岸の茶屋に行きました。", "Today I went to the teahouse on the coast."],
+      ["茶屋から海が見えました。", "I could see the sea from the teahouse."],
+      ["遠くに白い船も見えました。", "I could see a white ship far away, too."],
+      ["船はとても[近かった]です。", "遠かった", "遠いでした", "The ship was very far away.", "Kappa saw the ship in the distance (遠く), so it was far away: 遠かった."]
+    ]},
+    {"title": "Morning sounds", "lines": [
+      ["朝、海岸に行きました。", "In the morning I went to the coast."],
+      ["鳥の声が聞こえました。", "I could hear birds."],
+      ["人の声は聞こえませんでした。", "I couldn't hear any people."],
+      ["海岸はとても[にぎやか]でした。", "静か", "静かな", "The coast was very quiet.", "Kappa heard no people, only birds, so the coast was quiet: 静か."]
+    ]}
+  ]
+}

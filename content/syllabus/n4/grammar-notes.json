@@ -400,5 +400,367 @@
     "The words said take と, not を."
    ]
   ]
+ },
+ "G113": {
+  "form": [
+   "N が 見える (N can be seen)",
+   "N が 聞こえる (N can be heard)"
+  ],
+  "points": [
+   "見える and 聞こえる say that something comes into your eyes or ears by itself. You don't try.",
+   "What you see or hear takes が, not を: 海が見えます.",
+   "見る and 聞く are things you do on purpose: 海を見ます."
+  ],
+  "examples": [
+   [
+    "ここから海が見えます。",
+    "You can see the sea from here.",
+    ""
+   ],
+   [
+    "海の音が聞こえます。",
+    "I can hear the sound of the sea.",
+    ""
+   ],
+   [
+    "窓から山が見えますね。",
+    "You can see mountains from the window.",
+    ""
+   ],
+   [
+    "何も聞こえません。",
+    "I can't hear anything.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "海を見えます。",
+    "海が見えます。",
+    "With 見える, what you see takes が."
+   ]
+  ]
+ },
+ "G147": {
+  "form": [
+   "い-adjective without い + そう (おいしい → おいしそう)",
+   "な-adjective + そう (元気 → 元気そう)",
+   "verb stem + そう (降る → 降りそう)"
+  ],
+  "points": [
+   "Use it to say how something looks, before you know for sure.",
+   "いい becomes よさそう.",
+   "Before a noun it takes な: おいしそうなケーキ."
+  ],
+  "examples": [
+   [
+    "このケーキはおいしそうです。",
+    "This cake looks delicious.",
+    ""
+   ],
+   [
+    "かっぱさんは元気そうですね。",
+    "Kappa looks well.",
+    ""
+   ],
+   [
+    "おいしそうなサンドイッチですね。",
+    "That's a tasty-looking sandwich.",
+    ""
+   ],
+   [
+    "このお茶は苦そうです。",
+    "This tea looks bitter.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "このケーキはおいしいそうです。",
+    "このケーキはおいしそうです。",
+    "For how it looks, drop the い: おいしそう. おいしいそう means “I hear it's tasty”."
+   ]
+  ]
+ },
+ "G148": {
+  "form": [
+   "plain form + そうです (I hear that …)",
+   "N だ + そうです (雨だそうです)"
+  ],
+  "points": [
+   "Use it to pass on something you heard or read. You didn't see it yourself.",
+   "Keep the whole plain form before そう: 大きい鳥がいるそうです.",
+   "Compare: おいしそう (it looks tasty) and おいしいそう (I hear it's tasty)."
+  ],
+  "examples": [
+   [
+    "松の木の所に大きい鳥がいるそうです。",
+    "I hear there's a big bird by the pine trees.",
+    ""
+   ],
+   [
+    "明日は雨だそうです。",
+    "I hear it'll rain tomorrow.",
+    ""
+   ],
+   [
+    "この店のケーキはおいしいそうだよ。",
+    "They say the cake at this shop is good.",
+    ""
+   ],
+   [
+    "カサさんは鳥を見たそうです。",
+    "I hear Kasa saw the bird.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日は雨そうです。",
+    "明日は雨だそうです。",
+    "After a noun, “I hear” needs だ: 雨だそうです."
+   ]
+  ]
+ },
+ "G149": {
+  "form": [
+   "plain form + ようです (it seems)",
+   "N の + ようです",
+   "plain form + みたい (with friends)"
+  ],
+  "points": [
+   "Use it when you guess from what you see or hear.",
+   "Nouns take の before よう: 小鳥のようです. With みたい, no の: 小鳥みたい.",
+   "みたい is softer and used with friends; ようです is polite."
+  ],
+  "examples": [
+   [
+    "大きい鳥じゃないようですね。",
+    "It doesn't seem to be a big bird.",
+    ""
+   ],
+   [
+    "小鳥みたい。",
+    "Looks like a small bird.",
+    ""
+   ],
+   [
+    "犬の毛のようです。",
+    "It seems to be dog fur.",
+    ""
+   ],
+   [
+    "誰も来ないみたいだね。",
+    "Looks like nobody is coming.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "小鳥ようです。",
+    "小鳥のようです。",
+    "A noun takes の before ようです."
+   ]
+  ]
+ },
+ "G150": {
+  "form": [
+   "N1 のような N2 (an N2 like N1)",
+   "N のように + verb or adjective (like N)"
+  ],
+  "points": [
+   "Use it to compare one thing to another.",
+   "Before a noun: のような. Before a verb or adjective: のように.",
+   "鏡はお皿のような形です. The sea is 鏡のように光ります."
+  ],
+  "examples": [
+   [
+    "お皿のような形の鏡です。",
+    "It's a mirror shaped like a plate.",
+    ""
+   ],
+   [
+    "海が鏡のように光ります。",
+    "The sea shines like a mirror.",
+    ""
+   ],
+   [
+    "雪のように白い花です。",
+    "It's a flower as white as snow.",
+    ""
+   ],
+   [
+    "鳥の目のような光でした。",
+    "It was a light like a bird's eye.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お皿のように形です。",
+    "お皿のような形です。",
+    "Before a noun, use のような."
+   ]
+  ]
+ },
+ "G143": {
+  "form": [
+   "plain form + し、… (… and what's more …)",
+   "N／な-adjective + だし"
+  ],
+  "points": [
+   "Use it to give one reason or point and then more.",
+   "Nouns and な-adjectives take だ: 安全だし.",
+   "Often the last part is what follows: 浅いし、安全だし、ここで泳ぎましょう."
+  ],
+  "examples": [
+   [
+    "ここは浅いし、安全です。",
+    "It's shallow here, and safe too.",
+    ""
+   ],
+   [
+    "今日は暑いし、海に行きましょう。",
+    "It's hot today, so let's go to the sea.",
+    ""
+   ],
+   [
+    "あそこは深いし、危険です。",
+    "It's deep over there, and dangerous.",
+    ""
+   ],
+   [
+    "このケーキは安いし、おいしいです。",
+    "This cake is cheap, and tasty too.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "ここは安全し、浅いです。",
+    "ここは安全だし、浅いです。",
+    "A な-word takes だ before し."
+   ]
+  ]
+ },
+ "G101": {
+  "form": [
+   "verb た-form + ほうがいい (you'd better …)",
+   "verb ない-form + ほうがいい (you'd better not …)"
+  ],
+  "points": [
+   "Use it to give advice.",
+   "For doing something, use the た-form: 寝たほうがいい.",
+   "For not doing something, use the ない-form: 泳がないほうがいい.",
+   "Add ですよ to be polite and kind: 休んだほうがいいですよ."
+  ],
+  "examples": [
+   [
+    "早く寝たほうがいいですよ。",
+    "You'd better go to bed early.",
+    ""
+   ],
+   [
+    "今日は泳がないほうがいいです。",
+    "You'd better not swim today.",
+    ""
+   ],
+   [
+    "薬を飲んだほうがいいよ。",
+    "You should take medicine.",
+    ""
+   ],
+   [
+    "医者に行ったほうがいいですよ。",
+    "You'd better see a doctor.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "早く寝るほうがいいですよ。",
+    "早く寝たほうがいいですよ。",
+    "For advice to do something, use the た-form: 寝たほうがいい."
+   ]
+  ]
+ },
+ "G155": {
+  "form": [
+   "plain form + かどうか (whether or not …)",
+   "N／な-adjective + かどうか (no だ)"
+  ],
+  "points": [
+   "Use it to put a yes-or-no question inside a bigger sentence.",
+   "Nouns and な-adjectives drop だ: 本当かどうか.",
+   "Verbs that often follow: わかる, 調べる, 聞く, 教える."
+  ],
+  "examples": [
+   [
+    "大きい鳥がいるかどうか、わかりません。",
+    "I don't know whether there's a big bird.",
+    ""
+   ],
+   [
+    "その話が正しいかどうか、調べましょう。",
+    "Let's check whether that story is right.",
+    ""
+   ],
+   [
+    "カサさんが来るかどうか、聞きました。",
+    "I asked whether Kasa is coming.",
+    ""
+   ],
+   [
+    "鳥を見たかどうか、教えてください。",
+    "Please tell me whether you saw the bird.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "鳥がいるどうか、わかりません。",
+    "鳥がいるかどうか、わかりません。",
+    "Whether or not is か + どうか: いるかどうか."
+   ]
+  ]
+ },
+ "G156": {
+  "form": [
+   "question word + plain form + か (who / what / where … inside a sentence)"
+  ],
+  "points": [
+   "Use it to put a question with 誰, 何, どこ, いつ or どうして inside a bigger sentence.",
+   "The question part takes the plain form: 何があったか, not 何がありましたか.",
+   "Nouns and な-adjectives drop だ: 何の音か."
+  ],
+  "examples": [
+   [
+    "どこで鳥を見たか教えてください。",
+    "Please tell me where you saw the bird.",
+    ""
+   ],
+   [
+    "何があったか説明してください。",
+    "Please explain what happened.",
+    ""
+   ],
+   [
+    "いつ鳥を見たか思い出しました。",
+    "I remembered when I saw the bird.",
+    ""
+   ],
+   [
+    "どうして笑ったか教えてください。",
+    "Please tell me why you laughed.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "どこで鳥を見たを教えてください。",
+    "どこで鳥を見たか教えてください。",
+    "A question inside a sentence ends with か."
+   ]
+  ]
  }
 }

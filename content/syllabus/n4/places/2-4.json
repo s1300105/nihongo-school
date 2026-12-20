@@ -1,0 +1,113 @@
+{
+  "words": {
+    "林": ["woods, grove", "海岸の近くに松の林があります。", "There's a pine grove near the coast."],
+    "森": ["forest", "山の森は大きいです。", "The forest on the mountain is big."],
+    "草": ["grass", "草の上に座りました。", "I sat on the grass."],
+    "枝": ["branch, twig", "鳥が枝にいます。", "There's a bird on the branch."],
+    "葉": ["leaf", "この葉は大きいです。", "This leaf is big."],
+    "虫": ["insect, bug", "草の中に虫がいます。", "There are insects in the grass."],
+    "小鳥": ["small bird", "枝に小鳥がいます。", "There's a small bird on the branch."],
+    "毛": ["hair, fur", "犬の毛は白いです。", "The dog's fur is white."],
+    "石": ["stone", "海岸で丸い石を拾いました。", "I picked up a round stone on the coast."]
+  },
+  "grammar": {
+    "G149": {
+      "explain": "ようです: “it seems …”, from what you see or know. みたい is the casual way to say it. After a noun: 小鳥のようです / 小鳥みたい. After a な-adjective: 静かなようです / 静かみたい. After verbs and い-adjectives, the plain form: いないようです / いないみたい.",
+      "examples": [["あれは犬の毛のようです。", "That seems to be dog fur."], ["あれは小鳥みたい。", "That looks like a small bird."]]
+    }
+  },
+  "sentences": [
+    ["海岸の近くに松の林があります。", "There's a pine grove near the coast."],
+    ["林の中は涼しいです。", "It's cool in the woods."],
+    ["林を歩きました。", "We walked through the woods."],
+    ["林に鳥がたくさんいます。", "There are a lot of birds in the woods."],
+    ["山の森は大きいです。", "The forest on the mountain is big."],
+    ["森の中は暗いです。", "It's dark in the forest."],
+    ["森に入りましょう。", "Let's go into the forest."],
+    ["この森は古いです。", "This forest is old."],
+    ["草の上に座りました。", "I sat on the grass."],
+    ["草が長いです。", "The grass is long."],
+    ["林の草は緑です。", "The grass in the woods is green."],
+    ["草の中に虫がいます。", "There are insects in the grass."],
+    ["鳥が枝にいます。", "There's a bird on the branch."],
+    ["長い枝を拾いました。", "I picked up a long stick."],
+    ["この枝は細いです。", "This branch is thin."],
+    ["枝の上に何かあります。", "There's something on the branch."],
+    ["この葉は大きいです。", "This leaf is big."],
+    ["夏の葉は緑です。", "Summer leaves are green."],
+    ["葉を一つ拾いました。", "I picked up a leaf."],
+    ["葉の上に虫がいます。", "There's a bug on the leaf."],
+    ["かっぱさんは虫が好きです。", "Kappa likes bugs."],
+    ["夏の夜は虫の声が聞こえます。", "On summer nights you can hear the insects."],
+    ["この虫は小さいです。", "This bug is small."],
+    ["枝に小鳥がいます。", "There's a small bird on the branch."],
+    ["小鳥の声が聞こえます。", "I can hear small birds."],
+    ["小鳥は小さくて、かわいいです。", "Small birds are small and cute."],
+    ["林に小鳥がたくさんいます。", "There are lots of small birds in the woods."],
+    ["犬の毛は白いです。", "The dog's fur is white."],
+    ["これは何の毛ですか。", "What kind of fur is this?"],
+    ["たぬきさんの毛は茶色です。", "Tanuki's fur is brown."],
+    ["毛が長い猫です。", "It's a long-haired cat."],
+    ["海岸で丸い石を拾いました。", "I picked up a round stone on the coast."],
+    ["石の上に座りました。", "I sat on a stone."],
+    ["この石は重いです。", "This stone is heavy."],
+    ["白い石がたくさんあります。", "There are lots of white stones."],
+    ["あれは犬の毛のようです。", "That seems to be dog fur."],
+    ["あれは小鳥みたい。", "That looks like a small bird."],
+    ["林の中は涼しいようです。", "It seems cool in the woods."],
+    ["カサさんは忙しいようです。", "Kasa seems to be busy."],
+    ["雨がふったみたいです。", "It looks like it rained."]
+  ],
+  "dialogue": [
+    ["karakasa", "この林に大きい鳥がいるそうだよ。", "They say there's a big bird in these woods."],
+    ["kappa", "大きい鳥は見えないね。", "I can't see a big bird."],
+    ["you", "枝の上に何かいますね。", "There's something up on that branch."],
+    ["karakasa", "小鳥みたい。", "Looks like a small bird."],
+    ["you", "大きい鳥じゃないようですね。", "It doesn't seem to be a big bird."],
+    ["kappa", "草の上に白い毛があるよ。", "There's white fur on the grass."],
+    ["karakasa", "犬の毛みたいだね。", "Looks like dog fur."]
+  ],
+  "questions": [
+    ["What is on the branch?", "A small bird", "A big bird", "A cat"],
+    ["What does Kappa find on the grass?", "White fur", "A stone", "A leaf"],
+    ["What does the white fur look like?", "Dog fur", "Bird feathers", "Cotton"]
+  ],
+  "homework": [
+    ["あれは[小鳥な]ようです。", "小鳥の", "小鳥が", "That seems to be a small bird.", "Before ようです, a noun takes の: 小鳥のようです."],
+    ["鳥[を]枝にいます。", "が", "で", "There's a bird on the branch.", "With いる, the one who is there takes が."],
+    ["草[で]上に座りました。", "の", "を", "I sat on the grass.", "草の上 is “on top of the grass”, joined with の."],
+    ["林[を]鳥がたくさんいます。", "に", "が", "There are a lot of birds in the woods.", "Where something is takes に: 林にいる."]
+  ],
+  "translate": [
+    ["That looks like a small bird.", "あれは[小鳥だ]。", "小鳥みたい", "小鳥のみたい", "The teacher wrote “looks like”, so it is 小鳥みたい; 小鳥だ says it is one for sure."],
+    ["I picked up a round stone on the coast.", "海岸で丸い[葉]を拾いました。", "石", "石が", "The teacher wrote “stone”, so it is 石; 葉 is a leaf."],
+    ["It's dark in the forest.", "[部屋]の中は暗いです。", "森", "森が", "The teacher wrote “forest”, so it is 森; 部屋 is a room."],
+    ["There are insects in the grass.", "草の中に[小鳥]がいます。", "虫", "虫を", "The teacher wrote “insects”, so it is 虫; 小鳥 is a small bird."]
+  ],
+  "essay": [
+    {"title": "In the pine woods", "lines": [
+      ["今日、松の林に行きました。", "Today we went to the pine woods."],
+      ["大きい鳥を探しましたが、いませんでした。", "We looked for the big bird, but it wasn't there."],
+      ["枝の上に小鳥がいました。", "There was a small bird on a branch."],
+      ["あの鳥は[大きい]鳥のようです。", "小さい", "小さいな", "That bird seems to be a small bird.", "Kappa saw only a small bird on the branch, so it is 小さい."]
+    ]},
+    {"title": "White fur", "lines": [
+      ["草の上に白い毛がありました。", "There was white fur on the grass."],
+      ["犬の毛みたいでした。", "It looked like dog fur."],
+      ["カサさんは「[黒い]毛だね」と言いました。", "白い", "白いの", "Kasa said, “It's white fur.”", "The fur on the grass was white, so it is 白い."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki jumps down from a pine branch, holding a leaf.",
+    "lines": [
+      ["tanuki", "こんにちは！大きい鳥を探していますか。", "Hi! Are you looking for the big bird?"],
+      ["you", "はい。でも、小鳥だけでした。", "Say yes, but there were only small birds.", ["小鳥だけでした。"], ["はい。大きい鳥だけでした。", "いいえ。小鳥だけでした。"]],
+      ["tanuki", "この森の鳥はみんな小さいようですよ。", "It seems the birds in this forest are all small."],
+      ["you", "そうですか。白い毛はありました。", "Say you see, and that there was white fur.", ["白い毛がありました。"], ["そうですか。黒い毛はありました。", "そうですか。白い石はありました。"]],
+      ["tanuki", "それは犬の毛みたいですね。", "That looks like dog fur."],
+      ["you", "ありがとうございます。", "Thank Tanuki.", ["ありがとう、たぬきさん。"], ["いただきます。", "ごめんなさい。"]],
+      ["tanuki", "じゃ、また！", "See you!"]
+    ]
+  }
+}

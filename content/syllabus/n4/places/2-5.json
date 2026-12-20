@@ -1,0 +1,95 @@
+{
+  "words": {
+    "形": ["shape", "この石は丸い形です。", "This stone has a round shape."],
+    "光る": ["to shine, to glitter", "海が光っています。", "The sea is glittering."],
+    "光": ["light", "朝の光はきれいです。", "The morning light is beautiful."],
+    "美しい": ["beautiful", "美しい景色ですね。", "What a beautiful view."],
+    "似る": ["to look like, to take after (似ている)", "かっぱさんはお父さんに似ています。", "Kappa takes after his father."],
+    "鏡": ["mirror", "鏡で自分を見ます。", "I look at myself in the mirror."],
+    "比べる": ["to compare", "二つの石を比べました。", "I compared the two stones."],
+    "すばらしい": ["wonderful", "すばらしい歌でした。", "It was a wonderful song."]
+  },
+  "grammar": {
+    "G150": {
+      "explain": "N のような N2: an N2 like N. お皿のような形 (a shape like a plate). N のように + verb or adjective: like N. 鏡のように光る (it shines like a mirror). Use them to compare two things.",
+      "examples": [["鏡のように光ります。", "It shines like a mirror."], ["お皿のような形です。", "It's shaped like a plate."]]
+    }
+  },
+  "sentences": [
+    ["この石は丸い形です。", "This stone has a round shape."],
+    ["おもしろい形の葉ですね。", "What an interesting-shaped leaf."],
+    ["二つの石は形が同じです。", "The two stones are the same shape."],
+    ["鏡の形は丸いです。", "The mirror is round."],
+    ["海が光っています。", "The sea is glittering."],
+    ["鏡が光りました。", "The mirror flashed."],
+    ["夜、小さい虫が光ります。", "At night, small insects glow."],
+    ["砂の中で何か光っています。", "Something is shining in the sand."],
+    ["朝の光はきれいです。", "The morning light is beautiful."],
+    ["窓から光が入ります。", "Light comes in through the window."],
+    ["光で道が見えます。", "You can see the road by the light."],
+    ["強い光です。", "It's a strong light."],
+    ["美しい景色ですね。", "What a beautiful view."],
+    ["夕方の海は美しいです。", "The sea in the evening is beautiful."],
+    ["美しい声で歌います。", "She sings in a beautiful voice.", ["きれいな声で歌います。"]],
+    ["この鏡は美しいです。", "This mirror is beautiful."],
+    ["かっぱさんはお父さんに似ています。", "Kappa takes after his father."],
+    ["この石は卵に似ています。", "This stone looks like an egg."],
+    ["二つの葉はよく似ています。", "The two leaves look very alike."],
+    ["あの石は猫に似ています。", "That stone over there looks like a cat."],
+    ["鏡で自分を見ます。", "I look at myself in the mirror."],
+    ["海岸で古い鏡を見つけました。", "I found an old mirror on the coast."],
+    ["鏡が砂の中で光っています。", "A mirror is shining in the sand."],
+    ["この鏡は丸いです。", "This mirror is round."],
+    ["二つの石を比べました。", "I compared the two stones."],
+    ["去年と比べて、今年は暑いです。", "Compared with last year, this year is hot."],
+    ["この二つを比べてください。", "Please compare these two."],
+    ["形を比べましょう。", "Let's compare the shapes."],
+    ["すばらしい歌でした。", "It was a wonderful song."],
+    ["すばらしい景色ですね。", "What a wonderful view."],
+    ["すばらしい鏡です。", "It's a wonderful mirror."],
+    ["今日の海はすばらしいです。", "The sea is wonderful today."],
+    ["鏡のように光ります。", "It shines like a mirror."],
+    ["お皿のような形です。", "It's shaped like a plate."],
+    ["かっぱさんは魚のように泳ぎます。", "Kappa swims like a fish."],
+    ["雪のような白い砂です。", "It's sand as white as snow."]
+  ],
+  "dialogue": [
+    ["kappa", "砂の中で何か光っている！", "Something's shining in the sand!"],
+    ["karakasa", "鏡のように光るね。", "It shines like a mirror."],
+    ["you", "本当だ、鏡ですね。丸い形です。", "It really is a mirror. It's round."],
+    ["karakasa", "お皿のような形だね。美しい。", "It's shaped like a plate. Beautiful."],
+    ["you", "この光は、大きい鳥の目に似ていますね。", "This light looks like a big bird's eye, doesn't it?"],
+    ["kappa", "すばらしい鏡だ！", "What a wonderful mirror!"]
+  ],
+  "questions": [
+    ["What is shining in the sand?", "A mirror", "A stone", "A fish"],
+    ["What shape is it?", "Round, like a plate", "Long, like a stick", "Square, like a box"],
+    ["What does the light look like, you say?", "A big bird's eye", "A star", "A fire"]
+  ],
+  "homework": [
+    ["海が鏡[のような]光っています。", "のように", "のようだ", "The sea is shining like a mirror.", "Before a verb, use のように; のような goes before a noun."],
+    ["かっぱさんはお父さん[を]似ています。", "に", "が", "Kappa takes after his father.", "The one you look like takes に: お父さんに似ている."],
+    ["二つの石[に]比べました。", "を", "が", "I compared the two stones.", "The things you compare take を: 石を比べる."],
+    ["砂の中で何か[光りて]います。", "光って", "光んで", "Something is shining in the sand.", "光る is an う-verb ending in る, so its て-form is 光って."]
+  ],
+  "translate": [
+    ["It shines like a mirror.", "[水]のように光ります。", "鏡", "鏡が", "The teacher wrote “a mirror”, so it is 鏡; 水 is water."],
+    ["This stone looks like an egg.", "この石は[りんご]に似ています。", "卵", "卵を", "The teacher wrote “an egg”, so it is 卵; りんご is an apple."],
+    ["The morning light is beautiful.", "朝の[空気]はきれいです。", "光", "光が", "The teacher wrote “light”, so it is 光; 空気 is the air."],
+    ["I found an old mirror on the coast.", "海岸で古い[かばん]を見つけました。", "鏡", "鏡が", "The teacher wrote “mirror”, so it is 鏡; かばん is a bag."]
+  ],
+  "essay": [
+    {"title": "Something shining", "lines": [
+      ["昼に海岸を歩きました。", "At noon we walked along the coast."],
+      ["砂の中で何か光っていました。", "Something was shining in the sand."],
+      ["それはお皿のような丸い鏡でした。", "It was a round mirror, like a plate."],
+      ["鏡は[四角い]形でした。", "丸い", "丸いな", "The mirror was a round shape.", "Kappa wrote it was round like a plate, so it is 丸い."]
+    ]},
+    {"title": "Comparing stones", "lines": [
+      ["白い石と黒い石を拾いました。", "I picked up a white stone and a black stone."],
+      ["二つを比べました。", "I compared the two."],
+      ["白い石は黒い石より大きいです。", "The white stone is bigger than the black one."],
+      ["[白い]石は小さいです。", "黒い", "黒いの", "The black stone is small.", "The white stone is the bigger one, so the small one is the black stone: 黒い."]
+    ]}
+  ]
+}

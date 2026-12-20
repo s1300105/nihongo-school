@@ -46,7 +46,12 @@
     ["石の坂は歩きにくいです。", "The stone slope is hard to walk on."],
     ["この靴は歩きやすいです。", "These shoes are easy to walk in."],
     ["急な坂は上りにくいです。", "Steep slopes are hard to climb."],
-    ["真ん中の道は通りやすいです。", "The middle road is easy to go along."]
+    ["真ん中の道は通りやすいです。", "The middle road is easy to go along."],
+    ["部屋の隅に箱を置きました。", "I put a box in the corner of the room."],
+    ["家の周りに花があります。", "There are flowers around the house."],
+    ["駐車場に車がたくさんあります。", "There are lots of cars in the car park."],
+    ["ビルの中に店があります。", "There are shops in the building."],
+    ["エスカレーターで二階に行きます。", "I go up to the second floor by escalator."]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],

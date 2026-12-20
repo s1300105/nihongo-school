@@ -44,7 +44,9 @@
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
     ["島の歴史はみかんの歴史です。", "The island's history is the history of tangerines."],
     ["昔、この港を建てた人は人魚さんの友達でした。", "The person who built this port long ago was Ningyo's friend."],
-    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."]
+    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."],
+    ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
+    ["祖父は戦争の話をしました。", "My grandfather talked about the war."]
   ],
   "dialogue": [
     ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This port has a long history. People long ago made it."],

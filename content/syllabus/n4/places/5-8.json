@@ -46,7 +46,16 @@
     ["みかんを食べすぎないようにします。", "I'll try not to eat too many tangerines."],
     ["早く寝るようにしましょう。", "Let's try to go to bed early."],
     ["野菜を食べるようにしました。", "I made a point of eating vegetables."],
-    ["毎朝、水を飲むようにします。", "I'll make a point of drinking water every morning."]
+    ["毎朝、水を飲むようにします。", "I'll make a point of drinking water every morning."],
+    ["早く寝るのはいい習慣です。", "Going to bed early is a good habit."],
+    ["日曜日はたいてい家にいます。", "I'm usually at home on Sundays."],
+    ["たまに映画を見ます。", "I sometimes watch films."],
+    ["宿題はだいたい終わりました。", "I've mostly finished my homework."],
+    ["猫が太りました。", "The cat got fat."],
+    ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
+    ["普通は七時に起きます。", "I normally get up at seven."],
+    ["数学の宿題が多いです。", "There's a lot of maths homework."],
+    ["科学はおもしろいです。", "Science is interesting."]
   ],
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],

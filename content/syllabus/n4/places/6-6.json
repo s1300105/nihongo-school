@@ -48,7 +48,16 @@
     ["指輪を忘れないでください。", "Please don't forget the ring."],
     ["傘を持たないで、出かけました。", "I went out without an umbrella."],
     ["着物で踊るのは少し難しいです。", "Dancing in a kimono is a little hard."],
-    ["スーツを着ないで、着物を着ます。", "I'll wear a kimono instead of a suit."]
+    ["スーツを着ないで、着物を着ます。", "I'll wear a kimono instead of a suit."],
+    ["その格好で出かけますか。", "Are you going out dressed like that?"],
+    ["下着を洗いました。", "I washed my underwear."],
+    ["新しいスーツを買いました。", "I bought a new suit."],
+    ["手袋を忘れました。", "I forgot my gloves."],
+    ["祖母の指輪は古いです。", "My grandmother's ring is old."],
+    ["アクセサリーが好きです。", "I like accessories."],
+    ["姉にアクセサリーをあげました。", "I gave my sister some accessories."],
+    ["赤いハンドバッグを買いました。", "I bought a red handbag."],
+    ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag."]
   ],
   "dialogue": [
     ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],

@@ -45,7 +45,14 @@
     ["人魚さんはコンサートに行きたがっていました。", "Ningyo wanted to go to the concert."],
     ["みんな鬼さんの太鼓を聞きたがっています。", "Everyone wants to hear Oni's drumming."],
     ["人魚さんはピアノを聞きたがっています。", "Ningyo wants to hear the piano."],
-    ["お祭りの踊りに興味がありますか。", "Are you interested in the festival dance?"]
+    ["お祭りの踊りに興味がありますか。", "Are you interested in the festival dance?"],
+    ["夏休みを楽しんでください。", "Enjoy your summer holidays."],
+    ["お祭りが楽しみです。", "I'm looking forward to the festival."],
+    ["悲しい話を聞きました。", "I heard a sad story."],
+    ["太鼓に興味があります。", "I'm interested in drums."],
+    ["姉はピアノが上手です。", "My sister is good at the piano."],
+    ["コンサートは七時からです。", "The concert starts at seven."],
+    ["私の趣味は写真です。", "My hobby is photography."]
   ],
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],

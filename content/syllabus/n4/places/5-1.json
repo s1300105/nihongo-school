@@ -47,7 +47,14 @@
     ["島のみかんを食べてみてください。", "Please try the island's tangerines."],
     ["特急に乗ってみたいです。", "I want to try riding the limited express."],
     ["海の水を飲んでみました。", "I tried drinking sea water."],
-    ["島の道を歩いてみましょう。", "Let's try walking the island's roads."]
+    ["島の道を歩いてみましょう。", "Let's try walking the island's roads."],
+    ["かっぱさんは港に向かいました。", "Kappa headed for the harbour."],
+    ["道をまっすぐ進んでください。", "Please go straight along the road."],
+    ["急行に乗り換えました。", "I changed to an express."],
+    ["子どもは乗り物が好きです。", "Children like vehicles."],
+    ["急行で町に行きました。", "I went to town on an express."],
+    ["兄はオートバイに乗ります。", "My brother rides a motorbike."],
+    ["汽車で旅行しました。", "I traveled by steam train."]
   ],
   "dialogue": [
     ["kappa", "急行から船に乗り換えたね。", "We changed from the express to the boat."],

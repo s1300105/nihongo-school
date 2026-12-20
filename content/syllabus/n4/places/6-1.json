@@ -47,7 +47,10 @@
     ["一緒に踊ってほしいです。", "I want you to dance with me."],
     ["お祭りに来てほしいです。", "I want you to come to the festival."],
     ["もっとゆっくり話してほしいです。", "I'd like you to speak more slowly."],
-    ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."]
+    ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."],
+    ["この島はみかんの仕事が盛んです。", "Tangerine work thrives on this island."],
+    ["これは国際的な町です。", "This is an international town."],
+    ["西洋の服を着ました。", "I wore Western clothes."]
   ],
   "dialogue": [
     ["oni", "こんにちは。今夜はこの町のお祭りなんだ。", "Hi. Tonight is this town's festival."],

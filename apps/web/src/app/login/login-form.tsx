@@ -31,6 +31,12 @@ export function LoginForm({ next }: { next: string }) {
     await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
   }
 
+  // Sign in with Apple: the App Store asks for it next to Google (guideline 4.8). Shown once the Apple
+  // provider is set up in Supabase Auth and NEXT_PUBLIC_APPLE_SIGN_IN=1 is set.
+  async function apple() {
+    await createClient().auth.signInWithOAuth({ provider: "apple", options: { redirectTo: redirectTo() } });
+  }
+
   // While the link is out, check whether another device has signed this browser in.
   useEffect(() => {
     if (state !== "sent" || !code) return;
@@ -107,6 +113,14 @@ export function LoginForm({ next }: { next: string }) {
         </svg>
         Continue with Google
       </button>
+      {process.env.NEXT_PUBLIC_APPLE_SIGN_IN === "1" ? (
+        <button onClick={apple} className="flex w-full items-center justify-center gap-2 rounded-xl bg-black py-3 text-sm font-semibold text-white hover:bg-stone-800">
+          <svg viewBox="0 0 24 24" className="size-4" aria-hidden fill="currentColor">
+            <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4Z" />
+          </svg>
+          Continue with Apple
+        </button>
+      ) : null}
     </div>
   );
 }

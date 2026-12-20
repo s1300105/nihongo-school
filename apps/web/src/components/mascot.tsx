@@ -11,6 +11,8 @@ import {
   clipsBetween,
   clipUrl,
   isClipped,
+  isStandIn,
+  type GuestId,
   type KappaAction,
   type KappaClip,
   type ClippedId,
@@ -42,7 +44,7 @@ const noSubscribe = () => () => {};
 /** Which character, with the moves it has: the kappa can also walk, the yokai cannot. */
 type Who =
   | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
-  | { character: YokaiId; action?: YokaiAction; then?: YokaiAction };
+  | { character: YokaiId | GuestId; action?: YokaiAction; then?: YokaiAction };
 type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; className?: string };
 
 /**
@@ -53,8 +55,10 @@ type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; classNa
  */
 export function Mascot({ character = "kappa", action = "idle", once = false, then = "idle", size = 96, zoom = 1, className = "" }: MascotProps) {
   const clipped = isClipped(character);
+  // A guest whose clips have not come yet: only its still picture, nothing to animate.
+  const standIn = isStandIn(character);
   // A character drawn from kappa.riv (none of the regular five): start fetching the engine and the file with the page.
-  if (!clipped) {
+  if (!clipped && !standIn) {
     preload(RIVE_WASM, { as: "fetch", crossOrigin: "anonymous" });
     preload(KAPPA_RIV, { as: "fetch", crossOrigin: "anonymous" });
   }
@@ -65,7 +69,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
   // it stays a still, and none of its clips are fetched.
   const [failed, setFailed] = useState(false);
   const playable = useSyncExternalStore(noSubscribe, stackedSupported, () => false);
-  const still = clipped && (failed || !playable);
+  const still = standIn || (clipped && (failed || !playable));
   const shown = ready === character && !still;
   return (
     <div

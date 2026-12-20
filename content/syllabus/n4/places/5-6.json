@@ -55,19 +55,36 @@
     ["人魚さんは字が読めるようになりました。", "Ningyo can read characters now."],
     ["漫画を読むようになりました。", "I've started reading manga."],
     ["朝早く起きられるようになりました。", "I can get up early now."],
-    ["島の生活に慣れて、よく歩くようになりました。", "I got used to island life and now walk a lot."]
+    ["島の生活に慣れて、よく歩くようになりました。", "I got used to island life and now walk a lot."],
+    ["妹は小学校の一年生です。", "My sister is in the first year of primary school."],
+    ["中学校で英語を勉強しました。", "I studied English at junior high."],
+    ["高校まで歩いて行きます。", "I walk to high school."],
+    ["高校生がたくさん来ました。", "Lots of high school students came."],
+    ["漫画はおもしろいです。", "Manga is fun."],
+    ["校長先生に会いました。", "I met the principal."],
+    ["校長は講堂で話しました。", "The principal spoke in the hall."],
+    ["講堂は大きいです。", "The hall is big."],
+    ["試験の前に勉強します。", "I study before the exam."],
+    ["試験は難しかったです。", "The exam was hard."],
+    ["明日の予習をします。", "I'll prepare for tomorrow's lesson."],
+    ["予習は大事です。", "Preparing for lessons is important."],
+    ["試験の前に復習しました。", "I reviewed before the exam."],
+    ["復習は大事です。", "Reviewing is important."],
+    ["教育の仕事は大変です。", "Work in education is hard."],
+    ["子どもの教育を考えます。", "I think about children's education."],
+    ["大学生になって、町に住みます。", "When I become a university student, I'll live in town."]
   ],
   "dialogue": [
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],
     ["ningyo", "すごいね！小学校のみんなが泳げるようになったね。", "That's great! Everyone at the elementary school can swim now."],
     ["you", "人魚さんも、字が読めるようになりましたね。", "You can read characters now too, Ningyo."],
-    ["ningyo", "うん。高校生の先輩が教えてくれたんだ。漫画も読めるようになったよ。", "Yeah. A high school senior taught me. I can read manga now too."],
+    ["ningyo", "うん。高校生の先輩が教えてくれたんだ。漫画も読めるようになったよ。", "Yeah. An older student in high school taught me. I can read manga now too."],
     ["kappa", "私は漫画が大好き！", "I love manga!"],
     ["kid", "僕も！かっぱさん、一緒に読もう。", "Me too! Kappa, let's read together."]
   ],
   "questions": [
     ["What can the children do now?", "Swim", "Read manga", "Walk on the slope"],
-    ["Who taught Ningyo to read?", "A high school senior", "The principal", "Kappa"],
+    ["Who taught Ningyo to read?", "An older student in high school", "The principal", "Kappa"],
     ["What can Ningyo read now?", "Manga", "Maps only", "Nothing yet"]
   ],
   "homework": [
@@ -89,7 +106,7 @@
       ["子どもたちは泳げる[ようにし]ました。", "ようになり", "ようにしり", "The children came to be able to swim.", "For a change over time, use 〜ようになりました."]
     ]},
     {"title": "Manga", "lines": [
-      ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from a high school senior."],
+      ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],
       ["今は漫画も[読む]ようになりました。", "読める", "読まれる", "Now Ningyo can read manga too.", "For “can read”, use the potential form: 読める."],
       ["私も漫画が大好きです。", "I love manga too."]
     ]}
@@ -106,7 +123,7 @@
       ["ningyo", "私も漫画が読めるようになったよ。", "And I can read manga now too."],
       ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
       ["ningyo", "うん、とても楽しい！じゃ、またね。", "Yeah, really fun! See you."],
-      ["you", "はい、また。", "Say see you.", ["またね。", "しつれいします。"], ["いただきます。", "おはようございます。"]],
+      ["you", "はい、また。しつれいします。", "Say see you, then end the call politely.", ["また。しつれいします。"], ["いただきます。しつれいします。", "おはようございます。しつれいします。"]],
       ["ningyo", "またね。", "Bye."]
     ]
   }

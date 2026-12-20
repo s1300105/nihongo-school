@@ -44,10 +44,12 @@
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
     ["島の歴史はみかんの歴史です。", "The island's history is the history of tangerines."],
     ["昔、この港を建てた人は人魚さんの友達でした。", "The person who built this port long ago was Ningyo's friend."],
-    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."]
+    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."],
+    ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
+    ["祖父は戦争の話をしました。", "My grandfather talked about the war."]
   ],
   "dialogue": [
-    ["ningyo", "この港は古いよ。島の歴史と一緒に、昔の人が建てたんだ。", "This port is old. People long ago built it, along with the island's history."],
+    ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This port has a long history. People long ago made it."],
     ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
     ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it tangerine-colored."],
     ["ningyo", "かっぱさん、その色は少し変だよ。", "Kappa, that color's a little strange."],
@@ -55,7 +57,7 @@
     ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
   ],
   "questions": [
-    ["Who built the port?", "People long ago", "Kappa", "Ningyo"],
+    ["Who made the port?", "People long ago", "Kappa", "Ningyo"],
     ["What color does Kappa choose?", "Tangerine color", "Blue", "White"],
     ["Why is the color good?", "It can be seen from the sea", "It's cheap", "Ningyo likes blue"]
   ],
@@ -93,7 +95,7 @@
       ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's tangerine-colored, so I can see it well."],
       ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["明日、出発します。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
       ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
-      ["you", "はい、必ず来ます。", "Say yes, you'll come without fail.", ["必ず来ます。"], ["はい、決して来ます。", "いいえ、必ず来ます。"]],
+      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["ningyo", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
     ]
   }

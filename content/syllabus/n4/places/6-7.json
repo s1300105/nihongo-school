@@ -47,7 +47,11 @@
     ["全然知りませんでした。", "I didn't know at all."],
     ["鬼さんはそんなに怖くないです。", "Oni isn't that scary."],
     ["川ほど深くないです。", "It's not as deep as a river."],
-    ["スクリーンに鬼さんが見えます。", "Oni can be seen on the screen."]
+    ["スクリーンに鬼さんが見えます。", "Oni can be seen on the screen."],
+    ["ちっとも眠くないです。", "I'm not at all sleepy."],
+    ["この試合はそれほど長くないです。", "This match isn't that long."],
+    ["そんなに急がなくてもいいです。", "You don't have to hurry that much."],
+    ["試合まで一時間ほどあります。", "There's about an hour until the match."]
   ],
   "dialogue": [
     ["oni", "僕、新しい歌は一度しか練習しなかった……。", "I only practiced the new song once…"],

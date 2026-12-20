@@ -75,6 +75,7 @@
     ["clerk", "はい。しばらく待ってください。", "Certainly. Please wait a little while."],
     ["clerk", "船の人は今、会議で留守です。でも、船から返事が来ました。", "The man from the ship is out at a meeting now. But a reply came from the ship."],
     ["clerk", "そのかばんは船の人のかばんです。船には米と味噌の箱があります。", "That bag belongs to the man from the ship. And there's a box of rice and miso on the ship."],
+    ["ittan", "今朝、船に箱を一つ届けたね。中は、おじいさんの米と味噌だ。", "We dropped off a box at the ship this morning, didn't we? It has the old man's rice and miso in it."],
     ["you", "じゃ、私たちが船にかばんを届けます。", "Then we'll take the bag to the ship."],
     ["ittan", "受付の人に連絡してもらった。よかった。", "Good thing we had the clerk get in touch."]
   ],
@@ -93,7 +94,7 @@
     ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで is here."],
     ["The man from the ship is out right now.", "船の人は今、[元気]です。", "留守", "留守な", "The teacher wrote “out”, so it is 留守; 元気 is well."],
     ["I wrote a reply to the letter.", "手紙の[住所]を書きました。", "返事", "返事が", "The teacher wrote “a reply”, so it is 返事; 住所 is the address."],
-    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "くれた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた is doing it for them."]
+    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "もらいた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた is doing it for them."]
   ],
   "essay": [
     {"title": "At the front desk", "lines": [
@@ -104,8 +105,9 @@
     ]},
     {"title": "The man from the ship", "lines": [
       ["船の人は今日、会議で留守でした。", "The man from the ship was out at a meeting today."],
-      ["会議は九時半までです。", "The meeting goes on until 9:30."],
-      ["十時には、もう船に[いません]。", "います", "いますか", "By 10:00 he is already on the ship.", "Kappa wrote that the meeting ends at 9:30, so at 10:00 the man is back on the ship."]
+      ["会議は九時半まででした。", "The meeting went on until 9:30."],
+      ["十時には、その人はもう船に[いませんでした]。", "いました", "いましたか", "By 10:00 he was already on the ship.", "Kappa writes next that they met him on the ship at 10:00, so he was already there: いました."],
+      ["十時に、船でその人に会いました。", "At 10:00 we met him on the ship."]
     ]}
   ],
   "call": {
@@ -122,8 +124,8 @@
       ["ittan", "受付の人は、何をしてくれた？", "What did the clerk do for us?"],
       ["you", "船に連絡してくれました。", "Say the clerk got in touch with the ship for you.", ["船に連絡してもらいました。"], ["船に連絡しませんでした。", "おじいさんに連絡してくれました。"]],
       ["ittan", "じゃ、今から船に行かない？", "Then shall we go to the ship now?"],
-      ["you", "はい、行きます。", "Say yes, you'll go.", ["うん、行く。"], ["いいえ、行きません。", "はい、帰ります。"]],
-      ["ittan", "じゃ、船の前で待ってるね。", "Then I'll be waiting in front of the ship."]
+      ["you", "はい、行きます。しつれいします。", "Say yes, you'll go, then end the call politely.", ["行きます。しつれいします。"], ["いいえ、行きません。しつれいします。", "はい、帰ります。しつれいします。"]],
+      ["ittan", "じゃ、船の前で待っているね。", "Then I'll be waiting in front of the ship."]
     ]
   }
 }

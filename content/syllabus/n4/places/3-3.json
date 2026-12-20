@@ -25,7 +25,7 @@
     ["ドアを壊しましたか。", "Did you break the door?"],
     ["私は電話を壊しました。", "I broke the phone."],
     ["古い時計が壊れました。", "The old clock broke."],
-    ["このいすは壊れています。", "This chair is broken."],
+    ["このいすは壊れました。", "This chair broke."],
     ["カメラが壊れました。", "The camera broke."],
     ["壊れた時計はどこですか。", "Where is the broken clock?"],
     ["お皿が割れました。", "The plate broke."],
@@ -47,16 +47,18 @@
     ["ごみが多いですね。", "There's a lot of trash."],
     ["ごみを外に出しました。", "I took the trash outside."],
     ["時計が壊れました。でも、私は時計を壊しませんでした。", "The clock broke. But I didn't break it."],
-    ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."]
+    ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],
+    ["公園でごみを拾いました。", "I picked up rubbish in the park."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],
-    ["kappa", "この時計、壊れているよ。", "Oh, the clock is broken."],
+    ["kappa", "この時計、壊れたよ。", "Oh, the clock broke."],
     ["zashiki", "それは古いですから、捨てます。", "That's old, so I'll throw it away."],
-    ["you", "このお皿も割れていますね。", "This plate is cracked too."],
+    ["you", "このお皿も割れましたね。", "This plate cracked too."],
     ["kappa", "箱が倒れた！", "A box fell over!"],
     ["you", "かっぱさん、大丈夫ですか。", "Kappa, are you all right?"],
-    ["zashiki", "大丈夫です。手が汚れましたね。洗いましょう。", "It's fine. Your hands got dirty. Let's wash them."]
+    ["kappa", "うん、大丈夫だよ。", "Yeah, I'm all right."],
+    ["zashiki", "手が汚れましたね。洗いましょう。", "Your hands got dirty. Let's wash them."]
   ],
   "questions": [
     ["What does Warashi want to do here?", "Tidy up the old things", "Sleep", "Cook dinner"],
@@ -78,7 +80,7 @@
   "essay": [
     {"title": "Tidying up", "lines": [
       ["今日、ワラシさんと古い物を片付けました。", "Today I tidied up old things with Warashi."],
-      ["古い時計[を]壊れていました。", "が", "に", "The old clock was broken.", "壊れる happens by itself, so it takes が."],
+      ["古い時計[を]壊れました。", "が", "に", "The old clock broke.", "壊れる happens by itself, so it takes が."],
       ["割れたお皿もありました。", "There was a cracked plate too."],
       ["壊れた物は捨てました。", "We threw away the broken things."]
     ]},

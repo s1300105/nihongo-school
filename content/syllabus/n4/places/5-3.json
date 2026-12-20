@@ -46,7 +46,12 @@
     ["石の坂は歩きにくいです。", "The stone slope is hard to walk on."],
     ["この靴は歩きやすいです。", "These shoes are easy to walk in."],
     ["急な坂は上りにくいです。", "Steep slopes are hard to climb."],
-    ["真ん中の道は通りやすいです。", "The middle road is easy to go along."]
+    ["真ん中の道は通りやすいです。", "The middle road is easy to go along."],
+    ["部屋の隅に箱を置きました。", "I put a box in the corner of the room."],
+    ["家の周りに花があります。", "There are flowers around the house."],
+    ["駐車場に車がたくさんあります。", "There are lots of cars in the car park."],
+    ["ビルの中に店があります。", "There are shops in the building."],
+    ["エスカレーターは駅の中にあります。", "The escalator is inside the station."]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],
@@ -95,7 +100,7 @@
       ["ningyo", "今、坂の真ん中にいます。この坂は急ですね。", "I'm halfway up the slope now. This slope is steep."],
       ["you", "真ん中の石は歩きやすいですよ。", "Say the stones in the middle are easy to walk on.", ["真ん中は歩きやすいです。"], ["真ん中の石は歩きにくいですよ。", "隅の石は歩きやすいですよ。"]],
       ["ningyo", "ありがとう。上で待っていてください。", "Thanks. Please wait for me at the top."],
-      ["you", "はい、待っています。", "Say yes, you'll wait.", ["待っています。"], ["いいえ、待っています。", "はい、待ちませんでした。"]],
+      ["you", "はい、待っています。しつれいします。", "Say yes, you'll wait, then end the call politely.", ["待っています。しつれいします。"], ["いいえ、待っています。しつれいします。", "はい、待ちませんでした。しつれいします。"]],
       ["ningyo", "では、また。", "See you soon."]
     ]
   }

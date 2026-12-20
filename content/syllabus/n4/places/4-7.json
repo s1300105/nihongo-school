@@ -30,7 +30,7 @@
     ["きっと大丈夫です。", "I'm sure it'll be all right."],
     ["かっぱさんはきっと来ます。", "Kappa will surely come."],
     ["必ず電話します。", "I'll call without fail."],
-    ["必ず帰ってきてください。", "Be sure to come back."],
+    ["必ず帰って来てください。", "Be sure to come back."],
     ["朝は必ず水を飲みます。", "I always drink water in the morning."],
     ["家族は大事です。", "Family is precious."],
     ["大事な物は灯台に置きましょう。", "Let's keep precious things at the lighthouse."],
@@ -44,12 +44,14 @@
     ["夜になっても、灯台の電灯は付いています。", "Even when night comes, the lighthouse lamp is on."],
     ["高くても、大事な物は買います。", "Even if it's expensive, I'll buy what's important."],
     ["決して一人で海に行きません。", "I never go to the sea alone."],
-    ["きっとみんな元気です。", "I'm sure everyone is well."]
+    ["きっとみんな元気です。", "I'm sure everyone is well."],
+    ["毎日必ず歯をみがきます。", "I always brush my teeth every day."],
+    ["教会の前に花があります。", "There are flowers in front of the church."]
   ],
   "dialogue": [
     ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],
     ["you", "アマビエさん、心配ですか。", "Amabie, are you worried?"],
-    ["amabie", "うん、少し。台風が来ても、みんなは大丈夫かな。", "Yeah, a little. Even if the typhoon comes, will everyone be all right?"],
+    ["amabie", "うん、少し。台風が来ても、みんなは大丈夫だと思う？", "Yeah, a little. Do you think everyone will be all right even if the typhoon comes?"],
     ["kappa", "きっと大丈夫だよ。準備もしたし。", "I'm sure it'll be fine. We got ready, after all."],
     ["you", "風が強くても、灯台は高いですから、安全です。", "Even if the wind is strong, the lighthouse is high, so it's safe."],
     ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thank you. It's a precious village, so I'll watch over it without fail."]

@@ -88,8 +88,8 @@ export type PlaceFile = {
   meet?: { who: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
 };
 
-/** Who can call: the kappa and the yokai of the towns. */
-export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune"] as const;
+/** Who can call: the kappa, the yokai of the towns, and from N4 on each town's guest (lib/mascot.ts, GUEST_IDS). */
+export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune", "ittan", "karakasa", "zashiki", "amabie", "ningyo", "oni", "nekomata", "baku"] as const;
 export type Caller = (typeof CALLERS)[number];
 /** Who can be met on the road: the yokai of the towns (the kappa walks with you). */
 export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisfies readonly Caller[];

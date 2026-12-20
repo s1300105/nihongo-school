@@ -46,12 +46,18 @@
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
     ["みんなで力を出せば、早く終わります。", "If we all put our strength in, we'll finish quickly."],
     ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
-    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."]
+    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."],
+    ["川に石を投げました。", "I threw a stone into the river."],
+    ["かっぱさんは手で机を打ちました。", "Kappa hit the desk with a hand."],
+    ["頭を下げました。", "I bowed my head."],
+    ["夜になって、熱が下がりました。", "At night, the fever went down."],
+    ["クラスの女の子の割合は半分です。", "Half of the class are girls."],
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
   ],
   "dialogue": [
     ["amabie", "風が強くなったね。ここの物を片付けよう。", "The wind has picked up. Let's tidy away the things here."],
     ["kappa", "私は力が強いから、重い物を運ぶよ。", "I'm strong, so I'll carry the heavy things."],
-    ["you", "木を立てて、物を下げておきましょう。", "Let's stand up posts and hang things down low."],
+    ["you", "外の物を中に運んでおきましょう。", "Let's move the things outside indoors."],
     ["amabie", "でも、時間が足りないかもしれない。", "But we might not have enough time."],
     ["you", "みんなで急げば、間に合いますよ。", "If we all hurry, we'll make it."],
     ["amabie", "そうだね。みんなで力を出せば、大丈夫だね！", "That's right. If we all put our strength in, it'll be all right!"]
@@ -92,7 +98,7 @@
       ["tanuki", "こんにちは！風が強いですね。", "Hi! The wind's strong, isn't it?"],
       ["you", "はい。台風が来るかもしれません。", "Say yes, a typhoon might come.", ["台風が来るかもしれません。"], ["はい。台風が来ました。", "いいえ。台風が来るかもしれません。"]],
       ["tanuki", "私の帽子が飛ぶかもしれません。", "My hat might blow away."],
-      ["you", "帽子を下げておけば、大丈夫ですよ。", "Say if Tanuki holds the hat down low, it'll be fine.", ["下げておけば大丈夫です。"], ["帽子を上げておけば、大丈夫ですよ。", "帽子を下げておけば、危険ですよ。"]],
+      ["you", "帽子をかばんに入れておけば、大丈夫ですよ。", "Say if Tanuki puts the hat in a bag, it'll be fine.", ["かばんに入れておけば大丈夫です。"], ["帽子を外に出しておけば、大丈夫ですよ。", "帽子をかばんに入れておけば、危険ですよ。"]],
       ["tanuki", "はい。ありがとう！", "Right. Thanks!"],
       ["you", "いいえ。じゃ、また。", "Say it's nothing, and see you.", ["いいえ。", "じゃ、また。"], ["いただきます。", "ごめんなさい。"]],
       ["tanuki", "じゃ、また！", "See you!"]

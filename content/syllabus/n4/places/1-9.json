@@ -73,7 +73,7 @@
   "homework": [
     ["おじいさんが「ありがとう」[を]言っていました。", "と", "が", "The old man said thank you.", "The words someone said take と before 言う: 「ありがとう」と言う."],
     ["かっぱさんに時間[に]伝えました。", "を", "が", "I told Kappa the time.", "What you pass on takes を, and the person you tell takes に."],
-    ["十二時に港に[戻りって]きました。", "戻って", "戻んで", "We came back to the harbour at 12:00.", "戻る is an う-verb ending in る, so its て-form is 戻って."],
+    ["十二時に港に[戻りって]来ました。", "戻って", "戻んで", "We came back to the harbour at 12:00.", "戻る is an う-verb ending in る, so its て-form is 戻って."],
     ["プレゼントをもらって、[うれしいな]です。", "うれしい", "うれしくて", "I'm happy to get a present.", "うれしい is an い-adjective: say うれしいです, with no な."]
   ],
   "translate": [
@@ -104,7 +104,7 @@
       ["ittan", "もしもし、いったんだよ。今日はありがとう。", "Hello, it's Ittan. Thanks for today."],
       ["you", "どういたしまして。", "Say you're welcome.", ["いいえ、どういたしまして。"], ["いただきます。", "はじめまして。"]],
       ["ittan", "今日、最初に何をした？", "What did we do first today?"],
-      ["you", "最初に、店に糸を届けました。", "Say first you delivered thread to the shop.", ["店に糸を届けました。"], ["最後に、店に糸を届けました。", "最初に、店で糸を買いました。"]],
+      ["you", "最初に、店に糸を届けました。", "Say first you delivered thread to the shop.", ["最初に店に糸を届けました。"], ["最後に、店に糸を届けました。", "最初に、店で糸を買いました。"]],
       ["ittan", "おじいさんは何をくれた？", "What did the old man give us?"],
       ["you", "魚をくれました。", "Say the old man gave you fish.", ["おじいさんが魚をくれました。", "魚をくださいました。"], ["魚をあげました。", "米をくれました。"]],
       ["ittan", "船の人は何を言っていた？", "What did the man from the ship say?"],

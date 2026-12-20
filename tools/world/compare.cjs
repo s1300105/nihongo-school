@@ -13,6 +13,7 @@ const { chromium } = require("playwright-core"),
   for (const name of ["before", "after"])
     fs.writeFileSync(path.join(out, name + ".log"), "");
   // Load a fresh page for both runs, even when the asset folders match.
+  const harbor = process.argv.includes("--harbor");
   const reuse = process.argv.includes("--reuse");
   const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
   const code = (
@@ -37,6 +38,14 @@ const { chromium } = require("playwright-core"),
                 `import {measureFrame} from ${hook};\n` +
                 fs
                   .readFileSync(a.path, "utf8")
+                  // The map normally stays on the ninth stop after completion.
+                  // Use the tenth sample to inspect the end of the jetty.
+                  .replace(
+                    "let target = u;",
+                    harbor
+                      ? 'if (location.search.endsWith(",9")) u = region.exit.t; let target = u;'
+                      : "let target = u;",
+                  )
                   .replace(
                     /nature\.mirror\(renderer, scene, camera, MIRROR\[finish\.quality\]\);\s*finish\.render\(\);/g,
                     "measureFrame(renderer,scene,camera,nature,finish,MIRROR[finish.quality]);",
@@ -82,7 +91,7 @@ const { chromium } = require("playwright-core"),
             );
             b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
               contents:
-                "const f=()=>null;export default f;export {f as useRouter,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
             }));
             b.onResolve({ filter: /^@\/lib/ }, (a) => ({
               path: base + a.path.slice(1) + ".ts",
@@ -131,17 +140,20 @@ const { chromium } = require("playwright-core"),
       return r.fulfill({ path: path.join(folder, p.slice(7)) });
     });
     let index = process.argv.includes("--reverse") ? 1 : 0;
-    for (const d of [0, 4])
-      for (const t of [
-        "pond",
-        "market",
-        "shrine",
-        "tea",
-        "festival",
-        "ferry",
-        "onsen",
-        "pass",
-      ]) {
+
+    for (const d of harbor ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [0, 4])
+      for (const t of harbor
+        ? ["harbor"]
+        : [
+            "pond",
+            "market",
+            "shrine",
+            "tea",
+            "festival",
+            "ferry",
+            "onsen",
+            "pass",
+          ]) {
         const order = ["before", "after"];
         if (index++ % 2) order.reverse();
         if (
@@ -156,7 +168,8 @@ const { chromium } = require("playwright-core"),
           folder = phase === "before" ? before : after;
           const q = "high," + d;
           await page.goto(
-            "http://localhost/?n5-" +
+            "http://localhost/?" +
+              (harbor ? "n4-" : "n5-") +
               t +
               "," +
               q +

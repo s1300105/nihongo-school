@@ -4,7 +4,7 @@
     "複雑": ["complicated", "予約の紙は複雑です。", "The booking sheet is complicated."],
     "仕方": ["way (of doing); (no) choice", "仕方がありません。", "It can't be helped."],
     "丁寧": ["polite; careful", "猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
-    "公務員": ["civil servant; public official", "あの客は公務員です。", "That guest is a public official."]
+    "公務員": ["civil servant; public official", "あの客は公務員です。", "That guest over there is a public official."]
   },
   "grammar": {
     "G144": {
@@ -29,7 +29,7 @@
     ["猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
     ["丁寧な字で書いてください。", "Please write in neat handwriting."],
     ["公務員の客にも、丁寧に話します。", "I speak politely to the official guest too."],
-    ["あの客は公務員です。", "That guest is a public official."],
+    ["あの客は公務員です。", "That guest over there is a public official."],
     ["公務員の仕事で、この町に来ました。", "They came to this town for their work as an official."],
     ["予約したのに、部屋がありません。", "Even though I booked, there's no room."],
     ["約束したのに、来ませんでした。", "Even though we promised, they didn't come."],
@@ -55,8 +55,8 @@
   "dialogue": [
     ["clerk", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],
     ["nekomata", "すみません。予約の紙が複雑で、私が間違えてしまいました。", "I'm so sorry. The booking sheet is complicated, and I went and made a mistake."],
-    ["clerk", "そうですか……。仕事で来たのに、困りました。", "I see… I came here for work, so this is a problem."],
-    ["kappa", "僕たちの部屋を使ってください。僕たちは外で寝てもいいよ。", "Please use our room. We don't mind sleeping outside."],
+    ["clerk", "そうですか……。仕事で来たのに、寝る所がありませんか。", "I see… I came here for work, but there's nowhere to sleep?"],
+    ["kappa", "私たちの部屋を使ってください。私たちは外で寝てもいいよ。", "Please use our room. We don't mind sleeping outside."],
     ["you", "今夜は暑いので、外でも大丈夫です。", "It's hot tonight, so outside is fine."],
     ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thank you. Then I'll put futons out for you."]
   ],
@@ -75,7 +75,7 @@
     ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便."],
     ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑."],
     ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is 仕方がありません."],
-    ["That guest is a public official.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “public official”, so it is 公務員."]
+    ["That guest over there is a public official.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “public official”, so it is 公務員."]
   ],
   "essay": [
     {"title": "No room", "lines": [
@@ -99,7 +99,7 @@
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。", "仕方がありません。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],
       ["nekomata", "外は寒くない？", "Isn't it cold outside?"],
-      ["you", "今夜は暑いので、寒くないです。", "Say it's hot tonight, so it isn't cold.", ["暑いので、寒くないです。"], ["今夜は暑いのに、寒くないです。", "今夜は寒いので、暑くないです。"]],
+      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["暑いので、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
       ["nekomata", "よかった。じゃ、おやすみなさい。", "Good. Well, good night."]
     ]
   }

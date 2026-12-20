@@ -55,7 +55,9 @@
     ["押し入れに布団が入れてあります。", "The futons have been put in the closet."],
     ["引き出しに写真が入れてあります。", "A photo has been put in the drawer."],
     ["窓が開けてあります。", "The window has been left open."],
-    ["紙に名前が書いてあります。", "A name is written on the paper."]
+    ["紙に名前が書いてあります。", "A name is written on the paper."],
+    ["暖房の部屋は暖かいです。", "The heated room is warm."],
+    ["夏は冷房をつけます。", "In summer I turn on the air conditioning."]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],
@@ -73,7 +75,7 @@
   ],
   "homework": [
     ["棚に人形が[飾ります]。", "飾ってあります", "飾ってます", "Dolls have been set out on the shelf.", "For something done and left that way, use the て-form + あります: 飾ってあります."],
-    ["押し入れに布団[を]入れてあります。", "が", "に", "The futons have been put in the closet.", "With 〜てあります, the thing takes が."],
+    ["押し入れ[を]布団が入れてあります。", "に", "で", "The futons have been put in the closet.", "The place where the thing is takes に: 押し入れに."],
     ["引き出し[が]開けました。", "を", "に", "I opened the drawer.", "開ける is done to something, so it takes を."],
     ["家と家の[間で]道があります。", "間に", "間の", "There's a road between the houses.", "Where something is takes に: 間にあります."]
   ],

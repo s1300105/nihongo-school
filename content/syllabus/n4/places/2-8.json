@@ -107,7 +107,7 @@
       ["kitsune", "喧嘩の原因は何ですか。", "What was the cause of the quarrel?"],
       ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["鳥の話です。"], ["小さい魚の話です。", "大きい鳥です。"]],
       ["kitsune", "その話が正しいかどうか、夕方までに調べてください。", "Please check by evening whether the story is right."],
-      ["you", "はい、調べます。ありがとうございます。", "Say you'll check, and thank Kitsune.", ["ありがとうございます。"], ["いいえ、調べません。", "はい、いただきます。"]],
+      ["you", "はい、調べます。ありがとうございます。", "Say you'll check, and thank Kitsune.", ["ありがとうございます。調べます。"], ["いいえ、調べません。", "はい、いただきます。"]],
       ["kitsune", "では、また。", "Well then, see you."]
     ]
   }

@@ -50,7 +50,22 @@
     ["かっぱさんの泳ぎ方は速いです。", "Kappa swims fast."],
     ["学校への道を案内してください。", "Please show me the way to the school."],
     ["屋上は広いです。", "The rooftop is wide."],
-    ["あの二階建ての建物は学校です。", "That two-story building is the school."]
+    ["あの二階建ての建物は学校です。", "That two-story building over there is the school."],
+    ["ここは静かな場所です。", "This is a quiet place."],
+    ["紙に線をかきました。", "I drew a line on the paper."],
+    ["箱の表に住所があります。", "The address is on the front of the box."],
+    ["紙の裏に地図をかきました。", "I drew a map on the back of the paper."],
+    ["町に二階建ての家がたくさんあります。", "There are lots of two-story houses in town."],
+    ["学校は白い二階建てです。", "The school is a white two-story building."],
+    ["二階建ての店の裏に公園があります。", "There's a park behind the two-story shop."],
+    ["ビルの屋上に行きました。", "I went up to the roof of the building."],
+    ["地理の先生は島の人です。", "The geography teacher is from the island."],
+    ["地理の本を読みました。", "I read a geography book."],
+    ["市の図書館に行きます。", "I'm going to the city library."],
+    ["市民はみんな、この公園が好きです。", "All the citizens like this park."],
+    ["市民の病院は大きいです。", "The citizens' hospital is big."],
+    ["町の人口は一万人です。", "The town's population is ten thousand."],
+    ["人口が増えました。", "The population has grown."]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],

@@ -45,7 +45,10 @@
     ["明日は雨かもしれません。", "It might rain tomorrow."],
     ["船は出ないかもしれませんね。", "The boats might not go out."],
     ["風が強くなるかもしれないね。", "The wind might get strong."],
-    ["アマビエさんは灯台にいるかもしれません。", "Amabie might be at the lighthouse."]
+    ["アマビエさんは灯台にいるかもしれません。", "Amabie might be at the lighthouse."],
+    ["月が雲の中に入りました。", "The moon went behind the clouds."],
+    ["台風の前に、窓が揺れました。", "Before the typhoon, the windows rattled."],
+    ["季節が変わりました。", "The season has changed."]
   ],
   "dialogue": [
     ["amabie", "こんにちは。灯台のアマビエです。", "Hello. I'm Amabie, of the lighthouse."],

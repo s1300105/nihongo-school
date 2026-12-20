@@ -44,7 +44,10 @@
     ["人魚さんは歌いながら歩きます。", "Ningyo walks while singing."],
     ["かっぱさんは笑いながら、ぶどうを食べました。", "Kappa ate grapes while laughing."],
     ["昼間、働きながら、島の歌を歌います。", "In the daytime, they sing island songs while working."],
-    ["暑い日は、水を飲みながら運動します。", "On hot days, I exercise while drinking water."]
+    ["暑い日は、水を飲みながら運動します。", "On hot days, I exercise while drinking water."],
+    ["田舎の生活が好きです。", "I like country life."],
+    ["その色はかっぱさんに合いますね。", "That color suits Kappa."],
+    ["この料理は簡単です。", "This dish is easy."]
   ],
   "dialogue": [
     ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's tangerines grow. In the daytime everyone works here."],

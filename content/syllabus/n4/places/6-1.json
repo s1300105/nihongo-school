@@ -12,7 +12,7 @@
   },
   "grammar": {
     "G123": {
-      "explain": "Verb て-form + ほしいです: “I want (someone) to …”. The person you want to do it takes に: 鬼さんに太鼓を打ってほしいです. With ない: 〜ないでほしい “I don't want you to …”. It can sound strong; to ask nicely, use 〜てください or 〜ていただけませんか.",
+      "explain": "Verb て-form + ほしいです: “I want (someone) to …”. The person you want to do it takes に: 鬼さんに太鼓を打ってほしいです. With ない: 〜ないでほしい “I don't want you to …”. It can sound strong; to ask nicely, use 〜てください.",
       "examples": [["鬼さんに太鼓を打ってほしいです。", "I want Oni to play the drum."], ["みんなに会場に集まってほしいです。", "I want everyone to gather at the venue."]]
     }
   },
@@ -47,7 +47,10 @@
     ["一緒に踊ってほしいです。", "I want you to dance with me."],
     ["お祭りに来てほしいです。", "I want you to come to the festival."],
     ["もっとゆっくり話してほしいです。", "I'd like you to speak more slowly."],
-    ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."]
+    ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."],
+    ["この島はみかんの仕事が盛んです。", "Tangerine work thrives on this island."],
+    ["これは国際的な町です。", "This is an international town."],
+    ["西洋の服を着ました。", "I wore Western clothes."]
   ],
   "dialogue": [
     ["oni", "こんにちは。今夜はこの町のお祭りなんだ。", "Hi. Tonight is this town's festival."],
@@ -83,7 +86,7 @@
     {"title": "Oni's drum", "lines": [
       ["鬼さんはお祭りで太鼓を打ちます。", "Oni plays the drum at the festival."],
       ["でも、鬼さんは少し心配です。", "But Oni is a little worried."],
-      ["鬼さんは私たちに練習を[手伝うほしい]です。", "手伝ってほしい", "手伝いほしい", "Oni wants us to help with practice.", "Use the て-form before ほしい: 手伝ってほしい."]
+      ["鬼さんは「練習を[手伝うほしい]」と言いました。", "手伝ってほしい", "手伝いほしい", "Oni said they wanted us to help with practice.", "Use the て-form before ほしい: 手伝ってほしい."]
     ]}
   ]
 }

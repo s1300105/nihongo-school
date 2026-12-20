@@ -6,7 +6,7 @@
     "動物園": ["zoo", "動物園に行きたいです。", "I want to go to the zoo."],
     "とこや": ["barber; barbershop", "はなちゃんのお父さんは、とこやです。", "Hana's father is a barber."],
     "歯医者": ["dentist", "お金持ちの客は、歯医者でした。", "The rich guest was a dentist."],
-    "ひげ": ["beard; whiskers", "あの男性は、長いひげがあります。", "That man has a long beard."]
+    "ひげ": ["beard; whiskers", "あの男性は、長いひげがあります。", "That man over there has a long beard."]
   },
   "grammar": {
     "G172": {
@@ -18,7 +18,7 @@
     ["星がたくさん見えます。", "I can see lots of stars."],
     ["夜の空に、星がきれいです。", "The stars are beautiful in the night sky."],
     ["布団の上で、星を見ました。", "We looked at the stars from our futons."],
-    ["あの大きい星は何ですか。", "What's that big star?"],
+    ["あの大きい星は何ですか。", "What's that big star over there?"],
     ["明日の天気が気になります。", "I'm wondering about tomorrow's weather."],
     ["かっぱさんは、はなちゃんの話が気になりました。", "Kappa was curious about Hana's story."],
     ["猫又さんは、客の部屋がまだ気になっています。", "Nekomata is still worried about the guests' rooms."],
@@ -34,7 +34,7 @@
     ["お金持ちの客は、歯医者でした。", "The rich guest was a dentist."],
     ["歯が痛いので、歯医者に行きます。", "My tooth hurts, so I'm going to the dentist."],
     ["歯医者の先生は、優しい人でした。", "The dentist was a kind person."],
-    ["あの男性は、長いひげがあります。", "That man has a long beard."],
+    ["あの男性は、長いひげがあります。", "That man over there has a long beard."],
     ["猫又さんのひげは白いです。", "Nekomata's whiskers are white."],
     ["とこやで、ひげをそってもらいました。", "I had my beard shaved at the barber's."],
     ["歯医者の客は、ひげが長かったです。", "The dentist guest had a long beard."],
@@ -73,7 +73,7 @@
     ["I can see lots of stars.", "[空]がたくさん見えます。", "星", "星な", "The teacher wrote “stars”, so it is 星."],
     ["I want to go to the zoo.", "[歯医者]に行きたいです。", "動物園", "動物園な", "The teacher wrote “zoo”, so it is 動物園."],
     ["Hana's father is a barber.", "はなちゃんのお父さんは、[歯医者]です。", "とこや", "とこやな", "The teacher wrote “barber”, so it is とこや."],
-    ["That man has a long beard.", "あの男性は、長い[髪]があります。", "ひげ", "ひげな", "The teacher wrote “beard”, so it is ひげ."]
+    ["That man over there has a long beard.", "あの男性は、長い[髪]があります。", "ひげ", "ひげな", "The teacher wrote “beard”, so it is ひげ."]
   ],
   "essay": [
     {"title": "Under the stars", "lines": [
@@ -97,7 +97,7 @@
       ["nekomata", "今日は、いろいろありがとう。", "Thanks for everything today."],
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves hospital.", ["御主人はいつ退院しますか？"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
       ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The illness got better. And I won't get the bookings wrong again."],
-      ["you", "猫又さんのことは、忘れません。", "Say you won't forget Nekomata.", ["猫又さんのことを忘れません。"], ["猫又さんのことは、忘れます。", "猫又さんのこと、気になりません。"]],
+      ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
       ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thank you. Well, good night."]
     ]
   }

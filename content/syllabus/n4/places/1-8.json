@@ -67,7 +67,7 @@
     ["金曜日までに本を返してください。", "Please return the book by Friday."]
   ],
   "dialogue": [
-    ["ittan", "もうすぐ十一時だ。船がそろそろ出発する。", "It's almost 11:00. The ship's about to leave."],
+    ["ittan", "もうすぐ十一時だ。船は十一時に出発するよ。", "It's almost 11:00. The ship leaves at 11:00."],
     ["you", "おじいさんの荷物は、何時までに届けますか。", "By what time will we deliver the old man's package?"],
     ["ittan", "十二時までに届けたい。おじいさんは昼ご飯に米を使うから。", "I want to get it there by 12:00. The old man is using the rice for lunch."],
     ["kappa", "さっき、おじいさんは海岸で魚を釣っていたよ。", "A little while ago, the old man was fishing on the coast."],

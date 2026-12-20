@@ -56,7 +56,12 @@
     ["今夜はここで寝る予定です。", "We're due to sleep here tonight."],
     ["家族が夏の間ここに住むことになりました。", "It's been decided the family will live here over the summer."],
     ["さ来月、町の学校に入学することになりました。", "It's been settled that I'll start at the town school the month after next."],
-    ["明日、別の町に行くことになりました。", "It's been decided we'll go to another town tomorrow."]
+    ["明日、ほかの町に行くことになりました。", "It's been decided we'll go to another town tomorrow."],
+    ["これから約束の所に行きます。", "I'm going to the place we agreed on now."],
+    ["日曜日は自由な時間があります。", "I have free time on Sundays."],
+    ["時代が変わりました。", "The times have changed."],
+    ["二十分以内に来てください。", "Please come within twenty minutes."],
+    ["今日は用がありません。", "I have nothing to do today."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],
@@ -74,7 +79,7 @@
   ],
   "homework": [
     ["家族はさ来週[来ます予定]です。", "来る予定", "来た予定", "The family is due to come the week after next.", "Before 予定, use the plain form: 来る予定です."],
-    ["家族がここに住む[ことにしました]。", "ことになりました", "ことでした", "It's been decided the family will live here.", "The family's plan was decided, not by Warashi: ことになりました."],
+    ["家族がここに住む[ことにしました]。", "ことになりました", "ことになるました", "It's been decided the family will live here.", "The family's plan was decided, not by Warashi: ことになりました."],
     ["一時間[以内で]帰ります。", "以内に", "以内を", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
     ["友達[を]約束しました。", "と", "が", "I made a promise with a friend.", "The person you make a promise with takes と."]
   ],
@@ -105,11 +110,11 @@
       ["zashiki", "もしもし、ワラシだよ。もう寝た？", "Hello, it's Warashi. Are you asleep yet?"],
       ["you", "まだです。", "Say not yet.", ["まだ寝ていません。", "いいえ、まだです。"], ["はい、もう寝ました。", "おはようございます。"]],
       ["zashiki", "明日は何時に出発する予定？", "What time are you due to leave tomorrow?"],
-      ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8 in the morning.", ["八時に出発します。", "八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
+      ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8 in the morning.", ["朝の八時に出発します。", "朝八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
       ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
       ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
       ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],
-      ["you", "おやすみなさい。", "Say good night.", ["おやすみなさい、ワラシさん。"], ["おはようございます。", "いただきます。"]],
+      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、ワラシさん。しつれいします。"], ["おはようございます。しつれいします。", "いただきます。しつれいします。"]],
       ["zashiki", "おやすみなさい。", "Good night."]
     ]
   }

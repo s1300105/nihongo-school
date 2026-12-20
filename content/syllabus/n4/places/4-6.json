@@ -45,7 +45,11 @@
     ["台風が来るなら、船は出ません。", "If a typhoon is coming, the boats won't go out."],
     ["両方は無理なら、一つでいいです。", "If both is too much, one is fine."],
     ["高い所に逃げるなら、灯台がいいです。", "If we're running to high ground, the lighthouse is good."],
-    ["都合が悪いなら、別の時間でもいいですよ。", "If it's bad for you, another time is fine."]
+    ["都合が悪いなら、別の時間でもいいですよ。", "If it's bad for you, another time is fine."],
+    ["パンの代わりにご飯を食べます。", "I eat rice instead of bread."],
+    ["夜おそく出かけてはだめです。", "You mustn't go out late at night."],
+    ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
+    ["お茶または水はいかがですか。", "Would you like tea or water?"]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],
@@ -86,13 +90,13 @@
   ],
   "call": {
     "from": "amabie",
-    "about": "Amabie calls the village from the lighthouse.",
+    "about": "Amabie calls you at the lighthouse.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["amabie", "もしもし、アマビエだよ。", "Hello, it's Amabie."],
       ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
       ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
-      ["you", "はい、着きました。", "Say yes, he has.", ["着きました。"], ["いいえ、着きました。", "はい、着きません。"]],
+      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい、かっぱさんから電話がありました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
       ["amabie", "村の人たちは、灯台に来る？", "Are the villagers coming to the lighthouse?"],
       ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
       ["amabie", "わかった。じゃ、待っているね。", "Got it. I'll be waiting, then."],

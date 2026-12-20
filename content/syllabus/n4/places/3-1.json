@@ -10,7 +10,7 @@
   "grammar": {
     "G102": {
       "explain": "The plain “let's” form (volitional): to friends, say 行こう instead of 行きましょう. る-verbs: 食べる → 食べよう, 見る → 見よう. う-verbs: the last sound moves to the お-row + う: 待つ → 待とう. する → しよう, 来る → 来よう. Add か to make it a question: 見ようか “shall we look?”",
-      "examples": [["雨が止むまで待とう。", "Let's wait until the rain stops."], ["あの家を見よう。", "Let's look at that house."]]
+      "examples": [["雨が止むまで待とう。", "Let's wait until the rain stops."], ["あの家を見よう。", "Let's look at that house over there."]]
     }
   },
   "sentences": [
@@ -39,7 +39,7 @@
     ["雪が降り出しました。", "It started to snow."],
     ["雨が降り出しましたから、帰りましょう。", "It's started to rain, so let's go home."],
     ["雨が止むまで待とう。", "Let's wait until the rain stops."],
-    ["あの家を見よう。", "Let's look at that house."],
+    ["あの家を見よう。", "Let's look at that house over there."],
     ["ご飯を食べよう。", "Let's eat."],
     ["早く出かけよう。", "Let's head out quickly."],
     ["坂の上で少し待とうか。", "Shall we wait a bit at the top of the slope?"],
@@ -50,7 +50,7 @@
     ["you", "はい。でも、服がぬれました。", "Yes. But my clothes got wet."],
     ["kappa", "夏だから、もうすぐ乾くよ。", "It's summer, so they'll dry soon."],
     ["you", "坂の上に古い家がありますね。", "There's an old house at the top of the slope."],
-    ["kappa", "あの家を見よう！", "Let's look at that house!"],
+    ["kappa", "あの家を見よう！", "Let's look at that house over there!"],
     ["you", "石の道は滑りますから、ゆっくり行きましょう。", "The stone road is slippery, so let's go slowly."],
     ["kappa", "うん、ゆっくり行こう。", "Yeah, let's go slowly."]
   ],
@@ -60,7 +60,7 @@
     ["Why go slowly?", "The stone road is slippery", "It's dark", "Kappa is tired"]
   ],
   "homework": [
-    ["あの家を[見るう]。", "見よう", "見ろう", "Let's look at that house.", "For a る-verb, “let's” is the stem + よう: 見よう."],
+    ["あの家を[見るう]。", "見よう", "見ろう", "Let's look at that house over there.", "For a る-verb, “let's” is the stem + よう: 見よう."],
     ["雨が止む[までに]待とう。", "まで", "から", "Let's wait until the rain stops.", "Until is まで; までに means “by (a time)”."],
     ["雨[を]止みました。", "が", "に", "The rain has stopped.", "止む happens by itself, so what stops takes が."],
     ["雨で服[に]ぬれました。", "が", "を", "My clothes got wet in the rain.", "ぬれる happens to something, so it takes が: 服がぬれました."]

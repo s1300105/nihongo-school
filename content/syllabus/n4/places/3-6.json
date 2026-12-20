@@ -56,7 +56,11 @@
     ["子どものとき、この庭でよく遊びました。", "When I was a child, I often played in this garden."],
     ["おなかが空いたとき、お菓子を食べます。", "When I'm hungry, I eat sweets."],
     ["寒いとき、湯を飲みます。", "When it's cold, I drink hot water."],
-    ["暇なとき、花を育てます。", "When I'm free, I grow flowers."]
+    ["暇なとき、花を育てます。", "When I'm free, I grow flowers."],
+    ["台所で湯が沸きました。", "The water boiled in the kitchen."],
+    ["春に花を植えましょう。", "Let's plant flowers in spring."],
+    ["九時に勉強を始めました。", "I started studying at 9:00."],
+    ["水道の水は冷たいです。", "The tap water is cold."]
   ],
   "dialogue": [
     ["zashiki", "暑いとき、家族は庭に水をかけたよ。", "When it was hot, my family put water on the garden."],
@@ -108,7 +112,7 @@
       ["zashiki", "水道の水は止めた？", "Did you turn off the tap?"],
       ["you", "はい、止めました。", "Say yes, you turned it off.", ["止めました。"], ["はい、始めました。", "いいえ、止めました。"]],
       ["zashiki", "ありがとう。じゃ、台所に来てね。", "Thanks. Come to the kitchen, then."],
-      ["you", "はい、今行きます。", "Say you'll come now.", ["はい、行きます。", "今、行きます。"], ["はい、今来ます。", "いいえ、行きます。"]],
+      ["you", "はい、今行きます。しつれいします。", "Say you'll come now, then end the call politely.", ["はい、行きます。しつれいします。", "今、行きます。しつれいします。"], ["はい、今来ます。しつれいします。", "いいえ、行きます。しつれいします。"]],
       ["zashiki", "待っているよ。", "I'll be waiting."]
     ]
   }

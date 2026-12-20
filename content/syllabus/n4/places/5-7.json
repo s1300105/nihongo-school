@@ -46,7 +46,10 @@
     ["みかんのねだんは町の半分です。", "Tangerines cost half of what they do in town."],
     ["売り場でみかんを三つ買いました。", "I bought three tangerines at the counter."],
     ["二百円足すと、五百円です。", "Add 200 yen and it's 500 yen."],
-    ["倍のみかんをもらいました。", "I got twice as many tangerines."]
+    ["倍のみかんをもらいました。", "I got twice as many tangerines."],
+    ["二の倍は四です。", "Double two is four."],
+    ["水を少し足しました。", "I added a little water."],
+    ["この国の人口は一億人です。", "This country's population is a hundred million."]
   ],
   "dialogue": [
     ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The tangerine section is this way."],

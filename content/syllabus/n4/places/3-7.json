@@ -2,7 +2,7 @@
   "words": {
     "昔": ["long ago; the old days", "昔、ここは田舎でした。", "Long ago, this was the country."],
     "親": ["parent", "親に手紙を書きます。", "I'll write a letter to my parents."],
-    "子": ["child", "あの子は元気です。", "That child is full of energy."],
+    "子": ["child", "あの子は元気です。", "That child over there is full of energy."],
     "あかちゃん": ["baby", "あかちゃんが寝ています。", "The baby is sleeping."],
     "生きる": ["to live; to be alive", "猫は二十年生きました。", "The cat lived for twenty years."],
     "亡くなる": ["to pass away", "この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
@@ -29,9 +29,9 @@
     ["親に手紙を書きます。", "I'll write a letter to my parents."],
     ["親と一緒に住んでいます。", "I live with my parents."],
     ["子どもは親に似ます。", "Children take after their parents."],
-    ["あの子は元気です。", "That child is full of energy."],
+    ["あの子は元気です。", "That child over there is full of energy."],
     ["この子はワラシさんです。", "This child is Warashi."],
-    ["あの子は私の友達です。", "That child is my friend."],
+    ["あの子は私の友達です。", "That child over there is my friend."],
     ["その子の名前は何ですか。", "What is that child's name?"],
     ["あかちゃんが寝ています。", "The baby is sleeping."],
     ["あかちゃんはかわいいですね。", "Babies are cute."],
@@ -62,7 +62,15 @@
     ["家族が寝ている間に、ワラシさんは家を見ていました。", "While the family was asleep, Warashi watched over the house."],
     ["あかちゃんが寝ている間に、写真を写しました。", "While the baby was asleep, I took a photo."],
     ["私が本を読んでいる間に、雨が降り出しました。", "While I was reading, it started to rain."],
-    ["親が仕事をしている間に、子どもは庭で遊びました。", "While the parents were working, the children played in the garden."]
+    ["親が仕事をしている間に、子どもは庭で遊びました。", "While the parents were working, the children played in the garden."],
+    ["この木は三百年生きています。", "This tree has lived for three hundred years."],
+    ["祖父は去年亡くなりました。", "My grandfather passed away last year."],
+    ["祖母と一緒に写真を写しました。", "I took a photo with my grandmother."],
+    ["夫と一緒に旅行します。", "I'm going on a trip with my husband."],
+    ["妻は料理が好きです。", "My wife likes cooking."],
+    ["息子と海で泳ぎました。", "I swam in the sea with my son."],
+    ["娘は八歳です。", "My daughter is eight."],
+    ["家内は花が好きです。", "My wife likes flowers."]
   ],
   "dialogue": [
     ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],
@@ -71,7 +79,7 @@
     ["kappa", "ワラシさんも写っている！", "Warashi's in it too!"],
     ["zashiki", "うん。みんなが寝ている間に、私は家を見ていたよ。", "Yeah. While everyone was asleep, I watched over the house."],
     ["you", "ワラシさんは長く生きていますね。", "You've lived a long time, Warashi."],
-    ["zashiki", "うん。この家と一緒に生きてきたんだよ。", "Yeah. I've lived together with this house."]
+    ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived a hundred years together with this house."]
   ],
   "questions": [
     ["Who is the baby in the photo now?", "The grandfather in town", "Warashi", "Kappa"],

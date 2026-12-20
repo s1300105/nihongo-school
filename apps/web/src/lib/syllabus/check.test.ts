@@ -150,3 +150,46 @@ describe("checkSyllabus", () => {
     expect(p).toEqual([expect.objectContaining({ text: "が", code: "K3" })]);
   });
 });
+
+// N4: what the tokenizer and the dictionary read otherwise than the syllabus means (docs/依頼/app/, N4 の教材の読み込み).
+describe("the N4 check", async () => {
+  const { offlineTagger } = await import("./offline");
+  const { tag, places, syllabus } = await offlineTagger("n4");
+  const last = Math.max(...places.map((p) => p.seq));
+  const label = (code: string) => syllabus.items.find((x) => x.code === code)?.label;
+  const words = async (text: string, seq = last) => (await tag(text, seq)).words.map(label);
+  it.each([
+    ["魚を輸出しています。", ["する", "いる"]],
+    ["先生に本をいただきました。", ["いただく"]],
+    ["家がない。", ["ある"]],
+    ["届けに行く。", ["届ける"]],
+    ["行くかどうか、わかりません。", ["どう"]],
+    ["雨ですけれど、行きます。", ["けれど"]],
+    ["暑いほどです。", ["ほど"]],
+    ["書き方を教えてください。", ["書く"]],
+    ["二階建ての家です。", ["二階建て"]],
+    ["一度だけ行きました。", ["一度"]],
+    ["何もしません。", ["する"]],
+    ["木の下にいます。", ["木", "下"]],
+    ["何もいないようです。", ["いる"]],
+    ["お帰りになりました。", ["なる"]],
+  ])("reads %s with no word outside the syllabus", async (text, want) => {
+    const r = await tag(text, last);
+    expect(r.problems).toEqual([]);
+    expect(await words(text)).toEqual(expect.arrayContaining(want));
+  }, 60000);
+  it("reads 開く with を as ひらく, with が as あく", async () => {
+    const reading = async (text: string) =>
+      (await tag(text, last)).words.map((c) => syllabus.items.find((x) => x.code === c)).find((x) => x?.label === "開く")?.reading;
+    expect(await reading("お祭りを開きます。")).toBe("ひらく");
+    expect(await reading("ドアが開きます。")).toBe("あく");
+  }, 60000);
+  it("finds the volitional and the godan potential, which written words hid", async () => {
+    for (const t of ["行こう。", "休もう。"]) expect((await tag(t, last)).grammar.flat()).toContain("G102");
+    expect((await tag("泳げます。", last)).grammar.flat()).toContain("G111");
+  }, 60000);
+  it("lets こと in ことにする be the grammar's", async () => {
+    const at = syllabus.items.find((x) => x.code === "G105")!.seq;
+    expect((await tag("この家に残ることにしました。", at)).problems).toEqual([]);
+  }, 60000);
+});

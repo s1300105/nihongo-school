@@ -502,6 +502,10 @@ export async function buildPlace(
   const kappaRow = async (kappa: string, fix: string, alt: string, en: string, reason: string, what: string, sound = false): Promise<BuiltHomework | null> => {
     const bad = (why: string) => errors.push(`${where} ${what}「${kappa}」：${why}`);
     const ja = kappa.replace(/\[[^\]]*\]/, fix);
+    // The right sentence with the fix put in: an ending said twice means the [ ] does not cover what the fix replaces
+    // (行きましたした, 好きじゃありませんです, 暑いときとき).
+    const twice = DOUBLED.exec(ja);
+    if (twice) bad(`直しを入れた文で「${twice[0]}」が重なる（[ ] の範囲を確かめる）`);
     const t = await checked(ja, what);
     const hp = homeworkParts(kappa, fix, t.tiles);
     if (!hp) {
@@ -703,6 +707,10 @@ function wordNote(item: PlaceItem, note?: WordNote): Partial<BuiltWord> {
     ...(note?.group ? { group: note.group } : {}),
   };
 }
+
+/** Endings said twice, which no right sentence has (行きましたした, 好きじゃありませんです, 泳げるようになりしました,
+ * 暑いときとき). */
+export const DOUBLED = /ました(?:した|でした)|ません(?:でした)?です|ですです|でしたでした|になりしました|ときとき/;
 
 /** The limits of a phone call: how many lines and turns, and how long its English lines may be. */
 export const CALL = { lines: [5, 14], turns: [3, 6], about: 80, task: 60 } as const;

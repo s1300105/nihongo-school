@@ -27,6 +27,17 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>Sign-in return</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>nihongoschool</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Kappa listens when you answer out loud in calls and meetings.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

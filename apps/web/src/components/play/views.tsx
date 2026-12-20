@@ -11,6 +11,8 @@ import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { type Voice, voiceOfSpeaker } from "@/lib/speech";
+import { nativePlugin } from "@/lib/native";
+import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useShow, useShowMixed } from "./script";
 import { play, speak, speakAll } from "./sound";
 
@@ -1031,7 +1033,9 @@ export type Recognizer = {
 export const recognizerClass = () =>
   typeof window === "undefined"
     ? undefined
-    : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
+    : nativePlugin("SpeechRecognition")
+      ? NativeRecognizer
+      : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
       (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
 
 /** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers

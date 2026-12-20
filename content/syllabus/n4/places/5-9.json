@@ -1,0 +1,100 @@
+{
+  "words": {
+    "変": ["strange; odd", "変な音が聞こえます。", "I can hear a strange sound."],
+    "塗る": ["to paint; to spread on", "船を青く塗りました。", "I painted the boat blue."],
+    "はっきり": ["clearly", "島がはっきり見えます。", "I can see the island clearly."],
+    "文化": ["culture", "島の文化を勉強します。", "I'll study the island's culture."],
+    "歴史": ["history", "この港には長い歴史があります。", "This port has a long history."],
+    "建てる": ["to build", "港の近くに家を建てました。", "They built a house near the port."],
+    "戦争": ["war", "戦争の話を本で読みました。", "I read about a war in a book."]
+  },
+  "grammar": {
+    "G116": {
+      "explain": "Make something (a certain way): い-adjective without い + くします: 明るい → 明るくします. な-adjective or noun + にします: きれい → きれいにします. Compare 〜くなる / 〜になる, which say it becomes that way by itself.",
+      "examples": [["古い船を明るくします。", "We'll make the old boat bright."], ["港をきれいにしましょう。", "Let's make the port clean."]]
+    }
+  },
+  "sentences": [
+    ["変な音が聞こえます。", "I can hear a strange sound."],
+    ["この魚は変な形ですね。", "This fish has a strange shape."],
+    ["かっぱさんの絵は少し変です。", "Kappa's picture is a little odd."],
+    ["船を青く塗りました。", "I painted the boat blue."],
+    ["パンにジャムを塗ります。", "I spread jam on bread."],
+    ["門を白く塗りましょう。", "Let's paint the gate white."],
+    ["島がはっきり見えます。", "I can see the island clearly."],
+    ["はっきり話してください。", "Please speak clearly."],
+    ["人魚さんの声ははっきり聞こえます。", "Ningyo's voice is clear to hear."],
+    ["島の文化を勉強します。", "I'll study the island's culture."],
+    ["みかんは島の文化です。", "Tangerines are part of the island's culture."],
+    ["日本の文化が好きです。", "I like Japanese culture."],
+    ["この港には長い歴史があります。", "This port has a long history."],
+    ["島の歴史を聞きました。", "I heard about the island's history."],
+    ["歴史の本を読みます。", "I read history books."],
+    ["港の近くに家を建てました。", "They built a house near the port."],
+    ["昔の人がこの港を建てました。", "People long ago built this port."],
+    ["新しい学校を建てます。", "They'll build a new school."],
+    ["戦争の話を本で読みました。", "I read about a war in a book."],
+    ["戦争は悪いです。", "War is bad."],
+    ["古い船を明るくします。", "We'll make the old boat bright."],
+    ["港をきれいにしましょう。", "Let's make the port clean."],
+    ["部屋を暗くして寝ます。", "I'll make the room dark and sleep."],
+    ["音を小さくしてください。", "Please turn the sound down."],
+    ["門を赤くしました。", "We made the gate red."],
+    ["はっきりした色に塗りました。", "We painted it a clear color."],
+    ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
+    ["島の歴史はみかんの歴史です。", "The island's history is the history of tangerines."],
+    ["昔、この港を建てた人は人魚さんの友達でした。", "The person who built this port long ago was Ningyo's friend."],
+    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."]
+  ],
+  "dialogue": [
+    ["ningyo", "この港は古いよ。島の歴史と一緒に、昔の人が建てたんだ。", "This port is old. People long ago built it, along with the island's history."],
+    ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
+    ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it tangerine-colored."],
+    ["ningyo", "かっぱさん、その色は少し変だよ。", "Kappa, that color's a little strange."],
+    ["you", "でも、はっきりした色ですから、海から見えますよ。", "But it's a clear color, so you can see it from the sea."],
+    ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
+  ],
+  "questions": [
+    ["Who built the port?", "People long ago", "Kappa", "Ningyo"],
+    ["What color does Kappa choose?", "Tangerine color", "Blue", "White"],
+    ["Why is the color good?", "It can be seen from the sea", "It's cheap", "Ningyo likes blue"]
+  ],
+  "homework": [
+    ["古い船を[明るいに]します。", "明るく", "明るいく", "We'll make the old boat bright.", "For い-adjectives, drop い and add く: 明るくします."],
+    ["港を[きれいく]しましょう。", "きれいに", "きれいな", "Let's make the port clean.", "For な-adjectives, use に: きれいにします."],
+    ["船を[青い]塗りました。", "青く", "青に", "I painted the boat blue.", "To say how you paint it, use the く-form: 青く塗る."],
+    ["[はっきりに]話してください。", "はっきり", "はっきりと", "Please speak clearly.", "はっきり goes straight before the verb."]
+  ],
+  "translate": [
+    ["This port has a long history.", "この港には長い[文化]があります。", "歴史", "歴史な", "The teacher wrote “history”, so it is 歴史; 文化 is culture."],
+    ["They'll build a new school.", "新しい学校を[塗ります]。", "建てます", "建てるます", "The teacher wrote “build”, so it is 建てます; 塗ります is paint."],
+    ["I can hear a strange sound.", "[はっきり]な音が聞こえます。", "変", "変に", "The teacher wrote “strange”, so it is 変な."],
+    ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります."]
+  ],
+  "essay": [
+    {"title": "The old port", "lines": [
+      ["夕方、島の港に行きました。", "In the evening, we went to the island's port."],
+      ["この港には長い歴史があります。", "This port has a long history."],
+      ["古い船の色を[明るいに]しました。", "明るく", "明るいく", "We made the old boat's color bright.", "For い-adjectives, drop い and add く: 明るくしました."]
+    ]},
+    {"title": "Tangerine color", "lines": [
+      ["私は船をみかんの色に塗りました。", "I painted the boat tangerine-colored."],
+      ["人魚さんは「少し[はっきり]だよ」と言いました。", "変", "変な", "Ningyo said, “It's a little strange.”", "Ningyo thought the color was strange at first: 変."],
+      ["でも、海からはっきり見えます。", "But you can see it clearly from the sea."]
+    ]}
+  ],
+  "call": {
+    "from": "ningyo",
+    "about": "Ningyo calls from the sea as night falls.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ningyo", "もしもし、人魚だよ。海から船が見えるよ。", "Hello, it's Ningyo. I can see the boat from the sea."],
+      ["you", "もしもし、人魚さん。はっきり見えますか。", "Answer, and ask if it's clear to see.", ["はっきり見えますか。"], ["もしもし。はっきり聞こえますか。", "もしもし。はっきり見えましたか。"]],
+      ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's tangerine-colored, so I can see it well."],
+      ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["明日、出発します。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
+      ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
+      ["you", "はい、必ず来ます。", "Say yes, you'll come without fail.", ["必ず来ます。"], ["はい、決して来ます。", "いいえ、必ず来ます。"]],
+      ["ningyo", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
+    ]
+  }
+}

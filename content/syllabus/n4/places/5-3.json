@@ -1,0 +1,102 @@
+{
+  "words": {
+    "急": ["steep; sudden", "この坂は急です。", "This slope is steep."],
+    "踏む": ["to step on", "石を踏みました。", "I stepped on a stone."],
+    "通る": ["to go through; to pass", "この道を通ります。", "I'll go along this road."],
+    "隅": ["corner", "部屋の隅にいすがあります。", "There's a chair in the corner of the room."],
+    "真ん中": ["the middle", "道の真ん中を歩きます。", "I walk in the middle of the road."],
+    "周り": ["around; the surroundings", "島の周りは海です。", "The island is surrounded by sea."],
+    "駐車場": ["parking lot", "駅の前に駐車場があります。", "There's a parking lot in front of the station."],
+    "ビル": ["building (tall, modern)", "町に高いビルがあります。", "There are tall buildings in town."],
+    "エスカレーター": ["escalator", "駅にエスカレーターがあります。", "There's an escalator at the station."]
+  },
+  "grammar": {
+    "G152": {
+      "explain": "Verb stem (the ます form without ます) + やすい: “easy to …”, + にくい: “hard to …”. 歩く → 歩きやすい, 登る → 登りにくい. They work like い-adjectives: 歩きやすい道, 歩きにくかったです.",
+      "examples": [["この道は歩きやすいです。", "This road is easy to walk on."], ["石の坂は歩きにくいです。", "The stone slope is hard to walk on."]]
+    }
+  },
+  "sentences": [
+    ["この坂は急です。", "This slope is steep."],
+    ["急な坂を上りました。", "We went up a steep slope."],
+    ["急な石の道ですから、ゆっくり歩きましょう。", "It's a steep stone path, so let's walk slowly."],
+    ["石を踏みました。", "I stepped on a stone."],
+    ["かっぱさんの足を踏みました。", "I stepped on Kappa's foot."],
+    ["かっぱさんは花を踏みませんでした。", "Kappa didn't step on the flowers."],
+    ["人魚さんは一つずつ石を踏みます。", "Ningyo steps on the stones one by one."],
+    ["この道を通ります。", "I'll go along this road."],
+    ["家と家の間を通りました。", "We passed between the houses."],
+    ["毎日、この坂を通ります。", "I go along this slope every day."],
+    ["部屋の隅にいすがあります。", "There's a chair in the corner of the room."],
+    ["道の隅に花があります。", "There are flowers at the corner of the road."],
+    ["隅で休みましょう。", "Let's rest in the corner."],
+    ["道の真ん中を歩きます。", "I walk in the middle of the road."],
+    ["島の真ん中に山があります。", "There's a mountain in the middle of the island."],
+    ["真ん中の石は大きいです。", "The stone in the middle is big."],
+    ["島の周りは海です。", "The island is surrounded by sea."],
+    ["家の周りに木があります。", "There are trees around the house."],
+    ["周りの人に聞きました。", "I asked the people around."],
+    ["駅の前に駐車場があります。", "There's a parking lot in front of the station."],
+    ["島に駐車場はありません。", "There are no parking lots on the island."],
+    ["町に高いビルがあります。", "There are tall buildings in town."],
+    ["島にビルはありません。", "There are no tall buildings on the island."],
+    ["駅にエスカレーターがあります。", "There's an escalator at the station."],
+    ["エスカレーターで二階に上がります。", "I go up to the second floor by escalator."],
+    ["この道は歩きやすいです。", "This road is easy to walk on."],
+    ["石の坂は歩きにくいです。", "The stone slope is hard to walk on."],
+    ["この靴は歩きやすいです。", "These shoes are easy to walk in."],
+    ["急な坂は上りにくいです。", "Steep slopes are hard to climb."],
+    ["真ん中の道は通りやすいです。", "The middle road is easy to go along."]
+  ],
+  "dialogue": [
+    ["ningyo", "この坂は急ですね。", "This slope is steep."],
+    ["you", "はい。石の坂は歩きにくいですね。", "Yes. Stone slopes are hard to walk on."],
+    ["kappa", "道の真ん中の石は大きいから、踏みやすいよ。", "The stones in the middle of the path are big, so they're easy to step on."],
+    ["ningyo", "本当ですね。真ん中は歩きやすいです。", "That's true. The middle is easy to walk on."],
+    ["you", "周りにみかんの木がたくさんありますね。", "There are lots of tangerine trees around."],
+    ["ningyo", "島にはビルも駐車場もありません。でも、景色はいいですよ。", "There are no tall buildings or parking lots on the island. But the view is good."]
+  ],
+  "questions": [
+    ["What is the slope like?", "Steep", "Flat", "Wet"],
+    ["Where is it easy to walk?", "In the middle of the path", "In the corner", "On the grass"],
+    ["What does the island not have?", "Tall buildings and parking lots", "Tangerine trees", "A port"]
+  ],
+  "homework": [
+    ["この道は[歩くやすい]です。", "歩きやすい", "歩いてやすい", "This road is easy to walk on.", "Use the verb stem before やすい: 歩きやすい."],
+    ["石の坂は歩き[やすい]です。", "にくい", "にくく", "The stone slope is hard to walk on.", "The steep stone slope is hard, so it is にくい."],
+    ["この坂は[急い]です。", "急", "急な", "This slope is steep.", "急 is a な-adjective: 急です, 急な坂."],
+    ["島の周り[に]海です。", "は", "を", "The island is surrounded by sea.", "What you talk about takes は: 周りは海です."]
+  ],
+  "translate": [
+    ["I stepped on a stone.", "石を[通りました]。", "踏みました", "踏むました", "The teacher wrote “stepped on”, so it is 踏みました; 通りました is passed."],
+    ["I walk in the middle of the road.", "道の[隅]を歩きます。", "真ん中", "真ん中な", "The teacher wrote “middle”, so it is 真ん中; 隅 is a corner."],
+    ["There's a chair in the corner of the room.", "部屋の[周り]にいすがあります。", "隅", "隅な", "The teacher wrote “corner”, so it is 隅."],
+    ["There's an escalator at the station.", "駅に[駐車場]があります。", "エスカレーター", "エスカレーターな", "The teacher wrote “escalator”, so it is エスカレーター."]
+  ],
+  "essay": [
+    {"title": "The stone steps", "lines": [
+      ["今日、島の急な坂を上りました。", "Today we climbed a steep slope on the island."],
+      ["石の坂は歩き[やすかった]です。", "にくかった", "にくい", "The stone slope was hard to walk on.", "The steep stones were hard for Ningyo, so it is にくかった."],
+      ["でも、真ん中の石は踏みやすかったです。", "But the stones in the middle were easy to step on."]
+    ]},
+    {"title": "Around the island", "lines": [
+      ["島の周りは海です。", "The island is surrounded by sea."],
+      ["島には高い[みかん]がありません。", "ビル", "ビルな", "There are no tall buildings on the island.", "Ningyo said there are no tall buildings or parking lots: ビル."],
+      ["でも、景色はとてもいいです。", "But the view is very good."]
+    ]}
+  ],
+  "call": {
+    "from": "ningyo",
+    "about": "Ningyo calls from halfway up the stone steps.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ningyo", "もしもし、人魚です。", "Hello, it's Ningyo."],
+      ["you", "もしもし、人魚さん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["ningyo", "今、坂の真ん中にいます。この坂は急ですね。", "I'm halfway up the slope now. This slope is steep."],
+      ["you", "真ん中の石は歩きやすいですよ。", "Say the stones in the middle are easy to walk on.", ["真ん中は歩きやすいです。"], ["真ん中の石は歩きにくいですよ。", "隅の石は歩きやすいですよ。"]],
+      ["ningyo", "ありがとう。上で待っていてください。", "Thanks. Please wait for me at the top."],
+      ["you", "はい、待っています。", "Say yes, you'll wait.", ["待っています。"], ["いいえ、待っています。", "はい、待ちませんでした。"]],
+      ["ningyo", "では、また。", "See you soon."]
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "words": {
+    "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at seven."],
+    "たまに": ["once in a while", "たまに町に行きます。", "I go to town once in a while."],
+    "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about thirty minutes."],
+    "普通": ["usual; ordinary", "普通の家です。", "It's an ordinary house."],
+    "太る": ["to get fat; to put on weight", "食べすぎて、太りました。", "I ate too much and put on weight."],
+    "痩せる": ["to lose weight; to get thin", "少し痩せました。", "I lost a little weight."],
+    "数学": ["mathematics", "数学は難しいです。", "Math is difficult."],
+    "科学": ["science", "科学の本を読みます。", "I read science books."]
+  },
+  "grammar": {
+    "G115": {
+      "explain": "Dictionary form (or ない-form) + ようにします: “make a point of, try to (as a habit)”. 毎日歩くようにします “I'll make a point of walking every day”. With ない: 食べすぎないようにします “I'll try not to eat too much”.",
+      "examples": [["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."], ["みかんを食べすぎないようにします。", "I'll try not to eat too many tangerines."]]
+    }
+  },
+  "sentences": [
+    ["朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    ["島の習慣を習いました。", "I learned the island's customs."],
+    ["いい習慣ですね。", "That's a good habit."],
+    ["たいてい七時に起きます。", "I usually get up at seven."],
+    ["朝ご飯はたいていパンです。", "Breakfast is usually bread."],
+    ["たいてい歩いて行きます。", "I usually walk there."],
+    ["たまに町に行きます。", "I go to town once in a while."],
+    ["たまに漫画を読みます。", "Once in a while I read manga."],
+    ["たまには休みましょう。", "Let's rest once in a while."],
+    ["だいたい三十分かかります。", "It takes about thirty minutes."],
+    ["だいたいわかりました。", "I mostly understood."],
+    ["島の人はだいたい船で町に行きます。", "Most people on the island go to town by boat."],
+    ["普通の家です。", "It's an ordinary house."],
+    ["島では、歩くのが普通です。", "On the island, walking is the usual thing."],
+    ["普通の電車で行きます。", "I'll go by local train."],
+    ["食べすぎて、太りました。", "I ate too much and put on weight."],
+    ["かっぱさんは少し太りました。", "Kappa has put on a little weight."],
+    ["お菓子を食べると、太ります。", "Eating sweets makes you put on weight."],
+    ["少し痩せました。", "I lost a little weight."],
+    ["運動して、痩せました。", "I exercised and lost weight."],
+    ["少し痩せたいです。", "I want to lose a little weight."],
+    ["数学は難しいです。", "Math is difficult."],
+    ["数学の試験がありました。", "There was a math exam."],
+    ["科学の本を読みます。", "I read science books."],
+    ["科学が好きです。", "I like science."],
+    ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."],
+    ["みかんを食べすぎないようにします。", "I'll try not to eat too many tangerines."],
+    ["早く寝るようにしましょう。", "Let's try to go to bed early."],
+    ["野菜を食べるようにしました。", "I made a point of eating vegetables."],
+    ["毎朝、水を飲むようにします。", "I'll make a point of drinking water every morning."]
+  ],
+  "dialogue": [
+    ["ningyo", "ここが島でいちばん高い所だよ。毎朝、ここまで歩くのが習慣なんだ。", "This is the highest spot on the island. Walking up here every morning is my habit."],
+    ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many tangerines and put on a little weight."],
+    ["you", "じゃ、かっぱさんも毎日歩くようにしましょう。", "Then you should make a point of walking every day too, Kappa."],
+    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many tangerines too."],
+    ["ningyo", "島の人はたいてい毎日歩くから、普通は太らないよ。", "Island people usually walk every day, so they don't normally put on weight."],
+    ["you", "いい習慣ですね。", "That's a good habit."]
+  ],
+  "questions": [
+    ["What is Ningyo's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
+    ["What happened to Kappa?", "He put on a little weight", "He lost weight", "He got sick"],
+    ["What will Kappa try not to do?", "Eat too many tangerines", "Walk", "Swim"]
+  ],
+  "homework": [
+    ["毎日、坂を[歩くようになります]。", "歩くようにします", "歩けるようにします", "I'll make a point of walking up the slopes every day.", "For something you try to do, use 〜ようにします."],
+    ["みかんを[食べすぎるないように]します。", "食べすぎないように", "食べすぎなくように", "I'll try not to eat too many tangerines.", "Use the ない-form before ように: 食べすぎないように."],
+    ["[たまにに]町に行きます。", "たまに", "たまで", "I go to town once in a while.", "たまに already has に: たまに町に行きます."],
+    ["食べすぎて、[痩せました]。", "太りました", "太るました", "I ate too much and put on weight.", "Eating too much makes you 太る, not 痩せる."]
+  ],
+  "translate": [
+    ["I usually get up at seven.", "[たまに]七時に起きます。", "たいてい", "たいていに", "The teacher wrote “usually”, so it is たいてい; たまに is once in a while."],
+    ["It takes about thirty minutes.", "[普通]三十分かかります。", "だいたい", "だいたいに", "The teacher wrote “about”, so it is だいたい."],
+    ["Math is difficult.", "[科学]は難しいです。", "数学", "数学な", "The teacher wrote “math”, so it is 数学; 科学 is science."],
+    ["That's a good habit.", "いい[普通]ですね。", "習慣", "習慣な", "The teacher wrote “habit”, so it is 習慣."]
+  ],
+  "essay": [
+    {"title": "The hilltop", "lines": [
+      ["今日、島でいちばん高い所に行きました。", "Today we went to the highest spot on the island."],
+      ["毎朝ここまで歩くのは、人魚さんの[科学]です。", "習慣", "習慣な", "Walking up here every morning is Ningyo's habit.", "Ningyo said it is a habit: 習慣."],
+      ["景色がとてもよかったです。", "The view was very good."]
+    ]},
+    {"title": "Too many tangerines", "lines": [
+      ["私はみかんを食べすぎて、少し太りました。", "I ate too many tangerines and put on a little weight."],
+      ["これから毎日歩く[ようになります]。", "ようにします", "ようにしります", "From now on I'll make a point of walking every day.", "For something you try to do, use 〜ようにします."],
+      ["みかんも食べすぎないようにします。", "I'll try not to eat too many tangerines too."]
+    ]}
+  ],
+  "meet": {
+    "who": "tengu",
+    "about": "Tengu lands on the hilltop, looking out over the sea.",
+    "lines": [
+      ["tengu", "こんにちは。いい景色ですね。", "Hello. Nice view, isn't it?"],
+      ["you", "はい。天狗さんもよくここに来ますか。", "Say yes, and ask if Tengu often comes here.", ["よく来ますか。"], ["はい。天狗さんもよくここに行きましたか。", "いいえ。天狗さんもよくここに来ますか。"]],
+      ["tengu", "たまに来ます。たいてい朝です。", "Once in a while. Usually in the morning."],
+      ["you", "私たちは毎日歩くようにします。", "Say you'll make a point of walking every day.", ["毎日歩くようにします。"], ["私たちは毎日歩くようになります。", "私たちは毎日泳ぐようにします。"]],
+      ["tengu", "いい習慣ですね。", "A good habit."],
+      ["you", "ありがとうございます。", "Thank Tengu.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["tengu", "では、また。", "Well then, see you."]
+    ]
+  }
+}

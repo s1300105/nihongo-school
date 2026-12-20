@@ -1,0 +1,89 @@
+{
+  "words": {
+    "慣れる": ["to get used to", "島に慣れました。", "I got used to the island."],
+    "できるだけ": ["as much as possible", "できるだけ早く来てください。", "Please come as early as you can."],
+    "なるべく": ["as … as possible; if you can", "なるべく歩きます。", "I walk when I can."],
+    "背中": ["back (of the body)", "背中が痛いです。", "My back hurts."],
+    "腕": ["arm", "腕が強いです。", "My arms are strong."],
+    "指": ["finger", "人魚さんの指は長いです。", "Ningyo's fingers are long."],
+    "首": ["neck", "首が長いです。", "It has a long neck."],
+    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a child of the island."],
+    "彼ら": ["they", "彼らは島の子どもです。", "They're island children."]
+  },
+  "grammar": {
+    "G111": {
+      "explain": "The potential form says what you can do. る-verbs: 見る → 見られる, 食べる → 食べられる. う-verbs: the last sound moves to the え-row + る: 泳ぐ → 泳げる, 歩く → 歩ける, 話す → 話せる. する → できる, 来る → 来られる. What you can do usually takes が: 日本語が話せます.",
+      "examples": [["人魚さんは速く泳げます。", "Ningyo can swim fast."], ["でも、まだ上手に歩けません。", "But Ningyo can't walk well yet."]]
+    }
+  },
+  "sentences": [
+    ["島に慣れました。", "I got used to the island."],
+    ["新しい仕事に慣れましたか。", "Have you got used to the new job?"],
+    ["まだ慣れません。", "I'm not used to it yet."],
+    ["人魚さんはまだ島の道に慣れません。", "Ningyo isn't used to the island roads yet."],
+    ["できるだけ早く来てください。", "Please come as early as you can."],
+    ["できるだけ歩いてみます。", "I'll try walking as much as I can."],
+    ["できるだけ手伝います。", "I'll help as much as I can."],
+    ["なるべく歩きます。", "I walk when I can."],
+    ["なるべく早く寝てください。", "Please go to bed early if you can."],
+    ["なるべく野菜を食べます。", "I eat vegetables when I can."],
+    ["背中が痛いです。", "My back hurts."],
+    ["かっぱさんの背中は緑です。", "Kappa's back is green."],
+    ["背中に乗ってください。", "Please get on my back."],
+    ["腕が強いです。", "My arms are strong."],
+    ["腕を上げてください。", "Please raise your arms."],
+    ["人魚さんの腕は長いです。", "Ningyo's arms are long."],
+    ["人魚さんの指は長いです。", "Ningyo's fingers are long."],
+    ["指が痛いです。", "My finger hurts."],
+    ["指で島を指しました。", "I pointed at the island with my finger."],
+    ["首が長いです。", "It has a long neck."],
+    ["首が痛いです。", "My neck hurts."],
+    ["首が疲れました。", "My neck is tired."],
+    ["僕は島の子どもです。", "I'm a child of the island."],
+    ["僕は泳げます。", "I can swim."],
+    ["彼らは島の子どもです。", "They're island children."],
+    ["彼らは毎日泳ぎます。", "They swim every day."],
+    ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast."],
+    ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo isn't used to the island roads yet, so can't walk well."],
+    ["かっぱさんは魚が食べられます。", "Kappa can eat fish."],
+    ["ここから島が見られます。", "You can see the island from here."],
+    ["明日は早く起きられますか。", "Can you get up early tomorrow?"]
+  ],
+  "dialogue": [
+    ["ningyo", "こんにちは。私はこの島の人魚です。", "Hello. I'm the mermaid of this island."],
+    ["you", "こんにちは。人魚さんは速く泳げますね。", "Hello. You can swim fast, Ningyo."],
+    ["ningyo", "はい。でも、島の道はまだ慣れません。上手に歩けません。", "Yes. But I'm not used to the island roads yet. I can't walk well."],
+    ["kappa", "私も泳げるよ。歩くのも教えられるよ。", "I can swim too. I can teach walking too."],
+    ["ningyo", "本当ですか。できるだけ歩いてみたいです。", "Really? I want to try walking as much as I can."],
+    ["you", "じゃ、一緒に島を歩きましょう。", "Then let's walk the island together."]
+  ],
+  "questions": [
+    ["What can Ningyo do well?", "Swim fast", "Walk fast", "Fly"],
+    ["What can't Ningyo do yet?", "Walk well", "Swim", "Speak"],
+    ["What will you do together?", "Walk the island", "Swim to the cape", "Take the train"]
+  ],
+  "homework": [
+    ["人魚さんは速く[泳ぐれます]。", "泳げます", "泳がれます", "Ningyo can swim fast.", "For う-verbs, the last sound moves to the え-row: 泳ぐ → 泳げる."],
+    ["かっぱさんは魚が[食べれます]。", "食べられます", "食べさせます", "Kappa can eat fish.", "For る-verbs, the potential is 〜られる: 食べられます."],
+    ["まだ上手に[歩きません]。", "歩けません", "歩かれません", "I can't walk well yet.", "“Can't” is the potential form: 歩けません."],
+    ["島[を]慣れました。", "に", "が", "I got used to the island.", "What you get used to takes に."]
+  ],
+  "translate": [
+    ["My back hurts.", "[首]が痛いです。", "背中", "背中な", "The teacher wrote “back”, so it is 背中; 首 is the neck."],
+    ["My arms are strong.", "[指]が強いです。", "腕", "腕な", "The teacher wrote “arms”, so it is 腕; 指 is a finger."],
+    ["Ningyo's fingers are long.", "人魚さんの[腕]は長いです。", "指", "指な", "The teacher wrote “fingers”, so it is 指."],
+    ["I walk when I can.", "[決して]歩きます。", "なるべく", "なるべくに", "The teacher wrote “when I can”, so it is なるべく."]
+  ],
+  "essay": [
+    {"title": "Meeting Ningyo", "lines": [
+      ["島の港で人魚さんに会いました。", "I met Ningyo at the island's little port."],
+      ["人魚さんは速く泳げます。", "Ningyo can swim fast."],
+      ["でも、島の道はまだ上手に[歩けます]。", "歩けません", "歩きません", "But Ningyo can't walk well on the island roads yet.", "Ningyo isn't used to walking, so it is 歩けません (can't walk)."]
+    ]},
+    {"title": "My arms", "lines": [
+      ["私は腕が強いです。", "My arms are strong."],
+      ["人魚さんの手を持って、一緒に歩きます。", "I'll hold Ningyo's hand and walk together."],
+      ["人魚さんは[できるだけに]歩いてみたいです。", "できるだけ", "できるだけを", "Ningyo wants to try walking as much as possible.", "できるだけ goes straight before the verb, without に."]
+    ]}
+  ]
+}

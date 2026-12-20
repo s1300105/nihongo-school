@@ -1,0 +1,89 @@
+{
+  "words": {
+    "島": ["island", "海の向こうに島があります。", "There's an island across the sea."],
+    "向かう": ["to head for", "船は島に向かいます。", "The boat heads for the island."],
+    "進む": ["to move forward; to go ahead", "船がゆっくり進みます。", "The boat moves forward slowly."],
+    "乗り換える": ["to change (trains, buses)", "駅で船に乗り換えました。", "I changed to a boat at the station."],
+    "乗り物": ["vehicle; ride", "船は好きな乗り物です。", "Boats are my favorite kind of ride."],
+    "急行": ["express (train)", "急行に乗りました。", "I took the express."],
+    "特急": ["limited express", "特急は速いです。", "The limited express is fast."],
+    "オートバイ": ["motorbike", "島にオートバイはありません。", "There are no motorbikes on the island."],
+    "汽車": ["steam train", "昔は汽車がありました。", "Long ago there were steam trains."]
+  },
+  "grammar": {
+    "G124": {
+      "explain": "Verb て-form + みます: “try doing (and see what it's like)”. みかんを食べてみます “I'll try eating a tangerine”. Ask someone to try: 〜てみてください. Past: 〜てみました “I tried …”.",
+      "examples": [["船を運転してみます。", "I'll try steering the boat."], ["島のみかんを食べてみてください。", "Please try the island's tangerines."]]
+    }
+  },
+  "sentences": [
+    ["海の向こうに島があります。", "There's an island across the sea."],
+    ["島は小さいです。", "The island is small."],
+    ["島にみかんの木がたくさんあります。", "There are lots of tangerine trees on the island."],
+    ["この島に住みたいです。", "I want to live on this island."],
+    ["船は島に向かいます。", "The boat heads for the island."],
+    ["私たちは港に向かいました。", "We headed for the port."],
+    ["今、駅に向かっています。", "I'm heading to the station now."],
+    ["船がゆっくり進みます。", "The boat moves forward slowly."],
+    ["前に進んでください。", "Please move forward."],
+    ["道をまっすぐ進みました。", "I went straight along the road."],
+    ["駅で船に乗り換えました。", "I changed to a boat at the station."],
+    ["次の駅で乗り換えます。", "I'll change at the next station."],
+    ["ここでバスに乗り換えてください。", "Please change to the bus here."],
+    ["船は好きな乗り物です。", "Boats are my favorite kind of ride."],
+    ["どの乗り物が好きですか。", "Which kind of ride do you like?"],
+    ["島には乗り物が少ないです。", "There are few vehicles on the island."],
+    ["急行に乗りました。", "I took the express."],
+    ["急行は駅に止まりません。", "The express doesn't stop at the station."],
+    ["急行で一時間かかります。", "It takes an hour by express."],
+    ["特急は速いです。", "The limited express is fast."],
+    ["特急の切符を買いました。", "I bought a limited express ticket."],
+    ["特急は高いです。", "The limited express is expensive."],
+    ["島にオートバイはありません。", "There are no motorbikes on the island."],
+    ["兄はオートバイが好きです。", "My older brother likes motorbikes."],
+    ["昔は汽車がありました。", "Long ago there were steam trains."],
+    ["汽車の写真を見ました。", "I looked at a photo of a steam train."],
+    ["船を運転してみます。", "I'll try steering the boat."],
+    ["島のみかんを食べてみてください。", "Please try the island's tangerines."],
+    ["特急に乗ってみたいです。", "I want to try riding the limited express."],
+    ["海の水を飲んでみました。", "I tried drinking sea water."],
+    ["島の道を歩いてみましょう。", "Let's try walking the island's roads."]
+  ],
+  "dialogue": [
+    ["kappa", "急行から船に乗り換えたね。", "We changed from the express to the boat."],
+    ["you", "はい。船は島に向かっていますね。", "Yes. The boat is heading for the island."],
+    ["kappa", "船の人、私も運転してみてもいい？", "Excuse me, may I try steering too?"],
+    ["sailor", "いいですよ。ゆっくり進んでくださいね。", "Sure. Go forward slowly."],
+    ["kappa", "進んだ！", "It's moving!"],
+    ["you", "島が見えてきました。みかんの木がたくさんありますね。", "The island's come into view. There are lots of tangerine trees."]
+  ],
+  "questions": [
+    ["What did you change from to get on the boat?", "The express", "A bus", "A motorbike"],
+    ["What does Kappa try?", "Steering the boat", "Swimming", "Fishing"],
+    ["What do you see on the island?", "Lots of tangerine trees", "A lighthouse", "A big city"]
+  ],
+  "homework": [
+    ["船を運転して[見ます]。", "みます", "みて", "I'll try steering the boat.", "“Try doing” is written in kana: 〜てみます."],
+    ["島のみかんを[食べってみて]ください。", "食べてみて", "食べるみて", "Please try the island's tangerines.", "食べる is a る-verb: the て-form is 食べて."],
+    ["駅で船[を]乗り換えました。", "に", "が", "I changed to a boat at the station.", "What you change to takes に."],
+    ["船は島[を]向かいます。", "に", "が", "The boat heads for the island.", "Where you head for takes に (or へ)."]
+  ],
+  "translate": [
+    ["There's an island across the sea.", "海の向こうに[山]があります。", "島", "島な", "The teacher wrote “island”, so it is 島."],
+    ["I took the express.", "[特急]に乗りました。", "急行", "急行な", "The teacher wrote “express”, so it is 急行; 特急 is the limited express."],
+    ["Please move forward.", "前に[向かって]ください。", "進んで", "進みて", "The teacher wrote “move forward”, so it is 進んで."],
+    ["Boats are my favorite kind of ride.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “ride”, so it is 乗り物."]
+  ],
+  "essay": [
+    {"title": "To the island", "lines": [
+      ["今日、急行で海の近くの駅まで行きました。", "Today we took the express to a station by the sea."],
+      ["駅で船に乗り換えました。", "At the station, we changed to a boat."],
+      ["私は船を運転して[ありました]。", "みました", "おきました", "I tried steering the boat.", "To try something, use 〜てみる: 運転してみました."]
+    ]},
+    {"title": "The island", "lines": [
+      ["船はゆっくり島に向かいました。", "The boat slowly headed for the island."],
+      ["島には[オートバイ]の木がたくさんありました。", "みかん", "みかんな", "There were lots of tangerine trees on the island.", "It is a tangerine island: みかんの木."],
+      ["早くみかんを食べてみたいです。", "I want to try the tangerines soon."]
+    ]}
+  ]
+}

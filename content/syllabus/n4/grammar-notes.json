@@ -1520,5 +1520,356 @@
     "Drop the い of 逃げない and add くても."
    ]
   ]
+ },
+ "G124": {
+  "form": [
+   "verb て-form + みます (try doing)",
+   "〜てみてください (please try)",
+   "〜てみたい (want to try)"
+  ],
+  "points": [
+   "Do something to see what it's like.",
+   "みる here is written in kana.",
+   "Past: 〜てみました “I tried …”."
+  ],
+  "examples": [
+   [
+    "船を運転してみます。",
+    "I'll try steering the boat.",
+    ""
+   ],
+   [
+    "島のみかんを食べてみてください。",
+    "Please try the island's tangerines.",
+    ""
+   ],
+   [
+    "特急に乗ってみたいです。",
+    "I want to try riding the limited express.",
+    ""
+   ],
+   [
+    "海の水を飲んでみました。",
+    "I tried drinking sea water.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "船を運転して見ます。",
+    "船を運転してみます。",
+    "“Try doing” is written in kana: てみる."
+   ]
+  ]
+ },
+ "G111": {
+  "form": [
+   "る-verb: 〜られる (食べる → 食べられる)",
+   "う-verb: え-row + る (泳ぐ → 泳げる, 歩く → 歩ける)",
+   "する → できる, 来る → 来られる"
+  ],
+  "points": [
+   "It says what you can do.",
+   "What you can do usually takes が: 字が読めます.",
+   "The potential form works like a る-verb: 泳げます, 泳げません, 泳げた."
+  ],
+  "examples": [
+   [
+    "人魚さんは腕が強いですから、速く泳げます。",
+    "Ningyo has strong arms, so Ningyo can swim fast.",
+    ""
+   ],
+   [
+    "かっぱさんは魚が食べられます。",
+    "Kappa can eat fish.",
+    ""
+   ],
+   [
+    "ここから島が見られます。",
+    "You can see the island from here.",
+    ""
+   ],
+   [
+    "明日は早く起きられますか。",
+    "Can you get up early tomorrow?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんは魚が食べれます。",
+    "かっぱさんは魚が食べられます。",
+    "For る-verbs, the potential form is 〜られる."
+   ]
+  ]
+ },
+ "G152": {
+  "form": [
+   "verb stem + やすい (easy to …)",
+   "verb stem + にくい (hard to …)"
+  ],
+  "points": [
+   "They work like い-adjectives: 歩きやすかった, 歩きにくい道.",
+   "Use the stem (the ます form without ます)."
+  ],
+  "examples": [
+   [
+    "この道は歩きやすいです。",
+    "This road is easy to walk on.",
+    ""
+   ],
+   [
+    "石の坂は歩きにくいです。",
+    "The stone slope is hard to walk on.",
+    ""
+   ],
+   [
+    "この靴は歩きやすいです。",
+    "These shoes are easy to walk in.",
+    ""
+   ],
+   [
+    "急な坂は上りにくいです。",
+    "Steep slopes are hard to climb.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "この道は歩くやすいです。",
+    "この道は歩きやすいです。",
+    "Use the verb stem before やすい."
+   ]
+  ]
+ },
+ "G108": {
+  "form": [
+   "verb stem + ながら"
+  ],
+  "points": [
+   "Two things at once, done by the same person.",
+   "The main action comes last: 歌いながら歩きます (the walking is the main thing)."
+  ],
+  "examples": [
+   [
+    "歌いながら、みかんを取ります。",
+    "I pick tangerines while singing.",
+    ""
+   ],
+   [
+    "話しながら、坂を歩きました。",
+    "We walked up the slope while talking.",
+    ""
+   ],
+   [
+    "海を見ながら、お茶を飲みます。",
+    "I drink tea while looking at the sea.",
+    ""
+   ],
+   [
+    "みかんを食べながら、休みました。",
+    "We rested while eating tangerines.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "歌うながら、みかんを取ります。",
+    "歌いながら、みかんを取ります。",
+    "Use the verb stem before ながら."
+   ]
+  ]
+ },
+ "G153": {
+  "form": [
+   "verb stem + 方 (how to …)"
+  ],
+  "points": [
+   "泳ぐ → 泳ぎ方, 書く → 書き方, 行く → 行き方.",
+   "It is a noun: 泳ぎ方を教えます, 泳ぎ方が上手です.",
+   "What the verb was done to takes の: 字の書き方."
+  ],
+  "examples": [
+   [
+    "子どもたちに泳ぎ方を教えます。",
+    "I'll teach the children how to swim.",
+    ""
+   ],
+   [
+    "人魚さんの泳ぎ方はきれいです。",
+    "Ningyo swims beautifully.",
+    ""
+   ],
+   [
+    "かっぱさんの泳ぎ方は速いです。",
+    "Kappa swims fast.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもたちに泳ぐ方を教えます。",
+    "子どもたちに泳ぎ方を教えます。",
+    "Use the verb stem before 方."
+   ]
+  ]
+ },
+ "G114": {
+  "form": [
+   "dictionary form + ようになりました",
+   "potential form + ようになりました (can now)"
+  ],
+  "points": [
+   "A change that happened little by little.",
+   "With the potential form: 泳げるようになりました “can swim now”.",
+   "For “not any more”, use 〜なくなりました."
+  ],
+  "examples": [
+   [
+    "子どもたちは泳げるようになりました。",
+    "The children can swim now.",
+    ""
+   ],
+   [
+    "人魚さんは字が読めるようになりました。",
+    "Ningyo can read characters now.",
+    ""
+   ],
+   [
+    "漫画を読むようになりました。",
+    "I've started reading manga.",
+    ""
+   ],
+   [
+    "朝早く起きられるようになりました。",
+    "I can get up early now.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもたちは泳げるになりました。",
+    "子どもたちは泳げるようになりました。",
+    "You need ように before なりました."
+   ]
+  ]
+ },
+ "G112": {
+  "form": [
+   "dictionary form + ことができます",
+   "N + ができます"
+  ],
+  "points": [
+   "It means “can”, like the potential form, but sounds a little more formal.",
+   "Before こと, use the dictionary form: 買うこと."
+  ],
+  "examples": [
+   [
+    "ここでお土産を買うことができます。",
+    "You can buy souvenirs here.",
+    ""
+   ],
+   [
+    "島のみかんは町に送ることができます。",
+    "You can send the island's tangerines to town.",
+    ""
+   ],
+   [
+    "レジで払うことができます。",
+    "You can pay at the register.",
+    ""
+   ],
+   [
+    "人魚さんは歌うことができます。",
+    "Ningyo can sing.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "レジで払いことができます。",
+    "レジで払うことができます。",
+    "Before ことができる, use the dictionary form."
+   ]
+  ]
+ },
+ "G115": {
+  "form": [
+   "dictionary form + ようにします",
+   "ない-form + ようにします"
+  ],
+  "points": [
+   "Make a point of doing something, as a habit or an effort.",
+   "With ない: try not to: 食べすぎないようにします.",
+   "Compare 〜ようになる (G114), a change that happens."
+  ],
+  "examples": [
+   [
+    "毎日、坂を歩くようにします。",
+    "I'll make a point of walking up the slopes every day.",
+    ""
+   ],
+   [
+    "みかんを食べすぎないようにします。",
+    "I'll try not to eat too many tangerines.",
+    ""
+   ],
+   [
+    "早く寝るようにしましょう。",
+    "Let's try to go to bed early.",
+    ""
+   ],
+   [
+    "野菜を食べるようにしました。",
+    "I made a point of eating vegetables.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "毎日、坂を歩くようになります。",
+    "毎日、坂を歩くようにします。",
+    "For your own effort, use ようにします."
+   ]
+  ]
+ },
+ "G116": {
+  "form": [
+   "い-adjective: 〜くします (明るい → 明るくします)",
+   "な-adjective／N: 〜にします (きれい → きれいにします)"
+  ],
+  "points": [
+   "Someone makes something a certain way.",
+   "Compare 〜くなる／〜になる: it becomes that way by itself."
+  ],
+  "examples": [
+   [
+    "古い船を明るくします。",
+    "We'll make the old boat bright.",
+    ""
+   ],
+   [
+    "港をきれいにしましょう。",
+    "Let's make the port clean.",
+    ""
+   ],
+   [
+    "音を小さくしてください。",
+    "Please turn the sound down.",
+    ""
+   ],
+   [
+    "門を赤くしました。",
+    "We made the gate red.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "古い船を明るいにします。",
+    "古い船を明るくします。",
+    "For い-adjectives, drop い and add く."
+   ]
+  ]
  }
 }

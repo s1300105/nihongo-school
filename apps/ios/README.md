@@ -41,8 +41,27 @@ Google のログインをアプリに戻すため、Supabase の Authentication 
 - **音と動画**：録音・効果音が鳴る、キャラクターの動画が透明に重なる、町の移動の動画が流れる。
 - 下のタブやボタンが、iPhone の下の線（ホームバー）に重ならない。
 
+## App Store の審査に向けて（守っていること）
+
+殻は `appendUserAgent` で User-Agent に `NihongoSchoolApp/1` を足す。Web の側は `lib/native-ua.ts`・`lib/server/native.ts` でそれを見て、アプリの中だけ次のようにする。
+
+| 審査の決まり | アプリの中でしていること |
+|---|---|
+| 4.2 最低限の機能（Web を包んだだけは不可） | iOS の音声認識で日本語を話して答える、毎日の練習のお知らせ（端末の通知。`/account` の「Daily reminder」）、正解・不正解の振動、電波がないときの画面 |
+| 3.1.1 アプリ内課金 | Paddle の支払い・プランの一覧・「Choose a plan」・Paddle への案内を出さない。アプリ内課金を入れるまで、アプリは無料で全部使える（今もプランで機能を閉じていない） |
+| 4.8 Apple でのログイン | Apple でのログインを設定する（`NEXT_PUBLIC_APPLE_SIGN_IN=1`）までは、アプリでは Google のログインも出さず、メールのリンクだけにする |
+| 5.1.1(v) アカウントの削除 | `/account` の「Delete my account」でその場で消える |
+| 2.1 完成度（審査の人が試せる） | 開発用の切り替え（`DEV_SWITCH`）をアプリでは出さない（`/login` が `/dev` に飛ばない）。審査の人はメールのリンクで自分のアカウントを作れる |
+| 5.1.1 権限の説明 | `Info.plist` にマイク・音声認識の説明（英語）。通知は「Daily reminder」を押したときだけ聞く |
+| iPad | iPhone だけ（`TARGETED_DEVICE_FAMILY = 1`）。iPad では iPhone の大きさで動く |
+
+審査に出すときに足すこと（お金・申請が要る）：
+- App Store Connect の「App のプライバシー」：集めるのはメールアドレス・利用者 ID・学びの記録（アプリの機能のため。追跡なし）。声は端末の音声認識に渡すだけで、こちらには送らない。
+- 審査メモ：「メールアドレスを入れると届くリンクでログインする。リンクを別の端末で開いたら、ログイン画面に出る数字を打つ」。急ぐときは、審査用のアカウントでログインできるリンクを出す方法を決める。
+- プライバシーポリシーの URL（`/legal`）とサポートの URL。
+
 ## まだのこと
 
 - アプリ内課金（ローンチ前に入れる。RevenueCat の webhook と `subscriptions` に `provider` を足す下書きは、nihongo-app が保管している）。
 - Apple Developer Program の登録、TestFlight、審査（お金と申請が要るので、あと）。そのとき Universal Links（メールのリンクから直接アプリを開く）と Apple でのログインも設定する。
-- 通知・振動。
+- サーバーから送る通知（APNs）。今は端末の中だけのお知らせ。

@@ -8,6 +8,12 @@
 type Listener = { remove(): Promise<void> };
 // addListener: the native bridge returns the handle directly, @capacitor/core returns a promise of it.
 type Plugins = {
+  Haptics?: { notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void>; impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void> };
+  LocalNotifications?: {
+    requestPermissions(): Promise<{ display: string }>;
+    schedule(o: { notifications: { id: number; title: string; body: string; schedule: { on: { hour: number; minute: number }; allowWhileIdle?: boolean } }[] }): Promise<unknown>;
+    cancel(o: { notifications: { id: number }[] }): Promise<void>;
+  };
   Browser?: { open(o: { url: string; presentationStyle?: "fullscreen" | "popover" }): Promise<void>; close(): Promise<void> };
   App?: { addListener(event: "appUrlOpen", fn: (e: { url: string }) => void): Listener | Promise<Listener> };
   SpeechRecognition?: {
@@ -34,3 +40,10 @@ export const nativePlugin = <K extends keyof Plugins>(name: K): Plugins[K] | und
 
 /** The URL scheme the iOS app answers to (apps/ios/ios/App/App/Info.plist, CFBundleURLSchemes). */
 export const APP_SCHEME = "nihongoschool";
+
+/** A small tap on the phone for a right or wrong answer (iOS app only). */
+export function buzz(kind: "right" | "wrong") {
+  void nativePlugin("Haptics")
+    ?.notification({ type: kind === "right" ? "SUCCESS" : "ERROR" })
+    .catch(() => {});
+}

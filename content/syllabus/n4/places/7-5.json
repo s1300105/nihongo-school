@@ -1,0 +1,86 @@
+{
+  "words": {
+    "焼く": ["to grill; to bake", "猫又さんは魚を焼きます。", "Nekomata grills fish."],
+    "焼ける": ["to be grilled; to be baked", "魚がよく焼けました。", "The fish is nicely grilled."],
+    "食事": ["meal", "食事の時間です。", "It's time to eat."],
+    "ごちそう": ["feast; special food", "今夜はごちそうです。", "Tonight is a feast."],
+    "アルバイト": ["part-time job (students)", "かっぱさんは今夜だけアルバイトです。", "Kappa has a part-time job just for tonight."],
+    "パート": ["part-time work", "お母さんはパートで働いています。", "The mother works part-time."]
+  },
+  "grammar": {
+    "G127": {
+      "explain": "Verb (て-form) + しまう. It has two meanings. 1) “finish (doing) completely”: 宿題をもう書いてしまいました “I've already finished my homework”. 2) “end up doing (by mistake)” and feeling sorry about it: 魚を焼きすぎてしまいました “I went and burned the fish”. The past is てしまいました.",
+      "examples": [["魚を焼きすぎてしまいました。", "I went and grilled the fish too long."], ["かっぱさんは、ごちそうを全部食べてしまいました。", "Kappa went and ate the whole feast."]]
+    }
+  },
+  "sentences": [
+    ["猫又さんは魚を焼きます。", "Nekomata grills fish."],
+    ["パンを焼きます。", "I'll bake bread."],
+    ["火が強いので、ゆっくり焼いてください。", "The fire is strong, so grill it slowly."],
+    ["肉を焼いて、客に出します。", "I grill the meat and serve it to the guests."],
+    ["魚がよく焼けました。", "The fish is nicely grilled."],
+    ["パンがおいしそうに焼けました。", "The bread has baked to look delicious."],
+    ["肉が焼けるまで、待ってください。", "Please wait until the meat is cooked."],
+    ["食事の時間です。", "It's time to eat."],
+    ["客の食事を作ります。", "I make the guests' meals."],
+    ["食事の前に、手を洗いましょう。", "Let's wash our hands before eating."],
+    ["今夜はごちそうです。", "Tonight is a feast."],
+    ["猫又さんは、客のためにごちそうを作りました。", "Nekomata made a feast for the guests."],
+    ["ごちそうを食べて、みんな元気になりました。", "Everyone cheered up after eating the feast."],
+    ["かっぱさんは今夜だけアルバイトです。", "Kappa has a part-time job just for tonight."],
+    ["学生のとき、旅館でアルバイトをしました。", "When I was a student, I worked part-time at an inn."],
+    ["お母さんはパートで働いています。", "The mother works part-time."],
+    ["パートの仕事は、朝だけです。", "The part-time job is only in the mornings."],
+    ["魚を焼きすぎてしまいました。", "I went and grilled the fish too long."],
+    ["かっぱさんは、ごちそうを全部食べてしまいました。", "Kappa went and ate the whole feast."],
+    ["傘を忘れてしまいました。", "I went and forgot my umbrella."],
+    ["宿題をもう書いてしまいました。", "I've already finished writing my homework."],
+    ["魚が黒く焼けてしまいました。", "The fish ended up burned black."],
+    ["お皿を落としてしまいました。", "I went and dropped a plate."],
+    ["食事の前に、仕事を全部してしまいましょう。", "Let's finish all the work before we eat."],
+    ["焼いた魚は、客の食事に出します。", "The grilled fish goes into the guests' meal."],
+    ["かっぱさんは、アルバイトで魚を焼きました。", "Kappa grilled fish at the part-time job."],
+    ["ごちそうが全部焼けました。", "The whole feast is cooked."],
+    ["客は、食事をとても喜びました。", "The guests were very pleased with the meal."],
+    ["パートの人も、いっしょにごちそうを食べました。", "The part-time staff ate the feast together too."],
+    ["かっぱさんは、魚を一つ食べてしまいました。", "Kappa went and ate one of the fish."],
+    ["ごちそうを作るのは楽しいです。", "Making a feast is fun."]
+  ],
+  "dialogue": [
+    ["nekomata", "かっぱさん、今夜だけアルバイトしてくれる？客の食事が遅れているんだ。", "Kappa, could you work for me just tonight? The guests' meal is running late."],
+    ["kappa", "いいよ！魚を焼くね。", "Sure! I'll grill the fish."],
+    ["you", "かっぱさん、その魚、黒くなっていますよ。", "Kappa, that fish is turning black."],
+    ["kappa", "焼きすぎてしまった……。ごめんなさい。", "I went and grilled it too long… Sorry."],
+    ["nekomata", "大丈夫。黒いところを取れば、食べられるよ。", "It's fine. If you take off the black part, it's still good to eat."],
+    ["you", "ほかの魚は、よく焼けましたね。今夜はごちそうですね。", "The other fish came out nicely. Tonight's a feast."]
+  ],
+  "questions": [
+    ["What does Kappa do just for tonight?", "A part-time job at the inn", "Go to the hospital", "Go sightseeing"],
+    ["What happened to one fish?", "It was grilled too long", "A thief stole it", "It fell in the river"],
+    ["What does Nekomata say about the fish?", "It can still be eaten", "Throw it away", "Grill another one tomorrow"]
+  ],
+  "homework": [
+    ["魚を焼きすぎて[しました]。", "しまいました", "しまった", "I went and grilled the fish too long.", "To say it happened by mistake, use て-form + しまいました."],
+    ["傘を[忘れしまいました]。", "忘れてしまいました", "忘れるしまいました", "I went and forgot my umbrella.", "しまう comes after the て-form: 忘れてしまいました."],
+    ["かっぱさんは、ごちそうを全部[食べるしまいました]。", "食べてしまいました", "食べたしまいました", "Kappa went and ate the whole feast.", "しまう comes after the て-form: 食べてしまいました."],
+    ["魚がよく[焼きました]。", "焼けました", "焼かれました", "The fish is nicely grilled.", "The fish is what gets grilled, so use 焼ける: 焼けました."]
+  ],
+  "translate": [
+    ["Nekomata grills fish.", "猫又さんは魚を[焼けます]。", "焼きます", "焼くます", "Nekomata does the grilling, so it is 焼きます; 焼けます is “gets grilled”."],
+    ["It's time to eat.", "[ごちそう]の時間です。", "食事", "食事な", "The teacher wrote “time to eat”, so it is 食事の時間."],
+    ["Tonight is a feast.", "今夜は[食事]です。", "ごちそう", "ごちそうな", "The teacher wrote “feast”, so it is ごちそう."],
+    ["The mother works part-time.", "お母さんは[アルバイト]で働いています。", "パート", "パートな", "A grown-up's part-time work is パート; アルバイト is mostly for students."]
+  ],
+  "essay": [
+    {"title": "In the kitchen", "lines": [
+      ["今夜、かっぱさんは旅館でアルバイトをしました。", "Tonight, Kappa worked part-time at the inn."],
+      ["かっぱさんは、魚を焼きすぎて[しました]。", "しまいました", "しまった", "Kappa went and grilled a fish too long.", "To say it happened by mistake, use て-form + しまいました."],
+      ["でも、ほかの魚はよく焼けました。", "But the other fish came out nicely."]
+    ]},
+    {"title": "The feast", "lines": [
+      ["客の食事は、ごちそうでした。", "The guests' meal was a feast."],
+      ["かっぱさんは、魚を一つ[食べるしまいました]。", "食べてしまいました", "食べたしまいました", "Kappa went and ate one of the fish.", "しまう comes after the て-form: 食べてしまいました."],
+      ["猫又さんは笑っていました。", "Nekomata was laughing."]
+    ]}
+  ]
+}

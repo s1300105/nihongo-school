@@ -2189,5 +2189,503 @@
     "To show the amount feels large, use も."
    ]
   ]
+ },
+ "G167": {
+  "form": [
+   "verb (dictionary form) + ために",
+   "noun + の + ために"
+  ],
+  "points": [
+   "It says the purpose of an action: “in order to …”.",
+   "With a noun it means “for (the sake of)”: 友達のために.",
+   "The verb before ために is the dictionary form, not the た-form."
+  ],
+  "examples": [
+   [
+    "夜の空を見るために、この町に来ました。",
+    "I came to this town to see the night sky.",
+    ""
+   ],
+   [
+    "友達を訪ねるために、町に寄ります。",
+    "I'll stop by the town to visit a friend.",
+    ""
+   ],
+   [
+    "町を見物するために、早く起きました。",
+    "I got up early to see the sights of the town.",
+    ""
+   ],
+   [
+    "友達のために、お菓子を買いました。",
+    "I bought sweets for my friend.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "夜の空を見るのために、来ました。",
+    "夜の空を見るために、来ました。",
+    "A verb goes straight before ために, with no の."
+   ],
+   [
+    "友達ために、買いました。",
+    "友達のために、買いました。",
+    "A noun needs の before ために."
+   ]
+  ]
+ },
+ "G164": {
+  "form": [
+   "verb (て-form) + すみません",
+   "verb (て-form) + すみませんでした (for something over)"
+  ],
+  "points": [
+   "It says what you are sorry for: “sorry for (doing) …”.",
+   "When you made someone wait, use the causative: 待たせてすみません.",
+   "Put no 、 between the て-form and すみません."
+  ],
+  "examples": [
+   [
+    "遅れてすみません。",
+    "Sorry I'm late.",
+    ""
+   ],
+   [
+    "待たせてすみません。",
+    "Sorry to keep you waiting.",
+    ""
+   ],
+   [
+    "夜おそく電話してすみません。",
+    "Sorry for calling so late at night.",
+    ""
+   ],
+   [
+    "じゃまをしてすみませんでした。",
+    "I'm sorry I got in the way.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "遅れるすみません。",
+    "遅れてすみません。",
+    "Use the て-form before すみません."
+   ],
+   [
+    "待ってすみません。",
+    "待たせてすみません。",
+    "You made the other person wait, so use 待たせて."
+   ]
+  ]
+ },
+ "G162": {
+  "form": [
+   "う-verb: あ-row + れる (盗む → 盗まれる, 呼ぶ → 呼ばれる)",
+   "る-verb: + られる (ほめる → ほめられる)",
+   "する → される, 来る → 来られる"
+  ],
+  "points": [
+   "It says something was done to someone: “be (done) by …”.",
+   "The person who does it takes に: 先生にほめられました.",
+   "A thing that is taken from you stays with を: 財布を盗まれました “I had my wallet stolen”.",
+   "It often shows the speaker was troubled by it: 雨に降られました “I got caught in the rain”."
+  ],
+  "examples": [
+   [
+    "かっぱさんは猫又さんにほめられました。",
+    "Kappa was praised by Nekomata.",
+    ""
+   ],
+   [
+    "泥棒に財布を盗まれました。",
+    "My wallet was stolen by a thief.",
+    ""
+   ],
+   [
+    "朝、猫又さんに起こされました。",
+    "In the morning, I was woken up by Nekomata.",
+    ""
+   ],
+   [
+    "雨に降られて、困りました。",
+    "I got caught in the rain and was in trouble.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "泥棒に財布を盗みられました。",
+    "泥棒に財布を盗まれました。",
+    "For う-verbs, use the あ-row + れる."
+   ],
+   [
+    "猫又さんがほめられました。",
+    "猫又さんにほめられました。",
+    "The person who does it takes に, not が."
+   ]
+  ]
+ },
+ "G127": {
+  "form": [
+   "verb (て-form) + しまう",
+   "past: verb (て-form) + しまいました"
+  ],
+  "points": [
+   "“Finish (doing) completely”: 宿題をもう書いてしまいました.",
+   "“End up doing” something you didn't mean to, often with a feeling of regret: 傘を忘れてしまいました.",
+   "しまう always comes after the て-form."
+  ],
+  "examples": [
+   [
+    "魚を焼きすぎてしまいました。",
+    "I went and grilled the fish too long.",
+    ""
+   ],
+   [
+    "傘を忘れてしまいました。",
+    "I went and forgot my umbrella.",
+    ""
+   ],
+   [
+    "宿題をもう書いてしまいました。",
+    "I've already finished writing my homework.",
+    ""
+   ],
+   [
+    "お皿を落としてしまいました。",
+    "I went and dropped a plate.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "傘を忘れしまいました。",
+    "傘を忘れてしまいました。",
+    "しまう comes after the て-form."
+   ],
+   [
+    "魚を焼きすぎてしました。",
+    "魚を焼きすぎてしまいました。",
+    "The verb is しまう, so the past is しまいました."
+   ]
+  ]
+ },
+ "G144": {
+  "form": [
+   "verb / い-adjective (plain form) + のに",
+   "noun / な-adjective + な + のに"
+  ],
+  "points": [
+   "“Even though …”: the result is not what you expected.",
+   "It often carries surprise, disappointment or complaint: 予約したのに、部屋がありません.",
+   "Use the plain form before のに, not the ます-form."
+  ],
+  "examples": [
+   [
+    "予約したのに、部屋がありません。",
+    "Even though I booked, there's no room.",
+    ""
+   ],
+   [
+    "早く寝たのに、眠いです。",
+    "Even though I went to bed early, I'm sleepy.",
+    ""
+   ],
+   [
+    "雨なのに、出かけました。",
+    "Even though it was raining, I went out.",
+    ""
+   ],
+   [
+    "高いのに、買いました。",
+    "Even though it was expensive, I bought it.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "予約しましたのに、部屋がありません。",
+    "予約したのに、部屋がありません。",
+    "Use the plain form before のに."
+   ],
+   [
+    "雨のに、出かけました。",
+    "雨なのに、出かけました。",
+    "A noun needs な before のに."
+   ]
+  ]
+ },
+ "G166": {
+  "form": [
+   "special humble verbs: 参る (行く・来る), 申す (言う), いたす (する), 拝見する (見る), 伺う (訪ねる・聞く)",
+   "お + ます-stem + する: 持つ → お持ちします"
+  ],
+  "points": [
+   "Humble speech makes your own actions sound smaller, to show respect to the listener.",
+   "Use it only for what you or your side do, never for the other person.",
+   "Give your name with 〜と申します."
+  ],
+  "examples": [
+   [
+    "旅館の猫又と申します。",
+    "I'm Nekomata, from the inn.",
+    ""
+   ],
+   [
+    "お荷物をお持ちします。",
+    "Let me carry your luggage.",
+    ""
+   ],
+   [
+    "明日、また伺います。",
+    "I'll call on you again tomorrow.",
+    ""
+   ],
+   [
+    "私がご案内いたします。",
+    "I'll show you the way.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お荷物をお持ちになります。",
+    "お荷物をお持ちします。",
+    "For your own action, use お〜する, not お〜になる."
+   ],
+   [
+    "私はかっぱと申しです。",
+    "私はかっぱと申します。",
+    "申す is a verb: 申します."
+   ]
+  ]
+ },
+ "G165": {
+  "form": [
+   "special respectful verbs: いらっしゃる (いる・来る・行く), おっしゃる (言う), 召し上がる (食べる・飲む), ごらんになる (見る), なさる (する), ご存じだ (知っている)",
+   "お + ます-stem + になる"
+  ],
+  "points": [
+   "Respectful speech raises the other person's actions, to show respect.",
+   "Use it only for the other person or their side, never for yourself.",
+   "Compare humble speech (G166), which you use for your own actions: 参る vs いらっしゃる."
+  ],
+  "examples": [
+   [
+    "お茶を召し上がりますか。",
+    "Would you like some tea?",
+    ""
+   ],
+   [
+    "どちらからいらっしゃいましたか。",
+    "Where have you come from?",
+    ""
+   ],
+   [
+    "先生は、明日来るとおっしゃいました。",
+    "The teacher said they would come tomorrow.",
+    ""
+   ],
+   [
+    "明日は何をなさいますか。",
+    "What will you do tomorrow?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "どちらから参りましたか。",
+    "どちらからいらっしゃいましたか。",
+    "For the other person's action, use respectful いらっしゃる, not humble 参る."
+   ],
+   [
+    "お茶を召し上げますか。",
+    "お茶を召し上がりますか。",
+    "The verb is 召し上がる: 召し上がります."
+   ]
+  ]
+ },
+ "G135": {
+  "form": [
+   "verb (た-form) + らどうですか",
+   "with friends: verb (た-form) + らどう？"
+  ],
+  "points": [
+   "It gently suggests something to the other person: “why don't you …?”.",
+   "Use the た-form + ら, not the dictionary form.",
+   "Don't use it to people above you when it might sound like advice they didn't ask for."
+  ],
+  "examples": [
+   [
+    "少し休んだらどうですか。",
+    "Why don't you rest a little?",
+    ""
+   ],
+   [
+    "早く寝たらどうですか。",
+    "Why don't you go to bed early?",
+    ""
+   ],
+   [
+    "お茶を飲んだらどうですか。",
+    "Why don't you have some tea?",
+    ""
+   ],
+   [
+    "お医者さんに聞いたらどうですか。",
+    "Why don't you ask a doctor?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "少し休むらどうですか。",
+    "少し休んだらどうですか。",
+    "Use the た-form + ら."
+   ],
+   [
+    "お茶を飲んでどうですか。",
+    "お茶を飲んだらどうですか。",
+    "A suggestion uses たら, not the て-form."
+   ]
+  ]
+ },
+ "G146": {
+  "form": [
+   "verb / い-adjective (plain form) + はずです",
+   "な-adjective + な + はずです",
+   "noun + の + はずです"
+  ],
+  "points": [
+   "You say what you expect from what you know: “should be; is expected to”.",
+   "For something that should already have happened, use the た-form: 着いたはずです.",
+   "It is about your reasoning, not about duty: for “must do”, use なければなりません."
+  ],
+  "examples": [
+   [
+    "湖は、この道の向こうにあるはずです。",
+    "The lake should be beyond this road.",
+    ""
+   ],
+   [
+    "獏さんはもう着いたはずです。",
+    "Baku should have arrived already.",
+    ""
+   ],
+   [
+    "夜は、湖のそばは涼しいはずです。",
+    "It should be cool by the lake at night.",
+    ""
+   ],
+   [
+    "古い町まで、あと一日以上かかるはずです。",
+    "It should take more than one more day to reach the old town.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "湖はあるのはずです。",
+    "湖はあるはずです。",
+    "A verb goes straight before はず, with no の."
+   ],
+   [
+    "獏さんはもう着きますはずです。",
+    "獏さんはもう着いたはずです。",
+    "Use the plain form before はず."
+   ]
+  ]
+ },
+ "G136": {
+  "form": [
+   "verb (ば-form) + よかった(です)",
+   "verb (ない-form → なければ) + よかった(です)"
+  ],
+  "points": [
+   "It shows regret about the past: “I wish I had …; I should have …”.",
+   "For “I wish I hadn't”, use なければよかった.",
+   "Compare てよかった (G137): you are glad about what happened."
+  ],
+  "examples": [
+   [
+    "もっと早く来ればよかったです。",
+    "I wish I'd come earlier.",
+    ""
+   ],
+   [
+    "夢を食べすぎなければよかったです。",
+    "I wish I hadn't eaten so many dreams.",
+    ""
+   ],
+   [
+    "傘を持ってくればよかったです。",
+    "I should have brought an umbrella.",
+    ""
+   ],
+   [
+    "もっと勉強すればよかったです。",
+    "I should have studied more.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "もっと早く来たらよかったです。",
+    "もっと早く来ればよかったです。",
+    "This pattern uses the ば-form: 来れば."
+   ],
+   [
+    "夢を食べすぎないよかったです。",
+    "夢を食べすぎなければよかったです。",
+    "For “I wish I hadn't”, use なければよかった."
+   ]
+  ]
+ },
+ "G137": {
+  "form": [
+   "verb (て-form) + よかった(です)",
+   "verb (ない-form → なくて) + よかった(です)"
+  ],
+  "points": [
+   "You say you are glad about what happened: “I'm glad that …”.",
+   "For “glad that … didn't happen”, use なくてよかった.",
+   "Compare ばよかった (G136): regret about what you didn't do."
+  ],
+  "examples": [
+   [
+    "いったんさんに会えてよかったです。",
+    "I'm glad I got to meet Ittan.",
+    ""
+   ],
+   [
+    "雨が止んでよかったです。",
+    "I'm glad the rain stopped.",
+    ""
+   ],
+   [
+    "カサさんの茶屋に寄ってよかったです。",
+    "I'm glad we stopped by Kasa's teahouse.",
+    ""
+   ],
+   [
+    "けががなくてよかったです。",
+    "I'm glad nobody got hurt.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "いったんさんに会えばよかったです。",
+    "いったんさんに会えてよかったです。",
+    "ばよかった is regret. To be glad, use てよかった."
+   ],
+   [
+    "けががないでよかったです。",
+    "けががなくてよかったです。",
+    "For “glad that … didn't”, use なくてよかった."
+   ]
+  ]
  }
 }

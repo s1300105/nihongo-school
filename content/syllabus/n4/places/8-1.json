@@ -49,7 +49,7 @@
     ["baku", "はい。でも、おなかがおかしくて……。今朝は寝坊もしました。", "Yes. But my stomach feels strange… I overslept this morning, too."],
     ["you", "お茶を飲んだらどうですか。", "Why don't you have some tea?"],
     ["baku", "ありがとうございます。……でも、まだ眠れません。", "Thank you. … But I still can't sleep."],
-    ["kappa", "じゃ、僕たちの旅行の話をしたらどう？", "Then why don't we tell you about our trip?"]
+    ["kappa", "じゃ、私たちの旅行の話をしたらどう？", "Then why don't we tell you about our trip?"]
   ],
   "questions": [
     ["Why can't Baku sleep?", "Baku ate too many dreams", "The teahouse is noisy", "Baku drank too much tea"],

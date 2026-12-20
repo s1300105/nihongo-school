@@ -92,8 +92,8 @@
     {"title": "Helping Ittan", "lines": [
       ["今日、いったんさんの仕事を手伝いました。", "Today I helped with Ittan's work."],
       ["重い荷物を運びました。", "We carried a heavy package."],
-      ["途中で、いったんさんは[名前]を間違えました。", "住所", "住所の", "On the way, Ittan got the address wrong.", "Kappa writes next that the address had to be looked at, so what Ittan got wrong was the address."],
-      ["私が住所を見てあげました。", "I looked at the address for Ittan."]
+      ["途中で、いったんさんは[名前]を間違えました。", "住所", "住所の", "On the way, Ittan got the address wrong.", "Kappa writes next that our friend looked at the address and it was near the coast, so what Ittan got wrong was the address."],
+      ["友達が住所を見ました。海岸の近くでした。", "Our friend looked at the address. It was near the coast."]
     ]},
     {"title": "Looking for the house", "lines": [
       ["おじいさんの家を探しました。", "We looked for the old man's house."],
@@ -106,9 +106,9 @@
     "about": "Tanuki pops out from behind a fish stall, offering to carry things.",
     "lines": [
       ["tanuki", "こんにちは！荷物、重いでしょう。運んであげますよ。", "Hi! That luggage is heavy, right? I'll carry it for you."],
-      ["you", "ありがとう。いくらですか。", "Thank Tanuki and ask how much.", ["いくらですか。"], ["ありがとう。何時ですか。", "ありがとう。誰ですか。"]],
-      ["tanuki", "一つ百円です。", "It's 100 yen a package."],
-      ["you", "荷物は二つです。二百円ですね。", "Say there are two packages, so it's 200 yen.", ["二百円ですね。"], ["荷物は二つです。百円ですね。", "荷物は三つです。二百円ですね。"]],
+      ["you", "ありがとう。いくらですか。", "Thank Tanuki and ask how much.", ["ありがとうございます。いくらですか。"], ["ありがとう。何時ですか。", "ありがとう。誰ですか。"]],
+      ["tanuki", "一つ二百円です。", "It's 200 yen a package."],
+      ["you", "荷物は一つです。二百円ですね。", "Say there's one package, so it's 200 yen.", ["一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]],
       ["tanuki", "でも、友達ですから、百円でいいですよ。", "But we're friends, so 100 yen is fine."],
       ["you", "ありがとうございます。", "Thank Tanuki politely.", ["ありがとう、たぬきさん。"], ["いただきます。", "ごめんなさい。"]],
       ["tanuki", "じゃ、急ぎましょう！", "Right, let's hurry!"]

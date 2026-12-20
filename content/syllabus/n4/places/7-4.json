@@ -59,7 +59,7 @@
   ],
   "dialogue": [
     ["villager", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],
-    ["nekomata", "大丈夫。警察に電話する前に、もう一回部屋を見てください。", "It's all right. Before calling the police, look in your room one more time."],
+    ["nekomata", "大丈夫です。警察に電話する前に、もう一回部屋を見てください。", "It's all right. Before calling the police, look in your room one more time."],
     ["kappa", "あった！荷物の下にあったよ。", "Found it! It was under the luggage."],
     ["villager", "よかった。盗まれていませんでした。", "Thank goodness. It wasn't stolen after all."],
     ["nekomata", "かっぱさん、ありがとう。いい目だね。", "Thanks, Kappa. You've got sharp eyes."],

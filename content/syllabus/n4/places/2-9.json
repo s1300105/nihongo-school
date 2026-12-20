@@ -65,7 +65,7 @@
   ],
   "homework": [
     ["どこで鳥を見た[を]教えてください。", "か", "が", "Please tell me where you saw the bird.", "A question inside a sentence ends with か: どこで見たか."],
-    ["何が[あります]か、説明してください。", "あった", "あったの", "Please explain what happened.", "Inside the sentence, the question takes the plain form: 何があったか."],
+    ["何が[あります]か、説明してください。", "あった", "あったを", "Please explain what happened.", "Inside the sentence, the question takes the plain form: 何があったか."],
     ["みんなで[笑いに]ました。", "笑い", "笑って", "We all laughed.", "The ます form is the stem + ます: 笑います, 笑いました."],
     ["夕方の海は気持ち[を]いいです。", "が", "に", "The sea in the evening feels nice.", "気持ちがいい is a set phrase: it takes が."]
   ],
@@ -98,7 +98,7 @@
       ["karakasa", "どこで鏡を見つけたか、もう一度教えて。", "Tell me once more where you found the mirror."],
       ["you", "海岸で見つけました。", "Say you found it on the coast.", ["海岸です。"], ["林で見つけました。", "海岸で見つけません。"]],
       ["karakasa", "明日、その鏡を茶屋に置くよ。いい？", "Tomorrow I'll put that mirror in the teahouse. All right?"],
-      ["you", "いいですね。みんなで見ましょう。", "Say that's nice and suggest everyone looks at it.", ["いいですね。"], ["いいえ、見ません。", "いいですね。一人で見ましょう。"]],
+      ["you", "いいですね。みんなで見ましょう。", "Say that's nice and suggest everyone looks at it.", ["いいですね。じゃ、みんなで見ましょう。"], ["いいえ、見ません。", "いいですね。一人で見ましょう。"]],
       ["karakasa", "ありがとう。じゃ、おやすみなさい。", "Thanks. Good night, then."],
       ["you", "おやすみなさい。", "Say good night.", ["おやすみなさい、カサさん。"], ["おはようございます。", "いただきます。"]],
       ["karakasa", "おやすみなさい。", "Night."]

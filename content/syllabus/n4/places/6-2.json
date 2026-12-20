@@ -31,7 +31,7 @@
     ["試合を見に行きます。", "I'll go to see the match."],
     ["隣の町と試合をします。", "We'll have a match with the next town."],
     ["試合に勝ちました。", "We won the match."],
-    ["鬼さんは勝ちたいです。", "Oni wants to win."],
+    ["鬼さんは「勝ちたい」と言いました。", "Oni said they wanted to win."],
     ["一生懸命練習すれば、勝てます。", "If you practice hard, you can win."],
     ["試合に負けました。", "We lost the match."],
     ["負けても、大丈夫です。", "It's fine even if we lose."],
@@ -66,7 +66,7 @@
     ["人の前で話すのは[恥ずかしいな]です。", "恥ずかしい", "恥ずかしく", "Speaking in front of people is embarrassing.", "An い-adjective goes straight before です."]
   ],
   "translate": [
-    ["Oni wants to win.", "鬼さんは[負けたい]です。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい is want to lose."],
+    ["Oni said they wanted to win.", "鬼さんは「[負けたい]」と言いました。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい is want to lose."],
     ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命に", "The teacher wrote “as hard as I can”, so it is 一生懸命."],
     ["Tomorrow is the drum contest.", "明日は太鼓の[お祭り]です。", "試合", "試合な", "The teacher wrote “contest”, so it is 試合."],
     ["Oni is keen.", "鬼さんは[恥ずかしい]です。", "ねっしん", "ねっしんな", "The teacher wrote “keen”, so it is ねっしん."]

@@ -59,14 +59,14 @@
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],
     ["kappa", "将来の話？", "About the future?"],
-    ["zashiki", "うん。近所のお宅に移る計画は、やめることにしたよ。", "Yeah. I've decided to drop the plan of moving to the house next door."],
+    ["zashiki", "うん。近所のお宅に移る計画は、やめることにしたよ。", "Yeah. I've decided to drop the plan of moving to a house in the neighborhood."],
     ["you", "じゃ、この家に残りますか。", "So you'll stay in this house?"],
     ["zashiki", "うん。この家に残ることにした。家を見る仕事を続けるよ。", "Yeah. I decided to stay. I'll keep up my job of watching over the house."],
     ["kappa", "よかった！", "Great!"],
     ["you", "いい計画ですね。", "That's a good plan."]
   ],
   "questions": [
-    ["What plan did Warashi give up?", "Moving to the house next door", "Going to school", "Tidying up"],
+    ["What plan did Warashi give up?", "Moving to a house in the neighborhood", "Going to school", "Tidying up"],
     ["What did Warashi decide?", "To stay in this house", "To move to town", "To travel"],
     ["What will Warashi keep doing?", "Looking after the house", "Swimming", "Taking photos"]
   ],
@@ -85,7 +85,7 @@
   "essay": [
     {"title": "Warashi's decision", "lines": [
       ["今日、ワラシさんが私たちに相談しました。", "Today Warashi talked things over with us."],
-      ["ワラシさんは近所のお宅に移る計画を[続けました]。", "やめました", "やめるました", "Warashi gave up the plan of moving to the house next door.", "Warashi decided to stay, so the moving plan was dropped: やめました."],
+      ["ワラシさんは近所のお宅に移る計画を[続けました]。", "やめました", "やめるました", "Warashi gave up the plan of moving to a house in the neighborhood.", "Warashi decided to stay, so the moving plan was dropped: やめました."],
       ["この家に残ることにしました。", "Warashi decided to stay in this house."],
       ["私はうれしかったです。", "I was happy."]
     ]},

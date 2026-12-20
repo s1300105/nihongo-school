@@ -99,7 +99,7 @@
       ["karakasa", "海岸で何を見つけた？", "What did you find on the coast?"],
       ["you", "丸い鏡を見つけました。", "Say you found a round mirror.", ["鏡を見つけました。"], ["丸い石を見つけました。", "丸い鏡を拾いませんでした。"]],
       ["karakasa", "子どもたちは泳いだ？", "Did the children swim?"],
-      ["you", "はい。浅い所で泳ぎました。", "Say yes, they swam where it was shallow.", ["はい、泳ぎました。"], ["はい。深い所で泳ぎました。", "いいえ。浅い所で泳ぎました。"]],
+      ["you", "はい。浅い所で泳ぎました。", "Say yes, they swam where it was shallow.", ["浅い所で泳ぎました。"], ["はい。深い所で泳ぎました。", "いいえ。浅い所で泳ぎました。"]],
       ["karakasa", "よかった。じゃ、またね。", "Good. See you, then."],
       ["you", "はい、しつれいします。", "Say goodbye.", ["うん、またね。", "しつれいします。"], ["はい、もしもし。", "はい、おはようございます。"]],
       ["karakasa", "またね。", "Bye."]

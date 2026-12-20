@@ -96,15 +96,15 @@
    "A が Verb て-form ＋ くれる (A does something for me)"
   ],
   "points": [
-   "Someone does something for me (or my family or group): おじいさんが魚を釣ってくれました.",
+   "Someone does something for me (or my family or group): いったんさんが荷物を運んでくれました.",
    "The one who does it takes が.",
    "It shows you are thankful. Japanese often adds it where English just says “did”.",
    "For something I do for someone else, use 〜てあげる."
   ],
   "examples": [
    [
-    "おじいさんが魚を釣ってくれました。",
-    "The old man caught fish for us.",
+    "いったんさんが荷物を運んでくれました。",
+    "Ittan carried the luggage for us.",
     ""
    ],
    [
@@ -130,8 +130,8 @@
     "Someone did it for me, so it is 〜てくれる."
    ],
    [
-    "おじいさんに魚を釣ってくれました。",
-    "おじいさんが魚を釣ってくれました。",
+    "いったんさんに荷物を運んでくれました。",
+    "いったんさんが荷物を運んでくれました。",
     "With 〜てくれる, the one who does it takes が."
    ]
   ]
@@ -918,9 +918,9 @@
   ],
   "mistakes": [
    [
-    "棚に人形を飾ってあります。",
+    "棚を人形が飾ってあります。",
     "棚に人形が飾ってあります。",
-    "With 〜てあります, the thing takes が."
+    "The place where the thing is takes に: 棚に."
    ]
   ]
  },
@@ -1880,7 +1880,7 @@
   "points": [
    "It says what you want someone else to do.",
    "The person takes に: 鬼さんに打ってほしいです.",
-   "It can sound strong. To ask nicely, use 〜てください or 〜ていただけませんか."
+   "It can sound strong. To ask nicely, use 〜てください."
   ],
   "examples": [
    [
@@ -2606,7 +2606,7 @@
   "points": [
    "It shows regret about the past: “I wish I had …; I should have …”.",
    "For “I wish I hadn't”, use なければよかった.",
-   "Compare てよかった (G137): you are glad about what happened."
+   "It is about the past, so you can't change it now."
   ],
   "examples": [
    [
@@ -2632,9 +2632,9 @@
   ],
   "mistakes": [
    [
-    "もっと早く来たらよかったです。",
+    "もっと早く来るばよかったです。",
     "もっと早く来ればよかったです。",
-    "This pattern uses the ば-form: 来れば."
+    "The ば-form of 来る is 来れば."
    ],
    [
     "夢を食べすぎないよかったです。",

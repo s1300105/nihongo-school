@@ -49,7 +49,8 @@
     ["毎朝、水を飲むようにします。", "I'll make a point of drinking water every morning."]
   ],
   "dialogue": [
-    ["ningyo", "ここが島でいちばん高い所だよ。毎朝、ここまで歩くのが習慣なんだ。", "This is the highest spot on the island. Walking up here every morning is my habit."],
+    ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],
+    ["ningyo", "私も毎日歩くようにするよ。", "I'll make a point of walking every day too."],
     ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many tangerines and put on a little weight."],
     ["you", "じゃ、かっぱさんも毎日歩くようにしましょう。", "Then you should make a point of walking every day too, Kappa."],
     ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many tangerines too."],
@@ -57,7 +58,7 @@
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
   "questions": [
-    ["What is Ningyo's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
+    ["What is the island people's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
     ["What happened to Kappa?", "He put on a little weight", "He lost weight", "He got sick"],
     ["What will Kappa try not to do?", "Eat too many tangerines", "Walk", "Swim"]
   ],
@@ -76,7 +77,7 @@
   "essay": [
     {"title": "The hilltop", "lines": [
       ["今日、島でいちばん高い所に行きました。", "Today we went to the highest spot on the island."],
-      ["毎朝ここまで歩くのは、人魚さんの[科学]です。", "習慣", "習慣な", "Walking up here every morning is Ningyo's habit.", "Ningyo said it is a habit: 習慣."],
+      ["毎朝ここまで歩くのは、島の人の[科学]です。", "習慣", "習慣な", "Walking up here every morning is the island people's habit.", "Ningyo said it is an island habit: 習慣."],
       ["景色がとてもよかったです。", "The view was very good."]
     ]},
     {"title": "Too many tangerines", "lines": [

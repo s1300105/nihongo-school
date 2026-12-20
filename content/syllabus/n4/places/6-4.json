@@ -14,7 +14,7 @@
   },
   "sentences": [
     ["小さい魚を捕まえました。", "I caught a little fish."],
-    ["かっぱさんは魚を三つ捕まえました。", "Kappa caught three fish."],
+    ["かっぱさんは魚をたくさん捕まえました。", "Kappa caught a lot of fish."],
     ["虫を捕まえるのは難しいです。", "Catching bugs is hard."],
     ["猫を捕まえてください。", "Please catch the cat."],
     ["魚に触りました。", "I touched the fish."],
@@ -45,17 +45,18 @@
     ["子どもに静かにしなさいと言いました。", "I told the child to be quiet."]
   ],
   "dialogue": [
-    ["shop", "さあ、競争だよ。一番たくさん捕まえた人に、おもちゃをあげるよ。", "Okay, it's a contest. The one who catches the most gets a toy."],
+    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a contest. The one who catches the most gets a toy."],
     ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
-    ["shop", "手で触ってはだめ。この道具を使いなさい。", "No touching with your hands. Use this tool."],
+    ["shop", "手で触ってはだめですよ。この道具を使ってください。", "No touching with your hands, please. Use this tool."],
+    ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],
     ["you", "ゆっくり捕まえましょう。", "Let's catch them slowly."],
-    ["kappa", "三つ捕まえた！", "I caught three!"],
-    ["shop", "すごいね。はい、おもちゃの太鼓だよ。", "Amazing. Here, a toy drum."]
+    ["kappa", "たくさん捕まえた！", "I caught a lot!"],
+    ["shop", "すごいですね。一番たくさんです。はい、おもちゃの太鼓ですよ。", "Amazing. That's the most. Here, a toy drum."]
   ],
   "questions": [
     ["What does the winner get?", "A toy", "A fish", "Money"],
     ["What does the shop owner tell Kappa?", "Use the tool, not hands", "Go home", "Be quiet"],
-    ["How many fish does Kappa catch?", "Three", "One", "Five"]
+    ["Who caught the most fish?", "Kappa", "Tanuki", "The shop owner"]
   ],
   "homework": [
     ["ゆっくり[捕まえるなさい]。", "捕まえなさい", "捕まえてなさい", "Catch them slowly.", "Use the verb stem before なさい: 捕まえなさい."],
@@ -72,8 +73,8 @@
   "essay": [
     {"title": "The fish stall", "lines": [
       ["お祭りで、小さい魚を捕まえる競争をしました。", "At the festival, we had a contest catching little fish."],
-      ["店の人は「手で触ってはだめ。道具を[使うなさい]」と言いました。", "使いなさい", "使ってなさい", "The shop owner said, “No touching with your hands. Use the tool.”", "Use the verb stem before なさい: 使いなさい."],
-      ["私は三つ捕まえました。", "I caught three."]
+      ["店の人は子どもたちに「道具を[使うなさい]」と言いました。", "使いなさい", "使ってなさい", "The shop owner told the kids, “Use the tool.”", "Use the verb stem before なさい: 使いなさい."],
+      ["私は魚をたくさん捕まえました。", "I caught a lot of fish."]
     ]},
     {"title": "My prize", "lines": [
       ["一番たくさん捕まえましたから、[魚]をもらいました。", "おもちゃ", "おもちゃな", "I caught the most, so I got a toy.", "The prize for the most fish was a toy: おもちゃ."],
@@ -86,8 +87,8 @@
     "about": "Tanuki is at the next stall, wearing a festival mask.",
     "lines": [
       ["tanuki", "こんばんは！何を捕まえましたか。", "Good evening! What did you catch?"],
-      ["you", "小さい魚を三つ捕まえました。", "Say you caught three little fish.", ["三つ捕まえました。"], ["小さい魚を三つ触りました。", "大きい魚を一つ捕まえました。"]],
-      ["tanuki", "すごい！私は一つも捕まえられませんでした。", "Amazing! I couldn't catch a single one."],
+      ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["たくさん捕まえました。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
+      ["tanuki", "すごい！私は捕まえられませんでした。", "Amazing! I couldn't catch any."],
       ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえてください。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
       ["tanuki", "じゃ、もう一度やってみます。ありがとう！", "Then I'll try once more. Thanks!"],
       ["you", "一生懸命やってください。", "Tell Tanuki to do their best.", ["一生懸命捕まえてください。"], ["いただきます。", "ごめんなさい。"]],

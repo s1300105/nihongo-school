@@ -10,8 +10,8 @@
   },
   "grammar": {
     "G119": {
-      "explain": "Verb て-form + くれる: someone does something for me (or my group). The one who does it takes が: おじいさんが魚を釣ってくれました (the old man caught fish for us). Compare 〜てあげる, which is for someone else. It also shows you are thankful.",
-      "examples": [["おじいさんが魚を釣ってくれました。", "The old man caught fish for us."], ["友達が写真を撮ってくれた。", "My friend took a photo for me."]]
+      "explain": "Verb て-form + くれる: someone does something for me (or my group). The one who does it takes が: いったんさんが荷物を運んでくれました (Ittan carried the luggage for us). Compare 〜てあげる, which is for someone else. It also shows you are thankful.",
+      "examples": [["いったんさんが荷物を運んでくれました。", "Ittan carried the luggage for us."], ["友達が写真を撮ってくれた。", "My friend took a photo for me."]]
     }
   },
   "sentences": [
@@ -44,7 +44,7 @@
     ["魚を味噌に漬けました。", "I soaked the fish in miso."],
     ["おじいさんは毎年、野菜を漬けます。", "The old man pickles vegetables every year."],
     ["昨日漬けた野菜を食べました。", "I ate the vegetables I pickled yesterday."],
-    ["おじいさんが魚を釣ってくれました。", "The old man caught fish for us."],
+    ["いったんさんが荷物を運んでくれました。", "Ittan carried the luggage for us."],
     ["友達が写真を撮ってくれた。", "My friend took a photo for me."],
     ["かっぱさんが荷物を運んでくれました。", "Kappa carried the luggage for me."],
     ["お母さんが料理を作ってくれました。", "My mother cooked for me."],
@@ -57,7 +57,7 @@
     ["ittan", "すみません！間違えました。", "I'm so sorry! I made a mistake."],
     ["ojiisan", "いいよ。今朝、魚を釣ったから、どうぞ。", "That's all right. I caught fish this morning, so have some."],
     ["you", "ありがとうございます。いただきます。", "Thank you. We'll gladly take them."],
-    ["ittan", "おじいさんが魚を釣ってくれたね。", "The old man caught fish for us, didn't he?"]
+    ["ittan", "おじいさんが魚をくれたね。", "The old man gave us fish, didn't he?"]
   ],
   "questions": [
     ["What was really in the package?", "A big bag", "Rice and miso", "Fish"],
@@ -68,7 +68,7 @@
     ["先生が私に本を[いただきました]。", "くださいました", "差し上げました", "The teacher gave me a book.", "The teacher is the giver (が) and gives to me, so use くださる, the polite くれる."],
     ["おじいさんが魚を[釣りて]くれました。", "釣って", "釣んで", "The old man caught fish for us.", "釣る is an う-verb ending in る, so its て-form is 釣って."],
     ["魚を味噌[を]漬けました。", "に", "が", "I soaked the fish in miso.", "What you soak something in takes に: 味噌に漬ける."],
-    ["友達が写真を撮って[あげた]。", "くれた", "もらった", "My friend took a photo for me.", "Someone did it for me, so it is 〜てくれた."]
+    ["友達が写真を撮って[あげた]。", "くれた", "くれった", "My friend took a photo for me.", "Someone did it for me, so it is 〜てくれた."]
   ],
   "translate": [
     ["Kappa carried the luggage for me.", "かっぱさんが荷物を[買って]くれました。", "運んで", "運びて", "The teacher wrote “carried”, so it is 運んで; 買って is bought."],
@@ -79,8 +79,8 @@
   "essay": [
     {"title": "The wrong package", "lines": [
       ["今朝、おじいさんの家に荷物を届けました。", "This morning we delivered a package to the old man's house."],
-      ["でも、それはおじいさんの荷物じゃありませんでした。", "But it wasn't the old man's package."],
-      ["中には米と味噌が[ありました]。", "ありませんでした", "ありませんか", "There was no rice or miso in it.", "Kappa wrote that it wasn't the old man's package, so his rice and miso were not in it."],
+      ["でも、それは大きいかばんでした。", "But it was a big bag."],
+      ["米と味噌は[ありました]。", "ありませんでした", "ありませんか", "There was no rice or miso.", "Kappa wrote that the package was a big bag, so there was no rice or miso: ありませんでした."],
       ["おじいさんは魚をくださいました。", "The old man gave us fish."]
     ]},
     {"title": "Miso pickles", "lines": [

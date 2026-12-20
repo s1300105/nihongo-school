@@ -61,13 +61,13 @@
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],
     ["ningyo", "すごいね！小学校のみんなが泳げるようになったね。", "That's great! Everyone at the elementary school can swim now."],
     ["you", "人魚さんも、字が読めるようになりましたね。", "You can read characters now too, Ningyo."],
-    ["ningyo", "うん。高校生の先輩が教えてくれたんだ。漫画も読めるようになったよ。", "Yeah. A high school senior taught me. I can read manga now too."],
+    ["ningyo", "うん。高校生の先輩が教えてくれたんだ。漫画も読めるようになったよ。", "Yeah. An older student in high school taught me. I can read manga now too."],
     ["kappa", "私は漫画が大好き！", "I love manga!"],
     ["kid", "僕も！かっぱさん、一緒に読もう。", "Me too! Kappa, let's read together."]
   ],
   "questions": [
     ["What can the children do now?", "Swim", "Read manga", "Walk on the slope"],
-    ["Who taught Ningyo to read?", "A high school senior", "The principal", "Kappa"],
+    ["Who taught Ningyo to read?", "An older student in high school", "The principal", "Kappa"],
     ["What can Ningyo read now?", "Manga", "Maps only", "Nothing yet"]
   ],
   "homework": [
@@ -89,7 +89,7 @@
       ["子どもたちは泳げる[ようにし]ました。", "ようになり", "ようにしり", "The children came to be able to swim.", "For a change over time, use 〜ようになりました."]
     ]},
     {"title": "Manga", "lines": [
-      ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from a high school senior."],
+      ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],
       ["今は漫画も[読む]ようになりました。", "読める", "読まれる", "Now Ningyo can read manga too.", "For “can read”, use the potential form: 読める."],
       ["私も漫画が大好きです。", "I love manga too."]
     ]}

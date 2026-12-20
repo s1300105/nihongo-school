@@ -47,8 +47,8 @@
   "dialogue": [
     ["clerk", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],
     ["nekomata", "すみません。予約の紙が複雑で、私が間違えてしまいました。", "I'm so sorry. The booking sheet is complicated, and I went and made a mistake."],
-    ["clerk", "そうですか……。仕事で来たのに、困りました。", "I see… I came here for work, so this is a problem."],
-    ["kappa", "僕たちの部屋を使ってください。僕たちは外で寝てもいいよ。", "Please use our room. We don't mind sleeping outside."],
+    ["clerk", "そうですか……。仕事で来たのに、寝る所がありませんか。", "I see… I came here for work, but there's nowhere to sleep?"],
+    ["kappa", "私たちの部屋を使ってください。私たちは外で寝てもいいよ。", "Please use our room. We don't mind sleeping outside."],
     ["you", "今夜は暑いので、外でも大丈夫です。", "It's hot tonight, so outside is fine."],
     ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thank you. Then I'll put futons out for you."]
   ],

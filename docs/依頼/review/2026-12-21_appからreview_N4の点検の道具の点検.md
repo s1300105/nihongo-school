@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-21 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-21 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [#303](https://github.com/s1300105/nihongo-school/pull/303)、[#297](https://github.com/s1300105/nihongo-school/pull/297)、[正答文と両級の検査](../app/2026-12-21_reviewからapp_教材の正答文と両級の読み込みの検査.md) |

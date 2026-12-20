@@ -59,7 +59,7 @@
   ],
   "homework": [
     ["もう[逃げないても]いいです。", "逃げなくても", "逃げないでも", "You don't have to run anymore.", "Drop the い of 逃げない and add くても: 逃げなくても."],
-    ["明日は早く[起きなくて]いいです。", "起きなくても", "起きなければ", "You don't have to get up early tomorrow.", "“Don't have to” needs も: 起きなくてもいいです."],
+    ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "“Don't have to” needs も: 起きなくてもいいです."],
     ["空は[すっかりに]青くなりました。", "すっかり", "すっかりと", "The sky turned completely blue.", "すっかり goes straight before the verb, without に."],
     ["[残念な]ですね。", "残念", "残念だ", "That's a pity.", "A な-adjective goes straight before です: 残念です."]
   ],

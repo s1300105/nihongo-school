@@ -81,7 +81,7 @@
     ["このごろ[に]、毎日暑いです。", "", "で", "It's hot every day these days.", "このごろ (these days) needs no particle."]
   ],
   "translate": [
-    ["I hear it'll rain tomorrow.", "明日は雨が[ふりそう]です。", "ふる", "ふって", "The teacher wrote “I hear”, news, so it is the plain form: ふるそうです. ふりそう means it looks like rain."],
+    ["I hear it'll rain tomorrow.", "明日は雨が[ふり]そうです。", "ふる", "ふって", "The teacher wrote “I hear”, news, so it is the plain form: ふるそうです. ふりそう means it looks like rain."],
     ["That's a lie.", "それは[本当]です。", "嘘", "嘘な", "The teacher wrote “a lie”, so it is 嘘; 本当 is true."],
     ["It's quite big, isn't it?", "[少し]大きいですね。", "ずいぶん", "ずいぶんの", "The teacher wrote “quite”, so it is ずいぶん; 少し is a little."],
     ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました is was in trouble."]
@@ -108,10 +108,10 @@
       ["you", "もしもし、こんにちは。", "Answer the phone and say hello.", ["こんにちは。", "もしもし。"], ["おやすみなさい。", "しつれいします。"]],
       ["karakasa", "茶屋のケーキはどうでしたか。", "How was the cake at the teahouse?"],
       ["you", "甘くて、おいしかったです。", "Say it was sweet and delicious.", ["おいしかったです。"], ["苦くて、まずかったです。", "甘くて、おいしいです。"]],
-      ["karakasa", "大きい鳥の話を、かっぱさんに伝えましたか。", "Did you pass on the big bird story to Kappa?"],
-      ["you", "はい。かっぱさんはびっくりしました。", "Say yes, and Kappa was startled.", ["はい、伝えました。"], ["いいえ。かっぱさんはびっくりしました。", "はい。かっぱさんは寝ました。"]],
+      ["karakasa", "大きい鳥の話を聞いて、かっぱさんはどうでしたか。", "How did Kappa take the big bird story?"],
+      ["you", "かっぱさんはびっくりしました。", "Say Kappa was startled.", ["びっくりしました。"], ["かっぱさんはびっくりしませんでした。", "かっぱさんは寝ました。"]],
       ["karakasa", "その鳥は、松の木のところにいるそうですよ。", "They say the bird is by the pine trees."],
-      ["you", "じゃ、明日、見に行きます。", "Say you'll go and see it tomorrow.", ["明日、見に行きます。"], ["じゃ、昨日、見に行きました。", "じゃ、明日、見に来ません。"]],
+      ["you", "じゃ、あとで見に行きます。", "Say you'll go and see it later.", ["あとで見に行きます。"], ["じゃ、昨日、見に行きました。", "じゃ、あとで見に来ません。"]],
       ["karakasa", "はい。では、また。", "All right. Until next time."],
       ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、もしもし。", "はい、こんばんは。"]],
       ["karakasa", "しつれいします。", "Goodbye."]

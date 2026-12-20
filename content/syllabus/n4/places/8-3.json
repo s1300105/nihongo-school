@@ -61,7 +61,7 @@
     ["What does Baku love?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
   ],
   "homework": [
-    ["もっと早く[来たらよかった]です。", "来ればよかった", "来るよかった", "I wish I'd come earlier.", "For regret, use the ば-form + よかった: 来ればよかった."],
+    ["もっと早く[来るばよかった]です。", "来ればよかった", "来るよかった", "I wish I'd come earlier.", "For regret, use the ば-form + よかった: 来ればよかった."],
     ["傘を持って[くるばよかった]です。", "くればよかった", "きてよかった", "I should have brought an umbrella.", "The ば-form of くる is くれば: 持ってくればよかった."],
     ["夢を[食べすぎればよかった]です。", "食べすぎなければよかった", "食べすぎないよかった", "I wish I hadn't eaten so many dreams.", "For “I wish I hadn't”, use なければよかった."],
     ["試験[に]受けました。", "を", "が", "I took an exam.", "The exam you take takes を: 試験を受けます."]
@@ -75,7 +75,7 @@
   "essay": [
     {"title": "The tall grass", "lines": [
       ["六時を過ぎて、空が赤くなりました。", "It was past six, and the sky turned red."],
-      ["私は、もっと早く[来たらよかった]と思いました。", "来ればよかった", "来るよかった", "I thought I should have come earlier.", "For regret, use the ば-form + よかった."],
+      ["私は、もっと早く[来るばよかった]と思いました。", "来ればよかった", "来るよかった", "I thought I should have come earlier.", "For regret, use the ば-form + よかった."],
       ["草がとてもきれいでした。", "The tall grass was very pretty."]
     ]},
     {"title": "Baku's research", "lines": [

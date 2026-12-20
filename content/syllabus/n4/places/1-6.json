@@ -76,7 +76,7 @@
     ["clerk", "船の人は今、会議で留守です。でも、船から返事が来ました。", "The man from the ship is out at a meeting now. But a reply came from the ship."],
     ["clerk", "そのかばんは船の人のかばんです。船には米と味噌の箱があります。", "That bag belongs to the man from the ship. And there's a box of rice and miso on the ship."],
     ["you", "じゃ、私たちが船にかばんを届けます。", "Then we'll take the bag to the ship."],
-    ["ittan", "受付の人に連絡してもらって、よかった。", "Good thing we had the clerk get in touch."]
+    ["ittan", "受付の人に連絡してもらった。よかった。", "Good thing we had the clerk get in touch."]
   ],
   "questions": [
     ["Who gets in touch with the ship?", "The clerk at the front desk", "Ittan", "The old man"],

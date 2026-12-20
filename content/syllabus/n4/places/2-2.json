@@ -93,7 +93,7 @@
     {"title": "The smell of the sea", "lines": [
       ["海岸は海のにおいがします。", "The coast smells of the sea."],
       ["私は海のにおいが大好きです。", "I love the smell of the sea."],
-      ["でも、カサさんは海のにおいが[大好き]です。", "好きじゃありません", "好きじゃ", "But Kasa doesn't like the smell of the sea.", "でも shows Kasa is not like Kappa, and Kasa calls it a bad smell next, so it is 好きじゃありません."],
+      ["でも、カサさんは海のにおいが[大好きです]。", "好きじゃありません", "好きじゃ", "But Kasa doesn't like the smell of the sea.", "でも shows Kasa is not like Kappa, and Kasa calls it a bad smell next, so it is 好きじゃありません."],
       ["カサさんは「いやなにおい」と言います。", "Kasa calls it a bad smell."]
     ]}
   ]

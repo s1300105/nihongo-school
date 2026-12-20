@@ -13,7 +13,7 @@
   },
   "grammar": {
     "G117": {
-      "explain": "あげる: someone gives to someone else (not to me). くれる: someone gives to me or my family. もらう: someone gets something; the giver takes に or から. The same gift three ways: 私は友達にペンをあげました / 友達が私にペンをくれました / 私は友達にペンをもらいました.",
+      "explain": "あげる: someone gives to someone else (not to me). くれる: someone gives to me or my family. もらう: someone gets something; the giver takes に or から. The same gift seen two ways: 友達が私にペンをくれました / 私は友達にペンをもらいました. For my giving, use あげる: 私は友達に本をあげました.",
       "examples": [["友達が私にペンをくれました。", "My friend gave me a pen."], ["私は友達にペンをもらいました。", "I got a pen from my friend."]],
       "lesson": 1
     }
@@ -73,7 +73,7 @@
     ["What does Ittan give Kappa?", "Green tea", "A present box", "A letter"]
   ],
   "homework": [
-    ["いったんさんが私にお茶を[あげました]。", "くれました", "もらいました", "Ittan gave me some green tea.", "When someone gives something to you, use くれる: いったんさんが私にくれました."],
+    ["いったんさんが私にお茶を[あげました]。", "くれました", "くれるました", "Ittan gave me some green tea.", "When someone gives something to you, use くれる: いったんさんが私にくれました."],
     ["私は友達[を]手紙をもらいました。", "に", "が", "I got a letter from my friend.", "The person you get something from takes に (or から): 友達にもらう."],
     ["これは先生[で]贈り物です。", "への", "が", "This is a gift for the teacher.", "A gift for someone is への: 先生への贈り物."],
     ["国の家族[を]写真を送りました。", "に", "で", "I sent photos to my family back home.", "The person you send something to takes に: 家族に送る."]

@@ -22,7 +22,7 @@
     ["電車の中で騒いではいけません。", "You mustn't be noisy on the train."],
     ["お祭りでみんなが騒ぎます。", "Everyone makes merry at the festival."],
     ["お母さんが子どもを叱りました。", "The mother scolded the child."],
-    ["先生に叱られました。", "I was scolded by the teacher."],
+    ["先生は、大きい声で叱りました。", "The teacher scolded in a loud voice."],
     ["鬼さんは子どもを叱りませんでした。", "Oni didn't scold the child."],
     ["先生が怒りました。", "The teacher got angry."],
     ["鬼さんは怒りませんでした。", "Oni didn't get angry."],
@@ -43,13 +43,13 @@
     ["かっぱさんに荷物を運ばせました。", "I had Kappa carry the luggage."],
     ["犬を連れて、お祭りの会場を歩きました。", "I walked around the festival venue with the dog."],
     ["子どもたちは騒ぎながら、会場に集まりました。", "The children gathered at the venue, making noise."],
-    ["大きい子は先生に叱られました。", "The big kid was scolded by the teacher."],
+    ["先生は、大きい子を叱りました。", "The teacher scolded the big kid."],
     ["子どもは太鼓を打って、もう泣きませんでした。", "The child played the drum and stopped crying."]
   ],
   "dialogue": [
     ["kid", "大きい子が僕をいじめたんだ……。", "A big kid picked on me…"],
     ["kappa", "大丈夫だよ。もう泣かなくてもいいよ。", "It's all right. You don't have to cry anymore."],
-    ["oni", "その子は、お母さんに叱られていたよ。", "That kid was getting scolded by their mother."],
+    ["oni", "お母さんがその子を叱っていたよ。", "That kid's mother was scolding them."],
     ["you", "鬼さん、この子に太鼓を打たせてもいいですか。", "Oni, may we let this child play the drum?"],
     ["oni", "いいよ。打ってみて。", "Sure. Give it a try."],
     ["kid", "楽しい！もう泣かないよ。", "This is fun! I won't cry anymore."]

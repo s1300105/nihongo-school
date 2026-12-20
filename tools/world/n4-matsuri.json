@@ -1,0 +1,509 @@
+{
+  "region": "n4",
+  "town": "matsuri",
+  "title": {
+    "name": "Summer Festival",
+    "number": 6,
+    "of": 8
+  },
+  "dress": "matsuri_town",
+  "size": [
+    144,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -72,
+      -16
+    ],
+    [
+      72,
+      -15
+    ],
+    [
+      -72,
+      0
+    ],
+    [
+      72,
+      1
+    ]
+  ],
+  "river_w": 2.35,
+  "river": [
+    [
+      -78,
+      -16
+    ],
+    [
+      -22,
+      -16
+    ],
+    [
+      6,
+      -14
+    ],
+    [
+      17,
+      -8
+    ],
+    [
+      26,
+      -8
+    ],
+    [
+      36,
+      -13
+    ],
+    [
+      78,
+      -15
+    ]
+  ],
+  "road": [
+    [
+      -54,
+      0
+    ],
+    [
+      -44,
+      0
+    ],
+    [
+      -33,
+      1
+    ],
+    [
+      -23,
+      2
+    ],
+    [
+      -12,
+      3
+    ],
+    [
+      -6,
+      4
+    ],
+    [
+      -2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      20,
+      -2
+    ],
+    [
+      25,
+      -2
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      37,
+      3
+    ],
+    [
+      43,
+      3
+    ],
+    [
+      54,
+      1
+    ]
+  ],
+  "towns": [
+    {
+      "id": "castle",
+      "name": "Castle Gate",
+      "at": [
+        -33,
+        1
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "bon",
+      "name": "Bon Dance",
+      "at": [
+        -2,
+        5
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "canal",
+      "name": "Canal Walk",
+      "at": [
+        30,
+        0
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "name": "The castle gate",
+      "town": "castle",
+      "at": [
+        -44,
+        0
+      ]
+    },
+    {
+      "name": "The drum tower",
+      "town": "castle",
+      "at": [
+        -33,
+        1
+      ]
+    },
+    {
+      "name": "The float street",
+      "town": "castle",
+      "at": [
+        -23,
+        2
+      ]
+    },
+    {
+      "name": "The goldfish stall",
+      "town": "bon",
+      "at": [
+        -12,
+        3
+      ]
+    },
+    {
+      "name": "The bon dance ring",
+      "town": "bon",
+      "at": [
+        -2,
+        5
+      ]
+    },
+    {
+      "name": "The fan shop",
+      "town": "bon",
+      "at": [
+        9,
+        2
+      ]
+    },
+    {
+      "name": "The canal",
+      "town": "canal",
+      "at": [
+        20,
+        -2
+      ]
+    },
+    {
+      "name": "The food stalls",
+      "town": "canal",
+      "at": [
+        30,
+        0
+      ]
+    },
+    {
+      "name": "Festival night",
+      "town": "canal",
+      "at": [
+        43,
+        3
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Post Town",
+    "next": "Post Town",
+    "at": [
+      53,
+      1
+    ]
+  },
+  "mood": {
+    "sky": "#24305e",
+    "fog": "#2c3566",
+    "fogNear": 50,
+    "fogFar": 150,
+    "sun": "#a7b6ff",
+    "sunIntensity": 1.28,
+    "hemiSky": "#8394d8",
+    "hemiGround": "#6a5650",
+    "hemiIntensity": 1.42,
+    "exposure": 1.33,
+    "tint": [
+      1.03,
+      0.97,
+      1.03
+    ],
+    "saturation": 1.18,
+    "bloom": 0.42,
+    "night": 1
+  },
+  "zones": [
+    {
+      "id": "castle",
+      "at": [
+        -45,
+        0
+      ],
+      "r": 30,
+      "ground": [
+        "#739373",
+        "#99aba2"
+      ],
+      "road": "#e9c594",
+      "bare": true,
+      "mood": {
+        "sky": "#ffa27b",
+        "fog": "#f7b4a2",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#ffca91",
+        "sunIntensity": 1.75,
+        "hemiSky": "#ffe6d3",
+        "hemiGround": "#6a5650",
+        "hemiIntensity": 1.4,
+        "exposure": 1.13,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.18,
+        "bloom": 0.27,
+        "night": 0.12
+      }
+    },
+    {
+      "id": "parade",
+      "at": [
+        -23,
+        0
+      ],
+      "r": 23,
+      "ground": [
+        "#739373",
+        "#99aba2"
+      ],
+      "road": "#e9c594",
+      "bare": true,
+      "mood": {
+        "sky": "#aa80b3",
+        "fog": "#a68fbb",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#ffc5a4",
+        "sunIntensity": 1.28,
+        "hemiSky": "#c3b6f6",
+        "hemiGround": "#6a5650",
+        "hemiIntensity": 1.42,
+        "exposure": 1.33,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.18,
+        "bloom": 0.44,
+        "night": 0.55
+      }
+    },
+    {
+      "id": "bon",
+      "at": [
+        -2,
+        0
+      ],
+      "r": 21,
+      "ground": [
+        "#739373",
+        "#99aba2"
+      ],
+      "road": "#e9c594",
+      "bare": true,
+      "mood": {
+        "sky": "#24305e",
+        "fog": "#2c3566",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#a7b6ff",
+        "sunIntensity": 1.28,
+        "hemiSky": "#8394d8",
+        "hemiGround": "#6a5650",
+        "hemiIntensity": 1.42,
+        "exposure": 1.33,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.18,
+        "bloom": 0.42,
+        "night": 1
+      }
+    },
+    {
+      "id": "canal",
+      "at": [
+        20,
+        0
+      ],
+      "r": 23,
+      "ground": [
+        "#739373",
+        "#99aba2"
+      ],
+      "road": "#e9c594",
+      "bare": true,
+      "mood": {
+        "sky": "#24305e",
+        "fog": "#2c3566",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#a7b6ff",
+        "sunIntensity": 1.28,
+        "hemiSky": "#8394d8",
+        "hemiGround": "#6a5650",
+        "hemiIntensity": 1.42,
+        "exposure": 1.33,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.18,
+        "bloom": 0.42,
+        "night": 1
+      }
+    },
+    {
+      "id": "eve",
+      "at": [
+        43,
+        0
+      ],
+      "r": 24,
+      "ground": [
+        "#739373",
+        "#99aba2"
+      ],
+      "road": "#e9c594",
+      "bare": true,
+      "mood": {
+        "sky": "#24305e",
+        "fog": "#2c3566",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#a7b6ff",
+        "sunIntensity": 1.28,
+        "hemiSky": "#8394d8",
+        "hemiGround": "#6a5650",
+        "hemiIntensity": 1.42,
+        "exposure": 1.33,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.18,
+        "bloom": 0.42,
+        "night": 1
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -19,
+      40,
+      14
+    ],
+    "shadowSoft": 6,
+    "skyTop": "#453e79",
+    "env": [
+      "#584c85",
+      "#b1a0ad",
+      "#746d78"
+    ],
+    "land": {
+      "field": "#8eb76c",
+      "hills": [
+        "#538b66",
+        "#467956"
+      ],
+      "woods": [
+        "#287258",
+        "#4d8f63"
+      ],
+      "forest": "#426c61",
+      "rock": "#818c90"
+    },
+    "clouds": {
+      "n": 10,
+      "color": "#fbfeff",
+      "y": 44,
+      "glow": 0.24
+    },
+    "wind": 0.42,
+    "wet": 0,
+    "contrast": 1.02,
+    "vignette": 0.19,
+    "haze": 0.1,
+    "air": []
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

@@ -45,7 +45,11 @@
     ["台風が来るなら、船は出ません。", "If a typhoon is coming, the boats won't go out."],
     ["両方は無理なら、一つでいいです。", "If both is too much, one is fine."],
     ["高い所に逃げるなら、灯台がいいです。", "If we're running to high ground, the lighthouse is good."],
-    ["都合が悪いなら、別の時間でもいいですよ。", "If it's bad for you, another time is fine."]
+    ["都合が悪いなら、別の時間でもいいですよ。", "If it's bad for you, another time is fine."],
+    ["パンの代わりにご飯を食べます。", "I eat rice instead of bread."],
+    ["夜おそく出かけてはだめです。", "You mustn't go out late at night."],
+    ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
+    ["お茶または水はいかがですか。", "Would you like tea or water?"]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],

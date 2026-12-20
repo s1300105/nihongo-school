@@ -46,7 +46,13 @@
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
     ["みんなで力を出せば、早く終わります。", "If we all put our strength in, we'll finish quickly."],
     ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
-    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."]
+    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."],
+    ["川に石を投げました。", "I threw a stone into the river."],
+    ["かっぱさんは手で机を打ちました。", "Kappa hit the desk with a hand."],
+    ["頭を下げました。", "I bowed my head."],
+    ["夜になって、熱が下がりました。", "At night, the fever went down."],
+    ["クラスの女の子の割合は半分です。", "Half of the class are girls."],
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
   ],
   "dialogue": [
     ["amabie", "風が強くなったね。ここの物を片付けよう。", "The wind has picked up. Let's tidy away the things here."],

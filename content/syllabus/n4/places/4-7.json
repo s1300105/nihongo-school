@@ -44,7 +44,9 @@
     ["夜になっても、灯台の電灯は付いています。", "Even when night comes, the lighthouse lamp is on."],
     ["高くても、大事な物は買います。", "Even if it's expensive, I'll buy what's important."],
     ["決して一人で海に行きません。", "I never go to the sea alone."],
-    ["きっとみんな元気です。", "I'm sure everyone is well."]
+    ["きっとみんな元気です。", "I'm sure everyone is well."],
+    ["毎日必ず歯をみがきます。", "I always brush my teeth every day."],
+    ["日曜日に教会へ行きます。", "I go to church on Sundays."]
   ],
   "dialogue": [
     ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],

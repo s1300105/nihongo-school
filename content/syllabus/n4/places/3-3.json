@@ -47,7 +47,8 @@
     ["ごみが多いですね。", "There's a lot of trash."],
     ["ごみを外に出しました。", "I took the trash outside."],
     ["時計が壊れました。でも、私は時計を壊しませんでした。", "The clock broke. But I didn't break it."],
-    ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."]
+    ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],
+    ["公園でごみを拾いました。", "I picked up rubbish in the park."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],

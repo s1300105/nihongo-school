@@ -56,7 +56,11 @@
     ["子どものとき、この庭でよく遊びました。", "When I was a child, I often played in this garden."],
     ["おなかが空いたとき、お菓子を食べます。", "When I'm hungry, I eat sweets."],
     ["寒いとき、湯を飲みます。", "When it's cold, I drink hot water."],
-    ["暇なとき、花を育てます。", "When I'm free, I grow flowers."]
+    ["暇なとき、花を育てます。", "When I'm free, I grow flowers."],
+    ["台所で湯が沸きました。", "The water boiled in the kitchen."],
+    ["春に花を植えましょう。", "Let's plant flowers in spring."],
+    ["九時に勉強を始めました。", "I started studying at 9:00."],
+    ["水道の水は冷たいです。", "The tap water is cold."]
   ],
   "dialogue": [
     ["zashiki", "暑いとき、家族は庭に水をかけたよ。", "When it was hot, my family put water on the garden."],

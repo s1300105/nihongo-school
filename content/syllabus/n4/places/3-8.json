@@ -54,7 +54,15 @@
     ["この家に残ることにしました。", "I decided to stay in this house."],
     ["引っ越さないことにしました。", "I decided not to move."],
     ["毎朝、庭に水をかけることにしました。", "I decided to put water on the garden every morning."],
-    ["日本語の勉強を続けることにしました。", "I decided to keep studying Japanese."]
+    ["日本語の勉強を続けることにしました。", "I decided to keep studying Japanese."],
+    ["旅行は来月に決まりました。", "It's been decided the trip is next month."],
+    ["計画を親に相談しました。", "I talked the plan over with my parents."],
+    ["将来は田舎に住みたいです。", "In the future I want to live in the country."],
+    ["明日、予定がありますか。", "Do you have plans tomorrow?"],
+    ["雨が降ったから、散歩をやめました。", "It rained, so I gave up on the walk."],
+    ["雨が一週間続きました。", "The rain went on for a week."],
+    ["姉は去年、大学を卒業しました。", "My sister graduated from university last year."],
+    ["四月に大学に入学します。", "I'll enter university in April."]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

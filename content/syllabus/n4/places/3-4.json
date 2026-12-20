@@ -55,7 +55,9 @@
     ["押し入れに布団が入れてあります。", "The futons have been put in the closet."],
     ["引き出しに写真が入れてあります。", "A photo has been put in the drawer."],
     ["窓が開けてあります。", "The window has been left open."],
-    ["紙に名前が書いてあります。", "A name is written on the paper."]
+    ["紙に名前が書いてあります。", "A name is written on the paper."],
+    ["暖房の部屋は暖かいです。", "The heated room is warm."],
+    ["夏は冷房をつけます。", "In summer I turn on the air conditioning."]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],

@@ -55,7 +55,9 @@
     ["近所のお宅に移ろうと思っています。", "I'm thinking of moving to a house in the neighborhood."],
     ["田舎に引っ越そうと思います。", "I think I'll move to the country."],
     ["明日、家族に会おうと思っています。", "I'm thinking of seeing my family tomorrow."],
-    ["今日は早く寝ようと思います。", "I think I'll go to bed early today."]
+    ["今日は早く寝ようと思います。", "I think I'll go to bed early today."],
+    ["かっぱさんと港で別れました。", "I said goodbye to Kappa at the harbour."],
+    ["下宿の部屋は小さいです。", "The room at my lodgings is small."]
   ],
   "dialogue": [
     ["zashiki", "こんにちは。私はこの家のワラシです。", "Hello. I'm Warashi, of this house."],

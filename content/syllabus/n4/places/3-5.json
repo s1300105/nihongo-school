@@ -44,7 +44,10 @@
     ["庭の枝が折れています。", "A branch in the garden is broken."],
     ["葉がたくさん落ちています。", "Lots of leaves have fallen."],
     ["棚から人形が落ちています。", "A doll has fallen off the shelf."],
-    ["服に砂が付いています。", "There's sand on your clothes."]
+    ["服に砂が付いています。", "There's sand on your clothes."],
+    ["かばんの色を変えました。", "I changed the color of my bag."],
+    ["お茶が少し残っています。", "There's a little tea left."],
+    ["町の名前が変わりました。", "The town's name changed."]
   ],
   "dialogue": [
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],

@@ -46,7 +46,12 @@
     ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."],
     ["この白いボタンを押すと、電灯が付きます。", "If you press this white button, the lamp comes on."],
     ["春になると、花が咲きます。", "When spring comes, flowers bloom."],
-    ["この道具を使うと、早く直ります。", "If you use this tool, it gets fixed quickly."]
+    ["この道具を使うと、早く直ります。", "If you use this tool, it gets fixed quickly."],
+    ["壊れた時計を直しました。", "I fixed the broken clock."],
+    ["車が故障しました。", "The car broke down."],
+    ["電車が動きました。", "The train started moving."],
+    ["この国は技術が高いです。", "This country has advanced technology."],
+    ["工業の勉強は難しいです。", "Studying industry is hard."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],

@@ -45,7 +45,11 @@
     ["カーテンを閉めなければなりません。", "We must close the curtains."],
     ["規則ですから、光を止めてはいけません。", "It's the rule, so we mustn't stop the light."],
     ["朝まで待たなければなりません。", "We have to wait until morning."],
-    ["ひどい風ですから、外に出てはいけません。", "The wind is terrible, so we mustn't go out."]
+    ["ひどい風ですから、外に出てはいけません。", "The wind is terrible, so we mustn't go out."],
+    ["壁に絵を飾りました。", "I put a picture on the wall."],
+    ["子どもたちが公園の中を回りました。", "The children went around the park."],
+    ["話の終わりはおもしろかったです。", "The end of the story was interesting."],
+    ["この点がわかりません。", "I don't understand this point."]
   ],
   "dialogue": [
     ["amabie", "ひどい風だね。台風が来たよ。", "What a terrible wind. The typhoon has come."],

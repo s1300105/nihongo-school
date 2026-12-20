@@ -52,7 +52,10 @@
     ["台風が来たら、灯台に逃げてください。", "If the typhoon comes, run to the lighthouse."],
     ["もし火事になったら、外に出ます。", "If there's a fire, I'll go outside."],
     ["水が増えたら、高い所に行きましょう。", "If the water rises, let's go somewhere high."],
-    ["電灯がなくなったら、火を使います。", "If the lamps run out, we'll use fire."]
+    ["電灯がなくなったら、火を使います。", "If the lamps run out, we'll use fire."],
+    ["庭に花がいっぱいあります。", "There are lots of flowers in the garden."],
+    ["火事の場合は、外に逃げてください。", "In case of fire, please get outside."],
+    ["事故で電車が止まりました。", "The train stopped because of an accident."]
   ],
   "dialogue": [
     ["villager", "アマビエさん、台風が来たら、どこに逃げますか。", "Amabie, if the typhoon comes, where do we run to?"],

@@ -56,7 +56,12 @@
     ["今夜はここで寝る予定です。", "We're due to sleep here tonight."],
     ["家族が夏の間ここに住むことになりました。", "It's been decided the family will live here over the summer."],
     ["さ来月、町の学校に入学することになりました。", "It's been settled that I'll start at the town school the month after next."],
-    ["明日、ほかの町に行くことになりました。", "It's been decided we'll go to another town tomorrow."]
+    ["明日、ほかの町に行くことになりました。", "It's been decided we'll go to another town tomorrow."],
+    ["これから約束の所に行きます。", "I'm going to the place we agreed on now."],
+    ["日曜日は自由な時間があります。", "I have free time on Sundays."],
+    ["時代が変わりました。", "The times have changed."],
+    ["二十分以内に来てください。", "Please come within twenty minutes."],
+    ["今日は用がありません。", "I have nothing to do today."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],

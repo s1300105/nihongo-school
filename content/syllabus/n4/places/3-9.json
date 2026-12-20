@@ -1,0 +1,116 @@
+{
+  "words": {
+    "約束": ["promise; appointment", "友達と約束しました。", "I made a promise with a friend."],
+    "さ来週": ["the week after next", "さ来週、町に行きます。", "I'll go to town the week after next."],
+    "さ来月": ["the month after next", "さ来月、引っ越します。", "I'm moving the month after next."],
+    "今夜": ["tonight", "今夜は涼しいです。", "It's cool tonight."],
+    "これから": ["from now on; after this", "これから出かけます。", "I'm going out now."],
+    "自由": ["freedom; free (to do as you like)", "明日は自由です。", "I'm free tomorrow."],
+    "済む": ["to be finished; to be settled", "仕事が済みました。", "My work is finished."],
+    "用": ["something to do; business", "ちょっと用があります。", "I have something to do."],
+    "時代": ["era; period", "昔の時代の家です。", "It's a house from an earlier era."],
+    "以内": ["within", "一時間以内に帰ります。", "I'll be back within an hour."]
+  },
+  "grammar": {
+    "G104": {
+      "explain": "Plain form + 予定です: “be planned to, be scheduled to”. A plan that is already fixed: 家族はさ来週来る予定です. A noun takes の: 旅行の予定です.",
+      "examples": [["家族はさ来週来る予定です。", "The family is due to come the week after next."], ["明日の朝、出発する予定です。", "We're scheduled to leave tomorrow morning."]]
+    },
+    "G106": {
+      "explain": "Plain form + ことになる: “it has been decided (by others, or by how things went) that …”. ことになりました: 家族が夏の間ここに住むことになりました. Compare ことにする (G105): you decide yourself.",
+      "examples": [["家族が夏の間ここに住むことになりました。", "It's been decided the family will live here over the summer."], ["さ来月、町の学校に入学することになりました。", "It's been settled that I'll start at the town school the month after next."]]
+    }
+  },
+  "sentences": [
+    ["友達と約束しました。", "I made a promise with a friend."],
+    ["約束を忘れました。", "I forgot the promise."],
+    ["三時に約束があります。", "I have an appointment at three."],
+    ["約束の時間に遅れました。", "I was late for the appointed time."],
+    ["さ来週、町に行きます。", "I'll go to town the week after next."],
+    ["さ来週はテストです。", "The week after next there's a test."],
+    ["さ来週、また会いましょう。", "Let's meet again the week after next."],
+    ["さ来月、引っ越します。", "I'm moving the month after next."],
+    ["さ来月は八月です。", "The month after next is August."],
+    ["さ来月、旅行します。", "I'll travel the month after next."],
+    ["今夜は涼しいです。", "It's cool tonight."],
+    ["今夜はここで寝ます。", "I'll sleep here tonight."],
+    ["今夜、電話します。", "I'll call tonight."],
+    ["これから出かけます。", "I'm going out now."],
+    ["これから勉強します。", "I'm going to study now."],
+    ["これから晩ご飯を作ります。", "I'm going to make dinner now."],
+    ["明日は自由です。", "I'm free tomorrow."],
+    ["自由な時間がほしいです。", "I want some free time."],
+    ["子どもたちは庭で自由に遊びます。", "The children play freely in the garden."],
+    ["仕事が済みました。", "My work is finished."],
+    ["もう晩ご飯は済みましたか。", "Have you had dinner already?"],
+    ["宿題が済みました。", "My homework is done."],
+    ["ちょっと用があります。", "I have something to do."],
+    ["何か用ですか。", "Do you need something?"],
+    ["用が済みました。", "My business is done."],
+    ["昔の時代の家です。", "It's a house from an earlier era."],
+    ["子どもの時代は楽しかったです。", "My childhood was fun."],
+    ["一時間以内に帰ります。", "I'll be back within an hour."],
+    ["三日以内に返事をください。", "Please reply within three days."],
+    ["家族はさ来週来る予定です。", "The family is due to come the week after next."],
+    ["明日の朝、出発する予定です。", "We're scheduled to leave tomorrow morning."],
+    ["今夜はここで寝る予定です。", "We're due to sleep here tonight."],
+    ["家族が夏の間ここに住むことになりました。", "It's been decided the family will live here over the summer."],
+    ["さ来月、町の学校に入学することになりました。", "It's been settled that I'll start at the town school the month after next."],
+    ["明日、別の町に行くことになりました。", "It's been decided we'll go to another town tomorrow."]
+  ],
+  "dialogue": [
+    ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],
+    ["kappa", "手紙に何が書いてある？", "What's written in the letter?"],
+    ["zashiki", "家族は、さ来週ここに来る予定だよ。夏の間、この家に住むことになったんだって。", "The family's due to come here the week after next. It's been decided they'll live in this house over the summer."],
+    ["you", "よかったですね！", "That's great!"],
+    ["zashiki", "うん。これから毎日、家を片付けるよ。二人と約束する。", "Yeah. From now on I'll tidy the house every day. I promise you two."],
+    ["kappa", "今夜はここで寝て、明日の朝、出発する予定だよ。", "We'll sleep here tonight and leave tomorrow morning."],
+    ["zashiki", "じゃ、今夜はゆっくり休んでね。", "Then rest well tonight."]
+  ],
+  "questions": [
+    ["When is the family coming?", "The week after next", "Tomorrow", "The month after next"],
+    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town", "Kappa will stay"],
+    ["When do you leave?", "Tomorrow morning", "Tonight", "The week after next"]
+  ],
+  "homework": [
+    ["家族はさ来週[来ます予定]です。", "来る予定", "来た予定", "The family is due to come the week after next.", "Before 予定, use the plain form: 来る予定です."],
+    ["家族がここに住む[ことにしました]。", "ことになりました", "ことでした", "It's been decided the family will live here.", "The family's plan was decided, not by Warashi: ことになりました."],
+    ["一時間[以内で]帰ります。", "以内に", "以内を", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
+    ["友達[を]約束しました。", "と", "が", "I made a promise with a friend.", "The person you make a promise with takes と."]
+  ],
+  "translate": [
+    ["It's cool tonight.", "[今朝]は涼しいです。", "今夜", "今夜に", "The teacher wrote “tonight”, so it is 今夜; 今朝 is this morning."],
+    ["My work is finished.", "仕事が[始めました]。", "済みました", "済むました", "The teacher wrote “finished”, so it is 済みました."],
+    ["I'm free tomorrow.", "明日は[用]です。", "自由", "自由な", "The teacher wrote “free”, so it is 自由; 用 is something to do."],
+    ["I'll travel the month after next.", "[さ来週]、旅行します。", "さ来月", "さ来月に", "The teacher wrote “month after next”, so it is さ来月; さ来週 is the week after next."]
+  ],
+  "essay": [
+    {"title": "Good news", "lines": [
+      ["今夜、ワラシさんに手紙が来ました。", "Tonight a letter came for Warashi."],
+      ["家族は[さ来月]ここに来る予定です。", "さ来週", "さ来週に", "The family is due to come here the week after next.", "Warashi said the family comes the week after next: さ来週."],
+      ["夏の間、この家に住むことになりました。", "It's been decided they'll live in this house over the summer."],
+      ["ワラシさんはうれしそうでした。", "Warashi looked happy."]
+    ]},
+    {"title": "Tomorrow", "lines": [
+      ["私たちは今夜、ワラシさんの家で寝ます。", "Tonight we sleep at Warashi's house."],
+      ["明日の朝、出発する[予定だ]です。", "予定", "予定の", "We're scheduled to leave tomorrow morning.", "Say 予定です, without だ."],
+      ["ワラシさんと、また会う約束をしました。", "I made a promise with Warashi to meet again."]
+    ]}
+  ],
+  "call": {
+    "from": "zashiki",
+    "about": "Warashi calls late at night from the next room.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["zashiki", "もしもし、ワラシだよ。もう寝た？", "Hello, it's Warashi. Are you asleep yet?"],
+      ["you", "まだです。", "Say not yet.", ["まだ寝ていません。", "いいえ、まだです。"], ["はい、もう寝ました。", "おはようございます。"]],
+      ["zashiki", "明日は何時に出発する予定？", "What time are you due to leave tomorrow?"],
+      ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8 in the morning.", ["八時に出発します。", "八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
+      ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
+      ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
+      ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],
+      ["you", "おやすみなさい。", "Say good night.", ["おやすみなさい、ワラシさん。"], ["おはようございます。", "いただきます。"]],
+      ["zashiki", "おやすみなさい。", "Good night."]
+    ]
+  }
+}

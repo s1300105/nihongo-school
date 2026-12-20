@@ -1,0 +1,99 @@
+{
+  "words": {
+    "引っ越す": ["to move (house)", "家族は町に引っ越しました。", "The family moved to town."],
+    "移る": ["to move (to another place)", "隣の部屋に移りました。", "I moved to the next room."],
+    "考える": ["to think about; to consider", "よく考えてください。", "Please think it over carefully."],
+    "思う": ["to think", "この家は古いと思います。", "I think this house is old."],
+    "寂しい": ["lonely", "一人は寂しいです。", "Being alone is lonely."],
+    "田舎": ["the country (not the city)", "田舎は静かです。", "The country is quiet."],
+    "近所": ["neighborhood", "近所に店があります。", "There's a shop in the neighborhood."],
+    "お宅": ["(someone's) home (polite)", "先生のお宅はどこですか。", "Where is your teacher's home?"],
+    "別れる": ["to part; to say goodbye", "駅で友達と別れました。", "I said goodbye to my friend at the station."],
+    "下宿": ["lodging; a rented room", "兄は下宿に住んでいます。", "My older brother lives in a rented room."]
+  },
+  "grammar": {
+    "G103": {
+      "explain": "Volitional form + と思っています: “I'm thinking of …”, a plan you have had for a while. 引っ越そうと思っています. と思います is a plan you make right now: 今日は早く寝ようと思います.",
+      "examples": [["近所のお宅に移ろうと思っています。", "I'm thinking of moving to a house in the neighborhood."], ["田舎に引っ越そうと思います。", "I think I'll move to the country."]]
+    }
+  },
+  "sentences": [
+    ["家族は町に引っ越しました。", "The family moved to town."],
+    ["来月、引っ越します。", "I'm moving next month."],
+    ["友達が東京に引っ越しました。", "My friend moved to Tokyo."],
+    ["新しい家に引っ越しました。", "I moved to a new house."],
+    ["隣の部屋に移りました。", "I moved to the next room."],
+    ["ほかの町に移ります。", "I'll move to another town."],
+    ["窓の近くに移りましょう。", "Let's move near the window."],
+    ["猫は二階に移りました。", "The cat moved upstairs."],
+    ["よく考えてください。", "Please think it over carefully."],
+    ["何を考えていますか。", "What are you thinking about?"],
+    ["どこに住むか考えます。", "I'll think about where to live."],
+    ["もう一度考えます。", "I'll think about it once more."],
+    ["この家は古いと思います。", "I think this house is old."],
+    ["明日は晴れると思います。", "I think it'll be sunny tomorrow."],
+    ["あの人は先生だと思います。", "I think that person is a teacher."],
+    ["いい町だと思いますよ。", "I think it's a nice town."],
+    ["一人は寂しいです。", "Being alone is lonely."],
+    ["夜は寂しいですね。", "Nights are lonely."],
+    ["友達がいませんから、寂しいです。", "I have no friends here, so I'm lonely."],
+    ["寂しい家ですね。", "It's a lonely house."],
+    ["田舎は静かです。", "The country is quiet."],
+    ["田舎に住みたいです。", "I want to live in the country."],
+    ["田舎の空気はきれいです。", "The air in the country is clean."],
+    ["近所に店があります。", "There's a shop in the neighborhood."],
+    ["近所の人はやさしいです。", "The neighbors are kind."],
+    ["近所を歩きました。", "I walked around the neighborhood."],
+    ["先生のお宅はどこですか。", "Where is your teacher's home?"],
+    ["隣のお宅は大きいです。", "The house next door is big."],
+    ["お宅に行ってもいいですか。", "May I come to your home?"],
+    ["駅で友達と別れました。", "I said goodbye to my friend at the station."],
+    ["家族と別れるのは寂しいです。", "Parting from family is lonely."],
+    ["門の前で別れましょう。", "Let's say goodbye in front of the gate."],
+    ["兄は下宿に住んでいます。", "My older brother lives in a rented room."],
+    ["学生の下宿は小さいです。", "Students' rooms are small."],
+    ["近所のお宅に移ろうと思っています。", "I'm thinking of moving to a house in the neighborhood."],
+    ["田舎に引っ越そうと思います。", "I think I'll move to the country."],
+    ["明日、家族に会おうと思っています。", "I'm thinking of seeing my family tomorrow."],
+    ["今日は早く寝ようと思います。", "I think I'll go to bed early today."]
+  ],
+  "dialogue": [
+    ["zashiki", "こんにちは。私はこの家のワラシです。", "Hello. I'm Warashi, of this house."],
+    ["you", "こんにちは。大きいお宅ですね。", "Hello. What a big home."],
+    ["zashiki", "でも、家族はみんな町に引っ越しました。", "But the family all moved to town."],
+    ["kappa", "じゃ、今は一人？寂しいね。", "So you're alone now? That's lonely."],
+    ["zashiki", "はい。近所のお宅に移ろうと思っています。", "Yes. So I'm thinking of moving to a house in the neighborhood."],
+    ["you", "この家と別れるんですか。", "You'll part from this house?"],
+    ["zashiki", "まだわかりません。今、考えています。", "I don't know yet. I'm thinking about it now."]
+  ],
+  "questions": [
+    ["Where did the family go?", "They moved to town", "They moved to the country", "They went to the sea"],
+    ["What is Warashi thinking of doing?", "Moving to a house in the neighborhood", "Moving to the sea", "Going to school"],
+    ["Has Warashi decided?", "Not yet", "Yes, to stay", "Yes, to leave"]
+  ],
+  "homework": [
+    ["田舎に[引っ越すと]思います。", "引っ越そうと", "引っ越しと", "I think I'll move to the country.", "For a plan, use the “let's” form + と思う: 引っ越そうと思います."],
+    ["近所のお宅に[移ろうと思いています]。", "移ろうと思っています", "移ろうと思うています", "I'm thinking of moving to a house in the neighborhood.", "The て-form of 思う is 思って: 思っています."],
+    ["家族[を]別れました。", "と", "に", "I parted from my family.", "The person you part from takes と."],
+    ["一人は[寂しいだ]です。", "寂しい", "寂しく", "Being alone is lonely.", "An い-adjective goes straight before です: 寂しいです."]
+  ],
+  "translate": [
+    ["The country is quiet.", "[近所]は静かです。", "田舎", "田舎な", "The teacher wrote “the country”, so it is 田舎; 近所 is the neighborhood."],
+    ["I moved to the next room.", "隣の部屋に[別れました]。", "移りました", "移るました", "The teacher wrote “moved”, so it is 移りました; 別れました is said goodbye."],
+    ["Please think it over carefully.", "よく[思って]ください。", "考えて", "考えって", "To think something over is 考える; 思う is to have a thought or opinion."],
+    ["Where is your teacher's home?", "先生の[近所]はどこですか。", "お宅", "お宅な", "The teacher wrote “home”, so it is お宅; 近所 is the neighborhood."]
+  ],
+  "essay": [
+    {"title": "Meeting Warashi", "lines": [
+      ["今日、古いお宅でワラシさんに会いました。", "Today I met Warashi at an old house."],
+      ["ワラシさんの家族は町に引っ越しました。", "Warashi's family moved to town."],
+      ["ワラシさんは一人で、[楽しい]です。", "寂しい", "寂しいな", "Warashi is alone and lonely.", "Warashi is alone in a big empty house, so it is 寂しい, not 楽しい."],
+      ["近所のお宅に移ろうと思っています。", "Warashi is thinking of moving to a house in the neighborhood."]
+    ]},
+    {"title": "My plan", "lines": [
+      ["私は田舎が好きです。", "I like the country."],
+      ["来年、田舎に[引っ越すと]思っています。", "引っ越そうと", "引っ越しと", "I'm thinking of moving to the country next year.", "For a plan, use the “let's” form + と思う: 引っ越そうと思っています."],
+      ["でも、友達と別れるのは寂しいです。", "But parting from friends is lonely."]
+    ]}
+  ]
+}

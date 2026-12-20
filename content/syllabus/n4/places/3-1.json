@@ -1,0 +1,87 @@
+{
+  "words": {
+    "坂": ["slope; hill (road)", "この坂は長いです。", "This slope is long."],
+    "滑る": ["to slip; to slide", "雨で道が滑ります。", "The rain makes the road slippery."],
+    "ぬれる": ["to get wet", "雨で服がぬれました。", "My clothes got wet in the rain."],
+    "乾く": ["to dry", "服がもう乾きました。", "My clothes have dried already."],
+    "止む": ["to stop (rain, wind)", "雨が止みました。", "The rain has stopped."],
+    "降り出す": ["to start to rain (or snow)", "また雨が降り出しました。", "It started to rain again."]
+  },
+  "grammar": {
+    "G102": {
+      "explain": "The plain “let's” form (volitional): to friends, say 行こう instead of 行きましょう. る-verbs: 食べる → 食べよう, 見る → 見よう. う-verbs: the last sound moves to the お-row + う: 待つ → 待とう. する → しよう, 来る → 来よう. Add か to make it a question: 見ようか “shall we look?”",
+      "examples": [["雨が止むまで待とう。", "Let's wait until the rain stops."], ["あの家を見よう。", "Let's look at that house."]]
+    }
+  },
+  "sentences": [
+    ["この坂は長いです。", "This slope is long."],
+    ["坂の上に古い家があります。", "There's an old house at the top of the slope."],
+    ["坂をゆっくり上りました。", "We went up the slope slowly."],
+    ["この町は坂が多いです。", "This town has lots of slopes."],
+    ["雨で道が滑ります。", "The rain makes the road slippery."],
+    ["石の道で滑りました。", "I slipped on the stone road."],
+    ["坂で滑りませんでしたか。", "Didn't you slip on the slope?"],
+    ["かっぱさんはよく滑ります。", "Kappa often slips."],
+    ["雨で服がぬれました。", "My clothes got wet in the rain."],
+    ["傘がありませんでしたから、ぬれました。", "I didn't have an umbrella, so I got wet."],
+    ["かっぱさんの頭がぬれました。", "Kappa's head got wet."],
+    ["ぬれた石は危険です。", "Wet stones are dangerous."],
+    ["服がもう乾きました。", "My clothes have dried already."],
+    ["夏は服が早く乾きます。", "In summer clothes dry fast."],
+    ["道がまだ乾きません。", "The road hasn't dried yet."],
+    ["かっぱさんの頭は乾きません。", "Kappa's head doesn't dry out."],
+    ["雨が止みました。", "The rain has stopped."],
+    ["風が止みました。", "The wind has stopped."],
+    ["雨はもうすぐ止みますよ。", "The rain will stop soon."],
+    ["雨が止みませんね。", "The rain isn't stopping."],
+    ["また雨が降り出しました。", "It started to rain again."],
+    ["夕方、雨が降り出しました。", "In the evening, it started to rain."],
+    ["雪が降り出しました。", "It started to snow."],
+    ["雨が降り出しましたから、帰りましょう。", "It's started to rain, so let's go home."],
+    ["雨が止むまで待とう。", "Let's wait until the rain stops."],
+    ["あの家を見よう。", "Let's look at that house."],
+    ["ご飯を食べよう。", "Let's eat."],
+    ["早く出かけよう。", "Let's head out quickly."],
+    ["坂の上で少し待とうか。", "Shall we wait a bit at the top of the slope?"],
+    ["服が乾くまで待とう。", "Let's wait until our clothes dry."]
+  ],
+  "dialogue": [
+    ["kappa", "雨が止んだね。", "The rain has stopped."],
+    ["you", "はい。でも、服がぬれました。", "Yes. But my clothes got wet."],
+    ["kappa", "夏だから、もうすぐ乾くよ。", "It's summer, so they'll dry soon."],
+    ["you", "坂の上に古い家がありますね。", "There's an old house at the top of the slope."],
+    ["kappa", "あの家を見よう！", "Let's look at that house!"],
+    ["you", "石の道は滑りますから、ゆっくり行きましょう。", "The stone road is slippery, so let's go slowly."],
+    ["kappa", "うん、ゆっくり行こう。", "Yeah, let's go slowly."]
+  ],
+  "questions": [
+    ["What happened to your clothes?", "They got wet", "They got dirty", "They dried"],
+    ["What is at the top of the slope?", "An old house", "A teahouse", "A lighthouse"],
+    ["Why go slowly?", "The stone road is slippery", "It's dark", "Kappa is tired"]
+  ],
+  "homework": [
+    ["あの家を[見るう]。", "見よう", "見ろう", "Let's look at that house.", "For a る-verb, “let's” is the stem + よう: 見よう."],
+    ["雨が止む[までに]待とう。", "まで", "から", "Let's wait until the rain stops.", "Until is まで; までに means “by (a time)”."],
+    ["雨[を]止みました。", "が", "に", "The rain has stopped.", "止む happens by itself, so what stops takes が."],
+    ["雨で服[に]ぬれました。", "が", "を", "My clothes got wet in the rain.", "ぬれる happens to something, so it takes が: 服がぬれました."]
+  ],
+  "translate": [
+    ["This slope is long.", "この[道]は長いです。", "坂", "坂な", "The teacher wrote “slope”, so it is 坂; 道 is a road."],
+    ["My clothes have dried already.", "服がもう[ぬれました]。", "乾きました", "乾くました", "The teacher wrote “dried”, so it is 乾きました; ぬれました is got wet."],
+    ["It started to rain again.", "また雨が[止みました]。", "降り出しました", "降り出すました", "The teacher wrote “started to rain”, so it is 降り出しました; 止みました is stopped."],
+    ["The rain makes the road slippery.", "雨で道が[乾きます]。", "滑ります", "滑るます", "The teacher wrote “slippery”, so it is 滑ります; 乾きます is dries."]
+  ],
+  "essay": [
+    {"title": "After the rain", "lines": [
+      ["夕方、雨が降り出しました。", "In the evening, it started to rain."],
+      ["私たちの服はぬれました。", "Our clothes got wet."],
+      ["でも、雨はもうすぐ[降り出しました]。", "止みます", "止むます", "But the rain will stop soon.", "The rain already began, so what comes soon is the end: 止みます."],
+      ["坂の上に古い家がありました。", "There was an old house at the top of the slope."]
+    ]},
+    {"title": "The stone road", "lines": [
+      ["石の道はぬれていて、危険でした。", "The stone road was wet and dangerous."],
+      ["私は坂で[乾きました]。", "滑りました", "滑るました", "I slipped on the slope.", "The road was wet and dangerous, so Kappa slipped: 滑りました."],
+      ["でも、怪我はありません。", "But I'm not hurt."]
+    ]}
+  ]
+}

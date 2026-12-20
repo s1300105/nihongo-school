@@ -762,5 +762,401 @@
     "A question inside a sentence ends with か."
    ]
   ]
+ },
+ "G102": {
+  "form": [
+   "る-verb: stem + よう (食べる → 食べよう)",
+   "う-verb: お-row + う (待つ → 待とう, 行く → 行こう)",
+   "する → しよう, 来る → 来よう"
+  ],
+  "points": [
+   "It is the plain way to say “let's …” to friends and family. The polite way is 〜ましょう.",
+   "Add か to ask “shall we …?”: 見ようか.",
+   "Don't use it to people you speak politely to: say 〜ましょう."
+  ],
+  "examples": [
+   [
+    "雨が止むまで待とう。",
+    "Let's wait until the rain stops.",
+    ""
+   ],
+   [
+    "あの家を見よう。",
+    "Let's look at that house.",
+    ""
+   ],
+   [
+    "ご飯を食べよう。",
+    "Let's eat.",
+    ""
+   ],
+   [
+    "早く出かけよう。",
+    "Let's head out quickly.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "あの家を見るう。",
+    "あの家を見よう。",
+    "For a る-verb, drop る and add よう."
+   ]
+  ]
+ },
+ "G103": {
+  "form": [
+   "volitional form + と思っています (I'm thinking of …)",
+   "volitional form + と思います (I think I'll …)"
+  ],
+  "points": [
+   "Use it to talk about a plan or an idea you have.",
+   "と思っています: a plan you have had for some time.",
+   "と思います: a plan you make right now."
+  ],
+  "examples": [
+   [
+    "近所のお宅に移ろうと思っています。",
+    "I'm thinking of moving to a house in the neighborhood.",
+    ""
+   ],
+   [
+    "田舎に引っ越そうと思います。",
+    "I think I'll move to the country.",
+    ""
+   ],
+   [
+    "明日、家族に会おうと思っています。",
+    "I'm thinking of seeing my family tomorrow.",
+    ""
+   ],
+   [
+    "今日は早く寝ようと思います。",
+    "I think I'll go to bed early today.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "田舎に引っ越すと思います。",
+    "田舎に引っ越そうと思います。",
+    "引っ越すと思います means you guess you'll move. For your own plan, use the volitional form."
+   ]
+  ]
+ },
+ "G128": {
+  "form": [
+   "N が + intransitive verb (it happens by itself): 壊れる, 開く, 付く, 沸く, 決まる",
+   "N を + transitive verb (someone does it): 壊す, 開ける, 付ける, 沸かす, 決める"
+  ],
+  "points": [
+   "Many verbs come in pairs: one for what happens, one for what someone does.",
+   "The one that happens takes が: 時計が壊れました.",
+   "The one someone does takes を: 時計を壊しました.",
+   "Learn them as pairs: 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す."
+  ],
+  "examples": [
+   [
+    "古い時計が壊れました。",
+    "The old clock broke.",
+    ""
+   ],
+   [
+    "かっぱさんが時計を壊しました。",
+    "Kappa broke the clock.",
+    ""
+   ],
+   [
+    "ドアが開きました。",
+    "The door opened.",
+    ""
+   ],
+   [
+    "ドアを開けました。",
+    "I opened the door.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "時計を壊れました。",
+    "時計が壊れました。",
+    "壊れる happens by itself, so it takes が. With を, use 壊す."
+   ]
+  ]
+ },
+ "G126": {
+  "form": [
+   "N が + verb て-form + あります"
+  ],
+  "points": [
+   "Someone did it on purpose, and it stays that way.",
+   "The thing takes が: 人形が飾ってあります.",
+   "Use it with verbs done to things: 飾る, 入れる, 開ける, 書く, 置く."
+  ],
+  "examples": [
+   [
+    "棚に人形が飾ってあります。",
+    "Dolls have been set out on the shelf.",
+    ""
+   ],
+   [
+    "押し入れに布団が入れてあります。",
+    "The futons have been put in the closet.",
+    ""
+   ],
+   [
+    "窓が開けてあります。",
+    "The window has been left open.",
+    ""
+   ],
+   [
+    "紙に名前が書いてあります。",
+    "A name is written on the paper.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "棚に人形を飾ってあります。",
+    "棚に人形が飾ってあります。",
+    "With 〜てあります, the thing takes が."
+   ]
+  ]
+ },
+ "G129": {
+  "form": [
+   "N が + verb て-form + いる (the state after a change)"
+  ],
+  "points": [
+   "With verbs of change, 〜ている tells how something is now: 電気が付いています “the light is on”.",
+   "Use it with verbs that take が: 付く, 落ちる, 折れる, 壊れる, 開く.",
+   "〜てある (G126) means someone did it on purpose; 〜ている just tells the state."
+  ],
+  "examples": [
+   [
+    "電気が付いています。",
+    "The light is on.",
+    ""
+   ],
+   [
+    "庭の枝が折れています。",
+    "A branch in the garden is broken.",
+    ""
+   ],
+   [
+    "葉がたくさん落ちています。",
+    "Lots of leaves have fallen.",
+    ""
+   ],
+   [
+    "服に砂が付いています。",
+    "There's sand on your clothes.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "電気が付きます。",
+    "電気が付いています。",
+    "For how it is now, use 〜ている. 付きます means it will come on."
+   ]
+  ]
+ },
+ "G107": {
+  "form": [
+   "plain form + とき",
+   "い-adjective + とき (暑いとき)",
+   "な-adjective + な + とき (暇なとき)",
+   "N + の + とき (子どものとき)"
+  ],
+  "points": [
+   "It says when the main part happens.",
+   "Put とき in the first half and the main part after it.",
+   "Nouns take の, な-adjectives take な."
+  ],
+  "examples": [
+   [
+    "暑いとき、庭に水をかけます。",
+    "When it's hot, we put water on the garden.",
+    ""
+   ],
+   [
+    "子どものとき、この庭でよく遊びました。",
+    "When I was a child, I often played in this garden.",
+    ""
+   ],
+   [
+    "寒いとき、湯を飲みます。",
+    "When it's cold, I drink hot water.",
+    ""
+   ],
+   [
+    "暇なとき、花を育てます。",
+    "When I'm free, I grow flowers.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもとき、よく遊びました。",
+    "子どものとき、よく遊びました。",
+    "A noun takes の before とき."
+   ]
+  ]
+ },
+ "G109": {
+  "form": [
+   "verb ている + 間に",
+   "N + の + 間に"
+  ],
+  "points": [
+   "The 間に part goes on for a while. The main part happens inside that time.",
+   "Use the ている form for the long part: 寝ている間に.",
+   "間 alone (without に) means all through that time."
+  ],
+  "examples": [
+   [
+    "家族が寝ている間に、ワラシさんは家を見ていました。",
+    "While the family was asleep, Warashi watched over the house.",
+    ""
+   ],
+   [
+    "あかちゃんが寝ている間に、写真を写しました。",
+    "While the baby was asleep, I took a photo.",
+    ""
+   ],
+   [
+    "私が本を読んでいる間に、雨が降り出しました。",
+    "While I was reading, it started to rain.",
+    ""
+   ],
+   [
+    "親が仕事をしている間に、子どもは庭で遊びました。",
+    "While the parents were working, the children played in the garden.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "みんなが寝る間に、家を見ていました。",
+    "みんなが寝ている間に、家を見ていました。",
+    "For the long part, use the ている form."
+   ]
+  ]
+ },
+ "G105": {
+  "form": [
+   "plain form + ことにする (decide to …)",
+   "plain ない form + ことにする (decide not to …)"
+  ],
+  "points": [
+   "ことにしました tells a decision you made yourself.",
+   "ことにしています is a rule you keep for yourself.",
+   "When others decide, use ことになる (G106)."
+  ],
+  "examples": [
+   [
+    "この家に残ることにしました。",
+    "I decided to stay in this house.",
+    ""
+   ],
+   [
+    "引っ越さないことにしました。",
+    "I decided not to move.",
+    ""
+   ],
+   [
+    "毎朝、庭に水をかけることにしました。",
+    "I decided to put water on the garden every morning.",
+    ""
+   ],
+   [
+    "日本語の勉強を続けることにしました。",
+    "I decided to keep studying Japanese.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "この家に残るにしました。",
+    "この家に残ることにしました。",
+    "“Decide to” needs こと: 残ることにしました."
+   ]
+  ]
+ },
+ "G104": {
+  "form": [
+   "plain form + 予定です",
+   "N + の + 予定です"
+  ],
+  "points": [
+   "It tells a plan that is already fixed.",
+   "Before 予定, use the plain form: 来る予定です.",
+   "A noun takes の: 旅行の予定です."
+  ],
+  "examples": [
+   [
+    "家族はさ来週来る予定です。",
+    "The family is due to come the week after next.",
+    ""
+   ],
+   [
+    "明日の朝、出発する予定です。",
+    "We're scheduled to leave tomorrow morning.",
+    ""
+   ],
+   [
+    "今夜はここで寝る予定です。",
+    "We're due to sleep here tonight.",
+    ""
+   ],
+   [
+    "さ来月は旅行の予定です。",
+    "The month after next, I'm planning a trip.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "家族はさ来週来ます予定です。",
+    "家族はさ来週来る予定です。",
+    "Before 予定, use the plain form."
+   ]
+  ]
+ },
+ "G106": {
+  "form": [
+   "plain form + ことになる (it is decided that …)"
+  ],
+  "points": [
+   "Use it when others, or how things went, made the decision.",
+   "ことになりました: the news of a decision.",
+   "Compare: ことにしました (G105) is your own decision."
+  ],
+  "examples": [
+   [
+    "家族が夏の間ここに住むことになりました。",
+    "It's been decided the family will live here over the summer.",
+    ""
+   ],
+   [
+    "さ来月、町の学校に入学することになりました。",
+    "It's been settled that I'll start at the town school the month after next.",
+    ""
+   ],
+   [
+    "明日、別の町に行くことになりました。",
+    "It's been decided we'll go to another town tomorrow.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "家族がここに住むことにしました。",
+    "家族がここに住むことになりました。",
+    "The family's plan wasn't Warashi's choice, so it is ことになりました."
+   ]
+  ]
  }
 }

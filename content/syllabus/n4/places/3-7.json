@@ -1,0 +1,118 @@
+{
+  "words": {
+    "昔": ["long ago; the old days", "昔、ここは田舎でした。", "Long ago, this was the country."],
+    "親": ["parent", "親に手紙を書きます。", "I'll write a letter to my parents."],
+    "子": ["child", "あの子は元気です。", "That child is full of energy."],
+    "あかちゃん": ["baby", "あかちゃんが寝ています。", "The baby is sleeping."],
+    "生きる": ["to live; to be alive", "猫は二十年生きました。", "The cat lived for twenty years."],
+    "亡くなる": ["to pass away", "この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
+    "写す": ["to take (a photo); to copy", "家族の写真を写しました。", "I took a photo of the family."],
+    "祖父": ["(my) grandfather", "祖父は医者でした。", "My grandfather was a doctor."],
+    "祖母": ["(my) grandmother", "祖母は料理が上手です。", "My grandmother is good at cooking."],
+    "夫": ["(my) husband", "夫は会社員です。", "My husband is an office worker."],
+    "妻": ["(my) wife", "妻は先生です。", "My wife is a teacher."],
+    "息子": ["(my) son", "息子は十歳です。", "My son is ten."],
+    "娘": ["(my) daughter", "娘は歌が好きです。", "My daughter likes singing."],
+    "家内": ["(my) wife (humble)", "家内は今、出かけています。", "My wife is out right now."]
+  },
+  "grammar": {
+    "G109": {
+      "explain": "Verb ている + 間に: “while … (something else happened)”. The 間に part goes on for a while; the main part happens inside that time: 寝ている間に、雨が降りました “while I was asleep, it rained”. A noun takes の: 夏休みの間に.",
+      "examples": [["家族が寝ている間に、ワラシさんは家を見ていました。", "While the family was asleep, Warashi watched over the house."], ["あかちゃんが寝ている間に、写真を写しました。", "While the baby was asleep, I took a photo."]]
+    }
+  },
+  "sentences": [
+    ["昔、ここは田舎でした。", "Long ago, this was the country."],
+    ["昔の写真を見ました。", "I looked at old photos."],
+    ["昔、この家に大きい家族が住んでいました。", "Long ago, a big family lived in this house."],
+    ["この町は昔と変わりました。", "This town has changed since long ago."],
+    ["親に手紙を書きます。", "I'll write a letter to my parents."],
+    ["親と一緒に住んでいます。", "I live with my parents."],
+    ["子どもは親に似ます。", "Children take after their parents."],
+    ["あの子は元気です。", "That child is full of energy."],
+    ["この子はワラシさんです。", "This child is Warashi."],
+    ["あの子は私の友達です。", "That child is my friend."],
+    ["その子の名前は何ですか。", "What is that child's name?"],
+    ["あかちゃんが寝ています。", "The baby is sleeping."],
+    ["あかちゃんはかわいいですね。", "Babies are cute."],
+    ["写真の中にあかちゃんがいます。", "There's a baby in the photo."],
+    ["猫は二十年生きました。", "The cat lived for twenty years."],
+    ["ワラシさんは長く生きています。", "Warashi has lived a long time."],
+    ["この木は百年生きています。", "This tree has lived for a hundred years."],
+    ["この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
+    ["その犬は去年亡くなりました。", "That dog passed away last year."],
+    ["祖父は十年前に亡くなりました。", "My grandfather passed away ten years ago."],
+    ["家族の写真を写しました。", "I took a photo of the family."],
+    ["友達のノートを写します。", "I copy my friend's notes."],
+    ["庭の花を写しましょう。", "Let's take a photo of the flowers in the garden."],
+    ["祖父は医者でした。", "My grandfather was a doctor."],
+    ["この写真は祖父が写しました。", "My grandfather took this photo."],
+    ["祖母は料理が上手です。", "My grandmother is good at cooking."],
+    ["祖母と一緒に花を植えました。", "I planted flowers with my grandmother."],
+    ["夫は会社員です。", "My husband is an office worker."],
+    ["夫と一緒に旅行しました。", "I traveled with my husband."],
+    ["妻は先生です。", "My wife is a teacher."],
+    ["妻と二人で住んでいます。", "I live with my wife, just the two of us."],
+    ["息子は十歳です。", "My son is ten."],
+    ["息子はテニスが好きです。", "My son likes tennis."],
+    ["娘は歌が好きです。", "My daughter likes singing."],
+    ["娘は東京に住んでいます。", "My daughter lives in Tokyo."],
+    ["家内は今、出かけています。", "My wife is out right now."],
+    ["家内の料理はおいしいです。", "My wife's cooking is good."],
+    ["家族が寝ている間に、ワラシさんは家を見ていました。", "While the family was asleep, Warashi watched over the house."],
+    ["あかちゃんが寝ている間に、写真を写しました。", "While the baby was asleep, I took a photo."],
+    ["私が本を読んでいる間に、雨が降り出しました。", "While I was reading, it started to rain."],
+    ["親が仕事をしている間に、子どもは庭で遊びました。", "While the parents were working, the children played in the garden."]
+  ],
+  "dialogue": [
+    ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],
+    ["you", "あかちゃんがいますね。かわいいですね。", "There's a baby. How cute."],
+    ["zashiki", "その子は、今は町に住んでいるおじいさんだよ。", "That child is now the grandfather who lives in town."],
+    ["kappa", "ワラシさんも写っている！", "Warashi's in it too!"],
+    ["zashiki", "うん。みんなが寝ている間に、私は家を見ていたよ。", "Yeah. While everyone was asleep, I watched over the house."],
+    ["you", "ワラシさんは長く生きていますね。", "You've lived a long time, Warashi."],
+    ["zashiki", "うん。この家と一緒に生きてきたんだよ。", "Yeah. I've lived together with this house."]
+  ],
+  "questions": [
+    ["Who is the baby in the photo now?", "The grandfather in town", "Warashi", "Kappa"],
+    ["What did Warashi do while everyone slept?", "Watched over the house", "Took photos", "Cooked dinner"],
+    ["Who is also in the photo?", "Warashi", "Tengu", "Kasa"]
+  ],
+  "homework": [
+    ["みんなが[寝る間に]、家を見ていました。", "寝ている間に", "寝ていた間を", "While everyone was asleep, I watched over the house.", "For “while (something goes on)”, use the ている form: 寝ている間に."],
+    ["あかちゃんが寝ている[間で]、写真を写しました。", "間に", "間の", "While the baby was asleep, I took a photo.", "“While” is 間に."],
+    ["家族の写真を[写りました]。", "写しました", "写すました", "I took a photo of the family.", "You did it (を), so it is 写す: 写しました."],
+    ["猫は二十年[生きりました]。", "生きました", "生きったました", "The cat lived for twenty years.", "生きる is a る-verb: 生きます, 生きました."]
+  ],
+  "translate": [
+    ["Long ago, this was the country.", "[今]、ここは田舎でした。", "昔", "昔に", "The teacher wrote “long ago”, so it is 昔; 今 is now."],
+    ["I'll write a letter to my parents.", "[子]に手紙を書きます。", "親", "親な", "The teacher wrote “parents”, so it is 親; 子 is a child."],
+    ["Babies are cute.", "[祖母]はかわいいですね。", "あかちゃん", "あかちゃんな", "The teacher wrote “babies”, so it is あかちゃん."],
+    ["My grandfather was a doctor.", "[祖母]は医者でした。", "祖父", "祖父な", "The teacher wrote “grandfather”, so it is 祖父; 祖母 is grandmother."]
+  ],
+  "essay": [
+    {"title": "The family photo", "lines": [
+      ["ワラシさんの家族の昔の写真を見ました。", "I looked at an old photo of Warashi's family."],
+      ["写真の中に[祖母]がいました。", "あかちゃん", "あかちゃんな", "There was a baby in the photo.", "Warashi showed a baby in the photo, who is now the grandfather."],
+      ["その子は、今は町に住んでいます。", "That child lives in town now."]
+    ]},
+    {"title": "Warashi", "lines": [
+      ["ワラシさんは長く生きています。", "Warashi has lived a long time."],
+      ["家族が寝ている[間を]、家を見ていました。", "間に", "間の", "While the family was asleep, Warashi watched over the house.", "“While” is 間に."],
+      ["ワラシさんはこの家が好きです。", "Warashi likes this house."]
+    ]}
+  ],
+  "meet": {
+    "who": "chochin",
+    "about": "Chochin glows by the garden gate as night comes.",
+    "lines": [
+      ["chochin", "こんばんは。門の前は暗いですから、私が来ました。", "Good evening. It's dark by the gate, so I came."],
+      ["you", "ありがとうございます。", "Thank Chochin.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["chochin", "古い写真を見ましたか。", "Did you see the old photo?"],
+      ["you", "はい。あかちゃんの写真を見ました。", "Say yes, you saw the photo of the baby.", ["見ました。"], ["はい。猫の写真を見ました。", "いいえ。あかちゃんの写真を見ました。"]],
+      ["chochin", "昔、この家はとてもにぎやかでした。", "Long ago, this house was very lively."],
+      ["you", "今は寂しいですね。", "Say it's lonely now.", ["寂しいですね。"], ["今はにぎやかですね。", "昔は寂しいですね。"]],
+      ["chochin", "はい。では、また。", "Yes. Well then, see you."]
+    ]
+  }
+}

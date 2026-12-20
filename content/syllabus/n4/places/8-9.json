@@ -1,0 +1,94 @@
+{
+  "words": {
+    "それで": ["so; and then", "よく眠りました。それで、元気になりました。", "I slept well. So I feel better."],
+    "それに": ["besides; what's more", "雨が止みました。それに、風も涼しいです。", "The rain has stopped. What's more, the wind is cool."],
+    "すると": ["then; whereupon", "坂を下りました。すると、古い町が見えました。", "We went down the slope. Then we saw the old town."],
+    "だから": ["so; that's why", "夢を食べすぎました。だから、眠れなかったんです。", "I ate too many dreams. That's why I couldn't sleep."],
+    "まず": ["first (of all)", "まず、お茶を飲みましょう。", "First, let's have some tea."],
+    "あ": ["oh!; ah!", "あ、獏さんが起きました。", "Oh, Baku woke up."],
+    "すっと": ["(feel) refreshed; smoothly", "よく眠って、すっとしました。", "I slept well and feel refreshed."]
+  },
+  "sentences": [
+    ["よく眠りました。それで、元気になりました。", "I slept well. So I feel better."],
+    ["バスが来ませんでした。それで、歩いて帰りました。", "The bus didn't come. So I walked home."],
+    ["話を聞きました。それで、獏さんは眠くなりました。", "Baku listened to the stories. And so Baku got sleepy."],
+    ["雨が止みました。それに、風も涼しいです。", "The rain has stopped. What's more, the wind is cool."],
+    ["この茶屋は安いです。それに、おいしいです。", "This teahouse is cheap. And it's tasty too."],
+    ["今日は疲れました。それに、もう遅いです。", "I'm tired today. Besides, it's already late."],
+    ["坂を下りました。すると、古い町が見えました。", "We went down the slope. Then we saw the old town."],
+    ["窓を開けました。すると、涼しい風が入りました。", "I opened the window. Then a cool breeze came in."],
+    ["獏さんが眠りました。すると、空に星が出ました。", "Baku fell asleep. Then stars came out in the sky."],
+    ["夢を食べすぎました。だから、眠れなかったんです。", "I ate too many dreams. That's why I couldn't sleep."],
+    ["もう夏が終わります。だから、少しさびしいです。", "Summer is ending. That's why I'm a little sad."],
+    ["明日は早いです。だから、もう寝ます。", "Tomorrow is an early day. So I'm going to bed now."],
+    ["まず、お茶を飲みましょう。", "First, let's have some tea."],
+    ["まず、獏さんにお礼を言います。", "First, I'll thank Baku."],
+    ["まず、地図を見てください。", "First, please look at the map."],
+    ["あ、獏さんが起きました。", "Oh, Baku woke up."],
+    ["あ、星が見えます。", "Oh, I can see a star."],
+    ["あ、もうこんな時間です。", "Oh, look at the time."],
+    ["よく眠って、すっとしました。", "I slept well and feel refreshed."],
+    ["話をして、気持ちがすっとしました。", "Talking it out made me feel better."],
+    ["冷たい水を飲んで、すっとしました。", "I drank cold water and felt refreshed."],
+    ["まず、獏さんは木のそばで眠りました。すると、元気になりました。", "First, Baku slept by a tree. Then Baku felt better."],
+    ["獏さんは起きて、すっとしました。", "Baku woke up feeling refreshed."],
+    ["夏が終わりました。それで、旅行も終わりです。", "Summer is over. So the trip is over too."],
+    ["旅行は楽しかったです。それに、友達もできました。", "The trip was fun. Besides, I made friends."],
+    ["だから、みんなにお礼を言いたいです。", "That's why I want to thank everyone."],
+    ["あ、かっぱさん、待ってください。", "Oh, Kappa, wait please."],
+    ["獏さんの話を聞いて、すっとしました。", "Hearing Baku's story made me feel lighter."],
+    ["まず、うちに手紙を書きます。", "First, I'll write a letter home."],
+    ["坂の下に着きました。すると、獏さんから電話がありました。", "We reached the bottom of the slope. Then Baku called."]
+  ],
+  "dialogue": [
+    ["kappa", "あ、獏さんが起きたよ！", "Oh, Baku's awake!"],
+    ["baku", "よく眠れた……。すっとしたよ。", "I slept so well… I feel refreshed."],
+    ["you", "よかったですね。それに、とても元気そうです。", "That's great. And you look really well, too."],
+    ["baku", "二人の旅行の話のおかげだよ。だから、まず、お礼を言わせて。ありがとう。", "It's thanks to your travel stories. So first, let me thank you. Thank you."],
+    ["kappa", "どういたしまして。僕も楽しかったよ。", "You're welcome. I had fun too."],
+    ["you", "夏が終わります。それで、私たちも古い町に行きます。", "Summer is ending. So we're going on to the old town too."]
+  ],
+  "questions": [
+    ["How does Baku feel after waking up?", "Refreshed", "Hungry", "Still sleepy"],
+    ["Why could Baku sleep?", "Thanks to your travel stories", "Thanks to the tea", "Thanks to a doctor"],
+    ["Where are you and Kappa going next?", "The old town", "The river village", "The lighthouse"]
+  ],
+  "homework": [
+    ["よく眠りました。[しかし]、元気になりました。", "それで", "それに", "I slept well. So I feel better.", "For “so; and as a result”, use それで."],
+    ["この茶屋は安いです。[すると]、おいしいです。", "それに", "それで", "This teahouse is cheap. And it's tasty too.", "To add another good point, use それに."],
+    ["窓を開けました。[それに]、涼しい風が入りました。", "すると", "だから", "I opened the window. Then a cool breeze came in.", "For “then (something happened)”, use すると."],
+    ["[最初は]、お茶を飲みましょう。", "まず", "まずに", "First, let's have some tea.", "“First (of all)” before what you'll do is まず."]
+  ],
+  "translate": [
+    ["I ate too many dreams. That's why I couldn't sleep.", "夢を食べすぎました。[それに]、眠れなかったんです。", "だから", "だからに", "The teacher wrote “that's why”, so it is だから."],
+    ["Oh, I can see a star.", "[ね]、星が見えます。", "あ", "ああに", "For a small surprise, “oh” is あ."],
+    ["I drank cold water and felt refreshed.", "冷たい水を飲んで、[ゆっくり]しました。", "すっと", "すっとに", "The teacher wrote “felt refreshed”, so it is すっとしました."],
+    ["Tomorrow is an early day. So I'm going to bed now.", "明日は早いです。[すると]、もう寝ます。", "だから", "だからに", "For “so” before your own decision, use だから, not すると."]
+  ],
+  "essay": [
+    {"title": "Baku wakes up", "lines": [
+      ["獏さんは、木のそばで眠りました。", "Baku slept by a tree."],
+      ["[それに]、獏さんは起きて、すっとしました。", "すると", "だから", "Then Baku woke up feeling refreshed.", "For “then (something happened)”, use すると."],
+      ["獏さんは「二人の話のおかげだよ」と言いました。", "Baku said, “It's thanks to your stories.”"]
+    ]},
+    {"title": "The end of summer", "lines": [
+      ["夏が終わります。[すると]、旅行も終わりです。", "それで", "それに", "Summer is ending. So the trip is ending too.", "For “so; and as a result”, use それで."],
+      ["楽しかったです。それに、友達もできました。", "It was fun. And I made friends too."],
+      ["まず、うちに手紙を書きます。", "First, I'll write a letter home."]
+    ]}
+  ],
+  "call": {
+    "from": "baku",
+    "about": "Baku calls from the teahouse after you reach the bottom of the slope.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["baku", "もしもし、獏だよ。", "Hello, it's Baku."],
+      ["you", "もしもし、獏さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["baku", "今日は、ありがとう。すっとしたよ。", "Thanks for today. I feel refreshed."],
+      ["you", "よかったです。それに、私たちも楽しかったです。", "Say you're glad, and you had fun too.", ["私たちも楽しかったです。"], ["よかったです。それで、私たちもつまらなかったです。", "残念です。それに、私たちも楽しかったです。"]],
+      ["baku", "古い町でも、いい夢を見てね。", "Have good dreams in the old town too."],
+      ["you", "はい。獏さんも、よく眠れるといいですね。", "Say you hope Baku sleeps well too.", ["獏さんもよく眠れるといいですね。"], ["はい。獏さんも、よく眠れればよかったです。", "いいえ。獏さんも、よく眠れるといいですね。"]],
+      ["baku", "ありがとう。じゃ、またね。", "Thanks. See you."]
+    ]
+  }
+}

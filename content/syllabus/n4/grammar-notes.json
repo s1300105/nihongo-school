@@ -2687,5 +2687,139 @@
     "For “glad that … didn't”, use なくてよかった."
    ]
   ]
+ },
+ "G157": {
+  "form": [
+   "verb (dictionary form) + こと",
+   "verb (dictionary form) + の (with 好き, 楽しい, etc.)"
+  ],
+  "points": [
+   "こと turns a verb into a noun: 日記を書くこと “writing a diary”.",
+   "Then use it like any noun, with が, は, を: 日記を書くことが好きです.",
+   "趣味は〜ことです says what your hobby is."
+  ],
+  "examples": [
+   [
+    "日記を書くことが好きです。",
+    "I like writing a diary.",
+    ""
+   ],
+   [
+    "趣味は小説を読むことです。",
+    "My hobby is reading novels.",
+    ""
+   ],
+   [
+    "夢を見ることは、獏さんの仕事です。",
+    "Seeing dreams is Baku's job.",
+    ""
+   ],
+   [
+    "旅行の日記を読むのは楽しいです。",
+    "Reading a travel diary is fun.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "日記を書くのことが好きです。",
+    "日記を書くことが好きです。",
+    "A verb goes straight before こと, with no の."
+   ],
+   [
+    "趣味は小説を読みことです。",
+    "趣味は小説を読むことです。",
+    "Use the dictionary form before こと."
+   ]
+  ]
+ },
+ "G160": {
+  "form": [
+   "period + に + number + 回"
+  ],
+  "points": [
+   "It says how often: “… times per (period)”.",
+   "The period comes first, with に: 一週間に二回 “twice a week”.",
+   "Count times with 回, not with つ or 人."
+  ],
+  "examples": [
+   [
+    "一週間に二回、プールに通います。",
+    "I go to the pool twice a week.",
+    ""
+   ],
+   [
+    "一日に三回、ご飯を食べます。",
+    "I eat three times a day.",
+    ""
+   ],
+   [
+    "一か月に一回、町に行きます。",
+    "I go into town once a month.",
+    ""
+   ],
+   [
+    "一年に二回、お祭りを開きます。",
+    "We hold a festival twice a year.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "一週間で二回、プールに通います。",
+    "一週間に二回、プールに通います。",
+    "The period takes に."
+   ],
+   [
+    "一日に三つ、ご飯を食べます。",
+    "一日に三回、ご飯を食べます。",
+    "Count how many times with 回."
+   ]
+  ]
+ },
+ "G138": {
+  "form": [
+   "plain form + といいですね",
+   "with friends: plain form + といいな / といいね"
+  ],
+  "points": [
+   "You say what you hope will happen: “I hope …”.",
+   "It is for things you can't control, like the weather or other people.",
+   "Use the plain form before と, not the ます-form."
+  ],
+  "examples": [
+   [
+    "獏さんがよく眠れるといいですね。",
+    "I hope Baku can sleep well.",
+    ""
+   ],
+   [
+    "明日、晴れるといいですね。",
+    "I hope it's sunny tomorrow.",
+    ""
+   ],
+   [
+    "また会えるといいですね。",
+    "I hope we can meet again.",
+    ""
+   ],
+   [
+    "今夜は、いい夢が見られるといいな。",
+    "I hope I can have a good dream tonight.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日、晴れますといいですね。",
+    "明日、晴れるといいですね。",
+    "Use the plain form before といい."
+   ],
+   [
+    "また会えるのといいですね。",
+    "また会えるといいですね。",
+    "The plain form goes straight before と."
+   ]
+  ]
  }
 }

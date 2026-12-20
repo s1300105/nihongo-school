@@ -3,6 +3,7 @@
 import { Mail, MailCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { APP_SCHEME, inNativeApp, nativePlugin } from "@/lib/native";
 import { createClient, createLinkSender } from "@/lib/supabase/browser";
 
 export function LoginForm({ next }: { next: string }) {
@@ -27,15 +28,45 @@ export function LoginForm({ next }: { next: string }) {
     setState(error ? "error" : "sent");
   }
 
-  async function google() {
-    await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
+  async function oauth(provider: "google" | "apple") {
+    const browser = nativePlugin("Browser");
+    if (inNativeApp() && browser) {
+      // In the iOS app, Google refuses to sign in inside the app's web view. Sign in on Apple's
+      // browser sheet instead; it comes back to the app's URL scheme, and the listener below hands
+      // the code to /auth/callback here, where this web view's cookie holds the PKCE verifier.
+      const { data } = await createClient().auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: `${APP_SCHEME}://auth/callback?next=${encodeURIComponent(next)}`, skipBrowserRedirect: true },
+      });
+      if (data?.url) await browser.open({ url: data.url, presentationStyle: "popover" });
+      return;
+    }
+    await createClient().auth.signInWithOAuth({ provider, options: { redirectTo: redirectTo() } });
   }
-
+  const google = () => oauth("google");
   // Sign in with Apple: the App Store asks for it next to Google (guideline 4.8). Shown once the Apple
   // provider is set up in Supabase Auth and NEXT_PUBLIC_APPLE_SIGN_IN=1 is set.
-  async function apple() {
-    await createClient().auth.signInWithOAuth({ provider: "apple", options: { redirectTo: redirectTo() } });
-  }
+  const apple = () => oauth("apple");
+
+  // iOS app: the browser sheet opens nihongoschool://auth/callback?code=…; finish signing in here.
+  useEffect(() => {
+    const app = nativePlugin("App");
+    if (!app) return;
+    let handle: { remove(): Promise<void> } | null = null;
+    let gone = false;
+    // The bridge returns the handle itself (not a promise); Promise.resolve takes either.
+    void Promise.resolve(
+      app.addListener("appUrlOpen", ({ url }) => {
+        if (!url.startsWith(`${APP_SCHEME}://auth/callback`)) return;
+        void nativePlugin("Browser")?.close().catch(() => {});
+        window.location.replace(`/auth/callback${new URL(url).search}`);
+      }),
+    ).then((h) => (gone ? void h.remove() : (handle = h)));
+    return () => {
+      gone = true;
+      void handle?.remove();
+    };
+  }, []);
 
   // While the link is out, check whether another device has signed this browser in.
   useEffect(() => {

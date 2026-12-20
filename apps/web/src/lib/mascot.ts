@@ -1,7 +1,8 @@
 /**
  * The characters: the kappa (the main character, who learns alongside the student) and four yokai friends.
  * All five are 3D, rendered as clips with a clear background (public/animations/mascot/). The Rive file
- * public/animations/kappa.riv is kept for guest yokai that have no clips (none in the app yet). Both are made
+ * public/animations/kappa.riv is kept for yokai that have no clips (none in the app). The town guests of N4 come
+ * as clips too, one by one; until then each stands in as a still picture (public/guests/). The clips are made
  * outside this repository (see docs/キャラクター素材の受け渡し.md). The app
  * relies only on the names below; a new export with the same names needs no code change.
  */
@@ -26,13 +27,28 @@ export type YokaiAction = Exclude<KappaAction, "walk">;
 export const YOKAI_ACTIONS = KAPPA_ACTIONS.filter((a): a is YokaiAction => a !== "walk");
 
 export type YokaiId = "chochin" | "tengu" | "tanuki" | "kitsune";
+/** The town guests of N4 (docs/世界観.md, 4.5 節): one in each town, who calls the student from there. */
+export const GUEST_IDS = ["ittan", "karakasa", "zashiki", "amabie", "ningyo", "oni", "nekomata", "baku"] as const;
+export type GuestId = (typeof GUEST_IDS)[number];
+export const isGuest = (id: string): id is GuestId => (GUEST_IDS as readonly string[]).includes(id);
 /** "kappa-side" is the kappa seen from the side, the one that walks along the journey map. */
-export type CharacterId = "kappa" | "kappa-side" | YokaiId;
+export type CharacterId = "kappa" | "kappa-side" | YokaiId | GuestId;
 
-/** The characters played from clips: the kappa, front and side, and the four yokai. Any other is drawn from kappa.riv. */
-export type ClippedId = "kappa" | "kappa-side" | YokaiId;
-const CLIPPED: ReadonlySet<CharacterId> = new Set<ClippedId>(["kappa", "kappa-side", "chochin", "tengu", "tanuki", "kitsune"]);
+/**
+ * The guests whose clips have come from the animation team (public/animations/mascot/, like the yokai): only the
+ * moves in GUEST_ACTIONS (the rest stand idle), 240 and 480 wide. A guest not here yet stands in as a still picture
+ * of its own (public/guests/<id>.svg, a soft shape in its town's colour), with no animation and nothing else fetched.
+ */
+const GUEST_CLIPS: ReadonlySet<GuestId> = new Set<GuestId>([]);
+export const GUEST_ACTIONS: ReadonlySet<KappaAction> = new Set(["idle", "joy", "sad", "think", "wave"]);
+export const GUEST_CLIP_WIDTH = 480;
+
+/** The characters played from clips: the kappa, front and side, the four yokai, and the guests whose clips have come.
+ * A guest without clips is a still picture (isStandIn); any other character is drawn from kappa.riv. */
+export type ClippedId = "kappa" | "kappa-side" | YokaiId | GuestId;
+const CLIPPED: ReadonlySet<CharacterId> = new Set<ClippedId>(["kappa", "kappa-side", "chochin", "tengu", "tanuki", "kitsune", ...GUEST_CLIPS]);
 export const isClipped = (id: CharacterId): id is ClippedId => CLIPPED.has(id);
+export const isStandIn = (id: CharacterId): boolean => isGuest(id) && !CLIPPED.has(id);
 
 /**
  * The clips: `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`, "stacked alpha" H.264 (the picture on top, its
@@ -50,11 +66,13 @@ export const LOOPING_CLIPS: ReadonlySet<KappaClip> = new Set(["idle", "walk", "t
 export const CLIP_WIDTHS = [240, 480, 960] as const;
 export type ClipWidth = (typeof CLIP_WIDTHS)[number];
 /** The move the clips can show: the side view stands for a move it does not have. */
-export const clipMove = (id: ClippedId, a: KappaAction): KappaAction => (id === "kappa-side" && !SIDE_ACTIONS.has(a) ? "idle" : a);
+export const clipMove = (id: ClippedId, a: KappaAction): KappaAction =>
+  (id === "kappa-side" && !SIDE_ACTIONS.has(a)) || (isGuest(id) && !GUEST_ACTIONS.has(a)) ? "idle" : a;
 /** What plays on the way from one move to the next: into and out of the walk, its joins first. */
 export const clipsBetween = (from: KappaAction | null, to: KappaAction): KappaClip[] =>
   to === "walk" ? (from === "walk" ? ["walk"] : ["walk_in", "walk"]) : from === "walk" ? ["walk_out", to] : [to];
-export const clipUrl = (id: ClippedId, clip: KappaClip, width: ClipWidth) => `${MASCOT_CLIPS}/${id}_${clip}.${width}.mp4`;
+export const clipUrl = (id: ClippedId, clip: KappaClip, width: ClipWidth) =>
+  `${MASCOT_CLIPS}/${id}_${clip}.${isGuest(id) ? Math.min(width, GUEST_CLIP_WIDTH) : width}.mp4`;
 
 type Character = { name: string; artboard: string; machine: string; still: string };
 const character = (name: string, artboard: string, id: CharacterId): Character => ({
@@ -62,7 +80,7 @@ const character = (name: string, artboard: string, id: CharacterId): Character =
   artboard,
   machine: `${artboard} Machine`,
   // The character standing (its idle pose), shown while the animation loads.
-  still: isClipped(id) ? `${MASCOT_CLIPS}/${id}-idle.webp` : `/animations/${id}-idle.webp`,
+  still: isStandIn(id) ? `/guests/${id}.svg` : isClipped(id) ? `${MASCOT_CLIPS}/${id}-idle.webp` : `/animations/${id}-idle.webp`,
 });
 export const CHARACTERS: Record<CharacterId, Character> = {
   kappa: character(MASCOT_NAME, "KappaFront", "kappa"),
@@ -71,6 +89,15 @@ export const CHARACTERS: Record<CharacterId, Character> = {
   tengu: character("Tengu", "Tengu", "tengu"),
   tanuki: character("Tanuki", "Tanuki", "tanuki"),
   kitsune: character("Kitsune", "Kitsune", "kitsune"),
+  // The guests, by the names they go by in a talk (the friends' book has their full names: lib/friends.ts).
+  ittan: character("Ittan", "Ittan", "ittan"),
+  karakasa: character("Kasa", "Karakasa", "karakasa"),
+  zashiki: character("Warashi", "Zashiki", "zashiki"),
+  amabie: character("Amabie", "Amabie", "amabie"),
+  ningyo: character("Ningyo", "Ningyo", "ningyo"),
+  oni: character("Oni", "Oni", "oni"),
+  nekomata: character("Nekomata", "Nekomata", "nekomata"),
+  baku: character("Baku", "Baku", "baku"),
 };
 export const CHARACTER_IDS = Object.keys(CHARACTERS) as CharacterId[];
 

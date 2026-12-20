@@ -10,6 +10,7 @@ import { isGraded, rng, shuffle, type Exercise, type Line, type Phrase } from ".
 import { wordForms } from "@/lib/glossary";
 import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
+import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
 
@@ -57,7 +58,23 @@ export function answers(lines: DialogueLine[], j: number) {
   return !called.length || called.includes(to.who);
 }
 
-const SPEAKER: Record<string, string> = { you: "You", kappa: "Kappa", tanuki: "Tanuki", kitsune: "Kitsune", tengu: "Tengu", chochin: "Chochin" };
+const SPEAKER: Record<string, string> = {
+  you: "You",
+  kappa: "Kappa",
+  tanuki: "Tanuki",
+  kitsune: "Kitsune",
+  tengu: "Tengu",
+  chochin: "Chochin",
+  // N4: each town's guest (their names in a talk: lib/mascot.ts), and the people of the towns.
+  ...Object.fromEntries(GUEST_IDS.map((id) => [id, CHARACTERS[id].name])),
+  shop: "Shopkeeper",
+  ojiisan: "Old fisherman",
+  clerk: "Clerk",
+  sailor: "Sailor",
+  kid: "Child",
+  guard: "Guard",
+  villager: "Local",
+};
 
 /** The lesson, the items it showed (one entry per meeting, for item_exposures), and for each exercise the items its
  * answer tests (for item memory; empty for cards, tips, stories, matches and saying aloud). */

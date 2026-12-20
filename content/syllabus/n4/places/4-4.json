@@ -1,0 +1,101 @@
+{
+  "words": {
+    "力": ["strength; power", "かっぱさんは力が強いです。", "Kappa is strong."],
+    "投げる": ["to throw", "石を投げました。", "I threw a stone."],
+    "打つ": ["to hit; to strike", "木を打ちます。", "I'll hit the wood."],
+    "下げる": ["to lower; to hang", "箱を下に下げました。", "I lowered the box."],
+    "上がる": ["to go up; to rise", "海の水が上がりました。", "The sea water rose."],
+    "下がる": ["to go down; to fall", "海の水が下がりました。", "The sea water went down."],
+    "立てる": ["to stand (something) up", "門の前に木を立てました。", "I stood a post up in front of the gate."],
+    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The village has a high share of children."],
+    "以下": ["… or less; below", "子どもは十歳以下です。", "The children are ten or under."]
+  },
+  "grammar": {
+    "G131": {
+      "explain": "The ば form: “if”. う-verbs: the last sound moves to the え-row + ば: 急ぐ → 急げば. る-verbs: 寝る → 寝れば. い-adjectives: 強い → 強ければ. ない → なければ. It often says what you need for a good result: 急げば、間に合います “if we hurry, we'll make it”.",
+      "examples": [["急げば、間に合います。", "If we hurry, we'll make it."], ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."]]
+    }
+  },
+  "sentences": [
+    ["かっぱさんは力が強いです。", "Kappa is strong."],
+    ["みんなの力が必要です。", "We need everyone's strength."],
+    ["みんなで力を出しましょう。", "Let's all put our strength in."],
+    ["石を投げました。", "I threw a stone."],
+    ["石を海に投げました。", "I threw a stone into the sea."],
+    ["かっぱさんはごみを箱に投げました。", "Kappa threw the trash into the box."],
+    ["木を打ちます。", "I'll hit the wood."],
+    ["雨が窓を打ちます。", "The rain beats on the window."],
+    ["かっぱさんが頭を打ちました。", "Kappa hit his head."],
+    ["箱を下に下げました。", "I lowered the box."],
+    ["電灯を下げてください。", "Please lower the lamp."],
+    ["かばんを手に下げて歩きました。", "I walked with my bag hanging from my hand."],
+    ["海の水が上がりました。", "The sea water rose."],
+    ["二階に上がってください。", "Please go upstairs."],
+    ["熱が上がりました。", "My fever went up."],
+    ["海の水が下がりました。", "The sea water went down."],
+    ["熱が下がりました。", "My fever went down."],
+    ["後ろに下がってください。", "Please step back."],
+    ["門の前に木を立てました。", "I stood a post up in front of the gate."],
+    ["本を立てておきましょう。", "Let's stand the books up."],
+    ["かさを立てておきます。", "I'll stand the umbrella up."],
+    ["村は子どもの割合が高いです。", "The village has a high share of children."],
+    ["大人の割合は少ないです。", "The share of grown-ups is small."],
+    ["子どもは十歳以下です。", "The children are ten or under."],
+    ["三人以下で来てください。", "Please come in groups of three or fewer."],
+    ["急げば、間に合います。", "If we hurry, we'll make it."],
+    ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
+    ["みんなで力を出せば、早く終わります。", "If we all put our strength in, we'll finish quickly."],
+    ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
+    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."]
+  ],
+  "dialogue": [
+    ["amabie", "風が強くなったね。ここの物を片付けよう。", "The wind has picked up. Let's tidy away the things here."],
+    ["kappa", "私は力が強いから、重い物を運ぶよ。", "I'm strong, so I'll carry the heavy things."],
+    ["you", "木を立てて、物を下げておきましょう。", "Let's stand up posts and hang things down low."],
+    ["amabie", "でも、時間が足りないかもしれない。", "But we might not have enough time."],
+    ["you", "みんなで急げば、間に合いますよ。", "If we all hurry, we'll make it."],
+    ["amabie", "そうだね。みんなで力を出せば、大丈夫だね！", "That's right. If we all put our strength in, it'll be all right!"]
+  ],
+  "questions": [
+    ["What will Kappa do?", "Carry the heavy things", "Throw stones", "Stand up posts"],
+    ["What is Amabie worried about?", "Not having enough time", "The boats", "The food"],
+    ["What do you say will help?", "Hurrying together", "Going home", "Waiting"]
+  ],
+  "homework": [
+    ["[急ぐば]、間に合います。", "急げば", "急ぎば", "If we hurry, we'll make it.", "For う-verbs, the last sound moves to the え-row + ば: 急げば."],
+    ["風が[強いば]、船は出ません。", "強ければ", "強くば", "If the wind is strong, the boats won't go out.", "For い-adjectives, drop い and add ければ: 強ければ."],
+    ["熱[を]下がりました。", "が", "に", "My fever went down.", "下がる happens by itself, so it takes が. With を, use 下げる."],
+    ["石を海[を]投げました。", "に", "が", "I threw a stone into the sea.", "Where you throw something takes に."]
+  ],
+  "translate": [
+    ["I threw a stone.", "石を[打ちました]。", "投げました", "投げるました", "The teacher wrote “threw”, so it is 投げました; 打ちました is hit."],
+    ["The sea water went down.", "海の水が[上がりました]。", "下がりました", "下がるました", "The teacher wrote “went down”, so it is 下がりました; 上がりました is went up."],
+    ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる is go down by itself."],
+    ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い."]
+  ],
+  "essay": [
+    {"title": "Before the wind", "lines": [
+      ["風が強くなりましたから、物を片付けました。", "The wind got strong, so we tidied things away."],
+      ["私は力が強いですから、重い物を運びました。", "I'm strong, so I carried the heavy things."],
+      ["みんなで[急ぐと]、間に合いました。", "急いだら", "急いだれば", "When we all hurried, we made it.", "For something that happened once, use 〜たら: 急いだら、間に合いました."]
+    ]},
+    {"title": "Amabie's worry", "lines": [
+      ["アマビエさんは、時間が足りないかもしれないと思いました。", "Amabie thought there might not be enough time."],
+      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all put our strength in, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
+      ["アマビエさんはうれしそうでした。", "Amabie looked happy."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki rolls up a sheet by the drying yard, hat held down against the wind.",
+    "lines": [
+      ["tanuki", "こんにちは！風が強いですね。", "Hi! The wind's strong, isn't it?"],
+      ["you", "はい。台風が来るかもしれません。", "Say yes, a typhoon might come.", ["台風が来るかもしれません。"], ["はい。台風が来ました。", "いいえ。台風が来るかもしれません。"]],
+      ["tanuki", "私の帽子が飛ぶかもしれません。", "My hat might blow away."],
+      ["you", "帽子を下げておけば、大丈夫ですよ。", "Say if Tanuki holds the hat down low, it'll be fine.", ["下げておけば大丈夫です。"], ["帽子を上げておけば、大丈夫ですよ。", "帽子を下げておけば、危険ですよ。"]],
+      ["tanuki", "はい。ありがとう！", "Right. Thanks!"],
+      ["you", "いいえ。じゃ、また。", "Say it's nothing, and see you.", ["いいえ。", "じゃ、また。"], ["いただきます。", "ごめんなさい。"]],
+      ["tanuki", "じゃ、また！", "See you!"]
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "words": {
+    "壁": ["wall", "灯台の壁は白いです。", "The lighthouse walls are white."],
+    "ガラス": ["glass", "窓のガラスは厚いです。", "The window glass is thick."],
+    "カーテン": ["curtain", "カーテンを閉めました。", "I closed the curtains."],
+    "終わり": ["the end", "夏の終わりです。", "It's the end of summer."],
+    "ひどい": ["terrible; awful", "ひどい風ですね。", "What a terrible wind."],
+    "点": ["point; dot", "大事な点は三つです。", "There are three important points."],
+    "回る": ["to go around; to turn", "灯台の光が回ります。", "The lighthouse light goes around."],
+    "規則": ["rule", "灯台には規則があります。", "The lighthouse has rules."]
+  },
+  "grammar": {
+    "G140": {
+      "explain": "Verb ない-form without い + ければなりません: “must, have to”. 閉める → 閉めなければなりません. It says something is needed, by a rule or because of the situation. With friends it is often shortened: 閉めなきゃ.",
+      "examples": [["窓を閉めなければなりません。", "We have to close the windows."], ["夜の間、電灯を付けておかなければなりません。", "We must keep the lamp on through the night."]]
+    }
+  },
+  "sentences": [
+    ["灯台の壁は白いです。", "The lighthouse walls are white."],
+    ["壁に地図があります。", "There's a map on the wall."],
+    ["壁は厚いですから、安全です。", "The walls are thick, so it's safe."],
+    ["窓のガラスは厚いです。", "The window glass is thick."],
+    ["ガラスのコップが割れました。", "A glass cup broke."],
+    ["ガラスの近くは危険です。", "It's dangerous near the glass."],
+    ["ガラスの窓から海が見えます。", "You can see the sea through the glass window."],
+    ["カーテンを閉めました。", "I closed the curtains."],
+    ["新しいカーテンを買いました。", "I bought new curtains."],
+    ["カーテンが揺れています。", "The curtains are swaying."],
+    ["夏の終わりです。", "It's the end of summer."],
+    ["話の終わりはどうでしたか。", "How was the end of the story?"],
+    ["今日の仕事はこれで終わりです。", "That's the end of today's work."],
+    ["ひどい風ですね。", "What a terrible wind."],
+    ["ひどい雨が降り出しました。", "A terrible rain started to fall."],
+    ["昨日はひどい天気でした。", "Yesterday the weather was awful."],
+    ["大事な点は三つです。", "There are three important points."],
+    ["海の上に小さい点が見えます。", "I can see a small dot on the sea."],
+    ["テストで八十点を取りました。", "I got eighty points on the test."],
+    ["灯台の光が回ります。", "The lighthouse light goes around."],
+    ["村を回りました。", "I went around the village."],
+    ["かっぱさんは灯台の中を回りました。", "Kappa went around inside the lighthouse."],
+    ["灯台には規則があります。", "The lighthouse has rules."],
+    ["規則は大事です。", "Rules are important."],
+    ["窓を閉めなければなりません。", "We have to close the windows."],
+    ["夜の間、電灯を付けておかなければなりません。", "We must keep the lamp on through the night."],
+    ["カーテンを閉めなければなりません。", "We must close the curtains."],
+    ["規則ですから、光を止めてはいけません。", "It's the rule, so we mustn't stop the light."],
+    ["朝まで待たなければなりません。", "We have to wait until morning."],
+    ["ひどい風ですから、外に出てはいけません。", "The wind is terrible, so we mustn't go out."]
+  ],
+  "dialogue": [
+    ["amabie", "ひどい風だね。台風が来たよ。", "What a terrible wind. The typhoon has come."],
+    ["you", "窓のカーテンを閉めなければなりませんね。", "We have to close the curtains."],
+    ["kappa", "ガラスの近くは危険だよ。壁の近くにいよう。", "It's dangerous near the glass. Let's stay by the wall."],
+    ["amabie", "でも、灯台の光は止めてはいけない。規則だから。", "But we mustn't stop the lighthouse light. It's the rule."],
+    ["you", "光が回っていますから、船は安心ですね。", "The light is going around, so the boats can feel safe."],
+    ["amabie", "うん。朝まで待たなければならないね。", "Yeah. We have to wait until morning."]
+  ],
+  "questions": [
+    ["What do you say you must close?", "The curtains", "The door", "The box"],
+    ["Where is it dangerous?", "Near the glass", "By the wall", "Upstairs"],
+    ["Why must the light keep going?", "It's the rule", "Kappa likes it", "It's broken"]
+  ],
+  "homework": [
+    ["窓を[閉めないければ]なりません。", "閉めなければ", "閉めなくれば", "We have to close the windows.", "Drop the い of 閉めない and add ければ: 閉めなければなりません."],
+    ["朝まで[待つなければ]なりません。", "待たなければ", "待ちなければ", "We have to wait until morning.", "Use the ない form: 待たない → 待たなければ."],
+    ["カーテン[を]揺れています。", "が", "に", "The curtains are swaying.", "揺れる happens by itself, so it takes が."],
+    ["[ひどいな]風ですね。", "ひどい", "ひどく", "What a terrible wind.", "An い-adjective goes straight before a noun: ひどい風."]
+  ],
+  "translate": [
+    ["The lighthouse walls are white.", "灯台の[ガラス]は白いです。", "壁", "壁な", "The teacher wrote “walls”, so it is 壁; ガラス is glass."],
+    ["I closed the curtains.", "[壁]を閉めました。", "カーテン", "カーテンな", "The teacher wrote “curtains”, so it is カーテン."],
+    ["It's the end of summer.", "夏の[点]です。", "終わり", "終わりな", "The teacher wrote “end”, so it is 終わり; 点 is a point."],
+    ["The lighthouse light goes around.", "灯台の光が[揺れます]。", "回ります", "回るます", "The teacher wrote “goes around”, so it is 回ります; 揺れます is shakes."]
+  ],
+  "essay": [
+    {"title": "The typhoon", "lines": [
+      ["夜、台風が来ました。ひどい風でした。", "At night the typhoon came. The wind was terrible."],
+      ["私たちはカーテンを[閉めないなければ]なりませんでした。", "閉めなければ", "閉めなくれば", "We had to close the curtains.", "Drop the い of 閉めない and add ければ: 閉めなければ."],
+      ["壁の近くで待ちました。", "We waited by the wall."]
+    ]},
+    {"title": "The light", "lines": [
+      ["灯台の光は止めてはいけません。", "The lighthouse light must not be stopped."],
+      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the lighthouse's rule.", "Amabie said it is the rule: 規則."],
+      ["光が回っていますから、船は安心です。", "The light is going around, so the boats are safe."]
+    ]}
+  ]
+}

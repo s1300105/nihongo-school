@@ -1158,5 +1158,367 @@
     "The family's plan wasn't Warashi's choice, so it is ことになりました."
    ]
   ]
+ },
+ "G145": {
+  "form": [
+   "plain form + かもしれません (might)",
+   "N／な-adjective + かもしれません (no だ)",
+   "with friends: かもしれない"
+  ],
+  "points": [
+   "Use it when you think something is possible but you're not sure.",
+   "Nouns and な-adjectives drop だ: 雨かもしれません.",
+   "It is less sure than でしょう."
+  ],
+  "examples": [
+   [
+    "今夜、台風が来るかもしれません。",
+    "A typhoon might come tonight.",
+    ""
+   ],
+   [
+    "明日は雨かもしれません。",
+    "It might rain tomorrow.",
+    ""
+   ],
+   [
+    "船は出ないかもしれませんね。",
+    "The boats might not go out.",
+    ""
+   ],
+   [
+    "風が強くなるかもしれないね。",
+    "The wind might get strong.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日は雨だかもしれません。",
+    "明日は雨かもしれません。",
+    "A noun goes straight before かもしれません, without だ."
+   ]
+  ]
+ },
+ "G125": {
+  "form": [
+   "verb て-form + おきます"
+  ],
+  "points": [
+   "Do something now, ready for later: 水を用意しておきます.",
+   "It can also mean leaving something as it is: 窓を閉めておきます.",
+   "With friends, 〜ておく often sounds like 〜とく."
+  ],
+  "examples": [
+   [
+    "台風の前に、水を用意しておきます。",
+    "Before the typhoon, I'll get water ready.",
+    ""
+   ],
+   [
+    "電灯を準備しておきましょう。",
+    "Let's get the lamps ready.",
+    ""
+   ],
+   [
+    "窓を閉めておきます。",
+    "I'll close the windows (and leave them shut).",
+    ""
+   ],
+   [
+    "食べ物を買っておきました。",
+    "I bought food in advance.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "水を用意しますおきます。",
+    "水を用意しておきます。",
+    "Before おきます, use the て-form."
+   ]
+  ]
+ },
+ "G130": {
+  "form": [
+   "verb た-form + ら",
+   "い-adjective: 〜かったら (強かったら)",
+   "N／な-adjective: 〜だったら (雨だったら)"
+  ],
+  "points": [
+   "It means “if” or “when (after)”.",
+   "もし at the front makes it clearly “if”.",
+   "The second part can be a request or a suggestion: 〜てください, 〜ましょう."
+  ],
+  "examples": [
+   [
+    "台風が来たら、灯台に逃げてください。",
+    "If the typhoon comes, run to the lighthouse.",
+    ""
+   ],
+   [
+    "もし火が強くなったら、外に出ます。",
+    "If the fire gets strong, I'll go outside.",
+    ""
+   ],
+   [
+    "水が増えたら、高い所に行きましょう。",
+    "If the water rises, let's go somewhere high.",
+    ""
+   ],
+   [
+    "もし時間があったら、来てください。",
+    "If you have time, please come.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "台風が来るたら、灯台に逃げてください。",
+    "台風が来たら、灯台に逃げてください。",
+    "“If” uses the た-form + ら."
+   ]
+  ]
+ },
+ "G131": {
+  "form": [
+   "う-verb: え-row + ば (急ぐ → 急げば)",
+   "る-verb: 〜れば (寝る → 寝れば)",
+   "い-adjective: 〜ければ (強い → 強ければ)",
+   "ない → なければ"
+  ],
+  "points": [
+   "It means “if”, often what you need for a good result.",
+   "The second part is usually a result, not a request.",
+   "For a request after “if”, 〜たら is easier."
+  ],
+  "examples": [
+   [
+    "急げば、間に合います。",
+    "If we hurry, we'll make it.",
+    ""
+   ],
+   [
+    "風が強ければ、船は出ません。",
+    "If the wind is strong, the boats won't go out.",
+    ""
+   ],
+   [
+    "みんなで力を出せば、早く終わります。",
+    "If we all put our strength in, we'll finish quickly.",
+    ""
+   ],
+   [
+    "水が上がれば、高い所に逃げます。",
+    "If the water rises, we'll run somewhere high.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "急ぐば、間に合います。",
+    "急げば、間に合います。",
+    "For う-verbs, the last sound moves to the え-row + ば."
+   ]
+  ]
+ },
+ "G132": {
+  "form": [
+   "plain (dictionary) form + と"
+  ],
+  "points": [
+   "It tells what always happens: A, then B.",
+   "Use it for machines, nature, and directions: ボタンを押すと、ベルが鳴ります.",
+   "Don't end the second part with a request or a wish. Use 〜たら for that."
+  ],
+  "examples": [
+   [
+    "ボタンを押すと、ベルが鳴ります。",
+    "When you press the button, the bell rings.",
+    ""
+   ],
+   [
+    "この白いボタンを押すと、電灯が付きます。",
+    "If you press this white button, the lamp comes on.",
+    ""
+   ],
+   [
+    "春になると、花が咲きます。",
+    "When spring comes, flowers bloom.",
+    ""
+   ],
+   [
+    "この道具を使うと、早く直ります。",
+    "If you use this tool, it gets fixed quickly.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "ボタンを押したと、ベルが鳴ります。",
+    "ボタンを押すと、ベルが鳴ります。",
+    "Before と, use the dictionary form."
+   ]
+  ]
+ },
+ "G133": {
+  "form": [
+   "plain form + なら",
+   "N + なら (no だ)"
+  ],
+  "points": [
+   "It picks up what someone said and adds advice or an opinion about it.",
+   "村に行くなら、電灯を持っていって: the going hasn't happened yet.",
+   "Nouns go straight before なら: かっぱさんなら."
+  ],
+  "examples": [
+   [
+    "村に行くなら、この電灯を持っていってください。",
+    "If you're going to the village, take this lamp.",
+    ""
+   ],
+   [
+    "かっぱさんなら、大丈夫です。",
+    "If it's Kappa, it'll be fine.",
+    ""
+   ],
+   [
+    "お茶なら、あそこの店がいいですよ。",
+    "If it's tea you want, that shop is good.",
+    ""
+   ],
+   [
+    "都合が悪いなら、別の時間でもいいですよ。",
+    "If it's bad for you, another time is fine.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんだなら、大丈夫です。",
+    "かっぱさんなら、大丈夫です。",
+    "A noun goes straight before なら, without だ."
+   ]
+  ]
+ },
+ "G134": {
+  "form": [
+   "verb て-form + も (来ても)",
+   "い-adjective: 〜くても (強くても)",
+   "N／な-adjective: 〜でも (雨でも)"
+  ],
+  "points": [
+   "It means “even if”: the first part doesn't change the second.",
+   "い-adjectives drop い and add くても.",
+   "Nouns and な-adjectives take でも."
+  ],
+  "examples": [
+   [
+    "台風が来ても、灯台は大丈夫です。",
+    "Even if the typhoon comes, the lighthouse will be fine.",
+    ""
+   ],
+   [
+    "風が強くても、ベルは鳴ります。",
+    "Even if the wind is strong, the bell will ring.",
+    ""
+   ],
+   [
+    "雨が降っても、神社で祈ります。",
+    "Even if it rains, I'll pray at the shrine.",
+    ""
+   ],
+   [
+    "心配しても、天気は変わりません。",
+    "Even if you worry, the weather won't change.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "風が強いても、ベルは鳴ります。",
+    "風が強くても、ベルは鳴ります。",
+    "For い-adjectives, use 〜くても."
+   ]
+  ]
+ },
+ "G140": {
+  "form": [
+   "verb ない-form without い + ければなりません",
+   "with friends: 〜なきゃ"
+  ],
+  "points": [
+   "It means “must, have to”: a rule or the situation needs it.",
+   "閉めない → 閉めなければなりません.",
+   "The opposite, “don't have to”, is 〜なくてもいい (G139)."
+  ],
+  "examples": [
+   [
+    "窓を閉めなければなりません。",
+    "We have to close the windows.",
+    ""
+   ],
+   [
+    "夜の間、電灯を付けておかなければなりません。",
+    "We must keep the lamp on through the night.",
+    ""
+   ],
+   [
+    "カーテンを閉めなければなりません。",
+    "We must close the curtains.",
+    ""
+   ],
+   [
+    "朝まで待たなければなりません。",
+    "We have to wait until morning.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "朝まで待つなければなりません。",
+    "朝まで待たなければなりません。",
+    "Use the ない form: 待たない → 待たなければ."
+   ]
+  ]
+ },
+ "G139": {
+  "form": [
+   "verb ない-form without い + くてもいいです"
+  ],
+  "points": [
+   "It means “you don't have to”: no need to do it.",
+   "逃げない → 逃げなくてもいいです.",
+   "Compare 〜なければなりません (must)."
+  ],
+  "examples": [
+   [
+    "もう逃げなくてもいいです。",
+    "You don't have to run anymore.",
+    ""
+   ],
+   [
+    "今日は電灯を付けなくてもいいです。",
+    "You don't have to turn on the lamp today.",
+    ""
+   ],
+   [
+    "明日は早く起きなくてもいいです。",
+    "You don't have to get up early tomorrow.",
+    ""
+   ],
+   [
+    "もう心配しなくてもいいですよ。",
+    "You don't have to worry anymore.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "もう逃げないてもいいです。",
+    "もう逃げなくてもいいです。",
+    "Drop the い of 逃げない and add くても."
+   ]
+  ]
  }
 }

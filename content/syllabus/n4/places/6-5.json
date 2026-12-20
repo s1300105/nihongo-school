@@ -1,0 +1,87 @@
+{
+  "words": {
+    "楽しむ": ["to enjoy", "お祭りを楽しみました。", "We enjoyed the festival."],
+    "楽しみ": ["something to look forward to", "明日の試合が楽しみです。", "I'm looking forward to tomorrow's contest."],
+    "遊び": ["play; game", "子どもの遊びを見ました。", "I watched the children's games."],
+    "悲しい": ["sad", "友達と別れるのは悲しいです。", "Parting from friends is sad."],
+    "趣味": ["hobby", "私の趣味は踊りです。", "My hobby is dancing."],
+    "興味": ["interest", "日本の文化に興味があります。", "I'm interested in Japanese culture."],
+    "ピアノ": ["piano", "ピアノを習っています。", "I'm learning the piano."],
+    "コンサート": ["concert", "夏のコンサートに行きました。", "I went to a summer concert."]
+  },
+  "grammar": {
+    "G151": {
+      "explain": "Adjective stem + がる: how someone else seems to feel or want, from what you see. ほしい → ほしがる, 〜たい → 〜たがる, 恥ずかしい → 恥ずかしがる. Use it for other people, not for yourself: かっぱさんは踊りたがっています “Kappa seems to want to dance”.",
+      "examples": [["かっぱさんは踊りたがっています。", "Kappa is eager to dance."], ["子どもがおもちゃをほしがっています。", "The child wants the toy."]]
+    }
+  },
+  "sentences": [
+    ["お祭りを楽しみました。", "We enjoyed the festival."],
+    ["みんなで踊りを楽しみましょう。", "Let's all enjoy the dance."],
+    ["島の生活を楽しんでいます。", "I'm enjoying island life."],
+    ["明日の試合が楽しみです。", "I'm looking forward to tomorrow's contest."],
+    ["お祭りは一年の楽しみです。", "The festival is the treat of the year."],
+    ["鬼さんの太鼓が楽しみです。", "I'm looking forward to Oni's drumming."],
+    ["子どもの遊びを見ました。", "I watched the children's games."],
+    ["昔の遊びを習いました。", "I learned old games."],
+    ["遊びの時間です。", "It's playtime."],
+    ["友達と別れるのは悲しいです。", "Parting from friends is sad."],
+    ["悲しい歌ですね。", "It's a sad song."],
+    ["お祭りが終わって、少し悲しいです。", "The festival's over and I'm a little sad."],
+    ["私の趣味は踊りです。", "My hobby is dancing."],
+    ["鬼さんの趣味は太鼓です。", "Oni's hobby is the drum."],
+    ["趣味は何ですか。", "What are your hobbies?"],
+    ["日本の文化に興味があります。", "I'm interested in Japanese culture."],
+    ["かっぱさんは踊りに興味があります。", "Kappa is interested in dancing."],
+    ["ピアノを習っています。", "I'm learning the piano."],
+    ["鬼さんはピアノも弾けます。", "Oni can play the piano too."],
+    ["夏のコンサートに行きました。", "I went to a summer concert."],
+    ["お祭りの後で、コンサートがあります。", "There's a concert after the festival."],
+    ["かっぱさんは踊りたがっています。", "Kappa is eager to dance."],
+    ["子どもがおもちゃをほしがっています。", "The child wants the toy."],
+    ["鬼さんは恥ずかしがりました。", "Oni acted shy."],
+    ["子どもたちは遊びたがっています。", "The children want to play."],
+    ["かっぱさんは寂しがっています。", "Kappa seems lonely."],
+    ["人魚さんはコンサートに行きたがっていました。", "Ningyo wanted to go to the concert."],
+    ["みんな鬼さんの太鼓を聞きたがっています。", "Everyone wants to hear Oni's drumming."],
+    ["人魚さんはピアノを聞きたがっています。", "Ningyo wants to hear the piano."],
+    ["お祭りの踊りに興味がありますか。", "Are you interested in the festival dance?"]
+  ],
+  "dialogue": [
+    ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],
+    ["oni", "かっぱさんは踊りたがっているね。一緒に踊ろうか。", "Kappa's itching to dance. Shall we dance together?"],
+    ["you", "鬼さんの趣味は太鼓ですか。", "Is your hobby the drum, Oni?"],
+    ["oni", "うん。でも、ピアノにも興味があるんだ。", "Yeah. But I'm also interested in the piano."],
+    ["you", "明日の試合が楽しみですね。", "I'm looking forward to tomorrow's contest."],
+    ["oni", "うん。みんな僕の太鼓を聞きたがっているから、一生懸命打つよ。", "Yeah. Everyone wants to hear my drumming, so I'll play as hard as I can."]
+  ],
+  "questions": [
+    ["What does Kappa want to do?", "Dance", "Eat", "Sleep"],
+    ["What else is Oni interested in?", "The piano", "Swimming", "Manga"],
+    ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "To win a toy", "To meet Kitsune"]
+  ],
+  "homework": [
+    ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa is eager to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],
+    ["子どもがおもちゃを[ほしいがって]います。", "ほしがって", "ほしくがって", "The child wants the toy.", "Drop the い of ほしい: ほしがっています."],
+    ["日本の文化[を]興味があります。", "に", "が", "I'm interested in Japanese culture.", "What you're interested in takes に: 〜に興味があります."],
+    ["明日の試合が[楽しむ]です。", "楽しみ", "楽しい", "I'm looking forward to tomorrow's contest.", "Something you look forward to is 楽しみです."]
+  ],
+  "translate": [
+    ["My hobby is dancing.", "私の[興味]は踊りです。", "趣味", "趣味な", "The teacher wrote “hobby”, so it is 趣味; 興味 is interest."],
+    ["It's a sad song.", "[楽しい]歌ですね。", "悲しい", "悲しいな", "The teacher wrote “sad”, so it is 悲しい."],
+    ["We enjoyed the festival.", "お祭りを[楽しみでした]。", "楽しみました", "楽しむました", "The teacher wrote “enjoyed”, so it is the verb 楽しみました."],
+    ["I went to a summer concert.", "夏の[ピアノ]に行きました。", "コンサート", "コンサートな", "The teacher wrote “concert”, so it is コンサート."]
+  ],
+  "essay": [
+    {"title": "The dance ring", "lines": [
+      ["夜、みんなで踊りを楽しみました。", "At night, we all enjoyed the dance."],
+      ["私は[踊りたいがりました]。", "踊りたかったです", "踊りたがりです", "I wanted to dance.", "For yourself, say 踊りたかったです; がる is for other people."],
+      ["鬼さんと一緒に踊りました。", "I danced with Oni."]
+    ]},
+    {"title": "Oni's hobby", "lines": [
+      ["鬼さんの趣味は太鼓です。", "Oni's hobby is the drum."],
+      ["でも、ピアノにも[趣味]があります。", "興味", "興味な", "But Oni is also interested in the piano.", "Being interested is 興味がある; 趣味 is a hobby."],
+      ["明日の試合が楽しみです。", "I'm looking forward to tomorrow's contest."]
+    ]}
+  ]
+}

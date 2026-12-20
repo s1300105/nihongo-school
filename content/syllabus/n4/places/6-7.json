@@ -1,0 +1,89 @@
+{
+  "words": {
+    "一度": ["once; one time", "一度、島に行きました。", "I went to the island once."],
+    "ほとんど": ["almost; hardly (with a negative)", "宿題はほとんど終わりました。", "My homework is almost done."],
+    "全然": ["not at all (with a negative)", "全然わかりません。", "I don't understand at all."],
+    "ちっとも": ["not a bit (with a negative)", "ちっとも怖くないです。", "It's not a bit scary."],
+    "それほど": ["(not) that much", "それほど難しくないです。", "It's not that difficult."],
+    "そんなに": ["(not) so much; that much", "そんなに心配しなくてもいいです。", "You don't have to worry so much."],
+    "ほど": ["about; (not) as … as", "三十分ほど待ちました。", "I waited about thirty minutes."],
+    "スクリーン": ["screen", "会場に大きいスクリーンがあります。", "There's a big screen at the venue."]
+  },
+  "grammar": {
+    "G158": {
+      "explain": "N + しか + negative: “only (and no more)”. 一度しか練習しませんでした “I only practiced once”. しか always goes with a negative verb, and it sounds like “not enough”. Compare だけ, which is neutral: 一度だけ練習しました.",
+      "examples": [["一度しか練習しませんでした。", "I only practiced once."], ["お金が百円しかありません。", "I only have 100 yen."]]
+    }
+  },
+  "sentences": [
+    ["一度、島に行きました。", "I went to the island once."],
+    ["一度見ました。", "I saw it once."],
+    ["鬼さんの太鼓を一度聞きました。", "I heard Oni's drum once."],
+    ["一度、着物を着てみたいです。", "I want to try wearing a kimono once."],
+    ["宿題はほとんど終わりました。", "My homework is almost done."],
+    ["お祭りの準備はほとんどできました。", "The festival preparations are almost done."],
+    ["ほとんど寝ませんでした。", "I hardly slept."],
+    ["全然わかりません。", "I don't understand at all."],
+    ["全然怖くないですよ。", "It's not scary at all."],
+    ["昨日は全然寝られませんでした。", "I couldn't sleep at all last night."],
+    ["ちっとも怖くないです。", "It's not a bit scary."],
+    ["かっぱさんはちっとも疲れません。", "Kappa doesn't get the least bit tired."],
+    ["この水はちっとも冷たくないです。", "This water isn't a bit cold."],
+    ["それほど難しくないです。", "It's not that difficult."],
+    ["今日はそれほど暑くないです。", "It's not that hot today."],
+    ["鬼さんの太鼓はそれほど大きくないです。", "Oni's drum isn't that big."],
+    ["そんなに心配しなくてもいいです。", "You don't have to worry so much."],
+    ["そんなに速く歩かないでください。", "Please don't walk so fast."],
+    ["三十分ほど待ちました。", "I waited about thirty minutes."],
+    ["鬼さんほど上手じゃありません。", "I'm not as good as Oni."],
+    ["会場に大きいスクリーンがあります。", "There's a big screen at the venue."],
+    ["スクリーンで試合を見ました。", "We watched the contest on the screen."],
+    ["一度しか練習しませんでした。", "I only practiced once."],
+    ["お金が百円しかありません。", "I only have 100 yen."],
+    ["試合まで一時間しかありません。", "There's only an hour until the contest."],
+    ["かっぱさんは魚しか食べません。", "Kappa eats nothing but fish."],
+    ["この町には城が一つしかありません。", "This town has only one castle."],
+    ["川の水はほとんど動きません。", "The river water hardly moves."],
+    ["全然知りませんでした。", "I didn't know at all."],
+    ["鬼さんはそんなに怖くないです。", "Oni isn't that scary."],
+    ["川ほど深くないです。", "It's not as deep as a river."],
+    ["スクリーンに鬼さんが見えます。", "Oni can be seen on the screen."]
+  ],
+  "dialogue": [
+    ["oni", "僕、新しい歌は一度しか練習しなかった……。", "I only practiced the new song once…"],
+    ["kappa", "大丈夫だよ。鬼さんの太鼓は全然悪くないよ。", "It's fine. Your drumming isn't bad at all."],
+    ["you", "そんなに心配しなくてもいいですよ。", "You don't have to worry so much."],
+    ["oni", "でも、会場には大きいスクリーンがあって、みんなが見るんだ。", "But there's a big screen at the venue, and everyone will watch."],
+    ["you", "大きい音で打てば、ちっとも怖くないですよ。", "If you play loud, it won't be a bit scary."],
+    ["oni", "そうだね。試合まで一時間しかない。もう一度練習するよ。", "Right. There's only an hour until the contest. I'll practice once more."]
+  ],
+  "questions": [
+    ["How many times did Oni practice the new song?", "Only once", "Ten times", "Never"],
+    ["What is at the venue?", "A big screen", "A piano", "A boat"],
+    ["How long until the contest?", "Only an hour", "A day", "Thirty minutes"]
+  ],
+  "homework": [
+    ["一度しか[練習しました]。", "練習しませんでした", "練習しています", "I only practiced once.", "しか always goes with a negative: 練習しませんでした."],
+    ["お金が百円しか[あります]。", "ありません", "ありました", "I only have 100 yen.", "しか always goes with a negative: ありません."],
+    ["全然[わかります]。", "わかりません", "わかりました", "I don't understand at all.", "全然 goes with a negative: わかりません."],
+    ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about thirty minutes.", "ほど goes straight after the time: 三十分ほど."]
+  ],
+  "translate": [
+    ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度."],
+    ["My homework is almost done.", "宿題は[全然]終わりました。", "ほとんど", "ほとんどに", "The teacher wrote “almost”, so it is ほとんど; 全然 needs a negative."],
+    ["It's not that difficult.", "[とても]難しくないです。", "それほど", "それほどに", "The teacher wrote “not that”, so it is それほど."],
+    ["There's a big screen at the venue.", "会場に大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "The teacher wrote “screen”, so it is スクリーン."]
+  ],
+  "essay": [
+    {"title": "Before the contest", "lines": [
+      ["鬼さんは新しい歌を一度しか[練習しました]。", "練習しませんでした", "練習しています", "Oni only practiced the new song once.", "しか always goes with a negative."],
+      ["鬼さんは少し心配でした。", "Oni was a little worried."],
+      ["でも、鬼さんの太鼓は全然悪くないです。", "But Oni's drumming isn't bad at all."]
+    ]},
+    {"title": "One hour", "lines": [
+      ["試合まで一時間しかありません。", "There's only an hour until the contest."],
+      ["会場には大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "There's a big screen at the venue.", "Oni said everyone will watch on a big screen: スクリーン."],
+      ["鬼さんはもう一度練習しました。", "Oni practiced once more."]
+    ]}
+  ]
+}

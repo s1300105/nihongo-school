@@ -1,0 +1,98 @@
+{
+  "words": {
+    "食料品": ["groceries; food items", "食料品の店に行きます。", "I'll go to the grocery shop."],
+    "もちろん": ["of course", "もちろん行きます。", "Of course I'll go."],
+    "ぜひ": ["by all means; definitely", "ぜひ来てください。", "Please do come."],
+    "招待": ["invitation; (with する) to invite", "お祝いに招待されました。", "I was invited to the celebration."],
+    "お祝い": ["celebration; congratulations", "勝ったお祝いをします。", "We'll celebrate the win."],
+    "出席": ["attendance; (with する) to attend", "会議に出席しました。", "I attended the meeting."]
+  },
+  "grammar": {
+    "G159": {
+      "explain": "Number + も: “as many as, as much as”. It shows the number feels large: 百人も来ました “as many as a hundred people came”. 三十分も待ちました “I waited a whole thirty minutes”.",
+      "examples": [["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole thousand yen for sweets."], ["店の前で三十分も待ちました。", "We waited a whole thirty minutes in front of the stall."]]
+    }
+  },
+  "sentences": [
+    ["食料品の店に行きます。", "I'll go to the grocery shop."],
+    ["お祭りの前に、食料品を買いました。", "I bought food before the festival."],
+    ["食料品は二階で売っています。", "Groceries are sold on the second floor."],
+    ["もちろん行きます。", "Of course I'll go."],
+    ["もちろん、鬼さんが勝ちました。", "Of course, Oni won."],
+    ["もちろん大丈夫です。", "Of course it's fine."],
+    ["ぜひ来てください。", "Please do come."],
+    ["ぜひ食べてみてください。", "You really must try it."],
+    ["ぜひ、また会いましょう。", "Let's definitely meet again."],
+    ["お祝いに招待されました。", "I was invited to the celebration."],
+    ["友達を家に招待しました。", "I invited a friend to my house."],
+    ["招待の手紙をもらいました。", "I got an invitation letter."],
+    ["勝ったお祝いをします。", "We'll celebrate the win."],
+    ["お祝いにお菓子をもらいました。", "I got sweets as a congratulations gift."],
+    ["みんなでお祝いしましょう。", "Let's all celebrate."],
+    ["会議に出席しました。", "I attended the meeting."],
+    ["お祝いの会に出席します。", "I'll attend the celebration."],
+    ["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole thousand yen for sweets."],
+    ["店の前で三十分も待ちました。", "We waited a whole thirty minutes in front of the stall."],
+    ["鬼さんは一時間も太鼓を打ちました。", "Oni played the drum for a whole hour."],
+    ["お祝いに百人も来ました。", "As many as a hundred people came to the celebration."],
+    ["鬼さんは三回も練習しました。", "Oni practiced three whole times."],
+    ["試合の前は、毎日三時間も練習しました。", "Before the contest, Oni practiced a whole three hours every day."],
+    ["もちろん、ぜひ出席します。", "Of course, I'll definitely attend."],
+    ["お祝いの会に招待してくれて、ありがとう。", "Thank you for inviting me to the celebration."],
+    ["お祝いの食料品を集めました。", "We collected food for the celebration."],
+    ["ぜひ、お祝いに来てください。", "Please be sure to come to the celebration."],
+    ["もちろん、かっぱさんも招待します。", "Of course, I'll invite Kappa too."],
+    ["鬼さんの家族も出席しました。", "Oni's family attended too."],
+    ["店の人は「もちろん、いいですよ」と言いました。", "The shop owner said, “Of course, that's fine.”"]
+  ],
+  "dialogue": [
+    ["oni", "勝ったよ！試合に勝った！", "I won! I won the contest!"],
+    ["kappa", "よかったね！もちろん勝つと思っていたよ。", "Great! Of course I thought you'd win."],
+    ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thank you. There's a celebration tonight. I'm inviting you two. Please come."],
+    ["you", "ありがとうございます。もちろん出席します。", "Thank you. Of course we'll attend."],
+    ["kappa", "お祝いの前に、店でお菓子に千円も払ったよ。", "Before the celebration, I spent a whole thousand yen on sweets at the stalls."],
+    ["oni", "千円も？かっぱさん、すごいね。", "A thousand yen? Kappa, that's a lot."]
+  ],
+  "questions": [
+    ["What happened at the contest?", "Oni won", "Oni lost", "It was cancelled"],
+    ["What is Oni having tonight?", "A celebration", "Another contest", "A concert"],
+    ["How much did Kappa spend on sweets?", "A thousand yen", "A hundred yen", "Nothing"]
+  ],
+  "homework": [
+    ["かっぱさんはお菓子に[千円を]払いました。", "千円も", "千円に", "Kappa paid a whole thousand yen for sweets.", "To show the number feels large, use number + も: 千円も."],
+    ["店の前で三十分[ほど]待ちました。", "も", "まで", "We waited a whole thirty minutes in front of the stall.", "To show it felt long, use も: 三十分も."],
+    ["[ぜひに]来てください。", "ぜひ", "ぜひで", "Please do come.", "ぜひ goes straight before the verb."],
+    ["お祝いの会[を]出席します。", "に", "が", "I'll attend the celebration.", "What you attend takes に: 会に出席する."]
+  ],
+  "translate": [
+    ["Of course I'll go.", "[ぜひ]行きます。", "もちろん", "もちろんに", "The teacher wrote “of course”, so it is もちろん."],
+    ["I invited a friend to my house.", "友達を家に[お祝い]しました。", "招待", "招待な", "The teacher wrote “invited”, so it is 招待."],
+    ["I'll go to the grocery shop.", "[お祝い]の店に行きます。", "食料品", "食料品な", "The teacher wrote “grocery”, so it is 食料品."],
+    ["Let's all celebrate.", "みんなで[出席]しましょう。", "お祝い", "お祝いな", "The teacher wrote “celebrate”, so it is お祝い."]
+  ],
+  "essay": [
+    {"title": "Oni won", "lines": [
+      ["今日、鬼さんは太鼓の試合に勝ちました。", "Today Oni won the drum contest."],
+      ["鬼さんは私たちをお祝いに[出席]しました。", "招待", "招待な", "Oni invited us to the celebration.", "Oni asked us to come: 招待しました."],
+      ["もちろん出席します。", "Of course we'll attend."]
+    ]},
+    {"title": "Sweets", "lines": [
+      ["お祝いの前に、店でお菓子を買いました。", "Before the celebration, I bought sweets at the stalls."],
+      ["お菓子に[千円を]払いました。", "千円も", "千円に", "I paid a whole thousand yen for sweets.", "To show the amount feels large, use number + も: 千円も."],
+      ["とてもおいしかったです。", "They were very good."]
+    ]}
+  ],
+  "meet": {
+    "who": "chochin",
+    "about": "Chochin glows among the festival lanterns over the stalls.",
+    "lines": [
+      ["chochin", "こんばんは。鬼さんが勝ちましたね。", "Good evening. Oni won, didn't he?"],
+      ["you", "はい。もちろん勝ちました。", "Say yes, of course Oni won.", ["もちろん勝ちました。"], ["はい。もちろん負けました。", "いいえ。もちろん勝ちました。"]],
+      ["chochin", "私もお祝いに招待されました。", "I was invited to the celebration too."],
+      ["you", "ぜひ一緒に行きましょう。", "Say you should definitely go together.", ["一緒に行きましょう。"], ["ぜひ一人で行きましょう。", "ぜひ一緒に行きました。"]],
+      ["chochin", "はい。会場を明るくしますね。", "Yes. I'll light up the venue."],
+      ["you", "ありがとうございます。", "Thank Chochin.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["chochin", "では、会場で。", "See you at the venue."]
+    ]
+  }
+}

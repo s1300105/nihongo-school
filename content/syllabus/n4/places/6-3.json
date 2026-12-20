@@ -1,0 +1,100 @@
+{
+  "words": {
+    "連れる": ["to take (someone) along", "子どもを連れて、お祭りに行きます。", "I'll take the children to the festival."],
+    "騒ぐ": ["to make noise; to be rowdy", "子どもたちが騒いでいます。", "The children are being noisy."],
+    "叱る": ["to scold", "お母さんが子どもを叱りました。", "The mother scolded the child."],
+    "怒る": ["to get angry", "先生が怒りました。", "The teacher got angry."],
+    "いじめる": ["to bully; to pick on", "小さい子をいじめてはいけません。", "You mustn't pick on little kids."],
+    "泣く": ["to cry", "あかちゃんが泣いています。", "The baby is crying."],
+    "社会": ["society", "社会の勉強をします。", "I study social studies."]
+  },
+  "grammar": {
+    "G163": {
+      "explain": "The causative form: “make / let (someone) do”. う-verbs: the last sound moves to the あ-row + せる: 打つ → 打たせる. る-verbs: 食べる → 食べさせる. する → させる, 来る → 来させる. The person who does it takes に (or を when there is no other を): 子どもに太鼓を打たせます “I'll let the child play the drum”.",
+      "examples": [["鬼さんは子どもに太鼓を打たせました。", "Oni let the child play the drum."], ["お母さんは子どもに野菜を食べさせます。", "The mother makes the child eat vegetables."]]
+    }
+  },
+  "sentences": [
+    ["子どもを連れて、お祭りに行きます。", "I'll take the children to the festival."],
+    ["犬を連れて、散歩します。", "I take the dog for a walk."],
+    ["かっぱさんを連れてきました。", "I brought Kappa along."],
+    ["子どもたちが騒いでいます。", "The children are being noisy."],
+    ["電車の中で騒いではいけません。", "You mustn't be noisy on the train."],
+    ["お祭りでみんなが騒ぎます。", "Everyone makes merry at the festival."],
+    ["お母さんが子どもを叱りました。", "The mother scolded the child."],
+    ["先生に叱られました。", "I was scolded by the teacher."],
+    ["鬼さんは子どもを叱りませんでした。", "Oni didn't scold the child."],
+    ["先生が怒りました。", "The teacher got angry."],
+    ["鬼さんは怒りませんでした。", "Oni didn't get angry."],
+    ["鬼さんは怒っていません。", "Oni isn't angry."],
+    ["小さい子をいじめてはいけません。", "You mustn't pick on little kids."],
+    ["大きい子が小さい子をいじめました。", "A big kid picked on a little kid."],
+    ["いじめるのは悪いです。", "Picking on others is wrong."],
+    ["あかちゃんが泣いています。", "The baby is crying."],
+    ["子どもが大きい声で泣きました。", "The child cried loudly."],
+    ["子どもはもう泣きません。", "The child doesn't cry anymore."],
+    ["社会の勉強をします。", "I study social studies."],
+    ["社会に出て働きます。", "I'll go out into the world and work."],
+    ["鬼さんは子どもに太鼓を打たせました。", "Oni let the child play the drum."],
+    ["お母さんは子どもを早く寝させました。", "The mother made the child go to bed early."],
+    ["お母さんは子どもに野菜を食べさせます。", "The mother makes the child eat vegetables."],
+    ["先生は生徒に字を書かせました。", "The teacher had the students write characters."],
+    ["鬼さんは子どもたちを踊らせました。", "Oni got the children dancing."],
+    ["かっぱさんに荷物を運ばせました。", "I had Kappa carry the luggage."],
+    ["犬を連れて、お祭りの会場を歩きました。", "I walked around the festival venue with the dog."],
+    ["子どもたちは騒ぎながら、会場に集まりました。", "The children gathered at the venue, making noise."],
+    ["大きい子は先生に叱られました。", "The big kid was scolded by the teacher."],
+    ["子どもは太鼓を打って、もう泣きませんでした。", "The child played the drum and stopped crying."]
+  ],
+  "dialogue": [
+    ["kid", "大きい子が僕をいじめたんだ……。", "A big kid picked on me…"],
+    ["kappa", "大丈夫だよ。もう泣かなくてもいいよ。", "It's all right. You don't have to cry anymore."],
+    ["oni", "その子は、お母さんに叱られていたよ。", "That kid was getting scolded by their mother."],
+    ["you", "鬼さん、この子に太鼓を打たせてもいいですか。", "Oni, may we let this child play the drum?"],
+    ["oni", "いいよ。打ってみて。", "Sure. Give it a try."],
+    ["kid", "楽しい！もう泣かないよ。", "This is fun! I won't cry anymore."]
+  ],
+  "questions": [
+    ["Why was the child crying?", "A big kid picked on them", "They were lost", "They fell down"],
+    ["What does Oni let the child do?", "Play the drum", "Dance", "Eat sweets"],
+    ["How does the child feel at the end?", "Happy", "Angry", "Sleepy"]
+  ],
+  "homework": [
+    ["鬼さんは子どもに太鼓を[打ちせました]。", "打たせました", "打ってせました", "Oni let the child play the drum.", "For う-verbs, the last sound moves to the あ-row + せる: 打たせる."],
+    ["お母さんは子どもに野菜を[食べせます]。", "食べさせます", "食べらせます", "The mother makes the child eat vegetables.", "For る-verbs, add させる: 食べさせます."],
+    ["先生は生徒に字を[書きさせました]。", "書かせました", "書けさせました", "The teacher had the students write characters.", "For う-verbs, the last sound moves to the あ-row + せる: 書く → 書かせる."],
+    ["犬[に]連れて、散歩します。", "を", "が", "I take the dog for a walk.", "Who you take along takes を."]
+  ],
+  "translate": [
+    ["The teacher got angry.", "先生が[泣きました]。", "怒りました", "怒るました", "The teacher wrote “got angry”, so it is 怒りました; 泣きました is cried."],
+    ["The mother scolded the child.", "お母さんが子どもを[いじめました]。", "叱りました", "叱るました", "The teacher wrote “scolded”, so it is 叱りました."],
+    ["The children are being noisy.", "子どもたちが[泣いて]います。", "騒いで", "騒ぎて", "The teacher wrote “noisy”, so it is 騒いで."],
+    ["I study social studies.", "[文化]の勉強をします。", "社会", "社会な", "The teacher wrote “social studies”, so it is 社会."]
+  ],
+  "essay": [
+    {"title": "The crying child", "lines": [
+      ["お祭りで、子どもが泣いていました。", "At the festival, a child was crying."],
+      ["大きい子が、その子をいじめました。", "A big kid had picked on that child."],
+      ["鬼さんはその子に太鼓を[打ちせました]。", "打たせました", "打ってせました", "Oni let the child play the drum.", "For う-verbs, use the あ-row + せる: 打たせる."]
+    ]},
+    {"title": "A happy child", "lines": [
+      ["子どもは太鼓を打って、[泣きました]。", "笑いました", "笑うました", "The child played the drum and laughed.", "The child said it was fun, so the child laughed: 笑いました."],
+      ["鬼さんは子どもを叱りませんでした。", "Oni didn't scold the child."],
+      ["鬼さんはやさしいです。", "Oni is kind."]
+    ]}
+  ],
+  "call": {
+    "from": "oni",
+    "about": "Oni calls from the drum tower after the child goes home.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["oni", "もしもし、鬼だよ。", "Hello, it's Oni."],
+      ["you", "もしもし、鬼さん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["oni", "さっきの子は、もう泣いていない？", "That kid earlier, not crying anymore?"],
+      ["you", "はい。笑って帰りました。", "Say yes, the child went home laughing.", ["笑って帰りました。"], ["はい。泣いて帰りました。", "いいえ。笑って帰りました。"]],
+      ["oni", "よかった。子どもに太鼓を打たせて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
+      ["you", "鬼さんはやさしいですね。", "Say Oni is kind.", ["やさしいですね。"], ["鬼さんは怖いですね。", "鬼さんはやさしかったでした。"]],
+      ["oni", "ありがとう。じゃ、またね。", "Thanks. See you."]
+    ]
+  }
+}

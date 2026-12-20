@@ -1871,5 +1871,323 @@
     "For い-adjectives, drop い and add く."
    ]
   ]
+ },
+ "G123": {
+  "form": [
+   "(person に) verb て-form + ほしいです",
+   "〜ないでほしい (I don't want you to …)"
+  ],
+  "points": [
+   "It says what you want someone else to do.",
+   "The person takes に: 鬼さんに打ってほしいです.",
+   "It can sound strong. To ask nicely, use 〜てください or 〜ていただけませんか."
+  ],
+  "examples": [
+   [
+    "鬼さんに太鼓を打ってほしいです。",
+    "I want Oni to play the drum.",
+    ""
+   ],
+   [
+    "みんなに会場に集まってほしいです。",
+    "I want everyone to gather at the venue.",
+    ""
+   ],
+   [
+    "一緒に踊ってほしいです。",
+    "I want you to dance with me.",
+    ""
+   ],
+   [
+    "お祭りに来てほしいです。",
+    "I want you to come to the festival.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "鬼さんに太鼓を打つほしいです。",
+    "鬼さんに太鼓を打ってほしいです。",
+    "Use the て-form before ほしい."
+   ]
+  ]
+ },
+ "G122": {
+  "form": [
+   "verb て-form + いただけませんか"
+  ],
+  "points": [
+   "A very polite request: “Could you please …?”",
+   "Use it with teachers, older people, and people you don't know well.",
+   "More polite than 〜てください and 〜てくれませんか."
+  ],
+  "examples": [
+   [
+    "太鼓を教えていただけませんか。",
+    "Could you please teach me the drum?",
+    ""
+   ],
+   [
+    "もう一度打っていただけませんか。",
+    "Could you please play it once more?",
+    ""
+   ],
+   [
+    "ゆっくり話していただけませんか。",
+    "Could you please speak slowly?",
+    ""
+   ],
+   [
+    "練習を見ていただけませんか。",
+    "Could you please watch my practice?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "太鼓を教えていただきませんか。",
+    "太鼓を教えていただけませんか。",
+    "The polite request uses いただける: いただけませんか."
+   ]
+  ]
+ },
+ "G163": {
+  "form": [
+   "う-verb: あ-row + せる (打つ → 打たせる)",
+   "る-verb: 〜させる (食べる → 食べさせる)",
+   "する → させる, 来る → 来させる"
+  ],
+  "points": [
+   "It means “make” or “let” someone do something.",
+   "The person who does it takes に when there is another を: 子どもに野菜を食べさせる.",
+   "Otherwise the person can take を: 子どもを早く寝させる."
+  ],
+  "examples": [
+   [
+    "鬼さんは子どもに太鼓を打たせました。",
+    "Oni let the child play the drum.",
+    ""
+   ],
+   [
+    "お母さんは子どもに野菜を食べさせます。",
+    "The mother makes the child eat vegetables.",
+    ""
+   ],
+   [
+    "先生は生徒に字を書かせました。",
+    "The teacher had the students write characters.",
+    ""
+   ],
+   [
+    "かっぱさんに荷物を運ばせました。",
+    "I had Kappa carry the luggage.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもに太鼓を打ちせました。",
+    "子どもに太鼓を打たせました。",
+    "For う-verbs, use the あ-row + せる."
+   ]
+  ]
+ },
+ "G142": {
+  "form": [
+   "verb stem + なさい"
+  ],
+  "points": [
+   "An order: “Do …!”",
+   "Parents to children, teachers to students, an older person to kids.",
+   "Don't use it to people above you."
+  ],
+  "examples": [
+   [
+    "ゆっくり捕まえなさい。",
+    "Catch them slowly.",
+    ""
+   ],
+   [
+    "早く寝なさい。",
+    "Go to bed early.",
+    ""
+   ],
+   [
+    "よく噛んで食べなさい。",
+    "Chew well when you eat.",
+    ""
+   ],
+   [
+    "一生懸命やりなさい。",
+    "Do your best.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "早く寝るなさい。",
+    "早く寝なさい。",
+    "Use the verb stem before なさい."
+   ]
+  ]
+ },
+ "G151": {
+  "form": [
+   "い-adjective stem + がる (ほしい → ほしがる)",
+   "〜たい → 〜たがる",
+   "な-adjective + がる (残念がる)"
+  ],
+  "points": [
+   "It tells how someone else seems to feel, from what you see.",
+   "Use it for other people, not for yourself.",
+   "Usually in the ている form: ほしがっています."
+  ],
+  "examples": [
+   [
+    "かっぱさんは踊りたがっています。",
+    "Kappa is eager to dance.",
+    ""
+   ],
+   [
+    "子どもがおもちゃをほしがっています。",
+    "The child wants the toy.",
+    ""
+   ],
+   [
+    "鬼さんは恥ずかしがりました。",
+    "Oni acted shy.",
+    ""
+   ],
+   [
+    "子どもたちは遊びたがっています。",
+    "The children want to play.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "私は踊りたがっています。",
+    "私は踊りたいです。",
+    "For yourself, say 〜たい. がる is for other people."
+   ]
+  ]
+ },
+ "G141": {
+  "form": [
+   "verb ない-form + で (without doing)",
+   "〜ないでください (please don't)"
+  ],
+  "points": [
+   "食べないで出かけました: you went out without eating.",
+   "At the end of a request: 来ないでください “please don't come”.",
+   "With friends, 〜ないで alone is a soft “don't”."
+  ],
+  "examples": [
+   [
+    "手袋をしないで、太鼓を打ちます。",
+    "I play the drum without gloves.",
+    ""
+   ],
+   [
+    "朝ご飯を食べないで、出かけました。",
+    "I went out without eating breakfast.",
+    ""
+   ],
+   [
+    "傘を持たないで、出かけました。",
+    "I went out without an umbrella.",
+    ""
+   ],
+   [
+    "指輪を忘れないでください。",
+    "Please don't forget the ring.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "手袋をしなくて、太鼓を打ちます。",
+    "手袋をしないで、太鼓を打ちます。",
+    "“Without doing” is 〜ないで."
+   ]
+  ]
+ },
+ "G158": {
+  "form": [
+   "N + しか + negative verb"
+  ],
+  "points": [
+   "“Only”, with a feeling of “not enough”.",
+   "しか always goes with a negative: しかありません.",
+   "だけ is neutral and goes with a positive verb."
+  ],
+  "examples": [
+   [
+    "一度しか練習しませんでした。",
+    "I only practiced once.",
+    ""
+   ],
+   [
+    "お金が百円しかありません。",
+    "I only have 100 yen.",
+    ""
+   ],
+   [
+    "試合まで一時間しかありません。",
+    "There's only an hour until the contest.",
+    ""
+   ],
+   [
+    "かっぱさんは魚しか食べません。",
+    "Kappa eats nothing but fish.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お金が百円しかあります。",
+    "お金が百円しかありません。",
+    "しか needs a negative verb."
+   ]
+  ]
+ },
+ "G159": {
+  "form": [
+   "number (+ counter) + も"
+  ],
+  "points": [
+   "It shows the number feels large: “as many as, a whole …”.",
+   "百人も来ました: more people than expected.",
+   "Compare しか (G158): the number feels small."
+  ],
+  "examples": [
+   [
+    "店の前で三十分も待ちました。",
+    "We waited a whole thirty minutes in front of the stall.",
+    ""
+   ],
+   [
+    "かっぱさんはお菓子に千円も払いました。",
+    "Kappa paid a whole thousand yen for sweets.",
+    ""
+   ],
+   [
+    "お祝いに百人も来ました。",
+    "As many as a hundred people came to the celebration.",
+    ""
+   ],
+   [
+    "鬼さんは一時間も太鼓を打ちました。",
+    "Oni played the drum for a whole hour.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんはお菓子に千円を払いました。",
+    "かっぱさんはお菓子に千円も払いました。",
+    "To show the amount feels large, use も."
+   ]
+  ]
  }
 }

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-const PUBLIC = ["/", "/login", "/auth", "/api/auth", "/api/webhooks", "/legal"];
+const PUBLIC = ["/", "/login", "/auth", "/api/auth", "/api/webhooks", "/legal", "/manifest.webmanifest"];
 // Development only: no sign-in form; /dev offers the accounts instead (see lib/server/dev-switch.ts).
 const DEV_SWITCH = process.env.DEV_SWITCH === "1";
 

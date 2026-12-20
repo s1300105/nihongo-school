@@ -101,6 +101,9 @@ export default async function AccountPage() {
               <input name="confirm" placeholder="Type DELETE" className={`${fieldClass} w-36`} />
               <button className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Delete</button>
             </form>
+            <p className="mt-2 max-w-sm text-xs text-stone-500">
+              This deletes your account and all your progress right away. It does not cancel a paid plan: cancel it first with the link in your Paddle receipt email.
+            </p>
           </Reveal>
         </div>
         <ul className="mt-3 space-y-1 text-sm">

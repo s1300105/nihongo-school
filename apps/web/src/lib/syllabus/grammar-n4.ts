@@ -15,7 +15,7 @@ const ASPECT = new Set(["はじめる", "始める", "だす", "出す", "おわ
 const TELL = new Set(["言う", "いう", "頼む", "たのむ"]);
 // 〜ていく／〜てくる (G169) in kana only: 歩いて行く, 急いで来た in kanji are going and coming; 持ってくる and 連れていく
 // (bring, take) are taught as words
-const BRING = new Set(["持つ", "連れる"]);
+const BRING = new Set(["持つ", "もつ", "連れる", "つれる"]);
 
 /**
  * The N4 grammar points (content/syllabus/n4/grammar.csv, G101–G179) a text uses, from its tokens (kuromoji). Codes
@@ -45,14 +45,14 @@ export function detectN4Grammar(tokens: Token[]): N4GrammarHit[] {
         else if (b?.surface === "が" && base(c) === "できる") hit(i, 3, "G112");
         // 〜ことがある: sometimes (行くことがある, 来ないことがある); after た it is N5's G65 (行ったことがある)
         else if ((b?.surface === "が" || b?.surface === "も") && base(c) === "ある") {
-          if (base(prev) !== "た" && (prev?.pos === "動詞" || prev?.pos === "助動詞")) hit(i, 3, "G176");
+          const past = base(prev) === "た" || (prev?.surface === "だ" && before?.pos === "動詞");
+          if (!past && (prev?.pos === "動詞" || prev?.pos === "助動詞")) hit(i, 3, "G176");
         } else if (prev?.pos === "動詞" || prev?.pos === "助動詞") hit(i, 1, "G157");
       }
       // 開けたまま, 靴のまま
       if (ab === "まま" && a.pos1 === "非自立") hit(i, 1, "G172");
       // 着いたところです, しているところです, 出るところです (not a place: 静かなところです)
-      if ((ab === "ところ" || ab === "所") && a.pos1 === "非自立" && (base(b) === "です" || base(b) === "だ") && (prev?.pos === "動詞" || base(prev) === "た"))
-        hit(i, 2, "G173");
+      if ((ab === "ところ" || ab === "所") && a.pos1 === "非自立" && (base(b) === "です" || base(b) === "だ") && aboutToBe(tokens, i)) hit(i, 2, "G173");
       // 予約する必要がある, 謝る必要はない
       if (ab === "必要" && (b?.surface === "が" || b?.surface === "は") && (base(c) === "ある" || base(c) === "ない")) hit(i, 3, "G178");
       if ((ab === "とき" || ab === "時") && a.pos1 === "非自立") hit(i, 1, "G107");
@@ -90,7 +90,7 @@ export function detectN4Grammar(tokens: Token[]): N4GrammarHit[] {
     }
 
     // するところです: kuromoji reads すると・ころ
-    if (s === "すると" && a.pos === "接続詞" && b?.surface === "ころ" && (base(c) === "です" || base(c) === "だ")) hit(i, 3, "G173");
+    if (s === "すると" && a.pos === "接続詞" && b?.surface === "ころ" && (base(c) === "です" || base(c) === "だ") && aboutToBe(tokens, i + 1, true)) hit(i, 3, "G173");
 
     if (a.pos === "動詞") {
       if (a.pos1 === "自立" && GIVE.has(ab) && s !== "ください") hit(i, 1, "G117");
@@ -195,4 +195,19 @@ export function detectN4Grammar(tokens: Token[]): N4GrammarHit[] {
     if (a.pos === "感動詞" && s === "すみません" && isTe(prev)) hit(i - 1, 2, "G164");
   });
   return hits;
+}
+
+// 〜ところです (G173) or a place (ここは私が住んでいるところです, 学校は勉強するところです): a place when the sentence is
+// about one (ここは, X は … ところです with a plain verb); "about to" with the dictionary form only beside 今, これから …
+const NOW = new Set(["今", "いま", "これから", "ちょうど", "もうすぐ", "今から"]);
+const HERE = new Set(["ここ", "そこ", "あそこ", "どこ"]);
+function aboutToBe(tokens: Token[], at: number, plainVerb = false): boolean {
+  const prev = tokens[at - 1];
+  const before = tokens.slice(0, at);
+  if (before.some((t, k) => HERE.has(base(t)) && tokens[k + 1]?.surface === "は")) return false;
+  const done = base(prev) === "た" || (prev?.surface === "だ" && tokens[at - 2]?.pos === "動詞");
+  const doing = base(prev) === "いる" && isTe(tokens[at - 2]);
+  if (done || doing) return true;
+  if (!plainVerb && prev?.pos !== "動詞") return false;
+  return before.some((t) => NOW.has(t.surface) || NOW.has(base(t)));
 }

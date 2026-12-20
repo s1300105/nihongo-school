@@ -192,4 +192,45 @@ describe("the N4 check", async () => {
     const at = syllabus.items.find((x) => x.code === "G105")!.seq;
     expect((await tag("この家に残ることにしました。", at)).problems).toEqual([]);
   }, 60000);
+  const at = (place: string) => {
+    const [t, n] = place.split("-").map(Number);
+    return places.find((p) => p.town === t && p.number === n)!.seq;
+  };
+  const problems = async (text: string, place: string) => (await tag(text, at(place))).problems.map((p) => p.code ?? p.text);
+  it("counts only the こと of the grammar as the grammar's", async () => {
+    expect(await problems("この家に残ることにしました。", "3-8")).toEqual([]);
+    expect((await tag("この家に残ることにしました。", at("3-8"))).words.map(label)).not.toContain("こと");
+    expect((await problems("そのことを話すことにしました。", "3-8")).map(label)).toContain("こと");
+    expect(await problems("本を読んだことがあります。", "3-8")).toEqual([]);
+    expect(await problems("旅行したことがあります。", "3-8")).toEqual([]);
+  }, 60000);
+  it("finds the potential where the same verb came first in its plain form", async () => {
+    expect((await problems("昨日は泳ぎましたが、今日は泳げません。", "4-9")).map(label)).toContain(label("G111"));
+  }, 60000);
+  it("reads 開く with を before it in the same clause", async () => {
+    const reading = async (text: string) => (await tag(text, last)).words.map((c) => syllabus.items.find((x) => x.code === c)).find((x) => x?.label === "開く")?.reading;
+    expect(await reading("会議を明日開きます。")).toBe("ひらく");
+  }, 60000);
+  it("takes a place for a place, and bring in kana for bring", async () => {
+    expect(await problems("ここは私が住んでいるところです。", "7-1")).toEqual([]);
+    expect(await problems("学校は勉強するところです。", "7-1")).toEqual([]);
+    // (before 8-8, where 〜ていく／〜てくる is taught)
+    expect(await problems("お茶をもってきました。", "8-1")).toEqual([]);
+    expect(await problems("子どもをつれていきます。", "8-1")).toEqual([]);
+  }, 60000);
+});
+
+// N5 as before: kana words cut by the tokenizer, and words N5 does not teach the grammar of.
+describe("the N5 check, with the N4 fixes", async () => {
+  const { offlineTagger } = await import("./offline");
+  const { tag, places, syllabus } = await offlineTagger("n5");
+  const at = (t: number, n: number) => places.find((p) => p.town === t && p.number === n)!.seq;
+  const label = (code: string) => syllabus.items.find((x) => x.code === code)?.label;
+  it("keeps みず and ふね", async () => {
+    expect((await tag("みずです。", at(2, 1))).words.map(label)).toContain("水");
+    expect((await tag("ふねに乗ります。", at(3, 6))).problems.filter((p) => p.kind === "word")).toEqual([]);
+  }, 60000);
+  it("keeps 書き方 outside N5", async () => {
+    expect((await tag("書き方がわかります。", at(8, 9))).problems.map((p) => p.why)).toContain("outside");
+  }, 60000);
 });

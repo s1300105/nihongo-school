@@ -57,8 +57,18 @@ const SAME_WORD = new Map([
 // verbs read another way when they take を (お祭りを開く is ひらく, ドアが開く is あく): the tokenizer reads both alike
 const READING_WITH_WO = new Map([["開く", "ひらく"]]);
 // grammar that is a set phrase around こと (ことにする, ことになる, ことができる, ことがある): its こと is the grammar's,
-// not the word こと taught later
+// not the word こと taught later. N5's たことがある (G65) only for the check, so N5's tags stay as they were.
 const KOTO_GRAMMAR = new Set(["G105", "G106", "G112", "G176"]);
+const KOTO_CHECKED = new Set([...KOTO_GRAMMAR, "G65"]);
+/** How many こと of a text belong to grammar around こと (one each, at its place in the hit). */
+function kotoOfGrammar(tokens: Token[], hits: GrammarHit[], codes: Set<string>, has: (code: string) => boolean): number {
+  const at = new Set<number>();
+  for (const h of hits) {
+    if (!h.codes.some((c) => codes.has(c) && has(c))) continue;
+    for (let k = h.index; k < h.index + h.length; k++) if (base(tokens[k]) === "こと") at.add(k);
+  }
+  return at.size;
+}
 const base = (t?: Token) => (t ? (t.base && t.base !== "*" ? t.base : t.surface) : "");
 const is = (t: Token | undefined, pos: string, b?: string) => !!t && t.pos === pos && (b == null || base(t) === b);
 
@@ -112,6 +122,7 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
       } else if (ab === "だ" && a.surface === "だ") {
         // after a verb it is the past ending (泳いだ, 読んだ), not plain だ
         hit(i, 1, prev?.pos === "動詞" ? "G63" : "G77");
+        if (prev?.pos === "動詞" && base(b) === "こと" && b?.pos1 === "非自立") hit(i, 3, "G65");
       }
       return;
     }
@@ -298,6 +309,7 @@ function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabu
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
   const stems = verbStems(words);
+  const hasGrammar = (code: string) => syllabus.items.some((x) => x.kind === "grammar" && x.code === code);
   // A syllabus word for a piece on its own: by its forms, or a verb by its stem (届けに行く, お帰りになる).
   const lookup = (forms: (string | undefined)[]) => {
     const items = forms.map((f) => (f ? byForm.get(f) : undefined)).find(Boolean);
@@ -321,10 +333,10 @@ function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     }
     const one = (head: string) => lookup([head]) ?? stems.get(head);
     const hit = (text: string, item: SyllabusItem | undefined): WordHit[] | null => (item ? [{ text, form: item.label, key: `${item.label}|${item.reading ?? ""}`, item }] : null);
-    // 書き方, 使い方: a verb's stem + 方 (G153)
-    if (piece.length >= 3 && piece.endsWith("方")) return hit(piece, stems.get(piece.slice(0, -1)));
+    // 書き方, 使い方: a verb's stem + 方 (G153), where the rank teaches it (in N5 書き方 is a word outside the syllabus)
+    if (piece.length >= 3 && piece.endsWith("方")) return hasGrammar("G153") ? hit(piece, stems.get(piece.slice(0, -1))) : null;
     // お帰り, お待ち: お + a verb's stem (G165, G166)
-    if (piece.length >= 2 && piece.startsWith("お")) return hit(piece, stems.get(piece.slice(1)));
+    if (piece.length >= 2 && piece.startsWith("お")) return hasGrammar("G165") || hasGrammar("G166") ? hit(piece, stems.get(piece.slice(1))) : null;
     // 木の葉, 木の下: two nouns
     const no = piece.indexOf("の");
     if (no > 0 && no < piece.length - 1) {
@@ -355,7 +367,8 @@ function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     if (span && span.start === start && span.end === end && sg.text === span.item.label && found?.label !== sg.text && !verbStem) found = span.item;
     // A dictionary word over a verb and its ending, written otherwise than the syllabus word: the verb, not the word
     // (いただきました is いただく, not いただきます; 何もいない is いる, not 以内).
-    const inflected = tokens.some((t, k) => tokOffsets[k][0] > start && tokOffsets[k][1] <= end && t.pos === "助動詞" && tokens[k - 1].pos === "動詞");
+    // (only ない and ます: みず and ふね in kana are cut み・ず, ふ・ね, and stay 水 and 船)
+    const inflected = tokens.some((t, k) => tokOffsets[k][0] > start && tokOffsets[k][1] <= end && t.pos === "助動詞" && ["ない", "ます"].includes(base(t)) && tokens[k - 1].pos === "動詞");
     if (inflected && found && sg.text !== found.label && !(span && found === span.item)) {
       const split = parts(sg.text, start, end);
       if (split) {
@@ -365,7 +378,7 @@ function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     }
     // お祭りを開く: the reading the verb has with を
     const withWo = READING_WITH_WO.get(found?.label ?? "");
-    if (withWo && text.slice(0, start).replace(/\s+$/, "").endsWith("を")) found = words.find((x) => x.label === found!.label && x.reading === withWo) ?? found;
+    if (withWo && objectBefore(tokens, tokOffsets.findIndex(([a]) => a === start))) found = words.find((x) => x.label === found!.label && x.reading === withWo) ?? found;
     // A word the syllabus has as two parts: a word and a suffix (日本人 = 日本 + 〜人, 英語 is its own word).
     if (!found) {
       const split = suffixes.map((x) => ({ x, head: w.form.endsWith(x.suffix) ? w.form.slice(0, -x.suffix.length) : "" })).find(({ head }) => head && byForm.get(head));
@@ -385,6 +398,16 @@ function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabu
     out.push({ text: sg.text, form: w.form, key: w.key, item: found });
   });
   return out;
+}
+
+/** A を before the verb at `at`, in the same clause (会議を明日開きます): back to a comma, a full stop or another verb. */
+function objectBefore(tokens: Token[], at: number): boolean {
+  for (let k = at - 1; k >= 0; k--) {
+    const t = tokens[k];
+    if (t.pos === "記号" || (t.pos === "動詞" && t.pos1 === "自立")) return false;
+    if (t.pos === "助詞" && t.surface === "を") return true;
+  }
+  return false;
 }
 
 const I_ROW: Record<string, string> = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
@@ -486,8 +509,21 @@ function grammarHits(text: string, tokens: Token[], spans: Span[], analysis: Ana
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
   // The godan potential (泳げる, G111): a verb the dictionary does not have, but whose plain verb it has (泳ぐ). The
   // tokenizer files it as a verb of its own, so only the word analysis tells it from 開ける (a verb, not 開く's potential).
-  const potential = new Set(analysis.words.filter((w) => w.form !== w.lemma && plainOfPotential(w.form) === w.lemma).map((w) => w.form));
-  const potentials: GrammarHit[] = tokens.flatMap((t, i) => (t.pos === "動詞" && potential.has(base(t)) ? [{ codes: ["G111"], at: t.surface, index: i, length: 1 }] : []));
+  // Each verb at its place: its own dictionary form against the word the analysis took for that piece of text
+  // (泳ぎました・泳げません share the word 泳ぐ).
+  const byKey = new Map(analysis.words.map((w) => [w.key, w]));
+  const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
+  const wordAt = (start: number) => {
+    const k = segOffsets.findIndex(([a, b]) => a <= start && start < b);
+    const sg = analysis.segments[k];
+    return sg?.word ? byKey.get(sg.word) : undefined;
+  };
+  const potentials: GrammarHit[] = tokens.flatMap((t, i) => {
+    if (t.pos !== "動詞" || t.pos1 !== "自立") return [];
+    const plain = plainOfPotential(base(t));
+    const w = plain ? wordAt(tokOffsets[i][0]) : undefined;
+    return w && w.lemma === plain && w.lemma !== base(t) ? [{ codes: ["G111"], at: t.surface, index: i, length: 1 }] : [];
+  });
   return [...detectGrammar(tokens), ...detectN4Grammar(tokens), ...potentials].filter((h) => {
     const last = Math.min(tokens.length - 1, h.index + h.length - 1);
     const [start, end] = [tokOffsets[h.index][0], tokOffsets[last][1]];
@@ -552,7 +588,10 @@ export function tagText(
 ): { words: string[]; grammar: string[][]; surfaces: [string, string][] } {
   const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"), tokens);
   const codes = new Set(syllabus.items.filter((x) => x.kind === "grammar").map((g) => g.code));
-  const hits = [...resolveWords(text, tokens, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)];
+  const all = [...resolveWords(text, tokens, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)];
+  // The こと of ことにする and the like is the grammar's, not the word (so the sentence does not wait for the word)
+  let koto = kotoOfGrammar(tokens, grammarHits(text, tokens, spans, analysis), KOTO_GRAMMAR, (c) => codes.has(c));
+  const hits = all.filter((h) => !(h.item?.label === "こと" && koto > 0 && koto-- > 0));
   const found = hits.flatMap((h) => (h.item ? [h.item] : []));
   // How each word is written here (買います for 買う), so readers can tap the word in any form.
   const surfaces = hits.flatMap((h) => (h.item && h.text ? [[h.text, h.item.code] as [string, string]] : []));
@@ -584,11 +623,14 @@ export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis,
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
   const grammar = new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g]));
   const hits = grammarHits(text, tokens, spans, analysis);
-  // (judged as that grammar: taught or not, the grammar check below says)
-  const kotoGrammar = hits.some((h) => h.codes.some((c) => KOTO_GRAMMAR.has(c) && grammar.has(c)));
+  // (judged as that grammar: taught or not, the grammar check below says; a こと of its own is still a word)
+  let kotoGrammar = kotoOfGrammar(tokens, hits, KOTO_CHECKED, (c) => grammar.has(c));
   for (const h of [...resolveWords(text, tokens, analysis, syllabus, seq, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)]) {
     if (!h.item && QUESTION_COMPOUNDS.has(h.form)) continue; // grammar G79/G80, judged below
-    if (kotoGrammar && h.item?.label === "こと") continue; // ことにする etc., taught as grammar
+    if (kotoGrammar > 0 && h.item?.label === "こと") {
+      kotoGrammar--; // ことにする etc., taught as grammar
+      continue;
+    }
     if (!h.item) add(`w:${h.key}`, { kind: "word", text: h.form, why: "outside" });
     else if (h.item.seq > seq) add(`w:${h.item.code}`, { kind: "word", text: h.text, why: "later", code: h.item.code, label: h.item.label, place: h.item.place });
   }

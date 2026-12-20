@@ -69,7 +69,7 @@
   "homework": [
     ["旅館の猫又と[申しです]。", "申します", "申しました", "I'm Nekomata, from the inn.", "To give your name humbly, say 〜と申します."],
     ["お荷物を[お持ちになります]。", "お持ちします", "お持ちいます", "Let me carry your luggage.", "For your own action, use お + ます-stem + する: お持ちします."],
-    ["布団をお借りしに[参ります]した。", "参りました", "参った", "I've come to borrow some futons.", "The polite past of 参る is 参りました."],
+    ["布団をお借りしに[参りますした]。", "参りました", "参るました", "I've come to borrow some futons.", "The polite past of 参る is 参りました."],
     ["明日、また[伺いです]。", "伺います", "伺うます", "I'll call on you again tomorrow.", "The ます-form of 伺う is 伺います."]
   ],
   "translate": [

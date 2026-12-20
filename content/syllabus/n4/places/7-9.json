@@ -84,9 +84,9 @@
     "lines": [
       ["nekomata", "もしもし、猫又だよ。まだ起きてる？", "Hello, it's Nekomata. Still up?"],
       ["you", "もしもし。はい、星を見ています。", "Answer and say you're looking at the stars.", ["星を見ています。"], ["もしもし。はい、星を寝ています。", "もしもし。いいえ、星を見ています。"]],
-      ["nekomata", "今日は、いろいろありがとう。明日、御主人が退院するんだ。", "Thanks for everything today. The master leaves hospital tomorrow."],
-      ["you", "よかったですね。病気が治りましたね。", "Say that's good news, the illness got better.", ["病気が治りましたね。"], ["よかったですね。病気が入院しましたね。", "残念ですね。病気が治りましたね。"]],
-      ["nekomata", "うん。もう予約は間違えないよ。", "Yeah. And I won't get the bookings wrong again."],
+      ["nekomata", "今日は、いろいろありがとう。", "Thanks for everything today."],
+      ["you", "御主人はいつ退院しますか。", "Ask when the master leaves hospital.", ["御主人はいつ退院しますか？"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
+      ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The illness got better. And I won't get the bookings wrong again."],
       ["you", "猫又さんのことは、忘れません。", "Say you won't forget Nekomata.", ["猫又さんのことを忘れません。"], ["猫又さんのことは、忘れます。", "猫又さんのこと、気になりません。"]],
       ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thank you. Well, good night."]
     ]

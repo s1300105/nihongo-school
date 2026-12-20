@@ -73,7 +73,7 @@
     ["What does Warashi do for tea?", "Boils water", "Plants a tree", "Turns off the gas"]
   ],
   "homework": [
-    ["暑い[ときに]、庭に水をかけます。", "とき", "のとき", "When it's hot, we put water on the garden.", "An い-adjective goes straight before とき: 暑いとき."],
+    ["暑い[のとき]、庭に水をかけます。", "とき", "なとき", "When it's hot, we put water on the garden.", "An い-adjective goes straight before とき: 暑いとき."],
     ["子ども[な]とき、よく遊びました。", "の", "が", "When I was a child, I often played.", "A noun takes の before とき: 子どものとき."],
     ["湯[を]沸きました。", "が", "に", "The water has boiled.", "沸く happens by itself, so it takes が. With を, use 沸かす."],
     ["水道[が]止めてください。", "を", "に", "Please turn off the tap.", "止める is done to something, so it takes を."]
@@ -87,7 +87,7 @@
   "essay": [
     {"title": "In the garden", "lines": [
       ["今日は暑かったです。", "It was hot today."],
-      ["暑い[の]とき、ワラシさんと庭に水をかけました。", "とき", "ときの", "When it was hot, I put water on the garden with Warashi.", "An い-adjective goes straight before とき: 暑いとき."],
+      ["[暑いの]とき、ワラシさんと庭に水をかけました。", "暑い", "暑いな", "When it was hot, I put water on the garden with Warashi.", "An い-adjective goes straight before とき: 暑いとき."],
       ["ワラシさんが育てた花もありました。", "There were flowers Warashi had grown too."]
     ]},
     {"title": "Tea", "lines": [

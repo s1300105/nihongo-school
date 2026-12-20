@@ -46,7 +46,7 @@
     ["退院の日に、また訪ねます。", "I'll visit again on the day you leave hospital."],
     ["かぜはもう治りました。", "My cold has already gotten better."],
     ["けがが治るまで、休んでください。", "Please rest until your injury heals."],
-    ["病気が治って、よかったです。", "I'm glad your illness got better."],
+    ["病気が治りました。よかったです。", "I'm glad your illness got better."],
     ["足が治ったら、また歩いて旅行します。", "When my leg gets better, I'll travel on foot again."],
     ["お見舞いに来てくれて、ありがとう。", "Thank you for coming to see me."],
     ["駅の近くのホテルに泊まりたいです。", "I want to stay at an inn near the station."],
@@ -58,7 +58,7 @@
     ["kappa", "この先の町まで。夜の空を見るために、旅行に来たんだ。", "To the next town. I came on a trip to see the night sky."],
     ["you", "今夜は町に泊まります。そちらは？", "We're staying in town tonight. And you?"],
     ["villager", "友達のお見舞いです。先月入院しましたが、明日退院します。", "I'm visiting a friend in hospital. They went in last month, but they leave tomorrow."],
-    ["you", "治って、よかったですね。", "I'm glad they got better."],
+    ["you", "治りましたか。よかったですね。", "I'm glad they got better."],
     ["villager", "ありがとう。退院したら、二人で町を見物します。", "Thank you. When they're out, the two of us will see the sights of the town."]
   ],
   "questions": [

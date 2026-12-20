@@ -28,7 +28,7 @@
     ["かぎが見つかりました。", "The key turned up."],
     ["おじいさんの家が見つかりました。", "We found the old man's house."],
     ["いい店が見つかりません。", "I can't find a good shop."],
-    ["忘れ物が見つかって、よかったです。", "I'm glad the thing you left behind turned up."],
+    ["忘れ物が見つかりました。よかったです。", "I'm glad the thing you left behind turned up."],
     ["かっぱさんがかぎを見つけました。", "Kappa found the key."],
     ["いい店を見つけました。", "I found a good shop."],
     ["船の上で消しゴムを見つけました。", "I found an eraser on the ship."],
@@ -61,7 +61,7 @@
   "dialogue": [
     ["sailor", "それは私のスーツケースです！", "That's my suitcase!"],
     ["ittan", "受付にあった忘れ物です。米と味噌の箱と取り替えましょう。", "It was left behind at the front desk. Let's swap it for the box of rice and miso."],
-    ["sailor", "見つかって、よかった。届けてくれてありがとう。", "I'm so glad it turned up. Thanks for delivering it."],
+    ["sailor", "見つかった。よかった。届けてくれてありがとう。", "I'm so glad it turned up. Thanks for delivering it."],
     ["kappa", "これ、船の上で拾ったよ。消しゴム。", "I picked this up on the ship. An eraser."],
     ["sailor", "それも私のです。拾ってくれてありがとう。", "That's mine too. Thanks for picking it up."],
     ["sailor", "これはお礼です。どうぞ。", "This is a thank-you. Please take it."],

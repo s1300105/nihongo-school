@@ -60,7 +60,7 @@
     ["What does Nekomata say about the fish?", "It can still be eaten", "Throw it away", "Grill another one tomorrow"]
   ],
   "homework": [
-    ["魚を焼きすぎて[しました]。", "しまいました", "しまった", "I went and grilled the fish too long.", "To say it happened by mistake, use て-form + しまいました."],
+    ["魚を焼きすぎて[しました]。", "しまいました", "しまりました", "I went and grilled the fish too long.", "To say it happened by mistake, use て-form + しまいました."],
     ["傘を[忘れしまいました]。", "忘れてしまいました", "忘れるしまいました", "I went and forgot my umbrella.", "しまう comes after the て-form: 忘れてしまいました."],
     ["かっぱさんは、ごちそうを全部[食べるしまいました]。", "食べてしまいました", "食べたしまいました", "Kappa went and ate the whole feast.", "しまう comes after the て-form: 食べてしまいました."],
     ["魚がよく[焼きました]。", "焼けました", "焼かれました", "The fish is nicely grilled.", "The fish is what gets grilled, so use 焼ける: 焼けました."]
@@ -74,7 +74,7 @@
   "essay": [
     {"title": "In the kitchen", "lines": [
       ["今夜、かっぱさんは旅館でアルバイトをしました。", "Tonight, Kappa worked part-time at the inn."],
-      ["かっぱさんは、魚を焼きすぎて[しました]。", "しまいました", "しまった", "Kappa went and grilled a fish too long.", "To say it happened by mistake, use て-form + しまいました."],
+      ["かっぱさんは、魚を焼きすぎて[しました]。", "しまいました", "しまりました", "Kappa went and grilled a fish too long.", "To say it happened by mistake, use て-form + しまいました."],
       ["でも、ほかの魚はよく焼けました。", "But the other fish came out nicely."]
     ]},
     {"title": "The feast", "lines": [

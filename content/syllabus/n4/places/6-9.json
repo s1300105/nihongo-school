@@ -1,0 +1,94 @@
+{
+  "words": {
+    "花見": ["cherry-blossom viewing", "春は花見に行きます。", "In spring we go cherry-blossom viewing."],
+    "番組": ["(TV or radio) program", "お祭りの番組を見ました。", "I watched a program about the festival."],
+    "展覧会": ["exhibition", "写真の展覧会があります。", "There's a photo exhibition."],
+    "美術館": ["art museum", "町に美術館があります。", "There's an art museum in town."],
+    "どんどん": ["more and more; on and on", "人がどんどん集まりました。", "More and more people gathered."],
+    "特別": ["special", "今夜は特別な夜です。", "Tonight is a special night."],
+    "柔道": ["judo", "鬼さんは柔道も上手です。", "Oni is good at judo too."]
+  },
+  "sentences": [
+    ["春は花見に行きます。", "In spring we go cherry-blossom viewing."],
+    ["花見のお弁当を作りました。", "I made a lunch for cherry-blossom viewing."],
+    ["城の前で花見をします。", "We do cherry-blossom viewing in front of the castle."],
+    ["お祭りの番組を見ました。", "I watched a program about the festival."],
+    ["鬼さんの太鼓が番組に出ます。", "Oni's drumming will be on the program."],
+    ["好きな番組は何ですか。", "What's your favorite program?"],
+    ["写真の展覧会があります。", "There's a photo exhibition."],
+    ["お祭りの絵の展覧会に行きました。", "I went to an exhibition of festival paintings."],
+    ["展覧会はさ来週までです。", "The exhibition runs until the week after next."],
+    ["町に美術館があります。", "There's an art museum in town."],
+    ["美術館で古い絵を見ました。", "I saw old paintings at the art museum."],
+    ["美術館は城の近くです。", "The art museum is near the castle."],
+    ["人がどんどん集まりました。", "More and more people gathered."],
+    ["太鼓の音がどんどん大きくなりました。", "The drum got louder and louder."],
+    ["かっぱさんはどんどん食べます。", "Kappa keeps on eating."],
+    ["今夜は特別な夜です。", "Tonight is a special night."],
+    ["特別な着物を着ました。", "I wore a special kimono."],
+    ["鬼さんは特別な人です。", "Oni is someone special."],
+    ["鬼さんは柔道も上手です。", "Oni is good at judo too."],
+    ["柔道を習ってみたいです。", "I want to try learning judo."],
+    ["柔道の試合を見ました。", "I watched a judo match."],
+    ["お祭りの写真は美術館の展覧会に出ます。", "The festival photos will be in an exhibition at the art museum."],
+    ["特別な番組で、お祭りを見ました。", "We watched the festival on a special program."],
+    ["花見のときも、鬼さんは太鼓を打ちます。", "Oni plays the drum at cherry-blossom viewing too."],
+    ["夜になって、人がどんどん増えました。", "As night came, more and more people came."],
+    ["柔道の先生も、お祝いに来ました。", "The judo teacher came to the celebration too."],
+    ["この展覧会は特別です。", "This exhibition is special."],
+    ["春の花見に、また来てください。", "Please come again for cherry-blossom viewing in spring."],
+    ["番組の人が鬼さんに話を聞きました。", "The program staff interviewed Oni."],
+    ["どんどん踊りましょう。", "Let's keep on dancing."]
+  ],
+  "dialogue": [
+    ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],
+    ["you", "鬼さんの太鼓は、町の番組に出ますね。", "Your drumming will be on the town's program, Oni."],
+    ["oni", "うん。お祭りの写真も、美術館の展覧会に出るんだ。", "Yeah. The festival photos will be in an exhibition at the art museum too."],
+    ["kappa", "鬼さん、すごい！ほかに趣味はある？", "Oni, amazing! Any other hobbies?"],
+    ["oni", "柔道もするよ。春は城の前で花見をするから、また来てね。", "I do judo too. In spring we do cherry-blossom viewing in front of the castle, so come again."],
+    ["you", "はい、ぜひ来ます。", "Yes, we'll definitely come."]
+  ],
+  "questions": [
+    ["What kind of night is it?", "A special night", "A quiet night", "A rainy night"],
+    ["Where will the festival photos be shown?", "At the art museum", "At the school", "On the island"],
+    ["What does Oni invite you to in spring?", "Cherry-blossom viewing", "A judo match", "A concert"]
+  ],
+  "homework": [
+    ["今夜は[特別い]夜です。", "特別な", "特別に", "Tonight is a special night.", "特別 is a な-adjective: 特別な夜."],
+    ["人が[どんどんに]集まりました。", "どんどん", "どんどんを", "More and more people gathered.", "どんどん goes straight before the verb."],
+    ["鬼さんは柔道[を]上手です。", "が", "に", "Oni is good at judo.", "上手 takes が: 柔道が上手です."],
+    ["美術館[を]古い絵を見ました。", "で", "に", "I saw old paintings at the art museum.", "Where you do something takes で."]
+  ],
+  "translate": [
+    ["There's an art museum in town.", "町に[展覧会]があります。", "美術館", "美術館な", "The teacher wrote “art museum”, so it is 美術館; 展覧会 is an exhibition."],
+    ["I watched a program about the festival.", "お祭りの[展覧会]を見ました。", "番組", "番組な", "The teacher wrote “program”, so it is 番組."],
+    ["I want to try learning judo.", "[花見]を習ってみたいです。", "柔道", "柔道な", "The teacher wrote “judo”, so it is 柔道."],
+    ["In spring we go cherry-blossom viewing.", "春は[花火]に行きます。", "花見", "花見な", "The teacher wrote “cherry-blossom viewing”, so it is 花見."]
+  ],
+  "essay": [
+    {"title": "Festival night", "lines": [
+      ["今夜は特別な夜でした。", "Tonight was a special night."],
+      ["人がどんどん集まりました。", "More and more people gathered."],
+      ["鬼さんの太鼓は町の[美術館]に出ます。", "番組", "番組な", "Oni's drumming will be on the town's program.", "TV shows are 番組; the photos go to the art museum."]
+    ]},
+    {"title": "Spring", "lines": [
+      ["鬼さんは柔道もします。", "Oni does judo too."],
+      ["春は城の前で[展覧会]をします。", "花見", "花見な", "In spring they do cherry-blossom viewing in front of the castle.", "Oni said they view the cherry blossoms: 花見."],
+      ["ぜひ、また来たいです。", "I'd really like to come again."]
+    ]}
+  ],
+  "call": {
+    "from": "oni",
+    "about": "Oni calls late at night after the celebration.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["oni", "もしもし、鬼だよ。今日はありがとう。", "Hello, it's Oni. Thanks for today."],
+      ["you", "もしもし。私たちも、ありがとうございました。", "Say thank you too.", ["ありがとうございました。"], ["いただきます。", "ごちそうさまでした。"]],
+      ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
+      ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
+      ["oni", "寂しいな。春の花見に、ぜひ来てね。", "I'll miss you. Please come for cherry-blossom viewing in spring."],
+      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
+      ["oni", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
+    ]
+  }
+}

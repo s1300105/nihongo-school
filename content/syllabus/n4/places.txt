@@ -59,7 +59,7 @@ grammar: G149
 use: 形 光る 光 美しい 似る 鏡 比べる すばらしい
 grammar: G150
 -- 6 | The swimming place | 浮き輪で泳ぐ所 | Give two or three reasons
-use: 水泳 泳ぎ方 浅い 深い 危険 安全 怖い テニス
+use: 水泳 浅い 深い 危険 安全 怖い テニス
 grammar: G143
 -- 7 | The lookout hut | 浜の見張り小屋 | Give advice
 use: 注意 熱 具合 気分 眠い 怪我 しっかり 喉 血
@@ -163,7 +163,7 @@ grammar: G152
 use: ぶどう 日 昼間 生活 運動 合う 簡単
 grammar: G108
 -- 5 | The crossroads | 島の辻で道を聞く | Explain how to do something and how to get there
-use: 案内 場所 線 表 裏 二階建て 屋上
+use: 案内 場所 線 表 裏 二階建て 屋上 泳ぎ方
 know: 地理 市 市民 人口
 grammar: G153
 -- 6 | The island school | 島の小学校 | Say what you have come to be able to do

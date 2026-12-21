@@ -1,0 +1,13 @@
+# Words N4 lessons may use without teaching them: names of the town guests and places of the story (docs/世界観.md 4.5).
+# The N5 exceptions (content/syllabus/n5/exceptions.txt) count too. One per line: form | note.
+いったん | 一反木綿（町1 港の倉庫街のゲスト。日本語の文では「いったんさん」、英語は Ittan）
+カサ | 唐傘おばけ（町2 浜の茶屋のゲスト。日本語の文では「カサさん」、英語は Kasa）
+ワラシ | 座敷わらし（町3 古い屋敷町のゲスト。日本語の文では「ワラシさん」、英語は Warashi）
+アマビエ | アマビエ（町4 灯台の岬のゲスト）
+人魚 | 人魚（町5 みかんの島のゲスト）
+鬼 | 鬼（町6 夏祭りの城下町のゲスト。日本語の文では「鬼さん」、英語は Oni）
+猫又 | 猫又（町7 猫又の宿場町のゲスト）
+獏 | 獏（町8 獏の峠のゲスト）
+茶屋 | 町2 浜の茶屋（よしず張りの茶屋。カサさんの店）
+灯台 | 町4 灯台の岬（アマビエが灯台守）
+太鼓 | 町6 夏祭りの城下町（鬼さんは祭りの太鼓の打ち手）

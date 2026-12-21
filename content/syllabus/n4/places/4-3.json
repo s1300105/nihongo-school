@@ -1,0 +1,114 @@
+{
+  "words": {
+    "逃げる": ["to run away; to escape", "猫が逃げました。", "The cat ran away."],
+    "火": ["fire", "火を付けました。", "I lit a fire."],
+    "もし": ["if (by chance)", "もし雨が降ったら、家にいます。", "If it rains, I'll stay home."],
+    "増える": ["to increase", "川の水が増えました。", "The river water has risen."],
+    "心": ["heart; mind", "アマビエさんは心がやさしいです。", "Amabie has a kind heart."],
+    "なくなる": ["to run out; to be lost", "水がなくなりました。", "The water ran out."],
+    "一杯": ["full; a lot", "箱がいっぱいです。", "The box is full."],
+    "火事": ["fire (a building on fire)", "火事は怖いです。", "Fires are scary."],
+    "場合": ["case; situation", "雨の場合は、中で食べます。", "In case of rain, we'll eat inside."],
+    "事故": ["accident", "道で事故がありました。", "There was an accident on the road."]
+  },
+  "grammar": {
+    "G130": {
+      "lesson": 1,
+      "explain": "Verb た-form + ら: “if, when”. 台風が来たら、灯台に逃げてください “if (when) the typhoon comes, run to the lighthouse”. い-adjectives: 強かったら. Nouns and な-adjectives: 雨だったら. もし at the front makes it clear it's “if”: もし火事になったら.",
+      "examples": [["台風が来たら、灯台に逃げてください。", "If the typhoon comes, run to the lighthouse."], ["もし火が強くなったら、外に出ます。", "If the fire gets strong, I'll go outside."]]
+    }
+  },
+  "sentences": [
+    ["猫が逃げました。", "The cat ran away."],
+    ["魚が逃げました。", "The fish got away."],
+    ["高い所に逃げます。", "We'll run to high ground."],
+    ["かっぱさんは川に逃げました。", "Kappa escaped into the river."],
+    ["火を付けました。", "I lit a fire."],
+    ["火が強いです。", "The fire is strong."],
+    ["火を消してください。", "Please put out the fire."],
+    ["台所の火に注意してください。", "Please watch the fire in the kitchen."],
+    ["もし雨が降ったら、家にいます。", "If it rains, I'll stay home."],
+    ["もし台風が来たら、船は出ません。", "If the typhoon comes, the boats won't go out."],
+    ["もし時間があったら、来てください。", "If you have time, please come."],
+    ["川の水が増えました。", "The river water has risen."],
+    ["村の人が増えました。", "The number of people in the village went up."],
+    ["雨で海の水が増えます。", "The rain makes the sea water rise."],
+    ["アマビエさんは心がやさしいです。", "Amabie has a kind heart."],
+    ["かっぱさんの心はきれいです。", "Kappa has a pure heart."],
+    ["心の中で考えました。", "I thought it over in my heart."],
+    ["みんなの心は一つです。", "Everyone's heart is one."],
+    ["水がなくなりました。", "The water ran out."],
+    ["お金がなくなりました。", "My money is gone."],
+    ["財布がなくなりました。", "My wallet is missing."],
+    ["箱がいっぱいです。", "The box is full."],
+    ["人がいっぱいいます。", "There are a lot of people."],
+    ["おなかがいっぱいです。", "I'm full."],
+    ["火事は怖いです。", "Fires are scary."],
+    ["村で火事がありました。", "There was a fire in the village."],
+    ["雨の場合は、中で食べます。", "In case of rain, we'll eat inside."],
+    ["台風の場合は、学校は休みです。", "In case of a typhoon, school is off."],
+    ["道で事故がありました。", "There was an accident on the road."],
+    ["事故に注意してください。", "Please watch out for accidents."],
+    ["台風が来たら、灯台に逃げてください。", "If the typhoon comes, run to the lighthouse."],
+    ["もし火事になったら、外に出ます。", "If there's a fire, I'll go outside."],
+    ["水が増えたら、高い所に行きましょう。", "If the water rises, let's go somewhere high."],
+    ["電灯がなくなったら、火を使います。", "If the lamps run out, we'll use fire."],
+    ["庭に花がいっぱいあります。", "There are lots of flowers in the garden."],
+    ["火事の場合は、外に逃げてください。", "In case of fire, please get outside."],
+    ["事故で電車が止まりました。", "The train stopped because of an accident."]
+  ],
+  "dialogue": [
+    ["villager", "アマビエさん、台風が来たら、どこに逃げますか。", "Amabie, if the typhoon comes, where do we run to?"],
+    ["amabie", "それは……。", "Well…"],
+    ["you", "もし海の水が増えたら、高い所に逃げましょう。", "If the sea water rises, let's run somewhere high."],
+    ["kappa", "灯台は高いから、灯台がいいよ。", "The lighthouse is high, so the lighthouse is good."],
+    ["amabie", "そうですね！台風が来たら、みんなで灯台に来てください。", "Yes! If the typhoon comes, please all come to the lighthouse."],
+    ["villager", "火事の場合は、どこに逃げますか。", "Where do we run in case of fire?"],
+    ["amabie", "もし火事になったら、海岸に逃げてください。", "If there's a fire, please run to the shore."]
+  ],
+  "questions": [
+    ["Where will everyone go if the typhoon comes?", "The lighthouse", "The shore", "The river"],
+    ["Why is the lighthouse good?", "It's high", "It's near the sea", "It has food"],
+    ["Where to run in case of fire?", "The shore", "The lighthouse", "The boat shed"]
+  ],
+  "homework": [
+    ["台風が[来るたら]、灯台に逃げてください。", "来たら", "来ったら", "If the typhoon comes, run to the lighthouse.", "“If” is the た-form + ら: 来たら."],
+    ["もし雨[だたら]、家にいます。", "だったら", "でたら", "If it rains, I'll stay home.", "A noun takes だった + ら: 雨だったら."],
+    ["水が[増えるたら]、高い所に行きましょう。", "増えたら", "増えたれば", "If the water rises, let's go somewhere high.", "The た-form of 増える is 増えた; add ら: 増えたら."],
+    ["おなか[を]いっぱいです。", "が", "に", "I'm full.", "おなかがいっぱい is a set phrase with が."]
+  ],
+  "translate": [
+    ["The cat ran away.", "猫が[増えました]。", "逃げました", "逃げるました", "The teacher wrote “ran away”, so it is 逃げました; 増えました is increased."],
+    ["The water ran out.", "水が[いっぱいです]。", "なくなりました", "なくなるました", "The teacher wrote “ran out”, so it is なくなりました; いっぱい is full."],
+    ["There was an accident on the road.", "道で[火事]がありました。", "事故", "事故な", "The teacher wrote “accident”, so it is 事故; 火事 is a fire."],
+    ["Amabie has a kind heart.", "アマビエさんは[火]がやさしいです。", "心", "心な", "The teacher wrote “heart”, so it is 心."]
+  ],
+  "essay": [
+    {"title": "The village", "lines": [
+      ["海の近くの村の人たちと話しました。", "We talked with the people of the village by the sea."],
+      ["台風が[来るたら]、みんなで灯台に逃げます。", "来たら", "来ったら", "If the typhoon comes, everyone will run to the lighthouse.", "“If” is the た-form + ら: 来たら."],
+      ["灯台は高いですから、安全です。", "The lighthouse is high, so it's safe."]
+    ]},
+    {"title": "In case of fire", "lines": [
+      ["火事の場合は、[灯台]に逃げます。", "海岸", "海岸な", "In case of fire, we run to the shore.", "Amabie said to run to the shore in case of fire."],
+      ["火は怖いです。", "Fire is scary."],
+      ["でも、アマビエさんがいますから、大丈夫です。", "But Amabie is here, so it's all right."]
+    ]}
+  ],
+  "call": {
+    "from": "amabie",
+    "about": "Amabie calls from the lighthouse as the wind picks up.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["amabie", "もしもし、アマビエです。", "Hello, it's Amabie."],
+      ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["amabie", "村の人は、台風が来たら、どこに逃げますか。", "If the typhoon comes, where will the villagers run to?"],
+      ["you", "灯台に逃げます。", "Say they'll run to the lighthouse.", ["灯台です。"], ["海岸に逃げます。", "灯台に逃げません。"]],
+      ["amabie", "わかりました。水と食べ物は足りますか。", "Got it. Is there enough water and food?"],
+      ["you", "はい、十分あります。", "Say yes, there's plenty.", ["はい、足ります。", "十分です。"], ["いいえ、十分あります。", "はい、なくなりました。"]],
+      ["amabie", "よかった。では、灯台で待っています。", "Good. I'll be waiting at the lighthouse, then."],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["いただきます。", "おはようございます。"]],
+      ["amabie", "しつれいします。", "Goodbye."]
+    ]
+  }
+}

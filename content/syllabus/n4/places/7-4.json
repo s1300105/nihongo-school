@@ -1,0 +1,110 @@
+{
+  "words": {
+    "盗む": ["to steal", "だれかが私の傘を盗みました。", "Someone stole my umbrella."],
+    "ほめる": ["to praise", "先生は生徒をほめました。", "The teacher praised the student."],
+    "起こす": ["to wake (someone) up", "お母さんは七時に子どもを起こします。", "The mother wakes the child at 7:00."],
+    "お金持ち": ["rich person", "あの客はお金持ちです。", "That guest over there is rich."],
+    "金持ち": ["rich (person)", "金持ちの客が、大勢で来ました。", "A rich guest came with a big group."],
+    "彼": ["he; him", "彼はお金持ちです。", "He is rich."],
+    "彼女": ["she; her", "彼女は金持ちの客の娘です。", "She is the rich guest's daughter."],
+    "泥棒": ["thief", "泥棒に財布を盗まれました。", "My wallet was stolen by a thief."],
+    "警察": ["police", "警察に電話しました。", "I called the police."],
+    "法律": ["law", "法律の本を読みます。", "I read books about law."],
+    "政治": ["politics", "政治の話はむずかしいです。", "Talk about politics is hard."]
+  },
+  "grammar": {
+    "G162": {
+      "explain": "The passive form: something is done to someone. う-verbs: the last sound moves to the あ-row + れる: 盗む → 盗まれる, 呼ぶ → 呼ばれる. る-verbs: ほめる → ほめられる. する → される, 来る → 来られる. The person who does it takes に: 先生にほめられました “I was praised by the teacher”. The thing that is taken stays with を: 財布を盗まれました “I had my wallet stolen”.",
+      "examples": [["かっぱさんは猫又さんにほめられました。", "Kappa was praised by Nekomata."], ["泥棒に財布を盗まれました。", "My wallet was stolen by a thief."]]
+    }
+  },
+  "sentences": [
+    ["だれかが私の傘を盗みました。", "Someone stole my umbrella."],
+    ["人の物を盗んではいけません。", "You mustn't steal other people's things."],
+    ["泥棒に財布を盗まれました。", "My wallet was stolen by a thief."],
+    ["お金を盗まれました。", "My money was stolen."],
+    ["先生は生徒をほめました。", "The teacher praised the student."],
+    ["かっぱさんは猫又さんにほめられました。", "Kappa was praised by Nekomata."],
+    ["子どもをたくさんほめましょう。", "Let's praise children a lot."],
+    ["お母さんは七時に子どもを起こします。", "The mother wakes the child at 7:00."],
+    ["朝、猫又さんに起こされました。", "In the morning, I was woken up by Nekomata."],
+    ["明日は六時に起こしてください。", "Please wake me at 6:00 tomorrow."],
+    ["あの客はお金持ちです。", "That guest over there is rich."],
+    ["お金持ちの客が、いちばん大きい部屋に泊まります。", "The rich guest is staying in the biggest room."],
+    ["お金持ちでも、親切な人です。", "Rich as they are, they're a kind person."],
+    ["金持ちの客が、大勢で来ました。", "A rich guest came with a big group."],
+    ["金持ちになりたいですか。", "Do you want to become rich?"],
+    ["その金持ちは、たくさん荷物を持っていました。", "That rich person had lots of luggage."],
+    ["彼はお金持ちです。", "He is rich."],
+    ["彼は荷物を自分で運びませんでした。", "He didn't carry his luggage himself."],
+    ["彼は重い荷物を持っていました。", "He had heavy luggage."],
+    ["彼女は金持ちの客の娘です。", "She is the rich guest's daughter."],
+    ["彼女は、かっぱさんの話を聞いて笑いました。", "She listened to Kappa and laughed."],
+    ["彼女の帽子は、風で飛びました。", "Her hat flew off in the wind."],
+    ["警察に電話しました。", "I called the police."],
+    ["警察の人が来て、話を聞きました。", "Someone from the police came and listened."],
+    ["法律の本を読みます。", "I read books about law."],
+    ["彼は法律の勉強をしました。", "He studied law."],
+    ["政治の話はむずかしいです。", "Talk about politics is hard."],
+    ["彼女は政治に興味があります。", "She is interested in politics."],
+    ["たぬきさんは泥棒に間違えられました。", "Tanuki was mistaken for a thief."],
+    ["先生に名前を呼ばれました。", "My name was called by the teacher."],
+    ["雨に降られて、困りました。", "I got caught in the rain and was in trouble."],
+    ["泥棒は警察に捕まえられました。", "The thief was caught by the police."],
+    ["よくできたので、先生にほめられました。", "I did well, so the teacher praised me."],
+    ["夜、大きい音で起こされました。", "I was woken up by a loud noise at night."],
+    ["彼は猫又さんに起こされました。", "He was woken up by Nekomata."],
+    ["法律を勉強するのは大切です。", "Studying law is important."],
+    ["政治の仕事は大変です。", "Political work is hard."]
+  ],
+  "dialogue": [
+    ["villager", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],
+    ["nekomata", "大丈夫です。警察に電話する前に、もう一回部屋を見てください。", "It's all right. Before calling the police, look in your room one more time."],
+    ["kappa", "あった！荷物の下にあったよ。", "Found it! It was under the luggage."],
+    ["villager", "よかった。盗まれていませんでした。", "Thank goodness. It wasn't stolen after all."],
+    ["nekomata", "かっぱさん、ありがとう。いい目だね。", "Thanks, Kappa. You've got sharp eyes."],
+    ["you", "かっぱさんは、猫又さんにほめられましたね。", "You were praised by Nekomata, Kappa."]
+  ],
+  "questions": [
+    ["What did the guest think happened?", "Their wallet was stolen", "Their room was dirty", "Their horse ran away"],
+    ["Where was the wallet?", "Under the luggage", "At the police", "In Kappa's bag"],
+    ["Who praised Kappa?", "Nekomata", "The police", "Tanuki"]
+  ],
+  "homework": [
+    ["泥棒に財布を[盗みられました]。", "盗まれました", "盗まられました", "My wallet was stolen by a thief.", "For う-verbs, the passive is the あ-row + れる: 盗む → 盗まれる."],
+    ["かっぱさんは猫又さんに[ほめれました]。", "ほめられました", "ほめさせました", "Kappa was praised by Nekomata.", "For る-verbs, add られる: ほめられました."],
+    ["朝、猫又さん[が]起こされました。", "に", "を", "In the morning, I was woken up by Nekomata.", "In the passive, the person who does it takes に."],
+    ["先生に名前を[呼びれました]。", "呼ばれました", "呼べられました", "My name was called by the teacher.", "For う-verbs, the passive is the あ-row + れる: 呼ぶ → 呼ばれる."]
+  ],
+  "translate": [
+    ["The teacher praised the student.", "先生は生徒を[起こしました]。", "ほめました", "ほめるました", "The teacher wrote “praised”, so it is ほめました."],
+    ["Please wake me at 6:00 tomorrow.", "明日は六時に[盗んで]ください。", "起こして", "起こすて", "The teacher wrote “wake me”, so it is 起こして."],
+    ["He is rich.", "[彼女]はお金持ちです。", "彼", "彼の", "The teacher wrote “he”, so it is 彼; 彼女 is she."],
+    ["I called the police.", "[泥棒]に電話しました。", "警察", "警察な", "The teacher wrote “police”, so it is 警察."]
+  ],
+  "essay": [
+    {"title": "The wallet", "lines": [
+      ["夜、金持ちの客が「財布を[盗みられました]」と言いました。", "盗まれました", "盗まられました", "At night, a rich guest said, “My wallet's been stolen.”", "For う-verbs, the passive is the あ-row + れる: 盗まれました."],
+      ["でも、財布は荷物の下にありました。", "But the wallet was under the luggage."],
+      ["彼は、警察に電話しませんでした。", "He didn't call the police."]
+    ]},
+    {"title": "Kappa is praised", "lines": [
+      ["財布を見つけたのは、かっぱさんです。", "It was Kappa who found the wallet."],
+      ["かっぱさんは猫又さんに[ほめれました]。", "ほめられました", "ほめさせました", "Kappa was praised by Nekomata.", "For る-verbs, add られる: ほめられました."],
+      ["かっぱさんは、とてもうれしそうでした。", "Kappa looked very happy."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki is sitting by the gate of the courier yard, looking sad.",
+    "lines": [
+      ["tanuki", "こんばんは。聞いてください。私、泥棒に間違えられました。", "Good evening. Listen. I was mistaken for a thief."],
+      ["you", "だれに間違えられましたか。", "Ask who mistook Tanuki for a thief.", ["だれにですか。"], ["だれを間違えられましたか。", "だれに間違えましたか。"]],
+      ["tanuki", "金持ちの客です。財布が見つからなかったので……。", "A rich guest. They couldn't find their wallet, so…"],
+      ["you", "財布は、荷物の下にありましたよ。", "Say the wallet was under the luggage.", ["荷物の下にありましたよ。"], ["財布は、荷物の下にいましたよ。", "財布は、荷物の上にありましたよ。"]],
+      ["tanuki", "そうですか！よかった。もう警察に電話しなくてもいいですね。", "Really! Good. Then nobody needs to call the police."],
+      ["you", "たぬきさんは泥棒じゃありませんね。", "Say Tanuki isn't a thief.", ["泥棒じゃありませんね。"], ["たぬきさんは泥棒ですね。", "たぬきさんは警察じゃありませんね。"]],
+      ["tanuki", "ありがとう！じゃ、また！", "Thanks! See you!"]
+    ]
+  }
+}

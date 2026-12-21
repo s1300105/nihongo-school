@@ -1,0 +1,106 @@
+{
+  "words": {
+    "決める": ["to decide", "行く所を決めました。", "I decided where to go."],
+    "決まる": ["to be decided", "行く町が決まりました。", "The town we're going to has been decided."],
+    "相談": ["talk over; consultation", "友達に相談します。", "I'll talk it over with a friend."],
+    "将来": ["the future", "将来、先生になりたいです。", "In the future, I want to be a teacher."],
+    "計画": ["plan", "夏休みの計画を話しました。", "We talked about our plans for summer vacation."],
+    "予定": ["plan; schedule", "明日は予定がありません。", "I have no plans tomorrow."],
+    "やめる": ["to stop; to give up", "旅行をやめました。", "I called off the trip."],
+    "続ける": ["to continue (something)", "勉強を続けます。", "I'll keep studying."],
+    "続く": ["to continue; to go on", "雨が三日続きました。", "The rain went on for three days."],
+    "卒業": ["graduation", "来年、大学を卒業します。", "I'll graduate from university next year."],
+    "入学": ["entering a school", "弟は四月に入学しました。", "My younger brother started school in April."]
+  },
+  "grammar": {
+    "G105": {
+      "explain": "Plain form + ことにする: “decide to …”. ことにしました tells a decision you made: この家に残ることにしました. With ない: 引っ越さないことにしました “I decided not to move”. ことにしています is a rule you keep: 毎朝歩くことにしています.",
+      "examples": [["この家に残ることにしました。", "I decided to stay in this house."], ["引っ越さないことにしました。", "I decided not to move."]]
+    }
+  },
+  "sentences": [
+    ["行く所を決めました。", "I decided where to go."],
+    ["名前を決めましょう。", "Let's decide on a name."],
+    ["まだ決めていません。", "I haven't decided yet."],
+    ["ワラシさんが決めます。", "Warashi will decide."],
+    ["行く町が決まりました。", "The town we're going to has been decided."],
+    ["会議の時間が決まりました。", "The meeting time has been set."],
+    ["家の色はまだ決まりません。", "The color of the house isn't decided yet."],
+    ["友達に相談します。", "I'll talk it over with a friend."],
+    ["親と相談しました。", "I talked it over with my parents."],
+    ["相談があります。", "There's something I'd like to talk over."],
+    ["将来、先生になりたいです。", "In the future, I want to be a teacher."],
+    ["将来の話をしました。", "We talked about the future."],
+    ["将来、田舎に住みたいです。", "In the future, I want to live in the country."],
+    ["夏休みの計画を話しました。", "We talked about our plans for summer vacation."],
+    ["旅行の計画を考えます。", "I'll think about a plan for the trip."],
+    ["いい計画ですね。", "That's a good plan."],
+    ["明日は予定がありません。", "I have no plans tomorrow."],
+    ["今週は予定が多いです。", "I have a lot of plans this week."],
+    ["予定が変わりました。", "The plans changed."],
+    ["旅行をやめました。", "I called off the trip."],
+    ["雨ですから、散歩をやめます。", "It's raining, so I'll skip the walk."],
+    ["喧嘩をやめましょう。", "Let's stop fighting."],
+    ["勉強を続けます。", "I'll keep studying."],
+    ["日本語を続けましょう。", "Let's keep going with Japanese."],
+    ["水泳を三年続けました。", "I kept up swimming for three years."],
+    ["雨が三日続きました。", "The rain went on for three days."],
+    ["暑い夏が続きます。", "The hot summer goes on."],
+    ["この道は駅まで続きます。", "This road goes on to the station."],
+    ["来年、大学を卒業します。", "I'll graduate from university next year."],
+    ["卒業はいつですか。", "When is your graduation?"],
+    ["弟は四月に入学しました。", "My younger brother started school in April."],
+    ["入学の写真を写しました。", "I took a photo for starting school."],
+    ["この家に残ることにしました。", "I decided to stay in this house."],
+    ["引っ越さないことにしました。", "I decided not to move."],
+    ["毎朝、庭に水をかけることにしました。", "I decided to put water on the garden every morning."],
+    ["日本語の勉強を続けることにしました。", "I decided to keep studying Japanese."],
+    ["旅行は来月に決まりました。", "It's been decided the trip is next month."],
+    ["計画を親に相談しました。", "I talked the plan over with my parents."],
+    ["将来は海の近くに住みたいです。", "Someday I want to live near the sea."],
+    ["明日、予定がありますか。", "Do you have plans tomorrow?"],
+    ["雨が降ったから、散歩をやめました。", "It rained, so I gave up on the walk."],
+    ["雨が一週間続きました。", "The rain went on for a week."],
+    ["姉は去年、大学を卒業しました。", "My sister graduated from university last year."],
+    ["四月に大学に入学します。", "I'll enter university in April."]
+  ],
+  "dialogue": [
+    ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],
+    ["kappa", "将来の話？", "About the future?"],
+    ["zashiki", "うん。近所のお宅に移る計画は、やめることにしたよ。", "Yeah. I've decided to drop the plan of moving to a house in the neighborhood."],
+    ["you", "じゃ、この家に残りますか。", "So you'll stay in this house?"],
+    ["zashiki", "うん。この家に残ることにした。家を見る仕事を続けるよ。", "Yeah. I decided to stay. I'll keep up my job of watching over the house."],
+    ["kappa", "よかった！", "Great!"],
+    ["you", "いい計画ですね。", "That's a good plan."]
+  ],
+  "questions": [
+    ["What plan did Warashi give up?", "Moving to a house in the neighborhood", "Going to school", "Tidying up"],
+    ["What did Warashi decide?", "To stay in this house", "To move to town", "To travel"],
+    ["What will Warashi keep doing?", "Looking after the house", "Swimming", "Taking photos"]
+  ],
+  "homework": [
+    ["この家に[残る]にしました。", "残ること", "残るの", "I decided to stay in this house.", "“Decide to” is the plain form + ことにする: 残ることにしました."],
+    ["引っ越さない[ことにするました]。", "ことにしました", "ことにするでした", "I decided not to move.", "The past of ことにする is ことにしました."],
+    ["行く町[を]決まりました。", "が", "に", "The town we're going to has been decided.", "決まる happens (it got decided), so it takes が. With を, use 決める."],
+    ["友達[を]相談します。", "に", "が", "I'll talk it over with a friend.", "The person you talk something over with takes に (or と)."]
+  ],
+  "translate": [
+    ["I decided where to go.", "行く所[が決まりました]。", "を決めました", "を決めるました", "You decided it (を), so it is 決めました; 決まりました is was decided."],
+    ["I have no plans tomorrow.", "明日は[将来]がありません。", "予定", "予定な", "The teacher wrote “plans”, so it is 予定; 将来 is the future."],
+    ["I'll keep studying.", "勉強を[やめます]。", "続けます", "続くます", "The teacher wrote “keep”, so it is 続けます; やめます is stop."],
+    ["The rain went on for three days.", "雨が三日[続けました]。", "続きました", "続くました", "The rain goes on by itself (が), so it is 続きました."]
+  ],
+  "essay": [
+    {"title": "Warashi's decision", "lines": [
+      ["今日、ワラシさんが私たちに相談しました。", "Today Warashi talked things over with us."],
+      ["ワラシさんは近所のお宅に移る計画を[続けました]。", "やめました", "やめるました", "Warashi gave up the plan of moving to a house in the neighborhood.", "Warashi decided to stay, so the moving plan was dropped: やめました."],
+      ["この家に残ることにしました。", "Warashi decided to stay in this house."],
+      ["私はうれしかったです。", "I was happy."]
+    ]},
+    {"title": "My future", "lines": [
+      ["将来、私は先生になりたいです。", "In the future, I want to be a teacher."],
+      ["日本語の勉強を続ける[の]にしました。", "こと", "もの", "I decided to keep studying Japanese.", "“Decide to” is ことにする: 続けることにしました."],
+      ["毎日、少し勉強します。", "I'll study a little every day."]
+    ]}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "words": {
+    "ぶどう": ["grapes", "ぶどうが好きです。", "I like grapes."],
+    "日": ["day; the sun", "暑い日は水を飲みます。", "On hot days I drink water."],
+    "昼間": ["daytime", "昼間は暑いです。", "It's hot in the daytime."],
+    "生活": ["life; daily life", "島の生活は静かです。", "Life on the island is quiet."],
+    "運動": ["exercise", "毎朝、運動します。", "I exercise every morning."],
+    "合う": ["to suit; to match; to fit", "この服は私に合います。", "These clothes suit me."],
+    "簡単": ["easy; simple", "この仕事は簡単です。", "This job is easy."]
+  },
+  "grammar": {
+    "G108": {
+      "explain": "Verb stem + ながら: “while (doing two things at once)”. 歌いながら、みかんを取ります “I pick tangerines while singing”. The main action is the second one; both are done by the same person.",
+      "examples": [["歌いながら、みかんを取ります。", "I pick tangerines while singing."], ["話しながら、坂を歩きました。", "We walked up the slope while talking."]]
+    }
+  },
+  "sentences": [
+    ["ぶどうが好きです。", "I like grapes."],
+    ["島でぶどうも作っています。", "They grow grapes on the island too."],
+    ["ぶどうを一つ食べてみました。", "I tried a grape."],
+    ["暑い日は水を飲みます。", "On hot days I drink water."],
+    ["今日は日が強いですね。", "The sun is strong today."],
+    ["晴れた日に、みかんを取ります。", "On sunny days, we pick tangerines."],
+    ["昼間は暑いです。", "It's hot in the daytime."],
+    ["昼間はみんな外で働きます。", "In the daytime, everyone works outside."],
+    ["昼間の海は青いです。", "The sea is blue in the daytime."],
+    ["島の生活は静かです。", "Life on the island is quiet."],
+    ["生活に慣れましたか。", "Have you got used to life here?"],
+    ["人魚さんの生活は海の中です。", "Ningyo's life is in the sea."],
+    ["毎朝、運動します。", "I exercise every morning."],
+    ["坂を歩くのはいい運動です。", "Walking up slopes is good exercise."],
+    ["運動の後で、水を飲みました。", "After exercising, I drank water."],
+    ["この服は私に合います。", "These clothes suit me."],
+    ["みかんとお茶はよく合います。", "Tangerines and tea go well together."],
+    ["この靴は足に合いません。", "These shoes don't fit my feet."],
+    ["この仕事は簡単です。", "This job is easy."],
+    ["みかんを取るのは簡単です。", "Picking tangerines is easy."],
+    ["簡単な料理を作りました。", "I made a simple dish."],
+    ["歌いながら、みかんを取ります。", "I pick tangerines while singing."],
+    ["話しながら、坂を歩きました。", "We walked up the slope while talking."],
+    ["みかんを食べながら、休みました。", "We rested while eating tangerines."],
+    ["海を見ながら、お茶を飲みます。", "I drink tea while looking at the sea."],
+    ["運動しながら、音楽を聞きます。", "I listen to music while exercising."],
+    ["人魚さんは歌いながら歩きます。", "Ningyo walks while singing."],
+    ["かっぱさんは笑いながら、ぶどうを食べました。", "Kappa ate grapes while laughing."],
+    ["昼間、働きながら、島の歌を歌います。", "In the daytime, they sing island songs while working."],
+    ["暑い日は、水を飲みながら運動します。", "On hot days, I exercise while drinking water."],
+    ["田舎の生活が好きです。", "I like country life."],
+    ["その色はかっぱさんに合いますね。", "That color suits Kappa."],
+    ["この料理は簡単です。", "This dish is easy."]
+  ],
+  "dialogue": [
+    ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's tangerines grow. In the daytime everyone works here."],
+    ["kappa", "みかんを取ってみたい！", "I want to try picking tangerines!"],
+    ["ningyo", "簡単だよ。歌いながら取ると、楽しいよ。", "It's easy. If you sing while you pick, it's fun."],
+    ["you", "人魚さんの歌は、島の生活に合いますね。", "Your song suits island life, Ningyo."],
+    ["kappa", "歩くのはいい運動だね。", "Walking is good exercise."],
+    ["ningyo", "うん。みかんを食べながら、少し休もうか。", "Yeah. Shall we rest a bit while eating tangerines?"]
+  ],
+  "questions": [
+    ["What does everyone do here in the daytime?", "Work with the tangerines", "Swim", "Sleep"],
+    ["What makes picking fun?", "Singing while picking", "Picking fast", "Eating grapes"],
+    ["What do they do at the end?", "Rest while eating tangerines", "Go home", "Exercise"]
+  ],
+  "homework": [
+    ["[歌うながら]、みかんを取ります。", "歌いながら", "歌ってながら", "I pick tangerines while singing.", "Use the verb stem before ながら: 歌いながら."],
+    ["海を[見ないがら]、お茶を飲みます。", "見ながら", "見るながら", "I drink tea while looking at the sea.", "Use the stem of 見る (見) + ながら."],
+    ["この靴は足[を]合いません。", "に", "が", "These shoes don't fit my feet.", "What something fits takes に."],
+    ["この仕事は[簡単い]です。", "簡単", "簡単な", "This job is easy.", "簡単 is a な-adjective: 簡単です."]
+  ],
+  "translate": [
+    ["I like grapes.", "[みかん]が好きです。", "ぶどう", "ぶどうな", "The teacher wrote “grapes”, so it is ぶどう."],
+    ["It's hot in the daytime.", "[夜]は暑いです。", "昼間", "昼間な", "The teacher wrote “daytime”, so it is 昼間."],
+    ["Life on the island is quiet.", "島の[運動]は静かです。", "生活", "生活な", "The teacher wrote “life”, so it is 生活; 運動 is exercise."],
+    ["I exercise every morning.", "毎朝、[生活]します。", "運動", "運動が", "The teacher wrote “exercise”, so it is 運動."]
+  ],
+  "essay": [
+    {"title": "Picking tangerines", "lines": [
+      ["今日、昼間に、島のみかんを取りました。", "Today in the daytime, we picked the island's tangerines."],
+      ["人魚さんは歌い[ながらに]、取りました。", "ながら", "ながらを", "Ningyo picked them while singing.", "ながら goes straight after the stem: 歌いながら."],
+      ["みかんを取るのは簡単でした。", "Picking tangerines was easy."]
+    ]},
+    {"title": "A rest", "lines": [
+      ["暑い日でしたから、少し休みました。", "It was a hot day, so we rested a little."],
+      ["みかんを[食べるながら]、海を見ました。", "食べながら", "食べってながら", "We looked at the sea while eating tangerines.", "Use the stem of 食べる (食べ) + ながら."],
+      ["島の生活はいいですね。", "Island life is nice."]
+    ]}
+  ]
+}

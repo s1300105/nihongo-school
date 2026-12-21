@@ -1,0 +1,120 @@
+{
+  "words": {
+    "案内": ["guiding; showing around", "島を案内します。", "I'll show you around the island."],
+    "場所": ["place", "いい場所ですね。", "It's a nice place."],
+    "線": ["line", "地図に赤い線があります。", "There's a red line on the map."],
+    "表": ["the front (side)", "紙の表に名前を書きます。", "I write my name on the front of the paper."],
+    "裏": ["the back (side); behind", "家の裏に庭があります。", "There's a garden behind the house."],
+    "二階建て": ["two-story (building)", "二階建ての家です。", "It's a two-story house."],
+    "屋上": ["rooftop", "屋上から海が見えます。", "You can see the sea from the rooftop."],
+    "泳ぎ方": ["how to swim; way of swimming", "泳ぎ方を教えます。", "I'll teach you how to swim."],
+    "地理": ["geography", "地理の勉強が好きです。", "I like studying geography."],
+    "市": ["city", "島の向こうに大きい市があります。", "There's a big city beyond the island."],
+    "市民": ["citizen; people of a city", "市民の公園です。", "It's a park for the people of the city."],
+    "人口": ["population", "島の人口は少ないです。", "The island's population is small."]
+  },
+  "grammar": {
+    "G153": {
+      "explain": "Verb stem + 方: “how to …, the way of …”. 泳ぐ → 泳ぎ方 “how to swim”, 書く → 書き方 “how to write”, 行く → 行き方 “how to get there”. It's a noun, so it takes の, を and が: 泳ぎ方を教えます.",
+      "examples": [["子どもたちに泳ぎ方を教えます。", "I'll teach the children how to swim."], ["人魚さんの泳ぎ方はきれいです。", "Ningyo swims beautifully."]]
+    }
+  },
+  "sentences": [
+    ["島を案内します。", "I'll show you around the island."],
+    ["人魚さんが島を案内してくれました。", "Ningyo showed us around the island."],
+    ["案内の人に聞きましょう。", "Let's ask the guide."],
+    ["いい場所ですね。", "It's a nice place."],
+    ["学校はどの場所にありますか。", "Where is the school?"],
+    ["この場所で待ちましょう。", "Let's wait at this spot."],
+    ["地図に赤い線があります。", "There's a red line on the map."],
+    ["線の上を歩いてください。", "Please walk along the line."],
+    ["青い線は海の道です。", "The blue line is the sea route."],
+    ["紙の表に名前を書きます。", "I write my name on the front of the paper."],
+    ["家の表に花があります。", "There are flowers at the front of the house."],
+    ["表の門から入ってください。", "Please come in through the front gate."],
+    ["家の裏に庭があります。", "There's a garden behind the house."],
+    ["紙の裏を見てください。", "Please look at the back of the paper."],
+    ["学校は店の裏です。", "The school is behind the shop."],
+    ["二階建ての家です。", "It's a two-story house."],
+    ["白い二階建ての建物があります。", "There's a white two-story building."],
+    ["屋上から海が見えます。", "You can see the sea from the rooftop."],
+    ["学校の屋上に上がりました。", "We went up to the school rooftop."],
+    ["泳ぎ方を教えます。", "I'll teach you how to swim."],
+    ["人魚さんの泳ぎ方はきれいです。", "Ningyo swims beautifully."],
+    ["地理の勉強が好きです。", "I like studying geography."],
+    ["島の向こうに大きい市があります。", "There's a big city beyond the island."],
+    ["市の学校に行きました。", "I went to a school in the city."],
+    ["市民の公園です。", "It's a park for the people of the city."],
+    ["島の人口は少ないです。", "The island's population is small."],
+    ["子どもたちに泳ぎ方を教えます。", "I'll teach the children how to swim."],
+    ["かっぱさんの泳ぎ方は速いです。", "Kappa swims fast."],
+    ["学校への道を案内してください。", "Please show me the way to the school."],
+    ["屋上は広いです。", "The rooftop is wide."],
+    ["あの二階建ての建物は学校です。", "That two-story building over there is the school."],
+    ["ここは静かな場所です。", "This is a quiet place."],
+    ["紙に線をかきました。", "I drew a line on the paper."],
+    ["箱の表に住所があります。", "The address is on the front of the box."],
+    ["紙の裏に地図をかきました。", "I drew a map on the back of the paper."],
+    ["町に二階建ての家がたくさんあります。", "There are lots of two-story houses in town."],
+    ["学校は白い二階建てです。", "The school is a white two-story building."],
+    ["二階建ての店の裏に公園があります。", "There's a park behind the two-story shop."],
+    ["ビルの屋上に行きました。", "I went up to the roof of the building."],
+    ["地理の先生は島の人です。", "The geography teacher is from the island."],
+    ["地理の本を読みました。", "I read a geography book."],
+    ["市の図書館に行きます。", "I'm going to the city library."],
+    ["市民はみんな、この公園が好きです。", "All the citizens like this park."],
+    ["市民はこの図書館を使います。", "Local residents use this library."],
+    ["町の人口は一万人です。", "The town's population is 10,000."],
+    ["人口が増えました。", "The population has grown."]
+  ],
+  "dialogue": [
+    ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],
+    ["kappa", "地図を見よう。この赤い線は何？", "Let's look at the map. What's this red line?"],
+    ["villager", "それは学校への道ですよ。白い二階建ての店の裏です。", "That's the road to the school. It's behind the white two-story shop."],
+    ["you", "ありがとうございます。屋上がある建物ですか。", "Thank you. Is it the building with a rooftop?"],
+    ["villager", "はい、そうです。いい場所ですよ。", "Yes, that's right. It's a nice spot."],
+    ["ningyo", "学校で、子どもたちに泳ぎ方を教える約束があるんだ。", "I promised to teach the children how to swim at the school."]
+  ],
+  "questions": [
+    ["What doesn't Ningyo know?", "The way to the school", "How to swim", "How to read"],
+    ["Where is the school?", "Behind the white two-story shop", "Next to the port", "On the hilltop"],
+    ["What did Ningyo promise to do at the school?", "Teach swimming", "Sing", "Pick tangerines"]
+  ],
+  "homework": [
+    ["子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "I'll teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],
+    ["かっぱさんの[泳ぎかた方]は速いです。", "泳ぎ方", "泳ぐ方", "Kappa swims fast.", "Write it once: the stem 泳ぎ + 方."],
+    ["学校は店の[表]です。", "裏", "裏の", "The school is behind the shop.", "The villager said behind, so it is 裏; 表 is the front."],
+    ["紙の表[で]名前を書きます。", "に", "を", "I write my name on the front of the paper.", "Where you write takes に."]
+  ],
+  "translate": [
+    ["It's a nice place.", "いい[案内]ですね。", "場所", "場所な", "The teacher wrote “place”, so it is 場所; 案内 is guiding."],
+    ["There's a red line on the map.", "地図に赤い[表]があります。", "線", "線な", "The teacher wrote “line”, so it is 線."],
+    ["You can see the sea from the rooftop.", "[裏]から海が見えます。", "屋上", "屋上な", "The teacher wrote “rooftop”, so it is 屋上; 裏 is the back."],
+    ["The island's population is small.", "島の[市民]は少ないです。", "人口", "人口な", "The teacher wrote “population”, so it is 人口; 市民 is citizens."]
+  ],
+  "essay": [
+    {"title": "At the crossroads", "lines": [
+      ["人魚さんは学校への道がわかりませんでした。", "Ningyo didn't know the way to the school."],
+      ["村の人に道を聞きました。", "We asked a villager the way."],
+      ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The villager said it is behind the shop: 裏."]
+    ]},
+    {"title": "A promise", "lines": [
+      ["人魚さんは子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "Ningyo will teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],
+      ["人魚さんの泳ぎ方はとてもきれいです。", "Ningyo swims very beautifully."],
+      ["私も見てみたいです。", "I want to see it too."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune is reading a map at the island crossroads.",
+    "lines": [
+      ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
+      ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
+      ["kitsune", "場所はわかりますか。", "Do you know where it is?"],
+      ["you", "はい。店の裏です。", "Say yes, it's behind the shop.", ["店の裏です。"], ["はい。店の表です。", "いいえ。店の裏です。"]],
+      ["kitsune", "そうですか。いい場所ですよ。", "I see. It's a nice spot."],
+      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["kitsune", "では、また。", "See you."]
+    ]
+  }
+}

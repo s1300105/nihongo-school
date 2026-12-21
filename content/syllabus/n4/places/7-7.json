@@ -1,0 +1,93 @@
+{
+  "words": {
+    "女性": ["woman", "あの女性は、大きい旅館の人です。", "That woman over there works at the big inn."],
+    "男性": ["man", "男性の客が二人来ました。", "Two male guests came."],
+    "厳しい": ["strict; severe", "あの人は厳しいですが、親切です。", "That person over there is strict, but kind."],
+    "まじめ": ["serious; earnest", "あの男性はとてもまじめです。", "That man over there is very earnest."],
+    "参る": ["to go; to come (humble)", "布団をお借りしに参りました。", "I've come to borrow some futons."],
+    "申す": ["to be called; to say (humble)", "旅館の猫又と申します。", "I'm Nekomata, from the inn."],
+    "申し上げる": ["to say (very humble)", "お礼を申し上げます。", "I'd like to express my thanks."],
+    "伺う": ["to visit; to ask (humble)", "明日、また伺います。", "I'll call on you again tomorrow."],
+    "拝見": ["seeing; looking (humble)", "お部屋を拝見してもよろしいですか。", "May I see the room?"],
+    "いたす": ["to do (humble)", "それは私がいたします。", "I'll do that."]
+  },
+  "grammar": {
+    "G166": {
+      "explain": "Humble speech: you make your own actions sound smaller, to be polite to the listener. Some verbs have special humble forms: 行く・来る → 参る, 言う → 申す, する → いたす, 見る → 拝見する, 訪ねる・聞く → 伺う. Other verbs: お + ます-stem + する: 持つ → お持ちします “Let me carry it”. Use it only for what you (or your side) do, never for the other person.",
+      "examples": [["旅館の猫又と申します。", "I'm Nekomata, from the inn."], ["お荷物をお持ちします。", "Let me carry your luggage."]]
+    }
+  },
+  "sentences": [
+    ["あの女性は、大きい旅館の人です。", "That woman over there works at the big inn."],
+    ["女性の客は、二階に泊まります。", "The women guests stay upstairs."],
+    ["その女性は、とてもきれいな字を書きます。", "That woman writes very neat characters."],
+    ["男性の客が二人来ました。", "Two male guests came."],
+    ["男性も女性も、この旅館に泊まれます。", "Both men and women can stay at this inn."],
+    ["その男性は、旅館で荷物を運びます。", "That man carries luggage at the inn."],
+    ["あの人は厳しいですが、親切です。", "That person over there is strict, but kind."],
+    ["厳しい先生に、日本語を習いました。", "I learned Japanese from a strict teacher."],
+    ["その旅館は、時間に厳しいです。", "That inn is strict about time."],
+    ["あの男性はとてもまじめです。", "That man over there is very earnest."],
+    ["まじめに働く人は、ほめられます。", "People who work hard get praised."],
+    ["かっぱさんは、まじめに話を聞きました。", "Kappa listened earnestly."],
+    ["旅館の猫又と申します。", "I'm Nekomata, from the inn."],
+    ["私はかっぱと申します。", "I am called Kappa."],
+    ["布団をお借りしに参りました。", "I've come to borrow some futons."],
+    ["すぐに参ります。", "I'll be right there."],
+    ["お礼を申し上げます。", "I'd like to express my thanks."],
+    ["みなさんに、お礼を申し上げます。", "I'd like to thank everyone."],
+    ["明日、また伺います。", "I'll call on you again tomorrow."],
+    ["ちょっと伺ってもよろしいですか。", "May I ask you something?"],
+    ["お部屋を拝見してもよろしいですか。", "May I see the room?"],
+    ["お手紙を拝見しました。", "I read your letter."],
+    ["掃除は私がいたします。", "I'll do the cleaning."],
+    ["それは私がいたします。", "I'll do that."],
+    ["お荷物をお持ちします。", "Let me carry your luggage."],
+    ["布団は私がお持ちします。", "I'll carry the futons for you."],
+    ["厳しい女性に、猫又さんは丁寧に申し上げました。", "Nekomata spoke politely to the strict woman."],
+    ["まじめな男性が、布団を運んでくれました。", "An earnest man carried the futons for us."],
+    ["猫又さんは、明日お礼に伺います。", "Nekomata will call on them tomorrow to say thank you."],
+    ["その女性は厳しいですが、布団を貸してくれました。", "That woman is strict, but she lent us futons."],
+    ["私が参ります。", "I'll go."],
+    ["私は田中と申します。", "My name is Tanaka."],
+    ["猫又さんの字を拝見しました。", "I saw Nekomata's handwriting."],
+    ["仕事は全部私がいたします。", "I'll do all the work."]
+  ],
+  "dialogue": [
+    ["nekomata", "こんばんは。となりの旅館の猫又と申します。", "Good evening. I'm Nekomata, from the inn next door."],
+    ["villager", "こんな時間に、何ですか。", "What is it, at this hour?"],
+    ["nekomata", "布団をお借りしに参りました。客の部屋が足りないんです。", "I've come to borrow some futons. We're short of rooms for our guests."],
+    ["villager", "この旅館は厳しいので、夜おそくは貸しませんが……今夜だけですよ。", "This inn is strict, so we don't lend things late at night… but just this once."],
+    ["you", "ありがとうございます。布団はかっぱさんと私がお持ちします。", "Thank you very much. Kappa and I will carry the futons."],
+    ["nekomata", "ありがとうございます。明日、お礼に伺います。", "Thank you. I'll come by tomorrow to thank you."]
+  ],
+  "questions": [
+    ["Why does Nekomata go to the big inn?", "To borrow futons", "To book a room", "To call the police"],
+    ["What is the woman at the big inn like?", "Strict, but she helps", "Angry and unkind", "Sleepy and quiet"],
+    ["Who carries the futons?", "You and Kappa", "The strict woman", "The official"]
+  ],
+  "homework": [
+    ["旅館の猫又と[申しです]。", "申します", "申しました", "I'm Nekomata, from the inn.", "To give your name humbly, say 〜と申します."],
+    ["お荷物を[お持ちになります]。", "お持ちします", "お持ちいます", "Let me carry your luggage.", "For your own action, use お + ます-stem + する: お持ちします."],
+    ["布団をお借りしに[参りますした]。", "参りました", "参るました", "I've come to borrow some futons.", "The polite past of 参る is 参りました."],
+    ["明日、また[伺いです]。", "伺います", "伺うます", "I'll call on you again tomorrow.", "The ます-form of 伺う is 伺います."]
+  ],
+  "translate": [
+    ["That woman over there works at the big inn.", "あの[男性]は、大きい旅館の人です。", "女性", "女性な", "The teacher wrote “woman”, so it is 女性; 男性 is a man."],
+    ["Two male guests came.", "[女性]の客が二人来ました。", "男性", "男性な", "The teacher wrote “male”, so it is 男性."],
+    ["That man over there is very earnest.", "あの男性はとても[厳しい]です。", "まじめ", "まじめい", "The teacher wrote “earnest”, so it is まじめ; 厳しい is strict."],
+    ["I learned Japanese from a strict teacher.", "[まじめな]先生に、日本語を習いました。", "厳しい", "厳しいな", "The teacher wrote “strict”, so it is 厳しい."]
+  ],
+  "essay": [
+    {"title": "The big inn", "lines": [
+      ["夜、猫又さんと、となりの大きい旅館に行きました。", "At night, I went with Nekomata to the big inn next door."],
+      ["猫又さんは「旅館の猫又と[申しです]」と言いました。", "申します", "申しました", "Nekomata said, “I'm Nekomata, from the inn.”", "To give your name humbly, say 〜と申します."],
+      ["その旅館の女性は、厳しい人でした。", "The woman at that inn was a strict person."]
+    ]},
+    {"title": "The futons", "lines": [
+      ["大きい旅館の女性が布団を貸してくれました。", "The woman at the big inn lent us futons."],
+      ["友達は「布団はかっぱさんと私が[お持ちになります]」と言いました。", "お持ちします", "お持ちいます", "Our friend said, “Kappa and I will carry the futons.”", "For your own action, use お + ます-stem + する: お持ちします."],
+      ["まじめな男性も、手伝ってくれました。", "An earnest man helped us too."]
+    ]}
+  ]
+}

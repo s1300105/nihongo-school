@@ -1,0 +1,98 @@
+{
+  "words": {
+    "捕まえる": ["to catch", "小さい魚を捕まえました。", "I caught a little fish."],
+    "触る": ["to touch", "魚に触りました。", "I touched the fish."],
+    "噛む": ["to bite; to chew", "よく噛んで食べてください。", "Please chew well when you eat."],
+    "競争": ["competition; race", "かっぱさんと競争しました。", "I had a race with Kappa."],
+    "おもちゃ": ["toy", "おもちゃをもらいました。", "I got a toy."]
+  },
+  "grammar": {
+    "G142": {
+      "explain": "Verb stem + なさい: “Do …!” An order, used by parents to children, teachers to students, or a shop owner to kids. 早く寝なさい. ゆっくりやりなさい. Don't use it to people above you.",
+      "examples": [["ゆっくり捕まえなさい。", "Catch them slowly."], ["魚に手で触らないようにしなさい。", "Make sure you don't touch the fish with your hands."]]
+    }
+  },
+  "sentences": [
+    ["小さい魚を捕まえました。", "I caught a little fish."],
+    ["かっぱさんは魚をたくさん捕まえました。", "Kappa caught a lot of fish."],
+    ["虫を捕まえるのは難しいです。", "Catching bugs is hard."],
+    ["猫を捕まえてください。", "Please catch the cat."],
+    ["魚に触りました。", "I touched the fish."],
+    ["この人形に触ってもいいですか。", "May I touch this doll?"],
+    ["水は冷たくて、触ると気持ちがいいです。", "The water is cold and feels nice to touch."],
+    ["手で触ってはいけません。", "You mustn't touch it with your hands."],
+    ["よく噛んで食べてください。", "Please chew well when you eat."],
+    ["この犬は噛みません。", "This dog doesn't bite."],
+    ["かっぱさんはパンを噛みました。", "Kappa bit into some bread."],
+    ["かっぱさんと競争しました。", "I had a race with Kappa."],
+    ["魚を捕まえる競争をします。", "We'll have a fish-catching contest."],
+    ["競争に勝ちました。", "I won the race."],
+    ["おもちゃをもらいました。", "I got a toy."],
+    ["子どもはおもちゃで遊びます。", "The child plays with toys."],
+    ["おもちゃの店がたくさんあります。", "There are lots of toy stalls."],
+    ["ゆっくり捕まえなさい。", "Catch them slowly."],
+    ["魚に手で触らないようにしなさい。", "Make sure you don't touch the fish with your hands."],
+    ["早く寝なさい。", "Go to bed early."],
+    ["よく噛んで食べなさい。", "Chew well when you eat."],
+    ["ここに並びなさい。", "Line up here."],
+    ["一生懸命やりなさい。", "Do your best."],
+    ["一番たくさん捕まえた人に、おもちゃをあげます。", "The person who catches the most gets a toy."],
+    ["競争の後で、魚を水に返しました。", "After the contest, we put the fish back in the water."],
+    ["子どもたちは魚に触って、笑いました。", "The children touched the fish and laughed."],
+    ["かっぱさんは手で魚を捕まえました。", "Kappa caught a fish with his hands."],
+    ["手で触ると、魚は逃げます。", "If you touch them with your hands, the fish swim away."],
+    ["鬼さんにおもちゃの太鼓をもらいました。", "I got a toy drum from Oni."],
+    ["子どもに静かにしなさいと言いました。", "I told the child to be quiet."]
+  ],
+  "dialogue": [
+    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a contest. The one who catches the most gets a toy."],
+    ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
+    ["shop", "手で触ってはだめですよ。この道具を使ってください。", "No touching with your hands, please. Use this tool."],
+    ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],
+    ["you", "ゆっくり捕まえましょう。", "Let's catch them slowly."],
+    ["kappa", "たくさん捕まえた！", "I caught a lot!"],
+    ["shop", "すごいですね。一番たくさんです。はい、おもちゃの太鼓ですよ。", "Amazing. That's the most. Here, a toy drum."]
+  ],
+  "questions": [
+    ["What does the winner get?", "A toy", "A fish", "Money"],
+    ["What does the shop owner tell Kappa?", "Use the tool, not hands", "Go home", "Be quiet"],
+    ["Who caught the most fish?", "Kappa", "Tanuki", "The shop owner"]
+  ],
+  "homework": [
+    ["ゆっくり[捕まえるなさい]。", "捕まえなさい", "捕まえてなさい", "Catch them slowly.", "Use the verb stem before なさい: 捕まえなさい."],
+    ["早く[寝るなさい]。", "寝なさい", "寝てなさい", "Go to bed early.", "The stem of 寝る is 寝: 寝なさい."],
+    ["魚に[触るました]。", "触りました", "触るでした", "I touched the fish.", "The ます form of 触る is 触ります, so the past is 触りました."],
+    ["小さい魚を[捕まりました]。", "捕まえました", "捕まえるました", "I caught a little fish.", "To catch something (を) is 捕まえる."]
+  ],
+  "translate": [
+    ["May I touch this doll?", "この人形に[噛んで]もいいですか。", "触って", "触りて", "The teacher wrote “touch”, so it is 触って; 噛んで is bite."],
+    ["I got a toy.", "[人形]をもらいました。", "おもちゃ", "おもちゃな", "The teacher wrote “toy”, so it is おもちゃ."],
+    ["I had a race with Kappa.", "かっぱさんと[試合]しました。", "競争", "競争な", "The teacher wrote “race”, so it is 競争."],
+    ["This dog doesn't bite.", "この犬は[触りません]。", "噛みません", "噛むません", "The teacher wrote “bite”, so it is 噛みません."]
+  ],
+  "essay": [
+    {"title": "The fish stall", "lines": [
+      ["お祭りで、小さい魚を捕まえる競争をしました。", "At the festival, we had a contest catching little fish."],
+      ["店の人は子どもたちに「道具を[使うなさい]」と言いました。", "使いなさい", "使ってなさい", "The shop owner told the kids, “Use the tool.”", "Use the verb stem before なさい: 使いなさい."],
+      ["私は魚をたくさん捕まえました。", "I caught a lot of fish."]
+    ]},
+    {"title": "My prize", "lines": [
+      ["一番たくさん捕まえましたから、[魚]をもらいました。", "おもちゃ", "おもちゃな", "I caught the most, so I got a toy.", "The prize for the most fish was a toy: おもちゃ."],
+      ["おもちゃの太鼓です。", "It's a toy drum."],
+      ["鬼さんと一緒に打ちたいです。", "I want to play it with Oni."]
+    ]}
+  ],
+  "meet": {
+    "who": "tanuki",
+    "about": "Tanuki is at the next stall, wearing a festival mask.",
+    "lines": [
+      ["tanuki", "こんばんは！何を捕まえましたか。", "Good evening! What did you catch?"],
+      ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["小さい魚をたくさん捕まえましたよ。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
+      ["tanuki", "すごい！私は捕まえられませんでした。", "Amazing! I couldn't catch any."],
+      ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえると簡単です。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
+      ["tanuki", "じゃ、もう一度やってみます。ありがとう！", "Then I'll try once more. Thanks!"],
+      ["you", "一生懸命やってください。", "Tell Tanuki to do their best.", ["一生懸命捕まえてください。"], ["いただきます。", "ごめんなさい。"]],
+      ["tanuki", "じゃ、また！", "See you!"]
+    ]
+  }
+}

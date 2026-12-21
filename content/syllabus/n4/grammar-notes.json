@@ -1,0 +1,2825 @@
+{
+ "G117": {
+  "form": [
+   "A は B に N を あげる (A gives N to B, not to me)",
+   "A が 私に N を くれる (A gives N to me)",
+   "私は A に／から N を もらう (I get N from A)"
+  ],
+  "points": [
+   "あげる is giving away from me (or from anyone to someone else): 私はかっぱさんに本をあげました.",
+   "くれる is giving toward me or my family: 友達が私にペンをくれました. Never say 私があげてくれる to mean “to me”: use くれる.",
+   "もらう is receiving. The giver takes に or から: 友達にペンをもらいました.",
+   "The same gift can be told two ways: 友達が私にくれました = 私は友達にもらいました."
+  ],
+  "examples": [
+   [
+    "友達が私にペンをくれました。",
+    "My friend gave me a pen.",
+    ""
+   ],
+   [
+    "私は友達にペンをもらいました。",
+    "I got a pen from my friend.",
+    "the giver takes に"
+   ],
+   [
+    "かっぱさんにプレゼントをあげました。",
+    "I gave Kappa a present.",
+    ""
+   ],
+   [
+    "お母さんが手紙をくれました。",
+    "My mother gave me a letter.",
+    "my family: くれる"
+   ]
+  ],
+  "mistakes": [
+   [
+    "友達が私にペンをあげました。",
+    "友達が私にペンをくれました。",
+    "When someone gives to me, use くれる."
+   ],
+   [
+    "私は友達をペンをもらいました。",
+    "私は友達にペンをもらいました。",
+    "The giver takes に (or から), not を."
+   ]
+  ]
+ },
+ "G118": {
+  "form": [
+   "Verb て-form ＋ あげる (do something for someone else)"
+  ],
+  "points": [
+   "It means you do something for someone else's sake: 荷物を運んであげる (I'll carry the luggage for you).",
+   "The one you do it for can take に: かっぱさんに本を読んであげました.",
+   "To someone above you it can sound pushy, as if you are doing them a favour. Offer with 〜ましょうか: 運びましょうか.",
+   "When someone does something for me, it is not あげる but くれる (next places)."
+  ],
+  "examples": [
+   [
+    "荷物を運んであげる。",
+    "I'll carry the luggage for you.",
+    ""
+   ],
+   [
+    "かっぱさんに本を読んであげました。",
+    "I read a book to Kappa.",
+    ""
+   ],
+   [
+    "住所を見てあげます。",
+    "I'll look at the address for you.",
+    ""
+   ],
+   [
+    "友達に地図をかいてあげました。",
+    "I drew my friend a map.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "荷物を運びてあげる。",
+    "荷物を運んであげる。",
+    "Use the て-form: 運ぶ → 運んで."
+   ],
+   [
+    "先生、荷物を運んであげます。",
+    "先生、荷物を運びましょうか。",
+    "To a teacher, offer with 〜ましょうか."
+   ]
+  ]
+ },
+ "G119": {
+  "form": [
+   "A が Verb て-form ＋ くれる (A does something for me)"
+  ],
+  "points": [
+   "Someone does something for me (or my family or group): いったんさんが荷物を運んでくれました.",
+   "The one who does it takes が.",
+   "It shows you are thankful. Japanese often adds it where English just says “did”.",
+   "For something I do for someone else, use 〜てあげる."
+  ],
+  "examples": [
+   [
+    "いったんさんが荷物を運んでくれました。",
+    "Ittan carried the luggage for us.",
+    ""
+   ],
+   [
+    "友達が写真を撮ってくれた。",
+    "My friend took a photo for me.",
+    ""
+   ],
+   [
+    "かっぱさんが荷物を運んでくれました。",
+    "Kappa carried the luggage for me.",
+    ""
+   ],
+   [
+    "お母さんが料理を作ってくれました。",
+    "My mother cooked for me.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "友達が写真を撮ってあげた。",
+    "友達が写真を撮ってくれた。",
+    "Someone did it for me, so it is 〜てくれる."
+   ],
+   [
+    "いったんさんに荷物を運んでくれました。",
+    "いったんさんが荷物を運んでくれました。",
+    "With 〜てくれる, the one who does it takes が."
+   ]
+  ]
+ },
+ "G120": {
+  "form": [
+   "私は A に Verb て-form ＋ もらう (I have A do something for me)"
+  ],
+  "points": [
+   "You get someone to do something for you: 受付の人に連絡してもらいました.",
+   "The one who does it takes に.",
+   "It tells the same event as 〜てくれる, from your side: 受付の人が連絡してくれました = 受付の人に連絡してもらいました.",
+   "It often means you asked for it."
+  ],
+  "examples": [
+   [
+    "受付の人に連絡してもらいました。",
+    "I had the clerk get in touch with them.",
+    ""
+   ],
+   [
+    "友達に写真を撮ってもらった。",
+    "I had my friend take a photo.",
+    ""
+   ],
+   [
+    "いったんさんに荷物を運んでもらいました。",
+    "I had Ittan carry the luggage.",
+    ""
+   ],
+   [
+    "きつねさんに日本語を教えてもらいました。",
+    "Kitsune taught me Japanese.",
+    "literally: I had Kitsune teach me"
+   ]
+  ],
+  "mistakes": [
+   [
+    "受付の人が連絡してもらいました。",
+    "受付の人に連絡してもらいました。",
+    "With 〜てもらう, the one who does it takes に."
+   ],
+   [
+    "友達に写真を撮ってくれた。",
+    "友達に写真を撮ってもらった。",
+    "With に for the doer, the verb is もらう."
+   ]
+  ]
+ },
+ "G121": {
+  "form": [
+   "Verb て-form ＋ くれて ありがとう",
+   "Verb て-form ＋ くれて ありがとうございます (polite)"
+  ],
+  "points": [
+   "Thank someone for something they did for you: 届けてくれてありがとう.",
+   "To someone you speak politely to, end with ありがとうございます.",
+   "It is built on 〜てくれる, so it is always for something done for you."
+  ],
+  "examples": [
+   [
+    "届けてくれてありがとう。",
+    "Thanks for delivering it.",
+    ""
+   ],
+   [
+    "手伝ってくれてありがとうございます。",
+    "Thank you for helping me.",
+    ""
+   ],
+   [
+    "拾ってくれてありがとう。",
+    "Thanks for picking it up.",
+    ""
+   ],
+   [
+    "来てくれてありがとう。",
+    "Thanks for coming.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "手伝ってあげてありがとう。",
+    "手伝ってくれてありがとう。",
+    "The other person helped you, so it is くれて."
+   ],
+   [
+    "届けありがとう。",
+    "届けてくれてありがとう。",
+    "Use the て-form with くれて."
+   ]
+  ]
+ },
+ "G110": {
+  "form": [
+   "Time ＋ までに (by, no later than)"
+  ],
+  "points": [
+   "までに gives a time limit: one action happens before then. 十二時までに届けます.",
+   "まで (without に) is “until”: something goes on all the time up to then. 十二時まで待ちます.",
+   "It goes with days too: 金曜日までに返してください."
+  ],
+  "examples": [
+   [
+    "十二時までに届けます。",
+    "I'll deliver it by 12:00.",
+    ""
+   ],
+   [
+    "明日までに返事をください。",
+    "Please reply by tomorrow.",
+    ""
+   ],
+   [
+    "五時までに家に帰ります。",
+    "I'll be home by 5:00.",
+    ""
+   ],
+   [
+    "金曜日までに本を返してください。",
+    "Please return the book by Friday.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "十二時まで届けます。",
+    "十二時までに届けます。",
+    "For “by” (a time limit), use までに."
+   ],
+   [
+    "五時までに待ちます。",
+    "五時まで待ちます。",
+    "Waiting goes on until 5:00, so it is まで."
+   ]
+  ]
+ },
+ "G154": {
+  "form": [
+   "N1 ＋ という ＋ N2 (an N2 called N1)",
+   "何 ＋ という ＋ N (what … is called)"
+  ],
+  "points": [
+   "Use it to give the name of something the listener may not know: 「白い鳥」という船.",
+   "To ask what something is called: これは何という魚ですか.",
+   "It also works for people and places: いったんという妖怪."
+  ],
+  "examples": [
+   [
+    "これは何という魚ですか。",
+    "What is this fish called?",
+    ""
+   ],
+   [
+    "いったんという妖怪に会いました。",
+    "We met a yokai called Ittan.",
+    ""
+   ],
+   [
+    "あれは「白い鳥」という船です。",
+    "That over there is a ship called the White Bird.",
+    ""
+   ],
+   [
+    "港の近くに「青い海」という店があります。",
+    "Near the harbour there's a shop called the Blue Sea.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "これは何と魚ですか。",
+    "これは何という魚ですか。",
+    "It is という, not just と."
+   ],
+   [
+    "「白い鳥」の船です。",
+    "「白い鳥」という船です。",
+    "To give a name, use という."
+   ]
+  ]
+ },
+ "G161": {
+  "form": [
+   "N ＋ が ＋ ほしい (plain: I want N)",
+   "何が ほしい？ (plain question)"
+  ],
+  "points": [
+   "The plain form of ほしいです, for friends and family: 新しいかばんがほしい.",
+   "The thing you want takes が.",
+   "In a plain question, raise your voice at the end: 何がほしい？",
+   "Like ほしいです, use it for yourself or to ask the listener."
+  ],
+  "examples": [
+   [
+    "新しいかばんがほしい。",
+    "I want a new bag.",
+    ""
+   ],
+   [
+    "かっぱさん、何がほしい？",
+    "Kappa, what do you want?",
+    ""
+   ],
+   [
+    "私、この絹がほしい。",
+    "I want this silk.",
+    ""
+   ],
+   [
+    "絹のハンカチがほしいな。",
+    "I'd like a silk handkerchief.",
+    "な: said to yourself"
+   ]
+  ],
+  "mistakes": [
+   [
+    "新しいかばんをほしい。",
+    "新しいかばんがほしい。",
+    "The thing you want takes が."
+   ],
+   [
+    "何がほしいだ？",
+    "何がほしい？",
+    "ほしい is an い-adjective: no だ."
+   ]
+  ]
+ },
+ "G168": {
+  "form": [
+   "A が「…」と 言っていました (A said “…”)",
+   "A が「…」と 言っていたよ (with friends)"
+  ],
+  "points": [
+   "Use it to pass on what someone said, to a person who wasn't there.",
+   "The words said go in 「」 before と.",
+   "言いました just reports that someone said it. 言っていました sounds like passing on a message."
+  ],
+  "examples": [
+   [
+    "おじいさんが「ありがとう」と言っていました。",
+    "The old man said thank you.",
+    ""
+   ],
+   [
+    "船の人は「また来ます」と言っていたよ。",
+    "The man from the ship said he'll come again.",
+    ""
+   ],
+   [
+    "きつねさんが「十時に来ます」と言っていました。",
+    "Kitsune said, “I'll come at 10:00.”",
+    ""
+   ],
+   [
+    "先生が「明日はテストです」と言っていました。",
+    "The teacher said there's a test tomorrow.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "おじいさんが「ありがとう」を言っていました。",
+    "おじいさんが「ありがとう」と言っていました。",
+    "The words said take と, not を."
+   ]
+  ]
+ },
+ "G113": {
+  "form": [
+   "N が 見える (N can be seen)",
+   "N が 聞こえる (N can be heard)"
+  ],
+  "points": [
+   "見える and 聞こえる say that something comes into your eyes or ears by itself. You don't try.",
+   "What you see or hear takes が, not を: 海が見えます.",
+   "見る and 聞く are things you do on purpose: 海を見ます."
+  ],
+  "examples": [
+   [
+    "ここから海が見えます。",
+    "You can see the sea from here.",
+    ""
+   ],
+   [
+    "海の音が聞こえます。",
+    "I can hear the sound of the sea.",
+    ""
+   ],
+   [
+    "窓から山が見えますね。",
+    "You can see mountains from the window.",
+    ""
+   ],
+   [
+    "何も聞こえません。",
+    "I can't hear anything.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "海を見えます。",
+    "海が見えます。",
+    "With 見える, what you see takes が."
+   ]
+  ]
+ },
+ "G147": {
+  "form": [
+   "い-adjective without い + そう (おいしい → おいしそう)",
+   "な-adjective + そう (元気 → 元気そう)",
+   "verb stem + そう (降る → 降りそう)"
+  ],
+  "points": [
+   "Use it to say how something looks, before you know for sure.",
+   "いい becomes よさそう.",
+   "Before a noun it takes な: おいしそうなケーキ."
+  ],
+  "examples": [
+   [
+    "このケーキはおいしそうです。",
+    "This cake looks delicious.",
+    ""
+   ],
+   [
+    "かっぱさんは元気そうですね。",
+    "Kappa looks well.",
+    ""
+   ],
+   [
+    "おいしそうなサンドイッチですね。",
+    "That's a tasty-looking sandwich.",
+    ""
+   ],
+   [
+    "このお茶は苦そうです。",
+    "This tea looks bitter.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "このケーキはおいしいそうです。",
+    "このケーキはおいしそうです。",
+    "For how it looks, drop the い: おいしそう. おいしいそう means “I hear it's tasty”."
+   ]
+  ]
+ },
+ "G148": {
+  "form": [
+   "plain form + そうです (I hear that …)",
+   "N だ + そうです (雨だそうです)"
+  ],
+  "points": [
+   "Use it to pass on something you heard or read. You didn't see it yourself.",
+   "Keep the whole plain form before そう: 大きい鳥がいるそうです.",
+   "Compare: おいしそう (it looks tasty) and おいしいそう (I hear it's tasty)."
+  ],
+  "examples": [
+   [
+    "松の木の所に大きい鳥がいるそうです。",
+    "I hear there's a big bird by the pine trees.",
+    ""
+   ],
+   [
+    "明日は雨だそうです。",
+    "I hear it'll rain tomorrow.",
+    ""
+   ],
+   [
+    "この店のケーキはおいしいそうだよ。",
+    "They say the cake at this shop is good.",
+    ""
+   ],
+   [
+    "カサさんは鳥を見たそうです。",
+    "I hear Kasa saw the bird.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日は雨そうです。",
+    "明日は雨だそうです。",
+    "After a noun, “I hear” needs だ: 雨だそうです."
+   ]
+  ]
+ },
+ "G149": {
+  "form": [
+   "plain form + ようです (it seems)",
+   "N の + ようです",
+   "plain form + みたい (with friends)"
+  ],
+  "points": [
+   "Use it when you guess from what you see or hear.",
+   "Nouns take の before よう: 小鳥のようです. With みたい, no の: 小鳥みたい.",
+   "みたい is softer and used with friends; ようです is polite."
+  ],
+  "examples": [
+   [
+    "大きい鳥じゃないようですね。",
+    "It doesn't seem to be a big bird.",
+    ""
+   ],
+   [
+    "小鳥みたい。",
+    "Looks like a small bird.",
+    ""
+   ],
+   [
+    "犬の毛のようです。",
+    "It seems to be dog fur.",
+    ""
+   ],
+   [
+    "誰も来ないみたいだね。",
+    "Looks like nobody is coming.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "小鳥ようです。",
+    "小鳥のようです。",
+    "A noun takes の before ようです."
+   ]
+  ]
+ },
+ "G150": {
+  "form": [
+   "N1 のような N2 (an N2 like N1)",
+   "N のように + verb or adjective (like N)"
+  ],
+  "points": [
+   "Use it to compare one thing to another.",
+   "Before a noun: のような. Before a verb or adjective: のように.",
+   "鏡はお皿のような形です. The sea is 鏡のように光ります."
+  ],
+  "examples": [
+   [
+    "お皿のような形の鏡です。",
+    "It's a mirror shaped like a plate.",
+    ""
+   ],
+   [
+    "海が鏡のように光ります。",
+    "The sea shines like a mirror.",
+    ""
+   ],
+   [
+    "雪のように白い花です。",
+    "It's a flower as white as snow.",
+    ""
+   ],
+   [
+    "鳥の目のような光でした。",
+    "It was a light like a bird's eye.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お皿のように形です。",
+    "お皿のような形です。",
+    "Before a noun, use のような."
+   ]
+  ]
+ },
+ "G143": {
+  "form": [
+   "plain form + し、… (… and what's more …)",
+   "N／な-adjective + だし"
+  ],
+  "points": [
+   "Use it to give one reason or point and then more.",
+   "Nouns and な-adjectives take だ: 安全だし.",
+   "Often the last part is what follows: 浅いし、安全だし、ここで泳ぎましょう."
+  ],
+  "examples": [
+   [
+    "ここは浅いし、安全です。",
+    "It's shallow here, and safe too.",
+    ""
+   ],
+   [
+    "今日は暑いし、海に行きましょう。",
+    "It's hot today, so let's go to the sea.",
+    ""
+   ],
+   [
+    "あそこは深いし、危険です。",
+    "It's deep over there, and dangerous.",
+    ""
+   ],
+   [
+    "このケーキは安いし、おいしいです。",
+    "This cake is cheap, and tasty too.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "ここは安全し、浅いです。",
+    "ここは安全だし、浅いです。",
+    "A な-word takes だ before し."
+   ]
+  ]
+ },
+ "G101": {
+  "form": [
+   "verb た-form + ほうがいい (you'd better …)",
+   "verb ない-form + ほうがいい (you'd better not …)"
+  ],
+  "points": [
+   "Use it to give advice.",
+   "For doing something, use the た-form: 寝たほうがいい.",
+   "For not doing something, use the ない-form: 泳がないほうがいい.",
+   "Add ですよ to be polite and kind: 休んだほうがいいですよ."
+  ],
+  "examples": [
+   [
+    "早く寝たほうがいいですよ。",
+    "You'd better go to bed early.",
+    ""
+   ],
+   [
+    "今日は泳がないほうがいいです。",
+    "You'd better not swim today.",
+    ""
+   ],
+   [
+    "薬を飲んだほうがいいよ。",
+    "You should take medicine.",
+    ""
+   ],
+   [
+    "医者に行ったほうがいいですよ。",
+    "You'd better see a doctor.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "早く寝るほうがいいですよ。",
+    "早く寝たほうがいいですよ。",
+    "For advice to do something, use the た-form: 寝たほうがいい."
+   ]
+  ]
+ },
+ "G155": {
+  "form": [
+   "plain form + かどうか (whether or not …)",
+   "N／な-adjective + かどうか (no だ)"
+  ],
+  "points": [
+   "Use it to put a yes-or-no question inside a bigger sentence.",
+   "Nouns and な-adjectives drop だ: 本当かどうか.",
+   "Verbs that often follow: わかる, 調べる, 聞く, 教える."
+  ],
+  "examples": [
+   [
+    "大きい鳥がいるかどうか、わかりません。",
+    "I don't know whether there's a big bird.",
+    ""
+   ],
+   [
+    "その話が正しいかどうか、調べましょう。",
+    "Let's check whether that story is right.",
+    ""
+   ],
+   [
+    "カサさんが来るかどうか、聞きました。",
+    "I asked whether Kasa is coming.",
+    ""
+   ],
+   [
+    "鳥を見たかどうか、教えてください。",
+    "Please tell me whether you saw the bird.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "鳥がいるどうか、わかりません。",
+    "鳥がいるかどうか、わかりません。",
+    "Whether or not is か + どうか: いるかどうか."
+   ]
+  ]
+ },
+ "G156": {
+  "form": [
+   "question word + plain form + か (who / what / where … inside a sentence)"
+  ],
+  "points": [
+   "Use it to put a question with 誰, 何, どこ, いつ or どうして inside a bigger sentence.",
+   "The question part takes the plain form: 何があったか, not 何がありましたか.",
+   "Nouns and な-adjectives drop だ: 何の音か."
+  ],
+  "examples": [
+   [
+    "どこで鳥を見たか教えてください。",
+    "Please tell me where you saw the bird.",
+    ""
+   ],
+   [
+    "何があったか説明してください。",
+    "Please explain what happened.",
+    ""
+   ],
+   [
+    "いつ鳥を見たか思い出しました。",
+    "I remembered when I saw the bird.",
+    ""
+   ],
+   [
+    "どうして笑ったか教えてください。",
+    "Please tell me why you laughed.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "どこで鳥を見たを教えてください。",
+    "どこで鳥を見たか教えてください。",
+    "A question inside a sentence ends with か."
+   ]
+  ]
+ },
+ "G102": {
+  "form": [
+   "る-verb: stem + よう (食べる → 食べよう)",
+   "う-verb: お-row + う (待つ → 待とう, 行く → 行こう)",
+   "する → しよう, 来る → 来よう"
+  ],
+  "points": [
+   "It is the plain way to say “let's …” to friends and family. The polite way is 〜ましょう.",
+   "Add か to ask “shall we …?”: 見ようか.",
+   "Don't use it to people you speak politely to: say 〜ましょう."
+  ],
+  "examples": [
+   [
+    "雨が止むまで待とう。",
+    "Let's wait until the rain stops.",
+    ""
+   ],
+   [
+    "あの家を見よう。",
+    "Let's look at that house over there.",
+    ""
+   ],
+   [
+    "ご飯を食べよう。",
+    "Let's eat.",
+    ""
+   ],
+   [
+    "早く出かけよう。",
+    "Let's head out quickly.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "あの家を見るう。",
+    "あの家を見よう。",
+    "For a る-verb, drop る and add よう."
+   ]
+  ]
+ },
+ "G103": {
+  "form": [
+   "volitional form + と思っています (I'm thinking of …)",
+   "volitional form + と思います (I think I'll …)"
+  ],
+  "points": [
+   "Use it to talk about a plan or an idea you have.",
+   "と思っています: a plan you have had for some time.",
+   "と思います: a plan you make right now."
+  ],
+  "examples": [
+   [
+    "近所のお宅に移ろうと思っています。",
+    "I'm thinking of moving to a house in the neighborhood.",
+    ""
+   ],
+   [
+    "田舎に引っ越そうと思います。",
+    "I think I'll move to the country.",
+    ""
+   ],
+   [
+    "明日、家族に会おうと思っています。",
+    "I'm thinking of seeing my family tomorrow.",
+    ""
+   ],
+   [
+    "今日は早く寝ようと思います。",
+    "I think I'll go to bed early today.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "田舎に引っ越すと思います。",
+    "田舎に引っ越そうと思います。",
+    "引っ越すと思います means you guess you'll move. For your own plan, use the volitional form."
+   ]
+  ]
+ },
+ "G128": {
+  "form": [
+   "N が + intransitive verb (it happens by itself): 壊れる, 開く, 付く, 沸く, 決まる",
+   "N を + transitive verb (someone does it): 壊す, 開ける, 付ける, 沸かす, 決める"
+  ],
+  "points": [
+   "Many verbs come in pairs: one for what happens, one for what someone does.",
+   "The one that happens takes が: 時計が壊れました.",
+   "The one someone does takes を: 時計を壊しました.",
+   "Learn them as pairs: 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す."
+  ],
+  "examples": [
+   [
+    "古い時計が壊れました。",
+    "The old clock broke.",
+    ""
+   ],
+   [
+    "かっぱさんが時計を壊しました。",
+    "Kappa broke the clock.",
+    ""
+   ],
+   [
+    "ドアが開きました。",
+    "The door opened.",
+    ""
+   ],
+   [
+    "ドアを開けました。",
+    "I opened the door.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "時計を壊れました。",
+    "時計が壊れました。",
+    "壊れる happens by itself, so it takes が. With を, use 壊す."
+   ]
+  ]
+ },
+ "G126": {
+  "form": [
+   "N が + verb て-form + あります"
+  ],
+  "points": [
+   "Someone did it on purpose, and it stays that way.",
+   "The thing takes が: 人形が飾ってあります.",
+   "Use it with verbs done to things: 飾る, 入れる, 開ける, 書く, 置く."
+  ],
+  "examples": [
+   [
+    "棚に人形が飾ってあります。",
+    "Dolls have been set out on the shelf.",
+    ""
+   ],
+   [
+    "押し入れに布団が入れてあります。",
+    "The futons have been put in the closet.",
+    ""
+   ],
+   [
+    "窓が開けてあります。",
+    "The window has been left open.",
+    ""
+   ],
+   [
+    "紙に名前が書いてあります。",
+    "A name is written on the paper.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "棚を人形が飾ってあります。",
+    "棚に人形が飾ってあります。",
+    "The place where the thing is takes に: 棚に."
+   ]
+  ]
+ },
+ "G129": {
+  "form": [
+   "N が + verb て-form + いる (the state after a change)"
+  ],
+  "points": [
+   "With verbs of change, 〜ている tells how something is now: 電気が付いています “the light is on”.",
+   "Use it with verbs that take が: 付く, 落ちる, 折れる, 壊れる, 開く.",
+   "〜てある (G126) means someone did it on purpose; 〜ている just tells the state."
+  ],
+  "examples": [
+   [
+    "電気が付いています。",
+    "The light is on.",
+    ""
+   ],
+   [
+    "庭の枝が折れています。",
+    "A branch in the garden is broken.",
+    ""
+   ],
+   [
+    "葉がたくさん落ちています。",
+    "Lots of leaves have fallen.",
+    ""
+   ],
+   [
+    "服に砂が付いています。",
+    "There's sand on your clothes.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "電気が付きます。",
+    "電気が付いています。",
+    "For how it is now, use 〜ている. 付きます means it will come on."
+   ]
+  ]
+ },
+ "G107": {
+  "form": [
+   "plain form + とき",
+   "い-adjective + とき (暑いとき)",
+   "な-adjective + な + とき (暇なとき)",
+   "N + の + とき (子どものとき)"
+  ],
+  "points": [
+   "It says when the main part happens.",
+   "Put とき in the first half and the main part after it.",
+   "Nouns take の, な-adjectives take な."
+  ],
+  "examples": [
+   [
+    "暑いとき、庭に水をかけます。",
+    "When it's hot, we put water on the garden.",
+    ""
+   ],
+   [
+    "子どものとき、この庭でよく遊びました。",
+    "When I was a child, I often played in this garden.",
+    ""
+   ],
+   [
+    "寒いとき、湯を飲みます。",
+    "When it's cold, I drink hot water.",
+    ""
+   ],
+   [
+    "暇なとき、花を育てます。",
+    "When I'm free, I grow flowers.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもとき、よく遊びました。",
+    "子どものとき、よく遊びました。",
+    "A noun takes の before とき."
+   ]
+  ]
+ },
+ "G109": {
+  "form": [
+   "verb ている + 間に",
+   "N + の + 間に"
+  ],
+  "points": [
+   "The 間に part goes on for a while. The main part happens inside that time.",
+   "Use the ている form for the long part: 寝ている間に.",
+   "間 alone (without に) means all through that time."
+  ],
+  "examples": [
+   [
+    "家族が寝ている間に、ワラシさんは家を見ていました。",
+    "While the family was asleep, Warashi watched over the house.",
+    ""
+   ],
+   [
+    "あかちゃんが寝ている間に、写真を写しました。",
+    "While the baby was asleep, I took a photo.",
+    ""
+   ],
+   [
+    "私が本を読んでいる間に、雨が降り出しました。",
+    "While I was reading, it started to rain.",
+    ""
+   ],
+   [
+    "親が仕事をしている間に、子どもは庭で遊びました。",
+    "While the parents were working, the children played in the garden.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "みんなが寝る間に、家を見ていました。",
+    "みんなが寝ている間に、家を見ていました。",
+    "For the long part, use the ている form."
+   ]
+  ]
+ },
+ "G105": {
+  "form": [
+   "plain form + ことにする (decide to …)",
+   "plain ない form + ことにする (decide not to …)"
+  ],
+  "points": [
+   "ことにしました tells a decision you made yourself.",
+   "ことにしています is a rule you keep for yourself.",
+   "When others decide, use ことになる (G106)."
+  ],
+  "examples": [
+   [
+    "この家に残ることにしました。",
+    "I decided to stay in this house.",
+    ""
+   ],
+   [
+    "引っ越さないことにしました。",
+    "I decided not to move.",
+    ""
+   ],
+   [
+    "毎朝、庭に水をかけることにしました。",
+    "I decided to put water on the garden every morning.",
+    ""
+   ],
+   [
+    "日本語の勉強を続けることにしました。",
+    "I decided to keep studying Japanese.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "この家に残るにしました。",
+    "この家に残ることにしました。",
+    "“Decide to” needs こと: 残ることにしました."
+   ]
+  ]
+ },
+ "G104": {
+  "form": [
+   "plain form + 予定です",
+   "N + の + 予定です"
+  ],
+  "points": [
+   "It tells a plan that is already fixed.",
+   "Before 予定, use the plain form: 来る予定です.",
+   "A noun takes の: 旅行の予定です."
+  ],
+  "examples": [
+   [
+    "家族はさ来週来る予定です。",
+    "The family is due to come the week after next.",
+    ""
+   ],
+   [
+    "明日の朝、出発する予定です。",
+    "We're scheduled to leave tomorrow morning.",
+    ""
+   ],
+   [
+    "今夜はここで寝る予定です。",
+    "We're due to sleep here tonight.",
+    ""
+   ],
+   [
+    "さ来月は旅行の予定です。",
+    "The month after next, I'm planning a trip.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "家族はさ来週来ます予定です。",
+    "家族はさ来週来る予定です。",
+    "Before 予定, use the plain form."
+   ]
+  ]
+ },
+ "G106": {
+  "form": [
+   "plain form + ことになる (it is decided that …)"
+  ],
+  "points": [
+   "Use it when others, or how things went, made the decision.",
+   "ことになりました: the news of a decision.",
+   "Compare: ことにしました (G105) is your own decision."
+  ],
+  "examples": [
+   [
+    "家族が夏の間ここに住むことになりました。",
+    "It's been decided the family will live here over the summer.",
+    ""
+   ],
+   [
+    "さ来月、町の学校に入学することになりました。",
+    "It's been settled that I'll start at the town school the month after next.",
+    ""
+   ],
+   [
+    "明日、ほかの町に行くことになりました。",
+    "It's been decided we'll go to another town tomorrow.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "家族がここに住むことにしました。",
+    "家族がここに住むことになりました。",
+    "The family's plan wasn't Warashi's choice, so it is ことになりました."
+   ]
+  ]
+ },
+ "G145": {
+  "form": [
+   "plain form + かもしれません (might)",
+   "N／な-adjective + かもしれません (no だ)",
+   "with friends: かもしれない"
+  ],
+  "points": [
+   "Use it when you think something is possible but you're not sure.",
+   "Nouns and な-adjectives drop だ: 雨かもしれません.",
+   "It is less sure than でしょう."
+  ],
+  "examples": [
+   [
+    "今夜、台風が来るかもしれません。",
+    "A typhoon might come tonight.",
+    ""
+   ],
+   [
+    "明日は雨かもしれません。",
+    "It might rain tomorrow.",
+    ""
+   ],
+   [
+    "船は出ないかもしれませんね。",
+    "The boats might not go out.",
+    ""
+   ],
+   [
+    "風が強くなるかもしれないね。",
+    "The wind might get strong.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日は雨だかもしれません。",
+    "明日は雨かもしれません。",
+    "A noun goes straight before かもしれません, without だ."
+   ]
+  ]
+ },
+ "G125": {
+  "form": [
+   "verb て-form + おきます"
+  ],
+  "points": [
+   "Do something now, ready for later: 水を用意しておきます.",
+   "It can also mean leaving something as it is: 窓を閉めておきます.",
+   "With friends, 〜ておく often sounds like 〜とく."
+  ],
+  "examples": [
+   [
+    "台風の前に、水を用意しておきます。",
+    "Before the typhoon, I'll get water ready.",
+    ""
+   ],
+   [
+    "電灯を準備しておきましょう。",
+    "Let's get the lamps ready.",
+    ""
+   ],
+   [
+    "窓を閉めておきます。",
+    "I'll close the windows (and leave them shut).",
+    ""
+   ],
+   [
+    "食べ物を買っておきました。",
+    "I bought food in advance.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "水を用意しますおきます。",
+    "水を用意しておきます。",
+    "Before おきます, use the て-form."
+   ]
+  ]
+ },
+ "G130": {
+  "form": [
+   "verb た-form + ら",
+   "い-adjective: 〜かったら (強かったら)",
+   "N／な-adjective: 〜だったら (雨だったら)"
+  ],
+  "points": [
+   "It means “if” or “when (after)”.",
+   "もし at the front makes it clearly “if”.",
+   "The second part can be a request or a suggestion: 〜てください, 〜ましょう."
+  ],
+  "examples": [
+   [
+    "台風が来たら、灯台に逃げてください。",
+    "If the typhoon comes, run to the lighthouse.",
+    ""
+   ],
+   [
+    "もし火が強くなったら、外に出ます。",
+    "If the fire gets strong, I'll go outside.",
+    ""
+   ],
+   [
+    "水が増えたら、高い所に行きましょう。",
+    "If the water rises, let's go somewhere high.",
+    ""
+   ],
+   [
+    "もし時間があったら、来てください。",
+    "If you have time, please come.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "台風が来るたら、灯台に逃げてください。",
+    "台風が来たら、灯台に逃げてください。",
+    "“If” uses the た-form + ら."
+   ]
+  ]
+ },
+ "G131": {
+  "form": [
+   "う-verb: え-row + ば (急ぐ → 急げば)",
+   "る-verb: 〜れば (寝る → 寝れば)",
+   "い-adjective: 〜ければ (強い → 強ければ)",
+   "ない → なければ"
+  ],
+  "points": [
+   "It means “if”, often what you need for a good result.",
+   "The second part is usually a result, not a request.",
+   "For a request after “if”, 〜たら is easier."
+  ],
+  "examples": [
+   [
+    "急げば、間に合います。",
+    "If we hurry, we'll make it.",
+    ""
+   ],
+   [
+    "風が強ければ、船は出ません。",
+    "If the wind is strong, the boats won't go out.",
+    ""
+   ],
+   [
+    "みんなで力を出せば、早く終わります。",
+    "If we all put our strength in, we'll finish quickly.",
+    ""
+   ],
+   [
+    "水が上がれば、高い所に逃げます。",
+    "If the water rises, we'll run somewhere high.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "急ぐば、間に合います。",
+    "急げば、間に合います。",
+    "For う-verbs, the last sound moves to the え-row + ば."
+   ]
+  ]
+ },
+ "G132": {
+  "form": [
+   "plain (dictionary) form + と"
+  ],
+  "points": [
+   "It tells what always happens: A, then B.",
+   "Use it for machines, nature, and directions: ボタンを押すと、ベルが鳴ります.",
+   "Don't end the second part with a request or a wish. Use 〜たら for that."
+  ],
+  "examples": [
+   [
+    "ボタンを押すと、ベルが鳴ります。",
+    "When you press the button, the bell rings.",
+    ""
+   ],
+   [
+    "この白いボタンを押すと、電灯が付きます。",
+    "If you press this white button, the lamp comes on.",
+    ""
+   ],
+   [
+    "春になると、花が咲きます。",
+    "When spring comes, flowers bloom.",
+    ""
+   ],
+   [
+    "この道具を使うと、早く直ります。",
+    "If you use this tool, it gets fixed quickly.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "ボタンを押したと、ベルが鳴ります。",
+    "ボタンを押すと、ベルが鳴ります。",
+    "Before と, use the dictionary form."
+   ]
+  ]
+ },
+ "G133": {
+  "form": [
+   "plain form + なら",
+   "N + なら (no だ)"
+  ],
+  "points": [
+   "It picks up what someone said and adds advice or an opinion about it.",
+   "村に行くなら、電灯を持っていって: the going hasn't happened yet.",
+   "Nouns go straight before なら: かっぱさんなら."
+  ],
+  "examples": [
+   [
+    "村に行くなら、この電灯を持っていってください。",
+    "If you're going to the village, take this lamp.",
+    ""
+   ],
+   [
+    "かっぱさんなら、大丈夫です。",
+    "If it's Kappa, it'll be fine.",
+    ""
+   ],
+   [
+    "お茶なら、あそこの店がいいですよ。",
+    "If it's tea you want, that shop is good.",
+    ""
+   ],
+   [
+    "都合が悪いなら、別の時間でもいいですよ。",
+    "If it's bad for you, another time is fine.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんだなら、大丈夫です。",
+    "かっぱさんなら、大丈夫です。",
+    "A noun goes straight before なら, without だ."
+   ]
+  ]
+ },
+ "G134": {
+  "form": [
+   "verb て-form + も (来ても)",
+   "い-adjective: 〜くても (強くても)",
+   "N／な-adjective: 〜でも (雨でも)"
+  ],
+  "points": [
+   "It means “even if”: the first part doesn't change the second.",
+   "い-adjectives drop い and add くても.",
+   "Nouns and な-adjectives take でも."
+  ],
+  "examples": [
+   [
+    "台風が来ても、灯台は大丈夫です。",
+    "Even if the typhoon comes, the lighthouse will be fine.",
+    ""
+   ],
+   [
+    "風が強くても、ベルは鳴ります。",
+    "Even if the wind is strong, the bell will ring.",
+    ""
+   ],
+   [
+    "雨が降っても、神社で祈ります。",
+    "Even if it rains, I'll pray at the shrine.",
+    ""
+   ],
+   [
+    "心配しても、天気は変わりません。",
+    "Even if you worry, the weather won't change.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "風が強いても、ベルは鳴ります。",
+    "風が強くても、ベルは鳴ります。",
+    "For い-adjectives, use 〜くても."
+   ]
+  ]
+ },
+ "G140": {
+  "form": [
+   "verb ない-form without い + ければなりません",
+   "with friends: 〜なきゃ"
+  ],
+  "points": [
+   "It means “must, have to”: a rule or the situation needs it.",
+   "閉めない → 閉めなければなりません.",
+   "The opposite, “don't have to”, is 〜なくてもいい (G139)."
+  ],
+  "examples": [
+   [
+    "窓を閉めなければなりません。",
+    "We have to close the windows.",
+    ""
+   ],
+   [
+    "夜の間、電灯を付けておかなければなりません。",
+    "We must keep the lamp on through the night.",
+    ""
+   ],
+   [
+    "カーテンを閉めなければなりません。",
+    "We must close the curtains.",
+    ""
+   ],
+   [
+    "朝まで待たなければなりません。",
+    "We have to wait until morning.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "朝まで待つなければなりません。",
+    "朝まで待たなければなりません。",
+    "Use the ない form: 待たない → 待たなければ."
+   ]
+  ]
+ },
+ "G139": {
+  "form": [
+   "verb ない-form without い + くてもいいです"
+  ],
+  "points": [
+   "It means “you don't have to”: no need to do it.",
+   "逃げない → 逃げなくてもいいです.",
+   "Compare 〜なければなりません (must)."
+  ],
+  "examples": [
+   [
+    "もう逃げなくてもいいです。",
+    "You don't have to run anymore.",
+    ""
+   ],
+   [
+    "今日は電灯を付けなくてもいいです。",
+    "You don't have to turn on the lamp today.",
+    ""
+   ],
+   [
+    "明日は早く起きなくてもいいです。",
+    "You don't have to get up early tomorrow.",
+    ""
+   ],
+   [
+    "もう心配しなくてもいいですよ。",
+    "You don't have to worry anymore.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "もう逃げないてもいいです。",
+    "もう逃げなくてもいいです。",
+    "Drop the い of 逃げない and add くても."
+   ]
+  ]
+ },
+ "G124": {
+  "form": [
+   "verb て-form + みます (try doing)",
+   "〜てみてください (please try)",
+   "〜てみたい (want to try)"
+  ],
+  "points": [
+   "Do something to see what it's like.",
+   "みる here is written in kana.",
+   "Past: 〜てみました “I tried …”."
+  ],
+  "examples": [
+   [
+    "船を運転してみます。",
+    "I'll try steering the boat.",
+    ""
+   ],
+   [
+    "島のみかんを食べてみてください。",
+    "Please try the island's tangerines.",
+    ""
+   ],
+   [
+    "特急に乗ってみたいです。",
+    "I want to try riding the limited express.",
+    ""
+   ],
+   [
+    "海の水を飲んでみました。",
+    "I tried drinking sea water.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "船を運転して見ます。",
+    "船を運転してみます。",
+    "“Try doing” is written in kana: てみる."
+   ]
+  ]
+ },
+ "G111": {
+  "form": [
+   "る-verb: 〜られる (食べる → 食べられる)",
+   "う-verb: え-row + る (泳ぐ → 泳げる, 歩く → 歩ける)",
+   "する → できる, 来る → 来られる"
+  ],
+  "points": [
+   "It says what you can do.",
+   "What you can do usually takes が: 字が読めます.",
+   "The potential form works like a る-verb: 泳げます, 泳げません, 泳げた."
+  ],
+  "examples": [
+   [
+    "人魚さんは腕が強いですから、速く泳げます。",
+    "Ningyo has strong arms, so Ningyo can swim fast.",
+    ""
+   ],
+   [
+    "かっぱさんは魚が食べられます。",
+    "Kappa can eat fish.",
+    ""
+   ],
+   [
+    "ここから島が見られます。",
+    "You can see the island from here.",
+    ""
+   ],
+   [
+    "明日は早く起きられますか。",
+    "Can you get up early tomorrow?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんは魚が食べれます。",
+    "かっぱさんは魚が食べられます。",
+    "For る-verbs, the potential form is 〜られる."
+   ]
+  ]
+ },
+ "G152": {
+  "form": [
+   "verb stem + やすい (easy to …)",
+   "verb stem + にくい (hard to …)"
+  ],
+  "points": [
+   "They work like い-adjectives: 歩きやすかった, 歩きにくい道.",
+   "Use the stem (the ます form without ます)."
+  ],
+  "examples": [
+   [
+    "この道は歩きやすいです。",
+    "This road is easy to walk on.",
+    ""
+   ],
+   [
+    "石の坂は歩きにくいです。",
+    "The stone slope is hard to walk on.",
+    ""
+   ],
+   [
+    "この靴は歩きやすいです。",
+    "These shoes are easy to walk in.",
+    ""
+   ],
+   [
+    "急な坂は上りにくいです。",
+    "Steep slopes are hard to climb.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "この道は歩くやすいです。",
+    "この道は歩きやすいです。",
+    "Use the verb stem before やすい."
+   ]
+  ]
+ },
+ "G108": {
+  "form": [
+   "verb stem + ながら"
+  ],
+  "points": [
+   "Two things at once, done by the same person.",
+   "The main action comes last: 歌いながら歩きます (the walking is the main thing)."
+  ],
+  "examples": [
+   [
+    "歌いながら、みかんを取ります。",
+    "I pick tangerines while singing.",
+    ""
+   ],
+   [
+    "話しながら、坂を歩きました。",
+    "We walked up the slope while talking.",
+    ""
+   ],
+   [
+    "海を見ながら、お茶を飲みます。",
+    "I drink tea while looking at the sea.",
+    ""
+   ],
+   [
+    "みかんを食べながら、休みました。",
+    "We rested while eating tangerines.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "歌うながら、みかんを取ります。",
+    "歌いながら、みかんを取ります。",
+    "Use the verb stem before ながら."
+   ]
+  ]
+ },
+ "G153": {
+  "form": [
+   "verb stem + 方 (how to …)"
+  ],
+  "points": [
+   "泳ぐ → 泳ぎ方, 書く → 書き方, 行く → 行き方.",
+   "It is a noun: 泳ぎ方を教えます, 泳ぎ方が上手です.",
+   "What the verb was done to takes の: 字の書き方."
+  ],
+  "examples": [
+   [
+    "子どもたちに泳ぎ方を教えます。",
+    "I'll teach the children how to swim.",
+    ""
+   ],
+   [
+    "人魚さんの泳ぎ方はきれいです。",
+    "Ningyo swims beautifully.",
+    ""
+   ],
+   [
+    "かっぱさんの泳ぎ方は速いです。",
+    "Kappa swims fast.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもたちに泳ぐ方を教えます。",
+    "子どもたちに泳ぎ方を教えます。",
+    "Use the verb stem before 方."
+   ]
+  ]
+ },
+ "G114": {
+  "form": [
+   "dictionary form + ようになりました",
+   "potential form + ようになりました (can now)"
+  ],
+  "points": [
+   "A change that happened little by little.",
+   "With the potential form: 泳げるようになりました “can swim now”.",
+   "For “not any more”, use 〜なくなりました."
+  ],
+  "examples": [
+   [
+    "子どもたちは泳げるようになりました。",
+    "The children can swim now.",
+    ""
+   ],
+   [
+    "人魚さんは字が読めるようになりました。",
+    "Ningyo can read characters now.",
+    ""
+   ],
+   [
+    "漫画を読むようになりました。",
+    "I've started reading manga.",
+    ""
+   ],
+   [
+    "朝早く起きられるようになりました。",
+    "I can get up early now.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもたちは泳げるになりました。",
+    "子どもたちは泳げるようになりました。",
+    "You need ように before なりました."
+   ]
+  ]
+ },
+ "G112": {
+  "form": [
+   "dictionary form + ことができます",
+   "N + ができます"
+  ],
+  "points": [
+   "It means “can”, like the potential form, but sounds a little more formal.",
+   "Before こと, use the dictionary form: 買うこと."
+  ],
+  "examples": [
+   [
+    "ここでお土産を買うことができます。",
+    "You can buy souvenirs here.",
+    ""
+   ],
+   [
+    "島のみかんは町に送ることができます。",
+    "You can send the island's tangerines to town.",
+    ""
+   ],
+   [
+    "レジで払うことができます。",
+    "You can pay at the register.",
+    ""
+   ],
+   [
+    "人魚さんは歌うことができます。",
+    "Ningyo can sing.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "レジで払いことができます。",
+    "レジで払うことができます。",
+    "Before ことができる, use the dictionary form."
+   ]
+  ]
+ },
+ "G115": {
+  "form": [
+   "dictionary form + ようにします",
+   "ない-form + ようにします"
+  ],
+  "points": [
+   "Make a point of doing something, as a habit or an effort.",
+   "With ない: try not to: 食べすぎないようにします.",
+   "Compare 〜ようになる (G114), a change that happens."
+  ],
+  "examples": [
+   [
+    "毎日、坂を歩くようにします。",
+    "I'll make a point of walking up the slopes every day.",
+    ""
+   ],
+   [
+    "みかんを食べすぎないようにします。",
+    "I'll try not to eat too many tangerines.",
+    ""
+   ],
+   [
+    "早く寝るようにしましょう。",
+    "Let's try to go to bed early.",
+    ""
+   ],
+   [
+    "野菜を食べるようにしました。",
+    "I made a point of eating vegetables.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "毎日、坂を歩くようになります。",
+    "毎日、坂を歩くようにします。",
+    "For your own effort, use ようにします."
+   ]
+  ]
+ },
+ "G116": {
+  "form": [
+   "い-adjective: 〜くします (明るい → 明るくします)",
+   "な-adjective／N: 〜にします (きれい → きれいにします)"
+  ],
+  "points": [
+   "Someone makes something a certain way.",
+   "Compare 〜くなる／〜になる: it becomes that way by itself."
+  ],
+  "examples": [
+   [
+    "古い船を明るくします。",
+    "We'll make the old boat bright.",
+    ""
+   ],
+   [
+    "港をきれいにしましょう。",
+    "Let's make the port clean.",
+    ""
+   ],
+   [
+    "音を小さくしてください。",
+    "Please turn the sound down.",
+    ""
+   ],
+   [
+    "門を赤くしました。",
+    "We made the gate red.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "古い船を明るいにします。",
+    "古い船を明るくします。",
+    "For い-adjectives, drop い and add く."
+   ]
+  ]
+ },
+ "G123": {
+  "form": [
+   "(person に) verb て-form + ほしいです",
+   "〜ないでほしい (I don't want you to …)"
+  ],
+  "points": [
+   "It says what you want someone else to do.",
+   "The person takes に: 鬼さんに打ってほしいです.",
+   "It can sound strong. To ask nicely, use 〜てください."
+  ],
+  "examples": [
+   [
+    "鬼さんに太鼓を打ってほしいです。",
+    "I want Oni to play the drum.",
+    ""
+   ],
+   [
+    "みんなに会場に集まってほしいです。",
+    "I want everyone to gather at the venue.",
+    ""
+   ],
+   [
+    "一緒に踊ってほしいです。",
+    "I want you to dance with me.",
+    ""
+   ],
+   [
+    "お祭りに来てほしいです。",
+    "I want you to come to the festival.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "鬼さんに太鼓を打つほしいです。",
+    "鬼さんに太鼓を打ってほしいです。",
+    "Use the て-form before ほしい."
+   ]
+  ]
+ },
+ "G122": {
+  "form": [
+   "verb て-form + いただけませんか"
+  ],
+  "points": [
+   "A very polite request: “Could you please …?”",
+   "Use it with teachers, older people, and people you don't know well.",
+   "More polite than 〜てください and 〜てくれませんか."
+  ],
+  "examples": [
+   [
+    "太鼓を教えていただけませんか。",
+    "Could you please teach me the drum?",
+    ""
+   ],
+   [
+    "もう一度打っていただけませんか。",
+    "Could you please play it once more?",
+    ""
+   ],
+   [
+    "ゆっくり話していただけませんか。",
+    "Could you please speak slowly?",
+    ""
+   ],
+   [
+    "練習を見ていただけませんか。",
+    "Could you please watch my practice?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "太鼓を教えていただきませんか。",
+    "太鼓を教えていただけませんか。",
+    "The polite request uses いただける: いただけませんか."
+   ]
+  ]
+ },
+ "G163": {
+  "form": [
+   "う-verb: あ-row + せる (打つ → 打たせる)",
+   "る-verb: 〜させる (食べる → 食べさせる)",
+   "する → させる, 来る → 来させる"
+  ],
+  "points": [
+   "It means “make” or “let” someone do something.",
+   "The person who does it takes に when there is another を: 子どもに野菜を食べさせる.",
+   "Otherwise the person can take を: 子どもを早く寝させる."
+  ],
+  "examples": [
+   [
+    "鬼さんは子どもに太鼓を打たせました。",
+    "Oni let the child play the drum.",
+    ""
+   ],
+   [
+    "お母さんは子どもに野菜を食べさせます。",
+    "The mother makes the child eat vegetables.",
+    ""
+   ],
+   [
+    "先生は生徒に字を書かせました。",
+    "The teacher had the students write characters.",
+    ""
+   ],
+   [
+    "かっぱさんに荷物を運ばせました。",
+    "I had Kappa carry the luggage.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "子どもに太鼓を打ちせました。",
+    "子どもに太鼓を打たせました。",
+    "For う-verbs, use the あ-row + せる."
+   ]
+  ]
+ },
+ "G142": {
+  "form": [
+   "verb stem + なさい"
+  ],
+  "points": [
+   "An order: “Do …!”",
+   "Parents to children, teachers to students, an older person to kids.",
+   "Don't use it to people above you."
+  ],
+  "examples": [
+   [
+    "ゆっくり捕まえなさい。",
+    "Catch them slowly.",
+    ""
+   ],
+   [
+    "早く寝なさい。",
+    "Go to bed early.",
+    ""
+   ],
+   [
+    "よく噛んで食べなさい。",
+    "Chew well when you eat.",
+    ""
+   ],
+   [
+    "一生懸命やりなさい。",
+    "Do your best.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "早く寝るなさい。",
+    "早く寝なさい。",
+    "Use the verb stem before なさい."
+   ]
+  ]
+ },
+ "G151": {
+  "form": [
+   "い-adjective stem + がる (ほしい → ほしがる)",
+   "〜たい → 〜たがる",
+   "な-adjective + がる (残念がる)"
+  ],
+  "points": [
+   "It tells how someone else seems to feel, from what you see.",
+   "Use it for other people, not for yourself.",
+   "Usually in the ている form: ほしがっています."
+  ],
+  "examples": [
+   [
+    "かっぱさんは踊りたがっています。",
+    "Kappa is eager to dance.",
+    ""
+   ],
+   [
+    "子どもがおもちゃをほしがっています。",
+    "The child wants the toy.",
+    ""
+   ],
+   [
+    "鬼さんは恥ずかしがりました。",
+    "Oni acted shy.",
+    ""
+   ],
+   [
+    "子どもたちは遊びたがっています。",
+    "The children want to play.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "私は踊りたがっています。",
+    "私は踊りたいです。",
+    "For yourself, say 〜たい. がる is for other people."
+   ]
+  ]
+ },
+ "G141": {
+  "form": [
+   "verb ない-form + で (without doing)",
+   "〜ないでください (please don't)"
+  ],
+  "points": [
+   "食べないで出かけました: you went out without eating.",
+   "At the end of a request: 来ないでください “please don't come”.",
+   "With friends, 〜ないで alone is a soft “don't”."
+  ],
+  "examples": [
+   [
+    "手袋をしないで、太鼓を打ちます。",
+    "I play the drum without gloves.",
+    ""
+   ],
+   [
+    "朝ご飯を食べないで、出かけました。",
+    "I went out without eating breakfast.",
+    ""
+   ],
+   [
+    "傘を持たないで、出かけました。",
+    "I went out without an umbrella.",
+    ""
+   ],
+   [
+    "指輪を忘れないでください。",
+    "Please don't forget the ring.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "手袋をしなくて、太鼓を打ちます。",
+    "手袋をしないで、太鼓を打ちます。",
+    "“Without doing” is 〜ないで."
+   ]
+  ]
+ },
+ "G158": {
+  "form": [
+   "N + しか + negative verb"
+  ],
+  "points": [
+   "“Only”, with a feeling of “not enough”.",
+   "しか always goes with a negative: しかありません.",
+   "だけ is neutral and goes with a positive verb."
+  ],
+  "examples": [
+   [
+    "一度しか練習しませんでした。",
+    "I only practiced once.",
+    ""
+   ],
+   [
+    "お金が百円しかありません。",
+    "I only have 100 yen.",
+    ""
+   ],
+   [
+    "試合まで一時間しかありません。",
+    "There's only an hour until the contest.",
+    ""
+   ],
+   [
+    "かっぱさんは魚しか食べません。",
+    "Kappa eats nothing but fish.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お金が百円しかあります。",
+    "お金が百円しかありません。",
+    "しか needs a negative verb."
+   ]
+  ]
+ },
+ "G159": {
+  "form": [
+   "number (+ counter) + も"
+  ],
+  "points": [
+   "It shows the number feels large: “as many as, a whole …”.",
+   "百人も来ました: more people than expected.",
+   "Compare しか (G158): the number feels small."
+  ],
+  "examples": [
+   [
+    "店の前で三十分も待ちました。",
+    "We waited a whole 30 minutes in front of the stall.",
+    ""
+   ],
+   [
+    "かっぱさんはお菓子に千円も払いました。",
+    "Kappa paid a whole thousand yen for sweets.",
+    ""
+   ],
+   [
+    "お祝いに百人も来ました。",
+    "As many as 100 people came to the celebration.",
+    ""
+   ],
+   [
+    "鬼さんは一時間も太鼓を打ちました。",
+    "Oni played the drum for a whole hour.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "かっぱさんはお菓子に千円を払いました。",
+    "かっぱさんはお菓子に千円も払いました。",
+    "To show the amount feels large, use も."
+   ]
+  ]
+ },
+ "G167": {
+  "form": [
+   "verb (dictionary form) + ために",
+   "noun + の + ために"
+  ],
+  "points": [
+   "It says the purpose of an action: “in order to …”.",
+   "With a noun it means “for (the sake of)”: 友達のために.",
+   "The verb before ために is the dictionary form, not the た-form."
+  ],
+  "examples": [
+   [
+    "夜の空を見るために、この町に来ました。",
+    "I came to this town to see the night sky.",
+    ""
+   ],
+   [
+    "友達を訪ねるために、町に寄ります。",
+    "I'll stop by the town to visit a friend.",
+    ""
+   ],
+   [
+    "町を見物するために、早く起きました。",
+    "I got up early to see the sights of the town.",
+    ""
+   ],
+   [
+    "友達のために、お菓子を買いました。",
+    "I bought sweets for my friend.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "夜の空を見るのために、来ました。",
+    "夜の空を見るために、来ました。",
+    "A verb goes straight before ために, with no の."
+   ],
+   [
+    "友達ために、買いました。",
+    "友達のために、買いました。",
+    "A noun needs の before ために."
+   ]
+  ]
+ },
+ "G164": {
+  "form": [
+   "verb (て-form) + すみません",
+   "verb (て-form) + すみませんでした (for something over)"
+  ],
+  "points": [
+   "It says what you are sorry for: “sorry for (doing) …”.",
+   "When you made someone wait, use the causative: 待たせてすみません.",
+   "Put no 、 between the て-form and すみません."
+  ],
+  "examples": [
+   [
+    "遅れてすみません。",
+    "Sorry I'm late.",
+    ""
+   ],
+   [
+    "待たせてすみません。",
+    "Sorry to keep you waiting.",
+    ""
+   ],
+   [
+    "夜おそく電話してすみません。",
+    "Sorry for calling so late at night.",
+    ""
+   ],
+   [
+    "じゃまをしてすみませんでした。",
+    "I'm sorry I got in the way.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "遅れるすみません。",
+    "遅れてすみません。",
+    "Use the て-form before すみません."
+   ],
+   [
+    "待ってすみません。",
+    "待たせてすみません。",
+    "You made the other person wait, so use 待たせて."
+   ]
+  ]
+ },
+ "G162": {
+  "form": [
+   "う-verb: あ-row + れる (盗む → 盗まれる, 呼ぶ → 呼ばれる)",
+   "る-verb: + られる (ほめる → ほめられる)",
+   "する → される, 来る → 来られる"
+  ],
+  "points": [
+   "It says something was done to someone: “be (done) by …”.",
+   "The person who does it takes に: 先生にほめられました.",
+   "A thing that is taken from you stays with を: 財布を盗まれました “I had my wallet stolen”.",
+   "It often shows the speaker was troubled by it: 雨に降られました “I got caught in the rain”."
+  ],
+  "examples": [
+   [
+    "かっぱさんは猫又さんにほめられました。",
+    "Kappa was praised by Nekomata.",
+    ""
+   ],
+   [
+    "泥棒に財布を盗まれました。",
+    "My wallet was stolen by a thief.",
+    ""
+   ],
+   [
+    "朝、猫又さんに起こされました。",
+    "In the morning, I was woken up by Nekomata.",
+    ""
+   ],
+   [
+    "雨に降られて、困りました。",
+    "I got caught in the rain and was in trouble.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "泥棒に財布を盗みられました。",
+    "泥棒に財布を盗まれました。",
+    "For う-verbs, use the あ-row + れる."
+   ],
+   [
+    "猫又さんがほめられました。",
+    "猫又さんにほめられました。",
+    "The person who does it takes に, not が."
+   ]
+  ]
+ },
+ "G127": {
+  "form": [
+   "verb (て-form) + しまう",
+   "past: verb (て-form) + しまいました"
+  ],
+  "points": [
+   "“Finish (doing) completely”: 宿題をもう書いてしまいました.",
+   "“End up doing” something you didn't mean to, often with a feeling of regret: 傘を忘れてしまいました.",
+   "しまう always comes after the て-form."
+  ],
+  "examples": [
+   [
+    "魚を焼きすぎてしまいました。",
+    "I went and grilled the fish too long.",
+    ""
+   ],
+   [
+    "傘を忘れてしまいました。",
+    "I went and forgot my umbrella.",
+    ""
+   ],
+   [
+    "宿題をもう書いてしまいました。",
+    "I've already finished writing my homework.",
+    ""
+   ],
+   [
+    "お皿を落としてしまいました。",
+    "I went and dropped a plate.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "傘を忘れしまいました。",
+    "傘を忘れてしまいました。",
+    "しまう comes after the て-form."
+   ],
+   [
+    "魚を焼きすぎてしました。",
+    "魚を焼きすぎてしまいました。",
+    "The verb is しまう, so the past is しまいました."
+   ]
+  ]
+ },
+ "G144": {
+  "form": [
+   "verb / い-adjective (plain form) + のに",
+   "noun / な-adjective + な + のに"
+  ],
+  "points": [
+   "“Even though …”: the result is not what you expected.",
+   "It often carries surprise, disappointment or complaint: 予約したのに、部屋がありません.",
+   "Use the plain form before のに, not the ます-form."
+  ],
+  "examples": [
+   [
+    "予約したのに、部屋がありません。",
+    "Even though I booked, there's no room.",
+    ""
+   ],
+   [
+    "早く寝たのに、眠いです。",
+    "Even though I went to bed early, I'm sleepy.",
+    ""
+   ],
+   [
+    "雨なのに、出かけました。",
+    "Even though it was raining, I went out.",
+    ""
+   ],
+   [
+    "高いのに、買いました。",
+    "Even though it was expensive, I bought it.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "予約しましたのに、部屋がありません。",
+    "予約したのに、部屋がありません。",
+    "Use the plain form before のに."
+   ],
+   [
+    "雨のに、出かけました。",
+    "雨なのに、出かけました。",
+    "A noun needs な before のに."
+   ]
+  ]
+ },
+ "G166": {
+  "form": [
+   "special humble verbs: 参る (行く・来る), 申す (言う), いたす (する), 拝見する (見る), 伺う (訪ねる・聞く)",
+   "お + ます-stem + する: 持つ → お持ちします"
+  ],
+  "points": [
+   "Humble speech makes your own actions sound smaller, to show respect to the listener.",
+   "Use it only for what you or your side do, never for the other person.",
+   "Give your name with 〜と申します."
+  ],
+  "examples": [
+   [
+    "旅館の猫又と申します。",
+    "I'm Nekomata, from the inn.",
+    ""
+   ],
+   [
+    "お荷物をお持ちします。",
+    "Let me carry your luggage.",
+    ""
+   ],
+   [
+    "明日、また伺います。",
+    "I'll call on you again tomorrow.",
+    ""
+   ],
+   [
+    "私がご案内いたします。",
+    "I'll show you the way.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "お荷物をお持ちになります。",
+    "お荷物をお持ちします。",
+    "For your own action, use お〜する, not お〜になる."
+   ],
+   [
+    "私はかっぱと申しです。",
+    "私はかっぱと申します。",
+    "申す is a verb: 申します."
+   ]
+  ]
+ },
+ "G165": {
+  "form": [
+   "special respectful verbs: いらっしゃる (いる・来る・行く), おっしゃる (言う), 召し上がる (食べる・飲む), ごらんになる (見る), なさる (する), ご存じだ (知っている)",
+   "お + ます-stem + になる"
+  ],
+  "points": [
+   "Respectful speech raises the other person's actions, to show respect.",
+   "Use it only for the other person or their side, never for yourself.",
+   "Compare humble speech (G166), which you use for your own actions: 参る vs いらっしゃる."
+  ],
+  "examples": [
+   [
+    "お茶を召し上がりますか。",
+    "Would you like some tea?",
+    ""
+   ],
+   [
+    "どちらからいらっしゃいましたか。",
+    "Where have you come from?",
+    ""
+   ],
+   [
+    "先生は、明日来るとおっしゃいました。",
+    "The teacher said they would come tomorrow.",
+    ""
+   ],
+   [
+    "明日は何をなさいますか。",
+    "What will you do tomorrow?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "どちらから参りましたか。",
+    "どちらからいらっしゃいましたか。",
+    "For the other person's action, use respectful いらっしゃる, not humble 参る."
+   ],
+   [
+    "お茶を召し上げますか。",
+    "お茶を召し上がりますか。",
+    "The verb is 召し上がる: 召し上がります."
+   ]
+  ]
+ },
+ "G135": {
+  "form": [
+   "verb (た-form) + らどうですか",
+   "with friends: verb (た-form) + らどう？"
+  ],
+  "points": [
+   "It gently suggests something to the other person: “why don't you …?”.",
+   "Use the た-form + ら, not the dictionary form.",
+   "Don't use it to people above you when it might sound like advice they didn't ask for."
+  ],
+  "examples": [
+   [
+    "少し休んだらどうですか。",
+    "Why don't you rest a little?",
+    ""
+   ],
+   [
+    "早く寝たらどうですか。",
+    "Why don't you go to bed early?",
+    ""
+   ],
+   [
+    "お茶を飲んだらどうですか。",
+    "Why don't you have some tea?",
+    ""
+   ],
+   [
+    "お医者さんに聞いたらどうですか。",
+    "Why don't you ask a doctor?",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "少し休むらどうですか。",
+    "少し休んだらどうですか。",
+    "Use the た-form + ら."
+   ],
+   [
+    "お茶を飲んでどうですか。",
+    "お茶を飲んだらどうですか。",
+    "A suggestion uses たら, not the て-form."
+   ]
+  ]
+ },
+ "G146": {
+  "form": [
+   "verb / い-adjective (plain form) + はずです",
+   "な-adjective + な + はずです",
+   "noun + の + はずです"
+  ],
+  "points": [
+   "You say what you expect from what you know: “should be; is expected to”.",
+   "For something that should already have happened, use the た-form: 着いたはずです.",
+   "It is about your reasoning, not about duty: for “must do”, use なければなりません."
+  ],
+  "examples": [
+   [
+    "湖は、この道の向こうにあるはずです。",
+    "The lake should be beyond this road.",
+    ""
+   ],
+   [
+    "獏さんはもう着いたはずです。",
+    "Baku should have arrived already.",
+    ""
+   ],
+   [
+    "夜は、湖のそばは涼しいはずです。",
+    "It should be cool by the lake at night.",
+    ""
+   ],
+   [
+    "古い町まで、あと一日以上かかるはずです。",
+    "It should take more than one more day to reach the old town.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "湖はあるのはずです。",
+    "湖はあるはずです。",
+    "A verb goes straight before はず, with no の."
+   ],
+   [
+    "獏さんはもう着きますはずです。",
+    "獏さんはもう着いたはずです。",
+    "Use the plain form before はず."
+   ]
+  ]
+ },
+ "G136": {
+  "form": [
+   "verb (ば-form) + よかった(です)",
+   "verb (ない-form → なければ) + よかった(です)"
+  ],
+  "points": [
+   "It shows regret about the past: “I wish I had …; I should have …”.",
+   "For “I wish I hadn't”, use なければよかった.",
+   "It is about the past, so you can't change it now."
+  ],
+  "examples": [
+   [
+    "もっと早く来ればよかったです。",
+    "I wish I'd come earlier.",
+    ""
+   ],
+   [
+    "夢を食べすぎなければよかったです。",
+    "I wish I hadn't eaten so many dreams.",
+    ""
+   ],
+   [
+    "傘を持ってくればよかったです。",
+    "I should have brought an umbrella.",
+    ""
+   ],
+   [
+    "もっと勉強すればよかったです。",
+    "I should have studied more.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "もっと早く来るばよかったです。",
+    "もっと早く来ればよかったです。",
+    "The ば-form of 来る is 来れば."
+   ],
+   [
+    "夢を食べすぎないよかったです。",
+    "夢を食べすぎなければよかったです。",
+    "For “I wish I hadn't”, use なければよかった."
+   ]
+  ]
+ },
+ "G137": {
+  "form": [
+   "verb (て-form) + よかった(です)",
+   "verb (ない-form → なくて) + よかった(です)"
+  ],
+  "points": [
+   "You say you are glad about what happened: “I'm glad that …”.",
+   "For “glad that … didn't happen”, use なくてよかった.",
+   "Compare ばよかった (G136): regret about what you didn't do."
+  ],
+  "examples": [
+   [
+    "いったんさんに会えてよかったです。",
+    "I'm glad I got to meet Ittan.",
+    ""
+   ],
+   [
+    "雨が止んでよかったです。",
+    "I'm glad the rain stopped.",
+    ""
+   ],
+   [
+    "カサさんの茶屋に寄ってよかったです。",
+    "I'm glad we stopped by Kasa's teahouse.",
+    ""
+   ],
+   [
+    "けががなくてよかったです。",
+    "I'm glad nobody got hurt.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "いったんさんに会えばよかったです。",
+    "いったんさんに会えてよかったです。",
+    "ばよかった is regret. To be glad, use てよかった."
+   ],
+   [
+    "けががないでよかったです。",
+    "けががなくてよかったです。",
+    "For “glad that … didn't”, use なくてよかった."
+   ]
+  ]
+ },
+ "G157": {
+  "form": [
+   "verb (dictionary form) + こと",
+   "verb (dictionary form) + の (with 好き, 楽しい, etc.)"
+  ],
+  "points": [
+   "こと turns a verb into a noun: 日記を書くこと “writing a diary”.",
+   "Then use it like any noun, with が, は, を: 日記を書くことが好きです.",
+   "趣味は〜ことです says what your hobby is."
+  ],
+  "examples": [
+   [
+    "日記を書くことが好きです。",
+    "I like writing a diary.",
+    ""
+   ],
+   [
+    "趣味は小説を読むことです。",
+    "My hobby is reading novels.",
+    ""
+   ],
+   [
+    "夢を見ることは、獏さんの仕事です。",
+    "Seeing dreams is Baku's job.",
+    ""
+   ],
+   [
+    "旅行の日記を読むのは楽しいです。",
+    "Reading a travel diary is fun.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "日記を書くのことが好きです。",
+    "日記を書くことが好きです。",
+    "A verb goes straight before こと, with no の."
+   ],
+   [
+    "趣味は小説を読みことです。",
+    "趣味は小説を読むことです。",
+    "Use the dictionary form before こと."
+   ]
+  ]
+ },
+ "G160": {
+  "form": [
+   "period + に + number + 回"
+  ],
+  "points": [
+   "It says how often: “… times per (period)”.",
+   "The period comes first, with に: 一週間に二回 “twice a week”.",
+   "Count times with 回, not with つ or 人."
+  ],
+  "examples": [
+   [
+    "一週間に二回、プールに通います。",
+    "I go to the pool twice a week.",
+    ""
+   ],
+   [
+    "一日に三回、ご飯を食べます。",
+    "I eat three times a day.",
+    ""
+   ],
+   [
+    "一か月に一回、町に行きます。",
+    "I go into town once a month.",
+    ""
+   ],
+   [
+    "一年に二回、お祭りを開きます。",
+    "We hold a festival twice a year.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "一週間で二回、プールに通います。",
+    "一週間に二回、プールに通います。",
+    "The period takes に."
+   ],
+   [
+    "一日に三つ、ご飯を食べます。",
+    "一日に三回、ご飯を食べます。",
+    "Count how many times with 回."
+   ]
+  ]
+ },
+ "G138": {
+  "form": [
+   "plain form + といいですね",
+   "with friends: plain form + といいな / といいね"
+  ],
+  "points": [
+   "You say what you hope will happen: “I hope …”.",
+   "It is for things you can't control, like the weather or other people.",
+   "Use the plain form before と, not the ます-form."
+  ],
+  "examples": [
+   [
+    "獏さんがよく眠れるといいですね。",
+    "I hope Baku can sleep well.",
+    ""
+   ],
+   [
+    "明日、晴れるといいですね。",
+    "I hope it's sunny tomorrow.",
+    ""
+   ],
+   [
+    "また会えるといいですね。",
+    "I hope we can meet again.",
+    ""
+   ],
+   [
+    "今夜は、いい夢が見られるといいな。",
+    "I hope I can have a good dream tonight.",
+    ""
+   ]
+  ],
+  "mistakes": [
+   [
+    "明日、晴れますといいですね。",
+    "明日、晴れるといいですね。",
+    "Use the plain form before といい."
+   ],
+   [
+    "また会えるのといいですね。",
+    "また会えるといいですね。",
+    "The plain form goes straight before と."
+   ]
+  ]
+ }
+}

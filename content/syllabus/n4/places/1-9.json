@@ -1,0 +1,117 @@
+{
+  "words": {
+    "伝える": ["to pass on, to tell (a message)", "かっぱさんに時間を伝えました。", "I told Kappa the time."],
+    "喜ぶ": ["to be pleased, to be glad", "おじいさんはとても喜びました。", "The old man was very pleased."],
+    "うれしい": ["glad, happy", "プレゼントをもらって、うれしいです。", "I'm happy to get a present."],
+    "安心": ["relief; (with する) to be relieved", "荷物が間に合って、安心しました。", "I was relieved the package made it in time."],
+    "お土産": ["souvenir, a gift from a trip", "港のお土産を買いました。", "I bought a souvenir of the harbour."],
+    "迎える": ["to meet, to welcome (someone arriving)", "かっぱさんが私たちを迎えました。", "Kappa came to meet us."],
+    "帰り": ["the way back, the return", "帰りは歩きました。", "We walked on the way back."],
+    "戻る": ["to go back, to come back", "十二時に港に戻りました。", "We got back to the harbour at 12:00."],
+    "新聞社": ["newspaper company", "新聞社の人が港に来ました。", "Someone from the newspaper came to the harbour."]
+  },
+  "grammar": {
+    "G168": {
+      "explain": "「…」と言っていました: (someone) said “…”. Use it to pass on words you heard, to someone who wasn't there: おじいさんが「ありがとう」と言っていました (the old man said thank you). With friends: 〜と言っていたよ.",
+      "examples": [["おじいさんが「ありがとう」と言っていました。", "The old man said thank you."], ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."]]
+    }
+  },
+  "sentences": [
+    ["かっぱさんに時間を伝えました。", "I told Kappa the time."],
+    ["おじいさんのお礼を伝えます。", "I'll pass on the old man's thanks."],
+    ["先生に伝えてください。", "Please tell the teacher."],
+    ["電話で伝えました。", "I passed it on by phone."],
+    ["おじいさんはとても喜びました。", "The old man was very pleased."],
+    ["いったんさんは喜んでいます。", "Ittan is delighted."],
+    ["プレゼントをもらって、喜びました。", "I got a present and was delighted."],
+    ["みんなが喜びました。", "Everyone was pleased."],
+    ["プレゼントをもらって、うれしいです。", "I'm happy to get a present."],
+    ["お礼の手紙はうれしいです。", "A thank-you letter makes you happy."],
+    ["うれしいな。", "I'm so happy."],
+    ["とてもうれしかったです。", "I was very happy."],
+    ["荷物が間に合って、安心しました。", "I was relieved the package made it in time."],
+    ["もう安心です。", "It's all right now."],
+    ["返事を聞いて、安心しました。", "I was relieved to hear the reply."],
+    ["家族に電話して、安心しました。", "I called my family and felt relieved."],
+    ["港のお土産を買いました。", "I bought a souvenir of the harbour."],
+    ["これは国のお土産です。", "This is a souvenir from my country."],
+    ["お土産に糸をもらいました。", "I got thread as a souvenir."],
+    ["家族にお土産を送ります。", "I'll send souvenirs to my family."],
+    ["かっぱさんが私たちを迎えました。", "Kappa came to meet us."],
+    ["駅で友達を迎えます。", "I'll meet my friend at the station."],
+    ["みんなで、いったんさんを迎えました。", "We all welcomed Ittan."],
+    ["おじいさんが家の前で迎えてくれました。", "The old man welcomed us in front of his house."],
+    ["帰りは歩きました。", "We walked on the way back."],
+    ["帰りの船は何時ですか。", "What time is the boat back?"],
+    ["帰りに魚を買いました。", "I bought fish on the way back."],
+    ["今日は帰りが遅くなります。", "I'll be back late today."],
+    ["十二時に港に戻りました。", "We got back to the harbour at 12:00."],
+    ["受付に戻ってください。", "Please go back to the front desk."],
+    ["船は来週、戻ります。", "The ship comes back next week."],
+    ["家に戻りましょう。", "Let's go back home."],
+    ["新聞社の人が港に来ました。", "Someone from the newspaper came to the harbour."],
+    ["友達は新聞社で働いています。", "My friend works at a newspaper."],
+    ["新聞社に写真を送りました。", "I sent a photo to the newspaper."],
+    ["おじいさんが「ありがとう」と言っていました。", "The old man said thank you."],
+    ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."],
+    ["きつねさんが「十時に来ます」と言っていました。", "Kitsune said, “I'll come at 10:00.”"],
+    ["先生が「明日はテストです」と言っていました。", "The teacher said there's a test tomorrow."]
+  ],
+  "dialogue": [
+    ["ittan", "おじいさんの荷物、間に合った？", "Did the old man's package make it in time?"],
+    ["you", "はい、間に合いました。おじいさんが「ありがとう」と言っていました。", "Yes, it did. The old man said thank you."],
+    ["ittan", "よかった。安心した。", "Great. What a relief."],
+    ["kappa", "船の人も「また港に来ます」と言っていたよ。", "And the man from the ship said he'll come to the harbour again."],
+    ["ittan", "うれしいな。みんな、ありがとう。これはお土産だよ。", "I'm so happy. Thanks, everyone. This is a souvenir for you."],
+    ["you", "ありがとう、いったんさん。", "Thanks, Ittan."]
+  ],
+  "questions": [
+    ["What did the old man say?", "Thank you", "See you again", "Sorry"],
+    ["What did the man from the ship say?", "He'll come to the harbour again", "He'll never come back", "He lost his suitcase"],
+    ["What does Ittan give everyone?", "A souvenir", "Rice", "Fish"]
+  ],
+  "homework": [
+    ["おじいさんが「ありがとう」[を]言っていました。", "と", "が", "The old man said thank you.", "The words someone said take と before 言う: 「ありがとう」と言う."],
+    ["かっぱさんに時間[に]伝えました。", "を", "が", "I told Kappa the time.", "What you pass on takes を, and the person you tell takes に."],
+    ["十二時に港に[戻りって]来ました。", "戻って", "戻んで", "We came back to the harbour at 12:00.", "戻る is an う-verb ending in る, so its て-form is 戻って."],
+    ["プレゼントをもらって、[うれしいな]です。", "うれしい", "うれしくて", "I'm happy to get a present.", "うれしい is an い-adjective: say うれしいです, with no な."]
+  ],
+  "translate": [
+    ["I bought a souvenir of the harbour.", "港の[地図]を買いました。", "お土産", "お土産が", "The teacher wrote “a souvenir”, so it is お土産; 地図 is a map."],
+    ["The old man was very pleased.", "おじいさんはとても[困り]ました。", "喜び", "喜ん", "The teacher wrote “pleased”, so it is 喜びました; 困りました is was in trouble."],
+    ["I bought fish on the way back.", "[朝]、魚を買いました。", "帰りに", "帰るに", "The teacher wrote “on the way back”, so it is 帰りに; 朝 is in the morning."],
+    ["The teacher said there's a test tomorrow.", "先生が「[今日]はテストです」と言っていました。", "明日", "明日の", "The teacher wrote “tomorrow”, so it is 明日; 今日 is today."]
+  ],
+  "essay": [
+    {"title": "Back at the pier", "lines": [
+      ["十二時に港に戻りました。", "We got back to the harbour at 12:00."],
+      ["おじいさんの荷物は間に合いました。", "The old man's package made it in time."],
+      ["いったんさんは[困りました]。", "安心しました", "安心でした", "Ittan was relieved.", "The package made it in time, so Ittan was relieved: 安心しました."],
+      ["いったんさんは、お土産をくれました。", "Ittan gave us a souvenir."]
+    ]},
+    {"title": "Messages", "lines": [
+      ["おじいさんは「ありがとう」と言っていました。", "The old man said thank you."],
+      ["船の人は「また来ます」と言っていました。", "The man from the ship said he'll come again."],
+      ["私は、いったんさんに二人の話を伝えました。", "I passed on what the two of them said to Ittan."],
+      ["いったんさんは「[また来ません]」と聞いて、喜びました。", "また来ます", "また来ますか", "Ittan was glad to hear “I'll come again.”", "The man from the ship said he'll come again, so it is また来ます."]
+    ]}
+  ],
+  "call": {
+    "from": "ittan",
+    "about": "Ittan calls in the evening to talk about the day at the harbour.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ittan", "もしもし、いったんだよ。今日はありがとう。", "Hello, it's Ittan. Thanks for today."],
+      ["you", "どういたしまして。", "Say you're welcome.", ["いいえ、どういたしまして。"], ["いただきます。", "はじめまして。"]],
+      ["ittan", "今日、最初に何をした？", "What did we do first today?"],
+      ["you", "最初に、店に糸を届けました。", "Say first you delivered thread to the shop.", ["最初に店に糸を届けました。"], ["最後に、店に糸を届けました。", "最初に、店で糸を買いました。"]],
+      ["ittan", "おじいさんは何をくれた？", "What did the old man give us?"],
+      ["you", "魚をくれました。", "Say the old man gave you fish.", ["おじいさんが魚をくれました。", "魚をくださいました。"], ["魚をあげました。", "米をくれました。"]],
+      ["ittan", "船の人は何を言っていた？", "What did the man from the ship say?"],
+      ["you", "「また来ます」と言っていました。", "Say he said he'll come again.", ["また来ますと言っていました。"], ["「もう来ません」と言っていました。", "「すみません」と言っていました。"]],
+      ["ittan", "うれしいな。また港で会いましょう。", "That makes me happy. Let's meet at the harbour again."],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、もしもし。", "はい、おはようございます。"]],
+      ["ittan", "じゃ、またね。", "See you, then."]
+    ]
+  }
+}

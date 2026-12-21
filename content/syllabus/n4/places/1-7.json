@@ -1,0 +1,100 @@
+{
+  "words": {
+    "お礼": ["thanks, a thank-you (gift or words)", "お礼にお菓子をもらいました。", "I got some sweets as a thank-you."],
+    "取り替える": ["to swap, to exchange", "かばんと箱を取り替えました。", "We swapped the bag for the box."],
+    "見つかる": ["to be found, to turn up", "かぎが見つかりました。", "The key turned up."],
+    "見つける": ["to find", "かっぱさんがかぎを見つけました。", "Kappa found the key."],
+    "忘れ物": ["something left behind", "これは誰の忘れ物ですか。", "Who left this behind?"],
+    "拾う": ["to pick up", "道でペンを拾いました。", "I picked up a pen in the street."],
+    "落とす": ["to drop, to lose", "かぎを落としました。", "I dropped my key."],
+    "スーツケース": ["suitcase", "このスーツケースは重いです。", "This suitcase is heavy."],
+    "消しゴム": ["eraser, rubber", "消しゴムを貸してください。", "Please lend me an eraser."]
+  },
+  "grammar": {
+    "G121": {
+      "explain": "Verb て-form + くれて ありがとう: thank you for doing it (for me). 届けてくれてありがとう (thanks for delivering it). To be polite, end with ありがとうございます. It comes from 〜てくれる: the other person did something for you.",
+      "examples": [["届けてくれてありがとう。", "Thanks for delivering it."], ["手伝ってくれてありがとうございます。", "Thank you for helping me."]]
+    }
+  },
+  "sentences": [
+    ["お礼にお菓子をもらいました。", "I got some sweets as a thank-you."],
+    ["おじいさんにお礼を言いました。", "I thanked the old man."],
+    ["お礼の手紙を書きました。", "I wrote a thank-you letter."],
+    ["これはお礼です。どうぞ。", "This is a thank-you. Please take it."],
+    ["かばんと箱を取り替えました。", "We swapped the bag for the box."],
+    ["この服を取り替えてください。", "Please exchange these clothes."],
+    ["古い糸を新しい糸に取り替えます。", "I'll replace the old thread with new thread."],
+    ["大きいのと取り替えましょうか。", "Shall I swap it for a big one?"],
+    ["かぎが見つかりました。", "The key turned up."],
+    ["おじいさんの家が見つかりました。", "We found the old man's house."],
+    ["いい店が見つかりません。", "I can't find a good shop."],
+    ["忘れ物が見つかりました。よかったです。", "I'm glad the thing you left behind turned up."],
+    ["かっぱさんがかぎを見つけました。", "Kappa found the key."],
+    ["いい店を見つけました。", "I found a good shop."],
+    ["船の上で消しゴムを見つけました。", "I found an eraser on the ship."],
+    ["おじいさんの家を見つけた！", "I found the old man's house!"],
+    ["これは誰の忘れ物ですか。", "Who left this behind?"],
+    ["受付に忘れ物があります。", "There's something left behind at the front desk."],
+    ["電車に忘れ物をしました。", "I left something on the train."],
+    ["船の人の忘れ物を届けました。", "We took the man from the ship the thing he left behind."],
+    ["道でペンを拾いました。", "I picked up a pen in the street."],
+    ["かっぱさんが消しゴムを拾いました。", "Kappa picked up an eraser."],
+    ["道でお金を拾いました。", "I picked up some money in the street."],
+    ["落とした物を拾いましょう。", "Let's pick up the things we dropped."],
+    ["かぎを落としました。", "I dropped my key."],
+    ["消しゴムを落としました。", "I dropped my eraser."],
+    ["どこで落としましたか。", "Where did you drop it?"],
+    ["お皿を落としました。", "I dropped a plate."],
+    ["このスーツケースは重いです。", "This suitcase is heavy."],
+    ["スーツケースに服を入れました。", "I put clothes in the suitcase."],
+    ["スーツケースを船に運びました。", "We carried the suitcase onto the ship."],
+    ["大きいスーツケースですね。", "That's a big suitcase."],
+    ["消しゴムを貸してください。", "Please lend me an eraser."],
+    ["この消しゴムは誰のですか。", "Whose eraser is this?"],
+    ["新しい消しゴムを買いました。", "I bought a new eraser."],
+    ["消しゴムは机の上にあります。", "The eraser is on the desk."],
+    ["届けてくれてありがとう。", "Thanks for delivering it."],
+    ["手伝ってくれてありがとうございます。", "Thank you for helping me."],
+    ["拾ってくれてありがとう。", "Thanks for picking it up."],
+    ["来てくれてありがとう。", "Thanks for coming."]
+  ],
+  "dialogue": [
+    ["sailor", "それは私のスーツケースです！", "That's my suitcase!"],
+    ["ittan", "受付にあった忘れ物です。米と味噌の箱と取り替えましょう。", "It was left behind at the front desk. Let's swap it for the box of rice and miso."],
+    ["sailor", "見つかった。よかった。届けてくれてありがとう。", "I'm so glad it turned up. Thanks for delivering it."],
+    ["kappa", "これ、船の上で拾ったよ。消しゴム。", "I picked this up on the ship. An eraser."],
+    ["sailor", "それも私のです。拾ってくれてありがとう。", "That's mine too. Thanks for picking it up."],
+    ["sailor", "これはお礼です。どうぞ。", "This is a thank-you. Please take it."],
+    ["you", "ありがとうございます。", "Thank you."]
+  ],
+  "questions": [
+    ["What does the man from the ship get back?", "His suitcase", "A box of rice and miso", "A pen"],
+    ["What did Kappa pick up on the ship?", "An eraser", "A key", "Some money"],
+    ["What does the man from the ship do at the end?", "He gives a thank-you", "He asks for money", "He leaves on the ship"]
+  ],
+  "homework": [
+    ["拾って[あげて]ありがとう。", "くれて", "もらって", "Thanks for picking it up.", "To thank someone for what they did for you, say 〜てくれてありがとう."],
+    ["かっぱさんが消しゴム[が]見つけました。", "を", "に", "Kappa found an eraser.", "見つける (find) takes を for the thing found."],
+    ["かぎ[を]見つかりました。", "が", "で", "The key turned up.", "見つかる means “be found”, so the thing found is its subject, with が."],
+    ["道でペン[が]拾いました。", "を", "に", "I picked up a pen in the street.", "The thing you pick up takes を: ペンを拾う."]
+  ],
+  "translate": [
+    ["Thanks for delivering it.", "[来て]くれてありがとう。", "届けて", "届けで", "The teacher wrote “delivering”, so it is 届けて; 来て is coming."],
+    ["I dropped my key.", "かぎを[拾いました]。", "落としました", "落としますか", "The teacher wrote “dropped”, so it is 落としました; 拾いました is picked up."],
+    ["Kappa found the key.", "かっぱさんがかぎを[探しました]。", "見つけました", "見つかりました", "The teacher wrote “found”, so it is 見つけました (with を); 探しました is looked for."],
+    ["I bought a new eraser.", "新しい[ペン]を買いました。", "消しゴム", "消しゴムが", "The teacher wrote “eraser”, so it is 消しゴム; ペン is a pen."]
+  ],
+  "essay": [
+    {"title": "On the White Bird", "lines": [
+      ["十時に「白い鳥」に行きました。", "At 10:00 we went to the White Bird."],
+      ["船の人にスーツケースを届けました。", "We delivered the suitcase to the man from the ship."],
+      ["米と味噌の箱と取り替えました。", "We swapped it for the box of rice and miso."],
+      ["船の人は「[待って]くれてありがとう」と言いました。", "届けて", "届けで", "The man from the ship said, “Thanks for delivering it.”", "Kappa wrote that they delivered the suitcase, so the man thanked them for delivering it: 届けて."]
+    ]},
+    {"title": "The eraser", "lines": [
+      ["船の上で消しゴムを拾いました。", "I picked up an eraser on the ship."],
+      ["船の人が「私の消しゴムです」と言いました。", "The man from the ship said, “It's my eraser.”"],
+      ["それは[私]の消しゴムでした。", "船の人", "船の人が", "It was the eraser of the man from the ship.", "The man from the ship said it was his, so it was the man's eraser, not Kappa's."]
+    ]}
+  ]
+}

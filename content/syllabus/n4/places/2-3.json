@@ -1,0 +1,120 @@
+{
+  "words": {
+    "嘘": ["lie, not true", "それは嘘です。", "That's a lie."],
+    "驚く": ["to be surprised", "大きい音に驚きました。", "I was surprised by the loud sound."],
+    "びっくり": ["(with する) to be startled", "びっくりしました。", "That gave me a start."],
+    "すごい": ["amazing; (すごく) really", "すごい景色ですね。", "What an amazing view."],
+    "ずいぶん": ["quite, a lot", "ずいぶん大きいですね。", "It's quite big, isn't it?"],
+    "非常に": ["very, extremely", "今日は非常に暑いです。", "It's extremely hot today."],
+    "最近": ["lately, recently", "最近、茶屋は忙しいです。", "The teahouse is busy lately."],
+    "このごろ": ["these days", "このごろ、毎日暑いです。", "It's hot every day these days."],
+    "放送": ["broadcast", "国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning."],
+    "アナウンサー": ["announcer", "アナウンサーが天気の話をしました。", "The announcer talked about the weather."]
+  },
+  "grammar": {
+    "G148": {
+      "explain": "Plain form + そうです: “I hear that …, they say …”. It passes on news you heard: 大きい鳥がいるそうです (I hear there's a big bird). Nouns and な-adjectives take だ: 嘘だそうです. Compare 2-2: おいしそう (looks tasty) uses the stem, but おいしいそうです (I hear it's tasty) keeps the plain form.",
+      "examples": [["大きい鳥がいるそうです。", "I hear there's a big bird."], ["その話は嘘だそうです。", "They say that story is a lie."]]
+    }
+  },
+  "sentences": [
+    ["それは嘘です。", "That's a lie."],
+    ["かっぱさんは嘘を言いません。", "Kappa doesn't tell lies."],
+    ["その話は嘘でしょう。", "That story must be a lie."],
+    ["その話は嘘でした。", "That story was a lie."],
+    ["大きい音に驚きました。", "I was surprised by the loud sound."],
+    ["みんな驚きました。", "Everyone was surprised."],
+    ["その話を聞いて、驚きました。", "I was surprised to hear that."],
+    ["かっぱさんは驚いて、走りました。", "Kappa got a fright and ran."],
+    ["びっくりしました。", "That gave me a start."],
+    ["大きい鳥を見て、びっくりしました。", "I got a shock when I saw the big bird."],
+    ["びっくりした！", "You scared me!"],
+    ["その話にびっくりしました。", "That story startled me."],
+    ["すごい景色ですね。", "What an amazing view."],
+    ["すごい人ですね。", "What an amazing person."],
+    ["すごく大きい鳥です。", "It's a really big bird."],
+    ["かっぱさんは泳ぐのがすごく上手です。", "Kappa is really good at swimming."],
+    ["ずいぶん大きいですね。", "It's quite big, isn't it?"],
+    ["ずいぶん遠くまで来ました。", "We've come a long way."],
+    ["ずいぶん暑くなりました。", "It's got quite hot."],
+    ["今日はずいぶん人が多いです。", "There are a lot of people today."],
+    ["今日は非常に暑いです。", "It's extremely hot today."],
+    ["この茶屋は非常に有名です。", "This teahouse is extremely famous."],
+    ["非常に静かな海岸です。", "It's an extremely quiet coast."],
+    ["その鳥は非常に大きいそうです。", "I hear the bird is extremely big."],
+    ["最近、茶屋は忙しいです。", "The teahouse is busy lately."],
+    ["最近、雨がふりません。", "It hasn't rained lately."],
+    ["それは最近の話です。", "That's a recent story."],
+    ["最近、海岸に人が多いです。", "There are a lot of people on the coast lately."],
+    ["このごろ、毎日暑いです。", "It's hot every day these days."],
+    ["このごろ、カサさんは忙しいです。", "Kasa is busy these days."],
+    ["このごろ、よく泳ぎます。", "I swim a lot these days."],
+    ["このごろ、雨が少ないです。", "There's little rain these days."],
+    ["国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning."],
+    ["その話は放送で聞きました。", "I heard that on the radio."],
+    ["放送は七時からです。", "The broadcast is from 7:00."],
+    ["アナウンサーが天気の話をしました。", "The announcer talked about the weather."],
+    ["友達はアナウンサーです。", "My friend is an announcer."],
+    ["アナウンサーの声はきれいです。", "The announcer has a lovely voice."],
+    ["大きい鳥がいるそうです。", "I hear there's a big bird."],
+    ["その話は嘘だそうです。", "They say that story is a lie."],
+    ["明日は雨だそうです。", "I hear it'll rain tomorrow."],
+    ["かっぱさんは泳ぐのが上手だそうです。", "They say Kappa is good at swimming."]
+  ],
+  "dialogue": [
+    ["karakasa", "知っていますか。最近、松の木のところに大きい鳥がいるそうですよ。", "Have you heard? They say there's a big bird by the pine trees lately."],
+    ["kappa", "本当？びっくりした！", "Really? Wow!"],
+    ["you", "嘘でしょう。", "You're kidding."],
+    ["karakasa", "ずいぶん大きいそうです。人より大きいそうですよ。", "They say it's quite big. Bigger than a person, apparently."],
+    ["kappa", "すごい！見に行きたい。", "Amazing! I want to go and see it."],
+    ["you", "じゃ、あとで見に行きましょう。", "Then let's go and look later."]
+  ],
+  "questions": [
+    ["What does Kasa say is by the pine trees?", "A big bird", "A big fish", "A ship"],
+    ["How big is it, Kasa says?", "Bigger than a person", "As small as a hand", "As big as the teahouse"],
+    ["What do you decide to do?", "Go and look later", "Go home", "Ask the radio"]
+  ],
+  "homework": [
+    ["明日は[雨そう]です。", "雨だそう", "雨のそう", "I hear it'll rain tomorrow.", "To pass on news with a noun, say noun + だ + そうです: 雨だそうです."],
+    ["その話[を]驚きました。", "に", "が", "I was surprised by that story.", "What surprises you takes に: 話に驚く."],
+    ["今日は[非常]暑いです。", "非常に", "非常な", "It's extremely hot today.", "Before an adjective, use 非常に."],
+    ["このごろ[に]、毎日暑いです。", "", "で", "It's hot every day these days.", "このごろ (these days) needs no particle."]
+  ],
+  "translate": [
+    ["I hear it'll rain tomorrow.", "明日は雨が[ふり]そうです。", "ふる", "ふって", "The teacher wrote “I hear”, news, so it is the plain form: ふるそうです. ふりそう means it looks like rain."],
+    ["That's a lie.", "それは[本当]です。", "嘘", "嘘な", "The teacher wrote “a lie”, so it is 嘘; 本当 is true."],
+    ["It's quite big, isn't it?", "[少し]大きいですね。", "ずいぶん", "ずいぶんの", "The teacher wrote “quite”, so it is ずいぶん; 少し is a little."],
+    ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました is was in trouble."]
+  ],
+  "essay": [
+    {"title": "A rumour", "lines": [
+      ["今日、カサさんから話を聞きました。", "Today I heard a story from Kasa."],
+      ["最近、松の木のところに大きい鳥がいるそうです。", "They say there's a big bird by the pine trees lately."],
+      ["人より大きいそうです。", "They say it's bigger than a person."],
+      ["私はその[小さい]鳥を見に行きたいです。", "大きい", "大きいな", "I want to go and see that big bird.", "Kappa heard the bird is bigger than a person, so it is the big bird: 大きい."]
+    ]},
+    {"title": "A loud sound", "lines": [
+      ["朝、海岸で大きい音が聞こえました。", "In the morning there was a loud sound on the coast."],
+      ["みんな驚きました。", "Everyone was surprised."],
+      ["でも、カサさんだけは[驚きました]。", "驚きませんでした", "驚きますか", "But only Kasa wasn't surprised.", "でも and だけ show Kasa was not like everyone else, so Kasa was not surprised."]
+    ]}
+  ],
+  "call": {
+    "from": "karakasa",
+    "about": "Kasa calls from the teahouse with more of the story.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["karakasa", "もしもし、茶屋のカサです。", "Hello, it's Kasa from the teahouse."],
+      ["you", "もしもし、こんにちは。", "Answer the phone and say hello.", ["こんにちは。", "もしもし。"], ["おやすみなさい。", "しつれいします。"]],
+      ["karakasa", "茶屋のケーキはどうでしたか。", "How was the cake at the teahouse?"],
+      ["you", "甘くて、おいしかったです。", "Say it was sweet and delicious.", ["とても甘くて、おいしかったです。"], ["苦くて、まずかったです。", "甘くて、おいしいです。"]],
+      ["karakasa", "大きい鳥の話を聞いて、かっぱさんはびっくりしましたか。", "Was Kappa surprised by the big bird story?"],
+      ["you", "はい、かっぱさんはびっくりしました。", "Say yes, Kappa was surprised.", ["はい、びっくりしました。"], ["いいえ、かっぱさんはびっくりしませんでした。", "はい、かっぱさんは寝ました。"]],
+      ["karakasa", "その鳥は、松の木のところにいるそうですよ。", "They say the bird is by the pine trees."],
+      ["you", "じゃ、あとで見に行きます。", "Say you'll go and see it later.", ["あとで見に行きます。"], ["じゃ、昨日、見に行きました。", "じゃ、あとで見に来ません。"]],
+      ["karakasa", "はい。では、また。", "All right. Until next time."],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、もしもし。", "はい、こんばんは。"]],
+      ["karakasa", "しつれいします。", "Goodbye."]
+    ]
+  }
+}

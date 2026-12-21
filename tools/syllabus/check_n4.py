@@ -160,8 +160,14 @@ def write_json(towns, gmap):
             places.append({"seq": seq, "town": t["number"], "townJa": t["ja"], "townEn": t["en"], "map": t["map"],
                            "number": p["number"], "sceneEn": p["en"], "sceneJa": p["ja"], "canDo": p["can"],
                            "items": items})
+    exceptions = []
+    path = os.path.join(DATA, "exceptions.txt")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                exceptions.append(line.split("|", 1)[0].strip())
     with open(os.path.join(DATA, "syllabus.json"), "w", encoding="utf-8") as f:
-        json.dump({"rank": "n4", "places": places, "exceptions": []}, f, ensure_ascii=False, indent=1)
+        json.dump({"rank": "n4", "places": places, "exceptions": exceptions}, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 

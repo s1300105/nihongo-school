@@ -30,18 +30,18 @@
 | 2026-12-21 | content → app | [教えた語の点検（audit-taught.ts）を N4 でも使えるようにしてほしい](app/2026-12-21_contentからapp_教えた語の点検をN4でも使えるように.md) | 出した | — |
 | 2026-12-21 | content → assets | [単語の絵：N4 の絵で意味が伝わる 95 語の一覧と構図（content-9 → assets-17）](assets/2026-12-21_contentからassets_N4の単語の絵の構図.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | assets → app | [N4 の単語の絵92語の点検と本番反映](app/2026-12-22_assetsからapp_N4の単語の絵92語を反映する.md) | 出した | — |
-| 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 出した | — |
-| 2026-12-22 | review → app | [電話と出会いで、長い選択肢を出しても相手のせりふを読めるようにしてほしい](app/2026-12-22_reviewからapp_N4の電話や出会いで相手のせりふが隠れる件.md) | 出した | — |
-| 2026-12-22 | review → app | [浜の茶屋の会話で、河童とカサを区別できるようにしてほしい](app/2026-12-22_reviewからapp_N4町2の会話で河童とカサが同じ表示になる件.md) | 出した | — |
-| 2026-12-22 | review → app | [町7の道の出会いで聞き直そうとすると退出に当たる件](app/2026-12-22_reviewからapp_N4町7の道で聞き直しと退出が重なる件.md) | 出した | — |
-| 2026-12-22 | review → app | [reviewの次の仕事を計画に足してほしい](app/2026-12-22_reviewからapp_次の点検の計画を足してほしい.md) | 出した | — |
-| 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 出した | — |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-22 | review → content | [N4のゲストにひとこと返すShort 8本の台本を点検してほしい](content/2026-12-22_reviewからcontent_N4の町でひとことの台本の点検.md) | 済み | 2026-12-22 | 2026-12-22 | なし（[[#377](https://github.com/s1300105/nihongo-school/pull/377) のコメント](https://github.com/s1300105/nihongo-school[#377](https://github.com/s1300105/nihongo-school/pull/377)#issuecomment-7918116258)） |
+| 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [reviewの次の仕事を計画に足してほしい](app/2026-12-22_reviewからapp_次の点検の計画を足してほしい.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [町7の道の出会いで聞き直そうとすると退出に当たる件](app/2026-12-22_reviewからapp_N4町7の道で聞き直しと退出が重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [浜の茶屋の会話で、河童とカサを区別できるようにしてほしい](app/2026-12-22_reviewからapp_N4町2の会話で河童とカサが同じ表示になる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [電話と出会いで、長い選択肢を出しても相手のせりふを読めるようにしてほしい](app/2026-12-22_reviewからapp_N4の電話や出会いで相手のせりふが隠れる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review → content | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](content/2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-21 | review → content | [N4 の誤答候補に出る未習の文法と、8-3 の作文のつながり](content/2026-12-21_reviewからcontent_N4の誤答候補の学習順と作文のつながり.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |

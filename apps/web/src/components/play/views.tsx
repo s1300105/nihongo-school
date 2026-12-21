@@ -10,7 +10,7 @@ import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
-import { type Voice, voiceOfSpeaker } from "@/lib/speech";
+import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useShow, useShowMixed } from "./script";
@@ -641,10 +641,15 @@ export function BuildView({
       return [...rest.slice(0, k), tile, ...rest.slice(k)];
     });
   const take = (tile: number) => setChosen((c) => c.filter((n) => n !== tile));
+  // A tile read differently by its sentence (空いて, 開きます, 一日) is said as the sentence reads it.
+  const sayTile = (tile: number) => {
+    const t = tileSpeech(x.tiles[tile], x.answer);
+    speak(t.text, false, "nanami", t.say);
+  };
   const tap = (tile: number, from: "bank" | "answer") => {
     if (from === "bank") {
       put(tile);
-      speak(x.tiles[tile]);
+      sayTile(tile);
     } else take(tile);
     play("tap");
   };
@@ -692,7 +697,7 @@ export function BuildView({
       }
       put(tile, at);
       play("tap");
-      if (from === "bank") speak(x.tiles[tile]);
+      if (from === "bank") sayTile(tile);
     },
     onPointerCancel: () => setDrag(null),
     // Keyboard: Enter or Space taps.

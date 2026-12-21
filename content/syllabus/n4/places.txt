@@ -215,6 +215,7 @@ know: 出席
 grammar: G159
 -- 9 | Festival night | 宵宮の夜 | Talk about the festival
 use: 花見 番組 展覧会 美術館 どんどん 特別 柔道
+grammar: G170
 
 == 7 | n4-post | Post Town | 猫又の宿場町 | 猫又（旅籠の女将） | 宿、手違い、謝る、敬語の入口
 -- 1 | The highway | 街道の並木 | Say why you are traveling
@@ -224,9 +225,10 @@ grammar: G167
 use: 旅館 予約 客 席 よろしい 親切 世話 かまう
 know: 御主人 お嬢さん
 know: チェック
+grammar: G173
 -- 3 | The mix-up | 部屋が足りない | Say sorry for what you did
 use: 謝る 失敗 じゃま 適当
-grammar: G164
+grammar: G164 G174
 -- 4 | The courier yard | 問屋場 | Say what was done to you
 use: 盗む ほめる 起こす お金持ち 金持ち 彼 彼女
 know: 泥棒 警察 法律 政治
@@ -234,11 +236,11 @@ grammar: G162
 -- 5 | The inn kitchen | 旅籠の台所で料理を焼きすぎる | Say what you finished or ended up doing
 use: 焼く 焼ける 食事 ごちそう
 know: アルバイト パート
-grammar: G127
+grammar: G127 G177
 -- 6 | The lantern hall | 予約したのに部屋がない | Say "even though"
 use: 不便 複雑 仕方 丁寧
 know: 公務員
-grammar: G144
+grammar: G144 G178
 -- 7 | The headquarters inn | 本陣で客を迎える | Speak humbly about yourself
 use: 女性 男性 厳しい まじめ
 know: 参る 申す 申し上げる 伺う 拝見 いたす
@@ -249,15 +251,16 @@ know: いらっしゃる おっしゃる 召し上がる ごらんになる な�
 grammar: G165
 -- 9 | The starry night | 星空の宿場で、会った客を振り返る | Talk about the guests you met and what they do
 use: 星 気 こと 動物園 とこや 歯医者 ひげ
+grammar: G172
 
 == 8 | n4-dream | Dream Pass | 獏の峠 | 獏 | 思い出、経験、後悔、旅のまとめ
 -- 1 | The pass teahouse | 峠の茶屋で獏に会う | Suggest what someone could do
 use: 夢 眠る 寝坊 おかしい
-grammar: G135
+grammar: G135 G175
 -- 2 | The signpost | 石の道しるべ | Say what should be so
 use: 以上 以外 こう そんな あんな ああ 湖
 know: 経済 産業 生産
-grammar: G146
+grammar: G146 G171
 -- 3 | The pampas grass | すすきの原 | Say what you wish you had done
 use: 機会 行う 受ける 過ぎる
 know: 経験 研究 研究室
@@ -273,12 +276,13 @@ grammar: G157
 -- 6 | The evening bell | 夕暮れの鐘で、ふるさとの暮らしを話す | Say how often you do things at home
 use: 通う 昼休み 開く 郊外
 know: ガソリン ガソリンスタンド
-grammar: G160
+grammar: G160 G176
 -- 7 | The last slope | 峠の最後の坂 | Say what you hope for
 use: 世界 最も なかなか やはり
 know: アメリカ アジア アフリカ
-grammar: G138
+grammar: G138 G179
 -- 8 | The view of the old capital | 古都の屋根が見える所 | Talk about the whole journey
 use: 特に 例えば やっぱり なるほど うち
+grammar: G169
 -- 9 | The summer's end | 夏の終わりの峠 | Say goodbye and thank your friends
 use: それで それに すると だから まず あ すっと

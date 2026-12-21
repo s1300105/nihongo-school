@@ -190,6 +190,18 @@ GRAMMAR = [
     ("謙譲語（参る・お〜する）", "humble speech", "お荷物を お持ちします。", "Let me carry your luggage.", ""),
     ("〜ために（目的）", "in order to", "温泉に 入るために、この 町に 来ました。", "I came to this town to go in the hot spring.", ""),
     ("〜と言っていました（伝言）", "said that (passing on a message)", "きつねさんが、たぬきさんは あした 来ると 言っていました。", "Kitsune said Tanuki would come tomorrow.", ""),
+    # 2026-12-20：よく使われる N4 の文法の一覧と比べて抜けていた形を足した（ユーザーが決めた。番号を変えないように最後に足す）。
+    ("〜ていく／〜てくる", "go on doing / have been doing (change over time)", "だんだん 寒く なってきました。", "It's been getting colder.", ""),
+    ("〜はじめる・〜だす／〜おわる／〜つづける", "start / finish / keep doing", "雨が 降りだしました。", "It started to rain.", ""),
+    ("〜ばかり（〜てばかり）", "nothing but; only", "弟は ゲームばかり しています。", "My brother does nothing but play games.", ""),
+    ("〜まま", "as it is; leaving (something) as is", "窓を 開けたまま 寝ました。", "I slept with the window left open.", ""),
+    ("〜ところです（〜るところ・〜ているところ・〜たところ）", "about to / in the middle of / just did", "今、駅に 着いたところです。", "I've just arrived at the station.", ""),
+    ("〜らしい", "apparently; I hear", "あの 店は 来月 閉まるらしいです。", "Apparently that shop is closing next month.", ""),
+    ("〜ようとする", "try to; be about to", "寝ようとしましたが、眠れませんでした。", "I tried to sleep, but I couldn't.", ""),
+    ("〜ことがある（ときどき）", "sometimes (do)", "朝 ご飯を 食べないことが あります。", "Sometimes I don't eat breakfast.", ""),
+    ("〜ように言う／頼む", "tell / ask (someone) to do", "先生は 学生に 早く 来るように 言いました。", "The teacher told the students to come early.", ""),
+    ("〜必要がある", "need to", "予約する 必要が あります。", "You need to make a reservation.", ""),
+    ("〜かな／〜かしら", "I wonder", "あした 晴れるかな。", "I wonder if it'll be sunny tomorrow.", ""),
 ]
 
 

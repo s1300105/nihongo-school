@@ -12,6 +12,12 @@
     "お嬢さん": ["(someone's) daughter; young lady", "あのお嬢さんは、客の家族です。", "That young lady over there is with a guest's family."],
     "チェック": ["check", "猫又さんは予約をチェックします。", "Nekomata checks the reservations."]
   },
+  "grammar": {
+    "G173": {
+      "explain": "Verb + ところです. Dictionary form + ところ “just about to”: これからチェックするところです. ている + ところ “in the middle of”: 掃除しているところです. た-form + ところ “have just done”: 今、着いたところです.",
+      "examples": [["今、着いたところです。", "We've just arrived."], ["これから予約をチェックするところです。", "I'm just about to check the reservation."]]
+    }
+  },
   "sentences": [
     ["今夜は旅館に泊まります。", "Tonight we're staying at an inn."],
     ["この旅館は古くて、きれいです。", "This inn is old and pretty."],
@@ -49,7 +55,11 @@
     ["親切にしてくれて、ありがとう。", "Thank you for being so kind."],
     ["御主人と猫又さんは、長い間この旅館で働いています。", "The master and Nekomata have worked at this inn for a long time."],
     ["お嬢さんは歌が上手です。", "The young lady is good at singing."],
-    ["猫又さんの世話で、客はみんな元気になりました。", "Thanks to Nekomata's care, all the guests felt better."]
+    ["猫又さんの世話で、客はみんな元気になりました。", "Thanks to Nekomata's care, all the guests felt better."],
+    ["今、着いたところです。", "We've just arrived."],
+    ["これから予約をチェックするところです。", "I'm just about to check the reservation."],
+    ["猫又さんは、部屋を掃除しているところです。", "Nekomata is in the middle of cleaning a room."],
+    ["客が旅館に入るところでした。", "The guests were just about to go into the inn."]
   ],
   "dialogue": [
     ["nekomata", "いらっしゃいませ。ようこそ。", "Welcome. Come on in."],

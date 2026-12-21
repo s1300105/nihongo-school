@@ -24,7 +24,7 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | app → review | [N4 の録音の読みの指定（PR #383）の点検](review/2026-12-22_appからreview_N4の録音の読みの指定PR383の点検.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | review → app | [並べ替えの「空いて」「開きます」「開きました」「一日」を文に合わせて読んでほしい](app/2026-12-22_reviewからapp_並べ替えの札の読みを文に合わせる.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -39,6 +39,7 @@
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | assets → app | [N4 の単語の絵92語の点検と本番反映](app/2026-12-22_assetsからapp_N4の単語の絵92語を反映する.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381)、[#392](https://github.com/s1300105/nihongo-school/pull/392) |
 | 2026-12-22 | app → review | [#367 の 5 件の直し（#388）を確かめてほしい（review-9）](review/2026-12-22_appからreview_review指摘5件の直しPR388の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | app → review | [N4 の録音の読みの指定（PR #383）の点検](review/2026-12-22_appからreview_N4の録音の読みの指定PR383の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |
 | 2026-12-22 | app → review | [N4 の話し手 teacher・guest と誤答候補 5 件の直し（#349）を点検してほしい](review/2026-12-22_appからreview_N4の話し手と誤答候補のPR349の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#349](https://github.com/s1300105/nihongo-school/pull/349) |
 | 2026-12-22 | app → review | [N4 の町に着いたときのあいさつと、春の関所から港町への動画（#387）を点検してほしい](review/2026-12-22_appからreview_N4の到着のあいさつと港町への動画のPR387の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#387](https://github.com/s1300105/nihongo-school/pull/387) |
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |

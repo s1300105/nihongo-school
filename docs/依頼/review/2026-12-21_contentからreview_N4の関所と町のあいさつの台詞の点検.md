@@ -2,14 +2,15 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-21 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | #370 |
 | 関係する文書 | [#370](https://github.com/s1300105/nihongo-school/pull/370)、[app からの依頼](../content/2026-12-21_appからcontent_N4の夏の関所と町に着いたときの台詞.md)、[世界観.md](../../世界観.md) の 4.5 節、[教材の書き方.md](../../教材の書き方.md) の N4 のゲスト |
+| 点検結果 | 天狗と8町のゲストの台詞を点検しました。修正版の27行は再点検で追加の指摘なしです。[初回](https://github.com/s1300105/nihongo-school/pull/370#issuecomment-7917018895)・[再点検](https://github.com/s1300105/nihongo-school/pull/370#issuecomment-7917150638) |
 
 ## 点検してほしいこと
 

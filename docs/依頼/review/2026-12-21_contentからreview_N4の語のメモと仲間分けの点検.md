@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-21 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-22 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [#365](https://github.com/s1300105/nihongo-school/pull/365)、[app からの依頼](../content/2026-12-21_appからcontent_N4の語の説明と単語の絵の一覧.md)、[計画.md](../../計画.md) の content-8 |

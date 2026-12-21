@@ -30,6 +30,14 @@ describe("glossSegments", () => {
   it("gives a verb's and an adjective's polite forms", () => {
     expect(wordForms({ label: "食べる", reading: "たべる", pos: "verb" }).map((f) => f[1])).toEqual(["食べる", "食べます", "食べません", "食べました", "食べませんでした"]);
     expect(wordForms({ label: "買う", pos: "verb", group: "u" })[1][1]).toBe("買います");
+    // honorific verbs: い before ます (review of #365)
+    for (const [w, polite] of [["くださる", "くださ"], ["いらっしゃる", "いらっしゃ"], ["おっしゃる", "おっしゃ"], ["なさる", "なさ"]])
+      expect(wordForms({ label: w, pos: "verb", group: "u" }).map((f) => f[1])).toEqual([w, `${polite}います`, `${polite}いません`, `${polite}いました`, `${polite}いませんでした`]);
+    // the others as before
+    expect(wordForms({ label: "参る", pos: "verb", group: "u" })[1][1]).toBe("参ります");
+    expect(wordForms({ label: "召し上がる", pos: "verb", group: "u" })[1][1]).toBe("召し上がります");
+    expect(wordForms({ label: "滑る", pos: "verb", group: "u" })[1][1]).toBe("滑ります");
+    expect(wordForms({ label: "くれる", pos: "verb", group: "ru" })[1][1]).toBe("くれます");
     expect(wordForms({ label: "飲む", pos: "verb" })[1][1]).toBe("飲みます");
     expect(wordForms({ label: "帰る", reading: "かえる", pos: "verb" })[1][1]).toBe("帰ります");
     expect(wordForms({ label: "勉強する", pos: "verb" })[1][1]).toBe("勉強します");

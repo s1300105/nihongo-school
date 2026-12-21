@@ -58,9 +58,9 @@
     ["Why is Amabie sad?", "You have to leave today", "The bell broke", "The village was hit"]
   ],
   "homework": [
-    ["もう[逃げないても]いいです。", "逃げなくても", "逃げないでも", "You don't have to run anymore.", "Drop the い of 逃げない and add くても: 逃げなくても."],
-    ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "“Don't have to” needs も: 起きなくてもいいです."],
-    ["空は[すっかりに]青くなりました。", "すっかり", "すっかりと", "The sky turned completely blue.", "すっかり goes straight before the verb, without に."],
+    ["もう[逃げないても]いいです。", "逃げなくても", "逃げなくでも", "You don't have to run anymore.", "Drop the い of 逃げない and add くても: 逃げなくても."],
+    ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "For this pattern, change 起きない to 起きなくてもいいです."],
+    ["空は[すっかりに]青くなりました。", "すっかり", "すっかりを", "The sky turned completely blue.", "すっかり goes straight before the verb, without に."],
     ["[残念な]ですね。", "残念", "残念だ", "That's a pity.", "A な-adjective goes straight before です: 残念です."]
   ],
   "translate": [
@@ -73,7 +73,7 @@
     {"title": "After the storm", "lines": [
       ["やっと朝になりました。", "Morning finally came."],
       ["空はすっかり青くなりました。", "The sky turned completely blue."],
-      ["もう[逃げないでも]いいです。", "逃げなくても", "逃げないても", "We don't have to run anymore.", "Drop the い of 逃げない and add くても: 逃げなくても."]
+      ["もう[逃げるても]いいです。", "逃げなくても", "逃げなくでも", "We don't have to run anymore.", "Make the ない form into なくて and add も: 逃げなくても."]
     ]},
     {"title": "Goodbye, Amabie", "lines": [
       ["今日、私たちはアマビエさんの灯台を出発します。", "Today we leave Amabie's lighthouse."],
@@ -93,7 +93,7 @@
       ["amabie", "風はもう大丈夫？", "Is the wind all right now?"],
       ["you", "はい、だいぶ弱くなりました。", "Say yes, it has got much weaker.", ["だいぶ弱くなりました。"], ["はい、だいぶ強くなりました。", "いいえ、だいぶ弱くなりました。"]],
       ["amabie", "よかった。ありがとう。またね。", "Good. Thank you. See you."],
-      ["you", "はい、また来ます。しつれいします。", "Say you'll come again, then end the call politely.", ["また来ます。しつれいします。"], ["はい、また行きます。しつれいします。", "いいえ、また来ます。しつれいします。"]],
+      ["you", "はい、また来ます。しつれいします。", "Say you'll come again, then end the call politely.", ["また来ます。しつれいします。", "はい、また行きます。しつれいします。"], ["はい、もう行きません。しつれいします。", "いいえ、また来ます。しつれいします。"]],
       ["amabie", "待っているよ。", "I'll be waiting."]
     ]
   }

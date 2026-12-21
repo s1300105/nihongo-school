@@ -77,7 +77,7 @@
     ["Nekomata grills fish.", "猫又さんは魚を[焼けます]。", "焼きます", "焼くます", "Nekomata does the grilling, so it is 焼きます; 焼けます is “gets grilled”."],
     ["It's time to eat.", "[ごちそう]の時間です。", "食事", "食事な", "The teacher wrote “time to eat”, so it is 食事の時間."],
     ["Tonight is a feast.", "今夜は[食事]です。", "ごちそう", "ごちそうな", "The teacher wrote “feast”, so it is ごちそう."],
-    ["The mother works part-time.", "お母さんは[アルバイト]で働いています。", "パート", "パートな", "A grown-up's part-time work is パート; アルバイト is mostly for students."]
+    ["The mother works part-time.", "お母さんは[休み]で働いています。", "パート", "パートな", "The teacher wrote “part-time”, so it is パート; 休み is a day off."]
   ],
   "essay": [
     {"title": "In the kitchen", "lines": [

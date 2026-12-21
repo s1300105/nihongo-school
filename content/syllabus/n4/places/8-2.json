@@ -111,7 +111,7 @@
       ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is more than two kilometers from here."],
       ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
       ["tengu", "そうか。湖のそばは涼しいはずだよ。", "I see. It should be cool by the lake."],
-      ["you", "ありがとうございます。行ってみます。", "Thank Tengu and say you'll go and see.", ["行ってみます。"], ["ありがとうございます。来てみます。", "ごめんなさい。行ってみます。"]],
+      ["you", "ありがとうございます。行ってみます。", "Thank Tengu and say you'll go and see.", ["どうもありがとうございます。行ってみます。"], ["ありがとうございます。来てみます。", "ごめんなさい。行ってみます。"]],
       ["tengu", "ゆっくり行きなさい。", "Take your time."]
     ]
   }

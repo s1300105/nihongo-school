@@ -1,0 +1,555 @@
+{
+  "region": "n4",
+  "town": "island",
+  "title": {
+    "name": "Island Village",
+    "number": 5,
+    "of": 8
+  },
+  "dress": "island_town",
+  "size": [
+    120,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -60,
+      -24
+    ],
+    [
+      60,
+      -24
+    ],
+    [
+      -60,
+      -1
+    ],
+    [
+      60,
+      2
+    ]
+  ],
+  "river_w": 16,
+  "river": [
+    [
+      -68,
+      -22
+    ],
+    [
+      -43,
+      -22
+    ],
+    [
+      -31,
+      -22
+    ],
+    [
+      -18,
+      -26
+    ],
+    [
+      0,
+      -23
+    ],
+    [
+      10,
+      -21
+    ],
+    [
+      22,
+      -23
+    ],
+    [
+      31,
+      -22
+    ],
+    [
+      45,
+      -22
+    ],
+    [
+      68,
+      -22
+    ]
+  ],
+  "road": [
+    [
+      -52,
+      -2
+    ],
+    [
+      -44,
+      -4
+    ],
+    [
+      -39,
+      -3
+    ],
+    [
+      -33,
+      -2
+    ],
+    [
+      -28,
+      0
+    ],
+    [
+      -23,
+      3
+    ],
+    [
+      -18,
+      4
+    ],
+    [
+      -12,
+      4
+    ],
+    [
+      -7,
+      3
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      19,
+      0
+    ],
+    [
+      23,
+      -1
+    ],
+    [
+      29,
+      -2
+    ],
+    [
+      34,
+      -3
+    ],
+    [
+      42,
+      -4
+    ],
+    [
+      48,
+      -2
+    ],
+    [
+      54,
+      1
+    ]
+  ],
+  "towns": [
+    {
+      "id": "pier",
+      "name": "Little Port",
+      "at": [
+        -33,
+        -2
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "orchard",
+      "name": "Tangerine Terraces",
+      "at": [
+        -12,
+        4
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "school",
+      "name": "Island Village",
+      "at": [
+        12,
+        2
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "name": "The ferry",
+      "town": "pier",
+      "at": [
+        -44,
+        -4
+      ]
+    },
+    {
+      "name": "The little port",
+      "town": "pier",
+      "at": [
+        -33,
+        -2
+      ]
+    },
+    {
+      "name": "The stone steps",
+      "town": "pier",
+      "at": [
+        -23,
+        3
+      ]
+    },
+    {
+      "name": "The tangerine terraces",
+      "town": "orchard",
+      "at": [
+        -12,
+        4
+      ]
+    },
+    {
+      "name": "The crossroads",
+      "town": "orchard",
+      "at": [
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "The island school",
+      "town": "orchard",
+      "at": [
+        9,
+        4
+      ]
+    },
+    {
+      "name": "The island shop",
+      "town": "school",
+      "at": [
+        19,
+        0
+      ]
+    },
+    {
+      "name": "The hilltop",
+      "town": "school",
+      "at": [
+        29,
+        -2
+      ]
+    },
+    {
+      "name": "The port at dusk",
+      "town": "school",
+      "at": [
+        42,
+        -4
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Summer Festival",
+    "next": "Summer Festival",
+    "at": [
+      53,
+      1
+    ]
+  },
+  "mood": {
+    "sky": "#76d4ff",
+    "fog": "#b4eaff",
+    "fogNear": 34,
+    "fogFar": 118,
+    "sun": "#fff4d2",
+    "sunIntensity": 2.05,
+    "hemiSky": "#d6f6ff",
+    "hemiGround": "#eac583",
+    "hemiIntensity": 1.19,
+    "exposure": 1.01,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "saturation": 1.11,
+    "bloom": 0.14,
+    "night": 0
+  },
+  "zones": [
+    {
+      "id": "pier",
+      "at": [
+        -39,
+        -3
+      ],
+      "r": 19,
+      "ground": [
+        "#f4dfac",
+        "#dfc694"
+      ],
+      "road": "#d5a367",
+      "bare": true,
+      "mood": {
+        "sky": "#76d4ff",
+        "fog": "#b4eaff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff4d2",
+        "sunIntensity": 2.05,
+        "hemiSky": "#d6f6ff",
+        "hemiGround": "#eac583",
+        "hemiIntensity": 1.19,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "orchard",
+      "at": [
+        -14,
+        3
+      ],
+      "r": 15,
+      "ground": [
+        "#92be5b",
+        "#95bd6c"
+      ],
+      "road": "#d5a367",
+      "bare": true,
+      "mood": {
+        "sky": "#76d4ff",
+        "fog": "#b4eaff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff4d2",
+        "sunIntensity": 2.05,
+        "hemiSky": "#d6f6ff",
+        "hemiGround": "#eac583",
+        "hemiIntensity": 1.19,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "school",
+      "at": [
+        9,
+        4
+      ],
+      "r": 13,
+      "ground": [
+        "#92be5b",
+        "#95bd6c"
+      ],
+      "road": "#d5a367",
+      "bare": true,
+      "mood": {
+        "sky": "#76d4ff",
+        "fog": "#b4eaff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff4d2",
+        "sunIntensity": 2.05,
+        "hemiSky": "#d6f6ff",
+        "hemiGround": "#eac583",
+        "hemiIntensity": 1.19,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "hill",
+      "at": [
+        28,
+        -2
+      ],
+      "r": 10,
+      "ground": [
+        "#92be5b",
+        "#95bd6c"
+      ],
+      "road": "#d5a367",
+      "bare": true,
+      "mood": {
+        "sky": "#76d4ff",
+        "fog": "#b4eaff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff4d2",
+        "sunIntensity": 2.05,
+        "hemiSky": "#d6f6ff",
+        "hemiGround": "#eac583",
+        "hemiIntensity": 1.19,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "dusk",
+      "at": [
+        46,
+        -4
+      ],
+      "r": 14,
+      "ground": [
+        "#f4dfac",
+        "#dfc694"
+      ],
+      "road": "#d5a367",
+      "bare": true,
+      "mood": {
+        "sky": "#ffceaa",
+        "fog": "#ffd1ad",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffbd78",
+        "sunIntensity": 1.72,
+        "hemiSky": "#ffe1ce",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1.07,
+          0.93,
+          0.86
+        ],
+        "saturation": 1.11,
+        "bloom": 0.24,
+        "night": 0
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    },
+    {
+      "at": [
+        -13,
+        2
+      ],
+      "h": 2.46,
+      "r": 16
+    },
+    {
+      "at": [
+        29,
+        -1
+      ],
+      "h": 2.18,
+      "r": 10
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -19,
+      40,
+      14
+    ],
+    "shadowSoft": 6,
+    "skyTop": "#308dec",
+    "env": [
+      "#4bbbee",
+      "#e8fcff",
+      "#7cbe6e"
+    ],
+    "land": {
+      "field": "#8eb76c",
+      "hills": [
+        "#538b66",
+        "#467956"
+      ],
+      "woods": [
+        "#287258",
+        "#4d8f63"
+      ],
+      "forest": "#426c61",
+      "rock": "#818c90"
+    },
+    "clouds": {
+      "n": 10,
+      "color": "#fbfeff",
+      "y": 44,
+      "glow": 0.24
+    },
+    "wind": 0.42,
+    "wet": 0,
+    "contrast": 1.02,
+    "vignette": 0.19,
+    "haze": 0.1,
+    "air": [
+      "birds"
+    ]
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

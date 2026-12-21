@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { btn } from "@/components/game/ui";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
-import { GATE_PARTS, GATE_PASS, GATE_TOTAL, type GatePart } from "@/lib/lesson/gate";
+import { GATE_BACKGROUND, GATE_PARTS, GATE_PASS, GATE_TOTAL, type GatePart } from "@/lib/lesson/gate";
 import { gateRuns, gateState, isGateRank, loadGate, wrongAnswers } from "@/lib/server/gate";
 import { GATE_LINES } from "@/lib/speech";
 import { finishGate } from "./actions";
@@ -22,6 +22,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
   if (!isGateRank(rank)) notFound();
   const s = await requireSession();
   const lines = GATE_LINES[rank];
+  const background = GATE_BACKGROUND[rank];
 
   if (run) {
     const runs = await gateRuns(s, rank);
@@ -30,7 +31,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     const wrong = await wrongAnswers(s, r.test_id as string | null, (r.wrong as number[]) ?? []);
     const score: Record<GatePart, number> = { words: r.words, grammar: r.grammar, reading: r.reading };
     return (
-      <TenguScene lines={r.passed ? lines.pass : lines.fail} action={r.passed ? "mie" : "shake"}>
+      <TenguScene background={background} lines={r.passed ? lines.pass : lines.fail} action={r.passed ? "mie" : "shake"}>
         <div className="rounded-3xl bg-white/90 p-4 text-left shadow-sm ring-1 ring-stone-900/[0.06]">
           <p className="text-center text-2xl font-black">{r.passed ? "You passed the Spring Gate!" : "Not this time"}</p>
           <p className="text-center font-bold text-stone-500">
@@ -105,7 +106,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
   }
   if (state === "review") {
     return (
-      <TenguScene lines={lines.fail} action="shake">
+      <TenguScene background={background} lines={lines.fail} action="shake">
         <p className="font-bold text-stone-600">Do one memory review, then the gate opens again.</p>
         <Link href="/practice/review" className={btn.green}>
           Review now
@@ -135,7 +136,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
 
   const passedBefore = (await gateRuns(s, rank)).some((r) => r.passed);
   return (
-    <TenguScene lines={lines.before}>
+    <TenguScene background={background} lines={lines.before}>
       <ul className="rounded-3xl bg-white/90 p-4 text-left font-bold text-stone-600 shadow-sm ring-1 ring-stone-900/[0.06]">
         <li>{GATE_TOTAL} questions: words, grammar, reading and listening</li>
         <li>No time limit (about 10–15 minutes). Sound on.</li>

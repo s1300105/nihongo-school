@@ -64,8 +64,8 @@
   "homework": [
     ["古い船を[明るいに]します。", "明るく", "明るいく", "We'll make the old boat bright.", "For い-adjectives, drop い and add く: 明るくします."],
     ["港を[きれいく]しましょう。", "きれいに", "きれいな", "Let's make the port clean.", "For な-adjectives, use に: きれいにします."],
-    ["船を[青い]塗りました。", "青く", "青に", "I painted the boat blue.", "To say how you paint it, use the く-form: 青く塗る."],
-    ["[はっきりに]話してください。", "はっきり", "はっきりと", "Please speak clearly.", "はっきり goes straight before the verb."]
+    ["船を[青い]塗りました。", "青く", "青いく", "I painted the boat blue.", "To say how you paint it, use the く-form: 青く塗る."],
+    ["[はっきりに]話してください。", "はっきり", "はっきりを", "Please speak clearly.", "はっきり goes straight before the verb."]
   ],
   "translate": [
     ["This port has a long history.", "この港には長い[文化]があります。", "歴史", "歴史な", "The teacher wrote “history”, so it is 歴史; 文化 is culture."],
@@ -93,7 +93,7 @@
       ["ningyo", "もしもし、人魚だよ。海から船が見えるよ。", "Hello, it's Ningyo. I can see the boat from the sea."],
       ["you", "もしもし、人魚さん。はっきり見えますか。", "Answer, and ask if it's clear to see.", ["はっきり見えますか。"], ["もしもし。はっきり聞こえますか。", "もしもし。はっきり見えましたか。"]],
       ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's tangerine-colored, so I can see it well."],
-      ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["明日、出発します。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
+      ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["よかったです。明日、出発します。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
       ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
       ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["ningyo", "約束だよ。おやすみなさい。", "It's a promise. Good night."]

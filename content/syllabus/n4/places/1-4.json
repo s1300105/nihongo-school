@@ -63,6 +63,7 @@
     ["友達に地図をかいてあげました。", "I drew my friend a map."]
   ],
   "dialogue": [
+    ["ittan", "港で船に箱を一つ届けました。あとはこの荷物だけです。", "I dropped off a box at the ship in the harbour. This package is the only one left."],
     ["ittan", "この荷物は重いです…。", "This package is heavy…"],
     ["you", "手伝いましょうか。", "Shall I help?"],
     ["ittan", "ありがとう！一緒に運びましょう。", "Thanks! Let's carry it together."],
@@ -110,7 +111,7 @@
       ["tanuki", "一つ二百円です。", "It's 200 yen a package."],
       ["you", "荷物は一つです。二百円ですね。", "Say there's one package, so it's 200 yen.", ["一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]],
       ["tanuki", "でも、友達ですから、百円でいいですよ。", "But we're friends, so 100 yen is fine."],
-      ["you", "ありがとうございます。", "Thank Tanuki politely.", ["ありがとう、たぬきさん。"], ["いただきます。", "ごめんなさい。"]],
+      ["you", "ありがとうございます。", "Thank Tanuki politely.", ["ありがとうございます、たぬきさん。"], ["いただきます。", "ごめんなさい。"]],
       ["tanuki", "じゃ、急ぎましょう！", "Right, let's hurry!"]
     ]
   }

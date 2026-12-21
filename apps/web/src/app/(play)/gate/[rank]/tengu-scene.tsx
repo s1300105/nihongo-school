@@ -9,14 +9,17 @@ import type { YokaiAction } from "@/lib/mascot";
 
 /**
  * The tengu at his gate, saying a few lines one at a time (read aloud, with the English under each). After the last
- * line, what comes next (the buttons) shows. On the summit of Tengu's Pass, under the great red torii.
+ * line, what comes next (the buttons) shows. Under the great red torii of the rank's gate (spring for N5, summer for N4).
  */
 export function TenguScene({
   lines,
   action = "idle",
+  background,
   children,
 }: {
   lines: readonly (readonly [string, string])[];
+  /** the still of the gate (GATE_BACKGROUND) */
+  background: string;
   action?: YokaiAction;
   children: React.ReactNode;
 }) {
@@ -35,7 +38,7 @@ export function TenguScene({
       {/* the great red torii on the summit, over the sea of clouds (the town map's own torii; the clouds below hold the tengu and his words) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
       <img
-        src="/scenes/pass-gate.jpg"
+        src={background}
         alt=""
         aria-hidden
         decoding="async"

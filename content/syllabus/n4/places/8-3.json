@@ -80,6 +80,7 @@
     ]},
     {"title": "Baku's research", "lines": [
       ["獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
+      ["獏さんは夢を食べすぎて、眠れませんでした。", "Baku ate too many dreams and couldn't sleep."],
       ["でも、「夢を[食べすぎればよかった]」と言いました。", "食べすぎなければよかった", "食べすぎないよかった", "But Baku said, “I wish I hadn't eaten so many dreams.”", "For “I wish I hadn't”, use なければよかった."],
       ["今夜は、旅行の話をするいい機会です。", "Tonight is a good chance to talk about our trip."]
     ]}

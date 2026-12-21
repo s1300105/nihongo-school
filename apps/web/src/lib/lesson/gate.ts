@@ -23,6 +23,12 @@ export const GATE_PARTS: Record<GatePart, { count: number; title: string }> = {
   grammar: { count: 10, title: "Grammar" },
   reading: { count: 10, title: "Reading & listening" },
 };
+/**
+ * The still behind the tengu at each rank's gate (top-aligned, object-cover): N5's spring gate on Tengu's Pass, N4's
+ * summer gate on the dream pass (tools/world/summer_gate.py). N4's gate opens when N4 does (docs/計画.md, app-9).
+ */
+export const GATE_BACKGROUND = { n5: "/scenes/pass-gate.jpg", n4: "/world/summer-gate.jpg" } as const;
+
 export const GATE_TOTAL = 30;
 export const GATE_PASS = 24;
 /** Places in a town (a town's places are seq 1–9, 10–18, …). */

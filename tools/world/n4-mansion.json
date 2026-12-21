@@ -1,0 +1,545 @@
+{
+  "region": "n4",
+  "town": "mansion",
+  "title": {
+    "name": "Old Mansion Lane",
+    "number": 3,
+    "of": 8
+  },
+  "dress": "mansion_town",
+  "size": [
+    120,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -60,
+      1
+    ],
+    [
+      60,
+      0
+    ],
+    [
+      -60,
+      -19
+    ],
+    [
+      60,
+      -20
+    ]
+  ],
+  "river_w": 3,
+  "river": [
+    [
+      -68,
+      -19
+    ],
+    [
+      -39,
+      -17
+    ],
+    [
+      -16,
+      -21
+    ],
+    [
+      7,
+      -14
+    ],
+    [
+      22,
+      -16
+    ],
+    [
+      45,
+      -22
+    ],
+    [
+      68,
+      -20
+    ]
+  ],
+  "road": [
+    [
+      -53,
+      1
+    ],
+    [
+      -44,
+      0
+    ],
+    [
+      -39,
+      1
+    ],
+    [
+      -33,
+      3
+    ],
+    [
+      -27,
+      3
+    ],
+    [
+      -23,
+      1
+    ],
+    [
+      -18,
+      -2
+    ],
+    [
+      -12,
+      -3
+    ],
+    [
+      -6,
+      -2
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      19,
+      -2
+    ],
+    [
+      24,
+      -3
+    ],
+    [
+      30,
+      -2
+    ],
+    [
+      35,
+      1
+    ],
+    [
+      41,
+      3
+    ],
+    [
+      47,
+      3
+    ],
+    [
+      54,
+      0
+    ]
+  ],
+  "towns": [
+    {
+      "id": "lane",
+      "name": "Stone Lane",
+      "at": [
+        -33,
+        3
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "villa",
+      "name": "The Mansion",
+      "at": [
+        -2,
+        1
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "garden",
+      "name": "Garden Wing",
+      "at": [
+        29,
+        -2
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "name": "The wet stone lane",
+      "town": "lane",
+      "at": [
+        -44,
+        0
+      ]
+    },
+    {
+      "name": "The mansion gate",
+      "town": "lane",
+      "at": [
+        -33,
+        3
+      ]
+    },
+    {
+      "name": "The storehouse",
+      "town": "lane",
+      "at": [
+        -23,
+        1
+      ]
+    },
+    {
+      "name": "The tatami room",
+      "town": "villa",
+      "at": [
+        -12,
+        -3
+      ]
+    },
+    {
+      "name": "The veranda",
+      "town": "villa",
+      "at": [
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "The garden",
+      "town": "villa",
+      "at": [
+        9,
+        3
+      ]
+    },
+    {
+      "name": "The family room",
+      "town": "garden",
+      "at": [
+        19,
+        -2
+      ]
+    },
+    {
+      "name": "The mosquito net",
+      "town": "garden",
+      "at": [
+        30,
+        -2
+      ]
+    },
+    {
+      "name": "The mansion at night",
+      "town": "garden",
+      "at": [
+        41,
+        3
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Lighthouse Cape",
+    "next": "Lighthouse Cape",
+    "at": [
+      53,
+      0
+    ]
+  },
+  "mood": {
+    "sky": "#efb29e",
+    "fog": "#e1b3b2",
+    "fogNear": 34,
+    "fogFar": 118,
+    "sun": "#ffcb94",
+    "sunIntensity": 1.75,
+    "hemiSky": "#e5d9ff",
+    "hemiGround": "#ac8174",
+    "hemiIntensity": 1.29,
+    "exposure": 1.07,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "saturation": 1.11,
+    "bloom": 0.32,
+    "night": 0.14
+  },
+  "zones": [
+    {
+      "id": "lane",
+      "at": [
+        -38,
+        2
+      ],
+      "r": 21,
+      "ground": [
+        "#aba993",
+        "#9c987d"
+      ],
+      "road": "#65616a",
+      "bare": true,
+      "mood": {
+        "sky": "#efb29e",
+        "fog": "#e1b3b2",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffcb94",
+        "sunIntensity": 1.75,
+        "hemiSky": "#e5d9ff",
+        "hemiGround": "#ac8174",
+        "hemiIntensity": 1.29,
+        "exposure": 1.07,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.32,
+        "night": 0.14
+      }
+    },
+    {
+      "id": "villa",
+      "at": [
+        -10,
+        -2
+      ],
+      "r": 16,
+      "ground": [
+        "#aba993",
+        "#9c987d"
+      ],
+      "road": "#65616a",
+      "bare": true,
+      "mood": {
+        "sky": "#efb29e",
+        "fog": "#e1b3b2",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffcb94",
+        "sunIntensity": 1.75,
+        "hemiSky": "#e5d9ff",
+        "hemiGround": "#ac8174",
+        "hemiIntensity": 1.29,
+        "exposure": 1.07,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.32,
+        "night": 0.14
+      }
+    },
+    {
+      "id": "garden",
+      "at": [
+        10,
+        3
+      ],
+      "r": 10,
+      "ground": [
+        "#71914e",
+        "#87a166"
+      ],
+      "road": "#65616a",
+      "bare": true,
+      "mood": {
+        "sky": "#efb29e",
+        "fog": "#e1b3b2",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffcb94",
+        "sunIntensity": 1.75,
+        "hemiSky": "#e5d9ff",
+        "hemiGround": "#ac8174",
+        "hemiIntensity": 1.29,
+        "exposure": 1.07,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.32,
+        "night": 0.14
+      }
+    },
+    {
+      "id": "wing",
+      "at": [
+        26,
+        -2
+      ],
+      "r": 11,
+      "ground": [
+        "#aba993",
+        "#9c987d"
+      ],
+      "road": "#65616a",
+      "bare": true,
+      "mood": {
+        "sky": "#efb29e",
+        "fog": "#e1b3b2",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffac72",
+        "sunIntensity": 1.36,
+        "hemiSky": "#c5b5de",
+        "hemiGround": "#ac8174",
+        "hemiIntensity": 1.29,
+        "exposure": 1.07,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.32,
+        "night": 0.36
+      }
+    },
+    {
+      "id": "night",
+      "at": [
+        46,
+        3
+      ],
+      "r": 15,
+      "ground": [
+        "#aba993",
+        "#9c987d"
+      ],
+      "road": "#65616a",
+      "bare": true,
+      "mood": {
+        "sky": "#56609a",
+        "fog": "#5e6596",
+        "fogNear": 48,
+        "fogFar": 158,
+        "sun": "#ff9c6a",
+        "sunIntensity": 1.05,
+        "hemiSky": "#8890c8",
+        "hemiGround": "#4a3e44",
+        "hemiIntensity": 0.95,
+        "exposure": 1.16,
+        "tint": [
+          1.03,
+          0.96,
+          1.04
+        ],
+        "saturation": 1.18,
+        "bloom": 0.62,
+        "night": 0.55
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -26,
+      25,
+      14
+    ],
+    "shadowSoft": 5,
+    "skyTop": "#7777ad",
+    "env": [
+      "#3a4486",
+      "#e48a6a",
+      "#2e2a2a"
+    ],
+    "land": {
+      "field": "#3d5a3e",
+      "hills": [
+        "#3a5236",
+        "#33492f"
+      ],
+      "woods": [
+        "#2a4430",
+        "#2f4a32"
+      ],
+      "forest": "#2e3e50",
+      "rock": "#5a6078",
+      "snow": "#c8c0d8"
+    },
+    "clouds": {
+      "n": 18,
+      "color": "#e8a08a",
+      "y": 60,
+      "glow": 0.5
+    },
+    "tint": {
+      "ground": [
+        0.95,
+        0.92,
+        0.96
+      ],
+      "grass": [
+        0.86,
+        0.88,
+        1.0
+      ],
+      "foliage": [
+        0.86,
+        0.88,
+        1.0
+      ]
+    },
+    "wind": 0.5,
+    "wet": 0.48,
+    "contrast": 1.04,
+    "vignette": 0.23,
+    "haze": 0.26,
+    "air": [
+      "motes"
+    ]
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

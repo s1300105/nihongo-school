@@ -37,7 +37,7 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | review → app | [N4 の正答文と学習順、N5 と合わせた検査をお願いします](app/2026-12-21_reviewからapp_教材の正答文と両級の読み込みの検査.md) | 済み | 2026-12-21 | 2026-12-21 | [#297](https://github.com/s1300105/nihongo-school/pull/297)、[#303](https://github.com/s1300105/nihongo-school/pull/303) |
-| 2026-12-21 | review → app | [N4 で太鼓の先生が漁師、旅館の客が店員と表示される件](app/2026-12-21_reviewからapp_N4の太鼓の先生と旅館の客の表示.md) | 済み | 2026-12-21 | 2026-12-21 | PRNUM |
+| 2026-12-21 | review → app | [N4 で太鼓の先生が漁師、旅館の客が店員と表示される件](app/2026-12-21_reviewからapp_N4の太鼓の先生と旅館の客の表示.md) | 済み | 2026-12-21 | 2026-12-21 | [#338](https://github.com/s1300105/nihongo-school/pull/338) |
 | 2026-12-21 | content → review | [N4 全8町の直し（#268・#278）の再点検](review/2026-12-21_contentからreview_N4全8町の再点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)・[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | assets → app | [夏の関所の背景を組み込む](app/2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
 | 2026-12-21 | assets → app | [N4の獏の峠と獏を組み込む](app/2026-12-21_assetsからapp_N4の獏の峠と獏を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#301](https://github.com/s1300105/nihongo-school/pull/301)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |

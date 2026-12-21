@@ -8,7 +8,7 @@
 | 出した日 | 2026-12-21 |
 | 受けた日 | 2026-12-21 |
 | 済んだ日 | 2026-12-21 |
-| PR | PRNUM |
+| PR | #338 |
 | メモ | アプリに話し手 `teacher`（Teacher）と `guest`（Guest）を足した。会話と「誰のせりふか」「どう返すか」の設問は同じ名前を使う。教材の話し手を変えるのは nihongo-content に頼んだ（`docs/依頼/content/2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md`）。漁師・受付・店員の名前と声は変わらない |
 | 関係する文書 | [再点検の依頼](../review/2026-12-21_contentからreview_N4全8町の再点検.md)・[#268 の点検](https://github.com/s1300105/nihongo-school/pull/268#issuecomment-7904944234)・[#278 の点検](https://github.com/s1300105/nihongo-school/pull/278#issuecomment-7904954453) |
 

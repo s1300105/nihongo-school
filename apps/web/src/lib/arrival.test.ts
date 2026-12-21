@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { N5_TOWNS } from "@/lib/journey";
-import { ARRIVAL_LINES } from "@/lib/speech";
+import { readFileSync } from "node:fs";
+import { N4_TOWNS, N5_TOWNS } from "@/lib/journey";
+import { ARRIVAL_LINES, ARRIVAL_LINES_N4 } from "@/lib/speech";
 import { offlineTagger } from "@/lib/syllabus/offline";
 
 describe("what a town's host says on arriving", () => {
@@ -18,6 +19,28 @@ describe("what a town's host says on arriving", () => {
         expect(en.length).toBeGreaterThan(0);
         for (const p of (await tag(ja, first)).problems) problems.push(`town ${n} ${ja}: ${JSON.stringify(p)}`);
       }
+    }
+    expect(problems).toEqual([]);
+  }, 120000);
+});
+
+describe("what an N4 town's guest says on arriving", () => {
+  it("is said by the town's guest, in every town (the first too: the region begins there)", () => {
+    for (const t of N4_TOWNS) expect(ARRIVAL_LINES_N4[t.number]?.who).toBe(t.host);
+  });
+
+  it("is nihongo-content's lines (content/syllabus/n4/scenes.json)", () => {
+    const file = new URL("../../../../content/syllabus/n4/scenes.json", import.meta.url);
+    const { arrival } = JSON.parse(readFileSync(file, "utf8")) as { arrival: Record<string, { who: string; lines: [string, string][] }> };
+    expect(Object.fromEntries(Object.entries(ARRIVAL_LINES_N4).map(([n, a]) => [n, { who: a.who, lines: a.lines }]))).toEqual(arrival);
+  });
+
+  it("uses only what is learned before the town's first place", async () => {
+    const { tag, places } = await offlineTagger("n4");
+    const problems: string[] = [];
+    for (const [n, { lines }] of Object.entries(ARRIVAL_LINES_N4)) {
+      const first = Math.min(...places.filter((p) => p.town === Number(n)).map((p) => p.seq));
+      for (const [ja] of lines) for (const p of (await tag(ja, first)).problems) problems.push(`town ${n} ${ja}: ${JSON.stringify(p)}`);
     }
     expect(problems).toEqual([]);
   }, 120000);

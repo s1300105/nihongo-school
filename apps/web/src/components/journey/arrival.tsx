@@ -2,17 +2,17 @@
 
 import { ArrowRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Mascot } from "@/components/mascot";
+import { Mascot, type MascotProps } from "@/components/mascot";
 import { speak, stopSpeaking } from "@/components/play/sound";
-import { ARRIVAL_LINES, voiceOfCaller } from "@/lib/speech";
+import { ARRIVALS, voiceOfCaller } from "@/lib/speech";
 
 /**
  * On first coming into a town (after the trip and the walk in): the town's host says a word or two of welcome, one
  * line at a time, read aloud with the English under it (docs/ゲームと学び方.md, 町に着いたとき). Over the bottom of
  * the map, where the lesson card shows once it is closed.
  */
-export function ArrivalGreeting({ town, onDone }: { town: number; onDone: () => void }) {
-  const said = ARRIVAL_LINES[town];
+export function ArrivalGreeting({ rank = "n5", town, onDone }: { rank?: "n5" | "n4"; town: number; onDone: () => void }) {
+  const said = ARRIVALS[rank][town];
   const [at, setAt] = useState(0);
   const line = said?.lines[Math.min(at, said.lines.length - 1)];
   const voice = voiceOfCaller(said?.who ?? "kappa");
@@ -33,7 +33,7 @@ export function ArrivalGreeting({ town, onDone }: { town: number; onDone: () => 
       className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-end gap-2 rounded-[1.75rem] bg-white/85 p-2.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
     >
       <div className="-mt-10 shrink-0">
-        <Mascot character={said.who} action={at === 0 ? "wave" : "idle"} once={at === 0} size={84} />
+        <Mascot {...({ character: said.who, action: at === 0 ? "wave" : "idle" } as MascotProps)} once={at === 0} size={84} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2 py-1">
         <button type="button" onClick={() => speak(line[0], false, voice)} className="flex items-start gap-2 text-left" aria-label={`Hear it again: ${line[1]}`}>

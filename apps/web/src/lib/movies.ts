@@ -27,7 +27,8 @@ const trip = (dir: string, town: number): Movie => ({
 /** By rank, then by the town arrived at: TOWN_MOVIES.n4[2] is the trip from N4's town 1 into its town 2. A town with no clip has no entry. */
 export const TOWN_MOVIES: Record<BuiltRank, Partial<Record<number, Movie>>> = {
   n5: Object.fromEntries([2, 3, 4, 5, 6, 7, 8].map((n) => [n, trip(MOVIE_DIRS.n5, n)])),
-  n4: Object.fromEntries([2, 3, 4, 5, 6, 7, 8].map((n) => [n, trip(MOVIE_DIRS.n4, n)])),
+  // (N4's town 1: from the Spring Gate on N5's last pass down to the summer harbor)
+  n4: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, trip(MOVIE_DIRS.n4, n)])),
 };
 
 /** The clip for a screen of this size: the tall one on a screen taller than wide, where there is one. */

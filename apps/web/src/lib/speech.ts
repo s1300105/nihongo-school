@@ -4,6 +4,8 @@
  * is none. apps/web/scripts/speech.ts makes the files with the same names.
  */
 
+import type { CharacterId } from "@/lib/mascot";
+
 /** The voices: who reads what. */
 export const VOICES = {
   nanami: "ja-JP-NanamiNeural", // words, sentences, your lines
@@ -78,7 +80,8 @@ export const GATE_LINES = {
 /** What a town's host says when the student first comes into the town (docs/ゲームと学び方.md, 町に着いたとき), by town
  * number (N5; the first town has none: the journey starts there). Only words and forms learned before the town's
  * first place, and です・ます (docs/世界観.md: the plain style comes at 8-8). Checked in lib/journey.test.ts. */
-export const ARRIVAL_LINES: Record<number, { who: "kappa" | "tanuki" | "kitsune" | "chochin" | "tengu"; lines: readonly (readonly [string, string])[] }> = {
+export type Arrival = { who: CharacterId; lines: readonly (readonly [string, string])[] };
+export const ARRIVAL_LINES: Record<number, Arrival> = {
   2: { who: "tanuki", lines: [["ようこそ。", "Welcome!"], ["こんにちは。わたしはたぬきです。", "Hello. I'm Tanuki."]] },
   3: { who: "kitsune", lines: [["こんにちは。ようこそ。", "Hello, and welcome."], ["ここは神社の町です。", "This is the shrine town."]] },
   4: { who: "kitsune", lines: [["おはようございます。", "Good morning."], ["ここはお茶の村です。", "This is the tea village."]] },
@@ -87,6 +90,23 @@ export const ARRIVAL_LINES: Record<number, { who: "kappa" | "tanuki" | "kitsune"
   7: { who: "tanuki", lines: [["ここは温泉の町です。", "This is the hot spring town."], ["ゆっくり休んでください。", "Take your time and rest."]] },
   8: { who: "tengu", lines: [["よく来ましたね。", "So, you have come."], ["わたしは天狗です。", "I'm Tengu."], ["上に門があります。", "The gate is up at the top."]] },
 };
+
+/** What an N4 town's guest says when the student first comes into the town (the first town too: the region begins
+ * there, past the Spring Gate). From content/syllabus/n4/scenes.json (nihongo-content; kept the same in
+ * lib/arrival.test.ts). */
+export const ARRIVAL_LINES_N4: Record<number, Arrival> = {
+  1: { who: "ittan", lines: [["ようこそ。ここは海の町です。", "Welcome. This is a town by the sea."]] },
+  2: { who: "karakasa", lines: [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold tea?"]] },
+  3: { who: "zashiki", lines: [["…こんばんは。", "…Good evening."], ["ここは、古い家が多い町です。", "This town has many old houses."]] },
+  4: { who: "amabie", lines: [["こんにちは。", "Hello."], ["今日は、空が暗いですね…。", "The sky is dark today, isn't it…"]] },
+  5: { who: "ningyo", lines: [["ようこそ！ここは、みかんがおいしい所ですよ。", "Welcome! The mandarins here are delicious."], ["わたしは、海に住んでいます。", "I live in the sea."]] },
+  6: { who: "oni", lines: [["今夜は祭りだよ！", "There's a festival tonight!"], ["僕が太鼓を打つ。でも、ちょっと心配。", "I'm playing the drum. But I'm a little worried."]] },
+  7: { who: "nekomata", lines: [["こんばんは。猫又です。", "Good evening. I'm Nekomata."], ["どうぞ、ゆっくり休んでくださいね。", "Please take your time and rest."]] },
+  8: { who: "baku", lines: [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some tea?"]] },
+};
+
+/** Each rank's welcomes, by town number. */
+export const ARRIVALS: Record<"n5" | "n4", Record<number, Arrival>> = { n5: ARRIVAL_LINES, n4: ARRIVAL_LINES_N4 };
 
 // Two 32-bit FNV-1a hashes side by side: short, stable, the same in the browser and in Node.
 function fnv(s: string, seed: number) {
@@ -167,7 +187,7 @@ export function speechLines(
   }
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
   for (const gate of Object.values(GATE_LINES)) for (const list of Object.values(gate)) for (const [ja] of list) add(ja, voiceOfCaller("tengu"));
-  for (const town of Object.values(ARRIVAL_LINES)) for (const [ja] of town.lines) add(ja, voiceOfCaller(town.who));
+  for (const rank of Object.values(ARRIVALS)) for (const town of Object.values(rank)) for (const [ja] of town.lines) add(ja, voiceOfCaller(town.who));
   return [...out.values()];
 }
 

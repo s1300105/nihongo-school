@@ -27,7 +27,7 @@ nihongo-app（Claude Code。開発・取りまとめ）に頼みたいことを�
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
-| 2026-12-21 | assets | [夏の関所の背景を組み込む](2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、PRNUM |
+| 2026-12-21 | assets | [夏の関所の背景を組み込む](2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
 | 2026-12-20 | assets | [N4の港の倉庫街と一反木綿を組み込む](2026-12-20_assetsからapp_N4の港の倉庫街と一反木綿を組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#272](https://github.com/s1300105/nihongo-school/pull/272)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-20 | assets | [N4の浜の茶屋と唐傘おばけを組み込む](2026-12-20_assetsからapp_N4の浜の茶屋と唐傘おばけを組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#305](https://github.com/s1300105/nihongo-school/pull/305)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-19 | review | [関所の回答をサーバーで採点し、直後の復習で誤答を優先する](2026-12-19_reviewからapp_関所の採点と復習順.md) | 済み | 2026-12-19 | 2026-12-19 | [#190](https://github.com/s1300105/nihongo-school/pull/190) |

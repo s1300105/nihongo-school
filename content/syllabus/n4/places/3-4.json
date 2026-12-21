@@ -1,0 +1,101 @@
+{
+  "words": {
+    "畳": ["tatami (straw floor mat)", "この部屋は畳です。", "This room has a tatami floor."],
+    "押し入れ": ["closet (Japanese style)", "押し入れは大きいです。", "The closet is big."],
+    "布団": ["futon; bedding", "布団で寝ます。", "I sleep on a futon."],
+    "棚": ["shelf", "棚に本があります。", "There are books on the shelf."],
+    "引き出し": ["drawer", "引き出しを開けました。", "I opened the drawer."],
+    "飾る": ["to decorate; to display", "花を飾りました。", "I put flowers out."],
+    "人形": ["doll", "かわいい人形ですね。", "What a cute doll."],
+    "間": ["between; space", "家と家の間に道があります。", "There's a road between the houses."],
+    "暖房": ["heating", "冬は暖房をつけます。", "In winter I turn on the heating."],
+    "冷房": ["air conditioning", "冷房はありません。", "There's no air conditioning."]
+  },
+  "grammar": {
+    "G126": {
+      "explain": "Verb て-form + あります: something has been done on purpose and stays that way. 人形が飾ってあります “the dolls have been put on display”. The thing takes が. Use it with verbs someone does to something: 飾る, 入れる, 開ける, 書く, 置く.",
+      "examples": [["棚に人形が飾ってあります。", "Dolls have been set out on the shelf."], ["押し入れに布団が入れてあります。", "The futons have been put in the closet."]]
+    }
+  },
+  "sentences": [
+    ["この部屋は畳です。", "This room has a tatami floor."],
+    ["畳の上で寝ます。", "I sleep on the tatami."],
+    ["畳の部屋は涼しいです。", "Tatami rooms are cool."],
+    ["新しい畳はいいにおいです。", "New tatami smells nice."],
+    ["押し入れは大きいです。", "The closet is big."],
+    ["押し入れを開けてください。", "Please open the closet."],
+    ["かっぱさんは押し入れに入りました。", "Kappa got into the closet."],
+    ["押し入れの中は暗いです。", "It's dark inside the closet."],
+    ["布団で寝ます。", "I sleep on a futon."],
+    ["布団を外に出しました。", "I put the futon outside."],
+    ["この布団は柔らかいです。", "This futon is soft."],
+    ["夏の布団は薄いです。", "Summer futons are thin."],
+    ["棚に本があります。", "There are books on the shelf."],
+    ["棚の上に箱があります。", "There's a box on top of the shelf."],
+    ["棚を片付けました。", "I tidied the shelf."],
+    ["棚の人形はきれいです。", "The dolls on the shelf are pretty."],
+    ["引き出しを開けました。", "I opened the drawer."],
+    ["引き出しの中にペンがあります。", "There's a pen in the drawer."],
+    ["引き出しを閉めてください。", "Please close the drawer."],
+    ["花を飾りました。", "I put flowers out."],
+    ["部屋に写真を飾ります。", "I'll put photos up in the room."],
+    ["門に花を飾りましょう。", "Let's decorate the gate with flowers."],
+    ["かわいい人形ですね。", "What a cute doll."],
+    ["古い人形が三つあります。", "There are three old dolls."],
+    ["この人形は赤い服を着ています。", "This doll is wearing red clothes."],
+    ["人形と人形の間に花があります。", "There are flowers between the dolls."],
+    ["家と家の間に道があります。", "There's a road between the houses."],
+    ["棚と押し入れの間にいすがあります。", "There's a chair between the shelf and the closet."],
+    ["二つの部屋の間は狭いです。", "The space between the two rooms is narrow."],
+    ["冬は暖房をつけます。", "In winter I turn on the heating."],
+    ["この家に暖房はありません。", "This house has no heating."],
+    ["冷房はありません。", "There's no air conditioning."],
+    ["夏は冷房がほしいです。", "In summer I want air conditioning."],
+    ["棚に人形が飾ってあります。", "Dolls have been set out on the shelf."],
+    ["押し入れに布団が入れてあります。", "The futons have been put in the closet."],
+    ["引き出しに写真が入れてあります。", "A photo has been put in the drawer."],
+    ["窓が開けてあります。", "The window has been left open."],
+    ["紙に名前が書いてあります。", "A name is written on the paper."],
+    ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],
+    ["夏は冷房をつけます。", "In summer I turn on the air conditioning."]
+  ],
+  "dialogue": [
+    ["zashiki", "ここが私の部屋だよ。", "This is my room."],
+    ["you", "畳の部屋ですね。棚に人形が飾ってありますね。", "A tatami room. Dolls have been set out on the shelf."],
+    ["zashiki", "うん。家族が飾ったんだよ。", "Yeah. My family put them there."],
+    ["kappa", "押し入れに布団が入れてあるね。", "The futons have been put away in the closet."],
+    ["zashiki", "それから、引き出しに写真が入れてあるよ。", "And there's a photo put away in the drawer."],
+    ["you", "見てもいいですか。", "May I look?"],
+    ["zashiki", "うん、いいよ。", "Sure."]
+  ],
+  "questions": [
+    ["What is on the shelf?", "Dolls", "Futons", "Books"],
+    ["Where are the futons?", "In the closet", "On the tatami", "Outside"],
+    ["What is in the drawer?", "A photo", "A doll", "A pen"]
+  ],
+  "homework": [
+    ["棚に人形が[飾ります]。", "飾ってあります", "飾ってます", "Dolls have been set out on the shelf.", "For something done and left that way, use the て-form + あります: 飾ってあります."],
+    ["押し入れ[を]布団が入れてあります。", "に", "で", "The futons have been put in the closet.", "The place where the thing is takes に: 押し入れに."],
+    ["引き出し[が]開けました。", "を", "に", "I opened the drawer.", "開ける is done to something, so it takes を."],
+    ["家と家の[間で]道があります。", "間に", "間の", "There's a road between the houses.", "Where something is takes に: 間にあります."]
+  ],
+  "translate": [
+    ["I sleep on a futon.", "[畳]で寝ます。", "布団", "布団に", "The teacher wrote “futon”, so it is 布団; 畳 is the straw floor mat."],
+    ["There are books on the shelf.", "[押し入れ]に本があります。", "棚", "棚な", "The teacher wrote “shelf”, so it is 棚; 押し入れ is the closet."],
+    ["I put flowers out.", "花を[捨てました]。", "飾りました", "飾るました", "The teacher wrote “put out” (to show), so it is 飾りました; 捨てました is threw away."],
+    ["What a cute doll.", "かわいい[布団]ですね。", "人形", "人形な", "The teacher wrote “doll”, so it is 人形."]
+  ],
+  "essay": [
+    {"title": "Warashi's room", "lines": [
+      ["ワラシさんの部屋は畳の部屋です。", "Warashi's room is a tatami room."],
+      ["棚に古い人形が飾って[います]。", "あります", "あるます", "Old dolls have been set out on the shelf.", "Someone put the dolls there and they stay, so it is 飾ってあります."],
+      ["押し入れに布団が入れてあります。", "The futons have been put in the closet."],
+      ["夏ですが、冷房はありません。", "It's summer, but there's no air conditioning."]
+    ]},
+    {"title": "The drawer", "lines": [
+      ["机の引き出しを開けました。", "I opened the desk drawer."],
+      ["引き出しに[人形]が入れてありました。", "写真", "写真な", "A photo had been put in the drawer.", "Warashi said a photo was in the drawer; the dolls were on the shelf."],
+      ["家族の写真でした。", "It was a photo of the family."]
+    ]}
+  ]
+}

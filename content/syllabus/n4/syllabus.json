@@ -1450,15 +1450,6 @@
     },
     {
      "kind": "word",
-     "code": "V1094",
-     "label": "泳ぎ方",
-     "reading": "およぎかた",
-     "tier": "use",
-     "meaning": "way of swimming",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V1009",
      "label": "浅い",
      "reading": "あさい",
@@ -4052,6 +4043,15 @@
      "reading": "おくじょう",
      "tier": "use",
      "meaning": "rooftop",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1094",
+     "label": "泳ぎ方",
+     "reading": "およぎかた",
+     "tier": "use",
+     "meaning": "way of swimming",
      "pos": "noun"
     },
     {
@@ -6854,5 +6854,17 @@
    ]
   }
  ],
- "exceptions": []
+ "exceptions": [
+  "いったん",
+  "カサ",
+  "ワラシ",
+  "アマビエ",
+  "人魚",
+  "鬼",
+  "猫又",
+  "獏",
+  "茶屋",
+  "灯台",
+  "太鼓"
+ ]
 }

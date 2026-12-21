@@ -1,0 +1,119 @@
+{
+  "words": {
+    "冷える": ["to get cold; to cool down", "夜は冷えます。", "It gets cold at night."],
+    "湯": ["hot water", "湯を飲みます。", "I'll drink hot water."],
+    "沸かす": ["to boil (water)", "湯を沸かします。", "I'll boil some water."],
+    "沸く": ["to boil (water boils)", "湯が沸きました。", "The water has boiled."],
+    "空く": ["to become empty; to be free", "おなかが空きました。", "I'm hungry."],
+    "植える": ["to plant", "庭に木を植えました。", "I planted a tree in the garden."],
+    "育てる": ["to raise; to grow (plants)", "花を育てます。", "I grow flowers."],
+    "止める": ["to stop (something); to turn off", "水を止めてください。", "Please turn off the water."],
+    "始める": ["to start (something)", "仕事を始めます。", "I'll start work."],
+    "水道": ["water supply; tap", "水道の水を飲みます。", "I drink tap water."],
+    "ガス": ["gas", "ガスで湯を沸かします。", "I boil water with gas."]
+  },
+  "grammar": {
+    "G107": {
+      "explain": "Plain form + とき: “when …”. Nouns take の: 子どものとき. い-adjectives and な-adjectives (with な) go straight before it: 暑いとき, 暇なとき. The とき part tells the time of the main part: 暑いとき、庭に水をかけます.",
+      "examples": [["暑いとき、庭に水をかけます。", "When it's hot, we put water on the garden."], ["子どものとき、この庭でよく遊びました。", "When I was a child, I often played in this garden."]]
+    }
+  },
+  "sentences": [
+    ["夜は冷えます。", "It gets cold at night."],
+    ["水が冷えました。", "The water is cold now."],
+    ["手が冷えました。", "My hands got cold."],
+    ["夕方は少し冷えますね。", "It gets a little cool in the evening."],
+    ["湯を飲みます。", "I'll drink hot water."],
+    ["湯で手を洗います。", "I'll wash my hands with hot water."],
+    ["湯がありません。", "There's no hot water."],
+    ["熱い湯に入ります。", "I'll get into hot water."],
+    ["湯を沸かします。", "I'll boil some water."],
+    ["お茶を飲みますから、湯を沸かしましょう。", "We're having tea, so let's boil water."],
+    ["台所で湯を沸かしました。", "I boiled water in the kitchen."],
+    ["湯が沸きました。", "The water has boiled."],
+    ["湯はもう沸きましたか。", "Has the water boiled yet?"],
+    ["湯がまだ沸きません。", "The water isn't boiling yet."],
+    ["おなかが空きました。", "I'm hungry."],
+    ["電車が空いています。", "The train is empty."],
+    ["隣の部屋が空いています。", "The room next door is free."],
+    ["庭に木を植えました。", "I planted a tree in the garden."],
+    ["花を植えましょう。", "Let's plant flowers."],
+    ["門の前に木を植えます。", "I'll plant a tree in front of the gate."],
+    ["花を育てます。", "I grow flowers."],
+    ["庭で野菜を育てました。", "I grew vegetables in the garden."],
+    ["この木は家族が育てました。", "The family grew this tree."],
+    ["水を止めてください。", "Please turn off the water."],
+    ["ガスを止めました。", "I turned off the gas."],
+    ["車を門の前に止めました。", "I stopped the car in front of the gate."],
+    ["仕事を始めます。", "I'll start work."],
+    ["勉強を始めましょう。", "Let's start studying."],
+    ["九時に会議を始めます。", "We'll start the meeting at 9:00."],
+    ["水道の水を飲みます。", "I drink tap water."],
+    ["水道を止めてください。", "Please turn off the tap."],
+    ["ガスで湯を沸かします。", "I boil water with gas."],
+    ["この家にガスはありません。", "This house has no gas."],
+    ["暑いとき、庭に水をかけます。", "When it's hot, we put water on the garden."],
+    ["子どものとき、この庭でよく遊びました。", "When I was a child, I often played in this garden."],
+    ["おなかが空いたとき、お菓子を食べます。", "When I'm hungry, I eat sweets."],
+    ["寒いとき、湯を飲みます。", "When it's cold, I drink hot water."],
+    ["暇なとき、花を育てます。", "When I'm free, I grow flowers."],
+    ["台所で湯が沸きました。", "The water boiled in the kitchen."],
+    ["春に花を植えましょう。", "Let's plant flowers in spring."],
+    ["九時に勉強を始めました。", "I started studying at 9:00."],
+    ["水道の水は冷たいです。", "The tap water is cold."]
+  ],
+  "dialogue": [
+    ["zashiki", "暑いとき、家族は庭に水をかけたよ。", "When it was hot, my family put water on the garden."],
+    ["kappa", "じゃ、今日もかけよう！", "Then let's do it today too!"],
+    ["you", "水をかけましたから、涼しいですね。", "We put water on it, so it's cool."],
+    ["zashiki", "この花は、私が育てたんだよ。", "I grew these flowers."],
+    ["kappa", "おなかが空いたね。", "I'm hungry."],
+    ["zashiki", "じゃ、湯を沸かすね。お茶を飲もう。", "Then I'll boil some water. Let's have tea."],
+    ["you", "水道の水を止めますね。", "I'll turn off the tap."]
+  ],
+  "questions": [
+    ["What did Warashi's family do when it was hot?", "Put water on the garden", "Went to the sea", "Turned on the air conditioning"],
+    ["Who grew the flowers?", "Warashi", "Kappa", "The neighbors"],
+    ["What does Warashi do for tea?", "Boils water", "Plants a tree", "Turns off the gas"]
+  ],
+  "homework": [
+    ["暑い[のとき]、庭に水をかけます。", "とき", "なとき", "When it's hot, we put water on the garden.", "An い-adjective goes straight before とき: 暑いとき."],
+    ["子ども[な]とき、よく遊びました。", "の", "が", "When I was a child, I often played.", "A noun takes の before とき: 子どものとき."],
+    ["湯[を]沸きました。", "が", "に", "The water has boiled.", "沸く happens by itself, so it takes が. With を, use 沸かす."],
+    ["水道[が]止めてください。", "を", "に", "Please turn off the tap.", "止める is done to something, so it takes を."]
+  ],
+  "translate": [
+    ["I'll boil some water.", "湯を[沸きます]。", "沸かします", "沸かすます", "You do it to the water (を), so it is 沸かします; 沸きます is boils by itself."],
+    ["I planted a tree in the garden.", "庭に木を[育てました]。", "植えました", "植えるました", "The teacher wrote “planted”, so it is 植えました; 育てました is grew."],
+    ["It gets cold at night.", "夜は[沸きます]。", "冷えます", "冷えるます", "The teacher wrote “gets cold”, so it is 冷えます."],
+    ["Let's start studying.", "勉強を[止めましょう]。", "始めましょう", "始めるましょう", "The teacher wrote “start”, so it is 始めましょう; 止めましょう is stop."]
+  ],
+  "essay": [
+    {"title": "In the garden", "lines": [
+      ["今日は暑かったです。", "It was hot today."],
+      ["[暑いの]とき、ワラシさんと庭に水をかけました。", "暑い", "暑いな", "When it was hot, I put water on the garden with Warashi.", "An い-adjective goes straight before とき: 暑いとき."],
+      ["ワラシさんが育てた花もありました。", "There were flowers Warashi had grown too."]
+    ]},
+    {"title": "Tea", "lines": [
+      ["私はおなかが空きました。", "I got hungry."],
+      ["ワラシさんが湯を[止めました]。", "沸かしました", "沸くました", "Warashi boiled some water.", "To make tea, Warashi boiled water: 沸かしました."],
+      ["みんなでお茶を飲みました。", "We all had tea."]
+    ]}
+  ],
+  "call": {
+    "from": "zashiki",
+    "about": "Warashi calls from the kitchen as the water heats up.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["zashiki", "もしもし、ワラシだよ。", "Hello, it's Warashi."],
+      ["you", "もしもし、ワラシさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["zashiki", "湯が沸いたよ。お茶とお菓子、何がいい？", "The water has boiled. Tea, sweets, what would you like?"],
+      ["you", "お茶がいいです。", "Say you'd like tea.", ["お茶をください。", "お茶です。"], ["湯がいいです。", "お菓子がいいです。"]],
+      ["zashiki", "水道の水は止めた？", "Did you turn off the tap?"],
+      ["you", "はい、止めました。", "Say yes, you turned it off.", ["止めました。"], ["はい、始めました。", "いいえ、止めました。"]],
+      ["zashiki", "ありがとう。じゃ、台所に来てね。", "Thanks. Come to the kitchen, then."],
+      ["you", "はい、今行きます。しつれいします。", "Say you'll come now, then end the call politely.", ["はい、行きます。しつれいします。", "今、行きます。しつれいします。"], ["はい、今来ます。しつれいします。", "いいえ、行きます。しつれいします。"]],
+      ["zashiki", "待っているよ。", "I'll be waiting."]
+    ]
+  }
+}

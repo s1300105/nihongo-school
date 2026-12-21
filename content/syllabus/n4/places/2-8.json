@@ -1,0 +1,114 @@
+{
+  "words": {
+    "確か": ["certain; sure", "その話は確かですか。", "Is that story certain?"],
+    "調べる": ["to look into; to check", "辞書で調べます。", "I'll look it up in a dictionary."],
+    "正しい": ["right; correct", "あなたが正しいです。", "You're right."],
+    "意見": ["opinion", "あなたの意見はどうですか。", "What's your opinion?"],
+    "反対": ["against; opposite", "私は反対です。", "I'm against it."],
+    "喧嘩": ["quarrel; fight", "友達と喧嘩しました。", "I quarreled with a friend."],
+    "けれど": ["but; although", "暑いけれど、泳ぎません。", "It's hot, but I won't swim."],
+    "原因": ["cause", "喧嘩の原因は鳥の話です。", "The cause of the fight is the bird story."],
+    "関係": ["connection; relation", "鏡と鳥は関係がありません。", "The mirror and the bird have no connection."]
+  },
+  "grammar": {
+    "G155": {
+      "explain": "Plain form + かどうか: “whether (or not) …”. A yes-or-no question goes inside a bigger sentence: 鳥がいるかどうか、わかりません. Nouns and な-adjectives drop だ: 本当かどうか. Verbs that often follow: わかる, 調べる, 聞く, 教える.",
+      "examples": [["大きい鳥がいるかどうか、わかりません。", "I don't know whether there's a big bird."], ["その話が正しいかどうか、調べましょう。", "Let's check whether that story is right."]]
+    }
+  },
+  "sentences": [
+    ["その話は確かですか。", "Is that story certain?"],
+    ["確かに見ましたか。", "Did you really see it?"],
+    ["確か、三時でした。", "It was 3:00, I'm fairly sure."],
+    ["それは確かな話じゃありません。", "That's not a certain story."],
+    ["辞書で調べます。", "I'll look it up in a dictionary."],
+    ["辞書で言葉を調べましょう。", "Let's look the word up in a dictionary."],
+    ["海岸の鏡を調べました。", "We looked into the mirror on the coast."],
+    ["海岸をもう一度調べます。", "We'll check the coast once more."],
+    ["あなたが正しいです。", "You're right."],
+    ["正しい道はどれですか。", "Which is the right road?"],
+    ["正しい言葉を使いましょう。", "Let's use the right words."],
+    ["この地図は正しくないです。", "This map isn't right."],
+    ["あなたの意見はどうですか。", "What's your opinion?"],
+    ["みんなの意見を聞きます。", "I'll listen to everyone's opinion."],
+    ["私の意見は違います。", "My opinion is different."],
+    ["いい意見ですね。", "That's a good opinion."],
+    ["私は反対です。", "I'm against it."],
+    ["かっぱさんは反対しました。", "Kappa was against it."],
+    ["反対の意見もあります。", "There are opposing opinions too."],
+    ["反対の方へ歩きました。", "I walked the opposite way."],
+    ["友達と喧嘩しました。", "I quarreled with a friend."],
+    ["喧嘩はよくないです。", "Fighting isn't good."],
+    ["二人は喧嘩をしました。", "The two of them had a fight."],
+    ["もう喧嘩しません。", "I won't fight any more."],
+    ["暑いけれど、泳ぎません。", "It's hot, but I won't swim."],
+    ["小さいけれど、おいしいです。", "It's small, but tasty."],
+    ["鳥を探しましたけれど、見つかりませんでした。", "I looked for the bird, but it wasn't found."],
+    ["高いけれど、買います。", "It's expensive, but I'll buy it."],
+    ["喧嘩の原因は鳥の話です。", "The cause of the fight is the bird story."],
+    ["原因がわかりません。", "I don't know the cause."],
+    ["熱の原因は何ですか。", "What is the cause of the fever?"],
+    ["鏡と鳥は関係がありません。", "The mirror and the bird have no connection."],
+    ["それは私と関係がありません。", "That has nothing to do with me."],
+    ["鳥の話と鏡の話は関係があります。", "The bird story and the mirror story are connected."],
+    ["大きい鳥がいるかどうか、わかりません。", "I don't know whether there's a big bird."],
+    ["その話が正しいかどうか、調べましょう。", "Let's check whether that story is right."],
+    ["鳥を見たかどうか、教えてください。", "Please tell me whether you saw the bird."],
+    ["カサさんが来るかどうか、聞きました。", "I asked whether Kasa is coming."],
+    ["この魚がおいしいかどうか、わかりません。", "I don't know whether this fish is tasty."]
+  ],
+  "dialogue": [
+    ["kappa", "大きい鳥がいるかどうか、もう一度調べない？", "Shall we check once more whether there's a big bird?"],
+    ["karakasa", "確かに見たよ！とても大きい鳥だったよ。", "I really saw it! It was a very big bird."],
+    ["you", "でも、林には小鳥だけでしたよ。", "But there were only small birds in the woods."],
+    ["kappa", "海岸の丸い鏡は、鳥の目のようだったね。", "The round mirror on the coast looked like a bird's eye."],
+    ["karakasa", "私の話は正しくないの？二人とも反対？", "My story isn't right? Are you both against me?"],
+    ["you", "反対じゃありません。けれど、確かじゃないです。", "I'm not against you. But it's not certain."],
+    ["karakasa", "もういいよ！", "Fine, forget it!"],
+    ["kappa", "喧嘩になったね……。", "Now we've had a fight…"]
+  ],
+  "questions": [
+    ["What does Kappa want to check?", "Whether there is a big bird", "Whether the tea is hot", "Whether Kasa is ill"],
+    ["What do you tell Kasa?", "You're not against Kasa, but it's not certain", "Kasa is right", "You saw the big bird too"],
+    ["How does the scene end?", "They have a quarrel", "Everyone laughs", "They find the big bird"]
+  ],
+  "homework": [
+    ["鳥がいる[どうか]、わかりません。", "かどうか", "のどうか", "I don't know whether there's a bird.", "“Whether or not” is か + どうか after the plain form: いるかどうか."],
+    ["高い[から]、買います。", "けれど", "まで", "It's expensive, but I'll buy it.", "The two parts go against each other, so use けれど (but), not から (so)."],
+    ["友達[を]喧嘩しました。", "と", "に", "I quarreled with a friend.", "The person you quarrel with takes と."],
+    ["みんなの意見[に]聞きます。", "を", "が", "I'll listen to everyone's opinion.", "What you listen to takes を: 意見を聞きます."]
+  ],
+  "translate": [
+    ["I'm against it.", "私は[意見]です。", "反対", "反対な", "The teacher wrote “against”, so it is 反対; 意見 is an opinion."],
+    ["Let's look it up in a dictionary.", "辞書で[探しましょう]。", "調べましょう", "調べるましょう", "The teacher wrote “look it up”: to check a fact is 調べる; 探す is to look for something you can't find."],
+    ["You're right.", "あなたが[確か]です。", "正しい", "正しいな", "The teacher wrote “right”, so it is 正しい; 確か is certain."],
+    ["The two of them had a fight.", "二人は[反対]をしました。", "喧嘩", "喧嘩な", "The teacher wrote “fight”, so it is 喧嘩; 反対 is being against."]
+  ],
+  "essay": [
+    {"title": "At the bench", "lines": [
+      ["今日、茶屋で鳥の話をしました。", "Today we talked about the bird at the teahouse."],
+      ["カサさんの意見と私たちの意見は違いました。", "Kasa's opinion and ours were different."],
+      ["鳥を見た[どうか]、もう一度調べます。", "かどうか", "かとうか", "We'll check once more whether Kasa saw the bird.", "“Whether or not” is か + どうか: 見たかどうか."],
+      ["でも、カサさんと喧嘩をしました。", "But we had a fight with Kasa."]
+    ]},
+    {"title": "Kasa's story", "lines": [
+      ["カサさんは大きい鳥の話をしました。", "Kasa told the story of the big bird."],
+      ["私はその話に反対じゃありません。", "I'm not against that story."],
+      ["でも、その話は確か[です]。", "じゃありません", "でした", "But that story isn't certain.", "You found only small birds and a mirror, so the story is not certain: 確かじゃありません."],
+      ["二人は喧嘩をしました。", "The two of them had a fight."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune sits on the sea wall, reading, as you walk away from the bench.",
+    "lines": [
+      ["kitsune", "こんにちは。元気がありませんね。", "Hello. You don't look very cheerful."],
+      ["you", "カサさんと喧嘩しました。", "Say you quarreled with Kasa.", ["喧嘩しました。"], ["カサさんと泳ぎました。", "カサさんを喧嘩しました。"]],
+      ["kitsune", "喧嘩の原因は何ですか。", "What was the cause of the quarrel?"],
+      ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["鳥の話です。"], ["小さい魚の話です。", "大きい鳥です。"]],
+      ["kitsune", "その話が正しいかどうか、夕方までに調べてください。", "Please check by evening whether the story is right."],
+      ["you", "はい、調べます。ありがとうございます。", "Say you'll check, and thank Kitsune.", ["ありがとうございます。調べます。"], ["いいえ、調べません。", "はい、いただきます。"]],
+      ["kitsune", "では、また。", "Well then, see you."]
+    ]
+  }
+}

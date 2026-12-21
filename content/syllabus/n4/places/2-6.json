@@ -1,0 +1,108 @@
+{
+  "words": {
+    "水泳": ["swimming", "夏は水泳が好きです。", "I like swimming in summer."],
+    "浅い": ["shallow", "ここは浅いです。", "It's shallow here."],
+    "深い": ["deep", "あそこは深いです。", "It's deep over there."],
+    "危険": ["danger; dangerous", "夜の海は危険です。", "The sea at night is dangerous."],
+    "安全": ["safety; safe", "ここは安全です。", "It's safe here."],
+    "怖い": ["scary; scared of", "大きい鳥が怖いです。", "I'm scared of the big bird."],
+    "テニス": ["tennis", "友達とテニスをしました。", "I played tennis with a friend."]
+  },
+  "grammar": {
+    "G143": {
+      "explain": "Plain form + し, … + し: gives two or more reasons or points, “… and what's more …”. ここは浅いし、安全です. Nouns and な-adjectives take だ: 安全だし. Often the last part is what follows from them: 暑いし、海に行きましょう.",
+      "examples": [["ここは浅いし、安全です。", "It's shallow here, and safe too."], ["今日は暑いし、海に行きましょう。", "It's hot today, so let's go to the sea."]]
+    }
+  },
+  "sentences": [
+    ["夏は水泳が好きです。", "I like swimming in summer."],
+    ["水泳の時間です。", "It's time for swimming."],
+    ["かっぱさんは水泳が上手です。", "Kappa is a good swimmer."],
+    ["毎朝、水泳をします。", "I swim every morning."],
+    ["ここは浅いです。", "It's shallow here."],
+    ["浅い所で泳ぎましょう。", "Let's swim where it's shallow."],
+    ["この川は浅いです。", "This river is shallow."],
+    ["子どもは浅い所で遊びます。", "Children play where it's shallow."],
+    ["あそこは深いです。", "It's deep over there."],
+    ["海は深いです。", "The sea is deep."],
+    ["深い所に大きい魚がいます。", "There are big fish where it's deep."],
+    ["この海はどのくらい深いですか。", "How deep is the sea here?"],
+    ["夜の海は危険です。", "The sea at night is dangerous."],
+    ["危険な所で泳いではいけません。", "You mustn't swim in dangerous places."],
+    ["危険ですから、行きません。", "It's dangerous, so I won't go."],
+    ["この道は危険です。", "This road is dangerous."],
+    ["ここは安全です。", "It's safe here."],
+    ["安全な所で泳ぎましょう。", "Let's swim somewhere safe."],
+    ["大人がいますから、安全です。", "There are grown-ups here, so it's safe."],
+    ["安全な道を歩きます。", "I walk on safe roads."],
+    ["大きい鳥が怖いです。", "I'm scared of the big bird."],
+    ["暗い森は怖いです。", "Dark forests are scary."],
+    ["怖い話を聞きました。", "I heard a scary story."],
+    ["怖くないですよ。", "It's not scary."],
+    ["友達とテニスをしました。", "I played tennis with a friend."],
+    ["テニスが上手ですね。", "You're good at tennis."],
+    ["海岸でテニスをします。", "We play tennis on the coast."],
+    ["テニスは楽しいです。", "Tennis is fun."],
+    ["ここは浅いし、安全です。", "It's shallow here, and safe too."],
+    ["今日は暑いし、海に行きましょう。", "It's hot today, so let's go to the sea."],
+    ["あそこは深いし、危険です。", "It's deep over there, and dangerous."],
+    ["海岸は涼しいし、景色もいいです。", "The coast is cool, and the view is good too."],
+    ["このケーキは安いし、おいしいです。", "This cake is cheap, and tasty too."]
+  ],
+  "dialogue": [
+    ["kid", "今日は泳ぎません。大きい鳥が怖いし。", "I'm not swimming today. I'm scared of the big bird."],
+    ["karakasa", "大丈夫だよ。ここは浅いし、安全だよ。", "It's all right. It's shallow here, and safe."],
+    ["kappa", "私が水泳を教えるよ。", "I'll teach you to swim."],
+    ["you", "でも、あそこは深いし、危険ですね。", "But it's deep over there, and dangerous."],
+    ["karakasa", "うん。ここで泳ぐんだよ。", "Right. Here is where we swim."],
+    ["kid", "じゃ、泳ぎます！", "Then I'll swim!"]
+  ],
+  "questions": [
+    ["Why doesn't the child want to swim at first?", "Scared of the big bird", "The water is cold", "Too tired"],
+    ["Why is this spot all right?", "It's shallow and safe", "It's deep and fun", "There are no fish"],
+    ["Who offers to teach swimming?", "Kappa", "Kasa", "You"]
+  ],
+  "homework": [
+    ["ここは浅い[で]、安全です。", "し", "を", "It's shallow here, and safe too.", "To give one point and then another, use the plain form + し: 浅いし."],
+    ["あそこは[危険し]、深いです。", "危険だし", "危険のし", "It's dangerous over there, and deep.", "A な-word takes だ before し: 危険だし."],
+    ["暗い森[に]怖いです。", "は", "を", "Dark forests are scary.", "What you talk about takes は: 森は怖い."],
+    ["友達[を]テニスをしました。", "と", "に", "I played tennis with a friend.", "The person you do something with takes と."]
+  ],
+  "translate": [
+    ["It's shallow here.", "ここは[深い]です。", "浅い", "浅いな", "The teacher wrote “shallow”, so it is 浅い; 深い is deep."],
+    ["The sea at night is dangerous.", "夜の海は[安全]です。", "危険", "危険な", "The teacher wrote “dangerous”, so it is 危険; 安全 is safe."],
+    ["Kappa is a good swimmer.", "かっぱさんは[テニス]が上手です。", "水泳", "水泳を", "The teacher wrote “swimming”, so it is 水泳; テニス is tennis."],
+    ["I'm scared of the big bird.", "大きい鳥が[好き]です。", "怖い", "怖いな", "The teacher wrote “scared”, so it is 怖い; 好き is like."]
+  ],
+  "essay": [
+    {"title": "Swimming", "lines": [
+      ["今日、海岸で泳ぎました。", "Today we swam at the coast."],
+      ["浅い所で泳ぎました。", "We swam where it was shallow."],
+      ["深い所は危険だし、怖いです。", "Deep places are dangerous, and scary."],
+      ["私たちは[浅い]所に行きませんでした。", "深い", "深いな", "We didn't go where it was deep.", "Kappa swam in the shallow place and says deep places are dangerous, so they didn't go to the deep place."]
+    ]},
+    {"title": "Teaching swimming", "lines": [
+      ["私は水泳が上手です。", "I'm good at swimming."],
+      ["今日、子どもたちに水泳を教えました。", "Today I taught the children to swim."],
+      ["子どもたちは私に水泳を[教えました]。", "教えてもらいました", "教えてくれました", "The children had me teach them swimming.", "Kappa did the teaching, so from the children's side, they had it taught to them: 教えてもらいました."]
+    ]}
+  ],
+  "call": {
+    "from": "karakasa",
+    "about": "Kasa calls to hear what you found on the beach.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["karakasa", "もしもし、カサだよ。", "Hello, it's Kasa."],
+      ["you", "もしもし、カサさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["しつれいします。", "おやすみなさい。"]],
+      ["karakasa", "松の林で、大きい鳥を見た？", "Did you see a big bird in the pine woods?"],
+      ["you", "いいえ、小鳥だけでした。", "Say no, there were only small birds.", ["小鳥だけでした。"], ["はい、大きい鳥でした。", "いいえ、虫だけでした。"]],
+      ["karakasa", "海岸で何を見つけた？", "What did you find on the coast?"],
+      ["you", "丸い鏡を見つけました。", "Say you found a round mirror.", ["丸い鏡です。"], ["丸い石を見つけました。", "丸い鏡を拾いませんでした。"]],
+      ["karakasa", "子どもたちは泳いだ？", "Did the children swim?"],
+      ["you", "はい。浅い所で泳ぎました。", "Say yes, they swam where it was shallow.", ["浅い所で泳ぎました。"], ["はい。深い所で泳ぎました。", "いいえ。浅い所で泳ぎました。"]],
+      ["karakasa", "よかった。じゃ、またね。", "Good. See you, then."],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["うん、またね。", "しつれいします。"], ["はい、もしもし。", "はい、おはようございます。"]],
+      ["karakasa", "またね。", "Bye."]
+    ]
+  }
+}

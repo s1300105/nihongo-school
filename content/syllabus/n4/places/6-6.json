@@ -1,0 +1,113 @@
+{
+  "words": {
+    "格好": ["appearance; how you look", "いい格好ですね。", "You look sharp."],
+    "着物": ["kimono", "着物を着ました。", "I put on a kimono."],
+    "下着": ["underwear", "下着を買いました。", "I bought underwear."],
+    "サンダル": ["sandals", "サンダルをはきます。", "I'll wear sandals."],
+    "スーツ": ["suit", "お父さんはスーツを着ます。", "My father wears a suit."],
+    "手袋": ["gloves", "冬は手袋をします。", "In winter I wear gloves."],
+    "指輪": ["ring (on a finger)", "きれいな指輪ですね。", "What a pretty ring."],
+    "髪": ["hair (on the head)", "髪が長いです。", "My hair is long."],
+    "アクセサリー": ["accessories (jewelry)", "アクセサリーの店があります。", "There's an accessory shop."],
+    "ハンドバッグ": ["handbag", "ハンドバッグを持っています。", "I have a handbag."]
+  },
+  "grammar": {
+    "G141": {
+      "explain": "Verb ない-form + で: “without doing …”: 手袋をしないで太鼓を打ちます “I play the drum without gloves”. At the end of a request, 〜ないでください means “please don't …”: 走らないでください. With friends: 〜ないで.",
+      "examples": [["手袋をしないで、太鼓を打ちます。", "I play the drum without gloves."], ["朝ご飯を食べないで、出かけました。", "I went out without eating breakfast."]]
+    }
+  },
+  "sentences": [
+    ["いい格好ですね。", "You look sharp."],
+    ["お祭りの格好をしました。", "I dressed for the festival."],
+    ["その格好は暑そうです。", "That outfit looks hot."],
+    ["着物を着ました。", "I put on a kimono."],
+    ["夏の着物は薄いです。", "Summer kimonos are thin."],
+    ["鬼さんは赤い着物を選びました。", "Oni chose a red kimono."],
+    ["下着を買いました。", "I bought underwear."],
+    ["着物の下に下着を着ます。", "You wear underwear under a kimono."],
+    ["サンダルをはきます。", "I'll wear sandals."],
+    ["夏はサンダルが好きです。", "I like sandals in summer."],
+    ["このサンダルは歩きやすいです。", "These sandals are easy to walk in."],
+    ["お父さんはスーツを着ます。", "My father wears a suit."],
+    ["お祭りにスーツは暑いです。", "A suit is hot for a festival."],
+    ["冬は手袋をします。", "In winter I wear gloves."],
+    ["手袋をなくしました。", "I lost my gloves."],
+    ["きれいな指輪ですね。", "What a pretty ring."],
+    ["かっぱさんは指輪をほしがっています。", "Kappa wants a ring."],
+    ["髪が長いです。", "My hair is long."],
+    ["髪を短くしました。", "I cut my hair short."],
+    ["鬼さんの髪は赤いです。", "Oni's hair is red."],
+    ["アクセサリーの店があります。", "There's an accessory shop."],
+    ["ハンドバッグを持っています。", "I have a handbag."],
+    ["手袋をしないで、太鼓を打ちます。", "I play the drum without gloves."],
+    ["サンダルで来ないでください。", "Please don't come in sandals."],
+    ["朝ご飯を食べないで、出かけました。", "I went out without eating breakfast."],
+    ["新しい下着を持っていきます。", "I'll take new underwear."],
+    ["髪を洗わないで寝ました。", "I went to bed without washing my hair."],
+    ["指輪を忘れないでください。", "Please don't forget the ring."],
+    ["傘を持たないで、出かけました。", "I went out without an umbrella."],
+    ["着物で踊るのは少し難しいです。", "Dancing in a kimono is a little hard."],
+    ["スーツを着ないで、着物を着ます。", "I'll wear a kimono instead of a suit."],
+    ["その格好で出かけますか。", "Are you going out dressed like that?"],
+    ["下着を洗いました。", "I washed my underwear."],
+    ["新しいスーツを買いました。", "I bought a new suit."],
+    ["手袋を忘れました。", "I forgot my gloves."],
+    ["祖母の指輪は古いです。", "My grandmother's ring is old."],
+    ["アクセサリーが好きです。", "I like accessories."],
+    ["姉にアクセサリーをあげました。", "I gave my sister some accessories."],
+    ["赤いハンドバッグを買いました。", "I bought a red handbag."],
+    ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag."]
+  ],
+  "dialogue": [
+    ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],
+    ["you", "赤い着物はどうですか。鬼さんの髪の色に合いますよ。", "How about a red kimono? It goes with your hair color."],
+    ["kappa", "サンダルはだめ？", "No sandals?"],
+    ["oni", "サンダルはぬいで打つんだ。手袋もしないよ。", "I take my sandals off to play. No gloves either."],
+    ["kappa", "私は指輪がほしい！", "I want a ring!"],
+    ["oni", "かっぱさん、指輪をしないで、踊りを楽しもう。", "Kappa, let's enjoy the dance without a ring."]
+  ],
+  "questions": [
+    ["What do you suggest Oni wear?", "A red kimono", "A suit", "Sandals"],
+    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals", "In a suit"],
+    ["What does Kappa want?", "A ring", "Gloves", "A handbag"]
+  ],
+  "homework": [
+    ["手袋を[しなくて]、太鼓を打ちます。", "しないで", "しないて", "I play the drum without gloves.", "“Without doing” is the ない-form + で: しないで."],
+    ["サンダルで[来なくで]ください。", "来ないで", "来なくて", "Please don't come in sandals.", "“Please don't” is the ない-form + でください: 来ないでください."],
+    ["着物[が]着ました。", "を", "に", "I put on a kimono.", "What you put on takes を."],
+    ["髪を[短いく]しました。", "短く", "短いに", "I cut my hair short.", "For い-adjectives, drop い and add く: 短くしました."]
+  ],
+  "translate": [
+    ["Oni chose a red kimono.", "鬼さんは赤い[スーツ]を選びました。", "着物", "着物な", "The teacher wrote “kimono”, so it is 着物."],
+    ["In winter I wear gloves.", "冬は[指輪]をします。", "手袋", "手袋な", "The teacher wrote “gloves”, so it is 手袋."],
+    ["My hair is long.", "[首]が長いです。", "髪", "髪な", "The teacher wrote “hair”, so it is 髪."],
+    ["I'll wear sandals.", "[下着]をはきます。", "サンダル", "サンダルな", "The teacher wrote “sandals”, so it is サンダル."]
+  ],
+  "essay": [
+    {"title": "What to wear", "lines": [
+      ["鬼さんは明日の試合の格好を考えました。", "Oni thought about what to wear for tomorrow's contest."],
+      ["赤い着物を選びました。鬼さんの髪の色に合います。", "Oni chose a red kimono. It goes with Oni's hair color."],
+      ["手袋を[しなくて]、太鼓を打ちます。", "しないで", "しないて", "Oni plays the drum without gloves.", "“Without doing” is the ない-form + で: しないで."]
+    ]},
+    {"title": "A ring", "lines": [
+      ["私は指輪がほしかったです。", "I wanted a ring."],
+      ["でも、鬼さんは「指輪を[して]、踊りを楽しもう」と言いました。", "しないで", "しなくて", "But Oni said, “Let's enjoy the dance without a ring.”", "Oni said to dance without a ring: しないで."],
+      ["指輪をしないで、踊りました。", "I danced without a ring."]
+    ]}
+  ],
+  "call": {
+    "from": "oni",
+    "about": "Oni calls from home, trying on the kimono.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["oni", "もしもし、鬼だよ。赤い着物を着てみたよ。", "Hello, it's Oni. I tried on the red kimono."],
+      ["you", "もしもし。格好はどうですか。", "Say hello and ask how it looks.", ["格好はどうですか。"], ["もしもし。格好はどうでしたか。", "もしもし。着物はどこですか。"]],
+      ["oni", "いいよ。でも、手袋はしないほうがいい？", "It's good. But should I go without gloves?"],
+      ["you", "はい。手袋をしないで、打ってください。", "Say yes, play without gloves.", ["手袋をしないでください。"], ["はい。手袋をして、打ってください。", "いいえ。手袋をしないで、打ってください。"]],
+      ["oni", "わかった。ありがとう。また明日。", "Got it. Thanks. See you tomorrow."],
+      ["you", "はい、また明日。しつれいします。", "Say see you tomorrow, then end the call politely.", ["また明日。しつれいします。"], ["はい、また昨日。しつれいします。", "いただきます。しつれいします。"]],
+      ["oni", "おやすみなさい。", "Good night."]
+    ]
+  }
+}

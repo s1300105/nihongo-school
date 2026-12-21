@@ -1,0 +1,107 @@
+{
+  "words": {
+    "両方": ["both", "両方ください。", "I'll take both, please."],
+    "別": ["another; separate", "別の道で行きましょう。", "Let's go by another road."],
+    "または": ["or", "お茶またはコーヒーを飲みます。", "I'll have tea or coffee."],
+    "代わり": ["instead; in place of", "私が代わりに行きます。", "I'll go instead."],
+    "都合": ["convenience; how things suit you", "明日の都合はどうですか。", "How does tomorrow suit you?"],
+    "無理": ["impossible; too much", "今日は無理です。", "Today is impossible."],
+    "だめ": ["no good; not allowed", "ここで泳いではだめです。", "You can't swim here."],
+    "承知": ["understanding; (しました) certainly", "承知しました。", "Certainly."]
+  },
+  "grammar": {
+    "G133": {
+      "explain": "Plain form + なら: “if that's the case, if you're talking about …”. It picks up what someone just said and gives advice on it: 村に行くなら、この電灯を持っていってください “if you're going to the village, take this lamp”. Nouns go straight before なら: かっぱさんなら、大丈夫です.",
+      "examples": [["村に行くなら、この電灯を持っていってください。", "If you're going to the village, take this lamp."], ["かっぱさんなら、大丈夫です。", "If it's Kappa, it'll be fine."]]
+    }
+  },
+  "sentences": [
+    ["両方ください。", "I'll take both, please."],
+    ["両方の手で持ってください。", "Please hold it with both hands."],
+    ["両方とも好きです。", "I like both."],
+    ["別の道で行きましょう。", "Let's go by another road."],
+    ["別の時間にまた来ます。", "I'll come again at another time."],
+    ["これとそれは別です。", "This and that are different things."],
+    ["お茶またはコーヒーを飲みます。", "I'll have tea or coffee."],
+    ["電話または手紙で連絡してください。", "Please get in touch by phone or letter."],
+    ["明日または明後日に行きます。", "I'll go tomorrow or the day after."],
+    ["私が代わりに行きます。", "I'll go instead."],
+    ["かっぱさんの代わりに、私が運びます。", "I'll carry it in Kappa's place."],
+    ["ペンの代わりに鉛筆を使います。", "I'll use a pencil instead of a pen."],
+    ["明日の都合はどうですか。", "How does tomorrow suit you?"],
+    ["今日は都合が悪いです。", "Today is bad for me."],
+    ["都合がよければ、来てください。", "If it suits you, please come."],
+    ["今日は無理です。", "Today is impossible."],
+    ["台風の時、船は無理です。", "In a typhoon, boats are impossible."],
+    ["一人で全部は無理です。", "Doing it all alone is too much."],
+    ["ここで泳いではだめです。", "You can't swim here."],
+    ["この電灯はもうだめです。", "This lamp is no good anymore."],
+    ["だめ、危険ですよ。", "No, it's dangerous."],
+    ["承知しました。", "Certainly."],
+    ["はい、承知しました。今行きます。", "Yes, certainly. I'll go now."],
+    ["村に行くなら、この電灯を持っていってください。", "If you're going to the village, take this lamp."],
+    ["かっぱさんなら、大丈夫です。", "If it's Kappa, it'll be fine."],
+    ["お茶なら、あそこの店がいいですよ。", "If it's tea you want, that shop is good."],
+    ["台風が来るなら、船は出ません。", "If a typhoon is coming, the boats won't go out."],
+    ["両方は無理なら、一つでいいです。", "If both is too much, one is fine."],
+    ["高い所に逃げるなら、灯台がいいです。", "If we're running to high ground, the lighthouse is good."],
+    ["都合が悪いなら、別の時間でもいいですよ。", "If it's bad for you, another time is fine."],
+    ["パンの代わりにご飯を食べます。", "I eat rice instead of bread."],
+    ["夜おそく出かけてはだめです。", "You mustn't go out late at night."],
+    ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
+    ["お茶または水はいかがですか。", "Would you like tea or water?"]
+  ],
+  "dialogue": [
+    ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],
+    ["kappa", "じゃ、私が村に行くよ。", "Then I'll go to the village."],
+    ["amabie", "村に行くなら、この電灯を持っていってね。", "If you're going to the village, take this lamp."],
+    ["you", "私は灯台に残ります。", "I'll stay at the lighthouse."],
+    ["amabie", "一人で大丈夫？無理はだめだよ。", "Will you be all right alone? Don't overdo it."],
+    ["you", "大丈夫です。アマビエさんがいるなら、安心です。", "I'll be fine. If you're there, Amabie, I feel safe."]
+  ],
+  "questions": [
+    ["Where are people needed?", "Both the lighthouse and the village", "Only the village", "Only the boat shed"],
+    ["What should Kappa take to the village?", "A lamp", "The bell", "Food"],
+    ["Where will you stay?", "At the lighthouse", "In the village", "At the shrine"]
+  ],
+  "homework": [
+    ["村に[行ったなら]、この電灯を持っていってください。", "行くなら", "行けなら", "If you're going to the village, take this lamp.", "For advice on what someone is about to do, use the plain form + なら: 行くなら."],
+    ["かっぱさん[だなら]、大丈夫です。", "なら", "のなら", "If it's Kappa, it'll be fine.", "A noun goes straight before なら, without だ."],
+    ["私が[代わる]に行きます。", "代わり", "代わりの", "I'll go instead.", "“Instead” is 代わりに."],
+    ["今日は都合[を]悪いです。", "が", "に", "Today is bad for me.", "都合が悪い is a set phrase with が."]
+  ],
+  "translate": [
+    ["I'll take both, please.", "[別]ください。", "両方", "両方の", "The teacher wrote “both”, so it is 両方; 別 is another."],
+    ["Let's go by another road.", "[両方]の道で行きましょう。", "別", "別な", "The teacher wrote “another”, so it is 別."],
+    ["Today is impossible.", "今日は[都合]です。", "無理", "無理な", "The teacher wrote “impossible”, so it is 無理."],
+    ["Certainly.", "[無理]しました。", "承知", "承知な", "The teacher wrote “certainly”, so it is 承知しました."]
+  ],
+  "essay": [
+    {"title": "Two places", "lines": [
+      ["灯台と村、両方に人が必要でした。", "People were needed both at the lighthouse and in the village."],
+      ["かっぱさんは村に行きました。", "Kappa went to the village."],
+      ["私は[村]に残りました。", "灯台", "灯台な", "I stayed at the lighthouse.", "Kappa went to the village; you stayed at the lighthouse."]
+    ]},
+    {"title": "The lamp", "lines": [
+      ["アマビエさんは「村に行くなら、電灯を持っていって」と言いました。", "Amabie said to take a lamp if I was going to the village."],
+      ["私は電灯を[両方]持っていきました。", "一つ", "一つの", "I took one lamp.", "There were two lamps; one stayed at the lighthouse, so Kappa took one."],
+      ["村の人たちは「ありがとう」と言いました。", "The villagers said thank you."]
+    ]}
+  ],
+  "call": {
+    "from": "amabie",
+    "about": "Amabie calls you at the lighthouse.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["amabie", "もしもし、アマビエだよ。", "Hello, it's Amabie."],
+      ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
+      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
+      ["amabie", "村の人たちは、灯台に来る？", "Are the villagers coming to the lighthouse?"],
+      ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
+      ["amabie", "わかった。じゃ、待っているね。", "Got it. I'll be waiting, then."],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["いただきます。", "おはようございます。"]],
+      ["amabie", "またね。", "Bye."]
+    ]
+  }
+}

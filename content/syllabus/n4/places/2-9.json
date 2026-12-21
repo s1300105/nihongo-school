@@ -1,0 +1,107 @@
+{
+  "words": {
+    "思い出す": ["to remember; to recall", "昨日の話を思い出しました。", "I remembered yesterday's story."],
+    "答": ["answer", "答えは三です。", "The answer is three."],
+    "説明": ["explanation; (with する) to explain", "先生が説明します。", "The teacher will explain."],
+    "訳": ["reason; meaning", "訳を話してください。", "Please tell me the reason."],
+    "笑う": ["to laugh; to smile", "みんなで笑いました。", "We all laughed."],
+    "気持ち": ["feeling", "いい気持ちです。", "It feels nice."],
+    "理由": ["reason", "遅れた理由は何ですか。", "What's the reason you were late?"]
+  },
+  "grammar": {
+    "G156": {
+      "explain": "A question word (誰, 何, どこ, いつ, どうして …) + plain form + か puts a question inside a sentence: 誰が来たかわかりません “I don't know who came”. Nouns and な-adjectives drop だ: 何の音かわかりません. Verbs that often follow: わかる, 教える, 聞く, 思い出す, 説明する.",
+      "examples": [["どこで鳥を見たか教えてください。", "Please tell me where you saw the bird."], ["誰が鳥の話をしたかわかりません。", "I don't know who first told the bird story."]]
+    }
+  },
+  "sentences": [
+    ["昨日の話を思い出しました。", "I remembered yesterday's story."],
+    ["去年の夏を思い出します。", "It reminds me of last summer."],
+    ["友達の名前を思い出しました。", "I remembered my friend's name."],
+    ["カサさんは朝の海を思い出しました。", "Kasa remembered the sea in the morning."],
+    ["答えは三です。", "The answer is three."],
+    ["答えを書いてください。", "Please write the answer."],
+    ["その答えは正しいです。", "That answer is right."],
+    ["カサさんの答えを聞きました。", "I heard Kasa's answer."],
+    ["先生が説明します。", "The teacher will explain."],
+    ["説明はわかりましたか。", "Did you understand the explanation?"],
+    ["もう一度説明してください。", "Please explain once more."],
+    ["地図で道を説明しました。", "I explained the way with a map."],
+    ["訳を話してください。", "Please tell me the reason."],
+    ["訳はわかりません。", "I don't know the reason."],
+    ["喧嘩には訳があります。", "There's a reason for the fight."],
+    ["カサさんは訳を話しました。", "Kasa told us the reason."],
+    ["みんなで笑いました。", "We all laughed."],
+    ["子どもたちがよく笑います。", "The children laugh a lot."],
+    ["かっぱさんは大きい声で笑いました。", "Kappa laughed in a loud voice."],
+    ["笑ってください。", "Please smile."],
+    ["いい気持ちです。", "It feels nice."],
+    ["あなたの気持ちがわかります。", "I understand how you feel."],
+    ["夕方の海は気持ちがいいです。", "The sea in the evening feels nice."],
+    ["今の気持ちを話してください。", "Please say how you feel now."],
+    ["遅れた理由は何ですか。", "What's the reason you were late?"],
+    ["喧嘩の理由を説明しました。", "I explained the reason for the fight."],
+    ["理由を聞いてもいいですか。", "May I ask the reason?"],
+    ["どこで鳥を見たか教えてください。", "Please tell me where you saw the bird."],
+    ["誰が鳥の話をしたかわかりません。", "I don't know who first told the bird story."],
+    ["何があったか説明してください。", "Please explain what happened."],
+    ["いつ鳥を見たか思い出しました。", "I remembered when I saw the bird."],
+    ["どうして笑ったか教えてください。", "Please tell me why you laughed."]
+  ],
+  "dialogue": [
+    ["kappa", "カサさん、どこで大きい鳥を見たか教えて。", "Kasa, tell us where you saw the big bird."],
+    ["karakasa", "うん……。茶屋から海岸を見たよ。光る丸い物があったよ。", "Well… I looked at the coast from the teahouse. There was a round, shiny thing."],
+    ["you", "あの鏡ですね！", "That mirror!"],
+    ["karakasa", "うん、今思い出したよ。遠くから見たから、鳥の目のようだったよ。", "Yeah, I remember now. I saw it from far away, so it looked like a bird's eye."],
+    ["kappa", "誰が鳥の話をしたかわかったね。", "Now we know who first told the bird story."],
+    ["karakasa", "私だね。ごめんなさい。", "That was me. I'm sorry."],
+    ["you", "大丈夫ですよ。いい話でしたから。", "It's fine. It was a good story."],
+    ["kappa", "じゃ、もう喧嘩しないね。", "Then no more fighting, right?"]
+  ],
+  "questions": [
+    ["Where did Kasa see the “bird” from?", "From the teahouse", "From the pine woods", "From the sea"],
+    ["What was the “bird's eye” really?", "The round mirror", "A small bird", "A white dog"],
+    ["Who first told the bird story?", "Kasa", "Kappa", "Kitsune"]
+  ],
+  "homework": [
+    ["どこで鳥を見た[を]教えてください。", "か", "が", "Please tell me where you saw the bird.", "A question inside a sentence ends with か: どこで見たか."],
+    ["何が[あります]か、説明してください。", "あった", "あったを", "Please explain what happened.", "Inside the sentence, the question takes the plain form: 何があったか."],
+    ["みんなで[笑いに]ました。", "笑い", "笑って", "We all laughed.", "The ます form is the stem + ます: 笑います, 笑いました."],
+    ["夕方の海は気持ち[を]いいです。", "が", "に", "The sea in the evening feels nice.", "気持ちがいい is a set phrase: it takes が."]
+  ],
+  "translate": [
+    ["Please write the answer.", "[説明]を書いてください。", "答え", "答えを", "The teacher wrote “answer”, so it is 答え; 説明 is an explanation."],
+    ["Kasa told us the reason.", "カサさんは[答え]を話しました。", "訳", "訳に", "The teacher wrote “reason”, so it is 訳; 答え is an answer."],
+    ["I remembered yesterday's story.", "昨日の話を[忘れました]。", "思い出しました", "思い出すました", "The teacher wrote “remembered”, so it is 思い出しました; 忘れました is forgot."],
+    ["The children laugh a lot.", "子どもたちがよく[歌います]。", "笑います", "笑うます", "The teacher wrote “laugh”, so it is 笑います; 歌います is sing."]
+  ],
+  "essay": [
+    {"title": "The big bird", "lines": [
+      ["カサさんは茶屋から海岸を見ました。", "Kasa looked at the coast from the teahouse."],
+      ["光る丸い鏡がありました。", "There was a round, shiny mirror."],
+      ["遠くから見ましたから、鳥の目のようでした。", "Kasa saw it from far away, so it looked like a bird's eye."],
+      ["夕方、カサさんは誰が鳥の話をした[を]説明しました。", "か", "が", "In the evening, Kasa explained who had first told the bird story.", "A question inside a sentence ends with か: 誰がしたか."]
+    ]},
+    {"title": "Making up", "lines": [
+      ["カサさんは訳を話しました。", "Kasa told us the reason."],
+      ["みんなで[歌いました]。", "笑いました", "笑うました", "We all laughed.", "The story ended well and everyone was happy, so they laughed: 笑いました."],
+      ["今はいい気持ちです。", "Now I feel good."]
+    ]}
+  ],
+  "call": {
+    "from": "karakasa",
+    "about": "Kasa calls late in the evening from the teahouse.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["karakasa", "もしもし、カサだよ。今日はごめんなさい。", "Hello, it's Kasa. Sorry about today."],
+      ["you", "大丈夫ですよ。", "Tell Kasa it's all right.", ["大丈夫です。", "いいですよ。"], ["ごちそうさまでした。", "いただきます。"]],
+      ["karakasa", "どこで鏡を見つけたか、もう一度教えて。", "Tell me once more where you found the mirror."],
+      ["you", "海岸で見つけました。", "Say you found it on the coast.", ["海岸です。"], ["林で見つけました。", "海岸で見つけません。"]],
+      ["karakasa", "明日、その鏡を茶屋に置くよ。いい？", "Tomorrow I'll put that mirror in the teahouse. All right?"],
+      ["you", "いいですね。みんなで見ましょう。", "Say that's nice and suggest everyone looks at it.", ["いいですね。じゃ、みんなで見ましょう。"], ["いいえ、見ません。", "いいですね。一人で見ましょう。"]],
+      ["karakasa", "ありがとう。じゃ、おやすみなさい。", "Thanks. Good night, then."],
+      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、カサさん。しつれいします。"], ["おはようございます。しつれいします。", "いただきます。しつれいします。"]],
+      ["karakasa", "おやすみなさい。", "Night."]
+    ]
+  }
+}

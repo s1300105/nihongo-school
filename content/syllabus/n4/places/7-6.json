@@ -1,0 +1,98 @@
+{
+  "words": {
+    "不便": ["inconvenient", "この町は駅から遠くて、不便です。", "This town is far from the station, so it's inconvenient."],
+    "複雑": ["complicated", "予約の紙は複雑です。", "The booking sheet is complicated."],
+    "仕方": ["way (of doing); (no) choice", "仕方がありません。", "It can't be helped."],
+    "丁寧": ["polite; careful", "猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
+    "公務員": ["civil servant; public official", "あの客は公務員です。", "That guest over there is a public official."]
+  },
+  "grammar": {
+    "G144": {
+      "explain": "Plain form + のに, rest of the sentence: “even though …”. It shows the result is not what you expected, often with surprise or complaint: 予約したのに、部屋がありません “Even though I booked, there's no room”. With a noun or な-adjective, use な + のに: 雨なのに “even though it's raining”.",
+      "examples": [["予約したのに、部屋がありません。", "Even though I booked, there's no room."], ["早く寝たのに、眠いです。", "Even though I went to bed early, I'm sleepy."]]
+    }
+  },
+  "sentences": [
+    ["この町は駅から遠くて、不便です。", "This town is far from the station, so it's inconvenient."],
+    ["店が近くになくて、不便です。", "There are no shops nearby, which is inconvenient."],
+    ["電話がありませんから、この旅館は不便ですね。", "There's no phone, so this inn is inconvenient, isn't it?"],
+    ["予約の紙は複雑です。", "The booking sheet is complicated."],
+    ["この町の道は複雑で、わかりにくいです。", "The roads in this town are complicated and hard to follow."],
+    ["複雑な話は、ゆっくり聞きます。", "I listen slowly to complicated stories."],
+    ["仕方がありません。", "It can't be helped."],
+    ["部屋がありませんが、仕方がありません。", "There's no room, but it can't be helped."],
+    ["料理の仕方を教えてください。", "Please teach me how to cook."],
+    ["猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
+    ["丁寧な字で書いてください。", "Please write in neat handwriting."],
+    ["公務員の客にも、丁寧に話します。", "I speak politely to the guest who is a public official too."],
+    ["あの客は公務員です。", "That guest over there is a public official."],
+    ["公務員の仕事で、この町に来ました。", "They came to this town for their work as an official."],
+    ["予約したのに、部屋がありません。", "Even though I booked, there's no room."],
+    ["約束したのに、来ませんでした。", "Even though we promised, they didn't come."],
+    ["早く寝たのに、眠いです。", "Even though I went to bed early, I'm sleepy."],
+    ["雨なのに、出かけました。", "Even though it was raining, I went out."],
+    ["高いのに、買いました。", "Even though it was expensive, I bought it."],
+    ["不便なのに、この旅館は客が多いです。", "Even though it's inconvenient, this inn has many guests."],
+    ["予約の紙が複雑なので、間違えてしまいました。", "The booking sheet is complicated, so I went and made a mistake."],
+    ["猫又さんは、予約の仕方を変えました。", "Nekomata changed the way of taking bookings."],
+    ["丁寧に説明したのに、客は怒りました。", "Even though I explained carefully, the guest got angry."],
+    ["公務員の客は、丁寧な人でした。", "The guest who is a public official was a polite person."],
+    ["不便でも、静かな町が好きです。", "Even if it's inconvenient, I like a quiet town."],
+    ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone."],
+    ["遅れたのは、仕方がありません。", "Being late can't be helped."],
+    ["丁寧に話すのは、難しいです。", "Speaking politely is difficult."],
+    ["急いで来たのに、部屋がありませんでした。", "Even though I hurried here, there was no room."],
+    ["公務員の客は、部屋がなくても怒りませんでした。", "The guest who is a public official didn't get angry even without a room."]
+  ],
+  "dialogue": [
+    ["clerk", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],
+    ["nekomata", "すみません。予約の紙が複雑で、私が間違えてしまいました。", "I'm so sorry. The booking sheet is complicated, and I went and made a mistake."],
+    ["clerk", "そうですか……。仕事で来たのに、どこで寝ればいいですか。", "I see… I came here for work, but where am I supposed to sleep?"],
+    ["kappa", "私たちの部屋を使ってください。私たちは外で寝てもいいです。", "Please use our room. We don't mind sleeping outside."],
+    ["you", "今夜は暑いので、外でも大丈夫です。", "It's hot tonight, so outside is fine."],
+    ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thank you. Then I'll put futons out for you."]
+  ],
+  "questions": [
+    ["What is the official's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
+    ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Nekomata was sleepy", "The phone was broken"],
+    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the official's room"]
+  ],
+  "homework": [
+    ["予約[したけど]のに、部屋がありません。", "した", "する", "Even though I booked, there's no room.", "Put the plain form straight before のに: 予約したのに."],
+    ["雨[のに]、出かけました。", "なのに", "だのに", "Even though it was raining, I went out.", "With a noun, use な before のに: 雨なのに."],
+    ["早く[寝ますのに]、眠いです。", "寝たのに", "寝てのに", "Even though I went to bed early, I'm sleepy.", "Use the plain form before のに, not the ます-form: 寝たのに."],
+    ["猫又さんは[丁寧な]謝りました。", "丁寧に", "丁寧く", "Nekomata apologized politely.", "To say how someone does something, a な-adjective takes に: 丁寧に."]
+  ],
+  "translate": [
+    ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便."],
+    ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑."],
+    ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is 仕方がありません."],
+    ["That guest over there is a public official.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “public official”, so it is 公務員."]
+  ],
+  "essay": [
+    {"title": "No room", "lines": [
+      ["夜おそく、公務員の客が来ました。", "Late at night, a guest who is a public official arrived."],
+      ["その客は予約[したけど]のに、部屋がありませんでした。", "した", "する", "Even though that guest had booked, there was no room.", "Put the plain form straight before のに: したのに."],
+      ["猫又さんは、丁寧に謝りました。", "Nekomata apologized politely."]
+    ]},
+    {"title": "Our room", "lines": [
+      ["予約の紙が[不便]で、猫又さんは間違えました。", "複雑", "複雑い", "The booking sheet was complicated, and Nekomata made a mistake.", "A sheet that is hard to understand is 複雑."],
+      ["私たちは、部屋を客にあげました。", "We gave our room to the guest."],
+      ["今夜は、外で寝ます。", "Tonight, we'll sleep outside."]
+    ]}
+  ],
+  "call": {
+    "from": "nekomata",
+    "about": "Nekomata calls you outside, after the official goes to bed.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["nekomata", "もしもし、猫又だよ。", "Hello, it's Nekomata."],
+      ["you", "もしもし、猫又さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
+      ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],
+      ["nekomata", "外は寒くない？", "Isn't it cold outside?"],
+      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["暑いので、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
+      ["nekomata", "よかった。じゃ、おやすみなさい。", "Good. Well, good night."]
+    ]
+  }
+}

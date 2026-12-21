@@ -1,0 +1,110 @@
+{
+  "words": {
+    "以上": ["or more; over", "三時間以上歩きました。", "We walked for over three hours."],
+    "以外": ["except; other than", "獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
+    "こう": ["like this; this way", "石に、こう書いてあります。", "It's written like this on the stone."],
+    "そんな": ["that kind of; such", "そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
+    "あんな": ["that kind of (over there)", "あんな大きい湖は初めてです。", "It's my first time seeing a lake that big."],
+    "ああ": ["like that; that way", "先生はああ言いました。", "That's what the teacher said."],
+    "湖": ["lake", "山の向こうに、湖があります。", "There's a lake beyond the mountain."],
+    "経済": ["economy; economics", "経済の本を読みます。", "I read books about economics."],
+    "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is tea."],
+    "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."]
+  },
+  "grammar": {
+    "G146": {
+      "explain": "Plain form + はずです: “should be; is expected to …”. You say what you expect from what you know: 湖は、この道の向こうにあるはずです “The lake should be beyond this road”. With a noun use の: 獏さんのはずです; with a な-adjective use な: 静かなはずです.",
+      "examples": [["湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."], ["獏さんはもう着いたはずです。", "Baku should have arrived already."]]
+    }
+  },
+  "sentences": [
+    ["三時間以上歩きました。", "We walked for over three hours."],
+    ["百人以上の客が来ました。", "Over 100 guests came."],
+    ["十キロ以上は歩けません。", "I can't walk more than ten kilometers."],
+    ["獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
+    ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."],
+    ["日曜日以外は、毎日働きます。", "I work every day except Sunday."],
+    ["石に、こう書いてあります。", "It's written like this on the stone."],
+    ["こうすれば、よく眠れます。", "If you do it this way, you'll sleep well."],
+    ["こう持ってください。", "Please hold it like this."],
+    ["そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
+    ["そんな物は食べません。", "I don't eat things like that."],
+    ["そんな夢を見たんですか。", "You had a dream like that?"],
+    ["あんな大きい湖は初めてです。", "It's my first time seeing a lake that big."],
+    ["あんな高い山に登りたいです。", "I want to climb a high mountain like that."],
+    ["あんな静かな町に住みたいです。", "I'd like to live in a quiet town like that."],
+    ["先生はああ言いました。", "That's what the teacher said."],
+    ["ああすれば、簡単です。", "If you do it like that, it's easy."],
+    ["ああいう人になりたいです。", "I want to become a person like that."],
+    ["山の向こうに、湖があります。", "There's a lake beyond the mountain."],
+    ["湖の水は、とても冷たいです。", "The lake water is very cold."],
+    ["湖のそばで、休みました。", "We rested by the lake."],
+    ["経済の本を読みます。", "I read books about economics."],
+    ["大学で経済を勉強しました。", "I studied economics at university."],
+    ["この町の産業は、お茶です。", "This town's industry is tea."],
+    ["古い町には、いろいろな産業があります。", "The old town has all kinds of industries."],
+    ["この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
+    ["お茶の生産は、春に始まります。", "Tea production starts in spring."],
+    ["湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."],
+    ["獏さんはもう着いたはずです。", "Baku should have arrived already."],
+    ["夜は、湖のそばは涼しいはずです。", "It should be cool by the lake at night."],
+    ["古い町まで、あと一日以上かかるはずです。", "It should take more than one more day to reach the old town."],
+    ["地図にこう書いてあるので、正しいはずです。", "The map says this, so it should be right."],
+    ["獏さん以外の客は、もう寝ました。", "The guests other than Baku have gone to sleep."],
+    ["そんな夢は見たくありません。", "I don't want to have a dream like that."],
+    ["あんな人になりたいです。", "I want to be a person like that."],
+    ["ああ書いてありますが、湖は遠いです。", "It says that, but the lake is far."],
+    ["この町の経済は、お茶の生産で動いています。", "This town's economy runs on tea production."],
+    ["新しい産業が、町を元気にしました。", "A new industry livened up the town."]
+  ],
+  "dialogue": [
+    ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. It's written like this on the stone: “Two kilometers to the lake.”"],
+    ["baku", "湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."],
+    ["you", "獏さんは、夢以外、何も食べませんか。", "Baku, don't you eat anything except dreams?"],
+    ["baku", "はい。でも、今日は食べすぎました。", "No. But today I ate too many."],
+    ["kappa", "そんなに食べたら、おなかがおかしくなるよ。", "If you eat that many, your stomach will feel strange."],
+    ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a big lake over there."]
+  ],
+  "questions": [
+    ["What is written on the stone?", "Two kilometers to the lake", "Ten kilometers to the town", "No entry"],
+    ["What does Baku eat?", "Only dreams", "Fish and rice", "Sweets"],
+    ["What can you see at the end?", "A big lake", "A big castle", "A lighthouse"]
+  ],
+  "homework": [
+    ["湖は、この道の向こうに[あるのはず]です。", "あるはず", "あったはず", "The lake should be beyond this road.", "A verb goes straight before はず: あるはずです."],
+    ["獏さんはもう[着きますはず]です。", "着いたはず", "着くのはず", "Baku should have arrived already.", "Use the plain form before はず; for something already done, the た-form: 着いたはずです."],
+    ["夜は、湖のそばは[涼しいなはず]です。", "涼しいはず", "涼しかったはず", "It should be cool by the lake at night.", "An い-adjective goes straight before はず: 涼しいはずです."],
+    ["獏さんは、夢[以上]、何も食べません。", "以外", "以下", "Baku eats nothing except dreams.", "“Except” is 以外; 以上 means “or more”."]
+  ],
+  "translate": [
+    ["We walked for over three hours.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “over three hours”, so it is 以上."],
+    ["There's a lake beyond the mountain.", "山の向こうに、[海]があります。", "湖", "湖な", "The teacher wrote “lake”, so it is 湖."],
+    ["I don't eat things like that.", "[こう]物は食べません。", "そんな", "そう", "Before a noun, “like that” is そんな."],
+    ["This town is famous for producing tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産."]
+  ],
+  "essay": [
+    {"title": "The stone sign", "lines": [
+      ["道に、古い石がありました。", "There was an old stone by the road."],
+      ["石に、「湖まで二キロ」と書いてありました。", "On the stone, it said “Two kilometers to the lake.”"],
+      ["獏さんは「湖は、この道の向こうに[あるのはず]です」と言いました。", "あるはず", "あったはず", "Baku said, “The lake should be beyond this road.”", "A verb goes straight before はず: あるはずです."]
+    ]},
+    {"title": "The lake", "lines": [
+      ["少し歩くと、[あんなに]大きい湖が見えました。", "あんな", "あれ", "After walking a little, we saw a big lake over there.", "Before a noun or adjective + noun, use あんな."],
+      ["湖の水は、とても冷たかったです。", "The lake water was very cold."],
+      ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."]
+    ]}
+  ],
+  "meet": {
+    "who": "tengu",
+    "about": "Tengu is resting on a rock by the stone signpost.",
+    "lines": [
+      ["tengu", "こんばんは。どこへ行く？", "Good evening. Where are you headed?"],
+      ["you", "湖まで行きます。", "Say you're going to the lake.", ["湖へ行きます。"], ["湖まで来ます。", "海まで行きます。"]],
+      ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is more than two kilometers from here."],
+      ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
+      ["tengu", "そうか。湖のそばは涼しいはずだよ。", "I see. It should be cool by the lake."],
+      ["you", "ありがとうございます。行ってみます。", "Thank Tengu and say you'll go and see.", ["どうもありがとうございます。行ってみます。"], ["ありがとうございます。来てみます。", "ごめんなさい。行ってみます。"]],
+      ["tengu", "ゆっくり行きなさい。", "Take your time."]
+    ]
+  }
+}

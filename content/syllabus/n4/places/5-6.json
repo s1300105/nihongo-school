@@ -1,0 +1,130 @@
+{
+  "words": {
+    "小学校": ["elementary school", "島に小学校があります。", "There's an elementary school on the island."],
+    "中学校": ["junior high school", "兄は中学校に行っています。", "My older brother goes to junior high."],
+    "高校": ["high school", "高校は町にあります。", "The high school is in town."],
+    "高校生": ["high school student", "姉は高校生です。", "My older sister is a high school student."],
+    "大学生": ["university student", "大学生になりたいです。", "I want to become a university student."],
+    "先輩": ["senior (at school or work)", "先輩に聞きました。", "I asked my senior."],
+    "字": ["written character; handwriting", "字がきれいですね。", "Your handwriting is nice."],
+    "漫画": ["manga; comic", "漫画を読みます。", "I read manga."],
+    "校長": ["principal (of a school)", "校長先生はやさしいです。", "The principal is kind."],
+    "講堂": ["school hall; auditorium", "講堂で歌いました。", "We sang in the school hall."],
+    "試験": ["exam", "明日は試験です。", "There's an exam tomorrow."],
+    "予習": ["preparing lessons (before class)", "予習をしました。", "I prepared for class."],
+    "復習": ["review (after class)", "毎日、復習します。", "I review every day."],
+    "教育": ["education", "島の教育はいいです。", "Education on the island is good."]
+  },
+  "grammar": {
+    "G114": {
+      "explain": "Dictionary form (often the potential form) + ようになりました: “have come to (be able to) …”, a change that happened over time. 泳げるようになりました “(I) can swim now”. With ない: 〜なくなりました.",
+      "examples": [["子どもたちは泳げるようになりました。", "The children can swim now."], ["人魚さんは字が読めるようになりました。", "Ningyo can read characters now."]]
+    }
+  },
+  "sentences": [
+    ["島に小学校があります。", "There's an elementary school on the island."],
+    ["小学校の子どもは十人です。", "There are ten children at the elementary school."],
+    ["小学校で泳ぎ方を教えます。", "I'll teach swimming at the elementary school."],
+    ["兄は中学校に行っています。", "My older brother goes to junior high."],
+    ["中学校は島の向こうです。", "The junior high is across from the island."],
+    ["来年、中学校に入ります。", "Next year I start junior high."],
+    ["高校は町にあります。", "The high school is in town."],
+    ["高校まで船で行きます。", "I go to high school by boat."],
+    ["高校の先生になりたいです。", "I want to be a high school teacher."],
+    ["姉は高校生です。", "My older sister is a high school student."],
+    ["高校生は船で町に行きます。", "High school students go to town by boat."],
+    ["大学生になりたいです。", "I want to become a university student."],
+    ["兄は大学生です。", "My older brother is a university student."],
+    ["大学生の先輩と話しました。", "I talked with a senior who is a university student."],
+    ["私は高校生です。", "I'm a high school student."],
+    ["先輩に聞きました。", "I asked my senior."],
+    ["先輩は泳ぎ方が上手です。", "My senior swims well."],
+    ["先輩と一緒に帰ります。", "I go home with my senior."],
+    ["字がきれいですね。", "Your handwriting is nice."],
+    ["この字は何ですか。", "What is this character?"],
+    ["大きい字で書いてください。", "Please write in big letters."],
+    ["漫画を読みます。", "I read manga."],
+    ["漫画で日本語を勉強しました。", "I studied Japanese with manga."],
+    ["校長先生はやさしいです。", "The principal is kind."],
+    ["講堂で歌いました。", "We sang in the school hall."],
+    ["明日は試験です。", "There's an exam tomorrow."],
+    ["予習をしました。", "I prepared for class."],
+    ["毎日、復習します。", "I review every day."],
+    ["島の教育はいいです。", "Education on the island is good."],
+    ["子どもたちは泳げるようになりました。", "The children can swim now."],
+    ["人魚さんは字が読めるようになりました。", "Ningyo can read characters now."],
+    ["漫画を読むようになりました。", "I've started reading manga."],
+    ["朝早く起きられるようになりました。", "I can get up early now."],
+    ["島の生活に慣れて、よく歩くようになりました。", "I got used to island life and now walk a lot."],
+    ["妹は小学校の一年生です。", "My sister is in the first year of primary school."],
+    ["中学校で英語を勉強しました。", "I studied English at junior high."],
+    ["高校まで歩いて行きます。", "I walk to high school."],
+    ["高校生がたくさん来ました。", "Lots of high school students came."],
+    ["漫画はおもしろいです。", "Manga is fun."],
+    ["校長先生に会いました。", "I met the principal."],
+    ["校長は講堂で話しました。", "The principal spoke in the hall."],
+    ["講堂は大きいです。", "The hall is big."],
+    ["試験の前に勉強します。", "I study before the exam."],
+    ["試験は難しかったです。", "The exam was hard."],
+    ["明日の予習をします。", "I'll prepare for tomorrow's lesson."],
+    ["予習は大事です。", "Preparing for lessons is important."],
+    ["試験の前に復習しました。", "I reviewed before the exam."],
+    ["復習は大事です。", "Reviewing is important."],
+    ["教育の仕事は大変です。", "Work in education is hard."],
+    ["子どもの教育を考えます。", "I think about children's education."],
+    ["大学生になって、町に住みます。", "When I become a university student, I'll live in town."]
+  ],
+  "dialogue": [
+    ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],
+    ["ningyo", "すごいね！小学校のみんなが泳げるようになったね。", "That's great! Everyone at the elementary school can swim now."],
+    ["you", "人魚さんも、字が読めるようになりましたね。", "You can read characters now too, Ningyo."],
+    ["ningyo", "うん。高校生の先輩が教えてくれたんだ。漫画も読めるようになったよ。", "Yeah. An older student in high school taught me. I can read manga now too."],
+    ["kappa", "私は漫画が大好き！", "I love manga!"],
+    ["kid", "僕も！かっぱさん、一緒に読もう。", "Me too! Kappa, let's read together."]
+  ],
+  "questions": [
+    ["What can the children do now?", "Swim", "Read manga", "Walk on the slope"],
+    ["Who taught Ningyo to read?", "An older student in high school", "The principal", "Kappa"],
+    ["What can Ningyo read now?", "Manga", "Maps only", "Nothing yet"]
+  ],
+  "homework": [
+    ["子どもたちは[泳げるになりました]。", "泳げるようになりました", "泳げるようなりました", "The children can swim now.", "For a change over time, use 〜ようになりました."],
+    ["人魚さんは字が[読むようになりました]。", "読めるようになりました", "読むれるようになりました", "Ningyo can read characters now.", "For “can”, use the potential form: 読める + ようになりました."],
+    ["姉は[高校]です。", "高校生", "高校の", "My older sister is a high school student.", "A person who goes to high school is a 高校生; 高校 is the school."],
+    ["先輩[が]聞きました。", "に", "を", "I asked my senior.", "The person you ask takes に."]
+  ],
+  "translate": [
+    ["There's an elementary school on the island.", "島に[中学校]があります。", "小学校", "小学校な", "The teacher wrote “elementary school”, so it is 小学校; 中学校 is junior high."],
+    ["I want to become a university student.", "[高校生]になりたいです。", "大学生", "大学生な", "The teacher wrote “university student”, so it is 大学生."],
+    ["I read manga.", "[字]を読みます。", "漫画", "漫画な", "The teacher wrote “manga”, so it is 漫画."],
+    ["I review every day.", "毎日、[予習]します。", "復習", "復習が", "The teacher wrote “review”, so it is 復習; 予習 is preparing before class."]
+  ],
+  "essay": [
+    {"title": "The island school", "lines": [
+      ["今日、島の小学校に行きました。", "Today we went to the island elementary school."],
+      ["人魚さんが子どもたちに泳ぎ方を教えました。", "Ningyo taught the children how to swim."],
+      ["子どもたちは泳げる[ようなり]ました。", "ようになり", "ようになる", "The children came to be able to swim.", "For a change over time, use 〜ようになりました."]
+    ]},
+    {"title": "Manga", "lines": [
+      ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],
+      ["今は漫画も[読みる]ようになりました。", "読める", "読むれる", "Now Ningyo can read manga too.", "The potential form of 読む is 読める."],
+      ["私も漫画が大好きです。", "I love manga too."]
+    ]}
+  ],
+  "call": {
+    "from": "ningyo",
+    "about": "Ningyo calls from the school, excited.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ningyo", "もしもし、人魚だよ。", "Hello, it's Ningyo."],
+      ["you", "もしもし、人魚さん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["ningyo", "小学校の子どもたち、みんな泳げるようになったよ！", "All the children at the elementary school can swim now!"],
+      ["you", "よかったですね！", "Say that's great.", ["よかったです。"], ["残念ですね。", "いただきます。"]],
+      ["ningyo", "私も漫画が読めるようになったよ。", "And I can read manga now too."],
+      ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["すごい！漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
+      ["ningyo", "うん、とても楽しい！じゃ、またね。", "Yeah, really fun! See you."],
+      ["you", "はい、また。しつれいします。", "Say see you, then end the call politely.", ["また。しつれいします。"], ["いただきます。しつれいします。", "おはようございます。しつれいします。"]],
+      ["ningyo", "またね。", "Bye."]
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "words": {
+    "一生懸命": ["as hard as you can", "一生懸命練習します。", "I'll practice as hard as I can."],
+    "ねっしん": ["eager; keen", "鬼さんはねっしんです。", "Oni is keen."],
+    "恥ずかしい": ["embarrassed; shy", "人の前で話すのは恥ずかしいです。", "Speaking in front of people is embarrassing."],
+    "遠慮": ["holding back; (with する) to hold back", "遠慮はいりません。", "There's no need to hold back."],
+    "試合": ["match; game", "明日は太鼓の試合です。", "Tomorrow is the drum contest."],
+    "勝つ": ["to win", "試合に勝ちました。", "We won the match."],
+    "負ける": ["to lose", "試合に負けました。", "We lost the match."]
+  },
+  "grammar": {
+    "G122": {
+      "explain": "Verb て-form + いただけませんか: “Could you please …?” A very polite request, for someone above you or someone you don't know well. 太鼓を教えていただけませんか. More polite than 〜てください and 〜てくれませんか.",
+      "examples": [["太鼓を教えていただけませんか。", "Could you please teach me the drum?"], ["もう一度打っていただけませんか。", "Could you please play it once more?"]]
+    }
+  },
+  "sentences": [
+    ["一生懸命練習します。", "I'll practice as hard as I can."],
+    ["鬼さんは一生懸命太鼓を打ちました。", "Oni played the drum as hard as possible."],
+    ["一生懸命走りました。", "I ran as hard as I could."],
+    ["鬼さんはねっしんです。", "Oni is keen."],
+    ["ねっしんに練習しました。", "I practiced keenly."],
+    ["ねっしんな生徒ですね。", "What a keen student."],
+    ["人の前で話すのは恥ずかしいです。", "Speaking in front of people is embarrassing."],
+    ["少し恥ずかしいです。", "I'm a little shy."],
+    ["恥ずかしいですから、小さい声で話しました。", "I was shy, so I spoke in a small voice."],
+    ["遠慮はいりません。", "There's no need to hold back."],
+    ["遠慮して、何も言いませんでした。", "I held back and didn't say anything."],
+    ["鬼さんは遠慮して、後ろにいました。", "Oni held back and stayed at the back."],
+    ["明日は太鼓の試合です。", "Tomorrow is the drum contest."],
+    ["試合を見に行きます。", "I'll go to see the match."],
+    ["隣の町と試合をします。", "We'll have a match with the next town."],
+    ["試合に勝ちました。", "We won the match."],
+    ["鬼さんは「勝ちたい」と言いました。", "Oni said they wanted to win."],
+    ["一生懸命練習すれば、勝てます。", "If you practice hard, you can win."],
+    ["試合に負けました。", "We lost the match."],
+    ["負けても、大丈夫です。", "It's fine even if we lose."],
+    ["負けるのは残念です。", "Losing is a pity."],
+    ["太鼓を教えていただけませんか。", "Could you please teach me the drum?"],
+    ["もう一度打っていただけませんか。", "Could you please play it once more?"],
+    ["ゆっくり話していただけませんか。", "Could you please speak slowly?"],
+    ["写真を写していただけませんか。", "Could you please take a photo?"],
+    ["練習を見ていただけませんか。", "Could you please watch my practice?"],
+    ["隣の町は試合に強いです。", "The next town is strong in contests."],
+    ["勝っても負けても、一生懸命打ちましょう。", "Win or lose, let's play as hard as we can."],
+    ["試合の前は、少し恥ずかしいです。", "Before a match, I'm a little shy."],
+    ["遠慮しましたから、何も食べませんでした。", "I held back, so I didn't eat anything."],
+    ["子どもたちはねっしんに練習します。", "The children practise eagerly."]
+  ],
+  "dialogue": [
+    ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],
+    ["kappa", "勝ちたいね！", "I hope we win!"],
+    ["you", "先生に聞きましょう。……すみません、鬼さんに太鼓を教えていただけませんか。", "Let's ask the teacher. …Excuse me, could you please teach Oni the drum?"],
+    ["ojiisan", "いいですよ。でも、一生懸命練習してくださいね。", "All right. But practice as hard as you can."],
+    ["oni", "はい！ねっしんに練習します。……でも、人の前は恥ずかしい。", "Yes! I'll practice keenly. …But being in front of people is embarrassing."],
+    ["ojiisan", "遠慮はいりません。大きい音で打ってください。", "No need to hold back. Play it loud."]
+  ],
+  "questions": [
+    ["What is tomorrow?", "A drum contest with the next town", "A dance class", "A trip to the island"],
+    ["Who do you ask to teach Oni?", "The old drum teacher", "Kitsune", "Kappa"],
+    ["What does Oni find embarrassing?", "Being in front of people", "Losing", "Practicing"]
+  ],
+  "homework": [
+    ["太鼓を[教えていただきませんか]。", "教えていただけませんか", "教えていただくませんか", "Could you please teach me the drum?", "The very polite request is 〜ていただけませんか, with け."],
+    ["もう一度[打っていただけますか]ませんか。", "打っていただけ", "打っていただき", "Could you please play it once more?", "Use 打っていただけませんか."],
+    ["試合[を]勝ちました。", "に", "が", "We won the match.", "What you win takes に: 試合に勝つ."],
+    ["人の前で話すのは[恥ずかしいな]です。", "恥ずかしい", "恥ずかしく", "Speaking in front of people is embarrassing.", "An い-adjective goes straight before です."]
+  ],
+  "translate": [
+    ["Oni said they wanted to win.", "鬼さんは「[負けたい]」と言いました。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい is want to lose."],
+    ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命を", "The teacher wrote “as hard as I can”, so it is 一生懸命."],
+    ["Tomorrow is the drum contest.", "明日は太鼓の[お祭り]です。", "試合", "試合な", "The teacher wrote “contest”, so it is 試合."],
+    ["Oni is keen.", "鬼さんは[恥ずかしい]です。", "ねっしん", "ねっしんな", "The teacher wrote “keen”, so it is ねっしん."]
+  ],
+  "essay": [
+    {"title": "The drum teacher", "lines": [
+      ["明日は隣の町と太鼓の試合です。", "Tomorrow there's a drum contest with the next town."],
+      ["私は先生に「鬼さんに太鼓を[教えるいただけませんか]」と聞きました。", "教えていただけませんか", "教えていただくませんか", "I asked the teacher, “Could you please teach Oni the drum?”", "Use the て-form before いただけませんか: 教えていただけませんか."],
+      ["先生は「いいですよ」と言いました。", "The teacher said yes."]
+    ]},
+    {"title": "Oni", "lines": [
+      ["鬼さんはねっしんに練習しました。", "Oni practiced keenly."],
+      ["でも、人の前は[うれしい]です。", "恥ずかしい", "恥ずかしいな", "But being in front of people is embarrassing.", "Oni said it was embarrassing: 恥ずかしい."],
+      ["明日、勝ってほしいです。", "I want Oni to win tomorrow."]
+    ]}
+  ]
+}

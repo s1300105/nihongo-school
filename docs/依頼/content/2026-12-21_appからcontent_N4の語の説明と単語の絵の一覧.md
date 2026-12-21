@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-21 |
 | 受けた日 | 2026-12-21 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-21 |
+| PR | [#365](https://github.com/s1300105/nihongo-school/pull/365)、[#368](https://github.com/s1300105/nihongo-school/pull/368) |
 | 計画 | content-8・content-9（このあと app-23・assets-17・app-24） |
 | 関係する文書 | [計画.md](../../計画.md) の 2.1 節、[教材の構成.md](../../教材の構成.md) |
 

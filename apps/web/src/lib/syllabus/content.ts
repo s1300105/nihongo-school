@@ -97,7 +97,7 @@ export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisf
  * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
 export type BuiltCallLine =
   | { who: Caller; ja: string; en: string }
-  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[] };
+  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
@@ -300,7 +300,9 @@ export function homeworkParts(kappa: string, fix: string, lessonTiles: string[])
     cursor = sp.at + sp.tile.length;
   }
   gap(ja.length);
-  return { ja, parts, wrong, fix: ja.slice(start, end) };
+  // what the part keeps around the brackets, so another correction (alt) is a whole part too: 忘れ[ます] → 忘れ + alt
+  const around: [string, string] = [ja.slice(start, p), ja.slice(q, end)];
+  return { ja, parts, wrong, fix: ja.slice(start, end), around };
 }
 
 /** Lesson tiles keep です and さん on their word (かっぱさんです); Kappa's pages show them apart, so a mistake can be one of them. */
@@ -519,8 +521,10 @@ export async function buildPlace(
     const k = sound ? await checked(plain, `${what}（河童の文）`) : await tag(plain, place.seq);
     const late = k.problems.filter((x) => x.kind === "word" && x.why === "later");
     if (late.length) bad(`間違いの文に未習の語：${late.map(problemText).join("、")}`);
-    // The third choice: another wrong correction, of the same piece.
-    if (alt === fix || alt === wrongText) bad("違う直しが、正しい直しか河童の部品と同じ");
+    // The third choice: another wrong correction, of the same part (with what the part keeps around the brackets, so the
+    // sentence it makes is the one checked here: docs/依頼/app/2026-12-21_reviewからapp_宿題と翻訳と作文の誤答候補から前後の文字が消える件.md).
+    const altPiece = hp.around[0] + alt + hp.around[1];
+    if (altPiece === hp.fix || altPiece === wrongText) bad("違う直しが、正しい直しか河童の部品と同じ");
     const altSentence = kappa.replace(/\[[^\]]*\]/, alt);
     if (altSentence === ja) bad("違う直しの文が正しい文と同じ");
     const ka = await tag(altSentence, place.seq);
@@ -551,7 +555,7 @@ export async function buildPlace(
     const grammarCodes = [...new Set(t.grammar.map((alts) => alts[0]))];
     const pieceWords = [...new Set([...(t.surfaces ?? []), ...(k.surfaces ?? [])].filter(([surface]) => surface && piece.includes(surface)).map(([, c]) => c))];
     const codes = pieceWords.length ? pieceWords : grammarCodes.length ? grammarCodes : t.words;
-    return { ...hp, alt, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes };
+    return { ja: hp.ja, parts: hp.parts, wrong: hp.wrong, fix: hp.fix, alt: altPiece, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes };
   };
   const isText = (x: unknown) => typeof x === "string" && !!x.trim();
   const fixShape = (row: unknown[]) => row.length === 5 && typeof row[1] === "string" && typeof row[2] === "string" && [row[0], row[3], row[4]].every(isText);
@@ -767,8 +771,12 @@ async function buildCall(
         const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
         if (t.readings?.length) readings.push(t.readings.join(""));
       }
-      for (const w of wrong) await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
-      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong });
+      const wrongReadings: string[] = [];
+      for (const w of wrong) {
+        const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
+        if (t.readings?.length) wrongReadings.push(t.readings.join(""));
+      }
+      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])] });
     } else {
       const [who, ja, en] = row as string[];
       if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {

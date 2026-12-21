@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-22 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-22 |
+| 済んだ日 | 2026-12-22 |
+| PR | #388 |
 | 関係する文書 | [計画の1節](../../計画.md)・[通し点検 #376](https://github.com/s1300105/nihongo-school/pull/376)・[台本 #377](https://github.com/s1300105/nihongo-school/pull/377)・[夏の関所の点検](https://github.com/s1300105/nihongo-school/pull/371#issuecomment-7916986829) |
 
 ## 何を

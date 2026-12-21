@@ -51,9 +51,9 @@
     ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],
     ["kappa", "勝ちたいね！", "I hope we win!"],
     ["you", "先生に聞きましょう。……すみません、鬼さんに太鼓を教えていただけませんか。", "Let's ask the teacher. …Excuse me, could you please teach Oni the drum?"],
-    ["ojiisan", "いいですよ。でも、一生懸命練習してくださいね。", "All right. But practice as hard as you can."],
+    ["teacher", "いいですよ。でも、一生懸命練習してくださいね。", "All right. But practice as hard as you can."],
     ["oni", "はい！ねっしんに練習します。……でも、人の前は恥ずかしい。", "Yes! I'll practice keenly. …But being in front of people is embarrassing."],
-    ["ojiisan", "遠慮はいりません。大きい音で打ってください。", "No need to hold back. Play it loud."]
+    ["teacher", "遠慮はいりません。大きい音で打ってください。", "No need to hold back. Play it loud."]
   ],
   "questions": [
     ["What is tomorrow?", "A drum contest with the next town", "A dance class", "A trip to the island"],
@@ -62,7 +62,7 @@
   ],
   "homework": [
     ["太鼓を[教えていただきませんか]。", "教えていただけませんか", "教えていただくませんか", "Could you please teach me the drum?", "The very polite request is 〜ていただけませんか, with け."],
-    ["もう一度[打っていただけますか]ませんか。", "打っていただけ", "打っていただき", "Could you please play it once more?", "Use 打っていただけませんか."],
+    ["もう一度[打っていただけますか]ませんか。", "打っていただけ", "打っていただい", "Could you please play it once more?", "Use 打っていただけませんか."],
     ["試合[を]勝ちました。", "に", "が", "We won the match.", "What you win takes に: 試合に勝つ."],
     ["人の前で話すのは[恥ずかしいな]です。", "恥ずかしい", "恥ずかしく", "Speaking in front of people is embarrassing.", "An い-adjective goes straight before です."]
   ],

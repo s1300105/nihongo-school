@@ -60,7 +60,7 @@
     ["少し[休むら]どうですか。", "休んだら", "休んで", "Why don't you rest a little?", "Use the た-form + ら: 休んだらどうですか."],
     ["早く[寝ますら]どうですか。", "寝たら", "寝るなら", "Why don't you go to bed early?", "Use the た-form + ら: 寝たらどうですか."],
     ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some tea?", "A suggestion is about now: 〜たらどうですか."],
-    ["獏さんは、夜、[眠りません]。", "眠れません", "眠られません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
+    ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
   ],
   "translate": [
     ["Last night I had a happy dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢."],
@@ -71,7 +71,7 @@
   "essay": [
     {"title": "The teahouse on the pass", "lines": [
       ["夕方、山の茶屋で獏さんに会いました。", "In the evening, we met Baku at the mountain teahouse."],
-      ["獏さんは、夢を食べすぎて、[眠りません]でした。", "眠れません", "眠られません", "Baku had eaten too many dreams and couldn't sleep.", "“Can't” uses the potential form: 眠れません."],
+      ["獏さんは、夢を食べすぎて、[眠りません]でした。", "眠れません", "眠るません", "Baku had eaten too many dreams and couldn't sleep.", "“Can't” uses the potential form: 眠れません."],
       ["今朝は寝坊もしました。", "Baku overslept this morning too."]
     ]},
     {"title": "A suggestion", "lines": [

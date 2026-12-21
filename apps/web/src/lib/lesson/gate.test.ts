@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -79,6 +79,13 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
         if (x.kind === "spot") expect(clash(x.right, x.parts[x.wrong].text), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
       }
   }, 120000);
+
+  it("has the tengu say nihongo-content's lines (content/syllabus/<rank>/scenes.json)", () => {
+    const file = new URL(`../../../../../content/syllabus/${rank}/scenes.json`, import.meta.url);
+    if (!existsSync(file)) return;
+    const { gate } = JSON.parse(readFileSync(file, "utf8")) as { gate: Record<string, [string, string][]> };
+    for (const [part, lines] of Object.entries(gate)) expect(GATE_LINES[rank][part as keyof (typeof GATE_LINES)[typeof rank]]).toEqual(lines);
+  });
 
   it("has the tengu say only what has been taught by the gate", () => {
     expect(problems[rank]).toEqual([]);

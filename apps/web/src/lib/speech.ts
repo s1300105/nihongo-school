@@ -51,23 +51,26 @@ export const GATE_LINES = {
       ["もう一度勉強して、また来て。", "Study some more, and come again."],
     ],
   },
-  // At N4's Summer Gate (on the Dream Pass): old-fashioned and stiff, plain to the student (docs/世界観.md, 4.5 節).
-  // Stand-in lines, to be replaced by nihongo-content's (docs/計画.md, content-10). N5 and N4's words and forms only.
+  // At N4's Summer Gate (on the Dream Pass): old-fashioned and firm, plain to the student (docs/世界観.md, 4.5 節).
+  // From content/syllabus/n4/scenes.json (nihongo-content; kept the same in lib/lesson/gate.test.ts).
   n4: {
     before: [
-      ["よく来た。夏は楽しかったか。", "You made it. Did you enjoy the summer?"],
-      ["この門の先は、秋の古い都だ。", "Past this gate is the old capital, in autumn."],
-      ["先へ進みたいなら、テストを受けなさい。", "If you want to go on, take this test."],
+      ["また会ったな。", "So we meet again."],
+      ["夏の旅行は、楽しかったか。", "Did you enjoy your summer journey?"],
+      ["この門の先は、秋の国だ。", "Past this gate is the autumn land."],
+      ["秋の国に行きたければ、試験を受けてもらおう。", "If you want to go there, you must take my test."],
     ],
     pass: [
       ["よくやった。", "Well done."],
-      ["秋の都へ進んでもよい。", "You may go on to the autumn capital."],
+      ["夏の旅行で、ずいぶん強くなったな。", "Your summer journey has made you much stronger."],
+      ["秋の国に行ってもよい。", "You may go on to the autumn land."],
     ],
     grammar: [["言葉は、ここまでだ。次は文法だ。", "That's all for words. Next, grammar."]],
-    reading: [["最後は、読む、聞くだ。よく聞きなさい。", "Last: reading and listening. Listen well."]],
+    reading: [["最後は、読むことと聞くことだ。しっかり聞きなさい。", "Last: reading and listening. Listen carefully."]],
     fail: [
-      ["まだだ。", "Not yet."],
-      ["もう一度勉強してから、また来なさい。", "Study some more, then come again."],
+      ["まだ足りない。", "Not enough yet."],
+      ["もう一度復習して、また来なさい。", "Review once more, and come again."],
+      ["君なら、きっとできる。", "You can do it. I'm sure of it."],
     ],
   },
 } as const;

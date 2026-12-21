@@ -161,17 +161,72 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
  *  2. if the best candidate is one of the wrong answers (or its reading), it is wrong;
  *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside; the rest are judged
  *     by saidRight.
- * Numbers heard as digits are read both ways (withNumbersRead).
+ * Numbers heard as digits are read both ways (withNumbersRead), and each step also compares the line and what was
+ * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
+ * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
  */
 export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[]): boolean {
   const said = heard.map((h) => withNumbersRead(h).map(bySound));
   const right = answers.map(bySound);
   const off = wrong.map(bySound);
+  // the same, with counted numbers as digits: compared only with each other
+  const asDigits = (x: string) => bySound(numbersAsDigits(x));
+  const saidD = heard.map(asDigits);
+  const rightD = answers.map(asDigits);
+  const offD = wrong.map(asDigits);
   const best = (h: string, xs: string[]) => Math.max(0, ...xs.map((x) => closeness(h, x)));
-  if (said.some((g) => g.some((h) => right.includes(h)))) return true;
-  if (said[0]?.some((h) => off.includes(h))) return false;
-  const rest = said.filter((g) => !g.some((h) => off.includes(h) || best(h, off) > best(h, right)));
+  const isOff = (i: number) => {
+    const d = saidD[i];
+    return said[i].some((h) => off.includes(h) || best(h, off) > best(h, right)) || offD.includes(d) || best(d, offD) > best(d, rightD);
+  };
+  if (said.some((g) => g.some((h) => right.includes(h))) || saidD.some((d) => rightD.includes(d))) return true;
+  if (said[0]?.some((h) => off.includes(h)) || (saidD.length > 0 && offD.includes(saidD[0]))) return false;
+  const rest = said.filter((_, i) => !isOff(i));
   return saidRight(rest.flat(), answers);
+}
+
+const KANJI_DIGIT: Record<string, number> = { 〇: 0, 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const KANJI_UNIT: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
+/** A number in kanji (三百, 千五百, 二万三千, 十二): its value, or NaN. */
+export function kanjiNumber(k: string): number {
+  let total = 0;
+  let section = 0; // below 万
+  let digit = -1; // a digit waiting for its unit
+  for (const ch of k) {
+    if (ch in KANJI_DIGIT) {
+      if (digit >= 0) return NaN;
+      digit = KANJI_DIGIT[ch];
+    } else if (ch in KANJI_UNIT) {
+      section += (digit < 0 ? 1 : digit) * KANJI_UNIT[ch];
+      digit = -1;
+    } else if (ch === "万") {
+      total += (section + Math.max(digit, 0) || 1) * 10000;
+      section = 0;
+      digit = -1;
+    } else return NaN;
+  }
+  return total + section + Math.max(digit, 0);
+}
+// What a number is counted in, in the lessons: 六つ, 三百円, 二時半, 三十分, 二枚, 一本, 九月, 八日, 三人, 二回…
+const COUNTER = "つ個円時分秒枚本冊杯台匹頭月日人回歳才階番週年";
+/**
+ * The line with its counted numbers written as digits, so a line and what speech recognition wrote compare alike:
+ * 六つ and ６つ are 6つ, 三百円 is 300円, 二時半 is 2時半, a phone number 五、九、二 or 5 9 2 is 592. Kanji that are not
+ * a count stay (一緒, もう一度, 十分あります).
+ */
+export function numbersAsDigits(s: string): string {
+  let t = s.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
+  // a number read digit by digit: 五、九、二 → 592 (and 5 9 2 → 592)
+  t = t.replace(/[〇零一二三四五六七八九](?:[\s、,・-]*[〇零一二三四五六七八九]){2,}/g, (r) =>
+    /[\s、,・-]/.test(r) || !/[十百千万]/.test(r) ? [...r.replace(/[\s、,・-]/g, "")].map((ch) => KANJI_DIGIT[ch]).join("") : r,
+  );
+  t = t.replace(/\d(?:[\s、,・-]+\d){2,}/g, (r) => r.replace(/\D/g, ""));
+  // a counted number: 三百円 → 300円 (but not 十分 meaning "enough")
+  return t.replace(new RegExp(`[〇零一二三四五六七八九十百千万]+(?=[${COUNTER}])`, "g"), (k, at: number) => {
+    if (k === "十" && t[at + 1] === "分" && /^[あにな]/.test(t.slice(at + 2))) return k;
+    const n = kanjiNumber(k);
+    return Number.isNaN(n) ? k : String(n);
+  });
 }
 
 const DIGIT = ["ゼロ", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];

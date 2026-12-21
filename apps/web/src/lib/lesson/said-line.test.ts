@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltCallLine } from "@/lib/syllabus/content";
 import { notesFor, offlineTagger, placeFiles } from "@/lib/syllabus/offline";
-import { saidLine } from "./kana";
+import { numbersAsDigits, saidLine } from "./kana";
 
 type You = Extract<BuiltCallLine, { who: "you" }>;
 
@@ -38,16 +38,73 @@ describe("saying a line of a call (docs/依頼/app/2026-12-21_reviewからapp_N4
   });
 });
 
+describe("numbers recognized as digits (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md)", () => {
+  const line = (answers: string[], wrong: string[]) => (heard: string) => saidLine([heard], answers, wrong);
+
+  it("writes counted numbers as digits, and leaves other kanji", () => {
+    expect(numbersAsDigits("りんごを六つ、みかんを八つ")).toBe("りんごを6つ、みかんを8つ");
+    expect(numbersAsDigits("千五百円です。")).toBe("1500円です。");
+    expect(numbersAsDigits("二時半です。三十分ですね。")).toBe("2時半です。30分ですね。");
+    expect(numbersAsDigits("五、九、二ですか。")).toBe("592ですか。");
+    expect(numbersAsDigits("5 9 2 ですか")).toBe("592 ですか");
+    expect(numbersAsDigits("８５円")).toBe("85円");
+    for (const s of ["一緒に行きます。", "もう一度言ってください。", "時間は十分あります。"]) expect(numbersAsDigits(s)).toBe(s);
+  });
+
+  it("does not pass swapped quantities, and passes the right ones (n5 2-9)", () => {
+    const say = line(["りんごを六つ、みかんを八つおねがいします。", "りんごを六つ、みかんを八つください。"], ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。"]);
+    expect(say("りんごを6つ、みかんを8つおねがいします。")).toBe(true);
+    expect(say("りんごを６つ、みかんを８つおねがいします。")).toBe(true);
+    expect(say("りんごを8つ、みかんを6つおねがいします。")).toBe(false);
+    expect(say("りんごを８つ、みかんを６つおねがいします。")).toBe(false);
+  });
+
+  it("does not pass a wrong count or price (n4 1-4)", () => {
+    const say = line(["荷物は一つです。二百円ですね。", "一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]);
+    expect(say("荷物は1つです。200円ですね。")).toBe(true);
+    expect(say("荷物は1つです。100円ですね。")).toBe(false);
+    expect(say("荷物は2つです。200円ですね。")).toBe(false);
+  });
+
+  it("passes times and prices said right (n5 3-3, 4-8)", () => {
+    expect(line(["三十分ですね。", "三十分ですか。"], ["三時ですね。", "十三分ですね。"])("30分ですね。")).toBe(true);
+    expect(line(["三十分ですね。", "三十分ですか。"], ["三時ですね。", "十三分ですね。"])("13分ですね。")).toBe(false);
+    expect(line(["八十五円です。", "一枚八十五円です。"], ["百七十円です。", "八十円です。"])("85円です。")).toBe(true);
+    expect(line(["八十五円です。", "一枚八十五円です。"], ["百七十円です。", "八十円です。"])("80円です。")).toBe(false);
+  });
+});
+
 // Every N5 call and meeting, built as the database stores it: each answer passes and each wrong answer does not.
 const lines: { where: string; line: You }[] = [];
+const n4Lines: { where: string; line: You }[] = [];
 beforeAll(async () => {
-  const { tag, places } = await offlineTagger("n5");
-  for (const [t, n, f] of placeFiles("n5")) {
-    const p = places.find((x) => x.town === t && x.number === n)!;
-    const built = (await buildPlace(p, f, tag, { explanations: notesFor("n5").explanations })).built;
-    for (const c of [built.call, built.meet]) for (const l of c?.lines ?? []) if (l.who === "you") lines.push({ where: `${t}-${n}`, line: l });
+  for (const [rank, into] of [["n5", lines], ["n4", n4Lines]] as const) {
+    const { tag, places } = await offlineTagger(rank);
+    for (const [t, n, f] of placeFiles(rank)) {
+      const p = places.find((x) => x.town === t && x.number === n)!;
+      const built = (await buildPlace(p, f, tag, { explanations: notesFor(rank).explanations })).built;
+      for (const c of [built.call, built.meet]) for (const l of c?.lines ?? []) if (l.who === "you") into.push({ where: `${rank} ${t}-${n}`, line: l });
+    }
   }
-}, 120000);
+}, 240000);
+
+// What speech recognition may write for a line: its counted numbers in half-width or full-width digits.
+const digitForms = (s: string) => {
+  const half = numbersAsDigits(s);
+  return half === s ? [] : [half, half.replace(/[0-9]/g, (d) => String.fromCharCode(d.charCodeAt(0) + 0xfee0))];
+};
+
+describe("the N5 and N4 calls and meetings, with numbers heard as digits", () => {
+  it("pass every answer and no wrong answer", () => {
+    let checked = 0;
+    for (const { where, line } of [...lines, ...n4Lines]) {
+      const wrong = line.wrongSaid ?? line.wrong;
+      for (const a of line.answers) for (const d of digitForms(a)) checked++, expect(saidLine([d], line.answers, wrong), `${where} ${d}`).toBe(true);
+      for (const w of wrong) for (const d of digitForms(w)) checked++, expect(saidLine([d], line.answers, wrong), `${where} ${d}`).toBe(false);
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+});
 
 describe("the N5 calls and meetings", () => {
   it("pass every answer and its reading, and no wrong answer", () => {

@@ -2,6 +2,14 @@ const { chromium } = require("playwright-core"),
   fs = require("node:fs"),
   path = require("node:path");
 const [folder, mode, ...towns] = process.argv.slice(2);
+const summer = towns[0] === "--n4";
+if (summer) towns.shift();
+if (
+  !["proof", "full"].includes(mode) ||
+  !towns.length ||
+  towns.some((t) => !(summer ? /^[2-8]$/ : /^[3-8]$/).test(t))
+)
+  throw Error("Usage: flight.cjs folder proof|full [--n4] town...");
 const actor = process.env.KAPPA_GLB;
 if (!actor || !fs.existsSync(actor))
   throw Error("Set KAPPA_GLB to the video rig");
@@ -21,7 +29,9 @@ const root = path.resolve(__dirname, "../.."),
     headless: true,
     args: [
       "--enable-gpu",
-      "--use-angle=gl",
+      ...(process.env.MOVIE_VULKAN === "1"
+        ? ["--use-angle=vulkan", "--enable-features=Vulkan"]
+        : ["--use-angle=gl"]),
       "--ozone-platform=x11",
       "--disable-background-timer-throttling",
       "--disable-renderer-backgrounding",
@@ -34,6 +44,8 @@ const root = path.resolve(__dirname, "../.."),
         try {
           page.on("pageerror", (e) => console.error(e.message));
           page.on("console", (m) => {
+            if (m.type() === "info" && m.text().includes("head turn"))
+              console.log(m.text());
             if (m.type() === "error") console.error(m.text().slice(0, 220));
           });
           await page.route("**/*", (r) => {
@@ -47,12 +59,15 @@ const root = path.resolve(__dirname, "../.."),
             if (p === "/actor.glb") return r.fulfill({ path: actor });
             if (p === "/app.js")
               return r.fulfill({ contentType: "text/javascript", body: code });
-            if (!/^\/world\/n5-[a-z]+\/[a-z0-9.-]+\.(json|glb)$/.test(p))
+            if (!/^\/world\/n[45]-[a-z]+\/[a-z0-9.-]+\.(json|glb)$/.test(p))
               return r.abort();
             return r.fulfill({ path: pub + p });
           });
           await page.goto("http://localhost/");
-          const info = await page.evaluate((n) => window.setup(n), +t);
+          const info = await page.evaluate(
+            ([n, summer]) => window.setup(n, summer),
+            [+t, summer],
+          );
           const dir = path.join(
             folder,
             "town-" + t + (tall ? "-portrait" : ""),

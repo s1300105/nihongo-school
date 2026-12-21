@@ -1,0 +1,513 @@
+{
+  "region": "n4",
+  "town": "post",
+  "title": {
+    "name": "Post Town",
+    "number": 7,
+    "of": 8
+  },
+  "dress": "post_town",
+  "size": [
+    144,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -72,
+      -16
+    ],
+    [
+      72,
+      -15
+    ],
+    [
+      -72,
+      0
+    ],
+    [
+      72,
+      1
+    ]
+  ],
+  "river_w": 3.55,
+  "river": [
+    [
+      -78,
+      -17
+    ],
+    [
+      -27,
+      -17
+    ],
+    [
+      3,
+      -14
+    ],
+    [
+      24,
+      -15
+    ],
+    [
+      34,
+      -11
+    ],
+    [
+      42,
+      -5
+    ],
+    [
+      54,
+      -6
+    ],
+    [
+      78,
+      -13
+    ]
+  ],
+  "road": [
+    [
+      -54,
+      0
+    ],
+    [
+      -44,
+      0
+    ],
+    [
+      -33,
+      1
+    ],
+    [
+      -23,
+      2
+    ],
+    [
+      -12,
+      3
+    ],
+    [
+      -6,
+      4
+    ],
+    [
+      -2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      20,
+      -2
+    ],
+    [
+      25,
+      -2
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      37,
+      3
+    ],
+    [
+      43,
+      3
+    ],
+    [
+      54,
+      1
+    ]
+  ],
+  "towns": [
+    {
+      "id": "highway",
+      "name": "Pine Avenue",
+      "at": [
+        -33,
+        1
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "courier",
+      "name": "Courier Yard",
+      "at": [
+        -2,
+        5
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "honjin",
+      "name": "Headquarters Inn",
+      "at": [
+        20,
+        -2
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "name": "The highway",
+      "town": "highway",
+      "at": [
+        -44,
+        0
+      ]
+    },
+    {
+      "name": "The inn entrance",
+      "town": "highway",
+      "at": [
+        -33,
+        1
+      ]
+    },
+    {
+      "name": "The mix-up",
+      "town": "highway",
+      "at": [
+        -23,
+        2
+      ]
+    },
+    {
+      "name": "The courier yard",
+      "town": "courier",
+      "at": [
+        -12,
+        3
+      ]
+    },
+    {
+      "name": "The inn kitchen",
+      "town": "courier",
+      "at": [
+        -2,
+        5
+      ]
+    },
+    {
+      "name": "The lantern hall",
+      "town": "courier",
+      "at": [
+        9,
+        2
+      ]
+    },
+    {
+      "name": "The headquarters inn",
+      "town": "honjin",
+      "at": [
+        20,
+        -2
+      ]
+    },
+    {
+      "name": "The guest room",
+      "town": "honjin",
+      "at": [
+        30,
+        0
+      ]
+    },
+    {
+      "name": "The starry night",
+      "town": "honjin",
+      "at": [
+        43,
+        3
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Dream Pass",
+    "next": "Dream Pass",
+    "at": [
+      53,
+      1
+    ]
+  },
+  "mood": {
+    "sky": "#152550",
+    "fog": "#384877",
+    "fogNear": 50,
+    "fogFar": 150,
+    "sun": "#bcc8ff",
+    "sunIntensity": 1.52,
+    "hemiSky": "#9db5ed",
+    "hemiGround": "#837672",
+    "hemiIntensity": 1.5,
+    "exposure": 1.33,
+    "tint": [
+      1.03,
+      0.97,
+      1.03
+    ],
+    "saturation": 1.06,
+    "bloom": 0.31,
+    "night": 1
+  },
+  "zones": [
+    {
+      "id": "highway",
+      "at": [
+        -48,
+        0
+      ],
+      "r": 20,
+      "ground": [
+        "#709376",
+        "#77a78c"
+      ],
+      "road": "#eaca93",
+      "bare": false,
+      "mood": {
+        "sky": "#152550",
+        "fog": "#384877",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#bcc8ff",
+        "sunIntensity": 1.52,
+        "hemiSky": "#9db5ed",
+        "hemiGround": "#837672",
+        "hemiIntensity": 1.5,
+        "exposure": 1.32,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.06,
+        "bloom": 0.31,
+        "night": 1
+      }
+    },
+    {
+      "id": "inn",
+      "at": [
+        -29,
+        0
+      ],
+      "r": 18,
+      "ground": [
+        "#9a938f",
+        "#bcaa96"
+      ],
+      "road": "#eaca93",
+      "bare": true,
+      "mood": {
+        "sky": "#152550",
+        "fog": "#384877",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#bcc8ff",
+        "sunIntensity": 1.52,
+        "hemiSky": "#9db5ed",
+        "hemiGround": "#837672",
+        "hemiIntensity": 1.5,
+        "exposure": 1.32,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.06,
+        "bloom": 0.31,
+        "night": 1
+      }
+    },
+    {
+      "id": "courier",
+      "at": [
+        -5,
+        0
+      ],
+      "r": 22,
+      "ground": [
+        "#9a938f",
+        "#bcaa96"
+      ],
+      "road": "#eaca93",
+      "bare": true,
+      "mood": {
+        "sky": "#152550",
+        "fog": "#384877",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#bcc8ff",
+        "sunIntensity": 1.52,
+        "hemiSky": "#9db5ed",
+        "hemiGround": "#837672",
+        "hemiIntensity": 1.5,
+        "exposure": 1.32,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.06,
+        "bloom": 0.31,
+        "night": 1
+      }
+    },
+    {
+      "id": "honjin",
+      "at": [
+        20,
+        0
+      ],
+      "r": 21,
+      "ground": [
+        "#9a938f",
+        "#bcaa96"
+      ],
+      "road": "#eaca93",
+      "bare": true,
+      "mood": {
+        "sky": "#152550",
+        "fog": "#384877",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#bcc8ff",
+        "sunIntensity": 1.52,
+        "hemiSky": "#9db5ed",
+        "hemiGround": "#837672",
+        "hemiIntensity": 1.5,
+        "exposure": 1.32,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.06,
+        "bloom": 0.31,
+        "night": 1
+      }
+    },
+    {
+      "id": "stars",
+      "at": [
+        48,
+        0
+      ],
+      "r": 22,
+      "ground": [
+        "#709376",
+        "#77a78c"
+      ],
+      "road": "#eaca93",
+      "bare": false,
+      "mood": {
+        "sky": "#152550",
+        "fog": "#384877",
+        "fogNear": 50,
+        "fogFar": 150,
+        "sun": "#bcc8ff",
+        "sunIntensity": 1.52,
+        "hemiSky": "#9db5ed",
+        "hemiGround": "#837672",
+        "hemiIntensity": 1.5,
+        "exposure": 1.21,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.06,
+        "bloom": 0.31,
+        "night": 1
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -19,
+      40,
+      14
+    ],
+    "shadowSoft": 6,
+    "skyTop": "#10183e",
+    "env": [
+      "#584c85",
+      "#b1a0ad",
+      "#746d78"
+    ],
+    "land": {
+      "field": "#8eb76c",
+      "hills": [
+        "#538b66",
+        "#467956"
+      ],
+      "woods": [
+        "#287258",
+        "#4d8f63"
+      ],
+      "forest": "#426c61",
+      "rock": "#818c90"
+    },
+    "clouds": {
+      "n": 0,
+      "color": "#fffaff",
+      "y": 44,
+      "glow": 0
+    },
+    "wind": 0.29,
+    "wet": 0,
+    "contrast": 1.02,
+    "vignette": 0.19,
+    "haze": 0.1,
+    "air": []
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

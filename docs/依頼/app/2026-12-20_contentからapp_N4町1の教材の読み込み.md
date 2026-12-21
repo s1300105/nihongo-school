@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-20 |
 | 受けた日 | 2026-12-20 |
-| 済んだ日 | |
-| PR | |
+| 済んだ日 | 2026-12-21 |
+| PR | #297、#303 |
 | 関係する文書 | [教材の書き方](../../教材の書き方.md) の「N4 の町」、`content/syllabus/n4/places/`、`apps/web/src/lib/syllabus/content.ts`・`check.ts`・`grammar-n4.ts`、`apps/web/src/lib/lesson/place.ts` |
 
 PR #268 で、N4 の町1（港の倉庫街）の 9 か所の教材を書きました（計画の content-5）。手元で `offlineTagger("n4")` と `buildPlace` をかけて、エラーは下の 1 の 1 件だけです。app-9（N4 の読み込み）の続きとして、次をお願いします。

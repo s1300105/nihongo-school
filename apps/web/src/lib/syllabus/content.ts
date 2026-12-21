@@ -502,6 +502,10 @@ export async function buildPlace(
   const kappaRow = async (kappa: string, fix: string, alt: string, en: string, reason: string, what: string, sound = false): Promise<BuiltHomework | null> => {
     const bad = (why: string) => errors.push(`${where} ${what}「${kappa}」：${why}`);
     const ja = kappa.replace(/\[[^\]]*\]/, fix);
+    // The right sentence with the fix put in: an ending said twice means the [ ] does not cover what the fix replaces
+    // (行きましたした, 好きじゃありませんです, 暑いときとき).
+    const twice = DOUBLED.exec(ja)?.[0] ?? doubledAtFix(kappa, fix);
+    if (twice) bad(`直しを入れた文で「${twice}」が重なる（[ ] の範囲を確かめる）`);
     const t = await checked(ja, what);
     const hp = homeworkParts(kappa, fix, t.tiles);
     if (!hp) {
@@ -702,6 +706,21 @@ function wordNote(item: PlaceItem, note?: WordNote): Partial<BuiltWord> {
     ...(note?.related?.length ? { related: note.related } : {}),
     ...(note?.group ? { group: note.group } : {}),
   };
+}
+
+/** Endings said twice, which no right sentence has (行きましたした, 好きじゃありませんです, 泳げるようになりしました). */
+export const DOUBLED = /ました(?:した|でした)|ません(?:でした)?です|ですです|でしたでした|になりしました/;
+/** The same kana on both sides of where the fix goes in (暑い[とき]とき): the [ ] left out a piece the fix repeats. */
+export function doubledAtFix(kappa: string, fix: string): string | null {
+  const m = kappa.match(/^(.*)\[[^\]]*\](.*)$/s);
+  if (!m) return null;
+  const [, left, right] = m;
+  for (let n = 4; n >= 2; n--) {
+    const kana = (x: string) => /^[ぁ-ん]+$/.test(x);
+    if (fix.length >= n && kana(fix.slice(0, n)) && left.endsWith(fix.slice(0, n))) return fix.slice(0, n).repeat(2);
+    if (fix.length >= n && kana(fix.slice(-n)) && right.startsWith(fix.slice(-n))) return fix.slice(-n).repeat(2);
+  }
+  return null;
 }
 
 /** The limits of a phone call: how many lines and turns, and how long its English lines may be. */

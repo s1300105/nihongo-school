@@ -4052,6 +4052,11 @@ if DRESS not in TOWN_DRESS and os.path.exists(_TOWN_FILE):
     exec(compile(open(_TOWN_FILE, encoding="utf-8").read(), _TOWN_FILE, "exec"), globals())
     TOWN_DRESS[DRESS] = globals()[f"dress_{DRESS}"]
 
+if DRESS == "dream_town" and "--summer-gate" in sys.argv:
+    from summer_gate import render
+    render(globals(), out_dir)
+    sys.exit(0)
+
 if DRESS == "pass_town" and "--pass-gate" in sys.argv:
     from pass_gate import render
     render(globals(), out_dir)

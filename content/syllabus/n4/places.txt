@@ -183,7 +183,7 @@ use: 変 塗る はっきり 文化 歴史 建てる
 know: 戦争
 grammar: G116
 
-== 6 | n4-festival | Summer Festival | 夏祭りの城下町 | 鬼（太鼓の打ち手） | 祭り、頼む、させる
+== 6 | n4-matsuri | Summer Festival | 夏祭りの城下町 | 鬼（太鼓の打ち手） | 祭り、頼む、させる
 -- 1 | The castle gate | 城の門で鬼に会う | Say what you want someone to do
 use: お祭り 踊り 踊る 会場 集まる 集める 盛ん
 know: 西洋 国際

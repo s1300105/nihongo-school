@@ -66,7 +66,7 @@
   ],
   "homework": [
     ["村に[行ったなら]、この電灯を持っていってください。", "行くなら", "行けなら", "If you're going to the village, take this lamp.", "For advice on what someone is about to do, use the plain form + なら: 行くなら."],
-    ["かっぱさん[だなら]、大丈夫です。", "なら", "のなら", "If it's Kappa, it'll be fine.", "A noun goes straight before なら, without だ."],
+    ["かっぱさん[だなら]、大丈夫です。", "なら", "ななら", "If it's Kappa, it'll be fine.", "A noun goes straight before なら, without だ."],
     ["私が[代わる]に行きます。", "代わり", "代わりの", "I'll go instead.", "“Instead” is 代わりに."],
     ["今日は都合[を]悪いです。", "が", "に", "Today is bad for me.", "都合が悪い is a set phrase with が."]
   ],

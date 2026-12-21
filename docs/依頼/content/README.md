@@ -10,10 +10,7 @@ nihongo-content（Claude Code。教材）に頼みたいことを、このフォ
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-21 | app | [N4 の太鼓の先生と旅館の客を、話し手 teacher・guest にしてほしい](2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md) | 受けた | 2026-12-21 |
-| 2026-12-21 | app | [誤答候補（alt）の前後の文字を戻した 61 件の意味を確かめてほしい](2026-12-21_appからcontent_誤答候補の前後の文字を戻した61件の意味の確認.md) | 受けた | 2026-12-21 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -23,9 +20,11 @@ nihongo-content（Claude Code。教材）に頼みたいことを、このフォ
 | 2026-12-21 | review | [N4 再点検で残った別解・作文の手がかり・文法の説明](2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-21 | review | [N4 の誤答候補に出る未習の文法と、8-3 の作文のつながり](2026-12-21_reviewからcontent_N4の誤答候補の学習順と作文のつながり.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
+| 2026-12-21 | app | [誤答候補（alt）の前後の文字を戻した 61 件の意味を確かめてほしい](2026-12-21_appからcontent_誤答候補の前後の文字を戻した61件の意味の確認.md) | 済み | 2026-12-21 | 2026-12-21 | [[#349](https://github.com/s1300105/nihongo-school/pull/349)](https://github.com/s1300105/nihongo-school[#349](https://github.com/s1300105/nihongo-school/pull/349)) |
 | 2026-12-21 | app | [N4 の語の使い方のメモ・仲間分け・説明と、単語の絵の一覧を作ってほしい](2026-12-21_appからcontent_N4の語の説明と単語の絵の一覧.md) | 済み | 2026-12-21 | 2026-12-21 | [[#365](https://github.com/s1300105/nihongo-school/pull/365)](https://github.com/s1300105/nihongo-school[#365](https://github.com/s1300105/nihongo-school/pull/365))、[[#368](https://github.com/s1300105/nihongo-school/pull/368)](https://github.com/s1300105/nihongo-school[#368](https://github.com/s1300105/nihongo-school/pull/368)) |
 | 2026-12-21 | app | [N4 の町と場所を本番に入れる SQL と、町6 の地図の名前](2026-12-21_appからcontent_N4の町と場所のSQLと町6の地図名.md) | 済み | 2026-12-21 | 2026-12-21 | [[#326](https://github.com/s1300105/nihongo-school/pull/326)](https://github.com/s1300105/nihongo-school[#326](https://github.com/s1300105/nihongo-school/pull/326)) |
 | 2026-12-21 | app | [N4 の教材に残る、教える前に使っている形（13 文）を直してほしい](2026-12-21_appからcontent_N4の教材に残る未習の15件.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
+| 2026-12-21 | app | [N4 の太鼓の先生と旅館の客を、話し手 teacher・guest にしてほしい](2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md) | 済み | 2026-12-21 | 2026-12-21 | [[#349](https://github.com/s1300105/nihongo-school/pull/349)](https://github.com/s1300105/nihongo-school[#349](https://github.com/s1300105/nihongo-school/pull/349)) |
 | 2026-12-21 | app | [N4 の夏の関所の天狗の台詞と、N4 の町に着いたときのあいさつを書いてほしい](2026-12-21_appからcontent_N4の夏の関所と町に着いたときの台詞.md) | 済み | 2026-12-21 | 2026-12-21 | [[#370](https://github.com/s1300105/nihongo-school/pull/370)](https://github.com/s1300105/nihongo-school[#370](https://github.com/s1300105/nihongo-school/pull/370)) |
 | 2026-12-19 | review | [N5全8町の会話・学習順・日英の添削と練習文の追加案](2026-12-19_reviewからcontent_N5全町再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#257](https://github.com/s1300105/nihongo-school/pull/257) |
 | 2026-12-19 | review | [N5の発音説明と英文の訂正、録音の読み指定](2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |

@@ -14,7 +14,7 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
-import { N5_TOWNS, type Stop, townOfMap } from "@/lib/journey";
+import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
@@ -150,7 +150,16 @@ export function JourneyMap({
   meet,
   passed = [],
   showJourney = false,
+  walkingRank,
+  walkingAt,
+  openRanks,
 }: {
+  /** The region the student walks now (lib/journey.ts walkingRank); left out, this town's. */
+  walkingRank?: BuiltRank;
+  /** The town reached in that region (for the overview, when this town is not there). */
+  walkingAt?: number;
+  /** The built regions with lessons in (the journey's overview opens their towns); left out, this town's. */
+  openRanks?: readonly string[];
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
   /** Open on the whole journey (the overview's Journey view): after passing a gate. */
@@ -238,8 +247,13 @@ export function JourneyMap({
   // Arriving from the town before: the clip of the trip plays over everything while the map loads behind it (carried
   // on from where it was, if it began on the page before), and once both are done (whichever comes last) the kappa
   // is at the town's first place.
+  // This town's region (N5 if the map is not one of the journey's, as in a preview).
+  const rank: BuiltRank = townOfMap(regionId)?.rank ?? "n5";
   const arrivalTown = arrive ? townOfMap(regionId) : undefined;
-  const movie = townMovie(arrivalTown?.number);
+  // The hosts' welcomes are N5's so far (lib/speech.ts ARRIVAL_LINES); the clip of the trip is chosen by the town's
+  // rank and number (lib/movies.ts).
+  const arrivalN5 = arrivalTown?.rank === "n5" ? arrivalTown.number : undefined;
+  const movie = arrivalTown ? townMovie(arrivalTown.rank, arrivalTown.number) : undefined;
   const [carried] = useState(() => (arrive ? tripInto(regionId) : null));
   const [playingMovie, setPlayingMovie] = useState(!!movie && !carried?.over);
   const movieOver = useRef(!movie || !!carried?.over);
@@ -248,7 +262,7 @@ export function JourneyMap({
   const [greeting, setGreeting] = useState(false);
   const greet = useRef(() => {});
   greet.current = () => {
-    if (arrivalTown && ARRIVAL_LINES[arrivalTown.number]) setGreeting(true);
+    if (arrivalN5 && ARRIVAL_LINES[arrivalN5]) setGreeting(true);
   };
   const closeOverview = () => {
     setOverview(false);
@@ -1152,9 +1166,11 @@ export function JourneyMap({
     return ls?.length ? `, ${ls.filter((x) => x.status === "done").length} of ${ls.length} lessons done` : "";
   };
   const allDone = exitOpen ?? (region ? (stops ? stops.every((x) => x.state === "done") : done >= region.places.length) : false);
-  const nextTown = region?.title ? N5_TOWNS.find((t) => t.number === region.title!.number + 1) : undefined;
-  // The last town's way out is the Spring Gate, where the tengu gives the test to leave N5 (docs/ゲームと学び方.md, 関所).
+  const nextTown = region?.title ? TOWNS[rank].find((t) => t.number === region.title!.number + 1) : undefined;
+  // The last town's way out is the region's gate (N5: the Spring Gate), where the tengu gives the test to leave it
+  // (docs/ゲームと学び方.md, 関所). A gate not built yet is shown as coming.
   const atGate = !!region?.title && region.title.number === region.title.of && !nextTown;
+  const gate = GATES[rank];
   // Every place done: a card to the next town (the gate, in the last town). Going there starts the clip of the trip at
   // once, here, while the next town's page loads behind it; that page carries it on and puts the kappa at its first
   // place (no walk to the way out, nor in from the entrance).
@@ -1162,13 +1178,13 @@ export function JourneyMap({
   const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1` : null;
   const router = useRouter();
   const [departing, setDeparting] = useState<"movie" | "cover" | null>(null);
-  const departMovie = nextTown?.map ? townMovie(nextTown.number) : undefined;
+  const departMovie = nextTown?.map ? townMovie(rank, nextTown.number) : undefined;
   useEffect(() => {
     if (townDone && nextHref) router.prefetch(nextHref);
   }, [townDone, nextHref, router]);
   const leave = () => {
     if (!allDone || departing) return;
-    if (atGate) return router.push("/gate/n5");
+    if (atGate) return gate.built ? router.push(`/gate/${rank}`) : undefined;
     if (!nextHref || !nextTown?.map) return;
     if (departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       beginTrip(nextTown.map);
@@ -1355,13 +1371,15 @@ export function JourneyMap({
         ) : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
-        {greeting && arrivalTown && !journey ? <ArrivalGreeting town={arrivalTown.number} onDone={() => setGreeting(false)} /> : null}
+        {greeting && arrivalN5 && !journey ? <ArrivalGreeting town={arrivalN5} onDone={() => setGreeting(false)} /> : null}
         {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
           <NextTownCard
             gate={atGate}
-            passed={atGate && passed.includes("n5")}
-            name={atGate ? "The Spring Gate" : (nextTown?.name ?? region.exit.next)}
-            open={atGate || !!nextHref}
+            gateHref={`/gate/${rank}`}
+            passed={atGate && passed.includes(rank)}
+            name={atGate ? `The ${gate.name}` : (nextTown?.name ?? region.exit.next)}
+            open={atGate ? gate.built : !!nextHref}
+            soon={atGate ? "Coming soon: this gate is still being built." : undefined}
             busy={!!departing}
             onGo={leave}
             onJourney={() => {
@@ -1396,11 +1414,23 @@ export function JourneyMap({
             className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/75 px-3.5 py-2 text-sm font-extrabold text-stone-700 shadow-[0_8px_20px_-10px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:bg-white/90"
           >
             <MapIcon className="size-4" strokeWidth={3} aria-hidden />
-            N5 map
+            {rank.toUpperCase()} map
           </button>
         ) : null}
         {overview && region?.title && !journey ? (
-          <RegionOverview current={region.title.number} nextOpen={allDone} openAll={openAll} linkBase={linkBase} passed={passed} startOn={overviewOn} onClose={closeOverview} />
+          <RegionOverview
+            rank={rank}
+            walking={walkingRank ?? rank}
+            walkingAt={walkingAt}
+            openRanks={openRanks ?? [rank]}
+            current={region.title.number}
+            nextOpen={allDone}
+            openAll={openAll}
+            linkBase={linkBase}
+            passed={passed}
+            startOn={overviewOn}
+            onClose={closeOverview}
+          />
         ) : null}
 
       </div>
@@ -1459,14 +1489,20 @@ export function JourneyMap({
 /** The card over the map once every place in the town is done: the next town (or the gate), and a button to go. */
 function NextTownCard({
   gate,
+  gateHref,
   passed = false,
   name,
   open,
+  soon = "Coming soon: this town is still being built.",
   busy,
   onGo,
   onJourney,
 }: {
   gate: boolean;
+  /** where the gate's test is */
+  gateHref: string;
+  /** what the card says while the way on is not built yet */
+  soon?: string;
   /** the gate's test is passed: the card says so, leads to the journey, and the test can be taken again */
   passed?: boolean;
   name: string;
@@ -1484,7 +1520,7 @@ function NextTownCard({
             Passed
           </p>
           <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
-          <Link href="/gate/n5" className="mt-0.5 inline-block text-xs font-extrabold text-stone-500 underline-offset-2 hover:underline">
+          <Link href={gateHref} className="mt-0.5 inline-block text-xs font-extrabold text-stone-500 underline-offset-2 hover:underline">
             Retake test
           </Link>
         </div>
@@ -1505,7 +1541,7 @@ function NextTownCard({
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">{gate ? "The tengu's test" : "Next town"}</p>
         <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
-        {open ? null : <p className="mt-0.5 text-xs font-bold text-stone-500">Coming soon: this town is still being built.</p>}
+        {open ? null : <p className="mt-0.5 text-xs font-bold text-stone-500">{soon}</p>}
       </div>
       {open ? (
         <button

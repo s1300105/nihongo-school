@@ -1450,15 +1450,6 @@
     },
     {
      "kind": "word",
-     "code": "V1094",
-     "label": "泳ぎ方",
-     "reading": "およぎかた",
-     "tier": "use",
-     "meaning": "way of swimming",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V1009",
      "label": "浅い",
      "reading": "あさい",
@@ -4056,6 +4047,15 @@
     },
     {
      "kind": "word",
+     "code": "V1094",
+     "label": "泳ぎ方",
+     "reading": "およぎかた",
+     "tier": "use",
+     "meaning": "way of swimming",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
      "code": "V1369",
      "label": "地理",
      "reading": "ちり",
@@ -5281,6 +5281,12 @@
      "tier": "use",
      "meaning": "judo",
      "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G170",
+     "label": "〜はじめる・〜だす／〜おわる／〜つづける",
+     "meaning": "start / finish / keep doing"
     }
    ]
   },
@@ -5493,6 +5499,12 @@
      "tier": "know",
      "meaning": "to check",
      "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G173",
+     "label": "〜ところです（〜るところ・〜ているところ・〜たところ）",
+     "meaning": "about to / in the middle of / just did"
     }
    ]
   },
@@ -5548,6 +5560,12 @@
      "code": "G164",
      "label": "〜てすみません",
      "meaning": "sorry for doing"
+    },
+    {
+     "kind": "grammar",
+     "code": "G174",
+     "label": "〜らしい",
+     "meaning": "apparently; I hear"
     }
    ]
   },
@@ -5739,6 +5757,12 @@
      "code": "G127",
      "label": "〜てしまう",
      "meaning": "end up doing / finish"
+    },
+    {
+     "kind": "grammar",
+     "code": "G177",
+     "label": "〜ように言う／頼む",
+     "meaning": "tell / ask (someone) to do"
     }
    ]
   },
@@ -5803,6 +5827,12 @@
      "code": "G144",
      "label": "〜のに",
      "meaning": "even though"
+    },
+    {
+     "kind": "grammar",
+     "code": "G178",
+     "label": "〜必要がある",
+     "meaning": "need to"
     }
    ]
   },
@@ -6097,6 +6127,12 @@
      "tier": "use",
      "meaning": "beard",
      "pos": "noun"
+    },
+    {
+     "kind": "grammar",
+     "code": "G172",
+     "label": "〜まま",
+     "meaning": "as it is; leaving (something) as is"
     }
    ]
   },
@@ -6152,6 +6188,12 @@
      "code": "G135",
      "label": "〜たらどうですか",
      "meaning": "why don't you"
+    },
+    {
+     "kind": "grammar",
+     "code": "G175",
+     "label": "〜ようとする",
+     "meaning": "try to; be about to"
     }
    ]
   },
@@ -6261,6 +6303,12 @@
      "code": "G146",
      "label": "〜はずです",
      "meaning": "should be (expected)"
+    },
+    {
+     "kind": "grammar",
+     "code": "G171",
+     "label": "〜ばかり（〜てばかり）",
+     "meaning": "nothing but; only"
     }
    ]
   },
@@ -6634,6 +6682,12 @@
      "code": "G160",
      "label": "期間＋に＋回数",
      "meaning": "times per (period)"
+    },
+    {
+     "kind": "grammar",
+     "code": "G176",
+     "label": "〜ことがある（ときどき）",
+     "meaning": "sometimes (do)"
     }
    ]
   },
@@ -6716,6 +6770,12 @@
      "code": "G138",
      "label": "〜といいです（ね）",
      "meaning": "I hope"
+    },
+    {
+     "kind": "grammar",
+     "code": "G179",
+     "label": "〜かな／〜かしら",
+     "meaning": "I wonder"
     }
    ]
   },
@@ -6774,6 +6834,12 @@
      "tier": "use",
      "meaning": "within",
      "pos": "adverb"
+    },
+    {
+     "kind": "grammar",
+     "code": "G169",
+     "label": "〜ていく／〜てくる",
+     "meaning": "go on doing / have been doing (change over time)"
     }
    ]
   },
@@ -6854,5 +6920,17 @@
    ]
   }
  ],
- "exceptions": []
+ "exceptions": [
+  "いったん",
+  "カサ",
+  "ワラシ",
+  "アマビエ",
+  "人魚",
+  "鬼",
+  "猫又",
+  "獏",
+  "茶屋",
+  "灯台",
+  "太鼓"
+ ]
 }

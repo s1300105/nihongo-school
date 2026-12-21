@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { answers, buildPlaceLesson, shownWrong, type PlaceLessonInput } from "./place";
+import { answers, buildPlaceLesson, shownWrong, SPEAKER, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
 let built: BuiltPlace;
@@ -299,10 +299,10 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
     expect(answers(d("1-2"), 2)).toBe(false); // (たぬきさんですか, after Kappa's こんにちは)
     expect(answers(d("1-2"), 4)).toBe(true); // (そうですか。はじめまして。 to Kitsune)
     expect(answers(d("1-3"), 5)).toBe(false); // (おやすみなさい、かっぱさん, after Tanuki)
+    // 6-3: since #257 the student no longer says the mistake (Kitsune names it), so no answer of yours holds it
     const sixThree = d("6-3");
-    const wrong = sixThree.findIndex((l) => l.ja.includes("私のお兄さん"));
-    expect(shownWrong(sixThree, wrong)).toBe(true);
-    expect(answers(sixThree, wrong)).toBe(false);
+    expect(sixThree.some((l) => l.who === "you" && l.ja.includes("私のお兄さん"))).toBe(false);
+    expect(sixThree.some((l) => l.who !== "you" && l.ja.includes("私のお兄さん"))).toBe(true);
     for (const seed of [1, 2, 3, 4])
       for (const x of lessonAt("6-3", 3, 6, seed)) {
         if (x.kind === "say") expect(x.items.some((i) => i.text.includes("私のお兄さん"))).toBe(false);
@@ -319,5 +319,21 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
       const has = (x: (typeof xs)[number]) => JSON.stringify(x).replace(/靴下/g, "").includes(word);
       expect(xs.slice(0, card).filter(has)).toEqual([]);
     }
+  });
+});
+
+describe("the speakers' names (docs/依頼/app/2026-12-21_reviewからapp_N4の太鼓の先生と旅館の客の表示.md)", () => {
+  it("names every speaker of every place's talk", () => {
+    for (const rank of ["n5", "n4"])
+      for (const [t, n, f] of placeFiles(rank))
+        for (const line of (f as { dialogue?: unknown[][] }).dialogue ?? []) expect(SPEAKER[line[0] as string], `${rank} ${t}-${n}: ${line[0]}`).toBeDefined();
+  });
+
+  it("has a teacher and a guest of their own, and keeps the fisherman and the clerk", () => {
+    expect(SPEAKER.teacher).toBe("Teacher");
+    expect(SPEAKER.guest).toBe("Guest");
+    expect(SPEAKER.ojiisan).toBe("Old fisherman");
+    expect(SPEAKER.clerk).toBe("Clerk");
+    expect(SPEAKER.shop).toBe("Shopkeeper");
   });
 });

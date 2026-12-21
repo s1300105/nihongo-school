@@ -49,7 +49,12 @@
     ["いいえ、どういたしまして。", "Not at all, you're welcome."],
     ["しつれいします、先生。", "Excuse me, teacher."],
     ["しつれいします。さようなら。", "I'll be going now. Goodbye."],
-    ["はい、しつれいします。", "Yes, goodbye.", ["はい、さようなら。"]]
+    ["はい、しつれいします。", "Yes, goodbye.", ["はい、さようなら。"]],
+    ["ごめんなさい、先生。", "I'm sorry, teacher."],
+    ["先生、どうもありがとうございます。", "Thank you very much, teacher."],
+    ["かっぱさん、ようこそ。", "Welcome, Kappa."],
+    ["たぬきさん、どういたしまして。", "You're welcome, Tanuki."],
+    ["ありがとうございます。しつれいします。", "Thank you. I'll be going now."]
   ],
   "dialogue": [
     ["kappa", "ようこそ、たぬきさん。", "Welcome, Tanuki."],
@@ -63,7 +68,7 @@
   "questions": [
     ["What does Kappa say to Tanuki first?", "Welcome", "Good night", "Sorry"],
     ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"],
-    ["Who do you thank as you leave?", "Kitsune", "Kappa", "Tanuki"]
+    ["What do you say to your teacher as you leave?", "Thank you very much.", "Welcome.", "Good night."]
   ],
   "homework": [
     ["[ごめんなさい]、名前は何ですか。", "すみません", "ありがとう", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for getting someone’s attention."],

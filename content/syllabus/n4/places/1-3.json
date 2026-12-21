@@ -1,0 +1,118 @@
+{
+  "words": {
+    "包む": ["to wrap", "プレゼントをきれいな紙で包みました。", "I wrapped the present in pretty paper."],
+    "糸": ["thread", "白い糸を買いました。", "I bought white thread."],
+    "木綿": ["cotton", "いったんさんの体は木綿です。", "Ittan's body is made of cotton."],
+    "絹": ["silk", "絹のハンカチはきれいです。", "Silk handkerchiefs are pretty."],
+    "選ぶ": ["to choose", "好きな色を選んでください。", "Please choose a colour you like."],
+    "柔らかい": ["soft", "この木綿は柔らかいです。", "This cotton is soft."],
+    "堅い": ["hard, firm", "このパンは堅いです。", "This bread is hard."],
+    "細かい": ["small, fine (in detail)", "細かいお金がありますか。", "Do you have small change?"],
+    "工場": ["factory", "この糸は町の工場で作りました。", "This thread was made at a factory in town."]
+  },
+  "grammar": {
+    "G161": {
+      "explain": "ほしい means “want” (a thing). In plain speech, drop です: 新しいかばんがほしい. The thing you want takes が. In a casual question, just raise your voice: 何がほしい？ Use ほしい for what you want, or to ask what the listener wants.",
+      "examples": [["新しいかばんがほしい。", "I want a new bag."], ["かっぱさん、何がほしい？", "Kappa, what do you want?"]]
+    }
+  },
+  "sentences": [
+    ["プレゼントをきれいな紙で包みました。", "I wrapped the present in pretty paper."],
+    ["この本を包んでください。", "Please wrap this book."],
+    ["店の人が品物を包みました。", "The shop assistant wrapped the goods."],
+    ["贈り物ですから、包みましょうか。", "It's a gift, so shall I wrap it?"],
+    ["白い糸を買いました。", "I bought white thread."],
+    ["この糸は長いです。", "This thread is long."],
+    ["赤い糸と青い糸があります。", "There's red thread and blue thread."],
+    ["糸を一つください。", "One reel of thread, please."],
+    ["いったんさんの体は木綿です。", "Ittan's body is made of cotton."],
+    ["木綿のシャツを買いました。", "I bought a cotton shirt."],
+    ["夏は木綿の服がいいです。", "Cotton clothes are good in summer."],
+    ["この白い木綿はいくらですか。", "How much is this white cotton?"],
+    ["絹のハンカチはきれいです。", "Silk handkerchiefs are pretty."],
+    ["絹は高いです。", "Silk is expensive."],
+    ["この絹は外国から来ました。", "This silk came from abroad."],
+    ["絹の糸を工場に送りました。", "We sent silk thread to the factory."],
+    ["好きな色を選んでください。", "Please choose a colour you like."],
+    ["どれを選びましたか。", "Which one did you choose?"],
+    ["プレゼントを選ぶのは難しいです。", "Choosing a present is hard."],
+    ["かっぱさんは青いハンカチを選びました。", "Kappa chose a blue handkerchief."],
+    ["この木綿は柔らかいです。", "This cotton is soft."],
+    ["柔らかいパンが好きです。", "I like soft bread."],
+    ["絹は柔らかくて、きれいです。", "Silk is soft and pretty."],
+    ["このいすは柔らかいですね。", "This chair is soft, isn't it?"],
+    ["このパンは堅いです。", "This bread is hard."],
+    ["このいすは堅くて、痛いです。", "This chair is hard, and it hurts."],
+    ["その肉は堅かったです。", "That meat was tough."],
+    ["堅い箱に入れましょう。", "Let's put it in a hard box."],
+    ["細かいお金はありません。", "I don't have any small change."],
+    ["細かいお金がありますか。", "Do you have small change?"],
+    ["細かい絵ですね。", "What a detailed picture."],
+    ["この地図はとても細かいです。", "This map is very detailed."],
+    ["この糸は町の工場で作りました。", "This thread was made at a factory in town."],
+    ["工場で働いています。", "I work at a factory."],
+    ["工場は港の近くにあります。", "The factory is near the harbour."],
+    ["工場から品物が来ました。", "Goods came from the factory."],
+    ["新しいかばんがほしい。", "I want a new bag."],
+    ["かっぱさん、何がほしい？", "Kappa, what do you want?"],
+    ["私、この絹がほしい。", "I want this silk."],
+    ["絹のハンカチがほしいな。", "I'd like a silk handkerchief."]
+  ],
+  "dialogue": [
+    ["shop", "いらっしゃいませ。木綿も絹もありますよ。", "Welcome. We have cotton and silk."],
+    ["ittan", "こんにちは。工場の糸を持ってきました。これは船の人からのプレゼントです。", "Hello. I've brought the thread from the factory. And this is a present from the man on the ship."],
+    ["shop", "ありがとうございます。細くて、いい糸ですね。", "Thank you. It's thin, good thread."],
+    ["kappa", "この絹、柔らかい！私、これがほしい。", "This silk is so soft! I want it."],
+    ["you", "じゃ、かっぱさんにはこの絹のハンカチを選びます。", "Then I'll choose this silk handkerchief for Kappa."],
+    ["shop", "プレゼントですか。包みましょうか。", "Is it a present? Shall I wrap it?"],
+    ["you", "はい、おねがいします。", "Yes, please."]
+  ],
+  "questions": [
+    ["What does Ittan bring to the shop?", "Thread from the factory", "Silk cloth", "A handkerchief"],
+    ["What does Kappa say about the silk?", "It's soft", "It's hard", "It's expensive"],
+    ["What does the shop assistant offer to do?", "Wrap it", "Send it", "Make it"]
+  ],
+  "homework": [
+    ["プレゼントを[選びて]ください。", "選んで", "選って", "Please choose a present.", "選ぶ ends in ぶ, so its て-form is 選んで."],
+    ["このパンは[堅いな]です。", "堅い", "堅くて", "This bread is hard.", "堅い is an い-adjective: say 堅いです, with no な."],
+    ["私、新しいかばん[を]ほしい。", "が", "に", "I want a new bag.", "The thing you want takes が: かばんがほしい."],
+    ["工場[を]働いています。", "で", "が", "I work at a factory.", "The place where you work takes で: 工場で働く."]
+  ],
+  "translate": [
+    ["I want this silk.", "私、この絹が[好き]。", "ほしい", "ほしいだ", "The teacher wrote “want”, so it is ほしい; 好き is like."],
+    ["This cotton is soft.", "この木綿は[堅い]です。", "柔らかい", "柔らかいな", "The teacher wrote “soft”, so it is 柔らかい; 堅い is hard."],
+    ["I bought white thread.", "白い[紙]を買いました。", "糸", "糸の", "The teacher wrote “thread”, so it is 糸; 紙 is paper."],
+    ["Please choose a colour you like.", "好きな色を[書いて]ください。", "選んで", "選びて", "The teacher wrote “choose”, so it is 選んで; 書いて is write."]
+  ],
+  "essay": [
+    {"title": "At the cloth shop", "lines": [
+      ["今日、港の店に行きました。", "Today I went to the shop at the harbour."],
+      ["店には木綿と絹がありました。", "The shop had cotton and silk."],
+      ["絹は高かったですが、木綿は安かったです。", "The silk was expensive, but the cotton was cheap."],
+      ["私は[高い]木綿を選びました。", "安い", "安いな", "I chose the cheap cotton.", "Kappa wrote that the cotton was cheap, so it is 安い."]
+    ]},
+    {"title": "Ittan's thread", "lines": [
+      ["いったんさんは工場から糸を持ってきました。", "Ittan brought thread from the factory."],
+      ["その糸はとても細いです。", "That thread is very thin."],
+      ["店の人は「[太くて]、いい糸ですね」と言いました。", "細くて", "細いくて", "The shop assistant said, “It's thin, good thread.”", "Kappa wrote that the thread is very thin, so it is 細くて."]
+    ]}
+  ],
+  "call": {
+    "from": "ittan",
+    "about": "Ittan calls after the cloth shop to ask about your morning.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["ittan", "もしもし、いったんです。", "Hello, it's Ittan."],
+      ["you", "もしもし、こんにちは。", "Say hello on the phone.", ["こんにちは。", "もしもし。"], ["おやすみなさい。", "さようなら。"]],
+      ["ittan", "店で何を選びましたか。", "What did you choose at the shop?"],
+      ["you", "絹のハンカチを選びました。", "Say you chose a silk handkerchief.", ["絹のハンカチです。"], ["絹のハンカチを選びませんでした。", "白い糸を選びました。"]],
+      ["ittan", "誰へのプレゼントですか。", "Who is the present for?"],
+      ["you", "かっぱさんへのプレゼントです。", "Say it's a present for Kappa.", ["かっぱさんにあげるプレゼントです。"], ["かっぱさんからのプレゼントです。", "店の人へのプレゼントです。"]],
+      ["ittan", "今から荷物を届けます。一緒に行きませんか。", "I'm going to deliver packages now. Won't you come along?"],
+      ["you", "はい、一緒に行きます。", "Say yes, you'll go with Ittan.", ["はい、行きます。", "行きましょう。"], ["いいえ、行きません。", "はい、一緒に帰ります。"]],
+      ["ittan", "ありがとうございます。じゃ、港で待っています。", "Thank you. I'll wait at the harbour, then."],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、こんばんは。", "はい、もしもし。"]],
+      ["ittan", "しつれいします。", "Goodbye."]
+    ]
+  }
+}

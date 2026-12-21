@@ -1,0 +1,110 @@
+{
+  "words": {
+    "注意": ["care, warning; (with する) to be careful, to warn", "海では注意してください。", "Please be careful in the sea."],
+    "熱": ["fever, temperature", "かっぱさんは熱があります。", "Kappa has a fever."],
+    "具合": ["how you feel, condition", "具合はどうですか。", "How are you feeling?"],
+    "気分": ["mood, how you feel", "今日は気分がいいです。", "I feel good today."],
+    "眠い": ["sleepy", "夜は眠いです。", "I'm sleepy at night."],
+    "怪我": ["injury; (with する) to get hurt", "足に怪我をしました。", "I hurt my foot."],
+    "しっかり": ["properly, firmly", "水をしっかり飲んでください。", "Please drink plenty of water."],
+    "喉": ["throat", "喉が痛いです。", "I have a sore throat."],
+    "血": ["blood", "血の色は赤いです。", "Blood is red."],
+    "注射": ["injection, shot", "病院で注射をしました。", "I had a shot at the hospital."],
+    "医学": ["medicine (the study)", "友達は大学で医学を勉強します。", "My friend studies medicine at university."],
+    "アルコール": ["alcohol", "アルコールは飲みません。", "I don't drink alcohol."]
+  },
+  "grammar": {
+    "G101": {
+      "explain": "た-form + ほうがいい: you'd better (do). ない-form + ほうがいい: you'd better not. 水を飲んだほうがいいです (you'd better drink water). 今日は泳がないほうがいいです (you'd better not swim today). It is fairly strong advice; ですよ makes it sound kind.",
+      "examples": [["水を飲んだほうがいいです。", "You'd better drink some water."], ["今日は泳がないほうがいいですよ。", "You'd better not swim today."]]
+    }
+  },
+  "sentences": [
+    ["海では注意してください。", "Please be careful in the sea."],
+    ["注意して泳ぎましょう。", "Let's swim carefully."],
+    ["大人が子どもに注意しました。", "A grown-up warned the children."],
+    ["道に注意してください。", "Please watch the road."],
+    ["かっぱさんは熱があります。", "Kappa has a fever."],
+    ["熱が高いです。", "The fever is high."],
+    ["熱はもうありません。", "The fever has gone."],
+    ["昨日から熱があります。", "I've had a fever since yesterday."],
+    ["具合はどうですか。", "How are you feeling?"],
+    ["具合が悪いです。", "I don't feel well."],
+    ["今日は具合がいいです。", "I'm feeling well today."],
+    ["お母さんの具合はどうですか。", "How is your mother doing?"],
+    ["今日は気分がいいです。", "I feel good today."],
+    ["気分が悪いです。", "I feel sick."],
+    ["海を見て、気分がよくなりました。", "Looking at the sea made me feel better."],
+    ["気分はどうですか。", "How do you feel?"],
+    ["夜は眠いです。", "I'm sleepy at night."],
+    ["眠くて、目が痛いです。", "I'm so sleepy my eyes hurt."],
+    ["かっぱさんは眠そうです。", "Kappa looks sleepy."],
+    ["昨日は眠かったです。", "I was sleepy yesterday."],
+    ["足に怪我をしました。", "I hurt my foot."],
+    ["怪我はありませんか。", "Are you hurt?"],
+    ["子どもが手に怪我をしました。", "A child hurt their hand."],
+    ["怪我は小さいです。", "The injury is small."],
+    ["水をしっかり飲んでください。", "Please drink plenty of water."],
+    ["しっかり寝ました。", "I had a good sleep."],
+    ["荷物をしっかり持ってください。", "Please hold the luggage firmly."],
+    ["しっかり勉強しましょう。", "Let's study properly."],
+    ["喉が痛いです。", "I have a sore throat."],
+    ["喉の薬を飲みます。", "I'll take medicine for my throat."],
+    ["喉が痛いですから、話しません。", "My throat hurts, so I won't talk."],
+    ["夏は喉がよく痛くなります。", "In summer my throat often gets sore."],
+    ["血の色は赤いです。", "Blood is red."],
+    ["注射で血を取ります。", "They take blood with a needle."],
+    ["赤いのは血じゃありません。ジャムです。", "The red stuff isn't blood. It's jam."],
+    ["手から少し血が出ました。", "A little blood came from my hand."],
+    ["病院で注射をしました。", "I had a shot at the hospital."],
+    ["注射は怖いです。", "Shots are scary."],
+    ["友達は大学で医学を勉強します。", "My friend studies medicine at university."],
+    ["医学の本を読みました。", "I read a book on medicine."],
+    ["医学は難しいです。", "Medicine is difficult."],
+    ["アルコールは飲みません。", "I don't drink alcohol."],
+    ["このお菓子にはアルコールが入っています。", "There's alcohol in these sweets."],
+    ["子どもはアルコールを飲んではいけません。", "Children mustn't drink alcohol."],
+    ["水を飲んだほうがいいです。", "You'd better drink some water."],
+    ["今日は泳がないほうがいいですよ。", "You'd better not swim today."],
+    ["早く寝たほうがいいです。", "You'd better go to bed early."],
+    ["医者に行ったほうがいい。", "You'd better see a doctor."]
+  ],
+  "dialogue": [
+    ["guard", "かっぱさん、具合はどうですか。", "Kappa, how are you feeling?"],
+    ["kappa", "少し熱がある。気分が悪い…。", "I've got a bit of a fever. I feel sick…"],
+    ["guard", "今日は泳がないほうがいいですよ。水をしっかり飲んだほうがいいです。", "You'd better not swim today. You'd better drink plenty of water."],
+    ["you", "かっぱさん、眠いですか。", "Kappa, are you sleepy?"],
+    ["kappa", "うん、眠い。", "Yeah, I'm sleepy."],
+    ["guard", "じゃ、ここで少し寝たほうがいいですね。", "Then you'd better sleep here for a bit."]
+  ],
+  "questions": [
+    ["What's wrong with Kappa?", "He has a fever", "He hurt his foot", "He's hungry"],
+    ["What advice does the guard give first?", "Don't swim today", "Swim in the deep part", "Eat some cake"],
+    ["Where should Kappa sleep?", "Here at the hut", "At the teahouse", "On the beach"]
+  ],
+  "homework": [
+    ["早く[寝る]ほうがいいです。", "寝た", "寝て", "You'd better go to bed early.", "For advice, use the た-form before ほうがいい: 寝たほうがいい."],
+    ["今日は[泳いだない]ほうがいいです。", "泳がない", "泳ぎない", "You'd better not swim today.", "For “better not”, use the ない-form: 泳ぐ → 泳がない."],
+    ["喉[を]痛いです。", "が", "に", "I have a sore throat.", "With 痛い, what hurts takes が: 喉が痛い."],
+    ["足[で]怪我をしました。", "に", "を", "I hurt my foot.", "Where you get hurt takes に: 足に怪我をする."]
+  ],
+  "translate": [
+    ["You'd better see a doctor.", "医者に[行きました]。", "行ったほうがいい", "行くたほうがいい", "The teacher wrote “you'd better”, advice, so it is 行ったほうがいい; 行きました is went."],
+    ["My throat hurts a little.", "[頭]が少し痛いです。", "喉", "喉を", "The teacher wrote “throat”, so it is 喉; 頭 is the head."],
+    ["I'm sleepy at night.", "夜は[暑い]です。", "眠い", "眠いな", "The teacher wrote “sleepy”, so it is 眠い; 暑い is hot."],
+    ["Kappa has a fever.", "かっぱさんは[お金]があります。", "熱", "熱を", "The teacher wrote “a fever”, so it is 熱; お金 is money."]
+  ],
+  "essay": [
+    {"title": "My fever", "lines": [
+      ["昨日、私は熱がありました。", "Yesterday I had a fever."],
+      ["大人の人が「泳がないほうがいい」と言いました。", "A grown-up said I'd better not swim."],
+      ["私は一日中、寝ていました。", "I stayed in bed all day."],
+      ["今日は海で[泳ぎました]。", "泳ぎませんでした", "泳ぎませんか", "I didn't swim in the sea today.", "Kappa was in bed all day, so he did not swim."]
+    ]},
+    {"title": "Kasa is unwell", "lines": [
+      ["カサさんは今日、具合が悪いです。", "Kasa is unwell today."],
+      ["喉が痛いし、熱もあります。", "Kasa has a sore throat, and a fever too."],
+      ["カサさんは「今日は気分が[いい]」と言いました。", "悪い", "悪いな", "Kasa said, “I feel bad today.”", "Kasa is unwell, with a sore throat and a fever, so it is 悪い."]
+    ]}
+  ]
+}

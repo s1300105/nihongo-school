@@ -1,0 +1,89 @@
+{
+  "words": {
+    "特に": ["especially", "特に、灯台の町が楽しかったです。", "The lighthouse town was especially fun."],
+    "例えば": ["for example", "例えば、カサさんの茶屋や、鬼さんのお祭りです。", "For example, Kasa's teahouse and Oni's festival."],
+    "やっぱり": ["after all; as I thought (casual)", "やっぱり、旅行は楽しいですね。", "Traveling really is fun, isn't it?"],
+    "なるほど": ["I see; that makes sense", "なるほど、よくわかりました。", "I see, that makes sense now."],
+    "うち": ["home; my house; our", "うちの村は、川のそばにあります。", "My village is by the river."]
+  },
+  "grammar": {
+    "G169": {
+      "explain": "Verb (て-form) + くる / いく. てくる: a change up to now, or coming back after doing: 眠くなってきました “I've been getting sleepy”. ていく: a change from now on: これからも勉強していきます “I'll keep studying from now on”.",
+      "examples": [["獏さんは、眠くなってきました。", "Baku has been getting sleepy."], ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."]]
+    }
+  },
+  "sentences": [
+    ["特に、灯台の町が楽しかったです。", "The lighthouse town was especially fun."],
+    ["夏は、特に夜の空がきれいです。", "In summer, the night sky is especially beautiful."],
+    ["特に好きな料理は、ありますか。", "Is there a food you especially like?"],
+    ["例えば、カサさんの茶屋や、鬼さんのお祭りです。", "For example, Kasa's teahouse and Oni's festival."],
+    ["例えば、人魚さんの島は、みかんがおいしかったです。", "For example, the oranges on Ningyo's island were delicious."],
+    ["いろいろな町に行きました。例えば、古い家の町です。", "We went to all sorts of towns. For example, the town of old houses."],
+    ["やっぱり、旅行は楽しいですね。", "Traveling really is fun, isn't it?"],
+    ["やっぱり、かっぱさんはよく食べますね。", "Kappa sure does eat a lot, as always."],
+    ["雨が降ると思いましたが、やっぱり降りました。", "I thought it would rain, and sure enough, it did."],
+    ["なるほど、よくわかりました。", "I see, that makes sense now."],
+    ["なるほど、それはいいですね。", "I see, that sounds good."],
+    ["なるほど、獏さんは夢が好きなんですね。", "I see, so Baku likes dreams."],
+    ["うちの村は、川のそばにあります。", "My village is by the river."],
+    ["うちに帰りたくなりました。", "I've started to want to go home."],
+    ["旅行が終わったら、うちでゆっくり休みます。", "When the trip is over, I'll relax at home."],
+    ["特に、猫又さんの旅館で見た星が、きれいでした。", "The stars we saw at Nekomata's inn were especially beautiful."],
+    ["例えば、アマビエさんの灯台では、台風の夜に泊まりました。", "For example, at Amabie's lighthouse, we stayed the night of the typhoon."],
+    ["やっぱり、みんなに会えてよかったです。", "I'm really glad we got to meet everyone."],
+    ["うちの近くにも、古いお寺があります。", "There's an old temple near my home too."],
+    ["なるほど、旅行の話は、いい夢になるんですね。", "I see, so travel stories make good dreams."],
+    ["夏の旅行で、特に楽しかったのは海です。", "What was especially fun on the summer trip was the sea."],
+    ["例えば、ワラシさんの家では、古いおもちゃを見ました。", "For example, at Warashi's house, we saw old toys."],
+    ["やっぱり、うちがいちばんです。", "Home really is the best."],
+    ["なるほど、獏さんは眠くなってきましたね。", "I see, Baku is getting sleepy."],
+    ["旅行の写真を、うちの家族に見せます。", "I'll show the travel photos to my family."],
+    ["特に、いったんさんと港で会った日を忘れません。", "I especially won't forget the day we met Ittan at the port."],
+    ["例えば、鬼さんの太鼓は、とても大きい音でした。", "For example, Oni's drum made a very big sound."],
+    ["獏さんは、やっぱり旅行の話が好きです。", "Baku really does love travel stories."],
+    ["うちに帰ったら、また日記を読みます。", "When I get home, I'll read my diary again."],
+    ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is almost over."],
+    ["獏さんは、眠くなってきました。", "Baku has been getting sleepy."],
+    ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."],
+    ["夏の間、いろいろな町を歩いてきました。", "All summer, we've walked through all kinds of towns."],
+    ["空が、だんだん暗くなっていきます。", "The sky is getting darker and darker."],
+    ["茶屋で、お茶を買ってきます。", "I'll go buy some tea at the teahouse and come back."]
+  ],
+  "dialogue": [
+    ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],
+    ["baku", "旅行で、特に楽しかった町はどこ？", "Which town was especially fun on your trip?"],
+    ["you", "全部楽しかったです。例えば、カサさんの茶屋や、鬼さんのお祭りです。", "They were all fun. For example, Kasa's teahouse and Oni's festival."],
+    ["kappa", "やっぱり、人魚さんの島のみかんがいちばんだよ。", "The oranges on Ningyo's island were the best, though."],
+    ["baku", "なるほど……。かっぱさんは、食べ物の話が好きだね。", "I see… Kappa likes talking about food."],
+    ["you", "旅行が終わったら、うちに帰って、また日記を読みます。", "When the trip is over, I'll go home and read my diary again."]
+  ],
+  "questions": [
+    ["What can you see far away?", "The old town", "The sea", "A lighthouse"],
+    ["What does Kappa say was the best?", "The oranges on Ningyo's island", "Oni's drum", "Nekomata's fish"],
+    ["What will you do after the trip?", "Go home and read the diary again", "Go to Africa", "Work at an inn"]
+  ],
+  "homework": [
+    ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に."],
+    ["[例え]、カサさんの茶屋や、鬼さんのお祭りです。", "例えば", "例えて", "For example, Kasa's teahouse and Oni's festival.", "“For example” is 例えば."],
+    ["[なるほどに]、よくわかりました。", "なるほど", "なるほどで", "I see, that makes sense now.", "なるほど is used alone, with no particle."],
+    ["[うちに]村は、川のそばにあります。", "うちの", "うちが", "My village is by the river.", "Before a noun, “my / our” is うちの."]
+  ],
+  "translate": [
+    ["Traveling really is fun, isn't it?", "[なるほど]、旅行は楽しいですね。", "やっぱり", "やっぱりに", "The teacher wrote “really” (as I thought), so it is やっぱり."],
+    ["I've started to want to go home.", "[外]に帰りたくなりました。", "うち", "うちな", "The teacher wrote “home”, so it is うち."],
+    ["In summer, the night sky is especially beautiful.", "夏は、[例えば]夜の空がきれいです。", "特に", "特な", "The teacher wrote “especially”, so it is 特に."],
+    ["I see, that sounds good.", "[やっぱり]、それはいいですね。", "なるほど", "なるほどに", "The teacher wrote “I see”, so it is なるほど."]
+  ],
+  "essay": [
+    {"title": "The view from the top", "lines": [
+      ["坂の上から、遠くに古い町が見えました。", "From the top of the slope, we saw the old town far away."],
+      ["獏さんは、[例えば]楽しかった町を聞きました。", "特に", "特な", "Baku asked which town was especially fun.", "“Especially” is 特に."],
+      ["私は、カサさんの茶屋や、鬼さんのお祭りの話をしました。", "I talked about Kasa's teahouse and Oni's festival."]
+    ]},
+    {"title": "Going home", "lines": [
+      ["かっぱさんは、[なるほど]、食べ物の話が好きです。", "やっぱり", "やっぱりに", "Kappa really does like talking about food.", "“As always; really” is やっぱり."],
+      ["旅行が終わったら、うちに帰ります。", "When the trip is over, I'll go home."],
+      ["うちで、また日記を読みます。", "At home, I'll read my diary again."]
+    ]}
+  ]
+}

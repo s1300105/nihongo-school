@@ -1,0 +1,94 @@
+{
+  "words": {
+    "世界": ["world", "世界には、いろいろな夢があります。", "There are all kinds of dreams in the world."],
+    "最も": ["most", "これは、世界で最も高い山です。", "This is the highest mountain in the world."],
+    "なかなか": ["quite; (not) easily", "なかなか眠れません。", "I just can't get to sleep."],
+    "やはり": ["as expected; after all", "やはり、旅行の話がいちばんです。", "After all, travel stories are the best."],
+    "アメリカ": ["America", "アメリカの人の夢も食べました。", "I've eaten the dreams of people from America too."],
+    "アジア": ["Asia", "日本はアジアの国です。", "Japan is a country in Asia."],
+    "アフリカ": ["Africa", "アフリカには、大きい動物がいます。", "There are big animals in Africa."]
+  },
+  "grammar": {
+    "G138": {
+      "explain": "Plain form + といいですね: “I hope …”. You say what you wish would happen: 明日、晴れるといいですね “I hope it's sunny tomorrow”. With friends, といいな or といいね. It is about things you can't control, like the weather or other people.",
+      "examples": [["獏さんがよく眠れるといいですね。", "I hope Baku can sleep well."], ["明日、晴れるといいですね。", "I hope it's sunny tomorrow."]]
+    },
+    "G179": {
+      "explain": "Plain form + かな: “I wonder”. You say it to yourself or to friends: 今夜は眠れるかな “I wonder if I can sleep tonight”. かしら means the same and sounds softer and older.",
+      "examples": [["今夜は眠れるかな。", "I wonder if I can sleep tonight."], ["坂の上から、古い町が見えるかな。", "I wonder if we can see the old town from the top of the slope."]]
+    }
+  },
+  "sentences": [
+    ["世界には、いろいろな夢があります。", "There are all kinds of dreams in the world."],
+    ["世界の国を旅行してみたいです。", "I want to travel to countries around the world."],
+    ["世界で、日本語を勉強する人が多くなりました。", "Around the world, more people are studying Japanese."],
+    ["これは、世界で最も高い山です。", "This is the highest mountain in the world."],
+    ["この坂は、山の道で最も長いです。", "This slope is the longest on the mountain road."],
+    ["最も楽しかった町は、どこですか。", "Which town was the most fun?"],
+    ["なかなか眠れません。", "I just can't get to sleep."],
+    ["この坂は、なかなか長いですね。", "This slope is quite long, isn't it?"],
+    ["バスがなかなか来ません。", "The bus just won't come."],
+    ["やはり、旅行の話がいちばんです。", "After all, travel stories are the best."],
+    ["やはり、雨が降りました。", "As expected, it rained."],
+    ["やはり、かっぱさんの言ったとおりでした。", "As expected, it was just as Kappa said."],
+    ["アメリカの人の夢も食べました。", "I've eaten the dreams of people from America too."],
+    ["アメリカまで、飛行機で十時間です。", "It's ten hours to America by plane."],
+    ["日本はアジアの国です。", "Japan is a country in Asia."],
+    ["アジアの町を旅行しました。", "I traveled around towns in Asia."],
+    ["アフリカには、大きい動物がいます。", "There are big animals in Africa."],
+    ["アフリカの音楽が好きです。", "I like African music."],
+    ["獏さんがよく眠れるといいですね。", "I hope Baku can sleep well."],
+    ["明日、晴れるといいですね。", "I hope it's sunny tomorrow."],
+    ["また会えるといいですね。", "I hope we can meet again."],
+    ["坂の上から、古い町が見えるといいですね。", "I hope we can see the old town from the top of the slope."],
+    ["今夜は、いい夢が見られるといいな。", "I hope I can have a good dream tonight."],
+    ["世界の人が、みんないい夢を見るといいですね。", "I hope everyone in the world has good dreams."],
+    ["獏さんは、なかなか眠れなかったので、疲れています。", "Baku couldn't sleep for a long time, so Baku is tired."],
+    ["やはり、坂の上は涼しいですね。", "As expected, it's cool at the top of the slope."],
+    ["最も好きな夢は、海の夢です。", "My favorite dream is the sea dream."],
+    ["アメリカでもアジアでも、人は夢を見ます。", "People dream in America and in Asia alike."],
+    ["アフリカの夢は、なかなかおいしかったです。", "The dreams from Africa were quite tasty."],
+    ["この坂を過ぎると、やはり古い町が見えます。", "Past this slope, as expected, you can see the old town."],
+    ["今夜は眠れるかな。", "I wonder if I can sleep tonight."],
+    ["坂の上から、古い町が見えるかな。", "I wonder if we can see the old town from the top of the slope."],
+    ["明日は晴れるかな。", "I wonder if it'll be sunny tomorrow."],
+    ["この坂は、いつ終わるのかしら。", "I wonder when this slope will end."]
+  ],
+  "dialogue": [
+    ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],
+    ["baku", "山の道で、最も長い坂だよ。僕は、世界のいろいろな夢を食べたんだ。", "It's the longest slope on the mountain road. I've eaten dreams from all over the world."],
+    ["you", "アメリカやアジアの夢もですか。", "Dreams from America and Asia too?"],
+    ["baku", "うん。アフリカの夢もね。でも、やはり、二人の旅行の話がいちばんだよ。", "Yeah. Ones from Africa too. But after all, your travel stories are the best."],
+    ["you", "獏さんが、今夜よく眠れるといいですね。", "I hope you can sleep well tonight, Baku."],
+    ["baku", "ありがとう。眠れるといいな。", "Thanks. I hope I can."]
+  ],
+  "questions": [
+    ["What is this slope like?", "The longest on the mountain road", "The shortest in town", "Very steep and icy"],
+    ["What does Baku like best of all?", "Your travel stories", "Dreams from America", "Dreams from Africa"],
+    ["What do you hope?", "That Baku sleeps well tonight", "That it rains tomorrow", "That the slope ends soon"]
+  ],
+  "homework": [
+    ["明日、[晴れますといい]ですね。", "晴れるといい", "晴れるのといい", "I hope it's sunny tomorrow.", "Use the plain form before といい: 晴れるといいですね."],
+    ["獏さんがよく眠れる[のといい]ですね。", "といい", "がいい", "I hope Baku can sleep well.", "The pattern is plain form + といいですね."],
+    ["また[会いといい]ですね。", "会えるといい", "会ってといい", "I hope we can meet again.", "Use the plain form before といい: 会えるといい."],
+    ["これは、世界[に]最も高い山です。", "で", "を", "This is the highest mountain in the world.", "The group you compare in takes で: 世界で最も."]
+  ],
+  "translate": [
+    ["I just can't get to sleep.", "[やはり]眠れません。", "なかなか", "なかなかに", "The teacher wrote “just can't”, so it is なかなか (with a negative)."],
+    ["As expected, it rained.", "[なかなか]、雨が降りました。", "やはり", "やはりに", "The teacher wrote “as expected”, so it is やはり."],
+    ["Japan is a country in Asia.", "日本は[アフリカ]の国です。", "アジア", "アジアな", "The teacher wrote “Asia”, so it is アジア."],
+    ["I want to travel to countries around the world.", "[世話]の国を旅行してみたいです。", "世界", "世界な", "The teacher wrote “world”, so it is 世界."]
+  ],
+  "essay": [
+    {"title": "The last slope", "lines": [
+      ["最後の坂は、なかなか長かったです。", "The last slope was quite long."],
+      ["獏さんは、世界のいろいろな夢を食べました。", "Baku has eaten all kinds of dreams from around the world."],
+      ["でも、[なかなか]、旅行の話がいちばんだと言いました。", "やはり", "やはりに", "But Baku said that, after all, travel stories are the best.", "“After all” is やはり."]
+    ]},
+    {"title": "A hope", "lines": [
+      ["獏さんは、まだ眠れません。", "Baku still can't sleep."],
+      ["今夜は、よく[眠れますといい]ですね。", "眠れるといい", "眠れるのといい", "I hope Baku can sleep well tonight.", "Use the plain form before といい: 眠れるといいですね."],
+      ["坂の上から、古い町が見えました。", "From the top of the slope, we saw the old town."]
+    ]}
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "words": {
+    "祈る": ["to pray; to wish", "神社で祈りました。", "I prayed at the shrine."],
+    "心配": ["worry; to worry", "台風が心配です。", "I'm worried about the typhoon."],
+    "決して": ["never (with a negative)", "決して海に入りません。", "I will never go into the sea."],
+    "きっと": ["surely; I'm sure", "明日はきっと晴れます。", "I'm sure it'll be sunny tomorrow."],
+    "必ず": ["without fail; always", "必ず電話します。", "I'll call without fail."],
+    "大事": ["important; precious", "家族は大事です。", "Family is precious."],
+    "教会": ["church", "町に古い教会があります。", "There's an old church in town."]
+  },
+  "grammar": {
+    "G134": {
+      "explain": "Verb て-form + も: “even if”. 台風が来ても、灯台は大丈夫です “even if the typhoon comes, the lighthouse will be fine”. い-adjectives: 強くても. Nouns and な-adjectives: 雨でも.",
+      "examples": [["台風が来ても、灯台は大丈夫です。", "Even if the typhoon comes, the lighthouse will be fine."], ["風が強くても、ベルは鳴ります。", "Even if the wind is strong, the bell will ring."]]
+    }
+  },
+  "sentences": [
+    ["神社で祈りました。", "I prayed at the shrine."],
+    ["村の安全を祈ります。", "I pray for the village's safety."],
+    ["アマビエさんは毎朝祈ります。", "Amabie prays every morning."],
+    ["みんなで祈りましょう。", "Let's all pray."],
+    ["台風が心配です。", "I'm worried about the typhoon."],
+    ["かっぱさんは心配しませんでした。", "Kappa didn't worry."],
+    ["家族が心配です。", "I'm worried about my family."],
+    ["アマビエさんは心配そうです。", "Amabie looks worried."],
+    ["決して海に入りません。", "I will never go into the sea."],
+    ["決して忘れません。", "I'll never forget."],
+    ["その話は決して嘘じゃありません。", "That story is no lie at all."],
+    ["明日はきっと晴れます。", "I'm sure it'll be sunny tomorrow."],
+    ["きっと大丈夫です。", "I'm sure it'll be all right."],
+    ["かっぱさんはきっと来ます。", "Kappa will surely come."],
+    ["必ず電話します。", "I'll call without fail."],
+    ["必ず帰って来てください。", "Be sure to come back."],
+    ["朝は必ず水を飲みます。", "I always drink water in the morning."],
+    ["家族は大事です。", "Family is precious."],
+    ["大事な物は灯台に置きましょう。", "Let's keep precious things at the lighthouse."],
+    ["これは大事な手紙です。", "This is an important letter."],
+    ["町に古い教会があります。", "There's an old church in town."],
+    ["日曜日に教会に行きます。", "I go to church on Sundays."],
+    ["台風が来ても、灯台は大丈夫です。", "Even if the typhoon comes, the lighthouse will be fine."],
+    ["風が強くても、ベルは鳴ります。", "Even if the wind is strong, the bell will ring."],
+    ["雨が降っても、神社で祈ります。", "Even if it rains, I'll pray at the shrine."],
+    ["心配しても、天気は変わりません。", "Even if you worry, the weather won't change."],
+    ["夜になっても、灯台の電灯は付いています。", "Even when night comes, the lighthouse lamp is on."],
+    ["高くても、大事な物は買います。", "Even if it's expensive, I'll buy what's important."],
+    ["決して一人で海に行きません。", "I never go to the sea alone."],
+    ["きっとみんな元気です。", "I'm sure everyone is well."],
+    ["毎日必ず歯をみがきます。", "I always brush my teeth every day."],
+    ["教会の前に花があります。", "There are flowers in front of the church."]
+  ],
+  "dialogue": [
+    ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],
+    ["you", "アマビエさん、心配ですか。", "Amabie, are you worried?"],
+    ["amabie", "うん、少し。台風が来ても、みんなは大丈夫だと思う？", "Yeah, a little. Do you think everyone will be all right even if the typhoon comes?"],
+    ["kappa", "きっと大丈夫だよ。準備もしたし。", "I'm sure it'll be fine. We got ready, after all."],
+    ["you", "風が強くても、灯台は高いですから、安全です。", "Even if the wind is strong, the lighthouse is high, so it's safe."],
+    ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thank you. It's a precious village, so I'll watch over it without fail."]
+  ],
+  "questions": [
+    ["What does Amabie pray for?", "The village's safety", "Good fishing", "Sunny weather"],
+    ["How does Amabie feel?", "A little worried", "Very happy", "Sleepy"],
+    ["Why is the lighthouse safe?", "It's high", "It's new", "It's far from the sea"]
+  ],
+  "homework": [
+    ["台風が[来たら]も、灯台は大丈夫です。", "来て", "来た", "Even if the typhoon comes, the lighthouse will be fine.", "“Even if” is the て-form + も: 来ても."],
+    ["風が[強いても]、ベルは鳴ります。", "強くても", "強いでも", "Even if the wind is strong, the bell will ring.", "For い-adjectives, drop い and add くても: 強くても."],
+    ["決して忘れ[ます]。", "ません", "ました", "I'll never forget.", "決して always goes with a negative: 忘れません."],
+    ["台風[を]心配です。", "が", "に", "I'm worried about the typhoon.", "What you worry about takes が: 台風が心配です."]
+  ],
+  "translate": [
+    ["I prayed at the shrine.", "神社で[心配しました]。", "祈りました", "祈るました", "The teacher wrote “prayed”, so it is 祈りました; 心配しました is worried."],
+    ["I'll call without fail.", "[決して]電話します。", "必ず", "必ずに", "The teacher wrote “without fail”, so it is 必ず; 決して goes with a negative."],
+    ["Family is precious.", "家族は[無理]です。", "大事", "大事な", "The teacher wrote “precious”, so it is 大事."],
+    ["I'm sure it'll be sunny tomorrow.", "明日は[決して]晴れます。", "きっと", "きっとに", "The teacher wrote “I'm sure”, so it is きっと; 決して goes with a negative."]
+  ],
+  "essay": [
+    {"title": "At the shrine", "lines": [
+      ["アマビエさんと神社で祈りました。", "I prayed at the shrine with Amabie."],
+      ["アマビエさんは少し心配でした。", "Amabie was a little worried."],
+      ["でも、台風が[来て]、みんなは大丈夫です。", "来ても", "来たも", "But even if the typhoon comes, everyone will be all right.", "“Even if” is the て-form + も: 来ても."]
+    ]},
+    {"title": "A promise", "lines": [
+      ["村はアマビエさんの大事な村です。", "The village is precious to Amabie."],
+      ["アマビエさんは「[決して]見ているよ」と言いました。", "必ず", "必ずに", "Amabie said, “I'll watch over it without fail.”", "決して needs a negative; for “without fail”, use 必ず."],
+      ["私たちはきっと大丈夫です。", "I'm sure we'll be all right."]
+    ]}
+  ],
+  "meet": {
+    "who": "kitsune",
+    "about": "Kitsune steps out from behind the shrine, holding an umbrella against the wind.",
+    "lines": [
+      ["kitsune", "こんにちは。風が強くなりましたね。", "Hello. The wind has picked up."],
+      ["you", "はい。台風が来るかもしれません。", "Say yes, a typhoon might come.", ["台風が来るかもしれません。"], ["はい。台風が来ません。", "いいえ。風が弱いです。"]],
+      ["kitsune", "準備はしましたか。", "Did you get ready?"],
+      ["you", "はい。水と電灯を用意しておきました。", "Say yes, you got water and lamps ready.", ["用意しておきました。"], ["はい。水と電灯を捨てました。", "いいえ。水と電灯を用意しておきました。"]],
+      ["kitsune", "じゃ、きっと大丈夫です。", "In that case, I'm sure you'll be fine."],
+      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
+      ["kitsune", "では、また。", "Well then, see you."]
+    ]
+  }
+}

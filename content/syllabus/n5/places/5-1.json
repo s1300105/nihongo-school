@@ -62,7 +62,14 @@
     ["このカレーは辛くないです。", "This curry isn't spicy."],
     ["その店は高くないですよ。", "That shop isn't expensive, you know."],
     ["駅は遠くないです。", "The station isn't far."],
-    ["このお菓子は甘くないです。", "These sweets aren't sweet."]
+    ["このお菓子は甘くないです。", "These sweets aren't sweet."],
+    ["昼は晴れでした。", "It was sunny during the day."],
+    ["明日の朝は曇りですか。", "Will it be cloudy tomorrow morning?"],
+    ["私の国は暑いです。", "It's hot in my country."],
+    ["村の朝は寒いですか。", "Is it cold in the village in the morning?"],
+    ["午後はくもりますか。", "Will it cloud over in the afternoon?"],
+    ["午後からはれますか。", "Will it clear up in the afternoon?"],
+    ["海の近くは涼しいですよ。", "It's cool by the sea, you know."]
   ],
   "dialogue": [
     ["chochin", "こんばんは！ようこそ！", "Good evening! Welcome!"],

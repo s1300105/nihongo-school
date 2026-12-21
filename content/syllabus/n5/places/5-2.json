@@ -63,7 +63,9 @@
     ["花火は大きかったです。", "The fireworks were big."],
     ["昨日の夜は寒かったですか。", "Was it cold last night?"],
     ["いいえ、涼しかったです。", "No, it was cool."],
-    ["祭りのお菓子はおいしかったです。", "The festival sweets were delicious."]
+    ["祭りのお菓子はおいしかったです。", "The festival sweets were delicious."],
+    ["暖かい春に、花が咲きます。", "Flowers bloom in the warm spring."],
+    ["さ来年も祭りに行きますか。", "Will you go to the festival again the year after next?"]
   ],
   "dialogue": [
     ["chochin", "春と夏と秋と冬です。どれが好きですか。", "Spring, summer, autumn and winter. Which one do you like?"],

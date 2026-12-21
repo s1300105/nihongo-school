@@ -1,0 +1,105 @@
+{
+  "words": {
+    "謝る": ["to apologize", "猫又さんは客に謝りました。", "Nekomata apologized to the guests."],
+    "失敗": ["mistake; failure", "今日は失敗しました。", "I made a mistake today."],
+    "じゃま": ["in the way; a bother", "仕事のじゃまをしてすみません。", "Sorry for getting in the way of your work."],
+    "適当": ["suitable; right (for the purpose)", "適当な部屋がありません。", "There's no suitable room."]
+  },
+  "grammar": {
+    "G164": {
+      "explain": "Verb (て-form) + すみません: “sorry for (doing) …”. It says what you are sorry about: 遅れてすみません “Sorry I'm late”, 待たせてすみません “Sorry to keep you waiting”. Put no 、 between the て-form and すみません.",
+      "examples": [["待たせてすみません。", "Sorry to keep you waiting."], ["予約を間違えてすみません。", "I'm sorry I got the reservations wrong."]]
+    },
+    "G174": {
+      "explain": "Plain form + らしいです: “apparently; I hear”. You pass on what you heard or guess from what you see: 部屋が足りないらしいです “Apparently there aren't enough rooms”. With a noun, put らしい straight after it: 失敗らしいです.",
+      "examples": [["部屋が足りないらしいです。", "Apparently there aren't enough rooms."], ["予約を間違えたらしいです。", "Apparently the reservations got mixed up."]]
+    }
+  },
+  "sentences": [
+    ["猫又さんは客に謝りました。", "Nekomata apologized to the guests."],
+    ["猫又さんは何度も謝りました。", "Nekomata apologized again and again."],
+    ["まちがえたら、謝りましょう。", "If you get something wrong, apologize."],
+    ["かっぱさんは、謝らなくてもいいです。", "Kappa, you don't have to apologize."],
+    ["今日は失敗しました。", "I made a mistake today."],
+    ["大きい失敗ではありません。", "It isn't a big mistake."],
+    ["失敗してもかまいません。", "It's all right to make mistakes."],
+    ["だれでも失敗します。", "Everyone makes mistakes."],
+    ["仕事のじゃまをしてすみません。", "Sorry for getting in the way of your work."],
+    ["その荷物はじゃまですね。", "That luggage is in the way, isn't it?"],
+    ["じゃまにならないように、静かにします。", "I'll be quiet so I don't get in the way."],
+    ["適当な部屋がありません。", "There's no suitable room."],
+    ["適当な時間に来てください。", "Please come at a suitable time."],
+    ["子どもに適当な本を選びました。", "I chose a book that suits a child."],
+    ["待たせてすみません。", "Sorry to keep you waiting."],
+    ["予約を間違えてすみません。", "I'm sorry I got the reservations wrong."],
+    ["遅れてすみません。", "Sorry I'm late."],
+    ["夜おそく電話してすみません。", "Sorry for calling so late at night."],
+    ["部屋が一つ足りないのは、私の失敗です。", "Being one room short is my mistake."],
+    ["予約を間違えたのは、猫又さんの失敗です。", "Getting the bookings wrong was Nekomata's mistake."],
+    ["猫又さんは、ほかの客にも謝りに行きました。", "Nekomata went to apologize to the other guests too."],
+    ["失敗したら、謝ります。", "When I make a mistake, I apologize."],
+    ["客のじゃまをしないで、廊下を歩きます。", "I walk down the hallway without bothering the guests."],
+    ["二人に適当な部屋を探します。", "I'll look for a room that suits the two of you."],
+    ["大きい声を出してすみません。", "Sorry for raising my voice."],
+    ["失敗をして、謝るのは大切です。", "When you make a mistake, it's important to apologize."],
+    ["じゃまをしてすみませんでした。", "I'm sorry I got in the way."],
+    ["この部屋は、四人の家族に適当です。", "This room is right for a family of four."],
+    ["猫又さんの失敗は、小さい失敗です。", "Nekomata's mistake is a small one."],
+    ["謝る猫又さんに、かっぱさんは笑いました。", "Kappa smiled at Nekomata, who was apologizing."],
+    ["部屋が足りないらしいです。", "Apparently there aren't enough rooms."],
+    ["予約を間違えたらしいです。", "Apparently the reservations got mixed up."],
+    ["今夜は客が多いらしいです。", "I hear there are a lot of guests tonight."],
+    ["猫又さんの失敗らしいです。", "Apparently it's Nekomata's mistake."]
+  ],
+  "dialogue": [
+    ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],
+    ["you", "どうしてですか。", "What? Why?"],
+    ["nekomata", "予約を間違えてすみません。私の失敗です。", "I'm sorry I got the reservations wrong. It's my mistake."],
+    ["kappa", "謝らなくてもいいよ。だれでも失敗するよ。", "You don't have to apologize. Everyone makes mistakes."],
+    ["nekomata", "適当な部屋を探します。少し待ってください。", "I'll look for a suitable room. Please wait a little."],
+    ["you", "はい。じゃまにならないように、ここで待ちます。", "OK. We'll wait here so we're not in the way."]
+  ],
+  "questions": [
+    ["What is the problem at the inn?", "There's one room too few", "The inn is closed", "The rooms are too small"],
+    ["Whose mistake was it?", "Nekomata's", "Kappa's", "A guest's"],
+    ["What does Kappa say?", "Nekomata doesn't have to apologize", "They will leave the inn", "The room is too dark"]
+  ],
+  "homework": [
+    ["[待ってすみません]。", "待たせてすみません", "待つすみません", "Sorry to keep you waiting.", "You made the other person wait, so use the causative て-form: 待たせてすみません."],
+    ["[遅れるすみません]。", "遅れてすみません", "遅れたすみません", "Sorry I'm late.", "Use the て-form before すみません: 遅れてすみません."],
+    ["夜おそく[電話するて]すみません。", "電話して", "電話した", "Sorry for calling so late at night.", "The て-form of する is して: 電話してすみません."],
+    ["猫又さんは客[を]謝りました。", "に", "で", "Nekomata apologized to the guests.", "The person you apologize to takes に: 客に謝りました."]
+  ],
+  "translate": [
+    ["I made a mistake today.", "今日は[適当]しました。", "失敗", "失敗な", "The teacher wrote “made a mistake”, so it is 失敗しました."],
+    ["There's no suitable room.", "[失敗]な部屋がありません。", "適当", "適当い", "The teacher wrote “suitable”, so it is 適当な."],
+    ["That luggage is in the way, isn't it?", "その荷物は[適当]ですね。", "じゃま", "じゃまな", "The teacher wrote “in the way”, so it is じゃまです."],
+    ["Nekomata apologized again and again.", "猫又さんは何度も[失敗しました]。", "謝りました", "謝るました", "The teacher wrote “apologized”, so it is 謝りました."]
+  ],
+  "essay": [
+    {"title": "One room short", "lines": [
+      ["旅館の部屋が、一つ足りなかったです。", "The inn was one room short."],
+      ["猫又さんは「予約を[間違えるすみません]」と言いました。", "間違えてすみません", "間違えたすみません", "Nekomata said, “I'm sorry I got the reservations wrong.”", "Use the て-form before すみません: 間違えてすみません."],
+      ["かっぱさんは「だれでも失敗するよ」と言いました。", "Kappa said, “Everyone makes mistakes.”"]
+    ]},
+    {"title": "Waiting", "lines": [
+      ["猫又さんは、適当な部屋を探しました。", "Nekomata looked for a suitable room."],
+      ["私たちは、じゃまにならないように待ちました。", "We waited so we wouldn't be in the way."],
+      ["猫又さんは何度も[失敗しました]。", "謝りました", "謝るました", "Nekomata apologized again and again.", "Nekomata was saying sorry, so it is 謝りました."]
+    ]}
+  ],
+  "call": {
+    "from": "nekomata",
+    "about": "Nekomata calls your room after finding a place for you.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["nekomata", "もしもし、猫又です。", "Hello, this is Nekomata."],
+      ["you", "もしもし、猫又さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["nekomata", "さっきは、待たせてすみません。", "I'm sorry I kept you waiting earlier."],
+      ["you", "いいえ、大丈夫です。", "Say it's all right.", ["大丈夫です。", "いいえ、かまいません。"], ["はい、大丈夫です。", "いいえ、だめです。"]],
+      ["nekomata", "今夜は、二階の小さい部屋でよろしいですか。", "Is the small room upstairs all right for tonight?"],
+      ["you", "はい。小さい部屋でもかまいません。", "Say even a small room is fine.", ["小さい部屋でもいいです。"], ["いいえ。小さい部屋でもかまいません。", "はい。小さい部屋でもかまいます。"]],
+      ["nekomata", "ありがとうございます。では、しつれいします。", "Thank you. Goodbye, then."]
+    ]
+  }
+}

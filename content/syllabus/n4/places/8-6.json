@@ -1,0 +1,107 @@
+{
+  "words": {
+    "通う": ["to go to (regularly); to commute", "毎日、学校に通います。", "I go to school every day."],
+    "昼休み": ["lunch break", "昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park."],
+    "開く": ["to hold (an event); to open", "村の人は、夏にお祭りを開きます。", "The villagers hold a festival in summer."],
+    "郊外": ["suburbs; outskirts", "私の家は、町の郊外にあります。", "My house is on the outskirts of town."],
+    "ガソリン": ["gasoline; petrol", "車にガソリンを入れます。", "I put gas in the car."],
+    "ガソリンスタンド": ["gas station", "家の近くに、ガソリンスタンドがあります。", "There's a gas station near my house."]
+  },
+  "grammar": {
+    "G160": {
+      "explain": "Period + に + number of times: “… times per (period)”. 一週間に二回 “twice a week”, 一日に三回 “three times a day”, 一年に一回 “once a year”. The period comes first, with に, then the count with 回.",
+      "examples": [["一週間に二回、プールに通います。", "I go to the pool twice a week."], ["一日に三回、ご飯を食べます。", "I eat three times a day."]]
+    },
+    "G176": {
+      "explain": "Verb (dictionary or ない-form) + ことがあります: “sometimes (do)”. 昼休みに、図書館に行くことがあります “Sometimes I go to the library on my lunch break”. Compare た-form + ことがあります (N5): “have done before”.",
+      "examples": [["昼休みに、図書館に行くことがあります。", "Sometimes I go to the library on my lunch break."], ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."]]
+    }
+  },
+  "sentences": [
+    ["毎日、学校に通います。", "I go to school every day."],
+    ["子どものとき、歩いて学校に通いました。", "As a child, I walked to school."],
+    ["バスで会社に通います。", "I commute to the office by bus."],
+    ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park."],
+    ["昼休みは一時間です。", "The lunch break is one hour."],
+    ["昼休みに、友達と話します。", "I chat with friends on my lunch break."],
+    ["村の人は、夏にお祭りを開きます。", "The villagers hold a festival in summer."],
+    ["学校で、音楽の会を開きました。", "We held a music event at school."],
+    ["友達のために、パーティーを開きます。", "I'll throw a party for my friend."],
+    ["私の家は、町の郊外にあります。", "My house is on the outskirts of town."],
+    ["郊外は、静かで広いです。", "The suburbs are quiet and spacious."],
+    ["郊外から町まで、バスで三十分です。", "From the suburbs to town is 30 minutes by bus."],
+    ["車にガソリンを入れます。", "I put gas in the car."],
+    ["ガソリンが高くなりました。", "Gas has gotten expensive."],
+    ["家の近くに、ガソリンスタンドがあります。", "There's a gas station near my house."],
+    ["ガソリンスタンドで、道を聞きました。", "I asked for directions at the gas station."],
+    ["一週間に二回、プールに通います。", "I go to the pool twice a week."],
+    ["一日に三回、ご飯を食べます。", "I eat three times a day."],
+    ["一か月に一回、町に行きます。", "I go into town once a month."],
+    ["一年に二回、お祭りを開きます。", "We hold a festival twice a year."],
+    ["一週間に一回、ガソリンを入れます。", "I put gas in once a week."],
+    ["一日に二回、犬と散歩します。", "I walk the dog twice a day."],
+    ["郊外から、一週間に五回、会社に通います。", "I commute to the office from the suburbs five times a week."],
+    ["昼休みに、一週間に三回、本を読みます。", "Three times a week, I read on my lunch break."],
+    ["郊外の村でも、お祭りを開きます。", "Even the villages on the outskirts hold festivals."],
+    ["ガソリンスタンドは、朝七時に開きます。", "The gas station opens at 7:00 in the morning."],
+    ["獏さんは、一年に一回、古い町に通います。", "Baku goes to the old town once a year."],
+    ["昼休みは、いつも同じ店に通います。", "On my lunch break, I always go to the same shop."],
+    ["郊外の家は、ガソリンスタンドから遠いです。", "The house in the suburbs is far from the gas station."],
+    ["夕方、一時間に一回、音が聞こえます。", "In the evening, you hear a sound once an hour."],
+    ["昼休みに、図書館に行くことがあります。", "Sometimes I go to the library on my lunch break."],
+    ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."],
+    ["郊外から、歩いて学校に通うことがあります。", "Sometimes I walk to school from the suburbs."],
+    ["バスが来ないことがあります。", "Sometimes the bus doesn't come."]
+  ],
+  "dialogue": [
+    ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],
+    ["you", "私の家は、町の郊外にあります。毎日、バスで学校に通います。", "My house is on the outskirts of town. I go to school by bus every day."],
+    ["baku", "昼休みは何をするの？", "What do you do on your lunch break?"],
+    ["you", "昼休みに、友達と話します。一週間に二回、プールにも通います。", "On my lunch break, I chat with friends. Twice a week, I also go to the pool."],
+    ["kappa", "僕の村は、一年に一回、夏にお祭りを開くよ。", "My village holds a festival once a year, in summer."],
+    ["baku", "いいね……。いい夢が見られそう。", "Nice… I think I could have a good dream."]
+  ],
+  "questions": [
+    ["Where is your house?", "On the outskirts of town", "Next to the lake", "In the old town"],
+    ["How often do you go to the pool?", "Twice a week", "Once a month", "Every day"],
+    ["How often does Kappa's village hold a festival?", "Once a year", "Twice a year", "Every week"]
+  ],
+  "homework": [
+    ["一週間[で]二回、プールに通います。", "に", "を", "I go to the pool twice a week.", "The period takes に: 一週間に二回."],
+    ["一日に[三つ]、ご飯を食べます。", "三回", "三人", "I eat three times a day.", "To count how many times, use 回: 三回."],
+    ["[一年二回]、お祭りを開きます。", "一年に二回", "二回に一年", "We hold a festival twice a year.", "The period comes first with に, then the count: 一年に二回."],
+    ["毎日、学校[を]通います。", "に", "で", "I go to school every day.", "The place you go to regularly takes に: 学校に通います."]
+  ],
+  "translate": [
+    ["On my lunch break, I eat in the park.", "[夏休み]に、公園でご飯を食べます。", "昼休み", "昼休みな", "The teacher wrote “lunch break”, so it is 昼休み."],
+    ["My house is on the outskirts of town.", "私の家は、町の[外国]にあります。", "郊外", "郊外な", "The teacher wrote “outskirts”, so it is 郊外."],
+    ["The villagers hold a festival in summer.", "村の人は、夏にお祭りを[通います]。", "開きます", "開くます", "The teacher wrote “hold”, so it is 開きます."],
+    ["I commute to the office by bus.", "バスで会社に[開きます]。", "通います", "通うます", "The teacher wrote “commute”, so it is 通います."]
+  ],
+  "essay": [
+    {"title": "My home", "lines": [
+      ["私の家は、町の郊外にあります。", "My house is on the outskirts of town."],
+      ["毎日、バスで学校に通います。", "I go to school by bus every day."],
+      ["[一週間二回]、プールにも通います。", "一週間に二回", "二回に一週間", "Twice a week, I also go to the pool.", "The period comes first with に, then the count: 一週間に二回."]
+    ]},
+    {"title": "Kappa's village", "lines": [
+      ["かっぱさんの村は、夏にお祭りを開きます。", "Kappa's village holds a festival in summer."],
+      ["お祭りは、一年に一[つ]です。", "回", "人", "The festival is once a year.", "To count how many times, use 回."],
+      ["獏さんは、話を聞いて、眠くなりました。", "Baku listened and got sleepy."]
+    ]}
+  ],
+  "call": {
+    "from": "baku",
+    "about": "Baku calls from a bench a little way up the slope.",
+    "new": {"もしもし": "hello (on the phone)"},
+    "lines": [
+      ["baku", "もしもし、獏だよ。", "Hello, it's Baku."],
+      ["you", "もしもし、獏さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["baku", "坂の上のいすで、少し休んでいるよ。", "I'm resting a bit on a bench at the top of the slope."],
+      ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
+      ["baku", "まだだよ。でも、一日に一回は眠りたいな。", "Not yet. But I want to sleep at least once a day."],
+      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["そこに行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
+      ["baku", "ありがとう。待っているね。", "Thanks. I'll be waiting."]
+    ]
+  }
+}

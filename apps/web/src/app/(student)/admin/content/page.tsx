@@ -2,13 +2,16 @@ import { AlertTriangle, Check, ChevronRight, Film, Image as ImageIcon, ListCheck
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
 import { requireAdmin } from "@/lib/auth";
+import { BUILT_RANKS, isBuiltRank } from "@/lib/journey";
 import { townMovie } from "@/lib/movies";
 import { loadContentOverview } from "@/lib/server/admin-pages";
 
-/** N5's towns and places: which have their lessons written, and what each holds. */
-export default async function AdminContent() {
+/** A rank's towns and places (N5, or N4 with ?rank=n4): which have their lessons written, and what each holds. */
+export default async function AdminContent({ searchParams }: { searchParams: Promise<{ rank?: string }> }) {
+  const { rank: asked } = await searchParams;
+  const rank = asked && isBuiltRank(asked) ? asked : "n5";
   const s = await requireAdmin();
-  const towns = await loadContentOverview(s);
+  const towns = await loadContentOverview(s, rank);
   const open = towns.flatMap((t) => t.places).reduce((n, p) => n + p.review.open, 0);
   return (
     <div className="space-y-6">
@@ -18,9 +21,23 @@ export default async function AdminContent() {
           <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
         </Link>
       </div>
+      <nav className="flex gap-2" aria-label="級">
+        {BUILT_RANKS.map((r) => (
+          <Link
+            key={r}
+            href={r === "n5" ? "/admin/content" : `/admin/content?rank=${r}`}
+            aria-current={r === rank ? "page" : undefined}
+            className={`rounded-xl px-4 py-1.5 text-sm font-extrabold ring-1 ${r === rank ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50"}`}
+          >
+            {r.toUpperCase()}
+          </Link>
+        ))}
+      </nav>
+      {towns.length ? null : <p className="text-sm font-bold text-stone-500">{rank.toUpperCase()} の町と場所は、まだデータベースに入っていません。</p>}
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
-        const movie = t.number > 1 ? townMovie(t.number) : undefined;
+        // the clip of the trip into this town (lib/movies.ts)
+        const movie = t.number > 1 ? townMovie(rank, t.number) : undefined;
         return (
           <Tile key={t.number} className="p-0">
             <div className="flex items-center justify-between border-b-2 border-stone-100 px-5 py-3">

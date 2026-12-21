@@ -55,7 +55,8 @@
     ["すみません、これは一ついくらですか。", "Excuse me, how much is one of these?"],
     ["みかんは一つ五十円です。", "Mandarin oranges are 50 yen each."],
     ["三つ、三百円です。", "Three, that's 300 yen."],
-    ["いいえ、それじゃないです。あれをください。", "No, not that one. That one over there, please.", ["いいえ、それじゃないです。あれをおねがいします。"]]
+    ["いいえ、それじゃないです。あれをください。", "No, not that one. That one over there, please.", ["いいえ、それじゃないです。あれをおねがいします。"]],
+    ["みかんも全部ください。", "All the mandarin oranges too, please."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

@@ -1,0 +1,88 @@
+{
+  "words": {
+    "準備": ["preparation", "旅行の準備をします。", "I'll get ready for the trip."],
+    "用意": ["getting ready; having ready", "水を用意しました。", "I got water ready."],
+    "支度": ["getting ready (to go out, a meal)", "晩ご飯の支度をします。", "I'll get dinner ready."],
+    "必要": ["necessary; need", "傘が必要です。", "You need an umbrella."],
+    "足りる": ["to be enough", "水は足りますか。", "Is there enough water?"],
+    "十分": ["enough; plenty", "時間は十分あります。", "There's plenty of time."],
+    "電灯": ["electric light; lamp", "電灯を付けてください。", "Please turn on the lamp."]
+  },
+  "grammar": {
+    "G125": {
+      "explain": "Verb て-form + おきます: do something now, ready for later. 水を用意しておきます “I'll get water ready (for the typhoon)”. Also: leave something as it is: 窓を閉めておきます. With friends it often sounds like 〜とく: 用意しとく.",
+      "examples": [["台風の前に、水を用意しておきます。", "Before the typhoon, I'll get water ready."], ["電灯を準備しておきましょう。", "Let's get the lamps ready."]]
+    }
+  },
+  "sentences": [
+    ["旅行の準備をします。", "I'll get ready for the trip."],
+    ["台風の準備は大変です。", "Getting ready for a typhoon is hard work."],
+    ["みんなで準備しましょう。", "Let's all get ready."],
+    ["テストの準備をしました。", "I prepared for the test."],
+    ["水を用意しました。", "I got water ready."],
+    ["食べ物を用意してください。", "Please get some food ready."],
+    ["お茶の用意ができました。", "The tea is ready."],
+    ["傘を用意します。", "I'll have an umbrella ready."],
+    ["晩ご飯の支度をします。", "I'll get dinner ready."],
+    ["出かける支度をしました。", "I got ready to go out."],
+    ["早く支度してください。", "Please get ready quickly."],
+    ["傘が必要です。", "You need an umbrella."],
+    ["台風の前に、何が必要ですか。", "What do we need before the typhoon?"],
+    ["電灯が必要ですね。", "We need lamps."],
+    ["水は足りますか。", "Is there enough water?"],
+    ["お金が足りないです。", "There isn't enough money."],
+    ["いすが一つ足りなかったです。", "We were one chair short."],
+    ["食べ物は足りました。", "There was enough food."],
+    ["準備の時間は十分ありますか。", "Is there enough time to get ready?"],
+    ["私は台風の前に、ご飯を用意しておきます。", "I'll have rice ready before the typhoon."],
+    ["時間は十分あります。", "There's plenty of time."],
+    ["水は十分ですか。", "Is the water enough?"],
+    ["パンは十分あります。", "There's plenty of bread."],
+    ["電灯を付けてください。", "Please turn on the lamp."],
+    ["灯台の電灯は明るいです。", "The lighthouse light is bright."],
+    ["台風の前に、水を用意しておきます。", "Before the typhoon, I'll get water ready."],
+    ["電灯を準備しておきましょう。", "Let's get the lamps ready."],
+    ["窓を閉めておきます。", "I'll close the windows (and leave them shut)."],
+    ["食べ物を買っておきました。", "I bought food in advance."],
+    ["晩ご飯を作っておきます。", "I'll make dinner ahead of time."],
+    ["朝ご飯の支度ができました。", "Breakfast is ready."],
+    ["旅行に地図が必要です。", "You need a map for a trip."]
+  ],
+  "dialogue": [
+    ["amabie", "台風の準備は、何が必要ですか。", "What do we need to get ready for the typhoon?"],
+    ["you", "水と食べ物を用意しておきましょう。", "Let's get water and food ready."],
+    ["kappa", "電灯も必要だよ。", "We need lamps too."],
+    ["amabie", "電灯は二つあります。足りますか。", "There are two lamps. Is that enough?"],
+    ["you", "はい、十分です。窓も閉めておきましょう。", "Yes, that's plenty. Let's close the windows too."],
+    ["amabie", "ありがとうございます。じゃ、晩ご飯の支度をしておきます。", "Thank you. Then I'll get dinner ready."]
+  ],
+  "questions": [
+    ["What do you suggest getting ready first?", "Water and food", "A boat", "A camera"],
+    ["How many lamps are there?", "Two", "One", "Five"],
+    ["What will Amabie get ready?", "Dinner", "The boat", "The futons"]
+  ],
+  "homework": [
+    ["台風の前に、水を[用意します]おきます。", "用意して", "用意しって", "Before the typhoon, I'll get water ready.", "Before おきます, use the て-form: 用意しておきます."],
+    ["窓を[閉めって]おきます。", "閉めて", "閉めるて", "I'll close the windows (and leave them shut).", "閉める is a る-verb: the て-form is 閉めて."],
+    ["傘[を]必要です。", "が", "に", "You need an umbrella.", "What you need takes が: 傘が必要です."],
+    ["食べ物は[足りるました]。", "足りました", "足りった", "There was enough food.", "足りる is a る-verb: 足ります, 足りました."]
+  ],
+  "translate": [
+    ["I'll get dinner ready.", "晩ご飯の[必要]をします。", "支度", "支度な", "The teacher wrote “get ready”, so it is 支度; 必要 is need."],
+    ["Is there enough water?", "水は[揺れます]か。", "足ります", "足りるます", "The teacher wrote “enough”, so it is 足ります."],
+    ["There's plenty of time.", "時間は[必要]あります。", "十分", "十分な", "The teacher wrote “plenty”, so it is 十分; 必要 is need."],
+    ["Please turn on the lamp.", "[月]を付けてください。", "電灯", "電灯な", "The teacher wrote “light”, so it is 電灯; 月 is the moon."]
+  ],
+  "essay": [
+    {"title": "Getting ready", "lines": [
+      ["台風が来るかもしれませんから、準備をしました。", "A typhoon might come, so we got ready."],
+      ["水と食べ物を用意して[おきる]ました。", "おき", "おく", "We got water and food ready in advance.", "To do something ready for later, use 〜ておく: 用意しておきました."],
+      ["電灯は二つで十分です。", "Two lamps are enough."]
+    ]},
+    {"title": "Dinner at the lighthouse", "lines": [
+      ["アマビエさんが晩ご飯の支度をしました。", "Amabie got dinner ready."],
+      ["窓も閉めておきました。", "We closed the windows too."],
+      ["電灯は[一つ]でした。", "二つ", "二つの", "There were two lamps.", "Amabie said there were two lamps."]
+    ]}
+  ]
+}

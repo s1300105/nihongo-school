@@ -25,7 +25,7 @@ NEEDS = {
     "G112": "G111", "G114": "G111", "G113": "",
     "G118": "G117", "G119": "G117", "G120": "G117", "G121": "G119", "G122": "G120", "G123": "G120",
     "G129": "G128", "G126": "G128",
-    "G135": "G130", "G136": "G131", "G138": "G132",
+    "G135": "G130", "G136": "G131", "G138": "G132", "G176": "G157",
     "G139": "G140",
     "G149": "G147", "G148": "G147",
     "G156": "G155",
@@ -160,8 +160,14 @@ def write_json(towns, gmap):
             places.append({"seq": seq, "town": t["number"], "townJa": t["ja"], "townEn": t["en"], "map": t["map"],
                            "number": p["number"], "sceneEn": p["en"], "sceneJa": p["ja"], "canDo": p["can"],
                            "items": items})
+    exceptions = []
+    path = os.path.join(DATA, "exceptions.txt")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                exceptions.append(line.split("|", 1)[0].strip())
     with open(os.path.join(DATA, "syllabus.json"), "w", encoding="utf-8") as f:
-        json.dump({"rank": "n4", "places": places, "exceptions": []}, f, ensure_ascii=False, indent=1)
+        json.dump({"rank": "n4", "places": places, "exceptions": exceptions}, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 

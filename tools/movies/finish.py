@@ -66,10 +66,15 @@ def finish(folder, town):
             mp4 = Path(temp) / (name + ".mp4")
             poster = Path(temp) / (name + ".jpg")
             # White at both endpoints, as in the original trip to the market.
+            # A short wash of light at the cut, without a blank frame.
+            cloud = (
+                "eq=brightness='0.42*max(0,1-abs(n-90)/9)':eval=frame,"
+                if town == 1 else ""
+            )
             graph = (
                 "[0:v]trim=end_frame=301,"
                 "scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,"
-                "format=yuv420p,fade=t=in:s=0:n=12:c=white,fade=t=out:s=282:n=18:c=white,format=yuv420p[v]"
+                f"format=yuv420p,{cloud}fade=t=in:s=0:n=12:c=white,fade=t=out:s=282:n=18:c=white,format=yuv420p[v]"
             )
             ffmpeg(
                 "-framerate",
@@ -140,12 +145,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--n4", action="store_true")
-    parser.add_argument("town", nargs="+", type=int, choices=range(2, 9))
+    parser.add_argument("town", nargs="+", type=int, choices=range(1, 9))
     args = parser.parse_args()
     if args.n4:
         OUT = OUT / "n4"
         OUT.mkdir(exist_ok=True)
-    elif 2 in args.town:
-        parser.error("Town 2 requires --n4")
+    elif min(args.town) < 3:
+        parser.error("Towns 1 and 2 require --n4")
     for number in args.town:
         finish(args.folder, number)

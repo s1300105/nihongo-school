@@ -6,7 +6,7 @@
     "おつり": ["change (money back)", "おつりは二百円です。", "Your change is 200 yen."],
     "倍": ["double; times (as much)", "町のねだんは島の倍です。", "Prices in town are double the island's."],
     "足す": ["to add", "百円を足してください。", "Please add 100 yen."],
-    "億": ["a hundred million", "一億円はすごいですね。", "A hundred million yen is amazing."],
+    "億": ["a hundred million", "一億円はすごいですね。", "100 million yen is amazing."],
     "レジ": ["cash register; checkout", "レジで払ってください。", "Please pay at the register."]
   },
   "grammar": {
@@ -28,13 +28,13 @@
     ["おつりは二百円です。", "Your change is 200 yen."],
     ["おつりをください。", "My change, please."],
     ["おつりを忘れました。", "I forgot my change."],
-    ["日本の人口は一億より多いです。", "Japan's population is more than a hundred million."],
+    ["日本の人口は一億より多いです。", "Japan's population is more than 100 million."],
     ["町のねだんは島の倍です。", "Prices in town are double the island's."],
     ["人が倍になりました。", "The number of people doubled."],
     ["百円を足してください。", "Please add 100 yen."],
     ["三と五を足すと、八です。", "Three plus five is eight."],
-    ["一億円はすごいですね。", "A hundred million yen is amazing."],
-    ["町の人口は一億じゃありません。", "The town's population isn't a hundred million."],
+    ["一億円はすごいですね。", "100 million yen is amazing."],
+    ["町の人口は一億じゃありません。", "The town's population isn't 100 million."],
     ["レジで払ってください。", "Please pay at the register."],
     ["レジの前に人がたくさんいます。", "There are lots of people in front of the register."],
     ["ここでお土産を買うことができます。", "You can buy souvenirs here."],
@@ -49,15 +49,15 @@
     ["倍のみかんをもらいました。", "I got twice as many tangerines."],
     ["二の倍は四です。", "Double two is four."],
     ["水を少し足しました。", "I added a little water."],
-    ["この国の人口は一億人です。", "This country's population is a hundred million."]
+    ["この国の人口は一億人です。", "This country's population is 100 million."]
   ],
   "dialogue": [
     ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The tangerine section is this way."],
     ["kappa", "このみかんのねだんはいくら？", "How much are these tangerines?"],
-    ["clerk", "一つ百円です。町のねだんの半分ですよ。", "One hundred yen each. Half the price in town."],
+    ["clerk", "一つ百円です。町のねだんの半分ですよ。", "100 yen each. Half the price in town."],
     ["you", "町に送ることができますか。", "Can I send them to town?"],
     ["clerk", "はい、送ることができます。レジで払ってください。", "Yes, you can. Please pay at the register."],
-    ["you", "五つください。千円でお願いします。", "Five, please. Here's a thousand yen."],
+    ["you", "五つください。千円でお願いします。", "Five, please. Here's 1,000 yen."],
     ["clerk", "はい、おつりは五百円です。", "Here you are, your change is 500 yen."]
   ],
   "questions": [
@@ -85,7 +85,7 @@
     ]},
     {"title": "Paying", "lines": [
       ["私たちは五つ買いました。", "We bought five."],
-      ["千円を払って、おつりは[百円]でした。", "五百円", "五百円な", "We paid a thousand yen, and the change was 500 yen.", "Five at 100 yen is 500 yen, so the change from 1,000 yen is 500 yen."],
+      ["千円を払って、おつりは[百円]でした。", "五百円", "五百円な", "We paid 1,000 yen, and the change was 500 yen.", "Five at 100 yen is 500 yen, so the change from 1,000 yen is 500 yen."],
       ["家族にも送りました。", "We sent some to family too."]
     ]}
   ]

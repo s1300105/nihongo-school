@@ -1,5 +1,10 @@
 import type { CharacterId } from "@/lib/mascot";
 
+/** The regions whose towns are built (3D maps and syllabus places), in the journey's order. */
+export const BUILT_RANKS = ["n5", "n4"] as const;
+export type BuiltRank = (typeof BUILT_RANKS)[number];
+export const isBuiltRank = (r: string): r is BuiltRank => (BUILT_RANKS as readonly string[]).includes(r);
+
 /**
  * The towns of each region of the journey (docs/世界観.md), in order. A town with a `map` has its 3D map
  * built (tools/world/<map>.json → public/world/<map>/); the others are still to come. `at` is where the town
@@ -7,6 +12,7 @@ import type { CharacterId } from "@/lib/mascot";
  * names.
  */
 export type JourneyTown = {
+  rank: BuiltRank;
   number: number;
   name: string;
   host: CharacterId;
@@ -16,23 +22,43 @@ export type JourneyTown = {
 };
 
 export const N5_TOWNS: JourneyTown[] = [
-  { number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 9, at: [105, 440] },
-  { number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 9, at: [245, 330] },
-  { number: 3, name: "Inari Shrine Town", host: "kitsune", map: "n5-shrine", places: 9, at: [385, 425] },
-  { number: 4, name: "Tea Hill Village", host: "kitsune", map: "n5-tea", places: 9, at: [505, 300] },
-  { number: 5, name: "Night Festival", host: "chochin", map: "n5-festival", places: 9, at: [640, 400] },
-  { number: 6, name: "The Ferry Landing", host: "kappa", map: "n5-ferry", places: 9, at: [745, 265] },
-  { number: 7, name: "Hot Spring Town", host: "tanuki", map: "n5-onsen", places: 9, at: [865, 360] },
-  { number: 8, name: "Tengu's Pass", host: "tengu", map: "n5-pass", places: 9, at: [880, 175] },
+  { rank: "n5", number: 1, name: "Kappa's Pond", host: "kappa", map: "n5-pond", places: 9, at: [105, 440] },
+  { rank: "n5", number: 2, name: "Tanuki's Market", host: "tanuki", map: "n5-market", places: 9, at: [245, 330] },
+  { rank: "n5", number: 3, name: "Inari Shrine Town", host: "kitsune", map: "n5-shrine", places: 9, at: [385, 425] },
+  { rank: "n5", number: 4, name: "Tea Hill Village", host: "kitsune", map: "n5-tea", places: 9, at: [505, 300] },
+  { rank: "n5", number: 5, name: "Night Festival", host: "chochin", map: "n5-festival", places: 9, at: [640, 400] },
+  { rank: "n5", number: 6, name: "The Ferry Landing", host: "kappa", map: "n5-ferry", places: 9, at: [745, 265] },
+  { rank: "n5", number: 7, name: "Hot Spring Town", host: "tanuki", map: "n5-onsen", places: 9, at: [865, 360] },
+  { rank: "n5", number: 8, name: "Tengu's Pass", host: "tengu", map: "n5-pass", places: 9, at: [880, 175] },
 ];
 
-/** The region's last step: the gate and its test, after the last town. */
-export const N5_GATE = { name: "Spring Gate", at: [935, 80] as [number, number] };
+/** N4, the summer coast (docs/世界観.md, 4.5 節): each town's guest is its host. Names as in content/syllabus/n4/places.txt. */
+export const N4_TOWNS: JourneyTown[] = [
+  { rank: "n4", number: 1, name: "Harbor Town", host: "ittan", map: "n4-harbor", places: 9, at: [110, 300] },
+  { rank: "n4", number: 2, name: "Beach Teahouse", host: "karakasa", map: "n4-beach", places: 9, at: [225, 440] },
+  { rank: "n4", number: 3, name: "Old Mansion Lane", host: "zashiki", map: "n4-mansion", places: 9, at: [350, 290] },
+  { rank: "n4", number: 4, name: "Lighthouse Cape", host: "amabie", map: "n4-cape", places: 9, at: [470, 420] },
+  { rank: "n4", number: 5, name: "Island Village", host: "ningyo", map: "n4-island", places: 9, at: [610, 485] },
+  { rank: "n4", number: 6, name: "Summer Festival", host: "oni", map: "n4-matsuri", places: 9, at: [665, 300] },
+  { rank: "n4", number: 7, name: "Post Town", host: "nekomata", map: "n4-post", places: 9, at: [800, 380] },
+  { rank: "n4", number: 8, name: "Dream Pass", host: "baku", map: "n4-dream", places: 9, at: [860, 200] },
+];
+
+export const TOWNS: Record<BuiltRank, JourneyTown[]> = { n5: N5_TOWNS, n4: N4_TOWNS };
+
+/** Each region's last step: the gate and its test, after the last town. `built`: its test can be taken
+ * (lib/server/gate.ts GATE_RANKS); until then the last town's way out says it is coming. */
+export type JourneyGate = { name: string; at: [number, number]; built: boolean };
+export const GATES: Record<BuiltRank, JourneyGate> = {
+  n5: { name: "Spring Gate", at: [935, 80], built: true },
+  n4: { name: "Summer Gate", at: [935, 80], built: false },
+};
+export const N5_GATE = GATES.n5;
 
 /**
  * The journey's regions, one per rank, from the spring river up to the summit gate (docs/世界観.md, 2 節): its
- * season, its gate at the end, and where it sits on the journey's 2D overview (a 1000 × 560 drawing). Only N5's
- * towns are built so far.
+ * season, its gate at the end, and where it sits on the journey's 2D overview (a 1000 × 560 drawing). N5's and N4's
+ * towns are built so far (BUILT_RANKS).
  */
 export type JourneyRegion = { rank: "n5" | "n4" | "n3" | "n2" | "n1"; name: string; season: string; gate: string; at: [number, number] };
 export const REGIONS: JourneyRegion[] = [
@@ -45,14 +71,30 @@ export const REGIONS: JourneyRegion[] = [
 /** The end of the journey: the gate home, on the mountain's top. */
 export const SUMMIT = { name: "The Gate Home", at: [880, 62] as [number, number] };
 
-/** Where a region stands: its gate passed, the one you are in, or still ahead. */
+/** Where a region stands: its gate passed (or a region below the one walked), the one you are in, or still ahead.
+ * The one you are in is the first whose gate is not passed, or the region walked if that is further (a student
+ * placed above N5). */
 export type RegionState = "done" | "current" | "locked";
-export function regionStates(passed: readonly string[]): RegionState[] {
-  const here = REGIONS.findIndex((r) => !passed.includes(r.rank));
+export function regionStates(passed: readonly string[], walking?: string): RegionState[] {
+  const first = REGIONS.findIndex((r) => !passed.includes(r.rank));
+  const here = first < 0 ? -1 : Math.max(first, REGIONS.findIndex((r) => r.rank === walking));
   return REGIONS.map((_, i) => (here < 0 || i < here ? "done" : i === here ? "current" : "locked"));
 }
 
-export const townOfMap = (map: string) => N5_TOWNS.find((t) => t.map === map);
+/** The town whose 3D map this is, in any built region. */
+export const townOfMap = (map: string) => BUILT_RANKS.flatMap((r) => TOWNS[r]).find((t) => t.map === map);
+
+const ORDER = ["n5", "n4", "n3", "n2", "n1"];
+/**
+ * The region a student walks: their rank's, once its towns are built and have lessons (`open`: the built ranks with
+ * any place made); before that, the last open region below it (a student placed at N3 walks N4's towns, and a
+ * student just through the Spring Gate stays on N5's until N4's lessons are in). N5 if nothing is open.
+ */
+export function walkingRank(level: string, open: readonly string[]): BuiltRank {
+  const at = ORDER.indexOf(level);
+  const ok = BUILT_RANKS.filter((r) => open.includes(r) && ORDER.indexOf(r) <= at);
+  return ok[ok.length - 1] ?? "n5";
+}
 
 /** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
 export type LessonStatus = "done" | "current" | "open" | "locked";
@@ -76,7 +118,7 @@ export type Stop = {
 };
 
 /** A syllabus place with how far the student is: which of its three lessons they have finished. */
-export type PlaceProgress = { id: string; seq: number; town: number; number: number; name: string; hasContent: boolean; done: number[] };
+export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; done: number[] };
 
 /** The place to play next: the first place (in the rank's order) with lessons made and not all three done. */
 export const currentPlace = (places: PlaceProgress[]) =>

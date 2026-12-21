@@ -11,16 +11,19 @@ import type { ScriptGateData } from "@/components/play/script";
 
 type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
 
-/** Every syllabus place of a rank with the student's finished lessons there (another student's, for an admin). */
-export async function loadPlaceProgress(s: Session, rank: string, studentId = s.userId): Promise<PlaceProgress[]> {
+/** Every syllabus place of a rank (or of several) with the student's finished lessons there (another student's, for
+ * an admin). */
+export async function loadPlaceProgress(s: Session, rank: string | readonly string[], studentId = s.userId): Promise<PlaceProgress[]> {
+  const ranks = typeof rank === "string" ? [rank] : [...rank];
   const [{ data: places }, { data: content }, { data: runs }] = await Promise.all([
-    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map)").eq("rank", rank).order("seq"),
+    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map)").in("rank", ranks).order("seq"),
     s.supabase.from("syllabus_content").select("place_id"),
     s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", studentId).not("finished_at", "is", null),
   ]);
   const made = new Set((content ?? []).map((c) => c.place_id));
   return ((places ?? []) as unknown as PlaceRow[]).map((p) => ({
     id: p.id,
+    rank: p.rank,
     seq: p.seq,
     town: p.syllabus_towns.number,
     number: p.number,

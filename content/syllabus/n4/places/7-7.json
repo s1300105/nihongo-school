@@ -85,8 +85,8 @@
       ["その旅館の女性は、厳しい人でした。", "The woman at that inn was a strict person."]
     ]},
     {"title": "The futons", "lines": [
-      ["でも、女性は布団を貸してくれました。", "But the woman lent us futons."],
-      ["私は「布団は私が[お持ちになります]」と言いました。", "お持ちします", "お持ちいます", "I said, “I'll carry the futons.”", "For your own action, use お + ます-stem + する: お持ちします."],
+      ["大きい旅館の女性が布団を貸してくれました。", "The woman at the big inn lent us futons."],
+      ["友達は「布団はかっぱさんと私が[お持ちになります]」と言いました。", "お持ちします", "お持ちいます", "Our friend said, “Kappa and I will carry the futons.”", "For your own action, use お + ます-stem + する: お持ちします."],
       ["まじめな男性も、手伝ってくれました。", "An earnest man helped us too."]
     ]}
   ]

@@ -65,7 +65,7 @@
     ["What does Oni invite you to in spring?", "Cherry-blossom viewing", "A judo match", "A concert"]
   ],
   "homework": [
-    ["今夜は[特別い]夜です。", "特別な", "特別の", "Tonight is a special night.", "特別 is a な-adjective: 特別な夜."],
+    ["今夜は[特別い]夜です。", "特別な", "特別に", "Tonight is a special night.", "特別 is a な-adjective: 特別な夜."],
     ["人が[どんどんに]集まりました。", "どんどん", "どんどんを", "More and more people gathered.", "どんどん goes straight before the verb."],
     ["鬼さんは柔道[を]上手です。", "が", "に", "Oni is good at judo.", "上手 takes が: 柔道が上手です."],
     ["美術館[を]古い絵を見ました。", "で", "に", "I saw old paintings at the art museum.", "Where you do something takes で."]
@@ -96,7 +96,7 @@
       ["oni", "もしもし、鬼だよ。今日はありがとう。", "Hello, it's Oni. Thanks for today."],
       ["you", "もしもし。私たちも、ありがとうございました。", "Say thank you too.", ["ありがとうございました。"], ["いただきます。", "ごちそうさまでした。"]],
       ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
-      ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
+      ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
       ["oni", "寂しいな。春の花見に、ぜひ来てね。", "I'll miss you. Please come for cherry-blossom viewing in spring."],
       ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["oni", "約束だよ。おやすみなさい。", "It's a promise. Good night."]

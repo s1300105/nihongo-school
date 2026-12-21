@@ -24,7 +24,7 @@
   "sentences": [
     ["友達と約束しました。", "I made a promise with a friend."],
     ["約束を忘れました。", "I forgot the promise."],
-    ["三時に約束があります。", "I have an appointment at three."],
+    ["三時に約束があります。", "I have an appointment at 3:00."],
     ["約束の時間に遅れました。", "I was late for the appointed time."],
     ["さ来週、町に行きます。", "I'll go to town the week after next."],
     ["さ来週はテストです。", "The week after next there's a test."],
@@ -60,7 +60,7 @@
     ["これから約束の所に行きます。", "I'm going to the place we agreed on now."],
     ["日曜日は自由な時間があります。", "I have free time on Sundays."],
     ["時代が変わりました。", "The times have changed."],
-    ["二十分以内に来てください。", "Please come within twenty minutes."],
+    ["二十分以内に来てください。", "Please come within 20 minutes."],
     ["今日は用がありません。", "I have nothing to do today."]
   ],
   "dialogue": [
@@ -87,7 +87,7 @@
     ["It's cool tonight.", "[今朝]は涼しいです。", "今夜", "今夜に", "The teacher wrote “tonight”, so it is 今夜; 今朝 is this morning."],
     ["My work is finished.", "仕事が[始めました]。", "済みました", "済むました", "The teacher wrote “finished”, so it is 済みました."],
     ["I'm free tomorrow.", "明日は[用]です。", "自由", "自由な", "The teacher wrote “free”, so it is 自由; 用 is something to do."],
-    ["I'll travel the month after next.", "[さ来週]、旅行します。", "さ来月", "さ来月に", "The teacher wrote “month after next”, so it is さ来月; さ来週 is the week after next."]
+    ["I'll travel the month after next.", "[さ来週]、旅行します。", "さ来月", "さ来月を", "The teacher wrote “month after next”, so it is さ来月; さ来週 is the week after next."]
   ],
   "essay": [
     {"title": "Good news", "lines": [

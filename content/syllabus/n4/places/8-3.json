@@ -3,7 +3,7 @@
     "機会": ["chance; opportunity", "いい機会ですね。", "It's a good opportunity."],
     "行う": ["to hold; to carry out", "毎年、ここでお祭りを行います。", "Every year, they hold a festival here."],
     "受ける": ["to take (a test); to receive", "試験を受けました。", "I took an exam."],
-    "過ぎる": ["to pass; to go past", "六時を過ぎました。", "It's past six o'clock."],
+    "過ぎる": ["to pass; to go past", "六時を過ぎました。", "It's past 6:00."],
     "経験": ["experience", "旅行は、いい経験になりました。", "The trip was a good experience."],
     "研究": ["research; study", "獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
     "研究室": ["laboratory; professor's office", "大学の研究室で働きました。", "I worked in a university lab."]
@@ -24,7 +24,7 @@
     ["試験を受けました。", "I took an exam."],
     ["来月、日本語の試験を受けます。", "Next month I'll take a Japanese exam."],
     ["友達から、手紙を受けました。", "I received a letter from a friend."],
-    ["六時を過ぎました。", "It's past six o'clock."],
+    ["六時を過ぎました。", "It's past 6:00."],
     ["夏がもうすぐ過ぎます。", "Summer will soon be over."],
     ["湖を過ぎると、坂があります。", "Past the lake, there's a slope."],
     ["旅行は、いい経験になりました。", "The trip was a good experience."],
@@ -68,7 +68,7 @@
   ],
   "translate": [
     ["It's a good opportunity.", "いい[経験]ですね。", "機会", "機会な", "The teacher wrote “opportunity”, so it is 機会."],
-    ["It's past six o'clock.", "六時を[受けました]。", "過ぎました", "過ぎるました", "The teacher wrote “past”, so it is 過ぎました."],
+    ["It's past 6:00.", "六時を[受けました]。", "過ぎました", "過ぎるました", "The teacher wrote “past”, so it is 過ぎました."],
     ["Every year, they hold a festival here.", "毎年、ここでお祭りを[受けます]。", "行います", "行うます", "The teacher wrote “hold”, so it is 行います."],
     ["The trip was a good experience.", "旅行は、いい[機会]になりました。", "経験", "経験な", "The teacher wrote “experience”, so it is 経験."]
   ],
@@ -81,7 +81,7 @@
     {"title": "Baku's research", "lines": [
       ["獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
       ["獏さんは夢を食べすぎて、眠れませんでした。", "Baku ate too many dreams and couldn't sleep."],
-      ["でも、「夢を[食べすぎればよかった]」と言いました。", "食べすぎなければよかった", "食べすぎないよかった", "But Baku said, “I wish I hadn't eaten so many dreams.”", "For “I wish I hadn't”, use なければよかった."],
+      ["「夢を[食べすぎればよかった]」と言いました。", "食べすぎなければよかった", "食べすぎないよかった", "Baku said, “I wish I hadn't eaten so many dreams.”", "For “I wish I hadn't”, use なければよかった."],
       ["今夜は、旅行の話をするいい機会です。", "Tonight is a good chance to talk about our trip."]
     ]}
   ],
@@ -95,7 +95,7 @@
       ["baku", "すみません、茶屋にかばんを忘れてしまいました。", "Sorry, I went and left my bag at the teahouse."],
       ["you", "大丈夫です。ここで待ちます。", "Say it's fine, you'll wait here.", ["ここで待ちます。"], ["大丈夫です。ここで行きます。", "だめです。ここで待ちます。"]],
       ["baku", "ありがとうございます。かばんを持ってくればよかったです。", "Thank you. I should have brought the bag with me."],
-      ["you", "六時を過ぎましたから、ゆっくり来てください。", "Say it's past six, so come slowly.", ["ゆっくり来てください。"], ["六時を過ぎましたから、早く来てください。", "六時を過ぎますから、ゆっくり行ってください。"]],
+      ["you", "六時を過ぎましたから、ゆっくり来てください。", "Say it's past six, so come slowly.", ["六時を過ぎました。ゆっくり来てください。"], ["六時を過ぎましたから、早く来てください。", "六時を過ぎますから、ゆっくり行ってください。"]],
       ["baku", "はい。では、しつれいします。", "OK. Goodbye for now."]
     ]
   }

@@ -26,9 +26,7 @@
 |---|---|---|---|---|
 | 2026-12-21 | app → content | [N4 の太鼓の先生と旅館の客を、話し手 teacher・guest にしてほしい](content/2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | app → content | [誤答候補（alt）の前後の文字を戻した 61 件の意味を確かめてほしい](content/2026-12-21_appからcontent_誤答候補の前後の文字を戻した61件の意味の確認.md) | 受けた | 2026-12-21 |
-| 2026-12-21 | assets → app | [N4の移動動画の次の素材計画を追加する](app/2026-12-21_assetsからapp_N4の移動動画の次の素材計画を追加する.md) | 出した | — |
-| 2026-12-21 | review → app | [nihongo-review の計画に次の仕事を追加してほしい](app/2026-12-21_reviewからapp_点検とShortの計画に次の仕事を追加.md) | 出した | — |
-| 2026-12-21 | review → app | [電話・出会いで数量や時刻を数字で認識すると正誤が逆になる件](app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md) | 出した | — |
+| 2026-12-21 | review → app | [電話・出会いで数量や時刻を数字で認識すると正誤が逆になる件](app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md) | 受けた | 2026-12-21 |
 
 ## 済み・取り下げ
 
@@ -37,6 +35,7 @@
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review → content | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](content/2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-21 | review → content | [N4 の誤答候補に出る未習の文法と、8-3 の作文のつながり](content/2026-12-21_reviewからcontent_N4の誤答候補の学習順と作文のつながり.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
+| 2026-12-21 | review → app | [nihongo-review の計画に次の仕事を追加してほしい](app/2026-12-21_reviewからapp_点検とShortの計画に次の仕事を追加.md) | 済み | 2026-12-21 | 2026-12-21 | #PRNUM |
 | 2026-12-21 | review → app | [N4 の正答文と学習順、N5 と合わせた検査をお願いします](app/2026-12-21_reviewからapp_教材の正答文と両級の読み込みの検査.md) | 済み | 2026-12-21 | 2026-12-21 | [#297](https://github.com/s1300105/nihongo-school/pull/297)、[#303](https://github.com/s1300105/nihongo-school/pull/303) |
 | 2026-12-21 | review → app | [宿題・翻訳・作文の誤答候補から前後の文字が消える件](app/2026-12-21_reviewからapp_宿題と翻訳と作文の誤答候補から前後の文字が消える件.md) | 済み | 2026-12-21 | 2026-12-21 | [#347](https://github.com/s1300105/nihongo-school/pull/347) |
 | 2026-12-21 | review → app | [電話と出会いで、選択式の誤答をそのまま言うと正解になる件](app/2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md) | 済み | 2026-12-21 | 2026-12-21 | [#344](https://github.com/s1300105/nihongo-school/pull/344) |
@@ -45,6 +44,7 @@
 | 2026-12-21 | content → review | [N4 全8町の再点検の指摘（#268 のコメント）を直したので確かめてほしい](review/2026-12-21_contentからreview_N4全8町の再点検の指摘の確認.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)・[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | content → review | [N4 全8町の直し（#268・#278）の再点検](review/2026-12-21_contentからreview_N4全8町の再点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)・[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | assets → app | [夏の関所の背景を組み込む](app/2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
+| 2026-12-21 | assets → app | [N4の移動動画の次の素材計画を追加する](app/2026-12-21_assetsからapp_N4の移動動画の次の素材計画を追加する.md) | 済み | 2026-12-21 | 2026-12-21 | #PRNUM |
 | 2026-12-21 | assets → app | [N4の町間移動動画を組み込む](app/2026-12-21_assetsからapp_N4の町間移動動画を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#321](https://github.com/s1300105/nihongo-school/pull/321)、[#334](https://github.com/s1300105/nihongo-school/pull/334) |
 | 2026-12-21 | assets → app | [N4の獏の峠と獏を組み込む](app/2026-12-21_assetsからapp_N4の獏の峠と獏を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#301](https://github.com/s1300105/nihongo-school/pull/301)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
 | 2026-12-21 | assets → app | [N4の猫又の宿場町と猫又を組み込む](app/2026-12-21_assetsからapp_N4の猫又の宿場町と猫又を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |

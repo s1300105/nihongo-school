@@ -7,12 +7,13 @@ import { TOWN_MOVIES, clipFor, townMovie } from "./movies";
 const PUBLIC = path.join(path.dirname(new URL(import.meta.url).pathname), "../../public");
 
 describe("town movies", () => {
-  it("are for towns that exist, other than the first", () => {
+  it("are for towns that exist, other than N5's first (the journey starts there; N4's first is reached from the Spring Gate)", () => {
     for (const rank of BUILT_RANKS)
       for (const n of Object.keys(TOWN_MOVIES[rank]).map(Number)) {
         expect(TOWNS[rank].some((t) => t.number === n)).toBe(true);
-        expect(n).toBeGreaterThan(1);
+        if (rank === "n5") expect(n).toBeGreaterThan(1);
       }
+    expect(townMovie("n4", 1)).toBeDefined();
   });
 
   it("point to files that are there (mp4 clips and their stills)", () => {

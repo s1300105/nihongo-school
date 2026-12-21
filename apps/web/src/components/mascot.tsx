@@ -45,7 +45,7 @@ const noSubscribe = () => () => {};
 type Who =
   | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
   | { character: YokaiId | GuestId; action?: YokaiAction; then?: YokaiAction };
-type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; className?: string };
+export type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; className?: string };
 
 /**
  * A character, animated: the kappa unless `character` says otherwise. `action` picks the move; with `once`, it

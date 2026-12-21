@@ -16,13 +16,16 @@ const GATE_PAGE = {
     back: "/home?town=n5-pass",
     name: "The Spring Gate",
     finish: "Finish Tengu's Pass to take the test.",
-    onward: "The road goes on to the summer coast. See where you are on the journey.",
+    onward: "The road goes on down to the summer coast.",
+    // the next region's first town, its trip played on arriving (lib/movies.ts, N4's town 1)
+    next: { href: "/home?town=n4-harbor&arrive=1", label: "On to the summer coast" },
   },
   n4: {
     back: "/home?town=n4-dream",
     name: "The Summer Gate",
     finish: "Finish the Dream Pass to take the test.",
     onward: "The road goes on to the old capital in autumn. See where you are on the journey.",
+    next: null,
   },
 } as const;
 
@@ -38,7 +41,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
   const s = await requireSession();
   const lines = GATE_LINES[rank];
   const background = GATE_BACKGROUND[rank];
-  const { back: BACK, name, finish, onward } = GATE_PAGE[rank];
+  const { back: BACK, name, finish, onward, next } = GATE_PAGE[rank];
 
   if (run) {
     const runs = await gateRuns(s, rank);
@@ -85,7 +88,12 @@ export default async function GatePage({ params, searchParams }: { params: Promi
         {r.passed ? (
           <>
             <p className="font-bold text-stone-600">{onward}</p>
-            <Link href={`${BACK}&journey=1`} className={btn.green}>
+            {next ? (
+              <Link href={next.href} className={btn.green}>
+                {next.label}
+              </Link>
+            ) : null}
+            <Link href={`${BACK}&journey=1`} className={next ? btn.white : btn.green}>
               See the journey
             </Link>
             <Link href={BACK} className={btn.ghost}>

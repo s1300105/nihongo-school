@@ -6,15 +6,24 @@
  *
  *   pnpm exec tsx scripts/audit-taught.ts            # summary
  *   pnpm exec tsx scripts/audit-taught.ts --all      # every finding
+ *   pnpm exec tsx scripts/audit-taught.ts --rank n4  # N4's places (everything of N5 counts as taught)
+ *
+ * Grammar that is tagged but judged by hand (BY_HAND: a pair of verbs in a sentence is not yet the point) is counted
+ * apart from the other findings.
  */
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { buildPlace } from "@/lib/syllabus/content";
-import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
-const RANK = "n5";
-const all = process.argv.includes("--all");
+const args = process.argv.slice(2);
+const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : "n5";
+if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
+const all = args.includes("--all");
+/** Grammar the check tags but that is judged by hand (lib/syllabus/check.ts; grammar-n4.test.ts): 〜ようになる (G111),
+ * transitive and intransitive pairs (G128), the resulting state 〜ている (G129). */
+const BY_HAND = new Set(["G111", "G128", "G129"]);
 
 type Seen = { text: string; where: string; code?: string; known?: Set<string>; at?: string }; // code: a word card, shown by its number
 // known: what is known when the text is shown, where less than the whole lesson (a new word's card comes before the
@@ -101,8 +110,11 @@ async function main() {
     built.push({ seq: place.seq, content: b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));
-  const placeOf = new Map(places.flatMap((p) => p.items.map((i) => [i.code, `${p.town}-${p.number}`] as const)));
-  const contentPlaces = new Set(built.map((b) => `${b.town}-${b.number}`));
+  // The rank before this one (N5, for N4) is taught in full before its first place, all with lessons.
+  const lower = earlierPlaces(RANK).places;
+  const nameOf = (p: (typeof places)[number]) => (lower.includes(p) ? `N5 ${p.town}-${p.number}` : `${p.town}-${p.number}`);
+  const placeOf = new Map([...lower, ...places].flatMap((p) => p.items.map((i) => [i.code, nameOf(p)] as const)));
+  const contentPlaces = new Set([...built.map((b) => `${b.town}-${b.number}`), ...lower.map(nameOf)]);
 
   type Finding = { place: string; lesson: number; where: string; text: string; code: string; why: string };
   const findings = new Map<string, Finding>();
@@ -111,7 +123,7 @@ async function main() {
   const noLessonUse = new Map<string, number>(); // taught by the syllabus, but at a place with no lessons yet
 
   for (const [i, p] of built.entries()) {
-    const before = new Set(places.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
+    const before = new Set([...lower, ...places].filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
     for (const lesson of [1, 2, 3] as const) {
       const taughtAll = new Set(before);
@@ -180,10 +192,12 @@ async function main() {
       }
     }
   }
-  const list = [...findings.values()];
+  const byHand = [...findings.values()].filter((f) => f.code.split("/").every((c) => BY_HAND.has(c)));
+  const list = [...findings.values()].filter((f) => !byHand.includes(f));
   const noLessons = list.filter((f) => f.why.includes("no lessons yet"));
   const rest = list.filter((f) => !f.why.includes("no lessons yet"));
   console.log(`${texts} texts checked; ${list.length} findings (${noLessons.length} rely on places with no lessons yet, ${rest.length} other)`);
+  if (byHand.length) console.log(`${byHand.length} more use grammar judged by hand (${[...new Set(byHand.map((f) => f.code))].join(", ")}): not counted`);
   const byWhy = new Map<string, number>();
   for (const f of noLessons) byWhy.set(f.why, (byWhy.get(f.why) ?? 0) + 1);
   console.log("\nUsed, and taught in the syllabus before, but at a place that has no lessons yet (item: texts):");

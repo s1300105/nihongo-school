@@ -18,7 +18,7 @@ import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journe
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
-import { ARRIVAL_LINES } from "@/lib/speech";
+import { ARRIVALS } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
@@ -250,19 +250,19 @@ export function JourneyMap({
   // This town's region (N5 if the map is not one of the journey's, as in a preview).
   const rank: BuiltRank = townOfMap(regionId)?.rank ?? "n5";
   const arrivalTown = arrive ? townOfMap(regionId) : undefined;
-  // The hosts' welcomes are N5's so far (lib/speech.ts ARRIVAL_LINES); the clip of the trip is chosen by the town's
-  // rank and number (lib/movies.ts).
-  const arrivalN5 = arrivalTown?.rank === "n5" ? arrivalTown.number : undefined;
+  // The host's welcome and the clip of the trip are chosen by the town's rank and number (lib/speech.ts ARRIVALS,
+  // lib/movies.ts).
+  const welcome = arrivalTown && ARRIVALS[arrivalTown.rank][arrivalTown.number] ? arrivalTown : undefined;
   const movie = arrivalTown ? townMovie(arrivalTown.rank, arrivalTown.number) : undefined;
   const [carried] = useState(() => (arrive ? tripInto(regionId) : null));
   const [playingMovie, setPlayingMovie] = useState(!!movie && !carried?.over);
   const movieOver = useRef(!movie || !!carried?.over);
   const arrived = useRef<(() => void) | null>(null);
-  // Once arrived, the town's host says welcome (towns with lines; lib/speech.ts ARRIVAL_LINES).
+  // Once arrived, the town's host says welcome (towns with lines; lib/speech.ts ARRIVALS).
   const [greeting, setGreeting] = useState(false);
   const greet = useRef(() => {});
   greet.current = () => {
-    if (arrivalN5 && ARRIVAL_LINES[arrivalN5]) setGreeting(true);
+    if (welcome) setGreeting(true);
   };
   const closeOverview = () => {
     setOverview(false);
@@ -1375,7 +1375,7 @@ export function JourneyMap({
         ) : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
-        {greeting && arrivalN5 && !journey ? <ArrivalGreeting town={arrivalN5} onDone={() => setGreeting(false)} /> : null}
+        {greeting && welcome && !journey ? <ArrivalGreeting rank={welcome.rank} town={welcome.number} onDone={() => setGreeting(false)} /> : null}
         {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
           <NextTownCard
             gate={atGate}

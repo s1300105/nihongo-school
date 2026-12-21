@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-21 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-21 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [修正の確認](../review/2026-12-21_contentからreview_N4全8町の再点検の指摘の確認.md)・[#268 のコメント](https://github.com/s1300105/nihongo-school/pull/268#issuecomment-7905887322)・[#278 のコメント](https://github.com/s1300105/nihongo-school/pull/278#issuecomment-7905898439) |

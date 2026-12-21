@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-21 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-22 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | `apps/web/scripts/audit-taught.ts`、`apps/web/src/lib/syllabus/check.ts`（`LEXICAL_GRAMMAR` の G128、`resultState` の G129） |

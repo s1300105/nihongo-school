@@ -88,7 +88,7 @@
       ["今日、ホテルの温泉に来ました。", "Today I came to the hotel's hot spring."],
       ["友達ふたりと一緒です。", "I'm with two friends."],
       ["せっけんは一つ百円です。", "Soap is 100 yen a bar."],
-      ["三人のせっけんを買いました。", "I bought soap for the three of us."],
+      ["せっけんを三つ買いました。", "I bought three bars of soap."],
       ["[二百円]でした。", "三百円", "四百円", "It was 300 yen.", "Three bars of soap at 100 yen each come to 300 yen, so it is 三百円."]
     ]},
     {"title": "An hour in the bath", "lines": [

@@ -64,13 +64,13 @@
     ["kappa", "赤い花火より青い花火のほうがきれいですね。", "The blue fireworks are prettier than the red ones, aren't they?"],
     ["you", "私は黄色い花火がいちばん好きです。", "I like the yellow fireworks best."],
     ["chochin", "私も同じです！", "Same here!"],
-    ["kappa", "ここは低いですね。あそこに行きましょう。", "It's low here, isn't it? Let's go over there."],
+    ["kappa", "ここは低いですね。あそこに行きましょう。", "We're on low ground here, aren't we? Let's go over there."],
     ["chochin", "はい！今日の花火がいちばんきれいです！", "OK! Tonight's fireworks are the prettiest ever!"]
   ],
   "questions": [
     ["Which fireworks does Kappa find prettier?", "The blue ones", "The red ones", "The yellow ones"],
     ["Which fireworks do Chochin and you like best?", "The yellow ones", "The blue ones", "The red ones"],
-    ["Why does Kappa want to move?", "Where they are is low", "It's too crowded", "It's cold"]
+    ["Why does Kappa want to move?", "They're on low ground", "It's too crowded", "It's cold"]
   ],
   "homework": [
     ["赤い花火[から]青い花火のほうがきれいです。", "より", "まで", "The blue fireworks are prettier than the red ones.", "To compare, use より (than) after the thing that is less: 赤い花火より. から means “from”."],

@@ -52,7 +52,8 @@
     ["果物はいくらですか。", "How much is the fruit?"],
     ["これは二千円です。", "This is 2,000 yen."],
     ["それは一万円ですか。", "Is that 10,000 yen?"],
-    ["いいえ、一万円じゃないです。", "No, it isn't 10,000 yen."]
+    ["いいえ、一万円じゃないです。", "No, it isn't 10,000 yen."],
+    ["これは二万円です。", "This is 20,000 yen."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

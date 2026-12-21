@@ -24,7 +24,6 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-19 | review → content | [N5全8町の会話・学習順・日英の添削と練習文の追加案](content/2026-12-19_reviewからcontent_N5全町再点検.md) | 受けた | 2026-12-19 |
 | 2026-12-21 | app → content | [N4 の太鼓の先生と旅館の客を、話し手 teacher・guest にしてほしい](content/2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | app → content | [誤答候補（alt）の前後の文字を戻した 61 件の意味を確かめてほしい](content/2026-12-21_appからcontent_誤答候補の前後の文字を戻した61件の意味の確認.md) | 受けた | 2026-12-21 |
 
@@ -60,6 +59,7 @@
 | 2026-12-20 | assets → app | [N4の港の倉庫街と一反木綿を組み込む](app/2026-12-20_assetsからapp_N4の港の倉庫街と一反木綿を組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#272](https://github.com/s1300105/nihongo-school/pull/272)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-20 | assets → app | [N4の浜の茶屋と唐傘おばけを組み込む](app/2026-12-20_assetsからapp_N4の浜の茶屋と唐傘おばけを組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#305](https://github.com/s1300105/nihongo-school/pull/305)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-20 | assets → app | [N4の古い屋敷町と座敷わらしを組み込む](app/2026-12-20_assetsからapp_N4の古い屋敷町と座敷わらしを組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
+| 2026-12-19 | review → content | [N5全8町の会話・学習順・日英の添削と練習文の追加案](content/2026-12-19_reviewからcontent_N5全町再点検.md) | 済み | 2026-12-19 | 2026-12-19 | [#257](https://github.com/s1300105/nihongo-school/pull/257) |
 | 2026-12-19 | review → content | [N5の発音説明と英文の訂正、録音の読み指定](content/2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |
 | 2026-12-19 | review → content | [N5の8町からの電話に答えるShortの台本点検](content/2026-12-19_reviewからcontent_N5の町から電話の台本点検.md) | 済み | 2026-12-19 | 2026-12-19 | — |
 | 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |

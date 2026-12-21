@@ -78,7 +78,8 @@
     ["村の南に駅があります。", "There's a station to the south of the village."],
     ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"],
     ["東の橋を渡ります。", "We cross the east bridge."],
-    ["西の道を歩きます。", "We walk along the west road."]
+    ["西の道を歩きます。", "We walk along the west road."],
+    ["神社は町の北にあります。", "The shrine is in the north of the town."]
   ],
   "dialogue": [
     ["you", "すみません、時計をなくしました。", "Excuse me, I lost my watch."],

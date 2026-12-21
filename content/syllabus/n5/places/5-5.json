@@ -74,7 +74,22 @@
     ["この箸は細いです。", "These chopsticks are thin."],
     ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
     ["提灯は丸いです。", "Lanterns are round."],
-    ["丸いお皿ですね。", "What a round plate."]
+    ["丸いお皿ですね。", "What a round plate."],
+    ["あの公園は広いですね。", "That park over there is spacious, isn't it?"],
+    ["この道は長いですか。", "Is this road long?"],
+    ["短い文章を書きました。", "I wrote a short passage."],
+    ["駅の前は人が多いです。", "There are a lot of people in front of the station."],
+    ["この村は車が少ないです。", "There are few cars in this village."],
+    ["この文章は難しいですか。", "Is this passage difficult?"],
+    ["やさしい本を読みましょう。", "Let's read an easy book."],
+    ["その箱は重いですか。", "Is that box heavy?"],
+    ["軽いカメラが欲しいです。", "I want a lightweight camera."],
+    ["橋の向こうの道は狭いです。", "The road on the other side of the bridge is narrow."],
+    ["厚い辞書を買いました。", "I bought a thick dictionary."],
+    ["薄い本を買いました。", "I bought a thin book."],
+    ["太い鉛筆で名前を書きます。", "I write my name with a thick pencil."],
+    ["細い道を歩きました。", "I walked along a narrow road."],
+    ["丸い時計を買いました。", "I bought a round clock."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks, you know."],

@@ -53,15 +53,16 @@
   ],
   "dialogue": [
     ["kitsune", "兄弟はいますか。", "Do you have any brothers or sisters?"],
-    ["you", "はい、私のお兄さんがひとりいます。", "Yes, I have one older brother, my “oniisan”."],
-    ["kitsune", "「私のお兄さん」じゃないですよ。「私の兄」です。", "Not “my oniisan”. For your own brother, it's “my ani”."],
-    ["you", "そうですか。兄がひとりと妹がひとりいます。", "I see. I have one older brother and one younger sister."],
+    ["you", "はい、います。", "Yes, I do."],
+    ["kitsune", "お兄さんと妹さんですか。", "An older brother and a younger sister?"],
+    ["you", "はい、兄がひとりと妹がひとりいます。", "Yes, I have one older brother and one younger sister."],
+    ["kitsune", "そうです。「私の兄」です。「私のお兄さん」じゃないですよ。", "That's right. It's “my ani”, not “my oniisan”."],
     ["kitsune", "ご両親はどこに住んでいますか。", "Where do your parents live?"],
     ["you", "国に住んでいます。", "They live in my home country."],
     ["kitsune", "そうですか。おばあさんのお茶を飲みましょう。", "I see. Let's have some of Grandma's green tea."]
   ],
   "questions": [
-    ["What does Kitsune correct?", "For your own brother, say 兄", "For your own brother, say お兄さん", "For your own sister, say 姉"],
+    ["Which word does Kitsune say to use for your own older brother?", "兄", "お兄さん", "弟"],
     ["How many brothers and sisters do you have?", "Two: an older brother and a younger sister", "One older brother", "None"],
     ["Where do your parents live?", "In your home country", "In the town", "Here"]
   ],

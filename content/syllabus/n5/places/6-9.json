@@ -53,7 +53,8 @@
     ["誕生日は一日、雨でした。", "It rained all day on my birthday."],
     ["来月はもっと暑いですよ。", "Next month will be even hotter, you know."],
     ["先月、おじいさんに手紙を書きました。", "I wrote a letter to Grandpa last month."],
-    ["今月の二十日も、ここに来ますか。", "Will you come here on the 20th of this month too?"]
+    ["今月の二十日も、ここに来ますか。", "Will you come here on the 20th of this month too?"],
+    ["この仕事は一月かかりました。", "This job took a month."]
   ],
   "dialogue": [
     ["kappa", "昨日は女の子の誕生日でしたね。", "Yesterday was the girl's birthday, wasn't it?"],
@@ -107,7 +108,7 @@
       ["kappa", "船は十時に出ますよ。走ってください。", "The boat leaves at 10:00, you know. Please run!"],
       ["you", "わかりました。今、走って行きます。", "Say OK, you'll run there now.", ["走って行きます。", "今、走って行きます。"], ["わかりました。今、歩いて行きます。", "わかりました。今、座ります。"]],
       ["kappa", "それから、来月の七日は私の誕生日です。パーティーに来てください。", "And the 7th of next month is my birthday. Please come to my party."],
-      ["you", "七月七日ですね。行きます。", "Check: July 7th? Then say you'll come.", ["はい、行きます。", "七日ですね。行きます。"], ["七月七日ですね。帰ります。", "七月八日ですね。行きます。"]],
+      ["you", "七月七日ですね。行きます。", "Check: July 7th? Then say you'll come.", ["七月七日ですか。はい、行きます。", "七日ですね。行きます。"], ["七月七日ですね。帰ります。", "七月八日ですね。行きます。"]],
       ["kappa", "はい、船の前で待っています。しつれいします。", "OK, I'm waiting in front of the boat. Goodbye."]
     ]
   }

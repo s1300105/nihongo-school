@@ -77,7 +77,8 @@
     ["七時に朝ご飯を食べる。", "I'll eat breakfast at 7:00.", ["七時に朝ご飯を食べます。"]],
     ["八時にホテルを出る。", "I'll leave the hotel at 8:00.", ["八時にホテルを出ます。"]],
     ["私たちが使う部屋は三階です。", "The room we're using is on the 3rd floor."],
-    ["荷物を置く部屋はどこですか。", "Where is the room for leaving luggage?"]
+    ["荷物を置く部屋はどこですか。", "Where is the room for leaving luggage?"],
+    ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station."]
   ],
   "dialogue": [
     ["you", "すみません、荷物はどこですか。", "Excuse me, where is our luggage?"],

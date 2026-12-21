@@ -71,7 +71,7 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
     for (const c of g.tested.flat()) expect(taught.has(c)).toBe(true);
   });
 
-  it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く)", () => {
+  it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く, 島が・を見られる, 近くに・の)", () => {
     const clash = (a: string, b: string) => (STRICT_SWAPS[a] ?? []).includes(b) || (STRICT_SWAPS[b] ?? []).includes(a);
     for (let seed = 1; seed <= 60; seed++)
       for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {

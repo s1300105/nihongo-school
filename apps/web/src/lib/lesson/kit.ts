@@ -12,13 +12,19 @@ import { plain } from "./tiles";
 export const PARTICLES = new Set(["は", "が", "を", "に", "へ", "で", "と", "も", "の", "から", "まで", "や"]);
 export const SWAPS: Record<string, string[]> = { は: ["が", "も"], が: ["は", "も"], も: ["は", "が", "を"], を: ["は", "も"], に: ["へ"], へ: ["に"], と: ["や"], や: ["と"] };
 /** In a test (the tengu's gate), also particles that often both fit, by the verb (ここに・ここで並ぶ, 高い所に・高い所まで
- * 行く, review of #371): never one against the other, as a test cannot explain the difference. */
+ * 行く, 島が・島を見られる, 近くに・近くの店: review of #371): never one against the other, as a test cannot explain the
+ * difference. The lessons keep these contrasts (they explain them). */
 export const STRICT_SWAPS: Record<string, string[]> = {
   ...SWAPS,
-  に: ["へ", "で", "まで"],
+  // 島が・島を見られる (the object of a can-form)
+  が: ["は", "も", "を"],
+  を: ["は", "も", "が"],
+  に: ["へ", "で", "まで", "の"],
   へ: ["に", "まで"],
   で: ["に"],
   まで: ["に", "へ"],
+  // 港の近くに・港の近くの「青い海」という店
+  の: ["に"],
 };
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
 const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));

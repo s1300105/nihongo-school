@@ -10,7 +10,7 @@
   },
   "grammar": {
     "G172": {
-      "explain": "Verb (た-form or ない-form) + まま: “as it is; leaving … as is”. Something stays the same while you do another thing: 窓を開けたまま寝ました “I slept with the window open”. With a noun: その まま.",
+      "explain": "Verb (た-form or ない-form) + まま: “as it is; leaving … as is”. Something stays the same while you do another thing: 窓を開けたまま寝ました “I slept with the window open”. With ない-form: 開けないまま “without opening it”. For a noun, add の before まま, as in 靴のまま.",
       "examples": [["窓を開けたまま寝ました。", "I slept with the window left open."], ["電気をつけたまま、星を見ました。", "We looked at the stars with the light still on."]]
     }
   },

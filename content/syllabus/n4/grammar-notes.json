@@ -2913,7 +2913,7 @@
   "points": [
    "It passes on something you heard, or a guess from what you see: “apparently; I hear”.",
    "With a noun or な-adjective, put らしい straight after it, with no だ.",
-   "Compare そうです (G139): そうです usually quotes a clear source."
+   "Compare そうです (G148): そうです usually quotes a clear source."
   ],
   "examples": [
    [
@@ -3013,11 +3013,12 @@
  "G172": {
   "form": [
    "verb (た-form) + まま",
+  "verb (ない-form) + まま",
    "noun + の + まま"
   ],
   "points": [
    "Something stays as it is while you do another thing: 窓を開けたまま寝ました.",
-   "Use the た-form before まま: 開けたまま, 着たまま.",
+   "Use the た-form or the ない-form before まま: 開けたまま, 開けないまま, 着たまま.",
    "It often shows the state is a little unusual."
   ],
   "examples": [
@@ -3041,7 +3042,7 @@
    [
     "窓を開けるまま寝ました。",
     "窓を開けたまま寝ました。",
-    "Use the た-form before まま."
+    "Use the た-form (or the ない-form) before まま, not the dictionary form."
    ]
   ]
  },

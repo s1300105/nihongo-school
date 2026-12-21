@@ -70,9 +70,9 @@
     ["What will you do together?", "Walk the island", "Swim to the cape", "Take the train"]
   ],
   "homework": [
-    ["人魚さんは速く[泳ぐれます]。", "泳げます", "泳がれます", "Ningyo can swim fast.", "For う-verbs, the last sound moves to the え-row: 泳ぐ → 泳げる."],
-    ["かっぱさんは魚が[食べれます]。", "食べられます", "食べさせます", "Kappa can eat fish.", "For る-verbs, the potential is 〜られる: 食べられます."],
-    ["まだ上手に[歩きません]。", "歩けません", "歩かれません", "I can't walk well yet.", "“Can't” is the potential form: 歩けません."],
+    ["人魚さんは速く[泳ぐれます]。", "泳げます", "泳ぎれます", "Ningyo can swim fast.", "For う-verbs, the last sound moves to the え-row: 泳ぐ → 泳げる."],
+    ["かっぱさんは魚が[食べるれます]。", "食べられます", "食べられるます", "Kappa can eat fish.", "For る-verbs, drop る and add られる: 食べられます. You may hear 食べれます in casual speech, but practise the standard form."],
+    ["まだ上手に[歩きません]。", "歩けません", "歩きれません", "I can't walk well yet.", "“Can't” is the potential form: 歩けません."],
     ["島[を]慣れました。", "に", "が", "I got used to the island.", "What you get used to takes に."]
   ],
   "translate": [

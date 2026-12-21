@@ -74,7 +74,7 @@
   "homework": [
     ["台風が[来るたら]、灯台に逃げてください。", "来たら", "来ったら", "If the typhoon comes, run to the lighthouse.", "“If” is the た-form + ら: 来たら."],
     ["もし雨[だたら]、家にいます。", "だったら", "でたら", "If it rains, I'll stay home.", "A noun takes だった + ら: 雨だったら."],
-    ["水が[増えると]、高い所に行きましょう。", "増えたら", "増えたれば", "If the water rises, let's go somewhere high.", "Before a suggestion (〜ましょう), use 〜たら."],
+    ["水が[増えるたら]、高い所に行きましょう。", "増えたら", "増えたれば", "If the water rises, let's go somewhere high.", "The た-form of 増える is 増えた; add ら: 増えたら."],
     ["おなか[を]いっぱいです。", "が", "に", "I'm full.", "おなかがいっぱい is a set phrase with が."]
   ],
   "translate": [

@@ -88,7 +88,7 @@
   "essay": [
     {"title": "Warashi's room", "lines": [
       ["ワラシさんの部屋は畳の部屋です。", "Warashi's room is a tatami room."],
-      ["棚に古い人形が飾って[います]。", "あります", "おきます", "Old dolls have been set out on the shelf.", "Someone put the dolls there and they stay, so it is 飾ってあります."],
+      ["棚に古い人形が飾って[います]。", "あります", "あるます", "Old dolls have been set out on the shelf.", "Someone put the dolls there and they stay, so it is 飾ってあります."],
       ["押し入れに布団が入れてあります。", "The futons have been put in the closet."],
       ["夏ですが、冷房はありません。", "It's summer, but there's no air conditioning."]
     ]},

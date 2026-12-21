@@ -300,7 +300,9 @@ export function homeworkParts(kappa: string, fix: string, lessonTiles: string[])
     cursor = sp.at + sp.tile.length;
   }
   gap(ja.length);
-  return { ja, parts, wrong, fix: ja.slice(start, end) };
+  // what the part keeps around the brackets, so another correction (alt) is a whole part too: 忘れ[ます] → 忘れ + alt
+  const around: [string, string] = [ja.slice(start, p), ja.slice(q, end)];
+  return { ja, parts, wrong, fix: ja.slice(start, end), around };
 }
 
 /** Lesson tiles keep です and さん on their word (かっぱさんです); Kappa's pages show them apart, so a mistake can be one of them. */
@@ -519,8 +521,10 @@ export async function buildPlace(
     const k = sound ? await checked(plain, `${what}（河童の文）`) : await tag(plain, place.seq);
     const late = k.problems.filter((x) => x.kind === "word" && x.why === "later");
     if (late.length) bad(`間違いの文に未習の語：${late.map(problemText).join("、")}`);
-    // The third choice: another wrong correction, of the same piece.
-    if (alt === fix || alt === wrongText) bad("違う直しが、正しい直しか河童の部品と同じ");
+    // The third choice: another wrong correction, of the same part (with what the part keeps around the brackets, so the
+    // sentence it makes is the one checked here: docs/依頼/app/2026-12-21_reviewからapp_宿題と翻訳と作文の誤答候補から前後の文字が消える件.md).
+    const altPiece = hp.around[0] + alt + hp.around[1];
+    if (altPiece === hp.fix || altPiece === wrongText) bad("違う直しが、正しい直しか河童の部品と同じ");
     const altSentence = kappa.replace(/\[[^\]]*\]/, alt);
     if (altSentence === ja) bad("違う直しの文が正しい文と同じ");
     const ka = await tag(altSentence, place.seq);
@@ -551,7 +555,7 @@ export async function buildPlace(
     const grammarCodes = [...new Set(t.grammar.map((alts) => alts[0]))];
     const pieceWords = [...new Set([...(t.surfaces ?? []), ...(k.surfaces ?? [])].filter(([surface]) => surface && piece.includes(surface)).map(([, c]) => c))];
     const codes = pieceWords.length ? pieceWords : grammarCodes.length ? grammarCodes : t.words;
-    return { ...hp, alt, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes };
+    return { ja: hp.ja, parts: hp.parts, wrong: hp.wrong, fix: hp.fix, alt: altPiece, en, why: why.charAt(0).toUpperCase() + why.slice(1), words: t.words, grammar: t.grammar, codes };
   };
   const isText = (x: unknown) => typeof x === "string" && !!x.trim();
   const fixShape = (row: unknown[]) => row.length === 5 && typeof row[1] === "string" && typeof row[2] === "string" && [row[0], row[3], row[4]].every(isText);

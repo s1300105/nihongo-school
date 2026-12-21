@@ -3,14 +3,26 @@ const { chromium } = require("playwright-core"),
   path = require("path");
 (async () => {
   const base = path.resolve(__dirname, "../../apps/web/src");
-  const [before, after, out] = process.argv.slice(2);
-  if (!out)
+  const scan = process.argv[2] === "--n4-scan";
+  const [before, after, out] = scan
+    ? [process.argv[3], null, process.argv[4]]
+    : process.argv.slice(2);
+  if (
+    scan &&
+    (!before ||
+      !out ||
+      out.startsWith("--") ||
+      process.argv.slice(5).some((flag) => flag !== "--vulkan"))
+  )
+    throw Error("Expected --n4-scan world out [--vulkan]");
+  if (!out || out.startsWith("--"))
     throw Error(
       "Expected two public/world directories and an output directory",
     );
-  for (const name of ["before", "after"])
+  const phases = scan ? ["before"] : ["before", "after"];
+  for (const name of phases)
     fs.mkdirSync(path.join(out, name), { recursive: true });
-  for (const name of ["before", "after"])
+  for (const name of phases)
     fs.writeFileSync(path.join(out, name + ".log"), "");
   // Load a fresh page for both runs, even when the asset folders match.
   const harbor = process.argv.includes("--harbor");
@@ -62,7 +74,7 @@ const { chromium } = require("playwright-core"),
                     "frame(now);",
                     `if(!ready3d||!kappa){raf=requestAnimationFrame(safeFrame);return}
  window.tick=(window.tick||0)+1;
- const gl=renderer.getContext(), ext=gl.getExtension("EXT_disjoint_timer_query_webgl2")
+ const gl=renderer.getContext(), ext=${scan ? "null" : 'gl.getExtension("EXT_disjoint_timer_query_webgl2")'}
  window.samples??=[];window.pending??=[]
  if(ext) {
  while(window.pending.length&&gl.getQueryParameter(window.pending[0],gl.QUERY_RESULT_AVAILABLE)){
@@ -106,7 +118,9 @@ const { chromium } = require("playwright-core"),
     headless: true,
     args: [
       "--enable-gpu",
-      "--use-angle=gl",
+      ...(process.argv.includes("--vulkan")
+        ? ["--use-angle=vulkan", "--enable-features=Vulkan"]
+        : ["--use-angle=gl"]),
       "--ozone-platform=x11",
       "--disable-background-timer-throttling",
     ],
@@ -141,20 +155,36 @@ const { chromium } = require("playwright-core"),
     });
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
-    for (const d of harbor ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [0, 4])
-      for (const t of harbor
-        ? ["harbor"]
-        : [
-            "pond",
-            "market",
-            "shrine",
-            "tea",
-            "festival",
-            "ferry",
-            "onsen",
-            "pass",
-          ]) {
-        const order = ["before", "after"];
+    const summer = [
+      "harbor",
+      "beach",
+      "mansion",
+      "cape",
+      "island",
+      "matsuri",
+      "post",
+      "dream",
+    ];
+    for (const d of scan
+      ? Array.from({ length: 9 }, (_, i) => i)
+      : harbor
+        ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        : [0, 4])
+      for (const t of scan
+        ? summer
+        : harbor
+          ? ["harbor"]
+          : [
+              "pond",
+              "market",
+              "shrine",
+              "tea",
+              "festival",
+              "ferry",
+              "onsen",
+              "pass",
+            ]) {
+        const order = [...phases];
         if (index++ % 2) order.reverse();
         if (
           process.argv.includes("--focus") &&
@@ -169,7 +199,7 @@ const { chromium } = require("playwright-core"),
           const q = "high," + d;
           await page.goto(
             "http://localhost/?" +
-              (harbor ? "n4-" : "n5-") +
+              (harbor || scan ? "n4-" : "n5-") +
               t +
               "," +
               q +
@@ -192,7 +222,9 @@ const { chromium } = require("playwright-core"),
               ...window.cost,
               mirrorSkipped: window.mirrorSkipped,
               samples: window.samples,
-              gpu: gl.getParameter(37446),
+              gpu: gl.getExtension("WEBGL_debug_renderer_info")
+                ? gl.getParameter(37446)
+                : null,
             };
           });
           if (reuse && typeof stats.mirrorSkipped !== "boolean")

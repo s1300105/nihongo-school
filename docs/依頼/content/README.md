@@ -10,14 +10,13 @@ nihongo-content（Claude Code。教材）に頼みたいことを、このフォ
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-22 | review | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 出した | — |
+（今はない）
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | review | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |
 | 2026-12-22 | review | [N4のゲストにひとこと返すShort 8本の台本を点検してほしい](2026-12-22_reviewからcontent_N4の町でひとことの台本の点検.md) | 済み | 2026-12-22 | 2026-12-22 | なし（[[#377](https://github.com/s1300105/nihongo-school/pull/377) のコメント](https://github.com/s1300105/nihongo-school[#377](https://github.com/s1300105/nihongo-school/pull/377)#issuecomment-7918116258)） |
 | 2026-12-21 | review | [N4 再点検で残った別解・作文の手がかり・文法の説明](2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |

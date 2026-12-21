@@ -7,6 +7,7 @@
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --out /tmp/speech   # make them into a folder only
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --rank n4           # the same for N4's places (N5 by default)
  *
  * A kana letter said on its own (あ, カ) is read by the HD voice (ja-JP-Nanami:DragonHDLatestNeural), which sounds less
  * like a machine on so short a sound, then cleaned up with ffmpeg (silence trimmed, soft start and end, even
@@ -34,7 +35,6 @@ import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
-const RANK = "n5";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -42,6 +42,10 @@ import { dirname, join } from "node:path";
 const argv = process.argv.slice(2);
 const dry = argv.includes("--dry");
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
+/** The rank whose places are read (--rank n4); N5 by default. A recording's name comes from its text and voice
+ * only, so a line both ranks share is made once. */
+const RANK = flag("--rank") ?? "n5";
+if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
 const outDir = flag("--out");
 const fromDir = flag("--from");
 const lessonsOnly = argv.includes("--lessons-only");

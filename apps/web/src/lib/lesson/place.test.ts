@@ -299,10 +299,10 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
     expect(answers(d("1-2"), 2)).toBe(false); // (たぬきさんですか, after Kappa's こんにちは)
     expect(answers(d("1-2"), 4)).toBe(true); // (そうですか。はじめまして。 to Kitsune)
     expect(answers(d("1-3"), 5)).toBe(false); // (おやすみなさい、かっぱさん, after Tanuki)
+    // 6-3: since #257 the student no longer says the mistake (Kitsune names it), so no answer of yours holds it
     const sixThree = d("6-3");
-    const wrong = sixThree.findIndex((l) => l.ja.includes("私のお兄さん"));
-    expect(shownWrong(sixThree, wrong)).toBe(true);
-    expect(answers(sixThree, wrong)).toBe(false);
+    expect(sixThree.some((l) => l.who === "you" && l.ja.includes("私のお兄さん"))).toBe(false);
+    expect(sixThree.some((l) => l.who !== "you" && l.ja.includes("私のお兄さん"))).toBe(true);
     for (const seed of [1, 2, 3, 4])
       for (const x of lessonAt("6-3", 3, 6, seed)) {
         if (x.kind === "say") expect(x.items.some((i) => i.text.includes("私のお兄さん"))).toBe(false);

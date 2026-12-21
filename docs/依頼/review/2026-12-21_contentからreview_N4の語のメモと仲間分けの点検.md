@@ -2,14 +2,15 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-21 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | #365 |
 | 関係する文書 | [#365](https://github.com/s1300105/nihongo-school/pull/365)、[app からの依頼](../content/2026-12-21_appからcontent_N4の語の説明と単語の絵の一覧.md)、[計画.md](../../計画.md) の content-8 |
+| 点検結果 | 語のメモ612語、仲間分け、説明64件を点検しました。修正版も72か所を再生成し、英語の補足2点を返しました。[初回](https://github.com/s1300105/nihongo-school/pull/365#issuecomment-7916676341)・[再点検](https://github.com/s1300105/nihongo-school/pull/365#issuecomment-7917194413) |
 
 ## 点検してほしいこと
 

@@ -88,7 +88,7 @@
     ["What can Ningyo read now?", "Manga", "Maps only", "Nothing yet"]
   ],
   "homework": [
-    ["子どもたちは[泳げるになりました]。", "泳げるようになりました", "泳げるようにしました", "The children can swim now.", "For a change over time, use 〜ようになりました."],
+    ["子どもたちは[泳げるになりました]。", "泳げるようになりました", "泳げるようなりました", "The children can swim now.", "For a change over time, use 〜ようになりました."],
     ["人魚さんは字が[読むようになりました]。", "読めるようになりました", "読むれるようになりました", "Ningyo can read characters now.", "For “can”, use the potential form: 読める + ようになりました."],
     ["姉は[高校]です。", "高校生", "高校の", "My older sister is a high school student.", "A person who goes to high school is a 高校生; 高校 is the school."],
     ["先輩[が]聞きました。", "に", "を", "I asked my senior.", "The person you ask takes に."]
@@ -103,7 +103,7 @@
     {"title": "The island school", "lines": [
       ["今日、島の小学校に行きました。", "Today we went to the island elementary school."],
       ["人魚さんが子どもたちに泳ぎ方を教えました。", "Ningyo taught the children how to swim."],
-      ["子どもたちは泳げる[ようにし]ました。", "ようになり", "ようにしり", "The children came to be able to swim.", "For a change over time, use 〜ようになりました."]
+      ["子どもたちは泳げる[ようなり]ました。", "ようになり", "ようになる", "The children came to be able to swim.", "For a change over time, use 〜ようになりました."]
     ]},
     {"title": "Manga", "lines": [
       ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],

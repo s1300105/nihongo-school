@@ -97,7 +97,7 @@ export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisf
  * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
 export type BuiltCallLine =
   | { who: Caller; ja: string; en: string }
-  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[] };
+  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
@@ -767,8 +767,12 @@ async function buildCall(
         const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
         if (t.readings?.length) readings.push(t.readings.join(""));
       }
-      for (const w of wrong) await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
-      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong });
+      const wrongReadings: string[] = [];
+      for (const w of wrong) {
+        const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
+        if (t.readings?.length) wrongReadings.push(t.readings.join(""));
+      }
+      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])] });
     } else {
       const [who, ja, en] = row as string[];
       if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {

@@ -10,7 +10,7 @@ import { GlossaryProvider, Glossed } from "@/components/word-card";
 import { CALLER_LOOK } from "@/lib/caller-look";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
-import { saidRight, withNumbersRead } from "@/lib/lesson/kana";
+import { saidLine } from "@/lib/lesson/kana";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
@@ -601,7 +601,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
       setHeard(alts[0] ?? "");
       setProblem(null);
-      if (saidRight(alts.flatMap(withNumbersRead), line.answers)) finish(true, alts[0] ?? "");
+      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong)) finish(true, alts[0] ?? "");
       else if (tries + 1 >= 2) {
         setTries(2);
         setMissed(true);

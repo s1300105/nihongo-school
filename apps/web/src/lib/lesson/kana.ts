@@ -153,6 +153,27 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
     }),
   );
 
+/**
+ * Said a line of a call or a meeting (docs/依頼/app/2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md).
+ * `heard` is the recognizer's candidates, best first. Lenient like saidRight, but a wrong answer of the line said
+ * does not pass because it shares a long ending with the answer (はい、もう行きません。しつれいします。):
+ *  1. a candidate that is one of the answers (or its reading), by sound, passes;
+ *  2. if the best candidate is one of the wrong answers (or its reading), it is wrong;
+ *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside; the rest are judged
+ *     by saidRight.
+ * Numbers heard as digits are read both ways (withNumbersRead).
+ */
+export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[]): boolean {
+  const said = heard.map((h) => withNumbersRead(h).map(bySound));
+  const right = answers.map(bySound);
+  const off = wrong.map(bySound);
+  const best = (h: string, xs: string[]) => Math.max(0, ...xs.map((x) => closeness(h, x)));
+  if (said.some((g) => g.some((h) => right.includes(h)))) return true;
+  if (said[0]?.some((h) => off.includes(h))) return false;
+  const rest = said.filter((g) => !g.some((h) => off.includes(h) || best(h, off) > best(h, right)));
+  return saidRight(rest.flat(), answers);
+}
+
 const DIGIT = ["ゼロ", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];
 const HUNDRED: Record<number, string> = { 1: "ひゃく", 3: "さんびゃく", 6: "ろっぴゃく", 8: "はっぴゃく" };
 const THOUSAND: Record<number, string> = { 1: "せん", 3: "さんぜん", 8: "はっせん" };

@@ -5,7 +5,7 @@ import { btn, Ring, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { tierOf } from "@/lib/game";
-import { currentPlace, N5_TOWNS, placeStops, reachedTown } from "@/lib/journey";
+import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, walkingRank } from "@/lib/journey";
 import { loadGame } from "@/lib/server/game";
 import { openAllFor } from "@/lib/server/path";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
@@ -37,10 +37,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
-  const [{ g }, { data: league }, progress, { data: gates }] = await Promise.all([
+  const [{ g }, { data: league }, all, { data: gates }] = await Promise.all([
     loadGame(s),
     s.supabase.rpc("my_league"),
-    loadPlaceProgress(s, "n5"),
+    loadPlaceProgress(s, BUILT_RANKS),
     // the gates passed, for the journey's overview
     s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
   ]);
@@ -49,15 +49,30 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const tier = tierOf(g.league_tier);
   const goalMet = g.today_xp >= g.daily_goal;
 
-  // The journey through N5's towns, each a 3D map whose places hold three lessons each (docs/世界観.md, docs/ゲームと学び方.md). Only
-  // N5's towns are built so far, so every rank walks them. The town shown is the one where the student is now, or
-  // one picked from the region's map (reached, or any for an admin). Students unlock the next place, and the next
-  // town, by finishing what comes before; an admin can go anywhere at once (to check everything).
+  // The journey through the regions' towns, each a 3D map whose places hold three lessons each (docs/世界観.md,
+  // docs/ゲームと学び方.md). A student walks their rank's region once its lessons are in (lib/journey.ts walkingRank).
+  // The town shown is the one where the student is now, or one picked from the region's map: a town reached, any
+  // town of a region behind, or any for an admin. Students unlock the next place, and the next town, by finishing
+  // what comes before; an admin can go anywhere at once (to check everything).
+  const open = BUILT_RANKS.filter((r) => all.some((p) => p.rank === r && p.hasContent));
+  const walking = walkingRank(level, open);
+  const progressOf = (r: string) => all.filter((p) => p.rank === r);
+  const reachedIn = (r: (typeof BUILT_RANKS)[number]) => {
+    const towns = TOWNS[r];
+    // (once every place is done, the last town: its way out is the region's gate)
+    return towns.find((t) => t.number === reachedTown(progressOf(r))) ?? towns[0];
+  };
+  const pickedTown = townParam ? townOfMap(townParam) : undefined;
+  const behind = (r: string) => BUILT_RANKS.indexOf(r as never) < BUILT_RANKS.indexOf(walking);
+  const picked =
+    pickedTown && (openAll || behind(pickedTown.rank) || (pickedTown.rank === walking && pickedTown.number <= reachedIn(walking).number))
+      ? pickedTown
+      : undefined;
+  const town = picked ?? reachedIn(walking);
+  const rank = town.rank;
+  const towns = TOWNS[rank];
+  const progress = progressOf(rank);
   const nowPlace = currentPlace(progress);
-  // (once every place is done, the last town: its way out is the Spring Gate)
-  const here = N5_TOWNS.find((t) => t.number === reachedTown(progress)) ?? N5_TOWNS[0];
-  const picked = townParam ? N5_TOWNS.find((t) => t.map === townParam && (openAll || t.number <= here.number)) : undefined;
-  const town = picked ?? (here.map ? here : N5_TOWNS[0]);
   const stops = placeStops(
     progress.filter((p) => p.town === town.number),
     nowPlace,
@@ -76,7 +91,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="w-full min-w-0 space-y-6">
         <div className="flex items-center gap-3">
-          <p className="text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">Town {town.number} of {N5_TOWNS.length}</p>
+          <p className={`text-xs font-extrabold tracking-wider uppercase ${rank === "n4" ? "text-[#2f8fc4]" : "text-[#b83b66]"}`}>{rank.toUpperCase()} · Town {town.number} of {towns.length}</p>
           <h2 className="text-xl font-black">{town.name}</h2>
         </div>
         <JourneyMap
@@ -86,6 +101,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           exitOpen={openAll || stops.every((x) => x.state === "done")}
           openAll={openAll}
           linkBase="/home?town="
+          openRanks={open}
+          walkingRank={walking}
+          walkingAt={reachedIn(walking).number}
           passed={[...new Set((gates ?? []).map((x) => x.rank))]}
           arrive={arrive === "1"}
           showJourney={journey === "1"}

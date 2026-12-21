@@ -72,10 +72,10 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
               const done = t.places.reduce((n, p) => n + p.done.length, 0);
               const total = t.places.filter((p) => p.hasContent).length * 3;
               return (
-                <div key={t.number}>
+                <div key={`${t.rank}-${t.number}`}>
                   <div className="flex items-center justify-between text-sm font-extrabold">
                     <span>
-                      町{t.number} {t.name_ja}
+                      {t.rank.toUpperCase()} 町{t.number} {t.name_ja}
                     </span>
                     <span className="text-stone-400">
                       {done}/{total} レッスン

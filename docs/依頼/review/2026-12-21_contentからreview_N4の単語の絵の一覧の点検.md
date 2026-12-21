@@ -10,7 +10,7 @@
 | 済んだ日 | 2026-12-22 |
 | PR | #368 |
 | 関係する文書 | [#368](https://github.com/s1300105/nihongo-school/pull/368)、[assets への構図の依頼](../assets/2026-12-21_contentからassets_N4の単語の絵の構図.md) |
-| 点検結果 | 仮絵67枚と構図95語を点検しました。変更後の仮絵64語と本絵対象92語も照合し、涙の指定が食い違う1点を返しました。[初回](https://github.com/s1300105/nihongo-school/pull/368#issuecomment-7917011077)・[再点検](https://github.com/s1300105/nihongo-school/pull/368#issuecomment-7917152640) |
+| 点検結果 | 仮絵67枚と構図95語を点検しました。変更後の仮絵64語と本絵対象92語も照合し、涙の指定も #374 でそろったことを確認しました。[初回](https://github.com/s1300105/nihongo-school/pull/368#issuecomment-7917011077)・[再点検](https://github.com/s1300105/nihongo-school/pull/368#issuecomment-7917152640) |
 
 ## 点検してほしいこと
 

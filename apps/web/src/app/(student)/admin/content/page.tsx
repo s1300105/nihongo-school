@@ -36,8 +36,8 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
       {towns.length ? null : <p className="text-sm font-bold text-stone-500">{rank.toUpperCase()} の町と場所は、まだデータベースに入っていません。</p>}
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
-        // the clips of the trip are N5's so far (lib/movies.ts)
-        const movie = t.number > 1 && rank === "n5" ? townMovie(t.number) : undefined;
+        // the clip of the trip into this town (lib/movies.ts)
+        const movie = t.number > 1 ? townMovie(rank, t.number) : undefined;
         return (
           <Tile key={t.number} className="p-0">
             <div className="flex items-center justify-between border-b-2 border-stone-100 px-5 py-3">

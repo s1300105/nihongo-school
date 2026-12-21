@@ -74,6 +74,8 @@ export function pickReview(
 export type ReviewInput = {
   places: PlaceData[]; // the rank's places that have content
   met: Set<string>; // items the student has met (in lessons or reviews)
+  /** Items of the ranks below, taken as known for reading only (at N4, a sentence's N5 words): never asked or graded. */
+  known?: ReadonlySet<string>;
   memory: Map<string, Memory>;
   now: Date;
   seed: number;
@@ -113,7 +115,8 @@ export function buildReview(input: ReviewInput): BuiltReview {
   const metHere = [...input.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
   const { items: picked, dueCount } = pickReview(metHere, input.memory, input.now, input.first);
   const known = [...words.values()].filter((w) => input.met.has(w.code));
-  const sentences = readableSentences(input.places, input.met);
+  const reads = input.known?.size ? new Set([...input.met, ...input.known]) : input.met;
+  const sentences = readableSentences(input.places, reads);
   const particles = new Set(sentences.flatMap((s) => s.tiles.filter((t) => PARTICLES.has(t))));
   const kit = makeKit({
     rand,
@@ -126,7 +129,12 @@ export function buildReview(input: ReviewInput): BuiltReview {
     koreKnown: sentences.some((s) => s.ja.startsWith("これは")),
   });
   const knownKana = [...kana.values()].filter((k) => input.met.has(k.code));
-  if (!input.gated) return { ...notebookReview(input, picked, kana, rand), dueCount, sentences, kit, rand };
+  if (!input.gated) {
+    const notebook = notebookReview({ ...input, met: reads }, picked, kana, rand);
+    // only this rank's items are graded (a page's N5 words are not N4's to remember)
+    const tested = notebook.tested.map((t) => t.filter((c) => words.has(c) || grammar.has(c) || kana.has(c)));
+    return { ...notebook, tested, dueCount, sentences, kit, rand };
+  }
   const used = new Set<BuiltSentence>();
   const items: ReviewItem[] = [];
   const exercises: Exercise[] = [];

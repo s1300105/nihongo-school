@@ -10,10 +10,28 @@ import { GATE_LINES } from "@/lib/speech";
 import { finishGate } from "./actions";
 import { TenguScene } from "./tengu-scene";
 
-const BACK = "/home?town=n5-pass";
+/** Each gate's page: the last town's map to go back to, its name, and the road on after a pass. */
+const GATE_PAGE = {
+  n5: {
+    back: "/home?town=n5-pass",
+    name: "The Spring Gate",
+    finish: "Finish Tengu's Pass to take the test.",
+    onward: "The road goes on down to the summer coast.",
+    // the next region's first town, its trip played on arriving (lib/movies.ts, N4's town 1)
+    next: { href: "/home?town=n4-harbor&arrive=1", label: "On to the summer coast" },
+  },
+  n4: {
+    back: "/home?town=n4-dream",
+    name: "The Summer Gate",
+    finish: "Finish the Dream Pass to take the test.",
+    onward: "The road goes on to the old capital in autumn. See where you are on the journey.",
+    next: null,
+  },
+} as const;
 
 /**
- * The tengu's gate (関所, docs/ゲームと学び方.md): at the top of Tengu's Pass, the test to leave N5. The tengu speaks
+ * The tengu's gate (関所, docs/ゲームと学び方.md): at the top of a region's last town (N5: Tengu's Pass, N4: the Dream
+ * Pass), the test to leave the rank. The tengu speaks
  * first; the test is 30 questions with no time limit; 24 right passes. After a fail, a memory review opens it again.
  */
 export default async function GatePage({ params, searchParams }: { params: Promise<{ rank: string }>; searchParams: Promise<{ start?: string; run?: string }> }) {
@@ -23,6 +41,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
   const s = await requireSession();
   const lines = GATE_LINES[rank];
   const background = GATE_BACKGROUND[rank];
+  const { back: BACK, name, finish, onward, next } = GATE_PAGE[rank];
 
   if (run) {
     const runs = await gateRuns(s, rank);
@@ -33,7 +52,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     return (
       <TenguScene background={background} lines={r.passed ? lines.pass : lines.fail} action={r.passed ? "mie" : "shake"}>
         <div className="rounded-3xl bg-white/90 p-4 text-left shadow-sm ring-1 ring-stone-900/[0.06]">
-          <p className="text-center text-2xl font-black">{r.passed ? "You passed the Spring Gate!" : "Not this time"}</p>
+          <p className="text-center text-2xl font-black">{r.passed ? `You passed ${name.replace(/^The /, "the ")}!` : "Not this time"}</p>
           <p className="text-center font-bold text-stone-500">
             {r.words + r.grammar + r.reading} of {GATE_TOTAL} right · {GATE_PASS} to pass
           </p>
@@ -68,8 +87,13 @@ export default async function GatePage({ params, searchParams }: { params: Promi
         </div>
         {r.passed ? (
           <>
-            <p className="font-bold text-stone-600">The road goes on to the summer coast. See where you are on the journey.</p>
-            <Link href={`${BACK}&journey=1`} className={btn.green}>
+            <p className="font-bold text-stone-600">{onward}</p>
+            {next ? (
+              <Link href={next.href} className={btn.green}>
+                {next.label}
+              </Link>
+            ) : null}
+            <Link href={`${BACK}&journey=1`} className={next ? btn.white : btn.green}>
               See the journey
             </Link>
             <Link href={BACK} className={btn.ghost}>
@@ -96,8 +120,8 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
         <Lock className="size-10 text-stone-400" aria-hidden />
-        <h1 className="text-2xl font-black">The Spring Gate</h1>
-        <p className="max-w-sm font-bold text-stone-500">Finish Tengu&apos;s Pass to take the test.</p>
+        <h1 className="text-2xl font-black">{name}</h1>
+        <p className="max-w-sm font-bold text-stone-500">{finish}</p>
         <Link href="/home" className={btn.green}>
           Back to the map
         </Link>
@@ -126,7 +150,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
         exercises={gate.exercises}
         finish={finishGate.bind(null, gate.testId)}
         exitHref={`/gate/${rank}`}
-        title="The Spring Gate"
+        title={name}
         glossary={gate.glossary}
         once
         character="tengu"

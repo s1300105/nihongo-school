@@ -1,9 +1,10 @@
-"""Makes the stand-in word pictures: content/syllabus/n5/pictures.json (word -> Noto Emoji code point) into
+"""Makes the stand-in word pictures: content/syllabus/<rank>/pictures.json (word -> Noto Emoji code point; n5, or --rank n4) into
 apps/web/public/words/<word code>.webp, from the 3D PNGs of a Noto Emoji checkout (github.com/googlefonts/noto-emoji,
 3D/png/512). Needs ImageMagick (convert). A word whose file is already an illustration (not listed in
 public/words/stand-ins.json) is left alone.
 
   python3 -I tools/syllabus/pictures.py /path/to/noto-emoji
+  python3 -I tools/syllabus/pictures.py /path/to/noto-emoji --rank n4
 """
 
 import json
@@ -16,13 +17,19 @@ OUT = os.path.join(ROOT, "apps", "web", "public", "words")
 
 
 def main():
-    noto = sys.argv[1]
-    syllabus = json.load(open(os.path.join(ROOT, "content", "syllabus", "n5", "syllabus.json"), encoding="utf-8"))
+    args = sys.argv[1:]
+    rank = "n5"
+    if "--rank" in args:
+        i = args.index("--rank")
+        rank = args[i + 1]
+        del args[i : i + 2]
+    noto = args[0]
+    syllabus = json.load(open(os.path.join(ROOT, "content", "syllabus", rank, "syllabus.json"), encoding="utf-8"))
     words = [i for p in syllabus["places"] for i in p["items"] if i["kind"] == "word"]
     labels = [w["label"] for w in words]
     key = lambda w: f"{w['label']}:{w['reading']}" if labels.count(w["label"]) > 1 else w["label"]
     code_of = {key(w): w["code"] for w in words}
-    wanted = {k: v for k, v in json.load(open(os.path.join(ROOT, "content", "syllabus", "n5", "pictures.json"), encoding="utf-8")).items() if not k.startswith("_")}
+    wanted = {k: v for k, v in json.load(open(os.path.join(ROOT, "content", "syllabus", rank, "pictures.json"), encoding="utf-8")).items() if not k.startswith("_")}
     os.makedirs(OUT, exist_ok=True)
     stand_ins_path = os.path.join(OUT, "stand-ins.json")
     stand_ins = json.load(open(stand_ins_path)) if os.path.exists(stand_ins_path) else {}

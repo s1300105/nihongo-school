@@ -1,7 +1,7 @@
 -- The tengu's gate: open once every place of the rank is done, scored and saved only by the server against a test
 -- it handed out, a pass moves the rank up once with a big reward, a fail closes the gate until a memory review.
 begin;
-select plan(20);
+select plan(24);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated, service_role;
@@ -26,9 +26,9 @@ insert into public.place_runs (student_id, place_id, lesson, finished_at, total,
 values (pg_temp.id('b'), '00000000-0000-0000-0000-000000000a09', 3, now(), 10, 10);
 
 -- A test as the server hands it out: 10 questions in each part.
-create function pg_temp.test_for(p_student uuid) returns uuid language sql as $$
+create function pg_temp.test_for(p_student uuid, p_rank public.level default 'n5') returns uuid language sql as $$
   insert into public.gate_tests (student_id, rank, parts, tested, answers)
-  select p_student, 'n5', to_jsonb(array_fill('words'::text, array[10]) || array_fill('grammar'::text, array[10]) || array_fill('reading'::text, array[10])), '[]', '[]'
+  select p_student, p_rank, to_jsonb(array_fill('words'::text, array[10]) || array_fill('grammar'::text, array[10]) || array_fill('reading'::text, array[10])), '[]', '[]'
   returning id;
 $$;
 
@@ -69,6 +69,20 @@ select is((select sum(amount)::int from public.coin_events where reason = 'gate'
 select is((public.finish_gate_test(pg_temp.id('a'), (select a3 from t), 10, 10, 10)->>'xp')::int, 0, 'passing again gives no XP');
 select public.finish_gate_test(pg_temp.id('c'), (select c from t), 10, 10, 10);
 select is((select level::text from public.students where id = pg_temp.id('c')), 'n3', 'a student placed higher keeps their rank');
+
+-- N4's Summer Gate: the same, at the end of N4's towns; a pass moves the rank up to N3.
+insert into public.syllabus_towns (id, rank, number, name_en, name_ja)
+values ('00000000-0000-0000-0000-000000000b01', 'n4', 8, 'Dream Pass', '獏の峠');
+insert into public.syllabus_places (id, town_id, rank, number, seq, scene_en, scene_ja, can_do_en)
+values ('00000000-0000-0000-0000-000000000b09', '00000000-0000-0000-0000-000000000b01', 'n4', 9, 72, 'Gate', '門', 'Go');
+insert into public.syllabus_content (place_id, content) values ('00000000-0000-0000-0000-000000000b09', '{"words": []}');
+select is(public.gate_state_of(pg_temp.id('a'), 'n4'), 'places', 'the Summer Gate is shut until every N4 place is done');
+insert into public.place_runs (student_id, place_id, lesson, finished_at, total, correct)
+values (pg_temp.id('a'), '00000000-0000-0000-0000-000000000b09', 3, now(), 10, 10);
+select is(public.gate_state_of(pg_temp.id('a'), 'n4'), 'open', 'every N4 place done: the Summer Gate is open');
+create temp table t4 on commit drop as select pg_temp.test_for(pg_temp.id('a'), 'n4') as id;
+select is((public.finish_gate_test(pg_temp.id('a'), (select id from t4), 9, 8, 8)->>'xp')::int, 50, 'the first pass of the Summer Gate gives 50 XP');
+select is((select level::text from public.students where id = pg_temp.id('a')), 'n3', 'and the rank moves up to N3');
 
 select tests.login(pg_temp.id('c'));
 select is((select count(*)::int from public.gate_runs), 1, 'a student sees only their own tries');

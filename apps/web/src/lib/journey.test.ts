@@ -65,6 +65,10 @@ describe("regionStates with the region walked", () => {
   it("past the Spring Gate, N4 is the region you are in even while N5's towns are still walked", () => {
     expect(regionStates(["n5"], "n5")).toEqual(["done", "current", "locked", "locked", "locked"]);
   });
+  it("past the Summer Gate, N3 is the region you are in, also for a student who started at N4", () => {
+    expect(regionStates(["n5", "n4"], "n4")).toEqual(["done", "done", "current", "locked", "locked"]);
+    expect(regionStates(["n4"], "n4")).toEqual(["done", "done", "current", "locked", "locked"]);
+  });
 });
 
 describe("walkingRank", () => {
@@ -95,8 +99,8 @@ describe("the built regions' towns", () => {
   it("every map belongs to one town, in its own region", () => {
     for (const [rank, towns] of Object.entries(TOWNS)) for (const t of towns) expect(townOfMap(t.map!)).toMatchObject({ rank, number: t.number });
   });
-  it("N4's gate is not built yet; N5's is", () => {
+  it("N5's and N4's gates are built", () => {
     expect(GATES.n5.built).toBe(true);
-    expect(GATES.n4.built).toBe(false);
+    expect(GATES.n4.built).toBe(true);
   });
 });

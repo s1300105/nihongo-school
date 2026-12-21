@@ -51,7 +51,7 @@ export const TOWNS: Record<BuiltRank, JourneyTown[]> = { n5: N5_TOWNS, n4: N4_TO
 export type JourneyGate = { name: string; at: [number, number]; built: boolean };
 export const GATES: Record<BuiltRank, JourneyGate> = {
   n5: { name: "Spring Gate", at: [935, 80], built: true },
-  n4: { name: "Summer Gate", at: [935, 80], built: false },
+  n4: { name: "Summer Gate", at: [935, 80], built: true },
 };
 export const N5_GATE = GATES.n5;
 
@@ -72,12 +72,14 @@ export const REGIONS: JourneyRegion[] = [
 export const SUMMIT = { name: "The Gate Home", at: [880, 62] as [number, number] };
 
 /** Where a region stands: its gate passed (or a region below the one walked), the one you are in, or still ahead.
- * The one you are in is the first whose gate is not passed, or the region walked if that is further (a student
- * placed above N5). */
+ * The one you are in is the furthest of: the first whose gate is not passed, the region walked (a student placed
+ * above N5), and the one after the highest gate passed (a student who started at N4 and passed its gate is on to N3,
+ * review of #371). */
 export type RegionState = "done" | "current" | "locked";
 export function regionStates(passed: readonly string[], walking?: string): RegionState[] {
   const first = REGIONS.findIndex((r) => !passed.includes(r.rank));
-  const here = first < 0 ? -1 : Math.max(first, REGIONS.findIndex((r) => r.rank === walking));
+  const top = Math.max(-1, ...REGIONS.flatMap((r, i) => (passed.includes(r.rank) ? [i] : [])));
+  const here = first < 0 || top + 1 >= REGIONS.length ? -1 : Math.max(first, top + 1, REGIONS.findIndex((r) => r.rank === walking));
   return REGIONS.map((_, i) => (here < 0 || i < here ? "done" : i === here ? "current" : "locked"));
 }
 

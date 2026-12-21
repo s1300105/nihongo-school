@@ -13,6 +13,7 @@ import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
+import { readsSentence } from "./readable";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -58,7 +59,7 @@ export function answers(lines: DialogueLine[], j: number) {
   return !called.length || called.includes(to.who);
 }
 
-const SPEAKER: Record<string, string> = {
+export const SPEAKER: Record<string, string> = {
   you: "You",
   kappa: "Kappa",
   tanuki: "Tanuki",
@@ -70,6 +71,8 @@ const SPEAKER: Record<string, string> = {
   shop: "Shopkeeper",
   ojiisan: "Old fisherman",
   clerk: "Clerk",
+  teacher: "Teacher", // e.g. the drum teacher at the summer festival (N4 6-2)
+  guest: "Guest", // e.g. the guest at the inn of the post town (N4 7-6, 7-8)
   sailor: "Sailor",
   kid: "Child",
   guard: "Guard",
@@ -144,7 +147,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const pool: { s: BuiltSentence; seq: number }[] = [];
   for (const p of [place, ...earlier]) {
     for (const s of p.content.sentences) {
-      const ok = s.words.every((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => taught.has(c)));
+      const ok = readsSentence(s, taught);
       if (ok) pool.push({ s, seq: p.seq });
     }
   }
@@ -245,7 +248,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
   const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
   const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
-  kit.only((x) => x.words.every((c) => knownNow.has(c)) && x.grammar.every((alts) => alts.some((c) => knownNow.has(c))), knownNow);
+  kit.only((x) => readsSentence(x, knownNow), knownNow);
 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
@@ -286,8 +289,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
         (x) =>
           !inContext.includes(x) &&
           x.words.includes(w.code) &&
-          x.words.every((c) => knownNow.has(c)) &&
-          x.grammar.every((alts) => alts.some((c) => knownNow.has(c))),
+          readsSentence(x, knownNow),
       )
       .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
     const s = many && w.tier === "know" ? undefined : readable[0];

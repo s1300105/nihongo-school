@@ -28,6 +28,7 @@ import { stage } from "./ridge";
 
 // Landmark, ridge viewpoint, close-up and farewell. All distances in metres.
 const shots = {
+  1: ["pass", [11, 23, -50.94], [15.62, 24.006, -49.917], "wave", "cheer"],
   3: ["shrine", [32, 5, -40], [14, 18, -10], "bow", "wave"],
   4: ["tea", [0, 5, -7], [-20, 19, 21], "nod", "point"],
   5: ["festival", [24, 3, -13], [4, 16, 10], "clap", "joy"],
@@ -36,6 +37,7 @@ const shots = {
   8: ["pass", [16, 26, -49], [45, 40, -25], "point", "cheer"],
 };
 const summerShots = {
+  1: ["harbor", [-38, 0, -3], [-38, 0.16, -13], "wave", "cheer"],
   2: ["beach", [-32, 2, -2], [-48, 13, 19], "wave", "joy"],
   3: ["mansion", [-3, 1, -3], [-17, 15, 17], "bow", "nod"],
   4: ["cape", [-33, 2, -3], [-17, 15, 16], "point", "wave"],
@@ -44,7 +46,7 @@ const summerShots = {
   7: ["post", [-31, 1, -4], [-45, 15, 16], "shy", "clap"],
   8: ["dream", [35, 3, -10], [20, 18, 12], "wave", "cheer"],
 };
-window.setup = async (town, summer) => {
+async function locationShot(town, summer) {
   let seed = 12345 + town * 37;
   Math.random = () =>
     ((seed = Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -140,12 +142,12 @@ window.setup = async (town, summer) => {
   const lightAt = new T.Vector3(...peak).lerp(focus, 0.35);
   sun.target.position.copy(lightAt);
   sun.position.copy(lightAt).add(sunOffset(atmos));
-  window.resizeMovie = (w, h) => {
+  const resize = (w, h) => {
     renderer.setSize(w, h);
     look.setSize(w, h);
     camera.aspect = w / h;
   };
-  window.frame = (frame) => {
+  const render = (frame) => {
     const eye = camera.position;
     const distance = pose(frame);
     look.journey(distance > 0, distance);
@@ -164,6 +166,12 @@ window.setup = async (town, summer) => {
     const dt = 1 / 30,
       now = frame * dt;
     effects.update(dt, eye, now, camera.getWorldDirection(new T.Vector3()));
+    // The pier is inside the fog bank. Thin the foreground mist as we land.
+    if (town === 1 && summer) {
+      const opacity = 1 - 0.89 * T.MathUtils.smoothstep(frame, 90, 150);
+      for (const puff of effects.group.children)
+        if (puff.isSprite) puff.material.opacity *= opacity;
+    }
     sky.update(dt, eye, now);
     nature.update(dt);
     scenery.update(dt, eye, now);
@@ -181,5 +189,16 @@ window.setup = async (town, summer) => {
     }
     throw Error("Empty GPU readback at frame " + frame);
   };
-  return stats;
+  return { stats, resize, render };
+}
+
+window.setup = async (town, summer) => {
+  const pass = town === 1 ? await locationShot(town, false) : null;
+  const destination = await locationShot(town, summer);
+  window.resizeMovie = (w, h) => {
+    pass?.resize(w, h);
+    destination.resize(w, h);
+  };
+  window.frame = (f) => (pass && f < 90 ? pass : destination).render(f);
+  return pass ? [pass.stats, destination.stats] : destination.stats;
 };

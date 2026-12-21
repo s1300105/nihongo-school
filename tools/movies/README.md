@@ -1,6 +1,6 @@
-# 町3〜8の移動動画
+# N5の町3〜8とN4の町2〜8の移動動画
 
-町1→2の横・縦を見本に、河童が坂を登り、肩越しに町が広がり、驚いた顔に寄り、背中から引く4カットを作る。町2の元映像は Blender、今回の6町は Three.js。地図用のモジュールと配信中の区画を読み、手前に見晴らしの丘を組む。カメラの高さと照明は町と画角に合わせて調整する。歩き始める位置への切り替えは白いフェードでつなぐ。
+町1→2の横・縦を見本に、河童が坂を登り、肩越しに町が広がり、驚いた顔に寄り、背中から引く4カットを作る。N5の町2の元映像は Blender、残りは Three.js。地図用のモジュールと配信中の区画を読み、手前に見晴らしの丘を組む。カメラの高さと照明は町と画角に合わせて調整する。歩き始める位置への切り替えは白いフェードでつなぐ。
 
 ## 作り直し方
 
@@ -25,3 +25,18 @@ python3 tools/movies/finish.py "$work/frames" 3 4 5 6 7 8
 - finish.py は白から入り白に戻るフェードを加え、動画から先頭の静止画を作る。復号して301コマ、両端の白、途中の空白、容量、faststart を検査してから指定した町の横・縦を上書きする。中間の画像と音声は一時フォルダに残る。
 
 [町ごとの仕草と実測値](../../docs/町の移動の動画.md)
+
+## N4の夏の旅
+
+上の準備で `NODE_PATH`、`KAPPA_GLB`、`assets`、`work` を設定し、次を Bash で実行する。N5と中間ファイルを分ける。Chrome の OpenGL がソフトウェア描画になる場合は、Vulkan 対応の環境で `export MOVIE_VULKAN=1` を設定する（今回の RTX 3090 で使用）。
+
+```bash
+node tools/movies/flight.cjs "$work/n4-proof" proof --n4 2 3 4 5 6 7 8
+node tools/movies/flight.cjs "$work/n4" full --n4 2 3 4 5 6 7 8
+for pair in 2:2 3:6 4:3 5:4 6:5 7:7 8:8; do
+  python3 "$assets/travel/make_travel_audio.py" "$work/n4/${pair%:*}.wav" --town "${pair#*:}" --lufs -18 --tp -1
+done
+python3 tools/movies/finish.py --n4 "$work/n4" 2 3 4 5 6 7 8
+```
+
+各組の左はN4の到着町、右はN5の音源番号。濡れた石畳の屋敷町には雨音入りの曲、夏祭りには拍手と跳躍の音が合う曲を使う。各画角で同じ動きを計算し、187〜300コマ目の首の回転の最大値を出す。N4の出力先は `apps/web/public/movies/n4/`。N5用の `prepare.sh` には通さない。

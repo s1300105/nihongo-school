@@ -3,7 +3,7 @@ const v = (...xyz) => new T.Vector3(...xyz);
 const smooth = (x, a, b) => T.MathUtils.smoothstep(x, a, b);
 const tau = 2 * Math.PI;
 
-function path(group, kit, town) {
+function path(group, kit, town, summer) {
   function ground(x, z) {
     const side = smooth(Math.abs(x), 1.45, 7);
     return (
@@ -43,7 +43,9 @@ function path(group, kit, town) {
   );
   hill.receiveShadow = true;
   group.add(hill);
-  const kinds = ["cedar", "pine", "maple", town === 6 ? "maple" : "cherry"];
+  const kinds = summer
+    ? ["pine", "cedar", "pine", "pine"]
+    : ["cedar", "pine", "maple", town === 6 ? "maple" : "cherry"];
   const sets = new Map();
   for (let i = 0; i < 540; i++) {
     const x = (Math.random() - 0.5) * 42,
@@ -55,7 +57,10 @@ function path(group, kit, town) {
     )
       continue;
     const id = kinds[Math.floor(Math.random() ** 1.7 * 4)] + "__" + (i % 3);
-    const tree = kit.getObjectByName(id) || kit.getObjectByName("cedar__0");
+    const tree =
+      kit.getObjectByName(id) ||
+      kit.getObjectByName("cedar__0") ||
+      kit.getObjectByName("pine__0");
     const size = 0.72 + Math.random() * 0.83;
     tree.traverse((part) => {
       if (!part.isMesh) return;
@@ -82,11 +87,11 @@ function path(group, kit, town) {
   return ground;
 }
 
-function accents(group, town) {
+function accents(group, town, summer) {
   const flecks = [];
-  const glow = town === 5 || town === 7;
+  const glow = summer ? town >= 6 : town === 5 || town === 7;
   const mat = new T.MeshStandardMaterial({
-    color: glow ? 0xffd986 : town === 4 ? 0xc2dc76 : 0xffc5dc,
+    color: glow ? 0xffd986 : summer || town === 4 ? 0xc2dc76 : 0xffc5dc,
     emissive: glow ? 0xffb342 : 0x100808,
     emissiveIntensity: glow ? 2 : 1,
     side: T.DoubleSide,
@@ -119,7 +124,7 @@ function accents(group, town) {
   return (f) => {
     const t = f / 30;
     for (const [m, x, y, z] of flecks) {
-      m.visible = town !== 6;
+      m.visible = summer || town !== 6;
       m.position.set(
         x + 0.65 * t - 3,
         y + 0.3 * Math.sin(t * 2 + x) - (glow ? 0 : 0.49 * t),
@@ -151,6 +156,7 @@ export function stage(
   town,
   gesture,
   farewell,
+  summer,
 ) {
   const group = new T.Group();
   scene.add(group);
@@ -160,8 +166,8 @@ export function stage(
   group.updateMatrixWorld();
   const far = group.worldToLocal(v(...aim));
   kit.updateMatrixWorld(true);
-  const height = path(group, kit, town),
-    wind = accents(group, town);
+  const height = path(group, kit, town, summer),
+    wind = accents(group, town, summer);
   const hero = actor.scene;
   const pivot = new T.Group();
   group.add(pivot);
@@ -190,6 +196,7 @@ export function stage(
   const basePaws = paws.map((paw) => paw.position.clone());
   // Different glances on the approach: shrine, breeze, lights, rain, steam, summit.
   const [yaw, pitch, tilt] = {
+    2: [0.21, 0.16, -0.11],
     3: [-0.32, 0.13, 0.04],
     4: [0.27, -0.17, -0.13],
     5: [-0.19, -0.23, 0.12],
@@ -289,12 +296,15 @@ export function stage(
   });
 
   // Stop a render if a pose snaps between consecutive frames.
+  let maxTurn = 0;
   for (let f = 1; f < turns.length; f++) {
     const degrees = T.MathUtils.radToDeg(turns[f - 1].angleTo(turns[f]));
+    if (f >= 187) maxTurn = Math.max(maxTurn, degrees);
     if (!Number.isFinite(degrees) || degrees > 5)
       throw Error(`Head turn at town ${town}, frame ${f}: ${degrees} degrees`);
   }
 
+  console.info(`Town ${town} head turn (187-300): ${maxTurn.toFixed(2)} deg`);
   return (f) => {
     const tall = camera.aspect < 1;
     const z =

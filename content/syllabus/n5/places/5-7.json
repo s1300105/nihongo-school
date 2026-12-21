@@ -61,7 +61,9 @@
     ["短く話します。", "I'll keep it short."],
     ["たぬきさんは安く売ります。", "Tanuki sells things cheap."],
     ["問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],
-    ["わかりました。雪ですね！", "I've got it. It's snow, right?"]
+    ["わかりました。雪ですね！", "I've got it. It's snow, right?"],
+    ["その質問にもう一度答えます。", "I'll answer that question again."],
+    ["日本語のテストは何時からですか。", "What time does the Japanese test start?"]
   ],
   "dialogue": [
     ["chochin", "問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],
@@ -89,11 +91,11 @@
     ["I'll write it small.", "[大きく]書きます。", "小さく", "小さい", "The teacher wrote “small”, so it is 小さく; 大きく means big. Before a verb, 小さい becomes 小さく."]
   ],
   "essay": [
-    {"title": "Kappa's test", "lines": [
+    {"title": "Kappa understood only three of five", "lines": [
       ["今日、テストがありました。", "Today there was a test."],
       ["問題は五つでした。", "There were five questions."],
       ["三つはわかりました。", "I understood three."],
-      ["二つは[わかりました]。", "わかりませんでした", "わかります", "I didn't understand two.", "Kappa understood three of the five, so the other two he didn't: わかりませんでした."]
+      ["二つは[わかりました]。", "わかりませんでした", "わかります", "I didn't understand two.", "The title says Kappa understood only three of the five, so the other two he didn't: わかりませんでした."]
     ]},
     {"title": "The riddle was easy", "lines": [
       ["提灯さんの問題を読みました。", "I read Chochin's riddle."],

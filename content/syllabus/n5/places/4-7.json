@@ -65,7 +65,10 @@
     ["そのページのコピーが欲しいです。", "I want a copy of that page."],
     ["新聞を買いに行きました。", "I went to buy a newspaper."],
     ["明日、図書館に雑誌を読みに行きませんか。", "Would you like to go to the library tomorrow to read magazines?"],
-    ["何を習いに来ましたか。", "What did you come to learn?"]
+    ["何を習いに来ましたか。", "What did you come to learn?"],
+    ["先生の辞書を使いますか。", "Will you use the teacher's dictionary?"],
+    ["ボールペンで紙に番号を書きました。", "I wrote the number on a sheet of paper with a ballpoint pen."],
+    ["この文章をノートに書きましょう。", "Let's write this passage in our notebooks."]
   ],
   "dialogue": [
     ["kitsune", "こんにちは。今日の勉強は漢字です。", "Hello. Today's lesson is kanji."],
@@ -93,10 +96,10 @@
     ["I go to the library to read books.", "図書館に本を[買い]に行きます。", "読み", "書き", "The teacher wrote “read”, so it is 読み; 買い means buy."]
   ],
   "essay": [
-    {"title": "Saturday at the library", "lines": [
+    {"title": "Reading a book and a magazine", "lines": [
       ["土曜日、町の図書館に行きました。", "On Saturday I went to the library in the town."],
       ["図書館で日本語の本を読みました。", "I read a Japanese book at the library."],
-      ["雑誌も[買いました]。", "読みました", "書きました", "I read a magazine too.", "At a library you read things, and も (too) goes with the line before, so it is 読みました."],
+      ["雑誌も[買いました]。", "読みました", "書きました", "I read a magazine too.", "The title says you read a book and a magazine, and も (too) goes with 読みました in the line before, so it is 読みました."],
       ["五時に村に帰りました。", "I went back to the village at 5:00."]
     ]},
     {"title": "Kitsune teaches, I learn", "lines": [

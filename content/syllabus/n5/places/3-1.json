@@ -62,7 +62,7 @@
     ["町には行きません。村に帰ります。", "I'm not going to the town. I'm going back to the village.", ["町へは行きません。村へ帰ります。"]],
     ["友達はコーヒーを飲みません。", "My friend doesn't drink coffee."],
     ["私は肉を食べません。", "I don't eat meat."],
-    ["たぬきさんは魚を売りません。", "Tanuki doesn't sell fish."],
+    ["たぬきさんはこの財布を売りません。", "Tanuki won't sell this wallet."],
     ["きつねさんは辛いカレーを食べません。", "Kitsune doesn't eat spicy curry."],
     ["かっぱさんはお菓子を買いません。", "Kappa isn't buying sweets."]
   ],

@@ -47,7 +47,8 @@
     ["あの店の入口は小さいです。", "That shop over there has a small entrance."],
     ["ここの食べ物はおいしいです。", "The food here is delicious."],
     ["そこのお菓子は安いですか。", "Are the sweets there cheap?"],
-    ["これはどこのパンですか。", "Where is this bread from?"]
+    ["これはどこのパンですか。", "Where is this bread from?"],
+    ["あの店のトイレはどこですか。", "Where's the restroom in that shop over there?"]
   ],
   "dialogue": [
     ["you", "すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],

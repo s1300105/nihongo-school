@@ -31,7 +31,8 @@
     ["あなたも学生ですか。", "Are you a student too?"],
     ["私は日本語の学生です。", "I'm a student of Japanese."],
     ["あなたの先生は誰ですか。", "Who is your teacher?", ["先生は誰ですか。"]],
-    ["何語の先生ですか。", "What language do you teach?"]
+    ["何語の先生ですか。", "What language do you teach?"],
+    ["あなたも英語の先生ですか。", "Are you an English teacher too?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。英語の先生ですか。", "Hello. Are you an English teacher?"],

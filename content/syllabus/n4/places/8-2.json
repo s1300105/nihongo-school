@@ -15,6 +15,10 @@
     "G146": {
       "explain": "Plain form + はずです: “should be; is expected to …”. You say what you expect from what you know: 湖は、この道の向こうにあるはずです “The lake should be beyond this road”. With a noun use の: 獏さんのはずです; with a な-adjective use な: 静かなはずです.",
       "examples": [["湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."], ["獏さんはもう着いたはずです。", "Baku should have arrived already."]]
+    },
+    "G171": {
+      "explain": "Noun + ばかり: “nothing but; only”. 夢ばかり食べます “eats nothing but dreams”. Verb (て-form) + ばかりいます: “do nothing but …”: 食べてばかりいます. It often sounds like a complaint.",
+      "examples": [["獏さんは、夢ばかり食べます。", "Baku eats nothing but dreams."], ["かっぱさんは、食べてばかりいます。", "Kappa does nothing but eat."]]
     }
   },
   "sentences": [
@@ -55,7 +59,11 @@
     ["あんな人になりたいです。", "I want to be a person like that."],
     ["ああ書いてありますが、湖は遠いです。", "It says that, but the lake is far."],
     ["この町の経済は、お茶の生産で動いています。", "This town's economy runs on tea production."],
-    ["新しい産業が、町を元気にしました。", "A new industry livened up the town."]
+    ["新しい産業が、町を元気にしました。", "A new industry livened up the town."],
+    ["獏さんは、夢ばかり食べます。", "Baku eats nothing but dreams."],
+    ["かっぱさんは、食べてばかりいます。", "Kappa does nothing but eat."],
+    ["この道は、坂ばかりです。", "This road is nothing but slopes."],
+    ["湖のそばは、木ばかりです。", "There's nothing but trees by the lake."]
   ],
   "dialogue": [
     ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. It's written like this on the stone: “Two kilometers to the lake.”"],

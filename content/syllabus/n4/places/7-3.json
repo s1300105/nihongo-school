@@ -9,6 +9,10 @@
     "G164": {
       "explain": "Verb (て-form) + すみません: “sorry for (doing) …”. It says what you are sorry about: 遅れてすみません “Sorry I'm late”, 待たせてすみません “Sorry to keep you waiting”. Put no 、 between the て-form and すみません.",
       "examples": [["待たせてすみません。", "Sorry to keep you waiting."], ["予約を間違えてすみません。", "I'm sorry I got the reservations wrong."]]
+    },
+    "G174": {
+      "explain": "Plain form + らしいです: “apparently; I hear”. You pass on what you heard or guess from what you see: 部屋が足りないらしいです “Apparently there aren't enough rooms”. With a noun, put らしい straight after it: 失敗らしいです.",
+      "examples": [["部屋が足りないらしいです。", "Apparently there aren't enough rooms."], ["予約を間違えたらしいです。", "Apparently the reservations got mixed up."]]
     }
   },
   "sentences": [
@@ -41,7 +45,11 @@
     ["じゃまをしてすみませんでした。", "I'm sorry I got in the way."],
     ["この部屋は、四人の家族に適当です。", "This room is right for a family of four."],
     ["猫又さんの失敗は、小さい失敗です。", "Nekomata's mistake is a small one."],
-    ["謝る猫又さんに、かっぱさんは笑いました。", "Kappa smiled at Nekomata, who was apologizing."]
+    ["謝る猫又さんに、かっぱさんは笑いました。", "Kappa smiled at Nekomata, who was apologizing."],
+    ["部屋が足りないらしいです。", "Apparently there aren't enough rooms."],
+    ["予約を間違えたらしいです。", "Apparently the reservations got mixed up."],
+    ["今夜は客が多いらしいです。", "I hear there are a lot of guests tonight."],
+    ["猫又さんの失敗らしいです。", "Apparently it's Nekomata's mistake."]
   ],
   "dialogue": [
     ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],

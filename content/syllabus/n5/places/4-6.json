@@ -19,7 +19,7 @@
   },
   "sentences": [
     ["海は遠いですか。", "Is the sea far?"],
-    ["海まで電車で一時間かかります。", "It takes an hour by train to the sea."],
+    ["海まで電車で一時間かかります。", "It takes an hour to get to the sea by train."],
     ["海は大きいですね。", "The sea is big, isn't it?"],
     ["村に海はありません。", "There's no sea in the village."],
     ["ここから海までは遠いです。", "It's far from here to the sea."],
@@ -67,7 +67,7 @@
   ],
   "questions": [
     ["What is that over there?", "The sea", "A park", "A station"],
-    ["How long does it take to the sea by train?", "An hour", "30 minutes", "Three hours"],
+    ["How long does it take to get to the sea by train?", "An hour", "30 minutes", "Three hours"],
     ["What does Kappa want?", "A new camera", "A new wallet", "Some green tea"]
   ],
   "homework": [
@@ -85,7 +85,7 @@
   "essay": [
     {"title": "I want to go to the sea", "lines": [
       ["あそこに海があります。", "There's the sea over there."],
-      ["海まで電車で一時間かかります。", "It takes an hour by train to the sea."],
+      ["海まで電車で一時間かかります。", "It takes an hour to get to the sea by train."],
       ["来週、海に[行きました]。", "行きたいです", "行きませんでした", "I want to go to the sea next week.", "The title says Kappa wants to go, and 来週 is next week, so it is 行きたいです."],
       ["海の写真を撮りたいです。", "I want to take photos of the sea."]
     ]},

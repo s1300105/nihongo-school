@@ -56,7 +56,7 @@
   ],
   "dialogue": [
     ["nekomata", "お茶を召し上がりますか。", "Would you like some tea?"],
-    ["clerk", "ありがとうございます。いただきます。", "Thank you. I'll have some."],
+    ["guest", "ありがとうございます。いただきます。", "Thank you. I'll have some."],
     ["kid", "猫又さん、どうして客には、丁寧に話すの？", "Nekomata, why do you talk so politely to the guests?"],
     ["nekomata", "はなちゃん、客との会話は、丁寧にするんだよ。", "Hana, in conversations with guests, you speak politely."],
     ["you", "猫又さんは、客にも子どもにも優しいですね。", "Nekomata, you're kind to guests and children alike."],

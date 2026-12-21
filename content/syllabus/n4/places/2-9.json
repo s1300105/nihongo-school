@@ -66,7 +66,7 @@
   "homework": [
     ["どこで鳥を見た[を]教えてください。", "か", "が", "Please tell me where you saw the bird.", "A question inside a sentence ends with か: どこで見たか."],
     ["何が[あります]か、説明してください。", "あった", "あったを", "Please explain what happened.", "Inside the sentence, the question takes the plain form: 何があったか."],
-    ["みんなで[笑いに]ました。", "笑い", "笑って", "We all laughed.", "The ます form is the stem + ます: 笑います, 笑いました."],
+    ["みんなで[笑いに]ました。", "笑い", "笑った", "We all laughed.", "The ます form is the stem + ます: 笑います, 笑いました."],
     ["夕方の海は気持ち[を]いいです。", "が", "に", "The sea in the evening feels nice.", "気持ちがいい is a set phrase: it takes が."]
   ],
   "translate": [

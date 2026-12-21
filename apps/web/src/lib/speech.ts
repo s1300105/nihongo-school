@@ -157,11 +157,11 @@ export function speechLines(
   const reading = new Map<string, string>();
   for (const p of places) for (const w of p.words) if (w.reading && w.reading !== w.label) reading.set(speechText(w.label), w.reading);
   const out = new Map<string, SpeechLine>();
-  const add = (raw: string, voice: Voice = "nanami") => {
+  const add = (raw: string, voice: Voice = "nanami", say?: string) => {
     const text = speechText(raw);
     if (!text) return;
     const key = `${voice}|${text}`;
-    if (!out.has(key)) out.set(key, { text, voice, say: LINE_SAY[text] ?? reading.get(text) ?? PARTICLE_SAY[text] ?? text });
+    if (!out.has(key)) out.set(key, { text, voice, say: say ?? LINE_SAY[text] ?? reading.get(text) ?? PARTICLE_SAY[text] ?? text });
   };
   for (const p of places) {
     for (const w of p.words) {
@@ -175,7 +175,10 @@ export function speechLines(
     }
     for (const s of p.sentences) {
       add(s.ja);
-      for (const t of s.tiles) add(t);
+      for (const t of s.tiles) {
+        const { text, say } = tileSpeech(t, s.ja);
+        add(text, "nanami", say);
+      }
     }
     for (const k of p.kana ?? []) {
       if (!k.rule) add(k.label); // a kana letter said on its own
@@ -203,6 +206,27 @@ export function speechLines(
  * 店（みせ） and 店（てん） are two recordings. The voice reads the reading.
  */
 export const wordSpeechText = (label: string, reading?: string) => (reading && reading !== label ? `${label}・${reading}` : label);
+
+/**
+ * Sentence tiles written alike but read by their sentence (review, 2026-12-22): 空いて is すいて for a stomach or a
+ * train and あいて for a seat or a room; 開きます is ひらきます for a festival or a party and あきます for a shop or a
+ * door; 一日 after a month is ついたち. Such a tile is said by its own recording, named like a word card's
+ * (wordSpeechText), so the two readings never share one. Other tiles are said by their writing.
+ */
+const TILE_READINGS: Record<string, (sentence: string, at: number) => string> = {
+  空いて: (s) => (/おなか|お腹|電車|バス/.test(s) ? "すいて" : "あいて"),
+  開きます: (s) => (/祭り|の会|会を|パーティー/.test(s) ? "ひらきます" : "あきます"),
+  開きました: (s) => (/祭り|の会|会を|パーティー/.test(s) ? "ひらきました" : "あきました"),
+  一日: (s, at) => (at > 0 && s[at - 1] === "月" ? "ついたち" : "いちにち"),
+};
+
+/** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
+export function tileSpeech(tile: string, sentence: string): { text: string; say: string } {
+  const read = TILE_READINGS[tile.trim()];
+  if (!read) return { text: tile, say: tile };
+  const say = read(sentence, sentence.indexOf(tile.trim()));
+  return { text: wordSpeechText(tile.trim(), say), say };
+}
 
 /** One recording per word (writing + reading), for word cards and the dictionary. */
 export function wordLines(words: readonly { label: string; reading?: string }[]): SpeechLine[] {

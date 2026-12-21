@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -5,7 +6,7 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { GATE_BETWEEN } from "./gate";
-import { buildGate, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
+import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
 
 // Every N5 place, built as the database stores it.
 let all: PlaceData[] = [];
@@ -95,5 +96,11 @@ describe("gradeGate", () => {
     });
     expect(gradeGate(built.keys, right).filter((f) => f === true)).toHaveLength(GATE_TOTAL);
     expect(gradeGate(built.keys, []).filter((f) => f === true)).toHaveLength(0);
+  });
+});
+
+describe("the gate's still", () => {
+  it.each(Object.entries(GATE_BACKGROUND))("has the %s gate's picture", (_, path) => {
+    expect(existsSync(new URL(`../../../public${path}`, import.meta.url))).toBe(true);
   });
 });

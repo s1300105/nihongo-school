@@ -32,7 +32,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/admin/content" className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
+        <Link href={place.rank === "n5" ? "/admin/content" : `/admin/content?rank=${place.rank}`} className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
           <ArrowLeft className="size-4" aria-hidden /> 教材の一覧
         </Link>
         <Link href="/admin/content/issues" className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
@@ -41,7 +41,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
       </div>
       <div>
         <p className="text-xs font-extrabold tracking-wider text-[#b83b66]">
-          町{town.number} {town.name_ja}・場所 {place.number}
+          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}・場所 {place.number}
         </p>
         <h2 className="text-2xl font-black">
           {place.scene_ja} <span className="text-base font-bold text-stone-400">{place.scene_en}</span>

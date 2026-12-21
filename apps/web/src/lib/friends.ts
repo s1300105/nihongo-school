@@ -1,4 +1,4 @@
-import { N5_TOWNS } from "@/lib/journey";
+import { N4_TOWNS, N5_TOWNS } from "@/lib/journey";
 
 /** The friends of the journey, in the friends' book (docs/ゲームと学び方.md, 仲間帳): the regular five now, the town
  * guests from N4 on (docs/世界観.md). What each is like comes from docs/世界観.md. */
@@ -15,8 +15,8 @@ export const FRIENDS: readonly Friend[] = [
 
 /**
  * The town guests of N4, the summer coast (docs/世界観.md, 4.5 節): one in each town, its main character, who joins
- * the friends' book once the town is done. N4's towns are not built yet, so they wait as shadows with only where
- * they are; `color` is the guest's colour, taken from its town (a shadow's tint). Their characters come later.
+ * the friends' book once the student has talked with it or finished a place in its town (metGuests). Until then it
+ * waits as a shadow with only where it is; `color` is the guest's colour, taken from its town (a shadow's tint).
  */
 export type Guest = { id: string; name: string; ja: string; role: string; town: number; home: string; color: string };
 export const N4_GUESTS: readonly Guest[] = [
@@ -48,6 +48,23 @@ export function metFriends(p: {
   for (const t of p.talks) meet(t.from, t.town);
   for (const n of p.doneTowns) {
     const host = N5_TOWNS.find((t) => t.number === n)?.host;
+    if (host) meet(host, n);
+  }
+  return met;
+}
+
+/** The N4 guests the student has met, and in which N4 town: once they have talked (a call or a meeting on the road)
+ * or the student has finished a place in the guest's town. */
+export function metGuests(p: { talks: { from: string; town: number }[]; doneTowns: number[] }): Map<string, number> {
+  const met = new Map<string, number>();
+  const meet = (id: string, town: number) => {
+    if (!N4_GUESTS.some((g) => g.id === id)) return;
+    const was = met.get(id);
+    if (was === undefined || town < was) met.set(id, town);
+  };
+  for (const t of p.talks) meet(t.from, t.town);
+  for (const n of p.doneTowns) {
+    const host = N4_TOWNS.find((t) => t.number === n)?.host;
     if (host) meet(host, n);
   }
   return met;

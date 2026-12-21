@@ -4,23 +4,35 @@ import { useState } from "react";
 import { Tile } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { Friend, Guest } from "@/lib/friends";
-import { CHARACTERS } from "@/lib/mascot";
+import { CHARACTERS, type CharacterId } from "@/lib/mascot";
 
 type Shown = Friend & { met: string | null; hint: string };
+type ShownGuest = Guest & { met: string | null };
 
 /**
  * The friends' book, a page for each region: the chosen friend moves (one at a time on the screen), the others stand
- * as small pictures. A friend not met yet is a shadow, with only where to meet them. N4's guests are all still
- * ahead (their towns are not built): round shadows in their town's colour.
+ * as small pictures. A friend not met yet is a shadow, with only where to meet them. N4's guests not met yet are
+ * round shadows in their town's colour.
  */
-export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests?: readonly Guest[] }) {
+export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests?: readonly ShownGuest[] }) {
   const [at, setAt] = useState(() => Math.max(0, friends.findIndex((f) => f.met)));
   const [guestAt, setGuestAt] = useState<number | null>(null);
   const f = friends[at];
   const g = guestAt === null ? null : guests[guestAt];
   return (
     <div className="space-y-4">
-      {g ? (
+      {g?.met ? (
+        <Tile className="flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-left">
+          <Mascot key={g.id} character={g.id as CharacterId} action="wave" once size={150} />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-extrabold tracking-wider text-[#2f8fc4] uppercase">{g.role}</p>
+            <h2 className="text-2xl font-black">
+              {g.name} <span lang="ja" className="jp text-lg font-bold text-stone-400">{g.ja}</span>
+            </h2>
+            <p className="mt-2 text-sm font-bold text-stone-400">Met in {g.met}</p>
+          </div>
+        </Tile>
+      ) : g ? (
         <Tile className="flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-left">
           <GuestShadow color={g.color} size={150} />
           <div className="min-w-0 flex-1">
@@ -88,11 +100,16 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
                   type="button"
                   onClick={() => setGuestAt(i)}
                   aria-pressed={guestAt === i}
-                  aria-label={`Not met yet (${x.home})`}
+                  aria-label={x.met ? x.name : `Not met yet (${x.home})`}
                   className={`flex w-full flex-col items-center gap-1 rounded-2xl border-2 p-2 transition ${guestAt === i ? "border-[#2f8fc4] bg-[#2f8fc4]/10" : "border-stone-200 bg-white hover:bg-stone-50"}`}
                 >
-                  <GuestShadow color={x.color} size={56} />
-                  <span className="text-xs font-black text-stone-400">Town {x.town}</span>
+                  {x.met ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- small stills
+                    <img src={CHARACTERS[x.id as CharacterId].still} alt="" width={56} height={56} className="size-14 object-contain object-bottom" />
+                  ) : (
+                    <GuestShadow color={x.color} size={56} />
+                  )}
+                  <span className={`text-xs font-black ${x.met ? "text-stone-700" : "text-stone-400"}`}>{x.met ? x.name : `Town ${x.town}`}</span>
                 </button>
               </li>
             ))}

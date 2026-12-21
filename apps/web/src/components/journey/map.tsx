@@ -1026,7 +1026,11 @@ export function JourneyMap({
             const w = box.clientWidth;
             const h = box.clientHeight;
             const x = THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
-            const y = THREE.MathUtils.clamp(q.y, h * 0.09 + 120, h * 0.62);
+            // (a bubble's bottom: low enough that the whole bubble is under the talk's buttons, top right at 9vh + 12px,
+            // 40px tall, however many lines it has; review of N4's town 7)
+            const tall = (el.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
+            const below = h * 0.09 + 12 + 40 + 8 + tall;
+            const y = THREE.MathUtils.clamp(q.y, Math.max(h * 0.09 + 120, below), Math.max(h * 0.62, below));
             el.style.visibility = talkOn && !q.behind ? "visible" : "hidden";
             el.style.transform = `translate(${x}px, ${y}px)`;
           };

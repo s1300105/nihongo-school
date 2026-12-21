@@ -214,6 +214,8 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
               onClick={() => speak(l.ja, false, voiceOfSpeaker(l.name))}
               className={`max-w-[80%] cursor-pointer rounded-3xl px-4 py-2.5 text-left shadow-[0_6px_16px_-10px_rgba(28,25,23,0.25)] transition hover:-translate-y-px ${l.side === "a" ? "rounded-br-lg bg-[#e6eddc] ring-1 ring-[#3f5a3a]/15" : "rounded-bl-lg bg-white ring-1 ring-stone-900/[0.06]"}`}
             >
+              {/* who speaks, in full: two speakers can share the first letters (Kappa, Kasa; review of N4's town 2) */}
+              <span className="block truncate text-xs font-extrabold tracking-wide text-stone-400 uppercase">{l.name}</span>
               <span className="flex items-start gap-2">
                 <Glossed text={l.ja} className="jp block text-[17px]" />
                 <button type="button" onClick={(e) => (e.stopPropagation(), speak(l.ja, false, voiceOfSpeaker(l.name)))} aria-label="Listen" className="mt-1 shrink-0 text-stone-400 hover:text-sky-600">

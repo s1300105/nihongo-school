@@ -6,6 +6,8 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
+import { PARTICLES, STRICT_SWAPS } from "./kit";
+import { buildReview } from "./review";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
 
 // Every place of N5 and of N4, built as the database stores it.
@@ -69,8 +71,31 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
     for (const c of g.tested.flat()) expect(taught.has(c)).toBe(true);
   });
 
+  it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く)", () => {
+    const clash = (a: string, b: string) => (STRICT_SWAPS[a] ?? []).includes(b) || (STRICT_SWAPS[b] ?? []).includes(a);
+    for (let seed = 1; seed <= 60; seed++)
+      for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
+        if (x.kind === "fill" && PARTICLES.has(x.options[x.answer])) for (const o of x.options) expect(clash(x.options[x.answer], o), `${seed}: ${x.before}＿${x.after} ${o}`).toBe(false);
+        if (x.kind === "spot") expect(clash(x.right, x.parts[x.wrong].text), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
+      }
+  }, 120000);
+
   it("has the tengu say only what has been taught by the gate", () => {
     expect(problems[rank]).toEqual([]);
+  });
+});
+
+describe("the memory review after a failed test at N4's gate", () => {
+  it("reads N4's sentences with N5 known, and grades only N4's items", () => {
+    const own = (ps: PlaceData[]) => new Set(ps.flatMap((p) => [...p.content.words, ...p.content.grammar, ...(p.content.kana ?? [])].map((i) => i.code)));
+    const n4 = own(byRank.n4);
+    const n5 = own(byRank.n5);
+    const missed = new Set([...n4].slice(0, 7));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const r = buildReview({ places: byRank.n4, met: new Set(n4), known: n5, memory: new Map(), now: new Date(), seed, gated: false, first: missed });
+      expect(r.exercises.length).toBeGreaterThan(0);
+      for (const c of r.tested.flat()) expect(n4.has(c)).toBe(true);
+    }
   });
 });
 

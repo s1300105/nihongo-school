@@ -102,6 +102,7 @@ export function buildGate(input: GateInput): BuiltGate {
     sentences,
     gated: false,
     koreKnown: sentences.some((s) => s.ja.startsWith("これは")),
+    strict: true,
   });
   // Where each item is first taught (its town).
   const wordTown = new Map<string, number>();

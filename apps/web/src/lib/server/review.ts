@@ -55,6 +55,16 @@ export async function loadMemoryState(s: Session) {
   return { rank, met, places, memory, seenMap };
 }
 
+const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
+/** The items of the ranks below one (at N4: every N5 word, grammar point and kana), taken as known for reading the
+ * rank's sentences, also for a student who started above N5. */
+async function belowRank(s: Session, rank: string): Promise<Set<string>> {
+  const below = RANK_ORDER.slice(0, Math.max(0, RANK_ORDER.indexOf(rank)));
+  if (!below.length) return new Set();
+  const { data } = await s.supabase.from("syllabus_items").select("code").in("rank", below).range(0, 9999);
+  return new Set((data ?? []).map((x) => x.code as string));
+}
+
 /** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are
  * being learned). Null when the student has met nothing reviewable. */
 export async function reviewDue(s: Session): Promise<{ due: number; reviewable: number; homework: boolean } | null> {
@@ -81,8 +91,8 @@ export async function loadReview(s: Session, seed: number) {
   const st = await loadMemoryState(s);
   if (!st) return null;
   const { gated, known } = isGated(st);
-  const first = await missedAtGate(s, st.rank);
-  const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated, first });
+  const [first, below] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank)]);
+  const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap);
   const gate: ScriptGateData | null = gated
     ? {

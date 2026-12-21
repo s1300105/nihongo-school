@@ -65,6 +65,10 @@ describe("regionStates with the region walked", () => {
   it("past the Spring Gate, N4 is the region you are in even while N5's towns are still walked", () => {
     expect(regionStates(["n5"], "n5")).toEqual(["done", "current", "locked", "locked", "locked"]);
   });
+  it("past the Summer Gate, N3 is the region you are in, also for a student who started at N4", () => {
+    expect(regionStates(["n5", "n4"], "n4")).toEqual(["done", "done", "current", "locked", "locked"]);
+    expect(regionStates(["n4"], "n4")).toEqual(["done", "done", "current", "locked", "locked"]);
+  });
 });
 
 describe("walkingRank", () => {

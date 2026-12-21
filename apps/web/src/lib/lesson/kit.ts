@@ -11,6 +11,15 @@ import { plain } from "./tiles";
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
 export const PARTICLES = new Set(["は", "が", "を", "に", "へ", "で", "と", "も", "の", "から", "まで", "や"]);
 export const SWAPS: Record<string, string[]> = { は: ["が", "も"], が: ["は", "も"], も: ["は", "が", "を"], を: ["は", "も"], に: ["へ"], へ: ["に"], と: ["や"], や: ["と"] };
+/** In a test (the tengu's gate), also particles that often both fit, by the verb (ここに・ここで並ぶ, 高い所に・高い所まで
+ * 行く, review of #371): never one against the other, as a test cannot explain the difference. */
+export const STRICT_SWAPS: Record<string, string[]> = {
+  ...SWAPS,
+  に: ["へ", "で", "まで"],
+  へ: ["に", "まで"],
+  で: ["に"],
+  まで: ["に", "へ"],
+};
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
 const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
 export const overlaps = (a: string, b: string) => {
@@ -139,11 +148,14 @@ export type KitContext = {
   gated: boolean;
   /** これは…です can be read: true-or-false statements about pictures. */
   koreKnown: boolean;
+  /** A test: particles that often both fit are never offered against each other (STRICT_SWAPS). */
+  strict?: boolean;
 };
 
 export type Kit = ReturnType<typeof makeKit>;
 
 export function makeKit(ctx: KitContext) {
+  const swaps = ctx.strict ? STRICT_SWAPS : SWAPS;
   const { rand, gated } = ctx;
   // While new words come one by one, only the words met so far (set with `only`).
   let have: Set<string> | null = null;
@@ -337,7 +349,7 @@ export function makeKit(ctx: KitContext) {
     const meant = ctx.wordByCode.get(labels.get(spot.tile) ?? "")?.meaning ?? "";
     const pool =
       want === "particle"
-        ? [...ctx.particles].filter((x) => !(SWAPS[spot.tile] ?? []).includes(x))
+        ? [...ctx.particles].filter((x) => !(swaps[spot.tile] ?? []).includes(x) && !(swaps[x] ?? []).includes(spot.tile))
         : knownNow()
             .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && !overlaps(k.meaning, meant))
             .map((k) => k.label)
@@ -378,7 +390,7 @@ export function makeKit(ctx: KitContext) {
     const before = s.ja.slice(0, spot.at);
     const after = s.ja.slice(spot.at + spot.tile.length);
     const wrongs = [...ctx.particles].filter(
-      (x) => x !== spot.tile && !(SWAPS[spot.tile] ?? []).includes(x) && !(SWAPS[x] ?? []).includes(spot.tile) && !stillRight(s, before, after, x),
+      (x) => x !== spot.tile && !(swaps[spot.tile] ?? []).includes(x) && !(swaps[x] ?? []).includes(spot.tile) && !stillRight(s, before, after, x),
     );
     if (!wrongs.length) return null;
     const wrong = wrongs[Math.floor(rand() * wrongs.length)];

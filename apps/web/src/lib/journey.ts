@@ -51,7 +51,7 @@ export const TOWNS: Record<BuiltRank, JourneyTown[]> = { n5: N5_TOWNS, n4: N4_TO
 export type JourneyGate = { name: string; at: [number, number]; built: boolean };
 export const GATES: Record<BuiltRank, JourneyGate> = {
   n5: { name: "Spring Gate", at: [935, 80], built: true },
-  n4: { name: "Summer Gate", at: [935, 80], built: false },
+  n4: { name: "Summer Gate", at: [935, 80], built: true },
 };
 export const N5_GATE = GATES.n5;
 

@@ -7,7 +7,7 @@ import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
-import { gateState, isGateRank } from "./gate";
+import { GATE_RANKS, gateState, isGateRank } from "./gate";
 
 /** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
  * to ask first. Else nothing. */
@@ -27,7 +27,8 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 }
 
 /**
- * What the memory review works from: the rank where the student has met the most (as for speed review), that
+ * What the memory review works from: the rank where the student has met the most (as for speed review), or the rank
+ * whose gate waits for a review, that
  * rank's place content, the items met there (in lessons or reviews) and their memory.
  */
 export async function loadMemoryState(s: Session) {
@@ -37,7 +38,10 @@ export async function loadMemoryState(s: Session) {
   ]);
   const byRank = new Map<string, Set<string>>();
   for (const x of [...(seen ?? []), ...(rows ?? [])]) byRank.set(x.rank, new Set([...(byRank.get(x.rank) ?? []), x.code]));
-  const best = [...byRank.entries()].sort((a, b) => b[1].size - a[1].size)[0];
+  // A gate waiting for a review after a failed test (it opens again once one of its rank is done) takes the review
+  // to its rank, even when another rank has more met (a student at the Summer Gate has met more of N5 than of N4).
+  const waiting = (await Promise.all(GATE_RANKS.filter((r) => byRank.has(r)).map(async (r) => ((await gateState(s, r)) === "review" ? r : null)))).find(Boolean);
+  const best = waiting ? ([waiting, byRank.get(waiting)!] as const) : [...byRank.entries()].sort((a, b) => b[1].size - a[1].size)[0];
   if (!best) return null;
   const [rank, met] = best;
   const { data: content } = await s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank)").eq("syllabus_places.rank", rank);

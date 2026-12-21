@@ -51,6 +51,25 @@ export const GATE_LINES = {
       ["もう一度勉強して、また来て。", "Study some more, and come again."],
     ],
   },
+  // At N4's Summer Gate (on the Dream Pass): old-fashioned and stiff, plain to the student (docs/世界観.md, 4.5 節).
+  // Stand-in lines, to be replaced by nihongo-content's (docs/計画.md, content-10). N5 and N4's words and forms only.
+  n4: {
+    before: [
+      ["よく来た。夏は楽しかったか。", "You made it. Did you enjoy the summer?"],
+      ["この門の先は、秋の古い都だ。", "Past this gate is the old capital, in autumn."],
+      ["先へ進みたいなら、テストを受けなさい。", "If you want to go on, take this test."],
+    ],
+    pass: [
+      ["よくやった。", "Well done."],
+      ["秋の都へ進んでもよい。", "You may go on to the autumn capital."],
+    ],
+    grammar: [["言葉は、ここまでだ。次は文法だ。", "That's all for words. Next, grammar."]],
+    reading: [["最後は、読む、聞くだ。よく聞きなさい。", "Last: reading and listening. Listen well."]],
+    fail: [
+      ["まだだ。", "Not yet."],
+      ["もう一度勉強してから、また来なさい。", "Study some more, then come again."],
+    ],
+  },
 } as const;
 
 /** What a town's host says when the student first comes into the town (docs/ゲームと学び方.md, 町に着いたとき), by town

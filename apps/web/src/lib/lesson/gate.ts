@@ -25,7 +25,7 @@ export const GATE_PARTS: Record<GatePart, { count: number; title: string }> = {
 };
 /**
  * The still behind the tengu at each rank's gate (top-aligned, object-cover): N5's spring gate on Tengu's Pass, N4's
- * summer gate on the dream pass (tools/world/summer_gate.py). N4's gate opens when N4 does (docs/計画.md, app-9).
+ * summer gate on the dream pass (tools/world/summer_gate.py).
  */
 export const GATE_BACKGROUND = { n5: "/scenes/pass-gate.jpg", n4: "/world/summer-gate.jpg" } as const;
 
@@ -35,6 +35,7 @@ export const GATE_PASS = 24;
 const TOWN_SIZE = 9;
 
 export type GateInput = {
+  rank?: keyof typeof GATE_LINES; // whose gate (the tengu's words between the parts); N5 if left out
   places: PlaceData[]; // the rank's places that have content
   memory: ReadonlyMap<string, Pick<Memory, "stability" | "last_grade" | "lapses">>;
   seed: number;
@@ -48,11 +49,12 @@ export type BuiltGate = {
   keys: GateKey[]; // each exercise's right answer as scored (kept on the server)
 };
 
-/** What the tengu says between the parts (lib/speech.ts GATE_LINES, recorded with the rest). */
-export const GATE_BETWEEN: Record<Exclude<GatePart, "words">, readonly [string, string]> = {
-  grammar: GATE_LINES.n5.grammar[0],
-  reading: GATE_LINES.n5.reading[0],
-};
+/** What the tengu says between the parts at a rank's gate (lib/speech.ts GATE_LINES, recorded with the rest). */
+export const gateBetween = (rank: keyof typeof GATE_LINES = "n5"): Record<Exclude<GatePart, "words">, readonly [string, string]> => ({
+  grammar: GATE_LINES[rank].grammar[0],
+  reading: GATE_LINES[rank].reading[0],
+});
+export const GATE_BETWEEN = gateBetween("n5");
 
 /** How much more often an item comes up: weak ones three times as often as strong ones, more if often forgotten. */
 export function weightOf(m: Pick<Memory, "stability" | "last_grade" | "lapses"> | undefined) {
@@ -125,8 +127,9 @@ export function buildGate(input: GateInput): BuiltGate {
     parts.push(part);
     tested.push(codes);
   };
+  const betweenLines = gateBetween(input.rank);
   const between = (part: Exclude<GatePart, "words">) => {
-    const [ja, en] = GATE_BETWEEN[part];
+    const [ja, en] = betweenLines[part];
     exercises.push({ kind: "story", lines: [{ name: "Tengu", side: "a", ja, en }] });
     parts.push(null);
     tested.push([]);
@@ -163,11 +166,13 @@ export function buildGate(input: GateInput): BuiltGate {
 
   between("reading");
   // Reading: sentences long enough to read, the weaker their words the likelier, from every town.
-  const toRead = sentences.filter((s) => !used.has(s) && s.ja.length >= 8 && s.words.length >= 2);
-  const sentenceWeight = (s: BuiltSentence) => Math.max(...s.words.map(weight));
+  // Only the rank's own words are graded (at N4's gate a sentence's N5 words are not N4's to remember).
+  const ownWords = (s: BuiltSentence) => s.words.filter((c) => words.has(c));
+  const toRead = sentences.filter((s) => !used.has(s) && s.ja.length >= 8 && s.words.length >= 2 && ownWords(s).length > 0);
+  const sentenceWeight = (s: BuiltSentence) => Math.max(...ownWords(s).map(weight));
   spread(group(toRead, (s) => sentenceTown.get(s) ?? 1), 5, sentenceWeight, rand).forEach((s) => {
     used.add(s);
-    add("reading", kit.sentenceMeaning(s), [...s.words]);
+    add("reading", kit.sentenceMeaning(s), ownWords(s));
   });
   // Listening: a word's sentence heard, picked among the same sentence with other words in its place.
   // The other sentences must all be in the content: another word put in the word's place can make a sentence no

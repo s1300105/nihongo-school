@@ -5,31 +5,38 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
-import { GATE_BETWEEN } from "./gate";
+import { gateBetween } from "./gate";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
 
-// Every N5 place, built as the database stores it.
+// Every place of N5 and of N4, built as the database stores it.
+const RANKS = ["n5", "n4"] as const;
+const byRank: Record<string, PlaceData[]> = {};
+const problems: Record<string, string[]> = { n5: [], n4: [] };
 let all: PlaceData[] = [];
-let problems: string[] = [];
 beforeAll(async () => {
-  const { tag, places } = await offlineTagger("n5");
-  const last = Math.max(...places.map((p) => p.seq));
-  for (const list of [...Object.values(GATE_LINES.n5), Object.values(GATE_BETWEEN)])
-    for (const [ja] of list) for (const p of (await tag(ja, last + 1)).problems) problems.push(`${ja}: ${JSON.stringify(p)}`);
-  const pictures = pictureCodes();
-  const categories = wordCategories("n5");
-  const { notes, grammarNotes, explanations } = notesFor("n5");
-  for (const [t, n, f] of placeFiles("n5")) {
-    const p = places.find((x) => x.town === t && x.number === n)!;
-    all.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
+  for (const rank of RANKS) {
+    const { tag, places } = await offlineTagger(rank);
+    const last = Math.max(...places.map((p) => p.seq));
+    for (const list of [...Object.values(GATE_LINES[rank]), Object.values(gateBetween(rank))])
+      for (const [ja] of list) for (const p of (await tag(ja, last + 1)).problems) problems[rank].push(`${ja}: ${JSON.stringify(p)}`);
+    const pictures = pictureCodes();
+    const categories = wordCategories(rank);
+    const { notes, grammarNotes, explanations } = notesFor(rank);
+    const built: PlaceData[] = [];
+    for (const [t, n, f] of placeFiles(rank)) {
+      const p = places.find((x) => x.town === t && x.number === n)!;
+      built.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
+    }
+    byRank[rank] = built.sort((a, b) => a.seq - b.seq);
   }
-  all = all.sort((a, b) => a.seq - b.seq);
-}, 120000);
+  all = byRank.n5;
+}, 240000);
 
-describe("the tengu's gate", () => {
+describe.each(RANKS)("the tengu's gate at %s", (rank) => {
+  const places = () => byRank[rank];
   it("has 30 graded questions, 10 in each part, none spoken or typed", () => {
     for (const seed of [1, 2, 3, 4, 5]) {
-      const g = buildGate({ places: all, memory: new Map(), seed });
+      const g = buildGate({ rank, places: places(), memory: new Map(), seed });
       expect(g.exercises.filter(isGraded)).toHaveLength(GATE_TOTAL);
       expect(g.exercises.filter((x) => x.kind === "story")).toHaveLength(2);
       expect(g.parts.every((p, i) => (p === null) === (g.exercises[i].kind === "story"))).toBe(true);
@@ -40,19 +47,34 @@ describe("the tengu's gate", () => {
       const listens = g.exercises.filter((x) => x.kind === "listen");
       expect(listens).toHaveLength(5);
       // every option heard is a sentence of the content (nothing given away without listening)
-      const content = new Set(all.flatMap((p) => p.content.sentences.map((s) => s.ja)));
+      const content = new Set(places().flatMap((p) => p.content.sentences.map((s) => s.ja)));
       for (const x of listens) if (x.kind === "listen") for (const o of x.options) expect(content.has(o)).toBe(true);
+      // the tengu's words between the parts are this gate's
+      const said = g.exercises.flatMap((x) => (x.kind === "story" ? x.lines.map((l) => l.ja) : []));
+      expect(said).toEqual([GATE_LINES[rank].grammar[0][0], GATE_LINES[rank].reading[0][0]]);
     }
   });
 
   it("asks about every town", () => {
-    const g = buildGate({ places: all, memory: new Map(), seed: 7 });
+    const g = buildGate({ rank, places: places(), memory: new Map(), seed: 7 });
     const townOfCode = new Map<string, number>();
-    for (const p of all) for (const w of p.content.words) if (!townOfCode.has(w.code)) townOfCode.set(w.code, Math.ceil(p.seq / 9));
+    for (const p of places()) for (const w of p.content.words) if (!townOfCode.has(w.code)) townOfCode.set(w.code, Math.ceil(p.seq / 9));
     const towns = new Set(g.tested.filter((_, i) => g.parts[i] === "words").flat().map((c) => townOfCode.get(c)));
     expect(towns.size).toBe(8);
   });
 
+  it("asks only about this rank's items", () => {
+    const g = buildGate({ rank, places: places(), memory: new Map(), seed: 11 });
+    const taught = new Set(places().flatMap((p) => [...p.content.words, ...p.content.grammar].map((i) => i.code)));
+    for (const c of g.tested.flat()) expect(taught.has(c)).toBe(true);
+  });
+
+  it("has the tengu say only what has been taught by the gate", () => {
+    expect(problems[rank]).toEqual([]);
+  });
+});
+
+describe("the tengu's gate", () => {
   it("is the same test for the same seed", () => {
     const a = buildGate({ places: all, memory: new Map(), seed: 9 });
     const b = buildGate({ places: all, memory: new Map(), seed: 9 });
@@ -66,10 +88,6 @@ describe("the tengu's gate", () => {
     let weakFirst = 0;
     for (let i = 0; i < 400; i++) if (spread(new Map([[1, ["weak", "strong"]]]), 1, (x) => (x === "weak" ? 3 : 1), next)[0] === "weak") weakFirst++;
     expect(weakFirst).toBeGreaterThan(260);
-  });
-
-  it("has the tengu say only what N5 has taught", () => {
-    expect(problems).toEqual([]);
   });
 
   it("scores by part", () => {

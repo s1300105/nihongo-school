@@ -7,8 +7,8 @@ import { adminClient } from "./admin";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
-/** The ranks that have a gate built (N5's Spring Gate, after Tengu's Pass). */
-export const GATE_RANKS = ["n5"] as const;
+/** The ranks that have a gate built (N5's Spring Gate after Tengu's Pass, N4's Summer Gate after the Dream Pass). */
+export const GATE_RANKS = ["n5", "n4"] as const;
 export type GateRank = (typeof GATE_RANKS)[number];
 export const isGateRank = (r: string): r is GateRank => (GATE_RANKS as readonly string[]).includes(r);
 
@@ -45,7 +45,7 @@ export async function loadGate(s: Session, rank: GateRank, seed: number) {
   }));
   if (!places.length) return null;
   const memory = new Map(((rows ?? []) as (Pick<Memory, "stability" | "last_grade" | "lapses"> & { code: string })[]).map((m) => [m.code, m]));
-  const built = buildGate({ places, memory, seed });
+  const built = buildGate({ rank, places, memory, seed });
   const glossary = glossaryOf(places, rank, new Map((seen ?? []).map((x) => [x.code as string, x.seen as number])));
   // The test is kept on the server (its parts, items and answers), so the result is scored against what was given.
   const { data: test, error } = await adminClient()

@@ -95,8 +95,8 @@ describe("the built regions' towns", () => {
   it("every map belongs to one town, in its own region", () => {
     for (const [rank, towns] of Object.entries(TOWNS)) for (const t of towns) expect(townOfMap(t.map!)).toMatchObject({ rank, number: t.number });
   });
-  it("N4's gate is not built yet; N5's is", () => {
+  it("N5's and N4's gates are built", () => {
     expect(GATES.n5.built).toBe(true);
-    expect(GATES.n4.built).toBe(false);
+    expect(GATES.n4.built).toBe(true);
   });
 });

@@ -83,3 +83,33 @@ describe("hear a verb", () => {
     }
   });
 });
+
+// The user's idea (2026-12-22): ask a kanji word's reading in its sentence with the same kanji's other reading as
+// the wrong one (一人: ひとり, not いちにん as in 一日), and say once answered which is on'yomi and which kun'yomi.
+describe("readingOf with the same kanji's other readings", () => {
+  const read = (code: string, label: string, reading: string, meaning: string): BuiltWord => ({ ...w(code, label, meaning), reading });
+  const hitori: BuiltWord = { ...read("V0001", "一人", "ひとり", "one person"), kanjiReading: { kind: "special", traps: [{ reading: "いちにん", kind: "on", from: "一日:いちにち" }] } };
+  const ichinichi = read("V0002", "一日", "いちにち", "one day");
+  const others = [read("V0003", "山", "やま", "mountain"), read("V0004", "川", "かわ", "river"), read("V0005", "店", "みせ", "shop")];
+  const s = sentence("一人で行きます。", "I go alone.", ["V0001"]);
+
+  it("offers the trap once its word is met, and names the kinds", () => {
+    for (const seed of [1, 2, 3]) {
+      const x = kitFor([hitori, ichinichi, ...others], [s], seed).readingOf(hitori);
+      expect(x?.kind).toBe("choice");
+      if (x?.kind !== "choice") continue;
+      expect([...x.options].sort()).toEqual(["いちにん", "ひとり"]);
+      expect(x.options[x.answer]).toBe("ひとり");
+      expect(x.mark).toBe("一人");
+      expect(x.note).toBe("ひとり is a special reading of the whole word. いちにん would be on'yomi, as in 一日 (いちにち).");
+    }
+  });
+
+  it("asks as before (other words' readings) while the trap's word is not met", () => {
+    const x = kitFor([hitori, ...others], [s]).readingOf(hitori);
+    expect(x?.kind).toBe("choice");
+    if (x?.kind !== "choice") return;
+    expect(x.options).not.toContain("いちにん");
+    expect(x.note).toBeUndefined();
+  });
+});

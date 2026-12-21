@@ -3,7 +3,7 @@
  * (lib/lesson/place.ts) and the memory review (lib/lesson/review.ts). Pure: every random choice comes from the
  * context's `rand`, in the order the parts are called, so a seeded lesson stays the same.
  */
-import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
+import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
 import { wordForms } from "@/lib/glossary";
 import { shuffle, type Exercise } from "./build";
 import { plain } from "./tiles";
@@ -33,6 +33,8 @@ export const overlaps = (a: string, b: string) => {
   return [...meaningWords(b)].some((w) => A.has(w));
 };
 export const KANJI = /[一-鿿]/;
+/** How a reading's kind is named to the student. */
+export const KIND_NAMES: Record<ReadingKind, string> = { on: "on'yomi", kun: "kun'yomi", mixed: "on'yomi and kun'yomi mixed", special: "a special reading of the whole word" };
 
 /** Broader words and the words they also name: a picture of りんご is also 果物, of タクシー also 車. */
 const BROADER: Record<string, string[]> = {
@@ -305,6 +307,21 @@ export function makeKit(ctx: KitContext) {
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
     const c = inSentence(w, (x) => x.ja.includes(w.label));
     if (!c || c.mark !== w.label) return null;
+    // The same kanji read as in another word the student has met (一人: ひとり, not いちにん as 一日 いちにち): the
+    // wrong readings are the ones a learner would really give. Which is on'yomi and which kun'yomi shows once answered.
+    const metWord = (from: string) => knownNow().find((k) => k.code !== w.code && (k.label === from || `${k.label}:${k.reading}` === from));
+    const traps = (w.kanjiReading?.traps ?? []).flatMap((t) => {
+      const k = metWord(t.from);
+      return k && t.reading !== w.reading ? [{ ...t, word: k }] : [];
+    });
+    if (w.kanjiReading && traps.length) {
+      const all = shuffle([w.reading, ...traps.map((t) => t.reading)], rand);
+      const note = [
+        `${w.reading} is ${KIND_NAMES[w.kanjiReading.kind]}.`,
+        ...traps.map((t) => `${t.reading} would be ${KIND_NAMES[t.kind]}, as in ${t.word.label} (${t.word.reading}).`),
+      ].join(" ");
+      return { kind: "choice", label: "Which reading is right here?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: all, optionsJa: true, answer: all.indexOf(w.reading), correct: `${w.label} — ${w.reading}`, note };
+    }
     const o = options(w.reading, knownNow().filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
     if (o.options.length < 3) return null;
     return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };

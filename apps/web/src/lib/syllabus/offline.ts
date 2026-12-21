@@ -3,7 +3,7 @@
  * content/syllabus/<rank>/syllabus.json (written by tools/syllabus/check_n5.py --write), words from
  * data/levels/vocab.csv, and kuromoji. Node only (reads files).
  */
-import type { Explanation, GrammarDetail, PlaceItem, WordNote } from "./content";
+import type { Explanation, GrammarDetail, KanjiReading, PlaceItem, WordNote } from "./content";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -166,18 +166,21 @@ export function wordCategories(rank: string): Map<string, string> {
   return out;
 }
 
-/** Word notes and full grammar explanations for a rank (content/syllabus/<rank>/word-notes.json, grammar-notes.json). */
+/** Word notes, full grammar explanations and kanji readings for a rank (content/syllabus/<rank>/word-notes.json,
+ * grammar-notes.json, explanations.json, kanji-readings.json). */
 export function notesFor(rank: string): {
   notes: Record<string, WordNote>;
   grammarNotes: Record<string, GrammarDetail>;
   explanations: Record<string, Explanation>;
+  kanjiReadings: Record<string, KanjiReading>;
 } {
   const read = (f: string) => {
     const file = path.join(ROOT, "content/syllabus", rank, f);
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   };
   const { _doc, ...explanations } = read("explanations.json");
-  return { notes: read("word-notes.json"), grammarNotes: read("grammar-notes.json"), explanations };
+  const { _doc: _readingsDoc, ...kanjiReadings } = read("kanji-readings.json");
+  return { notes: read("word-notes.json"), grammarNotes: read("grammar-notes.json"), explanations, kanjiReadings };
 }
 
 /** The kana taught before a place (for what a kana place may show). */

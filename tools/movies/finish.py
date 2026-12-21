@@ -139,7 +139,13 @@ def finish(folder, town):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("town", nargs="+", type=int, choices=range(3, 9))
+    parser.add_argument("--n4", action="store_true")
+    parser.add_argument("town", nargs="+", type=int, choices=range(2, 9))
     args = parser.parse_args()
+    if args.n4:
+        OUT = OUT / "n4"
+        OUT.mkdir(exist_ok=True)
+    elif 2 in args.town:
+        parser.error("Town 2 requires --n4")
     for number in args.town:
         finish(args.folder, number)

@@ -35,12 +35,23 @@ const shots = {
   7: ["onsen", [-30, 5, -11], [-45, 19, 15], "shy", "clap"],
   8: ["pass", [16, 26, -49], [45, 40, -25], "point", "cheer"],
 };
-window.setup = async (town) => {
+const summerShots = {
+  2: ["beach", [-32, 2, -2], [-48, 13, 19], "wave", "joy"],
+  3: ["mansion", [-3, 1, -3], [-17, 15, 17], "bow", "nod"],
+  4: ["cape", [-33, 2, -3], [-17, 15, 16], "point", "wave"],
+  5: ["island", [-10, 4, -3], [-27, 17, 17], "nod", "point"],
+  6: ["matsuri", [-2, 1, -2], [-17, 15, 17], "clap", "joy"],
+  7: ["post", [-31, 1, -4], [-45, 15, 16], "shy", "clap"],
+  8: ["dream", [35, 3, -10], [20, 18, 12], "wave", "cheer"],
+};
+window.setup = async (town, summer) => {
   let seed = 12345 + town * 37;
   Math.random = () =>
     ((seed = Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const [name, aim, peak, gesture, farewell] = shots[town],
-    base = "/world/n5-" + name;
+  const [name, aim, peak, gesture, farewell] = (summer ? summerShots : shots)[
+      town
+    ],
+    base = (summer ? "/world/n4-" : "/world/n5-") + name;
   const region = await (await fetch(base + "/region.json")).json();
   const { atmos, zones, weather } = region;
   const renderer = new T.WebGLRenderer({
@@ -59,7 +70,7 @@ window.setup = async (town) => {
   scenery.group.visible = true;
   const effects = buildEffects(zones, weather),
     sky = buildAir(atmos, region.size);
-  if (weather === "rain") scenery.petals.visible = false;
+  if (summer || weather === "rain") scenery.petals.visible = false;
   const sun = new T.DirectionalLight(),
     hemi = new T.HemisphereLight();
   scene.add(scenery.group, effects.group, sky.group, sun, sun.target, hemi);
@@ -121,6 +132,7 @@ window.setup = async (town) => {
     town,
     gesture,
     farewell,
+    summer,
   );
   const focus = new T.Vector3(...aim);
   const air = newAir(region.mood ?? undefined);

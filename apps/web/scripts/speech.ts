@@ -33,7 +33,7 @@
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
-import { speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
+import { LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -182,7 +182,7 @@ async function main() {
   }
   const unused = Object.keys(fixes).filter((t) => !lines.some((l) => l.text === t));
   if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
-  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l));
+  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY);
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

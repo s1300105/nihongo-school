@@ -7,7 +7,7 @@ if (summer) towns.shift();
 if (
   !["proof", "full"].includes(mode) ||
   !towns.length ||
-  towns.some((t) => !(summer ? /^[2-8]$/ : /^[3-8]$/).test(t))
+  towns.some((t) => !(summer ? /^[1-8]$/ : /^[3-8]$/).test(t))
 )
   throw Error("Usage: flight.cjs folder proof|full [--n4] town...");
 const actor = process.env.KAPPA_GLB;

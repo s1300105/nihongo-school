@@ -1,0 +1,33 @@
+{
+  "_about": "N4 scene lines (docs/依頼/content/2026-12-21_appからcontent_N4の夏の関所と町に着いたときの台詞.md): gate = the tengu at the Summer Gate (same parts as GATE_LINES.n5 in apps/web/src/lib/speech.ts; old-fashioned and firm, plain to the student); arrival = what each N4 town's guest says when the student first comes into the town, by town number. Each line is [Japanese, English subtitle]. Gate lines use only N5 and the 72 N4 places; a town's arrival lines only what is learned before that town's first place.",
+  "gate": {
+    "before": [
+      ["また会ったな。", "So we meet again."],
+      ["夏の旅行は、楽しかったか。", "Did you enjoy your summer journey?"],
+      ["この門の先は、秋の国だ。", "Past this gate is the autumn land."],
+      ["秋の国に行きたければ、試験を受けてもらおう。", "If you want to go there, you must take my test."]
+    ],
+    "grammar": [["言葉は、ここまでだ。次は文法だ。", "That's all for words. Next, grammar."]],
+    "reading": [["最後は、読むことと聞くことだ。しっかり聞きなさい。", "Last: reading and listening. Listen carefully."]],
+    "pass": [
+      ["よくやった。", "Well done."],
+      ["夏の旅行で、ずいぶん強くなったな。", "Your summer journey has made you much stronger."],
+      ["秋の国に行ってもよい。", "You may go on to the autumn land."]
+    ],
+    "fail": [
+      ["まだ足りない。", "Not enough yet."],
+      ["もう一度復習して、また来なさい。", "Review once more, and come again."],
+      ["君なら、きっとできる。", "You can do it. I'm sure of it."]
+    ]
+  },
+  "arrival": {
+    "1": { "who": "ittan", "lines": [["ようこそ。ここは海の町です。", "Welcome. This is a town by the sea."]] },
+    "2": { "who": "karakasa", "lines": [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold tea?"]] },
+    "3": { "who": "zashiki", "lines": [["…こんばんは。", "…Good evening."], ["ここは、古い家が多い町です。", "This town has many old houses."]] },
+    "4": { "who": "amabie", "lines": [["こんにちは。", "Hello."], ["今日は、空が暗いですね…。", "The sky is dark today, isn't it…"]] },
+    "5": { "who": "ningyo", "lines": [["ようこそ！ここは、みかんがおいしい所ですよ。", "Welcome! The mandarins here are delicious."], ["わたしは、海に住んでいます。", "I live in the sea."]] },
+    "6": { "who": "oni", "lines": [["今夜は祭りだよ！", "There's a festival tonight!"], ["僕が太鼓を打つ。でも、ちょっと心配。", "I'm playing the drum. But I'm a little worried."]] },
+    "7": { "who": "nekomata", "lines": [["こんばんは。猫又です。", "Good evening. I'm Nekomata."], ["どうぞ、ゆっくり休んでくださいね。", "Please take your time and rest."]] },
+    "8": { "who": "baku", "lines": [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some tea?"]] }
+  }
+}

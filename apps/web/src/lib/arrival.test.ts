@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { N4_TOWNS, N5_TOWNS } from "@/lib/journey";
-import { ARRIVAL_LINES, ARRIVAL_LINES_N4 } from "@/lib/speech";
+import { ARRIVAL_LINES, ARRIVAL_LINES_N4, LINE_SAY, speechLines } from "@/lib/speech";
 import { offlineTagger } from "@/lib/syllabus/offline";
 
 describe("what a town's host says on arriving", () => {
@@ -44,4 +44,12 @@ describe("what an N4 town's guest says on arriving", () => {
     }
     expect(problems).toEqual([]);
   }, 120000);
+
+  it("reads 町 alone as まち where the voice would say ちょう", () => {
+    const lines = speechLines([]);
+    for (const [text, say] of Object.entries(LINE_SAY)) {
+      expect(lines.filter((l) => l.text === text).map((l) => l.say)).toContain(say);
+      expect(say.replace(/まち/g, "町")).toBe(text);
+    }
+  });
 });

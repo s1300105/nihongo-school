@@ -131,6 +131,13 @@ export const speechUrl = (base: string, text: string, voice: Voice = "nanami") =
 export type SpeechLine = { text: string; voice: Voice; say: string };
 
 const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
+/** Lines of this file (the tengu, the arrivals) that the voice misreads: what it reads instead. The player still
+ * finds the recording by the line as shown; scripts/speech.ts makes these again on every run. (A lesson line's fix
+ * goes in content/syllabus/<rank>/speech-fixes.json.) */
+export const LINE_SAY: Record<string, string> = {
+  "ようこそ。ここは海の町です。": "ようこそ。ここは海のまちです。", // 町 alone is まち, not ちょう
+  "ここは、古い家が多い町です。": "ここは、古い家が多いまちです。",
+};
 
 /** Every line a place's lessons can play: words and their examples, grammar examples, sentences and their tiles,
  * dialogue lines (in the speaker's voice), phone calls and meetings on the road (in the yokai's voice), and the kappa's
@@ -154,7 +161,7 @@ export function speechLines(
     const text = speechText(raw);
     if (!text) return;
     const key = `${voice}|${text}`;
-    if (!out.has(key)) out.set(key, { text, voice, say: reading.get(text) ?? PARTICLE_SAY[text] ?? text });
+    if (!out.has(key)) out.set(key, { text, voice, say: LINE_SAY[text] ?? reading.get(text) ?? PARTICLE_SAY[text] ?? text });
   };
   for (const p of places) {
     for (const w of p.words) {

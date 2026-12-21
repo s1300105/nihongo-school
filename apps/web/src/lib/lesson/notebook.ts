@@ -17,6 +17,7 @@ import { sentenceParts } from "@/lib/syllabus/content";
 import { shuffle, type Exercise } from "./build";
 import { fixOf } from "./homework";
 import type { PlaceData } from "./place";
+import { readsSentence } from "./readable";
 
 type MarkExercise = Extract<Exercise, { kind: "mark" }>;
 type Line = MarkExercise["lines"][number];
@@ -41,7 +42,7 @@ export type Page = { x: Exercise; tested: string[]; covers: string[] };
 type Kind = "fix" | "translate" | "essay";
 type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; text: string; make: () => Exercise };
 
-const readable = (met: ReadonlySet<string>, words: string[], grammar: string[][]) => words.every((c) => met.has(c)) && grammar.every((alts) => alts.some((c) => met.has(c)));
+const readable = (met: ReadonlySet<string>, words: string[], grammar: string[][]) => readsSentence({ words, grammar }, met);
 
 /** Kappa's text with a mistake put right (a piece that should go is left out). */
 function fixed(parts: Parts, wrong: number, fix: string): Parts {

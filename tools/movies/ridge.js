@@ -89,6 +89,7 @@ function path(group, kit, town, summer) {
 
 function accents(group, town, summer) {
   const flecks = [];
+  const springGate = town === 1 && !summer;
   const glow = summer ? town >= 6 : town === 5 || town === 7;
   const mat = new T.MeshStandardMaterial({
     color: glow ? 0xffd986 : summer || town === 4 ? 0xc2dc76 : 0xffc5dc,
@@ -96,8 +97,11 @@ function accents(group, town, summer) {
     emissiveIntensity: glow ? 2 : 1,
     side: T.DoubleSide,
   });
-  for (let i = 0; i < 75; i++) {
-    const m = new T.Mesh(new T.SphereGeometry(0.019, 6, 4), mat);
+  for (let i = 0; i < (springGate ? 240 : 75); i++) {
+    const m = new T.Mesh(
+      new T.SphereGeometry(springGate ? 0.052 : 0.019, 6, 4),
+      mat,
+    );
     m.scale.set(1, 0.31, 0.56);
     group.add(m);
     flecks.push([
@@ -166,7 +170,11 @@ export function stage(
   group.updateMatrixWorld();
   const far = group.worldToLocal(v(...aim));
   kit.updateMatrixWorld(true);
-  const height = path(group, kit, town, summer),
+  // At the rank boundary the actor walks on the actual summit and pier.
+  const crossing = town === 1;
+  const height = crossing
+      ? (_, z) => (summer ? 0 : z * (0.14 - 0.009 * z))
+      : path(group, kit, town, summer),
     wind = accents(group, town, summer);
   const hero = actor.scene;
   const pivot = new T.Group();
@@ -196,6 +204,7 @@ export function stage(
   const basePaws = paws.map((paw) => paw.position.clone());
   // Different glances on the approach: shrine, breeze, lights, rain, steam, summit.
   const [yaw, pitch, tilt] = {
+    1: [-0.18, 0.17, 0.04],
     2: [0.21, 0.16, -0.11],
     3: [-0.32, 0.13, 0.04],
     4: [0.27, -0.17, -0.13],
@@ -219,6 +228,7 @@ export function stage(
   );
   group.add(shadow);
   shadow.rotation.x = -Math.PI / 2 - 0.092;
+  if (crossing) shadow.rotation.x = -Math.PI / 2 + (summer ? 0 : 0.14);
   function animate(f) {
     const walk = 1 - smooth(f, 108, 122),
       surprise = smooth(f, 170, 174) * (1 - smooth(f, 187, 198));
@@ -296,19 +306,26 @@ export function stage(
   });
 
   // Stop a render if a pose snaps between consecutive frames.
-  let maxTurn = 0;
+  let maxTurn = 0,
+    fullMax = 0;
   for (let f = 1; f < turns.length; f++) {
     const degrees = T.MathUtils.radToDeg(turns[f - 1].angleTo(turns[f]));
+    fullMax = Math.max(fullMax, degrees);
     if (f >= 187) maxTurn = Math.max(maxTurn, degrees);
     if (!Number.isFinite(degrees) || degrees > 5)
       throw Error(`Head turn at town ${town}, frame ${f}: ${degrees} degrees`);
   }
 
+  console.info(`Town ${town} head turn (all): ${fullMax.toFixed(3)} deg`);
   console.info(`Town ${town} head turn (187-300): ${maxTurn.toFixed(2)} deg`);
   return (f) => {
     const tall = camera.aspect < 1;
     const z =
-      f < 106 ? 0.12 + (106 - f) * 0.02 : 0.12 * (1 - smooth(f, 106, 118));
+      crossing && !summer
+        ? (52 - f) * 0.025
+        : f < 106
+          ? 0.12 + (106 - f) * 0.02
+          : 0.12 * (1 - smooth(f, 106, 118));
     const y = height(0, z);
     pivot.position.set(0, y, z);
     shadow.position.set(0, y + 0.012, z);
@@ -317,7 +334,25 @@ export function stage(
     wind(f);
     let eye, look, fov;
     const close = f < 90 || (f >= 165 && f < 240);
-    if (f < 90) {
+    if (crossing && f < 39) {
+      eye = v(-1.25, 3.15, 10.45);
+      look = v(0, 3.07, 0);
+      fov = tall ? 72 : 46;
+    } else if (crossing && f < 90) {
+      // Hold the gateposts in frame while the kappa walks under the lintel.
+      eye = v(tall ? -0.45 : -0.7, 1.06, 3.56);
+      look = v(0, 0.56, -0.15);
+      fov = tall ? 54 : 39;
+    } else if (crossing && f < 165) {
+      const t = smooth(f, 84, 172);
+      eye = v(-8.1, 8.1 - 1.25 * t, 12.5);
+      look = v(1.4, 0.48, 0.15);
+      fov = tall ? 61 : 42;
+    } else if (crossing && f >= 240) {
+      eye = v(-0.78, 1.32, 3.55);
+      look = v(0, 0.62, -3);
+      fov = tall ? 61 : 38;
+    } else if (f < 90) {
       const t = f / 90;
       eye = v(1.84 - 0.29 * t, y + 0.47, z - 3.3 + 0.32 * t);
       look = v(0, y + 0.53, z);
@@ -330,7 +365,9 @@ export function stage(
         .lerp(far, smooth(f, 125, 165));
       fov = (tall ? 55 : 36) - t * (tall ? 9 : 9);
     } else if (f < 240) {
-      eye = v(-0.34, 0.61, -2.57 + (0.14 * (f - 165)) / 75);
+      eye = crossing
+        ? v(0.53, 0.61, -2.49)
+        : v(-0.34, 0.61, -2.57 + (0.14 * (f - 165)) / 75);
       look = v(0, 0.56, 0);
       fov = tall ? 56 : 30;
     } else {

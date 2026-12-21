@@ -1,9 +1,9 @@
 {
   "words": {
     "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "A morning walk is my habit."],
-    "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at seven."],
+    "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at 7:00."],
     "たまに": ["once in a while", "たまに町に行きます。", "I go to town once in a while."],
-    "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about thirty minutes."],
+    "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about 30 minutes."],
     "普通": ["usual; ordinary", "普通の家です。", "It's an ordinary house."],
     "太る": ["to get fat; to put on weight", "食べすぎて、太りました。", "I ate too much and put on weight."],
     "痩せる": ["to lose weight; to get thin", "少し痩せました。", "I lost a little weight."],
@@ -20,13 +20,13 @@
     ["朝の散歩は私の習慣です。", "A morning walk is my habit."],
     ["島の習慣を習いました。", "I learned the island's customs."],
     ["いい習慣ですね。", "That's a good habit."],
-    ["たいてい七時に起きます。", "I usually get up at seven."],
+    ["たいてい七時に起きます。", "I usually get up at 7:00."],
     ["朝ご飯はたいていパンです。", "Breakfast is usually bread."],
     ["たいてい歩いて行きます。", "I usually walk there."],
     ["たまに町に行きます。", "I go to town once in a while."],
     ["たまに漫画を読みます。", "Once in a while I read manga."],
     ["たまには休みましょう。", "Let's rest once in a while."],
-    ["だいたい三十分かかります。", "It takes about thirty minutes."],
+    ["だいたい三十分かかります。", "It takes about 30 minutes."],
     ["だいたいわかりました。", "I mostly understood."],
     ["島の人はだいたい船で町に行きます。", "Most people on the island go to town by boat."],
     ["普通の家です。", "It's an ordinary house."],
@@ -53,7 +53,7 @@
     ["宿題はだいたい終わりました。", "I've mostly finished my homework."],
     ["猫が太りました。", "The cat got fat."],
     ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
-    ["普通は七時に起きます。", "I normally get up at seven."],
+    ["普通は七時に起きます。", "I normally get up at 7:00."],
     ["数学の宿題が多いです。", "There's a lot of maths homework."],
     ["科学はおもしろいです。", "Science is interesting."]
   ],
@@ -78,8 +78,8 @@
     ["食べすぎて、[痩せました]。", "太りました", "太るました", "I ate too much and put on weight.", "Eating too much makes you 太る, not 痩せる."]
   ],
   "translate": [
-    ["I usually get up at seven.", "[たまに]七時に起きます。", "たいてい", "たいていに", "The teacher wrote “usually”, so it is たいてい; たまに is once in a while."],
-    ["It takes about thirty minutes.", "[普通]三十分かかります。", "だいたい", "だいたいに", "The teacher wrote “about”, so it is だいたい."],
+    ["I usually get up at 7:00.", "[たまに]七時に起きます。", "たいてい", "たいていに", "The teacher wrote “usually”, so it is たいてい; たまに is once in a while."],
+    ["It takes about 30 minutes.", "[普通]三十分かかります。", "だいたい", "だいたいに", "The teacher wrote “about”, so it is だいたい."],
     ["Math is difficult.", "[科学]は難しいです。", "数学", "数学な", "The teacher wrote “math”, so it is 数学; 科学 is science."],
     ["That's a good habit.", "いい[普通]ですね。", "習慣", "習慣な", "The teacher wrote “habit”, so it is 習慣."]
   ],

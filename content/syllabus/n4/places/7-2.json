@@ -27,7 +27,7 @@
     ["客に席をあげました。", "I gave my seat to a guest."],
     ["お部屋はここでよろしいですか。", "Is this room all right for you?"],
     ["お茶でよろしいですか。", "Is tea all right?"],
-    ["明日の朝は、七時でよろしいですか。", "Is seven o'clock all right for tomorrow morning?"],
+    ["明日の朝は、七時でよろしいですか。", "Is 7:00 all right for tomorrow morning?"],
     ["猫又さんはとても親切です。", "Nekomata is very kind."],
     ["親切な客が、荷物を運んでくれました。", "A kind guest carried the luggage for me."],
     ["町の人はみんな親切でした。", "Everyone in the town was kind."],
@@ -48,7 +48,7 @@
     ["子どもたちの席はここでかまいません。", "The children's seats can be here."],
     ["親切にしてくれて、ありがとう。", "Thank you for being so kind."],
     ["御主人と猫又さんは、長い間この旅館で働いています。", "The master and Nekomata have worked at this inn for a long time."],
-    ["お嬢さんは十歳です。", "The young lady is ten years old."],
+    ["お嬢さんは歌が上手です。", "The young lady is good at singing."],
     ["猫又さんの世話で、客はみんな元気になりました。", "Thanks to Nekomata's care, all the guests felt better."]
   ],
   "dialogue": [

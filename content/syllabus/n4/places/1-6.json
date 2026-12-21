@@ -9,7 +9,7 @@
     "留守": ["being out, not at home", "船の人は今、留守です。", "The man from the ship is out right now."],
     "込む": ["to be crowded", "朝の受付は込んでいます。", "The front desk is crowded in the morning."],
     "事務所": ["office", "港の事務所は二階です。", "The harbour office is on the first floor up."],
-    "会議": ["meeting", "船の人は今、会議に出ています。", "The people from the ship are in a meeting now."],
+    "会議": ["meeting", "船の人は今、会議に出ています。", "The man from the ship is in a meeting now."],
     "会議室": ["meeting room", "会議室は事務所のとなりです。", "The meeting room is next to the office."],
     "社長": ["company president, boss", "社長は会議室にいます。", "The boss is in the meeting room."]
   },
@@ -55,7 +55,7 @@
     ["港の事務所は二階です。", "The harbour office is on the first floor up."],
     ["事務所で働いています。", "I work in an office."],
     ["事務所に電話しました。", "I called the office."],
-    ["船の人は今、会議に出ています。", "The people from the ship are in a meeting now."],
+    ["船の人は今、会議に出ています。", "The man from the ship is in a meeting now."],
     ["会議は九時半までです。", "The meeting goes on until 9:30."],
     ["会議が長いです。", "The meeting is long."],
     ["会議室は事務所のとなりです。", "The meeting room is next to the office."],
@@ -100,8 +100,8 @@
     {"title": "At the front desk", "lines": [
       ["九時に港の受付に行きました。", "We went to the harbour's front desk at 9:00."],
       ["受付はとても込んでいました。", "The front desk was very crowded."],
-      ["三十分待ちました。", "We waited thirty minutes."],
-      ["[八時]に、船から返事が来ました。", "九時半", "九時半の", "At 9:30 a reply came from the ship.", "Kappa got there at 9:00 and waited thirty minutes, so the reply came at 9:30."]
+      ["三十分待ちました。", "We waited 30 minutes."],
+      ["[八時]に、船から返事が来ました。", "九時半", "九時半の", "At 9:30 a reply came from the ship.", "Kappa got there at 9:00 and waited 30 minutes, so the reply came at 9:30."]
     ]},
     {"title": "The man from the ship", "lines": [
       ["船の人は今日、会議で留守でした。", "The man from the ship was out at a meeting today."],

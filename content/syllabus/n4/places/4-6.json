@@ -96,7 +96,7 @@
       ["amabie", "もしもし、アマビエだよ。", "Hello, it's Amabie."],
       ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
       ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
-      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい、かっぱさんから電話がありました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
+      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
       ["amabie", "村の人たちは、灯台に来る？", "Are the villagers coming to the lighthouse?"],
       ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
       ["amabie", "わかった。じゃ、待っているね。", "Got it. I'll be waiting, then."],

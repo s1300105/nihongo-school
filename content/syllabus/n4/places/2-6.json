@@ -97,7 +97,7 @@
       ["karakasa", "松の林で、大きい鳥を見た？", "Did you see a big bird in the pine woods?"],
       ["you", "いいえ、小鳥だけでした。", "Say no, there were only small birds.", ["小鳥だけでした。"], ["はい、大きい鳥でした。", "いいえ、虫だけでした。"]],
       ["karakasa", "海岸で何を見つけた？", "What did you find on the coast?"],
-      ["you", "丸い鏡を見つけました。", "Say you found a round mirror.", ["鏡を見つけました。"], ["丸い石を見つけました。", "丸い鏡を拾いませんでした。"]],
+      ["you", "丸い鏡を見つけました。", "Say you found a round mirror.", ["丸い鏡です。"], ["丸い石を見つけました。", "丸い鏡を拾いませんでした。"]],
       ["karakasa", "子どもたちは泳いだ？", "Did the children swim?"],
       ["you", "はい。浅い所で泳ぎました。", "Say yes, they swam where it was shallow.", ["浅い所で泳ぎました。"], ["はい。深い所で泳ぎました。", "いいえ。浅い所で泳ぎました。"]],
       ["karakasa", "よかった。じゃ、またね。", "Good. See you, then."],

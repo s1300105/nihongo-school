@@ -4,14 +4,14 @@
     "親": ["parent", "親に手紙を書きます。", "I'll write a letter to my parents."],
     "子": ["child", "あの子は元気です。", "That child over there is full of energy."],
     "あかちゃん": ["baby", "あかちゃんが寝ています。", "The baby is sleeping."],
-    "生きる": ["to live; to be alive", "猫は二十年生きました。", "The cat lived for twenty years."],
+    "生きる": ["to live; to be alive", "猫は二十年生きました。", "The cat lived for 20 years."],
     "亡くなる": ["to pass away", "この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
     "写す": ["to take (a photo); to copy", "家族の写真を写しました。", "I took a photo of the family."],
     "祖父": ["(my) grandfather", "祖父は医者でした。", "My grandfather was a doctor."],
     "祖母": ["(my) grandmother", "祖母は料理が上手です。", "My grandmother is good at cooking."],
     "夫": ["(my) husband", "夫は会社員です。", "My husband is an office worker."],
     "妻": ["(my) wife", "妻は先生です。", "My wife is a teacher."],
-    "息子": ["(my) son", "息子は十歳です。", "My son is ten."],
+    "息子": ["(my) son", "息子は野菜が好きです。", "My son likes vegetables."],
     "娘": ["(my) daughter", "娘は歌が好きです。", "My daughter likes singing."],
     "家内": ["(my) wife (humble)", "家内は今、出かけています。", "My wife is out right now."]
   },
@@ -36,9 +36,9 @@
     ["あかちゃんが寝ています。", "The baby is sleeping."],
     ["あかちゃんはかわいいですね。", "Babies are cute."],
     ["写真の中にあかちゃんがいます。", "There's a baby in the photo."],
-    ["猫は二十年生きました。", "The cat lived for twenty years."],
+    ["猫は二十年生きました。", "The cat lived for 20 years."],
     ["ワラシさんは長く生きています。", "Warashi has lived a long time."],
-    ["この木は百年生きています。", "This tree has lived for a hundred years."],
+    ["この木は百年生きています。", "This tree has lived for 100 years."],
     ["この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
     ["その犬は去年亡くなりました。", "That dog passed away last year."],
     ["祖父は十年前に亡くなりました。", "My grandfather passed away ten years ago."],
@@ -53,7 +53,7 @@
     ["夫と一緒に旅行しました。", "I traveled with my husband."],
     ["妻は先生です。", "My wife is a teacher."],
     ["妻と二人で住んでいます。", "I live with my wife, just the two of us."],
-    ["息子は十歳です。", "My son is ten."],
+    ["息子は野菜が好きです。", "My son likes vegetables."],
     ["息子はテニスが好きです。", "My son likes tennis."],
     ["娘は歌が好きです。", "My daughter likes singing."],
     ["娘は東京に住んでいます。", "My daughter lives in Tokyo."],
@@ -63,7 +63,7 @@
     ["あかちゃんが寝ている間に、写真を写しました。", "While the baby was asleep, I took a photo."],
     ["私が本を読んでいる間に、雨が降り出しました。", "While I was reading, it started to rain."],
     ["親が仕事をしている間に、子どもは庭で遊びました。", "While the parents were working, the children played in the garden."],
-    ["この木は三百年生きています。", "This tree has lived for three hundred years."],
+    ["この木は三百年生きています。", "This tree has lived for 300 years."],
     ["祖父は去年亡くなりました。", "My grandfather passed away last year."],
     ["祖母と一緒に写真を写しました。", "I took a photo with my grandmother."],
     ["夫と一緒に旅行します。", "I'm going on a trip with my husband."],
@@ -79,7 +79,7 @@
     ["kappa", "ワラシさんも写っている！", "Warashi's in it too!"],
     ["zashiki", "うん。みんなが寝ている間に、私は家を見ていたよ。", "Yeah. While everyone was asleep, I watched over the house."],
     ["you", "ワラシさんは長く生きていますね。", "You've lived a long time, Warashi."],
-    ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived a hundred years together with this house."]
+    ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived 100 years together with this house."]
   ],
   "questions": [
     ["Who is the baby in the photo now?", "The grandfather in town", "Warashi", "Kappa"],
@@ -90,7 +90,7 @@
     ["みんなが[寝る間に]、家を見ていました。", "寝ている間に", "寝ていた間を", "While everyone was asleep, I watched over the house.", "For “while (something goes on)”, use the ている form: 寝ている間に."],
     ["あかちゃんが寝ている[間で]、写真を写しました。", "間に", "間の", "While the baby was asleep, I took a photo.", "“While” is 間に."],
     ["家族の写真を[写りました]。", "写しました", "写すました", "I took a photo of the family.", "You did it (を), so it is 写す: 写しました."],
-    ["猫は二十年[生きりました]。", "生きました", "生きったました", "The cat lived for twenty years.", "生きる is a る-verb: 生きます, 生きました."]
+    ["猫は二十年[生きりました]。", "生きました", "生きったました", "The cat lived for 20 years.", "生きる is a る-verb: 生きます, 生きました."]
   ],
   "translate": [
     ["Long ago, this was the country.", "[今]、ここは田舎でした。", "昔", "昔に", "The teacher wrote “long ago”, so it is 昔; 今 is now."],

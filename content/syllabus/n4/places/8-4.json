@@ -8,7 +8,7 @@
     "コンピュータ": ["computer", "コンピュータは便利です。", "Computers are handy."],
     "ソフト": ["software", "新しいソフトを使います。", "I use new software."],
     "課長": ["section chief", "課長は、とても優しい人でした。", "The section chief was a very kind person."],
-    "部長": ["department head", "部長は、毎朝七時に来ます。", "The department head comes at seven every morning."]
+    "部長": ["department head", "部長は、毎朝七時に来ます。", "The department head comes at 7:00 every morning."]
   },
   "grammar": {
     "G137": {
@@ -37,7 +37,7 @@
     ["このソフトは、日本語の勉強に役に立ちます。", "This software helps with studying Japanese."],
     ["課長は、とても優しい人でした。", "The section chief was a very kind person."],
     ["課長のおかげで、仕事が早く終わりました。", "Thanks to the section chief, the work finished early."],
-    ["部長は、毎朝七時に来ます。", "The department head comes at seven every morning."],
+    ["部長は、毎朝七時に来ます。", "The department head comes at 7:00 every morning."],
     ["部長に、旅行の写真を見せました。", "I showed the department head my travel photos."],
     ["いったんさんに会えてよかったです。", "I'm glad I got to meet Ittan."],
     ["雨が止んでよかったです。", "I'm glad the rain stopped."],

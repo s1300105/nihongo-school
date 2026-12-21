@@ -63,8 +63,8 @@
     ["地理の本を読みました。", "I read a geography book."],
     ["市の図書館に行きます。", "I'm going to the city library."],
     ["市民はみんな、この公園が好きです。", "All the citizens like this park."],
-    ["市民の病院は大きいです。", "The citizens' hospital is big."],
-    ["町の人口は一万人です。", "The town's population is ten thousand."],
+    ["市民はこの図書館を使います。", "Local residents use this library."],
+    ["町の人口は一万人です。", "The town's population is 10,000."],
     ["人口が増えました。", "The population has grown."]
   ],
   "dialogue": [

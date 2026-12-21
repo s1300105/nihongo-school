@@ -6,7 +6,7 @@
     "ちっとも": ["not a bit (with a negative)", "ちっとも怖くないです。", "It's not a bit scary."],
     "それほど": ["(not) that much", "それほど難しくないです。", "It's not that difficult."],
     "そんなに": ["(not) so much; that much", "そんなに心配しなくてもいいです。", "You don't have to worry so much."],
-    "ほど": ["about; (not) as … as", "三十分ほど待ちました。", "I waited about thirty minutes."],
+    "ほど": ["about; (not) as … as", "三十分ほど待ちました。", "I waited about 30 minutes."],
     "スクリーン": ["screen", "会場に大きいスクリーンがあります。", "There's a big screen at the venue."]
   },
   "grammar": {
@@ -34,7 +34,7 @@
     ["鬼さんの太鼓はそれほど大きくないです。", "Oni's drum isn't that big."],
     ["そんなに心配しなくてもいいです。", "You don't have to worry so much."],
     ["そんなに速く歩かないでください。", "Please don't walk so fast."],
-    ["三十分ほど待ちました。", "I waited about thirty minutes."],
+    ["三十分ほど待ちました。", "I waited about 30 minutes."],
     ["鬼さんほど上手じゃありません。", "I'm not as good as Oni."],
     ["会場に大きいスクリーンがあります。", "There's a big screen at the venue."],
     ["スクリーンで試合を見ました。", "We watched the contest on the screen."],
@@ -70,7 +70,7 @@
     ["一度しか[練習しました]。", "練習しませんでした", "練習しています", "I only practiced once.", "しか always goes with a negative: 練習しませんでした."],
     ["お金が百円しか[あります]。", "ありません", "ありました", "I only have 100 yen.", "しか always goes with a negative: ありません."],
     ["全然[わかります]。", "わかりません", "わかりました", "I don't understand at all.", "全然 goes with a negative: わかりません."],
-    ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about thirty minutes.", "ほど goes straight after the time: 三十分ほど."]
+    ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about 30 minutes.", "ほど goes straight after the time: 三十分ほど."]
   ],
   "translate": [
     ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度."],

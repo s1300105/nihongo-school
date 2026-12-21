@@ -89,7 +89,7 @@
   ],
   "homework": [
     ["子どもたちは[泳げるになりました]。", "泳げるようになりました", "泳げるようにしました", "The children can swim now.", "For a change over time, use 〜ようになりました."],
-    ["人魚さんは字が[読むようになりました]。", "読めるようになりました", "読まれるようになりました", "Ningyo can read characters now.", "For “can”, use the potential form: 読める + ようになりました."],
+    ["人魚さんは字が[読むようになりました]。", "読めるようになりました", "読むれるようになりました", "Ningyo can read characters now.", "For “can”, use the potential form: 読める + ようになりました."],
     ["姉は[高校]です。", "高校生", "高校の", "My older sister is a high school student.", "A person who goes to high school is a 高校生; 高校 is the school."],
     ["先輩[が]聞きました。", "に", "を", "I asked my senior.", "The person you ask takes に."]
   ],
@@ -107,7 +107,7 @@
     ]},
     {"title": "Manga", "lines": [
       ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],
-      ["今は漫画も[読みる]ようになりました。", "読める", "読まれる", "Now Ningyo can read manga too.", "The potential form of 読む is 読める."],
+      ["今は漫画も[読みる]ようになりました。", "読める", "読むれる", "Now Ningyo can read manga too.", "The potential form of 読む is 読める."],
       ["私も漫画が大好きです。", "I love manga too."]
     ]}
   ],

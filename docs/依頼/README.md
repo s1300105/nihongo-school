@@ -37,17 +37,17 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
-| 2026-12-21 | assets → app | [N4の獏の峠と獏を組み込む](app/2026-12-21_assetsからapp_N4の獏の峠と獏を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#301](https://github.com/s1300105/nihongo-school/pull/301)、このPR |
-| 2026-12-21 | assets → app | [N4の猫又の宿場町と猫又を組み込む](app/2026-12-21_assetsからapp_N4の猫又の宿場町と猫又を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、このPR |
-| 2026-12-21 | assets → app | [N4の灯台の岬とアマビエを組み込む](app/2026-12-21_assetsからapp_N4の灯台の岬とアマビエを組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#285](https://github.com/s1300105/nihongo-school/pull/285)、このPR |
-| 2026-12-21 | assets → app | [N4の夏祭りの城下町と鬼を組み込む](app/2026-12-21_assetsからapp_N4の夏祭りの城下町と鬼を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#292](https://github.com/s1300105/nihongo-school/pull/292)、このPR |
-| 2026-12-21 | assets → app | [N4のみかんの島と人魚を組み込む](app/2026-12-21_assetsからapp_N4のみかんの島と人魚を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、このPR |
+| 2026-12-21 | assets → app | [N4の獏の峠と獏を組み込む](app/2026-12-21_assetsからapp_N4の獏の峠と獏を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#301](https://github.com/s1300105/nihongo-school/pull/301)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
+| 2026-12-21 | assets → app | [N4の猫又の宿場町と猫又を組み込む](app/2026-12-21_assetsからapp_N4の猫又の宿場町と猫又を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
+| 2026-12-21 | assets → app | [N4の灯台の岬とアマビエを組み込む](app/2026-12-21_assetsからapp_N4の灯台の岬とアマビエを組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#285](https://github.com/s1300105/nihongo-school/pull/285)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
+| 2026-12-21 | assets → app | [N4の夏祭りの城下町と鬼を組み込む](app/2026-12-21_assetsからapp_N4の夏祭りの城下町と鬼を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#292](https://github.com/s1300105/nihongo-school/pull/292)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
+| 2026-12-21 | assets → app | [N4のみかんの島と人魚を組み込む](app/2026-12-21_assetsからapp_N4のみかんの島と人魚を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
 | 2026-12-21 | app → review | [N4 の点検の道具の変更（#303）を点検してほしい](review/2026-12-21_appからreview_N4の点検の道具の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#303](https://github.com/s1300105/nihongo-school/pull/303) |
 | 2026-12-20 | content → review | [N4 の町2〜8 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町2〜8の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-20 | content → review | [N4 の町1 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町1の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-20 | assets → app | [N4の港の倉庫街と一反木綿を組み込む](app/2026-12-20_assetsからapp_N4の港の倉庫街と一反木綿を組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#272](https://github.com/s1300105/nihongo-school/pull/272)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
 | 2026-12-20 | assets → app | [N4の浜の茶屋と唐傘おばけを組み込む](app/2026-12-20_assetsからapp_N4の浜の茶屋と唐傘おばけを組み込む.md) | 済み | 2026-12-20 | 2026-12-21 | [#305](https://github.com/s1300105/nihongo-school/pull/305)、[#306](https://github.com/s1300105/nihongo-school/pull/306) |
-| 2026-12-20 | assets → app | [N4の古い屋敷町と座敷わらしを組み込む](app/2026-12-20_assetsからapp_N4の古い屋敷町と座敷わらしを組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、このPR |
+| 2026-12-20 | assets → app | [N4の古い屋敷町と座敷わらしを組み込む](app/2026-12-20_assetsからapp_N4の古い屋敷町と座敷わらしを組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
 | 2026-12-19 | review → content | [N5の発音説明と英文の訂正、録音の読み指定](content/2026-12-19_reviewからcontent_N5の英文と本番音声.md) | 済み | 2026-12-19 | 2026-12-19 | [#239](https://github.com/s1300105/nihongo-school/pull/239) |
 | 2026-12-19 | review → content | [N5の8町からの電話に答えるShortの台本点検](content/2026-12-19_reviewからcontent_N5の町から電話の台本点検.md) | 済み | 2026-12-19 | 2026-12-19 | — |
 | 2026-12-19 | review → content | [N5の語順と日英の添削](content/2026-12-19_reviewからcontent_N5の初回表示と添削.md) | 済み | 2026-12-19 | 2026-12-19 | [#232](https://github.com/s1300105/nihongo-school/pull/232) |

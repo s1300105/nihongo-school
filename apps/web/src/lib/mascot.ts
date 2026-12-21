@@ -39,7 +39,7 @@ export type CharacterId = "kappa" | "kappa-side" | YokaiId | GuestId;
  * moves in GUEST_ACTIONS (the rest stand idle), 240 and 480 wide. A guest not here yet stands in as a still picture
  * of its own (public/guests/<id>.svg, a soft shape in its town's colour), with no animation and nothing else fetched.
  */
-const GUEST_CLIPS: ReadonlySet<GuestId> = new Set<GuestId>(["ittan", "karakasa"]);
+const GUEST_CLIPS: ReadonlySet<GuestId> = new Set<GuestId>(GUEST_IDS);
 export const GUEST_ACTIONS: ReadonlySet<KappaAction> = new Set(["idle", "joy", "sad", "think", "wave"]);
 export const GUEST_CLIP_WIDTH = 480;
 

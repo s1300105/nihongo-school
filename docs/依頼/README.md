@@ -27,12 +27,12 @@
 | 2026-12-22 | review → app | [N4 の「町」と「米」の読み指定が入ったら、対象の録音を作り直してほしい](app/2026-12-22_reviewからapp_N4の町と米の再録.md) | 出した | — |
 | 2026-12-22 | review → app | [N4 の通し点検後の仕事を計画に足してほしい](app/2026-12-22_reviewからapp_N4の通し点検後の計画を足してほしい.md) | 出した | — |
 | 2026-12-22 | review → app | [並べ替えの「空いて」「開きます」「開きました」「一日」を文に合わせて読んでほしい](app/2026-12-22_reviewからapp_並べ替えの札の読みを文に合わせる.md) | 出した | — |
-| 2026-12-22 | review → content | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 受けた | 2026-12-22 |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | review → content | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |
 | 2026-12-22 | review → content | [N4のゲストにひとこと返すShort 8本の台本を点検してほしい](content/2026-12-22_reviewからcontent_N4の町でひとことの台本の点検.md) | 済み | 2026-12-22 | 2026-12-22 | なし（[[#377](https://github.com/s1300105/nihongo-school/pull/377) のコメント](https://github.com/s1300105/nihongo-school[#377](https://github.com/s1300105/nihongo-school/pull/377)#issuecomment-7918116258)） |
 | 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | review → app | [reviewの次の仕事を計画に足してほしい](app/2026-12-22_reviewからapp_次の点検の計画を足してほしい.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |

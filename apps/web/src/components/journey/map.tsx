@@ -250,9 +250,10 @@ export function JourneyMap({
   // This town's region (N5 if the map is not one of the journey's, as in a preview).
   const rank: BuiltRank = townOfMap(regionId)?.rank ?? "n5";
   const arrivalTown = arrive ? townOfMap(regionId) : undefined;
-  // The clips of the trip and the hosts' welcomes are N5's so far (lib/movies.ts, lib/speech.ts ARRIVAL_LINES).
+  // The hosts' welcomes are N5's so far (lib/speech.ts ARRIVAL_LINES); the clip of the trip is chosen by the town's
+  // rank and number (lib/movies.ts).
   const arrivalN5 = arrivalTown?.rank === "n5" ? arrivalTown.number : undefined;
-  const movie = townMovie(arrivalN5);
+  const movie = arrivalTown ? townMovie(arrivalTown.rank, arrivalTown.number) : undefined;
   const [carried] = useState(() => (arrive ? tripInto(regionId) : null));
   const [playingMovie, setPlayingMovie] = useState(!!movie && !carried?.over);
   const movieOver = useRef(!movie || !!carried?.over);
@@ -1177,7 +1178,7 @@ export function JourneyMap({
   const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1` : null;
   const router = useRouter();
   const [departing, setDeparting] = useState<"movie" | "cover" | null>(null);
-  const departMovie = nextTown?.map && rank === "n5" ? townMovie(nextTown.number) : undefined;
+  const departMovie = nextTown?.map ? townMovie(rank, nextTown.number) : undefined;
   useEffect(() => {
     if (townDone && nextHref) router.prefetch(nextHref);
   }, [townDone, nextHref, router]);

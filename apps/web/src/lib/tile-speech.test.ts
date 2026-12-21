@@ -18,7 +18,7 @@ describe("a sentence's tile, said aloud", () => {
 
   it("gives each reading its own recording, and leaves other tiles as they are", () => {
     expect(tileSpeech("一日", "六月一日から").text).not.toBe(tileSpeech("一日", "昨日は一日").text);
-    expect(tileSpeech("電車", "電車が空いています。")).toEqual({ text: "電車", say: "電車" });
+    expect(tileSpeech("電車", "電車が空いています。")).toEqual({ text: "電車" });
   });
 
   it("makes the tile's recording with the sentence's reading", () => {

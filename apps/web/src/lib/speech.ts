@@ -221,9 +221,9 @@ const TILE_READINGS: Record<string, (sentence: string, at: number) => string> = 
 };
 
 /** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
-export function tileSpeech(tile: string, sentence: string): { text: string; say: string } {
+export function tileSpeech(tile: string, sentence: string): { text: string; say?: string } {
   const read = TILE_READINGS[tile.trim()];
-  if (!read) return { text: tile, say: tile };
+  if (!read) return { text: tile };
   const say = read(sentence, sentence.indexOf(tile.trim()));
   return { text: wordSpeechText(tile.trim(), say), say };
 }

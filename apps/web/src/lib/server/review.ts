@@ -7,7 +7,7 @@ import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
-import { gateState, isGateRank } from "./gate";
+import { GATE_RANKS, gateState, isGateRank } from "./gate";
 
 /** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
  * to ask first. Else nothing. */
@@ -27,7 +27,8 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 }
 
 /**
- * What the memory review works from: the rank where the student has met the most (as for speed review), that
+ * What the memory review works from: the rank where the student has met the most (as for speed review), or the rank
+ * whose gate waits for a review, that
  * rank's place content, the items met there (in lessons or reviews) and their memory.
  */
 export async function loadMemoryState(s: Session) {
@@ -37,7 +38,10 @@ export async function loadMemoryState(s: Session) {
   ]);
   const byRank = new Map<string, Set<string>>();
   for (const x of [...(seen ?? []), ...(rows ?? [])]) byRank.set(x.rank, new Set([...(byRank.get(x.rank) ?? []), x.code]));
-  const best = [...byRank.entries()].sort((a, b) => b[1].size - a[1].size)[0];
+  // A gate waiting for a review after a failed test (it opens again once one of its rank is done) takes the review
+  // to its rank, even when another rank has more met (a student at the Summer Gate has met more of N5 than of N4).
+  const waiting = (await Promise.all(GATE_RANKS.filter((r) => byRank.has(r)).map(async (r) => ((await gateState(s, r)) === "review" ? r : null)))).find(Boolean);
+  const best = waiting ? ([waiting, byRank.get(waiting)!] as const) : [...byRank.entries()].sort((a, b) => b[1].size - a[1].size)[0];
   if (!best) return null;
   const [rank, met] = best;
   const { data: content } = await s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank)").eq("syllabus_places.rank", rank);
@@ -49,6 +53,16 @@ export async function loadMemoryState(s: Session) {
   const memory = new Map(((rows ?? []) as (Memory & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
+}
+
+const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
+/** The items of the ranks below one (at N4: every N5 word, grammar point and kana), taken as known for reading the
+ * rank's sentences, also for a student who started above N5. */
+async function belowRank(s: Session, rank: string): Promise<Set<string>> {
+  const below = RANK_ORDER.slice(0, Math.max(0, RANK_ORDER.indexOf(rank)));
+  if (!below.length) return new Set();
+  const { data } = await s.supabase.from("syllabus_items").select("code").in("rank", below).range(0, 9999);
+  return new Set((data ?? []).map((x) => x.code as string));
 }
 
 /** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are
@@ -77,8 +91,8 @@ export async function loadReview(s: Session, seed: number) {
   const st = await loadMemoryState(s);
   if (!st) return null;
   const { gated, known } = isGated(st);
-  const first = await missedAtGate(s, st.rank);
-  const built = buildReview({ places: st.places, met: st.met, memory: st.memory, now: new Date(), seed, gated, first });
+  const [first, below] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank)]);
+  const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap);
   const gate: ScriptGateData | null = gated
     ? {

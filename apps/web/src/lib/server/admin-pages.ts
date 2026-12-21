@@ -1,6 +1,6 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
-import { currentPlace } from "@/lib/journey";
+import { BUILT_RANKS, currentPlace, walkingRank, type BuiltRank } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { type Memory, strengthOf } from "@/lib/memory";
 import type { BuiltPlace } from "@/lib/syllabus/content";
@@ -41,7 +41,7 @@ export async function loadStudents(s: Session): Promise<AdminStudent[]> {
   return (data ?? []) as AdminStudent[];
 }
 
-type Town = { number: number; name_en: string; name_ja: string; map: string | null };
+type Town = { rank: string; number: number; name_en: string; name_ja: string; map: string | null };
 
 /** Everything about one student: their row in the list, their journey, their memory and what they did lately. */
 export async function loadStudent(s: Session, id: string) {
@@ -49,8 +49,8 @@ export async function loadStudent(s: Session, id: string) {
   const row = all.find((r) => r.id === id);
   if (!row) return null;
   const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }, { data: xp }, { data: ach }] = await Promise.all([
-    loadPlaceProgress(s, "n5", id),
-    s.supabase.from("syllabus_towns").select("number, name_en, name_ja, map").eq("rank", "n5").order("number"),
+    loadPlaceProgress(s, BUILT_RANKS, id),
+    s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").in("rank", [...BUILT_RANKS]).order("number"),
     s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).range(0, 4999),
     s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total, xp").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
     s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
@@ -70,12 +70,18 @@ export async function loadStudent(s: Session, id: string) {
     : { data: [] };
   const labelOf = new Map((labels ?? []).map((l) => [`${l.rank}|${l.code}`, l]));
 
-  const placeName = new Map(progress.map((p) => [p.id, `町${p.town}・${p.number} ${p.name}`]));
-  const now5 = currentPlace(progress);
+  const placeName = new Map(progress.map((p) => [p.id, `${(p.rank ?? "").toUpperCase()} 町${p.town}・${p.number} ${p.name}`]));
+  // where the student is: in the region they walk (lib/journey.ts walkingRank), as on their home
+  const open = BUILT_RANKS.filter((r) => progress.some((p) => p.rank === r && p.hasContent));
+  const walking = walkingRank(row.level ?? "n5", open);
+  const here = currentPlace(progress.filter((p) => p.rank === walking));
+  const order = (r: string) => BUILT_RANKS.indexOf(r as BuiltRank);
   return {
     row,
-    towns: ((towns ?? []) as Town[]).map((t) => ({ ...t, places: progress.filter((p) => p.town === t.number) })),
-    current: now5 ? placeName.get(now5.id) ?? null : null,
+    towns: ((towns ?? []) as Town[])
+      .sort((a, b) => order(a.rank) - order(b.rank) || a.number - b.number)
+      .map((t) => ({ ...t, places: progress.filter((p) => p.rank === t.rank && p.town === t.number) })),
+    current: here ? placeName.get(here.id) ?? null : null,
     memory: {
       total: mem.length,
       due: mem.filter((m) => new Date(m.due_at).getTime() <= now).length,
@@ -95,11 +101,11 @@ export async function loadStudent(s: Session, id: string) {
 
 type PlaceRow = { id: string; seq: number; number: number; scene_en: string; scene_ja: string; can_do_en: string; rank: string; syllabus_towns: Town };
 
-/** The towns and places of N5, with what each place's content holds (or that it has none yet). */
-export async function loadContentOverview(s: Session) {
+/** The towns and places of a rank, with what each place's content holds (or that it has none yet). */
+export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
   const [{ data: towns }, { data: places }, { data: content }, { data: reviews }] = await Promise.all([
-    s.supabase.from("syllabus_towns").select("number, name_en, name_ja, map").eq("rank", "n5").order("number"),
-    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(number, name_en, name_ja, map)").eq("rank", "n5").order("seq"),
+    s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").eq("rank", rank).order("number"),
+    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(rank, number, name_en, name_ja, map)").eq("rank", rank).order("seq"),
     s.supabase.from("syllabus_content").select("place_id, content, updated_at"),
     s.supabase.from("content_reviews").select("place_id, verdict, resolved").range(0, 49999),
   ]);
@@ -204,7 +210,7 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
 export async function loadContentIssues(s: Session) {
   const { data } = await s.supabase
     .from("content_reviews")
-    .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(number, seq, scene_ja, syllabus_towns!inner(number, name_ja))")
+    .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, scene_ja, syllabus_towns!inner(number, name_ja))")
     .eq("verdict", "problem")
     .order("updated_at", { ascending: false })
     .range(0, 4999);
@@ -216,13 +222,13 @@ export async function loadContentIssues(s: Session) {
     resolved: boolean;
     updated_at: string;
     shown: Shown;
-    syllabus_places: { number: number; seq: number; scene_ja: string; syllabus_towns: { number: number; name_ja: string } };
+    syllabus_places: { rank: string; number: number; seq: number; scene_ja: string; syllabus_towns: { number: number; name_ja: string } };
   };
   return ((data ?? []) as unknown as Row[])
     .map((r) => ({
       placeId: r.place_id,
-      seq: r.syllabus_places.seq,
-      place: `町${r.syllabus_places.syllabus_towns.number} ${r.syllabus_places.syllabus_towns.name_ja}・場所${r.syllabus_places.number} ${r.syllabus_places.scene_ja}`,
+      seq: BUILT_RANKS.indexOf(r.syllabus_places.rank as BuiltRank) * 100000 + r.syllabus_places.seq,
+      place: `${r.syllabus_places.rank.toUpperCase()} 町${r.syllabus_places.syllabus_towns.number} ${r.syllabus_places.syllabus_towns.name_ja}・場所${r.syllabus_places.number} ${r.syllabus_places.scene_ja}`,
       review: { item: r.item, verdict: "problem" as const, issues: r.issues as Review["issues"], comment: r.comment, resolved: r.resolved, updatedAt: r.updated_at, shown: r.shown },
     }))
     .sort((a, b) => Number(a.review.resolved) - Number(b.review.resolved) || a.seq - b.seq);

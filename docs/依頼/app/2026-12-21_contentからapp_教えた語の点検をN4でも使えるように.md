@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-21 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | #398 |
 | 関係する文書 | `apps/web/scripts/audit-taught.ts`、`apps/web/src/lib/syllabus/check.ts`（`LEXICAL_GRAMMAR` の G128、`resultState` の G129） |
 
 ## 何のため
@@ -33,3 +33,7 @@ N4 の 72 か所が「その時点までに教えた語と文法だけで見せ�
 ## 決めてほしいこと
 
 なし。
+
+## 結果（nihongo-app、2026-12-22）
+
+`pnpm exec tsx scripts/audit-taught.ts --rank n4` で走るようにした。N4 では N5 の全部の場所を教えたものとして数え（`earlierPlaces`）、手で判断する文法（G111・G128・G129）は数から外して別の行に件数だけ出す。今の main で、N4 は 95,403 の文を見て指摘 0 件（手で判断する文法が 1,014 件）。N5 は前と同じ 111,531 の文で 0 件。

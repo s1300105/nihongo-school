@@ -58,7 +58,7 @@ export function answers(lines: DialogueLine[], j: number) {
   return !called.length || called.includes(to.who);
 }
 
-const SPEAKER: Record<string, string> = {
+export const SPEAKER: Record<string, string> = {
   you: "You",
   kappa: "Kappa",
   tanuki: "Tanuki",
@@ -70,6 +70,8 @@ const SPEAKER: Record<string, string> = {
   shop: "Shopkeeper",
   ojiisan: "Old fisherman",
   clerk: "Clerk",
+  teacher: "Teacher", // e.g. the drum teacher at the summer festival (N4 6-2)
+  guest: "Guest", // e.g. the guest at the inn of the post town (N4 7-6, 7-8)
   sailor: "Sailor",
   kid: "Child",
   guard: "Guard",

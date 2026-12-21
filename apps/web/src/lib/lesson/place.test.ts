@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { answers, buildPlaceLesson, shownWrong, type PlaceLessonInput } from "./place";
+import { answers, buildPlaceLesson, shownWrong, SPEAKER, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
 let built: BuiltPlace;
@@ -319,5 +319,21 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
       const has = (x: (typeof xs)[number]) => JSON.stringify(x).replace(/靴下/g, "").includes(word);
       expect(xs.slice(0, card).filter(has)).toEqual([]);
     }
+  });
+});
+
+describe("the speakers' names (docs/依頼/app/2026-12-21_reviewからapp_N4の太鼓の先生と旅館の客の表示.md)", () => {
+  it("names every speaker of every place's talk", () => {
+    for (const rank of ["n5", "n4"])
+      for (const [t, n, f] of placeFiles(rank))
+        for (const line of (f as { dialogue?: unknown[][] }).dialogue ?? []) expect(SPEAKER[line[0] as string], `${rank} ${t}-${n}: ${line[0]}`).toBeDefined();
+  });
+
+  it("has a teacher and a guest of their own, and keeps the fisherman and the clerk", () => {
+    expect(SPEAKER.teacher).toBe("Teacher");
+    expect(SPEAKER.guest).toBe("Guest");
+    expect(SPEAKER.ojiisan).toBe("Old fisherman");
+    expect(SPEAKER.clerk).toBe("Clerk");
+    expect(SPEAKER.shop).toBe("Shopkeeper");
   });
 });

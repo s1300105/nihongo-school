@@ -92,7 +92,8 @@
   "essay": [
     {"title": "Good news", "lines": [
       ["今夜、ワラシさんに手紙が来ました。", "Tonight a letter came for Warashi."],
-      ["家族は[さ来月]ここに来る予定です。", "さ来週", "さ来週に", "The family is due to come here the week after next.", "Warashi said the family comes the week after next: さ来週."],
+      ["手紙に「さ来週、みんなで行きます」と書いてありました。", "The letter said, “We'll all come the week after next.”"],
+      ["家族は[さ来月]ここに来る予定です。", "さ来週", "さ来週で", "The family is due to come here the week after next.", "The letter said “さ来週”, so it is さ来週."],
       ["夏の間、この家に住むことになりました。", "It's been decided they'll live in this house over the summer."],
       ["ワラシさんはうれしそうでした。", "Warashi looked happy."]
     ]},

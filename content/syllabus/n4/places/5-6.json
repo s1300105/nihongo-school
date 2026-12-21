@@ -97,7 +97,7 @@
     ["There's an elementary school on the island.", "島に[中学校]があります。", "小学校", "小学校な", "The teacher wrote “elementary school”, so it is 小学校; 中学校 is junior high."],
     ["I want to become a university student.", "[高校生]になりたいです。", "大学生", "大学生な", "The teacher wrote “university student”, so it is 大学生."],
     ["I read manga.", "[字]を読みます。", "漫画", "漫画な", "The teacher wrote “manga”, so it is 漫画."],
-    ["I review every day.", "毎日、[予習]します。", "復習", "復習を", "The teacher wrote “review”, so it is 復習; 予習 is preparing before class."]
+    ["I review every day.", "毎日、[予習]します。", "復習", "復習が", "The teacher wrote “review”, so it is 復習; 予習 is preparing before class."]
   ],
   "essay": [
     {"title": "The island school", "lines": [
@@ -107,7 +107,7 @@
     ]},
     {"title": "Manga", "lines": [
       ["人魚さんは高校生の先輩に字を習いました。", "Ningyo learned characters from an older student in high school."],
-      ["今は漫画も[読む]ようになりました。", "読める", "読まれる", "Now Ningyo can read manga too.", "For “can read”, use the potential form: 読める."],
+      ["今は漫画も[読みる]ようになりました。", "読める", "読まれる", "Now Ningyo can read manga too.", "The potential form of 読む is 読める."],
       ["私も漫画が大好きです。", "I love manga too."]
     ]}
   ],
@@ -121,7 +121,7 @@
       ["ningyo", "小学校の子どもたち、みんな泳げるようになったよ！", "All the children at the elementary school can swim now!"],
       ["you", "よかったですね！", "Say that's great.", ["よかったです。"], ["残念ですね。", "いただきます。"]],
       ["ningyo", "私も漫画が読めるようになったよ。", "And I can read manga now too."],
-      ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
+      ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["すごい！漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
       ["ningyo", "うん、とても楽しい！じゃ、またね。", "Yeah, really fun! See you."],
       ["you", "はい、また。しつれいします。", "Say see you, then end the call politely.", ["また。しつれいします。"], ["いただきます。しつれいします。", "おはようございます。しつれいします。"]],
       ["ningyo", "またね。", "Bye."]

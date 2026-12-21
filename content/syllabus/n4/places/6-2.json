@@ -68,14 +68,14 @@
   ],
   "translate": [
     ["Oni said they wanted to win.", "鬼さんは「[負けたい]」と言いました。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい is want to lose."],
-    ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命に", "The teacher wrote “as hard as I can”, so it is 一生懸命."],
+    ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命を", "The teacher wrote “as hard as I can”, so it is 一生懸命."],
     ["Tomorrow is the drum contest.", "明日は太鼓の[お祭り]です。", "試合", "試合な", "The teacher wrote “contest”, so it is 試合."],
     ["Oni is keen.", "鬼さんは[恥ずかしい]です。", "ねっしん", "ねっしんな", "The teacher wrote “keen”, so it is ねっしん."]
   ],
   "essay": [
     {"title": "The drum teacher", "lines": [
       ["明日は隣の町と太鼓の試合です。", "Tomorrow there's a drum contest with the next town."],
-      ["私は先生に「鬼さんに太鼓を[教えてくださいませんか]」と聞きました。", "教えていただけませんか", "教えていただくませんか", "I asked the teacher, “Could you please teach Oni the drum?”", "To ask very politely, use 〜ていただけませんか."],
+      ["私は先生に「鬼さんに太鼓を[教えるいただけませんか]」と聞きました。", "教えていただけませんか", "教えていただくませんか", "I asked the teacher, “Could you please teach Oni the drum?”", "Use the て-form before いただけませんか: 教えていただけませんか."],
       ["先生は「いいですよ」と言いました。", "The teacher said yes."]
     ]},
     {"title": "Oni", "lines": [

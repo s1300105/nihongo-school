@@ -61,7 +61,7 @@
   "homework": [
     ["ゆっくり[捕まえるなさい]。", "捕まえなさい", "捕まえてなさい", "Catch them slowly.", "Use the verb stem before なさい: 捕まえなさい."],
     ["早く[寝るなさい]。", "寝なさい", "寝てなさい", "Go to bed early.", "The stem of 寝る is 寝: 寝なさい."],
-    ["魚[を]触りました。", "に", "が", "I touched the fish.", "What you touch takes に: 魚に触る."],
+    ["魚に[触るました]。", "触りました", "触りませんでした", "I touched the fish.", "The ます form of 触る is 触ります, so the past is 触りました."],
     ["小さい魚を[捕まりました]。", "捕まえました", "捕まえるました", "I caught a little fish.", "To catch something (を) is 捕まえる."]
   ],
   "translate": [
@@ -87,9 +87,9 @@
     "about": "Tanuki is at the next stall, wearing a festival mask.",
     "lines": [
       ["tanuki", "こんばんは！何を捕まえましたか。", "Good evening! What did you catch?"],
-      ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["たくさん捕まえました。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
+      ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["魚をたくさん捕まえました。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
       ["tanuki", "すごい！私は捕まえられませんでした。", "Amazing! I couldn't catch any."],
-      ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえてください。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
+      ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえると簡単です。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
       ["tanuki", "じゃ、もう一度やってみます。ありがとう！", "Then I'll try once more. Thanks!"],
       ["you", "一生懸命やってください。", "Tell Tanuki to do their best.", ["一生懸命捕まえてください。"], ["いただきます。", "ごめんなさい。"]],
       ["tanuki", "じゃ、また！", "See you!"]

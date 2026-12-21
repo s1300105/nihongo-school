@@ -30,7 +30,6 @@
 | 2026-12-21 | app → content | [N4 の語の使い方のメモ・仲間分け・説明と、単語の絵の一覧を作ってほしい](content/2026-12-21_appからcontent_N4の語の説明と単語の絵の一覧.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | app → content | [誤答候補（alt）の前後の文字を戻した 61 件の意味を確かめてほしい](content/2026-12-21_appからcontent_誤答候補の前後の文字を戻した61件の意味の確認.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | assets → app | [春の関所からN4の港へ移る動画を組み込む](app/2026-12-21_assetsからapp_春の関所からN4の港へ移る動画を組み込む.md) | 出した | — |
-| 2026-12-21 | content → assets | [単語の絵：N4 の絵で意味が伝わる 95 語の一覧と構図（content-9 → assets-17）](assets/2026-12-21_contentからassets_N4の単語の絵の構図.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 出した | — |
 | 2026-12-22 | review → app | [電話と出会いで、長い選択肢を出しても相手のせりふを読めるようにしてほしい](app/2026-12-22_reviewからapp_N4の電話や出会いで相手のせりふが隠れる件.md) | 出した | — |
 | 2026-12-22 | review → app | [浜の茶屋の会話で、河童とカサを区別できるようにしてほしい](app/2026-12-22_reviewからapp_N4町2の会話で河童とカサが同じ表示になる件.md) | 出した | — |
@@ -58,6 +57,7 @@
 | 2026-12-21 | content → review | [N4 の夏の関所の天狗の台詞と、町に着いたときのあいさつ（#370）を点検してほしい](review/2026-12-21_contentからreview_N4の関所と町のあいさつの台詞の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#370](https://github.com/s1300105/nihongo-school/pull/370) |
 | 2026-12-21 | content → review | [N4 の語の使い方のメモ・仲間分け・説明（#365）を点検してほしい](review/2026-12-21_contentからreview_N4の語のメモと仲間分けの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#365](https://github.com/s1300105/nihongo-school/pull/365) |
 | 2026-12-21 | content → review | [N4 の単語の絵の一覧（#368）を点検してほしい](review/2026-12-21_contentからreview_N4の単語の絵の一覧の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#368](https://github.com/s1300105/nihongo-school/pull/368) |
+| 2026-12-21 | content → assets | [単語の絵：N4 の絵で意味が伝わる 95 語の一覧と構図（content-9 → assets-17）](assets/2026-12-21_contentからassets_N4の単語の絵の構図.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381) |
 | 2026-12-21 | assets → app | [夏の関所の背景を組み込む](app/2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
 | 2026-12-21 | assets → app | [N4の移動動画の次の素材計画を追加する](app/2026-12-21_assetsからapp_N4の移動動画の次の素材計画を追加する.md) | 済み | 2026-12-21 | 2026-12-21 | [#352](https://github.com/s1300105/nihongo-school/pull/352) |
 | 2026-12-21 | assets → app | [N4の町間移動動画を組み込む](app/2026-12-21_assetsからapp_N4の町間移動動画を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#321](https://github.com/s1300105/nihongo-school/pull/321)、[#334](https://github.com/s1300105/nihongo-school/pull/334) |

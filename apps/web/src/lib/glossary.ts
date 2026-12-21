@@ -119,7 +119,12 @@ function guessGroup(w: string, reading?: string): "ru" | "u" {
 
 // The ます stem: る-verbs drop る; う-verbs move the last sound to the い-row. (する and くる are irregular.)
 const I_ROW: Record<string, string> = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
+/** The honorific verbs whose ます-stem ends in い, not り (くださいます, いらっしゃいます, おっしゃいます, なさいます,
+ * ございます). */
+const HONORIFIC_I = ["くださる", "下さる", "いらっしゃる", "おっしゃる", "仰る", "なさる", "ござる"];
+
 function verbStem(w: string, group?: "ru" | "u"): string | null {
+  if (HONORIFIC_I.includes(w)) return `${w.slice(0, -1)}い`;
   if (w.endsWith("する")) return `${w.slice(0, -2)}し`;
   if (w === "来る" || w === "くる") return w === "来る" ? "来" : "き";
   const last = w.slice(-1);

@@ -304,7 +304,9 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
         />
       ) : (
         <>
-          <div className="relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2">
+          {/* (on a short screen the caller steps out while you answer: their last line and its replay stay in view,
+              the face in the header is enough; review of N4's calls) */}
+          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
@@ -352,6 +354,11 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
     if (start && phase === "meeting") connect();
   }, [start, phase, connect]);
   useEffect(() => onAction(action, talking), [action, talking, onAction]);
+  // While talking on the road, the development switch rests (it would sit on the answers; components/dev-switch.tsx).
+  useEffect(() => {
+    document.body.dataset.talk = "1";
+    return () => void delete document.body.dataset.talk;
+  }, []);
 
   // The last thing each of you said, in a bubble over its head (yours until your next turn).
   const them = [...bubbles].reverse().find((b) => b.who === "them");
@@ -527,7 +534,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
       onTouchMove={hand}
       onPointerDown={hand}
       onKeyDown={hand}
-      className="relative mx-auto w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3"
+      className="relative mx-auto min-h-32 w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3"
       aria-live="polite"
     >
       {bubbles.map((b, i) =>
@@ -645,7 +652,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   };
 
   return (
-    <div className="animate-rise relative shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
+    <div className="animate-rise relative max-h-[62dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
       <div className="mx-auto max-w-xl space-y-4">
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>

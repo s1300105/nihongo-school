@@ -1,0 +1,425 @@
+{
+  "region": "n4",
+  "town": "dream",
+  "title": {
+    "name": "Dream Pass",
+    "number": 8,
+    "of": 8
+  },
+  "dress": "dream_town",
+  "size": [
+    144,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -72,
+      -16
+    ],
+    [
+      72,
+      -15
+    ],
+    [
+      -72,
+      0
+    ],
+    [
+      72,
+      1
+    ]
+  ],
+  "river_w": 2,
+  "river": [
+    [
+      -78,
+      -20
+    ],
+    [
+      0,
+      -21
+    ],
+    [
+      78,
+      -20
+    ]
+  ],
+  "road": [
+    [
+      -54,
+      0
+    ],
+    [
+      -44,
+      0
+    ],
+    [
+      -33,
+      1
+    ],
+    [
+      -23,
+      2
+    ],
+    [
+      -12,
+      3
+    ],
+    [
+      -6,
+      4
+    ],
+    [
+      -2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      20,
+      -2
+    ],
+    [
+      25,
+      -2
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      37,
+      3
+    ],
+    [
+      43,
+      3
+    ],
+    [
+      54,
+      1
+    ]
+  ],
+  "towns": [
+    {
+      "id": "meadow",
+      "name": "Pampas Meadow",
+      "at": [
+        -33,
+        1
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "bell",
+      "name": "Evening Bell",
+      "at": [
+        -2,
+        5
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "summit",
+      "name": "Dream Pass",
+      "at": [
+        30,
+        0
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "name": "The pass teahouse",
+      "town": "meadow",
+      "at": [
+        -44,
+        0
+      ]
+    },
+    {
+      "name": "The signpost",
+      "town": "meadow",
+      "at": [
+        -33,
+        1
+      ]
+    },
+    {
+      "name": "The pampas grass",
+      "town": "meadow",
+      "at": [
+        -23,
+        2
+      ]
+    },
+    {
+      "name": "The memories",
+      "town": "bell",
+      "at": [
+        -12,
+        3
+      ]
+    },
+    {
+      "name": "The diary",
+      "town": "bell",
+      "at": [
+        -2,
+        5
+      ]
+    },
+    {
+      "name": "The evening bell",
+      "town": "bell",
+      "at": [
+        9,
+        2
+      ]
+    },
+    {
+      "name": "The last slope",
+      "town": "summit",
+      "at": [
+        20,
+        -2
+      ]
+    },
+    {
+      "name": "The view of the old capital",
+      "town": "summit",
+      "at": [
+        30,
+        0
+      ]
+    },
+    {
+      "name": "The summer's end",
+      "town": "summit",
+      "at": [
+        43,
+        3
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To the Summer Gate",
+    "next": "Summer Gate",
+    "at": [
+      53,
+      1
+    ]
+  },
+  "mood": {
+    "sky": "#ffb790",
+    "fog": "#ffc798",
+    "fogNear": 21,
+    "fogFar": 65,
+    "sun": "#ffdaac",
+    "sunIntensity": 1.87,
+    "hemiSky": "#e1cce6",
+    "hemiGround": "#e3aa83",
+    "hemiIntensity": 1.29,
+    "exposure": 1.06,
+    "tint": [
+      1.03,
+      0.97,
+      1.03
+    ],
+    "saturation": 1.09,
+    "bloom": 0.2,
+    "night": 0
+  },
+  "zones": [
+    {
+      "id": "meadow",
+      "at": [
+        -34,
+        0
+      ],
+      "r": 36,
+      "ground": [
+        "#b2ae56",
+        "#dfbe66"
+      ],
+      "road": "#ecbe83",
+      "bare": false,
+      "mood": {
+        "sky": "#ffb790",
+        "fog": "#ffc798",
+        "fogNear": 21,
+        "fogFar": 65,
+        "sun": "#ffdaac",
+        "sunIntensity": 1.87,
+        "hemiSky": "#e1cce6",
+        "hemiGround": "#e3aa83",
+        "hemiIntensity": 1.29,
+        "exposure": 1.06,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.09,
+        "bloom": 0.2,
+        "night": 0
+      }
+    },
+    {
+      "id": "bell",
+      "at": [
+        1,
+        0
+      ],
+      "r": 25,
+      "ground": [
+        "#87a75d",
+        "#b1bf6d"
+      ],
+      "road": "#ecbe83",
+      "bare": false,
+      "mood": {
+        "sky": "#ffb790",
+        "fog": "#f59881",
+        "fogNear": 21,
+        "fogFar": 65,
+        "sun": "#ffc291",
+        "sunIntensity": 1.87,
+        "hemiSky": "#e1cce6",
+        "hemiGround": "#e3aa83",
+        "hemiIntensity": 1.29,
+        "exposure": 1.06,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.09,
+        "bloom": 0.2,
+        "night": 0
+      }
+    },
+    {
+      "id": "summit",
+      "at": [
+        40,
+        0
+      ],
+      "r": 33,
+      "ground": [
+        "#b2ae56",
+        "#dfbe66"
+      ],
+      "road": "#ecbe83",
+      "bare": false,
+      "mood": {
+        "sky": "#ec948e",
+        "fog": "#df9da1",
+        "fogNear": 21,
+        "fogFar": 65,
+        "sun": "#ffc8a2",
+        "sunIntensity": 1.87,
+        "hemiSky": "#a2a7e9",
+        "hemiGround": "#e3aa83",
+        "hemiIntensity": 1.29,
+        "exposure": 1.06,
+        "tint": [
+          1.03,
+          0.97,
+          1.03
+        ],
+        "saturation": 1.09,
+        "bloom": 0.2,
+        "night": 0.28
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -19,
+      40,
+      14
+    ],
+    "shadowSoft": 6,
+    "skyTop": "#805288",
+    "env": [
+      "#584c85",
+      "#b1a0ad",
+      "#746d78"
+    ],
+    "land": {
+      "field": "#8eb76c",
+      "hills": [
+        "#538b66",
+        "#467956"
+      ],
+      "woods": [
+        "#287258",
+        "#4d8f63"
+      ],
+      "forest": "#426c61",
+      "rock": "#818c90"
+    },
+    "clouds": {
+      "n": 9,
+      "color": "#ffdbb2",
+      "y": 44,
+      "glow": 0.16
+    },
+    "wind": 0.53,
+    "wet": 0,
+    "contrast": 1.02,
+    "vignette": 0.19,
+    "haze": 0.1,
+    "air": []
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

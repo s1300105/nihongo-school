@@ -18,6 +18,12 @@ export const YOKAI_MODELS: Partial<Record<YokaiId | GuestId, YokaiModel>> = {
   // N4's town guests (no meeting on the road uses them yet: N4's meetings are the four above)
   ittan: { url: "/world/yokai/ittan.glb", height: 1.4 },
   karakasa: { url: "/world/yokai/karakasa.glb", height: 1.4 },
+  zashiki: { url: "/world/yokai/zashiki.glb", height: 1.4 },
+  amabie: { url: "/world/yokai/amabie.glb", height: 1.4 },
+  ningyo: { url: "/world/yokai/ningyo.glb", height: 1.4 },
+  oni: { url: "/world/yokai/oni.glb", height: 1.4 },
+  nekomata: { url: "/world/yokai/nekomata.glb", height: 1.4 },
+  baku: { url: "/world/yokai/baku.glb", height: 1.4 },
 };
 
 /** How tall a yokai stands on the road when drawn in 2D, in metres (a little shorter than the kappa on the walk). */

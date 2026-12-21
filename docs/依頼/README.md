@@ -22,9 +22,7 @@
 
 ## 出ている依頼
 
-| 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-21 | content → app | [教えた語の点検（audit-taught.ts）を N4 でも使えるようにしてほしい](app/2026-12-21_contentからapp_教えた語の点検をN4でも使えるように.md) | 受けた | 2026-12-22 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -57,6 +55,7 @@
 | 2026-12-21 | content → review | [N4 の語の使い方のメモ・仲間分け・説明（#365）を点検してほしい](review/2026-12-21_contentからreview_N4の語のメモと仲間分けの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#365](https://github.com/s1300105/nihongo-school/pull/365) |
 | 2026-12-21 | content → review | [N4 の単語の絵の一覧（#368）を点検してほしい](review/2026-12-21_contentからreview_N4の単語の絵の一覧の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#368](https://github.com/s1300105/nihongo-school/pull/368) |
 | 2026-12-21 | content → assets | [単語の絵：N4 の絵で意味が伝わる 95 語の一覧と構図（content-9 → assets-17）](assets/2026-12-21_contentからassets_N4の単語の絵の構図.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381) |
+| 2026-12-21 | content → app | [教えた語の点検（audit-taught.ts）を N4 でも使えるようにしてほしい](app/2026-12-21_contentからapp_教えた語の点検をN4でも使えるように.md) | 済み | 2026-12-22 | 2026-12-22 | [#398](https://github.com/s1300105/nihongo-school/pull/398) |
 | 2026-12-21 | assets → app | [春の関所からN4の港へ移る動画を組み込む](app/2026-12-21_assetsからapp_春の関所からN4の港へ移る動画を組み込む.md) | 済み | 2026-12-22 | 2026-12-22 | [#387](https://github.com/s1300105/nihongo-school/pull/387) |
 | 2026-12-21 | assets → app | [夏の関所の背景を組み込む](app/2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
 | 2026-12-21 | assets → app | [N4の移動動画の次の素材計画を追加する](app/2026-12-21_assetsからapp_N4の移動動画の次の素材計画を追加する.md) | 済み | 2026-12-21 | 2026-12-21 | [#352](https://github.com/s1300105/nihongo-school/pull/352) |

@@ -3,13 +3,17 @@ import Link from "next/link";
 import { FriendsBook } from "@/components/friends-book";
 import { requireSession } from "@/lib/auth";
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
-import { N5_TOWNS } from "@/lib/journey";
+import { N4_TOWNS, N5_TOWNS } from "@/lib/journey";
 import { loadFriends } from "@/lib/server/friends";
 
 /** The friends' book (docs/ゲームと学び方.md, 仲間帳): the friends met on the journey, and where each was met. */
 export default async function Friends() {
   const s = await requireSession();
-  const met = await loadFriends(s);
+  const { friends: met, guests: metG } = await loadFriends(s);
+  const guests = N4_GUESTS.map((g) => {
+    const town = metG.get(g.id);
+    return { ...g, met: town !== undefined ? N4_TOWNS.find((t) => t.number === town)?.name ?? null : null };
+  });
   const friends = FRIENDS.map((f) => {
     const town = met.get(f.id);
     const home = N5_TOWNS.find((t) => t.host === f.id);
@@ -24,11 +28,11 @@ export default async function Friends() {
         <div>
           <h1 className="text-2xl font-black">Friends</h1>
           <p className="font-bold text-stone-400">
-            {friends.filter((f) => f.met).length} of {friends.length + N4_GUESTS.length} met on your journey
+            {friends.filter((f) => f.met).length + guests.filter((g) => g.met).length} of {friends.length + N4_GUESTS.length} met on your journey
           </p>
         </div>
       </div>
-      <FriendsBook friends={friends} guests={N4_GUESTS} />
+      <FriendsBook friends={friends} guests={guests} />
     </div>
   );
 }

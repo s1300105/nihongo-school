@@ -3,9 +3,11 @@ import { InfoPop } from "@/components/pop";
 import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, secondaryButtonClass, fieldClass } from "@/components/ui";
 import { requireSession } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
+import { inNativeAppRequest } from "@/lib/server/native";
 import { formatDateTime } from "@/lib/week";
 import { requestData, saveProfile } from "./actions";
 import { Checkout } from "./checkout";
+import { DailyReminder } from "./daily-reminder";
 
 const PLANS = [
   { plan: "self_study", name: "Basic", desc: "Lessons · Practice" },
@@ -22,6 +24,9 @@ export default async function AccountPage() {
     s.supabase.from("data_requests").select("id, kind, status, result_path, created_at").order("created_at", { ascending: false }).limit(5),
   ]);
   const sub = subs?.[0];
+  // In the iOS app nothing is sold or pointed to outside Apple's in-app purchase (App Review 3.1.1):
+  // no Paddle checkout, no plan list, no word about paying elsewhere.
+  const native = await inNativeAppRequest();
   const tz = profile?.timezone ?? "UTC";
   const exportLinks: Record<string, string> = {};
   for (const r of requests ?? []) {
@@ -40,6 +45,7 @@ export default async function AccountPage() {
     <>
       <PageHeader title="Account" />
 
+      {native && !sub ? null : (
       <Card title="Subscription">
         {sub ? (
           <p>
@@ -47,9 +53,11 @@ export default async function AccountPage() {
             {PLANS.find((p) => p.plan === sub.plan)?.name}
             {sub.current_period_end ? ` · renews ${formatDateTime(sub.current_period_end, tz)}` : ""}
             {sub.cancel_at ? ` · ends ${formatDateTime(sub.cancel_at, tz)}` : ""}
-            <span className="ml-2">
-              <InfoPop label="Change or cancel">To change or cancel, use the link in your Paddle receipt email.</InfoPop>
-            </span>
+            {native ? null : (
+              <span className="ml-2">
+                <InfoPop label="Change or cancel">To change or cancel, use the link in your Paddle receipt email.</InfoPop>
+              </span>
+            )}
           </p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
@@ -68,6 +76,9 @@ export default async function AccountPage() {
           </div>
         )}
       </Card>
+      )}
+
+      {native ? <DailyReminder /> : null}
 
       <Card title="Profile">
         <form action={saveProfile} className="grid gap-3 sm:grid-cols-2">
@@ -101,6 +112,11 @@ export default async function AccountPage() {
               <input name="confirm" placeholder="Type DELETE" className={`${fieldClass} w-36`} />
               <button className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Delete</button>
             </form>
+            <p className="mt-2 max-w-sm text-xs text-stone-500">
+              {native
+                ? "This deletes your account and all your progress right away."
+                : "This deletes your account and all your progress right away. It does not cancel a paid plan: cancel it first with the link in your Paddle receipt email."}
+            </p>
           </Reveal>
         </div>
         <ul className="mt-3 space-y-1 text-sm">

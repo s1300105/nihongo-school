@@ -90,6 +90,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | 場所 | 中身 | 言語 |
 |---|---|---|
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
+| `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
 | `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |

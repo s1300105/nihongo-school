@@ -10,7 +10,7 @@ import { GlossaryProvider, Glossed } from "@/components/word-card";
 import { CALLER_LOOK } from "@/lib/caller-look";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
-import { saidRight, withNumbersRead } from "@/lib/lesson/kana";
+import { saidLine } from "@/lib/lesson/kana";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
@@ -423,7 +423,7 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
       ) : null}
 
       {phase === "ended" ? (
-        <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-[78%] flex-col rounded-t-[2rem] bg-[#fdf6ea]/95 pt-5 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur animate-rise">
+        <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-[78%] flex-col rounded-t-[2rem] bg-[#fdf6ea]/95 pt-5 pb-[env(safe-area-inset-bottom)] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur animate-rise">
           <Ended
             call={call}
             said={said}
@@ -601,7 +601,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
       setHeard(alts[0] ?? "");
       setProblem(null);
-      if (saidRight(alts.flatMap(withNumbersRead), line.answers)) finish(true, alts[0] ?? "");
+      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong)) finish(true, alts[0] ?? "");
       else if (tries + 1 >= 2) {
         setTries(2);
         setMissed(true);
@@ -645,7 +645,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   };
 
   return (
-    <div className="animate-rise relative shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-7 text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
+    <div className="animate-rise relative shrink-0 rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
       <div className="mx-auto max-w-xl space-y-4">
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>

@@ -6,6 +6,7 @@
  * (lib/speech.ts: the public "speech" bucket); a text with no recording is read by the browser's speech engine.
  * Sound effects can be turned off (kept in localStorage).
  */
+import { buzz } from "@/lib/native";
 import { speechUrl, type Voice, wordSpeechText } from "@/lib/speech";
 
 const KEY = "sound-off";
@@ -100,6 +101,7 @@ function synth(kind: Kind) {
 
 /** Plays an effect; the function it returns stops it (for a long one, such as the pencil, cut short). */
 export function play(kind: Kind): () => void {
+  if (kind === "right" || kind === "wrong") buzz(kind); // the iOS app also taps the phone, sound on or off
   if (!soundOn()) return () => {};
   try {
     const a = sample(kind).cloneNode(true) as HTMLAudioElement; // (a copy, so quick taps can overlap)

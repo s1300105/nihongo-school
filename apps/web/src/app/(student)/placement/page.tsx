@@ -1,5 +1,6 @@
 import { ButtonLink, Card } from "@/components/ui";
 import { QUESTIONS } from "@/lib/placement";
+import { inNativeAppRequest } from "@/lib/server/native";
 import { PlacementForm } from "./placement-form";
 
 const LABELS: Record<string, string> = {
@@ -17,7 +18,8 @@ export default async function Placement({ searchParams }: { searchParams: Promis
         <p className="mb-4 text-sm text-stone-600">
           Your path starts here. You can move up any time by passing the final test.
         </p>
-        <ButtonLink href="/account">Choose a plan</ButtonLink>
+        {/* The iOS app sells nothing outside Apple's in-app purchase (App Review 3.1.1). */}
+        {(await inNativeAppRequest()) ? <ButtonLink href="/home">Start learning</ButtonLink> : <ButtonLink href="/account">Choose a plan</ButtonLink>}
       </Card>
     );
   }

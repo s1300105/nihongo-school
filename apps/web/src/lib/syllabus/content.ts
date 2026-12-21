@@ -7,7 +7,7 @@
  *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
  *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
- *   dialogue:  [[speaker, ja, en]]                                                             the scene that ends lesson 3
+ *   dialogue:  [[speaker, ja, en, ("turn"|"wrong")?]]                                                          the scene that ends lesson 3
  *   questions: [[question_en, right_en, wrong_en, wrong_en]]                                   about the scene, asked after hearing it
  *   kana:      { "<kana or rule>": { "note"?: "...", "examples"?: [[kana word, meaning_en]] } }   (kana places) how each is shown
  *   read:      [[kana word, meaning_en]]                                                       (kana places) words to read with the kana so far
@@ -45,6 +45,9 @@ export const MIN_SENTENCES = 30;
 /** Places that teach kana have few words to write sentences with. */
 export const MIN_SENTENCES_KANA = 10;
 export const MIN_USES = { use: 3, know: 1, grammar: 3 };
+/** What the content aims for (docs/教材の書き方.md), shown as warnings for now: practice sentences other than the
+ * word's own card example, and new words in one lesson. */
+export const AIM = { otherSentences: { use: 3, know: 2 }, newWords: 4 };
 
 export type PlaceItem = {
   kind: "word" | "grammar" | "kana";
@@ -74,7 +77,7 @@ export type PlaceFile = {
   words?: Record<string, [string, string, string]>;
   grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
-  dialogue?: [string, string, string][];
+  dialogue?: ([string, string, string] | [string, string, string, string])[];
   questions?: [string, string, string, string][];
   kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
   read?: [string, string][];
@@ -85,8 +88,8 @@ export type PlaceFile = {
   meet?: { who: string; about: string; new?: Record<string, string>; lines: (string | string[])[][] };
 };
 
-/** Who can call: the kappa and the yokai of the towns. */
-export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune"] as const;
+/** Who can call: the kappa, the yokai of the towns, and from N4 on each town's guest (lib/mascot.ts, GUEST_IDS). */
+export const CALLERS = ["kappa", "chochin", "tengu", "tanuki", "kitsune", "ittan", "karakasa", "zashiki", "amabie", "ningyo", "oni", "nekomata", "baku"] as const;
 export type Caller = (typeof CALLERS)[number];
 /** Who can be met on the road: the yokai of the towns (the kappa walks with you). */
 export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisfies readonly Caller[];
@@ -94,7 +97,7 @@ export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisf
  * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
 export type BuiltCallLine =
   | { who: Caller; ja: string; en: string }
-  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[] };
+  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
@@ -232,7 +235,7 @@ export type BuiltPlace = {
     detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
   }[];
   sentences: BuiltSentence[];
-  dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][] }[];
+  dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][]; turn?: boolean; wrong?: boolean }[];
   questions?: { question: string; right: string; wrong: string[] }[];
   // Places that teach kana: the kana (letters and rules) in teaching order, words to read, and each text's readings.
   kana?: { code: string; label: string; script: "hiragana" | "katakana"; rule: boolean; romaji: string; lesson: 1 | 2; note?: string; examples?: { kana: string; en: string; romaji: string }[] }[];
@@ -367,8 +370,9 @@ export async function buildPlace(
     kanaBefore?: PlaceItem[]; // the kana taught at earlier places, for what kana places may show
     explanations?: Record<string, Explanation>; // the wording of homework reasons written "pair: A / B"
   } = {},
-): Promise<{ errors: string[]; built: BuiltPlace }> {
+): Promise<{ errors: string[]; warnings: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const where = `${place.townJa} ${place.number}`;
   const lesson = lessonOf(place, file);
   const words = place.items.filter((i) => i.kind === "word");
@@ -498,6 +502,10 @@ export async function buildPlace(
   const kappaRow = async (kappa: string, fix: string, alt: string, en: string, reason: string, what: string, sound = false): Promise<BuiltHomework | null> => {
     const bad = (why: string) => errors.push(`${where} ${what}「${kappa}」：${why}`);
     const ja = kappa.replace(/\[[^\]]*\]/, fix);
+    // The right sentence with the fix put in: an ending said twice means the [ ] does not cover what the fix replaces
+    // (行きましたした, 好きじゃありませんです, 暑いときとき).
+    const twice = DOUBLED.exec(ja)?.[0] ?? doubledAtFix(kappa, fix);
+    if (twice) bad(`直しを入れた文で「${twice}」が重なる（[ ] の範囲を確かめる）`);
     const t = await checked(ja, what);
     const hp = homeworkParts(kappa, fix, t.tiles);
     if (!hp) {
@@ -613,9 +621,12 @@ export async function buildPlace(
 
   const lines = file.dialogue ?? [];
   if (lines.length < 4 || lines.length > 10) errors.push(`${where} 会話が ${lines.length} 行（4〜10 行）`);
-  for (const [who, ja, en] of lines) {
+  for (const [who, ja, en, mark] of lines) {
     const t = await checked(ja, "会話");
-    built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar });
+    // (a 4th entry marks your line: "turn" — the scene turns here, it does not answer the line before; "wrong" — a
+    // mistake the scene then corrects, never practised)
+    if (mark !== undefined && mark !== "turn" && mark !== "wrong") errors.push(`${where} 会話の 4 つ目は "turn" か "wrong"：${JSON.stringify(mark)}`);
+    built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar, ...(mark === "turn" ? { turn: true } : mark === "wrong" ? { wrong: true } : {}) });
   }
   if (file.call) built.call = await buildCall(file.call, where, checked, errors);
   if (file.meet) {
@@ -670,7 +681,19 @@ export async function buildPlace(
     const more = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja && readable(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, 3);
     if (more.length) w.more = more.map((x) => ({ ja: x.ja, en: x.en }));
   }
-  return { errors, built };
+  // Warnings (not errors yet): words practised in too few sentences besides their card's example, and lessons
+  // that bring many new words at once.
+  for (const w of built.words) {
+    const aim = AIM.otherSentences[w.tier === "know" ? "know" : "use"];
+    const n = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja).length;
+    if (n < aim) warnings.push(`${where} 語「${w.label}」：カードの例文と別の例文が ${n} 文（${aim} 文が目安）`);
+  }
+  for (const n of [1, 2] as const) {
+    const fresh = built.words.filter((w) => w.lesson === n);
+    if (fresh.length > AIM.newWords)
+      warnings.push(`${where} ${n}回目の新しい語が ${fresh.length} 語（use ${fresh.filter((w) => w.tier !== "know").length}・know ${fresh.filter((w) => w.tier === "know").length}。${AIM.newWords} 語までが目安）`);
+  }
+  return { errors, warnings, built };
 }
 
 /** A word's part of speech and notes: the notes file wins over the syllabus (これ is a pronoun, not an interjection). */
@@ -683,6 +706,21 @@ function wordNote(item: PlaceItem, note?: WordNote): Partial<BuiltWord> {
     ...(note?.related?.length ? { related: note.related } : {}),
     ...(note?.group ? { group: note.group } : {}),
   };
+}
+
+/** Endings said twice, which no right sentence has (行きましたした, 好きじゃありませんです, 泳げるようになりしました). */
+export const DOUBLED = /ました(?:した|でした)|ません(?:でした)?です|ですです|でしたでした|になりしました/;
+/** The same kana on both sides of where the fix goes in (暑い[とき]とき): the [ ] left out a piece the fix repeats. */
+export function doubledAtFix(kappa: string, fix: string): string | null {
+  const m = kappa.match(/^(.*)\[[^\]]*\](.*)$/s);
+  if (!m) return null;
+  const [, left, right] = m;
+  for (let n = 4; n >= 2; n--) {
+    const kana = (x: string) => /^[ぁ-ん]+$/.test(x);
+    if (fix.length >= n && kana(fix.slice(0, n)) && left.endsWith(fix.slice(0, n))) return fix.slice(0, n).repeat(2);
+    if (fix.length >= n && kana(fix.slice(-n)) && right.startsWith(fix.slice(-n))) return fix.slice(-n).repeat(2);
+  }
+  return null;
 }
 
 /** The limits of a phone call: how many lines and turns, and how long its English lines may be. */
@@ -729,8 +767,12 @@ async function buildCall(
         const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
         if (t.readings?.length) readings.push(t.readings.join(""));
       }
-      for (const w of wrong) await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
-      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong });
+      const wrongReadings: string[] = [];
+      for (const w of wrong) {
+        const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
+        if (t.readings?.length) wrongReadings.push(t.readings.join(""));
+      }
+      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])] });
     } else {
       const [who, ja, en] = row as string[];
       if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {

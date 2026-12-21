@@ -17,6 +17,7 @@ import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { makeNotebook } from "./notebook";
 import { strengthOf, type Memory, type Strength } from "@/lib/memory";
+import { readsSentence } from "./readable";
 
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
 export const REVIEW_MAX = 10;
@@ -98,7 +99,7 @@ export function readableSentences(places: readonly PlaceData[], met: ReadonlySet
   for (const p of [...places].sort((a, b) => a.seq - b.seq))
     for (const s of p.content.sentences) {
       if (seen.has(s.ja)) continue;
-      if (s.words.every((c) => met.has(c)) && s.grammar.every((alts) => alts.some((c) => met.has(c)))) {
+      if (readsSentence(s, met)) {
         seen.add(s.ja);
         out.push(s);
       }

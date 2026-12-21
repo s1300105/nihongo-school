@@ -1,5 +1,6 @@
 import { BookOpen, Bot, Layers, Video } from "lucide-react";
 import Link from "next/link";
+import { inNativeAppRequest } from "@/lib/server/native";
 import { LoginForm } from "./login-form";
 
 const WEEK = [
@@ -49,7 +50,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
           <p className="mt-2 text-stone-500">No password needed.</p>
           {error ? <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">Sign-in failed. Please try again.</p> : null}
-          <LoginForm next={next?.startsWith("/") ? next : "/home"} />
+          <LoginForm next={next?.startsWith("/") ? next : "/home"} native={await inNativeAppRequest()} />
           <p className="mt-8 text-xs text-stone-400">
             By signing in you agree to our{" "}
             <Link href="/legal" className="underline underline-offset-2 hover:text-stone-600">

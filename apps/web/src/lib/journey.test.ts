@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { currentPlace, placeStops, reachedTown, regionStates } from "./journey";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { currentPlace, GATES, N4_TOWNS, placeStops, reachedTown, regionStates, townOfMap, TOWNS, walkingRank } from "./journey";
 
 describe("placeStops", () => {
   const place = (number: number, done: number[] = [], hasContent = true) => ({
@@ -53,5 +55,48 @@ describe("regionStates", () => {
   it("moves on once a region's gate is passed", () => {
     expect(regionStates(["n5"])).toEqual(["done", "current", "locked", "locked", "locked"]);
     expect(regionStates(["n5", "n4", "n3", "n2", "n1"])).toEqual(["done", "done", "done", "done", "done"]);
+  });
+});
+
+describe("regionStates with the region walked", () => {
+  it("a student placed at N4 is in N4 without passing the Spring Gate", () => {
+    expect(regionStates([], "n4")).toEqual(["done", "current", "locked", "locked", "locked"]);
+  });
+  it("past the Spring Gate, N4 is the region you are in even while N5's towns are still walked", () => {
+    expect(regionStates(["n5"], "n5")).toEqual(["done", "current", "locked", "locked", "locked"]);
+  });
+});
+
+describe("walkingRank", () => {
+  it("walks the student's rank once its lessons are in", () => {
+    expect(walkingRank("n4", ["n5", "n4"])).toBe("n4");
+    expect(walkingRank("n5", ["n5", "n4"])).toBe("n5");
+  });
+  it("stays on the region below until then", () => {
+    expect(walkingRank("n4", ["n5"])).toBe("n5");
+    expect(walkingRank("n4", [])).toBe("n5");
+  });
+  it("a rank above the built ones walks the last built region with lessons", () => {
+    expect(walkingRank("n3", ["n5", "n4"])).toBe("n4");
+    expect(walkingRank("n1", ["n5"])).toBe("n5");
+  });
+});
+
+describe("the built regions' towns", () => {
+  it("N4 has eight towns, each with its 3D map built and its title as on the map", () => {
+    expect(N4_TOWNS.map((t) => t.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    for (const t of N4_TOWNS) {
+      const file = join(__dirname, "../../public/world", t.map!, "region.json");
+      expect(existsSync(file), t.map).toBe(true);
+      const title = JSON.parse(readFileSync(file, "utf8")).title;
+      expect(title).toEqual({ name: t.name, number: t.number, of: 8 });
+    }
+  });
+  it("every map belongs to one town, in its own region", () => {
+    for (const [rank, towns] of Object.entries(TOWNS)) for (const t of towns) expect(townOfMap(t.map!)).toMatchObject({ rank, number: t.number });
+  });
+  it("N4's gate is not built yet; N5's is", () => {
+    expect(GATES.n5.built).toBe(true);
+    expect(GATES.n4.built).toBe(false);
   });
 });

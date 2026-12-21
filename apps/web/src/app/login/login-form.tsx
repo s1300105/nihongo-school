@@ -3,9 +3,14 @@
 import { Mail, MailCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
+import { APP_SCHEME, inNativeApp, nativePlugin } from "@/lib/native";
 import { createClient, createLinkSender } from "@/lib/supabase/browser";
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, native = false }: { next: string; native?: boolean }) {
+  // App Review 4.8: an app that offers Google sign-in must also offer Sign in with Apple. Until the
+  // Apple provider is set up, the iOS app offers only the email link.
+  const apple = process.env.NEXT_PUBLIC_APPLE_SIGN_IN === "1";
+  const showGoogle = !native || apple;
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [code, setCode] = useState<string | null>(null);
@@ -27,9 +32,45 @@ export function LoginForm({ next }: { next: string }) {
     setState(error ? "error" : "sent");
   }
 
-  async function google() {
-    await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
+  async function oauth(provider: "google" | "apple") {
+    const browser = nativePlugin("Browser");
+    if (inNativeApp() && browser) {
+      // In the iOS app, Google refuses to sign in inside the app's web view. Sign in on Apple's
+      // browser sheet instead; it comes back to the app's URL scheme, and the listener below hands
+      // the code to /auth/callback here, where this web view's cookie holds the PKCE verifier.
+      const { data } = await createClient().auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: `${APP_SCHEME}://auth/callback?next=${encodeURIComponent(next)}`, skipBrowserRedirect: true },
+      });
+      if (data?.url) await browser.open({ url: data.url, presentationStyle: "popover" });
+      return;
+    }
+    await createClient().auth.signInWithOAuth({ provider, options: { redirectTo: redirectTo() } });
   }
+  const google = () => oauth("google");
+  // Sign in with Apple: the App Store asks for it next to Google (guideline 4.8). Shown once the Apple
+  // provider is set up in Supabase Auth and NEXT_PUBLIC_APPLE_SIGN_IN=1 is set.
+  const signInWithApple = () => oauth("apple");
+
+  // iOS app: the browser sheet opens nihongoschool://auth/callback?code=…; finish signing in here.
+  useEffect(() => {
+    const app = nativePlugin("App");
+    if (!app) return;
+    let handle: { remove(): Promise<void> } | null = null;
+    let gone = false;
+    // The bridge returns the handle itself (not a promise); Promise.resolve takes either.
+    void Promise.resolve(
+      app.addListener("appUrlOpen", ({ url }) => {
+        if (!url.startsWith(`${APP_SCHEME}://auth/callback`)) return;
+        void nativePlugin("Browser")?.close().catch(() => {});
+        window.location.replace(`/auth/callback${new URL(url).search}`);
+      }),
+    ).then((h) => (gone ? void h.remove() : (handle = h)));
+    return () => {
+      gone = true;
+      void handle?.remove();
+    };
+  }, []);
 
   // While the link is out, check whether another device has signed this browser in.
   useEffect(() => {
@@ -95,9 +136,12 @@ export function LoginForm({ next }: { next: string }) {
         </button>
         {state === "error" ? <p className="text-sm text-red-600">Could not send the link. Please try again.</p> : null}
       </form>
+      {showGoogle || apple ? (
       <div className="flex items-center gap-3 text-xs text-stone-400">
         <span className="h-px flex-1 bg-stone-200" /> or <span className="h-px flex-1 bg-stone-200" />
       </div>
+      ) : null}
+      {showGoogle ? (
       <button onClick={google} className={`${secondaryButtonClass} w-full py-3`}>
         <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
           <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7Z" />
@@ -107,6 +151,15 @@ export function LoginForm({ next }: { next: string }) {
         </svg>
         Continue with Google
       </button>
+      ) : null}
+      {apple ? (
+        <button onClick={signInWithApple} className="flex w-full items-center justify-center gap-2 rounded-xl bg-black py-3 text-sm font-semibold text-white hover:bg-stone-800">
+          <svg viewBox="0 0 24 24" className="size-4" aria-hidden fill="currentColor">
+            <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4Z" />
+          </svg>
+          Continue with Apple
+        </button>
+      ) : null}
     </div>
   );
 }

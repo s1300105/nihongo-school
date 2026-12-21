@@ -17,6 +17,16 @@ export function DevSwitch({ accounts, userId }: { accounts: DevAccounts; userId:
   const [open, setOpen] = useState<Seat | null>(null);
   const [pending, start] = useTransition();
   const box = useRef<HTMLDivElement>(null);
+  // It rests during a call or a meeting (full screen, or on the road: body[data-talk]), where it would sit on the
+  // answer buttons and the answers (review of N4's calls).
+  const [talk, setTalk] = useState(false);
+  useEffect(() => {
+    const look = () => setTalk(document.body.dataset.talk === "1");
+    look();
+    const watch = new MutationObserver(look);
+    watch.observe(document.body, { attributes: true, attributeFilter: ["data-talk"] });
+    return () => watch.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -31,6 +41,7 @@ export function DevSwitch({ accounts, userId }: { accounts: DevAccounts; userId:
     else start(() => switchTo(a.id, home));
   }
 
+  if (talk || /^\/(call|meet)\//.test(path)) return null;
   return (
     <div ref={box} className="fixed right-4 bottom-20 z-50 lg:bottom-4" lang="ja">
       {open ? (

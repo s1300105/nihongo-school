@@ -24,7 +24,6 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-21 | app → assets | [春の関所（N5 町8）から N4 町1「港の倉庫街」への移動の動画](assets/2026-12-21_appからassets_春の関所からN4町1への移動動画.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | app → content | [N4 の夏の関所の天狗の台詞と、N4 の町に着いたときのあいさつを書いてほしい](content/2026-12-21_appからcontent_N4の夏の関所と町に着いたときの台詞.md) | 出した | — |
 | 2026-12-21 | app → content | [N4 の太鼓の先生と旅館の客を、話し手 teacher・guest にしてほしい](content/2026-12-21_appからcontent_N4の太鼓の先生と旅館の客の話し手.md) | 受けた | 2026-12-21 |
 | 2026-12-21 | app → content | [N4 の語の使い方のメモ・仲間分け・説明と、単語の絵の一覧を作ってほしい](content/2026-12-21_appからcontent_N4の語の説明と単語の絵の一覧.md) | 出した | — |
@@ -58,6 +57,7 @@
 | 2026-12-21 | app → review | [N4 の点検の道具の変更（#303）を点検してほしい](review/2026-12-21_appからreview_N4の点検の道具の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#303](https://github.com/s1300105/nihongo-school/pull/303) |
 | 2026-12-21 | app → content | [N4 の町と場所を本番に入れる SQL と、町6 の地図の名前](content/2026-12-21_appからcontent_N4の町と場所のSQLと町6の地図名.md) | 済み | 2026-12-21 | 2026-12-21 | [[#326](https://github.com/s1300105/nihongo-school/pull/326)](https://github.com/s1300105/nihongo-school[#326](https://github.com/s1300105/nihongo-school/pull/326)) |
 | 2026-12-21 | app → content | [N4 の教材に残る、教える前に使っている形（13 文）を直してほしい](content/2026-12-21_appからcontent_N4の教材に残る未習の15件.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
+| 2026-12-21 | app → assets | [春の関所（N5 町8）から N4 町1「港の倉庫街」への移動の動画](assets/2026-12-21_appからassets_春の関所からN4町1への移動動画.md) | 済み | 2026-12-21 | 2026-12-21 | [#361](https://github.com/s1300105/nihongo-school/pull/361) |
 | 2026-12-20 | content → review | [N4 の町2〜8 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町2〜8の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-20 | content → review | [N4 の町1 の教材（#268）の点検](review/2026-12-20_contentからreview_N4町1の教材の点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-20 | content → app | [N4 の町2〜8 の教材（#268）を読み込めるようにしてほしい：電話の相手・話し手の名前・点検の道具](app/2026-12-20_contentからapp_N4町2〜8の教材の読み込み.md) | 済み | 2026-12-20 | 2026-12-21 | [#297](https://github.com/s1300105/nihongo-school/pull/297)、[#303](https://github.com/s1300105/nihongo-school/pull/303) |

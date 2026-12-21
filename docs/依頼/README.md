@@ -40,7 +40,7 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | review → app | [N4 の正答文と学習順、N5 と合わせた検査をお願いします](app/2026-12-21_reviewからapp_教材の正答文と両級の読み込みの検査.md) | 済み | 2026-12-21 | 2026-12-21 | [#297](https://github.com/s1300105/nihongo-school/pull/297)、[#303](https://github.com/s1300105/nihongo-school/pull/303) |
-| 2026-12-21 | review → app | [電話と出会いで、選択式の誤答をそのまま言うと正解になる件](app/2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md) | 済み | 2026-12-21 | 2026-12-21 | PRNUM |
+| 2026-12-21 | review → app | [電話と出会いで、選択式の誤答をそのまま言うと正解になる件](app/2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md) | 済み | 2026-12-21 | 2026-12-21 | [#344](https://github.com/s1300105/nihongo-school/pull/344) |
 | 2026-12-21 | content → review | [N4 全8町の再点検の指摘（#268 のコメント）を直したので確かめてほしい](review/2026-12-21_contentからreview_N4全8町の再点検の指摘の確認.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)・[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | content → review | [N4 全8町の直し（#268・#278）の再点検](review/2026-12-21_contentからreview_N4全8町の再点検.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)・[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | assets → app | [夏の関所の背景を組み込む](app/2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |

@@ -22,7 +22,7 @@ nihongo-app（Claude Code。開発・取りまとめ）に頼みたいことを�
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | review | [N4 の正答文と学習順、N5 と合わせた検査をお願いします](2026-12-21_reviewからapp_教材の正答文と両級の読み込みの検査.md) | 済み | 2026-12-21 | 2026-12-21 | [#297](https://github.com/s1300105/nihongo-school/pull/297)、[#303](https://github.com/s1300105/nihongo-school/pull/303) |
-| 2026-12-21 | review | [電話と出会いで、選択式の誤答をそのまま言うと正解になる件](2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md) | 済み | 2026-12-21 | 2026-12-21 | PRNUM |
+| 2026-12-21 | review | [電話と出会いで、選択式の誤答をそのまま言うと正解になる件](2026-12-21_reviewからapp_N4の電話と出会いの誤答が発話で通る件.md) | 済み | 2026-12-21 | 2026-12-21 | [#344](https://github.com/s1300105/nihongo-school/pull/344) |
 | 2026-12-21 | assets | [夏の関所の背景を組み込む](2026-12-21_assetsからapp_夏の関所の背景を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#315](https://github.com/s1300105/nihongo-school/pull/315)、[#319](https://github.com/s1300105/nihongo-school/pull/319) |
 | 2026-12-21 | assets | [N4の獏の峠と獏を組み込む](2026-12-21_assetsからapp_N4の獏の峠と獏を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#301](https://github.com/s1300105/nihongo-school/pull/301)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |
 | 2026-12-21 | assets | [N4の猫又の宿場町と猫又を組み込む](2026-12-21_assetsからapp_N4の猫又の宿場町と猫又を組み込む.md) | 済み | 2026-12-21 | 2026-12-21 | [#314](https://github.com/s1300105/nihongo-school/pull/314)、[#317](https://github.com/s1300105/nihongo-school/pull/317) |

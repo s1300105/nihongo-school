@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-22 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | なし（[#377 のコメント](https://github.com/s1300105/nihongo-school/pull/377#issuecomment-7918116258)） |
 | 関係する文書 | [台本のPR #377](https://github.com/s1300105/nihongo-school/pull/377)・[計画のreview-7](../../計画.md) |
 
 ## 何のため

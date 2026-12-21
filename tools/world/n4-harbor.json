@@ -1,0 +1,525 @@
+{
+  "region": "n4",
+  "town": "harbor",
+  "title": {
+    "name": "Harbor Town",
+    "number": 1,
+    "of": 8
+  },
+  "dress": "harbor_town",
+  "size": [
+    120,
+    96
+  ],
+  "rim": {
+    "h": 5,
+    "width": 10,
+    "gap": 17
+  },
+  "openings": [
+    [
+      -60,
+      -24
+    ],
+    [
+      60,
+      -24
+    ]
+  ],
+  "river_w": 16,
+  "river": [
+    [
+      -70,
+      -24
+    ],
+    [
+      -30,
+      -24
+    ],
+    [
+      0,
+      -24
+    ],
+    [
+      30,
+      -24
+    ],
+    [
+      70,
+      -24
+    ]
+  ],
+  "piers": [
+    {
+      "line": [
+        [
+          -38,
+          -4
+        ],
+        [
+          -38,
+          -23
+        ]
+      ],
+      "w": 3.2,
+      "y": 0.12
+    },
+    {
+      "line": [
+        [
+          -15,
+          -4
+        ],
+        [
+          -15,
+          -16
+        ]
+      ],
+      "w": 2,
+      "y": 0.12
+    },
+    {
+      "line": [
+        [
+          2,
+          -4
+        ],
+        [
+          2,
+          -14
+        ]
+      ],
+      "w": 2,
+      "y": 0.12
+    },
+    {
+      "line": [
+        [
+          21,
+          -4
+        ],
+        [
+          21,
+          -19
+        ]
+      ],
+      "w": 3.2,
+      "y": 0.12
+    },
+    {
+      "line": [
+        [
+          40,
+          -4
+        ],
+        [
+          40,
+          -23
+        ]
+      ],
+      "w": 3.2,
+      "y": 0.12
+    }
+  ],
+  "road": [
+    [
+      -38,
+      -21
+    ],
+    [
+      -38,
+      -13
+    ],
+    [
+      -38,
+      -6
+    ],
+    [
+      -36,
+      0
+    ],
+    [
+      -30,
+      3
+    ],
+    [
+      -23,
+      4
+    ],
+    [
+      -18,
+      8
+    ],
+    [
+      -12,
+      12
+    ],
+    [
+      -5,
+      11
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      16,
+      -1
+    ],
+    [
+      21,
+      -4
+    ],
+    [
+      26,
+      -2
+    ],
+    [
+      31,
+      1
+    ],
+    [
+      37,
+      0
+    ],
+    [
+      40,
+      -5
+    ],
+    [
+      40,
+      -13
+    ],
+    [
+      40,
+      -21
+    ]
+  ],
+  "towns": [
+    {
+      "id": "wharf",
+      "name": "West Pier",
+      "at": [
+        -33,
+        -2
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "delivery",
+      "name": "Cart Road",
+      "at": [
+        -4,
+        6
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "quay",
+      "name": "Clock Quay",
+      "at": [
+        30,
+        -2
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "town": "wharf",
+      "name": "The pier",
+      "at": [
+        -38,
+        -13
+      ]
+    },
+    {
+      "town": "wharf",
+      "name": "The warehouse",
+      "at": [
+        -36,
+        0
+      ]
+    },
+    {
+      "town": "wharf",
+      "name": "The sail loft",
+      "at": [
+        -23,
+        4
+      ]
+    },
+    {
+      "town": "delivery",
+      "name": "The cart road",
+      "at": [
+        -12,
+        12
+      ]
+    },
+    {
+      "town": "delivery",
+      "name": "The fish shed",
+      "at": [
+        0,
+        7
+      ]
+    },
+    {
+      "town": "delivery",
+      "name": "The harbor office",
+      "at": [
+        10,
+        1
+      ]
+    },
+    {
+      "town": "quay",
+      "name": "The sailing ship",
+      "at": [
+        21,
+        -4
+      ]
+    },
+    {
+      "town": "quay",
+      "name": "The warehouse clock",
+      "at": [
+        31,
+        1
+      ]
+    },
+    {
+      "town": "quay",
+      "name": "The pier at noon",
+      "at": [
+        40,
+        -13
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Beach Teahouse",
+    "next": "Beach Teahouse",
+    "at": [
+      40,
+      -20
+    ]
+  },
+  "mood": {
+    "sky": "#c8e9ed",
+    "fog": "#d1ebeb",
+    "fogNear": 30,
+    "fogFar": 108,
+    "sun": "#fff0cf",
+    "sunIntensity": 1.95,
+    "hemiSky": "#e6f6ff",
+    "hemiGround": "#97a488",
+    "hemiIntensity": 1.33,
+    "exposure": 1.04,
+    "tint": [
+      1.01,
+      1,
+      1
+    ],
+    "saturation": 1.06,
+    "bloom": 0.16,
+    "night": 0
+  },
+  "zones": [
+    {
+      "id": "wharf",
+      "at": [
+        -33,
+        -2
+      ],
+      "r": 22,
+      "ground": [
+        "#c8bb96",
+        "#ddceab"
+      ],
+      "road": "#cbac82",
+      "bare": true,
+      "mood": {
+        "sky": "#c8e9ed",
+        "fog": "#d1ebeb",
+        "fogNear": 22,
+        "fogFar": 85,
+        "sun": "#fff0cf",
+        "sunIntensity": 1.85,
+        "hemiSky": "#e6f6ff",
+        "hemiGround": "#97a488",
+        "hemiIntensity": 1.33,
+        "exposure": 1.04,
+        "tint": [
+          1.01,
+          1,
+          1
+        ],
+        "saturation": 1.06,
+        "bloom": 0.16,
+        "night": 0
+      },
+      "effect": "mist",
+      "effectAt": [
+        -35,
+        -18
+      ],
+      "effectR": 16
+    },
+    {
+      "id": "delivery",
+      "at": [
+        -4,
+        6
+      ],
+      "r": 22,
+      "ground": [
+        "#a0bd6b",
+        "#84ac62"
+      ],
+      "road": "#cbac82",
+      "bare": false,
+      "mood": {
+        "sky": "#c8e9ed",
+        "fog": "#d1ebeb",
+        "fogNear": 33,
+        "fogFar": 108,
+        "sun": "#fff0cf",
+        "sunIntensity": 2.0500000000000003,
+        "hemiSky": "#e6f6ff",
+        "hemiGround": "#97a488",
+        "hemiIntensity": 1.33,
+        "exposure": 1.04,
+        "tint": [
+          1.01,
+          1,
+          1
+        ],
+        "saturation": 1.06,
+        "bloom": 0.16,
+        "night": 0
+      }
+    },
+    {
+      "id": "quay",
+      "at": [
+        30,
+        -2
+      ],
+      "r": 22,
+      "ground": [
+        "#c8bb96",
+        "#ddceab"
+      ],
+      "road": "#cbac82",
+      "bare": true,
+      "mood": {
+        "sky": "#c8e9ed",
+        "fog": "#d1ebeb",
+        "fogNear": 44,
+        "fogFar": 131,
+        "sun": "#fff0cf",
+        "sunIntensity": 2.25,
+        "hemiSky": "#e6f6ff",
+        "hemiGround": "#97a488",
+        "hemiIntensity": 1.33,
+        "exposure": 1.04,
+        "tint": [
+          1.01,
+          1,
+          1
+        ],
+        "saturation": 1.06,
+        "bloom": 0.16,
+        "night": 0
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -31,
+        28
+      ],
+      "r": 13,
+      "h": 3
+    },
+    {
+      "at": [
+        14,
+        31
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        42,
+        25
+      ],
+      "r": 10,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -26,
+      34,
+      12
+    ],
+    "shadowSoft": 9,
+    "skyTop": "#70bddd",
+    "env": [
+      "#82c6e1",
+      "#ffefd5",
+      "#60917f"
+    ],
+    "land": {
+      "field": "#8dad6b",
+      "hills": [
+        "#548c66",
+        "#487f62"
+      ],
+      "woods": [
+        "#35745d",
+        "#518f6a"
+      ],
+      "forest": "#426c61",
+      "rock": "#718b8e"
+    },
+    "clouds": {
+      "n": 16,
+      "color": "#fff7e8",
+      "y": 38,
+      "glow": 0.16
+    },
+    "wind": 1.1,
+    "wet": 0.16,
+    "contrast": 0.99,
+    "vignette": 0.22,
+    "haze": 0.29,
+    "air": [
+      "swallows"
+    ]
+  },
+  "palette": {
+    "ground": [
+      "#609358",
+      0.16
+    ],
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#509654",
+    "willow": "#93bb61"
+  }
+}

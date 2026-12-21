@@ -1,0 +1,535 @@
+{
+  "region": "n4",
+  "town": "beach",
+  "title": {
+    "name": "Beach Teahouse",
+    "number": 2,
+    "of": 8
+  },
+  "dress": "beach_town",
+  "size": [
+    120,
+    84
+  ],
+  "rim": {
+    "h": 4,
+    "width": 8,
+    "gap": 14
+  },
+  "openings": [
+    [
+      -60,
+      -24
+    ],
+    [
+      60,
+      -24
+    ],
+    [
+      -60,
+      -1
+    ],
+    [
+      60,
+      2
+    ]
+  ],
+  "river_w": 15,
+  "river": [
+    [
+      -68,
+      -23
+    ],
+    [
+      -40,
+      -23
+    ],
+    [
+      -22,
+      -19
+    ],
+    [
+      0,
+      -23
+    ],
+    [
+      12,
+      -23
+    ],
+    [
+      25,
+      -20
+    ],
+    [
+      43,
+      -23
+    ],
+    [
+      68,
+      -23
+    ]
+  ],
+  "road": [
+    [
+      -51,
+      -1
+    ],
+    [
+      -43,
+      -4
+    ],
+    [
+      -38,
+      -3
+    ],
+    [
+      -32,
+      1
+    ],
+    [
+      -25,
+      3
+    ],
+    [
+      -21,
+      6
+    ],
+    [
+      -16,
+      9
+    ],
+    [
+      -12,
+      8
+    ],
+    [
+      -8,
+      3
+    ],
+    [
+      -5,
+      -2
+    ],
+    [
+      1,
+      -5
+    ],
+    [
+      7,
+      -5
+    ],
+    [
+      13,
+      -4
+    ],
+    [
+      18,
+      -1
+    ],
+    [
+      23,
+      2
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      34,
+      -1
+    ],
+    [
+      39,
+      -5
+    ],
+    [
+      44,
+      -5
+    ],
+    [
+      49,
+      -2
+    ],
+    [
+      53,
+      2
+    ]
+  ],
+  "towns": [
+    {
+      "id": "tea",
+      "name": "Beach Teahouse",
+      "at": [
+        -32,
+        -3
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "swim",
+      "name": "Shell Beach",
+      "at": [
+        6,
+        -6
+      ],
+      "host": "kappa"
+    },
+    {
+      "id": "watch",
+      "name": "Lookout Hut",
+      "at": [
+        25,
+        -3
+      ],
+      "host": "kappa"
+    }
+  ],
+  "places": [
+    {
+      "town": "tea",
+      "name": "The sandy beach",
+      "at": [
+        -43,
+        -4
+      ]
+    },
+    {
+      "town": "tea",
+      "name": "The teahouse",
+      "at": [
+        -32,
+        1
+      ]
+    },
+    {
+      "town": "tea",
+      "name": "The shaved-ice flag",
+      "at": [
+        -25,
+        3
+      ]
+    },
+    {
+      "town": "swim",
+      "name": "The pine grove",
+      "at": [
+        -16,
+        9
+      ]
+    },
+    {
+      "town": "swim",
+      "name": "The shell beach",
+      "at": [
+        -5,
+        -2
+      ]
+    },
+    {
+      "town": "swim",
+      "name": "The swimming place",
+      "at": [
+        7,
+        -5
+      ]
+    },
+    {
+      "town": "watch",
+      "name": "The lookout hut",
+      "at": [
+        18,
+        -1
+      ]
+    },
+    {
+      "town": "watch",
+      "name": "The teahouse bench",
+      "at": [
+        29,
+        2
+      ]
+    },
+    {
+      "town": "watch",
+      "name": "The beach at evening",
+      "at": [
+        39,
+        -5
+      ]
+    }
+  ],
+  "exit": {
+    "name": "To Old Mansion Lane",
+    "next": "Old Mansion Lane",
+    "at": [
+      52,
+      1
+    ]
+  },
+  "mood": {
+    "sky": "#9ddffa",
+    "fog": "#c8edff",
+    "fogNear": 34,
+    "fogFar": 118,
+    "sun": "#fff2d8",
+    "sunIntensity": 2.25,
+    "hemiSky": "#e2f5ff",
+    "hemiGround": "#cba773",
+    "hemiIntensity": 1.29,
+    "exposure": 1.01,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "saturation": 1.11,
+    "bloom": 0.14,
+    "night": 0
+  },
+  "zones": [
+    {
+      "id": "tea",
+      "at": [
+        -32,
+        -3
+      ],
+      "r": 21,
+      "ground": [
+        "#fff1cb",
+        "#f5dfae"
+      ],
+      "road": "#dbb07c",
+      "bare": true,
+      "mood": {
+        "sky": "#9ddffa",
+        "fog": "#c8edff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff2d8",
+        "sunIntensity": 2.25,
+        "hemiSky": "#e2f5ff",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "pines",
+      "at": [
+        -15,
+        10
+      ],
+      "r": 11,
+      "ground": [
+        "#9eb873",
+        "#699350"
+      ],
+      "road": "#dbb07c",
+      "bare": false,
+      "mood": {
+        "sky": "#9ddffa",
+        "fog": "#c8edff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff2d8",
+        "sunIntensity": 2.25,
+        "hemiSky": "#e2f5ff",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "swim",
+      "at": [
+        6,
+        -6
+      ],
+      "r": 22,
+      "ground": [
+        "#fff1cb",
+        "#f5dfae"
+      ],
+      "road": "#dbb07c",
+      "bare": true,
+      "mood": {
+        "sky": "#9ddffa",
+        "fog": "#c8edff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff2d8",
+        "sunIntensity": 2.25,
+        "hemiSky": "#e2f5ff",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "watch",
+      "at": [
+        25,
+        -3
+      ],
+      "r": 14,
+      "ground": [
+        "#fff1cb",
+        "#f5dfae"
+      ],
+      "road": "#dbb07c",
+      "bare": true,
+      "mood": {
+        "sky": "#9ddffa",
+        "fog": "#c8edff",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#fff2d8",
+        "sunIntensity": 2.25,
+        "hemiSky": "#e2f5ff",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1,
+          1,
+          1
+        ],
+        "saturation": 1.11,
+        "bloom": 0.14,
+        "night": 0
+      }
+    },
+    {
+      "id": "dusk",
+      "at": [
+        44,
+        -5
+      ],
+      "r": 14,
+      "ground": [
+        "#fff1cb",
+        "#f5dfae"
+      ],
+      "road": "#dbb07c",
+      "bare": true,
+      "mood": {
+        "sky": "#ffceaa",
+        "fog": "#ffd1ad",
+        "fogNear": 34,
+        "fogFar": 118,
+        "sun": "#ffbd78",
+        "sunIntensity": 1.72,
+        "hemiSky": "#ffe1ce",
+        "hemiGround": "#cba773",
+        "hemiIntensity": 1.29,
+        "exposure": 1.01,
+        "tint": [
+          1.07,
+          0.93,
+          0.86
+        ],
+        "saturation": 1.11,
+        "bloom": 0.24,
+        "night": 0
+      }
+    }
+  ],
+  "bumps": [
+    {
+      "at": [
+        -44,
+        22
+      ],
+      "r": 11,
+      "h": 2.5
+    },
+    {
+      "at": [
+        5,
+        29
+      ],
+      "r": 12,
+      "h": 4
+    },
+    {
+      "at": [
+        41,
+        23
+      ],
+      "r": 11,
+      "h": 3
+    }
+  ],
+  "atmos": {
+    "sun": [
+      -11,
+      46,
+      7
+    ],
+    "shadowSoft": 6,
+    "skyTop": "#399de1",
+    "env": [
+      "#53c1e9",
+      "#f0ffff",
+      "#89b183"
+    ],
+    "land": {
+      "field": "#8eb76c",
+      "hills": [
+        "#538b66",
+        "#467956"
+      ],
+      "woods": [
+        "#287258",
+        "#4d8f63"
+      ],
+      "forest": "#426c61",
+      "rock": "#818c90"
+    },
+    "clouds": {
+      "n": 18,
+      "color": "#fffcf5",
+      "y": 38,
+      "glow": 0.28
+    },
+    "wind": 1.08,
+    "wet": 0,
+    "contrast": 1.02,
+    "vignette": 0.19,
+    "haze": 0.15,
+    "air": [
+      "swallows"
+    ]
+  },
+  "palette": {
+    "grass": "#74ae58",
+    "grass_lush": "#589e48",
+    "grass_dark": "#397345",
+    "leaf": "#489661",
+    "willow": "#93bb61"
+  }
+}

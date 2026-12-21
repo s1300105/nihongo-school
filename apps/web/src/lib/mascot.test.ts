@@ -8,7 +8,10 @@ import {
   clipMove,
   clipsBetween,
   clipUrl,
+  GUEST_ACTIONS,
+  GUEST_IDS,
   isClipped,
+  isStandIn,
   KAPPA_ACTIONS,
   KAPPA_LOOP_MS,
   KAPPA_PROPERTY,
@@ -43,8 +46,21 @@ describe("kappa.riv", () => {
 const exists = (path: string) => existsSync(new URL(`../../public${path}`, import.meta.url));
 
 describe("the clips", () => {
-  it("plays every character from clips", () => {
-    expect(CHARACTER_IDS.filter((id) => !isClipped(id))).toEqual([]);
+  it("plays every character from clips, but a guest whose clips have not come", () => {
+    expect(CHARACTER_IDS.filter((id) => !isClipped(id) && !isStandIn(id))).toEqual([]);
+  });
+
+  it.each(GUEST_IDS)("has the %s's clips or its stand-in", (id) => {
+    if (isStandIn(id)) {
+      expect(CHARACTERS[id].still).toBe(`/guests/${id}.svg`);
+      expect(exists(CHARACTERS[id].still)).toBe(true);
+      return;
+    }
+    for (const a of GUEST_ACTIONS) for (const w of [240, 480] as const) expect(exists(clipUrl(id, a, w)), `${id} ${a}.${w}`).toBe(true);
+    expect(exists(CHARACTERS[id].still)).toBe(true);
+    // a move it does not have stands idle, and it is never asked for wider than 480
+    expect(clipMove(id, "bow")).toBe("idle");
+    expect(clipUrl(id, "idle", 960)).toBe(`/animations/mascot/${id}_idle.480.mp4`);
   });
 
   it.each(YOKAI_IDS)("has every move of the %s but walking at every width, and a still", (id) => {

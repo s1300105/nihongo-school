@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #600 |
 | 関係する文書 | [PR #600](https://github.com/s1300105/nihongo-school/pull/600)、[計画](../../計画.md) の content-17 |
 
 [PR #600](https://github.com/s1300105/nihongo-school/pull/600) の点検をお願いします。N5 の `categories.json` を、#577（N4）と同じ見方で 44 組から 56 組に分け直しました。

@@ -1,13 +1,15 @@
 import { notFound, redirect } from "next/navigation";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
+import { lessonOrder, MAX_PRACTICE } from "@/lib/lesson/order";
 import { loadPlaceLesson, mayPlayPlace } from "@/lib/server/places";
 import { finishPlaceLesson } from "./actions";
 
 /** One lesson of a syllabus place, played full screen (docs/教材の構成.md). */
 export default async function PlaceLessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lesson?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const lesson = ([1, 2, 3].includes(Number(sp.lesson)) ? Number(sp.lesson) : 1) as 1 | 2 | 3;
+  // (1 to 3, and from 4 the lessons of practice alone: lib/lesson/order.ts)
+  const lesson = lessonOrder(MAX_PRACTICE).includes(Number(sp.lesson)) ? Number(sp.lesson) : 1;
   const s = await requireSession();
   // A student plays places in order: a lesson not unlocked yet sends them back to the map.
   if (!(await mayPlayPlace(s, id, lesson))) redirect("/home");

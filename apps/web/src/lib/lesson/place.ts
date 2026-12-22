@@ -14,6 +14,7 @@ import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
 import { readsSentence } from "./readable";
+import { pickWaiting } from "./mix";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -24,6 +25,9 @@ export type PlaceLessonInput = {
   lesson: 1 | 2 | 3;
   firstTime: boolean;
   seed: number;
+  /** Words of earlier places to bring back: further places to take sentences from, and how much each met item waits
+   * (lib/lesson/mix.ts). */
+  back?: { places: PlaceData[]; waiting: ReadonlyMap<string, number> };
 };
 
 /** Meetings to aim for (docs/教材の構成.md): words to use 15, words to know 6, grammar 12. */
@@ -78,6 +82,9 @@ export const SPEAKER: Record<string, string> = {
   guard: "Guard",
   villager: "Local",
 };
+
+/** Sentences that bring back words of earlier places, in each lesson. */
+const BRING_BACK = 2;
 
 /** The most words of places already played, never met, that one lesson introduces. */
 const CATCH_UP = 4;
@@ -319,6 +326,17 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   toReview.forEach((w, i) => {
     show(askWord(w, i + lesson), w.code);
   });
+
+  // 1b. Words of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
+  if (input.back && !gated) {
+    const met = new Set(items);
+    const old = [...earlier, ...input.back.places].flatMap((p) => p.content.sentences).filter((x) => readsSentence(x, knownNow));
+    const waiting = new Map([...input.back.waiting].filter(([c]) => !met.has(c)));
+    pickWaiting(old, waiting, new Set(here.words.map((w) => w.code)), BRING_BACK, rand).forEach(({ s }, i) => {
+      const x = i % 2 === 0 ? kit.sentenceMeaning(s) : (fillOf(s, "particle") ?? build(s, false));
+      if (add(x, codesOf(s))) meet(codesOf(s));
+    });
+  }
 
   // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a
   // replay skips the card), asked two ways, read in another sentence, and the word before it asked again. Every

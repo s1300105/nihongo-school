@@ -32,31 +32,32 @@ const MAX_KEY = 600;
 const clip = (s: string) => (s.length > MAX_KEY ? s.slice(0, MAX_KEY) : s);
 
 /** A screen of a lesson: the key is its kind, what it asks and its answer (the same for the same content and seed). */
-export function exerciseKey(lesson: 1 | 2 | 3, e: Exercise): string {
+export function exerciseKey(lesson: number, e: Exercise): string {
   const x = exerciseSummary(e);
   return clip(`L${lesson}:${e.kind}:${x.prompt}→${x.answer}`);
 }
 
 /** One step of the walk through a place, in a student's order. */
 export type Step =
-  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: 1 | 2 | 3 }
+  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: number }
   | { kind: "call"; key: string; part: string; n: number }
   | { kind: "meet"; key: string; part: string; n: number }
   | { kind: "notebook"; key: string; part: string; n: number; x: Exercise };
 
-/** The parts a place's steps fall into, in order: lessons 1-3, the phone call after them (places 3, 6, 9), the yokai met
- * on the road on the next walk, Kappa's notebook in reviews. */
-export const PARTS = ["レッスン1", "レッスン2", "レッスン3", "電話", "出会い（道で）", "河童のノート（復習）"] as const;
+/** The parts a place's steps fall into, in order: its lessons (`Lesson 1` first, as the student counts them), the phone
+ * call after them (places 3, 6, 9), the yokai met on the road on the next walk, Kappa's notebook in reviews. */
+const lessonPart = (i: number) => `レッスン${i + 1}`;
+const AFTER = { call: "電話", meet: "出会い（道で）", notebook: "河童のノート（復習）" };
 
-export function stepsOf(lessons: Exercise[][], call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
+/** `lessons`: each with its number (lib/lesson/order.ts), in the order they are played. */
+export function stepsOf(lessons: { lesson: number; exercises: Exercise[] }[], call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
   const steps: Step[] = [];
-  lessons.forEach((xs, i) => {
-    const lesson = (i + 1) as 1 | 2 | 3;
-    xs.forEach((x, n) => steps.push({ kind: "exercise", key: exerciseKey(lesson, x), part: PARTS[i], n: n + 1, x, lesson }));
+  lessons.forEach(({ lesson, exercises }, i) => {
+    exercises.forEach((x, n) => steps.push({ kind: "exercise", key: exerciseKey(lesson, x), part: lessonPart(i), n: n + 1, x, lesson }));
   });
-  if (call) steps.push({ kind: "call", key: "call", part: PARTS[3], n: 1 });
-  if (meet) steps.push({ kind: "meet", key: "meet", part: PARTS[4], n: 1 });
-  notebook.forEach((p, n) => steps.push({ kind: "notebook", key: clip(p.key), part: PARTS[5], n: n + 1, x: p.x }));
+  if (call) steps.push({ kind: "call", key: "call", part: AFTER.call, n: 1 });
+  if (meet) steps.push({ kind: "meet", key: "meet", part: AFTER.meet, n: 1 });
+  notebook.forEach((p, n) => steps.push({ kind: "notebook", key: clip(p.key), part: AFTER.notebook, n: n + 1, x: p.x }));
   return steps;
 }
 

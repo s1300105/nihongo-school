@@ -1,0 +1,38 @@
+/**
+ * The lessons of a place, in the order they are played (docs/教材の構成.md). Lessons 1 and 2 bring the new words and
+ * lesson 3 ends the place with its scene. A place whose content has enough sentences says how many lessons of practice
+ * alone come between them (`practice`, 1 to 7); they are numbered from 4, so lesson 3 stays the one that ends a place
+ * (its phone call, the meeting on the road and the gate wait for it) and what students have finished keeps its number.
+ */
+export const MAX_PRACTICE = 7;
+const FIRST = 4;
+
+/** What a lesson of practice trains: reading, hearing, filling gaps, building sentences, saying and writing. */
+export type Skill = "read" | "listen" | "fill" | "build" | "say";
+const SKILLS: Record<number, Skill[]> = {
+  1: ["build"],
+  2: ["listen", "build"],
+  3: ["read", "listen", "build"],
+  4: ["read", "listen", "fill", "build"],
+  5: ["read", "listen", "fill", "build", "say"],
+  6: ["read", "listen", "fill", "build", "listen", "say"],
+  7: ["read", "listen", "fill", "build", "read", "listen", "say"],
+};
+const SKILL_NAMES: Record<Skill, string> = { read: "Read", listen: "Listen", fill: "Fill the gap", build: "Build sentences", say: "Speak and write" };
+
+/** The number of practice lessons a place's content asks for (none unless it is 1 to 7). */
+export const practiceOf = (practice: unknown): number => (Number.isInteger(practice) && (practice as number) >= 1 && (practice as number) <= MAX_PRACTICE ? (practice as number) : 0);
+
+/** The lesson numbers of a place, in the order they are played: 1, 2, the practice, 3. */
+export const lessonOrder = (practice = 0): number[] => [1, 2, ...Array.from({ length: practice }, (_, i) => FIRST + i), 3];
+
+/** Which practice lesson this is, from 1 (0: one of the place's own three lessons). */
+export const practiceIndex = (lesson: number) => (lesson >= FIRST ? lesson - FIRST + 1 : 0);
+
+export const skillOf = (index: number, practice: number): Skill => SKILLS[practice][index - 1];
+
+/** What a practice lesson is called on the map; null for the place's own three. */
+export const lessonName = (lesson: number, practice: number): string | null => {
+  const i = practiceIndex(lesson);
+  return i && i <= practice ? SKILL_NAMES[skillOf(i, practice)] : null;
+};

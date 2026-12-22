@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Session } from "@/lib/auth";
 import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
+import { practiceOf } from "@/lib/lesson/order";
 import { allRows } from "./rows";
 
 /**
@@ -53,6 +54,7 @@ export type SyllabusPlace = {
   rank: string;
   town: { number: number; map: string | null; name: string };
   hasContent: boolean;
+  practice: number; // lessons of practice alone (lib/lesson/order.ts)
 };
 
 /** Every place of every rank, in order of seq (without its content: a small read). */
@@ -62,13 +64,13 @@ export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
   return keep(s, "places", async () => {
     const [{ data: places }, { data: content }] = await Promise.all([
       s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en)").order("seq"),
-      s.supabase.from("syllabus_content").select("place_id"),
+      s.supabase.from("syllabus_content").select("place_id, practice:content->practice"),
     ]);
     if (!places || !content) return null;
-    const made = new Set(content.map((c) => c.place_id as string));
+    const made = new Map(content.map((c) => [c.place_id as string, practiceOf(c.practice)]));
     return (places as unknown as Row[]).map((p) => {
       const town = one(p.syllabus_towns)!;
-      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id) };
+      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0 };
     });
   });
 }

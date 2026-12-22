@@ -6,7 +6,7 @@
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
 import { wordForms } from "@/lib/glossary";
 import { shuffle, type Exercise } from "./build";
-import { couldSay, sameSort } from "./sense";
+import { couldSay, goesWith, sameSort } from "./sense";
 import { plain } from "./tiles";
 
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
@@ -182,6 +182,14 @@ export function makeKit(ctx: KitContext) {
   // or else the word's own example.
   const used = new Map<string, number>();
   const sentenceSet = new Set(ctx.sentences.map((x) => x.ja));
+  const written = (piece: string) => ctx.sentences.some((x) => x.ja.includes(piece));
+  // The last few sentences on the screen (noted with `shown`): a sentence just read is not asked by ear, as its
+  // letters alone would give it away.
+  let recent: string[] = [];
+  const shown = (x: Exercise) => {
+    const ja = x.kind === "intro" ? x.phrase.exampleJa : x.kind === "choice" ? x.prompt : "say" in x ? x.say : undefined;
+    recent = [...recent, ja ?? ""].slice(-3);
+  };
   /** Whether the noun stands before する (`joint` "") or をする ("を") in some sentence here: 説明します, but never 答します. */
   const doesSuru = (label: string, joint: string) =>
     ctx.sentences.some((x) => {
@@ -286,15 +294,19 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
-    const all = standIns(w, c, 3 * (w.pos === "verb" ? 10 : 1), knownNow(), true).map((x) => before + x.f + after);
-    // A verb of the same kind still may not fit its subject or object (春に花が話します): only sentences the
-    // content has. Too few, and the caller asks the meaning instead.
-    return (w.pos === "verb" ? all.filter((x) => sentenceSet.has(x)) : all).slice(0, 3);
+    // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
+    // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
+    // sentences with the word.
+    return standIns(w, c, 30, knownNow(), true)
+      .filter((x) => (w.pos === "verb" || w.pos?.endsWith("adjective") ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
+      .map((x) => before + x.f + after)
+      .slice(0, 3);
   };
   /** Hear the sentence; pick it among the same sentence with other words in the word's place — or, when too few of
    * those make sense, other sentences with the same word, so that hearing the word is not enough. */
   const hear = (w: BuiltWord): Exercise => {
-    const c = inSentence(w);
+    const c = inSentence(w, (s) => !recent.includes(s.ja));
+    if (c && recent.includes(c.s.ja)) return wordFor(w);
     let others = c ? otherSentences(w, c) : [];
     if (c && others.length < 2 && !gated) {
       const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && plain(x.ja) !== plain(c.s.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
@@ -525,6 +537,7 @@ export function makeKit(ctx: KitContext) {
   return {
     options,
     only,
+    shown,
     inSentence,
     sentenceFor,
     meaningOf,

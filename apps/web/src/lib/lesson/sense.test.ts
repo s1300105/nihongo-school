@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { couldSay, sameSort } from "./sense";
+import { couldSay, goesWith, sameSort } from "./sense";
 
 const noun = (label: string) => ({ label, pos: "noun" });
 const verb = (label: string) => ({ label, pos: "verb" });
@@ -45,5 +45,26 @@ describe("couldSay", () => {
     expect(sameSort("石", "森")).toBe(false);
     expect(sameSort("石", "葉")).toBe(true);
     expect(sameSort("会議", "社長")).toBe(false);
+  });
+
+  it("never puts もうすぐ before の, a day of the week or not", () => {
+    expect(couldSay(noun("今度"), noun("もうすぐ"), "", "もうすぐ", "の日曜日は暇ですか。")).toBe(false);
+  });
+});
+
+// review-25 (2026-12-22): wrong sentences that gave themselves away before they were heard.
+describe("goesWith", () => {
+  const content = ["校長先生に会いました。", "高校の先生です。", "注射で血を取ります。", "窓を閉めてください。", "窓を全部閉めました。"];
+  const written = (piece: string) => content.some((s) => s.includes(piece));
+  it("keeps a longer word whole", () => {
+    expect(goesWith("大学生", "", "先生に会いました。", written)).toBe(false);
+    expect(goesWith("校長", "", "先生に会いました。", written)).toBe(true);
+    expect(goesWith("大学生", "", "に会いました。", written)).toBe(true);
+  });
+  it("keeps an object with a verb the content has it with", () => {
+    expect(goesWith("具合", "注射で", "を取ります。", written)).toBe(false);
+    expect(goesWith("壁", "", "を閉めました。", written)).toBe(false);
+    expect(goesWith("窓", "", "を閉めました。", written)).toBe(true);
+    expect(goesWith("壁", "", "を見ました。", written)).toBe(true);
   });
 });

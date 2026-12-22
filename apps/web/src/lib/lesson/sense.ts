@@ -10,8 +10,10 @@ const sorts = (all: Record<string, string>) => new Map(Object.entries(all).flatM
 const SORT = sorts({
   person: `人 学生 先生 外国人 留学生 友達 おまわりさん 警官 医者 生徒 男 女 大人 子供 男の子 女の子 家族 お父さん お母さん 兄 姉 弟 妹 両親 兄弟
     お兄さん お姉さん おじいさん おばあさん おじさん おばさん 奥さん 店員 一人 二人 大勢 皆さん みんな 私 あなた 誰か 社長 公務員 課長 部長 運転手
-    高校生 大学生 先輩 校長 市民 客 泥棒 女性 男性 親 あかちゃん 祖父 祖母 夫 妻 息子 娘 家内 御主人 お嬢さん 君 僕 彼 彼女 彼ら 子
+    高校生 大学生 先輩 校長 市民 客 女性 男性 親 祖父 祖母 夫 妻 息子 娘 家内 御主人 お嬢さん 君 僕 彼 彼女 彼ら 子
     アナウンサー お金持ち 金持ち 歯医者`,
+  baby: "あかちゃん",
+  thief: "泥棒",
   animal: "動物 犬 猫 鳥 ペット 虫 小鳥",
   place: `病院 部屋 台所 廊下 玄関 庭 温泉 山 川 池 海 海岸 林 森 島 湖 空港 飛行場 駐車場 ガソリンスタンド 受付 事務所 会議室 小学校 中学校 高校 講堂`,
   sky: "空 雲 月 星",
@@ -19,15 +21,59 @@ const SORT = sorts({
   event: "お祭り 花見 コンサート 展覧会 祭り 花火 台風 地震 火事 事故",
   shuts: "押し入れ 引き出し 窓 ドア 戸 門",
   heating: "暖房 冷房 ストーブ 電気",
-  illness: "熱 怪我 病気 風邪",
+  illness: "熱 病気 風邪",
+  wound: "怪我",
   liking: "趣味",
   news: "天気予報",
   spot: "屋上 売り場 レジ",
+  way: "道 橋",
+  town: "町 村",
+  door: "入口 出口 トイレ お手洗い",
+  seat: "いす",
+  table: "机 テーブル",
+  vase: "花瓶",
+  bed: "ベッド 布団",
+  shelf: "本棚 冷蔵庫 棚",
+  floor: "畳",
+  mirror: "鏡",
+  wall: "壁",
+  sport: "スポーツ",
+  guitar: "ギター",
+  tv: "テレビ",
+  meaning: "意味 言葉",
+  rain: "雨 雪 風",
+  shoes: "靴 靴下 サンダル",
+  underwear: "下着",
+  small: "アクセサリー 指輪 手袋 ハンドバッグ",
+  stuff: "味噌 米 ジャム",
+  corner: "隅",
+  soon: "もうすぐ そろそろ",
+  next: "今度",
+  someday: "将来",
+  roughly: "だいたい",
+  subject: "経済 政治 法律 文学 歴史 科学 数学 地理",
+  language: "文法 発音",
+  written: "リポート 日記 翻訳",
+  reason: "原因 理由 訳",
+  opinion: "意見 答",
+  blood: "血",
+  change: "おつり",
+  goods: "品物",
+  world: "世界",
+  country: "アメリカ",
+  thread: "糸",
+  hall: "会場",
+  promise: "約束",
+  plan: "計画 予定",
+  lab: "研究室",
+  ride: "乗り物",
+  train: "汽車 特急 急行",
+  sand: "砂",
 });
 const sortOf = (label: string) => SORT.get(label) ?? "";
 /** Whether two words are the same sort of thing (a person for a person, a place for a place). */
 export const sameSort = (a: string, b: string) => sortOf(a) === sortOf(b);
-const lives = (label: string) => ["person", "animal"].includes(sortOf(label));
+const lives = (label: string) => ["person", "baby", "thief", "animal"].includes(sortOf(label));
 
 const PAST = new Set(list("昨日 おととい 先週 先月 去年 おととし 昨夜 今朝 さっき このあいだ 昔"));
 const FUTURE = new Set(list("明日 あさって 来週 来月 来年 さ来週 さ来月 さ来年 今晩 今夜 今度 もうすぐ そろそろ 将来"));
@@ -57,13 +103,34 @@ export function couldSay(w: { label: string; pos?: string }, k: { label: string;
   // (the word twice: 踊りは踊りです)
   if ((before + after).includes(form)) return false;
   // (今度の船, never もうすぐの船; and 昨日の新聞 can be read tomorrow)
-  if (after.startsWith("の") && !TIME_NEXT.test(after)) {
-    if (NO_NO.has(k.label)) return false;
-  } else {
+  if (after.startsWith("の") && NO_NO.has(k.label)) return false;
+  if (!after.startsWith("の") || TIME_NEXT.test(after)) {
     const past = PAST_END.test(before + form + after);
     if (past ? FUTURE.has(k.label) : PAST.has(k.label)) return false;
   }
   if (THERE.test(after) && lives(w.label) !== lives(k.label)) return false;
   if (w.pos === "verb" && OBJECT.test(before)) return !NO_OBJECT.has(k.label) && (!MOTION.has(k.label) || MOTION.has(w.label));
   return true;
+}
+
+/** Verbs that take almost any thing (買う, 見る, ください…), as they begin. */
+const ANY_THING = /^(?:買|見|持|忘|探|置|送|売|選|もら|くだ|あげ|くれ)/;
+/** A noun's object marker and what is done to it: を, then the verb with at most a few letters between (を全部食べ). */
+const DONE_TO = /^を([ぁ-ん]{0,3}[一-龯]+|[ァ-ヶー]+|[ぁ-ん]{2})/;
+const JOINED = "[一-龯々ァ-ヶー]";
+const NEXT = new RegExp(`^${JOINED}+`);
+const BEFORE = new RegExp(`${JOINED}+$`);
+
+/**
+ * Whether `form` goes with the words right beside it, for a noun put in a sentence that is only heard: part of a
+ * longer word (校長先生) or the object of a verb that takes few things (血を取る) must be somewhere in the content
+ * (`written`) as it would stand here; 大学生先生 and 具合を取る are not.
+ */
+export function goesWith(form: string, before: string, after: string, written: (piece: string) => boolean): boolean {
+  const next = NEXT.exec(after)?.[0];
+  if (next && !written(form + next)) return false;
+  const joined = BEFORE.exec(before)?.[0];
+  if (joined && !written(joined + form)) return false;
+  const verb = DONE_TO.exec(after)?.[1];
+  return !verb || ANY_THING.test(verb) || written(`${form}を${verb}`);
 }

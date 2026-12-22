@@ -22,6 +22,9 @@ export type Memory = {
   last_review_at: string | null;
 };
 
+/** What a review asks from (its scheduler's own state, most of a row's weight, is only read to grade it). */
+export type Held = Pick<Memory, "code" | "due_at" | "stability" | "lapses" | "last_grade">;
+
 /** The most items one session may write, and the shortest wait before an item is due again (days). */
 export const MEMORY_MAX_ITEMS = 200;
 export const MIN_DAYS = 1;

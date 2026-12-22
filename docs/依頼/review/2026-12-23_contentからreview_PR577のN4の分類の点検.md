@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #577 |
 | 関係する文書 | [PR #577](https://github.com/s1300105/nihongo-school/pull/577)、[計画](../../計画.md) content-14 |
 
 計画 content-14 の [PR #577](https://github.com/s1300105/nihongo-school/pull/577) の点検をお願いします。N4 の `categories.json` を 34 から 61 のまとまりに分け直しました。

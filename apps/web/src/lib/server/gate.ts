@@ -1,11 +1,10 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import type { Memory } from "@/lib/memory";
-import type { PlaceData } from "@/lib/lesson/place";
 import { buildGate } from "@/lib/lesson/gate";
 import { adminClient } from "./admin";
 import { glossaryOf } from "@/lib/syllabus/gloss";
-import type { BuiltPlace } from "@/lib/syllabus/content";
+import { rankContent } from "./syllabus";
 
 /** The ranks that have a gate built (N5's Spring Gate after Tengu's Pass, N4's Summer Gate after the Dream Pass). */
 export const GATE_RANKS = ["n5", "n4"] as const;
@@ -33,16 +32,12 @@ export async function gateRuns(s: Session, rank: GateRank) {
 
 /** A new test for the gate: from the rank's place content, the student's weak items a little more often. */
 export async function loadGate(s: Session, rank: GateRank, seed: number) {
-  const [{ data: content }, { data: rows }, { data: seen }] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank)").eq("syllabus_places.rank", rank),
+  const [content, { data: rows }, { data: seen }] = await Promise.all([
+    rankContent(s, rank),
     s.supabase.from("item_memory").select("code, stability, last_grade, lapses").eq("student_id", s.userId).eq("rank", rank).range(0, 9999),
     s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", rank).range(0, 9999),
   ]);
-  type Row = { content: BuiltPlace; syllabus_places: { seq: number } | { seq: number }[] };
-  const places: PlaceData[] = ((content ?? []) as unknown as Row[]).map((r) => ({
-    seq: (Array.isArray(r.syllabus_places) ? r.syllabus_places[0] : r.syllabus_places).seq,
-    content: r.content,
-  }));
+  const places = [...content];
   if (!places.length) return null;
   const memory = new Map(((rows ?? []) as (Pick<Memory, "stability" | "last_grade" | "lapses"> & { code: string })[]).map((m) => [m.code, m]));
   const built = buildGate({ rank, places, memory, seed });

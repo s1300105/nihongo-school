@@ -1,13 +1,19 @@
+import { Suspense } from "react";
 import { AppShell, type NavItem } from "@/components/app-shell";
 import { DevSwitchSlot } from "@/components/dev-switch-slot";
 import { StatsBar } from "@/components/game/stats-bar";
-import { requireSession } from "@/lib/auth";
+import { requireSession, type Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { loadGame } from "@/lib/server/game";
 
+/** The numbers at the top come in on their own, so the page (or its outline) does not wait for them. */
+async function Stats({ s }: { s: Session }) {
+  const { g, week } = await loadGame(s);
+  return <StatsBar g={g} week={week} />;
+}
+
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
-  const { g, week } = await loadGame(s);
   const nav: NavItem[] = [
     { href: "/home", label: "Learn", icon: "home" },
     { href: "/practice", label: "Practice", icon: "practice" },
@@ -18,9 +24,9 @@ export default async function StudentLayout({ children }: { children: React.Reac
     ...(isAdmin(s.roles) ? [{ href: "/admin", label: "管理", icon: "admin" } satisfies NavItem] : []),
   ];
   return (
-    <AppShell nav={nav} mobileTabs game top={<StatsBar g={g} week={week} />}>
+    <AppShell nav={nav} mobileTabs game top={<Suspense fallback={<div className="h-[42px]" />}><Stats s={s} /></Suspense>}>
       {children}
-      <DevSwitchSlot userId={s.userId} />
+      <Suspense><DevSwitchSlot userId={s.userId} /></Suspense>
     </AppShell>
   );
 }

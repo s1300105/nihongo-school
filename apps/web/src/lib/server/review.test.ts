@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/auth";
 import { loadMetWords } from "./places";
 import { loadMemoryState } from "./review";
 import { MAX_ROWS } from "./rows";
+import { forgetSyllabus } from "./syllabus";
 
 vi.mock("server-only", () => ({}));
 vi.mock("./gate", async (original) => ({ ...(await original<typeof import("./gate")>()), gateState: async () => "closed" }));
@@ -16,6 +17,7 @@ function session(tables: Record<string, Row[]>): Session {
     in: (col: string, vs: unknown[]) => query(rows.filter((r) => vs.includes(r[col]))),
     gt: (col: string, v: number) => query(rows.filter((r) => (r[col] as number) > v)),
     order: () => query(rows),
+    maybeSingle: async () => ({ data: rows[0] ?? null }),
     range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
     then: (done: (x: { data: Row[] }) => unknown) => done({ data: rows.slice(0, MAX_ROWS) }),
   });
@@ -31,7 +33,10 @@ function student(ranks: Record<string, { n: number; late: boolean }>, instead: R
     item_exposures: all.map((x) => ({ rank: x.rank, code: x.code, seen: 3 })),
     item_memory: all.map((x) => ({ rank: x.rank, code: x.code, due_at: new Date(Date.now() + (x.late ? -DAY : DAY)).toISOString() })),
     syllabus_items: all.map((x) => ({ rank: x.rank, code: x.code, kind: "word", how: null })),
+    syllabus_version: [{ version: "v1" }],
+    syllabus_places: Object.keys(ranks).map((rank) => ({ id: rank, rank, seq: 1, number: 1, scene_en: "", syllabus_towns: { number: 1, map: null, name_en: "" } })),
     syllabus_content: Object.keys(ranks).map((rank) => ({
+      place_id: rank,
       "syllabus_places.rank": rank,
       syllabus_places: { rank, seq: 1 },
       content: { words: codes(rank, ranks[rank].n).map((code) => ({ code, label: code })), grammar: [], sentences: [] },
@@ -39,6 +44,8 @@ function student(ranks: Record<string, { n: number; late: boolean }>, instead: R
     ...instead,
   });
 }
+
+beforeEach(forgetSyllabus);
 
 describe("the rank of a review and a speed round", () => {
   it("is N4 for a student with N5 behind them and N4 due (889 and 359 items)", async () => {

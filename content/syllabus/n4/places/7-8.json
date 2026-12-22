@@ -52,7 +52,11 @@
     ["先生は、古い本をごらんになっています。", "The teacher is looking at an old book."],
     ["日曜日は何をなさいますか。", "What do you usually do on Sundays?"],
     ["先生は、毎年この町においでになります。", "The teacher comes to this town every year."],
-    ["この旅館をご存じでしたか。", "Did you know this inn?"]
+    ["この旅館をご存じでしたか。", "Did you know this inn?"],
+    ["焼けたパンを召し上がってください。", "Please have some of the freshly baked bread."],
+    ["ごちそうを召し上がってください。", "Please enjoy the feast."],
+    ["複雑な会話は難しいです。", "Complicated conversations are difficult."],
+    ["その女性と会話をしました。", "I had a conversation with that woman."]
   ],
   "dialogue": [
     ["nekomata", "お茶を召し上がりますか。", "Would you like some tea?"],

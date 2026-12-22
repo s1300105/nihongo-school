@@ -147,6 +147,9 @@ export function shuffle<T>(items: readonly T[], rand: () => number): T[] {
   return out;
 }
 
+/** The sentences a build takes: all the ways to say its English; but heard, only the one that was said (review of #582). */
+export const buildAccepts = (x: Extract<Exercise, { kind: "build" }>): readonly string[] => (x.say ? [x.answer] : x.accepted);
+
 /** Is this tile answer right? Compared without spaces and punctuation, against every accepted sentence. */
 export function buildIsRight(chosen: readonly string[], accepted: readonly string[]): boolean {
   const said = plain(chosen.join(""));

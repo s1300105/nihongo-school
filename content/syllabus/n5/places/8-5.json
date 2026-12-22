@@ -16,7 +16,7 @@
     }
   },
   "sentences": [
-    ["もうお弁当を食べました。", "I've already eaten my bento."],
+    ["もうお弁当を食べました。", "I've already eaten my bento.", ["お弁当をもう食べました。"]],
     ["もう半分登りました。", "We've already climbed halfway."],
     ["かっぱさんはもう疲れましたか。", "Are you tired already, Kappa?"],
     ["もう一時半ですね。", "It's already 1:30, isn't it?"],
@@ -43,7 +43,7 @@
     ["傘を忘れました。", "I forgot my umbrella."],
     ["きつねさんの名前は忘れません。", "I won't forget Kitsune's name."],
     ["てんぐさんのお酒を忘れないでください。", "Please don't forget Tengu's sake."],
-    ["この言葉はもう忘れました。", "I've already forgotten this word."],
+    ["この言葉はもう忘れました。", "I've already forgotten this word.", ["もうこの言葉は忘れました。"]],
     ["かっぱさんは宿題を忘れました。", "Kappa forgot his homework."],
     ["かばんを忘れないでください。", "Please don't leave your bag behind."],
     ["先はまだ長いですよ。", "There's still a long way to go, you know."],

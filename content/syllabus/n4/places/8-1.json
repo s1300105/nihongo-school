@@ -57,7 +57,8 @@
     ["毎日、文法を勉強します。", "I study grammar every day."],
     ["この文法は簡単です。", "This grammar is easy."],
     ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
-    ["発音を練習します。", "I practise pronunciation."]
+    ["発音を練習します。", "I practise pronunciation."],
+    ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],

@@ -52,7 +52,12 @@
     ["猫又さんは、かっぱさんに魚を焼くように頼みました。", "Nekomata asked Kappa to grill the fish."],
     ["猫又さんは、魚を焼きすぎないように言いました。", "Nekomata said not to grill the fish too long."],
     ["客に、食事の前に手を洗うように言いました。", "I told the guests to wash their hands before the meal."],
-    ["パートの人に、ごちそうを運ぶように頼みました。", "I asked the part-time staff to carry the feast."]
+    ["パートの人に、ごちそうを運ぶように頼みました。", "I asked the part-time staff to carry the feast."],
+    ["魚がどんどん焼けます。", "The fish are cooking one after another."],
+    ["特別なごちそうを作りました。", "I made a special feast."],
+    ["料理に失敗して、魚が焼けすぎました。", "I messed up the cooking and the fish got overdone."],
+    ["焼いたお菓子を誰が盗みましたか。", "Who stole the baked sweets?"],
+    ["食事の時間に客を起こしました。", "I woke the guests at mealtime."]
   ],
   "dialogue": [
     ["nekomata", "かっぱさん、今夜だけアルバイトしてくれる？客の食事が遅れているんだ。", "Kappa, could you work for me just tonight? The guests' meal is running late."],

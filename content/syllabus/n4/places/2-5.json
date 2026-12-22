@@ -51,7 +51,10 @@
     ["鏡のように光ります。", "It shines like a mirror."],
     ["お皿のような形です。", "It's shaped like a plate."],
     ["かっぱさんは魚のように泳ぎます。", "Kappa swims like a fish."],
-    ["雪のような白い砂です。", "It's sand as white as snow."]
+    ["雪のような白い砂です。", "It's sand as white as snow."],
+    ["このステーキは石のように堅いです。", "This steak is as hard as a stone."],
+    ["鏡が光って、びっくりしました。", "The mirror flashed and I was startled."],
+    ["白い毛が光っています。", "The white fur is shining."]
   ],
   "dialogue": [
     ["kappa", "砂の中で何か光っている！", "Something's shining in the sand!"],

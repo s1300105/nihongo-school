@@ -6,10 +6,10 @@ import type { Stop } from "@/lib/journey";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { buildAir, dressForAtmos, sunOffset } from "./atmos";
-import { clearing } from "./clearing";
+import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
 import { pageHeld, whenFree } from "./hold";
-import { adapt, createLook, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
+import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
 import { createNature } from "./nature";
@@ -37,6 +37,8 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
+/** A frame that took longer than this is followed by a rest, on the map (seconds). */
+const REST_OVER = 0.2;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
 const MEET_AT = 0.42;
 const MEET_AHEAD = 9.5;
@@ -221,7 +223,7 @@ export function startScene({
   airy.push(townAir.group);
   const finish = createLook(renderer, scene, camera, airy);
   finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
-  const first = forced ?? savedQuality();
+  const first = forced ?? (drawsOnProcessor(renderer) ? "low" : savedQuality());
   finish.quality = first;
   const watchFrom = (q: Quality) => adapt(q, (to) => (finish.quality = to));
   let watch: ((dt: number) => void) | null = forced ? null : watchFrom(first);
@@ -296,6 +298,7 @@ export function startScene({
         dressForAtmos(m, atmos); // the town's hues, and wet in the rain
       }
       if (nature.dress(mesh)) airy.push(mesh);
+      for (const m of [mesh.material].flat()) openOver(m);
     },
     release: (mesh) => {
       drop(airy, mesh);
@@ -632,6 +635,7 @@ export function startScene({
   const enterJourney = () => {
     onJourney = true;
     clearing.on.value = 0;
+    opening.value = 0;
     scene.background = null;
     scene.fog = journeyFog;
     camera.fov = 58;
@@ -773,10 +777,19 @@ export function startScene({
    * Draws the frame: the water's mirror first (skipped while no water is in view: it would show nowhere), then
    * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
    */
+  // A device that draws with its processor takes a good part of a second for a frame, and a press waits for it to end:
+  // there, at least as long passes after each frame before the next one (review-36: two seconds for a press on "Start").
+  let drew = false; // a frame was drawn since the last one was timed
+  let rest = 0; // until when nothing is drawn (ms)
+  const resting = () => last < rest;
   const draw = () => {
-    if (!ready3d || held()) return;
+    if (!ready3d || held() || resting()) return;
+    drew = true;
     const scale = MIRROR[finish.quality];
+    const open = opening.value;
+    opening.value = 0; // (the water shows things whole)
     nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
+    opening.value = open;
     const shadows = renderer.shadowMap;
     if (!shadows.enabled || !shadows.autoUpdate) return finish.render();
     shadows.autoUpdate = false;
@@ -804,10 +817,13 @@ export function startScene({
       });
     }
     renderer.info.reset();
-    if (ready3d && !held()) {
+    if (drew && dt > REST_OVER && phase.kind === "map") rest = now + Math.min(1, dt) * 1000;
+    if (ready3d && !held() && (drew || !resting())) {
       if (starting) starting(dt);
       else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
     }
+
+    drew = false;
 
     // Fading through white, between the map and the journey.
     if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
@@ -999,6 +1015,7 @@ export function startScene({
     blob.position.set(at.x, at.y + 0.03, at.z);
     clearing.at.value.set(at.x, at.y + KAPPA_HEIGHT / 2, at.z);
     clearing.on.value = 1;
+    opening.value = KAPPA_HEIGHT / 2;
     if (kappa) {
       kappa.position.copy(at);
       kappa.scale.setScalar(KAPPA_MAP_SCALE);

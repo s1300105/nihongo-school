@@ -62,7 +62,11 @@
     ["雨が降ったから、散歩をやめました。", "It rained, so I gave up on the walk."],
     ["雨が一週間続きました。", "The rain went on for a week."],
     ["姉は去年、大学を卒業しました。", "My sister graduated from university last year."],
-    ["四月に大学に入学します。", "I'll enter university in April."]
+    ["四月に大学に入学します。", "I'll enter university in April."],
+    ["湯を沸かす時間を決めました。", "I decided when to boil the water."],
+    ["庭に木を植える計画です。", "The plan is to plant trees in the garden."],
+    ["入学の前に、勉強を始めます。", "I'll start studying before entering school."],
+    ["将来も、この家で元気に生きたいです。", "I want to live well in this house in the future too."]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

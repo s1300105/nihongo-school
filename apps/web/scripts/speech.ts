@@ -182,6 +182,9 @@ async function main() {
   const lines = lettersOnly ? all.filter(isLetter) : kappaOnly ? all.filter((l) => l.voice === "aoi") : all;
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
+  // (against every line, so --letters and --kappa do not call the other lines' fixes unused)
+  const unused = Object.keys(fixes).filter((t) => !all.some((l) => l.text === t));
+  if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
   if (dry) {
     for (const l of lines) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}${l.say !== l.text ? `\t(${l.say})` : ""}${fixOf(l) ? "\tFIXED" : ""}`);
     return;
@@ -192,8 +195,6 @@ async function main() {
   } else {
     for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
   }
-  const unused = Object.keys(fixes).filter((t) => !lines.some((l) => l.text === t));
-  if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
   const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY);
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;

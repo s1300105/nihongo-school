@@ -677,7 +677,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
     <div className="animate-rise relative max-h-[62dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
       <div className="mx-auto max-w-xl space-y-4">
         <span className="sr-only" aria-live="polite">
-          {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? "Not that one. Try another." : ""}
+          {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? `Not that one. Try another: ${options.length - wrongTaps.length} left.` : ""}
         </span>
         <div ref={task} tabIndex={-1} className="outline-none">
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
@@ -864,7 +864,10 @@ function Ended({
       <div className="sticky bottom-0 mt-auto pt-5 pb-6">
         {error ? (
           <div className="space-y-3 text-center">
-            <p className="font-bold text-rose-600">{error}</p>
+            {/* (on its own card: the list above scrolls behind it) */}
+            <p role="alert" className="rounded-2xl bg-white px-4 py-2 font-bold text-rose-600 shadow-[0_8px_24px_-10px_rgba(120,80,40,0.5)]">
+              {error}
+            </p>
             <Link href={exitHref} className={`${btn.green} w-full`}>
               Back
             </Link>

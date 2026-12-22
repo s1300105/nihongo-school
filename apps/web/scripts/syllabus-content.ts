@@ -26,7 +26,7 @@ async function main() {
   const { tag, places } = await offlineTagger(RANK);
   const pictures = pictureCodes();
   const categories = wordCategories(RANK);
-  const { notes, grammarNotes, explanations } = notesFor(RANK);
+  const { notes, grammarNotes, explanations, kanjiReadings } = notesFor(RANK);
   const out: { town: number; place: number; built: BuiltPlace }[] = [];
   let bad = 0;
   const warned: string[] = [];
@@ -38,7 +38,7 @@ async function main() {
       bad++;
       continue;
     }
-    const { errors, warnings, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
+    const { errors, warnings, built } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanjiReadings, kanaBefore: kanaBefore(places, place.seq) });
     if (showWarnings) warned.push(...warnings);
     if (errors.length) {
       bad++;

@@ -23,11 +23,11 @@ beforeAll(async () => {
       for (const [ja] of list) for (const p of (await tag(ja, last + 1)).problems) problems[rank].push(`${ja}: ${JSON.stringify(p)}`);
     const pictures = pictureCodes();
     const categories = wordCategories(rank);
-    const { notes, grammarNotes, explanations } = notesFor(rank);
+    const { notes, grammarNotes, explanations, kanjiReadings } = notesFor(rank);
     const built: PlaceData[] = [];
     for (const [t, n, f] of placeFiles(rank)) {
       const p = places.find((x) => x.town === t && x.number === n)!;
-      built.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
+      built.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { pictures, categories, notes, grammarNotes, explanations, kanjiReadings, kanaBefore: kanaBefore(places, p.seq) })).built });
     }
     byRank[rank] = built.sort((a, b) => a.seq - b.seq);
   }

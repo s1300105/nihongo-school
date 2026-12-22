@@ -359,6 +359,11 @@ function Play({
                     </span>
                   </p>
                 ) : null}
+                {x.kind === "choice" && x.note ? (
+                  <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
+                    <Shown text={x.note} />
+                  </p>
+                ) : null}
                 {!result.right && notes?.[index] ? (
                   <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
                     <Shown text={notes[index]!} />

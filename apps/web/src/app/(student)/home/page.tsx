@@ -6,6 +6,7 @@ import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { tierOf } from "@/lib/game";
 import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, walkingRank } from "@/lib/journey";
+import { introductionOf } from "@/lib/friends";
 import { loadGame } from "@/lib/server/game";
 import { openAllFor } from "@/lib/server/path";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
@@ -85,6 +86,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     progress.filter((p) => p.town === town.number).map((p) => p.id),
     { any: openAll && meetParam === "1" },
   );
+  // The town's yokai is introduced before its first lesson (an admin: in any town, to check it); the map shows it once.
+  const fresh = !all.some((p) => p.rank === "n5" && p.done.length);
+  const begun = progress.some((p) => p.town === town.number && p.done.length);
+  const intro = openAll || !begun ? introductionOf(rank, town.number, fresh) : null;
   const talk = waiting ? await loadCall(s, waiting.placeId, "meet") : null;
 
   return (
@@ -107,6 +112,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           passed={[...new Set((gates ?? []).map((x) => x.rank))]}
           arrive={arrive === "1"}
           showJourney={journey === "1"}
+          intro={intro}
           meet={
             waiting && talk
               ? { who: waiting.from as YokaiId, call: talk.call, place: talk.place.name, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }

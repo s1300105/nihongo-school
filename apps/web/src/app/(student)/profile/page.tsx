@@ -63,7 +63,7 @@ export default async function Profile() {
         <Users className="size-7 text-kappa" aria-hidden />
         <div className="min-w-0 flex-1">
           <p className="font-black">Friends</p>
-          <p className="text-sm font-bold text-stone-400">The friends you have met on your journey</p>
+          <p className="text-sm font-bold text-stone-400">The yokai of your journey, and their tales</p>
         </div>
         <ChevronRight className="size-5 text-stone-400" aria-hidden />
       </Link>

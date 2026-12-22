@@ -7,22 +7,23 @@ import { N4_TOWNS, N5_TOWNS } from "@/lib/journey";
 import { loadFriends } from "@/lib/server/friends";
 
 /** The friends' book (docs/ゲームと学び方.md, 仲間帳): the friends met on the journey, and where each was met. */
-export default async function Friends() {
+export default async function Friends({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
+  const fromHome = (await searchParams).from === "home";
   const s = await requireSession();
-  const { friends: met, guests: metG } = await loadFriends(s);
+  const { friends: met, guests: metG, heard } = await loadFriends(s);
   const guests = N4_GUESTS.map((g) => {
     const town = metG.get(g.id);
-    return { ...g, met: town !== undefined ? N4_TOWNS.find((t) => t.number === town)?.name ?? null : null };
+    return { ...g, met: town !== undefined ? N4_TOWNS.find((t) => t.number === town)?.name ?? null : null, heard: heard.has(g.id), where: `${g.home} (N4, town ${g.town})` };
   });
   const friends = FRIENDS.map((f) => {
     const town = met.get(f.id);
     const home = N5_TOWNS.find((t) => t.host === f.id);
-    return { ...f, met: town !== undefined ? N5_TOWNS.find((t) => t.number === town)?.name ?? null : null, hint: home ? `Town ${home.number}` : "" };
+    return { ...f, met: town !== undefined ? N5_TOWNS.find((t) => t.number === town)?.name ?? null : null, heard: heard.has(f.id), where: home ? `${home.name} (town ${home.number})` : f.home };
   });
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div className="flex items-center gap-3">
-        <Link href="/profile" aria-label="Back to the profile" className="rounded-2xl border-2 border-stone-200 p-2 text-stone-500 hover:bg-stone-50">
+        <Link href={fromHome ? "/home" : "/profile"} aria-label={fromHome ? "Back to the map" : "Back to the profile"} className="rounded-2xl border-2 border-stone-200 p-2 text-stone-500 hover:bg-stone-50">
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
         <div>

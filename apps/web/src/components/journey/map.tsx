@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -14,6 +14,7 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
+import type { Introduction as Introduced } from "@/lib/friends";
 import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
@@ -22,6 +23,7 @@ import { ARRIVALS } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
+import { Introduction } from "./introduction";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { buildEffects } from "./effects";
@@ -132,6 +134,8 @@ type State = Stop["state"];
  */
 
 const placeKey = (regionId: string) => `journey-at:${regionId}`;
+/** Set once the town's yokai has been introduced on this device. */
+const introKey = (regionId: string) => `yokai-intro:${regionId}`;
 /** The place last gone into on this device, if it is one of the town's and open. */
 function rememberedPlace(regionId: string, stops: Stop[]): number | null {
   const saved = Number(window.localStorage.getItem(placeKey(regionId)) ?? NaN);
@@ -155,6 +159,7 @@ export function JourneyMap({
   openAll = false,
   linkBase = "/home?town=",
   meet,
+  intro = null,
   passed = [],
   showJourney = false,
   walkingRank,
@@ -190,6 +195,8 @@ export function JourneyMap({
   quality?: Quality;
   /** A yokai waiting on the road: the next walk to a place stops halfway for it. */
   meet?: MeetOnRoad | null;
+  /** The yokai to introduce, the first time this town is opened on this device (lib/friends.ts introductionOf). */
+  intro?: Introduced | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -276,6 +283,21 @@ export function JourneyMap({
   const greet = useRef(() => {});
   greet.current = () => {
     if (welcome) setGreeting(true);
+    else introduce();
+  };
+  // Then the town's yokai is introduced, once (a town opened without the trip there: at once, before the map is in).
+  const [introducing, setIntroducing] = useState(false);
+  const introduce = () => {
+    if (intro && !window.localStorage.getItem(introKey(regionId))) setIntroducing(true);
+  };
+  const introduceRef = useRef(introduce);
+  introduceRef.current = introduce;
+  useLayoutEffect(() => {
+    if (!arrive) introduceRef.current();
+  }, [regionId, arrive]);
+  const introDone = () => {
+    window.localStorage.setItem(introKey(regionId), "1");
+    setIntroducing(false);
   };
   const closeOverview = () => {
     setOverview(false);
@@ -1391,8 +1413,18 @@ export function JourneyMap({
         ) : null}
 
         {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
-        {greeting && welcome && !journey ? <ArrivalGreeting rank={welcome.rank} town={welcome.number} onDone={() => setGreeting(false)} /> : null}
-        {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
+        {greeting && welcome && !journey ? (
+          <ArrivalGreeting
+            rank={welcome.rank}
+            town={welcome.number}
+            onDone={() => {
+              setGreeting(false);
+              introduce();
+            }}
+          />
+        ) : null}
+        {introducing && intro && !journey ? <Introduction who={intro} onDone={introDone} /> : null}
+        {stops && ready && !journey && !walking && !greeting && !introducing && !playingMovie && townDone && region?.exit ? (
           <NextTownCard
             gate={atGate}
             gateHref={`/gate/${rank}`}
@@ -1407,7 +1439,7 @@ export function JourneyMap({
               setOverview(true);
             }}
           />
-        ) : stops && canStart && !journey && !walking && !greeting && !playingMovie && stops[selected]?.next ? (
+        ) : stops && canStart && !journey && !walking && !greeting && !introducing && !playingMovie && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
         ) : null}
         {departing === "movie" && departMovie ? (
@@ -1437,6 +1469,16 @@ export function JourneyMap({
             {rank.toUpperCase()} map
           </button>
         ) : null}
+        {/* The friends' book, where the student is every day. */}
+        {stops && !journey ? (
+          <Link
+            href="/profile/friends?from=home"
+            className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white/75 px-3.5 py-2 text-sm font-extrabold text-stone-700 shadow-[0_8px_20px_-10px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:bg-white/90"
+          >
+            <Users className="size-4" strokeWidth={3} aria-hidden />
+            Friends
+          </Link>
+        ) : null}
         {overview && region?.title && !journey ? (
           <RegionOverview
             rank={rank}
@@ -1457,8 +1499,8 @@ export function JourneyMap({
 
       {place && town ? (
         <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
-          {greeting ? (
-            // the host is greeting over the map: one of it on the screen
+          {greeting || introducing ? (
+            // the host is over the map already: one of it on the screen
             <div className="size-24 shrink-0" aria-hidden />
           ) : (
             <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />

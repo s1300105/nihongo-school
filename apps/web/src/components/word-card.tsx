@@ -2,16 +2,18 @@
 
 import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Volume2, X } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { useGate, useShow, useShowMixed } from "@/components/play/script";
+import { Furigana, RubyText } from "@/components/furigana";
+import { useGate, useRuby, useRubyMixed } from "@/components/play/script";
 import { speak, speakWord } from "@/components/play/sound";
 import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
-import { type GlossEntry, glossSegments, wordForms } from "@/lib/glossary";
+import { alignRuby, hideRuby, rubyOf, rubySlice } from "@/lib/furigana";
+import { type GlossEntry, glossSegments, verbGroup, wordForms } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
  * history with it. Shared by lessons (tap a word), the dictionary and readings. */
 export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: boolean | null; onSave?: () => void }) {
-  const mixed = useShowMixed();
+  const mixed = useRubyMixed();
   const gate = useGate();
   return (
     <div className="space-y-4">
@@ -27,7 +29,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           </div>
           {entry.reading && entry.reading !== entry.label ? <p className="jp text-lg text-stone-500">{entry.reading}</p> : null}
           {gate ? <p className="text-base font-semibold text-stone-400">{romajiOf(entry.reading || entry.label)}</p> : null}
-          <p className="mt-1 text-lg font-extrabold text-stone-800">{entry.meaning}</p>
+          <p className="mt-1 text-lg font-extrabold text-stone-800"><Furigana text={entry.meaning} /></p>
           {entry.pos ? <p className="mt-1 text-xs font-extrabold tracking-wide text-stone-400 uppercase">{posLabel(entry)}</p> : null}
         </div>
         <button
@@ -52,7 +54,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           onClick={() => speak(entry.example!.ja)}
           className="block w-full rounded-2xl bg-stone-50 px-4 py-3 text-left ring-1 ring-stone-900/[0.05] hover:bg-stone-100"
         >
-          <span className="jp block text-lg">{entry.example.ja}</span>
+          <span className="jp block text-lg"><Furigana text={entry.example.ja} /></span>
           <span className="block text-sm font-semibold text-stone-500">{entry.example.en}</span>
         </button>
       ) : null}
@@ -61,7 +63,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           <p className="text-xs font-extrabold tracking-[0.12em] text-sky-600 uppercase">More examples</p>
           {entry.more.map((m) => (
             <button key={m.ja} type="button" onClick={() => speak(m.ja)} className="block w-full rounded-xl px-3 py-2 text-left hover:bg-stone-50">
-              <span className="jp block text-[17px]">{m.ja}</span>
+              <span className="jp block text-[17px]"><Furigana text={m.ja} /></span>
               <span className="block text-sm font-semibold text-stone-500">{m.en}</span>
             </button>
           ))}
@@ -73,7 +75,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
             <span className="flex items-center gap-1.5">
               <ArrowLeftRight className="size-4 text-rose-400" aria-hidden /> Opposite:
               {entry.opposite.map((o) => (
-                <span key={o} className="jp rounded-lg bg-rose-50 px-2 py-0.5 text-base text-rose-700">{o}</span>
+                <span key={o} className="jp rounded-lg bg-rose-50 px-2 py-0.5 text-base text-rose-700"><Furigana text={o} /></span>
               ))}
             </span>
           ) : null}
@@ -81,7 +83,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
             <span className="flex flex-wrap items-center gap-1.5">
               <Link2 className="size-4 text-sky-400" aria-hidden /> See also:
               {entry.related.map((o) => (
-                <span key={o} className="jp rounded-lg bg-sky-50 px-2 py-0.5 text-base text-sky-700">{o}</span>
+                <span key={o} className="jp rounded-lg bg-sky-50 px-2 py-0.5 text-base text-sky-700"><Furigana text={o} /></span>
               ))}
             </span>
           ) : null}
@@ -125,6 +127,8 @@ function posLabel(e: GlossEntry) {
 /** A verb's or an adjective's polite forms. */
 function FormsTable({ entry }: { entry: GlossEntry }) {
   const forms = wordForms(entry).filter(([k]) => !entry.formsNotYet?.includes(k));
+  // (the forms' own readings: a dictionary word of any level has them, the lessons' list of readings may not)
+  const read = new Map(entry.reading ? wordForms({ ...entry, label: entry.reading, group: verbGroup(entry) }) : []);
   if (!forms.length) return null;
   return (
     <div className="space-y-1.5">
@@ -133,7 +137,7 @@ function FormsTable({ entry }: { entry: GlossEntry }) {
         {forms.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-sm font-bold text-violet-500">{k}</dt>
-            <dd className="jp text-[17px] font-bold text-violet-950">{v}</dd>
+            <dd className="jp text-[17px] font-bold text-violet-950"><Furigana text={v} reading={read.get(k)} /></dd>
           </div>
         ))}
       </dl>
@@ -205,25 +209,27 @@ export function GlossaryProvider({ entries, children }: { entries: GlossEntry[];
   );
 }
 
-/** Japanese text whose known words can be tapped (dotted underline). Plain text without a glossary around it. */
-export function Glossed({ text, className = "", mark }: { text: string; className?: string; mark?: string }) {
+/** Japanese text whose known words can be tapped (dotted underline), with furigana. Without a glossary around it no
+ * word can be tapped. `asked`: the question is how to read `mark`, so its furigana stays off. `reading`: how the whole
+ * text is read, when it is one word (開く: ひらく, not あく). */
+export function Glossed({ text, className = "", mark, asked = false, reading }: { text: string; className?: string; mark?: string; asked?: boolean; reading?: string }) {
   const g = useContext(Glossary);
   const gate = useGate();
-  const show = useShow();
-  const mixed = useShowMixed();
+  const ruby = useRuby();
+  const mixed = useRubyMixed();
   const segs = useMemo(() => (g ? glossSegments(text, g.entries) : [{ text }]), [g, text]);
   // The highlighted word (a new word, or the word asked about): from where it stands to its end.
   const at = mark ? text.indexOf(mark) : -1;
   if (gate) {
-    if (at < 0) return <span className={className}>{show(text)}</span>;
+    if (at < 0) return <span className={className}>{ruby(text)}</span>;
     // (the whole sentence's reading, cut at the word: its spaces and stops stay — konnichiwa. yoroshiku …)
     const cutAt = gateMarked(text, at, mark!, gate);
     if (cutAt)
       return (
         <span className={className}>
-          {cutAt.before}
-          <span className={MARK}>{cutAt.mark}</span>
-          {cutAt.after}
+          <Furigana text={cutAt.before} />
+          <span className={MARK}><Furigana text={cutAt.mark} /></span>
+          <Furigana text={cutAt.after} />
         </span>
       );
     return (
@@ -234,19 +240,22 @@ export function Glossed({ text, className = "", mark }: { text: string; classNam
       </span>
     );
   }
+  const pieces = reading ? alignRuby(text, reading) : asked && mark ? hideRuby(rubyOf(text), standsAt(text, mark)) : rubyOf(text);
+  const part = (from: number, to: number) => <RubyText pieces={rubySlice(text, from, to, pieces)} />;
   // Each piece of text, with exactly the highlighted characters marked (a piece may hold more than the word: words
   // that cannot be tapped stay in one plain piece).
   let pos = 0;
   const marked = (t: string, from: number) => {
-    if (at < 0) return t;
+    const whole = part(from, from + t.length);
+    if (at < 0) return whole;
     const a = Math.max(0, at - from);
     const b = Math.min(t.length, at + mark!.length - from);
-    if (b <= 0 || a >= t.length) return t;
+    if (b <= 0 || a >= t.length) return whole;
     return (
       <>
-        {t.slice(0, a)}
-        <span className={MARK}>{t.slice(a, b)}</span>
-        {t.slice(b)}
+        {part(from, from + a)}
+        <span className={MARK}>{part(from + a, from + b)}</span>
+        {part(from + b, from + t.length)}
       </>
     );
   };
@@ -273,6 +282,13 @@ export function Glossed({ text, className = "", mark }: { text: string; classNam
       })}
     </span>
   );
+}
+
+/** Everywhere a word stands in a text. */
+function standsAt(text: string, word: string): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + word.length)) out.push([i, i + word.length]);
+  return out;
 }
 
 /** How a highlighted word looks in its sentence. */

@@ -53,7 +53,8 @@ body {
   @apply bg-stone-50 text-stone-900 antialiased;
   font-feature-settings: "cv11", "ss01";
 }
-ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
+/* Furigana: half the size of its kanji (never under 9px), in the text's own colour but lighter, and never selected with it. */
+ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter-spacing: 0; color: color-mix(in srgb, currentColor 78%, transparent); user-select: none; -webkit-user-select: none; }
 .jp { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; line-height: 2; }
 
 /* Tables inside cards: quiet header, roomy rows. */

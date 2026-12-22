@@ -15,7 +15,7 @@ import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
-import { ScriptProvider, useShow, type ScriptGateData } from "./script";
+import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
 import { play, preloadSounds, SOUNDS, speak, speakAll } from "./sound";
 import { recognizerClass, type Recognizer } from "./views";
 
@@ -348,7 +348,7 @@ export function RoadTalk(props: {
 function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
   const t = useTalk(call, finish, { meet: true, start: "meeting" });
   const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
-  const show = useShow();
+  const ruby = useRuby();
 
   useEffect(() => {
     if (start && phase === "meeting") connect();
@@ -399,7 +399,7 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
           <div key={bubbles.lastIndexOf(you)} className="absolute bottom-0 left-0 w-max max-w-[min(20rem,75vw)] -translate-x-1/2 animate-rise">
             <div className={`relative rounded-3xl px-4 py-2.5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)] ${you.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
               <span aria-hidden className={`absolute -bottom-1.5 left-1/2 size-4 -translate-x-1/2 rotate-45 ${you.ok ? "bg-emerald-500" : "bg-amber-100"}`} />
-              <p className="jp relative text-lg leading-snug">{show(you.ja)}</p>
+              <p className="jp relative text-lg leading-snug">{ruby(you.ja)}</p>
             </div>
           </div>
         ) : null}
@@ -501,7 +501,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
   // the scroll bar) stops it until the student is back at the end.
   const follow = useRef(true);
   const byHand = useRef(false);
-  const show = useShow();
+  const ruby = useRuby();
   useEffect(() => {
     follow.current = true;
     byHand.current = false;
@@ -552,7 +552,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
         ) : (
           <div key={i} className="animate-rise flex flex-col items-end gap-1">
             <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
-              <p className="jp text-lg leading-snug">{show(b.ja)}</p>
+              <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
             </div>
             {b.heard !== null && !b.ok ? <p className={`jp text-xs font-bold ${sub}`}>You said: {b.heard || "…"}</p> : null}
           </div>
@@ -568,7 +568,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
  * three when the browser cannot hear (or you cannot talk now). Tapping counts only when the first tap is right.
  */
 function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, heard: string | null) => void }) {
-  const show = useShow();
+  const ruby = useRuby();
   const [canHear, setCanHear] = useState(false);
   const [mode, setMode] = useState<"talk" | "tap">("talk");
   const [tries, setTries] = useState(0);
@@ -665,7 +665,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
             <div className="flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 ring-1 ring-amber-200">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-extrabold tracking-wide text-amber-700 uppercase">You could say</p>
-                <p className="jp text-xl">{show(line.ja)}</p>
+                <p className="jp text-xl">{ruby(line.ja)}</p>
               </div>
               <button type="button" onClick={() => speak(line.ja)} aria-label="Listen" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-200/70 text-amber-900">
                 <Volume2 className="size-5" aria-hidden />
@@ -703,7 +703,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
               {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
               {hint ? (
                 <button type="button" onClick={() => speak(line.ja)} className="jp flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-1.5 text-left text-lg text-sky-900 ring-1 ring-sky-200">
-                  {show(line.ja)} <Volume2 className="size-4 shrink-0" aria-hidden />
+                  {ruby(line.ja)} <Volume2 className="size-4 shrink-0" aria-hidden />
                 </button>
               ) : null}
             </div>
@@ -723,7 +723,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
                     right ? "bg-emerald-50 ring-emerald-400" : wrong ? "animate-shake bg-rose-50 text-stone-400 ring-rose-200" : "bg-white ring-stone-200 hover:ring-emerald-300"
                   }`}
                 >
-                  <span className="flex-1">{show(o)}</span>
+                  <span className="flex-1">{ruby(o)}</span>
                   {right ? <Check className="size-5 text-emerald-500" strokeWidth={3} aria-hidden /> : wrong ? <X className="size-5 text-rose-400" aria-hidden /> : null}
                 </button>
               );
@@ -786,7 +786,7 @@ function Ended({
   meet: boolean;
   mascot?: boolean;
 }) {
-  const show = useShow();
+  const ruby = useRuby();
   const right = said.filter((s) => s.ok).length;
   const missed = said.filter((s) => !s.ok);
   return (
@@ -806,7 +806,7 @@ function Ended({
               <div key={i} className="flex items-center gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold text-stone-500">{m.line.task}</p>
-                  <p className="jp text-lg">{show(m.line.ja)}</p>
+                  <p className="jp text-lg">{ruby(m.line.ja)}</p>
                 </div>
                 <button type="button" onClick={() => speak(m.line.ja)} aria-label="Listen" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700">
                   <Volume2 className="size-5" aria-hidden />
@@ -822,7 +822,7 @@ function Ended({
             <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-700 uppercase">{meet ? "New words" : "Phone words"}</p>
             {call.new.map((w) => (
               <button key={w.word} type="button" onClick={() => speak(w.word, false, voice)} className="flex w-full items-center gap-2 py-1 text-left">
-                <span className="jp text-lg">{show(w.word)}</span>
+                <span className="jp text-lg">{ruby(w.word)}</span>
                 <span className="text-sm font-semibold text-stone-500">{w.meaning}</span>
               </button>
             ))}

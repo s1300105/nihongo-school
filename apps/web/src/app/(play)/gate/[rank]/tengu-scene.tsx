@@ -2,6 +2,7 @@
 
 import { ArrowRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { speak, stopSpeaking } from "@/components/play/sound";
@@ -55,7 +56,7 @@ export function TenguScene({
             <Volume2 className="mt-1 size-5 shrink-0 text-[#c8323c]" aria-hidden />
             <span className="min-w-0">
               <span lang="ja" className="jp block text-xl font-black break-words text-stone-800">
-                {line[0]}
+                <Furigana text={line[0]} />
               </span>
               <span className="block font-bold text-stone-500">{line[1]}</span>
             </span>

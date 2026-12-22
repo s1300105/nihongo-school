@@ -406,7 +406,7 @@ function Play({
                   <p className="font-bold">
                     <span className="opacity-70">Answer: </span>
                     <span className="jp">
-                      <Shown text={result.correct} />
+                      <Shown text={result.correct} readings={"readings" in x ? x.readings : undefined} />
                     </span>
                   </p>
                 ) : null}

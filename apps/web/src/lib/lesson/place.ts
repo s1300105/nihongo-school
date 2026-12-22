@@ -11,7 +11,7 @@ import { wordForms } from "@/lib/glossary";
 import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
-import { makeKit, PARTICLES } from "./kit";
+import { KANJI, makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
 import { readsSentence } from "./readable";
 
@@ -365,11 +365,12 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     .filter((w, i, all) => all.findIndex((o) => o.meaning === w.meaning || o.label === w.label) === i)
     .slice(0, 4);
   if (toMatch.length >= 2) {
+    const pairOf = (w: BuiltWord) => ({ ja: w.label, en: w.meaning, code: w.code, ...(KANJI.test(w.label) && w.reading !== w.label ? { reading: w.reading } : {}) });
     // Lesson 3 turns it into a memory game (cards face down).
     add(
       lesson === 3 && toMatch.length >= 3
-        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, code: w.code, ...(w.picture ? { picture: w.picture } : {}) })) }
-        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => ({ ja: w.label, en: w.meaning, code: w.code })) },
+        ? { kind: "memory", pairs: shuffle(toMatch, rand).map((w) => ({ ...pairOf(w), ...(w.picture ? { picture: w.picture } : {}) })) }
+        : { kind: "match", pairs: shuffle(toMatch, rand).map((w) => pairOf(w)) },
     );
     meet(toMatch.map((w) => w.code));
   }

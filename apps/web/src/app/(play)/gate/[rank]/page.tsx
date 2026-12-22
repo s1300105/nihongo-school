@@ -1,6 +1,7 @@
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
@@ -77,8 +78,8 @@ export default async function GatePage({ params, searchParams }: { params: Promi
               <ul className="jp mt-2 grid max-h-72 gap-2 overflow-y-auto text-sm">
                 {wrong.map((w, i) => (
                   <li key={i} className="rounded-xl bg-stone-50 px-3 py-2">
-                    <span className="block font-semibold break-words text-stone-500">{w.q}</span>
-                    <span className="block font-black break-words text-kappa-strong">{w.a}</span>
+                    <span className="block font-semibold break-words text-stone-500"><Furigana text={w.q} /></span>
+                    <span className="block font-black break-words text-kappa-strong"><Furigana text={w.a} /></span>
                   </li>
                 ))}
               </ul>

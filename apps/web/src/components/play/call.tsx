@@ -790,9 +790,14 @@ function Ended({
   const right = said.filter((s) => s.ok).length;
   const missed = said.filter((s) => !s.ok);
   return (
-    <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 pb-8">
+    <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4">
       <div className="flex flex-col items-center pt-2 text-center">
-        {mascot ? <CallerMascot who={call.from} action={action} size={140} /> : null}
+        {/* (on a short screen what to say next time comes first) */}
+        {mascot ? (
+          <div className="[@media(max-height:40rem)]:hidden">
+            <CallerMascot who={call.from} action={action} size={140} />
+          </div>
+        ) : null}
         <h1 className="mt-1 text-3xl font-black">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}
@@ -829,7 +834,8 @@ function Ended({
           </div>
         ) : null}
       </div>
-      <div className="mt-auto pt-6">
+      {/* Always in view, however long the list above is. */}
+      <div className="sticky bottom-0 mt-auto pt-5 pb-6">
         {error ? (
           <div className="space-y-3 text-center">
             <p className="font-bold text-rose-600">{error}</p>

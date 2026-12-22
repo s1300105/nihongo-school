@@ -262,3 +262,12 @@ def dress_island_town():
     for i, (kind, variant, x, y, z, angle, scale) in enumerate(PLACED):
         if kind in ("pine", "cedar") and abs(x) > 44 and 0 < z < 13:
             PLACED[i] = (kind, variant, x, y, z, angle, min(scale, 0.42))
+
+    # Keep distant foliage and kit variants unchanged.
+    state = random.getstate()
+    # Crates of fruit await the ferry beside the low orchard wall.
+    for x, z, scale in [(-47.7, -0.85, 1.17), (-41.12, 0.95, 1.26), (-42.74, 1.66, 0.94)]:
+        mandarin(x, z, scale)
+    for x, z in [(-41.47, -5.93), (-40.56, -6.11), (-40.85, -5.25)]:
+        basket(x, z)
+    random.setstate(state)

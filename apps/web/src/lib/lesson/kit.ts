@@ -4,7 +4,7 @@
  * context's `rand`, in the order the parts are called, so a seeded lesson stays the same.
  */
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
-import { rubySlice } from "@/lib/furigana";
+import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { couldSay, goesWith, sameSort } from "./sense";
@@ -108,10 +108,10 @@ export function waysOf(w: BuiltWord): string[] {
   return [...new Set([label, ...(w.forms ?? []), ...forms])].filter(Boolean).sort((a, b) => b.length - a.length);
 }
 
-/** Where a word stands in a text (the longest way it is written there), or null. */
+/** Where a word stands in a text (the longest way it is written there, and as a word of its own), or null. */
 export function markOf(text: string, w: BuiltWord): { mark: string; at: number } | null {
   for (const way of waysOf(w)) {
-    const at = text.indexOf(way);
+    const at = wordAt(text, way);
     if (at >= 0) return { mark: way, at };
   }
   return null;
@@ -341,7 +341,7 @@ export function makeKit(ctx: KitContext) {
     if (!c || c.mark !== w.label) return null;
     // (not where the furigana, shown once answered, would read it another way than the answer: 入口 is いりくち in the
     // syllabus and いりぐち in the furigana)
-    const at = c.s.ja.indexOf(c.mark);
+    const at = c.at;
     const furigana = rubySlice(c.s.ja, at, at + c.mark.length);
     if (furigana.some((p) => p.ruby) && furigana.map((p) => p.ruby ?? p.text).join("") !== w.reading) return null;
     // The same kanji read as in another word the student has met (一人: ひとり, not いちにん as 一日 いちにち): the

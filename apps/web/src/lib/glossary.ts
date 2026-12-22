@@ -45,7 +45,8 @@ export type GlossSegment = { text: string; entry?: GlossEntry };
 const KANA_ONLY = /^[\u3040-\u309f]$/;
 const ENDINGS = ["ませんでした", "ましょう", "ました", "ません", "ます"];
 
-export function glossSegments(text: string, entries: readonly GlossEntry[]): GlossSegment[] {
+/** `alone`: whether a word found from one place to another is that word there (lib/furigana.ts, standsAlone: 車 in 電車 is not). */
+export function glossSegments(text: string, entries: readonly GlossEntry[], alone: (from: number, to: number) => boolean = () => true): GlossSegment[] {
   // One-letter hiragana words (は, を…) would match everywhere: leave them out.
   const byLabel = new Map<string, GlossEntry>();
   // Counters (〜本, 〜枚) are left out: written alone, 本 is as likely "book" as the counter.
@@ -56,7 +57,7 @@ export function glossSegments(text: string, entries: readonly GlossEntry[]): Glo
   const out: GlossSegment[] = [];
   let plain = "";
   for (let i = 0; i < text.length; ) {
-    const hit = labels.find((l) => text.startsWith(l, i));
+    const hit = labels.find((l) => text.startsWith(l, i) && alone(i, i + l.length));
     if (hit) {
       if (plain) out.push({ text: plain });
       plain = "";

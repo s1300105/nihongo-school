@@ -154,10 +154,13 @@ export function Hanamaru() {
     return [spiral.join(" "), petals.join(" ")];
   }, []);
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 rotate-[-12deg] sm:size-28">
-      {d.map((path, i) => (
-        <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
-      ))}
+    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 sm:size-28">
+      {/* (turned inside its box: a turned box has corners that stick out of a narrow page and let it scroll sideways) */}
+      <g transform="rotate(-12 50 50)">
+        {d.map((path, i) => (
+          <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
+        ))}
+      </g>
     </svg>
   );
 }

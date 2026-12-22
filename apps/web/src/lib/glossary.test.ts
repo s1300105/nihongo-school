@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { standsAlone } from "./furigana";
 import { formsNotYet, type GlossEntry, glossSegments, wordForms } from "./glossary";
 
 const e = (label: string): GlossEntry => ({ code: label, label, reading: label, meaning: label });
@@ -18,6 +19,14 @@ describe("glossSegments", () => {
   it("keeps the text whole", () => {
     const text = "すみません、りんごを三つください。";
     expect(glossSegments(text, [e("りんご"), e("三つ"), e("ください")]).map((s) => s.text).join("")).toBe(text);
+  });
+
+  it("does not find a short word inside a longer one it is not read as", () => {
+    const words = [e("朝"), e("車"), e("時間"), e("日本"), e("人")];
+    const text = "朝の電車は一時間かかります。車です。日本人の人。";
+    const segs = glossSegments(text, words, (from, to) => standsAlone(text, from, to));
+    expect(segs.filter((s) => s.entry).map((s) => s.text)).toEqual(["朝", "時間", "車", "日本", "人"]);
+    expect(segs.map((s) => s.text).join("")).toBe(text);
   });
 
   it("finds a word in its other forms (買います for 買う)", () => {

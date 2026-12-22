@@ -68,13 +68,13 @@
     ["What time is it now?", "10:30", "11:00", "9:00"]
   ],
   "homework": [
-    ["日本語の時間は九時[まで]始まります。", "から", "を", "Japanese class starts at 9:00.", "pair: から / まで"],
+    ["英語の時間は十時[まで]始まります。", "から", "を", "English class starts at 10:00.", "pair: から / まで"],
     ["町まで何分[かかるます]か。", "かかります", "かかりません", "How many minutes does it take to get to town?", "かかる is a う-verb: る becomes り before ます, so かかります."],
     ["電車は町まで三十分[ごろ]かかります。", "", "を", "The train ride to town takes 30 minutes.", "ごろ goes with a time on the clock, like 三時ごろ; it is not for how long something takes."],
     ["電車は九時から五時[から]です。", "まで", "に", "The trains run from 9:00 to 5:00.", "pair: まで / から"]
   ],
   "translate": [
-    ["It takes 30 minutes to get to town.", "町まで[三分]かかります。", "三十分", "三十時", "The teacher wrote 30 minutes, so it is 三十分; 三分 is 3 minutes."],
+    ["It takes 15 minutes to get to the station.", "駅まで[五分]かかります。", "十五分", "十五時", "The teacher wrote 15 minutes, so it is 十五分; 五分 is 5 minutes."],
     ["The shop is open until 7:00.", "店は七時[から]です。", "まで", "を", "pair: まで / から"],
     ["Japanese class ends around 12:00.", "日本語の時間は十二時ごろ[始まります]。", "終わります", "かかります", "pair: 終わります / 始まります"],
     ["Kitsune comes around 3:00.", "きつねさんは三時ごろ[帰ります]。", "来ます", "始まります", "pair: 来ます / 帰ります"]

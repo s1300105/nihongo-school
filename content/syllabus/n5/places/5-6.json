@@ -73,7 +73,7 @@
     ["What does Kappa do a lot?", "Swim", "Sing", "Watch TV"]
   ],
   "homework": [
-    ["提灯さんは歌[を]上手です。", "が", "に", "Chochin is good at singing.", "With 上手 and 下手, the skill takes が: 歌が上手です."],
+    ["きつねさんは日本語[を]上手です。", "が", "に", "Kitsune is good at Japanese.", "With 上手 and 下手, the skill takes が: 日本語が上手です."],
     ["たぬきさんは料理が上手[な]です。", "", "い", "Tanuki is a good cook.", "Before です, 上手 takes no な: 上手です. な comes only before a noun."],
     ["ギター[が]弾きます。", "を", "で", "I play the guitar.", "The guitar is what you play, so it takes を: ギターを弾きます. が goes with words like 上手 and 好き."],
     ["かっぱさんはよく[泳ぐます]。", "泳ぎます", "泳きます", "Kappa often swims.", "泳ぐ is a う-verb: ぐ becomes ぎ before ます, so 泳ぎます."]

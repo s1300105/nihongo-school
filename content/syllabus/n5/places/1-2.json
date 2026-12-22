@@ -50,7 +50,7 @@
     ["Who do you say hello to first?", "Kappa", "Kitsune", "Tanuki"]
   ],
   "homework": [
-    ["私はかっぱ[さん]です。", "", "の", "I'm Kappa.", "さん goes on other people’s names, never on your own name."],
+    ["私はきつね[さん]です。", "", "の", "I'm Kitsune.", "さん goes on other people’s names, never on your own name."],
     ["[いいえ]、そうです。", "はい", "こんにちは", "Yes, that's right.", "そうです means “that’s right”, so it goes with はい, “yes”."],
     ["たぬきさん[です]。", "ですか", "かです", "Are you Tanuki?", "pair: ですか / です"]
   ],

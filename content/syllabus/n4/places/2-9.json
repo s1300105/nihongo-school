@@ -66,12 +66,12 @@
   "homework": [
     ["どこで鳥を見た[を]教えてください。", "か", "が", "Please tell me where you saw the bird.", "A question inside a sentence ends with か: どこで見たか."],
     ["何が[あります]か、説明してください。", "あった", "あったを", "Please explain what happened.", "Inside the sentence, the question takes the plain form: 何があったか."],
-    ["みんなで[笑いに]ました。", "笑い", "笑った", "We all laughed.", "The ます form is the stem + ます: 笑います, 笑いました."],
+    ["カサさんは大きな声で[笑いに]ます。", "笑い", "笑った", "Kasa laughs in a loud voice.", "The ます form is the stem + ます: 笑います, 笑いました."],
     ["夕方の海は気持ち[を]いいです。", "が", "に", "The sea in the evening feels nice.", "気持ちがいい is a set phrase: it takes が."]
   ],
   "translate": [
     ["Please write the answer.", "[説明]を書いてください。", "答え", "答えを", "The teacher wrote “answer”, so it is 答え; 説明 is an explanation."],
-    ["Kasa told us the reason.", "カサさんは[答え]を話しました。", "訳", "訳に", "The teacher wrote “reason”, so it is 訳; 答え is an answer."],
+    ["Please tell me the reason.", "[答え]を教えてください。", "訳", "訳に", "The teacher wrote “reason”, so it is 訳; 答え is an answer."],
     ["I remembered yesterday's story.", "昨日の話を[忘れました]。", "思い出しました", "思い出すました", "The teacher wrote “remembered”, so it is 思い出しました; 忘れました is forgot."],
     ["The children laugh a lot.", "子どもたちがよく[歌います]。", "笑います", "笑うます", "The teacher wrote “laugh”, so it is 笑います; 歌います is sing."]
   ],

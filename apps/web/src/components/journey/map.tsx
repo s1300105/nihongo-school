@@ -63,6 +63,7 @@ const SKY = "#e6f0ea"; // a soft spring haze
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
+const LEAVE_HOLD = 6000; // ms the map stands still after a link is pressed
 const FADE = 0.45; // seconds to fade through white between the map and the journey
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
@@ -320,9 +321,19 @@ export function JourneyMap({
 
   useEffect(() => {
     let live = true;
-    loadRegion<Region>(regionId).then((r) => live && setRegion(r));
+    let again = 0;
+    const get = () =>
+      loadRegion<Region>(regionId).then(
+        (r) => live && setRegion(r),
+        (e) => {
+          console.error("journey map: the region's description did not load; trying again", e);
+          if (live) again = window.setTimeout(get, 3000);
+        },
+      );
+    void get();
     return () => {
       live = false;
+      clearTimeout(again);
     };
   }, [regionId]);
 
@@ -660,7 +671,7 @@ export function JourneyMap({
     walkOn.current = () => {
       if (meetState !== "met") return;
       meetState = "leaving";
-      leaveFor = 0;
+      leaveFor = still ? PULL_BACK : 0;
       talkOn = false;
       approachFrom = approach;
       setTitle(null);
@@ -707,6 +718,9 @@ export function JourneyMap({
     let speed = WALK_SPEED;
     let phase: Phase = { kind: "map" };
     let trip = { from: u, to: u, place: 0 };
+    // With reduced motion the camera does not travel: a meeting on the road opens with the two of you standing
+    // there, and after it you are at the place.
+    let still = false;
     const look = new THREE.Vector3();
     const focus = road.getPointAt(u).clone();
     // The map shows once the tiles around the kappa are in and their shaders are made; the rest come as you look
@@ -748,6 +762,15 @@ export function JourneyMap({
       if (stopsRef.current) window.localStorage.setItem(atKey, String(i));
       pan.set(0, 0, 0);
       if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
+      still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still && meetState !== "waiting") {
+        // no walk along the road and none on the map: a fade, and the kappa is there
+        u = target = to;
+        focus.copy(road.getPointAt(u));
+        camera.position.copy(focus).add(new THREE.Vector3(0, 19 * distance, 24 * distance));
+        phase = { kind: "back", t: 0 };
+        return;
+      }
       trip = { from: u, to, place: i };
       phase = { kind: "to-journey", t: 0 };
       // the tiles along the way, loaded while the screen fades (it stays white until they are in)
@@ -773,6 +796,7 @@ export function JourneyMap({
       finish.journey(true, 4.9);
       const metres = Math.abs(trip.to - trip.from) * length;
       phase = { kind: "journey", t: 0, dur: THREE.MathUtils.clamp(metres / 4.5, 4.5, 10), titled: false };
+      if (still) phase.t = phase.dur * MEET_AT;
       setTitle(null);
       setJourney(true);
       look.copy(road.getPointAt(trip.from)).add(new THREE.Vector3(0, EYE - 0.25, 0));
@@ -788,10 +812,10 @@ export function JourneyMap({
       setJourney(false);
       setTitle(null);
       // Back on the map, the kappa walks from where it was to the place.
-      u = trip.from;
+      u = still ? trip.to : trip.from;
       target = trip.to;
       speed = ARRIVE_SPEED;
-      setWalking(true);
+      if (!still) setWalking(true);
       focus.copy(road.getPointAt(u));
       camera.position.copy(focus).add(new THREE.Vector3(0, 19 * distance, 24 * distance));
       camera.lookAt(focus);
@@ -821,6 +845,14 @@ export function JourneyMap({
       e.preventDefault();
       distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, region.rim ? 1.3 : 1.8);
     };
+    // Once a link is pressed the map stands still: on a slow device its frames would hold up the page being opened.
+    // (Should that page not come, it goes on after a while.)
+    let holdUntil = 0;
+    const leaving = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
+      if (a && !a.target && a.pathname !== window.location.pathname && !e.metaKey && !e.ctrlKey && !e.shiftKey && phase.kind === "map") holdUntil = performance.now() + LEAVE_HOLD;
+    };
+    document.addEventListener("click", leaving, true);
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -887,7 +919,7 @@ export function JourneyMap({
      * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
      */
     const draw = () => {
-      if (!ready3d) return;
+      if (!ready3d || performance.now() < holdUntil) return;
       const scale = MIRROR[finish.quality];
       nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
       const shadows = renderer.shadowMap;
@@ -938,7 +970,8 @@ export function JourneyMap({
         const stopped = meetState === "met" || (meetState === "leaving" && leaveFor < 0.5);
         if (phase.kind === "journey") {
           if (!stopped) phase.t += dt;
-          if (fadeEl.current) fadeEl.current.style.opacity = String(Math.max(0, 1 - phase.t / FADE));
+          // (standing still, it stays white until the talk's shot is found)
+          if (fadeEl.current) fadeEl.current.style.opacity = String(still ? (meetState === "waiting" || plan ? 1 : 0) : Math.max(0, 1 - phase.t / FADE));
           if (phase.t > phase.dur - 1.9 && !phase.titled) {
             phase.titled = true;
             const p = region.places[trip.place];
@@ -954,7 +987,7 @@ export function JourneyMap({
         // Halfway to a place, the yokai waiting on the road steps out in front of the kappa.
         if (meetState === "waiting" && phase.kind === "journey" && k >= MEET_AT && waiting) {
           meetState = "met";
-          meetFor = 0;
+          meetFor = still ? MEET_BEAT : 0;
           const um = THREE.MathUtils.clamp(uc + (dir * MEET_AHEAD) / length, 0, 1);
           meetBase.copy(road.getPointAt(um));
           meetAt.copy(meetBase);
@@ -974,6 +1007,7 @@ export function JourneyMap({
         if (meetState === "met") {
           if (plan) tryShot(6);
           meetFor = plan ? Math.min(MEET_BEAT, meetFor + dt) : meetFor + dt; // (the beat waits for the shot)
+          if (still && !plan) meetFor = MEET_BEAT + GLIDE;
           const g = THREE.MathUtils.clamp((meetFor - MEET_BEAT) / GLIDE, 0, 1);
           shot = g * g * (3 - 2 * g);
           const a = THREE.MathUtils.clamp((meetFor - MEET_BEAT) / (GLIDE * 0.75), 0, 1);
@@ -997,6 +1031,7 @@ export function JourneyMap({
             if (yokai) yokai.visible = false;
             setMeeting("no");
             setMet(null);
+            if (still) phase = { kind: "to-map", t: 0 };
           }
         } else if (meetState === "gone" && approachFrom > 0) approach = easeBack(eased);
         const ka = THREE.MathUtils.clamp(uc + (dir * (KAPPA_LEAD + approach)) / length, 0, 1);
@@ -1196,6 +1231,7 @@ export function JourneyMap({
       baking();
       cancelAnimationFrame(raf);
       ro.disconnect();
+      document.removeEventListener("click", leaving, true);
       box.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

@@ -1396,11 +1396,17 @@ def market_stall(x, z, th, kind):
     """An open stall under a cloth awning; what it sells depends on `kind`."""
     y = height(x, z)
     cloth = {"veg": "cloth_green", "fish": "indigo", "pottery": "cloth_ochre", "cloth": "nobori_red", "sweets": "nobori_white"}[kind]
-    for lx in (-0.8, 0.8):
+    # The front row of the market has open tables near each stopping point.
+    open_table = DRESS == "market_town" and any(
+        abs(x - px) < 2.1 and 0 < z - pz < 3.5
+        for px, pz in (place_at(n) for n in ("The town gate", "The greengrocer", "The basket stall", "The lane corner", "The storehouses"))
+    )
+    for lx in (() if open_table else (-0.8, 0.8)):
         for lf in (-0.55, 0.55):
             px, pz = local(x, z, th, lx, lf)
             cylinder("stall_post", "bamboo", 0.035, 1.9 if lf < 0 else 1.6, (px, pz, y), segs=5, smooth=False)
-    box("stall_awning", cloth, (1.9, 1.4, 0.05), (x, z, y + 1.78), th, tilt=0.22)
+    if not open_table:
+        box("stall_awning", cloth, (1.9, 1.4, 0.05), (x, z, y + 1.78), th, tilt=0.22)
     box("stall_table", "wood", (1.6, 0.8, 0.08), (*local(x, z, th, 0, 0.15), y + 0.72), th)
     box("stall_table_legs", "timber", (1.5, 0.7, 0.68), (*local(x, z, th, 0, 0.15), y + 0.36), th)
     for k in range(5):
@@ -2664,6 +2670,30 @@ def dress_pond_town():
                 toro(tx, tz, 0.9)
                 OCC.append((tx, tz, 0.5))
 
+    # The main falls lie beyond the portrait crop. A spring trickles over
+    # the nearer ledge into a shallow basin on the same bank.
+    state = random.getstate()
+    x, z = -16.65, -16.43
+    y = height(x, z)
+    for i, dx in enumerate((-1.28, -0.77, 0, 0.82, 1.26)):
+        h = (1.12, 1.87, 2.36, 1.74, 0.91)[i]
+        blob("ledge", "moss_stone", 1, (x + dx, z, y + h * 0.44), sub=2,
+             scale=(0.92, 0.78, h * 0.62), smooth=False)
+        blob("moss", "moss", 0.63, (x + dx, z, y + h), scale=(1.2, 1, 0.42))
+    M["spring_water"] = lambda: mat("spring_water", "#78bbcc", 0.35)
+    blob("spring", "spring_water", 1, (x, z + 1.12, y + 0.05), scale=(1.52, 0.97, 0.16))
+    for i in range(-3, 4):
+        h = 2.35 - 0.042 * i * i
+        box("stream", "spring_water", (0.17, 0.16, h), (x + i * 0.16, z + 0.79, y + h / 2))
+        blob("spray", "foam", 0.22, (x + i * 0.23, z + 1.04, y + 0.24), sub=1)
+    for i in range(5):
+        px = -14.32 + i * 0.57
+        blob("step", "step_stone", 0.32, (px, 1, height(px, 1) + 0.03),
+             sub=1, scale=(1, 0.92, 0.34), smooth=False)
+    for dx, dz in [(-4.3, -22), (-2.8, -22.4), (1.54, -21.34), (3.1, -20.1)]:
+        bamboo_grove(dx, dz, n=6, spread=0.71)
+    random.setstate(state)
+
     # ---------------- The cucumber fields and the reed marsh, the farmhouse, and the gate out to the market.
     for k, (cx, cz) in enumerate(((10.0, -4.5), (10.0, -1.4), (17.5, -6.0), (17.5, -2.9))):
         cucumber_trellis(cx, cz, facing(0, 1), n=5)
@@ -2851,6 +2881,8 @@ def street(zone_id, stalls=True, step=12, stall_step=9):
                 if row == 0 and k % 3 == 0:
                     nobori(*local(bx, bz, th, -1.35, 1.6), th, ("nobori_red", "nobori_indigo", "nobori_white")[(k + side) % 3])
         if k % 2 == 1:  # lanterns strung across the street
+            if zone_id == "approach" and abs(x0 + 35) < 3:
+                x0 -= 2.3
             lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
     return pts
 
@@ -3029,7 +3061,7 @@ def dress_market_town():
                 tawara_stack(bx, bz, th)
                 OCC.append((bx, bz, 1.0))
         if k % 2 == 0:  # lanterns strung across the lane
-            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=5.6 if abs(x0 - 28) < 2.6 else 2.5)
     for k, (x0, z0) in enumerate(pts[::30]):  # banners along it
         hd = heading(pts, k * 30)
         nx, nz = -math.sin(hd), math.cos(hd)
@@ -3598,7 +3630,8 @@ def dress_ferry_town():
     for lx in (-0.75, 0.75):
         teruteru(*local(bx, bz, bth, lx, 1.25), height(bx, bz) + 2.05)
     lx, lz, lth = beside("Jetty", 3.3, 1)
-    lost_and_found(lx, lz, lth)
+    # Keep the jetty sightline clear of the thatched roof.
+    lost_and_found(lx - 3.0, lz + 0.45, lth)
     OCC.append((lx, lz, 2.2))
     for k in range(2):
         x, z, th = beside("Ticket booth", 1.6, -1 if k else 1)

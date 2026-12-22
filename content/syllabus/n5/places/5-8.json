@@ -86,7 +86,7 @@
   ],
   "essay": [
     {"title": "Who sings better?", "lines": [
-      ["提灯さんは歌が上手です。", "Chochin is good at singing."],
+      ["提灯さんは歌がとても上手です。", "Chochin is very good at singing."],
       ["かっぱさんは歌が下手です。", "Kappa is bad at singing."],
       ["かっぱさんより提灯さんのほうが歌が[下手]です。", "上手", "同じ", "Chochin is better at singing than Kappa.", "Chochin sings well and Kappa doesn't, so Chochin is the one who is 上手."]
     ]},

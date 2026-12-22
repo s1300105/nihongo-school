@@ -51,7 +51,7 @@ const regions = new Map<string, Promise<unknown>>();
 export function loadRegion<T>(id: string): Promise<T> {
   let r = regions.get(id);
   if (!r) {
-    r = fetch(`/world/${id}/region.json`).then((x) => {
+    r = fetch(`/world/${id}/region.json`, { signal: AbortSignal.timeout(15_000) }).then((x) => {
       if (!x.ok) throw new Error(`region ${id}: ${x.status}`);
       return x.json();
     });

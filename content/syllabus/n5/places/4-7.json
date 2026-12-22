@@ -90,7 +90,7 @@
       ["五時に村に帰りました。", "I went back to the village at 5:00."]
     ]},
     {"title": "Kitsune teaches, I learn", "lines": [
-      ["きつねさんは日本語の先生です。", "Kitsune is a Japanese teacher."],
+      ["きつねさんは学校の先生です。", "Kitsune is a teacher at the school."],
       ["午後、学校で日本語を教えます。", "In the afternoon she teaches Japanese at the school."],
       ["私はきつねさんに漢字を[教えます]。", "習います", "読みます", "I learn kanji from Kitsune.", "Kitsune is the teacher, so you learn from her: 習います. 教えます means teach."],
       ["ノートに漢字を書きます。", "I write kanji in my notebook."]

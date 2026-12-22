@@ -75,7 +75,7 @@
     ["There's a festival tonight.", "今夜は[踊り]です。", "お祭り", "お祭りな", "The teacher wrote “festival”, so it is お祭り; 踊り is a dance."],
     ["We all danced.", "みんなで[集まりました]。", "踊りました", "踊るました", "The teacher wrote “danced”, so it is 踊りました."],
     ["The festival venue is in front of the castle.", "お祭りの[踊り]は城の前です。", "会場", "会場な", "The teacher wrote “venue”, so it is 会場."],
-    ["Dancing is popular in this town.", "この町は踊りが[有名]です。", "盛ん", "盛んな", "The teacher wrote “popular” (lots of people do it), so it is 盛ん."]
+    ["Festivals are popular in Japan.", "日本はお祭りが[有名]です。", "盛ん", "盛んな", "The teacher wrote “popular” (lots of people do it), so it is 盛ん."]
   ],
   "essay": [
     {"title": "The castle town", "lines": [

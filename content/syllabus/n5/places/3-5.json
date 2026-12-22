@@ -79,7 +79,7 @@
   ],
   "homework": [
     ["昨日、駅に[行きます]。", "行きました", "行きません", "I went to the station yesterday.", "pair: ました / ます"],
-    ["昨日は月曜日[です]。", "でした", "ました", "Yesterday was Monday.", "pair: でした / です:is"],
+    ["おとといは日曜日[です]。", "でした", "ました", "The day before yesterday was Sunday.", "pair: でした / です:is"],
     ["明日、友達が[来ました]。", "来ます", "来ませんでした", "My friend is coming tomorrow.", "pair: ます / ました"],
     ["昨日は魚を[食べません]。", "食べませんでした", "食べました", "I didn't eat fish yesterday.", "For “didn't”, add でした to ません: 食べませんでした."]
   ],
@@ -91,15 +91,14 @@
   ],
   "essay": [
     {"title": "Yesterday at the station", "lines": [
-      ["昨日は月曜日でした。", "Yesterday was Monday."],
-      ["私は駅に行きました。", "I went to the station."],
+      ["昨日、八時半に駅に行きました。", "Yesterday I went to the station at 8:30."],
       ["九時の電車が[来ます]。", "来ました", "来ません", "The 9:00 train came.", "The title says yesterday, so it is past: 来ました."],
       ["電車は三十分かかりました。", "The train took 30 minutes."]
     ]},
     {"title": "No train tomorrow", "lines": [
       ["昨日は月曜日でした。", "Yesterday was Monday."],
       ["明日は[木曜日]です。", "水曜日", "火曜日", "Tomorrow is Wednesday.", "Yesterday was Monday, so today is Tuesday and tomorrow is 水曜日."],
-      ["電車は水曜日が休みです。", "There's no train on Wednesdays."],
+      ["水曜日は電車が休みです。", "The train doesn't run on Wednesdays."],
       ["[明日]、町に行きます。", "あさって", "昨日", "I'll go to the town the day after tomorrow.", "The title says there's no train tomorrow, so Kappa goes the day after: あさって."]
     ]}
   ],

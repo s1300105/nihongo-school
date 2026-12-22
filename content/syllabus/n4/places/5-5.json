@@ -98,7 +98,7 @@
       ["村の人に道を聞きました。", "We asked a villager the way."],
       ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The villager said it is behind the shop: 裏."]
     ]},
-    {"title": "A promise", "lines": [
+    {"title": "Swimming lessons", "lines": [
       ["人魚さんは子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "Ningyo will teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],
       ["人魚さんの泳ぎ方はとてもきれいです。", "Ningyo swims very beautifully."],
       ["私も見てみたいです。", "I want to see it too."]

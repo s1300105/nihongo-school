@@ -367,7 +367,8 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
   if (reward) {
     const right = said.filter((s) => s.ok).length;
     return (
-      <div className="absolute inset-0 z-30 overflow-y-auto bg-white">
+      // (keyed: without it React would reuse the bubble's element below, moved to over the yokai's head by the map)
+      <div key="result" className="absolute inset-0 z-30 overflow-y-auto bg-white">
         <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title="Talk complete!" exitHref="/home" onContinue={onDone} />
       </div>
     );

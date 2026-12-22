@@ -25,7 +25,10 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-22 | app → content | [「昨夜の新聞はどこですか。」の読みの指定を足してほしい](content/2026-12-22_appからcontent_昨夜の新聞の読みの指定.md) | 出した | — |
-| 2026-12-22 | app → review | [#469 で新しく作った録音を聞いて確かめてほしい](review/2026-12-22_appからreview_PR469の新しい録音の試聴.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | review → app | [直前に見せた正解文を、そのまま聞き取りで選ばせないでほしい](app/2026-12-22_reviewからapp_N4で意味の直後に同じ文の聞き取りが出る.md) | 出した | — |
+| 2026-12-22 | review → app | [N4の聞き取りの誤答で「大学生先生」「注射で具合を取ります」などを避けてほしい](app/2026-12-22_reviewからapp_N4の聞き取りに大学生先生や注射で具合が出る.md) | 出した | — |
+| 2026-12-22 | review → app | [「昨夜の新聞はどこですか。」を「ゆうべ」で録り直してほしい](app/2026-12-22_reviewからapp_昨夜の新聞の読み直し.md) | 出した | — |
+| 2026-12-22 | review → content | [N4の「国際の会議」「港を建てる」の例文を自然な言い方にしてほしい](content/2026-12-22_reviewからcontent_N4の国際の会議と港を建てる.md) | 出した | — |
 | 2026-12-22 | review → content | [「届ける」の語彙表の意味を、教材で教える to deliver にそろえてほしい](content/2026-12-22_reviewからcontent_N4語彙表の届けるの意味.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -74,6 +77,7 @@
 | 2026-12-22 | assets → app | [N4の単語の絵の次の素材計画を追加する](app/2026-12-22_assetsからapp_N4の単語の絵の次の素材計画を追加する.md) | 済み | 2026-12-22 | 2026-12-22 | [#430](https://github.com/s1300105/nihongo-school/pull/430) |
 | 2026-12-22 | assets → app | [N4 の単語の絵92語の点検と本番反映](app/2026-12-22_assetsからapp_N4の単語の絵92語を反映する.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381)、[#392](https://github.com/s1300105/nihongo-school/pull/392) |
 | 2026-12-22 | app → review | [#367 の 5 件の直し（#388）を確かめてほしい（review-9）](review/2026-12-22_appからreview_review指摘5件の直しPR388の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | app → review | [#469 で新しく作った録音を聞いて確かめてほしい](review/2026-12-22_appからreview_PR469の新しい録音の試聴.md) | 済み | 2026-12-22 | 2026-12-22 | [[#469](https://github.com/s1300105/nihongo-school/pull/469)](https://github.com/s1300105/nihongo-school[#469](https://github.com/s1300105/nihongo-school/pull/469)) |
 | 2026-12-22 | app → review | [#391（N4 のゲストの Short の制作ツール）を main に合わせてほしい](review/2026-12-22_appからreview_PR391をmainに合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#391](https://github.com/s1300105/nihongo-school/pull/391) |
 | 2026-12-22 | app → review | [N4 の録音の読みの指定（PR #383）の点検](review/2026-12-22_appからreview_N4の録音の読みの指定PR383の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |
 | 2026-12-22 | app → review | [N4 の話し手 teacher・guest と誤答候補 5 件の直し（#349）を点検してほしい](review/2026-12-22_appからreview_N4の話し手と誤答候補のPR349の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#349](https://github.com/s1300105/nihongo-school/pull/349) |

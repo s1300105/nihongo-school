@@ -147,8 +147,8 @@ export function SpeedRound({
 
   if (phase === "ready") {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9] px-6 text-center">
-        <Mascot action="fun" size={170} />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 flat:gap-3 bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9] px-6 text-center">
+        <Mascot action="fun" size={170} className="flat:[zoom:0.55]" />
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-amber-600 uppercase">Speed review</p>
           <h1 className="mt-1 text-3xl font-black">How many in {SPEED_SECONDS} seconds?</h1>

@@ -311,7 +311,7 @@ function Play({
         </div>
       ) : null}
       {/* Top: quit, the stamps so far, sound */}
-      <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
+      <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6 flat:pt-2">
         <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-stone-500 ring-[1.5px] ring-stone-300 transition hover:text-stone-800">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
@@ -331,7 +331,7 @@ function Play({
       </header>
 
       {/* The exercise */}
-      <main ref={page} tabIndex={-1} aria-label="Lesson" className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
+      <main ref={page} tabIndex={-1} aria-label="Lesson" className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20 flat:pt-2!" : "py-8 low:py-5 flat:py-2!"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
@@ -407,10 +407,10 @@ function Play({
 
       {/* Bottom: check / feedback */}
       <footer data-check className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4 flat:py-1.5!">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
-            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0" />
+            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />
             {result ? (
               <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
                 <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>

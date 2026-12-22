@@ -199,7 +199,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
   if (phase === "meeting") {
     // Out of the blue: the yokai hops out onto the road and speaks to you.
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 ${look.bg} ${look.ink}`}>
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
         <Glow />
         <div className="relative flex flex-col items-center gap-2 text-center">
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
@@ -212,7 +212,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
           </span>
           <CallerMascot who={call.from} action="wave" size={240} />
         </div>
-        <div className="relative flex w-full max-w-xs flex-col items-center gap-3">
+        <div className="relative flex w-full max-w-xs flex-col items-center gap-3 flat:w-40">
           <button type="button" onClick={connect} className={`${btn.green} w-full`}>
             <MessageCircle className="size-5" aria-hidden /> Talk
           </button>
@@ -226,7 +226,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
 
   if (phase === "ringing" || phase === "dialing") {
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 ${look.bg} ${look.ink}`}>
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
         <Glow />
         <div className="relative flex flex-col items-center gap-2 text-center">
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
@@ -242,7 +242,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
           </span>
         </div>
         {phase === "ringing" ? (
-          <div className="relative flex w-full max-w-xs items-start justify-between">
+          <div className="relative flex w-full max-w-xs items-start justify-between flat:w-48">
             <RoundButton label="Later" onClick={() => router.push(exitHref)} tone="red">
               <PhoneOff className="size-8" aria-hidden />
             </RoundButton>
@@ -264,7 +264,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
   return (
     <div className={`relative flex h-dvh flex-col ${look.bg} ${look.ink}`}>
       <Glow />
-      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5">
+      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5 flat:pt-2">
         <span className="size-11 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
           <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
@@ -308,7 +308,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
         <>
           {/* (on a short screen the caller steps out while you answer: their last line and its replay stay in view,
               the face in the header is enough; review of N4's calls) */}
-          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
+          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 flat:hidden ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
@@ -412,7 +412,7 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
       </div>
 
       {phase === "talking" ? (
-        <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flex items-center gap-2">
+        <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flat:top-3 flex items-center gap-2">
           <button
             type="button"
             onClick={toggleEnglish}
@@ -676,8 +676,8 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   };
 
   return (
-    <div className="animate-rise relative max-h-[62dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
-      <div className="mx-auto max-w-xl space-y-4">
+    <div className="animate-rise relative max-h-[62dvh] flat:max-h-[70dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 flat:pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] flat:pb-[max(0.5rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
+      <div className="mx-auto max-w-xl space-y-4 flat:space-y-2">
         <span className="sr-only" aria-live="polite">
           {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? `Not that one. Try another: ${options.length - wrongTaps.length} left.` : ""}
         </span>
@@ -735,7 +735,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
             </div>
           </div>
         ) : (
-          <div className="grid gap-2.5">
+          <div className="grid gap-2.5 flat:grid-cols-2">
             {options.map((o) => {
               const wrong = wrongTaps.includes(o);
               const right = done && o === line.ja;

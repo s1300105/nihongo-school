@@ -210,7 +210,8 @@ export function GlossaryProvider({ entries, children }: { entries: GlossEntry[];
 }
 
 /** Japanese text whose known words can be tapped (dotted underline), with furigana. Without a glossary around it no
- * word can be tapped. `asked`: the question is how to read `mark`, so its furigana stays off. `reading`: how the whole
+ * word can be tapped. `asked`: the question is how to read `mark`, so its furigana stays off
+ * and its card, which has the reading, cannot be opened. `reading`: how the whole
  * text is read, when it is one word (開く: ひらく, not あく). */
 export function Glossed({ text, className = "", mark, asked = false, reading }: { text: string; className?: string; mark?: string; asked?: boolean; reading?: string }) {
   const g = useContext(Glossary);
@@ -240,7 +241,8 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
       </span>
     );
   }
-  const pieces = reading ? alignRuby(text, reading) : asked && mark ? hideRuby(rubyOf(text), standsAt(text, mark)) : rubyOf(text);
+  const hidden = asked && mark ? standsAt(text, mark) : [];
+  const pieces = reading ? alignRuby(text, reading) : hidden.length ? hideRuby(rubyOf(text), hidden) : rubyOf(text);
   const part = (from: number, to: number) => <RubyText pieces={rubySlice(text, from, to, pieces)} />;
   // Each piece of text, with exactly the highlighted characters marked (a piece may hold more than the word: words
   // that cannot be tapped stay in one plain piece).
@@ -264,7 +266,7 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
       {segs.map((s, i) => {
         const from = pos;
         pos += s.text.length;
-        return s.entry && g ? (
+        return s.entry && g && !hidden.some(([a, b]) => a < pos && b > from) ? (
           <button
             key={i}
             type="button"

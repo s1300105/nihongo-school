@@ -20,6 +20,11 @@ describe("furigana", () => {
 
   it("reads a word as the words around it say", () => {
     expect(read("六月一日に来ました。")).toBe("六月(ろくがつ)一日(ついたち)に来(き)ました。");
+    expect(read("三月一日")).toBe("三月(さんがつ)一日(ついたち)");
+    expect(read("三匹")).toBe("三匹(さんびき)");
+    // The years end at 年 before 生きる; 年生 is a school year.
+    expect(read("この木は百年生きています。")).toBe("この木(き)は百年(ひゃくねん)生(い)きています。");
+    expect(read("一年生です。")).toBe("一年生(いちねんせい)です。");
     expect(read("あの人は日本人です。")).toBe("あの人(ひと)は日本人(にほんじん)です。");
   });
 

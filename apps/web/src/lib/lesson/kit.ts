@@ -4,6 +4,7 @@
  * context's `rand`, in the order the parts are called, so a seeded lesson stays the same.
  */
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
+import { rubySlice } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { couldSay, goesWith, sameSort } from "./sense";
@@ -338,6 +339,11 @@ export function makeKit(ctx: KitContext) {
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
     const c = inSentence(w, (x) => x.ja.includes(w.label));
     if (!c || c.mark !== w.label) return null;
+    // (not where the furigana, shown once answered, would read it another way than the answer: 入口 is いりくち in the
+    // syllabus and いりぐち in the furigana)
+    const at = c.s.ja.indexOf(c.mark);
+    const furigana = rubySlice(c.s.ja, at, at + c.mark.length);
+    if (furigana.some((p) => p.ruby) && furigana.map((p) => p.ruby ?? p.text).join("") !== w.reading) return null;
     // The same kanji read as in another word the student has met (一人: ひとり, not いちにん as 一日 いちにち): the
     // wrong readings are the ones a learner would really give. Which is on'yomi and which kun'yomi shows once answered.
     const metWord = (from: string) => knownNow().find((k) => k.code !== w.code && (k.label === from || `${k.label}:${k.reading}` === from));

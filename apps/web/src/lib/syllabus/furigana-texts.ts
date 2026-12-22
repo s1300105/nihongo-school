@@ -1,7 +1,7 @@
 /** Every Japanese text of the content that has kanji, with how its kanji are read. Node only (reads files). */
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
 import { ARRIVALS, GATE_LINES } from "@/lib/speech";
-import { japaneseRuns, readUnits, type Unit } from "./furigana-build";
+import { countedTexts, japaneseRuns, readUnits, type Unit } from "./furigana-build";
 import { loadPlaces, notesFor, placeFiles, tokenizer } from "./offline";
 
 export const FURIGANA_RANKS = ["n5", "n4"];
@@ -15,6 +15,7 @@ export async function furiganaTexts(): Promise<Map<string, Unit[]>> {
     japaneseRuns([notes, grammarNotes, explanations], runs);
   }
   japaneseRuns([ARRIVALS, GATE_LINES, FRIENDS, N4_GUESTS], runs);
+  for (const t of countedTexts()) runs.add(t);
   const tk = await tokenizer();
   const texts = new Map<string, Unit[]>();
   const unread: string[] = [];

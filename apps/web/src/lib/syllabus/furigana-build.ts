@@ -67,7 +67,7 @@ function readNumeral(kanji: string): string {
   return /^[万億]/.test(kanji) ? n.replace(/^いち/, "") : n;
 }
 
-const DAYS: Record<number, string> = { 1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 20: "はつか", 24: "にじゅうよっか" };
+const DAYS: Record<number, string> = { 1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 17: "じゅうしちにち", 19: "じゅうくにち", 20: "はつか", 24: "にじゅうよっか", 27: "にじゅうしちにち", 29: "にじゅうくにち" };
 const THINGS = ["", "ひと", "ふた", "みっ", "よっ", "いつ", "むっ", "なな", "やっ", "ここの"];
 /** Counters whose sound changes the number before it: the counter after 1, 6, 8, 10 (っ), after 3 and 何, and else. */
 const SHARP: Record<string, { after: number[]; small: string; three: string; else: string }> = {
@@ -100,7 +100,17 @@ const SOFT: Record<string, { say: string; four?: string; seven?: string; nine?: 
 };
 const COUNTERS = [...new Set([...Object.keys(SHARP), ...Object.keys(PLAIN), ...Object.keys(SOFT), "日", "つ"])].sort((a, b) => b.length - a.length);
 const NUMBER = "[一二三四五六七八九十百千万億]+";
-const COUNTED = new RegExp(`(${NUMBER}|何)(${COUNTERS.join("|")})`, "y");
+// (年生 is a school year; in 百年生きる the years end at 年)
+const COUNTED = new RegExp(`(${NUMBER}|何)(${COUNTERS.map((c) => (c === "年生" ? "年生(?!き)" : c)).join("|")})`, "y");
+
+/** Dates and small counts, so that one the content does not have yet is read right too. (十分 is left out: じゅうぶん
+ * as often as じゅっぷん.) */
+export function countedTexts(): string[] {
+  const NUMBERS = [..."一二三四五六七八九十", ...[..."一二三四五六七八九"].map((n) => `十${n}`), "二十", ...[..."一二三四五六七八九"].map((n) => `二十${n}`), "三十", "三十一"];
+  const dates = NUMBERS.slice(0, 12).flatMap((m) => NUMBERS.map((d) => `${m}月${d}日`));
+  const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
+  return [...dates, ...counts].filter((t) => t !== "十分");
+}
 
 function readCounted(number: string, counter: string, before: string): string | null {
   if (number === "何") {
@@ -130,6 +140,7 @@ function readCounted(number: string, counter: string, before: string): string | 
 /** Phrases read as one, wherever they stand (tried in order, before the numbers and kuromoji). */
 const PHRASES: [RegExp, string][] = [
   [/零時/y, "れいじ"],
+  [/(?<![一-鿿々])生(?=き)|(?<=[一二三四五六七八九十百千何]年)生(?=き)/y, "い"], // 生きる, 百年生きる
   [/八百屋/y, "やおや"],
   [/四角い/y, "しかくい"],
   [/日本人/y, "にほんじん"],

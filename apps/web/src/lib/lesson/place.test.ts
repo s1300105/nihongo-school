@@ -351,6 +351,36 @@ describe("N4 lessons practise sentences (docs/依頼/app/2026-12-22_reviewから
     for (const x of lessons.flat()) if (x.kind === "intro") expect(x.phrase.exampleJa).not.toBe("");
     for (const exercises of lessons) expect(exercises.some((x) => x.kind === "build" || x.kind === "fill" || x.kind === "spot")).toBe(true);
   }, 60000);
+
+  // docs/依頼/app/2026-12-22_reviewからapp_N4の聞き取りで名詞とするが合わない選択肢.md
+  it("puts before する only nouns that go with it (never 答します, 地図で道を原因しました)", async () => {
+    const { tag, places } = await offlineTagger("n4");
+    const files = placeFiles("n4").filter(([t]) => t === 2 || t === 3);
+    const categories = wordCategories("n4");
+    const built: { town: number; number: number; seq: number; content: BuiltPlace }[] = [];
+    for (const [t, n, f] of files) {
+      const p = places.find((x) => x.town === t && x.number === n)!;
+      built.push({ town: t, number: n, seq: p.seq, content: (await buildPlace(p, f, tag, { categories, explanations: notesFor("n4").explanations })).built });
+    }
+    const n5 = earlierPlaces("n4").places.flatMap((p) => p.items.map((i) => i.code));
+    const said: string[] = [];
+    built.forEach((p, i) => {
+      if (![[2, 7], [2, 9], [3, 2], [3, 8]].some(([t, n]) => t === p.town && n === p.number)) return;
+      const before = new Set([...n5, ...places.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code))]);
+      const earlier = built.slice(Math.max(0, i - 8), i);
+      for (const lesson of [1, 2, 3] as const)
+        for (const seed of [1, 2, 3])
+          for (const meets of [0, 6]) {
+            const seen = new Map([...earlier, p].flatMap((q) => q.content.words.map((w) => [w.code, q === p ? meets / 2 : meets] as const)));
+            for (const x of buildPlaceLesson({ place: p, earlier, before, seen, lesson, firstTime: true, seed }).exercises) {
+              if (x.kind === "listen") said.push(...x.options);
+              if (x.kind === "fill") said.push(...x.options.map((o) => x.before + o + x.after));
+            }
+          }
+    });
+    expect(said.length).toBeGreaterThan(50);
+    expect(said.filter((x) => /(答|原因|理由|訳|熱|具合)を?し(ま|て|た)/.test(x))).toEqual([]);
+  }, 60000);
 });
 
 describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_町1の1択と同じ形が続く練習.md)", () => {
@@ -369,10 +399,19 @@ describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_�
         for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
         expect(tested).toHaveLength(exercises.length);
         let row = 0;
-        for (const x of exercises) {
+        for (const [j, x] of exercises.entries()) {
+          const last = exercises[j - 1];
+          if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label) expect(x.prompt).not.toBe(last.prompt);
           if ("options" in x) expect(x.options.length).toBeGreaterThan(1);
           row = x.kind === "choice" ? row + 1 : 0;
           expect(row).toBeLessThanOrEqual(6);
+        }
+        // the first word of all counts as met only where it was really shown (its one-option questions are left out)
+        if (i === 0 && lesson === 1) {
+          const first = p.content.words.find((w) => w.label.startsWith("こんにちは"))!;
+          expect(items.filter((c) => c === first.code).length).toBeLessThanOrEqual(exercises.filter((x) => JSON.stringify(x).includes("こんにちは")).length);
+          const next = exercises.findIndex((x) => x.kind === "intro" && x.phrase.code !== first.code);
+          expect(exercises.slice(0, next).filter((x) => JSON.stringify(x).includes(first.label))).toHaveLength(1);
         }
         // every new letter is shown, heard and asked
         for (const k of lesson === 3 ? [] : (p.content.kana ?? []).filter((k) => k.lesson === lesson && !k.rule)) {

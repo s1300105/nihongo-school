@@ -305,6 +305,8 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
+    // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
+    if ((before + after).includes(c.mark)) return [];
     // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
     // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
     // sentences with the word.

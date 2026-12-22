@@ -8,7 +8,10 @@ import { loadGame } from "@/lib/server/game";
 
 /** The numbers at the top come in on their own, so the page (or its outline) does not wait for them. */
 async function Stats({ s }: { s: Session }) {
-  const { g, week } = await loadGame(s);
+  // (if they cannot be read, the page still can be: it says so itself when it needs them too)
+  const game = await loadGame(s).catch(() => null);
+  if (!game) return <div className="h-[42px]" />;
+  const { g, week } = game;
   return <StatsBar g={g} week={week} />;
 }
 

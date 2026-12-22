@@ -5,6 +5,7 @@ import { Bar, Tile } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
 import { type Achievement, DAILY_GOALS, describe, nextLevel, tierOf } from "@/lib/game";
 import { loadGame } from "@/lib/server/game";
+import { must } from "@/lib/server/rows";
 import { setDailyGoal } from "./actions";
 
 const ICONS: Record<string, LucideIcon> = { flame: Flame, zap: Zap, map: Map, target: Target, messages: MessagesSquare, layers: Layers, trophy: Trophy, gate: DoorOpen };
@@ -18,7 +19,7 @@ export default async function Profile() {
     s.supabase.from("profiles").select("display_name, created_at").eq("id", s.userId).single(),
     s.supabase.from("students").select("level").eq("id", s.userId).single(),
     s.supabase.rpc("my_achievements"),
-    s.supabase.from("place_runs").select("id", { count: "exact", head: true }).eq("student_id", s.userId).not("finished_at", "is", null),
+    must(s.supabase.from("place_runs").select("id", { count: "exact", head: true }).eq("student_id", s.userId).not("finished_at", "is", null)),
   ]);
   const name = profile?.display_name || "Learner";
   const tier = tierOf(g.league_tier);

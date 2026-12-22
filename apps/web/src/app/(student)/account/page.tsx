@@ -1,13 +1,14 @@
 import { Trash2 } from "lucide-react";
 import { InfoPop } from "@/components/pop";
-import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, secondaryButtonClass, fieldClass } from "@/components/ui";
+import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, fieldClass } from "@/components/ui";
+import { must } from "@/lib/server/rows";
 import { requireSession } from "@/lib/auth";
-import { adminClient } from "@/lib/server/admin";
 import { inNativeAppRequest } from "@/lib/server/native";
 import { formatDateTime } from "@/lib/week";
-import { requestData, saveProfile } from "./actions";
+import { deleteAccount, saveProfile } from "./actions";
 import { Checkout } from "./checkout";
 import { DailyReminder } from "./daily-reminder";
+import { DownloadData } from "./download-data";
 
 const PLANS = [
   { plan: "self_study", name: "Basic", desc: "Lessons · Practice" },
@@ -17,24 +18,16 @@ const PLANS = [
 
 export default async function AccountPage() {
   const s = await requireSession();
-  const [{ data: profile }, { data: student }, { data: subs }, { data: requests }] = await Promise.all([
-    s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single(),
-    s.supabase.from("students").select("level, status, goal").eq("id", s.userId).single(),
-    s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1),
-    s.supabase.from("data_requests").select("id, kind, status, result_path, created_at").order("created_at", { ascending: false }).limit(5),
+  const [{ data: profile }, { data: student }, { data: subs }] = await Promise.all([
+    must(s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single()),
+    must(s.supabase.from("students").select("level, status, goal").eq("id", s.userId).single()),
+    must(s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1)),
   ]);
   const sub = subs?.[0];
   // In the iOS app nothing is sold or pointed to outside Apple's in-app purchase (App Review 3.1.1):
   // no Paddle checkout, no plan list, no word about paying elsewhere.
   const native = await inNativeAppRequest();
   const tz = profile?.timezone ?? "UTC";
-  const exportLinks: Record<string, string> = {};
-  for (const r of requests ?? []) {
-    if (r.kind === "export" && r.status === "done" && r.result_path) {
-      const { data } = await adminClient().storage.from("exports").createSignedUrl(r.result_path, 3600);
-      if (data?.signedUrl) exportLinks[r.id] = data.signedUrl;
-    }
-  }
   const prices = {
     self_study: process.env.PADDLE_PRICE_SELF_STUDY ?? "",
     standard: process.env.PADDLE_PRICE_STANDARD ?? "",
@@ -103,13 +96,9 @@ export default async function AccountPage() {
 
       <Card title="Your data">
         <div className="flex flex-wrap items-start gap-3">
-          <form action={requestData}>
-            <input type="hidden" name="kind" value="export" />
-            <button className={secondaryButtonClass}>Download my data</button>
-          </form>
+          <DownloadData />
           <Reveal label="Delete my account" icon={Trash2} tone="danger">
-            <form action={requestData} className="flex items-center gap-2">
-              <input type="hidden" name="kind" value="delete" />
+            <form action={deleteAccount} className="flex items-center gap-2">
               <input name="confirm" placeholder="Type DELETE" className={`${fieldClass} w-36`} />
               <button className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Delete</button>
             </form>
@@ -120,18 +109,6 @@ export default async function AccountPage() {
             </p>
           </Reveal>
         </div>
-        <ul className="mt-3 space-y-1 text-sm">
-          {(requests ?? []).map((r) => (
-            <li key={r.id}>
-              {r.kind} · {r.status} · {formatDateTime(r.created_at, tz)}{" "}
-              {exportLinks[r.id] ? (
-                <a href={exportLinks[r.id]} className="link">
-                  download
-                </a>
-              ) : null}
-            </li>
-          ))}
-        </ul>
       </Card>
     </>
   );

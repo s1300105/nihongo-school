@@ -714,7 +714,7 @@ def lookout_bench(x, z, th):
     y = height(x, z)
     box("lookout_bench", "wood", (2.6, 0.9, 0.45), (x, z, y + 0.22), th, bevel=0.02)
     box("lookout_felt", "felt", (2.62, 0.92, 0.05), (x, z, y + 0.47), th)
-    px, pz = local(x, z, th, 1.5, -0.3)
+    px, pz = local(x, z, th, 1.5, 1.05)
     cylinder("parasol_pole", "bamboo", 0.035, 2.2, (px, pz, y), segs=6)
     cylinder("parasol", "parasol", 1.15, 0.42, (px, pz, y + 2.0), segs=18, r2=0.06)
     mx, mz = local(x, z, th, -2.3, -1.4)

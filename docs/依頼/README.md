@@ -24,15 +24,20 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | app → assets | [PR #537 と main のぶつかりを解いてほしい](assets/2026-12-22_appからassets_PR537のぶつかりを解いてほしい.md) | 受けた | 2026-12-23 |
 | 2026-12-22 | app → content | [PR #553 と main のぶつかりを解いてほしい](content/2026-12-22_appからcontent_PR553のぶつかりを解いてほしい.md) | 出した | — |
 | 2026-12-22 | app → content | [教材に新しい漢字の語を足したら、ふりがなの一覧を作り直してほしい](content/2026-12-22_appからcontent_教材を足したあとのふりがなの一覧の作り直し.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | content → review | [PR #570（N4 の一度しか出ない語を、後の場所の例文で使い直す）を点検してほしい](review/2026-12-22_contentからreview_PR570のN4の語の使い直しの点検.md) | 出した | — |
 | 2026-12-22 | review → content | [N5「入口」の読みを出題とふりがなでそろえてほしい](content/2026-12-22_reviewからcontent_N5入口の読みをそろえてほしい.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → content | [市場町の既存の注文22文に「おねがいします」の別解を足してほしい](content/2026-12-22_reviewからcontent_市場町の既存の注文22文の別解.md) | 受けた | 2026-12-22 |
 | 2026-12-23 | app → assets | [PR #568 の main とのぶつかりを解いてほしい](assets/2026-12-23_appからassets_PR568のぶつかりを解いてほしい.md) | 出した | — |
 | 2026-12-23 | app → assets | [点検の道具（compare.cjs）が読む描画の場所を変える](assets/2026-12-23_appからassets_点検の道具が読む描画の場所を変える.md) | 出した | — |
 | 2026-12-23 | assets → app | [歩く河童の手前の楼門と鳥居を透かす](app/2026-12-23_assetsからapp_歩く河童の手前の楼門と鳥居を透かす.md) | 受けた | 2026-12-23 |
+| 2026-12-23 | review → app | [CPU 描画で地図が見えてからのタップの待ちを短くしてほしい](app/2026-12-23_reviewからapp_CPUで地図の直後のタップが遅れる.md) | 出した | — |
+| 2026-12-23 | review → app | [初回のランク判定で正しい「ために」を選んでもランクが下がる問題を直してほしい](app/2026-12-23_reviewからapp_初回ランク判定の正解が二つある.md) | 出した | — |
+| 2026-12-23 | review → app | [文字130%でも完了したレッスンの番号を見分けられるようにしてほしい](app/2026-12-23_reviewからapp_完了したレッスンの番号が隠れる.md) | 出した | — |
+| 2026-12-23 | review → app | [直前に見せた文の穴埋めを避け、長い回の練習を分けてほしい](app/2026-12-23_reviewからapp_直前の文の穴埋めと長い回の配分.md) | 出した | — |
 | 2026-12-23 | review → content | [「ください／おねがいします」の別解を品物の注文に限ってほしい](content/2026-12-23_reviewからcontent_注文の別解を使う範囲.md) | 出した | — |
+| 2026-12-23 | review → content | [英語から日本語の札を並べる問題の別解を40文確認してほしい](content/2026-12-23_reviewからcontent_英語から札で作れる別解40文.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -116,6 +121,7 @@
 | 2026-12-22 | app → content | [「昨夜の新聞はどこですか。」の読みの指定を足してほしい](content/2026-12-22_appからcontent_昨夜の新聞の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#488](https://github.com/s1300105/nihongo-school/pull/488) |
 | 2026-12-22 | app → content | [市場町（N5 町2）の例文を増やし、1 つの場所を 10 回のレッスンで練習できるようにしてほしい](content/2026-12-22_appからcontent_市場町の例文を増やす.md) | 済み | 2026-12-22 | 2026-12-22 | [#523](https://github.com/s1300105/nihongo-school/pull/523)・[#525](https://github.com/s1300105/nihongo-school/pull/525)・[#528](https://github.com/s1300105/nihongo-school/pull/528) |
 | 2026-12-22 | app → content | [#410（N4 の「町」「米」の読みの指定）を main に合わせてほしい](content/2026-12-22_appからcontent_PR410をmainに合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
+| 2026-12-22 | app → assets | [PR #537 と main のぶつかりを解いてほしい](assets/2026-12-22_appからassets_PR537のぶつかりを解いてほしい.md) | 済み | 2026-12-23 | 2026-12-23 | [#537](https://github.com/s1300105/nihongo-school/pull/537) |
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review → content | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](content/2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-21 | review → content | [N4 の誤答候補に出る未習の文法と、8-3 の作文のつながり](content/2026-12-21_reviewからcontent_N4の誤答候補の学習順と作文のつながり.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |

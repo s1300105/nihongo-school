@@ -62,7 +62,8 @@
     ["きつねさんは誰を待っていますか。", "Who is Kitsune waiting for?"],
     ["たぬきさんは今、お菓子を売っています。", "Tanuki is selling sweets now."],
     ["かっぱさんは船の写真を撮っています。", "Kappa is taking photos of the boat."],
-    ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking green tea with Grandma."]
+    ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking green tea with Grandma."],
+    ["このセーターはかわいいですね。", "This sweater is cute, isn't it?"]
   ],
   "dialogue": [
     ["tanuki", "あの背が高い人は誰ですか。", "Who's that tall person over there?"],

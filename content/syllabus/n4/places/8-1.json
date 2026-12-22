@@ -3,7 +3,9 @@
     "夢": ["dream", "ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
     "眠る": ["to sleep; to fall asleep", "獏さんは、夜、眠れません。", "Baku can't sleep at night."],
     "寝坊": ["oversleeping", "今朝は寝坊しました。", "I overslept this morning."],
-    "おかしい": ["strange; funny; not right", "おなかがちょっとおかしいです。", "My stomach feels a bit strange."]
+    "おかしい": ["strange; funny; not right", "おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
+    "文法": ["grammar", "文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
+    "発音": ["pronunciation", "発音が上手ですね。", "Your pronunciation is good."]
   },
   "grammar": {
     "G135": {
@@ -49,7 +51,13 @@
     ["寝ようとしましたが、眠れませんでした。", "I tried to sleep, but I couldn't."],
     ["獏さんは、起きようとしました。", "Baku tried to get up."],
     ["茶屋を出ようとしたとき、獏さんに会いました。", "Just as we were about to leave the teahouse, we met Baku."],
-    ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."]
+    ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."],
+    ["文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
+    ["発音が上手ですね。", "Your pronunciation is good."],
+    ["毎日、文法を勉強します。", "I study grammar every day."],
+    ["この文法は簡単です。", "This grammar is easy."],
+    ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
+    ["発音を練習します。", "I practise pronunciation."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],

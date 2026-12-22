@@ -183,7 +183,7 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
                     const state = checked ? (o === m.fix ? "right" : picks.get(k) === n ? "wrong" : "idle") : picks.get(k) === n ? "picked" : "idle";
                     return (
                       <li key={n}>
-                        <button type="button" disabled={checked} onClick={() => pick(k, n)} className={optionClass(state)}>
+                        <button type="button" disabled={checked} onClick={() => pick(k, n)} aria-pressed={picks.get(k) === n} className={optionClass(state)}>
                           <span className="jp text-xl leading-snug">
                             {show(before)}
                             {o ? <span className="mx-px rounded-md bg-amber-200/70 px-1 font-black text-amber-950">{show(o)}</span> : <span className="mx-px rounded-md bg-amber-200/70 px-1 text-sm font-black text-amber-950">(remove it)</span>}

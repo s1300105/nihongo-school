@@ -9,7 +9,8 @@
     "おなか": ["stomach, belly", "おなかが痛いです。", "I have a stomachache."],
     "痛い": ["painful; it hurts", "頭が痛いです。", "I have a headache."],
     "鼻": ["nose", "かっぱさんの鼻は小さいですね。", "Kappa's nose is small, isn't it?"],
-    "耳": ["ear", "耳に水が入りました。", "Water got in my ear."]
+    "耳": ["ear", "耳に水が入りました。", "Water got in my ear."],
+    "アパート": ["apartment, flat", "友達はアパートに住んでいます。", "My friend lives in an apartment."]
   },
   "grammar": {
     "G73": {
@@ -56,7 +57,9 @@
     ["いいえ、暑いんです。", "No, I'm hot, you see."],
     ["このお風呂は有名なんです。", "This bath is famous, you see."],
     ["温泉は高いんですか。", "Is the hot spring expensive?"],
-    ["いいえ、安いんです。四百円です。", "No, it's cheap, you see. It's 400 yen."]
+    ["いいえ、安いんです。四百円です。", "No, it's cheap, you see. It's 400 yen."],
+    ["私のアパートは駅の近くです。", "My apartment is near the station."],
+    ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station."]
   ],
   "dialogue": [
     ["kappa", "足が痛いんです。今日、三時間歩きました。", "My feet hurt, you see. I walked for three hours today."],

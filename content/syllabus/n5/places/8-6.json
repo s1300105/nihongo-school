@@ -54,7 +54,8 @@
     ["風で、たぬきさんの帽子が飛びました。", "Tanuki's hat blew away in the wind."],
     ["鳥が空を飛んでいます。", "Birds are flying in the sky."],
     ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."],
-    ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"]
+    ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
+    ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has got stronger too."],

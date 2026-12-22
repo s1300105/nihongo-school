@@ -24,7 +24,7 @@ export default async function Leagues() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       {/* The tiers, the student's lit up */}
-      <ol className="flex items-end justify-center gap-2 sm:gap-3" aria-label="League tiers">
+      <ol className="flex items-end justify-center gap-2 sm:gap-3 narrow:gap-1" aria-label="League tiers">
         {TIERS.map((t, i) => {
           const mine = i === g.league_tier;
           const reached = i <= g.league_tier;
@@ -71,11 +71,11 @@ export default async function Leagues() {
                       <ChevronDown className="size-4" aria-hidden /> Move down zone
                     </p>
                   ) : null}
-                  <div className={`flex items-center gap-4 rounded-2xl px-3 py-3 ${r.is_me ? "bg-kappa-soft" : ""}`}>
+                  <div className={`flex items-center gap-4 rounded-2xl px-3 py-3 narrow:gap-2.5 narrow:px-1.5 ${r.is_me ? "bg-kappa-soft" : ""}`}>
                     <span className={`w-6 text-center text-lg font-black ${promote ? "text-kappa" : demote ? "text-rose-500" : "text-stone-400"}`}>{r.place}</span>
-                    <span className={`flex size-10 items-center justify-center rounded-full text-sm font-black text-white ${r.is_me ? "bg-kappa" : "bg-stone-300"}`}>{r.name.slice(0, 1)}</span>
-                    <span className={`flex-1 truncate font-extrabold ${r.is_me ? "text-kappa-strong" : ""}`}>{r.is_me ? `${r.name} (you)` : r.name}</span>
-                    <span className="font-bold text-stone-500">{r.xp} XP</span>
+                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-black text-white ${r.is_me ? "bg-kappa" : "bg-stone-300"}`}>{r.name.slice(0, 1)}</span>
+                    <span className={`min-w-0 flex-1 font-extrabold break-words ${r.is_me ? "text-kappa-strong" : ""}`}>{r.is_me ? `${r.name} (you)` : r.name}</span>
+                    <span className="shrink-0 font-bold text-stone-500">{r.xp} XP</span>
                   </div>
                 </li>
               );

@@ -7,7 +7,11 @@
     "使う": ["to use", "このちゃわんを使います。", "I'll use this bowl."],
     "作る": ["to make", "きつねさんはお菓子を作ります。", "Kitsune makes sweets."],
     "取る": ["to take, to pick up; to pass (to someone)", "あの箱を取ります。", "I'll get that box over there."],
-    "渡す": ["to hand (over)", "店の人にお金を渡します。", "I hand the money to the shopkeeper."]
+    "渡す": ["to hand (over)", "店の人にお金を渡します。", "I hand the money to the shopkeeper."],
+    "ノート": ["notebook", "ノートを使います。", "I use a notebook."],
+    "鉛筆": ["pencil", "鉛筆を使います。", "I use a pencil."],
+    "ボールペン": ["ballpoint pen", "ボールペンはありますか。", "Do you have a ballpoint pen?"],
+    "ポスト": ["mailbox, postbox", "ポストはどこですか。", "Where is the postbox?"]
   },
   "grammar": {
     "G45": {
@@ -53,7 +57,14 @@
     ["三つ出します。", "I'll put out three."],
     ["私の箸を使いませんか。", "Would you like to use my chopsticks?"],
     ["お金は財布に入れましょう。", "Let's put the money in the wallet."],
-    ["お皿を三枚取りました。", "I took three plates."]
+    ["お皿を三枚取りました。", "I took three plates."],
+    ["鉛筆を二本ください。", "Two pencils, please."],
+    ["私のボールペンはどこですか。", "Where's my ballpoint pen?"],
+    ["ノートと鉛筆を出しましょう。", "Let's take out our notebooks and pencils."],
+    ["ポストは駅の前にあります。", "The postbox is in front of the station."],
+    ["ボールペンを二本持ちます。", "I take two ballpoint pens."],
+    ["ノートを三冊持ちます。", "I take three notebooks."],
+    ["ポストは大きいです。", "The postbox is big."]
   ],
   "dialogue": [
     ["kitsune", "お茶の店は十時からです。今、九時半です。", "The green tea shop opens at 10:00. It's 9:30 now."],

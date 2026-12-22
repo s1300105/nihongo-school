@@ -42,7 +42,7 @@ export async function loadMemoryState(s: Session) {
   // A gate waiting for a review after a failed test (it opens again once one of its rank is done) takes the review
   // to its rank, even when another rank has more met (a student at the Summer Gate has met more of N5 than of N4).
   const waiting = (await Promise.all(GATE_RANKS.filter((r) => byRank.has(r)).map(async (r) => ((await gateState(s, r)) === "review" ? r : null)))).find(Boolean);
-  const rank = waiting ?? (byRank.size > 1 ? pickRank(await askable(s, byRank), new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }])), new Date()) : [...byRank.keys()][0]);
+  const rank = waiting ?? (byRank.size > 1 ? pickRank(await askable(s, byRank), new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }])), new Date()) : null) ?? mostMet(byRank);
   if (!rank) return null;
   const met = byRank.get(rank)!;
   const places: PlaceData[] = [...(await rankContent(s, rank))];
@@ -50,6 +50,9 @@ export async function loadMemoryState(s: Session) {
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
 }
+
+/** The only rank met, or (when the syllabus could not be read) the one with the most met: a review rather than none. */
+const mostMet = (byRank: ReadonlyMap<string, ReadonlySet<string>>) => [...byRank].sort((a, b) => b[1].size - a[1].size)[0]?.[0];
 
 /** Of the items met at each rank, those a review can ask about (in the syllabus, and not a kana rule). */
 async function askable(s: Session, byRank: ReadonlyMap<string, ReadonlySet<string>>) {

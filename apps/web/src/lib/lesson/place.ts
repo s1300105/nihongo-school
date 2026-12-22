@@ -79,6 +79,9 @@ export const SPEAKER: Record<string, string> = {
   villager: "Local",
 };
 
+/** The most words of places already played, never met, that one lesson introduces. */
+const CATCH_UP = 4;
+
 /** The most new letters taught before they are asked and matched (Kappa's Pond). */
 const KANA_GROUP = 5;
 
@@ -97,6 +100,19 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   }
   for (const w of here.words) if (lesson === 3 || w.lesson <= lesson) taught.add(w.code);
   for (const g of here.grammar) if (lesson === 3 || g.lesson <= lesson) taught.add(g.code);
+
+  // Words the student has gone past without meeting: moved, since, to a place (or a lesson of this one) already
+  // played. They are introduced before the review, a few in each lesson; the rest wait, unused, for the next one.
+  // (most of a place unmet: it was never played — an admin, or a lesson looked at on its own — and nothing is missing)
+  const missed = [...earlier, place]
+    .sort((a, b) => a.seq - b.seq)
+    .flatMap((p) => {
+      const gone = p.content.words.filter((w) => p !== place || w.lesson < lesson);
+      const unmet = gone.filter((w) => !seen.get(w.code));
+      return unmet.length * 2 < gone.length ? unmet : [];
+    });
+  const catchUp = missed.slice(0, CATCH_UP);
+  for (const w of missed.slice(CATCH_UP)) taught.delete(w.code);
 
   const words = new Map<string, { word: BuiltWord; seq: number }>();
   for (const p of [...earlier, place]) for (const w of p.content.words) words.set(w.code, { word: w, seq: p.seq });
@@ -270,14 +286,29 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   // only that, and it grows as each new word is shown.
   const fresh = lesson === 3 ? [] : here.words.filter((w) => w.lesson === lesson);
   const lessonGrammar = new Set(here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson).map((g) => g.code));
-  const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !lessonGrammar.has(c)));
+  const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !catchUp.some((w) => w.code === c) && !lessonGrammar.has(c)));
   kit.only((x) => readsSentence(x, knownNow), knownNow);
+
+  /** A word's card: its sentence, reading and meaning (no sentence readable yet: the word only, unless the content
+   * cannot tell). */
+  const introOf = (w: BuiltWord, i: number): Exercise => {
+    const c = kit.inSentence(w, undefined, true);
+    const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
+    return { kind: "intro", phrase: { ...phrase(w, i), ...example } };
+  };
+
+  // 0b. Words gone past without meeting them: each shown, then asked.
+  catchUp.forEach((w, i) => {
+    knownNow.add(w.code);
+    show(introOf(w, i), w.code, []);
+    show(pictureOf(w) ?? meaningOf(w), w.code);
+  });
 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
   const freshHere = new Set(here.words.filter((w) => lesson !== 3 && w.lesson === lesson).map((w) => w.code));
   const reviewable = known
-    .filter((w) => !freshHere.has(w.code) && (seqOf(w.code) < place.seq || here.words.some((h) => h.code === w.code && h.lesson < lesson)))
+    .filter((w) => !freshHere.has(w.code) && !catchUp.includes(w) && (seqOf(w.code) < place.seq || here.words.some((h) => h.code === w.code && h.lesson < lesson)))
     // (by how much of its target is still missing, so a word to know only comes back as often as a word to use)
     .sort((a, b) => share(b.code) * weight(b.code) - share(a.code) * weight(a.code) + (rand() - 0.5) * 0.2);
   // (and one more word to know only, still short of its target: such words are met in few sentences)
@@ -294,12 +325,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const inContext: BuiltSentence[] = [];
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
-    if (firstTime) {
-      const c = kit.inSentence(w, undefined, true);
-      // (no sentence readable yet: the word, its reading and meaning only, unless the content cannot tell)
-      const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
-      show({ kind: "intro", phrase: { ...phrase(w, i), ...example } }, w.code, []);
-    }
+    if (firstTime) show(introOf(w, i), w.code, []);
     show(pictureOf(w) ?? meaningOf(w), w.code);
     // Many new words at once (a long list): words to know only are asked once, and fewer looks back.
     const many = fresh.length > 5;

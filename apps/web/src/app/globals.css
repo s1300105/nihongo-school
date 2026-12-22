@@ -4,6 +4,8 @@
 
 /* A low screen: a small phone, or a taller one with the browser's bars showing. */
 @custom-variant low (@media (max-height: 740px));
+/* A narrow screen: the smallest phones, or a page made larger with the browser's zoom (375 px at 130% is 288 px). */
+@custom-variant narrow (@media (max-width: 359px));
 
 @theme {
   --font-sans: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
@@ -78,7 +80,7 @@ ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
   --color-stone-100: #efe5d0;
   --color-stone-200: #e2d5b8;
   --color-stone-300: #cbb994;
-  --color-stone-400: #8a775a;
+  --color-stone-400: #776549;
   --color-stone-500: #6b5a40;
   --color-stone-600: #5a4b33;
   --color-stone-700: #46392a;
@@ -141,6 +143,12 @@ ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
   transform: rotate(-12deg);
   animation: stamp 0.28s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
+/* On a picture the stamp goes in the corner, so the picture keeps its room. */
+.nb-stamp.aspect-square { padding-right: 0.75rem; }
+.nb-stamp.aspect-square::after { right: 0.35rem; top: 0.35rem; margin-top: 0; }
 @keyframes stamp { from { transform: rotate(-12deg) scale(1.8); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .nb-stamp::after { animation: none; } }
+/* Less motion: everything still changes, at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 .notebook :focus-visible { outline-color: #3f5a3a; }

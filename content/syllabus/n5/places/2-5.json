@@ -11,8 +11,6 @@
     "嫌い": ["don't like", "肉が嫌いです。", "I don't like meat."],
     "大好き": ["love, like a lot", "カレーが大好きです。", "I love curry."],
     "食べ物": ["food", "日本の食べ物が好きです。", "I like Japanese food."],
-    "牛肉": ["beef", "牛肉は高いです。", "Beef is expensive."],
-    "豚肉": ["pork", "豚肉をください。", "Pork, please."],
     "とり肉": ["chicken (meat)", "とり肉は安いです。", "Chicken is cheap."],
     "塩": ["salt", "塩をください。", "Salt, please."],
     "バター": ["butter", "バターは高いです。", "Butter is expensive."]
@@ -54,8 +52,6 @@
     ["果物が大好きです。", "I love fruit."],
     ["先生は魚が好きです。", "The teacher likes fish."],
     ["私は辛いカレーが大好きです。", "I love spicy curry."],
-    ["牛肉は高いです。", "Beef is expensive."],
-    ["豚肉をください。", "Pork, please."],
     ["とり肉は安いです。", "Chicken is cheap."],
     ["塩をください。", "Salt, please."],
     ["バターは高いです。", "Butter is expensive."],
@@ -65,8 +61,6 @@
     ["ご飯は好きですか。", "Do you like rice?"],
     ["かっぱさんは肉が嫌いです。", "Kappa doesn't like meat."],
     ["牛肉が大好きです。", "I love beef."],
-    ["この牛肉はいくらですか。", "How much is this beef?"],
-    ["豚肉は安いです。", "Pork is cheap."],
     ["豚肉のカレーが好きです。", "I like pork curry."],
     ["とり肉が好きです。", "I like chicken."],
     ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"],
@@ -98,7 +92,7 @@
   ],
   "translate": [
     ["I love curry.", "カレーが[好き]です。", "大好き", "嫌い", "The teacher wrote “love”, so it is 大好き; 好き is only “like”."],
-    ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "とり肉", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
+    ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "野菜", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
     ["Do you like fish?", "魚は好き[です]。", "ですか", "じゃないです", "pair: ですか / です"],
     ["Tanuki likes fish.", "[私]は魚が好きです。", "たぬきさん", "あなた", "The teacher wrote “Tanuki”, so it is たぬきさん; 私 is “I”."]
   ],

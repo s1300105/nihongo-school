@@ -3,7 +3,9 @@
     "始まる": ["to begin, to start", "日本語の時間は九時から始まります。", "Japanese class starts at 9:00."],
     "終わる": ["to end, to finish", "十二時です。日本語の時間は終わります。", "It's 12:00. Japanese class is ending."],
     "〜ごろ": ["about, around (a time)", "三時ごろ来ます。", "I'll come around 3:00."],
-    "かかる": ["to take (time)", "町まで三十分かかります。", "It takes 30 minutes to get to town."]
+    "かかる": ["to take (time)", "町まで三十分かかります。", "It takes 30 minutes to get to town."],
+    "東": ["east", "駅は東です。", "The station is to the east."],
+    "西": ["west", "神社は西です。", "The shrine is to the west."]
   },
   "grammar": {
     "G15": {
@@ -48,7 +50,8 @@
     ["十一時から十一時半までですね。", "From 11:00 to 11:30, right?"],
     ["お茶の時間は三時から四時半までですよ。", "Tea time is from 3:00 to 4:30, you know."],
     ["駅から町まで何分かかりますか。", "How many minutes does it take to get from the station to town?"],
-    ["たぬきさんの店は何時からですか。", "From what time is Tanuki's shop open?"]
+    ["たぬきさんの店は何時からですか。", "From what time is Tanuki's shop open?"],
+    ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"]
   ],
   "dialogue": [
     ["you", "すみません。電車は何時から何時までですか。", "Excuse me. From what time to what time do the trains run?"],

@@ -9,7 +9,9 @@
     "止まる": ["to stop (by itself)", "時計が止まりました。", "The clock has stopped."],
     "たばこ": ["cigarette; tobacco", "たばこは外で吸ってください。", "Please smoke outside."],
     "吸う": ["to smoke; to breathe in", "ここでたばこを吸ってはいけません。", "You must not smoke here."],
-    "貼る": ["to stick, to put up (paper)", "入口に紙を貼ります。", "I'll put a sheet of paper up at the entrance."]
+    "貼る": ["to stick, to put up (paper)", "入口に紙を貼ります。", "I'll put a sheet of paper up at the entrance."],
+    "鍵": ["key; lock", "鍵をなくしました。", "I lost the key."],
+    "ストーブ": ["heater, stove (for warming a room)", "夏ですから、ストーブはつけません。", "It's summer, so we don't turn on the heater."]
   },
   "grammar": {
     "G55": {
@@ -55,7 +57,9 @@
     ["たぬきさんは外にいますか。", "Is Tanuki outside?"],
     ["外で写真を撮ってもいいですか。", "May I take photos outside?"],
     ["お風呂でテレビを見てはいけません。", "You must not watch TV in the bath."],
-    ["夜十一時にテレビを消します。", "I turn off the TV at 11:00 at night."]
+    ["夜十一時にテレビを消します。", "I turn off the TV at 11:00 at night."],
+    ["部屋の鍵を閉めました。", "I locked the room."],
+    ["冬はストーブをつけます。", "In winter we turn on the heater."]
   ],
   "dialogue": [
     ["kappa", "このお風呂で泳いでもいいですか。", "May I swim in this bath?"],

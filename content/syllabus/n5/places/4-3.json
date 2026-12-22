@@ -10,7 +10,8 @@
     "ただいま": ["I'm home (said when you come home)", "きつねさん、ただいま。", "Kitsune, I'm home."],
     "おかえりなさい": ["welcome home (said to someone coming home)", "おかえりなさい、きつねさん。", "Welcome home, Kitsune."],
     "夕飯": ["dinner, supper", "今日の夕飯は何ですか。", "What's for dinner today?"],
-    "昨夜": ["last night", "昨夜、九時に帰りました。", "I got home at 9:00 last night."]
+    "昨夜": ["last night", "昨夜、九時に帰りました。", "I got home at 9:00 last night."],
+    "新聞": ["newspaper", "昨夜の新聞はどこですか。", "Where is last night's newspaper?"]
   },
   "grammar": {
     "G27": {
@@ -59,7 +60,9 @@
     ["昼ご飯にパンや果物を食べました。", "For lunch I ate things like bread and fruit."],
     ["お茶やコーヒーを飲みます。", "I drink things like green tea and coffee."],
     ["村に学校や店があります。", "In the village there are things like a school and shops."],
-    ["箱の中にお皿やコップがあります。", "There are plates, cups and so on in the box."]
+    ["箱の中にお皿やコップがあります。", "There are plates, cups and so on in the box."],
+    ["夕方の新聞はいくらですか。", "How much is the evening paper?"],
+    ["毎晩、新聞を買います。", "I buy a newspaper every evening."]
   ],
   "dialogue": [
     ["kitsune", "ただいま帰りました。", "I'm back."],

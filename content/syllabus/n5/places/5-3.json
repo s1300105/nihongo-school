@@ -12,7 +12,8 @@
     "黄色": ["yellow", "黄色の提灯もあります。", "There are yellow lanterns too."],
     "黄色い": ["yellow", "黄色い花火が大好きです。", "I love yellow fireworks."],
     "緑": ["green", "緑の紙はありますか。", "Do you have green paper?"],
-    "茶色": ["brown", "茶色の箱です。", "It's a brown box."]
+    "茶色": ["brown", "茶色の箱です。", "It's a brown box."],
+    "太い": ["thick, fat (a pen, a stick)", "この鉛筆は太いです。", "This pencil is thick."]
   },
   "sentences": [
     ["何色が好きですか。", "What colour do you like?"],
@@ -61,7 +62,10 @@
     ["青い花火と赤い花火を見ました。", "I saw blue fireworks and red fireworks."],
     ["青と緑の花火を見ました。", "I saw blue and green fireworks."],
     ["私の時計は黒です。", "My watch is black."],
-    ["黒い紙を二枚ください。", "Two sheets of black paper, please."]
+    ["黒い紙を二枚ください。", "Two sheets of black paper, please."],
+    ["この鉛筆は太いです。", "This pencil is thick."],
+    ["このボールペンは太いですね。", "This ballpoint pen is thick, isn't it?"],
+    ["太い鉛筆で名前を書きます。", "I write my name with a thick pencil."]
   ],
   "dialogue": [
     ["chochin", "祭りの提灯です。何色が好きですか。", "These are festival lanterns. What colour do you like?"],

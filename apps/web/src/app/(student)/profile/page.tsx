@@ -33,10 +33,10 @@ export default async function Profile() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div className="flex items-center gap-4">
-        <span className="flex size-20 items-center justify-center rounded-full bg-kappa text-3xl font-black text-white shadow-[0_5px_0_var(--color-kappa-strong)]">{name.slice(0, 1)}</span>
+      <div className="flex items-center gap-4 narrow:gap-2.5">
+        <span className="flex size-20 shrink-0 narrow:size-14 items-center justify-center rounded-full bg-kappa text-3xl font-black text-white shadow-[0_5px_0_var(--color-kappa-strong)]">{name.slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-2xl font-black">{name}</h1>
+          <h1 className="text-2xl leading-tight break-words narrow:text-lg font-black">{name}</h1>
           <p className="font-bold text-stone-400">Joined {profile ? new Date(profile.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : ""}</p>
         </div>
         {student?.level ? <RankTile rank={student.level} /> : null}

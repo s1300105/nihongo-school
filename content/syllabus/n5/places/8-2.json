@@ -7,7 +7,9 @@
     "たくさん": ["a lot, many, much", "お弁当にご飯がたくさんあります。", "There's a lot of rice in the bento."],
     "半分": ["half", "りんごを半分に切ります。", "I'll cut the apple in half."],
     "切る": ["to cut", "たぬきさんはりんごを切ります。", "Tanuki cuts the apple."],
-    "後": ["after; later", "ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea."]
+    "後": ["after; later", "ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea."],
+    "グラム": ["gram", "このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
+    "キログラム": ["kilogram", "たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."]
   },
   "grammar": {
     "G64": {
@@ -57,7 +59,12 @@
     ["あとで電話をかけます。", "I'll call later."],
     ["お茶の後で、少し歩きましょう。", "After the green tea, let's walk a little."],
     ["きつねさん、ありがとうございます。いただきます。", "Thank you, Kitsune. Let's eat!"],
-    ["ごちそうさまでした。魚がおいしかったです。", "Thank you for the meal. The fish was delicious."]
+    ["ごちそうさまでした。魚がおいしかったです。", "Thank you for the meal. The fish was delicious."],
+    ["たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
+    ["私の荷物は何キログラムですか。", "How many kilograms does my luggage weigh?"],
+    ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
+    ["肉を三百グラムください。", "300 grams of meat, please."],
+    ["魚を五百グラム買いました。", "I bought 500 grams of fish."]
   ],
   "dialogue": [
     ["kitsune", "十二時ですね。ここでお弁当を食べましょう。", "It's 12:00. Let's eat our bento here."],

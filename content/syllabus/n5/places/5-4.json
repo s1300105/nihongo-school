@@ -9,7 +9,9 @@
     "大切": ["important, precious", "祭りは提灯さんの大切な仕事です。", "The festival is Chochin's important work."],
     "いろいろ": ["all kinds of, various", "いろいろな店があります。", "There are all kinds of stalls."],
     "立派": ["splendid, grand", "立派な神社ですね。", "What a splendid shrine."],
-    "丈夫": ["sturdy, strong", "この箱は丈夫です。", "This box is sturdy."]
+    "丈夫": ["sturdy, strong", "この箱は丈夫です。", "This box is sturdy."],
+    "丸い": ["round", "提灯は丸いです。", "Lanterns are round."],
+    "狭い": ["narrow, cramped, small (a place)", "この店は狭いですね。", "This stall is cramped, isn't it?"]
   },
   "grammar": {
     "G34": {
@@ -67,7 +69,13 @@
     ["友達は大切です。", "Friends are important."],
     ["いろいろな花が咲きました。", "All kinds of flowers bloomed."],
     ["立派な学校ですね。", "It's a fine school, isn't it?"],
-    ["この橋は丈夫ですか。", "Is this bridge sturdy?"]
+    ["この橋は丈夫ですか。", "Is this bridge sturdy?"],
+    ["この店は狭いですね。", "This stall is cramped, isn't it?"],
+    ["狭い道です。", "It's a narrow street."],
+    ["提灯は丸いです。", "Lanterns are round."],
+    ["丸いお皿ですね。", "What a round plate."],
+    ["橋の向こうの道は狭いです。", "The road on the other side of the bridge is narrow."],
+    ["丸い時計を買いました。", "I bought a round clock."]
   ],
   "dialogue": [
     ["kappa", "祭りの道は静かですね。", "The festival street is quiet, isn't it?"],

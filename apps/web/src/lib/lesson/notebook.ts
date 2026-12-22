@@ -16,6 +16,7 @@ import type { BuiltEssay, BuiltHomework, BuiltSentence } from "@/lib/syllabus/co
 import { sentenceParts } from "@/lib/syllabus/content";
 import { shuffle, type Exercise } from "./build";
 import { fixOf } from "./homework";
+import { KANJI, waysOf } from "./kit";
 import type { PlaceData } from "./place";
 import { readsSentence } from "./readable";
 
@@ -43,6 +44,21 @@ type Kind = "fix" | "translate" | "essay";
 type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; text: string; make: () => Exercise };
 
 const readable = (met: ReadonlySet<string>, words: string[], grammar: string[][]) => readsSentence({ words, grammar }, met);
+
+/**
+ * Whether a piece the student is shown as wrong (Kappa's own, or the other way to correct it) has a word not met yet:
+ * the sentence is tagged by its right words only, so 金曜日 could stand beside 火曜日 before it is taught. A word in kana
+ * only counts when it is the whole piece (いる is in many others).
+ */
+function unmetIn(places: readonly PlaceData[], met: ReadonlySet<string>) {
+  const known = new Set<string>();
+  const unmet = new Set<string>();
+  for (const p of places) for (const w of p.content.words) for (const way of waysOf(w)) (met.has(w.code) ? known : unmet).add(way);
+  for (const way of known) unmet.delete(way);
+  const kanji = [...unmet].filter((way) => KANJI.test(way));
+  return (piece: string) =>
+    unmet.has(piece) || (!known.has(piece) && kanji.some((way) => piece.includes(way) && ![...known].some((k) => k.length > way.length && k.includes(way) && piece.includes(k))));
+}
 
 /** Kappa's text with a mistake put right (a piece that should go is left out). */
 function fixed(parts: Parts, wrong: number, fix: string): Parts {
@@ -82,6 +98,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
   const places = [...input.places].sort((a, b) => a.seq - b.seq);
   const seen = new Set<string>();
   const candidates: Candidate[] = [];
+  const hasUnmet = unmetIn(places, met);
+  /** Every piece of a mistake can be read: what Kappa wrote and the other correction. */
+  const shows = (m: { alt: string; wrong: number }, parts: Parts) => !hasUnmet(parts[m.wrong].text) && !hasUnmet(m.alt);
   const add = (c: Candidate) => {
     if (seen.has(c.text)) return;
     seen.add(c.text);
@@ -89,7 +108,7 @@ export function makeNotebook(input: NotebookInput): Page[] {
   };
   for (const p of places) {
     for (const h of p.content.homework ?? [])
-      if (readable(met, h.words, h.grammar))
+      if (readable(met, h.words, h.grammar) && shows(h, h.parts))
         add({
           kind: "fix",
           key: `${h.parts[h.wrong].text}→${h.fix}`,
@@ -99,10 +118,10 @@ export function makeNotebook(input: NotebookInput): Page[] {
           make: () => fixOf(h, rand, h.codes.length > 0 && h.codes.every((c) => input.strong.has(c))),
         });
     for (const h of p.content.translate ?? [])
-      if (readable(met, h.words, h.grammar))
+      if (readable(met, h.words, h.grammar) && shows(h, h.parts))
         add({ kind: "translate", key: `${h.parts[h.wrong].text}→${h.fix}`, mistakes: h.codes, uses: [...h.words, ...h.grammar.flat()], text: h.ja, make: () => translatePage(h, rand) });
     for (const e of p.content.essay ?? [])
-      if (e.lines.every((l) => readable(met, l.words, l.grammar)))
+      if (e.lines.every((l) => readable(met, l.words, l.grammar) && (!l.mistake || shows(l.mistake, l.parts))))
         add({
           kind: "essay",
           key: e.title + e.lines[0]?.ja,

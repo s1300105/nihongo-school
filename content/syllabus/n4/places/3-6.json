@@ -60,7 +60,8 @@
     ["台所で湯が沸きました。", "The water boiled in the kitchen."],
     ["春に花を植えましょう。", "Let's plant flowers in spring."],
     ["九時に勉強を始めました。", "I started studying at 9:00."],
-    ["水道の水は冷たいです。", "The tap water is cold."]
+    ["水道の水は冷たいです。", "The tap water is cold."],
+    ["祖母と一緒に花を植えました。", "I planted flowers with my grandmother."]
   ],
   "dialogue": [
     ["zashiki", "暑いとき、家族は庭に水をかけたよ。", "When it was hot, my family put water on the garden."],

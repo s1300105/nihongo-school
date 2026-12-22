@@ -3,6 +3,8 @@
 # them (AGENTS.md section 3, request rules 3 and 9).
 # Rules: same-repository branch, opened by the repository owner, not a draft,
 # CI green on the current head, and no file deleted or changed outside docs/依頼/ and docs/計画.md.
+# Two requests at once conflict in the generated lists (docs/依頼/README.md …). That must not leave a request waiting:
+# main is merged into the branch and the lists are written again (tools/requests/merge-main.sh), then it is merged.
 name: Auto-merge request PRs
 
 on:
@@ -22,6 +24,10 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Merge if the PR only touches docs/依頼/ and docs/計画.md
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,6 +52,23 @@ jobs:
           count=$(gh api "repos/$REPO/pulls/$pr" --jq '.changed_files')
           if [ -n "$bad" ] || [ "$count" -gt 100 ]; then
             echo "PR #$pr changes more than requests and the plan; nihongo-app merges it:"; echo "$bad"; exit 0
+          fi
+          # GitHub works out whether a PR conflicts a moment after main moves.
+          for _ in 1 2 3 4 5 6; do
+            mergeable=$(gh api "repos/$REPO/pulls/$pr" --jq '.mergeable | tostring')
+            [ "$mergeable" = null ] || break
+            sleep 5
+          done
+          if [ "$mergeable" = false ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B request-pr "$SHA"
+            # (from main: a request branch may be older than the script)
+            git show origin/main:tools/requests/merge-main.sh > "$RUNNER_TEMP/merge-main.sh"
+            bash "$RUNNER_TEMP/merge-main.sh" origin/main
+            git push origin "HEAD:refs/heads/$BRANCH"
+            SHA=$(git rev-parse HEAD)
+            sleep 10
           fi
           gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA"
           echo "Merged request/plan PR #$pr"

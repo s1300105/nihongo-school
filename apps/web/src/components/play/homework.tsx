@@ -273,7 +273,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
     const tone = state === "right" ? "bg-emerald-200/80 text-emerald-900" : state === "wrong" ? "bg-rose-200/80 text-rose-900" : "bg-amber-200/70 text-amber-950";
     return (
       <li key={i}>
-        <button type="button" disabled={checked} onClick={() => pick(i)} className={optionClass(state)}>
+        <button type="button" disabled={checked} onClick={() => pick(i)} aria-pressed={i === picked} className={optionClass(state)}>
           <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
           <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span className="jp text-xl leading-snug">

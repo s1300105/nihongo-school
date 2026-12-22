@@ -355,16 +355,6 @@
       }
     ]
   },
-  "上": {
-    "kind": "kun",
-    "traps": [
-      {
-        "reading": "じょう",
-        "kind": "on",
-        "from": "上手"
-      }
-    ]
-  },
   "上着": {
     "kind": "kun",
     "traps": [

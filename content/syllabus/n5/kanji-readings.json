@@ -1,0 +1,558 @@
+{
+  "_doc": "漢字の語の読みの種類と、読みの問題で誤答にする同じ漢字の別の読み（apps/web/src/lib/lesson/kit.ts の readingOf）。形は docs/依頼/content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md",
+  "二日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "ににち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "三日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "さんにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "五日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "ごにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "六日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "ろくにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "八日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "はちにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "九日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "きゅうにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "十日": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "じゅうにち",
+        "kind": "on",
+        "from": "毎日"
+      }
+    ]
+  },
+  "月曜日": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "つきようび",
+        "kind": "mixed",
+        "from": "毎月"
+      }
+    ]
+  },
+  "水曜日": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "みずようび",
+        "kind": "mixed",
+        "from": "水"
+      }
+    ]
+  },
+  "木曜日": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "きようび",
+        "kind": "mixed",
+        "from": "木"
+      }
+    ]
+  },
+  "金曜日": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "かねようび",
+        "kind": "mixed",
+        "from": "お金"
+      }
+    ]
+  },
+  "今月": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "こんがつ",
+        "kind": "on",
+        "from": "〜月"
+      },
+      {
+        "reading": "いまげつ",
+        "kind": "mixed",
+        "from": "今"
+      }
+    ]
+  },
+  "来月": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "らいがつ",
+        "kind": "on",
+        "from": "〜月"
+      }
+    ]
+  },
+  "先月": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "せんがつ",
+        "kind": "on",
+        "from": "〜月"
+      }
+    ]
+  },
+  "毎月": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "まいがつ",
+        "kind": "on",
+        "from": "〜月"
+      }
+    ]
+  },
+  "来年": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "らいとし",
+        "kind": "mixed",
+        "from": "年"
+      }
+    ]
+  },
+  "去年": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "きょとし",
+        "kind": "mixed",
+        "from": "年"
+      }
+    ]
+  },
+  "今週": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いましゅう",
+        "kind": "mixed",
+        "from": "今"
+      }
+    ]
+  },
+  "先週": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "さきしゅう",
+        "kind": "mixed",
+        "from": "先"
+      }
+    ]
+  },
+  "今晩": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いまばん",
+        "kind": "mixed",
+        "from": "今"
+      }
+    ]
+  },
+  "先生": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "さきせい",
+        "kind": "mixed",
+        "from": "先"
+      }
+    ]
+  },
+  "外国人": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "がいこくにん",
+        "kind": "on",
+        "from": "〜人:にん"
+      }
+    ]
+  },
+  "大学": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "おおがく",
+        "kind": "mixed",
+        "from": "大きい"
+      }
+    ]
+  },
+  "大好き": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "おおすき",
+        "kind": "kun",
+        "from": "大きい"
+      }
+    ]
+  },
+  "大切": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "だいせつ",
+        "kind": "on",
+        "from": "大学"
+      }
+    ]
+  },
+  "大勢": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "だいぜい",
+        "kind": "on",
+        "from": "大学"
+      }
+    ]
+  },
+  "大変": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "だいへん",
+        "kind": "on",
+        "from": "大学"
+      }
+    ]
+  },
+  "上着": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "うえぎ",
+        "kind": "kun",
+        "from": "上"
+      }
+    ]
+  },
+  "入口": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "はいりくち",
+        "kind": "kun",
+        "from": "入る"
+      }
+    ]
+  },
+  "出口": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "だしぐち",
+        "kind": "kun",
+        "from": "出す"
+      }
+    ]
+  },
+  "誕生日": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "たんせいび",
+        "kind": "mixed",
+        "from": "学生"
+      }
+    ]
+  },
+  "今": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "こん",
+        "kind": "on",
+        "from": "今週"
+      }
+    ]
+  },
+  "学校": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "がくこう",
+        "kind": "on",
+        "from": "学生"
+      }
+    ]
+  },
+  "国": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "こく",
+        "kind": "on",
+        "from": "外国"
+      }
+    ]
+  },
+  "外国": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "そとくに",
+        "kind": "kun",
+        "from": "外"
+      }
+    ]
+  },
+  "外": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "がい",
+        "kind": "on",
+        "from": "外国"
+      }
+    ]
+  },
+  "午前": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ごまえ",
+        "kind": "mixed",
+        "from": "前"
+      }
+    ]
+  },
+  "午後": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ごあと",
+        "kind": "mixed",
+        "from": "後"
+      }
+    ]
+  },
+  "荷物": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "にぶつ",
+        "kind": "mixed",
+        "from": "動物"
+      }
+    ]
+  },
+  "動物": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "どうもの",
+        "kind": "mixed",
+        "from": "物"
+      }
+    ]
+  },
+  "食堂": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "たべどう",
+        "kind": "mixed",
+        "from": "食べる"
+      }
+    ]
+  },
+  "店員": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "みせいん",
+        "kind": "mixed",
+        "from": "店"
+      }
+    ]
+  },
+  "車": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "しゃ",
+        "kind": "on",
+        "from": "電車"
+      }
+    ]
+  },
+  "時間": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ときかん",
+        "kind": "mixed",
+        "from": "時々"
+      }
+    ]
+  },
+  "半分": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "はんふん",
+        "kind": "on",
+        "from": "〜分"
+      }
+    ]
+  },
+  "自分": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "じふん",
+        "kind": "on",
+        "from": "〜分"
+      }
+    ]
+  },
+  "多分": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "たふん",
+        "kind": "on",
+        "from": "〜分"
+      }
+    ]
+  },
+  "地図": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ちと",
+        "kind": "on",
+        "from": "図書館"
+      }
+    ]
+  },
+  "電話": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "でんはなし",
+        "kind": "mixed",
+        "from": "話"
+      }
+    ]
+  },
+  "会社": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "あいしゃ",
+        "kind": "mixed",
+        "from": "会う"
+      }
+    ]
+  },
+  "花瓶": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "はなびん",
+        "kind": "mixed",
+        "from": "花"
+      }
+    ]
+  },
+  "家族": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いえぞく",
+        "kind": "mixed",
+        "from": "家"
+      }
+    ]
+  },
+  "家庭": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いえてい",
+        "kind": "mixed",
+        "from": "家"
+      }
+    ]
+  },
+  "お金": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "おきん",
+        "kind": "on",
+        "from": "金曜日"
+      }
+    ]
+  },
+  "大使館": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "だいしかん",
+        "kind": "on",
+        "from": "大学"
+      }
+    ]
+  }
+}

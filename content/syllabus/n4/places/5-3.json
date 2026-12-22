@@ -53,7 +53,7 @@
     ["ビルの中に店があります。", "There are shops in the building."],
     ["エスカレーターは駅の中にあります。", "The escalator is inside the station."],
     ["この坂はだいぶ歩きにくいです。", "This slope is quite hard to walk on."],
-    ["この道は進みにくいです。", "This road is hard to get along."],
+    ["この道は進みにくいです。", "It's hard to make your way along this road."],
     ["できるだけ歩きやすい道を通ります。", "I'll take the easiest road I can."]
   ],
   "dialogue": [

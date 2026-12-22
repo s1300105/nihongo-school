@@ -54,7 +54,7 @@
     ["工業の勉強は難しいです。", "Studying industry is hard."],
     ["ベルが鳴ると、人がいっぱい来ます。", "When the bell rings, lots of people come."],
     ["力を入れると、道具が動きます。", "When you put strength into it, the tool moves."],
-    ["このボタンを下げると、ベルが鳴ります。", "When you push this button down, the bell rings."]
+    ["直した電灯を少し下げました。", "I lowered the light I fixed a little."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],

@@ -49,7 +49,7 @@
     ["時計が壊れました。でも、私は時計を壊しませんでした。", "The clock broke. But I didn't break it."],
     ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],
     ["公園でごみを拾いました。", "I picked up rubbish in the park."],
-    ["訳の紙を片付けました。", "I tidied away the translation papers."],
+    ["紙を片付けた訳を話しました。", "I explained why I tidied away the papers."],
     ["ぬれたごみを捨てました。", "I threw away the wet rubbish."]
   ],
   "dialogue": [

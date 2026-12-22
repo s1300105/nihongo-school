@@ -67,7 +67,8 @@
     ["亡くなった祖父の時代の写真です。", "This is a photo from the time of my late grandfather."],
     ["家族の予定が決まりました。", "My family's plans have been decided."],
     ["これから家族と相談します。", "I'm going to talk it over with my family now."],
-    ["さ来週の計画はまだです。", "Plans for the week after next aren't set yet."]
+    ["さ来週、何を食べるかはまだ決めていません。", "I haven't decided yet what we'll eat the week after next."],
+    ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],

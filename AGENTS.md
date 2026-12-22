@@ -92,7 +92,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と場所への割り当て（`n5/places.txt`）、場所ごとの教材 | CSV・JSON |
@@ -120,6 +120,7 @@ scripts/db-test.sh           # 手元の Postgres に全マイグレーション
 scripts/db-test.sh --serve   # テスト用の DB を立てたままにし、TEST_DATABASE_URL を表示する
 cd worker && TEST_DATABASE_URL=... uv run pytest
 python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当てを検査し、docs/N5_シラバス.md を作り直す
+(cd apps/web && pnpm exec tsx scripts/furigana.ts)   # 教材の漢字の読みの一覧（ふりがな）を作り直す（教材に新しい漢字の語が入ったとき。足りないとテストが止まる）
 python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
 

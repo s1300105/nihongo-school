@@ -75,7 +75,10 @@
     ["提灯は丸いです。", "Lanterns are round."],
     ["丸いお皿ですね。", "What a round plate."],
     ["橋の向こうの道は狭いです。", "The road on the other side of the bridge is narrow."],
-    ["丸い時計を買いました。", "I bought a round clock."]
+    ["丸い時計を買いました。", "I bought a round clock."],
+    ["今日は暖かいですね。公園は賑やかです。", "It's warm today. The park is lively."],
+    ["黒はきれいな色です。", "Black is a pretty colour."],
+    ["黄色の花はきれいです。", "The yellow flowers are pretty."]
   ],
   "dialogue": [
     ["kappa", "祭りの道は静かですね。", "The festival street is quiet, isn't it?"],

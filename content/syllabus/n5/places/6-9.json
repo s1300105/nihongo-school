@@ -54,7 +54,15 @@
     ["来月はもっと暑いですよ。", "Next month will be even hotter, you know."],
     ["先月、おじいさんに手紙を書きました。", "I wrote a letter to Grandpa last month."],
     ["今月の二十日も、ここに来ますか。", "Will you come here on the 20th of this month too?"],
-    ["この仕事は一月かかりました。", "This job took a month."]
+    ["この仕事は一月かかりました。", "This job took a month."],
+    ["姉の誕生日は四月一日です。", "My older sister's birthday is the 1st of April."],
+    ["弟は五月二日に生まれました。", "My little brother was born on the 2nd of May."],
+    ["来月の三日は誕生日です。", "The 3rd of next month is my birthday."],
+    ["今月の四日に、パーティーがあります。", "There's a party on the 4th of this month."],
+    ["先月の五日は雨でした。", "It rained on the 5th of last month."],
+    ["来月の六日に、村に帰ります。", "I'll go back to the village on the 6th of next month."],
+    ["おじいさんは一月八日に生まれました。", "Grandpa was born on the 8th of January."],
+    ["今月の十日は休みです。", "The 10th of this month is a day off."]
   ],
   "dialogue": [
     ["kappa", "昨日は女の子の誕生日でしたね。", "Yesterday was the girl's birthday, wasn't it?"],

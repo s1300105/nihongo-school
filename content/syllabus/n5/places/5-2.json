@@ -69,7 +69,9 @@
     ["さ来年も祭りに行きますか。", "Will you go to the festival again the year after next?"],
     ["この箸は細いです。", "These chopsticks are thin."],
     ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
-    ["細い道を歩きました。", "I walked along a narrow road."]
+    ["細い道を歩きました。", "I walked along a narrow road."],
+    ["なぜ冬は花が咲きませんか。", "Why don't flowers bloom in winter?"],
+    ["誰か花火を見ましたか。", "Did anyone see the fireworks?"]
   ],
   "dialogue": [
     ["chochin", "春と夏と秋と冬です。どれが好きですか。", "Spring, summer, autumn and winter. Which one do you like?"],

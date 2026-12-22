@@ -51,7 +51,10 @@
     ["きつねさんは、この神社に来たことがあります。", "Kitsune has been to this shrine before."],
     ["お寺で写真を撮ったことがありますか。", "Have you ever taken photos at a temple?"],
     ["こんな古い神社に来たことがありません。", "I've never been to a shrine this old."],
-    ["去年、ここで大きい木の写真を撮りました。", "Last year I took a photo of the big tree here."]
+    ["去年、ここで大きい木の写真を撮りました。", "Last year I took a photo of the big tree here."],
+    ["旅行で、日本語ができる人に会いました。", "On my trip I met someone who can speak Japanese."],
+    ["お寺の絵を見たことがあります。", "I have seen a picture of the temple."],
+    ["去年の旅行は、バスが遅かったです。", "On last year's trip, the bus was slow."]
   ],
   "dialogue": [
     ["kitsune", "この神社は古いですよ。", "This shrine is old, you know."],

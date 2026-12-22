@@ -61,7 +61,8 @@
     ["おじいさんはセーターが好きです。", "Grandpa likes sweaters."],
     ["おじさんは上着を持っています。", "My uncle has a jacket."],
     ["おばあさんもめがねをかけます。", "Grandma wears glasses too."],
-    ["このセーターは古いです。", "This sweater is old."]
+    ["このセーターは古いです。", "This sweater is old."],
+    ["おじいさんは八十歳です。そして、おばあさんは七十八歳です。", "Grandpa is 80, and Grandma is 78."]
   ],
   "dialogue": [
     ["kitsune", "兄弟はいますか。", "Do you have any brothers or sisters?"],

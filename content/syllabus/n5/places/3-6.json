@@ -67,7 +67,9 @@
     ["地下鉄は安いですか。", "Is the subway cheap?"],
     ["地下鉄で帰りますか。", "Will you go home by subway?"],
     ["この自動車は高いです。", "This car is expensive."],
-    ["あの自動車は安いですよ。", "That car over there is cheap, you know."]
+    ["あの自動車は安いですよ。", "That car over there is cheap, you know."],
+    ["フォークでカレーを食べます。", "I eat curry with a fork."],
+    ["あさって、船に乗ります。", "I'll take the boat the day after tomorrow."]
   ],
   "dialogue": [
     ["kappa", "自転車で来ましたか。", "Did you come by bicycle?"],

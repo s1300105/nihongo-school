@@ -51,7 +51,8 @@
     ["お茶の時間は三時から四時半までですよ。", "Tea time is from 3:00 to 4:30, you know."],
     ["駅から町まで何分かかりますか。", "How many minutes does it take to get from the station to town?"],
     ["たぬきさんの店は何時からですか。", "From what time is Tanuki's shop open?"],
-    ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"]
+    ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"],
+    ["駅まで、ちょうど一時間かかります。", "It takes exactly one hour to the station."]
   ],
   "dialogue": [
     ["you", "すみません。電車は何時から何時までですか。", "Excuse me. From what time to what time do the trains run?"],

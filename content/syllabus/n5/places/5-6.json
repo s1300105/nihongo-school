@@ -57,7 +57,8 @@
     ["ギターを弾きましょう。", "Let's play the guitar."],
     ["私はギターを弾きません。", "I don't play the guitar."],
     ["提灯さんは歌がとても上手です。", "Chochin is very good at singing."],
-    ["かっぱさんの料理はあまりおいしくないです。", "Kappa's cooking isn't very tasty."]
+    ["かっぱさんの料理はあまりおいしくないです。", "Kappa's cooking isn't very tasty."],
+    ["このギターは軽いです。", "This guitar is light."]
   ],
   "dialogue": [
     ["chochin", "七時から歌があります。一緒に歌いませんか。", "There's singing from 7:00. Won't you sing with me?"],

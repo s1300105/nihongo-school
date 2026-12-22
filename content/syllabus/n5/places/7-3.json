@@ -59,7 +59,8 @@
     ["温泉は高いんですか。", "Is the hot spring expensive?"],
     ["いいえ、安いんです。四百円です。", "No, it's cheap, you see. It's 400 yen."],
     ["私のアパートは駅の近くです。", "My apartment is near the station."],
-    ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station."]
+    ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station."],
+    ["今月は、よく頭が痛いです。", "This month I often have headaches."]
   ],
   "dialogue": [
     ["kappa", "足が痛いんです。今日、三時間歩きました。", "My feet hurt, you see. I walked for three hours today."],

@@ -45,7 +45,12 @@
     ["黒いズボンと白い靴下を履きます。", "I'll wear black trousers and white socks."],
     ["セーターを着ていますから、寒くないです。", "I'm wearing a sweater, so I'm not cold."],
     ["兄は青いネクタイを締めています。", "My older brother is wearing a blue tie."],
-    ["この上着のボタンは何色ですか。", "What colour are the buttons on this jacket?"]
+    ["この上着のボタンは何色ですか。", "What colour are the buttons on this jacket?"],
+    ["おばさんはいつも赤い服を着ています。", "My aunt always wears red clothes."],
+    ["あの男の人はネクタイを締めています。", "That man is wearing a tie."],
+    ["女の人がかばんを持っています。", "A woman is holding a bag."],
+    ["若い人はこの服をよく着ます。", "Young people often wear these clothes."],
+    ["かわいい傘ですね。", "What a cute umbrella!"]
   ],
   "dialogue": [
     ["chochin", "雨は嫌いです。傘が欲しいです。", "I hate rain. I want an umbrella."],

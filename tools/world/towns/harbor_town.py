@@ -137,3 +137,9 @@ def dress_harbor_town():
     for x in range(-46, 47, 4):
         for z in (30, 35):
             pine(x, z, random.uniform(1.15, 2))
+
+    # A loading finger beside the passenger pier keeps the walking lane open.
+    jetty([(-36.4, -15.5), (-32.35, -15.5)], 2.35, 0.12)
+    cargo(-35.76, -16.03, 0.16)
+    cargo(-34.25, -15.13, 0.16, "persimmon")
+    cargo(-39.14, -17.57, 0.16)

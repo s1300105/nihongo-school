@@ -15,7 +15,10 @@ def ground_colour(x, z, h):
     return c.lerp(Vector(hexcol("#fff0ce")[:3]), 0.76*sand)
 
 
-def canopy(x, z, r=1.48, h=2.25):
+def canopy(x, z, r=1.48, h=2.25, offset=0):
+    # Keep the original beach plot reserved even when the shade moves aside.
+    OCC.append((x, z, r))
+    x += offset
     y = height(x, z)
     cylinder("bamboo", "timber", 0.055, h, (x, z, y), segs=8)
     for i in range(12):
@@ -28,7 +31,6 @@ def canopy(x, z, r=1.48, h=2.25):
         bm.faces.new([rim[0], lower[0], lower[1], rim[1]])
         place(to_obj(bm, "parasol", "rice" if i % 2 else "hibiscus"), x, z, y)
     blob("finial", "mango", 0.11, (x, z, y+h), sub=1)
-    OCC.append((x, z, r))
 
 
 def float_ring(x, z, y, color, size=0.56):
@@ -52,7 +54,7 @@ def float_ring(x, z, y, color, size=0.56):
         place(to_obj(bm, "float", "rice" if is_white else color, True), x, z, y)
 
 
-def ice_flag(x, z):
+def ice_flag(x, z, reserve=True):
     y = height(x, z)
     cylinder("flagpole", "bamboo", 0.05, 3.6, (x, z, y))
     box("rail", "wood", (1.7, 0.07, 0.07), (x+0.67, z, y+3.5))
@@ -65,7 +67,8 @@ def ice_flag(x, z):
     for i in range(3):
         blob("syrup", "hibiscus", 0.21, (x+0.51+0.22*i, z+0.05, y+2.75+0.16*(i==1)),
              sub=2, scale=(1, 0.16, 1.14))
-    OCC.append((x+0.7, z, 1.1))
+    if reserve:
+        OCC.append((x+0.7, z, 1.1))
 
 
 def bench(x, z):
@@ -119,7 +122,9 @@ def dress_beach_town():
         bench(x-5,z+2)
         ice_flag(x+3.55,z+2)
     for x,z in [(-47,-7),(-41,-8),(-26,0),(-2,-7),(12,-8),(35,-6),(45,-8),(48,2)]:
-        canopy(x,z)
+        offset = {-47: -1, -41: 1.06}.get(x, 0)
+        canopy(x, z, offset=offset)
+        x += offset
         box("mat", "lagoon", (1.18,1.85,0.055), (x+0.92,z+0.2,height(x+0.92,z)+0.04),0.24)
     for x,z in [(-45,-1),(-39,-6),(4,-8),(10,-1),(38,-1)]:
         float_ring(x,z,height(x,z)+0.17,"hibiscus")
@@ -169,3 +174,24 @@ def dress_beach_town():
         if free(x,z,0.95):
             random.choice([pine,pine,bush,rock])(x,z,random.uniform(0.82,1.49))
             OCC.append((x,z,1.25))
+
+    # A seaside counter with a reed roof and a row of shaved ice cups.
+    state = random.getstate()
+    x, z = -44.55, -7.86
+    y = height(x, z)
+    for side in (-1, 1):
+        for dz in (-0.66, 0.66):
+            cylinder("post", "bamboo", 0.073, 2.88, (x+side*1.49, z+dz, y-0.38))
+    hip_roof("shade", "thatch", 3.48, 1.87, 0.88, (x, z, y+2.43), 0, overhang=0.26)
+    box("cap", "wood_dark", (2.1, 0.18, 0.14), (x, z, y+3.32))
+    box("counter", "wood", (3.06, 0.67, 0.96), (x, z+0.64, y+0.39))
+    box("top", "wood_dark", (3.37, 0.86, 0.11), (x, z+0.64, y+0.9))
+    for i in range(7):
+        box("cloth", "lagoon" if i%2 == 0 else "rice", (0.47, 0.055, 0.57),
+            (x+(i-3)*0.49, z+1.15, y+2.16))
+    for j, key in enumerate(("hibiscus", "mango", "lagoon", "hibiscus")):
+        px = x + (j-1.5)*0.66
+        cylinder("cup", "rice", 0.13, 0.21, (px, z+0.79, y+0.95), r2=0.23)
+        blob("ice", key, 0.21, (px, z+0.79, y+1.18), sub=2)
+    ice_flag(-42.53, -6.91, reserve=False)
+    random.setstate(state)

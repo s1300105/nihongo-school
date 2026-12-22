@@ -126,6 +126,18 @@ def dress_post_town():
         pine(x, -3.17, 1.31)
         pine(x + 1.3, 5.84, 0.86)
         bush(x + 1, -3.1, 1.31)
+    # Thin only the rear row without reshuffling the rest of the avenue.
+    PLACED[:] = [prop for prop in PLACED if not (
+        abs(prop[2] + 44) <= 4 and prop[4] in (-3.17, -3.1)
+    )]
+    state = random.getstate()
+    # The highway inn faces the traveller through a break in the cedars.
+    ryokan(-44, -4.62, 0, w=6.38, d=3.22, floors=2, noren="plum")
+    curtain(-44, -2.18, 2.72)
+    for side in (-1, 1):
+        road_light(-44 + side * 2.36, -1.95, 1.51)
+        road_light(-44 + side * 3.54, 2.15, 1.24)
+    random.setstate(state)
     ryokan(-33, -4.3, 0, w=6, d=3.31, floors=3, noren="plum")
     curtain(-33, -1.74)
     ryokan(-26.6, -3.94, 0, w=4.76, d=3.1, floors=2, gable=True)

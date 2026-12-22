@@ -1,12 +1,11 @@
-import { Flame, MessageCircle, Shield, Zap } from "lucide-react";
+import { Flame, Phone, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 import { btn, Cucumber } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
-import { MASCOT_NAME } from "@/lib/mascot";
 
 const FEATURES = [
   { icon: Zap, color: "bg-xp", title: "5-minute lessons", text: "Tap, match, listen and build sentences. Short enough for every day." },
-  { icon: MessageCircle, color: "bg-sky", title: `Talk with ${MASCOT_NAME}`, text: "At the end of each unit, use what you learned in a real chat." },
+  { icon: Phone, color: "bg-sky", title: "Calls from yokai", text: "Finish a place and its yokai calls you. Listen, and answer in Japanese." },
   { icon: Flame, color: "bg-flame", title: "Streaks and goals", text: "A daily goal and a streak that keep you coming back." },
   { icon: Shield, color: "bg-violet-500", title: "Weekly leagues", text: "Earn XP, climb from Puddle to Ocean with learners like you." },
 ];
@@ -26,14 +25,14 @@ export default function Landing() {
 
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-8 pb-20 lg:grid-cols-2 lg:pt-16">
-          <div className="flex justify-center">
+          <div className="flex min-w-0 justify-center">
             <Mascot action="wave" once then="fun" size={340} />
           </div>
-          <div className="text-center lg:text-left">
+          <div className="min-w-0 text-center lg:text-left">
             <h1 className="text-4xl font-black leading-tight text-stone-800 sm:text-5xl">
               The fun way to learn <span className="text-kappa">Japanese</span>.
             </h1>
-            <p className="mt-5 text-lg font-bold text-stone-500">Bite-size lessons, a friend who cheers you on, and real conversations from day one.</p>
+            <p className="mt-5 text-lg font-bold text-stone-500">Bite-size lessons on a walk through a land of yokai, with Kappa by your side.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:justify-start">
               <Link href="/login" className={`${btn.green} px-8 py-4 text-lg`}>
                 Get started

@@ -5,6 +5,7 @@ import { Mascot } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { leagueMoves, TIERS, tierOf } from "@/lib/game";
 import { loadGame } from "@/lib/server/game";
+import { must } from "@/lib/server/rows";
 
 type Row = { tier: number; week_start: string; place: number; name: string; xp: number; is_me: boolean };
 
@@ -16,7 +17,7 @@ const daysLeft = (weekStart: string) => {
 /** This week's league: everyone in the group by XP, with the lines for going up and down. */
 export default async function Leagues() {
   const s = await requireSession();
-  const [{ data }, { g }, { data: last }] = await Promise.all([s.supabase.rpc("my_league"), loadGame(s), s.supabase.rpc("my_last_league")]);
+  const [{ data }, { g }, { data: last }] = await Promise.all([must(s.supabase.rpc("my_league")), loadGame(s), s.supabase.rpc("my_last_league")]);
   const board = (data ?? []) as Row[];
   const tier = tierOf(g.league_tier);
   const { up, down } = leagueMoves(board.length);

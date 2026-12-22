@@ -5,7 +5,8 @@ import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { type Memory, strengthOf } from "@/lib/memory";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { loadPlaceProgress, scriptGate } from "@/lib/server/places";
-import { allRows } from "@/lib/server/rows";
+import { allRows, must } from "@/lib/server/rows";
+import { rankContent } from "@/lib/server/syllabus";
 import { taughtBefore } from "@/lib/server/taught";
 import type { Review, Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
@@ -107,23 +108,25 @@ type PlaceRow = { id: string; seq: number; number: number; scene_en: string; sce
 
 /** The towns and places of a rank, with what each place's content holds (or that it has none yet). */
 export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
-  const [{ data: towns }, { data: places }, { data: content }, { data: reviews }] = await Promise.all([
-    s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").eq("rank", rank).order("number"),
-    s.supabase.from("syllabus_places").select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(rank, number, name_en, name_ja, map)").eq("rank", rank).order("seq"),
-    s.supabase.from("syllabus_content").select("place_id, content, updated_at"),
-    s.supabase.from("content_reviews").select("place_id, verdict, resolved").range(0, 49999),
+  const [{ data: towns }, { data: places }, { data: written }, contents, { data: reviews }] = await Promise.all([
+    must(s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").eq("rank", rank).order("number")),
+    must(s.supabase.from("syllabus_places").select("id, seq, number, scene_en, scene_ja, can_do_en, rank, syllabus_towns!inner(rank, number, name_en, name_ja, map)").eq("rank", rank).order("seq")),
+    must(s.supabase.from("syllabus_content").select("place_id, updated_at")),
+    rankContent(s, rank), // (the copy the server keeps: the places' whole content is some megabytes)
+    allRows((from, to) => s.supabase.from("content_reviews").select("place_id, verdict, resolved").order("place_id").order("item").range(from, to)),
   ]);
   const review = new Map<string, { ok: number; open: number; fixed: number }>();
-  for (const r of reviews ?? []) {
+  for (const r of reviews) {
     const c = review.get(r.place_id as string) ?? { ok: 0, open: 0, fixed: 0 };
     if (r.verdict === "ok") c.ok++;
     else if (r.resolved) c.fixed++;
     else c.open++;
     review.set(r.place_id as string, c);
   }
-  const byPlace = new Map((content ?? []).map((c) => [c.place_id as string, c as { content: BuiltPlace; updated_at: string }]));
+  const updated = new Map((written ?? []).map((c) => [c.place_id as string, c.updated_at as string]));
+  const bySeq = new Map(contents.map((c) => [c.seq, c]));
   const rows = ((places ?? []) as unknown as PlaceRow[]).map((p) => {
-    const c = byPlace.get(p.id);
+    const c = bySeq.get(p.seq);
     return {
       id: p.id,
       town: p.syllabus_towns.number,
@@ -132,7 +135,7 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
       nameJa: p.scene_ja,
       canDo: p.can_do_en,
       made: !!c,
-      updated: c?.updated_at ?? null,
+      updated: updated.get(p.id) ?? null,
       review: review.get(p.id) ?? { ok: 0, open: 0, fixed: 0 },
       counts: c
         ? {
@@ -217,12 +220,16 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
 
 /** Every problem the admins have marked, open ones first, with where it is (for the list of problems). */
 export async function loadContentIssues(s: Session) {
-  const { data } = await s.supabase
-    .from("content_reviews")
-    .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, scene_ja, syllabus_towns!inner(number, name_ja))")
-    .eq("verdict", "problem")
-    .order("updated_at", { ascending: false })
-    .range(0, 4999);
+  const { data } = await allRows((from, to) =>
+    s.supabase
+      .from("content_reviews")
+      .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, scene_ja, syllabus_towns!inner(number, name_ja))")
+      .eq("verdict", "problem")
+      .order("updated_at", { ascending: false })
+      .order("place_id")
+      .order("item")
+      .range(from, to),
+  );
   type Row = {
     place_id: string;
     item: string;
@@ -233,7 +240,7 @@ export async function loadContentIssues(s: Session) {
     shown: Shown;
     syllabus_places: { rank: string; number: number; seq: number; scene_ja: string; syllabus_towns: { number: number; name_ja: string } };
   };
-  return ((data ?? []) as unknown as Row[])
+  return (data as unknown as Row[])
     .map((r) => ({
       placeId: r.place_id,
       seq: BUILT_RANKS.indexOf(r.syllabus_places.rank as BuiltRank) * 100000 + r.syllabus_places.seq,

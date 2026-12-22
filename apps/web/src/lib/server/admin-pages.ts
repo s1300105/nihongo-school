@@ -10,6 +10,8 @@ import { taughtBefore } from "@/lib/server/taught";
 import type { Review, Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
 import { fixOf } from "@/lib/lesson/homework";
+import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
+import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { essayPage, translatePage } from "@/lib/lesson/notebook";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 
@@ -151,7 +153,7 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
 const LOOK_BACK = 8;
 
 /**
- * One place for review, in the order a student meets it: its three lessons as a newcomer gets them (each lesson
+ * One place for review, in the order a student meets it: its lessons as a newcomer gets them (each lesson
  * after the ones before, with this seed: another seed remakes the questions), the phone call, and every page of
  * Kappa's notebook it adds to reviews (homework, translations, essays, each with Kappa's mistakes in). With the
  * admins' reviews of the place.
@@ -179,7 +181,7 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
     updatedAt: r.updated_at as string,
     shown: (r.shown ?? {}) as Shown,
   }));
-  if (!here) return { place, content: null, lessons: [] as Exercise[][], notebook: [], glossary: [], gates: [], reviews: reviewed };
+  if (!here) return { place, content: null, lessons: [] as { lesson: number; exercises: Exercise[] }[], notebook: [], glossary: [], gates: {}, reviews: reviewed };
   type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
   const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
     const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
@@ -189,14 +191,20 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
   const mine: PlaceData = { seq: place.seq, content };
   // Each lesson as it comes after the ones before: what they showed counts as met.
   const seen = new Map<string, number>();
-  const lessons: Exercise[][] = [];
-  for (const lesson of [1, 2, 3] as const) {
-    const built = buildPlaceLesson({ place: mine, earlier, before: beforeCodes, seen: new Map(seen), lesson, firstTime: true, seed });
-    lessons.push(built.exercises);
+  const lessons: { lesson: number; exercises: Exercise[] }[] = [];
+  const practice = practiceOf(content.practice);
+  // (a newcomer's words of earlier places all wait alike)
+  const waiting = new Map(earlier.flatMap((p) => p.content.words.map((w) => [w.code, 1] as const)));
+  for (const lesson of lessonOrder(practice)) {
+    const index = practiceIndex(lesson);
+    const built = index
+      ? buildPracticeLesson({ place: mine, earlier, before: beforeCodes, waiting, index, practice, seed })
+      : buildPlaceLesson({ place: mine, earlier, before: beforeCodes, seen: new Map(seen), lesson: lesson as 1 | 2 | 3, firstTime: true, seed });
+    lessons.push({ lesson, exercises: built.exercises });
     for (const code of built.items) seen.set(code, (seen.get(code) ?? 0) + 1);
   }
   const glossary = glossaryOf([...earlier, mine], place.rank, seen);
-  const gates = ([1, 2, 3] as const).map((l) => scriptGate(earlier, mine, l, glossary));
+  const gates = Object.fromEntries(lessonOrder(practice).map((l) => [l, scriptGate(earlier, mine, l, glossary)]));
   // Kappa's pages, each with every mistake in (a steady "random" keeps them all and orders the choices).
   const steady = () => 0.5;
   const notebook = [

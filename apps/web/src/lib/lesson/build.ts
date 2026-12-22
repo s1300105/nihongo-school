@@ -26,6 +26,13 @@ export type Tip = {
   detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
 };
 
+/** Words written in kanji → how each is read: alone, 開く does not tell あく from ひらく. */
+export type Readings = Record<string, string>;
+export function readingsOf(words: readonly { label: string; reading?: string }[]): { readings?: Readings } {
+  const read = words.filter((w) => /[一-鿿々]/.test(w.label) && w.reading && w.reading !== w.label).map((w) => [w.label, w.reading!] as const);
+  return read.length ? { readings: Object.fromEntries(read) } : {};
+}
+
 export type Exercise =
   | { kind: "intro"; phrase: Phrase }
   // A new kana letter (or a rule: ゛, small ゃ…): the letter, its romaji, a note and example words.
@@ -49,10 +56,12 @@ export type Exercise =
       optionsJa: boolean;
       answer: number;
       correct?: string; // the answer line when it should say more than the option
+      readings?: Readings; // how the words shown on their own are read, for their furigana
+      asksReading?: true; // the question is how to read `mark`: no furigana on it until answered
       note?: string; // a line shown once answered, right or wrong (which reading is on'yomi, which kun'yomi)
     }
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
-  | { kind: "match"; pairs: { ja: string; en: string; code?: string }[] } // code: the syllabus word (none for kana)
+  | { kind: "match"; pairs: { ja: string; en: string; code?: string; reading?: string }[] } // code: the syllabus word (none for kana)
   // With `say`, the sentence is heard, not read: the English shows only once answered.
   | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string }
   // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
@@ -67,7 +76,7 @@ export type Exercise =
   // A picture and a sentence about it: true or not?
   | { kind: "truefalse"; picture: string; statement: string; answer: boolean; correct: string; say: string; mark?: string }
   // Turn cards two at a time to find the pairs (Japanese and its meaning, with the picture when there is one).
-  | { kind: "memory"; pairs: { ja: string; en: string; picture?: string; code?: string }[] }
+  | { kind: "memory"; pairs: { ja: string; en: string; picture?: string; code?: string; reading?: string }[] }
   // Hear a scene without reading it, then answer a question about it; the text shows once answered.
   | { kind: "comprehend"; lines: Line[]; question: string; options: string[]; answer: number }
   // Say a run of words or sentences aloud, one after another; the browser's speech recognition hears each.
@@ -75,7 +84,7 @@ export type Exercise =
   | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   // `prompt` may be a sentence, with `mark` the word to find a picture for.
-  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string }
+  | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string; readings?: Readings }
   // Kappa's homework: a sentence Kappa hands in, sure it is perfect. Kappa's sentence is `parts` with one mistake,
   // `parts[wrong]` (it should be `fix`, "" when it should go). Pick the right sentence: each of `options` is Kappa's
   // sentence with its wrong part put as `piece` (one is `fix`; `asIs` keeps Kappa's own); `answer` is the right one.

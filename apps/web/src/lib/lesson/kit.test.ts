@@ -110,6 +110,7 @@ describe("readingOf with the same kanji's other readings", () => {
       expect([...x.options].sort()).toEqual(["いちにん", "ひとり"]);
       expect(x.options[x.answer]).toBe("ひとり");
       expect(x.mark).toBe("一人");
+      expect(x.asksReading).toBe(true); // no furigana on it until answered
       expect(x.note).toBe("ひとり is a special reading of the whole word. いちにん would be on'yomi, as in 一日 (いちにち).");
     }
   });
@@ -120,5 +121,6 @@ describe("readingOf with the same kanji's other readings", () => {
     if (x?.kind !== "choice") return;
     expect(x.options).not.toContain("いちにん");
     expect(x.note).toBeUndefined();
+    expect(x.asksReading).toBe(true);
   });
 });

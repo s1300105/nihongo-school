@@ -12,7 +12,7 @@ import { MaterialList } from "./review-panel";
 import { ReviewWalk } from "./review-walk";
 
 /**
- * One place for review, in the order a student meets it: lessons 1-3 screen by screen (shown with the lesson's own
+ * One place for review, in the order a student meets it: its lessons screen by screen (shown with the lesson's own
  * parts), the phone call, and Kappa's notebook pages it adds to reviews. Each screen, and each word, grammar point
  * and sentence below, can be marked fine or as a problem (what kind, and a comment). Another seed remakes the
  * questions.
@@ -57,7 +57,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         <>
           <Tile className="space-y-2">
             <p className="text-sm font-bold text-stone-600">
-              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → 2 → 3{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.length}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
             <div className="flex flex-wrap gap-2">
               <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} h-auto px-4 py-2 text-sm`}>

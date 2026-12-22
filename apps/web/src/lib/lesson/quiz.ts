@@ -4,7 +4,7 @@
  */
 import type { GlossEntry } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
-import { type Exercise, rng, shuffle } from "./build";
+import { type Exercise, readingsOf, rng, shuffle } from "./build";
 
 export const QUIZ_LENGTH = 10;
 export const QUIZ_MIN_WORDS = 6;
@@ -62,9 +62,9 @@ export function quizExercises(words: readonly GlossEntry[], seed: number, n = QU
     const answer = choices.indexOf(w);
     const word = `${w.label}${w.reading && w.reading !== w.label ? `（${w.reading}）` : ""}`;
     items.push(w.code);
-    if (turn === 0) exercises.push({ kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say, spoken, options: choices.map((k) => k.meaning), optionsJa: false, answer, correct: `${w.meaning} — ${word}` });
-    else if (turn === 2) exercises.push({ kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}` });
-    else exercises.push({ kind: "choice", label: "Which word means this?", prompt: w.meaning, promptJa: false, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}` });
+    if (turn === 0) exercises.push({ kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say, spoken, options: choices.map((k) => k.meaning), optionsJa: false, answer, correct: `${w.meaning} — ${word}`, ...readingsOf([w]) });
+    else if (turn === 2) exercises.push({ kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}`, ...readingsOf(choices) });
+    else exercises.push({ kind: "choice", label: "Which word means this?", prompt: w.meaning, promptJa: false, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}`, ...readingsOf(choices) });
   }
   return { exercises, items };
 }

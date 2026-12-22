@@ -1,4 +1,5 @@
 import type { CharacterId } from "@/lib/mascot";
+import { lessonName, lessonOrder } from "@/lib/lesson/order";
 
 /** The regions whose towns are built (3D maps and syllabus places), in the journey's order. */
 export const BUILT_RANKS = ["n5", "n4"] as const;
@@ -101,11 +102,13 @@ export function walkingRank(level: string, open: readonly string[]): BuiltRank {
 /** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
 export type LessonStatus = "done" | "current" | "open" | "locked";
 
-/** What a place on the town map holds: its three lessons, with how far along they are. soon: no lesson made for it
+/** What a place on the town map holds: its lessons, with how far along they are. soon: no lesson made for it
  * yet (a place you may visit, with nothing to play). `next` is the lesson to start on arriving: its first not done,
  * else its first. */
 export type StopLesson = {
+  n: number; // the lesson's number (not its place in the order: lib/lesson/order.ts)
   title: string;
+  name: string | null; // what a lesson of practice alone trains
   unit: string;
   status: LessonStatus;
   parts: number;
@@ -119,24 +122,30 @@ export type Stop = {
   next: string | null;
 };
 
-/** A syllabus place with how far the student is: which of its three lessons they have finished. */
-export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; done: number[] };
+/** A syllabus place with how far the student is: which of its lessons they have finished. `practice`: how
+ * many lessons of practice alone it has besides its three (lib/lesson/order.ts). */
+export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; practice?: number; done: number[] };
+
+/** Whether a place is finished: its own three lessons are (lesson 3 comes last; practice added to a place finished
+ * before is there to play, but takes nothing back). */
+const finished = (p: PlaceProgress) => [1, 2, 3].every((n) => p.done.includes(n));
 
 /** The place to play next: the first place (in the rank's order) with lessons made and not all three done. */
 export const currentPlace = (places: PlaceProgress[]) =>
-  [...places].sort((a, b) => a.seq - b.seq).find((p) => p.hasContent && [1, 2, 3].some((n) => !p.done.includes(n))) ?? null;
+  [...places].sort((a, b) => a.seq - b.seq).find((p) => p.hasContent && !finished(p)) ?? null;
 
 /** The furthest town reached: the current place's, or once every place is done, the last town (whose way out is the
  * gate). 1 before anything is played. */
 export function reachedTown(places: PlaceProgress[]): number {
   const now = currentPlace(places);
   if (now) return now.town;
-  const done = places.filter((p) => p.hasContent && [1, 2, 3].every((n) => p.done.includes(n)));
+  const done = places.filter((p) => p.hasContent && finished(p));
   return done.length ? Math.max(...done.map((p) => p.town)) : 1;
 }
 
 /**
- * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, played in order. Places
+ * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, and practice where
+ * there is some, played in order. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
  * `openAll` (an admin) opens every place and lesson that has content.
  */
@@ -144,22 +153,25 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
   return [...places]
     .sort((a, b) => a.number - b.number)
     .map((p) => {
-      const isDone = [1, 2, 3].every((n) => p.done.includes(n));
+      const isDone = finished(p);
+      const order = lessonOrder(p.practice);
+      const firstOpen = order.findIndex((k) => !p.done.includes(k));
       const ahead = !current || p.seq > current.seq;
-      const lessons: StopLesson[] = [1, 2, 3].map((n) => {
+      const lessons: StopLesson[] = order.map((n, i) => {
         const done = p.done.includes(n);
-        const firstOpen = [1, 2, 3].find((k) => !p.done.includes(k));
         const status: LessonStatus = !p.hasContent
           ? "locked"
           : done
             ? "done"
-            : current?.id === p.id && n === firstOpen
+            : current?.id === p.id && i === firstOpen
               ? "current"
-              : opts.openAll || (current?.id === p.id && n < (firstOpen ?? 4))
+              : opts.openAll || isDone
                 ? "open"
                 : "locked";
         return {
-          title: `Lesson ${n}`,
+          n,
+          title: `Lesson ${i + 1}`,
+          name: lessonName(n, p.practice ?? 0),
           unit: p.name,
           status,
           parts: 0,

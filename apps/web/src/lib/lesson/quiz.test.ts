@@ -17,6 +17,8 @@ describe("word quiz", () => {
     const { exercises, items } = quizExercises(words, 3);
     expect(exercises).toHaveLength(10);
     expect(new Set(items).size).toBe(10);
+    // (words of any level: their furigana comes from the dictionary's own reading)
+    for (const x of exercises) if (x.kind === "choice") for (const t of [x.prompt, ...x.options]) if (/^語/.test(t)) expect(x.readings?.[t]).toBe(t.replace("語", "ご"));
     for (const x of exercises) {
       if (x.kind !== "choice") throw new Error("not a choice");
       expect(x.options).toHaveLength(4);

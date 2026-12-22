@@ -5,6 +5,7 @@ import { RankTile } from "@/components/game/rank";
 import { Bar, Tile } from "@/components/game/ui";
 import { ago } from "@/lib/admin";
 import { requireAdmin } from "@/lib/auth";
+import { lessonOrder } from "@/lib/lesson/order";
 import { loadStudent } from "@/lib/server/admin-pages";
 import { AdminRoleForm, LevelForm, ResetForm } from "./forms";
 
@@ -70,7 +71,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
             .filter((t) => t.places.some((p) => p.hasContent))
             .map((t) => {
               const done = t.places.reduce((n, p) => n + p.done.length, 0);
-              const total = t.places.filter((p) => p.hasContent).length * 3;
+              const total = t.places.filter((p) => p.hasContent).reduce((n, p) => n + lessonOrder(p.practice).length, 0);
               return (
                 <div key={`${t.rank}-${t.number}`}>
                   <div className="flex items-center justify-between text-sm font-extrabold">
@@ -86,8 +87,8 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
                     {t.places.map((p) => (
                       <li key={p.id} title={`${p.number}. ${p.name}`} className="rounded-xl bg-stone-50 px-2 py-1.5 text-center">
                         <span className="block text-[11px] font-bold text-stone-400">{p.number}</span>
-                        <span className="flex justify-center gap-0.5">
-                          {[1, 2, 3].map((n) => (
+                        <span className="flex flex-wrap justify-center gap-0.5">
+                          {lessonOrder(p.practice).map((n) => (
                             <span key={n} className={`size-2.5 rounded-full ${!p.hasContent ? "bg-stone-200" : p.done.includes(n) ? "bg-kappa" : "border-2 border-stone-300"}`} />
                           ))}
                         </span>

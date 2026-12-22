@@ -6,6 +6,8 @@
  *
  *   pnpm exec tsx scripts/audit-taught.ts            # summary
  *   pnpm exec tsx scripts/audit-taught.ts --all      # every finding
+ *   pnpm exec tsx scripts/audit-taught.ts --practice # as if every place had its lessons of practice alone (lib/lesson/order.ts)
+ *   pnpm exec tsx scripts/audit-taught.ts --town 2   # one town alone (quicker)
  *   pnpm exec tsx scripts/audit-taught.ts --rank n4  # N4's places (everything of N5 counts as taught)
  *
  * Grammar that is tagged but judged by hand (BY_HAND: a pair of verbs in a sentence is not yet the point) is counted
@@ -13,7 +15,9 @@
  */
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
+import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
+import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { buildPlace } from "@/lib/syllabus/content";
 import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
@@ -21,6 +25,8 @@ const args = process.argv.slice(2);
 const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : "n5";
 if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
 const all = args.includes("--all");
+const everyPractice = args.includes("--practice");
+const TOWN = args.includes("--town") ? Number(args[args.indexOf("--town") + 1]) : null;
 /** Grammar the check tags but that is judged by hand (lib/syllabus/check.ts; grammar-n4.test.ts): 〜ようになる (G111),
  * transitive and intransitive pairs (G128), the resulting state 〜ている (G129). */
 const BY_HAND = new Set(["G111", "G128", "G129"]);
@@ -123,12 +129,18 @@ async function main() {
   const noLessonUse = new Map<string, number>(); // taught by the syllabus, but at a place with no lessons yet
 
   for (const [i, p] of built.entries()) {
+    if (TOWN !== null && p.town !== TOWN) continue;
     const before = new Set([...lower, ...places].filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
-    for (const lesson of [1, 2, 3] as const) {
+    const practice = everyPractice && !p.content.kana?.length ? MAX_PRACTICE : (p.content.practice ?? 0);
+    // (words of earlier places come back too: all wait alike)
+    const waiting = new Map(earlier.flatMap((q) => q.content.words.map((w) => [w.code, 1] as const)));
+    const back = { places: [] as PlaceData[], waiting };
+    for (const lesson of lessonOrder(practice)) {
+      const index = practiceIndex(lesson);
       const taughtAll = new Set(before);
-      for (const w of p.content.words) if (lesson === 3 || w.lesson <= lesson) taughtAll.add(w.code);
-      for (const g of p.content.grammar) if (lesson === 3 || g.lesson <= lesson) taughtAll.add(g.code);
+      for (const w of p.content.words) if (w.lesson <= lesson) taughtAll.add(w.code);
+      for (const g of p.content.grammar) if (g.lesson <= lesson) taughtAll.add(g.code);
       const taught = taughtAll;
       const shown: Seen[] = [];
       for (const meets of [0, 6, 12])
@@ -136,13 +148,16 @@ async function main() {
           for (const firstTime of [true, false]) {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
-            const { exercises } = buildPlaceLesson({ place: p, earlier, before, seen, lesson, firstTime, seed });
+            if (index && (meets || !firstTime)) continue; // (practice does not depend on them)
+            const { exercises } = index
+              ? buildPracticeLesson({ place: p, earlier, before, waiting, index, practice, seed })
+              : buildPlaceLesson({ place: p, earlier, before, seen, lesson: lesson as 1 | 2 | 3, firstTime, seed, back });
             // The first time through, what comes before each new word's card (the review, the words before it and
             // their practice) does not know the lesson's later new words yet, nor (until it is explained, after the
             // new words) the lesson's grammar. A new word's card may show its grammar: its example is written to show
             // it. A replay knows the whole lesson.
-            const later = new Set(lesson === 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
-            const unexplained = new Set(lesson === 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
+            const later = new Set(lesson >= 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            const unexplained = new Set(lesson >= 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
             for (const x of exercises) {
               if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
               if (x.kind === "tip" || x.kind === "match" || x.kind === "memory") unexplained.clear();

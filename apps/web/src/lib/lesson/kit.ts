@@ -97,7 +97,7 @@ export type InSentence = { s: BuiltSentence; mark: string; at: number };
 const SURU = /^(を?)(?=し(?:ま|て|た|な|よ|ち)|する|すれ|でき|され|させ)/;
 
 /** The ways a word can stand in a sentence: as written, its forms in this place's texts, its polite forms. */
-function waysOf(w: BuiltWord): string[] {
+export function waysOf(w: BuiltWord): string[] {
   const label = w.label.replace(/〜/g, "");
   const forms = wordForms(w)
     .map(([, f]) => f)

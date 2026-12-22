@@ -42,7 +42,9 @@ export function SpeedRound({
   const save = useCallback(async () => {
     if (!finish) return;
     setPhase("saving");
-    const out = await finish(asked, right, asked.length, oks);
+    setError(null);
+    // (with no connection the call itself throws)
+    const out = await finish(asked, right, asked.length, oks).catch(() => ({ error: "Could not save. Check your connection." }));
     if ("error" in out) {
       setError(out.error);
       setPhase("done");
@@ -214,9 +216,14 @@ export function SpeedRound({
               {right} right of {asked.length} · best run {best}
             </p>
             {error ? (
-              <button type="button" onClick={() => void save()} className={btn.red}>
-                Try saving again
-              </button>
+              <>
+                <p role="alert" className="font-bold text-rose-600">
+                  {error}
+                </p>
+                <button type="button" onClick={() => void save()} className={btn.red}>
+                  Try saving again
+                </button>
+              </>
             ) : (
               <p className="text-sm font-bold text-stone-400">Saving…</p>
             )}

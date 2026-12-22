@@ -27,6 +27,13 @@ const AO = 0.9;
 
 export type Quality = "high" | "medium" | "low";
 
+/**
+ * The first frames are drawn small (this many of the picture's pixels to one of the page's) until it is known whether
+ * the device can draw at all quickly: they come and go under the map's fade-in, and on a device that draws with its
+ * processor each full one would hold up a press on "Start" for a second or more.
+ */
+const SKETCH = 0.5;
+
 const Grade = {
   uniforms: {
     tDiffuse: { value: null },
@@ -125,6 +132,12 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   composer.addPass(grade);
 
   let quality: Quality = "high";
+  let sketching = false;
+  const size = { w: 1, h: 1 };
+  const resize = () => {
+    composer.setPixelRatio(sketching ? SKETCH : renderer.getPixelRatio());
+    composer.setSize(size.w, size.h); // sizes every pass too
+  };
   let vignette = 0.28;
   let age = 0; // seconds since the map first showed
   const apply = () => {
@@ -134,8 +147,15 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
 
   return {
     setSize(w: number, h: number) {
-      composer.setPixelRatio(renderer.getPixelRatio());
-      composer.setSize(w, h); // sizes every pass too
+      size.w = w;
+      size.h = h;
+      resize();
+    },
+    /** Draws small (see SKETCH), or at full size again. */
+    sketch(on: boolean) {
+      if (on === sketching) return;
+      sketching = on;
+      resize();
     },
     /** The area's grade and glow (from its mood). */
     air(tint: THREE.Vector3, saturation: number, bloomStrength: number) {
@@ -167,9 +187,9 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
      * Makes the scene's shaders before it is first drawn, all at once and off the page's own thread where the browser
      * can, and resolves when they are ready (or after WARM_FOR: then the first frame waits for the rest itself).
      */
-    warm() {
+    warm(at = quality) {
       const was = renderer.getRenderTarget();
-      renderer.setRenderTarget(quality === "low" ? null : composer.readBuffer); // (what is drawn into decides the shader)
+      renderer.setRenderTarget(at === "low" ? null : composer.readBuffer); // (what is drawn into decides the shader)
       const made = renderer.compileAsync(scene, camera);
       renderer.setRenderTarget(was);
       return Promise.race([made, new Promise((done) => setTimeout(done, WARM_FOR))]);
@@ -217,24 +237,61 @@ function saveQuality(q: Quality) {
   }
 }
 
+/** How many frames `startUp` looks at, and what makes each too slow (seconds). */
+const LOOK_AT = 4;
+const TOO_SLOW = 0.1;
+
+/**
+ * Judges the first, small frames: calls back once with whether the device is far too slow for anything but low (every
+ * frame took longer than TOO_SLOW, but for the first two times: getting ready, and the first drawing, which also
+ * carries the textures over).
+ */
+export function startUp(onKnown: (slow: boolean) => void) {
+  let seen = 0;
+  let quick = false;
+  return (dt: number) => {
+    if (seen >= LOOK_AT) return;
+    if (++seen > 2 && dt < TOO_SLOW) quick = true;
+    if (quick || seen === LOOK_AT) {
+      seen = LOOK_AT;
+      onKnown(!quick);
+    }
+  };
+}
+
+/** A slow device is judged by fewer frames: after this many seconds, once there are at least so many. */
+const LONG_ENOUGH = 4;
+const AT_LEAST = 12;
+/** What a frame at low takes at most on a device that was only busy when the map came in (seconds). */
+const QUICK = 0.02;
+
 /**
  * Watches the frame time for the first couple of seconds and steps the quality down if the device is slow:
  * medium drops the ambient occlusion and depth of field, low also the glow and the grade.
  * It starts from the quality the last visit ended with, and only steps down from there: a device that is fast enough
  * at medium may not be at high. The slowest tenth of the frames is left out, so one hitch is not remembered for days.
+ *
+ * `doubted`: the start was only guessed from the first frames (`startUp`), at low. A device quick there was just busy
+ * then: it goes to high after all. Any other is remembered as slow.
  */
-export function adapt(start: Quality, onChange: (q: Quality) => void) {
+export function adapt(start: Quality, onChange: (q: Quality) => void, doubted = false) {
   const times: number[] = [];
+  let total = 0;
   let done = false;
   return (dt: number) => {
     if (done) return;
     times.push(dt);
-    if (times.length < 90) return;
+    total += dt;
+    if (times.length < 90 && (total < LONG_ENOUGH || times.length < AT_LEAST)) return;
     done = true;
-    const kept = times.slice(20).sort((a, b) => a - b).slice(0, 63);
+    const settled = times.slice(Math.floor((times.length * 2) / 9)).sort((a, b) => a - b);
+    const kept = settled.slice(0, Math.ceil(settled.length * 0.9));
     const avg = kept.reduce((a, b) => a + b, 0) / kept.length;
     const measured: Quality = avg > 0.05 ? "low" : avg > 0.026 ? "medium" : "high";
-    if (QUALITIES.indexOf(measured) > QUALITIES.indexOf(start)) {
+    if (doubted) {
+      if (avg > QUICK) saveQuality("low");
+      else onChange("high");
+    } else if (QUALITIES.indexOf(measured) > QUALITIES.indexOf(start)) {
       saveQuality(measured);
       onChange(measured);
     } else if (start === "high") saveQuality("high");

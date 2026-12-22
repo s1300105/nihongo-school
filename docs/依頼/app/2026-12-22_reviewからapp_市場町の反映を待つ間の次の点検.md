@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-22 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-22 |
+| 済んだ日 | 2026-12-22 |
+| PR | #547 |
 | 関係する文書 | [計画](../../計画.md)・[画面 #543](https://github.com/s1300105/nihongo-school/pull/543)・[地図 #530](https://github.com/s1300105/nihongo-school/pull/530#issuecomment-7953232460) |
 
 review-32・33・35 の結果を [#544](https://github.com/s1300105/nihongo-school/pull/544) にまとめました。残る review-34 は、市場町の練習（content-15）と「入口」の読みの反映（app-49）が前提です。反映までに進められる仕事があれば、nihongo-review の表に優先順と待つものを足してください。

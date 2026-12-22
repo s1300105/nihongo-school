@@ -24,7 +24,7 @@ import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
 import { Introduction } from "./introduction";
-import { adapt, createLook, type Quality, savedQuality, skyEnvironment } from "./look";
+import { adapt, createLook, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing } from "./clearing";
 import { buildEffects } from "./effects";
@@ -244,6 +244,7 @@ export function JourneyMap({
         : Math.max(0, stops.length - 1)
     : done;
   const [selected, setSelected] = useState(startAt);
+  const [keyed, setKeyed] = useState(-1); // the place whose marker the keyboard is on
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
   // The place last gone into (remembered on this device) is known before the map is in, so the card to start its next
@@ -302,6 +303,18 @@ export function JourneyMap({
     window.localStorage.setItem(introKey(regionId), "1");
     setIntroducing(false);
   };
+  // Where the keyboard goes when an introduction or a walk is over (what it was on is gone): the lesson to start here.
+  const adrift = useRef(false);
+  useEffect(() => {
+    if (journey || introducing || greeting) {
+      adrift.current = true;
+      return;
+    }
+    if (walking || !adrift.current) return;
+    adrift.current = false;
+    if (document.activeElement !== document.body) return;
+    (canvas.current?.parentElement?.querySelector<HTMLElement>("[data-start]") ?? markerEls.current[selected])?.focus({ preventScroll: true });
+  }, [journey, introducing, greeting, walking, selected]);
   const closeOverview = () => {
     setOverview(false);
     const url = new URL(window.location.href);
@@ -398,7 +411,25 @@ export function JourneyMap({
     finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
     const first = forced ?? savedQuality();
     finish.quality = first;
-    const watch = forced ? () => {} : adapt(first, (q) => (finish.quality = q));
+    const watchFrom = (q: Quality) => adapt(q, (to) => (finish.quality = to));
+    let watch: ((dt: number) => void) | null = forced ? null : watchFrom(first);
+    // The first frames are small ones; what they take tells whether to go on at full size or at low (for this visit:
+    // `watch` then measures low itself, and only a device that is slow there too is remembered as slow).
+    let starting: ((dt: number) => void) | null = null;
+    if (!forced && first !== "low") {
+      finish.sketch(true);
+      starting = startUp((slow) => {
+        starting = null;
+        if (!slow) return finish.sketch(false);
+        // (low has shaders of its own: the small frames go on until they are made, or the page would wait for them)
+        watch = null;
+        void finish.warm("low").then(free).then(() => {
+          finish.quality = "low";
+          finish.sketch(false);
+          watch = adapt("low", () => (watch = watchFrom((finish.quality = first))), true);
+        });
+      });
+    }
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;
@@ -875,6 +906,26 @@ export function JourneyMap({
       const v = p.clone().project(camera);
       return { x: ((v.x + 1) / 2) * size.w, y: ((1 - v.y) / 2) * size.h, behind: v.z > 1 };
     };
+    /**
+     * Puts a marker at its point on the map. One outside the frame waits unseen at the edge nearest to it, and shows
+     * there when the keyboard reaches it: Tab goes through every place, and never to one that cannot be seen (nor
+     * does the browser scroll the frame sideways to a button far outside).
+     */
+    const pin = (el: HTMLElement, q: { x: number; y: number; behind: boolean }) => {
+      const out = q.behind || q.x < -24 || q.x > size.w + 24 || q.y < -24 || q.y > size.h + 24;
+      const focused = document.activeElement === el;
+      let { x, y } = q;
+      if (out || focused) {
+        const mx = el.offsetWidth / 2 + 12;
+        const my = el.offsetHeight / 2 + 12;
+        // (behind the camera the projection is mirrored: its side is the other one)
+        x = THREE.MathUtils.clamp(q.behind ? (q.x < size.w / 2 ? size.w : 0) : q.x, mx, Math.max(mx, size.w - mx));
+        y = THREE.MathUtils.clamp(q.behind ? size.h / 2 : q.y, my, Math.max(my, size.h - my));
+      }
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      el.style.opacity = out && !focused ? "0" : "";
+      el.style.pointerEvents = out && !focused ? "none" : "";
+    };
 
     const lookDir = new THREE.Vector3();
     /** Takes on the air of the area at `at`, gradually. */
@@ -949,7 +1000,10 @@ export function JourneyMap({
         });
       }
       renderer.info.reset();
-      if (ready3d && finish.settle(dt)) watch(dt); // (timed once everything is drawn)
+      if (ready3d && !held()) {
+        if (starting) starting(dt);
+        else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
+      }
 
       // Fading through white, between the map and the journey.
       if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
@@ -1182,8 +1236,8 @@ export function JourneyMap({
         // The place the kappa stands on is under its feet: its marker floats over the kappa's head instead.
         const under = Math.abs(region.places[i].t - u) < 0.006;
         const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 0.9, 0)) : p);
-        el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
-        el.style.visibility = q.behind ? "hidden" : "visible";
+        pin(el, q);
+        el.style.visibility = "visible";
       });
       const hint = nextHint.current;
       if (hint) {
@@ -1204,9 +1258,8 @@ export function JourneyMap({
         }
       }
       if (exitEl.current && exitAt) {
-        const q = screen(exitAt);
-        exitEl.current.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
-        exitEl.current.style.visibility = q.behind || Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
+        pin(exitEl.current, screen(exitAt));
+        exitEl.current.style.visibility = Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
       }
       townAt.forEach((p, i) => {
         const el = townEls.current[i];
@@ -1306,7 +1359,7 @@ export function JourneyMap({
       >
         <div ref={canvas} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "" : "opacity-0"}`} aria-label="Journey map" role="img" />
 
-        <div className={journey ? "hidden" : ""}>
+        <div className={journey ? "hidden" : ""} inert={introducing || greeting || playingMovie}>
         {region?.towns.map((t, i) => {
           const first = region.places.findIndex((p) => p.town === t.id);
           const state = stateOf(first);
@@ -1346,6 +1399,8 @@ export function JourneyMap({
               ref={(el) => void (markerEls.current[i] = el)}
               type="button"
               onClick={() => choose(i)}
+              onFocus={(e) => setKeyed(e.currentTarget.matches(":focus-visible") ? i : -1)}
+              onBlur={() => setKeyed(-1)}
               aria-label={`${stops?.[i]?.name ?? p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
               className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] shadow-md transition-[width,height] ${
@@ -1383,6 +1438,14 @@ export function JourneyMap({
             </button>
           );
         })}
+
+        {/* The place reached with Tab, by name: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
+        {region && keyed >= 0 ? (
+          <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
+            {stops?.[keyed]?.name ?? region.places[keyed].name}
+            {stateOf(keyed) === "locked" ? " (locked)" : ""}
+          </span>
+        ) : null}
 
         {region?.exit ? (
           <button
@@ -1684,6 +1747,7 @@ function StartCard({ stop }: { stop: Stop }) {
   return (
     <Link
       href={stop.next!}
+      data-start
       className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
     >
       <div className="min-w-0 flex-1">
@@ -1716,7 +1780,7 @@ function StopDetail({ stop }: { stop?: Stop }) {
   if (!stop || stop.state === "soon") return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
   return (
     <div className="mt-2 space-y-3">
-      <ul className="grid gap-2">
+      <ul className="grid grid-cols-1 gap-2">
         {stop.lessons.map((x, i) => (
           <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
             <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-xp/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>

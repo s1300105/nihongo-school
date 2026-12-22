@@ -144,7 +144,9 @@ function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promi
 
   const save = async () => {
     setSaving(true);
-    const out = await finish(said.filter((s) => s.ok).length, turns.length);
+    setError(null);
+    // (with no connection the call itself throws)
+    const out = await finish(said.filter((s) => s.ok).length, turns.length).catch(() => ({ error: "Could not save. Check your connection." }));
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);
@@ -868,9 +870,14 @@ function Ended({
             <p role="alert" className="rounded-2xl bg-white px-4 py-2 font-bold text-rose-600 shadow-[0_8px_24px_-10px_rgba(120,80,40,0.5)]">
               {error}
             </p>
-            <Link href={exitHref} className={`${btn.green} w-full`}>
-              Back
-            </Link>
+            <div className="flex gap-3">
+              <Link href={exitHref} className={btn.white}>
+                Leave
+              </Link>
+              <button type="button" onClick={onFinish} className={`${btn.green} flex-1`}>
+                Try again
+              </button>
+            </div>
           </div>
         ) : (
           <button type="button" onClick={onFinish} disabled={saving} className={`${btn.green} w-full`}>

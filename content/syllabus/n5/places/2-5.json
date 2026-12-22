@@ -92,7 +92,7 @@
   ],
   "translate": [
     ["I love curry.", "カレーが[好き]です。", "大好き", "嫌い", "The teacher wrote “love”, so it is 大好き; 好き is only “like”."],
-    ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "とり肉", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
+    ["Beef is expensive.", "[豚肉]は高いです。", "牛肉", "野菜", "The teacher wrote “beef”, so it is 牛肉; 豚肉 is pork."],
     ["Do you like fish?", "魚は好き[です]。", "ですか", "じゃないです", "pair: ですか / です"],
     ["Tanuki likes fish.", "[私]は魚が好きです。", "たぬきさん", "あなた", "The teacher wrote “Tanuki”, so it is たぬきさん; 私 is “I”."]
   ],

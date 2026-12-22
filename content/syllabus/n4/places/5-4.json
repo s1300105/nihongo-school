@@ -6,7 +6,9 @@
     "生活": ["life; daily life", "島の生活は静かです。", "Life on the island is quiet."],
     "運動": ["exercise", "毎朝、運動します。", "I exercise every morning."],
     "合う": ["to suit; to match; to fit", "この服は私に合います。", "These clothes suit me."],
-    "簡単": ["easy; simple", "この仕事は簡単です。", "This job is easy."]
+    "簡単": ["easy; simple", "この仕事は簡単です。", "This job is easy."],
+    "試験": ["exam", "明日は試験です。", "There's an exam tomorrow."],
+    "予習": ["preparing lessons (before class)", "予習をしました。", "I prepared for class."]
   },
   "grammar": {
     "G108": {
@@ -47,7 +49,13 @@
     ["暑い日は、水を飲みながら運動します。", "On hot days, I exercise while drinking water."],
     ["田舎の生活が好きです。", "I like country life."],
     ["その色はかっぱさんに合いますね。", "That color suits Kappa."],
-    ["この料理は簡単です。", "This dish is easy."]
+    ["この料理は簡単です。", "This dish is easy."],
+    ["明日は試験です。", "There's an exam tomorrow."],
+    ["予習をしました。", "I prepared for class."],
+    ["試験の前に勉強します。", "I study before the exam."],
+    ["試験は難しかったです。", "The exam was hard."],
+    ["明日の予習をします。", "I'll prepare for tomorrow's lesson."],
+    ["予習は大事です。", "Preparing for lessons is important."]
   ],
   "dialogue": [
     ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's tangerines grow. In the daytime everyone works here."],

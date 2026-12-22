@@ -7,8 +7,6 @@
     "翻訳": ["translation", "この小説は英語に翻訳されました。", "This novel was translated into English."],
     "リポート": ["report (paper)", "旅行のリポートを書きました。", "I wrote a report on the trip."],
     "テキスト": ["textbook", "日本語のテキストを読みます。", "I read a Japanese textbook."],
-    "文法": ["grammar", "文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
-    "発音": ["pronunciation", "発音が上手ですね。", "Your pronunciation is good."],
     "文学": ["literature", "獏さんは、文学が好きです。", "Baku likes literature."],
     "講義": ["lecture", "大学で文学の講義を聞きました。", "I attended a literature lecture at university."]
   },
@@ -37,8 +35,6 @@
     ["リポートは来週までです。", "The report is due by next week."],
     ["日本語のテキストを読みます。", "I read a Japanese textbook."],
     ["テキストの文法を勉強します。", "I study the grammar in the textbook."],
-    ["文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
-    ["発音が上手ですね。", "Your pronunciation is good."],
     ["発音を練習することは大切です。", "Practicing pronunciation is important."],
     ["獏さんは、文学が好きです。", "Baku likes literature."],
     ["大学で文学の講義を聞きました。", "I attended a literature lecture at university."],

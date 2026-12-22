@@ -6,7 +6,9 @@
     "折る": ["to break (a stick); to fold", "紙を折りました。", "I folded the paper."],
     "変わる": ["to change", "町が変わりました。", "The town has changed."],
     "変える": ["to change (something)", "部屋の色を変えました。", "I changed the color of the room."],
-    "残る": ["to remain; to be left", "ご飯が少し残りました。", "A little rice was left."]
+    "残る": ["to remain; to be left", "ご飯が少し残りました。", "A little rice was left."],
+    "祖父": ["(my) grandfather", "祖父は医者でした。", "My grandfather was a doctor."],
+    "祖母": ["(my) grandmother", "祖母は料理が上手です。", "My grandmother is good at cooking."]
   },
   "grammar": {
     "G129": {
@@ -47,7 +49,12 @@
     ["服に砂が付いています。", "There's sand on your clothes."],
     ["かばんの色を変えました。", "I changed the color of my bag."],
     ["お茶が少し残っています。", "There's a little tea left."],
-    ["町の名前が変わりました。", "The town's name changed."]
+    ["町の名前が変わりました。", "The town's name changed."],
+    ["祖父は医者でした。", "My grandfather was a doctor."],
+    ["祖母は料理が上手です。", "My grandmother is good at cooking."],
+    ["祖父は毎朝散歩します。", "My grandfather takes a walk every morning."],
+    ["祖父と祖母は海の近くに住んでいます。", "My grandparents live near the sea."],
+    ["祖母はいつも元気です。", "My grandmother is always well."]
   ],
   "dialogue": [
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],

@@ -91,6 +91,7 @@ know: 暖房 冷房
 grammar: G126
 -- 5 | The veranda | 縁側で話す | Say how something is after a change
 use: 付く 落ちる 折れる 折る 変わる 変える 残る
+know: 祖父 祖母
 grammar: G129
 -- 6 | The garden | 打ち水をする庭 | Say what you do when something happens
 use: 冷える 湯 沸かす 沸く 空く 植える 育てる 止める 始める
@@ -98,7 +99,7 @@ know: 水道 ガス
 grammar: G107
 -- 7 | The family room | 家族の写真の部屋 | Say what happened while something else went on
 use: 昔 親 子 あかちゃん 生きる 亡くなる 写す
-know: 祖父 祖母 夫 妻 息子 娘 家内
+know: 夫 妻 息子 娘 家内
 grammar: G109
 -- 8 | The mosquito net | 蚊帳の部屋で決める | Say what you decided
 use: 決める 決まる 相談 将来 計画 予定 やめる 続ける 続く
@@ -161,6 +162,7 @@ know: 駐車場 ビル エスカレーター
 grammar: G152
 -- 4 | The tangerine terraces | 段々畑のみかん | Do two things at once
 use: ぶどう 日 昼間 生活 運動 合う 簡単
+know: 試験 予習
 grammar: G108
 -- 5 | The crossroads | 島の辻で道を聞く | Explain how to do something and how to get there
 use: 案内 場所 線 表 裏 二階建て 屋上 泳ぎ方
@@ -168,7 +170,7 @@ know: 地理 市 市民 人口
 grammar: G153
 -- 6 | The island school | 島の小学校 | Say what you have come to be able to do
 use: 小学校 中学校 高校 高校生 大学生 先輩 字 漫画
-know: 校長 講堂 試験 予習 復習 教育
+know: 校長 講堂 復習 教育
 grammar: G114
 -- 7 | The island shop | 島の店 | Say what you can do with ことができる
 use: 売り場 ねだん 払う おつり 倍 足す 億
@@ -256,6 +258,7 @@ grammar: G172
 == 8 | n4-dream | Dream Pass | 獏の峠 | 獏 | 思い出、経験、後悔、旅のまとめ
 -- 1 | The pass teahouse | 峠の茶屋で獏に会う | Suggest what someone could do
 use: 夢 眠る 寝坊 おかしい
+know: 文法 発音
 grammar: G135 G175
 -- 2 | The signpost | 石の道しるべ | Say what should be so
 use: 以上 以外 こう そんな あんな ああ 湖
@@ -271,7 +274,7 @@ know: パソコン コンピュータ ソフト 課長 部長
 grammar: G137
 -- 5 | The diary | 旅の日記 | Talk about doing things as a noun
 use: 日記 小説 辞典 引き出す
-know: 翻訳 リポート テキスト 文法 発音 文学 講義
+know: 翻訳 リポート テキスト 文学 講義
 grammar: G157
 -- 6 | The evening bell | 夕暮れの鐘で、ふるさとの暮らしを話す | Say how often you do things at home
 use: 通う 昼休み 開く 郊外

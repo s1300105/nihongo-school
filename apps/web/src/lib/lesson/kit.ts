@@ -6,6 +6,7 @@
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
 import { wordForms } from "@/lib/glossary";
 import { shuffle, type Exercise } from "./build";
+import { couldSay, sameSort } from "./sense";
 import { plain } from "./tiles";
 
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
@@ -235,11 +236,12 @@ export function makeKit(ctx: KitContext) {
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
       .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
-      .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f));
+      .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
     const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
-    // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です)
-    if (sameKindOnly) return shuffle(sameKind, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
+    // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です. A category can hold different sorts:
+    // 丸い石 and 丸い森)
+    if (sameKindOnly) return shuffle(sameKind.filter((x) => sameSort(w.label, x.k.label)), rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
     return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);
@@ -289,10 +291,15 @@ export function makeKit(ctx: KitContext) {
     // content has. Too few, and the caller asks the meaning instead.
     return (w.pos === "verb" ? all.filter((x) => sentenceSet.has(x)) : all).slice(0, 3);
   };
-  /** Hear the sentence; pick it among the same sentence with other words in the word's place. */
+  /** Hear the sentence; pick it among the same sentence with other words in the word's place — or, when too few of
+   * those make sense, other sentences with the same word, so that hearing the word is not enough. */
   const hear = (w: BuiltWord): Exercise => {
     const c = inSentence(w);
-    const others = c ? otherSentences(w, c) : [];
+    let others = c ? otherSentences(w, c) : [];
+    if (c && others.length < 2 && !gated) {
+      const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && plain(x.ja) !== plain(c.s.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
+      others = [...others, ...shuffle([...new Set(same.map((x) => x.ja))], rand)].slice(0, 3);
+    }
     if (!c || others.length < 2) return meaningOf(w);
     const all = shuffle([c.s.ja, ...others], rand);
     return { kind: "listen", say: c.s.ja, options: all, answer: all.indexOf(c.s.ja), meaning: c.s.en };
@@ -381,12 +388,13 @@ export function makeKit(ctx: KitContext) {
     const before = s.ja.slice(0, spot.at);
     const after = s.ja.slice(spot.at + spot.tile.length);
     const own = new Set(s.tiles);
-    const meant = ctx.wordByCode.get(labels.get(spot.tile) ?? "")?.meaning ?? "";
+    const asked = ctx.wordByCode.get(labels.get(spot.tile) ?? "");
+    const meant = asked?.meaning ?? "";
     const pool =
       want === "particle"
         ? [...ctx.particles].filter((x) => !(swaps[spot.tile] ?? []).includes(x) && !(swaps[x] ?? []).includes(spot.tile))
         : knownNow()
-            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && !overlaps(k.meaning, meant))
+            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && !overlaps(k.meaning, meant) && (!asked || couldSay(asked, k, before, k.label, after)))
             .map((k) => k.label)
             .filter((x) => !own.has(x));
     const others = shuffle([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], rand).slice(0, 3);

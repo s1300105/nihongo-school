@@ -24,9 +24,7 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | review → app | [デモでN5からN4に進むと「Nothing to review yet」が出て記憶の復習を始められない](app/2026-12-22_reviewからapp_デモの復習で進級後の問い合わせが通らない.md) | 出した | — |
-| 2026-12-22 | review → app | [聞き取りの誤答で時を表す語と時制、人と「あります」が合わない](app/2026-12-22_reviewからapp_聞き取りの昨日と来ますや大学生とあります.md) | 出した | — |
-| 2026-12-22 | review → app | [語の穴埋めに「花を壊れました」「階段を寝ます」が残る](app/2026-12-22_reviewからapp_語の穴埋めで花を壊れましたや階段を寝ます.md) | 出した | — |
+| 2026-12-22 | content → review | [1 回のレッスンの語を減らすための語の移し替え（PR #469）を点検してほしい](review/2026-12-22_contentからreview_PR469のレッスンの語の移し替えの点検.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → content | [「届ける」の語彙表の意味を、教材で教える to deliver にそろえてほしい](content/2026-12-22_reviewからcontent_N4語彙表の届けるの意味.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -40,6 +38,8 @@
 | 2026-12-22 | review → content | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | review → content | [N4のゲストにひとこと返すShort 8本の台本を点検してほしい](content/2026-12-22_reviewからcontent_N4の町でひとことの台本の点検.md) | 済み | 2026-12-22 | 2026-12-22 | なし（[[#377](https://github.com/s1300105/nihongo-school/pull/377) のコメント](https://github.com/s1300105/nihongo-school[#377](https://github.com/s1300105/nihongo-school/pull/377)#issuecomment-7918116258)） |
 | 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [語の穴埋めに「花を壊れました」「階段を寝ます」が残る](app/2026-12-22_reviewからapp_語の穴埋めで花を壊れましたや階段を寝ます.md) | 済み | 2026-12-22 | 2026-12-22 | [#468](https://github.com/s1300105/nihongo-school/pull/468) |
+| 2026-12-22 | review → app | [聞き取りの誤答で時を表す語と時制、人と「あります」が合わない](app/2026-12-22_reviewからapp_聞き取りの昨日と来ますや大学生とあります.md) | 済み | 2026-12-22 | 2026-12-22 | [#468](https://github.com/s1300105/nihongo-school/pull/468) |
 | 2026-12-22 | review → app | [N4級別クイズで「届ける」の正解が to reach になり、教材と食い違う](app/2026-12-22_reviewからapp_級別クイズの届けるの英訳.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [review-15〜17 のあとに進める点検を計画に足してほしい](app/2026-12-22_reviewからapp_磨き込みの点検後の計画を足してほしい.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |
 | 2026-12-22 | review → app | [町1で正解が1つしか表示されない問題と、同じ形式が続く長い回を見直してほしい](app/2026-12-22_reviewからapp_町1の1択と同じ形が続く練習.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |
@@ -48,6 +48,7 @@
 | 2026-12-22 | review → app | [単語クイズで意味が同じ正答候補や、同じ表記の選択肢が並ぶ](app/2026-12-22_reviewからapp_単語クイズのthatにそれとあれが同時に出る.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [小さい画面での聞き取りと、レベル確認から最初の学習までの迷いやすい所](app/2026-12-22_reviewからapp_初回の4択とレベル確認の次の行き先.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |
 | 2026-12-22 | review → app | [並べ替えの「空いて」「開きます」「開きました」「一日」を文に合わせて読んでほしい](app/2026-12-22_reviewからapp_並べ替えの札の読みを文に合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#412](https://github.com/s1300105/nihongo-school/pull/412) |
+| 2026-12-22 | review → app | [デモでN5からN4に進むと「Nothing to review yet」が出て記憶の復習を始められない](app/2026-12-22_reviewからapp_デモの復習で進級後の問い合わせが通らない.md) | 済み | 2026-12-22 | 2026-12-22 | [#468](https://github.com/s1300105/nihongo-school/pull/468) |
 | 2026-12-22 | review → app | [N5の最初のレッスンで、省いた練習の回数と同じ2択の繰り返しを直してほしい](app/2026-12-22_reviewからapp_N5初回で省いた練習の回数と重複.md) | 済み | 2026-12-22 | 2026-12-22 | [#446](https://github.com/s1300105/nihongo-school/pull/446) |
 | 2026-12-22 | review → app | [N5 の「町」の追加25文を、読みの指定後に再録してほしい](app/2026-12-22_reviewからapp_N5の町の追加25文の再録.md) | 済み | 2026-12-22 | 2026-12-22 | [#457](https://github.com/s1300105/nihongo-school/pull/457) |
 | 2026-12-22 | review → app | [【優先】N4 通常レッスンで N5 の既習項目が抜け、全8町で文の練習候補が空になる](app/2026-12-22_reviewからapp_N4通常レッスンの練習文が全町で消える.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |

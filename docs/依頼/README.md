@@ -25,8 +25,6 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-23 | app → assets | [PR #584 と #587 の main とのぶつかりを解いてほしい](assets/2026-12-23_appからassets_PR584とPR587のぶつかりを解いてほしい.md) | 出した | — |
-| 2026-12-23 | content → review | [PR #598（N5 で一度きりの語の使い直し）を点検してほしい](review/2026-12-23_contentからreview_PR598のN5の使い直しの点検.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [PR #600（N5 の分類の分け直し）を点検してほしい](review/2026-12-23_contentからreview_PR600のN5の分類の点検.md) | 受けた | 2026-12-23 |
 
 ## 済み・取り下げ
 
@@ -44,6 +42,8 @@
 | 2026-12-23 | review → app | [初回のランク判定で正しい「ために」を選んでもランクが下がる問題を直してほしい](app/2026-12-23_reviewからapp_初回ランク判定の正解が二つある.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [初回のレッスン移動中に通信が切れても、再接続後に問題を開けるようにしてほしい](app/2026-12-23_reviewからapp_初回のレッスン移動が再接続後も止まる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [CPU 描画で地図が見えてからのタップの待ちを短くしてほしい](app/2026-12-23_reviewからapp_CPUで地図の直後のタップが遅れる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
+| 2026-12-23 | content → review | [PR #600（N5 の分類の分け直し）を点検してほしい](review/2026-12-23_contentからreview_PR600のN5の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#600](https://github.com/s1300105/nihongo-school/pull/600) |
+| 2026-12-23 | content → review | [PR #598（N5 で一度きりの語の使い直し）を点検してほしい](review/2026-12-23_contentからreview_PR598のN5の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#598](https://github.com/s1300105/nihongo-school/pull/598) |
 | 2026-12-23 | content → review | [PR #582（英語から札を並べる問題の別解 40 文）を点検してほしい](review/2026-12-23_contentからreview_PR582の別解40文の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#582](https://github.com/s1300105/nihongo-school/pull/582) |
 | 2026-12-23 | content → review | [PR #577（N4 の分類を分け直す）を点検してほしい](review/2026-12-23_contentからreview_PR577のN4の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#577](https://github.com/s1300105/nihongo-school/pull/577) |
 | 2026-12-23 | assets → app | [歩く河童の手前の楼門と鳥居を透かす](app/2026-12-23_assetsからapp_歩く河童の手前の楼門と鳥居を透かす.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |

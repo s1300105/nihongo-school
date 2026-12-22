@@ -7,7 +7,7 @@ import { Furigana } from "@/components/furigana";
 import { MascotSays } from "@/components/mascot";
 import type { YokaiId } from "@/lib/mascot";
 import { GrammarDetail } from "@/components/grammar-card";
-import { Glossed } from "@/components/word-card";
+import { Glossed, usePictureAlt } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
 import { optionColumns } from "@/lib/lesson/columns";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
@@ -268,6 +268,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
 
 export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "choice" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
+  const shows = usePictureAlt(x.picture);
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer], given: picked ?? undefined });
   }, [picked, x, onAnswer]);
@@ -288,7 +289,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
           {x.say ? <SpeakButton text={x.say} voice={x.voice} spoken={x.spoken} /> : null}
           {x.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
-            <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
+            <img src={x.picture} alt={shows} width={112} height={112} className="size-24 object-contain" />
           ) : null}
           {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} asked={x.asksReading && !checked} reading={x.readings?.[x.prompt]} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
@@ -880,6 +881,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 
 /** A picture and a sentence: true or not? */
 export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "truefalse" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const shows = usePictureAlt(x.picture);
   const [picked, setPicked] = useState<boolean | null>(null);
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct });
@@ -902,7 +904,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
       <Title>True or false?</Title>
       <div className={`flex flex-col items-center gap-4 rounded-3xl p-6 ${CARD}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- small static picture */}
-        <img src={x.picture} alt="" width={160} height={160} className="size-32 object-contain sm:size-40" />
+        <img src={x.picture} alt={shows} width={160} height={160} className="size-32 object-contain sm:size-40" />
         <div className="flex items-center gap-3">
           <SpeakButton text={x.say} />
           <Glossed text={x.statement} mark={x.mark} className="jp text-2xl" />

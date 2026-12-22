@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Volume2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
@@ -27,6 +27,11 @@ export function TenguScene({
   const [at, setAt] = useState(0);
   const done = at >= lines.length - 1;
   const line = lines[Math.min(at, lines.length - 1)];
+  // On the last line the Next button goes away: focus moves to the line, with what comes next right after it.
+  const said = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (at > 0 && done) said.current?.focus({ preventScroll: true });
+  }, [at, done]);
   useEffect(() => {
     const t = setTimeout(() => speak(line[0], false, "keita"), at === 0 ? 700 : 150);
     return () => {
@@ -50,7 +55,16 @@ export function TenguScene({
         <div className="[@media(max-height:44rem)]:-mt-12 [@media(max-height:44rem)]:origin-bottom [@media(max-height:44rem)]:scale-75">
           <Mascot character="tengu" action={action} once={action !== "idle"} size={200} />
         </div>
+        {/* (told here while Next keeps the focus; the last line is told by the focus) */}
+        <span className="sr-only" aria-live="polite">
+          {at > 0 && !done ? (
+            <>
+              <span lang="ja">{line[0]}</span> {line[1]}
+            </>
+          ) : null}
+        </span>
         <button
+          ref={said}
           type="button"
           onClick={() => speak(line[0], false, "keita")}
           className="w-full rounded-3xl bg-white px-5 py-4 text-left shadow-[0_12px_32px_-14px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]"

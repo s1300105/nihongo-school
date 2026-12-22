@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { adapt, type Quality, savedQuality } from "./look";
+import { adapt, type Quality, savedQuality, startUp } from "./look";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -47,6 +47,25 @@ describe("the map's quality", () => {
     expect(visit((i) => (i === 50 ? 1.5 : 0.016))).toBe("high");
   });
 
+  it("judges a very slow device by fewer frames", () => {
+    let quality: Quality = "high";
+    const watch = adapt("high", (q) => (quality = q));
+    for (let i = 0; i < 16; i++) watch(0.25);
+    expect(quality).toBe("low");
+    expect(savedQuality()).toBe("low");
+  });
+
+  it("remembers a guess of slow only once low is slow too", () => {
+    let quality: Quality = "low";
+    const slow = adapt("low", (q) => (quality = q), true);
+    for (let i = 0; i < 90; i++) slow(0.03);
+    expect([quality, savedQuality()]).toEqual(["low", "low"]);
+    window.localStorage.removeItem("map-quality");
+    const busy = adapt("low", (q) => (quality = q), true);
+    for (let i = 0; i < 90; i++) busy(0.016);
+    expect([quality, savedQuality()]).toEqual(["high", "high"]);
+  });
+
   it("works when storage is blocked", () => {
     vi.stubGlobal("window", {
       get localStorage(): Storage {
@@ -55,5 +74,23 @@ describe("the map's quality", () => {
     });
     expect(visit(() => 0.08)).toBe("low");
     expect(savedQuality()).toBe("high");
+  });
+});
+
+describe("the first frames", () => {
+  const judge = (times: number[]) => {
+    const said: boolean[] = [];
+    const first = startUp((slow) => said.push(slow));
+    times.forEach(first);
+    return said;
+  };
+
+  it("finds a device that draws far too slowly", () => {
+    expect(judge([0.02, 0.9, 0.25, 0.3, 0.3, 0.3])).toEqual([true]);
+  });
+
+  it("is not misled by getting ready, the first drawing or one hitch", () => {
+    expect(judge([1.2, 0.8, 0.016, 0.3, 0.3])).toEqual([false]);
+    expect(judge([1.2, 0.8, 0.3, 0.016, 0.3])).toEqual([false]);
   });
 });

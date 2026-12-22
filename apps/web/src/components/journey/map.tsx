@@ -24,7 +24,7 @@ import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
 import { Introduction } from "./introduction";
-import { adapt, createLook, type Quality, savedQuality, skyEnvironment } from "./look";
+import { adapt, createLook, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing } from "./clearing";
 import { buildEffects } from "./effects";
@@ -411,7 +411,25 @@ export function JourneyMap({
     finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
     const first = forced ?? savedQuality();
     finish.quality = first;
-    const watch = forced ? () => {} : adapt(first, (q) => (finish.quality = q));
+    const watchFrom = (q: Quality) => adapt(q, (to) => (finish.quality = to));
+    let watch: ((dt: number) => void) | null = forced ? null : watchFrom(first);
+    // The first frames are small ones; what they take tells whether to go on at full size or at low (for this visit:
+    // `watch` then measures low itself, and only a device that is slow there too is remembered as slow).
+    let starting: ((dt: number) => void) | null = null;
+    if (!forced && first !== "low") {
+      finish.sketch(true);
+      starting = startUp((slow) => {
+        starting = null;
+        if (!slow) return finish.sketch(false);
+        // (low has shaders of its own: the small frames go on until they are made, or the page would wait for them)
+        watch = null;
+        void finish.warm("low").then(free).then(() => {
+          finish.quality = "low";
+          finish.sketch(false);
+          watch = adapt("low", () => (watch = watchFrom((finish.quality = first))), true);
+        });
+      });
+    }
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;
@@ -982,7 +1000,10 @@ export function JourneyMap({
         });
       }
       renderer.info.reset();
-      if (ready3d && finish.settle(dt)) watch(dt); // (timed once everything is drawn)
+      if (ready3d && !held()) {
+        if (starting) starting(dt);
+        else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
+      }
 
       // Fading through white, between the map and the journey.
       if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {

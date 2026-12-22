@@ -5,20 +5,28 @@
 # CI green on the current head, and no file deleted or changed outside docs/依頼/ and docs/計画.md.
 # Two requests at once conflict in the generated lists (docs/依頼/README.md …). That must not leave a request waiting:
 # main is merged into the branch and the lists are written again (tools/requests/merge-main.sh), then it is merged.
+# GitHub runs no CI on a PR that already conflicts with main when it is opened, so no finished CI ever calls the job
+# "merge" for it: after every change of main, and every half hour, such PRs are looked for, checked here and merged.
 name: Auto-merge request PRs
 
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
 
 permissions:
   contents: write
   pull-requests: write
+  checks: read
 
 jobs:
   merge:
     if: >-
+      github.event_name == 'workflow_run' &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository
@@ -39,36 +47,28 @@ jobs:
           set -euo pipefail
           pr=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$BRANCH" --jq '.[0].number // empty')
           if [ -z "$pr" ]; then echo "No open PR for $BRANCH"; exit 0; fi
-          info=$(gh api "repos/$REPO/pulls/$pr" --jq '[.head.sha, .user.login, (.draft|tostring), .head.repo.full_name] | @tsv')
-          IFS=$'\t' read -r head author draft head_repo <<<"$info"
-          if [ "$head" != "$SHA" ]; then echo "PR #$pr moved on to $head; CI for that commit decides"; exit 0; fi
-          if [ "$author" != "$OWNER" ] || [ "$draft" = "true" ] || [ "$head_repo" != "$REPO" ]; then
-            echo "PR #$pr is not eligible (author=$author draft=$draft repo=$head_repo)"; exit 0
-          fi
-          bad=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" \
-            --jq 'def ok: startswith("docs/依頼/") or . == "docs/計画.md";
-                  .[] | select((.filename | ok | not) or .status == "removed"
-                               or ((.previous_filename // "docs/計画.md") | ok | not)) | .filename')
-          count=$(gh api "repos/$REPO/pulls/$pr" --jq '.changed_files')
-          if [ -n "$bad" ] || [ "$count" -gt 100 ]; then
-            echo "PR #$pr changes more than requests and the plan; nihongo-app merges it:"; echo "$bad"; exit 0
-          fi
-          # GitHub works out whether a PR conflicts a moment after main moves.
-          for _ in 1 2 3 4 5 6; do
-            mergeable=$(gh api "repos/$REPO/pulls/$pr" --jq '.mergeable | tostring')
-            [ "$mergeable" = null ] || break
-            sleep 5
+          tools/requests/automerge.sh "$pr" "$SHA"
+
+  conflicted:
+    if: github.event_name != 'workflow_run'
+    # (one at a time: two would write the lists again over each other)
+    concurrency: requests-automerge-conflicted
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge the request PRs that conflicted before CI could run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          cp tools/requests/automerge.sh "$RUNNER_TEMP/automerge.sh"
+          failed=0
+          for pr in $(gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" --jq '.[].number'); do
+            bash "$RUNNER_TEMP/automerge.sh" "$pr" || { echo "::warning::PR #$pr could not be merged"; failed=1; git merge --abort 2>/dev/null || true; }
           done
-          if [ "$mergeable" = false ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git checkout -B request-pr "$SHA"
-            # (from main: a request branch may be older than the script)
-            git show origin/main:tools/requests/merge-main.sh > "$RUNNER_TEMP/merge-main.sh"
-            bash "$RUNNER_TEMP/merge-main.sh" origin/main
-            git push origin "HEAD:refs/heads/$BRANCH"
-            SHA=$(git rev-parse HEAD)
-            sleep 10
-          fi
-          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA"
-          echo "Merged request/plan PR #$pr"
+          exit $failed

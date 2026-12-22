@@ -13,7 +13,7 @@ export const QUESTIONS: Question[] = [
   { band: 2, q: "How do you read 予約?", options: ["よてい", "よやく", "よやき", "やくそく"], answer: 1 },
   { band: 2, q: "日本へ 行った ＿＿ が ありますか。", options: ["もの", "こと", "ところ", "とき"], answer: 1 },
   { band: 3, q: "電車が遅れた＿＿、会議に間に合わなかった。", options: ["せいで", "おかげで", "くせに", "うちに"], answer: 0 },
-  { band: 3, q: "この店は、週末＿＿とても混んでいる。", options: ["にかけて", "になると", "によって", "について"], answer: 1 },
+  { band: 3, q: "この店は、週末＿＿とても混んでいる。（This shop gets very busy every weekend.）", options: ["にかけて", "になると", "によって", "について"], answer: 1 },
   { band: 3, q: "Most natural: “I'm thinking of changing jobs.”", options: ["仕事を変えると思います。", "仕事を変えようと思っています。", "仕事を変えたと思います。", "仕事を変えるつもりでした。"], answer: 1 },
   { band: 3, q: "How do you read 経験?", options: ["けいけん", "けんけい", "けいかく", "しけん"], answer: 0 },
   { band: 3, q: "先生に資料を＿＿。（humble: I received）", options: ["くれました", "いただきました", "さしあげました", "もらわれました"], answer: 1 },

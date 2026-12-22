@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildPlace, expandReason, meaningClashes, sameEnglish } from "./content";
+import { buildPlace, expandReason, kanjiReadingErrors, meaningClashes, sameEnglish } from "./content";
 import { GUEST_IDS } from "@/lib/mascot";
-import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
+import { earlierPlaces, kanaBefore, loadPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "./offline";
 
 // Every place file in content/syllabus/n5/places must pass the syllabus check before it can be loaded.
 describe("N5 place content", async () => {
@@ -194,4 +194,33 @@ describe("both ranks", () => {
     }
     expect(meaningClashes(built)).toEqual([]);
   }, 300000);
+});
+
+// Kanji readings (content/syllabus/<rank>/kanji-readings.json): kana traps, not the word's own reading, from a word
+// the rank teaches.
+describe("kanji readings", () => {
+  for (const rank of ["n5", "n4"]) {
+    it(`${rank}: every entry is well formed and its traps come from taught words`, () => {
+      const { kanjiReadings } = notesFor(rank);
+      // (the rank's own words have an entry; a trap may come from them or from a rank before: N5 words for N4)
+      const words = (places: { items: { kind: string; label: string; reading?: string }[] }[]) => {
+        const out = new Map<string, string>();
+        for (const p of places) for (const i of p.items) if (i.kind === "word") out.set(`${i.label}:${i.reading}`, i.reading ?? "").set(i.label, i.reading ?? "");
+        return out;
+      };
+      const own = words(loadPlaces(rank).places);
+      const taught = new Map([...words(earlierPlaces(rank).places), ...own]);
+      const errors = Object.entries(kanjiReadings).flatMap(([key, k]) =>
+        own.has(key) ? kanjiReadingErrors(key, own.get(key)!, k, (from) => taught.has(from)) : [`漢字の読み「${key}」は教材で教える語ではない`],
+      );
+      expect(errors).toEqual([]);
+    });
+  }
+
+  it("catches bad entries", () => {
+    const errors = kanjiReadingErrors("一人", "ひとり", { kind: "special", traps: [{ reading: "ひとり", kind: "on", from: "X" }, { reading: "Ichi", kind: "kun", from: "一日" }] }, (f) => f === "一日");
+    expect(errors.some((e) => e.includes("正しい読みと同じ"))).toBe(true);
+    expect(errors.some((e) => e.includes("ひらがなだけ"))).toBe(true);
+    expect(errors.some((e) => e.includes("「X」"))).toBe(true);
+  });
 });

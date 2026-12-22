@@ -139,7 +139,10 @@
     ["お手洗いはどこですか。そこですか。", "Where is the restroom? There?"],
     ["すみません、お手洗いはここですか。", "Excuse me, is the restroom here?"],
     ["そこのお手洗いは小さいです。", "The restroom there is small."],
-    ["たぬきさん、お手洗いはどこですか。", "Tanuki, where is the restroom?"]
+    ["たぬきさん、お手洗いはどこですか。", "Tanuki, where is the restroom?"],
+    ["トイレはどれですか。あれですか。", "Which one is the toilet? That one over there?"],
+    ["すみません、トイレはあそこですか。", "Excuse me, is the toilet over there?"],
+    ["出口は大きいですか。", "Is the exit big?"]
   ],
   "dialogue": [
     ["you", "すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],

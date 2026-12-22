@@ -184,7 +184,15 @@
     ["店員さんはどこですか。あそこですか。", "Where is the clerk? Over there?"],
     ["店員さんは何を売りますか。", "What does the clerk sell?"],
     ["私はみかんを食べます。", "I eat mandarin oranges."],
-    ["先生は甘い紅茶を飲みます。", "The teacher drinks sweet black tea."]
+    ["先生は甘い紅茶を飲みます。", "The teacher drinks sweet black tea."],
+    ["私はパンを買います。", "I buy bread."],
+    ["友達は牛乳を飲みます。", "My friend drinks milk."],
+    ["留学生はお茶を飲みますか。", "Does the exchange student drink green tea?"],
+    ["友達は買い物が大好きです。", "My friend loves shopping."],
+    ["きつねさんの買い物は高いです。", "Kitsune's shopping is expensive."],
+    ["かっぱさんの買い物は安いです。", "Kappa's shopping is cheap."],
+    ["お金は全部ここです。", "The money is all here."],
+    ["いらっしゃいませ。お菓子は甘いですよ。", "Welcome. The sweets are sweet."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。", "Welcome!"],

@@ -212,7 +212,12 @@
     ["ナイフは五本ですね。", "That's five knives, right?"],
     ["コップはどれですか。", "Which one is the glass?"],
     ["大きいコップは三百円ですよ。", "The big glass is 300 yen."],
-    ["コップと箸をください。", "A glass and chopsticks, please.", ["コップと箸をおねがいします。"]]
+    ["コップと箸をください。", "A glass and chopsticks, please.", ["コップと箸をおねがいします。"]],
+    ["六つですね。", "Six, right?"],
+    ["飴は六つですよ。", "There are six candies."],
+    ["みかんは六つじゃないです。", "There aren't six mandarin oranges."],
+    ["七つ全部ください。", "All seven, please.", ["七つ全部おねがいします。"]],
+    ["九つ全部おねがいします。", "All nine, please.", ["九つ全部ください。"]]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。このお皿は安いですよ。", "Hello. These plates are cheap, you know."],

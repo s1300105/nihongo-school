@@ -440,7 +440,7 @@ function Play({
             </button>
           ) : error ? (
             <div className="flex items-center gap-3">
-              <p className="text-sm font-bold text-rose-600">{error}</p>
+              <p role="alert" className="text-sm font-bold text-rose-600">{error}</p>
               <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.ai}>
                 Try again
               </button>

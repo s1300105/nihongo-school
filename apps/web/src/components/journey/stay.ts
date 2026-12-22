@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 /**
  * What the map keeps for a while after its page is left, so that coming back from another tab is quick: the
- * renderer with its canvas (its shaders made, its textures on the graphics card), and the region's description.
+ * renderer with its canvas (its shaders made, its textures on the graphics card).
  * The town itself is let go of once the next one is drawn, as its shaders last only while something uses them,
  * or after KEEP_FOR: a lesson does not run with a map in memory behind it.
  */
@@ -51,22 +51,6 @@ export function takeRenderer(into: HTMLElement) {
     from?.free();
   };
   return { renderer, shown };
-}
-
-const regions = new Map<string, Promise<unknown>>();
-
-/** The region's region.json (the same for the whole visit to the site). */
-export function loadRegion<T>(id: string): Promise<T> {
-  let r = regions.get(id);
-  if (!r) {
-    r = fetch(`/world/${id}/region.json`, { signal: AbortSignal.timeout(15_000) }).then((x) => {
-      if (!x.ok) throw new Error(`region ${id}: ${x.status}`);
-      return x.json();
-    });
-    regions.set(id, r);
-    r.catch(() => regions.delete(id));
-  }
-  return r as Promise<T>;
 }
 
 /** Lets go of all a scene holds on the graphics card (a surface shared with the next town stays, as that one uses it). */

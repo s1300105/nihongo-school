@@ -1,29 +1,27 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import { allRows } from "./rows";
+import { allContent } from "./syllabus";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { noteFields } from "@/lib/syllabus/gloss";
 
 type VocabRow = { surface: string; reading: string; lemma: string; pos: string | null; jlpt: number | null; meaning_en: string | null; frequency_rank: number | null };
-type ContentRow = { content: BuiltPlace; syllabus_places: { rank: string; scene_en: string; syllabus_towns: { name_en: string } | null } | null };
 
 const hira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 const clean = (s: string) => s.replace(/[,()%*\\"'`]/g, " ").trim();
 
 /** The words of every place with content, keyed by "label|reading", with where they are taught. */
 async function lessonWords(s: Session) {
-  const [{ data: rows }, { data: seen }] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank, scene_en, syllabus_towns(name_en))"),
+  const [places, { data: seen }] = await Promise.all([
+    allContent(s),
     allRows((from, to) => s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
   ]);
   const met = new Map((seen ?? []).map((x) => [x.code, x.seen as number]));
   const out = new Map<string, GlossEntry>();
-  for (const row of (rows ?? []) as unknown as ContentRow[]) {
-    const place = Array.isArray(row.syllabus_places) ? row.syllabus_places[0] : row.syllabus_places;
-    const town = place?.syllabus_towns ? (Array.isArray(place.syllabus_towns) ? place.syllabus_towns[0] : place.syllabus_towns) : null;
-    for (const w of row.content.words ?? []) {
+  for (const p of places) {
+    for (const w of p.content.words ?? []) {
       out.set(`${w.label}|${w.reading}`, {
         code: w.code,
         label: w.label,
@@ -31,7 +29,8 @@ async function lessonWords(s: Session) {
         meaning: w.meaning,
         ...(w.picture ? { picture: w.picture } : {}),
         ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
-        ...(place ? { level: place.rank.toUpperCase(), where: [town?.name_en, place.scene_en].filter(Boolean).join(" · ") } : {}),
+        level: p.rank.toUpperCase(),
+        where: [p.town, p.name].filter(Boolean).join(" · "),
         ...(met.get(w.code) ? { seen: met.get(w.code) } : {}),
         ...(w.forms?.length ? { forms: w.forms } : {}),
         ...noteFields(w),
@@ -140,18 +139,15 @@ export type GrammarEntry = BuiltPlace["grammar"][number] & { where: string; met:
 
 /** The grammar points of every place with content, in syllabus order, each marked met when the student has seen it. */
 export async function grammarPoints(s: Session): Promise<GrammarEntry[]> {
-  const [{ data: rows }, { data: seen }] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, scene_en, syllabus_towns(name_en))"),
+  const [places, { data: seen }] = await Promise.all([
+    allContent(s),
     allRows((from, to) => s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
   ]);
-  type Row = { content: BuiltPlace; syllabus_places: { seq: number; scene_en: string; syllabus_towns: { name_en: string } | null } };
   const met = new Set((seen ?? []).map((x) => x.code));
   const out = new Map<string, GrammarEntry & { seq: number }>();
-  for (const row of ((rows ?? []) as unknown as Row[]).sort((a, b) => a.syllabus_places.seq - b.syllabus_places.seq)) {
-    const place = row.syllabus_places;
-    const town = Array.isArray(place.syllabus_towns) ? place.syllabus_towns[0] : place.syllabus_towns;
-    for (const g of row.content.grammar ?? [])
-      if (!out.has(g.code)) out.set(g.code, { ...g, where: [town?.name_en, place.scene_en].filter(Boolean).join(" · "), met: met.has(g.code), seq: place.seq });
+  for (const p of places.sort((a, b) => a.seq - b.seq)) {
+    for (const g of p.content.grammar ?? [])
+      if (!out.has(g.code)) out.set(g.code, { ...g, where: [p.town, p.name].filter(Boolean).join(" · "), met: met.has(g.code), seq: p.seq });
   }
   return [...out.values()];
 }

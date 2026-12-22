@@ -3,6 +3,7 @@ import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import type { BuiltCall, Caller } from "@/lib/syllabus/content";
 import { loadPlaceLesson } from "./places";
+import { placeTalks } from "./syllabus";
 
 /** Whether the student has finished a place (its third lesson), which opens the place's phone call. */
 async function placeDone(s: Session, placeId: string) {
@@ -36,20 +37,15 @@ export type CallEntry = { placeId: string; from: Caller; about: string; place: s
 /** Every place with a phone call (or a meeting), in order: open once the place is done, done once the student has
  * finished it. */
 export async function listCalls(s: Session, kind: Talk = "call"): Promise<CallEntry[]> {
-  const [{ data: rows }, { data: runs }, { data: calls }] = await Promise.all([
-    s.supabase.from("syllabus_content").select(`place_id, call:content->${kind}, syllabus_places!inner(seq, scene_en)`).not(`content->${kind}`, "is", null),
+  const [talks, { data: runs }, { data: calls }] = await Promise.all([
+    placeTalks(s, kind),
     s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null),
     s.supabase.from(kind === "call" ? "call_runs" : "meet_runs").select("place_id").eq("student_id", s.userId),
   ]);
-  type Row = { place_id: string; call: BuiltCall | null; syllabus_places: { seq: number; scene_en: string } | { seq: number; scene_en: string }[] };
   const finished = new Set((runs ?? []).map((r) => r.place_id));
   const called = new Set((calls ?? []).map((r) => r.place_id));
-  return ((rows ?? []) as unknown as Row[])
-    .flatMap((r) => {
-      const p = Array.isArray(r.syllabus_places) ? r.syllabus_places[0] : r.syllabus_places;
-      if (!r.call || !p) return [];
-      return [{ placeId: r.place_id, from: r.call.from, about: r.call.about, place: p.scene_en, seq: p.seq, open: finished.has(r.place_id), done: called.has(r.place_id) }];
-    })
+  return talks
+    .map((t) => ({ placeId: t.placeId, from: t.call.from, about: t.call.about, place: t.place, seq: t.seq, open: finished.has(t.placeId), done: called.has(t.placeId) }))
     .sort((a, b) => a.seq - b.seq);
 }
 

@@ -7,6 +7,8 @@
  *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
  *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
+ *   practice:  1 to 7                                                                           lessons of practice alone between
+ *              lessons 2 and 3 (lib/lesson/order.ts): the more there are, the more sentences each word needs (practiceUses)
  *   dialogue:  [[speaker, ja, en, ("turn"|"wrong")?]]                                                          the scene that ends lesson 3
  *   questions: [[question_en, right_en, wrong_en, wrong_en]]                                   about the scene, asked after hearing it
  *   kana:      { "<kana or rule>": { "note"?: "...", "examples"?: [[kana word, meaning_en]] } }   (kana places) how each is shown
@@ -39,6 +41,7 @@
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
 import { canRead, knownFrom, romajiOf } from "@/lib/lesson/script";
+import { MAX_PRACTICE, practiceOf } from "@/lib/lesson/order";
 import { LEXICAL_GRAMMAR, type Problem } from "./check";
 
 export const MIN_SENTENCES = 30;
@@ -48,6 +51,13 @@ export const MIN_USES = { use: 3, know: 1, grammar: 3 };
 /** What the content aims for (docs/教材の書き方.md), shown as warnings for now: practice sentences other than the
  * word's own card example, and new words in one lesson. */
 export const AIM = { otherSentences: { use: 3, know: 2 }, newWords: 4 };
+
+/** The sentences each word needs, besides its card's example, at a place with `practice` lessons of practice alone: the
+ * least, and what to aim for (words to know only: half). */
+export const practiceUses = (practice: number, tier: "use" | "know") => {
+  const half = (n: number) => (tier === "know" ? Math.ceil(n / 2) : n);
+  return { least: half(5 + practice), aim: half(6 + 2 * practice) };
+};
 
 export type PlaceItem = {
   kind: "word" | "grammar" | "kana";
@@ -77,6 +87,7 @@ export type PlaceFile = {
   words?: Record<string, [string, string, string]>;
   grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
+  practice?: number;
   dialogue?: ([string, string, string] | [string, string, string, string])[];
   questions?: [string, string, string, string][];
   kana?: Record<string, { note?: string; examples?: ([string, string] | [string, string, string])[] }>;
@@ -259,6 +270,7 @@ export type BuiltPlace = {
     detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
   }[];
   sentences: BuiltSentence[];
+  practice?: number; // lessons of practice alone (lib/lesson/order.ts)
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][]; turn?: boolean; wrong?: boolean }[];
   questions?: { question: string; right: string; wrong: string[] }[];
   // Places that teach kana: the kana (letters and rules) in teaching order, words to read, and each text's readings.
@@ -719,6 +731,22 @@ export async function buildPlace(
     const readable = (x: BuiltSentence) => w.lesson !== 1 || !usesLesson2(x.words, x.grammar);
     const more = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja && readable(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, 3);
     if (more.length) w.more = more.map((x) => ({ ja: x.ja, en: x.en }));
+  }
+  // Lessons of practice alone: every word needs enough sentences not to come round in the same ones.
+  if (file.practice !== undefined) {
+    const practice = practiceOf(file.practice);
+    if (!practice) errors.push(`${where} practice は 1〜${MAX_PRACTICE} の整数（${file.practice}）`);
+    else if (teachesKana) errors.push(`${where} かなを教える場所に practice はまだ使えない`);
+    else {
+      built.practice = practice;
+      for (const w of built.words) {
+        const { least, aim } = practiceUses(practice, w.tier);
+        const n = built.sentences.filter((x) => x.words.includes(w.code) && x.ja !== w.ja).length;
+        const text = `${where} 語「${w.label}」：practice ${practice} に、カードの例文と別の例文が ${n} 文`;
+        if (n < least) errors.push(`${text}（${least} 文以上必要）`);
+        else if (n < aim) warnings.push(`${text}（${aim} 文が目安）`);
+      }
+    }
   }
   // Warnings (not errors yet): words practised in too few sentences besides their card's example, and lessons
   // that bring many new words at once.

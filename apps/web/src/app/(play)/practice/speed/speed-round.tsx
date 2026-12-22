@@ -3,6 +3,7 @@
 import { Timer, X, Zap } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { RewardScreens } from "@/components/play/reward";
@@ -221,7 +222,7 @@ export function SpeedRound({
               {q.prompt ? (
                 q.promptJa ? (
                   <p className="jp text-3xl font-bold leading-snug low:text-2xl">
-                    <Glossed text={q.prompt} mark={q.mark} />
+                    <Glossed text={q.prompt} mark={q.mark} reading={q.readings?.[q.prompt]} />
                   </p>
                 ) : (
                   <p className="text-2xl font-extrabold low:text-xl">{q.prompt}</p>
@@ -239,7 +240,7 @@ export function SpeedRound({
                   <span aria-hidden className="absolute top-1 left-2 hidden text-xs font-bold text-stone-400 [@media(hover:hover)]:block">
                     {k + 1}
                   </span>
-                  {o}
+                  {q.optionsJa ? <Furigana text={o} reading={q.readings?.[o]} /> : o}
                 </button>
               ))}
             </div>

@@ -6,6 +6,9 @@
 @custom-variant low (@media (max-height: 740px));
 /* A narrow screen: the smallest phones, or a page made larger with the browser's zoom (375 px at 130% is 288 px). */
 @custom-variant narrow (@media (max-width: 359px));
+/* The same for the bar at the top, which also gives way when the letters are made larger (its header is a container,
+   and a container's rem follows the page's letters: 375 px at 130% is 18rem). */
+@custom-variant tight (@container (max-width: 22.4rem));
 
 @theme {
   --font-sans: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
@@ -53,7 +56,8 @@ body {
   @apply bg-stone-50 text-stone-900 antialiased;
   font-feature-settings: "cv11", "ss01";
 }
-ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
+/* Furigana: half the size of its kanji (never under 9px), in the text's own colour but lighter, and never selected with it. */
+ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter-spacing: 0; color: color-mix(in srgb, currentColor 78%, transparent); user-select: none; -webkit-user-select: none; }
 .jp { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; line-height: 2; }
 
 /* Tables inside cards: quiet header, roomy rows. */
@@ -152,3 +156,8 @@ ruby rt { font-size: 0.6em; color: var(--color-stone-500); }
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 .notebook :focus-visible { outline-color: #3f5a3a; }
+
+/* What Tab goes to (or a link jumps to) is shown clear of the bar at the top and the tabs at the bottom. */
+@media (max-width: 1023px) {
+  html:has([data-tabs]) { scroll-padding: 5rem 0 calc(5.5rem + env(safe-area-inset-bottom)); }
+}

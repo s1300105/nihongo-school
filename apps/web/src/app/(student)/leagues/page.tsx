@@ -29,9 +29,9 @@ export default async function Leagues() {
           const mine = i === g.league_tier;
           const reached = i <= g.league_tier;
           return (
-            <li key={t.name} className="flex flex-col items-center gap-1">
+            <li key={t.name} className="flex min-w-0 flex-col items-center gap-1">
               <span
-                className={`flex items-center justify-center rounded-2xl bg-gradient-to-br ${reached ? t.color : "from-stone-200 to-stone-300"} ${mine ? "size-16 shadow-[0_5px_0_rgb(0_0_0/0.15)] ring-4 ring-white" : "size-10 opacity-80"}`}
+                className={`flex max-w-full items-center justify-center rounded-2xl bg-gradient-to-br ${reached ? t.color : "from-stone-200 to-stone-300"} ${mine ? "size-16 shadow-[0_5px_0_rgb(0_0_0/0.15)] ring-4 ring-white" : "size-10 opacity-80"}`}
               >
                 {!reached ? <Lock className="size-4 text-stone-400" aria-hidden /> : null}
               </span>

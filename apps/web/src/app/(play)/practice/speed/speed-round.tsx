@@ -139,6 +139,7 @@ export function SpeedRound({
           <p className="text-xs font-extrabold tracking-[0.14em] text-amber-600 uppercase">Speed review</p>
           <h1 className="mt-1 text-3xl font-black">How many in {SPEED_SECONDS} seconds?</h1>
           <p className="mt-2 font-bold text-stone-500">Words from your lessons. Tap fast — a wrong answer costs a moment.</p>
+          <p className="mt-1 hidden text-sm font-bold text-stone-500 [@media(hover:hover)]:block">With a keyboard: keys 1 to 4.</p>
         </div>
         <button
           type="button"
@@ -168,7 +169,7 @@ export function SpeedRound({
 
   return (
     <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9]">
-      <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-6">
+      <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-6 low:pt-3">
         <Link href="/practice" aria-label="Quit" className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] hover:text-stone-700">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </Link>
@@ -184,7 +185,7 @@ export function SpeedRound({
         </span>
       </header>
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 low:gap-2 low:py-2">
         <div className="flex items-center justify-between">
           <p className="text-sm font-extrabold tracking-wide text-stone-400 uppercase">
             <span className="text-2xl font-black text-stone-800 tabular-nums">{right}</span> right
@@ -206,19 +207,19 @@ export function SpeedRound({
             )}
           </div>
         ) : (
-          <div key={i} className="animate-rise space-y-6">
-            <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-3xl bg-white p-6 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+          <div key={i} className="animate-rise space-y-6 low:space-y-3">
+            <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-3xl bg-white p-6 low:min-h-24 low:p-3 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
               {q.picture ? (
                 // eslint-disable-next-line @next/next/no-img-element -- small static picture
-                <img src={q.picture} alt="" width={112} height={112} className="size-24 object-contain" />
+                <img src={q.picture} alt="" width={112} height={112} className="size-24 object-contain low:size-16" />
               ) : null}
               {q.prompt ? (
                 q.promptJa ? (
-                  <p className="jp text-3xl font-bold leading-snug">
+                  <p className="jp text-3xl font-bold leading-snug low:text-2xl">
                     <Glossed text={q.prompt} mark={q.mark} />
                   </p>
                 ) : (
-                  <p className="text-2xl font-extrabold">{q.prompt}</p>
+                  <p className="text-2xl font-extrabold low:text-xl">{q.prompt}</p>
                 )
               ) : null}
             </div>
@@ -228,8 +229,11 @@ export function SpeedRound({
                   key={`${i}-${k}`}
                   type="button"
                   onClick={() => pick(k)}
-                  className={`min-h-16 rounded-2xl px-3 py-3 text-[17px] font-bold transition duration-150 ${q.optionsJa ? "jp text-xl" : ""} ${tone(k)}`}
+                  className={`relative min-h-16 rounded-2xl px-3 py-3 text-[17px] low:min-h-14 low:py-2 font-bold transition duration-150 ${q.optionsJa ? "jp text-xl" : ""} ${tone(k)}`}
                 >
+                  <span aria-hidden className="absolute top-1 left-2 hidden text-xs font-bold text-stone-400 [@media(hover:hover)]:block">
+                    {k + 1}
+                  </span>
                   {o}
                 </button>
               ))}

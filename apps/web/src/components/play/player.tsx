@@ -228,6 +228,19 @@ function Play({
       window.removeEventListener("pointerdown", onPointer);
     };
   }, []);
+  // What Tab goes to is shown whole, above the check bar and the arrow over it.
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      const at = e.target as HTMLElement;
+      const bar = document.querySelector("[data-check]");
+      if (!tabbing.current || !bar || bar.contains(at) || !page.current?.contains(at) || at === page.current) return;
+      const box = at.getBoundingClientRect();
+      const over = box.bottom + 84 - bar.getBoundingClientRect().top;
+      if (over > 0) window.scrollBy({ top: Math.min(over, box.top - 8) });
+    };
+    document.addEventListener("focusin", onFocus);
+    return () => document.removeEventListener("focusin", onFocus);
+  }, []);
   const page = useRef<HTMLElement>(null);
   useEffect(() => {
     if (tabbing.current && (!document.activeElement || document.activeElement === document.body)) page.current?.focus({ preventScroll: true });

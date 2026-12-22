@@ -264,8 +264,8 @@ export function MascotSays({
 }: Who & { once?: boolean; size?: number; children: React.ReactNode; className?: string }) {
   return (
     <div className={`flex items-end gap-3 ${className}`}>
-      <Mascot {...who} size={size} />
-      <div className="relative mb-3 min-w-0 rounded-3xl bg-white px-5 py-4 text-[15px] font-semibold text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+      <Mascot {...who} size={size} className="flat:[zoom:0.75]" />
+      <div className="relative mb-3 min-w-0 rounded-3xl bg-white px-5 py-4 flat:mb-1 flat:py-2.5 text-[15px] font-semibold text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
         <span aria-hidden className="absolute -left-[7px] bottom-5 size-3.5 rotate-45 bg-white ring-1 ring-stone-900/[0.06] [clip-path:polygon(0_0,0_100%,100%_100%)]" />
         {children}
       </div>

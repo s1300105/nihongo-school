@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp, Lock } from "lucide-react";
-import { Tile } from "@/components/game/ui";
+import Link from "next/link";
+import { btn, Tile } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { leagueMoves, TIERS, tierOf } from "@/lib/game";
@@ -86,6 +87,9 @@ export default async function Leagues() {
       ) : (
         <div className="flex flex-col items-center gap-4 py-6">
           <p className="font-bold text-stone-500">Finish a lesson to start this week&apos;s league.</p>
+          <Link href="/home" className={btn.green}>
+            Go to a lesson
+          </Link>
         </div>
       )}
     </div>

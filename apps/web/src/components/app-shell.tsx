@@ -58,9 +58,9 @@ function NavLink({ item, active, onGo, compact = false, game = false }: { item: 
         onNavigate={() => onGo(item.href)}
         aria-current={active ? "page" : undefined}
         aria-label={item.label}
-        className="relative flex flex-1 justify-center py-2"
+        className="relative flex flex-1 justify-center py-2 flat:py-0.5"
       >
-        <span className={`flex size-11 items-center justify-center rounded-2xl ${active ? "border-2 border-kappa/50 bg-kappa-soft text-kappa-strong" : "text-stone-400"}`}>
+        <span className={`flex size-11 flat:size-10 items-center justify-center rounded-2xl ${active ? "border-2 border-kappa/50 bg-kappa-soft text-kappa-strong" : "text-stone-400"}`}>
           <Icon className="size-6" strokeWidth={2.4} aria-hidden />
         </span>
         {item.badge ? (
@@ -184,7 +184,7 @@ export function AppShell({
 
       {/* Top bar (phones and tablets) */}
       <header className="@container sticky top-0 z-30 border-b border-stone-200/80 bg-white/85 backdrop-blur lg:hidden">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-4 py-3 flat:py-1">
           <Brand subtitle={subtitle} small={!!top} />
           {top ? (
             top
@@ -226,7 +226,7 @@ export function AppShell({
       </header>
 
       {top ? <div className="sticky top-0 z-20 hidden justify-end px-10 pt-4 lg:flex">{top}</div> : null}
-      <main className={`mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 ${top ? "lg:pt-2 lg:pb-10" : "lg:py-10"} ${mobileTabs ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
+      <main className={`mx-auto max-w-5xl space-y-6 px-4 py-6 flat:pt-2 sm:px-6 lg:px-10 ${top ? "lg:pt-2 lg:pb-10" : "lg:py-10"} ${mobileTabs ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
 
       {/* Bottom tabs (phones, students) */}
       {mobileTabs ? (

@@ -1,18 +1,20 @@
-import { ButtonLink, Card } from "@/components/ui";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { btn } from "@/components/game/ui";
+import { Mascot } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
-import { QUESTIONS } from "@/lib/placement";
 import { inNativeAppRequest } from "@/lib/server/native";
 import { PlacementForm } from "./placement-form";
 
-const LABELS: Record<string, string> = {
-  n5: "N5 (absolute beginner)",
-  n4: "N4",
-  n3: "N3",
+const LEVELS: Record<string, { name: string; about: string }> = {
+  n5: { name: "N5", about: "You start at the very beginning, at Kappa's Pond." },
+  n4: { name: "N4", about: "You know the basics, so you start one region further on. N5's towns are open too." },
+  n3: { name: "N3", about: "N3's towns are still being made, so you start in N4's. N5's towns are open too." },
 };
 
 export default async function Placement({ searchParams }: { searchParams: Promise<{ done?: string }> }) {
   const { done } = await searchParams;
-  if (done && LABELS[done]) {
+  if (done && Object.hasOwn(LEVELS, done)) {
     const s = await requireSession();
     const [native, { data: student }] = await Promise.all([
       inNativeAppRequest(),
@@ -20,27 +22,31 @@ export default async function Placement({ searchParams }: { searchParams: Promis
     ]);
     const canLearn = native || student?.status === "trial" || student?.status === "active";
     return (
-      <Card title="Your level">
-        <p className="mb-4 text-lg">{LABELS[done]}</p>
-        <p className="mb-4 text-sm text-stone-600">
-          Your path starts here. You can move up any time by passing the final test.
-        </p>
-        {/* The iOS app sells nothing outside Apple's in-app purchase (App Review 3.1.1). */}
-        <div className="flex flex-wrap gap-3">
-          {canLearn ? <ButtonLink href="/home">Start learning</ButtonLink> : null}
-          {native ? null : (
-            <ButtonLink href="/account" secondary={canLearn}>
-              Choose a plan
-            </ButtonLink>
-          )}
+      <div className="flex flex-col items-center gap-5 py-8 text-center">
+        <Mascot action="joy" once size={170} />
+        <div>
+          <p className="text-xs font-extrabold tracking-[0.14em] text-kappa-strong uppercase">Your level</p>
+          <h1 className="mt-1 text-4xl font-black">{LEVELS[done].name}</h1>
+          <p className="mx-auto mt-3 max-w-xs font-bold text-stone-500">{LEVELS[done].about}</p>
         </div>
-      </Card>
+        {/* The iOS app sells nothing outside Apple's in-app purchase (App Review 3.1.1). */}
+        {canLearn ? (
+          <Link href="/home" className={btn.green}>
+            Start learning <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        ) : null}
+        {native ? null : (
+          <Link href="/account" className={canLearn ? btn.ghost : btn.green}>
+            Choose a plan
+          </Link>
+        )}
+      </div>
     );
   }
   return (
-    <Card title="Level check">
-      <p className="mb-6 text-sm text-stone-600">{QUESTIONS.length} questions. Leave blank any you don&apos;t know: that&apos;s useful too.</p>
-      <PlacementForm questions={QUESTIONS.map(({ q, options }) => ({ q, options }))} />
-    </Card>
+    <>
+      <h1 className="sr-only">Level check</h1>
+      <PlacementForm />
+    </>
   );
 }

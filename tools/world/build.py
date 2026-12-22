@@ -1396,11 +1396,13 @@ def market_stall(x, z, th, kind):
     """An open stall under a cloth awning; what it sells depends on `kind`."""
     y = height(x, z)
     cloth = {"veg": "cloth_green", "fish": "indigo", "pottery": "cloth_ochre", "cloth": "nobori_red", "sweets": "nobori_white"}[kind]
-    # The front row of the market has open tables near each stopping point.
+    # Leave open counters facing north along the two main walking lanes.
     open_table = DRESS == "market_town" and any(
         abs(x - px) < 2.1 and 0 < z - pz < 3.5
         for px, pz in (place_at(n) for n in ("The town gate", "The greengrocer", "The basket stall", "The lane corner", "The storehouses"))
     )
+    if DRESS == "market_town" and math.cos(th) < -0.5 and dist_to(road, x, z) < 3.1:
+        open_table = True
     for lx in (() if open_table else (-0.8, 0.8)):
         for lf in (-0.55, 0.55):
             px, pz = local(x, z, th, lx, lf)
@@ -2883,7 +2885,7 @@ def street(zone_id, stalls=True, step=12, stall_step=9):
         if k % 2 == 1:  # lanterns strung across the street
             if zone_id == "approach" and abs(x0 + 35) < 3:
                 x0 -= 2.3
-            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=2.5)
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=6.15 if zone_id == "street" else 2.5)
     return pts
 
 
@@ -3061,7 +3063,7 @@ def dress_market_town():
                 tawara_stack(bx, bz, th)
                 OCC.append((bx, bz, 1.0))
         if k % 2 == 0:  # lanterns strung across the lane
-            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=5.6 if abs(x0 - 28) < 2.6 else 2.5)
+            lantern_line((x0 + nx * 3.4, z0 + nz * 3.4), (x0 - nx * 3.4, z0 - nz * 3.4), n=7, h=6.15)
     for k, (x0, z0) in enumerate(pts[::30]):  # banners along it
         hd = heading(pts, k * 30)
         nx, nz = -math.sin(hd), math.cos(hd)

@@ -790,9 +790,11 @@ def street_of_stalls(i0, i1, kinds, poles_every=4.0, gap=2.3, off=2.45, houses=(
             sx, sz = x0 + nx * side * off, z0 + nz * side * off
             if free(sx, sz, 0.9, off - 1.0):
                 # Widen the pavement in front of the visitor.
-                offset = 1.41 if side == 1 and abs(sx - place_at("Festival street")[0]) < 3.0 else 0
-                if side == 1 and abs(sx - place_at("Drum stage")[0]) < 2.0:
-                    offset = 1.65
+                offset = 0.0
+                if nz * side > 0.45:
+                    offset = min(1.65, max(0.0, houses[0] - off - 2.05)) if houses else 1.15
+                    if abs(sx - place_at("Drum stage")[0]) < 2.0:
+                        offset = 1.65
                 fest_stall(sx, sz + offset, facing(-nx * side, -nz * side), kinds[(k * 2 + (side > 0)) % len(kinds)])
                 OCC.append((sx, sz, 1.1))
     m = max(1, round(9.0 / 0.25))
@@ -817,7 +819,7 @@ def street_of_stalls(i0, i1, kinds, poles_every=4.0, gap=2.3, off=2.45, houses=(
                 if any(math.hypot(px - ox, pz - oz) < orr * 0.6 for ox, oz, orr in OCC) or water_dist(px, pz) < RIVER_W + 0.5:
                     pair.append(None)
                 else:
-                    pair.append((px, pz, pole(px, pz, 7.25 if x0 < 29 else 3.7)))
+                    pair.append((px, pz, pole(px, pz, 7.25 if x0 < 38 else 3.7)))
             tops.append(pair)
         for k, (l, r) in enumerate(tops):
             if l and r:

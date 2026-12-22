@@ -4,6 +4,7 @@ import { Check, Flower2, Leaf, Lock, MountainSnow, Snowflake, Waves, X, type Luc
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
+import { useModal } from "@/components/modal";
 import { CHARACTERS } from "@/lib/mascot";
 import { BUILT_RANKS, GATES, isBuiltRank, REGIONS, regionStates, SUMMIT, TOWNS, type BuiltRank, type JourneyRegion, type JourneyTown, type RegionState } from "@/lib/journey";
 
@@ -82,12 +83,16 @@ export function RegionOverview({
     setShown(r);
     setView("region");
   };
+  const box = useModal<HTMLDivElement>(true, onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/45 p-3 backdrop-blur-[2px]" onClick={onClose}>
       <div
+        ref={box}
         role="dialog"
+        aria-modal
+        tabIndex={-1}
         aria-label={view === "journey" ? "The journey" : `${shown.toUpperCase()} map`}
-        className="relative w-full max-w-4xl overflow-hidden rounded-3xl border-4 border-white bg-[#f3efe0] shadow-2xl"
+        className="relative w-full max-w-4xl overflow-hidden outline-none rounded-3xl border-4 border-white bg-[#f3efe0] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-4">
@@ -111,7 +116,7 @@ export function RegionOverview({
               ))}
             </div>
             <button type="button" onClick={onClose} aria-label="Close" className="rounded-xl p-2 text-stone-500 hover:bg-stone-200/60">
-              <X className="size-5" strokeWidth={3} />
+              <X className="size-5" strokeWidth={3} aria-hidden />
             </button>
           </div>
         </div>

@@ -36,6 +36,7 @@ export default async function Leagues() {
                 {!reached ? <Lock className="size-4 text-stone-400" aria-hidden /> : null}
               </span>
               {mine ? <span className={`text-sm font-black ${t.text}`}>{t.name}</span> : null}
+              <span className="sr-only">{mine ? "(your league)" : `${t.name}${reached ? "" : " (not reached yet)"}`}</span>
             </li>
           );
         })}

@@ -33,6 +33,10 @@ export function ArrivalGreeting({ rank = "n5", town, onDone }: { rank?: "n5" | "
       aria-label="Welcome"
       className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-end gap-2 rounded-[1.75rem] bg-white/85 p-2.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
     >
+      {/* (Next keeps the focus: each line is told from here) */}
+      <span className="sr-only" aria-live="polite">
+        <span lang="ja">{line[0]}</span> {line[1]}
+      </span>
       <div className="-mt-10 shrink-0">
         <Mascot {...({ character: said.who, action: at === 0 ? "wave" : "idle" } as MascotProps)} once={at === 0} size={84} />
       </div>

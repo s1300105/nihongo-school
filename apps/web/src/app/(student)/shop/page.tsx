@@ -42,7 +42,7 @@ export default async function Shop() {
                   {held !== null ? <p className="mt-1 text-sm font-extrabold text-sky-700">{held} / {item.max} held</p> : null}
                   {item.id === "xp_boost" && boost ? <p className="mt-1 text-sm font-extrabold text-amber-600">On · {boost} min left</p> : null}
                 </div>
-                <BuyButton item={item.id} price={item.price} disabled={full || g.coins < item.price} />
+                <BuyButton item={item.id} name={item.name} price={item.price} disabled={full || g.coins < item.price} />
               </Tile>
             </li>
           );

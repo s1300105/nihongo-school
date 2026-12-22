@@ -34,7 +34,7 @@
     ["大学生になりたいです。", "I want to become a university student."],
     ["兄は大学生です。", "My older brother is a university student."],
     ["大学生の先輩と話しました。", "I talked with a senior who is a university student."],
-    ["私は高校生です。", "I'm a high school student."],
+    ["私は高校生です。", "I'm a high school student.", ["高校生です。"]],
     ["先輩に聞きました。", "I asked my senior."],
     ["先輩は泳ぎ方が上手です。", "My senior swims well."],
     ["先輩と一緒に帰ります。", "I go home with my senior."],

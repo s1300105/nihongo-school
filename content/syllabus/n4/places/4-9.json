@@ -42,7 +42,7 @@
     ["やっと寝ます。", "Finally, I'll sleep."],
     ["すっかり元気になりました。", "I've got completely well."],
     ["もう準備しなくてもいいです。", "You don't have to get ready anymore."],
-    ["もう窓を閉めておかなくてもいいです。", "You don't need to keep the windows shut anymore."]
+    ["もう窓を閉めておかなくてもいいです。", "You don't need to keep the windows shut anymore.", ["窓をもう閉めておかなくてもいいです。"]]
   ],
   "dialogue": [
     ["amabie", "やっと朝になったね。", "Morning's finally here."],

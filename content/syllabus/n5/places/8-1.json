@@ -18,7 +18,7 @@
     ["山の上まで登りましょう。", "Let's climb to the top of the mountain."],
     ["私も山に登りたいです。", "I want to climb the mountain too."],
     ["山に登るのが好きですか。", "Do you like climbing mountains?"],
-    ["私は山に登るのが大好きです。", "I love climbing mountains."],
+    ["私は山に登るのが大好きです。", "I love climbing mountains.", ["山に登るのが大好きです。"]],
     ["ゆっくり登ってください。", "Please climb slowly."],
     ["階段を登ります。", "We climb the steps."],
     ["あの山は高いですね。", "That mountain over there is high, isn't it?"],

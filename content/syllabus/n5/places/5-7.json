@@ -24,7 +24,7 @@
   "sentences": [
     ["この言葉がわかりますか。", "Do you understand this word?"],
     ["はい、わかります。", "Yes, I understand."],
-    ["日本語が少しわかります。", "I understand a little Japanese."],
+    ["日本語が少しわかります。", "I understand a little Japanese.", ["少し日本語がわかります。"]],
     ["英語がわかりますか。", "Do you understand English?"],
     ["たぬきさんの話はよくわかりません。", "I don't really understand what Tanuki is saying."],
     ["この言葉の意味は何ですか。", "What does this word mean?"],

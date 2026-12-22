@@ -37,7 +37,7 @@
     ["この米は町の店から来ました。", "This rice came from a shop in town."],
     ["米でご飯を作ります。", "You make cooked rice from rice."],
     ["味噌は日本の料理に使います。", "Miso is used in Japanese cooking."],
-    ["米と味噌を送りました。", "We sent rice and miso."],
+    ["米と味噌を送りました。", "We sent rice and miso.", ["味噌と米を送りました。"]],
     ["この味噌はおいしいです。", "This miso is delicious."],
     ["味噌は茶色です。", "Miso is brown."],
     ["野菜を味噌に漬けます。", "I pickle vegetables in miso."],

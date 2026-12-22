@@ -91,7 +91,7 @@
   "translate": [
     ["The stairs are this way.", "階段は[あちら]です。", "こちら", "そちら", "The teacher wrote “this way”, so it is こちら; あちら means that way, over there."],
     ["Your room is on the 3rd floor.", "お部屋は[二階]です。", "三階", "三番", "The teacher wrote the 3rd floor, so it is 三階; 二階 is the 2nd floor."],
-    ["The luggage is in the entrance hall.", "荷物は[台所]にあります。", "玄関", "廊下", "The teacher wrote “entrance hall”, so it is 玄関; 台所 is the kitchen."],
+    ["The luggage is in the entrance hall.", "荷物は[台所]にあります。", "玄関", "公園", "The teacher wrote “entrance hall”, so it is 玄関; 台所 is the kitchen."],
     ["I'll leave the hotel at 8:00.", "八時にホテルを[出ない]。", "出る", "出す", "The teacher wrote “I'll leave”, so it is 出る; 出ない means you won't leave."]
   ],
   "essay": [

@@ -65,12 +65,12 @@
     ["かっぱさん、船の写真を撮ってください。", "Kappa, please take a photo of the boat."],
     ["船は十時に出ます。ここで待ってください。", "The boat leaves at 10:00. Please wait here."],
     ["雨の中で一時間待ちました。", "I waited an hour in the rain."],
-    ["たぬきさんは帽子が欲しいです。", "Tanuki wants a hat."],
+    ["この帽子が欲しいです。", "I'd like this hat."],
     ["あの人のコートは長いですね。", "The coat of that person over there is long, isn't it?"],
     ["このズボンは長いです。", "These trousers are long."],
     ["スカートとズボンがあります。", "There are skirts and trousers."],
     ["帽子を取ってください。", "Please take off your hat."],
-    ["あの人のコートは高いです。", "That person's coat is expensive."],
+    ["あの人のコートは高いです。", "The coat of that person over there is expensive."],
     ["この店にスカートはありますか。", "Does this shop have skirts?"]
   ],
   "dialogue": [

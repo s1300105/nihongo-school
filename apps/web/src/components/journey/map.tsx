@@ -32,6 +32,7 @@ import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./m
 import { createNature } from "./nature";
 import { bakeAhead, dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
+import { pageHeld, whenFree } from "./hold";
 import { freeScene, keepRenderer, loadRegion, takeRenderer } from "./stay";
 import { createWorld, type TileInfo } from "./world";
 
@@ -64,7 +65,6 @@ const SKY = "#e6f0ea"; // a soft spring haze
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
-const LEAVE_HOLD = 6000; // ms the map stands still after a link is pressed
 const FADE = 0.45; // seconds to fade through white between the map and the journey
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
@@ -325,7 +325,10 @@ export function JourneyMap({
     let again = 0;
     const get = () =>
       loadRegion<Region>(regionId).then(
-        (r) => live && setRegion(r),
+        async (r) => {
+          await whenFree(pageHeld, () => !live);
+          setRegion(r); // (the map is built)
+        },
         (e) => {
           console.error("journey map: the region's description did not load; trying again", e);
           if (live) again = window.setTimeout(get, 3000);
@@ -421,7 +424,11 @@ export function JourneyMap({
       const i = list.indexOf(o);
       if (i >= 0) list.splice(i, 1);
     };
+    let left = false; // the page has gone on
+    const held = () => left || (phase.kind === "map" && pageHeld());
+    const free = () => whenFree(held, () => left);
     const world = createWorld({
+      free,
       base: `/world/${regionId}`,
       tiles: region.tiles,
       kit: region.kit,
@@ -729,11 +736,9 @@ export function JourneyMap({
     // around. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
     // tiles behind it).
     camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
-    let left = false; // the page has gone on
     const firstLoad = () =>
-      world.want([focus], REACH_MAP, baking).then(() => (left ? undefined : finish.warm())).then(
+      world.want([focus], REACH_MAP, baking).then(free).then(() => finish.warm()).then(free).then(
         () => {
-          if (left) return;
           ready3d = true; // the next frame is drawn
           requestAnimationFrame(() => {
             setReady(true); // ... and shown
@@ -755,7 +760,7 @@ export function JourneyMap({
         },
       );
     let retry = 0;
-    const baking = bakeAhead();
+    const baking = bakeAhead(held);
     void firstLoad();
     const pan = new THREE.Vector3();
     let distance = 1;
@@ -848,14 +853,6 @@ export function JourneyMap({
       e.preventDefault();
       distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, region.rim ? 1.3 : 1.8);
     };
-    // Once a link is pressed the map stands still: on a slow device its frames would hold up the page being opened.
-    // (Should that page not come, it goes on after a while.)
-    let holdUntil = 0;
-    const leaving = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
-      if (a && !a.target && a.pathname !== window.location.pathname && !e.metaKey && !e.ctrlKey && !e.shiftKey && phase.kind === "map") holdUntil = performance.now() + LEAVE_HOLD;
-    };
-    document.addEventListener("click", leaving, true);
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -922,7 +919,7 @@ export function JourneyMap({
      * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
      */
     const draw = () => {
-      if (!ready3d || performance.now() < holdUntil) return;
+      if (!ready3d || held()) return;
       const scale = MIRROR[finish.quality];
       nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
       const shadows = renderer.shadowMap;
@@ -1163,7 +1160,7 @@ export function JourneyMap({
       camera.lookAt(focus);
       aimSun(focus);
       breathe(focus, dt, false);
-      world.update(dt, focus, REACH_MAP);
+      if (!held()) world.update(dt, focus, REACH_MAP);
       draw();
 
       // The HTML on top: the kappa, the places and the towns.
@@ -1236,7 +1233,6 @@ export function JourneyMap({
       baking();
       cancelAnimationFrame(raf);
       ro.disconnect();
-      document.removeEventListener("click", leaving, true);
       box.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

@@ -36,6 +36,8 @@ export type WorldOptions = {
   tiles: TileInfo[];
   kit: string;
   scene: THREE.Scene;
+  /** Resolves when there is time to make the batches (not while another page is being opened). */
+  free: () => Promise<void>;
   /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
   dress: (mesh: THREE.Mesh) => void;
   /** Called with a batch as it is replaced, and with a material no loaded tile uses any more. */
@@ -293,7 +295,7 @@ export function createWorld(o: WorldOptions) {
       if (!t.ready && t.failed !== undefined && clock - t.failed < 5) continue;
       waits.push(t.ready ?? start(t));
     }
-    return Promise.all(waits).then(() => {
+    return Promise.all(waits).then(o.free).then(() => {
       onIn?.();
       if (dirty) rebatch();
     });

@@ -234,7 +234,10 @@ def torii_tunnel(idx, offset=0.0, every=3, s=1.0):
         nx, nz = -math.sin(hd), math.cos(hd)
         tx, tz = x + nx * offset, z + nz * offset
         if all(math.hypot(tx - bx_, tz - bz_) > 3 for bx_, bz_ in BRIDGE) and water_dist(tx, tz) > RIVER_W + 1.0:
-            torii(tx, tz, hd + math.pi / 2, s=s * random.uniform(0.97, 1.03))
+            size = s * random.uniform(0.97, 1.03)
+            # A clearing between the two runs of gates at the hilltop stop.
+            if abs(tx - 43) > 2.35 or abs(tz + 44) > 3.6:
+                torii(tx, tz, hd + math.pi / 2, s=size)
         OCC.append((tx, tz, 1.4))
 
 
@@ -250,7 +253,7 @@ def dress_shrine_town():
 
     # ---------------- The way in: the way-marker, a first small torii, banners and lanterns.
     mx, mz, mth = beside("Signpost", 2.0, 1)
-    signpost(mx, mz, mth)
+    signpost(mx + 2.35, mz, mth)
     OCC.append((mx, mz, 0.9))
     k0 = road_index(-74, 16)
     torii(road[k0][0], road[k0][1], heading(road, k0) + math.pi / 2, s=1.35)
@@ -327,12 +330,14 @@ def dress_shrine_town():
         box("step", "slab" if (i // 2) % 2 else "slab_dark", (0.5, 3.6, 0.14), (x0, z0, height(x0, z0) - 0.02), -hd)
     banner_row([road[i] for i in range(i0, i1)], side_off=2.4, every=6)
     kg = road_index(-12.4, -9.0)
-    hd = heading(road, kg)
-    gth = facing(-math.cos(hd), -math.sin(hd))  # the gate's front faces down the steps
-    romon(road[kg][0], road[kg][1], gth, 1.0)
+    # Move the gate down the approach, away from the days board.
+    gate = road_index(-15.6, -5.6)
+    hd = heading(road, gate)
+    gth = facing(-math.cos(hd), -math.sin(hd))
+    romon(*road[gate], gth, 0.82)
     OCC.append((road[kg][0], road[kg][1], 5.0))
     for side in (-1, 1):
-        fx, fz = local(road[kg][0], road[kg][1], gth, side * 5.4, 2.4)
+        fx, fz = local(*road[gate], gth, side * 4.6, 2.4)
         fox_statue(fx, fz, gth, 1.4)
         OCC.append((fx, fz, 0.9))
 
@@ -364,7 +369,7 @@ def dress_shrine_town():
         machiya(ox, oz, oth, w=3.6, shop=False)  # the shrine office
         OCC.append((ox, oz, 2.2))
     dx, dz, dth = beside("Days board", 2.2, 1)
-    notice_board(dx, dz, dth, w=2.2, kind="days")
+    notice_board(dx + 1.85, dz - 0.56, dth, w=2.2, kind="days")
     OCC.append((dx, dz, 1.4))
     for dl in (-1.4, 1.4):
         ex, ez, eth = beside("Days board", 2.8, -1)
@@ -453,6 +458,8 @@ def dress_shrine_town():
             toro(lx, lz, 0.7)
             OCC.append((lx, lz, 0.4))
     kx, kz, kth = beside("Torii path", 4.2, 1)  # the inner shrine at the top
+    # Step the inner shrine to the side of the summit path.
+    kx -= 4.65
     shrine_hall(kx, kz, kth, w=3.6, d=2.8)
     OCC.append((kx, kz, 3.0))
     for side in (-1, 1):
@@ -525,7 +532,7 @@ def dress_shrine_town():
     little_train(track[j][0], track[j][1], heading(track, j))
     for k, name in enumerate(("Ticket window", "Lost and found")):
         x, z, th = beside(name, 1.8, 1)
-        nobori(x, z, th, ("nobori_indigo", "nobori_white")[k])
+        nobori(x - 2.24, z, th, ("nobori_indigo", "nobori_white")[k])
     for name, off, side, dl in (("Lost and found", 6.5, -1, 0), ("Ticket window", 6.8, -1, -4)):
         fx, fz, fth = beside(name, off, side)
         fx, fz = local(fx, fz, fth, dl, 0)
@@ -656,3 +663,6 @@ def dress_shrine_town():
         if free(x, z, 2.0):
             bamboo_grove(x, z)
             OCC.append((x, z, 2.2))
+    for i, (kind, variant, x, y, z, turn, scale) in enumerate(PLACED):
+        if kind in ("cedar", "pine", "maple") and abs(x - 43) < 3.7 and -44 < z < -29:
+            PLACED[i] = (kind, variant, x, y, z, turn, min(scale, 0.46))

@@ -76,6 +76,7 @@ OVERRIDE = {
     "差し上げる": {"meaning_en": "(humble) to give (to someone)"},
     "あいさつ": {"meaning_en": "greeting"},
     "なかなか": {"pos": "adverb"},
+    "届ける": {"meaning_en": "to deliver"},
 }
 
 # Not taught in N4.

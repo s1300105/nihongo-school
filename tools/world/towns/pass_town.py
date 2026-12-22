@@ -187,9 +187,18 @@ M.update({
 
 # ---------------------------------------------------------------- props of the mountain
 
+def near_view(x, z):
+    # Camera looks north from above the road. Keep tall crowns out of its foreground.
+    return any(abs(x - px) < 3.8 and 0 < z - pz < 18
+               for px, pz in (place_at(name) for name in
+                              ("Mountain shrine", "Halfway stone", "Changing weather")))
+
+
 def great_cedar(x, z, s=1.0, rope=True):
     """An old cedar, far taller than the rest, a straw rope and paper streamers round its trunk."""
     y = height(x, z)
+    if near_view(x, z):
+        s = min(s, 0.34)
     cylinder("cedar_trunk", "cedar_bark", 0.42 * s, 5.4 * s, (x, z, y - 0.2), segs=12, r2=0.22 * s)
     for k in range(5):  # roots
         a = k / 5 * 2 * math.pi + random.uniform(-0.3, 0.3)
@@ -928,6 +937,10 @@ def dress_pass_town():
         if free(x, z, 0.5, 1.6) and zone_at(x, z)[0] != "foot":
             random.choice((mossy_rock, mountain_rock, mossy_rock))(x, z, random.uniform(0.7, 1.4))
             OCC_GRID.add(x, z, 0.5)
+
+    for i, (kind, variant, x, y, z, turn, scale) in enumerate(PLACED):
+        if kind in ("cedar", "pine", "maple") and near_view(x, z):
+            PLACED[i] = (kind, variant, x, y, z, turn, min(scale, 0.48))
 
 
 CROWN = {cedar: 1.05, great_cedar: 2.15, pine: 0.95, maple: 1.45, cherry: 1.45, zelkova: 1.8, persimmon: 1.3}

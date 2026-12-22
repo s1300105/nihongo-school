@@ -789,7 +789,7 @@ def dress_onsen_town():
               keys=("paving", "paving_dark", "paving", "slab_dark"))
     yubatake(yx, yz, 0.0)
     rx_, rz_, rth = beside("Bath rules", 2.2, 1)
-    rules_board(rx_, rz_, rth)
+    rules_board(rx_ + 3.61, rz_ + 1.9, rth, w=2.22)
     OCC.append((rx_, rz_, 1.6))
     rotenburo(-15.5, -11.5, 3.4, 2.3, 0.15)
     rotenburo(-21.5, -13.5, 2.0, 1.6, -0.2, screen=False, roof=False)
@@ -965,13 +965,14 @@ def dress_onsen_town():
             x, z, th = beside(name, off, -1)
         return x, z, th
     mx, mz, mth = far_side("Inn doctor", 3.6)
-    medicine_shop(mx, mz, mth)
+    medicine_shop(mx + 1.44, mz + 0.7, mth)
     OCC.append((mx, mz, 2.2))
     gx, gz, gth = far_side("Game room", 3.6)
-    game_room(gx, gz, gth)
-    for name, w, fl, nk in (("Inn room", 5.4, 3, "indigo"), ("Inn hallway", 6.0, 4, "kohaku_red")):
+    game_room(gx + 1.25, gz + 1.4, gth)
+    # Low roadside annexes leave the traveller visible against the taller inns.
+    for name, w, fl, nk in (("Inn room", 4.2, 2, "indigo"), ("Inn hallway", 4.5, 2, "kohaku_red")):
         x, z, th = far_side(name, 5.0)
-        ryokan(x, z, th, w=w, d=4.4, floors=fl, gable=fl == 3, noren=nk)
+        ryokan(x + 1.8, z + 0.56, th, w=w, d=3.3, floors=fl, gable=True, noren=nk)
         OCC.append((x, z, 3.4))
     # more inns along the road's far side, a row behind
     south = []
@@ -1075,7 +1076,7 @@ def dress_onsen_town():
         if free(x, z, 2.6, 2.8):
             ryokan(x, z, face_road(x, z), w=w, d=4.4, floors=fl, gable=fl == 2, noren=("kohaku_red", "indigo")[int(x) % 2])
             OCC.append((x, z, 3.4))
-    for a, b in (((46.0, -17.6), (52.0, -18.4)), ((55.5, -23.0), (59.5, -27.5))):
+    for a, b in (((46.0, -16.2), (52.0, -16.9)), ((55.5, -22.4), (58.0, -25.0))):
         lantern_line(a, b, n=5, h=2.9)
         OCC.append((a[0], a[1], 0.4))
         OCC.append((b[0], b[1], 0.4))

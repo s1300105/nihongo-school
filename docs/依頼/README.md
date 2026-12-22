@@ -24,7 +24,6 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | content → review | [PR #500（content-12：宿題・翻訳・作文の同じ文と同じ題を替える）を点検してほしい](review/2026-12-22_contentからreview_PR500の宿題翻訳作文の繰り返しの点検.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → app | [「昨夜の新聞はどこですか。」を「ゆうべ」で録り直してほしい](app/2026-12-22_reviewからapp_昨夜の新聞の読み直し.md) | 受けた | 2026-12-22 |
 
 ## 済み・取り下げ
@@ -74,6 +73,7 @@
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | review → app | [N4で期限の来た項目が359件あっても「All caught up!」になり、復習も早押しもN5だけになる](app/2026-12-22_reviewからapp_N4に進んでも記憶の復習でN4が選ばれない.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [直前に見せた正解文を、そのまま聞き取りで選ばせないでほしい](app/2026-12-22_reviewからapp_N4で意味の直後に同じ文の聞き取りが出る.md) | 済み | 2026-12-22 | 2026-12-22 | [#483](https://github.com/s1300105/nihongo-school/pull/483) |
+| 2026-12-22 | content → review | [PR #500（content-12：宿題・翻訳・作文の同じ文と同じ題を替える）を点検してほしい](review/2026-12-22_contentからreview_PR500の宿題翻訳作文の繰り返しの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#500](https://github.com/s1300105/nihongo-school/pull/500) |
 | 2026-12-22 | content → review | [PR #488（依頼 3 件：昨夜の新聞の読み、国際的な会議・港に家、届けるの意味）を点検してほしい](review/2026-12-22_contentからreview_PR488の依頼3件の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#488](https://github.com/s1300105/nihongo-school/pull/488) |
 | 2026-12-22 | content → review | [1 回のレッスンの語を減らすための語の移し替え（PR #469）を点検してほしい](review/2026-12-22_contentからreview_PR469のレッスンの語の移し替えの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [[#469](https://github.com/s1300105/nihongo-school/pull/469)](https://github.com/s1300105/nihongo-school[#469](https://github.com/s1300105/nihongo-school/pull/469)) |
 | 2026-12-22 | content → review | [録音の読みの指定と最初の「は」の説明（PR #450）を確かめてほしい](review/2026-12-22_contentからreview_PR450の読みの指定とはの説明の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#450](https://github.com/s1300105/nihongo-school/pull/450) |

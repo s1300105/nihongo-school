@@ -2,14 +2,16 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 取り下げ |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-22 |
 | 受けた日 | — |
-| 済んだ日 | — |
+| 済んだ日 | 2026-12-22 |
 | PR | — |
 | 関係する文書 | [#416 の点検](https://github.com/s1300105/nihongo-school/pull/416#issuecomment-7935143396)、[#419 の点検](https://github.com/s1300105/nihongo-school/pull/419#issuecomment-7935167991)、[元の依頼](2026-12-22_appからcontent_漢字の読みの罠の一覧.md) |
+
+> 2026-12-22、出した nihongo-app が取り下げた。ユーザーが nihongo-content で「音読みか訓読みに分けられる語だけを載せる」と決め、一人・二人は外すことになったため（#416）。
 
 ## 何のため
 

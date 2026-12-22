@@ -283,8 +283,9 @@ export function createWorld(o: WorldOptions) {
     return Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
   };
 
-  /** Loads the tiles within `radius` of any of the points; resolves when they (and the kit) are in. */
-  function want(points: THREE.Vector3[], radius: number) {
+  /** Loads the tiles within `radius` of any of the points; resolves when they (and the kit) are in and batched
+   * (`onIn` is called in between). */
+  function want(points: THREE.Vector3[], radius: number, onIn?: () => void) {
     const waits: Promise<unknown>[] = [getKit()];
     for (const t of tiles.values()) {
       if (!points.some((p) => away(t, p.x, p.z) <= radius)) continue;
@@ -293,6 +294,7 @@ export function createWorld(o: WorldOptions) {
       waits.push(t.ready ?? start(t));
     }
     return Promise.all(waits).then(() => {
+      onIn?.();
       if (dirty) rebatch();
     });
   }

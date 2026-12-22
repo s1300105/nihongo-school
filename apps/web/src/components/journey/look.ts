@@ -14,6 +14,17 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
  * shallow depth of field. On slower devices it steps down by itself (see `adapt`).
  */
 
+/** The longest the first frame is held back for its shaders (ms). */
+const WARM_FOR = 4000;
+
+/**
+ * The contact shadows come in just after the map shows (seconds: when, and how long they take to fade in). Their
+ * shaders are the slowest to make, about a third of the wait for the first frame.
+ */
+const AO_AFTER = 0.4;
+const AO_FADE = 0.5;
+const AO = 0.9;
+
 export type Quality = "high" | "medium" | "low";
 
 const Grade = {
@@ -58,7 +69,7 @@ export function skyEnvironment(renderer: THREE.WebGLRenderer, colors?: [string, 
     ),
   );
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const map = pmrem.fromScene(env, 0.02).texture;
+  const map = pmrem.fromScene(env, 0.02);
   pmrem.dispose();
   return map;
 }
@@ -97,7 +108,7 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   const saved = new Map<THREE.Object3D, boolean>();
   composer.addPass(new Hide(airy, saved, true));
   const ao = new GTAOPass(scene, camera, 1, 1);
-  ao.blendIntensity = 0.9;
+  ao.blendIntensity = AO;
   ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   composer.addPass(ao);
@@ -115,8 +126,9 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
 
   let quality: Quality = "high";
   let vignette = 0.28;
+  let age = 0; // seconds since the map first showed
   const apply = () => {
-    ao.enabled = quality === "high";
+    ao.enabled = quality === "high" && age > AO_AFTER;
     bloom.enabled = quality !== "low";
   };
 
@@ -142,6 +154,25 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       dof.enabled = on && quality === "high";
       (dof.uniforms as Record<string, { value: number }>).focus.value = focus;
       grade.uniforms.vignette.value = on ? Math.max(0.5, vignette) : vignette;
+    },
+    /** Each frame once the map shows: brings the contact shadows in. True once all is as it stays. */
+    settle(dt: number) {
+      if (age > AO_AFTER + AO_FADE) return true;
+      age += dt;
+      ao.blendIntensity = AO * THREE.MathUtils.clamp((age - AO_AFTER) / AO_FADE, 0, 1);
+      apply();
+      return false;
+    },
+    /**
+     * Makes the scene's shaders before it is first drawn, all at once and off the page's own thread where the browser
+     * can, and resolves when they are ready (or after WARM_FOR: then the first frame waits for the rest itself).
+     */
+    warm() {
+      const was = renderer.getRenderTarget();
+      renderer.setRenderTarget(quality === "low" ? null : composer.readBuffer); // (what is drawn into decides the shader)
+      const made = renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(was);
+      return Promise.race([made, new Promise((done) => setTimeout(done, WARM_FOR))]);
     },
     render() {
       if (quality === "low") renderer.render(scene, camera);

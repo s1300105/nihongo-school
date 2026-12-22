@@ -24,7 +24,8 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | content → review | [1 回のレッスンの語を減らすための語の移し替え（PR #469）を点検してほしい](review/2026-12-22_contentからreview_PR469のレッスンの語の移し替えの点検.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | review → app | [河童の帳面で、正解文を読めても次の回の語が誤答に出る](app/2026-12-22_reviewからapp_河童の帳面の誤答に次の回の語が出る.md) | 出した | — |
+| 2026-12-22 | review → app | [旧教材で途中まで進んだ生徒が、移動先で習いそびれた語を紹介の前に問われる](app/2026-12-22_reviewからapp_語の紹介場所を移すと途中の生徒が紹介を飛ばす.md) | 出した | — |
 | 2026-12-22 | review → content | [「届ける」の語彙表の意味を、教材で教える to deliver にそろえてほしい](content/2026-12-22_reviewからcontent_N4語彙表の届けるの意味.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -62,6 +63,7 @@
 | 2026-12-22 | review → app | [N4 の「町」と「米」の読み指定が入ったら、対象の録音を作り直してほしい](app/2026-12-22_reviewからapp_N4の町と米の再録.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | review → app | [N4で期限の来た項目が359件あっても「All caught up!」になり、復習も早押しもN5だけになる](app/2026-12-22_reviewからapp_N4に進んでも記憶の復習でN4が選ばれない.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
+| 2026-12-22 | content → review | [1 回のレッスンの語を減らすための語の移し替え（PR #469）を点検してほしい](review/2026-12-22_contentからreview_PR469のレッスンの語の移し替えの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [[#469](https://github.com/s1300105/nihongo-school/pull/469)](https://github.com/s1300105/nihongo-school[#469](https://github.com/s1300105/nihongo-school/pull/469)) |
 | 2026-12-22 | content → review | [録音の読みの指定と最初の「は」の説明（PR #450）を確かめてほしい](review/2026-12-22_contentからreview_PR450の読みの指定とはの説明の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#450](https://github.com/s1300105/nihongo-school/pull/450) |
 | 2026-12-22 | content → review | [N5 の漢字の読みの罠の一覧（PR #416）を点検してほしい](review/2026-12-22_contentからreview_N5の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#416](https://github.com/s1300105/nihongo-school/pull/416) |
 | 2026-12-22 | content → review | [N4 の「町」と「米」の読みの指定（PR #410）を確かめてほしい](review/2026-12-22_contentからreview_N4の町と米の読みの指定PR410の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |

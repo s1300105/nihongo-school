@@ -31,7 +31,7 @@
     ["島の歴史を聞きました。", "I heard about the island's history."],
     ["歴史の本を読みます。", "I read history books."],
     ["港の近くに家を建てました。", "They built a house near the port."],
-    ["昔の人がこの港を建てました。", "People long ago built this port."],
+    ["昔の人がこの港に家を建てました。", "People built a house at this port long ago."],
     ["新しい学校を建てます。", "They'll build a new school."],
     ["戦争の話を本で読みました。", "I read about a war in a book."],
     ["戦争は悪いです。", "War is bad."],
@@ -43,7 +43,7 @@
     ["はっきりした色に塗りました。", "We painted it a clear color."],
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
     ["島の歴史はみかんの歴史です。", "The island's history is the history of tangerines."],
-    ["昔、この港を建てた人は人魚さんの友達でした。", "The person who built this port long ago was Ningyo's friend."],
+    ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this port long ago was Ningyo's friend."],
     ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."],
     ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
     ["祖父は戦争の話をしました。", "My grandfather talked about the war."]

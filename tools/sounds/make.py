@@ -155,6 +155,11 @@ def hangup():
     return finish(t, 0.45)
 
 
+# How loud each one plays, against its full level. It is in the file itself, because Safari on the iPhone ignores the
+# volume a page asks for (every sound would play at full level there).
+LEVEL = {"right": 0.7, "wrong": 0.6, "done": 0.8, "tap": 0.35, "scribble": 0.5, "swish": 0.5, "sparkle": 0.45, "ring": 0.5, "connect": 0.5, "hangup": 0.5}
+
+
 def write(name, x):
     os.makedirs(OUT, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
@@ -170,5 +175,5 @@ def write(name, x):
 
 if __name__ == "__main__":
     for name, make in [("right", right), ("wrong", wrong), ("tap", tap), ("done", done), ("scribble", scribble), ("sparkle", sparkle), ("swish", swish), ("ring", ring), ("connect", connect), ("hangup", hangup)]:
-        write(name, make())
+        write(name, make() * LEVEL[name])
     print("wrote", sorted(os.listdir(OUT)))

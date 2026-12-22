@@ -4,6 +4,7 @@
  * Sounds and speech for the lesson player. Sound effects are short files in public/sounds (made by
  * tools/sounds/make.py), with tones made in the browser if a file cannot play. Japanese is read from recordings
  * (lib/speech.ts: the public "speech" bucket); a text with no recording is read by the browser's speech engine.
+ * How loud an effect plays is in its file (LEVEL in make.py): the iPhone's Safari ignores `volume`.
  * Sound effects can be turned off (kept in localStorage).
  */
 import { buzz } from "@/lib/native";
@@ -47,7 +48,6 @@ const FILES = {
   connect: "/sounds/connect.mp3",
   hangup: "/sounds/hangup.mp3",
 } as const;
-const VOLUME = { right: 0.7, wrong: 0.6, done: 0.8, tap: 0.35, scribble: 0.5, swish: 0.5, sparkle: 0.45, ring: 0.5, connect: 0.5, hangup: 0.5 } as const;
 type Kind = keyof typeof FILES;
 const loaded = new Map<Kind, HTMLAudioElement>();
 function sample(kind: Kind) {
@@ -105,7 +105,6 @@ export function play(kind: Kind): () => void {
   if (!soundOn()) return () => {};
   try {
     const a = sample(kind).cloneNode(true) as HTMLAudioElement; // (a copy, so quick taps can overlap)
-    a.volume = VOLUME[kind];
     a.play().catch(() => synth(kind));
     return () => a.pause();
   } catch {

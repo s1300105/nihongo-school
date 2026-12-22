@@ -13,7 +13,7 @@ import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
 import { allContent, rankContent, rankItems, syllabusPlaces } from "./syllabus";
-import { allRows } from "./rows";
+import { allRows, must } from "./rows";
 import { belowRank, taughtBefore } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
 
@@ -55,15 +55,17 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
   const [content, before, { data: seen }, { count }, { data: memory }, items] = await Promise.all([
     rankContent(s, place.rank),
     taughtBefore(s, place.rank, place.seq),
-    s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", place.rank),
-    s.supabase
-      .from("place_runs")
-      .select("id", { count: "exact", head: true })
-      .eq("student_id", s.userId)
-      .eq("place_id", placeId)
-      .eq("lesson", lesson)
-      .not("finished_at", "is", null),
-    s.supabase.from("item_memory").select("code, due_at, last_review_at, last_grade").eq("student_id", s.userId).eq("rank", place.rank),
+    must(s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", place.rank)),
+    must(
+      s.supabase
+        .from("place_runs")
+        .select("id", { count: "exact", head: true })
+        .eq("student_id", s.userId)
+        .eq("place_id", placeId)
+        .eq("lesson", lesson)
+        .not("finished_at", "is", null),
+    ),
+    must(s.supabase.from("item_memory").select("code, due_at, last_review_at, last_grade").eq("student_id", s.userId).eq("rank", place.rank)),
     rankItems(s, place.rank),
   ]);
   const here = content.find((p) => p.seq === place.seq);

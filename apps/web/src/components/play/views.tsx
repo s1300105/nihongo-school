@@ -110,6 +110,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
                 play("tap");
                 if (ja) speak(o);
               }}
+              aria-pressed={i === picked}
               className={`${optionClass(state)} low:py-2`}
             >
               <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? show(o) : o}</span>
@@ -330,6 +331,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
               setPicked(i);
               play("tap");
             }}
+            aria-pressed={i === picked}
             className={`jp min-w-16 ${optionClass(checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle")} justify-center text-xl`}
             style={{ width: "auto" }}
           >
@@ -497,6 +499,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
                   play("tap");
                 }}
                 aria-label={`Picture ${i + 1}`}
+                aria-pressed={i === picked}
                 className={`${optionClass(state)} relative aspect-square justify-center p-3`}
               >
                 <span className="absolute top-2 left-2 flex size-6 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
@@ -578,6 +581,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                   setLeft(i);
                   speak(p.ja);
                 }}
+                aria-pressed={left === i}
                 className={`jp ${cell(found.has(p.en), left === i, miss?.l === i)}`}
               >
                 {show(p.ja)}
@@ -588,7 +592,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
         <ul className="space-y-3">
           {right.map((p, i) => (
             <li key={p.en}>
-              <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} className={cell(found.has(p.en), rightPick === i, miss?.r === i)}>
+              <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} aria-pressed={rightPick === i} className={cell(found.has(p.en), rightPick === i, miss?.r === i)}>
                 {p.en}
               </button>
             </li>
@@ -822,6 +826,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
                   setPicked(i);
                   play("tap");
                 }}
+                aria-pressed={picked === i}
                 className={`relative rounded-xl px-2 py-0.5 transition ${
                   checked && i === x.wrong
                     ? "bg-rose-50 text-rose-600 ring-2 ring-rose-400"
@@ -886,6 +891,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
               setPicked(v);
               play("tap");
             }}
+            aria-pressed={picked === v}
             className={`flex flex-col items-center gap-1 rounded-3xl py-5 text-lg font-extrabold transition ${tone(v)}`}
           >
             {v ? <Check className="size-9 text-emerald-500" strokeWidth={3} aria-hidden /> : <XIcon className="size-9 text-rose-500" strokeWidth={3} aria-hidden />}

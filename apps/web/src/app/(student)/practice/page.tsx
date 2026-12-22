@@ -10,7 +10,7 @@ import { CHARACTERS } from "@/lib/mascot";
 /** A big scene: words and buttons on the left, a character standing on the right (in the top corner on a phone). */
 const scene = "relative overflow-hidden rounded-[32px] sm:min-h-[340px]";
 const words = "relative z-10 flex flex-col p-7 sm:absolute sm:inset-y-0 sm:left-0 sm:max-w-[60%] sm:p-11";
-const figure = "absolute top-4 right-3 z-0 w-32 sm:top-auto sm:right-14 sm:bottom-[-36px] sm:w-[300px]";
+const figure = "absolute top-4 right-3 z-0 w-32 narrow:w-24 sm:top-auto sm:right-14 sm:bottom-[-36px] sm:w-[300px]";
 /** The lines beside the character on a phone keep clear of it. */
 const clear = "pr-28 sm:pr-0";
 const outline =

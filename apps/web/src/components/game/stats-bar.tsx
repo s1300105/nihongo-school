@@ -13,7 +13,7 @@ export function StatsBar({ g, week }: { g: Game; week: { day: string; xp: number
   const tier = tierOf(g.league_tier);
   return (
     <div className="game flex items-center gap-1">
-      <Link href="/vocabulary" aria-label="Look up a word" className={`${chip} text-stone-500`}>
+      <Link href="/vocabulary" aria-label="Look up a word" className={`${chip} narrow:hidden text-stone-500`}>
         <Search className="size-5" strokeWidth={2.6} aria-hidden />
       </Link>
       <Pop
@@ -103,7 +103,7 @@ export function StatsBar({ g, week }: { g: Game; week: { day: string; xp: number
         </div>
       </Pop>
 
-      <Link href="/leagues" className={`${chip} ${tier.text}`} aria-label={`${tier.name} league`}>
+      <Link href="/leagues" className={`${chip} narrow:hidden ${tier.text}`} aria-label={`${tier.name} league`}>
         <span className={`size-5 rounded-md bg-gradient-to-br ${tier.color}`} aria-hidden />
         <span className="hidden sm:inline">{g.week_xp}</span>
       </Link>

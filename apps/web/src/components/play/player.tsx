@@ -12,6 +12,7 @@ import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
 import { play, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
@@ -214,10 +215,31 @@ function Play({
     if (once && checked && graded) next();
   }, [once, checked, graded, next]);
 
+  // Whether the student is going round with Tab: then Enter presses what is in focus, and each new question starts at
+  // its top. (After a tap the focus stays on what was tapped, so Enter means Check there.)
+  const tabbing = useRef(false);
+  useEffect(() => {
+    const onTab = (e: KeyboardEvent) => e.key === "Tab" && (tabbing.current = true);
+    const onPointer = () => (tabbing.current = false);
+    window.addEventListener("keydown", onTab);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onTab);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, []);
+  const page = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (tabbing.current && (!document.activeElement || document.activeElement === document.body)) page.current?.focus({ preventScroll: true });
+  }, [pos]);
+
   // Enter checks, then continues.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" || reward || saving) return;
+      if (quit && e.key === "Escape") setQuit(false);
+      // (Enter also ends a word being typed in kana: that is not an answer yet)
+      if (e.key !== "Enter" || e.isComposing || reward || saving || quit) return;
+      if (enterPresses(document.activeElement, tabbing.current, answer.current.ready)) return;
       e.preventDefault();
       if (resting) setRested(true);
       else if (!graded || checked) next();
@@ -225,7 +247,7 @@ function Play({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [graded, checked, check, next, reward, saving, resting]);
+  }, [graded, checked, check, next, reward, saving, resting, quit]);
 
   if (reward) {
     const total = [...first.values()].length;
@@ -284,7 +306,7 @@ function Play({
       </header>
 
       {/* The exercise */}
-      <main className={`relative mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
+      <main ref={page} tabIndex={-1} className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
@@ -400,7 +422,7 @@ function Play({
               </button>
             </div>
           ) : !graded || checked ? (
-            <button type="button" onClick={() => next()} className={`${result && !result.right ? btn.ai : btn.cover} sm:w-48`} autoFocus>
+            <button key="next" type="button" onClick={() => next()} className={`${result && !result.right ? btn.ai : btn.cover} sm:w-48`} autoFocus>
               {result ? (
                 result.right ? (
                   <>
@@ -424,12 +446,12 @@ function Play({
       </footer>
 
       {quit ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Quit">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal aria-label="Quit">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center ring-[1.5px] ring-stone-200">
             <Mascot character={character} action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
-            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`}>
+            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} autoFocus>
               Keep learning
             </button>
             <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-600`}>

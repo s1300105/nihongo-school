@@ -28,7 +28,7 @@ import {
   TypeView,
 } from "@/components/play/views";
 import { GlossaryProvider } from "@/components/word-card";
-import { PARTS, shownOf, type Review, type Step } from "@/lib/admin-review";
+import { shownOf, type Review, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { BuiltCall } from "@/lib/syllabus/content";
@@ -40,7 +40,7 @@ const CALLER: Record<string, string> = { kappa: "Kappa", tanuki: "Tanuki", kitsu
 const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `あなた：${l.ja}` : `${CALLER[l.who] ?? l.who}：${l.ja}`)).join(" / ");
 
 /**
- * A place walked through step by step as a student meets it (its three lessons, the phone call, Kappa's notebook),
+ * A place walked through step by step as a student meets it (its lessons, the phone call, Kappa's notebook),
  * each screen shown with the lesson's own parts, a Check button as in the lesson, and a review panel under it.
  * The list beside it shows every step in order with its review.
  */
@@ -58,7 +58,7 @@ export function ReviewWalk({
   call: BuiltCall | null;
   meet: BuiltCall | null;
   glossary: GlossEntry[];
-  gates: (ScriptGateData | null)[];
+  gates: Record<number, ScriptGateData | null>; // by lesson number
   reviews: Review[];
 }) {
   const { reviews, set } = useReviews(initial);
@@ -90,7 +90,7 @@ export function ReviewWalk({
   const done = steps.filter((s) => reviews.has(s.key)).length;
   const problems = steps.filter((s) => reviews.get(s.key)?.verdict === "problem" && !reviews.get(s.key)?.resolved).length;
   const nextOpen = steps.findIndex((s, i) => i > at && !reviews.has(s.key));
-  const gate = step?.kind === "exercise" ? gates[step.lesson - 1] : null;
+  const gate = step?.kind === "exercise" ? (gates[step.lesson] ?? null) : null;
 
   if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
   return (
@@ -144,7 +144,7 @@ export function ReviewWalk({
 
       {/* Every step, in order */}
       <nav aria-label="画面の一覧" className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
-        {PARTS.map((part) => {
+        {[...new Set(steps.map((s) => s.part))].map((part) => {
           const mine = steps.map((s, i) => [s, i] as const).filter(([s]) => s.part === part);
           if (!mine.length) return null;
           return (

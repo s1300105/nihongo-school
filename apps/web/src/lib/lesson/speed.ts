@@ -4,7 +4,7 @@
  * which sentence says this (the same sentence with other words in the word's place).
  */
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
-import { rng } from "./build";
+import { type Readings, rng } from "./build";
 import { makeKit, PARTICLES } from "./kit";
 
 export type SpeedQuestion = {
@@ -15,6 +15,7 @@ export type SpeedQuestion = {
   picture?: string;
   say?: string;
   options: string[];
+  readings?: Readings;
   optionsJa: boolean;
   answer: number;
 };
@@ -50,6 +51,7 @@ export function speedQuestions(words: readonly BuiltWord[], seed: number, count 
       prompt: x.prompt,
       promptJa: x.promptJa,
       ...(x.mark ? { mark: x.mark } : {}),
+      ...(x.readings ? { readings: x.readings } : {}),
       ...(x.say ? { say: x.say } : {}),
       options: x.options,
       optionsJa: x.optionsJa,

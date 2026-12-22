@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { knowsGrammar, readsSentence, TAG_ONLY_GRAMMAR } from "./readable";
+import { knowsGrammar, practised, readsSentence, TAG_ONLY_GRAMMAR } from "./readable";
 
 // Tags as the N4 tagger gives them (lib/syllabus/check.ts tagText), for sentences of N4 1-2 and 1-6.
 const todokeru = { words: ["w-todokeru", "w-nimotsu"], grammar: [["G01"], ["G20"], ["G17"], ["G128"]] }; // いったんさんは荷物を届けます。
@@ -23,5 +23,11 @@ describe("what a sentence needs to be read (docs/依頼/app/2026-12-21_reviewか
     expect(knowsGrammar([["G170"]], n5)).toBe(false);
     expect(knowsGrammar([["G170", "G128"]], n5)).toBe(false);
     expect(knowsGrammar([["G128"], ["G129"]], new Set())).toBe(true);
+  });
+
+  it("counts only what is known as practised: the tag once its point is taught, and no sooner", () => {
+    expect(practised(todokeru, n5)).toEqual(["w-todokeru", "w-nimotsu", "G01", "G20", "G17"]);
+    expect(practised(todokeru, new Set([...n5, "G128"]))).toContain("G128");
+    expect(practised(deteiru, n5)).toEqual(["w-deru", "w-kaigi", "G05", "G01", "G21", "G48", "G52", "G17"]);
   });
 });

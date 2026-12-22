@@ -34,7 +34,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | プロジェクト | AI | 役割 | 持ち場（変えてよい所） | 場所 | ブランチ |
 |---|---|---|---|---|---|
 | **nihongo-app** | Claude Code | 開発・取りまとめ：アプリ、データベース、文書、世界観の番人。全員の PR の点検、`main` への取り込み、本番への反映、録音の作成 | ほかの 3 つの持ち場以外のすべて（`apps/web/src/`・`supabase/`・`worker/`・`docs/`・`AGENTS.md`・`.github/` など） | クラウド | `claude/app-…`（`claude/build-foundation` も） |
-| **nihongo-content** | Claude Code | 教材：町と場所の教材を書く・検査する。教えた語の点検 | `content/syllabus/`・`tools/syllabus/`・`docs/N5_シラバス.md`・`docs/教材の書き方.md`・`docs/教材の構成.md` | クラウド | `claude/content-…` |
+| **nihongo-content** | Claude Code | 教材：町と場所の教材を書く・検査する。教えた語の点検 | `content/syllabus/`・`tools/syllabus/`・`docs/N5_シラバス.md`・`docs/教材の書き方.md`・`docs/教材の構成.md`（例外：`apps/web/src/lib/furigana-words.json` は、`scripts/furigana.ts` で作り直した結果だけ入れてよい） | クラウド | `claude/content-…` |
 | **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
@@ -74,7 +74,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 
    出ている依頼（状態が「出した」）があれば、すぐ「受けた」にし、今の作業の区切りがつきしだい実行する。急ぎでなく今の作業を先にするときも、「受けた」にはすぐする。
 2. **自分の持ち場の外を変えたいときは、変えずに依頼を出す。** 受ける側のフォルダに、1 件 1 ファイルで置く。`docs/依頼/` だけは、どの担当も書いてよい（持ち場の例外）。ファイル名は `<出した日>_<出す側>から<受ける側>_<中身>.md`。いくつもの担当に頼むときは、受ける側ごとに 1 件ずつ分ける。
-3. **依頼の出し入れは、依頼専用の PR でする。** 依頼を出す・「受けた」にする・取り下げるときは、`docs/依頼/` だけを変える PR を出す（作業の PR に混ぜない）。この PR は、CI が通れば自動で `main` に入る（`.github/workflows/requests-automerge.yml`。同じリポジトリのブランチで、下書きでなく、ファイルを消さないものに限る）。こうして、依頼が PR の中に置かれたまま放っておかれないようにする。ほかの依頼と一覧（`README.md`）だけがぶつかったときも、一覧を作り直して自動で入る（`tools/requests/merge-main.sh`）。
+3. **依頼の出し入れは、依頼専用の PR でする。** 依頼を出す・「受けた」にする・取り下げるときは、`docs/依頼/` だけを変える PR を出す（作業の PR に混ぜない）。この PR は、CI が通れば自動で `main` に入る（`.github/workflows/requests-automerge.yml`。同じリポジトリのブランチで、下書きでなく、ファイルを消さないものに限る）。こうして、依頼が PR の中に置かれたまま放っておかれないようにする。ほかの依頼と一覧（`README.md`）だけがぶつかったときも、一覧を作り直して自動で入る（`tools/requests/merge-main.sh`）。出したときにもう `main` とぶつかっている PR は、GitHub が CI を走らせないので、`main` が変わるたびと 30 分ごとに探し、一覧を作り直して依頼の検査だけを通してから入れる（`tools/requests/automerge.sh`）。
 4. **依頼の頭に記録欄を書く。** 状態・出す側・受ける側・出した日・受けた日・済んだ日・PR の行（形は [docs/やり取りの決まり.md](docs/やり取りの決まり.md) の 4 節）。どの担当がどの担当に、いつ出し、いつ受けられ、いつ済んだかは、この記録欄だけが正。
 5. **状態は 出した → 受けた → 作業中 → 済み（または 取り下げ）。** 状態を変えるのは受ける側だけ。
    - 「受けた」：依頼を読んだらすぐ、受けた日を書き、依頼専用の PR で出す（自動で `main` に入る）。
@@ -92,7 +92,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と場所への割り当て（`n5/places.txt`）、場所ごとの教材 | CSV・JSON |
@@ -120,6 +120,7 @@ scripts/db-test.sh           # 手元の Postgres に全マイグレーション
 scripts/db-test.sh --serve   # テスト用の DB を立てたままにし、TEST_DATABASE_URL を表示する
 cd worker && TEST_DATABASE_URL=... uv run pytest
 python3 -I tools/syllabus/check_n5.py --write   # 町と場所への割り当てを検査し、docs/N5_シラバス.md を作り直す
+(cd apps/web && pnpm exec tsx scripts/furigana.ts)   # 教材の漢字の読みの一覧（ふりがな）を作り直す（教材に新しい漢字の語が入ったとき。足りないとテストが止まる）
 python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
 

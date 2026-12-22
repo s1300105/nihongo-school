@@ -183,7 +183,7 @@ export function AppShell({
       </aside>
 
       {/* Top bar (phones and tablets) */}
-      <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/85 backdrop-blur lg:hidden">
+      <header className="@container sticky top-0 z-30 border-b border-stone-200/80 bg-white/85 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
           <Brand subtitle={subtitle} small={!!top} />
           {top ? (
@@ -231,6 +231,7 @@ export function AppShell({
       {/* Bottom tabs (phones, students) */}
       {mobileTabs ? (
         <nav
+          data-tabs
           className="fixed inset-x-0 bottom-0 z-30 flex border-t border-stone-200/80 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
           aria-label="Main"
         >

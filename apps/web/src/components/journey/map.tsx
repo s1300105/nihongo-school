@@ -32,6 +32,7 @@ import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./m
 import { createNature } from "./nature";
 import { bakeAhead, dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
+import { pageHeld, whenFree } from "./hold";
 import { freeScene, keepRenderer, loadRegion, takeRenderer } from "./stay";
 import { createWorld, type TileInfo } from "./world";
 
@@ -64,7 +65,6 @@ const SKY = "#e6f0ea"; // a soft spring haze
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
-const LEAVE_HOLD = 6000; // ms the map stands still after a link is pressed
 const FADE = 0.45; // seconds to fade through white between the map and the journey
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
@@ -325,7 +325,10 @@ export function JourneyMap({
     let again = 0;
     const get = () =>
       loadRegion<Region>(regionId).then(
-        (r) => live && setRegion(r),
+        async (r) => {
+          await whenFree(pageHeld, () => !live);
+          setRegion(r); // (the map is built)
+        },
         (e) => {
           console.error("journey map: the region's description did not load; trying again", e);
           if (live) again = window.setTimeout(get, 3000);
@@ -421,7 +424,11 @@ export function JourneyMap({
       const i = list.indexOf(o);
       if (i >= 0) list.splice(i, 1);
     };
+    let left = false; // the page has gone on
+    const held = () => left || (phase.kind === "map" && pageHeld());
+    const free = () => whenFree(held, () => left);
     const world = createWorld({
+      free,
       base: `/world/${regionId}`,
       tiles: region.tiles,
       kit: region.kit,
@@ -729,11 +736,9 @@ export function JourneyMap({
     // around. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
     // tiles behind it).
     camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
-    let left = false; // the page has gone on
     const firstLoad = () =>
-      world.want([focus], REACH_MAP, baking).then(() => (left ? undefined : finish.warm())).then(
+      world.want([focus], REACH_MAP, baking).then(free).then(() => finish.warm()).then(free).then(
         () => {
-          if (left) return;
           ready3d = true; // the next frame is drawn
           requestAnimationFrame(() => {
             setReady(true); // ... and shown
@@ -755,7 +760,7 @@ export function JourneyMap({
         },
       );
     let retry = 0;
-    const baking = bakeAhead();
+    const baking = bakeAhead(held);
     void firstLoad();
     const pan = new THREE.Vector3();
     let distance = 1;
@@ -848,14 +853,6 @@ export function JourneyMap({
       e.preventDefault();
       distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, region.rim ? 1.3 : 1.8);
     };
-    // Once a link is pressed the map stands still: on a slow device its frames would hold up the page being opened.
-    // (Should that page not come, it goes on after a while.)
-    let holdUntil = 0;
-    const leaving = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
-      if (a && !a.target && a.pathname !== window.location.pathname && !e.metaKey && !e.ctrlKey && !e.shiftKey && phase.kind === "map") holdUntil = performance.now() + LEAVE_HOLD;
-    };
-    document.addEventListener("click", leaving, true);
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -922,7 +919,7 @@ export function JourneyMap({
      * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
      */
     const draw = () => {
-      if (!ready3d || performance.now() < holdUntil) return;
+      if (!ready3d || held()) return;
       const scale = MIRROR[finish.quality];
       nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
       const shadows = renderer.shadowMap;
@@ -1163,7 +1160,7 @@ export function JourneyMap({
       camera.lookAt(focus);
       aimSun(focus);
       breathe(focus, dt, false);
-      world.update(dt, focus, REACH_MAP);
+      if (!held()) world.update(dt, focus, REACH_MAP);
       draw();
 
       // The HTML on top: the kappa, the places and the towns.
@@ -1236,7 +1233,6 @@ export function JourneyMap({
       baking();
       cancelAnimationFrame(raf);
       ro.disconnect();
-      document.removeEventListener("click", leaving, true);
       box.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -1380,7 +1376,7 @@ export function JourneyMap({
               {stops?.[i]?.lessons.length ? (
                 <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm">
                   {stops[i].lessons.map((x, k) => (
-                    <span key={k} className={`size-2 rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
+                    <span key={k} className={`${stops[i].lessons.length > 5 ? "size-1.5" : "size-2"} rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
                   ))}
                 </span>
               ) : null}
@@ -1691,14 +1687,15 @@ function StartCard({ stop }: { stop: Stop }) {
       className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}` : "Next lesson"}</p>
+        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
         <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
         <span className="mt-1.5 flex gap-1" aria-hidden>
           {stop.lessons.map((l, k) => (
             <span
               key={k}
-              className={`h-1.5 rounded-full transition-all ${
-                l.status === "done" ? "w-6 bg-emerald-500" : k === i ? "w-6 bg-gradient-to-r from-emerald-400 to-emerald-200" : "w-3 bg-stone-300/80"
+              // (a place with practice has up to ten: they share the width)
+              className={`h-1.5 rounded-full transition-all ${stop.lessons.length > 5 ? "max-w-6 min-w-0 flex-1" : l.status === "done" || k === i ? "w-6" : "w-3"} ${
+                l.status === "done" ? "bg-emerald-500" : k === i ? "bg-gradient-to-r from-emerald-400 to-emerald-200" : "bg-stone-300/80"
               }`}
             />
           ))}
@@ -1726,7 +1723,10 @@ function StopDetail({ stop }: { stop?: Stop }) {
               {x.status === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
-              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>{x.title}</p>
+              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>
+                {x.title}
+                {x.name ? ` · ${x.name}` : ""}
+              </p>
               <p className="truncate text-xs font-bold text-stone-400">{x.unit}</p>
               <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
                 {[0, 1, 2].map((k) => (

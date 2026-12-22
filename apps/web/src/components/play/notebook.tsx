@@ -6,7 +6,7 @@ import { MascotSays } from "@/components/mascot";
 import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { Hanamaru, PenCircle } from "./homework";
-import { useShow } from "./script";
+import { useRuby } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, type Answer } from "./views";
 
@@ -15,6 +15,11 @@ type Mark = Extract<Exercise, { kind: "mark" }>;
 type Phase = "mark" | "fix";
 
 const key = (line: number, part: number) => `${line}:${part}`;
+/** The text before and after a piece of a line, which its furigana goes by. */
+const around = (parts: readonly { text: string }[], j: number) => ({
+  before: parts.slice(0, j).map((p) => p.text).join(""),
+  after: parts.slice(j + 1).map((p) => p.text).join(""),
+});
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const PROUD = {
   translate: ["I translated the teacher's English. Perfect, right?", "Translation done! Word for word, I'm sure.", "Easy! The teacher's English, in perfect Japanese."],
@@ -28,7 +33,7 @@ const PROUD = {
  * checking, the red pen puts right what was missed, and every mistake shows its reason.
  */
 export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; onAnswer: (a: Answer) => void }) {
-  const show = useShow();
+  const ruby = useRuby();
   const [phase, setPhase] = useState<Phase>("mark");
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [picks, setPicks] = useState<Map<string, number>>(new Map());
@@ -108,7 +113,7 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
             <p key={i} className="jp text-[22px] leading-[2.75rem] [line-break:strict] sm:text-2xl">
               {l.parts.map((p, j) => {
                 const k = key(i, j);
-                if (!p.tile) return <span key={j}>{show(p.text)}</span>;
+                if (!p.tile) return <span key={j}>{ruby(p.text, around(l.parts, j))}</span>;
                 const marked = marks.has(k);
                 const real = mistakes.has(k);
                 // Once the marks are in, a mark on a right piece turns grey; after checking, every mistake is struck
@@ -127,10 +132,10 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
                         phase === "mark" && !checked ? "underline decoration-stone-300 decoration-dotted decoration-2 underline-offset-[7px] hover:bg-amber-100/70" : ""
                       } ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}
                     >
-                      {show(p.text)}
+                      {ruby(p.text, around(l.parts, j))}
                       {marked || corrected ? <PenCircle color={wrongMark ? "#a8a29e" : "#e11d48"} /> : null}
                     </button>
-                    {fix ? <span className="animate-pop ml-1 font-black text-rose-600">{show(fix)}</span> : null}
+                    {fix ? <span className="animate-pop ml-1 font-black text-rose-600">{ruby(fix, around(l.parts, j))}</span> : null}
                   </span>
                 );
               })}
@@ -176,7 +181,7 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
             return (
               <div key={k} className="space-y-2">
                 <p className="font-black text-stone-700">
-                  How do you fix <span className="jp rounded-md bg-rose-100 px-1.5 text-rose-700">{show(l.parts[j].text)}</span>?
+                  How do you fix <span className="jp rounded-md bg-rose-100 px-1.5 text-rose-700">{ruby(l.parts[j].text, { before, after })}</span>?
                 </p>
                 <ul className="grid gap-2.5">
                   {m.options.map((o, n) => {
@@ -185,9 +190,9 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
                       <li key={n}>
                         <button type="button" disabled={checked} onClick={() => pick(k, n)} aria-pressed={picks.get(k) === n} className={optionClass(state)}>
                           <span className="jp text-xl leading-snug">
-                            {show(before)}
-                            {o ? <span className="mx-px rounded-md bg-amber-200/70 px-1 font-black text-amber-950">{show(o)}</span> : <span className="mx-px rounded-md bg-amber-200/70 px-1 text-sm font-black text-amber-950">(remove it)</span>}
-                            {show(after)}
+                            {ruby(before, { after: o + after })}
+                            {o ? <span className="mx-px rounded-md bg-amber-200/70 px-1 font-black text-amber-950">{ruby(o, { before, after })}</span> : <span className="mx-px rounded-md bg-amber-200/70 px-1 text-sm font-black text-amber-950">(remove it)</span>}
+                            {ruby(after, { before: before + o })}
                           </span>
                         </button>
                       </li>
@@ -208,7 +213,7 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
           {none ? <p className="text-sm font-extrabold text-emerald-700">Kappa got this one right.</p> : null}
           {x.lines.map((l, i) => (
             <div key={i}>
-              <p className={`jp text-lg font-bold ${l.mistake ? "text-emerald-800" : "text-emerald-900/70"}`}>{show(l.right)}</p>
+              <p className={`jp text-lg font-bold ${l.mistake ? "text-emerald-800" : "text-emerald-900/70"}`}>{ruby(l.right)}</p>
               {x.page === "essay" ? <p className="text-xs font-semibold text-stone-500">{l.en}</p> : null}
               {l.mistake ? <p className="text-sm font-semibold text-emerald-900/80">{l.mistake.why}</p> : null}
             </div>

@@ -135,6 +135,19 @@ describe("buildPlaceLesson", () => {
     expect(kinds(12)).toContain("type");
   });
 
+  it("never asks to fill a gap in the sentence just read (review-38)", () => {
+    market.forEach((place, i) => {
+      for (const lesson of [1, 2, 3] as const)
+        for (const seed of [1, 2, 3]) {
+          const { exercises } = buildPlaceLesson(input(lesson, { place, earlier: market.slice(0, i), before: new Set(syllabusPlaces.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((x) => x.code))), seed }));
+          exercises.forEach((x, j) => {
+            const last = exercises[j - 1];
+            if (x.kind === "fill" && last?.kind === "choice") expect(x.say).not.toBe(last.prompt);
+          });
+        }
+    });
+  });
+
   it("fills gaps with one right answer: never a particle that could stand in for it", () => {
     const fills = [1, 2, 3, 4, 5, 6].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "fill");
     expect(fills.length).toBeGreaterThan(0);
@@ -398,6 +411,8 @@ describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_�
         const { exercises, items, tested } = buildPlaceLesson({ place: p, earlier: town.slice(Math.max(0, i - 8), i), before, seen: new Map(seen), lesson, firstTime: true, seed: 1 });
         for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
         expect(tested).toHaveLength(exercises.length);
+        // (review-38: lessons with many letters and new words had up to 59)
+        expect(exercises.length).toBeLessThanOrEqual(50);
         let row = 0;
         for (const [j, x] of exercises.entries()) {
           const last = exercises[j - 1];

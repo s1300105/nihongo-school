@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OfflineBar } from "@/components/offline-bar";
 import { SessionFromLink } from "@/components/session-from-link";
 import "./globals.css";
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SessionFromLink />
         {children}
+        <OfflineBar />
       </body>
     </html>
   );

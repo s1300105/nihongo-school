@@ -211,14 +211,17 @@ export function makeKit(ctx: KitContext) {
   };
   /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
   const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean, card = false): InSentence | null => {
-    const found = ctx.sentences
+    const all = ctx.sentences
       .filter((x) => x.words.includes(w.code) && (!ok || ok(x)) && (!readable || readable(x)))
       .flatMap((x) => {
         const m = markOf(x.ja, w);
         return m ? [{ s: x, ...m }] : [];
       });
-    const wanted = chosen ? found.find((f) => f.s.ja === chosen) : undefined;
+    const wanted = chosen ? all.find((f) => f.s.ja === chosen) : undefined;
     if (wanted) return wanted;
+    // (not the sentence just on the screen, while there is another: a gap in it would only be copied; review-38)
+    const others = all.filter((f) => f.s.ja !== recent.at(-1));
+    const found = others.length ? others : all;
     if (found.length) {
       const fewest = Math.min(...found.map((f) => used.get(f.s.ja) ?? 0));
       const least = found.filter((f) => (used.get(f.s.ja) ?? 0) === fewest).sort((p, q) => p.s.ja.length - q.s.ja.length);
@@ -302,6 +305,8 @@ export function makeKit(ctx: KitContext) {
     if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
+    // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
+    if ((before + after).includes(c.mark)) return [];
     // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
     // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
     // sentences with the word.
@@ -555,6 +560,7 @@ export function makeKit(ctx: KitContext) {
     only,
     focus,
     shown,
+    copied: (x: Exercise) => x.kind === "fill" && x.say === recent.at(-1), // a gap in the sentence just on the screen, whole
     inSentence,
     sentenceFor,
     meaningOf,

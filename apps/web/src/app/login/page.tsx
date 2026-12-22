@@ -1,13 +1,12 @@
-import { BookOpen, Bot, Layers, Video } from "lucide-react";
+import { BookOpen, Layers, Phone } from "lucide-react";
 import Link from "next/link";
 import { inNativeAppRequest } from "@/lib/server/native";
 import { LoginForm } from "./login-form";
 
-const WEEK = [
-  { icon: BookOpen, title: "Prepare", text: "15 min" },
-  { icon: Bot, title: "Practise with AI", text: "15 min" },
-  { icon: Video, title: "Small-group lesson", text: "50 min" },
-  { icon: Layers, title: "Review", text: "5 min a day" },
+const PARTS = [
+  { icon: BookOpen, title: "Lessons", text: "About 5 minutes each, town by town" },
+  { icon: Phone, title: "Calls from yokai", text: "Listen, and answer in Japanese" },
+  { icon: Layers, title: "Review", text: "What you are about to forget, a few minutes a day" },
 ];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
@@ -25,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="relative max-w-md">
           <h2 className="text-4xl font-bold leading-tight tracking-tight">Speak Japanese a little better every week.</h2>
           <ul className="mt-8 space-y-4">
-            {WEEK.map(({ icon: Icon, title, text }) => (
+            {PARTS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex items-center gap-3">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
                   <Icon className="size-5" aria-hidden />

@@ -46,7 +46,16 @@
     ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this port long ago was Ningyo's friend."],
     ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."],
     ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
-    ["祖父は戦争の話をしました。", "My grandfather talked about the war."]
+    ["祖父は戦争の話をしました。", "My grandfather talked about the war."],
+    ["この高校は長い歴史があります。", "This high school has a long history."],
+    ["大学生が古い船を塗りました。", "University students painted the old boat."],
+    ["昔のねだんは、はっきり分かりません。", "The old prices aren't clearly known."],
+    ["船に赤い色を足して塗りました。", "I added red and painted the boat."],
+    ["港の近くに学校を建てました。", "They built a school near the harbour."],
+    ["船を塗るのはこの島の習慣です。", "Painting boats is a custom of this island."],
+    ["たいてい、古い船は黒く塗ります。", "Old boats are usually painted black."],
+    ["だいたいの歴史は分かりました。", "I understand most of the history."],
+    ["普通の色じゃなくて、変な色に塗りました。", "I painted it in a strange colour, not a normal one."]
   ],
   "dialogue": [
     ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This port has a long history. People long ago made it."],

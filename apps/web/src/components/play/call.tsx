@@ -11,6 +11,7 @@ import { CALLER_LOOK } from "@/lib/caller-look";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import { saidLine } from "@/lib/lesson/kana";
+import { playKey } from "@/lib/lesson/saving";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
@@ -47,7 +48,7 @@ export function CallScreen(props: {
   mode?: "call" | "meet";
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
-  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+  finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
 }) {
   return (
     <ScriptProvider gate={props.gate}>
@@ -59,11 +60,12 @@ export function CallScreen(props: {
 }
 
 /** A talk's course, shared by the call screen and a meeting on the map: the other side's lines, your turns, the end. */
-function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promise<Reward | { error: string }>, opts: { meet: boolean; start: "meeting" | "ringing" | "dialing" }) {
+function useTalk(call: BuiltCall, finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>, opts: { meet: boolean; start: "meeting" | "ringing" | "dialing" }) {
   const { meet } = opts;
   const voice = voiceOfCaller(call.from);
   const turns = useMemo(() => call.lines.filter(isTurn), [call.lines]);
 
+  const [key] = useState(playKey); // (for saving it once)
   const [phase, setPhase] = useState<"meeting" | "ringing" | "dialing" | "talking" | "ended">(opts.start);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
@@ -146,7 +148,7 @@ function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promi
     setSaving(true);
     setError(null);
     // (with no connection the call itself throws)
-    const out = await finish(said.filter((s) => s.ok).length, turns.length).catch(() => ({ error: "Could not save. Check your connection." }));
+    const out = await finish(key, said.filter((s) => s.ok).length, turns.length).catch(() => ({ error: "Could not save. Check your connection." }));
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);
@@ -331,7 +333,7 @@ export function RoadTalk(props: {
   place: string;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
-  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+  finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
   start: boolean;
   anchors: { them: React.RefObject<HTMLDivElement | null>; you: React.RefObject<HTMLDivElement | null> };
   onAction: (a: YokaiAction, talking: boolean) => void;

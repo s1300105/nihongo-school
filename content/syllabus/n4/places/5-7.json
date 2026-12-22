@@ -49,7 +49,12 @@
     ["倍のみかんをもらいました。", "I got twice as many tangerines."],
     ["二の倍は四です。", "Double two is four."],
     ["水を少し足しました。", "I added a little water."],
-    ["この国の人口は一億人です。", "This country's population is 100 million."]
+    ["この国の人口は一億人です。", "This country's population is 100 million."],
+    ["赤い線の所が売り場です。", "The sales section is where the red line is."],
+    ["紙の表に書いてあるねだんを払いました。", "I paid the price written on the front of the paper."],
+    ["売り場は店の裏です。", "The sales section is behind the shop."],
+    ["小学校の子どもにおつりを渡しました。", "I gave the change to an elementary school kid."],
+    ["先輩がおつりをくれました。", "An older student gave me the change."]
   ],
   "dialogue": [
     ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The tangerine section is this way."],

@@ -7,7 +7,7 @@ This script validates those headers and regenerates the tables in
 docs/依頼/README.md and docs/依頼/<recipient>/README.md from them.
 
     python3 -I tools/requests/requests.py          # rewrite the tables
-    python3 -I tools/requests/requests.py --check  # fail if anything is off (CI)
+    python3 -I tools/requests/requests.py --check  # fail on a bad header, warn if the tables are old (CI)
 """
 
 from __future__ import annotations
@@ -273,7 +273,7 @@ def stale(reqs: list[Request], today: dt.date) -> list[Request]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
-        "--check", action="store_true", help="書き換えず、食い違いがあれば失敗する"
+        "--check", action="store_true", help="書き換えず、記録欄に間違いがあれば失敗する"
     )
     ap.add_argument("--today", help="古い依頼を調べる日（既定は今日）")
     args = ap.parse_args(argv)
@@ -297,10 +297,11 @@ def main(argv: list[str] | None = None) -> int:
         if path.read_text(encoding="utf-8") == text:
             continue
         if args.check:
-            failed = True
+            # A warning only: a work PR leaves the tables alone, as every other PR changes them too and each merge
+            # would put it in conflict with main. The next request PR writes them again.
             rel = path.relative_to(ROOT).as_posix()
-            msg = "一覧が依頼のファイルと合っていない。python3 -I tools/requests/requests.py を実行してコミットする"
-            print(f"::error file={rel}::{msg}" if gh else f"エラー {rel}: {msg}")
+            msg = "一覧が依頼のファイルより古い（次の依頼専用の PR で作り直す）"
+            print(f"::warning file={rel}::{msg}" if gh else f"警告 {rel}: {msg}")
         else:
             path.write_text(text, encoding="utf-8")
             print(f"書き直した: {path.relative_to(ROOT).as_posix()}")

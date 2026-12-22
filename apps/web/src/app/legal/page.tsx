@@ -10,16 +10,20 @@ export default function LegalPage() {
       <section>
         <h2 className="text-lg font-semibold">What we collect</h2>
         <p>
-          Your name, email, time zone and your study activity (lessons, practice, talks, XP and league results). Your first name
+          Your name, email, time zone and your study activity (lessons, reviews, calls, saved words, XP and league results). Your first name
           and last initial are shown to the learners in your weekly league.
         </p>
       </section>
       <section>
-        <h2 className="text-lg font-semibold">AI processing</h2>
+        <h2 className="text-lg font-semibold">Answering by voice</h2>
         <p>
-          Talks with the mascot are processed by an AI provider to reply and give feedback. Names are replaced by
-          labels before they are sent. Provider data is not used to train models.
+          When you answer by speaking, your browser or phone turns your voice into text, which may use its maker&apos;s own service (such as
+          Google&apos;s or Apple&apos;s). We get the text to check your answer; we never receive or keep the recording.
         </p>
+      </section>
+      <section>
+        <h2 className="text-lg font-semibold">Who helps us run it</h2>
+        <p>Supabase keeps the data, Vercel serves the site, and Paddle takes payments. We do not sell your data or show ads.</p>
       </section>
       <section>
         <h2 className="text-lg font-semibold">Your rights</h2>

@@ -54,7 +54,9 @@
     ["人魚さんの背中はきれいです。", "Ningyo's back is beautiful."],
     ["指にみかんの色が付きました。", "The tangerine stained my fingers orange."],
     ["かっぱさんの首は短いです。", "Kappa's neck is short."],
-    ["僕の家は港の近くです。", "My house is near the harbour."]
+    ["僕の家は港の近くです。", "My house is near the harbour."],
+    ["僕はやっと島に慣れました。", "I've finally gotten used to the island."],
+    ["彼らは島に向かいました。", "They headed for the island."]
   ],
   "dialogue": [
     ["ningyo", "こんにちは。私はこの島の人魚です。", "Hello. I'm the mermaid of this island."],

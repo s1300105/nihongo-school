@@ -56,7 +56,7 @@ export async function loadMemoryState(s: Session) {
   return { rank, met, places, memory, seenMap };
 }
 
-/** The only rank met, or (when the syllabus could not be read) the one with the most met: a review rather than none. */
+/** The only rank met, or (when the syllabus has none of their items) the one with the most met: a review rather than none. */
 const mostMet = (byRank: ReadonlyMap<string, ReadonlySet<string>>) => [...byRank].sort((a, b) => b[1].size - a[1].size)[0]?.[0];
 
 /** Of the items met at each rank, those a review can ask about (in the syllabus, and not a kana rule). */

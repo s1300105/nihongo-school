@@ -11,6 +11,7 @@ type Item = { rank: string; code: string; seq: number };
 function session(items: Item[]): Session {
   const query = (rows: Item[]) => ({
     select: () => query(rows),
+    maybeSingle: async () => ({ data: { version: "v1" } }),
     eq: (_: string, rank: string) => query(rows.filter((r) => r.rank === rank)),
     order: () => query([...rows].sort((a, b) => a.code.localeCompare(b.code))),
     range: async (from: number, to: number) => ({

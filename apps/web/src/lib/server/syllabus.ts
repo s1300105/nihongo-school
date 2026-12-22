@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { Session } from "@/lib/auth";
 import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
@@ -6,23 +7,32 @@ import { allRows } from "./rows";
 
 /**
  * The syllabus is the same for every student (every signed-in user may read it all), so the server keeps what it has
- * read for a few minutes instead of asking the database again on every page. Nothing about a student goes in here.
- * New content put in the database reaches students within KEEP_MS. The admin's content pages read the database
- * directly (lib/server/admin-pages.ts), so a change shows there at once.
+ * read instead of asking for it again on every page. Nothing about a student goes in here.
+ *
+ * Each request first reads the syllabus's version (one tiny row). The database gives it a new one with every write to
+ * the syllabus, however it is made (supabase/migrations/20261222000002_syllabus_version.sql), so new content is on
+ * the students' next page, on every server.
  */
-export const KEEP_MS = 5 * 60_000;
+const kept = new Map<string, { version: string; rows: Promise<unknown[] | null> }>();
 
-const kept = new Map<string, { at: number; rows: Promise<unknown[] | null> }>();
+/** The syllabus's version now, read once per request; null when it cannot be read. */
+const syllabusVersion = cache(async (s: Session): Promise<string | null> => {
+  const { data } = await s.supabase.from("syllabus_version").select("version").maybeSingle();
+  return (data?.version as string | undefined) ?? null;
+});
 
-/** The rows kept under a key, or read now. Requests that come while they are being read share the one read. A read
- * that failed, or came back empty, is not kept: the next page tries again. */
-async function keep<T>(key: string, read: () => Promise<T[] | null>): Promise<readonly T[]> {
+/** The rows kept under a key if they are of the current version, or read now. Requests that come while they are being
+ * read share the one read. A read that failed, or came back empty, is not kept: the next page tries again. Without a
+ * version (it could not be read) nothing kept is trusted, and nothing is kept. */
+async function keep<T>(s: Session, key: string, read: () => Promise<T[] | null>): Promise<readonly T[]> {
+  const version = await syllabusVersion(s);
+  if (!version) return (await read()) ?? [];
   const hit = kept.get(key);
-  if (hit && Date.now() - hit.at < KEEP_MS) {
+  if (hit?.version === version) {
     const rows = await hit.rows;
     if (rows?.length) return rows as T[];
   }
-  const entry = { at: Date.now(), rows: read().catch(() => null) };
+  const entry = { version, rows: read().catch(() => null) };
   kept.set(key, entry);
   const rows = await entry.rows;
   if (!rows?.length && kept.get(key) === entry) kept.delete(key);
@@ -49,7 +59,7 @@ export type SyllabusPlace = {
 export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
   type Town = { number: number; map: string | null; name_en: string };
   type Row = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: Town | Town[] };
-  return keep("places", async () => {
+  return keep(s, "places", async () => {
     const [{ data: places }, { data: content }] = await Promise.all([
       s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en)").order("seq"),
       s.supabase.from("syllabus_content").select("place_id"),
@@ -70,7 +80,7 @@ export function rankContent(s: Session, rank: string): Promise<readonly RankPlac
   type Town = { name_en: string };
   type Place = { seq: number; rank: string; scene_en: string; syllabus_towns: Town | Town[] | null };
   type Row = { content: BuiltPlace; syllabus_places: Place | Place[] };
-  return keep(`content ${rank}`, async () => {
+  return keep(s, `content ${rank}`, async () => {
     const { data } = await s.supabase
       .from("syllabus_content")
       .select("content, syllabus_places!inner(seq, rank, scene_en, syllabus_towns(name_en))")
@@ -98,7 +108,7 @@ export type PlaceTalk = { placeId: string; call: BuiltCall; seq: number; place: 
 export function placeTalks(s: Session, kind: "call" | "meet"): Promise<readonly PlaceTalk[]> {
   type Place = { seq: number; scene_en: string };
   type Row = { place_id: string; call: BuiltCall | null; syllabus_places: Place | Place[] };
-  return keep(`talks ${kind}`, async () => {
+  return keep(s, `talks ${kind}`, async () => {
     const { data } = await s.supabase
       .from("syllabus_content")
       .select(`place_id, call:content->${kind}, syllabus_places!inner(seq, scene_en)`)
@@ -117,7 +127,7 @@ export type RankItem = { code: string; /** The place that teaches it. */ seq: nu
 /** Every item (word, grammar point, kana) of a rank. */
 export function rankItems(s: Session, rank: string): Promise<readonly RankItem[]> {
   type Row = { code: string; kind: string; how: string | null; syllabus_places: { seq: number } | { seq: number }[] | null };
-  return keep(`items ${rank}`, async () => {
+  return keep(s, `items ${rank}`, async () => {
     const { data } = await allRows((from, to) =>
       s.supabase.from("syllabus_items").select("code, kind, how:details->>kind, syllabus_places(seq)").eq("rank", rank).order("kind").order("code").range(from, to),
     );

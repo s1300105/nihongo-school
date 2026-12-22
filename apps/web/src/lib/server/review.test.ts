@@ -17,6 +17,7 @@ function session(tables: Record<string, Row[]>): Session {
     in: (col: string, vs: unknown[]) => query(rows.filter((r) => vs.includes(r[col]))),
     gt: (col: string, v: number) => query(rows.filter((r) => (r[col] as number) > v)),
     order: () => query(rows),
+    maybeSingle: async () => ({ data: rows[0] ?? null }),
     range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
     then: (done: (x: { data: Row[] }) => unknown) => done({ data: rows.slice(0, MAX_ROWS) }),
   });
@@ -32,6 +33,7 @@ function student(ranks: Record<string, { n: number; late: boolean }>): Session {
     item_exposures: all.map((x) => ({ rank: x.rank, code: x.code, seen: 3 })),
     item_memory: all.map((x) => ({ rank: x.rank, code: x.code, due_at: new Date(Date.now() + (x.late ? -DAY : DAY)).toISOString() })),
     syllabus_items: all.map((x) => ({ rank: x.rank, code: x.code, kind: "word", how: null })),
+    syllabus_version: [{ version: "v1" }],
     syllabus_places: Object.keys(ranks).map((rank) => ({ id: rank, rank, seq: 1, number: 1, scene_en: "", syllabus_towns: { number: 1, map: null, name_en: "" } })),
     syllabus_content: Object.keys(ranks).map((rank) => ({
       place_id: rank,

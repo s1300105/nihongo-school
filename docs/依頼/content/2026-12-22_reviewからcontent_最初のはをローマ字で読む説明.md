@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-22 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-22 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [写し13枚（共同作業者向けの下書き）](https://github.com/s1300105/nihongo-school/releases/tag/untagged-a97692cb113ac8e39eeb)、[計画 review-16](../../計画.md) |

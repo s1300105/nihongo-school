@@ -4,8 +4,9 @@
  * context's `rand`, in the order the parts are called, so a seeded lesson stays the same.
  */
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
+import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
-import { shuffle, type Exercise } from "./build";
+import { readingsOf, shuffle, type Exercise } from "./build";
 import { couldSay, goesWith, sameSort } from "./sense";
 import { plain } from "./tiles";
 
@@ -107,10 +108,10 @@ export function waysOf(w: BuiltWord): string[] {
   return [...new Set([label, ...(w.forms ?? []), ...forms])].filter(Boolean).sort((a, b) => b.length - a.length);
 }
 
-/** Where a word stands in a text (the longest way it is written there), or null. */
+/** Where a word stands in a text (the longest way it is written there, and as a word of its own), or null. */
 export function markOf(text: string, w: BuiltWord): { mark: string; at: number } | null {
   for (const way of waysOf(w)) {
-    const at = text.indexOf(way);
+    const at = wordAt(text, way);
     if (at >= 0) return { mark: way, at };
   }
   return null;
@@ -203,6 +204,11 @@ export function makeKit(ctx: KitContext) {
     readable = f;
     have = f ? words : null;
   };
+  // The sentence to ask next, when the caller has chosen it (a practice lesson, lib/lesson/practice.ts).
+  let chosen: string | null = null;
+  const focus = (ja: string | null) => {
+    chosen = ja;
+  };
   /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
   const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean, card = false): InSentence | null => {
     const found = ctx.sentences
@@ -211,6 +217,8 @@ export function makeKit(ctx: KitContext) {
         const m = markOf(x.ja, w);
         return m ? [{ s: x, ...m }] : [];
       });
+    const wanted = chosen ? found.find((f) => f.s.ja === chosen) : undefined;
+    if (wanted) return wanted;
     if (found.length) {
       const fewest = Math.min(...found.map((f) => used.get(f.s.ja) ?? 0));
       const least = found.filter((f) => (used.get(f.s.ja) ?? 0) === fewest).sort((p, q) => p.s.ja.length - q.s.ja.length);
@@ -260,7 +268,7 @@ export function makeKit(ctx: KitContext) {
     const c = inSentence(w);
     if (!c) {
       const o = options(w.meaning, knownNow().map((k) => k.meaning));
-      return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer };
+      return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
     }
     // (wrong meanings: other readable sentences', and when there are few, known words' example sentences')
     const pool = ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.en);
@@ -323,14 +331,14 @@ export function makeKit(ctx: KitContext) {
     const others = shuffle(knownNow().filter((k) => k.picture && !alike(k, w)), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w) };
+    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
   };
   /** "What is this?" with a picture and four Japanese words. */
   const wordOfPicture = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
     const o = options(w.label, knownNow().filter((k) => !alike(k, w)).map((k) => k.label));
     if (o.options.length < 3) return null;
-    return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}` };
+    return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}`, ...readingsOf([...knownNow().filter((k) => o.options.includes(k.label)), w]) };
   };
   /** "How do you read the highlighted word?" for a word written in kanji, in its sentence. */
   const readingOf = (w: BuiltWord): Exercise | null => {
@@ -338,6 +346,11 @@ export function makeKit(ctx: KitContext) {
     if (!KANJI.test(w.label) || w.reading === w.label) return null;
     const c = inSentence(w, (x) => x.ja.includes(w.label));
     if (!c || c.mark !== w.label) return null;
+    // (not where the furigana, shown once answered, would read it another way than the answer: 入口 is いりくち in the
+    // syllabus and いりぐち in the furigana)
+    const at = c.at;
+    const furigana = rubySlice(c.s.ja, at, at + c.mark.length);
+    if (furigana.some((p) => p.ruby) && furigana.map((p) => p.ruby ?? p.text).join("") !== w.reading) return null;
     // The same kanji read as in another word the student has met (一人: ひとり, not いちにん as 一日 いちにち): the
     // wrong readings are the ones a learner would really give. Which is on'yomi and which kun'yomi shows once answered.
     const metWord = (from: string) => knownNow().find((k) => k.code !== w.code && (k.label === from || `${k.label}:${k.reading}` === from));
@@ -351,11 +364,11 @@ export function makeKit(ctx: KitContext) {
         `${w.reading} is ${KIND_NAMES[w.kanjiReading.kind]}.`,
         ...traps.map((t) => `${t.reading} would be ${KIND_NAMES[t.kind]}, as in ${t.word.label} (${t.word.reading}).`),
       ].join(" ");
-      return { kind: "choice", label: "Which reading is right here?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: all, optionsJa: true, answer: all.indexOf(w.reading), correct: `${w.label} — ${w.reading}`, note };
+      return { kind: "choice", label: "Which reading is right here?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: all, optionsJa: true, answer: all.indexOf(w.reading), correct: `${w.label} — ${w.reading}`, asksReading: true, note };
     }
     const o = options(w.reading, knownNow().filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
     if (o.options.length < 3) return null;
-    return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}` };
+    return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}`, asksReading: true };
   };
   /** Type the word missing from its sentence (the English and a picture tell which). */
   const typeOf = (w: BuiltWord): Exercise | null => {
@@ -481,6 +494,7 @@ export function makeKit(ctx: KitContext) {
         optionsJa: true,
         answer: all.indexOf(odd),
         correct: `${odd.label} (${odd.meaning}) — the others are ${main}`,
+        ...readingsOf(all),
       };
       return { x, words: all };
     }
@@ -520,8 +534,10 @@ export function makeKit(ctx: KitContext) {
     return { x, s: target.x };
   };
   /** What a sentence means, from the meanings of other readable sentences. */
-  const sentenceMeaning = (s: BuiltSentence): Exercise => {
-    const o = options(s.en, ctx.sentences.map((x) => x.en));
+  const sentenceMeaning = (s: BuiltSentence, near = false): Exercise => {
+    // (`near`: wrong meanings from sentences that share a word with it, so that reading one word is not enough)
+    const close = near ? ctx.sentences.filter((x) => x.ja !== s.ja && x.words.some((c) => s.words.includes(c))).map((x) => x.en) : [];
+    const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : ctx.sentences.map((x) => x.en));
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). */
@@ -537,6 +553,7 @@ export function makeKit(ctx: KitContext) {
   return {
     options,
     only,
+    focus,
     shown,
     inSentence,
     sentenceFor,

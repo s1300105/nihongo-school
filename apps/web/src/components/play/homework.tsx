@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
 import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
-import { useShow } from "./script";
+import { useRuby, useRubyPieces } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, type Answer } from "./views";
 
@@ -154,10 +154,13 @@ export function Hanamaru() {
     return [spiral.join(" "), petals.join(" ")];
   }, []);
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 rotate-[-12deg] sm:size-28">
-      {d.map((path, i) => (
-        <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
-      ))}
+    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 sm:size-28">
+      {/* (turned inside its box: a turned box has corners that stick out of a narrow page and let it scroll sideways) */}
+      <g transform="rotate(-12 50 50)">
+        {d.map((path, i) => (
+          <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -170,15 +173,20 @@ export function Hanamaru() {
  * checking, the red pen corrects the page and the reason is shown in a line.
  */
 export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void }) {
-  const show = useShow();
+  const ruby = useRuby();
+  const pieces = useRubyPieces();
   const [phase, setPhase] = useState<Phase>("writing");
   const [verdict, setVerdict] = useState<"ok" | "wrong" | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const handedRight = !!x.grade?.handedRight;
   // The sentence Kappa hands in: his own, or (now and then, when marking first) the right one.
   const handed = useMemo(() => x.parts.map((p, i) => (handedRight && i === x.wrong ? { ...p, text: x.fix } : p)), [x.parts, x.wrong, x.fix, handedRight]);
-  const shown = useMemo(() => handed.map((p) => [...show(p.text)]), [handed, show]);
-  const total = shown.reduce((n, p) => n + p.length, 0);
+  const shown = useMemo(() => {
+    const textOf = (parts: typeof handed) => parts.map((p) => p.text).join("");
+    return handed.map((p, i) => pieces(p.text, { before: textOf(handed.slice(0, i)), after: textOf(handed.slice(i + 1)) }));
+  }, [handed, pieces]);
+  const lettersIn = (of: (typeof shown)[number]) => of.reduce((n, p) => n + p.text.length, 0);
+  const total = shown.reduce((n, p) => n + lettersIn(p), 0);
   const [written, setWritten] = useState(0);
   const line = hash(x.right);
   // The sentences to pick from: all three, or after ✗ only the two that change Kappa's sentence.
@@ -277,9 +285,9 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
           <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-stone-900/[0.05] text-xs font-extrabold text-stone-400">{i + 1}</span>
           <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span className="jp text-xl leading-snug">
-              {show(before)}
-              {o.piece ? <span className={`mx-px rounded-md px-1 font-black ${tone}`}>{show(o.piece)}</span> : null}
-              {show(after)}
+              {ruby(before, { after: o.piece + after })}
+              {o.piece ? <span className={`mx-px rounded-md px-1 font-black ${tone}`}>{ruby(o.piece, { before, after })}</span> : null}
+              {ruby(after, { before: before + o.piece })}
             </span>
             {o.asIs ? <span className="text-xs font-extrabold tracking-wide text-stone-400 uppercase">Kappa&apos;s, as it is</span> : null}
           </span>
@@ -309,21 +317,37 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-px bg-rose-300/80" />
         {won ? <Hanamaru /> : null}
         <p className="relative mb-1 text-xs font-extrabold tracking-[0.14em] text-amber-700/80 uppercase">Kappa&apos;s homework</p>
-        <p className="jp relative pt-4 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
+        {/* (drawn a letter at a time: a screen reader gets the sentence whole) */}
+        <p lang="ja" className="sr-only select-none">{handed.map((p) => p.text).join("")}</p>
+        <p aria-hidden className="jp relative pt-7 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
           {handed.map((p, i) => {
-            const letters = shown[i];
             const from = count;
-            count += letters.length;
+            count += lettersIn(shown[i]);
             const pen = phase === "writing" && written >= from && written < count + (i === handed.length - 1 ? 1 : 0);
             // After checking, the red pen corrects Kappa's mistake (when he made one).
             const corrected = checked && !handedRight && i === x.wrong;
             return (
               <span key={i} className={`relative px-0.5 ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
-                {letters.map((ch, k) => (
-                  <span key={k} className={`transition-opacity duration-150 ${from + k < written ? "opacity-100" : "opacity-0"}`}>
-                    {ch}
-                  </span>
-                ))}
+                {shown[i].map((piece, k) => {
+                  const start = from + lettersIn(shown[i].slice(0, k));
+                  const inkOf = (n: number) => `transition-opacity duration-150 ${n < written ? "opacity-100" : "opacity-0"}`;
+                  const letters = [...piece.text].map((ch, n) => (
+                    <span key={n} className={inkOf(start + n)}>
+                      {ch}
+                    </span>
+                  ));
+                  // (furigana comes in once its last kanji is written, and leaves its place to the correction)
+                  return piece.ruby ? (
+                    <ruby key={k}>
+                      {letters}
+                      <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
+                        {piece.ruby}
+                      </rt>
+                    </ruby>
+                  ) : (
+                    <span key={k}>{letters}</span>
+                  );
+                })}
                 {pen ? (
                   <span aria-hidden className="relative inline-block w-0 align-top">
                     <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
@@ -331,7 +355,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                 ) : null}
                 {corrected ? <PenCircle /> : null}
                 {corrected && !deleted ? (
-                  <span className="animate-pop absolute -top-7 left-1/2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{show(x.fix)}</span>
+                  <span className="animate-pop absolute bottom-full left-1/2 -mb-2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{ruby(x.fix, { before, after })}</span>
                 ) : null}
               </span>
             );
@@ -393,7 +417,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
       {checked ? (
         <div className="animate-rise rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
           {handedRight ? <p className="text-sm font-extrabold text-emerald-700">Kappa got this one right.</p> : null}
-          <p className="jp text-xl font-bold text-emerald-800">{show(x.right)}</p>
+          <p className="jp text-xl font-bold text-emerald-800">{ruby(x.right)}</p>
           <p className="text-sm font-semibold text-emerald-900/80">{x.why}</p>
         </div>
       ) : null}

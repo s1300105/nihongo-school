@@ -1,4 +1,5 @@
 import { ChevronDown, Lock } from "lucide-react";
+import { Furigana } from "@/components/furigana";
 import { GrammarDetail } from "@/components/grammar-card";
 import { GlossaryProvider } from "@/components/word-card";
 import { requireSession } from "@/lib/auth";
@@ -22,8 +23,8 @@ export default async function GrammarList() {
               <details className="group rounded-3xl bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] open:ring-violet-200">
                 <summary className="flex cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0 flex-1">
-                    <span className="jp block text-xl font-bold">{g.label}</span>
-                    <span className="mt-0.5 block text-sm font-semibold text-stone-600">{g.explain}</span>
+                    <span className="jp block text-xl font-bold"><Furigana text={g.label} /></span>
+                    <span className="mt-0.5 block text-sm font-semibold text-stone-600"><Furigana text={g.explain} /></span>
                     <span className="mt-1 block text-xs font-bold text-stone-400">{g.where}</span>
                   </span>
                   <ChevronDown className="mt-1 size-5 shrink-0 text-stone-400 transition group-open:rotate-180" aria-hidden />
@@ -46,7 +47,7 @@ export default async function GrammarList() {
               {ahead.map((g) => (
                 <li key={g.code} className="flex items-center gap-3 rounded-2xl bg-stone-100/70 px-4 py-3 text-stone-400">
                   <Lock className="size-4 shrink-0" aria-hidden />
-                  <span className="jp font-bold">{g.label}</span>
+                  <span className="jp font-bold"><Furigana text={g.label} /></span>
                   <span className="ml-auto truncate text-xs font-bold">{g.where}</span>
                 </li>
               ))}

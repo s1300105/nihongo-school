@@ -2,6 +2,7 @@
 
 import { ArrowRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Furigana } from "@/components/furigana";
 import { Mascot, type MascotProps } from "@/components/mascot";
 import { speak, stopSpeaking } from "@/components/play/sound";
 import { type Introduction as Who, whoIs } from "@/lib/friends";
@@ -82,7 +83,7 @@ export function NameButton({ ja, name }: { ja: string; name: string }) {
     <button type="button" onClick={() => speak(ja)} aria-label={`Hear the name: ${name}`} className="-ml-1 flex items-center gap-1.5 rounded-lg px-1 py-0.5 text-stone-500 hover:bg-stone-100">
       <Volume2 className="size-4 shrink-0" aria-hidden />
       <span lang="ja" className="jp text-base font-bold">
-        {ja}
+        <Furigana text={ja} />
       </span>
     </button>
   );

@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Furigana } from "@/components/furigana";
 import { MascotSays } from "@/components/mascot";
 import type { YokaiId } from "@/lib/mascot";
 import { GrammarDetail } from "@/components/grammar-card";
@@ -14,7 +15,7 @@ import { romajiOf } from "@/lib/lesson/script";
 import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
-import { useGate, useShow, useShowMixed } from "./script";
+import { useGate, useRuby, useRubyMixed, useShow } from "./script";
 import { play, speak, speakAll } from "./sound";
 
 /** Who asks the questions beside each prompt: the kappa, or the tengu at his gate (one character on a screen). */
@@ -82,8 +83,9 @@ export function optionClass(state: "idle" | "picked" | "right" | "wrong") {
 }
 
 /** Four options to pick from (keys 1–4). */
-function Options({ options, ja, picked, setPicked, checked, answer }: { options: string[]; ja: boolean; picked: number | null; setPicked: (n: number) => void; checked: boolean; answer: number }) {
+function Options({ options, ja, picked, setPicked, checked, answer, readings }: { options: string[]; ja: boolean; readings?: Record<string, string>; picked: number | null; setPicked: (n: number) => void; checked: boolean; answer: number }) {
   const show = useShow();
+  const ruby = useRuby();
   useEffect(() => {
     if (checked) return;
     const onKey = (e: KeyboardEvent) => {
@@ -113,7 +115,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
               aria-pressed={i === picked}
               className={`${optionClass(state)} low:py-2`}
             >
-              <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? show(o) : o}</span>
+              <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? ruby(o, { readings }) : <Furigana text={o} />}</span>
             </button>
           </li>
         );
@@ -158,6 +160,7 @@ function NewWordInSentence({ p }: { p: Extract<Exercise, { kind: "intro" }>["phr
 /** A phrase card (set lessons): the phrase, its reading and meaning, and an example. */
 function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }) {
   const show = useShow();
+  const ruby = useRuby();
   const gate = useGate();
   useEffect(() => {
     speak(p.expression);
@@ -185,8 +188,8 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
       <p className="text-xl font-extrabold text-stone-700">{p.meaning}</p>
       {p.polite ? (
         <p className="rounded-2xl bg-violet-50 px-4 py-3 text-[15px] font-semibold text-violet-900 ring-1 ring-violet-200/70">
-          <span className="jp font-bold">{p.expression}</span> is the dictionary form, as word cards show verbs. Politely you say{" "}
-          <span className="jp font-bold">{p.polite}</span>.
+          <span className="jp font-bold">{ruby(p.expression, { readings: { [p.expression]: p.reading || p.expression } })}</span> is the dictionary form, as word cards show verbs. Politely you say{" "}
+          <span className="jp font-bold">{ruby(p.polite)}</span>.
         </p>
       ) : null}
       {p.exampleJa ? (
@@ -234,7 +237,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
 }
 
 export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
-  const mixed = useShowMixed();
+  const mixed = useRubyMixed();
   return (
     <div className="space-y-5">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
@@ -265,7 +268,6 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
 
 export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "choice" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct ?? x.options[x.answer], given: picked ?? undefined });
   }, [picked, x, onAnswer]);
@@ -274,7 +276,11 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   }, [x.say, x.voice, x.spoken]);
   return (
     <div className="space-y-6">
-      <Title>{x.label}</Title>
+      <Title>
+        {x.label}
+        {/* (which word is highlighted, for who cannot see it) */}
+        {x.asksReading && x.mark ? <span lang="ja" className="sr-only"> {x.mark}</span> : null}
+      </Title>
       {x.say || x.picture || x.prompt ? (
       <Says size={92}>
         {/* On a narrow phone the play button goes above the sentence, so a romaji word is not cut letter by letter. */}
@@ -284,11 +290,11 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={112} height={112} className="size-24 object-contain" />
           ) : null}
-          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
+          {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} asked={x.asksReading && !checked} reading={x.readings?.[x.prompt]} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
       </Says>
       ) : null}
-      <Options options={x.options} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
+      <Options options={x.options} readings={x.readings} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked && x.sayAfter ? <HearIt text={x.sayAfter} /> : null}
     </div>
   );
@@ -296,6 +302,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
 
 /** A sentence with a gap: pick what goes in it. */
 export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "fill" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const ruby = useRuby();
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.say, given: picked ?? undefined });
@@ -314,7 +321,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
           <span className="block">
             <span className="jp text-2xl !leading-[1.9]">
               <Glossed text={x.before} />
-              <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap || "\u00a0"}</span>
+              <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap ? ruby(gap, x) : <span className="sr-only">(blank)</span>}{gap ? null : "\u00a0"}</span>
               <Glossed text={x.after} />
             </span>
             <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
@@ -335,7 +342,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
             className={`jp min-w-16 ${optionClass(checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle")} justify-center text-xl`}
             style={{ width: "auto" }}
           >
-            {o}
+            {ruby(o, x)}
           </button>
         ))}
       </div>
@@ -346,6 +353,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 
 /** Type the Japanese: romaji turns into kana as you type. */
 export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exercise, { kind: "type" }>; checked: boolean; onAnswer: (a: Answer) => void; onNoSound?: () => void }) {
+  const ruby = useRuby();
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -374,7 +382,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
               <span className="jp text-2xl !leading-[1.9]">
                 <Glossed text={x.before} />
                 <span className="mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 px-2 align-middle">
-                  {checked ? x.answers[0] : "\u00a0"}
+                  {checked ? ruby(x.answers[0], x) : "\u00a0"}
                 </span>
                 <Glossed text={x.after ?? ""} />
               </span>
@@ -458,7 +466,6 @@ export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exerci
 /** "Which one is りんご?": pick the picture (keys 1–4). */
 export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "picture" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: `${x.prompt} — ${x.meanings[x.answer]}`, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
@@ -483,7 +490,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
       <Says size={92}>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />
-          <Glossed text={x.prompt} mark={x.mark} className="jp text-2xl" />
+          <Glossed text={x.prompt} mark={x.mark} reading={x.readings?.[x.prompt]} className="jp text-2xl" />
         </span>
       </Says>
       <ul className="grid grid-cols-2 gap-3">
@@ -498,7 +505,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
                   setPicked(i);
                   play("tap");
                 }}
-                aria-label={`Picture ${i + 1}`}
+                aria-label={x.meanings?.[i] ?? `Picture ${i + 1}`}
                 aria-pressed={i === picked}
                 className={`${optionClass(state)} relative aspect-square justify-center p-3`}
               >
@@ -514,18 +521,28 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   );
 }
 
+/** What just happened, for a screen reader only. */
+function Said({ children }: { children: ReactNode }) {
+  return (
+    <span className="sr-only" aria-live="polite">
+      {children}
+    </span>
+  );
+}
+
 /** Tap pairs that go together. Right when every pair is found without a wrong tap. */
 /** Mistakes a match allows and still counts as right; one more ends it (it comes back later). */
 export const MATCH_SLIPS = 3;
 
 export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" }>; onDone: (right: boolean) => void }) {
-  const show = useShow();
+  const ruby = useRuby();
   const right = useMemo(() => [...x.pairs].sort((a, b) => a.en.localeCompare(b.en)), [x.pairs]);
   const [left, setLeft] = useState<number | null>(null);
   const [rightPick, setRightPick] = useState<number | null>(null);
   const [found, setFound] = useState<Set<string>>(new Set());
   const [miss, setMiss] = useState<{ l: number; r: number } | null>(null);
   const [slips, setSlips] = useState(0);
+  const [said, setSaid] = useState("");
 
   useEffect(() => {
     if (left === null || rightPick === null) return;
@@ -533,8 +550,10 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
       play("right");
       const next = new Set(found).add(x.pairs[left].en);
       setFound(next);
+      setSaid(`A pair. ${x.pairs.length - next.size} to go.`);
       if (next.size === x.pairs.length) setTimeout(() => onDone(true), 350);
     } else {
+      setSaid(`Not a pair. ${Math.max(0, MATCH_SLIPS - slips - 1)} mistakes left.`);
       play("wrong");
       setSlips((n) => n + 1);
       if (slips + 1 > MATCH_SLIPS) {
@@ -564,6 +583,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-3">
         <Title>Tap the matching pairs</Title>
+        <Said>{said}</Said>
         <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={`${Math.max(0, MATCH_SLIPS - slips)} mistakes left`}>
           {Array.from({ length: MATCH_SLIPS }, (_, k) => (
             <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-rose-500 text-rose-500" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
@@ -584,7 +604,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                 aria-pressed={left === i}
                 className={`jp ${cell(found.has(p.en), left === i, miss?.l === i)}`}
               >
-                {show(p.ja)}
+                {ruby(p.ja, { readings: p.reading ? { [p.ja]: p.reading } : undefined })}
               </button>
             </li>
           ))}
@@ -593,7 +613,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
           {right.map((p, i) => (
             <li key={p.en}>
               <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} aria-pressed={rightPick === i} className={cell(found.has(p.en), rightPick === i, miss?.r === i)}>
-                {p.en}
+                <Furigana text={p.en} />
               </button>
             </li>
           ))}
@@ -623,7 +643,12 @@ export function BuildView({
   isRight: (chosen: string[]) => boolean;
   onNoSound?: () => void;
 }) {
-  const show = useShow();
+  const ruby = useRuby();
+  // A tile as the sentence reads it (一日 of 六月一日に… is ついたち), when it is one of the sentence's.
+  const tileText = (t: string) => {
+    const at = x.answer.indexOf(t);
+    return ruby(t, at < 0 ? {} : { before: x.answer.slice(0, at), after: x.answer.slice(at + t.length) });
+  };
   // Tiles by index, so two equal tiles stay two.
   const [chosen, setChosen] = useState<number[]>([]);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -758,7 +783,7 @@ export function BuildView({
               {...handlers(i, "answer")}
               className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
             >
-              {show(x.tiles[i])}
+              {tileText(x.tiles[i])}
             </button>
           ),
         )}
@@ -768,7 +793,7 @@ export function BuildView({
           const used = chosen.includes(i) || (lifted === i && drag?.from === "bank");
           return used && !(lifted === i && drag?.from === "bank") ? (
             <span key={i} aria-hidden className="jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent">
-              {show(t)}
+              {tileText(t)}
             </span>
           ) : (
             <button
@@ -778,7 +803,7 @@ export function BuildView({
               {...handlers(i, "bank")}
               className={lifted === i ? "jp rounded-xl bg-stone-200/70 px-3.5 py-1.5 text-lg text-transparent" : `${TILE} cursor-grab active:cursor-grabbing`}
             >
-              {show(t)}
+              {tileText(t)}
             </button>
           );
         })}
@@ -792,7 +817,7 @@ export function BuildView({
                 className={`${TILE} pointer-events-none fixed z-50 m-0 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
                 style={{ left: drag.x - drag.dx, top: drag.y - drag.dy, transform: "scale(1.05)" }}
               >
-                {show(x.tiles[drag.tile])}
+                {tileText(x.tiles[drag.tile])}
               </span>
             </span>,
             document.body,
@@ -807,6 +832,9 @@ const CARD = "bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rg
 
 /** A sentence with one wrong particle: tap it. */
 export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "spot" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
+  const ruby = useRuby();
+  const textOf = (parts: typeof x.parts) => parts.map((p) => p.text).join("");
+  const part = (i: number) => ruby(x.parts[i].text, { before: textOf(x.parts.slice(0, i)), after: textOf(x.parts.slice(i + 1)) });
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say, given: picked ?? undefined });
@@ -835,11 +863,11 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
                       : "bg-stone-100/80 hover:bg-stone-200/80"
                 }`}
               >
-                {checked && i === x.wrong ? <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-base font-bold text-emerald-600">{x.right}</span> : null}
-                {p.text}
+                {checked && i === x.wrong ? <span className="absolute bottom-full left-1/2 z-10 -mb-2 -translate-x-1/2 rounded-md bg-white px-1 text-base leading-tight font-bold text-emerald-600">{ruby(x.right)}</span> : null}
+                {part(i)}
               </button>
             ) : (
-              <span key={i}>{p.text}</span>
+              <span key={i}>{part(i)}</span>
             ),
           )}
         </p>
@@ -853,7 +881,6 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
 /** A picture and a sentence: true or not? */
 export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "truefalse" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<boolean | null>(null);
-  const show = useShow();
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.correct });
   }, [picked, x, onAnswer]);
@@ -906,10 +933,11 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
 /** Turn two cards at a time to find the pairs. A few misses are fine; many count as a slip. */
 export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory" }>; onDone: (right: boolean) => void }) {
   const show = useShow();
+  const ruby = useRuby();
   const cards = useMemo(() => {
     const all = x.pairs.flatMap((p, i) => [
-      { pair: i, side: "ja" as const, text: p.ja },
-      { pair: i, side: "en" as const, text: p.en, picture: p.picture },
+      { pair: i, side: "ja" as const, text: p.ja, reading: p.reading },
+      { pair: i, side: "en" as const, text: p.en, reading: undefined, picture: p.picture },
     ]);
     // A fixed shuffle per exercise, so a re-render does not move the cards.
     let h = 7;
@@ -923,15 +951,19 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [misses, setMisses] = useState(0);
+  const [said, setSaid] = useState<ReactNode>("");
   const flip = (i: number) => {
     if (open.length === 2 || open.includes(i) || found.has(cards[i].pair)) return;
     const next = [...open, i];
     setOpen(next);
     if (cards[i].side === "ja") speak(cards[i].text);
     else play("tap");
-    if (next.length < 2) return;
+    const face = <span lang={cards[i].side === "ja" ? "ja" : undefined}>{cards[i].text}</span>;
+    if (next.length < 2) return setSaid(face);
     const [a, b] = next.map((k) => cards[k]);
-    if (a.pair === b.pair && a.side !== b.side) {
+    const pair = a.pair === b.pair && a.side !== b.side;
+    setSaid(<>{face}. {pair ? "A pair." : "Not a pair."}</>);
+    if (pair) {
       play("right");
       const f = new Set(found).add(a.pair);
       setTimeout(() => {
@@ -948,6 +980,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-3">
         <Title>Find the pairs</Title>
+        <Said>{said}</Said>
         <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
       </div>
       {/* (romaji is long: three cards a row then, so a word fits on its card) */}
@@ -974,7 +1007,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
                     // eslint-disable-next-line @next/next/no-img-element -- small static picture
                     <img src={c.picture} alt="" width={56} height={56} className="size-10 object-contain" />
                   ) : null}
-                  <span className={`max-w-full break-words ${c.side === "ja" ? `jp font-bold leading-tight ${long ? "text-sm" : "text-lg"}` : "text-xs font-bold leading-tight"}`}>{c.side === "ja" ? show(c.text) : c.text}</span>
+                  <span className={`max-w-full break-words ${c.side === "ja" ? `jp font-bold leading-tight ${long ? "text-sm" : "text-lg"}` : "text-xs font-bold leading-tight"}`}>{c.side === "ja" ? ruby(c.text, { readings: c.reading ? { [c.text]: c.reading } : undefined }) : <Furigana text={c.text} />}</span>
                 </span>
               </button>
             </li>
@@ -1055,7 +1088,7 @@ export const recognizerClass = () =>
 /** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
  * without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
-  const show = useShow();
+  const ruby = useRuby();
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
@@ -1143,7 +1176,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
           <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
         ) : null}
-        <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{show(item.text)}</p>
+        <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{ruby(item.text)}</p>
         <p className="font-semibold text-stone-500">{item.en}</p>
         <SpeakButton text={item.text} />
       </div>
@@ -1190,7 +1223,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
 
 /** A new kana: big, with its sound in romaji, a note and example words (tap to hear). */
 export function KanaView({ x }: { x: Extract<Exercise, { kind: "kana" }> }) {
-  const show = useShow();
+  const ruby = useRuby();
   useEffect(() => {
     if (!x.rule) speak(x.char);
   }, [x.char, x.rule]);
@@ -1212,7 +1245,7 @@ export function KanaView({ x }: { x: Extract<Exercise, { kind: "kana" }> }) {
           {x.examples.map((e) => (
             <li key={e.kana}>
               <button type="button" onClick={() => speak(e.kana)} className={`w-full rounded-2xl px-3 py-2.5 text-left transition hover:-translate-y-px ${CARD}`}>
-                <span className="jp block text-2xl">{show(e.kana)}</span>
+                <span className="jp block text-2xl">{ruby(e.kana)}</span>
                 <span className="block text-sm font-bold text-sky-600">{e.romaji}</span>
                 <span className="block text-xs font-semibold text-stone-500">{e.en}</span>
               </button>

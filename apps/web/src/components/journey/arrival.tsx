@@ -2,6 +2,7 @@
 
 import { ArrowRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Furigana } from "@/components/furigana";
 import { Mascot, type MascotProps } from "@/components/mascot";
 import { speak, stopSpeaking } from "@/components/play/sound";
 import { ARRIVALS, voiceOfCaller } from "@/lib/speech";
@@ -40,7 +41,7 @@ export function ArrivalGreeting({ rank = "n5", town, onDone }: { rank?: "n5" | "
           <Volume2 className="mt-1 size-4 shrink-0 text-stone-400" aria-hidden />
           <span className="min-w-0">
             <span lang="ja" className="jp block text-lg leading-snug font-black break-words text-stone-800">
-              {line[0]}
+              <Furigana text={line[0]} />
             </span>
             <span className="block text-sm font-bold text-stone-500">{line[1]}</span>
           </span>

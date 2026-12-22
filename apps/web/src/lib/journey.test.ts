@@ -17,6 +17,25 @@ describe("placeStops", () => {
     expect(stops[2].next).toBeNull();
   });
 
+  it("plays the lessons of practice between lessons 2 and 3", () => {
+    const p = { ...place(1, [1, 2, 4]), practice: 7 };
+    const [stop] = placeStops([p, place(2)], currentPlace([p, place(2)]));
+    expect(stop.lessons.map((l) => l.n)).toEqual([1, 2, 4, 5, 6, 7, 8, 9, 10, 3]);
+    expect(stop.lessons.map((l) => l.status)).toEqual(["done", "done", "done", "current", ...Array(6).fill("locked")]);
+    expect(stop.lessons[3]).toMatchObject({ title: "Lesson 4", name: "Listen", href: "/place/p1?lesson=5" });
+    expect(stop.next).toBe("/place/p1?lesson=5");
+  });
+
+  it("a place finished before it had practice stays done, with the practice open to play", () => {
+    const p = { ...place(1, [1, 2, 3]), practice: 7 };
+    const places = [p, place(2)];
+    expect(currentPlace(places)?.id).toBe("p2");
+    const [stop, next] = placeStops(places, currentPlace(places));
+    expect(stop.state).toBe("done");
+    expect(stop.lessons.filter((l) => l.status === "open").map((l) => l.n)).toEqual([4, 5, 6, 7, 8, 9, 10]);
+    expect(next.state).toBe("current");
+  });
+
   it("skips places with nothing made yet", () => {
     const places = [place(1, [], false), place(2)];
     const stops = placeStops(places, currentPlace(places));

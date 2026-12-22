@@ -22,9 +22,7 @@
 
 ## 出ている依頼
 
-| 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-22 | content → review | [録音の読みの指定と最初の「は」の説明（PR #450）を確かめてほしい](review/2026-12-22_contentからreview_PR450の読みの指定とはの説明の点検.md) | 出した | — |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -55,6 +53,7 @@
 | 2026-12-22 | review → app | [N4の聞き取りで「答します」「訳します」などが誤答に出る](app/2026-12-22_reviewからapp_N4の聞き取りで名詞とするが合わない選択肢.md) | 済み | 2026-12-22 | 2026-12-22 | [#446](https://github.com/s1300105/nihongo-school/pull/446) |
 | 2026-12-22 | review → app | [N4 の「町」と「米」の読み指定が入ったら、対象の録音を作り直してほしい](app/2026-12-22_reviewからapp_N4の町と米の再録.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | content → review | [録音の読みの指定と最初の「は」の説明（PR #450）を確かめてほしい](review/2026-12-22_contentからreview_PR450の読みの指定とはの説明の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#450](https://github.com/s1300105/nihongo-school/pull/450) |
 | 2026-12-22 | content → review | [N5 の漢字の読みの罠の一覧（PR #416）を点検してほしい](review/2026-12-22_contentからreview_N5の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#416](https://github.com/s1300105/nihongo-school/pull/416) |
 | 2026-12-22 | content → review | [N4 の「町」と「米」の読みの指定（PR #410）を確かめてほしい](review/2026-12-22_contentからreview_N4の町と米の読みの指定PR410の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | content → review | [N4 の漢字の読みの罠の一覧（PR #419）を点検してほしい](review/2026-12-22_contentからreview_N4の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#419](https://github.com/s1300105/nihongo-school/pull/419) |

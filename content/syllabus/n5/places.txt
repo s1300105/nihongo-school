@@ -115,33 +115,34 @@ grammar: G28 G29 G30
 == 4 | n5-tea | Tea Hill Village | 茶畑の里 | 一日の生活、誘う、したいこと
 -- 1 | Morning well | 朝の井戸 | Say what you do in the morning
 use: 起きる 朝 朝ご飯 毎朝 洗う 今朝 いってきます いってらっしゃい
-know: 洗濯 掃除
+know: 洗濯 掃除 教室 宿題
 -- 2 | Tea factory | 製茶場 | Talk about work and rest
 use: 仕事 働く 会社 休む 忙しい 暇 医者 大学 学校
-know: 勤める 教室 生徒 クラス 授業 宿題
+know: 勤める 生徒 クラス 授業
 grammar: G25
 -- 3 | Farmhouse evening | 農家の夕方 | Talk about your day until bedtime
 use: 昼 昼ご飯 晩 晩ご飯 夜 夕方 毎晩 ただいま おかえりなさい
-know: 夕飯 昨夜
+know: 夕飯 昨夜 新聞
 grammar: G27
 -- 4 | Hill path | 丘の小道 | Invite someone and accept
 use: 一緒 散歩 遊ぶ 公園 映画 音楽 聞く
-know: 映画館
+know: 映画館 図書館 ラジオ ニュース
 grammar: G43 G44
 -- 5 | Tea shop errands | 茶屋のお使い | Offer to help
 use: 出す 入れる 持つ 置く 使う 作る 取る
-know: 渡す
+know: 渡す ノート 鉛筆 ボールペン ポスト
 grammar: G45
 -- 6 | Lookout bench | 見晴らしの縁台 | Say what you want and want to do
 use: 海 欲しい 新しい 写真 撮る カメラ
+know: 雑誌 紙 はがき 切手
 grammar: G42 G47
 -- 7 | Village school | 里の寺子屋 | Say where you go to do things
 use: 勉強 習う 教える 練習 本 読む 書く 漢字 ページ
-know: 辞書 ノート 鉛筆 ボールペン 図書館 新聞 雑誌 作文 文章 紙 コピー
+know: 辞書 作文 文章 コピー
 grammar: G46
 -- 8 | Post office | 里の郵便局 | Say how often you do things
 use: 時々 いつも よく 見る 会う 言う 話す 話 電話 かける
-know: 手紙 はがき 切手 封筒 ポスト 郵便局 ニュース ラジオ
+know: 手紙 封筒 郵便局
 -- 9 | Tasting room | 利き茶の部屋 | Ask when, why and how
 use: いつ どうして なぜ どう いかが 誰か
 grammar: G78
@@ -185,20 +186,22 @@ grammar: G40 G41
 == 6 | n5-ferry | The Ferry Landing | 梅雨の渡し場 | て形、家族、人のようす、日付
 -- 1 | Landing | 渡し場の乗り場 | Ask someone to do something
 use: 待つ 並ぶ 見せる ちょっと
-know: 並べる
+know: 並べる 帽子 コート スカート ズボン
 grammar: G48 G49
 -- 2 | Boatman's family | 船頭の家族 | Talk about your family
 use: 家族 お父さん お母さん 兄 姉 弟 妹 住む 知る
+know: ハンカチ 靴下 ポケット
 grammar: G53
 -- 3 | Waiting shelter | 待合の小屋 | Talk about relatives and children
 use: 両親 兄弟 お兄さん お姉さん おじいさん おばあさん おじさん おばさん
+know: 洋服 上着 めがね セーター
 -- 4 | Boatmen's square | 船頭の広場 | Describe people
 use: 男 女 大人 若い かわいい 奥さん 子供 男の子 女の子
 know: 大勢 背 結婚 家庭
 grammar: G52
 -- 5 | Umbrella maker | 番傘屋 | Talk about what people wear
 use: 服 着る 脱ぐ 履く 靴 シャツ かばん 傘
-know: めがね 差す 洋服 上着 帽子 靴下 スカート ズボン セーター コート ネクタイ ハンカチ ポケット ボタン 締める
+know: 差す ネクタイ ボタン 締める
 -- 6 | Boat shed | 船小屋 | Say what you do one after another
 use: 入る 出かける 返す 貸す 借りる 開ける 閉める
 know: 頼む 呼ぶ

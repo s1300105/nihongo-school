@@ -11,13 +11,8 @@
     "電話": ["telephone; phone call", "電話は郵便局の前にあります。", "The telephone is in front of the post office."],
     "かける": ["to make (a phone call)", "毎週、国の友達に電話をかけます。", "I call my friend back home every week."],
     "手紙": ["letter", "友達に手紙を書きます。", "I write a letter to my friend."],
-    "はがき": ["postcard", "はがきを三枚ください。", "Three postcards, please."],
-    "切手": ["(postage) stamp", "切手はいくらですか。", "How much are stamps?"],
     "封筒": ["envelope", "封筒に手紙を入れます。", "I put the letter in the envelope."],
-    "ポスト": ["mailbox, postbox", "ポストは郵便局の前にあります。", "The mailbox is in front of the post office."],
-    "郵便局": ["post office", "郵便局は何時からですか。", "What time does the post office open?"],
-    "ニュース": ["news", "毎朝、ラジオでニュースを聞きます。", "Every morning I listen to the news on the radio."],
-    "ラジオ": ["radio", "ラジオで音楽を聞きます。", "I listen to music on the radio."]
+    "郵便局": ["post office", "郵便局は何時からですか。", "What time does the post office open?"]
   },
   "sentences": [
     ["時々、きつねさんと散歩に行きます。", "I sometimes go for a walk with Kitsune."],
@@ -51,13 +46,8 @@
     ["先生の話を聞きましょう。", "Let's listen to what the teacher says."],
     ["郵便局は九時から五時までです。", "The post office is open from 9:00 to 5:00."],
     ["郵便局は土曜日と日曜日は休みです。", "The post office is closed on Saturdays and Sundays."],
-    ["はがきは一枚八十五円です。", "A postcard is 85 yen."],
-    ["切手を五枚ください。", "Five stamps, please."],
     ["封筒はありますか。", "Do you have envelopes?"],
     ["手紙は封筒の中です。", "The letter is in the envelope."],
-    ["はがきをポストに入れました。", "I put the postcard in the mailbox."],
-    ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
-    ["毎晩、ラジオを聞きます。", "I listen to the radio every night."],
     ["郵便局で切手を三枚買いました。", "I bought three stamps at the post office."],
     ["あのポストに手紙を入れましょう。", "Let's put the letter in that mailbox over there."]
   ],

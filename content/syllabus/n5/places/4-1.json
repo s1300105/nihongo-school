@@ -9,7 +9,9 @@
     "いってきます": ["I'm heading out (said when you leave home)", "駅に行きます。いってきます。", "I'm going to the station. I'm heading out."],
     "いってらっしゃい": ["take care, see you (said to someone leaving home)", "いってらっしゃい、きつねさん。", "Take care, Kitsune."],
     "洗濯": ["the washing, laundry", "洗濯は終わりましたか。", "Is the washing done?"],
-    "掃除": ["cleaning", "掃除は九時からです。", "The cleaning starts at 9:00."]
+    "掃除": ["cleaning", "掃除は九時からです。", "The cleaning starts at 9:00."],
+    "教室": ["classroom", "教室はどこですか。", "Where is the classroom?"],
+    "宿題": ["homework", "宿題は何ですか。", "What's the homework?"]
   },
   "sentences": [
     ["何時に起きますか。", "What time do you get up?"],
@@ -51,7 +53,11 @@
     ["洗濯は八時からです。", "The washing starts at 8:00."],
     ["私は掃除が嫌いです。", "I don't like cleaning."],
     ["掃除は何時に終わりますか。", "What time does the cleaning end?"],
-    ["毎朝、洗濯と掃除があります。", "Every morning there's washing and cleaning to do."]
+    ["毎朝、洗濯と掃除があります。", "Every morning there's washing and cleaning to do."],
+    ["教室に先生がいます。", "The teacher is in the classroom."],
+    ["かっぱさんの宿題はどこですか。", "Where is Kappa's homework?"],
+    ["宿題は明日までです。", "The homework is due tomorrow."],
+    ["今朝、教室に行きました。", "I went to the classroom this morning."]
   ],
   "dialogue": [
     ["kitsune", "おはようございます。今朝は何時に起きましたか。", "Good morning. What time did you get up this morning?"],

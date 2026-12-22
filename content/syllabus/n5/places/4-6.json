@@ -5,7 +5,11 @@
     "新しい": ["new", "新しいお茶はおいしいです。", "New green tea is delicious."],
     "写真": ["photo", "これは海の写真です。", "This is a photo of the sea."],
     "撮る": ["to take (a photo)", "写真を撮ります。", "I'll take a photo."],
-    "カメラ": ["camera", "これは私のカメラです。", "This is my camera."]
+    "カメラ": ["camera", "これは私のカメラです。", "This is my camera."],
+    "雑誌": ["magazine", "新しい雑誌が欲しいです。", "I want a new magazine."],
+    "紙": ["paper", "新しい紙が欲しいです。", "I want new paper."],
+    "はがき": ["postcard", "写真のはがきが欲しいです。", "I want a picture postcard."],
+    "切手": ["(postage) stamp", "新しい切手が欲しいです。", "I want new stamps."]
   },
   "grammar": {
     "G47": {
@@ -55,7 +59,15 @@
     ["かっぱさんと一緒に写真を撮りたいです。", "I want to take a photo together with Kappa."],
     ["海で遊びたいです。", "I want to play in the sea."],
     ["一緒に海に行きませんか。", "Would you like to go to the sea together?"],
-    ["海の写真が欲しいです。", "I want a photo of the sea."]
+    ["海の写真が欲しいです。", "I want a photo of the sea."],
+    ["この雑誌はいくらですか。", "How much is this magazine?"],
+    ["紙を一枚ください。", "One sheet of paper, please."],
+    ["はがきは一枚八十五円です。", "A postcard is 85 yen."],
+    ["切手を五枚ください。", "Five stamps, please."],
+    ["はがきをポストに入れました。", "I put the postcard in the mailbox."],
+    ["海の写真の雑誌が欲しいです。", "I want a magazine with photos of the sea."],
+    ["紙はどこにありますか。", "Where is the paper?"],
+    ["切手は一枚いくらですか。", "How much is one stamp?"]
   ],
   "dialogue": [
     ["kappa", "きつねさん、あれは何ですか。", "Kitsune, what's that over there?"],

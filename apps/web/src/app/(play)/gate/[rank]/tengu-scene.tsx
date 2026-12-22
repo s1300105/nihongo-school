@@ -46,7 +46,10 @@ export function TenguScene({
         className="pointer-events-none absolute inset-0 size-full object-cover object-top"
       />
       <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-4 text-center">
-        <Mascot character="tengu" action={action} once={action !== "idle"} size={200} />
+        {/* (smaller on a short screen, so his words and the buttons fit under him) */}
+        <div className="[@media(max-height:44rem)]:-mt-12 [@media(max-height:44rem)]:origin-bottom [@media(max-height:44rem)]:scale-75">
+          <Mascot character="tengu" action={action} once={action !== "idle"} size={200} />
+        </div>
         <button
           type="button"
           onClick={() => speak(line[0], false, "keita")}

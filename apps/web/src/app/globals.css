@@ -4,6 +4,8 @@
 
 /* A low screen: a small phone, or a taller one with the browser's bars showing. */
 @custom-variant low (@media (max-height: 740px));
+/* A phone held sideways. */
+@custom-variant flat (@media (max-height: 480px) and (orientation: landscape));
 /* A narrow screen: the smallest phones, or a page made larger with the browser's zoom (375 px at 130% is 288 px). */
 @custom-variant narrow (@media (max-width: 359px));
 /* The same for the bar at the top, which also gives way when the letters are made larger (its header is a container,

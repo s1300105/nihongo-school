@@ -1160,12 +1160,17 @@ export function JourneyMap({
             const q = screen(p);
             const w = box.clientWidth;
             const h = box.clientHeight;
-            const x = THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
+            // (on a phone held sideways there is no height to spare: the bubble goes beside the buttons, not under them)
+            const flat = h <= 480 && w > h;
+            const half = ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) / 2;
+            const x = flat
+              ? THREE.MathUtils.clamp(q.x, half + 12, Math.max(half + 12, w - half - 140))
+              : THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
             // (a bubble's bottom: low enough that the whole bubble is under the talk's buttons, top right at 9vh + 12px,
             // 40px tall, however many lines it has; review of N4's town 7)
             const tall = (el.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
-            const below = h * 0.09 + 12 + 40 + 8 + tall;
-            const y = THREE.MathUtils.clamp(q.y, Math.max(h * 0.09 + 120, below), Math.max(h * 0.62, below));
+            const below = flat ? 12 + tall : h * 0.09 + 12 + 40 + 8 + tall;
+            const y = flat ? below : THREE.MathUtils.clamp(q.y, Math.max(h * 0.09 + 120, below), Math.max(h * 0.62, below));
             el.style.visibility = talkOn && !q.behind ? "visible" : "hidden";
             el.style.transform = `translate(${x}px, ${y}px)`;
           };
@@ -1353,7 +1358,7 @@ export function JourneyMap({
       <div
         ref={wrap}
         className={`touch-none overflow-hidden select-none ${
-          journey ? "fixed inset-0 z-50 bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px]"
+          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
         }`}
         style={journey ? undefined : { background: SKY }}
       >
@@ -1473,8 +1478,8 @@ export function JourneyMap({
         {journey ? (
           <>
             {/* Letterbox bars and a soft vignette: the journey plays like a film. */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black flat:hidden" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black flat:hidden" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
             {met && meeting !== "no" && !yokaiIs3D(met.who) ? (
               <div ref={yokaiEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: YOKAI_W, visibility: "hidden" }}>
@@ -1627,7 +1632,7 @@ export function JourneyMap({
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
               {region!.title
-                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name} · ${town.name}`
+                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name}${town.name === region!.title.name ? "" : ` · ${town.name}`}`
                 : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
             <h2 className="text-2xl font-black">{stops?.[selected]?.name ?? place.name}</h2>

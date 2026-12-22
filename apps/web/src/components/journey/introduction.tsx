@@ -32,13 +32,13 @@ export function Introduction({ who, onDone }: { who: Who; onDone: () => void }) 
     <div
       role="dialog"
       aria-label={page.kind === "meet" ? `Meet ${whoIs(page.id).name}` : "Names you will hear"}
-      className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-h-[calc(100%-4.5rem)] max-w-md flex-col rounded-[1.75rem] bg-white/92 p-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
+      className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-h-[calc(100%-4.5rem)] max-w-md flex-col rounded-[1.75rem] bg-white/92 p-4 flat:z-30 flat:max-h-[calc(100%-1.5rem)] flat:max-w-xl flat:flex-row flat:gap-4 flat:p-3 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
     >
       {/* (Next keeps the focus: each new page is told from here) */}
-      <div aria-live="polite" className="min-h-0 overflow-y-auto">
+      <div aria-live="polite" className="min-h-0 flat:flex-1 overflow-y-auto">
         <div key={at}>{page.kind === "meet" ? <Meet id={page.id} opening={at === 0 && page.id === "kappa"} /> : <Names ids={page.ids} />}</div>
       </div>
-      <div className="mt-3 flex shrink-0 items-center justify-between gap-3">
+      <div className="mt-3 flex shrink-0 items-center justify-between gap-3 flat:mt-0 flat:max-w-32 flat:flex-col flat:justify-end">
         {last ? (
           <p className="text-xs font-bold text-stone-500">Read it again any time in Friends.</p>
         ) : (

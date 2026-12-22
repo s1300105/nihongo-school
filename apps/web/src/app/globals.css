@@ -2,6 +2,9 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/nunito";
 
+/* A low screen: a small phone, or a taller one with the browser's bars showing. */
+@custom-variant low (@media (max-height: 740px));
+
 @theme {
   --font-sans: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
   /* Vermilion (朱) accent on warm neutrals. */

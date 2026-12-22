@@ -1,7 +1,7 @@
 "use client";
 
 import "@fontsource/klee-one/600.css";
-import { Check, Flag, Volume2, VolumeX, X } from "lucide-react";
+import { Check, ChevronDown, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
@@ -269,7 +269,7 @@ function Play({
       </header>
 
       {/* The exercise */}
-      <main className={`relative mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 sm:pt-20" : "py-8"}`} key={`${index}-${pos}`}>
+      <main className={`relative mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
@@ -339,11 +339,12 @@ function Play({
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
           )}
+          <MoreBelow />
         </div>
       </main>
 
       {/* Bottom: check / feedback */}
-      <footer className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
+      <footer data-check className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
@@ -432,20 +433,69 @@ function Play({
   );
 }
 
+/** A small arrow above the Check button while part of the question is still hidden below it. */
+function MoreBelow() {
+  const end = useRef<HTMLSpanElement>(null);
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    const look = () => {
+      const footer = document.querySelector("footer[data-check]");
+      if (end.current && footer) setBelow(end.current.getBoundingClientRect().top > footer.getBoundingClientRect().top + 8);
+    };
+    look();
+    const sizes = new ResizeObserver(look);
+    sizes.observe(document.body);
+    window.addEventListener("scroll", look, { passive: true });
+    window.addEventListener("resize", look);
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener("scroll", look);
+      window.removeEventListener("resize", look);
+    };
+  }, []);
+  return (
+    <>
+      <span ref={end} aria-hidden className="block" />
+      {below ? (
+        <span aria-hidden className="pointer-events-none sticky bottom-37 z-10 mx-auto -mt-8 flex size-8 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-md">
+          <ChevronDown className="size-5" strokeWidth={3} />
+        </span>
+      ) : null}
+    </>
+  );
+}
+
 /**
  * How far the lesson has come, as the notebook's stamps: one vermilion stamp for each question done, an empty
- * circle for each still to come. A long queue (many come back after wrong answers) shows as a red cord instead.
+ * circle for each still to come. A long queue, or one whose stamps don't fit beside the buttons, shows as a red
+ * cord instead (and stays one, so it doesn't change back and forth with the "in a row" sign).
  */
+/** The least room one stamp and its gap take, in px. */
+const STAMP_ROOM = 8;
+
 function Stamps({ done, total, progress }: { done: number; total: number; progress: number }) {
   const label = `${Math.min(done, total)} of ${total} done`;
-  if (total > 30)
+  const box = useRef<HTMLDivElement>(null);
+  const [cord, setCord] = useState(false);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el || cord) return;
+    const look = () => {
+      if (el.clientWidth < total * STAMP_ROOM) setCord(true);
+    };
+    look();
+    const sizes = new ResizeObserver(look);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, [total, cord]);
+  if (total > 30 || cord)
     return (
       <div role="img" aria-label={label} className="relative h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#e2d5b8]">
         <div className="h-full rounded-full bg-[#c8402a] transition-[width] duration-500 ease-out" style={{ width: `${Math.max(3, progress * 100)}%` }} />
       </div>
     );
   return (
-    <div role="img" aria-label={label} className="flex min-w-0 flex-1 items-center justify-end gap-[3px] sm:gap-1.5">
+    <div ref={box} role="img" aria-label={label} className="flex min-w-0 flex-1 items-center justify-end gap-[3px] sm:gap-1.5">
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}

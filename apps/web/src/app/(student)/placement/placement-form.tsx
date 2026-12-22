@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { buttonClass } from "@/components/ui";
+import { buttonClass, secondaryButtonClass } from "@/components/ui";
 import { submitPlacement } from "./actions";
 
 export function PlacementForm({ questions }: { questions: { q: string; options: string[] }[] }) {
@@ -9,6 +9,9 @@ export function PlacementForm({ questions }: { questions: { q: string; options: 
   const [pending, start] = useTransition();
   return (
     <div className="space-y-6">
+      <button type="button" className={secondaryButtonClass} disabled={pending} onClick={() => start(() => submitPlacement(questions.map(() => null)))}>
+        New to Japanese? Start from the beginning
+      </button>
       {questions.map((q, i) => (
         <fieldset key={i} className="space-y-2">
           <legend className="jp font-medium">
@@ -28,8 +31,16 @@ export function PlacementForm({ questions }: { questions: { q: string; options: 
               </label>
             ))}
           </div>
+          {answers[i] !== null ? (
+            <button type="button" className="py-1 text-sm font-medium text-stone-500 underline" onClick={() => setAnswers((a) => a.map((x, k) => (k === i ? null : x)))}>
+              Clear answer {i + 1}
+            </button>
+          ) : null}
         </fieldset>
       ))}
+      <p className="text-sm text-stone-600">
+        {answers.filter((a) => a !== null).length} of {questions.length} answered
+      </p>
       <button className={buttonClass} disabled={pending} onClick={() => start(() => submitPlacement(answers))}>
         {pending ? "Checking…" : "See my level"}
       </button>

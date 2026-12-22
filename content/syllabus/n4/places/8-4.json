@@ -49,7 +49,11 @@
     ["船を利用して、人魚さんの島に行きました。", "We took a boat to Ningyo's island."],
     ["部長のパソコンは新しいです。", "The department head's computer is new."],
     ["課長は、コンピュータのソフトを利用しました。", "The section chief made use of computer software."],
-    ["部長と課長は、このあいだ旅行に行きました。", "The department head and the section chief went on a trip the other day."]
+    ["部長と課長は、このあいだ旅行に行きました。", "The department head and the section chief went on a trip the other day."],
+    ["このあいだ、歯医者に行きました。", "I went to the dentist the other day."],
+    ["土曜日以外は、プールを利用できます。", "You can use the pool on any day except Saturday."],
+    ["このあいだ、いい機会がありました。", "I had a good opportunity the other day."],
+    ["そんな話を、このあいだ聞きました。", "I heard a story like that the other day."]
   ],
   "dialogue": [
     ["baku", "旅行の話を聞かせて。", "Tell me about your trip."],

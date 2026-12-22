@@ -7,6 +7,7 @@ import { Pass } from "three/addons/postprocessing/Pass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { openOver } from "./clearing";
 
 /**
  * How the journey map is finished: soft contact shadows where things meet (ambient occlusion), a glow on
@@ -117,6 +118,7 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   const ao = new GTAOPass(scene, camera, 1, 1);
   ao.blendIntensity = AO;
   ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
+  openOver(ao.normalMaterial, 1.4); // (no shade of a roof that is opened; the kappa itself reaches 1.2 m to the front)
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   composer.addPass(ao);
   composer.addPass(new Hide(airy, saved, false));
@@ -235,6 +237,16 @@ function saveQuality(q: Quality) {
   } catch {
     // (storage is blocked: the next visit measures again)
   }
+}
+
+/**
+ * Whether the browser says it draws 3D with the processor, having no graphics card to use: it goes straight to low, as
+ * even its first, small frames would each hold up a press by a second or more. (Not every browser says.)
+ */
+export function drawsOnProcessor(renderer: THREE.WebGLRenderer) {
+  const gl = renderer.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
 }
 
 /** How many frames `startUp` looks at, and what makes each too slow (seconds). */

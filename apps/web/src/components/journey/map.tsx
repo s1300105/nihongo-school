@@ -47,7 +47,7 @@ export type MeetOnRoad = {
   href: string;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
-  finish: (said: number, total: number) => Promise<Reward | { error: string }>;
+  finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
 };
 
 type State = Stop["state"];
@@ -924,16 +924,17 @@ function StopDetail({ stop }: { stop?: Stop }) {
     <div className="mt-2 space-y-3">
       <ul className="grid grid-cols-1 gap-2">
         {stop.lessons.map((x, i) => (
-          <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
+          <li key={i} className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
             <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-xp/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>
               {x.status === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : i + 1}
             </span>
-            <div className="min-w-0 flex-1">
-              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>
+            {/* (with large letters on a phone the title wraps, and a button that leaves it too little goes under it) */}
+            <div className="min-w-[6.5rem] flex-1">
+              <p className={`text-sm font-extrabold break-words ${x.href ? "" : "text-stone-400"}`}>
                 {x.title}
                 {x.name ? ` · ${x.name}` : ""}
               </p>
-              <p className="truncate text-xs font-bold text-stone-400">{x.unit}</p>
+              <p className="text-xs font-bold break-words text-stone-400">{x.unit}</p>
               <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
                 {[0, 1, 2].map((k) => (
                   <span key={k} className={`size-2.5 rounded-full border-2 ${k < x.parts ? "border-[#d9381e] bg-[#d9381e]" : "border-stone-300 bg-white"}`} />
@@ -941,11 +942,11 @@ function StopDetail({ stop }: { stop?: Stop }) {
               </span>
             </div>
             {x.href ? (
-              <Link href={x.href} className={`${x.status === "done" ? btn.white : btn.green} h-auto px-3 py-1.5 text-sm`}>
+              <Link href={x.href} className={`${x.status === "done" ? btn.white : btn.green} ml-auto h-auto px-3 py-1.5 text-sm`}>
                 {x.replay ? "Practice" : x.parts ? "Continue" : "Start"}
               </Link>
             ) : (
-              <Lock className="size-4 text-stone-300" strokeWidth={3} aria-label="Locked" />
+              <Lock className="ml-auto size-4 text-stone-300" strokeWidth={3} aria-label="Locked" />
             )}
           </li>
         ))}

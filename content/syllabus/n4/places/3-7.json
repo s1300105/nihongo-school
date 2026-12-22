@@ -65,7 +65,10 @@
     ["妻は料理が好きです。", "My wife likes cooking."],
     ["息子と海で泳ぎました。", "I swam in the sea with my son."],
     ["娘は絵が好きです。", "My daughter likes pictures."],
-    ["家内は花が好きです。", "My wife likes flowers."]
+    ["家内は花が好きです。", "My wife likes flowers."],
+    ["昔、親が紙を折ってくれました。", "Long ago, my parents folded paper for me."],
+    ["あかちゃんが寝ている間に、部屋が冷えました。", "While the baby was sleeping, the room got cold."],
+    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."]
   ],
   "dialogue": [
     ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],

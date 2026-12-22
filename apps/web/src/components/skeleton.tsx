@@ -9,7 +9,7 @@ export function Bone({ className = "" }: { className?: string }) {
 /** The frame of an outline: it breathes softly (still with reduced motion), and says "Loading" to a screen reader. */
 export function Outline({ className = "", label = "Loading", children }: { className?: string; label?: string; children: React.ReactNode }) {
   return (
-    <div role="status" className={`motion-safe:animate-pulse ${className}`}>
+    <div role="status" data-loading className={`motion-safe:animate-pulse ${className}`}>
       <span className="sr-only">{label}</span>
       {children}
     </div>

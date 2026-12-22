@@ -45,7 +45,8 @@
     ["遠くまで歩きました。", "I walked a long way."],
     ["船は遠くに行きました。", "The ship went off into the distance."],
     ["夜は海が見えません。", "You can't see the sea at night."],
-    ["茶屋から子どもの声が聞こえました。", "I could hear children's voices from the teahouse."]
+    ["茶屋から子どもの声が聞こえました。", "I could hear children's voices from the teahouse."],
+    ["景色がいい海岸で、カサさんが私たちを迎えました。", "Kasa welcomed us at the beach with a nice view."]
   ],
   "dialogue": [
     ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, of the teahouse."],

@@ -50,7 +50,12 @@
     ["この旅館は、予約する必要があります。", "You need to book at this inn."],
     ["謝る必要はありません。", "There's no need to apologize."],
     ["予約の紙を、丁寧に見る必要があります。", "You need to look at the booking sheet carefully."],
-    ["外で寝るので、布団を出す必要があります。", "We're sleeping outside, so we need to put out futons."]
+    ["外で寝るので、布団を出す必要があります。", "We're sleeping outside, so we need to put out futons."],
+    ["病気が治るまで、不便です。", "It's inconvenient until the illness gets better."],
+    ["荷物がじゃまで、不便です。", "The luggage is in the way, which is inconvenient."],
+    ["仕方がありません。適当な部屋を探します。", "It can't be helped. I'll look for a suitable room."],
+    ["金持ちの客は、部屋が不便だと言いました。", "The rich guest said the room was inconvenient."],
+    ["彼の予約は複雑です。", "His reservation is complicated."]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],

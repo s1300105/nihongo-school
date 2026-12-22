@@ -423,3 +423,42 @@ describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_�
     });
   }, 60000);
 });
+
+// review of #469: words moved to a place the student had already played were asked without ever being shown.
+describe("words gone past without meeting them", () => {
+  const codes = (ws: { code: string }[]) => ws.map((w) => w.code);
+  /** A student at the second place of the market who has met everything before it but `skip` words of the first. */
+  const at = (skip: number, lesson: 1 | 2 | 3 = 1) => {
+    const [first, second] = market;
+    const missing = codes(first.content.words).slice(-skip);
+    const seen = new Map(codes(first.content.words).filter((c) => !missing.includes(c)).map((c) => [c, 5]));
+    const known = new Set(syllabusPlaces.filter((p) => p.seq < second.seq).flatMap((p) => p.items.map((i) => i.code)));
+    return { missing, ...buildPlaceLesson(input(lesson, { place: second, earlier: [first], before: known, seen })) };
+  };
+  const intros = (exercises: ReturnType<typeof at>["exercises"]) => exercises.flatMap((x, i) => (x.kind === "intro" ? [{ code: x.phrase.code, at: i }] : []));
+
+  it("introduces them first, before anything tests them", () => {
+    const { missing, exercises, tested } = at(2);
+    expect(intros(exercises).slice(0, 2).map((x) => x.code)).toEqual(missing);
+    for (const code of missing) expect(tested.findIndex((t) => t.includes(code))).toBeGreaterThan(intros(exercises).find((x) => x.code === code)!.at);
+  });
+
+  it("takes four at a time, and does not use the rest yet", () => {
+    const [first, second, third] = market;
+    const missing = [first, second].flatMap((p) => codes(p.content.words).slice(-3));
+    const seen = new Map([first, second].flatMap((p) => codes(p.content.words)).filter((c) => !missing.includes(c)).map((c) => [c, 5]));
+    const known = new Set(syllabusPlaces.filter((p) => p.seq < third.seq).flatMap((p) => p.items.map((i) => i.code)));
+    const { exercises, tested } = buildPlaceLesson(input(1, { place: third, earlier: [first, second], before: known, seen }));
+    expect(intros(exercises).slice(0, 4).map((x) => x.code)).toEqual(missing.slice(0, 4));
+    for (const code of missing.slice(4)) expect(tested.flat()).not.toContain(code);
+  });
+
+  it("adds nothing for a student who has met them all, or never played that place", () => {
+    const [first, second] = market;
+    const fresh = codes(second.content.words.filter((w) => w.lesson === 1));
+    for (const seen of [new Map(codes(first.content.words).map((c) => [c, 5])), new Map<string, number>()]) {
+      const { exercises } = buildPlaceLesson(input(1, { place: second, earlier: [first], seen }));
+      expect(intros(exercises).map((x) => x.code)).toEqual(fresh);
+    }
+  });
+});

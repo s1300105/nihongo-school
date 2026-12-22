@@ -66,7 +66,7 @@
     ]
   },
   "translate": [
-    ["Tanuki's number is 3-9-1.", "たぬきさんの番号は三、[一]、一です。", "九", "七", "The teacher wrote 9, so it is 九. 一 is 1."],
+    ["Is Kitsune's number 7-0-4?", "きつねさんの番号は[一]、ゼロ、四ですか。", "七", "九", "The teacher wrote 7, so it is 七. 一 is 1."],
     ["Is Tanuki's number 5-9-2?", "たぬきさんの番号は五、九、二[です]。", "ですか", "じゃないです", "pair: ですか / です"],
     ["My number is not 8-0-6.", "私の番号は八、ゼロ、六[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"]
   ],

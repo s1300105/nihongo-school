@@ -92,7 +92,7 @@
   "essay": [
     {"title": "Kappa reads Tengu's map", "lines": [
       ["村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
-      ["二時に、半分のところに着きました。", "At 2:00 we reached the halfway point."],
+      ["午後一時半に、半分のところに着きました。", "At 1:30 p.m. we reached the halfway point."],
       ["そこから上まで、[十]キロメートルでした。", "五", "五十", "From there it was 5 kilometers to the top.", "The whole way is 10 kilometers, so from the halfway point it is 五キロメートル."],
       ["明日の朝、上に行くつもりです。", "Tomorrow morning we plan to go to the top."]
     ]},

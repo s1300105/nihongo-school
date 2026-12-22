@@ -103,9 +103,9 @@
     ]},
     {"title": "Chochin is coming with us", "lines": [
       ["提灯さんは雨と風が嫌いです。", "Chochin hates rain and wind."],
-      ["明日の天気はいいです。", "The weather will be good tomorrow."],
+      ["明日、雨は降りません。", "It won't rain tomorrow."],
       ["風もありません。", "There won't be any wind either."],
-      ["提灯さんも一緒に[行きません]。", "行きます", "行きました", "Chochin is coming with us too.", "Tomorrow the weather is good with no wind, and the title says Chochin is coming, so it is 行きます."]
+      ["提灯さんも一緒に[行きません]。", "行きます", "行きました", "Chochin is coming with us too.", "Tomorrow there will be no rain and no wind, and the title says Chochin is coming, so it is 行きます."]
     ]}
   ],
   "call": {

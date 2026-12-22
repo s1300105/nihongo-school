@@ -84,9 +84,9 @@
       ["私は道具でベルを[直りました]。", "直しました", "直すました", "I fixed the bell with tools.", "Kappa did it (を), so use 直す: 直しました."],
       ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."]
     ]},
-    {"title": "Amabie's thanks", "lines": [
+    {"title": "The bell rang again", "lines": [
       ["アマビエさんと灯台に行きました。", "I went to the lighthouse with Amabie."],
-      ["ベルが[鳴りませんでした]。", "鳴りました", "鳴るました", "The bell rang.", "Kappa fixed it, so the bell rang: 鳴りました."],
+      ["ベルが[鳴りませんでした]。", "鳴りました", "鳴るました", "The bell rang.", "The title says the bell rang again, so it is 鳴りました."],
       ["アマビエさんは「ありがとう」と言いました。", "Amabie said thank you."]
     ]}
   ]

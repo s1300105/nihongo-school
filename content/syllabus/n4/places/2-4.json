@@ -56,7 +56,10 @@
     ["あれは小鳥みたい。", "That over there looks like a small bird."],
     ["林の中は涼しいようです。", "It seems cool in the woods."],
     ["カサさんは忙しいようです。", "Kasa seems to be busy."],
-    ["雨がふったみたいです。", "It looks like it rained."]
+    ["雨がふったみたいです。", "It looks like it rained."],
+    ["河童は泳ぐのがうまいようです。", "Kappa seems to be good at swimming."],
+    ["小鳥の声に驚きました。", "I was surprised by a small bird's voice."],
+    ["最近、この森で小鳥をよく見ます。", "Recently I often see small birds in this forest."]
   ],
   "dialogue": [
     ["karakasa", "この林に大きい鳥がいるそうだよ。", "They say there's a big bird in these woods."],

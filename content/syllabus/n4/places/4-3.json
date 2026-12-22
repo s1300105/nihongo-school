@@ -55,7 +55,11 @@
     ["電灯がなくなったら、火を使います。", "If the lamps run out, we'll use fire."],
     ["庭に花がいっぱいあります。", "There are lots of flowers in the garden."],
     ["火事の場合は、外に逃げてください。", "In case of fire, please get outside."],
-    ["事故で電車が止まりました。", "The train stopped because of an accident."]
+    ["事故で電車が止まりました。", "The train stopped because of an accident."],
+    ["用があったら、灯台に来てください。", "If you need anything, come to the lighthouse."],
+    ["暮れる前に、逃げましょう。", "Let's get away before it gets dark."],
+    ["火事の場合は、用意した水を使います。", "In case of fire, we use the water we prepared."],
+    ["電灯が二つあったら、十分です。", "If we have two lamps, that's enough."]
   ],
   "dialogue": [
     ["villager", "アマビエさん、台風が来たら、どこに逃げますか。", "Amabie, if the typhoon comes, where do we run to?"],

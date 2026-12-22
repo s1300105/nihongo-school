@@ -64,7 +64,12 @@
     ["復習は大事です。", "Reviewing is important."],
     ["教育の仕事は大変です。", "Work in education is hard."],
     ["子どもの教育を考えます。", "I think about children's education."],
-    ["大学生になって、町に住みます。", "When I become a university student, I'll live in town."]
+    ["大学生になって、町に住みます。", "When I become a university student, I'll live in town."],
+    ["小学校の子どもは乗り物が好きです。", "The elementary school kids like vehicles."],
+    ["小学校の子どもたちは指で絵をかきます。", "The elementary school kids draw with their fingers."],
+    ["小学校は町の真ん中にあります。", "The elementary school is in the middle of the town."],
+    ["先輩が小学校を案内しました。", "An older student showed us around the elementary school."],
+    ["高校の場所を教えてください。", "Please tell me where the high school is."]
   ],
   "dialogue": [
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],

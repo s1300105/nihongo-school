@@ -42,7 +42,13 @@
     ["やっと寝ます。", "Finally, I'll sleep."],
     ["すっかり元気になりました。", "I've got completely well."],
     ["もう準備しなくてもいいです。", "You don't have to get ready anymore."],
-    ["もう窓を閉めておかなくてもいいです。", "You don't need to keep the windows shut anymore.", ["窓をもう閉めておかなくてもいいです。"]]
+      ["もう窓を閉めておかなくてもいいです。", "You don't need to keep the windows shut anymore.", ["窓をもう閉めておかなくてもいいです。"]],
+      ["やっと代わりの人が来ました。", "Finally, the replacement came."],
+      ["無理をしなくてもいいです。", "You don't have to push yourself."],
+      ["やっと晴れました。きっと大丈夫です。", "It finally cleared up. It'll surely be fine."],
+      ["壁はすっかり乾きました。", "The walls have completely dried."],
+      ["ガラスはだいぶ汚れました。", "The glass got quite dirty."],
+      ["ひどい台風でしたが、とうとう終わりました。", "It was a terrible typhoon, but it finally ended."]
   ],
   "dialogue": [
     ["amabie", "やっと朝になったね。", "Morning's finally here."],

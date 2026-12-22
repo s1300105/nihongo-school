@@ -43,7 +43,13 @@
     ["ぜひ、お祝いに来てください。", "Please be sure to come to the celebration."],
     ["もちろん、かっぱさんも招待します。", "Of course, I'll invite Kappa too."],
     ["鬼さんの家族も出席しました。", "Oni's family attended too."],
-    ["店の人は「もちろん、いいですよ」と言いました。", "The shop owner said, “Of course, that's fine.”"]
+    ["店の人は「もちろん、いいですよ」と言いました。", "The shop owner said, “Of course, that's fine.”"],
+    ["いじめた子どもも、お祝いに招待しました。", "We even invited the child who had bullied others to the celebration."],
+    ["もちろん、よく噛んで食べます。", "Of course I chew well when I eat."],
+    ["もちろん、負けたら悲しいです。", "Of course it's sad if you lose."],
+    ["食料品と下着を買いました。", "I bought groceries and underwear."],
+    ["食料品はほとんど買いました。", "I've bought most of the groceries."],
+    ["もちろん、ちっとも怖くないです。", "Of course I'm not scared at all."]
   ],
   "dialogue": [
     ["oni", "勝ったよ！試合に勝った！", "I won! I won the contest!"],

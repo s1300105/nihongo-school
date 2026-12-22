@@ -56,7 +56,12 @@
     ["届けてくれてありがとう。", "Thanks for delivering it."],
     ["手伝ってくれてありがとうございます。", "Thank you for helping me."],
     ["拾ってくれてありがとう。", "Thanks for picking it up."],
-    ["来てくれてありがとう。", "Thanks for coming."]
+    ["来てくれてありがとう。", "Thanks for coming."],
+    ["お礼の品物をきれいに包みました。", "I wrapped the thank-you gift nicely."],
+    ["河童が細かい物を拾いました。", "Kappa picked up something small."],
+    ["船の人からお礼をいただいた。", "I received a thank-you gift from the man from the ship."],
+    ["河童が拾った消しゴムを船の人に返しました。", "I gave the eraser Kappa picked up back to the man from the ship."],
+    ["しばらく探して、忘れ物が見つかりました。", "After searching for a while, I found the lost item."]
   ],
   "dialogue": [
     ["sailor", "それは私のスーツケースです！", "That's my suitcase!"],

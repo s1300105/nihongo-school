@@ -49,7 +49,14 @@
     ["壁に絵を飾りました。", "I put a picture on the wall."],
     ["子どもたちが公園の中を回りました。", "The children went around the park."],
     ["話の終わりはおもしろかったです。", "The end of the story was interesting."],
-    ["この点がわかりません。", "I don't understand this point."]
+    ["この点がわかりません。", "I don't understand this point."],
+    ["物を投げないという規則があります。", "There's a rule that you don't throw things."],
+    ["故障した時計を直さなければなりません。", "We have to fix the broken clock."],
+    ["別の部屋で待たなければなりません。", "We have to wait in a different room."],
+    ["都合が悪くても、来なければなりません。", "Even if it's inconvenient, you have to come."],
+    ["カーテンを閉めて、祈りました。", "I closed the curtains and prayed."],
+    ["規則は決して忘れません。", "I will never forget the rules."],
+    ["必ずカーテンを閉めなければなりません。", "You must close the curtains."]
   ],
   "dialogue": [
     ["amabie", "ひどい風だね。台風が来たよ。", "What a terrible wind. The typhoon has come."],

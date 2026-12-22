@@ -56,7 +56,8 @@
     ["新しいかばんがほしい。", "I want a new bag."],
     ["かっぱさん、何がほしい？", "Kappa, what do you want?"],
     ["私、この絹がほしい。", "I want this silk."],
-    ["絹のハンカチがほしいな。", "I'd like a silk handkerchief."]
+    ["絹のハンカチがほしいな。", "I'd like a silk handkerchief."],
+    ["この店には珍しい絹があります。", "This shop has unusual silk."]
   ],
   "dialogue": [
     ["shop", "いらっしゃいませ。木綿も絹もありますよ。", "Welcome. We have cotton and silk."],

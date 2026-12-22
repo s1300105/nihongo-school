@@ -55,7 +55,14 @@
     ["試験の前に勉強します。", "I study before the exam."],
     ["試験は難しかったです。", "The exam was hard."],
     ["みかんを食べながら、明日の予習をします。", "I'll prepare for tomorrow's lesson while I eat a tangerine."],
-    ["予習は大事です。", "Preparing for lessons is important."]
+    ["予習は大事です。", "Preparing for lessons is important."],
+    ["試験でいい点を取りました。", "I got a good score on the test."],
+    ["島の生活にすっかり慣れました。", "I've completely gotten used to island life."],
+    ["なるべく毎日運動します。", "I try to exercise every day as much as possible."],
+    ["運動したら、背中が痛くなりました。", "When I exercised, my back started to hurt."],
+    ["腕を上げながら歌いました。", "I sang while raising my arms."],
+    ["急な坂を歩きながら、歌いました。", "I sang while walking up the steep slope."],
+    ["石を踏みながら歩きました。", "I walked while stepping on the stones."]
   ],
   "dialogue": [
     ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's tangerines grow. In the daytime everyone works here."],

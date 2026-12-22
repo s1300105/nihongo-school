@@ -48,7 +48,12 @@
     ["窓を開けたまま寝ました。", "I slept with the window left open."],
     ["電気をつけたまま、星を見ました。", "We looked at the stars with the light still on."],
     ["かっぱさんは、服を着たまま寝てしまいました。", "Kappa went and fell asleep with his clothes on."],
-    ["布団は、外に出したままです。", "The futons are still out where we left them."]
+    ["布団は、外に出したままです。", "The futons are still out where we left them."],
+    ["歯医者に行くのは、仕方がありません。", "Going to the dentist can't be helped."],
+    ["厳しい歯医者に会いました。", "I met a strict dentist."],
+    ["はなちゃんのお父さんは、まじめなとこやです。", "Hana's father is a conscientious barber."],
+    ["気が合う人と会話をしました。", "I chatted with someone I get along with."],
+    ["彼は歯医者です。", "He is a dentist."]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],

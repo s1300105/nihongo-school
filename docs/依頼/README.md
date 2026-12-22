@@ -25,8 +25,6 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-22 | review → app | [デモでN5からN4に進むと「Nothing to review yet」が出て記憶の復習を始められない](app/2026-12-22_reviewからapp_デモの復習で進級後の問い合わせが通らない.md) | 出した | — |
-| 2026-12-22 | review → app | [聞き取りの誤答で時を表す語と時制、人と「あります」が合わない](app/2026-12-22_reviewからapp_聞き取りの昨日と来ますや大学生とあります.md) | 出した | — |
-| 2026-12-22 | review → app | [語の穴埋めに「花を壊れました」「階段を寝ます」が残る](app/2026-12-22_reviewからapp_語の穴埋めで花を壊れましたや階段を寝ます.md) | 出した | — |
 | 2026-12-22 | review → content | [「届ける」の語彙表の意味を、教材で教える to deliver にそろえてほしい](content/2026-12-22_reviewからcontent_N4語彙表の届けるの意味.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -40,6 +38,8 @@
 | 2026-12-22 | review → content | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | review → content | [N4のゲストにひとこと返すShort 8本の台本を点検してほしい](content/2026-12-22_reviewからcontent_N4の町でひとことの台本の点検.md) | 済み | 2026-12-22 | 2026-12-22 | なし（[[#377](https://github.com/s1300105/nihongo-school/pull/377) のコメント](https://github.com/s1300105/nihongo-school[#377](https://github.com/s1300105/nihongo-school/pull/377)#issuecomment-7918116258)） |
 | 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [語の穴埋めに「花を壊れました」「階段を寝ます」が残る](app/2026-12-22_reviewからapp_語の穴埋めで花を壊れましたや階段を寝ます.md) | 済み | 2026-12-22 | 2026-12-22 | [#468](https://github.com/s1300105/nihongo-school/pull/468) |
+| 2026-12-22 | review → app | [聞き取りの誤答で時を表す語と時制、人と「あります」が合わない](app/2026-12-22_reviewからapp_聞き取りの昨日と来ますや大学生とあります.md) | 済み | 2026-12-22 | 2026-12-22 | [#468](https://github.com/s1300105/nihongo-school/pull/468) |
 | 2026-12-22 | review → app | [N4級別クイズで「届ける」の正解が to reach になり、教材と食い違う](app/2026-12-22_reviewからapp_級別クイズの届けるの英訳.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [review-15〜17 のあとに進める点検を計画に足してほしい](app/2026-12-22_reviewからapp_磨き込みの点検後の計画を足してほしい.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |
 | 2026-12-22 | review → app | [町1で正解が1つしか表示されない問題と、同じ形式が続く長い回を見直してほしい](app/2026-12-22_reviewからapp_町1の1択と同じ形が続く練習.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |

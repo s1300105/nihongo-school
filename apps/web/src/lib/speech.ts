@@ -4,6 +4,7 @@
  * is none. apps/web/scripts/speech.ts makes the files with the same names.
  */
 
+import { FRIENDS, N4_GUESTS } from "@/lib/friends";
 import type { CharacterId } from "@/lib/mascot";
 
 /** The voices: who reads what. */
@@ -198,6 +199,7 @@ export function speechLines(
   for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
   for (const gate of Object.values(GATE_LINES)) for (const list of Object.values(gate)) for (const [ja] of list) add(ja, voiceOfCaller("tengu"));
   for (const rank of Object.values(ARRIVALS)) for (const town of Object.values(rank)) for (const [ja] of town.lines) add(ja, voiceOfCaller(town.who));
+  for (const who of [...FRIENDS, ...N4_GUESTS]) add(who.ja); // a yokai's name, where it is introduced and in the friends' book
   return [...out.values()];
 }
 

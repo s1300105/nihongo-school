@@ -5,6 +5,7 @@ import type { Memory } from "@/lib/memory";
 import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickRank, pickReview, reviewables } from "@/lib/lesson/review";
+import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
 import { allRows } from "./rows";
@@ -98,7 +99,7 @@ export async function loadReview(s: Session, seed: number) {
         words: glossary.map((e) => [e.label, e.reading || e.label] as [string, string]),
       }
     : null;
-  return { rank: st.rank, gated, glossary, gate, ...built };
+  return { rank: st.rank, gated, glossary: entriesIn([built.exercises, built.notes], glossary), gate, ...built };
 }
 
 /** Whether an item is taught in a place that teaches kana (Kappa's Pond). */

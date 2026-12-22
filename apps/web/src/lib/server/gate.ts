@@ -3,6 +3,7 @@ import type { Session } from "@/lib/auth";
 import type { Memory } from "@/lib/memory";
 import { buildGate } from "@/lib/lesson/gate";
 import { adminClient } from "./admin";
+import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { rankContent } from "./syllabus";
 
@@ -49,7 +50,7 @@ export async function loadGate(s: Session, rank: GateRank, seed: number) {
     .select("id")
     .single();
   if (error || !test) throw new Error(`gate test not saved: ${error?.message}`);
-  return { exercises: built.exercises, testId: test.id as string, glossary };
+  return { exercises: built.exercises, testId: test.id as string, glossary: entriesIn(built.exercises, glossary) };
 }
 
 /** The questions answered wrong in a finished test, each with its right answer (shown in the result). The tests are

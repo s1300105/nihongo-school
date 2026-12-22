@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { standsAlone } from "./furigana";
-import { formsNotYet, type GlossEntry, glossSegments, wordForms } from "./glossary";
+import { entriesIn, formsNotYet, type GlossEntry, glossSegments, wordForms } from "./glossary";
 
 const e = (label: string): GlossEntry => ({ code: label, label, reading: label, meaning: label });
 
@@ -64,5 +64,21 @@ describe("formsNotYet", () => {
     expect(formsNotYet(takai, new Set(["G31", "G32", "G33"]))).toEqual([]);
     expect(formsNotYet({ label: "飲む", pos: "verb", group: "u" }, new Set(["G17", "G18"]))).toEqual(["Did", "Didn't"]);
     expect(formsNotYet({ label: "本", pos: "noun" }, new Set())).toEqual([]);
+  });
+});
+
+describe("entriesIn", () => {
+  const all = [e("物"), e("食べ物"), e("電車"), e("車"), { ...e("買う"), forms: ["買い"] }, { ...e("犬"), picture: "/words/V9.webp" }, e("猫")];
+  const labels = (shown: unknown) => entriesIn(shown, all).map((x) => x.label);
+
+  it("keeps the words a page shows, however deep, by their label, a form or their picture", () => {
+    expect(labels({ x: [{ ja: "食べ物を買います。" }], picture: "/words/V9.webp" })).toEqual(["物", "食べ物", "買う", "犬"]);
+  });
+  it("keeps a word cut over the pieces of a sentence", () => {
+    expect(labels({ tiles: ["電", "車", "で"] })).toEqual(["電車", "車"]);
+  });
+  it("cuts a text just as all the entries would", () => {
+    const text = "電車で食べ物を買いました。";
+    expect(glossSegments(text, entriesIn([text], all))).toEqual(glossSegments(text, all));
   });
 });

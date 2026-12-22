@@ -133,7 +133,6 @@ function Play({
   useEffect(() => {
     if (upNext) prepareSpeech(upNext.text, upNext.voice);
   }, [upNext?.text, upNext?.voice]); // eslint-disable-line react-hooks/exhaustive-deps -- (a new object each time)
-  const gradedTotal = useMemo(() => exercises.filter(isGraded).length, [exercises]);
   const doneSteps = pos + (checked ? 1 : 0);
   const progress = queue.length ? doneSteps / queue.length : 1;
 
@@ -249,8 +248,13 @@ function Play({
     return () => document.removeEventListener("focusin", onFocus);
   }, []);
   const page = useRef<HTMLElement>(null);
+  // Each question opens at its top, wherever the one before was left (on a small screen, or in large text, it scrolls).
+  useLayoutEffect(() => {
+    if (pos > 0) window.scrollTo(0, 0);
+  }, [pos]);
+  // ... and with the focus on it, not lost with the button that was pressed.
   useEffect(() => {
-    if (tabbing.current && (!document.activeElement || document.activeElement === document.body)) page.current?.focus({ preventScroll: true });
+    if (!document.activeElement || document.activeElement === document.body) page.current?.focus({ preventScroll: true });
   }, [pos]);
 
   // Enter checks, then continues.
@@ -326,7 +330,7 @@ function Play({
       </header>
 
       {/* The exercise */}
-      <main ref={page} tabIndex={-1} className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
+      <main ref={page} tabIndex={-1} aria-label="Lesson" className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
@@ -481,7 +485,21 @@ function Play({
         </div>
       ) : null}
       <span className="sr-only" aria-live="polite">
-        {result ? (result.right ? "Correct" : `Not quite. Answer: ${result.correct}`) : `${gradedTotal} questions`}
+        {result ? (
+          result.right ? "Correct" : `Not quite. Answer: ${result.correct}`
+        ) : (
+          <>
+            {`${Math.min(doneSteps + 1, queue.length)} of ${queue.length}`}
+            {/* (a card has nothing to answer: the focus is on its button, past what it shows) */}
+            {x.kind === "intro" ? (
+              <>
+                . {x.phrase.mark ? "New word" : "New phrase"}: <span lang="ja">{x.phrase.expression}</span>. {x.phrase.mark ? x.phrase.exampleEn : x.phrase.meaning}
+              </>
+            ) : graded ? null : (
+              ". Something new to read, above the button."
+            )}
+          </>
+        )}
       </span>
     </div>
     </AskerContext>

@@ -51,7 +51,11 @@
     ["私が参ります。", "I'll go."],
     ["私は田中と申します。", "My name is Tanaka."],
     ["猫又さんの字を拝見しました。", "I saw Nekomata's handwriting."],
-    ["仕事は全部私がいたします。", "I'll do all the work."]
+    ["仕事は全部私がいたします。", "I'll do all the work."],
+    ["彼女はまじめな人です。", "She is a serious person."],
+    ["まじめな女性が魚を焼きました。", "A conscientious woman grilled the fish."],
+    ["厳しい女性と食事をしました。", "I had a meal with the strict woman."],
+    ["不便な部屋ですが、まじめに掃除しました。", "It's an inconvenient room, but I cleaned it carefully."]
   ],
   "dialogue": [
     ["nekomata", "こんばんは。となりの旅館の猫又と申します。", "Good evening. I'm Nekomata, from the inn next door."],

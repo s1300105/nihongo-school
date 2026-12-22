@@ -46,7 +46,12 @@
     ["食べ物を買っておきました。", "I bought food in advance."],
     ["晩ご飯を作っておきます。", "I'll make dinner ahead of time."],
     ["朝ご飯の支度ができました。", "Breakfast is ready."],
-    ["旅行に地図が必要です。", "You need a map for a trip."]
+    ["旅行に地図が必要です。", "You need a map for a trip."],
+    ["準備を続けてください。", "Please keep preparing."],
+    ["用意した水は自由に使ってください。", "Feel free to use the water we prepared."],
+    ["準備が済みました。", "The preparations are done."],
+    ["黒い雲が来ます。準備しておきましょう。", "Dark clouds are coming. Let's get ready."],
+    ["天気予報を聞いて、電灯を用意しました。", "I listened to the weather forecast and got the lamps ready."]
   ],
   "dialogue": [
     ["amabie", "台風の準備は、何が必要ですか。", "What do we need to get ready for the typhoon?"],

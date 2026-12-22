@@ -43,7 +43,8 @@
     ["ご飯を食べよう。", "Let's eat."],
     ["早く出かけよう。", "Let's head out quickly."],
     ["坂の上で少し待とうか。", "Shall we wait a bit at the top of the slope?"],
-    ["服が乾くまで待とう。", "Let's wait until our clothes dry."]
+    ["服が乾くまで待とう。", "Let's wait until our clothes dry."],
+    ["答を見よう。", "Let's look at the answer."]
   ],
   "dialogue": [
     ["kappa", "雨が止んだね。", "The rain has stopped."],

@@ -63,7 +63,10 @@
     ["獏さんは、夢ばかり食べます。", "Baku eats nothing but dreams."],
     ["かっぱさんは、食べてばかりいます。", "Kappa does nothing but eat."],
     ["この道は、坂ばかりです。", "This road is nothing but slopes."],
-    ["湖のそばは、木ばかりです。", "There's nothing but trees by the lake."]
+    ["湖のそばは、木ばかりです。", "There's nothing but trees by the lake."],
+    ["動物園には百以上の動物がいます。", "There are more than 100 animals at the zoo."],
+    ["あんな長いひげは珍しいです。", "A beard that long is rare."],
+    ["そんな寝坊は困ります。", "Oversleeping like that is a problem."]
   ],
   "dialogue": [
     ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. It's written like this on the stone: “Two kilometers to the lake.”"],

@@ -57,7 +57,9 @@
     ["アクセサリーが好きです。", "I like accessories."],
     ["姉にアクセサリーをあげました。", "I gave my sister some accessories."],
     ["赤いハンドバッグを買いました。", "I bought a red handbag."],
-    ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag."]
+    ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag."],
+    ["この手袋に触ってみてください。", "Try touching these gloves."],
+    ["試合の格好を見るのが楽しみです。", "I'm looking forward to seeing the outfits for the match."]
   ],
   "dialogue": [
     ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],

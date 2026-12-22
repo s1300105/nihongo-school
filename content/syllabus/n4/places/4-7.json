@@ -46,7 +46,12 @@
     ["決して一人で海に行きません。", "I never go to the sea alone."],
     ["きっとみんな元気です。", "I'm sure everyone is well."],
     ["毎日必ず歯をみがきます。", "I always brush my teeth every day."],
-    ["教会の前に花があります。", "There are flowers in front of the church."]
+    ["教会の前に花があります。", "There are flowers in front of the church."],
+    ["月を見て、祈りました。", "I looked at the moon and prayed."],
+    ["心の中で祈りました。", "I prayed in my heart."],
+    ["ベルはきっと直ります。", "The bell will surely be fixed."],
+    ["両方の村の安全を祈りました。", "I prayed for the safety of both villages."],
+    ["水またはお茶を必ず持ってください。", "Please be sure to bring water or tea."]
   ],
   "dialogue": [
     ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],

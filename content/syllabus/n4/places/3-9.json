@@ -61,7 +61,13 @@
     ["日曜日は自由な時間があります。", "I have free time on Sundays."],
     ["時代が変わりました。", "The times have changed."],
     ["二十分以内に来てください。", "Please come within 20 minutes."],
-    ["今日は用がありません。", "I have nothing to do today."]
+    ["今日は用がありません。", "I have nothing to do today."],
+    ["今夜、湯を沸かす予定です。", "I plan to boil water tonight."],
+    ["これから花を育てる予定です。", "I plan to grow flowers from now on."],
+    ["亡くなった祖父の時代の写真です。", "This is a photo from the time of my late grandfather."],
+    ["家族の予定が決まりました。", "My family's plans have been decided."],
+    ["これから家族と相談します。", "I'm going to talk it over with my family now."],
+    ["さ来週の計画はまだです。", "Plans for the week after next aren't set yet."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],

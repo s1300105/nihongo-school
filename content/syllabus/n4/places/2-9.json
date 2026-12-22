@@ -46,7 +46,12 @@
     ["誰が鳥の話をしたかわかりません。", "I don't know who first told the bird story."],
     ["何があったか説明してください。", "Please explain what happened."],
     ["いつ鳥を見たか思い出しました。", "I remembered when I saw the bird."],
-    ["どうして笑ったか教えてください。", "Please tell me why you laughed."]
+    ["どうして笑ったか教えてください。", "Please tell me why you laughed."],
+    ["みんなで笑って、すばらしい夕方でした。", "We all laughed; it was a wonderful evening."],
+    ["みんなで笑って、気分がよくなりました。", "Everyone laughed and I felt better."],
+    ["確かに、それが理由です。", "Indeed, that's the reason."],
+    ["みんなの意見を説明しました。", "I explained everyone's opinions."],
+    ["反対の理由を説明してください。", "Please explain the reason you're against it."]
   ],
   "dialogue": [
     ["kappa", "カサさん、どこで大きい鳥を見たか教えて。", "Kasa, tell us where you saw the big bird."],

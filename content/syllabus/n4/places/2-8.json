@@ -55,7 +55,12 @@
     ["その話が正しいかどうか、調べましょう。", "Let's check whether that story is right."],
     ["鳥を見たかどうか、教えてください。", "Please tell me whether you saw the bird."],
     ["カサさんが来るかどうか、聞きました。", "I asked whether Kasa is coming."],
-    ["この魚がおいしいかどうか、わかりません。", "I don't know whether this fish is tasty."]
+    ["この魚がおいしいかどうか、わかりません。", "I don't know whether this fish is tasty."],
+    ["二つの話を比べて調べました。", "I compared the two stories and checked them."],
+    ["河童の具合を調べました。", "I checked how Kappa was feeling."],
+    ["しっかり調べてください。", "Please check carefully."],
+    ["喉が痛い原因を調べました。", "I looked into why my throat hurt."],
+    ["血が出た原因は石です。", "The cause of the bleeding was a stone."]
   ],
   "dialogue": [
     ["kappa", "大きい鳥がいるかどうか、もう一度調べない？", "Shall we check once more whether there's a big bird?"],

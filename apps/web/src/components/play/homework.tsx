@@ -299,7 +299,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
   const deleted = x.fix === "";
   let count = 0; // letters drawn so far, across the pieces
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 flat:space-y-3">
       <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={92}>
         <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
         {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}

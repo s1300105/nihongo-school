@@ -64,7 +64,7 @@ export function HearIt({ text, voice, spoken }: { text: string; voice?: Voice; s
   );
 }
 
-const Title = ({ children }: { children: React.ReactNode }) => <h2 className="border-b-[1.5px] border-stone-200 pb-2 text-[21px] font-extrabold tracking-tight text-stone-700 sm:text-[24px]">{children}</h2>;
+const Title = ({ children }: { children: React.ReactNode }) => <h2 className="border-b-[1.5px] border-stone-200 pb-2 text-[21px] font-extrabold tracking-tight text-stone-700 sm:text-[24px] flat:pb-1 flat:text-lg">{children}</h2>;
 
 /**
  * An answer to pick, as a wooden tag (木札) hung in Kappa's notebook: picked, it is held up; right, it gets the
@@ -99,7 +99,7 @@ function Options({ options, ja, picked, setPicked, checked, answer, readings }: 
     return () => window.removeEventListener("keydown", onKey);
   }, [checked, options.length, setPicked]);
   return (
-    <ul className={`grid gap-3 low:gap-2.5 ${ja ? optionColumns(options.map(show)) : ""}`}>
+    <ul className={`grid gap-3 low:gap-2.5 flat:grid-cols-2 flat:gap-2 ${ja ? optionColumns(options.map(show)) : ""}`}>
       {options.map((o, i) => {
         const state = checked ? (i === answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
         return (
@@ -113,7 +113,7 @@ function Options({ options, ja, picked, setPicked, checked, answer, readings }: 
                 if (ja) speak(o);
               }}
               aria-pressed={i === picked}
-              className={`${optionClass(state)} low:py-2`}
+              className={`${optionClass(state)} low:py-2 flat:h-full`}
             >
               <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? ruby(o, { readings }) : <Furigana text={o} />}</span>
             </button>
@@ -135,7 +135,7 @@ function NewWordInSentence({ p }: { p: Extract<Exercise, { kind: "intro" }>["phr
     speak(p.exampleJa);
   }, [p.exampleJa]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-violet-100 px-3 py-1 text-sm font-extrabold tracking-wide text-violet-700 uppercase">
         <Sparkles className="size-4" aria-hidden /> New word
       </p>
@@ -166,7 +166,7 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
     speak(p.expression);
   }, [p.expression]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-violet-100 px-3 py-1 text-sm font-extrabold tracking-wide text-violet-700 uppercase">
         <Sparkles className="size-4" aria-hidden /> New phrase
       </p>
@@ -209,7 +209,7 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
 
 export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 flat:space-y-3">
       <Title>Listen to the story</Title>
       <ol className="space-y-3">
         {x.lines.map((l, i) => (
@@ -239,7 +239,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
 export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
   const mixed = useRubyMixed();
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 flat:space-y-3">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
@@ -276,7 +276,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
     if (x.say) speak(x.say, false, x.voice, x.spoken);
   }, [x.say, x.voice, x.spoken]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>
         {x.label}
         {/* (which word is highlighted, for who cannot see it) */}
@@ -311,7 +311,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   const gap = picked !== null ? x.options[picked] : "";
   const state = checked ? (picked === x.answer ? "border-emerald-400 bg-emerald-50 text-emerald-700" : "border-rose-400 bg-rose-50 text-rose-600") : gap ? "border-sky-400 bg-sky-50 text-sky-700" : "border-stone-300 bg-stone-50";
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>Fill in the gap</Title>
       <Says action="think" size={92}>
         <span className="flex items-center gap-3">
@@ -369,7 +369,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
     input.current?.focus();
   }, []);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
       {x.before !== undefined ? (
         <Says action="think" size={92}>
@@ -420,7 +420,8 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
         spellCheck={false}
         placeholder="Type in romaji or kana"
         aria-label="Your answer"
-        className="jp w-full rounded-2xl bg-white px-5 py-4 text-2xl shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_20px_-12px_rgba(28,25,23,0.25)] ring-1 ring-stone-900/[0.08] outline-none transition focus:ring-2 focus:ring-sky-400 focus-visible:outline-none disabled:bg-stone-50"
+        enterKeyHint="done"
+        className="jp w-full rounded-2xl bg-white px-5 py-4 text-2xl flat:scroll-mb-20 flat:py-2 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_20px_-12px_rgba(28,25,23,0.25)] ring-1 ring-stone-900/[0.08] outline-none transition focus:ring-2 focus:ring-sky-400 focus-visible:outline-none disabled:bg-stone-50"
       />
       <p className="text-sm font-semibold text-stone-400">For example, type “ringo” for りんご.</p>
       {checked && !x.listen ? <HearIt text={x.say} /> : null}
@@ -448,7 +449,7 @@ export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exerci
     return () => clearTimeout(t);
   }, [x.say]);
   return (
-    <div className="space-y-6 low:space-y-4">
+    <div className="space-y-6 low:space-y-4 flat:space-y-3">
       <Title>Tap what you hear</Title>
       <div className="flex items-end justify-center gap-4">
         <SpeakButton text={x.say} size="lg" />
@@ -486,7 +487,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
     return () => window.removeEventListener("keydown", onKey);
   }, [checked, x.options.length]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>Which one is this?</Title>
       <Says size={92}>
         <span className="flex items-center gap-3">
@@ -494,7 +495,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
           <Glossed text={x.prompt} mark={x.mark} reading={x.readings?.[x.prompt]} className="jp text-2xl" />
         </span>
       </Says>
-      <ul className="grid grid-cols-2 gap-3">
+      <ul className="grid grid-cols-2 gap-3 flat:grid-cols-4">
         {x.options.map((src, i) => {
           const state = checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
           return (
@@ -586,7 +587,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
             : "bg-white ring-1 ring-stone-900/[0.07] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] hover:-translate-y-px"
     }`;
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <div className="flex items-end justify-between gap-3">
         <Title>Tap the matching pairs</Title>
         <Said>{said}</Said>
@@ -753,7 +754,7 @@ export function BuildView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>{x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
       {x.say ? (
         <div className="flex items-end justify-center gap-4">
@@ -846,7 +847,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
     onAnswer({ ready: picked !== null, right: picked === x.wrong, correct: x.say, given: picked ?? undefined });
   }, [picked, x, onAnswer]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>Tap the mistake</Title>
       <div className={`rounded-3xl p-5 ${CARD}`}>
         <p className="jp flex flex-wrap items-center gap-x-1 gap-y-2 text-2xl">
@@ -905,7 +906,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
         ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400"
         : `${CARD} hover:-translate-y-px`;
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>True or false?</Title>
       <div className={`flex flex-col items-center gap-4 rounded-3xl p-6 ${CARD}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- small static picture */}
@@ -984,14 +985,14 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
     }
   };
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <div className="flex items-end justify-between gap-3">
         <Title>Find the pairs</Title>
         <Said>{said}</Said>
         <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
       </div>
       {/* (romaji is long: three cards a row then, so a word fits on its card) */}
-      <ul className={`grid gap-2.5 ${long ? "grid-cols-3" : "grid-cols-4"}`}>
+      <ul className={`grid gap-2.5 ${long ? "grid-cols-3 flat:grid-cols-6" : "grid-cols-4 flat:grid-cols-8"}`}>
         {cards.map((c, i) => {
           const shown = open.includes(i) || found.has(c.pair);
           return (
@@ -1041,7 +1042,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
     );
   };
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <Title>Listen and answer</Title>
       <div className={`flex items-center gap-4 rounded-3xl p-4 ${CARD}`}>
         <button
@@ -1161,7 +1162,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
 
   const state = marks[at];
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <div className="flex items-end justify-between gap-3">
         <Title>{x.unit === "word" ? "Say each word" : "Say each sentence"}</Title>
         <span className="flex gap-1.5 pb-2" aria-label={`${at + 1} of ${x.items.length}`}>
@@ -1235,7 +1236,7 @@ export function KanaView({ x }: { x: Extract<Exercise, { kind: "kana" }> }) {
     if (!x.rule) speak(x.char);
   }, [x.char, x.rule]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 flat:space-y-3">
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-sky-100 px-3 py-1 text-sm font-extrabold tracking-wide text-sky-700 uppercase">
         <Sparkles className="size-4" aria-hidden /> {x.rule ? "New rule" : "New letter"}
       </p>

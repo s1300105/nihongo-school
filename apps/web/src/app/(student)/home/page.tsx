@@ -15,6 +15,7 @@ import { Submit } from "../placement/submit";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
 import { listCalls, loadCall, pendingMeet } from "@/lib/server/calls";
 import { loadPlaceProgress } from "@/lib/server/places";
+import { must } from "@/lib/server/rows";
 import type { YokaiId } from "@/lib/mascot";
 
 type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
@@ -24,12 +25,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const s = await requireSession();
   // (all at once: a student without a level yet, for whom only the first is needed, comes here once)
   const [{ data: student }, { g }, { data: league }, all, { data: gates }, meets] = await Promise.all([
-    s.supabase.from("students").select("level").eq("id", s.userId).single(),
+    must(s.supabase.from("students").select("level").eq("id", s.userId).single()),
     loadGame(s),
     s.supabase.rpc("my_league"),
     loadPlaceProgress(s, BUILT_RANKS),
     // the gates passed, for the journey's overview
-    s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
+    must(s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true)),
     listCalls(s, "meet"),
   ]);
   // An admin needs no placement: without a level of their own they see N5's journey, every place open.

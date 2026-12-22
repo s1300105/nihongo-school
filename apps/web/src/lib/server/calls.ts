@@ -3,18 +3,20 @@ import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import type { BuiltCall, Caller } from "@/lib/syllabus/content";
 import { loadPlaceLesson } from "./places";
-import { allRows } from "./rows";
+import { allRows, must } from "./rows";
 import { placeTalks } from "./syllabus";
 
 /** Whether the student has finished a place (its third lesson), which opens the place's phone call. */
 async function placeDone(s: Session, placeId: string) {
-  const { count } = await s.supabase
-    .from("place_runs")
-    .select("id", { count: "exact", head: true })
-    .eq("student_id", s.userId)
-    .eq("place_id", placeId)
-    .eq("lesson", 3)
-    .not("finished_at", "is", null);
+  const { count } = await must(
+    s.supabase
+      .from("place_runs")
+      .select("id", { count: "exact", head: true })
+      .eq("student_id", s.userId)
+      .eq("place_id", placeId)
+      .eq("lesson", 3)
+      .not("finished_at", "is", null),
+  );
   return (count ?? 0) > 0;
 }
 
@@ -22,6 +24,7 @@ async function placeDone(s: Session, placeId: string) {
  * Japanese is shown (kana not learned yet in romaji) and the words to tap. Null when the place has none, or the student
  * has not finished the place (an admin may always listen). `open`: the place is known to be finished. */
 export async function loadCall(s: Session, placeId: string, kind: Talk = "call", opts: { open?: boolean } = {}) {
+  if (!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(placeId)) return null; // (an address made up)
   const admin = isAdmin(s.roles);
   const [done, loaded] = await Promise.all([admin || opts.open || placeDone(s, placeId), loadPlaceLesson(s, placeId, 3)]);
   if (!done) return null;
@@ -43,7 +46,7 @@ export async function listCalls(s: Session, kind: Talk = "call"): Promise<CallEn
     allRows<{ place_id: string }>((from, to) =>
       s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null).order("id").range(from, to),
     ),
-    s.supabase.from(kind === "call" ? "call_runs" : "meet_runs").select("place_id").eq("student_id", s.userId),
+    must(s.supabase.from(kind === "call" ? "call_runs" : "meet_runs").select("place_id").eq("student_id", s.userId)),
   ]);
   const finished = new Set((runs ?? []).map((r) => r.place_id));
   const called = new Set((calls ?? []).map((r) => r.place_id));

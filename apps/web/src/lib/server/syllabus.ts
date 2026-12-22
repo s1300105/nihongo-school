@@ -4,7 +4,7 @@ import type { Session } from "@/lib/auth";
 import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
 import { practiceOf } from "@/lib/lesson/order";
-import { allRows } from "./rows";
+import { allRows, must } from "./rows";
 
 /**
  * The syllabus is the same for every student (every signed-in user may read it all), so the server keeps what it has
@@ -23,8 +23,8 @@ const syllabusVersion = cache(async (s: Session): Promise<string | null> => {
 });
 
 /** The rows kept under a key if they are of the current version, or read now. Requests that come while they are being
- * read share the one read. A read that failed, or came back empty, is not kept: the next page tries again. Without a
- * version (it could not be read) nothing kept is trusted, and nothing is kept. */
+ * read share the one read. A read that failed is an error for the page, and like an empty one it is not kept: the next
+ * page tries again. Without a version (it could not be read) nothing kept is trusted, and nothing is kept. */
 async function keep<T>(s: Session, key: string, read: () => Promise<T[] | null>): Promise<readonly T[]> {
   const version = await syllabusVersion(s);
   if (!version) return (await read()) ?? [];
@@ -33,10 +33,14 @@ async function keep<T>(s: Session, key: string, read: () => Promise<T[] | null>)
     const rows = await hit.rows;
     if (rows?.length) return rows as T[];
   }
-  const entry = { version, rows: read().catch(() => null) };
+  const entry = { version, rows: read() };
   kept.set(key, entry);
-  const rows = await entry.rows;
-  if (!rows?.length && kept.get(key) === entry) kept.delete(key);
+  let rows: T[] | null = null;
+  try {
+    rows = await entry.rows;
+  } finally {
+    if (!rows?.length && kept.get(key) === entry) kept.delete(key);
+  }
   return rows ?? [];
 }
 
@@ -63,8 +67,8 @@ export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
   type Row = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: Town | Town[] };
   return keep(s, "places", async () => {
     const [{ data: places }, { data: content }] = await Promise.all([
-      s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en)").order("seq"),
-      s.supabase.from("syllabus_content").select("place_id, practice:content->practice"),
+      must(s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en)").order("seq")),
+      must(s.supabase.from("syllabus_content").select("place_id, practice:content->practice")),
     ]);
     if (!places || !content) return null;
     const made = new Map(content.map((c) => [c.place_id as string, practiceOf(c.practice)]));
@@ -83,10 +87,9 @@ export function rankContent(s: Session, rank: string): Promise<readonly RankPlac
   type Place = { seq: number; rank: string; scene_en: string; syllabus_towns: Town | Town[] | null };
   type Row = { content: BuiltPlace; syllabus_places: Place | Place[] };
   return keep(s, `content ${rank}`, async () => {
-    const { data } = await s.supabase
-      .from("syllabus_content")
-      .select("content, syllabus_places!inner(seq, rank, scene_en, syllabus_towns(name_en))")
-      .eq("syllabus_places.rank", rank);
+    const { data } = await must(
+      s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank, scene_en, syllabus_towns(name_en))").eq("syllabus_places.rank", rank),
+    );
     return (
       (data as unknown as Row[] | null)
         ?.map((r) => {
@@ -111,10 +114,9 @@ export function placeTalks(s: Session, kind: "call" | "meet"): Promise<readonly 
   type Place = { seq: number; scene_en: string };
   type Row = { place_id: string; call: BuiltCall | null; syllabus_places: Place | Place[] };
   return keep(s, `talks ${kind}`, async () => {
-    const { data } = await s.supabase
-      .from("syllabus_content")
-      .select(`place_id, call:content->${kind}, syllabus_places!inner(seq, scene_en)`)
-      .not(`content->${kind}`, "is", null);
+    const { data } = await must(
+      s.supabase.from("syllabus_content").select(`place_id, call:content->${kind}, syllabus_places!inner(seq, scene_en)`).not(`content->${kind}`, "is", null),
+    );
     return (
       (data as unknown as Row[] | null)?.flatMap((r) => {
         const p = one(r.syllabus_places);

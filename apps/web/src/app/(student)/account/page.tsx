@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { InfoPop } from "@/components/pop";
 import { Badge, buttonClass, Card, inputClass, PageHeader, Reveal, secondaryButtonClass, fieldClass } from "@/components/ui";
+import { must } from "@/lib/server/rows";
 import { requireSession } from "@/lib/auth";
 import { adminClient } from "@/lib/server/admin";
 import { inNativeAppRequest } from "@/lib/server/native";
@@ -18,9 +19,9 @@ const PLANS = [
 export default async function AccountPage() {
   const s = await requireSession();
   const [{ data: profile }, { data: student }, { data: subs }, { data: requests }] = await Promise.all([
-    s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single(),
-    s.supabase.from("students").select("level, status, goal").eq("id", s.userId).single(),
-    s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1),
+    must(s.supabase.from("profiles").select("display_name, timezone").eq("id", s.userId).single()),
+    must(s.supabase.from("students").select("level, status, goal").eq("id", s.userId).single()),
+    must(s.supabase.from("subscriptions").select("plan, status, current_period_end, cancel_at").order("created_at", { ascending: false }).limit(1)),
     s.supabase.from("data_requests").select("id, kind, status, result_path, created_at").order("created_at", { ascending: false }).limit(5),
   ]);
   const sub = subs?.[0];

@@ -4,7 +4,7 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Memory } from "@/lib/memory";
 import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
-import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
+import { buildReview, pickRank, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
@@ -29,9 +29,8 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 }
 
 /**
- * What the memory review works from: the rank where the student has met the most (as for speed review), or the rank
- * whose gate waits for a review, that
- * rank's place content, the items met there (in lessons or reviews) and their memory.
+ * What the memory review works from: the rank with the most due (pickRank, as for speed review), or the rank whose
+ * gate waits for a review, that rank's place content, the items met there (in lessons or reviews) and their memory.
  */
 export async function loadMemoryState(s: Session) {
   const [{ data: seen }, { data: rows }] = await Promise.all([
@@ -43,9 +42,9 @@ export async function loadMemoryState(s: Session) {
   // A gate waiting for a review after a failed test (it opens again once one of its rank is done) takes the review
   // to its rank, even when another rank has more met (a student at the Summer Gate has met more of N5 than of N4).
   const waiting = (await Promise.all(GATE_RANKS.filter((r) => byRank.has(r)).map(async (r) => ((await gateState(s, r)) === "review" ? r : null)))).find(Boolean);
-  const best = waiting ? ([waiting, byRank.get(waiting)!] as const) : [...byRank.entries()].sort((a, b) => b[1].size - a[1].size)[0];
-  if (!best) return null;
-  const [rank, met] = best;
+  const rank = waiting ?? (byRank.size > 1 ? pickRank(await askable(s, byRank), new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }])), new Date()) : [...byRank.keys()][0]);
+  if (!rank) return null;
+  const met = byRank.get(rank)!;
   const { data: content } = await s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank)").eq("syllabus_places.rank", rank);
   type Row = { content: BuiltPlace; syllabus_places: { seq: number } | { seq: number }[] };
   const places: PlaceData[] = ((content ?? []) as unknown as Row[]).map((r) => ({
@@ -55,6 +54,15 @@ export async function loadMemoryState(s: Session) {
   const memory = new Map(((rows ?? []) as (Memory & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
+}
+
+/** Of the items met at each rank, those a review can ask about (in the syllabus, and not a kana rule). */
+async function askable(s: Session, byRank: ReadonlyMap<string, ReadonlySet<string>>) {
+  const { data } = await allRows((from, to) =>
+    s.supabase.from("syllabus_items").select("rank, code, kind, how:details->>kind").in("rank", [...byRank.keys()]).order("rank").order("kind").order("code").range(from, to),
+  );
+  const items = (data ?? []).filter((x) => !(x.kind === "kana" && x.how === "rule"));
+  return [...byRank].map(([rank, met]) => ({ rank, codes: items.filter((x) => x.rank === rank && met.has(x.code)).map((x) => x.code as string) }));
 }
 
 /** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are

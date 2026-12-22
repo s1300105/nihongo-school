@@ -121,8 +121,8 @@ export async function loadQuizWords(s: Session, source: QuizSource): Promise<{ r
   ]);
   const words = ((data ?? []) as { surface: string; reading: string; meaning_en: string }[]).map((v): GlossEntry => {
     const key = `${v.surface}|${v.reading}`;
-    const lesson = lessons.get(key);
-    return { ...(lesson ?? {}), code: lesson?.code ?? key, label: v.surface, reading: v.reading, meaning: v.meaning_en, level: `N${jlpt}` };
+    const lesson = lessons.get(key); // (a word taught in a lesson is asked with the meaning taught there)
+    return { ...(lesson ?? {}), code: lesson?.code ?? key, label: v.surface, reading: v.reading, meaning: lesson?.meaning ?? v.meaning_en, level: `N${jlpt}` };
   });
   return { rank: source, words };
 }

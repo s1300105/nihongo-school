@@ -3,7 +3,9 @@ const { chromium } = require("playwright-core"),
   path = require("path");
 (async () => {
   const base = path.resolve(__dirname, "../../apps/web/src");
-  const scan = process.argv[2] === "--n4-scan";
+  const summerScan = process.argv[2] === "--n4-scan";
+  const scan = summerScan || process.argv[2] === "--n5-scan";
+  const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
     ? [process.argv[3], null, process.argv[4]]
     : process.argv.slice(2);
@@ -12,9 +14,13 @@ const { chromium } = require("playwright-core"),
     (!before ||
       !out ||
       out.startsWith("--") ||
-      process.argv.slice(5).some((flag) => flag !== "--vulkan"))
+      process.argv
+        .slice(5)
+        .some((flag) => !["--vulkan", "--mobile"].includes(flag)))
   )
-    throw Error("Expected --n4-scan world out [--vulkan]");
+    throw Error(
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile]",
+    );
   if (!out || out.startsWith("--"))
     throw Error(
       "Expected two public/world directories and an output directory",
@@ -103,7 +109,7 @@ const { chromium } = require("playwright-core"),
             );
             b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
               contents:
-                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as Users,f as Volume2,f as speak,f as stopSpeaking,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
             }));
             b.onResolve({ filter: /^@\/lib/ }, (a) => ({
               path: base + a.path.slice(1) + ".ts",
@@ -127,7 +133,9 @@ const { chromium } = require("playwright-core"),
   });
   try {
     const page = await browser.newPage({
-      viewport: { width: 1000, height: 750 },
+      viewport: mobile
+        ? { width: 375, height: 667 }
+        : { width: 1000, height: 750 },
     });
     await page.addInitScript(() => {
       let seed = 128;
@@ -146,7 +154,7 @@ const { chromium } = require("playwright-core"),
       if (p === "/")
         return r.fulfill({
           contentType: "text/html",
-          body: '<style>body{margin:0}.touch-none{width:960px;height:560px;position:relative;overflow:hidden}canvas{width:100%;height:100%}</style><body><script src="/app.js"></script>',
+          body: `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}</style><body><script src="/app.js"></script>`,
         });
       if (p === "/app.js")
         return r.fulfill({ contentType: "text/javascript", body: code });
@@ -170,7 +178,7 @@ const { chromium } = require("playwright-core"),
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
-      for (const t of scan
+      for (const t of summerScan
         ? summer
         : harbor
           ? ["harbor"]
@@ -199,7 +207,7 @@ const { chromium } = require("playwright-core"),
           const q = "high," + d;
           await page.goto(
             "http://localhost/?" +
-              (harbor || scan ? "n4-" : "n5-") +
+              (harbor || summerScan ? "n4-" : "n5-") +
               t +
               "," +
               q +

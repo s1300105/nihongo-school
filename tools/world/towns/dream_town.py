@@ -245,3 +245,17 @@ def dress_dream_town():
                 (px, pz, height(px, pz) + 0.045),
                 -heading(road, i),
             )
+
+    # Keep distant foliage and kit variants unchanged.
+    state = random.getstate()
+    # The low saddle opens onto the road. Leave the centre clear for the walker.
+    milestone(-47.31, -1.97, 1.14)
+    for side in (-1, 1):
+        for row, count in enumerate((3, 5, 6)):
+            for j in range(count):
+                x = -44 + side * (2.08 + j * 0.71 - row * 0.65)
+                z = 3.36 + row * 0.89 + 0.24 * math.cos(j + side)
+                susuki(x, z, 1.04 + 0.27 * math.sin(j * 2 + row + side))
+    for j in range(6):
+        susuki(-41.48 + j * 0.43, -2.56 - j * 0.29, 1.07 + 0.19 * math.cos(j))
+    random.setstate(state)

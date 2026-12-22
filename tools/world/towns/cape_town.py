@@ -236,3 +236,26 @@ def dress_cape_town():
                 x, z, random.uniform(0.83, 1.38)
             )
             OCC.append((x, z, 1.2))
+
+    # A short harbour light marks the reef below the main lighthouse.
+    x, z = -45.72, -7.36
+    for key, radius, top, base, h in [
+        ("stone_dark", 1.62, 1.25, -1.85, 2.05),
+        ("stone", 1.34, 1.34, 0.20, 0.21),
+        ("chalk", 0.87, 0.75, 0.41, 1.03),
+        ("torii", 0.76, 0.69, 1.44, 0.62),
+        ("chalk", 0.69, 0.62, 2.06, 0.63),
+        ("slate", 0.91, 0.91, 2.69, 0.16),
+        ("beacon", 0.52, 0.52, 2.85, 0.71),
+        ("torii", 0.79, 0.14, 3.56, 0.44),
+        ("slate", 0.06, 0.06, 4.00, 0.29),
+    ]:
+        cylinder("pier_light", key, radius, h, (x, z, base), segs=16, r2=top, smooth=False)
+    for j in range(8):
+        a = math.pi * j / 4
+        cylinder("bar", "slate", 0.036, 0.73,
+                 (x + 0.53 * math.cos(a), z + 0.53 * math.sin(a), 2.84), segs=6)
+    box("hatch", "slate", (0.46, 0.21, 0.79), (x, z + 0.77, 0.81), bevel=0.065)
+    for j in range(6):
+        box("breakwater", "stone_dark", (0.81, 1.33, 1.84),
+            (x - 1.44 - j * 0.78, z - j * 0.16, -0.83), -0.19, bevel=0.075)

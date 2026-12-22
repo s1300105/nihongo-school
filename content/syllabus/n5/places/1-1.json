@@ -9,7 +9,7 @@
     "私": ["I, me", "私はかっぱです。", "I'm Kappa."]
   },
   "grammar": {
-    "G01": {"explain": "は marks what you talk about and です means \"is\": 私はかっぱです (I am Kappa). は is read wa here.", "examples": [["私はかっぱです。", "I'm Kappa."], ["私はたぬきです。", "I'm Tanuki."]]}
+    "G01": {"explain": "Put は after the person or thing you're talking about, and です means \"is\": 私はかっぱです (I am Kappa). Here you're talking about yourself.", "examples": [["私はかっぱです。", "I'm Kappa."], ["私はたぬきです。", "I'm Tanuki."]]}
   },
   "sentences": [
     ["私はかっぱです。", "I'm Kappa."],

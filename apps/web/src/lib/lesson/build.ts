@@ -49,6 +49,7 @@ export type Exercise =
       optionsJa: boolean;
       answer: number;
       correct?: string; // the answer line when it should say more than the option
+      note?: string; // a line shown once answered, right or wrong (which reading is on'yomi, which kun'yomi)
     }
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
   | { kind: "match"; pairs: { ja: string; en: string; code?: string }[] } // code: the syllabus word (none for kana)

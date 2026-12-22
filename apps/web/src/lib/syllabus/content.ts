@@ -123,7 +123,31 @@ export type BuiltWord = {
   group?: "ru" | "u"; // verbs: る-verb or う-verb, for its forms
   more?: { ja: string; en: string }[]; // more sentences with the word, from this place
   uses?: { words: string[]; grammar: string[][] }; // what the example (ja) uses: a lesson shows it only once all is known
+  kanjiReading?: KanjiReading; // its reading's kind and the same kanji's other readings, for "how do you read it?"
 };
+
+/** How a kanji reading is read: on'yomi, kun'yomi, both mixed (毎朝), or a special reading of the whole word (今日). */
+export type ReadingKind = "on" | "kun" | "mixed" | "special";
+/** A word's reading's kind, and readings of its kanji from other words, offered as the wrong readings once the
+ * student has met the word they come from (content/syllabus/<rank>/kanji-readings.json, keyed like word notes). */
+export type KanjiReading = { kind: ReadingKind; traps: { reading: string; kind: ReadingKind; from: string }[] };
+export const READING_KINDS: ReadingKind[] = ["on", "kun", "mixed", "special"];
+const KANA_ONLY = /^[ぁ-ゖー]+$/;
+
+/** What is wrong in a word's kanji readings entry (Japanese, for staff). `exists` tells if a `from` word is taught. */
+export function kanjiReadingErrors(key: string, reading: string, k: KanjiReading, exists?: (from: string) => boolean): string[] {
+  const errors: string[] = [];
+  if (!READING_KINDS.includes(k.kind)) errors.push(`漢字の読み「${key}」の kind「${k.kind}」は on・kun・mixed・special のどれでもない`);
+  if (!k.traps?.length || k.traps.length > 2) errors.push(`漢字の読み「${key}」の罠は 1〜2 個にする`);
+  for (const t of k.traps ?? []) {
+    if (!KANA_ONLY.test(t.reading)) errors.push(`漢字の読み「${key}」の罠「${t.reading}」はひらがなだけで書く`);
+    if (t.reading === reading) errors.push(`漢字の読み「${key}」の罠「${t.reading}」が正しい読みと同じ`);
+    if (!READING_KINDS.includes(t.kind)) errors.push(`漢字の読み「${key}」の罠「${t.reading}」の kind「${t.kind}」は on・kun・mixed・special のどれでもない`);
+    if (exists && !exists(t.from)) errors.push(`漢字の読み「${key}」の罠「${t.reading}」のもとの語「${t.from}」は教材で教える語ではない`);
+  }
+  if (new Set((k.traps ?? []).map((t) => t.reading)).size !== (k.traps ?? []).length) errors.push(`漢字の読み「${key}」の罠が重なっている`);
+  return errors;
+}
 
 /** A word's notes (content/syllabus/<rank>/word-notes.json, by label, or by label:reading where one label has two
  * readings: 〜人:にん, the counter, beside 〜人 read じん). */
@@ -371,6 +395,7 @@ export async function buildPlace(
     grammarNotes?: Record<string, GrammarDetail>;
     kanaBefore?: PlaceItem[]; // the kana taught at earlier places, for what kana places may show
     explanations?: Record<string, Explanation>; // the wording of homework reasons written "pair: A / B"
+    kanjiReadings?: Record<string, KanjiReading>; // reading kinds and wrong readings, by label (or label:reading)
   } = {},
 ): Promise<{ errors: string[]; warnings: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
@@ -431,9 +456,19 @@ export async function buildPlace(
       ...(opts.pictures?.has(w.code) ? { picture: picturePath(w.code) } : {}),
       ...(opts.categories?.has(w.label) ? { category: opts.categories.get(w.label) } : {}),
       ...wordNote(w, opts.notes?.[`${w.label}:${w.reading}`] ?? opts.notes?.[w.label]),
+      ...kanjiReadingOf(w),
     });
   }
   for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
+  // (a word's kanji readings: the shape here, whether each `from` word is taught in the rank's test)
+  function kanjiReadingOf(w: PlaceItem): Partial<BuiltWord> {
+    const key = opts.kanjiReadings?.[`${w.label}:${w.reading}`] ? `${w.label}:${w.reading}` : w.label;
+    const k = opts.kanjiReadings?.[key];
+    if (!k) return {};
+    const bad = kanjiReadingErrors(key, w.reading ?? "", k);
+    errors.push(...bad.map((e) => `${where} ${e}`));
+    return bad.length ? {} : { kanjiReading: { kind: k.kind, traps: k.traps.map((t) => ({ reading: t.reading, kind: t.kind, from: t.from })) } };
+  }
 
   for (const g of grammar) {
     const entry = file.grammar?.[g.code];

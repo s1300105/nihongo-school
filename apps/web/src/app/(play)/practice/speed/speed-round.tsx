@@ -8,7 +8,7 @@ import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { RewardScreens } from "@/components/play/reward";
 import { Glossed } from "@/components/word-card";
-import { play, preloadSounds, SOUNDS, speak } from "@/components/play/sound";
+import { play, preloadSounds, prepareSpeech, SOUNDS, speak } from "@/components/play/sound";
 import type { Reward } from "@/lib/game";
 import { SPEED_SECONDS, type SpeedQuestion } from "@/lib/lesson/speed";
 
@@ -70,6 +70,11 @@ export function SpeedRound({
   useEffect(() => {
     if (phase === "playing" && q?.say) speak(q.say);
   }, [phase, q, i]);
+  // The next word's recording is fetched while this one is answered (and the first one's before the clock starts).
+  const upNext = questions[(phase === "playing" ? i + 1 : i) % Math.max(1, questions.length)]?.say;
+  useEffect(() => {
+    if (upNext) prepareSpeech(upNext);
+  }, [upNext]);
 
   const pick = (k: number) => {
     if (phase !== "playing" || flash || !q?.options[k]) return;

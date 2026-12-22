@@ -178,6 +178,32 @@ export function onSpeakingChange(l: () => void) {
 const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const missing = new Set<string>(); // recordings that are not there: go straight to the browser's voice
 
+// Recordings fetched before they are needed (the next question's), each used once. Only the last few are kept.
+const ahead = new Map<string, HTMLAudioElement>();
+const AHEAD = 3;
+
+/** Fetches a recording that is about to be read, so that it starts at once. */
+export function prepareSpeech(text: string, voice: Voice = "nanami") {
+  if (typeof window === "undefined" || !BASE || !text.trim()) return;
+  const url = speechUrl(BASE, text, voice);
+  if (missing.has(url) || ahead.has(url)) return;
+  const a = new Audio();
+  a.preload = "auto";
+  a.addEventListener("error", () => ahead.delete(url)); // (reading it then tries again, and falls back as ever)
+  a.src = url;
+  ahead.set(url, a);
+  for (const old of ahead.keys()) {
+    if (ahead.size <= AHEAD) break;
+    ahead.delete(old);
+  }
+}
+/** The recording to play: the one fetched ahead if there is one. */
+function recording(url: string): HTMLAudioElement {
+  const a = ahead.get(url);
+  ahead.delete(url);
+  return a ?? new Audio(url);
+}
+
 /**
  * Reads Japanese aloud: the recording if there is one, else the browser's voice. `spoken` is what the browser
  * reads instead of `text` when the text is a recording name (a word's writing and reading). Returns false when
@@ -190,7 +216,7 @@ export function speak(text: string, slow = false, voice: Voice = "nanami", spoke
   const end = beginSpeaking();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
   if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow, end);
-  const a = new Audio(url);
+  const a = recording(url);
   a.playbackRate = slow ? 0.7 : 1;
   current = a;
   let fell = false;
@@ -236,7 +262,7 @@ function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
   if (!url || missing.has(url)) return viaBrowser();
   return new Promise((done) => {
-    const a = new Audio(url);
+    const a = recording(url);
     current = a;
     a.onended = () => done();
     a.onerror = () => {

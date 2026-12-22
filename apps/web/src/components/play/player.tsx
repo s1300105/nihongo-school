@@ -11,11 +11,12 @@ import { GlossaryProvider } from "@/components/word-card";
 import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
+import { saysFirst } from "@/lib/lesson/ahead";
 import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
-import { play, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
+import { play, prepareSpeech, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   AskerContext,
@@ -126,6 +127,12 @@ function Play({
   const index = queue[pos];
   const x = quiet(exercises[index], noSound);
   const graded = x ? isGraded(x) : false;
+  // While this one is answered, the next one's recording is fetched.
+  const after = pos + 1 < queue.length ? quiet(exercises[queue[pos + 1]], noSound) : undefined;
+  const upNext = after ? saysFirst(after) : null;
+  useEffect(() => {
+    if (upNext) prepareSpeech(upNext.text, upNext.voice);
+  }, [upNext?.text, upNext?.voice]); // eslint-disable-line react-hooks/exhaustive-deps -- (a new object each time)
   const gradedTotal = useMemo(() => exercises.filter(isGraded).length, [exercises]);
   const doneSteps = pos + (checked ? 1 : 0);
   const progress = queue.length ? doneSteps / queue.length : 1;

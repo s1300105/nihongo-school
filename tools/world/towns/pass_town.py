@@ -187,18 +187,21 @@ M.update({
 
 # ---------------------------------------------------------------- props of the mountain
 
-def near_view(x, z):
-    # Camera looks north from above the road. Keep tall crowns out of its foreground.
-    return any(abs(x - px) < 3.8 and 0 < z - pz < 18
-               for px, pz in (place_at(name) for name in
-                              ("Mountain shrine", "Halfway stone", "Changing weather")))
+# The camera is 19 m up and 24 m south. Leave the line to the
+# traveller clear, allowing for the camera lag and the crown radius.
+def max_tree_scale(x, y, z, scale, tree_height, radius):
+    for px, pz in road[::2]:
+        dz = z - pz
+        if 0 < dz < 23 and abs(x - px) < 2.2 + radius * scale:
+            space = height(px, pz) + 0.73 * dz - y - 0.55
+            scale = min(scale, max(0.28, space / (tree_height + 0.4 * radius)))
+    return scale
 
 
 def great_cedar(x, z, s=1.0, rope=True):
     """An old cedar, far taller than the rest, a straw rope and paper streamers round its trunk."""
     y = height(x, z)
-    if near_view(x, z):
-        s = min(s, 0.34)
+    s = max_tree_scale(x, y, z, s, 11.0, 2.15)
     cylinder("cedar_trunk", "cedar_bark", 0.42 * s, 5.4 * s, (x, z, y - 0.2), segs=12, r2=0.22 * s)
     for k in range(5):  # roots
         a = k / 5 * 2 * math.pi + random.uniform(-0.3, 0.3)
@@ -938,9 +941,12 @@ def dress_pass_town():
             random.choice((mossy_rock, mountain_rock, mossy_rock))(x, z, random.uniform(0.7, 1.4))
             OCC_GRID.add(x, z, 0.5)
 
+    crowns = {"cedar": (5.2, 1.05), "pine": (2.7, 0.95), "maple": (3.6, 1.45),
+              "cherry": (3.8, 1.45), "zelkova": (4.6, 1.8), "persimmon": (3.4, 1.3)}
     for i, (kind, variant, x, y, z, turn, scale) in enumerate(PLACED):
-        if kind in ("cedar", "pine", "maple") and near_view(x, z):
-            PLACED[i] = (kind, variant, x, y, z, turn, min(scale, 0.48))
+        if kind in crowns:
+            scale = max_tree_scale(x, y, z, scale, *crowns[kind])
+            PLACED[i] = (kind, variant, x, y, z, turn, scale)
 
 
 CROWN = {cedar: 1.05, great_cedar: 2.15, pine: 0.95, maple: 1.45, cherry: 1.45, zelkova: 1.8, persimmon: 1.3}

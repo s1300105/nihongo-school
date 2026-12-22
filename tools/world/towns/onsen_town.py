@@ -188,9 +188,15 @@ def balcony(x, z, y, th, w, out=0.55):
 
 
 def ryokan(x, z, th, w=5.0, d=4.0, floors=3, gable=False, noren="indigo", sign=True, roof="tile"):
-    """A wooden inn of two to four floors: a latticed ground floor with its noren and lanterns, paper windows
+    """A wooden inn of one to four floors: a latticed ground floor with its noren and lanterns, paper windows
     glowing on every floor above, red-railed balconies, tiled eaves between the floors and a tiled roof (its
     gable to the street, or hipped)."""
+    # Keep the low riverside wing below the view down the steps.
+    if -3 < x < 6 and 14 < z < 25:
+        floors = 1
+        d = 3.0
+        z += 1.2
+
     y = height(x, z)
     box("plinth", "stone_dark", (w + 0.2, d + 0.2, 0.3), (x, z, y + 0.05), th)
     g = 1.5
@@ -789,7 +795,7 @@ def dress_onsen_town():
               keys=("paving", "paving_dark", "paving", "slab_dark"))
     yubatake(yx, yz, 0.0)
     rx_, rz_, rth = beside("Bath rules", 2.2, 1)
-    rules_board(rx_ + 3.61, rz_ + 1.9, rth, w=2.22)
+    rules_board(-16.0, -4.1, facing(-0.4, 1), w=2.22)
     OCC.append((rx_, rz_, 1.6))
     rotenburo(-15.5, -11.5, 3.4, 2.3, 0.15)
     rotenburo(-21.5, -13.5, 2.0, 1.6, -0.2, screen=False, roof=False)

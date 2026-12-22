@@ -57,7 +57,8 @@
     ["輸出の品物は大きい船で送ります。", "Goods for export are sent on big ships."],
     ["この店は外国の品物を輸入します。", "This shop imports goods from abroad."],
     ["外国から果物を輸入します。", "We import fruit from abroad."],
-    ["輸入の本は高いです。", "Imported books are expensive."]
+    ["輸入の本は高いです。", "Imported books are expensive."],
+    ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages."]
   ],
   "dialogue": [
     ["ittan", "荷物が四つあります。今日、届ける品物です。", "There are four packages. They're the goods I'm delivering today."],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildIsRight } from "./build";
+import { buildAccepts, buildIsRight } from "./build";
 import { plain, toTiles } from "./tiles";
 
 describe("answers", () => {
@@ -28,5 +28,15 @@ describe("toTiles", () => {
   });
   it("plain() ignores spaces and punctuation", () => {
     expect(plain("はい、これです。")).toBe("はいこれです");
+  });
+});
+
+describe("a sentence built from what is heard", () => {
+  const x = { kind: "build" as const, en: "I sent rice and miso.", tiles: ["米", "と", "味噌", "を", "送りました"], answer: "米と味噌を送りました。", accepted: ["米と味噌を送りました。", "味噌と米を送りました。"] };
+  const other = ["味噌", "と", "米", "を", "送りました"];
+  it("must be the one that was said; from its English, any way to say it is right", () => {
+    expect(buildIsRight(other, buildAccepts({ ...x, say: x.answer }))).toBe(false);
+    expect(buildIsRight(x.tiles, buildAccepts({ ...x, say: x.answer }))).toBe(true);
+    expect(buildIsRight(other, buildAccepts(x))).toBe(true);
   });
 });

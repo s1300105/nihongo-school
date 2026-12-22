@@ -30,7 +30,7 @@ import {
 import { GlossaryProvider } from "@/components/word-card";
 import { shownOf, type Review, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
-import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import { ReviewPanel, statusOf, StatusDot, useReviews } from "./review-panel";
 
@@ -271,7 +271,7 @@ function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, on
     case "say":
       return <SayView x={x} onDone={onDone} onSkip={onSkip} />;
     case "build":
-      return <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} />;
+      return <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} />;
   }
 }
 

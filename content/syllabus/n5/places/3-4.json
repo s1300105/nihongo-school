@@ -52,7 +52,7 @@
     ["友達は四時半に来ます。", "My friend comes at 4:30."],
     ["何時に来ますか。", "What time are you coming?"],
     ["九時ごろ村に帰ります。", "I'll go back to the village at about 9:00."],
-    ["月曜日から金曜日まで神社に行きます。", "From Monday to Friday I go to the shrine."],
+    ["月曜日から金曜日まで神社に行きます。", "From Monday to Friday I go to the shrine.", ["月曜日から金曜日まで神社へ行きます。"]],
     ["日曜日はお茶を飲みます。", "On Sundays I drink green tea."]
   ],
   "dialogue": [

@@ -17,6 +17,20 @@ export function tally(exercises: readonly Exercise[], first: ReadonlyMap<number,
 }
 
 /**
+ * A key for one time a lesson, a review, a call… is played: it goes with every try to save it, so that a try whose answer
+ * was lost on the way back is not saved again (the database's save_once).
+ */
+export function playKey(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  // (not there on a page without https, such as a phone looking at a computer on the same network)
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const hex = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
+
+/**
  * Saving once: the first `request` saves and every later one does nothing, while the save waits, after it worked,
  * and after it failed. Only `retry`, after a failure, saves again.
  */
@@ -34,6 +48,7 @@ export function onceSaver<T>(failed: (out: T) => boolean) {
     }
   };
   return {
+    key: playKey(),
     request: (save: () => Promise<T>) => (state === "idle" ? run(save) : undefined),
     retry: (save: () => Promise<T>) => (state === "failed" ? run(save) : undefined),
     get state() {

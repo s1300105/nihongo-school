@@ -76,7 +76,7 @@ describe("the syllabus kept on the server", () => {
   it("does not keep a read that failed or came back empty", async () => {
     let rows: unknown[] | null = null;
     const { s } = session(() => rows);
-    expect(await rankItems(s, "n5")).toEqual([]);
+    await expect(rankItems(s, "n5")).rejects.toThrow();
     rows = [];
     expect(await rankItems(s, "n5")).toEqual([]);
     rows = items;
@@ -87,7 +87,7 @@ describe("the syllabus kept on the server", () => {
     let down = true;
     const place = { id: "p1", seq: 1, number: 1, scene_en: "The pond", rank: "n5", syllabus_towns: { number: 1, map: "n5-pond", name_en: "Kappa's Pond" } };
     const { s } = session((t) => (t === "syllabus_places" ? [place] : down ? null : [{ place_id: "p1" }]));
-    expect(await syllabusPlaces(s)).toEqual([]);
+    await expect(syllabusPlaces(s)).rejects.toThrow();
     down = false;
     expect((await syllabusPlaces(s))[0]).toMatchObject({ id: "p1", hasContent: true, town: { number: 1, name: "Kappa's Pond" } });
   });

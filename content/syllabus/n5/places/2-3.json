@@ -57,7 +57,7 @@
     ["みかんは一つ五十円です。", "Mandarin oranges are 50 yen each.", ["みかんは一個五十円です。"]],
     ["三つ、三百円です。", "Three, that's 300 yen.", ["三個、三百円です。"]],
     ["いいえ、それじゃないです。あれをください。", "No, not that one. That one over there, please.", ["いいえ、それじゃないです。あれをおねがいします。"]],
-    ["みかんも全部ください。", "All the mandarin oranges too, please."],
+    ["みかんも全部ください。", "All the mandarin oranges too, please.", ["みかんも全部おねがいします。"]],
     ["すみません、りんごを二つください。", "Excuse me, two apples, please.", ["すみません、りんごを二つおねがいします。", "すみません、りんごを二個ください。", "すみません、りんごを二個おねがいします。"]],
     ["水を一つおねがいします。", "One water, please.", ["水を一つください。"]],
     ["パンを一つください。", "One bread roll, please.", ["パンを一つおねがいします。", "パンを一個ください。", "パンを一個おねがいします。"]],

@@ -47,7 +47,11 @@
     ["今日は暑いし、海に行きましょう。", "It's hot today, so let's go to the sea."],
     ["あそこは深いし、危険です。", "It's deep over there, and dangerous."],
     ["海岸は涼しいし、景色もいいです。", "The coast is cool, and the view is good too."],
-    ["このケーキは安いし、おいしいです。", "This cake is cheap, and tasty too."]
+    ["このケーキは安いし、おいしいです。", "This cake is cheap, and tasty too."],
+    ["サラダもあるし、ケーキもあります。", "There's salad, and there's cake too."],
+    ["ここはずいぶん浅いです。", "It's quite shallow here."],
+    ["この海は非常に深いです。", "This sea is extremely deep."],
+    ["ここは美しいし、安全です。", "It's beautiful here, and it's safe."]
   ],
   "dialogue": [
     ["kid", "今日は泳ぎません。大きい鳥が怖いし。", "I'm not swimming today. I'm scared of the big bird."],

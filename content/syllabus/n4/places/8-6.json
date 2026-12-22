@@ -51,7 +51,11 @@
     ["昼休みに、図書館に行くことがあります。", "Sometimes I go to the library on my lunch break."],
     ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."],
     ["郊外から、歩いて学校に通うことがあります。", "Sometimes I walk to school from the suburbs."],
-    ["バスが来ないことがあります。", "Sometimes the bus doesn't come."]
+    ["バスが来ないことがあります。", "Sometimes the bus doesn't come."],
+    ["昼休みに会議を行います。", "We'll hold a meeting at lunch break."],
+    ["郊外のプールを利用します。", "I use a pool in the suburbs."],
+    ["昼休みに辞典を使います。", "I use a dictionary at lunch break."],
+    ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs."]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],

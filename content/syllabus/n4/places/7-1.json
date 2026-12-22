@@ -51,7 +51,11 @@
     ["お見舞いに来てくれて、ありがとう。", "Thank you for coming to see me."],
     ["駅の近くのホテルに泊まりたいです。", "I want to stay at an inn near the station."],
     ["入院している友達に、手紙を書きました。", "I wrote a letter to a friend who is in hospital."],
-    ["退院した友達と、町を見物しました。", "I saw the sights of the town with my friend who left hospital."]
+    ["退院した友達と、町を見物しました。", "I saw the sights of the town with my friend who left hospital."],
+    ["友達を見物に招待しました。", "I invited my friend to go sightseeing."],
+    ["友達が治ったら、花見に行きます。", "When my friend gets better, we'll go see the cherry blossoms."],
+    ["展覧会を見物しました。", "I went to see the exhibition."],
+    ["美術館の近くの友達を訪ねました。", "I visited a friend near the art museum."]
   ],
   "dialogue": [
     ["villager", "こんばんは。どこまで行くんですか。", "Good evening. How far are you going?"],

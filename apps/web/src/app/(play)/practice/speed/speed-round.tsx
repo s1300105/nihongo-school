@@ -11,6 +11,7 @@ import { Glossed } from "@/components/word-card";
 import { play, preloadSounds, prepareSpeech, SOUNDS, speak } from "@/components/play/sound";
 import type { Reward } from "@/lib/game";
 import { SPEED_SECONDS, type SpeedQuestion } from "@/lib/lesson/speed";
+import { playKey } from "@/lib/lesson/saving";
 
 type Phase = "ready" | "playing" | "saving" | "done";
 
@@ -21,9 +22,10 @@ export function SpeedRound({
   need,
 }: {
   questions: SpeedQuestion[];
-  finish: ((items: string[], correct: number, total: number, oks: boolean[]) => Promise<Reward | { error: string }>) | null;
+  finish: ((key: string, items: string[], correct: number, total: number, oks: boolean[]) => Promise<Reward | { error: string }>) | null;
   need: number;
 }) {
+  const [key] = useState(playKey); // (for saving it once)
   const [phase, setPhase] = useState<Phase>("ready");
   const [i, setI] = useState(0);
   const [left, setLeft] = useState(SPEED_SECONDS);
@@ -44,7 +46,7 @@ export function SpeedRound({
     setPhase("saving");
     setError(null);
     // (with no connection the call itself throws)
-    const out = await finish(asked, right, asked.length, oks).catch(() => ({ error: "Could not save. Check your connection." }));
+    const out = await finish(key, asked, right, asked.length, oks).catch(() => ({ error: "Could not save. Check your connection." }));
     if ("error" in out) {
       setError(out.error);
       setPhase("done");
@@ -52,7 +54,7 @@ export function SpeedRound({
       setReward(out);
       setPhase("done");
     }
-  }, [finish, asked, right, oks]);
+  }, [finish, key, asked, right, oks]);
 
   useEffect(() => {
     if (phase !== "playing") return;

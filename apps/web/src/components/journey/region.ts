@@ -1,0 +1,62 @@
+import type { Stop } from "@/lib/journey";
+import type { CharacterId } from "@/lib/mascot";
+import type { Atmos } from "./atmos";
+import type { Mood, Zone } from "./mood";
+import type { TileInfo } from "./world";
+
+// What the map's page (map.tsx) and its 3D scene (scene.ts) share. No three.js here: the page is up before it.
+
+/** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places, and
+ * the files of its model (tiles, loaded by distance, and the kit of trees, grass and rocks). */
+export type Region = {
+  road: [number, number, number][];
+  towns: { id: string; name: string; host: CharacterId; at: [number, number] }[];
+  places: { town: string; name: string; t: number }[];
+  size: [number, number];
+  zones?: Zone[];
+  tiles: TileInfo[];
+  kit: string;
+  /** A town on its own (tools/world/<region>-<town>.json): its name and place in the region. Its "towns" are
+   * then its areas. */
+  title?: { name: string; number: number; of: number } | null;
+  /** Where the road leaves a town for the next one. */
+  exit?: { name: string; next: string; t: number } | null;
+  rim?: { h: number } | null;
+  openings?: [number, number][];
+  /** The town's own air between its areas (a clear spring day if none). */
+  mood?: Mood | null;
+  /** Weather over the whole town: "rain" (soft rain with bright spells and a rainbow). */
+  weather?: string | null;
+  /** The town's own hour and weather: sun, sky, land, hues, wind, wetness, grade, haze, what moves in its air. */
+  atmos?: Atmos | null;
+};
+
+export const SKY = "#e6f0ea"; // a soft spring haze
+// The kappa's Rive artboard is 480 × 390 with its feet at (240, 352); drawn 150 px wide here.
+export const KAPPA_W = 150;
+// A yokai met on the road, drawn in 2D until it has a 3D model (lib/yokai.ts): the same artboard as the kappa's.
+export const YOKAI_W = 220;
+
+/** Where the place last gone into is remembered on this device. */
+export const placeKey = (regionId: string) => `journey-at:${regionId}`;
+/** The place last gone into on this device, if it is one of the town's and open. */
+export function rememberedPlace(regionId: string, stops: Stop[]): number | null {
+  const saved = Number(window.localStorage.getItem(placeKey(regionId)) ?? NaN);
+  return Number.isInteger(saved) && stops[saved] && stops[saved].state !== "locked" ? saved : null;
+}
+
+const regions = new Map<string, Promise<unknown>>();
+
+/** The region's region.json (the same for the whole visit to the site). */
+export function loadRegion<T>(id: string): Promise<T> {
+  let r = regions.get(id);
+  if (!r) {
+    r = fetch(`/world/${id}/region.json`, { signal: AbortSignal.timeout(15_000) }).then((x) => {
+      if (!x.ok) throw new Error(`region ${id}: ${x.status}`);
+      return x.json();
+    });
+    regions.set(id, r);
+    r.catch(() => regions.delete(id));
+  }
+  return r as Promise<T>;
+}

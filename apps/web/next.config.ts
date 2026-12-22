@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Without a connection, a tap on a link (or a lesson's save) waits and goes on once it is back, instead of leaving
+  // for the browser's own error page; components/offline-bar.tsx says so meanwhile.
+  experimental: { useOffline: true },
   async headers() {
     return [
       {

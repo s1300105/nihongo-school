@@ -55,7 +55,14 @@
     ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
     ["普通は七時に起きます。", "I normally get up at 7:00."],
     ["数学の宿題が多いです。", "There's a lot of maths homework."],
-    ["科学はおもしろいです。", "Science is interesting."]
+    ["科学はおもしろいです。", "Science is interesting."],
+    ["たまに首が痛くなります。", "My neck hurts sometimes."],
+    ["たいてい屋上で運動します。", "I usually exercise on the roof."],
+    ["中学校の子どもはたいてい歩いて行きます。", "Junior high kids usually walk there."],
+    ["高校生はたまにこの道を走ります。", "High school students sometimes run on this road."],
+    ["売り場にはたいてい人が多いです。", "The sales floor is usually crowded."],
+    ["おつりはだいたい百円です。", "The change is about 100 yen."],
+    ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."]
   ],
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],

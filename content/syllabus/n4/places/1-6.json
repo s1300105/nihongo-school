@@ -67,7 +67,10 @@
     ["受付の人に連絡してもらいました。", "I had the clerk get in touch with them."],
     ["友達に写真を撮ってもらった。", "I had my friend take a photo."],
     ["いったんさんに荷物を運んでもらいました。", "I had Ittan carry the luggage."],
-    ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese."]
+    ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese."],
+    ["受付の人にあいさつをしました。", "I greeted the person at the reception desk."],
+    ["運転手さんに連絡しました。", "I contacted the driver."],
+    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."]
   ],
   "dialogue": [
     ["clerk", "おはようございます。今日は何の用事ですか。", "Good morning. What can I do for you today?"],

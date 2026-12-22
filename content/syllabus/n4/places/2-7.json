@@ -67,7 +67,9 @@
     ["水を飲んだほうがいいです。", "You'd better drink some water."],
     ["今日は泳がないほうがいいですよ。", "You'd better not swim today."],
     ["早く寝たほうがいいです。", "You'd better go to bed early."],
-    ["医者に行ったほうがいい。", "You'd better see a doctor."]
+    ["医者に行ったほうがいい。", "You'd better see a doctor."],
+    ["このごろ、眠いです。", "I've been sleepy lately."],
+    ["浅い所で泳いだほうがいいです。", "You'd better swim in a shallow place."]
   ],
   "dialogue": [
     ["guard", "かっぱさん、具合はどうですか。", "Kappa, how are you feeling?"],

@@ -192,11 +192,38 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   };
 }
 
+const QUALITIES: Quality[] = ["high", "medium", "low"];
+/** Where the device keeps the quality it had to step down to, and how long before high is tried again. */
+const QUALITY_KEY = "map-quality";
+const TRY_AGAIN = 3 * 24 * 60 * 60 * 1000;
+
+/** The quality this device stepped down to on an earlier visit; high if it never did, or it is time to try again. */
+export function savedQuality(now = Date.now()): Quality {
+  try {
+    const [q, at] = (window.localStorage.getItem(QUALITY_KEY) ?? "").split(" ");
+    const age = now - Number(at);
+    return QUALITIES.includes(q as Quality) && age >= 0 && age < TRY_AGAIN ? (q as Quality) : "high";
+  } catch {
+    return "high"; // (storage is blocked)
+  }
+}
+
+function saveQuality(q: Quality) {
+  try {
+    if (q === "high") window.localStorage.removeItem(QUALITY_KEY);
+    else window.localStorage.setItem(QUALITY_KEY, `${q} ${Date.now()}`);
+  } catch {
+    // (storage is blocked: the next visit measures again)
+  }
+}
+
 /**
  * Watches the frame time for the first couple of seconds and steps the quality down if the device is slow:
  * medium drops the ambient occlusion and depth of field, low also the glow and the grade.
+ * It starts from the quality the last visit ended with, and only steps down from there: a device that is fast enough
+ * at medium may not be at high. The slowest tenth of the frames is left out, so one hitch is not remembered for days.
  */
-export function adapt(onChange: (q: Quality) => void) {
+export function adapt(start: Quality, onChange: (q: Quality) => void) {
   const times: number[] = [];
   let done = false;
   return (dt: number) => {
@@ -204,7 +231,12 @@ export function adapt(onChange: (q: Quality) => void) {
     times.push(dt);
     if (times.length < 90) return;
     done = true;
-    const avg = times.slice(20).reduce((a, b) => a + b, 0) / (times.length - 20);
-    onChange(avg > 0.05 ? "low" : avg > 0.026 ? "medium" : "high");
+    const kept = times.slice(20).sort((a, b) => a - b).slice(0, 63);
+    const avg = kept.reduce((a, b) => a + b, 0) / kept.length;
+    const measured: Quality = avg > 0.05 ? "low" : avg > 0.026 ? "medium" : "high";
+    if (QUALITIES.indexOf(measured) > QUALITIES.indexOf(start)) {
+      saveQuality(measured);
+      onChange(measured);
+    } else if (start === "high") saveQuality("high");
   };
 }

@@ -24,7 +24,7 @@ import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
 import { Introduction } from "./introduction";
-import { adapt, createLook, type Quality, skyEnvironment } from "./look";
+import { adapt, createLook, type Quality, savedQuality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing } from "./clearing";
 import { buildEffects } from "./effects";
@@ -393,8 +393,9 @@ export function JourneyMap({
     airy.push(townAir.group);
     const finish = createLook(renderer, scene, camera, airy);
     finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
-    if (forced) finish.quality = forced;
-    const watch = forced ? () => {} : adapt((q) => (finish.quality = q));
+    const first = forced ?? savedQuality();
+    finish.quality = first;
+    const watch = forced ? () => {} : adapt(first, (q) => (finish.quality = q));
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;

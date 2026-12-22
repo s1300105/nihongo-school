@@ -187,12 +187,20 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const out: Exercise[] = [];
   const tested: string[][] = [];
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
-  const add = (x: Exercise, codes: string[] = []) => {
+  const add = (x: Exercise, codes: string[] = []): boolean => {
     // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
     // after the next word's card)
-    if ("options" in x && x.options.length < 2) return;
+    if ("options" in x && x.options.length < 2) return false;
+    // (nor the same question twice in a row: two ways of asking a word can both fall back to its meaning)
+    const last = out.at(-1);
+    if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
     out.push(x);
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
+    return true;
+  };
+  /** The same, and the item it is about counts as met once more, if it is really shown. */
+  const show = (x: Exercise, code: string, codes: string[] = [code]) => {
+    if (add(x, codes)) meet([code]);
   };
   /** The items a sentence (or a dialogue line) tests: its words, and one known alternative for each grammar point. */
   const codesOf = (x: { words: string[]; grammar: string[][] }) => [...x.words, ...x.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])];
@@ -215,8 +223,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       .sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5))
       .slice(0, lesson === 3 ? 4 : 2);
     for (const k of reviewKana) {
-      add(hearKana(k), [k.code]);
-      meet([k.code]);
+      show(hearKana(k), k.code);
     }
     // The new letters come in small groups: each shown and heard, then the other way round (see it, pick its sound,
     // in a new order), then matched, so no long row of the same question builds up.
@@ -231,15 +238,14 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     for (let from = 0; from < freshKana.length; from += groupSize) {
       const group = freshKana.slice(from, from + groupSize);
       for (const k of group) {
-        if (firstTime) add({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] });
-        if (!k.rule) add(hearKana(k), [k.code]);
-        meet([k.code, k.code]);
+        if (firstTime) show({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] }, k.code, []);
+        if (!k.rule) show(hearKana(k), k.code);
       }
       const own = group.filter((k) => !k.rule);
       for (const k of shuffle(own, rand)) {
         const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
         if (o.options.length >= 3)
-          add({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, [k.code]);
+          show({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, k.code);
       }
       matchKana(own);
     }
@@ -279,8 +285,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
   if (knowOnly) toReview.push(knowOnly);
   toReview.forEach((w, i) => {
-    add(askWord(w, i + lesson), [w.code]);
-    meet([w.code]);
+    show(askWord(w, i + lesson), w.code);
   });
 
   // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a
@@ -293,13 +298,12 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       const c = kit.inSentence(w, undefined, true);
       // (no sentence readable yet: the word, its reading and meaning only, unless the content cannot tell)
       const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
-      add({ kind: "intro", phrase: { ...phrase(w, i), ...example } });
+      show({ kind: "intro", phrase: { ...phrase(w, i), ...example } }, w.code, []);
     }
-    add(pictureOf(w) ?? meaningOf(w), [w.code]);
+    show(pictureOf(w) ?? meaningOf(w), w.code);
     // Many new words at once (a long list): words to know only are asked once, and fewer looks back.
     const many = fresh.length > 5;
-    if (!(many && w.tier === "know")) add(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)), [w.code]);
-    meet([w.code, w.code, w.code]);
+    if (!(many && w.tier === "know")) show(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)), w.code);
     const readable = pool
       .map((p) => p.s)
       .filter(
@@ -313,21 +317,19 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     if (s) {
       inContext.push(s);
       const o = options(s.en, pool.map((p) => p.s.en));
-      add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s));
-      meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => knownNow.has(c)) ?? alts[0])]);
+      if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s)))
+        meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => knownNow.has(c)) ?? alts[0])]);
     }
     if (i > 0 && (!many || i % 2 === 1)) {
       const before = fresh[i - 1];
-      add(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), [before.code]);
-      meet([before.code]);
+      show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code);
     }
   });
   kit.only(null);
 
   // 3. Grammar introduced in this lesson.
   for (const g of here.grammar.filter((g) => lesson !== 3 && g.lesson === lesson)) {
-    if (firstTime) add({ kind: "tip", tip: { pattern: g.label, explanation: g.explain, examples: g.examples.slice(0, 2), ...(g.detail ? { detail: g.detail } : {}) } });
-    meet([g.code]);
+    if (firstTime) show({ kind: "tip", tip: { pattern: g.label, explanation: g.explain, examples: g.examples.slice(0, 2), ...(g.detail ? { detail: g.detail } : {}) } }, g.code, []);
   }
 
   // 4. Match: this lesson's new words (or this place's words that need meeting most) with their meanings — pairs

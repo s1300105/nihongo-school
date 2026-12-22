@@ -92,6 +92,9 @@ const SWAPPABLE = new Set(["noun", "pronoun", "verb", "i-adjective", "na-adjecti
 
 export type InSentence = { s: BuiltSentence; mark: string; at: number };
 
+/** する (or をする, できる) right after a noun, in any form: 相談します, 怪我をして, 説明する. */
+const SURU = /^(を?)(?=し(?:ま|て|た|な|よ|ち)|する|すれ|でき|され|させ)/;
+
 /** The ways a word can stand in a sentence: as written, its forms in this place's texts, its polite forms. */
 function waysOf(w: BuiltWord): string[] {
   const label = w.label.replace(/〜/g, "");
@@ -178,6 +181,12 @@ export function makeKit(ctx: KitContext) {
   // or else the word's own example.
   const used = new Map<string, number>();
   const sentenceSet = new Set(ctx.sentences.map((x) => x.ja));
+  /** Whether the noun stands before する (`joint` "") or をする ("を") in some sentence here: 説明します, but never 答します. */
+  const doesSuru = (label: string, joint: string) =>
+    ctx.sentences.some((x) => {
+      const at = x.ja.indexOf(label);
+      return at >= 0 && SURU.exec(x.ja.slice(at + label.length))?.[1] === joint;
+    });
   // ... and only sentences readable so far.
   let readable: ((s: BuiltSentence) => boolean) | null = null;
   /** From now on, only sentences `f` can read and only the words in `words` (a set that may grow), or (null) all. */
@@ -220,7 +229,10 @@ export function makeKit(ctx: KitContext) {
     // there (吹くて). A verb stem only before ます／たい, where every verb's stem fits (not before て: 吹いて).
     if (kind === "Other" && wordForms(w).length) return [];
     if (kind === "Stem" && !/^(ま[すせしょ]|た[いくか]|なが)/.test(after)) return [];
+    // (before する, only nouns seen with it: 答します is no word, and 訳します is another one, 訳す)
+    const suru = w.pos === "noun" ? SURU.exec(after)?.[1] : undefined;
     const forms = pool
+      .filter((k) => suru === undefined || doesSuru(k.label, suru))
       .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f));

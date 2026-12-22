@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alignRuby, hideRuby, type RubyPiece, rubyOf, rubyReader, rubySlice } from "./furigana";
+import { alignRuby, hideRuby, type RubyPiece, rubyOf, rubyReader, rubySlice, wordAt } from "./furigana";
 import WORDS from "./furigana-words.json";
 import { firstMiss } from "./syllabus/furigana-build";
 import { FURIGANA_RANKS, furiganaTexts } from "./syllabus/furigana-texts";
@@ -32,6 +32,15 @@ describe("furigana", () => {
     const text = "六月一日に来ました。";
     expect(write(rubySlice(text, 2, 4))).toBe("一日(ついたち)");
     expect(write(rubySlice(text, 5, 9))).toBe("来(き)ました");
+    // A cut through a word: the rest of its reading, where its start is read the same.
+    expect(write(rubySlice("日本人です", 2, 3))).toBe("人(じん)");
+  });
+
+  it("finds a word where it stands as a word, not inside another", () => {
+    expect(wordAt("これは日本語の本です。", "本")).toBe(7);
+    expect(wordAt("明日の天気が気になります。", "気")).toBe(6);
+    expect(wordAt("電車です。", "車")).toBe(1);
+    expect(wordAt("電車です。", "猫")).toBe(-1);
   });
 
   it("leaves off what is asked, and what has its reading beside it", () => {

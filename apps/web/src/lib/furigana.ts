@@ -114,11 +114,46 @@ export function rubySlice(text: string, from: number, to: number, pieces = rubyO
     const end = Math.min(to, at + p.text.length);
     if (end > start) {
       const part = p.text.slice(start - at, end - at);
-      // (a cut through a word leaves part of its kanji: read by themselves)
       if (part === p.text || !p.ruby) out.push({ ...p, text: part });
-      else out.push(...rubyOf(part));
+      else out.push(...rubyPart(p.text, p.ruby, start - at, end - at));
     }
     at += p.text.length;
   }
   return out;
+}
+
+/** How a text is read, as one string. */
+const readingOf = (text: string) => rubyOf(text).map((p) => p.ruby ?? p.text).join("");
+
+/** A part of one word's kanji, as the word reads it where its start tells (人 of 日本人 is じん), else by itself. */
+function rubyPart(word: string, ruby: string, from: number, to: number): readonly RubyPiece[] {
+  const head = from ? readingOf(word.slice(0, from)) : "";
+  const rest = ruby.startsWith(head) ? ruby.slice(head.length) : "";
+  if (from && to === word.length && rest) return [{ text: word.slice(from), ruby: rest }];
+  return rubyOf(word.slice(from, to));
+}
+
+/**
+ * Whether the characters from `from` to `to` stand there as a word of their own: 日本 of 日本人 and 時間 of 一時間 do, 車 of
+ * 電車 (しゃ, not くるま) does not. A single kanji at the start of a longer word is not trusted (本 of 本当).
+ */
+export function standsAlone(text: string, from: number, to: number): boolean {
+  let at = 0;
+  for (const p of rubyOf(text)) {
+    const a = Math.max(from - at, 0);
+    const b = Math.min(to - at, p.text.length);
+    at += p.text.length;
+    if (!p.ruby || b <= a || b - a === p.text.length) continue;
+    const word = p.text;
+    if (a === 0 && b > 1 && p.ruby.startsWith(readingOf(word.slice(0, b)))) continue;
+    if ([word.slice(0, a), word.slice(a, b), word.slice(b)].map(readingOf).join("") !== p.ruby) return false;
+  }
+  return true;
+}
+
+/** Where a word first stands in a text as a word of its own (the second 本 of 日本語の本), else where its characters first
+ * are; -1 when they are nowhere. */
+export function wordAt(text: string, word: string): number {
+  for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) if (standsAlone(text, i, i + word.length)) return i;
+  return text.indexOf(word);
 }

@@ -7,7 +7,7 @@ import { useGate, useRuby, useRubyMixed } from "@/components/play/script";
 import { speak, speakWord } from "@/components/play/sound";
 import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
-import { alignRuby, hideRuby, rubyOf, rubySlice } from "@/lib/furigana";
+import { alignRuby, hideRuby, rubyOf, rubySlice, standsAlone, wordAt } from "@/lib/furigana";
 import { type GlossEntry, glossSegments, verbGroup, wordForms } from "@/lib/glossary";
 
 /** One word explained: how it is written and read, what it means, a picture and an example, and the learner's
@@ -218,9 +218,9 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
   const gate = useGate();
   const ruby = useRuby();
   const mixed = useRubyMixed();
-  const segs = useMemo(() => (g ? glossSegments(text, g.entries) : [{ text }]), [g, text]);
+  const segs = useMemo(() => (g ? glossSegments(text, g.entries, (from, to) => standsAlone(text, from, to)) : [{ text }]), [g, text]);
   // The highlighted word (a new word, or the word asked about): from where it stands to its end.
-  const at = mark ? text.indexOf(mark) : -1;
+  const at = mark ? wordAt(text, mark) : -1;
   if (gate) {
     if (at < 0) return <span className={className}>{ruby(text)}</span>;
     // (the whole sentence's reading, cut at the word: its spaces and stops stay — konnichiwa. yoroshiku …)
@@ -241,7 +241,7 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
       </span>
     );
   }
-  const hidden = asked && mark ? standsAt(text, mark) : [];
+  const hidden = asked && mark ? placesOf(text, mark) : [];
   const pieces = reading ? alignRuby(text, reading) : hidden.length ? hideRuby(rubyOf(text), hidden) : rubyOf(text);
   const part = (from: number, to: number) => <RubyText pieces={rubySlice(text, from, to, pieces)} />;
   // Each piece of text, with exactly the highlighted characters marked (a piece may hold more than the word: words
@@ -286,8 +286,8 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
   );
 }
 
-/** Everywhere a word stands in a text. */
-function standsAt(text: string, word: string): [number, number][] {
+/** Everywhere a word's characters are in a text. */
+function placesOf(text: string, word: string): [number, number][] {
   const out: [number, number][] = [];
   for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + word.length)) out.push([i, i + word.length]);
   return out;

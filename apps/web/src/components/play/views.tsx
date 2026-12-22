@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Furigana } from "@/components/furigana";
 import { MascotSays } from "@/components/mascot";
@@ -276,7 +276,11 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
   }, [x.say, x.voice, x.spoken]);
   return (
     <div className="space-y-6">
-      <Title>{x.label}</Title>
+      <Title>
+        {x.label}
+        {/* (which word is highlighted, for who cannot see it) */}
+        {x.asksReading && x.mark ? <span lang="ja" className="sr-only"> {x.mark}</span> : null}
+      </Title>
       {x.say || x.picture || x.prompt ? (
       <Says size={92}>
         {/* On a narrow phone the play button goes above the sentence, so a romaji word is not cut letter by letter. */}
@@ -317,7 +321,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
           <span className="block">
             <span className="jp text-2xl !leading-[1.9]">
               <Glossed text={x.before} />
-              <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap ? ruby(gap, x) : "\u00a0"}</span>
+              <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap ? ruby(gap, x) : <span className="sr-only">(blank)</span>}{gap ? null : "\u00a0"}</span>
               <Glossed text={x.after} />
             </span>
             <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
@@ -501,7 +505,7 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
                   setPicked(i);
                   play("tap");
                 }}
-                aria-label={`Picture ${i + 1}`}
+                aria-label={x.meanings?.[i] ?? `Picture ${i + 1}`}
                 aria-pressed={i === picked}
                 className={`${optionClass(state)} relative aspect-square justify-center p-3`}
               >
@@ -517,6 +521,15 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   );
 }
 
+/** What just happened, for a screen reader only. */
+function Said({ children }: { children: ReactNode }) {
+  return (
+    <span className="sr-only" aria-live="polite">
+      {children}
+    </span>
+  );
+}
+
 /** Tap pairs that go together. Right when every pair is found without a wrong tap. */
 /** Mistakes a match allows and still counts as right; one more ends it (it comes back later). */
 export const MATCH_SLIPS = 3;
@@ -529,6 +542,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   const [found, setFound] = useState<Set<string>>(new Set());
   const [miss, setMiss] = useState<{ l: number; r: number } | null>(null);
   const [slips, setSlips] = useState(0);
+  const [said, setSaid] = useState("");
 
   useEffect(() => {
     if (left === null || rightPick === null) return;
@@ -536,8 +550,10 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
       play("right");
       const next = new Set(found).add(x.pairs[left].en);
       setFound(next);
+      setSaid(`A pair. ${x.pairs.length - next.size} to go.`);
       if (next.size === x.pairs.length) setTimeout(() => onDone(true), 350);
     } else {
+      setSaid(`Not a pair. ${Math.max(0, MATCH_SLIPS - slips - 1)} mistakes left.`);
       play("wrong");
       setSlips((n) => n + 1);
       if (slips + 1 > MATCH_SLIPS) {
@@ -567,6 +583,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-3">
         <Title>Tap the matching pairs</Title>
+        <Said>{said}</Said>
         <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={`${Math.max(0, MATCH_SLIPS - slips)} mistakes left`}>
           {Array.from({ length: MATCH_SLIPS }, (_, k) => (
             <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-rose-500 text-rose-500" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
@@ -934,15 +951,19 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<Set<number>>(new Set());
   const [misses, setMisses] = useState(0);
+  const [said, setSaid] = useState<ReactNode>("");
   const flip = (i: number) => {
     if (open.length === 2 || open.includes(i) || found.has(cards[i].pair)) return;
     const next = [...open, i];
     setOpen(next);
     if (cards[i].side === "ja") speak(cards[i].text);
     else play("tap");
-    if (next.length < 2) return;
+    const face = <span lang={cards[i].side === "ja" ? "ja" : undefined}>{cards[i].text}</span>;
+    if (next.length < 2) return setSaid(face);
     const [a, b] = next.map((k) => cards[k]);
-    if (a.pair === b.pair && a.side !== b.side) {
+    const pair = a.pair === b.pair && a.side !== b.side;
+    setSaid(<>{face}. {pair ? "A pair." : "Not a pair."}</>);
+    if (pair) {
       play("right");
       const f = new Set(found).add(a.pair);
       setTimeout(() => {
@@ -959,6 +980,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-3">
         <Title>Find the pairs</Title>
+        <Said>{said}</Said>
         <span className="pb-1 text-sm font-bold text-stone-400">{misses} missed</span>
       </div>
       {/* (romaji is long: three cards a row then, so a word fits on its card) */}

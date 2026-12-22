@@ -51,7 +51,10 @@
     ["テキストの発音の練習は、毎日します。", "I do the pronunciation practice in the textbook every day."],
     ["文学の講義で、文法の話も聞きました。", "In the literature lecture, I also heard about grammar."],
     ["日本の文学は、英語にたくさん翻訳されました。", "A lot of Japanese literature has been translated into English."],
-    ["先生の講義は、おもしろいです。", "The teacher's lectures are interesting."]
+    ["先生の講義は、おもしろいです。", "The teacher's lectures are interesting."],
+    ["あんなおもしろい小説は珍しいです。", "A novel as interesting as that is rare."],
+    ["辞典を使って試験を受けました。", "I took the exam using a dictionary."],
+    ["このあいだ、小説を読みました。", "I read a novel the other day."]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

@@ -24,7 +24,7 @@
     "G02": {"explain": "じゃないです means \"is not\": 私は先生じゃないです (I am not a teacher). Put it where です would go.", "examples": [["私は先生じゃないです。", "I'm not a teacher."], ["たぬきさんは学生じゃないです。", "Tanuki is not a student."]]}
   },
   "sentences": [
-    ["私は日本人です。", "I'm Japanese."],
+    ["私は日本人です。", "I'm Japanese.", ["日本人です。"]],
     ["私は日本のかっぱです。", "I'm a kappa from Japan."],
     ["私の国は日本です。", "My country is Japan."],
     ["かっぱさんは日本の人です。", "Kappa is a person from Japan.", ["かっぱさんは日本人です。"]],
@@ -41,7 +41,7 @@
     ["きつねさんは日本の人ですか。", "Is Kitsune a person from Japan?", ["きつねさんは日本人ですか。"]],
     ["私は日本の学生です。", "I'm a student in Japan."],
     ["先生は日本の人ですか。", "Is the teacher a person from Japan?", ["先生は日本人ですか。"]],
-    ["私は日本の人じゃないです。", "I'm not a person from Japan.", ["私は日本人じゃないです。"]],
+    ["私は日本の人じゃないです。", "I'm not a person from Japan.", ["私は日本人じゃないです。", "日本の人じゃないです。"]],
     ["日本人ですか。", "Are you Japanese?"],
     ["いいえ、日本人じゃないです。", "No, I'm not Japanese."],
     ["先生はきつねさんです。", "The teacher is Kitsune."],

@@ -64,7 +64,12 @@
     ["十二時までに届けます。", "I'll deliver it by 12:00."],
     ["明日までに返事をください。", "Please reply by tomorrow."],
     ["五時までに家に帰ります。", "I'll be home by 5:00."],
-    ["金曜日までに本を返してください。", "Please return the book by Friday."]
+    ["金曜日までに本を返してください。", "Please return the book by Friday."],
+    ["出発の時間を知らせてください。", "Please let me know the departure time."],
+    ["用事があって、遅れました。", "I had an errand, so I was late."],
+    ["空港は込んでいます。", "The airport is crowded."],
+    ["出発の前に、荷物を取り替えました。", "I swapped the packages before departure."],
+    ["スーツケースを持って空港に行きます。", "I'm going to the airport with a suitcase."]
   ],
   "dialogue": [
     ["ittan", "もうすぐ十一時だ。船は十一時に出発するよ。", "It's almost 11:00. The ship leaves at 11:00."],

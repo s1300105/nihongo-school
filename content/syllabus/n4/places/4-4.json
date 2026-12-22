@@ -52,7 +52,11 @@
     ["頭を下げました。", "I bowed my head."],
     ["夜になって、熱が下がりました。", "At night, the fever went down."],
     ["クラスの女の子の割合は半分です。", "Half of the class are girls."],
-    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."],
+    ["季節が変われば、天気も変わります。", "If the season changes, the weather changes too."],
+    ["早く支度すれば、間に合います。", "If we get ready quickly, we'll make it."],
+    ["もし雨が降れば、ここで待ちます。", "If it rains, I'll wait here."],
+    ["水がなくなれば、買いに行きます。", "If the water runs out, I'll go buy some."]
   ],
   "dialogue": [
     ["amabie", "風が強くなったね。ここの物を片付けよう。", "The wind has picked up. Let's tidy away the things here."],

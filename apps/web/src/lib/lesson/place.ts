@@ -168,6 +168,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   // A place that teaches kana shows text by its reading (romaji for kana not learned yet): no exercise that cuts a
   // sentence into parts or asks a kanji's reading.
   const gated = (here.kana ?? []).length > 0;
+  // A lesson that brings many letters and new words too is long as it is: what is known already is gone over in the
+  // place's next lesson instead (review-38: up to 59 screens in the first town).
+  const full = lesson !== 3 && (here.kana ?? []).filter((k) => k.lesson === lesson).length >= 7 && here.words.some((w) => w.lesson === lesson);
 
   // Sentences the student can read by the end of this lesson's introductions.
   const pool: { s: BuiltSentence; seq: number }[] = [];
@@ -217,14 +220,18 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     // (nor the same question twice in a row: two ways of asking a word can both fall back to its meaning)
     const last = out.at(-1);
     if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
+    // (nor a gap in the sentence just read, to be copied from memory)
+    if (kit.copied(x)) return false;
     out.push(x);
     kit.shown(x);
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
     return true;
   };
   /** The same, and the item it is about counts as met once more, if it is really shown. */
-  const show = (x: Exercise, code: string, codes: string[] = [code]) => {
-    if (add(x, codes)) meet([code]);
+  const show = (x: Exercise, code: string, codes: string[] = [code]): boolean => {
+    if (!add(x, codes)) return false;
+    meet([code]);
+    return true;
   };
   /** The items a sentence (or a dialogue line) tests: its words, and the known form of each grammar point (before the
    * lesson's new words and grammar have come, of what is known by then). */
@@ -246,7 +253,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const reviewKana = letters
       .filter((k) => !freshKana.includes(k))
       .sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5))
-      .slice(0, lesson === 3 ? 4 : 2);
+      .slice(0, lesson === 3 ? 4 : full ? 0 : 2);
     for (const k of reviewKana) {
       show(hearKana(k), k.code);
     }
@@ -279,7 +286,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
       canRead(r.kana, known),
     );
-    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 5 : 4);
+    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 5 : full ? 2 : 4);
     // Wrong options: the romaji of any reading word of the town so far (only romaji is shown, so nothing unread).
     const romajiPool = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? [])].map((x) => x.romaji);
     for (const r of pick) {
@@ -321,9 +328,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     // (by how much of its target is still missing, so a word to know only comes back as often as a word to use)
     .sort((a, b) => share(b.code) * weight(b.code) - share(a.code) * weight(a.code) + (rand() - 0.5) * 0.2);
   // (and one more word to know only, still short of its target: such words are met in few sentences)
-  const toReview = reviewable.slice(0, lesson + 1);
+  const toReview = reviewable.slice(0, full ? 1 : lesson + 1);
   const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
-  if (knowOnly) toReview.push(knowOnly);
+  if (knowOnly && !full) toReview.push(knowOnly);
   toReview.forEach((w, i) => {
     show(askWord(w, i + lesson), w.code);
   });
@@ -366,9 +373,10 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s, knownNow)))
         meet(codesOf(s, knownNow));
     }
-    if (i > 0 && (!many || i % 2 === 1)) {
-      const before = fresh[i - 1];
-      show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code);
+    if (i > 0 && !full && (!many || i % 2 === 1)) {
+      // (the word before it; or one further back, when all there is for that one is the sentence just read)
+      for (const before of fresh.slice(0, i).reverse())
+        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
     }
   });
   kit.only(null);

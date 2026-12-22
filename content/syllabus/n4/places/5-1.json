@@ -24,7 +24,7 @@
     ["船は島に向かいます。", "The boat heads for the island."],
     ["私たちは港に向かいました。", "We headed for the port."],
     ["今、駅に向かっています。", "I'm heading to the station now."],
-    ["船がゆっくり進みます。", "The boat moves forward slowly."],
+    ["船がゆっくり進みます。", "The boat moves forward slowly.", ["ゆっくり船が進みます。"]],
     ["前に進んでください。", "Please move forward."],
     ["道をまっすぐ進みました。", "I went straight along the road."],
     ["駅で船に乗り換えました。", "I changed to a boat at the station."],
@@ -54,7 +54,9 @@
     ["子どもは乗り物が好きです。", "Children like vehicles."],
     ["急行で町に行きました。", "I went to town on an express."],
     ["兄はオートバイに乗ります。", "My brother rides a motorbike."],
-    ["汽車で旅行しました。", "I traveled by steam train."]
+    ["汽車で旅行しました。", "I traveled by steam train."],
+    ["船で島を回ってみました。", "I tried going around the island by boat."],
+    ["とうとう島に着きました。", "At last we arrived at the island."]
   ],
   "dialogue": [
     ["kappa", "急行から船に乗り換えたね。", "We changed from the express to the boat."],

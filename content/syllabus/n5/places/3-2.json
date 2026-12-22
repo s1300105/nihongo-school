@@ -71,7 +71,7 @@
     ["What does Kappa say about his watch?", "It's cheap", "It's big", "It's Tanuki's"]
   ],
   "homework": [
-    ["今、[九分]です。", "九時", "九円", "It's 9:00 now.", "pair: 時 / 分"],
+    ["今、[三分]です。", "三時", "三円", "It's 3:00 now.", "pair: 時 / 分"],
     ["[午前]九時です。", "午後", "半", "It's 9:00 p.m.", "pair: 午後 / 午前"],
     ["これはかっぱさん[は]時計です。", "の", "を", "This is Kappa's watch.", "pair: の / は"]
   ],

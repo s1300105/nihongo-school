@@ -58,9 +58,9 @@
     ["Why is Amabie sad?", "You have to leave today", "The bell broke", "The village was hit"]
   ],
   "homework": [
-    ["もう[逃げないても]いいです。", "逃げなくても", "逃げなくでも", "You don't have to run anymore.", "Drop the い of 逃げない and add くても: 逃げなくても."],
+    ["もう[急がないても]いいです。", "急がなくても", "急がなくでも", "You don't have to hurry anymore.", "Drop the い of 急がない and add くても: 急がなくても."],
     ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "For this pattern, change 起きない to 起きなくてもいいです."],
-    ["空は[すっかりに]青くなりました。", "すっかり", "すっかりを", "The sky turned completely blue.", "Here すっかり means “completely” and goes with 青くなりました. No に is needed."],
+    ["風は[すっかりに]弱くなりました。", "すっかり", "すっかりを", "The wind has died down completely.", "Here すっかり means “completely” and goes with 弱くなりました. No に is needed."],
     ["[残念な]ですね。", "残念", "残念だ", "That's a pity.", "A な-adjective goes straight before です: 残念です."]
   ],
   "translate": [

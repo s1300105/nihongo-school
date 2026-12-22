@@ -54,7 +54,7 @@
     ["What does Tanuki ask you?", "If you're an exchange student", "Your age", "Your teacher's name"]
   ],
   "homework": [
-    ["友達は[外国]です。", "外国人", "大使館", "My friend is a foreigner.", "pair: 外国人 / 外国"],
+    ["きつねさんは[外国]じゃないです。", "外国人", "大使館", "Kitsune isn't a foreigner.", "pair: 外国人 / 外国"],
     ["かっぱさんの[外国]はたぬきさんです。", "友達", "大使館", "Kappa's friend is Tanuki.", "友達 is a friend; 外国 is a foreign country, not a person."]
   ],
   "translate": [

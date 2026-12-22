@@ -88,7 +88,7 @@
   "translate": [
     ["A boy is playing in the rain.", "[女の子]が雨の中で遊んでいます。", "男の子", "男", "The teacher wrote “a boy”, so it is 男の子; 女の子 is a girl."],
     ["Children are 100 yen.", "[大人]は百円です。", "子供", "女の子", "The teacher wrote “children”, so it is 子供; 大人 means adults."],
-    ["The boatman's wife is selling tickets.", "船の人の奥さんは切符を[買っています]。", "売っています", "見せています", "The teacher wrote “selling”, so it is 売っています; 買っています means buying."],
+    ["Tanuki is selling apples.", "たぬきさんはりんごを[買っています]。", "売っています", "見せています", "The teacher wrote “selling”, so it is 売っています; 買っています means buying."],
     ["Kappa is taking photos of the boat.", "かっぱさんは船の写真を[撮りました]。", "撮っています", "撮ります", "The teacher wrote “is taking”, so it is 撮っています, happening now; 撮りました is the past."]
   ],
   "essay": [

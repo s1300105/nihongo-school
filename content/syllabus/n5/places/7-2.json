@@ -76,7 +76,7 @@
   ],
   "homework": [
     ["ここで[泳ぐては]いけません。", "泳いでは", "泳ぎては", "You must not swim here.", "泳ぐ ends in ぐ: its て-form is 泳いで, so 泳いではいけません."],
-    ["お風呂で写真を撮っては[いいです]。", "いけません", "いけます", "You must not take photos in the bath.", "Not allowed is てはいけません. To say you may, it is てもいいです, with も."],
+    ["部屋で写真を撮っては[いいです]。", "いけません", "いけます", "You must not take photos in the room.", "Not allowed is てはいけません. To say you may, it is てもいいです, with も."],
     ["写真は外[に]撮ってください。", "で", "を", "Please take photos outside.", "pair: で:place / に:at"],
     ["ボタンを[押すて]ください。", "押して", "押いて", "Please press the button.", "押す ends in す: its て-form is 押して."]
   ],

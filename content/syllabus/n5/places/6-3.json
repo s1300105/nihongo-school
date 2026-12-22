@@ -86,7 +86,7 @@
   ],
   "translate": [
     ["Do you have any brothers or sisters?", "[両親]はいますか。", "兄弟", "おじさん", "The teacher wrote “brothers or sisters”, so it is 兄弟; 両親 are your parents."],
-    ["Grandma's green tea is delicious.", "[おじいさん]のお茶はおいしいです。", "おばあさん", "おばさん", "The teacher wrote “Grandma”, so it is おばあさん; おじいさん is Grandpa."],
+    ["Grandma is well.", "[おじいさん]は元気です。", "おばあさん", "おばさん", "The teacher wrote “Grandma”, so it is おばあさん; おじいさん is Grandpa."],
     ["My aunt lives in the town.", "[おばあさん]は町に住んでいます。", "おばさん", "おじさん", "The teacher wrote “aunt”, so it is おばさん, with a short ば; おばあさん, with ばあ, is a grandmother."],
     ["My uncle is a doctor.", "[おじいさん]は医者です。", "おじさん", "おばさん", "The teacher wrote “uncle”, so it is おじさん, with a short じ; おじいさん, with じい, is a grandfather."]
   ],

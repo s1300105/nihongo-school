@@ -75,7 +75,7 @@
     ["池[で]魚がいます。", "に", "を", "There are fish in the pond.", "pair: に:at / で:place"]
   ],
   "translate": [
-    ["I got up at 6:00 this morning.", "今朝、[七時]に起きた。", "六時", "六分", "The teacher wrote 6:00, so it is 六時; 七時 is 7:00."],
+    ["I went to bed at 10:00 yesterday.", "昨日、[九時]に寝た。", "十時", "十分", "The teacher wrote 10:00, so it is 十時; 九時 is 9:00."],
     ["There's a big tree by the river.", "川のそばに大きい[池]があります。", "木", "山", "The teacher wrote a tree, so it is 木; 池 is a pond."],
     ["Kappa came from the hot spring town.", "かっぱさんは温泉の町[に]来た。", "から", "を", "The teacher wrote “from”, so it is から; に is for the place you come to."],
     ["The sky is blue today.", "今日、空は[白い]です。", "青い", "黒い", "The teacher wrote blue, so it is 青い; 白い is white."]

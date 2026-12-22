@@ -85,9 +85,9 @@
       ["客は、お茶を飲んで喜びました。", "The guest drank the tea and was pleased."],
       ["はなちゃんは、二人の会話を聞いていました。", "Hana was listening to the two of them talking."]
     ]},
-    {"title": "Kind Nekomata", "lines": [
+    {"title": "Gentle with everyone", "lines": [
       ["猫又さんは、客との会話を丁寧にします。", "Nekomata speaks politely in conversations with guests."],
-      ["子どもにも、とても[厳しい]です。", "優しい", "優しいな", "Nekomata is very kind to children too.", "Hana says Nekomata is nice, so it is 優しい."],
+      ["子どもにも、とても[厳しい]です。", "優しい", "優しいな", "Nekomata is very kind to children too.", "The title says Nekomata is gentle with everyone, so it is 優しい."],
       ["はなちゃんは、猫又さんが大好きです。", "Hana loves Nekomata."]
     ]}
   ],

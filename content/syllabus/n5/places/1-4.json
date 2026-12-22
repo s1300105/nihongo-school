@@ -62,13 +62,13 @@
     ["Who is the teacher?", "Kitsune", "Kappa", "Tanuki"]
   ],
   "homework": [
-    ["私は[日本]です。", "日本人", "日本の", "I'm Japanese.", "pair: 日本人 / 日本"],
+    ["先生は[日本]です。", "日本人", "日本の", "The teacher is Japanese.", "pair: 日本人 / 日本"],
     ["私は先生[です]。", "じゃないです", "ですか", "I'm not a teacher.", "pair: じゃないです / です:is"],
     ["たぬきさん[の]日本人です。", "は", "です", "Tanuki is Japanese.", "pair: は / の"]
   ],
   "translate": [
-    ["Kitsune is a teacher.", "きつねさんは[学生]です。", "先生", "日本人", "The English says “teacher”, so it is 先生. 学生 is a student."],
-    ["My country is Japan.", "[先生]の国は日本です。", "私", "かっぱさん", "The teacher wrote “my country”, so it is 私の国. 先生の国 is the teacher’s country."],
+    ["The teacher is Kitsune.", "[学生]はきつねさんです。", "先生", "日本人", "The English says “teacher”, so it is 先生. 学生 is a student."],
+    ["Kappa's country is Japan.", "[先生]の国は日本です。", "かっぱさん", "私", "The teacher wrote “Kappa's country”, so it is かっぱさんの国. 先生の国 is the teacher’s country."],
     ["Is Kitsune a student?", "きつねさんは学生[です]。", "ですか", "じゃないです", "pair: ですか / です"]
   ],
   "essay": [

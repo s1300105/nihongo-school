@@ -90,8 +90,8 @@
     ["私[は]町へ行きます。", "も", "を", "I'm going to the town too.", "pair: も / は"]
   ],
   "translate": [
-    ["I'm not going to the station.", "駅には[行きます]。", "行きません", "来ません", "The teacher wrote “not going”, so it is 行きません; 行きます means you are going."],
-    ["Tanuki is going back to the shop.", "たぬきさんは店に[行きます]。", "帰ります", "来ます", "pair: 帰ります / 行きます"],
+    ["Tanuki isn't going to the station.", "たぬきさんは駅に[行きます]。", "行きません", "来ません", "The teacher wrote “isn't going”, so it is 行きません; 行きます means going."],
+    ["Kitsune is going back to the village.", "きつねさんは村に[行きます]。", "帰ります", "来ます", "pair: 帰ります / 行きます"],
     ["Is Tanuki coming too?", "たぬきさん[は]来ますか。", "も", "を", "pair: も / は"],
     ["The train doesn't go to the village.", "電車は[町]に行きません。", "村", "駅", "The teacher wrote “village”, so it is 村; 町 is a town."]
   ],

@@ -1,5 +1,6 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
+import { allRows } from "./rows";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
 import type { BuiltPlace } from "@/lib/syllabus/content";
@@ -15,7 +16,7 @@ const clean = (s: string) => s.replace(/[,()%*\\"'`]/g, " ").trim();
 async function lessonWords(s: Session) {
   const [{ data: rows }, { data: seen }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank, scene_en, syllabus_towns(name_en))"),
-    s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).range(0, 9999),
+    allRows((from, to) => s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
   ]);
   const met = new Map((seen ?? []).map((x) => [x.code, x.seen as number]));
   const out = new Map<string, GlossEntry>();
@@ -141,7 +142,7 @@ export type GrammarEntry = BuiltPlace["grammar"][number] & { where: string; met:
 export async function grammarPoints(s: Session): Promise<GrammarEntry[]> {
   const [{ data: rows }, { data: seen }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, scene_en, syllabus_towns(name_en))"),
-    s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).gt("seen", 0).range(0, 9999),
+    allRows((from, to) => s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
   ]);
   type Row = { content: BuiltPlace; syllabus_places: { seq: number; scene_en: string; syllabus_towns: { name_en: string } | null } };
   const met = new Set((seen ?? []).map((x) => x.code));

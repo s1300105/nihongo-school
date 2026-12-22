@@ -8,6 +8,7 @@ import type { YokaiId } from "@/lib/mascot";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
+import { optionColumns } from "@/lib/lesson/columns";
 import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
@@ -42,7 +43,7 @@ function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text:
       type="button"
       onClick={() => speak(text, slow, voice, spoken)}
       aria-label={slow ? "Listen slowly" : "Listen"}
-      className={`inline-flex shrink-0 items-center justify-center bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_#2a3d27] ${big ? "size-24 rounded-full" : "size-11 rounded-full"}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_#2a3d27] ${big ? "size-24 rounded-full low:size-18" : "size-11 rounded-full"}`}
     >
       {slow ? <Snail className={big ? "size-10" : "size-5"} aria-hidden /> : <Volume2 className={big ? "size-11" : "size-5"} aria-hidden />}
     </button>
@@ -96,7 +97,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
     return () => window.removeEventListener("keydown", onKey);
   }, [checked, options.length, setPicked]);
   return (
-    <ul className="grid gap-3">
+    <ul className={`grid gap-3 low:gap-2.5 ${ja ? optionColumns(options.map(show)) : ""}`}>
       {options.map((o, i) => {
         const state = checked ? (i === answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
         return (
@@ -109,7 +110,7 @@ function Options({ options, ja, picked, setPicked, checked, answer }: { options:
                 play("tap");
                 if (ja) speak(o);
               }}
-              className={optionClass(state)}
+              className={`${optionClass(state)} low:py-2`}
             >
               <span className={ja ? "jp text-2xl leading-snug" : ""}>{ja ? show(o) : o}</span>
             </button>
@@ -436,7 +437,7 @@ export function ListenView({ x, checked, onAnswer, onSkip }: { x: Extract<Exerci
     return () => clearTimeout(t);
   }, [x.say]);
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 low:space-y-4">
       <Title>Tap what you hear</Title>
       <div className="flex items-end justify-center gap-4">
         <SpeakButton text={x.say} size="lg" />

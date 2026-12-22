@@ -12,7 +12,7 @@ const RANKS = new Set(["n5", "n4", "n3", "n2", "n1"]);
 export async function recordMemory(studentId: string, rank: string, grades: Map<string, MemoryGrade>, now = new Date()): Promise<number> {
   if (!RANKS.has(rank) || !grades.size) return 0;
   const db = adminClient();
-  const asked = [...grades.keys()].filter((c) => /^[A-Z]\d{2,5}$/.test(c)).slice(0, MEMORY_MAX_ITEMS);
+  const asked = [...grades.keys()].filter((c) => /^[A-Z]\d{2,5}$/.test(c)).slice(0, MEMORY_MAX_ITEMS * 2);
   if (!asked.length) return 0;
   const [{ data: real, error: e1 }, { data: rows, error: e2 }] = await Promise.all([
     db.from("syllabus_items").select("code").eq("rank", rank).in("code", asked),
@@ -23,7 +23,8 @@ export async function recordMemory(studentId: string, rank: string, grades: Map<
   const before = new Map(((rows ?? []) as Memory[]).map((m) => [m.code, m]));
   const out = [];
   for (const code of asked) {
-    if (!valid.has(code)) continue;
+    // (a lesson also tests words of the ranks below, which are not this rank's to remember)
+    if (!valid.has(code) || out.length >= MEMORY_MAX_ITEMS) continue;
     const next = await scheduleMemory(before.get(code)?.fsrs, grades.get(code)!, now);
     out.push({ student_id: studentId, rank, code, ...next, updated_at: now.toISOString() });
   }

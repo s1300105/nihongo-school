@@ -79,6 +79,9 @@ export const SPEAKER: Record<string, string> = {
   villager: "Local",
 };
 
+/** The most new letters taught before they are asked and matched (Kappa's Pond). */
+const KANA_GROUP = 5;
+
 /** The lesson, the items it showed (one entry per meeting, for item_exposures), and for each exercise the items its
  * answer tests (for item memory; empty for cards, tips, stories, matches and saying aloud). */
 export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise[]; items: string[]; tested: string[][] } {
@@ -185,6 +188,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const tested: string[][] = [];
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
   const add = (x: Exercise, codes: string[] = []) => {
+    // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
+    // after the next word's card)
+    if ("options" in x && x.options.length < 2) return;
     out.push(x);
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
   };
@@ -212,21 +218,32 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       add(hearKana(k), [k.code]);
       meet([k.code]);
     }
-    for (const k of freshKana) {
-      if (firstTime) add({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] });
-      if (!k.rule) add(hearKana(k), [k.code]);
-      meet([k.code, k.code]);
-    }
+    // The new letters come in small groups: each shown and heard, then the other way round (see it, pick its sound,
+    // in a new order), then matched, so no long row of the same question builds up.
     // (one letter per sound: て and テ are both te, and a match needs each answer once)
     const oneEach = (ks: typeof letters) => [...new Map(ks.map((k) => [k.romaji, k])).values()];
-    const toMatchKana = oneEach(freshKana.filter((k) => !k.rule).length >= 2 ? freshKana.filter((k) => !k.rule) : shuffle(letters, rand)).slice(0, 5);
-    if (toMatchKana.length >= 2) add({ kind: "match", pairs: shuffle(toMatchKana, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
-    // Then each new letter the other way round: see it, pick its sound (in a new order).
-    for (const k of shuffle(freshKana.filter((x) => !x.rule), rand)) {
-      const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
-      if (o.options.length >= 3)
-        add({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, [k.code]);
+    const matchKana = (ks: typeof letters) => {
+      const pairs = oneEach(ks).slice(0, 5);
+      if (pairs.length >= 2) add({ kind: "match", pairs: shuffle(pairs, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
+    };
+    const newLetters = freshKana.filter((k) => !k.rule);
+    const groupSize = Math.ceil(freshKana.length / Math.max(1, Math.ceil(freshKana.length / KANA_GROUP)));
+    for (let from = 0; from < freshKana.length; from += groupSize) {
+      const group = freshKana.slice(from, from + groupSize);
+      for (const k of group) {
+        if (firstTime) add({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] });
+        if (!k.rule) add(hearKana(k), [k.code]);
+        meet([k.code, k.code]);
+      }
+      const own = group.filter((k) => !k.rule);
+      for (const k of shuffle(own, rand)) {
+        const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
+        if (o.options.length >= 3)
+          add({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, [k.code]);
+      }
+      matchKana(own);
     }
+    if (newLetters.length < 2) matchKana(shuffle(letters, rand));
     // Read words written only in kana known now (and the examples of the rules just learned).
     const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
       canRead(r.kana, known),

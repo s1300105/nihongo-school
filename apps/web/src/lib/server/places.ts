@@ -7,6 +7,8 @@ import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { readableSentences } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
+import { allRows } from "./rows";
+import { belowRank, taughtBefore } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
 
 type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
@@ -45,7 +47,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
     .maybeSingle();
   const place = row as unknown as PlaceRow | null;
   if (!place) return null;
-  const [{ data: here }, { data: recent }, { data: before }, { data: seen }, { count }] = await Promise.all([
+  const [{ data: here }, { data: recent }, before, { data: seen }, { count }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content").eq("place_id", placeId).maybeSingle(),
     s.supabase
       .from("syllabus_places")
@@ -53,7 +55,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
       .eq("rank", place.rank)
       .lt("seq", place.seq)
       .gte("seq", place.seq - LOOK_BACK),
-    s.supabase.from("syllabus_items").select("code, syllabus_places!inner(seq)").eq("rank", place.rank).lt("syllabus_places.seq", place.seq).range(0, 4999),
+    taughtBefore(s, place.rank, place.seq),
     s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", place.rank),
     s.supabase
       .from("place_runs")
@@ -74,7 +76,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   const built = buildPlaceLesson({
     place: { seq: place.seq, content: here.content as BuiltPlace },
     earlier,
-    before: new Set((before ?? []).map((b) => b.code)),
+    before,
     seen: new Map((seen ?? []).map((x) => [x.code, x.seen])),
     lesson,
     firstTime: plays === 0,
@@ -84,7 +86,7 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: 1 | 2
   const seenMap = new Map((seen ?? []).map((x) => [x.code, x.seen]));
   const hereContent = here.content as BuiltPlace;
   // (a word's card leaves off forms whose grammar is not taught by this lesson: 高くないです before G32)
-  const grammar = new Set([...(before ?? []).map((b) => b.code), ...hereContent.grammar.filter((g) => lesson === 3 || g.lesson <= lesson).map((g) => g.code)]);
+  const grammar = new Set([...before, ...hereContent.grammar.filter((g) => lesson === 3 || g.lesson <= lesson).map((g) => g.code)]);
   const glossary = glossaryOf([...earlier, { seq: place.seq, content: hereContent }], place.rank, seenMap, grammar);
   const gate = scriptGate(earlier, { seq: place.seq, content: hereContent }, lesson, glossary);
   return { place, plays, glossary, gate, call: hereContent.call, meet: hereContent.meet, ...built };
@@ -109,7 +111,7 @@ export function scriptGate(earlier: PlaceData[], here: PlaceData, lesson: 1 | 2 
 export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"]; sentences: BuiltSentence[] } | null> {
   const [{ data: content }, { data: seen }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank, seq)"),
-    s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).range(0, 9999),
+    allRows((from, to) => s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
   ]);
   type Row = { content: BuiltPlace; syllabus_places: { rank: string; seq: number } | { rank: string; seq: number }[] };
   const met = new Set((seen ?? []).map((x) => `${x.rank}|${x.code}`));
@@ -123,8 +125,8 @@ export async function loadMetWords(s: Session): Promise<{ rank: string; words: B
   }
   const best = [...byRank.entries()].sort((a, b) => b[1].length - a[1].length)[0];
   if (!best) return null;
-  const metHere = new Set((seen ?? []).filter((x) => x.rank === best[0]).map((x) => x.code));
-  return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], metHere) };
+  const readable = new Set([...(seen ?? []).filter((x) => x.rank === best[0]).map((x) => x.code as string), ...(await belowRank(s, best[0]))]);
+  return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], readable) };
 }
 
 /** Whether the student may play this lesson of a place now: an admin always; a student once it is unlocked (every

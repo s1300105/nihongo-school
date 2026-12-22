@@ -5,6 +5,8 @@ import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { type Memory, strengthOf } from "@/lib/memory";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { loadPlaceProgress, scriptGate } from "@/lib/server/places";
+import { allRows } from "@/lib/server/rows";
+import { taughtBefore } from "@/lib/server/taught";
 import type { Review, Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
 import { fixOf } from "@/lib/lesson/homework";
@@ -51,7 +53,7 @@ export async function loadStudent(s: Session, id: string) {
   const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }, { data: xp }, { data: ach }] = await Promise.all([
     loadPlaceProgress(s, BUILT_RANKS, id),
     s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").in("rank", [...BUILT_RANKS]).order("number"),
-    s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).range(0, 4999),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).order("rank").order("code").range(from, to)),
     s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total, xp").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
     s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
     s.supabase.from("speed_rounds").select("kind, correct, total, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
@@ -162,10 +164,10 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
     .maybeSingle();
   const place = row as unknown as PlaceRow | null;
   if (!place) return null;
-  const [{ data: here }, { data: recent }, { data: before }, { data: reviews }] = await Promise.all([
+  const [{ data: here }, { data: recent }, beforeCodes, { data: reviews }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, updated_at").eq("place_id", placeId).maybeSingle(),
     s.supabase.from("syllabus_places").select("seq, syllabus_content(content)").eq("rank", place.rank).lt("seq", place.seq).gte("seq", place.seq - LOOK_BACK),
-    s.supabase.from("syllabus_items").select("code, syllabus_places!inner(seq)").eq("rank", place.rank).lt("syllabus_places.seq", place.seq).range(0, 4999),
+    taughtBefore(s, place.rank, place.seq),
     s.supabase.from("content_reviews").select("item, verdict, issues, comment, resolved, updated_at, shown").eq("place_id", placeId),
   ]);
   const reviewed: Review[] = (reviews ?? []).map((r) => ({
@@ -185,7 +187,6 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
   });
   const content = here.content as BuiltPlace;
   const mine: PlaceData = { seq: place.seq, content };
-  const beforeCodes = new Set((before ?? []).map((b) => b.code as string));
   // Each lesson as it comes after the ones before: what they showed counts as met.
   const seen = new Map<string, number>();
   const lessons: Exercise[][] = [];

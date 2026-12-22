@@ -211,6 +211,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const last = out.at(-1);
     if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
     out.push(x);
+    kit.shown(x);
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
     return true;
   };

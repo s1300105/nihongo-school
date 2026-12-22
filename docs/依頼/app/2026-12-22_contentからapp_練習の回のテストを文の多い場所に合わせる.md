@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-22 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-22 |
+| 済んだ日 | 2026-12-22 |
+| PR | [#536](https://github.com/s1300105/nihongo-school/pull/536) |
 | 関係する文書 | [PR #525](https://github.com/s1300105/nihongo-school/pull/525)、[依頼](../content/2026-12-22_appからcontent_市場町の例文を増やす.md)、計画の app-41・content-15 |
 
 content-15 で市場町の例文を増やしたところ、`apps/web/src/lib/lesson/practice.test.ts` の「uses no sentence twice in a lesson, and goes through the others before one comes back」が通らなくなりました（PR #525。2-6 の文が 40 → 167 文）。

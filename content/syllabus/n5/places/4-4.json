@@ -7,7 +7,10 @@
     "映画": ["movie, film", "映画は好きですか。", "Do you like movies?"],
     "音楽": ["music", "音楽が大好きです。", "I love music."],
     "聞く": ["to listen, to hear; to ask", "毎晩、音楽を聞きます。", "I listen to music every night."],
-    "映画館": ["cinema, movie theater", "町に映画館があります。", "There's a cinema in the town."]
+    "映画館": ["cinema, movie theater", "町に映画館があります。", "There's a cinema in the town."],
+    "図書館": ["library", "図書館は公園の近くです。", "The library is near the park."],
+    "ラジオ": ["radio", "ラジオで音楽を聞きます。", "I listen to music on the radio."],
+    "ニュース": ["news", "ラジオでニュースを聞きます。", "I listen to the news on the radio."]
   },
   "grammar": {
     "G43": {
@@ -58,7 +61,12 @@
     ["映画館は高いですか。", "Is the cinema expensive?"],
     ["その映画は何時に終わりますか。", "What time does that movie end?"],
     ["夕方は散歩の時間です。", "Early evening is time for a walk."],
-    ["すみません、今日は映画館に行きません。", "Sorry, I'm not going to the cinema today."]
+    ["すみません、今日は映画館に行きません。", "Sorry, I'm not going to the cinema today."],
+    ["町の図書館は大きいです。", "The library in the town is big."],
+    ["毎晩、ラジオを聞きます。", "I listen to the radio every night."],
+    ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
+    ["一緒に図書館に行きませんか。", "Won't you go to the library with me?"],
+    ["今朝のニュースを聞きましたか。", "Did you hear this morning's news?"]
   ],
   "dialogue": [
     ["kitsune", "一緒に散歩に行きませんか。", "Would you like to go for a walk together?"],

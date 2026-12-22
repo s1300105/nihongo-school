@@ -4,7 +4,11 @@
     "並ぶ": ["to line up, to stand in line", "ここに並んでください。", "Please line up here."],
     "見せる": ["to show", "切符を見せてください。", "Please show me your ticket."],
     "ちょっと": ["a little; a moment", "ちょっと待ってください。", "Please wait a moment."],
-    "並べる": ["to set out in a row, to line (things) up", "たぬきさんはお菓子を並べます。", "Tanuki sets out the sweets in a row."]
+    "並べる": ["to set out in a row, to line (things) up", "たぬきさんはお菓子を並べます。", "Tanuki sets out the sweets in a row."],
+    "帽子": ["hat, cap", "この帽子はいくらですか。", "How much is this hat?"],
+    "コート": ["coat", "このコートは長いですね。", "This coat is long, isn't it?"],
+    "スカート": ["skirt", "このスカートは赤いです。", "This skirt is red."],
+    "ズボン": ["trousers, pants", "このズボンは黒いです。", "These trousers are black."]
   },
   "grammar": {
     "G48": {
@@ -60,7 +64,14 @@
     ["橋を渡ってください。", "Please cross the bridge."],
     ["かっぱさん、船の写真を撮ってください。", "Kappa, please take a photo of the boat."],
     ["船は十時に出ます。ここで待ってください。", "The boat leaves at 10:00. Please wait here."],
-    ["雨の中で一時間待ちました。", "I waited an hour in the rain."]
+    ["雨の中で一時間待ちました。", "I waited an hour in the rain."],
+    ["この帽子が欲しいです。", "I'd like this hat."],
+    ["あの人のコートは長いですね。", "The coat of that person over there is long, isn't it?"],
+    ["このズボンは長いです。", "These trousers are long."],
+    ["スカートとズボンがあります。", "There are skirts and trousers."],
+    ["帽子を取ってください。", "Please take off your hat."],
+    ["あの人のコートは高いです。", "The coat of that person over there is expensive."],
+    ["この店にスカートはありますか。", "Does this shop have skirts?"]
   ],
   "dialogue": [
     ["kitsune", "十時の船はここです。ここに並んでください。", "The 10:00 boat is here. Please line up here."],

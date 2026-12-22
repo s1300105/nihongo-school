@@ -1782,6 +1782,24 @@
      "pos": "pre-noun adjectival"
     },
     {
+     "kind": "word",
+     "code": "V0203",
+     "label": "牛肉",
+     "reading": "ぎゅうにく",
+     "tier": "know",
+     "meaning": "Beef",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0515",
+     "label": "豚肉",
+     "reading": "ぶたにく",
+     "tier": "know",
+     "meaning": "pork",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G08",
      "label": "この／その／あの／どの N",
@@ -1903,24 +1921,6 @@
      "reading": "たべもの",
      "tier": "use",
      "meaning": "food",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0203",
-     "label": "牛肉",
-     "reading": "ぎゅうにく",
-     "tier": "know",
-     "meaning": "Beef",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0515",
-     "label": "豚肉",
-     "reading": "ぶたにく",
-     "tier": "know",
-     "meaning": "pork",
      "pos": "noun"
     },
     {
@@ -2057,6 +2057,24 @@
      "reading": "さとう",
      "tier": "know",
      "meaning": "Sugar",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0368",
+     "label": "ちゃわん",
+     "reading": "ちゃわん",
+     "tier": "know",
+     "meaning": "rice bowl",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0629",
+     "label": "カップ",
+     "reading": "カップ",
+     "tier": "know",
+     "meaning": "Cup",
      "pos": "noun"
     },
     {
@@ -2266,24 +2284,6 @@
      "reading": "おさら",
      "tier": "know",
      "meaning": "plate,  dish",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0368",
-     "label": "ちゃわん",
-     "reading": "ちゃわん",
-     "tier": "know",
-     "meaning": "rice bowl",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0629",
-     "label": "カップ",
-     "reading": "カップ",
-     "tier": "know",
-     "meaning": "Cup",
      "pos": "noun"
     },
     {
@@ -2511,6 +2511,24 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0187",
+     "label": "北",
+     "reading": "きた",
+     "tier": "know",
+     "meaning": "North",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0559",
+     "label": "南",
+     "reading": "みなみ",
+     "tier": "know",
+     "meaning": "south",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G18",
      "label": "〜ません",
@@ -2670,6 +2688,24 @@
      "tier": "use",
      "meaning": "to take time or money",
      "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V0489",
+     "label": "東",
+     "reading": "ひがし",
+     "tier": "know",
+     "meaning": "east",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0444",
+     "label": "西",
+     "reading": "にし",
+     "tier": "know",
+     "meaning": "west",
+     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -3377,42 +3413,6 @@
      "pos": "verb"
     },
     {
-     "kind": "word",
-     "code": "V0187",
-     "label": "北",
-     "reading": "きた",
-     "tier": "know",
-     "meaning": "North",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0559",
-     "label": "南",
-     "reading": "みなみ",
-     "tier": "know",
-     "meaning": "south",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0489",
-     "label": "東",
-     "reading": "ひがし",
-     "tier": "know",
-     "meaning": "east",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0444",
-     "label": "西",
-     "reading": "にし",
-     "tier": "know",
-     "meaning": "west",
-     "pos": "noun"
-    },
-    {
      "kind": "grammar",
      "code": "G28",
      "label": "N が あります",
@@ -3532,6 +3532,24 @@
      "tier": "know",
      "meaning": "to clean,  to sweep",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0195",
+     "label": "教室",
+     "reading": "きょうしつ",
+     "tier": "know",
+     "meaning": "Classroom",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0283",
+     "label": "宿題",
+     "reading": "しゅくだい",
+     "tier": "know",
+     "meaning": "homework",
+     "pos": "noun"
     }
    ]
   },
@@ -3638,15 +3656,6 @@
     },
     {
      "kind": "word",
-     "code": "V0195",
-     "label": "教室",
-     "reading": "きょうしつ",
-     "tier": "know",
-     "meaning": "Classroom",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0313",
      "label": "生徒",
      "reading": "せいと",
@@ -3670,15 +3679,6 @@
      "reading": "じゅぎょう",
      "tier": "know",
      "meaning": "lesson,  class work",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0283",
-     "label": "宿題",
-     "reading": "しゅくだい",
-     "tier": "know",
-     "meaning": "homework",
      "pos": "noun"
     },
     {
@@ -3800,6 +3800,15 @@
      "pos": "adverb"
     },
     {
+     "kind": "word",
+     "code": "V0289",
+     "label": "新聞",
+     "reading": "しんぶん",
+     "tier": "know",
+     "meaning": "newspaper",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G27",
      "label": "N や N（など）",
@@ -3888,6 +3897,33 @@
      "reading": "えいがかん",
      "tier": "know",
      "meaning": "cinema",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0402",
+     "label": "図書館",
+     "reading": "としょかん",
+     "tier": "know",
+     "meaning": "library",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0685",
+     "label": "ラジオ",
+     "reading": "ラジオ",
+     "tier": "know",
+     "meaning": "radio",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0663",
+     "label": "ニュース",
+     "reading": "ニュース",
+     "tier": "know",
+     "meaning": "news",
      "pos": "noun"
     },
     {
@@ -3988,6 +4024,42 @@
      "pos": "verb"
     },
     {
+     "kind": "word",
+     "code": "V0665",
+     "label": "ノート",
+     "reading": "ノート",
+     "tier": "know",
+     "meaning": "notebook, exercise book",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0099",
+     "label": "鉛筆",
+     "reading": "えんぴつ",
+     "tier": "know",
+     "meaning": "pencil",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0680",
+     "label": "ボールペン",
+     "reading": "ボールペン",
+     "tier": "know",
+     "meaning": "ball-point pen",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0682",
+     "label": "ポスト",
+     "reading": "ポスト",
+     "tier": "know",
+     "meaning": "post",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G45",
      "label": "〜ましょうか",
@@ -4058,6 +4130,42 @@
      "reading": "カメラ",
      "tier": "use",
      "meaning": "camera",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0268",
+     "label": "雑誌",
+     "reading": "ざっし",
+     "tier": "know",
+     "meaning": "Magazine",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0170",
+     "label": "紙",
+     "reading": "かみ",
+     "tier": "know",
+     "meaning": "paper",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0461",
+     "label": "はがき",
+     "reading": "はがき",
+     "tier": "know",
+     "meaning": "postcard",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0190",
+     "label": "切手",
+     "reading": "きって",
+     "tier": "know",
+     "meaning": "postage stamp",
      "pos": "noun"
     },
     {
@@ -4177,60 +4285,6 @@
     },
     {
      "kind": "word",
-     "code": "V0665",
-     "label": "ノート",
-     "reading": "ノート",
-     "tier": "know",
-     "meaning": "notebook, exercise book",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0099",
-     "label": "鉛筆",
-     "reading": "えんぴつ",
-     "tier": "know",
-     "meaning": "pencil",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0680",
-     "label": "ボールペン",
-     "reading": "ボールペン",
-     "tier": "know",
-     "meaning": "ball-point pen",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0402",
-     "label": "図書館",
-     "reading": "としょかん",
-     "tier": "know",
-     "meaning": "library",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0289",
-     "label": "新聞",
-     "reading": "しんぶん",
-     "tier": "know",
-     "meaning": "newspaper",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0268",
-     "label": "雑誌",
-     "reading": "ざっし",
-     "tier": "know",
-     "meaning": "Magazine",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0260",
      "label": "作文",
      "reading": "さくぶん",
@@ -4245,15 +4299,6 @@
      "reading": "ぶんしょう",
      "tier": "know",
      "meaning": "sentence, text",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0170",
-     "label": "紙",
-     "reading": "かみ",
-     "tier": "know",
-     "meaning": "paper",
      "pos": "noun"
     },
     {
@@ -4385,24 +4430,6 @@
     },
     {
      "kind": "word",
-     "code": "V0461",
-     "label": "はがき",
-     "reading": "はがき",
-     "tier": "know",
-     "meaning": "postcard",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0190",
-     "label": "切手",
-     "reading": "きって",
-     "tier": "know",
-     "meaning": "postage stamp",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0505",
      "label": "封筒",
      "reading": "ふうとう",
@@ -4412,38 +4439,11 @@
     },
     {
      "kind": "word",
-     "code": "V0682",
-     "label": "ポスト",
-     "reading": "ポスト",
-     "tier": "know",
-     "meaning": "post",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0588",
      "label": "郵便局",
      "reading": "ゆうびんきょく",
      "tier": "know",
      "meaning": "post office",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0663",
-     "label": "ニュース",
-     "reading": "ニュース",
-     "tier": "know",
-     "meaning": "news",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0685",
-     "label": "ラジオ",
-     "reading": "ラジオ",
-     "tier": "know",
-     "meaning": "radio",
      "pos": "noun"
     }
    ]
@@ -4777,6 +4777,15 @@
      "pos": "adverb"
     },
     {
+     "kind": "word",
+     "code": "V0525",
+     "label": "細い",
+     "reading": "ほそい",
+     "tier": "know",
+     "meaning": "thin",
+     "pos": "i-adjective"
+    },
+    {
      "kind": "grammar",
      "code": "G33",
      "label": "い形容詞の過去（〜かったです）",
@@ -4911,6 +4920,15 @@
      "tier": "know",
      "meaning": "brown",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0510",
+     "label": "太い",
+     "reading": "ふとい",
+     "tier": "know",
+     "meaning": "fat",
+     "pos": "i-adjective"
     }
    ]
   },
@@ -5014,6 +5032,24 @@
      "tier": "know",
      "meaning": "strong,  durable",
      "pos": "na-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V0544",
+     "label": "丸い",
+     "reading": "まるい",
+     "tier": "know",
+     "meaning": "round, circular",
+     "pos": "i-adjective"
+    },
+    {
+     "kind": "word",
+     "code": "V0316",
+     "label": "狭い",
+     "reading": "せまい",
+     "tier": "know",
+     "meaning": "Narrow",
+     "pos": "i-adjective"
     },
     {
      "kind": "grammar",
@@ -5150,15 +5186,6 @@
     },
     {
      "kind": "word",
-     "code": "V0316",
-     "label": "狭い",
-     "reading": "せまい",
-     "tier": "know",
-     "meaning": "Narrow",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
      "code": "V0024",
      "label": "厚い",
      "reading": "あつい",
@@ -5173,33 +5200,6 @@
      "reading": "うすい",
      "tier": "know",
      "meaning": "thin, weak",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0510",
-     "label": "太い",
-     "reading": "ふとい",
-     "tier": "know",
-     "meaning": "fat",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0525",
-     "label": "細い",
-     "reading": "ほそい",
-     "tier": "know",
-     "meaning": "thin",
-     "pos": "i-adjective"
-    },
-    {
-     "kind": "word",
-     "code": "V0544",
-     "label": "丸い",
-     "reading": "まるい",
-     "tier": "know",
-     "meaning": "round, circular",
      "pos": "i-adjective"
     },
     {
@@ -5676,6 +5676,42 @@
      "pos": "verb"
     },
     {
+     "kind": "word",
+     "code": "V0529",
+     "label": "帽子",
+     "reading": "ぼうし",
+     "tier": "know",
+     "meaning": "hat",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0641",
+     "label": "コート",
+     "reading": "コート",
+     "tier": "know",
+     "meaning": "coat,  tennis court",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0645",
+     "label": "スカート",
+     "reading": "スカート",
+     "tier": "know",
+     "meaning": "Skirt",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0650",
+     "label": "ズボン",
+     "reading": "ズボン",
+     "tier": "know",
+     "meaning": "Trousers",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G48",
      "label": "て形の作り方",
@@ -5782,6 +5818,33 @@
      "pos": "verb"
     },
     {
+     "kind": "word",
+     "code": "V0666",
+     "label": "ハンカチ",
+     "reading": "ハンカチ",
+     "tier": "know",
+     "meaning": "handkerchief",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0211",
+     "label": "靴下",
+     "reading": "くつした",
+     "tier": "know",
+     "meaning": "Socks",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0681",
+     "label": "ポケット",
+     "reading": "ポケット",
+     "tier": "know",
+     "meaning": "pocket",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G53",
      "label": "〜ています（状態）",
@@ -5870,6 +5933,42 @@
      "reading": "おばさん",
      "tier": "use",
      "meaning": "Aunt",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0597",
+     "label": "洋服",
+     "reading": "ようふく",
+     "tier": "know",
+     "meaning": "western-style clothes",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0092",
+     "label": "上着",
+     "reading": "うわぎ",
+     "tier": "know",
+     "meaning": "jacket",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0569",
+     "label": "めがね",
+     "reading": "めがね",
+     "tier": "know",
+     "meaning": "glasses",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0651",
+     "label": "セーター",
+     "reading": "セーター",
+     "tier": "know",
+     "meaning": "sweater,  jumper",
      "pos": "noun"
     }
    ]
@@ -6095,15 +6194,6 @@
     },
     {
      "kind": "word",
-     "code": "V0569",
-     "label": "めがね",
-     "reading": "めがね",
-     "tier": "know",
-     "meaning": "glasses",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0261",
      "label": "差す",
      "reading": "さす",
@@ -6113,101 +6203,11 @@
     },
     {
      "kind": "word",
-     "code": "V0597",
-     "label": "洋服",
-     "reading": "ようふく",
-     "tier": "know",
-     "meaning": "western-style clothes",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0092",
-     "label": "上着",
-     "reading": "うわぎ",
-     "tier": "know",
-     "meaning": "jacket",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0529",
-     "label": "帽子",
-     "reading": "ぼうし",
-     "tier": "know",
-     "meaning": "hat",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0211",
-     "label": "靴下",
-     "reading": "くつした",
-     "tier": "know",
-     "meaning": "Socks",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0645",
-     "label": "スカート",
-     "reading": "スカート",
-     "tier": "know",
-     "meaning": "Skirt",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0650",
-     "label": "ズボン",
-     "reading": "ズボン",
-     "tier": "know",
-     "meaning": "Trousers",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0651",
-     "label": "セーター",
-     "reading": "セーター",
-     "tier": "know",
-     "meaning": "sweater,  jumper",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0641",
-     "label": "コート",
-     "reading": "コート",
-     "tier": "know",
-     "meaning": "coat,  tennis court",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0664",
      "label": "ネクタイ",
      "reading": "ネクタイ",
      "tier": "know",
      "meaning": "tie, necktie",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0666",
-     "label": "ハンカチ",
-     "reading": "ハンカチ",
-     "tier": "know",
-     "meaning": "handkerchief",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0681",
-     "label": "ポケット",
-     "reading": "ポケット",
-     "tier": "know",
-     "meaning": "pocket",
      "pos": "noun"
     },
     {
@@ -6711,6 +6711,33 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0649",
+     "label": "スリッパ",
+     "reading": "スリッパ",
+     "tier": "know",
+     "meaning": "Slippers",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0395",
+     "label": "戸",
+     "reading": "と",
+     "tier": "know",
+     "meaning": "Japanese style door",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0226",
+     "label": "玄関",
+     "reading": "げんかん",
+     "tier": "know",
+     "meaning": "entry hall",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G54",
      "label": "〜てもいいです（か）",
@@ -6818,6 +6845,24 @@
      "tier": "know",
      "meaning": "to stick",
      "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V0156",
+     "label": "鍵",
+     "reading": "かぎ",
+     "tier": "know",
+     "meaning": "Key",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0646",
+     "label": "ストーブ",
+     "reading": "ストーブ",
+     "tier": "know",
+     "meaning": "Heater",
+     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -6929,6 +6974,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0627",
+     "label": "アパート",
+     "reading": "アパート",
+     "tier": "know",
+     "meaning": "apartment",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G73",
      "label": "〜んです",
@@ -7018,6 +7072,33 @@
      "tier": "know",
      "meaning": "to die",
      "pos": "verb"
+    },
+    {
+     "kind": "word",
+     "code": "V0169",
+     "label": "花瓶",
+     "reading": "かびん",
+     "tier": "know",
+     "meaning": "a vase",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0448",
+     "label": "庭",
+     "reading": "にわ",
+     "tier": "know",
+     "meaning": "garden",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0167",
+     "label": "門",
+     "reading": "もん",
+     "tier": "know",
+     "meaning": "gate",
+     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -7145,15 +7226,6 @@
     },
     {
      "kind": "word",
-     "code": "V0395",
-     "label": "戸",
-     "reading": "と",
-     "tier": "know",
-     "meaning": "Japanese style door",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0527",
      "label": "本棚",
      "reading": "ほんだな",
@@ -7163,38 +7235,11 @@
     },
     {
      "kind": "word",
-     "code": "V0169",
-     "label": "花瓶",
-     "reading": "かびん",
-     "tier": "know",
-     "meaning": "a vase",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0616",
      "label": "冷蔵庫",
      "reading": "れいぞうこ",
      "tier": "know",
      "meaning": "refrigerator",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0646",
-     "label": "ストーブ",
-     "reading": "ストーブ",
-     "tier": "know",
-     "meaning": "Heater",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0649",
-     "label": "スリッパ",
-     "reading": "スリッパ",
-     "tier": "know",
-     "meaning": "Slippers",
      "pos": "noun"
     }
    ]
@@ -7302,15 +7347,6 @@
     },
     {
      "kind": "word",
-     "code": "V0156",
-     "label": "鍵",
-     "reading": "かぎ",
-     "tier": "know",
-     "meaning": "Key",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0706",
      "label": "〜階",
      "reading": "かい",
@@ -7329,47 +7365,11 @@
     },
     {
      "kind": "word",
-     "code": "V0226",
-     "label": "玄関",
-     "reading": "げんかん",
-     "tier": "know",
-     "meaning": "entry hall",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
      "code": "V0628",
      "label": "エレベーター",
      "reading": "エレベーター",
      "tier": "know",
      "meaning": "elevator",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0627",
-     "label": "アパート",
-     "reading": "アパート",
-     "tier": "know",
-     "meaning": "apartment",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0448",
-     "label": "庭",
-     "reading": "にわ",
-     "tier": "know",
-     "meaning": "garden",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0167",
-     "label": "門",
-     "reading": "もん",
-     "tier": "know",
-     "meaning": "gate",
      "pos": "noun"
     },
     {
@@ -7807,6 +7807,24 @@
      "reading": "あと",
      "tier": "use",
      "meaning": "afterwards",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0638",
+     "label": "グラム",
+     "reading": "グラム",
+     "tier": "know",
+     "meaning": "Gram",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0634",
+     "label": "キログラム",
+     "reading": "キログラム",
+     "tier": "know",
+     "meaning": "Kilogram",
      "pos": "noun"
     },
     {
@@ -8253,24 +8271,6 @@
      "reading": "メートル",
      "tier": "know",
      "meaning": "metre",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0634",
-     "label": "キログラム",
-     "reading": "キログラム",
-     "tier": "know",
-     "meaning": "Kilogram",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0638",
-     "label": "グラム",
-     "reading": "グラム",
-     "tier": "know",
-     "meaning": "Gram",
      "pos": "noun"
     },
     {

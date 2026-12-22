@@ -10,11 +10,9 @@
     "大学": ["university", "私は大学の学生です。", "I'm a university student."],
     "学校": ["school", "村の学校は小さいです。", "The village school is small."],
     "勤める": ["to work for (a company or a school)", "あの人は来週から町の会社に勤めます。", "That person over there starts working for a company in the town next week."],
-    "教室": ["classroom", "教室はどこですか。", "Where is the classroom?"],
     "生徒": ["pupil, school student", "教室に生徒が八人います。", "There are eight pupils in the classroom."],
     "クラス": ["class (a group of students)", "クラスに生徒は何人いますか。", "How many pupils are there in the class?"],
-    "授業": ["class, lesson", "授業は一時から始まります。", "Class starts at 1:00."],
-    "宿題": ["homework", "宿題はありますか。", "Is there any homework?"]
+    "授業": ["class, lesson", "授業は一時から始まります。", "Class starts at 1:00."]
   },
   "grammar": {
     "G25": {
@@ -50,12 +48,9 @@
     ["学校は午後一時から三時までです。", "School is from 1:00 to 3:00 p.m."],
     ["学校の生徒も午前は働きます。", "The school pupils work in the morning too."],
     ["きつねさんの友達は来週から大学に勤めます。", "Kitsune's friend starts working at the university next week."],
-    ["教室に先生がいます。", "The teacher is in the classroom."],
     ["私のクラスは十人です。", "There are ten people in my class."],
     ["授業は何時に終わりますか。", "What time does class end?"],
     ["今日、授業はありません。", "There's no class today."],
-    ["かっぱさんの宿題はどこですか。", "Where is Kappa's homework?"],
-    ["宿題は明日までです。", "The homework is due tomorrow."],
     ["きつねさんと働きます。", "I work with Kitsune."],
     ["学校にかっぱさんと行きます。", "I'm going to school with Kappa."],
     ["大学に友達と行きます。", "I go to the university with my friend."],

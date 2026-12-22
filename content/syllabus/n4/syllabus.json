@@ -2276,6 +2276,24 @@
      "pos": "verb"
     },
     {
+     "kind": "word",
+     "code": "V1325",
+     "label": "祖父",
+     "reading": "そふ",
+     "tier": "know",
+     "meaning": "grandfather",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1326",
+     "label": "祖母",
+     "reading": "そぼ",
+     "tier": "know",
+     "meaning": "grandmother",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G129",
      "label": "〜ている（結果の状態）",
@@ -2474,24 +2492,6 @@
      "tier": "use",
      "meaning": "to copy or photograph",
      "pos": "verb"
-    },
-    {
-     "kind": "word",
-     "code": "V1325",
-     "label": "祖父",
-     "reading": "そふ",
-     "tier": "know",
-     "meaning": "grandfather",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1326",
-     "label": "祖母",
-     "reading": "そぼ",
-     "tier": "know",
-     "meaning": "grandmother",
-     "pos": "noun"
     },
     {
      "kind": "word",
@@ -3964,6 +3964,24 @@
      "pos": "na-adjective"
     },
     {
+     "kind": "word",
+     "code": "V1246",
+     "label": "試験",
+     "reading": "しけん",
+     "tier": "know",
+     "meaning": "examination",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1569",
+     "label": "予習",
+     "reading": "よしゅう",
+     "tier": "know",
+     "meaning": "preparation for a lesson",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G108",
      "label": "〜ながら",
@@ -4197,24 +4215,6 @@
      "reading": "こうどう",
      "tier": "know",
      "meaning": "auditorium",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1246",
-     "label": "試験",
-     "reading": "しけん",
-     "tier": "know",
-     "meaning": "examination",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1569",
-     "label": "予習",
-     "reading": "よしゅう",
-     "tier": "know",
-     "meaning": "preparation for a lesson",
      "pos": "noun"
     },
     {
@@ -6184,6 +6184,24 @@
      "pos": "i-adjective"
     },
     {
+     "kind": "word",
+     "code": "V1498",
+     "label": "文法",
+     "reading": "ぶんぽう",
+     "tier": "know",
+     "meaning": "grammar",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1455",
+     "label": "発音",
+     "reading": "はつおん",
+     "tier": "know",
+     "meaning": "pronunciation",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G135",
      "label": "〜たらどうですか",
@@ -6566,24 +6584,6 @@
      "reading": "テキスト",
      "tier": "know",
      "meaning": "text, text book",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1498",
-     "label": "文法",
-     "reading": "ぶんぽう",
-     "tier": "know",
-     "meaning": "grammar",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1455",
-     "label": "発音",
-     "reading": "はつおん",
-     "tier": "know",
-     "meaning": "pronunciation",
      "pos": "noun"
     },
     {

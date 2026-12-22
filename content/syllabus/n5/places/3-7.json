@@ -61,7 +61,9 @@
     ["おまわりさん、橋はどこですか。", "Officer, where is the bridge?"],
     ["あの人は警官ですか。", "Is that person over there a police officer?"],
     ["交番の人は警官です。", "The person at the police box is a police officer."],
-    ["駅から橋まで歩きます。", "I walk from the station to the bridge."]
+    ["駅から橋まで歩きます。", "I walk from the station to the bridge."],
+    ["東の橋を渡ります。", "We cross the east bridge."],
+    ["西の道を歩きます。", "We walk along the west road."]
   ],
   "dialogue": [
     ["you", "すみません、駅はどこですか。", "Excuse me, where is the station?"],

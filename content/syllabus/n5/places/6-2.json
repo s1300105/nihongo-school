@@ -8,7 +8,10 @@
     "弟": ["my younger brother", "弟は自転車が好きです。", "My younger brother likes bicycles."],
     "妹": ["my younger sister", "妹は日本語の学生です。", "My younger sister is a student of Japanese."],
     "住む": ["to live (in a place)", "船の人の家族はここに住んでいます。", "The boatman's family lives here."],
-    "知る": ["to know; to get to know", "かっぱさんは船の人の家族を知っています。", "Kappa knows the boatman's family."]
+    "知る": ["to know; to get to know", "かっぱさんは船の人の家族を知っています。", "Kappa knows the boatman's family."],
+    "ハンカチ": ["handkerchief", "これは姉のハンカチです。", "This is my older sister's handkerchief."],
+    "靴下": ["socks", "この靴下は白いです。", "These socks are white."],
+    "ポケット": ["pocket", "ポケットに何がありますか。", "What's in your pocket?"]
   },
   "grammar": {
     "G53": {
@@ -57,7 +60,13 @@
     ["はい、知っています。六、ゼロ、八です。", "Yes, I do. It's 6-0-8."],
     ["かっぱさんは、この船をよく知っています。", "Kappa knows this boat well."],
     ["あの家族はここに住んでいますか。", "Does that family live here?"],
-    ["船の時間を知っていますか。", "Do you know the boat times?"]
+    ["船の時間を知っていますか。", "Do you know the boat times?"],
+    ["きつねさんのハンカチは白いです。", "Kitsune's handkerchief is white."],
+    ["靴下は何色ですか。", "What colour are your socks?"],
+    ["ハンカチと財布をポケットに入れました。", "I put my handkerchief and wallet in my pocket."],
+    ["弟のポケットは小さいです。", "My younger brother's pocket is small."],
+    ["妹は靴下が好きです。", "My younger sister likes socks."],
+    ["このコートはポケットが大きいです。", "This coat has big pockets."]
   ],
   "dialogue": [
     ["kappa", "あそこに船の人の家族が住んでいます。", "The boatman's family lives over there."],

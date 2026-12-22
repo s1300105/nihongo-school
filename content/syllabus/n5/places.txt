@@ -57,22 +57,22 @@ use: ください おねがいします 一つ 二つ 三つ 四つ 五つ 〜�
 grammar: G12 G13
 -- 4 | Tanuki's shop | 狸の店 | Describe things as big, small, cheap or dear
 use: この その あの どの 高い 安い 大きい 小さい
-know: 大きな 小さな
+know: 大きな 小さな 牛肉 豚肉
 grammar: G08 G31
 -- 5 | The fish market | 魚市場の屋台 | Say what food you like and dislike
 use: 魚 肉 卵 ご飯 カレー しょうゆ 辛い 好き 嫌い 大好き 食べ物
-know: 牛肉 豚肉 とり肉 塩 バター
+know: とり肉 塩 バター
 grammar: G36
 -- 6 | The tea house | 茶屋 | Order drinks and sweets
 use: お茶 紅茶 コーヒー 牛乳 飲み物 お菓子 甘い おいしい
-know: 飴 砂糖
+know: 飴 砂糖 ちゃわん カップ
 grammar: G26
 -- 7 | The lane corner | 路地の角 | Ask where things are
 use: ここ そこ あそこ どこ トイレ お手洗い 入口 出口
 grammar: G09
 -- 8 | The storehouse | 蔵の前 | Count long and flat things and agree with the seller
 use: 六つ 七つ 八つ 九つ 〜枚 箸 スプーン フォーク 〜本 コップ
-know: お皿 ちゃわん カップ ナイフ 箱
+know: お皿 ナイフ 箱
 grammar: G16
 -- 9 | The sake brewery | 酒蔵の帳場 | Say what you buy, eat and drink
 use: 買う 売る 食べる 飲む 買い物 お金 財布 八百屋
@@ -82,12 +82,14 @@ grammar: G17 G20
 == 3 | n5-shrine | Inari Shrine Town | 稲荷の門前町 | 時間、乗り物、行く・来る、道、場所
 -- 1 | Signpost | 町の入口の道しるべ | Say where you go and where you don't go
 use: 電車 行く 来る 帰る 駅 町 村 神社
+know: 北 南
 grammar: G18 G22
 -- 2 | Approach clock | 参道の時計 | Tell the time
 use: 〜時 今 〜分 半 午前 午後 時間 時計 ちょうど
 grammar: G14
 -- 3 | Timetable | 参道の時刻表 | Say when something is open and how long it takes
 use: 始まる 終わる 〜ごろ かかる
+know: 東 西
 grammar: G15
 -- 4 | Days board | 社務所の曜日の札 | Say the days of the week
 use: 月曜日 火曜日 水曜日 木曜日 金曜日 土曜日 日曜日 休み
@@ -109,39 +111,40 @@ use: 切符 〜番 一人 二人 〜人:にん 遠い 近い 着く 出る
 grammar: G23
 -- 9 | Lost and found | 駅の落とし物係 | Say where things and people are
 use: ある いる 上 下 中 前 後ろ 隣 横 近く そば
-know: なくす 北 南 東 西
+know: なくす
 grammar: G28 G29 G30
 
 == 4 | n5-tea | Tea Hill Village | 茶畑の里 | 一日の生活、誘う、したいこと
 -- 1 | Morning well | 朝の井戸 | Say what you do in the morning
 use: 起きる 朝 朝ご飯 毎朝 洗う 今朝 いってきます いってらっしゃい
-know: 洗濯 掃除
+know: 洗濯 掃除 教室 宿題
 -- 2 | Tea factory | 製茶場 | Talk about work and rest
 use: 仕事 働く 会社 休む 忙しい 暇 医者 大学 学校
-know: 勤める 教室 生徒 クラス 授業 宿題
+know: 勤める 生徒 クラス 授業
 grammar: G25
 -- 3 | Farmhouse evening | 農家の夕方 | Talk about your day until bedtime
 use: 昼 昼ご飯 晩 晩ご飯 夜 夕方 毎晩 ただいま おかえりなさい
-know: 夕飯 昨夜
+know: 夕飯 昨夜 新聞
 grammar: G27
 -- 4 | Hill path | 丘の小道 | Invite someone and accept
 use: 一緒 散歩 遊ぶ 公園 映画 音楽 聞く
-know: 映画館
+know: 映画館 図書館 ラジオ ニュース
 grammar: G43 G44
 -- 5 | Tea shop errands | 茶屋のお使い | Offer to help
 use: 出す 入れる 持つ 置く 使う 作る 取る
-know: 渡す
+know: 渡す ノート 鉛筆 ボールペン ポスト
 grammar: G45
 -- 6 | Lookout bench | 見晴らしの縁台 | Say what you want and want to do
 use: 海 欲しい 新しい 写真 撮る カメラ
+know: 雑誌 紙 はがき 切手
 grammar: G42 G47
 -- 7 | Village school | 里の寺子屋 | Say where you go to do things
 use: 勉強 習う 教える 練習 本 読む 書く 漢字 ページ
-know: 辞書 ノート 鉛筆 ボールペン 図書館 新聞 雑誌 作文 文章 紙 コピー
+know: 辞書 作文 文章 コピー
 grammar: G46
 -- 8 | Post office | 里の郵便局 | Say how often you do things
 use: 時々 いつも よく 見る 会う 言う 話す 話 電話 かける
-know: 手紙 はがき 切手 封筒 ポスト 郵便局 ニュース ラジオ
+know: 手紙 封筒 郵便局
 -- 9 | Tasting room | 利き茶の部屋 | Ask when, why and how
 use: いつ どうして なぜ どう いかが 誰か
 grammar: G78
@@ -153,18 +156,18 @@ know: 曇る 晴れる 吹く 涼しい
 grammar: G32
 -- 2 | Lanterns of the seasons | 四季の灯籠 | Talk about the seasons and how it was
 use: 祭り 花火 春 夏 秋 冬 暖かい 花 咲く 夏休み
-know: さ来年 おととし
+know: さ来年 おととし 細い
 grammar: G33
 -- 3 | Lantern stall | 提灯の屋台 | Say colours
 use: 色 青 青い 赤 赤い 白 白い 黒 黒い 黄色 黄色い 緑
-know: 茶色
+know: 茶色 太い
 -- 4 | Festival street | 祭りの通り | Describe places with na-adjectives
 use: 静か 賑やか きれい 有名 便利 元気 大切 いろいろ
-know: 立派 丈夫
+know: 立派 丈夫 丸い 狭い
 grammar: G34 G35
 -- 5 | Mask stall | お面の屋台 | Say what something is not like
 use: 古い 広い 長い 短い 多い 少ない 難しい やさしい 重い 軽い とても あまり
-know: 狭い 厚い 薄い 太い 細い 丸い
+know: 厚い 薄い
 grammar: G39
 -- 6 | Drum stage | 太鼓の舞台 | Say what someone is good or bad at
 use: 歌 上手 下手 歌う 泳ぐ スポーツ 料理 テレビ
@@ -185,20 +188,22 @@ grammar: G40 G41
 == 6 | n5-ferry | The Ferry Landing | 梅雨の渡し場 | て形、家族、人のようす、日付
 -- 1 | Landing | 渡し場の乗り場 | Ask someone to do something
 use: 待つ 並ぶ 見せる ちょっと
-know: 並べる
+know: 並べる 帽子 コート スカート ズボン
 grammar: G48 G49
 -- 2 | Boatman's family | 船頭の家族 | Talk about your family
 use: 家族 お父さん お母さん 兄 姉 弟 妹 住む 知る
+know: ハンカチ 靴下 ポケット
 grammar: G53
 -- 3 | Waiting shelter | 待合の小屋 | Talk about relatives and children
 use: 両親 兄弟 お兄さん お姉さん おじいさん おばあさん おじさん おばさん
+know: 洋服 上着 めがね セーター
 -- 4 | Boatmen's square | 船頭の広場 | Describe people
 use: 男 女 大人 若い かわいい 奥さん 子供 男の子 女の子
 know: 大勢 背 結婚 家庭
 grammar: G52
 -- 5 | Umbrella maker | 番傘屋 | Talk about what people wear
 use: 服 着る 脱ぐ 履く 靴 シャツ かばん 傘
-know: めがね 差す 洋服 上着 帽子 靴下 スカート ズボン セーター コート ネクタイ ハンカチ ポケット ボタン 締める
+know: 差す ネクタイ ボタン 締める
 -- 6 | Boat shed | 船小屋 | Say what you do one after another
 use: 入る 出かける 返す 貸す 借りる 開ける 閉める
 know: 頼む 呼ぶ
@@ -216,27 +221,27 @@ know: 二十歳 一月 カレンダー
 == 7 | n5-onsen | Hot Spring Town | 温泉町 | 決まり、体、病気、ない形、辞書形
 -- 1 | Bathhouse door | 湯屋の入口 | Ask for permission
 use: 温泉 お風呂 風呂 シャワー 浴びる ホテル 部屋
-know: せっけん
+know: せっけん スリッパ 戸 玄関
 grammar: G54
 -- 2 | Bath rules | 湯の決まり | Say what is not allowed
 use: 危ない 外 消す つける 押す 引く 止まる
-know: たばこ 吸う 貼る
+know: たばこ 吸う 貼る 鍵 ストーブ
 grammar: G55
 -- 3 | Body | 体 | Say where it hurts
 use: 体 頭 痛い 目 口 手 足 おなか
-know: 鼻 耳
+know: 鼻 耳 アパート
 grammar: G73
 -- 4 | Inn doctor | 宿の医者 | Talk about being ill and ask someone not to do something
 use: 病気 風邪 薬 病院 大丈夫 疲れる 困る
-know: 死ぬ
+know: 死ぬ 花瓶 庭 門
 grammar: G56 G57
 -- 5 | Inn room | 宿の部屋 | Talk about things in a room
 use: 窓 ドア いす 机 テーブル 開く 閉まる 明るい 暗い
 know: 電気
-know: ベッド 戸 本棚 花瓶 冷蔵庫 ストーブ スリッパ
+know: ベッド 本棚 冷蔵庫
 -- 6 | Inn hallway | 宿の廊下 | Say what you will do (plain form)
 use: 荷物 階段 台所 家 建物 こちら そちら あちら どちら どうぞ
-know: 鍵 〜階 廊下 玄関 エレベーター アパート 庭 門
+know: 〜階 廊下 エレベーター
 grammar: G58
 -- 7 | Game room | 遊びの間 | Say what you like doing and can do
 use: できる 絵 動物 犬 猫 鳥
@@ -258,6 +263,7 @@ use: 山 登る 空 木 川 池
 grammar: G63
 -- 2 | Rest hut | 休み小屋 | Say what you do after eating
 use: お弁当 いただきます ごちそうさまでした お酒 たくさん 半分 切る 後
+know: グラム キログラム
 grammar: G64
 -- 3 | Mountain shrine | 山の祠 | Talk about experiences
 use: 初めて 旅行 去年 〜回 こんな
@@ -277,7 +283,7 @@ know: 強い 弱い 消える 飛ぶ
 grammar: G70
 -- 7 | Tengu's map | 天狗の地図 | Say your plans and what will probably happen
 use: 地図 ペン 今年 来年 多分
-know: 方 辺 縦 キロメートル メートル キログラム グラム
+know: 方 辺 縦 キロメートル メートル
 grammar: G71 G72
 -- 8 | Tengu's camp | 天狗の陣 | Talk casually and say you have to go
 use: じゃ では 本当

@@ -7,7 +7,11 @@
     "おじいさん": ["grandfather; old man", "おじいさんは船が大好きです。", "Grandpa loves boats."],
     "おばあさん": ["grandmother; old woman", "おばあさんのお茶はおいしいですね。", "Grandma's green tea is delicious, isn't it?"],
     "おじさん": ["uncle; man (middle-aged)", "おじさんは医者です。", "My uncle is a doctor."],
-    "おばさん": ["aunt; woman (middle-aged)", "おばさんは町に住んでいます。", "My aunt lives in the town."]
+    "おばさん": ["aunt; woman (middle-aged)", "おばさんは町に住んでいます。", "My aunt lives in the town."],
+    "洋服": ["Western clothes; clothes", "新しい洋服が欲しいです。", "I'd like some new clothes."],
+    "上着": ["jacket", "おじさんの上着は黒いです。", "My uncle's jacket is black."],
+    "めがね": ["glasses", "おじいさんのめがねはどこですか。", "Where are Grandpa's glasses?"],
+    "セーター": ["sweater", "おばあさんのセーターは赤いです。", "Grandma's sweater is red."]
   },
   "sentences": [
     ["両親に電話をかけます。", "I'll call my parents."],
@@ -49,7 +53,15 @@
     ["おじいさんは雨の日も船に乗ります。", "Grandpa rides the boat on rainy days too."],
     ["お兄さんは何歳ですか。", "How old is your older brother?"],
     ["おじさんは毎年、日本に来ます。", "My uncle comes to Japan every year."],
-    ["おじいさんは、お兄さんと一緒に船に乗ります。", "Grandpa rides the boat with the older brother."]
+    ["おじいさんは、お兄さんと一緒に船に乗ります。", "Grandpa rides the boat with the older brother."],
+    ["おじいさんは新聞を読みますから、めがねをかけます。", "Grandpa reads the newspaper, so he puts on his glasses."],
+    ["洋服は町の店で買います。", "I buy Western clothes at shops in the town."],
+    ["おばあさんの上着はどこですか。", "Where is Grandma's jacket?"],
+    ["洋服の店でスカートを買いました。", "I bought a skirt at a clothing shop."],
+    ["おじいさんはセーターが好きです。", "Grandpa likes sweaters."],
+    ["おじさんは上着を持っています。", "My uncle has a jacket."],
+    ["おばあさんもめがねをかけます。", "Grandma wears glasses too."],
+    ["このセーターは古いです。", "This sweater is old."]
   ],
   "dialogue": [
     ["kitsune", "兄弟はいますか。", "Do you have any brothers or sisters?"],

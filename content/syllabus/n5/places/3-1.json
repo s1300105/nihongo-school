@@ -7,7 +7,9 @@
     "駅": ["station", "駅はどこですか。", "Where is the station?"],
     "町": ["town", "あの町は大きいですね。", "That town over there is big, isn't it?"],
     "村": ["village", "かっぱさんは村に帰ります。", "Kappa goes back to the village."],
-    "神社": ["shrine", "神社はあそこです。", "The shrine is over there."]
+    "神社": ["shrine", "神社はあそこです。", "The shrine is over there."],
+    "北": ["north", "駅は北です。", "The station is to the north."],
+    "南": ["south", "店は南です。", "The shop is to the south."]
   },
   "grammar": {
     "G22": {
@@ -64,7 +66,8 @@
     ["私は肉を食べません。", "I don't eat meat."],
     ["たぬきさんはこの財布を売りません。", "Tanuki won't sell this wallet."],
     ["きつねさんは辛いカレーを食べません。", "Kitsune doesn't eat spicy curry."],
-    ["かっぱさんはお菓子を買いません。", "Kappa isn't buying sweets."]
+    ["かっぱさんはお菓子を買いません。", "Kappa isn't buying sweets."],
+    ["町は北ですか、南ですか。", "Is the town to the north or to the south?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],

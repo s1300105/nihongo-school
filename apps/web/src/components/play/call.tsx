@@ -376,6 +376,10 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
 
   return (
     <>
+      {/* (the bubbles come and go: what they say is told from one place that stays) */}
+      <span className="sr-only" aria-live="polite">
+        {phase === "talking" && bubbles.length ? <Heard b={bubbles[bubbles.length - 1]} name={CHARACTERS[call.from].name} english={english} /> : null}
+      </span>
       <div ref={anchors.them} className="pointer-events-none absolute top-0 left-0 z-10" style={{ visibility: "hidden" }}>
         {them && phase === "talking" && them.who === "them" ? (
           <div key={bubbles.lastIndexOf(them)} className="pointer-events-auto absolute bottom-0 left-0 w-max max-w-[min(27rem,86vw)] -translate-x-1/2 animate-rise">
@@ -453,6 +457,17 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
           <YourTurn key={at} line={turn} onAnswered={answered} />
         </div>
       ) : null}
+    </>
+  );
+}
+
+/** One line of a talk, for a screen reader. */
+function Heard({ b, name, english }: { b: Bubble; name: string; english: boolean }) {
+  return (
+    <>
+      {b.who === "them" ? `${name}: ` : b.ok ? "You said, right: " : "Not quite. You could say: "}
+      <span lang="ja">{b.ja}</span>
+      {b.who === "them" && english ? ` ${b.en}` : null}
     </>
   );
 }
@@ -552,6 +567,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
         ) : (
           <div key={i} className="animate-rise flex flex-col items-end gap-1">
             <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
+              <span className="sr-only">{b.ok ? "You said, right:" : "Not quite. You could say:"} </span>
               <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
             </div>
             {b.heard !== null && !b.ok ? <p className={`jp text-xs font-bold ${sub}`}>You said: {b.heard || "…"}</p> : null}
@@ -581,6 +597,11 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   const [wrongTaps, setWrongTaps] = useState<string[]>([]);
   const rec = useRef<Recognizer | null>(null);
   const options = useMemo(() => shuffle([line.ja, ...line.wrong]), [line]);
+  // The focus comes to what to say, unless it is on something still there (the line to hear again).
+  const task = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!document.activeElement || document.activeElement === document.body) task.current?.focus({ preventScroll: true });
+  }, [missed]);
 
   useEffect(() => {
     const can = !!recognizerClass();
@@ -655,7 +676,10 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   return (
     <div className="animate-rise relative max-h-[62dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
       <div className="mx-auto max-w-xl space-y-4">
-        <div>
+        <span className="sr-only" aria-live="polite">
+          {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? "Not that one. Try another." : ""}
+        </span>
+        <div ref={task} tabIndex={-1} className="outline-none">
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
           <p className="text-xl font-black">{line.task}</p>
         </div>
@@ -693,14 +717,14 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
               {done ? <Check className="size-9" strokeWidth={3} aria-hidden /> : <Mic className="size-9" aria-hidden />}
             </button>
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
+              <p aria-live="polite" className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
               {heard !== null && !done ? (
                 <p className="jp text-base">
                   <span className="mr-1.5 text-xs font-bold text-stone-400">I heard:</span>
                   {heard || "…"}
                 </p>
               ) : null}
-              {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+              {problem ? <p role="alert" className="text-sm font-bold text-rose-600">{problem}</p> : null}
               {hint ? (
                 <button type="button" onClick={() => speak(line.ja)} className="jp flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-1.5 text-left text-lg text-sky-900 ring-1 ring-sky-200">
                   {ruby(line.ja)} <Volume2 className="size-4 shrink-0" aria-hidden />
@@ -789,6 +813,8 @@ function Ended({
   const ruby = useRuby();
   const right = said.filter((s) => s.ok).length;
   const missed = said.filter((s) => !s.ok);
+  const head = useRef<HTMLHeadingElement>(null);
+  useEffect(() => head.current?.focus({ preventScroll: true }), []);
   return (
     <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4">
       <div className="flex flex-col items-center pt-2 text-center">
@@ -798,7 +824,7 @@ function Ended({
             <CallerMascot who={call.from} action={action} size={140} />
           </div>
         ) : null}
-        <h1 className="mt-1 text-3xl font-black">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
+        <h1 ref={head} tabIndex={-1} className="mt-1 text-3xl font-black outline-none">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}
         </p>

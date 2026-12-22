@@ -2,7 +2,7 @@
 
 import { Flame, Target, Timer, Zap } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { btn, Cucumber, Ring } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
@@ -97,19 +97,30 @@ export function RewardScreens({
     document.body.dataset.talk = "1";
     return () => void delete document.body.dataset.talk;
   }, []);
+  // Each screen's button takes the focus (the one pressed is gone), and says what the screen shows.
+  const go = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
+  useEffect(() => go.current?.focus({ preventScroll: true }), [i]);
+  const gist =
+    screen === "summary"
+      ? `${title} ${[`${reward.xp} XP`, accuracy !== null ? `${accuracy}% right` : "", reward.coins ? `${reward.coins} cucumbers` : ""].filter(Boolean).join(", ")}`
+      : screen === "streak"
+        ? `${reward.streak} day streak!${met ? " Daily goal done!" : ""}`
+        : screen === "goal"
+          ? `Daily goal done! ${reward.today_xp} of ${reward.daily_goal} XP today.`
+          : `Achievement unlocked! ${reward.achievements.map((a) => `${a.title}, level ${a.level}`).join(". ")}`;
   const last = i === screens.length - 1;
   const next = last ? (
     onContinue ? (
-      <button type="button" onClick={onContinue} className={`${btn.cover} w-full sm:w-72`} autoFocus>
+      <button type="button" ref={go} onClick={onContinue} aria-describedby="reward-gist" className={`${btn.cover} w-full sm:w-72`}>
         Continue
       </button>
     ) : (
-      <Link href={exitHref} className={`${btn.cover} w-full sm:w-72`}>
+      <Link ref={go} href={exitHref} aria-describedby="reward-gist" className={`${btn.cover} w-full sm:w-72`}>
         Continue
       </Link>
     )
   ) : (
-    <button type="button" onClick={() => setI(i + 1)} className={`${btn.cover} w-full sm:w-72`} autoFocus>
+    <button type="button" ref={go} onClick={() => setI(i + 1)} aria-describedby="reward-gist" className={`${btn.cover} w-full sm:w-72`}>
       Continue
     </button>
   );
@@ -202,7 +213,10 @@ export function RewardScreens({
         )}
       </div>
       {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#fff] from-80% to-transparent px-4 pt-5 [.notebook_&]:from-[#f4ecdb] pb-[max(1.25rem,env(safe-area-inset-bottom))]">{next}</div>
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#fff] from-80% to-transparent px-4 pt-5 [.notebook_&]:from-[#f4ecdb] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <span id="reward-gist" hidden>{gist}</span>
+        {next}
+      </div>
     </div>
   );
 }

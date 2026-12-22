@@ -204,6 +204,11 @@ export function makeKit(ctx: KitContext) {
     readable = f;
     have = f ? words : null;
   };
+  // The sentence to ask next, when the caller has chosen it (a practice lesson, lib/lesson/practice.ts).
+  let chosen: string | null = null;
+  const focus = (ja: string | null) => {
+    chosen = ja;
+  };
   /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
   const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean, card = false): InSentence | null => {
     const found = ctx.sentences
@@ -212,6 +217,8 @@ export function makeKit(ctx: KitContext) {
         const m = markOf(x.ja, w);
         return m ? [{ s: x, ...m }] : [];
       });
+    const wanted = chosen ? found.find((f) => f.s.ja === chosen) : undefined;
+    if (wanted) return wanted;
     if (found.length) {
       const fewest = Math.min(...found.map((f) => used.get(f.s.ja) ?? 0));
       const least = found.filter((f) => (used.get(f.s.ja) ?? 0) === fewest).sort((p, q) => p.s.ja.length - q.s.ja.length);
@@ -527,8 +534,10 @@ export function makeKit(ctx: KitContext) {
     return { x, s: target.x };
   };
   /** What a sentence means, from the meanings of other readable sentences. */
-  const sentenceMeaning = (s: BuiltSentence): Exercise => {
-    const o = options(s.en, ctx.sentences.map((x) => x.en));
+  const sentenceMeaning = (s: BuiltSentence, near = false): Exercise => {
+    // (`near`: wrong meanings from sentences that share a word with it, so that reading one word is not enough)
+    const close = near ? ctx.sentences.filter((x) => x.ja !== s.ja && x.words.some((c) => s.words.includes(c))).map((x) => x.en) : [];
+    const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : ctx.sentences.map((x) => x.en));
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). */
@@ -544,6 +553,7 @@ export function makeKit(ctx: KitContext) {
   return {
     options,
     only,
+    focus,
     shown,
     inSentence,
     sentenceFor,

@@ -3,6 +3,7 @@ import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import type { BuiltCall, Caller } from "@/lib/syllabus/content";
 import { loadPlaceLesson } from "./places";
+import { allRows } from "./rows";
 import { placeTalks } from "./syllabus";
 
 /** Whether the student has finished a place (its third lesson), which opens the place's phone call. */
@@ -39,7 +40,9 @@ export type CallEntry = { placeId: string; from: Caller; about: string; place: s
 export async function listCalls(s: Session, kind: Talk = "call"): Promise<CallEntry[]> {
   const [talks, { data: runs }, { data: calls }] = await Promise.all([
     placeTalks(s, kind),
-    s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null),
+    allRows<{ place_id: string }>((from, to) =>
+      s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null).order("id").range(from, to),
+    ),
     s.supabase.from(kind === "call" ? "call_runs" : "meet_runs").select("place_id").eq("student_id", s.userId),
   ]);
   const finished = new Set((runs ?? []).map((r) => r.place_id));

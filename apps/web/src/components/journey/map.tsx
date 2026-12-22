@@ -1380,7 +1380,7 @@ export function JourneyMap({
               {stops?.[i]?.lessons.length ? (
                 <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm">
                   {stops[i].lessons.map((x, k) => (
-                    <span key={k} className={`size-2 rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
+                    <span key={k} className={`${stops[i].lessons.length > 5 ? "size-1.5" : "size-2"} rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
                   ))}
                 </span>
               ) : null}
@@ -1691,14 +1691,15 @@ function StartCard({ stop }: { stop: Stop }) {
       className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}` : "Next lesson"}</p>
+        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
         <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
         <span className="mt-1.5 flex gap-1" aria-hidden>
           {stop.lessons.map((l, k) => (
             <span
               key={k}
-              className={`h-1.5 rounded-full transition-all ${
-                l.status === "done" ? "w-6 bg-emerald-500" : k === i ? "w-6 bg-gradient-to-r from-emerald-400 to-emerald-200" : "w-3 bg-stone-300/80"
+              // (a place with practice has up to ten: they share the width)
+              className={`h-1.5 rounded-full transition-all ${stop.lessons.length > 5 ? "max-w-6 min-w-0 flex-1" : l.status === "done" || k === i ? "w-6" : "w-3"} ${
+                l.status === "done" ? "bg-emerald-500" : k === i ? "bg-gradient-to-r from-emerald-400 to-emerald-200" : "bg-stone-300/80"
               }`}
             />
           ))}
@@ -1726,7 +1727,10 @@ function StopDetail({ stop }: { stop?: Stop }) {
               {x.status === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
-              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>{x.title}</p>
+              <p className={`truncate text-sm font-extrabold ${x.href ? "" : "text-stone-400"}`}>
+                {x.title}
+                {x.name ? ` · ${x.name}` : ""}
+              </p>
               <p className="truncate text-xs font-bold text-stone-400">{x.unit}</p>
               <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
                 {[0, 1, 2].map((k) => (

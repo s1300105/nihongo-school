@@ -9,9 +9,7 @@
     "辺": ["area, (around) here", "この辺は寒いですね。", "It's cold around here, isn't it?"],
     "縦": ["length from top to bottom; vertical", "この地図は縦が一メートルです。", "This map is 1 meter tall."],
     "キロメートル": ["kilometer", "村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
-    "メートル": ["meter", "ここから上まで五百メートルです。", "It's 500 meters from here to the top."],
-    "キログラム": ["kilogram", "たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
-    "グラム": ["gram", "このお菓子は五百グラムです。", "These sweets weigh 500 grams."]
+    "メートル": ["meter", "ここから上まで五百メートルです。", "It's 500 meters from here to the top."]
   },
   "grammar": {
     "G71": {
@@ -59,18 +57,12 @@
     ["ここから上まで五百メートルです。", "It's 500 meters from here to the top."],
     ["上は、あと五百メートルです。", "There are only 500 meters left to the top."],
     ["この木は二十メートルぐらいです。", "This tree is about 20 meters tall."],
-    ["たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
-    ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
-    ["私の荷物は何キログラムですか。", "How many kilograms does my luggage weigh?"],
-    ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
-    ["肉を三百グラムください。", "300 grams of meat, please."],
     ["今晩、ここで寝るつもりです。", "We plan to sleep here tonight."],
     ["明日の朝、上の門に行くつもりです。", "Tomorrow morning we plan to go to the gate at the top."],
     ["来年も日本語を勉強するつもりです。", "I plan to study Japanese next year too."],
     ["てんぐさんは明日、テストをするつもりです。", "Tengu plans to give a test tomorrow."],
     ["上は寒いでしょう。", "It's probably cold at the top."],
-    ["明日は風が強いでしょう。", "It will probably be windy tomorrow."],
-    ["魚を五百グラム買いました。", "I bought 500 grams of fish."]
+    ["明日は風が強いでしょう。", "It will probably be windy tomorrow."]
   ],
   "dialogue": [
     ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],

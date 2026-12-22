@@ -7,7 +7,10 @@
     "浴びる": ["to take (a shower)", "毎朝シャワーを浴びます。", "I take a shower every morning."],
     "ホテル": ["hotel", "ホテルは温泉の隣です。", "The hotel is next to the hot spring."],
     "部屋": ["room", "私の部屋はどこですか。", "Where is my room?"],
-    "せっけん": ["soap", "せっけんはシャワーの横にあります。", "The soap is beside the shower."]
+    "せっけん": ["soap", "せっけんはシャワーの横にあります。", "The soap is beside the shower."],
+    "スリッパ": ["slippers", "スリッパを履いてください。", "Please put on slippers."],
+    "戸": ["sliding door; door (Japanese style)", "戸はどこですか。", "Where is the door?"],
+    "玄関": ["entrance hall (where you take off your shoes)", "玄関で靴を脱ぎます。", "We take off our shoes in the entrance hall."]
   },
   "grammar": {
     "G54": {
@@ -56,7 +59,10 @@
     ["かばんをここに置いてもいいですか。", "May I put my bag here?"],
     ["はい、そこに置いてもいいですよ。", "Yes, you may put it there."],
     ["かっぱさんも温泉に入ってもいいですか。", "May Kappa go into the hot spring too?"],
-    ["はい、かっぱさんも入ってもいいですよ。", "Yes, Kappa may go in too."]
+    ["はい、かっぱさんも入ってもいいですよ。", "Yes, Kappa may go in too."],
+    ["この戸を開けてもいいですか。", "May I open this sliding door?"],
+    ["かっぱさんのスリッパはどれですか。", "Which slippers are Kappa's?"],
+    ["たぬきさんは玄関にいます。", "Tanuki is in the entrance hall."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。温泉ですか。", "Welcome. Are you here for the hot spring?"],

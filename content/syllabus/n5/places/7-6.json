@@ -10,14 +10,9 @@
     "あちら": ["that way over there (polite)", "エレベーターはあちらです。", "The elevator is over there."],
     "どちら": ["which way; where (polite); which of two", "お手洗いはどちらですか。", "Which way is the restroom?"],
     "どうぞ": ["please (go ahead); here you are", "こちらへどうぞ。", "This way, please."],
-    "鍵": ["key; lock", "鍵をなくしました。", "I lost the key."],
     "〜階": ["… floor (of a building)", "お部屋は三階です。", "Your room is on the 3rd floor."],
     "廊下": ["hallway, corridor", "廊下は長いですね。", "The hallway is long, isn't it?"],
-    "玄関": ["entrance hall (where you take off your shoes)", "玄関で靴を脱ぎます。", "We take off our shoes in the entrance hall."],
-    "エレベーター": ["elevator, lift", "エレベーターはありますか。", "Is there an elevator?"],
-    "アパート": ["apartment, flat", "友達はアパートに住んでいます。", "My friend lives in an apartment."],
-    "庭": ["garden", "ホテルの庭はきれいです。", "The hotel's garden is beautiful."],
-    "門": ["gate", "ホテルの門は大きいです。", "The hotel's gate is big."]
+    "エレベーター": ["elevator, lift", "エレベーターはありますか。", "Is there an elevator?"]
   },
   "grammar": {
     "G58": {
@@ -55,14 +50,9 @@
     ["階段とエレベーターと、どちらがいいですか。", "Which is better, the stairs or the elevator?"],
     ["どうぞ、入ってください。", "Please, come in."],
     ["お部屋の鍵です。どうぞ。", "Here's your room key. Here you are."],
-    ["部屋の鍵を閉めました。", "I locked the room."],
     ["何階ですか。", "Which floor is it?"],
     ["廊下で走ってはいけません。", "You must not run in the hallway."],
     ["廊下の右に階段があります。", "There are stairs on the right of the hallway."],
-    ["たぬきさんは玄関にいます。", "Tanuki is in the entrance hall."],
-    ["私のアパートは駅の近くです。", "My apartment is near the station."],
-    ["庭に出てもいいですか。", "May I go out into the garden?"],
-    ["門は午後十一時に閉まります。", "The gate closes at 11:00 p.m."],
     ["お風呂はこちらですか。", "Is the bath this way?"],
     ["台所はこちらじゃないです。", "The kitchen isn't this way."],
     ["そちらに鍵がありますか。", "Is the key there, by you?"],
@@ -77,8 +67,7 @@
     ["七時に朝ご飯を食べる。", "I'll eat breakfast at 7:00.", ["七時に朝ご飯を食べます。"]],
     ["八時にホテルを出る。", "I'll leave the hotel at 8:00.", ["八時にホテルを出ます。"]],
     ["私たちが使う部屋は三階です。", "The room we're using is on the 3rd floor."],
-    ["荷物を置く部屋はどこですか。", "Where is the room for leaving luggage?"],
-    ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station."]
+    ["荷物を置く部屋はどこですか。", "Where is the room for leaving luggage?"]
   ],
   "dialogue": [
     ["you", "すみません、荷物はどこですか。", "Excuse me, where is our luggage?"],

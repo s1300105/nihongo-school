@@ -9,7 +9,9 @@
     "大きい": ["big", "あのりんごは大きいです。", "That apple over there is big."],
     "小さい": ["small", "このみかんは小さいです。", "This mandarin orange is small."],
     "大きな": ["big (+ noun)", "大きなりんごです。", "It's a big apple."],
-    "小さな": ["small (+ noun)", "小さな店です。", "It's a small shop."]
+    "小さな": ["small (+ noun)", "小さな店です。", "It's a small shop."],
+    "牛肉": ["beef", "牛肉は高いです。", "Beef is expensive."],
+    "豚肉": ["pork", "豚肉をください。", "Pork, please."]
   },
   "grammar": {
     "G08": {
@@ -58,7 +60,11 @@
     ["大きなみかんを三つください。", "Three big mandarin oranges, please."],
     ["小さなみかんは安いです。", "Small mandarin oranges are cheap."],
     ["この小さな店はたぬきさんの店です。", "This small shop is Tanuki's shop."],
-    ["たぬきさんの店はどの店ですか。", "Which shop is Tanuki's?"]
+    ["たぬきさんの店はどの店ですか。", "Which shop is Tanuki's?"],
+    ["牛肉は高いです。", "Beef is expensive."],
+    ["この牛肉はいくらですか。", "How much is this beef?"],
+    ["豚肉は安いです。", "Pork is cheap."],
+    ["豚肉は高いですか。", "Is pork expensive?"]
   ],
   "dialogue": [
     ["you", "すみません、このりんごはいくらですか。", "Excuse me, how much is this apple?"],

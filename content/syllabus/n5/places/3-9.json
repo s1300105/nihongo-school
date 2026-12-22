@@ -11,11 +11,7 @@
     "横": ["beside, at the side of", "かっぱさんはたぬきさんの横にいます。", "Kappa is beside Tanuki."],
     "近く": ["near, nearby", "駅の近くに店があります。", "There is a shop near the station."],
     "そば": ["by, close to", "電車のそばにたぬきさんがいます。", "Tanuki is by the train."],
-    "なくす": ["to lose (something)", "財布をなくしました。", "I lost my wallet."],
-    "北": ["north", "交番は駅の北にあります。", "The police box is north of the station."],
-    "南": ["south", "店は駅の南にあります。", "The shop is south of the station."],
-    "東": ["east", "橋は村の東にあります。", "The bridge is east of the village."],
-    "西": ["west", "町の西に駅があります。", "There is a station to the west of the town."]
+    "なくす": ["to lose (something)", "財布をなくしました。", "I lost my wallet."]
   },
   "grammar": {
     "G28": {
@@ -74,11 +70,7 @@
     ["電車のそばに自転車があります。", "There's a bicycle by the train."],
     ["かっぱさんは財布をなくしました。", "Kappa lost his wallet."],
     ["切符をなくしましたか。", "Did you lose your ticket?"],
-    ["町は北ですか、南ですか。", "Is the town to the north or to the south?"],
     ["村の南に駅があります。", "There's a station to the south of the village."],
-    ["駅は東ですか、西ですか。", "Is the station to the east or to the west?"],
-    ["東の橋を渡ります。", "We cross the east bridge."],
-    ["西の道を歩きます。", "We walk along the west road."],
     ["神社は町の北にあります。", "The shrine is in the north of the town."]
   ],
   "dialogue": [

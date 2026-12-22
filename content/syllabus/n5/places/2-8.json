@@ -11,8 +11,6 @@
     "フォーク": ["fork", "フォークはどこですか。", "Where is the fork?"],
     "コップ": ["glass (for drinking)", "コップを二つください。", "Two glasses, please."],
     "お皿": ["plate", "お皿を三枚ください。", "Three plates, please."],
-    "ちゃわん": ["rice bowl", "このちゃわんは高いです。", "This rice bowl is expensive."],
-    "カップ": ["cup", "カップは小さいです。", "The cup is small."],
     "ナイフ": ["knife", "ナイフをください。", "A knife, please."],
     "箱": ["box", "箱は大きいです。", "The box is big."]
   },

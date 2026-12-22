@@ -9,7 +9,9 @@
     "甘い": ["sweet", "このコーヒーは甘いです。", "This coffee is sweet."],
     "おいしい": ["delicious", "このお茶はおいしいです。", "This green tea is delicious."],
     "飴": ["candy", "飴を二つください。", "Two candies, please."],
-    "砂糖": ["sugar", "砂糖をください。", "Sugar, please."]
+    "砂糖": ["sugar", "砂糖をください。", "Sugar, please."],
+    "ちゃわん": ["rice bowl", "このちゃわんは高いです。", "This rice bowl is expensive."],
+    "カップ": ["cup", "カップは小さいです。", "The cup is small."]
   },
   "grammar": {
     "G26": {
@@ -55,7 +57,9 @@
     ["飴は一つ十円です。", "Candies are 10 yen each."],
     ["砂糖はどれですか。", "Which one is the sugar?"],
     ["この砂糖はいくらですか。", "How much is this sugar?"],
-    ["たぬきさんのお菓子はおいしいです。", "Tanuki's sweets are delicious."]
+    ["たぬきさんのお菓子はおいしいです。", "Tanuki's sweets are delicious."],
+    ["このちゃわんはいくらですか。", "How much is this rice bowl?"],
+    ["このカップは小さいです。", "This cup is small."]
   ],
   "dialogue": [
     ["you", "すみません、お茶はいくらですか。", "Excuse me, how much is the green tea?"],

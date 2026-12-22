@@ -11,7 +11,8 @@
     "花": ["flower", "花が好きです。", "I like flowers."],
     "夏休み": ["summer holidays, summer vacation", "今、夏休みです。", "It's the summer holidays now."],
     "さ来年": ["the year after next", "友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next."],
-    "おととし": ["the year before last", "おととしの夏は暑かったです。", "The summer before last was hot."]
+    "おととし": ["the year before last", "おととしの夏は暑かったです。", "The summer before last was hot."],
+    "細い": ["thin, slender (a pen, a stick)", "この箸は細いです。", "These chopsticks are thin."]
   },
   "grammar": {
     "G33": {
@@ -65,7 +66,10 @@
     ["いいえ、涼しかったです。", "No, it was cool."],
     ["祭りのお菓子はおいしかったです。", "The festival sweets were delicious."],
     ["暖かい春に、花が咲きます。", "Flowers bloom in the warm spring."],
-    ["さ来年も祭りに行きますか。", "Will you go to the festival again the year after next?"]
+    ["さ来年も祭りに行きますか。", "Will you go to the festival again the year after next?"],
+    ["この箸は細いです。", "These chopsticks are thin."],
+    ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
+    ["細い道を歩きました。", "I walked along a narrow road."]
   ],
   "dialogue": [
     ["chochin", "春と夏と秋と冬です。どれが好きですか。", "Spring, summer, autumn and winter. Which one do you like?"],

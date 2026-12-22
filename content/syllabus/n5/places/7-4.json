@@ -7,7 +7,10 @@
     "大丈夫": ["all right, OK", "大丈夫ですか。", "Are you all right?"],
     "疲れる": ["to get tired", "疲れました。", "I'm tired."],
     "困る": ["to be in trouble, to not know what to do", "困りましたね。", "That's a problem, isn't it?"],
-    "死ぬ": ["to die", "魚が死にました。", "The fish died."]
+    "死ぬ": ["to die", "魚が死にました。", "The fish died."],
+    "花瓶": ["vase", "花瓶に花があります。", "There are flowers in the vase."],
+    "庭": ["garden", "ホテルの庭はきれいです。", "The hotel's garden is beautiful."],
+    "門": ["gate", "ホテルの門は大きいです。", "The hotel's gate is big."]
   },
   "grammar": {
     "G56": {
@@ -59,7 +62,10 @@
     ["ここでたばこを吸わないでください。", "Please don't smoke here."],
     ["写真を撮らないでください。", "Please don't take photos."],
     ["この薬はご飯の前に飲まないでください。", "Please don't take this medicine before meals."],
-    ["かばんをここに置かないでください。", "Please don't put your bag here."]
+    ["かばんをここに置かないでください。", "Please don't put your bag here."],
+    ["この花瓶は古いです。", "This vase is old."],
+    ["庭に出てもいいですか。", "May I go out into the garden?"],
+    ["この門は古いですね。", "This gate is old, isn't it?"]
   ],
   "dialogue": [
     ["tanuki", "お友達は大丈夫ですか。", "Is your friend all right?"],

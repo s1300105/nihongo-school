@@ -5,7 +5,10 @@ const { chromium } = require("playwright-core"),
   const base = path.resolve(__dirname, "../../apps/web/src");
   const summerScan = process.argv[2] === "--n4-scan";
   const scan = summerScan || process.argv[2] === "--n5-scan";
+  const walk = process.argv.includes("--walk");
   const inspect = process.argv.includes("--markers");
+  if (walk && (!scan || inspect))
+    throw Error("--walk requires a scan without --markers");
   const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
     ? [process.argv[3], null, process.argv[4]]
@@ -17,10 +20,13 @@ const { chromium } = require("playwright-core"),
       out.startsWith("--") ||
       process.argv
         .slice(5)
-        .some((flag) => !["--vulkan", "--mobile", "--markers"].includes(flag)))
+        .some(
+          (flag) =>
+            !["--vulkan", "--mobile", "--markers", "--walk"].includes(flag),
+        ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers] [--walk]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -34,6 +40,7 @@ const { chromium } = require("playwright-core"),
   // Load a fresh page for both runs, even when the asset folders match.
   const harbor = process.argv.includes("--harbor");
   const reuse = process.argv.includes("--reuse");
+  const walkFile = JSON.stringify(path.resolve(__dirname, "walk-probe.js"));
   const probe = JSON.stringify(path.resolve(__dirname, "visibility.js"));
   const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
   const code = (
@@ -56,9 +63,15 @@ const { chromium } = require("playwright-core"),
             b.onLoad({ filter: /journey\/map\.tsx$/ }, (a) => ({
               loader: "tsx",
               contents:
-                `import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
+                `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
                 fs
                   .readFileSync(a.path, "utf8")
+                  .replace(
+                    "const draw = () => {",
+                    walk
+                      ? "let skipDraw=false;const draw = () => {if(skipDraw)return;"
+                      : "const draw = () => {",
+                  )
                   // The map normally stays on the ninth stop after completion.
                   // Use the tenth sample to inspect the end of the jetty.
                   .replace(
@@ -100,6 +113,17 @@ const { chromium } = require("playwright-core"),
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
  if(${inspect})window.mask=visibility(renderer,scene,camera,kappa);}
+ if(${walk}&&window.tick===46)window.walk=walkProbe({
+ region,road,length,speed:ARRIVE_SPEED,
+ start(from,to){u=from;target=to;speed=ARRIVE_SPEED;focus.copy(road.getPointAt(u));camera.position.copy(focus).add(new THREE.Vector3(0,19*distance,24*distance))},
+ step(){skipDraw=true;frame(++window.tick*50);cancelAnimationFrame(raf)},
+ load:()=>world.want([focus],REACH_MAP),position:()=>u,
+ capture(){
+ skipDraw=false;draw();
+ const image=gl.canvas.toDataURL("image/jpeg",0.91);
+ const {calls,triangles}=renderer.info.render;
+ return {image,calls,triangles,...visibility(renderer,scene,camera,kappa)}
+ }});
  if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
                   ),
             }));
@@ -119,7 +143,7 @@ const { chromium } = require("playwright-core"),
             );
             b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
               contents:
-                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as Users,f as Volume2,f as speak,f as stopSpeaking,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as Furigana,f as Users,f as Volume2,f as speak,f as stopSpeaking,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
             }));
             b.onResolve({ filter: /^@\/lib/ }, (a) => ({
               path: base + a.path.slice(1) + ".ts",
@@ -188,7 +212,7 @@ const { chromium } = require("playwright-core"),
       "dream",
     ];
     for (const d of scan
-      ? Array.from({ length: 9 }, (_, i) => i)
+      ? Array.from({ length: walk ? 1 : 9 }, (_, i) => i)
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
@@ -230,6 +254,26 @@ const { chromium } = require("playwright-core"),
           await page.waitForFunction(() => window.finished, null, {
             timeout: 30000,
           });
+          if (walk) {
+            while (true) {
+              const sample = await page.evaluate(() => window.walk());
+              if (!sample) break;
+              const { image, ...row } = sample;
+              if (!image.startsWith("data:image/jpeg,") || image.length < 4096)
+                throw Error("Empty walk frame " + t);
+              const file = t + "-" + row.leg + "-" + row.index + ".jpg";
+              fs.writeFileSync(
+                path.join(out, phase, file),
+                Buffer.from(image.split(",")[1], "base64"),
+              );
+              fs.appendFileSync(
+                path.join(out, phase + ".log"),
+                JSON.stringify({ town: t, file, ...row }) + "\n",
+              );
+            }
+            console.log(t, "complete");
+            continue;
+          }
           const shot = Buffer.from(
             (await page.evaluate(() => window.shot)).split(",")[1],
             "base64",

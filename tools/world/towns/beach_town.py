@@ -118,7 +118,7 @@ def shell(x, z, s):
 def dress_beach_town():
     for x,z in [(-32,-4), (29,-3)]:
         teahouse(x,z)
-        canopy(x-5,z+1)
+        canopy(x-5,z+1, r=1.15, h=1.85)
         bench(x-5,z+2)
         ice_flag(x+3.55,z+2)
     for x,z in [(-47,-7),(-41,-8),(-26,0),(-2,-7),(12,-8),(35,-6),(45,-8),(48,2)]:
@@ -166,7 +166,7 @@ def dress_beach_town():
     for x in range(-23,-8,3):
         for z in range(0,17,3):
             if free(x,z,0.86,1.65):
-                pine(x,z,random.uniform(1.15,1.95))
+                pine(x,z,random.uniform(1.15,1.95) * (0.58 if z >= 12 else 1))
                 OCC.append((x,z,1.35))
     rim_woods([pine,cedar],step=3.85)
     for i in range(330):

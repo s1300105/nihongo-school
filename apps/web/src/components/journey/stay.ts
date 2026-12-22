@@ -18,6 +18,14 @@ export function keepRenderer(renderer: THREE.WebGLRenderer, free: () => void) {
   kept = { renderer, free, timer };
 }
 
+/** Lets go of a renderer whose graphics card was taken back: what it drew is gone from there already. */
+export function dropRenderer(renderer: THREE.WebGLRenderer, free: () => void) {
+  renderer.domElement.remove();
+  renderer.forceContextLoss(); // (first: the card, if it is back, does not know what it is told to let go of)
+  free();
+  renderer.dispose();
+}
+
 function drop() {
   if (!kept) return;
   clearTimeout(kept.timer);

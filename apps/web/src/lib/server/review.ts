@@ -1,7 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import type { ScriptGateData } from "@/components/play/script";
-import type { Memory } from "@/lib/memory";
+import type { Held } from "@/lib/memory";
 import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickRank, pickReview, reviewables } from "@/lib/lesson/review";
@@ -36,7 +36,7 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 export async function loadMemoryState(s: Session) {
   const [{ data: seen }, { data: rows }, gates] = await Promise.all([
     allRows((from, to) => s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
-    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, fsrs, due_at, stability, reps, lapses, last_grade, last_review_at").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, lapses, last_grade").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
     Promise.all(GATE_RANKS.map(async (r) => ({ rank: r, state: await gateState(s, r) }))),
   ]);
   const byRank = new Map<string, Set<string>>();
@@ -51,7 +51,7 @@ export async function loadMemoryState(s: Session) {
   if (!rank) return null;
   const met = byRank.get(rank)!;
   const places: PlaceData[] = [...(await rankContent(s, rank))];
-  const memory = new Map(((rows ?? []) as (Memory & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
+  const memory = new Map(((rows ?? []) as (Held & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
 }

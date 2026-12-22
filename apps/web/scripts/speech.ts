@@ -14,6 +14,9 @@
  * loudness); it is stored under the default voice's name, so the player finds it as before. Needs ffmpeg.
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --letters   # make every letter again (after a change here)
  *
+ * Every recording is evened out to the same loudness (lib/speech-level.ts), so ffmpeg is needed for all of them;
+ * scripts/speech-levels.ts measures the ones in the bucket.
+ *
  * The kappa's lines (voice aoi) are read at rate -10%, as in its videos (docs/キャラクター素材の受け渡し.md).
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --kappa     # make every kappa line again
  *
@@ -33,6 +36,7 @@
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
+import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
 import { LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 import { spawnSync } from "node:child_process";
@@ -75,6 +79,14 @@ function polish(mp3: Buffer): Buffer {
   return r.stdout;
 }
 
+/** As loud as the other recordings (lib/speech-level.ts): the voices differ by up to 5 dB as they come. */
+function level(mp3: Buffer): Buffer {
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-i", "pipe:0", "-ar", String(RATE), "-ac", "1", "-f", "s16le", "pipe:1"], { input: mp3, maxBuffer: 1 << 26 });
+  if (r.status !== 0 || !r.stdout?.length) throw new Error(`ffmpeg: ${r.stderr?.toString().slice(0, 300) ?? r.error}`);
+  const pcm = new Int16Array(new Uint8Array(r.stdout).buffer, 0, r.stdout.length >> 1);
+  return Buffer.from(shiftGain(mp3, stepsFor(measure(pcm))));
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 type Fix = { say?: string; ssml?: string; file?: string; note?: string };
 const fixFile = join(ROOT, "content/syllabus", RANK, "speech-fixes.json");
@@ -110,7 +122,7 @@ async function synthesize(l: SpeechLine): Promise<Buffer> {
     });
     if (r.ok) {
       const mp3 = Buffer.from(await r.arrayBuffer());
-      return isLetter(l) ? polish(mp3) : mp3;
+      return level(isLetter(l) ? polish(mp3) : mp3);
     }
     // The free tier allows 20 requests a minute: wait and try again when it says so.
     if (r.status === 429 && attempt < 8) {

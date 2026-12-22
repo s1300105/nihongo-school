@@ -1,25 +1,5 @@
 {
   "_doc": "漢字の語の読みの種類と、読みの問題で誤答にする同じ漢字の別の読み（apps/web/src/lib/lesson/kit.ts の readingOf）。形は docs/依頼/content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md",
-  "一人": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "いちにん",
-        "kind": "on",
-        "from": "一日:いちにち"
-      }
-    ]
-  },
-  "二人": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "ににん",
-        "kind": "on",
-        "from": "〜人:にん"
-      }
-    ]
-  },
   "二日": {
     "kind": "kun",
     "traps": [
@@ -90,68 +70,8 @@
       }
     ]
   },
-  "二十日": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "にじゅうにち",
-        "kind": "on",
-        "from": "毎日"
-      }
-    ]
-  },
-  "今朝": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "いまあさ",
-        "kind": "kun",
-        "from": "今"
-      }
-    ]
-  },
-  "大人": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "おおひと",
-        "kind": "kun",
-        "from": "人"
-      }
-    ]
-  },
-  "今年": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "いまとし",
-        "kind": "kun",
-        "from": "今"
-      }
-    ]
-  },
-  "時計": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "じけい",
-        "kind": "on",
-        "from": "〜時"
-      }
-    ]
-  },
-  "上手": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "うえて",
-        "kind": "kun",
-        "from": "上"
-      }
-    ]
-  },
   "月曜日": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "つきようび",
@@ -161,7 +81,7 @@
     ]
   },
   "水曜日": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "みずようび",
@@ -171,7 +91,7 @@
     ]
   },
   "木曜日": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "きようび",
@@ -181,7 +101,7 @@
     ]
   },
   "金曜日": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "かねようび",
@@ -386,11 +306,11 @@
     ]
   },
   "誕生日": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "たんせいび",
-        "kind": "on",
+        "kind": "mixed",
         "from": "学生"
       }
     ]
@@ -445,16 +365,6 @@
       }
     ]
   },
-  "前": {
-    "kind": "kun",
-    "traps": [
-      {
-        "reading": "ぜん",
-        "kind": "on",
-        "from": "午前"
-      }
-    ]
-  },
   "午前": {
     "kind": "on",
     "traps": [
@@ -476,11 +386,11 @@
     ]
   },
   "荷物": {
-    "kind": "on",
+    "kind": "mixed",
     "traps": [
       {
         "reading": "にぶつ",
-        "kind": "on",
+        "kind": "mixed",
         "from": "動物"
       }
     ]
@@ -502,16 +412,6 @@
         "reading": "たべどう",
         "kind": "mixed",
         "from": "食べる"
-      }
-    ]
-  },
-  "店": {
-    "kind": "kun",
-    "traps": [
-      {
-        "reading": "てん",
-        "kind": "on",
-        "from": "店員"
       }
     ]
   },
@@ -545,16 +445,6 @@
       }
     ]
   },
-  "時々": {
-    "kind": "kun",
-    "traps": [
-      {
-        "reading": "じじ",
-        "kind": "on",
-        "from": "〜時"
-      }
-    ]
-  },
   "半分": {
     "kind": "on",
     "traps": [
@@ -582,16 +472,6 @@
         "reading": "たふん",
         "kind": "on",
         "from": "〜分"
-      }
-    ]
-  },
-  "図書館": {
-    "kind": "on",
-    "traps": [
-      {
-        "reading": "ずしょかん",
-        "kind": "on",
-        "from": "地図"
       }
     ]
   },
@@ -655,36 +535,6 @@
       }
     ]
   },
-  "お兄さん": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "おあにさん",
-        "kind": "kun",
-        "from": "兄"
-      }
-    ]
-  },
-  "お姉さん": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "おあねさん",
-        "kind": "kun",
-        "from": "姉"
-      }
-    ]
-  },
-  "人": {
-    "kind": "kun",
-    "traps": [
-      {
-        "reading": "じん",
-        "kind": "on",
-        "from": "外国人"
-      }
-    ]
-  },
   "お金": {
     "kind": "kun",
     "traps": [
@@ -692,6 +542,16 @@
         "reading": "おきん",
         "kind": "on",
         "from": "金曜日"
+      }
+    ]
+  },
+  "大使館": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "だいしかん",
+        "kind": "on",
+        "from": "大学"
       }
     ]
   }

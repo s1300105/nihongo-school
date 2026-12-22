@@ -65,7 +65,7 @@
     "traps": [
       {
         "reading": "そらき",
-        "kind": "kun",
+        "kind": "mixed",
         "from": "空"
       }
     ]
@@ -157,16 +157,6 @@
         "reading": "はつおと",
         "kind": "mixed",
         "from": "音"
-      }
-    ]
-  },
-  "景色": {
-    "kind": "special",
-    "traps": [
-      {
-        "reading": "けいいろ",
-        "kind": "mixed",
-        "from": "色"
       }
     ]
   },
@@ -517,6 +507,16 @@
         "reading": "こうそと",
         "kind": "mixed",
         "from": "外"
+      }
+    ]
+  },
+  "地理": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "じり",
+        "kind": "on",
+        "from": "地震"
       }
     ]
   }

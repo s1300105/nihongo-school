@@ -110,6 +110,10 @@ export function wordForms(e: Pick<GlossEntry, "label" | "pos" | "group"> & { rea
 
 // A verb's group when no one wrote it down: ending in いる or える (by reading) is usually a る-verb.
 const U_VERBS_IN_ERU_IRU = new Set(["帰る", "入る", "知る", "走る", "切る", "要る", "減る", "照る", "散る", "握る", "参る", "滑る", "限る", "喋る", "蹴る", "茂る", "湿る", "焦る", "混じる", "嘲る", "覆る", "遮る", "翻る", "罵る", "練る", "捻る"]);
+/** A verb's group, written down or guessed; none for other words. */
+export function verbGroup(e: Pick<GlossEntry, "label" | "pos" | "group"> & { reading?: string }): "ru" | "u" | undefined {
+  return e.group ?? ((e.pos ?? "").toLowerCase().startsWith("verb") ? guessGroup(e.label, e.reading) : undefined);
+}
 const E_I_ROW = /[いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ]$/;
 function guessGroup(w: string, reading?: string): "ru" | "u" {
   if (!w.endsWith("る") || U_VERBS_IN_ERU_IRU.has(w)) return "u";

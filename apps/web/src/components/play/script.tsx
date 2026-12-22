@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo } from "react";
+import { RubyText } from "@/components/furigana";
+import { alignRuby, type RubyPiece, rubyOf, rubySlice } from "@/lib/furigana";
 import { gateLoose, gateText, type ScriptGate } from "@/lib/lesson/script";
 
 /** A script gate as the server sends it (plain arrays). */
@@ -46,7 +48,41 @@ export function useShowMixed() {
   );
 }
 
+/** What is known about a text shown with furigana: the text `before` and `after` it (一日 after 六月 is ついたち), and
+ * how some words are read when they stand alone (`readings`: 開く → ひらく, not あく). */
+export type RubyHints = { before?: string; after?: string; readings?: Record<string, string> };
+
+/** A text as the learner can read it, in pieces: each kanji it still has with its reading. */
+export function useRubyPieces() {
+  const show = useShow();
+  return useCallback(
+    (text: string, { before = "", after = "", readings }: RubyHints = {}): readonly RubyPiece[] => {
+      const shown = show(text);
+      if (shown !== text) return rubyOf(shown);
+      const word = readings && Object.keys(readings).find((w) => text === w || text.startsWith(`${w} — `));
+      if (word) return [...alignRuby(word, readings[word]), ...rubyOf(text.slice(word.length))];
+      return before || after ? rubySlice(before + text + after, before.length, before.length + text.length) : rubyOf(text);
+    },
+    [show],
+  );
+}
+
+/** A function that turns a Japanese text into what the learner can read, with furigana on its kanji. */
+export function useRuby() {
+  const pieces = useRubyPieces();
+  return useCallback((text: string, hints?: RubyHints) => <RubyText pieces={pieces(text, hints)} />, [pieces]);
+}
+
+/** The same, for text that mixes Japanese with English. */
+export function useRubyMixed() {
+  const mixed = useShowMixed();
+  return useCallback((text: string) => <RubyText pieces={rubyOf(mixed(text))} />, [mixed]);
+}
+
 /** The same, as an element. */
-export function Shown({ text }: { text: string }) {
-  return <>{useShowMixed()(text)}</>;
+export function Shown({ text, readings }: { text: string; readings?: Record<string, string> }) {
+  const mixed = useShowMixed();
+  const pieces = useRubyPieces();
+  const shown = mixed(text);
+  return <RubyText pieces={shown === text ? pieces(text, { readings }) : rubyOf(shown)} />;
 }

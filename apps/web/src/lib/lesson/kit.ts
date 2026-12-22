@@ -211,14 +211,17 @@ export function makeKit(ctx: KitContext) {
   };
   /** A sentence with the word, the word as it stands there (`mark`) and where. `ok` narrows the sentences. */
   const inSentence = (w: BuiltWord, ok?: (s: BuiltSentence) => boolean, card = false): InSentence | null => {
-    const found = ctx.sentences
+    const all = ctx.sentences
       .filter((x) => x.words.includes(w.code) && (!ok || ok(x)) && (!readable || readable(x)))
       .flatMap((x) => {
         const m = markOf(x.ja, w);
         return m ? [{ s: x, ...m }] : [];
       });
-    const wanted = chosen ? found.find((f) => f.s.ja === chosen) : undefined;
+    const wanted = chosen ? all.find((f) => f.s.ja === chosen) : undefined;
     if (wanted) return wanted;
+    // (not the sentence just on the screen, while there is another: a gap in it would only be copied; review-38)
+    const others = all.filter((f) => f.s.ja !== recent.at(-1));
+    const found = others.length ? others : all;
     if (found.length) {
       const fewest = Math.min(...found.map((f) => used.get(f.s.ja) ?? 0));
       const least = found.filter((f) => (used.get(f.s.ja) ?? 0) === fewest).sort((p, q) => p.s.ja.length - q.s.ja.length);
@@ -555,6 +558,7 @@ export function makeKit(ctx: KitContext) {
     only,
     focus,
     shown,
+    copied: (x: Exercise) => x.kind === "fill" && x.say === recent.at(-1), // a gap in the sentence just on the screen, whole
     inSentence,
     sentenceFor,
     meaningOf,

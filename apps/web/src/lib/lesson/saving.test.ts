@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "./build";
-import { onceSaver, tally } from "./saving";
+import { onceSaver, playKey, tally } from "./saving";
 
 const listen: Exercise = { kind: "listen", say: "a", options: ["a", "b"], answer: 0, meaning: "" };
 
@@ -49,5 +49,14 @@ describe("what is counted", () => {
       [1, true],
     ]);
     expect(tally(xs, first, new Set([2]))).toEqual({ correct: 2, total: 2, firsts: [true, true, null] });
+  });
+});
+
+describe("the key of one time something is played", () => {
+  it("is a uuid, new each time, and stays the same for every try to save", () => {
+    expect(playKey()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    const saver = onceSaver<{ error?: string }>((out) => "error" in out);
+    expect(saver.key).toBe(saver.key);
+    expect(onceSaver(() => false).key).not.toBe(saver.key);
   });
 });

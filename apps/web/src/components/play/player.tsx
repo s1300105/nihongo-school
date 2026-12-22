@@ -68,7 +68,7 @@ export function Player(props: PlayerProps) {
 type PlayerProps = {
   exercises: Exercise[];
   // `given`: what was answered first to each exercise (the tengu's gate scores it on the server)
-  finish: (correct: number, total: number, firsts: (boolean | null)[], given: (number | string[] | null)[]) => Promise<Reward | { error: string }>;
+  finish: (key: string, correct: number, total: number, firsts: (boolean | null)[], given: (number | string[] | null)[]) => Promise<Reward | { error: string }>;
   exitHref: string;
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
@@ -179,7 +179,7 @@ function Play({
       setSeconds(Math.round((Date.now() - started.current) / 1000));
       const { correct, total, firsts } = tally(exercises, first, skippedNow);
       try {
-        const out = await finish(correct, total, firsts, exercises.map((_, i) => (skippedNow.has(i) ? null : (given.current.get(i) ?? null))));
+        const out = await finish(saver.key, correct, total, firsts, exercises.map((_, i) => (skippedNow.has(i) ? null : (given.current.get(i) ?? null))));
         if ("error" in out) setError(out.error);
         else setReward(out);
         return out;
@@ -191,7 +191,7 @@ function Play({
         setSaving(false);
       }
     },
-    [exercises, finish, first],
+    [exercises, finish, first, saver],
   );
 
   // The lesson moves on at once, even while Japanese is being read aloud: the reading stops there.

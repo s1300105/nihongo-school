@@ -239,6 +239,16 @@ function saveQuality(q: Quality) {
   }
 }
 
+/**
+ * Whether the browser says it draws 3D with the processor, having no graphics card to use: it goes straight to low, as
+ * even its first, small frames would each hold up a press by a second or more. (Not every browser says.)
+ */
+export function drawsOnProcessor(renderer: THREE.WebGLRenderer) {
+  const gl = renderer.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
+
 /** How many frames `startUp` looks at, and what makes each too slow (seconds). */
 const LOOK_AT = 4;
 const TOO_SLOW = 0.1;

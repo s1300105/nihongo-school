@@ -286,6 +286,12 @@ export function Glossed({ text, className = "", mark, asked = false, reading }: 
   );
 }
 
+/** What a picture shows, in English, for a question asked by it (a screen reader's only way to know it). */
+export function usePictureAlt(src: string | undefined): string {
+  const g = useContext(Glossary);
+  return (src && g?.entries.find((e) => e.picture === src)?.meaning) || "";
+}
+
 /** Everywhere a word's characters are in a text. */
 function placesOf(text: string, word: string): [number, number][] {
   const out: [number, number][] = [];

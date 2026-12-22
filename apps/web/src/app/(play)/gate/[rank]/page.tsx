@@ -53,7 +53,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     return (
       <TenguScene background={background} lines={r.passed ? lines.pass : lines.fail} action={r.passed ? "mie" : "shake"}>
         <div className="rounded-3xl bg-white/90 p-4 text-left shadow-sm ring-1 ring-stone-900/[0.06]">
-          <p className="text-center text-2xl font-black">{r.passed ? `You passed ${name.replace(/^The /, "the ")}!` : "Not this time"}</p>
+          <h1 className="text-center text-2xl font-black">{r.passed ? `You passed ${name.replace(/^The /, "the ")}!` : "Not this time"}</h1>
           <p className="text-center font-bold text-stone-500">
             {r.words + r.grammar + r.reading} of {GATE_TOTAL} right · {GATE_PASS} to pass
           </p>

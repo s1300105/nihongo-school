@@ -46,6 +46,15 @@ describe("hear", () => {
     }
   });
 
+  it("offers other sentences with the word when too few words can stand in", () => {
+    const more = ["私の誕生日は六月の六日です。", "今日は先生の誕生日です。", "一日は長いです。"].map((ja, i) => sentence(ja, `meaning ${i}`, [i < 2 ? "V0351" : "V0058"]));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const x = kitFor([birthday, ...others], [kappa, ...more], seed).hear(birthday);
+      expect(x.kind).toBe("listen");
+      if (x.kind === "listen") expect([...x.options].sort()).toEqual([kappa.ja, more[0].ja, more[1].ja].sort());
+    }
+  });
+
   it("puts in only words of the same kind", () => {
     const clothes = "clothes (服, シャツ…)";
     const hat = w("V0100", "帽子", "hat", clothes);

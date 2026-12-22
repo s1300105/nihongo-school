@@ -68,9 +68,9 @@ function selectList(table, spec, a) {
       continue;
     }
     if (raw === "*") { out.push(`${a}.*`); continue; }
-    // A key of a json column (content->call), named after the key as PostgREST does.
-    const j = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)->([a-z_][a-z0-9_]*)$/);
-    if (j && schema.cols[table]?.has(j[2])) { out.push(`${a}."${j[2]}"->'${j[3]}' as "${j[1] || j[3]}"`); continue; }
+    // A key of a json column (content->call; details->>kind as text), named after the key as PostgREST does.
+    const j = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)(->>?)([a-z_][a-z0-9_]*)$/);
+    if (j && schema.cols[table]?.has(j[2])) { out.push(`${a}."${j[2]}"${j[3]}'${j[4]}' as "${j[1] || j[4]}"`); continue; }
     const c = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)$/);
     if (!c || !schema.cols[table]?.has(c[2])) throw httpError(400, "PGRST100", `bad select item ${raw} on ${table}`);
     out.push(`${a}."${c[2]}" as "${c[1] || c[2]}"`);

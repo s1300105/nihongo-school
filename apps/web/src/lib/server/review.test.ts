@@ -25,7 +25,7 @@ function session(tables: Record<string, Row[]>): Session {
 const DAY = 86_400_000;
 const codes = (rank: string, n: number) => Array.from({ length: n }, (_, i) => `V${rank === "n5" ? 0 : 9}${String(i).padStart(3, "0")}`);
 /** A student who has met `n` words of each rank, all due (`late`) or none. */
-function student(ranks: Record<string, { n: number; late: boolean }>): Session {
+function student(ranks: Record<string, { n: number; late: boolean }>, instead: Record<string, Row[]> = {}): Session {
   const all = Object.entries(ranks).flatMap(([rank, x]) => codes(rank, x.n).map((code) => ({ rank, code, late: x.late })));
   return session({
     item_exposures: all.map((x) => ({ rank: x.rank, code: x.code, seen: 3 })),
@@ -36,6 +36,7 @@ function student(ranks: Record<string, { n: number; late: boolean }>): Session {
       syllabus_places: { rank, seq: 1 },
       content: { words: codes(rank, ranks[rank].n).map((code) => ({ code, label: code })), grammar: [], sentences: [] },
     })),
+    ...instead,
   });
 }
 
@@ -52,6 +53,11 @@ describe("the rank of a review and a speed round", () => {
     const s = student({ n5: { n: 889, late: true }, n4: { n: 359, late: false } });
     expect((await loadMemoryState(s))?.rank).toBe("n5");
     expect((await loadMetWords(s))?.rank).toBe("n5");
+  });
+
+  it("still gives a review when the syllabus cannot be read", async () => {
+    const s = student({ n5: { n: 20, late: true }, n4: { n: 9, late: true } }, { syllabus_items: [] });
+    expect((await loadMemoryState(s))?.rank).toBe("n5");
   });
 
   it("is N4 for a student who started there", async () => {

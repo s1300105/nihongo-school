@@ -100,7 +100,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
       <div className="w-full min-w-0 space-y-6">
         <div className="flex items-center gap-3">
           <p className={`text-xs font-extrabold tracking-wider uppercase ${rank === "n4" ? "text-[#2f8fc4]" : "text-[#b83b66]"}`}>{rank.toUpperCase()} · Town {town.number} of {towns.length}</p>
-          <h2 className="text-xl font-black">{town.name}</h2>
+          <h1 className="text-xl font-black">{town.name}</h1>
         </div>
         <JourneyMap
           key={town.map}

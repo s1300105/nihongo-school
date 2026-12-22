@@ -4,6 +4,7 @@ import { ArrowLeftRight, BookOpen, Bookmark, BookmarkCheck, Lightbulb, Link2, Vo
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Furigana, RubyText } from "@/components/furigana";
 import { useGate, useRuby, useRubyMixed } from "@/components/play/script";
+import { useModal } from "@/components/modal";
 import { speak, speakWord } from "@/components/play/sound";
 import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
@@ -147,15 +148,11 @@ function FormsTable({ entry }: { entry: GlossEntry }) {
 
 /** A sheet from the bottom of the screen (a dialog on wide screens) with a word card. */
 export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClose: () => void }) {
-  const close = useRef(onClose);
-  close.current = onClose;
+  const box = useModal<HTMLDivElement>(!!entry, onClose);
   // Read the word once when its card opens (not again when the page around it re-renders).
   useEffect(() => {
     if (!entry) return;
     speakWord(entry.label, entry.reading);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close.current();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, [entry]);
   // Whether the word is in the student's list (null while it is being looked up or saved).
   const [saved, setSavedState] = useState<boolean | null>(null);
@@ -180,7 +177,7 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
   };
   if (!entry) return null;
   return (
-    <div className="game fixed inset-0 z-[60] flex items-end justify-center bg-black/30 backdrop-blur-[2px] sm:items-center" onClick={onClose} role="dialog" aria-label={`About ${entry.label}`}>
+    <div ref={box} tabIndex={-1} className="game fixed inset-0 z-[60] flex outline-none items-end justify-center bg-black/30 backdrop-blur-[2px] sm:items-center" onClick={onClose} role="dialog" aria-modal aria-label={`About ${entry.label}`}>
       <div
         className="animate-rise relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] bg-white p-6 pt-12 pb-8 shadow-2xl sm:rounded-[2rem]"
         onClick={(e) => e.stopPropagation()}

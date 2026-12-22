@@ -5,6 +5,7 @@ import { Check, ChevronDown, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
+import { useModal } from "@/components/modal";
 import { Mascot } from "@/components/mascot";
 import type { YokaiId } from "@/lib/mascot";
 import { GlossaryProvider } from "@/components/word-card";
@@ -107,6 +108,7 @@ function Play({
   const [saving, setSaving] = useState(false);
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
+  const quitBox = useModal<HTMLDivElement>(quit, () => setQuit(false));
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
   const [rested, setRested] = useState(false); // a long lesson stops once, halfway
   const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === Math.floor(exercises.length / 2);
@@ -260,7 +262,6 @@ function Play({
   // Enter checks, then continues.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (quit && e.key === "Escape") setQuit(false);
       // (Enter also ends a word being typed in kana: that is not an answer yet)
       if (e.key !== "Enter" || e.isComposing || reward || saving || quit) return;
       if (enterPresses(document.activeElement, tabbing.current, answer.current.ready)) return;
@@ -470,12 +471,12 @@ function Play({
       </footer>
 
       {quit ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal aria-label="Quit">
+        <div ref={quitBox} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 outline-none sm:items-center" role="dialog" aria-modal aria-label="Leave the lesson? You'll lose this lesson's progress.">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center ring-[1.5px] ring-stone-200">
             <Mascot character={character} action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
-            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} autoFocus>
+            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} data-first>
               Keep learning
             </button>
             <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-600`}>

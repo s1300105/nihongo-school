@@ -48,7 +48,8 @@ export default async function AccountPage() {
       {native && !sub ? null : (
       <Card title="Subscription">
         {sub ? (
-          <p>
+          // (not a paragraph: the note opens a panel, which HTML does not allow inside one)
+          <div>
             <Badge tone={sub.status === "active" ? "green" : "amber"}>{sub.status}</Badge>{" "}
             {PLANS.find((p) => p.plan === sub.plan)?.name}
             {sub.current_period_end ? ` · renews ${formatDateTime(sub.current_period_end, tz)}` : ""}
@@ -58,7 +59,7 @@ export default async function AccountPage() {
                 <InfoPop label="Change or cancel">To change or cancel, use the link in your Paddle receipt email.</InfoPop>
               </span>
             )}
-          </p>
+          </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
             {PLANS.map((p) => (

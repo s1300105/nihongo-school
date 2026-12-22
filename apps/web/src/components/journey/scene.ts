@@ -6,7 +6,7 @@ import type { Stop } from "@/lib/journey";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
 import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { buildAir, dressForAtmos, sunOffset } from "./atmos";
-import { clearing } from "./clearing";
+import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
 import { pageHeld, whenFree } from "./hold";
 import { adapt, createLook, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
@@ -296,6 +296,7 @@ export function startScene({
         dressForAtmos(m, atmos); // the town's hues, and wet in the rain
       }
       if (nature.dress(mesh)) airy.push(mesh);
+      for (const m of [mesh.material].flat()) openOver(m);
     },
     release: (mesh) => {
       drop(airy, mesh);
@@ -632,6 +633,7 @@ export function startScene({
   const enterJourney = () => {
     onJourney = true;
     clearing.on.value = 0;
+    opening.value = 0;
     scene.background = null;
     scene.fog = journeyFog;
     camera.fov = 58;
@@ -776,7 +778,10 @@ export function startScene({
   const draw = () => {
     if (!ready3d || held()) return;
     const scale = MIRROR[finish.quality];
+    const open = opening.value;
+    opening.value = 0; // (the water shows things whole)
     nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
+    opening.value = open;
     const shadows = renderer.shadowMap;
     if (!shadows.enabled || !shadows.autoUpdate) return finish.render();
     shadows.autoUpdate = false;
@@ -999,6 +1004,7 @@ export function startScene({
     blob.position.set(at.x, at.y + 0.03, at.z);
     clearing.at.value.set(at.x, at.y + KAPPA_HEIGHT / 2, at.z);
     clearing.on.value = 1;
+    opening.value = KAPPA_HEIGHT / 2;
     if (kappa) {
       kappa.position.copy(at);
       kappa.scale.setScalar(KAPPA_MAP_SCALE);

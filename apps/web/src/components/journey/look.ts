@@ -7,6 +7,7 @@ import { Pass } from "three/addons/postprocessing/Pass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { openOver } from "./clearing";
 
 /**
  * How the journey map is finished: soft contact shadows where things meet (ambient occlusion), a glow on
@@ -117,6 +118,7 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   const ao = new GTAOPass(scene, camera, 1, 1);
   ao.blendIntensity = AO;
   ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
+  openOver(ao.normalMaterial, 1.4); // (no shade of a roof that is opened; the kappa itself reaches 1.2 m to the front)
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   composer.addPass(ao);
   composer.addPass(new Hide(airy, saved, false));

@@ -70,7 +70,7 @@
     ["午後はくもりますか。", "Will it cloud over in the afternoon?"],
     ["午後からはれますか。", "Will it clear up in the afternoon?"],
     ["海の近くは涼しいですよ。", "It's cool by the sea, you know."],
-    ["寒いですね。お茶はいかがですか。", "It's cold, isn't it. How about some tea?"]
+    ["涼しいですね。お茶はいかがですか。", "It's cool, isn't it? How about some tea?"]
   ],
   "dialogue": [
     ["chochin", "こんばんは！ようこそ！", "Good evening! Welcome!"],

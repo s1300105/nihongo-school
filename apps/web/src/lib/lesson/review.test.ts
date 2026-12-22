@@ -4,7 +4,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
 import { NOTEBOOK } from "./notebook";
-import { buildReview, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { buildReview, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -263,5 +263,30 @@ describe("pickReview after a failed gate", () => {
     const fresh = Array.from({ length: 12 }, (_, i) => `F${i}`);
     const { items } = pickReview([...fresh, ...missed], memory, now, new Set(missed));
     expect(items.slice(0, missed.length).map((x) => x.code).sort()).toEqual(missed);
+  });
+});
+
+describe("pickRank", () => {
+  const codes = (n: number) => Array.from({ length: n }, (_, i) => `V${String(i).padStart(4, "0")}`);
+  const memory = (due: Record<string, [n: number, late: number]>) =>
+    new Map(Object.entries(due).flatMap(([rank, [n, late]]) => codes(n).map((c, i) => [`${rank}|${c}`, { due_at: new Date(now.getTime() + (i < late ? -1 : 1) * 86_400_000).toISOString() }] as const)));
+  const ranks = [{ rank: "n5", codes: codes(889) }, { rank: "n4", codes: codes(359) }];
+
+  it("reviews N4 when its items are due and N5's are not, though more of N5 has been met", () => {
+    expect(pickRank(ranks, memory({ n5: [889, 0], n4: [359, 359] }), now)).toBe("n4");
+  });
+  it("comes back to N5 when more of it is due", () => {
+    expect(pickRank(ranks, memory({ n5: [889, 40], n4: [359, 39] }), now)).toBe("n5");
+  });
+  it("counts an item met but not in memory yet as due", () => {
+    expect(pickRank(ranks, memory({ n5: [889, 3], n4: [350, 0] }), now)).toBe("n4");
+  });
+  it("takes the highest rank with enough to ask when nothing is due", () => {
+    expect(pickRank(ranks, memory({ n5: [889, 0], n4: [359, 0] }), now)).toBe("n4");
+    expect(pickRank([ranks[0], { rank: "n4", codes: codes(3) }], memory({ n5: [889, 0], n4: [3, 3] }), now)).toBe("n5");
+  });
+  it("works for a student who started at N4, and one who has met nothing", () => {
+    expect(pickRank([ranks[1]], memory({}), now)).toBe("n4");
+    expect(pickRank([], memory({}), now)).toBeNull();
   });
 });

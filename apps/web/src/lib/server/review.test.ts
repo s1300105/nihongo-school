@@ -1,0 +1,60 @@
+import { describe, expect, it, vi } from "vitest";
+import type { Session } from "@/lib/auth";
+import { loadMetWords } from "./places";
+import { loadMemoryState } from "./review";
+import { MAX_ROWS } from "./rows";
+
+vi.mock("server-only", () => ({}));
+vi.mock("./gate", async (original) => ({ ...(await original<typeof import("./gate")>()), gateState: async () => "closed" }));
+
+type Row = Record<string, unknown>;
+/** A stand-in for Supabase over tables in memory, answering at most MAX_ROWS rows at once as Supabase does. */
+function session(tables: Record<string, Row[]>): Session {
+  const query = (rows: Row[]): unknown => ({
+    select: () => query(rows),
+    eq: (col: string, v: unknown) => query(rows.filter((r) => !(col in r) || r[col] === v)),
+    in: (col: string, vs: unknown[]) => query(rows.filter((r) => vs.includes(r[col]))),
+    gt: (col: string, v: number) => query(rows.filter((r) => (r[col] as number) > v)),
+    order: () => query(rows),
+    range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
+    then: (done: (x: { data: Row[] }) => unknown) => done({ data: rows.slice(0, MAX_ROWS) }),
+  });
+  return { userId: "u", supabase: { from: (t: string) => query(tables[t] ?? []) } } as unknown as Session;
+}
+
+const DAY = 86_400_000;
+const codes = (rank: string, n: number) => Array.from({ length: n }, (_, i) => `V${rank === "n5" ? 0 : 9}${String(i).padStart(3, "0")}`);
+/** A student who has met `n` words of each rank, all due (`late`) or none. */
+function student(ranks: Record<string, { n: number; late: boolean }>): Session {
+  const all = Object.entries(ranks).flatMap(([rank, x]) => codes(rank, x.n).map((code) => ({ rank, code, late: x.late })));
+  return session({
+    item_exposures: all.map((x) => ({ rank: x.rank, code: x.code, seen: 3 })),
+    item_memory: all.map((x) => ({ rank: x.rank, code: x.code, due_at: new Date(Date.now() + (x.late ? -DAY : DAY)).toISOString() })),
+    syllabus_items: all.map((x) => ({ rank: x.rank, code: x.code, kind: "word", how: null })),
+    syllabus_content: Object.keys(ranks).map((rank) => ({
+      "syllabus_places.rank": rank,
+      syllabus_places: { rank, seq: 1 },
+      content: { words: codes(rank, ranks[rank].n).map((code) => ({ code, label: code })), grammar: [], sentences: [] },
+    })),
+  });
+}
+
+describe("the rank of a review and a speed round", () => {
+  it("is N4 for a student with N5 behind them and N4 due (889 and 359 items)", async () => {
+    const s = student({ n5: { n: 889, late: false }, n4: { n: 359, late: true } });
+    const st = await loadMemoryState(s);
+    expect([st?.rank, st?.met.size, st?.memory.size, st?.places.length]).toEqual(["n4", 359, 359, 1]);
+    const met = await loadMetWords(s);
+    expect([met?.rank, met?.words.length]).toEqual(["n4", 359]);
+  });
+
+  it("is N5 again when N5 is what is due", async () => {
+    const s = student({ n5: { n: 889, late: true }, n4: { n: 359, late: false } });
+    expect((await loadMemoryState(s))?.rank).toBe("n5");
+    expect((await loadMetWords(s))?.rank).toBe("n5");
+  });
+
+  it("is N4 for a student who started there", async () => {
+    expect((await loadMemoryState(student({ n4: { n: 20, late: false } })))?.rank).toBe("n4");
+  });
+});

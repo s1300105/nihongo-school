@@ -8,6 +8,7 @@ describe("word quiz", () => {
   it("cuts a dictionary meaning to its first sense", () => {
     expect(shortMeaning("1. (abbr) puncture,  bursting,  2. punk")).toBe("puncture,  bursting,");
     expect(shortMeaning("to meet; to encounter")).toBe("to meet");
+    expect(shortMeaning("what (なに; なん before です)")).toBe("what");
     expect(shortMeaning("shop")).toBe("shop");
   });
 
@@ -21,6 +22,27 @@ describe("word quiz", () => {
       expect(x.options).toHaveLength(4);
       expect(new Set(x.options).size).toBe(4);
       expect(x.options[x.answer]).toBeTruthy();
+    }
+  });
+
+  it("never offers a second right answer, nor two choices that read the same", () => {
+    const d = (label: string, meaning: string) => ({ code: label, label, reading: label, meaning });
+    const words = [
+      d("それ", "that (near you)"), d("その", "that (near you)"), d("あれ", "that (over there)"), d("はい", "yes"), d("ええ", "yes; yeah"),
+      d("おはよう", "good morning"), d("おはようございます", "good morning (polite)"), d("作る", "to make"), d("する", "to do, to make"), d("ノート", "notebook"),
+      d("ねこ", "cat"), d("いぬ", "dog"), d("水", "water"),
+    ];
+    const same = [["それ", "その", "あれ"], ["はい", "ええ"], ["おはよう", "おはようございます"], ["作る", "する"]];
+    for (let seed = 1; seed <= 300; seed++) {
+      const { exercises, items } = quizExercises(words, seed);
+      expect(exercises).toHaveLength(10);
+      exercises.forEach((x, i) => {
+        if (x.kind !== "choice") throw new Error("not a choice");
+        expect(new Set(x.options).size).toBe(4);
+        const twins = same.find((g) => g.includes(items[i])) ?? [];
+        if (x.optionsJa) expect(x.options.filter((o) => twins.includes(o))).toEqual(twins.length ? [items[i]] : []);
+        if (items[i] === "あれ") expect(x.optionsJa ? x.prompt : x.options[x.answer]).toBe("that (over there)");
+      });
     }
   });
 

@@ -60,7 +60,7 @@ const { chromium } = require("playwright-core"),
         {
           name: "ui",
           setup(b) {
-            b.onLoad({ filter: /journey\/map\.tsx$/ }, (a) => ({
+            b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => ({
               loader: "tsx",
               contents:
                 `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
@@ -259,7 +259,7 @@ const { chromium } = require("playwright-core"),
               const sample = await page.evaluate(() => window.walk());
               if (!sample) break;
               const { image, ...row } = sample;
-              if (!image.startsWith("data:image/jpeg,") || image.length < 4096)
+              if (!image.startsWith("data:image/jpeg;base64,") || image.length < 4096)
                 throw Error("Empty walk frame " + t);
               const file = t + "-" + row.leg + "-" + row.index + ".jpg";
               fs.writeFileSync(

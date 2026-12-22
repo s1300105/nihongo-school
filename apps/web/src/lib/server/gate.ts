@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Session } from "@/lib/auth";
 import type { Memory } from "@/lib/memory";
 import { buildGate } from "@/lib/lesson/gate";
+import { must } from "./rows";
 import { adminClient } from "./admin";
 import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
@@ -16,19 +17,21 @@ export const isGateRank = (r: string): r is GateRank => (GATE_RANKS as readonly 
 /** Whether the caller may take the gate's test now: open, or shut until the rank's last place is done ("places") or
  * until a memory review is done after a fail ("review"). The database decides (gate_state), once per request. */
 export const gateState = cache(async (s: Session, rank: GateRank): Promise<"open" | "places" | "review"> => {
-  const { data } = await s.supabase.rpc("gate_state", { p_rank: rank });
+  const { data } = await must(s.supabase.rpc("gate_state", { p_rank: rank }));
   return data === "open" || data === "review" ? data : "places";
 });
 
 /** The student's tries at a gate, newest first. */
 export async function gateRuns(s: Session, rank: GateRank) {
-  const { data } = await s.supabase
-    .from("gate_runs")
-    .select("id, test_id, words, grammar, reading, passed, wrong, missed, xp, coins, created_at")
-    .eq("student_id", s.userId)
-    .eq("rank", rank)
-    .order("created_at", { ascending: false })
-    .limit(20);
+  const { data } = await must(
+    s.supabase
+      .from("gate_runs")
+      .select("id, test_id, words, grammar, reading, passed, wrong, missed, xp, coins, created_at")
+      .eq("student_id", s.userId)
+      .eq("rank", rank)
+      .order("created_at", { ascending: false })
+      .limit(20),
+  );
   return data ?? [];
 }
 
@@ -36,8 +39,8 @@ export async function gateRuns(s: Session, rank: GateRank) {
 export async function loadGate(s: Session, rank: GateRank, seed: number) {
   const [content, { data: rows }, { data: seen }] = await Promise.all([
     rankContent(s, rank),
-    s.supabase.from("item_memory").select("code, stability, last_grade, lapses").eq("student_id", s.userId).eq("rank", rank).range(0, 9999),
-    s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", rank).range(0, 9999),
+    must(s.supabase.from("item_memory").select("code, stability, last_grade, lapses").eq("student_id", s.userId).eq("rank", rank).range(0, 9999)),
+    must(s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", rank).range(0, 9999)),
   ]);
   const places = [...content];
   if (!places.length) return null;

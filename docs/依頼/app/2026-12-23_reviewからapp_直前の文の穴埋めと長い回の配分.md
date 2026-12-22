@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-23 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-23 |
+| 済んだ日 | 2026-12-23 |
+| PR | #593 |
 | 関係する文書 | [計画](../../計画.md)・[review-38](https://github.com/s1300105/nihongo-school/pull/536#issuecomment-7957661172) |
 
 2026-12-23 の `852f3f3`、`apps/web/src/lib/lesson/place.ts:342–362` です。

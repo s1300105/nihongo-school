@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
 import { gradesFrom } from "@/lib/memory";
 import { recordMemory } from "@/lib/server/memory";
+import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
 /**
  * Saves a finished place lesson and the items it showed; the database decides the reward. Then each item the
@@ -17,21 +18,20 @@ export async function finishPlaceLesson(
   rank: string,
   items: string[],
   tested: string[][],
+  key: string,
   correct: number,
   total: number,
   firsts: (boolean | null)[] = [],
 ): Promise<Reward | { error: string }> {
   const s = await requireSession();
-  const { data: run, error: e1 } = await s.supabase.rpc("start_place_lesson", { p_place: placeId, p_lesson: lesson });
-  if (e1 || !run) return { error: "Could not save. Check your connection." };
-  const { data, error } = await s.supabase.rpc("finish_place_lesson", { p_run: run, p_correct: correct, p_total: total, p_items: items.slice(0, 500) });
-  if (error || !data) return { error: "Could not save. Check your connection." };
+  const saved = await saveOnce(s, key, "lesson", { place: placeId, lesson, correct, total, items: items.slice(0, 500) });
+  if (!saved) return NOT_SAVED;
   try {
-    await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 200), firsts.slice(0, 200)));
+    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 200), firsts.slice(0, 200)));
   } catch (e) {
     console.error("memory not saved", e);
   }
   revalidatePath("/home");
   revalidatePath("/practice");
-  return data as Reward;
+  return saved.reward;
 }

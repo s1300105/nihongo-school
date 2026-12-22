@@ -368,6 +368,29 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
   useEffect(() => {
     input.current?.focus();
   }, []);
+  // The keyboard of a phone held sideways leaves little of the page, and may come after the field was scrolled to: when
+  // that leaves the field under the bar with "Check" (or off the top), it is brought back into sight.
+  useEffect(() => {
+    let t = 0;
+    const see = () => {
+      clearTimeout(t);
+      // (after the phone's own scrolling, which may be all it takes)
+      t = window.setTimeout(() => {
+        const el = input.current;
+        if (!el || document.activeElement !== el) return;
+        const { top, bottom } = el.getBoundingClientRect();
+        const bar = document.querySelector("[data-check]")?.getBoundingClientRect().top ?? window.innerHeight;
+        if (bottom > bar) window.scrollBy({ top: Math.min(bottom - bar + 8, top - 8) });
+        else if (top < 0) window.scrollBy({ top: top - 8 });
+      }, 250);
+    };
+    const view = window.visualViewport ?? window;
+    view.addEventListener("resize", see);
+    return () => {
+      clearTimeout(t);
+      view.removeEventListener("resize", see);
+    };
+  }, []);
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>

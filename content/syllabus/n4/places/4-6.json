@@ -49,7 +49,9 @@
     ["パンの代わりにご飯を食べます。", "I eat rice instead of bread."],
     ["夜おそく出かけてはだめです。", "You mustn't go out late at night."],
     ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
-    ["お茶または水はいかがですか。", "Would you like tea or water?"]
+    ["お茶または水はいかがですか。", "Would you like tea or water?"],
+    ["計画を立てるなら、今です。", "If you're going to make a plan, now is the time."],
+    ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],

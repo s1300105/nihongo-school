@@ -51,7 +51,10 @@
     ["家の周りに花があります。", "There are flowers around the house."],
     ["駐車場に車がたくさんあります。", "There are lots of cars in the car park."],
     ["ビルの中に店があります。", "There are shops in the building."],
-    ["エスカレーターは駅の中にあります。", "The escalator is inside the station."]
+    ["エスカレーターは駅の中にあります。", "The escalator is inside the station."],
+    ["この坂はだいぶ歩きにくいです。", "This slope is quite hard to walk on."],
+    ["この道は進みにくいです。", "It's hard to make your way along this road."],
+    ["できるだけ歩きやすい道を通ります。", "I'll take the easiest road I can."]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],

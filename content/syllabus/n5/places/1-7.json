@@ -29,7 +29,7 @@
     ["誰の名前ですか。", "Whose name is it?"],
     ["誰の番号ですか。", "Whose number is it?"],
     ["あなたも学生ですか。", "Are you a student too?"],
-    ["私は日本語の学生です。", "I'm a student of Japanese."],
+    ["私は日本語の学生です。", "I'm a student of Japanese.", ["日本語の学生です。"]],
     ["あなたの先生は誰ですか。", "Who is your teacher?", ["先生は誰ですか。"]],
     ["何語の先生ですか。", "What language do you teach?"],
     ["あなたも英語の先生ですか。", "Are you an English teacher too?"]

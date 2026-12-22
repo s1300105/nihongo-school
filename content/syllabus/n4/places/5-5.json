@@ -65,7 +65,14 @@
     ["市民はみんな、この公園が好きです。", "All the citizens like this park."],
     ["市民はこの図書館を使います。", "Local residents use this library."],
     ["町の人口は一万人です。", "The town's population is 10,000."],
-    ["人口が増えました。", "The population has grown."]
+    ["人口が増えました。", "The population has grown."],
+    ["赤い線の駅で、特急に乗り換えてください。", "Please change to the limited express at the station on the red line."],
+    ["地図の赤い線は急行です。", "The red line on the map is the express."],
+    ["特急の時間は、紙の表に書いてあります。", "The limited express times are written on the front of the paper."],
+    ["店の裏を通ります。", "I'll go past the back of the shop."],
+    ["紙の表の隅に名前を書いてください。", "Please write your name in the corner of the front of the paper."],
+    ["この場所の周りは静かです。", "It's quiet around this place."],
+    ["昼間はこの場所に人が多いです。", "There are a lot of people here in the daytime."]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],

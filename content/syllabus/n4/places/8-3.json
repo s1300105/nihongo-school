@@ -45,7 +45,11 @@
     ["草の中で、獏さんは研究の話をしました。", "Among the tall grass, Baku talked about research."],
     ["いい機会なので、写真を撮りましょう。", "It's a good chance, so let's take a photo."],
     ["研究室で、夢の本を読みました。", "I read a book about dreams in the lab."],
-    ["湖のそばで、昔の祭りを行いました。", "They held an old-style festival by the lake."]
+    ["湖のそばで、昔の祭りを行いました。", "They held an old-style festival by the lake."],
+    ["とこやに行く機会がありました。", "I had a chance to go to the barber."],
+    ["一時間以上、研究を行いました。", "I did research for at least an hour."],
+    ["こう考えて、試験を受けました。", "With that in mind, I took the exam."],
+    ["ああ、いい機会です。", "Ah, this is a good opportunity."]
   ],
   "dialogue": [
     ["baku", "六時を過ぎましたね。空が赤いです。", "It's past six. The sky is red."],

@@ -39,6 +39,16 @@ export function formsNotYet(e: Pick<GlossEntry, "label" | "pos" | "group"> & { r
     .filter((k) => table[k] && !known.has(table[k]));
 }
 
+/** The entries whose word (or picture) comes up somewhere in what a page shows, in their order: only these are sent to
+ * the page, as a word that is not in its texts can never be tapped (a whole rank's cards weigh more than a review). */
+export function entriesIn(shown: unknown, entries: readonly GlossEntry[]): GlossEntry[] {
+  const text = JSON.stringify(shown) ?? "";
+  // (a word may also be cut over the pieces of a sentence: ["電", "車"])
+  const joined = text.replaceAll('","', "");
+  const has = (w: string) => text.includes(w) || joined.includes(w);
+  return entries.filter((e) => [e.label, ...(e.forms ?? [])].some(has) || (!!e.picture && text.includes(e.picture)));
+}
+
 export type GlossSegment = { text: string; entry?: GlossEntry };
 // (a word is found by its label or any of its forms; the segment keeps the text as written)
 

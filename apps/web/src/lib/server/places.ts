@@ -9,6 +9,7 @@ import { buildPracticeLesson } from "@/lib/lesson/practice";
 import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { pickRank, readableSentences } from "@/lib/lesson/review";
+import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
 import { allContent, rankItems, syllabusPlaces } from "./syllabus";
@@ -120,7 +121,8 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
   const grammar = new Set([...before, ...hereContent.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
   const glossary = glossaryOf([...back, ...earlier, mine], place.rank, seenMap, grammar);
   const gate = scriptGate(earlier, mine, lesson, glossary);
-  return { place, plays, glossary, gate, call: hereContent.call, meet: hereContent.meet, ...built };
+  const talks = { call: hereContent.call, meet: hereContent.meet };
+  return { place, plays, glossary: entriesIn([built.exercises, talks], glossary), gate, ...talks, ...built };
 }
 
 /** Kappa's Pond: kana not learned yet by this lesson are shown in romaji (null in later towns: every kana is known). */

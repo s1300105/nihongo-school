@@ -6,17 +6,18 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Mascot } from "@/components/mascot";
 import { useMore } from "@/components/more";
 import { WordSheet } from "@/components/word-card";
+import { moreWords } from "@/app/actions/words";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
 
-export function DictionarySearch({ query, results }: { query: string; results: GlossEntry[] }) {
+export function DictionarySearch({ query, results, rest = 0 }: { query: string; results: GlossEntry[]; rest?: number }) {
   const router = useRouter();
   const path = usePathname();
   const [text, setText] = useState(query);
   const [open, setOpen] = useState<GlossEntry | null>(null);
   const [pending, start] = useTransition();
   const input = useRef<HTMLInputElement>(null);
-  const { rows, more, restart } = useMore(results);
+  const { rows, more, restart } = useMore(results, rest ? { count: rest, load: () => moreWords(results.length) } : undefined);
   const [listed, setListed] = useState(query);
   if (listed !== query) {
     setListed(query);

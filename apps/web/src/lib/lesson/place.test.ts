@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { answers, buildPlaceLesson, shownWrong, SPEAKER, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
@@ -350,5 +350,37 @@ describe("N4 lessons practise sentences (docs/依頼/app/2026-12-22_reviewから
     );
     for (const x of lessons.flat()) if (x.kind === "intro") expect(x.phrase.exampleJa).not.toBe("");
     for (const exercises of lessons) expect(exercises.some((x) => x.kind === "build" || x.kind === "fill" || x.kind === "spot")).toBe(true);
+  }, 60000);
+});
+
+describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_町1の1択と同じ形が続く練習.md)", () => {
+  it("never asks a question with one option, and never the same form more than six times in a row", async () => {
+    const { tag, places } = await offlineTagger("n5");
+    const town: { seq: number; content: BuiltPlace }[] = [];
+    for (const [t, n, f] of placeFiles("n5").filter(([t]) => t === 1)) {
+      const p = places.find((x) => x.town === t && x.number === n)!;
+      town.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { explanations: notesFor("n5").explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
+    }
+    const seen = new Map<string, number>();
+    town.forEach((p, i) => {
+      const before = new Set(places.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
+      for (const lesson of [1, 2, 3] as const) {
+        const { exercises, items, tested } = buildPlaceLesson({ place: p, earlier: town.slice(Math.max(0, i - 8), i), before, seen: new Map(seen), lesson, firstTime: true, seed: 1 });
+        for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
+        expect(tested).toHaveLength(exercises.length);
+        let row = 0;
+        for (const x of exercises) {
+          if ("options" in x) expect(x.options.length).toBeGreaterThan(1);
+          row = x.kind === "choice" ? row + 1 : 0;
+          expect(row).toBeLessThanOrEqual(6);
+        }
+        // every new letter is shown, heard and asked
+        for (const k of lesson === 3 ? [] : (p.content.kana ?? []).filter((k) => k.lesson === lesson && !k.rule)) {
+          expect(exercises.some((x) => x.kind === "kana" && x.char === k.label)).toBe(true);
+          expect(exercises.some((x) => x.kind === "listen" && x.say === k.label)).toBe(true);
+          expect(exercises.some((x) => x.kind === "choice" && x.prompt === k.label)).toBe(true);
+        }
+      }
+    });
   }, 60000);
 });

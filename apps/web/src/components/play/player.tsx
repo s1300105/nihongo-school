@@ -106,6 +106,8 @@ function Play({
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
+  const [rested, setRested] = useState(false); // a long lesson stops once, halfway
+  const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === Math.floor(exercises.length / 2);
   const answer = useRef<Answer>({ ready: false, right: false, correct: "" });
   const [ready, setReady] = useState(false);
   const started = useRef(Date.now());
@@ -217,12 +219,13 @@ function Play({
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Enter" || reward || saving) return;
       e.preventDefault();
-      if (!graded || checked) next();
+      if (resting) setRested(true);
+      else if (!graded || checked) next();
       else check();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [graded, checked, check, next, reward, saving]);
+  }, [graded, checked, check, next, reward, saving, resting]);
 
   if (reward) {
     const total = [...first.values()].length;
@@ -233,6 +236,18 @@ function Play({
       </div>
     );
   }
+
+  if (resting)
+    return (
+      <div className="notebook flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+        <Mascot character={character} action="joy" once size={150} />
+        <p className="text-2xl font-black text-stone-700">Halfway there!</p>
+        <p className="font-bold text-stone-500">This is a long lesson. Take a breath, then go on.</p>
+        <button type="button" onClick={() => setRested(true)} className={`${btn.cover} mt-2 w-full max-w-xs`} autoFocus>
+          Continue
+        </button>
+      </div>
+    );
 
   return (
     <ScriptProvider gate={gate}>
@@ -432,6 +447,9 @@ function Play({
     </ScriptProvider>
   );
 }
+
+/** From this many cards on, a lesson stops for a breath halfway. */
+const LONG_LESSON = 45;
 
 /** A small arrow above the Check button while part of the question is still hidden below it. */
 function MoreBelow() {

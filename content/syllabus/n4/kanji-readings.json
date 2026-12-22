@@ -1,0 +1,523 @@
+{
+  "_doc": "漢字の語の読みの種類と、読みの問題で誤答にする同じ漢字の別の読み（apps/web/src/lib/lesson/kit.ts の readingOf）。罠のもとの語は N4 か N5 の教材で教える語。形は docs/依頼/content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md",
+  "飛行場": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ひこうば",
+        "kind": "mixed",
+        "from": "場所"
+      }
+    ]
+  },
+  "会場": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "かいば",
+        "kind": "mixed",
+        "from": "場所"
+      }
+    ]
+  },
+  "駐車場": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ちゅうしゃば",
+        "kind": "mixed",
+        "from": "場所"
+      }
+    ]
+  },
+  "売り場": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "うりじょう",
+        "kind": "mixed",
+        "from": "会場"
+      }
+    ]
+  },
+  "場所": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "じょうしょ",
+        "kind": "on",
+        "from": "会場"
+      }
+    ]
+  },
+  "港": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "こう",
+        "kind": "on",
+        "from": "空港"
+      }
+    ]
+  },
+  "空気": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "そらき",
+        "kind": "kun",
+        "from": "空"
+      }
+    ]
+  },
+  "品物": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "しなぶつ",
+        "kind": "mixed",
+        "from": "動物"
+      }
+    ]
+  },
+  "運転手": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "うんてんて",
+        "kind": "mixed",
+        "from": "手"
+      }
+    ]
+  },
+  "会議": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "あいぎ",
+        "kind": "mixed",
+        "from": "会う"
+      }
+    ]
+  },
+  "社長": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "しゃなが",
+        "kind": "mixed",
+        "from": "長い"
+      }
+    ]
+  },
+  "校長": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "こうなが",
+        "kind": "mixed",
+        "from": "長い"
+      }
+    ]
+  },
+  "今度": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いまど",
+        "kind": "mixed",
+        "from": "今"
+      }
+    ]
+  },
+  "最後": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "さいあと",
+        "kind": "mixed",
+        "from": "後"
+      }
+    ]
+  },
+  "最初": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "さいはじめ",
+        "kind": "mixed",
+        "from": "初め"
+      }
+    ]
+  },
+  "発音": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "はつおと",
+        "kind": "mixed",
+        "from": "音"
+      }
+    ]
+  },
+  "景色": {
+    "kind": "special",
+    "traps": [
+      {
+        "reading": "けいいろ",
+        "kind": "mixed",
+        "from": "色"
+      }
+    ]
+  },
+  "趣味": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "しゅあじ",
+        "kind": "mixed",
+        "from": "味"
+      }
+    ]
+  },
+  "興味": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "きょうあじ",
+        "kind": "mixed",
+        "from": "味"
+      }
+    ]
+  },
+  "最近": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "さいちか",
+        "kind": "mixed",
+        "from": "近い"
+      }
+    ]
+  },
+  "小鳥": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "しょうとり",
+        "kind": "mixed",
+        "from": "小学校"
+      }
+    ]
+  },
+  "中学校": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "なかがっこう",
+        "kind": "mixed",
+        "from": "中"
+      }
+    ]
+  },
+  "水泳": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "みずえい",
+        "kind": "mixed",
+        "from": "水"
+      }
+    ]
+  },
+  "水道": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "すいみち",
+        "kind": "mixed",
+        "from": "道"
+      }
+    ]
+  },
+  "気分": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "きふん",
+        "kind": "on",
+        "from": "〜分"
+      }
+    ]
+  },
+  "下宿": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "したしゅく",
+        "kind": "mixed",
+        "from": "下"
+      }
+    ]
+  },
+  "人形": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "じんぎょう",
+        "kind": "on",
+        "from": "外国人"
+      }
+    ]
+  },
+  "人口": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "じんくち",
+        "kind": "mixed",
+        "from": "口"
+      }
+    ]
+  },
+  "昼間": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "ひるかん",
+        "kind": "mixed",
+        "from": "時間"
+      }
+    ]
+  },
+  "親切": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "おやせつ",
+        "kind": "mixed",
+        "from": "親"
+      }
+    ]
+  },
+  "今夜": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いまよる",
+        "kind": "kun",
+        "from": "今"
+      }
+    ]
+  },
+  "時代": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ときだい",
+        "kind": "mixed",
+        "from": "時々"
+      }
+    ]
+  },
+  "台風": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "だいふう",
+        "kind": "on",
+        "from": "台所"
+      }
+    ]
+  },
+  "地震": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "ちしん",
+        "kind": "on",
+        "from": "地図"
+      }
+    ]
+  },
+  "以下": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いした",
+        "kind": "mixed",
+        "from": "下"
+      }
+    ]
+  },
+  "以上": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いうえ",
+        "kind": "mixed",
+        "from": "上"
+      }
+    ]
+  },
+  "以外": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "いそと",
+        "kind": "mixed",
+        "from": "外"
+      }
+    ]
+  },
+  "道具": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "みちぐ",
+        "kind": "mixed",
+        "from": "道"
+      }
+    ]
+  },
+  "両方": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "りょうかた",
+        "kind": "mixed",
+        "from": "方"
+      }
+    ]
+  },
+  "汽車": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "きぐるま",
+        "kind": "mixed",
+        "from": "車"
+      }
+    ]
+  },
+  "屋上": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "おくうえ",
+        "kind": "mixed",
+        "from": "上"
+      }
+    ]
+  },
+  "高校": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "たかこう",
+        "kind": "mixed",
+        "from": "高い"
+      }
+    ]
+  },
+  "西洋": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "にしよう",
+        "kind": "mixed",
+        "from": "西"
+      }
+    ]
+  },
+  "出席": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "でせき",
+        "kind": "mixed",
+        "from": "出る"
+      }
+    ]
+  },
+  "柔道": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "じゅうみち",
+        "kind": "mixed",
+        "from": "道"
+      }
+    ]
+  },
+  "世話": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "せはなし",
+        "kind": "mixed",
+        "from": "話"
+      }
+    ]
+  },
+  "金持ち": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "きんもち",
+        "kind": "mixed",
+        "from": "金曜日"
+      }
+    ]
+  },
+  "お金持ち": {
+    "kind": "kun",
+    "traps": [
+      {
+        "reading": "おきんもち",
+        "kind": "mixed",
+        "from": "金曜日"
+      }
+    ]
+  },
+  "食事": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "しょくごと",
+        "kind": "mixed",
+        "from": "仕事"
+      }
+    ]
+  },
+  "仕方": {
+    "kind": "mixed",
+    "traps": [
+      {
+        "reading": "しほう",
+        "kind": "on",
+        "from": "両方"
+      }
+    ]
+  },
+  "女性": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "おんなせい",
+        "kind": "mixed",
+        "from": "女"
+      }
+    ]
+  },
+  "郊外": {
+    "kind": "on",
+    "traps": [
+      {
+        "reading": "こうそと",
+        "kind": "mixed",
+        "from": "外"
+      }
+    ]
+  }
+}

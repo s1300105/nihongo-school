@@ -24,7 +24,6 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | app → content | [漢字の読みの問題に使う「同じ漢字の別の読み」の一覧を作ってほしい](content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | content → review | [N4 の「町」と「米」の読みの指定（PR #410）を確かめてほしい](review/2026-12-22_contentからreview_N4の町と米の読みの指定PR410の点検.md) | 出した | — |
 | 2026-12-22 | review → app | [N4 の「町」と「米」の読み指定が入ったら、対象の録音を作り直してほしい](app/2026-12-22_reviewからapp_N4の町と米の再録.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → content | [N4 の「町」と「米」を、教材の読みで録音できるようにしてほしい](content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) | 受けた | 2026-12-22 |
@@ -47,6 +46,7 @@
 | 2026-12-22 | app → review | [N4 の録音の読みの指定（PR #383）の点検](review/2026-12-22_appからreview_N4の録音の読みの指定PR383の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |
 | 2026-12-22 | app → review | [N4 の話し手 teacher・guest と誤答候補 5 件の直し（#349）を点検してほしい](review/2026-12-22_appからreview_N4の話し手と誤答候補のPR349の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#349](https://github.com/s1300105/nihongo-school/pull/349) |
 | 2026-12-22 | app → review | [N4 の町に着いたときのあいさつと、春の関所から港町への動画（#387）を点検してほしい](review/2026-12-22_appからreview_N4の到着のあいさつと港町への動画のPR387の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#387](https://github.com/s1300105/nihongo-school/pull/387) |
+| 2026-12-22 | app → content | [漢字の読みの問題に使う「同じ漢字の別の読み」の一覧を作ってほしい](content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md) | 済み | 2026-12-22 | 2026-12-22 | [#416](https://github.com/s1300105/nihongo-school/pull/416)・[#418](https://github.com/s1300105/nihongo-school/pull/418) |
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review → content | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](content/2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |
 | 2026-12-21 | review → content | [N4 の誤答候補に出る未習の文法と、8-3 の作文のつながり](content/2026-12-21_reviewからcontent_N4の誤答候補の学習順と作文のつながり.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |

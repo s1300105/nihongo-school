@@ -1,5 +1,6 @@
 import { ArrowRight, Clock, Flame, Shield, Zap } from "lucide-react";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { JourneyMap } from "@/components/journey/map";
 import { btn, Ring, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
@@ -71,6 +72,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
       : undefined;
   const town = picked ?? reachedIn(walking);
   const rank = town.rank;
+  // (the map asks for its description first of all: it comes along with the page, not after the page's scripts)
+  preload(`/world/${town.map}/region.json`, { as: "fetch", crossOrigin: "anonymous" });
   const towns = TOWNS[rank];
   const progress = progressOf(rank);
   const nowPlace = currentPlace(progress);

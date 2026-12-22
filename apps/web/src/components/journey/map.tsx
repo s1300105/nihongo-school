@@ -29,8 +29,9 @@ import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./mood";
 import { createNature } from "./nature";
-import { dressMaterial } from "./surfaces";
+import { bakeAhead, dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
+import { freeScene, keepRenderer, loadRegion, takeRenderer } from "./stay";
 import { createWorld, type TileInfo } from "./world";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places, and
@@ -199,7 +200,7 @@ export function JourneyMap({
   intro?: Introduced | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const canvas = useRef<HTMLDivElement>(null); // (holds the canvas, which outlives a visit: ./stay)
   const kappaEl = useRef<HTMLDivElement>(null);
   const kappaFlip = useRef<HTMLDivElement>(null);
   const markerEls = useRef<(HTMLButtonElement | null)[]>([]);
@@ -319,9 +320,7 @@ export function JourneyMap({
 
   useEffect(() => {
     let live = true;
-    fetch(`/world/${regionId}/region.json`)
-      .then((r) => r.json())
-      .then((r: Region) => live && setRegion(r));
+    loadRegion<Region>(regionId).then((r) => live && setRegion(r));
     return () => {
       live = false;
     };
@@ -339,12 +338,14 @@ export function JourneyMap({
   useEffect(() => {
     if (!region || !canvas.current || !wrap.current) return;
     const box = wrap.current;
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas.current, antialias: true });
+    const { renderer, shown } = takeRenderer(canvas.current);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
     renderer.toneMappingExposure = 1.02;
+    // (asking each shader for its log waits for its compiling, one after another; when developing we want the log)
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     renderer.info.autoReset = false; // counted over a whole frame (all its passes), for the figures below
 
     const scene = new THREE.Scene();
@@ -362,7 +363,8 @@ export function JourneyMap({
     let ready3d = false;
     const sides: THREE.Object3D[] = []; // the diorama's earth walls, hidden on the journey
 
-    scene.environment = skyEnvironment(renderer, atmos?.env); // the sky in water, roofs and leaves
+    const sky = skyEnvironment(renderer, atmos?.env);
+    scene.environment = sky.texture; // the sky in water, roofs and leaves
     scene.environmentIntensity = 0.4;
     const hemi = new THREE.HemisphereLight(0xfff6e8, 0x8fb37c, 1.0);
     scene.add(hemi);
@@ -707,12 +709,20 @@ export function JourneyMap({
     let trip = { from: u, to: u, place: 0 };
     const look = new THREE.Vector3();
     const focus = road.getPointAt(u).clone();
-    // The map shows once the tiles around the kappa are in; the rest come as you look around.
+    // The map shows once the tiles around the kappa are in and their shaders are made; the rest come as you look
+    // around. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
+    // tiles behind it).
+    camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
+    let left = false; // the page has gone on
     const firstLoad = () =>
-      world.want([focus], REACH_MAP).then(
+      world.want([focus], REACH_MAP, baking).then(() => (left ? undefined : finish.warm())).then(
         () => {
-          ready3d = true;
-          setReady(true);
+          if (left) return;
+          ready3d = true; // the next frame is drawn
+          requestAnimationFrame(() => {
+            setReady(true); // ... and shown
+            shown();
+          });
           if (arrive) {
             // the welcome, once the clip of the trip (if any) is over too
             arrived.current = () => {
@@ -729,6 +739,7 @@ export function JourneyMap({
         },
       );
     let retry = 0;
+    const baking = bakeAhead();
     void firstLoad();
     const pan = new THREE.Vector3();
     let distance = 1;
@@ -876,6 +887,7 @@ export function JourneyMap({
      * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
      */
     const draw = () => {
+      if (!ready3d) return;
       const scale = MIRROR[finish.quality];
       nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
       const shadows = renderer.shadowMap;
@@ -905,7 +917,7 @@ export function JourneyMap({
         });
       }
       renderer.info.reset();
-      if (ready3d) watch(dt);
+      if (ready3d && finish.settle(dt)) watch(dt); // (timed once everything is drawn)
 
       // Fading through white, between the map and the journey.
       if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
@@ -1180,6 +1192,8 @@ export function JourneyMap({
     raf = requestAnimationFrame(safeFrame);
 
     return () => {
+      left = true;
+      baking();
       cancelAnimationFrame(raf);
       ro.disconnect();
       box.removeEventListener("pointerdown", down);
@@ -1187,10 +1201,15 @@ export function JourneyMap({
       window.removeEventListener("pointerup", up);
       box.removeEventListener("wheel", wheel);
       clearTimeout(retry);
-      world.dispose();
-      finish.dispose();
-      nature.dispose();
-      renderer.dispose();
+      keepRenderer(renderer, () => {
+        shown(); // (left before it was drawn: the visit before this one is still held)
+        freeScene(scene);
+        world.dispose();
+        finish.dispose();
+        nature.dispose();
+        sky.dispose();
+        sun.dispose();
+      });
     };
   }, [region, regionId, startAt, kappa3d, forced, arrive]);
 
@@ -1248,7 +1267,7 @@ export function JourneyMap({
         }`}
         style={journey ? undefined : { background: SKY }}
       >
-        <canvas ref={canvas} className="absolute inset-0 size-full" aria-label="Journey map" role="img" />
+        <div ref={canvas} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "" : "opacity-0"}`} aria-label="Journey map" role="img" />
 
         <div className={journey ? "hidden" : ""}>
         {region?.towns.map((t, i) => {

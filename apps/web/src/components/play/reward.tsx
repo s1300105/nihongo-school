@@ -32,8 +32,9 @@ function Stat({ label, color, icon, children, delay }: { label: string; color: s
       <p className="py-1 text-xs font-extrabold tracking-wider text-white uppercase" style={{ background: color }}>
         {label}
       </p>
-      <p className="flex items-center justify-center gap-1.5 py-3 text-2xl font-black" style={{ color }}>
-        {icon}
+      <p className="flex items-center justify-center gap-1.5 py-3 text-[clamp(1.1rem,6vw,1.5rem)] font-black" style={{ color }}>
+        {/* (on a narrow screen with large text, the number alone) */}
+        <span className="hidden shrink-0 min-[22rem]:block">{icon}</span>
         {children}
       </p>
     </div>
@@ -43,9 +44,17 @@ function Stat({ label, color, icon, children, delay }: { label: string; color: s
 type Screen = "summary" | "streak" | "goal" | "achievements";
 const MOVE: Record<Screen, KappaAction> = { summary: "spinpose", streak: "joy", goal: "twirl", achievements: "mie" };
 
+/** How big the kappa may be drawn: smaller where the screen is short for its text (a small phone, large letters). */
+function kappaSize(summary: boolean) {
+  if (typeof window === "undefined") return summary ? 220 : 160;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const lines = window.innerHeight / rem; // the screen's height in rem
+  return lines > 44 ? (summary ? 220 : 160) : lines > 36 ? (summary ? 170 : 130) : 100;
+}
+
 /**
- * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today), the daily goal
- * (when it was just met) and new achievements, one screen each.
+ * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today) or the daily goal
+ * (when it was just met; both share a screen) and new achievements. Three screens at most: the student wants to go on.
  */
 export function RewardScreens({
   reward,
@@ -60,13 +69,15 @@ export function RewardScreens({
   seconds: number | null;
   title: string;
   exitHref: string;
-  /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). */
+  /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). It is then drawn in the
+   * map's frame, which is far shorter than the screen: everything sits closer. */
   onContinue?: () => void;
 }) {
+  const grew = reward.streak > reward.streak_before;
+  const met = reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal;
   const screens: Screen[] = [
     "summary",
-    ...(reward.streak > reward.streak_before ? (["streak"] as const) : []),
-    ...(reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal ? (["goal"] as const) : []),
+    ...(grew ? (["streak"] as const) : met ? (["goal"] as const) : []),
     ...(reward.achievements.length ? (["achievements"] as const) : []),
   ];
   const [i, setI] = useState(0);
@@ -82,7 +93,13 @@ export function RewardScreens({
     const t = setTimeout(() => speak(cheer[0], false, "aoi"), 900);
     return () => clearTimeout(t);
   }, [i, cheer]);
+  // The development switch would sit on Continue: it rests, as in a talk (components/dev-switch.tsx).
+  useEffect(() => {
+    document.body.dataset.talk = "1";
+    return () => void delete document.body.dataset.talk;
+  }, []);
   const last = i === screens.length - 1;
+  const inside = !!onContinue;
   const next = last ? (
     onContinue ? (
       <button type="button" onClick={onContinue} className={`${btn.cover} w-full sm:w-72`} autoFocus>
@@ -100,20 +117,22 @@ export function RewardScreens({
   );
 
   return (
-    <div className="flex min-h-[calc(100dvh-2rem)] flex-col items-center justify-between gap-8 px-4 py-8 text-center">
-      <div className="flex flex-1 flex-col items-center justify-center gap-6">
+    <div className={`flex flex-col items-center justify-between px-4 text-center ${inside ? "min-h-full gap-2 pt-3" : "min-h-[calc(100dvh-2rem)] gap-4 pt-6"}`}>
+      <div className={`flex flex-1 flex-col items-center justify-center ${inside ? "gap-2.5" : "gap-4 sm:gap-6"}`}>
         {/* One mascot for every screen, so it stays put and changes its move. */}
-        {screen === "summary" ? (
-          <p className="animate-rise relative rounded-3xl bg-white px-5 py-2.5 shadow-[0_10px_28px_-12px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]" style={{ animationDelay: "800ms" }}>
-            <span className="jp block text-xl font-bold">{cheer[0]}</span>
-            <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
-            <span aria-hidden className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
-          </p>
-        ) : null}
-        <Mascot action={MOVE[screen]} once then="fun" size={screen === "summary" ? 220 : 160} />
+        <div className={`flex items-center ${inside ? "flex-row-reverse gap-2" : "flex-col gap-4 sm:gap-6"}`}>
+          {screen === "summary" ? (
+            <p className="animate-rise relative rounded-3xl bg-white px-5 py-2.5 shadow-[0_10px_28px_-12px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]" style={{ animationDelay: "800ms" }}>
+              <span className="jp block text-xl font-bold">{cheer[0]}</span>
+              <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
+              <span aria-hidden hidden={inside} className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
+            </p>
+          ) : null}
+          <Mascot action={MOVE[screen]} once then="fun" size={inside ? 88 : kappaSize(screen === "summary")} />
+        </div>
         {screen === "summary" ? (
           <>
-            <h1 className="text-3xl font-black text-xp">{title}</h1>
+            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">{title}</h1>
             <div className="grid w-full max-w-md grid-cols-3 gap-3">
               <Stat label="XP" color="var(--color-xp)" icon={<Zap className="size-6" fill="currentColor" aria-hidden />} delay={100}>
                 <Count to={reward.xp} />
@@ -146,27 +165,32 @@ export function RewardScreens({
         ) : screen === "streak" ? (
           <>
             <div className="relative animate-pop">
-              <Flame className="size-40 text-flame" fill="currentColor" strokeWidth={1.2} aria-hidden />
-              <span className="absolute inset-x-0 bottom-6 text-5xl font-black text-white drop-shadow">
+              <Flame className="size-[min(10rem,24dvh)] text-flame" fill="currentColor" strokeWidth={1.2} aria-hidden />
+              <span className="absolute inset-x-0 bottom-[14%] text-[clamp(1.75rem,7dvh,3rem)] leading-none font-black text-white drop-shadow">
                 <Count to={reward.streak} ms={900} />
               </span>
             </div>
-            <h1 className="text-3xl font-black text-flame">{reward.streak} day streak!</h1>
+            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-flame">{reward.streak} day streak!</h1>
             <p className="max-w-xs font-bold text-stone-500">{reward.streak === 1 ? "Day one. Come back tomorrow to keep it going." : "Keep it going tomorrow."}</p>
+            {met ? (
+              <p className="animate-rise flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-2 font-extrabold text-stone-700" style={{ animationDelay: "550ms" }}>
+                <Zap className="size-6 shrink-0 text-xp" fill="currentColor" aria-hidden /> Daily goal done!
+              </p>
+            ) : null}
           </>
         ) : screen === "goal" ? (
           <>
             <Ring value={1} max={1} size={150} stroke={14}>
               <Zap className="size-16 text-xp" fill="currentColor" aria-hidden />
             </Ring>
-            <h1 className="text-3xl font-black text-xp">Daily goal done!</h1>
+            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">Daily goal done!</h1>
             <p className="font-bold text-stone-500">
               {reward.today_xp} / {reward.daily_goal} XP today
             </p>
           </>
         ) : (
           <>
-            <h1 className="text-3xl font-black">Achievement unlocked!</h1>
+            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black">Achievement unlocked!</h1>
             <ul className="w-full max-w-sm space-y-3">
               {reward.achievements.map((a, n) => (
                 <li key={a.key} className="animate-rise flex items-center gap-4 rounded-2xl border-2 border-xp bg-amber-50 p-4 text-left" style={{ animationDelay: `${n * 150}ms` }}>
@@ -181,7 +205,8 @@ export function RewardScreens({
           </>
         )}
       </div>
-      {next}
+      {/* Always in view, however long the list above is. */}
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#fff] from-80% to-transparent px-4 pt-5 [.notebook_&]:from-[#f4ecdb] pb-[max(1.25rem,env(safe-area-inset-bottom))]">{next}</div>
     </div>
   );
 }

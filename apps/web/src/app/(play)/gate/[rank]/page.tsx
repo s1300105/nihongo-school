@@ -71,23 +71,10 @@ export default async function GatePage({ params, searchParams }: { params: Promi
               +{r.xp} XP · +{r.coins} cucumbers
             </p>
           ) : null}
-          {wrong.length ? (
-            <details className="mt-3" open={!r.passed}>
-              <summary className="cursor-pointer font-extrabold text-stone-600">The right answers ({wrong.length} missed)</summary>
-              <ul className="jp mt-2 grid max-h-72 gap-2 overflow-y-auto text-sm">
-                {wrong.map((w, i) => (
-                  <li key={i} className="rounded-xl bg-stone-50 px-3 py-2">
-                    <span className="block font-semibold break-words text-stone-500">{w.q}</span>
-                    <span className="block font-black break-words text-kappa-strong">{w.a}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ) : null}
         </div>
         {r.passed ? (
           <>
-            <p className="font-bold text-stone-600">{onward}</p>
+            <p className="rounded-2xl bg-white/80 px-3 py-1.5 font-bold text-stone-600">{onward}</p>
             {next ? (
               <Link href={next.href} className={btn.green}>
                 {next.label}
@@ -102,7 +89,7 @@ export default async function GatePage({ params, searchParams }: { params: Promi
           </>
         ) : (
           <>
-            <p className="font-bold text-stone-600">What you missed is waiting in your memory review. Do one review, then come back.</p>
+            <p className="rounded-2xl bg-white/80 px-3 py-1.5 font-bold text-stone-600">What you missed is waiting in your memory review. Do one review, then come back.</p>
             <Link href="/practice/review" className={btn.green}>
               Review now
             </Link>
@@ -111,6 +98,20 @@ export default async function GatePage({ params, searchParams }: { params: Promi
             </Link>
           </>
         )}
+        {/* (after the buttons: a long list would push them off a phone's screen) */}
+        {wrong.length ? (
+          <details className="rounded-3xl bg-white/90 p-4 text-left shadow-sm ring-1 ring-stone-900/[0.06]" open={!r.passed}>
+            <summary className="cursor-pointer font-extrabold text-stone-600">The right answers ({wrong.length} missed)</summary>
+            <ul className="jp mt-2 grid max-h-72 gap-2 overflow-y-auto text-sm">
+              {wrong.map((w, i) => (
+                <li key={i} className="rounded-xl bg-stone-50 px-3 py-2">
+                  <span className="block font-semibold break-words text-stone-500">{w.q}</span>
+                  <span className="block font-black break-words text-kappa-strong">{w.a}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </TenguScene>
     );
   }

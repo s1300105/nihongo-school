@@ -33,14 +33,18 @@ type Ask = { s: BuiltSentence; code: string };
 
 /** The place's sentences for practice lesson `index`: those that bring the words asked least, no sentence twice in a
  * lesson and none again while others with the word are unused. */
-export function pickOwn(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, seed: number): Ask[] {
+export const pickOwn = (content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, seed: number): Ask[] => ownLessons(content, sentences, index, seed)[index - 1];
+
+/** The same for every practice lesson up to `index`. */
+function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, seed: number): Ask[][] {
   const rand = rng(seed * 7919 + content.seq);
   const share = new Map(content.words.map((w) => [w.code, w.tier === "know" ? 0.5 : 1]));
   const asked = new Map<string, number>();
   const used = new Map<string, number>();
-  let lesson: Ask[] = [];
+  const lessons: Ask[][] = [];
   for (let k = 1; k <= index; k++) {
-    lesson = [];
+    const lesson: Ask[] = [];
+    lessons.push(lesson);
     while (lesson.length < OWN) {
       let best: Ask | null = null;
       let top = -Infinity;
@@ -63,7 +67,33 @@ export function pickOwn(content: BuiltPlace, sentences: readonly BuiltSentence[]
       for (const c of new Set(best.s.words)) if (share.has(c)) asked.set(c, (asked.get(c) ?? 0) + 1);
     }
   }
-  return lesson;
+  return lessons;
+}
+
+/** Questions of a lesson answered by writing one of the place's words into its sentence. */
+const WRITTEN: Partial<Record<Skill, number>> = { listen: 5, fill: 3, say: 8 };
+
+/** Which of a lesson's questions have a word written, and which word: always the one written least so far, so that
+ * every word to use is written through the lessons of the place. By the place in `lessons` of the last one. */
+function toWrite(lessons: Ask[][], practice: number, can: (s: BuiltSentence, code: string) => boolean): Map<Ask, string> {
+  const written = new Map<string, number>();
+  let plan = new Map<Ask, string>();
+  lessons.forEach((asks, k) => {
+    plan = new Map();
+    const options = asks.flatMap((ask, at) => [...new Set(ask.s.words)].filter((c) => can(ask.s, c)).map((code) => ({ ask, at, code })));
+    const skill = skillOf(k + 1, practice);
+    const apart = skill === "say" ? 1 : 2; // (nor two questions in a row, but where writing is the point)
+    for (let n = WRITTEN[skill] ?? 0; n > 0; n--) {
+      const free = options.filter((o) => ![...plan].some(([a, c]) => c === o.code || Math.abs(asks.indexOf(a) - o.at) < apart));
+      if (!free.length) break;
+      // (of those written as little, the one with the fewest sentences left goes first)
+      const chances = (code: string) => free.filter((o) => o.code === code).length;
+      const next = free.reduce((a, b) => ((written.get(b.code) ?? 0) - (written.get(a.code) ?? 0) || chances(b.code) - chances(a.code)) < 0 ? b : a);
+      plan.set(next.ask, next.code);
+      written.set(next.code, (written.get(next.code) ?? 0) + 1);
+    }
+  });
+  return plan;
 }
 
 /** The ways each skill asks a sentence (and a word in it), taken in turn; one that cannot be made from the sentence
@@ -85,10 +115,10 @@ const dictation: Way = { whole: false, make: (kit, _s, w) => (w.tier === "know" 
 const truth: Way = { whole: false, make: (kit, _s, w) => kit.trueFalseOf(w) };
 const WAYS: Record<Skill, Way[]> = {
   read: [meaning, express, reading, meaning, word, truth],
-  listen: [hear, heard, dictation, heard],
+  listen: [hear, heard],
   fill: [particle, word, spot, gap],
   build: [say, express, say, heard],
-  say: [write, dictation, say],
+  say: [say],
 };
 
 /** How a question looks to the student: its kind, and for a choice what it asks. */
@@ -118,7 +148,17 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
   });
   const skill = skillOf(index, input.practice);
 
-  const asks = pickOwn(here, mine, index, seed);
+  const lessons = ownLessons(here, mine, index, seed);
+  const plan = toWrite(lessons, input.practice, (s, c) => {
+    const w = words.get(c);
+    if (!w || !own.has(c) || w.tier === "know") return false;
+    kit.focus(s.ja);
+    const x = kit.typeOf(w);
+    return x?.kind === "type" && x.say === s.ja;
+  });
+  // (what is said aloud comes from the last sentences: those with a word to write go first)
+  const asks = lessons[index - 1];
+  if (skill === "say") asks.sort((a, b) => Number(plan.has(b)) - Number(plan.has(a)));
   // The words of earlier places come between this place's, evenly.
   const back = pickWaiting(old, new Map([...waiting].filter(([c]) => words.has(c))), own, MIXED, rand);
   const step = Math.max(1, Math.floor(asks.length / (back.length + 1)));
@@ -139,7 +179,9 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
   const aloud = skill === "say" && asks.length > SAY_RUNS * SAY_EACH ? asks.splice(-SAY_RUNS * SAY_EACH) : [];
   const runEvery = Math.ceil(asks.length / SAY_RUNS);
   const ways = WAYS[skill];
-  asks.forEach(({ s, code }, i) => {
+  asks.forEach((ask, i) => {
+    const { s } = ask;
+    const code = plan.get(ask) ?? ask.code;
     const w = words.get(code)!;
     kit.focus(s.ja);
     // (its turn's way, or the next that can be made and does not ask as the last question did)
@@ -148,7 +190,8 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
       const x = way.make(kit, s, w);
       return x && !("options" in x && x.options.length < 2) ? [{ x, whole: way.whole }] : [];
     });
-    const pick = made.find((m) => shape(m.x) !== (last && shape(last))) ?? made[0];
+    const written = plan.has(ask) ? (skill === "listen" || i % 2 === 1 ? dictation : write).make(kit, s, w) : null;
+    const pick = written ? { x: written, whole: false } : made.find((m) => shape(m.x) !== (last && shape(last))) ?? made[0];
     add(pick.x, codesOf(s), pick.whole ? codesOf(s) : [code]);
     if (aloud.length && ((i + 1) % runEvery === 0 || i === asks.length - 1)) {
       const run = aloud.splice(0, SAY_EACH);

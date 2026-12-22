@@ -80,7 +80,8 @@ describe("buildPracticeLesson", () => {
       expect(new Set(ja).size).toBe(OWN);
       for (const s of ja) uses.set(s, (uses.get(s) ?? 0) + 1);
     }
-    expect(uses.size).toBeGreaterThanOrEqual(pool.length * 0.9);
+    // (or as many as seven lessons have room for)
+    expect(uses.size).toBeGreaterThanOrEqual(Math.min(pool.length, ALL.length * OWN) * 0.9);
   });
 
   it("shows only what is taught by then, in the sentences the content has", () => {
@@ -91,6 +92,11 @@ describe("buildPracticeLesson", () => {
         if (x.kind === "build") expect(readable.has(x.answer)).toBe(true);
         if (x.kind === "say") for (const i of x.items) expect(readable.has(i.text)).toBe(true);
       }
+  });
+
+  it("has every word to use written at least once", () => {
+    const written = new Set(ALL.flatMap((index) => { const l = buildPracticeLesson(input(index)); return l.exercises.flatMap((x, i) => (x.kind === "type" ? l.tested[i] : [])); }));
+    for (const w of tea().content.words.filter((w) => w.tier === "use" && !w.label.includes("〜"))) expect(written.has(w.code), w.label).toBe(true);
   });
 
   it("mixes in the words of earlier places that wait most", () => {
@@ -158,13 +164,14 @@ describe("waitingOf", () => {
   const now = new Date("2027-01-11T00:00:00Z");
   const m = (last: string, due: string, grade = 3) => ({ last_review_at: last, due_at: due, last_grade: grade });
   it("grows with the share of the interval gone by, and more for what was missed", () => {
-    const w = waitingOf(["new", "fresh", "due", "late", "missed"], new Map([
+    const w = waitingOf(["new", "fresh", "due", "held", "late", "missed"], new Map([
       ["fresh", m("2027-01-10T00:00:00Z", "2027-01-20T00:00:00Z")],
       ["due", m("2027-01-01T00:00:00Z", "2027-01-11T00:00:00Z")],
+      ["held", m("2027-01-04T00:00:00Z", "2027-07-01T00:00:00Z")],
       ["late", m("2026-01-01T00:00:00Z", "2026-01-02T00:00:00Z")],
       ["missed", m("2027-01-10T00:00:00Z", "2027-01-20T00:00:00Z", 1)],
     ]), now);
-    expect([...w].map(([c, v]) => [c, Math.round(v * 10) / 10])).toEqual([["new", 1], ["fresh", 0.1], ["due", 1], ["late", 3], ["missed", 1.1]]);
+    expect([...w].map(([c, v]) => [c, Math.round(v * 10) / 10])).toEqual([["new", 1], ["fresh", 0.1], ["due", 1], ["held", 0.5], ["late", 3], ["missed", 1.1]]);
   });
   it("nothing waits, nothing is picked", () => {
     expect(pickWaiting(tea().content.sentences, new Map(), new Set(), 4, () => 0.5)).toEqual([]);

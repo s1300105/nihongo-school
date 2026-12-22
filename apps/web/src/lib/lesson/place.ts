@@ -84,7 +84,7 @@ export const SPEAKER: Record<string, string> = {
 };
 
 /** Sentences that bring back words of earlier places, in each lesson. */
-const BRING_BACK = 2;
+const BRING_BACK = 4;
 
 /** The most words of places already played, never met, that one lesson introduces. */
 const CATCH_UP = 4;

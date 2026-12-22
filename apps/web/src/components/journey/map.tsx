@@ -63,6 +63,7 @@ const SKY = "#e6f0ea"; // a soft spring haze
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
+const LEAVE_HOLD = 6000; // ms the map stands still after a link is pressed
 const FADE = 0.45; // seconds to fade through white between the map and the journey
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
@@ -844,6 +845,14 @@ export function JourneyMap({
       e.preventDefault();
       distance = THREE.MathUtils.clamp(distance * (1 + e.deltaY * 0.001), 0.6, region.rim ? 1.3 : 1.8);
     };
+    // Once a link is pressed the map stands still: on a slow device its frames would hold up the page being opened.
+    // (Should that page not come, it goes on after a while.)
+    let holdUntil = 0;
+    const leaving = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
+      if (a && !a.target && a.pathname !== window.location.pathname && !e.metaKey && !e.ctrlKey && !e.shiftKey && phase.kind === "map") holdUntil = performance.now() + LEAVE_HOLD;
+    };
+    document.addEventListener("click", leaving, true);
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -910,7 +919,7 @@ export function JourneyMap({
      * the frame, its passes sharing one update of the sun's shadow (each pass would otherwise draw it again).
      */
     const draw = () => {
-      if (!ready3d) return;
+      if (!ready3d || performance.now() < holdUntil) return;
       const scale = MIRROR[finish.quality];
       nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
       const shadows = renderer.shadowMap;
@@ -1222,6 +1231,7 @@ export function JourneyMap({
       baking();
       cancelAnimationFrame(raf);
       ro.disconnect();
+      document.removeEventListener("click", leaving, true);
       box.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

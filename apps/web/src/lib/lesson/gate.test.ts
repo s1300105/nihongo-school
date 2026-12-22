@@ -7,7 +7,8 @@ import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
 import { PARTICLES, STRICT_SWAPS } from "./kit";
-import { buildReview } from "./review";
+import { buildReview, readableSentences, reviewables } from "./review";
+import { glossaryOf } from "@/lib/syllabus/gloss";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
 
 // Every place of N5 and of N4, built as the database stores it.
@@ -33,6 +34,29 @@ beforeAll(async () => {
   }
   all = byRank.n5;
 }, 240000);
+
+/** Freezes a value and everything in it, so that a write to it throws. */
+const freeze = <T>(x: T): T => {
+  if (x && typeof x === "object" && !Object.isFrozen(x)) {
+    Object.freeze(x);
+    Object.values(x).forEach(freeze);
+  }
+  return x;
+};
+
+describe.each(RANKS)("content shared between students at %s (lib/server/syllabus.ts)", (rank) => {
+  it("is only read by the gate, the review and the glossary", () => {
+    const places = freeze(structuredClone(byRank[rank]));
+    const met = new Set(places.flatMap((p) => [...p.content.words, ...p.content.grammar, ...(p.content.kana ?? [])].map((i) => i.code)));
+    for (const seed of [1, 2, 3]) {
+      expect(() => buildGate({ rank, places, memory: new Map(), seed })).not.toThrow();
+      for (const gated of [false, true]) expect(() => buildReview({ places, met, known: new Set(), memory: new Map(), now: new Date(), seed, gated, first: new Set() })).not.toThrow();
+    }
+    expect(() => reviewables(places)).not.toThrow();
+    expect(() => readableSentences(places, met)).not.toThrow();
+    expect(() => glossaryOf(places, rank, new Map([...met].map((c) => [c, 1])))).not.toThrow();
+  });
+});
 
 describe.each(RANKS)("the tengu's gate at %s", (rank) => {
   const places = () => byRank[rank];

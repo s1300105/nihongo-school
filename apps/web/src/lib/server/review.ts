@@ -6,9 +6,9 @@ import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickRank, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
-import type { BuiltPlace } from "@/lib/syllabus/content";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
 import { allRows } from "./rows";
+import { rankContent, rankItems } from "./syllabus";
 import { belowRank } from "./taught";
 
 /** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
@@ -45,12 +45,7 @@ export async function loadMemoryState(s: Session) {
   const rank = waiting ?? (byRank.size > 1 ? pickRank(await askable(s, byRank), new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }])), new Date()) : null) ?? mostMet(byRank);
   if (!rank) return null;
   const met = byRank.get(rank)!;
-  const { data: content } = await s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank)").eq("syllabus_places.rank", rank);
-  type Row = { content: BuiltPlace; syllabus_places: { seq: number } | { seq: number }[] };
-  const places: PlaceData[] = ((content ?? []) as unknown as Row[]).map((r) => ({
-    seq: (Array.isArray(r.syllabus_places) ? r.syllabus_places[0] : r.syllabus_places).seq,
-    content: r.content,
-  }));
+  const places: PlaceData[] = [...(await rankContent(s, rank))];
   const memory = new Map(((rows ?? []) as (Memory & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
@@ -61,11 +56,9 @@ const mostMet = (byRank: ReadonlyMap<string, ReadonlySet<string>>) => [...byRank
 
 /** Of the items met at each rank, those a review can ask about (in the syllabus, and not a kana rule). */
 async function askable(s: Session, byRank: ReadonlyMap<string, ReadonlySet<string>>) {
-  const { data } = await allRows((from, to) =>
-    s.supabase.from("syllabus_items").select("rank, code, kind, how:details->>kind").in("rank", [...byRank.keys()]).order("rank").order("kind").order("code").range(from, to),
+  return Promise.all(
+    [...byRank].map(async ([rank, met]) => ({ rank, codes: (await rankItems(s, rank)).filter((x) => !x.rule && met.has(x.code)).map((x) => x.code) })),
   );
-  const items = (data ?? []).filter((x) => !(x.kind === "kana" && x.how === "rule"));
-  return [...byRank].map(([rank, met]) => ({ rank, codes: items.filter((x) => x.rank === rank && met.has(x.code)).map((x) => x.code as string) }));
 }
 
 /** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are

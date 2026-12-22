@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/auth";
 import { taughtBefore } from "./taught";
 import { MAX_ROWS } from "./rows";
+import { forgetSyllabus } from "./syllabus";
 
 vi.mock("server-only", () => ({}));
 
@@ -10,14 +11,16 @@ type Item = { rank: string; code: string; seq: number };
 function session(items: Item[]): Session {
   const query = (rows: Item[]) => ({
     select: () => query(rows),
+    maybeSingle: async () => ({ data: { version: "v1" } }),
     eq: (_: string, rank: string) => query(rows.filter((r) => r.rank === rank)),
-    in: (_: string, ranks: string[]) => query(rows.filter((r) => ranks.includes(r.rank))),
-    lt: (_: string, seq: number) => query(rows.filter((r) => r.seq < seq)),
     order: () => query([...rows].sort((a, b) => a.code.localeCompare(b.code))),
-    range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
+    range: async (from: number, to: number) => ({
+      data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)).map((r) => ({ code: r.code, syllabus_places: { seq: r.seq } })),
+    }),
   });
   return { supabase: { from: () => query(items) } } as unknown as Session;
 }
+beforeEach(forgetSyllabus);
 const n5 = Array.from({ length: 1200 }, (_, i) => ({ rank: "n5", code: `V${String(i).padStart(4, "0")}`, seq: 1 + (i % 72) }));
 const n4 = [1, 2, 3].map((seq) => ({ rank: "n4", code: `V900${seq}`, seq }));
 

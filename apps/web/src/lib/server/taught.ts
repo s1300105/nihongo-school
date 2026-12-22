@@ -1,6 +1,6 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
-import { allRows } from "./rows";
+import { rankItems } from "./syllabus";
 
 const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
 
@@ -8,16 +8,11 @@ const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
  * rank's sentences, also for a student who started above N5. */
 export async function belowRank(s: Session, rank: string): Promise<Set<string>> {
   const below = RANK_ORDER.slice(0, Math.max(0, RANK_ORDER.indexOf(rank)));
-  if (!below.length) return new Set();
-  const { data } = await allRows((from, to) => s.supabase.from("syllabus_items").select("code").in("rank", below).order("code").range(from, to));
-  return new Set((data ?? []).map((x) => x.code as string));
+  return new Set((await Promise.all(below.map((r) => rankItems(s, r)))).flatMap((items) => items.map((x) => x.code)));
 }
 
 /** Everything taught before a place: the ranks below its own, and the places before it in its rank. */
 export async function taughtBefore(s: Session, rank: string, seq: number): Promise<Set<string>> {
-  const [below, { data }] = await Promise.all([
-    belowRank(s, rank),
-    allRows((from, to) => s.supabase.from("syllabus_items").select("code, syllabus_places!inner(seq)").eq("rank", rank).lt("syllabus_places.seq", seq).order("code").range(from, to)),
-  ]);
-  return new Set([...below, ...(data ?? []).map((x) => x.code as string)]);
+  const [below, items] = await Promise.all([belowRank(s, rank), rankItems(s, rank)]);
+  return new Set([...below, ...items.filter((x) => x.seq !== null && x.seq < seq).map((x) => x.code)]);
 }

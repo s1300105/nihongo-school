@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 // Icons are named here because server layouts cannot pass components to a client component.
 const ICONS = {
@@ -48,12 +49,13 @@ function Brand({ subtitle, small = false }: { subtitle?: string; small?: boolean
   );
 }
 
-function NavLink({ item, active, compact = false, game = false }: { item: NavItem; active: boolean; compact?: boolean; game?: boolean }) {
+function NavLink({ item, active, onGo, compact = false, game = false }: { item: NavItem; active: boolean; onGo: (href: string) => void; compact?: boolean; game?: boolean }) {
   const Icon = ICONS[item.icon];
   if (game && compact) {
     return (
       <Link
         href={item.href}
+        onNavigate={() => onGo(item.href)}
         aria-current={active ? "page" : undefined}
         aria-label={item.label}
         className="relative flex flex-1 justify-center py-2"
@@ -73,6 +75,7 @@ function NavLink({ item, active, compact = false, game = false }: { item: NavIte
     return (
       <Link
         href={item.href}
+        onNavigate={() => onGo(item.href)}
         aria-current={active ? "page" : undefined}
         className={`flex items-center gap-4 rounded-2xl border-2 px-4 py-2.5 text-[15px] font-extrabold tracking-wide uppercase transition ${
           active ? "border-kappa/50 bg-kappa-soft text-kappa-strong" : "border-transparent text-stone-500 hover:bg-stone-100"
@@ -88,6 +91,7 @@ function NavLink({ item, active, compact = false, game = false }: { item: NavIte
     return (
       <Link
         href={item.href}
+        onNavigate={() => onGo(item.href)}
         aria-current={active ? "page" : undefined}
         className={`relative flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium ${active ? "text-brand" : "text-stone-500"}`}
       >
@@ -104,6 +108,7 @@ function NavLink({ item, active, compact = false, game = false }: { item: NavIte
   return (
     <Link
       href={item.href}
+      onNavigate={() => onGo(item.href)}
       aria-current={active ? "page" : undefined}
       className={`group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
         active ? "bg-brand-soft text-brand-strong" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
@@ -143,7 +148,11 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const path = usePathname();
-  const current = activeHref(path, [...nav, ...footerNav]);
+  // The tab pressed is lit at once, before its page is in; once the path changes, the path decides again.
+  const [pressed, setPressed] = useState<{ href: string; from: string } | null>(null);
+  if (pressed && pressed.from !== path) setPressed(null);
+  const go = (href: string) => setPressed({ href, from: path });
+  const current = pressed?.from === path ? pressed.href : activeHref(path, [...nav, ...footerNav]);
   const signOut = (
     <form action="/auth/signout" method="post">
       <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-stone-500 hover:bg-stone-100 hover:text-stone-900">
@@ -162,12 +171,12 @@ export function AppShell({
         </div>
         <nav className="mt-8 flex flex-1 flex-col gap-1" aria-label="Main">
           {nav.map((n) => (
-            <NavLink key={n.href} item={n} active={n.href === current} game={game} />
+            <NavLink key={n.href} item={n} active={n.href === current} onGo={go} game={game} />
           ))}
         </nav>
         <div className="flex flex-col gap-1 border-t border-stone-100 pt-4">
           {footerNav.map((n) => (
-            <NavLink key={n.href} item={n} active={n.href === current} />
+            <NavLink key={n.href} item={n} active={n.href === current} onGo={go} />
           ))}
           {signOut}
         </div>
@@ -203,6 +212,7 @@ export function AppShell({
               <Link
                 key={n.href}
                 href={n.href}
+                onNavigate={() => go(n.href)}
                 aria-current={n.href === current ? "page" : undefined}
                 className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${
                   n.href === current ? "bg-brand-soft text-brand-strong" : "text-stone-600 hover:bg-stone-100"
@@ -225,7 +235,7 @@ export function AppShell({
           aria-label="Main"
         >
           {nav.map((n) => (
-            <NavLink key={n.href} item={n} active={n.href === current} compact game={game} />
+            <NavLink key={n.href} item={n} active={n.href === current} onGo={go} compact game={game} />
           ))}
         </nav>
       ) : null}

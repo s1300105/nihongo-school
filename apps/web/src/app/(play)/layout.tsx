@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { DevSwitchSlot } from "@/components/dev-switch-slot";
 import { requireSession } from "@/lib/auth";
 
@@ -7,7 +8,7 @@ export default async function PlayLayout({ children }: { children: React.ReactNo
   return (
     <div className="game min-h-dvh bg-white">
       {children}
-      <DevSwitchSlot userId={s.userId} />
+      <Suspense><DevSwitchSlot userId={s.userId} /></Suspense>
     </div>
   );
 }

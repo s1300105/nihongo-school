@@ -50,7 +50,9 @@
     ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."],
     ["この島ではみかんの輸出が盛んです。", "The island exports a lot of tangerines."],
     ["これは国際的な町です。", "This is an international town."],
-    ["西洋の服を着ました。", "I wore Western clothes."]
+    ["西洋の服を着ました。", "I wore Western clothes."],
+    ["たまにお祭りが盛んな町に行きます。", "Sometimes I go to towns where festivals are lively."],
+    ["この町はお祭りの歴史が長くて、盛んです。", "This town has a long festival history, and festivals are lively."]
   ],
   "dialogue": [
     ["oni", "こんにちは。今夜はこの町のお祭りなんだ。", "Hi. Tonight is this town's festival."],

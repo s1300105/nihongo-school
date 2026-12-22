@@ -18,6 +18,7 @@ import { recordMemory } from "@/lib/server/memory";
  */
 export async function finishGate(
   testId: string,
+  _key: string,
   _correct: number,
   _total: number,
   _firsts: (boolean | null)[] = [],
@@ -26,6 +27,11 @@ export async function finishGate(
   const s = await requireSession();
   const db = adminClient();
   const { data: test } = await db.from("gate_tests").select("id, rank, parts, tested, keys, finished_at").eq("id", testId).eq("student_id", s.userId).maybeSingle();
+  if (test?.finished_at) {
+    // Saved already, and the answer never reached the page (review-37): its result is shown, as it was then.
+    const { data: run } = await db.from("gate_runs").select("id").eq("student_id", s.userId).eq("test_id", test.id).maybeSingle();
+    if (run) redirect(`/gate/${test.rank}?run=${run.id}`);
+  }
   if (!test || test.finished_at) return { error: "This test is over. Start it again from the gate." };
   const parts = test.parts as (GatePart | null)[];
   const tested = test.tested as string[][];

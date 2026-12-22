@@ -37,7 +37,7 @@
     ["この米は町の店から来ました。", "This rice came from a shop in town."],
     ["米でご飯を作ります。", "You make cooked rice from rice."],
     ["味噌は日本の料理に使います。", "Miso is used in Japanese cooking."],
-    ["米と味噌を送りました。", "We sent rice and miso."],
+    ["米と味噌を送りました。", "We sent rice and miso.", ["味噌と米を送りました。"]],
     ["この味噌はおいしいです。", "This miso is delicious."],
     ["味噌は茶色です。", "Miso is brown."],
     ["野菜を味噌に漬けます。", "I pickle vegetables in miso."],
@@ -48,7 +48,10 @@
     ["友達が写真を撮ってくれた。", "My friend took a photo for me."],
     ["かっぱさんが荷物を運んでくれました。", "Kappa carried the luggage for me."],
     ["お母さんが料理を作ってくれました。", "My mother cooked for me."],
-    ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."]
+    ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."],
+    ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbour people."],
+    ["おじいさんに木綿のハンカチを差し上げました。", "I gave the old man a cotton handkerchief."],
+    ["港に行く途中で、魚を釣りました。", "On the way to the harbour, I caught a fish."]
   ],
   "dialogue": [
     ["ojiisan", "こんにちは。荷物、ありがとう。", "Hello. Thanks for the package."],

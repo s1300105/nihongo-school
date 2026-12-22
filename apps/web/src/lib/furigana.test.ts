@@ -64,8 +64,8 @@ describe("the readings of the content", () => {
 
   it("reads the words of the syllabus as the syllabus does", () => {
     // Words with two readings, of which the list of readings can show only one when they stand alone (the lessons
-    // give theirs: `readings` of an exercise), and 入口, which the syllabus reads いりくち.
-    const TWO = ["一日", "開く", "方", "入口"];
+    // give theirs: `readings` of an exercise).
+    const TWO = ["一日", "開く", "方"];
     const plain = (t: string) => t.replace(/[〜～]/g, "").replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
     const wrong = FURIGANA_RANKS.flatMap((rank) => loadPlaces(rank).places.flatMap((p) => p.items))
       .filter((i) => i.reading && /[一-鿿]/.test(i.label) && !i.label.includes("〜") && !TWO.includes(i.label))

@@ -49,7 +49,15 @@
     ["鬼さんは太鼓を打ちつづけました。", "Oni kept on playing the drum."],
     ["夜、雨が降りだしました。", "At night, it started to rain."],
     ["お菓子を食べおわってから、家に帰りました。", "After we finished eating the sweets, we went home."],
-    ["子どもたちは、夜おそくまで歌いつづけました。", "The children kept singing until late at night."]
+    ["子どもたちは、夜おそくまで歌いつづけました。", "The children kept singing until late at night."],
+    ["展覧会でピアノのコンサートもあります。", "There's also a piano concert at the exhibition."],
+    ["美術館にスーツで行きます。", "I'll go to the art museum in a suit."],
+    ["展覧会で古い指輪を見ました。", "I saw old rings at the exhibition."],
+    ["柔道は全然できません。", "I can't do judo at all."],
+    ["番組はそれほど長くないです。", "The programme isn't that long."],
+    ["花見の食料品を買います。", "I'll buy food for the cherry blossom viewing."],
+    ["もちろん、花見に行きます。", "Of course I'll go to see the cherry blossoms."],
+    ["美術館は昔の人が建てました。", "The art museum was built by people long ago."]
   ],
   "dialogue": [
     ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],

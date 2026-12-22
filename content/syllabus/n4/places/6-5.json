@@ -52,7 +52,11 @@
     ["太鼓に興味があります。", "I'm interested in drums."],
     ["姉はピアノが上手です。", "My sister is good at the piano."],
     ["コンサートは七時からです。", "The concert starts at 7:00."],
-    ["私の趣味は写真です。", "My hobby is photography."]
+    ["私の趣味は写真です。", "My hobby is photography."],
+    ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during play time."],
+    ["悲しい歌を聞いて、泣きました。", "I cried listening to a sad song."],
+    ["競争は楽しみです。", "I'm looking forward to the contest."],
+    ["遊びの時間に、絵に色を塗りました。", "During play time, I coloured in a picture."]
   ],
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],

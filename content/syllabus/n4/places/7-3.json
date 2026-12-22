@@ -49,7 +49,10 @@
     ["部屋が足りないらしいです。", "Apparently there aren't enough rooms."],
     ["予約を間違えたらしいです。", "Apparently the reservations got mixed up."],
     ["今夜は客が多いらしいです。", "I hear there are a lot of guests tonight."],
-    ["猫又さんの失敗らしいです。", "Apparently it's Nekomata's mistake."]
+    ["猫又さんの失敗らしいです。", "Apparently it's Nekomata's mistake."],
+    ["柔道で失敗しました。", "I made a mistake in judo."],
+    ["見物の途中で、失敗しました。", "I made a mistake while sightseeing."],
+    ["適当な席に座ってください。", "Please sit in any suitable seat."]
   ],
   "dialogue": [
     ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],

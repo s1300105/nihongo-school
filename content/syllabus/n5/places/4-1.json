@@ -15,7 +15,7 @@
   },
   "sentences": [
     ["何時に起きますか。", "What time do you get up?"],
-    ["きつねさんは毎朝五時に起きます。", "Kitsune gets up at 5:00 every morning."],
+    ["きつねさんは毎朝五時に起きます。", "Kitsune gets up at 5:00 every morning.", ["毎朝きつねさんは五時に起きます。"]],
     ["かっぱさんは七時に起きました。", "Kappa got up at 7:00."],
     ["明日は六時に起きます。", "Tomorrow I'll get up at 6:00."],
     ["日曜日は九時ごろ起きます。", "On Sundays I get up around 9:00."],

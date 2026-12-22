@@ -59,7 +59,11 @@
     ["大きい鳥がいるそうです。", "I hear there's a big bird."],
     ["その話は嘘だそうです。", "They say that story is a lie."],
     ["明日は雨だそうです。", "I hear it'll rain tomorrow."],
-    ["かっぱさんは泳ぐのが上手だそうです。", "They say Kappa is good at swimming."]
+    ["かっぱさんは泳ぐのが上手だそうです。", "They say Kappa is good at swimming."],
+    ["アナウンサーがニュースを伝えました。", "The announcer reported the news."],
+    ["この店のケーキの味はすごいです。", "The taste of this shop's cake is amazing."],
+    ["アナウンサーは苦いコーヒーが好きです。", "The announcer likes bitter coffee."],
+    ["茶屋のサンドイッチはすごくおいしいです。", "The tea house sandwiches are really tasty."]
   ],
   "dialogue": [
     ["karakasa", "知っていますか。最近、松の木のところに大きい鳥がいるそうですよ。", "Have you heard? They say there's a big bird by the pine trees lately."],

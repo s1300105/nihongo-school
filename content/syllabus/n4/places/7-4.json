@@ -55,7 +55,9 @@
     ["夜、大きい音で起こされました。", "I was woken up by a loud noise at night."],
     ["彼は猫又さんに起こされました。", "He was woken up by Nekomata."],
     ["法律を勉強するのは大切です。", "Studying law is important."],
-    ["政治の仕事は大変です。", "Political work is hard."]
+    ["政治の仕事は大変です。", "Political work is hard."],
+    ["彼は先月、入院しました。", "He went into hospital last month."],
+    ["彼女は金持ちの客の世話をしました。", "She looked after the rich guest."]
   ],
   "dialogue": [
     ["villager", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],

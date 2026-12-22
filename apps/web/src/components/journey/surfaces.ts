@@ -523,11 +523,16 @@ export function dressMaterial(m: THREE.MeshStandardMaterial, anisotropy: number)
 
 /**
  * Bakes the surfaces most towns use while the town's files are still on their way, one at a time so that the page
- * stays free; returns what stops it (once the files are in, each material bakes what it needs itself).
+ * stays free, and none while `held`; returns what stops it (once the files are in, each material bakes what it needs
+ * itself).
  */
-export function bakeAhead() {
+export function bakeAhead(held: () => boolean) {
   const left = [planks, grain, plaster, rock, kawara, noshi, thatch, granite, mossRock, cloth, lacquer, shoji];
   let timer = window.setTimeout(function next() {
+    if (held()) {
+      timer = window.setTimeout(next, 100);
+      return;
+    }
     const s = left.shift();
     if (!s) return;
     bake(s);

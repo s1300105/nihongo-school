@@ -154,10 +154,13 @@ export function Hanamaru() {
     return [spiral.join(" "), petals.join(" ")];
   }, []);
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 rotate-[-12deg] sm:size-28">
-      {d.map((path, i) => (
-        <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
-      ))}
+    <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -top-5 -right-3 size-24 sm:size-28">
+      {/* (turned inside its box: a turned box has corners that stick out of a narrow page and let it scroll sideways) */}
+      <g transform="rotate(-12 50 50)">
+        {d.map((path, i) => (
+          <path key={i} d={path} pathLength={1} fill="none" stroke="#e11d48" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" style={{ animationDelay: `${i * 450}ms` }} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -314,7 +317,9 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-px bg-rose-300/80" />
         {won ? <Hanamaru /> : null}
         <p className="relative mb-1 text-xs font-extrabold tracking-[0.14em] text-amber-700/80 uppercase">Kappa&apos;s homework</p>
-        <p className="jp relative pt-7 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
+        {/* (drawn a letter at a time: a screen reader gets the sentence whole) */}
+        <p lang="ja" className="sr-only select-none">{handed.map((p) => p.text).join("")}</p>
+        <p aria-hidden className="jp relative pt-7 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
           {handed.map((p, i) => {
             const from = count;
             count += lettersIn(shown[i]);
@@ -335,7 +340,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                   return piece.ruby ? (
                     <ruby key={k}>
                       {letters}
-                      <rt aria-hidden className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
+                      <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
                         {piece.ruby}
                       </rt>
                     </ruby>

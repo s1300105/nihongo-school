@@ -233,3 +233,16 @@ def dress_mansion_town():
             bush(x + j * 0.8, z, 0.92)
     for x, z in [(6, -3.4), (10, -4), (8, -2.8), (7, -4), (11, -3)]:
         bush(x, z, 1.23)
+
+    # Keep distant foliage and kit variants unchanged.
+    state = random.getstate()
+    # A tiled side entrance and rain-soaked flowers beside the storehouse.
+    x, z = -45.34, -3.23
+    y = height(x, z)
+    for s in (-1, 1):
+        box("post", "timber", (0.23, 0.29, 2.16), (x+s*1.08, z, y+1.04))
+        red_light(x+s*1.08, z+0.34, y+1.59)
+        hydrangea(x+s*1.81, z+0.47, 1.25)
+    box("lintel", "wood_dark", (2.96, 0.72, 0.21), (x, z, y+2.1))
+    gable_roof("cap", "tile", 2.94, 1, 0.46, (x, z, y+2.17), overhang=0.17)
+    random.setstate(state)

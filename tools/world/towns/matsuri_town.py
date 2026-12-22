@@ -184,3 +184,11 @@ def dress_matsuri_town():
         pine(x + 1, 6, 1.35)
         bush(x, 3, 1.5)
         bush(x + 0.8, -3, 1.3)
+
+    # Frame the gate with a pair of festive lantern garlands.
+    state = random.getstate()
+    for side in (-1, 1):
+        a = (-44 + side * 2.36, -2.36)
+        b = (-44 + side * 5.87, -1.72)
+        lamp_string(a, b, pole(*a, h=3.24), pole(*b, h=3.74), gap=0.67)
+    random.setstate(state)

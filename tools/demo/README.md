@@ -6,6 +6,7 @@ the gateway stands in for Supabase, and every key is a demo key signed with a de
 | File | What it is |
 |---|---|
 | `setup.sh` | Builds the demo database (every migration, then `data.sql` and `game.sql`) at `.tmp/demo-pg`, port 54330, and writes `web.env` |
+| `load-syllabus.sh` | Loads N5 and N4 as they are in `content/syllabus` now (`data.sql` has an older N5 only); takes a few minutes, and `load-syllabus.sh n4` loads one rank |
 | `gateway.sh`, `gateway/` | The stand-in for Supabase (REST, auth, storage) on port 54321 |
 | `data.sql` | The demo rows: accounts (Emma, Leo, Ken, Sofia, Mia, Noah … students; Aoi Tanaka an admin), the N5 syllabus, some lessons played |
 | `game.sql` | The game history (XP over the past days, this week's league, achievements), made fresh relative to today by `setup.sh` |

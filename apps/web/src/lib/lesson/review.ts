@@ -71,6 +71,25 @@ export function pickReview(
   return { items: picked.map((x) => ({ code: x.code, due: x.due, strength: strengthOf(x.m ?? null) })), dueCount: due.length };
 }
 
+/**
+ * Which rank a review or a speed round works from, when the student has met items of several (`codes`: what each rank
+ * could ask about). The rank with the most due: a student who has gone on to N4 gets N4 while more of it waits, and
+ * N5 again once more of N5 does. When nothing is due anywhere, or as many, the highest rank with enough to ask.
+ */
+export function pickRank(ranks: readonly { rank: string; codes: readonly string[] }[], memory: ReadonlyMap<string, Pick<Memory, "due_at">>, now: Date): string | null {
+  const t = now.getTime();
+  const all = ranks
+    .filter((r) => r.codes.length)
+    .map((r) => ({
+      rank: r.rank,
+      due: r.codes.filter((c) => new Date(memory.get(`${r.rank}|${c}`)?.due_at ?? 0).getTime() <= t).length,
+      enough: r.codes.length >= REVIEW_MIN,
+    }));
+  // (n4 before n5: the lower the number, the higher the rank)
+  all.sort((a, b) => Number(b.enough) - Number(a.enough) || b.due - a.due || a.rank.localeCompare(b.rank));
+  return all[0]?.rank ?? null;
+}
+
 export type ReviewInput = {
   places: PlaceData[]; // the rank's places that have content
   met: Set<string>; // items the student has met (in lessons or reviews)

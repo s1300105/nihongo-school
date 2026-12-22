@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/roles";
 import { currentPlace, placeStops, type PlaceProgress } from "@/lib/journey";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
-import { readableSentences } from "@/lib/lesson/review";
+import { pickRank, readableSentences } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
 import { allRows } from "./rows";
@@ -106,12 +106,13 @@ export function scriptGate(earlier: PlaceData[], here: PlaceData, lesson: 1 | 2 
   };
 }
 
-/** The words a student has met in place lessons, for speed review: from the rank where they have met the most,
+/** The words a student has met in place lessons, for speed review: from the rank with the most of them due (pickRank),
  * with the sentences they can read (to ask the words in). */
 export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"]; sentences: BuiltSentence[] } | null> {
-  const [{ data: content }, { data: seen }] = await Promise.all([
+  const [{ data: content }, { data: seen }, { data: memory }] = await Promise.all([
     s.supabase.from("syllabus_content").select("content, syllabus_places!inner(rank, seq)"),
     allRows((from, to) => s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
   ]);
   type Row = { content: BuiltPlace; syllabus_places: { rank: string; seq: number } | { rank: string; seq: number }[] };
   const met = new Set((seen ?? []).map((x) => `${x.rank}|${x.code}`));
@@ -123,10 +124,11 @@ export async function loadMetWords(s: Session): Promise<{ rank: string; words: B
     placesOf.set(pl.rank, [...(placesOf.get(pl.rank) ?? []), { seq: pl.seq, content: row.content }]);
     for (const w of row.content.words ?? []) if (met.has(`${pl.rank}|${w.code}`)) byRank.set(pl.rank, [...(byRank.get(pl.rank) ?? []), w]);
   }
-  const best = [...byRank.entries()].sort((a, b) => b[1].length - a[1].length)[0];
-  if (!best) return null;
-  const readable = new Set([...(seen ?? []).filter((x) => x.rank === best[0]).map((x) => x.code as string), ...(await belowRank(s, best[0]))]);
-  return { rank: best[0], words: best[1], sentences: readableSentences(placesOf.get(best[0]) ?? [], readable) };
+  const due = new Map((memory ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }]));
+  const rank = pickRank([...byRank].map(([r, words]) => ({ rank: r, codes: words.map((w) => w.code) })), due, new Date());
+  if (!rank) return null;
+  const readable = new Set([...(seen ?? []).filter((x) => x.rank === rank).map((x) => x.code as string), ...(await belowRank(s, rank))]);
+  return { rank, words: byRank.get(rank)!, sentences: readableSentences(placesOf.get(rank) ?? [], readable) };
 }
 
 /** Whether the student may play this lesson of a place now: an admin always; a student once it is unlocked (every

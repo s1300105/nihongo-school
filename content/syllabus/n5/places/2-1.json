@@ -108,7 +108,10 @@
     ["あなたの店はどれですか。", "Which one is your shop?"],
     ["どれですか。これですか。", "Which one? This one?"],
     ["これはかっぱさんの物じゃないです。", "This isn't Kappa's."],
-    ["それは私の物じゃないです。", "That isn't mine."]
+    ["それは私の物じゃないです。", "That isn't mine."],
+    ["あれは留学生の店です。", "That over there is the exchange student's shop."],
+    ["あなたの水はどれですか。", "Which one is your water?"],
+    ["それは留学生の物ですか。", "Is that the exchange student's?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

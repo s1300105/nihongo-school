@@ -135,7 +135,10 @@
     ["それは一万五千円です。", "That's 15,000 yen."],
     ["一万円じゃないです。千円です。", "It isn't 10,000 yen. It's 1,000 yen."],
     ["あれは八万円ですか。", "Is that over there 80,000 yen?"],
-    ["果物は三万円じゃないです。", "The fruit isn't 30,000 yen."]
+    ["果物は三万円じゃないです。", "The fruit isn't 30,000 yen."],
+    ["外国の水はいくらですか。", "How much is the foreign water?"],
+    ["あれは二万五千円です。", "That over there is 25,000 yen."],
+    ["これは九万円ですか。", "Is this 90,000 yen?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

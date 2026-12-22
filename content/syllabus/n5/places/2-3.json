@@ -163,7 +163,13 @@
     ["十一個ですか。", "Eleven?"],
     ["りんごを十二個ください。", "Twelve apples, please.", ["りんごを十二個おねがいします。"]],
     ["野菜は全部日本の野菜です。", "The vegetables are all Japanese."],
-    ["これは全部私の物です。", "These are all mine."]
+    ["これは全部私の物です。", "These are all mine."],
+    ["二つ二百円です。", "Two for 200 yen."],
+    ["三つ二百円です。", "Three for 200 yen."],
+    ["四つ六百円です。", "Four for 600 yen."],
+    ["野菜を十五個おねがいします。", "Fifteen vegetables, please.", ["野菜を十五個ください。"]],
+    ["全部パンですか。", "Are they all bread?"],
+    ["全部私のりんごです。", "They're all my apples."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。", "Hello."],

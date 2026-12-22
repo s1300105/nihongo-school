@@ -8,6 +8,8 @@ import { buildReview, pickReview, reviewables } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
+import { allRows } from "./rows";
+import { belowRank } from "./taught";
 
 /** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
  * to ask first. Else nothing. */
@@ -33,8 +35,8 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
  */
 export async function loadMemoryState(s: Session) {
   const [{ data: seen }, { data: rows }] = await Promise.all([
-    s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).range(0, 9999),
-    s.supabase.from("item_memory").select("rank, code, fsrs, due_at, stability, reps, lapses, last_grade, last_review_at").eq("student_id", s.userId).range(0, 9999),
+    allRows((from, to) => s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, fsrs, due_at, stability, reps, lapses, last_grade, last_review_at").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
   ]);
   const byRank = new Map<string, Set<string>>();
   for (const x of [...(seen ?? []), ...(rows ?? [])]) byRank.set(x.rank, new Set([...(byRank.get(x.rank) ?? []), x.code]));
@@ -53,16 +55,6 @@ export async function loadMemoryState(s: Session) {
   const memory = new Map(((rows ?? []) as (Memory & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap };
-}
-
-const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
-/** The items of the ranks below one (at N4: every N5 word, grammar point and kana), taken as known for reading the
- * rank's sentences, also for a student who started above N5. */
-async function belowRank(s: Session, rank: string): Promise<Set<string>> {
-  const below = RANK_ORDER.slice(0, Math.max(0, RANK_ORDER.indexOf(rank)));
-  if (!below.length) return new Set();
-  const { data } = await s.supabase.from("syllabus_items").select("code").in("rank", below).range(0, 9999);
-  return new Set((data ?? []).map((x) => x.code as string));
 }
 
 /** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are

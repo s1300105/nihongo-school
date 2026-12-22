@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
-import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { answers, buildPlaceLesson, shownWrong, SPEAKER, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
@@ -336,4 +336,19 @@ describe("the speakers' names (docs/依頼/app/2026-12-21_reviewからapp_N4の�
     expect(SPEAKER.clerk).toBe("Clerk");
     expect(SPEAKER.shop).toBe("Shopkeeper");
   });
+});
+
+describe("N4 lessons practise sentences (docs/依頼/app/2026-12-22_reviewからapp_N4通常レッスンの練習文が全町で消える.md)", () => {
+  it("with N5 known, the first place's cards show examples and its sentences are built and filled", async () => {
+    const { tag, places } = await offlineTagger("n4");
+    const [t, n, file] = placeFiles("n4")[0];
+    const place = places.find((p) => p.town === t && p.number === n)!;
+    const content = (await buildPlace(place, file, tag, { explanations: notesFor("n4").explanations })).built;
+    const n5 = new Set(earlierPlaces("n4").places.flatMap((p) => p.items.map((i) => i.code)));
+    const lessons = ([1, 2, 3] as const).map((lesson) =>
+      buildPlaceLesson({ place: { seq: content.seq, content }, earlier: [], before: n5, seen: new Map(), lesson, firstTime: true, seed: 1 }).exercises,
+    );
+    for (const x of lessons.flat()) if (x.kind === "intro") expect(x.phrase.exampleJa).not.toBe("");
+    for (const exercises of lessons) expect(exercises.some((x) => x.kind === "build" || x.kind === "fill" || x.kind === "spot")).toBe(true);
+  }, 60000);
 });

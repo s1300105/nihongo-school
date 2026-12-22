@@ -71,7 +71,7 @@ export function SpeedRound({
   }, [phase, q, i]);
 
   const pick = (k: number) => {
-    if (phase !== "playing" || flash) return;
+    if (phase !== "playing" || flash || !q?.options[k]) return;
     const ok = k === q.answer;
     setFlash({ picked: k, ok });
     setAsked((a) => [...a, q.code]);
@@ -92,6 +92,19 @@ export function SpeedRound({
       ok ? 220 : 700,
     );
   };
+
+  // Keys 1–4 answer too: a minute is too short to go round with Tab.
+  const pickNow = useRef(pick);
+  pickNow.current = pick;
+  useEffect(() => {
+    if (phase !== "playing") return;
+    const onKey = (e: KeyboardEvent) => {
+      const n = Number(e.key);
+      if (!e.repeat && n >= 1 && n <= 4) pickNow.current(n - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase]);
 
   if (!questions.length || !finish) {
     return (

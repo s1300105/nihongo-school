@@ -789,7 +789,11 @@ def street_of_stalls(i0, i1, kinds, poles_every=4.0, gap=2.3, off=2.45, houses=(
         for side in (1, -1):
             sx, sz = x0 + nx * side * off, z0 + nz * side * off
             if free(sx, sz, 0.9, off - 1.0):
-                fest_stall(sx, sz, facing(-nx * side, -nz * side), kinds[(k * 2 + (side > 0)) % len(kinds)])
+                # Widen the pavement in front of the visitor.
+                offset = 1.41 if side == 1 and abs(sx - place_at("Festival street")[0]) < 3.0 else 0
+                if side == 1 and abs(sx - place_at("Drum stage")[0]) < 2.0:
+                    offset = 1.65
+                fest_stall(sx, sz + offset, facing(-nx * side, -nz * side), kinds[(k * 2 + (side > 0)) % len(kinds)])
                 OCC.append((sx, sz, 1.1))
     m = max(1, round(9.0 / 0.25))
     for k, i in enumerate(range(i0, i1, m)):
@@ -813,7 +817,7 @@ def street_of_stalls(i0, i1, kinds, poles_every=4.0, gap=2.3, off=2.45, houses=(
                 if any(math.hypot(px - ox, pz - oz) < orr * 0.6 for ox, oz, orr in OCC) or water_dist(px, pz) < RIVER_W + 0.5:
                     pair.append(None)
                 else:
-                    pair.append((px, pz, pole(px, pz, 3.7)))
+                    pair.append((px, pz, pole(px, pz, 7.25 if x0 < 29 else 3.7)))
             tops.append(pair)
         for k, (l, r) in enumerate(tops):
             if l and r:
@@ -856,7 +860,7 @@ def dress_festival_town():
     ghd, gnx, gnz = across(gi)
     festival_gate(road[gi][0], road[gi][1], ghd)
     ax, az, ath = beside("Evening sky", 3.6, 1)
-    chime_arbour(ax, az, ath)
+    chime_arbour(ax, az + 1.3, ath)
     OCC.append((ax, az, 3.0))
     for k in range(3):  # a few stalls already, along the way in
         sx, sz, sth = beside("Evening sky", 2.5, -1)
@@ -888,12 +892,12 @@ def dress_festival_town():
 
     # ---------------- The lantern stall.
     lx_, lz_, lth = beside("Lantern stall", 4.0, 1)
-    lantern_shop(lx_, lz_, lth)
+    lantern_shop(lx_, lz_ + 1.85, lth)
     OCC.append((lx_, lz_, 3.4))
 
     # ---------------- The mask stall.
     mx, mz, mth = beside("Mask stall", 2.7, 1)
-    mask_shop(mx, mz, mth)
+    mask_shop(mx, mz + 1.64, mth)
     OCC.append((mx, mz, 2.6))
 
     # ---------------- The square: the drum tower, lines of lanterns out from it to a ring of poles, stalls round

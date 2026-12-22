@@ -5,6 +5,7 @@ const { chromium } = require("playwright-core"),
   const base = path.resolve(__dirname, "../../apps/web/src");
   const summerScan = process.argv[2] === "--n4-scan";
   const scan = summerScan || process.argv[2] === "--n5-scan";
+  const inspect = process.argv.includes("--markers");
   const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
     ? [process.argv[3], null, process.argv[4]]
@@ -16,10 +17,10 @@ const { chromium } = require("playwright-core"),
       out.startsWith("--") ||
       process.argv
         .slice(5)
-        .some((flag) => !["--vulkan", "--mobile"].includes(flag)))
+        .some((flag) => !["--vulkan", "--mobile", "--markers"].includes(flag)))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -33,10 +34,12 @@ const { chromium } = require("playwright-core"),
   // Load a fresh page for both runs, even when the asset folders match.
   const harbor = process.argv.includes("--harbor");
   const reuse = process.argv.includes("--reuse");
+  const probe = JSON.stringify(path.resolve(__dirname, "visibility.js"));
   const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
   const code = (
     await require("esbuild").build({
       nodePaths: require.resolve.paths("three"),
+      alias: { react: path.dirname(require.resolve("react/package.json")) },
       stdin: {
         contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<JourneyMap region={region} done={+d} quality={q}/>)`,
         loader: "tsx",
@@ -53,7 +56,7 @@ const { chromium } = require("playwright-core"),
             b.onLoad({ filter: /journey\/map\.tsx$/ }, (a) => ({
               loader: "tsx",
               contents:
-                `import {measureFrame} from ${hook};\n` +
+                `import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
                 fs
                   .readFileSync(a.path, "utf8")
                   // The map normally stays on the ninth stop after completion.
@@ -95,11 +98,18 @@ const { chromium } = require("playwright-core"),
  const ctx=image.getContext("2d"),data=ctx.createImageData(w,h);
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
- window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles}}
+ window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
+ if(${inspect})window.mask=visibility(renderer,scene,camera,kappa);}
  if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
                   ),
             }));
 
+            if (inspect)
+              b.onResolve({ filter: /^lucide-react$/ }, () => ({
+                path: require.resolve("lucide-react", {
+                  paths: [base, ...require.resolve.paths("lucide-react")],
+                }),
+              }));
             b.onResolve(
               {
                 filter:
@@ -154,7 +164,11 @@ const { chromium } = require("playwright-core"),
       if (p === "/")
         return r.fulfill({
           contentType: "text/html",
-          body: `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}</style><body><script src="/app.js"></script>`,
+          body: `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}
+          button[aria-pressed]{box-sizing:border-box;position:absolute;top:0;left:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#d6d3d1;color:white;border:3px solid white;border-radius:100%;box-shadow:0 4px 6px #0002}
+          button[aria-pressed].bg-kappa{background:#22a565}
+          button[aria-pressed=true]{width:44px;height:44px;background:#f5b301;color:#451a03;box-shadow:0 0 0 4px #f5b30166}
+          button[aria-pressed] svg{width:16px;height:16px}</style><body><script src="/app.js"></script>`,
         });
       if (p === "/app.js")
         return r.fulfill({ contentType: "text/javascript", body: code });
@@ -222,12 +236,43 @@ const { chromium } = require("playwright-core"),
           );
           if (shot.length < 50000) throw Error("Empty frame " + t);
           fs.writeFileSync(path.join(out, phase, t + q + ".png"), shot);
+          if (inspect) {
+            await page.evaluate(async () => {
+              const el = document.querySelector("[data-tiles]");
+              const image = new Image();
+              image.src = window.shot;
+              await image.decode();
+              el.style.backgroundImage = "url(" + window.shot + ")";
+              el.style.backgroundSize = "100% 100%";
+              el.append(...el.querySelectorAll("button[aria-pressed]"));
+              for (const child of el.children)
+                if (!child.matches("button[aria-pressed]"))
+                  child.style.display = "none";
+              const btn = el.querySelector('button[aria-pressed="true"]');
+              if (!btn) throw Error("No selected place");
+              const { x, y, width, height } = btn.getBoundingClientRect();
+              if (!width || !height) throw Error("Empty marker");
+              window.marker = {
+                x,
+                y,
+                width,
+                height,
+                shown: getComputedStyle(btn).visibility === "visible",
+                label: btn.getAttribute("aria-label"),
+              };
+            });
+            await page.locator("[data-tiles]").screenshot({
+              path: path.join(out, phase, t + q + "-marks.png"),
+            });
+          }
           const stats = await page.evaluate(() => {
             const el = document.querySelector("[data-tiles]"),
               gl = el.querySelector("canvas").getContext("webgl2");
             return {
               ...el.dataset,
               ...window.cost,
+              mask: window.mask,
+              marker: window.marker,
               mirrorSkipped: window.mirrorSkipped,
               samples: window.samples,
               gpu: gl.getExtension("WEBGL_debug_renderer_info")

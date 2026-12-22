@@ -2,10 +2,14 @@ const { chromium } = require("playwright-core"),
   fs = require("fs"),
   path = require("path");
 (async () => {
-  const base = path.resolve(__dirname, "../../apps/web/src");
+  const base = path.resolve(
+    process.env.WORLD_SRC || path.join(__dirname, "../../apps/web/src"),
+  );
   const summerScan = process.argv[2] === "--n4-scan";
   const scan = summerScan || process.argv[2] === "--n5-scan";
   const walk = process.argv.includes("--walk");
+  const fine = process.argv.includes("--fine");
+  if (fine && !walk) throw Error("--fine requires --walk");
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
@@ -22,11 +26,13 @@ const { chromium } = require("playwright-core"),
         .slice(5)
         .some(
           (flag) =>
-            !["--vulkan", "--mobile", "--markers", "--walk"].includes(flag),
+            !["--vulkan", "--mobile", "--markers", "--walk", "--fine"].includes(
+              flag,
+            ),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers] [--walk]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -63,10 +69,11 @@ const { chromium } = require("playwright-core"),
           setup(b) {
             b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => {
               loadedScene = true;
+              const source = fs.readFileSync(a.path, "utf8");
+              const clip = source.includes("openOver(m)") ? "openOver" : "null";
               const contents =
                 `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
-                fs
-                  .readFileSync(a.path, "utf8")
+                source
                   .replace(
                     "const draw = () => {",
                     walk
@@ -82,10 +89,10 @@ const { chromium } = require("playwright-core"),
                       : "let target = u;",
                   )
                   .replace(
-                    /const scale = MIRROR\[finish\.quality\];\s*nature\.mirror\([\s\S]*?shadows\.needsUpdate = false;\s*}/,
+                    /const scale = MIRROR\[finish\.quality\];\s*(?:const open = opening\.value;[\s\S]*?)?nature\.mirror\([\s\S]*?shadows\.needsUpdate = false;\s*}/,
                     (original) =>
                       reuse
-                        ? "measureFrame(renderer,scene,camera,nature,finish,MIRROR[finish.quality]);"
+                        ? `measureFrame(renderer,scene,camera,nature,finish,MIRROR[finish.quality],${clip === "null" ? "null" : "opening"});`
                         : original,
                   )
                   .replace(
@@ -116,17 +123,28 @@ const { chromium } = require("playwright-core"),
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
- if(${inspect})window.mask=visibility(renderer,scene,camera,kappa);}
+ if(${inspect})window.mask=visibility(renderer,scene,camera,kappa,${clip});}
  if(${walk}&&window.tick===46)window.walk=walkProbe({
- region,road,length,speed:ARRIVE_SPEED,
+ region,road,length,speed:ARRIVE_SPEED,ticks:${fine ? 1 : 5},
  start(from,to){u=from;target=to;speed=ARRIVE_SPEED;focus.copy(road.getPointAt(u));camera.position.copy(focus).add(new THREE.Vector3(0,19*distance,24*distance))},
  step(){skipDraw=true;frame(++window.tick*50);cancelAnimationFrame(raf)},
  load:()=>world.want([focus],REACH_MAP),position:()=>u,
- capture(){
- skipDraw=false;draw();
+ async capture(){
+ const timer=gl.getExtension("EXT_disjoint_timer_query_webgl2"),query=timer&&gl.createQuery();
+ skipDraw=false;
+ if(query)gl.beginQuery(timer.TIME_ELAPSED_EXT,query);
+ draw();
+ if(query)gl.endQuery(timer.TIME_ELAPSED_EXT);
  const image=gl.canvas.toDataURL("image/jpeg",0.91);
  const {calls,triangles}=renderer.info.render;
- return {image,calls,triangles,...visibility(renderer,scene,camera,kappa)}
+ const mask=visibility(renderer,scene,camera,kappa,${clip});
+ let gpuMs=null;
+ if(query){
+ for(let i=0;i<20&&!gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE);i++)await new Promise(resolve=>setTimeout(resolve,0));
+ if(gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)&&!gl.getParameter(timer.GPU_DISJOINT_EXT))gpuMs=gl.getQueryParameter(query,gl.QUERY_RESULT)/1e6;
+ gl.deleteQuery(query);
+ }
+ return {image,calls,triangles,gpuMs,...mask}
  }});
  if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
                   );

@@ -1,12 +1,14 @@
 // Offline only. Count the avatar's pixels with and without the map in the depth buffer.
 import { MeshBasicMaterial, WebGLRenderTarget, Color } from "three";
 
-export function visibility(renderer, scene, camera, kappa) {
+export function visibility(renderer, scene, camera, kappa, openOver) {
   const root = scene.getObjectByName("world");
   if (!root || !kappa) throw Error("Missing world or kappa");
   const { width, height } = renderer.domElement;
   const target = new WebGLRenderTarget(width, height);
   const black = new MeshBasicMaterial({ color: 0 });
+  // Keep the app's actual aperture on foreground meshes, never on the road.
+  const opened = openOver?.(new MeshBasicMaterial({ color: 0 }));
   const white = new MeshBasicMaterial({ color: 0xffffff });
   const saved = new Map();
   const background = scene.background;
@@ -36,7 +38,12 @@ export function visibility(renderer, scene, camera, kappa) {
         if (!obj.isMesh) return;
         saved.set(obj, { material: obj.material, visible: obj.visible });
         if (!obj.material.depthWrite) obj.visible = false;
-        obj.material = mat;
+        obj.material =
+          group === root &&
+          opened &&
+          obj.material.customProgramCacheKey().startsWith("open-")
+            ? opened
+            : mat;
       });
     const visible = count();
     root.visible = false;
@@ -50,6 +57,7 @@ export function visibility(renderer, scene, camera, kappa) {
     renderer.setRenderTarget(previous);
     target.dispose();
     black.dispose();
+    opened?.dispose();
     white.dispose();
   }
 }

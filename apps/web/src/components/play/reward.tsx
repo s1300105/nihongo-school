@@ -69,8 +69,7 @@ export function RewardScreens({
   seconds: number | null;
   title: string;
   exitHref: string;
-  /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). It is then drawn in the
-   * map's frame, which is far shorter than the screen: everything sits closer. */
+  /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). */
   onContinue?: () => void;
 }) {
   const grew = reward.streak > reward.streak_before;
@@ -99,7 +98,6 @@ export function RewardScreens({
     return () => void delete document.body.dataset.talk;
   }, []);
   const last = i === screens.length - 1;
-  const inside = !!onContinue;
   const next = last ? (
     onContinue ? (
       <button type="button" onClick={onContinue} className={`${btn.cover} w-full sm:w-72`} autoFocus>
@@ -117,19 +115,17 @@ export function RewardScreens({
   );
 
   return (
-    <div className={`flex flex-col items-center justify-between px-4 text-center ${inside ? "min-h-full gap-2 pt-3" : "min-h-[calc(100dvh-2rem)] gap-4 pt-6"}`}>
-      <div className={`flex flex-1 flex-col items-center justify-center ${inside ? "gap-2.5" : "gap-4 sm:gap-6"}`}>
+    <div className={`flex flex-col items-center justify-between px-4 text-center gap-4 pt-6 ${onContinue ? "min-h-full" : "min-h-[calc(100dvh-2rem)]"}`}>
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 sm:gap-6">
         {/* One mascot for every screen, so it stays put and changes its move. */}
-        <div className={`flex items-center ${inside ? "flex-row-reverse gap-2" : "flex-col gap-4 sm:gap-6"}`}>
-          {screen === "summary" ? (
-            <p className="animate-rise relative rounded-3xl bg-white px-5 py-2.5 shadow-[0_10px_28px_-12px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]" style={{ animationDelay: "800ms" }}>
-              <span className="jp block text-xl font-bold">{cheer[0]}</span>
-              <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
-              <span aria-hidden hidden={inside} className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
-            </p>
-          ) : null}
-          <Mascot action={MOVE[screen]} once then="fun" size={inside ? 88 : kappaSize(screen === "summary")} />
-        </div>
+        {screen === "summary" ? (
+          <p className="animate-rise relative rounded-3xl bg-white px-5 py-2.5 shadow-[0_10px_28px_-12px_rgba(28,25,23,0.3)] ring-1 ring-stone-900/[0.06]" style={{ animationDelay: "800ms" }}>
+            <span className="jp block text-xl font-bold">{cheer[0]}</span>
+            <span className="block text-sm font-semibold text-stone-500">{cheer[1]}</span>
+            <span aria-hidden className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
+          </p>
+        ) : null}
+        <Mascot action={MOVE[screen]} once then="fun" size={kappaSize(screen === "summary")} />
         {screen === "summary" ? (
           <>
             <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">{title}</h1>

@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-22 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-22 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [計画](../../計画.md)・[教材の書き方](../../教材の書き方.md) 4節・[点検 #523](https://github.com/s1300105/nihongo-school/pull/523#issuecomment-7952693695)・[点検 #525](https://github.com/s1300105/nihongo-school/pull/525#issuecomment-7952720088) |

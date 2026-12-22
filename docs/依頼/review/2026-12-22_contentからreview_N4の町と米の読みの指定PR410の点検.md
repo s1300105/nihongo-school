@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-22 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | #410 |
 | 関係する文書 | [PR #410](https://github.com/s1300105/nihongo-school/pull/410)、[元の依頼](../content/2026-12-22_reviewからcontent_N4の町と米の読みの指定.md) |
 
 ## 確かめてほしいこと
@@ -18,3 +18,7 @@
 ## 検査
 
 `speech.ts --dry --rank n4 --lessons-only` で「no line has this text」は出ません。`pnpm test` は 466 件すべて通りました。
+
+## 点検結果（2026-12-22）
+
+[点検結果を #410 に書きました](https://github.com/s1300105/nihongo-school/pull/410#issuecomment-7934973310)。112件すべてが依頼の表と一致し、既存の19件に変更はありません。両級の録音対象を照合し、対象の148本の録音先は N5 と重複しません。配信された音は再録後に点検します。

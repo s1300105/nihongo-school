@@ -26,8 +26,9 @@
 |---|---|---|---|---|
 | 2026-12-22 | app → content | [市場町（N5 町2）の例文を増やし、1 つの場所を 10 回のレッスンで練習できるようにしてほしい](content/2026-12-22_appからcontent_市場町の例文を増やす.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | app → content | [教材に新しい漢字の語を足したら、ふりがなの一覧を作り直してほしい](content/2026-12-22_appからcontent_教材を足したあとのふりがなの一覧の作り直し.md) | 出した | — |
-| 2026-12-22 | app → review | [教材の漢字のふりがな（#511）を点検してほしい](review/2026-12-22_appからreview_PR511のふりがなの点検.md) | 受けた | 2026-12-22 |
-| 2026-12-22 | app → review | [練習の回（1 か所を最大 10 回にする）と、前の語を混ぜる仕組みを点検してほしい](review/2026-12-22_appからreview_練習の回と前の語を混ぜる仕組みの点検.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | review → app | [review-31 の次の点検を計画に足してほしい](app/2026-12-22_reviewからapp_review31の次の計画を足してほしい.md) | 出した | — |
+| 2026-12-22 | review → app | [文字を大きくしたときの道の出会いと単語クイズの入口を確かめてほしい](app/2026-12-22_reviewからapp_道の出会いと単語クイズの入口の端切れ.md) | 出した | — |
+| 2026-12-22 | review → content | [N5「入口」の読みを出題とふりがなでそろえてほしい](content/2026-12-22_reviewからcontent_N5入口の読みをそろえてほしい.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -86,7 +87,9 @@
 | 2026-12-22 | content → review | [N4 の漢字の読みの罠の一覧（PR #419）を点検してほしい](review/2026-12-22_contentからreview_N4の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#419](https://github.com/s1300105/nihongo-school/pull/419) |
 | 2026-12-22 | assets → app | [N4の単語の絵の次の素材計画を追加する](app/2026-12-22_assetsからapp_N4の単語の絵の次の素材計画を追加する.md) | 済み | 2026-12-22 | 2026-12-22 | [#430](https://github.com/s1300105/nihongo-school/pull/430) |
 | 2026-12-22 | assets → app | [N4 の単語の絵92語の点検と本番反映](app/2026-12-22_assetsからapp_N4の単語の絵92語を反映する.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381)、[#392](https://github.com/s1300105/nihongo-school/pull/392) |
+| 2026-12-22 | app → review | [練習の回（1 か所を最大 10 回にする）と、前の語を混ぜる仕組みを点検してほしい](review/2026-12-22_appからreview_練習の回と前の語を混ぜる仕組みの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#514](https://github.com/s1300105/nihongo-school/pull/514) |
 | 2026-12-22 | app → review | [#367 の 5 件の直し（#388）を確かめてほしい（review-9）](review/2026-12-22_appからreview_review指摘5件の直しPR388の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | app → review | [教材の漢字のふりがな（#511）を点検してほしい](review/2026-12-22_appからreview_PR511のふりがなの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#511](https://github.com/s1300105/nihongo-school/pull/511) |
 | 2026-12-22 | app → review | [#469 で新しく作った録音を聞いて確かめてほしい](review/2026-12-22_appからreview_PR469の新しい録音の試聴.md) | 済み | 2026-12-22 | 2026-12-22 | [[#469](https://github.com/s1300105/nihongo-school/pull/469)](https://github.com/s1300105/nihongo-school[#469](https://github.com/s1300105/nihongo-school/pull/469)) |
 | 2026-12-22 | app → review | [#391（N4 のゲストの Short の制作ツール）を main に合わせてほしい](review/2026-12-22_appからreview_PR391をmainに合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#391](https://github.com/s1300105/nihongo-school/pull/391) |
 | 2026-12-22 | app → review | [N4 の録音の読みの指定（PR #383）の点検](review/2026-12-22_appからreview_N4の録音の読みの指定PR383の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#383](https://github.com/s1300105/nihongo-school/pull/383) |

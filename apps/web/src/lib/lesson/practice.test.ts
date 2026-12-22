@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, practiceUses, type BuiltPlace, type PlaceFile } from "@/lib/syllabus/content";
-import { notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
+import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { isGraded } from "./build";
 import { pickWaiting, waitingOf } from "./mix";
 import { lessonName, lessonOrder, practiceIndex, practiceOf } from "./order";
@@ -113,6 +113,47 @@ describe("words of earlier places in the place's own lessons", () => {
   });
 });
 
+describe("grammar a sentence is only tagged with (G128, taught at N4 3-3)", () => {
+  // N4 up to 2-1, every word of the earlier places met six times and waiting.
+  const n4: (PlaceData & { town: number; number: number })[] = [];
+  let taughtBefore: (seq: number) => Set<string>;
+  beforeAll(async () => {
+    const { tag, places } = await offlineTagger("n4");
+    const opts = { pictures: pictureCodes(), categories: wordCategories("n4"), ...notesFor("n4") };
+    for (const [t, n, f] of placeFiles("n4").filter(([t, n]) => t === 1 || (t === 2 && n === 1))) {
+      const p = places.find((x) => x.town === t && x.number === n)!;
+      n4.push({ seq: p.seq, town: t, number: n, content: (await buildPlace(p, f, tag, opts)).built });
+    }
+    const n5 = earlierPlaces("n4").places;
+    taughtBefore = (seq) => new Set([...n5, ...places.filter((x) => x.seq < seq)].flatMap((x) => x.items.map((i) => i.code)));
+  }, 60000);
+  const at = (t: number, n: number) => n4.findIndex((p) => p.town === t && p.number === n);
+
+  it("is met and graded only once it is taught, and its sentences are asked all the same", () => {
+    const lessons = (known: string[]) => {
+      const out: { items: string[]; tested: string[][] }[] = [];
+      for (const i of [at(1, 8), at(2, 1)]) {
+        const earlier = n4.slice(0, i);
+        const met = earlier.flatMap((p) => p.content.words.map((w) => w.code));
+        const waiting = new Map(met.map((c) => [c, 1] as const));
+        const taught = new Set([...taughtBefore(n4[i].seq), ...known]);
+        for (const seed of [1, 2, 3]) {
+          for (const lesson of [1, 2, 3] as const)
+            out.push(buildPlaceLesson({ place: n4[i], earlier, before: taught, seen: new Map(met.map((c) => [c, 6])), lesson, firstTime: true, seed, back: { places: [], waiting } }));
+          for (const index of ALL) out.push(buildPracticeLesson({ place: n4[i], earlier, before: taught, waiting, index, practice: 7, seed }));
+        }
+      }
+      return { items: out.flatMap((l) => l.items), tested: out.flatMap((l) => l.tested.flat()) };
+    };
+    const sooner = lessons([]);
+    expect(sooner.items).not.toContain("G128");
+    expect(sooner.tested).not.toContain("G128");
+    const later = lessons(["G128"]);
+    expect(later.items).toContain("G128");
+    expect(later.tested).toContain("G128");
+  });
+});
+
 describe("waitingOf", () => {
   const now = new Date("2027-01-11T00:00:00Z");
   const m = (last: string, due: string, grade = 3) => ({ last_review_at: last, due_at: due, last_grade: grade });
@@ -139,5 +180,5 @@ describe("the content's practice", () => {
     expect((await rebuild((f) => ({ ...f, practice: 9 }))).errors.some((e) => e.includes("1〜7"))).toBe(true);
     const plain = (await rebuild((f) => ({ ...f, practice: undefined }))) as { built: BuiltPlace };
     expect(plain.built.practice).toBeUndefined();
-  });
+  }, 30000);
 });

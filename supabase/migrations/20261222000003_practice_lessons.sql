@@ -9,6 +9,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   v_id uuid;
   v_practice jsonb;
+  v_number numeric;
   v_last integer := 3;
 begin
   select content -> 'practice' into v_practice from public.syllabus_content where place_id = p_place;
@@ -16,7 +17,11 @@ begin
     raise exception 'no such lesson' using errcode = '42501';
   end if;
   if jsonb_typeof(v_practice) = 'number' then
-    v_last := 3 + least(7, greatest(0, floor((v_practice #>> '{}')::numeric)));
+    v_number := (v_practice #>> '{}')::numeric;
+    -- (anything but a whole number from 1 to 7 is no practice, as in lib/lesson/order.ts)
+    if v_number between 1 and 7 and v_number = trunc(v_number) then
+      v_last := 3 + v_number;
+    end if;
   end if;
   if p_lesson is null or p_lesson not between 1 and v_last then
     raise exception 'bad lesson' using errcode = '22023';

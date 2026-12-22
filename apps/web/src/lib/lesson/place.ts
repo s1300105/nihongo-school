@@ -13,7 +13,7 @@ import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
-import { readsSentence } from "./readable";
+import { practised, readsSentence } from "./readable";
 import { pickWaiting } from "./mix";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
@@ -226,8 +226,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   const show = (x: Exercise, code: string, codes: string[] = [code]) => {
     if (add(x, codes)) meet([code]);
   };
-  /** The items a sentence (or a dialogue line) tests: its words, and one known alternative for each grammar point. */
-  const codesOf = (x: { words: string[]; grammar: string[][] }) => [...x.words, ...x.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])];
+  /** The items a sentence (or a dialogue line) tests: its words, and the known form of each grammar point (before the
+   * lesson's new words and grammar have come, of what is known by then). */
+  const codesOf = (x: { words: string[]; grammar: string[][] }, known: ReadonlySet<string> = taught) => practised(x, known);
 
   // 0. Kana (Kappa's Pond): review earlier kana, then each new kana shown and heard, matched with its romaji, and
   // words read with the kana known so far.
@@ -334,7 +335,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const waiting = new Map([...input.back.waiting].filter(([c]) => !met.has(c)));
     pickWaiting(old, waiting, new Set(here.words.map((w) => w.code)), BRING_BACK, rand).forEach(({ s }, i) => {
       const x = i % 2 === 0 ? kit.sentenceMeaning(s) : (fillOf(s, "particle") ?? build(s, false));
-      if (add(x, codesOf(s))) meet(codesOf(s));
+      if (add(x, codesOf(s, knownNow))) meet(codesOf(s, knownNow));
     });
   }
 
@@ -362,8 +363,8 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     if (s) {
       inContext.push(s);
       const o = options(s.en, pool.map((p) => p.s.en));
-      if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s)))
-        meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => knownNow.has(c)) ?? alts[0])]);
+      if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s, knownNow)))
+        meet(codesOf(s, knownNow));
     }
     if (i > 0 && (!many || i % 2 === 1)) {
       const before = fresh[i - 1];
@@ -400,7 +401,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     let bestScore = -Infinity;
     pool.forEach(({ s }, i) => {
       if (chosen.includes(s) || inContext.includes(s)) return;
-      const codes = [...new Set([...s.words, ...s.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])])];
+      const codes = [...new Set(codesOf(s))];
       const score =
         codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2;
       if (score > bestScore) {
@@ -411,7 +412,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     if (best < 0) break;
     const s = pool[best].s;
     chosen.push(s);
-    meet([...s.words, ...s.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])]);
+    meet(codesOf(s));
   }
   // A different task for each sentence: read it, build it, fill its particle, build it from hearing, find the
   // wrong particle, fill a word.
@@ -444,7 +445,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     const q = here.questions?.length ? here.questions[Math.floor(rand() * here.questions.length)] : null;
     if (q) {
       const all = shuffle([q.right, ...q.wrong], rand);
-      add({ kind: "comprehend", lines, question: q.question, options: all, answer: all.indexOf(q.right) }, here.dialogue.flatMap(codesOf));
+      add({ kind: "comprehend", lines, question: q.question, options: all, answer: all.indexOf(q.right) }, here.dialogue.flatMap((l) => codesOf(l)));
     }
     add({ kind: "story", lines });
     // Then: what a line means, and how you answer someone (pick your reply from your lines in the scenes so far).
@@ -485,7 +486,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     // Play your part: say your lines of the scene aloud, in order.
     const mine = here.dialogue.filter((l, j) => l.who === "you" && !shownWrong(here.dialogue, j));
     if (mine.length) add({ kind: "say", unit: "sentence", items: mine.slice(0, 4).map((l) => ({ text: l.ja, en: l.en, answers: [l.ja] })) });
-    for (const l of here.dialogue) meet([...l.words, ...l.grammar.map((alts) => alts[0])]);
+    for (const l of here.dialogue) meet(codesOf(l));
   }
   return { exercises: out, items, tested };
 }

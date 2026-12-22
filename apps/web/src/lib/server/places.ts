@@ -11,8 +11,8 @@ import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { pickRank, readableSentences } from "@/lib/lesson/review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
-import { allRows } from "./rows";
 import { allContent, rankItems, syllabusPlaces } from "./syllabus";
+import { allRows } from "./rows";
 import { belowRank, taughtBefore } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
 
@@ -24,7 +24,10 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
   const ranks = typeof rank === "string" ? [rank] : [...rank];
   const [places, { data: runs }] = await Promise.all([
     syllabusPlaces(s),
-    s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", studentId).not("finished_at", "is", null),
+    // (every run counts, and there can be more than one answer holds: ten lessons a place, and those played again)
+    allRows<{ place_id: string; lesson: number }>((from, to) =>
+      s.supabase.from("place_runs").select("place_id, lesson").eq("student_id", studentId).not("finished_at", "is", null).order("id").range(from, to),
+    ),
   ]);
   return places.filter((p) => ranks.includes(p.rank)).map((p) => ({
     id: p.id,
@@ -35,7 +38,7 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
     name: p.name,
     hasContent: p.hasContent,
     practice: p.practice,
-    done: [...new Set((runs ?? []).filter((r) => r.place_id === p.id).map((r) => r.lesson as number))],
+    done: [...new Set((runs ?? []).filter((r) => r.place_id === p.id).map((r) => r.lesson))],
   }));
 }
 

@@ -10,7 +10,7 @@ import { makeKit, PARTICLES, type Kit } from "./kit";
 import { pickWaiting } from "./mix";
 import { skillOf, type Skill } from "./order";
 import type { PlaceData } from "./place";
-import { readsSentence } from "./readable";
+import { practised, readsSentence } from "./readable";
 
 /** Questions on this place's words, and on words of earlier places, in one lesson. */
 export const OWN = 16;
@@ -127,7 +127,7 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
   const exercises: Exercise[] = [];
   const items: string[] = [];
   const tested: string[][] = [];
-  const codesOf = (s: BuiltSentence) => [...new Set([...s.words, ...s.grammar.map((alts) => alts.find((c) => taught.has(c)) ?? alts[0])])];
+  const codesOf = (s: BuiltSentence) => [...new Set(practised(s, taught))];
   const add = (x: Exercise, met: string[], tests: string[]) => {
     exercises.push(x);
     kit.shown(x);

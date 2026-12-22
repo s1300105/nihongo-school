@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-22 |
 | 受けた日 | 2026-12-22 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-22 |
+| PR | [#469](https://github.com/s1300105/nihongo-school/pull/469) |
 | 関係する文書 | [PR #469](https://github.com/s1300105/nihongo-school/pull/469)、[計画 content-11](../../計画.md) |
 
 ## 確かめてほしいこと

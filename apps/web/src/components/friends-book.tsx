@@ -60,7 +60,7 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
           </div>
         </Tile>
       </div>
-      <h3 className="pt-1 text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">N5 · By the River</h3>
+      <h2 className="pt-1 text-xs font-extrabold tracking-wider text-[#b83b66] uppercase">N5 · By the River</h2>
       <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {friends.map((x) => (
           <li key={x.id}>
@@ -70,7 +70,7 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
       </ul>
       {guests.length ? (
         <>
-          <h3 className="pt-1 text-xs font-extrabold tracking-wider text-[#2f8fc4] uppercase">N4 · The Summer Coast</h3>
+          <h2 className="pt-1 text-xs font-extrabold tracking-wider text-[#2f8fc4] uppercase">N4 · The Summer Coast</h2>
           <ul className="grid grid-cols-4 gap-3">
             {guests.map((x) => (
               <li key={x.id}>

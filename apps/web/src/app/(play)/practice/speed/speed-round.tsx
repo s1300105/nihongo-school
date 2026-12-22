@@ -42,7 +42,9 @@ export function SpeedRound({
   const save = useCallback(async () => {
     if (!finish) return;
     setPhase("saving");
-    const out = await finish(asked, right, asked.length, oks);
+    setError(null);
+    // (with no connection the call itself throws)
+    const out = await finish(asked, right, asked.length, oks).catch(() => ({ error: "Could not save. Check your connection." }));
     if ("error" in out) {
       setError(out.error);
       setPhase("done");
@@ -75,6 +77,12 @@ export function SpeedRound({
   useEffect(() => {
     if (upNext) prepareSpeech(upNext);
   }, [upNext]);
+
+  // The answer that was tapped goes with its question: the focus moves to the next one.
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (phase === "playing" && (!document.activeElement || document.activeElement === document.body)) card.current?.focus({ preventScroll: true });
+  }, [phase, i]);
 
   const pick = (k: number) => {
     if (phase !== "playing" || flash || !q?.options[k]) return;
@@ -139,8 +147,8 @@ export function SpeedRound({
 
   if (phase === "ready") {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9] px-6 text-center">
-        <Mascot action="fun" size={170} />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 flat:gap-3 bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9] px-6 text-center">
+        <Mascot action="fun" size={170} className="flat:[zoom:0.55]" />
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-amber-600 uppercase">Speed review</p>
           <h1 className="mt-1 text-3xl font-black">How many in {SPEED_SECONDS} seconds?</h1>
@@ -192,6 +200,9 @@ export function SpeedRound({
       </header>
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 low:gap-2 low:py-2">
+        <span className="sr-only" aria-live="assertive">
+          {phase !== "playing" ? "Time!" : !flash ? "" : flash.ok ? "Right" : <>No: <span lang={q.optionsJa ? "ja" : undefined}>{q.options[q.answer]}</span></>}
+        </span>
         <div className="flex items-center justify-between">
           <p className="text-sm font-extrabold tracking-wide text-stone-400 uppercase">
             <span className="text-2xl font-black text-stone-800 tabular-nums">{right}</span> right
@@ -205,16 +216,21 @@ export function SpeedRound({
               {right} right of {asked.length} · best run {best}
             </p>
             {error ? (
-              <button type="button" onClick={() => void save()} className={btn.red}>
-                Try saving again
-              </button>
+              <>
+                <p role="alert" className="font-bold text-rose-600">
+                  {error}
+                </p>
+                <button type="button" onClick={() => void save()} className={btn.red}>
+                  Try saving again
+                </button>
+              </>
             ) : (
               <p className="text-sm font-bold text-stone-400">Saving…</p>
             )}
           </div>
         ) : (
           <div key={i} className="animate-rise space-y-6 low:space-y-3">
-            <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-3xl bg-white p-6 low:min-h-24 low:p-3 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
+            <div ref={card} tabIndex={-1} className="flex min-h-36 outline-none flex-col items-center justify-center gap-2 rounded-3xl bg-white p-6 low:min-h-24 low:p-3 text-center shadow-[0_1px_2px_rgba(28,25,23,0.05),0_12px_32px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06]">
               {q.picture ? (
                 // eslint-disable-next-line @next/next/no-img-element -- small static picture
                 <img src={q.picture} alt="" width={112} height={112} className="size-24 object-contain low:size-16" />

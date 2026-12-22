@@ -32,17 +32,17 @@ export default async function Shop() {
           const full = item.max !== null && held !== null && held >= item.max;
           return (
             <li key={item.id}>
-              <Tile className="flex items-center gap-4">
+              <Tile className="flex flex-wrap items-center justify-end gap-4">
                 <span className={`flex size-16 shrink-0 items-center justify-center rounded-2xl ${COLOR[item.id]}`}>
                   <Icon className="size-8" aria-hidden />
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[7rem] flex-1">
                   <p className="text-lg font-black">{item.name}</p>
                   <p className="text-sm font-bold text-stone-500">{item.text}</p>
                   {held !== null ? <p className="mt-1 text-sm font-extrabold text-sky-700">{held} / {item.max} held</p> : null}
                   {item.id === "xp_boost" && boost ? <p className="mt-1 text-sm font-extrabold text-amber-600">On · {boost} min left</p> : null}
                 </div>
-                <BuyButton item={item.id} price={item.price} disabled={full || g.coins < item.price} />
+                <BuyButton item={item.id} name={item.name} price={item.price} disabled={full || g.coins < item.price} />
               </Tile>
             </li>
           );

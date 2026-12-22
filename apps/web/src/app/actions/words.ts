@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { requireSession } from "@/lib/auth";
-import type { GlossEntry } from "@/lib/glossary";
+import type { GrammarDetailView } from "@/components/grammar-card";
+import { entriesIn, type GlossEntry } from "@/lib/glossary";
+import { grammarPoints, myWords } from "@/lib/server/dictionary";
 
 const PICTURE = /^\/words\/V\d+\.webp$/;
 const LEVEL = /^N[1-5]$/;
@@ -37,4 +39,20 @@ export async function setSaved(entry: GlossEntry, save: boolean): Promise<boolea
   );
   revalidatePath("/vocabulary/list");
   return !error;
+}
+
+/** The words met in lessons after the first `from` of them (the dictionary's start page has those). */
+export async function moreWords(from: number): Promise<GlossEntry[]> {
+  const s = await requireSession();
+  return (await myWords(s)).slice(Math.max(0, Math.floor(Number(from) || 0)));
+}
+
+/** A grammar point the student has met, explained in full, with the words met that can be tapped in it. */
+export async function grammarDetail(code: string): Promise<{ detail: GrammarDetailView; words: GlossEntry[] } | null> {
+  const s = await requireSession();
+  const [points, words] = await Promise.all([grammarPoints(s), myWords(s)]);
+  const g = points.find((x) => x.met && x.code === code);
+  if (!g) return null;
+  const detail = g.detail ?? { form: [], points: [], examples: g.examples, mistakes: [] };
+  return { detail, words: entriesIn(detail, words) };
 }

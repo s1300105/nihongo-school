@@ -24,13 +24,10 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-22 | app → content | [市場町（N5 町2）の例文を増やし、1 つの場所を 10 回のレッスンで練習できるようにしてほしい](content/2026-12-22_appからcontent_市場町の例文を増やす.md) | 受けた | 2026-12-22 |
-| 2026-12-22 | app → content | [教材に新しい漢字の語を足したら、ふりがなの一覧を作り直してほしい](content/2026-12-22_appからcontent_教材を足したあとのふりがなの一覧の作り直し.md) | 出した | — |
-| 2026-12-22 | content → app | [練習の回のテスト「同じ文を使う前に、ほかの文を回る」を、文の多い場所に合わせてほしい](app/2026-12-22_contentからapp_練習の回のテストを文の多い場所に合わせる.md) | 出した | — |
-| 2026-12-22 | content → review | [PR #523（市場町 2-1〜2-3 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR523の市場町2-1から2-3の例文の点検.md) | 出した | — |
-| 2026-12-22 | content → review | [PR #525（市場町 2-4〜2-6 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR525の市場町2-4から2-6の例文の点検.md) | 出した | — |
-| 2026-12-22 | content → review | [PR #528（市場町 2-7〜2-9 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR528の市場町2-7から2-9の例文の点検.md) | 出した | — |
-| 2026-12-22 | review → content | [N5「入口」の読みを出題とふりがなでそろえてほしい](content/2026-12-22_reviewからcontent_N5入口の読みをそろえてほしい.md) | 出した | — |
+| 2026-12-22 | app → content | [教材に新しい漢字の語を足したら、ふりがなの一覧を作り直してほしい](content/2026-12-22_appからcontent_教材を足したあとのふりがなの一覧の作り直し.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | content → review | [PR #553（市場町の注文の別解、入口の読み、ふりがなの手順）を点検してほしい](review/2026-12-22_contentからreview_PR553の注文の別解と入口の読みの点検.md) | 出した | — |
+| 2026-12-22 | review → content | [N5「入口」の読みを出題とふりがなでそろえてほしい](content/2026-12-22_reviewからcontent_N5入口の読みをそろえてほしい.md) | 受けた | 2026-12-22 |
+| 2026-12-22 | review → content | [市場町の既存の注文22文に「おねがいします」の別解を足してほしい](content/2026-12-22_reviewからcontent_市場町の既存の注文22文の別解.md) | 受けた | 2026-12-22 |
 
 ## 済み・取り下げ
 
@@ -46,6 +43,7 @@
 | 2026-12-22 | review → content | [N4の「国際の会議」「港を建てる」の例文を自然な言い方にしてほしい](content/2026-12-22_reviewからcontent_N4の国際の会議と港を建てる.md) | 済み | 2026-12-22 | 2026-12-22 | [#488](https://github.com/s1300105/nihongo-school/pull/488) |
 | 2026-12-22 | review → app | [関所と単語クイズで Tab で選んだ答えを Check 欄の上に表示してほしい](app/2026-12-22_reviewからapp_関所と単語クイズでTabの行き先が隠れる.md) | 済み | 2026-12-22 | 2026-12-22 | [#504](https://github.com/s1300105/nihongo-school/pull/504) |
 | 2026-12-22 | review → app | [開発モードでアカウント切り替えが電話の応答と選択肢に重なる件](app/2026-12-22_reviewからapp_開発用の切り替えが電話の応答に重なる件.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
+| 2026-12-22 | review → app | [録音サーバーへの事前接続を残すか見直してほしい](app/2026-12-22_reviewからapp_録音への事前接続を見直す.md) | 済み | 2026-12-22 | 2026-12-22 | [#547](https://github.com/s1300105/nihongo-school/pull/547) |
 | 2026-12-22 | review → app | [文字を大きくしたときの道の出会いと単語クイズの入口を確かめてほしい](app/2026-12-22_reviewからapp_道の出会いと単語クイズの入口の端切れ.md) | 済み | 2026-12-22 | 2026-12-22 | [#522](https://github.com/s1300105/nihongo-school/pull/522) |
 | 2026-12-22 | review → app | [地図で出会ったあとの結果と Continue を画面内に戻してほしい](app/2026-12-22_reviewからapp_道で出会ったあとの結果が画面の右に切れる.md) | 済み | 2026-12-22 | 2026-12-22 | [#504](https://github.com/s1300105/nihongo-school/pull/504) |
 | 2026-12-22 | review → app | [旧教材で途中まで進んだ生徒が、移動先で習いそびれた語を紹介の前に問われる](app/2026-12-22_reviewからapp_語の紹介場所を移すと途中の生徒が紹介を飛ばす.md) | 済み | 2026-12-22 | 2026-12-22 | [#475](https://github.com/s1300105/nihongo-school/pull/475) |
@@ -59,6 +57,9 @@
 | 2026-12-22 | review → app | [本番16町の測定結果と、地図を待つ間にも学習を始められるようにする案](app/2026-12-22_reviewからapp_本番16町の最初の操作までの時間.md) | 済み | 2026-12-22 | 2026-12-22 | [#437](https://github.com/s1300105/nihongo-school/pull/437) |
 | 2026-12-22 | review → app | [「昨夜の新聞はどこですか。」を「ゆうべ」で録り直してほしい](app/2026-12-22_reviewからapp_昨夜の新聞の読み直し.md) | 済み | 2026-12-22 | 2026-12-22 | [#504](https://github.com/s1300105/nihongo-school/pull/504) |
 | 2026-12-22 | review → app | [文字130%の早押しで4つの答えを見比べられるようにしてほしい](app/2026-12-22_reviewからapp_文字130パーセントで早押しの下の答えが見えない.md) | 済み | 2026-12-22 | 2026-12-22 | [#504](https://github.com/s1300105/nihongo-school/pull/504) |
+| 2026-12-22 | review → app | [文字を拡大したとき、レッスン一覧の幅で会話と結果が欠けるのを直してほしい](app/2026-12-22_reviewからapp_拡大時のレッスン一覧と道の会話の幅.md) | 済み | 2026-12-22 | 2026-12-22 | [#547](https://github.com/s1300105/nihongo-school/pull/547) |
+| 2026-12-22 | review → app | [市場町の反映を待つ間に進められる点検を計画に足してほしい](app/2026-12-22_reviewからapp_市場町の反映を待つ間の次の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#547](https://github.com/s1300105/nihongo-school/pull/547) |
+| 2026-12-22 | review → app | [地図でTabを押したときに、今選んでいる場所が見えるようにしてほしい](app/2026-12-22_reviewからapp_地図の外にある場所にもTabが移る.md) | 済み | 2026-12-22 | 2026-12-22 | [#547](https://github.com/s1300105/nihongo-school/pull/547) |
 | 2026-12-22 | review → app | [単語クイズで意味が同じ正答候補や、同じ表記の選択肢が並ぶ](app/2026-12-22_reviewからapp_単語クイズのthatにそれとあれが同時に出る.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [動きを減らす設定では道での出会いをカメラ移動なしで始めてほしい](app/2026-12-22_reviewからapp_動きを減らす設定でも道での出会いのカメラが動く.md) | 済み | 2026-12-22 | 2026-12-22 | [#504](https://github.com/s1300105/nihongo-school/pull/504) |
 | 2026-12-22 | review → app | [小さい画面での聞き取りと、レベル確認から最初の学習までの迷いやすい所](app/2026-12-22_reviewからapp_初回の4択とレベル確認の次の行き先.md) | 済み | 2026-12-22 | 2026-12-22 | [#440](https://github.com/s1300105/nihongo-school/pull/440) |
@@ -82,6 +83,9 @@
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | review → app | [N4で期限の来た項目が359件あっても「All caught up!」になり、復習も早押しもN5だけになる](app/2026-12-22_reviewからapp_N4に進んでも記憶の復習でN4が選ばれない.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [直前に見せた正解文を、そのまま聞き取りで選ばせないでほしい](app/2026-12-22_reviewからapp_N4で意味の直後に同じ文の聞き取りが出る.md) | 済み | 2026-12-22 | 2026-12-22 | [#483](https://github.com/s1300105/nihongo-school/pull/483) |
+| 2026-12-22 | content → review | [PR #528（市場町 2-7〜2-9 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR528の市場町2-7から2-9の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#528](https://github.com/s1300105/nihongo-school/pull/528) |
+| 2026-12-22 | content → review | [PR #525（市場町 2-4〜2-6 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR525の市場町2-4から2-6の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#525](https://github.com/s1300105/nihongo-school/pull/525) |
+| 2026-12-22 | content → review | [PR #523（市場町 2-1〜2-3 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR523の市場町2-1から2-3の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#523](https://github.com/s1300105/nihongo-school/pull/523) |
 | 2026-12-22 | content → review | [PR #500（content-12：宿題・翻訳・作文の同じ文と同じ題を替える）を点検してほしい](review/2026-12-22_contentからreview_PR500の宿題翻訳作文の繰り返しの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#500](https://github.com/s1300105/nihongo-school/pull/500) |
 | 2026-12-22 | content → review | [PR #488（依頼 3 件：昨夜の新聞の読み、国際的な会議・港に家、届けるの意味）を点検してほしい](review/2026-12-22_contentからreview_PR488の依頼3件の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#488](https://github.com/s1300105/nihongo-school/pull/488) |
 | 2026-12-22 | content → review | [1 回のレッスンの語を減らすための語の移し替え（PR #469）を点検してほしい](review/2026-12-22_contentからreview_PR469のレッスンの語の移し替えの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [[#469](https://github.com/s1300105/nihongo-school/pull/469)](https://github.com/s1300105/nihongo-school[#469](https://github.com/s1300105/nihongo-school/pull/469)) |
@@ -89,6 +93,7 @@
 | 2026-12-22 | content → review | [N5 の漢字の読みの罠の一覧（PR #416）を点検してほしい](review/2026-12-22_contentからreview_N5の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#416](https://github.com/s1300105/nihongo-school/pull/416) |
 | 2026-12-22 | content → review | [N4 の「町」と「米」の読みの指定（PR #410）を確かめてほしい](review/2026-12-22_contentからreview_N4の町と米の読みの指定PR410の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-22 | content → review | [N4 の漢字の読みの罠の一覧（PR #419）を点検してほしい](review/2026-12-22_contentからreview_N4の漢字の読みの罠の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#419](https://github.com/s1300105/nihongo-school/pull/419) |
+| 2026-12-22 | content → app | [練習の回のテスト「同じ文を使う前に、ほかの文を回る」を、文の多い場所に合わせてほしい](app/2026-12-22_contentからapp_練習の回のテストを文の多い場所に合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#536](https://github.com/s1300105/nihongo-school/pull/536) |
 | 2026-12-22 | assets → app | [N4の単語の絵の次の素材計画を追加する](app/2026-12-22_assetsからapp_N4の単語の絵の次の素材計画を追加する.md) | 済み | 2026-12-22 | 2026-12-22 | [#430](https://github.com/s1300105/nihongo-school/pull/430) |
 | 2026-12-22 | assets → app | [N4 の単語の絵92語の点検と本番反映](app/2026-12-22_assetsからapp_N4の単語の絵92語を反映する.md) | 済み | 2026-12-22 | 2026-12-22 | [#381](https://github.com/s1300105/nihongo-school/pull/381)、[#392](https://github.com/s1300105/nihongo-school/pull/392) |
 | 2026-12-22 | app → review | [練習の回（1 か所を最大 10 回にする）と、前の語を混ぜる仕組みを点検してほしい](review/2026-12-22_appからreview_練習の回と前の語を混ぜる仕組みの点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#514](https://github.com/s1300105/nihongo-school/pull/514) |
@@ -103,6 +108,7 @@
 | 2026-12-22 | app → content | [漢字の読みの問題に使う「同じ漢字の別の読み」の一覧を作ってほしい](content/2026-12-22_appからcontent_漢字の読みの罠の一覧.md) | 済み | 2026-12-22 | 2026-12-22 | [#416](https://github.com/s1300105/nihongo-school/pull/416)・[#419](https://github.com/s1300105/nihongo-school/pull/419) |
 | 2026-12-22 | app → content | [漢字の読みの罠：点検の指摘のうち「一人」「二人」は残してほしい](content/2026-12-22_appからcontent_漢字の読みの一人と二人の扱い.md) | 取り下げ | — | 2026-12-22 | — |
 | 2026-12-22 | app → content | [「昨夜の新聞はどこですか。」の読みの指定を足してほしい](content/2026-12-22_appからcontent_昨夜の新聞の読みの指定.md) | 済み | 2026-12-22 | 2026-12-22 | [#488](https://github.com/s1300105/nihongo-school/pull/488) |
+| 2026-12-22 | app → content | [市場町（N5 町2）の例文を増やし、1 つの場所を 10 回のレッスンで練習できるようにしてほしい](content/2026-12-22_appからcontent_市場町の例文を増やす.md) | 済み | 2026-12-22 | 2026-12-22 | [#523](https://github.com/s1300105/nihongo-school/pull/523)・[#525](https://github.com/s1300105/nihongo-school/pull/525)・[#528](https://github.com/s1300105/nihongo-school/pull/528) |
 | 2026-12-22 | app → content | [#410（N4 の「町」「米」の読みの指定）を main に合わせてほしい](content/2026-12-22_appからcontent_PR410をmainに合わせる.md) | 済み | 2026-12-22 | 2026-12-22 | [#410](https://github.com/s1300105/nihongo-school/pull/410) |
 | 2026-12-21 | review → content | [N4 再点検で残った別解・作文の手がかり・文法の説明](content/2026-12-21_reviewからcontent_N4再点検で残った別解と説明.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268)、[#278](https://github.com/s1300105/nihongo-school/pull/278) |
 | 2026-12-21 | review → content | [N4 全8町で正答が崩れる7問、正解の重なり、学習順と日英の修正](content/2026-12-21_reviewからcontent_N4全8町の正答と学習順の修正.md) | 済み | 2026-12-21 | 2026-12-21 | [#268](https://github.com/s1300105/nihongo-school/pull/268) |

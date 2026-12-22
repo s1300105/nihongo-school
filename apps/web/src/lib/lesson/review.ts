@@ -16,7 +16,7 @@ import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { makeNotebook } from "./notebook";
-import { strengthOf, type Memory, type Strength } from "@/lib/memory";
+import { type Held, strengthOf, type Strength } from "@/lib/memory";
 import { readsSentence } from "./readable";
 
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
@@ -47,7 +47,7 @@ export function reviewables(places: readonly PlaceData[]) {
  */
 export function pickReview(
   met: Iterable<string>,
-  memory: ReadonlyMap<string, Pick<Memory, "due_at" | "stability" | "lapses" | "last_grade">>,
+  memory: ReadonlyMap<string, Omit<Held, "code">>,
   now: Date,
   first: ReadonlySet<string> = new Set(),
 ) {
@@ -76,7 +76,7 @@ export function pickReview(
  * could ask about). The rank with the most due: a student who has gone on to N4 gets N4 while more of it waits, and
  * N5 again once more of N5 does. When nothing is due anywhere, or as many, the highest rank with enough to ask.
  */
-export function pickRank(ranks: readonly { rank: string; codes: readonly string[] }[], memory: ReadonlyMap<string, Pick<Memory, "due_at">>, now: Date): string | null {
+export function pickRank(ranks: readonly { rank: string; codes: readonly string[] }[], memory: ReadonlyMap<string, Pick<Held, "due_at">>, now: Date): string | null {
   const t = now.getTime();
   const all = ranks
     .filter((r) => r.codes.length)
@@ -95,7 +95,7 @@ export type ReviewInput = {
   met: Set<string>; // items the student has met (in lessons or reviews)
   /** Items of the ranks below, taken as known for reading only (at N4, a sentence's N5 words): never asked or graded. */
   known?: ReadonlySet<string>;
-  memory: Map<string, Memory>;
+  memory: ReadonlyMap<string, Held>;
   now: Date;
   seed: number;
   gated: boolean; // not every kana learned yet: no sentence cut into pieces, no notebook

@@ -32,15 +32,15 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
         <p className={`${clear} text-lg font-black text-[#c9f0d6]`}>Kappa&apos;s pond</p>
         {!review ? (
           <>
-            <h1 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>Nothing to review yet</h1>
+            <h2 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>Nothing to review yet</h2>
             <p className="mt-3 max-w-sm font-bold text-[#e6f2e9]">What you learn in town comes back here, just before you forget it.</p>
           </>
         ) : review.due ? (
           <>
-            <h1 className={`${clear} mt-1 flex flex-wrap items-baseline gap-x-3`}>
+            <h2 className={`${clear} mt-1 flex flex-wrap items-baseline gap-x-3`}>
               <span className="text-6xl leading-none font-black sm:text-[88px]">{review.due}</span>
               <span className="text-xl font-black sm:text-2xl">due today</span>
-            </h1>
+            </h2>
             {review.homework ? (
               <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
                 <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Correct Kappa&apos;s notebook
@@ -49,7 +49,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
           </>
         ) : (
           <>
-            <h1 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>All caught up!</h1>
+            <h2 className={`${clear} mt-2 text-3xl font-black sm:text-5xl`}>All caught up!</h2>
             <p className="mt-3 font-bold text-[#e6f2e9]">Nothing is due. You can still practice.</p>
           </>
         )}

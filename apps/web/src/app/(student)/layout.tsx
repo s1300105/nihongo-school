@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { AppShell, type NavItem } from "@/components/app-shell";
 import { DevSwitchSlot } from "@/components/dev-switch-slot";
 import { StatsBar } from "@/components/game/stats-bar";
-import { WarmSpeech } from "@/components/play/warm-speech";
 import { requireSession, type Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { loadGame } from "@/lib/server/game";
@@ -27,7 +26,6 @@ export default async function StudentLayout({ children }: { children: React.Reac
   return (
     <AppShell nav={nav} mobileTabs game top={<Suspense fallback={<div className="h-[42px]" />}><Stats s={s} /></Suspense>}>
       {children}
-      <WarmSpeech />
       <Suspense><DevSwitchSlot userId={s.userId} /></Suspense>
     </AppShell>
   );

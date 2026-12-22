@@ -4,6 +4,8 @@
 
 /* A low screen: a small phone, or a taller one with the browser's bars showing. */
 @custom-variant low (@media (max-height: 740px));
+/* A phone held sideways. */
+@custom-variant flat (@media (max-height: 480px) and (orientation: landscape));
 /* A narrow screen: the smallest phones, or a page made larger with the browser's zoom (375 px at 130% is 288 px). */
 @custom-variant narrow (@media (max-width: 359px));
 /* The same for the bar at the top, which also gives way when the letters are made larger (its header is a container,
@@ -70,6 +72,8 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
 .link { @apply font-medium text-brand underline-offset-4 hover:underline; }
 
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+/* (what a script moves the focus to, for a screen reader to read on from there: not a control, so no ring) */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 /*
  * Kappa's notebook (河童の帳面): the look of every lesson (components/play/player.tsx). The page is washi paper,

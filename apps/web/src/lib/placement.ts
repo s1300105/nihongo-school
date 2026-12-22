@@ -1,4 +1,4 @@
-/** Level check: 15 multiple-choice questions, five per level band. */
+/** Level check: up to 15 multiple-choice questions, five per level band. */
 export type Question = { q: string; options: string[]; answer: number; band: 1 | 2 | 3 };
 
 export const QUESTIONS: Question[] = [
@@ -26,4 +26,11 @@ export function scorePlacement(answers: (number | null)[]): { score: number; lev
   if (band(2) >= 4 && band(3) >= 3) return { score, level: "n3" };
   if (band(1) >= 4 && band(2) >= 2) return { score, level: "n4" };
   return { score, level: "n5" };
+}
+
+/** Whether the answers so far already settle the level: the same whether every question left goes right or wrong
+ * (a beginner is not asked all of N3's questions). */
+export function placementSettled(answers: readonly (number | null)[]): boolean {
+  const best = QUESTIONS.map((q, i) => (i < answers.length ? answers[i] : q.answer));
+  return scorePlacement([...answers]).level === scorePlacement(best).level;
 }

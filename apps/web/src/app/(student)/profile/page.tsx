@@ -33,9 +33,10 @@ export default async function Profile() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div className="flex items-center gap-4 narrow:gap-2.5">
+      {/* (the text keeps a least width in rem here, in the shop and in the leagues: with larger letters what follows it takes a line of its own) */}
+      <div className="flex flex-wrap items-center gap-4 narrow:gap-2.5">
         <span className="flex size-20 shrink-0 narrow:size-14 items-center justify-center rounded-full bg-kappa text-3xl font-black text-white shadow-[0_5px_0_var(--color-kappa-strong)]">{name.slice(0, 1)}</span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[6.5rem] flex-1 narrow:min-w-0">
           <h1 className="text-2xl leading-tight break-words narrow:text-lg font-black">{name}</h1>
           <p className="font-bold text-stone-400">Joined {profile ? new Date(profile.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : ""}</p>
         </div>
@@ -48,8 +49,8 @@ export default async function Profile() {
       <ul className="grid grid-cols-2 gap-3">
         {stats.map((x) => (
           <li key={x.label}>
-            <Tile className="flex items-center gap-3 p-4">
-              <x.icon className={`size-7 ${x.color}`} fill={x.icon === Flame || x.icon === Zap ? "currentColor" : "none"} aria-hidden />
+            <Tile className="flex h-full flex-wrap items-center gap-x-3 p-4">
+              <x.icon className={`size-7 shrink-0 ${x.color}`} fill={x.icon === Flame || x.icon === Zap ? "currentColor" : "none"} aria-hidden />
               <div>
                 <p className="text-xl font-black">{x.value}</p>
                 <p className="text-sm font-bold text-stone-400">{x.label}</p>
@@ -93,6 +94,7 @@ export default async function Profile() {
               key={o.xp}
               name="xp"
               value={o.xp}
+              aria-pressed={o.xp === g.daily_goal}
               className={`rounded-2xl border-2 px-3 py-3 text-center transition ${o.xp === g.daily_goal ? "border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#7dc6ee]" : "border-stone-200 shadow-[0_3px_0_#e7e5e4] hover:bg-stone-50"}`}
             >
               <span className="block font-black">{o.label}</span>

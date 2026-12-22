@@ -144,7 +144,9 @@ function useTalk(call: BuiltCall, finish: (said: number, total: number) => Promi
 
   const save = async () => {
     setSaving(true);
-    const out = await finish(said.filter((s) => s.ok).length, turns.length);
+    setError(null);
+    // (with no connection the call itself throws)
+    const out = await finish(said.filter((s) => s.ok).length, turns.length).catch(() => ({ error: "Could not save. Check your connection." }));
     setSaving(false);
     if ("error" in out) setError(out.error);
     else setReward(out);
@@ -197,7 +199,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
   if (phase === "meeting") {
     // Out of the blue: the yokai hops out onto the road and speaks to you.
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 ${look.bg} ${look.ink}`}>
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
         <Glow />
         <div className="relative flex flex-col items-center gap-2 text-center">
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
@@ -210,7 +212,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
           </span>
           <CallerMascot who={call.from} action="wave" size={240} />
         </div>
-        <div className="relative flex w-full max-w-xs flex-col items-center gap-3">
+        <div className="relative flex w-full max-w-xs flex-col items-center gap-3 flat:w-40">
           <button type="button" onClick={connect} className={`${btn.green} w-full`}>
             <MessageCircle className="size-5" aria-hidden /> Talk
           </button>
@@ -224,7 +226,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
 
   if (phase === "ringing" || phase === "dialing") {
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 ${look.bg} ${look.ink}`}>
+      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
         <Glow />
         <div className="relative flex flex-col items-center gap-2 text-center">
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
@@ -240,7 +242,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
           </span>
         </div>
         {phase === "ringing" ? (
-          <div className="relative flex w-full max-w-xs items-start justify-between">
+          <div className="relative flex w-full max-w-xs items-start justify-between flat:w-48">
             <RoundButton label="Later" onClick={() => router.push(exitHref)} tone="red">
               <PhoneOff className="size-8" aria-hidden />
             </RoundButton>
@@ -262,7 +264,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
   return (
     <div className={`relative flex h-dvh flex-col ${look.bg} ${look.ink}`}>
       <Glow />
-      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5">
+      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5 flat:pt-2">
         <span className="size-11 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
           <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
@@ -306,7 +308,7 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
         <>
           {/* (on a short screen the caller steps out while you answer: their last line and its replay stay in view,
               the face in the header is enough; review of N4's calls) */}
-          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
+          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 flat:hidden ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
@@ -376,6 +378,10 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
 
   return (
     <>
+      {/* (the bubbles come and go: what they say is told from one place that stays) */}
+      <span className="sr-only" aria-live="polite">
+        {phase === "talking" && bubbles.length ? <Heard b={bubbles[bubbles.length - 1]} name={CHARACTERS[call.from].name} english={english} /> : null}
+      </span>
       <div ref={anchors.them} className="pointer-events-none absolute top-0 left-0 z-10" style={{ visibility: "hidden" }}>
         {them && phase === "talking" && them.who === "them" ? (
           <div key={bubbles.lastIndexOf(them)} className="pointer-events-auto absolute bottom-0 left-0 w-max max-w-[min(27rem,86vw)] -translate-x-1/2 animate-rise">
@@ -406,7 +412,7 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
       </div>
 
       {phase === "talking" ? (
-        <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flex items-center gap-2">
+        <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flat:top-3 flex items-center gap-2">
           <button
             type="button"
             onClick={toggleEnglish}
@@ -453,6 +459,17 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
           <YourTurn key={at} line={turn} onAnswered={answered} />
         </div>
       ) : null}
+    </>
+  );
+}
+
+/** One line of a talk, for a screen reader. */
+function Heard({ b, name, english }: { b: Bubble; name: string; english: boolean }) {
+  return (
+    <>
+      {b.who === "them" ? `${name}: ` : b.ok ? "You said, right: " : "Not quite. You could say: "}
+      <span lang="ja">{b.ja}</span>
+      {b.who === "them" && english ? ` ${b.en}` : null}
     </>
   );
 }
@@ -552,6 +569,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
         ) : (
           <div key={i} className="animate-rise flex flex-col items-end gap-1">
             <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
+              <span className="sr-only">{b.ok ? "You said, right:" : "Not quite. You could say:"} </span>
               <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
             </div>
             {b.heard !== null && !b.ok ? <p className={`jp text-xs font-bold ${sub}`}>You said: {b.heard || "…"}</p> : null}
@@ -581,6 +599,11 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   const [wrongTaps, setWrongTaps] = useState<string[]>([]);
   const rec = useRef<Recognizer | null>(null);
   const options = useMemo(() => shuffle([line.ja, ...line.wrong]), [line]);
+  // The focus comes to what to say, unless it is on something still there (the line to hear again).
+  const task = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!document.activeElement || document.activeElement === document.body) task.current?.focus({ preventScroll: true });
+  }, [missed]);
 
   useEffect(() => {
     const can = !!recognizerClass();
@@ -653,9 +676,12 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
   };
 
   return (
-    <div className="animate-rise relative max-h-[62dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
-      <div className="mx-auto max-w-xl space-y-4">
-        <div>
+    <div className="animate-rise relative max-h-[62dvh] flat:max-h-[70dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 flat:pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] flat:pb-[max(0.5rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
+      <div className="mx-auto max-w-xl space-y-4 flat:space-y-2">
+        <span className="sr-only" aria-live="polite">
+          {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? `Not that one. Try another: ${options.length - wrongTaps.length} left.` : ""}
+        </span>
+        <div ref={task} tabIndex={-1} className="outline-none">
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
           <p className="text-xl font-black">{line.task}</p>
         </div>
@@ -693,14 +719,14 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
               {done ? <Check className="size-9" strokeWidth={3} aria-hidden /> : <Mic className="size-9" aria-hidden />}
             </button>
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
+              <p aria-live="polite" className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
               {heard !== null && !done ? (
                 <p className="jp text-base">
                   <span className="mr-1.5 text-xs font-bold text-stone-400">I heard:</span>
                   {heard || "…"}
                 </p>
               ) : null}
-              {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+              {problem ? <p role="alert" className="text-sm font-bold text-rose-600">{problem}</p> : null}
               {hint ? (
                 <button type="button" onClick={() => speak(line.ja)} className="jp flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-1.5 text-left text-lg text-sky-900 ring-1 ring-sky-200">
                   {ruby(line.ja)} <Volume2 className="size-4 shrink-0" aria-hidden />
@@ -709,7 +735,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
             </div>
           </div>
         ) : (
-          <div className="grid gap-2.5">
+          <div className="grid gap-2.5 flat:grid-cols-2">
             {options.map((o) => {
               const wrong = wrongTaps.includes(o);
               const right = done && o === line.ja;
@@ -789,6 +815,8 @@ function Ended({
   const ruby = useRuby();
   const right = said.filter((s) => s.ok).length;
   const missed = said.filter((s) => !s.ok);
+  const head = useRef<HTMLHeadingElement>(null);
+  useEffect(() => head.current?.focus({ preventScroll: true }), []);
   return (
     <div className="relative mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4">
       <div className="flex flex-col items-center pt-2 text-center">
@@ -798,7 +826,7 @@ function Ended({
             <CallerMascot who={call.from} action={action} size={140} />
           </div>
         ) : null}
-        <h1 className="mt-1 text-3xl font-black">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
+        <h1 ref={head} tabIndex={-1} className="mt-1 text-3xl font-black outline-none">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
           {clock(seconds)} · {right} of {said.length} said right · {place}
         </p>
@@ -838,10 +866,18 @@ function Ended({
       <div className="sticky bottom-0 mt-auto pt-5 pb-6">
         {error ? (
           <div className="space-y-3 text-center">
-            <p className="font-bold text-rose-600">{error}</p>
-            <Link href={exitHref} className={`${btn.green} w-full`}>
-              Back
-            </Link>
+            {/* (on its own card: the list above scrolls behind it) */}
+            <p role="alert" className="rounded-2xl bg-white px-4 py-2 font-bold text-rose-600 shadow-[0_8px_24px_-10px_rgba(120,80,40,0.5)]">
+              {error}
+            </p>
+            <div className="flex gap-3">
+              <Link href={exitHref} className={btn.white}>
+                Leave
+              </Link>
+              <button type="button" onClick={onFinish} className={`${btn.green} flex-1`}>
+                Try again
+              </button>
+            </div>
           </div>
         ) : (
           <button type="button" onClick={onFinish} disabled={saving} className={`${btn.green} w-full`}>

@@ -9,14 +9,13 @@ import { buildPracticeLesson } from "@/lib/lesson/practice";
 import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { pickRank, readableSentences } from "@/lib/lesson/review";
+import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
-import { allContent, rankItems, syllabusPlaces } from "./syllabus";
+import { allContent, rankContent, rankItems, syllabusPlaces } from "./syllabus";
 import { allRows } from "./rows";
 import { belowRank, taughtBefore } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
-
-type PlaceRow = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: { number: number; map: string | null } };
 
 /** Every syllabus place of a rank (or of several) with the student's finished lessons there (another student's, for
  * an admin). */
@@ -48,31 +47,13 @@ const LOOK_BACK = 8;
 const BACK_WORDS = 8;
 const BACK_PLACES = 4;
 
-// (an embedded one-to-one row comes as an object, or as a list of one)
-type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
-const placeData = (rows: unknown): PlaceData[] =>
-  ((rows ?? []) as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
-    const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
-    return c?.content ? [{ seq: p.seq, content: c.content }] : [];
-  });
-
 /** One lesson of a place, built for this student (what they have met so far), or null if it has no content. */
 export async function loadPlaceLesson(s: Session, placeId: string, lesson: number) {
-  const { data: row } = await s.supabase
-    .from("syllabus_places")
-    .select("id, seq, number, scene_en, rank, syllabus_towns(number, map)")
-    .eq("id", placeId)
-    .maybeSingle();
-  const place = row as unknown as PlaceRow | null;
+  const place = (await syllabusPlaces(s)).find((p) => p.id === placeId);
   if (!place) return null;
-  const [{ data: here }, { data: recent }, before, { data: seen }, { count }, { data: memory }, items] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content").eq("place_id", placeId).maybeSingle(),
-    s.supabase
-      .from("syllabus_places")
-      .select("seq, syllabus_content(content)")
-      .eq("rank", place.rank)
-      .lt("seq", place.seq)
-      .gte("seq", place.seq - LOOK_BACK),
+  // (the content is the copy the server keeps: it is read, never changed)
+  const [content, before, { data: seen }, { count }, { data: memory }, items] = await Promise.all([
+    rankContent(s, place.rank),
     taughtBefore(s, place.rank, place.seq),
     s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).eq("rank", place.rank),
     s.supabase
@@ -85,21 +66,20 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
     s.supabase.from("item_memory").select("code, due_at, last_review_at, last_grade").eq("student_id", s.userId).eq("rank", place.rank),
     rankItems(s, place.rank),
   ]);
+  const here = content.find((p) => p.seq === place.seq);
   if (!here) return null;
-  const hereContent = here.content as BuiltPlace;
+  const hereContent = here.content;
   const practice = practiceOf(hereContent.practice);
   const index = practiceIndex(lesson);
   if (index > practice) return null;
-  const earlier = placeData(recent);
+  const earlier = content.filter((p) => p.seq < place.seq && p.seq >= place.seq - LOOK_BACK);
   // The words met at places before this one that wait most to be met again, and the places that teach them.
   const seqOf = new Map(items.map((i) => [i.code, i.seq]));
   const met = (seen ?? []).filter((x) => x.seen > 0 && x.code.startsWith("V") && (seqOf.get(x.code) ?? Infinity) < place.seq).map((x) => x.code as string);
   const waiting = waitingOf(met, new Map(((memory ?? []) as Memory[]).map((m) => [m.code, m])), new Date());
   const far = [...waiting].filter(([c]) => seqOf.get(c)! < place.seq - LOOK_BACK).sort((a, b) => b[1] - a[1]);
   const farSeqs = [...new Set(far.slice(0, BACK_WORDS).map(([c]) => seqOf.get(c)!))].slice(0, BACK_PLACES);
-  const back = farSeqs.length
-    ? placeData((await s.supabase.from("syllabus_places").select("seq, syllabus_content(content)").eq("rank", place.rank).in("seq", farSeqs)).data)
-    : [];
+  const back = content.filter((p) => farSeqs.includes(p.seq));
   const plays = count ?? 0;
   const mine: PlaceData = { seq: place.seq, content: hereContent };
   const built = index
@@ -120,7 +100,8 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
   const grammar = new Set([...before, ...hereContent.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
   const glossary = glossaryOf([...back, ...earlier, mine], place.rank, seenMap, grammar);
   const gate = scriptGate(earlier, mine, lesson, glossary);
-  return { place, plays, glossary, gate, call: hereContent.call, meet: hereContent.meet, ...built };
+  const talks = { call: hereContent.call, meet: hereContent.meet };
+  return { place, plays, glossary: entriesIn([built.exercises, talks], glossary), gate, ...talks, ...built };
 }
 
 /** Kappa's Pond: kana not learned yet by this lesson are shown in romaji (null in later towns: every kana is known). */

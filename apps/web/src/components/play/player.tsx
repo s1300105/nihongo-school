@@ -5,6 +5,7 @@ import { Check, ChevronDown, Flag, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
+import { useModal } from "@/components/modal";
 import { Mascot } from "@/components/mascot";
 import type { YokaiId } from "@/lib/mascot";
 import { GlossaryProvider } from "@/components/word-card";
@@ -107,6 +108,7 @@ function Play({
   const [saving, setSaving] = useState(false);
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
+  const quitBox = useModal<HTMLDivElement>(quit, () => setQuit(false));
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
   const [rested, setRested] = useState(false); // a long lesson stops once, halfway
   const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === Math.floor(exercises.length / 2);
@@ -260,7 +262,6 @@ function Play({
   // Enter checks, then continues.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (quit && e.key === "Escape") setQuit(false);
       // (Enter also ends a word being typed in kana: that is not an answer yet)
       if (e.key !== "Enter" || e.isComposing || reward || saving || quit) return;
       if (enterPresses(document.activeElement, tabbing.current, answer.current.ready)) return;
@@ -310,7 +311,7 @@ function Play({
         </div>
       ) : null}
       {/* Top: quit, the stamps so far, sound */}
-      <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6">
+      <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6 flat:pt-2">
         <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-stone-500 ring-[1.5px] ring-stone-300 transition hover:text-stone-800">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
@@ -330,7 +331,7 @@ function Play({
       </header>
 
       {/* The exercise */}
-      <main ref={page} tabIndex={-1} aria-label="Lesson" className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20" : "py-8 low:py-5"}`} key={`${index}-${pos}`}>
+      <main ref={page} tabIndex={-1} aria-label="Lesson" className={`relative outline-none mx-auto w-full max-w-2xl flex-1 px-4 ${scene ? "pt-14 pb-8 low:pt-6 sm:pt-20 flat:pt-2!" : "py-8 low:py-5 flat:py-2!"}`} key={`${index}-${pos}`}>
         <div className="animate-rise">
           {x.kind === "intro" ? (
             <IntroView x={x} />
@@ -406,10 +407,10 @@ function Play({
 
       {/* Bottom: check / feedback */}
       <footer data-check className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4 flat:py-1.5!">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
-            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0" />
+            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />
             {result ? (
               <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
                 <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
@@ -440,7 +441,7 @@ function Play({
             </button>
           ) : error ? (
             <div className="flex items-center gap-3">
-              <p className="text-sm font-bold text-rose-600">{error}</p>
+              <p role="alert" className="text-sm font-bold text-rose-600">{error}</p>
               <button type="button" onClick={() => void saver.retry(saveWith(skipped))} className={btn.ai}>
                 Try again
               </button>
@@ -470,12 +471,12 @@ function Play({
       </footer>
 
       {quit ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal aria-label="Quit">
+        <div ref={quitBox} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 outline-none sm:items-center" role="dialog" aria-modal aria-label="Leave the lesson? You'll lose this lesson's progress.">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center ring-[1.5px] ring-stone-200">
             <Mascot character={character} action="sad" size={130} className="mx-auto" />
             <p className="mt-3 text-xl font-black">Wait, don&apos;t go!</p>
             <p className="mt-1 font-bold text-stone-500">You&apos;ll lose this lesson&apos;s progress.</p>
-            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} autoFocus>
+            <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} data-first>
               Keep learning
             </button>
             <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-600`}>
@@ -535,7 +536,7 @@ function MoreBelow() {
     <>
       <span ref={end} aria-hidden className="block" />
       {below ? (
-        <span aria-hidden className="pointer-events-none sticky bottom-37 z-10 mx-auto -mt-8 flex size-8 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-md">
+        <span aria-hidden className="pointer-events-none sticky bottom-37 z-10 -mt-8 ml-auto flat:bottom-18 flex size-8 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-md">
           <ChevronDown className="size-5" strokeWidth={3} />
         </span>
       ) : null}

@@ -24,7 +24,7 @@ import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
 import { Introduction } from "./introduction";
-import { adapt, createLook, type Quality, savedQuality, skyEnvironment } from "./look";
+import { adapt, createLook, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing } from "./clearing";
 import { buildEffects } from "./effects";
@@ -33,7 +33,7 @@ import { createNature } from "./nature";
 import { bakeAhead, dressMaterial } from "./surfaces";
 import { buildScenery, HORIZON } from "./scenery";
 import { pageHeld, whenFree } from "./hold";
-import { freeScene, keepRenderer, loadRegion, takeRenderer } from "./stay";
+import { dropRenderer, freeScene, keepRenderer, loadRegion, takeRenderer } from "./stay";
 import { createWorld, type TileInfo } from "./world";
 
 /** A region as tools/world/build.py writes it: the road (x, y, z in metres), its towns and its places, and
@@ -109,6 +109,8 @@ const SHOTS: [number, number][] = [
   [-0.5, 3.2],
 ];
 const MEET_BEAT = 1.1;
+/** How long the graphics card may be away before the town is shown as a list (milliseconds). */
+const CARD_WAIT = 3000;
 const GLIDE = 2.4;
 const PULL_BACK = 1.4;
 /** To talk, the two of them stand a little apart across the road (metres), so that from behind the kappa both are
@@ -122,6 +124,8 @@ export type MeetOnRoad = {
   who: YokaiId;
   call: BuiltCall;
   place: string;
+  /** The same talk on a page of its own, for a device that cannot draw the map. */
+  href: string;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
   finish: (said: number, total: number) => Promise<Reward | { error: string }>;
@@ -244,6 +248,7 @@ export function JourneyMap({
         : Math.max(0, stops.length - 1)
     : done;
   const [selected, setSelected] = useState(startAt);
+  const [keyed, setKeyed] = useState(-1); // the place whose marker the keyboard is on
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
   // The place last gone into (remembered on this device) is known before the map is in, so the card to start its next
@@ -254,6 +259,34 @@ export function JourneyMap({
   }, [regionId, arrive]);
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
+  // The device cannot draw in 3D (or stopped being able to): the town is a list of its places instead (PlaceList).
+  const [noMap, setNoMap] = useState(false);
+  // A phone may take the graphics card back from the page at any time: the map is made anew once it is given back.
+  const [card, setCard] = useState<"held" | "taken" | "back">("held");
+  const [built, setBuilt] = useState(0); // how many times it was made anew
+  useEffect(() => {
+    // (on the road the walk, and the talk there, go on to their end without the picture)
+    if (card === "held" || journey || noMap) return;
+    if (card === "back") {
+      setCard("held");
+      setReady(false);
+      setWalking(false);
+      setBuilt((n) => n + 1);
+      return;
+    }
+    // Not given back while the student looks on: the list.
+    let t = 0;
+    const wait = () => {
+      clearTimeout(t);
+      if (!document.hidden) t = window.setTimeout(() => setNoMap(true), CARD_WAIT);
+    };
+    wait();
+    document.addEventListener("visibilitychange", wait);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("visibilitychange", wait);
+    };
+  }, [card, journey, noMap]);
   // A yokai waits on the road: once the map is up, fetch the few clips it steps out and talks with (low priority,
   // a few hundred KB), so it moves the moment it appears instead of standing as a still while a clip loads.
   const meetWho = meet?.who;
@@ -302,6 +335,18 @@ export function JourneyMap({
     window.localStorage.setItem(introKey(regionId), "1");
     setIntroducing(false);
   };
+  // Where the keyboard goes when an introduction or a walk is over (what it was on is gone): the lesson to start here.
+  const adrift = useRef(false);
+  useEffect(() => {
+    if (journey || introducing || greeting) {
+      adrift.current = true;
+      return;
+    }
+    if (walking || !adrift.current) return;
+    adrift.current = false;
+    if (document.activeElement !== document.body) return;
+    (canvas.current?.parentElement?.querySelector<HTMLElement>("[data-start]") ?? markerEls.current[selected])?.focus({ preventScroll: true });
+  }, [journey, introducing, greeting, walking, selected]);
   const closeOverview = () => {
     setOverview(false);
     const url = new URL(window.location.href);
@@ -353,7 +398,42 @@ export function JourneyMap({
   useEffect(() => {
     if (!region || !canvas.current || !wrap.current) return;
     const box = wrap.current;
-    const { renderer, shown } = takeRenderer(canvas.current);
+    /** The town can be seen: after the trip here (if there was one, and once its clip is over), the host's welcome. */
+    const inTown = () => {
+      if (!arrive) return;
+      arrived.current = () => {
+        arrived.current = null;
+        endTrip();
+        greet.current();
+      };
+      if (movieOver.current) arrived.current();
+    };
+    let taken: ReturnType<typeof takeRenderer> | null = null;
+    try {
+      if (!noMap) taken = takeRenderer(canvas.current);
+    } catch (e) {
+      console.warn("journey map: no 3D on this device; the places are listed instead", e);
+      setNoMap(true); // (and this runs again)
+      return;
+    }
+    if (!taken) {
+      goTo.current = (i) => {
+        if (stopsRef.current) window.localStorage.setItem(placeKey(regionId), String(i));
+      };
+      setWalking(false);
+      setReady(true);
+      inTown();
+      return;
+    }
+    const { renderer, shown } = taken;
+    let whole = true; // (once the card was taken back, what it held is gone: this renderer is not kept)
+    const cardTaken = () => {
+      whole = false;
+      setCard("taken");
+    };
+    const cardBack = () => setCard("back");
+    renderer.domElement.addEventListener("webglcontextlost", cardTaken);
+    renderer.domElement.addEventListener("webglcontextrestored", cardBack);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -398,7 +478,25 @@ export function JourneyMap({
     finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
     const first = forced ?? savedQuality();
     finish.quality = first;
-    const watch = forced ? () => {} : adapt(first, (q) => (finish.quality = q));
+    const watchFrom = (q: Quality) => adapt(q, (to) => (finish.quality = to));
+    let watch: ((dt: number) => void) | null = forced ? null : watchFrom(first);
+    // The first frames are small ones; what they take tells whether to go on at full size or at low (for this visit:
+    // `watch` then measures low itself, and only a device that is slow there too is remembered as slow).
+    let starting: ((dt: number) => void) | null = null;
+    if (!forced && first !== "low") {
+      finish.sketch(true);
+      starting = startUp((slow) => {
+        starting = null;
+        if (!slow) return finish.sketch(false);
+        // (low has shaders of its own: the small frames go on until they are made, or the page would wait for them)
+        watch = null;
+        void finish.warm("low").then(free).then(() => {
+          finish.quality = "low";
+          finish.sketch(false);
+          watch = adapt("low", () => (watch = watchFrom((finish.quality = first))), true);
+        });
+      });
+    }
     const sun = new THREE.DirectionalLight(0xffe9cc, 2.4); // a low, warm sun for long soft shadows
     sun.position.set(-24, 26, 18);
     sun.castShadow = true;
@@ -744,15 +842,7 @@ export function JourneyMap({
             setReady(true); // ... and shown
             shown();
           });
-          if (arrive) {
-            // the welcome, once the clip of the trip (if any) is over too
-            arrived.current = () => {
-              arrived.current = null;
-              endTrip();
-              greet.current();
-            };
-            if (movieOver.current) arrived.current();
-          }
+          inTown();
         },
         (e) => {
           console.error("journey map: the region did not load; trying again", e);
@@ -875,6 +965,26 @@ export function JourneyMap({
       const v = p.clone().project(camera);
       return { x: ((v.x + 1) / 2) * size.w, y: ((1 - v.y) / 2) * size.h, behind: v.z > 1 };
     };
+    /**
+     * Puts a marker at its point on the map. One outside the frame waits unseen at the edge nearest to it, and shows
+     * there when the keyboard reaches it: Tab goes through every place, and never to one that cannot be seen (nor
+     * does the browser scroll the frame sideways to a button far outside).
+     */
+    const pin = (el: HTMLElement, q: { x: number; y: number; behind: boolean }) => {
+      const out = q.behind || q.x < -24 || q.x > size.w + 24 || q.y < -24 || q.y > size.h + 24;
+      const focused = document.activeElement === el;
+      let { x, y } = q;
+      if (out || focused) {
+        const mx = el.offsetWidth / 2 + 12;
+        const my = el.offsetHeight / 2 + 12;
+        // (behind the camera the projection is mirrored: its side is the other one)
+        x = THREE.MathUtils.clamp(q.behind ? (q.x < size.w / 2 ? size.w : 0) : q.x, mx, Math.max(mx, size.w - mx));
+        y = THREE.MathUtils.clamp(q.behind ? size.h / 2 : q.y, my, Math.max(my, size.h - my));
+      }
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      el.style.opacity = out && !focused ? "0" : "";
+      el.style.pointerEvents = out && !focused ? "none" : "";
+    };
 
     const lookDir = new THREE.Vector3();
     /** Takes on the air of the area at `at`, gradually. */
@@ -949,7 +1059,10 @@ export function JourneyMap({
         });
       }
       renderer.info.reset();
-      if (ready3d && finish.settle(dt)) watch(dt); // (timed once everything is drawn)
+      if (ready3d && !held()) {
+        if (starting) starting(dt);
+        else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
+      }
 
       // Fading through white, between the map and the journey.
       if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
@@ -1106,12 +1219,17 @@ export function JourneyMap({
             const q = screen(p);
             const w = box.clientWidth;
             const h = box.clientHeight;
-            const x = THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
+            // (on a phone held sideways there is no height to spare: the bubble goes beside the buttons, not under them)
+            const flat = h <= 480 && w > h;
+            const half = ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) / 2;
+            const x = flat
+              ? THREE.MathUtils.clamp(q.x, half + 12, Math.max(half + 12, w - half - 140))
+              : THREE.MathUtils.clamp(q.x, Math.min(w / 2, 170), Math.max(w / 2, w - 170));
             // (a bubble's bottom: low enough that the whole bubble is under the talk's buttons, top right at 9vh + 12px,
             // 40px tall, however many lines it has; review of N4's town 7)
             const tall = (el.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
-            const below = h * 0.09 + 12 + 40 + 8 + tall;
-            const y = THREE.MathUtils.clamp(q.y, Math.max(h * 0.09 + 120, below), Math.max(h * 0.62, below));
+            const below = flat ? 12 + tall : h * 0.09 + 12 + 40 + 8 + tall;
+            const y = flat ? below : THREE.MathUtils.clamp(q.y, Math.max(h * 0.09 + 120, below), Math.max(h * 0.62, below));
             el.style.visibility = talkOn && !q.behind ? "visible" : "hidden";
             el.style.transform = `translate(${x}px, ${y}px)`;
           };
@@ -1182,8 +1300,8 @@ export function JourneyMap({
         // The place the kappa stands on is under its feet: its marker floats over the kappa's head instead.
         const under = Math.abs(region.places[i].t - u) < 0.006;
         const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 0.9, 0)) : p);
-        el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
-        el.style.visibility = q.behind ? "hidden" : "visible";
+        pin(el, q);
+        el.style.visibility = "visible";
       });
       const hint = nextHint.current;
       if (hint) {
@@ -1204,9 +1322,8 @@ export function JourneyMap({
         }
       }
       if (exitEl.current && exitAt) {
-        const q = screen(exitAt);
-        exitEl.current.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -50%)`;
-        exitEl.current.style.visibility = q.behind || Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
+        pin(exitEl.current, screen(exitAt));
+        exitEl.current.style.visibility = Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
       }
       townAt.forEach((p, i) => {
         const el = townEls.current[i];
@@ -1238,7 +1355,10 @@ export function JourneyMap({
       window.removeEventListener("pointerup", up);
       box.removeEventListener("wheel", wheel);
       clearTimeout(retry);
-      keepRenderer(renderer, () => {
+      renderer.domElement.removeEventListener("webglcontextlost", cardTaken);
+      renderer.domElement.removeEventListener("webglcontextrestored", cardBack);
+      const leave = whole ? keepRenderer : dropRenderer;
+      leave(renderer, () => {
         shown(); // (left before it was drawn: the visit before this one is still held)
         freeScene(scene);
         world.dispose();
@@ -1248,7 +1368,7 @@ export function JourneyMap({
         sun.dispose();
       });
     };
-  }, [region, regionId, startAt, kappa3d, forced, arrive]);
+  }, [region, regionId, startAt, kappa3d, forced, arrive, noMap, built]);
 
   const choose = (i: number) => {
     if (stateOf(i) === "locked") return;
@@ -1299,14 +1419,26 @@ export function JourneyMap({
     <div className="space-y-4">
       <div
         ref={wrap}
-        className={`touch-none overflow-hidden select-none ${
-          journey ? "fixed inset-0 z-50 bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px]"
+        className={`${noMap ? "" : "touch-none"} overflow-hidden select-none ${
+          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
         }`}
         style={journey ? undefined : { background: SKY }}
       >
-        <div ref={canvas} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "" : "opacity-0"}`} aria-label="Journey map" role="img" />
+        <div ref={canvas} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "" : "opacity-0"} ${noMap ? "hidden" : ""}`} aria-label="Journey map" role="img" />
 
-        <div className={journey ? "hidden" : ""}>
+        {noMap && region ? (
+          <PlaceList
+            names={region.places.map((p, i) => stops?.[i]?.name ?? p.name)}
+            stateOf={stateOf}
+            detailOf={progressOf}
+            selected={selected}
+            onChoose={choose}
+            meet={meet}
+            exit={region.exit && !townDone ? { name: region.exit.name, open: allDone, onGo: leave } : null}
+            inert={introducing || greeting || playingMovie}
+          />
+        ) : null}
+        <div className={journey || noMap ? "hidden" : ""} inert={introducing || greeting || playingMovie}>
         {region?.towns.map((t, i) => {
           const first = region.places.findIndex((p) => p.town === t.id);
           const state = stateOf(first);
@@ -1346,32 +1478,16 @@ export function JourneyMap({
               ref={(el) => void (markerEls.current[i] = el)}
               type="button"
               onClick={() => choose(i)}
+              onFocus={(e) => setKeyed(e.currentTarget.matches(":focus-visible") ? i : -1)}
+              onBlur={() => setKeyed(-1)}
               aria-label={`${stops?.[i]?.name ?? p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
-              className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] shadow-md transition-[width,height] ${
-                state === "done"
-                  ? "border-white bg-kappa text-white"
-                  : state === "current"
-                    ? "border-white bg-xp text-amber-950 ring-4 ring-xp/40"
-                    : state === "open"
-                      ? "border-white bg-sky text-white"
-                      : state === "soon"
-                        ? "border-white bg-stone-200 text-stone-500"
-                        : "cursor-default border-white bg-stone-300 text-white"
+              className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
+                state === "locked" ? "cursor-default" : ""
               } ${selected === i ? "size-11" : ""}`}
               style={{ visibility: "hidden" }}
             >
-              {state === "done" ? (
-                <Check className="size-4" strokeWidth={3.5} aria-hidden />
-              ) : state === "current" ? (
-                <Play className="size-4" fill="currentColor" aria-hidden />
-              ) : state === "open" ? (
-                <Star className="size-4" strokeWidth={3} aria-hidden />
-              ) : state === "soon" ? (
-                <MoreHorizontal className="size-4" strokeWidth={3} aria-hidden />
-              ) : (
-                <Lock className="size-4" strokeWidth={3} aria-hidden />
-              )}
+              <PlaceIcon state={state} />
               {/* How many of its lessons are done: a dot each, green when done, yellow when begun. */}
               {stops?.[i]?.lessons.length ? (
                 <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm">
@@ -1383,6 +1499,14 @@ export function JourneyMap({
             </button>
           );
         })}
+
+        {/* The place reached with Tab, by name: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
+        {region && keyed >= 0 ? (
+          <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
+            {stops?.[keyed]?.name ?? region.places[keyed].name}
+            {stateOf(keyed) === "locked" ? " (locked)" : ""}
+          </span>
+        ) : null}
 
         {region?.exit ? (
           <button
@@ -1410,8 +1534,8 @@ export function JourneyMap({
         {journey ? (
           <>
             {/* Letterbox bars and a soft vignette: the journey plays like a film. */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[9vh] bg-black flat:hidden" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[9vh] bg-black flat:hidden" />
             <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%)" }} />
             {met && meeting !== "no" && !yokaiIs3D(met.who) ? (
               <div ref={yokaiEl} className="pointer-events-none absolute top-0 left-0 origin-top-left" style={{ width: YOKAI_W, visibility: "hidden" }}>
@@ -1564,7 +1688,7 @@ export function JourneyMap({
           <div className="min-w-0 flex-1">
             <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
               {region!.title
-                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name} · ${town.name}`
+                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name}${town.name === region!.title.name ? "" : ` · ${town.name}`}`
                 : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
             <h2 className="text-2xl font-black">{stops?.[selected]?.name ?? place.name}</h2>
@@ -1600,6 +1724,101 @@ export function JourneyMap({
           )}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+const PLACE_COLORS: Record<State, string> = {
+  done: "bg-kappa text-white",
+  current: "bg-xp text-amber-950 ring-4 ring-xp/40",
+  open: "bg-sky text-white",
+  soon: "bg-stone-200 text-stone-500",
+  locked: "bg-stone-300 text-white",
+};
+
+function PlaceIcon({ state }: { state: State }) {
+  if (state === "done") return <Check className="size-4" strokeWidth={3.5} aria-hidden />;
+  if (state === "current") return <Play className="size-4" fill="currentColor" aria-hidden />;
+  if (state === "open") return <Star className="size-4" strokeWidth={3} aria-hidden />;
+  if (state === "soon") return <MoreHorizontal className="size-4" strokeWidth={3} aria-hidden />;
+  return <Lock className="size-4" strokeWidth={3} aria-hidden />;
+}
+
+/** The town without its 3D map, on a device that cannot draw it: its places down the road, picked as on the map. */
+function PlaceList({
+  names,
+  stateOf,
+  detailOf,
+  selected,
+  onChoose,
+  meet,
+  exit,
+  inert,
+}: {
+  names: string[];
+  stateOf: (i: number) => State;
+  /** how many of a place's lessons are done, to say after its name (", 1 of 3 lessons done") */
+  detailOf: (i: number) => string;
+  selected: number;
+  onChoose: (i: number) => void;
+  /** a yokai on the road: with no road to walk, the talk is on a page of its own */
+  meet?: MeetOnRoad | null;
+  exit: { name: string; open: boolean; onGo: () => void } | null;
+  inert: boolean;
+}) {
+  // The place picked in the middle of the list (only the list scrolls, not the page).
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (box.current && el) box.current.scrollTop += el.getBoundingClientRect().top - box.current.getBoundingClientRect().top - box.current.clientHeight / 2 + el.clientHeight / 2;
+  }, [selected]);
+  const row = "relative flex w-full items-center gap-3 rounded-2xl border-2 px-3 py-2 text-left font-extrabold";
+  return (
+    // (room for the buttons above and the lesson's card below)
+    <div ref={box} className="absolute inset-0 overflow-y-auto px-3 pt-16 pb-28" inert={inert}>
+      <ul className="relative mx-auto max-w-md space-y-2">
+        <li aria-hidden className="absolute inset-y-5 left-[1.95rem] w-1 rounded-full bg-[#d8c7a3]" />
+        {names.map((name, i) => {
+          const state = stateOf(i);
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                onClick={() => onChoose(i)}
+                disabled={state === "locked"}
+                aria-pressed={selected === i}
+                aria-label={`${name}${state === "locked" ? " (locked)" : ""}${detailOf(i)}`}
+                className={`${row} ${selected === i ? "border-kappa bg-white" : "border-transparent bg-white/60"} ${state === "locked" ? "text-stone-500" : ""}`}
+              >
+                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-white ${PLACE_COLORS[state]}`}>
+                  <PlaceIcon state={state} />
+                </span>
+                {name}
+              </button>
+            </li>
+          );
+        })}
+        {meet ? (
+          <li>
+            <Link href={meet.href} className={`${row} border-transparent bg-white/60`}>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-xl font-black text-rose-500" aria-hidden>
+                !
+              </span>
+              {CHARACTERS[meet.who].name} is on the road
+            </Link>
+          </li>
+        ) : null}
+        {exit ? (
+          <li>
+            <button type="button" onClick={exit.onGo} disabled={!exit.open} aria-label={`${exit.name}${exit.open ? "" : " (locked)"}`} className={`${row} border-transparent bg-white/60 ${exit.open ? "" : "text-stone-500"}`}>
+              <span className={`flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-white text-white ${exit.open ? "bg-[#e85d8a]" : "bg-stone-300"}`}>
+                {exit.open ? <LogOut className="size-4" strokeWidth={3} aria-hidden /> : <Lock className="size-4" strokeWidth={3} aria-hidden />}
+              </span>
+              {exit.name}
+            </button>
+          </li>
+        ) : null}
+      </ul>
     </div>
   );
 }
@@ -1684,6 +1903,7 @@ function StartCard({ stop }: { stop: Stop }) {
   return (
     <Link
       href={stop.next!}
+      data-start
       className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
     >
       <div className="min-w-0 flex-1">
@@ -1716,7 +1936,7 @@ function StopDetail({ stop }: { stop?: Stop }) {
   if (!stop || stop.state === "soon") return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
   return (
     <div className="mt-2 space-y-3">
-      <ul className="grid gap-2">
+      <ul className="grid grid-cols-1 gap-2">
         {stop.lessons.map((x, i) => (
           <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
             <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-xp/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>

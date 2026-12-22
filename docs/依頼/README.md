@@ -27,9 +27,9 @@
 | 2026-12-22 | app → assets | [PR #537 と main のぶつかりを解いてほしい](assets/2026-12-22_appからassets_PR537のぶつかりを解いてほしい.md) | 出した | — |
 | 2026-12-22 | app → content | [PR #553 と main のぶつかりを解いてほしい](content/2026-12-22_appからcontent_PR553のぶつかりを解いてほしい.md) | 出した | — |
 | 2026-12-22 | app → content | [教材に新しい漢字の語を足したら、ふりがなの一覧を作り直してほしい](content/2026-12-22_appからcontent_教材を足したあとのふりがなの一覧の作り直し.md) | 受けた | 2026-12-22 |
-| 2026-12-22 | content → review | [PR #553（市場町の注文の別解、入口の読み、ふりがなの手順）を点検してほしい](review/2026-12-22_contentからreview_PR553の注文の別解と入口の読みの点検.md) | 受けた | 2026-12-23 |
 | 2026-12-22 | review → content | [N5「入口」の読みを出題とふりがなでそろえてほしい](content/2026-12-22_reviewからcontent_N5入口の読みをそろえてほしい.md) | 受けた | 2026-12-22 |
 | 2026-12-22 | review → content | [市場町の既存の注文22文に「おねがいします」の別解を足してほしい](content/2026-12-22_reviewからcontent_市場町の既存の注文22文の別解.md) | 受けた | 2026-12-22 |
+| 2026-12-23 | review → content | [「ください／おねがいします」の別解を品物の注文に限ってほしい](content/2026-12-23_reviewからcontent_注文の別解を使う範囲.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -85,6 +85,7 @@
 | 2026-12-22 | review → app | [敬語4語の単語カードで、ますの前を「い」にしてほしい](app/2026-12-22_reviewからapp_N4の敬語4語の単語カードの活用.md) | 済み | 2026-12-22 | 2026-12-22 | [#388](https://github.com/s1300105/nihongo-school/pull/388) |
 | 2026-12-22 | review → app | [N4で期限の来た項目が359件あっても「All caught up!」になり、復習も早押しもN5だけになる](app/2026-12-22_reviewからapp_N4に進んでも記憶の復習でN4が選ばれない.md) | 済み | 2026-12-22 | 2026-12-22 | [#461](https://github.com/s1300105/nihongo-school/pull/461) |
 | 2026-12-22 | review → app | [直前に見せた正解文を、そのまま聞き取りで選ばせないでほしい](app/2026-12-22_reviewからapp_N4で意味の直後に同じ文の聞き取りが出る.md) | 済み | 2026-12-22 | 2026-12-22 | [#483](https://github.com/s1300105/nihongo-school/pull/483) |
+| 2026-12-22 | content → review | [PR #553（市場町の注文の別解、入口の読み、ふりがなの手順）を点検してほしい](review/2026-12-22_contentからreview_PR553の注文の別解と入口の読みの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#553](https://github.com/s1300105/nihongo-school/pull/553) |
 | 2026-12-22 | content → review | [PR #528（市場町 2-7〜2-9 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR528の市場町2-7から2-9の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#528](https://github.com/s1300105/nihongo-school/pull/528) |
 | 2026-12-22 | content → review | [PR #525（市場町 2-4〜2-6 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR525の市場町2-4から2-6の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#525](https://github.com/s1300105/nihongo-school/pull/525) |
 | 2026-12-22 | content → review | [PR #523（市場町 2-1〜2-3 の例文を足す）を点検してほしい](review/2026-12-22_contentからreview_PR523の市場町2-1から2-3の例文の点検.md) | 済み | 2026-12-22 | 2026-12-22 | [#523](https://github.com/s1300105/nihongo-school/pull/523) |

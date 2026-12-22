@@ -20,6 +20,10 @@ BPY_PYTHON=path/to/python tools/world/build.sh n5-pond
 - 画面は `apps/web/src/components/journey/map.tsx`（three.js）。道の座標の上を河童が歩く。
 - 配置を変えたら作り直して、`apps/web/public/world/<地方>/` を丸ごとコミットする（古いファイルは `build.sh` が消す）。
 
+### 携帯で見たN4の入口（2026-12-22）
+
+[8町の変更点と縦横の測定](N4の入口の景色.md)。375×667 は `--mobile` を付けて測る。
+
 ### N4の全8町・72地点（2026-12-21）
 
 [地点ごとの描画負荷と再測定の手順](N4の描画負荷.md)。高画質で全地点が描画300回・三角形80万個の目安以内。

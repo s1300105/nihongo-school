@@ -12,11 +12,11 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const lesson = lessonOrder(MAX_PRACTICE).includes(Number(sp.lesson)) ? Number(sp.lesson) : 1;
   const s = await requireSession();
   // A student plays places in order: a lesson not unlocked yet sends them back to the map.
-  if (!(await mayPlayPlace(s, id, lesson))) redirect("/home");
-  const loaded = await loadPlaceLesson(s, id, lesson);
+  const [may, loaded] = await Promise.all([mayPlayPlace(s, id, lesson), loadPlaceLesson(s, id, lesson)]);
+  if (!may) redirect("/home");
   if (!loaded || !loaded.exercises.length) notFound();
   const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested);
-  const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
+  const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
   // The first time a place with a phone call is done, its character calls right away (answer, or later from Practice).
   const ring = lesson === 3 && loaded.plays === 0 && loaded.call ? `/call/${id}?ring=1` : undefined;
   return (

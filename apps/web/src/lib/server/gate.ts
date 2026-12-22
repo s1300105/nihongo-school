@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { Session } from "@/lib/auth";
 import type { Memory } from "@/lib/memory";
 import { buildGate } from "@/lib/lesson/gate";
@@ -13,11 +14,11 @@ export type GateRank = (typeof GATE_RANKS)[number];
 export const isGateRank = (r: string): r is GateRank => (GATE_RANKS as readonly string[]).includes(r);
 
 /** Whether the caller may take the gate's test now: open, or shut until the rank's last place is done ("places") or
- * until a memory review is done after a fail ("review"). The database decides (gate_state). */
-export async function gateState(s: Session, rank: GateRank): Promise<"open" | "places" | "review"> {
+ * until a memory review is done after a fail ("review"). The database decides (gate_state), once per request. */
+export const gateState = cache(async (s: Session, rank: GateRank): Promise<"open" | "places" | "review"> => {
   const { data } = await s.supabase.rpc("gate_state", { p_rank: rank });
   return data === "open" || data === "review" ? data : "places";
-}
+});
 
 /** The student's tries at a gate, newest first. */
 export async function gateRuns(s: Session, rank: GateRank) {

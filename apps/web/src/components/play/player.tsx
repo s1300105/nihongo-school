@@ -536,7 +536,7 @@ function MoreBelow() {
     <>
       <span ref={end} aria-hidden className="block" />
       {below ? (
-        <span aria-hidden className="pointer-events-none sticky bottom-37 z-10 mx-auto -mt-8 flex size-8 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-md">
+        <span aria-hidden className="pointer-events-none sticky bottom-37 z-10 -mt-8 ml-auto flat:bottom-18 flex size-8 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-md">
           <ChevronDown className="size-5" strokeWidth={3} />
         </span>
       ) : null}

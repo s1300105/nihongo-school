@@ -534,6 +534,11 @@ function Said({ children }: { children: ReactNode }) {
 /** Tap pairs that go together. Right when every pair is found without a wrong tap. */
 /** Mistakes a match allows and still counts as right; one more ends it (it comes back later). */
 export const MATCH_SLIPS = 3;
+/** What the hearts show, in words. */
+const mistakesLeft = (slips: number) => {
+  const n = Math.max(0, MATCH_SLIPS - slips);
+  return `${n} mistake${n === 1 ? "" : "s"} left`;
+};
 
 export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" }>; onDone: (right: boolean) => void }) {
   const ruby = useRuby();
@@ -554,7 +559,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
       setSaid(`A pair. ${x.pairs.length - next.size} to go.`);
       if (next.size === x.pairs.length) setTimeout(() => onDone(true), 350);
     } else {
-      setSaid(`Not a pair. ${Math.max(0, MATCH_SLIPS - slips - 1)} mistakes left.`);
+      setSaid(`Not a pair. ${mistakesLeft(slips + 1)}.`);
       play("wrong");
       setSlips((n) => n + 1);
       if (slips + 1 > MATCH_SLIPS) {
@@ -585,7 +590,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
       <div className="flex items-end justify-between gap-3">
         <Title>Tap the matching pairs</Title>
         <Said>{said}</Said>
-        <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={`${Math.max(0, MATCH_SLIPS - slips)} mistakes left`}>
+        <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={mistakesLeft(slips)}>
           {Array.from({ length: MATCH_SLIPS }, (_, k) => (
             <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-rose-500 text-rose-500" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
           ))}

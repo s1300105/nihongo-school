@@ -8,7 +8,7 @@
 | 出した日 | 2026-12-22 |
 | 受けた日 | 2026-12-22 |
 | 済んだ日 | 2026-12-22 |
-| PR | #PRNUM |
+| PR | #504 |
 | 関係する文書 | [app-37 #481](https://github.com/s1300105/nihongo-school/pull/481)・[review-28 #496](https://github.com/s1300105/nihongo-school/pull/496)・[ゲームと学び方](../../ゲームと学び方.md) |
 
 ## 何が起きるか

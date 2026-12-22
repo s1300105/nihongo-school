@@ -70,6 +70,8 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
     };
     frame = requestAnimationFrame(tick);
     v.play().catch(() => finish(false));
+    // On a slow connection the first question does not wait for it.
+    const late = setTimeout(() => v.currentTime === 0 && finish(), 3000);
     const stalled = setTimeout(() => finish(), 9000);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
@@ -80,6 +82,7 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
     window.addEventListener("keydown", onKey);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(late);
       clearTimeout(stalled);
       window.removeEventListener("keydown", onKey);
       stops.current.forEach((stop) => stop());

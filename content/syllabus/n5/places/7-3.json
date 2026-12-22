@@ -42,7 +42,7 @@
     ["かっぱさんの足は短いですね。", "Kappa's legs are short, aren't they?"],
     ["おなかが痛いんですか。", "Does your stomach hurt?"],
     ["かっぱさんはおなかが痛いんです。りんごを五つ食べました。", "Kappa has a stomachache, you see. He ate five apples."],
-    ["おなかと頭が痛いんです。", "My stomach and my head hurt, you see."],
+    ["おなかと頭が痛いんです。", "My stomach and my head hurt, you see.", ["頭とおなかが痛いんです。"]],
     ["どこが痛いんですか。", "Where does it hurt?"],
     ["痛いですか。", "Does it hurt?"],
     ["いいえ、あまり痛くないです。", "No, it doesn't hurt much."],

@@ -12,17 +12,17 @@
     "G01": {"explain": "Put は after the person or thing you're talking about, and です means \"is\": 私はかっぱです (I am Kappa). Here you're talking about yourself.", "examples": [["私はかっぱです。", "I'm Kappa."], ["私はたぬきです。", "I'm Tanuki."]]}
   },
   "sentences": [
-    ["私はかっぱです。", "I'm Kappa."],
-    ["私はたぬきです。", "I'm Tanuki."],
+    ["私はかっぱです。", "I'm Kappa.", ["かっぱです。"]],
+    ["私はたぬきです。", "I'm Tanuki.", ["たぬきです。"]],
     ["私はきつねです。", "I'm Kitsune."],
-    ["私はてんぐです。", "I'm Tengu."],
+    ["私はてんぐです。", "I'm Tengu.", ["てんぐです。"]],
     ["こんにちは、私はかっぱです。", "Hello, I'm Kappa.", ["こんにちは、かっぱです。"]],
     ["こんにちは、私はてんぐです。", "Hello, I'm Tengu.", ["こんにちは、てんぐです。"]],
     ["こんにちは、たぬきです。", "Hello, I'm Tanuki.", ["こんにちは、私はたぬきです。"]],
     ["はじめまして、私はきつねです。", "Nice to meet you, I'm Kitsune.", ["はじめまして、きつねです。"]],
     ["はじめまして、かっぱです。", "Nice to meet you, I'm Kappa.", ["はじめまして、私はかっぱです。"]],
     ["はじめまして、私はてんぐです。", "Nice to meet you, I'm Tengu.", ["はじめまして、てんぐです。"]],
-    ["私はたぬきです。よろしくおねがいします。", "I'm Tanuki. Please treat me well."],
+    ["私はたぬきです。よろしくおねがいします。", "I'm Tanuki. Please treat me well.", ["たぬきです。よろしくおねがいします。"]],
     ["はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
     ["こんにちは。よろしくおねがいします。", "Hello. Please treat me well."]
   ],

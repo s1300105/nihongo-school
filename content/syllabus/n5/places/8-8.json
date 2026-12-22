@@ -36,7 +36,7 @@
     ["さあ、寝る時間だ。", "Come on, it's time for bed."],
     ["さあ、晩ご飯だ。", "Come on, it's dinner."],
     ["明日、テストをやる。", "We'll do the test tomorrow."],
-    ["宿題はもうやった？", "Have you done your homework yet?"],
+    ["宿題はもうやった？", "Have you done your homework yet?", ["もう宿題はやった？"]],
     ["まだやっていない。", "I haven't done it yet."],
     ["もう寝なくちゃいけない。", "I have to go to bed now."],
     ["明日は早く起きなくちゃいけない。", "I have to get up early tomorrow."],

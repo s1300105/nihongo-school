@@ -34,7 +34,7 @@
     ["いすが一つ足りなかったです。", "We were one chair short."],
     ["食べ物は足りました。", "There was enough food."],
     ["準備の時間は十分ありますか。", "Is there enough time to get ready?"],
-    ["私は台風の前に、ご飯を用意しておきます。", "I'll have rice ready before the typhoon."],
+    ["私は台風の前に、ご飯を用意しておきます。", "I'll have rice ready before the typhoon.", ["台風の前に、ご飯を用意しておきます。"]],
     ["時間は十分あります。", "There's plenty of time."],
     ["水は十分ですか。", "Is the water enough?"],
     ["パンは十分あります。", "There's plenty of bread."],

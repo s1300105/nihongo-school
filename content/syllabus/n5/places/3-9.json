@@ -64,7 +64,7 @@
     ["先生は友達の横にいました。", "The teacher was beside my friend."],
     ["駅の近くに交番があります。", "There's a police box near the station."],
     ["近くに店はありますか。", "Is there a shop nearby?"],
-    ["私は今、駅の近くにいます。", "I'm near the station now."],
+    ["私は今、駅の近くにいます。", "I'm near the station now.", ["今、駅の近くにいます。"]],
     ["橋のそばに店があります。", "There's a shop by the bridge."],
     ["財布は時計のそばにありました。", "The wallet was by the watch."],
     ["電車のそばに自転車があります。", "There's a bicycle by the train."],

@@ -37,7 +37,7 @@
     ["今年、初めててんぐさんに会いました。", "This year I met Tengu for the first time."],
     ["来年は、もっと日本語を勉強します。", "Next year I'll study Japanese even more."],
     ["来年も、てんぐさんに会いたいです。", "I want to see Tengu next year too."],
-    ["友達は来年、国に帰るつもりです。", "My friend plans to go back to their country next year."],
+    ["友達は来年、国に帰るつもりです。", "My friend plans to go back to their country next year.", ["来年友達は、国に帰るつもりです。"]],
     ["明日は多分晴れるでしょう。", "It will probably be sunny tomorrow."],
     ["たぬきさんは多分疲れたでしょう。", "Tanuki is probably tired."],
     ["多分、四時ごろ着くでしょう。", "We'll probably arrive around 4:00."],

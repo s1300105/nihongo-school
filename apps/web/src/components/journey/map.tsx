@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -131,6 +131,13 @@ type State = Stop["state"];
  * (`done` places finished, the next one current).
  */
 
+const placeKey = (regionId: string) => `journey-at:${regionId}`;
+/** The place last gone into on this device, if it is one of the town's and open. */
+function rememberedPlace(regionId: string, stops: Stop[]): number | null {
+  const saved = Number(window.localStorage.getItem(placeKey(regionId)) ?? NaN);
+  return Number.isInteger(saved) && stops[saved] && stops[saved].state !== "locked" ? saved : null;
+}
+
 type Phase =
   | { kind: "map" }
   | { kind: "to-journey"; t: number }
@@ -229,6 +236,12 @@ export function JourneyMap({
   const [selected, setSelected] = useState(startAt);
   const stopsRef = useRef(stops);
   stopsRef.current = stops;
+  // The place last gone into (remembered on this device) is known before the map is in, so the card to start its next
+  // lesson, which does not wait for the map, is about the right place from the start.
+  useLayoutEffect(() => {
+    const at = stopsRef.current && !arrive ? rememberedPlace(regionId, stopsRef.current) : null;
+    if (at !== null) setSelected(at);
+  }, [regionId, arrive]);
   const [walking, setWalking] = useState(false);
   const [ready, setReady] = useState(false);
   // A yokai waits on the road: once the map is up, fetch the few clips it steps out and talks with (low priority,
@@ -657,15 +670,14 @@ export function JourneyMap({
     // where the kappa stands: at the current place (at the last one, once all are done)
     // Where the kappa stands: the place last gone into (remembered on this device, so coming back from a lesson
     // it is where you left it), else the current place (the last one, once all are done).
-    const atKey = `journey-at:${regionId}`;
-    const saved = Number(window.localStorage.getItem(atKey) ?? NaN);
-    const back = stopsRef.current && Number.isInteger(saved) && saved >= 0 && saved < region.places.length && stopsRef.current[saved]?.state !== "locked";
-    const at = back ? saved : startAt;
+    const atKey = placeKey(regionId);
+    const saved = stopsRef.current ? rememberedPlace(regionId, stopsRef.current) : null;
+    const at = saved ?? startAt;
     if (arrive) {
       // just arrived: at the town's first place (no walk in from the entrance)
       setSelected(0);
       if (stopsRef.current) window.localStorage.setItem(atKey, "0");
-    } else if (back) setSelected(saved);
+    } else if (saved !== null) setSelected(saved);
     let u = region.places[arrive ? 0 : Math.min(at, region.places.length - 1)]?.t ?? 0;
     let target = u;
     let speed = WALK_SPEED;
@@ -1197,6 +1209,10 @@ export function JourneyMap({
     router.push(nextHref);
   };
 
+  // A lesson can be started while the map is still loading (on a phone that is several seconds). Not on arriving (the
+  // clip and the host's welcome come first), nor with the whole town done (the way out's card is coming).
+  const canStart = ready || (!arrive && !!stops?.some((x) => x.state !== "done"));
+
   const place = region?.places[selected];
   const town = region?.towns.find((t) => t.id === place?.town);
   const townIndex = region ? region.towns.findIndex((t) => t.id === place?.town) : 0;
@@ -1391,7 +1407,7 @@ export function JourneyMap({
               setOverview(true);
             }}
           />
-        ) : stops && ready && !journey && !walking && !greeting && stops[selected]?.next ? (
+        ) : stops && canStart && !journey && !walking && !greeting && !playingMovie && stops[selected]?.next ? (
           <StartCard stop={stops[selected]} />
         ) : null}
         {departing === "movie" && departMovie ? (

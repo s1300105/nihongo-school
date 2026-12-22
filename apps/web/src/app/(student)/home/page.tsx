@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Flame, Shield, Zap } from "lucide-react";
+import { Flame, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { JourneyMap } from "@/components/journey/map";
@@ -10,6 +10,8 @@ import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, w
 import { introductionOf } from "@/lib/friends";
 import { loadGame } from "@/lib/server/game";
 import { openAllFor } from "@/lib/server/path";
+import { startFromZero } from "../placement/actions";
+import { Submit } from "../placement/submit";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
 import { loadCall, pendingMeet } from "@/lib/server/calls";
 import { loadPlaceProgress } from "@/lib/server/places";
@@ -28,13 +30,21 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     return (
       <div className="flex flex-col items-center gap-6 py-10 text-center">
         <Mascot action="wave" once size={190} />
-        <h1 className="text-3xl font-black">Let&apos;s find your level</h1>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-bold text-stone-600">
-          <Clock className="size-4" aria-hidden /> 5 min
-        </p>
-        <Link href="/placement" className={btn.green}>
-          Start <ArrowRight className="size-5" aria-hidden />
-        </Link>
+        <div>
+          <h1 className="text-3xl font-black">Are you new to Japanese?</h1>
+          <p className="mt-2 font-bold text-stone-500">Your journey starts where it suits you.</p>
+        </div>
+        <div className="flex w-full max-w-xs flex-col gap-3">
+          <form action={startFromZero}>
+            <Submit className={`${btn.green} w-full`}>
+              Yes, start from the beginning
+            </Submit>
+          </form>
+          <Link href="/placement" className={`${btn.white} w-full`}>
+            I know some: find my level
+          </Link>
+          <p className="text-sm font-bold text-stone-500">Up to 15 short questions, about 3 minutes.</p>
+        </div>
       </div>
     );
   }

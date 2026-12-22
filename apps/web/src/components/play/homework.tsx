@@ -317,7 +317,9 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-6 w-px bg-rose-300/80" />
         {won ? <Hanamaru /> : null}
         <p className="relative mb-1 text-xs font-extrabold tracking-[0.14em] text-amber-700/80 uppercase">Kappa&apos;s homework</p>
-        <p className="jp relative pt-7 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
+        {/* (drawn a letter at a time: a screen reader gets the sentence whole) */}
+        <p lang="ja" className="sr-only select-none">{handed.map((p) => p.text).join("")}</p>
+        <p aria-hidden className="jp relative pt-7 pb-1 text-2xl leading-[2.75rem] [line-break:strict]">
           {handed.map((p, i) => {
             const from = count;
             count += lettersIn(shown[i]);
@@ -338,7 +340,7 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                   return piece.ruby ? (
                     <ruby key={k}>
                       {letters}
-                      <rt aria-hidden className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
+                      <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
                         {piece.ruby}
                       </rt>
                     </ruby>

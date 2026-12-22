@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { keepClear } from "./clearing";
 
 /**
  * A town's own hour and weather, beyond its areas' moods (the region file's `atmos`): where the sun stands and
@@ -139,7 +140,7 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
   const drift = (n: number, w: number, h: number, y: [number, number], opacity: number, color: string, speed: number) => {
     const puffs: { s: THREE.Sprite; v: number }[] = [];
     for (let k = 0; k < n; k++) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: disc, color, transparent: true, opacity, depthWrite: false, fog: false }));
+      const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: disc, color, transparent: true, opacity, depthWrite: false, fog: false })));
       const k_ = 0.7 + rand() * 0.6;
       s.scale.set(w * k_, h * k_, 1);
       s.position.set((rand() - 0.5) * (W + 40), y[0] + rand() * (y[1] - y[0]), (rand() - 0.5) * D * 0.95);

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { keepClear } from "./clearing";
 import type { Zone } from "./mood";
 
 /**
@@ -25,7 +26,7 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[], weath
       const tex = softDisc();
       const puffs: { s: THREE.Sprite; a: number; r: number; speed: number; y: number }[] = [];
       for (let k = 0; k < 26; k++) {
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: "#f4fbf8", transparent: true, opacity: 0, depthWrite: false, fog: false }));
+        const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: tex, color: "#f4fbf8", transparent: true, opacity: 0, depthWrite: false, fog: false })));
         const scale = 5 + rand() * 6;
         s.scale.set(scale, scale * 0.45, 1);
         group.add(s);

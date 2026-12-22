@@ -20,15 +20,15 @@ async function placeDone(s: Session, placeId: string) {
 
 /** A place's phone call (or, with `kind` "meet", the yokai met on the road after it), ready to play, with how its
  * Japanese is shown (kana not learned yet in romaji) and the words to tap. Null when the place has none, or the student
- * has not finished the place (an admin may always listen). */
-export async function loadCall(s: Session, placeId: string, kind: Talk = "call") {
+ * has not finished the place (an admin may always listen). `open`: the place is known to be finished. */
+export async function loadCall(s: Session, placeId: string, kind: Talk = "call", opts: { open?: boolean } = {}) {
   const admin = isAdmin(s.roles);
-  if (!admin && !(await placeDone(s, placeId))) return null;
-  const loaded = await loadPlaceLesson(s, placeId, 3);
+  const [done, loaded] = await Promise.all([admin || opts.open || placeDone(s, placeId), loadPlaceLesson(s, placeId, 3)]);
+  if (!done) return null;
   const talk = kind === "call" ? loaded?.call : loaded?.meet;
   if (!loaded || !talk) return null;
-  const exit = loaded.place.syllabus_towns.map ? `/home?town=${loaded.place.syllabus_towns.map}` : "/home";
-  return { call: talk as BuiltCall, place: { id: placeId, name: loaded.place.scene_en }, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin };
+  const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
+  return { call: talk as BuiltCall, place: { id: placeId, name: loaded.place.name }, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin };
 }
 
 /** A phone call, or a yokai met on the road (the same talk, face to face). */
@@ -53,10 +53,8 @@ export async function listCalls(s: Session, kind: Talk = "call"): Promise<CallEn
 }
 
 /** The yokai waiting on the road in a town: the first of its places that is done and has a meeting the student has not
- * had yet. The map stops the next walk halfway for it. */
-export async function pendingMeet(s: Session, placeIds: string[], opts: { any?: boolean } = {}): Promise<CallEntry | null> {
-  if (!placeIds.length) return null;
-  const meets = await listCalls(s, "meet");
+ * had yet (`meets`: listCalls(s, "meet")). The map stops the next walk halfway for it. */
+export function pendingMeet(meets: readonly CallEntry[], placeIds: readonly string[], opts: { any?: boolean } = {}): CallEntry | null {
   // (`any`: an admin trying it out meets the town's first yokai, whatever they have done)
   return meets.find((m) => placeIds.includes(m.placeId) && (opts.any || (m.open && !m.done))) ?? null;
 }

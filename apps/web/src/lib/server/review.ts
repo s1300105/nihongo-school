@@ -34,15 +34,19 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
  * gate waits for a review, that rank's place content, the items met there (in lessons or reviews) and their memory.
  */
 export async function loadMemoryState(s: Session) {
-  const [{ data: seen }, { data: rows }] = await Promise.all([
+  const [{ data: seen }, { data: rows }, gates] = await Promise.all([
     allRows((from, to) => s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
     allRows((from, to) => s.supabase.from("item_memory").select("rank, code, fsrs, due_at, stability, reps, lapses, last_grade, last_review_at").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
+    Promise.all(GATE_RANKS.map(async (r) => ({ rank: r, state: await gateState(s, r) }))),
   ]);
   const byRank = new Map<string, Set<string>>();
-  for (const x of [...(seen ?? []), ...(rows ?? [])]) byRank.set(x.rank, new Set([...(byRank.get(x.rank) ?? []), x.code]));
+  for (const x of [...(seen ?? []), ...(rows ?? [])]) {
+    if (!byRank.has(x.rank)) byRank.set(x.rank, new Set());
+    byRank.get(x.rank)!.add(x.code);
+  }
   // A gate waiting for a review after a failed test (it opens again once one of its rank is done) takes the review
   // to its rank, even when another rank has more met (a student at the Summer Gate has met more of N5 than of N4).
-  const waiting = (await Promise.all(GATE_RANKS.filter((r) => byRank.has(r)).map(async (r) => ((await gateState(s, r)) === "review" ? r : null)))).find(Boolean);
+  const waiting = gates.find((g) => g.state === "review" && byRank.has(g.rank))?.rank;
   const rank = waiting ?? (byRank.size > 1 ? pickRank(await askable(s, byRank), new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }])), new Date()) : null) ?? mostMet(byRank);
   if (!rank) return null;
   const met = byRank.get(rank)!;

@@ -13,7 +13,7 @@ import { openAllFor } from "@/lib/server/path";
 import { startFromZero } from "../placement/actions";
 import { Submit } from "../placement/submit";
 import { finishMeet } from "@/app/(play)/meet/[id]/actions";
-import { loadCall, pendingMeet } from "@/lib/server/calls";
+import { listCalls, loadCall, pendingMeet } from "@/lib/server/calls";
 import { loadPlaceProgress } from "@/lib/server/places";
 import type { YokaiId } from "@/lib/mascot";
 
@@ -22,7 +22,16 @@ type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me:
 export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string; meet?: string; journey?: string }> }) {
   const { town: townParam, arrive, meet: meetParam, journey } = await searchParams;
   const s = await requireSession();
-  const { data: student } = await s.supabase.from("students").select("level, status").eq("id", s.userId).single();
+  // (all at once: a student without a level yet, for whom only the first is needed, comes here once)
+  const [{ data: student }, { g }, { data: league }, all, { data: gates }, meets] = await Promise.all([
+    s.supabase.from("students").select("level").eq("id", s.userId).single(),
+    loadGame(s),
+    s.supabase.rpc("my_league"),
+    loadPlaceProgress(s, BUILT_RANKS),
+    // the gates passed, for the journey's overview
+    s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
+    listCalls(s, "meet"),
+  ]);
   // An admin needs no placement: without a level of their own they see N5's journey, every place open.
   const openAll = openAllFor(s);
   const level = student?.level ?? (openAll ? "n5" : null);
@@ -49,13 +58,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
-  const [{ g }, { data: league }, all, { data: gates }] = await Promise.all([
-    loadGame(s),
-    s.supabase.rpc("my_league"),
-    loadPlaceProgress(s, BUILT_RANKS),
-    // the gates passed, for the journey's overview
-    s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true),
-  ]);
   const board = (league ?? []) as LeagueRow[];
   const me = board.find((r) => r.is_me);
   const tier = tierOf(g.league_tier);
@@ -94,8 +96,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   );
   // A yokai waiting on the road in this town (a place done, its meeting not had yet): the next walk stops for it.
   // An admin can try it with ?meet=1.
-  const waiting = await pendingMeet(
-    s,
+  const waiting = pendingMeet(
+    meets,
     progress.filter((p) => p.town === town.number).map((p) => p.id),
     { any: openAll && meetParam === "1" },
   );
@@ -103,7 +105,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const fresh = !all.some((p) => p.rank === "n5" && p.done.length);
   const begun = progress.some((p) => p.town === town.number && p.done.length);
   const intro = openAll || !begun ? introductionOf(rank, town.number, fresh) : null;
-  const talk = waiting ? await loadCall(s, waiting.placeId, "meet") : null;
+  const talk = waiting ? await loadCall(s, waiting.placeId, "meet", { open: true }) : null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">

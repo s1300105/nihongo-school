@@ -182,7 +182,12 @@
     ["飴は甘いです。", "Candy is sweet."],
     ["飴を三つおねがいします。", "Three candies, please.", ["飴を三つください。"]],
     ["砂糖を一つおねがいします。", "One sugar, please.", ["砂糖を一つください。"]],
-    ["飴と砂糖は安いです。", "Candy and sugar are cheap."]
+    ["飴と砂糖は安いです。", "Candy and sugar are cheap."],
+    ["お茶を一つおねがいします。", "One green tea, please.", ["お茶を一つください。"]],
+    ["紅茶は日本の飲み物ですか。", "Is black tea a Japanese drink?"],
+    ["飴は一つ二十円です。", "The candies are 20 yen each."],
+    ["砂糖は甘いです。", "Sugar is sweet."],
+    ["その大きいちゃわんは高いです。", "That big rice bowl is expensive."]
   ],
   "dialogue": [
     ["you", "すみません、お茶はいくらですか。", "Excuse me, how much is the green tea?"],

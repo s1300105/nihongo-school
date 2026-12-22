@@ -195,7 +195,16 @@
     ["小さいバターは二百円です。", "The small butter is 200 yen."],
     ["このバターは日本のバターです。", "This butter is Japanese."],
     ["カレーの店はあれです。", "The curry shop is that one over there."],
-    ["しょうゆを二つください。", "Two soy sauces, please.", ["しょうゆを二つおねがいします。"]]
+    ["しょうゆを二つください。", "Two soy sauces, please.", ["しょうゆを二つおねがいします。"]],
+    ["たぬきさんは魚が嫌いです。", "Tanuki doesn't like fish."],
+    ["大きい肉は高いです。", "Big pieces of meat are expensive."],
+    ["留学生は肉が大好きです。", "The exchange student loves meat."],
+    ["卵は高いですか。", "Are eggs expensive?"],
+    ["ご飯は全部いくらですか。", "How much is all the rice?"],
+    ["先生はしょうゆが好きです。", "The teacher likes soy sauce."],
+    ["辛い魚は嫌いです。", "I don't like spicy fish."],
+    ["私はバターが嫌いです。", "I dislike butter."],
+    ["塩は嫌いですか。", "Do you dislike salt?"]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。この魚は安いです。", "Hello. This fish is cheap."],

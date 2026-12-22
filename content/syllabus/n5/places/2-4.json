@@ -164,7 +164,14 @@
     ["その大きいみかんはいくらですか。", "How much are those big mandarin oranges?"],
     ["あの小さな店は安いです。", "That little shop over there is cheap."],
     ["この小さな果物は高いです。", "This little fruit is expensive."],
-    ["大きな水を一つください。", "One big water, please.", ["大きな水を一つおねがいします。"]]
+    ["大きな水を一つください。", "One big water, please.", ["大きな水を一つおねがいします。"]],
+    ["この豚肉は日本の豚肉です。", "This pork is Japanese pork."],
+    ["あの大きいりんごをください。", "Those big apples over there, please.", ["あの大きいりんごをおねがいします。"]],
+    ["どの店の牛肉ですか。", "Which shop's beef is it?"],
+    ["あの小さい店は誰の店ですか。", "Whose is that little shop over there?"],
+    ["大きなパンは高いです。", "Big bread is expensive."],
+    ["小さな水を一つください。", "One little water, please.", ["小さな水を一つおねがいします。"]],
+    ["どの店の豚肉ですか。", "Which shop's pork is it?"]
   ],
   "dialogue": [
     ["you", "すみません、このりんごはいくらですか。", "Excuse me, how much is this apple?"],

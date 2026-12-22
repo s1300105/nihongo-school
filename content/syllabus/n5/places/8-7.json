@@ -80,7 +80,7 @@
   "homework": [
     ["明日、上に[行った]つもりです。", "行く", "行って", "I plan to go to the top tomorrow.", "Before つもりです comes the dictionary form: 行くつもりです."],
     ["上は寒い[です]でしょう。", "", "だ", "It's probably cold at the top.", "でしょう comes right after the adjective, with no です: 寒いでしょう."],
-    ["村から上まで十[キログラム]です。", "キロメートル", "グラム", "It's 10 kilometers from the village to the top.", "キロメートル measures how far; キログラム measures how heavy."],
+    ["荷物は五[キロメートル]です。", "キログラム", "グラム", "The bag weighs 5 kilograms.", "キログラム measures how heavy; キロメートル measures how far."],
     ["てんぐさんはペン[に]地図に書きます。", "で", "を", "Tengu writes on the map with a pen.", "The thing you use, like a pen, takes で: ペンで書きます."]
   ],
   "translate": [
@@ -92,7 +92,7 @@
   "essay": [
     {"title": "Kappa reads Tengu's map", "lines": [
       ["村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
-      ["一時半に、半分のところに着きました。", "At 1:30 we reached the halfway point."],
+      ["二時に、半分のところに着きました。", "At 2:00 we reached the halfway point."],
       ["そこから上まで、[十]キロメートルでした。", "五", "五十", "From there it was 5 kilometers to the top.", "The whole way is 10 kilometers, so from the halfway point it is 五キロメートル."],
       ["明日の朝、上に行くつもりです。", "Tomorrow morning we plan to go to the top."]
     ]},

@@ -87,13 +87,13 @@
   "homework": [
     ["夜は[寒いじゃない]です。", "寒くない", "寒いない", "It isn't cold at night.", "寒い is an い-adjective: drop い and add くない, so 寒くないです. じゃないです is for nouns, like 雨じゃないです."],
     ["明日、雨[を]ふりますか。", "が", "で", "Will it rain tomorrow?", "With 降る, the rain or snow that falls takes が: 雨がふります."],
-    ["昨日は雨[です]。", "でした", "ました", "Yesterday was rainy.", "昨日 is yesterday, the past, so 雨です becomes 雨でした."],
+    ["昨日は曇り[です]。", "でした", "ました", "Yesterday was cloudy.", "昨日 is yesterday, the past, so 曇りです becomes 曇りでした."],
     ["私は雪[を]好きです。", "が", "に", "I like snow.", "pair: が:like / を"]
   ],
   "translate": [
     ["This curry isn't spicy.", "このカレーは[辛い]です。", "辛くない", "甘くない", "The teacher wrote “isn't spicy”, so it is 辛くないです; 辛いです means it is spicy."],
     ["Will it snow tomorrow?", "明日は[雨]がふりますか。", "雪", "風", "The teacher wrote “snow”, so it is 雪; 雨 is rain."],
-    ["It's cool at night.", "夜は[暑い]です。", "涼しい", "寒い", "The teacher wrote “cool”, so it is 涼しい; 暑い is hot and 寒い is cold."],
+    ["It's cool in the morning.", "朝は[暑い]です。", "涼しい", "寒い", "The teacher wrote “cool”, so it is 涼しい; 暑い is hot and 寒い is cold."],
     ["The day before yesterday was cloudy.", "おとといは[晴れ]でした。", "曇り", "雨", "The teacher wrote “cloudy”, so it is 曇り; 晴れ is clear weather."]
   ],
   "essay": [

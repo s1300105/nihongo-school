@@ -70,7 +70,7 @@
     ["この道は[歩くやすい]です。", "歩きやすい", "歩いてやすい", "This road is easy to walk on.", "Use the verb stem before やすい: 歩きやすい."],
     ["石の坂は歩き[やすい]です。", "にくい", "にくく", "The stone slope is hard to walk on.", "The steep stone slope is hard, so it is にくい."],
     ["この坂は[急い]です。", "急", "急な", "This slope is steep.", "急 is a な-adjective: 急です, 急な坂."],
-    ["島の周り[に]海です。", "は", "を", "The island is surrounded by sea.", "What you talk about takes は: 周りは海です."]
+    ["人魚さんの家[に]海の中です。", "は", "を", "Ningyo's home is in the sea.", "What you talk about takes は: 家は海の中です."]
   ],
   "translate": [
     ["I stepped on a stone.", "石を[通りました]。", "踏みました", "踏むました", "The teacher wrote “stepped on”, so it is 踏みました; 通りました is passed."],

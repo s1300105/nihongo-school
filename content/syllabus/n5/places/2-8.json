@@ -98,7 +98,7 @@
     ]},
     {"title": "My friend's cup is the big one", "lines": [
       ["これは私のカップです。", "This is my cup."],
-      ["小さいです。", "It's small."],
+      ["小さいカップです。", "It's a small cup."],
       ["それは友達のカップです。", "That is my friend's cup."],
       ["[この]カップは大きいですよ。", "その", "あの", "That cup is big, you know.", "Kappa's own cup, これ, is small, and the title says the big one is his friend's, それ, so it is その."]
     ]}

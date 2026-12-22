@@ -81,7 +81,7 @@
   ],
   "homework": [
     ["かっぱさんは橋[に]渡ります。", "を", "の", "Kappa crosses the bridge.", "pair: を:place / に:to"],
-    ["角を右[を]曲がります。", "に", "の", "You turn right at the corner.", "The way you turn takes に: 右に曲がります. The corner already has を."],
+    ["あの角を左[を]曲がります。", "に", "の", "You turn left at that corner.", "The way you turn takes に: 左に曲がります. The corner already has を."],
     ["昨日、橋を[渡ります]。", "渡りました", "渡りません", "I crossed the bridge yesterday.", "pair: ました / ます"]
   ],
   "translate": [
@@ -91,7 +91,7 @@
     ["I don't cross the road.", "道を[渡ります]。", "渡りません", "渡りました", "pair: ません / ます"]
   ],
   "essay": [
-    {"title": "Yesterday I walked to the station", "lines": [
+    {"title": "From the shrine to the station yesterday", "lines": [
       ["昨日、神社から駅まで歩きました。", "Yesterday I walked from the shrine to the station."],
       ["道をまっすぐ行きました。", "I went straight along the road."],
       ["角を左に[曲がります]。", "曲がりました", "曲がりません", "I turned left at the corner.", "The title says yesterday, and the other lines are in the past, so it is 曲がりました."],

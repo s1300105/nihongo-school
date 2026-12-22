@@ -117,8 +117,8 @@
       ["私は買い物が大好きです。", "I love shopping."],
       ["八百屋のりんごはおいしいです。", "The greengrocer's apples are delicious."],
       ["りんごを三つ[売ります]。", "買います", "飲みます", "I buy three apples.", "The title says Kappa buys the apples; the greengrocer is the one who sells, so it is 買います."],
-      ["りんごは一つ百円です。", "Apples are 100 yen each."],
-      ["[二百円]です。", "三百円", "三千円", "That's 300 yen in all.", "The title says three apples, and three at 100 yen each are 三百円 in all."]
+      ["りんごは一つ二百円です。", "Apples are 200 yen each."],
+      ["[二百円]です。", "六百円", "六千円", "That's 600 yen in all.", "The title says three apples, and three at 200 yen each are 六百円 in all."]
     ]},
     {"title": "Kappa buys green tea", "lines": [
       ["私はコーヒーが嫌いです。", "I don't like coffee."],

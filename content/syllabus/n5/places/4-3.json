@@ -79,12 +79,12 @@
   ],
   "homework": [
     ["[ただいま]、きつねさん。", "おかえりなさい", "いってきます", "Welcome home, Kitsune.", "pair: おかえりなさい / ただいま"],
-    ["晩ご飯は七時[に]です。", "", "で", "Dinner is at 7:00.", "With です after a time, leave out に: 晩ご飯は七時です."],
+    ["朝ご飯は六時[に]です。", "", "で", "Breakfast is at 6:00.", "With です after a time, leave out に: 朝ご飯は六時です."],
     ["昨夜、九時に[帰ります]。", "帰りました", "帰りません", "I got home at 9:00 last night.", "昨夜 (last night) is in the past, so it is 帰りました."],
     ["かっぱさんは毎晩、牛乳[が]飲みます。", "を", "に", "Kappa drinks milk every night.", "What you drink takes を: 牛乳を飲みます."]
   ],
   "translate": [
-    ["Lunch is at 12:00.", "[晩ご飯]は十二時です。", "昼ご飯", "朝ご飯", "The teacher wrote lunch, so it is 昼ご飯; 晩ご飯 is dinner."],
+    ["Dinner is at 6:30.", "[昼ご飯]は六時半です。", "晩ご飯", "朝ご飯", "The teacher wrote dinner, so it is 晩ご飯; 昼ご飯 is lunch."],
     ["I drink milk every night.", "[毎朝]、牛乳を飲みます。", "毎晩", "昨夜", "The teacher wrote “every night”, so it is 毎晩; 毎朝 is every morning."],
     ["I bought things like fish and meat.", "魚[と]肉を買いました。", "や", "の", "The teacher wrote “things like”, so it is や: there were other things too. と lists all of them."],
     ["I don't drink coffee at night.", "夜はコーヒーを[飲みます]。", "飲みません", "飲みました", "The teacher wrote “don't drink”, so it is 飲みません."]

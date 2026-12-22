@@ -67,7 +67,7 @@
     ["What happens when you press the button?", "The bell rings", "The lamp comes on", "The boat moves"]
   ],
   "homework": [
-    ["ボタンを[押したと]、ベルが鳴ります。", "押すと", "押せと", "When you press the button, the bell rings.", "Before と (always), use the plain dictionary form: 押すと."],
+    ["窓を[開けたと]、海が見えます。", "開けると", "開けれと", "When you open the window, you can see the sea.", "Before と (always), use the plain dictionary form: 開けると."],
     ["時計[を]直りました。", "が", "に", "The clock is fixed.", "直る happens by itself, so it takes が. With を, use 直す."],
     ["かっぱさんが時計を[直りました]。", "直しました", "直すました", "Kappa fixed the clock.", "Someone did it (を), so use 直す: 直しました."],
     ["この時計は[動くません]。", "動きません", "動かません", "This clock doesn't work.", "The ます form of 動く is 動きます; the negative is 動きません."]
@@ -85,7 +85,7 @@
       ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."]
     ]},
     {"title": "Amabie's thanks", "lines": [
-      ["アマビエさんはうれしそうでした。", "Amabie looked happy."],
+      ["アマビエさんと灯台に行きました。", "I went to the lighthouse with Amabie."],
       ["ベルが[鳴りませんでした]。", "鳴りました", "鳴るました", "The bell rang.", "Kappa fixed it, so the bell rang: 鳴りました."],
       ["アマビエさんは「ありがとう」と言いました。", "Amabie said thank you."]
     ]}

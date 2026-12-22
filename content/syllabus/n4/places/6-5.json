@@ -71,7 +71,7 @@
     ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa is eager to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],
     ["子どもがおもちゃを[ほしいがって]います。", "ほしがって", "ほしくがって", "The child wants the toy.", "Drop the い of ほしい: ほしがっています."],
     ["日本の文化[を]興味があります。", "に", "が", "I'm interested in Japanese culture.", "What you're interested in takes に: 〜に興味があります."],
-    ["明日の試合が[楽しむ]です。", "楽しみ", "楽しい", "I'm looking forward to tomorrow's contest.", "Something you look forward to is 楽しみです."]
+    ["夏祭りが[楽しむ]です。", "楽しみ", "楽しい", "I'm looking forward to the summer festival.", "Something you look forward to is 楽しみです."]
   ],
   "translate": [
     ["My hobby is dancing.", "私の[興味]は踊りです。", "趣味", "趣味な", "The teacher wrote “hobby”, so it is 趣味; 興味 is interest."],

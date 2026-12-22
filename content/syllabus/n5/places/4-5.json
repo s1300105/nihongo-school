@@ -88,7 +88,7 @@
   "translate": [
     ["Shall I put out the plates?", "お皿を[出しませんか]。", "出しましょうか", "出しました", "pair: ましょうか / ませんか"],
     ["I put the plates on the box.", "お皿を箱の[中]に置きました。", "上", "下", "The teacher wrote “on the box”, so it is 上; 中 is inside."],
-    ["Kitsune makes sweets.", "きつねさんはお菓子を[買います]。", "作ります", "使います", "The teacher wrote “makes”, so it is 作ります; 買います means buys."],
+    ["Tanuki makes curry.", "たぬきさんはカレーを[買います]。", "作ります", "使います", "The teacher wrote “makes”, so it is 作ります; 買います means buys."],
     ["Shall I carry that box?", "[この]箱を持ちましょうか。", "その", "あの", "The teacher wrote “that box”, so it is その箱; この箱 is this box."]
   ],
   "essay": [

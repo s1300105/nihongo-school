@@ -63,7 +63,7 @@
     ["Where is it?", "At the entrance of the big shop", "At the exit of the small shop", "Right here"]
   ],
   "homework": [
-    ["トイレは[何]ですか。", "どこ", "誰", "Where is the toilet?", "pair: どこ / 何"],
+    ["店の人は[何]ですか。", "どこ", "誰", "Where is the shopkeeper?", "pair: どこ / 何"],
     ["先生は[あれ]です。", "あそこ", "ここ", "The teacher is over there.", "pair: あそこ:place / あれ:thing"],
     ["[ここ]は出口ですか。", "あそこ", "どこ", "Is that the exit over there?", "pair: あそこ / ここ"]
   ],

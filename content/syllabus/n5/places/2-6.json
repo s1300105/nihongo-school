@@ -97,7 +97,7 @@
     ]
   },
   "translate": [
-    ["Black tea and sweets, please.", "[お茶]とお菓子をください。", "紅茶", "コーヒー", "The teacher wrote “black tea”, so it is 紅茶; お茶 is green tea."],
+    ["Two black teas, please.", "[お茶]を二つください。", "紅茶", "コーヒー", "The teacher wrote “black tea”, so it is 紅茶; お茶 is green tea."],
     ["These sweets are delicious.", "このお菓子は[甘い]です。", "おいしい", "辛い", "The teacher wrote “delicious”, so it is おいしい; 甘い means sweet."],
     ["Two candies, please.", "飴を[三つ]ください。", "二つ", "二円", "The teacher wrote “two”, so it is 二つ; 三つ is three."],
     ["I like sweet drinks.", "甘い[お菓子]が好きです。", "飲み物", "食べ物", "The teacher wrote “drinks”, so it is 飲み物; お菓子 are sweets."]

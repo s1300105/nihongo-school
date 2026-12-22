@@ -73,7 +73,7 @@
   ],
   "homework": [
     ["パン[が]ください。", "を", "の", "Bread, please.", "With ください, the thing you ask for takes を: パンをください."],
-    ["りんごを[三]ください。", "三つ", "三円", "Three apples, please.", "To count things, use 三つ (みっつ) or 三個 (さんこ), not 三 alone: りんごを三つください."]
+    ["パンを[二]ください。", "二つ", "二円", "Two pieces of bread, please.", "To count things, use 二つ (ふたつ) or 二個 (にこ), not 二 alone: パンを二つください."]
   ],
   "call": {
     "from": "tanuki",

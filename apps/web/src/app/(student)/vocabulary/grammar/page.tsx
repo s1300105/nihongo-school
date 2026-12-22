@@ -1,9 +1,9 @@
-import { ChevronDown, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { Furigana } from "@/components/furigana";
-import { GrammarDetail } from "@/components/grammar-card";
 import { GlossaryProvider } from "@/components/word-card";
 import { requireSession } from "@/lib/auth";
 import { grammarPoints, myWords } from "@/lib/server/dictionary";
+import { GrammarPoint } from "./point";
 
 /** Words → Grammar: every grammar point met in lessons, explained in full, to read again any time. */
 export default async function GrammarList() {
@@ -20,23 +20,11 @@ export default async function GrammarList() {
         <ul className="space-y-3">
           {met.map((g) => (
             <li key={g.code}>
-              <details className="group rounded-3xl bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] open:ring-violet-200">
-                <summary className="flex cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0 flex-1">
-                    <span className="jp block text-xl font-bold"><Furigana text={g.label} /></span>
-                    <span className="mt-0.5 block text-sm font-semibold text-stone-600"><Furigana text={g.explain} /></span>
-                    <span className="mt-1 block text-xs font-bold text-stone-400">{g.where}</span>
-                  </span>
-                  <ChevronDown className="mt-1 size-5 shrink-0 text-stone-400 transition group-open:rotate-180" aria-hidden />
-                </summary>
-                <div className="border-t border-stone-100 p-4">
-                  {g.detail ? (
-                    <GrammarDetail d={g.detail} />
-                  ) : (
-                    <GrammarDetail d={{ form: [], points: [], examples: g.examples, mistakes: [] }} />
-                  )}
-                </div>
-              </details>
+              <GrammarPoint detail={g.detail ?? { form: [], points: [], examples: g.examples, mistakes: [] }}>
+                <span className="jp block text-xl font-bold"><Furigana text={g.label} /></span>
+                <span className="mt-0.5 block text-sm font-semibold text-stone-600"><Furigana text={g.explain} /></span>
+                <span className="mt-1 block text-xs font-bold text-stone-400">{g.where}</span>
+              </GrammarPoint>
             </li>
           ))}
         </ul>

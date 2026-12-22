@@ -1,7 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 const OPEN = "pop-open";
 
@@ -52,6 +52,16 @@ export function Pop({
     };
   }, [open, id]);
 
+  // A panel that would reach over the edge of the screen is moved back in.
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    const r = el.getBoundingClientRect();
+    const by = Math.min(0, document.documentElement.clientWidth - 16 - r.right) || Math.max(0, 16 - r.left);
+    if (by) el.style.marginLeft = `${by}px`;
+  }, [open]);
+
   const place = side === "center" ? "left-1/2 -translate-x-1/2" : side === "start" ? "left-0" : "right-0";
   return (
     <div ref={box} className={`relative ${open ? "z-30" : ""} ${className}`}>
@@ -59,7 +69,7 @@ export function Pop({
         {trigger}
       </button>
       {open ? (
-        <div role="dialog" aria-label={label} className={`absolute top-full z-30 mt-3 max-w-[calc(100vw-2rem)] ${place} ${panelClass}`}>
+        <div ref={panel} role="dialog" aria-label={label} className={`absolute top-full z-30 mt-3 max-w-[calc(100vw-2rem)] ${place} ${panelClass}`}>
           {children}
         </div>
       ) : null}

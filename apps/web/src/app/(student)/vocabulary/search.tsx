@@ -4,6 +4,7 @@ import { Check, Search, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Mascot } from "@/components/mascot";
+import { useMore } from "@/components/more";
 import { WordSheet } from "@/components/word-card";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
@@ -15,6 +16,12 @@ export function DictionarySearch({ query, results }: { query: string; results: G
   const [open, setOpen] = useState<GlossEntry | null>(null);
   const [pending, start] = useTransition();
   const input = useRef<HTMLInputElement>(null);
+  const { rows, more, restart } = useMore(results);
+  const [listed, setListed] = useState(query);
+  if (listed !== query) {
+    setListed(query);
+    restart();
+  }
 
   // Search as you type (a short pause first).
   useEffect(() => {
@@ -52,7 +59,7 @@ export function DictionarySearch({ query, results }: { query: string; results: G
 
       {results.length ? (
         <ul className={`space-y-2 transition-opacity ${pending ? "opacity-60" : ""}`}>
-          {results.map((w) => (
+          {rows.map((w) => (
             <li key={`${w.code}|${w.label}`}>
               <button
                 type="button"
@@ -81,6 +88,7 @@ export function DictionarySearch({ query, results }: { query: string; results: G
               </button>
             </li>
           ))}
+          {more ? <li>{more}</li> : null}
         </ul>
       ) : (
         <div className="flex flex-col items-center gap-3 py-10 text-center">

@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Mascot } from "@/components/mascot";
+import { useMore } from "@/components/more";
 import { WordSheet } from "@/components/word-card";
 import type { GlossEntry } from "@/lib/glossary";
 
 export function WordList({ words }: { words: GlossEntry[] }) {
   const [open, setOpen] = useState<GlossEntry | null>(null);
   const router = useRouter();
+  const { rows, more } = useMore(words);
   if (!words.length) {
     return (
       <div className="flex flex-col items-center gap-3 py-10 text-center">
@@ -30,7 +32,7 @@ export function WordList({ words }: { words: GlossEntry[] }) {
         {words.length} saved word{words.length === 1 ? "" : "s"}
       </p>
       <ul className="space-y-2">
-        {words.map((w) => (
+        {rows.map((w) => (
           <li key={`${w.label}|${w.reading}`}>
             <button
               type="button"
@@ -54,6 +56,7 @@ export function WordList({ words }: { words: GlossEntry[] }) {
             </button>
           </li>
         ))}
+        {more ? <li>{more}</li> : null}
       </ul>
       <Link href="/vocabulary/quiz" className="flex items-center justify-center gap-2 rounded-2xl py-3 font-extrabold text-emerald-700 hover:bg-emerald-50">
         <Brain className="size-5" aria-hidden /> Quiz yourself

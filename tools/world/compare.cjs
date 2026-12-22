@@ -61,7 +61,7 @@ const { chromium } = require("playwright-core"),
           name: "ui",
           setup(b) {
             b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => ({
-              loader: "tsx",
+              loader: "ts",
               contents:
                 `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
                 fs

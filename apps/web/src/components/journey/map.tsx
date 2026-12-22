@@ -26,6 +26,7 @@ import { ArrivalGreeting } from "./arrival";
 import { Introduction } from "./introduction";
 import { adapt, createLook, type Quality, skyEnvironment } from "./look";
 import { type Atmos, buildAir, dressForAtmos, sunOffset } from "./atmos";
+import { clearing } from "./clearing";
 import { buildEffects } from "./effects";
 import { easeAir, groundDetail, moodAt, newAir, type Mood, type Zone } from "./mood";
 import { createNature } from "./nature";
@@ -789,6 +790,7 @@ export function JourneyMap({
     let routeReady = true;
     const enterJourney = () => {
       onJourney = true;
+      clearing.on.value = 0;
       scene.background = null;
       scene.fog = journeyFog;
       camera.fov = 58;
@@ -1134,6 +1136,8 @@ export function JourneyMap({
       }
       const at = road.getPointAt(u);
       blob.position.set(at.x, at.y + 0.03, at.z);
+      clearing.at.value.set(at.x, at.y + KAPPA_HEIGHT / 2, at.z);
+      clearing.on.value = 1;
       if (kappa) {
         kappa.position.copy(at);
         kappa.scale.setScalar(KAPPA_MAP_SCALE);

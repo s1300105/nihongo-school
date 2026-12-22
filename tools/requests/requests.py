@@ -42,6 +42,7 @@ STALE_DAYS = 3
 EMPTY = {"", "—", "-", "なし"}
 BEGIN = "<!-- requests:begin（tools/requests/requests.py が作る。手で直さない） -->"
 END = "<!-- requests:end -->"
+CONFLICT = re.compile(r"^(<{7} |={7}$|>{7} )", re.M)
 ROW = re.compile(r"^\|\s*([^|]+?)\s*\|\s*(.*?)\s*\|\s*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PR_REF = re.compile(r"#(\d+)|/pull/(\d+)")
@@ -260,6 +261,11 @@ def render(reqs: list[Request]) -> dict[Path, str]:
     return out
 
 
+def conflicted(paths: list[Path]) -> list[Path]:
+    """Files with the marks a merge leaves (they were once merged into the plan, with both sides kept)."""
+    return [p for p in paths if CONFLICT.search(p.read_text(encoding="utf-8"))]
+
+
 def stale(reqs: list[Request], today: dt.date) -> list[Request]:
     return [
         r
@@ -292,6 +298,12 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"::error file={r.rel()}::{msg}" if gh else f"エラー {r.rel()}: {msg}"
             )
+
+    for path in conflicted([*REQUESTS_DIR.rglob("*.md"), ROOT / "docs" / "計画.md"]):
+        failed = True
+        rel = path.relative_to(ROOT).as_posix()
+        msg = "ぶつかりの印（<<<<<<< など）が残っている。どちらの行を残すかを選んで消す"
+        print(f"::error file={rel}::{msg}" if gh else f"エラー {rel}: {msg}")
 
     for path, text in render(reqs).items():
         if path.read_text(encoding="utf-8") == text:

@@ -13,7 +13,7 @@ import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { saysFirst } from "@/lib/lesson/ahead";
-import { buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
@@ -399,7 +399,7 @@ function Play({
               onSkip={skip}
             />
           ) : (
-            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, x.accepted)} onNoSound={() => setNoSound(true)} />
+            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} onNoSound={() => setNoSound(true)} />
           )}
           <MoreBelow />
         </div>

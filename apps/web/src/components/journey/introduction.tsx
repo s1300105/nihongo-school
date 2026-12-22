@@ -34,8 +34,9 @@ export function Introduction({ who, onDone }: { who: Who; onDone: () => void }) 
       aria-label={page.kind === "meet" ? `Meet ${whoIs(page.id).name}` : "Names you will hear"}
       className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-h-[calc(100%-4.5rem)] max-w-md flex-col rounded-[1.75rem] bg-white/92 p-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
     >
-      <div key={at} className="min-h-0 overflow-y-auto">
-        {page.kind === "meet" ? <Meet id={page.id} opening={at === 0 && page.id === "kappa"} /> : <Names ids={page.ids} />}
+      {/* (Next keeps the focus: each new page is told from here) */}
+      <div aria-live="polite" className="min-h-0 overflow-y-auto">
+        <div key={at}>{page.kind === "meet" ? <Meet id={page.id} opening={at === 0 && page.id === "kappa"} /> : <Names ids={page.ids} />}</div>
       </div>
       <div className="mt-3 flex shrink-0 items-center justify-between gap-3">
         {last ? (

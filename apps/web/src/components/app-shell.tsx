@@ -39,7 +39,7 @@ function activeHref(path: string, items: NavItem[]) {
 
 function Brand({ subtitle, small = false }: { subtitle?: string; small?: boolean }) {
   return (
-    <Link href="/home" className="flex items-center gap-2.5">
+    <Link href="/home" aria-label="Nihongo School, home" className="flex items-center gap-2.5">
       <span className="jp flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold leading-none text-white shadow-sm">日</span>
       <span className={`leading-tight ${small ? "hidden sm:block" : ""}`}>
         <span className="block text-[15px] font-semibold tracking-tight text-stone-900">Nihongo School</span>

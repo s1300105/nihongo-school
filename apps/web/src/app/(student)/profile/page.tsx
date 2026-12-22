@@ -94,6 +94,7 @@ export default async function Profile() {
               key={o.xp}
               name="xp"
               value={o.xp}
+              aria-pressed={o.xp === g.daily_goal}
               className={`rounded-2xl border-2 px-3 py-3 text-center transition ${o.xp === g.daily_goal ? "border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#7dc6ee]" : "border-stone-200 shadow-[0_3px_0_#e7e5e4] hover:bg-stone-50"}`}
             >
               <span className="block font-black">{o.label}</span>

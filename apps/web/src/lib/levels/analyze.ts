@@ -136,8 +136,12 @@ function pick(form: string, entries: VocabEntry[]): { entry: VocabEntry; ambiguo
   return { entry: best, ambiguous };
 }
 
-export function analyze(tokens: Token[], entries: VocabEntry[], kanjiLevels: Map<string, number>, level: Level): Analysis {
-  const min = LEVEL_JLPT[level];
+/** The entries by each way they are written; made once for a list (the content tools ask about every sentence with
+ * the same one, all of N5–N1). */
+const forms = new WeakMap<VocabEntry[], Map<string, VocabEntry[]>>();
+function formsOf(entries: VocabEntry[]) {
+  const made = forms.get(entries);
+  if (made) return made;
   const byForm = new Map<string, VocabEntry[]>();
   for (const e of entries) {
     for (const f of [e.lemma, ...e.variants]) {
@@ -146,6 +150,13 @@ export function analyze(tokens: Token[], entries: VocabEntry[], kanjiLevels: Map
       byForm.set(f, list);
     }
   }
+  forms.set(entries, byForm);
+  return byForm;
+}
+
+export function analyze(tokens: Token[], entries: VocabEntry[], kanjiLevels: Map<string, number>, level: Level): Analysis {
+  const min = LEVEL_JLPT[level];
+  const byForm = formsOf(entries);
   const lookup = (form: string) => pick(form, [...(byForm.get(form) ?? []), ...(byForm.get(toHiragana(form)) ?? [])]);
 
   const words = new Map<string, Word>();

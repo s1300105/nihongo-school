@@ -914,7 +914,11 @@ function NextTownCard({
   );
 }
 
-/** The card over the map at a place: its name, how far its lessons are, and a button into the next one. */
+/**
+ * The signpost over the map at a place (道しるべ, the user's choice of 2026-12-23): a wooden board with the place's name
+ * and a dot for each lesson of the square, whose vermilion point leads into the next one. Which lesson of how many is
+ * not written, only read out: it was not clear what the numbers counted. Its wood is in globals.css (`.signpost`).
+ */
 function StartCard({ stop }: { stop: Stop }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
@@ -923,29 +927,30 @@ function StartCard({ stop }: { stop: Stop }) {
     <Link
       href={stop.next!}
       data-start
-      className="group absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/90 sm:bottom-4"
+      className="signpost absolute inset-x-3 bottom-3.5 mx-auto flex min-h-21 max-w-md items-stretch transition hover:-translate-y-0.5 active:translate-y-0.5"
     >
-      <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
-        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
-        <span className="mt-1.5 flex gap-1" aria-hidden>
-          {stop.lessons.map((l, k) => (
-            <span
-              key={k}
-              // (a place with practice has up to ten: they share the width)
-              className={`h-1.5 rounded-full transition-all ${stop.lessons.length > 5 ? "max-w-6 min-w-0 flex-1" : l.status === "done" || k === i ? "w-6" : "w-3"} ${
-                l.status === "done" ? "bg-emerald-500" : k === i ? "bg-gradient-to-r from-emerald-400 to-emerald-200" : "bg-stone-300/80"
-              }`}
-            />
-          ))}
-        </span>
-      </div>
-      <span className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-8px_rgba(27,154,91,0.85)]">
-        <span className="flex size-8 items-center justify-center rounded-full bg-white/25">
-          <Play className="ml-0.5 size-4" fill="currentColor" aria-hidden />
-        </span>
-        {verb}
+      <span aria-hidden className="signpost-post" />
+      <span aria-hidden className="signpost-board">
+        <span className="signpost-wood" />
       </span>
+      <span className="signpost-text relative flex min-w-0 flex-1 flex-col justify-center py-3 pr-3 pl-6.5">
+        <span className="text-[1.1875rem] leading-[1.15] font-black text-balance break-words text-[#3d2a14]">{stop.name ?? "Next place"}</span>
+        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="flex gap-[5px]" aria-hidden>
+            {stop.lessons.map((l, k) => (
+              <span
+                key={k}
+                className={`size-3 rounded-full border-2 ${
+                  l.status === "done" ? "border-[#c8402a] bg-[#c8402a]" : k === i ? "border-[#3d2a14] bg-[#fff3d6]" : "border-[#9a7443]"
+                }`}
+              />
+            ))}
+          </span>
+          {x ? <span className="sr-only">{`Lesson ${i + 1} of ${stop.lessons.length}`}</span> : null}
+          {x?.name ? <span className="text-[0.8125rem] leading-tight font-extrabold text-[#5f401d]">{x.name}</span> : null}
+        </span>
+      </span>
+      <span className="signpost-go relative flex shrink-0 items-center justify-center text-lg font-black text-[#fff6e6]">{verb}</span>
     </Link>
   );
 }

@@ -24,16 +24,14 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-23 | app → content | [PR 670・673 の点検で見つかった点を直してほしい](content/2026-12-23_appからcontent_PR670と673の点検の指摘を直す.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | app → review | [発話の採点・聞き取り直後の出題順・関所の直しを点検してほしい](review/2026-12-23_appからreview_発話の採点と聞き取り直後と関所の直しの点検.md) | 受けた | 2026-12-24 |
-| 2026-12-23 | content → review | [PR 670・673 の残りの直しと、社長の英訳を確かめてほしい](review/2026-12-23_contentからreview_PR670と673の残りの直しの確認.md) | 受けた | 2026-12-24 |
-| 2026-12-23 | content → review | [似た語の違いを足した使い方のメモを点検してほしい](review/2026-12-23_contentからreview_似た語の使い方のメモの点検.md) | 出した | — |
+| 2026-12-23 | content → review | [N4 町1〜4 の英訳の直しを確かめてほしい](review/2026-12-23_contentからreview_N4町1から4の英訳の点検.md) | 受けた | 2026-12-24 |
 | 2026-12-23 | review → app | [聞き取りを間違えた直後に、答えの英訳をそのまま選ぶ並びを避けてほしい](app/2026-12-23_reviewからapp_聞き取り直後に答えの英訳を選ぶ並び.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [春と夏の関所で、正しい日本語を誤答にする候補を外してほしい](app/2026-12-23_reviewからapp_関所で別の正答が誤答や間違い探しになる問題.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [関所の同じ試験で、前の問題に後の答えが出る並びを避けてほしい](app/2026-12-23_reviewからapp_関所の同じ試験の中での例文の重複.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [電話と出会いで、お題の数が違ったり必要な内容が抜けたりしても通る発話を見直してほしい](app/2026-12-23_reviewからapp_電話と出会いで指定した数や内容が違う発話の採点.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | review → content | [夏の関所で社長と部長・課長を区別できるように英訳を直してほしい](content/2026-12-23_reviewからcontent_N4で社長を選ぶ問題の英訳.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → content | [N4 町1〜4で、意味を取り違えやすい英訳と会話の英語を直してほしい](content/2026-12-23_reviewからcontent_N4町1から4の英訳と会話の見直し.md) | 受けた | 2026-12-23 |
+| 2026-12-24 | assets → app | [初回読み込みの点検の次の仕事を assets の計画に足してください](app/2026-12-24_assetsからapp_初回読み込みの点検の次の計画を足してほしい.md) | 出した | — |
+| 2026-12-24 | assets → app | [6町の入口で見えない区画をあとから読む試験をお願いします](app/2026-12-24_assetsからapp_地図の入口で見えない区画をあとから読む.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -42,6 +40,7 @@
 | 2026-12-23 | review → content | [英語から日本語の札を並べる問題の別解を40文確認してほしい](content/2026-12-23_reviewからcontent_英語から札で作れる別解40文.md) | 済み | 2026-12-23 | 2026-12-23 | [#582](https://github.com/s1300105/nihongo-school/pull/582) |
 | 2026-12-23 | review → content | [「ください／おねがいします」の別解を品物の注文に限ってほしい](content/2026-12-23_reviewからcontent_注文の別解を使う範囲.md) | 済み | 2026-12-23 | 2026-12-23 | [#553](https://github.com/s1300105/nihongo-school/pull/553) |
 | 2026-12-23 | review → content | [N5 の聞き取りで「友達は人です」が候補になる分類を見直してほしい](content/2026-12-23_reviewからcontent_N5の人などの誤答の分類.md) | 済み | 2026-12-23 | 2026-12-23 | [#626](https://github.com/s1300105/nihongo-school/pull/626) |
+| 2026-12-23 | review → content | [夏の関所で社長と部長・課長を区別できるように英訳を直してほしい](content/2026-12-23_reviewからcontent_N4で社長を選ぶ問題の英訳.md) | 済み | 2026-12-23 | 2026-12-23 | [#693](https://github.com/s1300105/nihongo-school/pull/693) |
 | 2026-12-23 | review → app | [review-48 の次の点検を計画に足してほしい](app/2026-12-23_reviewからapp_関所の点検後の計画を足してほしい.md) | 済み | 2026-12-23 | 2026-12-23 | — |
 | 2026-12-23 | review → app | [聞き取りで、音を聞く前に意味だけで候補を絞れる組を減らしてほしい](app/2026-12-23_reviewからapp_聞き取りの誤答を文に合わせる.md) | 済み | 2026-12-23 | 2026-12-23 | [#629](https://github.com/s1300105/nihongo-school/pull/629) |
 | 2026-12-23 | review → app | [聞き取りで使える語を先に絞り、同じ出題を軽くしてほしい](app/2026-12-23_reviewからapp_聞き取りの候補を先に絞る.md) | 済み | 2026-12-23 | 2026-12-23 | [#629](https://github.com/s1300105/nihongo-school/pull/629) |
@@ -64,8 +63,10 @@
 | 2026-12-23 | content → review | [札を並べる文 1,234 文に足した、別の語順と省略を点検してほしい](review/2026-12-23_contentからreview_札を並べる文の別の語順と省略の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
 | 2026-12-23 | content → review | [早すぎる 11 語を後の町へ移した PR を点検してほしい](review/2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654) |
 | 2026-12-23 | content → review | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](review/2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#657](https://github.com/s1300105/nihongo-school/pull/657) |
+| 2026-12-23 | content → review | [似た語の違いを足した使い方のメモを点検してほしい](review/2026-12-23_contentからreview_似た語の使い方のメモの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#705](https://github.com/s1300105/nihongo-school/pull/705) |
 | 2026-12-23 | content → review | [電話と出会いの会話の直しを再点検してほしい（先にお願いします）](review/2026-12-23_contentからreview_PR673の会話の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#673](https://github.com/s1300105/nihongo-school/pull/673) |
 | 2026-12-23 | content → review | [札を並べる文の別解の直しを再点検してほしい](review/2026-12-23_contentからreview_PR670の別解の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
+| 2026-12-23 | content → review | [PR 670・673 の残りの直しと、社長の英訳を確かめてほしい](review/2026-12-23_contentからreview_PR670と673の残りの直しの確認.md) | 済み | 2026-12-24 | 2026-12-24 | [#673](https://github.com/s1300105/nihongo-school/pull/673)・[#670](https://github.com/s1300105/nihongo-school/pull/670)・[#693](https://github.com/s1300105/nihongo-school/pull/693) |
 | 2026-12-23 | content → review | [PR #651（N5 の分類の名前）を点検してほしい](review/2026-12-23_contentからreview_PR651のN5の分類の名前の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#651](https://github.com/s1300105/nihongo-school/pull/651) |
 | 2026-12-23 | content → review | [PR #626（N5 の人の組の見直し）を点検してほしい](review/2026-12-23_contentからreview_PR626のN5の人の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#626](https://github.com/s1300105/nihongo-school/pull/626) |
 | 2026-12-23 | content → review | [PR #600（N5 の分類の分け直し）を点検してほしい](review/2026-12-23_contentからreview_PR600のN5の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#600](https://github.com/s1300105/nihongo-school/pull/600) |
@@ -78,9 +79,11 @@
 | 2026-12-23 | assets → app | [ローディングの歌ときゅうりと皿の動きを組み込んでください](app/2026-12-23_assetsからapp_ローディングの歌ときゅうりと皿の動きを組み込む.md) | 済み | 2026-12-23 | 2026-12-23 | [#683](https://github.com/s1300105/nihongo-school/pull/683) |
 | 2026-12-23 | app → review | [聞き取りの誤答・候補の先絞り・町1のカタカナの直しを点検してほしい](review/2026-12-23_appからreview_聞き取りの誤答とカタカナの直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#629](https://github.com/s1300105/nihongo-school/pull/629) |
 | 2026-12-23 | app → review | [穴埋めの英訳が次の正解になるのを避ける直しを点検してほしい](review/2026-12-23_appからreview_穴埋めの直後に同じ英訳を選ばせない直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#662](https://github.com/s1300105/nihongo-school/pull/662) |
+| 2026-12-23 | app → review | [発話の採点・聞き取り直後の出題順・関所の直しを点検してほしい](review/2026-12-23_appからreview_発話の採点と聞き取り直後と関所の直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#689](https://github.com/s1300105/nihongo-school/pull/689) |
 | 2026-12-23 | app → content | [N5・N4 の英訳のずれ 26 文を直し、4 語の訳とつづりをそろえてほしい](content/2026-12-23_appからcontent_英訳のずれと訳語をそろえる.md) | 済み | 2026-12-23 | 2026-12-23 | [#656](https://github.com/s1300105/nihongo-school/pull/656) |
 | 2026-12-23 | app → content | [出番が早すぎる 11 語を後の町へ移し、教えたあと出てこない語を後の例文に入れてほしい](content/2026-12-23_appからcontent_早すぎる語の移動と出てこない語の使い直し.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654)、[#657](https://github.com/s1300105/nihongo-school/pull/657) |
 | 2026-12-23 | app → content | [N5 の分類の名前「buildings」を、中身に合う名前に絞ってほしい](content/2026-12-23_appからcontent_分類の名前buildingsを絞る.md) | 済み | 2026-12-23 | 2026-12-23 | [#651](https://github.com/s1300105/nihongo-school/pull/651) |
+| 2026-12-23 | app → content | [PR 670・673 の点検で見つかった点を直してほしい](content/2026-12-23_appからcontent_PR670と673の点検の指摘を直す.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670)・[#673](https://github.com/s1300105/nihongo-school/pull/673) |
 | 2026-12-23 | app → assets | [点検の道具（compare.cjs）が読む描画の場所を変える](assets/2026-12-23_appからassets_点検の道具が読む描画の場所を変える.md) | 済み | 2026-12-23 | 2026-12-23 | [#568](https://github.com/s1300105/nihongo-school/pull/568) |
 | 2026-12-23 | app → assets | [ローディング画面の河童の、特別な動きを作ってほしい](assets/2026-12-23_appからassets_ローディング画面の河童の特別な動き.md) | 済み | 2026-12-23 | 2026-12-23 | [#692](https://github.com/s1300105/nihongo-school/pull/692)、[#696](https://github.com/s1300105/nihongo-school/pull/696) |
 | 2026-12-23 | app → assets | [PR #607 と #613 を main に合わせ直してほしい](assets/2026-12-23_appからassets_PR607とPR613を合わせ直してほしい.md) | 済み | 2026-12-23 | 2026-12-23 | [#613](https://github.com/s1300105/nihongo-school/pull/613) |

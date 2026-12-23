@@ -4,7 +4,7 @@
     "糸": ["thread", "白い糸を買いました。", "I bought white thread."],
     "木綿": ["cotton", "いったんさんの体は木綿です。", "Ittan's body is made of cotton."],
     "絹": ["silk", "絹のハンカチはきれいです。", "Silk handkerchiefs are pretty."],
-    "選ぶ": ["to choose", "好きな色を選んでください。", "Please choose a colour you like."],
+    "選ぶ": ["to choose", "好きな色を選んでください。", "Please choose a color you like."],
     "柔らかい": ["soft", "この木綿は柔らかいです。", "This cotton is soft."],
     "堅い": ["hard, firm", "このパンは堅いです。", "This bread is hard."],
     "細かい": ["small, fine (in detail)", "細かいお金がありますか。", "Do you have small change?"],
@@ -33,7 +33,7 @@
     ["絹は高いです。", "Silk is expensive."],
     ["この絹は外国から来ました。", "This silk came from abroad."],
     ["絹の糸を工場に送りました。", "We sent silk thread to the factory."],
-    ["好きな色を選んでください。", "Please choose a colour you like."],
+    ["好きな色を選んでください。", "Please choose a color you like."],
     ["どれを選びましたか。", "Which one did you choose?"],
     ["プレゼントを選ぶのは難しいです。", "Choosing a present is hard."],
     ["かっぱさんは青いハンカチを選びました。", "Kappa chose a blue handkerchief."],
@@ -51,7 +51,7 @@
     ["この地図はとても細かいです。", "This map is very detailed."],
     ["この糸は町の工場で作りました。", "This thread was made at a factory in town."],
     ["工場で働いています。", "I work at a factory."],
-    ["工場は港の近くにあります。", "The factory is near the harbour."],
+    ["工場は港の近くにあります。", "The factory is near the harbor."],
     ["工場から品物が来ました。", "Goods came from the factory."],
     ["新しいかばんがほしい。", "I want a new bag."],
     ["かっぱさん、何がほしい？", "Kappa, what do you want?"],
@@ -83,11 +83,11 @@
     ["I want this silk.", "私、この絹が[好き]。", "ほしい", "ほしいだ", "The teacher wrote “want”, so it is ほしい; 好き is like."],
     ["This cotton is soft.", "この木綿は[堅い]です。", "柔らかい", "柔らかいな", "The teacher wrote “soft”, so it is 柔らかい; 堅い is hard."],
     ["I bought white thread.", "白い[紙]を買いました。", "糸", "糸の", "The teacher wrote “thread”, so it is 糸; 紙 is paper."],
-    ["Please choose a colour you like.", "好きな色を[書いて]ください。", "選んで", "選びて", "The teacher wrote “choose”, so it is 選んで; 書いて is write."]
+    ["Please choose a color you like.", "好きな色を[書いて]ください。", "選んで", "選びて", "The teacher wrote “choose”, so it is 選んで; 書いて is write."]
   ],
   "essay": [
     {"title": "At the cloth shop", "lines": [
-      ["今日、港の店に行きました。", "Today I went to the shop at the harbour."],
+      ["今日、港の店に行きました。", "Today I went to the shop at the harbor."],
       ["店には木綿と絹がありました。", "The shop had cotton and silk."],
       ["絹は高かったですが、木綿は安かったです。", "The silk was expensive, but the cotton was cheap."],
       ["私は[高い]木綿を選びました。", "安い", "安いな", "I chose the cheap cotton.", "Kappa wrote that the cotton was cheap, so it is 安い."]
@@ -111,7 +111,7 @@
       ["you", "かっぱさんへのプレゼントです。", "Say it's a present for Kappa.", ["かっぱさんにあげるプレゼントです。"], ["かっぱさんからのプレゼントです。", "店の人へのプレゼントです。"]],
       ["ittan", "今から荷物を届けます。一緒に行きませんか。", "I'm going to deliver packages now. Won't you come along?"],
       ["you", "はい、一緒に行きます。", "Say yes, you'll go with Ittan.", ["はい、行きます。", "行きましょう。"], ["いいえ、行きません。", "はい、一緒に帰ります。"]],
-      ["ittan", "ありがとうございます。じゃ、港で待っています。", "Thank you. I'll wait at the harbour, then."],
+      ["ittan", "ありがとうございます。じゃ、港で待っています。", "Thank you. I'll wait at the harbor, then."],
       ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、こんばんは。", "はい、もしもし。"]],
       ["ittan", "しつれいします。", "Goodbye."]
     ]

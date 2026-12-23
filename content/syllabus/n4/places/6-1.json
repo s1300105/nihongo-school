@@ -63,7 +63,7 @@
     ["you", "はい、手伝います。", "Yes, we'll help."]
   ],
   "questions": [
-    ["Where is the festival venue?", "In front of the castle", "At the port", "On the island"],
+    ["Where is the festival venue?", "In front of the castle", "At the harbor", "On the island"],
     ["What does Oni do at the festival?", "Plays the drum", "Dances", "Sells food"],
     ["What does Oni want from you?", "Help with practice", "Money", "A new drum"]
   ],

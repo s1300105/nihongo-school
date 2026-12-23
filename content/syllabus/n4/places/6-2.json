@@ -45,10 +45,10 @@
     ["勝っても負けても、一生懸命打ちましょう。", "Win or lose, let's play as hard as we can."],
     ["試合の前は、少し恥ずかしいです。", "Before a match, I'm a little shy."],
     ["遠慮しましたから、何も食べませんでした。", "I held back, so I didn't eat anything."],
-    ["子どもたちはねっしんに練習します。", "The children practise eagerly."],
+    ["子どもたちはねっしんに練習します。", "The children practice eagerly."],
     ["太るから、お菓子は遠慮します。", "I'll pass on the sweets, because they're fattening."],
     ["痩せても、負けません。", "Even if I lose weight, I won't lose."],
-    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practise hard."]
+    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."]
   ],
   "dialogue": [
     ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],

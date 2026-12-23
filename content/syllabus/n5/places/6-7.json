@@ -59,8 +59,8 @@
   "dialogue": [
     ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],
     ["you", "何が鳴いていますか。", "What's making that sound?"],
-    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They make a lot of noise on rainy days. They're my friends."],
-    ["chochin", "雨は嫌いです。ちょっと座って、休みませんか。", "I hate rain. Won't we sit and rest a bit?"],
+    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They often call on rainy days. They're my friends."],
+    ["chochin", "雨は嫌いです。ちょっと座って、休みませんか。", "I don't like rain. Would you like to sit and rest a bit?"],
     ["kappa", "パーティーに行ってから、座りましょう。", "Let's sit down after we get to the party."],
     ["you", "男の子と女の子が走っていますね。", "A boy and a girl are running, aren't they?"],
     ["kappa", "船の人の子供です。一緒に走りましょう。", "They're the boatman's children. Let's run with them!"]

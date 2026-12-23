@@ -8,7 +8,7 @@ V1006,あかちゃん,あかちゃん,noun,infant,use,jlpt4,,1383260
 V1007,赤ん坊,あかんぼう,noun,baby,skip,jlpt4,あかちゃん と同じ（あかちゃんを教える）,1383310
 V1008,上がる,あがる,verb,to rise,use,jlpt4,,1352290
 V1009,浅い,あさい,i-adjective,"shallow, superficial",use,jlpt4,,1390800
-V1010,味,あじ,noun,flavour,use,jlpt4,,1526960
+V1010,味,あじ,noun,flavor,use,jlpt4,,1526960
 V1011,遊び,あそび,noun,play,use,jlpt4,,1542070
 V1012,集まる,あつまる,verb,to gather,use,jlpt4,,1333550
 V1013,集める,あつめる,verb,to collect something,use,jlpt4,,1333560
@@ -145,7 +145,7 @@ V1143,絹,きぬ,noun,silk,use,jlpt4,,1258710
 V1144,厳しい,きびしい,i-adjective,strict,use,jlpt4,,1262530
 V1145,気分,きぶん,noun,mood,use,jlpt4,,1222590
 V1146,決まる,きまる,verb,to be decided,use,jlpt4,,1591420
-V1147,君,きみ,pronoun,(informal) You (used by men towards women),know,jlpt4,,1247250
+V1147,君,きみ,pronoun,(informal) You (used by men toward women),know,jlpt4,,1247250
 V1148,決める,きめる,verb,to decide,use,jlpt4,,1254180
 V1149,気持ち,きもち,noun,"feeling, mood",use,jlpt4,,1591430
 V1150,着物,きもの,noun,kimono,use,jlpt4,,1423240
@@ -157,7 +157,7 @@ V1155,教会,きょうかい,noun,church,know,jlpt4,,1237030
 V1156,競争,きょうそう,noun,competition,use,jlpt4,,1234140
 V1157,興味,きょうみ,noun,an interest,use,jlpt4,,1238410
 V1158,木綿,もめん,noun,cotton,use,jlpt4,,1534870
-V1159,近所,きんじょ,noun,neighbourhood,use,jlpt4,,1242350
+V1159,近所,きんじょ,noun,neighborhood,use,jlpt4,,1242350
 V1160,技術,ぎじゅつ,noun,"art, technology, skill",know,jlpt4,,1225130
 V1161,空気,くうき,noun,"air, atmosphere",use,jlpt4,,1245470
 V1162,空港,くうこう,noun,airport,know,jlpt4,,1245570
@@ -428,7 +428,7 @@ V1426,二階建て,にかいだて,noun,two storied,use,jlpt4,,1599800
 V1427,苦い,にがい,i-adjective,bitter,use,jlpt4,,1244310
 V1428,逃げる,にげる,verb,to escape,use,jlpt4,,1450330
 V1429,日記,にっき,noun,journal,use,jlpt4,,1463930
-V1430,入院,にゅういん,noun,to hospitalise,use,jlpt4,,1465720
+V1430,入院,にゅういん,noun,to hospitalize,use,jlpt4,,1465720
 V1431,入学,にゅうがく,noun,to enter school or university,know,jlpt4,,1465850
 V1432,似る,にる,verb,to be similar,use,jlpt4,,1314600
 V1433,人形,にんぎょう,noun,"doll,  figure",use,jlpt4,,1367120
@@ -525,7 +525,7 @@ V1523,湖,みずうみ,noun,lake,use,jlpt4,,1267280
 V1524,味噌,みそ,noun,bean paste,use,jlpt4,,1527040
 V1525,見つかる,みつかる,verb,to be discovered,use,jlpt4,,1604550
 V1526,見つける,みつける,verb,to discover,use,jlpt4,,1604570
-V1527,港,みなと,noun,harbour,use,jlpt4,,1279990
+V1527,港,みなと,noun,harbor,use,jlpt4,,1279990
 V1528,向かう,むかう,verb,to face,use,jlpt4,,1604800
 V1529,迎える,むかえる,verb,to go out to meet,use,jlpt4,,1253190
 V1530,昔,むかし,adverb,"olden days,  former",use,jlpt4,,1382370

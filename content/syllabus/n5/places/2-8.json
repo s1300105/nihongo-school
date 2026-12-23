@@ -220,7 +220,7 @@
     ["九つ全部おねがいします。", "All nine, please.", ["九つ全部ください。", "九個全部おねがいします。", "九個全部ください。"]],
     ["これは私の箸です。", "These are my chopsticks."],
     ["りんごは六つですか。", "Six apples?", ["りんごは六個ですか。"]],
-    ["コップは四つです。", "There are four cups."]
+    ["コップは四つです。", "There are four glasses."]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。このお皿は安いですよ。", "Hello. These plates are cheap, you know."],

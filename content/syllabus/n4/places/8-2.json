@@ -83,7 +83,7 @@
     ["you", "獏さんは、夢以外、何も食べませんか。", "Baku, don't you eat anything except dreams?"],
     ["baku", "はい。でも、今日は食べすぎました。", "No. But today I ate too many."],
     ["kappa", "そんなに食べたら、おなかがおかしくなるよ。", "If you eat that many, your stomach will feel strange."],
-    ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a big lake over there."]
+    ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a lake as big as that over there."]
   ],
   "questions": [
     ["What is written on the stone?", "Two kilometers to the lake", "Ten kilometers to the town", "No entry"],
@@ -109,7 +109,7 @@
       ["獏さんは「湖は、この道の向こうに[あるのはず]です」と言いました。", "あるはず", "あったはず", "Baku said, “The lake should be beyond this road.”", "A verb goes straight before はず: あるはずです."]
     ]},
     {"title": "The lake", "lines": [
-      ["少し歩くと、[あんなに]大きい湖が見えました。", "あんな", "あれ", "After walking a little, we saw a big lake over there.", "Before a noun or adjective + noun, use あんな."],
+      ["少し歩くと、[あんなに]大きい湖が見えました。", "あんな", "あれ", "After walking a little, we saw a lake as big as that.", "Before a noun or adjective + noun, use あんな."],
       ["湖の水は、とても冷たかったです。", "The lake water was very cold."],
       ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."]
     ]}

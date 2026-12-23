@@ -1,8 +1,8 @@
 {
   "words": {
-    "いちばん": ["most, best, number one", "花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"],
-    "同じ": ["the same", "同じ色ですね。", "It's the same colour, isn't it?"],
-    "違う": ["to be different; to be wrong", "色が違います。", "The colours are different."],
+    "いちばん": ["most, best, number one", "花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?"],
+    "同じ": ["the same", "同じ色ですね。", "It's the same color, isn't it?"],
+    "違う": ["to be different; to be wrong", "色が違います。", "The colors are different."],
     "もっと": ["more", "もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
     "低い": ["low", "ここは低いですね。", "It's low here, isn't it?"]
   },
@@ -14,7 +14,7 @@
     },
     "G69": {
       "explain": "To pick the most of a group, say group の中で, then X が いちばん and the adjective: 花火の中で青がいちばん好きです (of all the fireworks, I like blue best). Ask with 何, どれ, 誰 or どこ: 何がいちばん好きですか.",
-      "examples": [["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"], ["誰がいちばん歌が上手ですか。", "Who is the best singer?"]]
+      "examples": [["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?"], ["誰がいちばん歌が上手ですか。", "Who is the best singer?"]]
     }
   },
   "sentences": [
@@ -25,7 +25,7 @@
     ["かっぱさんより提灯さんのほうが歌が上手です。", "Chochin is better at singing than Kappa."],
     ["春より秋のほうが好きです。", "I like autumn better than spring."],
     ["村の花火より、この町の花火のほうが大きいです。", "The fireworks in this town are bigger than the ones in the village."],
-    ["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what colour do you like best?"],
+    ["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?"],
     ["青がいちばん好きです。", "I like blue best."],
     ["春と夏と秋と冬の中で、どれがいちばん好きですか。", "Of spring, summer, autumn and winter, which do you like best?"],
     ["夏がいちばん好きです。", "I like summer best."],
@@ -36,11 +36,11 @@
     ["誰がいちばん歌が上手ですか。", "Who is the best singer?"],
     ["提灯さんがいちばん上手です。", "Chochin is the best at it."],
     ["たぬきさんの店がいちばん安いです。", "Tanuki's stall is the cheapest."],
-    ["同じ色ですね。", "It's the same colour, isn't it?"],
+    ["同じ色ですね。", "It's the same color, isn't it?"],
     ["私も同じです。", "Same here."],
     ["かっぱさんと同じ花火が好きです。", "I like the same fireworks as Kappa."],
     ["同じ店ですか。", "Is it the same stall?"],
-    ["色が違います。", "The colours are different."],
+    ["色が違います。", "The colors are different."],
     ["いいえ、違います。", "No, that's not right."],
     ["この店とあの店は違います。", "This stall and that one over there are different."],
     ["村の花火と違いますね。", "It's different from the fireworks in the village, isn't it?"],
@@ -76,8 +76,8 @@
   "homework": [
     ["赤い花火[から]青い花火のほうがきれいです。", "より", "まで", "The blue fireworks are prettier than the red ones.", "To compare, use より (than) after the thing that is less: 赤い花火より. から means “from”."],
     ["春より秋のほう[を]好きです。", "が", "に", "I like autumn better than spring.", "With 好き, what you like takes が, so 秋のほうが好きです."],
-    ["花火の中[に]何色がいちばん好きですか。", "で", "を", "Of all the fireworks, what colour do you like best?", "To say “of all” a group, use の中で: 花火の中で."],
-    ["同じ[の]色です。", "", "な", "It's the same colour.", "同じ goes straight before a noun, with no の or な: 同じ色."]
+    ["花火の中[に]何色がいちばん好きですか。", "で", "を", "Of all the fireworks, what color do you like best?", "To say “of all” a group, use の中で: 花火の中で."],
+    ["同じ[の]色です。", "", "な", "It's the same color.", "同じ goes straight before a noun, with no の or な: 同じ色."]
   ],
   "translate": [
     ["Winter is colder than summer.", "夏より冬のほうが[暑い]です。", "寒い", "涼しい", "The teacher wrote “colder”, so it is 寒い; 暑い means hot."],
@@ -91,11 +91,11 @@
       ["かっぱさんは歌が下手です。", "Kappa is bad at singing."],
       ["かっぱさんより提灯さんのほうが歌が[下手]です。", "上手", "同じ", "Chochin is better at singing than Kappa.", "Chochin sings well and Kappa doesn't, so Chochin is the one who is 上手."]
     ]},
-    {"title": "Kappa and I: the same colour", "lines": [
+    {"title": "Kappa and I: the same color", "lines": [
       ["私は青が好きです。", "I like blue."],
       ["かっぱさんも青が好きです。", "Kappa likes blue too."],
       ["かっぱさんの財布は青いです。", "Kappa's wallet is blue."],
-      ["私の財布も[赤い]です。", "青い", "青", "My wallet is blue too.", "も (too) says my wallet is like Kappa's, and the title says the same colour, so it is 青い."]
+      ["私の財布も[赤い]です。", "青い", "青", "My wallet is blue too.", "も (too) says my wallet is like Kappa's, and the title says the same color, so it is 青い."]
     ]}
   ],
   "meet": {

@@ -98,7 +98,7 @@
   ],
   "essay": [
     {"title": "Under the clock", "lines": [
-      ["十時半に、港の時計の下に行きました。", "At 10:30 we went under the harbour clock."],
+      ["十時半に、港の時計の下に行きました。", "At 10:30 we went under the harbor clock."],
       ["「白い鳥」は十一時に出発します。", "The White Bird leaves at 11:00."],
       ["私たちは船の出発を見ました。", "We watched the ship leave."],
       ["「白い鳥」は[十二時]に出発しました。", "十一時", "十一時の", "The White Bird left at 11:00.", "Kappa wrote that the White Bird leaves at 11:00, so it left at 十一時."]
@@ -112,11 +112,11 @@
   ],
   "meet": {
     "who": "kitsune",
-    "about": "Kitsune looks up from a scroll by the harbour road.",
+    "about": "Kitsune looks up from a scroll by the harbor road.",
     "lines": [
       ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
       ["you", "おじいさんの家へ行きます。", "Say you're going to the old man's house.", ["おじいさんの家です。"], ["おじいさんの家から来ました。", "港へ帰ります。"]],
-      ["kitsune", "何時までに行きますか。", "By what time do you need to get there?"],
+      ["kitsune", "何時までに行きますか。", "By what time will you get there?"],
       ["you", "十二時までに行きます。", "Say you'll get there by 12:00.", ["十二時までです。"], ["十二時まで行きます。", "二時までに行きます。"]],
       ["kitsune", "今、十一時半です。急いでください。", "It's 11:30 now. Please hurry."],
       ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "おはようございます。"]],

@@ -10,6 +10,43 @@ const { chromium } = require("playwright-core"),
   const walk = process.argv.includes("--walk");
   const fine = process.argv.includes("--fine");
   if (fine && !walk) throw Error("--fine requires --walk");
+  const quality = process.argv.includes("--low") ? "low" : "high";
+  const harbor = process.argv.includes("--harbor");
+  const summer = [
+    "harbor",
+    "beach",
+    "mansion",
+    "cape",
+    "island",
+    "matsuri",
+    "post",
+    "dream",
+  ];
+  const available = summerScan
+    ? summer
+    : harbor
+      ? ["harbor"]
+      : [
+          "pond",
+          "market",
+          "shrine",
+          "tea",
+          "festival",
+          "ferry",
+          "onsen",
+          "pass",
+        ];
+  const selection = process.argv.find((arg) => arg.startsWith("--towns="));
+  const selectedTowns = selection ? selection.slice(8).split(",") : available;
+  if (
+    selection &&
+    (!scan ||
+      selectedTowns.some((t) => !available.includes(t)) ||
+      new Set(selectedTowns).size !== selectedTowns.length)
+  )
+    throw Error(
+      "Expected distinct towns from this grade: " + available.join(","),
+    );
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
@@ -26,13 +63,19 @@ const { chromium } = require("playwright-core"),
         .slice(5)
         .some(
           (flag) =>
-            !["--vulkan", "--mobile", "--markers", "--walk", "--fine"].includes(
-              flag,
-            ),
+            flag !== selection &&
+            ![
+              "--low",
+              "--vulkan",
+              "--mobile",
+              "--markers",
+              "--walk",
+              "--fine",
+            ].includes(flag),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--markers] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--towns=name,name] [--markers] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -44,7 +87,6 @@ const { chromium } = require("playwright-core"),
   for (const name of phases)
     fs.writeFileSync(path.join(out, name + ".log"), "");
   // Load a fresh page for both runs, even when the asset folders match.
-  const harbor = process.argv.includes("--harbor");
   const reuse = process.argv.includes("--reuse");
   const walkFile = JSON.stringify(path.resolve(__dirname, "walk-probe.js"));
   const probe = JSON.stringify(path.resolve(__dirname, "visibility.js"));
@@ -122,7 +164,7 @@ const { chromium } = require("playwright-core"),
  const ctx=image.getContext("2d"),data=ctx.createImageData(w,h);
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
- window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
+ window.cost={quality:finish.quality,calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
  if(${inspect})window.mask=visibility(renderer,scene,camera,kappa,${clip},true);}
  if(${walk}&&window.tick===46)window.walk=walkProbe({
  region,road,length,speed:ARRIVE_SPEED,ticks:${fine ? 1 : 5},
@@ -239,35 +281,12 @@ const { chromium } = require("playwright-core"),
     });
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
-    const summer = [
-      "harbor",
-      "beach",
-      "mansion",
-      "cape",
-      "island",
-      "matsuri",
-      "post",
-      "dream",
-    ];
     for (const d of scan
       ? Array.from({ length: walk ? 1 : 9 }, (_, i) => i)
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
-      for (const t of summerScan
-        ? summer
-        : harbor
-          ? ["harbor"]
-          : [
-              "pond",
-              "market",
-              "shrine",
-              "tea",
-              "festival",
-              "ferry",
-              "onsen",
-              "pass",
-            ]) {
+      for (const t of selectedTowns) {
         const order = [...phases];
         if (index++ % 2) order.reverse();
         if (
@@ -280,7 +299,7 @@ const { chromium } = require("playwright-core"),
           continue;
         for (const phase of order) {
           folder = phase === "before" ? before : after;
-          const q = "high," + d;
+          const q = quality + "," + d;
           await page.goto(
             "http://localhost/?" +
               (harbor || summerScan ? "n4-" : "n5-") +
@@ -370,6 +389,8 @@ const { chromium } = require("playwright-core"),
                 : null,
             };
           });
+          if (stats.quality !== quality)
+            throw Error("Unexpected quality: " + stats.quality);
           if (reuse && typeof stats.mirrorSkipped !== "boolean")
             throw Error("The map render hook was not reached");
           console.log(phase, t, q, JSON.stringify(stats));

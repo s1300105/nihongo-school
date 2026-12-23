@@ -23,6 +23,7 @@ done
 node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
 # Preserve the surface while tightening the bounds used by BatchedMesh.
 node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
+node tools/world/ground/batches.js --trim "$out"/tile-*.glb
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys
 out, src = sys.argv[1], sys.argv[2]

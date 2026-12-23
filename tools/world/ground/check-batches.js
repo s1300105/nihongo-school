@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { MeshoptDecoder as decoder } from "meshoptimizer";
 await decoder.ready;
 const [, , before, after] = process.argv;
+const trim = process.argv.includes("--trim");
 function open(file) {
   const b = readFileSync(file),
     end = 20 + b.readUInt32LE(12);
@@ -64,7 +65,21 @@ function triangles({ j, get }) {
         ":" +
         keys.join("/") +
         ":";
+      const positions = attrs[keys.indexOf("POSITION")];
+      const staticMesh =
+        trim &&
+        /^(wood|paint|kanban|stone|stone_dark|gold|step_stone|torii|straw|timber|bamboo)$/.test(
+          mat.name,
+        );
       for (let i = 0; i < count; i += 3) {
+        if (staticMesh) {
+          assert.equal(j.accessors[p.attributes.POSITION].componentType, 5122);
+          const coords = [0, 1, 2].map((k) => {
+            const offset = positions.stride * data.readUInt16LE(2 * (i + k));
+            return positions.data.toString("hex", offset, offset + 6);
+          });
+          if (new Set(coords).size < 3) continue;
+        }
         const points = [0, 1, 2].map(
           (k) => verts[data.readUInt16LE(2 * (i + k))],
         );
@@ -77,7 +92,10 @@ function triangles({ j, get }) {
   return result.sort();
 }
 let total = 0;
-for (const town of readdirSync(before).filter((n) => n.startsWith("n5-"))) {
+for (const town of readdirSync(before).filter(
+  (n) => n.startsWith("n5-") || (trim && n.startsWith("n4-")),
+)) {
+  let removed = 0;
   const roots = [before, after].map((dir) => join(dir, town));
   const regions = roots.map((r) =>
     JSON.parse(readFileSync(join(r, "region.json"))),
@@ -94,14 +112,28 @@ for (const town of readdirSync(before).filter((n) => n.startsWith("n5-"))) {
   for (let i = 0; i < files[0].length; i++) {
     const models = roots.map((root, k) => open(join(root, files[k][i])));
     assert.deepEqual(...models.map((m) => m.j.nodes));
+    if (trim) {
+      assert.deepEqual(...models.map((m) => m.j.materials));
+      const counts = models.map(({ j }) =>
+        j.meshes.flatMap((m) =>
+          m.primitives.map((p) => j.accessors[p.indices].count / 3),
+        ),
+      );
+      assert.equal(counts[0].length, counts[1].length);
+      for (const [index, n] of counts[0].entries()) {
+        assert(n >= counts[1][index]);
+        removed += n - counts[1][index];
+      }
+    }
     const [a, b] = models.map(triangles);
     assert.equal(a.length, b.length);
     for (let f = 0; f < a.length; f++)
       assert.equal(a[f], b[f], town + " " + i + " " + f);
     total += a.length;
   }
-  console.log(town, files[0].length);
+  console.log(town, files[0].length, trim ? removed : "");
 }
+if (trim) process.exit(0);
 const [a, b] = [before, after].map((r) => open(join(r, "kappa.glb")));
 assert.deepEqual(a.j.nodes, b.j.nodes);
 function motion({ j, get }) {

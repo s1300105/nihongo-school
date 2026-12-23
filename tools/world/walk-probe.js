@@ -4,6 +4,7 @@ export function walkProbe({
   road,
   length,
   speed,
+  ticks,
   start,
   step,
   load,
@@ -21,14 +22,14 @@ export function walkProbe({
       start(from, to);
       count = Math.max(
         2,
-        Math.ceil((Math.abs(to - from) * length) / (speed * 0.25)),
+        Math.ceil((Math.abs(to - from) * length) / (speed * (ticks * 0.05))),
       );
       index = 0;
     }
-    for (let i = 0; i < 5; i++) step();
+    for (let i = 0; i < ticks; i++) step();
     await load();
     const u = position(),
       [x, y, z] = road.getPointAt(u).toArray();
-    return { leg, index: ++index, count, x, y, z, ...capture() };
+    return { leg, index: ++index, count, x, y, z, ...(await capture()) };
   };
 }

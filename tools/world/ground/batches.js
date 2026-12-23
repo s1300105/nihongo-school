@@ -6,7 +6,32 @@ import { MeshoptDecoder as dec, MeshoptEncoder as enc } from "meshoptimizer";
 await Promise.all([dec.ready, enc.ready]);
 const pad = (n) => (4 - (n % 4)) % 4;
 const ext = (v) => v.extensions.EXT_meshopt_compression;
-function edit(file) {
+// A quantized edge can collapse. Never drop a thin edge or a moving surface.
+function trimStatic(points, ids, name) {
+  if (
+    !/^(wood|paint|kanban|stone|stone_dark|gold|step_stone|torii|straw|timber|bamboo)$/.test(
+      name,
+    )
+  )
+    return ids;
+  function same(a, b) {
+    return (
+      points[a * 4] === points[b * 4] &&
+      points[a * 4 + 1] === points[b * 4 + 1] &&
+      points[a * 4 + 2] === points[b * 4 + 2]
+    );
+  }
+  const kept = [];
+  for (let i = 0; i < ids.length; i += 3) {
+    const a = ids[i],
+      b = ids[i + 1],
+      c = ids[i + 2];
+    if (!same(a, b) && !same(b, c) && !same(c, a)) kept.push(a, b, c);
+  }
+  // Keep primitive boundaries and material slots stable.
+  return kept.length && kept.length < ids.length ? kept : ids;
+}
+function edit(file, trim) {
   const glb = readFileSync(file),
     end = 20 + glb.readUInt32LE(12);
   const doc = JSON.parse(glb.subarray(20, end)),
@@ -71,6 +96,8 @@ function edit(file) {
     g.length += data.byteLength;
     return out.push(result) - 1;
   }
+  if (trim) assert(!doc.skins && meshes.length === 1);
+  let removed = 0;
   const mesh = meshes[0];
   if (doc.skins) mergeActor(doc, mesh, raw, add);
   else if (meshes.length > 1) {
@@ -106,17 +133,23 @@ function edit(file) {
         points = new Int16Array(xyz.buffer, xyz.byteOffset, pos.count * 4);
       const data = raw(idx),
         indices = new Uint16Array(data.buffer, data.byteOffset, idx.count);
-      const blocks = partition(
-        points,
-        indices,
-        node.scale,
-        doc.materials[p.material].name,
-        mesh.primitives.some(
-          (x) =>
-            doc.materials[x.material].name === "leaf" &&
-            accessors[x.indices].count > 12000,
-        ),
-      );
+      const kept = trim
+        ? trimStatic(points, indices, doc.materials[p.material].name)
+        : indices;
+      removed += (indices.length - kept.length) / 3;
+      const blocks = trim
+        ? [kept]
+        : partition(
+            points,
+            indices,
+            node.scale,
+            doc.materials[p.material].name,
+            mesh.primitives.some(
+              (x) =>
+                doc.materials[x.material].name === "leaf" &&
+                accessors[x.indices].count > 12000,
+            ),
+          );
       return blocks.map((ids) => {
         const verts = [],
           map = new Map(),
@@ -164,6 +197,7 @@ function edit(file) {
     });
   }
 
+  if (trim && !removed) return;
   const views = [],
     chunks = [];
   let size = 0,
@@ -227,6 +261,7 @@ function edit(file) {
   doc.buffers[1].byteLength = fallback;
   const json = Buffer.from(JSON.stringify(doc)),
     length = json.length + pad(json.length);
+  if (trim && 28 + length + size >= glb.length) return;
   const header = glb.subarray(0, 20),
     binary = glb.subarray(end, end + 8);
   header.writeUInt32LE(28 + length + size, 8);
@@ -410,4 +445,5 @@ function palette(doc) {
   for (const m of doc.meshes)
     for (const p of m.primitives) p.material = ids[p.material];
 }
-for (const file of process.argv.slice(2)) edit(file);
+const trim = process.argv[2] === "--trim";
+for (const file of process.argv.slice(trim ? 3 : 2)) edit(file, trim);

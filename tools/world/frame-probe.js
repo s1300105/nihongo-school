@@ -32,11 +32,25 @@ function waterInView(scene, camera) {
   return false;
 }
 
-export function measureFrame(renderer, scene, camera, nature, finish, scale) {
+export function measureFrame(
+  renderer,
+  scene,
+  camera,
+  nature,
+  finish,
+  scale,
+  opening,
+) {
   const accelerated = location.search.endsWith(",reuse");
   const visible = !accelerated || waterInView(scene, camera);
   window.mirrorSkipped = scale > 0 && !visible;
-  nature.mirror(renderer, scene, camera, visible ? scale : 0);
+  const open = opening?.value;
+  if (opening) opening.value = 0;
+  try {
+    nature.mirror(renderer, scene, camera, visible ? scale : 0);
+  } finally {
+    if (opening) opening.value = open;
+  }
   const shadows = renderer.shadowMap;
   if (!accelerated || !shadows.enabled || !shadows.autoUpdate)
     return finish.render();

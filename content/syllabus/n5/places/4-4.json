@@ -31,7 +31,7 @@
     ["昨日、公園まで散歩に行きました。", "Yesterday I went for a walk as far as the park.", ["公園まで昨日散歩に行きました。"]],
     ["日曜日は友達と遊びます。", "On Sunday I'll hang out with my friends."],
     ["かっぱさん、昨日はどこで遊びましたか。", "Kappa, where did you play yesterday?"],
-    ["かっぱさんは毎日、公園で遊びます。", "Kappa plays in the park every day.", ["毎日かっぱさんは、公園で遊びます。", "かっぱさんは公園で毎日遊びます。"]],
+    ["かっぱさんは毎日、公園で遊びます。", "Kappa plays in the park every day.", ["毎日、かっぱさんは、公園で遊びます。", "かっぱさんは公園で毎日遊びます。"]],
     ["公園は駅の近くですか。", "Is the park near the station?"],
     ["公園でお茶を飲みます。", "I drink green tea in the park.", ["お茶を公園で飲みます。"]],
     ["公園は大きいですね。", "The park is big, isn't it?"],

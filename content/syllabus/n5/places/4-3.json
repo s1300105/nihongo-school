@@ -40,7 +40,7 @@
     ["夜は九時ごろ帰ります。", "At night I get home around 9:00."],
     ["夕方、村の道を歩きました。", "I walked along the village road in the early evening.", ["村の道を夕方歩きました。"]],
     ["夕方は忙しいですか。", "Are you busy in the early evening?"],
-    ["かっぱさんは夕方、駅から帰ります。", "Kappa comes back from the station in the early evening.", ["かっぱさんは駅から夕方帰ります。", "夕方かっぱさんは駅から帰ります。"]],
+    ["かっぱさんは夕方、駅から帰ります。", "Kappa comes back from the station in the early evening.", ["かっぱさんは駅から夕方帰ります。", "夕方、かっぱさんは駅から帰ります。"]],
     ["夕方の電車で帰ります。", "I'll go home on the early evening train."],
     ["毎晩、何時に帰りますか。", "What time do you get home every night?"],
     ["毎晩、宿題があります。", "There's homework every night.", ["宿題が毎晩あります。"]],

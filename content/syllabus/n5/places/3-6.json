@@ -50,7 +50,7 @@
     ["飛行機は何時ですか。", "What time is the plane?"],
     ["駅から歩きます。", "I'll walk from the station."],
     ["村まで歩きますか。", "Will you walk to the village?"],
-    ["かっぱさんは毎日歩きます。", "Kappa walks every day.", ["毎日かっぱさんは歩きます。"]],
+    ["かっぱさんは毎日歩きます。", "Kappa walks every day.", ["毎日、かっぱさんは歩きます。"]],
     ["村から駅まで歩きます。一時間かかります。", "I walk from the village to the station. It takes an hour."],
     ["昨日は歩きませんでした。バスに乗りました。", "I didn't walk yesterday. I took the bus."],
     ["一時の電車に乗ります。", "I'll take the 1:00 train."],

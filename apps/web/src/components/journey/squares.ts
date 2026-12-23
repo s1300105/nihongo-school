@@ -14,6 +14,9 @@ export const setColor = (stop?: Pick<Stop, "part">) => (stop?.part ? SET_COLORS[
 /** The most metres of road between two squares of a set: they stand together, near their place. */
 const STEP = 4.5;
 
+/** The square its set starts on: where its place is on the map (itself, for a place of one square). */
+export const setStart = (stops: readonly Pick<Stop, "part">[] | null | undefined, i: number) => i - ((stops?.[i]?.part?.n ?? 1) - 1);
+
 /** How many squares each place of a town takes, in order (lib/journey.ts placeStops). */
 export function setSizes(stops: readonly Stop[]): number[] {
   return stops.filter((s) => !s.part || s.part.n === 1).map((s) => s.part?.of ?? 1);

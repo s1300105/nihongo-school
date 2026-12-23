@@ -2,12 +2,12 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-24 |
 | 受けた日 | 2026-12-24 |
-| 済んだ日 | — |
+| 済んだ日 | 2026-12-24 |
 | PR | #689 |
 
 [前の点検](https://github.com/s1300105/nihongo-school/pull/689#issuecomment-8000652089)で出た 3 点を直しました。直した中身と確かめた数は、[#689 のコメント](https://github.com/s1300105/nihongo-school/pull/689#issuecomment-8000925962)にあります。#689 の最新のコミットを見てください。

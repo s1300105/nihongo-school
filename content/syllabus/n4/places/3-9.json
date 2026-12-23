@@ -24,7 +24,7 @@
   "sentences": [
     ["友達と約束しました。", "I made a promise with a friend."],
     ["約束を忘れました。", "I forgot the promise."],
-    ["三時に約束があります。", "I have an appointment at 3:00."],
+    ["三時に社長と約束があります。", "I have an appointment with the company president at 3:00."],
     ["約束の時間に遅れました。", "I was late for the appointed time."],
     ["さ来週、町に行きます。", "I'll go to town the week after next."],
     ["さ来週はテストです。", "The week after next there's a test."],
@@ -65,7 +65,7 @@
     ["今夜、湯を沸かす予定です。", "I plan to boil water tonight."],
     ["これから花を育てる予定です。", "I plan to grow flowers from now on."],
     ["亡くなった祖父の時代の写真です。", "This is a photo from the time of my late grandfather."],
-    ["家族の予定が決まりました。", "My family's plans have been decided."],
+    ["さ来年、国に帰る予定です。", "I plan to go back to my country the year after next."],
     ["これから家族と相談します。", "I'm going to talk it over with my family now."],
     ["さ来週、何を食べるかはまだ決めていません。", "I haven't decided yet what we'll eat the week after next."],
     ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised."]

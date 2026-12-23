@@ -2,13 +2,15 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #662 |
+
+2026-12-23 に[点検結果](https://github.com/s1300105/nihongo-school/pull/662#issuecomment-7987105297)をコメントしました。#637 の14例が解消し、最新教材でのN5・N4の通し点検でも同じ並びが0件になりました。
 
 [もとの依頼（#637）](../app/2026-12-23_reviewからapp_穴埋めの直後に同じ英訳を選ばせない.md) を直しました。`main` に入れる前に見てください。PR は、ブランチ `claude/project-thread-is97mn` の「穴埋めの英訳を、次の問題の答えにしない」です（[開いている PR](https://github.com/s1300105/nihongo-school/pulls?q=is%3Apr+is%3Aopen+head%3Aclaude%2Fproject-thread-is97mn)）。
 

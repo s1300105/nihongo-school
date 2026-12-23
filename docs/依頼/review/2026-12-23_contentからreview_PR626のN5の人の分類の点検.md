@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #626 |
 | 関係する文書 | [PR #626](https://github.com/s1300105/nihongo-school/pull/626)、[依頼](../content/2026-12-23_reviewからcontent_N5の人などの誤答の分類.md) |
 
 [PR #626](https://github.com/s1300105/nihongo-school/pull/626) の点検をお願いします。依頼いただいた `people` の組を、仕事の人と学生に分けました。「人」「友達」「外国人」と、buildings の組の「建物」は外しています。

@@ -20,7 +20,6 @@ import { RewardScreens } from "./reward";
 import { play, prepareSpeech, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
-  AskerContext,
   BuildView,
   ChoiceView,
   ComprehendView,
@@ -78,7 +77,7 @@ type PlayerProps = {
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
   scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
   once?: boolean; // a test (the tengu's gate): what is answered wrong is not asked again
-  character?: "kappa" | YokaiId; // who asks and reacts (the kappa; the tengu at his gate)
+  character?: "kappa" | YokaiId; // who reacts (the kappa; the tengu at his gate)
 };
 
 function Play({
@@ -299,7 +298,6 @@ function Play({
   return (
     <ScriptProvider gate={gate}>
     <GlossaryProvider entries={glossary}>
-    <AskerContext value={character ?? "kappa"}>
     <div className="notebook relative flex min-h-dvh flex-col pl-3.5 sm:pl-5">
       {/* The notebook's binding down the left edge: the green cover and its stitch holes. */}
       <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-10 w-3.5 bg-[#3f5a3a] bg-[radial-gradient(circle,#f4ecdb_3px,transparent_3.5px)] bg-[length:100%_120px] bg-[position:0_40px] sm:w-5" />
@@ -410,7 +408,8 @@ function Play({
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4 flat:py-1.5!">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
-            <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />
+            {/* (on Kappa's homework he is on the page itself, handing it in) */}
+            {x.kind === "fix" || x.kind === "mark" ? null : <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
             {result ? (
               <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
                 <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
@@ -503,7 +502,6 @@ function Play({
         )}
       </span>
     </div>
-    </AskerContext>
     </GlossaryProvider>
     </ScriptProvider>
   );

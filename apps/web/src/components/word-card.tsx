@@ -17,7 +17,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
   const mixed = useRubyMixed();
   const gate = useGate();
   return (
-    <div className="space-y-4">
+    <div className="handwritten space-y-4">
       <div className="flex items-start gap-4">
         {entry.picture ? (
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -37,7 +37,7 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
           type="button"
           onClick={() => speakWord(entry.label, entry.reading)}
           aria-label="Listen"
-          className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#36b0ee] to-[#1789c6] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_18px_-8px_rgba(23,137,198,0.75)] active:scale-95"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_#2a3d27]"
         >
           <Volume2 className="size-5" aria-hidden />
         </button>
@@ -74,9 +74,9 @@ export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: 
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-stone-500">
           {entry.opposite?.length ? (
             <span className="flex items-center gap-1.5">
-              <ArrowLeftRight className="size-4 text-rose-400" aria-hidden /> Opposite:
+              <ArrowLeftRight className="size-4 text-amber-600" aria-hidden /> Opposite:
               {entry.opposite.map((o) => (
-                <span key={o} className="jp rounded-lg bg-rose-50 px-2 py-0.5 text-base text-rose-700"><Furigana text={o} /></span>
+                <span key={o} className="jp rounded-lg bg-amber-50 px-2 py-0.5 text-base text-amber-700"><Furigana text={o} /></span>
               ))}
             </span>
           ) : null}
@@ -133,12 +133,12 @@ function FormsTable({ entry }: { entry: GlossEntry }) {
   if (!forms.length) return null;
   return (
     <div className="space-y-1.5">
-      <p className="text-xs font-extrabold tracking-[0.12em] text-violet-600 uppercase">Forms</p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl bg-violet-50/70 px-4 py-3 ring-1 ring-violet-200/60">
+      <p className="text-xs font-extrabold tracking-[0.12em] text-amber-700 uppercase">Forms</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl bg-amber-50/70 px-4 py-3 ring-1 ring-amber-200/60">
         {forms.map(([k, v]) => (
           <div key={k} className="contents">
-            <dt className="text-sm font-bold text-violet-500">{k}</dt>
-            <dd className="jp text-[17px] font-bold text-violet-950"><Furigana text={v} reading={read.get(k)} /></dd>
+            <dt className="text-sm font-bold text-amber-700">{k}</dt>
+            <dd className="jp text-[17px] font-bold text-stone-800"><Furigana text={v} reading={read.get(k)} /></dd>
           </div>
         ))}
       </dl>
@@ -166,6 +166,11 @@ export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClos
     return () => {
       live = false;
     };
+  }, [entry]);
+  // The handwritten letters (Klee One) come with the first card opened, so the dictionary's own page stays light.
+  // (A lesson has them already.)
+  useEffect(() => {
+    if (entry) void import("@fontsource/klee-one/600.css").catch(() => {});
   }, [entry]);
   const toggle = () => {
     if (!entry || saved === null) return;

@@ -68,6 +68,25 @@ describe("hear", () => {
       for (const o of x.options) expect(o).toMatch(/^かっぱさんの(帽子|シャツ|靴下|セーター)は青いです。$/);
     }
   });
+
+  // review (2026-12-23, 2-2): パンは果物です is known to be wrong before anything is heard.
+  it("says what kind a thing is only as the content does", () => {
+    const food = "food (りんご, パン…)";
+    const apple = w("V0200", "りんご", "apple", food);
+    const known = [apple, w("V0201", "みかん", "mandarin", food), w("V0202", "パン", "bread", food), w("V0203", "野菜", "vegetable", food)];
+    const fruit = sentence("りんごは果物です。", "Apples are fruit.", ["V0200"]);
+    const more = ["りんごは百円です。", "りんごをください。"].map((ja, i) => sentence(ja, `meaning ${i}`, ["V0200"]));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const kit = kitFor(known, [fruit, ...more], seed);
+      kit.focus(fruit.ja);
+      const x = kit.hear(apple);
+      expect(x.kind).toBe("listen");
+      if (x.kind === "listen") expect([...x.options].sort()).toEqual([fruit.ja, ...more.map((m) => m.ja)].sort());
+      const asked = kitFor(known, [more[1]], seed).hear(apple); // (what can be swapped still is)
+      if (asked.kind === "listen") expect(asked.options).toHaveLength(4);
+      expect(asked.kind).toBe("listen");
+    }
+  });
 });
 
 // review (2026-12-18, 5-2): a verb of the same kind may still not fit the sentence's subject (春に花が話します).

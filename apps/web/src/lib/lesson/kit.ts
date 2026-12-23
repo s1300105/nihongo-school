@@ -7,7 +7,7 @@ import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/conte
 import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
-import { couldSay, goesWith, sameSort } from "./sense";
+import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { plain } from "./tiles";
 
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
@@ -309,11 +309,13 @@ export function makeKit(ctx: KitContext) {
     const after = c.s.ja.slice(c.at + c.mark.length);
     // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
     if ((before + after).includes(c.mark)) return [];
+    // (りんごは果物です: パンは果物です is known to be wrong before it is heard)
+    const onlyWritten = w.pos === "verb" || w.pos?.endsWith("adjective") || commonKnowledge(c.mark, before, after);
     // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
     // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
     // sentences with the word.
     return standIns(w, c, 30, knownNow(), true)
-      .filter((x) => (w.pos === "verb" || w.pos?.endsWith("adjective") ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
+      .filter((x) => (onlyWritten ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
       .map((x) => before + x.f + after)
       .slice(0, 3);
   };

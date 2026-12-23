@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { couldSay, goesWith, sameSort } from "./sense";
+import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 
 const noun = (label: string) => ({ label, pos: "noun" });
 const verb = (label: string) => ({ label, pos: "verb" });
@@ -66,5 +66,27 @@ describe("goesWith", () => {
     expect(goesWith("壁", "", "を閉めました。", written)).toBe(false);
     expect(goesWith("窓", "", "を閉めました。", written)).toBe(true);
     expect(goesWith("壁", "", "を見ました。", written)).toBe(true);
+  });
+});
+
+// review (2026-12-23): wrong before the sentence is heard.
+describe("commonKnowledge", () => {
+  it("knows what kind of thing something is", () => {
+    expect(commonKnowledge("りんご", "", "は果物です。")).toBe(true);
+    expect(commonKnowledge("みかん", "", "は果物ですか。")).toBe(true);
+    expect(commonKnowledge("果物", "りんごは", "です。")).toBe(true);
+    expect(commonKnowledge("果物", "いいえ、りんごは野菜じゃないです。", "です。")).toBe(true);
+  });
+  it("does not know what is pointed at, or what is said of a thing", () => {
+    expect(commonKnowledge("果物", "これは", "です。")).toBe(false);
+    expect(commonKnowledge("果物", "先生、これは", "ですか。")).toBe(false);
+    expect(commonKnowledge("りんご", "", "は百円です。")).toBe(false);
+    expect(commonKnowledge("パン", "", "をください。")).toBe(false);
+  });
+  it("knows the hours of the parts of a day", () => {
+    expect(commonKnowledge("昼", "", "の電車は一時に出ます。")).toBe(true);
+    expect(commonKnowledge("夜", "", "の電車は何時ですか。")).toBe(false);
+    expect(commonKnowledge("火曜日", "", "の十時に来ます。")).toBe(false);
+    expect(commonKnowledge("昼", "", "に一時間休みます。")).toBe(false);
   });
 });

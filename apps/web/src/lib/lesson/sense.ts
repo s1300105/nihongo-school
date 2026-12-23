@@ -113,6 +113,27 @@ export function couldSay(w: { label: string; pos?: string }, k: { label: string;
   return true;
 }
 
+/** Kinds of things, as a sentence names them: りんごは果物です. */
+const KIND = "(?:果物|野菜|飲み物|食べ物|動物|乗り物|スポーツ|季節)";
+const IS = "(?:です|だ|じゃ|では|でし)";
+const OF_KIND = new RegExp(`^[はも]${KIND}${IS}`);
+const KIND_IS = new RegExp(`^${KIND}${IS}`);
+/** What the sentence is about, when it could be anything: これは果物です, この飲み物は…, 私のは…. */
+const POINTED = /^(?:[^、。]*、)?(?:[こそあ](?:れ|の)|私|ここ|そこ|あそこ)/;
+const PART_OF_DAY = /朝|昼|夕方|夜|晩/;
+const HOUR = /[一二三四五六七八九十]+時(?!間)/;
+
+/**
+ * Whether everyone knows if the sentence holds, whatever is heard: what kind of thing something is (パンは果物です), or
+ * the hour of a part of the day (朝の電車は一時に出ます). Another word there is ruled out before the sentence is played.
+ */
+export function commonKnowledge(label: string, before: string, after: string): boolean {
+  if (OF_KIND.test(after)) return true;
+  if (KIND_IS.test(label + after) && /[はも。]$/.test(before) && !POINTED.test(before)) return true;
+  const rest = before + "＿" + after;
+  return (PART_OF_DAY.test(label) && HOUR.test(rest)) || (HOUR.test(label) && PART_OF_DAY.test(rest));
+}
+
 /** Verbs that take almost any thing (買う, 見る, ください…), as they begin. */
 const ANY_THING = /^(?:買|見|持|忘|探|置|送|売|選|もら|くだ|あげ|くれ)/;
 /** A noun's object marker and what is done to it: を, then the verb with at most a few letters between (を全部食べ). */

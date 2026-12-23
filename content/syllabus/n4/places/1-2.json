@@ -4,12 +4,9 @@
     "プレゼント": ["present", "誕生日にプレゼントをもらいました。", "I got a present on my birthday."],
     "もらう": ["to get, to receive", "友達から手紙をもらいました。", "I got a letter from a friend."],
     "くれる": ["to give (to me or my family)", "いったんさんが私にお茶をくれました。", "Ittan gave me some green tea."],
-    "品物": ["goods, things for sale", "港に品物がたくさん来ます。", "Lots of goods come into the harbour."],
+    "品物": ["goods, things for sale", "港に品物がたくさん来ます。", "Lots of goods come into the harbor."],
     "送る": ["to send", "国の家族に手紙を送りました。", "I sent a letter to my family back home."],
-    "届ける": ["to deliver, to take (something to someone)", "いったんさんは荷物を届けます。", "Ittan delivers packages."],
-    "貿易": ["trade (between countries)", "この港は貿易の港です。", "This is a trading port."],
-    "輸出": ["export; (with する) to export", "この町は魚を輸出します。", "This town exports fish."],
-    "輸入": ["import; (with する) to import", "この店は外国の品物を輸入します。", "This shop imports goods from abroad."]
+    "届ける": ["to deliver, to take (something to someone)", "いったんさんは荷物を届けます。", "Ittan delivers packages."]
   },
   "grammar": {
     "G117": {
@@ -37,40 +34,36 @@
     ["たぬきさんがりんごをくれた。", "Tanuki gave me an apple."],
     ["友達が私にペンをくれました。", "My friend gave me a pen.", ["友達がペンをくれました。"]],
     ["私は友達にペンをもらいました。", "I got a pen from my friend."],
-    ["港に品物がたくさん来ます。", "Lots of goods come into the harbour."],
-    ["この品物は高いです。", "These goods are expensive."],
+    ["港に品物がたくさん来ます。", "Lots of goods come into the harbor."],
+    ["デパートの品物は高いです。", "The goods at the department store are expensive."],
     ["店の品物を見ました。", "I looked at the goods in the shop."],
     ["品物を船で送ります。", "We send the goods by ship."],
     ["国の家族に手紙を送りました。", "I sent a letter to my family back home."],
     ["写真を友達に送りました。", "I sent the photos to my friend."],
-    ["町の店が港に品物を送りました。", "A shop in town sent goods to the harbour."],
+    ["町の店が港に品物を送りました。", "A shop in town sent goods to the harbor."],
     ["荷物は船で送りましょう。", "Let's send the luggage by ship."],
     ["いったんさんは荷物を届けます。", "Ittan delivers packages."],
     ["今日、荷物を四つ届けます。", "Today I'm delivering four packages."],
-    ["この手紙を先生に届けてください。", "Please take this letter to the teacher."],
+    ["この手紙を大使館に届けてください。", "Please deliver this letter to the embassy."],
     ["きつねさんにお弁当を届けました。", "I took Kitsune a bento."],
-    ["この港は貿易の港です。", "This is a trading port."],
-    ["貿易の船が港に来ました。", "A trading ship came into the harbour."],
-    ["お父さんの仕事は貿易です。", "My father works in trade."],
-    ["この町は魚を輸出します。", "This town exports fish."],
-    ["お茶を外国に輸出します。", "We export green tea abroad."],
-    ["輸出の品物は大きい船で送ります。", "Goods for export are sent on big ships."],
-    ["この店は外国の品物を輸入します。", "This shop imports goods from abroad."],
-    ["外国から果物を輸入します。", "We import fruit from abroad."],
-    ["輸入の本は高いです。", "Imported books are expensive."],
+    ["大きい船で品物を送ります。", "We send the goods on a big ship."],
+    ["外国から品物が来ました。", "Goods came from abroad."],
+    ["この店は外国の品物を売っています。", "This shop sells goods from abroad."],
+    ["お茶を外国の友達に送りました。", "I sent green tea to a friend abroad."],
+    ["兄に本をもらいました。", "I got a book from my older brother."],
     ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages."]
   ],
   "dialogue": [
     ["ittan", "荷物が四つあります。今日、届ける品物です。", "There are four packages. They're the goods I'm delivering today."],
     ["you", "この箱は誰への贈り物ですか。", "Who is this box a gift for?"],
-    ["ittan", "それは、船の人から港の店へのプレゼントです。", "That's a present from the man on the ship to the shop at the harbour."],
+    ["ittan", "それは、船の人から港の店へのプレゼントです。", "That's a present from the man on the ship to the shop at the harbor."],
     ["kappa", "いいなあ。私もプレゼントがもらいたい。", "Lucky them. I want to get a present too."],
     ["ittan", "じゃ、かっぱさんにはこれをあげます。お茶です。", "Well then, this is for you, Kappa. It's green tea."],
     ["kappa", "いったんさんがお茶をくれた！ありがとう。", "Ittan gave me some tea! Thanks."]
   ],
   "questions": [
     ["How many packages are there today?", "Four", "Two", "Ten"],
-    ["Who is the present from?", "The man on the ship", "Kappa", "The shop at the harbour"],
+    ["Who is the present from?", "The man on the ship", "Kappa", "The shop at the harbor"],
     ["What does Ittan give Kappa?", "Green tea", "A present box", "A letter"]
   ],
   "homework": [
@@ -83,12 +76,12 @@
     ["I got a letter from a friend.", "友達に手紙を[あげました]。", "もらいました", "もらうました", "The teacher wrote “I got”, so it is もらいました; あげました is gave."],
     ["Ittan delivers packages.", "いったんさんは荷物を[買います]。", "届けます", "届けるます", "The teacher wrote “delivers”, so it is 届けます; 買います is buys."],
     ["This is a gift for a friend.", "これは[先生]への贈り物です。", "友達", "友達の", "The teacher wrote “a friend”, so it is 友達; 先生 is a teacher."],
-    ["Lots of goods come into the harbour.", "港に[人]がたくさん来ます。", "品物", "品物を", "The teacher wrote “goods”, so it is 品物; 人 is people."]
+    ["Lots of goods come into the harbor.", "港に[人]がたくさん来ます。", "品物", "品物を", "The teacher wrote “goods”, so it is 品物; 人 is people."]
   ],
   "essay": [
     {"title": "Ittan's packages", "lines": [
       ["いったんさんは今日、荷物を四つ届けます。", "Today Ittan is delivering four packages."],
-      ["二つは港の店への品物です。", "Two are goods for the shop at the harbour."],
+      ["二つは港の店への品物です。", "Two are goods for the shop at the harbor."],
       ["一つは船への荷物です。", "One is a package for the ship."],
       ["[三つ]はおじいさんへの荷物です。", "一つ", "一つを", "One is a package for an old man.", "There are four packages: two for the shop and one for the ship, so one is left: 一つ."]
     ]},

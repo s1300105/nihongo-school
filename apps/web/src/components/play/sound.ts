@@ -3,7 +3,9 @@
 /**
  * Sounds and speech for the lesson player. Sound effects are short files in public/sounds (made by
  * tools/sounds/make.py), with tones made in the browser if a file cannot play. Japanese is read from recordings
- * (lib/speech.ts: the public "speech" bucket); a text with no recording is read by the browser's speech engine.
+ * (lib/speech.ts: the public "speech" bucket). Only a text the bucket says it has no recording of is read by the
+ * browser's speech engine, which sounds like someone else: a recording cut off by the next one, or one that fails to
+ * load, is never replaced by it (2026-12-23).
  * How loud an effect plays is in its file (LEVEL in make.py): the iPhone's Safari ignores `volume`.
  * Sound effects can be turned off (kept in localStorage).
  */
@@ -182,8 +184,9 @@ export const isSpeaking = () => speakingNow;
 export function stopSpeaking() {
   if (typeof window === "undefined") return;
   ++playing;
-  current?.pause();
-  current = null;
+  const old = current;
+  current = null; // (first: a recording that sees another in its place knows it was stopped)
+  old?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   ++turn;
   setSpeaking(false);
@@ -196,7 +199,7 @@ export function onSpeakingChange(l: () => void) {
 }
 
 const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-const missing = new Set<string>(); // recordings that are not there: go straight to the browser's voice
+const missing = new Set<string>(); // recordings the bucket says are not there: go straight to the browser's voice
 
 // Recordings fetched before they are needed (the next question's), each used once. Only the last few are kept.
 const ahead = new Map<string, HTMLAudioElement>();
@@ -224,6 +227,46 @@ function recording(url: string): HTMLAudioElement {
   return a ?? new Audio(url);
 }
 
+/** Whether the bucket says there is no such recording (it answers 400 or 404), rather than the network failing. */
+async function isAbsent(url: string): Promise<boolean> {
+  const r = await fetch(url, { method: "HEAD" }).catch(() => null);
+  return r !== null && (r.status === 400 || r.status === 404);
+}
+
+const RETRY_MS = [300, 1000];
+/**
+ * Plays a recording as the current one, trying again when it fails to load. "over" once it has ended or something
+ * else took its place (a newer reading, a stop), or when it may not play or cannot be fetched now: the next tap tries
+ * again. "absent" when there is no such recording.
+ */
+async function playRecording(url: string, slow: boolean): Promise<"over" | "absent"> {
+  const a = recording(url);
+  current = a;
+  for (let tries = 0; ; tries++) {
+    a.playbackRate = slow ? 0.7 : 1;
+    const loaded = await new Promise<boolean>((done) => {
+      a.onended = () => done(true);
+      a.onpause = () => {
+        if (current !== a) done(true);
+      };
+      a.onerror = () => done(false);
+      // (AbortError: paused while loading, as when the next line starts. It says nothing about the recording.
+      // NotAllowedError: no user gesture yet, stay quiet.)
+      a.play().catch((e: unknown) => done(["AbortError", "NotAllowedError"].includes((e as { name?: string })?.name ?? "")));
+    });
+    if (loaded || current !== a) return "over";
+    if (await isAbsent(url)) {
+      missing.add(url);
+      return current === a ? "absent" : "over";
+    }
+    if (tries >= RETRY_MS.length) return "over";
+    await new Promise((ok) => setTimeout(ok, RETRY_MS[tries]));
+    if (current !== a) return "over";
+    a.src = url; // (the same element: on an iPhone, only one started by a tap may play)
+    a.load(); // (which puts the speed back to normal: set again above)
+  }
+}
+
 /**
  * Reads Japanese aloud: the recording if there is one, else the browser's voice. `spoken` is what the browser
  * reads instead of `text` when the text is a recording name (a word's writing and reading). Returns false when
@@ -231,31 +274,14 @@ function recording(url: string): HTMLAudioElement {
  */
 export function speak(text: string, slow = false, voice: Voice = "nanami", spoken?: string): boolean {
   if (typeof window === "undefined") return false;
-  current?.pause();
+  const old = current;
+  current = null;
+  old?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const end = beginSpeaking();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
   if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow, end);
-  const a = recording(url);
-  a.playbackRate = slow ? 0.7 : 1;
-  current = a;
-  let fell = false;
-  const fallback = () => {
-    if (fell) return;
-    fell = true;
-    missing.add(url);
-    if (current === a) browserSpeak(spoken ?? text, slow, end);
-    else end();
-  };
-  a.addEventListener("error", fallback);
-  a.addEventListener("ended", end);
-  a.addEventListener("pause", () => {
-    if (!a.ended && current !== a) end();
-  });
-  a.play().catch((e: unknown) => {
-    if ((e as { name?: string })?.name === "NotAllowedError") return end(); // (no user gesture yet: stay quiet)
-    fallback();
-  });
+  void playRecording(url, slow).then((how) => (how === "absent" ? browserSpeak(spoken ?? text, slow, end) : end()));
   return true;
 }
 
@@ -281,22 +307,15 @@ function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
     });
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
   if (!url || missing.has(url)) return viaBrowser();
-  return new Promise((done) => {
-    const a = recording(url);
-    current = a;
-    a.onended = () => done();
-    a.onerror = () => {
-      missing.add(url);
-      void viaBrowser().then(done);
-    };
-    a.play().catch(() => done());
-  });
+  return playRecording(url, false).then((how) => (how === "absent" ? viaBrowser() : undefined));
 }
 
 /** Reads lines one after another, each in its voice, with a short pause between; a new call stops the last. */
 export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void): Promise<void> {
   const me = ++playing;
-  current?.pause();
+  const old = current;
+  current = null;
+  old?.pause();
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   const end = beginSpeaking();
   for (let i = 0; i < lines.length; i++) {

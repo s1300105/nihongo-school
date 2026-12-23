@@ -887,15 +887,6 @@
      "tier": "use",
      "meaning": "number",
      "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0615",
-     "label": "零",
-     "reading": "れい",
-     "tier": "know",
-     "meaning": "zero",
-     "pos": "noun"
     }
    ]
   },
@@ -1253,15 +1244,6 @@
      "tier": "use",
      "meaning": "friend",
      "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0335",
-     "label": "大使館",
-     "reading": "たいしかん",
-     "tier": "know",
-     "meaning": "embassy",
-     "pos": "noun"
     }
    ]
   },
@@ -1274,7 +1256,7 @@
    "number": 9,
    "sceneEn": "The village gate",
    "sceneJa": "村の門で別れのあいさつ",
-   "canDo": "Apologise, thank and say goodbye politely",
+   "canDo": "Apologize, thank and say goodbye politely",
    "items": [
     {
      "kind": "kana",
@@ -1902,7 +1884,7 @@
      "label": "嫌い",
      "reading": "きらい",
      "tier": "use",
-     "meaning": "Hate",
+     "meaning": "don't like",
      "pos": "na-adjective"
     },
     {
@@ -2635,6 +2617,15 @@
      "pos": "adverb"
     },
     {
+     "kind": "word",
+     "code": "V0615",
+     "label": "零",
+     "reading": "れい",
+     "tier": "know",
+     "meaning": "zero",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G14",
      "label": "〜時〜分・何時",
@@ -2995,7 +2986,7 @@
      "label": "飛行機",
      "reading": "ひこうき",
      "tier": "use",
-     "meaning": "aeroplane",
+     "meaning": "airplane",
      "pos": "noun"
     },
     {
@@ -4760,24 +4751,6 @@
     },
     {
      "kind": "word",
-     "code": "V0265",
-     "label": "さ来年",
-     "reading": "さらいねん",
-     "tier": "know",
-     "meaning": "year after next",
-     "pos": "adverb"
-    },
-    {
-     "kind": "word",
-     "code": "V0062",
-     "label": "おととし",
-     "reading": "おととし",
-     "tier": "know",
-     "meaning": "year before last",
-     "pos": "adverb"
-    },
-    {
-     "kind": "word",
      "code": "V0525",
      "label": "細い",
      "reading": "ほそい",
@@ -4802,7 +4775,7 @@
    "number": 3,
    "sceneEn": "Lantern stall",
    "sceneJa": "提灯の屋台",
-   "canDo": "Say colours",
+   "canDo": "Say colors",
    "items": [
     {
      "kind": "word",
@@ -4810,7 +4783,7 @@
      "label": "色",
      "reading": "いろ",
      "tier": "use",
-     "meaning": "colour",
+     "meaning": "color",
      "pos": "noun"
     },
     {
@@ -7901,6 +7874,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0062",
+     "label": "おととし",
+     "reading": "おととし",
+     "tier": "know",
+     "meaning": "year before last",
+     "pos": "adverb"
+    },
+    {
      "kind": "grammar",
      "code": "G65",
      "label": "〜たことが あります",
@@ -7989,6 +7971,15 @@
      "reading": "しょくどう",
      "tier": "know",
      "meaning": "dining hall",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0335",
+     "label": "大使館",
+     "reading": "たいしかん",
+     "tier": "know",
+     "meaning": "embassy",
      "pos": "noun"
     },
     {
@@ -8270,8 +8261,17 @@
      "label": "メートル",
      "reading": "メートル",
      "tier": "know",
-     "meaning": "metre",
+     "meaning": "meter",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0265",
+     "label": "さ来年",
+     "reading": "さらいねん",
+     "tier": "know",
+     "meaning": "year after next",
+     "pos": "adverb"
     },
     {
      "kind": "grammar",

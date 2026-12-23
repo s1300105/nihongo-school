@@ -32,7 +32,6 @@ grammar: G06
 -- 6 | The bamboo path | 竹の小道で番号を言う | Count to ten and say numbers
 kana: K053-K067
 use: 六 七 八 九 十 ゼロ 番号
-know: 零
 -- 7 | The cucumber patch | きゅうり畑で言葉を聞く | Ask what and who; say which language you study or teach
 kana: K068-K082
 use: 日本語 英語 〜語 あなた 何 誰
@@ -40,8 +39,7 @@ grammar: G10
 -- 8 | The farmhouse | 農家で年を聞く | Ask and say age and where someone is from
 kana: K083-K098
 use: 外国人 外国 留学生 〜歳 いくつ 友達
-know: 大使館
--- 9 | The village gate | 村の門で別れのあいさつ | Apologise, thank and say goodbye politely
+-- 9 | The village gate | 村の門で別れのあいさつ | Apologize, thank and say goodbye politely
 kana: K099-K104
 use: すみません ごめんなさい どうも ええ ようこそ どういたしまして しつれいします
 
@@ -86,6 +84,7 @@ know: 北 南
 grammar: G18 G22
 -- 2 | Approach clock | 参道の時計 | Tell the time
 use: 〜時 今 〜分 半 午前 午後 時間 時計 ちょうど
+know: 零
 grammar: G14
 -- 3 | Timetable | 参道の時刻表 | Say when something is open and how long it takes
 use: 始まる 終わる 〜ごろ かかる
@@ -156,9 +155,9 @@ know: 曇る 晴れる 吹く 涼しい
 grammar: G32
 -- 2 | Lanterns of the seasons | 四季の灯籠 | Talk about the seasons and how it was
 use: 祭り 花火 春 夏 秋 冬 暖かい 花 咲く 夏休み
-know: さ来年 おととし 細い
+know: 細い
 grammar: G33
--- 3 | Lantern stall | 提灯の屋台 | Say colours
+-- 3 | Lantern stall | 提灯の屋台 | Say colors
 use: 色 青 青い 赤 赤い 白 白い 黒 黒い 黄色 黄色い 緑
 know: 茶色 太い
 -- 4 | Festival street | 祭りの通り | Describe places with na-adjectives
@@ -267,11 +266,11 @@ know: グラム キログラム
 grammar: G64
 -- 3 | Mountain shrine | 山の祠 | Talk about experiences
 use: 初めて 旅行 去年 〜回 こんな
-know: お寺
+know: お寺 おととし
 grammar: G65
 -- 4 | Trail stories | 道の話 | List things you did
 use: する レストラン 喫茶店 など ところ
-know: デパート 銀行 食堂
+know: デパート 銀行 食堂 大使館
 grammar: G66
 -- 5 | Halfway stone | 中ほどの石 | Say already and not yet
 use: もう まだ 次 覚える 忘れる
@@ -283,7 +282,7 @@ know: 強い 弱い 消える 飛ぶ
 grammar: G70
 -- 7 | Tengu's map | 天狗の地図 | Say your plans and what will probably happen
 use: 地図 ペン 今年 来年 多分
-know: 方 辺 縦 キロメートル メートル
+know: 方 辺 縦 キロメートル メートル さ来年
 grammar: G71 G72
 -- 8 | Tengu's camp | 天狗の陣 | Talk casually and say you have to go
 use: じゃ では 本当

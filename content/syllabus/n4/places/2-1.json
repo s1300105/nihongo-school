@@ -23,14 +23,14 @@
     ["茶屋から海が見えます。", "You can see the sea from the teahouse."],
     ["白い船が見えます。", "I can see a white ship."],
     ["暗くて、何も見えません。", "It's dark, and I can't see anything."],
-    ["窓から海岸が見えました。", "I could see the coast from the window."],
+    ["窓から飛行場が見えました。", "I could see the airfield from the window."],
     ["鳥の声が聞こえます。", "I can hear birds singing."],
     ["かっぱさんの声が聞こえる。", "I can hear Kappa's voice."],
-    ["音が小さくて、聞こえませんでした。", "The sound was too quiet, and I couldn't hear it."],
+    ["耳に水が入って、よく聞こえません。", "I got water in my ear, and I can't hear well."],
     ["電話の声がよく聞こえません。", "I can't hear the voice on the phone well."],
     ["海の音が好きです。", "I like the sound of the sea."],
     ["これは何の音ですか。", "What's that sound?"],
-    ["大きい音がしました。", "There was a loud sound."],
+    ["この音はうるさいですね。", "This noise is loud, isn't it?"],
     ["夜の海岸は、音がありません。", "The coast at night has no sound."],
     ["海の空気はおいしいです。", "The sea air is fresh."],
     ["朝の空気は冷たいです。", "The morning air is cold."],
@@ -57,7 +57,7 @@
     ["you", "ありがとうございます。", "Thank you."]
   ],
   "questions": [
-    ["Where does Kasa work?", "At the teahouse", "On a ship", "At the harbour"],
+    ["Where does Kasa work?", "At the teahouse", "On a ship", "At the harbor"],
     ["What can you see far away?", "A white ship", "A mountain", "A town"],
     ["What does Kappa hear?", "The sea", "Birds", "A bell"]
   ],
@@ -69,7 +69,7 @@
   ],
   "translate": [
     ["I can see a white ship.", "白い船が[来ます]。", "見えます", "見ます", "The teacher wrote “can see”, so it is 見えます (with が); 来ます is comes."],
-    ["I like the sound of the sea.", "海の[色]が好きです。", "音", "音を", "The teacher wrote “sound”, so it is 音; 色 is colour."],
+    ["I like the sound of the sea.", "海の[色]が好きです。", "音", "音を", "The teacher wrote “sound”, so it is 音; 色 is color."],
     ["The sand here is white.", "ここの砂は[黒い]です。", "白い", "白いな", "The teacher wrote “white”, so it is 白い; 黒い is black."],
     ["I walked a long way.", "[近く]まで歩きました。", "遠く", "遠い", "The teacher wrote “a long way”, so it is 遠く; 近く is nearby."]
   ],

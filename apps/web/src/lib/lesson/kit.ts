@@ -301,10 +301,8 @@ export function makeKit(ctx: KitContext) {
     };
   };
   const wordFor = (w: BuiltWord): Exercise => gapOf(w, false) ?? meaningOf(w);
-  /** Wrong sentences for a word's sentence: the same sentence with other words in the word's place — or, while
-   * kana are being learned (no sentence is cut then), other sentences the student can read. */
-  const otherSentences = (w: BuiltWord, c: InSentence) => {
-    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
+  /** The sentence with other words (at most `n` tried) in the word's place, those that make sense. */
+  const swapped = (w: BuiltWord, c: InSentence, n: number): string[] => {
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
     // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
@@ -314,10 +312,28 @@ export function makeKit(ctx: KitContext) {
     // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
     // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
     // sentences with the word.
-    return standIns(w, c, 30, knownNow(), true)
+    return standIns(w, c, n, knownNow(), true)
       .filter((x) => (onlyWritten ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
-      .map((x) => before + x.f + after)
-      .slice(0, 3);
+      .map((x) => before + x.f + after);
+  };
+  /** Every sentence `otherSentences` could ever make from these words and sentences. The student hears one when it is
+   * tapped, so each needs a recording (lib/lesson/made-up.ts). */
+  const everySwapped = (): string[] => {
+    const out = new Set<string>();
+    for (const w of ctx.known) {
+      const own = w.ja ? [{ ja: w.ja, en: w.en, accepted: [], tiles: [], words: [w.code], grammar: [] }] : [];
+      for (const s of [...ctx.sentences.filter((x) => x.words.includes(w.code)), ...own]) {
+        const m = markOf(s.ja, w);
+        if (m) for (const ja of swapped(w, { s, ...m }, Infinity)) out.add(ja);
+      }
+    }
+    return [...out];
+  };
+  /** Wrong sentences for a word's sentence: the same sentence with other words in the word's place — or, while
+   * kana are being learned (no sentence is cut then), other sentences the student can read. */
+  const otherSentences = (w: BuiltWord, c: InSentence) => {
+    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
+    return swapped(w, c, 30).slice(0, 3);
   };
   /** Hear the sentence; pick it among the same sentence with other words in the word's place — or, when too few of
    * those make sense, other sentences with the same word, so that hearing the word is not enough. */
@@ -589,5 +605,6 @@ export function makeKit(ctx: KitContext) {
     sentenceMeaning,
     heardMeaning,
     build,
+    everySwapped,
   };
 }

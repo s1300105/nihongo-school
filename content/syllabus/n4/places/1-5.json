@@ -49,9 +49,9 @@
     ["かっぱさんが荷物を運んでくれました。", "Kappa carried the luggage for me."],
     ["お母さんが料理を作ってくれました。", "My mother cooked for me."],
     ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."],
-    ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbour people."],
+    ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbor people."],
     ["おじいさんに木綿のハンカチを差し上げました。", "I gave the old man a cotton handkerchief."],
-    ["港に行く途中で、魚を釣りました。", "On the way to the harbour, I caught a fish."]
+    ["港に行く途中で、魚を釣りました。", "On the way to the harbor, I caught a fish."]
   ],
   "dialogue": [
     ["ojiisan", "こんにちは。荷物、ありがとう。", "Hello. Thanks for the package."],

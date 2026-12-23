@@ -18,7 +18,7 @@
   },
   "sentences": [
     ["今夜はお祭りです。", "Tonight is the festival."],
-    ["夏のお祭りが好きです。", "I like summer festivals."],
+    ["雨の場合は、お祭りは休みです。", "If it rains, there's no festival."],
     ["お祭りで太鼓を聞きました。", "I heard the drums at the festival."],
     ["この町の踊りは有名です。", "This town's dance is famous."],
     ["踊りを習いたいです。", "I want to learn the dance."],
@@ -27,7 +27,7 @@
     ["かっぱさんは上手に踊ります。", "Kappa dances well."],
     ["太鼓の音で踊りましょう。", "Let's dance to the drum."],
     ["お祭りの会場は城の前です。", "The festival venue is in front of the castle."],
-    ["会場に人がたくさんいます。", "There are lots of people at the venue."],
+    ["市民が会場に集まりました。", "The citizens gathered at the venue."],
     ["会場まで歩いて行きます。", "I'll walk to the venue."],
     ["人がたくさん集まりました。", "Lots of people gathered."],
     ["城の門に集まりましょう。", "Let's gather at the castle gate."],
@@ -48,7 +48,7 @@
     ["お祭りに来てほしいです。", "I want you to come to the festival."],
     ["もっとゆっくり話してほしいです。", "I'd like you to speak more slowly."],
     ["かっぱさんにお金を集めてほしいです。", "I want Kappa to collect the money."],
-    ["この島ではみかんの輸出が盛んです。", "The island exports a lot of tangerines."],
+    ["この町では音楽が盛んです。", "Music is popular in this town."],
     ["これは国際的な町です。", "This is an international town."],
     ["西洋の服を着ました。", "I wore Western clothes."],
     ["たまにお祭りが盛んな町に行きます。", "Sometimes I go to towns where festivals are lively."],
@@ -63,7 +63,7 @@
     ["you", "はい、手伝います。", "Yes, we'll help."]
   ],
   "questions": [
-    ["Where is the festival venue?", "In front of the castle", "At the port", "On the island"],
+    ["Where is the festival venue?", "In front of the castle", "At the harbor", "On the island"],
     ["What does Oni do at the festival?", "Plays the drum", "Dances", "Sells food"],
     ["What does Oni want from you?", "Help with practice", "Money", "A new drum"]
   ],

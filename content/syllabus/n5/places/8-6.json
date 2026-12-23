@@ -43,16 +43,16 @@
     ["お金は要りません。", "You don't need any money."],
     ["風が強いですね。", "The wind is strong, isn't it?"],
     ["雨が強くなりました。", "The rain has got heavier."],
-    ["てんぐさんは強いですよ。", "Tengu is strong, you know."],
+    ["寒いですから、鼻が赤くなりました。", "It's cold, so my nose turned red."],
     ["風が弱くなりました。", "The wind has got weaker."],
     ["雨が弱くなりました。", "The rain has eased off."],
     ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],
     ["電気が消えました。", "The light went out."],
     ["雨で、向こうの山が消えました。", "In the rain, the mountain over there disappeared."],
-    ["提灯さんが消えました。どこですか。", "Chochin has vanished. Where is he?"],
+    ["提灯さんが消えました。どこですか。", "Chochin has vanished. Where is Chochin?"],
     ["てんぐさんは空を飛びます。", "Tengu flies through the sky."],
     ["風で、たぬきさんの帽子が飛びました。", "Tanuki's hat blew away in the wind."],
-    ["鳥が空を飛んでいます。", "Birds are flying in the sky."],
+    ["友達は来月、二十歳になります。", "My friend turns twenty next month."],
     ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."],
     ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
     ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
@@ -94,7 +94,7 @@
     {"title": "Chochin and the wind", "lines": [
       ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],
       ["今日、山で風が強くなりました。", "Today on the mountain the wind got strong."],
-      ["提灯さんは、風が[好き]です。", "嫌", "嫌な", "Chochin hates the wind.", "Chochin can't stand rain and wind, so the wind is 嫌 for him."],
+      ["提灯さんは、風が[好き]です。", "嫌", "嫌な", "Chochin hates the wind.", "Chochin can't stand rain and wind, so the wind is 嫌 for Chochin."],
       ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."]
     ]}
   ],

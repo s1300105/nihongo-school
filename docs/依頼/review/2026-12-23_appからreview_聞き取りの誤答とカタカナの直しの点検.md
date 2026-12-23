@@ -2,13 +2,13 @@
 
 | 項目 | 内容 |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #629 |
 | 関係する文書 | [元の依頼 #621](https://github.com/s1300105/nihongo-school/pull/621)、[計画](../../計画.md) の review-49 |
 
 #621 の app あて 3 件を直しました。`main` に入れる前に見てください。PR は、ブランチ `claude/project-thread-is97mn` の「聞き取りの誤答と、町1のカタカナの採点を直す」です（[開いている PR](https://github.com/s1300105/nihongo-school/pulls?q=is%3Apr+is%3Aopen+head%3Aclaude%2Fproject-thread-is97mn)）。

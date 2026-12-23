@@ -36,11 +36,12 @@ describe("setStart", () => {
 
 describe("setColor", () => {
   it("gives the squares of a set one colour, and the next set another", () => {
-    const colors = placeStops(places(7), null).map((s) => setColor(s)?.main);
+    const colors = placeStops(places(7), null).map((s) => setColor(s).main);
     for (let i = 0; i < colors.length; i += 3) {
       expect(new Set(colors.slice(i, i + 3)).size).toBe(1);
       if (i) expect(colors[i]).not.toBe(colors[i - 1]);
     }
-    expect(setColor(placeStops(places(0), null)[0])).toBeNull();
+    // (a place of one square has a colour of its own, not a set's)
+    expect(colors).not.toContain(setColor(placeStops(places(0), null)[0]).main);
   });
 });

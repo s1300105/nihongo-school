@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ComponentProps, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot, prefetchMascot } from "@/components/mascot";
 import { RoadTalk } from "@/components/play/call";
@@ -24,6 +24,7 @@ import { Introduction } from "./introduction";
 import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
 import { KAPPA_W, loadRegion, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
+import { SquareMark } from "./square-mark";
 import { setColor, setSizes, withSquares } from "./squares";
 
 /** The 3D scene with three.js, by far the largest script of the site: it comes after the page, which can be used
@@ -437,7 +438,7 @@ export function JourneyMap({
             names={region.places.map((_, i) => nameOf(i))}
             stateOf={stateOf}
             detailOf={progressOf}
-            colorOf={(i) => setColor(stops?.[i])}
+            markOf={(i) => ({ color: setColor(stops?.[i]), done: stops?.[i]?.lessons.filter((x) => x.status === "done").length ?? 0, of: stops?.[i]?.lessons.length ?? 0 })}
             selected={selected}
             onChoose={choose}
             meet={meet}
@@ -479,7 +480,7 @@ export function JourneyMap({
         ) : null}
         {region?.places.map((_, i) => {
           const state = stateOf(i);
-          const set = setColor(stops?.[i]);
+          const lessons = stops?.[i]?.lessons ?? [];
           return (
             <button
               key={i}
@@ -490,21 +491,12 @@ export function JourneyMap({
               onBlur={() => setKeyed(-1)}
               aria-label={`${nameOf(i)}${squareOf(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
-              className={`absolute top-0 left-0 flex ${(stops?.[i]?.part?.n ?? 1) > 1 ? "size-8" : "size-9"} items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
-                state === "locked" ? "cursor-default" : ""
-              } ${selected === i ? "size-11" : ""}`}
-              // (the squares of a set share a colour: around each, and under a lock)
-              style={{ visibility: "hidden", ...setStyle(set, state) }}
+              className={`absolute top-0 left-0 rounded-full shadow-[0_3px_6px_rgba(20,12,4,0.4)] transition-[width,height] ${
+                selected === i ? "size-15" : state === "current" ? "size-12" : state === "locked" ? "size-9" : "size-10"
+              } ${state === "locked" ? "cursor-default" : ""}`}
+              style={{ visibility: "hidden" }}
             >
-              <PlaceIcon state={state} />
-              {/* How many of its lessons are done: a dot each, green when done, yellow when begun. */}
-              {stops?.[i]?.lessons.length ? (
-                <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm" style={set ? { background: set.soft, boxShadow: `0 0 0 1.5px ${set.main}` } : undefined}>
-                  {stops[i].lessons.map((x, k) => (
-                    <span key={k} className={`${stops[i].lessons.length > 5 ? "size-1.5" : "size-2"} rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
-                  ))}
-                </span>
-              ) : null}
+              <SquareMark state={state} color={setColor(stops?.[i])} done={lessons.filter((x) => x.status === "done").length} of={lessons.length} />
             </button>
           );
         })}
@@ -737,32 +729,12 @@ export function JourneyMap({
   );
 }
 
-const PLACE_COLORS: Record<State, string> = {
-  done: "bg-kappa text-white",
-  current: "bg-xp text-amber-950 ring-4 ring-xp/40",
-  open: "bg-sky text-white",
-  soon: "bg-stone-200 text-stone-500",
-  locked: "bg-stone-300 text-white",
-};
-
-/** A square of a set, in the set's colour. */
-const setStyle = (set: ReturnType<typeof setColor>, state: State) =>
-  set ? { borderColor: set.main, ...(state === "locked" ? { background: set.soft, color: set.main } : {}) } : {};
-
-function PlaceIcon({ state }: { state: State }) {
-  if (state === "done") return <Check className="size-4" strokeWidth={3.5} aria-hidden />;
-  if (state === "current") return <Play className="size-4" fill="currentColor" aria-hidden />;
-  if (state === "open") return <Star className="size-4" strokeWidth={3} aria-hidden />;
-  if (state === "soon") return <MoreHorizontal className="size-4" strokeWidth={3} aria-hidden />;
-  return <Lock className="size-4" strokeWidth={3} aria-hidden />;
-}
-
 /** The town without its 3D map, on a device that cannot draw it: its places down the road, picked as on the map. */
 function PlaceList({
   names,
   stateOf,
   detailOf,
-  colorOf,
+  markOf,
   selected,
   onChoose,
   meet,
@@ -773,8 +745,8 @@ function PlaceList({
   stateOf: (i: number) => State;
   /** how many of a place's lessons are done, to say after its name (", 1 of 3 lessons done") */
   detailOf: (i: number) => string;
-  /** the colour of the set a square belongs to */
-  colorOf: (i: number) => ReturnType<typeof setColor>;
+  /** a square's colour and how far its lessons are, for its mark */
+  markOf: (i: number) => Omit<ComponentProps<typeof SquareMark>, "state">;
   selected: number;
   onChoose: (i: number) => void;
   /** a yokai on the road: with no road to walk, the talk is on a page of its own */
@@ -806,11 +778,8 @@ function PlaceList({
                 aria-label={`${name}${state === "locked" ? " (locked)" : ""}${detailOf(i)}`}
                 className={`${row} ${selected === i ? "border-kappa bg-white" : "border-transparent bg-white/60"} ${state === "locked" ? "text-stone-500" : ""}`}
               >
-                <span
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-white ${PLACE_COLORS[state]}`}
-                  style={setStyle(colorOf(i), state)}
-                >
-                  <PlaceIcon state={state} />
+                <span className="size-10 shrink-0 rounded-full shadow-[0_1px_3px_rgba(20,12,4,0.35)]">
+                  <SquareMark state={state} {...markOf(i)} />
                 </span>
                 {name}
               </button>

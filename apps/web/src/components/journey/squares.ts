@@ -1,15 +1,18 @@
 import type { Stop } from "@/lib/journey";
 import type { Region } from "./region";
 
-/** The colours of the sets, taken in turn so that two side by side differ: from the cloth of the stalls, away from the
- * green of a square done and the yellow of the one to play. `soft`: under its lock and its dots. */
-const SET_COLORS = [
-  { main: "#c8452f", soft: "#fbd9d0" },
-  { main: "#3a5fae", soft: "#d5e0f7" },
-  { main: "#8a4fa3", soft: "#ecd9f4" },
+/** The ink of a set's squares: the stroke of the brush, the thin line of a square still locked (`mid`) and its lock (`faint`). */
+export type SetColor = { main: string; mid: string; faint: string };
+/** The colours of the sets, taken in turn so that two side by side differ: from the cloth of the stalls. */
+const SET_COLORS: SetColor[] = [
+  { main: "#c8452f", mid: "#eeb3a4", faint: "#b9705f" },
+  { main: "#3a5fae", mid: "#a9bde6", faint: "#6d84b8" },
+  { main: "#8a4fa3", mid: "#cdaadb", faint: "#9f78b0" },
 ];
-/** The colour a square shares with the rest of its set (none for a place of one square). */
-export const setColor = (stop?: Pick<Stop, "part">) => (stop?.part ? SET_COLORS[(stop.part.set - 1) % SET_COLORS.length] : null);
+/** The ink of a place of one square: the green of the notebook's cover. */
+const ONE_SQUARE: SetColor = { main: "#3f5a3a", mid: "#b9c9ab", faint: "#71876a" };
+/** The colour a square shares with the rest of its set. */
+export const setColor = (stop?: Pick<Stop, "part">): SetColor => (stop?.part ? SET_COLORS[(stop.part.set - 1) % SET_COLORS.length] : ONE_SQUARE);
 
 /** The most metres of road between two squares of a set: they stand together, near their place. */
 const STEP = 4.5;

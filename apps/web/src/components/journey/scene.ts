@@ -1075,7 +1075,7 @@ export function startScene({
       if (!el) return;
       // The place the kappa stands on is under its feet: its marker floats over the kappa's head instead.
       const under = Math.abs(region.places[i].t - u) < 0.006;
-      const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 0.9, 0)) : p);
+      const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 1.3, 0)) : p);
       pin(el, q);
       el.style.visibility = "visible";
     });

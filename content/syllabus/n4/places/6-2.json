@@ -29,7 +29,7 @@
     ["鬼さんは遠慮して、後ろにいました。", "Oni held back and stayed at the back."],
     ["明日は太鼓の試合です。", "Tomorrow is the drum contest."],
     ["息子の試合を見に行きます。", "I'm going to watch my son's match."],
-    ["隣の町と試合をします。", "We'll have a match with the next town."],
+    ["隣の町と試合をします。", "We'll have a match with the next town.", ["試合を隣の町とします。"]],
     ["試合に勝ちました。", "We won the match."],
     ["鬼さんは「勝ちたい」と言いました。", "Oni said they wanted to win."],
     ["一生懸命練習すれば、勝てます。", "If you practice hard, you can win."],

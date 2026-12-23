@@ -95,7 +95,7 @@
     ["私の物はこれです。", "Mine is this one."],
     ["かっぱさんの水はあれです。", "Kappa's water is that one over there."],
     ["どれですか。あれですか。", "Which one? That one over there?"],
-    ["これはパンですか、水ですか。", "Is this bread or water?"],
+    ["これはパンですか、水ですか。", "Is this bread or water?", ["これは水ですか、パンですか。"]],
     ["それは私の水です。", "That's my water."],
     ["それは日本のパンですか。", "Is that Japanese bread?"],
     ["それもかっぱさんのパンですか。", "Is that Kappa's bread too?"],

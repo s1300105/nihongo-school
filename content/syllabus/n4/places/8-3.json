@@ -47,7 +47,7 @@
     ["研究室で、夢の本を読みました。", "I read a book about dreams in the lab."],
     ["湖のそばで、昔の祭りを行いました。", "They held an old-style festival by the lake."],
     ["とこやに行く機会がありました。", "I had a chance to go to the barber."],
-    ["一年以上、科学の研究を行いました。", "I did scientific research for more than a year."],
+    ["一年以上、科学の研究を行いました。", "I did scientific research for at least a year."],
     ["こう考えて、試験を受けました。", "With that in mind, I took the exam."],
     ["ああ、いい機会です。", "Ah, this is a good opportunity."]
   ],
@@ -62,7 +62,7 @@
   "questions": [
     ["What time is it?", "Past six", "Before noon", "Midnight"],
     ["What does Baku regret?", "Eating too many dreams", "Coming too late", "Forgetting an umbrella"],
-    ["What does Baku love?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
+    ["What does Baku like?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
   ],
   "homework": [
     ["もっと早く[来るばよかった]です。", "来ればよかった", "来るよかった", "I wish I'd come earlier.", "For regret, use the ば-form + よかった: 来ればよかった."],

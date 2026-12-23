@@ -81,8 +81,8 @@ OVERRIDE = {
     "味": {"meaning_en": "flavor"},
     "近所": {"meaning_en": "neighborhood"},
     "港": {"meaning_en": "harbor"},
-    "入院": {"meaning_en": "to hospitalize"},
-    "君": {"meaning_en": "(informal) You (used by men toward women)"},
+    "入院": {"meaning_en": "hospital admission"},
+    "君": {"meaning_en": "you (informal, to a friend or someone younger)"},
 }
 
 # Not taught in N4.

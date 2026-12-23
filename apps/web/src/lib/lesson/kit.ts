@@ -37,8 +37,11 @@ const BY_VERB: [RegExp, string[]][] = [
   [/会[いうえおっわ]|話[しすせそさ]|相談|約束|似/, ["に", "と"]],
   [/歩[いかきくけこ]|走[っらりるれろ]|泳[いがぎぐげご]|散歩/, ["を", "で"]],
 ];
-/** Whether, in a test, particle `x` may be as right as `right` before the rest of the sentence. */
-export const bothFit = (right: string, x: string, after: string) =>
+/** People taken together: 家族で・家族と行く, みんなで・みんなと. */
+const TOGETHER = /(?:家族|みんな|皆さん|両親|兄弟|クラス|[二三四五六七八九十]人)$/;
+/** Whether, in a test, particle `x` may be as right as `right` between the two parts of the sentence. */
+export const bothFit = (right: string, x: string, before: string, after: string) =>
+  ([right, x].sort().join() === "で,と" && TOGETHER.test(before)) ||
   (STRICT_SWAPS[right] ?? []).includes(x) || (STRICT_SWAPS[x] ?? []).includes(right) || BY_VERB.some(([verb, ps]) => ps.includes(right) && ps.includes(x) && verb.test(after));
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
 const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
@@ -187,9 +190,9 @@ export type KitContext = {
 export type Kit = ReturnType<typeof makeKit>;
 
 export function makeKit(ctx: KitContext) {
-  /** Whether particle `x` may be as right as `right` before `after`: never offered as wrong. */
-  const fitsToo = (right: string, x: string, after: string) =>
-    ctx.strict ? bothFit(right, x, after) : (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right);
+  /** Whether particle `x` may be as right as `right` between `before` and `after`: never offered as wrong. */
+  const fitsToo = (right: string, x: string, before: string, after: string) =>
+    ctx.strict ? bothFit(right, x, before, after) : (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right);
   const { rand, gated } = ctx;
   // While new words come one by one, only the words met so far (set with `only`).
   let have: Set<string> | null = null;
@@ -462,7 +465,7 @@ export function makeKit(ctx: KitContext) {
     const asked = ctx.wordByCode.get(labels.get(spot.tile) ?? "");
     const pool =
       want === "particle"
-        ? [...ctx.particles].filter((x) => !fitsToo(spot.tile, x, after))
+        ? [...ctx.particles].filter((x) => !fitsToo(spot.tile, x, before, after))
         : knownNow()
             .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && (!asked || !sameMeaning(k, asked)) && (!asked || couldSay(asked, k, before, k.label, after)))
             .map((k) => k.label)
@@ -503,7 +506,7 @@ export function makeKit(ctx: KitContext) {
     const before = s.ja.slice(0, spot.at);
     const after = s.ja.slice(spot.at + spot.tile.length);
     const wrongs = [...ctx.particles].filter(
-      (x) => x !== spot.tile && !fitsToo(spot.tile, x, after) && !stillRight(s, before, after, x),
+      (x) => x !== spot.tile && !fitsToo(spot.tile, x, before, after) && !stillRight(s, before, after, x),
     );
     if (!wrongs.length) return null;
     const wrong = wrongs[Math.floor(rand() * wrongs.length)];

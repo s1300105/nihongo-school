@@ -53,6 +53,22 @@ describe("an answer with something wrong or missing (review of #673)", () => {
     expect(saidLine(["用意しておきました。"], ready, ["はい。水と電灯を用意してあげました。"])).toBe(false);
   });
 
+  it("reads the number in kana too", () => {
+    for (const h of ["はい、さんまいあります。", "はい、よんまいあります。", "はい、三まいあります。", "３枚あります", "よんまいあります"]) expect(saidLine([h], two, notTwo), h).toBe(false);
+    for (const h of ["はい、にまいあります。", "２枚あります", "はいきっぷにまいあります", "はい二まいあります"]) expect(saidLine([h], two, notTwo), h).toBe(true);
+    expect(saidLine(["はい、さんまいあります。", "はい、にまいあります。"], two, notTwo)).toBe(true);
+    const ten = ["はい、午後十時です。", "はいごごじゅうじです"];
+    expect(saidLine(["はいごごじゅうじでした"], ten, [])).toBe(true);
+    expect(saidLine(["はいごごくじでした"], ten, [])).toBe(false);
+  });
+
+  it("does not pass other words in place of the number or the greeting asked for", () => {
+    expect(saidLine(["はい、切符はあります。"], two, notTwo)).toBe(false);
+    const thanks = ["もしもし。鬼さん、ありがとうございました。", "もしもし。ありがとうございました。", "もしもしおにさんありがとうございました", "もしもしありがとうございました"];
+    expect(saidLine(["鬼さん、ありがとうございました。"], thanks, [])).toBe(false);
+    for (const h of ["もしもし鬼さんありがとうございました", "もしも鬼さんありがとうございました", "もしもしありがとうございます"]) expect(saidLine([h], thanks, []), h).toBe(true);
+  });
+
   it("still passes one heard a little wrong: a particle lost, a sound or two mistaken, no はい", () => {
     const ready = ["はい。水と電灯を用意しておきました。", "はいみずとでんとうをよういしておきました"];
     for (const h of ["水と電灯用意しておきました", "はい水と電灯を用意しておきました", "はいみずとでんとをよういしてきました", "水と伝統を用意しておきました"]) expect(saidLine([h], ready, []), h).toBe(true);

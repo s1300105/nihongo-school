@@ -99,8 +99,8 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
   it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く, 島が・を見られる, 近くに・の, 背が・の高い人, 山を・に登る)", () => {
     for (let seed = 1; seed <= 60; seed++)
       for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
-        if (x.kind === "fill" && PARTICLES.has(x.options[x.answer])) for (const o of x.options) if (o !== x.options[x.answer]) expect(bothFit(x.options[x.answer], o, x.after), `${seed}: ${x.before}＿${x.after} ${o}`).toBe(false);
-        if (x.kind === "spot") expect(bothFit(x.right, x.parts[x.wrong].text, x.parts.slice(x.wrong + 1).map((p) => p.text).join("")), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
+        if (x.kind === "fill" && PARTICLES.has(x.options[x.answer])) for (const o of x.options) if (o !== x.options[x.answer]) expect(bothFit(x.options[x.answer], o, x.before, x.after), `${seed}: ${x.before}＿${x.after} ${o}`).toBe(false);
+        if (x.kind === "spot") expect(bothFit(x.right, x.parts[x.wrong].text, x.parts.slice(0, x.wrong).map((p) => p.text).join(""), x.parts.slice(x.wrong + 1).map((p) => p.text).join("")), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
       }
   }, 120000);
 
@@ -152,12 +152,15 @@ describe("the memory review after a failed test at N4's gate", () => {
 });
 
 describe("particles that both fit, in a test", () => {
-  it("knows them by what comes after", () => {
-    expect(bothFit("が", "の", "高い人は誰ですか。")).toBe(true);
-    expect(bothFit("に", "を", "登るのが好きですか。")).toBe(true);
-    expect(bothFit("を", "に", "登るのが好きですか。")).toBe(true);
-    expect(bothFit("を", "に", "食べます。")).toBe(false);
-    expect(bothFit("が", "に", "高い人は誰ですか。")).toBe(false);
+  it("knows them by what is beside them", () => {
+    expect(bothFit("が", "の", "背", "高い人は誰ですか。")).toBe(true);
+    expect(bothFit("に", "を", "山", "登るのが好きですか。")).toBe(true);
+    expect(bothFit("を", "に", "山", "登るのが好きですか。")).toBe(true);
+    expect(bothFit("を", "に", "魚", "食べます。")).toBe(false);
+    expect(bothFit("が", "に", "背", "高い人は誰ですか。")).toBe(false);
+    // (with my family: 家族と and 家族で)
+    expect(bothFit("と", "で", "新しい年に、家族", "温泉に行きます。")).toBe(true);
+    expect(bothFit("と", "で", "友達", "温泉に行きます。")).toBe(false);
   });
 });
 

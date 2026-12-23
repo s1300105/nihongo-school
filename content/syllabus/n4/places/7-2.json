@@ -8,11 +8,7 @@
     "親切": ["kind; helpful", "猫又さんはとても親切です。", "Nekomata is very kind."],
     "世話": ["care; looking after", "猫又さんは客の世話をします。", "Nekomata looks after the guests."],
     "かまう": ["to mind; to care about", "どこでもかまいません。", "I don't mind where."],
-<<<<<<< HEAD
     "御主人": ["(someone's) husband; the master", "御主人は今、病院にいます。", "The master is in the hospital now."],
-=======
-    "御主人": ["(someone's) husband; the master", "御主人は今、病院にいます。", "The master is in hospital now."],
->>>>>>> origin/main
     "お嬢さん": ["(someone's) daughter; young lady", "あのお嬢さんは、客の家族です。", "That young lady over there is a member of a guest's family."],
     "チェック": ["check", "猫又さんは予約をチェックします。", "Nekomata checks the reservations."]
   },
@@ -47,13 +43,8 @@
     ["どこでもかまいません。", "I don't mind where."],
     ["小さい部屋でもかまいません。", "Even a small room is fine."],
     ["窓を開けてもかまいませんか。", "Do you mind if I open the window?"],
-<<<<<<< HEAD
     ["御主人は今、病院にいます。", "The master is in the hospital now.", ["御主人は病院に今います。", "今、御主人は病院にいます。"]],
     ["御主人が退院するまで、猫又さんが一人で働きます。", "Until the master leaves the hospital, Nekomata works alone.", ["御主人が退院するまで、一人で猫又さんが働きます。"]],
-=======
-    ["御主人は今、病院にいます。", "The master is in hospital now.", ["御主人は病院に今います。", "今、御主人は病院にいます。"]],
-    ["御主人が退院するまで、猫又さんが一人で働きます。", "Until the master leaves hospital, Nekomata works alone.", ["御主人が退院するまで、一人で猫又さんが働きます。"]],
->>>>>>> origin/main
     ["あのお嬢さんは、客の家族です。", "That young lady over there is a member of a guest's family."],
     ["お嬢さんが、猫又さんの仕事を手伝いました。", "The young lady helped Nekomata with the work."],
     ["猫又さんは予約をチェックします。", "Nekomata checks the reservations."],

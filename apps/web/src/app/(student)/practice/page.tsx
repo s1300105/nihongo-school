@@ -97,7 +97,7 @@ function CallScene({ calls }: { calls: CallEntry[] }) {
         </p>
         <h2 className={`${clear} mt-2 text-4xl leading-none font-black sm:text-5xl`}>{name}</h2>
         <p className={`mt-4 max-w-sm text-[17px] leading-snug font-extrabold ${look.sub}`}>
-          {latest ? aboutLine(latest) : `Finish ${next!.place} and ${name} will call you.`}
+          {latest ? aboutLine(latest) : `Keep going in ${next!.town} and ${name} will call you.`}
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
           {latest ? (

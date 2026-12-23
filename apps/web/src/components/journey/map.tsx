@@ -44,7 +44,6 @@ const CARD_WAIT = 3000;
 export type MeetOnRoad = {
   who: YokaiId;
   call: BuiltCall;
-  place: string;
   /** The same talk on a page of its own, for a device that cannot draw the map. */
   href: string;
   gate: ScriptGateData | null;
@@ -125,7 +124,6 @@ export function JourneyMap({
   const nextArrow = useRef<{ left: SVGSVGElement | null; right: SVGSVGElement | null }>({ left: null, right: null });
   const nextIdx = useRef(-1);
   const exitEl = useRef<HTMLButtonElement>(null);
-  const townEls = useRef<(HTMLDivElement | null)[]>([]);
   const goTo = useRef<(i: number) => void>(() => {});
   const skip = useRef<() => void>(() => {});
   const fadeEl = useRef<HTMLDivElement>(null);
@@ -339,7 +337,7 @@ export function JourneyMap({
           try {
             end = startScene({
               ...from,
-              ...{ exitEl, fadeEl, kappaEl, kappaFlip, markerEls, nextArrow, nextHint, themAnchor, townEls, yokaiEl, youAnchor },
+              ...{ exitEl, fadeEl, kappaEl, kappaFlip, markerEls, nextArrow, nextHint, themAnchor, yokaiEl, youAnchor },
               ...{ meetRef, nextIdx, stopsRef, yokaiTalking, goTo, skip, walkOn },
               ...{ setCard, setJourney, setMeeting, setMet, setReady, setSelected, setTitle, setWalking, setYokaiAction, setYokaiIn2D },
             });
@@ -376,12 +374,9 @@ export function JourneyMap({
     setSelected(selected + 1);
     goTo.current(selected + 1);
   }, [ready, stops, selected, arrive, meet]);
-  const nameOf = (i: number) => stops?.[i]?.name ?? region?.places[i]?.name ?? "";
-  // (only said, to tell the squares of a set apart; on the screen a number would be taken for the lessons on a square)
-  const squareOf = (i: number) => {
-    const part = stops?.[i]?.part;
-    return part ? `, square ${part.n} of ${part.of}` : "";
-  };
+  // Only the town has a name (the user, 2026-12-23). A square is told from the others by its number, which is said, or
+  // written where there is no map to point at it.
+  const squareName = (i: number) => `Square ${i + 1} of ${region?.places.length ?? 0}`;
   const progressOf = (i: number) => {
     const ls = stops?.[i]?.lessons;
     return ls?.length ? `, ${ls.filter((x) => x.status === "done").length} of ${ls.length} lessons done` : "";
@@ -420,7 +415,6 @@ export function JourneyMap({
 
   const place = region?.places[selected];
   const town = region?.towns.find((t) => t.id === place?.town);
-  const townIndex = region ? region.towns.findIndex((t) => t.id === place?.town) : 0;
 
   return (
     <div className="space-y-4">
@@ -435,7 +429,7 @@ export function JourneyMap({
 
         {noMap && region ? (
           <PlaceList
-            names={region.places.map((_, i) => nameOf(i))}
+            names={region.places.map((_, i) => squareName(i))}
             stateOf={stateOf}
             detailOf={progressOf}
             markOf={(i) => ({ color: setColor(stops?.[i]), done: stops?.[i]?.lessons.filter((x) => x.status === "done").length ?? 0, of: stops?.[i]?.lessons.length ?? 0 })}
@@ -447,24 +441,6 @@ export function JourneyMap({
           />
         ) : null}
         <div className={journey || noMap ? "hidden" : ""} inert={introducing || greeting || playingMovie}>
-        {region?.towns.map((t, i) => {
-          const first = region.places.findIndex((p) => p.town === t.id);
-          const state = stateOf(first);
-          return (
-            <div key={t.id} ref={(el) => void (townEls.current[i] = el)} className="pointer-events-none absolute top-0 left-0" style={{ visibility: "hidden" }}>
-              <span
-                className={`flex items-center gap-1.5 rounded-2xl border-2 py-1 pr-3 pl-1 text-sm font-black whitespace-nowrap shadow-sm ${
-                  state === "locked" ? "border-stone-200 bg-white/85 text-stone-400" : "border-white bg-white text-stone-800"
-                }`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small still of the town's host */}
-                <img src={CHARACTERS[t.host].still} alt="" className={`h-7 w-9 object-contain ${state === "locked" ? "grayscale" : ""}`} />
-                {t.name}
-              </span>
-            </div>
-          );
-        })}
-
         {region && nextPlace >= 0 && !journey ? (
           <button
             ref={nextHint}
@@ -474,7 +450,7 @@ export function JourneyMap({
             className="absolute top-0 left-0 z-10 flex max-w-[60%] items-center gap-1.5 rounded-full border-2 border-white bg-xp px-3 py-2 text-sm font-black text-amber-950 shadow-lg"
           >
             <ArrowLeft ref={(el) => void (nextArrow.current.left = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
-            <span className="truncate">Next: {nameOf(nextPlace)}</span>
+            Next
             <ArrowRight ref={(el) => void (nextArrow.current.right = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
           </button>
         ) : null}
@@ -489,7 +465,7 @@ export function JourneyMap({
               onClick={() => choose(i)}
               onFocus={(e) => setKeyed(e.currentTarget.matches(":focus-visible") ? i : -1)}
               onBlur={() => setKeyed(-1)}
-              aria-label={`${nameOf(i)}${squareOf(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
+              aria-label={`${squareName(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
               className={`absolute top-0 left-0 rounded-full shadow-[0_3px_6px_rgba(20,12,4,0.4)] transition-[width,height] ${
                 selected === i ? "size-15" : state === "current" ? "size-12" : state === "locked" ? "size-9" : "size-10"
@@ -501,10 +477,10 @@ export function JourneyMap({
           );
         })}
 
-        {/* The place reached with Tab, by name: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
+        {/* The square reached with Tab: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
         {region && keyed >= 0 ? (
           <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
-            {nameOf(keyed)}
+            {squareName(keyed)}
             {stateOf(keyed) === "locked" ? " (locked)" : ""}
           </span>
         ) : null}
@@ -557,7 +533,6 @@ export function JourneyMap({
             {met && (meeting === "out" || meeting === "talk") ? (
               <RoadTalk
                 call={met.call}
-                place={met.place}
                 gate={met.gate}
                 glossary={met.glossary}
                 finish={met.finish}
@@ -593,7 +568,7 @@ export function JourneyMap({
           <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} from={carried?.seconds} onDone={endMovie} />
         ) : null}
 
-        {/* At a place, its next lesson is a press away: a glass card with the place, its lessons and a play button. */}
+        {/* At a place, its next lesson is a press away: a large round button, the square's own mark. */}
         {greeting && welcome && !journey ? (
           <ArrivalGreeting
             rank={welcome.rank}
@@ -621,7 +596,7 @@ export function JourneyMap({
             }}
           />
         ) : stops && canStart && !journey && !walking && !greeting && !introducing && !playingMovie && stops[selected]?.next ? (
-          <StartCard stop={stops[selected]} />
+          <StartButton stop={stops[selected]} />
         ) : null}
         {departing === "movie" && departMovie ? (
           <TownMovie
@@ -687,12 +662,7 @@ export function JourneyMap({
             <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-extrabold tracking-wider text-kappa-strong uppercase">
-              {region!.title
-                ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name}${town.name === region!.title.name ? "" : ` · ${town.name}`}`
-                : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
-            </p>
-            <h2 className="text-2xl font-black">{nameOf(selected)}</h2>
+            <h2 className="text-2xl font-black">Lessons</h2>
             {stops ? (
               <StopDetail stop={stops[selected]} />
             ) : (
@@ -762,8 +732,8 @@ function PlaceList({
   }, [selected]);
   const row = "relative flex w-full items-center gap-3 rounded-2xl border-2 px-3 py-2 text-left font-extrabold";
   return (
-    // (room for the buttons above and the lesson's card below)
-    <div ref={box} className="absolute inset-0 overflow-y-auto px-3 pt-16 pb-28" inert={inert}>
+    // (room for the buttons above and the button to start below)
+    <div ref={box} className="absolute inset-0 overflow-y-auto px-3 pt-16 pb-44" inert={inert}>
       <ul className="relative mx-auto max-w-md space-y-2">
         <li aria-hidden className="absolute inset-y-5 left-[1.95rem] w-1 rounded-full bg-[#d8c7a3]" />
         {names.map((name, i) => {
@@ -884,11 +854,11 @@ function NextTownCard({
 }
 
 /**
- * The signpost over the map at a place (道しるべ, the user's choice of 2026-12-23): a wooden board with the place's name
- * and a dot for each lesson of the square, whose vermilion point leads into the next one. Which lesson of how many is
- * not written, only read out: it was not clear what the numbers counted. Its wood is in globals.css (`.signpost`).
+ * The button into the next lesson, over the map (大きな丸, the user's choice of 2026-12-23): the square's own mark, large,
+ * with the word in it. What a lesson of practice trains is on a strip of washi above; how far the lessons are is the
+ * stroke of the brush, and read out. On a phone held sideways it stands at the left, off the squares.
  */
-function StartCard({ stop }: { stop: Stop }) {
+function StartButton({ stop }: { stop: Stop }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
   const verb = !x ? "Start" : x.replay ? "Practice" : x.parts ? "Continue" : "Start";
@@ -896,30 +866,19 @@ function StartCard({ stop }: { stop: Stop }) {
     <Link
       href={stop.next!}
       data-start
-      className="signpost absolute inset-x-3 bottom-3.5 mx-auto flex min-h-21 max-w-md items-stretch transition hover:-translate-y-0.5 active:translate-y-0.5"
+      className="absolute bottom-3 left-1/2 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-[3.5rem] transition hover:-translate-y-0.5 active:translate-y-0.5 flat:left-3 flat:translate-x-0"
     >
-      <span aria-hidden className="signpost-post" />
-      <span aria-hidden className="signpost-board">
-        <span className="signpost-wood" />
+      {x?.name ? <span className="rounded-full bg-[#fffaf0] px-4 py-1 text-center text-sm font-extrabold text-[#5a4b33] shadow-[0_3px_8px_rgba(20,12,4,0.4)] flat:hidden">{x.name}</span> : null}
+      <span className="size-26 rounded-full shadow-[0_6px_14px_rgba(20,12,4,0.45)] flat:size-20">
+        <SquareMark
+          state={stop.state}
+          color={setColor(stop)}
+          done={stop.lessons.filter((l) => l.status === "done").length}
+          of={stop.lessons.length}
+          label={verb}
+        />
       </span>
-      <span className="signpost-text relative flex min-w-0 flex-1 flex-col justify-center py-3 pr-3 pl-6.5">
-        <span className="text-[1.1875rem] leading-[1.15] font-black text-balance break-words text-[#3d2a14]">{stop.name ?? "Next place"}</span>
-        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="flex gap-[5px]" aria-hidden>
-            {stop.lessons.map((l, k) => (
-              <span
-                key={k}
-                className={`size-3 rounded-full border-2 ${
-                  l.status === "done" ? "border-[#c8402a] bg-[#c8402a]" : k === i ? "border-[#3d2a14] bg-[#fff3d6]" : "border-[#9a7443]"
-                }`}
-              />
-            ))}
-          </span>
-          {x ? <span className="sr-only">{`Lesson ${i + 1} of ${stop.lessons.length}`}</span> : null}
-          {x?.name ? <span className="text-[0.8125rem] leading-tight font-extrabold text-[#5f401d]">{x.name}</span> : null}
-        </span>
-      </span>
-      <span className="signpost-go relative flex shrink-0 items-center justify-center text-lg font-black text-[#fff6e6]">{verb}</span>
+      <span className="sr-only">{x ? `${verb} lesson ${i + 1} of ${stop.lessons.length}` : verb}</span>
     </Link>
   );
 }
@@ -941,7 +900,6 @@ function StopDetail({ stop }: { stop?: Stop }) {
                 {x.title}
                 {x.name ? ` · ${x.name}` : ""}
               </p>
-              <p className="text-xs font-bold break-words text-stone-400">{x.unit}</p>
               <span className="mt-1 flex gap-1" aria-label={`${x.parts} of 3 parts`}>
                 {[0, 1, 2].map((k) => (
                   <span key={k} className={`size-2.5 rounded-full border-2 ${k < x.parts ? "border-[#d9381e] bg-[#d9381e]" : "border-stone-300 bg-white"}`} />

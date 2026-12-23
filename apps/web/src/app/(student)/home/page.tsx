@@ -131,7 +131,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           intro={intro}
           meet={
             waiting && talk
-              ? { who: waiting.from as YokaiId, call: talk.call, place: talk.place.name, href: `/meet/${waiting.placeId}`, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }
+              ? { who: waiting.from as YokaiId, call: talk.call, href: `/meet/${waiting.placeId}`, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }
               : null
           }
         />

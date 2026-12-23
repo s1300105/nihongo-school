@@ -30,7 +30,7 @@ async function lessonWords(s: Session) {
         ...(w.picture ? { picture: w.picture } : {}),
         ...(w.ja ? { example: { ja: w.ja, en: w.en } } : {}),
         level: p.rank.toUpperCase(),
-        where: [p.town, p.name].filter(Boolean).join(" · "),
+        where: p.town,
         ...(met.get(w.code) ? { seen: met.get(w.code) } : {}),
         ...(w.forms?.length ? { forms: w.forms } : {}),
         ...noteFields(w),
@@ -147,7 +147,7 @@ export async function grammarPoints(s: Session): Promise<GrammarEntry[]> {
   const out = new Map<string, GrammarEntry & { seq: number }>();
   for (const p of places.sort((a, b) => a.seq - b.seq)) {
     for (const g of p.content.grammar ?? [])
-      if (!out.has(g.code)) out.set(g.code, { ...g, where: [p.town, p.name].filter(Boolean).join(" · "), met: met.has(g.code), seq: p.seq });
+      if (!out.has(g.code)) out.set(g.code, { ...g, where: p.town, met: met.has(g.code), seq: p.seq });
   }
   return [...out.values()];
 }

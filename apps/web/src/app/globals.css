@@ -161,45 +161,6 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
 }
 .notebook :focus-visible { outline-color: #3f5a3a; }
 
-/*
- * The signpost over the town's map (道しるべ: StartCard in components/journey/map.tsx): a board on a post, its right end
- * painted vermilion and cut to a point. Drawn here, without a picture. docs/世界観.md 5 節「画面」.
- */
-.signpost { --go: 7.75rem; --point: 34px; container-type: inline-size; filter: drop-shadow(0 10px 10px rgb(20 12 4 / 0.45)); }
-.signpost-post {
-  position: absolute; left: calc(50% - 60px); top: -12px; bottom: -18px; width: 20px;
-  border-radius: 5px 5px 0 0; background: linear-gradient(90deg, #5b3d22, #8a6239 45%, #4d331c);
-}
-/* (the edge of the board: its shape again, a little lower) */
-.signpost-board { position: absolute; inset: 0; filter: drop-shadow(0 3px 0 #8d6233); }
-.signpost-wood {
-  position: absolute; inset: 0;
-  clip-path: polygon(1.2% 3%, 30% 0, 64% 2%, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 58% 98%, 26% 100%, 0.6% 97%, 1.8% 60%, 0 34%);
-  background:
-    repeating-linear-gradient(178.6deg, rgb(122 78 34 / 0.16) 0 1px, transparent 1px 7px, rgb(122 78 34 / 0.09) 7px 9px, transparent 9px 15px),
-    linear-gradient(#f0d9ab, #e0bf86);
-}
-.signpost-wood::before {
-  content: ""; position: absolute; inset: 0 0 0 auto; width: var(--go);
-  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%);
-  background: repeating-linear-gradient(178.6deg, rgb(80 10 0 / 0.14) 0 1px, transparent 1px 8px), linear-gradient(#c8402a, #b33520);
-}
-/* The two nails. */
-.signpost-wood::after {
-  content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 8px;
-  background:
-    radial-gradient(circle, #8a6e4c, #4a3520 3px, transparent 3.6px) 0 18px / 8px 8px no-repeat,
-    radial-gradient(circle, #8a6e4c, #4a3520 3px, transparent 3.6px) 0 calc(100% - 18px) / 8px 8px no-repeat;
-}
-.signpost-go { width: var(--go); padding: 0 24px 0 6px; }
-/* A small phone, or large letters: a shorter point and smaller words, so the name keeps its room. */
-@container (max-width: 17rem) {
-  .signpost > * { --go: 6rem; --point: 20px; }
-  .signpost > .signpost-text { padding-left: 1.375rem; padding-right: 0.25rem; }
-  .signpost > .signpost-text > :first-child, .signpost > .signpost-go { font-size: 1rem; }
-  .signpost > .signpost-go { padding-right: 14px; }
-}
-
 /* What Tab goes to (or a link jumps to) is shown clear of the bar at the top and the tabs at the bottom. */
 @media (max-width: 1023px) {
   html:has([data-tabs]) { scroll-padding: 5rem 0 calc(5.5rem + env(safe-area-inset-bottom)); }

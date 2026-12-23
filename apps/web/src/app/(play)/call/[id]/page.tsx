@@ -17,7 +17,6 @@ export default async function CallPage({ params, searchParams }: { params: Promi
   return (
     <CallScreen
       call={loaded.call}
-      place={loaded.place.name}
       incoming={sp.ring === "1"}
       exitHref={exit}
       gate={loaded.gate}

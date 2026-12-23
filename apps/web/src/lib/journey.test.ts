@@ -22,7 +22,7 @@ describe("placeStops", () => {
     const stops = placeStops([p, place(2)], currentPlace([p, place(2)]));
     expect(stops.map((s) => s.lessons.map((l) => l.n))).toEqual([[1, 2, 4], [5, 6, 7], [8, 9, 10, 3], [1, 2, 3]]);
     expect(stops.map((s) => s.state)).toEqual(["done", "current", "locked", "locked"]);
-    expect(stops.map((s) => [s.name, s.part?.n])).toEqual([["Place 1", 1], ["Place 1", 2], ["Place 1", 3], ["Place 2", undefined]]);
+    expect(stops.map((s) => [s.part?.set, s.part?.n])).toEqual([[1, 1], [1, 2], [1, 3], [undefined, undefined]]);
     expect(stops[1].lessons.map((l) => l.status)).toEqual(["done", "current", "locked"]);
     expect(stops[1].lessons[1]).toMatchObject({ title: "Lesson 2", href: "/place/p1?lesson=6" });
     expect(stops[1].next).toBe("/place/p1?lesson=6");

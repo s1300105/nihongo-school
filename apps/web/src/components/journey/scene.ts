@@ -71,7 +71,7 @@ const KAPPA_ASIDE = 0.35;
 type Phase =
   | { kind: "map" }
   | { kind: "to-journey"; t: number }
-  | { kind: "journey"; t: number; dur: number; titled: boolean }
+  | { kind: "journey"; t: number; dur: number }
   | { kind: "to-map"; t: number }
   | { kind: "back"; t: number };
 
@@ -100,7 +100,6 @@ export type SceneOptions = {
   nextArrow: RefObject<{ left: SVGSVGElement | null; right: SVGSVGElement | null }>;
   nextHint: RefObject<HTMLButtonElement | null>;
   themAnchor: RefObject<HTMLDivElement | null>;
-  townEls: RefObject<(HTMLDivElement | null)[]>;
   yokaiEl: RefObject<HTMLDivElement | null>;
   youAnchor: RefObject<HTMLDivElement | null>;
 
@@ -157,7 +156,6 @@ export function startScene({
   skip,
   stopsRef,
   themAnchor,
-  townEls,
   walkOn,
   yokaiEl,
   yokaiTalking,
@@ -327,14 +325,6 @@ export function startScene({
   };
   const placeAt = region.places.map((p) => road.getPointAt(p.t));
   const exitAt = region.exit ? road.getPointAt(region.exit.t) : null;
-  const townAt = region.towns.map((t) => {
-    const near = placeAt
-      .filter((_, i) => region.places[i].town === t.id)
-      .reduce((a, b) => a.add(b), new THREE.Vector3());
-    const n = region.places.filter((p) => p.town === t.id).length || 1;
-    return new THREE.Vector3(t.at[0], near.y / n + 3.2, t.at[1]);
-  });
-
   // The 3D kappa, with its idle and walk.
   let kappa: THREE.Object3D | null = null;
   let mixer: THREE.AnimationMixer | null = null;
@@ -656,7 +646,7 @@ export function startScene({
     camera.updateProjectionMatrix();
     finish.journey(true, 4.9);
     const metres = Math.abs(trip.to - trip.from) * length;
-    phase = { kind: "journey", t: 0, dur: THREE.MathUtils.clamp(metres / 4.5, 4.5, 10), titled: false };
+    phase = { kind: "journey", t: 0, dur: THREE.MathUtils.clamp(metres / 4.5, 4.5, 10) };
     if (still) phase.t = phase.dur * MEET_AT;
     setTitle(null);
     setJourney(true);
@@ -860,12 +850,6 @@ export function startScene({
         if (!stopped) phase.t += dt;
         // (standing still, it stays white until the talk's shot is found)
         if (fadeEl.current) fadeEl.current.style.opacity = String(still ? (meetState === "waiting" || plan ? 1 : 0) : Math.max(0, 1 - phase.t / FADE));
-        if (phase.t > phase.dur - 1.9 && !phase.titled) {
-          phase.titled = true;
-          const p = region.places[trip.place];
-          const town = region.towns.find((t) => t.id === p.town);
-          setTitle({ place: stopsRef.current?.[trip.place]?.name ?? p.name, town: town?.name ?? "" });
-        }
         if (phase.t >= phase.dur) phase = { kind: "to-map", t: 0 };
       }
       const k = phase.kind === "journey" ? Math.min(1, phase.t / phase.dur) : 1;
@@ -1101,13 +1085,6 @@ export function startScene({
       pin(exitEl.current, screen(exitAt));
       exitEl.current.style.visibility = Math.abs(region.exit!.t - u) < 0.006 ? "hidden" : "visible";
     }
-    townAt.forEach((p, i) => {
-      const el = townEls.current[i];
-      if (!el) return;
-      const q = screen(p);
-      el.style.transform = `translate(${q.x}px, ${q.y}px) translate(-50%, -100%)`;
-      el.style.visibility = q.behind ? "hidden" : "visible";
-    });
     raf = requestAnimationFrame(safeFrame);
   };
   // A failing frame is reported, and the next one still comes.

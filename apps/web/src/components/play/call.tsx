@@ -42,7 +42,6 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 export function CallScreen(props: {
   call: BuiltCall;
-  place: string;
   incoming: boolean;
   exitHref: string;
   mode?: "call" | "meet";
@@ -163,7 +162,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   return { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
 }
 
-function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
+function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
   const meet = mode === "meet";
   const router = useRouter();
   const who = CHARACTERS[call.from];
@@ -301,7 +300,6 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
           exitHref={exitHref}
           onFinish={save}
           voice={voice}
-          place={place}
           action={said.every((s) => s.ok) ? "joy" : "wave"}
           sub={look.sub}
           meet={meet}
@@ -330,7 +328,6 @@ function Call({ call, place, incoming, exitHref, finish, mode = "call" }: Parame
  */
 export function RoadTalk(props: {
   call: BuiltCall;
-  place: string;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
@@ -349,7 +346,7 @@ export function RoadTalk(props: {
   );
 }
 
-function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
+function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
   const t = useTalk(call, finish, { meet: true, start: "meeting" });
   const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
   const ruby = useRuby();
@@ -449,7 +446,6 @@ function Road({ call, place, finish, start, anchors, onAction, onLeave, onDone }
             exitHref="/home"
             onFinish={save}
             voice={voice}
-            place={place}
             action="wave"
             sub="text-stone-500"
             meet
@@ -794,7 +790,6 @@ function Ended({
   exitHref,
   onFinish,
   voice,
-  place,
   action,
   sub,
   meet,
@@ -808,7 +803,6 @@ function Ended({
   exitHref: string;
   onFinish: () => void;
   voice: ReturnType<typeof voiceOfCaller>;
-  place: string;
   action: YokaiAction;
   sub: string;
   meet: boolean;
@@ -830,7 +824,7 @@ function Ended({
         ) : null}
         <h1 ref={head} tabIndex={-1} className="mt-1 text-3xl font-black outline-none">{right === said.length ? (meet ? "Perfect talk!" : "Perfect call!") : meet ? "Talk over" : "Call ended"}</h1>
         <p className={`font-bold ${sub}`}>
-          {clock(seconds)} · {right} of {said.length} said right · {place}
+          {clock(seconds)} · {right} of {said.length} said right
         </p>
       </div>
       <div className="mt-5 space-y-3 rounded-3xl bg-white p-5 text-stone-800 shadow-[0_14px_30px_-22px_rgba(120,80,40,0.5)]">

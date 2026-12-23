@@ -58,7 +58,7 @@ export default async function CallsPage() {
           <li className="flex items-center gap-4 rounded-3xl border-2 border-dashed border-stone-300 p-4 pr-5 text-stone-400">
             <Face who={next.from} dim />
             <p className="min-w-0 flex-1 font-bold">
-              Finish {next.place} and {CHARACTERS[next.from].name} will call you.
+              Keep going in {next.town} and {CHARACTERS[next.from].name} will call you.
             </p>
             <Lock className="size-5 shrink-0" aria-hidden />
           </li>

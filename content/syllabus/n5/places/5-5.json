@@ -73,7 +73,9 @@
     ["その箱は重いですか。", "Is that box heavy?"],
     ["軽いカメラが欲しいです。", "I want a lightweight camera."],
     ["厚い辞書を買いました。", "I bought a thick dictionary."],
-    ["薄い本を買いました。", "I bought a thin book."]
+    ["薄い本を買いました。", "I bought a thin book."],
+    ["この古い時計は大切です。", "This old clock is precious to me."],
+    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. Many of them are old."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks, you know."],

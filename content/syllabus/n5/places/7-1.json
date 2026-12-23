@@ -62,7 +62,12 @@
     ["はい、かっぱさんも入ってもいいですよ。", "Yes, Kappa may go in too."],
     ["この戸を開けてもいいですか。", "May I open this sliding door?"],
     ["かっぱさんのスリッパはどれですか。", "Which slippers are Kappa's?"],
-    ["たぬきさんは玄関にいます。", "Tanuki is in the entrance hall."]
+    ["たぬきさんは玄関にいます。", "Tanuki is in the entrance hall."],
+    ["誕生日に温泉に行きました。", "I went to a hot spring on my birthday."],
+    ["来月、温泉のホテルに行きます。", "Next month I'm going to a hot spring hotel."],
+    ["先月、このお風呂に入りました。", "Last month I got in this bath."],
+    ["二十日に、このホテルに来ます。", "I'll come to this hotel on the 20th."],
+    ["新しい年に、家族と温泉に行きます。", "In the new year I'll go to a hot spring with my family."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。温泉ですか。", "Welcome. Are you here for the hot spring?"],

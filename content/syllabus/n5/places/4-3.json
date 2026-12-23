@@ -62,7 +62,8 @@
     ["村に学校や店があります。", "In the village there are things like a school and shops."],
     ["箱の中にお皿やコップがあります。", "There are plates, cups and so on in the box."],
     ["夕方の新聞はいくらですか。", "How much is the evening paper?"],
-    ["毎晩、新聞を買います。", "I buy a newspaper every evening."]
+    ["毎晩、新聞を買います。", "I buy a newspaper every evening."],
+    ["ごめんなさい。今日は晩ご飯を食べません。", "Sorry, I won't eat dinner tonight."]
   ],
   "dialogue": [
     ["kitsune", "ただいま帰りました。", "I'm back."],

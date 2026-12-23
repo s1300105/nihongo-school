@@ -57,7 +57,8 @@
     ["町で何を買いますか。", "What will you buy in the town?"],
     ["村で魚を食べました。", "I ate fish in the village."],
     ["どこで降りますか。", "Where do we get off?"],
-    ["切符を二枚ください。ふたりです。", "Two tickets, please. It's for two people.", ["切符を二枚おねがいします。ふたりです。"]]
+    ["切符を二枚ください。ふたりです。", "Two tickets, please. It's for two people.", ["切符を二枚おねがいします。ふたりです。"]],
+    ["出口は遠いですか。", "Is the exit far?"]
   ],
   "dialogue": [
     ["kappa", "切符はここで買います。", "We buy the tickets here."],

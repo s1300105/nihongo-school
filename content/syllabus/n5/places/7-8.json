@@ -50,7 +50,9 @@
     ["食べる前に、写真を撮ってもいいですか。", "May I take a photo before eating?"],
     ["夜十時に外のお風呂に入って、十時半に寝ます。", "At 10:00 at night I'll go into the outdoor bath, and I'll go to bed at 10:30."],
     ["お風呂から出て、歯を磨きます。", "I'll get out of the bath and brush my teeth."],
-    ["熱い牛乳を飲みたいです。", "I want to drink hot milk."]
+    ["熱い牛乳を飲みたいです。", "I want to drink hot milk."],
+    ["歯が痛いですから、病院に行きます。", "I have toothache, so I'll go to the hospital."],
+    ["猫は熱い物が嫌いです。", "Cats don't like hot things."]
   ],
   "dialogue": [
     ["tanuki", "熱いお茶をどうぞ。冷たい水もありますよ。", "Have some hot green tea. There's cold water too, you know."],

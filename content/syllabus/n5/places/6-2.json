@@ -66,7 +66,8 @@
     ["ハンカチと財布をポケットに入れました。", "I put my handkerchief and wallet in my pocket."],
     ["弟のポケットは小さいです。", "My younger brother's pocket is small."],
     ["妹は靴下が好きです。", "My younger sister likes socks."],
-    ["このコートはポケットが大きいです。", "This coat has big pockets."]
+    ["このコートはポケットが大きいです。", "This coat has big pockets."],
+    ["兄の話はいつもつまらないです。", "My older brother's stories are always boring."]
   ],
   "dialogue": [
     ["kappa", "あそこに船の人の家族が住んでいます。", "The boatman's family lives over there."],

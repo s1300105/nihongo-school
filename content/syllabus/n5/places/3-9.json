@@ -71,7 +71,9 @@
     ["かっぱさんは財布をなくしました。", "Kappa lost his wallet."],
     ["切符をなくしましたか。", "Did you lose your ticket?"],
     ["村の南に駅があります。", "There's a station to the south of the village."],
-    ["神社は町の北にあります。", "The shrine is in the north of the town."]
+    ["神社は町の北にあります。", "The shrine is in the north of the town."],
+    ["バスは駅の前で右に曲がります。", "The bus turns right in front of the station."],
+    ["駅は角の向こうにあります。", "The station is past the corner."]
   ],
   "dialogue": [
     ["you", "すみません、時計をなくしました。", "Excuse me, I lost my watch."],

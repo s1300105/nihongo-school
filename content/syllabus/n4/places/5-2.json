@@ -7,8 +7,7 @@
     "腕": ["arm", "腕が強いです。", "My arms are strong."],
     "指": ["finger", "人魚さんの指は長いです。", "Ningyo's fingers are long."],
     "首": ["neck", "首が長いです。", "It has a long neck."],
-    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a child of the island."],
-    "彼ら": ["they", "彼らは島の子どもです。", "They're island children."]
+    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a child of the island."]
   },
   "grammar": {
     "G111": {
@@ -41,8 +40,8 @@
     ["首が疲れました。", "My neck is tired."],
     ["僕は島の子どもです。", "I'm a child of the island."],
     ["僕は泳げます。", "I can swim."],
-    ["彼らは島の子どもです。", "They're island children."],
-    ["彼らは毎日泳ぎます。", "They swim every day."],
+    ["島の子どもは速く泳げます。", "The island children can swim fast."],
+    ["僕はあの島まで泳げます。", "I can swim to that island over there."],
     ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast."],
     ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo isn't used to the island roads yet, so can't walk well."],
     ["かっぱさんは魚が食べられます。", "Kappa can eat fish."],
@@ -50,13 +49,13 @@
     ["明日は早く起きられますか。", "Can you get up early tomorrow?"],
     ["できるだけ野菜を食べます。", "I eat as many vegetables as I can."],
     ["なるべく早く寝ます。", "I go to bed as early as possible."],
-    ["彼らは上手に泳ぎます。", "They swim well."],
+    ["指でボタンを押しました。", "I pressed the button with my finger."],
     ["人魚さんの背中はきれいです。", "Ningyo's back is beautiful."],
     ["指にみかんの色が付きました。", "The tangerine stained my fingers orange."],
     ["かっぱさんの首は短いです。", "Kappa's neck is short."],
     ["僕の家は港の近くです。", "My house is near the harbour."],
     ["僕はやっと島に慣れました。", "I've finally gotten used to the island."],
-    ["彼らは島に向かいました。", "They headed for the island."]
+    ["僕たちは島に向かいました。", "We headed for the island."]
   ],
   "dialogue": [
     ["ningyo", "こんにちは。私はこの島の人魚です。", "Hello. I'm the mermaid of this island."],

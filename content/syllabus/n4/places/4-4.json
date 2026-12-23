@@ -7,8 +7,7 @@
     "上がる": ["to go up; to rise", "海の水が上がりました。", "The sea water rose."],
     "下がる": ["to go down; to fall", "海の水が下がりました。", "The sea water went down."],
     "立てる": ["to stand (something) up", "門の前に木を立てました。", "I stood a post up in front of the gate."],
-    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The village has a high share of children."],
-    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are ten or under."]
+    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The village has a high share of children."]
   },
   "grammar": {
     "G131": {
@@ -40,8 +39,8 @@
     ["かさを立てておきます。", "I'll stand the umbrella up."],
     ["村は子どもの割合が高いです。", "The village has a high share of children."],
     ["大人の割合は少ないです。", "The share of grown-ups is small."],
-    ["子どもは十歳以下です。", "The children are ten or under."],
-    ["三人以下で来てください。", "Please come in groups of three or fewer."],
+    ["子どもの割合が上がりました。", "The share of children went up."],
+    ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back."],
     ["急げば、間に合います。", "If we hurry, we'll make it."],
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
     ["みんなで力を出せば、早く終わります。", "If we all put our strength in, we'll finish quickly."],
@@ -52,7 +51,7 @@
     ["頭を下げました。", "I bowed my head."],
     ["夜になって、熱が下がりました。", "At night, the fever went down."],
     ["クラスの女の子の割合は半分です。", "Half of the class are girls."],
-    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."],
+    ["石を遠くに投げました。", "I threw a stone far away."],
     ["季節が変われば、天気も変わります。", "If the season changes, the weather changes too."],
     ["早く支度すれば、間に合います。", "If we get ready quickly, we'll make it."],
     ["もし雨が降れば、ここで待ちます。", "If it rains, I'll wait here."],

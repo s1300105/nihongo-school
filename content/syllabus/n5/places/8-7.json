@@ -9,7 +9,8 @@
     "辺": ["area, (around) here", "この辺は寒いですね。", "It's cold around here, isn't it?"],
     "縦": ["length from top to bottom; vertical", "この地図は縦が一メートルです。", "This map is 1 meter tall."],
     "キロメートル": ["kilometer", "村から上まで十キロメートルです。", "It's 10 kilometers from the village to the top."],
-    "メートル": ["meter", "ここから上まで五百メートルです。", "It's 500 meters from here to the top."]
+    "メートル": ["meter", "ここから上まで五百メートルです。", "It's 500 meters from here to the top."],
+    "さ来年": ["the year after next", "さ来年、国に帰ります。", "I'll go back to my country the year after next."]
   },
   "grammar": {
     "G71": {
@@ -66,7 +67,10 @@
     ["このレストランは、地図のどこですか。", "Where on the map is this restaurant?"],
     ["地図やペンなどを持って、出かけます。", "I'll take a map, a pen and so on, and head out."],
     ["次の町まで、三キロメートルです。", "It's 3 km to the next town."],
-    ["地図は要りますか。", "Do you need a map?"]
+    ["地図は要りますか。", "Do you need a map?"],
+    ["さ来年、国に帰ります。", "I'll go back to my country the year after next.", ["さ来年、国へ帰ります。"]],
+    ["友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next.", ["友達はさ来年、日本へ来ます。"]],
+    ["さ来年も、この山に登るつもりです。", "I plan to climb this mountain the year after next too."]
   ],
   "dialogue": [
     ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],

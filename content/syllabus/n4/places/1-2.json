@@ -6,10 +6,7 @@
     "くれる": ["to give (to me or my family)", "いったんさんが私にお茶をくれました。", "Ittan gave me some green tea."],
     "品物": ["goods, things for sale", "港に品物がたくさん来ます。", "Lots of goods come into the harbour."],
     "送る": ["to send", "国の家族に手紙を送りました。", "I sent a letter to my family back home."],
-    "届ける": ["to deliver, to take (something to someone)", "いったんさんは荷物を届けます。", "Ittan delivers packages."],
-    "貿易": ["trade (between countries)", "この港は貿易の港です。", "This is a trading port."],
-    "輸出": ["export; (with する) to export", "この町は魚を輸出します。", "This town exports fish."],
-    "輸入": ["import; (with する) to import", "この店は外国の品物を輸入します。", "This shop imports goods from abroad."]
+    "届ける": ["to deliver, to take (something to someone)", "いったんさんは荷物を届けます。", "Ittan delivers packages."]
   },
   "grammar": {
     "G117": {
@@ -49,15 +46,11 @@
     ["今日、荷物を四つ届けます。", "Today I'm delivering four packages."],
     ["この手紙を先生に届けてください。", "Please take this letter to the teacher."],
     ["きつねさんにお弁当を届けました。", "I took Kitsune a bento."],
-    ["この港は貿易の港です。", "This is a trading port."],
-    ["貿易の船が港に来ました。", "A trading ship came into the harbour."],
-    ["お父さんの仕事は貿易です。", "My father works in trade."],
-    ["この町は魚を輸出します。", "This town exports fish."],
-    ["お茶を外国に輸出します。", "We export green tea abroad."],
-    ["輸出の品物は大きい船で送ります。", "Goods for export are sent on big ships."],
-    ["この店は外国の品物を輸入します。", "This shop imports goods from abroad."],
-    ["外国から果物を輸入します。", "We import fruit from abroad."],
-    ["輸入の本は高いです。", "Imported books are expensive."],
+    ["大きい船で品物を送ります。", "We send the goods on a big ship."],
+    ["外国から品物が来ました。", "Goods came from abroad."],
+    ["この店は外国の品物を売っています。", "This shop sells goods from abroad."],
+    ["お茶を外国の友達に送りました。", "I sent green tea to a friend abroad."],
+    ["お兄さんに本をもらいました。", "I got a book from my older brother."],
     ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages."]
   ],
   "dialogue": [

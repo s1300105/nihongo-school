@@ -5,7 +5,8 @@
     "去年": ["last year", "去年、この神社に来ました。", "I came to this shrine last year."],
     "〜回": ["… times (how often)", "この山に二回登ったことがあります。", "I've climbed this mountain twice."],
     "こんな": ["like this, this kind of", "こんな大きい木を見たことがありますか。", "Have you ever seen a tree this big?"],
-    "お寺": ["(Buddhist) temple", "これはお寺じゃないです。神社です。", "This isn't a temple. It's a shrine."]
+    "お寺": ["(Buddhist) temple", "これはお寺じゃないです。神社です。", "This isn't a temple. It's a shrine."],
+    "おととし": ["the year before last", "おととしの夏は暑かったです。", "The summer before last was hot."]
   },
   "grammar": {
     "G65": {
@@ -54,7 +55,10 @@
     ["去年、ここで大きい木の写真を撮りました。", "Last year I took a photo of the big tree here."],
     ["旅行で友達に会いました。友達は日本語ができます。", "On my trip I met a friend. My friend can speak Japanese."],
     ["お寺の絵を見たことがあります。", "I have seen a picture of the temple."],
-    ["去年の旅行は、バスが遅かったです。", "On last year's trip, the bus was slow."]
+    ["去年の旅行は、バスが遅かったです。", "On last year's trip, the bus was slow."],
+    ["おととしの夏は暑かったです。", "The summer before last was hot."],
+    ["おととしの祭りは雨でした。", "The festival the year before last was rainy."],
+    ["おととし、初めて飛行機に乗りました。", "I went on a plane for the first time the year before last."]
   ],
   "dialogue": [
     ["kitsune", "この神社は古いですよ。", "This shrine is old, you know."],

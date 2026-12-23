@@ -9,7 +9,9 @@
     "湖": ["lake", "山の向こうに、湖があります。", "There's a lake beyond the mountain."],
     "経済": ["economy; economics", "経済の本を読みます。", "I read books about economics."],
     "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is tea."],
-    "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."]
+    "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
+    "工業": ["manufacturing (making things in factories)", "この町は工業の町です。", "This town is an industrial town."],
+    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are ten or under."]
   },
   "grammar": {
     "G146": {
@@ -67,7 +69,13 @@
     ["動物園には百以上の動物がいます。", "There are at least 100 animals at the zoo."],
     ["あんな長いひげは珍しいです。", "A beard that long is rare."],
     ["そんな寝坊は困ります。", "Oversleeping like that is a problem."],
-    ["日本の人口は一億人以上です。", "Japan has a population of at least 100 million."]
+    ["日本の人口は一億人以上です。", "Japan has a population of at least 100 million."],
+    ["この町は工業の町です。", "This town is an industrial town."],
+    ["工業の会社で働いています。", "I work at a manufacturing company."],
+    ["この国は工業が盛んです。", "Manufacturing is big in this country."],
+    ["子どもは十歳以下です。", "The children are ten or under."],
+    ["三人以下で来てください。", "Please come in groups of three or fewer."],
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
   ],
   "dialogue": [
     ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. It's written like this on the stone: “Two kilometers to the lake.”"],

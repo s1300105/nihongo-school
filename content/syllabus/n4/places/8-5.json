@@ -8,7 +8,8 @@
     "リポート": ["report (paper)", "旅行のリポートを書きました。", "I wrote a report on the trip."],
     "テキスト": ["textbook", "日本語のテキストを読みます。", "I read a Japanese textbook."],
     "文学": ["literature", "獏さんは、文学が好きです。", "Baku likes literature."],
-    "講義": ["lecture", "大学で文学の講義を聞きました。", "I attended a literature lecture at university."]
+    "講義": ["lecture", "大学で文学の講義を聞きました。", "I attended a literature lecture at university."],
+    "医学": ["medicine (the study)", "友達は大学で医学を勉強します。", "My friend studies medicine at university."]
   },
   "grammar": {
     "G157": {
@@ -54,7 +55,10 @@
     ["先生の講義は、おもしろいです。", "The teacher's lectures are interesting."],
     ["あんなおもしろい小説は珍しいです。", "A novel as interesting as that is rare."],
     ["辞典を使って試験を受けました。", "I took the exam using a dictionary."],
-    ["このあいだ、小説を読みました。", "I read a novel the other day."]
+    ["このあいだ、小説を読みました。", "I read a novel the other day."],
+    ["友達は大学で医学を勉強します。", "My friend studies medicine at university."],
+    ["医学の本を読みました。", "I read a book on medicine."],
+    ["医学の講義を聞きました。", "I attended a lecture on medicine."]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

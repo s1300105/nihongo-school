@@ -31,12 +31,12 @@ export async function loadCall(s: Session, placeId: string, kind: Talk = "call",
   const talk = kind === "call" ? loaded?.call : loaded?.meet;
   if (!loaded || !talk) return null;
   const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
-  return { call: talk as BuiltCall, place: { id: placeId, name: loaded.place.name }, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin };
+  return { call: talk as BuiltCall, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin };
 }
 
 /** A phone call, or a yokai met on the road (the same talk, face to face). */
 export type Talk = "call" | "meet";
-export type CallEntry = { placeId: string; from: Caller; about: string; place: string; seq: number; open: boolean; done: boolean };
+export type CallEntry = { placeId: string; from: Caller; about: string; town: string; seq: number; open: boolean; done: boolean };
 
 /** Every place with a phone call (or a meeting), in order: open once the place is done, done once the student has
  * finished it. */
@@ -51,7 +51,7 @@ export async function listCalls(s: Session, kind: Talk = "call"): Promise<CallEn
   const finished = new Set((runs ?? []).map((r) => r.place_id));
   const called = new Set((calls ?? []).map((r) => r.place_id));
   return talks
-    .map((t) => ({ placeId: t.placeId, from: t.call.from, about: t.call.about, place: t.place, seq: t.seq, open: finished.has(t.placeId), done: called.has(t.placeId) }))
+    .map((t) => ({ placeId: t.placeId, from: t.call.from, about: t.call.about, town: t.town, seq: t.seq, open: finished.has(t.placeId), done: called.has(t.placeId) }))
     .sort((a, b) => a.seq - b.seq);
 }
 

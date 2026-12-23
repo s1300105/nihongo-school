@@ -109,14 +109,12 @@ export type StopLesson = {
   n: number; // the lesson's number (not its place in the order: lib/lesson/order.ts)
   title: string;
   name: string | null; // what a lesson of practice alone trains
-  unit: string;
   status: LessonStatus;
   parts: number;
   href: string | null;
   replay: boolean;
 };
 export type Stop = {
-  name?: string; // the place's name when it is not the map's (a syllabus place's scene)
   part?: { n: number; of: number; set: number }; // which of its place's squares this is, for a place that takes a few, and the set's number in the town (from 1)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
@@ -176,7 +174,6 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
             n,
             title: `Lesson ${i + 1}`,
             name: lessonName(n, p.practice ?? 0),
-            unit: p.name,
             status,
             parts: 0,
             replay: done,
@@ -196,7 +193,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
                   : "open";
         const ready = lessons.filter((x) => x.href);
         const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-        return { name: p.name, ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, set: p.number } } : {}), state, lessons, next };
+        return { ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, set: p.number } } : {}), state, lessons, next };
       });
     });
 }

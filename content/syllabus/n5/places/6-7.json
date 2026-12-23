@@ -16,9 +16,9 @@
   "sentences": [
     ["パーティーは何時からですか。", "What time does the party start?"],
     ["パーティーは六時から八時までです。", "The party is from 6:00 to 8:00."],
-    ["夜、パーティーがあります。", "There's a party in the evening."],
+    ["夜、パーティーがあります。", "There's a party in the evening.", ["パーティーが夜あります。"]],
     ["パーティーに行きませんか。", "Won't you come to the party?"],
-    ["パーティーで歌を歌います。", "I'll sing a song at the party."],
+    ["パーティーで歌を歌います。", "I'll sing a song at the party.", ["歌をパーティーで歌います。"]],
     ["女の子のパーティーは楽しいですね。", "The girl's party is fun, isn't it?"],
     ["子供はパーティーが大好きです。", "Children love parties."],
     ["大きい声で話してください。", "Please speak in a loud voice."],
@@ -34,7 +34,7 @@
     ["おじいさんの隣に座りました。", "I sat next to Grandpa."],
     ["提灯さんは傘の下に座っています。", "Chochin is sitting under an umbrella."],
     ["座って、お茶を飲みましょう。", "Let's sit down and have some green tea."],
-    ["男の子と女の子が走っています。", "A boy and a girl are running."],
+    ["男の子と女の子が走っています。", "A boy and a girl are running.", ["女の子と男の子が走っています。"]],
     ["雨の中を走りました。", "I ran through the rain."],
     ["走ってください。船が出ますよ。", "Please run! The boat is leaving!"],
     ["たぬきさんは走りません。歩きます。", "Tanuki doesn't run. He walks."],
@@ -50,11 +50,11 @@
     ["服を着てから、出かけました。", "I went out after getting dressed."],
     ["座ってから、話しましょう。", "Let's talk after we sit down."],
     ["切符を買ってから、並んでください。", "Please line up after you buy your ticket."],
-    ["雨の中で、子供が走って遊んでいます。", "Children are running and playing in the rain."],
+    ["雨の中で、子供が走って遊んでいます。", "Children are running and playing in the rain.", ["子供が雨の中で走って遊んでいます。"]],
     ["道は長いですから、ちょっと座りましょう。", "The road is long, so let's sit down for a bit."],
     ["お兄さんは立って、船を見ています。", "The older brother is standing and watching the boat."],
-    ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party."],
-    ["友達にカメラを借りて、パーティーに行きます。", "I'll borrow a camera from my friend and go to the party."]
+    ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party.", ["大勢の人がパーティーで歌っています。"]],
+    ["友達にカメラを借りて、パーティーに行きます。", "I'll borrow a camera from my friend and go to the party.", ["カメラを友達に借りて、パーティーに行きます。"]]
   ],
   "dialogue": [
     ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],

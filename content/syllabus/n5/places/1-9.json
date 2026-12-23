@@ -34,7 +34,7 @@
     ["すみません、たぬきさんですか。", "Excuse me, are you Tanuki?"],
     ["ごめんなさい、たぬきさん。", "I'm sorry, Tanuki."],
     ["ごめんなさい、かっぱさん。", "I'm sorry, Kappa."],
-    ["ごめんなさい、私は先生じゃないです。", "Sorry, I'm not the teacher."],
+    ["ごめんなさい、私は先生じゃないです。", "Sorry, I'm not the teacher.", ["ごめんなさい、先生じゃないです。"]],
     ["どうもありがとうございます。", "Thank you very much."],
     ["どうもありがとう、かっぱさん。", "Thanks a lot, Kappa."],
     ["どうもすみません。", "Sorry for the trouble."],

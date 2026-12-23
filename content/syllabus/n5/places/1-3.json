@@ -28,7 +28,7 @@
     ["おはようございます、きつねさん。", "Good morning, Kitsune."],
     ["おはよう。たぬきさんですか。", "Morning. Are you Tanuki?"],
     ["おはよう。私はたぬきです。", "Morning. I'm Tanuki.", ["おはよう。たぬきです。"]],
-    ["おはようございます。私はきつねです。", "Good morning. I'm Kitsune."],
+    ["おはようございます。私はきつねです。", "Good morning. I'm Kitsune.", ["おはようございます。きつねです。"]],
     ["おはようございます。てんぐさんですか。", "Good morning. Are you Tengu?"],
     ["こんばんは、きつねさん。", "Good evening, Kitsune."],
     ["こんばんは。私の名前はてんぐです。", "Good evening. My name is Tengu.", ["こんばんは。名前はてんぐです。"]],

@@ -15,9 +15,9 @@
   "grammar": {
   },
   "sentences": [
-    ["私は外国人です。", "I'm a foreigner."],
-    ["私は留学生です。", "I'm an exchange student."],
-    ["いいえ、私は外国人じゃないです。", "No, I'm not a foreigner."],
+    ["私は外国人です。", "I'm a foreigner.", ["外国人です。"]],
+    ["私は留学生です。", "I'm an exchange student.", ["留学生です。"]],
+    ["いいえ、私は外国人じゃないです。", "No, I'm not a foreigner.", ["いいえ、外国人じゃないです。"]],
     ["たぬきさんは外国人じゃないです。", "Tanuki isn't a foreigner."],
     ["友達は留学生です。", "My friend is an exchange student."],
     ["私も留学生です。", "I'm an exchange student too."],

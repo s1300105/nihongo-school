@@ -4,6 +4,8 @@
  * bucket are skipped, so running it again only makes what is new. Run from apps/web:
  *
  *   pnpm exec tsx scripts/speech.ts --dry          # list what would be made, and how many characters
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --missing   # list the lines the bucket has no recording for,
+ *                                                                    # or an empty one; makes nothing, exit code 1 if any
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --out /tmp/speech   # make them into a folder only
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --from /tmp/speech  # upload, taking what is in the folder
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts                     # make and upload what is missing
@@ -46,6 +48,7 @@ import { dirname, join } from "node:path";
 
 const argv = process.argv.slice(2);
 const dry = argv.includes("--dry");
+const missingOnly = argv.includes("--missing");
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 /** The rank whose places are read (--rank n4); N5 by default. A recording's name comes from its text and voice
  * only, so a line both ranks share is made once. */
@@ -137,7 +140,7 @@ async function synthesize(l: SpeechLine): Promise<Buffer> {
 
 const auth = secret ? { apikey: secret, Authorization: `Bearer ${secret}` } : {};
 
-/** The names already in the bucket, per voice folder. */
+/** The names already in the bucket, per voice folder. An empty file does not count: it plays nothing. */
 async function existing(voice: string): Promise<Set<string>> {
   const names = new Set<string>();
   for (let offset = 0; ; offset += 1000) {
@@ -147,8 +150,8 @@ async function existing(voice: string): Promise<Set<string>> {
       body: JSON.stringify({ prefix: voice, limit: 1000, offset }),
     });
     if (!r.ok) throw new Error(`list ${voice}: ${r.status} ${await r.text()}`);
-    const page = (await r.json()) as { name: string }[];
-    for (const f of page) names.add(`${voice}/${f.name}`);
+    const page = (await r.json()) as { name: string; metadata: { size?: number } | null }[];
+    for (const f of page) if (f.metadata?.size !== 0) names.add(`${voice}/${f.name}`);
     if (page.length < 1000) return names;
   }
 }
@@ -196,6 +199,13 @@ async function main() {
     for (const l of lines) if (existsSync(join(outDir, speechPath(l.text, l.voice)))) have.add(speechPath(l.text, l.voice));
   } else {
     for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
+  }
+  if (missingOnly) {
+    const missing = lines.filter((l) => !have.has(speechPath(l.text, l.voice)));
+    for (const l of missing) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}`);
+    console.error(`${missing.length} of ${lines.length} lines have no recording`);
+    process.exitCode = missing.length ? 1 : 0;
+    return;
   }
   const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);

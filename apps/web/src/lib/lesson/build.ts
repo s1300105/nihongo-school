@@ -82,6 +82,9 @@ export type Exercise =
   // Say a run of words or sentences aloud, one after another; the browser's speech recognition hears each.
   // `answers` are ways each may come back written. Right when at least half are said well enough.
   | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
+  // An English word alone, its Japanese said aloud from memory, one word after another (lib/lesson/recall.ts): `answers`
+  // are the ways that count, `near` other words that sound nearly like it. Right when at least half are said.
+  | { kind: "recall"; items: { text: string; reading: string; en: string; answers: string[]; near: string[] }[] }
   // "Which one is りんご?": four pictures (image paths), each with its meaning for the answer line.
   // `prompt` may be a sentence, with `mark` the word to find a picture for.
   | { kind: "picture"; prompt: string; say: string; options: string[]; meanings: string[]; answer: number; mark?: string; readings?: Readings }
@@ -123,7 +126,7 @@ export type Exercise =
       say: string;
     };
 
-export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say", "fix", "mark"]);
+export const GRADED = new Set<Exercise["kind"]>(["choice", "listen", "match", "build", "picture", "fill", "type", "spot", "truefalse", "memory", "comprehend", "say", "recall", "fix", "mark"]);
 export const isGraded = (e: Exercise) => GRADED.has(e.kind);
 
 /** A small seeded random generator (mulberry32). */

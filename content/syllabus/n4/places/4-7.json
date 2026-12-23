@@ -94,13 +94,13 @@
     "who": "kitsune",
     "about": "Kitsune steps out from behind the shrine, holding an umbrella against the wind.",
     "lines": [
-      ["kitsune", "こんにちは。風が強くなりましたね。", "Hello. The wind has picked up."],
-      ["you", "はい。台風が来るかもしれません。", "Say yes, a typhoon might come.", ["台風が来るかもしれません。"], ["はい。台風が来ません。", "いいえ。風が弱いです。"]],
-      ["kitsune", "準備はしましたか。", "Did you get ready?"],
-      ["you", "はい。水と電灯を用意しておきました。", "Say yes, you got water and lamps ready.", ["用意しておきました。"], ["はい。水と電灯を捨てました。", "いいえ。水と電灯を用意しておきました。"]],
+      ["kitsune", "こんにちは。ここで何をしましたか。", "Hello. What did you do here?"],
+      ["you", "村の安全を祈りました。", "Say you prayed for the village's safety.", ["ここで村の安全を祈りました。"], ["村の安全を祈りませんでした。", "村の写真を撮りました。"]],
+      ["kitsune", "そうですか。準備はしましたか。", "I see. Did you get ready?"],
+      ["you", "はい。水と電灯を用意しておきました。", "Say yes, you got water and lamps ready.", ["水と電灯を用意しておきました。"], ["はい。水と電灯を捨てました。", "いいえ。水と電灯を用意しておきました。"]],
       ["kitsune", "じゃ、きっと大丈夫です。", "In that case, I'm sure you'll be fine."],
-      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
-      ["kitsune", "では、また。", "Well then, see you."]
+      ["you", "はい。でも、少し心配です。", "Say yes, but you're a little worried.", ["でも、少し心配です。"], ["はい。でも、少し安全です。", "いいえ。心配じゃないです。"]],
+      ["kitsune", "心配なら、灯台にいてください。では、また。", "If you're worried, please stay at the lighthouse. Well then, see you."]
     ]
   }
 }

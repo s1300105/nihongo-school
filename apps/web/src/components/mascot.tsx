@@ -45,15 +45,16 @@ const noSubscribe = () => () => {};
 type Who =
   | { character?: "kappa" | "kappa-side"; action?: KappaAction; then?: KappaAction }
   | { character: YokaiId | GuestId; action?: YokaiAction; then?: YokaiAction };
-export type MascotProps = Who & { once?: boolean; size?: number; zoom?: number; className?: string };
+export type MascotProps = Who & { once?: boolean; repeat?: boolean; size?: number; zoom?: number; className?: string };
 
 /**
  * A character, animated: the kappa unless `character` says otherwise. `action` picks the move; with `once`, it
- * plays one loop and then does `then`. Purely decorative, so hidden from screen readers. `size` is the width;
+ * plays one loop and then does `then`; with `repeat`, it goes on and on, also a move that otherwise ends (where no clip
+ * can play, the still rocks instead). Purely decorative, so hidden from screen readers. `size` is the width;
  * the height follows the artboard, so characters of the same size stand on the same ground. `zoom` is how much
  * larger a parent may scale it up (the yokai on the map, close up in a talk), so the clip it plays stays sharp there.
  */
-export function Mascot({ character = "kappa", action = "idle", once = false, then = "idle", size = 96, zoom = 1, className = "" }: MascotProps) {
+export function Mascot({ character = "kappa", action = "idle", once = false, repeat = false, then = "idle", size = 96, zoom = 1, className = "" }: MascotProps) {
   const clipped = isClipped(character);
   // A guest whose clips have not come yet: only its still picture, nothing to animate.
   const standIn = isStandIn(character);
@@ -79,7 +80,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
     >
       {shown ? null : (
         // eslint-disable-next-line @next/next/no-img-element -- a small still, shown only while the animation loads
-        <img src={CHARACTERS[character].still} alt="" draggable={false} className="absolute inset-0 size-full object-contain object-bottom" />
+        <img src={CHARACTERS[character].still} alt="" draggable={false} className={`absolute inset-0 size-full origin-bottom object-contain object-bottom ${repeat && client && still ? "motion-safe:animate-waddle" : ""}`} />
       )}
       {client && !still ? (
         <div className={`absolute inset-0 ${shown ? "" : "opacity-0"}`}>
@@ -90,6 +91,7 @@ export function Mascot({ character = "kappa", action = "idle", once = false, the
               id={character}
               action={action}
               once={once}
+              repeat={repeat}
               then={then}
               drawnAt={size * zoom}
               onReady={() => setReady(character)}
@@ -136,6 +138,7 @@ function Kappa({
   id,
   action,
   once,
+  repeat,
   then,
   drawnAt,
   onReady,
@@ -144,6 +147,7 @@ function Kappa({
   id: ClippedId;
   action: KappaAction;
   once: boolean;
+  repeat: boolean;
   then: KappaAction;
   /** The largest CSS width it is drawn at. */
   drawnAt: number;
@@ -191,7 +195,7 @@ function Kappa({
 
   // The clips on screen: the one playing, and under it the one before until the new one has drawn.
   const [layers, setLayers] = useState<{ key: string; clip: KappaClip; loop: boolean }[]>([]);
-  const loop = last && LOOPING_CLIPS.has(clip) && !(once && move === action);
+  const loop = last && (LOOPING_CLIPS.has(clip) || (repeat && !reduced)) && !(once && move === action);
   if (layers.at(-1)?.key !== key) setLayers((l) => [...l.slice(-1), { key, clip, loop }]);
   const drawn = (k: string) => {
     setLayers((l) => (l.at(-1)?.key === k ? l.slice(-1) : l));

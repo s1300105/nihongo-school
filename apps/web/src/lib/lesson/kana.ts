@@ -126,7 +126,7 @@ export function typedIsRight(typed: string, answers: readonly string[]): boolean
 }
 
 /** How close two strings are (0–1), by edit distance. */
-function closeness(a: string, b: string) {
+export function closeness(a: string, b: string) {
   if (!a || !b) return 0;
   const d = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {

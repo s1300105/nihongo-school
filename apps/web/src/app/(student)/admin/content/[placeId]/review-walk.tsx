@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { FixView } from "@/components/play/homework";
 import { MarkView } from "@/components/play/notebook";
+import { RecallView } from "@/components/play/recall";
 import { ScriptProvider, Shown as ShownText, type ScriptGateData } from "@/components/play/script";
 import { stopSpeaking } from "@/components/play/sound";
 import {
@@ -217,7 +218,7 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
                 <p className="text-sm font-bold">答えて Check を押すと、生徒と同じ表示になります。</p>
               ) : null}
             </div>
-            {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? (
+            {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" && x.kind !== "recall" ? (
               <button type="button" onClick={check} disabled={!answer?.ready} className={`${btn.cover} sm:w-44`}>
                 Check
               </button>
@@ -270,6 +271,8 @@ function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, on
       return <MemoryView x={x} onDone={onDone} />;
     case "say":
       return <SayView x={x} onDone={onDone} onSkip={onSkip} />;
+    case "recall":
+      return <RecallView x={x} onDone={onDone} onSkip={onSkip} />;
     case "build":
       return <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} />;
   }

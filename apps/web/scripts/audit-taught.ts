@@ -97,6 +97,9 @@ function textsOf(x: Exercise): Seen[] {
     case "say":
       for (const i of x.items) add(i.text, `say (${x.unit})`);
       break;
+    case "recall":
+      for (const i of x.items) add(i.text, "say from English");
+      break;
     case "picture":
       add(x.prompt, "picture: word");
       break;

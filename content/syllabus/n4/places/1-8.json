@@ -119,7 +119,7 @@
       ["kitsune", "何時までに行きますか。", "By what time will you get there?"],
       ["you", "十二時までに行きます。", "Say you'll get there by 12:00.", ["十二時までです。"], ["十二時まで行きます。", "二時までに行きます。"]],
       ["kitsune", "今、十一時半です。急いでください。", "It's 11:30 now. Please hurry."],
-      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "おはようございます。"]],
+      ["you", "はい、急ぎます。", "Say yes, you'll hurry.", ["急ぎます。", "はい、急いで行きます。"], ["いいえ、急ぎません。", "はい、急ぎました。"]],
       ["kitsune", "では、また。", "Well then, see you."]
     ]
   }

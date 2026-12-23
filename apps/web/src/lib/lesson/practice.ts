@@ -6,12 +6,13 @@
  * its short sentences and the last its long ones, asked as wholes. Pure and seeded.
  */
 import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
-import { isGraded, rng, type Exercise } from "./build";
+import { isGraded, rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { pickWaiting } from "./mix";
 import { aimOfPractice, skillOf, type Aim, type Skill } from "./order";
 import type { PlaceData } from "./place";
 import { practised, readsSentence } from "./readable";
+import { recallRun } from "./recall";
 
 /** Questions on this place's words, and on words of earlier places, in one lesson. */
 export const OWN = 16;
@@ -198,8 +199,14 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
     exercises.push(x);
     kit.shown(x);
     items.push(...met);
-    tested.push(isGraded(x) && x.kind !== "say" ? tests : []);
+    tested.push(isGraded(x) && x.kind !== "say" && x.kind !== "recall" ? tests : []);
   };
+
+  // The lesson that speaks opens with words said from their English alone, before any sentence shows them.
+  if (skill === "say") {
+    const run = recallRun(shuffle(here.words, rand), [...words.values()].filter((w) => taught.has(w.code)));
+    if (run) add(run.x, run.codes, []);
+  }
 
   // Said aloud: the sentences of the last questions, a few in a row.
   const aloud = skill === "say" && asks.length > SAY_RUNS * SAY_EACH ? asks.splice(-SAY_RUNS * SAY_EACH) : [];

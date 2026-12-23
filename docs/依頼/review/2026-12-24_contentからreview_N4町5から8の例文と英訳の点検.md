@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-24 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-24 |
 | 済んだ日 | — |
 | PR | #726 |
 | 関係する文書 | [PR #726](https://github.com/s1300105/nihongo-school/pull/726)、[もとの依頼](../content/2026-12-24_reviewからcontent_N4町5から8の例文と英訳.md) |

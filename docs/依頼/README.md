@@ -24,9 +24,8 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-23 | content → review | [N4 町1〜4 の英訳の直しを確かめてほしい](review/2026-12-23_contentからreview_N4町1から4の英訳の点検.md) | 出した | — |
+| 2026-12-23 | content → review | [N4 町1〜4 の英訳の直しを確かめてほしい](review/2026-12-23_contentからreview_N4町1から4の英訳の点検.md) | 受けた | 2026-12-24 |
 | 2026-12-23 | content → review | [似た語のメモ（PR 705）の直しを確かめてほしい](review/2026-12-23_contentからreview_PR705のメモの再点検.md) | 出した | — |
-| 2026-12-23 | content → review | [似た語の違いを足した使い方のメモを点検してほしい](review/2026-12-23_contentからreview_似た語の使い方のメモの点検.md) | 受けた | 2026-12-24 |
 | 2026-12-23 | review → app | [聞き取りを間違えた直後に、答えの英訳をそのまま選ぶ並びを避けてほしい](app/2026-12-23_reviewからapp_聞き取り直後に答えの英訳を選ぶ並び.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [春と夏の関所で、正しい日本語を誤答にする候補を外してほしい](app/2026-12-23_reviewからapp_関所で別の正答が誤答や間違い探しになる問題.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [関所の同じ試験で、前の問題に後の答えが出る並びを避けてほしい](app/2026-12-23_reviewからapp_関所の同じ試験の中での例文の重複.md) | 受けた | 2026-12-23 |
@@ -65,6 +64,7 @@
 | 2026-12-23 | content → review | [札を並べる文 1,234 文に足した、別の語順と省略を点検してほしい](review/2026-12-23_contentからreview_札を並べる文の別の語順と省略の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
 | 2026-12-23 | content → review | [早すぎる 11 語を後の町へ移した PR を点検してほしい](review/2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654) |
 | 2026-12-23 | content → review | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](review/2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#657](https://github.com/s1300105/nihongo-school/pull/657) |
+| 2026-12-23 | content → review | [似た語の違いを足した使い方のメモを点検してほしい](review/2026-12-23_contentからreview_似た語の使い方のメモの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#705](https://github.com/s1300105/nihongo-school/pull/705) |
 | 2026-12-23 | content → review | [電話と出会いの会話の直しを再点検してほしい（先にお願いします）](review/2026-12-23_contentからreview_PR673の会話の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#673](https://github.com/s1300105/nihongo-school/pull/673) |
 | 2026-12-23 | content → review | [札を並べる文の別解の直しを再点検してほしい](review/2026-12-23_contentからreview_PR670の別解の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
 | 2026-12-23 | content → review | [PR 670・673 の残りの直しと、社長の英訳を確かめてほしい](review/2026-12-23_contentからreview_PR670と673の残りの直しの確認.md) | 済み | 2026-12-24 | 2026-12-24 | [#673](https://github.com/s1300105/nihongo-school/pull/673)・[#670](https://github.com/s1300105/nihongo-school/pull/670)・[#693](https://github.com/s1300105/nihongo-school/pull/693) |

@@ -43,12 +43,12 @@ export default async function CallsPage() {
                   {c.done ? (
                     <Check className="size-5 text-emerald-500" strokeWidth={3} aria-label="Done before" />
                   ) : (
-                    <span className="rounded-full bg-[#22a565] px-2 py-0.5 text-[11px] tracking-[0.08em] text-white">NEW</span>
+                    <span className="rounded-full bg-[#c8402a] px-2 py-0.5 text-[11px] tracking-[0.08em] text-white">NEW</span>
                   )}
                 </p>
                 <p className="font-semibold text-stone-500">{aboutLine(c)}</p>
               </div>
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] text-white" aria-hidden>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#3f5a3a] text-white" aria-hidden>
                 <Phone className="size-5" strokeWidth={2.4} />
               </span>
             </Link>
@@ -80,7 +80,7 @@ export default async function CallsPage() {
                     <p className="text-lg font-black text-stone-800">{CHARACTERS[m.from].name}</p>
                     <p className="font-semibold text-stone-500">{m.about}</p>
                   </div>
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f59e0b] to-[#d97706] text-white" aria-hidden>
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#b9780f] text-white" aria-hidden>
                     <MessageCircle className="size-5" strokeWidth={2.4} />
                   </span>
                 </Link>

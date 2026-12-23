@@ -369,7 +369,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
     const right = said.filter((s) => s.ok).length;
     return (
       // (keyed: without it React would reuse the bubble's element below, moved to over the yokai's head by the map)
-      <div key="result" className="absolute inset-0 z-30 overflow-y-auto bg-white">
+      <div key="result" className="absolute inset-0 washi z-30 overflow-y-auto">
         <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title="Talk complete!" exitHref="/home" onContinue={onDone} />
       </div>
     );
@@ -711,7 +711,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
                   ? "bg-emerald-500"
                   : listening
                     ? "animate-pulse bg-gradient-to-b from-[#fb6b85] to-[#e11d48] shadow-[0_0_0_10px_rgba(251,113,133,0.2)]"
-                    : "bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] shadow-[0_10px_24px_-8px_rgba(27,154,91,0.8)] hover:-translate-y-0.5"
+                    : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
               }`}
             >
               {done ? <Check className="size-9" strokeWidth={3} aria-hidden /> : <Mic className="size-9" aria-hidden />}

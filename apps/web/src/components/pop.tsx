@@ -59,7 +59,10 @@ export function Pop({
     if (!open || !el) return;
     const r = el.getBoundingClientRect();
     const by = Math.min(0, document.documentElement.clientWidth - 16 - r.right) || Math.max(0, 16 - r.left);
-    if (by) el.style.marginLeft = `${by}px`;
+    if (!by) return;
+    // (a panel held by its right edge moves with the margin on that side)
+    el.style.marginLeft = `${by}px`;
+    el.style.marginRight = `${-by}px`;
   }, [open]);
 
   const place = side === "center" ? "left-1/2 -translate-x-1/2" : side === "start" ? "left-0" : "right-0";

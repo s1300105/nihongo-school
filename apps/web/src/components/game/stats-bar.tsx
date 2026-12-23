@@ -77,7 +77,7 @@ export function StatsBar({ g, week }: { g: Game; week: { day: string; xp: number
         buttonClass="rounded-xl"
         trigger={
           <span className={`${chip} text-amber-600`}>
-            <Ring value={g.today_xp} max={g.daily_goal} size={30} stroke={4}>
+            <Ring value={g.today_xp} max={g.daily_goal} size={30}>
               <Zap className="size-3.5" fill="currentColor" aria-hidden />
             </Ring>
             {boost ? <span className="rounded-md bg-xp px-1 text-xs text-amber-950">2×</span> : null}
@@ -86,7 +86,7 @@ export function StatsBar({ g, week }: { g: Game; week: { day: string; xp: number
       >
         <div className="game rounded-3xl border-2 border-stone-200 bg-white p-5 shadow-[var(--shadow-lift)]">
           <div className="flex items-center gap-4">
-            <Ring value={g.today_xp} max={g.daily_goal} size={64} stroke={7}>
+            <Ring value={g.today_xp} max={g.daily_goal} size={64}>
               <Zap className="size-6 text-xp" fill="currentColor" aria-hidden />
             </Ring>
             <div>

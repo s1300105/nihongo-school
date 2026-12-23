@@ -22,7 +22,7 @@ export default async function QuizPick() {
       <p className="font-bold text-stone-500">Ten questions, four choices each. The first three quizzes a day earn XP.</p>
       <Link
         href={metOk ? "/quiz?source=met" : "/home"}
-        className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-[#2bbf76] to-[#168049] p-5 text-white shadow-[0_14px_30px_-14px_rgba(22,128,73,0.8)] transition hover:-translate-y-0.5"
+        className="group flex items-center gap-4 rounded-3xl bg-[#3f5a3a] p-5 text-white shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5"
       >
         <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/20">
           <BookOpenCheck className="size-7" aria-hidden />

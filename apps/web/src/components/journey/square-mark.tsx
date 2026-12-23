@@ -1,10 +1,7 @@
 import { Check, Lock, MoreHorizontal, Play } from "lucide-react";
-import { brushStroke } from "./brush";
+import { BrushRing } from "./brush-ring";
 import type { Stop } from "@/lib/journey";
 import type { SetColor } from "./squares";
-
-/** How far the brush goes round when every lesson is done (degrees): a circle of one stroke never quite closes. */
-const FULL = 342;
 
 export type SquareState = Stop["state"];
 
@@ -16,9 +13,6 @@ export type SquareState = Stop["state"];
  */
 export function SquareMark({ state, color, done, of, label }: { state: SquareState; color: SetColor; done: number; of: number; label?: string }) {
   const waiting = state === "locked" || state === "soon";
-  // (the square to play has a touch of ink before its first lesson)
-  const sweep = state === "done" ? FULL : waiting ? 0 : Math.max(10, of ? (FULL * done) / of : 0);
-  const brush = sweep ? brushStroke(sweep) : null;
   const Icon = state === "done" ? Check : state === "locked" ? Lock : state === "soon" ? MoreHorizontal : Play;
   const ink = waiting ? color.faint : color.main;
   return (
@@ -27,12 +21,7 @@ export function SquareMark({ state, color, done, of, label }: { state: SquareSta
       {/* The fibres of the paper. */}
       <path d="M8 15q8-3 13 1M27 9q5 4 12 3M10 33q7 4 13 0M29 38q6-4 11-2" stroke="#d9c59a" strokeOpacity="0.5" strokeWidth="0.7" fill="none" />
       {state === "done" ? null : <circle cx="24" cy="24" r="17.8" fill="none" stroke={waiting ? color.mid : "#e6dac0"} strokeWidth={waiting ? 1.8 : 2.6} />}
-      {brush ? (
-        <>
-          <path d={brush.ink} fill={color.main} />
-          {brush.dry ? <path d={brush.dry} fill="none" stroke="#fffaf0" strokeWidth="0.7" strokeLinecap="round" /> : null}
-        </>
-      ) : null}
+      {waiting ? null : <BrushRing ratio={state === "done" ? 1 : of ? done / of : 0} color={color.main} />}
       {label ? (
         <>
           <Play x={17.5} y={11.5} width={14} height={14} color={color.main} strokeWidth={3} fill={color.main} />

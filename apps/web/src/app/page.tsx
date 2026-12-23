@@ -12,7 +12,7 @@ const FEATURES = [
 
 export default function Landing() {
   return (
-    <div className="game min-h-screen bg-white">
+    <div className="game washi min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="jp flex size-9 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">日</span>
@@ -44,7 +44,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="border-t-2 border-stone-100 bg-stone-50 py-20">
+        <section className="border-t-2 border-stone-200 py-20">
           <div className="mx-auto max-w-6xl px-6">
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURES.map(({ icon: Icon, color, title, text }) => (

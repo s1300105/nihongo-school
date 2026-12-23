@@ -139,7 +139,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
 
       <aside className="hidden space-y-4 lg:block">
         <Tile className="flex items-center gap-4">
-          <Ring value={g.today_xp} max={g.daily_goal} size={64} stroke={7}>
+          <Ring value={g.today_xp} max={g.daily_goal} size={64}>
             <Zap className="size-6 text-xp" fill="currentColor" aria-hidden />
           </Ring>
           <div className="min-w-0">

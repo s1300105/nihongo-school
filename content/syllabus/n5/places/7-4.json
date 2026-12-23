@@ -122,7 +122,7 @@
       ["tanuki", "いいえ、飲みませんでした。部屋に薬があります。今から部屋まで走ります！", "No, I didn't. There's medicine in my room. I'll run to my room now!"],
       ["you", "走らないでください。危ないですよ。", "Ask him not to run. Say it's dangerous.", ["走らないでください。危ないです。", "たぬきさん、走らないでください。危ないですよ。"], ["走ってください。危ないですよ。", "歩かないでください。危ないですよ。"]],
       ["tanuki", "はい、わかりました。ゆっくり歩きます。", "OK, I understand. I'll walk slowly."],
-      ["you", "薬を飲んでから、少し休んでください。", "Ask him to take the medicine and then rest a little.", ["薬を飲んでから少し休んでください。", "薬を飲んでから、休んでください。"], ["薬を飲んでから、働いてください。", "薬を飲まないでください。"]],
+      ["you", "薬を飲んでから、少し休んでください。", "Ask him to take the medicine and then rest a little.", ["薬を飲んでから少し休んでください。"], ["薬を飲んでから、働いてください。", "薬を飲まないでください。"]],
       ["tanuki", "はい、ありがとうございます！さようなら！", "OK, thank you! Goodbye!"]
     ]
   }

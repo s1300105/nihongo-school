@@ -76,15 +76,15 @@
   ],
   "call": {
     "from": "kitsune",
-    "about": "Kitsune calls for a chat.",
+    "about": "Kitsune calls to ask how old Tanuki and Kappa are.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kitsune", "もしもし。きつねです。", "Hello, this is Kitsune."],
       ["you", "こんにちは、先生。", "Say hello to your teacher.", ["こんにちは、きつねさん。", "もしもし、こんにちは。", "こんにちは。"], ["しつれいします。", "ごめんなさい。"]],
-      ["kitsune", "友達も留学生ですか。", "Is your friend an exchange student too?"],
-      ["you", "はい、友達も留学生です。", "Say yes, your friend is an exchange student too.", ["はい、そうです。", "ええ、そうです。", "ええ、友達も留学生です。", "はい、留学生です。", "ええ、留学生です。"], ["いいえ、先生です。", "はい、友達は日本人です。"]],
-      ["kitsune", "そうですか。友達も日本語の学生ですか。", "I see. Is your friend a student of Japanese too?"],
-      ["you", "はい、日本語の学生です。", "Say yes, your friend is a student of Japanese.", ["はい、友達も日本語の学生です。", "ええ、日本語の学生です。", "ええ、友達も日本語の学生です。", "はい、そうです。", "ええ、そうです。"], ["はい、英語の学生です。", "いいえ、日本語の先生です。"]],
+      ["kitsune", "たぬきさんは十歳ですか。", "Is Tanuki ten?"],
+      ["you", "いいえ、九歳です。", "Say no, Tanuki is nine.", ["いいえ、たぬきさんは九歳です。", "九歳です。", "いいえ、十歳じゃないです。九歳です。"], ["はい、十歳です。", "いいえ、八歳です。"]],
+      ["kitsune", "そうですか。かっぱさんも九歳ですか。", "I see. Is Kappa nine too?"],
+      ["you", "いいえ、かっぱさんは十歳です。", "Say no, Kappa is ten.", ["いいえ、十歳です。", "かっぱさんは十歳です。", "十歳です。"], ["はい、かっぱさんも九歳です。", "いいえ、かっぱさんは七歳です。"]],
       ["kitsune", "そうですか。どうもありがとうございます。", "I see. Thank you very much."],
       ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。", "どういたしまして、先生。"], ["ごめんなさい。", "ようこそ。"]],
       ["kitsune", "はい。しつれいします。", "OK. Goodbye. (the polite way to end a call)"]

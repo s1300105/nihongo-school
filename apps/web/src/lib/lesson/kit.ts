@@ -7,7 +7,7 @@ import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/conte
 import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
-import { couldSay, goesWith, sameSort } from "./sense";
+import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { plain } from "./tiles";
 
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
@@ -251,16 +251,18 @@ export function makeKit(ctx: KitContext) {
     if (kind === "Stem" && !/^(ま[すせしょ]|た[いくか]|なが)/.test(after)) return [];
     // (before する, only nouns seen with it: 答します is no word, and 訳します is another one, 訳す)
     const suru = w.pos === "noun" ? SURU.exec(after)?.[1] : undefined;
-    const forms = pool
+    // (when only words of the same sort can stand in, the others are left out first: their forms need no working out)
+    const near = sameKindOnly ? pool.filter((k) => !!w.category && k.category === w.category && sameSort(w.label, k.label)) : pool;
+    const forms = near
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
       .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
-    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
     // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です. A category can hold different sorts:
     // 丸い石 and 丸い森)
-    if (sameKindOnly) return shuffle(sameKind.filter((x) => sameSort(w.label, x.k.label)), rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
+    if (sameKindOnly) return shuffle(forms, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
+    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);
@@ -307,11 +309,13 @@ export function makeKit(ctx: KitContext) {
     const after = c.s.ja.slice(c.at + c.mark.length);
     // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
     if ((before + after).includes(c.mark)) return [];
+    // (りんごは果物です: パンは果物です is known to be wrong before it is heard)
+    const onlyWritten = w.pos === "verb" || w.pos?.endsWith("adjective") || commonKnowledge(c.mark, before, after);
     // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
     // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
     // sentences with the word.
     return standIns(w, c, 30, knownNow(), true)
-      .filter((x) => (w.pos === "verb" || w.pos?.endsWith("adjective") ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
+      .filter((x) => (onlyWritten ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
       .map((x) => before + x.f + after)
       .slice(0, 3);
   };

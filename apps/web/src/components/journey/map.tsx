@@ -12,8 +12,7 @@ import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import type { Introduction as Introduced } from "@/lib/friends";
-import { GATES, TOWNS, type BuiltRank, type Stop, stopName, townOfMap } from "@/lib/journey";
-import { AIM_NAMES, aimOf } from "@/lib/lesson/order";
+import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
@@ -376,9 +375,11 @@ export function JourneyMap({
     setSelected(selected + 1);
     goTo.current(selected + 1);
   }, [ready, stops, selected, arrive, meet]);
-  const nameOf = (i: number) => {
-    const name = stops?.[i]?.name ?? region?.places[i]?.name ?? "";
-    return stops?.[i] ? stopName(stops[i], name) : name;
+  const nameOf = (i: number) => stops?.[i]?.name ?? region?.places[i]?.name ?? "";
+  // (only said, to tell the squares of a set apart; on the screen a number would be taken for the lessons on a square)
+  const squareOf = (i: number) => {
+    const part = stops?.[i]?.part;
+    return part ? `, square ${part.n} of ${part.of}` : "";
   };
   const progressOf = (i: number) => {
     const ls = stops?.[i]?.lessons;
@@ -487,7 +488,7 @@ export function JourneyMap({
               onClick={() => choose(i)}
               onFocus={(e) => setKeyed(e.currentTarget.matches(":focus-visible") ? i : -1)}
               onBlur={() => setKeyed(-1)}
-              aria-label={`${nameOf(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
+              aria-label={`${nameOf(i)}${squareOf(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
               className={`absolute top-0 left-0 flex ${(stops?.[i]?.part?.n ?? 1) > 1 ? "size-8" : "size-9"} items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
                 state === "locked" ? "cursor-default" : ""
@@ -917,7 +918,6 @@ function NextTownCard({
 function StartCard({ stop }: { stop: Stop }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
-  const set = setColor(stop);
   const verb = !x ? "Start" : x.replay ? "Practice" : x.parts ? "Continue" : "Start";
   return (
     <Link
@@ -928,13 +928,7 @@ function StartCard({ stop }: { stop: Stop }) {
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
         <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
-        <span className="mt-1.5 flex items-center gap-2">
-          {stop.part ? (
-            <span className="shrink-0 rounded-full px-1.5 text-xs font-black" style={set ? { background: set.soft, color: set.main } : undefined}>
-              {stop.part.n}/{stop.part.of} {AIM_NAMES[aimOf(stop.part.n, stop.part.of)]}
-            </span>
-          ) : null}
-          <span className="flex min-w-0 flex-1 gap-1" aria-hidden>
+        <span className="mt-1.5 flex gap-1" aria-hidden>
           {stop.lessons.map((l, k) => (
             <span
               key={k}
@@ -944,7 +938,6 @@ function StartCard({ stop }: { stop: Stop }) {
               }`}
             />
           ))}
-        </span>
         </span>
       </div>
       <span className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-8px_rgba(27,154,91,0.85)]">

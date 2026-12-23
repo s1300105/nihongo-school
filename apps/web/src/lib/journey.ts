@@ -144,9 +144,6 @@ export function reachedTown(places: PlaceProgress[]): number {
   return done.length ? Math.max(...done.map((p) => p.town)) : 1;
 }
 
-/** A square's name: its place's, with which part of it this is ("Market gate 2/3"). */
-export const stopName = (stop: Pick<Stop, "name" | "part">, name = stop.name ?? "") => (stop.part ? `${name} ${stop.part.n}/${stop.part.of}` : name);
-
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, and practice where
  * there is some, played in order. A place with practice is a set of squares one after the other, with a few of its

@@ -22,7 +22,6 @@ const SKILL_NAMES: Record<Skill, string> = { read: "Read", listen: "Listen", fil
 
 /** What a square of a set is for: meeting the words, getting used to them, using them. */
 export type Aim = "learn" | "practice" | "use";
-export const AIM_NAMES: Record<Aim, string> = { learn: "Learn", practice: "Practice", use: "Use" };
 /** The lessons that use the words ask for more than the same skill did on the square before. */
 const USE_NAMES: Partial<Record<Skill, string>> = { read: "Longer reading", listen: "Longer listening" };
 

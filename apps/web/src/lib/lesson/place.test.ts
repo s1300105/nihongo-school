@@ -451,16 +451,20 @@ describe("Kappa's Pond", () => {
     const letters = pond.flatMap((p, i) => (p.content.kana ?? []).filter((k) => !k.rule).map((k) => ({ ...k, own: `${i}-${k.lesson}` })));
     const seen = new Map<string, number>();
     const back = new Set<string>();
+    const asked = new Set<string>();
     pond.forEach((place, i) => {
       for (const lesson of [1, 2, 3] as const) {
         const { exercises, items, tested } = buildPlaceLesson({ place, earlier: pond.slice(0, i), before: new Set(), seen: new Map(seen), lesson, firstTime: true, seed: i * 3 + lesson });
         for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
         const matched = exercises.flatMap((e) => (e.kind === "match" ? e.pairs.map((x) => x.ja) : []));
         for (const k of letters) if (k.own !== `${i}-${lesson}` && (tested.some((t) => t.includes(k.code)) || matched.includes(k.label))) back.add(k.label);
+        for (const k of letters) if (k.own !== `${i}-${lesson}` && tested.some((t) => t.includes(k.code))) asked.add(k.label);
         expect(exercises.length).toBeLessThanOrEqual(52);
       }
     });
     expect(letters.filter((k) => !back.has(k.label)).length).toBeLessThanOrEqual(2); // (of 92; the last ones taught have few lessons left)
+    // (and not only in a match, which asks nothing of one letter: heard, or in a word to read)
+    expect(letters.filter((k) => !asked.has(k.label)).length).toBeLessThanOrEqual(6);
   });
 });
 

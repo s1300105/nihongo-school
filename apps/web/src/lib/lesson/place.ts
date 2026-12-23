@@ -252,7 +252,28 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     };
     // (the least met first; most katakana are in few words yet, and came back in no other lesson; review-43)
     const back = letters.filter((k) => !freshKana.includes(k)).sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5));
-    const reviewKana = back.slice(0, lesson === 3 ? 6 : full ? 0 : 2);
+    const heard = lesson === 3 ? 6 : full ? 0 : 2;
+    const matches = lesson === 3 ? 2 : 1;
+    const coming = back.slice(0, heard + matches * 5);
+    // The words to read at the end, written only in kana known now (and the examples of the rules just learned). They
+    // too ask their letters: half of them are chosen for the letters coming back, each for ones the others do not have.
+    const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
+      canRead(r.kana, known),
+    );
+    const lettersIn = (r: { kana: string }) => letters.filter((k) => r.kana.includes(k.label));
+    const toRead = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand);
+    const reads = lesson === 3 ? 5 : full ? 2 : 4;
+    const readHere = new Set<(typeof letters)[number]>();
+    const pick: typeof toRead = [];
+    while (pick.length < reads && pick.length < toRead.length) {
+      const left = toRead.filter((r) => !pick.includes(r));
+      const brings = (r: { kana: string }) => lettersIn(r).filter((k) => coming.includes(k) && !readHere.has(k)).length;
+      const next = pick.length < reads / 2 ? left.reduce((a, b) => (brings(b) > brings(a) ? b : a)) : left[0];
+      pick.push(next);
+      for (const k of lettersIn(next)) readHere.add(k);
+    }
+    // Of those that come back here, the ones no word asks are heard, as a match asks nothing of a letter alone.
+    const reviewKana = [...coming.filter((k) => !readHere.has(k)), ...coming.filter((k) => readHere.has(k))].slice(0, heard);
     for (const k of reviewKana) {
       show(hearKana(k), k.code);
     }
@@ -266,8 +287,8 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     };
     // Five more come back in one match (two in the place's last lesson, a short one): a single screen, so in the
     // longest lessons too.
-    let rest = back.slice(reviewKana.length);
-    for (let n = lesson === 3 ? 2 : 1; n > 0; n--) {
+    let rest = back.filter((k) => !reviewKana.includes(k));
+    for (let n = matches; n > 0; n--) {
       const matched = oneEach(rest).slice(0, 5);
       if (matched.length < 5) break;
       matchKana(matched);
@@ -291,18 +312,13 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       matchKana(own);
     }
     if (newLetters.length < 2) matchKana(shuffle(letters, rand));
-    // Read words written only in kana known now (and the examples of the rules just learned).
-    const readable = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? []), ...freshKana.flatMap((k) => k.examples ?? [])].filter((r) =>
-      canRead(r.kana, known),
-    );
-    const pick = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand).slice(0, lesson === 3 ? 5 : full ? 2 : 4);
     // Wrong options: the romaji of any reading word of the town so far (only romaji is shown, so nothing unread).
     const romajiPool = [...earlier.flatMap((p) => p.content.read ?? []), ...(here.read ?? [])].map((x) => x.romaji);
     for (const r of pick) {
       const o = options(r.romaji, [...readable.map((x) => x.romaji), ...romajiPool]);
       if (o.options.length < 3) continue;
       // (it tests the letters it is written with)
-      const letterCodes = letters.filter((k) => r.kana.includes(k.label)).map((k) => k.code);
+      const letterCodes = lettersIn(r).map((k) => k.code);
       add({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` }, letterCodes);
     }
   }

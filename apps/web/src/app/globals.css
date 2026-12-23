@@ -37,6 +37,7 @@
   --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-draw: draw 0.55s ease-out both;
   --animate-scribble: scribble 0.3s ease-in-out infinite alternate;
+  --animate-waddle: waddle 0.9s ease-in-out infinite;
   --animate-wiggle: wiggle 1.2s ease-in-out infinite;
 }
 
@@ -47,6 +48,7 @@
 @keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 /* A pen stroke drawn from start to end (on a path with pathLength="1"). */
 @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes waddle { 0%, 100% { transform: rotate(-5deg); } 25%, 75% { transform: translateY(-5%); } 50% { transform: rotate(5deg); } }
 @keyframes wiggle { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
 @keyframes scribble { from { transform: translate(-2px, 1px) rotate(-18deg); } to { transform: translate(2px, -1px) rotate(-8deg); } }
 

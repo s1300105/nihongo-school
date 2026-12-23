@@ -228,6 +228,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
     return true;
   };
+  /** Whether the last question showed this sentence's English (under a gap to fill). */
+  const justTold = (s: BuiltSentence): boolean => {
+    const last = out.at(-1);
+    return last?.kind === "fill" && last.en === s.en;
+  };
   /** The same, and the item it is about counts as met once more, if it is really shown. */
   const show = (x: Exercise, code: string, codes: string[] = [code]): boolean => {
     if (!add(x, codes)) return false;
@@ -397,18 +402,27 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
           readsSentence(x, knownNow),
       )
       .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
-    const s = many && w.tier === "know" ? undefined : readable[0];
+    // (the word before it, asked again; or one further back, when all there is for that one is the sentence just read)
+    const askBefore = () => {
+      if (i === 0 || full || (many && i % 2 === 0)) return;
+      for (const before of fresh.slice(0, i).reverse())
+        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
+    };
+    // (a gap shows its sentence's English: not that sentence next, whose meaning was just read. Another one; with no
+    // other, the word before it is asked in between; and when that cannot be, the sentence is left for later on)
+    let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x)) ?? readable[0]);
+    const between = !!s && justTold(s);
+    if (between) {
+      askBefore();
+      if (justTold(s!)) s = undefined;
+    }
     if (s) {
       inContext.push(s);
       const o = options(s.en, pool.map((p) => p.s.en));
       if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s, knownNow)))
         meet(codesOf(s, knownNow));
     }
-    if (i > 0 && !full && (!many || i % 2 === 1)) {
-      // (the word before it; or one further back, when all there is for that one is the sentence just read)
-      for (const before of fresh.slice(0, i).reverse())
-        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
-    }
+    if (!between) askBefore();
   });
   kit.only(null);
 

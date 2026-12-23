@@ -148,6 +148,25 @@ describe("buildPlaceLesson", () => {
     });
   });
 
+  it("never asks the meaning just read under a gap (review-47)", () => {
+    // (each place of the market town after the ones before it: 七つ全部ください。 at the last was asked so)
+    let gaps = 0;
+    market.forEach((place, i) => {
+      const codes = new Set([...before, ...market.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      for (const lesson of [1, 2, 3] as const)
+        for (let seed = 1; seed <= 5; seed++) {
+          const { exercises } = buildPlaceLesson(input(lesson, { place, earlier: market.slice(0, i), before: codes, seed }));
+          exercises.forEach((x, j) => {
+            const last = exercises[j - 1];
+            if (last?.kind !== "fill") return;
+            gaps++;
+            if (x.kind === "choice" && !x.optionsJa) expect(x.options[x.answer]).not.toBe(last.en);
+          });
+        }
+    });
+    expect(gaps).toBeGreaterThan(20);
+  });
+
   it("fills gaps with one right answer: never a particle that could stand in for it", () => {
     const fills = [1, 2, 3, 4, 5, 6].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "fill");
     expect(fills.length).toBeGreaterThan(0);

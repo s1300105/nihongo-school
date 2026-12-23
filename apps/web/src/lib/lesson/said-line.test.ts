@@ -143,6 +143,52 @@ describe("numbers recognized as digits (docs/依頼/app/2026-12-21_reviewからa
   });
 });
 
+describe("things counted, dates and numbers read out (review of #724)", () => {
+  const line = (answers: string[], wrong: string[]) => (heard: string) => saidLine([heard], answers, wrong);
+  // n5 2-9, 5-8, 6-9, 1-6 as they are built, with their readings
+  const fruit = line(
+    ["りんごを六つ、みかんを八つおねがいします。", "りんごを六つ、みかんを八つください。", "りんごをむっつみかんをやっつおねがいします", "りんごをむっつみかんをやっつください"],
+    ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。", "りんごをやっつみかんをむっつおねがいします", "りんごをろっぽんみかんをはっぽんおねがいします"],
+  );
+  const sweets = line(
+    ["黄色を一つと白を一つください。", "黄色を一つと、白を一つください。", "白を一つと黄色を一つください。", "黄色いお菓子を一つと白いお菓子を一つください。", "黄色を一つと白を一つおねがいします。", "きいろをひとつとしろをひとつください", "しろをひとつときいろをひとつください"],
+    ["黄色を二つください。", "黄色を一つと白を二つください。", "きいろをふたつください", "きいろをひとつとしろをふたつください"],
+  );
+  const party = line(
+    ["七月七日ですね。行きます。", "七月七日ですか。はい、行きます。", "七日ですね。行きます。", "しちがつなのかですねいきます", "しちがつなのかですかはいいきます", "なのかですねいきます"],
+    ["七月七日ですね。帰ります。", "七月八日ですね。行きます。", "しちがつなのかですねかえります", "しちがつようかですねいきます"],
+  );
+
+  it("passes the things in another order, with either ending", () => {
+    for (const end of ["ください。", "おねがいします。"]) {
+      for (const h of ["みかんを八つ、りんごを六つ", "みかんをやっつ、りんごをむっつ", "みかんを8つりんごを6つ"]) expect(fruit(h + end), h + end).toBe(true);
+      for (const h of ["みかんを六つ、りんごを八つ", "みかんをむっつ、りんごをやっつ", "みかんを6つりんごを8つ"]) expect(fruit(h + end), h + end).toBe(false);
+    }
+  });
+
+  it("does not take one thing said twice for two things", () => {
+    for (const h of ["黄色を一つと黄色を一つください。", "白を一つと白を一つください。", "黄色を1つと黄色を1つください", "きいろをひとつときいろをひとつください", "しろをひとつとしろをひとつください"]) expect(sweets(h), h).toBe(false);
+    for (const h of ["白を一つと黄色を一つおねがいします。", "黄色を1つと白を1つください", "しろをひとつときいろをひとつおねがいします"]) expect(sweets(h), h).toBe(true);
+  });
+
+  it("does not take the month for the day", () => {
+    for (const h of ["七月ですね。行きます。", "七月七月ですね。行きます。", "7月ですね行きます", "しちがつですね。いきます。", "しちがつしちがつですねいきます"]) expect(party(h), h).toBe(false);
+    for (const h of ["七日ですね。行きます。", "7月7日ですね行きます", "7日ですね。行きます。", "なのかですね、いきます"]) expect(party(h), h).toBe(true);
+  });
+
+  it("does not pass a number with a digit too many", () => {
+    const five = line(["五、九、二ですか。", "ごきゅうにですか"], ["五、九、四ですか。"]);
+    const zero = line(["七、ゼロ、四ですか。", "ななゼロよんですか"], ["七、ゼロ、八ですか。"]);
+    const three = line(["三、一、六ですね。", "さんいちろくですね"], ["三、一、八ですね。"]);
+    for (const h of ["5922ですか", "5592ですか", "五九二二ですか", "ごきゅうににですか"]) expect(five(h), h).toBe(false);
+    for (const h of ["7044ですか", "ななゼロよんよんですか"]) expect(zero(h), h).toBe(false);
+    for (const h of ["3316ですね", "さんさんいちろくですね"]) expect(three(h), h).toBe(false);
+    for (const h of ["592ですか", "5 9 2ですか", "592、592ですか", "ごきゅうにですか"]) expect(five(h), h).toBe(true);
+    for (const h of ["704ですか", "ななゼロよんですか"]) expect(zero(h), h).toBe(true);
+    expect(three("316ですね")).toBe(true);
+  });
+});
+
 // Every N5 call and meeting, built as the database stores it: each answer passes and each wrong answer does not.
 const lines: { where: string; line: You }[] = [];
 const n4Lines: { where: string; line: You }[] = [];

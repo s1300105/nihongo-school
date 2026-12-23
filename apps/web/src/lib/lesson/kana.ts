@@ -179,6 +179,9 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   const best = (h: string, xs: string[]) => Math.max(0, ...xs.map((x) => closeness(h, x)));
   const isOff = (i: number) => {
     const d = saidD[i];
+    // the same things with the same numbers, said in another order: as close as the answer in its own order is
+    const again = off.some((x) => said[i].includes(x)) || offD.includes(d) ? null : reordered(d, rightD, counters);
+    if (again) return best(again, offD) > best(again, rightD);
     return said[i].some((h) => off.includes(h) || best(h, off) > best(h, right)) || offD.includes(d) || best(d, offD) > best(d, rightD);
   };
   if (said.some((g) => g.some((h) => right.includes(h))) || saidD.some((d) => rightD.includes(d))) return true;
@@ -251,13 +254,18 @@ function countsRead(s: string, counter: string): Counted[] {
   for (const [word, n] of COUNT_WORDS[counter] ?? []) each(word, (at) => found.push({ from: at, to: at + word.length, numbers: [n] }));
   return found.sort((a, b) => a.from - b.from);
 }
-/** Whether each thing heard counted has the number that the answer gives it, in any order (りんごを六つ、みかんを八つ). */
+/** Each count of a line with the thing it counts: the words since the count before, without と and its particle. */
+const thingsCounted = (s: string, counter: string) => {
+  const all = countsRead(s, counter);
+  return all.map((c, k) => ({ ...c, thing: s.slice(Math.max(k ? all[k - 1].to : 0, c.from - 8), c.from).replace(/^と(?=.)|(?<=.)[をはがも]$/g, "") }));
+};
+/** Whether each thing heard counted has the number that the answer gives it, in any order (りんごを六つ、みかんを八つ), and
+ * one thing is not said over for another (黄色を一つと黄色を一つ for 黄色を一つと白を一つ). */
 function countsMatch(heard: string, answer: string, counter: string): boolean {
-  const [said, right] = [heard, answer].map((s) => {
-    const all = countsRead(s, counter);
-    return all.map((c, k) => ({ numbers: c.numbers, thing: s.slice(Math.max(k ? all[k - 1].to : 0, c.from - 8), c.from) }));
-  });
+  const [said, right] = [heard, answer].map((s) => thingsCounted(s, counter));
   if (right.length < 2 || said.length < 2) return true;
+  const kinds = (all: { thing: string }[]) => new Set(all.map((c) => c.thing)).size;
+  if (said.length >= right.length && kinds(said) < kinds(right)) return false;
   return said.every((h, k) => {
     const close = right.map((r) => closeness(h.thing, r.thing));
     const best = Math.max(...close);
@@ -265,10 +273,40 @@ function countsMatch(heard: string, answer: string, counter: string): boolean {
     return h.numbers.some((n) => same.numbers.includes(n));
   });
 }
+/** A line by sound with the things it counts put in the order that one of the answers has them, or null: when they are
+ * not the answer's things with its numbers, one for one, or are in its order already. */
+function reordered(heard: string, answers: string[], counters: string[]): string | null {
+  for (const counter of counters) {
+    const said = thingsCounted(heard, counter);
+    if (said.length < 2) continue;
+    for (const answer of answers) {
+      const right = thingsCounted(answer, counter);
+      if (right.length !== said.length) continue;
+      const order = right.map((r) => {
+        const close = said.map((h) => closeness(h.thing, r.thing));
+        const k = close.indexOf(Math.max(...close));
+        return close[k] >= 0.5 && said[k].numbers.some((n) => r.numbers.includes(n)) ? k : -1;
+      });
+      if (order.includes(-1) || new Set(order).size < order.length || order.every((k, i) => k === i)) continue;
+      // each thing with its count goes where another was; what is between them stays
+      const spans = said.map((c) => ({ from: heard.lastIndexOf(c.thing, c.from), to: c.to }));
+      let out = "";
+      let at = 0;
+      spans.forEach((span, i) => {
+        out += heard.slice(at, span.from) + heard.slice(spans[order[i]].from, spans[order[i]].to);
+        at = span.to;
+      });
+      return out + heard.slice(at);
+    }
+  }
+  return null;
+}
 /** Whether one of the numbers is said: counted so, with the counter misheard (9あ), or a sound of it mistaken (きゅさい). */
 function saysCount(s: string, counter: string, numbers: number[]): boolean {
   if (countsRead(s, counter).some((said) => said.numbers.some((n) => numbers.includes(n)))) return true;
-  if ((s.match(/\d+|[一二三四五六七八九十百千万]+/g) ?? []).some((d) => numbers.includes(numberSaid(d)))) return true;
+  // (七月 does not say 七日: a number with a counter of its own, read otherwise, counts something else)
+  const other = (c: string) => c in COUNTER_READ && c !== counter && !(counter === "つ" && c === "個") && !COUNTER_READ[c].some((r) => COUNTER_READ[counter].includes(r));
+  if ([...s.matchAll(/\d+|[一二三四五六七八九十百千万]+/g)].some((d) => numbers.includes(numberSaid(d[0])) && !other(s[d.index + d[0].length] ?? ""))) return true;
   const words = (COUNT_WORDS[counter] ?? []).filter(([, n]) => numbers.includes(n)).map(([w]) => w);
   return [...words, ...numbers.flatMap((n) => COUNTER_READ[counter].map((c) => numberReading(n) + c))].some((w) => heardIn(s, w));
 }
@@ -292,10 +330,21 @@ const phoneOf = (s: string) => {
   return digitsIn(bySound(run)).join("");
 };
 const digitsIn = (s: string) => (s.match(DIGIT_SAID) ?? []).map((d) => DIGIT_OF[d] ?? (/\d/.test(d) ? d : String(KANJI_DIGIT[d])));
-/** Whether the digits heard are the number's, in its order; one of them may have been lost. */
+/** Whether the digits heard are the number's, in its order and no more (592 is not in 5922); one of them may have been
+ * lost, and the number may be said twice. */
 function saysPhone(heard: string, phone: string): boolean {
   const said = digitsIn(heard);
-  if (said.join("").includes(phone)) return true;
+  if (said.join("") === phone) return true;
+  for (const run of heard.matchAll(new RegExp(`(?:${DIGIT_SAID.source})+`, "g"))) {
+    const after = heard.slice(run.index + run[0].length);
+    let digits: string[] = run[0].match(DIGIT_SAID) ?? [];
+    // に, よ… next to the number are words of the line, unless です follows (592にかけます, but ご、きゅう、に、にですか)
+    const word = (d: string) => /^[にごよしく]$/.test(d);
+    while (digits.length > phone.length && word(digits[0])) digits = digits.slice(1);
+    while (digits.length > phone.length && word(digits[digits.length - 1]) && after && !after.startsWith("です")) digits = digits.slice(0, -1);
+    const number = digitsIn(digits.join("")).join("");
+    if (number && !number.replaceAll(phone, "")) return true;
+  }
   let at = 0;
   for (const d of phone) if (said[at] === d) at++;
   return said.length === phone.length - 1 && at === said.length;

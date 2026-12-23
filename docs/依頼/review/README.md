@@ -12,7 +12,6 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-23 | content | [似た語のメモ（PR 705）の直しを確かめてほしい](2026-12-23_contentからreview_PR705のメモの再点検.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | app | [発話の採点と関所の直し（#689）を、もう一度点検してほしい](2026-12-24_appからreview_発話の採点と関所の直しの再点検.md) | 受けた | 2026-12-24 |
 
 ## 済み・取り下げ
@@ -25,6 +24,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-23 | content | [早すぎる 11 語を後の町へ移した PR を点検してほしい](2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654) |
 | 2026-12-23 | content | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#657](https://github.com/s1300105/nihongo-school/pull/657) |
 | 2026-12-23 | content | [似た語の違いを足した使い方のメモを点検してほしい](2026-12-23_contentからreview_似た語の使い方のメモの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#705](https://github.com/s1300105/nihongo-school/pull/705) |
+| 2026-12-23 | content | [似た語のメモ（PR 705）の直しを確かめてほしい](2026-12-23_contentからreview_PR705のメモの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#705](https://github.com/s1300105/nihongo-school/pull/705) |
 | 2026-12-23 | content | [電話と出会いの会話の直しを再点検してほしい（先にお願いします）](2026-12-23_contentからreview_PR673の会話の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#673](https://github.com/s1300105/nihongo-school/pull/673) |
 | 2026-12-23 | content | [札を並べる文の別解の直しを再点検してほしい](2026-12-23_contentからreview_PR670の別解の再点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
 | 2026-12-23 | content | [PR 670・673 の残りの直しと、社長の英訳を確かめてほしい](2026-12-23_contentからreview_PR670と673の残りの直しの確認.md) | 済み | 2026-12-24 | 2026-12-24 | [#673](https://github.com/s1300105/nihongo-school/pull/673)・[#670](https://github.com/s1300105/nihongo-school/pull/670)・[#693](https://github.com/s1300105/nihongo-school/pull/693) |

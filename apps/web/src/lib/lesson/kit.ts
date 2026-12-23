@@ -251,16 +251,18 @@ export function makeKit(ctx: KitContext) {
     if (kind === "Stem" && !/^(ま[すせしょ]|た[いくか]|なが)/.test(after)) return [];
     // (before する, only nouns seen with it: 答します is no word, and 訳します is another one, 訳す)
     const suru = w.pos === "noun" ? SURU.exec(after)?.[1] : undefined;
-    const forms = pool
+    // (when only words of the same sort can stand in, the others are left out first: their forms need no working out)
+    const near = sameKindOnly ? pool.filter((k) => !!w.category && k.category === w.category && sameSort(w.label, k.label)) : pool;
+    const forms = near
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
       .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
-    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
     // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です. A category can hold different sorts:
     // 丸い石 and 丸い森)
-    if (sameKindOnly) return shuffle(sameKind.filter((x) => sameSort(w.label, x.k.label)), rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
+    if (sameKindOnly) return shuffle(forms, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
+    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
     return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);

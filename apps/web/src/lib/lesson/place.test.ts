@@ -63,7 +63,7 @@ describe("buildPlaceLesson", () => {
       const { exercises, tested } = buildPlaceLesson(input(lesson, { earlier: market.filter((m) => m.seq < built.seq) }));
       expect(tested).toHaveLength(exercises.length);
       exercises.forEach((e, i) => {
-        if (["intro", "tip", "story", "kana", "match", "memory", "say"].includes(e.kind)) expect(tested[i]).toEqual([]);
+        if (["intro", "tip", "story", "kana", "match", "memory", "say", "recall"].includes(e.kind)) expect(tested[i]).toEqual([]);
         else expect(tested[i].length).toBeGreaterThan(0);
       });
     }

@@ -16,6 +16,7 @@ import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
 import { aimOfPractice, practiceOf } from "./order";
 import { pickWaiting } from "./mix";
+import { recallRun } from "./recall";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -86,6 +87,9 @@ export const SPEAKER: Record<string, string> = {
 
 /** Sentences that bring back words and grammar of earlier places, in each lesson. */
 const BRING_BACK = 4;
+
+/** Words of this place among those said from their English (the rest are of places before). */
+const RECALL_OWN = 4;
 
 /** The most words of places already played, never met, that one lesson introduces. */
 const CATCH_UP = 4;
@@ -225,7 +229,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     if (kit.copied(x)) return false;
     out.push(x);
     kit.shown(x);
-    tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
+    tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" && x.kind !== "recall" ? [...new Set(codes)] : []);
     return true;
   };
   /** Whether the last question showed this sentence's English (under a gap to fill). */
@@ -483,6 +487,14 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     else if (turn === 5) add(fillOf(s, "word") ?? spotOf(s) ?? build(s, false), codesOf(s));
     else add(build(s, false), codesOf(s));
   });
+  // Words said from their English alone, from the place's second lesson on: its own that need meeting most, then one or
+  // two of the places before.
+  if (lesson > 1 && !full) {
+    const byNeed = (ws: BuiltWord[]) => ws.filter((w) => taught.has(w.code)).sort((a, b) => share(b.code) - share(a.code));
+    const mine = byNeed(here.words);
+    const run = recallRun([...mine.slice(0, RECALL_OWN), ...byNeed(reviewable.filter((w) => seqOf(w.code) < place.seq)), ...mine.slice(RECALL_OWN)], known);
+    if (run && add(run.x)) meet(run.codes);
+  }
   // Say four sentences aloud in a row: the new words' sentences, then the ones just practised.
   const toSay = [...new Set([...inContext, ...chosen])].slice(0, 4);
   if (toSay.length >= 2) add({ kind: "say", unit: "sentence", items: toSay.map((x) => ({ text: x.ja, en: x.en, answers: [x.ja, ...x.accepted] })) });

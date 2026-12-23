@@ -16,6 +16,7 @@ import { createNature } from "./nature";
 import { KAPPA_W, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
+import { setStart } from "./squares";
 import { bakeAhead, dressMaterial } from "./surfaces";
 import { createWorld } from "./world";
 
@@ -37,8 +38,6 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
-/** A walk shorter than this stays on the map (metres; the places of a town are further apart). */
-const STEPS_AWAY = 5.5;
 /** A frame that took longer than this is followed by a rest, on the map (seconds). */
 const REST_OVER = 0.2;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
@@ -574,7 +573,9 @@ export function startScene({
   let target = u;
   let speed = WALK_SPEED;
   let phase: Phase = { kind: "map" };
-  let trip = { from: u, to: u, place: 0 };
+  // Which square that is; and the journey: the stretch of road it shows (`from`, `to`), and the square it ends at (`end`).
+  let standing = arrive ? 0 : Math.min(at, region.places.length - 1);
+  let trip = { from: u, to: u, place: 0, end: u };
   // With reduced motion the camera does not travel: a meeting on the road opens with the two of you standing
   // there, and after it you are at the place.
   let still = false;
@@ -609,6 +610,8 @@ export function startScene({
     if (stopsRef.current) window.localStorage.setItem(atKey, String(i));
     pan.set(0, 0, 0);
     if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
+    const [left, next] = [setStart(stopsRef.current, standing), setStart(stopsRef.current, i)];
+    standing = i;
     still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still && meetState !== "waiting") {
       // no walk along the road and none on the map: a fade, and the kappa is there
@@ -618,20 +621,22 @@ export function startScene({
       phase = { kind: "back", t: 0 };
       return;
     }
-    // The next square of a set is a few steps away: the kappa walks there on the map (unless a yokai waits on the road).
-    if (Math.abs(to - u) * length < STEPS_AWAY && meetState !== "waiting") {
+    // Within a set the kappa walks there on the map (unless a yokai waits on the road). To another set it is a journey,
+    // however near (the user, 2026-12-23).
+    if (left === next && meetState !== "waiting") {
       target = to;
       speed = ARRIVE_SPEED;
       setWalking(true);
       return;
     }
-    trip = { from: u, to, place: i };
+    // (it shows the road from the one place to the other: from a set's last square the next set is only a few steps on)
+    trip = left === next ? { from: u, to, place: i, end: to } : { from: region.places[left].t, to: region.places[next].t, place: i, end: to };
     phase = { kind: "to-journey", t: 0 };
     // the tiles along the way, loaded while the screen fades (it stays white until they are in)
     routeReady = false;
     const along: THREE.Vector3[] = [];
-    const steps = Math.max(2, Math.ceil((Math.abs(to - u) * length) / 8));
-    for (let k = 0; k <= steps; k++) along.push(road.getPointAt(u + ((to - u) * k) / steps));
+    const steps = Math.max(2, Math.ceil((Math.abs(trip.to - trip.from) * length) / 8));
+    for (let k = 0; k <= steps; k++) along.push(road.getPointAt(trip.from + ((trip.to - trip.from) * k) / steps));
     const go = () => (routeReady = true); // (if some fail to load, the journey goes on without them)
     world.want(along, 40).then(go, go);
   };
@@ -668,8 +673,8 @@ export function startScene({
     setJourney(false);
     setTitle(null);
     // Back on the map, the kappa walks from where it was to the place.
-    u = still ? trip.to : trip.from;
-    target = trip.to;
+    if (still) u = trip.end;
+    target = trip.end;
     speed = ARRIVE_SPEED;
     if (!still) setWalking(true);
     focus.copy(road.getPointAt(u));

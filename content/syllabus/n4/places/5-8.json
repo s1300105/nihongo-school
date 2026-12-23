@@ -1,6 +1,6 @@
 {
   "words": {
-    "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "I make a habit of taking a walk in the morning."],
     "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at 7:00."],
     "たまに": ["once in a while", "たまに町に行きます。", "I go to town once in a while."],
     "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about 30 minutes."],
@@ -17,7 +17,7 @@
     }
   },
   "sentences": [
-    ["朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    ["朝の散歩は私の習慣です。", "I make a habit of taking a walk in the morning."],
     ["島の習慣を習いました。", "I learned the island's customs."],
     ["いい習慣ですね。", "That's a good habit."],
     ["たいてい七時に起きます。", "I usually get up at 7:00."],
@@ -69,7 +69,7 @@
     ["ningyo", "私も毎日歩くようにするよ。", "I'll make a point of walking every day too."],
     ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many mandarin oranges and put on a little weight."],
     ["you", "じゃ、かっぱさんも毎日歩くようにしましょう。", "Then you should make a point of walking every day too, Kappa."],
-    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many mandarin oranges too."],
+    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll also try not to eat too many mandarin oranges."],
     ["ningyo", "島の人はたいてい毎日歩くから、普通は太らないよ。", "Island people usually walk every day, so they don't normally put on weight."],
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
@@ -99,7 +99,7 @@
     {"title": "Too many mandarin oranges", "lines": [
       ["私はみかんを食べすぎて、少し太りました。", "I ate too many mandarin oranges and put on a little weight."],
       ["これから毎日歩く[ようになります]。", "ようにします", "ようにしります", "From now on I'll make a point of walking every day.", "For something you try to do, use 〜ようにします."],
-      ["みかんも食べすぎないようにします。", "I'll try not to eat too many mandarin oranges too."]
+      ["みかんも食べすぎないようにします。", "I'll also try not to eat too many mandarin oranges."]
     ]}
   ],
   "meet": {

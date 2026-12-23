@@ -17,7 +17,7 @@
   "sentences": [
     ["春は花見に行きます。", "In spring we go cherry-blossom viewing."],
     ["花見のお弁当を作りました。", "I made a lunch for cherry-blossom viewing."],
-    ["城の前で花見をします。", "We do cherry-blossom viewing in front of the castle.", ["花見を城の前でします。"]],
+    ["城の前で花見をします。", "We go cherry-blossom viewing in front of the castle.", ["花見を城の前でします。"]],
     ["お祭りの番組を見ました。", "I watched a program about the festival."],
     ["鬼さんの太鼓が番組に出ます。", "Oni's drumming will be on the program.", ["番組に鬼さんの太鼓が出ます。"]],
     ["好きな番組は何ですか。", "What's your favorite program?"],
@@ -64,7 +64,7 @@
     ["you", "鬼さんの太鼓は、町の番組に出ますね。", "Your drumming will be on the town's program, Oni."],
     ["oni", "うん。お祭りの写真も、美術館の展覧会に出るんだ。", "Yeah. The festival photos will be in an exhibition at the art museum too."],
     ["kappa", "鬼さん、すごい！ほかに趣味はある？", "Oni, amazing! Any other hobbies?"],
-    ["oni", "柔道もするよ。春は城の前で花見をするから、また来てね。", "I do judo too. In spring we do cherry-blossom viewing in front of the castle, so come again."],
+    ["oni", "柔道もするよ。春は城の前で花見をするから、また来てね。", "I do judo too. In spring we go cherry-blossom viewing in front of the castle, so come again."],
     ["you", "はい、ぜひ来ます。", "Yes, we'll definitely come."]
   ],
   "questions": [
@@ -92,7 +92,7 @@
     ]},
     {"title": "Spring", "lines": [
       ["鬼さんは柔道もします。", "Oni does judo too."],
-      ["春は城の前で[展覧会]をします。", "花見", "花見な", "In spring they do cherry-blossom viewing in front of the castle.", "Oni said they view the cherry blossoms: 花見."],
+      ["春は城の前で[展覧会]をします。", "花見", "花見な", "In spring they go cherry-blossom viewing in front of the castle.", "Oni said they view the cherry blossoms: 花見."],
       ["ぜひ、また来たいです。", "I'd really like to come again."]
     ]}
   ],
@@ -105,7 +105,7 @@
       ["you", "もしもし。鬼さん、ありがとうございました。", "Say hello, and thank Oni.", ["もしもし。ありがとうございました。"], ["もしもし。鬼さん、ごめんなさい。", "もしもし。鬼さん、おやすみなさい。"]],
       ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
       ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
-      ["oni", "寂しいな。春に花見をするから、ぜひ来てね。", "I'll miss you. We have cherry-blossom viewing in spring, so please come."],
+      ["oni", "寂しいな。春に花見をするから、ぜひ来てね。", "I'll miss you. We go cherry-blossom viewing in spring, so please come."],
       ["you", "はい、春にまた来ます。しつれいします。", "Say yes, you'll come again in spring, then say goodbye.", ["春にまた来ます。しつれいします。", "はい、また春に来ます。しつれいします。"], ["はい、冬にまた来ます。しつれいします。", "はい、春にまた来ました。しつれいします。"]],
       ["oni", "待っているよ。おやすみなさい。", "I'll be waiting. Good night."]
     ]

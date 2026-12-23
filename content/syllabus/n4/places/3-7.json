@@ -39,7 +39,7 @@
     ["この木は百年生きています。", "This tree has lived for 100 years."],
     ["この人は昔の人で、もう亡くなりました。", "This person is from long ago and has passed away."],
     ["その犬は去年亡くなりました。", "That dog passed away last year.", ["去年、その犬は亡くなりました。"]],
-    ["祖父は十年前に亡くなりました。", "My grandfather passed away ten years ago.", ["十年前に祖父は亡くなりました。"]],
+    ["祖父は十年前に亡くなりました。", "My grandfather passed away 10 years ago.", ["十年前に祖父は亡くなりました。"]],
     ["家族の写真を写しました。", "I took a photo of the family."],
     ["友達のノートを写します。", "I copy my friend's notes."],
     ["庭の花を写しましょう。", "Let's take a photo of the flowers in the garden."],

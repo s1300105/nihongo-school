@@ -35,7 +35,7 @@
     ["店で米を買いました。", "I bought rice at the shop.", ["米を店で買いました。"]],
     ["米は重いです。", "Rice is heavy."],
     ["この米は町の店から来ました。", "This rice came from a shop in town."],
-    ["米でご飯を作ります。", "You make cooked rice from rice.", ["ご飯を米で作ります。"]],
+    ["米でご飯を作ります。", "We cook raw rice to make the rice we eat.", ["ご飯を米で作ります。"]],
     ["味噌は日本の料理に使います。", "Miso is used in Japanese cooking."],
     ["米と味噌を送りました。", "We sent rice and miso.", ["味噌と米を送りました。"]],
     ["この味噌はおいしいです。", "This miso is delicious."],

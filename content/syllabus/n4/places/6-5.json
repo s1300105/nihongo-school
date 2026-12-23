@@ -17,7 +17,7 @@
   },
   "sentences": [
     ["お祭りを楽しみました。", "We enjoyed the festival."],
-    ["みんなで踊りを楽しみましょう。", "Let's all enjoy the dance."],
+    ["みんなで踊りを楽しみましょう。", "Let's all enjoy the dance.", ["踊りをみんなで楽しみましょう。"]],
     ["島の生活を楽しんでいます。", "I'm enjoying island life."],
     ["明日の試合が楽しみです。", "I'm looking forward to tomorrow's contest."],
     ["お祭りは一年の楽しみです。", "The festival is the treat of the year."],
@@ -36,7 +36,7 @@
     ["ピアノを習っています。", "I'm learning the piano."],
     ["鬼さんはピアノも弾けます。", "Oni can play the piano too."],
     ["夏のコンサートに行きました。", "I went to a summer concert."],
-    ["お祭りの後で、コンサートがあります。", "There's a concert after the festival."],
+    ["お祭りの後で、コンサートがあります。", "There's a concert after the festival.", ["コンサートがお祭りの後であります。"]],
     ["かっぱさんは踊りたがっています。", "Kappa is eager to dance."],
     ["子どもがおもちゃをほしがっています。", "The child wants the toy."],
     ["鬼さんは恥ずかしがりました。", "Oni acted shy."],
@@ -51,12 +51,12 @@
     ["悲しい話を聞きました。", "I heard a sad story."],
     ["子どもの教育に興味があります。", "I'm interested in children's education."],
     ["姉はピアノが上手です。", "My sister is good at the piano."],
-    ["学校の講堂でコンサートがあります。", "There's a concert in the school auditorium."],
+    ["学校の講堂でコンサートがあります。", "There's a concert in the school auditorium.", ["コンサートが学校の講堂であります。"]],
     ["私の趣味は写真です。", "My hobby is photography."],
-    ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during play time."],
+    ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during play time.", ["先生は子どもを遊びの時間に叱りません。"]],
     ["悲しい歌を聞いて、泣きました。", "I cried listening to a sad song."],
     ["競争は楽しみです。", "I'm looking forward to the contest."],
-    ["遊びの時間に、絵に色を塗りました。", "During play time, I colored in a picture."]
+    ["遊びの時間に、絵に色を塗りました。", "During play time, I colored in a picture.", ["遊びの時間に、色を絵に塗りました。"]]
   ],
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],

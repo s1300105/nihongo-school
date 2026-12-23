@@ -24,7 +24,7 @@
     ["新しいお茶はいつ作りましたか。", "When did you make the new green tea?"],
     ["どうして毎朝五時に起きますか。", "Why do you get up at 5:00 every morning?"],
     ["どうして昨日、来ませんでしたか。", "Why didn't you come yesterday?"],
-    ["かっぱさん、どうして毎晩電話をかけますか。", "Kappa, why do you call every night?"],
+    ["かっぱさん、どうして毎晩電話をかけますか。", "Kappa, why do you call every night?", ["かっぱさん、どうして電話を毎晩かけますか。"]],
     ["どうして新しいカメラが欲しいですか。", "Why do you want a new camera?"],
     ["どうして郵便局に行きましたか。", "Why did you go to the post office?"],
     ["どうしてですか。", "Why?", ["なぜですか。"]],
@@ -42,11 +42,11 @@
     ["新しいお茶はいかがですか。", "Would you like some of the new green tea?"],
     ["お菓子もいかがですか。", "Would you like some sweets too?"],
     ["コーヒーはいかがですか。", "Would you like some coffee?"],
-    ["あそこに誰かがいます。", "Someone is over there."],
+    ["あそこに誰かがいます。", "Someone is over there.", ["誰かがあそこにいます。"]],
     ["誰かに会いましたか。", "Did you meet anyone?"],
     ["誰かが電話をかけました。", "Someone made a phone call."],
     ["誰かが私のカメラを使いました。", "Someone used my camera."],
-    ["朝、誰かが店の前に箱を置きました。", "In the morning someone put a box in front of the shop."]
+    ["朝、誰かが店の前に箱を置きました。", "In the morning someone put a box in front of the shop.", ["朝、誰かが箱を店の前に置きました。", "朝、店の前に誰かが箱を置きました。", "誰かが朝店の前に箱を置きました。", "誰かが朝、箱を店の前に置きました。", "誰かが店の前に朝、箱を置きました。", "誰かが店の前に箱を朝置きました。", "誰かが箱を朝店の前に置きました。", "誰かが箱を店の前に朝置きました。", "店の前に朝誰かが箱を置きました。", "店の前に誰かが朝、箱を置きました。", "店の前に誰かが箱を朝置きました。"]]
   ],
   "dialogue": [
     ["kitsune", "これは新しいお茶です。", "This is the new green tea."],

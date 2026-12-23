@@ -21,7 +21,7 @@
     ["英語ですか。", "Is it English?"],
     ["はい、英語です。", "Yes, it's English."],
     ["先生は誰ですか。", "Who is the teacher?"],
-    ["あなたは日本語の先生ですか。", "Are you a Japanese language teacher?"],
+    ["あなたは日本語の先生ですか。", "Are you a Japanese language teacher?", ["日本語の先生ですか。"]],
     ["いいえ、英語の先生です。", "No, I'm an English teacher."],
     ["きつねさんは何語の先生ですか。", "What language does Kitsune teach?"],
     ["きつねさんは日本語の先生です。", "Kitsune is a Japanese language teacher."],

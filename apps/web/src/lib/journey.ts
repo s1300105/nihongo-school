@@ -117,7 +117,7 @@ export type StopLesson = {
 };
 export type Stop = {
   name?: string; // the place's name when it is not the map's (a syllabus place's scene)
-  part?: { n: number; of: number }; // which of its place's squares this is, for a place that takes a few
+  part?: { n: number; of: number; set: number }; // which of its place's squares this is, for a place that takes a few, and the set's number in the town (from 1)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
   next: string | null;
@@ -199,7 +199,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
                   : "open";
         const ready = lessons.filter((x) => x.href);
         const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-        return { name: p.name, ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length } } : {}), state, lessons, next };
+        return { name: p.name, ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, set: p.number } } : {}), state, lessons, next };
       });
     });
 }

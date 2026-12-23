@@ -40,11 +40,11 @@
     ["冷房で部屋を涼しくします。", "I cool the room with the air conditioning.", ["部屋を冷房で涼しくします。"]],
     ["音を小さくしてください。", "Please turn the sound down."],
     ["門を赤くしました。", "We made the gate red."],
-    ["はっきりした色に塗りました。", "We painted it a clear color."],
+    ["はっきりした色に塗りました。", "We painted it a bold color."],
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
     ["島とみかんには長い歴史があります。", "The island and its mandarin oranges have a long history.", ["みかんと島には長い歴史があります。"]],
     ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this harbor long ago was Ningyo's friend.", ["この港に昔、家を建てた人は人魚さんの友達でした。", "昔、家をこの港に建てた人は人魚さんの友達でした。"]],
-    ["夕方の港ははっきり見えません。", "The harbor isn't clear to see in the evening."],
+    ["夕方の港ははっきり見えません。", "It's hard to see the harbor clearly in the evening."],
     ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
     ["祖父は戦争の話をしました。", "My grandfather talked about the war."],
     ["この高校は長い歴史があります。", "This high school has a long history."],
@@ -62,7 +62,7 @@
     ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
     ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it the color of mandarin oranges."],
     ["ningyo", "かっぱさん、その色は少し変だよ。", "Kappa, that color's a little strange."],
-    ["you", "でも、はっきりした色ですから、海から見えますよ。", "But it's a clear color, so you can see it from the sea."],
+    ["you", "でも、はっきりした色ですから、海から見えますよ。", "But it's a bold color, so you can see it from the sea."],
     ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
   ],
   "questions": [

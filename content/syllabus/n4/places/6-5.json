@@ -29,7 +29,7 @@
     ["悲しい歌ですね。", "It's a sad song."],
     ["お祭りが終わって、少し悲しいです。", "The festival's over and I'm a little sad."],
     ["私の趣味は踊りです。", "My hobby is dancing."],
-    ["鬼さんの趣味は太鼓です。", "Oni's hobby is the drum."],
+    ["鬼さんの趣味は太鼓です。", "Oni's hobby is playing the drum."],
     ["妻の趣味は料理です。", "My wife's hobby is cooking."],
     ["日本の文化に興味があります。", "I'm interested in Japanese culture."],
     ["かっぱさんは踊りに興味があります。", "Kappa is interested in dancing."],
@@ -61,7 +61,7 @@
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],
     ["oni", "かっぱさんは踊りたがっているね。一緒に踊ろうか。", "Kappa's itching to dance. Shall we dance together?"],
-    ["you", "鬼さんの趣味は太鼓ですか。", "Is your hobby the drum, Oni?"],
+    ["you", "鬼さんの趣味は太鼓ですか。", "Is your hobby playing the drum, Oni?"],
     ["oni", "うん。でも、ピアノにも興味があるんだ。", "Yeah. But I'm also interested in the piano."],
     ["you", "明日の試合が楽しみですね。", "I'm looking forward to tomorrow's contest."],
     ["oni", "うん。みんな僕の太鼓を聞きたがっているから、一生懸命打つよ。", "Yeah. Everyone wants to hear my drumming, so I'll play as hard as I can."]
@@ -90,7 +90,7 @@
       ["鬼さんと一緒に踊りました。", "I danced with Oni."]
     ]},
     {"title": "Oni's hobby", "lines": [
-      ["鬼さんの趣味は太鼓です。", "Oni's hobby is the drum."],
+      ["鬼さんの趣味は太鼓です。", "Oni's hobby is playing the drum."],
       ["でも、ピアノにも[趣味]があります。", "興味", "興味な", "But Oni is also interested in the piano.", "Being interested is 興味がある; 趣味 is a hobby."],
       ["明日の試合が楽しみです。", "I'm looking forward to tomorrow's contest."]
     ]}

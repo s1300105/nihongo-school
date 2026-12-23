@@ -173,6 +173,28 @@ describe("buildPlaceLesson", () => {
     expect(heard).toBeGreaterThan(10);
   });
 
+  it("never asks the meaning of a new word's card right after the card (review-50)", () => {
+    // (with no other sentence to read yet: the word before is asked in between, or the word alone)
+    let cards = 0;
+    market.forEach((place, i) => {
+      const codes = new Set([...before, ...market.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      // (each sentence with one word new to it only: nothing else to read right after a card)
+      const words = place.content.words;
+      const bare = { ...place, content: { ...place.content, sentences: place.content.sentences.filter((x) => x.words.filter((c) => words.some((w) => w.code === c)).length > 1) } };
+      for (const p of [place, bare])
+        for (const lesson of [1, 2] as const) {
+          const { exercises } = buildPlaceLesson(input(lesson, { place: p, earlier: [], before: codes, seed: 1 }));
+          exercises.forEach((x, j) => {
+            const card = exercises[j - 1];
+            if (card?.kind !== "intro" || !card.phrase.exampleJa || card.phrase.exampleJa === card.phrase.expression) return;
+            cards++;
+            if (x.kind === "choice") expect(x.prompt).not.toBe(card.phrase.exampleJa);
+          });
+        }
+    });
+    expect(cards).toBeGreaterThan(20);
+  });
+
   it("fills gaps with one right answer: never a particle that could stand in for it", () => {
     const fills = [1, 2, 3, 4, 5, 6].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "fill");
     expect(fills.length).toBeGreaterThan(0);

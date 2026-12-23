@@ -292,12 +292,16 @@ export function makeKit(ctx: KitContext) {
       .slice(0, n);
   };
 
+  /** What the word means, asked without a sentence. */
+  const meaningAlone = (w: BuiltWord): Exercise => {
+    const o = options(w.meaning, knownNow().map((k) => k.meaning));
+    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
+  };
   /** What the sentence means (the word highlighted in it). */
   const meaningOf = (w: BuiltWord): Exercise => {
     const c = inSentence(w);
     if (!c) {
-      const o = options(w.meaning, knownNow().map((k) => k.meaning));
-      return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
+      return meaningAlone(w);
     }
     // (wrong meanings: other readable sentences', and when there are few, known words' example sentences')
     const pool = ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.en);
@@ -607,6 +611,7 @@ export function makeKit(ctx: KitContext) {
   return {
     options,
     only,
+    meaningAlone,
     focus,
     shown,
     copied: (x: Exercise) => x.kind === "fill" && x.say === recent.at(-1), // a gap in the sentence just on the screen, whole

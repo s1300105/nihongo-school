@@ -409,7 +409,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
         if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
     };
     // (a gap shows its sentence's English: not that sentence next, whose meaning was just read. Another one; with no
-    // other, the word before it is asked in between; and when that cannot be, the sentence is left for later on)
+    // other, the word before it is asked in between; and when that cannot be, the sentence is left out here)
     let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x)) ?? readable[0]);
     const between = !!s && justTold(s);
     if (between) {

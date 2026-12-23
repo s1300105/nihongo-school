@@ -102,7 +102,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["oni", "もしもし、鬼だよ。今日はありがとう。", "Hello, it's Oni. Thanks for today."],
-      ["you", "もしもし。鬼さん、ありがとうございました。", "Say hello, and thank Oni.", ["鬼さん、ありがとうございました。"], ["もしもし。鬼さん、ごめんなさい。", "もしもし。鬼さん、おやすみなさい。"]],
+      ["you", "もしもし。鬼さん、ありがとうございました。", "Say hello, and thank Oni.", ["もしもし。ありがとうございました。"], ["もしもし。鬼さん、ごめんなさい。", "もしもし。鬼さん、おやすみなさい。"]],
       ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
       ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
       ["oni", "寂しいな。春に花見をするから、ぜひ来てね。", "I'll miss you. We have cherry-blossom viewing in spring, so please come."],

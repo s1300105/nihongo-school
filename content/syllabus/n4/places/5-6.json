@@ -5,7 +5,7 @@
     "高校": ["high school", "高校は町にあります。", "The high school is in town."],
     "高校生": ["high school student", "姉は高校生です。", "My older sister is a high school student."],
     "大学生": ["university student", "大学生になりたいです。", "I want to become a university student."],
-    "先輩": ["senior (at school or work)", "先輩に聞きました。", "I asked my senior."],
+    "先輩": ["senior (at school or work)", "先輩に聞きました。", "I asked an older student."],
     "字": ["written character; handwriting", "字がきれいですね。", "Your handwriting is nice."],
     "漫画": ["manga; comic", "漫画を読みます。", "I read manga."],
     "校長": ["principal (of a school)", "校長先生はやさしいです。", "The principal is kind."],
@@ -21,7 +21,7 @@
   },
   "sentences": [
     ["島に小学校があります。", "There's an elementary school on the island.", ["小学校が島にあります。"]],
-    ["小学校の子どもは十人です。", "There are ten children at the elementary school."],
+    ["小学校の子どもは十人です。", "There are 10 children at the elementary school."],
     ["小学校で泳ぎ方を教えます。", "I'll teach swimming at the elementary school.", ["泳ぎ方を小学校で教えます。"]],
     ["兄は中学校に行っています。", "My older brother goes to junior high."],
     ["中学校は島の向こうです。", "The junior high is across from the island."],
@@ -33,11 +33,11 @@
     ["高校生は船で町に行きます。", "High school students go to town by boat.", ["高校生は町に船で行きます。"]],
     ["大学生になりたいです。", "I want to become a university student."],
     ["兄は大学生です。", "My older brother is a university student."],
-    ["大学生の先輩と話しました。", "I talked with a senior who is a university student."],
+    ["大学生の先輩と話しました。", "I talked with an older student who is at university."],
     ["私は高校生です。", "I'm a high school student.", ["高校生です。"]],
-    ["先輩に聞きました。", "I asked my senior."],
-    ["先輩は泳ぎ方が上手です。", "My senior swims well."],
-    ["先輩と一緒に帰ります。", "I go home with my senior.", ["一緒に先輩と帰ります。"]],
+    ["先輩に聞きました。", "I asked an older student."],
+    ["先輩は泳ぎ方が上手です。", "The older student swims well."],
+    ["先輩と一緒に帰ります。", "I go home with an older student.", ["一緒に先輩と帰ります。"]],
     ["字がきれいですね。", "Your handwriting is nice."],
     ["この字は何ですか。", "What is this character?"],
     ["大きい字で書いてください。", "Please write in big letters."],
@@ -88,7 +88,7 @@
     ["人魚さんは島の道を[歩けるになりました]。", "歩けるようになりました", "歩けるようなりました", "Ningyo can walk on the island roads now.", "For a change over time, use 〜ようになりました."],
     ["人魚さんは字が[読むようになりました]。", "読めるようになりました", "読むれるようになりました", "Ningyo can read characters now.", "For “can”, use the potential form: 読める + ようになりました."],
     ["姉は[高校]です。", "高校生", "高校の", "My older sister is a high school student.", "A person who goes to high school is a 高校生; 高校 is the school."],
-    ["先輩[が]聞きました。", "に", "を", "I asked my senior.", "The person you ask takes に."]
+    ["先輩[が]聞きました。", "に", "を", "I asked an older student.", "The person you ask takes に."]
   ],
   "translate": [
     ["There's an elementary school on the island.", "島に[中学校]があります。", "小学校", "小学校な", "The teacher wrote “elementary school”, so it is 小学校; 中学校 is junior high."],

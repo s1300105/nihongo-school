@@ -1924,7 +1924,7 @@
   "examples": [
    [
     "太鼓を教えていただけませんか。",
-    "Could you please teach me the drum?",
+    "Could you please teach me how to play the drum?",
     ""
    ],
    [
@@ -2138,8 +2138,8 @@
     ""
    ],
    [
-    "かっぱさんは魚しか食べません。",
-    "Kappa eats nothing but fish.",
+    "かっぱさんは昼ご飯に魚しか食べませんでした。",
+    "Kappa had only fish for lunch.",
     ""
    ]
   ],
@@ -2168,7 +2168,7 @@
    ],
    [
     "かっぱさんはお菓子に千円も払いました。",
-    "Kappa paid a whole thousand yen for sweets.",
+    "Kappa paid a whole 1,000 yen for sweets.",
     ""
    ],
    [

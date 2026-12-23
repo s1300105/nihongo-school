@@ -9,8 +9,8 @@
   },
   "grammar": {
     "G159": {
-      "explain": "Number + も: “as many as, as much as”. It shows the number feels large: 百人も来ました “as many as a hundred people came”. 三十分も待ちました “I waited a whole thirty minutes”.",
-      "examples": [["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole thousand yen for sweets."], ["店の前で三十分も待ちました。", "We waited a whole 30 minutes in front of the stall."]]
+      "explain": "Number + も: “as many as, as much as”. It shows the number feels large: 百人も来ました “as many as 100 people came”. 三十分も待ちました “I waited a whole 30 minutes”.",
+      "examples": [["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole 1,000 yen for sweets."], ["店の前で三十分も待ちました。", "We waited a whole 30 minutes in front of the stall."]]
     }
   },
   "sentences": [
@@ -31,7 +31,7 @@
     ["みんなでお祝いしましょう。", "Let's all celebrate."],
     ["会議に出席しました。", "I attended the meeting."],
     ["お祝いの会に出席します。", "I'll attend the celebration."],
-    ["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole thousand yen for sweets.", ["かっぱさんは千円もお菓子に払いました。"]],
+    ["かっぱさんはお菓子に千円も払いました。", "Kappa paid a whole 1,000 yen for sweets.", ["かっぱさんは千円もお菓子に払いました。"]],
     ["店の前で三十分も待ちました。", "We waited a whole 30 minutes in front of the stall.", ["三十分も店の前で待ちました。"]],
     ["鬼さんは一時間も太鼓を打ちました。", "Oni played the drum for a whole hour."],
     ["お祝いに百人も来ました。", "As many as 100 people came to the celebration.", ["百人もお祝いに来ました。"]],
@@ -56,16 +56,16 @@
     ["kappa", "よかったね！もちろん勝つと思っていたよ。", "Great! Of course I thought you'd win."],
     ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thank you. There's a celebration tonight. I'm inviting you two. Please come."],
     ["you", "ありがとうございます。もちろん出席します。", "Thank you. Of course we'll attend."],
-    ["kappa", "お祝いの前に、店でお菓子に千円も払ったよ。", "Before the celebration, I spent a whole thousand yen on sweets at the stalls."],
+    ["kappa", "お祝いの前に、店でお菓子に千円も払ったよ。", "Before the celebration, I spent a whole 1,000 yen on sweets at the stalls."],
     ["oni", "千円も？かっぱさん、すごいね。", "1,000 yen? Kappa, that's a lot."]
   ],
   "questions": [
     ["What happened at the contest?", "Oni won", "Oni lost", "It was canceled"],
     ["What is Oni having tonight?", "A celebration", "Another contest", "A concert"],
-    ["How much did Kappa spend on sweets?", "A thousand yen", "A hundred yen", "Nothing"]
+    ["How much did Kappa spend on sweets?", "1,000 yen", "100 yen", "Nothing"]
   ],
   "homework": [
-    ["かっぱさんはお菓子に[千円を]払いました。", "千円も", "千円に", "Kappa paid a whole thousand yen for sweets.", "To show the number feels large, use number + も: 千円も."],
+    ["かっぱさんはお菓子に[千円を]払いました。", "千円も", "千円に", "Kappa paid a whole 1,000 yen for sweets.", "To show the number feels large, use number + も: 千円も."],
     ["店の前で三十分[ほど]待ちました。", "も", "まで", "We waited a whole 30 minutes in front of the stall.", "To show it felt long, use も: 三十分も."],
     ["[ぜひに]来てください。", "ぜひ", "ぜひで", "Please do come.", "ぜひ goes straight before the verb."],
     ["お祝いの会[を]出席します。", "に", "が", "I'll attend the celebration.", "What you attend takes に: 会に出席する."]
@@ -84,7 +84,7 @@
     ]},
     {"title": "Sweets", "lines": [
       ["お祝いの前に、店でお菓子を買いました。", "Before the celebration, I bought sweets at the stalls."],
-      ["お菓子に[千円を]払いました。", "千円も", "千円に", "I paid a whole thousand yen for sweets.", "To show the amount feels large, use number + も: 千円も."],
+      ["お菓子に[千円を]払いました。", "千円も", "千円に", "I paid a whole 1,000 yen for sweets.", "To show the amount feels large, use number + も: 千円も."],
       ["とてもおいしかったです。", "They were very good."]
     ]}
   ],

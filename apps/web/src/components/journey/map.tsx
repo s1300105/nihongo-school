@@ -13,6 +13,7 @@ import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import type { Introduction as Introduced } from "@/lib/friends";
 import { GATES, TOWNS, type BuiltRank, type Stop, stopName, townOfMap } from "@/lib/journey";
+import { AIM_NAMES, aimOf } from "@/lib/lesson/order";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
@@ -930,7 +931,7 @@ function StartCard({ stop }: { stop: Stop }) {
         <span className="mt-1.5 flex items-center gap-2">
           {stop.part ? (
             <span className="shrink-0 rounded-full px-1.5 text-xs font-black" style={set ? { background: set.soft, color: set.main } : undefined}>
-              {stop.part.n}/{stop.part.of}
+              {stop.part.n}/{stop.part.of} {AIM_NAMES[aimOf(stop.part.n, stop.part.of)]}
             </span>
           ) : null}
           <span className="flex min-w-0 flex-1 gap-1" aria-hidden>

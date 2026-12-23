@@ -549,6 +549,12 @@ export function makeKit(ctx: KitContext) {
     const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : ctx.sentences.map((x) => x.en));
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
+  /** What a sentence means when it is only heard: its text comes with the answer. (One line, in the voice every
+   * sentence is recorded in.) */
+  const heardMeaning = (s: BuiltSentence): Exercise | null => {
+    const x = sentenceMeaning(s, true);
+    return x.kind === "choice" ? { kind: "comprehend", lines: [{ name: "you", side: "a", ja: s.ja, en: s.en }], question: "What does it mean?", options: x.options, answer: x.answer } : null;
+  };
   /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). */
   const build = (s: BuiltSentence, heard: boolean): Exercise => {
     const own = new Set(s.tiles.map(plain));
@@ -581,6 +587,7 @@ export function makeKit(ctx: KitContext) {
     oddOneOut,
     sentenceForPicture,
     sentenceMeaning,
+    heardMeaning,
     build,
   };
 }

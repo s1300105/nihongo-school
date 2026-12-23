@@ -14,6 +14,7 @@ import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { KANJI, makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
+import { aimOfPractice, practiceOf } from "./order";
 import { pickWaiting } from "./mix";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
@@ -435,6 +436,8 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
   const freshCodes = new Set(fresh.map((w) => w.code));
   const chosen: BuiltSentence[] = [];
+  // (the last lesson of a set of squares stands on the one that uses the words: long sentences rather than short)
+  const long = lesson === 3 && aimOfPractice(practiceOf(here.practice), practiceOf(here.practice)) === "use" ? 0.5 : 0;
   for (let k = 0; k < Math.max(2, SENTENCES[lesson] - inContext.length) && pool.length; k++) {
     let best = -1;
     let bestScore = -Infinity;
@@ -442,7 +445,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       if (chosen.includes(s) || inContext.includes(s)) return;
       const codes = [...new Set(codesOf(s))];
       const score =
-        codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2;
+        codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2 + long * s.tiles.length;
       if (score > bestScore) {
         bestScore = score;
         best = i;

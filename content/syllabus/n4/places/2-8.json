@@ -1,6 +1,6 @@
 {
   "words": {
-    "確か": ["certain; sure", "その話は確かですか。", "Is that story certain?"],
+    "確か": ["certain; sure", "その話は確かですか。", "Are you sure that story is true?"],
     "調べる": ["to look into; to check", "辞書で調べます。", "I'll look it up in a dictionary."],
     "正しい": ["right; correct", "あなたが正しいです。", "You're right."],
     "意見": ["opinion", "あなたの意見はどうですか。", "What's your opinion?"],
@@ -17,13 +17,13 @@
     }
   },
   "sentences": [
-    ["その話は確かですか。", "Is that story certain?"],
+    ["その話は確かですか。", "Are you sure that story is true?"],
     ["確かに見ましたか。", "Did you really see it?"],
     ["確か、三時でした。", "It was 3:00, I'm fairly sure."],
-    ["それは確かな話じゃありません。", "That's not a certain story."],
+    ["それは確かな話じゃありません。", "We don't know for sure if that story is true."],
     ["辞書で調べます。", "I'll look it up in a dictionary."],
     ["辞書で言葉を調べましょう。", "Let's look the word up in a dictionary.", ["言葉を辞書で調べましょう。"]],
-    ["海岸の鏡を調べました。", "We looked into the mirror on the coast."],
+    ["海岸の鏡を調べました。", "We examined the mirror on the beach."],
     ["海岸をもう一度調べます。", "We'll check the coast once more.", ["もう一度海岸を調べます。"]],
     ["あなたが正しいです。", "You're right."],
     ["正しい道はどれですか。", "Which is the right road?"],
@@ -99,7 +99,7 @@
     {"title": "Kasa's story", "lines": [
       ["カサさんは大きい鳥の話をしました。", "Kasa told the story of the big bird."],
       ["私はその話に反対じゃありません。", "I'm not against that story."],
-      ["でも、その話は確か[です]。", "じゃありません", "でした", "But that story isn't certain.", "You found only small birds and a mirror, so the story is not certain: 確かじゃありません."],
+      ["でも、その話は確か[です]。", "じゃありません", "でした", "But we don't know for sure if that story is true.", "You found only small birds and a mirror, so you can't be sure the story is true: 確かじゃありません."],
       ["二人は喧嘩をしました。", "The two of them had a fight."]
     ]}
   ],

@@ -38,6 +38,8 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
+/** The longest the map's cover waits, once the town can be drawn, for the picture to be as it stays (ms). */
+const OPEN_BY = 3000;
 /** A frame that took longer than this is followed by a rest, on the map (seconds). */
 const REST_OVER = 0.2;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
@@ -119,7 +121,10 @@ export type SceneOptions = {
   setJourney: (on: boolean) => void;
   setMeeting: (m: "no" | "out" | "talk" | "leaving") => void;
   setMet: (m: MeetOnRoad | null) => void;
+  /** The town is drawn as it stays: the map's cover is lifted. */
   setReady: (ready: boolean) => void;
+  /** How far the map has come (0 to 1), for its cover. */
+  setLoaded: (ratio: number) => void;
   setSelected: (i: number) => void;
   setTitle: (t: { place: string; town: string } | null) => void;
   setWalking: (on: boolean) => void;
@@ -165,6 +170,7 @@ export function startScene({
   setMeeting,
   setMet,
   setReady,
+  setLoaded,
   setSelected,
   setTitle,
   setWalking,
@@ -330,9 +336,11 @@ export function startScene({
   let mixer: THREE.AnimationMixer | null = null;
   let gait: { idle?: THREE.AnimationAction; walk?: THREE.AnimationAction; on: "idle" | "walk" } = { on: "idle" };
   let yaw = 0;
+  let kappaIn: Promise<void> = Promise.resolve(); // (the map does not show without it; should it not load, it does)
   if (kappa3d) {
     // Packed with meshopt like the map's tiles (tools/world/pack-kappa.sh).
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("/world/kappa.glb", (gltf) => {
+    kappaIn = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/world/kappa.glb").then((gltf) => {
+      if (left) return;
       kappa = gltf.scene;
       kappa.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true;
@@ -344,7 +352,7 @@ export function startScene({
       gait = { idle: idle && mixer.clipAction(idle), walk: walk && mixer.clipAction(walk), on: "idle" };
       gait.idle?.play();
       scene.add(kappa);
-    });
+    }).catch((e) => console.error("journey map: the kappa did not load", e));
   }
   // A yokai waiting on the road: on the next walk to a place it steps out halfway and the walk stops. The kappa walks
   // up to it, the camera glides in behind the kappa, and you talk there (RoadTalk), or walk on. In 3D once it has a
@@ -571,19 +579,19 @@ export function startScene({
   let still = false;
   const look = new THREE.Vector3();
   const focus = road.getPointAt(u).clone();
-  // The map shows once the tiles around the kappa are in and their shaders are made; the rest come as you look
-  // around. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
+  // The map is drawn once the kappa and the tiles around it are in and their shaders are made (the rest come as you
+  // look around), and shows once a frame of it is as it stays: until then its cover lies over it. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
   const firstLoad = () =>
-    world.want([focus], REACH_MAP, baking).then(free).then(() => finish.warm()).then(free).then(
+    Promise.all([world.want([focus], REACH_MAP, baking), kappaIn]).then(free).then(() => {
+      setLoaded(0.7);
+      return finish.warm();
+    }).then(free).then(
       () => {
+        setLoaded(0.9);
         ready3d = true; // the next frame is drawn
-        requestAnimationFrame(() => {
-          setReady(true); // ... and shown
-          shown();
-        });
-        inTown();
+        drawnFrom = performance.now();
       },
       (e) => {
         console.error("journey map: the region did not load; trying again", e);
@@ -591,6 +599,18 @@ export function startScene({
       },
     );
   let retry = 0;
+  let drawnFrom = 0; // since when the town is drawn (ms)
+  let settled = false; // a frame was drawn as it stays
+  let open = false; // the cover is off
+  /** Each frame under the cover, once the small ones are over: the whole picture, and when that was drawn, the cover off. */
+  const uncover = () => {
+    if (settled || performance.now() - drawnFrom > OPEN_BY) {
+      open = true;
+      setReady(true);
+      shown();
+      inTown();
+    } else if (!finish.sketching) finish.complete();
+  };
   const baking = bakeAhead(held);
   void firstLoad();
   const pan = new THREE.Vector3();
@@ -789,6 +809,7 @@ export function startScene({
   const draw = () => {
     if (!ready3d || held() || resting()) return;
     drew = true;
+    if (finish.whole) settled = true;
     const scale = MIRROR[finish.quality];
     const open = opening.value;
     opening.value = 0; // (the water shows things whole)
@@ -824,7 +845,8 @@ export function startScene({
     if (drew && dt > REST_OVER && phase.kind === "map") rest = now + Math.min(1, dt) * 1000;
     if (ready3d && !held() && (drew || !resting())) {
       if (starting) starting(dt);
-      else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
+      else if (open) watch?.(dt); // (timed once everything is drawn)
+      else uncover();
     }
 
     drew = false;

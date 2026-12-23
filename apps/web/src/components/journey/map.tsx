@@ -20,6 +20,7 @@ import { ARRIVALS } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
+import { MapCover } from "./cover";
 import { WASHI_QUIET } from "./washi";
 import { Introduction } from "./introduction";
 import type { Quality } from "./look";
@@ -169,7 +170,8 @@ export function JourneyMap({
     if (at !== null) setSelected(at);
   }, [regionId, arrive]);
   const [walking, setWalking] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(false); // the town is drawn as it stays (or listed): its cover is off
+  const [loaded, setLoaded] = useState(0.4); // how far the scene has come once it is started (0 to 1)
   // The device cannot draw in 3D (or stopped being able to): the town is a list of its places instead (PlaceList).
   const [noMap, setNoMap] = useState(false);
   // A phone may take the graphics card back from the page at any time: the map is made anew once it is given back.
@@ -327,6 +329,7 @@ export function JourneyMap({
       inTown();
       return;
     }
+    setReady(false); // (made anew, it is covered again)
     const from = { region, regionId, startAt, kappa3d, forced, arrive, box: wrap.current, canvas: canvas.current, inTown };
     let left = false;
     let again = 0;
@@ -335,12 +338,13 @@ export function JourneyMap({
       loadScene().then(
         ({ startScene }) => {
           if (left) return;
+          setLoaded(0.4);
           try {
             end = startScene({
               ...from,
               ...{ exitEl, fadeEl, kappaEl, kappaFlip, markerEls, nextArrow, nextHint, themAnchor, yokaiEl, youAnchor },
               ...{ meetRef, nextIdx, stopsRef, yokaiTalking, goTo, skip, walkOn },
-              ...{ setCard, setJourney, setMeeting, setMet, setReady, setSelected, setTitle, setWalking, setYokaiAction, setYokaiIn2D },
+              ...{ setCard, setJourney, setMeeting, setMet, setReady, setLoaded, setSelected, setTitle, setWalking, setYokaiAction, setYokaiIn2D },
             });
           } catch (e) {
             console.warn("journey map: no 3D on this device; the places are listed instead", e);
@@ -426,7 +430,7 @@ export function JourneyMap({
         }`}
         style={journey ? undefined : { background: SKY }}
       >
-        <div ref={canvas} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "" : "opacity-0"} ${noMap ? "hidden" : ""}`} aria-label="Journey map" role="img" />
+        <div ref={canvas} className={`absolute inset-0 ${noMap ? "hidden" : ""}`} aria-label="Journey map" role="img" />
 
         {noMap && region ? (
           <PlaceList
@@ -441,7 +445,7 @@ export function JourneyMap({
             inert={introducing || greeting || playingMovie}
           />
         ) : null}
-        <div className={journey || noMap ? "hidden" : ""} inert={introducing || greeting || playingMovie}>
+        <div className={journey || noMap ? "hidden" : ready ? "" : "opacity-0"} inert={!ready || introducing || greeting || playingMovie}>
         {region && nextPlace >= 0 && !journey ? (
           <button
             ref={nextHint}
@@ -564,7 +568,8 @@ export function JourneyMap({
         ) : null}
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
-        {ready ? null : <p className="absolute inset-0 flex items-center justify-center font-black text-sky-700/60">Loading the map…</p>}
+        <p role="status" className="sr-only">{ready ? "" : "Loading the map"}</p>
+        {journey ? null : <MapCover ratio={region ? loaded : 0.2} open={ready} alone={introducing || greeting} />}
         {movie && playingMovie ? (
           <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} from={carried?.seconds} onDone={endMovie} />
         ) : null}
@@ -657,8 +662,8 @@ export function JourneyMap({
 
       {place && town ? (
         <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
-          {greeting || introducing ? (
-            // the host is over the map already: one of it on the screen
+          {greeting || introducing || !ready ? (
+            // the host, or the kappa on the map's cover, is over the map already: one of them on the screen
             <div className="size-24 shrink-0" aria-hidden />
           ) : (
             <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />

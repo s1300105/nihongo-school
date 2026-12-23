@@ -18,19 +18,14 @@ import { openOver } from "./clearing";
 /** The longest the first frame is held back for its shaders (ms). */
 const WARM_FOR = 4000;
 
-/**
- * The contact shadows come in just after the map shows (seconds: when, and how long they take to fade in). Their
- * shaders are the slowest to make, about a third of the wait for the first frame.
- */
-const AO_AFTER = 0.4;
-const AO_FADE = 0.5;
+/** How strong the contact shadows are. */
 const AO = 0.9;
 
 export type Quality = "high" | "medium" | "low";
 
 /**
  * The first frames are drawn small (this many of the picture's pixels to one of the page's) until it is known whether
- * the device can draw at all quickly: they come and go under the map's fade-in, and on a device that draws with its
+ * the device can draw at all quickly: they come and go under the map's cover (./cover), and on a device that draws with its
  * processor each full one would hold up a press on "Start" for a second or more.
  */
 const SKETCH = 0.5;
@@ -141,9 +136,9 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
     composer.setSize(size.w, size.h); // sizes every pass too
   };
   let vignette = 0.28;
-  let age = 0; // seconds since the map first showed
+  let whole = false; // all of the picture is drawn, its contact shadows too
   const apply = () => {
-    ao.enabled = quality === "high" && age > AO_AFTER;
+    ao.enabled = quality === "high" && whole;
     bloom.enabled = quality !== "low";
   };
 
@@ -177,13 +172,19 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       (dof.uniforms as Record<string, { value: number }>).focus.value = focus;
       grade.uniforms.vignette.value = on ? Math.max(0.5, vignette) : vignette;
     },
-    /** Each frame once the map shows: brings the contact shadows in. True once all is as it stays. */
-    settle(dt: number) {
-      if (age > AO_AFTER + AO_FADE) return true;
-      age += dt;
-      ao.blendIntensity = AO * THREE.MathUtils.clamp((age - AO_AFTER) / AO_FADE, 0, 1);
+    get sketching() {
+      return sketching;
+    },
+    /** Whether the frames are as they stay: at full size, with the contact shadows (see `complete`). */
+    get whole() {
+      return whole && !sketching;
+    },
+    /** Brings the contact shadows in. Their shaders are the slowest to make, so it is done once the first, small frames
+     * have told whether the device draws them at all. */
+    complete() {
+      if (whole) return;
+      whole = true;
       apply();
-      return false;
     },
     /**
      * Makes the scene's shaders before it is first drawn, all at once and off the page's own thread where the browser

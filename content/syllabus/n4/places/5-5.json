@@ -116,7 +116,7 @@
     "about": "Kitsune is reading a map at the island crossroads.",
     "lines": [
       ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
-      ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
+      ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["島の学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
       ["kitsune", "場所はわかりますか。", "Do you know where it is?"],
       ["you", "はい。店の裏です。", "Say yes, it's behind the shop.", ["店の裏です。"], ["はい。店の表です。", "いいえ。店の裏です。"]],
       ["kitsune", "そうですか。学校で何がありますか。", "I see. What's happening at the school?"],

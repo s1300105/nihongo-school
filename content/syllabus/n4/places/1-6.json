@@ -123,7 +123,7 @@
       ["ittan", "よかった。受付の人は、何をしてくれた？", "Good. What did the clerk do for us?"],
       ["you", "船に連絡してくれました。", "Say the clerk got in touch with the ship for you.", ["船に連絡してもらいました。"], ["船に連絡しませんでした。", "おじいさんに連絡してくれました。"]],
       ["ittan", "そうだね。じゃ、船に何を届ける？", "That's right. So what do we take to the ship?"],
-      ["you", "船の人のかばんを届けます。", "Say you'll take the bag of the man from the ship.", ["かばんを届けます。", "船の人のかばんです。"], ["おじいさんのかばんを届けます。", "船の人のかばんを届けました。"]],
+      ["you", "船の人のかばんを届けます。", "Say you'll take the bag of the man from the ship.", ["船の人のかばんです。"], ["おじいさんのかばんを届けます。", "船の人のかばんを届けました。"]],
       ["ittan", "うん。今、何時？", "Yeah. What time is it now?"],
       ["you", "九時半です。", "Say it's 9:30.", ["今、九時半です。", "九時三十分です。"], ["九時です。", "十時半です。"]],
       ["ittan", "じゃ、今から船に行かない？", "Then shall we go to the ship now?"],

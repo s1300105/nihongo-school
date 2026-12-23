@@ -108,9 +108,9 @@
     "about": "Kitsune sits on the sea wall, reading, as you walk away from the bench.",
     "lines": [
       ["kitsune", "こんにちは。元気がありませんね。", "Hello. You don't look very cheerful."],
-      ["you", "カサさんと喧嘩しました。", "Say you quarreled with Kasa.", ["喧嘩しました。"], ["カサさんと泳ぎました。", "カサさんを喧嘩しました。"]],
+      ["you", "カサさんと喧嘩しました。", "Say you quarreled with Kasa.", ["カサさんと喧嘩したんです。"], ["カサさんと泳ぎました。", "カサさんを喧嘩しました。"]],
       ["kitsune", "喧嘩の原因は何ですか。", "What was the cause of the quarrel?"],
-      ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["鳥の話です。"], ["小さい魚の話です。", "大きい鳥です。"]],
+      ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["大きい鳥の話が原因です。"], ["小さい魚の話です。", "大きい鳥です。"]],
       ["kitsune", "その話が正しいかどうか、夕方までに調べてください。", "Please check by evening whether the story is right."],
       ["you", "はい、調べます。ありがとうございます。", "Say you'll check, and thank Kitsune.", ["ありがとうございます。調べます。"], ["いいえ、調べません。", "はい、いただきます。"]],
       ["kitsune", "では、また。", "Well then, see you."]

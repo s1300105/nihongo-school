@@ -104,7 +104,7 @@
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],
       ["nekomata", "外は寒くない？", "Isn't it cold outside?"],
-      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["暑いので、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
+      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["今夜は暑いから、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
       ["nekomata", "よかった。じゃ、またあとでね。", "Good. See you later, then."]
     ]
   }

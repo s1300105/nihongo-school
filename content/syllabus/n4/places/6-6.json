@@ -106,7 +106,7 @@
       ["oni", "もしもし、鬼だよ。赤い着物を着てみたよ。", "Hello, it's Oni. I tried on the red kimono."],
       ["you", "もしもし。格好はどうですか。", "Say hello and ask how it looks.", ["格好はどうですか。"], ["もしもし。格好はどうでしたか。", "もしもし。着物はどこですか。"]],
       ["oni", "いいよ。でも、手袋はしないほうがいい？", "It's good. But should I go without gloves?"],
-      ["you", "はい。手袋をしないで、打ってください。", "Say yes, play without gloves.", ["手袋をしないでください。"], ["はい。手袋をして、打ってください。", "いいえ。手袋をしないで、打ってください。"]],
+      ["you", "はい。手袋をしないで、打ってください。", "Say yes, play without gloves.", ["手袋をしないで、打ってください。"], ["はい。手袋をして、打ってください。", "いいえ。手袋をしないで、打ってください。"]],
       ["oni", "わかった。ありがとう。また明日。", "Got it. Thanks. See you tomorrow."],
       ["you", "はい、また明日。しつれいします。", "Say see you tomorrow, then end the call politely.", ["また明日。しつれいします。"], ["はい、また昨日。しつれいします。", "はい、また来年。しつれいします。"]],
       ["oni", "おやすみなさい。", "Good night."]

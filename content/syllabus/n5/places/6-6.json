@@ -108,7 +108,7 @@
       ["kappa", "もしもし、かっぱです。お皿を借りましたか。", "Hello, it's Kappa. Did you borrow the plates?"],
       ["you", "はい、十枚借りました。", "Say yes, you borrowed ten.", ["十枚借りました。"], ["はい、十枚貸しました。", "はい、十本借りました。"]],
       ["kappa", "ありがとうございます。コップもありますか。", "Thank you. Do you have glasses too?"],
-      ["you", "はい、コップも借りました。", "Say yes, you borrowed glasses too.", ["コップも借りました。", "はい、コップもあります。", "はい、あります。"], ["いいえ、コップはありません。", "はい、コップも貸しました。"]],
+      ["you", "はい、コップも借りました。", "Say yes, you borrowed glasses too.", ["コップも借りました。", "はい、コップも借りましたよ。"], ["いいえ、コップはありません。", "はい、コップも貸しました。"]],
       ["kappa", "そうですか。いつ返しますか。", "I see. When will you give them back?"],
       ["you", "明日返します。", "Say you'll give them back tomorrow.", ["明日、お兄さんに返します。", "明日です。"], ["明日借ります。", "昨日返しました。"]],
       ["kappa", "それから、六時に船の前に来てください。", "And please come to the front of the boat at 6:00."],

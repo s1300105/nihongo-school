@@ -110,12 +110,12 @@
     "lines": [
       ["zashiki", "もしもし、ワラシだよ。今、どこにいる？", "Hello, it's Warashi. Where are you now?"],
       ["you", "庭にいます。", "Say you're in the garden.", ["今、庭にいます。", "庭です。"], ["台所にいます。", "庭にあります。"]],
-      ["zashiki", "湯が沸いたよ。お茶とお菓子、何がいい？", "The water has boiled. Tea, sweets, what would you like?"],
+      ["zashiki", "湯が沸いたよ。お茶とお菓子、どちらがいい？", "The water has boiled. Which would you like, tea or sweets?"],
       ["you", "お茶がいいです。", "Say you'd like tea.", ["お茶をください。", "お茶です。"], ["湯がいいです。", "お菓子がいいです。"]],
       ["zashiki", "庭の水道の水は止めた？", "Did you turn off the garden tap?"],
       ["you", "はい、止めました。", "Say yes, you turned it off.", ["止めました。"], ["はい、始めました。", "いいえ、止めました。"]],
       ["zashiki", "ありがとう。じゃ、台所に来てね。", "Thanks. Come to the kitchen, then."],
-      ["you", "はい、今行きます。しつれいします。", "Say you'll come now, then end the call politely.", ["はい、行きます。しつれいします。", "今、行きます。しつれいします。"], ["はい、今来ます。しつれいします。", "いいえ、行きます。しつれいします。"]],
+      ["you", "はい、今行きます。しつれいします。", "Say you'll come now, then end the call politely.", ["今、行きます。しつれいします。"], ["はい、今来ます。しつれいします。", "いいえ、行きます。しつれいします。"]],
       ["zashiki", "待っているよ。", "I'll be waiting."]
     ]
   }

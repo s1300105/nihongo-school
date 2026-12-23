@@ -100,7 +100,7 @@
       ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
       ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
       ["amabie", "村の人たちは、灯台に来る？", "Are the villagers coming to the lighthouse?"],
-      ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
+      ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["台風が強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
       ["amabie", "わかった。じゃ、灯台に帰るね。", "Got it. I'll come back to the lighthouse, then."],
       ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["はい、ただいま。", "はい、おかえりなさい。"]],
       ["amabie", "またね。", "Bye."]

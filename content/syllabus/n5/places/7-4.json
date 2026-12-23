@@ -65,7 +65,11 @@
     ["かばんをここに置かないでください。", "Please don't put your bag here."],
     ["この花瓶は古いです。", "This vase is old."],
     ["庭に出てもいいですか。", "May I go out into the garden?"],
-    ["この門は古いですね。", "This gate is old, isn't it?"]
+    ["この門は古いですね。", "This gate is old, isn't it?"],
+    ["一日、病院にいました。", "I was at the hospital all day."],
+    ["体が痛いです。病気ですか。", "My body aches. Am I ill?"],
+    ["目が痛いですから、病院に行きます。", "My eyes hurt, so I'll go to the hospital."],
+    ["口が痛いですから、薬を飲みます。", "My mouth hurts, so I'll take some medicine."]
   ],
   "dialogue": [
     ["tanuki", "お友達は大丈夫ですか。", "Is your friend all right?"],

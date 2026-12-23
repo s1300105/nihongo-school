@@ -1,7 +1,7 @@
 // Offline only. Count the avatar's pixels with and without the map in the depth buffer.
 import { MeshBasicMaterial, WebGLRenderTarget, Color } from "three";
 
-export function visibility(renderer, scene, camera, kappa) {
+export function visibility(renderer, scene, camera, kappa, capture = false) {
   const root = scene.getObjectByName("world");
   if (!root || !kappa) throw Error("Missing world or kappa");
   const { width, height } = renderer.domElement;
@@ -39,6 +39,20 @@ export function visibility(renderer, scene, camera, kappa) {
         obj.material = mat;
       });
     const visible = count();
+    if (capture) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d"),
+        data = ctx.createImageData(width, height);
+      for (let y = 0; y < height; y++)
+        data.data.set(
+          pixels.subarray(y * width * 4, (y + 1) * width * 4),
+          (height - 1 - y) * width * 4,
+        );
+      ctx.putImageData(data, 0, 0);
+      window.edgeMask = canvas.toDataURL();
+    }
     root.visible = false;
     const full = count();
     if (!full) throw Error("Empty silhouette");

@@ -64,7 +64,8 @@
     ["私の荷物は何キログラムですか。", "How many kilograms does my luggage weigh?"],
     ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
     ["肉を三百グラムください。", "300 grams of meat, please."],
-    ["魚を五百グラム買いました。", "I bought 500 grams of fish."]
+    ["魚を五百グラム買いました。", "I bought 500 grams of fish."],
+    ["お弁当を食べたあとで、熱いお茶を飲みました。", "After eating my bento, I drank hot tea."]
   ],
   "dialogue": [
     ["kitsune", "十二時ですね。ここでお弁当を食べましょう。", "It's 12:00. Let's eat our bento here."],

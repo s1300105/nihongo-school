@@ -1,6 +1,6 @@
 {
   "words": {
-    "優しい": ["gentle; kind", "猫又さんは優しいですね。", "Nekomata is kind, isn't it?"],
+    "優しい": ["gentle; kind", "猫又さんは優しいですね。", "Nekomata is so kind."],
     "ちゃん": ["(friendly name ending for children)", "はなちゃんは歌が好きです。", "Hana likes singing."],
     "会話": ["conversation", "客との会話は丁寧にします。", "I speak politely in conversations with guests."],
     "いらっしゃる": ["to be; to come; to go (respectful)", "どちらからいらっしゃいましたか。", "Where have you come from?"],
@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["猫又さんは優しいですね。", "Nekomata is kind, isn't it?"],
+    ["猫又さんは優しいですね。", "Nekomata is so kind."],
     ["はなちゃんは優しい子です。", "Hana is a kind child."],
     ["優しい声で話してください。", "Please speak in a gentle voice."],
     ["かっぱさんは、子どもに優しいです。", "Kappa is kind to children."],
@@ -78,7 +78,7 @@
     ["猫又さんを[ご存じますか]。", "ご存じですか", "ご存じしますか", "Do you know Nekomata?", "ご存じ works like a noun: ご存じですか."]
   ],
   "translate": [
-    ["Nekomata is kind, isn't it?", "猫又さんは[厳しい]ですね。", "優しい", "優しいな", "The teacher wrote “kind”, so it is 優しい; 厳しい is strict."],
+    ["Nekomata is so kind.", "猫又さんは[厳しい]ですね。", "優しい", "優しいな", "The teacher wrote “kind”, so it is 優しい; 厳しい is strict."],
     ["I practice Japanese conversation.", "日本語の[話]を練習します。", "会話", "会話な", "The teacher wrote “conversation”, so it is 会話."],
     ["What will you do tomorrow?", "明日は何を[いたしますか]。", "なさいますか", "なさりますか", "You are asking about the other person, so use respectful なさる, not humble いたす."],
     ["Have you seen this picture?", "この絵を[拝見しましたか]。", "ごらんになりましたか", "ごらんしましたか", "You are asking about the other person, so use respectful ごらんになる, not humble 拝見する."]

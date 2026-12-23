@@ -94,6 +94,11 @@ FIX = {
 # written_reading (after FIX) -> meaning_en. The source list's meaning is wrong for a learner, mistyped, or carries
 # dictionary marks. The meanings follow the place files (content/syllabus/n5/places/).
 MEANING = {
+    # American spelling, and the meanings the lessons teach (docs/教材の書き方.md, 3 節)
+    "色_いろ": "color",
+    "飛行機_ひこうき": "airplane",
+    "メートル_メートル": "meter",
+    "嫌い_きらい": "don't like",
     "好き_すき": "like",
     "大好き_だいすき": "love, like a lot",
     "一日_いちにち": "one day, all day",

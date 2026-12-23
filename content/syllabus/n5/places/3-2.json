@@ -8,7 +8,8 @@
     "午後": ["p.m., in the afternoon", "午後一時です。", "It's 1:00 p.m."],
     "時間": ["time; hours", "電車の時間は何時ですか。", "What time is the train?"],
     "時計": ["clock, watch", "あの時計は大きいですね。", "That clock over there is big, isn't it?"],
-    "ちょうど": ["exactly", "今、ちょうど三時です。", "It's exactly 3:00 now."]
+    "ちょうど": ["exactly", "今、ちょうど三時です。", "It's exactly 3:00 now."],
+    "零": ["zero (in 零時, 12 o'clock at night)", "今、午前零時です。", "It's 12:00 a.m. now."]
   },
   "grammar": {
     "G14": {
@@ -54,7 +55,10 @@
     ["今、ちょうど三時です。", "It's exactly 3:00 now."],
     ["電車は十一時ちょうどです。", "The train is at exactly 11:00."],
     ["ちょうど十二時ですね。", "It's exactly 12:00, isn't it?"],
-    ["たぬきさん、ちょうど五時ですよ。", "Tanuki, it's exactly 5:00, you know."]
+    ["たぬきさん、ちょうど五時ですよ。", "Tanuki, it's exactly 5:00, you know."],
+    ["今、午前零時です。", "It's 12:00 a.m. now."],
+    ["いいえ、午前零時半です。", "No, it's 12:30 a.m."],
+    ["かっぱさんの時計は午前零時です。", "It's 12:00 a.m. by Kappa's watch."]
   ],
   "dialogue": [
     ["you", "かっぱさん、今、何時ですか。", "Kappa, what time is it now?"],

@@ -7,8 +7,7 @@
     "腕": ["arm", "腕が強いです。", "My arms are strong."],
     "指": ["finger", "人魚さんの指は長いです。", "Ningyo's fingers are long."],
     "首": ["neck", "首が長いです。", "It has a long neck."],
-    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a child of the island."],
-    "彼ら": ["they", "彼らは島の子どもです。", "They're island children."]
+    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a kid from the island."]
   },
   "grammar": {
     "G111": {
@@ -18,9 +17,9 @@
   },
   "sentences": [
     ["島に慣れました。", "I got used to the island."],
-    ["新しい仕事に慣れましたか。", "Have you got used to the new job?"],
+    ["新聞社の仕事に慣れましたか。", "Have you gotten used to your job at the newspaper company?"],
     ["まだ慣れません。", "I'm not used to it yet."],
-    ["人魚さんはまだ島の道に慣れません。", "Ningyo isn't used to the island roads yet."],
+    ["私は、まだ地震に慣れません。", "I'm still not used to earthquakes."],
     ["できるだけ早く来てください。", "Please come as early as you can."],
     ["できるだけ歩いてみます。", "I'll try walking as much as I can."],
     ["できるだけ手伝います。", "I'll help as much as I can."],
@@ -39,10 +38,10 @@
     ["首が長いです。", "It has a long neck."],
     ["首が痛いです。", "My neck hurts."],
     ["首が疲れました。", "My neck is tired."],
-    ["僕は島の子どもです。", "I'm a child of the island."],
+    ["僕は島の子どもです。", "I'm a kid from the island."],
     ["僕は泳げます。", "I can swim."],
-    ["彼らは島の子どもです。", "They're island children."],
-    ["彼らは毎日泳ぎます。", "They swim every day."],
+    ["島の子どもは速く泳げます。", "The island children can swim fast."],
+    ["僕はあの島まで泳げます。", "I can swim to that island over there."],
     ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast."],
     ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo isn't used to the island roads yet, so can't walk well."],
     ["かっぱさんは魚が食べられます。", "Kappa can eat fish."],
@@ -50,13 +49,13 @@
     ["明日は早く起きられますか。", "Can you get up early tomorrow?"],
     ["できるだけ野菜を食べます。", "I eat as many vegetables as I can."],
     ["なるべく早く寝ます。", "I go to bed as early as possible."],
-    ["彼らは上手に泳ぎます。", "They swim well."],
+    ["指でボタンを押しました。", "I pressed the button with my finger."],
     ["人魚さんの背中はきれいです。", "Ningyo's back is beautiful."],
-    ["指にみかんの色が付きました。", "The tangerine stained my fingers orange."],
+    ["指にみかんの色が付きました。", "The color of the mandarin oranges got on my fingers."],
     ["かっぱさんの首は短いです。", "Kappa's neck is short."],
-    ["僕の家は港の近くです。", "My house is near the harbour."],
+    ["僕の家は港の近くです。", "My house is near the harbor."],
     ["僕はやっと島に慣れました。", "I've finally gotten used to the island."],
-    ["彼らは島に向かいました。", "They headed for the island."]
+    ["僕たちは島に向かいました。", "We headed for the island."]
   ],
   "dialogue": [
     ["ningyo", "こんにちは。私はこの島の人魚です。", "Hello. I'm the mermaid of this island."],
@@ -73,7 +72,7 @@
   ],
   "homework": [
     ["私は少し[泳ぐれます]。", "泳げます", "泳ぎれます", "I can swim a little.", "For う-verbs, the last sound moves to the え-row: 泳ぐ → 泳げる."],
-    ["かっぱさんは魚が[食べるれます]。", "食べられます", "食べられるます", "Kappa can eat fish.", "For る-verbs, drop る and add られる: 食べられます. You may hear 食べれます in casual speech, but practise the standard form."],
+    ["かっぱさんは魚が[食べるれます]。", "食べられます", "食べられるます", "Kappa can eat fish.", "For る-verbs, drop る and add られる: 食べられます. You may hear 食べれます in casual speech, but practice the standard form."],
     ["まだ上手に[歩きません]。", "歩けません", "歩きれません", "I can't walk well yet.", "“Can't” is the potential form: 歩けません."],
     ["島[を]慣れました。", "に", "が", "I got used to the island.", "What you get used to takes に."]
   ],
@@ -85,7 +84,7 @@
   ],
   "essay": [
     {"title": "Meeting Ningyo", "lines": [
-      ["島の港で人魚さんに会いました。", "I met Ningyo at the island's little port."],
+      ["島の港で人魚さんに会いました。", "I met Ningyo at the island's little harbor."],
       ["人魚さんは速く泳げます。", "Ningyo can swim fast."],
       ["でも、島の道はまだ上手に[歩けます]。", "歩けません", "歩きません", "But Ningyo can't walk well on the island roads yet.", "Ningyo isn't used to walking, so it is 歩けません (can't walk)."]
     ]},

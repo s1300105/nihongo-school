@@ -10,8 +10,6 @@
     "咲く": ["to bloom, to flower", "春に花が咲きます。", "Flowers bloom in spring."],
     "花": ["flower", "花が好きです。", "I like flowers."],
     "夏休み": ["summer holidays, summer vacation", "今、夏休みです。", "It's the summer holidays now."],
-    "さ来年": ["the year after next", "友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next."],
-    "おととし": ["the year before last", "おととしの夏は暑かったです。", "The summer before last was hot."],
     "細い": ["thin, slender (a pen, a stick)", "この箸は細いです。", "These chopsticks are thin."]
   },
   "grammar": {
@@ -46,7 +44,7 @@
     ["冬は雪がふります。", "It snows in winter."],
     ["冬の祭りもありますか。", "Is there a winter festival too?"],
     ["私の国の冬は暖かいです。", "Winters in my country are warm."],
-    ["おととしの冬は暖かかったです。", "The winter before last was warm."],
+    ["春は暖かかったです。", "Spring was warm."],
     ["秋にも花が咲きます。", "Flowers bloom in autumn too."],
     ["この花は夏に咲きます。", "This flower blooms in summer."],
     ["花が好きです。", "I like flowers."],
@@ -56,17 +54,17 @@
     ["夏休みに日本に来ました。", "I came to Japan in the summer holidays.", ["夏休みに日本へ来ました。"]],
     ["学校は夏休みです。", "School is on its summer holidays."],
     ["夏休みに祭りに行きます。", "I go to festivals in the summer holidays.", ["夏休みに祭りへ行きます。"]],
-    ["友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next.", ["友達はさ来年、日本へ来ます。"]],
-    ["さ来年、国に帰ります。", "I'll go back to my country the year after next.", ["さ来年、国へ帰ります。"]],
-    ["おととしの夏は暑かったです。", "The summer before last was hot."],
-    ["おととしの祭りは雨でした。", "The festival the year before last was rainy."],
+    ["友達は秋に日本に来ます。", "My friend is coming to Japan in autumn.", ["友達は秋に日本へ来ます。"]],
+    ["冬に国に帰ります。", "I'll go back to my country in winter.", ["冬に国へ帰ります。"]],
+    ["先週は暑かったです。", "It was hot last week."],
+    ["春の祭りは雨でした。", "The spring festival was rainy."],
     ["今日の昼は暑かったです。", "It was hot in the daytime today."],
     ["花火は大きかったです。", "The fireworks were big."],
     ["昨日の夜は寒かったですか。", "Was it cold last night?"],
     ["いいえ、涼しかったです。", "No, it was cool."],
     ["祭りのお菓子はおいしかったです。", "The festival sweets were delicious."],
     ["暖かい春に、花が咲きます。", "Flowers bloom in the warm spring."],
-    ["さ来年も祭りに行きますか。", "Will you go to the festival again the year after next?"],
+    ["毎年、祭りに行きますか。", "Do you go to the festival every year?", ["毎年、祭りへ行きますか。"]],
     ["この箸は細いです。", "These chopsticks are thin."],
     ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
     ["細い道を歩きました。", "I walked along a narrow road."],
@@ -77,7 +75,7 @@
     ["chochin", "春と夏と秋と冬です。どれが好きですか。", "Spring, summer, autumn and winter. Which one do you like?"],
     ["you", "私は秋が好きです。秋は涼しいです。", "I like autumn. Autumn is cool."],
     ["kappa", "私は夏が大好きです。夏休みと祭りがあります。", "I love summer. There are the summer holidays and festivals."],
-    ["chochin", "私も夏が大好きです！おととしの祭りは花火が大きかったです。", "I love summer too! At the festival the year before last, the fireworks were big."],
+    ["chochin", "私も夏が大好きです！今日の昼は暑かったですね。", "I love summer too! It was hot in the daytime today, wasn't it?"],
     ["you", "今日の花火は何時からですか。", "What time do today's fireworks start?"],
     ["chochin", "八時からです。一緒に見ましょう！", "From 8:00. Let's watch them together!"]
   ],
@@ -105,8 +103,8 @@
       ["花火は[十一時]からです。", "八時", "八分", "The fireworks start at 8:00.", "The title says the fireworks are at 8:00, so it is 八時; at 11:00 the festival is over."],
       ["私は花火が大好きです。", "I love fireworks."]
     ]},
-    {"title": "The summer before last", "lines": [
-      ["おととしの夏は暑かったです。", "The summer before last was hot."],
+    {"title": "A summer in my village", "lines": [
+      ["村の夏は暑かったです。", "Summer in the village was hot."],
       ["祭りの夜も[涼しかった]です。", "暑かった", "寒かった", "The festival night was hot too.", "も (too) says the night was like the summer, so it is 暑かったです, not 涼しかったです."],
       ["花火は大きかったです。", "The fireworks were big."],
       ["かっぱさんは祭りのお菓子を食べました。", "Kappa ate sweets at the festival."]

@@ -20,10 +20,10 @@
   "sentences": [
     ["ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
     ["獏さんは、人の夢を食べます。", "Baku eats people's dreams."],
-    ["空を飛ぶ夢を見ました。", "I dreamed I was flying in the sky."],
-    ["夢の中で、海に行きました。", "In my dream, I went to the sea."],
+    ["火事の夢を見ました。", "I had a dream about a fire."],
+    ["夢の中で、汽車に乗りました。", "In my dream, I rode a steam train."],
     ["獏さんは、夜、眠れません。", "Baku can't sleep at night."],
-    ["赤ちゃんがよく眠っています。", "The baby is sleeping soundly."],
+    ["お嬢さんは、よく眠っていますね。", "Your daughter is sleeping soundly, isn't she?"],
     ["疲れていたので、すぐに眠りました。", "I was tired, so I fell asleep right away."],
     ["今朝は寝坊しました。", "I overslept this morning."],
     ["寝坊して、バスに遅れました。", "I overslept and missed the bus."],
@@ -54,10 +54,10 @@
     ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."],
     ["文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
     ["発音が上手ですね。", "Your pronunciation is good."],
-    ["毎日、文法を勉強します。", "I study grammar every day."],
+    ["毎日、文法の復習をします。", "I review grammar every day."],
     ["この文法は簡単です。", "This grammar is easy."],
     ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
-    ["発音を練習します。", "I practise pronunciation."],
+    ["発音を練習します。", "I practice pronunciation."],
     ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."]
   ],
   "dialogue": [

@@ -40,7 +40,7 @@
     ["押してはいけません。引いてください。", "You must not push. Please pull."],
     ["バスはホテルの前に止まります。", "The bus stops in front of the hotel."],
     ["シャワーの水が止まりました。", "The water in the shower has stopped."],
-    ["バスが止まりました。", "The bus has stopped."],
+    ["バスが交差点で止まりました。", "The bus stopped at the intersection."],
     ["友達はたばこを吸いません。", "My friend doesn't smoke."],
     ["たばこを吸ってもいいですか。", "May I smoke?"],
     ["いいえ、温泉の中で吸ってはいけません。", "No, you must not smoke inside the hot spring."],

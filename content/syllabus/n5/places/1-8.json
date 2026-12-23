@@ -10,8 +10,7 @@
     "留学生": ["an overseas (exchange) student", "私は留学生です。", "I'm an exchange student."],
     "〜歳": ["~ years old", "かっぱさんは十歳です。", "Kappa is ten (years old)."],
     "いくつ": ["how many; how old (いくつですか: how old are you?)", "かっぱさんはいくつですか。", "How old is Kappa?"],
-    "友達": ["friend", "友達は留学生です。", "My friend is an exchange student."],
-    "大使館": ["embassy", "大使館の人ですか。", "Are you from the embassy?"]
+    "友達": ["friend", "友達は留学生です。", "My friend is an exchange student."]
   },
   "grammar": {
   },
@@ -31,10 +30,10 @@
     ["たぬきさんも十歳ですか。", "Is Tanuki ten too?"],
     ["いいえ、たぬきさんは九歳です。", "No, Tanuki is nine."],
     ["てんぐさんはいくつですか。", "How old is Tengu?"],
-    ["外国の大使館です。", "It's a foreign embassy."],
-    ["大使館の人ですか。", "Are you from the embassy?"],
-    ["いいえ、大使館の人じゃないです。", "No, I'm not from the embassy."],
-    ["友達は大使館の人じゃないです。", "My friend isn't from the embassy."],
+    ["友達は日本人ですか。", "Is your friend Japanese?"],
+    ["いいえ、友達は日本人じゃないです。", "No, my friend isn't Japanese."],
+    ["友達は日本語の学生です。", "My friend is a student of Japanese."],
+    ["先生は外国の人じゃないです。", "The teacher isn't from abroad."],
     ["かっぱさんの友達はたぬきさんです。", "Kappa's friend is Tanuki."],
     ["きつねさんも外国人ですか。", "Is Kitsune a foreigner too?"],
     ["かっぱさんは九歳ですか。", "Is Kappa nine?"],
@@ -54,12 +53,12 @@
     ["What does Tanuki ask you?", "If you're an exchange student", "Your age", "Your teacher's name"]
   ],
   "homework": [
-    ["きつねさんは[外国]じゃないです。", "外国人", "大使館", "Kitsune isn't a foreigner.", "pair: 外国人 / 外国"],
-    ["かっぱさんの[外国]はたぬきさんです。", "友達", "大使館", "Kappa's friend is Tanuki.", "友達 is a friend; 外国 is a foreign country, not a person."]
+    ["きつねさんは[外国]じゃないです。", "外国人", "国", "Kitsune isn't a foreigner.", "pair: 外国人 / 外国"],
+    ["かっぱさんの[外国]はたぬきさんです。", "友達", "国", "Kappa's friend is Tanuki.", "友達 is a friend; 外国 is a foreign country, not a person."]
   ],
   "translate": [
     ["How old is Tanuki?", "たぬきさんは[誰]ですか。", "いくつ", "何", "The teacher wrote “How old”, so it is いくつ. 誰 means “who”."],
-    ["My friend isn't from the embassy.", "友達は[外国]の人じゃないです。", "大使館", "日本", "The teacher wrote “from the embassy”, so it is 大使館. 外国の人 is a person from another country."],
+    ["My friend isn't Japanese.", "友達は[外国]の人じゃないです。", "日本", "日本語", "The teacher wrote “Japanese”, so it is 日本の人. 外国の人 is a person from another country."],
     ["Kappa isn't an exchange student.", "かっぱさんは留学生[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"]
   ],
   "essay": [
@@ -81,8 +80,8 @@
       ["kitsune", "こんにちは！友達は留学生ですか。", "Hello! Is your friend an international student?"],
       ["you", "はい、友達も留学生です。", "Say yes, your friend is an international student too.", ["はい、留学生です。", "はい、そうです。", "友達も留学生です。"], ["いいえ、友達は留学生じゃないです。", "はい、友達は先生です。"]],
       ["kitsune", "そうですか。何語の学生ですか。", "I see. What language does your friend study?"],
-      ["you", "日本語の学生です。", "Say your friend studies Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
-      ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I teach Japanese."],
+      ["you", "日本語の学生です。", "Say your friend is a student of Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
+      ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I'm a Japanese language teacher."],
       ["you", "よろしくおねがいします、先生。", "Ask the teacher to look after your friend.", ["よろしくおねがいします。", "先生、よろしくおねがいします。"], ["おやすみなさい、先生。", "さようなら、先生。"]],
       ["kitsune", "はい、よろしくおねがいします。さようなら！", "Yes, please treat me well. Goodbye!"]
     ]

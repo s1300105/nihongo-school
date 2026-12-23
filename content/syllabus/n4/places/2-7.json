@@ -10,7 +10,6 @@
     "喉": ["throat", "喉が痛いです。", "I have a sore throat."],
     "血": ["blood", "血の色は赤いです。", "Blood is red."],
     "注射": ["injection, shot", "病院で注射をしました。", "I had a shot at the hospital."],
-    "医学": ["medicine (the study)", "友達は大学で医学を勉強します。", "My friend studies medicine at university."],
     "アルコール": ["alcohol", "アルコールは飲みません。", "I don't drink alcohol."]
   },
   "grammar": {
@@ -58,9 +57,9 @@
     ["手から少し血が出ました。", "A little blood came from my hand."],
     ["病院で注射をしました。", "I had a shot at the hospital."],
     ["注射は怖いです。", "Shots are scary."],
-    ["友達は大学で医学を勉強します。", "My friend studies medicine at university."],
-    ["医学の本を読みました。", "I read a book on medicine."],
-    ["医学は難しいです。", "Medicine is difficult."],
+    ["熱がありますから、薬を飲みます。", "I have a fever, so I'll take medicine."],
+    ["具合が悪いですから、休みます。", "I don't feel well, so I'll rest."],
+    ["眠いですから、早く寝ます。", "I'm sleepy, so I'll go to bed early."],
     ["アルコールは飲みません。", "I don't drink alcohol."],
     ["このお菓子にはアルコールが入っています。", "There's alcohol in these sweets."],
     ["子どもはアルコールを飲んではいけません。", "Children mustn't drink alcohol."],

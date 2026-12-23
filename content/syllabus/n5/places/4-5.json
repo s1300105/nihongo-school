@@ -29,8 +29,8 @@
     ["パンは箱の中に入れました。", "I put the bread in the box."],
     ["その箱は私が持ちます。", "I'll carry that box."],
     ["財布を持ちましたか。", "Have you got your wallet?"],
-    ["かっぱさんはコップを二つ持ちました。", "Kappa carried two cups."],
-    ["コップは箱の上に置きました。", "I put the cups on top of the box."],
+    ["かっぱさんはコップを二つ持ちました。", "Kappa carried two glasses."],
+    ["コップは箱の上に置きました。", "I put the glasses on top of the box."],
     ["お茶はどこに置きますか。", "Where do I put the green tea?"],
     ["お菓子はお皿の上に置きます。", "I put the sweets on the plate."],
     ["箸を使いますか。", "Do you use chopsticks?"],
@@ -53,7 +53,7 @@
     ["その塩を取りましょうか。", "Shall I pass you that salt?"],
     ["一緒に作りましょうか。", "Shall we make it together?"],
     ["お皿を洗いましょうか。", "Shall I wash the plates?"],
-    ["コップをいくつ出しましょうか。", "How many cups shall I put out?"],
+    ["コップをいくつ出しましょうか。", "How many glasses shall I put out?"],
     ["三つ出します。", "I'll put out three."],
     ["私の箸を使いませんか。", "Would you like to use my chopsticks?"],
     ["お金は財布に入れましょう。", "Let's put the money in the wallet."],
@@ -82,7 +82,7 @@
   "homework": [
     ["お茶を[入れるましょうか]。", "入れましょうか", "入れましたか", "Shall I make some green tea?", "入れる is a る-verb: drop る and add ましょうか, so 入れましょうか."],
     ["箱[を]りんごを入れます。", "に", "で", "I put the apples in the box.", "With 入れる, the place the thing goes into takes に: 箱に入れます."],
-    ["コップは箱の上[で]置きました。", "に", "を", "I put the cups on top of the box.", "With 置く, the place where the thing ends up takes に: 箱の上に置きました."],
+    ["コップは箱の上[で]置きました。", "に", "を", "I put the glasses on top of the box.", "With 置く, the place where the thing ends up takes に: 箱の上に置きました."],
     ["持ち[ます]か。", "ましょう", "ません", "Shall I carry it?", "To offer to do something, use ましょうか: 持ちましょうか. 持ちますか only asks if they will carry it."]
   ],
   "translate": [
@@ -92,10 +92,10 @@
     ["Shall I carry that box?", "[この]箱を持ちましょうか。", "その", "あの", "The teacher wrote “that box”, so it is その箱; この箱 is this box."]
   ],
   "essay": [
-    {"title": "Five cups", "lines": [
-      ["コップは五つあります。", "There are five cups."],
+    {"title": "Five glasses", "lines": [
+      ["コップは五つあります。", "There are five glasses."],
       ["三つは箱の上に置きました。", "I put three on top of the box."],
-      ["[三つ]は箱の中に入れました。", "二つ", "二本", "I put two in the box.", "There are five cups and three are on the box, so two are in it: 二つ."],
+      ["[三つ]は箱の中に入れました。", "二つ", "二本", "I put two in the box.", "There are five glasses and three are on the box, so two are in it: 二つ."],
       ["お皿は私が出します。", "I'll put out the plates."]
     ]},
     {"title": "Kappa makes the tea", "lines": [

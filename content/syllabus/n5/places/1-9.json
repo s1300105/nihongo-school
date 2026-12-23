@@ -83,8 +83,8 @@
       ["you", "こんにちは、先生。", "Say hello to your teacher.", ["こんにちは、きつねさん。", "もしもし、こんにちは。", "こんにちは。"], ["しつれいします。", "ごめんなさい。"]],
       ["kitsune", "友達も留学生ですか。", "Is your friend an exchange student too?"],
       ["you", "はい、友達も留学生です。", "Say yes, your friend is an exchange student too.", ["はい、そうです。", "ええ、そうです。", "ええ、友達も留学生です。", "はい、留学生です。", "ええ、留学生です。"], ["いいえ、先生です。", "はい、友達は日本人です。"]],
-      ["kitsune", "そうですか。友達は大使館の人ですか。", "I see. Is your friend from the embassy?"],
-      ["you", "いいえ、大使館の人じゃないです。", "Say no, your friend isn't from the embassy.", ["いいえ、友達は大使館の人じゃないです。", "いいえ、留学生です。"], ["はい、大使館の人です。", "ええ、そうです。"]],
+      ["kitsune", "そうですか。友達も日本語の学生ですか。", "I see. Is your friend a student of Japanese too?"],
+      ["you", "はい、日本語の学生です。", "Say yes, your friend is a student of Japanese.", ["はい、友達も日本語の学生です。", "ええ、日本語の学生です。", "ええ、友達も日本語の学生です。", "はい、そうです。", "ええ、そうです。"], ["はい、英語の学生です。", "いいえ、日本語の先生です。"]],
       ["kitsune", "そうですか。どうもありがとうございます。", "I see. Thank you very much."],
       ["you", "どういたしまして。", "Say you're welcome.", ["いいえ。", "いいえ、どういたしまして。", "どういたしまして、先生。"], ["ごめんなさい。", "ようこそ。"]],
       ["kitsune", "はい。しつれいします。", "OK. Goodbye. (the polite way to end a call)"]

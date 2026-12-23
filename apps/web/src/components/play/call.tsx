@@ -81,7 +81,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
 
   useEffect(() => {
     alive.current = true;
-    preloadSounds(SOUNDS.call);
+    preloadSounds(meet ? SOUNDS.meet : SOUNDS.call);
     setEnglish(localStorage.getItem(EN_KEY) !== "0");
     return () => {
       alive.current = false;

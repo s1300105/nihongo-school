@@ -120,7 +120,7 @@ function Play({
   useEffect(() => {
     setSoundState(soundOn());
     const homework = exercises.some((e) => e.kind === "fix" || e.kind === "mark");
-    preloadSounds(homework ? SOUNDS.homework : SOUNDS.lesson);
+    preloadSounds(once ? SOUNDS.test : homework ? SOUNDS.homework : SOUNDS.lesson);
   }, []);
 
   // After "Can't listen now", the rest of the lesson asks nothing by ear: what can be read is shown as text

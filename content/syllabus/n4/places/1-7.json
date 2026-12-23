@@ -20,7 +20,7 @@
     ["お礼にお菓子をもらいました。", "I got some sweets as a thank-you.", ["お菓子をお礼にもらいました。"]],
     ["おじいさんにお礼を言いました。", "I thanked the old man.", ["お礼をおじいさんに言いました。"]],
     ["お礼の手紙を書きました。", "I wrote a thank-you letter."],
-    ["これはお礼です。どうぞ。", "This is a thank-you. Please take it."],
+    ["これはお礼です。どうぞ。", "Here's a little something to say thank you. Please take it."],
     ["かばんと箱を取り替えました。", "We swapped the bag for the box."],
     ["この服を取り替えてください。", "Please exchange these clothes."],
     ["古い糸を新しい糸に取り替えます。", "I'll replace the old thread with new thread."],
@@ -36,7 +36,7 @@
     ["これは誰の忘れ物ですか。", "Who left this behind?"],
     ["受付に忘れ物があります。", "There's something left behind at the front desk.", ["忘れ物が受付にあります。"]],
     ["電車に忘れ物をしました。", "I left something on the train."],
-    ["船の人の忘れ物を届けました。", "We took the man from the ship the thing he left behind."],
+    ["船の人の忘れ物を届けました。", "We delivered the item the man from the ship had left behind."],
     ["道でペンを拾いました。", "I picked up a pen in the street.", ["ペンを道で拾いました。"]],
     ["かっぱさんが消しゴムを拾いました。", "Kappa picked up an eraser."],
     ["道でお金を拾いました。", "I picked up some money in the street.", ["お金を道で拾いました。"]],
@@ -69,13 +69,13 @@
     ["sailor", "見つかった。よかった。届けてくれてありがとう。", "I'm so glad it turned up. Thanks for delivering it."],
     ["kappa", "これ、船の上で拾ったよ。消しゴム。", "I picked this up on the ship. An eraser."],
     ["sailor", "それも私のです。拾ってくれてありがとう。", "That's mine too. Thanks for picking it up."],
-    ["sailor", "これはお礼です。どうぞ。", "This is a thank-you. Please take it."],
+    ["sailor", "これはお礼です。どうぞ。", "Here's a little something to say thank you. Please take it."],
     ["you", "ありがとうございます。", "Thank you."]
   ],
   "questions": [
     ["What does the man from the ship get back?", "His suitcase", "A box of rice and miso", "A pen"],
     ["What did Kappa pick up on the ship?", "An eraser", "A key", "Some money"],
-    ["What does the man from the ship do at the end?", "He gives a thank-you", "He asks for money", "He leaves on the ship"]
+    ["What does the man from the ship do at the end?", "He gives them a thank-you gift", "He asks for money", "He leaves on the ship"]
   ],
   "homework": [
     ["拾って[あげて]ありがとう。", "くれて", "もらって", "Thanks for picking it up.", "To thank someone for what they did for you, say 〜てくれてありがとう."],

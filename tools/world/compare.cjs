@@ -47,6 +47,17 @@ const { chromium } = require("playwright-core"),
     throw Error(
       "Expected distinct towns from this grade: " + available.join(","),
     );
+  const first = process.argv.find((arg) => arg.startsWith("--first-load="));
+  const radius = first && Number(first.split("=")[1]);
+  if (
+    first &&
+    (!scan ||
+      !/^--first-load=[1-9]\d*$/.test(first) ||
+      radius >= 50 ||
+      walk ||
+      process.argv.includes("--markers"))
+  )
+    throw Error("--first-load requires a plain scan and a radius from 1 to 49");
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
@@ -64,6 +75,7 @@ const { chromium } = require("playwright-core"),
         .some(
           (flag) =>
             flag !== selection &&
+            flag !== first &&
             ![
               "--low",
               "--vulkan",
@@ -75,13 +87,13 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--towns=name,name] [--markers] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres] [--towns=name,name] [--markers] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
       "Expected two public/world directories and an output directory",
     );
-  const phases = scan ? ["before"] : ["before", "after"];
+  const phases = scan && !first ? ["before"] : ["before", "after"];
   for (const name of phases)
     fs.mkdirSync(path.join(out, name), { recursive: true });
   for (const name of phases)
@@ -111,7 +123,28 @@ const { chromium } = require("playwright-core"),
           setup(b) {
             b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => {
               loadedScene = true;
-              const source = fs.readFileSync(a.path, "utf8");
+              let source = fs.readFileSync(a.path, "utf8");
+              if (first) {
+                // Only the in-memory test bundle changes. Hold the outer ring
+                // back until both renders have had the same number of frames.
+                for (const call of [
+                  "world.want([focus], REACH_MAP, baking)",
+                  "world.update(dt, focus, REACH_MAP)",
+                ]) {
+                  if (
+                    !source.includes(call) ||
+                    !source.includes("const REACH_MAP = 50;")
+                  )
+                    throw Error("Check the map load hook");
+                  source = source.replace(
+                    call,
+                    call.replace(
+                      "REACH_MAP",
+                      `(location.search.endsWith(",trial") ? ${radius} : REACH_MAP)`,
+                    ),
+                  );
+                }
+              }
               const clip = source.includes("openOver(m)") ? "openOver" : "null";
               const contents =
                 `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
@@ -158,6 +191,7 @@ const { chromium } = require("playwright-core"),
  }
  frame(window.tick*50);
  if(ext&&window.tick>50)gl.endQuery(ext.TIME_ELAPSED_EXT)
+ ${first ? "if(open&&!window.reveal)window.reveal={frame:window.tick, image:gl.canvas.toDataURL()};" : ""}
  if(window.tick===46){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
  const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
  const image=document.createElement("canvas");image.width=w;image.height=h;
@@ -188,7 +222,14 @@ const { chromium } = require("playwright-core"),
  }
  return {image,calls,triangles,gpuMs,...mask}
  }});
- if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
+ if(!ext&&window.tick>=46||window.tick>=102){cancelAnimationFrame(raf);
+ ${
+   first
+     ? `if(!open) throw Error("Map still covered");
+ window.initial = window.files.slice();
+ world.want([focus], REACH_MAP).then(()=>{window.finished=true});`
+     : "window.finished=true;"
+ }}`,
                   );
               const required = [
                 "window.finished=true",
@@ -256,6 +297,19 @@ const { chromium } = require("playwright-core"),
       Math.random = () =>
         (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
     });
+    if (first)
+      await page.addInitScript(() => {
+        const request = window.fetch;
+        window.files = [];
+        window.fetch = (input, ...args) => {
+          const file = new URL(
+            input instanceof Request ? input.url : input,
+            location.href,
+          ).pathname;
+          if (file.startsWith("/world/")) window.files.push(file.slice(7));
+          return request(input, ...args);
+        };
+      });
     page.on("pageerror", (e) => console.log("error", e.message));
     page.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 250));
@@ -282,7 +336,7 @@ const { chromium } = require("playwright-core"),
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
     for (const d of scan
-      ? Array.from({ length: walk ? 1 : 9 }, (_, i) => i)
+      ? Array.from({ length: walk || first ? 1 : 9 }, (_, i) => i)
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
@@ -298,7 +352,7 @@ const { chromium } = require("playwright-core"),
         )
           continue;
         for (const phase of order) {
-          folder = phase === "before" ? before : after;
+          folder = phase === "before" || first ? before : after;
           const q = quality + "," + d;
           await page.goto(
             "http://localhost/?" +
@@ -306,7 +360,11 @@ const { chromium } = require("playwright-core"),
               t +
               "," +
               q +
-              (reuse && phase === "after" ? ",reuse" : ""),
+              (first && phase === "after"
+                ? ",trial"
+                : reuse && phase === "after"
+                  ? ",reuse"
+                  : ""),
           );
           await page.waitForFunction(() => window.finished, null, {
             timeout: 30000,
@@ -389,6 +447,34 @@ const { chromium } = require("playwright-core"),
                 : null,
             };
           });
+          if (first) {
+            const { initial, files, reveal } = await page.evaluate(() => ({
+              reveal: window.reveal,
+              initial: window.initial,
+              files: window.files,
+            }));
+            if (
+              !initial.includes("kappa.glb") ||
+              !initial.some((f) => f.endsWith("region.json")) ||
+              !initial.some((f) => f.includes("/kit.")) ||
+              !initial.some((f) => f.includes("/tile-"))
+            )
+              throw Error("Missing map requests: " + initial);
+            const sizes = (list) =>
+              list.map((file) => [
+                file,
+                fs.statSync(path.join(folder, file)).size,
+              ]);
+            const visible = Buffer.from(reveal.image.split(",")[1], "base64");
+            if (visible.length < 50000) throw Error("No first frame");
+            fs.writeFileSync(
+              path.join(out, phase, t + q + "-open.png"),
+              visible,
+            );
+            stats.uncovered = reveal.frame;
+            stats.initial = sizes(initial);
+            stats.later = sizes(files.slice(initial.length));
+          }
           if (stats.quality !== quality)
             throw Error("Unexpected quality: " + stats.quality);
           if (reuse && typeof stats.mirrorSkipped !== "boolean")

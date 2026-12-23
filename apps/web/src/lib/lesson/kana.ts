@@ -159,8 +159,9 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
  * does not pass because it shares a long ending with the answer (はい、もう行きません。しつれいします。):
  *  1. a candidate that is one of the answers (or its reading), by sound, passes;
  *  2. if the best candidate is one of the wrong answers (or its reading), it is wrong;
- *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside; the rest are judged
- *     by saidRight.
+ *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside, and so is one with a
+ *     number no answer has (三枚 for 二枚); the rest are judged by saidRight, against the answers they leave no part
+ *     out of (はい、あります。 for はい、二枚あります。).
  * Numbers heard as digits are read both ways (withNumbersRead), and each step also compares the line and what was
  * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
  * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
@@ -181,9 +182,22 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   };
   if (said.some((g) => g.some((h) => right.includes(h))) || saidD.some((d) => rightD.includes(d))) return true;
   if (said[0]?.some((h) => off.includes(h)) || (saidD.length > 0 && offD.includes(saidD[0]))) return false;
-  const rest = said.filter((_, i) => !isOff(i));
-  return saidRight(rest.flat(), answers);
+  const counts = new Set(answers.flatMap(countsIn));
+  const miscounts = (h: string) => counts.size > 0 && countsIn(h).some((n) => !counts.has(n));
+  return heard.some((h, i) => !isOff(i) && !miscounts(h) && said[i].some((x) => saidRight([x], answers.filter((a) => !leavesOut(x, a)))));
 }
+
+/** The counted numbers of a line: 二枚 and 2枚 are both 2. */
+const countsIn = (s: string) => numbersAsDigits(s).match(new RegExp(`\\d+(?=[${COUNTER}])`, "g")) ?? [];
+
+/** How long a line is to say: a kanji is about two kana. はい and いいえ say nothing the rest does not. */
+const sayLength = (s: string) => [...bySound(s).replace(/^(はい|ええ|いいえ)/, "")].reduce((n, ch) => n + (/[\u4e00-\u9fff\d]/.test(ch) ? 2 : 1), 0);
+/** Whether what was heard is too short to hold all of the answer. A particle or two lost is only how it was heard; a
+ * word lost is something not said (少し, 昨日の). */
+const leavesOut = (heard: string, answer: string) => {
+  const whole = sayLength(answer);
+  return whole - sayLength(heard) >= Math.max(3, whole * 0.15);
+};
 
 const KANJI_DIGIT: Record<string, number> = { 〇: 0, 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 const KANJI_UNIT: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };

@@ -228,10 +228,10 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
     return true;
   };
-  /** Whether the last question showed this sentence's English (under a gap to fill). */
+  /** Whether the last question showed this sentence's English: under a gap to fill, or after a wrong answer by ear. */
   const justTold = (s: BuiltSentence): boolean => {
     const last = out.at(-1);
-    return last?.kind === "fill" && last.en === s.en;
+    return (last?.kind === "fill" && last.en === s.en) || (last?.kind === "listen" && last.say === s.ja);
   };
   /** The same, and the item it is about counts as met once more, if it is really shown. */
   const show = (x: Exercise, code: string, codes: string[] = [code]): boolean => {
@@ -408,7 +408,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       for (const before of fresh.slice(0, i).reverse())
         if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
     };
-    // (a gap shows its sentence's English: not that sentence next, whose meaning was just read. Another one; with no
+    // (not the sentence of the question just before, whose English that one shows: another one; with no
     // other, the word before it is asked in between; and when that cannot be, the sentence is left out here)
     let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x)) ?? readable[0]);
     const between = !!s && justTold(s);

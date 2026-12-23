@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { placeStops, type PlaceProgress } from "@/lib/journey";
 import type { Region } from "./region";
-import { setSizes, withSquares } from "./squares";
+import { setColor, setSizes, withSquares } from "./squares";
 
 const market = JSON.parse(readFileSync(join(__dirname, "../../../public/world/n5-market/region.json"), "utf8")) as Region;
 const places = (practice: number): PlaceProgress[] =>
@@ -22,5 +22,16 @@ describe("withSquares", () => {
     const at = [...squares.map((p) => p.t), exit!.t].map((t) => t * length);
     for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBeGreaterThan(1.9);
     market.places.forEach((p, i) => expect(squares[i * 3]).toEqual(p));
+  });
+});
+
+describe("setColor", () => {
+  it("gives the squares of a set one colour, and the next set another", () => {
+    const colors = placeStops(places(7), null).map((s) => setColor(s)?.main);
+    for (let i = 0; i < colors.length; i += 3) {
+      expect(new Set(colors.slice(i, i + 3)).size).toBe(1);
+      if (i) expect(colors[i]).not.toBe(colors[i - 1]);
+    }
+    expect(setColor(placeStops(places(0), null)[0])).toBeNull();
   });
 });

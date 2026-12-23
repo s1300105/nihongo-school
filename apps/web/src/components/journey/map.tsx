@@ -24,7 +24,7 @@ import { Introduction } from "./introduction";
 import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
 import { KAPPA_W, loadRegion, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
-import { setSizes, withSquares } from "./squares";
+import { setColor, setSizes, withSquares } from "./squares";
 
 /** The 3D scene with three.js, by far the largest script of the site: it comes after the page, which can be used
  * meanwhile. Asked for as soon as this file runs, so the map does not wait longer for it. */
@@ -435,6 +435,7 @@ export function JourneyMap({
             names={region.places.map((_, i) => nameOf(i))}
             stateOf={stateOf}
             detailOf={progressOf}
+            colorOf={(i) => setColor(stops?.[i])}
             selected={selected}
             onChoose={choose}
             meet={meet}
@@ -476,6 +477,7 @@ export function JourneyMap({
         ) : null}
         {region?.places.map((_, i) => {
           const state = stateOf(i);
+          const set = setColor(stops?.[i]);
           return (
             <button
               key={i}
@@ -489,12 +491,13 @@ export function JourneyMap({
               className={`absolute top-0 left-0 flex ${(stops?.[i]?.part?.n ?? 1) > 1 ? "size-8" : "size-9"} items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
                 state === "locked" ? "cursor-default" : ""
               } ${selected === i ? "size-11" : ""}`}
-              style={{ visibility: "hidden" }}
+              // (the squares of a set share a colour: around each, and under a lock)
+              style={{ visibility: "hidden", ...setStyle(set, state) }}
             >
               <PlaceIcon state={state} />
               {/* How many of its lessons are done: a dot each, green when done, yellow when begun. */}
               {stops?.[i]?.lessons.length ? (
-                <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm">
+                <span aria-hidden className="absolute top-full left-1/2 mt-1 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-1 py-0.5 shadow-sm" style={set ? { background: set.soft, boxShadow: `0 0 0 1.5px ${set.main}` } : undefined}>
                   {stops[i].lessons.map((x, k) => (
                     <span key={k} className={`${stops[i].lessons.length > 5 ? "size-1.5" : "size-2"} rounded-full ${x.status === "done" ? "bg-kappa" : x.parts ? "bg-xp" : "bg-stone-300"}`} />
                   ))}
@@ -740,6 +743,10 @@ const PLACE_COLORS: Record<State, string> = {
   locked: "bg-stone-300 text-white",
 };
 
+/** A square of a set, in the set's colour. */
+const setStyle = (set: ReturnType<typeof setColor>, state: State) =>
+  set ? { borderColor: set.main, ...(state === "locked" ? { background: set.soft, color: set.main } : {}) } : {};
+
 function PlaceIcon({ state }: { state: State }) {
   if (state === "done") return <Check className="size-4" strokeWidth={3.5} aria-hidden />;
   if (state === "current") return <Play className="size-4" fill="currentColor" aria-hidden />;
@@ -753,6 +760,7 @@ function PlaceList({
   names,
   stateOf,
   detailOf,
+  colorOf,
   selected,
   onChoose,
   meet,
@@ -763,6 +771,8 @@ function PlaceList({
   stateOf: (i: number) => State;
   /** how many of a place's lessons are done, to say after its name (", 1 of 3 lessons done") */
   detailOf: (i: number) => string;
+  /** the colour of the set a square belongs to */
+  colorOf: (i: number) => ReturnType<typeof setColor>;
   selected: number;
   onChoose: (i: number) => void;
   /** a yokai on the road: with no road to walk, the talk is on a page of its own */
@@ -794,7 +804,10 @@ function PlaceList({
                 aria-label={`${name}${state === "locked" ? " (locked)" : ""}${detailOf(i)}`}
                 className={`${row} ${selected === i ? "border-kappa bg-white" : "border-transparent bg-white/60"} ${state === "locked" ? "text-stone-500" : ""}`}
               >
-                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-white ${PLACE_COLORS[state]}`}>
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-white ${PLACE_COLORS[state]}`}
+                  style={setStyle(colorOf(i), state)}
+                >
                   <PlaceIcon state={state} />
                 </span>
                 {name}
@@ -903,6 +916,7 @@ function NextTownCard({
 function StartCard({ stop }: { stop: Stop }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
+  const set = setColor(stop);
   const verb = !x ? "Start" : x.replay ? "Practice" : x.parts ? "Continue" : "Start";
   return (
     <Link
@@ -912,15 +926,14 @@ function StartCard({ stop }: { stop: Stop }) {
     >
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
-        <p className="flex items-baseline gap-1.5 text-[17px] leading-tight font-black text-stone-800">
-          <span className="truncate">{stop.name ?? "Next place"}</span>
+        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
+        <span className="mt-1.5 flex items-center gap-2">
           {stop.part ? (
-            <span className="shrink-0 text-sm text-stone-500">
+            <span className="shrink-0 rounded-full px-1.5 text-xs font-black" style={set ? { background: set.soft, color: set.main } : undefined}>
               {stop.part.n}/{stop.part.of}
             </span>
           ) : null}
-        </p>
-        <span className="mt-1.5 flex gap-1" aria-hidden>
+          <span className="flex min-w-0 flex-1 gap-1" aria-hidden>
           {stop.lessons.map((l, k) => (
             <span
               key={k}
@@ -930,6 +943,7 @@ function StartCard({ stop }: { stop: Stop }) {
               }`}
             />
           ))}
+        </span>
         </span>
       </div>
       <span className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-8px_rgba(27,154,91,0.85)]">

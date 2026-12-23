@@ -120,11 +120,11 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kappa", "もしもし、かっぱです。財布をなくしました。私の財布はどこにありますか。", "Hello, it's Kappa. I've lost my wallet. Where is my wallet?"],
-      ["you", "電車の中にありますよ。", "Tell Kappa it's on the train.", ["財布は電車の中にあります。", "電車の中にあります。"], ["電車の中にいますよ。", "電車の後ろにありますよ。"]],
+      ["you", "交番にありますよ。", "Tell Kappa it's at the police box.", ["財布は交番にあります。", "財布は交番にありますよ。", "交番にあります。"], ["交番にいますよ。", "駅にありますよ。"]],
       ["kappa", "ありがとうございます！ 今、どこにいますか。", "Thank you! Where are you now?"],
       ["you", "交番の前にいます。", "Say you're in front of the police box.", ["今、交番の前にいます。"], ["交番の前にあります。", "交番の後ろにいます。"]],
       ["kappa", "切符はありますか。", "Do you have the tickets?"],
-      ["you", "はい、二枚あります。", "Say yes, you have two.", ["はい、あります。", "はい、切符は二枚あります。"], ["はい、二枚います。", "いいえ、ありません。"]],
+      ["you", "はい、二枚あります。", "Say yes, you have two.", ["はい、切符は二枚あります。", "二枚あります。"], ["はい、二枚います。", "いいえ、ありません。"]],
       ["kappa", "電車は十一時に出ますよ。", "The train leaves at 11:00, you know."],
       ["you", "はい、今行きます。", "Say OK, you're coming now.", ["今行きます。"], ["はい、今帰ります。", "はい、昨日行きました。"]],
       ["kappa", "はい、しつれいします。", "OK, goodbye."]

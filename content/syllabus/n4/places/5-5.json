@@ -116,12 +116,12 @@
     "about": "Kitsune is reading a map at the island crossroads.",
     "lines": [
       ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
-      ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
+      ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["島の学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
       ["kitsune", "場所はわかりますか。", "Do you know where it is?"],
       ["you", "はい。店の裏です。", "Say yes, it's behind the shop.", ["店の裏です。"], ["はい。店の表です。", "いいえ。店の裏です。"]],
-      ["kitsune", "そうですか。いい場所ですよ。", "I see. It's a nice spot."],
-      ["you", "ありがとうございます。", "Thank Kitsune.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
-      ["kitsune", "では、また。", "See you."]
+      ["kitsune", "そうですか。学校で何がありますか。", "I see. What's happening at the school?"],
+      ["you", "人魚さんが泳ぎ方を教えます。", "Say Ningyo is going to teach how to swim.", ["人魚さんが、子どもたちに泳ぎ方を教えます。"], ["人魚さんが泳ぎ方を習います。", "人魚さんが料理を教えます。"]],
+      ["kitsune", "いいですね。では、また。", "How nice. See you."]
     ]
   }
 }

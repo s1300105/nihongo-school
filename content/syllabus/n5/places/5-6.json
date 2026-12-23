@@ -106,7 +106,7 @@
       ["chochin", "もしもし、提灯です！今、どこにいますか。", "Hello, it's Chochin! Where are you now?"],
       ["you", "たぬきさんの店にいます。", "Say you're at Tanuki's stall.", ["今、たぬきさんの店にいます。"], ["たぬきさんの店にあります。", "たぬきさんの店に帰りました。"]],
       ["chochin", "たぬきさんの店は賑やかですか。", "Is Tanuki's stall lively?"],
-      ["you", "はい、とても賑やかです。", "Say yes, it's very lively.", ["はい、賑やかです。", "とても賑やかです。"], ["いいえ、あまり賑やかじゃないです。", "はい、とても静かです。"]],
+      ["you", "はい、とても賑やかです。", "Say yes, it's very lively.", ["とても賑やかです。"], ["いいえ、あまり賑やかじゃないです。", "はい、とても静かです。"]],
       ["chochin", "七時から歌があります。歌は上手ですか。", "There's singing from 7:00. Are you good at singing?"],
       ["you", "いいえ、下手です。", "Say no, you're bad at it.", ["いいえ、歌は下手です。", "下手です。", "いいえ、上手じゃないです。"], ["はい、上手です。", "いいえ、下手じゃないです。"]],
       ["chochin", "私も歌います！一緒に歌いませんか。", "I'm singing too! Won't you sing with me?"],

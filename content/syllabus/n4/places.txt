@@ -151,7 +151,7 @@ grammar: G139
 use: 島 向かう 進む 乗り換える 乗り物 急行 特急
 know: オートバイ 汽車
 grammar: G124
--- 2 | The little port | 島の港で人魚に会う | Say what you can and can't do
+-- 2 | The little harbor | 島の港で人魚に会う | Say what you can and can't do
 use: 慣れる できるだけ なるべく 背中 腕 指 首
 know: 僕
 grammar: G111
@@ -159,7 +159,7 @@ grammar: G111
 use: 急 踏む 通る 隅 真ん中 周り
 know: 駐車場 ビル エスカレーター
 grammar: G152
--- 4 | The tangerine terraces | 段々畑のみかん | Do two things at once
+-- 4 | The mandarin orange terraces | 段々畑のみかん | Do two things at once
 use: ぶどう 日 昼間 生活 運動 合う 簡単
 know: 試験 予習
 grammar: G108
@@ -179,7 +179,7 @@ grammar: G112
 use: 習慣 たいてい たまに だいたい 普通 太る 痩せる
 know: 数学 科学
 grammar: G115
--- 9 | The port at dusk | 夕方の港 | Say how you make something
+-- 9 | The harbor at dusk | 夕方の港 | Say how you make something
 use: 変 塗る はっきり 文化 歴史 建てる
 know: 戦争
 grammar: G116

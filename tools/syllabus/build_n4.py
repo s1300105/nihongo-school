@@ -68,7 +68,7 @@ FIX = {
 
 # Written form -> fields to replace (pos, meaning_en, jmdict_seq). For rows whose word FIX replaces (然る is
 # another word; 叱る takes its place, so its part of speech, meaning and dictionary number change too), and for
-# meanings that must show the direction of giving (G117) or the part of speech the lessons practise.
+# meanings that must show the direction of giving (G117) or the part of speech the lessons practice.
 OVERRIDE = {
     "叱る": {"pos": "verb", "meaning_en": "to scold", "jmdict_seq": ""},
     "くれる": {"meaning_en": "to give (to me or someone in my group)"},
@@ -77,6 +77,12 @@ OVERRIDE = {
     "あいさつ": {"meaning_en": "greeting"},
     "なかなか": {"pos": "adverb"},
     "届ける": {"meaning_en": "to deliver"},
+    # American spelling (docs/教材の書き方.md, 3 節)
+    "味": {"meaning_en": "flavor"},
+    "近所": {"meaning_en": "neighborhood"},
+    "港": {"meaning_en": "harbor"},
+    "入院": {"meaning_en": "hospital admission"},
+    "君": {"meaning_en": "you (informal, to a friend or someone younger)"},
 }
 
 # Not taught in N4.

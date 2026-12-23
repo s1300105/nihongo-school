@@ -45,7 +45,7 @@
     ["黒いズボンと白い靴下を履きます。", "I'll wear black trousers and white socks."],
     ["セーターを着ていますから、寒くないです。", "I'm wearing a sweater, so I'm not cold."],
     ["兄は青いネクタイを締めています。", "My older brother is wearing a blue tie."],
-    ["この上着のボタンは何色ですか。", "What colour are the buttons on this jacket?"],
+    ["この上着のボタンは何色ですか。", "What color are the buttons on this jacket?"],
     ["おばさんはいつも赤い服を着ています。", "My aunt always wears red clothes."],
     ["男の先生はネクタイを締めています。", "The male teacher is wearing a tie."],
     ["女の学生がかばんを持っています。", "A female student is holding a bag."],
@@ -53,7 +53,7 @@
     ["かわいい傘ですね。", "What a cute umbrella!"]
   ],
   "dialogue": [
-    ["chochin", "雨は嫌いです。傘が欲しいです。", "I hate rain. I want an umbrella."],
+    ["chochin", "雨は嫌いです。傘が欲しいです。", "I don't like rain. I want an umbrella."],
     ["you", "この赤い傘はどうですか。", "How about this red umbrella?"],
     ["chochin", "きれいですね。いくらですか。", "It's pretty. How much is it?"],
     ["tanuki", "三千円ですよ。ちょっと高いですね。", "It's 3,000 yen. A little expensive, isn't it?"],
@@ -61,7 +61,7 @@
     ["chochin", "この赤い傘をください。", "I'll take this red umbrella, please."]
   ],
   "questions": [
-    ["Why does Chochin want an umbrella?", "Chochin hates rain", "Chochin's umbrella is old", "It's a present for Kappa"],
+    ["Why does Chochin want an umbrella?", "Chochin doesn't like rain", "Chochin's umbrella is old", "It's a present for Kappa"],
     ["How much is the red umbrella?", "3,000 yen", "300 yen", "1,500 yen"],
     ["Why doesn't Kappa put up an umbrella?", "He loves rain", "He has no money", "He lost his umbrella"]
   ],

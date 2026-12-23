@@ -17,7 +17,7 @@
     ["夏は、特に夜の空がきれいです。", "In summer, the night sky is especially beautiful."],
     ["特に好きな料理は、ありますか。", "Is there a food you especially like?"],
     ["例えば、カサさんの茶屋や、鬼さんのお祭りです。", "For example, Kasa's teahouse and Oni's festival."],
-    ["例えば、人魚さんの島は、みかんがおいしかったです。", "For example, the oranges on Ningyo's island were delicious."],
+    ["例えば、人魚さんの島は、みかんがおいしかったです。", "For example, the mandarin oranges on Ningyo's island were delicious."],
     ["いろいろな町に行きました。例えば、古い家の町です。", "We went to all sorts of towns. For example, the town of old houses."],
     ["やっぱり、旅行は楽しいですね。", "Traveling really is fun, isn't it?"],
     ["やっぱり、かっぱさんはよく食べますね。", "Kappa sure does eat a lot, as always."],
@@ -38,11 +38,11 @@
     ["やっぱり、うちがいちばんです。", "Home really is the best."],
     ["なるほど、獏さんは眠くなってきましたね。", "I see, Baku is getting sleepy."],
     ["旅行の写真を、うちの家族に見せます。", "I'll show the travel photos to my family."],
-    ["特に、いったんさんと港で会った日を忘れません。", "I especially won't forget the day we met Ittan at the port."],
+    ["特に、いったんさんと港で会った日を忘れません。", "I especially won't forget the day we met Ittan at the harbor."],
     ["例えば、鬼さんの太鼓は、とても大きい音でした。", "For example, Oni's drum made a very big sound."],
-    ["獏さんは、やっぱり旅行の話が好きです。", "Baku really does love travel stories."],
+    ["獏さんは、やっぱり旅行の話が好きです。", "Baku really does like travel stories."],
     ["うちに帰ったら、また日記を読みます。", "When I get home, I'll read my diary again."],
-    ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is almost over."],
+    ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is already over."],
     ["獏さんは、眠くなってきました。", "Baku has been getting sleepy."],
     ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."],
     ["夏の間、いろいろな町を歩いてきました。", "All summer, we've walked through all kinds of towns."],
@@ -50,19 +50,19 @@
     ["茶屋で、お茶を買ってきます。", "I'll go buy some tea at the teahouse and come back."],
     ["特に昼休みが好きです。", "I especially like lunch break."],
     ["特に世界の話が好きです。", "I especially like stories about the world."],
-    ["例えば、最も楽しかった町は港です。", "For example, the town I enjoyed most was the harbour."]
+    ["例えば、最も楽しかった町は港です。", "For example, the town I enjoyed most was the harbor."]
   ],
   "dialogue": [
     ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],
     ["baku", "旅行で、特に楽しかった町はどこ？", "Which town was especially fun on your trip?"],
     ["you", "全部楽しかったです。例えば、カサさんの茶屋や、鬼さんのお祭りです。", "They were all fun. For example, Kasa's teahouse and Oni's festival."],
-    ["kappa", "やっぱり、人魚さんの島のみかんがいちばんだよ。", "The oranges on Ningyo's island were the best, though."],
+    ["kappa", "やっぱり、人魚さんの島のみかんがいちばんだよ。", "The mandarin oranges on Ningyo's island were the best, though."],
     ["baku", "なるほど……。かっぱさんは、食べ物の話が好きだね。", "I see… Kappa likes talking about food."],
     ["you", "旅行が終わったら、うちに帰って、また日記を読みます。", "When the trip is over, I'll go home and read my diary again."]
   ],
   "questions": [
     ["What can you see far away?", "The old town", "The sea", "A lighthouse"],
-    ["What does Kappa say was the best?", "The oranges on Ningyo's island", "Oni's drum", "Nekomata's fish"],
+    ["What does Kappa say was the best?", "The mandarin oranges on Ningyo's island", "Oni's drum", "Nekomata's fish"],
     ["What will you do after the trip?", "Go home and read the diary again", "Go to Africa", "Work at an inn"]
   ],
   "homework": [

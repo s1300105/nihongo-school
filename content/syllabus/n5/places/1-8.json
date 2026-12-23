@@ -80,8 +80,8 @@
       ["kitsune", "こんにちは！友達は留学生ですか。", "Hello! Is your friend an international student?"],
       ["you", "はい、友達も留学生です。", "Say yes, your friend is an international student too.", ["はい、留学生です。", "はい、そうです。", "友達も留学生です。"], ["いいえ、友達は留学生じゃないです。", "はい、友達は先生です。"]],
       ["kitsune", "そうですか。何語の学生ですか。", "I see. What language does your friend study?"],
-      ["you", "日本語の学生です。", "Say your friend studies Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
-      ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I teach Japanese."],
+      ["you", "日本語の学生です。", "Say your friend is a student of Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
+      ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I'm a Japanese language teacher."],
       ["you", "よろしくおねがいします、先生。", "Ask the teacher to look after your friend.", ["よろしくおねがいします。", "先生、よろしくおねがいします。"], ["おやすみなさい、先生。", "さようなら、先生。"]],
       ["kitsune", "はい、よろしくおねがいします。さようなら！", "Yes, please treat me well. Goodbye!"]
     ]

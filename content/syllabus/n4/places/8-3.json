@@ -5,7 +5,7 @@
     "受ける": ["to take (a test); to receive", "試験を受けました。", "I took an exam."],
     "過ぎる": ["to pass; to go past", "六時を過ぎました。", "It's past 6:00."],
     "経験": ["experience", "旅行は、いい経験になりました。", "The trip was a good experience."],
-    "研究": ["research; study", "獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
+    "研究": ["research; study", "獏さんは、夢の研究が好きです。", "Baku likes studying dreams."],
     "研究室": ["laboratory; professor's office", "大学の研究室で働きました。", "I worked in a university lab."]
   },
   "grammar": {
@@ -29,7 +29,7 @@
     ["湖を過ぎると、坂があります。", "Past the lake, there's a slope."],
     ["旅行は、いい経験になりました。", "The trip was a good experience."],
     ["いろいろな経験をしました。", "I've had all kinds of experiences."],
-    ["獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
+    ["獏さんは、夢の研究が好きです。", "Baku likes studying dreams."],
     ["研究のために、大学に行きます。", "I'll go to university to do research."],
     ["大学の研究室で働きました。", "I worked in a university lab."],
     ["先生の研究室は、三階にあります。", "The professor's office is on the third floor."],
@@ -56,13 +56,13 @@
     ["you", "きれいですね。もっと早く来ればよかったです。", "It's beautiful. I wish we'd come earlier."],
     ["baku", "私は、夢を食べすぎなければよかったです……。", "I wish I hadn't eaten so many dreams…"],
     ["kappa", "獏さんは、どうして夢を食べるの？", "Baku, why do you eat dreams?"],
-    ["baku", "昔から、夢の研究が好きなんです。人の夢は、いい経験になります。", "I've always loved studying dreams. People's dreams are a good experience for me."],
+    ["baku", "昔から、夢の研究が好きなんです。人の夢は、いい経験になります。", "I've always liked studying dreams. People's dreams are a good experience for me."],
     ["you", "じゃ、今夜は私たちの旅行の話をしますね。いい機会です。", "Then tonight we'll tell you about our trip. It's a good chance."]
   ],
   "questions": [
     ["What time is it?", "Past six", "Before noon", "Midnight"],
     ["What does Baku regret?", "Eating too many dreams", "Coming too late", "Forgetting an umbrella"],
-    ["What does Baku love?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
+    ["What does Baku like?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
   ],
   "homework": [
     ["もっと早く[来るばよかった]です。", "来ればよかった", "来るよかった", "I wish I'd come earlier.", "For regret, use the ば-form + よかった: 来ればよかった."],
@@ -83,7 +83,7 @@
       ["草がとてもきれいでした。", "The tall grass was very pretty."]
     ]},
     {"title": "Baku's research", "lines": [
-      ["獏さんは、夢の研究が好きです。", "Baku loves studying dreams."],
+      ["獏さんは、夢の研究が好きです。", "Baku likes studying dreams."],
       ["獏さんは夢を食べすぎて、眠れませんでした。", "Baku ate too many dreams and couldn't sleep."],
       ["「夢を[食べすぎればよかった]」と言いました。", "食べすぎなければよかった", "食べすぎないよかった", "Baku said, “I wish I hadn't eaten so many dreams.”", "For “I wish I hadn't”, use なければよかった."],
       ["今夜は、旅行の話をするいい機会です。", "Tonight is a good chance to talk about our trip."]

@@ -5,7 +5,7 @@
   "read": [["テニス", "tennis"], ["ネクタイ", "necktie"], ["ナイフ", "knife"], ["テキスト", "textbook"], ["ソフト", "software; soft"], ["テスト", "test"], ["ツナ", "tuna"], ["タイ", "Thailand"]],
   "words": {
     "日本語": ["Japanese (the language)", "私は日本語の学生です。", "I'm a student of Japanese."],
-    "英語": ["English (the language)", "英語の先生です。", "I teach English."],
+    "英語": ["English (the language)", "英語の先生です。", "I'm an English teacher."],
     "〜語": ["~ language (日本語, 英語; 何語: which language?)", "タイ語です。", "It's Thai (the language)."],
     "あなた": ["you (careful: Japanese people use names more)", "あなたも学生ですか。", "Are you a student too?"],
     "何": ["what (なに; なん before です, の and counters: 何ですか, 何語)", "名前は何ですか。", "What is your name?"],
@@ -21,10 +21,10 @@
     ["英語ですか。", "Is it English?"],
     ["はい、英語です。", "Yes, it's English."],
     ["先生は誰ですか。", "Who is the teacher?"],
-    ["あなたは日本語の先生ですか。", "Do you teach Japanese?"],
-    ["いいえ、英語の先生です。", "No, I teach English."],
+    ["あなたは日本語の先生ですか。", "Are you a Japanese language teacher?"],
+    ["いいえ、英語の先生です。", "No, I'm an English teacher."],
     ["きつねさんは何語の先生ですか。", "What language does Kitsune teach?"],
-    ["きつねさんは日本語の先生です。", "Kitsune teaches Japanese."],
+    ["きつねさんは日本語の先生です。", "Kitsune is a Japanese language teacher."],
     ["先生の名前は何ですか。", "What is the teacher's name?"],
     ["誰の名前ですか。", "Whose name is it?"],
     ["誰の番号ですか。", "Whose number is it?"],
@@ -62,8 +62,8 @@
       "title": "My English teacher",
       "lines": [
         ["私は英語の学生です。", "I'm a student of English."],
-        ["私の[日本語]の先生は日本人です。", "英語", "何語", "My English teacher is Japanese.", "The title is about the English teacher, so it is 英語の先生. Kitsune is the Japanese teacher."],
-        ["日本語の先生はきつねさんです。", "My Japanese teacher is Kitsune."],
+        ["私の[日本語]の先生は日本人です。", "英語", "何語", "My English teacher is Japanese.", "The title is about the English teacher, so it is 英語の先生. Kitsune is the Japanese language teacher."],
+        ["日本語の先生はきつねさんです。", "My Japanese language teacher is Kitsune."],
         ["きつねさんも日本人です。", "Kitsune is Japanese too."]
       ]
     }

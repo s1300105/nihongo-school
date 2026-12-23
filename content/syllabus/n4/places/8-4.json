@@ -57,7 +57,7 @@
   ],
   "dialogue": [
     ["baku", "旅行の話を聞かせて。", "Tell me about your trip."],
-    ["you", "はい。最初に、港の町でいったんさんに会いました。会えてよかったです。", "OK. First, we met Ittan in the port town. I'm glad we met."],
+    ["you", "はい。最初に、港の町でいったんさんに会いました。会えてよかったです。", "OK. First, we met Ittan in the harbor town. I'm glad we met."],
     ["kappa", "このあいだは、鬼さんの太鼓を聞いたね。", "The other day, we heard Oni's drum."],
     ["you", "島まで船を利用して、人魚さんとも泳ぎました。", "We took a boat to the island and swam with Ningyo too."],
     ["baku", "楽しそう。みんなの話のおかげで、眠くなったよ。", "Sounds fun. Thanks to all your stories, I've gotten sleepy."],
@@ -82,7 +82,7 @@
   ],
   "essay": [
     {"title": "Memories of the trip", "lines": [
-      ["獏さんに、港でいったんさんに会った話をしました。", "We told Baku about meeting Ittan at the harbour."],
+      ["獏さんに、港でいったんさんに会った話をしました。", "We told Baku about meeting Ittan at the harbor."],
       ["いったんさんに[会えばよかった]と言いました。", "会えてよかった", "会うよかった", "I said I was glad we met Ittan.", "You are glad it happened, so use the て-form + よかった."],
       ["このあいだは、鬼さんの太鼓を聞きました。", "The other day, we heard Oni's drum."]
     ]},

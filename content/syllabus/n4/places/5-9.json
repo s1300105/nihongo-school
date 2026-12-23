@@ -4,14 +4,14 @@
     "塗る": ["to paint; to spread on", "船を青く塗りました。", "I painted the boat blue."],
     "はっきり": ["clearly", "島がはっきり見えます。", "I can see the island clearly."],
     "文化": ["culture", "島の文化を勉強します。", "I'll study the island's culture."],
-    "歴史": ["history", "この港には長い歴史があります。", "This port has a long history."],
-    "建てる": ["to build", "港の近くに家を建てました。", "They built a house near the port."],
+    "歴史": ["history", "この港には長い歴史があります。", "This harbor has a long history."],
+    "建てる": ["to build", "港の近くに家を建てました。", "They built a house near the harbor."],
     "戦争": ["war", "戦争の話を本で読みました。", "I read about a war in a book."]
   },
   "grammar": {
     "G116": {
       "explain": "Make something (a certain way): い-adjective without い + くします: 明るい → 明るくします. な-adjective or noun + にします: きれい → きれいにします. Compare 〜くなる / 〜になる, which say it becomes that way by itself.",
-      "examples": [["古い船を明るくします。", "We'll make the old boat bright."], ["港をきれいにしましょう。", "Let's make the port clean."]]
+      "examples": [["古い船を明るくします。", "We'll make the old boat bright."], ["港をきれいにしましょう。", "Let's make the harbor clean."]]
     }
   },
   "sentences": [
@@ -25,54 +25,54 @@
     ["はっきり話してください。", "Please speak clearly."],
     ["人魚さんの声ははっきり聞こえます。", "Ningyo's voice is clear to hear."],
     ["島の文化を勉強します。", "I'll study the island's culture."],
-    ["みかんは島の文化です。", "Tangerines are part of the island's culture."],
+    ["みかんは島の文化です。", "Mandarin oranges are part of the island's culture."],
     ["日本の文化が好きです。", "I like Japanese culture."],
-    ["この港には長い歴史があります。", "This port has a long history."],
+    ["この港には長い歴史があります。", "This harbor has a long history."],
     ["島の歴史を聞きました。", "I heard about the island's history."],
     ["歴史の本を読みます。", "I read history books."],
-    ["港の近くに家を建てました。", "They built a house near the port."],
-    ["昔の人がこの港に家を建てました。", "People built a house at this port long ago."],
+    ["港の近くに家を建てました。", "They built a house near the harbor."],
+    ["昔の人がこの港に家を建てました。", "People built a house at this harbor long ago."],
     ["新しい学校を建てます。", "They'll build a new school."],
     ["戦争の話を本で読みました。", "I read about a war in a book."],
     ["戦争は悪いです。", "War is bad."],
     ["古い船を明るくします。", "We'll make the old boat bright."],
-    ["港をきれいにしましょう。", "Let's make the port clean."],
+    ["港をきれいにしましょう。", "Let's make the harbor clean."],
     ["部屋を暗くして寝ます。", "I'll make the room dark and sleep."],
     ["音を小さくしてください。", "Please turn the sound down."],
     ["門を赤くしました。", "We made the gate red."],
     ["はっきりした色に塗りました。", "We painted it a clear color."],
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
-    ["島とみかんには長い歴史があります。", "The island and its tangerines have a long history."],
-    ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this port long ago was Ningyo's friend."],
-    ["夕方の港ははっきり見えません。", "The port isn't clear to see in the evening."],
+    ["島とみかんには長い歴史があります。", "The island and its mandarin oranges have a long history."],
+    ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this harbor long ago was Ningyo's friend."],
+    ["夕方の港ははっきり見えません。", "The harbor isn't clear to see in the evening."],
     ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
     ["祖父は戦争の話をしました。", "My grandfather talked about the war."],
     ["この高校は長い歴史があります。", "This high school has a long history."],
     ["大学生が古い船を塗りました。", "University students painted the old boat."],
     ["昔のねだんは、はっきり分かりません。", "The old prices aren't clearly known."],
     ["船に赤い色を足して塗りました。", "I added red and painted the boat."],
-    ["港の近くに学校を建てました。", "They built a school near the harbour."],
+    ["港の近くに学校を建てました。", "They built a school near the harbor."],
     ["船を塗るのはこの島の習慣です。", "Painting boats is a custom of this island."],
     ["たいてい、古い船は黒く塗ります。", "Old boats are usually painted black."],
     ["だいたいの歴史は分かりました。", "I understand most of the history."],
-    ["普通の色じゃなくて、変な色に塗りました。", "I painted it in a strange colour, not a normal one."]
+    ["普通の色じゃなくて、変な色に塗りました。", "I painted it in a strange color, not a normal one."]
   ],
   "dialogue": [
-    ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This port has a long history. People long ago made it."],
+    ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This harbor has a long history. People long ago made it."],
     ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
-    ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it tangerine-colored."],
+    ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it the color of mandarin oranges."],
     ["ningyo", "かっぱさん、その色は少し変だよ。", "Kappa, that color's a little strange."],
     ["you", "でも、はっきりした色ですから、海から見えますよ。", "But it's a clear color, so you can see it from the sea."],
     ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
   ],
   "questions": [
-    ["Who made the port?", "People long ago", "Kappa", "Ningyo"],
-    ["What color does Kappa choose?", "Tangerine color", "Blue", "White"],
+    ["Who made the harbor?", "People long ago", "Kappa", "Ningyo"],
+    ["What color does Kappa choose?", "The color of mandarin oranges", "Blue", "White"],
     ["Why is the color good?", "It can be seen from the sea", "It's cheap", "Ningyo likes blue"]
   ],
   "homework": [
     ["古い船を[明るいに]します。", "明るく", "明るいく", "We'll make the old boat bright.", "For い-adjectives, drop い and add く: 明るくします."],
-    ["港を[きれいく]しましょう。", "きれいに", "きれいな", "Let's make the port clean.", "For な-adjectives, use に: きれいにします."],
+    ["港を[きれいく]しましょう。", "きれいに", "きれいな", "Let's make the harbor clean.", "For な-adjectives, use に: きれいにします."],
     ["船を[青い]塗りました。", "青く", "青いく", "I painted the boat blue.", "To say how you paint it, use the く-form: 青く塗る."],
     ["[はっきりに]話してください。", "はっきり", "はっきりを", "Please speak clearly.", "はっきり goes straight before the verb."]
   ],
@@ -83,13 +83,13 @@
     ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります."]
   ],
   "essay": [
-    {"title": "The old port", "lines": [
-      ["夕方、島の港に行きました。", "In the evening, we went to the island's port."],
-      ["この港には長い歴史があります。", "This port has a long history."],
+    {"title": "The old harbor", "lines": [
+      ["夕方、島の港に行きました。", "In the evening, we went to the island's harbor."],
+      ["この港には長い歴史があります。", "This harbor has a long history."],
       ["古い船の色を[明るいに]しました。", "明るく", "明るいく", "We made the old boat's color bright.", "For い-adjectives, drop い and add く: 明るくしました."]
     ]},
-    {"title": "Tangerine color", "lines": [
-      ["私は船をみかんの色に塗りました。", "I painted the boat tangerine-colored."],
+    {"title": "The color of mandarin oranges", "lines": [
+      ["私は船をみかんの色に塗りました。", "I painted the boat the color of mandarin oranges."],
       ["人魚さんは「少し[はっきり]だよ」と言いました。", "変", "変な", "Ningyo said, “It's a little strange.”", "Ningyo thought the color was strange at first: 変."],
       ["でも、海からはっきり見えます。", "But you can see it clearly from the sea."]
     ]}
@@ -101,7 +101,7 @@
     "lines": [
       ["ningyo", "もしもし、人魚だよ。海から船が見えるよ。", "Hello, it's Ningyo. I can see the boat from the sea."],
       ["you", "もしもし、人魚さん。はっきり見えますか。", "Answer, and ask if it's clear to see.", ["はっきり見えますか。"], ["もしもし。はっきり聞こえますか。", "もしもし。はっきり見えましたか。"]],
-      ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's tangerine-colored, so I can see it well."],
+      ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's the color of mandarin oranges, so I can see it well."],
       ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["よかったです。明日、島を出発します。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
       ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
       ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],

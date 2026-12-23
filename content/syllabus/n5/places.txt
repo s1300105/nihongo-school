@@ -39,7 +39,7 @@ grammar: G10
 -- 8 | The farmhouse | 農家で年を聞く | Ask and say age and where someone is from
 kana: K083-K098
 use: 外国人 外国 留学生 〜歳 いくつ 友達
--- 9 | The village gate | 村の門で別れのあいさつ | Apologise, thank and say goodbye politely
+-- 9 | The village gate | 村の門で別れのあいさつ | Apologize, thank and say goodbye politely
 kana: K099-K104
 use: すみません ごめんなさい どうも ええ ようこそ どういたしまして しつれいします
 
@@ -157,7 +157,7 @@ grammar: G32
 use: 祭り 花火 春 夏 秋 冬 暖かい 花 咲く 夏休み
 know: 細い
 grammar: G33
--- 3 | Lantern stall | 提灯の屋台 | Say colours
+-- 3 | Lantern stall | 提灯の屋台 | Say colors
 use: 色 青 青い 赤 赤い 白 白い 黒 黒い 黄色 黄色い 緑
 know: 茶色 太い
 -- 4 | Festival street | 祭りの通り | Describe places with na-adjectives

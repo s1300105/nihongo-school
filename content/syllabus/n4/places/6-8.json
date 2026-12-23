@@ -60,7 +60,7 @@
     ["oni", "千円も？かっぱさん、すごいね。", "1,000 yen? Kappa, that's a lot."]
   ],
   "questions": [
-    ["What happened at the contest?", "Oni won", "Oni lost", "It was cancelled"],
+    ["What happened at the contest?", "Oni won", "Oni lost", "It was canceled"],
     ["What is Oni having tonight?", "A celebration", "Another contest", "A concert"],
     ["How much did Kappa spend on sweets?", "A thousand yen", "A hundred yen", "Nothing"]
   ],

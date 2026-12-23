@@ -3,7 +3,7 @@
     "運ぶ": ["to carry, to transport", "荷物を船まで運びます。", "I'll carry the luggage to the ship."],
     "手伝う": ["to help (with something)", "いったんさんの仕事を手伝います。", "I'll help with Ittan's work."],
     "急ぐ": ["to hurry", "急いでください。", "Please hurry."],
-    "途中": ["on the way", "港へ行く途中で、かっぱさんに会いました。", "On the way to the harbour, I met Kappa."],
+    "途中": ["on the way", "港へ行く途中で、かっぱさんに会いました。", "On the way to the harbor, I met Kappa."],
     "住所": ["address", "住所を書いてください。", "Please write your address."],
     "探す": ["to look for", "かぎを探しています。", "I'm looking for my key."],
     "間違える": ["to get (something) wrong", "住所を間違えました。", "I got the address wrong."],
@@ -29,8 +29,8 @@
     ["急いでください。", "Please hurry."],
     ["時間がありませんから、急ぎましょう。", "There's no time, so let's hurry."],
     ["朝、急いで家を出ました。", "I left home in a hurry this morning."],
-    ["急いで港に来ました。", "I came to the harbour in a hurry."],
-    ["港へ行く途中で、かっぱさんに会いました。", "On the way to the harbour, I met Kappa."],
+    ["急いで港に来ました。", "I came to the harbor in a hurry."],
+    ["港へ行く途中で、かっぱさんに会いました。", "On the way to the harbor, I met Kappa."],
     ["途中で休みましょう。", "Let's rest on the way."],
     ["家に帰る途中です。", "I'm on my way home."],
     ["途中で雨がふりました。", "It rained on the way."],
@@ -55,7 +55,7 @@
     ["あの運転手さんは運転が上手です。", "That driver over there is good at driving."],
     ["運転手さんは朝早く来ました。", "The driver came early in the morning."],
     ["この町は交通が便利です。", "It's easy to get around this town."],
-    ["港の近くは交通が便利です。", "It's easy to get around near the harbour."],
+    ["港の近くは交通が便利です。", "It's easy to get around near the harbor."],
     ["大きい町は交通が多いです。", "Big towns have a lot of traffic."],
     ["荷物を運んであげる。", "I'll carry the luggage for you."],
     ["かっぱさんに本を読んであげました。", "I read a book to Kappa."],
@@ -66,19 +66,19 @@
     ["工場の住所を間違えました。", "I got the factory's address wrong."]
   ],
   "dialogue": [
-    ["ittan", "港で船に箱を一つ届けました。あとはこの荷物だけです。", "I dropped off a box at the ship in the harbour. This package is the only one left."],
+    ["ittan", "港で船に箱を一つ届けました。あとはこの荷物だけです。", "I dropped off a box at the ship in the harbor. This package is the only one left."],
     ["ittan", "この荷物は重いです…。", "This package is heavy…"],
     ["you", "手伝いましょうか。", "Shall I help?"],
     ["ittan", "ありがとう！一緒に運びましょう。", "Thanks! Let's carry it together."],
     ["ittan", "あれ？おじいさんの家はどこ？", "Huh? Where's the old man's house?"],
     ["you", "住所を見てあげます。…海岸の近くですよ。", "I'll look at the address for you. … It's near the coast."],
-    ["ittan", "住所を間違えた！ここは港の近くだ。", "Oh, I got the address wrong! This is near the harbour."],
+    ["ittan", "住所を間違えた！ここは港の近くだ。", "Oh, I got the address wrong! This is near the harbor."],
     ["you", "じゃ、急ぎましょう。", "Then let's hurry."]
   ],
   "questions": [
     ["Who helps Ittan carry the package?", "You", "Kappa", "A driver"],
     ["What did Ittan get wrong?", "The address", "The package", "The time"],
-    ["Where is the old man's house?", "Near the coast", "Near the harbour", "Near the factory"]
+    ["Where is the old man's house?", "Near the coast", "Near the harbor", "Near the factory"]
   ],
   "homework": [
     ["荷物を[運びて]あげます。", "運んで", "運って", "I'll carry the luggage for you.", "運ぶ ends in ぶ, so its て-form is 運んで."],

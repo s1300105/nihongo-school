@@ -117,6 +117,19 @@ describe("words of earlier places in the place's own lessons", () => {
       expect(lesson(n, new Map(), [market[0]]).items).not.toContain(pan.code);
     }
   });
+
+  it("brings back its grammar too, asked in a sentence", () => {
+    // Each point of the market's first place, at a tea house whose own sentences and dialogue do not use it.
+    for (const { code } of market[0].content.grammar) {
+      const uses = (x: { grammar?: string[][] }) => (x.grammar ?? []).flat().includes(code);
+      const c = tea().content;
+      const place = { ...tea(), content: { ...c, sentences: c.sentences.filter((x) => !uses(x)), dialogue: c.dialogue.filter((x) => !uses(x)) } };
+      const tested = (waiting: Map<string, number>) =>
+        buildPlaceLesson({ place, earlier: [], before, seen: new Map(), lesson: 2, firstTime: true, seed: 1, back: { places: [market[0]], waiting } }).tested.flat();
+      expect(tested(new Map([[code, 1]]))).toContain(code);
+      expect(tested(new Map())).not.toContain(code);
+    }
+  });
 });
 
 describe("grammar a sentence is only tagged with (G128, taught at N4 3-3)", () => {

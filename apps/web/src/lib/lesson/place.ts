@@ -25,7 +25,7 @@ export type PlaceLessonInput = {
   lesson: 1 | 2 | 3;
   firstTime: boolean;
   seed: number;
-  /** Words of earlier places to bring back: further places to take sentences from, and how much each met item waits
+  /** Words and grammar of earlier places to bring back: further places to take sentences from, and how much each met item waits
    * (lib/lesson/mix.ts). */
   back?: { places: PlaceData[]; waiting: ReadonlyMap<string, number> };
 };
@@ -83,7 +83,7 @@ export const SPEAKER: Record<string, string> = {
   villager: "Local",
 };
 
-/** Sentences that bring back words of earlier places, in each lesson. */
+/** Sentences that bring back words and grammar of earlier places, in each lesson. */
 const BRING_BACK = 4;
 
 /** The most words of places already played, never met, that one lesson introduces. */
@@ -344,12 +344,12 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     show(askWord(w, i + lesson), w.code);
   });
 
-  // 1b. Words of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
+  // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
   if (input.back && !gated) {
     const met = new Set(items);
     const old = [...earlier, ...input.back.places].flatMap((p) => p.content.sentences).filter((x) => readsSentence(x, knownNow));
     const waiting = new Map([...input.back.waiting].filter(([c]) => !met.has(c)));
-    pickWaiting(old, waiting, new Set(here.words.map((w) => w.code)), BRING_BACK, rand).forEach(({ s }, i) => {
+    pickWaiting(old, waiting, new Set([...here.words, ...here.grammar].map((x) => x.code)), BRING_BACK, rand, (s) => codesOf(s, knownNow)).forEach(({ s }, i) => {
       const x = i % 2 === 0 ? kit.sentenceMeaning(s) : (fillOf(s, "particle") ?? build(s, false));
       if (add(x, codesOf(s, knownNow))) meet(codesOf(s, knownNow));
     });

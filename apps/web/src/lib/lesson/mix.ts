@@ -1,5 +1,5 @@
 /**
- * Bringing back words learned at earlier places (docs/教材の構成.md, 2): which of them wait most, and sentences that
+ * Bringing back words and grammar learned at earlier places (docs/教材の構成.md, 2): which of them wait most, and sentences that
  * use them. Pure; the server reads the student's memory.
  */
 import type { BuiltSentence } from "@/lib/syllabus/content";
@@ -32,9 +32,17 @@ export function waitingOf(met: Iterable<string>, memory: ReadonlyMap<string, Pic
   return out;
 }
 
-/** `n` sentences for the words that wait most, each for words the ones before it did not bring. `own`: codes that do
- * not count (this place's). Fewer when nothing waits. */
-export function pickWaiting(sentences: readonly BuiltSentence[], waiting: ReadonlyMap<string, number>, own: ReadonlySet<string>, n: number, rand: () => number): { s: BuiltSentence; code: string }[] {
+/** `n` sentences for the items that wait most, each for items the ones before it did not bring. `own`: codes that do
+ * not count (this place's). `codesOf`: the items a sentence brings back (its words; a lesson adds its grammar). Fewer
+ * when nothing waits. */
+export function pickWaiting(
+  sentences: readonly BuiltSentence[],
+  waiting: ReadonlyMap<string, number>,
+  own: ReadonlySet<string>,
+  n: number,
+  rand: () => number,
+  codesOf: (s: BuiltSentence) => readonly string[] = (s) => s.words,
+): { s: BuiltSentence; code: string }[] {
   const out: { s: BuiltSentence; code: string }[] = [];
   const brought = new Set<string>();
   while (out.length < n) {
@@ -42,7 +50,7 @@ export function pickWaiting(sentences: readonly BuiltSentence[], waiting: Readon
     let top = 0;
     for (const s of sentences) {
       if (out.some((o) => o.s.ja === s.ja)) continue;
-      const codes = [...new Set(s.words)].filter((c) => !own.has(c) && !brought.has(c) && (waiting.get(c) ?? 0) > 0);
+      const codes = [...new Set(codesOf(s))].filter((c) => !own.has(c) && !brought.has(c) && (waiting.get(c) ?? 0) > 0);
       if (!codes.length) continue;
       const code = codes.reduce((a, b) => (waiting.get(b)! > waiting.get(a)! ? b : a));
       // (the word that waits most leads: a sentence of many common words does not come before one word long unmet)
@@ -55,7 +63,7 @@ export function pickWaiting(sentences: readonly BuiltSentence[], waiting: Readon
     }
     if (!best) break;
     out.push(best);
-    for (const c of best.s.words) brought.add(c);
+    for (const c of codesOf(best.s)) brought.add(c);
   }
   return out;
 }

@@ -53,7 +53,10 @@
     ["村の人に会った。", "I met a person from the village.", ["村の人に会いました。"]],
     ["昨日、温泉の町を出た。", "We left the hot spring town yesterday.", ["昨日、温泉の町を出ました。"]],
     ["きつねさんは山の写真を撮った。", "Kitsune took a photo of the mountain.", ["きつねさんは山の写真を撮りました。"]],
-    ["私は川の水を飲みました。", "I drank the river water."]
+    ["私は川の水を飲みました。", "I drank the river water."],
+    ["山の近くに古い建物があります。", "There's an old building near the mountain."],
+    ["山にはいろいろな動物がいます。", "There are all kinds of animals in the mountains."],
+    ["すぐに山に登りましょう。", "Let's climb the mountain right away."]
   ],
   "dialogue": [
     ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there, you know."],

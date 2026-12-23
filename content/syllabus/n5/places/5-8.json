@@ -57,7 +57,8 @@
     ["店の中でどれがいちばん安いですか。", "Which one in the stall is the cheapest?"],
     ["提灯さんは私より歌が上手です。", "Chochin sings better than I do."],
     ["明日も今日と同じ天気ですよ。", "Tomorrow the weather will be the same as today, you know."],
-    ["もっと近くで見ましょう。", "Let's watch from closer."]
+    ["もっと近くで見ましょう。", "Let's watch from closer."],
+    ["この二つの言葉は同じ意味です。", "These two words have the same meaning."]
   ],
   "dialogue": [
     ["chochin", "八時です！花火が始まりますよ。", "It's 8:00! The fireworks are starting, you know."],

@@ -7,8 +7,19 @@
  *   pnpm exec tsx scripts/syllabus-content.ts --sql > /tmp/content.sql
  *   pnpm exec tsx scripts/syllabus-content.ts --json > /tmp/content.json   # [{ town, place, content }]
  *   pnpm exec tsx scripts/syllabus-content.ts --warnings      # also what falls short of the aims (not errors yet)
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/syllabus-content.ts --diff    # what differs from production
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/syllabus-content.ts --apply   # and puts it in: only the places that
+ *     differ, each only if it is still as it was just read. What was there before is kept in the file it names.
  *   pnpm exec tsx scripts/syllabus-content.ts --rank n4       # N4's places (the meanings are checked against N5's too)
+ *
+ * Env for --diff and --apply: SUPABASE_URL (default the production project). The Supabase secret key (apikey) is added
+ * by the session's network proxy; set SUPABASE_SECRET_KEY to send it yourself elsewhere.
  */
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { writeFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+
 import { buildPlace, meaningClashes, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
@@ -17,10 +28,61 @@ const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : "n5";
 if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
 const sql = args.includes("--sql");
 const json = args.includes("--json");
+const apply = args.includes("--apply");
+const diff = apply || args.includes("--diff");
 const showWarnings = args.includes("--warnings");
 const only = new Set(args.filter((a) => /^\d+-\d+$/.test(a)));
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
+
+const url = `${(process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "")}/rest/v1/syllabus_content`;
+const key = process.env.SUPABASE_SECRET_KEY;
+async function rest(query: string, init: RequestInit = {}) {
+  const r = await fetch(`${url}?${query}`, { ...init, headers: { ...(key ? { apikey: key } : {}), "Content-Type": "application/json", ...init.headers } });
+  if (!r.ok) throw new Error(`${init.method ?? "GET"} syllabus_content: ${r.status} ${await r.text()}`);
+  return r.json();
+}
+
+/** Where two contents differ, as "sentences/3/accepted: [] => [\"…\"]". */
+function changes(a: unknown, b: unknown, at = ""): string[] {
+  if (isDeepStrictEqual(a, b)) return [];
+  const inside = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
+  if (inside(a) && inside(b) && Array.isArray(a) === Array.isArray(b) && !(Array.isArray(a) && a.length !== (b as unknown as unknown[]).length)) {
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => changes(a[k], b[k], at ? `${at}/${k}` : k));
+  }
+  const short = (x: unknown) => (JSON.stringify(x) ?? "—").slice(0, 160);
+  return [`${at}: ${short(a)} => ${short(b)}`];
+}
+
+type Row = { place_id: string; updated_at: string; content: unknown; place: { number: number; town: { rank: string; number: number } } };
+/** Compares the places built here with the database's and, with --apply, puts in those that differ. */
+async function reflect(out: { town: number; place: number; built: BuiltPlace }[]) {
+  const rows: Row[] = await rest("select=place_id,updated_at,content,place:syllabus_places!inner(number,town:syllabus_towns!inner(rank,number))");
+  const todo = out.flatMap(({ town, place, built }) => {
+    const row = rows.find((r) => r.place.town.rank === RANK && r.place.town.number === town && r.place.number === place);
+    if (!row) throw new Error(`${town}-${place} is not in the database yet; load it with --sql`);
+    const content: unknown = JSON.parse(JSON.stringify(built)); // (as the database keeps it: no undefined)
+    const changed = changes(row.content, content);
+    if (changed.length) console.log(changed.map((c) => `${town}-${place}/${c}`).join("\n"));
+    return changed.length ? [{ name: `${town}-${place}`, row, content }] : [];
+  });
+  console.error(`${todo.length} of ${out.length} places differ`);
+  if (!apply || !todo.length) return;
+  const kept = join(tmpdir(), `syllabus-content-${RANK}-${Date.now()}.json`);
+  writeFileSync(kept, JSON.stringify(todo.map((t) => t.row)));
+  console.error(`what was there: ${kept}`);
+  const missed: string[] = [];
+  for (const { name, row, content } of todo) {
+    const done: unknown[] = await rest(`place_id=eq.${row.place_id}&updated_at=eq.${encodeURIComponent(row.updated_at)}&select=place_id`, {
+      method: "PATCH",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ content, updated_at: new Date().toISOString() }),
+    });
+    if (done.length !== 1) missed.push(name);
+  }
+  console.error(`${todo.length - missed.length} put in`);
+  if (missed.length) throw new Error(`changed by someone else meanwhile, left as they are: ${missed.join(", ")}`);
+}
 
 async function main() {
   const { tag, places } = await offlineTagger(RANK);
@@ -43,7 +105,7 @@ async function main() {
     if (errors.length) {
       bad++;
       console.error(errors.join("\n"));
-    } else if (!sql && !json) {
+    } else if (!sql && !json && !diff) {
       console.error(`${town}-${number} ok: ${built.sentences.length} sentences, ${built.words.length} words`);
     }
     out.push({ town, place: number, built });
@@ -69,6 +131,7 @@ async function main() {
     console.error(`${bad} place(s) have problems`);
     process.exit(1);
   }
+  if (diff) await reflect(out);
   if (json) console.log(JSON.stringify(out.map(({ town, place, built }) => ({ town, place, content: built }))));
   if (sql) {
     const lines = [`-- Generated by apps/web/scripts/syllabus-content.ts from content/syllabus/${RANK}/places. Do not edit.`, "begin;"];

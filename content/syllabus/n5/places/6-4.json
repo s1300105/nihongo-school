@@ -63,7 +63,12 @@
     ["たぬきさんは今、お菓子を売っています。", "Tanuki is selling sweets now."],
     ["かっぱさんは船の写真を撮っています。", "Kappa is taking photos of the boat."],
     ["提灯さんは、おばあさんとお茶を飲んでいます。", "Chochin is drinking green tea with Grandma."],
-    ["このセーターはかわいいですね。", "This sweater is cute, isn't it?"]
+    ["このセーターはかわいいですね。", "This sweater is cute, isn't it?"],
+    ["あの女の先生は外国人です。", "That female teacher is from abroad."],
+    ["お父さんは背が高いです。", "Dad is tall."],
+    ["姉の結婚は秋です。", "My older sister is getting married in autumn."],
+    ["弟は十歳の子供です。", "My little brother is a ten-year-old child."],
+    ["兄弟は大勢います。", "I have lots of brothers and sisters."]
   ],
   "dialogue": [
     ["tanuki", "あの背が高い人は誰ですか。", "Who's that tall person over there?"],

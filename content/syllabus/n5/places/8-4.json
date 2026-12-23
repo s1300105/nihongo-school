@@ -55,7 +55,11 @@
     ["山で、写真を撮ったり、お弁当を食べたりしました。", "On the mountain we took photos, ate our bentos and so on."],
     ["喫茶店で、コーヒーを飲んだり、話したりします。", "At coffee shops we drink coffee, chat and so on."],
     ["毎晩、日本語を勉強したり、手紙を書いたりします。", "Every evening I study Japanese, write letters and so on."],
-    ["道で、歌を歌ったり、話をしたりしました。", "On the path we sang songs, talked and so on."]
+    ["道で、歌を歌ったり、話をしたりしました。", "On the path we sang songs, talked and so on."],
+    ["デパートはあちらです。", "The department store is over there."],
+    ["いただきます。この食堂のカレーはおいしいですね。", "Let's eat! The curry at this diner is good."],
+    ["ごちそうさまでした。いいレストランでした。", "Thank you for the meal. It was a good restaurant."],
+    ["このデパートには三回来たことがあります。", "I've been to this department store three times."]
   ],
   "dialogue": [
     ["tanuki", "国の町に、デパートがありますか。", "Are there department stores in the towns in your country?"],

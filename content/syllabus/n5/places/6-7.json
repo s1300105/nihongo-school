@@ -53,7 +53,8 @@
     ["雨の中で、子供が走って遊んでいます。", "Children are running and playing in the rain."],
     ["道は長いですから、ちょっと座りましょう。", "The road is long, so let's sit down for a bit."],
     ["お兄さんは立って、船を見ています。", "The older brother is standing and watching the boat."],
-    ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party."]
+    ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party."],
+    ["友達にカメラを借りて、パーティーに行きます。", "I'll borrow a camera from my friend and go to the party."]
   ],
   "dialogue": [
     ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],

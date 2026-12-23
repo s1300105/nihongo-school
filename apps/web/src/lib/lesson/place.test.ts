@@ -440,6 +440,30 @@ describe("the first town's lessons (docs/依頼/app/2026-12-22_reviewからapp_�
 });
 
 // review of #469: words moved to a place the student had already played were asked without ever being shown.
+describe("Kappa's Pond", () => {
+  it("brings every letter back in a lesson other than its own, and keeps the lessons short (review-43)", async () => {
+    const { tag, places } = await offlineTagger("n5");
+    const pond: { seq: number; content: BuiltPlace }[] = [];
+    for (const [, n, f] of placeFiles("n5").filter(([t]) => t === 1)) {
+      const p = places.find((x) => x.town === 1 && x.number === n)!;
+      pond.push({ seq: p.seq, content: (await buildPlace(p, f, tag, { categories: wordCategories("n5"), explanations: notesFor("n5").explanations, kanaBefore: kanaBefore(places, p.seq) })).built });
+    }
+    const letters = pond.flatMap((p, i) => (p.content.kana ?? []).filter((k) => !k.rule).map((k) => ({ ...k, own: `${i}-${k.lesson}` })));
+    const seen = new Map<string, number>();
+    const back = new Set<string>();
+    pond.forEach((place, i) => {
+      for (const lesson of [1, 2, 3] as const) {
+        const { exercises, items, tested } = buildPlaceLesson({ place, earlier: pond.slice(0, i), before: new Set(), seen: new Map(seen), lesson, firstTime: true, seed: i * 3 + lesson });
+        for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
+        const matched = exercises.flatMap((e) => (e.kind === "match" ? e.pairs.map((x) => x.ja) : []));
+        for (const k of letters) if (k.own !== `${i}-${lesson}` && (tested.some((t) => t.includes(k.code)) || matched.includes(k.label))) back.add(k.label);
+        expect(exercises.length).toBeLessThanOrEqual(52);
+      }
+    });
+    expect(letters.filter((k) => !back.has(k.label)).length).toBeLessThanOrEqual(2); // (of 92; the last ones taught have few lessons left)
+  });
+});
+
 describe("words gone past without meeting them", () => {
   const codes = (ws: { code: string }[]) => ws.map((w) => w.code);
   /** A student at the second place of the market who has met everything before it but `skip` words of the first. */

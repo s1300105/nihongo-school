@@ -59,7 +59,9 @@
     ["お風呂でテレビを見てはいけません。", "You must not watch TV in the bath."],
     ["夜十一時にテレビを消します。", "I turn off the TV at 11:00 at night."],
     ["部屋の鍵を閉めました。", "I locked the room."],
-    ["冬はストーブをつけます。", "In winter we turn on the heater."]
+    ["冬はストーブをつけます。", "In winter we turn on the heater."],
+    ["ここに立ってはいけません。", "You must not stand here."],
+    ["ここで風呂に入ってはいけません。", "You mustn't take a bath here."]
   ],
   "dialogue": [
     ["kappa", "このお風呂で泳いでもいいですか。", "May I swim in this bath?"],

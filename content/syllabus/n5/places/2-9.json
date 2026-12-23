@@ -201,7 +201,11 @@
     ["たぬきさんは買い物が大好きです。", "Tanuki loves shopping."],
     ["店員さんは買い物が好きです。", "The shop clerk likes shopping."],
     ["友達は買い物が好きですか。", "Does your friend like shopping?"],
-    ["かっぱさんは買い物が嫌いです。", "Kappa doesn't like shopping."]
+    ["かっぱさんは買い物が嫌いです。", "Kappa doesn't like shopping."],
+    ["りんごを六つ買います。", "I'll buy six apples."],
+    ["みかんを七つ買います。", "I'll buy seven mandarins."],
+    ["卵を八つ買います。", "I'll buy eight eggs."],
+    ["お菓子を九つ買います。", "I'll buy nine sweets."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。", "Welcome!"],

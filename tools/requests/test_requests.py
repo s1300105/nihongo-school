@@ -109,6 +109,13 @@ class ParseTest(unittest.TestCase):
             "[#95](https://github.com/s1300105/nihongo-school/pull/95)", closed
         )
 
+    def test_conflict_marks(self):
+        with tempfile.TemporaryDirectory() as d:
+            good, bad = Path(d, "good.md"), Path(d, "bad.md")
+            good.write_text("| a |\n|---|\n", encoding="utf-8")
+            bad.write_text("<<<<<<< HEAD\n| a |\n=======\n>>>>>>> origin/main\n", encoding="utf-8")
+            self.assertEqual(rl.conflicted([good, bad]), [bad])
+
     def test_splice_keeps_outside(self):
         text = f"head\n{rl.BEGIN}\nold\n{rl.END}\ntail\n"
         self.assertEqual(

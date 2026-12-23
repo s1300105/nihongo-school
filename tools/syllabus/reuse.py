@@ -1,6 +1,6 @@
-"""Count how often each N4 word comes back after the place that teaches it (計画 content-13).
+"""Count how often each N5 or N4 word comes back after the place that teaches it (計画 content-13・content-16).
 
-Usage: python3 -I tools/syllabus/reuse.py [--write]
+Usage: python3 -I tools/syllabus/reuse.py [--rank n5|n4] [--write]   (default: n4)
 
 A word a learner meets in one place only is easy to forget. For every "use" word of N4, this counts the later
 places (in the order of the towns) whose sentences or dialogue use it again, as the content checker reads them
@@ -18,15 +18,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "apps" / "web"
-OUT = ROOT / "content" / "syllabus" / "n4" / "reuse.md"
+RANK = sys.argv[sys.argv.index("--rank") + 1] if "--rank" in sys.argv else "n4"
+OUT = ROOT / "content" / "syllabus" / RANK / "reuse.md"
 # Words the content checker cannot find in a sentence (docs/教材の書き方.md, N4 の町の「書き方」): they are listed
 # apart, because a later sentence that uses them is not counted.
-NOT_READ = {"けれど", "二階建て", "一度", "ほど", "開く"}
+NOT_READ = {
+    "n4": {"けれど", "二階建て", "一度", "ほど", "開く"},
+    "n5": set(),
+}[RANK]
 
 
 def places():
     run = subprocess.run(
-        ["npx", "tsx", "scripts/syllabus-content.ts", "--rank", "n4", "--json"],
+        ["npx", "tsx", "scripts/syllabus-content.ts", "--rank", RANK, "--json"],
         cwd=WEB, capture_output=True, text=True, check=True,
     )
     found = json.loads(run.stdout)
@@ -60,13 +64,13 @@ def main():
     rows = count(places())
     once = [r for r in rows if not r[2] and r[1] not in NOT_READ]
     unread = [r for r in rows if not r[2] and r[1] in NOT_READ]
-    print(f"N4 の使う語 {len(rows)} 語のうち、後の場所に一度も出ない語 {len(once)} 語")
+    print(f"{RANK.upper()} の使う語 {len(rows)} 語のうち、後の場所に一度も出ない語 {len(once)} 語")
     if "--write" not in sys.argv:
         return
     lines = [
-        "# N4 で、習った場所のあとに一度も出ない語",
+        f"# {RANK.upper()} で、習った場所のあとに一度も出ない語",
         "",
-        "`python3 -I tools/syllabus/reuse.py --write` で作り直す（計画 content-13）。手で直さない。",
+        f"`python3 -I tools/syllabus/reuse.py --rank {RANK} --write` で作り直す（計画 content-13・content-16）。手で直さない。",
         "",
         f"使う語 {len(rows)} 語のうち {len(once)} 語。最後の場所の語は数えない。",
         "",

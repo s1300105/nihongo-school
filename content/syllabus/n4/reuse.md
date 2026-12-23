@@ -1,6 +1,6 @@
 # N4 で、習った場所のあとに一度も出ない語
 
-`python3 -I tools/syllabus/reuse.py --write` で作り直す（計画 content-13）。手で直さない。
+`python3 -I tools/syllabus/reuse.py --rank n4 --write` で作り直す（計画 content-13・content-16）。手で直さない。
 
 使う語 481 語のうち 0 語。最後の場所の語は数えない。
 

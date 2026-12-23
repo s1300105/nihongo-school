@@ -43,7 +43,7 @@
     ["はっきりした色に塗りました。", "We painted it a clear color."],
     ["かっぱさんは船を変な色にしました。", "Kappa made the boat a strange color."],
     ["島とみかんには長い歴史があります。", "The island and its mandarin oranges have a long history.", ["みかんと島には長い歴史があります。"]],
-    ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this harbor long ago was Ningyo's friend."],
+    ["昔、この港に家を建てた人は人魚さんの友達でした。", "The person who built a house at this harbor long ago was Ningyo's friend.", ["この港に昔、家を建てた人は人魚さんの友達でした。", "昔、家をこの港に建てた人は人魚さんの友達でした。"]],
     ["夕方の港ははっきり見えません。", "The harbor isn't clear to see in the evening."],
     ["日本の文化はおもしろいです。", "Japanese culture is interesting."],
     ["祖父は戦争の話をしました。", "My grandfather talked about the war."],

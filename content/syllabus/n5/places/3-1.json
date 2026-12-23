@@ -67,7 +67,7 @@
     ["たぬきさんはこの財布を売りません。", "Tanuki won't sell this wallet."],
     ["きつねさんは辛いカレーを食べません。", "Kitsune doesn't eat spicy curry."],
     ["かっぱさんはお菓子を買いません。", "Kappa isn't buying sweets."],
-    ["町は北ですか、南ですか。", "Is the town to the north or to the south?"]
+    ["町は北ですか、南ですか。", "Is the town to the north or to the south?", ["町は南ですか、北ですか。"]]
   ],
   "dialogue": [
     ["tanuki", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],

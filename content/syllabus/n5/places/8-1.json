@@ -56,7 +56,7 @@
     ["私は川の水を飲みました。", "I drank the river water.", ["川の水を飲みました。"]],
     ["山の近くに古い建物があります。", "There's an old building near the mountain.", ["古い建物が山の近くにあります。"]],
     ["山にはいろいろな動物がいます。", "There are all kinds of animals in the mountains."],
-    ["すぐに山に登りましょう。", "Let's climb the mountain right away."]
+    ["すぐに山に登りましょう。", "Let's climb the mountain right away.", ["山にすぐに登りましょう。"]]
   ],
   "dialogue": [
     ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there, you know."],

@@ -53,7 +53,7 @@
     ["入学の写真を写しました。", "I took a photo for starting school."],
     ["この家に残ることにしました。", "I decided to stay in this house."],
     ["引っ越さないことにしました。", "I decided not to move."],
-    ["毎朝、庭に水をかけることにしました。", "I decided to put water on the garden every morning."],
+    ["毎朝、庭に水をかけることにしました。", "I decided to put water on the garden every morning.", ["毎朝水を庭にかけることにしました。", "庭に毎朝水をかけることにしました。", "庭に水を毎朝かけることにしました。", "水を毎朝庭にかけることにしました。", "水を庭に毎朝かけることにしました。"]],
     ["日本語の勉強を続けることにしました。", "I decided to keep studying Japanese."],
     ["旅行は来月に決まりました。", "It's been decided the trip is next month."],
     ["計画を親に相談しました。", "I talked the plan over with my parents.", ["親に計画を相談しました。"]],
@@ -61,12 +61,12 @@
     ["明日、予定がありますか。", "Do you have plans tomorrow?", ["予定が明日ありますか。"]],
     ["雨が降ったから、散歩をやめました。", "It rained, so I gave up on the walk."],
     ["雨が一週間続きました。", "The rain went on for a week.", ["一週間、雨が続きました。"]],
-    ["姉は去年、大学を卒業しました。", "My sister graduated from university last year.", ["姉は大学を去年卒業しました。", "去年姉は大学を卒業しました。"]],
+    ["姉は去年、大学を卒業しました。", "My sister graduated from university last year.", ["姉は大学を去年卒業しました。", "去年、姉は大学を卒業しました。"]],
     ["四月に大学に入学します。", "I'll enter university in April.", ["大学に四月に入学します。"]],
     ["湯を沸かす時間を決めました。", "I decided when to boil the water."],
-    ["庭に木を植える計画です。", "The plan is to plant trees in the garden."],
+    ["庭に木を植える計画です。", "The plan is to plant trees in the garden.", ["木を庭に植える計画です。"]],
     ["入学の前に、勉強を始めます。", "I'll start studying before entering school.", ["勉強を入学の前に始めます。"]],
-    ["将来も、この家で元気に生きたいです。", "I want to live well in this house in the future too."]
+    ["将来も、この家で元気に生きたいです。", "I want to live well in this house in the future too.", ["将来も元気にこの家で生きたいです。"]]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

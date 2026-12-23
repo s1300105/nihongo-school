@@ -51,7 +51,7 @@
     ["電車が動きました。", "The train started moving."],
     ["この国は技術が高いです。", "This country has advanced technology."],
     ["古い道具を直しました。", "I fixed the old tools."],
-    ["ベルが鳴ると、人がいっぱい来ます。", "When the bell rings, lots of people come.", ["ベルが鳴ると、、いっぱい人が来ます。"]],
+    ["ベルが鳴ると、人がいっぱい来ます。", "When the bell rings, lots of people come.", ["ベルが鳴ると、いっぱい人が来ます。"]],
     ["力を入れると、道具が動きます。", "When you put strength into it, the tool moves."],
     ["直した電灯を少し下げました。", "I lowered the light I fixed a little."]
   ],

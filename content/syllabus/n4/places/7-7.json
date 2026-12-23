@@ -46,7 +46,7 @@
     ["布団は私がお持ちします。", "I'll carry the futons for you."],
     ["厳しい女性に、猫又さんは丁寧に申し上げました。", "Nekomata spoke politely to the strict woman.", ["猫又さんは厳しい女性に丁寧に申し上げました。"]],
     ["まじめな男性が、布団を運んでくれました。", "An earnest man carried the futons for us."],
-    ["猫又さんは、明日お礼に伺います。", "Nekomata will call on them tomorrow to say thank you.", ["猫又さんは、お礼に明日伺います。", "明日猫又さんはお礼に伺います。"]],
+    ["猫又さんは、明日お礼に伺います。", "Nekomata will call on them tomorrow to say thank you.", ["猫又さんは、お礼に明日伺います。", "明日、猫又さんはお礼に伺います。"]],
     ["その女性は厳しいですが、布団を貸してくれました。", "That woman is strict, but she lent us futons."],
     ["私が参ります。", "I'll go."],
     ["私は田中と申します。", "My name is Tanaka.", ["田中と申します。"]],

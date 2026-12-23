@@ -31,7 +31,7 @@
     ["人魚さんの生活は海の中です。", "Ningyo's life is in the sea."],
     ["毎朝、運動します。", "I exercise every morning."],
     ["坂を歩くのはいい運動です。", "Walking up slopes is good exercise."],
-    ["夫は毎朝、運動をします。", "My husband exercises every morning.", ["夫は運動を毎朝します。", "毎朝夫は運動をします。"]],
+    ["夫は毎朝、運動をします。", "My husband exercises every morning.", ["夫は運動を毎朝します。", "毎朝、夫は運動をします。"]],
     ["この服は私に合います。", "These clothes suit me."],
     ["みかんとお茶はよく合います。", "Mandarin oranges and tea go well together.", ["お茶とみかんはよく合います。"]],
     ["この靴は足に合いません。", "These shoes don't fit my feet."],

@@ -57,7 +57,7 @@
     ["彼は猫又さんに起こされました。", "He was woken up by Nekomata."],
     ["法律を勉強するのは大切です。", "Studying law is important."],
     ["政治の仕事は大変です。", "Political work is hard."],
-    ["彼は先月、入院しました。", "He went into hospital last month.", ["先月彼は入院しました。"]],
+    ["彼は先月、入院しました。", "He went into hospital last month.", ["先月、彼は入院しました。"]],
     ["彼女は金持ちの客の世話をしました。", "She looked after the rich guest."],
     ["彼らは猫又さんの客です。", "They are Nekomata's guests."],
     ["彼らは大きい部屋に泊まりました。", "They stayed in a big room."],

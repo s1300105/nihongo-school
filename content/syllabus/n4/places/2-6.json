@@ -39,7 +39,7 @@
     ["暗い森は怖いです。", "Dark forests are scary."],
     ["怖い話を聞きました。", "I heard a scary story."],
     ["怖くないですよ。", "It's not scary."],
-    ["友達とテニスをしました。", "I played tennis with a friend."],
+    ["友達とテニスをしました。", "I played tennis with a friend.", ["テニスを友達としました。"]],
     ["テニスが上手ですね。", "You're good at tennis."],
     ["海岸でテニスをします。", "We play tennis on the coast.", ["テニスを海岸でします。"]],
     ["テニスは楽しいです。", "Tennis is fun."],

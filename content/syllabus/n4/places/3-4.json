@@ -53,7 +53,7 @@
     ["夏は冷房がほしいです。", "In summer I want air conditioning."],
     ["棚に人形が飾ってあります。", "Dolls have been set out on the shelf.", ["人形が棚に飾ってあります。"]],
     ["押し入れに布団が入れてあります。", "The futons have been put in the closet.", ["布団が押し入れに入れてあります。"]],
-    ["引き出しに写真が入れてあります。", "A photo has been put in the drawer."],
+    ["引き出しに写真が入れてあります。", "A photo has been put in the drawer.", ["写真が引き出しに入れてあります。"]],
     ["窓が開けてあります。", "The window has been opened."],
     ["紙に名前が書いてあります。", "A name is written on the paper.", ["名前が紙に書いてあります。"]],
     ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],

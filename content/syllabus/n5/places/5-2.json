@@ -22,7 +22,7 @@
     ["今日の夜、祭りがあります。", "There's a festival tonight."],
     ["祭りは何時からですか。", "What time does the festival begin?"],
     ["祭りは午後六時から十時までです。", "The festival runs from 6:00 p.m. to 10:00 p.m."],
-    ["祭りは毎年あります。", "There's a festival every year.", ["毎年祭りはあります。"]],
+    ["祭りは毎年あります。", "There's a festival every year.", ["毎年、祭りはあります。"]],
     ["かっぱさんは祭りが大好きです。", "Kappa loves festivals."],
     ["一緒に祭りに行きませんか。", "Won't you come to the festival with me?", ["一緒に祭りへ行きませんか。", "祭りに一緒に行きませんか。", "祭りへ一緒に行きませんか。"]],
     ["花火は八時からです。", "The fireworks start at 8:00."],

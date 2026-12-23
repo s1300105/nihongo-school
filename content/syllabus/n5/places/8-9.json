@@ -30,7 +30,7 @@
     ["皆さん、ありがとうございました。", "Thank you, everyone."],
     ["昨日はどうもありがとうございました。", "Thank you very much for yesterday."],
     ["たぬきさんはてんぐさんにお酒をあげました。", "Tanuki gave Tengu the sake.", ["たぬきさんはお酒をてんぐさんにあげました。"]],
-    ["かっぱさんに、りんごを一つあげます。", "I'll give Kappa an apple.", ["りんごを一つかっぱさんにあげます。"]],
+    ["かっぱさんに、りんごを一つあげます。", "I'll give Kappa an apple.", ["りんごを一つかっぱさんにあげます。", "りんごをかっぱさんに一つあげます。"]],
     ["このペンをあげます。", "I'll give you this pen."],
     ["何をあげましょうか。", "What shall we give?"],
     ["あの方はどなたですか。", "May I ask who that person over there is?"],

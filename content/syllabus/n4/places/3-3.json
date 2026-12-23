@@ -29,7 +29,7 @@
     ["カメラが壊れました。", "The camera broke."],
     ["壊れた時計はどこですか。", "Where is the broken clock?"],
     ["お皿が割れました。", "The plate broke."],
-    ["台所でお皿が二枚割れました。", "Two plates broke in the kitchen.", ["お皿が二枚台所で割れました。"]],
+    ["台所でお皿が二枚割れました。", "Two plates broke in the kitchen.", ["お皿が二枚台所で割れました。", "お皿が台所で二枚割れました。"]],
     ["割れたお皿を片付けました。", "I cleared away the broken plate."],
     ["このコップは割れません。", "This glass won't break."],
     ["強い風で木が倒れました。", "The tree fell over in the strong wind.", ["木が強い風で倒れました。"]],

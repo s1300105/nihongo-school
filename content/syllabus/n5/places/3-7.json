@@ -26,7 +26,7 @@
     ["まっすぐ行きますか。", "Do I go straight ahead?"],
     ["かっぱさんはまっすぐ歩きます。", "Kappa walks straight ahead."],
     ["まっすぐ行きません。右に曲がります。", "You don't go straight. You turn right."],
-    ["駅は右ですか、左ですか。", "Is the station on the right or on the left?"],
+    ["駅は右ですか、左ですか。", "Is the station on the right or on the left?", ["駅は左ですか、右ですか。"]],
     ["交番は右です。", "The police box is on the right."],
     ["店は左ですよ。", "The shop is on the left, you know."],
     ["トイレは右ですね。", "The toilet is on the right, isn't it?"],

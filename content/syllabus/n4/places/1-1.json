@@ -55,7 +55,7 @@
     ["これは何という魚ですか。", "What is this fish called?"],
     ["いったんという妖怪に会いました。", "We met a yokai called Ittan."],
     ["あれは「白い鳥」という船です。", "That over there is a ship called the White Bird."],
-    ["港の近くに「青い海」という店があります。", "Near the harbor there's a shop called the Blue Sea."],
+    ["港の近くに「青い海」という店があります。", "Near the harbor there's a shop called the Blue Sea.", ["「青い海」という店が港の近くにあります。"]],
     ["あの白い船は何という船ですか。", "What is that white ship over there called?"]
   ],
   "dialogue": [

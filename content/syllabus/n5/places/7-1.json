@@ -67,7 +67,7 @@
     ["来月、温泉のホテルに行きます。", "Next month I'm going to a hot spring hotel.", ["温泉のホテルに来月行きます。"]],
     ["先月、このお風呂に入りました。", "Last month I got in this bath.", ["このお風呂に先月入りました。"]],
     ["二十日に、このホテルに来ます。", "I'll come to this hotel on the 20th.", ["このホテルに二十日に来ます。"]],
-    ["新しい年に、家族と温泉に行きます。", "In the new year I'll go to a hot spring with my family.", ["家族と温泉に新しい年に行きます。"]]
+    ["新しい年に、家族と温泉に行きます。", "In the new year I'll go to a hot spring with my family.", ["家族と温泉に新しい年に行きます。", "新しい年に、温泉に家族と行きます。", "家族と新しい年に温泉に行きます。", "温泉に家族と新しい年に行きます。"]]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ。温泉ですか。", "Welcome. Are you here for the hot spring?"],

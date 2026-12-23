@@ -20,7 +20,7 @@
   "sentences": [
     ["家族は町に引っ越しました。", "The family moved to town."],
     ["来月、引っ越します。", "I'm moving next month."],
-    ["友達は、おととし東京に引っ越しました。", "My friend moved to Tokyo the year before last.", ["友達は、東京におととし引っ越しました。", "おととし友達は東京に引っ越しました。"]],
+    ["友達は、おととし東京に引っ越しました。", "My friend moved to Tokyo the year before last.", ["友達は、東京におととし引っ越しました。", "おととし、友達は東京に引っ越しました。"]],
     ["新しいアパートに引っ越しました。", "I moved to a new apartment."],
     ["隣の部屋に移りました。", "I moved to the next room."],
     ["ほかの町に移ります。", "I'll move to another town."],
@@ -54,7 +54,7 @@
     ["学生の下宿は小さいです。", "Students' rooms are small."],
     ["近所のお宅に移ろうと思っています。", "I'm thinking of moving to a house in the neighborhood."],
     ["田舎に引っ越そうと思います。", "I think I'll move to the country."],
-    ["明日、家族に会おうと思っています。", "I'm thinking of seeing my family tomorrow."],
+    ["明日、家族に会おうと思っています。", "I'm thinking of seeing my family tomorrow.", ["家族に明日会おうと思っています。"]],
     ["今日は早く寝ようと思います。", "I think I'll go to bed early today."],
     ["かっぱさんと港で別れました。", "I said goodbye to Kappa at the harbor.", ["港でかっぱさんと別れました。"]],
     ["下宿の部屋は小さいです。", "The room at my lodgings is small."],

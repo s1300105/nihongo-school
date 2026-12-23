@@ -38,7 +38,7 @@
     ["はい、もう覚えました。", "Yes, I've already learned them."],
     ["いいえ、まだ覚えていません。", "No, I haven't learned them yet."],
     ["漢字を覚えるのは難しいです。", "Learning kanji is hard."],
-    ["毎日、言葉を五つ覚えます。", "I learn five words every day.", ["言葉を五つ毎日覚えます。"]],
+    ["毎日、言葉を五つ覚えます。", "I learn five words every day.", ["言葉を五つ毎日覚えます。", "言葉を毎日五つ覚えます。"]],
     ["てんぐさんの電話番号を覚えていますか。", "Do you remember Tengu's phone number?"],
     ["傘を忘れました。", "I forgot my umbrella."],
     ["きつねさんの名前は忘れません。", "I won't forget Kitsune's name."],

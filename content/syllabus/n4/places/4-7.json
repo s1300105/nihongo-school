@@ -17,7 +17,7 @@
   "sentences": [
     ["神社で祈りました。", "I prayed at the shrine."],
     ["村の安全を祈ります。", "I pray for the village's safety."],
-    ["アマビエさんは毎朝祈ります。", "Amabie prays every morning.", ["毎朝アマビエさんは祈ります。"]],
+    ["アマビエさんは毎朝祈ります。", "Amabie prays every morning.", ["毎朝、アマビエさんは祈ります。"]],
     ["みんなで祈りましょう。", "Let's all pray."],
     ["台風が心配です。", "I'm worried about the typhoon."],
     ["かっぱさんは心配しませんでした。", "Kappa didn't worry."],
@@ -51,7 +51,7 @@
     ["心の中で祈りました。", "I prayed in my heart."],
     ["壊れた時計はきっと直ります。", "The broken clock will surely be fixed.", ["きっと壊れた時計は直ります。"]],
     ["灯台と村の両方の安全を祈りました。", "I prayed for the safety of both the lighthouse and the village.", ["村と灯台の両方の安全を祈りました。"]],
-    ["水またはお茶を必ず持ってください。", "Please be sure to bring water or tea.", ["必ず水またはお茶を持ってください。"]]
+    ["水またはお茶を必ず持ってください。", "Please be sure to bring water or tea.", ["必ず水またはお茶を持ってください。", "お茶または水を必ず持ってください。", "必ずお茶または水を持ってください。"]]
   ],
   "dialogue": [
     ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],

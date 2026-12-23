@@ -26,7 +26,7 @@
     ["猫又さんのことを忘れません。", "I'll never forget Nekomata."],
     ["この町のことを、友達に話します。", "I'll tell my friends about this town.", ["友達にこの町のことを話します。"]],
     ["動物園に行きたいです。", "I want to go to the zoo."],
-    ["はなちゃんは、明日、家族と動物園に行きます。", "Hana is going to the zoo with her family tomorrow.", ["はなちゃんは、家族と動物園に明日行きます。", "明日はなちゃんは家族と動物園に行きます。"]],
+    ["はなちゃんは、明日、家族と動物園に行きます。", "Hana is going to the zoo with her family tomorrow.", ["はなちゃんは、家族と動物園に明日行きます。", "明日はなちゃんは家族と動物園に行きます。", "はなちゃんは明日動物園に家族と行きます。", "はなちゃんは家族と明日動物園に行きます。", "はなちゃんは動物園に明日家族と行きます。", "はなちゃんは動物園に家族と明日行きます。", "明日はなちゃんは動物園に家族と行きます。"]],
     ["動物園で、大きい動物を見ました。", "I saw big animals at the zoo.", ["大きい動物を動物園で見ました。"]],
     ["はなちゃんのお父さんは、とこやです。", "Hana's father is a barber."],
     ["とこやで髪を切りました。", "I had my hair cut at the barber's.", ["髪をとこやで切りました。"]],

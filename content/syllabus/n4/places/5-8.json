@@ -42,7 +42,7 @@
     ["数学の試験がありました。", "There was a math exam."],
     ["科学の本を読みます。", "I read science books."],
     ["科学が好きです。", "I like science."],
-    ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."],
+    ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day.", ["坂を毎日歩くようにします。"]],
     ["みかんを食べすぎないようにします。", "I'll try not to eat too many mandarin oranges."],
     ["早く寝るようにしましょう。", "Let's try to go to bed early."],
     ["野菜を食べるようにしました。", "I made a point of eating vegetables."],

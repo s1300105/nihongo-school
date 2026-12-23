@@ -43,7 +43,7 @@
     ["町の店が港に品物を送りました。", "A shop in town sent goods to the harbor.", ["町の店が品物を港に送りました。", "港に町の店が品物を送りました。"]],
     ["荷物は船で送りましょう。", "Let's send the luggage by ship."],
     ["いったんさんは荷物を届けます。", "Ittan delivers packages."],
-    ["今日、荷物を四つ届けます。", "Today I'm delivering four packages.", ["荷物を四つ今日届けます。"]],
+    ["今日、荷物を四つ届けます。", "Today I'm delivering four packages.", ["荷物を四つ今日届けます。", "荷物を今日四つ届けます。"]],
     ["この手紙を大使館に届けてください。", "Please deliver this letter to the embassy.", ["大使館にこの手紙を届けてください。"]],
     ["きつねさんにお弁当を届けました。", "I took Kitsune a bento.", ["お弁当をきつねさんに届けました。"]],
     ["大きい船で品物を送ります。", "We send the goods on a big ship.", ["品物を大きい船で送ります。"]],

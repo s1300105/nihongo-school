@@ -22,10 +22,7 @@
 
 ## 出ている依頼
 
-| 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-23 | content → review | [札を並べる文 1,234 文に足した、別の語順と省略を点検してほしい](review/2026-12-23_contentからreview_札を並べる文の別の語順と省略の点検.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [電話と道での出会いの会話の見直しを点検してほしい](review/2026-12-23_contentからreview_電話と出会いの会話の見直しの点検.md) | 受けた | 2026-12-23 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -50,7 +47,9 @@
 | 2026-12-23 | review → app | [初回のランク判定で正しい「ために」を選んでもランクが下がる問題を直してほしい](app/2026-12-23_reviewからapp_初回ランク判定の正解が二つある.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [初回のレッスン移動中に通信が切れても、再接続後に問題を開けるようにしてほしい](app/2026-12-23_reviewからapp_初回のレッスン移動が再接続後も止まる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [CPU 描画で地図が見えてからのタップの待ちを短くしてほしい](app/2026-12-23_reviewからapp_CPUで地図の直後のタップが遅れる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
+| 2026-12-23 | content → review | [電話と道での出会いの会話の見直しを点検してほしい](review/2026-12-23_contentからreview_電話と出会いの会話の見直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#673](https://github.com/s1300105/nihongo-school/pull/673) |
 | 2026-12-23 | content → review | [英訳のずれと訳語をそろえた PR を点検してほしい](review/2026-12-23_contentからreview_英訳のずれと訳語をそろえるの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#656](https://github.com/s1300105/nihongo-school/pull/656) |
+| 2026-12-23 | content → review | [札を並べる文 1,234 文に足した、別の語順と省略を点検してほしい](review/2026-12-23_contentからreview_札を並べる文の別の語順と省略の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#670](https://github.com/s1300105/nihongo-school/pull/670) |
 | 2026-12-23 | content → review | [早すぎる 11 語を後の町へ移した PR を点検してほしい](review/2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654) |
 | 2026-12-23 | content → review | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](review/2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#657](https://github.com/s1300105/nihongo-school/pull/657) |
 | 2026-12-23 | content → review | [PR #651（N5 の分類の名前）を点検してほしい](review/2026-12-23_contentからreview_PR651のN5の分類の名前の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#651](https://github.com/s1300105/nihongo-school/pull/651) |

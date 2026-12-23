@@ -55,7 +55,7 @@
   "事務所": {"note": "An office.", "related": ["会社"]},
   "会議": {"note": "A meeting.", "related": ["会議室"]},
   "会議室": {"note": "A meeting room.", "related": ["会議"]},
-  "社長": {"note": "The president of a company, the boss.", "related": ["会社"]},
+  "社長": {"note": "The president of a company.", "related": ["会社"]},
   "お礼": {"note": "Thanks; a thank-you gift or words: お礼を言います."},
   "取り替える": {"note": "To swap, to exchange one thing for another.", "group": "ru"},
   "見つかる": {"note": "To be found, to turn up: かぎが見つかりました. What is found takes が.", "related": ["見つける"], "group": "u"},

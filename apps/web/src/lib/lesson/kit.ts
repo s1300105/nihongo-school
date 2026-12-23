@@ -18,22 +18,44 @@ export const SWAPS: Record<string, string[]> = { は: ["が", "も"], が: ["は
  * difference. The lessons keep these contrasts (they explain them). */
 export const STRICT_SWAPS: Record<string, string[]> = {
   ...SWAPS,
-  // 島が・島を見られる (the object of a can-form)
-  が: ["は", "も", "を"],
+  // 島が・島を見られる (the object of a can-form), 背が・背の高い人 (before a noun)
+  が: ["は", "も", "を", "の"],
   を: ["は", "も", "が"],
   に: ["へ", "で", "まで", "の"],
   へ: ["に", "まで"],
   で: ["に"],
   まで: ["に", "へ"],
   // 港の近くに・港の近くの「青い海」という店
-  の: ["に"],
+  の: ["に", "が"],
 };
+/** In a test, particles that both fit before some verbs: 山を・山に・山へ登る, 家を・家から出る, 友達に・友達からもらう,
+ * 先生に・先生と話す, 道を・道で走る. */
+const BY_VERB: [RegExp, string[]][] = [
+  [/登[らりるれろっ]|上が[らりるれろっ]/, ["を", "に", "へ", "まで"]],
+  [/出(?:て|た|ま|る|な|よ)|降り|離れ/, ["を", "から"]],
+  [/もら[いうえおっ]|いただ[いかきくけ]|借り|習[いうえおっわ]|聞[いかきくけこ]/, ["に", "から"]],
+  [/会[いうえおっわ]|話[しすせそさ]|相談|約束|似/, ["に", "と"]],
+  [/歩[いかきくけこ]|走[っらりるれろ]|泳[いがぎぐげご]|散歩/, ["を", "で"]],
+];
+/** People taken together: 家族で・家族と行く, みんなで・みんなと. */
+const TOGETHER = /(?:家族|みんな|皆さん|両親|兄弟|クラス|[二三四五六七八九十]人)$/;
+/** Whether, in a test, particle `x` may be as right as `right` between the two parts of the sentence. */
+export const bothFit = (right: string, x: string, before: string, after: string) =>
+  ([right, x].sort().join() === "で,と" && TOGETHER.test(before)) ||
+  (STRICT_SWAPS[right] ?? []).includes(x) || (STRICT_SWAPS[x] ?? []).includes(right) || BY_VERB.some(([verb, ps]) => ps.includes(right) && ps.includes(x) && verb.test(after));
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
 const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
 export const overlaps = (a: string, b: string) => {
   const A = meaningWords(a);
   return [...meaningWords(b)].some((w) => A.has(w));
 };
+/** Words for the same thing whose meanings share no word in English: 贈り物 ("gift") and プレゼント ("present"). */
+const SYNONYMS = ["贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い"].map(
+  (g) => new Set(g.split(" ")),
+);
+/** Two words that could both be right where one is asked: never offered one against the other. */
+export const sameMeaning = (a: Pick<BuiltWord, "label" | "meaning">, b: Pick<BuiltWord, "label" | "meaning">) =>
+  overlaps(a.meaning, b.meaning) || SYNONYMS.some((g) => g.has(a.label) && g.has(b.label));
 export const KANJI = /[一-鿿]/;
 /** How a reading's kind is named to the student. */
 export const KIND_NAMES: Record<ReadingKind, string> = { on: "on'yomi", kun: "kun'yomi", mixed: "on'yomi and kun'yomi mixed", special: "a special reading of the whole word" };
@@ -67,7 +89,7 @@ const BROADER: Record<string, string[]> = {
 export const alike = (a: Pick<BuiltWord, "code" | "label" | "meaning" | "picture">, b: Pick<BuiltWord, "code" | "label" | "meaning" | "picture">) =>
   a.code === b.code ||
   (!!a.picture && a.picture === b.picture) ||
-  overlaps(a.meaning, b.meaning) ||
+  sameMeaning(a, b) ||
   (BROADER[a.label] ?? []).includes(b.label) ||
   (BROADER[b.label] ?? []).includes(a.label);
 
@@ -168,7 +190,9 @@ export type KitContext = {
 export type Kit = ReturnType<typeof makeKit>;
 
 export function makeKit(ctx: KitContext) {
-  const swaps = ctx.strict ? STRICT_SWAPS : SWAPS;
+  /** Whether particle `x` may be as right as `right` between `before` and `after`: never offered as wrong. */
+  const fitsToo = (right: string, x: string, before: string, after: string) =>
+    ctx.strict ? bothFit(right, x, before, after) : (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right);
   const { rand, gated } = ctx;
   // While new words come one by one, only the words met so far (set with `only`).
   let have: Set<string> | null = null;
@@ -255,7 +279,7 @@ export function makeKit(ctx: KitContext) {
     const near = sameKindOnly ? pool.filter((k) => !!w.category && k.category === w.category && sameSort(w.label, k.label)) : pool;
     const forms = near
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
-      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !overlaps(k.meaning, w.meaning) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
+      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !sameMeaning(k, w) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
     // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
@@ -439,12 +463,11 @@ export function makeKit(ctx: KitContext) {
     const after = s.ja.slice(spot.at + spot.tile.length);
     const own = new Set(s.tiles);
     const asked = ctx.wordByCode.get(labels.get(spot.tile) ?? "");
-    const meant = asked?.meaning ?? "";
     const pool =
       want === "particle"
-        ? [...ctx.particles].filter((x) => !(swaps[spot.tile] ?? []).includes(x) && !(swaps[x] ?? []).includes(spot.tile))
+        ? [...ctx.particles].filter((x) => !fitsToo(spot.tile, x, before, after))
         : knownNow()
-            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && !overlaps(k.meaning, meant) && (!asked || couldSay(asked, k, before, k.label, after)))
+            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && (!asked || !sameMeaning(k, asked)) && (!asked || couldSay(asked, k, before, k.label, after)))
             .map((k) => k.label)
             .filter((x) => !own.has(x));
     const others = shuffle([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], rand).slice(0, 3);
@@ -483,7 +506,7 @@ export function makeKit(ctx: KitContext) {
     const before = s.ja.slice(0, spot.at);
     const after = s.ja.slice(spot.at + spot.tile.length);
     const wrongs = [...ctx.particles].filter(
-      (x) => x !== spot.tile && !(swaps[spot.tile] ?? []).includes(x) && !(swaps[x] ?? []).includes(spot.tile) && !stillRight(s, before, after, x),
+      (x) => x !== spot.tile && !fitsToo(spot.tile, x, before, after) && !stillRight(s, before, after, x),
     );
     if (!wrongs.length) return null;
     const wrong = wrongs[Math.floor(rand() * wrongs.length)];

@@ -159,8 +159,10 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
  * does not pass because it shares a long ending with the answer (はい、もう行きません。しつれいします。):
  *  1. a candidate that is one of the answers (or its reading), by sound, passes;
  *  2. if the best candidate is one of the wrong answers (or its reading), it is wrong;
- *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside; the rest are judged
- *     by saidRight.
+ *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside, and so is one with a
+ *     number no answer has (三枚 for 二枚); the rest are judged by saidRight, against the answers they leave no part
+ *     out of (はい、あります。 for はい、二枚あります。), and whose numbers and greetings they have (holds): はい、切符はあります。
+ *     is as long as the answer and says no number.
  * Numbers heard as digits are read both ways (withNumbersRead), and each step also compares the line and what was
  * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
  * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
@@ -181,9 +183,90 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   };
   if (said.some((g) => g.some((h) => right.includes(h))) || saidD.some((d) => rightD.includes(d))) return true;
   if (said[0]?.some((h) => off.includes(h)) || (saidD.length > 0 && offD.includes(saidD[0]))) return false;
-  const rest = said.filter((_, i) => !isOff(i));
-  return saidRight(rest.flat(), answers);
+  const counts = new Set(answers.flatMap(countsIn));
+  const counters = Object.keys(COUNTER_READ).filter((c) => answers.some((a) => new RegExp(`\\d${c}`).test(numbersAsDigits(a))));
+  const readable = new Map(counters.map((c) => [c, new Set(answers.flatMap((a) => countsRead(asDigits(a), c)).flat())]));
+  const miscounts = (h: string) =>
+    (counts.size > 0 && countsIn(h).some((n) => !counts.has(n))) ||
+    counters.some((c) => countsRead(asDigits(h), c).some((ns) => !ns.some((n) => readable.get(c)!.has(n))));
+  const greetings = GREETINGS.filter((g) => right.every((a) => a.includes(g)));
+  const holds = (h: string, a: string) =>
+    counters.every((c) => countsRead(asDigits(a), c).every((ns) => saysCount(asDigits(h), c, ns))) && greetings.every((g) => greets(bySound(h), g));
+  return heard.some((h, i) => {
+    if (isOff(i) || miscounts(h)) return false;
+    const whole = answers.filter((a) => holds(h, a));
+    return said[i].some((x) => saidRight([x], whole.filter((a) => !leavesOut(x, a))));
+  });
 }
+
+/** The counted numbers of a line: 二枚 and 2枚 are both 2. */
+const countsIn = (s: string) => numbersAsDigits(s).match(new RegExp(`\\d+(?=[${COUNTER}])`, "g")) ?? [];
+
+/** How the things counted are read after the number (after a sound change too), by how they are written. */
+const COUNTER_READ: Record<string, string[]> = {
+  枚: ["まい"], 円: ["えん"], 時: ["じ"], 分: ["ふん", "ぷん"], 個: ["こ"], 本: ["ほん", "ぼん", "ぽん"], 冊: ["さつ"], 杯: ["はい", "ばい", "ぱい"],
+  匹: ["ひき", "びき", "ぴき"], 台: ["だい"], 人: ["にん"], 回: ["かい"], 階: ["かい", "がい"], 歳: ["さい"], 番: ["ばん"], 月: ["がつ"], 日: ["にち"], 年: ["ねん"],
+  つ: [],
+};
+/** Numbers read as one word with what they count. */
+const COUNT_WORDS: Record<string, [string, number][]> = {
+  つ: [["ひとつ", 1], ["ふたつ", 2], ["みっつ", 3], ["よっつ", 4], ["いつつ", 5], ["むっつ", 6], ["ななつ", 7], ["やっつ", 8], ["ここのつ", 9]],
+  人: [["ひとり", 1], ["ふたり", 2]],
+  日: [["ついたち", 1], ["ふつか", 2], ["みっか", 3], ["よっか", 4], ["いつか", 5], ["むいか", 6], ["なのか", 7], ["ようか", 8], ["ここのか", 9], ["とおか", 10], ["はつか", 20]],
+};
+/** まい of 毎日, じ of 自転車: not a counter. */
+const NOT_COUNTER = /^(?:まい(?:にち|あさ|ばん|しゅう|つき|とし)|じ(?:てん|ぶん|どう|しょ))/;
+const NUMERAL: [RegExp, string][] = [
+  [/じゅう|じゅっ|じっ/g, "十"], [/[ひびぴ]ゃく|[ひぴ]ゃっ/g, "百"], [/[せぜ]ん/g, "千"], [/まん/g, "万"], [/いち|いっ/g, "一"], [/さん/g, "三"], [/よん/g, "四"],
+  [/ろく|ろっ/g, "六"], [/なな|しち/g, "七"], [/はち|はっ/g, "八"], [/きゅう/g, "九"], [/に/g, "二"], [/よ|し/g, "四"], [/ご/g, "五"], [/く/g, "九"],
+];
+/** The number that `s` says as a whole, in digits, kanji or kana (さんびゃく), or NaN. */
+const numberSaid = (s: string) => (/^\d+$/.test(s) ? Number(s) : s ? kanjiNumber(NUMERAL.reduce((t, [re, k]) => t.replace(re, k), s)) : NaN);
+/** The number said right before `at`; more than one when its first sound may belong to the word before (ごごじゅうじ is
+ * 10 o'clock, and could be 50; いえにさんまい is 3). */
+function numbersBefore(s: string, at: number): number[] {
+  for (let from = Math.max(0, at - 14); from < at; from++) {
+    const n = numberSaid(s.slice(from, at));
+    if (Number.isNaN(n)) continue;
+    const rest = /[ごにしくよ]/.test(s[from]) ? numberSaid(s.slice(from + 1, at)) : NaN;
+    return Number.isNaN(rest) ? [n] : [n, rest];
+  }
+  return [];
+}
+/** Each count of `counter` in a line by sound, its number as it may be read: 3枚, 三まい and さんまい are all 3. */
+function countsRead(s: string, counter: string): number[][] {
+  const found: number[][] = [];
+  for (const c of [counter, ...COUNTER_READ[counter]])
+    for (let at = s.indexOf(c); at >= 0; at = s.indexOf(c, at + 1)) {
+      const numbers = NOT_COUNTER.test(s.slice(at)) ? [] : numbersBefore(s, at);
+      if (numbers.length) found.push(numbers);
+    }
+  for (const [word, n] of COUNT_WORDS[counter] ?? []) if (s.includes(word)) found.push([n]);
+  return found;
+}
+/** Whether one of the numbers is said: counted so, with the counter misheard (9あ), or a sound of it mistaken (きゅさい). */
+function saysCount(s: string, counter: string, numbers: number[]): boolean {
+  if (countsRead(s, counter).some((ns) => ns.some((n) => numbers.includes(n)))) return true;
+  if ((s.match(/\d+|[一二三四五六七八九十百千万]+/g) ?? []).some((d) => numbers.includes(numberSaid(d)))) return true;
+  const words = (COUNT_WORDS[counter] ?? []).filter(([, n]) => numbers.includes(n)).map(([w]) => w);
+  return [...words, ...numbers.flatMap((n) => COUNTER_READ[counter].map((c) => numberReading(n) + c))].some((w) => heardIn(s, w));
+}
+
+/** Greetings that a line may ask for: missed when every answer has them. */
+const GREETINGS = ["もしもし", "おはよう", "こんにちは", "こんばんは", "ありがとう", "すみません", "しつれいします"];
+const GREETING_WRITTEN: Record<string, RegExp> = { おはよう: /お早う/, こんにちは: /今日は/, こんばんは: /今晩は/, ありがとう: /有[り]?難う/, しつれいします: /失礼/ };
+/** Whether the word is in what was heard, a sound or two mistaken. */
+const heardIn = (s: string, w: string) => [...s].some((_, at) => [-1, 0, 1].some((d) => closeness(s.slice(at, at + w.length + d), w) >= 0.6));
+const greets = (s: string, g: string) => GREETING_WRITTEN[g]?.test(s) || heardIn(s, g);
+
+/** How long a line is to say: a kanji is about two kana. はい and いいえ say nothing the rest does not. */
+const sayLength = (s: string) => [...bySound(s).replace(/^(はい|ええ|いいえ)/, "")].reduce((n, ch) => n + (/[\u4e00-\u9fff\d]/.test(ch) ? 2 : 1), 0);
+/** Whether what was heard is too short to hold all of the answer. A particle or two lost is only how it was heard; a
+ * word lost is something not said (少し, 昨日の). */
+const leavesOut = (heard: string, answer: string) => {
+  const whole = sayLength(answer);
+  return whole - sayLength(heard) >= Math.max(3, whole * 0.15);
+};
 
 const KANJI_DIGIT: Record<string, number> = { 〇: 0, 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 const KANJI_UNIT: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };

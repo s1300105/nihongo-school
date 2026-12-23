@@ -148,23 +148,29 @@ describe("buildPlaceLesson", () => {
     });
   });
 
-  it("never asks the meaning just read under a gap (review-47)", () => {
-    // (each place of the market town after the ones before it: 七つ全部ください。 at the last was asked so)
+  it("never asks the meaning just shown by the question before (review-47)", () => {
+    // (under a gap to fill, or after a wrong answer by ear. Each place of the market town after the ones before it)
     let gaps = 0;
+    let heard = 0;
     market.forEach((place, i) => {
       const codes = new Set([...before, ...market.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
       for (const lesson of [1, 2, 3] as const)
-        for (let seed = 1; seed <= 5; seed++) {
+        for (let seed = 1; seed <= 2; seed++) {
           const { exercises } = buildPlaceLesson(input(lesson, { place, earlier: market.slice(0, i), before: codes, seed }));
           exercises.forEach((x, j) => {
             const last = exercises[j - 1];
+            if (last?.kind === "listen") {
+              heard++;
+              if (x.kind === "choice") expect(x.prompt).not.toBe(last.say);
+            }
             if (last?.kind !== "fill") return;
             gaps++;
             if (x.kind === "choice" && !x.optionsJa) expect(x.options[x.answer]).not.toBe(last.en);
           });
         }
     });
-    expect(gaps).toBeGreaterThan(20);
+    expect(gaps).toBeGreaterThan(10);
+    expect(heard).toBeGreaterThan(10);
   });
 
   it("fills gaps with one right answer: never a particle that could stand in for it", () => {

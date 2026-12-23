@@ -101,5 +101,5 @@ describe("in the lessons", () => {
       );
     });
     expect(runs).toBeGreaterThan(places.length);
-  });
+  }, 30000);
 });

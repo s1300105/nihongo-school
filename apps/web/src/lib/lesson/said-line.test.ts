@@ -38,6 +38,45 @@ describe("saying a line of a call (docs/依頼/app/2026-12-21_reviewからapp_N4
   });
 });
 
+describe("an answer with something wrong or missing (review of #673)", () => {
+  const two = ["はい、二枚あります。", "はい、切符は二枚あります。", "二枚あります。", "はいにまいあります", "はいきっぷはにまいあります", "にまいあります"];
+  const notTwo = ["はい、二枚います。", "いいえ、ありません。", "はいにまいいます", "いいえありません"];
+
+  it("does not pass another number than the answer's", () => {
+    for (const h of ["はい、三枚あります。", "はい、3枚あります。", "三枚あります"]) expect(saidLine([h], two, notTwo), h).toBe(false);
+    for (const h of ["はい、2枚あります。", "２枚あります", "にまいあります"]) expect(saidLine([h], two, notTwo), h).toBe(true);
+  });
+
+  it("does not pass an answer with a part of it left out", () => {
+    expect(saidLine(["はい、あります。"], two, notTwo)).toBe(false);
+    const ready = ["はい。水と電灯を用意しておきました。", "水と電灯を用意しておきました。", "はいみずとでんとうをよういしておきました"];
+    expect(saidLine(["用意しておきました。"], ready, ["はい。水と電灯を用意してあげました。"])).toBe(false);
+  });
+
+  it("reads the number in kana too", () => {
+    for (const h of ["はい、さんまいあります。", "はい、よんまいあります。", "はい、三まいあります。", "３枚あります", "よんまいあります"]) expect(saidLine([h], two, notTwo), h).toBe(false);
+    for (const h of ["はい、にまいあります。", "２枚あります", "はいきっぷにまいあります", "はい二まいあります"]) expect(saidLine([h], two, notTwo), h).toBe(true);
+    expect(saidLine(["はい、さんまいあります。", "はい、にまいあります。"], two, notTwo)).toBe(true);
+    const ten = ["はい、午後十時です。", "はいごごじゅうじです"];
+    expect(saidLine(["はいごごじゅうじでした"], ten, [])).toBe(true);
+    expect(saidLine(["はいごごくじでした"], ten, [])).toBe(false);
+  });
+
+  it("does not pass other words in place of the number or the greeting asked for", () => {
+    expect(saidLine(["はい、切符はあります。"], two, notTwo)).toBe(false);
+    const thanks = ["もしもし。鬼さん、ありがとうございました。", "もしもし。ありがとうございました。", "もしもしおにさんありがとうございました", "もしもしありがとうございました"];
+    expect(saidLine(["鬼さん、ありがとうございました。"], thanks, [])).toBe(false);
+    for (const h of ["もしもし鬼さんありがとうございました", "もしも鬼さんありがとうございました", "もしもしありがとうございます"]) expect(saidLine([h], thanks, []), h).toBe(true);
+  });
+
+  it("still passes one heard a little wrong: a particle lost, a sound or two mistaken, no はい", () => {
+    const ready = ["はい。水と電灯を用意しておきました。", "はいみずとでんとうをよういしておきました"];
+    for (const h of ["水と電灯用意しておきました", "はい水と電灯を用意しておきました", "はいみずとでんとをよういしてきました", "水と伝統を用意しておきました"]) expect(saidLine([h], ready, []), h).toBe(true);
+    // (the right number in a lower candidate)
+    expect(saidLine(["はい、三枚あります。", "はい、二枚あります。"], two, notTwo)).toBe(true);
+  });
+});
+
 describe("numbers recognized as digits (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md)", () => {
   const line = (answers: string[], wrong: string[]) => (heard: string) => saidLine([heard], answers, wrong);
 

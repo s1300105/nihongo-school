@@ -47,7 +47,11 @@ const { chromium } = require("playwright-core"),
     throw Error(
       "Expected distinct towns from this grade: " + available.join(","),
     );
+  const resume = process.argv.includes("--resume");
   const first = process.argv.find((arg) => arg.startsWith("--first-load="));
+  const stop = process.argv.find((arg) => arg.startsWith("--stop="));
+  if (stop && (!first || !/^--stop=[1-9]$/.test(stop)))
+    throw Error("--stop requires --first-load and a stop from 1 to 9");
   const radius = first && Number(first.split("=")[1]);
   if (
     first &&
@@ -58,6 +62,8 @@ const { chromium } = require("playwright-core"),
       process.argv.includes("--markers"))
   )
     throw Error("--first-load requires a plain scan and a radius from 1 to 49");
+  if (resume && (!scan || first || walk || process.argv.includes("--markers")))
+    throw Error("--resume requires a plain scan");
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
@@ -76,7 +82,9 @@ const { chromium } = require("playwright-core"),
           (flag) =>
             flag !== selection &&
             flag !== first &&
+            flag !== stop &&
             ![
+              "--resume",
               "--low",
               "--vulkan",
               "--mobile",
@@ -87,7 +95,7 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres] [--towns=name,name] [--markers] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres [--stop=1..9] | --resume] [--towns=name,name] [--markers] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -100,6 +108,7 @@ const { chromium } = require("playwright-core"),
     fs.writeFileSync(path.join(out, name + ".log"), "");
   // Load a fresh page for both runs, even when the asset folders match.
   const reuse = process.argv.includes("--reuse");
+  const resumeFile = JSON.stringify(path.resolve(__dirname, "resume-probe.js"));
   const walkFile = JSON.stringify(path.resolve(__dirname, "walk-probe.js"));
   const probe = JSON.stringify(path.resolve(__dirname, "visibility.js"));
   const hook = JSON.stringify(path.resolve(__dirname, "frame-probe.js"));
@@ -121,6 +130,30 @@ const { chromium } = require("playwright-core"),
         {
           name: "ui",
           setup(b) {
+            if (resume)
+              b.onLoad({ filter: /journey\/world\.ts$/ }, (a) => {
+                let contents = fs.readFileSync(a.path, "utf8");
+                for (const [part, hook] of [
+                  [
+                    "function rebatch() {",
+                    "function rebatch(keep = (id:string)=>true) {",
+                  ],
+                  [
+                    "if (!t.parts) continue;",
+                    "if (!t.parts || !keep(t.info.id)) continue;",
+                  ],
+                  [
+                    "return { want, update, stats, dispose, inView };",
+                    `return { want, update, stats, dispose, inView, rebatch,
+                  ring: p=>Array.from(tiles.values()).filter(t=>t.parts).map(t=>({id:t.info.id, distance:away(t,p.x,p.z)})) };`,
+                  ],
+                ]) {
+                  if (contents.split(part).length !== 2)
+                    throw Error("Check world.ts probe: " + part);
+                  contents = contents.replace(part, hook);
+                }
+                return { loader: "ts", contents };
+              });
             b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => {
               loadedScene = true;
               let source = fs.readFileSync(a.path, "utf8");
@@ -147,7 +180,7 @@ const { chromium } = require("playwright-core"),
               }
               const clip = source.includes("openOver(m)") ? "openOver" : "null";
               const contents =
-                `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
+                `import {resumeProbe} from ${resumeFile};import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
                 source
                   .replace(
                     "const draw = () => {",
@@ -192,13 +225,14 @@ const { chromium } = require("playwright-core"),
  frame(window.tick*50);
  if(ext&&window.tick>50)gl.endQuery(ext.TIME_ELAPSED_EXT)
  ${first ? "if(open&&!window.reveal)window.reveal={frame:window.tick, image:gl.canvas.toDataURL()};" : ""}
- if(window.tick===46){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+ if(${resume ? "open" : "window.tick===46"}){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
  const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
  const image=document.createElement("canvas");image.width=w;image.height=h;
  const ctx=image.getContext("2d"),data=ctx.createImageData(w,h);
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={quality:finish.quality,calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
+ ${resume ? "cancelAnimationFrame(raf);box.dataset.tiles=String(world.stats().tiles);window.resume=resumeProbe({world,focus,draw,gl});window.finished=true;return;" : ""}
  if(${inspect})window.mask=visibility(renderer,scene,camera,kappa,${clip},true);}
  if(${walk}&&window.tick===46)window.walk=walkProbe({
  region,road,length,speed:ARRIVE_SPEED,ticks:${fine ? 1 : 5},
@@ -336,7 +370,9 @@ const { chromium } = require("playwright-core"),
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
     for (const d of scan
-      ? Array.from({ length: walk || first ? 1 : 9 }, (_, i) => i)
+      ? Array.from({ length: walk || first ? 1 : 9 }, (_, i) =>
+          stop ? Number(stop.slice(7)) - 1 : i,
+        )
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
@@ -438,6 +474,7 @@ const { chromium } = require("playwright-core"),
             return {
               ...el.dataset,
               ...window.cost,
+              resume: window.resume,
               mask: window.mask,
               marker: window.marker,
               mirrorSkipped: window.mirrorSkipped,

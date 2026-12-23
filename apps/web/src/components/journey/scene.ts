@@ -28,6 +28,15 @@ const FADE = 0.45; // seconds to fade through white between the map and the jour
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
 const REACH_JOURNEY = 80;
+/**
+ * At a town's entrance, how far the tiles are loaded before its cover comes off, where the rest up to REACH_MAP is
+ * known to be off the screen (tools/world/町の初回読み込み.md: measured on frames up to ENTRANCE_ASPECT wide for their
+ * height, at the first place, with the camera as it opens). The rest come once the map shows, or as soon as you move.
+ */
+const ENTRANCE_REACH: Record<string, number> = { "n5-market": 30, "n5-ferry": 30, "n4-cape": 30, "n4-island": 30, "n5-festival": 40, "n5-onsen": 40 };
+const ENTRANCE_ASPECT = 960 / 560;
+/** How long the map has shown before the rest of the tiles are asked for (seconds). */
+const REST_AFTER = 0.3;
 /** How big a picture the water mirrors the world in, of the frame's size, at each quality (none at low). */
 const MIRROR: Record<Quality, number> = { high: 0.5, medium: 0.35, low: 0 };
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
@@ -580,8 +589,16 @@ export function startScene({
   // look around), and shows once a frame of it is as it stays: until then its cover lies over it. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
+  const entrance = u === region.places[0]?.t && box.clientWidth <= box.clientHeight * ENTRANCE_ASPECT;
+  let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+  let shownFor = 0; // how long the map has shown (seconds), until all of `REACH_MAP` is asked for
+  const widen = (dt: number) => {
+    if (reach === REACH_MAP) return;
+    if (open) shownFor += dt;
+    if (shownFor > REST_AFTER || u !== target || pan.x !== 0 || pan.z !== 0 || distance !== 1) reach = REACH_MAP;
+  };
   const firstLoad = () =>
-    Promise.all([world.want([focus], REACH_MAP, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
+    Promise.all([world.want([focus], reach, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
       () => {
         ready3d = true; // the next frame is drawn
         drawnFrom = performance.now();
@@ -1053,7 +1070,8 @@ export function startScene({
     camera.lookAt(focus);
     aimSun(focus);
     breathe(focus, dt, false);
-    if (!held()) world.update(dt, focus, REACH_MAP);
+    widen(dt);
+    if (!held()) world.update(dt, focus, reach);
     draw();
 
     // The HTML on top: the kappa, the places and the towns.

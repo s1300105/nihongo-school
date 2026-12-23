@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Furigana } from "@/components/furigana";
 import { Mascot, type MascotProps } from "@/components/mascot";
@@ -8,6 +8,7 @@ import { speak, stopSpeaking } from "@/components/play/sound";
 import { type Introduction as Who, whoIs } from "@/lib/friends";
 import { CHARACTERS } from "@/lib/mascot";
 import { TALES, type TaleId, YOKAI_ARE } from "@/lib/yokai-tales";
+import { BrushNext, WASHI, WASHI_QUIET } from "./washi";
 
 type Page = { kind: "meet"; id: TaleId } | { kind: "names"; ids: TaleId[] };
 
@@ -32,29 +33,21 @@ export function Introduction({ who, onDone }: { who: Who; onDone: () => void }) 
     <div
       role="dialog"
       aria-label={page.kind === "meet" ? `Meet ${whoIs(page.id).name}` : "Names you will hear"}
-      className="animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-h-[calc(100%-4.5rem)] max-w-md flex-col rounded-[1.75rem] bg-white/92 p-4 flat:z-30 flat:max-h-[calc(100%-1.5rem)] flat:max-w-xl flat:flex-row flat:gap-4 flat:p-3 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4"
+      className={`animate-rise absolute inset-x-3 bottom-3 mx-auto flex max-h-[calc(100%-4.5rem)] max-w-md flex-col p-4 pb-3 flat:z-30 flat:max-h-[calc(100%-1.5rem)] flat:max-w-xl flat:flex-row flat:gap-4 flat:p-3 sm:bottom-4 ${WASHI}`}
     >
       {/* (Next keeps the focus: each new page is told from here) */}
       <div aria-live="polite" className="min-h-0 flat:flex-1 overflow-y-auto">
         <div key={at}>{page.kind === "meet" ? <Meet id={page.id} opening={at === 0 && page.id === "kappa"} /> : <Names ids={page.ids} />}</div>
       </div>
-      <div className="mt-3 flex shrink-0 items-center justify-between gap-3 flat:mt-0 flat:max-w-32 flat:flex-col flat:justify-end">
+      <div className="mt-2 flex shrink-0 items-center justify-between gap-3 flat:mt-0 flat:max-w-32 flat:flex-col flat:justify-end">
         {last ? (
-          <p className="text-xs font-bold text-stone-500">Read it again any time in Friends.</p>
+          <p className={`text-xs font-bold ${WASHI_QUIET}`}>Read it again any time in Friends.</p>
         ) : (
-          <button type="button" onClick={onDone} className="px-1 py-2 text-sm font-extrabold text-stone-500 underline-offset-2 hover:underline">
+          <button type="button" onClick={onDone} className={`px-1 py-2 text-sm font-extrabold underline-offset-2 hover:underline ${WASHI_QUIET}`}>
             Skip
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => (last ? onDone() : setAt((n) => n + 1))}
-          className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] px-5 text-[15px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
-          autoFocus
-        >
-          {last ? "Let's go" : "Next"}
-          <ArrowRight className="size-4" aria-hidden />
-        </button>
+        <BrushNext label={last ? "Let's go" : "Next"} onClick={() => (last ? onDone() : setAt((n) => n + 1))} />
       </div>
     </div>
   );
@@ -68,7 +61,7 @@ function Meet({ id, opening }: { id: TaleId; opening: boolean }) {
       <div className="flex items-center gap-3">
         <Mascot {...({ character: id, action: "wave" } as MascotProps)} once size={80} />
         <div className="min-w-0">
-          <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{f.role}</p>
+          <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#3f5a3a] uppercase">{f.role}</p>
           <h2 className="text-xl leading-tight font-black text-stone-800">{f.name}</h2>
           <NameButton ja={f.ja} name={f.name} />
         </div>

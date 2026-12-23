@@ -20,6 +20,7 @@ import { ARRIVALS } from "@/lib/speech";
 import { RegionOverview } from "./overview";
 import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie";
 import { ArrivalGreeting } from "./arrival";
+import { WASHI_QUIET } from "./washi";
 import { Introduction } from "./introduction";
 import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
@@ -781,7 +782,8 @@ function PlaceList({
   );
 }
 
-/** The card over the map once every place in the town is done: the next town (or the gate), and a button to go. */
+/** Over the map once every place in the town is done: the next town (or the gate) on a strip of washi, and the button to
+ * go, as large and round as Start. On a phone held sideways they stand side by side at the left. */
 function NextTownCard({
   gate,
   gateHref,
@@ -806,47 +808,33 @@ function NextTownCard({
   onGo: () => void;
   onJourney?: () => void;
 }) {
-  if (gate && passed) {
-    return (
-      <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">
-            <Check className="size-3.5" strokeWidth={4} aria-hidden />
-            Passed
-          </p>
-          <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
-          <Link href={gateHref} className="mt-0.5 inline-block text-xs font-extrabold text-stone-500 underline-offset-2 hover:underline">
+  const done = gate && passed;
+  const act = done ? { label: "Journey", says: "See the journey", onClick: onJourney } : open ? { label: "Go", says: `Go to ${name}`, onClick: onGo } : null;
+  return (
+    <div className="absolute bottom-3 left-1/2 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-col items-center gap-2 flat:left-3 flat:translate-x-0 flat:flex-row-reverse">
+      <div className="rounded-[1.25rem] bg-[#fffaf0] px-5 py-1.5 text-center shadow-[0_3px_8px_rgba(20,12,4,0.4)]">
+        <p className={`flex items-center justify-center gap-1 text-xs font-extrabold ${done ? "text-[#3f5a3a]" : WASHI_QUIET}`}>
+          {done ? <Check className="size-3.5" strokeWidth={4} aria-hidden /> : null}
+          {done ? "Passed" : gate ? "The tengu's test" : "Next town"}
+        </p>
+        <p className="text-[17px] leading-tight font-black text-[#3d3222]">{name}</p>
+        {done ? (
+          <Link href={gateHref} className={`inline-block py-1 text-xs font-extrabold underline underline-offset-2 ${WASHI_QUIET}`}>
             Retake test
           </Link>
-        </div>
+        ) : open ? null : (
+          <p className={`mt-0.5 text-xs font-bold ${WASHI_QUIET}`}>{soon}</p>
+        )}
+      </div>
+      {act ? (
         <button
           type="button"
-          onClick={onJourney}
-          aria-label="See the journey"
-          className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition hover:-translate-y-0.5"
+          onClick={act.onClick}
+          disabled={!done && busy}
+          aria-label={act.says}
+          className="size-26 rounded-full shadow-[0_6px_14px_rgba(20,12,4,0.45)] transition hover:-translate-y-0.5 active:translate-y-0.5 flat:size-20"
         >
-          Journey
-          <ArrowRight className="size-5" strokeWidth={3} aria-hidden />
-        </button>
-      </div>
-    );
-  }
-  return (
-    <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-center gap-3 rounded-[1.75rem] bg-white/80 p-2.5 pl-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.45)] ring-1 ring-white/70 backdrop-blur-xl sm:bottom-4">
-      <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">{gate ? "The tengu's test" : "Next town"}</p>
-        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{name}</p>
-        {open ? null : <p className="mt-0.5 text-xs font-bold text-stone-500">{soon}</p>}
-      </div>
-      {open ? (
-        <button
-          type="button"
-          onClick={onGo}
-          disabled={busy}
-          className="flex h-14 shrink-0 items-center gap-2 rounded-[1.25rem] bg-gradient-to-b from-[#2bbf76] to-[#1b9a5b] pr-5 pl-4 text-[17px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_22px_-8px_rgba(27,154,91,0.8)] transition hover:-translate-y-0.5"
-        >
-          Go
-          <ArrowRight className="size-5" strokeWidth={3} aria-hidden />
+          <SquareMark state="current" color={setColor()} done={1} of={1} label={act.label} />
         </button>
       ) : null}
     </div>

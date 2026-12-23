@@ -452,6 +452,7 @@ describe("Kappa's Pond", () => {
     const seen = new Map<string, number>();
     const back = new Set<string>();
     const asked = new Set<string>();
+    const reads: string[][] = [];
     pond.forEach((place, i) => {
       for (const lesson of [1, 2, 3] as const) {
         const { exercises, items, tested } = buildPlaceLesson({ place, earlier: pond.slice(0, i), before: new Set(), seen: new Map(seen), lesson, firstTime: true, seed: i * 3 + lesson });
@@ -460,8 +461,11 @@ describe("Kappa's Pond", () => {
         for (const k of letters) if (k.own !== `${i}-${lesson}` && (tested.some((t) => t.includes(k.code)) || matched.includes(k.label))) back.add(k.label);
         for (const k of letters) if (k.own !== `${i}-${lesson}` && tested.some((t) => t.includes(k.code))) asked.add(k.label);
         expect(exercises.length).toBeLessThanOrEqual(52);
+        reads.push(exercises.flatMap((e) => (e.kind === "choice" && e.label === "How do you read this?" ? [e.prompt] : [])));
       }
     });
+    // (the words to read take turns: カカオ was read in four lessons running; from the sixth place on there are plenty)
+    expect(reads.slice(16).flatMap((r, i) => r.filter((w) => reads[15 + i].includes(w)))).toEqual([]);
     expect(letters.filter((k) => !back.has(k.label)).length).toBeLessThanOrEqual(2); // (of 92; the last ones taught have few lessons left)
     // (and not only in a match, which asks nothing of one letter: heard, or in a word to read)
     expect(letters.filter((k) => !asked.has(k.label)).length).toBeLessThanOrEqual(6);

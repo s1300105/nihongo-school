@@ -261,12 +261,17 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       canRead(r.kana, known),
     );
     const lettersIn = (r: { kana: string }) => letters.filter((k) => r.kana.includes(k.label));
-    const toRead = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand);
+    // (the words take turns, a third of them each lesson, so the same word is not read lesson after lesson; the others
+    // only fill in)
+    const isTurn = (r: { kana: string }) => [...r.kana].reduce((n, c) => n + c.charCodeAt(0), 0) % 3 === lesson % 3;
+    const mixed = shuffle([...new Map(readable.map((r) => [r.kana, r])).values()], rand);
+    const toRead = [...mixed.filter(isTurn), ...mixed.filter((r) => !isTurn(r))];
     const reads = lesson === 3 ? 5 : full ? 2 : 4;
     const readHere = new Set<(typeof letters)[number]>();
     const pick: typeof toRead = [];
     while (pick.length < reads && pick.length < toRead.length) {
-      const left = toRead.filter((r) => !pick.includes(r));
+      const rest = toRead.filter((r) => !pick.includes(r));
+      const left = isTurn(rest[0]) ? rest.filter(isTurn) : rest;
       const brings = (r: { kana: string }) => lettersIn(r).filter((k) => coming.includes(k) && !readHere.has(k)).length;
       const next = pick.length < reads / 2 ? left.reduce((a, b) => (brings(b) > brings(a) ? b : a)) : left[0];
       pick.push(next);

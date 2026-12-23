@@ -105,7 +105,7 @@
     {"title": "Kasa is unwell", "lines": [
       ["カサさんは今日、具合が悪いです。", "Kasa is unwell today."],
       ["喉が痛いし、熱もあります。", "Kasa has a sore throat, and a fever too."],
-      ["カサさんは「今日は気分が[いい]」と言いました。", "悪い", "悪いな", "Kasa said, “I feel bad today.”", "Kasa is unwell, with a sore throat and a fever, so it is 悪い."]
+      ["カサさんは「今日は気分が[いい]」と言いました。", "悪い", "悪いな", "Kasa said, “I feel sick today.”", "Kasa is unwell, with a sore throat and a fever, so it is 悪い."]
     ]}
   ]
 }

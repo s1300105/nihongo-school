@@ -86,7 +86,7 @@
       ["昼に海岸を歩きました。", "At noon we walked along the coast."],
       ["砂の中で何か光っていました。", "Something was shining in the sand."],
       ["それはお皿のような丸い鏡でした。", "It was a round mirror, like a plate."],
-      ["鏡は[四角い]形でした。", "丸い", "丸いな", "The mirror was a round shape.", "Kappa wrote it was round like a plate, so it is 丸い."]
+      ["鏡は[四角い]形でした。", "丸い", "丸いな", "The mirror had a round shape.", "Kappa wrote it was round like a plate, so it is 丸い."]
     ]},
     {"title": "Comparing stones", "lines": [
       ["白い石と黒い石を拾いました。", "I picked up a white stone and a black stone."],

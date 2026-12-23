@@ -6,8 +6,8 @@
     "見物": ["sightseeing", "町の見物は楽しいです。", "Seeing the sights of the town is fun."],
     "ため": ["for; for the sake of", "夜の空を見るために、この町に来ました。", "I came to this town to see the night sky."],
     "お見舞い": ["visiting a sick person", "友達のお見舞いに行きます。", "I'm going to visit a sick friend."],
-    "入院": ["going into hospital", "友達は先月入院しました。", "My friend went into hospital last month."],
-    "退院": ["leaving hospital", "友達は明日退院します。", "My friend leaves hospital tomorrow."],
+    "入院": ["going into the hospital", "友達は先月入院しました。", "My friend went into the hospital last month."],
+    "退院": ["leaving the hospital", "友達は明日退院します。", "My friend leaves the hospital tomorrow."],
     "治る": ["to get better; to heal", "かぜはもう治りました。", "My cold has already gotten better."]
   },
   "grammar": {
@@ -22,7 +22,7 @@
     ["明日、先生の家を訪ねます。", "Tomorrow I'll visit my teacher's house.", ["先生の家を明日訪ねます。"]],
     ["かっぱさんは、いろいろな町を訪ねました。", "Kappa has visited all kinds of towns."],
     ["帰りに、店に寄ります。", "I'll stop by the shop on the way home.", ["店に帰りに寄ります。"]],
-    ["道の茶屋に寄って、お茶を飲みました。", "We stopped at the teahouse on the highway and had tea."],
+    ["道の茶屋に寄って、お茶を飲みました。", "We stopped at the teahouse by the road and had tea."],
     ["ちょっと寄ってもいいですか。", "May I drop by for a bit?"],
     ["今夜はこの町に泊まります。", "Tonight I'll stay in this town."],
     ["家内と同じ部屋に泊まりました。", "I stayed in the same room as my wife."],
@@ -37,21 +37,21 @@
     ["友達のために、お菓子を買いました。", "I bought sweets for my friend.", ["お菓子を友達のために買いました。"]],
     ["友達のお見舞いに行きます。", "I'm going to visit a sick friend."],
     ["お見舞いに花を持っていきます。", "I'll bring flowers when I visit.", ["花をお見舞いに持っていきます。"]],
-    ["お見舞いのために、この町に来ました。", "I came to this town to visit someone in hospital.", ["この町にお見舞いのために来ました。"]],
-    ["友達は先月入院しました。", "My friend went into hospital last month.", ["先月、友達は入院しました。"]],
-    ["入院したとき、みんなが来てくれました。", "When I was in hospital, everyone came to see me."],
+    ["お見舞いのために、この町に来ました。", "I came to this town to visit someone in the hospital.", ["この町にお見舞いのために来ました。"]],
+    ["友達は先月入院しました。", "My friend went into the hospital last month.", ["先月、友達は入院しました。"]],
+    ["入院したとき、みんなが来てくれました。", "When I was in the hospital, everyone came to see me."],
     ["入院は長くなかったです。", "The hospital stay wasn't long."],
-    ["友達は明日退院します。", "My friend leaves hospital tomorrow.", ["明日、友達は退院します。"]],
-    ["退院したら、いっしょに見物しましょう。", "When you leave hospital, let's go sightseeing together."],
-    ["退院の日に、また訪ねます。", "I'll visit again on the day you leave hospital."],
+    ["友達は明日退院します。", "My friend leaves the hospital tomorrow.", ["明日、友達は退院します。"]],
+    ["退院したら、いっしょに見物しましょう。", "When you leave the hospital, let's go sightseeing together."],
+    ["退院の日に、また訪ねます。", "I'll visit again on the day you leave the hospital."],
     ["かぜはもう治りました。", "My cold has already gotten better.", ["もうかぜは治りました。"]],
     ["けがが治るまで、休んでください。", "Please rest until your injury heals."],
     ["病気が治りました。よかったです。", "I'm glad your illness got better."],
     ["足が治ったら、また歩いて旅行します。", "When my leg gets better, I'll travel on foot again."],
     ["お見舞いに来てくれて、ありがとう。", "Thank you for coming to see me."],
     ["駅の近くのホテルに泊まりたいです。", "I want to stay at a hotel near the station."],
-    ["入院している友達に、手紙を書きました。", "I wrote a letter to a friend who is in hospital.", ["手紙を入院している友達に書きました。"]],
-    ["退院した友達と、町を見物しました。", "I saw the sights of the town with my friend who left hospital.", ["町を、退院した友達と見物しました。"]],
+    ["入院している友達に、手紙を書きました。", "I wrote a letter to a friend who is in the hospital.", ["手紙を入院している友達に書きました。"]],
+    ["退院した友達と、町を見物しました。", "I saw the sights of the town with my friend who left the hospital.", ["町を、退院した友達と見物しました。"]],
     ["友達を見物に招待しました。", "I invited my friend to go sightseeing.", ["見物に友達を招待しました。"]],
     ["友達が治ったら、花見に行きます。", "When my friend gets better, we'll go see the cherry blossoms."],
     ["展覧会を見物しました。", "I went to see the exhibition."],
@@ -61,13 +61,13 @@
     ["villager", "こんばんは。どこまで行くんですか。", "Good evening. How far are you going?"],
     ["kappa", "この先の町まで。夜の空を見るために、旅行に来たんだ。", "To the next town. I came on a trip to see the night sky."],
     ["you", "今夜は町に泊まります。そちらは？", "We're staying in town tonight. And you?"],
-    ["villager", "友達のお見舞いです。先月入院しましたが、明日退院します。", "I'm visiting a friend in hospital. They went in last month, but they leave tomorrow."],
+    ["villager", "友達のお見舞いです。先月入院しましたが、明日退院します。", "I'm visiting a friend in the hospital. They went in last month, but they leave tomorrow."],
     ["you", "治りましたか。よかったですね。", "I'm glad they got better."],
     ["villager", "ありがとう。退院したら、二人で町を見物します。", "Thank you. When they're out, the two of us will see the sights of the town."]
   ],
   "questions": [
-    ["Why are you and Kappa traveling?", "To see the night sky", "To visit a friend in hospital", "To buy sweets"],
-    ["When does the traveler's friend leave hospital?", "Tomorrow", "Today", "Next month"],
+    ["Why are you and Kappa traveling?", "To see the night sky", "To visit a friend in the hospital", "To buy sweets"],
+    ["When does the traveler's friend leave the hospital?", "Tomorrow", "Today", "Next month"],
     ["What will the traveler do with the friend?", "See the sights of the town", "Go to the sea", "Stay at home"]
   ],
   "homework": [
@@ -77,20 +77,20 @@
     ["今夜はこの町[を]泊まります。", "に", "で", "Tonight I'll stay in this town.", "The place where you stay takes に: 町に泊まります."]
   ],
   "translate": [
-    ["My friend leaves hospital tomorrow.", "友達は明日[入院]します。", "退院", "退院る", "The teacher wrote “leaves hospital”, so it is 退院; 入院 is going into hospital."],
+    ["My friend leaves the hospital tomorrow.", "友達は明日[入院]します。", "退院", "退院る", "The teacher wrote “leaves the hospital”, so it is 退院; 入院 is going into the hospital."],
     ["My cold has already gotten better.", "かぜはもう[泊まりました]。", "治りました", "治るました", "The teacher wrote “gotten better”, so it is 治りました."],
     ["I'll stop by the shop on the way home.", "帰りに、店に[泊まります]。", "寄ります", "寄るます", "The teacher wrote “stop by”, so it is 寄ります; 泊まります is staying the night."],
     ["I'll visit an old friend.", "古い友達を[見物します]。", "訪ねます", "訪ねるます", "The teacher wrote “visit” a person, so it is 訪ねます; 見物 is sightseeing."]
   ],
   "essay": [
     {"title": "On the highway", "lines": [
-      ["夕方、かっぱさんと道を歩きました。", "In the evening, I walked along the highway with Kappa."],
+      ["夕方、かっぱさんと道を歩きました。", "In the evening, I walked along the road with Kappa."],
       ["夜の空を[見るのために]、旅行に来ました。", "見るために", "見ためで", "We came on a trip to see the night sky.", "A verb goes straight before ために: 見るために."],
       ["道で、お見舞いに行く人に会いました。", "On the road, we met someone going to visit a sick friend."]
     ]},
-    {"title": "A friend in hospital", "lines": [
-      ["その人の友達は、先月入院しました。", "That person's friend went into hospital last month."],
-      ["でも、病気が治って、明日[入院]します。", "退院", "退院る", "But the illness got better, and the friend leaves hospital tomorrow.", "The friend is getting out, so it is 退院します."],
+    {"title": "A friend in the hospital", "lines": [
+      ["その人の友達は、先月入院しました。", "That person's friend went into the hospital last month."],
+      ["でも、病気が治って、明日[入院]します。", "退院", "退院る", "But the friend got better and leaves the hospital tomorrow.", "The friend is getting out, so it is 退院します."],
       ["今夜は、私たちも町に泊まります。", "Tonight, we're staying in town too."]
     ]}
   ]

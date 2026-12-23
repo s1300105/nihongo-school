@@ -94,7 +94,7 @@
     {"title": "A suggestion", "lines": [
       ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some tea?”", "Use the た-form + ら: 飲んだらどうですか."],
       ["でも、獏さんはまだ眠れませんでした。", "But Baku still couldn't sleep."],
-      ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell about our trip."]
+      ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell Baku about our trip."]
     ]}
   ]
 }

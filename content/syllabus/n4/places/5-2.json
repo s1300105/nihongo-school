@@ -84,13 +84,13 @@
   ],
   "essay": [
     {"title": "Meeting Ningyo", "lines": [
-      ["島の港で人魚さんに会いました。", "I met Ningyo at the island's little harbor."],
+      ["島の港で人魚さんに会いました。", "I met Ningyo at the island's harbor."],
       ["人魚さんは速く泳げます。", "Ningyo can swim fast."],
       ["でも、島の道はまだ上手に[歩けます]。", "歩けません", "歩きません", "But Ningyo can't walk well on the island roads yet.", "Ningyo isn't used to walking, so it is 歩けません (can't walk)."]
     ]},
     {"title": "My arms", "lines": [
       ["私は腕が強いです。", "My arms are strong."],
-      ["人魚さんの手を持って、一緒に歩きます。", "I'll hold Ningyo's hand and walk together."],
+      ["人魚さんの手を持って、一緒に歩きます。", "I'll hold Ningyo's hand, and we'll walk together."],
       ["人魚さんは「[できるだけに]歩いてみたい」と言いました。", "できるだけ", "できるだけを", "Ningyo said they wanted to try walking as much as possible.", "できるだけ goes straight before the verb, without に."]
     ]}
   ]

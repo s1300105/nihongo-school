@@ -8,7 +8,7 @@
     "親切": ["kind; helpful", "猫又さんはとても親切です。", "Nekomata is very kind."],
     "世話": ["care; looking after", "猫又さんは客の世話をします。", "Nekomata looks after the guests."],
     "かまう": ["to mind; to care about", "どこでもかまいません。", "I don't mind where."],
-    "御主人": ["(someone's) husband; the master", "御主人は今、病院にいます。", "The master is in hospital now."],
+    "御主人": ["(someone's) husband; the master", "御主人は今、病院にいます。", "The master is in the hospital now."],
     "お嬢さん": ["(someone's) daughter; young lady", "あのお嬢さんは、客の家族です。", "That young lady over there is a member of a guest's family."],
     "チェック": ["check", "猫又さんは予約をチェックします。", "Nekomata checks the reservations."]
   },
@@ -43,8 +43,8 @@
     ["どこでもかまいません。", "I don't mind where."],
     ["小さい部屋でもかまいません。", "Even a small room is fine."],
     ["窓を開けてもかまいませんか。", "Do you mind if I open the window?"],
-    ["御主人は今、病院にいます。", "The master is in hospital now.", ["御主人は病院に今います。", "今、御主人は病院にいます。"]],
-    ["御主人が退院するまで、猫又さんが一人で働きます。", "Until the master leaves hospital, Nekomata works alone.", ["御主人が退院するまで、一人で猫又さんが働きます。"]],
+    ["御主人は今、病院にいます。", "The master is in the hospital now.", ["御主人は病院に今います。", "今、御主人は病院にいます。"]],
+    ["御主人が退院するまで、猫又さんが一人で働きます。", "Until the master leaves the hospital, Nekomata works alone.", ["御主人が退院するまで、一人で猫又さんが働きます。"]],
     ["あのお嬢さんは、客の家族です。", "That young lady over there is a member of a guest's family."],
     ["お嬢さんが、猫又さんの仕事を手伝いました。", "The young lady helped Nekomata with the work."],
     ["猫又さんは予約をチェックします。", "Nekomata checks the reservations."],
@@ -70,12 +70,12 @@
     ["nekomata", "かっぱさんですね。予約をチェックします。……はい、二人ですね。", "Kappa, yes. Let me check the reservation. … Yes, for two."],
     ["you", "今夜は客が多いですね。", "There are a lot of guests tonight."],
     ["you", "御主人はどこですか。", "Where is the master?"],
-    ["nekomata", "病院にいます。今は私が一人で、客の世話をします。", "He's in hospital. For now I look after the guests on my own."],
+    ["nekomata", "病院にいます。今は私が一人で、客の世話をします。", "He's in the hospital. For now I look after the guests on my own."],
     ["you", "大変ですね。小さい部屋でもかまいません。", "That's hard work. Even a small room is fine."],
     ["nekomata", "ご親切に、ありがとうございます。お部屋は二階でよろしいですか。", "That's very kind of you, thank you. Is a room on the second floor all right?"]
   ],
   "questions": [
-    ["Why is Nekomata working alone?", "The master is in hospital", "The master is traveling", "The master is asleep"],
+    ["Why is Nekomata working alone?", "The master is in the hospital", "The master is traveling", "The master is asleep"],
     ["What does Nekomata check?", "The reservation", "The luggage", "The seats"],
     ["Where is your room?", "Upstairs", "Near the gate", "Next to the kitchen"]
   ],
@@ -98,7 +98,7 @@
       ["今夜は客がとても多いです。", "There are a lot of guests tonight."]
     ]},
     {"title": "Kind Nekomata", "lines": [
-      ["御主人は今、病院にいます。", "The master is in hospital now."],
+      ["御主人は今、病院にいます。", "The master is in the hospital now."],
       ["猫又さんは一人で、客の世話をします。", "Nekomata looks after the guests alone."],
       ["猫又さんは[親切い]です。", "親切", "親切な", "Nekomata is kind.", "親切 is a な-adjective: 親切です."]
     ]}

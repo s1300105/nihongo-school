@@ -13,7 +13,7 @@
   "grammar": {
     "G115": {
       "explain": "Dictionary form (or ない-form) + ようにします: “make a point of, try to (as a habit)”. 毎日歩くようにします “I'll make a point of walking every day”. With ない: 食べすぎないようにします “I'll try not to eat too much”.",
-      "examples": [["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."], ["みかんを食べすぎないようにします。", "I'll try not to eat too many tangerines."]]
+      "examples": [["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."], ["みかんを食べすぎないようにします。", "I'll try not to eat too many mandarin oranges."]]
     }
   },
   "sentences": [
@@ -43,10 +43,10 @@
     ["科学の本を読みます。", "I read science books."],
     ["科学が好きです。", "I like science."],
     ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."],
-    ["みかんを食べすぎないようにします。", "I'll try not to eat too many tangerines."],
+    ["みかんを食べすぎないようにします。", "I'll try not to eat too many mandarin oranges."],
     ["早く寝るようにしましょう。", "Let's try to go to bed early."],
     ["野菜を食べるようにしました。", "I made a point of eating vegetables."],
-    ["毎朝、水を飲むようにします。", "I'll make a point of drinking water every morning."],
+    ["アルコールを飲まないようにします。", "I try not to drink alcohol."],
     ["早く寝るのはいい習慣です。", "Going to bed early is a good habit."],
     ["日曜日はたいてい家にいます。", "I'm usually at home on Sundays."],
     ["たまに映画を見ます。", "I sometimes watch films."],
@@ -54,7 +54,7 @@
     ["猫が太りました。", "The cat got fat."],
     ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
     ["普通は七時に起きます。", "I normally get up at 7:00."],
-    ["数学の宿題が多いです。", "There's a lot of maths homework."],
+    ["数学の宿題が多いです。", "There's a lot of math homework."],
     ["科学はおもしろいです。", "Science is interesting."],
     ["たまに首が痛くなります。", "My neck hurts sometimes."],
     ["たいてい屋上で運動します。", "I usually exercise on the roof."],
@@ -67,20 +67,20 @@
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],
     ["ningyo", "私も毎日歩くようにするよ。", "I'll make a point of walking every day too."],
-    ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many tangerines and put on a little weight."],
+    ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many mandarin oranges and put on a little weight."],
     ["you", "じゃ、かっぱさんも毎日歩くようにしましょう。", "Then you should make a point of walking every day too, Kappa."],
-    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many tangerines too."],
+    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many mandarin oranges too."],
     ["ningyo", "島の人はたいてい毎日歩くから、普通は太らないよ。", "Island people usually walk every day, so they don't normally put on weight."],
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
   "questions": [
     ["What is the island people's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
     ["What happened to Kappa?", "He put on a little weight", "He lost weight", "He got sick"],
-    ["What will Kappa try not to do?", "Eat too many tangerines", "Walk", "Swim"]
+    ["What will Kappa try not to do?", "Eat too many mandarin oranges", "Walk", "Swim"]
   ],
   "homework": [
     ["毎日、坂を[歩くようになります]。", "歩くようにします", "歩けるようにします", "I'll make a point of walking up the slopes every day.", "For something you try to do, use 〜ようにします."],
-    ["みかんを[食べすぎるないように]します。", "食べすぎないように", "食べすぎなくように", "I'll try not to eat too many tangerines.", "Use the ない-form before ように: 食べすぎないように."],
+    ["みかんを[食べすぎるないように]します。", "食べすぎないように", "食べすぎなくように", "I'll try not to eat too many mandarin oranges.", "Use the ない-form before ように: 食べすぎないように."],
     ["[たまにに]町に行きます。", "たまに", "たまで", "I go to town once in a while.", "たまに already has に: たまに町に行きます."],
     ["食べすぎて、[痩せました]。", "太りました", "太るました", "I ate too much and put on weight.", "Eating too much makes you 太る, not 痩せる."]
   ],
@@ -96,10 +96,10 @@
       ["毎朝ここまで歩くのは、島の人の[科学]です。", "習慣", "習慣な", "Walking up here every morning is the island people's habit.", "Ningyo said it is an island habit: 習慣."],
       ["景色がとてもよかったです。", "The view was very good."]
     ]},
-    {"title": "Too many tangerines", "lines": [
-      ["私はみかんを食べすぎて、少し太りました。", "I ate too many tangerines and put on a little weight."],
+    {"title": "Too many mandarin oranges", "lines": [
+      ["私はみかんを食べすぎて、少し太りました。", "I ate too many mandarin oranges and put on a little weight."],
       ["これから毎日歩く[ようになります]。", "ようにします", "ようにしります", "From now on I'll make a point of walking every day.", "For something you try to do, use 〜ようにします."],
-      ["みかんも食べすぎないようにします。", "I'll try not to eat too many tangerines too."]
+      ["みかんも食べすぎないようにします。", "I'll try not to eat too many mandarin oranges too."]
     ]}
   ],
   "meet": {

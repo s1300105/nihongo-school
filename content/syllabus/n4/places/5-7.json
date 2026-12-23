@@ -1,6 +1,6 @@
 {
   "words": {
-    "売り場": ["sales counter; section (of a shop)", "みかんの売り場はどこですか。", "Where's the tangerine section?"],
+    "売り場": ["sales counter; section (of a shop)", "みかんの売り場はどこですか。", "Where's the mandarin orange section?"],
     "ねだん": ["price", "ねだんは三百円です。", "The price is 300 yen."],
     "払う": ["to pay", "お金を払いました。", "I paid."],
     "おつり": ["change (money back)", "おつりは二百円です。", "Your change is 200 yen."],
@@ -12,15 +12,15 @@
   "grammar": {
     "G112": {
       "explain": "Dictionary form + ことができます: “can, be able to”. It means the same as the potential form, but sounds a little more formal: ここで払うことができます. With a noun: 日本語ができます.",
-      "examples": [["ここでお土産を買うことができます。", "You can buy souvenirs here."], ["島のみかんは町に送ることができます。", "You can send the island's tangerines to town."]]
+      "examples": [["ここでお土産を買うことができます。", "You can buy souvenirs here."], ["島のみかんは町に送ることができます。", "You can send the island's mandarin oranges to town."]]
     }
   },
   "sentences": [
-    ["みかんの売り場はどこですか。", "Where's the tangerine section?"],
+    ["みかんの売り場はどこですか。", "Where's the mandarin orange section?"],
     ["お土産の売り場は二階です。", "The souvenir section is on the second floor."],
     ["売り場の人に聞きましょう。", "Let's ask the person at the counter."],
     ["ねだんは三百円です。", "The price is 300 yen."],
-    ["このみかんのねだんは安いです。", "The price of these tangerines is cheap."],
+    ["このみかんのねだんは安いです。", "The price of these mandarin oranges is cheap."],
     ["このぶどうのねだんは高いです。", "The price of these grapes is high."],
     ["お金を払いました。", "I paid."],
     ["ここで払ってもいいですか。", "May I pay here?"],
@@ -38,15 +38,15 @@
     ["レジで払ってください。", "Please pay at the register."],
     ["レジの前に人がたくさんいます。", "There are lots of people in front of the register."],
     ["ここでお土産を買うことができます。", "You can buy souvenirs here."],
-    ["島のみかんは町に送ることができます。", "You can send the island's tangerines to town."],
+    ["島のみかんは町に送ることができます。", "You can send the island's mandarin oranges to town."],
     ["レジで払うことができます。", "You can pay at the register."],
     ["この店でぶどうを買うことができます。", "You can buy grapes at this shop."],
     ["人魚さんは歌うことができます。", "Ningyo can sing."],
     ["おつりは百円でした。", "The change was 100 yen."],
-    ["みかんのねだんは町の半分です。", "Tangerines cost half of what they do in town."],
-    ["売り場でみかんを三つ買いました。", "I bought three tangerines at the counter."],
+    ["みかんのねだんは町の半分です。", "Mandarin oranges cost half of what they do in town."],
+    ["売り場でみかんを三つ買いました。", "I bought three mandarin oranges at the counter."],
     ["二百円足すと、五百円です。", "Add 200 yen and it's 500 yen."],
-    ["倍のみかんをもらいました。", "I got twice as many tangerines."],
+    ["倍のみかんをもらいました。", "I got twice as many mandarin oranges."],
     ["二の倍は四です。", "Double two is four."],
     ["水を少し足しました。", "I added a little water."],
     ["この国の人口は一億人です。", "This country's population is 100 million."],
@@ -57,8 +57,8 @@
     ["先輩がおつりをくれました。", "An older student gave me the change."]
   ],
   "dialogue": [
-    ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The tangerine section is this way."],
-    ["kappa", "このみかんのねだんはいくら？", "How much are these tangerines?"],
+    ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The mandarin orange section is this way."],
+    ["kappa", "このみかんのねだんはいくら？", "How much are these mandarin oranges?"],
     ["clerk", "一つ百円です。町のねだんの半分ですよ。", "100 yen each. Half the price in town."],
     ["you", "町に送ることができますか。", "Can I send them to town?"],
     ["clerk", "はい、送ることができます。レジで払ってください。", "Yes, you can. Please pay at the register."],
@@ -66,8 +66,8 @@
     ["clerk", "はい、おつりは五百円です。", "Here you are, your change is 500 yen."]
   ],
   "questions": [
-    ["How much is one tangerine?", "100 yen", "200 yen", "500 yen"],
-    ["What can you do with the tangerines?", "Send them to town", "Eat them free", "Sell them"],
+    ["How much is one mandarin orange?", "100 yen", "200 yen", "500 yen"],
+    ["What can you do with the mandarin oranges?", "Send them to town", "Eat them free", "Sell them"],
     ["How much change do you get?", "500 yen", "100 yen", "None"]
   ],
   "homework": [
@@ -80,12 +80,12 @@
     ["The price is 300 yen.", "[おつり]は三百円です。", "ねだん", "ねだんな", "The teacher wrote “price”, so it is ねだん; おつり is change."],
     ["Your change is 200 yen.", "[ねだん]は二百円です。", "おつり", "おつりな", "The teacher wrote “change”, so it is おつり."],
     ["Please pay at the register.", "レジで[足して]ください。", "払って", "払いて", "The teacher wrote “pay”, so it is 払って; 足して is add."],
-    ["Where's the tangerine section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場."]
+    ["Where's the mandarin orange section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場."]
   ],
   "essay": [
     {"title": "The island shop", "lines": [
-      ["島の店でみかんを買いました。", "We bought tangerines at the island shop."],
-      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The tangerines cost half of what they do in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
+      ["島の店でみかんを買いました。", "We bought mandarin oranges at the island shop."],
+      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The mandarin oranges cost half of what they do in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
       ["町に送ることができます。", "You can send them to town."]
     ]},
     {"title": "Paying", "lines": [

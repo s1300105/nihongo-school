@@ -61,13 +61,13 @@
     ["you", "はい。石の坂は歩きにくいですね。", "Yes. Stone slopes are hard to walk on."],
     ["kappa", "道の真ん中の石は大きいから、踏みやすいよ。", "The stones in the middle of the path are big, so they're easy to step on."],
     ["ningyo", "本当ですね。真ん中は歩きやすいです。", "That's true. The middle is easy to walk on."],
-    ["you", "周りにみかんの木がたくさんありますね。", "There are lots of tangerine trees around."],
+    ["you", "周りにみかんの木がたくさんありますね。", "There are lots of mandarin orange trees around."],
     ["ningyo", "島にはビルも駐車場もありません。でも、景色はいいですよ。", "There are no tall buildings or parking lots on the island. But the view is good."]
   ],
   "questions": [
     ["What is the slope like?", "Steep", "Flat", "Wet"],
     ["Where is it easy to walk?", "In the middle of the path", "In the corner", "On the grass"],
-    ["What does the island not have?", "Tall buildings and parking lots", "Tangerine trees", "A port"]
+    ["What does the island not have?", "Tall buildings and parking lots", "Mandarin orange trees", "A harbor"]
   ],
   "homework": [
     ["この道は[歩くやすい]です。", "歩きやすい", "歩いてやすい", "This road is easy to walk on.", "Use the verb stem before やすい: 歩きやすい."],

@@ -1,6 +1,6 @@
 {
   "words": {
-    "港": ["harbour", "ここは港です。", "This is the harbour."],
+    "港": ["harbor", "ここは港です。", "This is the harbor."],
     "久しぶり": ["after a long time", "海は久しぶりだ。", "It's been a long time since I saw the sea."],
     "紹介": ["introduction; (with する) to introduce", "友達を紹介します。", "Let me introduce my friend."],
     "あいさつ": ["greeting; (with する) to greet", "朝のあいさつは「おはよう」です。", "The morning greeting is “ohayō”."],
@@ -17,11 +17,11 @@
     }
   },
   "sentences": [
-    ["ここは港です。", "This is the harbour."],
-    ["港に船がたくさんあります。", "There are a lot of ships in the harbour."],
-    ["朝の港は静かです。", "The harbour is quiet in the morning."],
-    ["港で魚を買いました。", "I bought fish at the harbour."],
-    ["港は初めてですか。", "Is this your first time at the harbour?"],
+    ["ここは港です。", "This is the harbor."],
+    ["港に船がたくさんあります。", "There are a lot of ships in the harbor."],
+    ["朝の港は静かです。", "The harbor is quiet in the morning."],
+    ["港で魚を買いました。", "I bought fish at the harbor."],
+    ["港は初めてですか。", "Is this your first time at the harbor?"],
     ["海は久しぶりだ。", "It's been a long time since I saw the sea."],
     ["久しぶりに海に来ました。", "I came to the sea for the first time in a long time."],
     ["かっぱさん、久しぶり！", "Kappa, long time no see!"],
@@ -37,17 +37,17 @@
     ["うん、そうだよ。", "Yeah, that's right."],
     ["うん、わかった。", "Yeah, got it."],
     ["うん、海が大好き。", "Yeah, I love the sea."],
-    ["うん、私も港は初めて。", "Yeah, it's my first time at the harbour too."],
+    ["うん、私も港は初めて。", "Yeah, it's my first time at the harbor too."],
     ["これは珍しい魚です。", "This is an unusual fish."],
-    ["港に珍しい船が来ました。", "An unusual ship came into the harbour."],
+    ["港に珍しい船が来ました。", "An unusual ship came into the harbor."],
     ["白くて長い妖怪は珍しいです。", "It's unusual to see a long white yokai."],
     ["この町では、雪は珍しいです。", "Snow is rare in this town."],
     ["海岸を歩きました。", "We walked along the coast."],
     ["海岸に人がたくさんいます。", "There are a lot of people on the coast."],
-    ["港から海岸まで歩いて十五分です。", "It's a 15-minute walk from the harbour to the coast."],
+    ["港から海岸まで一キロメートルです。", "It's one kilometer from the harbor to the coast."],
     ["海岸の近くに、古い店があります。", "There's an old shop near the coast."],
     ["君の名前は？", "What's your name?"],
-    ["君も港は初めて？", "Is it your first time at the harbour too?"],
+    ["君も港は初めて？", "Is it your first time at the harbor too?"],
     ["これは君の荷物？", "Is this your luggage?"],
     ["かっぱ君、おはよう。", "Morning, Kappa."],
     ["たぬき君は元気だね。", "Tanuki is full of energy, right?"],
@@ -55,45 +55,45 @@
     ["これは何という魚ですか。", "What is this fish called?"],
     ["いったんという妖怪に会いました。", "We met a yokai called Ittan."],
     ["あれは「白い鳥」という船です。", "That over there is a ship called the White Bird."],
-    ["港の近くに「青い海」という店があります。", "Near the harbour there's a shop called the Blue Sea."],
+    ["港の近くに「青い海」という店があります。", "Near the harbor there's a shop called the Blue Sea."],
     ["あの白い船は何という船ですか。", "What is that white ship over there called?"]
   ],
   "dialogue": [
     ["kappa", "海だ！海は久しぶりだ。", "The sea! It's been ages since I saw the sea."],
-    ["ittan", "おはようございます。私はいったんです。この港で働いています。", "Good morning. I'm Ittan. I work at this harbour."],
+    ["ittan", "おはようございます。私はいったんです。この港で働いています。", "Good morning. I'm Ittan. I work at this harbor."],
     ["kappa", "おはようございます。私の友達を紹介します。", "Good morning. Let me introduce my friend."],
     ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
-    ["ittan", "よろしくおねがいします。港は初めてですか。", "Please treat me well too. Is this your first time at the harbour?"],
+    ["ittan", "よろしくおねがいします。港は初めてですか。", "Please treat me well too. Is this your first time at the harbor?"],
     ["you", "はい。あの白い船は何という船ですか。", "Yes. What is that white ship over there called?"],
     ["ittan", "あれは「白い鳥」という船です。", "That ship over there is called the White Bird."],
     ["kappa", "珍しい船だね。", "That's an unusual ship, isn't it?"]
   ],
   "questions": [
-    ["Where does Ittan work?", "At the harbour", "At a shop", "On a ship"],
+    ["Where does Ittan work?", "At the harbor", "At a shop", "On a ship"],
     ["Who introduces you to Ittan?", "Kappa", "Tanuki", "No one"],
     ["What is the white ship called?", "The White Bird", "The Blue Sea", "The Summer"]
   ],
   "homework": [
     ["これは何[と]魚ですか。", "という", "が", "What is this fish called?", "To ask what something is called, put という between 何 and the noun: 何という魚."],
     ["かっぱ君と海岸[を]行きました。", "に", "が", "I went to the coast with Kappa.", "The place you go to takes に: 海岸に行く."],
-    ["港に珍しい[な]船が来ました。", "", "の", "An unusual ship came into the harbour.", "珍しい is an い-adjective, so it goes straight before the noun: 珍しい船."],
+    ["港に珍しい[な]船が来ました。", "", "の", "An unusual ship came into the harbor.", "珍しい is an い-adjective, so it goes straight before the noun: 珍しい船."],
     ["久しぶり[を]海に来ました。", "に", "が", "I came to the sea for the first time in a long time.", "久しぶりに (after a long time) comes before the verb with に."]
   ],
   "translate": [
     ["This is an unusual fish.", "これは[安い]魚です。", "珍しい", "珍しいな", "The teacher wrote “unusual”, so it is 珍しい; 安い is cheap."],
-    ["We walked along the coast.", "[港]を歩きました。", "海岸", "海岸に", "The teacher wrote “the coast”, so it is 海岸; 港 is the harbour."],
+    ["We walked along the coast.", "[港]を歩きました。", "海岸", "海岸に", "The teacher wrote “the coast”, so it is 海岸; 港 is the harbor."],
     ["Let me introduce my friend.", "友達を[待ちます]。", "紹介します", "紹介です", "The teacher wrote “introduce”, so it is 紹介します; 待ちます is wait."],
     ["It's been a long time since I saw the sea.", "海は[初めて]だ。", "久しぶり", "久しぶりに", "The teacher wrote “a long time”, so it is 久しぶり; 初めて is the first time."]
   ],
   "essay": [
-    {"title": "A yokai at the harbour", "lines": [
-      ["今朝、港でいったんという妖怪に会いました。", "This morning at the harbour we met a yokai called Ittan."],
+    {"title": "A yokai at the harbor", "lines": [
+      ["今朝、港でいったんという妖怪に会いました。", "This morning at the harbor we met a yokai called Ittan."],
       ["いったんさんの体は白くて、とても長いです。", "Ittan's body is white and very long."],
       ["[短い]妖怪は珍しいです。", "長い", "長いな", "A long yokai is unusual.", "Kappa wrote just before that Ittan's body is very long, so it is 長い."],
-      ["いったんさんは港で働いています。", "Ittan works at the harbour."]
+      ["いったんさんは港で働いています。", "Ittan works at the harbor."]
     ]},
-    {"title": "Morning at the harbour", "lines": [
-      ["今朝七時に港に着きました。", "We got to the harbour at 7:00 this morning."],
+    {"title": "Morning at the harbor", "lines": [
+      ["今朝七時に港に着きました。", "We got to the harbor at 7:00 this morning."],
       ["いったんさんに「[こんばんは]」とあいさつしました。", "おはようございます", "おやすみなさい", "I greeted Ittan with “Good morning.”", "Kappa met Ittan at 7:00 in the morning, so the greeting is おはようございます."],
       ["それから、私の友達を紹介しました。", "Then I introduced my friend."]
     ]}

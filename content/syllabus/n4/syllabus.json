@@ -18,7 +18,7 @@
      "label": "港",
      "reading": "みなと",
      "tier": "use",
-     "meaning": "harbour",
+     "meaning": "harbor",
      "pos": "noun"
     },
     {
@@ -81,7 +81,7 @@
      "label": "君",
      "reading": "きみ",
      "tier": "know",
-     "meaning": "(informal) You (used by men towards women)",
+     "meaning": "you (informal, to a friend or someone younger)",
      "pos": "pronoun"
     },
     {
@@ -1018,7 +1018,7 @@
      "label": "味",
      "reading": "あじ",
      "tier": "use",
-     "meaning": "flavour",
+     "meaning": "flavor",
      "pos": "noun"
     },
     {
@@ -1927,7 +1927,7 @@
      "label": "近所",
      "reading": "きんじょ",
      "tier": "use",
-     "meaning": "neighbourhood",
+     "meaning": "neighborhood",
      "pos": "noun"
     },
     {
@@ -3642,7 +3642,7 @@
    "townEn": "Island Village",
    "map": "n4-island",
    "number": 2,
-   "sceneEn": "The little port",
+   "sceneEn": "The little harbor",
    "sceneJa": "島の港で人魚に会う",
    "canDo": "Say what you can and can't do",
    "items": [
@@ -3833,7 +3833,7 @@
    "townEn": "Island Village",
    "map": "n4-island",
    "number": 4,
-   "sceneEn": "The tangerine terraces",
+   "sceneEn": "The mandarin orange terraces",
    "sceneJa": "段々畑のみかん",
    "canDo": "Do two things at once",
    "items": [
@@ -4378,7 +4378,7 @@
    "townEn": "Island Village",
    "map": "n4-island",
    "number": 9,
-   "sceneEn": "The port at dusk",
+   "sceneEn": "The harbor at dusk",
    "sceneJa": "夕方の港",
    "canDo": "Say how you make something",
    "items": [
@@ -5298,7 +5298,7 @@
      "label": "入院",
      "reading": "にゅういん",
      "tier": "use",
-     "meaning": "to hospitalise",
+     "meaning": "hospital admission",
      "pos": "noun"
     },
     {

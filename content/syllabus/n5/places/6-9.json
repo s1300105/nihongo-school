@@ -107,7 +107,7 @@
     "about": "Kappa calls from the jetty: the boat is about to leave.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["kappa", "もしもし、かっぱです。お皿とコップを返しましたか。", "Hello, it's Kappa. Did you give back the plates and cups?"],
+      ["kappa", "もしもし、かっぱです。お皿とコップを返しましたか。", "Hello, it's Kappa. Did you give back the plates and glasses?"],
       ["you", "はい、お兄さんに返しました。", "Say yes, you gave them back to the older brother.", ["はい、返しました。", "お兄さんに返しました。"], ["はい、お兄さんに借りました。", "はい、お兄さんに貸しました。"]],
       ["kappa", "ありがとうございます。切符はありますか。", "Thank you. Do you have the tickets?"],
       ["you", "はい、五枚あります。", "Say yes, you have five.", ["はい、あります。", "五枚あります。"], ["はい、五人あります。", "はい、五枚います。"]],

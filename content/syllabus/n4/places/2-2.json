@@ -1,6 +1,6 @@
 {
   "words": {
-    "味": ["taste, flavour", "このお茶の味が好きです。", "I like the taste of this tea."],
+    "味": ["taste, flavor", "このお茶の味が好きです。", "I like the taste of this tea."],
     "うまい": ["tasty (casual); good at", "この魚はうまい！", "This fish is great!"],
     "苦い": ["bitter", "このお茶は苦いです。", "This tea is bitter."],
     "におい": ["smell", "いいにおいがします。", "It smells nice."],
@@ -12,7 +12,7 @@
   },
   "grammar": {
     "G147": {
-      "explain": "An adjective without its last い (or な) + そうです: “looks …”. It is a guess from how something looks: おいしそうです (looks tasty). A verb's ます-stem + そうです: “looks like it will …”: 雨がふりそうです. いい becomes よさそう. Not for what you can plainly see, like colours.",
+      "explain": "An adjective without its last い (or な) + そうです: “looks …”. It is a guess from how something looks: おいしそうです (looks tasty). A verb's ます-stem + そうです: “looks like it will …”: 雨がふりそうです. いい becomes よさそう. Not for what you can plainly see, like colors.",
       "examples": [["このケーキはおいしそうです。", "This cake looks delicious."], ["このお茶は苦そうですね。", "This tea looks bitter."]]
     }
   },
@@ -35,7 +35,7 @@
     ["このにおいは好きじゃありません。", "I don't like this smell."],
     ["誕生日にケーキを食べました。", "I ate cake on my birthday."],
     ["茶屋のケーキは甘いです。", "The teahouse cakes are sweet."],
-    ["ケーキを二つください。", "Two cakes, please."],
+    ["ケーキは結構です。", "No cake for me, thank you."],
     ["このケーキはいくらですか。", "How much is this cake?"],
     ["昼ご飯にサンドイッチを作りました。", "I made sandwiches for lunch."],
     ["サンドイッチとお茶をください。", "A sandwich and a green tea, please."],

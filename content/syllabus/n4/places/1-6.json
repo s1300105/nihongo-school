@@ -1,6 +1,6 @@
 {
   "words": {
-    "受付": ["front desk, reception", "港の受付は九時からです。", "The harbour's front desk opens at 9:00."],
+    "受付": ["front desk, reception", "港の受付は九時からです。", "The harbor's front desk opens at 9:00."],
     "連絡": ["contact; (with する) to get in touch", "船に連絡してください。", "Please get in touch with the ship."],
     "知らせる": ["to let (someone) know", "おじいさんに知らせましょう。", "Let's let the old man know."],
     "返事": ["reply, answer", "船から返事が来ました。", "A reply came from the ship."],
@@ -8,7 +8,7 @@
     "しばらく": ["for a while, a little while", "しばらく待ってください。", "Please wait a little while."],
     "留守": ["being out, not at home", "船の人は今、留守です。", "The man from the ship is out right now."],
     "込む": ["to be crowded", "朝の受付は込んでいます。", "The front desk is crowded in the morning."],
-    "事務所": ["office", "港の事務所は二階です。", "The harbour office is on the first floor up."],
+    "事務所": ["office", "港の事務所は二階です。", "The harbor office is on the second floor."],
     "会議": ["meeting", "船の人は今、会議に出ています。", "The man from the ship is in a meeting now."],
     "会議室": ["meeting room", "会議室は事務所のとなりです。", "The meeting room is next to the office."],
     "社長": ["company president, boss", "社長は会議室にいます。", "The boss is in the meeting room."]
@@ -20,10 +20,10 @@
     }
   },
   "sentences": [
-    ["港の受付は九時からです。", "The harbour's front desk opens at 9:00."],
+    ["港の受付は九時からです。", "The harbor's front desk opens at 9:00."],
     ["受付で名前を書きました。", "I wrote my name at the front desk."],
     ["受付の人に聞きましょう。", "Let's ask the person at the front desk."],
-    ["受付はどこですか。", "Where is the front desk?"],
+    ["受付は食堂の隣です。", "The reception desk is next to the cafeteria."],
     ["船に連絡してください。", "Please get in touch with the ship."],
     ["あとで連絡します。", "I'll get in touch later."],
     ["友達から連絡がありました。", "I heard from my friend."],
@@ -50,9 +50,9 @@
     ["家族はみんな留守です。", "My whole family is out."],
     ["朝の受付は込んでいます。", "The front desk is crowded in the morning."],
     ["電車が込んでいました。", "The train was crowded."],
-    ["今日の港は込んでいますね。", "The harbour is crowded today, isn't it?"],
+    ["今日の港は込んでいますね。", "The harbor is crowded today, isn't it?"],
     ["日曜日の町は込みます。", "The town gets crowded on Sundays."],
-    ["港の事務所は二階です。", "The harbour office is on the first floor up."],
+    ["港の事務所は二階です。", "The harbor office is on the second floor."],
     ["事務所で働いています。", "I work in an office."],
     ["事務所に電話しました。", "I called the office."],
     ["船の人は今、会議に出ています。", "The man from the ship is in a meeting now."],
@@ -91,7 +91,7 @@
     ["受付の人[が]連絡してもらいました。", "に", "を", "I had the clerk get in touch with them.", "With 〜てもらう, the person who does it for you takes に: 受付の人にしてもらう."],
     ["船から返事[を]来ました。", "が", "に", "A reply came from the ship.", "返事 is what comes, the subject of 来ました, so it takes が."],
     ["会議室で[待ちて]ください。", "待って", "待んで", "Please wait in the meeting room.", "待つ ends in つ, so its て-form is 待って."],
-    ["今日の港は[込みて]いますね。", "込んで", "込って", "The harbour is crowded today, isn't it?", "込む ends in む, so its て-form is 込んで."]
+    ["今日の港は[込みて]いますね。", "込んで", "込って", "The harbor is crowded today, isn't it?", "込む ends in む, so its て-form is 込んで."]
   ],
   "translate": [
     ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで is here."],
@@ -101,7 +101,7 @@
   ],
   "essay": [
     {"title": "At the front desk", "lines": [
-      ["九時に港の受付に行きました。", "We went to the harbour's front desk at 9:00."],
+      ["九時に港の受付に行きました。", "We went to the harbor's front desk at 9:00."],
       ["受付はとても込んでいました。", "The front desk was very crowded."],
       ["三十分待ちました。", "We waited 30 minutes."],
       ["[八時]に、船から返事が来ました。", "九時半", "九時半の", "At 9:30 a reply came from the ship.", "Kappa got there at 9:00 and waited 30 minutes, so the reply came at 9:30."]

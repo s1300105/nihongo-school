@@ -78,7 +78,7 @@ V0076,入口,いりぐち,noun,"entrance,  gate,  approach,  mouth",use,jlpt5,,1
 V0077,いる,いる,verb,"to be,  to have (used for people and animals)",use,jlpt5,,1577980
 V0078,要る,いる,verb,to need,use,jlpt5,,1546640
 V0079,入れる,いれる,verb,to put in,use,jlpt5,,1465610
-V0080,色,いろ,noun,colour,use,jlpt5,,1357600
+V0080,色,いろ,noun,color,use,jlpt5,,1357600
 V0081,いろいろ,いろいろ,na-adjective,various,use,jlpt5,,1587850
 V0082,上,うえ,noun,on top of,use,jlpt5,,1352130
 V0083,魚,さかな,noun,fish,use,jlpt5,,1578010
@@ -196,7 +196,7 @@ V0194,今日,きょう,adverb,Today,use,jlpt5,,1579110
 V0195,教室,きょうしつ,noun,Classroom,know,jlpt5,,1237150
 V0196,兄弟,きょうだい,noun,(humble) siblings,use,jlpt5,,1249960
 V0197,去年,きょねん,adverb,last year,use,jlpt5,,1231690
-V0198,嫌い,きらい,na-adjective,Hate,use,jlpt5,,1257240
+V0198,嫌い,きらい,na-adjective,don't like,use,jlpt5,,1257240
 V0199,切る,きる,verb,to cut,use,jlpt5,,1384830
 V0200,着る,きる,verb,"to wear or put on (a shirt, coat, etc.)",use,jlpt5,,1423000
 V0201,きれい,きれい,na-adjective,"pretty,  clean",use,jlpt5,,1591900
@@ -491,7 +491,7 @@ V0489,東,ひがし,noun,east,know,jlpt5,,1447440
 V0490,引く,ひく,verb,to pull,use,jlpt5,,1169250
 V0491,弾く,ひく,verb,"to play an instrument with strings,  including piano",know,jlpt5,,1419370
 V0492,低い,ひくい,i-adjective,"short, low",use,jlpt5,,1434180
-V0493,飛行機,ひこうき,noun,aeroplane,use,jlpt5,,1485470
+V0493,飛行機,ひこうき,noun,airplane,use,jlpt5,,1485470
 V0494,左,ひだり,noun,left hand side,use,jlpt5,,1290800
 V0495,人,ひと,noun,person,use,jlpt5,,1580640
 V0496,一つ,ひとつ,numeric,one,use,jlpt5,,1160820
@@ -682,7 +682,7 @@ V0680,ボールペン,ボールペン,noun,ball-point pen,know,jlpt5,,1123590
 V0681,ポケット,ポケット,noun,pocket,know,jlpt5,,1124970
 V0682,ポスト,ポスト,noun,post,know,jlpt5,,1125150
 V0683,マッチ,マッチ,noun,match,skip,jlpt5,古い,2784220
-V0684,メートル,メートル,noun,metre,know,jlpt5,,1132570
+V0684,メートル,メートル,noun,meter,know,jlpt5,,1132570
 V0685,ラジオ,ラジオ,noun,radio,know,jlpt5,,1138860
 V0686,ラジオカセット,ラジオカセット,noun,radio cassette player,skip,jlpt5,古い,1138900
 V0687,ラジカセ,ラジカセ,noun,radio cassette player,skip,jlpt5,古い,1138960

@@ -1256,7 +1256,7 @@
    "number": 9,
    "sceneEn": "The village gate",
    "sceneJa": "村の門で別れのあいさつ",
-   "canDo": "Apologise, thank and say goodbye politely",
+   "canDo": "Apologize, thank and say goodbye politely",
    "items": [
     {
      "kind": "kana",
@@ -1884,7 +1884,7 @@
      "label": "嫌い",
      "reading": "きらい",
      "tier": "use",
-     "meaning": "Hate",
+     "meaning": "don't like",
      "pos": "na-adjective"
     },
     {
@@ -2986,7 +2986,7 @@
      "label": "飛行機",
      "reading": "ひこうき",
      "tier": "use",
-     "meaning": "aeroplane",
+     "meaning": "airplane",
      "pos": "noun"
     },
     {
@@ -4775,7 +4775,7 @@
    "number": 3,
    "sceneEn": "Lantern stall",
    "sceneJa": "提灯の屋台",
-   "canDo": "Say colours",
+   "canDo": "Say colors",
    "items": [
     {
      "kind": "word",
@@ -4783,7 +4783,7 @@
      "label": "色",
      "reading": "いろ",
      "tier": "use",
-     "meaning": "colour",
+     "meaning": "color",
      "pos": "noun"
     },
     {
@@ -8261,7 +8261,7 @@
      "label": "メートル",
      "reading": "メートル",
      "tier": "know",
-     "meaning": "metre",
+     "meaning": "meter",
      "pos": "noun"
     },
     {

@@ -34,7 +34,7 @@
     ["予約したのに、部屋がありません。", "Even though I booked, there's no room."],
     ["約束したのに、来ませんでした。", "Even though we promised, they didn't come."],
     ["早く寝たのに、眠いです。", "Even though I went to bed early, I'm sleepy."],
-    ["雨なのに、出かけました。", "Even though it was raining, I went out."],
+    ["エスカレーターがあるのに、階段で上りました。", "There was an escalator, but I took the stairs."],
     ["高いのに、買いました。", "Even though it was expensive, I bought it."],
     ["不便なのに、この旅館は客が多いです。", "Even though it's inconvenient, this inn has many guests."],
     ["予約の紙が複雑なので、間違えてしまいました。", "The booking sheet is complicated, so I went and made a mistake."],
@@ -55,7 +55,7 @@
     ["荷物がじゃまで、不便です。", "The luggage is in the way, which is inconvenient."],
     ["仕方がありません。適当な部屋を探します。", "It can't be helped. I'll look for a suitable room."],
     ["金持ちの客は、部屋が不便だと言いました。", "The rich guest said the room was inconvenient."],
-    ["彼の予約は複雑です。", "His reservation is complicated."]
+    ["数学の問題は複雑です。", "Math problems are complicated."]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],

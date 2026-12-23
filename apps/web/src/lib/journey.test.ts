@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { currentPlace, GATES, N4_TOWNS, placeStops, reachedTown, regionStates, townOfMap, TOWNS, walkingRank } from "./journey";
+import { currentPlace, GATES, lessonOpen, N4_TOWNS, placeStops, reachedTown, regionStates, stopName, townOfMap, TOWNS, walkingRank } from "./journey";
 
 describe("placeStops", () => {
   const place = (number: number, done: number[] = [], hasContent = true) => ({
@@ -17,23 +17,41 @@ describe("placeStops", () => {
     expect(stops[2].next).toBeNull();
   });
 
-  it("plays the lessons of practice between lessons 2 and 3", () => {
-    const p = { ...place(1, [1, 2, 4]), practice: 7 };
-    const [stop] = placeStops([p, place(2)], currentPlace([p, place(2)]));
-    expect(stop.lessons.map((l) => l.n)).toEqual([1, 2, 4, 5, 6, 7, 8, 9, 10, 3]);
-    expect(stop.lessons.map((l) => l.status)).toEqual(["done", "done", "done", "current", ...Array(6).fill("locked")]);
-    expect(stop.lessons[3]).toMatchObject({ title: "Lesson 4", name: "Listen", href: "/place/p1?lesson=5" });
-    expect(stop.next).toBe("/place/p1?lesson=5");
+  it("shares ten lessons out over a set of three squares, played one after the other", () => {
+    const p = { ...place(1, [1, 2, 4, 5]), practice: 7 };
+    const stops = placeStops([p, place(2)], currentPlace([p, place(2)]));
+    expect(stops.map((s) => s.lessons.map((l) => l.n))).toEqual([[1, 2, 4], [5, 6, 7], [8, 9, 10, 3], [1, 2, 3]]);
+    expect(stops.map((s) => s.state)).toEqual(["done", "current", "locked", "locked"]);
+    expect(stops.map((s) => stopName(s))).toEqual(["Place 1 1/3", "Place 1 2/3", "Place 1 3/3", "Place 2"]);
+    expect(stops[1].lessons.map((l) => l.status)).toEqual(["done", "current", "locked"]);
+    expect(stops[1].lessons[1]).toMatchObject({ title: "Lesson 2", href: "/place/p1?lesson=6" });
+    expect(stops[1].next).toBe("/place/p1?lesson=6");
+    expect(stops[2].next).toBeNull();
   });
 
   it("a place finished before it had practice stays done, with the practice open to play", () => {
     const p = { ...place(1, [1, 2, 3]), practice: 7 };
     const places = [p, place(2)];
     expect(currentPlace(places)?.id).toBe("p2");
-    const [stop, next] = placeStops(places, currentPlace(places));
-    expect(stop.state).toBe("done");
-    expect(stop.lessons.filter((l) => l.status === "open").map((l) => l.n)).toEqual([4, 5, 6, 7, 8, 9, 10]);
-    expect(next.state).toBe("current");
+    const stops = placeStops(places, currentPlace(places));
+    expect(stops.map((s) => s.state)).toEqual(["done", "done", "done", "current"]);
+    expect(stops.flatMap((s) => s.lessons).filter((l) => l.status === "open").map((l) => l.n)).toEqual([4, 5, 6, 7, 8, 9, 10]);
+    expect(stops[1].next).toBe("/place/p1?lesson=5");
+  });
+
+  it("the lessons done and the next one may be played, on whichever square they are", () => {
+    const done = { ...place(1, [1, 2, 3]), practice: 7 };
+    const now = { ...place(2, [1, 2, 4, 5]), practice: 7 };
+    const open = (p: typeof done) => [1, 2, 4, 5, 6, 7, 8, 9, 10, 3].filter((n) => lessonOpen(p, now, n));
+    expect(open(done)).toEqual([1, 2, 4, 5, 6, 7, 8, 9, 10, 3]);
+    expect(open(now)).toEqual([1, 2, 4, 5, 6]);
+    expect(open({ ...place(3), practice: 7 })).toEqual([]);
+  });
+
+  it("an admin finds every square open", () => {
+    const places = [place(1), { ...place(2), practice: 7 }];
+    const stops = placeStops(places, currentPlace(places), { openAll: true });
+    expect(stops.map((s) => s.state)).toEqual(["current", "open", "open", "open"]);
   });
 
   it("skips places with nothing made yet", () => {

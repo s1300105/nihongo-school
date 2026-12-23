@@ -26,6 +26,20 @@ export const practiceOf = (practice: unknown): number => (Number.isInteger(pract
 /** The lesson numbers of a place, in the order they are played: 1, 2, the practice, 3. */
 export const lessonOrder = (practice = 0): number[] => [1, 2, ...Array.from({ length: practice }, (_, i) => FIRST + i), 3];
 
+/** How many lessons a square of the map holds. */
+const SQUARE = 3;
+
+/** A place's lessons shared out over the squares it takes on the map (the user, 2026-12-23: never ten on one): 3 to 5
+ * on each, played one square after the other. Ten are 3, 3 and 4; a place with its own three alone is one square. */
+export function squaresOf(practice = 0): number[][] {
+  const order = lessonOrder(practice);
+  const n = Math.max(1, Math.floor(order.length / SQUARE));
+  const least = Math.floor(order.length / n);
+  const more = order.length % n; // (the last squares take one more)
+  let at = 0;
+  return Array.from({ length: n }, (_, i) => order.slice(at, (at += least + (i >= n - more ? 1 : 0))));
+}
+
 /** Which practice lesson this is, from 1 (0: one of the place's own three lessons). */
 export const practiceIndex = (lesson: number) => (lesson >= FIRST ? lesson - FIRST + 1 : 0);
 

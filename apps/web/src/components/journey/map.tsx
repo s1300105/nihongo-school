@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, MoreHorizontal, Play, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot, prefetchMascot } from "@/components/mascot";
 import { RoadTalk } from "@/components/play/call";
@@ -12,7 +12,7 @@ import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import type { Introduction as Introduced } from "@/lib/friends";
-import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
+import { GATES, TOWNS, type BuiltRank, type Stop, stopName, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
@@ -24,6 +24,7 @@ import { Introduction } from "./introduction";
 import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
 import { KAPPA_W, loadRegion, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
+import { setSizes, withSquares } from "./squares";
 
 /** The 3D scene with three.js, by far the largest script of the site: it comes after the page, which can be used
  * meanwhile. Asked for as soon as this file runs, so the map does not wait longer for it. */
@@ -144,7 +145,10 @@ export function JourneyMap({
   }, []);
   const [journey, setJourney] = useState(false);
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
-  const [region, setRegion] = useState<Region | null>(null);
+  const [land, setLand] = useState<Region | null>(null);
+  // (a place for every square of the town: ./squares)
+  const sizes = stops ? setSizes(stops).join() : "";
+  const region = useMemo(() => land && (sizes ? withSquares(land, sizes.split(",").map(Number)) : land), [land, sizes]);
   // the place you are at: the current one (else the first not done, else the last: by the way out)
   const firstOpen = stops ? stops.findIndex((x) => x.state === "current") : -1;
   const startAt = stops
@@ -279,7 +283,7 @@ export function JourneyMap({
       loadRegion<Region>(regionId).then(
         async (r) => {
           await whenFree(pageHeld, () => !live);
-          setRegion(r); // (the map is built)
+          setLand(r); // (the map is built)
         },
         (e) => {
           console.error("journey map: the region's description did not load; trying again", e);
@@ -316,7 +320,7 @@ export function JourneyMap({
     };
     if (noMap) {
       goTo.current = (i) => {
-        if (stopsRef.current) window.localStorage.setItem(placeKey(regionId), String(i));
+        if (stopsRef.current) window.localStorage.setItem(placeKey(regionId, stopsRef.current), String(i));
       };
       setWalking(false);
       setReady(true);
@@ -360,6 +364,20 @@ export function JourneyMap({
     if (stateOf(i) === "locked") return;
     setSelected(i);
     goTo.current(i);
+  };
+  // Back from the last lesson of a square: the kappa goes on to the next square of the set by itself.
+  const wentOn = useRef(false);
+  useEffect(() => {
+    if (!ready || wentOn.current) return;
+    wentOn.current = true;
+    const [here, next] = [stops?.[selected], stops?.[selected + 1]];
+    if (arrive || meet || here?.state !== "done" || next?.state !== "current" || !next.part || next.part.n === 1) return;
+    setSelected(selected + 1);
+    goTo.current(selected + 1);
+  }, [ready, stops, selected, arrive, meet]);
+  const nameOf = (i: number) => {
+    const name = stops?.[i]?.name ?? region?.places[i]?.name ?? "";
+    return stops?.[i] ? stopName(stops[i], name) : name;
   };
   const progressOf = (i: number) => {
     const ls = stops?.[i]?.lessons;
@@ -414,7 +432,7 @@ export function JourneyMap({
 
         {noMap && region ? (
           <PlaceList
-            names={region.places.map((p, i) => stops?.[i]?.name ?? p.name)}
+            names={region.places.map((_, i) => nameOf(i))}
             stateOf={stateOf}
             detailOf={progressOf}
             selected={selected}
@@ -452,11 +470,11 @@ export function JourneyMap({
             className="absolute top-0 left-0 z-10 flex max-w-[60%] items-center gap-1.5 rounded-full border-2 border-white bg-xp px-3 py-2 text-sm font-black text-amber-950 shadow-lg"
           >
             <ArrowLeft ref={(el) => void (nextArrow.current.left = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
-            <span className="truncate">Next: {stops?.[nextPlace]?.name ?? region.places[nextPlace].name}</span>
+            <span className="truncate">Next: {nameOf(nextPlace)}</span>
             <ArrowRight ref={(el) => void (nextArrow.current.right = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
           </button>
         ) : null}
-        {region?.places.map((p, i) => {
+        {region?.places.map((_, i) => {
           const state = stateOf(i);
           return (
             <button
@@ -466,9 +484,9 @@ export function JourneyMap({
               onClick={() => choose(i)}
               onFocus={(e) => setKeyed(e.currentTarget.matches(":focus-visible") ? i : -1)}
               onBlur={() => setKeyed(-1)}
-              aria-label={`${stops?.[i]?.name ?? p.name}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
+              aria-label={`${nameOf(i)}${state === "locked" ? " (locked)" : ""}${progressOf(i)}`}
               aria-pressed={selected === i}
-              className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
+              className={`absolute top-0 left-0 flex ${(stops?.[i]?.part?.n ?? 1) > 1 ? "size-8" : "size-9"} items-center justify-center rounded-full border-[3px] border-white shadow-md transition-[width,height] ${PLACE_COLORS[state]} ${
                 state === "locked" ? "cursor-default" : ""
               } ${selected === i ? "size-11" : ""}`}
               style={{ visibility: "hidden" }}
@@ -489,7 +507,7 @@ export function JourneyMap({
         {/* The place reached with Tab, by name: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
         {region && keyed >= 0 ? (
           <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
-            {stops?.[keyed]?.name ?? region.places[keyed].name}
+            {nameOf(keyed)}
             {stateOf(keyed) === "locked" ? " (locked)" : ""}
           </span>
         ) : null}
@@ -677,7 +695,7 @@ export function JourneyMap({
                 ? `Town ${region!.title.number} of ${region!.title.of} · ${region!.title.name}${town.name === region!.title.name ? "" : ` · ${town.name}`}`
                 : `Town ${townIndex + 1} of ${region!.towns.length} · ${town.name}`}
             </p>
-            <h2 className="text-2xl font-black">{stops?.[selected]?.name ?? place.name}</h2>
+            <h2 className="text-2xl font-black">{nameOf(selected)}</h2>
             {stops ? (
               <StopDetail stop={stops[selected]} />
             ) : (
@@ -894,7 +912,14 @@ function StartCard({ stop }: { stop: Stop }) {
     >
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-extrabold tracking-[0.12em] text-emerald-700 uppercase">{x ? `Lesson ${i + 1} of ${stop.lessons.length}${x.name ? ` · ${x.name}` : ""}` : "Next lesson"}</p>
-        <p className="truncate text-[17px] leading-tight font-black text-stone-800">{stop.name ?? "Next place"}</p>
+        <p className="flex items-baseline gap-1.5 text-[17px] leading-tight font-black text-stone-800">
+          <span className="truncate">{stop.name ?? "Next place"}</span>
+          {stop.part ? (
+            <span className="shrink-0 text-sm text-stone-500">
+              {stop.part.n}/{stop.part.of}
+            </span>
+          ) : null}
+        </p>
         <span className="mt-1.5 flex gap-1" aria-hidden>
           {stop.lessons.map((l, k) => (
             <span

@@ -3,7 +3,7 @@ import { buildPlace, practiceUses, type BuiltPlace, type PlaceFile } from "@/lib
 import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { isGraded } from "./build";
 import { pickWaiting, waitingOf } from "./mix";
-import { lessonName, lessonOrder, practiceIndex, practiceOf } from "./order";
+import { lessonName, lessonOrder, MAX_PRACTICE, practiceIndex, practiceOf, squaresOf } from "./order";
 import { buildPlaceLesson, type PlaceData } from "./place";
 import { buildPracticeLesson, MIXED, OWN, pickOwn, type PracticeInput } from "./practice";
 import { readsSentence } from "./readable";
@@ -30,6 +30,18 @@ const input = (index: number, extra: Partial<PracticeInput> = {}): PracticeInput
   place: tea(), earlier: market.slice(0, -1), before, waiting: new Map(market.slice(0, -1).flatMap((p) => p.content.words.map((w) => [w.code, 1] as const))), index, practice: 7, seed: 1, ...extra,
 });
 const ALL = [1, 2, 3, 4, 5, 6, 7];
+
+describe("squaresOf", () => {
+  it("puts 3 to 5 lessons on a square, every lesson once and in order", () => {
+    expect(squaresOf(0)).toEqual([[1, 2, 3]]);
+    expect(squaresOf(7)).toEqual([[1, 2, 4], [5, 6, 7], [8, 9, 10, 3]]);
+    for (let practice = 0; practice <= MAX_PRACTICE; practice++) {
+      const squares = squaresOf(practice);
+      expect(squares.flat()).toEqual(lessonOrder(practice));
+      for (const x of squares) expect(x.length >= 3 && x.length <= 5).toBe(true);
+    }
+  });
+});
 
 describe("the order of a place's lessons", () => {
   it("puts the practice between lessons 2 and 3", () => {

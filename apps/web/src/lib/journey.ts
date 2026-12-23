@@ -1,5 +1,5 @@
 import type { CharacterId } from "@/lib/mascot";
-import { lessonName, lessonOrder } from "@/lib/lesson/order";
+import { lessonName, lessonOrder, squaresOf } from "@/lib/lesson/order";
 
 /** The regions whose towns are built (3D maps and syllabus places), in the journey's order. */
 export const BUILT_RANKS = ["n5", "n4"] as const;
@@ -102,9 +102,9 @@ export function walkingRank(level: string, open: readonly string[]): BuiltRank {
 /** Where a lesson stands for the student: finished, the one to play now, open to play, or not yet reachable. */
 export type LessonStatus = "done" | "current" | "open" | "locked";
 
-/** What a place on the town map holds: its lessons, with how far along they are. soon: no lesson made for it
- * yet (a place you may visit, with nothing to play). `next` is the lesson to start on arriving: its first not done,
- * else its first. */
+/** What a square of the town map holds: a place's lessons, or a part of them (a place with many takes a few squares,
+ * lib/lesson/order.ts squaresOf), with how far along they are. soon: no lesson made for it yet (a place you may visit,
+ * with nothing to play). `next` is the lesson to start on arriving: its first not done, else its first. */
 export type StopLesson = {
   n: number; // the lesson's number (not its place in the order: lib/lesson/order.ts)
   title: string;
@@ -117,6 +117,7 @@ export type StopLesson = {
 };
 export type Stop = {
   name?: string; // the place's name when it is not the map's (a syllabus place's scene)
+  part?: { n: number; of: number }; // which of its place's squares this is, for a place that takes a few
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
   next: string | null;
@@ -143,55 +144,66 @@ export function reachedTown(places: PlaceProgress[]): number {
   return done.length ? Math.max(...done.map((p) => p.town)) : 1;
 }
 
+/** A square's name: its place's, with which part of it this is ("Market gate 2/3"). */
+export const stopName = (stop: Pick<Stop, "name" | "part">, name = stop.name ?? "") => (stop.part ? `${name} ${stop.part.n}/${stop.part.of}` : name);
+
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, and practice where
- * there is some, played in order. Places
+ * there is some, played in order. A place with practice is a set of squares one after the other, with a few of its
+ * lessons on each. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
  * `openAll` (an admin) opens every place and lesson that has content.
  */
 export function placeStops(places: PlaceProgress[], current: PlaceProgress | null, opts: { openAll?: boolean } = {}): Stop[] {
   return [...places]
     .sort((a, b) => a.number - b.number)
-    .map((p) => {
+    .flatMap((p) => {
       const isDone = finished(p);
-      const order = lessonOrder(p.practice);
-      const firstOpen = order.findIndex((k) => !p.done.includes(k));
+      const isCurrent = current?.id === p.id;
+      const firstOpen = lessonOrder(p.practice).find((k) => !p.done.includes(k));
       const ahead = !current || p.seq > current.seq;
-      const lessons: StopLesson[] = order.map((n, i) => {
-        const done = p.done.includes(n);
-        const status: LessonStatus = !p.hasContent
-          ? "locked"
-          : done
+      const squares = squaresOf(p.practice);
+      return squares.map((square, part): Stop => {
+        const lessons: StopLesson[] = square.map((n, i) => {
+          const done = p.done.includes(n);
+          const status: LessonStatus = !p.hasContent
+            ? "locked"
+            : done
+              ? "done"
+              : isCurrent && n === firstOpen
+                ? "current"
+                : opts.openAll || isDone
+                  ? "open"
+                  : "locked";
+          return {
+            n,
+            title: `Lesson ${i + 1}`,
+            name: lessonName(n, p.practice ?? 0),
+            unit: p.name,
+            status,
+            parts: 0,
+            replay: done,
+            href: status === "locked" ? null : `/place/${p.id}?lesson=${n}`,
+          };
+        });
+        const state: Stop["state"] = !p.hasContent
+          ? "soon"
+          : isDone || (squares.length > 1 && lessons.every((x) => x.status === "done"))
             ? "done"
-            : current?.id === p.id && i === firstOpen
+            : isCurrent && lessons.some((x) => x.status === "current")
               ? "current"
-              : opts.openAll || isDone
+              : opts.openAll
                 ? "open"
-                : "locked";
-        return {
-          n,
-          title: `Lesson ${i + 1}`,
-          name: lessonName(n, p.practice ?? 0),
-          unit: p.name,
-          status,
-          parts: 0,
-          replay: done,
-          href: status === "locked" ? null : `/place/${p.id}?lesson=${n}`,
-        };
+                : ahead || isCurrent
+                  ? "locked"
+                  : "open";
+        const ready = lessons.filter((x) => x.href);
+        const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
+        return { name: p.name, ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length } } : {}), state, lessons, next };
       });
-      const state: Stop["state"] = !p.hasContent
-        ? "soon"
-        : isDone
-          ? "done"
-          : current?.id === p.id
-            ? "current"
-            : opts.openAll
-              ? "open"
-              : ahead
-                ? "locked"
-                : "open";
-      const ready = lessons.filter((x) => x.href);
-      const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-      return { name: p.name, state, lessons, next };
     });
 }
+/** Whether a lesson of a place may be played: done before, or the next one to do. */
+export const lessonOpen = (place: PlaceProgress, current: PlaceProgress | null, lesson: number) =>
+  placeStops([place], current).some((stop) => stop.lessons.some((x) => x.n === lesson && x.status !== "locked"));
+

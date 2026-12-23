@@ -123,8 +123,6 @@ export type SceneOptions = {
   setMet: (m: MeetOnRoad | null) => void;
   /** The town is drawn as it stays: the map's cover is lifted. */
   setReady: (ready: boolean) => void;
-  /** How far the map has come (0 to 1), for its cover. */
-  setLoaded: (ratio: number) => void;
   setSelected: (i: number) => void;
   setTitle: (t: { place: string; town: string } | null) => void;
   setWalking: (on: boolean) => void;
@@ -170,7 +168,6 @@ export function startScene({
   setMeeting,
   setMet,
   setReady,
-  setLoaded,
   setSelected,
   setTitle,
   setWalking,
@@ -584,12 +581,8 @@ export function startScene({
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
   const firstLoad = () =>
-    Promise.all([world.want([focus], REACH_MAP, baking), kappaIn]).then(free).then(() => {
-      setLoaded(0.7);
-      return finish.warm();
-    }).then(free).then(
+    Promise.all([world.want([focus], REACH_MAP, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
       () => {
-        setLoaded(0.9);
         ready3d = true; // the next frame is drawn
         drawnFrom = performance.now();
       },

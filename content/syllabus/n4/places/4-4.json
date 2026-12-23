@@ -98,12 +98,12 @@
     "who": "tanuki",
     "about": "Tanuki rolls up a sheet by the drying yard, hat held down against the wind.",
     "lines": [
-      ["tanuki", "こんにちは！風が強いですね。", "Hi! The wind's strong, isn't it?"],
+      ["tanuki", "こんにちは！風が強いね。", "Hi! The wind's strong, isn't it?"],
       ["you", "はい。台風が来るかもしれません。", "Say yes, a typhoon might come.", ["台風が来るかもしれません。"], ["はい。台風が来ました。", "いいえ。台風が来るかもしれません。"]],
-      ["tanuki", "私の帽子が飛ぶかもしれません。", "My hat might blow away."],
+      ["tanuki", "私の帽子が飛ぶかもしれない。", "My hat might blow away."],
       ["you", "帽子をかばんに入れておけば、大丈夫ですよ。", "Say if Tanuki puts the hat in a bag, it'll be fine.", ["かばんに入れておけば大丈夫です。"], ["帽子を外に出しておけば、大丈夫ですよ。", "帽子をかばんに入れておけば、危険ですよ。"]],
-      ["tanuki", "はい。ありがとう！", "Right. Thanks!"],
-      ["you", "いいえ。じゃ、また。", "Say it's nothing, and see you.", ["いいえ。じゃ、またね。"], ["いただきます。", "ごめんなさい。"]],
+      ["tanuki", "うん。ありがとう！", "Yeah. Thanks!"],
+      ["you", "いいえ。じゃ、また。", "Say it's nothing, and see you.", ["いいえ。じゃ、またね。"], ["いいえ。じゃ、はじめまして。", "いいえ。じゃ、ただいま。"]],
       ["tanuki", "じゃ、また！", "See you!"]
     ]
   }

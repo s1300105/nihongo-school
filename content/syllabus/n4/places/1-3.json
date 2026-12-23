@@ -103,8 +103,8 @@
     "about": "Ittan calls after the cloth shop to ask about your morning.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["ittan", "もしもし、いったんです。", "Hello, it's Ittan."],
-      ["you", "もしもし、こんにちは。", "Say hello on the phone.", ["こんにちは。", "もしもし。"], ["おやすみなさい。", "さようなら。"]],
+      ["ittan", "もしもし、いったんです。おはようございます。", "Hello, it's Ittan. Good morning."],
+      ["you", "もしもし、おはようございます。", "Say hello on the phone, and good morning.", ["おはようございます。", "おはようございます、いったんさん。"], ["もしもし、おやすみなさい。", "もしもし、こんばんは。"]],
       ["ittan", "店で何を選びましたか。", "What did you choose at the shop?"],
       ["you", "絹のハンカチを選びました。", "Say you chose a silk handkerchief.", ["絹のハンカチです。"], ["絹のハンカチを選びませんでした。", "白い糸を選びました。"]],
       ["ittan", "誰へのプレゼントですか。", "Who is the present for?"],
@@ -112,7 +112,7 @@
       ["ittan", "今から荷物を届けます。一緒に行きませんか。", "I'm going to deliver packages now. Won't you come along?"],
       ["you", "はい、一緒に行きます。", "Say yes, you'll go with Ittan.", ["はい、行きます。", "行きましょう。"], ["いいえ、行きません。", "はい、一緒に帰ります。"]],
       ["ittan", "ありがとうございます。じゃ、港で待っています。", "Thank you. I'll wait at the harbor, then."],
-      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、こんばんは。", "はい、もしもし。"]],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、ようこそ。", "はい、もしもし。"]],
       ["ittan", "しつれいします。", "Goodbye."]
     ]
   }

@@ -97,14 +97,14 @@
     "about": "Warashi calls about the things from the storehouse.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["zashiki", "もしもし、ワラシです。", "Hello, it's Warashi."],
-      ["you", "もしもし、ワラシさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["zashiki", "もしもし、ワラシです。こんばんは。", "Hello, it's Warashi. Good evening."],
+      ["you", "こんばんは、ワラシさん。", "Say good evening to Warashi.", ["こんばんは。", "もしもし、こんばんは。"], ["こんにちは、ワラシさん。", "おやすみなさい、ワラシさん。"]],
       ["zashiki", "ごみはもう捨てましたか。", "Have you thrown out the trash already?"],
       ["you", "はい、もう捨てました。", "Say yes, you already threw it out.", ["はい、捨てました。"], ["いいえ、もう捨てました。", "はい、まだ捨てません。"]],
       ["zashiki", "壊れた時計も捨てましたか。", "Did you throw away the broken clock too?"],
       ["you", "はい、時計も捨てました。", "Say yes, the clock too.", ["はい、捨てました。"], ["時計も壊しました。", "時計を片付けません。"]],
       ["zashiki", "ありがとうございます。部屋がきれいになりました。", "Thank you. The room is clean now."],
-      ["you", "よかったです。しつれいします。", "Say that's good, and say goodbye.", ["よかったです。では、しつれいします。"], ["いただきます。", "おはようございます。"]],
+      ["you", "よかったです。しつれいします。", "Say that's good, and say goodbye.", ["よかったです。では、しつれいします。"], ["よくないです。しつれいします。", "よかったです。こんばんは。"]],
       ["zashiki", "しつれいします。", "Goodbye."]
     ]
   }

@@ -116,7 +116,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["chochin", "もしもし、提灯です！今日の祭りはどうでしたか。", "Hello, it's Chochin! How was today's festival?"],
-      ["you", "とても楽しかったです。", "Say it was great fun.", ["楽しかったです。", "とても楽しかったです！"], ["とてもつまらなかったです。", "とても楽しいでした。"]],
+      ["you", "とても楽しかったです。", "Say it was great fun.", ["とても楽しかったです！"], ["とてもつまらなかったです。", "とても楽しいでした。"]],
       ["chochin", "何がいちばん好きでしたか。", "What did you like best?"],
       ["you", "花火がいちばん好きでした。", "Say you liked the fireworks best.", ["花火です。", "花火がいちばん好きです。"], ["花火がいちばん嫌いでした。", "歌がいちばん好きでした。"]],
       ["chochin", "私もです！明日、船に乗りますね。天気はどうですか。", "Me too! Tomorrow you're taking the boat, right? How's the weather?"],

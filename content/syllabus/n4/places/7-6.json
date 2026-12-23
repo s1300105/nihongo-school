@@ -96,16 +96,16 @@
   ],
   "call": {
     "from": "nekomata",
-    "about": "Nekomata calls you outside, after the official goes to bed.",
+    "about": "Nekomata calls you outside, once the official is settled in your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["nekomata", "もしもし、猫又だよ。", "Hello, it's Nekomata."],
-      ["you", "もしもし、猫又さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who's a government worker is resting in the room."],
+      ["you", "よかったです。", "Say that's good.", ["それはよかったです。", "よかったですね。"], ["よくなかったです。", "残念です。"]],
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],
       ["nekomata", "外は寒くない？", "Isn't it cold outside?"],
-      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["暑いので、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
-      ["nekomata", "よかった。じゃ、おやすみなさい。", "Good. Well, good night."]
+      ["you", "今夜は暑いので、寒くないです。しつれいします。", "Say it's hot tonight, so it isn't cold, then say goodbye.", ["今夜は暑いから、寒くないです。しつれいします。"], ["今夜は暑いのに、寒くないです。しつれいします。", "今夜は寒いので、暑くないです。しつれいします。"]],
+      ["nekomata", "よかった。じゃ、またあとでね。", "Good. See you later, then."]
     ]
   }
 }

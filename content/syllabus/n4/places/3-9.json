@@ -116,13 +116,13 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["zashiki", "もしもし、ワラシだよ。もう寝た？", "Hello, it's Warashi. Are you asleep yet?"],
-      ["you", "まだです。", "Say not yet.", ["まだ寝ていません。", "いいえ、まだです。"], ["はい、もう寝ました。", "おはようございます。"]],
+      ["you", "まだです。", "Say not yet.", ["まだ寝ていません。", "いいえ、まだです。"], ["はい、もう寝ました。", "いいえ、もう寝ました。"]],
       ["zashiki", "明日は何時に出発する予定？", "What time are you due to leave tomorrow?"],
       ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8 in the morning.", ["朝の八時に出発します。", "朝八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
       ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
       ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
       ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],
-      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、ワラシさん。しつれいします。"], ["おはようございます。しつれいします。", "いただきます。しつれいします。"]],
+      ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、ワラシさん。しつれいします。"], ["おはようございます。しつれいします。", "こんばんは。しつれいします。"]],
       ["zashiki", "おやすみなさい。", "Good night."]
     ]
   }

@@ -117,7 +117,7 @@
       ["karakasa", "その鳥は、松の木のところにいるそうですよ。", "They say the bird is by the pine trees."],
       ["you", "じゃ、あとで見に行きます。", "Say you'll go and see it later.", ["あとで見に行きます。"], ["じゃ、昨日、見に行きました。", "じゃ、あとで見に来ません。"]],
       ["karakasa", "はい。では、また。", "All right. Until next time."],
-      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、もしもし。", "はい、こんばんは。"]],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、どういたしまして。", "はい、こんばんは。"]],
       ["karakasa", "しつれいします。", "Goodbye."]
     ]
   }

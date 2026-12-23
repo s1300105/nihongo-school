@@ -102,12 +102,12 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["oni", "もしもし、鬼だよ。今日はありがとう。", "Hello, it's Oni. Thanks for today."],
-      ["you", "もしもし。私たちも、ありがとうございました。", "Say thank you too.", ["ありがとうございました。"], ["いただきます。", "ごちそうさまでした。"]],
+      ["you", "もしもし。鬼さん、ありがとうございました。", "Say hello, and thank Oni.", ["もしもし。ありがとうございました。"], ["もしもし。鬼さん、ごめんなさい。", "もしもし。鬼さん、おやすみなさい。"]],
       ["oni", "明日、二人は次の町に行くの？", "Are you two going to the next town tomorrow?"],
       ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
-      ["oni", "寂しいな。春の花見に、ぜひ来てね。", "I'll miss you. Please come for cherry-blossom viewing in spring."],
-      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
-      ["oni", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
+      ["oni", "寂しいな。春に花見をするから、ぜひ来てね。", "I'll miss you. We have cherry-blossom viewing in spring, so please come."],
+      ["you", "はい、春にまた来ます。しつれいします。", "Say yes, you'll come again in spring, then say goodbye.", ["春にまた来ます。しつれいします。", "はい、また春に来ます。しつれいします。"], ["はい、冬にまた来ます。しつれいします。", "はい、春にまた来ました。しつれいします。"]],
+      ["oni", "待っているよ。おやすみなさい。", "I'll be waiting. Good night."]
     ]
   }
 }

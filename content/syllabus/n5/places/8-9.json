@@ -126,7 +126,7 @@
       ["tengu", "旅行は、どうだった？", "How was the journey?"],
       ["you", "楽しかったです。買い物をしたり、祭りを見たりしました。", "Say it was fun: you shopped, saw festivals and so on.", ["買い物をしたり、祭りを見たりしました。楽しかったです。"], ["楽しかったです。買い物をしたり、祭りを見たりします。", "つまらなかったです。買い物だけしました。"]],
       ["tengu", "日本語はどうだ？", "And how is your Japanese?"],
-      ["you", "少し上手になりました。", "Say it has got a little better.", ["上手になりました。"], ["少し下手になりました。", "少し上手になります。"]],
+      ["you", "少し上手になりました。", "Say it has got a little better.", ["日本語が少し上手になりました。"], ["少し下手になりました。", "少し上手になります。"]],
       ["tengu", "テストは九時から、上の門でやる。自分でやるんだ。", "The test is at the gate at the top, from 9:00. You do it by yourself."],
       ["you", "はい、わかりました。ありがとうございました。", "Say you understand, and thank him for everything.", ["わかりました。ありがとうございました。"], ["はい、わかりません。", "はい、ごちそうさまでした。"]],
       ["tengu", "じゃ、上の門で待っている。", "Well then, I'll be waiting at the gate at the top."],

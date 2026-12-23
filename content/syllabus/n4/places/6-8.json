@@ -92,13 +92,13 @@
     "who": "chochin",
     "about": "Chochin glows among the festival lanterns over the stalls.",
     "lines": [
-      ["chochin", "こんばんは。鬼さんが勝ちましたね。", "Good evening. Oni won, right?"],
+      ["chochin", "こんばんは！鬼さんが勝ったね。", "Good evening! Oni won, right?"],
       ["you", "はい。もちろん勝ちました。", "Say yes, of course Oni won.", ["もちろん勝ちました。"], ["はい。もちろん負けました。", "いいえ。もちろん勝ちました。"]],
-      ["chochin", "鬼さんが私もお祝いに招待してくれました。", "Oni invited me to the celebration too."],
+      ["chochin", "鬼さんが、私もお祝いに招待してくれたよ。", "Oni invited me to the celebration too."],
       ["you", "ぜひ一緒に行きましょう。", "Say you should definitely go together.", ["一緒に行きましょう。"], ["ぜひ一人で行きましょう。", "ぜひ一緒に行きました。"]],
-      ["chochin", "はい。会場を明るくしますね。", "Yes. I'll light up the venue."],
-      ["you", "ありがとうございます。", "Thank Chochin.", ["ありがとう。"], ["いただきます。", "ごめんなさい。"]],
-      ["chochin", "では、会場で。", "See you at the venue."]
+      ["chochin", "うん。会場を明るくするね。", "Yeah. I'll light up the venue."],
+      ["you", "じゃ、会場で会いましょう。", "Say see you at the venue, then.", ["会場で会いましょう。"], ["じゃ、会場で会いました。", "じゃ、駅で会いましょう。"]],
+      ["chochin", "うん、会場でね！", "Yeah, see you there!"]
     ]
   }
 }

@@ -100,13 +100,13 @@
     "who": "tengu",
     "about": "Tengu lands on the garden wall, looking at the broken branch.",
     "lines": [
-      ["tengu", "こんばんは。この枝は折れていますね。", "Good evening. This branch is broken."],
-      ["you", "はい。昨日の風で折れました。", "Say yes, it broke in yesterday's wind.", ["風で折れました。"], ["はい。かっぱさんが折りました。", "いいえ。昨日の雨で折れました。"]],
-      ["tengu", "では、私が片付けましょう。", "Then I'll clear it away."],
-      ["you", "ありがとうございます。", "Thank Tengu.", ["ありがとうございます、天狗さん。"], ["いただきます。", "ごめんなさい。"]],
-      ["tengu", "この家は、前と変わりませんね。", "This house is the same as before."],
+      ["tengu", "こんばんは。この枝は折れているね。", "Good evening. This branch is broken."],
+      ["you", "はい。昨日の風で折れました。", "Say yes, it broke in yesterday's wind.", ["昨日の風で折れました。"], ["はい。かっぱさんが折りました。", "いいえ。昨日の雨で折れました。"]],
+      ["tengu", "では、私が片付けよう。", "Then I'll clear it away."],
+      ["you", "じゃ、私も手伝います。", "Say you'll help too, then.", ["私も手伝います。"], ["じゃ、私は帰ります。", "じゃ、私も休みます。"]],
+      ["tengu", "ありがとう。この家は、前と変わらないね。", "Thank you. This house is the same as before."],
       ["you", "でも、家族は引っ越しました。", "Say that the family has moved away, though.", ["家族は引っ越しました。"], ["でも、家族は残りました。", "でも、家族は引っ越しません。"]],
-      ["tengu", "そうですか。では、また。", "I see. Well then, see you."]
+      ["tengu", "そうか。では、また。", "I see. Well then, see you."]
     ]
   }
 }

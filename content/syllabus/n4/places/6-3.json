@@ -93,8 +93,8 @@
     "about": "Oni calls from the drum tower after the child goes home.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["oni", "もしもし、鬼だよ。", "Hello, it's Oni."],
-      ["you", "もしもし、鬼さん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["oni", "もしもし、鬼だよ。太鼓の音、聞こえる？", "Hello, it's Oni. Can you hear the drum?"],
+      ["you", "はい、よく聞こえます。", "Say yes, you can hear it well.", ["よく聞こえます。", "はい、太鼓の音がよく聞こえます。"], ["はい、よく見えます。", "いいえ、よく聞こえます。"]],
       ["oni", "さっきの子は、もう泣いていない？", "That kid earlier, not crying anymore?"],
       ["you", "はい。笑って帰りました。", "Say yes, the child went home laughing.", ["笑って帰りました。"], ["はい。泣いて帰りました。", "いいえ。笑って帰りました。"]],
       ["oni", "よかった。子どもに太鼓を打たせて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],

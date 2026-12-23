@@ -109,13 +109,13 @@
     "who": "tanuki",
     "about": "Tanuki pops out from behind a fish stall, offering to carry things.",
     "lines": [
-      ["tanuki", "こんにちは！荷物、重いでしょう。運んであげますよ。", "Hi! That luggage is heavy, right? I'll carry it for you."],
+      ["tanuki", "おはよう！荷物、重いでしょう。運んであげるよ。", "Morning! That luggage is heavy, right? I'll carry it for you."],
       ["you", "ありがとう。いくらですか。", "Thank Tanuki and ask how much.", ["ありがとうございます。いくらですか。"], ["ありがとう。何時ですか。", "ありがとう。誰ですか。"]],
-      ["tanuki", "一つ二百円です。", "It's 200 yen a package."],
+      ["tanuki", "一つ二百円だよ。", "It's 200 yen a package."],
       ["you", "荷物は一つです。二百円ですね。", "Say there's one package, so it's 200 yen.", ["一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]],
-      ["tanuki", "でも、友達ですから、百円でいいですよ。", "But we're friends, so 100 yen is fine."],
-      ["you", "ありがとうございます。", "Thank Tanuki politely.", ["ありがとうございます、たぬきさん。"], ["いただきます。", "ごめんなさい。"]],
-      ["tanuki", "じゃ、急ぎましょう！", "Right, let's hurry!"]
+      ["tanuki", "でも、友達は百円でいいよ。", "But for friends, 100 yen is fine."],
+      ["you", "じゃ、百円でおねがいします。", "Say then please do it for 100 yen.", ["百円でおねがいします。"], ["じゃ、二百円でおねがいします。", "じゃ、百円をください。"]],
+      ["tanuki", "ありがとう！じゃ、行くよ！", "Thanks! Right, off we go!"]
     ]
   }
 }

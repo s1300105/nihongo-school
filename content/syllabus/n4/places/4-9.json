@@ -92,8 +92,8 @@
     "about": "Amabie calls as you walk away down the cape road.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["amabie", "もしもし、アマビエだよ。", "Hello, it's Amabie."],
-      ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["amabie", "もしもし、アマビエだよ。もう村を出た？", "Hello, it's Amabie. Have you left the village yet?"],
+      ["you", "はい、今、道を歩いています。", "Say yes, you're walking along the road now.", ["はい、道を歩いています。", "今、道を歩いています。"], ["いいえ、まだ村にいます。", "はい、今、道を走っています。"]],
       ["amabie", "村の人たちは、もう灯台に来なくてもいいよね。", "The villagers don't have to come to the lighthouse anymore, right?"],
       ["you", "はい、来なくてもいいです。", "Say yes, they don't have to.", ["来なくてもいいです。"], ["はい、来なければなりません。", "いいえ、来なくてもいいです。"]],
       ["amabie", "風はもう大丈夫？", "Is the wind all right now?"],

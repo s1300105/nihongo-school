@@ -99,9 +99,9 @@
     "about": "Baku calls from a bench a little way up the slope.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["baku", "もしもし、獏だよ。", "Hello, it's Baku."],
-      ["you", "もしもし、獏さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
-      ["baku", "坂の上のいすで、少し休んでいるよ。", "I'm resting a bit on a bench at the top of the slope."],
+      ["baku", "もしもし、獏だよ。今、歩いている？", "Hello, it's Baku. Are you walking now?"],
+      ["you", "はい、坂を歩いています。", "Say yes, you're walking up the slope.", ["はい、歩いています。", "坂を歩いています。"], ["いいえ、坂を歩いています。", "はい、坂を走っています。"]],
+      ["baku", "僕は、坂の少し上のいすで休んでいるよ。", "I'm resting on a bench a little way up the slope."],
       ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
       ["baku", "まだだよ。でも、一日に一回は眠りたいな。", "Not yet. But I want to sleep at least once a day."],
       ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["そこに行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],

@@ -101,13 +101,13 @@
     "who": "chochin",
     "about": "Chochin is lighting the path by the teahouse bench.",
     "lines": [
-      ["chochin", "こんばんは。何を読んでいますか。", "Good evening. What are you reading?"],
+      ["chochin", "こんばんは！何を読んでいるの？", "Good evening! What are you reading?"],
       ["you", "旅行の日記です。", "Say it's your travel diary.", ["日記です。"], ["旅行の辞典です。", "旅行の小説を書きます。"]],
-      ["chochin", "暗いですね。私が明るくしますよ。", "It's dark. I'll light it up for you."],
+      ["chochin", "暗いね。私が明るくするよ。", "It's dark. I'll light it up for you."],
       ["you", "ありがとうございます。字がよく見えます。", "Thank Chochin and say you can see the letters well.", ["字がよく見えます。ありがとうございます。"], ["ありがとうございます。字がよく見ます。", "ごめんなさい。字がよく見えません。"]],
-      ["chochin", "日記を書くことは、いいことですね。", "Writing a diary is a good thing."],
+      ["chochin", "日記を書くことは、いいことだね。", "Writing a diary is a good thing."],
       ["you", "はい。毎晩書きます。", "Say yes, you write every night.", ["毎晩書きます。"], ["はい。毎晩読みます。", "いいえ。毎晩書きます。"]],
-      ["chochin", "では、ゆっくり読んでくださいね。", "Well, take your time reading."]
+      ["chochin", "じゃ、ゆっくり読んでね。", "Well, take your time reading."]
     ]
   }
 }

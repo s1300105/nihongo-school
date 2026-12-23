@@ -104,14 +104,14 @@
     "about": "Amabie calls from the lighthouse as the wind picks up.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["amabie", "もしもし、アマビエです。", "Hello, it's Amabie."],
-      ["you", "もしもし、アマビエさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["おやすみなさい。", "いただきます。"]],
+      ["amabie", "もしもし、アマビエです。今、いいですか。", "Hello, it's Amabie. Is now a good time?"],
+      ["you", "はい、大丈夫です。", "Say yes, it's fine.", ["はい、いいですよ。", "大丈夫です。"], ["いいえ、大丈夫です。", "はい、忙しいです。"]],
       ["amabie", "村の人は、台風が来たら、どこに逃げますか。", "If the typhoon comes, where will the villagers run to?"],
       ["you", "灯台に逃げます。", "Say they'll run to the lighthouse.", ["灯台です。"], ["海岸に逃げます。", "灯台に逃げません。"]],
       ["amabie", "わかりました。水と食べ物は足りますか。", "Got it. Is there enough water and food?"],
       ["you", "はい、十分あります。", "Say yes, there's plenty.", ["はい、足ります。", "十分です。"], ["いいえ、十分あります。", "はい、なくなりました。"]],
       ["amabie", "よかった。では、灯台で待っています。", "Good. I'll be waiting at the lighthouse, then."],
-      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["いただきます。", "おはようございます。"]],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["はい、はじめまして。", "はい、いらっしゃいませ。"]],
       ["amabie", "しつれいします。", "Goodbye."]
     ]
   }

@@ -106,7 +106,7 @@
   ],
   "call": {
     "from": "kitsune",
-    "about": "Kitsune calls from the school in the evening.",
+    "about": "The next evening, Kitsune calls from the school, still busy.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kitsune", "もしもし、きつねです。今、学校にいます。", "Hello, it's Kitsune. I'm at the school now."],

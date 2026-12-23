@@ -238,8 +238,60 @@ type Span = { start: number; end: number; item: SyllabusItem };
  * Where the syllabus's words appear in the text as written: set phrases the tokenizer splits (いらっしゃいませ,
  * ください) and words in kana it cuts wrongly (なまえ). Longest first; readings only from three kana up.
  */
+/** What the checks look up in a syllabus, made once for each: it is the same for all of its thousands of sentences, and
+ * making it again for each one took most of the time the content tests took. */
+type Index = {
+  words: SyllabusItem[];
+  exceptions: Set<string>;
+  forms: [string, SyllabusItem][]; // each word as written, and in kana; the longest first
+  byKey: Map<string, SyllabusItem>;
+  byForm: Map<string, SyllabusItem[]>;
+  byLabel: Map<string, SyllabusItem[]>; // (without 〜)
+  suffixes: { item: SyllabusItem; suffix: string }[];
+  stems: Map<string, SyllabusItem>;
+  grammar: Map<string, SyllabusItem>;
+};
+const indexes = new WeakMap<Syllabus, Index>();
+function indexOf(syllabus: Syllabus): Index {
+  const made = indexes.get(syllabus);
+  if (made) return made;
+  const words = syllabus.items.filter((x) => x.kind === "word");
+  const forms: Index["forms"] = [];
+  const byKey: Index["byKey"] = new Map();
+  const byForm: Index["byForm"] = new Map();
+  const byLabel: Index["byLabel"] = new Map();
+  const add = (map: Map<string, SyllabusItem[]>, key: string, item: SyllabusItem) => {
+    const list = map.get(key);
+    if (list) list.push(item);
+    else map.set(key, [item]);
+  };
+  for (const w of words) {
+    if (w.label.length >= 2 && !w.label.startsWith("〜")) forms.push([w.label, w]);
+    if (w.reading && w.reading.length >= 3 && w.reading !== w.label) forms.push([w.reading, w]);
+    // By the linked entry (lemma|reading), then by spelling and reading, then by spelling alone.
+    if (w.vocab) byKey.set(`${w.vocab.lemma}|${w.vocab.reading}`, w);
+    if (w.reading) byKey.set(`${w.label}|${w.reading}`, w);
+    for (const f of new Set([w.label, w.vocab?.lemma, w.reading].filter(Boolean) as string[])) add(byForm, f, w);
+    add(byLabel, w.label.replace(/^〜/, ""), w);
+  }
+  forms.sort((a, b) => b[0].length - a[0].length);
+  const index: Index = {
+    words,
+    exceptions: new Set(syllabus.exceptions.flatMap((e) => [e, toHiragana(e)])),
+    forms,
+    byKey,
+    byForm,
+    byLabel,
+    suffixes: words.filter((x) => x.label.startsWith("〜")).map((item) => ({ item, suffix: item.label.slice(1) })),
+    stems: verbStems(words),
+    grammar: new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g])),
+  };
+  indexes.set(syllabus, index);
+  return index;
+}
+
 const PARTICLE_POS1 = new Set(["係助詞", "格助詞", "副助詞", "並立助詞"]);
-function wordSpans(text: string, words: SyllabusItem[], tokens: Token[]): Span[] {
+function wordSpans(text: string, { forms }: Index, tokens: Token[]): Span[] {
   // A written word counts only where it starts with one of the tokenizer's pieces (not the こう of 行こう, the もう
   // of 休もう; it may end inside one, as あかちゃん cut into あ・かち・ゃん…), does not start with a particle cut off on
   // its own after a word (not the もし of 何もしません), and is not a verb in its negative (not the 以内 of 何もいない).
@@ -254,12 +306,6 @@ function wordSpans(text: string, words: SyllabusItem[], tokens: Token[]): Span[]
     for (let k = first + 1; k <= last; k++) if (tokens[k].pos === "助動詞" && base(tokens[k]) === "ない" && tokens[k - 1].pos === "動詞") return false;
     return true;
   };
-  const forms: [string, SyllabusItem][] = [];
-  for (const w of words) {
-    if (w.label.length >= 2 && !w.label.startsWith("〜")) forms.push([w.label, w]);
-    if (w.reading && w.reading.length >= 3 && w.reading !== w.label) forms.push([w.reading, w]);
-  }
-  forms.sort((a, b) => b[0].length - a[0].length);
   const taken = new Array<boolean>(text.length).fill(false);
   const spans: Span[] = [];
   for (const [form, item] of forms) {
@@ -291,25 +337,13 @@ type WordHit = { text: string; form: string; key: string; item: SyllabusItem | u
  * looked up again as written (see wordSpans). A cut inside a longer written syllabus word always takes that word.
  */
 function resolveWords(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, seq: number, spans: Span[]): WordHit[] {
-  const exceptions = new Set(syllabus.exceptions.flatMap((e) => [e, toHiragana(e)]));
-  const words = syllabus.items.filter((x) => x.kind === "word");
+  const { words, exceptions, byKey, byForm, suffixes, stems, grammar } = indexOf(syllabus);
   const within = (start: number, end: number) => spans.find((sp) => sp.start <= start && end <= sp.end);
-  // By the linked entry (lemma|reading), then by spelling and reading, then by spelling alone.
-  const byKey = new Map<string, SyllabusItem>();
-  const byForm = new Map<string, SyllabusItem[]>();
-  const put = (form: string, item: SyllabusItem) => byForm.set(form, [...(byForm.get(form) ?? []), item]);
-  for (const w of words) {
-    if (w.vocab) byKey.set(`${w.vocab.lemma}|${w.vocab.reading}`, w);
-    if (w.reading) byKey.set(`${w.label}|${w.reading}`, w);
-    for (const f of new Set([w.label, w.vocab?.lemma, w.reading].filter(Boolean) as string[])) put(f, w);
-  }
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
-  const suffixes = words.filter((x) => x.label.startsWith("〜")).map((item) => ({ item, suffix: item.label.slice(1) }));
   const byWordKey = new Map(analysis.words.map((w) => [w.key, w]));
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
   const tokOffsets = offsets(text, tokens.map((t) => t.surface));
-  const stems = verbStems(words);
-  const hasGrammar = (code: string) => syllabus.items.some((x) => x.kind === "grammar" && x.code === code);
+  const hasGrammar = (code: string) => grammar.has(code);
   // A syllabus word for a piece on its own: by its forms, or a verb by its stem (届けに行く, お帰りになる).
   const lookup = (forms: (string | undefined)[]) => {
     const items = forms.map((f) => (f ? byForm.get(f) : undefined)).find(Boolean);
@@ -435,12 +469,7 @@ const PARTICLE_WORDS = new Set(["など", "ぐらい", "くらい", "けれど",
  * that lean on the word before (誰の物). Only those the syllabus has; outside the words the analysis found.
  */
 function skippedWords(text: string, tokens: Token[], analysis: Analysis, syllabus: Syllabus, spans: Span[]): WordHit[] {
-  const byLabel = new Map<string, SyllabusItem[]>();
-  for (const w of syllabus.items) {
-    if (w.kind !== "word") continue;
-    const l = w.label.replace(/^〜/, "");
-    byLabel.set(l, [...(byLabel.get(l) ?? []), w]);
-  }
+  const { byLabel } = indexOf(syllabus);
   const segOffsets = offsets(text, analysis.segments.map((x) => x.text));
   // (written syllabus words count as covered only when the analysis found a word there: 日本, a proper noun, has none)
   const found = analysis.segments.flatMap((sg, i) => (sg.word ? [segOffsets[i]] : []));
@@ -586,8 +615,8 @@ export function tagText(
   analysis: Analysis,
   syllabus: Syllabus,
 ): { words: string[]; grammar: string[][]; surfaces: [string, string][] } {
-  const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"), tokens);
-  const codes = new Set(syllabus.items.filter((x) => x.kind === "grammar").map((g) => g.code));
+  const spans = wordSpans(text, indexOf(syllabus), tokens);
+  const { grammar: codes } = indexOf(syllabus);
   const all = [...resolveWords(text, tokens, analysis, syllabus, Number.MAX_SAFE_INTEGER, spans), ...skippedWords(text, tokens, analysis, syllabus, spans)];
   // The こと of ことにする and the like is the grammar's, not the word (so the sentence does not wait for the word)
   let koto = kotoOfGrammar(tokens, grammarHits(text, tokens, spans, analysis), KOTO_GRAMMAR, (c) => codes.has(c));
@@ -619,9 +648,9 @@ export function checkSyllabus(text: string, tokens: Token[], analysis: Analysis,
     if (old) old.count++;
     else problems.set(key, { ...p, count: 1 });
   };
-  const spans = wordSpans(text, syllabus.items.filter((x) => x.kind === "word"), tokens);
+  const spans = wordSpans(text, indexOf(syllabus), tokens);
   const earliest = (items: SyllabusItem[]) => items.reduce((a, b) => (b.seq < a.seq ? b : a));
-  const grammar = new Map(syllabus.items.filter((x) => x.kind === "grammar").map((g) => [g.code, g]));
+  const { grammar } = indexOf(syllabus);
   const hits = grammarHits(text, tokens, spans, analysis);
   // (judged as that grammar: taught or not, the grammar check below says; a こと of its own is still a word)
   let kotoGrammar = kotoOfGrammar(tokens, hits, KOTO_CHECKED, (c) => grammar.has(c));

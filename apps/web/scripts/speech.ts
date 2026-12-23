@@ -19,6 +19,7 @@
  *
  * The kappa's lines (voice aoi) are read at rate -10%, as in its videos (docs/キャラクター素材の受け渡し.md).
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --kappa     # make every kappa line again
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --remake 入口   # also these texts again (a reading was corrected)
  *
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
  * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
@@ -55,6 +56,7 @@ const fromDir = flag("--from");
 const lessonsOnly = argv.includes("--lessons-only");
 const lettersOnly = argv.includes("--letters");
 const kappaOnly = argv.includes("--kappa");
+const remake = new Set((flag("--remake") ?? "").split(",").filter(Boolean));
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
@@ -195,7 +197,7 @@ async function main() {
   } else {
     for (const v of Object.keys(VOICES)) for (const n of await existing(v)) have.add(n);
   }
-  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY);
+  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

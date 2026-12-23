@@ -59,17 +59,21 @@ function sample(kind: Kind) {
   }
   return a;
 }
-/** The effects each screen plays, loaded ahead (the rest load when first played). */
+/** The effects each screen plays, loaded ahead: `now` for the first answer, `later` once an effect has played (by then
+ * the screen and its first recording are in, so on a slow line they do not wait behind the end's fanfare). */
 export const SOUNDS = {
-  lesson: ["right", "wrong", "tap", "done"],
-  homework: ["scribble", "sparkle", "swish"], // Kappa handing in his homework (only lessons with homework)
-  call: ["ring", "connect", "hangup", "right", "wrong", "done"],
-  speed: ["right", "wrong", "done"],
-} as const satisfies Record<string, readonly Kind[]>;
-/** Starts loading these effects (call once the screen that plays them is up). */
-export function preloadSounds(kinds: readonly Kind[]) {
-  if (typeof window === "undefined") return;
-  kinds.forEach((k) => sample(k).load());
+  lesson: { now: ["tap", "right", "wrong"], later: ["done"] },
+  homework: { now: ["tap", "right", "wrong"], later: ["scribble", "swish", "sparkle", "done"] }, // a lesson in which Kappa hands in his homework
+  call: { now: ["ring", "connect"], later: ["right", "wrong", "hangup", "done"] },
+  speed: { now: ["right", "wrong"], later: ["done"] },
+} as const satisfies Record<string, { now: readonly Kind[]; later: readonly Kind[] }>;
+let waiting: readonly Kind[] = [];
+/** Starts loading a screen's effects (call once it is up). With the sound off nothing is loaded: an effect turned on
+ * later loads when it first plays. */
+export function preloadSounds({ now, later }: { now: readonly Kind[]; later: readonly Kind[] }) {
+  if (typeof window === "undefined" || !soundOn()) return;
+  now.forEach(sample);
+  waiting = later;
 }
 
 /** The tones used before the files, kept for when a file cannot play. */
@@ -106,6 +110,8 @@ export function play(kind: Kind): () => void {
   try {
     const a = sample(kind).cloneNode(true) as HTMLAudioElement; // (a copy, so quick taps can overlap)
     a.play().catch(() => synth(kind));
+    waiting.forEach(sample);
+    waiting = [];
     return () => a.pause();
   } catch {
     // Sound is a nicety; never let it break the lesson.

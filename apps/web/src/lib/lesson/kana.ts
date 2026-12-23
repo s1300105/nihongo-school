@@ -161,7 +161,7 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
  *  2. if the best candidate is one of the wrong answers (or its reading), it is wrong;
  *  3. a candidate that is a wrong answer, or closer to one than to every answer, is set aside, and so is one with a
  *     number no answer has (三枚 for 二枚); the rest are judged by saidRight, against the answers they leave no part
- *     out of (はい、あります。 for はい、二枚あります。), and whose numbers and greetings they have (holds): はい、切符はあります。
+ *     out of (はい、あります。 for はい、二枚あります。), and whose numbers (each with its own thing: りんごを六つ、みかんを八つ) and greetings they have (holds): はい、切符はあります。
  *     is as long as the answer and says no number.
  * Numbers heard as digits are read both ways (withNumbersRead), and each step also compares the line and what was
  * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
@@ -185,15 +185,17 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   if (said[0]?.some((h) => off.includes(h)) || (saidD.length > 0 && offD.includes(saidD[0]))) return false;
   const counts = new Set(answers.flatMap(countsIn));
   const counters = Object.keys(COUNTER_READ).filter((c) => answers.some((a) => new RegExp(`\\d${c}`).test(numbersAsDigits(a))));
-  const readable = new Map(counters.map((c) => [c, new Set(answers.flatMap((a) => countsRead(asDigits(a), c)).flat())]));
+  const readable = new Map(counters.map((c) => [c, new Set(answers.flatMap((a) => countsRead(asDigits(a), c)).flatMap((n) => n.numbers))]));
   const miscounts = (h: string) =>
     (counts.size > 0 && countsIn(h).some((n) => !counts.has(n))) ||
-    counters.some((c) => countsRead(asDigits(h), c).some((ns) => !ns.some((n) => readable.get(c)!.has(n))));
+    counters.some((c) => countsRead(asDigits(h), c).some((said) => !said.numbers.some((n) => readable.get(c)!.has(n))));
+  const phones = new Set(answers.map(phoneOf).filter((n) => n));
+  const phone = phones.size === 1 && answers.every((a) => phoneOf(a) || !/[一-鿿\d]/.test(a)) ? [...phones][0] : "";
   const greetings = GREETINGS.filter((g) => right.every((a) => a.includes(g)));
   const holds = (h: string, a: string) =>
-    counters.every((c) => countsRead(asDigits(a), c).every((ns) => saysCount(asDigits(h), c, ns))) && greetings.every((g) => greets(bySound(h), g));
+    counters.every((c) => countsRead(asDigits(a), c).every((n) => saysCount(asDigits(h), c, n.numbers)) && countsMatch(asDigits(h), asDigits(a), c)) && greetings.every((g) => greets(bySound(h), g));
   return heard.some((h, i) => {
-    if (isOff(i) || miscounts(h)) return false;
+    if (isOff(i) || miscounts(h) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
     const whole = answers.filter((a) => holds(h, a));
     return said[i].some((x) => saidRight([x], whole.filter((a) => !leavesOut(x, a))));
   });
@@ -222,34 +224,81 @@ const NUMERAL: [RegExp, string][] = [
 ];
 /** The number that `s` says as a whole, in digits, kanji or kana (さんびゃく), or NaN. */
 const numberSaid = (s: string) => (/^\d+$/.test(s) ? Number(s) : s ? kanjiNumber(NUMERAL.reduce((t, [re, k]) => t.replace(re, k), s)) : NaN);
-/** The number said right before `at`; more than one when its first sound may belong to the word before (ごごじゅうじ is
- * 10 o'clock, and could be 50; いえにさんまい is 3). */
-function numbersBefore(s: string, at: number): number[] {
+/** A count in a line by sound: where it is, and its number; more than one when its first sound may belong to the word
+ * before (ごごじゅうじ is 10 o'clock, and could be 50; いえにさんまい is 3). */
+type Counted = { from: number; to: number; numbers: number[] };
+/** The number said right before `at`, up to `to`. */
+function numberBefore(s: string, at: number, to: number): Counted | null {
   for (let from = Math.max(0, at - 14); from < at; from++) {
     const n = numberSaid(s.slice(from, at));
     if (Number.isNaN(n)) continue;
     const rest = /[ごにしくよ]/.test(s[from]) ? numberSaid(s.slice(from + 1, at)) : NaN;
-    return Number.isNaN(rest) ? [n] : [n, rest];
+    return { from, to, numbers: Number.isNaN(rest) ? [n] : [n, rest] };
   }
-  return [];
+  return null;
 }
-/** Each count of `counter` in a line by sound, its number as it may be read: 3枚, 三まい and さんまい are all 3. */
-function countsRead(s: string, counter: string): number[][] {
-  const found: number[][] = [];
+/** Each count of `counter` in a line by sound, in order: 3枚, 三まい and さんまい are all 3. */
+function countsRead(s: string, counter: string): Counted[] {
+  const found: Counted[] = [];
+  const each = (word: string, use: (at: number) => void) => {
+    for (let at = s.indexOf(word); at >= 0; at = s.indexOf(word, at + 1)) use(at);
+  };
   for (const c of [counter, ...COUNTER_READ[counter]])
-    for (let at = s.indexOf(c); at >= 0; at = s.indexOf(c, at + 1)) {
-      const numbers = NOT_COUNTER.test(s.slice(at)) ? [] : numbersBefore(s, at);
-      if (numbers.length) found.push(numbers);
-    }
-  for (const [word, n] of COUNT_WORDS[counter] ?? []) if (s.includes(word)) found.push([n]);
-  return found;
+    each(c, (at) => {
+      const n = NOT_COUNTER.test(s.slice(at)) ? null : numberBefore(s, at, at + c.length);
+      if (n) found.push(n);
+    });
+  for (const [word, n] of COUNT_WORDS[counter] ?? []) each(word, (at) => found.push({ from: at, to: at + word.length, numbers: [n] }));
+  return found.sort((a, b) => a.from - b.from);
+}
+/** Whether each thing heard counted has the number that the answer gives it, in any order (りんごを六つ、みかんを八つ). */
+function countsMatch(heard: string, answer: string, counter: string): boolean {
+  const [said, right] = [heard, answer].map((s) => {
+    const all = countsRead(s, counter);
+    return all.map((c, k) => ({ numbers: c.numbers, thing: s.slice(Math.max(k ? all[k - 1].to : 0, c.from - 8), c.from) }));
+  });
+  if (right.length < 2 || said.length < 2) return true;
+  return said.every((h, k) => {
+    const close = right.map((r) => closeness(h.thing, r.thing));
+    const best = Math.max(...close);
+    const same = right[best > 0 ? close.indexOf(best) : Math.min(k, right.length - 1)];
+    return h.numbers.some((n) => same.numbers.includes(n));
+  });
 }
 /** Whether one of the numbers is said: counted so, with the counter misheard (9あ), or a sound of it mistaken (きゅさい). */
 function saysCount(s: string, counter: string, numbers: number[]): boolean {
-  if (countsRead(s, counter).some((ns) => ns.some((n) => numbers.includes(n)))) return true;
+  if (countsRead(s, counter).some((said) => said.numbers.some((n) => numbers.includes(n)))) return true;
   if ((s.match(/\d+|[一二三四五六七八九十百千万]+/g) ?? []).some((d) => numbers.includes(numberSaid(d)))) return true;
   const words = (COUNT_WORDS[counter] ?? []).filter(([, n]) => numbers.includes(n)).map(([w]) => w);
   return [...words, ...numbers.flatMap((n) => COUNTER_READ[counter].map((c) => numberReading(n) + c))].some((w) => heardIn(s, w));
+}
+
+/** じゃないです after a number: not that one. */
+const DENIED = /^(?:じゃ|では|じゃあ)(?:な|あり)/;
+/** Whether a line denies the number the answers say it is, or says it is the one they deny (九歳じゃないです。十歳です。). */
+function denies(heard: string, answers: string[], counter: string): boolean {
+  const split = (s: string) => countsRead(s, counter).map((c) => ({ numbers: c.numbers, not: DENIED.test(s.slice(c.to)) }));
+  const right = answers.flatMap(split);
+  if (!right.some((r) => r.not)) return false;
+  return split(heard).some((h) => !right.some((r) => r.not === h.not && r.numbers.some((n) => h.numbers.includes(n))));
+}
+
+const ONE_DIGIT = "[\\d〇零一二三四五六七八九]|ゼロ|ぜろ";
+const DIGIT_SAID = /ぜろ|れい|いち|さん|よん|ろく|なな|しち|はち|きゅう|[\d〇零一二三四五六七八九にごよしく]/g;
+const DIGIT_OF: Record<string, string> = { ぜろ: "0", れい: "0", いち: "1", に: "2", さん: "3", よん: "4", よ: "4", し: "4", ご: "5", ろく: "6", なな: "7", しち: "7", はち: "8", きゅう: "9", く: "9" };
+/** A number read digit by digit in a line (七、ゼロ、四 is 704), or "". */
+const phoneOf = (s: string) => {
+  const run = new RegExp(`(?:${ONE_DIGIT})(?:[\\s、,・-]+(?:${ONE_DIGIT})){2,}`).exec(s)?.[0] ?? "";
+  return digitsIn(bySound(run)).join("");
+};
+const digitsIn = (s: string) => (s.match(DIGIT_SAID) ?? []).map((d) => DIGIT_OF[d] ?? (/\d/.test(d) ? d : String(KANJI_DIGIT[d])));
+/** Whether the digits heard are the number's, in its order; one of them may have been lost. */
+function saysPhone(heard: string, phone: string): boolean {
+  const said = digitsIn(heard);
+  if (said.join("").includes(phone)) return true;
+  let at = 0;
+  for (const d of phone) if (said[at] === d) at++;
+  return said.length === phone.length - 1 && at === said.length;
 }
 
 /** Greetings that a line may ask for: missed when every answer has them. */

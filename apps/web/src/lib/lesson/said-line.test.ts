@@ -98,6 +98,36 @@ describe("numbers recognized as digits (docs/依頼/app/2026-12-21_reviewからa
     expect(say("りんごを８つ、みかんを６つおねがいします。")).toBe(false);
   });
 
+  it("keeps each number with its own thing, in either order (review of #689)", () => {
+    const say = line(
+      ["りんごを六つ、みかんを八つおねがいします。", "りんごを六つ、みかんを八つください。", "りんごをむっつみかんをやっつおねがいします", "りんごをむっつみかんをやっつください"],
+      ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。"],
+    );
+    for (const h of ["りんごを八つ、みかんを六つください。", "りんごを8つ、みかんを6つください。", "りんごをやっつみかんをむっつください", "りんごをむっつみかんをむっつください", "みかんを六つ、りんごを八つください。"])
+      expect(say(h), h).toBe(false);
+    for (const h of ["りんごを六つ、みかんを八つください。", "りんごをむっつみかんをやっつください", "リンゴ6つミカン8つください", "みかんを八つ、りんごを六つください。", "みかんをやっつりんごをむっつください"]) expect(say(h), h).toBe(true);
+  });
+
+  it("keeps a number read digit by digit in its order (n5 1-6, 5-3)", () => {
+    const five = line(["五、九、二ですか。", "ごきゅうにですか"], ["五、九、八ですか。", "二、九、五ですか。"]);
+    for (const h of ["五、二、九ですか。", "529ですか", "５ ２ ９ですか", "ごにきゅうですか", "九、五、二ですか。", "五、九、五ですか。"]) expect(five(h), h).toBe(false);
+    for (const h of ["五、九、二ですか。", "592ですか", "５ ９ ２ですか", "ごきゅうにです", "五九二ですか", "ごきゅにですか"]) expect(five(h), h).toBe(true);
+    const zero = line(["七、ゼロ、四ですか。", "ななゼロよんですか"], ["七、ゼロ、一ですか。", "四、ゼロ、七ですか。"]);
+    for (const h of ["七、四、ゼロですか。", "740ですか", "ななよんゼロですか", "074ですか"]) expect(zero(h), h).toBe(false);
+    for (const h of ["704ですか", "7 0 4ですか", "ななぜろよんですか", "七ゼロ四です"]) expect(zero(h), h).toBe(true);
+    const zeroFirst = line(["ゼロ、七、四ですか。"], []);
+    expect(zeroFirst("074ですか")).toBe(true);
+    expect(zeroFirst("740ですか")).toBe(false);
+  });
+
+  it("does not pass the age denied in place of the age said (n5 1-9)", () => {
+    const answers = ["いいえ、九歳です。", "いいえ、たぬきさんは九歳です。", "九歳です。", "いいえ、十歳じゃないです。九歳です。", "いいえきゅうさいです", "きゅうさいです", "いいえじゅっさいじゃないですきゅうさいです"];
+    const say = line(answers, ["はい、十歳です。", "いいえ、八歳です。"]);
+    for (const h of ["いいえ、九歳じゃないです。十歳です。", "いいえ9歳じゃないです10歳です", "いいえきゅうさいじゃないですじゅっさいです", "いいえ、十歳です。", "いいえ、九歳じゃないです。"]) expect(say(h), h).toBe(false);
+    for (const h of ["九歳です。", "きゅうさいです", "いいえ10歳じゃないです9歳です", "いいえじゅっさいじゃないですきゅうさいです", "いいえ、十歳じゃありません。九歳です。"]) expect(say(h), h).toBe(true);
+    expect(saidLine(["いいえ、旧際です", "いいえ、九歳です。"], answers, [])).toBe(true);
+  });
+
   it("does not pass a wrong count or price (n4 1-4)", () => {
     const say = line(["荷物は一つです。二百円ですね。", "一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]);
     expect(say("荷物は1つです。200円ですね。")).toBe(true);

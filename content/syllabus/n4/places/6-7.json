@@ -41,7 +41,7 @@
     ["一度しか練習しませんでした。", "I only practiced once."],
     ["お金が百円しかありません。", "I only have 100 yen."],
     ["試合まで一時間しかありません。", "There's only an hour until the contest."],
-    ["かっぱさんは昼ご飯に魚しか食べませんでした。", "Kappa had only fish for lunch."],
+    ["かっぱさんは昼ご飯に魚しか食べませんでした。", "Kappa had only fish for lunch.", ["昼ご飯にかっぱさんは魚しか食べませんでした。"]],
     ["この町には城が一つしかありません。", "This town has only one castle."],
     ["川の水はほとんど動きません。", "The river water hardly moves."],
     ["全然知りませんでした。", "I didn't know at all."],

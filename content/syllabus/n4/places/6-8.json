@@ -24,7 +24,7 @@
     ["ぜひ食べてみてください。", "You really must try it."],
     ["ぜひ、また会いましょう。", "Let's definitely meet again."],
     ["鬼さんが私をお祝いに招待してくれました。", "Oni invited me to the celebration."],
-    ["友達を家に招待しました。", "I invited a friend to my house."],
+    ["校長先生をお祝いに招待しました。", "We invited the principal to the celebration."],
     ["招待の手紙をもらいました。", "I got an invitation letter."],
     ["勝ったお祝いをします。", "We'll celebrate the win."],
     ["お祝いにお菓子をもらいました。", "I got sweets as a congratulations gift."],
@@ -48,7 +48,7 @@
     ["もちろん、よく噛んで食べます。", "Of course I chew well when I eat."],
     ["もちろん、負けたら悲しいです。", "Of course it's sad if you lose."],
     ["食料品と下着を買いました。", "I bought groceries and underwear."],
-    ["食料品はほとんど買いました。", "I've bought most of the groceries."],
+    ["食料品のレジには、ほとんど人がいません。", "There's hardly anyone at the grocery register."],
     ["もちろん、ちっとも怖くないです。", "Of course I'm not scared at all."]
   ],
   "dialogue": [

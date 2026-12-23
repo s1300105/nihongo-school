@@ -18,7 +18,7 @@
   "sentences": [
     ["かっぱさんは力が強いです。", "Kappa is strong."],
     ["みんなの力が必要です。", "We need everyone's strength."],
-    ["みんなで力を出しましょう。", "Let's all put our strength in.", ["力をみんなで出しましょう。"]],
+    ["みんなで力を出しましょう。", "Let's all work together.", ["力をみんなで出しましょう。"]],
     ["石を投げました。", "I threw a stone."],
     ["石を海に投げました。", "I threw a stone into the sea.", ["海に石を投げました。"]],
     ["かっぱさんはごみを箱に投げました。", "Kappa threw the trash into the box.", ["かっぱさんは箱にごみを投げました。"]],
@@ -43,7 +43,7 @@
     ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back."],
     ["急げば、間に合います。", "If we hurry, we'll make it."],
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
-    ["みんなで力を出せば、早く終わります。", "If we all put our strength in, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
+    ["みんなで力を出せば、早く終わります。", "If we all work together, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
     ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
     ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."],
     ["川に石を投げました。", "I threw a stone into the river.", ["石を川に投げました。"]],
@@ -60,10 +60,10 @@
   "dialogue": [
     ["amabie", "風が強くなったね。ここの物を片付けよう。", "The wind has picked up. Let's tidy away the things here."],
     ["kappa", "私は力が強いから、重い物を運ぶよ。", "I'm strong, so I'll carry the heavy things."],
-    ["you", "外の物を中に運んでおきましょう。", "Let's move the things outside indoors."],
+    ["you", "外の物を中に運んでおきましょう。", "Let's bring everything in from outside."],
     ["amabie", "でも、時間が足りないかもしれない。", "But we might not have enough time."],
     ["you", "みんなで急げば、間に合いますよ。", "If we all hurry, we'll make it."],
-    ["amabie", "そうだね。みんなで力を出せば、大丈夫だね！", "That's right. If we all put our strength in, it'll be all right!"]
+    ["amabie", "そうだね。みんなで力を出せば、大丈夫だね！", "That's right. If we all work together, it'll be all right!"]
   ],
   "questions": [
     ["What will Kappa do?", "Carry the heavy things", "Throw stones", "Stand up posts"],
@@ -90,7 +90,7 @@
     ]},
     {"title": "Amabie's worry", "lines": [
       ["アマビエさんは、時間が足りないかもしれないと思いました。", "Amabie thought there might not be enough time."],
-      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all put our strength in, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
+      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all work together, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
       ["アマビエさんはうれしそうでした。", "Amabie looked happy."]
     ]}
   ],

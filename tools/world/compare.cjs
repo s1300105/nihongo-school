@@ -116,7 +116,7 @@ const { chromium } = require("playwright-core"),
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
- if(${inspect})window.mask=visibility(renderer,scene,camera,kappa);}
+ if(${inspect})window.mask=visibility(renderer,scene,camera,kappa,true);}
  if(${walk}&&window.tick===46)window.walk=walkProbe({
  region,road,length,speed:ARRIVE_SPEED,
  start(from,to){u=from;target=to;speed=ARRIVE_SPEED;focus.copy(road.getPointAt(u));camera.position.copy(focus).add(new THREE.Vector3(0,19*distance,24*distance))},
@@ -304,6 +304,11 @@ const { chromium } = require("playwright-core"),
           if (shot.length < 50000) throw Error("Empty frame " + t);
           fs.writeFileSync(path.join(out, phase, t + q + ".png"), shot);
           if (inspect) {
+            const mask = await page.evaluate(() => window.edgeMask);
+            fs.writeFileSync(
+              path.join(out, phase, t + q + "-mask.png"),
+              Buffer.from(mask.split(",")[1], "base64"),
+            );
             await page.evaluate(async () => {
               const el = document.querySelector("[data-tiles]");
               const image = new Image();

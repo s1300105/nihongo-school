@@ -96,7 +96,7 @@ export default async function Profile() {
               name="xp"
               value={o.xp}
               aria-pressed={o.xp === g.daily_goal}
-              className={`rounded-2xl border-2 px-3 py-3 text-center transition ${o.xp === g.daily_goal ? "border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#7dc6ee]" : "border-stone-200 shadow-[0_3px_0_#e7e5e4] hover:bg-stone-50"}`}
+              className={`rounded-2xl border-2 px-3 py-3 text-center transition ${o.xp === g.daily_goal ? "border-sky bg-sky-50 text-sky-700 shadow-[0_3px_0_#9fb1c9]" : "border-stone-200 shadow-[0_3px_0_#e2d5b8] hover:bg-stone-50"}`}
             >
               <span className="block font-black">{o.label}</span>
               <span className="block text-sm font-bold opacity-70">{o.xp} XP a day</span>

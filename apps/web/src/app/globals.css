@@ -76,13 +76,12 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
 [tabindex="-1"]:focus-visible { outline: none; }
 
 /*
- * Kappa's notebook (河童の帳面): the look of every lesson (components/play/player.tsx). The page is washi paper,
- * the answers are wooden tags (木札), a right answer gets the vermilion stamp (朱の判子), a wrong one an indigo
- * note. Inside `.notebook` the usual colours are swapped for the notebook's, so the exercises keep their classes:
- * white is paper, stone is ink and paper shades, sky is the notebook's green cover, emerald (right) is vermilion,
- * rose (wrong) is indigo, violet (new word) is wood. docs/世界観.md 5 節「画面」.
+ * Washi paper (和紙): every student page, the lessons included. The usual colours are swapped for paper, ink and the
+ * dyes of the towns, so the pages keep their classes: white is a sheet of paper, stone is ink and paper shades. On the
+ * pages (`.washi`) emerald is the notebook's green cover and sky is indigo. The admin pages keep the plain colours.
+ * docs/世界観.md 5 節「画面」.
  */
-.notebook {
+.washi, .notebook {
   --color-white: #fffaf0;
   --color-stone-50: #f7f0e1;
   --color-stone-100: #efe5d0;
@@ -94,6 +93,57 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
   --color-stone-700: #46392a;
   --color-stone-800: #2f271d;
   --color-stone-900: #22201b;
+  color: var(--color-stone-900);
+  background-color: #f4ecdb;
+  /* paper fibres */
+  background-image: radial-gradient(rgb(150 120 70 / 0.07) 1px, transparent 1.5px), radial-gradient(rgb(150 120 70 / 0.05) 1px, transparent 1.5px);
+  background-size: 7px 9px, 11px 5px;
+  background-position: 0 0, 3px 4px;
+}
+.washi {
+  --color-kappa: #3f5a3a;
+  --color-kappa-strong: #2f4a2b;
+  --color-kappa-soft: #e6eddc;
+  --color-emerald-50: #eaf0e2;
+  --color-emerald-100: #dde7d2;
+  --color-emerald-200: #c7d7b8;
+  --color-emerald-300: #a9bf98;
+  --color-emerald-400: #6f8f5e;
+  --color-emerald-500: #557a48;
+  --color-emerald-600: #4a6a3f;
+  --color-emerald-700: #3f5a3a;
+  --color-emerald-800: #2f4a2b;
+  --color-emerald-900: #263c23;
+  --color-sky: #34507a;
+  --color-sky-50: #e9eef5;
+  --color-sky-100: #d8e1ee;
+  --color-sky-200: #bccade;
+  --color-sky-300: #9fb1c9;
+  --color-sky-400: #5e7aa0;
+  --color-sky-500: #3f5d86;
+  --color-sky-600: #34507a;
+  --color-sky-700: #2f4a6b;
+  --color-sky-800: #263c58;
+  --color-sky-900: #1f3148;
+  --color-amber-50: #f8edd3;
+  --color-amber-100: #f2dfb6;
+  --color-amber-200: #e6c88a;
+  --color-amber-600: #96600f;
+  --color-amber-700: #80510c;
+  --color-xp: #b9780f;
+  --color-flame: #c8402a;
+}
+/* (what shows past the page's ends when it is pulled) */
+body:has(.washi) { background-color: #f4ecdb; }
+
+/*
+ * Kappa's notebook (河童の帳面): the look of every lesson (components/play/player.tsx). The page is the same washi paper,
+ * the answers are wooden tags (木札), a right answer gets the vermilion stamp (朱の判子), a wrong one an indigo
+ * note. Inside `.notebook` the usual colours are swapped for the notebook's, so the exercises keep their classes:
+ * white is paper, stone is ink and paper shades, sky is the notebook's green cover, emerald (right) is vermilion,
+ * rose (wrong) is indigo, violet (new word) is wood. docs/世界観.md 5 節「画面」.
+ */
+.notebook {
   --color-sky-50: #eaf0e2;
   --color-sky-100: #dde7d2;
   --color-sky-200: #c7d7b8;
@@ -129,12 +179,6 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
   --color-violet-900: #4a3518;
   --color-kappa: #3f5a3a;
   --color-sky: #3f5a3a;
-  color: var(--color-stone-900);
-  background-color: #f4ecdb;
-  /* paper fibres */
-  background-image: radial-gradient(rgb(150 120 70 / 0.07) 1px, transparent 1.5px), radial-gradient(rgb(150 120 70 / 0.05) 1px, transparent 1.5px);
-  background-size: 7px 9px, 11px 5px;
-  background-position: 0 0, 3px 4px;
 }
 /* Japanese is written by hand in the notebook: a textbook hand (Klee One), as learners are taught to write it. */
 .notebook .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-weight: 600; }

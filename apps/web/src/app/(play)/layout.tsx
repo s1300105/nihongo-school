@@ -6,7 +6,7 @@ import { requireSession } from "@/lib/auth";
 export default async function PlayLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
   return (
-    <div className="game min-h-dvh bg-white">
+    <div className="game washi min-h-dvh">
       {children}
       <Suspense><DevSwitchSlot userId={s.userId} /></Suspense>
     </div>

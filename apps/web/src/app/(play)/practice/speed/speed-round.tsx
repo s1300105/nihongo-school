@@ -149,7 +149,7 @@ export function SpeedRound({
 
   if (phase === "ready") {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 flat:gap-3 bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9] px-6 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 flat:gap-3 px-6 text-center">
         <Mascot action="fun" size={170} className="flat:[zoom:0.55]" />
         <div>
           <p className="text-xs font-extrabold tracking-[0.14em] text-amber-600 uppercase">Speed review</p>
@@ -184,7 +184,7 @@ export function SpeedRound({
           : "bg-white opacity-50 ring-1 ring-stone-900/[0.05]";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-gradient-to-b from-[#fff7e6] via-[#fafaf9] to-[#fafaf9]">
+    <div className="flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-6 low:pt-3">
         <Link href="/practice" aria-label="Quit" className="flex size-10 items-center justify-center rounded-full bg-white text-stone-400 shadow-sm ring-1 ring-stone-900/[0.06] hover:text-stone-700">
           <X className="size-5" strokeWidth={2.8} aria-hidden />

@@ -187,7 +187,7 @@ export function RewardScreens({
           </>
         ) : screen === "goal" ? (
           <>
-            <Ring value={1} max={1} size={150} stroke={14}>
+            <Ring value={1} max={1} size={150}>
               <Zap className="size-16 text-xp" fill="currentColor" aria-hidden />
             </Ring>
             <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">Daily goal done!</h1>
@@ -213,7 +213,7 @@ export function RewardScreens({
         )}
       </div>
       {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#fff] from-80% to-transparent px-4 pt-5 [.notebook_&]:from-[#f4ecdb] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <span id="reward-gist" hidden>{gist}</span>
         {next}
       </div>

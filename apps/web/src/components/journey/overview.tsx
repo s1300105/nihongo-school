@@ -4,6 +4,7 @@ import { Check, Flower2, Leaf, Lock, MountainSnow, Snowflake, Waves, X, type Luc
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
+import { BrushRing } from "./brush-ring";
 import { useModal } from "@/components/modal";
 import { CHARACTERS } from "@/lib/mascot";
 import { BUILT_RANKS, GATES, isBuiltRank, REGIONS, regionStates, SUMMIT, TOWNS, type BuiltRank, type JourneyRegion, type JourneyTown, type RegionState } from "@/lib/journey";
@@ -24,6 +25,7 @@ export function RegionOverview({
   openAll = false,
   linkBase = "/home?town=",
   passed = [],
+  progress = 0,
   startOn = "region",
   onClose,
 }: {
@@ -31,6 +33,8 @@ export function RegionOverview({
   startOn?: "region" | "journey";
   /** the ranks whose gate the student has passed */
   passed?: readonly string[];
+  /** how much of the town you are in is done (0 to 1): how far the brush has gone round its mark */
+  progress?: number;
   /** the number of the town you are in */
   current: number;
   /** whether its way out is open (all its places done), so the next town can be visited */
@@ -92,7 +96,7 @@ export function RegionOverview({
         aria-modal
         tabIndex={-1}
         aria-label={view === "journey" ? "The journey" : `${shown.toUpperCase()} map`}
-        className="relative w-full max-w-4xl overflow-hidden outline-none rounded-3xl border-4 border-white bg-[#f3efe0] shadow-2xl"
+        className="relative w-full max-w-4xl overflow-hidden outline-none rounded-3xl border-4 border-white bg-[#f4ecdb] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-4">
@@ -122,7 +126,7 @@ export function RegionOverview({
         </div>
         <div ref={scroller} className="overflow-x-auto">
         {view === "journey" ? (
-          <JourneyDrawing states={states} canOpen={(r) => openRanks.includes(r) || (openAll && isBuiltRank(r))} onRegion={openRegion} />
+          <JourneyDrawing states={states} progress={((rank === walking ? current : (walkingAt ?? 1)) - 1 + (rank === walking ? progress : 0)) / TOWNS[walking].length} canOpen={(r) => openRanks.includes(r) || (openAll && isBuiltRank(r))} onRegion={openRegion} />
         ) : (
         <div className="relative min-w-[760px]">
         <svg viewBox="0 0 1000 560" className="block w-full" role="img" aria-label={`The towns of ${shown.toUpperCase()} along the road`}>
@@ -149,23 +153,10 @@ export function RegionOverview({
             const can = (state === "done" || state === "current" || state === "open") && t.map;
             const body = (
               <>
-                <span
-                  className={`relative flex size-14 items-center justify-center rounded-full border-4 bg-white shadow-md ${
-                    state === "current" ? "border-xp ring-4 ring-xp/40" : state === "done" ? "border-kappa" : state === "open" ? "border-[#e85d8a]" : "border-stone-300"
-                  }`}
-                >
+                <Mark state={state} ratio={state === "current" ? progress : 0}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- a small still of the town's host */}
-                  <img src={CHARACTERS[t.host].still} alt="" className={`h-10 w-12 object-contain ${state === "locked" ? "opacity-50 grayscale" : ""}`} />
-                  {state === "done" ? (
-                    <span className="absolute -right-1 -bottom-1 rounded-full bg-kappa p-0.5 text-white">
-                      <Check className="size-3.5" strokeWidth={4} />
-                    </span>
-                  ) : state === "locked" ? (
-                    <span className="absolute -right-1 -bottom-1 rounded-full bg-stone-400 p-0.5 text-white">
-                      <Lock className="size-3" strokeWidth={3.5} />
-                    </span>
-                  ) : null}
-                </span>
+                  <img src={CHARACTERS[t.host].still} alt="" className={`h-9 w-11 object-contain ${state === "locked" ? "opacity-50 grayscale" : ""}`} />
+                </Mark>
                 <span className={`mt-1 rounded-xl px-2 py-0.5 text-center text-xs font-black whitespace-nowrap shadow-sm sm:text-sm ${state === "locked" ? "bg-white/70 text-stone-400" : "bg-white text-stone-800"}`}>
                   {t.number}. {t.name}
                 </span>
@@ -219,12 +210,42 @@ export function RegionOverview({
   );
 }
 
-const SEASON: Record<JourneyRegion["rank"], { icon: LucideIcon; ring: string; fill: string }> = {
-  n5: { icon: Flower2, ring: "border-[#e85d8a]", fill: "text-[#e85d8a]" },
-  n4: { icon: Waves, ring: "border-[#2f8fc4]", fill: "text-[#2f8fc4]" },
-  n3: { icon: Leaf, ring: "border-[#d9722b]", fill: "text-[#d9722b]" },
-  n2: { icon: Snowflake, ring: "border-[#7aa7c7]", fill: "text-[#5b8db3]" },
-  n1: { icon: MountainSnow, ring: "border-[#d9381e]", fill: "text-[#d9381e]" },
+/**
+ * A town or a region on the drawing, as the squares of the 3D map are (筆の丸): a round piece of washi with the brush's
+ * stroke round it. All the way round and green when done, vermilion and larger where you are, a thin line before that.
+ */
+function Mark({ state, ratio, color = "#c8452f", children }: { state: "done" | "current" | "open" | "locked"; ratio: number; color?: string; children: React.ReactNode }) {
+  const line = state === "locked" ? "#cbb994" : state === "open" ? "#eeb3a4" : "#e6dac0";
+  return (
+    <span className={`relative flex items-center justify-center rounded-full bg-[#fffaf0] shadow-md ${state === "current" ? "size-[4.5rem]" : "size-16"}`}>
+      <svg viewBox="0 0 48 48" className="absolute inset-0 size-full" aria-hidden>
+        {state === "done" ? null : <circle cx="24" cy="24" r="17.8" transform="translate(-3.6 -3.6) scale(1.15)" fill="none" stroke={line} strokeWidth={state === "locked" ? 1.6 : 2.4} />}
+        {state === "done" || state === "current" ? (
+          <g transform="translate(-3.6 -3.6) scale(1.15)">
+            <BrushRing ratio={state === "done" ? 1 : ratio} color={state === "done" ? "#3f5a3a" : color} />
+          </g>
+        ) : null}
+      </svg>
+      <span className="relative">{children}</span>
+      {state === "done" ? (
+        <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-[#3f5a3a] p-0.5 text-[#fffaf0]">
+          <Check className="size-3.5" strokeWidth={4} aria-hidden />
+        </span>
+      ) : state === "locked" ? (
+        <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-stone-400 p-0.5 text-white">
+          <Lock className="size-3" strokeWidth={3.5} aria-hidden />
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+const SEASON: Record<JourneyRegion["rank"], { icon: LucideIcon; ink: string }> = {
+  n5: { icon: Flower2, ink: "#e85d8a" },
+  n4: { icon: Waves, ink: "#2f8fc4" },
+  n3: { icon: Leaf, ink: "#d9722b" },
+  n2: { icon: Snowflake, ink: "#5b8db3" },
+  n1: { icon: MountainSnow, ink: "#d9381e" },
 };
 
 /**
@@ -232,7 +253,7 @@ const SEASON: Record<JourneyRegion["rank"], { icon: LucideIcon; ring: string; fi
  * and the snow country, up the tengu's mountain to the gate home on its top. Each region is done (its gate passed),
  * the one you are in, or still ahead. Tapping a region whose towns are open shows them.
  */
-function JourneyDrawing({ states, canOpen, onRegion }: { states: RegionState[]; canOpen: (rank: string) => boolean; onRegion: (rank: string) => void }) {
+function JourneyDrawing({ states, progress, canOpen, onRegion }: { states: RegionState[]; /** how much of the region you are in is behind you (0 to 1) */ progress: number; canOpen: (rank: string) => boolean; onRegion: (rank: string) => void }) {
   const points: [number, number][] = [...REGIONS.map((r) => r.at), SUMMIT.at];
   const here = Math.max(0, states.indexOf("current"));
   return (
@@ -289,26 +310,13 @@ function JourneyDrawing({ states, canOpen, onRegion }: { states: RegionState[]; 
       <ul className="pointer-events-none absolute inset-0">
         {REGIONS.map((r, i) => {
           const state = states[i];
-          const { icon: Icon, ring, fill } = SEASON[r.rank];
+          const { icon: Icon, ink } = SEASON[r.rank];
           const built = canOpen(r.rank);
           const body = (
             <>
-              <span
-                className={`relative flex size-14 items-center justify-center rounded-full border-4 bg-white shadow-md ${
-                  state === "current" ? `${ring} ring-4 ring-xp/40` : state === "done" ? "border-kappa" : "border-stone-300"
-                }`}
-              >
-                <Icon className={`size-7 ${state === "locked" ? "text-stone-400" : fill}`} strokeWidth={2.5} aria-hidden />
-                {state === "done" ? (
-                  <span className="absolute -right-1 -bottom-1 rounded-full bg-kappa p-0.5 text-white">
-                    <Check className="size-3.5" strokeWidth={4} />
-                  </span>
-                ) : state === "locked" ? (
-                  <span className="absolute -right-1 -bottom-1 rounded-full bg-stone-400 p-0.5 text-white">
-                    <Lock className="size-3" strokeWidth={3.5} />
-                  </span>
-                ) : null}
-              </span>
+              <Mark state={state} ratio={state === "current" ? progress : 0} color={state === "current" ? ink : undefined}>
+                <Icon className={`size-6 ${state === "locked" ? "text-stone-400" : ""}`} style={state === "locked" ? undefined : { color: ink }} strokeWidth={2.5} aria-hidden />
+              </Mark>
               <span className={`mt-1 rounded-xl px-2 py-0.5 text-center text-xs font-black whitespace-nowrap shadow-sm sm:text-sm ${state === "locked" ? "bg-white/70 text-stone-400" : "bg-white text-stone-800"}`}>
                 {r.rank.toUpperCase()} · {r.name}
               </span>

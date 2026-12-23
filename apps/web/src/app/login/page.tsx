@@ -40,7 +40,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="relative text-xs text-white/70">© Nihongo School</p>
       </section>
 
-      <section className="flex items-center justify-center px-6 py-16">
+      <section className="washi flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
           <Link href="/" className="mb-10 flex items-center gap-2.5 lg:hidden">
             <span className="jp flex size-9 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">日</span>

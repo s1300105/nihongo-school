@@ -422,7 +422,7 @@ export function JourneyMap({
       <div
         ref={wrap}
         className={`${noMap ? "" : "touch-none"} overflow-hidden select-none ${
-          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-sky-100 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
+          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-stone-200 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
         }`}
         style={journey ? undefined : { background: SKY }}
       >
@@ -644,6 +644,7 @@ export function JourneyMap({
             openRanks={openRanks ?? [rank]}
             current={region.title.number}
             nextOpen={allDone}
+            progress={stops?.length ? stops.filter((x) => x.state === "done").length / stops.length : 0}
             openAll={openAll}
             linkBase={linkBase}
             passed={passed}

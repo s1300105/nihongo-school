@@ -56,7 +56,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
         <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
           {review ? (
             <>
-              <Link href="/practice/review" className={`${btn.green} ${big}`}>
+              <Link href="/practice/review" className={`${btn.white} ${big}`}>
                 <Play className="size-5 fill-current" aria-hidden /> {review.due ? "Start review" : "Practice anyway"}
               </Link>
               <Link href="/practice/speed" className={outline}>
@@ -64,7 +64,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
               </Link>
             </>
           ) : (
-            <Link href="/home" className={`${btn.green} ${big}`}>
+            <Link href="/home" className={`${btn.white} ${big}`}>
               Go to a lesson
             </Link>
           )}
@@ -93,7 +93,7 @@ function CallScene({ calls }: { calls: CallEntry[] }) {
       <div className={`${words} ${look.ink}`}>
         <p className={`${clear} flex items-center gap-2.5 text-lg font-black ${look.eyebrow}`}>
           Phone call
-          {latest && !latest.done ? <span className="rounded-full bg-[#22a565] px-2.5 py-0.5 text-xs tracking-[0.08em] text-white">NEW</span> : null}
+          {latest && !latest.done ? <span className="rounded-full bg-[#c8402a] px-2.5 py-0.5 text-xs tracking-[0.08em] text-white">NEW</span> : null}
         </p>
         <h2 className={`${clear} mt-2 text-4xl leading-none font-black sm:text-5xl`}>{name}</h2>
         <p className={`mt-4 max-w-sm text-[17px] leading-snug font-extrabold ${look.sub}`}>

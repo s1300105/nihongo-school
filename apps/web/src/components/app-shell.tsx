@@ -148,6 +148,8 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const path = usePathname();
+  // The student pages are on washi paper; the admin pages, in the same frame, stay plain (globals.css).
+  const paper = game && !/^\/admin(\/|$)/.test(path);
   // The tab pressed is lit at once, before its page is in; once the path changes, the path decides again.
   const [pressed, setPressed] = useState<{ href: string; from: string } | null>(null);
   if (pressed && pressed.from !== path) setPressed(null);
@@ -163,7 +165,7 @@ export function AppShell({
   );
 
   return (
-    <div className={`min-h-screen lg:pl-64 ${game ? "game" : ""}`}>
+    <div className={`min-h-screen lg:pl-64 ${game ? "game" : ""} ${paper ? "washi" : ""}`}>
       {/* Sidebar (wide screens) */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-stone-200/80 bg-white/80 px-4 py-5 backdrop-blur lg:flex">
         <div className="px-2">

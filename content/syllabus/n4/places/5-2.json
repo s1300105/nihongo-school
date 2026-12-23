@@ -7,7 +7,7 @@
     "腕": ["arm", "腕が強いです。", "My arms are strong."],
     "指": ["finger", "人魚さんの指は長いです。", "Ningyo's fingers are long."],
     "首": ["neck", "首が長いです。", "It has a long neck."],
-    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a child of the island."]
+    "僕": ["I; me (used by boys and men)", "僕は島の子どもです。", "I'm a kid from the island."]
   },
   "grammar": {
     "G111": {
@@ -38,7 +38,7 @@
     ["首が長いです。", "It has a long neck."],
     ["首が痛いです。", "My neck hurts."],
     ["首が疲れました。", "My neck is tired."],
-    ["僕は島の子どもです。", "I'm a child of the island."],
+    ["僕は島の子どもです。", "I'm a kid from the island."],
     ["僕は泳げます。", "I can swim."],
     ["島の子どもは速く泳げます。", "The island children can swim fast."],
     ["僕はあの島まで泳げます。", "I can swim to that island over there."],

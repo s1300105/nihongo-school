@@ -62,7 +62,7 @@
   "questions": [
     ["What time is it?", "Past six", "Before noon", "Midnight"],
     ["What does Baku regret?", "Eating too many dreams", "Coming too late", "Forgetting an umbrella"],
-    ["What does Baku love?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
+    ["What does Baku like?", "Studying dreams", "Swimming in the lake", "Playing the drum"]
   ],
   "homework": [
     ["もっと早く[来るばよかった]です。", "来ればよかった", "来るよかった", "I wish I'd come earlier.", "For regret, use the ば-form + よかった: 来ればよかった."],

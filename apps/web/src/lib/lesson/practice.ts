@@ -2,13 +2,14 @@
  * A lesson of practice alone (docs/教材の構成.md, 3): nothing new, one skill, the place's own words in as many different
  * sentences as its content has, with a few sentences for words of earlier places mixed in. The sentences are picked one
  * by one for the words asked least so far; every practice lesson of the place is picked in turn from the first, so a
- * later one takes the sentences the ones before it did not use. Pure and seeded.
+ * later one takes the sentences the ones before it did not use. Where the place is a set of squares, the first ones take
+ * its short sentences and the last its long ones, asked as wholes. Pure and seeded.
  */
 import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { isGraded, rng, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { pickWaiting } from "./mix";
-import { skillOf, type Skill } from "./order";
+import { aimOfPractice, skillOf, type Aim, type Skill } from "./order";
 import type { PlaceData } from "./place";
 import { practised, readsSentence } from "./readable";
 
@@ -18,6 +19,10 @@ export const MIXED = 4;
 /** Runs of sentences said aloud in the last lesson of practice (each counts as one of the questions). */
 const SAY_RUNS = 3;
 const SAY_EACH = 3;
+/** The sentence each square of a set looks for, from the place's shortest (0) to its longest (1), and how much that
+ * weighs against how often its words were asked (1: as much as one question). */
+const LENGTH: Record<Aim, number> = { learn: 0.2, practice: 0.4, use: 1 };
+const LENGTH_WEIGHT = 4;
 
 export type PracticeInput = {
   place: PlaceData;
@@ -33,17 +38,32 @@ type Ask = { s: BuiltSentence; code: string };
 
 /** The place's sentences for practice lesson `index`: those that bring the words asked least, no sentence twice in a
  * lesson and none again while others with the word are unused. */
-export const pickOwn = (content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, seed: number): Ask[] => ownLessons(content, sentences, index, seed)[index - 1];
+export const pickOwn = (content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, practice: number, seed: number): Ask[] =>
+  ownLessons(content, sentences, index, practice, seed)[index - 1];
+
+/** Where each sentence stands among the others by its length in tiles, 0 the shortest to 1 the longest. */
+function lengthRanks(sentences: readonly BuiltSentence[]): Map<BuiltSentence, number> {
+  const lengths = sentences.map((s) => s.tiles.length);
+  return new Map(
+    sentences.map((s, i) => {
+      const shorter = lengths.filter((n) => n < lengths[i]).length;
+      const same = lengths.filter((n) => n === lengths[i]).length;
+      return [s, (shorter + (same - 1) / 2) / Math.max(1, lengths.length - 1)];
+    }),
+  );
+}
 
 /** The same for every practice lesson up to `index`. */
-function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, seed: number): Ask[][] {
+function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, practice: number, seed: number): Ask[][] {
   const rand = rng(seed * 7919 + content.seq);
   const share = new Map(content.words.map((w) => [w.code, w.tier === "know" ? 0.5 : 1]));
   const asked = new Map<string, number>();
   const used = new Map<string, number>();
+  const long = lengthRanks(sentences);
   const lessons: Ask[][] = [];
   for (let k = 1; k <= index; k++) {
     const lesson: Ask[] = [];
+    const aim = aimOfPractice(k, practice);
     lessons.push(lesson);
     while (lesson.length < OWN) {
       let best: Ask | null = null;
@@ -55,7 +75,7 @@ function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], in
         // (how far behind each word is: how often it was asked, for what it should be)
         const behind = (c: string) => (asked.get(c) ?? 0) / share.get(c)!;
         const code = codes.reduce((a, b) => (behind(b) < behind(a) ? b : a));
-        const score = -behind(code) + 0.4 * (codes.length - 1) - 1.5 * (used.get(s.ja) ?? 0) + rand() * 0.5;
+        const score = -behind(code) + 0.4 * (codes.length - 1) - 1.5 * (used.get(s.ja) ?? 0) + rand() * 0.5 - (aim ? LENGTH_WEIGHT * Math.abs(long.get(s)! - LENGTH[aim]) : 0);
         if (score > top) {
           top = score;
           best = { s, code };
@@ -106,6 +126,7 @@ const word: Way = { whole: false, make: (kit, _s, w) => kit.wordFor(w) };
 const reading: Way = { whole: false, make: (kit, _s, w) => kit.readingOf(w) };
 const express: Way = { whole: true, make: (kit, _s, w) => kit.sentenceFor(w) };
 const hear: Way = { whole: true, make: (kit, _s, w) => kit.hear(w) };
+const heardMeaning: Way = { whole: true, make: (kit, s) => kit.heardMeaning(s) };
 const particle: Way = { whole: true, make: (kit, s) => kit.fillOf(s, "particle") };
 const gap: Way = { whole: true, make: (kit, s) => kit.fillOf(s, "word") };
 const spot: Way = { whole: true, make: (kit, s) => kit.spotOf(s) };
@@ -119,6 +140,11 @@ const WAYS: Record<Skill, Way[]> = {
   fill: [particle, word, spot, gap],
   build: [say, express, say, heard],
   say: [say],
+};
+/** On the square that uses the words, whole sentences only: nothing asks one word alone. */
+const USE_WAYS: Partial<Record<Skill, Way[]>> = {
+  read: [meaning, express, spot, meaning, say],
+  listen: [heardMeaning, heard],
 };
 
 /** How a question looks to the student: its kind, and for a choice what it asks. */
@@ -148,7 +174,7 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
   });
   const skill = skillOf(index, input.practice);
 
-  const lessons = ownLessons(here, mine, index, seed);
+  const lessons = ownLessons(here, mine, index, input.practice, seed);
   const plan = toWrite(lessons, input.practice, (s, c) => {
     const w = words.get(c);
     if (!w || !own.has(c) || w.tier === "know") return false;
@@ -178,7 +204,7 @@ export function buildPracticeLesson(input: PracticeInput): { exercises: Exercise
   // Said aloud: the sentences of the last questions, a few in a row.
   const aloud = skill === "say" && asks.length > SAY_RUNS * SAY_EACH ? asks.splice(-SAY_RUNS * SAY_EACH) : [];
   const runEvery = Math.ceil(asks.length / SAY_RUNS);
-  const ways = WAYS[skill];
+  const ways = (aimOfPractice(index, input.practice) === "use" && USE_WAYS[skill]) || WAYS[skill];
   asks.forEach((ask, i) => {
     const { s } = ask;
     const code = plan.get(ask) ?? ask.code;

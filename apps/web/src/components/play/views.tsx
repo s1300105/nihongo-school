@@ -1049,11 +1049,13 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
   );
 }
 
-/** Hear the scene (no text), answer a question; then read it. */
+/** Hear the scene, or one sentence, with no text, and answer a question; then read it. */
 export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind: "comprehend" }>; checked: boolean; onAnswer: (a: Answer) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [now, setNow] = useState(-1);
   const [heard, setHeard] = useState(false);
+  const alone = x.lines.length === 1;
+  const what = alone ? "Play the sentence" : "Play the conversation";
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.options[x.answer] });
   }, [picked, x, onAnswer]);
@@ -1071,14 +1073,14 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
         <button
           type="button"
           onClick={playAll}
-          aria-label="Play the conversation"
+          aria-label={what}
           className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5"
         >
           <PlayIcon className="ml-1 size-7" fill="currentColor" aria-hidden />
         </button>
         <div className="min-w-0">
-          <p className="font-extrabold text-stone-700">{heard ? (now >= 0 ? `Line ${now + 1} of ${x.lines.length}` : "Play it again if you like") : "Play the conversation"}</p>
-          <p className="text-sm font-semibold text-stone-400">{x.lines.length} lines · no text until you answer</p>
+          <p className="font-extrabold text-stone-700">{heard ? (now >= 0 ? (alone ? "Listen…" : `Line ${now + 1} of ${x.lines.length}`) : "Play it again if you like") : what}</p>
+          <p className="text-sm font-semibold text-stone-400">{alone ? "No text until you answer" : `${x.lines.length} lines · no text until you answer`}</p>
         </div>
       </div>
       <p className="text-xl font-extrabold text-stone-800">{x.question}</p>
@@ -1087,7 +1089,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
         <ul className={`space-y-1.5 rounded-3xl p-4 ${CARD}`}>
           {x.lines.map((l, i) => (
             <li key={i} className="text-sm">
-              <span className="font-extrabold text-stone-400">{l.name}: </span>
+              {alone ? null : <span className="font-extrabold text-stone-400">{l.name}: </span>}
               <Glossed text={l.ja} className="jp text-base" />
               <span className="block text-stone-500">{l.en}</span>
             </li>

@@ -3,7 +3,7 @@ import { buildPlace, practiceUses, type BuiltPlace, type PlaceFile } from "@/lib
 import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { isGraded } from "./build";
 import { pickWaiting, waitingOf } from "./mix";
-import { lessonName, lessonOrder, MAX_PRACTICE, practiceIndex, practiceOf, squaresOf } from "./order";
+import { aimOfPractice, lessonName, lessonOrder, MAX_PRACTICE, practiceIndex, practiceOf, squaresOf } from "./order";
 import { buildPlaceLesson, type PlaceData } from "./place";
 import { buildPracticeLesson, MIXED, OWN, pickOwn, type PracticeInput } from "./practice";
 import { readsSentence } from "./readable";
@@ -56,6 +56,36 @@ describe("the order of a place's lessons", () => {
   });
 });
 
+describe("what each square of a set is for", () => {
+  const tiles = (index: number) => {
+    const own = pickOwn(tea().content, tea().content.sentences, index, 7, 1);
+    return own.reduce((n, a) => n + a.s.tiles.length, 0) / own.length;
+  };
+  it("is learning, practice, then use, and nothing where a place is one square", () => {
+    expect(ALL.map((i) => aimOfPractice(i, 7))).toEqual(["learn", "practice", "practice", "practice", "use", "use", "use"]);
+    expect([1, 2, 3].map((i) => aimOfPractice(i, 3))).toEqual(["learn", "use", "use"]);
+    expect([aimOfPractice(0, 0), aimOfPractice(1, 2)]).toEqual([null, null]);
+    expect([4, 8, 5, 9].map((n) => lessonName(n, 7))).toEqual(["Read", "Longer reading", "Listen", "Longer listening"]);
+  });
+  it("takes longer sentences from square to square", () => {
+    const [learn, ...rest] = ALL.map(tiles);
+    const practice = rest.slice(0, 3);
+    const use = rest.slice(3);
+    expect(Math.min(...practice)).toBeGreaterThan(learn);
+    expect(Math.min(...use)).toBeGreaterThan(Math.max(...practice));
+    const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
+    expect(mean(use)).toBeGreaterThan(mean(practice) + 1);
+  });
+  it("asks whole sentences where the words are used", () => {
+    for (const seed of [1, 2, 3]) {
+      const kinds = (index: number) => buildPracticeLesson(input(index, { seed })).exercises.map((e) => e.kind);
+      expect(new Set(kinds(5))).toEqual(new Set(["choice", "spot", "build"]));
+      expect(kinds(6)).toContain("comprehend");
+      expect(kinds(6)).not.toContain("listen");
+    }
+  });
+});
+
 describe("buildPracticeLesson", () => {
   it("brings nothing new, about twenty questions, one item list for each", () => {
     for (const index of ALL)
@@ -88,7 +118,7 @@ describe("buildPracticeLesson", () => {
     const pool = tea().content.sentences;
     const uses = new Map<string, number>();
     for (const index of ALL) {
-      const ja = pickOwn(tea().content, pool, index, 1).map((a) => a.s.ja);
+      const ja = pickOwn(tea().content, pool, index, 7, 1).map((a) => a.s.ja);
       expect(new Set(ja).size).toBe(OWN);
       for (const s of ja) uses.set(s, (uses.get(s) ?? 0) + 1);
     }

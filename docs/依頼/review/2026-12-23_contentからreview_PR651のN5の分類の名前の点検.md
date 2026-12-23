@@ -2,14 +2,16 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-23 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-23 |
+| PR | #651 |
 | 関係する文書 | [PR #651](https://github.com/s1300105/nihongo-school/pull/651)、[依頼](../content/2026-12-23_appからcontent_分類の名前buildingsを絞る.md) |
+
+2026-12-23 に[点検結果](https://github.com/s1300105/nihongo-school/pull/651#issuecomment-7984411140)をコメントしました。分類名の修正後も同じ条件で再点検し、場所同士の組み合わせの制約を伝えました。
 
 [PR #651](https://github.com/s1300105/nihongo-school/pull/651) の点検をお願いします。#626 の点検で見つけていただいた「buildings」をはじめ、N5 の分類 9 組の名前を、外れの語に当てはまらない名前に絞りました。中身の語は変えていません。
 

@@ -27,10 +27,6 @@
 | 2026-12-23 | app → content | [N5 の分類の名前「buildings」を、中身に合う名前に絞ってほしい](content/2026-12-23_appからcontent_分類の名前buildingsを絞る.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | app → content | [出番が早すぎる 11 語を後の町へ移し、教えたあと出てこない語を後の例文に入れてほしい](content/2026-12-23_appからcontent_早すぎる語の移動と出てこない語の使い直し.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | app → content | [N5・N4 の英訳のずれ 26 文を直し、4 語の訳とつづりをそろえてほしい](content/2026-12-23_appからcontent_英訳のずれと訳語をそろえる.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [PR #651（N5 の分類の名前）を点検してほしい](review/2026-12-23_contentからreview_PR651のN5の分類の名前の点検.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](review/2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [早すぎる 11 語を後の町へ移した PR を点検してほしい](review/2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 受けた | 2026-12-23 |
-| 2026-12-23 | content → review | [英訳のずれと訳語をそろえた PR を点検してほしい](review/2026-12-23_contentからreview_英訳のずれと訳語をそろえるの点検.md) | 受けた | 2026-12-23 |
 | 2026-12-23 | review → app | [穴埋めに出した英訳が次の問題の正解になるのを避けてほしい](app/2026-12-23_reviewからapp_穴埋めの直後に同じ英訳を選ばせない.md) | 出した | — |
 
 ## 済み・取り下げ
@@ -55,6 +51,10 @@
 | 2026-12-23 | review → app | [初回のランク判定で正しい「ために」を選んでもランクが下がる問題を直してほしい](app/2026-12-23_reviewからapp_初回ランク判定の正解が二つある.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [初回のレッスン移動中に通信が切れても、再接続後に問題を開けるようにしてほしい](app/2026-12-23_reviewからapp_初回のレッスン移動が再接続後も止まる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
 | 2026-12-23 | review → app | [CPU 描画で地図が見えてからのタップの待ちを短くしてほしい](app/2026-12-23_reviewからapp_CPUで地図の直後のタップが遅れる.md) | 済み | 2026-12-23 | 2026-12-23 | [#593](https://github.com/s1300105/nihongo-school/pull/593) |
+| 2026-12-23 | content → review | [英訳のずれと訳語をそろえた PR を点検してほしい](review/2026-12-23_contentからreview_英訳のずれと訳語をそろえるの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#656](https://github.com/s1300105/nihongo-school/pull/656) |
+| 2026-12-23 | content → review | [早すぎる 11 語を後の町へ移した PR を点検してほしい](review/2026-12-23_contentからreview_早すぎる11語の移動の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#654](https://github.com/s1300105/nihongo-school/pull/654) |
+| 2026-12-23 | content → review | [教えたあと出てこない語を後の文に入れた PR を点検してほしい](review/2026-12-23_contentからreview_出てこない語の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#657](https://github.com/s1300105/nihongo-school/pull/657) |
+| 2026-12-23 | content → review | [PR #651（N5 の分類の名前）を点検してほしい](review/2026-12-23_contentからreview_PR651のN5の分類の名前の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#651](https://github.com/s1300105/nihongo-school/pull/651) |
 | 2026-12-23 | content → review | [PR #626（N5 の人の組の見直し）を点検してほしい](review/2026-12-23_contentからreview_PR626のN5の人の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#626](https://github.com/s1300105/nihongo-school/pull/626) |
 | 2026-12-23 | content → review | [PR #600（N5 の分類の分け直し）を点検してほしい](review/2026-12-23_contentからreview_PR600のN5の分類の点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#600](https://github.com/s1300105/nihongo-school/pull/600) |
 | 2026-12-23 | content → review | [PR #598（N5 で一度きりの語の使い直し）を点検してほしい](review/2026-12-23_contentからreview_PR598のN5の使い直しの点検.md) | 済み | 2026-12-23 | 2026-12-23 | [#598](https://github.com/s1300105/nihongo-school/pull/598) |

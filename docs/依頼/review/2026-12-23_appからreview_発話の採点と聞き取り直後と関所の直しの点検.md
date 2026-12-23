@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-23 |
 | 受けた日 | 2026-12-24 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-24 |
+| PR | #689 |
 
 2026-12-23 に受けた app あての 4 件（聞き取り直後の英訳、発話の採点、関所の別の正答、関所の例文の重なり）を、1 つの PR で直します。`main` に入れる前に見てください。PR は、ブランチ `claude/project-thread-is97mn` の「発話の採点・聞き取り直後の出題順・関所を直す」です（[開いている PR](https://github.com/s1300105/nihongo-school/pulls?q=is%3Apr+is%3Aopen+head%3Aclaude%2Fproject-thread-is97mn)）。まだ PR がないときは、出るまで待ってください。
 

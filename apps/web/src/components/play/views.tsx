@@ -1,11 +1,9 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { type ReactNode, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Furigana } from "@/components/furigana";
-import { MascotSays } from "@/components/mascot";
-import type { YokaiId } from "@/lib/mascot";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
@@ -18,19 +16,10 @@ import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
 import { play, speak, speakAll } from "./sound";
 
-/** Who asks the questions beside each prompt: the kappa, or the tengu at his gate (one character on a screen). */
-export const AskerContext = createContext<"kappa" | YokaiId>("kappa");
-function Says({ action, size, children }: { action?: "think"; size: number; children: React.ReactNode }) {
-  const who = useContext(AskerContext);
-  return who === "kappa" ? (
-    <MascotSays action={action} size={size}>
-      {children}
-    </MascotSays>
-  ) : (
-    <MascotSays character={who} action={action} size={size}>
-      {children}
-    </MascotSays>
-  );
+/** What is asked, on a card of paper: paper is to read, wood is to tap. The character stays in the bar below (one on
+ * a screen, docs/世界観.md 5 節). */
+function Asks({ children }: { children: ReactNode }) {
+  return <div className={`rounded-3xl px-5 py-4 text-[15px] font-semibold text-stone-800 flat:py-2.5 ${CARD}`}>{children}</div>;
 }
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -67,19 +56,24 @@ export function HearIt({ text, voice, spoken }: { text: string; voice?: Voice; s
 const Title = ({ children }: { children: React.ReactNode }) => <h2 className="border-b-[1.5px] border-stone-200 pb-2 text-[21px] font-extrabold tracking-tight text-stone-700 sm:text-[24px] flat:pb-1 flat:text-lg">{children}</h2>;
 
 /**
- * An answer to pick, as a wooden tag (木札) hung in Kappa's notebook: picked, it is held up; right, it gets the
- * vermilion stamp; wrong, an indigo ring.
+ * Wood (木札) for whatever is tapped to answer: picked, it is held up; right, it has a vermilion ring; wrong, an
+ * indigo one. The shape and the size are the caller's.
  */
-export function optionClass(state: "idle" | "picked" | "right" | "wrong") {
+export const WOOD = {
+  idle: "bg-[#e9cf9e] text-[#3b2d18] shadow-[0_3px_0_#b89356] hover:-translate-y-px hover:shadow-[0_4px_0_#b89356] active:translate-y-0.5 active:shadow-[0_1px_0_#b89356]",
+  picked: "-translate-y-0.5 bg-[#f3dfb5] text-[#3b2d18] shadow-[0_5px_0_#b89356] ring-[2.5px] ring-[#3f5a3a]",
+  right: "bg-[#f3dfb5] text-[#3b2d18] shadow-[0_3px_0_#b89356] ring-[2.5px] ring-[#c8402a]",
+  wrong: "animate-shake bg-[#e3dccb] text-[#2f4a6b] shadow-[0_3px_0_#b0a17f] ring-[2.5px] ring-[#2f4a6b]",
+};
+/** The shape of a tag: cut square where its string goes through, round at the other end. */
+export const TAG = "rounded-[6px_16px_16px_6px]";
+
+/** An answer to pick, as a wooden tag hung in Kappa's notebook; the right one gets the vermilion stamp. */
+export function optionClass(state: keyof typeof WOOD) {
   const base =
-    "relative flex w-full items-center gap-3 rounded-[6px_16px_16px_6px] py-3.5 pr-4 pl-9 text-left text-[17px] font-bold text-[#3b2d18] transition duration-150 " +
+    `relative flex w-full items-center gap-3 ${TAG} py-3.5 pr-4 pl-9 text-left text-[17px] font-bold transition duration-150 ` +
     "before:absolute before:top-1/2 before:left-3 before:size-2.5 before:-translate-y-1/2 before:rounded-full before:bg-[#f4ecdb] before:ring-[1.5px] before:ring-[#9c7a44] before:content-['']";
-  return {
-    idle: `${base} bg-[#e9cf9e] shadow-[0_3px_0_#b89356] hover:-translate-y-px hover:shadow-[0_4px_0_#b89356] active:translate-y-0.5 active:shadow-[0_1px_0_#b89356]`,
-    picked: `${base} -translate-y-0.5 bg-[#f3dfb5] shadow-[0_5px_0_#b89356] ring-[2.5px] ring-[#3f5a3a]`,
-    right: `${base} nb-stamp bg-[#f3dfb5] shadow-[0_3px_0_#b89356] ring-[2.5px] ring-[#c8402a]`,
-    wrong: `${base} bg-[#e3dccb] text-[#2f4a6b] shadow-[0_3px_0_#b0a17f] ring-[2.5px] ring-[#2f4a6b] animate-shake`,
-  }[state];
+  return `${base} ${state === "right" ? "nb-stamp " : ""}${WOOD[state]}`;
 }
 
 /** Four options to pick from (keys 1–4). */
@@ -243,10 +237,10 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
       <p className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1 text-sm font-extrabold tracking-wide text-amber-700 uppercase">
         <Lightbulb className="size-4" aria-hidden /> Grammar
       </p>
-      <Says action="think" size={96}>
+      <Asks>
         <span className="jp block text-2xl">{mixed(x.tip.pattern)}</span>
         <span className="mt-1 block font-semibold text-stone-600">{mixed(x.tip.explanation)}</span>
-      </Says>
+      </Asks>
       {x.tip.detail ? (
         <GrammarDetail d={x.tip.detail} />
       ) : (
@@ -283,7 +277,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
         {x.asksReading && x.mark ? <span lang="ja" className="sr-only"> {x.mark}</span> : null}
       </Title>
       {x.say || x.picture || x.prompt ? (
-      <Says size={92}>
+      <Asks>
         {/* On a narrow phone the play button goes above the sentence, so a romaji word is not cut letter by letter. */}
         <span className="flex flex-col items-start gap-2 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-3">
           {x.say ? <SpeakButton text={x.say} voice={x.voice} spoken={x.spoken} /> : null}
@@ -293,7 +287,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
           ) : null}
           {x.prompt ? x.promptJa ? <Glossed text={x.prompt} mark={x.mark} asked={x.asksReading && !checked} reading={x.readings?.[x.prompt]} className="jp min-w-0 text-2xl break-words" /> : <span className="min-w-0 text-xl break-words">{x.prompt}</span> : null}
         </span>
-      </Says>
+      </Asks>
       ) : null}
       <Options options={x.options} readings={x.readings} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked && x.sayAfter ? <HearIt text={x.sayAfter} /> : null}
@@ -313,7 +307,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>Fill in the gap</Title>
-      <Says action="think" size={92}>
+      <Asks>
         <span className="flex items-center gap-3">
           {x.picture ? (
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -328,7 +322,7 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
             <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
           </span>
         </span>
-      </Says>
+      </Asks>
       <div className="flex flex-wrap justify-center gap-3">
         {x.options.map((o, i) => (
           <button
@@ -395,7 +389,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
     <div className="space-y-6 flat:space-y-3">
       <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
       {x.before !== undefined ? (
-        <Says action="think" size={92}>
+        <Asks>
           <span className="flex items-center gap-3">
             {x.listen ? <SpeakButton text={x.say} /> : null}
             {x.picture ? (
@@ -413,7 +407,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
               {!x.listen || checked ? <span className="mt-1 block font-semibold text-stone-500">{x.prompt}</span> : null}
             </span>
           </span>
-        </Says>
+        </Asks>
       ) : x.listen ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
@@ -421,7 +415,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
           {checked ? <p className="self-center font-semibold text-stone-500">{x.prompt}</p> : null}
         </div>
       ) : (
-        <Says action="think" size={92}>
+        <Asks>
           <span className="flex items-center gap-3">
             {x.picture ? (
               // eslint-disable-next-line @next/next/no-img-element -- small static picture
@@ -429,7 +423,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
             ) : null}
             <span className="text-xl">{x.prompt}</span>
           </span>
-        </Says>
+        </Asks>
       )}
       <input
         ref={input}
@@ -512,12 +506,12 @@ export function PictureView({ x, checked, onAnswer }: { x: Extract<Exercise, { k
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>Which one is this?</Title>
-      <Says size={92}>
+      <Asks>
         <span className="flex items-center gap-3">
           <SpeakButton text={x.say} />
           <Glossed text={x.prompt} mark={x.mark} reading={x.readings?.[x.prompt]} className="jp text-2xl" />
         </span>
-      </Says>
+      </Asks>
       <ul className="grid grid-cols-2 gap-3 flat:grid-cols-4">
         {x.options.map((src, i) => {
           const state = checked ? (i === x.answer ? "right" : i === picked ? "wrong" : "idle") : i === picked ? "picked" : "idle";
@@ -566,6 +560,7 @@ const mistakesLeft = (slips: number) => {
 
 export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" }>; onDone: (right: boolean) => void }) {
   const ruby = useRuby();
+  const show = useShow();
   const right = useMemo(() => [...x.pairs].sort((a, b) => a.en.localeCompare(b.en)), [x.pairs]);
   const [left, setLeft] = useState<number | null>(null);
   const [rightPick, setRightPick] = useState<number | null>(null);
@@ -600,14 +595,8 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
   }, [left, rightPick]);
 
   const cell = (done: boolean, picked: boolean, wrong: boolean) =>
-    `w-full min-w-0 rounded-2xl px-3 py-3.5 text-center text-[16px] font-bold break-words transition duration-150 ${
-      done
-        ? "scale-[0.97] bg-stone-100/70 text-stone-300"
-        : wrong
-          ? "animate-shake bg-rose-50 text-rose-600 ring-2 ring-rose-400"
-          : picked
-            ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400 shadow-[0_8px_20px_-10px_rgba(23,137,198,0.5)]"
-            : "bg-white ring-1 ring-stone-900/[0.07] shadow-[0_1px_2px_rgba(28,25,23,0.05),0_6px_16px_-10px_rgba(28,25,23,0.2)] hover:-translate-y-px"
+    `size-full min-w-0 ${TAG} px-3 py-3 text-center font-bold break-words transition duration-150 ${
+      done ? "scale-[0.97] bg-stone-100/70 text-stone-300" : WOOD[wrong ? "wrong" : picked ? "picked" : "idle"]
     }`;
   return (
     <div className="space-y-6 flat:space-y-3">
@@ -616,12 +605,13 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
         <Said>{said}</Said>
         <span className="flex shrink-0 items-center gap-1 pb-1" aria-label={mistakesLeft(slips)}>
           {Array.from({ length: MATCH_SLIPS }, (_, k) => (
-            <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-rose-500 text-rose-500" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
+            <Heart key={k} className={`size-5 transition ${k < MATCH_SLIPS - slips ? "fill-[#c8402a] text-[#c8402a]" : "scale-75 fill-stone-200 text-stone-200"}`} aria-hidden />
           ))}
         </span>
       </div>
+      {/* (rows of one height, so the two sides line up) */}
       <div className="grid grid-cols-2 gap-3">
-        <ul className="space-y-3">
+        <ul className="grid auto-rows-fr gap-3">
           {x.pairs.map((p, i) => (
             <li key={p.ja}>
               <button
@@ -632,17 +622,17 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                   speak(p.ja);
                 }}
                 aria-pressed={left === i}
-                className={`jp ${cell(found.has(p.en), left === i, miss?.l === i)}`}
+                className={`jp ${show(p.ja).length <= 4 ? "text-2xl" : "text-lg"} ${cell(found.has(p.en), left === i, miss?.l === i)}`}
               >
                 {ruby(p.ja, { readings: p.reading ? { [p.ja]: p.reading } : undefined })}
               </button>
             </li>
           ))}
         </ul>
-        <ul className="space-y-3">
+        <ul className="grid auto-rows-fr gap-3">
           {right.map((p, i) => (
             <li key={p.en}>
-              <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} aria-pressed={rightPick === i} className={cell(found.has(p.en), rightPick === i, miss?.r === i)}>
+              <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} aria-pressed={rightPick === i} className={`text-[16px] ${cell(found.has(p.en), rightPick === i, miss?.r === i)}`}>
                 <Furigana text={p.en} />
               </button>
             </li>
@@ -657,7 +647,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
 type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; moved: boolean; at: number | null };
 
 const TILE =
-  "jp touch-none select-none rounded-xl bg-white px-3.5 py-1.5 text-lg text-stone-800 shadow-[0_1px_2px_rgba(28,25,23,0.06),0_4px_12px_-4px_rgba(28,25,23,0.14)] ring-1 ring-stone-900/[0.07] transition hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(28,25,23,0.06),0_8px_18px_-6px_rgba(28,25,23,0.2)]";
+  `jp touch-none select-none rounded-[5px_12px_12px_5px] px-3.5 py-1.5 text-lg transition ${WOOD.idle}`;
 
 /** Build the sentence from word tiles: tap a tile to move it in or out, or drag it to any place in the line. */
 export function BuildView({
@@ -786,9 +776,9 @@ export function BuildView({
           {checked ? <p className="self-center font-semibold text-stone-500">{x.en}</p> : null}
         </div>
       ) : (
-        <Says action="think" size={92}>
+        <Asks>
           <span className="text-xl">{x.en}</span>
-        </Says>
+        </Asks>
       )}
       {x.say && !checked && onNoSound ? <NoSoundButton onClick={onNoSound} /> : null}
       <div
@@ -842,9 +832,9 @@ export function BuildView({
           would make "fixed" relative to it, not to the screen, and the tile would sit away from the pointer. */}
       {drag?.moved
         ? createPortal(
-            <span className="game" aria-hidden>
+            <span className="game handwritten" aria-hidden>
               <span
-                className={`${TILE} pointer-events-none fixed z-50 m-0 shadow-[0_12px_28px_-8px_rgba(28,25,23,0.35)] ring-sky-300`}
+                className={`${TILE} pointer-events-none fixed z-50 m-0 drop-shadow-lg`}
                 style={{ left: drag.x - drag.dx, top: drag.y - drag.dy, transform: "scale(1.05)" }}
               >
                 {tileText(x.tiles[drag.tile])}
@@ -885,12 +875,8 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
                   play("tap");
                 }}
                 aria-pressed={picked === i}
-                className={`relative rounded-xl px-2 py-0.5 transition ${
-                  checked && i === x.wrong
-                    ? "bg-rose-50 text-rose-600 ring-2 ring-rose-400"
-                    : picked === i
-                      ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400"
-                      : "bg-stone-100/80 hover:bg-stone-200/80"
+                className={`relative rounded-[5px_12px_12px_5px] px-2.5 py-0.5 transition ${
+                  checked ? (i === x.wrong ? WOOD.wrong : `${WOOD.idle} opacity-60`) : WOOD[picked === i ? "picked" : "idle"]
                 }`}
               >
                 {checked && i === x.wrong ? <span className="absolute bottom-full left-1/2 z-10 -mb-2 -translate-x-1/2 rounded-md bg-white px-1 text-base leading-tight font-bold text-emerald-600">{ruby(x.right)}</span> : null}
@@ -919,15 +905,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
     speak(x.say);
   }, [x.say]);
   const tone = (v: boolean) =>
-    checked
-      ? v === x.answer
-        ? "bg-emerald-50 text-emerald-700 ring-2 ring-emerald-400"
-        : picked === v
-          ? "bg-rose-50 text-rose-600 ring-2 ring-rose-400 animate-shake"
-          : `${CARD} opacity-60`
-      : picked === v
-        ? "bg-sky-50 text-sky-800 ring-2 ring-sky-400"
-        : `${CARD} hover:-translate-y-px`;
+    checked ? (v === x.answer ? WOOD.right : picked === v ? WOOD.wrong : `${WOOD.idle} opacity-60`) : WOOD[picked === v ? "picked" : "idle"];
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>True or false?</Title>
@@ -950,7 +928,7 @@ export function TrueFalseView({ x, checked, onAnswer }: { x: Extract<Exercise, {
               play("tap");
             }}
             aria-pressed={picked === v}
-            className={`flex flex-col items-center gap-1 rounded-3xl py-5 text-lg font-extrabold transition ${tone(v)}`}
+            className={`flex flex-col items-center gap-1 ${TAG} py-5 text-lg font-extrabold transition ${tone(v)}`}
           >
             {v ? <Check className="size-9 text-emerald-500" strokeWidth={3} aria-hidden /> : <XIcon className="size-9 text-rose-500" strokeWidth={3} aria-hidden />}
             {v ? "True" : "False"}

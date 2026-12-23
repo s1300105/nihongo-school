@@ -107,6 +107,7 @@ ruby rt { font-size: max(0.5em, 9px); line-height: 1.1; font-weight: 600; letter
   --color-emerald-50: #eaf0e2;
   --color-emerald-100: #dde7d2;
   --color-emerald-200: #c7d7b8;
+  --color-emerald-200: #f0bfb0;
   --color-emerald-300: #a9bf98;
   --color-emerald-400: #6f8f5e;
   --color-emerald-500: #557a48;
@@ -161,13 +162,16 @@ body:has(.washi) { background-color: #f4ecdb; }
   --color-emerald-600: #b03724;
   --color-emerald-700: #9a3020;
   --color-emerald-800: #7f281b;
+  --color-emerald-900: #662015;
   --color-rose-50: #e9eef5;
   --color-rose-100: #d8e1ee;
+  --color-rose-200: #bccade;
   --color-rose-300: #9fb1c9;
   --color-rose-400: #5e7aa0;
   --color-rose-500: #3f5d86;
   --color-rose-600: #34507a;
   --color-rose-700: #2f4a6b;
+  --color-rose-900: #1f3148;
   --color-violet-50: #f6ecd8;
   --color-violet-100: #efdcb6;
   --color-violet-200: #e2c690;
@@ -180,8 +184,8 @@ body:has(.washi) { background-color: #f4ecdb; }
   --color-kappa: #3f5a3a;
   --color-sky: #3f5a3a;
 }
-/* Japanese is written by hand in the notebook: a textbook hand (Klee One), as learners are taught to write it. */
-.notebook .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-weight: 600; }
+/* Japanese is written by hand in the notebook, and on the card of a word (.handwritten), which opens over it: a textbook hand (Klee One), as learners are taught to write it. */
+.notebook .jp, .handwritten .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-weight: 600; }
 /* The vermilion stamp on a right answer. */
 .nb-stamp { position: relative; padding-right: 4.5rem; }
 .nb-stamp::after {

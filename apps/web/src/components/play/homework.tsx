@@ -8,7 +8,7 @@ import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { useRuby, useRubyPieces } from "./script";
 import { play } from "./sound";
-import { HearIt, optionClass, type Answer } from "./views";
+import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
 
 type Fix = Extract<Exercise, { kind: "fix" }>;
 /** Kappa writes the sentence, hands it in (sure it is perfect), then the student checks it. */
@@ -389,14 +389,8 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
                 aria-pressed={on}
                 disabled={checked}
                 onClick={() => mark(v)}
-                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3.5 text-base font-black whitespace-nowrap transition sm:gap-2.5 sm:px-4 sm:text-[17px] ${
-                  truth
-                    ? "bg-emerald-100 text-emerald-800 ring-2 ring-emerald-400"
-                    : checked && on
-                      ? "bg-rose-100 text-rose-700 ring-2 ring-rose-300"
-                      : on
-                        ? "bg-sky-100 text-sky-900 ring-2 ring-sky-400"
-                        : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
+                className={`flex items-center justify-center gap-2 ${TAG} px-3 py-3.5 text-base font-black whitespace-nowrap transition sm:gap-2.5 sm:px-4 sm:text-[17px] ${
+                  WOOD[truth ? "right" : on ? (checked ? "wrong" : "picked") : "idle"]
                 }`}
               >
                 <span className={`text-2xl leading-none ${v === "ok" ? "text-emerald-500" : "text-rose-500"}`}>{sign}</span>

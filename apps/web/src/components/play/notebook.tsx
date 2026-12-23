@@ -8,7 +8,7 @@ import type { Exercise } from "@/lib/lesson/build";
 import { Hanamaru, PenCircle } from "./homework";
 import { useRuby } from "./script";
 import { play } from "./sound";
-import { HearIt, optionClass, type Answer } from "./views";
+import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
 
 type Mark = Extract<Exercise, { kind: "mark" }>;
 /** The student marks the wrong pieces, then corrects the ones that are wrong indeed. */
@@ -155,8 +155,8 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
         <button
           type="button"
           onClick={handIn}
-          className={`animate-rise flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-base font-black transition sm:text-[17px] ${
-            marks.size ? "bg-rose-600 text-white shadow-[0_8px_20px_-10px_rgba(225,29,72,0.7)] hover:bg-rose-500" : "bg-white text-stone-700 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_8px_24px_-14px_rgba(28,25,23,0.22)] ring-1 ring-stone-900/[0.06] hover:-translate-y-0.5"
+          className={`animate-rise flex w-full items-center justify-center gap-2 ${TAG} px-4 py-3.5 text-base font-black transition sm:text-[17px] ${
+            marks.size ? "bg-rose-600 text-white shadow-[0_8px_20px_-10px_rgba(225,29,72,0.7)] hover:bg-rose-500" : WOOD.idle
           }`}
         >
           {marks.size ? (

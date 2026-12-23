@@ -1103,7 +1103,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
@@ -1124,7 +1123,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     play(ok ? "right" : "wrong");
     setTimeout(
       () => {
-        setHeard(null);
         setTries(0);
         setProblem(null);
         if (at + 1 < x.items.length) setAt(at + 1);
@@ -1148,7 +1146,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     r.maxAlternatives = 5;
     r.onresult = (e) => {
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(alts[0] ?? "");
       setProblem(null);
       if (saidRight(alts, item.answers)) mark(true);
       else if (tries + 1 >= 2) mark(false);
@@ -1159,7 +1156,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     r.onend = () => setListening(false);
     rec.current = r;
     setListening(true);
-    setHeard(null);
     r.start();
   };
 
@@ -1207,12 +1203,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           <p className="text-sm font-bold text-stone-500">
             {state === true ? "Nice!" : state === false ? "Let's go on" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
-          {heard !== null ? (
-            <p className="jp rounded-2xl bg-stone-100 px-4 py-2 text-lg">
-              <span className="mr-2 text-sm font-bold text-stone-400">I heard:</span>
-              {heard || "…"}
-            </p>
-          ) : null}
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
           {!finished && state === null ? (
             <button type="button" onClick={() => mark(false)} className="text-xs font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">

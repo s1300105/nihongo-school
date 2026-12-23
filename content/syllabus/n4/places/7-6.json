@@ -96,7 +96,7 @@
   ],
   "call": {
     "from": "nekomata",
-    "about": "Nekomata calls you outside, once the guest is settled in your room.",
+    "about": "Nekomata phones while you're outside, once the guest has settled into your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who works for the government is resting in the room."],

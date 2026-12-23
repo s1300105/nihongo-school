@@ -91,15 +91,15 @@
   ],
   "call": {
     "from": "baku",
-    "about": "Baku calls from the teahouse after going back for a warm drink.",
+    "about": "Baku calls after going back to the teahouse for something.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["baku", "もしもし、獏です。", "Hello, this is Baku."],
-      ["you", "もしもし、獏さん。", "Answer the phone.", ["もしもし。", "こんばんは。"], ["いただきます。", "おはようございます。"]],
+      ["baku", "もしもし、獏です。今、いいですか。", "Hello, this is Baku. Is now a good time?"],
+      ["you", "はい、どうしましたか。", "Say yes, and ask what happened.", ["どうしましたか。", "はい、どうしたんですか。"], ["はい、どこですか。", "はい、いつですか。"]],
       ["baku", "すみません、茶屋にかばんを忘れてしまいました。", "Sorry, I went and left my bag at the teahouse."],
-      ["you", "大丈夫です。ここで待ちます。", "Say it's fine, you'll wait here.", ["ここで待ちます。"], ["大丈夫です。ここで行きます。", "だめです。ここで待ちます。"]],
+      ["you", "大丈夫です。ここで待ちます。", "Say it's fine, you'll wait here.", ["大丈夫ですよ。ここで待ちます。"], ["大丈夫です。ここで行きます。", "だめです。ここで待ちます。"]],
       ["baku", "ありがとうございます。かばんを持ってくればよかったです。", "Thank you. I should have brought the bag with me."],
-      ["you", "六時を過ぎましたから、ゆっくり来てください。", "Say it's past six, so come slowly.", ["六時を過ぎました。ゆっくり来てください。"], ["六時を過ぎましたから、早く来てください。", "六時を過ぎますから、ゆっくり行ってください。"]],
+      ["you", "まだ暗くないですから、ゆっくり来てください。", "Say it isn't dark yet, so come slowly.", ["まだ暗くないです。ゆっくり来てください。"], ["もう暗いですから、早く来てください。", "まだ暗くないですから、ゆっくり行ってください。"]],
       ["baku", "はい。では、しつれいします。", "OK. Goodbye for now."]
     ]
   }

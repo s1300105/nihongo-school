@@ -96,8 +96,8 @@
     "about": "Kasa calls to hear what you found on the beach.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["karakasa", "もしもし、カサだよ。", "Hello, it's Kasa."],
-      ["you", "もしもし、カサさん。", "Answer the phone.", ["もしもし。", "こんにちは。"], ["しつれいします。", "おやすみなさい。"]],
+      ["karakasa", "もしもし、カサだよ。今、どこにいる？", "Hello, it's Kasa. Where are you now?"],
+      ["you", "海岸にいます。", "Say you're on the coast.", ["今、海岸にいます。", "海岸です。"], ["茶屋にいます。", "海岸にあります。"]],
       ["karakasa", "松の林で、大きい鳥を見た？", "Did you see a big bird in the pine woods?"],
       ["you", "いいえ、小鳥だけでした。", "Say no, there were only small birds.", ["小鳥だけでした。"], ["はい、大きい鳥でした。", "いいえ、虫だけでした。"]],
       ["karakasa", "海岸で何を見つけた？", "What did you find on the coast?"],

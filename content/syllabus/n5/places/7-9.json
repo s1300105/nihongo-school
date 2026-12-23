@@ -109,7 +109,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。晩ご飯はどうでしたか。", "Hello, it's Tanuki. How was dinner?"],
-      ["you", "とてもおいしかったです。", "Say it was very good.", ["おいしかったです。", "とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
+      ["you", "とてもおいしかったです。", "Say it was very good.", ["とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
       ["tanuki", "そうですか。かっぱさんは大丈夫ですか。", "I see. Is Kappa all right?"],
       ["you", "かっぱさんは食べすぎました。", "Say Kappa ate too much.", ["食べすぎました。", "かっぱさんはご飯を食べすぎました。"], ["かっぱさんは飲みすぎました。", "かっぱさんは食べませんでした。"]],
       ["tanuki", "おなかが痛いんですね。お友達の風邪はどうですか。", "His stomach hurts, then. How is your friend's cold?"],

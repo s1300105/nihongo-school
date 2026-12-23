@@ -250,10 +250,9 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       const all4 = shuffle([k, ...others], rand);
       return { kind: "listen", say: k.label, options: all4.map((x) => x.label), answer: all4.indexOf(k), meaning: k.romaji };
     };
-    const reviewKana = letters
-      .filter((k) => !freshKana.includes(k))
-      .sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5))
-      .slice(0, lesson === 3 ? 4 : full ? 0 : 2);
+    // (the least met first; most katakana are in few words yet, and came back in no other lesson; review-43)
+    const back = letters.filter((k) => !freshKana.includes(k)).sort((a, b) => (seen.get(a.code) ?? 0) - (seen.get(b.code) ?? 0) + (rand() - 0.5));
+    const reviewKana = back.slice(0, lesson === 3 ? 6 : full ? 0 : 2);
     for (const k of reviewKana) {
       show(hearKana(k), k.code);
     }
@@ -265,6 +264,16 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       const pairs = oneEach(ks).slice(0, 5);
       if (pairs.length >= 2) add({ kind: "match", pairs: shuffle(pairs, rand).map((k) => ({ ja: k.label, en: k.romaji })) });
     };
+    // Five more come back in one match (two in the place's last lesson, a short one): a single screen, so in the
+    // longest lessons too.
+    let rest = back.slice(reviewKana.length);
+    for (let n = lesson === 3 ? 2 : 1; n > 0; n--) {
+      const matched = oneEach(rest).slice(0, 5);
+      if (matched.length < 5) break;
+      matchKana(matched);
+      meet(matched.map((k) => k.code));
+      rest = rest.filter((k) => !matched.includes(k));
+    }
     const newLetters = freshKana.filter((k) => !k.rule);
     const groupSize = Math.ceil(freshKana.length / Math.max(1, Math.ceil(freshKana.length / KANA_GROUP)));
     for (let from = 0; from < freshKana.length; from += groupSize) {

@@ -30,6 +30,7 @@ import {
   MatchView,
   MemoryView,
   PictureView,
+  recognizerClass,
   SayView,
   SpotView,
   StoryView,
@@ -39,6 +40,7 @@ import {
 } from "./views";
 import { FixView, HomeworkIntro } from "./homework";
 import { MarkView } from "./notebook";
+import { RecallView } from "./recall";
 
 /** The exercise as it is asked without sound: heard sentences and words given as text instead. */
 function quiet(x: Exercise, noSound: boolean): Exercise {
@@ -217,6 +219,18 @@ function Play({
     if (noSound && x?.kind === "listen" && !checked && saver.state === "idle") skip();
   }, [noSound, x?.kind, checked, saver, skip]);
 
+  // After "Can't speak now", nothing more is asked aloud. Where the browser cannot hear, a word to say from its English
+  // is left out from the start: nothing else on the screen could be learned from (a sentence to say can be read).
+  const [noVoice, setNoVoice] = useState(false);
+  const unheard = (noVoice && (x?.kind === "say" || x?.kind === "recall")) || (x?.kind === "recall" && !recognizerClass());
+  useEffect(() => {
+    if (unheard && !checked && saver.state === "idle") skip();
+  }, [unheard, checked, saver, skip]);
+  const cantSpeak = () => {
+    setNoVoice(true);
+    skip();
+  };
+
   // A test goes on as soon as an answer is in, before anything shows whether it was right.
   useLayoutEffect(() => {
     if (once && checked && graded) next();
@@ -394,7 +408,17 @@ function Play({
                 setResult({ right, correct: "" });
                 setChecked(true);
               }}
-              onSkip={skip}
+              onSkip={cantSpeak}
+            />
+          ) : x.kind === "recall" ? (
+            <RecallView
+              x={x}
+              onDone={(right) => {
+                record(right, false);
+                setResult({ right, correct: "" });
+                setChecked(true);
+              }}
+              onSkip={cantSpeak}
             />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} onNoSound={() => setNoSound(true)} />
@@ -459,7 +483,7 @@ function Play({
                 "Continue"
               )}
             </button>
-          ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" ? (
+          ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" || x.kind === "recall" ? (
             <span />
           ) : (
             <button type="button" onClick={check} disabled={!ready} className={`${btn.cover} sm:w-48`}>

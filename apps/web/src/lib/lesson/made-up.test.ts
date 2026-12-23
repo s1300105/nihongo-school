@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { speechLines, tileSpeech, type Voice, voiceOfCaller, voiceOfSpeaker } from "@/lib/speech";
+import { speechLines, tileSpeech, type Voice, voiceOfCaller, voiceOfSpeaker, wordLines, wordSpeechText } from "@/lib/speech";
 import type { Exercise } from "./build";
 import { madeUpLines, sayMadeUp } from "./made-up";
 import { buildPlaceLesson, type PlaceData } from "./place";
@@ -24,6 +24,8 @@ function saysAll(x: Exercise): [string | undefined, Voice?][] {
       return x.pairs.map((p) => [p.ja]);
     case "say":
       return x.items.map((i) => [i.text]);
+    case "recall":
+      return x.items.map((i) => [wordSpeechText(i.text, i.reading)]);
     case "choice":
       return [[x.say, x.voice], [x.sayAfter], ...(x.optionsJa ? x.options.map((o): [string] => [o]) : [])];
     case "listen":
@@ -50,7 +52,7 @@ beforeAll(async () => {
 describe("what a lesson reads aloud", () => {
   it("has a recording for all of it, the answers it makes up too", () => {
     const contents = places.map((p) => p.content);
-    const recorded = new Set([...speechLines(contents), ...madeUpLines(contents)].map((l) => `${l.voice}|${l.text}`));
+    const recorded = new Set([...speechLines(contents), ...madeUpLines(contents), ...wordLines(contents.flatMap((c) => c.words))].map((l) => `${l.voice}|${l.text}`));
     const without = new Set<string>();
     const check = (text: string | undefined, voice: Voice = "nanami") => {
       if (text?.trim() && !recorded.has(`${voice}|${text.trim()}`)) without.add(`${voice}|${text}`);

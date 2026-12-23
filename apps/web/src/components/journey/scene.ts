@@ -37,6 +37,8 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
+/** A walk shorter than this stays on the map (metres; the places of a town are further apart). */
+const STEPS_AWAY = 5.5;
 /** A frame that took longer than this is followed by a rest, on the map (seconds). */
 const REST_OVER = 0.2;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
@@ -560,7 +562,7 @@ export function startScene({
   // where the kappa stands: at the current place (at the last one, once all are done)
   // Where the kappa stands: the place last gone into (remembered on this device, so coming back from a lesson
   // it is where you left it), else the current place (the last one, once all are done).
-  const atKey = placeKey(regionId);
+  const atKey = placeKey(regionId, stopsRef.current ?? []);
   const saved = stopsRef.current ? rememberedPlace(regionId, stopsRef.current) : null;
   const at = saved ?? startAt;
   if (arrive) {
@@ -614,6 +616,13 @@ export function startScene({
       focus.copy(road.getPointAt(u));
       camera.position.copy(focus).add(new THREE.Vector3(0, 19 * distance, 24 * distance));
       phase = { kind: "back", t: 0 };
+      return;
+    }
+    // The next square of a set is a few steps away: the kappa walks there on the map (unless a yokai waits on the road).
+    if (Math.abs(to - u) * length < STEPS_AWAY && meetState !== "waiting") {
+      target = to;
+      speed = ARRIVE_SPEED;
+      setWalking(true);
       return;
     }
     trip = { from: u, to, place: i };

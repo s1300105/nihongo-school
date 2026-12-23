@@ -1,7 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
-import { currentPlace, placeStops, type PlaceProgress } from "@/lib/journey";
+import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
 import { waitingOf } from "@/lib/lesson/mix";
 import { practiceIndex, practiceOf } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
@@ -151,8 +151,5 @@ export async function mayPlayPlace(s: Session, placeId: string, lesson: number):
   const progress = await loadPlaceProgress(s, row.rank);
   const place = progress.find((p) => p.id === placeId);
   if (!place) return false;
-  const stops = placeStops(progress.filter((p) => p.town === place.town), currentPlace(progress));
-  const stop = stops[[...progress.filter((p) => p.town === place.town)].sort((a, b) => a.number - b.number).findIndex((p) => p.id === placeId)];
-  const status = stop?.lessons.find((l) => l.n === lesson)?.status;
-  return !!status && status !== "locked";
+  return lessonOpen(place, currentPlace(progress), lesson);
 }

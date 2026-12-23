@@ -37,11 +37,12 @@ export const KAPPA_W = 150;
 // A yokai met on the road, drawn in 2D until it has a 3D model (lib/yokai.ts): the same artboard as the kappa's.
 export const YOKAI_W = 220;
 
-/** Where the place last gone into is remembered on this device. */
-export const placeKey = (regionId: string) => `journey-at:${regionId}`;
+/** Where the place last gone into is remembered on this device (its number among the town's squares, so a town whose
+ * places take a few squares each has a key of its own). */
+export const placeKey = (regionId: string, stops: Stop[]) => `journey-at:${regionId}${stops.some((s) => s.part) ? `:${stops.length}` : ""}`;
 /** The place last gone into on this device, if it is one of the town's and open. */
 export function rememberedPlace(regionId: string, stops: Stop[]): number | null {
-  const saved = Number(window.localStorage.getItem(placeKey(regionId)) ?? NaN);
+  const saved = Number(window.localStorage.getItem(placeKey(regionId, stops)) ?? NaN);
   return Number.isInteger(saved) && stops[saved] && stops[saved].state !== "locked" ? saved : null;
 }
 

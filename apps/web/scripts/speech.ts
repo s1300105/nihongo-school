@@ -26,6 +26,9 @@
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
  * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
  *
+ * The answers a lesson makes up (りんごはどれですか。これですか。) are read when tapped, so they are made too
+ * (lib/lesson/made-up.ts); what the voice misreads in them is fixed there, for all of them at once.
+ *
  * A line that sounds wrong (a misreading, an odd accent or pause) is fixed in content/syllabus/<rank>/speech-fixes.json:
  *   { "<the text as shown>": { "say": "<what to read instead, e.g. in kana, with 、 for a pause>" } }
  *   { "<the text as shown>": { "ssml": "<SSML inside <voice>, e.g. <prosody> or <break>>" } }
@@ -33,12 +36,15 @@
  *     Azure Speech Studio's Audio Content Creation; the path is relative to content/syllabus/<rank>)
  * A fixed line keeps its name (the player still finds it by its text) and is made again on every run.
  *
+ * --at-once 12 makes that many at a time (4 by default): for a long list.
+ *
  * Env: SPEECH_REGION (default japaneast), SUPABASE_URL (default the production project). The Azure key
  * (Ocp-Apim-Subscription-Key) and the Supabase secret key (apikey) are added by the session's network proxy; set
  * AZURE_SPEECH_KEY / SUPABASE_SECRET_KEY to send them yourself elsewhere.
  */
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
+import { madeUpLines } from "@/lib/lesson/made-up";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
 import { LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
@@ -181,9 +187,13 @@ async function main() {
   const words = lessonsOnly
     ? []
     : wordLines([...built.flatMap((b) => b.words.map((w) => ({ label: w.label, reading: w.reading }))), ...loadVocab().map((v) => ({ label: v.lemma, reading: v.reading }))]);
-  const lessonLines = speechLines(built);
-  const known = new Set(lessonLines.map((l) => `${l.voice}|${l.text}`));
-  const all = [...lessonLines, ...words.filter((l) => !known.has(`${l.voice}|${l.text}`))];
+  // (a line of the content and a made-up answer written alike are one recording: the content's reading is kept)
+  const byName = new Map<string, SpeechLine>();
+  for (const l of [...speechLines(built), ...words, ...madeUpLines(built)]) {
+    const key = `${l.voice}|${l.text}`;
+    if (!byName.has(key)) byName.set(key, l);
+  }
+  const all = [...byName.values()];
   const lines = lettersOnly ? all.filter(isLetter) : kappaOnly ? all.filter((l) => l.voice === "aoi") : all;
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
@@ -232,7 +242,7 @@ async function main() {
     }
     if (++done % 250 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
   };
-  await Promise.all(Array.from({ length: Math.min(4, todo.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(Number(flag("--at-once") ?? 4), todo.length) }, worker));
 }
 
 main().catch((e) => {

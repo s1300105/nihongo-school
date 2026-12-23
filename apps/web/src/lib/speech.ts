@@ -151,8 +151,8 @@ export function speechLines(
     dialogue: { who: string; ja: string }[];
     kana?: { label: string; rule: boolean; examples?: { kana: string }[] }[];
     read?: { kana: string }[];
-    call?: { lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
-    meet?: { lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
+    call?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
+    meet?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
   }[],
 ): SpeechLine[] {
   const reading = new Map<string, string>();
@@ -190,6 +190,7 @@ export function speechLines(
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt
     }
+    for (const t of [p.call, p.meet]) if (t?.from) for (const w of t.new ?? []) add(w.word, voiceOfCaller(t.from)); // the talk's new words, on its last page
     const talks: NonNullable<(typeof p)["call"]>["lines"] = [...(p.call?.lines ?? []), ...(p.meet?.lines ?? [])];
     for (const l of talks) {
       add(l.ja, voiceOfCaller(l.who));

@@ -539,7 +539,7 @@
   "温泉": {"pos": "noun", "note": "A hot spring, and a bath filled from one. 温泉に入ります: to go into (bathe in) a hot spring.", "related": ["お風呂"]},
   "お風呂": {"pos": "noun", "note": "A bath, read おふろ. The usual, polite word. To take a bath is お風呂に入ります, with に.", "related": ["風呂", "シャワー", "温泉"]},
   "風呂": {"pos": "noun", "note": "Bath, read ふろ: the plain word without お. You see it on signs (風呂は右) and in some people's talk; お風呂 is the usual word.", "related": ["お風呂"]},
-  "シャワー": {"pos": "noun", "note": "A shower. To take one is シャワーを浴びます.", "related": ["浴びる", "お風呂"]},
+  "シャワー": {"pos": "noun", "note": "A shower. シャワーはあそこです (the showers are over there).", "related": ["浴びる", "お風呂"]},
   "浴びる": {"group": "ru", "note": "To take (a shower), to pour water over yourself: シャワーを浴びます. Polite: 浴びます; て-form: 浴びて.", "related": ["シャワー"]},
   "ホテル": {"pos": "noun", "note": "A hotel. In this town it is an old-style hot-spring hotel.", "related": ["部屋"]},
   "部屋": {"pos": "noun", "note": "A room: 私の部屋 (my room). Polite, about someone else's room: お部屋.", "related": ["ホテル", "家"]},

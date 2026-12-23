@@ -41,7 +41,7 @@
     ["午前十一時の電車も小さいですか。", "Is the 11:00 a.m. train small too?"],
     ["かっぱさんの時計は何時ですか。", "What time is it by Kappa's watch?"],
     ["今、午後四時です。", "It's 4:00 p.m. now."],
-    ["午前ですか、午後ですか。", "Is it a.m. or p.m.?"],
+    ["午前ですか、午後ですか。", "Is it a.m. or p.m.?", ["午後ですか、午前ですか。"]],
     ["時間ですよ。", "It's time, you know."],
     ["電車の時間は何時ですか。", "What time is the train?"],
     ["電車の時間です。行きますか。", "It's time for the train. Are you going?"],

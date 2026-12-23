@@ -63,8 +63,9 @@ export function recallRun(words: readonly BuiltWord[], known: readonly BuiltWord
   return picked.length < RECALL_MIN ? null : { x: { kind: "recall", items: picked.map((w) => recallItem(w, known)) }, codes: picked.map((w) => w.code) };
 }
 
-// One sound off in a word of four or more is how it was heard, not another word.
-const CLOSE = 0.75;
+// One sound off in a word of three, or two in a word of five, is how it was heard, not another word (the user,
+// 2026-12-23: not too strict). In a word of two it is another word: いす for いぬ.
+const CLOSE = 0.6;
 // (the ending every verb shares says nothing of which verb it is: かいます, あいます)
 const stem = (s: string) => s.replace(/(します|する|ます)$/, "") || s;
 const nearly = (a: string, b: string) => closeness(stem(a), stem(b)) >= CLOSE;
@@ -73,9 +74,10 @@ const read = (s: string) => rubyOf(s).map((p) => p.ruby ?? p.text).join("");
 const bare = (s: string) => s.replace(/^(えーっと|えーと|えっと|ええと|うーんと?|あのー)[\s、]*/, "").replace(/(です|だ)?[ねよか]?[。.！!？?]*$/, "");
 
 /**
- * Whether the word was said. `heard` is the recognizer's candidates. Much stricter than for a sentence read aloud
+ * Whether the word was said. `heard` is the recognizer's candidates. Lenient, but stricter than for a sentence read aloud
  * (saidRight): nothing is on the screen to read, so another word (いす for いぬ) must not pass. A word heard in kana,
- * in other kanji of the same sound that the content reads, or with its number in digits is the same word.
+ * in other kanji of the same sound that the content reads, or with its number in digits is the same word, and so is one
+ * heard inside a longer phrase.
  */
 export function saidWord(heard: readonly string[], item: Pick<RecallItem, "answers" | "near">): boolean {
   const sounds = (h: string) => [h, bare(h)].flatMap((x) => [...withNumbersRead(x), read(x), numbersAsDigits(x)].map(bySound)).filter(Boolean);
@@ -85,5 +87,6 @@ export function saidWord(heard: readonly string[], item: Pick<RecallItem, "answe
   if (said.some((g) => g.some((h) => right.has(h)))) return true;
   // (compared in kana only: one kanji off is another word)
   const kana = [...right].filter((r) => /^[ぁ-ゖ]+$/.test(r));
-  return said.some((g) => !g.some((h) => near.has(h)) && g.some((h) => kana.some((r) => nearly(h, r))));
+  const whole = [...right].filter((r) => r.length >= (/[一-鿿]/.test(r) ? 2 : 3));
+  return said.some((g) => !g.some((h) => near.has(h)) && g.some((h) => kana.some((r) => nearly(h, r)) || whole.some((r) => h.includes(r))));
 }

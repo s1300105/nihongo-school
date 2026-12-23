@@ -34,6 +34,8 @@ describe("saidWord", () => {
     expect(said(aunt, "おばあさん")).toBe(false);
     expect(said(grandma, "おばさん")).toBe(false);
     expect(said(hospital, "びょおいん")).toBe(true);
+    const fish = word("魚", "さかな", "fish");
+    expect([said(fish, "さかの"), said(fish, "ひなた"), said(fish, "大きいさかなを")]).toEqual([true, false, true]);
   });
   it("takes any known word with that meaning, a verb's polite form, する, and a number in digits", () => {
     expect([said(blue, "青い"), said(isBlue, "青")]).toEqual([true, true]);

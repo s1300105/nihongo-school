@@ -66,7 +66,9 @@
     ["毎晩、ラジオを聞きます。", "I listen to the radio every night."],
     ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
     ["一緒に図書館に行きませんか。", "Won't you go to the library with me?"],
-    ["今朝のニュースを聞きましたか。", "Did you hear this morning's news?"]
+    ["今朝のニュースを聞きましたか。", "Did you hear this morning's news?"],
+    ["晩は友達と一緒に音楽を聞きます。", "In the evening I listen to music with a friend."],
+    ["おかえりなさい。公園で遊びましたか。", "Welcome home. Did you play in the park?"]
   ],
   "dialogue": [
     ["kitsune", "一緒に散歩に行きませんか。", "Would you like to go for a walk together?"],

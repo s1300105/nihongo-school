@@ -71,7 +71,8 @@
     ["スカートとズボンがあります。", "There are skirts and trousers."],
     ["帽子を取ってください。", "Please take off your hat."],
     ["あの人のコートは高いです。", "The coat of that person over there is expensive."],
-    ["この店にスカートはありますか。", "Does this shop have skirts?"]
+    ["この店にスカートはありますか。", "Does this shop have skirts?"],
+    ["この本はおもしろいです。ちょっと見せてください。", "This book looks interesting. Please let me see it for a moment."]
   ],
   "dialogue": [
     ["kitsune", "十時の船はここです。ここに並んでください。", "The 10:00 boat is here. Please line up here."],

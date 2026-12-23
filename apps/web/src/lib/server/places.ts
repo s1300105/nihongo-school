@@ -43,7 +43,7 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
 
 /** How many places back a lesson draws review sentences from. */
 const LOOK_BACK = 8;
-/** Beyond those, the places of the words that wait most to be met again: from how many words, and how many places. */
+/** Beyond those, the places of the words and grammar that wait most to be met again: from how many words, and how many places. */
 const BACK_WORDS = 8;
 const BACK_PLACES = 4;
 
@@ -75,9 +75,9 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
   const index = practiceIndex(lesson);
   if (index > practice) return null;
   const earlier = content.filter((p) => p.seq < place.seq && p.seq >= place.seq - LOOK_BACK);
-  // The words met at places before this one that wait most to be met again, and the places that teach them.
+  // The words and grammar met at places before this one that wait most to be met again, and the places that teach them.
   const seqOf = new Map(items.map((i) => [i.code, i.seq]));
-  const met = (seen ?? []).filter((x) => x.seen > 0 && x.code.startsWith("V") && (seqOf.get(x.code) ?? Infinity) < place.seq).map((x) => x.code as string);
+  const met = (seen ?? []).filter((x) => x.seen > 0 && /^[VG]/.test(x.code) && (seqOf.get(x.code) ?? Infinity) < place.seq).map((x) => x.code as string);
   const waiting = waitingOf(met, new Map(((memory ?? []) as Memory[]).map((m) => [m.code, m])), new Date());
   const far = [...waiting].filter(([c]) => seqOf.get(c)! < place.seq - LOOK_BACK).sort((a, b) => b[1] - a[1]);
   const farSeqs = [...new Set(far.slice(0, BACK_WORDS).map(([c]) => seqOf.get(c)!))].slice(0, BACK_PLACES);

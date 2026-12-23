@@ -67,7 +67,9 @@
     ["天気が悪いですから、図書館で本を読みます。", "The weather is bad, so I'll read a book at the library."],
     ["祭りで友達に会いました。そして、一緒に花火を見ました。", "I met a friend at the festival. And we watched the fireworks together."],
     ["お茶を飲みました。それから、駅に行きました。", "I drank green tea. Then I went to the station."],
-    ["この店は狭いです。しかし、人が多いです。", "This shop is small. However, there are a lot of people here."]
+    ["この店は狭いです。しかし、人が多いです。", "This shop is small. However, there are a lot of people here."],
+    ["あの橋は低いです。でも、丈夫です。", "That bridge is low, but it's sturdy."],
+    ["違います。でも、いい質問です。", "That's not right, but it's a good question."]
   ],
   "dialogue": [
     ["chochin", "今日の祭りはとても楽しかったです！", "Today's festival was great fun!"],

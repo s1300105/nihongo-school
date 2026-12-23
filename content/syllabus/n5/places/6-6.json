@@ -56,7 +56,11 @@
     ["コップを洗って、返します。", "I'll wash the cups and give them back."],
     ["かばんを開けて、切符を出しました。", "I opened my bag and took out my ticket."],
     ["お兄さんに頼んで、お皿を借りました。", "I asked the older brother and borrowed some plates."],
-    ["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."]
+    ["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."],
+    ["両親を呼びます。", "I'll call my parents over."],
+    ["奥さんに本を貸しました。", "I lent a book to his wife."],
+    ["靴を履いて、出かけます。", "I'll put on my shoes and go out."],
+    ["シャツを返します。", "I'll give the shirt back."]
   ],
   "dialogue": [
     ["kitsune", "雨ですね。中に入りましょう。", "It's raining. Let's go inside."],

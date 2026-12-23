@@ -69,7 +69,11 @@
     ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."],
     ["どなたの傘ですか。", "Whose umbrella is it?"],
     ["ありがとうございます。でも、もう結構です。", "Thank you, but I've had enough."],
-    ["ほかに何かありますか。", "Is there anything else?"]
+    ["ほかに何かありますか。", "Is there anything else?"],
+    ["今年は皆さんと旅行をしました。", "This year I travelled with everyone."],
+    ["じゃ、また明日。", "Well then, see you tomorrow."],
+    ["では、皆さん、ありがとうございました。", "Well then, thank you, everyone."],
+    ["みんなの話は本当です。", "Everyone's story is true."]
   ],
   "dialogue": [
     ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],

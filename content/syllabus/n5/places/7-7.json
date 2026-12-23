@@ -60,7 +60,11 @@
     ["私は料理を作るのが下手です。", "I'm bad at cooking."],
     ["友達は写真を撮るのが上手です。", "My friend is good at taking photos."],
     ["日本語を話すのが好きです。", "I like speaking Japanese."],
-    ["かっぱさんは歌うのが好きですか。", "Does Kappa like singing?"]
+    ["かっぱさんは歌うのが好きですか。", "Does Kappa like singing?"],
+    ["猫が生まれました。", "Some kittens were born."],
+    ["机の下に犬がいます。", "There's a dog under the desk."],
+    ["台所に猫がいます。", "There's a cat in the kitchen."],
+    ["そちらの犬はかわいいですね。", "The dog there by you is cute."]
   ],
   "dialogue": [
     ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may have fun in this room. There's a TV, books and more."],

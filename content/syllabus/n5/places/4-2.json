@@ -59,7 +59,8 @@
     ["一時まで村の人と休みます。", "I rest with the village people until 1:00."],
     ["友達はどこの会社に勤めますか。", "Which company will your friend work for?"],
     ["教室に生徒がふたりいます。", "There are two pupils in the classroom."],
-    ["友達のクラスは何人ですか。", "How many students are in your friend's class?"]
+    ["友達のクラスは何人ですか。", "How many students are in your friend's class?"],
+    ["いってきます。今日は仕事です。", "I'm off! I've got work today."]
   ],
   "dialogue": [
     ["kitsune", "ここはお茶の会社です。私は今週、ここで働きます。", "This is a green tea company. I'm working here this week."],

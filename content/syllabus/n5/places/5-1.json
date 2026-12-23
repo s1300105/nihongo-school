@@ -69,7 +69,8 @@
     ["村の朝は寒いですか。", "Is it cold in the village in the morning?"],
     ["午後はくもりますか。", "Will it cloud over in the afternoon?"],
     ["午後からはれますか。", "Will it clear up in the afternoon?"],
-    ["海の近くは涼しいですよ。", "It's cool by the sea, you know."]
+    ["海の近くは涼しいですよ。", "It's cool by the sea, you know."],
+    ["涼しいですね。お茶はいかがですか。", "It's cool, isn't it? How about some tea?"]
   ],
   "dialogue": [
     ["chochin", "こんばんは！ようこそ！", "Good evening! Welcome!"],

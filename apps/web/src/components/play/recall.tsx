@@ -21,7 +21,7 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [heard, setHeard] = useState<string | null>(null);
+  const [heard, setHeard] = useState(false); // (what was heard is not shown: the user, 2026-12-23)
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
@@ -81,7 +81,7 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
     r.onresult = (e) => {
       if (rec.current !== r) return;
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(alts[0] ?? "");
+      setHeard(true);
       setProblem(null);
       if (saidWord(alts, item)) settle(true);
       else if (tries + 1 >= TRIES) settle(false);
@@ -96,7 +96,6 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
     };
     rec.current = r;
     setListening(true);
-    setHeard(null);
     setProblem(null);
     r.start();
     timer.current = setTimeout(() => {
@@ -112,7 +111,7 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
     setMarks(now);
     if (last) return finish(now);
     stopSpeaking();
-    setHeard(null);
+    setHeard(false);
     setTries(0);
     setProblem(null);
     setAt(at + 1);
@@ -159,12 +158,6 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
         <p aria-live="polite" className="text-sm font-bold text-stone-500">
           {mark === true ? "Nice!" : mark === false ? "Say it once to yourself, then go on" : listening ? "Listening…" : tries ? "Not quite. Try once more" : "Tap and say the Japanese word"}
         </p>
-        {heard !== null ? (
-          <p className="jp rounded-2xl bg-stone-100 px-4 py-2 text-lg">
-            <span className="mr-2 text-sm font-bold text-stone-500">I heard:</span>
-            {heard || "…"}
-          </p>
-        ) : null}
         {problem ? (
           <p role="alert" className="text-sm font-bold text-rose-600">
             {problem}

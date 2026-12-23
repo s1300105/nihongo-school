@@ -10,7 +10,8 @@
     "泥棒": ["thief", "泥棒に財布を盗まれました。", "My wallet was stolen by a thief."],
     "警察": ["police", "警察に電話しました。", "I called the police."],
     "法律": ["law", "法律の本を読みます。", "I read books about law."],
-    "政治": ["politics", "政治の話はむずかしいです。", "Talk about politics is hard."]
+    "政治": ["politics", "政治の話はむずかしいです。", "Talk about politics is hard."],
+    "彼ら": ["they; them (people)", "彼らは猫又さんの客です。", "They are Nekomata's guests."]
   },
   "grammar": {
     "G162": {
@@ -57,7 +58,10 @@
     ["法律を勉強するのは大切です。", "Studying law is important."],
     ["政治の仕事は大変です。", "Political work is hard."],
     ["彼は先月、入院しました。", "He went into hospital last month."],
-    ["彼女は金持ちの客の世話をしました。", "She looked after the rich guest."]
+    ["彼女は金持ちの客の世話をしました。", "She looked after the rich guest."],
+    ["彼らは猫又さんの客です。", "They are Nekomata's guests."],
+    ["彼らは大きい部屋に泊まりました。", "They stayed in a big room."],
+    ["彼らは泥棒じゃありません。", "They aren't thieves."]
   ],
   "dialogue": [
     ["villager", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],

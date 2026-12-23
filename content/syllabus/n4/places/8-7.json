@@ -6,7 +6,10 @@
     "やはり": ["as expected; after all", "やはり、旅行の話がいちばんです。", "After all, travel stories are the best."],
     "アメリカ": ["America", "アメリカの人の夢も食べました。", "I've eaten the dreams of people from America too."],
     "アジア": ["Asia", "日本はアジアの国です。", "Japan is a country in Asia."],
-    "アフリカ": ["Africa", "アフリカには、大きい動物がいます。", "There are big animals in Africa."]
+    "アフリカ": ["Africa", "アフリカには、大きい動物がいます。", "There are big animals in Africa."],
+    "貿易": ["trade (between countries)", "日本はアジアの国と貿易をします。", "Japan trades with countries in Asia."],
+    "輸出": ["export; (with する) to export", "この町は魚を輸出します。", "This town exports fish."],
+    "輸入": ["import; (with する) to import", "この店は外国の品物を輸入します。", "This shop imports goods from abroad."]
   },
   "grammar": {
     "G138": {
@@ -55,7 +58,16 @@
     ["この坂は、いつ終わるのかしら。", "I wonder when this slope will end."],
     ["世界の小説を読みました。", "I read novels from around the world."],
     ["毎日学校に通うのは、なかなか大変です。", "Going to school every day is quite hard."],
-    ["郊外の家は、やはり静かです。", "Houses in the suburbs are quiet, as expected."]
+    ["郊外の家は、やはり静かです。", "Houses in the suburbs are quiet, as expected."],
+    ["日本はアジアの国と貿易をします。", "Japan trades with countries in Asia."],
+    ["お父さんの仕事は貿易です。", "My father works in trade."],
+    ["貿易の船が港に来ました。", "A trading ship came into the harbor."],
+    ["この町は魚を輸出します。", "This town exports fish."],
+    ["お茶を外国に輸出します。", "We export green tea abroad."],
+    ["日本はアメリカに車を輸出します。", "Japan exports cars to America."],
+    ["この店は外国の品物を輸入します。", "This shop imports goods from abroad."],
+    ["外国から果物を輸入します。", "We import fruit from abroad."],
+    ["輸入の本は高いです。", "Imported books are expensive."]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],

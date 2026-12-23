@@ -7,7 +7,8 @@
     "ところ": ["place, spot", "ここはいいところですね。", "This is a nice place, isn't it?"],
     "デパート": ["department store", "町にデパートがあります。", "There's a department store in the town."],
     "銀行": ["bank", "銀行は駅の前にあります。", "The bank is in front of the station."],
-    "食堂": ["cafeteria, dining hall; simple restaurant", "学校の食堂でカレーを食べました。", "I had curry in the school cafeteria."]
+    "食堂": ["cafeteria, dining hall; simple restaurant", "学校の食堂でカレーを食べました。", "I had curry in the school cafeteria."],
+    "大使館": ["embassy", "大使館は駅の近くにあります。", "The embassy is near the station."]
   },
   "grammar": {
     "G66": {
@@ -59,7 +60,10 @@
     ["デパートはあちらです。", "The department store is over there."],
     ["いただきます。この食堂のカレーはおいしいですね。", "Let's eat! The curry at this diner is good."],
     ["ごちそうさまでした。いいレストランでした。", "Thank you for the meal. It was a good restaurant."],
-    ["このデパートには三回来たことがあります。", "I've been to this department store three times."]
+    ["このデパートには三回来たことがあります。", "I've been to this department store three times."],
+    ["大使館は駅の近くにあります。", "The embassy is near the station."],
+    ["国の大使館に行ったことがあります。", "I've been to my country's embassy."],
+    ["町で、大使館に行ったり、買い物をしたりしました。", "In the town I went to the embassy, did some shopping and so on."]
   ],
   "dialogue": [
     ["tanuki", "国の町に、デパートがありますか。", "Are there department stores in the towns in your country?"],

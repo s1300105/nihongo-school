@@ -10,8 +10,7 @@
     "九": ["nine (also read く)", "七、八、九。", "Seven, eight, nine."],
     "十": ["ten", "十、九、八、七、六。", "Ten, nine, eight, seven, six."],
     "ゼロ": ["zero", "ゼロ、一、二、三。", "Zero, one, two, three."],
-    "番号": ["number (a phone or ticket number)", "たぬきさんの番号は五、九、二ですか。", "Is Tanuki's number 5-9-2?"],
-    "零": ["zero (written; read れい)", "ゼロは零です。", "Zero is 零."]
+    "番号": ["number (a phone or ticket number)", "たぬきさんの番号は五、九、二ですか。", "Is Tanuki's number 5-9-2?"]
   },
   "grammar": {
   },
@@ -31,9 +30,9 @@
     ["先生の番号は七、ゼロ、八ですか。", "Is the teacher's number 7-0-8?"],
     ["いいえ、七、ゼロ、四です。", "No, it's 7-0-4."],
     ["きつねさんの番号は七、ゼロ、四です。", "Kitsune's number is 7-0-4."],
-    ["ゼロは零です。", "Zero is 零."],
-    ["零はゼロですか。", "Is 零 zero?"],
-    ["はい、零はゼロです。", "Yes, 零 is zero."],
+    ["ゼロですか。", "Is it zero?"],
+    ["はい、ゼロです。", "Yes, it's zero."],
+    ["いいえ、ゼロじゃないです。", "No, it's not zero."],
     ["十ですか。", "Is it ten?"]
   ],
   "dialogue": [

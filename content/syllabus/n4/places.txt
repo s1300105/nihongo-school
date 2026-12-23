@@ -13,7 +13,6 @@ know: 君 〜君
 grammar: G154
 -- 2 | The warehouse | 倉庫で荷物を数える | Say who gave what to whom
 use: 贈り物 プレゼント もらう くれる 品物 送る 届ける
-know: 貿易 輸出 輸入
 grammar: G117
 -- 3 | The sail loft | 帆布の店で布を選ぶ | Say what you want in plain speech
 use: 包む 糸 木綿 絹 選ぶ 柔らかい 堅い 細かい 工場
@@ -63,7 +62,7 @@ use: 水泳 浅い 深い 危険 安全 怖い テニス
 grammar: G143
 -- 7 | The lookout hut | 浜の見張り小屋 | Give advice
 use: 注意 熱 具合 気分 眠い 怪我 しっかり 喉 血
-know: 注射 医学 アルコール
+know: 注射 アルコール
 grammar: G101
 -- 8 | The teahouse bench | 茶屋の縁台で確かめる | Ask whether something happened
 use: 確か 調べる 正しい 意見 反対 喧嘩 けれど
@@ -125,11 +124,11 @@ know: 火事 場合 事故
 grammar: G130
 -- 4 | The net-drying yard | 網干し場 | Say "if" with ば
 use: 力 投げる 打つ 下げる 上がる 下がる 立てる
-know: 割合 以下
+know: 割合
 grammar: G131
 -- 5 | The boat shed | 舟小屋で道具を直す | Say what always happens when you do something
 use: 道具 直す 直る 故障 鳴る ベル 動く
-know: 技術 工業
+know: 技術
 grammar: G132
 -- 6 | The lookout | 見張り台 | Say "if that's so"
 use: 両方 別 または 代わり 都合 無理 だめ
@@ -154,7 +153,7 @@ know: オートバイ 汽車
 grammar: G124
 -- 2 | The little port | 島の港で人魚に会う | Say what you can and can't do
 use: 慣れる できるだけ なるべく 背中 腕 指 首
-know: 僕 彼ら
+know: 僕
 grammar: G111
 -- 3 | The stone steps | 石段の坂道 | Say what is easy or hard to do
 use: 急 踏む 通る 隅 真ん中 周り
@@ -233,7 +232,7 @@ use: 謝る 失敗 じゃま 適当
 grammar: G164 G174
 -- 4 | The courier yard | 問屋場 | Say what was done to you
 use: 盗む ほめる 起こす お金持ち 金持ち 彼 彼女
-know: 泥棒 警察 法律 政治
+know: 泥棒 警察 法律 政治 彼ら
 grammar: G162
 -- 5 | The inn kitchen | 旅籠の台所で料理を焼きすぎる | Say what you finished or ended up doing
 use: 焼く 焼ける 食事 ごちそう
@@ -262,7 +261,7 @@ know: 文法 発音
 grammar: G135 G175
 -- 2 | The signpost | 石の道しるべ | Say what should be so
 use: 以上 以外 こう そんな あんな ああ 湖
-know: 経済 産業 生産
+know: 経済 産業 生産 工業 以下
 grammar: G146 G171
 -- 3 | The pampas grass | すすきの原 | Say what you wish you had done
 use: 機会 行う 受ける 過ぎる
@@ -274,7 +273,7 @@ know: パソコン コンピュータ ソフト 課長 部長
 grammar: G137
 -- 5 | The diary | 旅の日記 | Talk about doing things as a noun
 use: 日記 小説 辞典 引き出す
-know: 翻訳 リポート テキスト 文学 講義
+know: 翻訳 リポート テキスト 文学 講義 医学
 grammar: G157
 -- 6 | The evening bell | 夕暮れの鐘で、ふるさとの暮らしを話す | Say how often you do things at home
 use: 通う 昼休み 開く 郊外
@@ -282,7 +281,7 @@ know: ガソリン ガソリンスタンド
 grammar: G160 G176
 -- 7 | The last slope | 峠の最後の坂 | Say what you hope for
 use: 世界 最も なかなか やはり
-know: アメリカ アジア アフリカ
+know: アメリカ アジア アフリカ 貿易 輸出 輸入
 grammar: G138 G179
 -- 8 | The view of the old capital | 古都の屋根が見える所 | Talk about the whole journey
 use: 特に 例えば やっぱり なるほど うち

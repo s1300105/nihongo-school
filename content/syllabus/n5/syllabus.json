@@ -887,15 +887,6 @@
      "tier": "use",
      "meaning": "number",
      "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0615",
-     "label": "零",
-     "reading": "れい",
-     "tier": "know",
-     "meaning": "zero",
-     "pos": "noun"
     }
    ]
   },
@@ -1252,15 +1243,6 @@
      "reading": "ともだち",
      "tier": "use",
      "meaning": "friend",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0335",
-     "label": "大使館",
-     "reading": "たいしかん",
-     "tier": "know",
-     "meaning": "embassy",
      "pos": "noun"
     }
    ]
@@ -2633,6 +2615,15 @@
      "tier": "use",
      "meaning": "exactly",
      "pos": "adverb"
+    },
+    {
+     "kind": "word",
+     "code": "V0615",
+     "label": "零",
+     "reading": "れい",
+     "tier": "know",
+     "meaning": "zero",
+     "pos": "noun"
     },
     {
      "kind": "grammar",
@@ -4757,24 +4748,6 @@
      "tier": "use",
      "meaning": "summer holiday",
      "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V0265",
-     "label": "さ来年",
-     "reading": "さらいねん",
-     "tier": "know",
-     "meaning": "year after next",
-     "pos": "adverb"
-    },
-    {
-     "kind": "word",
-     "code": "V0062",
-     "label": "おととし",
-     "reading": "おととし",
-     "tier": "know",
-     "meaning": "year before last",
-     "pos": "adverb"
     },
     {
      "kind": "word",
@@ -7901,6 +7874,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V0062",
+     "label": "おととし",
+     "reading": "おととし",
+     "tier": "know",
+     "meaning": "year before last",
+     "pos": "adverb"
+    },
+    {
      "kind": "grammar",
      "code": "G65",
      "label": "〜たことが あります",
@@ -7989,6 +7971,15 @@
      "reading": "しょくどう",
      "tier": "know",
      "meaning": "dining hall",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0335",
+     "label": "大使館",
+     "reading": "たいしかん",
+     "tier": "know",
+     "meaning": "embassy",
      "pos": "noun"
     },
     {
@@ -8272,6 +8263,15 @@
      "tier": "know",
      "meaning": "metre",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0265",
+     "label": "さ来年",
+     "reading": "さらいねん",
+     "tier": "know",
+     "meaning": "year after next",
+     "pos": "adverb"
     },
     {
      "kind": "grammar",

@@ -176,33 +176,6 @@
      "pos": "verb"
     },
     {
-     "kind": "word",
-     "code": "V1509",
-     "label": "貿易",
-     "reading": "ぼうえき",
-     "tier": "know",
-     "meaning": "trade",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1559",
-     "label": "輸出",
-     "reading": "ゆしゅつ",
-     "tier": "know",
-     "meaning": "to export",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1560",
-     "label": "輸入",
-     "reading": "ゆにゅう",
-     "tier": "know",
-     "meaning": "to import",
-     "pos": "noun"
-    },
-    {
      "kind": "grammar",
      "code": "G117",
      "label": "あげる・くれる・もらう（物）",
@@ -1609,15 +1582,6 @@
      "reading": "ちゅうしゃ",
      "tier": "know",
      "meaning": "injection",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1021",
-     "label": "医学",
-     "reading": "いがく",
-     "tier": "know",
-     "meaning": "medical science",
      "pos": "noun"
     },
     {
@@ -3145,15 +3109,6 @@
      "pos": "noun"
     },
     {
-     "kind": "word",
-     "code": "V1019",
-     "label": "以下",
-     "reading": "いか",
-     "tier": "know",
-     "meaning": "less than",
-     "pos": ""
-    },
-    {
      "kind": "grammar",
      "code": "G131",
      "label": "〜ば／〜れば",
@@ -3242,15 +3197,6 @@
      "reading": "ぎじゅつ",
      "tier": "know",
      "meaning": "art, technology, skill",
-     "pos": "noun"
-    },
-    {
-     "kind": "word",
-     "code": "V1192",
-     "label": "工業",
-     "reading": "こうぎょう",
-     "tier": "know",
-     "meaning": "the manufacturing industry",
      "pos": "noun"
     },
     {
@@ -3770,15 +3716,6 @@
      "reading": "ぼく",
      "tier": "know",
      "meaning": "I (used by males)",
-     "pos": "pronoun"
-    },
-    {
-     "kind": "word",
-     "code": "V1127",
-     "label": "彼ら",
-     "reading": "かれら",
-     "tier": "know",
-     "meaning": "they",
      "pos": "pronoun"
     },
     {
@@ -5680,6 +5617,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V1127",
+     "label": "彼ら",
+     "reading": "かれら",
+     "tier": "know",
+     "meaning": "they",
+     "pos": "pronoun"
+    },
+    {
      "kind": "grammar",
      "code": "G162",
      "label": "受け身（〜られる）",
@@ -6317,6 +6263,24 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V1192",
+     "label": "工業",
+     "reading": "こうぎょう",
+     "tier": "know",
+     "meaning": "the manufacturing industry",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1019",
+     "label": "以下",
+     "reading": "いか",
+     "tier": "know",
+     "meaning": "less than",
+     "pos": ""
+    },
+    {
      "kind": "grammar",
      "code": "G146",
      "label": "〜はずです",
@@ -6605,6 +6569,15 @@
      "pos": "noun"
     },
     {
+     "kind": "word",
+     "code": "V1021",
+     "label": "医学",
+     "reading": "いがく",
+     "tier": "know",
+     "meaning": "medical science",
+     "pos": "noun"
+    },
+    {
      "kind": "grammar",
      "code": "G157",
      "label": "〜こと／〜の（名詞にする）",
@@ -6763,6 +6736,33 @@
      "reading": "アフリカ",
      "tier": "know",
      "meaning": "Africa",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1509",
+     "label": "貿易",
+     "reading": "ぼうえき",
+     "tier": "know",
+     "meaning": "trade",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1559",
+     "label": "輸出",
+     "reading": "ゆしゅつ",
+     "tier": "know",
+     "meaning": "to export",
+     "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V1560",
+     "label": "輸入",
+     "reading": "ゆにゅう",
+     "tier": "know",
+     "meaning": "to import",
      "pos": "noun"
     },
     {

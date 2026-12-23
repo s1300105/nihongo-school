@@ -11,7 +11,7 @@
     "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is tea."],
     "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
     "工業": ["manufacturing (making things in factories)", "この町は工業の町です。", "This town is an industrial town."],
-    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are ten or under."]
+    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are 10 or under."]
   },
   "grammar": {
     "G146": {
@@ -26,7 +26,7 @@
   "sentences": [
     ["三時間以上歩きました。", "We walked for at least three hours."],
     ["百人以上の客が来ました。", "At least 100 guests came."],
-    ["十キロ以上は歩けません。", "I can't walk ten kilometers or more."],
+    ["十キロ以上は歩けません。", "I can't walk 10 kilometers or more."],
     ["獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
     ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."],
     ["日曜日以外は、毎日働きます。", "I work every day except Sunday."],
@@ -73,7 +73,7 @@
     ["この町は工業の町です。", "This town is an industrial town."],
     ["工業が盛んな町で働いています。", "I work in a town where manufacturing is thriving."],
     ["この国は工業が盛んです。", "Manufacturing is big in this country."],
-    ["子どもは十歳以下です。", "The children are ten or under."],
+    ["子どもは十歳以下です。", "The children are 10 or under."],
     ["三人以下で来てください。", "Please come in groups of three or fewer."],
     ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
   ],
@@ -86,7 +86,7 @@
     ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a lake as big as that over there."]
   ],
   "questions": [
-    ["What is written on the stone?", "Two kilometers to the lake", "Ten kilometers to the town", "No entry"],
+    ["What is written on the stone?", "Two kilometers to the lake", "10 kilometers to the town", "No entry"],
     ["What does Baku eat?", "Only dreams", "Fish and rice", "Sweets"],
     ["What can you see at the end?", "A big lake", "A big castle", "A lighthouse"]
   ],

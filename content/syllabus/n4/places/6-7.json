@@ -41,7 +41,7 @@
     ["一度しか練習しませんでした。", "I only practiced once."],
     ["お金が百円しかありません。", "I only have 100 yen."],
     ["試合まで一時間しかありません。", "There's only an hour until the contest."],
-    ["かっぱさんは魚しか食べません。", "Kappa eats nothing but fish."],
+    ["かっぱさんは昼ご飯に魚しか食べませんでした。", "Kappa had only fish for lunch.", ["昼ご飯にかっぱさんは魚しか食べませんでした。"]],
     ["この町には城が一つしかありません。", "This town has only one castle."],
     ["川の水はほとんど動きません。", "The river water hardly moves."],
     ["全然知りませんでした。", "I didn't know at all."],
@@ -66,7 +66,7 @@
     ["oni", "そうだね。試合まで一時間しかない。もう一度練習するよ。", "Right. There's only an hour until the contest. I'll practice once more."]
   ],
   "questions": [
-    ["How many times did Oni practice the new song?", "Only once", "Ten times", "Never"],
+    ["How many times did Oni practice the new song?", "Only once", "10 times", "Never"],
     ["What is at the venue?", "A big screen", "A piano", "A boat"],
     ["How long until the contest?", "Only an hour", "A day", "Thirty minutes"]
   ],

@@ -40,6 +40,7 @@ import {
 } from "./views";
 import { FixView, HomeworkIntro } from "./homework";
 import { MarkView } from "./notebook";
+import { moodOf, type Progress } from "@/lib/lesson/kappa-mood";
 import { RecallView } from "./recall";
 
 /** The exercise as it is asked without sound: heard sentences and words given as text instead. */
@@ -82,6 +83,10 @@ type PlayerProps = {
   character?: "kappa" | YokaiId; // who reacts (the kappa; the tengu at his gate)
 };
 
+/** A page of Kappa's notebook, and whether he made a mistake on it. */
+const isPage = (e: Exercise) => e.kind === "fix" || e.kind === "mark";
+const hasMistake = (e: Exercise | undefined) => (e?.kind === "fix" && !e.grade?.handedRight) || (e?.kind === "mark" && e.lines.some((l) => l.mistake));
+
 function Play({
   exercises,
   finish,
@@ -110,6 +115,7 @@ function Play({
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
   const quitBox = useModal<HTMLDivElement>(quit, () => setQuit(false));
+  const [mended, setMended] = useState<ReadonlySet<number>>(new Set()); // where in the queue a mistake of Kappa's was put right
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
   const [rested, setRested] = useState(false); // a long lesson stops once, halfway
   const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === Math.floor(exercises.length / 2);
@@ -143,6 +149,12 @@ function Play({
   const doneSteps = pos + (checked ? 1 : 0);
   const progress = queue.length ? doneSteps / queue.length : 1;
 
+  // How Kappa hands in this page of his notebook: by what was corrected on the pages before it.
+  const notebook: Progress = {
+    mood: moodOf([...mended].filter((p) => p < pos).length, exercises.filter(isPage).length),
+    last: !queue.slice(pos + 1).some((i) => isPage(exercises[i])),
+  };
+
   const onAnswer = useCallback((a: Answer) => {
     answer.current = a;
     setReady(a.ready);
@@ -170,9 +182,10 @@ function Play({
     if (!given.current.has(index) && answer.current.given !== undefined) given.current.set(index, answer.current.given);
     // (a page of Kappa's notebook is put right on the spot, not asked again)
     record(right, x?.kind !== "mark");
+    if (right && hasMistake(x)) setMended((m) => new Set(m).add(pos));
     if (!once) setResult({ right, correct: answer.current.correct, hint: answer.current.hint });
     setChecked(true);
-  }, [graded, checked, record, x?.kind, once, index]);
+  }, [graded, checked, record, x, once, index, pos]);
 
   // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
   // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).
@@ -388,9 +401,9 @@ function Play({
           ) : x.kind === "spot" ? (
             <SpotView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "fix" ? (
-            introSeen ? <FixView x={x} checked={checked} onAnswer={onAnswer} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
+            introSeen ? <FixView x={x} checked={checked} onAnswer={onAnswer} progress={notebook} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
           ) : x.kind === "mark" ? (
-            introSeen ? <MarkView x={x} checked={checked} onAnswer={onAnswer} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
+            introSeen ? <MarkView x={x} checked={checked} onAnswer={onAnswer} progress={notebook} /> : <HomeworkIntro onDone={() => setIntroSeen(true)} />
           ) : x.kind === "truefalse" ? (
             <TrueFalseView x={x} checked={checked} onAnswer={onAnswer} />
           ) : x.kind === "comprehend" ? (

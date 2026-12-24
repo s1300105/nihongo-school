@@ -49,9 +49,10 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
       return m.options[picks.get(k)!] === m.fix;
     });
   const correct = x.page === "translate" ? x.lines[0].right : "";
+  const hint = mistakes.size ? "Review the corrections below." : "Kappa got this one right.";
   useEffect(() => {
-    onAnswer({ ready, right, correct });
-  }, [ready, right, correct, onAnswer]);
+    onAnswer({ ready, right, correct, hint });
+  }, [ready, right, correct, hint, onAnswer]);
 
   const toggle = (k: string) => {
     if (checked || phase !== "mark") return;
@@ -213,6 +214,12 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
           {none ? <p className="text-sm font-extrabold text-emerald-700">Kappa got this one right.</p> : null}
           {x.lines.map((l, i) => (
             <div key={i}>
+              {/* (what the red pen shows on the page, in words) */}
+              {l.mistake ? (
+                <p className="sr-only">
+                  Mistake: <span lang="ja">{l.parts[l.mistake.wrong].text}</span>. {l.mistake.fix ? <>Correction: <span lang="ja">{l.mistake.fix}</span>.</> : "Remove it."}
+                </p>
+              ) : null}
               <p className={`jp text-lg font-bold ${l.mistake ? "text-emerald-800" : "text-emerald-900/70"}`}>{ruby(l.right)}</p>
               {x.page === "essay" ? <p className="text-sm font-semibold text-stone-700">{l.en}</p> : null}
               {l.mistake ? <p className="text-sm font-semibold text-emerald-900/80">{l.mistake.why}</p> : null}

@@ -50,7 +50,7 @@ export const overlaps = (a: string, b: string) => {
   return [...meaningWords(b)].some((w) => A.has(w));
 };
 /** Words for the same thing whose meanings share no word in English: 贈り物 ("gift") and プレゼント ("present"). */
-const SYNONYMS = ["贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い"].map(
+const SYNONYMS = ["贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
   (g) => new Set(g.split(" ")),
 );
 /** Two words that could both be right where one is asked: never offered one against the other. */

@@ -2,16 +2,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { inTurns } from "./turns";
 
 /** Runs `n` jobs of `cost` ms with frames `gap` ms apart; returns how many were done in each frame. */
-async function run(n: number, cost: number, gap: number, off = () => false) {
+async function run(n: number, cost: number, gap: number, { off = () => false, awaited = () => false }: { off?: () => boolean; awaited?: () => boolean } = {}) {
   let now = 0;
   vi.spyOn(performance, "now").mockImplementation(() => now);
   const frames: number[] = [];
-  const jobs = Array.from({ length: n }, () => () => {
-    now += cost;
-    frames[frames.length - 1]++;
-  });
+  function* work() {
+    for (let i = 0; i < n; i++) {
+      now += cost;
+      frames[frames.length - 1]++;
+      yield;
+    }
+  }
   let at = 0;
-  const all = await inTurns(jobs, async () => {}, off, async () => {
+  const all = await inTurns(work(), { ready: async () => {}, off, awaited }, async () => {
     frames.push(0);
     return (at += gap);
   });
@@ -30,7 +33,10 @@ describe("inTurns", () => {
   it("does more in a frame where the frames are long", async () => {
     expect((await run(20, 3, 100)).frames).toEqual([10, 10]);
   });
+  it("does more in each when someone waits for it", async () => {
+    expect((await run(10, 3, 16, { awaited: () => true })).frames).toEqual([8, 2]);
+  });
   it("stops when it is called off", async () => {
-    expect(await run(5, 1, 16, () => true)).toEqual({ all: false, frames: [] });
+    expect(await run(5, 1, 16, { off: () => true })).toEqual({ all: false, frames: [] });
   });
 });

@@ -394,9 +394,26 @@ function texture(data: Uint8Array, w: number, h: number) {
   return t;
 }
 
+/** How many rows of pixels are painted in one step. */
+const ROWS = 32;
+
 export function bake(s: Surface): Baked {
   const hit = baked.get(s);
   if (hit) return hit;
+  const steps = baking(s);
+  for (;;) {
+    const step = steps.next();
+    if (step.done) return step.value;
+  }
+}
+
+/** Bakes the surface of a material (by name), if it has one that is not baked yet, a few rows in each step. */
+export function* bakeFor(name: string): Generator<void, void> {
+  const s = BY_MATERIAL[name];
+  if (s && !baked.has(s)) yield* baking(s);
+}
+
+function* baking(s: Surface): Generator<void, Baked> {
   const [W, H] = s.px;
   const paint = s.painter();
   const height = new Float32Array(W * H);
@@ -405,6 +422,7 @@ export function bake(s: Surface): Baked {
   let hasSheen = false;
   let sum = 0;
   for (let y = 0; y < H; y++) {
+    if (y && y % ROWS === 0) yield;
     for (let x = 0; x < W; x++) {
       // pixel centres, so the copies meet without a seam
       const p = paint(x, y, (x + 0.5) / W, (y + 0.5) / H);
@@ -427,6 +445,7 @@ export function bake(s: Surface): Baked {
   const normal = new Uint8Array(W * H * 4);
   const k = s.relief * Math.max(W / s.size[0], H / s.size[1]) * 0.01;
   for (let y = 0; y < H; y++) {
+    if (y % ROWS === 0) yield;
     for (let x = 0; x < W; x++) {
       const at = (xx: number, yy: number) => height[((yy + H) % H) * W + ((xx + W) % W)];
       const dx = (at(x + 1, y) - at(x - 1, y)) * 0.5 * k;

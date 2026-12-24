@@ -21,12 +21,11 @@ function patch(source, from, to) {
   return source.replace(from, to);
 }
 function hook(source) {
-  let s = patch(
+  let s = require("./reach.cjs")(
     source,
-    "let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;",
     `
  const check=window.check;
- let reach = check.full ? REACH_MAP : (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+ if(check.full) reach=REACH_MAP;
  check.radius=reach;`,
   );
   s = patch(
@@ -75,6 +74,7 @@ function hook(source) {
  if(check.input && !check.response && drew && Math.abs(screen(road.getPointAt(u)).x-check.x)>=1){
   check.response=performance.now()-check.input;
  }
+ if(check.fixed && check.tick===46 && !around) throw Error("Map incomplete at frame 46");
  if(check.fixed ? check.tick===46 : open && t-check.open>600 && (check.full || check.frames>=3)){
   cancelAnimationFrame(raf);
   const gl=renderer.getContext();
@@ -226,7 +226,9 @@ async function main() {
             !row.gpu.includes("3090") ||
             !row.open ||
             row.quality !== "high" ||
-            (row.full ? row.initial !== row.tiles : row.initial >= row.tiles) ||
+            (row.full
+              ? row.radius !== 50 || row.initial !== row.tiles
+              : row.radius >= 50 || row.initial >= row.tiles) ||
             (!row.full && (!row.end || row.frames < 3))
           )
             throw Error(JSON.stringify({ row, errors }));

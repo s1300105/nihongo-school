@@ -404,7 +404,7 @@
   "厚い": {"note": "Thick, for flat things like books and paper: 厚い本. Long round things are 太い.", "opposite": ["薄い"]},
   "薄い": {"note": "Thin, for flat things like paper and plates: 薄い紙. Long round things are 細い.", "opposite": ["厚い"]},
   "太い": {"note": "Thick, fat, for long round things like pencils and chopsticks: 太い鉛筆.", "opposite": ["細い"]},
-  "細い": {"note": "Thin, slender, for long round things like pencils and chopsticks: 細い箸.", "opposite": ["太い"]},
+  "細い": {"note": "Thin, slender, for long round things like pencils and chopsticks: 細い箸. A road can be 細い too (narrow): 細い道.", "opposite": ["太い"]},
   "丸い": {"note": "Round: 丸いお皿. 提灯は丸いです."},
   "上手": {"note": "Good at, skillful: 歌が上手です. Praise for others; about yourself, say 下手です.", "opposite": ["下手"]},
   "下手": {"note": "Bad at: 歌が下手です. Read へた.", "opposite": ["上手"]},

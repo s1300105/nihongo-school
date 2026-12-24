@@ -1,7 +1,7 @@
 {
   "words": {
     "味": ["taste, flavor", "このお茶の味が好きです。", "I like the taste of this green tea."],
-    "うまい": ["tasty (casual); good at", "この魚はうまい！", "This fish is great!"],
+    "うまい": ["tasty (casual); good at", "この魚はうまい！", "This fish is tasty!"],
     "苦い": ["bitter", "このお茶は苦いです。", "This green tea is bitter."],
     "におい": ["smell", "いいにおいがします。", "It smells nice."],
     "ケーキ": ["cake", "誕生日にケーキを食べました。", "I ate cake on my birthday."],
@@ -21,7 +21,7 @@
     ["この料理は味がいいです。", "This dish tastes good."],
     ["甘い味です。", "It tastes sweet."],
     ["味はどうですか。", "How does it taste?"],
-    ["この魚はうまい！", "This fish is great!"],
+    ["この魚はうまい！", "This fish is tasty!"],
     ["うまいね。", "Tasty, isn't it?"],
     ["かっぱさんは歌がうまいです。", "Kappa is good at singing."],
     ["ここのお茶はうまい。", "The green tea here is tasty."],
@@ -64,7 +64,7 @@
     ["karakasa", "何にしますか。", "What would you like?"],
     ["you", "このケーキはおいしそうですね。", "This cake looks delicious."],
     ["karakasa", "はい、甘くて、おいしいですよ。サンドイッチもあります。", "Yes, it's sweet and delicious. We have sandwiches too."],
-    ["kappa", "このサラダ、うまそう！", "This salad looks great!"],
+    ["kappa", "このサラダ、うまそう！", "This salad looks tasty!"],
     ["you", "じゃ、ケーキとお茶をください。", "Then cake and green tea, please."],
     ["karakasa", "ここのお茶は少し苦いですよ。", "The green tea here is a little bitter."],
     ["kappa", "いいにおい！", "It smells so good!"]

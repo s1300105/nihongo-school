@@ -3,7 +3,7 @@
     "女性": ["woman", "あの女性は、大きい旅館の人です。", "That woman over there works at the big inn."],
     "男性": ["man", "男性の客が二人来ました。", "Two male guests came."],
     "厳しい": ["strict; severe", "あの人は厳しいですが、親切です。", "That person over there is strict, but kind."],
-    "まじめ": ["serious; earnest", "あの男性はとてもまじめです。", "That man over there is very earnest."],
+    "まじめ": ["serious, hard-working; earnest", "あの男性はとてもまじめです。", "That man over there is very earnest."],
     "参る": ["to go; to come (humble)", "布団をお借りしに参りました。", "I've come to borrow some futons."],
     "申す": ["to be called; to say (humble)", "旅館の猫又と申します。", "I'm Nekomata, from the inn."],
     "申し上げる": ["to say (very humble)", "お礼を申し上げます。", "I'd like to express my thanks."],
@@ -53,7 +53,7 @@
     ["猫又さんの字を拝見しました。", "I saw Nekomata's handwriting."],
     ["仕事は全部私がいたします。", "I'll do all the work."],
     ["彼女はまじめな人です。", "She is a serious person."],
-    ["まじめな女性が魚を焼きました。", "A conscientious woman grilled the fish."],
+    ["まじめな女性が魚を焼きました。", "A hard-working woman grilled the fish."],
     ["厳しい女性と食事をしました。", "I had a meal with the strict woman.", ["食事を厳しい女性としました。"]],
     ["不便な部屋ですが、まじめに掃除しました。", "It's an inconvenient room, but I cleaned it carefully."],
     ["夜おそく伺ってすみません。", "I'm sorry for coming by late at night."]

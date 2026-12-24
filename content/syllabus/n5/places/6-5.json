@@ -9,7 +9,7 @@
     "かばん": ["bag", "かばんの中に何がありますか。", "What's in the bag?"],
     "傘": ["umbrella", "この傘はいくらですか。", "How much is this umbrella?"],
     "差す": ["to put up (an umbrella)", "雨ですから、傘を差します。", "It's raining, so I'll put up my umbrella."],
-    "ネクタイ": ["necktie", "これはネクタイです。", "This is a necktie."],
+    "ネクタイ": ["tie, necktie", "これはネクタイです。", "This is a necktie."],
     "ボタン": ["button", "このシャツのボタンは白いです。", "The buttons on this shirt are white."],
     "締める": ["to tie, to put on (a tie, a belt)", "兄は毎朝ネクタイを締めます。", "My older brother puts on a tie every morning."]
   },

@@ -56,7 +56,7 @@
     ["彼は歯医者です。", "He is a dentist."],
     ["はなちゃんは動物園に行きたがっています。", "Hana wants to go to the zoo."],
     ["星のように光る石を拾いました。", "I picked up a stone that shines like a star."],
-    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town.", ["隣の町に動物園はあるらしいです。"]]
+    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town."]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],

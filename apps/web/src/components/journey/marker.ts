@@ -40,3 +40,33 @@ export function overHead(at: Mark, { head, feet }: { head: number; feet: number 
   const best = cost(ways[0]) <= cost(ways[1]) ? ways[0] : ways[1];
   return { x: best.x, y, side: best.side };
 }
+
+/** How much of the kappa, from the top, is its head (as a circle: the radius, as a share of its height). */
+const HEAD = 0.27;
+/** The room between the kappa's head and the marker of another square. */
+const FROM_HEAD = 2;
+
+/**
+ * Moves the markers that would cover the kappa's head to one side of it, each no further than it takes: where the
+ * squares of a set follow the road away from you, the next ones stand right behind the kappa. All go to the same side
+ * (the one last taken, while it is as good) and keep their height, so they stay in the road's order, apart as before.
+ */
+export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
+  const r = Math.max(0, feet - head) * HEAD;
+  const y = head + r;
+  // For each marker, how far from the head's middle it has to be across, at its height (0: it is clear as it is).
+  const needs = markers.map((m) => {
+    const need = m.r + r + FROM_HEAD;
+    const dy = Math.abs(m.y - y);
+    const across = dy < need ? Math.sqrt(need * need - dy * dy) : 0;
+    return Math.abs(m.x - x) < across ? across : 0;
+  });
+  if (needs.every((n) => n === 0)) return { markers: [...markers], side: 0 };
+  const cost = (side: number) =>
+    markers.reduce((sum, m, i) => {
+      const to = x + side * needs[i];
+      return needs[i] ? sum + Math.abs(to - m.x) + (to < m.r || to > width - m.r ? 1000 : 0) : sum;
+    }, 0) * (side === lastSide ? 0.6 : 1);
+  const side = cost(1) <= cost(-1) ? 1 : -1;
+  return { markers: markers.map((m, i) => (needs[i] ? { ...m, x: x + side * needs[i] } : m)), side };
+}

@@ -161,6 +161,9 @@ def fix(p):
     if polite:
         at = sum(len(w["m"]) for w in p["w"][:polite])
         ok = ([*ok, *range(1, n)] if unsure(p) else []) or [at + (2 if p["w"][polite]["s"] in ("ませ", "ましょ") else 1)]  # (デマ＼ス, whatever the verb)
+    would = next((k for k, w in enumerate(p["w"]) if k and w["s"] in ("う", "よう") and w["pos"] == "助動詞" and p["w"][k - 1]["pos"] == "動詞"), None)
+    if would and not unsure(p):
+        ok = [sum(len(w["m"]) for w in p["w"][: would + 1]) - 1]  # (アオ＼ー, デヨ＼ー, ツカオ＼ー, whatever the verb)
     if word["pos"] == "形容詞" and p["acc"] in (0, len(word["m"]), len(word["m"]) + 1):
         ok = [*ok, len(word["m"]) - 1]  # (赤い, 甘い: flat, or before the い, as many say now)
     if p["acc"] == 0 and re.search("(ても|でも|ては|では|には|とは|への|より|からは|までは)$", p["t"]):
@@ -219,10 +222,27 @@ def in_kanji(text):
     return out + text[at:]
 
 
+def whole(text, said):
+    """One phrase for a word on its own that Open JTalk takes to pieces (おに as お and に, 高等学校 as 高等 and 学校)."""
+    m = [c for p in said for c in p["m"]]
+    first = said[0]["w"][0] if said else None
+    if len(m) < 2 or text in WORDS or text in PHRASES or len(first["m"]) == len(m) or (len(text) > 1 and re.match("[〇一二三四五六七八九十百千万何数]", text) and first["pos"] == "名詞") or first["pos"] in ("動詞", "形容詞"):
+        return None
+    kana = plain("".join(m))
+    found = BY_WORD.get((in_kanji(text), kana)) or BY_WORD.get((text, kana))
+    if not found and not KANJI.search(text) and (len(said) > 1 or len(first["m"]) == 1 or first["pos"] in ("フィラー", "感動詞", "接頭詞")):
+        found = BY_SOUND.get(kana)
+    ok = list(dict.fromkeys(0 if a == len(m) else a for a in found or [] if a <= len(m)))
+    return [{"t": text, "m": m, "acc": ok[0], "w": [{"s": text, "m": m, "pos": "名詞", "base": text, "root": m}], "ok": ok}] if ok else None
+
+
 def expected(text, say):
     """The phrases to expect: from the text as written if it is read as `say` is, as kanji tell words apart."""
     a = phrases(say)
     text = text.split("・")[0]
+    one = whole(text, a)
+    if one:
+        return one
     for t in dict.fromkeys([in_kanji(text), text, in_kanji(say)]):
         if t != say:
             b = phrases(t)

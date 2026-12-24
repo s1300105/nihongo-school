@@ -99,7 +99,7 @@ function Play({
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [checked, setChecked] = useState(false);
-  const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
+  const [result, setResult] = useState<{ right: boolean; correct: string; hint?: string } | null>(null);
   const [first, setFirst] = useState<Map<number, boolean>>(new Map());
   const given = useRef(new Map<number, number | string[]>());
   const [skipped, setSkipped] = useState<Set<number>>(new Set());
@@ -170,7 +170,7 @@ function Play({
     if (!given.current.has(index) && answer.current.given !== undefined) given.current.set(index, answer.current.given);
     // (a page of Kappa's notebook is put right on the spot, not asked again)
     record(right, x?.kind !== "mark");
-    if (!once) setResult({ right, correct: answer.current.correct });
+    if (!once) setResult({ right, correct: answer.current.correct, hint: answer.current.hint });
     setChecked(true);
   }, [graded, checked, record, x?.kind, once, index]);
 
@@ -514,7 +514,7 @@ function Play({
       ) : null}
       <span className="sr-only" aria-live="polite">
         {result ? (
-          result.right ? "Correct" : `Not quite. Answer: ${result.correct}`
+          result.right ? "Correct" : ["Not quite.", result.correct ? `Answer: ${result.correct}` : result.hint].filter(Boolean).join(" ")
         ) : (
           <>
             {`${Math.min(doneSteps + 1, queue.length)} of ${queue.length}`}

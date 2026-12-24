@@ -45,7 +45,8 @@ def tagged(p, whole=False):
 
 
 def ways(x, stage):
-    """The SSML bodies to try for a doubt: first the two that work most often, then (stage 2) the others, and (stage 3) the kana of now with accents."""
+    """The SSML bodies to try for a doubt: first the two that work most often, then (stage 2) the others, (stage 3) the kana of now with accents, and
+(stage 4, for words read wrong) with a full stop."""
     text, say = x["text"].split("・")[0], x["say"]
     esc = html.escape
     if LETTER.match(x["text"]):
@@ -87,6 +88,11 @@ def ways(x, stage):
         # (where the kanji were read another way: what is said for it now, with the accents given)
         s = in_kanji(say)
         return [b for b in dict.fromkeys([tag(s, False), tag(s, True), tag(say, False), tag(say, True), esc(s)]) if b and b not in spoken]
+    if stage == 4:
+        # (a word said from its kana may lose its first sound, へや as えや: with a full stop, or from the kanji, it does not)
+        w = MISREAD.search(text) and say != text and say or text
+        ph = tag(say, True) or esc(say)
+        return list(dict.fromkeys([esc(w) + "。", esc(w), ph + "。", esc(say) + "。", "、" + esc(w) + "。", f'<prosody rate="-8%">{esc(w)}。</prosody>']))
     first = [b for b in dict.fromkeys(first) if b and b not in spoken]
     return first if stage == 1 else [b for b in dict.fromkeys(more) if b and b not in spoken and b not in first][:4]
 
@@ -134,7 +140,7 @@ def main():
     todo = []
     for line in open(o.doubts):
         x = json.loads(line)
-        for n, body in enumerate(ways(x, o.stage), {1: 0, 2: 4, 3: 8}[o.stage]):
+        for n, body in enumerate(ways(x, o.stage), {1: 0, 2: 4, 3: 8, 4: 14}[o.stage]):
             path = f"check/r{o.round}/{x['path'][:-4]}-{n}.mp3"
             todo.append({"path": path, "voice": x["voice"], "text": x["text"], "say": x["say"], "of": x["path"], "ssml": body})
 

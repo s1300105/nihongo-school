@@ -61,6 +61,7 @@
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],
     ["oni", "かっぱさんは踊りたがっているね。一緒に踊ろうか。", "Kappa wants to dance. Shall we dance together?"],
+    ["kappa", "うん、踊ろう！", "Yeah, let's dance!"],
     ["you", "鬼さんの趣味は太鼓ですか。", "Is your hobby playing the drum, Oni?"],
     ["oni", "うん。でも、ピアノにも興味があるんだ。", "Yeah. But I'm also interested in the piano."],
     ["you", "明日の試合が楽しみですね。", "I'm looking forward to tomorrow's contest."],

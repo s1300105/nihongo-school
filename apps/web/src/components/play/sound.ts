@@ -208,13 +208,24 @@ const clips = new Map<string, Promise<string | null>>();
 const KEPT = 80;
 const FETCH_MS = 10000;
 
+/** A recording as it is now. The browser may keep one for a day, and a corrected one has the same address, so it asks
+ * each time whether its copy is still the latest (a short "304" when it is). Offline, the copy it has will do. */
+async function fetchFresh(url: string, signal: AbortSignal): Promise<Response> {
+  try {
+    return await fetch(url, { signal, cache: "no-cache" });
+  } catch (e) {
+    if (signal.aborted) throw e;
+    return fetch(url, { signal, cache: "force-cache" });
+  }
+}
+
 /** Fetches a recording: its address in memory, or null when there is none (then it is in `missing`) or it cannot be
  * fetched now. The bucket answers 400 or 404 for one it does not have. */
 async function fetchClip(url: string): Promise<string | null> {
   const stop = new AbortController();
   const limit = setTimeout(() => stop.abort(), FETCH_MS); // (a stalled one must not hold every later tap)
   try {
-    const r = await fetch(url, { signal: stop.signal });
+    const r = await fetchFresh(url, stop.signal);
     if (r.status === 400 || r.status === 404) missing.add(url);
     return r.ok ? URL.createObjectURL(await readyClip(await r.arrayBuffer())) : null;
   } catch {

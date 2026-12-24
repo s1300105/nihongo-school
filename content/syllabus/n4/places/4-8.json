@@ -91,7 +91,7 @@
     ]},
     {"title": "The light", "lines": [
       ["灯台の光は止めてはいけません。", "The lighthouse light must not be stopped."],
-      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the lighthouse's rule.", "Amabie said it is the rule: 規則."],
+      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the rule at the lighthouse.", "Amabie said it is the rule: 規則."],
       ["光が回っていますから、船は安心です。", "The light is going around, so the boats are safe."]
     ]}
   ]

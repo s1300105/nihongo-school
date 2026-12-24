@@ -17,7 +17,7 @@
       "examples": [["家族はさ来週来る予定です。", "The family is due to come the week after next."], ["明日の朝、出発する予定です。", "We're scheduled to leave tomorrow morning."]]
     },
     "G106": {
-      "explain": "Plain form + ことになる: “it has been decided (by others, or by how things went) that …”. ことになりました: 家族が夏の間ここに住むことになりました. Compare ことにする (G105): you decide yourself.",
+      "explain": "Plain form + ことになる: “it has been decided (by others, or by how things went) that …”. ことになりました: 家族が夏の間ここに住むことになりました. Compare ことにする: you decide yourself.",
       "examples": [["家族が夏の間ここに住むことになりました。", "It's been decided the family will live here over the summer."], ["さ来月、町の学校に入学することになりました。", "It's been settled that I'll start at the town school the month after next."]]
     }
   },
@@ -118,7 +118,7 @@
       ["zashiki", "もしもし、ワラシだよ。もう寝た？", "Hello, it's Warashi. Are you asleep yet?"],
       ["you", "まだです。", "Say not yet.", ["まだ寝ていません。", "いいえ、まだです。"], ["はい、もう寝ました。", "いいえ、もう寝ました。"]],
       ["zashiki", "明日は何時に出発する予定？", "What time are you due to leave tomorrow?"],
-      ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8 in the morning.", ["朝の八時に出発します。", "朝八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
+      ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8:00 in the morning.", ["朝の八時に出発します。", "朝八時の予定です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
       ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
       ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
       ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],

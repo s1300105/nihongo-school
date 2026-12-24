@@ -1,12 +1,12 @@
-import { Bone, Outline } from "@/components/skeleton";
+import { KappaShow } from "@/components/kappa-show";
 
-/** A lesson, a review, a call…: the bar at the top and the question, on the full screen. */
+/** A lesson, a review, a call…: the longest waits between two pages, so the kappa has a show for them (none for a
+ * moment's wait: it comes in after a quarter of a second). */
 export default function Loading() {
   return (
-    <Outline className="mx-auto max-w-2xl space-y-8 px-4 pt-6">
-      <Bone className="h-4 rounded-full" />
-      <Bone className="h-8 w-2/3 rounded-xl" />
-      <Bone className="h-64" />
-    </Outline>
+    <div role="status" data-loading className="flex min-h-dvh items-center justify-center bg-[#f4ecdb]">
+      <span className="sr-only">Loading</span>
+      <KappaShow after={250} />
+    </div>
   );
 }

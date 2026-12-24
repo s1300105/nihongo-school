@@ -86,6 +86,8 @@ describe("the clips", () => {
     expect(clipMove("kappa", show)).toBe(show);
     expect(clipMove("kappa-side", show)).toBe("idle");
     expect(calmer(show)).toBe("nod");
+    // … and laid on the loading screen's paper (scripts/loading-clips.sh)
+    expect(exists(`/animations/loading/kappa_${show}.mp4`)).toBe(true);
   });
 
   it("picks the smallest width that is sharp enough on the screen", () => {

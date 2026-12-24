@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exerciseKey, issuesText, shownOf, stepsOf } from "./admin-review";
+import { exerciseKey, firstSquares, issuesText, lessonSquares, placeLabel, shownOf, squaresLabel, stepsOf } from "./admin-review";
 import type { Exercise } from "./lesson/build";
 
 const choice = (prompt: string, answer: string): Exercise => ({ kind: "choice", label: "Pick", prompt, promptJa: true, options: [answer, "x"], optionsJa: false, answer: 0 });
@@ -7,20 +7,35 @@ const tip: Exercise = { kind: "tip", tip: { pattern: "N は N です", explanati
 
 describe("admin review", () => {
   it("walks a place in a student's order: its lessons, the call, the meeting on the road, Kappa's notebook", () => {
-    const steps = stepsOf([{ lesson: 1, exercises: [tip, choice("店", "shop")] }, { lesson: 4, exercises: [choice("水", "water")] }, { lesson: 3, exercises: [choice("パン", "bread")] }], true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }], true);
+    const steps = stepsOf(
+      lessonSquares(4, 7),
+      new Map([
+        [1, [tip, choice("店", "shop")]],
+        [5, [choice("水", "water")]],
+        [3, [choice("パン", "bread")]],
+      ]),
+      true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }], true);
     expect(steps.map((s) => `${s.part}・${s.n}`)).toEqual([
-      "レッスン1・1",
-      "レッスン1・2",
-      "レッスン2・1",
-      "レッスン3・1",
+      "マス4・レッスン1・1",
+      "マス4・レッスン1・2",
+      "マス5・レッスン4「Listen」・1",
+      "マス6・レッスン10・1",
       "電話・1",
       "出会い（道で）・1",
       "河童のノート（復習）・1",
     ]);
-    expect(steps[2].key).toMatch(/^L4:/);
+    expect(steps[2].key).toMatch(/^L5:/);
     expect(steps[4].key).toBe("call");
     expect(steps[5].key).toBe("meet");
     expect(steps[6].key).toBe("homework:私はかっぱです。");
+  });
+
+  it("calls places by number, and counts their squares through the town as the map does", () => {
+    const first = firstSquares([{ number: 2, practice: 7 }, { number: 1, practice: 0 }, { number: 3 }]);
+    expect([...first]).toEqual([[1, 1], [2, 2], [3, 5]]);
+    expect([squaresLabel(1), squaresLabel(2, 7)]).toEqual(["マス 1", "マス 2〜4"]);
+    expect(placeLabel(2, 3)).toBe("場所 2-3");
+    expect(lessonSquares(2, 7).map((x) => x.lessons.length)).toEqual([3, 3, 4]);
   });
 
   it("keys a screen by its lesson, kind, question and answer, so the same screen keeps its review", () => {
@@ -30,9 +45,9 @@ describe("admin review", () => {
   });
 
   it("keeps what the screen showed, and writes problems out as text", () => {
-    const [step] = stepsOf([{ lesson: 1, exercises: [choice("店", "shop")] }], false, []);
+    const [step] = stepsOf(lessonSquares(1), new Map([[1, [choice("店", "shop")]]]), false, []);
     const shown = shownOf(step);
-    expect(shown.where).toBe("レッスン1・1");
+    expect(shown.where).toBe("マス1・レッスン1・1");
     expect(shown.answer).toBe("shop");
     const text = issuesText([{ place: "町2・場所1", review: { item: step.key, verdict: "problem", issues: ["en", "choices"], comment: "訳が変", resolved: false, updatedAt: "", shown } }]);
     expect(text).toContain("英語・訳がおかしい、選択肢がおかしい");

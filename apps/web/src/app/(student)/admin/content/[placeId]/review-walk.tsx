@@ -56,6 +56,7 @@ export function ReviewWalk({
   glossaries,
   gates,
   reviews: initial,
+  search,
 }: {
   placeId: string;
   steps: Step[];
@@ -65,9 +66,12 @@ export function ReviewWalk({
   glossaries: Record<number, GlossEntry[]>; // by lesson number, as the lesson has it
   gates: Record<number, ScriptGateData | null>; // by lesson number
   reviews: Review[];
+  search: { q: string; hits: number[] } | null; // come from the search: the screens with what was looked for
 }) {
   const { reviews, set } = useReviews(initial);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(search?.hits[0] ?? 0);
+  const hits = new Set(search?.hits);
+  const nextHit = search?.hits.find((i) => i > at) ?? search?.hits[0];
   const step = steps[at];
   const frame = useRef<HTMLDivElement>(null);
   const go = useCallback(
@@ -91,6 +95,14 @@ export function ReviewWalk({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [at, go]);
+
+  // Opened from the search far down the place: the list beside it opens there too (it scrolls by itself on a wide screen).
+  const list = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = list.current;
+    const on = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (nav && on && nav.scrollHeight > nav.clientHeight) nav.scrollTop += on.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 2;
+  }, [at]);
 
   // What counts as checked, and what is left to check: the screens every student gets. A student's own are not all to be
   // seen here, so they are not counted (their sentences are checked at the places they come from).
@@ -119,6 +131,21 @@ export function ReviewWalk({
             </button>
           ) : null}
         </div>
+
+        {search ? (
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-amber-100 px-4 py-2 text-sm font-extrabold text-stone-800">
+            <span className="min-w-0 break-words">
+              {search.hits.length
+                ? `「${search.q}」が出る画面：${search.hits.length}${hits.has(at) ? `（今は ${search.hits.indexOf(at) + 1} 番目）` : ""}`
+                : `「${search.q}」は、この見本の画面には出ません（下の「素材」か、生徒ごとに変わる復習に出ます）。`}
+            </span>
+            {nextHit !== undefined && nextHit !== at ? (
+              <button type="button" onClick={() => go(nextHit)} className="ml-auto rounded-xl bg-white px-3 py-1.5 hover:bg-stone-50">
+                次の一致へ
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* The screen, as in the lesson */}
         <ScriptProvider gate={gate}>
@@ -155,7 +182,7 @@ export function ReviewWalk({
       </div>
 
       {/* Every step, in order */}
-      <nav aria-label="画面の一覧" className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
+      <nav ref={list} aria-label="画面の一覧" className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
         {[...new Set(steps.map((s) => s.part))].map((part) => {
           const mine = steps.map((s, i) => [s, i] as const).filter(([s]) => s.part === part);
           if (!mine.length) return null;
@@ -168,7 +195,8 @@ export function ReviewWalk({
                     <button
                       type="button"
                       onClick={() => go(i)}
-                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs font-bold ${i === at ? "bg-kappa/15 text-stone-900" : "text-stone-600 hover:bg-stone-100"}`}
+                      aria-current={i === at ? "step" : undefined}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs font-bold ${i === at ? "bg-kappa/15 text-stone-900" : hits.has(i) ? "bg-amber-100 text-stone-800 hover:bg-amber-200" : "text-stone-600 hover:bg-stone-100"}`}
                     >
                       <StatusDot status={statusOf(reviews.get(s.key))} />
                       <span className="w-5 shrink-0 text-right text-stone-400">{s.n}</span>

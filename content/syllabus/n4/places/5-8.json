@@ -4,10 +4,10 @@
     "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at 7:00."],
     "たまに": ["once in a while", "たまに町に行きます。", "I go to town once in a while."],
     "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about 30 minutes."],
-    "普通": ["usual; ordinary", "普通の家です。", "It's an ordinary house."],
+    "普通": ["usual, normal; ordinary", "普通の家です。", "It's an ordinary house."],
     "太る": ["to get fat; to put on weight", "食べすぎて、太りました。", "I ate too much and put on weight."],
     "痩せる": ["to lose weight; to get thin", "少し痩せました。", "I lost a little weight."],
-    "数学": ["mathematics", "数学は難しいです。", "Math is difficult."],
+    "数学": ["math", "数学は難しいです。", "Math is difficult."],
     "科学": ["science", "科学の本を読みます。", "I read science books."]
   },
   "grammar": {
@@ -56,10 +56,10 @@
     ["普通は七時に起きます。", "I normally get up at 7:00."],
     ["数学の宿題が多いです。", "There's a lot of math homework."],
     ["科学はおもしろいです。", "Science is interesting."],
-    ["たまに首が痛くなります。", "My neck hurts sometimes.", ["首がたまに痛くなります。"]],
+    ["たまに首が痛くなります。", "My neck hurts once in a while.", ["首がたまに痛くなります。"]],
     ["たいてい屋上で運動します。", "I usually exercise on the rooftop.", ["屋上でたいてい運動します。"]],
     ["中学校の子どもはたいてい歩いて行きます。", "Junior high kids usually walk there."],
-    ["高校生はたまにこの道を走ります。", "High school students sometimes run on this road.", ["高校生はこの道をたまに走ります。"]],
+    ["高校生はたまにこの道を走ります。", "High school students run on this road once in a while.", ["高校生はこの道をたまに走ります。"]],
     ["売り場にはたいてい人が多いです。", "There are usually a lot of people in the sales section.", ["売り場には人がたいてい多いです。"]],
     ["おつりはだいたい百円です。", "The change is about 100 yen."],
     ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."]

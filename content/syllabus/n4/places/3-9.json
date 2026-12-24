@@ -8,7 +8,7 @@
     "自由": ["freedom; free (to do as you like)", "明日は自由です。", "I'm free tomorrow."],
     "済む": ["to be finished; to be settled", "仕事が済みました。", "My work is finished."],
     "用": ["something to do; business", "ちょっと用があります。", "I have something to do."],
-    "時代": ["era; period", "昔の時代の家です。", "It's a house from an earlier era."],
+    "時代": ["era; period; times", "昔の時代の家です。", "It's a house from an earlier era."],
     "以内": ["within", "一時間以内に帰ります。", "I'll be back within an hour."]
   },
   "grammar": {

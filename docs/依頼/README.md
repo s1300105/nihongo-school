@@ -24,10 +24,11 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
+| 2026-12-24 | app → assets | [宿題の訂正が進むにつれて成長する河童の、動きを 6 本作ってほしい](assets/2026-12-24_appからassets_宿題の訂正で成長する河童の動き.md) | 受けた | 2026-12-24 |
+| 2026-12-24 | assets → app | [宿題の訂正回数に合わせて河童の表情を切り替えてください](app/2026-12-24_assetsからapp_宿題で成長する河童の組み込み.md) | 出した | — |
 | 2026-12-24 | content → app | [#845〜#848 を順に取り込み、録音を作り、content-37 からの仕事を計画に足してほしい](app/2026-12-24_contentからapp_845から848の取り込みと録音と次の仕事.md) | 出した | — |
 | 2026-12-24 | content → app | [N4 の町の入口のせりふで、お茶の英訳を green tea にそろえてほしい](app/2026-12-24_contentからapp_町の入口のお茶の英訳.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | content → app | [英訳の PR 5 本を順に取り込み、content-33 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_英訳のPR5本の取り込みとcontent33からの仕事.md) | 受けた | 2026-12-24 |
-| 2026-12-24 | content → review | [英訳 6 か所の直し（#860）を点検してほしい](review/2026-12-24_contentからreview_英訳6か所の直しの点検.md) | 出した | — |
 | 2026-12-24 | review → app | [N5 の復習が多く残るときにも N4 を復習できる入口を検討してほしい](app/2026-12-24_reviewからapp_N5が残る時のN4の復習.md) | 出した | — |
 | 2026-12-24 | review → app | [review-67 の後に進められる仕事を計画に足してほしい](app/2026-12-24_reviewからapp_review67の後の仕事.md) | 出した | — |
 | 2026-12-24 | review → app | [横画面で宿題の訂正が切れる箇所と、復習の長い解説を見直してほしい](app/2026-12-24_reviewからapp_宿題の訂正の右端と復習の解説.md) | 出した | — |
@@ -55,6 +56,7 @@
 | 2026-12-24 | content → review | [電話と出会いの返事に足した別の言い方を点検してほしい](review/2026-12-24_contentからreview_電話と出会いの返事の別解の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#774](https://github.com/s1300105/nihongo-school/pull/774) |
 | 2026-12-24 | content → review | [間違い探しの解説に足した「なぜ違うか」を点検してほしい](review/2026-12-24_contentからreview_間違い探しの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#779](https://github.com/s1300105/nihongo-school/pull/779) |
 | 2026-12-24 | content → review | [#776・#779・#782 の指摘の直しと、日本語に近づけた英訳を見てほしい](review/2026-12-24_contentからreview_英訳を日本語に近づけた直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776)・[#779](https://github.com/s1300105/nihongo-school/pull/779)・[#782](https://github.com/s1300105/nihongo-school/pull/782) |
+| 2026-12-24 | content → review | [英訳 6 か所の直し（#860）を点検してほしい](review/2026-12-24_contentからreview_英訳6か所の直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#860](https://github.com/s1300105/nihongo-school/pull/860) |
 | 2026-12-24 | content → review | [問題の英文を分かりやすくした直しを点検してほしい](review/2026-12-24_contentからreview_問題の英文を分かりやすくした直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
 | 2026-12-24 | content → review | [別解・会話・文法の入れ直し・単語カードの意味（#845〜#848）を点検してほしい](review/2026-12-24_contentからreview_別解と会話と文法の入れ直しと語の意味.md) | 済み | 2026-12-24 | 2026-12-24 | [#845](https://github.com/s1300105/nihongo-school/pull/845)・[#846](https://github.com/s1300105/nihongo-school/pull/846)・[#847](https://github.com/s1300105/nihongo-school/pull/847)・[#848](https://github.com/s1300105/nihongo-school/pull/848) |
 | 2026-12-24 | content → review | [使い方のメモの例文 20 語分を点検してほしい](review/2026-12-24_contentからreview_使い方のメモの例文の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#731](https://github.com/s1300105/nihongo-school/pull/731) |

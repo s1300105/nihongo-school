@@ -7,7 +7,7 @@
     "選ぶ": ["to choose", "好きな色を選んでください。", "Please choose a color you like."],
     "柔らかい": ["soft", "この木綿は柔らかいです。", "This cotton is soft."],
     "堅い": ["hard, firm", "このパンは堅いです。", "This bread is hard."],
-    "細かい": ["small, fine (in detail)", "細かいお金がありますか。", "Do you have small change?"],
+    "細かい": ["fine, detailed; small (change)", "細かいお金がありますか。", "Do you have small change?"],
     "工場": ["factory", "この糸は町の工場で作りました。", "This thread was made at a factory in town."]
   },
   "grammar": {

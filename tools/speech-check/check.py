@@ -223,4 +223,5 @@ def main():
             print(f"{start + len(part)}/{len(todo)} {time.time() - started:.0f}s", file=sys.stderr, flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

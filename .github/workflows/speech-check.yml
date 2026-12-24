@@ -13,15 +13,16 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    outputs: { quick: "${{ steps.run.outputs.quick }}" }
+    outputs: { quick: "${{ steps.run.outputs.quick }}", second: "${{ steps.run.outputs.second }}" }
     steps:
       - uses: actions/checkout@v4
       # run.json: { "only": a text pattern, "paths": [just these], "list": a list in the speech bucket to use instead of
-      # the lessons' own, "quick": without Whisper }
+      # the lessons' own, "quick": without Whisper, "second": with the two other models of second.py instead }
       - id: run
         run: |
           echo "list=$(jq -r '.list // ""' tools/speech-check/run.json)" >> $GITHUB_OUTPUT
           echo "quick=$(jq -r '.quick // false' tools/speech-check/run.json)" >> $GITHUB_OUTPUT
+          echo "second=$(jq -r '.second // false' tools/speech-check/run.json)" >> $GITHUB_OUTPUT
       - if: steps.run.outputs.list != ''
         run: curl -sSf "https://juisviyadgpcpqgxukog.supabase.co/storage/v1/object/public/speech/${{ steps.run.outputs.list }}" -o /tmp/list.jsonl && wc -l /tmp/list.jsonl
       - if: steps.run.outputs.list == ''
@@ -43,7 +44,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Kana Whisper for CTranslate2
-        if: steps.run.outputs.quick != 'true'
+        if: steps.run.outputs.quick != 'true' && steps.run.outputs.second != 'true'
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r tools/speech-check/requirements.txt accelerate
@@ -67,7 +68,10 @@ jobs:
           pip install -q -r tools/speech-check/requirements.txt
       - uses: actions/download-artifact@v4
         with: { name: input, path: /tmp/input }
-      - run: python tools/speech-check/check.py --list /tmp/input/list.jsonl ${{ needs.prepare.outputs.quick == 'true' && ' ' || '--whisper /tmp/input/whisper' }} --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
+      - if: needs.prepare.outputs.second != 'true'
+        run: python tools/speech-check/check.py --list /tmp/input/list.jsonl ${{ needs.prepare.outputs.quick == 'true' && ' ' || '--whisper /tmp/input/whisper' }} --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
+      - if: needs.prepare.outputs.second == 'true'
+        run: python tools/speech-check/second.py --list /tmp/input/list.jsonl --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
       - if: always()
         run: gzip -f heard.jsonl
       - if: always()

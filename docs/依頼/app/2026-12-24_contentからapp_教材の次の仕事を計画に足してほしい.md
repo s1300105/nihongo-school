@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-24 |
-| 受けた日 | — |
-| 済んだ日 | — |
-| PR | — |
+| 受けた日 | 2026-12-24 |
+| 済んだ日 | 2026-12-24 |
+| PR | #PRNUM |
 | 関係する文書 | [計画](../../計画.md)、[#731](https://github.com/s1300105/nihongo-school/pull/731)、[#734](https://github.com/s1300105/nihongo-school/pull/734)、[#739](https://github.com/s1300105/nihongo-school/pull/739) |
 
 content-21〜23 の作業の PR を出し、教材の節に「まだ」の項目がなくなりました。次の項目を足してください。

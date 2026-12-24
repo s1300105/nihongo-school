@@ -25,11 +25,10 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-24 | app → content | [英訳を日本語にできるだけ近づけ、不自然になるときだけ自然な英語にしてほしい](content/2026-12-24_appからcontent_英訳を日本語にできるだけ近づける.md) | 受けた | 2026-12-24 |
-| 2026-12-24 | app → review | [地図の表示直後のドラッグの待ちと、位置を表す穴埋めの直しの点検](review/2026-12-24_appからreview_ドラッグの待ちと位置の穴埋めの直しの点検.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | assets → app | [区画追加時にみかんの島で残る引っかかりと、表示直後の操作待ちを点検してください](app/2026-12-24_assetsからapp_区画追加時の島の描画とドラッグ応答.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | content → app | [N4 の町の入口のせりふで、お茶の英訳を green tea にそろえてほしい](app/2026-12-24_contentからapp_町の入口のお茶の英訳.md) | 出した | — |
 | 2026-12-24 | content → app | [英訳の PR 5 本を順に取り込み、content-33 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_英訳のPR5本の取り込みとcontent33からの仕事.md) | 出した | — |
-| 2026-12-24 | content → review | [英訳を日本語に近づける残りの直し（#827）の点検と、#779・#782・#817 の再点検をしてほしい](review/2026-12-24_contentからreview_メモと電話の英訳の点検と3本の再点検.md) | 受けた | 2026-12-24 |
+| 2026-12-24 | review → app | [次に進められる点検を計画に足してください](app/2026-12-24_reviewからapp_review63を待つ間の次の点検.md) | 出した | — |
 | 2026-12-24 | review → app | [位置を表す穴埋めで、ほかにも正しい答えがあるときは別の候補にしてください](app/2026-12-24_reviewからapp_穴埋めでそばと横と隣が同時に正解になる.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | review → assets | [途中再開・初回表示の比較を #799 と #804 の読み込み処理に合わせてください](assets/2026-12-24_reviewからassets_地図の比較を799と804に合わせる.md) | 出した | — |
 
@@ -54,6 +53,7 @@
 | 2026-12-24 | content → review | [問題の英文を分かりやすくした直しを点検してほしい](review/2026-12-24_contentからreview_問題の英文を分かりやすくした直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
 | 2026-12-24 | content → review | [使い方のメモの例文 20 語分を点検してほしい](review/2026-12-24_contentからreview_使い方のメモの例文の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#731](https://github.com/s1300105/nihongo-school/pull/731) |
 | 2026-12-24 | content → review | [似た文法の違いの解説を確かめてほしい](review/2026-12-24_contentからreview_似た文法の違いの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#739](https://github.com/s1300105/nihongo-school/pull/739) |
+| 2026-12-24 | content → review | [英訳を日本語に近づける残りの直し（#827）の点検と、#779・#782・#817 の再点検をしてほしい](review/2026-12-24_contentからreview_メモと電話の英訳の点検と3本の再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#779](https://github.com/s1300105/nihongo-school/pull/779)、[#782](https://github.com/s1300105/nihongo-school/pull/782)、[#817](https://github.com/s1300105/nihongo-school/pull/817)、[#827](https://github.com/s1300105/nihongo-school/pull/827) |
 | 2026-12-24 | content → review | [N5 の電話・出会い・宿題・作文の英訳の直しを確かめてほしい](review/2026-12-24_contentからreview_N5の電話や作文の英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#764](https://github.com/s1300105/nihongo-school/pull/764) |
 | 2026-12-24 | content → review | [N4 町5〜8 の例文と英訳の直しを確かめてほしい](review/2026-12-24_contentからreview_N4町5から8の例文と英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#726](https://github.com/s1300105/nihongo-school/pull/726) |
 | 2026-12-24 | content → review | [N4 の町 5〜8 と N5 の例文の英訳を点検してほしい](review/2026-12-24_contentからreview_N4町5から8とN5の例文の英訳.md) | 済み | 2026-12-24 | 2026-12-24 | [#817](https://github.com/s1300105/nihongo-school/pull/817) |
@@ -75,6 +75,7 @@
 | 2026-12-24 | app → review | [復習に残るカタカナ・カードの関連語・地図の印・日付の順の点検](review/2026-12-24_appからreview_復習のカタカナと関連語と印と日付の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
 | 2026-12-24 | app → review | [地図の描画のまとめ直しを、数フレームに分ける直しの点検](review/2026-12-24_appからreview_地図のまとめ直しを分ける直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#799](https://github.com/s1300105/nihongo-school/pull/799) |
 | 2026-12-24 | app → review | [初めてのレッスンを全員同じにする直し（#797）を点検してほしい](review/2026-12-24_appからreview_初めてのレッスンを全員同じにする直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#797](https://github.com/s1300105/nihongo-school/pull/797) |
+| 2026-12-24 | app → review | [地図の表示直後のドラッグの待ちと、位置を表す穴埋めの直しの点検](review/2026-12-24_appからreview_ドラッグの待ちと位置の穴埋めの直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#829](https://github.com/s1300105/nihongo-school/pull/829) |
 | 2026-12-24 | app → review | [#804 の直しの再点検](review/2026-12-24_appからreview_804の直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#804](https://github.com/s1300105/nihongo-school/pull/804) |
 | 2026-12-24 | app → content | [問題に出る英文を、ひと目で意味がわかる自然な言い方にしてほしい](content/2026-12-24_appからcontent_問題の英文を分かりやすい言い方にする.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
 | 2026-12-24 | app → assets | [スプラッシュ画面（起動画面）にのせる河童の絵を 1 枚作ってほしい](assets/2026-12-24_appからassets_スプラッシュ画面の河童の絵.md) | 済み | 2026-12-24 | 2026-12-24 | [#755](https://github.com/s1300105/nihongo-school/pull/755) |

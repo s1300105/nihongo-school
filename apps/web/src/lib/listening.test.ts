@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createListening, GAP_MS } from "./listening";
+import { createListening, createOutbox, GAP_MS, RETRY_MS, SLOW_MS } from "./listening";
 import type { AudioAnswer, CheckItem } from "./town-audio";
 
 const item = (n: number, answer?: AudioAnswer): CheckItem => ({ path: `nanami/${n}.mp3`, text: `文${n}`, voice: "nanami", where: "", answer });
@@ -10,17 +10,18 @@ function setUp(items: CheckItem[]) {
   const saved: [string, AudioAnswer | null][] = [];
   const reply = { error: "" };
   const sound = { play: vi.fn(async (p: string) => void played.push(p)), pause: vi.fn(), setRate: vi.fn(), preload: vi.fn() };
-  const p = createListening(items, sound, async (x, a) => {
+  const outbox = createOutbox(async (x, a) => {
     if (reply.error) return { error: reply.error };
     saved.push([x.text, a]);
     return { ok: true };
   });
+  const p = createListening(items, sound, outbox);
   const verdicts = () => p.get().items.map((x) => x.answer?.verdict ?? "-").join(" ");
   const hearOut = async () => {
     p.ended();
     await vi.advanceTimersByTimeAsync(GAP_MS);
   };
-  return { p, played, saved, reply, sound, verdicts, hearOut };
+  return { p, outbox, played, saved, reply, sound, verdicts, hearOut };
 }
 
 beforeEach(() => void vi.useFakeTimers());
@@ -36,7 +37,8 @@ describe("hearing recordings one after another", () => {
     await t.hearOut();
     expect(t.verdicts()).toBe("ok fix ok");
     expect(t.played).toEqual(["nanami/1.mp3", "nanami/2.mp3", "nanami/3.mp3"]);
-    expect(t.p.get()).toMatchObject({ run: "off", unsaved: 0 });
+    expect(t.p.get()).toMatchObject({ run: "off" });
+    expect(t.outbox.get().unsaved).toBe(0);
     expect(t.saved.map(([x, a]) => `${x} ${a?.verdict}`)).toEqual(["文1 ok", "文2 fix", "文3 ok"]);
   });
 
@@ -100,21 +102,88 @@ describe("hearing recordings one after another", () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(t.saved.at(-1)).toEqual(["文1", { verdict: "fix", issues: ["pitch"], comment: "ひく" }]);
     t.p.ok(); // 次へ: it stays wrong
+    await t.hearOut();
     expect(t.verdicts()).toBe("fix");
   });
 
-  it("says so when an answer is refused, keeps it, and sends it again", async () => {
+  it("takes none as fine before it was heard to its end", async () => {
+    const t = setUp([item(1), item(2)]);
+    t.p.ok(); // nothing has sounded: it plays
+    t.p.ok();
+    t.p.ok();
+    expect(t.played).toEqual(["nanami/1.mp3"]);
+    expect(t.p.get()).toMatchObject({ cur: 0, waiting: true });
+    expect(t.verdicts()).toBe("- -");
+    t.p.ended(); // the OK counts now, and the next plays
+    expect(t.verdicts()).toBe("ok -");
+    expect(t.p.get()).toMatchObject({ cur: 1, waiting: false });
+    t.p.ok();
+    t.p.prev(); // left before its end: the OK is gone
+    await t.hearOut();
+    expect(t.verdicts()).toBe("ok -");
+  });
+
+  it("does not take one that could not be played as fine, however OK is pressed", async () => {
+    const t = setUp([item(1), item(2)]);
+    t.sound.play.mockRejectedValue(new Error("no such file"));
+    t.p.toggleRun();
+    await vi.advanceTimersByTimeAsync(0);
+    t.p.ok();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(t.verdicts()).toBe("- -");
+    expect(t.p.get()).toMatchObject({ cur: 0, waiting: false });
+  });
+
+  it("changes a wrong one to fine only after it is heard, and stays on it", async () => {
+    const t = setUp([item(1), item(2)]);
+    t.p.fix();
+    t.p.toOk();
+    expect(t.verdicts()).toBe("fix -");
+    t.p.ended();
+    expect(t.verdicts()).toBe("ok -");
+    expect(t.p.get().cur).toBe(0);
+  });
+
+  it("says so when an answer is refused, and sends it again on its own or when asked", async () => {
     const t = setUp([item(1), item(2)]);
     t.reply.error = "だめ";
-    t.p.ok();
+    t.p.fix();
     await vi.advanceTimersByTimeAsync(0);
-    expect(t.p.get().unsaved).toBe(1);
-    expect(t.p.get().message).toContain("保存できませんでした");
+    expect(t.outbox.get()).toMatchObject({ unsaved: 1, failed: "だめ" });
+    t.outbox.retry();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(t.saved).toEqual([]);
     t.reply.error = "";
-    t.p.retry();
-    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(RETRY_MS);
     expect(t.saved.map(([x]) => x)).toEqual(["文1"]);
-    expect(t.p.get()).toMatchObject({ unsaved: 0, message: "" });
+    expect(t.outbox.get()).toEqual({ unsaved: 0, slow: false, failed: "" });
+  });
+
+  it("tells of an answer that is long on its way", async () => {
+    let arrive = () => {};
+    const outbox = createOutbox(() => new Promise((done) => (arrive = () => done({ ok: true }))));
+    outbox.put(item(1), ok);
+    await vi.advanceTimersByTimeAsync(SLOW_MS - 1);
+    expect(outbox.get()).toMatchObject({ unsaved: 1, slow: false });
+    await vi.advanceTimersByTimeAsync(1);
+    expect(outbox.get()).toMatchObject({ unsaved: 1, slow: true });
+    arrive();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(outbox.get()).toEqual({ unsaved: 0, slow: false, failed: "" });
+  });
+
+  it("keeps a refused answer and its note when another list is opened", async () => {
+    const t = setUp([item(1), item(2)]);
+    t.reply.error = "だめ";
+    t.p.fix();
+    t.p.comment("要再録");
+    t.p.leave();
+    const next = createListening([item(2), item(1)], t.sound, t.outbox);
+    expect(next.get().items[1].answer).toEqual({ verdict: "fix", issues: [], comment: "要再録" });
+    t.reply.error = "";
+    await vi.advanceTimersByTimeAsync(RETRY_MS);
+    expect(t.saved.at(-1)).toEqual(["文1", { verdict: "fix", issues: [], comment: "要再録" }]);
+    expect(t.outbox.get().unsaved).toBe(0);
   });
 
   it("plays as fast as asked, within bounds, and leaves less of a gap when fast", async () => {

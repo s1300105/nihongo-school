@@ -4,8 +4,9 @@
  * actions and the tests share it.
  */
 import { placeLabel } from "@/lib/admin-review";
+import { FRIENDS, N4_GUESTS } from "@/lib/friends";
 import { madeUpLines } from "@/lib/lesson/made-up";
-import { ARRIVALS, type SpeechLine, speechLines, speechPath, speechText, type Voice, voiceOfCaller, wordLines } from "@/lib/speech";
+import { arrivalLines, ARRIVALS, cheerLines, gateLines, nameLines, type SpeechLine, speechLines, speechPath, type Voice, wordLines } from "@/lib/speech";
 import type { BuiltPlace } from "@/lib/syllabus/content";
 
 /** What can be wrong with a recording. The codes are checked by the table too. */
@@ -35,37 +36,34 @@ export type TownPlace = { town: number; number: number; content: BuiltPlace };
 
 /**
  * Every recording a town can play, once each: its host's welcome, then place by place the lines of the lessons, the
- * calls and the meetings (the kana letters too), then its word cards. What belongs to no place (the kappa's cheers,
- * the yokai's names, the tengu's gate) comes with N5's first town. `places` are all of the rank's, in order. The
- * answers a lesson makes up are apart (townMadeUp): a town can have thousands.
+ * calls and the meetings (the kana letters too), then its word cards. What belongs to no place comes with a town of its
+ * rank: the names of the yokai met there (and, in N5, the kappa's cheers) with the first, the tengu's gate with the
+ * last. `places` are all of the rank's, in order. The answers a lesson makes up are apart (townMadeUp): a town can have
+ * thousands.
  */
 export function townRecordings(rank: "n5" | "n4", places: readonly TownPlace[], town: number): Recording[] {
   const out = new Map<string, Recording>();
-  const add = (l: SpeechLine, where: string) => {
-    const path = speechPath(l.text, l.voice);
-    if (!out.has(path)) out.set(path, { path, text: l.text, voice: l.voice, ...(l.say === l.text ? {} : { say: l.say }), where });
+  // (how a line is said can come from a word taught elsewhere, so it is looked up among all the places' lines)
+  const said = new Map(speechLines(places.map((p) => p.content)).map((l) => [speechPath(l.text, l.voice), l.say]));
+  const add = (lines: readonly SpeechLine[], where: string) => {
+    for (const l of lines) {
+      const path = speechPath(l.text, l.voice);
+      const say = said.get(path) ?? l.say;
+      if (!out.has(path)) out.set(path, { path, text: l.text, voice: l.voice, ...(say === l.text ? {} : { say }), where });
+    }
   };
-  const id = (l: SpeechLine) => `${l.voice}|${l.text}`;
-  const shared = speechLines([]);
-  const sharedIds = new Set(shared.map(id));
-  const written = new Map(speechLines(places.map((p) => p.content)).map((l) => [id(l), l]));
   const here = places.filter((p) => p.town === town);
-
-  const arrival = ARRIVALS[rank][town];
-  for (const [ja] of arrival?.lines ?? []) {
-    const voice = voiceOfCaller(arrival.who);
-    add(written.get(`${voice}|${speechText(ja)}`)!, "町に着いたとき");
+  add(speechLines([], arrivalLines(ARRIVALS[rank][town])), "町に着いたとき");
+  for (const p of here) add(speechLines([p.content], []), placeLabel(p.town, p.number));
+  add(wordLines(here.flatMap((p) => p.content.words.map((w) => ({ label: w.label, reading: w.reading })))), "単語カード");
+  if (town === 1) {
+    if (rank === "n5") add(speechLines([], cheerLines()), "河童の一言");
+    add(speechLines([], nameLines(rank === "n5" ? FRIENDS : N4_GUESTS)), "妖怪の名前");
   }
-  for (const p of here) {
-    // (a line of a place can also be a shared one, the yokai's name say: it is heard here too)
-    const own = speechLines([p.content]);
-    const inPlace = new Set([...p.content.words.flatMap((w) => [w.label, w.ja]), ...p.content.sentences.map((s) => s.ja), ...p.content.dialogue.map((l) => l.ja)].map(speechText));
-    for (const l of own) if (!sharedIds.has(id(l)) || inPlace.has(l.text)) add(written.get(id(l)) ?? l, placeLabel(p.town, p.number));
-  }
-  for (const l of wordLines(here.flatMap((p) => p.content.words.map((w) => ({ label: w.label, reading: w.reading }))))) add(l, "単語カード");
-  if (rank === "n5" && town === 1) for (const l of shared) add(l, "どの町でも");
+  if (town === LAST_TOWN) add(speechLines([], gateLines(rank)), "関所");
   return [...out.values()];
 }
+const LAST_TOWN = 8;
 
 /** The answers the lessons of a town can make up out of what is known by then (りんごはどれですか。), without the ones
  * an earlier town could make already and the ones written in the lessons. */

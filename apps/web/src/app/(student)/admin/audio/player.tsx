@@ -3,7 +3,7 @@
 import { Gauge, Minus, Pause, Play, Plus, RotateCcw, SkipBack } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { btn } from "@/components/game/ui";
-import { createListening, type Player, type Sound } from "@/lib/listening";
+import { createListening, createOutbox, type Player, type Sound } from "@/lib/listening";
 import { AUDIO_ISSUES, type CheckItem, clampRate, RATES, VOICE_LABEL } from "@/lib/town-audio";
 import { saveAudioCheck } from "./actions";
 import { PitchGraph } from "./pitch-graph";
@@ -24,6 +24,7 @@ function browserSound(onEnded: () => void): Sound {
   return {
     play: (path, rate) => {
       if (it.src !== url(path)) it.src = url(path);
+      else if (it.error) it.load(); // (it could not be fetched before: once more)
       it.currentTime = 0;
       it.defaultPlaybackRate = rate;
       it.playbackRate = rate;
@@ -40,6 +41,13 @@ function browserSound(onEnded: () => void): Sound {
   };
 }
 
+/** The answers on their way, kept over the towns and ways of listening opened while the app stays open. */
+const outbox = createOutbox((x, a) => saveAudioCheck({ text: x.text, voice: x.voice, verdict: a?.verdict ?? null, issues: a?.issues ?? [], comment: a?.comment ?? "" }));
+if (typeof window !== "undefined")
+  window.addEventListener("beforeunload", (e) => {
+    if (outbox.get().unsaved) e.preventDefault();
+  });
+
 /** The recordings, one large at a time, with the list of all below. */
 export function ListenPlayer({ items }: { items: CheckItem[] }) {
   const [player] = useState<Player>(() => {
@@ -48,11 +56,12 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
     const made: Player = createListening(
       items,
       { play: (p, r) => get().play(p, r), pause: () => sound?.pause(), setRate: (r) => sound?.setRate(r), preload: (p) => get().preload(p) },
-      (x, a) => saveAudioCheck({ text: x.text, voice: x.voice, verdict: a?.verdict ?? null, issues: a?.issues ?? [], comment: a?.comment ?? "" }),
+      outbox,
     );
     return made;
   });
   const st = useSyncExternalStore(player.subscribe, player.get, player.get);
+  const out = useSyncExternalStore(outbox.subscribe, outbox.get, outbox.get);
   const top = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -63,16 +72,11 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
       const act = { " ": player.again, j: player.ok, f: player.fix, d: player.fixBefore, a: player.alt, ArrowLeft: player.prev }[e.key];
       if (!act) return;
       e.preventDefault();
-      act();
-    };
-    const unload = (e: BeforeUnloadEvent) => {
-      if (player.get().unsaved) e.preventDefault();
+      if (!e.repeat) act(); // (a key held down answers once)
     };
     window.addEventListener("keydown", key);
-    window.addEventListener("beforeunload", unload);
     return () => {
       window.removeEventListener("keydown", key);
-      window.removeEventListener("beforeunload", unload);
       player.leave();
     };
   }, [player]);
@@ -118,9 +122,9 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
           {running ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
           {running ? "止める" : ok + fix === n ? "もう一度、続けて聞く" : "続けて聞く（変な物だけ「直す」）"}
         </button>
-        <div className="flex items-center gap-2 rounded-2xl bg-stone-50 p-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-stone-50 p-2">
           <Gauge className="ml-1 size-5 shrink-0 text-stone-500" aria-hidden />
-          <span className="w-20 shrink-0 text-sm font-extrabold text-stone-700">速さ {st.rate.toFixed(1)}倍</span>
+          <span className="shrink-0 text-sm max-sm:w-[calc(100%-2.5rem)] sm:w-20 font-extrabold text-stone-700">速さ {st.rate.toFixed(1)}倍</span>
           <button type="button" onClick={() => setRate(st.rate - RATES.step)} disabled={st.rate <= RATES.min} className={small} aria-label="遅くする"><Minus className="size-4" aria-hidden /></button>
           <input type="range" min={RATES.min} max={RATES.max} step={RATES.step} value={st.rate} onChange={(e) => setRate(Number(e.target.value))} aria-label="再生の速さ" className="h-11 min-w-0 flex-1 accent-kappa" />
           <button type="button" onClick={() => setRate(st.rate + RATES.step)} disabled={st.rate >= RATES.max} className={small} aria-label="速くする"><Plus className="size-4" aria-hidden /></button>
@@ -128,7 +132,7 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={player.fix} className={`${btn.red} min-h-16 text-lg`}>直す</button>
-          <button type="button" onClick={player.ok} className={`${btn.green} min-h-16 text-lg`}>{wrong ? "次へ" : "OK"}</button>
+          <button type="button" onClick={player.ok} className={`${btn.green} min-h-16 text-lg`}>{x.answer ? "次へ" : st.waiting ? "最後まで鳴ったら OK" : "OK"}</button>
         </div>
         {running ? (
           <button type="button" onClick={player.fixBefore} disabled={!before || before.answer?.verdict === "fix"} className={`${small} w-full`}>
@@ -152,7 +156,7 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
                   </button>
                 );
               })}
-              <button type="button" onClick={() => player.change("ok")} className={small}>OK に変える</button>
+              <button type="button" onClick={player.toOk} className={small}>{st.waiting ? "最後まで鳴ったら OK" : "OK に変える"}</button>
             </div>
             <input value={x.answer!.comment} onChange={(e) => player.comment(e.target.value)} maxLength={2000} aria-label="メモ" placeholder="メモ" autoComplete="off" className="min-h-11 w-full rounded-xl border-2 border-stone-200 px-3 font-bold" />
           </div>
@@ -160,10 +164,16 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
         {x.doubt?.pitch ? <PitchGraph pitch={x.doubt.pitch} /> : null}
         <p role="status" className="flex min-h-6 flex-wrap items-center gap-2 text-sm font-extrabold text-rose-700">
           {st.message}
-          {st.message && st.unsaved ? <button type="button" onClick={player.retry} className={small}>もう一度保存する</button> : null}
+          {out.slow && !out.failed ? <span>保存を待っている答えが {out.unsaved} 件あります。通信が戻ると保存されます。このページを閉じないでください。</span> : null}
+          {out.failed ? (
+            <>
+              <span>保存できていない答えが {out.unsaved} 件あります（{out.failed}）。このページを閉じないでください。</span>
+              <button type="button" onClick={outbox.retry} className={small}>もう一度保存する</button>
+            </>
+          ) : null}
         </p>
         <p className="hidden text-xs font-bold text-stone-500 sm:block">
-          キー：スペース＝もう一度、J＝OK・次へ、F＝直す、D＝ひとつ前を直す、A＝直した案、←＝前へ。「続けて聞く」の間は、最後まで鳴って何も押さなかった録音が OK になります。答えはあとから変えられます。
+          キー：スペース＝もう一度、J＝OK・次へ、F＝直す、D＝ひとつ前を直す、A＝直した案、←＝前へ。「続けて聞く」の間は、最後まで鳴って何も押さなかった録音が OK になります。OK は、最後まで鳴った録音にだけ付きます。答えはあとから変えられます。
         </p>
       </section>
       <RecordingList

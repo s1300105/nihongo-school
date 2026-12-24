@@ -1,13 +1,18 @@
 /**
  * Hearing a list of recordings one after another (/admin/audio): which one is on, its answer, how fast it plays. While
- * it runs by itself, a recording that ends with nothing pressed is fine, and the next one plays. The sound, the clock
- * and the saving are handed in, so the tests run it without a browser.
+ * it runs by itself, a recording that ends with nothing pressed is fine, and the next one plays. None is fine before it
+ * was heard to its end: OK pressed earlier waits for the end. The sound, the clock and the saving are handed in, so the
+ * tests run it without a browser.
  */
 import { type AudioAnswer, type AudioIssue, type AudioVerdict, type CheckItem, clampRate, nextUnheard } from "@/lib/town-audio";
 
 /** After a recording ends, the time left to say it was wrong (shorter when played faster). */
 export const GAP_MS = 700;
 const TYPING_MS = 600;
+/** A refused answer is sent again by itself after this long. */
+export const RETRY_MS = 10000;
+/** Answers on their way for longer than this are told of: with no connection, a send can wait instead of failing. */
+export const SLOW_MS = 4000;
 
 export type Listening = {
   items: readonly CheckItem[];
@@ -17,88 +22,158 @@ export type Listening = {
   rate: number;
   /** The one heard just before (while running): the hand is slower than the ear. */
   before: number | null;
-  /** Answers not yet stored: being sent, or refused. */
-  unsaved: number;
+  /** OK was pressed before the end: it counts when the recording has been heard. */
+  waiting: boolean;
   message: string;
 };
 
 export type Sound = { play: (path: string, rate: number) => Promise<void>; pause: () => void; setRate: (rate: number) => void; preload: (path: string) => void };
 export type Save = (item: CheckItem, answer: AudioAnswer | null) => Promise<{ ok: true } | { error: string }>;
 
-export function createListening(items: readonly CheckItem[], sound: Sound, save: Save) {
-  let state: Listening = { items, cur: Math.max(0, nextUnheard(items, -1)), run: "off", rate: 1, before: null, unsaved: 0, message: "" };
+/** The answers on their way to be stored. */
+export type Outgoing = { /** Not stored yet: being typed, being sent, or refused. */ unsaved: number; /** They have been on their way for long. */ slow: boolean; /** Why the last one was refused. */ failed: string };
+
+/**
+ * Stores the answers, one write at a time for each recording, always its latest. It outlives the list on the screen:
+ * another town can be opened while an answer is on its way or was refused, and it is still sent.
+ */
+export function createOutbox(save: Save) {
+  let state: Outgoing = { unsaved: 0, slow: false, failed: "" };
+  const listeners = new Set<() => void>();
+  const latest = new Map<string, { item: CheckItem; answer: AudioAnswer }>();
+  const due = new Set<string>();
+  const sending = new Set<string>();
+  const typing = new Map<string, ReturnType<typeof setTimeout>>();
+  let again: ReturnType<typeof setTimeout> | undefined;
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  const tell = (failed = state.failed, slow = state.slow) => {
+    const unsaved = new Set([...due, ...sending, ...typing.keys()]).size;
+    if (!unsaved) clearTimeout(wait);
+    else if (!state.unsaved) wait = setTimeout(() => tell(undefined, true), SLOW_MS);
+    state = { unsaved, slow: unsaved > 0 && slow, failed: unsaved ? failed : "" };
+    for (const l of listeners) l();
+  };
+  const send = async (path: string) => {
+    clearTimeout(typing.get(path));
+    typing.delete(path);
+    due.add(path);
+    tell();
+    if (sending.has(path)) return;
+    sending.add(path);
+    let failed = "";
+    while (due.has(path) && !failed) {
+      due.delete(path);
+      const { item, answer } = latest.get(path)!;
+      const res = await save(item, answer).catch(() => ({ error: "通信できませんでした" }));
+      if ("error" in res) {
+        failed = res.error;
+        due.add(path);
+      }
+    }
+    sending.delete(path);
+    if (failed) {
+      clearTimeout(again);
+      again = setTimeout(retry, RETRY_MS);
+    }
+    tell(failed || undefined);
+  };
+  const retry = () => {
+    clearTimeout(again);
+    for (const path of [...due]) void send(path);
+  };
+  return {
+    get: () => state,
+    subscribe: (l: () => void) => {
+      listeners.add(l);
+      return () => void listeners.delete(l);
+    },
+    put: (item: CheckItem, answer: AudioAnswer, typed = false) => {
+      latest.set(item.path, { item, answer });
+      if (!typed) return void send(item.path);
+      clearTimeout(typing.get(item.path));
+      typing.set(item.path, setTimeout(() => void send(item.path), TYPING_MS));
+      tell();
+    },
+    /** The answer given here since the page was loaded: newer than what the server sent. */
+    answerTo: (path: string) => latest.get(path)?.answer,
+    retry,
+  };
+}
+export type Outbox = ReturnType<typeof createOutbox>;
+
+export function createListening(given: readonly CheckItem[], sound: Sound, outbox: Pick<Outbox, "put" | "answerTo">) {
+  const items = given.map((x) => ({ ...x, answer: outbox.answerTo(x.path) ?? x.answer }));
+  let state: Listening = { items, cur: Math.max(0, nextUnheard(items, -1)), run: "off", rate: 1, before: null, waiting: false, message: "" };
   const listeners = new Set<() => void>();
   const set = (change: Partial<Listening>) => {
     state = { ...state, ...change };
     for (const l of listeners) l();
   };
-
-  // Saving: one write at a time for each recording, always its latest answer; a refused one waits for retry().
-  const waiting = new Set<number>();
-  const sending = new Set<number>();
-  const typing = new Map<number, ReturnType<typeof setTimeout>>();
-  const count = () => new Set([...waiting, ...sending, ...typing.keys()]).size;
-  const send = async (i: number) => {
-    clearTimeout(typing.get(i));
-    typing.delete(i);
-    waiting.add(i);
-    set({ unsaved: count() });
-    if (sending.has(i)) return;
-    sending.add(i);
-    let failed = "";
-    while (waiting.has(i) && !failed) {
-      waiting.delete(i);
-      const item = state.items[i];
-      const res = await save(item, item.answer ?? null).catch(() => ({ error: "通信できませんでした" }));
-      if ("error" in res) {
-        failed = res.error;
-        waiting.add(i);
-      }
-    }
-    sending.delete(i);
-    set({ unsaved: count(), ...(failed ? { message: `答えを保存できませんでした（${failed}）。` } : {}) });
+  const answer = (i: number, a: AudioAnswer, typed = false) => {
+    set({ items: state.items.map((x, k) => (k === i ? { ...x, answer: a } : x)) });
+    outbox.put(state.items[i], a, typed);
   };
-  const answer = (i: number, a: AudioAnswer | undefined) => set({ items: state.items.map((x, k) => (k === i ? { ...x, answer: a } : x)) });
   const mark = (i: number, verdict: AudioVerdict) => {
-    const old = state.items[i].answer;
-    if (old?.verdict === verdict) return;
-    answer(i, { verdict, issues: [], comment: "" });
-    void send(i);
+    if (state.items[i].answer?.verdict !== verdict) answer(i, { verdict, issues: [], comment: "" });
   };
 
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let playing: "it" | "alt" = "it";
-  const stop = () => {
+  /** What sounds now: the recording, the corrected one, or nothing. */
+  let sounding: "it" | "alt" | null = null;
+  /** The current recording has been heard to its end. */
+  let heard = false;
+  /** What an OK pressed before the end does then. */
+  let after: "step" | "stay" | null = null;
+  const forget = () => {
     clearTimeout(timer);
+    after = null;
+    if (state.waiting) set({ waiting: false });
+  };
+  const stop = () => {
+    forget();
     if (state.run !== "off") set({ run: "off" });
   };
+  let plays = 0;
   const play = (path: string, what: "it" | "alt" = "it") => {
     clearTimeout(timer);
-    playing = what;
+    sounding = what;
+    const mine = ++plays;
     sound.play(path, state.rate).then(
-      () => state.message && !state.unsaved && set({ message: "" }),
-      (e: unknown) => {
-        if ((e as { name?: string })?.name === "AbortError") return; // (another one began)
+      () => mine === plays && state.message && set({ message: "" }),
+      () => {
+        if (mine !== plays) return; // (another one began)
+        sounding = null;
         stop();
         set({ message: "音を鳴らせませんでした。録音がないか、読み込めません。" });
       },
     );
   };
   const upcoming = () => (state.run === "again" ? (state.cur + 1 < state.items.length ? state.cur + 1 : -1) : nextUnheard(state.items, state.cur));
-  const go = (i: number, sounding: boolean, before: number | null = null) => {
+  const go = (i: number, before: number | null = null) => {
     if (!state.items[i]) return;
-    clearTimeout(timer);
+    forget();
+    heard = false;
     set({ cur: i, before });
-    if (!sounding) return;
     play(state.items[i].path);
     const n = upcoming();
     if (n >= 0) sound.preload(state.items[n].path);
   };
   const step = () => {
     const n = upcoming();
-    if (n >= 0) return go(n, true, state.run === "off" ? null : state.cur);
+    if (n >= 0) return go(n, state.run === "off" ? null : state.cur);
     stop();
     set({ message: "最後まで聞きました。" });
+  };
+  /** Fine, once it has been heard to its end: at once, or when it ends (played now if it is not sounding). */
+  const fine = (then: "step" | "stay") => {
+    if (heard) {
+      mark(state.cur, "ok");
+      if (then === "step") step();
+      return;
+    }
+    after = then;
+    set({ waiting: true });
+    if (sounding !== "it") play(state.items[state.cur].path);
   };
 
   return {
@@ -109,31 +184,41 @@ export function createListening(items: readonly CheckItem[], sound: Sound, save:
     },
     /** The sound came to its end. */
     ended: () => {
-      if (state.run === "off" || playing !== "it") return;
-      timer = setTimeout(() => {
-        if (!state.items[state.cur].answer) mark(state.cur, "ok");
-        step();
-      }, GAP_MS / Math.max(1, state.rate));
+      const what = sounding;
+      sounding = null;
+      if (what !== "it") return;
+      heard = true;
+      if (after) {
+        const then = after;
+        forget();
+        fine(then);
+      } else if (state.run !== "off") {
+        timer = setTimeout(() => {
+          if (!state.items[state.cur].answer) mark(state.cur, "ok");
+          step();
+        }, GAP_MS / Math.max(1, state.rate));
+      }
     },
     toggleRun: () => {
       if (state.run !== "off") {
         stop();
         sound.pause();
+        sounding = null;
         return;
       }
       if (!state.items.length) return;
       const n = state.items[state.cur].answer ? nextUnheard(state.items, state.cur) : state.cur;
       set({ run: n < 0 ? "again" : "new", message: "" });
-      go(n >= 0 ? n : state.cur + 1 < state.items.length ? state.cur : 0, true);
+      go(n >= 0 ? n : state.cur + 1 < state.items.length ? state.cur : 0);
     },
-    /** Fine: on to the next (one marked wrong stays so: this only goes on). */
+    /** Fine: on to the next (one answered already stays as it is: this only goes on). */
     ok: () => {
-      if (state.items[state.cur]?.answer?.verdict !== "fix") mark(state.cur, "ok");
-      step();
+      if (state.items[state.cur].answer) step();
+      else fine("step");
     },
     /** Wrong: while running, on to the next; otherwise it stays, to say what is wrong. */
     fix: () => {
-      clearTimeout(timer);
+      forget();
       mark(state.cur, "fix");
       if (state.run !== "off") step();
     },
@@ -142,30 +227,23 @@ export function createListening(items: readonly CheckItem[], sound: Sound, save:
       if (state.before !== null) mark(state.before, "fix");
     },
     /** A wrong one is fine after all. */
-    change: (verdict: AudioVerdict) => mark(state.cur, verdict),
+    toOk: () => fine("stay"),
     issue: (code: AudioIssue) => {
-      const i = state.cur;
-      const a = state.items[i].answer;
+      const a = state.items[state.cur].answer;
       if (a?.verdict !== "fix") return;
-      answer(i, { ...a, issues: a.issues.includes(code) ? a.issues.filter((c) => c !== code) : [...a.issues, code] });
-      void send(i);
+      answer(state.cur, { ...a, issues: a.issues.includes(code) ? a.issues.filter((c) => c !== code) : [...a.issues, code] });
     },
     comment: (text: string) => {
-      const i = state.cur;
-      const a = state.items[i].answer;
-      if (a?.verdict !== "fix") return;
-      answer(i, { ...a, comment: text });
-      clearTimeout(typing.get(i));
-      typing.set(i, setTimeout(() => void send(i), TYPING_MS));
-      set({ unsaved: count() });
+      const a = state.items[state.cur].answer;
+      if (a?.verdict === "fix") answer(state.cur, { ...a, comment: text }, true);
     },
     open: (i: number) => {
       stop();
-      go(i, true);
+      go(i);
     },
     prev: () => {
       stop();
-      go((state.cur - 1 + state.items.length) % state.items.length, true);
+      go((state.cur - 1 + state.items.length) % state.items.length);
     },
     again: () => play(state.items[state.cur].path),
     alt: () => {
@@ -179,15 +257,11 @@ export function createListening(items: readonly CheckItem[], sound: Sound, save:
       sound.setRate(rate);
       set({ rate });
     },
-    retry: () => {
-      set({ message: "" });
-      for (const i of [...waiting]) void send(i);
-    },
-    /** The page is left. */
+    /** The page is left. (The answers go on being stored: createOutbox.) */
     leave: () => {
       stop();
       sound.pause();
-      for (const i of [...typing.keys()]) void send(i);
+      sounding = null;
     },
   };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { speechLines, speechPath } from "./speech";
+import { arrivalLines, ARRIVALS, speechLines, speechPath } from "./speech";
 import type { BuiltPlace } from "./syllabus/content";
 import { clampRate, nextUnheard, type TownPlace, townMadeUp, townRecordings } from "./town-audio";
 
@@ -27,10 +27,21 @@ describe("a town's recordings", () => {
     expect(at("本です。")).toBeUndefined();
   });
 
-  it("leave none of the lessons' lines out over the towns", () => {
-    const heard = new Set([1, 2, 3, 4, 5, 6, 7, 8].flatMap((t) => townRecordings("n5", places, t)).map((r) => r.path));
-    const n4 = new Set([1, 2, 3, 4, 5, 6, 7, 8].flatMap((t) => townRecordings("n4", [], t)).map((r) => r.path));
-    expect(speechLines(places.map((p) => p.content)).filter((l) => !heard.has(speechPath(l.text, l.voice)) && !n4.has(speechPath(l.text, l.voice)))).toEqual([]);
+  it("have the welcome of this town only, and keep a tile that is also a yokai's name", () => {
+    const withName = [...places, place(4, 1, { sentences: [{ ja: "きつねです。", tiles: ["きつね", "です"] }] })];
+    const four = townRecordings("n5", withName, 4);
+    expect(four.find((r) => r.text === "きつね")?.where).toBe("場所 4-1");
+    const welcomes = (rank: "n5" | "n4", town: number) => arrivalLines(ARRIVALS[rank][town]).map(([ja, voice]) => speechPath(ja, voice));
+    const has = (list: { path: string }[], paths: string[]) => list.some((r) => paths.includes(r.path));
+    expect(has(four, welcomes("n5", 4))).toBe(true);
+    expect(has(four, [...welcomes("n5", 8), ...welcomes("n4", 1)])).toBe(false);
+    expect(has(townRecordings("n5", places, 1), [2, 3, 5, 8].flatMap((t) => [...welcomes("n5", t), ...welcomes("n4", t)]))).toBe(false);
+  });
+
+  it("leave none of the recordings out over all the towns", () => {
+    const towns = [1, 2, 3, 4, 5, 6, 7, 8];
+    const heard = new Set([...towns.flatMap((t) => townRecordings("n5", places, t)), ...towns.flatMap((t) => townRecordings("n4", [], t))].map((r) => r.path));
+    expect(speechLines(places.map((p) => p.content)).filter((l) => !heard.has(speechPath(l.text, l.voice)))).toEqual([]);
   });
 
   it("keep what the lessons make up apart, each under the first town that can make it", () => {

@@ -314,6 +314,10 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const card = out.at(-1);
     return card?.kind === "intro" && x.kind === "choice" && x.label === "What does this mean?" && x.prompt === card.phrase.exampleJa;
   };
+  /** Whether the lesson has this gap in this sentence already, in this part or in the one everyone gets (it would be the
+   * same question again, with only the options in another order). */
+  const askedGap = (x: Exercise): boolean =>
+    x.kind === "fill" && [...out, ...(everyones?.exercises ?? [])].some((o) => o.kind === "fill" && o.before === x.before && o.after === x.after);
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
   const add = (x: Exercise, codes: string[] = []): boolean => {
     // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
@@ -322,8 +326,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     // (nor the same question twice in a row: two ways of asking a word can both fall back to its meaning)
     const last = out.at(-1);
     if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
-    // (nor the same gap in the same sentence twice in a lesson, with only the options in another order)
-    if (x.kind === "fill" && out.some((o) => o.kind === "fill" && o.before === x.before && o.after === x.after)) return false;
+    if (askedGap(x)) return false;
     // (nor a gap in the sentence just read, to be copied from memory; nor its meaning, when a card just gave it)
     if (kit.copied(x) || onCard(x)) return false;
     out.push(x);
@@ -474,7 +477,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
   if (knowOnly && !full) toReview.push(knowOnly);
   if (part !== "shared") toReview.forEach((w, i) => {
-    show(askWord(w, i + lesson), w.code);
+    const x = askWord(w, i + lesson);
+    show(askedGap(x) ? meaningOf(w) : x, w.code);
   });
 
   // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.

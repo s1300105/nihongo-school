@@ -4,6 +4,7 @@
  * bucket are skipped, so running it again only makes what is new. Run from apps/web:
  *
  *   pnpm exec tsx scripts/speech.ts --dry          # list what would be made, and how many characters
+ *   pnpm exec tsx scripts/speech.ts --list         # the same as JSON lines { path, voice, text, say }, for tools/speech-check
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --missing   # list the lines the bucket has no recording for,
  *                                                                    # or an empty one; makes nothing, exit code 1 if any
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --out /tmp/speech   # make them into a folder only
@@ -200,6 +201,12 @@ async function main() {
   // (against every line, so --letters and --kappa do not call the other lines' fixes unused)
   const unused = Object.keys(fixes).filter((t) => !all.some((l) => l.text === t));
   if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
+  if (argv.includes("--list")) {
+    // (say: the words that are read, with a fix's own SSML left out)
+    const read = (l: SpeechLine) => fixOf(l)?.say ?? fixOf(l)?.ssml?.replace(/<sub alias="([^"]*)">[^<]*<\/sub>/g, "$1").replace(/<break[^>]*>/g, "、").replace(/<[^>]*>/g, "") ?? l.say;
+    for (const l of lines) console.log(JSON.stringify({ path: speechPath(l.text, l.voice), voice: l.voice, text: l.text, say: read(l) }));
+    return;
+  }
   if (dry) {
     for (const l of lines) console.log(`${speechPath(l.text, l.voice)}\t${l.voice}\t${l.text}${l.say !== l.text ? `\t(${l.say})` : ""}${fixOf(l) ? "\tFIXED" : ""}`);
     return;

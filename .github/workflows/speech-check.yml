@@ -1,14 +1,60 @@
 name: Speech check
+# Listens to every lesson recording by machine (tools/speech-check/README.md). Started by changing
+# tools/speech-check/run.json on a branch, as it takes 14 machines for over an hour.
 on:
   push:
-    branches: [claude/project-thread-w2arft]
-    paths: [tools/speech-check/run.json, .github/workflows/speech-check.yml]
+    branches-ignore: [main]
+    paths: [tools/speech-check/run.json]
 permissions:
   contents: read
+concurrency:
+  group: speech-check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  probe:
+  prepare:
     runs-on: ubuntu-24.04
     steps:
-      - run: nproc; free -g; echo hello > out.txt; curl -sI https://juisviyadgpcpqgxukog.supabase.co/storage/v1/object/public/speech/nanami/00398b919e4f35af.mp3 | head -1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: List the recordings
+        working-directory: apps/web
+        run: |
+          pnpm exec tsx scripts/speech.ts --rank n5 --list > /tmp/n5.jsonl
+          pnpm exec tsx scripts/speech.ts --rank n4 --list > /tmp/n4.jsonl
+          python3 -I ../../tools/speech-check/merge_lists.py ../../tools/speech-check/run.json /tmp/n5.jsonl /tmp/n4.jsonl > /tmp/list.jsonl
+          wc -l /tmp/list.jsonl
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Kana Whisper for CTranslate2
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r tools/speech-check/requirements.txt accelerate
+          ct2-transformers-converter --model sbintuitions/kana-whisper --output_dir /tmp/whisper --quantization int8 --copy_files preprocessor_config.json tokenizer_config.json
       - uses: actions/upload-artifact@v4
-        with: { name: probe, path: out.txt, retention-days: 3 }
+        with: { name: input, path: "/tmp/list.jsonl\n/tmp/whisper", retention-days: 7 }
+  listen:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r tools/speech-check/requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: input, path: /tmp/input }
+      - run: python tools/speech-check/check.py --list /tmp/input/list.jsonl --whisper /tmp/input/whisper --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
+      - if: always()
+        run: gzip -f heard.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "heard-${{ matrix.shard }}", path: heard.jsonl.gz, retention-days: 7 }

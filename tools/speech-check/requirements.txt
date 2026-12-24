@@ -1,0 +1,7 @@
+ctranslate2==4.9.4
+faster-whisper==1.2.1
+numpy==2.5.5
+praat-parselmouth==0.4.7
+pyopenjtalk==0.4.1
+safetensors==0.8.0
+transformers==5.27.1

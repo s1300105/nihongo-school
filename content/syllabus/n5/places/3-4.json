@@ -61,7 +61,7 @@
     ["you", "そうですか。木曜日は来ますか。", "I see. Does it come on Thursday?"],
     ["kappa", "はい。木曜日の午前十一時に行きます。", "Yes. We'll go at 11:00 a.m. on Thursday."],
     ["tanuki", "私も木曜日の八時半に来ますよ。", "I'll come too, at 8:30 on Thursday."],
-    ["you", "ありがとうございます、たぬきさん。", "Thank you, Tanuki."]
+    ["you", "八時半ですか。電車は十一時ですよ。", "8:30? The train is at 11:00."]
   ],
   "questions": [
     ["Which day is there no train?", "Wednesday", "Thursday", "Monday"],

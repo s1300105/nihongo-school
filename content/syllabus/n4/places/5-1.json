@@ -61,7 +61,7 @@
   "dialogue": [
     ["kappa", "急行から船に乗り換えたね。", "We changed from the express to the boat."],
     ["you", "はい。船は島に向かっていますね。", "Yes. The boat is heading for the island."],
-    ["kappa", "船の人、私も運転してみてもいい？", "Excuse me, may I try steering too?"],
+    ["kappa", "すみません、私も運転してみてもいいですか。", "Excuse me, may I try steering too?"],
     ["sailor", "いいですよ。ゆっくり進んでくださいね。", "Sure. Go forward slowly."],
     ["kappa", "進んだ！", "It moved forward!"],
     ["you", "島が見えました。みかんの木がたくさんありますね。", "The island's in view. There are lots of mandarin orange trees."]

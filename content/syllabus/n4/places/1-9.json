@@ -71,7 +71,7 @@
     ["ittan", "よかった。安心した。", "Great. What a relief."],
     ["kappa", "船の人も「また港に来ます」と言っていたよ。", "And the man from the ship said he'll come to the harbor again."],
     ["ittan", "うれしいな。みんな、ありがとう。これはお土産だよ。", "I'm so happy. Thanks, everyone. This is a souvenir for you."],
-    ["you", "ありがとう、いったんさん。", "Thanks, Ittan."]
+    ["you", "ありがとうございます、いったんさん。", "Thank you, Ittan."]
   ],
   "questions": [
     ["What did the old man say?", "Thank you", "See you again", "Sorry"],

@@ -50,8 +50,8 @@
     ["kappa", "あ、獏さんが起きたよ！", "Oh, Baku's awake!"],
     ["baku", "よく眠れた……。すっとしたよ。", "I slept so well… I feel refreshed."],
     ["you", "よかったですね。それに、とても元気そうです。", "That's great. And you look really well, too."],
-    ["baku", "二人の旅行の話のおかげだよ。だから、まず、お礼を言わせて。ありがとう。", "It's thanks to your travel stories. So first, let me thank you. Thank you."],
-    ["kappa", "どういたしまして。僕も楽しかったよ。", "You're welcome. I had fun too."],
+    ["baku", "二人の旅行の話のおかげだよ。だから、まず、お礼を言わせて。ありがとう。", "It's thanks to your travel stories. So first, let me thank you. Thanks."],
+    ["kappa", "どういたしまして。私も楽しかったよ。", "You're welcome. I had fun too."],
     ["you", "夏が終わります。それで、私たちも古い町に行きます。", "Summer is ending. So we're going on to the old town too."]
   ],
   "questions": [

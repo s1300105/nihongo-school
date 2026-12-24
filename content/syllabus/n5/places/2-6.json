@@ -197,7 +197,7 @@
     ["you", "そのお菓子は甘いですか。", "Are those sweets sweet?"],
     ["tanuki", "はい、甘いです。", "Yes, they're sweet."],
     ["you", "お茶とお菓子をください。", "Green tea and sweets, please."],
-    ["tanuki", "三百円です。ありがとうございます。", "That's 300 yen. Thank you."]
+    ["tanuki", "三百円です。お茶もおいしいです。", "That's 300 yen. The green tea is delicious too."]
   ],
   "questions": [
     ["What do you buy?", "Green tea and sweets", "Only green tea", "Coffee and sweets"],

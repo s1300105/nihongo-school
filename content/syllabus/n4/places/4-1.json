@@ -60,8 +60,8 @@
     ["amabie", "天気予報では、今夜、台風が来るかもしれません。", "The weather forecast says a typhoon might come tonight."],
     ["kappa", "台風？", "A typhoon?"],
     ["amabie", "はい。今は台風の季節ですから。", "Yes. It's typhoon season now."],
-    ["you", "大丈夫ですか。", "Will you be all right?"],
-    ["amabie", "それが……まだです。", "Well… not yet."]
+    ["you", "もう何かしましたか。", "Have you done anything yet?"],
+    ["amabie", "それが……まだ何もしていません。", "Well… I haven't done anything yet."]
   ],
   "questions": [
     ["What does the weather forecast say?", "A typhoon might come tonight", "It will be sunny", "There will be an earthquake"],

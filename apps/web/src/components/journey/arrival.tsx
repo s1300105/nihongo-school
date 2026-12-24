@@ -4,7 +4,7 @@ import { Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Furigana } from "@/components/furigana";
 import { Mascot, type MascotProps } from "@/components/mascot";
-import { speak, stopSpeaking } from "@/components/play/sound";
+import { prepareTaps, speak, stopSpeaking } from "@/components/play/sound";
 import { ARRIVALS, voiceOfCaller } from "@/lib/speech";
 import { BrushNext, WASHI, WASHI_QUIET } from "./washi";
 
@@ -18,6 +18,7 @@ export function ArrivalGreeting({ rank = "n5", town, onDone }: { rank?: "n5" | "
   const [at, setAt] = useState(0);
   const line = said?.lines[Math.min(at, said.lines.length - 1)];
   const voice = voiceOfCaller(said?.who ?? "kappa");
+  useEffect(() => prepareTaps((said?.lines ?? []).map(([text]) => ({ text, voice }))), [said, voice]);
   useEffect(() => {
     if (!line) return;
     const t = setTimeout(() => speak(line[0], false, voice), at === 0 ? 400 : 150);

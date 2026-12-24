@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, Lightbulb, ListChecks, TriangleAlert, Volume2, X } from "lucide-react";
+import { useEffect } from "react";
 import { useRuby, useRubyMixed } from "@/components/play/script";
-import { speak } from "@/components/play/sound";
+import { prepareTaps, speak } from "@/components/play/sound";
 import { Glossed } from "@/components/word-card";
 
 export type GrammarDetailView = {
@@ -18,6 +19,7 @@ const SECTION = "text-xs font-extrabold tracking-[0.12em] uppercase";
 export function GrammarDetail({ d }: { d: GrammarDetailView }) {
   const ruby = useRuby();
   const mixed = useRubyMixed();
+  useEffect(() => prepareTaps(d.examples.map((e) => ({ text: e.ja }))), [d]);
   return (
     <div className="space-y-5">
       {d.form.length ? (

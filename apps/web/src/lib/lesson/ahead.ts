@@ -1,6 +1,7 @@
-/** What an exercise reads aloud as it opens, so that the recording can be fetched while the one before is answered. */
+/** What an exercise reads aloud, so that the recordings can be fetched before they are asked for: what it says as it
+ * opens, while the one before is answered; what its buttons say, as it opens. */
 
-import { type Voice, voiceOfSpeaker } from "@/lib/speech";
+import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
 import type { Exercise } from "./build";
 
 /** The first thing the exercise says by itself (or, for a scene to listen to, its first line); null when it waits for a tap. */
@@ -27,4 +28,51 @@ export function saysFirst(x: Exercise): { text: string; voice: Voice } | null {
     default:
       return null;
   }
+}
+
+/** Everything a tap on the exercise can read (its own buttons, options and tiles), each once. Words that open a card,
+ * and what recall and Kappa's homework say after an answer, are not here: they are fetched when they come up. */
+export function saysOnTap(x: Exercise): { text: string; voice: Voice }[] {
+  const out = new Map<string, { text: string; voice: Voice }>();
+  const add = (text: string | undefined, voice: Voice = "nanami") => {
+    if (text?.trim()) out.set(`${voice}|${text}`, { text, voice });
+  };
+  const first = saysFirst(x);
+  if (first) add(first.text, first.voice);
+  switch (x.kind) {
+    case "intro":
+      if (!x.phrase.mark) add(x.phrase.expression);
+      add(x.phrase.exampleJa);
+      break;
+    case "kana":
+      for (const e of x.examples) add(e.kana);
+      break;
+    case "story":
+    case "comprehend":
+      for (const l of x.lines) add(l.ja, voiceOfSpeaker(l.name));
+      break;
+    case "tip":
+      for (const e of x.tip.detail?.examples ?? x.tip.examples) add(e.ja);
+      break;
+    case "choice":
+      if (x.optionsJa) x.options.forEach((o) => add(o));
+      add(x.sayAfter);
+      break;
+    case "listen":
+      x.options.forEach((o) => add(o));
+      break;
+    case "match":
+    case "memory":
+      for (const p of x.pairs) add(p.ja);
+      break;
+    case "build":
+      for (const t of x.tiles) add(tileSpeech(t, x.answer).text);
+      break;
+    case "fill":
+    case "type":
+    case "spot":
+      add(x.say); // (heard after the answer)
+      break;
+  }
+  return [...out.values()];
 }

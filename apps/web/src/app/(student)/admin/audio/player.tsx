@@ -49,7 +49,7 @@ if (typeof window !== "undefined")
   });
 
 /** The recordings, one large at a time, with the list of all below. */
-export function ListenPlayer({ items }: { items: CheckItem[] }) {
+export function ListenPlayer({ items, all = false }: { items: CheckItem[]; /** Through every one, those answered too. */ all?: boolean }) {
   const [player] = useState<Player>(() => {
     let sound: Sound | null = null; // (made at the first sound: there is no Audio on the server)
     const get = (): Sound => (sound ??= browserSound(() => made.ended()));
@@ -57,6 +57,7 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
       items,
       { play: (p, r) => get().play(p, r), pause: () => sound?.pause(), setRate: (r) => sound?.setRate(r), preload: (p) => get().preload(p) },
       outbox,
+      { all },
     );
     return made;
   });
@@ -120,7 +121,7 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
         </div>
         <button type="button" onClick={toggleRun} aria-pressed={running} className={`${running ? btn.gold : btn.white} w-full`}>
           {running ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
-          {running ? "止める" : ok + fix === n ? "もう一度、続けて聞く" : "続けて聞く（変な物だけ「直す」）"}
+          {running ? "止める" : !all && ok + fix === n ? "もう一度、続けて聞く" : "続けて聞く（変な物だけ「直す」）"}
         </button>
         <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-stone-50 p-2">
           <Gauge className="ml-1 size-5 shrink-0 text-stone-500" aria-hidden />
@@ -178,6 +179,7 @@ export function ListenPlayer({ items }: { items: CheckItem[] }) {
       </section>
       <RecordingList
         items={st.items}
+        first={all ? "all" : "todo"}
         cur={st.cur}
         onOpen={(i) => {
           player.open(i);
@@ -195,8 +197,9 @@ const FILTERS = [
   ["all", "全部"],
 ] as const;
 
-function RecordingList({ items, cur, onOpen }: { items: readonly CheckItem[]; cur: number; onOpen: (i: number) => void }) {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>("todo");
+type Filter = (typeof FILTERS)[number][0];
+function RecordingList({ items, first, cur, onOpen }: { items: readonly CheckItem[]; first: Filter; cur: number; onOpen: (i: number) => void }) {
+  const [filter, setFilter] = useState<Filter>(first);
   const [rows, setRows] = useState(SHOWN_ROWS);
   const shown = items.map((x, i) => ({ x, i })).filter(({ x }) => filter === "all" || (filter === "todo" ? !x.answer : x.answer?.verdict === filter));
   return (

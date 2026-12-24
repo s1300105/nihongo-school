@@ -1,4 +1,6 @@
 import { requireAdmin } from "@/lib/auth";
+import { Suspense } from "react";
+import { SearchBox } from "./search-box";
 import { AdminTabs } from "./tabs";
 
 /** The admin pages: inside the same frame as the student screens, in Japanese (the staff language). */
@@ -10,6 +12,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <h1 className="text-2xl font-black">管理</h1>
         <AdminTabs />
       </div>
+      <Suspense fallback={<div className="h-10" />}>
+        <SearchBox />
+      </Suspense>
       {children}
     </div>
   );

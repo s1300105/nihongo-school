@@ -184,20 +184,24 @@ export function ReviewPanel({
 }
 
 /** The lists of words, grammar and sentences, each with a one-line review. */
-export function MaterialList({ placeId, title, rows, reviews: initial }: { placeId: string; title: string; rows: { item: string; shown: Shown; body: React.ReactNode }[]; reviews: Review[] }) {
+export function MaterialList({ placeId, title, rows, reviews: initial }: { placeId: string; title: string; rows: { item: string; hit?: boolean; shown: Shown; body: React.ReactNode }[]; reviews: Review[] }) {
   const { reviews, set } = useReviews(initial);
   const done = rows.filter((r) => reviews.has(r.item)).length;
+  const hits = rows.filter((r) => r.hit).length; // (what was looked for, when the page was opened from the search)
   return (
     <details className="group rounded-3xl bg-white shadow-sm ring-1 ring-stone-900/[0.06]">
       <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3 font-black">
-        {title}（{rows.length}）
+        <span>
+          {title}（{rows.length}）
+          {hits ? <span className="ml-1 rounded-full bg-amber-200 px-2 py-0.5 text-xs font-extrabold text-stone-800">検索に一致 {hits}</span> : null}
+        </span>
         <span className="text-xs font-bold text-stone-400">
           確認 {done}/{rows.length}・開く
         </span>
       </summary>
       <ul className="divide-y divide-stone-100 border-t-2 border-stone-100">
         {rows.map((r) => (
-          <li key={r.item} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-start">
+          <li key={r.item} className={`flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-start ${r.hit ? "bg-amber-100" : ""}`}>
             <div className="flex min-w-0 flex-1 gap-2">
               <span className="mt-1.5">
                 <StatusDot status={statusOf(reviews.get(r.item))} />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btn, Tile } from "@/components/game/ui";
 import { placeLabel, squaresLabel, stepsOf } from "@/lib/admin-review";
+import { holds, searchTerms, stepHits } from "@/lib/admin-search";
 import { requireAdmin } from "@/lib/auth";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
@@ -18,7 +19,7 @@ import { ReviewWalk } from "./review-walk";
  * time through, a lesson is the same for everyone but for its review of earlier words: that is what the page shows
  * unless asked for a student's (or your own) as it opens now.
  */
-export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string }> }) {
+export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string; q?: string | string[] }> }) {
   const { placeId } = await params;
   const q = await searchParams;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
@@ -32,6 +33,14 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
   const { place, content } = d;
   const town = place.syllabus_towns;
   const steps = content ? stepsOf(d.squares, d.lessons, !!content.call, d.notebook, !!content.meet) : [];
+  // Come from the search (?q=): the walk starts at the first screen with what was looked for, and the lists mark it.
+  const looked = ((Array.isArray(q.q) ? q.q[0] : q.q) ?? "").trim();
+  const terms = searchTerms(looked);
+  const hits = content && terms.length ? stepHits(steps, content, terms) : [];
+  const here = (o: { as?: string; seed?: number }) => {
+    const p = new URLSearchParams({ ...(o.as ? { as: o.as } : {}), ...(o.seed ? { seed: String(o.seed) } : {}), ...(terms.length ? { q: looked } : {}) }).toString();
+    return `/admin/content/${placeId}${p ? `?${p}` : ""}`;
+  };
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
@@ -76,7 +85,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 ).map(([k, label]) => (
                   <Link
                     key={k}
-                    href={k === "new" ? `/admin/content/${placeId}` : `/admin/content/${placeId}?as=${k}`}
+                    href={here(k === "new" ? {} : { as: k })}
                     aria-current={as === k ? "page" : undefined}
                     className={`rounded-xl px-4 py-1.5 text-sm font-extrabold ring-1 ${as === k ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50"}`}
                   >
@@ -84,6 +93,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                   </Link>
                 ))}
                 <form action={`/admin/content/${placeId}`} className="flex max-w-full items-center gap-2">
+                  {terms.length ? <input type="hidden" name="q" value={looked} /> : null}
                   <select
                     name="as"
                     aria-label="生徒を選ぶ"
@@ -114,7 +124,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                   : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
               </p>
               {as === "new" ? (
-                <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
+                <Link href={here({ seed: seed + 1 })} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
                   <RefreshCw className="size-4" aria-hidden /> 復習の見本を変える（{seed} → {seed + 1}）
                 </Link>
               ) : null}
@@ -143,11 +153,12 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
           </Tile>
 
           <ReviewWalk
-            key={`${as} ${seed}`}
+            key={`${as} ${seed} ${terms.join(" ")}`}
             placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary}
             glossaries={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.glossary]))}
             gates={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.gate]))}
-            reviews={d.reviews} />
+            reviews={d.reviews}
+            search={terms.length ? { q: looked, hits } : null} />
 
           <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
           <MaterialList
@@ -156,6 +167,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             reviews={byItem("word:")}
             rows={content.words.map((w) => ({
               item: `word:${w.code}`,
+              hit: holds([w.label, w.reading, w.meaning, w.ja, w.en, w.note ?? ""], terms),
               shown: { where: "語", kind: "語", text: `${w.label}（${w.reading}）${w.meaning}`, answer: `${w.ja} ${w.en}` },
               body: (
                 <div className="flex items-start gap-3">
@@ -185,6 +197,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             reviews={byItem("grammar:")}
             rows={content.grammar.map((g) => ({
               item: `grammar:${g.code}`,
+              hit: holds([g.label, g.explain, ...g.examples.flatMap((e) => [e.ja, e.en])], terms),
               shown: { where: "文法", kind: "文法", text: `${g.label}：${g.explain}` },
               body: (
                 <div>
@@ -209,6 +222,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             reviews={byItem("sentence:")}
             rows={content.sentences.map((x) => ({
               item: `sentence:${x.ja}`.slice(0, 600),
+              hit: holds([x.ja, x.en, ...x.accepted], terms),
               shown: { where: "例文", kind: "例文", text: x.ja, answer: x.en },
               body: (
                 <p className="text-sm">

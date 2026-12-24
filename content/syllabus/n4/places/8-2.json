@@ -35,7 +35,7 @@
     ["こう持ってください。", "Please hold it like this."],
     ["そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
     ["そんな物は食べません。", "I don't eat things like that."],
-    ["そんな夢を見たんですか。", "You had a dream like that?"],
+    ["そんな夢を見たんですか。", "You had a dream like that?", ["そんな夢を見ましたか。"]],
     ["あんな大きい湖は初めてです。", "It's my first time seeing a lake that big."],
     ["あんな高い山に登りたいです。", "I want to climb a high mountain like that."],
     ["あんな静かな町に住みたいです。", "I'd like to live in a quiet town like that."],

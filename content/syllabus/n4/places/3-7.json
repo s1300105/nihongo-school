@@ -32,7 +32,7 @@
     ["あの子は私の友達です。", "That child over there is my friend."],
     ["その子の名前は何ですか。", "What is that child's name?"],
     ["あかちゃんが寝ています。", "The baby is sleeping."],
-    ["あかちゃんはかわいいですね。", "Babies are cute."],
+    ["あかちゃんはかわいいですね。", "Babies are cute.", ["あかちゃんはかわいいです。"]],
     ["写真の中にあかちゃんがいます。", "There's a baby in the photo.", ["あかちゃんが写真の中にいます。"]],
     ["猫は二十年生きました。", "The cat lived for 20 years."],
     ["ワラシさんは長く生きています。", "Warashi has lived a long time."],

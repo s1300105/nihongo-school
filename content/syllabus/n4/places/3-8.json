@@ -34,7 +34,7 @@
     ["将来、田舎に住みたいです。", "In the future, I want to live in the country."],
     ["夏休みの計画を話しました。", "We talked about our plans for summer vacation."],
     ["旅行の計画を考えます。", "I'll think about a plan for the trip."],
-    ["いい計画ですね。", "That's a good plan."],
+    ["いい計画ですね。", "That's a good plan.", ["いい計画です。"]],
     ["明日は予定がありません。", "I have no plans tomorrow."],
     ["今週は予定が多いです。", "I have a lot of plans this week."],
     ["予定が変わりました。", "The plans changed."],

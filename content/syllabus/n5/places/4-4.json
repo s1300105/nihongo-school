@@ -75,7 +75,7 @@
     ["you", "はい、行きましょう。どこに行きますか。", "Yes, let's go. Where are we going?"],
     ["kitsune", "この道をまっすぐ行きます。公園がありますよ。", "We go straight along this path. There's a park."],
     ["kappa", "公園で遊びましょう！", "Let's play in the park!"],
-    ["you", "公園でお茶を飲みませんか。", "Shall we drink green tea in the park?"],
+    ["you", "公園でお茶を飲みませんか。", "Would you like to drink green tea in the park?"],
     ["kitsune", "ええ、飲みましょう。", "Yes, let's."]
   ],
   "questions": [

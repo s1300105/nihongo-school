@@ -32,7 +32,7 @@
     ["あなたの意見はどうですか。", "What's your opinion?"],
     ["みんなの意見を聞きます。", "I'll listen to everyone's opinion."],
     ["私の意見は違います。", "My opinion is different."],
-    ["いい意見ですね。", "That's a good opinion."],
+    ["いい意見ですね。", "That's a good opinion.", ["いい意見です。"]],
     ["私は反対です。", "I'm against it.", ["反対です。"]],
     ["かっぱさんは反対しました。", "Kappa was against it."],
     ["反対の意見もあります。", "There are opposing opinions too."],

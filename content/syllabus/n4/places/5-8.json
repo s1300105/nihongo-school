@@ -19,7 +19,7 @@
   "sentences": [
     ["朝の散歩は私の習慣です。", "A morning walk is a habit of mine."],
     ["島の習慣を習いました。", "I learned the island's customs."],
-    ["いい習慣ですね。", "That's a good habit."],
+    ["いい習慣ですね。", "That's a good habit.", ["いい習慣です。"]],
     ["たいてい七時に起きます。", "I usually get up at 7:00."],
     ["朝ご飯はたいていパンです。", "Breakfast is usually bread."],
     ["たいてい歩いて行きます。", "I usually walk there."],

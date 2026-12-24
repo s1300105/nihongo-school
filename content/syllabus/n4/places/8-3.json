@@ -15,7 +15,7 @@
     }
   },
   "sentences": [
-    ["いい機会ですね。", "It's a good opportunity."],
+    ["いい機会ですね。", "It's a good opportunity.", ["いい機会です。"]],
     ["旅行は、新しい友達に会う機会です。", "A trip is a chance to meet new friends."],
     ["国際的な仕事をする機会があります。", "I have a chance to do international work."],
     ["毎年、ここでお祭りを行います。", "Every year, they hold a festival here.", ["毎年、お祭りをここで行います。", "ここで毎年お祭りを行います。", "ここでお祭りを毎年行います。", "お祭りを毎年ここで行います。", "お祭りをここで毎年行います。"]],

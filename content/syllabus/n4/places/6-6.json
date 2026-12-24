@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["いい格好ですね。", "That's a nice outfit."],
+    ["いい格好ですね。", "That's a nice outfit.", ["いい格好です。"]],
     ["お祭りの格好をしました。", "I dressed for the festival."],
     ["その格好は暑そうです。", "That outfit looks hot."],
     ["着物を着ました。", "I put on a kimono."],

@@ -53,7 +53,7 @@
     ["友達は新聞社で働いています。", "My friend works at a newspaper."],
     ["新聞社に写真を送りました。", "I sent a photo to the newspaper.", ["写真を新聞社に送りました。"]],
     ["おじいさんが「ありがとう」と言っていました。", "The old man said, “Thanks.”"],
-    ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."],
+    ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again.", ["船の人は「また来ます」と言っていた。"]],
     ["きつねさんが「十時に来ます」と言っていました。", "Kitsune said, “I'll come at 10:00.”"],
     ["先生が「明日はテストです」と言っていました。", "The teacher said there's a test tomorrow."],
     ["お土産に漬けた魚をもらいました。", "I got some pickled fish as a souvenir."],

@@ -26,7 +26,7 @@
     ["昔の遊びを習いました。", "I learned old games."],
     ["遊びの時間です。", "It's playtime."],
     ["友達と別れるのは悲しいです。", "Parting from friends is sad."],
-    ["悲しい歌ですね。", "It's a sad song."],
+    ["悲しい歌ですね。", "It's a sad song.", ["悲しい歌です。"]],
     ["お祭りが終わって、少し悲しいです。", "The festival's over and I'm a little sad."],
     ["私の趣味は踊りです。", "My hobby is dancing."],
     ["鬼さんの趣味は太鼓です。", "Oni's hobby is playing the drum."],

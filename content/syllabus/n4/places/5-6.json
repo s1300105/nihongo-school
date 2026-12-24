@@ -38,7 +38,7 @@
     ["先輩に聞きました。", "I asked an older student."],
     ["先輩は泳ぎ方が上手です。", "The older student swims well."],
     ["先輩と一緒に帰ります。", "I go home with an older student.", ["一緒に先輩と帰ります。"]],
-    ["字がきれいですね。", "Your handwriting is nice."],
+    ["字がきれいですね。", "Your handwriting is nice.", ["字がきれいです。"]],
     ["この字は何ですか。", "What is this character?"],
     ["大きい字で書いてください。", "Please write in big letters."],
     ["漫画を読みます。", "I read manga."],

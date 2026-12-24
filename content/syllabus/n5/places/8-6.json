@@ -34,7 +34,7 @@
     ["雨は嫌ですね。", "Rain is unpleasant, isn't it?"],
     ["提灯さんは雨が嫌です。", "Chochin hates rain.", ["提灯さんは雨が嫌いです。"]],
     ["寒いのは嫌です。", "I hate being cold."],
-    ["嫌な天気ですね。", "What nasty weather."],
+    ["嫌な天気ですね。", "What nasty weather.", ["嫌な天気です。"]],
     ["もう歩くのは嫌です。", "I'm sick of walking.", ["歩くのはもう嫌です。"]],
     ["傘は要りますか。", "Do we need umbrellas?"],
     ["はい、傘が要ります。", "Yes, we need umbrellas."],

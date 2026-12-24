@@ -42,7 +42,7 @@
     ["公務員の客のことが、少し気になります。", "I'm a little curious about the guest who works for the government.", ["少し公務員の客のことが気になります。"]],
     ["はなちゃんのお父さんは、町でいちばんのとこやです。", "Hana's father is the best barber in town."],
     ["動物園の話を聞いて、かっぱさんも行きたくなりました。", "Hearing about the zoo, Kappa wanted to go too."],
-    ["星がきれいなので、外で寝るのはいいですね。", "The stars are beautiful, so sleeping outside is nice."],
+    ["星がきれいなので、外で寝るのはいいですね。", "The stars are beautiful, so sleeping outside is nice.", ["星がきれいなので、外で寝るのはいいです。"]],
     ["猫又さんのひげは長いです。", "Nekomata's whiskers are long."],
     ["歯医者の人も、はなちゃんの家族も、もう寝ました。", "The dentist and Hana's family have gone to sleep.", ["もう歯医者の人もはなちゃんの家族も寝ました。"]],
     ["窓を開けたまま寝ました。", "I slept with the window left open."],

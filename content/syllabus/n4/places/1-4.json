@@ -47,7 +47,7 @@
     ["また間違えた！", "I got it wrong again!"],
     ["道を間違えました。", "I took the wrong road."],
     ["私の国では、車を運転します。", "Back in my country, I drive a car."],
-    ["運転が上手ですね。", "You're good at driving."],
+    ["運転が上手ですね。", "You're good at driving.", ["運転が上手です。"]],
     ["船の運転は難しいです。", "Steering a ship is hard."],
     ["お父さんは毎日運転します。", "My father drives every day.", ["毎日、お父さんは運転します。"]],
     ["友達はバスの運転手です。", "My friend is a bus driver."],

@@ -20,7 +20,7 @@
   "sentences": [
     ["じゃ、行きましょう。", "OK, let's go."],
     ["じゃ、私も行く。", "Then I'll go too."],
-    ["じゃ、寝るね。", "OK, I'm going to bed."],
+    ["じゃ、寝るね。", "OK, I'm going to bed.", ["じゃ、寝る。"]],
     ["じゃ、明日ね。", "See you tomorrow, then."],
     ["では、しつれいします。", "Well then, I'll be going."],
     ["では、地図を見てください。", "Now, please look at the map."],

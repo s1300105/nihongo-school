@@ -71,7 +71,7 @@
     ["牛乳もそこですか。", "Is the milk there too?"],
     ["いいえ、牛乳はあそこです。", "No, the milk is over there."],
     ["たぬきさんの店はそこです。", "Tanuki's shop is there."],
-    ["そこは誰の店ですか。", "Whose shop is that?"],
+    ["そこは誰の店ですか。", "Whose shop is that?", ["それは誰の店ですか。"]],
     ["そこは出口じゃないです。", "That place isn't the exit."],
     ["あそこは出口です。", "That place over there is the exit."],
     ["あそこはトイレですか。", "Is that place over there the toilet?"],

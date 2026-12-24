@@ -464,16 +464,8 @@ function Play({
                     </span>
                   </p>
                 ) : null}
-                {x.kind === "choice" && x.note ? (
-                  <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
-                    <Shown text={x.note} />
-                  </p>
-                ) : null}
-                {!result.right && notes?.[index] ? (
-                  <p className="mt-1 max-w-xl text-sm leading-snug font-semibold opacity-80">
-                    <Shown text={notes[index]!} />
-                  </p>
-                ) : null}
+                {x.kind === "choice" && x.note ? <Note key={`${pos}-choice`} text={x.note} /> : null}
+                {!result.right && notes?.[index] ? <Note key={pos} text={notes[index]!} /> : null}
               </div>
             ) : null}
           </div>
@@ -627,3 +619,24 @@ function Stamps({ done, total, progress }: { done: number; total: number; progre
     </div>
   );
 }
+
+/** A long explanation in the bar at the bottom: on a phone held sideways it begins as two lines, opened with More, so
+ * it does not cover the question. */
+function Note({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > NOTE_LINES;
+  return (
+    <div className="mt-1 max-w-xl text-sm leading-snug font-semibold">
+      <p className={`opacity-80 ${long ? (open ? "flat:max-h-[45dvh] flat:overflow-y-auto" : "flat:line-clamp-2") : ""}`}>
+        <Shown text={text} />
+      </p>
+      {long ? (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="hidden py-1 font-extrabold underline underline-offset-2 flat:inline-block">
+          {open ? "Less" : "More"}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+/** Letters that surely fit two lines there, also with large text. */
+const NOTE_LINES = 80;

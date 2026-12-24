@@ -342,36 +342,38 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
             // After checking, the red pen corrects Kappa's mistake (when he made one).
             const corrected = checked && !handedRight && i === x.wrong;
             return (
-              <span key={i} className={`relative px-0.5 ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
-                {shown[i].map((piece, k) => {
-                  const start = from + lettersIn(shown[i].slice(0, k));
-                  const inkOf = (n: number) => `transition-opacity duration-150 ${n < written ? "opacity-100" : "opacity-0"}`;
-                  const letters = [...piece.text].map((ch, n) => (
-                    <span key={n} className={inkOf(start + n)}>
-                      {ch}
+              // (the correction stands over the piece in one box, so they go to the next line together, and a
+              // long one takes a second line of its own; the margin gives back the empty part of the line above)
+              <span key={i} className={corrected && !deleted ? "-mt-2.5 inline-block max-w-full text-center" : ""}>
+                {corrected && !deleted ? <span className="animate-pop block px-1 text-xl leading-7 font-black text-rose-600">{ruby(x.fix, { before, after })}</span> : null}
+                <span className={`relative px-0.5 ${corrected ? "inline-block leading-8 text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
+                  {shown[i].map((piece, k) => {
+                    const start = from + lettersIn(shown[i].slice(0, k));
+                    const inkOf = (n: number) => `transition-opacity duration-150 ${n < written ? "opacity-100" : "opacity-0"}`;
+                    const letters = [...piece.text].map((ch, n) => (
+                      <span key={n} className={inkOf(start + n)}>
+                        {ch}
+                      </span>
+                    ));
+                    // (furigana comes in once its last kanji is written, and leaves its place to the correction)
+                    return piece.ruby ? (
+                      <ruby key={k}>
+                        {letters}
+                        <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
+                          {piece.ruby}
+                        </rt>
+                      </ruby>
+                    ) : (
+                      <span key={k}>{letters}</span>
+                    );
+                  })}
+                  {pen ? (
+                    <span aria-hidden className="relative inline-block w-0 align-top">
+                      <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
                     </span>
-                  ));
-                  // (furigana comes in once its last kanji is written, and leaves its place to the correction)
-                  return piece.ruby ? (
-                    <ruby key={k}>
-                      {letters}
-                      <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
-                        {piece.ruby}
-                      </rt>
-                    </ruby>
-                  ) : (
-                    <span key={k}>{letters}</span>
-                  );
-                })}
-                {pen ? (
-                  <span aria-hidden className="relative inline-block w-0 align-top">
-                    <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
-                  </span>
-                ) : null}
-                {corrected ? <PenCircle /> : null}
-                {corrected && !deleted ? (
-                  <span className="animate-pop absolute bottom-full left-1/2 -mb-2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{ruby(x.fix, { before, after })}</span>
-                ) : null}
+                  ) : null}
+                  {corrected ? <PenCircle /> : null}
+                </span>
               </span>
             );
           })}

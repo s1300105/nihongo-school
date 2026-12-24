@@ -28,7 +28,7 @@ export type Listening = {
 };
 
 export type Sound = { play: (path: string, rate: number) => Promise<void>; pause: () => void; setRate: (rate: number) => void; preload: (path: string) => void };
-export type Save = (item: CheckItem, answer: AudioAnswer | null) => Promise<{ ok: true } | { error: string }>;
+export type Save = (item: CheckItem, answer: AudioAnswer | null) => Promise<{ ok: true; /** When it was stored. */ at: string | null } | { error: string }>;
 
 /** The answers on their way to be stored. */
 export type Outgoing = { /** Not stored yet: being typed, being sent, or refused. */ unsaved: number; /** They have been on their way for long. */ slow: boolean; /** Why the last one was refused. */ failed: string };
@@ -40,7 +40,7 @@ export type Outgoing = { /** Not stored yet: being typed, being sent, or refused
 export function createOutbox(save: Save) {
   let state: Outgoing = { unsaved: 0, slow: false, failed: "" };
   const listeners = new Set<() => void>();
-  const latest = new Map<string, { item: CheckItem; answer: AudioAnswer }>();
+  const latest = new Map<string, { item: CheckItem; answer: AudioAnswer; /** When it was stored; none while it is on its way. */ at?: number }>();
   const due = new Set<string>();
   const sending = new Set<string>();
   const typing = new Map<string, ReturnType<typeof setTimeout>>();
@@ -63,12 +63,13 @@ export function createOutbox(save: Save) {
     let failed = "";
     while (due.has(path) && !failed) {
       due.delete(path);
-      const { item, answer } = latest.get(path)!;
+      const sent = latest.get(path)!;
+      const { item, answer } = sent;
       const res = await save(item, answer).catch(() => ({ error: "通信できませんでした" }));
       if ("error" in res) {
         failed = res.error;
         due.add(path);
-      }
+      } else sent.at = Date.parse(res.at ?? "") || 0;
     }
     sending.delete(path);
     if (failed) {
@@ -94,15 +95,20 @@ export function createOutbox(save: Save) {
       typing.set(item.path, setTimeout(() => void send(item.path), TYPING_MS));
       tell();
     },
-    /** The answer given here since the page was loaded: newer than what the server sent. */
-    answerTo: (path: string) => latest.get(path)?.answer,
+    /** The answer to show for a recording as the server sent it: the one given here while it is on its way, or when it
+     * is newer than the server's (a list fetched before it was stored); otherwise the server's, given elsewhere since. */
+    answerTo: ({ path, answer, answeredAt }: CheckItem) => {
+      const mine = latest.get(path);
+      if (!mine || (mine.at !== undefined && answeredAt && Date.parse(answeredAt) > mine.at)) return answer;
+      return mine.answer;
+    },
     retry,
   };
 }
 export type Outbox = ReturnType<typeof createOutbox>;
 
 export function createListening(given: readonly CheckItem[], sound: Sound, outbox: Pick<Outbox, "put" | "answerTo">) {
-  const items = given.map((x) => ({ ...x, answer: outbox.answerTo(x.path) ?? x.answer }));
+  const items = given.map((x) => ({ ...x, answer: outbox.answerTo(x) }));
   let state: Listening = { items, cur: Math.max(0, nextUnheard(items, -1)), run: "off", rate: 1, before: null, waiting: false, message: "" };
   const listeners = new Set<() => void>();
   const set = (change: Partial<Listening>) => {

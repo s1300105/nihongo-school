@@ -1,6 +1,6 @@
 -- What was heard in the recordings: only an admin reads it, and answers only through admin_check_audio.
 begin;
-select plan(15);
+select plan(16);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
@@ -21,6 +21,9 @@ select results_eq(
   $$ select label, verdict, issues, comment, answered_by from public.audio_checks $$,
   $$ values ('高低'::text, 'fix'::text, '{pitch}'::text[], '低い'::text, pg_temp.id('admin')) $$,
   'the answer is kept beside the doubt, with who gave it');
+select is(
+  public.admin_check_audio('nanami/0123456789abcdef.mp3', '国は', 'nanami', 'fix', '{pitch}', '低い'),
+  (select answered_at from public.audio_checks), 'and is told when it was answered');
 select lives_ok(
   $$ select public.admin_check_audio('nanami/fedcba9876543210.mp3', 'あ', 'nanami', 'ok', '{pitch}', 'x') $$,
   'and about one nobody doubted');
@@ -53,7 +56,7 @@ select throws_ok(
   '42501', null, 'and cannot answer');
 
 reset role;
-select is((select count(*)::int from public.audit_log where action = 'check_audio'), 3, 'each answer is in the audit log');
+select is((select count(*)::int from public.audit_log where action = 'check_audio'), 4, 'each answer is in the audit log');
 select throws_ok(
   $$ insert into public.audio_checks (path, text, voice, label) values ('nanami/1111111111111111.mp3', 'い', 'nanami', '読み') $$,
   '23514', null, 'a doubt names its town');

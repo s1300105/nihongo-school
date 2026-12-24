@@ -48,8 +48,9 @@ language sql stable security invoker set search_path = public
 as $$ select * from public.audio_checks where path = any (p_paths) order by path $$;
 
 -- An admin's answer about one recording: 'ok', 'fix' with what is wrong, or null to take it back.
+-- Gives when it was answered (null when taken back), to tell a newer answer from an older one.
 create function public.admin_check_audio(p_path text, p_text text, p_voice text, p_verdict text, p_issues text[] default '{}', p_comment text default '')
-returns void
+returns timestamptz
 language plpgsql security definer set search_path = public
 as $$
 declare
@@ -66,6 +67,7 @@ begin
       answered_by = excluded.answered_by, answered_at = excluded.answered_at;
   insert into public.audit_log (actor_id, action, target_type, details)
   values (auth.uid(), 'check_audio', 'audio_check', jsonb_build_object('path', p_path, 'verdict', p_verdict));
+  return v_at;
 end;
 $$;
 

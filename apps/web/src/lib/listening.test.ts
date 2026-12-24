@@ -13,7 +13,7 @@ function setUp(items: CheckItem[]) {
   const outbox = createOutbox(async (x, a) => {
     if (reply.error) return { error: reply.error };
     saved.push([x.text, a]);
-    return { ok: true };
+    return { ok: true, at: new Date().toISOString() };
   });
   const p = createListening(items, sound, outbox);
   const verdicts = () => p.get().items.map((x) => x.answer?.verdict ?? "-").join(" ");
@@ -161,7 +161,7 @@ describe("hearing recordings one after another", () => {
 
   it("tells of an answer that is long on its way", async () => {
     let arrive = () => {};
-    const outbox = createOutbox(() => new Promise((done) => (arrive = () => done({ ok: true }))));
+    const outbox = createOutbox(() => new Promise((done) => (arrive = () => done({ ok: true, at: null }))));
     outbox.put(item(1), ok);
     await vi.advanceTimersByTimeAsync(SLOW_MS - 1);
     expect(outbox.get()).toMatchObject({ unsaved: 1, slow: false });
@@ -184,6 +184,24 @@ describe("hearing recordings one after another", () => {
     await vi.advanceTimersByTimeAsync(RETRY_MS);
     expect(t.saved.at(-1)).toEqual(["文1", { verdict: "fix", issues: [], comment: "要再録" }]);
     expect(t.outbox.get().unsaved).toBe(0);
+  });
+
+  it("shows an answer given elsewhere since, but not one older than its own", async () => {
+    const t = setUp([item(1)]);
+    const list = (comment: string, at: number) => [{ ...item(1, { verdict: "fix", issues: [], comment }), answeredAt: new Date(at).toISOString() }];
+    const shown = (items: CheckItem[]) => createListening(items, t.sound, t.outbox).get().items[0].answer?.comment;
+    const before = Date.now();
+    await vi.advanceTimersByTimeAsync(1000);
+    t.p.fix();
+    t.p.comment("a");
+    expect(shown(list("よそ", before + 60000))).toBe("a"); // not stored yet: never lost
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(t.outbox.get().unsaved).toBe(0);
+    expect(shown(list("古い", before))).toBe("a"); // a list fetched before it was stored
+    expect(shown([item(1)])).toBe("a");
+    expect(shown(list("新しい", before + 60000))).toBe("新しい");
+    t.p.comment("b"); // answered here once more: on its way
+    expect(shown(list("新しい", before + 60000))).toBe("b");
   });
 
   it("plays as fast as asked, within bounds, and leaves less of a gap when fast", async () => {

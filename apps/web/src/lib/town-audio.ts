@@ -28,7 +28,7 @@ export type Pitch = { m: string[]; st: (number | null)[]; hi: boolean[]; hot: bo
 /** Why a check by machine found a recording doubtful, and the same line with that corrected, to compare. */
 export type Doubt = { label: string; why: string; altPath: string | null; pitch: Pitch | null; same: string[] };
 export type Recording = { path: string; text: string; voice: Voice; /** Set where the voice reads something other than the text. */ say?: string; where: string };
-export type CheckItem = Recording & { doubt?: Doubt; answer?: AudioAnswer };
+export type CheckItem = Recording & { doubt?: Doubt; answer?: AudioAnswer; /** When it was answered, as the database says. */ answeredAt?: string };
 
 export const VOICE_LABEL: Record<Voice, string> = { nanami: "女の人の声", keita: "男の人の声", aoi: "河童の声" };
 

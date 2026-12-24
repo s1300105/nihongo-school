@@ -22,13 +22,14 @@ type Row = {
   verdict: AudioVerdict | null;
   issues: AudioIssue[];
   comment: string;
+  answered_at: string | null;
 };
-const COLUMNS = "path, text, voice, label, why, alt_path, pitch, same, verdict, issues, comment";
+const COLUMNS = "path, text, voice, label, why, alt_path, pitch, same, verdict, issues, comment, answered_at";
 
 const itemOf = (r: Recording, row: Row | undefined): CheckItem => ({
   ...r,
   ...(row?.label ? { doubt: { label: row.label, why: row.why, altPath: row.alt_path, pitch: row.pitch, same: row.same } } : {}),
-  ...(row?.verdict ? { answer: { verdict: row.verdict, issues: row.issues, comment: row.comment } } : {}),
+  ...(row?.verdict ? { answer: { verdict: row.verdict, issues: row.issues, comment: row.comment }, answeredAt: row.answered_at ?? undefined } : {}),
 });
 
 /** How many doubtful recordings each town of a rank has, and how many of them are not answered yet. */

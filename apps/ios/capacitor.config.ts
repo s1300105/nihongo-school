@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
   appendUserAgent: "NihongoSchoolApp/1",
   ios: {
     contentInset: "never",
-    backgroundColor: "#f7f0e1",
+    backgroundColor: "#f4ecdb",
     limitsNavigationsToAppBoundDomains: false,
   },
 };

@@ -1,21 +1,16 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import { BUILT_RANKS, currentPlace, walkingRank, type BuiltRank } from "@/lib/journey";
-import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { type Memory, strengthOf } from "@/lib/memory";
-import type { BuiltPlace } from "@/lib/syllabus/content";
-import { loadPlaceProgress, scriptGate } from "@/lib/server/places";
+import { loadPlaceLessons, loadPlaceProgress, type Viewer } from "@/lib/server/places";
 import { allRows, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
-import { taughtBefore } from "@/lib/server/taught";
 import { firstSquares, lessonSquares, placeLabel, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
+import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
-import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
-import { buildPracticeLesson } from "@/lib/lesson/practice";
+import { lessonOrder, practiceOf } from "@/lib/lesson/order";
 import { essayPage, translatePage } from "@/lib/lesson/notebook";
-import { entriesIn, type GlossEntry } from "@/lib/glossary";
-import { glossaryOf } from "@/lib/syllabus/gloss";
 
 /**
  * What the admin pages read. An admin reads other students' rows with their own client: the policies let an
@@ -163,30 +158,29 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
   });
 }
 
-/** How many places back a preview draws review sentences from (as the lesson does). */
-const LOOK_BACK = 8;
-
 /**
- * One place for review, in the order a student meets it: its lessons as a newcomer gets them (each lesson
- * after the ones before, with this seed: another seed remakes the questions), the phone call, and every page of
- * Kappa's notebook it adds to reviews (homework, translations, essays, each with Kappa's mistakes in). With the
- * admins' reviews of the place.
+ * One place for review, in the order a student meets it: its lessons as `viewer` gets them (server/places.ts, the very
+ * lessons that are played), the phone call, and every page of Kappa's notebook it adds to reviews (homework,
+ * translations, essays, each with Kappa's mistakes in). With the admins' reviews of the place.
  */
-export async function loadPlaceReview(s: Session, placeId: string, seed: number) {
-  const { data: row } = await s.supabase
-    .from("syllabus_places")
-    .select("id, seq, number, can_do_en, rank, syllabus_towns!inner(number, name_en, name_ja, map)")
-    .eq("id", placeId)
-    .maybeSingle();
+export async function loadPlaceReview(s: Session, placeId: string, viewer: Viewer) {
+  const all = await syllabusPlaces(s);
+  const at = all.find((p) => p.id === placeId);
+  if (!at) return null;
+  const [{ data: row }, { data: reviews }, content, lessons] = await Promise.all([
+    must(
+      s.supabase
+        .from("syllabus_places")
+        .select("id, seq, number, can_do_en, rank, syllabus_towns!inner(number, name_en, name_ja, map)")
+        .eq("id", placeId)
+        .maybeSingle(),
+    ),
+    must(s.supabase.from("content_reviews").select("item, verdict, issues, comment, resolved, updated_at, shown").eq("place_id", placeId)),
+    rankContent(s, at.rank).then((ps) => ps.find((p) => p.seq === at.seq)?.content ?? null),
+    loadPlaceLessons(s, at, viewer),
+  ]);
   const place = row as unknown as PlaceRow | null;
   if (!place) return null;
-  const [{ data: here }, { data: recent }, beforeCodes, { data: reviews }, all] = await Promise.all([
-    s.supabase.from("syllabus_content").select("content, updated_at").eq("place_id", placeId).maybeSingle(),
-    s.supabase.from("syllabus_places").select("seq, syllabus_content(content)").eq("rank", place.rank).lt("seq", place.seq).gte("seq", place.seq - LOOK_BACK),
-    taughtBefore(s, place.rank, place.seq),
-    s.supabase.from("content_reviews").select("item, verdict, issues, comment, resolved, updated_at, shown").eq("place_id", placeId),
-    syllabusPlaces(s),
-  ]);
   const reviewed: Review[] = (reviews ?? []).map((r) => ({
     item: r.item as string,
     verdict: r.verdict as Review["verdict"],
@@ -196,45 +190,18 @@ export async function loadPlaceReview(s: Session, placeId: string, seed: number)
     updatedAt: r.updated_at as string,
     shown: (r.shown ?? {}) as Shown,
   }));
-  if (!here) return { place, content: null, squares: [], lessons: new Map<number, Exercise[]>(), notebook: [], glossary: [], glossaries: {}, gates: {}, reviews: reviewed };
-  type Embedded = { content: BuiltPlace } | { content: BuiltPlace }[] | null;
-  const earlier: PlaceData[] = ((recent ?? []) as unknown as { seq: number; syllabus_content: Embedded }[]).flatMap((p) => {
-    const c = Array.isArray(p.syllabus_content) ? p.syllabus_content[0] : p.syllabus_content;
-    return c?.content ? [{ seq: p.seq, content: c.content }] : [];
-  });
-  const content = here.content as BuiltPlace;
-  const mine: PlaceData = { seq: place.seq, content };
-  // Each lesson as it comes after the ones before: what they showed counts as met.
-  const seen = new Map<string, number>();
-  const lessons = new Map<number, Exercise[]>();
-  const glossaries: Record<number, GlossEntry[]> = {};
-  const practice = practiceOf(content.practice);
-  const town = all.filter((p) => p.rank === place.rank && p.town.number === place.syllabus_towns.number);
-  const squares = lessonSquares(firstSquares(town.map((p) => (p.id === placeId ? { ...p, practice } : p))).get(place.number) ?? 1, practice);
-  // (a newcomer's words and grammar of earlier places all wait alike)
-  const waiting = new Map(earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => [x.code, 1] as const)));
-  // The words to tap, as the student's lesson has them (server/places.ts): no form whose grammar comes later.
-  const glossaryAt = (lesson: number) =>
-    glossaryOf([...earlier, mine], place.rank, seen, new Set([...beforeCodes, ...content.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]));
-  for (const lesson of lessonOrder(practice)) {
-    const index = practiceIndex(lesson);
-    const built = index
-      ? buildPracticeLesson({ place: mine, earlier, before: beforeCodes, waiting, index, practice, seed })
-      : buildPlaceLesson({ place: mine, earlier, before: beforeCodes, seen: new Map(seen), lesson: lesson as 1 | 2 | 3, firstTime: true, seed, back: { places: [], waiting } });
-    lessons.set(lesson, built.exercises);
-    glossaries[lesson] = entriesIn(built.exercises, glossaryAt(lesson));
-    for (const code of built.items) seen.set(code, (seen.get(code) ?? 0) + 1);
-  }
-  const glossary = glossaryAt(3);
-  const gates = Object.fromEntries(lessonOrder(practice).map((l) => [l, scriptGate(earlier, mine, l, glossary)]));
+  const town = all.filter((p) => p.rank === at.rank && p.town.number === at.town.number);
+  const squares = lessonSquares(firstSquares(town).get(at.number) ?? 1, at.practice);
   // Kappa's pages, each with every mistake in (a steady "random" keeps them all and orders the choices).
   const steady = () => 0.5;
   const notebook = [
-    ...(content.homework ?? []).map((h) => ({ key: `homework:${h.ja}`, x: fixOf(h, steady) as Exercise })),
-    ...(content.translate ?? []).map((h) => ({ key: `translate:${h.ja}`, x: translatePage(h, steady) as Exercise })),
-    ...(content.essay ?? []).map((e) => ({ key: `essay:${e.title}`, x: essayPage(e, steady) as Exercise })),
+    ...(content?.homework ?? []).map((h) => ({ key: `homework:${h.ja}`, x: fixOf(h, steady) as Exercise })),
+    ...(content?.translate ?? []).map((h) => ({ key: `translate:${h.ja}`, x: translatePage(h, steady) as Exercise })),
+    ...(content?.essay ?? []).map((e) => ({ key: `essay:${e.title}`, x: essayPage(e, steady) as Exercise })),
   ];
-  return { place, content, updated: here.updated_at as string, squares, lessons, notebook, glossary, glossaries, gates, reviews: reviewed };
+  // (the words to tap in the call and the notebook)
+  const glossary = entriesIn([notebook, content?.call, content?.meet], lessons.get(3)?.words ?? []);
+  return { place, content, squares, lessons, notebook, glossary, reviews: reviewed };
 }
 
 /** Every problem the admins have marked, open ones first, with where it is (for the list of problems). */

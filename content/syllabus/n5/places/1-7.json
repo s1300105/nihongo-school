@@ -8,7 +8,7 @@
     "英語": ["English (the language)", "英語の先生です。", "I'm an English teacher."],
     "〜語": ["~ language (日本語, 英語; 何語: which language?)", "タイ語です。", "It's Thai (the language)."],
     "あなた": ["you (careful: Japanese people use names more)", "あなたも学生ですか。", "Are you a student too?"],
-    "何": ["what (なに; なん before です, の and counters: 何ですか, 何語)", "名前は何ですか。", "What is your name?"],
+    "何": ["what (なに, as in 何語; なん before です, の and counters: 何ですか)", "名前は何ですか。", "What is your name?"],
     "誰": ["who", "先生は誰ですか。", "Who is the teacher?"]
   },
   "grammar": {

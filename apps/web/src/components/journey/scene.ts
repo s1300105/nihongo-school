@@ -18,7 +18,7 @@ import { KAPPA_W, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from ".
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
 import { setStart } from "./squares";
-import { bakeAhead, dressMaterial } from "./surfaces";
+import { bakeAhead, bakeFor, dressMaterial } from "./surfaces";
 import { createWorld } from "./world";
 
 const WALK_SPEED = 1.5; // metres a second
@@ -300,6 +300,8 @@ export function startScene({
   const world = createWorld({
     free,
     showing: () => open,
+    awaited: () => !around && moved(),
+    prepare: (m) => (dressed.has(m as THREE.MeshStandardMaterial) ? [] : bakeFor(m.name)),
     base: `/world/${regionId}`,
     tiles: region.tiles,
     kit: region.kit,
@@ -608,10 +610,12 @@ export function startScene({
   let reach = (narrow && FIRST_REACH[regionId]?.[region.places.findIndex((p) => p.t === u) + 1]) || REACH_MAP;
   let shownFor = 0; // how long the map has shown (seconds), until all of `REACH_MAP` is asked for
   let around = reach === REACH_MAP; // all of it is in: until then the view and the kappa stay where the map opened
+  /** Whether somewhere else than where the map opened is asked for: a walk, a drag, a step back. */
+  const moved = () => u !== target || pan.x !== 0 || pan.z !== 0 || distance !== 1;
   const widen = (dt: number) => {
     if (reach === REACH_MAP) return;
     if (open) shownFor += dt;
-    if (shownFor > REST_AFTER || u !== target || pan.x !== 0 || pan.z !== 0 || distance !== 1) {
+    if (shownFor > REST_AFTER || moved()) {
       reach = REACH_MAP;
       const go = () => (around = true); // (a tile that fails to load does not hold the map: it is tried again)
       world.want([focus], reach).then(go, go);

@@ -101,7 +101,7 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const seed = plays + 1 + (firstTime ? 0 : sample);
   const mine: PlaceData = { seq, content: hereContent };
   const built = index
-    ? buildPracticeLesson({ place: mine, earlier, back, before, waiting, index, practice, firstTime, seed, sample })
+    ? buildPracticeLesson({ place: mine, earlier, back, before, seen: state.seen, waiting, index, practice, firstTime, seed, sample })
     : buildPlaceLesson({
         place: mine,
         earlier,

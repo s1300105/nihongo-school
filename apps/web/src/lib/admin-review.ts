@@ -32,10 +32,24 @@ export type Review = { item: string; verdict: Verdict; issues: Issue[]; comment:
 const MAX_KEY = 600;
 const clip = (s: string) => (s.length > MAX_KEY ? s.slice(0, MAX_KEY) : s);
 
-/** A screen of a lesson: the key is its kind, what it asks and its answer (the same for the same content and seed). */
+/** Every text a screen holds (its choices too), in no order: the same screen with its choices shuffled is the same. */
+function textsOf(x: unknown): string[] {
+  if (typeof x === "string") return [x];
+  return x && typeof x === "object" ? Object.values(x).flatMap(textsOf) : [];
+}
+/** A short mark of some texts (FNV-1a, 32 bits). */
+function markOfTexts(texts: string[]): string {
+  let h = 0x811c9dc5;
+  for (const c of [...texts].sort().join("\u0000")) h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193) >>> 0;
+  return h.toString(36);
+}
+
+/** A screen of a lesson: the key is its kind, what it asks, its answer, and a mark of all it shows, so that the same
+ * question with other choices is another screen, still to be checked. */
 export function exerciseKey(lesson: number, e: Exercise): string {
   const x = exerciseSummary(e);
-  return clip(`L${lesson}:${e.kind}:${x.prompt}→${x.answer}`);
+  const mark = `#${markOfTexts(textsOf(e))}`;
+  return `L${lesson}:${e.kind}:${x.prompt}→${x.answer}`.slice(0, MAX_KEY - mark.length) + mark;
 }
 
 /** Whose a lesson's screen is: everyone's (the same for every student the first time through), the student's own review

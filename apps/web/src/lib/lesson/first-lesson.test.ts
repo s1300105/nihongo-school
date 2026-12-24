@@ -37,7 +37,7 @@ function lessonOf(at: number, lesson: number, who: Student, extra: { firstTime?:
   const practice = practiceOf(place.content.practice);
   const index = practiceIndex(lesson);
   const same = { place, earlier, before: place.before, firstTime: true, seed: 1, ...extra };
-  return index ? buildPracticeLesson({ ...same, back, waiting, index, practice }) : buildPlaceLesson({ ...same, seen, lesson: lesson as 1 | 2 | 3, back: { places: back, waiting } });
+  return index ? buildPracticeLesson({ ...same, seen, back, waiting, index, practice }) : buildPlaceLesson({ ...same, seen, lesson: lesson as 1 | 2 | 3, back: { places: back, waiting } });
 }
 const everyones = (l: BuiltLesson) => l.exercises.flatMap((x, i) => (l.shared[i] ? [{ x, tests: l.tested[i] }] : []));
 const each = (f: (at: number, lesson: number) => void) => places.forEach((p, at) => lessonOrder(practiceOf(p.content.practice)).forEach((lesson) => f(at, lesson)));
@@ -82,6 +82,42 @@ describe("the first time through a lesson", { timeout: 60_000 }, () => {
       });
     });
     expect(caught).toBeGreaterThan(5);
+  });
+
+  it("leaves no word out that the student went past: whatever the lesson asks or uses was met, or is shown before", () => {
+    // (each word of the places before and of this one's lessons before, unmet in turn, a few at a time; also for a
+    // student who goes on from a lesson of practice; review of #797)
+    let caught = 0;
+    each((at, lesson) => {
+      const place = places[at];
+      const earlier = places.slice(Math.max(0, at - 3), at);
+      const practice = practiceOf(place.content.practice);
+      const index = practiceIndex(lesson);
+      const behind = [...earlier.flatMap((p) => p.content.words), ...place.content.words.filter((w) => index || w.lesson < lesson)];
+      for (const turn of [0, 1, 2, 3]) {
+        const unmet = new Set(behind.filter((_, i) => i % 4 === turn).map((w) => w.code));
+        const seen = new Map(behind.filter((w) => !unmet.has(w.code)).map((w) => [w.code, 10] as const));
+        const same = { place, earlier, before: place.before, firstTime: true, seed: 1 };
+        const l = index
+          ? buildPracticeLesson({ ...same, seen, waiting: new Map(), index, practice })
+          : buildPlaceLesson({ ...same, seen, lesson: lesson as 1 | 2 | 3 });
+        // (a place most of whose words are unmet was never played: nothing of it is missing)
+        const played = [...earlier, place].filter((p) => {
+          const its = p.content.words.filter((w) => behind.includes(w));
+          return its.filter((w) => unmet.has(w.code)).length * 2 <= its.length;
+        });
+        const missing = new Set(played.flatMap((p) => p.content.words.map((w) => w.code)).filter((c) => unmet.has(c)));
+        const shown = new Set<string>();
+        l.exercises.forEach((x, i) => {
+          if (x.kind === "intro" && x.phrase.code) shown.add(x.phrase.code);
+          for (const c of l.tested[i]) if (missing.has(c)) expect([at, lesson, i, c, shown.has(c)]).toEqual([at, lesson, i, c, true]);
+        });
+        for (const c of l.items) if (missing.has(c)) expect([at, lesson, c, shown.has(c)]).toEqual([at, lesson, c, true]);
+        caught += [...missing].filter((c) => shown.has(c)).length;
+        expect(everyones(l)).toEqual(everyones(lessonOf(at, lesson, STUDENTS[1])));
+      }
+    });
+    expect(caught).toBeGreaterThan(100);
   });
 
   it("changes only the review in another sample", () => {

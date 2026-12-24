@@ -11,7 +11,7 @@ import { isGraded, rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { pickWaiting } from "./mix";
 import { aimOfPractice, skillOf, type Aim, type Skill } from "./order";
-import type { BuiltLesson, PlaceData } from "./place";
+import { type BuiltLesson, cardOf, gonePast, type PlaceData } from "./place";
 import { practised, readsSentence } from "./readable";
 import { recallRun } from "./recall";
 
@@ -31,6 +31,7 @@ export type PracticeInput = {
   earlier: PlaceData[]; // recent places before this one: their words may come back, and stand among the choices
   back?: PlaceData[]; // further places of the words that wait most
   before: Set<string>; // every syllabus code taught before this place
+  seen: ReadonlyMap<string, number>; // meetings so far, by syllabus code
   waiting: ReadonlyMap<string, number>; // how much each met item waits to be met again (lib/lesson/mix.ts)
   index: number; // which practice lesson of the place, from 1
   practice: number; // how many the place has
@@ -156,9 +157,43 @@ const USE_WAYS: Partial<Record<Skill, Way[]>> = {
 const shape = (x: Exercise) => (x.kind === "choice" ? `choice ${x.label}` : x.kind === "build" ? `build ${!!x.say}` : x.kind);
 
 export function buildPracticeLesson(input: PracticeInput): BuiltLesson {
-  if (!input.firstTime) return build(input);
+  const lesson = input.firstTime ? firstLesson(input) : build(input);
+  const cards = passedBy(input, lesson);
+  return {
+    exercises: [...cards.exercises, ...lesson.exercises],
+    tested: [...cards.tested, ...lesson.tested],
+    shared: [...cards.exercises.map(() => false), ...lesson.shared],
+    items: [...cards.items, ...lesson.items],
+  };
+}
+
+/** The words of this place and those before that the student went past without meeting (moved there since). */
+const unmetIn = ({ back, earlier, place, seen }: PracticeInput) => gonePast([...(back ?? []), ...earlier, place], seen, () => true);
+const usedIn = (lesson: Pick<BuiltLesson, "items" | "tested">) => new Set([...lesson.items, ...lesson.tested.flat()]);
+
+/** Such words that the lesson uses, before it: each shown, then asked. The lesson itself stays as it is. */
+function passedBy(input: PracticeInput, lesson: BuiltLesson): Omit<BuiltLesson, "shared"> {
+  const unmet = unmetIn(input);
+  const used = usedIn(lesson);
+  const out: Omit<BuiltLesson, "shared"> = { exercises: [], items: [], tested: [] };
+  const coming = unmet.filter((w) => used.has(w.code));
+  if (!coming.length) return out;
+  const { kit, taught } = partsOf(input, rng((input.seed + 2000) * 101 + input.place.seq * 13 + input.index));
+  const known = new Set([...taught].filter((c) => !unmet.some((w) => w.code === c)));
+  kit.only((s) => readsSentence(s, known), known);
+  coming.forEach((w, i) => {
+    known.add(w.code);
+    out.exercises.push(cardOf(kit, w, i).x, kit.pictureOf(w) ?? kit.meaningAlone(w));
+    out.tested.push([], [w.code]);
+    out.items.push(w.code, w.code);
+  });
+  return out;
+}
+
+/** The first time: everyone's lesson, with the student's own questions among it. */
+function firstLesson(input: PracticeInput): BuiltLesson {
   const all = build({ ...input, back: undefined, waiting: new Map() });
-  const mine = mixedIn(input, all.exercises);
+  const mine = mixedIn(input, all);
   const out: BuiltLesson = { exercises: [], items: [...mine.flatMap((m) => m.codes), ...all.items], tested: [], shared: [] };
   all.exercises.forEach((x, i) => {
     for (const m of mine.filter((m) => m.at === i)) {
@@ -214,11 +249,15 @@ function askIn(kit: Kit, ways: Way[], turn: number, s: BuiltSentence, w: BuiltWo
 
 /** The student's own questions of a first lesson, on the words of earlier places that wait most: each with where it
  * comes among everyone's (before the question of that number), spread evenly. */
-function mixedIn(input: PracticeInput, everyones: Exercise[]): { at: number; x: Exercise; codes: string[]; tests: string[] }[] {
+function mixedIn(input: PracticeInput, all: BuiltLesson): { at: number; x: Exercise; codes: string[]; tests: string[] }[] {
   const { place, waiting, index, seed, sample = 0 } = input;
   const rand = rng((seed + sample + 1000) * 101 + place.seq * 13 + index);
+  const everyones = all.exercises;
   const { own, words, old, kit, codesOf } = partsOf(input, rand);
-  const picked = pickWaiting(old, new Map([...waiting].filter(([c]) => words.has(c))), own, MIXED, rand);
+  // (no sentence with a word never met, but those the lesson uses anyway, which are shown first)
+  const used = usedIn(all);
+  const unmet = new Set(unmetIn(input).map((w) => w.code).filter((c) => !used.has(c)));
+  const picked = pickWaiting(old.filter((s) => !s.words.some((c) => unmet.has(c))), new Map([...waiting].filter(([c]) => words.has(c))), own, MIXED, rand);
   const step = Math.max(1, Math.floor(everyones.length / (picked.length + 1)));
   return picked.map(({ s, code }, i) => {
     const at = Math.min((i + 1) * step, everyones.length - 1);

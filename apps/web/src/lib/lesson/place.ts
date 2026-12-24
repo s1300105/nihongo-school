@@ -13,7 +13,7 @@ import { wordForms } from "@/lib/glossary";
 import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
-import { KANJI, makeKit, PARTICLES } from "./kit";
+import { KANJI, type Kit, makeKit, PARTICLES } from "./kit";
 import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
 import { aimOfPractice, practiceOf } from "./order";
@@ -97,6 +97,44 @@ const RECALL_OWN = 4;
 
 /** The most words of places already played, never met, that one lesson introduces. */
 const CATCH_UP = 4;
+
+/** The words of places already played that the student never met (moved there since), in the order they are taught.
+ * `gone`: whether a word's lesson is behind the student. Where most of a place is unmet it was never played (an admin,
+ * or a lesson looked at on its own), and nothing is missing. */
+export function gonePast(places: readonly PlaceData[], seen: ReadonlyMap<string, number>, gone: (p: PlaceData, w: BuiltWord) => boolean): BuiltWord[] {
+  return [...places]
+    .sort((a, b) => a.seq - b.seq)
+    .flatMap((p) => {
+      const behind = p.content.words.filter((w) => gone(p, w));
+      const unmet = behind.filter((w) => !seen.get(w.code));
+      return unmet.length * 2 <= behind.length ? unmet : [];
+    });
+}
+
+/** A verb's polite form, for its new-word card. */
+function polite(w: BuiltWord) {
+  if (!(w.pos ?? "").startsWith("verb") && !w.group) return undefined;
+  return wordForms(w).find(([k]) => k === "Polite")?.[1];
+}
+
+/** A word's card: its sentence, reading and meaning (no sentence readable yet: the word only, unless the content
+ * cannot tell), and the words of its sentence. */
+export function cardOf(kit: Kit, w: BuiltWord, i: number): { x: Exercise; words: readonly string[] } {
+  const c = kit.inSentence(w, undefined, true);
+  const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : { exampleJa: w.uses ? "" : w.ja, exampleEn: w.uses ? "" : w.en };
+  const said = polite(w);
+  const phrase: Phrase = {
+    position: i + 1,
+    code: w.code,
+    expression: w.label,
+    reading: w.reading,
+    meaning: w.meaning,
+    ...(w.picture ? { picture: w.picture } : {}),
+    ...(said ? { polite: said } : {}),
+    ...example,
+  };
+  return { x: { kind: "intro", phrase }, words: c?.s.words ?? [] };
+}
 
 /** The most new letters taught before they are asked and matched (Kappa's Pond). */
 const KANA_GROUP = 5;
@@ -186,19 +224,13 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
 
   // Words the student has gone past without meeting: moved, since, to a place (or a lesson of this one) already
   // played. They are introduced before the review, a few in each lesson; the rest wait, unused, for the next one.
-  // (most of a place unmet: it was never played — an admin, or a lesson looked at on its own — and nothing is missing)
-  const unmetBefore = [...earlier, place]
-    .sort((a, b) => a.seq - b.seq)
-    .flatMap((p) => {
-      const gone = p.content.words.filter((w) => p !== place || w.lesson < lesson);
-      const unmet = gone.filter((w) => !seen.get(w.code));
-      return unmet.length * 2 < gone.length ? unmet : [];
-    });
+  const unmetBefore = gonePast([...earlier, place], seen, (p, w) => p !== place || w.lesson < lesson);
   // (what everyone gets stays as it is: the words it uses come first, all of them, then the others up to the limit)
   const usedNext = everyones ? unmetBefore.filter((w) => everyones.uses.has(w.code)) : [];
   const missed = part === "shared" ? [] : [...usedNext, ...unmetBefore.filter((w) => !usedNext.includes(w))];
-  const catchUp = missed.slice(0, Math.max(CATCH_UP, usedNext.length));
-  for (const w of missed.slice(catchUp.length)) taught.delete(w.code);
+  const now = new Set(missed.slice(0, Math.max(CATCH_UP, usedNext.length)));
+  const catchUp = unmetBefore.filter((w) => now.has(w)); // (shown in the order they are taught)
+  for (const w of missed) if (!now.has(w)) taught.delete(w.code);
 
   const words = new Map<string, { word: BuiltWord; seq: number }>();
   for (const p of [...earlier, place]) for (const w of p.content.words) words.set(w.code, { word: w, seq: p.seq });
@@ -226,22 +258,6 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   };
 
   const known = [...words.values()].filter((w) => taught.has(w.word.code)).map((w) => w.word);
-  const phrase = (w: BuiltWord, i: number): Phrase => ({
-    position: i + 1,
-    code: w.code,
-    expression: w.label,
-    reading: w.reading,
-    meaning: w.meaning,
-    exampleJa: w.ja,
-    exampleEn: w.en,
-    ...(w.picture ? { picture: w.picture } : {}),
-    ...(polite(w) ? { polite: polite(w) } : {}),
-  });
-  /** A verb's polite form, for its new-word card. */
-  function polite(w: BuiltWord) {
-    if (!(w.pos ?? "").startsWith("verb") && !w.group) return undefined;
-    return wordForms(w).find(([k]) => k === "Polite")?.[1];
-  }
   const particlesSeen = new Set<string>();
   for (const p of [place, ...earlier]) for (const s of p.content.sentences) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
   // これは…です can be read once some readable sentence starts that way (これ may come from a place before these).
@@ -430,13 +446,10 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const knownNow = new Set([...taught].filter((c) => !fresh.some((f) => f.code === c) && !catchUp.some((w) => w.code === c) && !lessonGrammar.has(c)));
   kit.only((x) => readsSentence(x, knownNow), knownNow);
 
-  /** A word's card: its sentence, reading and meaning (no sentence readable yet: the word only, unless the content
-   * cannot tell). */
   const introOf = (w: BuiltWord, i: number): Exercise => {
-    const c = kit.inSentence(w, undefined, true);
-    for (const code of c?.s.words ?? []) uses.add(code);
-    const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : w.uses ? { exampleJa: "", exampleEn: "" } : {};
-    return { kind: "intro", phrase: { ...phrase(w, i), ...example } };
+    const { x, words } = cardOf(kit, w, i);
+    for (const code of words) uses.add(code);
+    return x;
   };
 
   // 0b. Words gone past without meeting them: each shown, then asked.
@@ -651,5 +664,6 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     if (mine.length) add({ kind: "say", unit: "sentence", items: mine.slice(0, 4).map((l) => ({ text: l.ja, en: l.en, answers: [l.ja] })) });
     for (const l of here.dialogue) meet(codesOf(l));
   }
+  for (const code of tested.flat()) uses.add(code); // (what is asked and not counted as met: the picture's sentence)
   return { exercises: out, items, tested, cut, uses, read };
 }

@@ -49,6 +49,9 @@ describe("admin review", () => {
   it("keys a screen by its lesson, kind, question and answer, so the same screen keeps its review", () => {
     expect(exerciseKey(1, choice("店", "shop"))).toBe(exerciseKey(1, choice("店", "shop")));
     expect(exerciseKey(1, choice("店", "shop"))).not.toBe(exerciseKey(2, choice("店", "shop")));
+    const other = (options: string[]) => exerciseKey(1, { ...choice("店", "shop"), options, answer: options.indexOf("shop") } as Exercise);
+    expect(other(["shop", "x"])).toBe(other(["x", "shop"])); // (shuffled only)
+    expect(other(["shop", "x"])).not.toBe(other(["shop", "y"])); // (another choice is to be checked too)
     expect(exerciseKey(1, choice("店".repeat(700), "shop")).length).toBeLessThanOrEqual(600);
   });
 

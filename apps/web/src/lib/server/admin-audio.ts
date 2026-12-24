@@ -5,11 +5,12 @@ import { BUILT_RANKS, type BuiltRank, TOWNS } from "@/lib/journey";
 import { searchContent } from "@/lib/server/admin-pages";
 import { allRows, MAX_ROWS, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
-import { speechText, type Voice } from "@/lib/speech";
+import { speechPath, speechText, type Voice, wordLines } from "@/lib/speech";
 import { type AudioIssue, type AudioVerdict, type CheckItem, type Pitch, type Recording, townMadeUp, type TownPlace, townRecordings } from "@/lib/town-audio";
 
-/** What to hear in a town: what a check by machine doubts, everything its lessons play, or what they make up. */
-export const SHOWS = ["doubt", "all", "made"] as const;
+/** What to hear in a town: what a check by machine doubts, everything its lessons play, or what they make up; and,
+ * whatever the town, the words of the dictionary. */
+export const SHOWS = ["doubt", "all", "made", "words"] as const;
 export type Show = (typeof SHOWS)[number];
 
 type Row = {
@@ -84,8 +85,18 @@ export async function searchRecordings(s: Session, terms: readonly string[], mos
   return { items: await withChecks(s, [...out.values()].slice(0, most)), total: out.size };
 }
 
+/** The words of the dictionary at a level (5: N5 … 1: N1), which the word quiz says too; most are in no lesson. */
+export async function loadWordRecordings(s: Session, jlpt: number): Promise<CheckItem[]> {
+  const { data } = await allRows<{ lemma: string; reading: string }>((from, to) => s.supabase.from("vocab").select("lemma, reading").eq("jlpt", jlpt).order("id").range(from, to));
+  const lines = wordLines(data.map((v) => ({ label: v.lemma, reading: v.reading })));
+  return withChecks(
+    s,
+    lines.map((l) => ({ path: speechPath(l.text, l.voice), text: l.text, voice: l.voice, ...(l.say === l.text ? {} : { say: l.say }), where: `辞書 N${jlpt}` })),
+  );
+}
+
 /** The recordings to hear, each with its doubt and its answer, if any. */
-export async function loadRecordings(s: Session, rank: BuiltRank, town: number, show: Show): Promise<CheckItem[]> {
+export async function loadRecordings(s: Session, rank: BuiltRank, town: number, show: Exclude<Show, "words">): Promise<CheckItem[]> {
   if (show === "doubt") {
     const { data } = await allRows<Row>((from, to) =>
       s.supabase.from("audio_checks").select(COLUMNS).eq("rank", rank).eq("town", town).neq("label", "").order("seq").order("path").range(from, to),

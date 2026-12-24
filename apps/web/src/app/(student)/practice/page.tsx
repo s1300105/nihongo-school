@@ -3,6 +3,7 @@ import Link from "next/link";
 import { btn } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
 import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
+import { REVIEW_MAX } from "@/lib/lesson/review";
 import { reviewDue } from "@/lib/server/review";
 import { CALLER_LOOK } from "@/lib/caller-look";
 import { CHARACTERS } from "@/lib/mascot";
@@ -39,8 +40,10 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
           <>
             <h2 className={`${clear} mt-1 flex flex-wrap items-baseline gap-x-3`}>
               <span className="text-6xl leading-none font-black sm:text-[88px]">{review.due}</span>
-              <span className="text-xl font-black sm:text-2xl">due today</span>
+              <span className="text-xl font-black sm:text-2xl">{review.rank.toUpperCase()} due today</span>
             </h2>
+            {/* (how much one sitting is: 280 due is not 280 questions) */}
+            {review.due > REVIEW_MAX ? <p className="mt-3 font-bold text-[#e6f2e9]">About {REVIEW_MAX} questions at a time</p> : null}
             {review.homework ? (
               <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
                 <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Correct Kappa&apos;s notebook

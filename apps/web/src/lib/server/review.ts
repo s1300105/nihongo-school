@@ -66,15 +66,15 @@ async function askable(s: Session, byRank: ReadonlyMap<string, ReadonlySet<strin
   );
 }
 
-/** How many items are due for review now, and whether the review is Kappa's notebook (`homework`; not while kana are
+/** The rank the review now works from, how many of its items are due, and whether the review is Kappa's notebook (`homework`; not while kana are
  * being learned). Null when the student has met nothing reviewable. */
-export async function reviewDue(s: Session): Promise<{ due: number; reviewable: number; homework: boolean } | null> {
+export async function reviewDue(s: Session): Promise<{ rank: string; due: number; reviewable: number; homework: boolean } | null> {
   const st = await loadMemoryState(s);
   if (!st) return null;
   const { words, grammar, kana } = reviewables(st.places);
   const codes = [...st.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
   if (!codes.length) return null;
-  return { due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length, homework: !isGated(st).gated };
+  return { rank: st.rank, due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length, homework: !isGated(st).gated };
 }
 
 /** Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the

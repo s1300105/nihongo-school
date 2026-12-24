@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { exerciseKey, firstSquares, issuesText, lessonSquares, placeLabel, shownOf, squaresLabel, stepsOf } from "./admin-review";
+import { exerciseKey, firstSquares, forEveryone, issuesText, lessonSquares, placeLabel, shownOf, squaresLabel, stepsOf } from "./admin-review";
 import type { Exercise } from "./lesson/build";
 
 const choice = (prompt: string, answer: string): Exercise => ({ kind: "choice", label: "Pick", prompt, promptJa: true, options: [answer, "x"], optionsJa: false, answer: 0 });
+const made = (exercises: Exercise[], shared = exercises.map(() => true), plays = 0) => ({ exercises, shared, plays });
 const tip: Exercise = { kind: "tip", tip: { pattern: "N は N です", explanation: "is", examples: [] } } as unknown as Exercise;
 
 describe("admin review", () => {
@@ -10,9 +11,9 @@ describe("admin review", () => {
     const steps = stepsOf(
       lessonSquares(4, 7),
       new Map([
-        [1, [tip, choice("店", "shop")]],
-        [5, [choice("水", "water")]],
-        [3, [choice("パン", "bread")]],
+        [1, made([tip, choice("店", "shop")])],
+        [5, made([choice("水", "water")])],
+        [3, made([choice("パン", "bread")])],
       ]),
       true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }], true);
     expect(steps.map((s) => `${s.part}・${s.n}`)).toEqual([
@@ -30,6 +31,13 @@ describe("admin review", () => {
     expect(steps[6].key).toBe("homework:私はかっぱです。");
   });
 
+  it("tells the screens everyone gets from a student's own review, and from a lesson played again", () => {
+    const two = [choice("店", "shop"), choice("水", "water")];
+    const steps = stepsOf(lessonSquares(1), new Map([[1, made(two, [false, true])], [2, made(two, [false, false], 1)]]), true, []);
+    expect(steps.map((s) => (s.kind === "exercise" ? s.scope : s.kind))).toEqual(["review", "shared", "replay", "replay", "call"]);
+    expect(steps.map(forEveryone)).toEqual([false, true, false, false, true]);
+  });
+
   it("calls places by number, and counts their squares through the town as the map does", () => {
     const first = firstSquares([{ number: 2, practice: 7 }, { number: 1, practice: 0 }, { number: 3 }]);
     expect([...first]).toEqual([[1, 1], [2, 2], [3, 5]]);
@@ -45,7 +53,7 @@ describe("admin review", () => {
   });
 
   it("keeps what the screen showed, and writes problems out as text", () => {
-    const [step] = stepsOf(lessonSquares(1), new Map([[1, [choice("店", "shop")]]]), false, []);
+    const [step] = stepsOf(lessonSquares(1), new Map([[1, made([choice("店", "shop")])]]), false, []);
     const shown = shownOf(step);
     expect(shown.where).toBe("マス1・レッスン1・1");
     expect(shown.answer).toBe("shop");

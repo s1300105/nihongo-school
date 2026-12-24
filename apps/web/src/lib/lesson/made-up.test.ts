@@ -66,7 +66,7 @@ describe("what a lesson reads aloud", () => {
       for (const seed of [1, 2]) {
         const lessons = [
           ...([1, 2, 3] as const).map((lesson) => buildPlaceLesson({ place, earlier, before, seen: new Map(), lesson, firstTime: seed === 1, seed })),
-          ...Array.from({ length: practice }, (_, k) => buildPracticeLesson({ place, earlier, before, waiting, index: k + 1, practice, seed })),
+          ...Array.from({ length: practice }, (_, k) => buildPracticeLesson({ place, earlier, before, waiting, index: k + 1, practice, firstTime: seed === 1, seed })),
         ];
         for (const { exercises } of lessons) for (const x of exercises) for (const [text, voice] of saysAll(x)) check(text, voice);
       }

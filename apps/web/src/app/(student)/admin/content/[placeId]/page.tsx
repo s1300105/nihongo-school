@@ -14,23 +14,24 @@ import { ReviewWalk } from "./review-walk";
 /**
  * One place for review, in the order a student meets it: its lessons screen by screen (shown with the lesson's own
  * parts), the phone call, and Kappa's notebook pages it adds to reviews. Each screen, and each word, grammar point
- * and sentence below, can be marked fine or as a problem (what kind, and a comment). A lesson is made for each student,
- * so the page says whose it shows: by default your own, the very questions the lesson opens with.
+ * and sentence below, can be marked fine or as a problem (what kind, and a comment). The first
+ * time through, a lesson is the same for everyone but for its review of earlier words: that is what the page shows
+ * unless asked for a student's (or your own) as it opens now.
  */
 export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string }> }) {
   const { placeId } = await params;
   const q = await searchParams;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
   const s = await requireAdmin();
-  // Whose lessons: your own as they open now (the same you get by playing them), a newcomer's, or a student's.
+  // Whose lessons: the first time through (a newcomer's), or as they open now for you or for a student.
   const students = await loadStudents(s);
   const student = students.find((x) => x.id === q.as) ?? null;
-  const as = q.as === "new" ? "new" : student && student.id !== s.userId ? student.id : "me";
+  const as = student ? (student.id === s.userId ? "me" : student.id) : q.as === "me" ? "me" : "new";
   const d = await loadPlaceReview(s, placeId, as === "new" ? { newcomer: true, sample: seed - 1 } : { student: as === "me" ? s.userId : as });
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
-  const steps = content ? stepsOf(d.squares, new Map([...d.lessons].map(([n, l]) => [n, l.exercises])), !!content.call, d.notebook, !!content.meet) : [];
+  const steps = content ? stepsOf(d.squares, d.lessons, !!content.call, d.notebook, !!content.meet) : [];
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
@@ -65,17 +66,17 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
               生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.size}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
             <div>
-              <p className="text-xs font-extrabold text-stone-500">だれが見る教材か（問題は、学習の記録に合わせて一人ずつ変わります）</p>
+              <p className="text-xs font-extrabold text-stone-500">どのレッスンを見るか</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {(
                   [
+                    ["new", "初めてのレッスン"],
                     ["me", "自分のアカウント"],
-                    ["new", "はじめての生徒"],
                   ] as const
                 ).map(([k, label]) => (
                   <Link
                     key={k}
-                    href={k === "me" ? `/admin/content/${placeId}` : `/admin/content/${placeId}?as=${k}`}
+                    href={k === "new" ? `/admin/content/${placeId}` : `/admin/content/${placeId}?as=${k}`}
                     aria-current={as === k ? "page" : undefined}
                     className={`rounded-xl px-4 py-1.5 text-sm font-extrabold ring-1 ${as === k ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50"}`}
                   >
@@ -108,15 +109,13 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 </form>
               </div>
               <p className="mt-1.5 text-xs font-bold text-stone-500">
-                {as === "me"
-                  ? "今レッスンを開くと出る問題と、同じ問題です。レッスンを1回終えると記録が変わるので、次に出る問題も変わります。"
-                  : as === "new"
-                    ? "前の場所をすべて順に1回ずつ終えた生徒の見本です。実際の生徒には、前に習った語の混ぜ方などが少し違う問題が出ます。"
-                    : `${student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。`}
+                {as === "new"
+                  ? "「全員共通」の画面は、初めてのレッスンでどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の場所の教材にある物なので、その場所の「例文」で確認できます。"
+                  : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
               </p>
               {as === "new" ? (
-                <Link href={`/admin/content/${placeId}?as=new&seed=${seed + 1}`} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
-                  <RefreshCw className="size-4" aria-hidden /> 問題を作り直す（見本 {seed} → {seed + 1}）
+                <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
+                  <RefreshCw className="size-4" aria-hidden /> 復習の見本を変える（{seed} → {seed + 1}）
                 </Link>
               ) : null}
             </div>

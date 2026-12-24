@@ -38,9 +38,14 @@ export function exerciseKey(lesson: number, e: Exercise): string {
   return clip(`L${lesson}:${e.kind}:${x.prompt}→${x.answer}`);
 }
 
+/** Whose a lesson's screen is: everyone's (the same for every student the first time through), the student's own review
+ * in it, or of a lesson played again, which follows the student as a whole (lib/lesson/place.ts). */
+export type Scope = "shared" | "review" | "replay";
+export const SCOPE_LABEL: Record<Scope, string> = { shared: "全員共通", review: "生徒ごとの復習", replay: "2回目から（生徒ごと）" };
+
 /** One step of the walk through a place, in a student's order. */
 export type Step =
-  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: number }
+  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: number; scope: Scope }
   | { kind: "call"; key: string; part: string; n: number }
   | { kind: "meet"; key: string; part: string; n: number }
   | { kind: "notebook"; key: string; part: string; n: number; x: Exercise };
@@ -83,12 +88,22 @@ export function lessonSquares(first: number, practice = 0): SquareLessons[] {
 const lessonPart = (square: number, l: { n: number; name: string | null }) => `マス${square}・レッスン${l.n}${l.name ? `「${l.name}」` : ""}`;
 const AFTER = { call: "電話", meet: "出会い（道で）", notebook: "河童のノート（復習）" };
 
+/** Whether every student gets this screen, so that checking it once is enough: all but what a lesson makes for each. */
+export const forEveryone = (s: Step) => s.kind !== "exercise" || s.scope === "shared";
+
+/** A lesson as it was made: its screens, which of them are everyone's, and how often the viewer has played it. */
+export type MadeLesson = { exercises: Exercise[]; shared: boolean[]; plays: number };
+
 /** `lessons`: the screens of each, by the lesson's number (lib/lesson/order.ts); `squares`: the order they are played in. */
-export function stepsOf(squares: SquareLessons[], lessons: ReadonlyMap<number, Exercise[]>, call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
+export function stepsOf(squares: SquareLessons[], lessons: ReadonlyMap<number, MadeLesson>, call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
   const steps: Step[] = [];
   for (const { square, lessons: on } of squares)
-    for (const l of on)
-      (lessons.get(l.lesson) ?? []).forEach((x, i) => steps.push({ kind: "exercise", key: exerciseKey(l.lesson, x), part: lessonPart(square, l), n: i + 1, x, lesson: l.lesson }));
+    for (const l of on) {
+      const made = lessons.get(l.lesson);
+      made?.exercises.forEach((x, i) =>
+        steps.push({ kind: "exercise", key: exerciseKey(l.lesson, x), part: lessonPart(square, l), n: i + 1, x, lesson: l.lesson, scope: made.plays ? "replay" : made.shared[i] ? "shared" : "review" }),
+      );
+    }
   if (call) steps.push({ kind: "call", key: "call", part: AFTER.call, n: 1 });
   if (meet) steps.push({ kind: "meet", key: "meet", part: AFTER.meet, n: 1 });
   notebook.forEach((p, n) => steps.push({ kind: "notebook", key: clip(p.key), part: AFTER.notebook, n: n + 1, x: p.x }));

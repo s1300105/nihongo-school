@@ -82,7 +82,7 @@ describe("buildPlaceLesson", () => {
   it("picks sentences for words still needed", () => {
     const pan = built.words.find((w) => w.label === "パン")!.code;
     const mizu = built.words.find((w) => w.label === "水")!.code;
-    const count = (seen: Map<string, number>) => buildPlaceLesson(input(3, { seen })).items.filter((c) => c === pan).length;
+    const count = (seen: Map<string, number>) => buildPlaceLesson(input(3, { seen, firstTime: false })).items.filter((c) => c === pan).length;
     expect(count(new Map([[pan, 0], [mizu, 15]]))).toBeGreaterThanOrEqual(count(new Map([[pan, 15], [mizu, 0]])));
   });
 
@@ -543,8 +543,12 @@ describe("words gone past without meeting them", () => {
     const seen = new Map([first, second].flatMap((p) => codes(p.content.words)).filter((c) => !missing.includes(c)).map((c) => [c, 5]));
     const known = new Set(syllabusPlaces.filter((p) => p.seq < third.seq).flatMap((p) => p.items.map((i) => i.code)));
     const { exercises, tested } = buildPlaceLesson(input(1, { place: third, earlier: [first, second], before: known, seen }));
-    expect(intros(exercises).slice(0, 4).map((x) => x.code)).toEqual(missing.slice(0, 4));
-    for (const code of missing.slice(4)) expect(tested.flat()).not.toContain(code);
+    // (those the rest of the lesson uses, as it is the same for everyone; then others up to four)
+    const fresh = codes(third.content.words.filter((w) => w.lesson === 1));
+    const caught = intros(exercises).map((x) => x.code).filter((c) => !fresh.includes(c!));
+    expect(caught.length).toBeGreaterThanOrEqual(4);
+    for (const code of missing.filter((c) => !caught.includes(c))) expect(tested.flat()).not.toContain(code);
+    for (const code of caught) expect(tested.findIndex((t) => t.includes(code!))).toBeGreaterThan(intros(exercises).find((x) => x.code === code)!.at);
   });
 
   it("adds nothing for a student who has met them all, or never played that place", () => {

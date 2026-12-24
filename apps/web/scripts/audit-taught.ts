@@ -151,9 +151,9 @@ async function main() {
           for (const firstTime of [true, false]) {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
-            if (index && (meets || !firstTime)) continue; // (practice does not depend on them)
+            if (index && meets) continue; // (practice does not depend on them)
             const { exercises } = index
-              ? buildPracticeLesson({ place: p, earlier, before, waiting, index, practice, seed })
+              ? buildPracticeLesson({ place: p, earlier, before, waiting, index, practice, firstTime, seed })
               : buildPlaceLesson({ place: p, earlier, before, seen, lesson: lesson as 1 | 2 | 3, firstTime, seed, back });
             // The first time through, what comes before each new word's card (the review, the words before it and
             // their practice) does not know the lesson's later new words yet, nor (until it is explained, after the

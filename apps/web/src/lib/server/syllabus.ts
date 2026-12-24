@@ -25,7 +25,7 @@ const syllabusVersion = cache(async (s: Session): Promise<string | null> => {
 /** The rows kept under a key if they are of the current version, or read now. Requests that come while they are being
  * read share the one read. A read that failed is an error for the page, and like an empty one it is not kept: the next
  * page tries again. Without a version (it could not be read) nothing kept is trusted, and nothing is kept. */
-export async function keep<T>(s: Session, key: string, read: () => Promise<T[] | null>): Promise<readonly T[]> {
+async function keep<T>(s: Session, key: string, read: () => Promise<T[] | null>): Promise<readonly T[]> {
   const version = await syllabusVersion(s);
   if (!version) return (await read()) ?? [];
   const hit = kept.get(key);

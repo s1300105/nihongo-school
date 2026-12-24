@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/roles";
 import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
 import { waitingOf } from "@/lib/lesson/mix";
 import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
-import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
+import { buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
@@ -12,7 +12,7 @@ import { pickRank, readableSentences } from "@/lib/lesson/review";
 import { entriesIn } from "@/lib/glossary";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
-import { allContent, keep, rankContent, type RankItem, rankItems, type RankPlace, type SyllabusPlace, syllabusPlaces } from "./syllabus";
+import { allContent, rankContent, type RankItem, rankItems, type RankPlace, type SyllabusPlace, syllabusPlaces } from "./syllabus";
 import { allRows, must } from "./rows";
 import { belowRank } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
@@ -75,7 +75,8 @@ async function lessonState(s: Session, rank: string, placeId: string, studentId:
 }
 
 /** One lesson of a place as a student in this state gets it, or null if there is none. The one way a lesson is made: the
- * lesson a student plays and the admins' check of it (server/admin-pages.ts) both come from here.
+ * lesson a student plays and the admins' check of it (server/admin-pages.ts) both come from here. `shared` says which
+ * exercises every student gets (lib/lesson/place.ts).
  * `sample`: another run of the dice for the same student (the admins' "another sample"). */
 export function lessonFor(course: Course, seq: number, lesson: number, state: LessonState, sample = 0) {
   const here = course.content.find((p) => p.seq === seq);
@@ -95,18 +96,21 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const farSeqs = [...new Set(far.slice(0, BACK_WORDS).map(([c]) => seqOf.get(c)!))].slice(0, BACK_PLACES);
   const back = content.filter((p) => farSeqs.includes(p.seq));
   const plays = state.plays.get(lesson) ?? 0;
-  const seed = plays + 1 + sample;
+  // The first time, everyone gets the same lesson but for its review, which alone takes the sample's dice.
+  const firstTime = plays === 0;
+  const seed = plays + 1 + (firstTime ? 0 : sample);
   const mine: PlaceData = { seq, content: hereContent };
   const built = index
-    ? buildPracticeLesson({ place: mine, earlier: [...back, ...earlier], before, waiting, index, practice, seed })
+    ? buildPracticeLesson({ place: mine, earlier, back, before, waiting, index, practice, firstTime, seed, sample })
     : buildPlaceLesson({
         place: mine,
         earlier,
         before,
         seen: new Map(state.seen),
         lesson: lesson as 1 | 2 | 3,
-        firstTime: plays === 0,
+        firstTime,
         seed,
+        sample,
         back: { places: back, waiting },
       });
   // Words to tap for an explanation: this place's and the recent places' words.
@@ -129,7 +133,8 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
 }
 
 /** Whose lessons the admins look at: a student's (each as it opens for them now), or a newcomer's, who comes to the place
- * after playing everything before it once. */
+ * after playing everything before it (as far as anyone is taken to be: standardSeen): the first time through, which is the same for everyone but for its review
+ * (`sample`: another one). */
 export type Viewer = { student: string } | { newcomer: true; sample: number };
 
 /** Every lesson of a place, by its number, for the admins' check. */
@@ -146,7 +151,7 @@ export async function loadPlaceLessons(s: Session, place: SyllabusPlace, viewer:
     }
     return out;
   }
-  const seen = new Map((await newcomerSeen(s, course)).find((x) => x.seq === place.seq)?.seen);
+  const seen = standardSeen(course.content.filter((p) => p.seq < place.seq), place.seq);
   for (const lesson of order) {
     const built = lessonFor(course, place.seq, lesson, { seen, memory: new Map(), plays: new Map() }, viewer.sample);
     if (!built) continue;
@@ -159,22 +164,6 @@ export async function loadPlaceLessons(s: Session, place: SyllabusPlace, viewer:
 const count = (seen: Map<string, number>, items: readonly string[]) => {
   for (const code of items) seen.set(code, (seen.get(code) ?? 0) + 1);
 };
-
-/** What a newcomer has met on coming to each place of a rank: every lesson before it, played once in order. */
-function newcomerSeen(s: Session, course: Course) {
-  return keep(s, `newcomer ${course.rank}`, async () => {
-    const seen = new Map<string, number>();
-    const out: { seq: number; seen: ReadonlyMap<string, number> }[] = [];
-    for (const p of course.content) {
-      out.push({ seq: p.seq, seen: new Map(seen) });
-      for (const lesson of lessonOrder(practiceOf(p.content.practice)))
-        count(seen, lessonFor(course, p.seq, lesson, { seen, memory: new Map(), plays: new Map() })?.items ?? []);
-      // (it takes a few seconds for a whole rank: others' pages go on in between)
-      await new Promise((done) => setImmediate(done));
-    }
-    return out;
-  });
-}
 
 /** Kappa's Pond: kana not learned yet by this lesson are shown in romaji (null in later towns: every kana is known). */
 export function scriptGate(earlier: PlaceData[], here: PlaceData, lesson: number, glossary: { label: string; reading?: string }[]): ScriptGateData | null {

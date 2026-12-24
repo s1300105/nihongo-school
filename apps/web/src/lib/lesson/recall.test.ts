@@ -82,7 +82,7 @@ describe("in the lessons", () => {
       const practice = place.content.practice ?? 0;
       const lessons = [
         ...([1, 2, 3] as const).map((lesson) => buildPlaceLesson({ place, earlier, before, seen: new Map(), lesson, firstTime: true, seed: 1 })),
-        ...Array.from({ length: practice }, (_, k) => buildPracticeLesson({ place, earlier, before, waiting: new Map(), index: k + 1, practice, seed: 1 })),
+        ...Array.from({ length: practice }, (_, k) => buildPracticeLesson({ place, earlier, before, waiting: new Map(), index: k + 1, practice, firstTime: true, seed: 1 })),
       ];
       lessons.forEach(({ exercises, tested }, k) =>
         exercises.forEach((x, j) => {

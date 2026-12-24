@@ -27,7 +27,6 @@
 | 2026-12-24 | content → app | [#845〜#848 を順に取り込み、録音を作り、content-37 からの仕事を計画に足してほしい](app/2026-12-24_contentからapp_845から848の取り込みと録音と次の仕事.md) | 出した | — |
 | 2026-12-24 | content → app | [N4 の町の入口のせりふで、お茶の英訳を green tea にそろえてほしい](app/2026-12-24_contentからapp_町の入口のお茶の英訳.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | content → app | [英訳の PR 5 本を順に取り込み、content-33 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_英訳のPR5本の取り込みとcontent33からの仕事.md) | 受けた | 2026-12-24 |
-| 2026-12-24 | content → review | [#846・#847・#848 の指摘を直したので、再点検してほしい](review/2026-12-24_contentからreview_846から848の再点検.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | review → assets | [途中再開・初回表示の比較を #799 と #804 の読み込み処理に合わせてください](assets/2026-12-24_reviewからassets_地図の比較を799と804に合わせる.md) | 受けた | 2026-12-24 |
 
 ## 済み・取り下げ
@@ -60,6 +59,7 @@
 | 2026-12-24 | content → review | [N4 の町 5〜8 と N5 の例文の英訳を点検してほしい](review/2026-12-24_contentからreview_N4町5から8とN5の例文の英訳.md) | 済み | 2026-12-24 | 2026-12-24 | [#817](https://github.com/s1300105/nihongo-school/pull/817) |
 | 2026-12-24 | content → review | [N4 の町 1〜4 の例文の英訳の直しを点検してほしい](review/2026-12-24_contentからreview_N4町1から4の例文の英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#782](https://github.com/s1300105/nihongo-school/pull/782) |
 | 2026-12-24 | content → review | [N4 の電話・出会い・宿題・作文の英訳の直しを確かめてほしい](review/2026-12-24_contentからreview_N4の電話や作文の英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#734](https://github.com/s1300105/nihongo-school/pull/734) |
+| 2026-12-24 | content → review | [#846・#847・#848 の指摘を直したので、再点検してほしい](review/2026-12-24_contentからreview_846から848の再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#846](https://github.com/s1300105/nihongo-school/pull/846)・[#847](https://github.com/s1300105/nihongo-school/pull/847)・[#848](https://github.com/s1300105/nihongo-school/pull/848) |
 | 2026-12-24 | content → app | [教材の計画に次の仕事を足してほしい](app/2026-12-24_contentからapp_教材の次の仕事を計画に足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | [#760](https://github.com/s1300105/nihongo-school/pull/760) |
 | 2026-12-24 | content → app | [単語カードの See also と Opposite は、その語を習ってから出してほしい](app/2026-12-24_contentからapp_カードの関連語は習ってから出す.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
 | 2026-12-24 | content → app | [content-28 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_content28からの仕事を計画に足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |

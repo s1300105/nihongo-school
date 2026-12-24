@@ -3,13 +3,15 @@ import Link from "next/link";
 import { btn } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
 import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
+import { REVIEW_MAX } from "@/lib/lesson/review";
 import { reviewDue } from "@/lib/server/review";
 import { CALLER_LOOK } from "@/lib/caller-look";
 import { CHARACTERS } from "@/lib/mascot";
 
 /** A big scene: words and buttons on the left, a character standing on the right (in the top corner on a phone). */
-const scene = "relative overflow-hidden rounded-[32px] sm:min-h-[340px]";
-const words = "relative z-10 flex flex-col p-7 sm:absolute sm:inset-y-0 sm:left-0 sm:max-w-[60%] sm:p-11";
+const scene = "relative overflow-hidden rounded-[32px]";
+/** (in the flow, so the scene grows with them: the buttons are never cut off with large text or a long line) */
+const words = "relative z-10 flex flex-col p-7 sm:min-h-[340px] sm:max-w-[60%] sm:p-11";
 const figure = "absolute top-4 right-3 z-0 w-32 narrow:w-24 sm:top-auto sm:right-14 sm:bottom-[-36px] sm:w-[300px]";
 /** The lines beside the character on a phone keep clear of it. */
 const clear = "pr-28 sm:pr-0";
@@ -39,8 +41,10 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
           <>
             <h2 className={`${clear} mt-1 flex flex-wrap items-baseline gap-x-3`}>
               <span className="text-6xl leading-none font-black sm:text-[88px]">{review.due}</span>
-              <span className="text-xl font-black sm:text-2xl">due today</span>
+              <span className="text-xl font-black sm:text-2xl">{review.rank.toUpperCase()} due today</span>
             </h2>
+            {/* (how much one sitting is, not all 280) */}
+            {review.due > REVIEW_MAX ? <p className="mt-3 font-bold text-[#e6f2e9]">Up to {REVIEW_MAX} items at a time</p> : null}
             {review.homework ? (
               <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
                 <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Correct Kappa&apos;s notebook
@@ -53,7 +57,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
             <p className="mt-3 font-bold text-[#e6f2e9]">Nothing is due. You can still practice.</p>
           </>
         )}
-        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-7">
           {review ? (
             <>
               <Link href="/practice/review" className={`${btn.white} ${big}`}>
@@ -99,7 +103,7 @@ function CallScene({ calls }: { calls: CallEntry[] }) {
         <p className={`mt-4 max-w-sm text-[17px] leading-snug font-extrabold ${look.sub}`}>
           {latest ? aboutLine(latest) : `Keep going in ${next!.town} and ${name} will call you.`}
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto">
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-7">
           {latest ? (
             <Link href={`/call/${latest.placeId}?from=practice`} className={`${btn.green} ${big}`}>
               <Phone className="size-5" strokeWidth={2.4} aria-hidden /> Call

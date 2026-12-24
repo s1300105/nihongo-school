@@ -121,7 +121,7 @@
       ["kitsune", "そうですか。明日は水曜日ですね。あさっては来ますか。", "I see. Tomorrow is Wednesday, isn't it? Are you coming the day after tomorrow?"],
       ["you", "はい、あさって行きます。", "Say yes, you'll go the day after tomorrow.", ["あさって行きます。", "はい、行きます。"], ["いいえ、あさっては行きません。", "はい、昨日行きました。"]],
       ["kitsune", "何時に電車に乗りますか。", "What time will you get on the train?"],
-      ["you", "十一時の電車に乗ります。", "Say you'll take the 11:00 train.", ["十一時に乗ります。", "午前十一時の電車に乗ります。"], ["十一時の電車を乗ります。", "十時の電車に乗ります。"]],
+      ["you", "十一時の電車に乗ります。", "Say you'll take the 11:00 train.", ["十一時に乗ります。", "午前十一時の電車に乗ります。", "十一時です。"], ["十一時の電車を乗ります。", "十時の電車に乗ります。"]],
       ["kitsune", "神社から駅まで、バスで行きますか。", "Are you going from the shrine to the station by bus?"],
       ["you", "いいえ、歩きます。", "Say no, you'll walk.", ["歩きます。", "いいえ、駅まで歩きます。"], ["いいえ、歩きません。", "はい、バスで行きます。"]],
       ["kitsune", "はい、あさってですね。しつれいします。", "OK, the day after tomorrow, then. Goodbye."]

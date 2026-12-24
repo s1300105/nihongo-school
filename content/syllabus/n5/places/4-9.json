@@ -99,7 +99,7 @@
       ["kitsune", "ありがとうございます。明日の夕方、隣の町に行きます。一緒に行きませんか。", "Thank you. Tomorrow evening I'm going to the next town. Would you like to come with me?"],
       ["you", "はい、一緒に行きましょう。", "Say yes, let's go together.", ["はい、行きましょう。", "ええ、一緒に行きましょう。"], ["いいえ、行きません。", "はい、一緒に行きました。"]],
       ["kitsune", "隣の町で何が見たいですか。", "What do you want to see in the next town?"],
-      ["you", "夜の町が見たいです。", "Say you want to see the town at night.", ["夜の町を見たいです。"], ["夜の町を見ました。", "朝の町が見たいです。"]],
+      ["you", "夜の町が見たいです。", "Say you want to see the town at night.", ["夜の町を見たいです。", "夜の町です。"], ["夜の町を見ました。", "朝の町が見たいです。"]],
       ["kitsune", "そうですか。五時に村を出ましょうか。", "I see. Shall we leave the village at 5:00?"],
       ["you", "はい、五時に出ましょう。", "Say yes, let's leave at 5:00.", ["五時に出ましょう。", "はい、出ましょう。"], ["はい、五時に出ました。", "はい、五時に着きましょう。"]],
       ["kitsune", "はい。かっぱさんにも電話をかけます。しつれいします。", "OK. I'll call Kappa too. Goodbye."]

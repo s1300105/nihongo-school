@@ -119,7 +119,7 @@
     "about": "Tengu is resting on a rock by the stone signpost.",
     "lines": [
       ["tengu", "こんばんは。どこへ行く？", "Good evening. Where are you headed?"],
-      ["you", "湖まで行きます。", "Say you're going to the lake.", ["湖へ行きます。"], ["湖まで来ます。", "海まで行きます。"]],
+      ["you", "湖まで行きます。", "Say you're going to the lake.", ["湖へ行きます。", "湖です。"], ["湖まで来ます。", "海まで行きます。"]],
       ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is at least two kilometers from here."],
       ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
       ["tengu", "そうか。湖のそばは涼しいはずだよ。", "I see. It should be cool by the lake."],

@@ -118,9 +118,9 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。お荷物は全部ありますか。", "Hello, it's Tanuki. Is all your luggage there?"],
-      ["you", "はい、三つあります。", "Say yes, there are three.", ["はい、荷物は三つあります。", "三つあります。"], ["はい、三人います。", "いいえ、ありません。"]],
+      ["you", "はい、三つあります。", "Say yes, there are three.", ["はい、荷物は三つあります。", "三つあります。", "はい、全部あります。三つです。"], ["はい、三人います。", "いいえ、ありません。"]],
       ["tanuki", "晩ご飯は八時です。部屋で食べますか。", "Dinner is at 8:00. Will you eat in your room?"],
-      ["you", "はい、部屋で食べます。", "Say yes, you'll eat in the room.", ["部屋で食べます。", "はい、部屋で食べたいです。"], ["はい、台所で食べます。", "はい、部屋で飲みます。"]],
+      ["you", "はい、部屋で食べます。", "Say yes, you'll eat in the room.", ["部屋で食べます。", "はい、部屋で食べたいです。", "はい、食べます。"], ["はい、台所で食べます。", "はい、部屋で飲みます。"]],
       ["tanuki", "八時まで、一階で遊びませんか。テレビや本がありますよ。", "Until 8:00, why not have some fun on the 1st floor? There's a TV, books and more."],
       ["you", "階段はどちらですか。", "Ask which way the stairs are.", ["階段はどこですか。"], ["台所はどちらですか。", "エレベーターはどちらですか。"]],
       ["tanuki", "廊下の右です。部屋の鍵を閉めてくださいね。", "On the right of the hallway. Please lock your room, OK?"],

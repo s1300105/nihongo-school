@@ -119,7 +119,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["ittan", "もしもし、いったんだよ。今、忙しい？", "Hello, it's Ittan. Are you busy now?"],
-      ["you", "いいえ、忙しくないです。", "Say no, you're not busy.", ["忙しくないです。", "いいえ、大丈夫です。"], ["はい、忙しいです。", "いいえ、忙しくなかったです。"]],
+      ["you", "いいえ、忙しくないです。", "Say no, you're not busy.", ["忙しくないです。", "いいえ、大丈夫です。", "いいえ、暇です。"], ["はい、忙しいです。", "いいえ、忙しくなかったです。"]],
       ["ittan", "よかった。受付の人は、何をしてくれた？", "Good. What did the clerk do for us?"],
       ["you", "船に連絡してくれました。", "Say the clerk got in touch with the ship for you.", ["船に連絡してもらいました。"], ["船に連絡しませんでした。", "おじいさんに連絡してくれました。"]],
       ["ittan", "そうだね。じゃ、船に何を届ける？", "That's right. So what do we take to the ship?"],

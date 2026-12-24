@@ -8,7 +8,7 @@ import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
-import { pageHeld, whenFree } from "./hold";
+import { leaving, pageHeld, whenFree } from "./hold";
 import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
@@ -1125,6 +1125,7 @@ export function startScene({
     clearTimeout(retry);
     renderer.domElement.removeEventListener("webglcontextlost", cardTaken);
     renderer.domElement.removeEventListener("webglcontextrestored", cardBack);
+    if (whole && open) leaving(regionId);
     const leave = whole ? keepRenderer : dropRenderer;
     leave(renderer, () => {
       shown(); // (left before it was drawn: the visit before this one is still held)

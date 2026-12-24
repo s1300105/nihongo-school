@@ -563,7 +563,7 @@ export function JourneyMap({
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         <p role="status" className="sr-only">{ready ? "" : "Loading the map"}</p>
-        {journey ? null : <MapCover open={ready} alone={introducing || greeting} />}
+        {journey ? null : <MapCover region={regionId} open={ready} alone={introducing || greeting} />}
         {movie && playingMovie ? (
           <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} from={carried?.seconds} onDone={endMovie} />
         ) : null}

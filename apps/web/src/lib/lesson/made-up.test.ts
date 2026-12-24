@@ -85,6 +85,7 @@ describe("what a lesson reads aloud", () => {
 describe("sayMadeUp", () => {
   it("reads what the voice misreads as the content's own sentences are read", () => {
     expect(sayMadeUp("喫茶店から町まで何分かかりますか。")).toBe("喫茶店からまちまでなんぷんかかりますか。");
+    expect(sayMadeUp("何語の本ですか。")).toBe("なにごの本ですか。");
     expect(sayMadeUp("この魚は辛いです。")).toBe("この魚はからいです。");
     expect(sayMadeUp("交番は九時から十九時までです。")).toBe("交番はくじからじゅうくじまでです。");
     expect(sayMadeUp("駅に三十分ぐらいいました。")).toBe("駅にさんじゅっぷんぐらいいました。");

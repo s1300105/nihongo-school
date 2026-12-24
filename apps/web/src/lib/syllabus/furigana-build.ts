@@ -157,6 +157,7 @@ const PHRASES: [RegExp, string][] = [
   [/下手/y, "へた"],
   [/一日中/y, "いちにちじゅう"],
   [/何色/y, "なにいろ"],
+  [/何語/y, "なにご"], // which language (なんご would be "how many words")
   // a month long (the lessons' word); the month is 十一月, 一月一日 …
   [/(?<!十)一月(?![一二三四五六七八九十])/y, "ひとつき"],
   // enough, not ten minutes: when it is an amount of something

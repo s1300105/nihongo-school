@@ -74,7 +74,8 @@ export async function reviewDue(s: Session): Promise<{ rank: string; due: number
   const { words, grammar, kana } = reviewables(st.places);
   const codes = [...st.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
   if (!codes.length) return null;
-  return { rank: st.rank, due: pickReview(codes, st.memory, new Date()).dueCount, reviewable: codes.length, homework: !isGated(st).gated };
+  const first = await missedAtGate(s, st.rank); // (as the review itself: what a failed test missed is due)
+  return { rank: st.rank, due: pickReview(codes, st.memory, new Date(), first).dueCount, reviewable: codes.length, homework: !isGated(st).gated };
 }
 
 /** Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the

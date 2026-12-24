@@ -287,6 +287,7 @@ export function startScene({
   const free = () => whenFree(held, () => left);
   const world = createWorld({
     free,
+    showing: () => open,
     base: `/world/${regionId}`,
     tiles: region.tiles,
     kit: region.kit,

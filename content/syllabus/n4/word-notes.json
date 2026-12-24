@@ -198,7 +198,7 @@
   "暖房": {"note": "Heating.", "opposite": ["冷房"]},
   "冷房": {"note": "Air conditioning, cooling.", "opposite": ["暖房"]},
   "付く": {"note": "To come on (a light); to be attached: 電気が付いています.", "group": "u"},
-  "落ちる": {"note": "To fall, to drop: 葉が落ちます. When you drop something, use 落とす. When a tree or a person falls over, use 倒れる.", "related": ["落とす"], "group": "ru"},
+  "落ちる": {"note": "To fall, to drop: 葉が落ちます. Rain and snow take 降る, and a tree or a person that falls over takes 倒れる. When you drop something, use 落とす.", "related": ["落とす"], "group": "ru"},
   "折れる": {"note": "To break (a stick, a branch, a bone): 枝が折れました. For glass and plates, use 割れる.", "related": ["折る"], "group": "ru"},
   "折る": {"note": "To break a stick; to fold: 紙を折ります. When the stick breaks, use 折れる, with が.", "related": ["折れる"], "group": "u"},
   "変わる": {"note": "To change: 町が変わりました. What changes takes が.", "related": ["変える"], "group": "u"},

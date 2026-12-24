@@ -36,6 +36,7 @@ describe("Kappa's mood as his notebook is corrected", () => {
       for (const turn of [0, 1])
         for (const after of ORDER.slice(m, m + 2)) {
           expect(posesOf({ mood, turn, last: false }).wait.action).not.toBe(posesOf({ mood: after, turn: turn + 1, last: false }).wait.action);
+          if (after === "sure") continue; // (a correction made: he is not sure of himself any more)
           for (const last of [false, true])
             for (const here of played(mood, turn, false))
               for (const there of played(after, turn + 1, last)) {

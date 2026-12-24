@@ -140,9 +140,25 @@ export const LINE_SAY: Record<string, string> = {
   "ここは、古い家が多い町です。": "ここは、古い家が多いまちです。",
 };
 
+/** A line of this file, with the voice that says it. */
+export type SetLine = readonly [ja: string, voice: Voice];
+export const cheerLines = (): SetLine[] => Object.values(CHEERS).flatMap((list) => list.map(([ja]): SetLine => [ja, "aoi"]));
+export const gateLines = (rank: keyof typeof GATE_LINES): SetLine[] =>
+  Object.values<readonly (readonly [string, string])[]>(GATE_LINES[rank]).flatMap((list) => list.map(([ja]): SetLine => [ja, voiceOfCaller("tengu")]));
+export const arrivalLines = (town: Arrival | undefined): SetLine[] => town?.lines.map(([ja]): SetLine => [ja, voiceOfCaller(town.who)]) ?? [];
+/** A yokai's name, where it is introduced and in the friends' book. */
+export const nameLines = (who: readonly { ja: string }[]): SetLine[] => who.map((w): SetLine => [w.ja, "nanami"]);
+const allSetLines = (): SetLine[] => [
+  ...cheerLines(),
+  ...gateLines("n5"),
+  ...gateLines("n4"),
+  ...Object.values(ARRIVALS).flatMap((rank) => Object.values(rank).flatMap(arrivalLines)),
+  ...nameLines([...FRIENDS, ...N4_GUESTS]),
+];
+
 /** Every line a place's lessons can play: words and their examples, grammar examples, sentences and their tiles,
- * dialogue lines (in the speaker's voice), phone calls and meetings on the road (in the yokai's voice), and the kappa's
- * cheers. No duplicates. */
+ * dialogue lines (in the speaker's voice), phone calls and meetings on the road (in the yokai's voice). Then the lines
+ * of this file (`others`, all of them unless given). No duplicates. */
 export function speechLines(
   places: {
     words: { label: string; reading: string; ja: string; picture?: string; pos?: string }[];
@@ -154,6 +170,7 @@ export function speechLines(
     call?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
     meet?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
   }[],
+  others: readonly SetLine[] = allSetLines(),
 ): SpeechLine[] {
   const reading = new Map<string, string>();
   for (const p of places) for (const w of p.words) if (w.reading && w.reading !== w.label) reading.set(speechText(w.label), w.reading);
@@ -197,10 +214,7 @@ export function speechLines(
       if ("wrong" in l) for (const w of l.wrong) add(w); // read when tapped, answering without talking
     }
   }
-  for (const list of Object.values(CHEERS)) for (const [ja] of list) add(ja, "aoi");
-  for (const gate of Object.values(GATE_LINES)) for (const list of Object.values(gate)) for (const [ja] of list) add(ja, voiceOfCaller("tengu"));
-  for (const rank of Object.values(ARRIVALS)) for (const town of Object.values(rank)) for (const [ja] of town.lines) add(ja, voiceOfCaller(town.who));
-  for (const who of [...FRIENDS, ...N4_GUESTS]) add(who.ja); // a yokai's name, where it is introduced and in the friends' book
+  for (const [ja, voice] of others) add(ja, voice);
   return [...out.values()];
 }
 

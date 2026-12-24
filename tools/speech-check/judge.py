@@ -6,9 +6,28 @@ For each accent phrase the pitch of its morae is read from f0, the place it fall
 the accent expected (Open JTalk's, or WORDS below where that is known to be wrong). A phrase is given as doubtful only
 where the difference is clear: a peak that comes one mora late (遅下がり) is normal in speech.
 """
-import json, re, sys
+import json
+import re
+import sys
 
 import numpy as np
+
+from accent import expected, plain
+
+
+def kata(s):
+    return "".join(chr(ord(c) + 96) if "ぁ" <= c <= "ゖ" else c for c in s)
+
+
+def far(a, b):
+    """How many kana apart two readings are."""
+    a, b = plain(a), plain(b)
+    row = list(range(len(b) + 1))
+    for i, c in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, d in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (c != d))
+    return row[-1]
 
 
 def contour(x):
@@ -45,7 +64,7 @@ def falls(st):
     return out
 
 
-def shape(st, acc):
+def shape(st, acc, steep=False):
     """How well a phrase fits an accent: the least-squares error (semitones) of the usual shape, low-high-low."""
     n = len(st)
     known = [i for i, v in enumerate(st) if v is not None]
@@ -65,7 +84,7 @@ def shape(st, acc):
             h.append(v)
         A = np.array([[1, h[i], -i] for i in known], dtype=float)
         # b (the step) at least 2.5 semitones; c (the slope down) between 0 and 1.2 a mora
-        for c in np.arange(0, 1.3, 0.2):
+        for c in np.arange(0, 3.1 if steep else 1.3, 0.2):
             r = y + c * np.array(known)
             H = A[:, 1]
             for step in (2.5, 4, 5.5, 7, 9, 11, 13):
@@ -76,22 +95,73 @@ def shape(st, acc):
     return best
 
 
-def judge(p, st):
+def judge(p, st, steep=False):
+    """want: the accent expected, got: the one heard (0: no fall), off: how much better (semitones) `got` fits."""
     n = len(st)
-    want = 0 if p["acc"] == n and n > 1 else p["acc"]
-    errs = {k: shape(st, k) for k in range(0, n)}
+    wants = {0 if a == n and n > 1 else a for a in p.get("ok", [p["acc"]])}
+    errs = {k: shape(st, k, steep) for k in range(0, n)}
     if n < 2 or errs[0] is None:
         return None
     k = min(errs, key=lambda q: errs[q])
-    return {"want": want, "got": k, "off": round(errs[want] - errs[k], 2), "err": round(errs[want], 2)}
+    want = min(wants, key=lambda q: errs[q])
+    off = errs[want] - errs[k]
+    if k == want + 1 and want and not (want == 1 and st[0] is not None and st[1] is not None and st[1] - st[0] > 3.5):
+        off /= 2  # (a peak that comes a mora late)
+    return {"want": want, "got": k, "off": round(off, 2), "err": round(errs[want], 2)}
+
+
+def regroup(x, want):
+    """x with its phrases cut as in `want` (the same morae, other phrases)."""
+    at = [t for p in x["phr"] for t in p["at"]]
+    out, i = [], 0
+    for p in want:
+        out.append({**p, "at": at[i : i + len(p["m"])]})
+        i += len(p["m"])
+    return {**x, "phr": out}
+
+
+def doubts(x):
+    """What is wrong with a recording: [{ k: kind, ... }], the worst first."""
+    out = []
+    want = expected(x["text"], x["say"])
+    if sum(len(p["m"]) for p in want) == sum(len(p["m"]) for p in x["phr"]):
+        x = regroup(x, want)
+    read = "".join("".join(p["m"]) for p in x["phr"])
+    n = max(1, len(plain(read)))
+    miss, miss2 = far(x["kana"], read), far(kata(x["dec"]), read)
+    if min(miss, miss2) > 0 and (min(miss, miss2) / n > 0.12 or n < 6):
+        out.append({"k": "read", "off": round(min(miss, miss2) / n * 5, 2), "a": x["kana"], "b": x["dec"]})
+    for i, (p, st) in enumerate(zip(x["phr"], contour(x))):
+        if x["text"].startswith("〜") or x["text"].endswith("〜"):
+            break  # (a suffix or prefix on its own has no accent of its own)
+        # (the voice of keita goes down fast at the end of what it says)
+        last = i == len(x["phr"]) - 1 or p.get("end")
+        j = judge(p, st, x["voice"] == "keita" and last)
+        # (greetings and names of keita go down to the end: that is how he speaks)
+        least = 2.5 if x["voice"] == "keita" and last and j and not j["want"] else 0.8
+        if j and j["got"] != j["want"] and j["off"] >= least:
+            out.append({"k": "pitch", "i": i, "t": p["t"], "m": p["m"], "st": st, **j})
+    if x["lead"] is None:
+        out.append({"k": "silent", "off": 9})
+    else:
+        if x["tail"] < 0.02:
+            out.append({"k": "cut", "off": 2, "tail": x["tail"]})
+        if x["lead"] > 0.8 or x["tail"] > 1.5:
+            out.append({"k": "silence", "off": 1, "lead": x["lead"], "tail": x["tail"]})
+        if x["gap"] > (1.3 if re.search(r"[。！？!?]", x["say"][:-1]) else 0.75):
+            out.append({"k": "gap", "off": 1, "gap": x["gap"]})
+        if x["rms"] < -32 or x["rms"] > -12:
+            out.append({"k": "loud", "off": 1, "rms": x["rms"]})
+        mora = (x["dur"] - x["lead"] - x["tail"] - x["gap"]) / max(1, sum(len(p["m"]) for p in x["phr"]))
+        if len(x["phr"]) and not 0.07 < mora < (0.45 if n < 3 else 0.32):
+            out.append({"k": "speed", "off": 1, "mora": round(mora, 3)})
+    return sorted(out, key=lambda d: -d["off"])
 
 
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         for line in open(f):
             x = json.loads(line)
-            if "error" in x:
-                continue
-            for p, st in zip(x["phr"], contour(x)):
-                j = judge(p, st)
-                print(x["text"], x["voice"], p["t"], st, j)
+            d = [{"k": "error", "off": 9, "e": x["error"]}] if "error" in x else doubts(x)
+            if d:
+                print(json.dumps({**{k: x[k] for k in ("path", "voice", "text", "say")}, "d": d}, ensure_ascii=False))

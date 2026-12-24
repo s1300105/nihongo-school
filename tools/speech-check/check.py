@@ -110,9 +110,10 @@ def align(lp, ids, blank):
 class Checker:
     def __init__(self, whisper, threads):
         torch.set_num_threads(threads)
-        self.whisper = WhisperModel(whisper, device="cpu", compute_type="int8", cpu_threads=threads)
-        self.tokens = Tokenizer(self.whisper.hf_tokenizer, True, task="transcribe", language="ja")
-        self.prompt = [*self.tokens.sot_sequence, self.tokens.no_timestamps]
+        self.whisper = whisper and WhisperModel(whisper, device="cpu", compute_type="int8", cpu_threads=threads)
+        if whisper:
+            self.tokens = Tokenizer(self.whisper.hf_tokenizer, True, task="transcribe", language="ja")
+            self.prompt = [*self.tokens.sot_sequence, self.tokens.no_timestamps]
         self.vocab = json.load(open(hf_hub_download(CTC, "vocab.json")))
         self.letters = {v: k for k, v in self.vocab.items()}
         self.ctc = Wav2Vec2ForCTC.from_pretrained(CTC).eval()
@@ -145,7 +146,7 @@ class Checker:
         morae = [c for p in phr for c in p["m"]]
         db = 20 * np.log10(np.sqrt(np.convolve(a**2, np.ones(160) / 160, "same"))[::80] + 1e-9)  # (every 5 ms)
         on = np.where(db > -45)[0]
-        kana, sure = self.hear_well(a, on, "".join(morae)) if len(on) else ("", None)
+        kana, sure = self.hear_well(a, on, "".join(morae)) if len(on) and self.whisper else ("", None)
         ids, of = [], []
         for i, m in enumerate(morae):
             for c in m:
@@ -202,7 +203,7 @@ def main():
     p.add_argument("--list", required=True)
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--of", type=int, default=1)
-    p.add_argument("--whisper", required=True)
+    p.add_argument("--whisper", help="left out: only the CTC model listens (about 5 times as fast)")
     p.add_argument("--from", dest="folder")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--out", required=True)

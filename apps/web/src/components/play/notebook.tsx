@@ -214,7 +214,7 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
           {x.lines.map((l, i) => (
             <div key={i}>
               <p className={`jp text-lg font-bold ${l.mistake ? "text-emerald-800" : "text-emerald-900/70"}`}>{ruby(l.right)}</p>
-              {x.page === "essay" ? <p className="text-xs font-semibold text-stone-500">{l.en}</p> : null}
+              {x.page === "essay" ? <p className="text-sm font-semibold text-stone-700">{l.en}</p> : null}
               {l.mistake ? <p className="text-sm font-semibold text-emerald-900/80">{l.mistake.why}</p> : null}
             </div>
           ))}

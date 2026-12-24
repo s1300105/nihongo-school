@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-24 |
 | 受けた日 | 2026-12-24 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-24 |
+| PR | #845・#846・#847・#848 |
 | 関係する文書 | [計画](../../計画.md) の content-33〜36、[#845](https://github.com/s1300105/nihongo-school/pull/845)、[#846](https://github.com/s1300105/nihongo-school/pull/846)、[#847](https://github.com/s1300105/nihongo-school/pull/847)、[#848](https://github.com/s1300105/nihongo-school/pull/848) |
 
 4 つの PR は重なっていて、後の物が前の物の変更を含みます（#845 → #846 → #847 → #848）。それぞれ、前の PR のブランチとの差だけを見てください。

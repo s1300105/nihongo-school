@@ -10,10 +10,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-24 | app | [地図の印を河童の頭からよける直しの点検](2026-12-24_appからreview_河童の頭にかかる印の直しの点検.md) | 受けた | 2026-12-24 |
-| 2026-12-24 | content | [別解・会話・文法の入れ直し・単語カードの意味（#845〜#848）を点検してほしい](2026-12-24_contentからreview_別解と会話と文法の入れ直しと語の意味.md) | 受けた | 2026-12-24 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -23,6 +20,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-24 | content | [間違い探しの解説に足した「なぜ違うか」を点検してほしい](2026-12-24_contentからreview_間違い探しの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#779](https://github.com/s1300105/nihongo-school/pull/779) |
 | 2026-12-24 | content | [#776・#779・#782 の指摘の直しと、日本語に近づけた英訳を見てほしい](2026-12-24_contentからreview_英訳を日本語に近づけた直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776)・[#779](https://github.com/s1300105/nihongo-school/pull/779)・[#782](https://github.com/s1300105/nihongo-school/pull/782) |
 | 2026-12-24 | content | [問題の英文を分かりやすくした直しを点検してほしい](2026-12-24_contentからreview_問題の英文を分かりやすくした直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
+| 2026-12-24 | content | [別解・会話・文法の入れ直し・単語カードの意味（#845〜#848）を点検してほしい](2026-12-24_contentからreview_別解と会話と文法の入れ直しと語の意味.md) | 済み | 2026-12-24 | 2026-12-24 | [#845](https://github.com/s1300105/nihongo-school/pull/845)・[#846](https://github.com/s1300105/nihongo-school/pull/846)・[#847](https://github.com/s1300105/nihongo-school/pull/847)・[#848](https://github.com/s1300105/nihongo-school/pull/848) |
 | 2026-12-24 | content | [使い方のメモの例文 20 語分を点検してほしい](2026-12-24_contentからreview_使い方のメモの例文の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#731](https://github.com/s1300105/nihongo-school/pull/731) |
 | 2026-12-24 | content | [似た文法の違いの解説を確かめてほしい](2026-12-24_contentからreview_似た文法の違いの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#739](https://github.com/s1300105/nihongo-school/pull/739) |
 | 2026-12-24 | content | [英訳を日本語に近づける残りの直し（#827）の点検と、#779・#782・#817 の再点検をしてほしい](2026-12-24_contentからreview_メモと電話の英訳の点検と3本の再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#779](https://github.com/s1300105/nihongo-school/pull/779)、[#782](https://github.com/s1300105/nihongo-school/pull/782)、[#817](https://github.com/s1300105/nihongo-school/pull/817)、[#827](https://github.com/s1300105/nihongo-school/pull/827) |
@@ -35,6 +33,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-24 | app | [管理者ページ「録音の聞き取り点検」の点検](2026-12-24_appからreview_録音の聞き取り点検の画面の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#816](https://github.com/s1300105/nihongo-school/pull/816) |
 | 2026-12-24 | app | [練習の入口・途中の町の後読み・早押し・文法のメモ・作文の読み上げの点検](2026-12-24_appからreview_練習の入口と途中の町と読み上げの直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#804](https://github.com/s1300105/nihongo-school/pull/804) |
 | 2026-12-24 | app | [発話の採点と関所の直し（#689）を、もう一度点検してほしい](2026-12-24_appからreview_発話の採点と関所の直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#689](https://github.com/s1300105/nihongo-school/pull/689) |
+| 2026-12-24 | app | [地図の印を河童の頭からよける直しの点検](2026-12-24_appからreview_河童の頭にかかる印の直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#838](https://github.com/s1300105/nihongo-school/pull/838) |
 | 2026-12-24 | app | [発話の数の順・導入直後の英訳・町の入口の後読みを点検してほしい](2026-12-24_appからreview_数の順と導入直後の英訳と入口の後読みの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
 | 2026-12-24 | app | [復習に残るカタカナ・カードの関連語・地図の印・日付の順の点検](2026-12-24_appからreview_復習のカタカナと関連語と印と日付の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
 | 2026-12-24 | app | [地図の描画のまとめ直しを、数フレームに分ける直しの点検](2026-12-24_appからreview_地図のまとめ直しを分ける直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#799](https://github.com/s1300105/nihongo-school/pull/799) |

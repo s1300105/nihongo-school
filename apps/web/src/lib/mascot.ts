@@ -25,9 +25,27 @@ export const KAPPA_ACTIONS = [
 export const SHOWS = ["dance", "cucumber", "dish", "sing"] as const;
 export type Show = (typeof SHOWS)[number];
 const isShow = (a: string): a is Show => (SHOWS as readonly string[]).includes(a);
-export type KappaAction = (typeof KAPPA_ACTIONS)[number] | Show;
-/** The yokai have the kappa's moves but walk and the shows. */
-export type YokaiAction = Exclude<KappaAction, "walk" | Show>;
+/**
+ * How the kappa takes the corrections of his homework (lib/lesson/kappa-mood.ts): clips only, 240 and 480 wide, of the
+ * front view. The waits repeat and keep their face throughout; each reaction plays once, from standing into the wait
+ * named beside it (docs/キャラクター素材の受け渡し.md, 3 節), or back to standing.
+ */
+export const HOMEWORK_WAITS = ["proud", "showoff", "nervous", "peekaboo", "careful", "inspect", "hopeful"] as const;
+export type HomeworkWait = (typeof HOMEWORK_WAITS)[number];
+export const HOMEWORK_REACTIONS = {
+  doubletake: "nervous",
+  paperpanic: "peekaboo",
+  puzzled: "inspect",
+  aha: "hopeful",
+  rewrite: "careful",
+  hanamaru: "idle",
+  medal: "idle",
+} as const satisfies Record<string, HomeworkWait | "idle">;
+export type HomeworkReaction = keyof typeof HOMEWORK_REACTIONS;
+const isHomework = (a: string): a is HomeworkWait | HomeworkReaction => (HOMEWORK_WAITS as readonly string[]).includes(a) || a in HOMEWORK_REACTIONS;
+export type KappaAction = (typeof KAPPA_ACTIONS)[number] | Show | HomeworkWait | HomeworkReaction;
+/** The yokai have the kappa's moves but walk, the shows and the homework's. */
+export type YokaiAction = Exclude<KappaAction, "walk" | Show | HomeworkWait | HomeworkReaction>;
 export const YOKAI_ACTIONS = KAPPA_ACTIONS.filter((a): a is YokaiAction => a !== "walk");
 
 export type YokaiId = "chochin" | "tengu" | "tanuki" | "kitsune";
@@ -45,7 +63,7 @@ export type CharacterId = "kappa" | "kappa-side" | YokaiId | GuestId;
  */
 const GUEST_CLIPS: ReadonlySet<GuestId> = new Set<GuestId>(GUEST_IDS);
 export const GUEST_ACTIONS: ReadonlySet<KappaAction> = new Set(["idle", "joy", "sad", "think", "wave"]);
-/** The widest clips of the guests, and of the kappa's shows. */
+/** The widest clips of the guests, and of the kappa's shows and homework. */
 export const GUEST_CLIP_WIDTH = 480;
 
 /** The characters played from clips: the kappa, front and side, the four yokai, and the guests whose clips have come.
@@ -67,17 +85,17 @@ export type KappaClip = KappaAction | "walk_in" | "walk_out";
 /** The side view has the moves the walk along the map needs. */
 export const SIDE_ACTIONS: ReadonlySet<KappaAction> = new Set(["idle", "walk", "joy", "anger", "sad", "fun"]);
 /** These clips repeat; the rest play once and hold their last frame, standing. */
-export const LOOPING_CLIPS: ReadonlySet<KappaClip> = new Set(["idle", "walk", "think", "sleep"]);
+export const LOOPING_CLIPS: ReadonlySet<KappaClip> = new Set(["idle", "walk", "think", "sleep", ...HOMEWORK_WAITS]);
 export const CLIP_WIDTHS = [240, 480, 960] as const;
 export type ClipWidth = (typeof CLIP_WIDTHS)[number];
 /** The move the clips can show: a character stands for a move it does not have. */
 export const clipMove = (id: ClippedId, a: KappaAction): KappaAction =>
-  (id !== "kappa" && isShow(a)) || (id === "kappa-side" && !SIDE_ACTIONS.has(a)) || (isGuest(id) && !GUEST_ACTIONS.has(a)) ? "idle" : a;
+  (id !== "kappa" && (isShow(a) || isHomework(a))) || (id === "kappa-side" && !SIDE_ACTIONS.has(a)) || (isGuest(id) && !GUEST_ACTIONS.has(a)) ? "idle" : a;
 /** What plays on the way from one move to the next: into and out of the walk, its joins first. */
 export const clipsBetween = (from: KappaAction | null, to: KappaAction): KappaClip[] =>
   to === "walk" ? (from === "walk" ? ["walk"] : ["walk_in", "walk"]) : from === "walk" ? ["walk_out", to] : [to];
 export const clipUrl = (id: ClippedId, clip: KappaClip, width: ClipWidth) =>
-  `${MASCOT_CLIPS}/${id}_${clip}.${isGuest(id) || isShow(clip) ? Math.min(width, GUEST_CLIP_WIDTH) : width}.mp4`;
+  `${MASCOT_CLIPS}/${id}_${clip}.${isGuest(id) || isShow(clip) || isHomework(clip) ? Math.min(width, GUEST_CLIP_WIDTH) : width}.mp4`;
 
 type Character = { name: string; artboard: string; machine: string; still: string };
 const character = (name: string, artboard: string, id: CharacterId): Character => ({
@@ -114,7 +132,7 @@ export const KAPPA_LOOP_MS: Partial<Record<KappaAction, number>> = {
 };
 
 /** For people who ask for less motion: spins and jumps become a nod, the rest stay. */
-const BIG: ReadonlySet<KappaAction> = new Set(["joy", "spinpose", "twirl", "bow", "mie", "surprise", ...SHOWS]);
+const BIG: ReadonlySet<KappaAction> = new Set(["joy", "spinpose", "twirl", "bow", "mie", "surprise", ...SHOWS, "doubletake", "paperpanic", "rewrite", "aha", "hanamaru", "medal"]);
 export const calmer = (a: KappaAction): KappaAction => (BIG.has(a) ? "nod" : a);
 
 /** What the in-game money is called (kappa love cucumbers). */

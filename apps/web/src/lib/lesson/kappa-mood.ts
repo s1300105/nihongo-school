@@ -3,7 +3,7 @@
  * careful, then eager to learn, and overjoyed on the last page. The mood depends only on how many mistakes the student
  * has put right so far, never on the page at hand, so it gives nothing away about whether that page has a mistake.
  */
-import type { KappaAction } from "@/lib/mascot";
+import { HOMEWORK_REACTIONS, type HomeworkReaction, type KappaAction } from "@/lib/mascot";
 
 export type Mood = "sure" | "rattled" | "careful" | "learning";
 export type Pose = { action: KappaAction; once?: boolean; then?: KappaAction };
@@ -17,39 +17,48 @@ export function moodOf(fixed: number, pages: number): Mood {
   return fixed < learning ? "careful" : "learning";
 }
 
+/** A reaction plays once and leads into the wait it was made to join. */
+const react = (action: HomeworkReaction): Pose => ({ action, once: true, then: HOMEWORK_REACTIONS[action] });
+type Two = readonly [Pose, Pose];
 /**
  * The moves of each mood: `wait` while the student checks the page, `caught` when a mistake is pointed out and is yet
- * to be corrected, `fixed` when it has been put right. Made of the moves there are; when the moves made for this come
- * (docs/依頼/assets/2026-12-24_appからassets_宿題の訂正で成長する河童の動き.md), only this table and FINALE change.
- * The same one-off does not come twice on a page: the character does not start a move over that it has just played.
+ * to be corrected, `fixed` when it has been put right. Each has two, taken in turn page by page, so the same mood does
+ * not look the same twice running. They are paired so that no reaction follows itself, on a page or from one page to
+ * the next (the test goes through every way), as the character does not start over a move it has just played.
  */
-export const POSES: Record<Mood, { wait: Pose; caught: Pose; fixed: Pose }> = {
+export const POSES: Record<Mood, { wait: Two; caught: Two; fixed: Two }> = {
   sure: {
-    wait: { action: "mie", once: true, then: "idle" },
-    caught: { action: "shake", once: true, then: "think" },
-    fixed: { action: "surprise", once: true, then: "nod" },
+    wait: [{ action: "proud" }, { action: "showoff" }],
+    caught: [react("paperpanic"), react("doubletake")],
+    fixed: [react("doubletake"), react("paperpanic")],
   },
   rattled: {
-    wait: { action: "shake", once: true, then: "think" },
-    caught: { action: "surprise", once: true, then: "think" },
-    fixed: { action: "bow", once: true, then: "nod" },
+    wait: [{ action: "nervous" }, { action: "peekaboo" }],
+    caught: [react("puzzled"), { action: "surprise", once: true, then: "nervous" }],
+    fixed: [react("doubletake"), react("paperpanic")],
   },
   careful: {
-    wait: { action: "think" },
-    caught: { action: "think" },
-    fixed: { action: "nod", once: true, then: "idle" },
+    wait: [{ action: "careful" }, { action: "inspect" }],
+    caught: [react("puzzled"), { action: "think" }],
+    fixed: [react("aha"), react("rewrite")],
   },
   learning: {
-    wait: { action: "bow", once: true, then: "idle" },
-    caught: { action: "nod", once: true, then: "think" },
-    fixed: { action: "joy", once: true, then: "idle" },
+    wait: [{ action: "careful" }, { action: "hopeful" }],
+    caught: [react("puzzled"), { action: "nod", once: true, then: "hopeful" }],
+    fixed: [react("aha"), react("rewrite")],
   },
 };
 
 /** The last page is done: however it went, Kappa ends happy. */
-export const FINALE: { right: Pose; wrong: Pose } = {
-  right: { action: "dance", once: true, then: "idle" },
+export const FINALE: { right: Two; wrong: Pose } = {
+  right: [react("hanamaru"), react("medal")],
   wrong: { action: "nod", once: true, then: "joy" },
+};
+
+/** Kappa's moves on one page: chosen before it is shown, and the same until it is done. */
+export const posesOf = ({ mood, turn }: Progress) => {
+  const n = turn % 2;
+  return { wait: POSES[mood].wait[n], caught: POSES[mood].caught[n], fixed: POSES[mood].fixed[n], finale: FINALE.right[n] };
 };
 
 /** What Kappa says as he waits; when he is sure of himself, each kind of page has its own lines. */
@@ -74,6 +83,7 @@ export const LAST = { right: "My notebook is perfect now! Thank you, teacher!", 
 
 export const lineOf = (lines: readonly string[], n: number) => lines[n % lines.length];
 
-/** What a page needs to know of the notebook so far: the mood Kappa hands it in with, and whether it is the last. */
-export type Progress = { mood: Mood; last: boolean };
-export const START: Progress = { mood: "sure", last: false };
+/** What a page needs to know of the notebook so far: the mood Kappa hands it in with, whose turn of the moves it is, and
+ * whether it is the last. */
+export type Progress = { mood: Mood; turn: number; last: boolean };
+export const START: Progress = { mood: "sure", turn: 0, last: false };

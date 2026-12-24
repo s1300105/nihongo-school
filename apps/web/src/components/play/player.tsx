@@ -150,7 +150,9 @@ function Play({
   const progress = queue.length ? doneSteps / queue.length : 1;
 
   // How Kappa hands in this page of his notebook: by what was corrected on the pages before it.
+  // (another notebook starts with the other of each two moves)
   const notebook: Progress = {
+    turn: pos + (exercises.find(isPage) as { say: string } | undefined ?? { say: "" }).say.length,
     mood: moodOf([...mended].filter((p) => p < pos).length, exercises.filter(isPage).length),
     last: !queue.slice(pos + 1).some((i) => isPage(exercises[i])),
   };

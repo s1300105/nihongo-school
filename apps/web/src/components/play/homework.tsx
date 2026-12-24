@@ -3,9 +3,9 @@
 import { Pencil } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MascotSays } from "@/components/mascot";
+import { MascotSays, prefetchMascot } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
-import { CAUGHT, FINALE, FIXED, LAST, lineOf, POSES, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
+import { CAUGHT, FINALE, FIXED, LAST, lineOf, posesOf, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
 import { useRuby, useRubyPieces } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
@@ -20,6 +20,9 @@ const PROUD = [
   "Easy! I bet you can't find a single mistake.",
   "Here! My best Japanese ever!",
 ];
+
+/** How wide Kappa is drawn beside his page. */
+export const KAPPA_SIZE = 92;
 
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,13 +268,17 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
 
   const won = checked && right;
   const { mood, last } = progress;
+  const poses = posesOf(progress);
+  // The answer that is likely next: only that one reaction is fetched ahead.
+  const next = last ? poses.finale.action : poses.fixed.action;
+  useEffect(() => prefetchMascot("kappa", [next], KAPPA_SIZE), [next]);
   const kappa: Pose & { say: string; sub?: string } = checked
     ? won && last
-      ? { ...FINALE.right, say: LAST.right }
+      ? { ...poses.finale, say: LAST.right }
       : won
         ? handedRight
-          ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
-          : { ...POSES[mood].fixed, say: lineOf(FIXED[mood], line) }
+          ? { action: "mie", once: true, then: "proud", say: "See? Perfect this time!" }
+          : { ...poses.fixed, say: lineOf(FIXED[mood], line) }
         : handedRight && verdict === "wrong"
           ? { action: "shake", once: true, then: "idle", say: "Hey! It was right this time!" }
           : last
@@ -280,8 +287,8 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
     : phase === "writing"
       ? { action: "think", say: "Homework time… let me write it down." }
       : verdict === "wrong" && !handedRight
-        ? { ...POSES[mood].caught, say: CAUGHT[mood], sub: "Then which one is right?" }
-        : { ...POSES[mood].wait, say: lineOf(mood === "sure" ? PROUD : WAITING[mood], line), sub: phase === "check" ? (x.grade ? "Is it right, teacher?" : "Which one is right, teacher?") : undefined };
+        ? { ...poses.caught, say: CAUGHT[mood], sub: "Then which one is right?" }
+        : { ...poses.wait, say: lineOf(mood === "sure" ? PROUD : WAITING[mood], line), sub: phase === "check" ? (x.grade ? "Is it right, teacher?" : "Which one is right, teacher?") : undefined };
 
   /** One of the sentences to pick from, with the piece that differs from Kappa's marked. */
   const option = (o: { piece: string; asIs?: boolean }, i: number) => {
@@ -308,7 +315,7 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
   let count = 0; // letters drawn so far, across the pieces
   return (
     <div className="space-y-5 flat:space-y-3">
-      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={92}>
+      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={KAPPA_SIZE}>
         <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
         {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}
       </MascotSays>

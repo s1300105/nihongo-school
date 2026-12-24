@@ -2,10 +2,10 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { MascotSays } from "@/components/mascot";
+import { MascotSays, prefetchMascot } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
-import { CAUGHT, FINALE, FIXED, LAST, lineOf, POSES, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
-import { Hanamaru, PenCircle } from "./homework";
+import { CAUGHT, FINALE, FIXED, LAST, lineOf, posesOf, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
+import { Hanamaru, KAPPA_SIZE, PenCircle } from "./homework";
 import { useRuby } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
@@ -78,25 +78,29 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
   const line = hash(x.say);
   const none = mistakes.size === 0;
   const { mood, last } = progress;
+  const poses = posesOf(progress);
+  // The answer that is likely next: only that one reaction is fetched ahead.
+  const next = last ? poses.finale.action : poses.fixed.action;
+  useEffect(() => prefetchMascot("kappa", [next], KAPPA_SIZE), [next]);
   const kappa: Pose & { say: string; sub?: string } = checked
     ? right && last
-      ? { ...FINALE.right, say: LAST.right }
+      ? { ...poses.finale, say: LAST.right }
       : right
         ? none
-          ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
-          : { ...POSES[mood].fixed, say: mistakes.size > 1 && mood === "sure" ? "Eh?! You found them all… Thank you, teacher!" : lineOf(FIXED[mood], line) }
+          ? { action: "mie", once: true, then: "proud", say: "See? Perfect this time!" }
+          : { ...poses.fixed, say: mistakes.size > 1 && mood === "sure" ? "Eh?! You found them all… Thank you, teacher!" : lineOf(FIXED[mood], line) }
         : last
           ? { ...FINALE.wrong, say: LAST.wrong, sub: "Read the red pen once more." }
           : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the red pen once more." }
     : phase === "fix"
       ? found.length
-        ? { ...POSES[mood].caught, say: CAUGHT[mood], sub: "Then how do I fix it?" }
-        : { action: "mie", once: true, then: "idle", say: "Hehe. All done, teacher?" }
-      : { ...POSES[mood].wait, say: lineOf(mood === "sure" ? PROUD[x.page] : WAITING[mood], line), sub: "Tap every mistake. Maybe there are none!" };
+        ? { ...poses.caught, say: CAUGHT[mood], sub: "Then how do I fix it?" }
+        : { action: "mie", once: true, then: "proud", say: "Hehe. All done, teacher?" }
+      : { ...poses.wait, say: lineOf(mood === "sure" ? PROUD[x.page] : WAITING[mood], line), sub: "Tap every mistake. Maybe there are none!" };
 
   return (
     <div className="space-y-5 flat:space-y-3">
-      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={92}>
+      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={KAPPA_SIZE}>
         <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
         {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}
       </MascotSays>

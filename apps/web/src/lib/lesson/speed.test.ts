@@ -36,4 +36,19 @@ describe("speedQuestions", () => {
     expect(qs.some((q) => !q.promptJa && q.optionsJa)).toBe(true);
     expect(speedQuestions(words, 7, 40)).toEqual(qs);
   });
+
+  it("does not ask what was just answered again for another word of the same sentence", () => {
+    // (three words in one sentence, as はい、そうです。 has)
+    const words = Array.from({ length: 8 }, (_, i) => ({ ...word(i), ...(i < 3 ? { ja: "語0は語1の語2です。", en: "Thing 0 is." } : {}) }));
+    for (let seed = 1; seed <= 50; seed++) {
+      const pairs = speedQuestions(words, seed, 40).map((q) => [q.prompt, q.options[q.answer]].sort().join());
+      expect(pairs).toHaveLength(40);
+      expect(pairs.filter((p, i) => p === pairs[i - 1])).toEqual([]);
+    }
+  });
+
+  it("asks as many as wanted even when all the words share a sentence", () => {
+    const words = Array.from({ length: 8 }, (_, i) => ({ ...word(i), en: "Yes." }));
+    expect(speedQuestions(words, 3, 40).length).toBe(speedQuestions(words.map((w, i) => ({ ...w, en: `Yes ${i}.` })), 3, 40).length);
+  });
 });

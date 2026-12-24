@@ -87,7 +87,7 @@
     {"title": "Tea for the guest", "lines": [
       ["猫又さんは、客に「お茶を[召し上げますか]」と言いました。", "召し上がりますか", "召し上がるか", "Nekomata said to the guest, “Would you like some tea?”", "The respectful verb is 召し上がる: 召し上がりますか."],
       ["客は、お茶を飲んで喜びました。", "The guest drank the tea and was pleased."],
-      ["はなちゃんは、二人の会話を聞いていました。", "Hana was listening to the two of them talking."]
+      ["はなちゃんは、二人の会話を聞いていました。", "Hana was listening to their conversation."]
     ]},
     {"title": "Gentle with everyone", "lines": [
       ["猫又さんは、客との会話を丁寧にします。", "Nekomata speaks politely in conversations with guests."],

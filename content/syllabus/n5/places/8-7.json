@@ -88,7 +88,7 @@
   "homework": [
     ["明日、上に[行った]つもりです。", "行く", "行って", "I plan to go to the top tomorrow.", "Before つもりです comes the dictionary form: 行くつもりです."],
     ["上は寒い[です]でしょう。", "", "だ", "It's probably cold at the top.", "でしょう comes right after the adjective, with no です: 寒いでしょう."],
-    ["荷物は五[キロメートル]です。", "キログラム", "グラム", "The bag weighs 5 kilograms.", "キログラム measures how heavy; キロメートル measures how far."],
+    ["荷物は五[キロメートル]です。", "キログラム", "グラム", "The luggage weighs 5 kilograms.", "キログラム measures how heavy; キロメートル measures how far."],
     ["てんぐさんはペン[に]地図に書きます。", "で", "を", "Tengu writes on the map with a pen.", "The thing you use, like a pen, takes で: ペンで書きます."]
   ],
   "translate": [

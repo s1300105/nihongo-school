@@ -407,7 +407,7 @@
    "N が 聞こえる (N can be heard)"
   ],
   "points": [
-   "見える and 聞こえる say that something comes into your eyes or ears by itself. You don't try.",
+   "見える means you can see it, and 聞こえる means you can hear it, without trying.",
    "What you see or hear takes が, not を: 海が見えます.",
    "見る and 聞く are things you do on purpose: 海を見ます."
   ],
@@ -852,7 +852,7 @@
  },
  "G128": {
   "form": [
-   "N が + intransitive verb (it happens by itself): 壊れる, 開く, 付く, 沸く, 決まる",
+   "N が + intransitive verb (it tells what happens to the thing): 壊れる, 開く, 付く, 沸く, 決まる",
    "N を + transitive verb (someone does it): 壊す, 開ける, 付ける, 沸かす, 決める"
   ],
   "points": [
@@ -1581,7 +1581,7 @@
    "It says what you can do.",
    "What you can do usually takes が: 字が読めます.",
    "The potential form works like a る-verb: 泳げます, 泳げません, 泳げた.",
-   "見える and 聞こえる mean something reaches your eyes or ears by itself. The potential forms 見られる and 聞ける mean you have the chance to see or hear it."
+   "見える and 聞こえる are for what you see or hear without trying. The potential forms 見られる and 聞ける mean you have the chance to see or hear it."
   ],
   "examples": [
    [
@@ -1852,7 +1852,7 @@
   ],
   "points": [
    "Someone makes something a certain way.",
-   "Compare 〜くなる／〜になる: it becomes that way by itself."
+   "Compare 〜くなる／〜になる: these tell how something changes, not who changes it."
   ],
   "examples": [
    [
@@ -2011,7 +2011,7 @@
   ],
   "points": [
    "An order: “Do …!”",
-   "Parents to children, teachers to students, an older person to kids.",
+   "Parents use it to children, and teachers use it to students.",
    "Don't use it to people above you."
   ],
   "examples": [
@@ -2486,7 +2486,7 @@
   "points": [
    "Respectful speech raises the other person's actions, to show respect.",
    "Use it only for the other person or their side, never for yourself.",
-   "Compare humble speech, which you use for what you or someone on your side does: 参る vs いらっしゃる."
+   "Compare humble speech, which you use for what you or someone on your side does: 参る is humble, いらっしゃる is respectful."
   ],
   "examples": [
    [
@@ -2851,8 +2851,8 @@
   ],
   "points": [
    "The first verb is in the ます-stem: 踊ります → 踊りはじめる.",
-   "だす is for something that starts suddenly, often by itself: 雨が降りだしました.",
-   "The new verb conjugates as usual: 打ちつづけました, 食べおわってから."
+   "だす is for something that starts suddenly: 雨が降りだしました.",
+   "The new verb changes its form as usual: 打ちつづけました, 食べおわってから."
   ],
   "examples": [
    [
@@ -3146,8 +3146,8 @@
   ],
   "points": [
    "It says something happens sometimes, not always.",
-   "Compare the N5 form: た-form + ことがあります means “have done before”.",
-   "The dictionary form here, not the た-form."
+   "Compare the た-form + ことがあります, which means “have done before”.",
+   "Use the dictionary form here, not the た-form."
   ],
   "examples": [
    [

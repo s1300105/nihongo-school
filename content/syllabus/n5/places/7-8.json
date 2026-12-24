@@ -84,7 +84,7 @@
       ["たぬきさんは熱いお茶と冷たい水を持って来ました。", "Tanuki brought hot green tea and cold water."],
       ["友達は熱いお茶を飲みました。", "My friend drank the hot green tea."],
       ["私は[熱い]水を飲みました。", "冷たい", "ぬるい", "I drank the cold water.", "Tanuki brought hot tea and cold water, so the water Kappa drank was 冷たい."],
-      ["おいしかったです。", "It was good."]
+      ["おいしかったです。", "It was delicious."]
     ]},
     {"title": "Bath, teeth, bed", "lines": [
       ["夜十時に外のお風呂に入ります。", "At 10:00 at night I'll go into the outdoor bath."],

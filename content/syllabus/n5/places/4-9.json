@@ -94,7 +94,7 @@
     "lines": [
       ["kitsune", "もしもし、きつねです。今、どこにいますか。", "Hello, it's Kitsune. Where are you now?"],
       ["you", "郵便局の前にいます。", "Say you're in front of the post office.", ["今、郵便局の前にいます。"], ["郵便局の前にあります。", "学校の前にいます。"]],
-      ["kitsune", "そうですか。この村はどうでしたか。", "I see. How did you like this village?"],
+      ["kitsune", "そうですか。この村はどうでしたか。", "I see. How was this village?"],
       ["you", "大好きです。", "Say you love it.", ["この村が大好きです。", "村が大好きです。"], ["嫌いです。", "大きいです。"]],
       ["kitsune", "ありがとうございます。明日の夕方、隣の町に行きます。一緒に行きませんか。", "Thank you. Tomorrow evening I'm going to the next town. Would you like to come with me?"],
       ["you", "はい、一緒に行きましょう。", "Say yes, let's go together.", ["はい、行きましょう。", "ええ、一緒に行きましょう。"], ["いいえ、行きません。", "はい、一緒に行きました。"]],

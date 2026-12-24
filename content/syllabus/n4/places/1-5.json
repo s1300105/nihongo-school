@@ -89,8 +89,8 @@
     {"title": "Miso pickles", "lines": [
       ["おじいさんは野菜を味噌に漬けます。", "The old man pickles vegetables in miso."],
       ["漬けた野菜をもらいました。", "We got some of the pickled vegetables."],
-      ["漬けた野菜はとてもおいしかったです。", "The pickled vegetables were very tasty."],
-      ["私は[まずい]野菜が大好きになりました。", "おいしい", "おいしいな", "I've come to love the tasty vegetables.", "Kappa wrote they were very tasty, so it is おいしい."]
+      ["漬けた野菜はとてもおいしかったです。", "The pickled vegetables were really delicious."],
+      ["私は[まずい]野菜が大好きになりました。", "おいしい", "おいしいな", "I've come to love the delicious vegetables.", "Kappa wrote they were really delicious, so it is おいしい."]
     ]}
   ]
 }

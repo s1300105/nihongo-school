@@ -5,8 +5,8 @@
     "いす": ["chair", "いすに座ってください。", "Please sit on the chair."],
     "机": ["desk", "机の上に本があります。", "There's a book on the desk."],
     "テーブル": ["table", "テーブルの上にお茶があります。", "There's green tea on the table."],
-    "開く": ["to open (by itself)", "ドアが開きます。", "The door opens."],
-    "閉まる": ["to close, to shut (by itself)", "ドアが閉まりました。", "The door closed."],
+    "開く": ["to open (a door or shop opens)", "ドアが開きます。", "The door opens."],
+    "閉まる": ["to close, to shut (a door or shop closes)", "ドアが閉まりました。", "The door closed."],
     "明るい": ["bright, light", "この部屋は明るいですね。", "This room is bright, isn't it?"],
     "暗い": ["dark", "外は暗いですね。", "It's dark outside, isn't it?"],
     "電気": ["electric light; electricity", "電気をつけてください。", "Please turn on the light."],
@@ -71,8 +71,8 @@
     ["Where is the light switch?", "Beside the door", "Beside the window", "Beside the bed"]
   ],
   "homework": [
-    ["窓[を]開きました。", "が", "に", "The window opened.", "開く means it opens by itself, so the window takes が: 窓が開きました. With を, it is 開ける: 窓を開けました."],
-    ["ドアを[閉まって]ください。", "閉めて", "閉まりて", "Please close the door.", "You close the door yourself, so it is 閉める: 閉めてください. 閉まる is for a door that closes by itself."],
+    ["窓[を]開きました。", "が", "に", "The window opened.", "開く tells what the window does, so the window takes が: 窓が開きました. With を, it is 開ける: 窓を開けました."],
+    ["ドアを[閉まって]ください。", "閉めて", "閉まりて", "Please close the door.", "You close the door yourself, so it is 閉める: 閉めてください. 閉まる tells what the door does: ドアが閉まります."],
     ["[明るいな]部屋が好きです。", "明るい", "明るく", "I like bright rooms.", "明るい is an い-adjective: it goes straight before a noun, with no な: 明るい部屋."],
     ["いす[を]座ってください。", "に", "で", "Please sit on the chair.", "座る takes に for what you sit on: いすに座ってください."]
   ],

@@ -81,14 +81,14 @@
   ],
   "essay": [
     {"title": "The castle town", "lines": [
-      ["今日、城のある町に来ました。", "Today we came to a castle town."],
+      ["今日、城のある町に来ました。", "Today we came to a town with a castle."],
       ["今夜はお祭りです。会場は城の前です。", "Tonight is the festival. The venue is in front of the castle."],
       ["この町は[西洋]が盛んです。", "踊り", "踊りな", "Dancing is popular in this town.", "Oni said this town is big on dancing: 踊り; 西洋 is the West."]
     ]},
     {"title": "Oni's drum", "lines": [
       ["鬼さんはお祭りで太鼓を打ちます。", "Oni plays the drum at the festival."],
       ["でも、鬼さんは少し心配です。", "But Oni is a little worried."],
-      ["鬼さんは「練習を[手伝うほしい]」と言いました。", "手伝ってほしい", "手伝いほしい", "Oni said they wanted us to help with practice.", "Use the て-form before ほしい: 手伝ってほしい."]
+      ["鬼さんは「練習を[手伝うほしい]」と言いました。", "手伝ってほしい", "手伝いほしい", "Oni said, “I want you to help with practice.”", "Use the て-form before ほしい: 手伝ってほしい."]
     ]}
   ]
 }

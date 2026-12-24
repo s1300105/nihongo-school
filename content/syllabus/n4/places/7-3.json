@@ -100,7 +100,7 @@
       ["you", "旅館の入口にいます。", "Say you're at the entrance of the inn.", ["今、旅館の入口にいます。", "入口にいます。", "旅館の入口です。"], ["旅館の入口にあります。", "旅館の部屋にいます。"]],
       ["nekomata", "さっきは、待たせてすみません。", "I'm sorry I kept you waiting earlier."],
       ["you", "いいえ、大丈夫です。", "Say it's all right.", ["大丈夫です。", "いいえ、かまいません。", "はい、大丈夫です。"], ["まだ待っています。", "いいえ、だめです。"]],
-      ["nekomata", "今夜は、二階の小さい部屋でよろしいですか。", "Is the small room upstairs all right for tonight?"],
+      ["nekomata", "今夜は、二階の小さい部屋でよろしいですか。", "Is the small room on the second floor all right for tonight?"],
       ["you", "はい。小さい部屋でもかまいません。", "Say even a small room is fine.", ["小さい部屋でもいいです。", "はい、かまいません。", "はい、大丈夫です。", "はい、いいです。"], ["いいえ。小さい部屋でもかまいません。", "はい。小さい部屋でもかまいます。"]],
       ["nekomata", "ありがとうございます。では、しつれいします。", "Thank you. Goodbye, then."]
     ]

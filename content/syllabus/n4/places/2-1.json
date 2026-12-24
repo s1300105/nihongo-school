@@ -10,7 +10,7 @@
   },
   "grammar": {
     "G113": {
-      "explain": "見える: (something) can be seen, is in view. 聞こえる: (something) can be heard. The thing seen or heard takes が: 海が見えます, 音が聞こえます. They are about what reaches your eyes and ears by itself; 見る and 聞く are what you do on purpose.",
+      "explain": "見える: (something) can be seen, is in view. 聞こえる: (something) can be heard. The thing seen or heard takes が: 海が見えます, 音が聞こえます. They are for what you see or hear without trying; 見る and 聞く are what you do on purpose.",
       "examples": [["茶屋から海が見えます。", "You can see the sea from the teahouse."], ["鳥の声が聞こえます。", "I can hear birds singing."]],
       "lesson": 1
     }
@@ -82,8 +82,8 @@
     ]},
     {"title": "Morning sounds", "lines": [
       ["朝、海岸に行きました。", "In the morning I went to the coast."],
-      ["鳥の声が聞こえました。", "I could hear birds."],
-      ["人の声は聞こえませんでした。", "I couldn't hear any people."],
+      ["鳥の声が聞こえました。", "I could hear the voices of birds."],
+      ["人の声は聞こえませんでした。", "I couldn't hear people's voices."],
       ["海岸はとても[にぎやか]でした。", "静か", "静かな", "The coast was very quiet.", "Kappa heard no people, only birds, so the coast was quiet: 静か."]
     ]}
   ]

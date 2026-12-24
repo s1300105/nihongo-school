@@ -23,7 +23,7 @@
   "sentences": [
     ["男の先生と女の先生がいます。", "There's a male teacher and a female teacher.", ["女の先生と男の先生がいます。"]],
     ["あの船の人は男ですか、女ですか。", "Is the person on the boat over there a man or a woman?", ["あの船の人は女ですか、男ですか。"]],
-    ["男の店員は若いです。", "The male shop assistant is young."],
+    ["男の店員は若いです。", "The male shop clerk is young."],
     ["女の船の人もいます。", "Women work on the boat too."],
     ["女の留学生がふたり、話しています。", "Two female exchange students are talking."],
     ["女の医者は誰ですか。", "Who is the female doctor?"],
@@ -66,8 +66,8 @@
     ["このセーターはかわいいですね。", "This sweater is cute, isn't it?"],
     ["あの女の先生は外国人です。", "That female teacher over there is a foreigner."],
     ["お父さんは背が高いです。", "Dad is tall."],
-    ["姉の結婚は秋です。", "My older sister is getting married in autumn."],
-    ["弟は十歳の子供です。", "My little brother is a 10-year-old child."],
+    ["姉の結婚は秋です。", "My older sister's wedding is in autumn."],
+    ["弟は十歳の子供です。", "My younger brother is a 10-year-old child."],
     ["兄弟は大勢います。", "I have lots of brothers and sisters."]
   ],
   "dialogue": [

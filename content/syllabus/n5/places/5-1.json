@@ -1,7 +1,7 @@
 {
   "words": {
     "天気": ["weather", "今日、天気はどうですか。", "How's the weather today?"],
-    "晴れ": ["clear weather, sunny weather", "夜も晴れですね。", "It's clear in the evening too, isn't it?"],
+    "晴れ": ["clear weather, sunny weather", "夜も晴れですね。", "It's clear at night too, isn't it?"],
     "曇り": ["cloudy weather", "明日は曇りですか。", "Will it be cloudy tomorrow?"],
     "雨": ["rain", "昨日は雨でした。", "Yesterday was rainy."],
     "雪": ["snow", "雪は好きですか。", "Do you like snow?"],
@@ -25,7 +25,7 @@
     ["明日の天気はどうですか。", "What will the weather be like tomorrow?"],
     ["昨日の天気は雨でした。", "Yesterday the weather was rainy."],
     ["村の天気はどうですか。", "How's the weather in the village?"],
-    ["夜も晴れですね。", "It's clear in the evening too, isn't it?"],
+    ["夜も晴れですね。", "It's clear at night too, isn't it?"],
     ["明日も晴れですか。", "Will it be clear tomorrow too?"],
     ["はい、明日も晴れです。", "Yes, it will be clear tomorrow too."],
     ["明日は曇りですか。", "Will it be cloudy tomorrow?"],
@@ -65,16 +65,16 @@
     ["このお菓子は甘くないです。", "These sweets aren't sweet."],
     ["昼は晴れでした。", "It was sunny during the day."],
     ["明日の朝は曇りですか。", "Will it be cloudy tomorrow morning?"],
-    ["私の国は暑いです。", "It's hot in my country."],
+    ["私の国は暑いです。", "My country is hot."],
     ["村の朝は寒いですか。", "Is it cold in the village in the morning?"],
     ["午後はくもりますか。", "Will it cloud over in the afternoon?"],
     ["午後からはれますか。", "Will it clear up in the afternoon?"],
     ["海の近くは涼しいですよ。", "It's cool by the sea.", ["海の近くは涼しいです。"]],
-    ["涼しいですね。お茶はいかがですか。", "It's cool, isn't it? How about some tea?"]
+    ["涼しいですね。お茶はいかがですか。", "It's cool, isn't it? Would you like some green tea?"]
   ],
   "dialogue": [
     ["chochin", "こんばんは！ようこそ！", "Good evening! Welcome!"],
-    ["kappa", "こんばんは。今日の夜は涼しいですね。", "Good evening. It's cool this evening, isn't it?"],
+    ["kappa", "こんばんは。今日の夜は涼しいですね。", "Good evening. It's cool tonight, isn't it?"],
     ["chochin", "はい。昨日は雨でした。風も吹きました。", "Yes. Yesterday it rained. The wind blew too."],
     ["you", "提灯さんは雨が好きですか。", "Do you like rain, Chochin?"],
     ["chochin", "いいえ、雨も風も嫌いです！明日の天気はどうですか。", "No, I don't like rain or wind! What will the weather be like tomorrow?"],

@@ -45,7 +45,7 @@
     ["たばこを吸ってもいいですか。", "May I smoke?"],
     ["いいえ、温泉の中で吸ってはいけません。", "No, you must not smoke inside the hot spring."],
     ["たぬきさんは入口に紙を貼りました。", "Tanuki put up a sheet of paper at the entrance.", ["たぬきさんは紙を入口に貼りました。"]],
-    ["ここに紙を貼ってはいけません。", "You must not stick paper here.", ["紙をここに貼ってはいけません。"]],
+    ["ここに紙を貼ってはいけません。", "You must not put paper up here.", ["紙をここに貼ってはいけません。"]],
     ["部屋に写真を貼ってもいいですか。", "May I put up photos in the room?", ["写真を部屋に貼ってもいいですか。"]],
     ["お風呂で泳いではいけません。", "You must not swim in the bath."],
     ["お風呂の中で写真を撮ってはいけません。", "You must not take photos in the bath.", ["写真をお風呂の中で撮ってはいけません。"]],

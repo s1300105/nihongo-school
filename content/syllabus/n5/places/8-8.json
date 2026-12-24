@@ -29,7 +29,7 @@
     ["本当ですか。", "Really?"],
     ["本当？ 寒くない。", "Really? I'm not cold."],
     ["それは本当の話です。", "That's a true story."],
-    ["てんぐさんは空を飛ぶ。本当だ。", "Tengu flies. It's true."],
+    ["てんぐさんは空を飛ぶ。本当だ。", "Tengu flies through the sky. It's true."],
     ["それでは、おやすみなさい。", "Well then, good night."],
     ["それでは、テストの話をする。", "Now then, I'll tell you about the test."],
     ["さあ、晩ご飯を食べましょう。", "Come on, let's eat dinner."],
@@ -57,7 +57,7 @@
     ["大丈夫じゃない。まだ言葉を覚えていないんだ。", "I'm not OK. I still haven't learned the words.", ["大丈夫じゃない。言葉をまだ覚えていないんだ。"]],
     ["かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"],
     ["じゃ、明日は忘れないでください。", "Well then, please don't forget tomorrow."],
-    ["雨の日は嫌ですね。じゃ、家にいましょう。", "Rainy days are horrible. Well then, let's stay home."],
+    ["雨の日は嫌ですね。じゃ、家にいましょう。", "Rainy days are unpleasant, aren't they? Well then, let's stay home."],
     ["多分、明日は雨です。じゃ、傘を持ちましょう。", "It'll probably rain tomorrow. Well then, let's take umbrellas.", ["明日は多分雨です。じゃ、傘を持ちましょう。"]]
   ],
   "dialogue": [

@@ -12,7 +12,7 @@
   "grammar": {
     "G151": {
       "explain": "Adjective stem + がる: how someone else seems to feel or want, from what you see. ほしい → ほしがる, 〜たい → 〜たがる, 恥ずかしい → 恥ずかしがる. Use it for other people, not for yourself: かっぱさんは踊りたがっています “Kappa seems to want to dance”.",
-      "examples": [["かっぱさんは踊りたがっています。", "Kappa is eager to dance."], ["子どもがおもちゃをほしがっています。", "The child wants the toy."]]
+      "examples": [["かっぱさんは踊りたがっています。", "Kappa wants to dance."], ["子どもがおもちゃをほしがっています。", "The child wants the toy."]]
     }
   },
   "sentences": [
@@ -37,11 +37,11 @@
     ["鬼さんはピアノも弾けます。", "Oni can play the piano too."],
     ["夏のコンサートに行きました。", "I went to a summer concert."],
     ["お祭りの後で、コンサートがあります。", "There's a concert after the festival.", ["コンサートがお祭りの後であります。"]],
-    ["かっぱさんは踊りたがっています。", "Kappa is eager to dance."],
+    ["かっぱさんは踊りたがっています。", "Kappa wants to dance."],
     ["子どもがおもちゃをほしがっています。", "The child wants the toy."],
     ["鬼さんは恥ずかしがりました。", "Oni acted shy."],
     ["子どもたちは遊びたがっています。", "The children want to play."],
-    ["弟はオートバイに乗りたがっています。", "My younger brother wants to ride a motorcycle."],
+    ["弟はオートバイに乗りたがっています。", "My younger brother wants to ride a motorbike."],
     ["人魚さんはコンサートに行きたがっていました。", "Ningyo wanted to go to the concert."],
     ["みんな鬼さんの太鼓を聞きたがっています。", "Everyone wants to hear Oni's drumming."],
     ["人魚さんはピアノを聞きたがっています。", "Ningyo wants to hear the piano."],
@@ -50,17 +50,17 @@
     ["お祭りが楽しみです。", "I'm looking forward to the festival."],
     ["悲しい話を聞きました。", "I heard a sad story."],
     ["子どもの教育に興味があります。", "I'm interested in children's education."],
-    ["姉はピアノが上手です。", "My sister is good at the piano."],
-    ["学校の講堂でコンサートがあります。", "There's a concert in the school auditorium.", ["コンサートが学校の講堂であります。"]],
+    ["姉はピアノが上手です。", "My older sister is good at the piano."],
+    ["学校の講堂でコンサートがあります。", "There's a concert in the school hall.", ["コンサートが学校の講堂であります。"]],
     ["私の趣味は写真です。", "My hobby is photography."],
-    ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during play time.", ["先生は子どもを遊びの時間に叱りません。"]],
-    ["悲しい歌を聞いて、泣きました。", "I cried listening to a sad song."],
+    ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during playtime.", ["先生は子どもを遊びの時間に叱りません。"]],
+    ["悲しい歌を聞いて、泣きました。", "I heard a sad song and cried."],
     ["競争は楽しみです。", "I'm looking forward to the contest."],
-    ["遊びの時間に、絵に色を塗りました。", "During play time, I colored in a picture.", ["遊びの時間に、色を絵に塗りました。"]]
+    ["遊びの時間に、絵に色を塗りました。", "During playtime, I colored in a picture.", ["遊びの時間に、色を絵に塗りました。"]]
   ],
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],
-    ["oni", "かっぱさんは踊りたがっているね。一緒に踊ろうか。", "Kappa's itching to dance. Shall we dance together?"],
+    ["oni", "かっぱさんは踊りたがっているね。一緒に踊ろうか。", "Kappa wants to dance. Shall we dance together?"],
     ["you", "鬼さんの趣味は太鼓ですか。", "Is your hobby playing the drum, Oni?"],
     ["oni", "うん。でも、ピアノにも興味があるんだ。", "Yeah. But I'm also interested in the piano."],
     ["you", "明日の試合が楽しみですね。", "I'm looking forward to tomorrow's contest."],
@@ -72,7 +72,7 @@
     ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "To win a toy", "To meet Kitsune"]
   ],
   "homework": [
-    ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa is eager to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],
+    ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa wants to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],
     ["子どもがおもちゃを[ほしいがって]います。", "ほしがって", "ほしくがって", "The child wants the toy.", "Drop the い of ほしい: ほしがっています."],
     ["日本の文化[を]興味があります。", "に", "が", "I'm interested in Japanese culture.", "What you're interested in takes に: 〜に興味があります."],
     ["夏祭りが[楽しむ]です。", "楽しみ", "楽しみな", "I'm looking forward to the summer festival.", "Something you look forward to is 楽しみです."]

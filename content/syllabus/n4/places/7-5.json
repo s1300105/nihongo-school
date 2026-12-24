@@ -23,7 +23,7 @@
     ["火が強いので、ゆっくり焼いてください。", "The fire is strong, so grill it slowly."],
     ["肉を焼いて、客に出します。", "I grill the meat and serve it to the guests."],
     ["魚がよく焼けました。", "The fish is nicely grilled.", ["よく魚が焼けました。"]],
-    ["パンがおいしそうに焼けました。", "The bread has baked to look delicious."],
+    ["パンがおいしそうに焼けました。", "The bread came out looking delicious."],
     ["肉が焼けるまで、待ってください。", "Please wait until the meat is cooked."],
     ["食事の時間です。", "It's time to eat."],
     ["客の食事を作ります。", "I make the guests' meals."],
@@ -64,7 +64,7 @@
     ["kappa", "いいよ！魚を焼くね。", "Sure! I'll grill the fish."],
     ["you", "かっぱさん、その魚、黒くなっていますよ。", "Kappa, that fish is turning black."],
     ["kappa", "焼きすぎてしまった……。ごめんなさい。", "I went and grilled it too long… Sorry."],
-    ["nekomata", "大丈夫。黒いところを取れば、食べられるよ。", "It's fine. If you take off the black part, it's still good to eat."],
+    ["nekomata", "大丈夫。黒いところを取れば、食べられるよ。", "It's fine. If you take off the black part, you can still eat it."],
     ["you", "ほかの魚は、よく焼けましたね。今夜はごちそうですね。", "The other fish came out nicely. Tonight's a feast."]
   ],
   "questions": [

@@ -51,7 +51,7 @@
   "dialogue": [
     ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a contest. The one who catches the most gets a toy."],
     ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
-    ["shop", "手で触ってはだめですよ。この道具を使ってください。", "No touching with your hands, please. Use this tool."],
+    ["shop", "手で触ってはだめですよ。この道具を使ってください。", "You mustn't touch them with your hands. Please use this tool."],
     ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],
     ["you", "ゆっくり捕まえましょう。", "Let's catch them slowly."],
     ["kappa", "たくさん捕まえた！", "I caught a lot!"],

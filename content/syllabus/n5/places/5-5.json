@@ -57,7 +57,7 @@
     ["かっぱさんはとても元気です。", "Kappa is very energetic."],
     ["あまり高くないです。", "It's not very expensive."],
     ["このカレーはあまり辛くないです。", "This curry isn't very spicy."],
-    ["今日の夜はあまり暑くないです。", "It's not very hot this evening."],
+    ["今日の夜はあまり暑くないです。", "It's not very hot tonight."],
     ["祭りはあまり賑やかじゃないです。", "The festival isn't very lively."],
     ["厚い本ですね。", "What a thick book."],
     ["この紙は厚いです。", "This paper is thick."],
@@ -75,7 +75,7 @@
     ["厚い辞書を買いました。", "I bought a thick dictionary."],
     ["薄い本を買いました。", "I bought a thin book."],
     ["この古い時計は大切です。", "This old clock is precious to me."],
-    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. Many of them are old."]
+    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. There are many old shops too."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks."],

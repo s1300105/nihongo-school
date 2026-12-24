@@ -55,7 +55,7 @@
     ["冷蔵庫の水を飲んでもいいですか。", "May I drink the water in the fridge?"],
     ["ストーブは本棚の横にあります。", "The heater is beside the bookshelf."],
     ["門は午後十一時に閉まります。", "The gate closes at 11:00 p.m."],
-    ["電気がつきません。困りました。", "The light won't come on. I'm in a fix."]
+    ["電気がつきません。困りました。", "The light won't come on. I'm in trouble."]
   ],
   "dialogue": [
     ["tanuki", "ここがお部屋です。", "This is your room."],

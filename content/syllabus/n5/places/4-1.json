@@ -27,7 +27,7 @@
     ["朝ご飯はご飯と魚です。", "Breakfast is rice and fish.", ["朝ご飯は魚とご飯です。"]],
     ["朝ご飯を食べましたか。", "Did you eat breakfast?"],
     ["かっぱさんは朝ご飯を食べませんでした。", "Kappa didn't eat breakfast."],
-    ["朝ご飯にパンとバターを食べます。", "I have bread and butter for breakfast.", ["朝ご飯にバターとパンを食べます。", "パンとバターを朝ご飯に食べます。", "バターとパンを朝ご飯に食べます。"]],
+    ["朝ご飯にパンとバターを食べます。", "I eat bread and butter for breakfast.", ["朝ご飯にバターとパンを食べます。", "パンとバターを朝ご飯に食べます。", "バターとパンを朝ご飯に食べます。"]],
     ["明日の朝ご飯は何ですか。", "What's for breakfast tomorrow?"],
     ["毎朝、お茶を飲みますか。", "Do you drink green tea every morning?", ["お茶を毎朝飲みますか。"]],
     ["毎朝、駅まで歩きます。", "I walk to the station every morning.", ["駅まで毎朝歩きます。"]],

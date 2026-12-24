@@ -1,6 +1,6 @@
 {
   "words": {
-    "夢": ["dream", "ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
+    "夢": ["dream", "ゆうべ、楽しい夢を見ました。", "Last night I had a fun dream."],
     "眠る": ["to sleep; to fall asleep", "獏さんは、夜、眠れません。", "Baku can't sleep at night."],
     "寝坊": ["oversleeping", "今朝は寝坊しました。", "I overslept this morning."],
     "おかしい": ["strange; funny; not right", "おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
+    ["ゆうべ、楽しい夢を見ました。", "Last night I had a fun dream."],
     ["獏さんは、人の夢を食べます。", "Baku eats people's dreams."],
     ["火事の夢を見ました。", "I had a dream about a fire."],
     ["夢の中で、汽車に乗りました。", "In my dream, I rode a steam train.", ["汽車に夢の中で乗りました。"]],
@@ -26,7 +26,7 @@
     ["お嬢さんは、よく眠っていますね。", "Your daughter is sleeping soundly, isn't she?"],
     ["疲れていたので、すぐに眠りました。", "I was tired, so I fell asleep right away."],
     ["今朝は寝坊しました。", "I overslept this morning."],
-    ["寝坊して、バスに遅れました。", "I overslept and missed the bus."],
+    ["寝坊して、バスに遅れました。", "I overslept and was late for the bus."],
     ["かっぱさんは、よく寝坊します。", "Kappa often oversleeps."],
     ["おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
     ["その話はおかしいですね。", "That story is funny."],
@@ -44,7 +44,7 @@
     ["獏さんが眠れるように、静かにしましょう。", "Let's be quiet so Baku can sleep."],
     ["寝坊しないように、早く寝たらどうですか。", "Why don't you go to bed early so you don't oversleep?"],
     ["夢の話をしたらどうですか。", "Why don't you talk about your dreams?"],
-    ["夜おそくまで起きているのは、おかしいです。", "Staying up so late isn't right."],
+    ["夜おそくまで起きているのは、おかしいです。", "It's strange to stay up until late at night."],
     ["茶屋で、獏さんは夢の話をしました。", "At the teahouse, Baku talked about dreams.", ["獏さんは茶屋で夢の話をしました。"]],
     ["獏さんは、茶屋のいすで眠っていました。", "Baku was sleeping on a chair at the teahouse."],
     ["今夜は、いい夢を見たいです。", "I want to have a nice dream tonight."],
@@ -80,7 +80,7 @@
     ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
   ],
   "translate": [
-    ["Last night I had a happy dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
+    ["Last night I had a fun dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
     ["I overslept this morning.", "今朝は[失敗]しました。", "寝坊", "寝坊な", "The teacher wrote “overslept”, so it is 寝坊しました; 失敗 is making a mistake."],
     ["My stomach feels a bit strange.", "おなかがちょっと[おいしい]です。", "おかしい", "おかしいな", "The teacher wrote “strange”, so it is おかしい; おいしい means delicious."],
     ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています; 起きています means “is awake”."]

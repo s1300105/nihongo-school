@@ -70,7 +70,7 @@
     ["荷物を置く部屋はどこですか。", "Where is the room for leaving luggage?"],
     ["玄関のドアはこちらです。", "The front door is this way."],
     ["どうぞ、このいすに座ってください。", "Here, please sit on this chair."],
-    ["家のドアが開きました。どうぞ。", "The front door's open. Go on in."],
+    ["家のドアが開きました。どうぞ。", "The door of the house has opened. Please, go in."],
     ["この家の階段は明るいです。", "The stairs in this house are bright."]
   ],
   "dialogue": [

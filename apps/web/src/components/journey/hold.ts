@@ -27,3 +27,11 @@ export function pageHeld() {
 export async function whenFree(held: () => boolean, gone: () => boolean) {
   while (gone() || held()) await new Promise((done) => gone() || setTimeout(done, 100));
 }
+
+let left = { region: "", at: -Infinity };
+/** The map of `region` was left, and what it drew with is kept for `KEEP_FOR` (./stay). */
+export const leaving = (region: string) => void (left = { region, at: performance.now() });
+/** How long the map's renderer is kept once its page is left (ms). */
+export const KEEP_FOR = 30_000;
+/** Whether a map (this `region`'s, or any) was left so lately that coming back to it is quick. */
+export const leftLately = (region = left.region) => typeof window !== "undefined" && region === left.region && performance.now() - left.at < KEEP_FOR;

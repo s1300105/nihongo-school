@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 224">
+<title>Kappa</title>
+<defs>
+<linearGradient id="skin" x2="0" y2="1"><stop stop-color="#d5da89"/><stop offset=".7" stop-color="#f0efac"/><stop offset="1" stop-color="#e4e69d"/></linearGradient>
+<linearGradient id="eye" x2="0" y2="1"><stop stop-color="#322320"/><stop offset="1" stop-color="#503528"/></linearGradient>
+<linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#8ec656"/><stop offset="1" stop-color="#65a744"/></linearGradient>
+<g id="hair">
+<path fill="#4d8d36" d="M125 36C68 34 21 57 10 106c-6 26 43-1 56-23-10 49 47 22 63-4Z"/>
+<path fill="#6aaa43" d="M102 43C52 43 7 91 10 109c3 9 55-16 69-49Z"/>
+<path fill="url(#leaf)" d="M114 40c-36 3-72 43-58 64 14 18 64-13 65-46Z"/>
+<path fill="#75aa35" d="M140 32C92 23 56 40 38 63c-10 14 48 2 61-11-8 42 33 9 41 5Z"/>
+<path fill="#a4d956" d="M140 29C99 23 63 31 39 59c-9 12 42 0 62-14-12 35 14 23 39 7Z"/>
+</g>
+<g id="side">
+<ellipse cx="88" cy="128" rx="18" ry="6.2" fill="#57382b" transform="rotate(-9 88 128)"/>
+<ellipse cx="94" cy="160" rx="15.7" ry="20.4" fill="url(#eye)"/>
+<ellipse cx="98.6" cy="151.5" rx="5.7" ry="6.4" fill="#fff" transform="rotate(-23 98.6 151.5)"/>
+<circle cx="103" cy="161" r="2" fill="#fff9ed"/>
+<ellipse cx="57" cy="177" rx="16" ry="9.7" transform="rotate(32 57 177)" fill="#ff8d78"/>
+</g></defs>
+<path fill="#ced385" d="M19 151C19 104 53 63 140 63S261 104 261 151c0 44-45 69-121 69S19 195 19 151Z"/>
+<path fill="url(#skin)" d="M19 148Q19 93 65 90h150q46 3 46 58c0 43-48 65-121 65S19 191 19 148Z"/>
+<path fill="#3d742e" d="M18 120Q35 37 140 32q105 5 122 88c-29-9-49-3-122-5s-89-3-122 5Z"/>
+<path fill="#528d37" d="M140 45c-46 16-41 51 0 68 41-17 46-52 0-68"/>
+<path fill="url(#leaf)" d="M140 41c-44 17-39 52 0 65 39-13 44-48 0-65"/>
+<use xlink:href="#hair"/><use xlink:href="#hair" transform="translate(280 0) scale(-1 1)"/>
+<path fill="#558f39" d="M140 57C90 71 108 105 140 113C172 105 190 71 140 57"/><path fill="url(#leaf)" d="M140 53C91 72 111 100 140 107C169 100 189 72 140 53"/><path fill="#a4d956" d="M109 37Q90 83 140 58Q190 83 171 37Z"/>
+<rect x="76" y="5" width="128" height="29" rx="14" fill="#d1ceae"/>
+<rect x="76" y="5" width="128" height="21" rx="11" fill="#f6f2df"/>
+<rect x="90" y="9" width="98" height="5" rx="3" fill="#fff"/>
+<use xlink:href="#side"/><use xlink:href="#side" transform="translate(280 0) scale(-1 1)"/>
+<ellipse cx="140" cy="197" rx="24" ry="8" fill="#ffca28"/>
+<path fill="#963c29" d="M116 177h48c0 28-48 28-48 0"/>
+<path fill="#ff8978" d="M124 193q16-11 32 0-16 10-32 0"/>
+<path fill="#ffc615" d="M106 175c1-9 17-15 34-15s33 6 34 15c3 16-71 16-68 0"/>
+<path fill="#ffdd39" d="M107 173c1-8 19-14 33-14s32 6 33 14c0 10-66 10-66 0"/>
+<ellipse cx="126" cy="168" rx="8" ry="3.4" fill="#fff19d" transform="rotate(-17 126 168)"/>
+</svg>

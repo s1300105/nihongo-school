@@ -8,7 +8,7 @@
     "先月": ["last month", "お兄さんの誕生日は先月でした。", "The older brother's birthday was last month."],
     "年": ["age; year", "年はいくつですか。", "How old are you?"],
     "一日": ["one day; all day", "昨日は一日、雨でした。", "Yesterday it rained all day."],
-    "二十歳": ["twenty years old", "お兄さんは二十歳です。", "The older brother is twenty."],
+    "二十歳": ["20 years old", "お兄さんは二十歳です。", "The older brother is 20."],
     "一月": ["one month (read ひとつき)", "傘を一つ作ります。一月かかります。", "I'm making an umbrella. It takes a month."],
     "カレンダー": ["calendar", "カレンダーを見てください。", "Please look at the calendar."]
   },
@@ -33,7 +33,7 @@
     ["来月、村に帰ります。", "I'll go back to the village next month.", ["村に来月帰ります。"]],
     ["かっぱさんの誕生日は来月ですね。", "Kappa's birthday is next month, isn't it?"],
     ["来月の七日はパーティーです。", "There's a party on the 7th of next month."],
-    ["かっぱさんは来月、十一歳です。", "Kappa will be eleven next month.", ["来月、かっぱさんは十一歳です。"]],
+    ["かっぱさんは来月、十一歳です。", "Kappa will be 11 next month.", ["来月、かっぱさんは十一歳です。"]],
     ["友達は先月、日本に来ました。", "My friend came to Japan last month.", ["友達は日本に先月来ました。", "先月、友達は日本に来ました。"]],
     ["先月は雨が少なかったです。", "There wasn't much rain last month."],
     ["おじいさんの年は知りません。", "I don't know Grandpa's age."],
@@ -42,7 +42,7 @@
     ["一日、ここで船を待ちました。", "I waited here all day for the boat.", ["一日、船をここで待ちました。", "ここで一日、船を待ちました。", "ここで船を一日待ちました。", "船を一日ここで待ちました。", "船をここで一日待ちました。"]],
     ["船の人は一日、船に乗っています。", "The boatman is on the boat all day.", ["船の人は船に一日乗っています。"]],
     ["日曜日は一日、休みました。", "I rested all day on Sunday."],
-    ["私の兄も二十歳です。", "My older brother is twenty too."],
+    ["私の兄も二十歳です。", "My older brother is 20 too."],
     ["お兄さんは先月、二十歳の誕生日でした。", "Last month was the older brother's twentieth birthday.", ["先月、お兄さんは二十歳の誕生日でした。"]],
     ["男の子は一日、雨の中で遊びました。", "The boy played in the rain all day.", ["男の子は雨の中で一日遊びました。"]],
     ["お姉さんは傘を作っています。一月かかります。", "The older sister is making an umbrella. It takes a month."],
@@ -69,19 +69,19 @@
     ["you", "はい、楽しいパーティーでした。かっぱさんの誕生日はいつですか。", "Yes, it was a fun party. When is your birthday, Kappa?"],
     ["kappa", "来月の七日です。七月七日に生まれました。", "The 7th of next month. I was born on July 7th."],
     ["you", "そうですか。来月、何歳ですか。", "Really? How old will you be next month?"],
-    ["kappa", "十一歳です。船が来ましたよ。", "Eleven. Look, the boat's here!"],
+    ["kappa", "十一歳です。船が来ましたよ。", "11. Look, the boat's here!"],
     ["you", "十時ですね。乗りましょう。", "It's 10:00. Let's get on."]
   ],
   "questions": [
     ["When was the girl's birthday?", "Yesterday", "Today", "Next month"],
     ["When is Kappa's birthday?", "July 7th", "June 9th", "June 20th"],
-    ["How old will Kappa be next month?", "Eleven", "Ten", "Twenty"]
+    ["How old will Kappa be next month?", "11", "10", "20"]
   ],
   "homework": [
     ["かっぱさんは村で[生まれます]。", "生まれました", "生まれません", "Kappa was born in the village.", "Being born is in the past: 生まれました."],
     ["誕生日は[来月]でした。", "先月", "明日", "My birthday was last month.", "でした is the past, so the month is 先月 (last month); 来月 is next month."],
     ["おばあさんの誕生日は六月[にじゅうにち]です。", "二十日", "二十時", "Grandma's birthday is June 20th.", "The 20th is 二十日, read はつか, not にじゅうにち."],
-    ["お兄さんは[二十日]です。", "二十歳", "二十人", "The older brother is twenty.", "Age takes 歳: 二十歳 (はたち) is twenty years old; 二十日 is the 20th."]
+    ["お兄さんは[二十日]です。", "二十歳", "二十人", "The older brother is 20.", "Age takes 歳: 二十歳 (はたち) is 20 years old; 二十日 is the 20th."]
   ],
   "translate": [
     ["Kappa's birthday is next month.", "かっぱさんの誕生日は[先月]です。", "来月", "今月", "The teacher wrote “next month”, so it is 来月; 先月 is last month."],
@@ -99,7 +99,7 @@
       ["私の誕生日は七月七日です。", "My birthday is July 7th."],
       ["今月は六月ですから、誕生日は[先月]です。", "来月", "今月", "It's June now, so my birthday is next month.", "July comes after June, so it is 来月 (next month)."],
       ["私は村で生まれました。", "I was born in the village."],
-      ["来月、十一歳です。", "I'll be eleven next month."]
+      ["来月、十一歳です。", "I'll be 11 next month."]
     ]}
   ],
   "call": {

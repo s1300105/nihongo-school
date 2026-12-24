@@ -8,7 +8,7 @@
     "三つ": ["three (things)", "三つください。", "Three, please."],
     "四つ": ["four (things)", "りんごを四つおねがいします。", "Four apples, please."],
     "五つ": ["five (things)", "みかんを五つください。", "Five mandarin oranges, please."],
-    "〜個": ["(counter for small objects)", "りんごを十個ください。", "Ten apples, please."],
+    "〜個": ["(counter for small objects)", "りんごを十個ください。", "10 apples, please."],
     "全部": ["all; everything", "全部ください。", "All of them, please."]
   },
   "grammar": {

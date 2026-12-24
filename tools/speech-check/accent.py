@@ -87,9 +87,11 @@ def written():
                 if KANJI.search(r["written"]):
                     out.setdefault(r["reading"], []).append(r["written"])
     out |= {k: [v] for k, v in BY_HAND.items()}
-    return {k: list(dict.fromkeys(v)) for k, v in out.items()}
+    return {k: list(dict.fromkeys(v)) for k, v in out.items() if k not in LEFT}
 
 
+# Kana that is more often a small word than the one the kanji would say.
+LEFT = set("さん くん ちゃん いる ある する なる くる できる いい とき こと もの ところ ため ください ほど くらい まで など だけ いう みる おく そう よう ほう かた うち なか あと まえ くれる もらう あげる しまう いく という つもり はず わけ もう まだ また どう ここ そこ どこ これ それ どれ まち いけ".split())
 # Words the lessons write in kana, whose accent the voice gets from the kanji.
 BY_HAND = {"たぬき": "狸", "きつね": "狐", "かっぱ": "河童", "てんぐ": "天狗", "もも": "桃", "まめ": "豆", "ゆき": "雪", "みかん": "蜜柑", "きって": "切手", "とけい": "時計", "やま": "山", "いえ": "家", "うみ": "海", "ばんごう": "番号"}
 

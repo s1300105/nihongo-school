@@ -16,7 +16,7 @@
 ## 流れ
 
 1. 一覧を作る：`apps/web` で `pnpm exec tsx scripts/speech.ts --list …`
-2. 聞く：`run.json` を変えて push する。`list` は聞く一覧（`speech` の中の場所）、`only`・`paths` は絞り込み、`quick` は Whisper を使わない早い点検、`second` は `second.py` での点検（30 分ほど）。全部で 5 時間ほど。走っている間に `run.json` を push すると、前の実行は止まる
+2. 聞く：`run.json` を変えて push する。`list` は聞く一覧（`speech` の中の場所）、`only`・`paths` は絞り込み、`quick` は Whisper を使わない早い点検、`second` は `second.py` での点検（30 分ほど）。全部で 5 時間ほど
 3. 決める：成果物 `heard-N` を集めて `judge.py`
 4. 直す：`fix.py` → 候補を聞く → `choose.py`
 5. 置きかえる：`apps/web` で `scripts/speech-put.ts`。元の録音は `backup/<日付>/` に残り、`--undo` で戻せる。読ませ方は `scripts/speech-accents.json` に入り、次に `speech.ts` で作っても同じ録音になる

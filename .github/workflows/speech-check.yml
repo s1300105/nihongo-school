@@ -7,9 +7,6 @@ on:
     paths: [tools/speech-check/run.json]
 permissions:
   contents: read
-concurrency:
-  group: speech-check-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   prepare:
     runs-on: ubuntu-24.04

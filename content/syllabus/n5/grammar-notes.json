@@ -823,7 +823,7 @@
     ],
     "points": [
       "何 (what) and 誰 (who) go where the answer will go: 名前は何ですか → 名前はかっぱです.",
-      "何 is read なん before です and の and before counters (何ですか, 何語, 何歳), and なに mostly when a particle follows (何が, 何を — later).",
+      "何 is read なん before です and の and before counters (何ですか, 何歳), and なに in 何語 (なにご) and mostly when a particle follows (何が, 何を — later).",
       "Keep か at the end: it is still a question.",
       "誰の means \"whose\": 誰の名前ですか (Whose name is it?)."
     ],
@@ -841,7 +841,7 @@
       [
         "何語ですか。",
         "Which language is it?",
-        "なんご"
+        "なにご"
       ],
       [
         "誰の番号ですか。",

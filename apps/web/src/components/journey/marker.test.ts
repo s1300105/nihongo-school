@@ -74,14 +74,27 @@ describe("the markers of the squares behind the kappa's head (app-108)", () => {
         expect(markers.some(covers)).toBe(false);
         for (const [i, a] of markers.entries())
           for (const [j, b] of markers.entries())
-            if (i < j) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(Math.min(Math.hypot(row[i].x - row[j].x, row[i].y - row[j].y), 23.5) - 0.01);
+            if (i < j) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(Math.min(Math.hypot(row[i].x - row[j].x, row[i].y - row[j].y), 47) - 0.01);
       }
     }
   });
 
   it("two side by side behind the head do not end up as one", () => {
     const { markers } = clearHead([{ x: 295, y: 110, r: 18 }, { x: 315, y: 110, r: 18 }], at, 600);
-    expect(Math.abs(markers[0].x - markers[1].x)).toBeGreaterThanOrEqual(17.99);
+    expect(Math.abs(markers[0].x - markers[1].x)).toBeGreaterThanOrEqual(19.99);
+  });
+
+  it("keep the room they had (35 px stays 35), and none is put over one that was clear of it", () => {
+    for (const [dx, least] of [[35, 35], [55, 47]]) {
+      const { markers } = clearHead([{ x: 296, y: 110, r: 23.5 }, { x: 296 + dx, y: 110, r: 23.5 }], at, 600, 1);
+      expect(markers[1].x - markers[0].x).toBeGreaterThanOrEqual(least - 0.01);
+    }
+  });
+
+  it("keep to their side though one pushed along leaves the frame", () => {
+    const row: Mark[] = [0, 1, 2, 3].map((i) => ({ x: 302 + i * 30, y: 110, r: 18 }));
+    expect(clearHead(row, at, 420).side).toBe(-1);
+    expect(clearHead(row, at, 420, 1).side).toBe(1);
   });
 
   it("keep to their side as the kappa walks past, however far that is, until none is in the way", () => {

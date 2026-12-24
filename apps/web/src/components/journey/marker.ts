@@ -49,8 +49,8 @@ const FROM_HEAD = 2;
 /**
  * Moves the markers that would cover the kappa's head to one side of it, each no further than it takes: where the
  * squares of a set follow the road away from you, the next ones stand right behind the kappa. They keep their height,
- * and one in their way goes on ahead of them, so that no two overlap more than on the road (or than by half). They all
- * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room for them in the frame:
+ * and one in their way goes on ahead of them, so that no two overlap more than on the road. They all
+ * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room beside the head:
  * else they would jump over the head as the kappa walks.
  */
 export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
@@ -70,7 +70,7 @@ export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet
       if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
       for (const k of settled.sort((a, b) => side * (xs[a] - xs[b]))) {
         const o = markers[k];
-        const apart = across(Math.min(Math.hypot(o.x - m.x, o.y - m.y), (o.r + m.r) / 2), o.y - m.y);
+        const apart = across(Math.min(Math.hypot(o.x - m.x, o.y - m.y), o.r + m.r), o.y - m.y);
         if (Math.abs(xs[i] - xs[k]) < apart) xs[i] = xs[k] + side * apart;
         if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
       }
@@ -80,7 +80,9 @@ export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet
     return {
       side,
       markers: markers.map((m, i) => (xs[i] === m.x ? m : { ...m, x: xs[i] })),
-      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m)),
+      // (once on a side, only those that would cover the head have to fit: one pushed along far off may leave the frame
+      // sooner, rather than all of them jump to the other side)
+      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m) || (lastSide !== 0 && Math.abs(m.x - x) >= fromHead[i])),
       moved: markers.reduce((sum, m, i) => sum + Math.abs(xs[i] - m.x), 0),
     };
   };

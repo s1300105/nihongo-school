@@ -84,10 +84,10 @@
     ["この仕事は[簡単い]です。", "簡単", "簡単な", "This job is easy.", "簡単 is a な-adjective: 簡単です."]
   ],
   "translate": [
-    ["I like grapes.", "[みかん]が好きです。", "ぶどう", "ぶどうな", "The teacher wrote “grapes”, so it is ぶどう."],
-    ["It's hot in the daytime.", "[夜]は暑いです。", "昼間", "昼間な", "The teacher wrote “daytime”, so it is 昼間."],
+    ["I like grapes.", "[みかん]が好きです。", "ぶどう", "ぶどうな", "The teacher wrote “grapes”, so it is ぶどう; みかん is a mandarin orange."],
+    ["It's hot in the daytime.", "[夜]は暑いです。", "昼間", "昼間な", "The teacher wrote “daytime”, so it is 昼間; 夜 is night."],
     ["Life on the island is quiet.", "島の[運動]は静かです。", "生活", "生活な", "The teacher wrote “life”, so it is 生活; 運動 is exercise."],
-    ["I exercise every morning.", "毎朝、[生活]します。", "運動", "運動が", "The teacher wrote “exercise”, so it is 運動."]
+    ["I exercise every morning.", "毎朝、[生活]します。", "運動", "運動が", "The teacher wrote “exercise”, so it is 運動; 生活 is daily life."]
   ],
   "essay": [
     {"title": "Picking mandarin oranges", "lines": [

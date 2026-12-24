@@ -97,10 +97,10 @@
     ["獏さんは、夢[以上]、何も食べません。", "以外", "以下", "Baku eats nothing except dreams.", "“Except” is 以外; 以上 means “or more”."]
   ],
   "translate": [
-    ["We walked for at least three hours.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “at least three hours”, so it is 以上."],
-    ["There's a lake beyond the mountain.", "山の向こうに、[海]があります。", "湖", "湖な", "The teacher wrote “lake”, so it is 湖."],
-    ["I don't eat things like that.", "[こう]物は食べません。", "そんな", "そう", "Before a noun, “like that” is そんな."],
-    ["This town is famous for producing tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産."]
+    ["We walked for at least three hours.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “at least three hours”, so it is 以上; 以外 means except."],
+    ["There's a lake beyond the mountain.", "山の向こうに、[海]があります。", "湖", "湖な", "The teacher wrote “lake”, so it is 湖; 海 is the sea."],
+    ["I don't eat things like that.", "[こう]物は食べません。", "そんな", "そう", "Before a noun, “like that” is そんな; こう (like this) goes with a verb."],
+    ["This town is famous for producing tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産; 経済 is the economy."]
   ],
   "essay": [
     {"title": "The stone sign", "lines": [

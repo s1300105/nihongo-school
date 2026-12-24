@@ -77,10 +77,10 @@
     ["猫又さんは[丁寧な]謝りました。", "丁寧に", "丁寧く", "Nekomata apologized politely.", "To say how someone does something, a な-adjective takes に: 丁寧に."]
   ],
   "translate": [
-    ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便."],
-    ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑."],
-    ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is 仕方がありません."],
-    ["That guest over there is a government worker.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “government worker”, so it is 公務員."]
+    ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便; 複雑 means complicated."],
+    ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑; 不便 means inconvenient."],
+    ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is the set phrase 仕方がありません; 丁寧 means polite."],
+    ["That guest over there is a government worker.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “government worker”, so it is 公務員; 警察 is the police."]
   ],
   "essay": [
     {"title": "No room", "lines": [
@@ -89,7 +89,7 @@
       ["猫又さんは、丁寧に謝りました。", "Nekomata apologized politely."]
     ]},
     {"title": "Our room", "lines": [
-      ["予約の紙が[不便]で、猫又さんは間違えました。", "複雑", "複雑い", "The booking sheet was complicated, and Nekomata made a mistake.", "A sheet that is hard to understand is 複雑."],
+      ["予約の紙が[不便]で、猫又さんは間違えました。", "複雑", "複雑い", "The booking sheet was complicated, and Nekomata made a mistake.", "A sheet that is hard to understand is 複雑; 不便 is inconvenient."],
       ["私たちは、部屋を客にあげました。", "We gave our room to the guest."],
       ["今夜は、外で寝ます。", "Tonight, we'll sleep outside."]
     ]}

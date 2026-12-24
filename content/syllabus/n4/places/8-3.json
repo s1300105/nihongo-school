@@ -71,10 +71,10 @@
     ["試験[に]受けました。", "を", "が", "I took an exam.", "The exam you take takes を: 試験を受けます."]
   ],
   "translate": [
-    ["It's a good opportunity.", "いい[経験]ですね。", "機会", "機会な", "The teacher wrote “opportunity”, so it is 機会."],
-    ["It's past 6:00.", "六時を[受けました]。", "過ぎました", "過ぎるました", "The teacher wrote “past”, so it is 過ぎました."],
-    ["Every year, they hold a festival here.", "毎年、ここでお祭りを[受けます]。", "行います", "行うます", "The teacher wrote “hold”, so it is 行います."],
-    ["The trip was a good experience.", "旅行は、いい[機会]になりました。", "経験", "経験な", "The teacher wrote “experience”, so it is 経験."]
+    ["It's a good opportunity.", "いい[経験]ですね。", "機会", "機会な", "The teacher wrote “opportunity”, so it is 機会; 経験 is an experience."],
+    ["It's past 6:00.", "六時を[受けました]。", "過ぎました", "過ぎるました", "The teacher wrote “past”, so it is 過ぎました; 受けました means took, like a test."],
+    ["Every year, they hold a festival here.", "毎年、ここでお祭りを[受けます]。", "行います", "行うます", "The teacher wrote “hold”, so it is 行います; 受けます means take, like a test."],
+    ["The trip was a good experience.", "旅行は、いい[機会]になりました。", "経験", "経験な", "The teacher wrote “experience”, so it is 経験; 機会 is a chance to do something."]
   ],
   "essay": [
     {"title": "The tall grass", "lines": [

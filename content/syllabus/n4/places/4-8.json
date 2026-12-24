@@ -79,9 +79,9 @@
   ],
   "translate": [
     ["The lighthouse walls are white.", "灯台の[ガラス]は白いです。", "壁", "壁な", "The teacher wrote “walls”, so it is 壁; ガラス is glass."],
-    ["I closed the curtains.", "[壁]を閉めました。", "カーテン", "カーテンな", "The teacher wrote “curtains”, so it is カーテン."],
+    ["I closed the curtains.", "[壁]を閉めました。", "カーテン", "カーテンな", "The teacher wrote “curtains”, so it is カーテン; 壁 is a wall."],
     ["It's the end of summer.", "夏の[点]です。", "終わり", "終わりな", "The teacher wrote “end”, so it is 終わり; 点 is a point."],
-    ["The lighthouse light goes around.", "灯台の光が[揺れます]。", "回ります", "回るます", "The teacher wrote “goes around”, so it is 回ります; 揺れます is shakes."]
+    ["The lighthouse light goes around.", "灯台の光が[揺れます]。", "回ります", "回るます", "The teacher wrote “goes around”, so it is 回ります; 揺れます means shakes."]
   ],
   "essay": [
     {"title": "The typhoon", "lines": [
@@ -91,7 +91,7 @@
     ]},
     {"title": "The light", "lines": [
       ["灯台の光は止めてはいけません。", "The lighthouse light must not be stopped."],
-      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the rule at the lighthouse.", "Amabie said it is the rule: 規則."],
+      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the rule at the lighthouse.", "Amabie said it is the rule: 規則; 終わり is the end."],
       ["光が回っていますから、船は安心です。", "The light is going around, so the boats are safe."]
     ]}
   ]

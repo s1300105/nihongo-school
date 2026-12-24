@@ -70,10 +70,10 @@
     ["人の前で話すのは[恥ずかしいな]です。", "恥ずかしい", "恥ずかしく", "Speaking in front of people is embarrassing.", "An い-adjective goes straight before です."]
   ],
   "translate": [
-    ["Oni said they wanted to win.", "鬼さんは「[負けたい]」と言いました。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい is want to lose."],
-    ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命を", "The teacher wrote “as hard as I can”, so it is 一生懸命."],
-    ["Tomorrow is the drum contest.", "明日は太鼓の[お祭り]です。", "試合", "試合な", "The teacher wrote “contest”, so it is 試合."],
-    ["Oni is keen.", "鬼さんは[恥ずかしい]です。", "ねっしん", "ねっしんな", "The teacher wrote “keen”, so it is ねっしん."]
+    ["Oni said they wanted to win.", "鬼さんは「[負けたい]」と言いました。", "勝ちたい", "勝つたい", "The teacher wrote “win”, so it is 勝ちたい; 負けたい means want to lose."],
+    ["I'll practice as hard as I can.", "[遠慮]練習します。", "一生懸命", "一生懸命を", "The teacher wrote “as hard as I can”, so it is 一生懸命; 遠慮 is holding back to be polite."],
+    ["Tomorrow is the drum contest.", "明日は太鼓の[お祭り]です。", "試合", "試合な", "The teacher wrote “contest”, so it is 試合; お祭り is a festival."],
+    ["Oni is keen.", "鬼さんは[恥ずかしい]です。", "ねっしん", "ねっしんな", "The teacher wrote “keen”, so it is ねっしん; 恥ずかしい means embarrassed."]
   ],
   "essay": [
     {"title": "The drum teacher", "lines": [
@@ -83,7 +83,7 @@
     ]},
     {"title": "Oni", "lines": [
       ["鬼さんはねっしんに練習しました。", "Oni practiced hard."],
-      ["でも、人の前は[うれしい]です。", "恥ずかしい", "恥ずかしいな", "But being in front of people is embarrassing.", "Oni said it was embarrassing: 恥ずかしい."],
+      ["でも、人の前は[うれしい]です。", "恥ずかしい", "恥ずかしいな", "But being in front of people is embarrassing.", "Oni said it was embarrassing: 恥ずかしい; うれしい is happy."],
       ["明日、勝ってほしいです。", "I want Oni to win tomorrow."]
     ]}
   ]

@@ -75,10 +75,10 @@
     ["この時計は[動くません]。", "動きません", "動かません", "This clock doesn't work.", "The ます form of 動く is 動きます; the negative is 動きません."]
   ],
   "translate": [
-    ["I brought the tools.", "[ベル]を持ってきました。", "道具", "道具な", "The teacher wrote “tools”, so it is 道具."],
-    ["The phone rang.", "電話が[動きました]。", "鳴りました", "鳴るました", "The teacher wrote “rang”, so it is 鳴りました; 動きました is moved."],
+    ["I brought the tools.", "[ベル]を持ってきました。", "道具", "道具な", "The teacher wrote “tools”, so it is 道具; ベル is a bell."],
+    ["The phone rang.", "電話が[動きました]。", "鳴りました", "鳴るました", "The teacher wrote “rang”, so it is 鳴りました; 動きました means moved."],
     ["The phone broke down.", "電話が[技術]しました。", "故障", "故障な", "The teacher wrote “broke down”, so it is 故障; 技術 is skill."],
-    ["The bell is ringing.", "ベルが[動いて]います。", "鳴って", "鳴りて", "The teacher wrote “ringing”, so it is 鳴っています; 動いています is moving."]
+    ["The bell is ringing.", "ベルが[動いて]います。", "鳴って", "鳴りて", "The teacher wrote “ringing”, so it is 鳴っています; 動いています means moving."]
   ],
   "essay": [
     {"title": "The bell", "lines": [

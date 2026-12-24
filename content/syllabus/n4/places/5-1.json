@@ -78,10 +78,10 @@
     ["船は島[を]向かいます。", "に", "が", "The boat heads for the island.", "Where you head for takes に (or へ)."]
   ],
   "translate": [
-    ["There's an island across the sea.", "海の向こうに[山]があります。", "島", "島な", "The teacher wrote “island”, so it is 島."],
+    ["There's an island across the sea.", "海の向こうに[山]があります。", "島", "島な", "The teacher wrote “island”, so it is 島; 山 is a mountain."],
     ["I took the express.", "[特急]に乗りました。", "急行", "急行な", "The teacher wrote “express”, so it is 急行; 特急 is the limited express."],
-    ["Please move forward.", "前に[向かって]ください。", "進んで", "進みて", "The teacher wrote “move forward”, so it is 進んで."],
-    ["Boats are my favorite kind of ride.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “ride”, so it is 乗り物."]
+    ["Please move forward.", "前に[向かって]ください。", "進んで", "進みて", "The teacher wrote “move forward”, so it is 進んで; 向かって means heading for a place."],
+    ["Boats are my favorite kind of ride.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “ride”, so it is 乗り物; オートバイ is a motorcycle."]
   ],
   "essay": [
     {"title": "To the island", "lines": [

@@ -87,10 +87,10 @@
     ["友達の仕事[に]手伝いました。", "を", "が", "I helped with my friend's work.", "The work you help with takes を: 仕事を手伝う."]
   ],
   "translate": [
-    ["I took the wrong road.", "道を[聞きました]。", "間違えました", "間違えます", "The teacher wrote “took the wrong road”, so it is 間違えました; 聞きました is asked."],
-    ["I'm looking for my key.", "かぎを[持って]います。", "探して", "探しで", "The teacher wrote “looking for”, so it is 探して; 持っています is have."],
-    ["Please hurry.", "[休んで]ください。", "急いで", "急ぎて", "The teacher wrote “hurry”, so it is 急いで; 休んで is rest."],
-    ["Let's rest on the way.", "[あとで]休みましょう。", "途中で", "途中を", "The teacher wrote “on the way”, so it is 途中で; あとで is later."]
+    ["I took the wrong road.", "道を[聞きました]。", "間違えました", "間違えます", "The teacher wrote “took the wrong road”, so it is 間違えました; 聞きました means asked."],
+    ["I'm looking for my key.", "かぎを[持って]います。", "探して", "探しで", "The teacher wrote “looking for”, so it is 探して; 持っています means have."],
+    ["Please hurry.", "[休んで]ください。", "急いで", "急ぎて", "The teacher wrote “hurry”, so it is 急いで; 休んで means rest."],
+    ["Let's rest on the way.", "[あとで]休みましょう。", "途中で", "途中を", "The teacher wrote “on the way”, so it is 途中で; あとで means later."]
   ],
   "essay": [
     {"title": "Helping Ittan", "lines": [

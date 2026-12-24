@@ -78,9 +78,9 @@
   ],
   "translate": [
     ["The price is 300 yen.", "[おつり]は三百円です。", "ねだん", "ねだんな", "The teacher wrote “price”, so it is ねだん; おつり is change."],
-    ["Your change is 200 yen.", "[ねだん]は二百円です。", "おつり", "おつりな", "The teacher wrote “change”, so it is おつり."],
-    ["Please pay at the register.", "レジで[足して]ください。", "払って", "払いて", "The teacher wrote “pay”, so it is 払って; 足して is add."],
-    ["Where's the mandarin orange section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場."]
+    ["Your change is 200 yen.", "[ねだん]は二百円です。", "おつり", "おつりな", "The teacher wrote “change”, so it is おつり; ねだん is the price."],
+    ["Please pay at the register.", "レジで[足して]ください。", "払って", "払いて", "The teacher wrote “pay”, so it is 払って; 足して means add."],
+    ["Where's the mandarin orange section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場; レジ is the checkout, where you pay."]
   ],
   "essay": [
     {"title": "The island shop", "lines": [

@@ -74,10 +74,10 @@
     ["友達が写真を撮って[あげた]。", "くれた", "くれった", "My friend took a photo for me.", "Someone did it for me, so it is 〜てくれた."]
   ],
   "translate": [
-    ["Kappa carried the luggage for me.", "かっぱさんが荷物を[買って]くれました。", "運んで", "運びて", "The teacher wrote “carried”, so it is 運んで; 買って is bought."],
+    ["Kappa carried the luggage for me.", "かっぱさんが荷物を[買って]くれました。", "運んで", "運びて", "The teacher wrote “carried”, so it is 運んで; 買って means bought."],
     ["I bought rice at the shop.", "店で[味噌]を買いました。", "米", "米が", "The teacher wrote “rice”, so it is 米; 味噌 is miso."],
     ["I gave the teacher flowers.", "先生に[本]を差し上げました。", "花", "花が", "The teacher wrote “flowers”, so it is 花; 本 is a book."],
-    ["This is the fish we received from the old man.", "おじいさんに[差し上げた]魚です。", "いただいた", "いただきた", "The teacher wrote “received”, so it is いただいた; 差し上げた is gave."]
+    ["This is the fish we received from the old man.", "おじいさんに[差し上げた]魚です。", "いただいた", "いただきた", "The teacher wrote “received”, so it is いただいた; 差し上げた means gave."]
   ],
   "essay": [
     {"title": "The wrong package", "lines": [

@@ -74,9 +74,9 @@
     ["猫又さんは客[を]謝りました。", "に", "で", "Nekomata apologized to the guests.", "The person you apologize to takes に: 客に謝りました."]
   ],
   "translate": [
-    ["I made a mistake today.", "今日は[適当]しました。", "失敗", "失敗な", "The teacher wrote “made a mistake”, so it is 失敗しました."],
-    ["There's no suitable room.", "[失敗]な部屋がありません。", "適当", "適当い", "The teacher wrote “suitable”, so it is 適当な."],
-    ["That luggage is in the way, isn't it?", "その荷物は[適当]ですね。", "じゃま", "じゃまな", "The teacher wrote “in the way”, so it is じゃまです."],
+    ["I made a mistake today.", "今日は[適当]しました。", "失敗", "失敗な", "The teacher wrote “made a mistake”, so it is 失敗しました; 適当 means suitable."],
+    ["There's no suitable room.", "[失敗]な部屋がありません。", "適当", "適当い", "The teacher wrote “suitable”, so it is 適当な; 失敗 is a mistake."],
+    ["That luggage is in the way, isn't it?", "その荷物は[適当]ですね。", "じゃま", "じゃまな", "The teacher wrote “in the way”, so it is じゃまです; 適当 means suitable."],
     ["Please apologize to Kappa.", "かっぱさんに[聞いて]ください。", "謝って", "謝るて", "The teacher wrote “apologize”, so it is 謝って; 聞いて means ask."]
   ],
   "essay": [
@@ -88,7 +88,7 @@
     {"title": "Waiting", "lines": [
       ["猫又さんは、適当な部屋を探しました。", "Nekomata looked for a suitable room."],
       ["私たちは、じゃまにならないように待ちました。", "We waited so we wouldn't be in the way."],
-      ["猫又さんは何度も[失敗しました]。", "謝りました", "謝るました", "Nekomata apologized again and again.", "Nekomata was saying sorry, so it is 謝りました."]
+      ["猫又さんは何度も[失敗しました]。", "謝りました", "謝るました", "Nekomata apologized again and again.", "Nekomata was saying sorry, so it is 謝りました; 失敗しました is made a mistake."]
     ]}
   ],
   "call": {

@@ -74,9 +74,9 @@
   ],
   "translate": [
     ["I'll take both, please.", "[別]ください。", "両方", "両方の", "The teacher wrote “both”, so it is 両方; 別 is another."],
-    ["Let's go by another road.", "[両方]の道で行きましょう。", "別", "別な", "The teacher wrote “another”, so it is 別."],
-    ["Today is impossible.", "今日は[都合]です。", "無理", "無理な", "The teacher wrote “impossible”, so it is 無理."],
-    ["Certainly.", "[無理]しました。", "承知", "承知な", "The teacher wrote “certainly”, so it is 承知しました."]
+    ["Let's go by another road.", "[両方]の道で行きましょう。", "別", "別な", "The teacher wrote “another”, so it is 別; 両方 is both."],
+    ["Today is impossible.", "今日は[都合]です。", "無理", "無理な", "The teacher wrote “impossible”, so it is 無理; 都合 is whether a time suits you."],
+    ["Certainly.", "[無理]しました。", "承知", "承知な", "The teacher wrote “certainly”, so it is 承知しました; 無理 means impossible."]
   ],
   "essay": [
     {"title": "Two places", "lines": [

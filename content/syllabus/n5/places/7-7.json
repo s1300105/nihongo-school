@@ -99,7 +99,7 @@
       ["温泉の絵は[三枚]です。", "二枚", "二本", "There are two pictures of the hot spring.", "There are three pictures and one is of animals, so the hot spring pictures are 二枚."]
     ]},
     {"title": "Good at swimming, bad at singing", "lines": [
-      ["私は[歌う]のが上手です。", "泳ぐ", "読む", "I'm good at swimming.", "The title says Kappa is good at swimming and bad at singing, so it is 泳ぐ."],
+      ["私は[歌う]のが上手です。", "泳ぐ", "読む", "I'm good at swimming.", "The title says Kappa is good at swimming and bad at singing, so it is 泳ぐ; 歌う is to sing."],
       ["でも、歌うのは下手です。", "But I'm bad at singing."],
       ["プールで泳ぐのが大好きです。", "I love swimming in a pool."]
     ]}

@@ -88,7 +88,7 @@
     ["子供が雨の中で[遊びています]。", "遊んでいます", "遊っています", "Children are playing in the rain.", "遊ぶ ends in ぶ, so its て-form is 遊んで: 遊んでいます."],
     ["男の子が船の前で[待ちています]。", "待っています", "待んでいます", "A boy is waiting in front of the boat.", "待つ ends in つ, so its て-form is 待って: 待っています."],
     ["[かわいいな]女の子ですね。", "かわいい", "かわいく", "What a cute girl.", "かわいい is an い-adjective, so it goes right before the noun: かわいい女の子."],
-    ["お兄さんは背が[大きい]です。", "高い", "長い", "The older brother is tall.", "For people, “tall” is 背が高い."]
+    ["お兄さんは背が[大きい]です。", "高い", "長い", "The older brother is tall.", "To say someone is tall, use 高い with 背: 背が高い. 大きい means big, and it doesn't go with 背."]
   ],
   "translate": [
     ["A boy is playing in the rain.", "[女の子]が雨の中で遊んでいます。", "男の子", "男", "The teacher wrote “a boy”, so it is 男の子; 女の子 is a girl."],
@@ -98,7 +98,7 @@
   ],
   "essay": [
     {"title": "The boatman has four children", "lines": [
-      ["船の人には子供が[三人]います。", "四人", "四つ", "The boatman has four children.", "The title says four children, so it is 四人."],
+      ["船の人には子供が[三人]います。", "四人", "四つ", "The boatman has four children.", "The title says four children, so it is 四人; 三人 is three people."],
       ["お兄さんとお姉さんと男の子と女の子です。", "An older brother, an older sister, a boy and a girl."],
       ["お兄さんは若い船の人です。", "The older brother is a young boatman."],
       ["男の子と女の子は、今、雨の中で遊んでいます。", "The boy and the girl are playing in the rain now."]

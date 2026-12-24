@@ -82,10 +82,10 @@
     ["おなか[を]いっぱいです。", "が", "に", "I'm full.", "おなかがいっぱい is a set phrase with が."]
   ],
   "translate": [
-    ["The cat ran away.", "猫が[増えました]。", "逃げました", "逃げるました", "The teacher wrote “ran away”, so it is 逃げました; 増えました is increased."],
-    ["The water ran out.", "水が[いっぱいです]。", "なくなりました", "なくなるました", "The teacher wrote “ran out”, so it is なくなりました; いっぱい is full."],
+    ["The cat ran away.", "猫が[増えました]。", "逃げました", "逃げるました", "The teacher wrote “ran away”, so it is 逃げました; 増えました means increased."],
+    ["The water ran out.", "水が[いっぱいです]。", "なくなりました", "なくなるました", "The teacher wrote “ran out”, so it is なくなりました; いっぱい means full."],
     ["There was an accident on the road.", "道で[火事]がありました。", "事故", "事故な", "The teacher wrote “accident”, so it is 事故; 火事 is a fire."],
-    ["Amabie has a kind heart.", "アマビエさんは[火]がやさしいです。", "心", "心な", "The teacher wrote “heart”, so it is 心."]
+    ["Amabie has a kind heart.", "アマビエさんは[火]がやさしいです。", "心", "心な", "The teacher wrote “heart”, so it is 心; 火 is fire."]
   ],
   "essay": [
     {"title": "The village", "lines": [

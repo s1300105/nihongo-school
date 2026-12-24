@@ -79,10 +79,10 @@
     ["葉がたくさん[落ちってい]ます。", "落ちてい", "落ちい", "Lots of leaves have fallen.", "落ちる is a る-verb: the て-form is 落ちて."]
   ],
   "translate": [
-    ["The town has changed.", "町が[変えました]。", "変わりました", "変わるました", "The town changed by itself (が), so it is 変わりました; 変えました is changed something."],
-    ["I folded the paper.", "紙を[折れました]。", "折りました", "折るました", "You did it to the paper (を), so it is 折りました; 折れました is broke by itself."],
-    ["A little rice was left.", "ご飯が少し[落ちました]。", "残りました", "残るました", "The teacher wrote “was left”, so it is 残りました; 落ちました is fell."],
-    ["The light came on.", "電気が[落ちました]。", "付きました", "付くました", "The teacher wrote “came on”, so it is 付きました."]
+    ["The town has changed.", "町が[変えました]。", "変わりました", "変わるました", "The town changed by itself (が), so it is 変わりました; 変えました means changed something."],
+    ["I folded the paper.", "紙を[折れました]。", "折りました", "折るました", "You did it to the paper (を), so it is 折りました; 折れました means it broke by itself."],
+    ["A little rice was left.", "ご飯が少し[落ちました]。", "残りました", "残るました", "The teacher wrote “was left”, so it is 残りました; 落ちました means fell."],
+    ["The light came on.", "電気が[落ちました]。", "付きました", "付くました", "The teacher wrote “came on”, so it is 付きました; 落ちました means fell."]
   ],
   "essay": [
     {"title": "Evening at the house", "lines": [

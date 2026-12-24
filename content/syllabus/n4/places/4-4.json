@@ -77,10 +77,10 @@
     ["石を海[を]投げました。", "に", "が", "I threw a stone into the sea.", "Where you throw something takes に."]
   ],
   "translate": [
-    ["I threw a stone.", "石を[打ちました]。", "投げました", "投げるました", "The teacher wrote “threw”, so it is 投げました; 打ちました is hit."],
-    ["The sea water went down.", "海の水が[上がりました]。", "下がりました", "下がるました", "The teacher wrote “went down”, so it is 下がりました; 上がりました is went up."],
-    ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる is go down by itself."],
-    ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い."]
+    ["I threw a stone.", "石を[打ちました]。", "投げました", "投げるました", "The teacher wrote “threw”, so it is 投げました; 打ちました means hit."],
+    ["The sea water went down.", "海の水が[上がりました]。", "下がりました", "下がるました", "The teacher wrote “went down”, so it is 下がりました; 上がりました means went up."],
+    ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる means go down by itself."],
+    ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い; 心 is the heart, how someone feels."]
   ],
   "essay": [
     {"title": "Before the wind", "lines": [

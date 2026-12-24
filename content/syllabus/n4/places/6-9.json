@@ -80,9 +80,9 @@
   ],
   "translate": [
     ["There's an art museum in town.", "町に[展覧会]があります。", "美術館", "美術館な", "The teacher wrote “art museum”, so it is 美術館; 展覧会 is an exhibition."],
-    ["I watched a program about the festival.", "お祭りの[展覧会]を見ました。", "番組", "番組な", "The teacher wrote “program”, so it is 番組."],
-    ["I want to try learning judo.", "[花見]を習ってみたいです。", "柔道", "柔道な", "The teacher wrote “judo”, so it is 柔道."],
-    ["In spring we go cherry-blossom viewing.", "春は[花火]に行きます。", "花見", "花見な", "The teacher wrote “cherry-blossom viewing”, so it is 花見."]
+    ["I watched a program about the festival.", "お祭りの[展覧会]を見ました。", "番組", "番組な", "The teacher wrote “program”, so it is 番組; 展覧会 is an exhibition."],
+    ["I want to try learning judo.", "[花見]を習ってみたいです。", "柔道", "柔道な", "The teacher wrote “judo”, so it is 柔道; 花見 is cherry-blossom viewing."],
+    ["In spring we go cherry-blossom viewing.", "春は[花火]に行きます。", "花見", "花見な", "The teacher wrote “cherry-blossom viewing”, so it is 花見; 花火 is fireworks."]
   ],
   "essay": [
     {"title": "Festival night", "lines": [
@@ -92,7 +92,7 @@
     ]},
     {"title": "Spring", "lines": [
       ["鬼さんは柔道もします。", "Oni does judo too."],
-      ["春は城の前で[展覧会]をします。", "花見", "花見な", "In spring they go cherry-blossom viewing in front of the castle.", "Oni said they view the cherry blossoms: 花見."],
+      ["春は城の前で[展覧会]をします。", "花見", "花見な", "In spring they go cherry-blossom viewing in front of the castle.", "Oni said they view the cherry blossoms: 花見; 展覧会 is an exhibition."],
       ["ぜひ、また来たいです。", "I'd really like to come again."]
     ]}
   ],

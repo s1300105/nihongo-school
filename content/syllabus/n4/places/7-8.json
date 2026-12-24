@@ -78,7 +78,7 @@
     ["猫又さんを[ご存じますか]。", "ご存じですか", "ご存じしますか", "Do you know Nekomata?", "ご存じ works like a noun: ご存じですか."]
   ],
   "translate": [
-    ["Nekomata is so kind.", "猫又さんは[厳しい]ですね。", "優しい", "優しいな", "The teacher wrote “kind”, so it is 優しい; 厳しい is strict."],
+    ["Nekomata is so kind.", "猫又さんは[厳しい]ですね。", "優しい", "優しいな", "The teacher wrote “kind”, so it is 優しい; 厳しい means strict."],
     ["I practice Japanese conversation.", "日本語の[話]を練習します。", "会話", "会話な", "The teacher wrote “conversation”, so it is 会話."],
     ["What will you do tomorrow?", "明日は何を[いたしますか]。", "なさいますか", "なさりますか", "You are asking about the other person, so use respectful なさる, not humble いたす."],
     ["Have you seen this picture?", "この絵を[拝見しましたか]。", "ごらんになりましたか", "ごらんしましたか", "You are asking about the other person, so use respectful ごらんになる, not humble 拝見する."]
@@ -91,7 +91,7 @@
     ]},
     {"title": "Gentle with everyone", "lines": [
       ["猫又さんは、客との会話を丁寧にします。", "Nekomata speaks politely in conversations with guests."],
-      ["子どもにも、とても[厳しい]です。", "優しい", "優しいな", "Nekomata is very kind to children too.", "The title says Nekomata is gentle with everyone, so it is 優しい."],
+      ["子どもにも、とても[厳しい]です。", "優しい", "優しいな", "Nekomata is very kind to children too.", "The title says Nekomata is gentle with everyone, so it is 優しい; 厳しい is strict."],
       ["はなちゃんは、猫又さんが大好きです。", "Hana loves Nekomata."]
     ]}
   ],

@@ -89,7 +89,7 @@
     ]},
     {"title": "Japanese class: 9:00 to 12:00", "lines": [
       ["きつねさんは日本語の先生です。", "Kitsune is a Japanese language teacher."],
-      ["日本語の時間は[十時]から始まります。", "九時", "九分", "Japanese class starts at 9:00.", "The title says the class is from 9:00, so it is 九時."],
+      ["日本語の時間は[十時]から始まります。", "九時", "九分", "Japanese class starts at 9:00.", "The title says the class is from 9:00, so it is 九時; 十時 is 10:00."],
       ["十二時ごろ[始まります]。", "終わります", "かかります", "It ends around 12:00.", "The class starts at 9:00 and goes until 12:00, so at 12:00 it 終わります (ends)."],
       ["私は日本語の時間が大好きです。", "I love Japanese class."]
     ]}

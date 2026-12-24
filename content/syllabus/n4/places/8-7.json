@@ -89,16 +89,16 @@
     ["これは、世界[に]最も高い山です。", "で", "を", "This is the highest mountain in the world.", "The group you compare in takes で: 世界で最も."]
   ],
   "translate": [
-    ["I just can't get to sleep.", "[やはり]眠れません。", "なかなか", "なかなかに", "The teacher wrote “just can't”, so it is なかなか (with a negative)."],
-    ["As expected, it rained.", "[なかなか]、雨が降りました。", "やはり", "やはりに", "The teacher wrote “as expected”, so it is やはり."],
-    ["Japan is a country in Asia.", "日本は[アフリカ]の国です。", "アジア", "アジアな", "The teacher wrote “Asia”, so it is アジア."],
-    ["I want to travel to countries around the world.", "[世話]の国を旅行してみたいです。", "世界", "世界な", "The teacher wrote “world”, so it is 世界."]
+    ["I just can't get to sleep.", "[やはり]眠れません。", "なかなか", "なかなかに", "The teacher wrote “just can't”, so it is なかなか (with a negative); やはり means as expected."],
+    ["As expected, it rained.", "[なかなか]、雨が降りました。", "やはり", "やはりに", "The teacher wrote “as expected”, so it is やはり; なかなか with a negative is “just can't”."],
+    ["Japan is a country in Asia.", "日本は[アフリカ]の国です。", "アジア", "アジアな", "The teacher wrote “Asia”, so it is アジア; アフリカ is Africa."],
+    ["I want to travel to countries around the world.", "[世話]の国を旅行してみたいです。", "世界", "世界な", "The teacher wrote “world”, so it is 世界; 世話 is taking care of someone."]
   ],
   "essay": [
     {"title": "The last slope", "lines": [
       ["最後の坂は、なかなか長かったです。", "The last slope was quite long."],
       ["獏さんは、世界のいろいろな夢を食べました。", "Baku has eaten all kinds of dreams from around the world."],
-      ["でも、[なかなか]、旅行の話がいちばんだと言いました。", "やはり", "やはりに", "But Baku said that, after all, travel stories are the best.", "“After all” is やはり."]
+      ["でも、[なかなか]、旅行の話がいちばんだと言いました。", "やはり", "やはりに", "But Baku said that, after all, travel stories are the best.", "“After all” is やはり; なかなか with a negative is “just can't”."]
     ]},
     {"title": "A hope", "lines": [
       ["獏さんは、まだ眠れません。", "Baku still can't sleep."],

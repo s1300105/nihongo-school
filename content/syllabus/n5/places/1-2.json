@@ -56,7 +56,7 @@
   ],
   "translate": [
     ["No, I'm Kitsune.", "[はい]、きつねです。", "いいえ", "そう", "pair: いいえ / はい"],
-    ["Are you Tengu?", "[きつね]さんですか。", "てんぐ", "たぬき", "The teacher wrote “Tengu”, so it is てんぐ."],
+    ["Are you Tengu?", "[きつね]さんですか。", "てんぐ", "たぬき", "The teacher wrote “Tengu”, so it is てんぐ; きつね is Kitsune."],
     ["Hello. Are you Tanuki?", "[はじめまして]。たぬきさんですか。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."]
   ],
   "essay": [

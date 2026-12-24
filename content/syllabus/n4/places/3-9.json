@@ -92,7 +92,7 @@
   ],
   "translate": [
     ["It's cool tonight.", "[今朝]は涼しいです。", "今夜", "今夜に", "The teacher wrote “tonight”, so it is 今夜; 今朝 is this morning."],
-    ["My work is finished.", "仕事が[始めました]。", "済みました", "済むました", "The teacher wrote “finished”, so it is 済みました."],
+    ["My work is finished.", "仕事が[始めました]。", "済みました", "済むました", "The teacher wrote “finished”, so it is 済みました; 始めました means started something (を)."],
     ["I'm free tomorrow.", "明日は[用]です。", "自由", "自由な", "The teacher wrote “free”, so it is 自由; 用 is something to do."],
     ["I'll travel the month after next.", "[さ来週]、旅行します。", "さ来月", "さ来月を", "The teacher wrote “month after next”, so it is さ来月; さ来週 is the week after next."]
   ],
@@ -100,7 +100,7 @@
     {"title": "Good news", "lines": [
       ["今夜、ワラシさんに手紙が来ました。", "Tonight a letter came for Warashi."],
       ["手紙に「さ来週、みんなで行きます」と書いてありました。", "The letter said, “We'll all come the week after next.”"],
-      ["家族は[さ来月]ここに来る予定です。", "さ来週", "さ来週で", "The family is due to come here the week after next.", "The letter said “さ来週”, so it is さ来週."],
+      ["家族は[さ来月]ここに来る予定です。", "さ来週", "さ来週で", "The family is due to come here the week after next.", "The letter said “さ来週”, so it is さ来週; さ来月 is the month after next."],
       ["夏の間、この家に住むことになりました。", "It's been decided they'll live in this house over the summer."],
       ["ワラシさんはうれしそうでした。", "Warashi looked happy."]
     ]},

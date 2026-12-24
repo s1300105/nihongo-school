@@ -94,10 +94,10 @@
     ["今日の港は[込みて]いますね。", "込んで", "込って", "The harbor is crowded today, isn't it?", "込む ends in む, so its て-form is 込んで."]
   ],
   "translate": [
-    ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで is here."],
-    ["The man from the ship is out right now.", "船の人は今、[元気]です。", "留守", "留守な", "The teacher wrote “out”, so it is 留守; 元気 is well."],
+    ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで means here."],
+    ["The man from the ship is out right now.", "船の人は今、[元気]です。", "留守", "留守な", "The teacher wrote “out”, so it is 留守; 元気 means well."],
     ["I wrote a reply to the letter.", "手紙の[住所]を書きました。", "返事", "返事が", "The teacher wrote “a reply”, so it is 返事; 住所 is the address."],
-    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "もらいた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた is doing it for them."]
+    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "もらいた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた means doing it for them."]
   ],
   "essay": [
     {"title": "At the front desk", "lines": [

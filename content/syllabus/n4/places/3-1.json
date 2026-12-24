@@ -68,9 +68,9 @@
   ],
   "translate": [
     ["This slope is long.", "この[道]は長いです。", "坂", "坂な", "The teacher wrote “slope”, so it is 坂; 道 is a road."],
-    ["My clothes have dried already.", "服がもう[ぬれました]。", "乾きました", "乾くました", "The teacher wrote “dried”, so it is 乾きました; ぬれました is got wet."],
-    ["It started to rain again.", "また雨が[止みました]。", "降り出しました", "降り出すました", "The teacher wrote “started to rain”, so it is 降り出しました; 止みました is stopped."],
-    ["The rain makes the road slippery.", "雨で道が[乾きます]。", "滑ります", "滑るます", "The teacher wrote “slippery”, so it is 滑ります; 乾きます is dries."]
+    ["My clothes have dried already.", "服がもう[ぬれました]。", "乾きました", "乾くました", "The teacher wrote “dried”, so it is 乾きました; ぬれました means got wet."],
+    ["It started to rain again.", "また雨が[止みました]。", "降り出しました", "降り出すました", "The teacher wrote “started to rain”, so it is 降り出しました; 止みました means stopped."],
+    ["The rain makes the road slippery.", "雨で道が[乾きます]。", "滑ります", "滑るます", "The teacher wrote “slippery”, so it is 滑ります; 乾きます means dries."]
   ],
   "essay": [
     {"title": "After the rain", "lines": [

@@ -66,20 +66,20 @@
   ],
   "homework": [
     ["かっぱさんはお菓子に[千円を]払いました。", "千円も", "千円に", "Kappa paid a whole 1,000 yen for sweets.", "To show the number feels large, use number + も: 千円も."],
-    ["店の前で三十分[ほど]待ちました。", "も", "まで", "We waited a whole 30 minutes in front of the stall.", "To show it felt long, use も: 三十分も."],
+    ["店の前で三十分[ほど]待ちました。", "も", "まで", "We waited a whole 30 minutes in front of the stall.", "To show it felt long, use も: 三十分も. ほど only means “about”."],
     ["[ぜひに]来てください。", "ぜひ", "ぜひで", "Please do come.", "ぜひ goes straight before the verb."],
     ["お祝いの会[を]出席します。", "に", "が", "I'll attend the celebration.", "What you attend takes に: 会に出席する."]
   ],
   "translate": [
-    ["Of course I'll go.", "[ぜひ]行きます。", "もちろん", "もちろんに", "The teacher wrote “of course”, so it is もちろん."],
-    ["I invited a friend to my house.", "友達を家に[お祝い]しました。", "招待", "招待な", "The teacher wrote “invited”, so it is 招待."],
-    ["I'll go to the grocery shop.", "[お祝い]の店に行きます。", "食料品", "食料品な", "The teacher wrote “grocery”, so it is 食料品."],
-    ["Let's all celebrate.", "みんなで[出席]しましょう。", "お祝い", "お祝いな", "The teacher wrote “celebrate”, so it is お祝い."]
+    ["Of course I'll go.", "[ぜひ]行きます。", "もちろん", "もちろんに", "The teacher wrote “of course”, so it is もちろん; ぜひ is for something you really want to happen."],
+    ["I invited a friend to my house.", "友達を家に[お祝い]しました。", "招待", "招待な", "The teacher wrote “invited”, so it is 招待; お祝い is a celebration."],
+    ["I'll go to the grocery shop.", "[お祝い]の店に行きます。", "食料品", "食料品な", "The teacher wrote “grocery”, so it is 食料品; お祝い is a celebration."],
+    ["Let's all celebrate.", "みんなで[出席]しましょう。", "お祝い", "お祝いな", "The teacher wrote “celebrate”, so it is お祝い; 出席 is attending."]
   ],
   "essay": [
     {"title": "Oni won", "lines": [
       ["今日、鬼さんは太鼓の試合に勝ちました。", "Today Oni won the drum contest."],
-      ["鬼さんは私たちをお祝いに[出席]しました。", "招待", "招待な", "Oni invited us to the celebration.", "Oni asked us to come: 招待しました."],
+      ["鬼さんは私たちをお祝いに[出席]しました。", "招待", "招待な", "Oni invited us to the celebration.", "Oni asked us to come: 招待しました; 出席 is attending."],
       ["もちろん出席します。", "Of course we'll attend."]
     ]},
     {"title": "Sweets", "lines": [

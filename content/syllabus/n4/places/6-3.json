@@ -71,10 +71,10 @@
     ["犬[に]連れて、散歩します。", "を", "が", "I take the dog for a walk.", "Who you take along takes を."]
   ],
   "translate": [
-    ["The teacher got angry.", "先生が[泣きました]。", "怒りました", "怒るました", "The teacher wrote “got angry”, so it is 怒りました; 泣きました is cried."],
-    ["The mother scolded the child.", "お母さんが子どもを[いじめました]。", "叱りました", "叱るました", "The teacher wrote “scolded”, so it is 叱りました."],
-    ["The children are being noisy.", "子どもたちが[泣いて]います。", "騒いで", "騒ぎて", "The teacher wrote “noisy”, so it is 騒いで."],
-    ["I study social studies.", "[文化]の勉強をします。", "社会", "社会な", "The teacher wrote “social studies”, so it is 社会."]
+    ["The teacher got angry.", "先生が[泣きました]。", "怒りました", "怒るました", "The teacher wrote “got angry”, so it is 怒りました; 泣きました means cried."],
+    ["The mother scolded the child.", "お母さんが子どもを[いじめました]。", "叱りました", "叱るました", "The teacher wrote “scolded”, so it is 叱りました; いじめました means was mean to."],
+    ["The children are being noisy.", "子どもたちが[泣いて]います。", "騒いで", "騒ぎて", "The teacher wrote “noisy”, so it is 騒いで; 泣いて means crying."],
+    ["I study social studies.", "[文化]の勉強をします。", "社会", "社会な", "The teacher wrote “social studies”, so it is 社会; 文化 is culture."]
   ],
   "essay": [
     {"title": "The crying child", "lines": [

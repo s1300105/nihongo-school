@@ -83,7 +83,7 @@
   "essay": [
     {"title": "The train's day off is Wednesday", "lines": [
       ["私は町に行きます。", "I'm going to the town."],
-      ["電車は[木曜日]が休みです。", "水曜日", "火曜日", "There's no train on Wednesdays.", "The title says the train's day off is Wednesday, so it is 水曜日."],
+      ["電車は[木曜日]が休みです。", "水曜日", "火曜日", "There's no train on Wednesdays.", "The title says the train's day off is Wednesday, so it is 水曜日; 木曜日 is Thursday."],
       ["水曜日は行きません。", "I won't go on Wednesday."],
       ["木曜日の十一時に行きます。", "I'll go at 11:00 on Thursday."]
     ]},

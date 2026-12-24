@@ -89,10 +89,10 @@
     ["友達[を]相談します。", "に", "が", "I'll talk it over with a friend.", "The person you talk something over with takes に (or と)."]
   ],
   "translate": [
-    ["I decided where to go.", "行く所[が決まりました]。", "を決めました", "を決めるました", "You decided it (を), so it is 決めました; 決まりました is was decided."],
+    ["I decided where to go.", "行く所[が決まりました]。", "を決めました", "を決めるました", "You decided it (を), so it is 決めました; 決まりました means it was decided."],
     ["I have no plans tomorrow.", "明日は[将来]がありません。", "予定", "予定な", "The teacher wrote “plans”, so it is 予定; 将来 is the future."],
-    ["I'll keep studying.", "勉強を[やめます]。", "続けます", "続くます", "The teacher wrote “keep”, so it is 続けます; やめます is stop."],
-    ["The rain went on for three days.", "雨が三日[続けました]。", "続きました", "続くました", "The rain goes on by itself (が), so it is 続きました."]
+    ["I'll keep studying.", "勉強を[やめます]。", "続けます", "続くます", "The teacher wrote “keep”, so it is 続けます; やめます means stop."],
+    ["The rain went on for three days.", "雨が三日[続けました]。", "続きました", "続くました", "The rain goes on by itself (が), so it is 続きました; 続けました means kept doing something (を)."]
   ],
   "essay": [
     {"title": "Warashi's decision", "lines": [

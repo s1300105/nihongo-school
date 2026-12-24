@@ -69,10 +69,10 @@
     ["小さい魚を[捕まりました]。", "捕まえました", "捕まえるました", "I caught a little fish.", "To catch something (を) is 捕まえる."]
   ],
   "translate": [
-    ["May I touch this doll?", "この人形に[噛んで]もいいですか。", "触って", "触りて", "The teacher wrote “touch”, so it is 触って; 噛んで is bite."],
-    ["I got a toy.", "[人形]をもらいました。", "おもちゃ", "おもちゃな", "The teacher wrote “toy”, so it is おもちゃ."],
-    ["I had a race with Kappa.", "かっぱさんと[試合]しました。", "競争", "競争な", "The teacher wrote “race”, so it is 競争."],
-    ["This dog doesn't bite.", "この犬は[触りません]。", "噛みません", "噛むません", "The teacher wrote “bite”, so it is 噛みません."]
+    ["May I touch this doll?", "この人形に[噛んで]もいいですか。", "触って", "触りて", "The teacher wrote “touch”, so it is 触って; 噛んで means bite."],
+    ["I got a toy.", "[人形]をもらいました。", "おもちゃ", "おもちゃな", "The teacher wrote “toy”, so it is おもちゃ; 人形 is a doll."],
+    ["I had a race with Kappa.", "かっぱさんと[試合]しました。", "競争", "競争な", "The teacher wrote “race”, so it is 競争; 試合 is a match."],
+    ["This dog doesn't bite.", "この犬は[触りません]。", "噛みません", "噛むません", "The teacher wrote “bite”, so it is 噛みません; 触りません means doesn't touch."]
   ],
   "essay": [
     {"title": "The fish stall", "lines": [

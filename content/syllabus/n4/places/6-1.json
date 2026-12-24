@@ -75,15 +75,15 @@
   ],
   "translate": [
     ["There's a festival tonight.", "今夜は[踊り]です。", "お祭り", "お祭りな", "The teacher wrote “festival”, so it is お祭り; 踊り is a dance."],
-    ["We all danced.", "みんなで[集まりました]。", "踊りました", "踊るました", "The teacher wrote “danced”, so it is 踊りました."],
-    ["The festival venue is in front of the castle.", "お祭りの[踊り]は城の前です。", "会場", "会場な", "The teacher wrote “venue”, so it is 会場."],
-    ["Festivals are popular in Japan.", "日本はお祭りが[有名]です。", "盛ん", "盛んな", "The teacher wrote “popular” (lots of people do it), so it is 盛ん."]
+    ["We all danced.", "みんなで[集まりました]。", "踊りました", "踊るました", "The teacher wrote “danced”, so it is 踊りました; 集まりました means gathered."],
+    ["The festival venue is in front of the castle.", "お祭りの[踊り]は城の前です。", "会場", "会場な", "The teacher wrote “venue”, so it is 会場; 踊り is a dance."],
+    ["Festivals are popular in Japan.", "日本はお祭りが[有名]です。", "盛ん", "盛んな", "The teacher wrote “popular” (lots of people do it), so it is 盛ん; 有名 means famous."]
   ],
   "essay": [
     {"title": "The castle town", "lines": [
       ["今日、城のある町に来ました。", "Today we came to a castle town."],
       ["今夜はお祭りです。会場は城の前です。", "Tonight is the festival. The venue is in front of the castle."],
-      ["この町は[西洋]が盛んです。", "踊り", "踊りな", "Dancing is popular in this town.", "Oni said this town is big on dancing: 踊り."]
+      ["この町は[西洋]が盛んです。", "踊り", "踊りな", "Dancing is popular in this town.", "Oni said this town is big on dancing: 踊り; 西洋 is the West."]
     ]},
     {"title": "Oni's drum", "lines": [
       ["鬼さんはお祭りで太鼓を打ちます。", "Oni plays the drum at the festival."],

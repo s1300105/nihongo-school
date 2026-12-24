@@ -73,9 +73,9 @@
     ["食べ物は[足りるました]。", "足りました", "足りった", "There was enough food.", "足りる is a る-verb: 足ります, 足りました."]
   ],
   "translate": [
-    ["I'll get dinner ready.", "晩ご飯の[必要]をします。", "支度", "支度な", "The teacher wrote “get ready”, so it is 支度; 必要 is need."],
-    ["Is there enough water?", "水は[揺れます]か。", "足ります", "足りるます", "The teacher wrote “enough”, so it is 足ります."],
-    ["There's plenty of time.", "時間は[必要]あります。", "十分", "十分な", "The teacher wrote “plenty”, so it is 十分; 必要 is need."],
+    ["I'll get dinner ready.", "晩ご飯の[必要]をします。", "支度", "支度な", "The teacher wrote “get ready”, so it is 支度; 必要 means need."],
+    ["Is there enough water?", "水は[揺れます]か。", "足ります", "足りるます", "The teacher wrote “enough”, so it is 足ります; 揺れます means shakes."],
+    ["There's plenty of time.", "時間は[必要]あります。", "十分", "十分な", "The teacher wrote “plenty”, so it is 十分; 必要 means need."],
     ["Please turn on the lamp.", "[月]を付けてください。", "電灯", "電灯な", "The teacher wrote “light”, so it is 電灯; 月 is the moon."]
   ],
   "essay": [

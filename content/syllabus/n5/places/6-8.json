@@ -84,12 +84,12 @@
     {"title": "No boat on the 3rd and 4th", "lines": [
       ["六月三日は雨が降りました。", "It rained on June 3rd."],
       ["四日も雨でした。", "It rained on the 4th too."],
-      ["船は三日と[五日]は休みでした。", "四日", "四月", "The boat didn't run on the 3rd and 4th.", "The title says no boat on the 3rd and 4th, so it is 四日."],
+      ["船は三日と[五日]は休みでした。", "四日", "四月", "The boat didn't run on the 3rd and 4th.", "The title says no boat on the 3rd and 4th, so it is 四日; 五日 is the 5th."],
       ["五日は晴れました。", "It cleared up on the 5th."]
     ]},
     {"title": "Tickets on the morning of the 10th", "lines": [
       ["九日の夜は、女の子のパーティーでした。", "The night of the 9th was the girl's party."],
-      ["[九日]の朝、切符を買いました。", "十日", "十月", "On the morning of the 10th, I bought tickets.", "The title says Kappa bought the tickets on the morning of the 10th, so it is 十日."],
+      ["[九日]の朝、切符を買いました。", "十日", "十月", "On the morning of the 10th, I bought tickets.", "The title says Kappa bought the tickets on the morning of the 10th, so it is 十日; 九日 is the 9th."],
       ["大人は三百円、子供は百円です。", "Adults are 300 yen and children 100 yen."],
       ["大人三枚と子供二枚を買いました。", "I bought three adult tickets and two child tickets."],
       ["全部で[千五百円]でした。", "千百円", "千三百円", "It was 1,100 yen in all.", "Three adults at 300 yen and two children at 100 yen make 千百円."]

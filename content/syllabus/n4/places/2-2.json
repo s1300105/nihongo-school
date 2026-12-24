@@ -81,8 +81,8 @@
     ["ケーキを[二]ください。", "二つ", "二枚", "Two cakes, please.", "Count cakes with 〜つ: 二つ."]
   ],
   "translate": [
-    ["This salad looks delicious.", "このサラダは[苦そう]です。", "おいしそう", "おいしいそう", "The teacher wrote “looks delicious”, so it is おいしそう; 苦そう is looks bitter."],
-    ["This tea is bitter.", "このお茶は[甘い]です。", "苦い", "苦いな", "The teacher wrote “bitter”, so it is 苦い; 甘い is sweet."],
+    ["This salad looks delicious.", "このサラダは[苦そう]です。", "おいしそう", "おいしいそう", "The teacher wrote “looks delicious”, so it is おいしそう; 苦そう means looks bitter."],
+    ["This tea is bitter.", "このお茶は[甘い]です。", "苦い", "苦いな", "The teacher wrote “bitter”, so it is 苦い; 甘い means sweet."],
     ["It smells of the sea.", "海の[音]がします。", "におい", "においを", "The teacher wrote “smells”, so it is におい; 音 is a sound."],
     ["I made apple jam.", "りんごの[ケーキ]を作りました。", "ジャム", "ジャムが", "The teacher wrote “jam”, so it is ジャム; ケーキ is cake."]
   ],

@@ -90,9 +90,9 @@
     ["足[で]怪我をしました。", "に", "を", "I hurt my foot.", "Where you get hurt takes に: 足に怪我をする."]
   ],
   "translate": [
-    ["You'd better see a doctor.", "医者に[行きました]。", "行ったほうがいい", "行くたほうがいい", "The teacher wrote “you'd better”, advice, so it is 行ったほうがいい; 行きました is went."],
+    ["You'd better see a doctor.", "医者に[行きました]。", "行ったほうがいい", "行くたほうがいい", "The teacher wrote “you'd better”, advice, so it is 行ったほうがいい; 行きました means went."],
     ["My throat hurts a little.", "[頭]が少し痛いです。", "喉", "喉を", "The teacher wrote “throat”, so it is 喉; 頭 is the head."],
-    ["I'm sleepy at night.", "夜は[暑い]です。", "眠い", "眠いな", "The teacher wrote “sleepy”, so it is 眠い; 暑い is hot."],
+    ["I'm sleepy at night.", "夜は[暑い]です。", "眠い", "眠いな", "The teacher wrote “sleepy”, so it is 眠い; 暑い means hot."],
     ["Kappa has a fever.", "かっぱさんは[お金]があります。", "熱", "熱を", "The teacher wrote “a fever”, so it is 熱; お金 is money."]
   ],
   "essay": [

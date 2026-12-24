@@ -76,10 +76,10 @@
     ["人魚さんの家[に]海の中です。", "は", "を", "Ningyo's home is in the sea.", "What you talk about takes は: 家は海の中です."]
   ],
   "translate": [
-    ["I stepped on a stone.", "石を[通りました]。", "踏みました", "踏むました", "The teacher wrote “stepped on”, so it is 踏みました; 通りました is passed."],
+    ["I stepped on a stone.", "石を[通りました]。", "踏みました", "踏むました", "The teacher wrote “stepped on”, so it is 踏みました; 通りました means passed."],
     ["I walk in the middle of the road.", "道の[隅]を歩きます。", "真ん中", "真ん中な", "The teacher wrote “middle”, so it is 真ん中; 隅 is a corner."],
-    ["There's a chair in the corner of the room.", "部屋の[周り]にいすがあります。", "隅", "隅な", "The teacher wrote “corner”, so it is 隅."],
-    ["There's an escalator at the station.", "駅に[駐車場]があります。", "エスカレーター", "エスカレーターな", "The teacher wrote “escalator”, so it is エスカレーター."]
+    ["There's a chair in the corner of the room.", "部屋の[周り]にいすがあります。", "隅", "隅な", "The teacher wrote “corner”, so it is 隅; 周り is the area around something."],
+    ["There's an escalator at the station.", "駅に[駐車場]があります。", "エスカレーター", "エスカレーターな", "The teacher wrote “escalator”, so it is エスカレーター; 駐車場 is a parking lot."]
   ],
   "essay": [
     {"title": "The stone steps", "lines": [

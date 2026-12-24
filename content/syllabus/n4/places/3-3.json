@@ -74,10 +74,10 @@
     ["お皿[を]割れました。", "が", "で", "The plate broke.", "割れる happens by itself, so it takes が."]
   ],
   "translate": [
-    ["I tidied up the room.", "部屋を[捨てました]。", "片付けました", "片付けるました", "The teacher wrote “tidied up”, so it is 片付けました; 捨てました is threw away."],
-    ["My hands got dirty.", "手が[割れました]。", "汚れました", "汚れるました", "The teacher wrote “got dirty”, so it is 汚れました; 割れました is cracked."],
-    ["The bicycle fell over.", "自転車が[壊しました]。", "倒れました", "倒れるました", "The teacher wrote “fell over”, so it is 倒れました; 壊しました is broke (something)."],
-    ["There's a lot of trash.", "[お皿]が多いですね。", "ごみ", "ごみな", "The teacher wrote “trash”, so it is ごみ."]
+    ["I tidied up the room.", "部屋を[捨てました]。", "片付けました", "片付けるました", "The teacher wrote “tidied up”, so it is 片付けました; 捨てました means threw away."],
+    ["My hands got dirty.", "手が[割れました]。", "汚れました", "汚れるました", "The teacher wrote “got dirty”, so it is 汚れました; 割れました means cracked."],
+    ["The bicycle fell over.", "自転車が[壊しました]。", "倒れました", "倒れるました", "The teacher wrote “fell over”, so it is 倒れました; 壊しました means broke (something)."],
+    ["There's a lot of trash.", "[お皿]が多いですね。", "ごみ", "ごみな", "The teacher wrote “trash”, so it is ごみ; お皿 is a plate."]
   ],
   "essay": [
     {"title": "Tidying up", "lines": [

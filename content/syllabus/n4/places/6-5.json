@@ -79,9 +79,9 @@
   ],
   "translate": [
     ["My hobby is dancing.", "私の[興味]は踊りです。", "趣味", "趣味な", "The teacher wrote “hobby”, so it is 趣味; 興味 is interest."],
-    ["It's a sad song.", "[楽しい]歌ですね。", "悲しい", "悲しいな", "The teacher wrote “sad”, so it is 悲しい."],
+    ["It's a sad song.", "[楽しい]歌ですね。", "悲しい", "悲しいな", "The teacher wrote “sad”, so it is 悲しい; 楽しい means fun."],
     ["We enjoyed the festival.", "お祭りを[楽しみでした]。", "楽しみました", "楽しむました", "The teacher wrote “enjoyed”, so it is the verb 楽しみました."],
-    ["I went to a summer concert.", "夏の[ピアノ]に行きました。", "コンサート", "コンサートな", "The teacher wrote “concert”, so it is コンサート."]
+    ["I went to a summer concert.", "夏の[ピアノ]に行きました。", "コンサート", "コンサートな", "The teacher wrote “concert”, so it is コンサート; ピアノ is a piano."]
   ],
   "essay": [
     {"title": "The dance ring", "lines": [

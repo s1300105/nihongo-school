@@ -83,10 +83,10 @@
     ["先生に名前を[呼びれました]。", "呼ばれました", "呼べられました", "My name was called by the teacher.", "For う-verbs, the passive is the あ-row + れる: 呼ぶ → 呼ばれる."]
   ],
   "translate": [
-    ["The teacher praised the student.", "先生は生徒を[起こしました]。", "ほめました", "ほめるました", "The teacher wrote “praised”, so it is ほめました."],
-    ["Please wake me at 6:00 tomorrow.", "明日は六時に[盗んで]ください。", "起こして", "起こすて", "The teacher wrote “wake me”, so it is 起こして."],
+    ["The teacher praised the student.", "先生は生徒を[起こしました]。", "ほめました", "ほめるました", "The teacher wrote “praised”, so it is ほめました; 起こしました means woke someone up."],
+    ["Please wake me at 6:00 tomorrow.", "明日は六時に[盗んで]ください。", "起こして", "起こすて", "The teacher wrote “wake me”, so it is 起こして; 盗んで means steal."],
     ["He is rich.", "[彼女]はお金持ちです。", "彼", "彼の", "The teacher wrote “he”, so it is 彼; 彼女 is she."],
-    ["I called the police.", "[泥棒]に電話しました。", "警察", "警察な", "The teacher wrote “police”, so it is 警察."]
+    ["I called the police.", "[泥棒]に電話しました。", "警察", "警察な", "The teacher wrote “police”, so it is 警察; 泥棒 is a thief."]
   ],
   "essay": [
     {"title": "The wallet", "lines": [

@@ -92,7 +92,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と場所への割り当て（`n5/places.txt`）、場所ごとの教材 | CSV・JSON |
@@ -139,6 +139,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/place/[id]`・`/practice/review`・`/practice/speed`・`/quiz`・`/call/[id]`・`/meet/[id]`・`/gate/[rank]` | 生徒（全画面） | 場所のレッスン、記憶の復習、早押し、単語クイズ、電話、道での出会い、関所（天狗の試験） |
 | `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（ランク・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
+| `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |
 
 ## 7. 決まりごと

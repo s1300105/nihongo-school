@@ -1,12 +1,13 @@
 "use client";
 
-import { BookOpen, Users } from "lucide-react";
+import { BookOpen, Headphones, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
   { href: "/admin", label: "生徒", icon: Users, match: (p: string) => p === "/admin" || p.startsWith("/admin/students") },
   { href: "/admin/content", label: "教材", icon: BookOpen, match: (p: string) => p.startsWith("/admin/content") },
+  { href: "/admin/audio", label: "録音", icon: Headphones, match: (p: string) => p.startsWith("/admin/audio") },
 ];
 
 export function AdminTabs() {

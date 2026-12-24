@@ -58,7 +58,7 @@
     ["you", "全部楽しかったです。例えば、カサさんの茶屋や、鬼さんのお祭りです。", "They were all fun. For example, Kasa's teahouse and Oni's festival."],
     ["kappa", "やっぱり、人魚さんの島のみかんがいちばんだよ。", "The mandarin oranges on Ningyo's island were the best, though."],
     ["baku", "なるほど……。かっぱさんは、食べ物の話が好きだね。", "I see… Kappa likes talking about food."],
-    ["you", "旅行が終わったら、うちに帰って、また日記を読みます。", "When the trip is over, I'll go home and read my diary again."]
+    ["you", "みかんの話も日記に書きました。うちに帰ったら、また読みます。", "I wrote about the mandarin oranges in my diary too. When I get home, I'll read it again."]
   ],
   "questions": [
     ["What can you see far away?", "The old town", "The sea", "A lighthouse"],

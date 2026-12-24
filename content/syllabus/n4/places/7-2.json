@@ -68,7 +68,7 @@
     ["nekomata", "いらっしゃいませ。ようこそ。", "Welcome. Come on in."],
     ["kappa", "こんばんは。予約をしたかっぱです。", "Good evening. I'm Kappa. I made a reservation."],
     ["nekomata", "かっぱさんですね。予約をチェックします。……はい、二人ですね。", "Kappa, yes. Let me check the reservation. … Yes, for two."],
-    ["you", "今夜は客が多いですね。", "There are a lot of guests tonight."],
+    ["kappa", "今夜は客が多いね。", "There are a lot of guests tonight."],
     ["you", "御主人はどこですか。", "Where is the master?"],
     ["nekomata", "病院にいます。今は私が一人で、客の世話をします。", "He's in the hospital. For now I look after the guests on my own."],
     ["you", "大変ですね。小さい部屋でもかまいません。", "That's hard work. Even a small room is fine."],

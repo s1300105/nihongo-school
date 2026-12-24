@@ -228,7 +228,7 @@
     ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too."],
     ["you", "スプーンを六本ください。いくらですか。", "Six spoons, please. How much is it?"],
     ["tanuki", "千二百円です。", "It's 1,200 yen."],
-    ["you", "ありがとうございます。", "Thank you."]
+    ["you", "はい。お皿もスプーンも安いですね。", "OK. The plates and the spoons are both cheap, aren't they?"]
   ],
   "questions": [
     ["How many plates do you buy?", "Six", "Five", "One"],

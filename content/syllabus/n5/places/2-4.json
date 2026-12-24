@@ -180,7 +180,7 @@
     ["you", "高いです。", "That's expensive."],
     ["tanuki", "この小さいりんごは百円です。安いです。", "This small apple is 100 yen. It's cheap."],
     ["you", "その小さいりんごを二つください。", "Two of those small apples, please."],
-    ["tanuki", "ありがとうございます。", "Thank you."]
+    ["tanuki", "はい、二百円です。", "Sure, that's 200 yen."]
   ],
   "questions": [
     ["Why don't you buy the first apple?", "It's expensive", "It's small", "It's cheap"],

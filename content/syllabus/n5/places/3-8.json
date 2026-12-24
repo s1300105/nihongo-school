@@ -67,7 +67,7 @@
     ["tanuki", "千円です。", "That's 1,000 yen."],
     ["you", "電車は何時に出ますか。", "What time does the train leave?"],
     ["tanuki", "十一時に出ます。十一時半に町に着きますよ。", "It leaves at 11:00. It arrives in the town at 11:30."],
-    ["you", "ありがとうございます。", "Thank you."]
+    ["you", "十一時ですね。かっぱさんの切符はこれです。", "11:00, right? Kappa, here's your ticket."]
   ],
   "questions": [
     ["How many tickets do you buy?", "Two", "One", "Three"],

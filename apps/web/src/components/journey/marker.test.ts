@@ -64,4 +64,34 @@ describe("the markers of the squares behind the kappa's head (app-108)", () => {
     expect(clearHead(o, at, 600).side).toBe(1);
     expect(clearHead(o, at, 600, -1).side).toBe(-1);
   });
+
+  // Square 16 of Tanuki's Market with letters at 130% (review of #838): 17 went right, onto 18.
+  it("take the ones in their way along, so that no two overlap more than before", () => {
+    for (const side of [1, -1] as const) {
+      const row: Mark[] = [{ x: 300 - side * 6, y: 104, r: 23.5 }, { x: 300 + side * 26, y: 90, r: 23.5 }, { x: 300 + side * 60, y: 84, r: 23.5 }];
+      for (const last of [0, 1, -1]) {
+        const { markers } = clearHead(row, at, 600, last);
+        expect(markers.some(covers)).toBe(false);
+        for (const [i, a] of markers.entries())
+          for (const [j, b] of markers.entries())
+            if (i < j) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(Math.min(Math.hypot(row[i].x - row[j].x, row[i].y - row[j].y), 23.5) - 0.01);
+      }
+    }
+  });
+
+  it("two side by side behind the head do not end up as one", () => {
+    const { markers } = clearHead([{ x: 295, y: 110, r: 18 }, { x: 315, y: 110, r: 18 }], at, 600);
+    expect(Math.abs(markers[0].x - markers[1].x)).toBeGreaterThanOrEqual(17.99);
+  });
+
+  it("keep to their side as the kappa walks past, however far that is, until none is in the way", () => {
+    let side = 0;
+    const sides = new Set<number>();
+    for (let x = 340; x >= 260; x--) {
+      side = clearHead([{ x: 300, y: 108, r: 18 }], { ...at, x }, 600, side).side;
+      sides.add(side);
+    }
+    expect([...sides]).toEqual([0, -1]);
+    expect(clearHead([{ x: 400, y: 108, r: 18 }], at, 600, side).side).toBe(0);
+  });
 });

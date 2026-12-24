@@ -48,25 +48,44 @@ const FROM_HEAD = 2;
 
 /**
  * Moves the markers that would cover the kappa's head to one side of it, each no further than it takes: where the
- * squares of a set follow the road away from you, the next ones stand right behind the kappa. All go to the same side
- * (the one last taken, while it is as good) and keep their height, so they stay in the road's order, apart as before.
+ * squares of a set follow the road away from you, the next ones stand right behind the kappa. They keep their height,
+ * and one in their way goes on ahead of them, so that no two overlap more than on the road (or than by half). They all
+ * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room for them in the frame:
+ * else they would jump over the head as the kappa walks.
  */
 export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
   const r = Math.max(0, feet - head) * HEAD;
   const y = head + r;
-  // For each marker, how far from the head's middle it has to be across, at its height (0: it is clear as it is).
-  const needs = markers.map((m) => {
-    const need = m.r + r + FROM_HEAD;
-    const dy = Math.abs(m.y - y);
-    const across = dy < need ? Math.sqrt(need * need - dy * dy) : 0;
-    return Math.abs(m.x - x) < across ? across : 0;
-  });
-  if (needs.every((n) => n === 0)) return { markers: [...markers], side: 0 };
-  const cost = (side: number) =>
-    markers.reduce((sum, m, i) => {
-      const to = x + side * needs[i];
-      return needs[i] ? sum + Math.abs(to - m.x) + (to < m.r || to > width - m.r ? 1000 : 0) : sum;
-    }, 0) * (side === lastSide ? 0.6 : 1);
-  const side = cost(1) <= cost(-1) ? 1 : -1;
-  return { markers: markers.map((m, i) => (needs[i] ? { ...m, x: x + side * needs[i] } : m)), side };
+  /** How far across from a point one has to be, `dy` above or below it, to be `need` away. */
+  const across = (need: number, dy: number) => (Math.abs(dy) < need ? Math.sqrt(need * need - dy * dy) : 0);
+  const fromHead = markers.map((m) => across(m.r + r + FROM_HEAD, m.y - y));
+  if (markers.every((m, i) => Math.abs(m.x - x) >= fromHead[i])) return { markers: [...markers], side: 0 };
+
+  const going = (side: 1 | -1) => {
+    const xs = markers.map((m) => m.x);
+    const settled: number[] = [];
+    for (const i of markers.map((_, k) => k).sort((a, b) => side * (markers[a].x - markers[b].x))) {
+      const m = markers[i];
+      // (past the head, then past each one before it, the nearest first)
+      if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
+      for (const k of settled.sort((a, b) => side * (xs[a] - xs[b]))) {
+        const o = markers[k];
+        const apart = across(Math.min(Math.hypot(o.x - m.x, o.y - m.y), (o.r + m.r) / 2), o.y - m.y);
+        if (Math.abs(xs[i] - xs[k]) < apart) xs[i] = xs[k] + side * apart;
+        if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
+      }
+      settled.push(i);
+    }
+    const inside = (at: number, m: Mark) => at >= m.r && at <= width - m.r;
+    return {
+      side,
+      markers: markers.map((m, i) => (xs[i] === m.x ? m : { ...m, x: xs[i] })),
+      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m)),
+      moved: markers.reduce((sum, m, i) => sum + Math.abs(xs[i] - m.x), 0),
+    };
+  };
+  const [right, left] = [going(1), going(-1)];
+  const [last, other] = lastSide === -1 ? [left, right] : [right, left];
+  const best = last.fits === other.fits ? (lastSide !== 0 || last.moved <= other.moved ? last : other) : last.fits ? last : other;
+  return { markers: best.markers, side: best.side };
 }

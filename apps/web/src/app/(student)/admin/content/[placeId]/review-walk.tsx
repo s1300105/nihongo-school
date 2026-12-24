@@ -29,7 +29,7 @@ import {
   TypeView,
 } from "@/components/play/views";
 import { GlossaryProvider } from "@/components/word-card";
-import { shownOf, type Review, type Step } from "@/lib/admin-review";
+import { forEveryone, SCOPE_LABEL, shownOf, type Review, type Scope, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
 import { CHARACTERS } from "@/lib/mascot";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
@@ -92,9 +92,14 @@ export function ReviewWalk({
     return () => window.removeEventListener("keydown", onKey);
   }, [at, go]);
 
-  const done = steps.filter((s) => reviews.has(s.key)).length;
+  // What counts as checked, and what is left to check: the screens every student gets. A student's own are not all to be
+  // seen here, so they are not counted (their sentences are checked at the places they come from).
+  const common = steps.filter(forEveryone);
+  const done = common.filter((s) => reviews.has(s.key)).length;
   const problems = steps.filter((s) => reviews.get(s.key)?.verdict === "problem" && !reviews.get(s.key)?.resolved).length;
-  const nextOpen = steps.findIndex((s, i) => i > at && !reviews.has(s.key));
+  const open = (s: Step) => forEveryone(s) && !reviews.has(s.key);
+  const ahead = steps.findIndex((s, i) => i > at && open(s));
+  const nextOpen = ahead >= 0 ? ahead : steps.findIndex((s, i) => i < at && open(s));
   const gate = step?.kind === "exercise" ? (gates[step.lesson] ?? null) : null;
 
   if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
@@ -103,8 +108,9 @@ export function ReviewWalk({
       <div ref={frame} className="min-w-0 scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
           <span className="rounded-full bg-stone-100 px-3 py-1 text-stone-600">
-            確認 {done}/{steps.length}
+            全員共通の確認 {done}/{common.length}
           </span>
+          {common.length < steps.length ? <span className="text-stone-400">生徒ごとに変わる画面 {steps.length - common.length}（数えません）</span> : null}
           {problems ? <span className="rounded-full bg-rose-100 px-3 py-1 text-rose-700">未対応の問題 {problems}</span> : null}
           <span className="text-stone-400">← → で前後の画面へ</span>
           {nextOpen >= 0 ? (
@@ -125,8 +131,9 @@ export function ReviewWalk({
           <button type="button" onClick={() => go(at - 1)} disabled={at === 0} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
             <ChevronLeft className="size-4" aria-hidden /> 前へ
           </button>
-          <span className="text-sm font-extrabold text-stone-500">
+          <span className="flex flex-wrap items-center justify-center gap-2 text-sm font-extrabold text-stone-500">
             {step.part}・{step.n}
+            {step.kind === "exercise" ? <ScopeBadge scope={step.scope} /> : null}
           </span>
           <button type="button" onClick={() => go(at + 1)} disabled={at === steps.length - 1} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
             次へ <ChevronRight className="size-4" aria-hidden />
@@ -165,6 +172,9 @@ export function ReviewWalk({
                     >
                       <StatusDot status={statusOf(reviews.get(s.key))} />
                       <span className="w-5 shrink-0 text-right text-stone-400">{s.n}</span>
+                      {s.kind === "exercise" && s.scope !== "shared" ? (
+                        <span className="shrink-0 rounded bg-amber-100 px-1 text-[0.65rem] font-black text-amber-800">{s.scope === "review" ? "復習" : "2回目"}</span>
+                      ) : null}
                       <span className="shrink-0">{s.kind === "call" ? "電話" : s.kind === "meet" ? "出会い" : shownOf(s).kind}</span>
                       {s.kind !== "call" && s.kind !== "meet" && <span className="truncate font-medium text-stone-400">{shownOf(s).text.replace(/^[^：]*：/, "")}</span>}
                     </button>
@@ -178,6 +188,11 @@ export function ReviewWalk({
     </div>
   );
 }
+
+/** Whether every student gets the screen, or it is made for each. */
+const ScopeBadge = ({ scope }: { scope: Scope }) => (
+  <span className={`rounded-full px-2.5 py-0.5 text-xs font-black ${scope === "shared" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{SCOPE_LABEL[scope]}</span>
+);
 
 /** One screen in a frame like the lesson's, with its Check button and feedback bar. */
 function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | null; index: number; count: number }) {

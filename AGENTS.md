@@ -92,7 +92,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と場所への割り当て（`n5/places.txt`）、場所ごとの教材 | CSV・JSON |
@@ -101,6 +101,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |
 | `tools/world/` | 町の 3D の地図を作る Blender のスクリプト | Python |
 | `tools/syllabus/` | 語彙と文法の一覧を作る・割り当てを検査する・DB へ入れる SQL | Python |
+| `tools/speech-check/` | 録音を機械で聞いて、読み・高低・音切れを点検し、直しを選ぶ（使い方はその中の `README.md`） | Python |
 | `tools/requests/` | 依頼の記録欄を検査し、`docs/依頼/` の一覧を作り直す（CI でも走る） | Python |
 | `tools/movies/`・`tools/sounds/` | 動画をアプリ用に変換する・効果音を作る | Shell・Python |
 | `.github/workflows/requests-automerge.yml` | `docs/依頼/` と `docs/計画.md` だけを変える PR を、CI が通ったら自動で `main` に入れる | YAML |

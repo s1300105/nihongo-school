@@ -70,7 +70,7 @@
   ],
   "homework": [
     ["窓を[開けたと]、海が見えます。", "開けると", "開けれと", "When you open the window, you can see the sea.", "Before と (always), use the plain dictionary form: 開けると."],
-    ["時計[を]直りました。", "が", "に", "The clock is fixed.", "直る happens by itself, so it takes が. With を, use 直す."],
+    ["時計[を]直りました。", "が", "に", "The clock is fixed.", "直る says what happens to the thing, so the thing takes が. With を, use 直す."],
     ["かっぱさんが時計を[直りました]。", "直しました", "直すました", "Kappa fixed the clock.", "Someone did it (を), so use 直す: 直しました."],
     ["この時計は[動くません]。", "動きません", "動かません", "This clock doesn't work.", "The ます form of 動く is 動きます; the negative is 動きません."]
   ],

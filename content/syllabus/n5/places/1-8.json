@@ -83,7 +83,7 @@
       ["you", "日本語の学生です。", "Say your friend is a student of Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
       ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I'm a Japanese language teacher."],
       ["you", "よろしくおねがいします、先生。", "Ask the teacher to look after your friend.", ["よろしくおねがいします。", "先生、よろしくおねがいします。"], ["おやすみなさい、先生。", "さようなら、先生。"]],
-      ["kitsune", "はい、よろしくおねがいします。さようなら！", "Yes, I look forward to getting to know you. Goodbye!"]
+      ["kitsune", "はい、よろしくおねがいします。さようなら！", "Of course. I look forward to meeting your friend. Goodbye!"]
     ]
   }
 }

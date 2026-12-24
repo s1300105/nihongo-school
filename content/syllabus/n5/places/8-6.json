@@ -106,7 +106,7 @@
       ["tengu", "もしもし、てんぐです。雨は大丈夫ですか。", "Hello, this is Tengu. Are you all right in the rain?"],
       ["you", "はい、大丈夫です。三十分ぐらい待ちました。", "Say you're fine; you waited about 30 minutes.", ["大丈夫です。三十分ぐらい待ちました。", "はい。三十分ぐらい待ちました。"], ["いいえ、雨が好きです。", "はい、三十分ぐらい寝ました。"]],
       ["tengu", "今、天気はどうですか。", "How's the weather now?"],
-      ["you", "いい天気になりました。", "Say the weather has turned nice.", ["晴れになりました。", "もう晴れました。", "今、いい天気です。", "晴れています。"], ["まだ雨です。", "雪になりました。"]],
+      ["you", "いい天気になりました。", "Say the weather has turned nice.", ["晴れになりました。", "もう晴れました。"], ["まだ雨です。", "雪になりました。"]],
       ["tengu", "上は風が強いですよ。寒いです。コートはありますか。", "The wind is strong up here. It's cold. Do you have coats?"],
       ["you", "はい、あります。", "Say yes, you do.", ["はい、コートがあります。", "はい、持っています。"], ["いいえ、要ります。", "はい、います。"]],
       ["tengu", "提灯さんは元気ですか。", "Is Chochin all right?"],

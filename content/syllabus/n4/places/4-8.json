@@ -74,7 +74,7 @@
   "homework": [
     ["窓を[閉めないければ]なりません。", "閉めなければ", "閉めなくれば", "We have to close the windows.", "Drop the い of 閉めない and add ければ: 閉めなければなりません."],
     ["朝まで[待つなければ]なりません。", "待たなければ", "待ちなければ", "We have to wait until morning.", "Use the ない form: 待たない → 待たなければ."],
-    ["カーテン[を]揺れています。", "が", "に", "The curtains are swaying.", "揺れる happens by itself, so it takes が."],
+    ["カーテン[を]揺れています。", "が", "に", "The curtains are swaying.", "揺れる says what happens to the thing, so the thing takes が."],
     ["[ひどいな]風ですね。", "ひどい", "ひどく", "What a terrible wind.", "An い-adjective goes straight before a noun: ひどい風."]
   ],
   "translate": [

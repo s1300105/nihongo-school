@@ -143,6 +143,10 @@ describe("buildPlaceLesson", () => {
           exercises.forEach((x, j) => {
             const last = exercises[j - 1];
             if (x.kind === "fill" && last?.kind === "choice") expect(x.say).not.toBe(last.prompt);
+            if (x.kind !== "fill") return;
+            // (review-60) nor the same gap twice in a lesson, nor beside against next to: 財布はコップの横／隣にあります
+            expect(exercises.slice(0, j).some((o) => o.kind === "fill" && o.before === x.before && o.after === x.after)).toBe(false);
+            expect(x.options.filter((o) => ["そば", "近く", "横", "隣"].includes(o)).length).toBeLessThanOrEqual(1);
           });
         }
     });

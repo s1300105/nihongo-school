@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
-import { makeKit } from "./kit";
+import { makeKit, sameMeaning } from "./kit";
 
 const w = (code: string, label: string, meaning: string, category?: string): BuiltWord => ({
   code,
@@ -141,5 +141,13 @@ describe("readingOf with the same kanji's other readings", () => {
     expect(x.options).not.toContain("いちにん");
     expect(x.note).toBeUndefined();
     expect(x.asksReading).toBe(true);
+  });
+});
+
+describe("sameMeaning", () => {
+  it("takes the words for a place beside something as one: 財布は時計の＿にありました (review-60)", () => {
+    const words = [["そば", "near"], ["近く", "nearby"], ["横", "side"], ["隣", "next door to"]].map(([label, meaning]) => ({ label, meaning }));
+    for (const a of words) for (const b of words) expect(sameMeaning(a, b), `${a.label} ${b.label}`).toBe(true);
+    expect(sameMeaning(words[2], { label: "上", meaning: "on top of" })).toBe(false);
   });
 });

@@ -42,6 +42,10 @@ export type WorldOptions = {
   free: () => Promise<void>;
   /** Whether the map is on the screen: its batches are then made a few in each frame. */
   showing: () => boolean;
+  /** Whether what is asked of the map waits for its tiles (a drag): the batches are then made in fewer frames. */
+  awaited: () => boolean;
+  /** What is slow in dressing a material for the first time, in steps, done before its batch is made. */
+  prepare: (material: THREE.Material) => Iterable<unknown>;
   /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
   dress: (mesh: THREE.Mesh) => void;
   /** Called with a batch as it is replaced, and with a material no loaded tile uses any more. */
@@ -183,8 +187,8 @@ export function createWorld(o: WorldOptions) {
     batches.delete(name);
   }
 
-  /** What it takes to draw the tiles that are in: a job for each material whose pieces changed, then the clearing up. */
-  function plan(): (() => void)[] {
+  /** What it takes to draw the tiles that are in: step by step: each material whose pieces changed, then the clearing up. */
+  function plan(): Iterable<unknown> {
     dirty = false;
     // what to draw, by material name
     type Item = { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] };
@@ -219,9 +223,10 @@ export function createWorld(o: WorldOptions) {
       });
       for (const p of kit.get(key) ?? []) add(p, stands.map((m) => m.clone().multiply(p.matrix)), from);
     }
-    const jobs = [...byName].flatMap(([name, { material, items, of }]) => {
-      if (batches.get(name)?.of === of) return [];
-      return () => {
+    function* work() {
+      for (const [name, { material, items, of }] of byName) {
+        if (batches.get(name)?.of === of) continue;
+        yield* o.prepare(material);
         let meshes: THREE.Mesh[];
         try {
           meshes = [batch(material, items)];
@@ -247,9 +252,8 @@ export function createWorld(o: WorldOptions) {
           root.add(m);
         }
         batches.set(name, { of, meshes });
-      };
-    });
-    const clear = () => {
+        yield;
+      }
       for (const name of [...batches.keys()]) if (!byName.has(name)) undraw(name);
       // materials nothing loaded uses any more
       const inKit = new Set<THREE.Material>();
@@ -260,8 +264,8 @@ export function createWorld(o: WorldOptions) {
         o.retire(m);
         m.dispose();
       }
-    };
-    return [...jobs, clear];
+    }
+    return work();
   }
 
   let gone = false;
@@ -272,12 +276,13 @@ export function createWorld(o: WorldOptions) {
     if (making) return making;
     if (!dirty || gone) return Promise.resolve();
     if (!o.showing()) {
-      for (const job of plan()) job();
+      const left = plan()[Symbol.iterator]();
+      while (!left.next().done);
       return Promise.resolve();
     }
     return (making = (async () => {
       try {
-        while (dirty && !gone) await inTurns(plan(), o.free, () => dirty || gone);
+        while (dirty && !gone) await inTurns(plan(), { ready: o.free, off: () => dirty || gone, awaited: o.awaited });
       } finally {
         making = null;
       }

@@ -64,7 +64,7 @@
     ["chochin", "七時から歌があります。一緒に歌いませんか。", "There's singing from 7:00. Won't you sing with me?"],
     ["you", "私は歌が下手です。", "I'm bad at singing."],
     ["kappa", "提灯さんは歌が上手ですよ。", "Chochin is good at singing."],
-    ["chochin", "かっぱさんは何が上手ですか。", "Kappa, what are you good at?"],
+    ["chochin", "かっぱさんは何が好きですか。", "Kappa, what do you like?"],
     ["kappa", "私はスポーツが好きです。よく泳ぎます！", "I like sports. I swim a lot!"],
     ["you", "はい、一緒に歌いましょう！", "OK, let's sing together!"]
   ],

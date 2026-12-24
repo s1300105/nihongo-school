@@ -322,6 +322,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     // (nor the same question twice in a row: two ways of asking a word can both fall back to its meaning)
     const last = out.at(-1);
     if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
+    // (nor the same gap in the same sentence twice in a lesson, with only the options in another order)
+    if (x.kind === "fill" && out.some((o) => o.kind === "fill" && o.before === x.before && o.after === x.after)) return false;
     // (nor a gap in the sentence just read, to be copied from memory; nor its meaning, when a card just gave it)
     if (kit.copied(x) || onCard(x)) return false;
     out.push(x);

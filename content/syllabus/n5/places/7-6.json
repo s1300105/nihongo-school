@@ -121,7 +121,7 @@
       ["you", "はい、三つあります。", "Say yes, there are three bags.", ["はい、荷物は三つあります。", "三つあります。", "はい、全部あります。三つです。"], ["はい、三人います。", "いいえ、ありません。"]],
       ["tanuki", "晩ご飯は八時です。部屋で食べますか。", "Dinner is at 8:00. Will you eat in your room?"],
       ["you", "はい、部屋で食べます。", "Say yes, you'll eat in the room.", ["部屋で食べます。", "はい、部屋で食べたいです。", "はい、食べます。"], ["はい、台所で食べます。", "はい、部屋で飲みます。"]],
-      ["tanuki", "八時まで、一階で遊びませんか。テレビや本がありますよ。", "Won't you play on the 1st floor until 8:00? There's a TV, books and so on."],
+      ["tanuki", "八時まで、一階で遊びませんか。テレビや本がありますよ。", "Would you like to spend some time on the 1st floor until 8:00? There's a TV, books and so on."],
       ["you", "階段はどちらですか。", "Ask which way the stairs are.", ["階段はどこですか。"], ["台所はどちらですか。", "エレベーターはどちらですか。"]],
       ["tanuki", "廊下の右です。部屋の鍵を閉めてくださいね。", "On the right side of the hallway. Please lock your room, OK?"],
       ["you", "はい、鍵を閉めます。", "Say OK, you'll lock it.", ["はい、閉めます。"], ["はい、鍵を開けます。", "いいえ、閉めません。"]],

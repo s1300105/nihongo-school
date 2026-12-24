@@ -61,7 +61,7 @@
   ],
   "dialogue": [
     ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],
-    ["you", "鬼さんの太鼓は、町の番組に出ますね。", "Your drumming will be on the town's program, Oni."],
+    ["you", "鬼さんの太鼓は、町の番組に出ますね。", "Your drumming will be on the town's TV program, Oni."],
     ["oni", "うん。お祭りの写真も、美術館の展覧会に出るんだ。", "Yeah. The festival photos will be in an exhibition at the art museum too."],
     ["kappa", "鬼さん、すごい！ほかに趣味はある？", "Oni, amazing! Any other hobbies?"],
     ["oni", "柔道もするよ。春は城の前で花見をするから、また来てね。", "I do judo too. In spring we go cherry-blossom viewing in front of the castle, so come again."],
@@ -88,7 +88,7 @@
     {"title": "Festival night", "lines": [
       ["今夜は特別な夜でした。", "Tonight was a special night."],
       ["人がどんどん集まりました。", "More and more people gathered."],
-      ["鬼さんの太鼓は町の[美術館]に出ます。", "番組", "番組な", "Oni's drumming will be on the town's program.", "TV shows are 番組; the photos go to the art museum."]
+      ["鬼さんの太鼓は町の[美術館]に出ます。", "番組", "番組な", "Oni's drumming will be on the town's TV program.", "TV shows are 番組; the photos go to the art museum."]
     ]},
     {"title": "Spring", "lines": [
       ["鬼さんは柔道もします。", "Oni does judo too."],

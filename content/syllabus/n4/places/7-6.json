@@ -4,7 +4,7 @@
     "複雑": ["complicated", "予約の紙は複雑です。", "The booking sheet is complicated."],
     "仕方": ["way (of doing); (no) choice", "仕方がありません。", "It can't be helped."],
     "丁寧": ["polite; careful", "猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
-    "公務員": ["civil servant; public official", "あの客は公務員です。", "That guest over there is a public official."]
+    "公務員": ["government worker; civil servant", "あの客は公務員です。", "That guest over there is a government worker."]
   },
   "grammar": {
     "G144": {
@@ -28,8 +28,8 @@
     ["料理の仕方を教えてください。", "Please teach me how to cook."],
     ["猫又さんは丁寧に謝りました。", "Nekomata apologized politely."],
     ["丁寧な字で書いてください。", "Please write in neat handwriting."],
-    ["公務員の客にも、丁寧に話します。", "I speak politely to the guest who is a public official too."],
-    ["あの客は公務員です。", "That guest over there is a public official."],
+    ["公務員の客にも、丁寧に話します。", "I speak politely to the guest who works for the government too."],
+    ["あの客は公務員です。", "That guest over there is a government worker."],
     ["公務員の仕事で、この町に来ました。", "They came to this town for their work as an official.", ["この町に公務員の仕事で来ました。"]],
     ["予約したのに、部屋がありません。", "Even though I booked, there's no room."],
     ["約束したのに、来ませんでした。", "Even though we promised, they didn't come."],
@@ -40,13 +40,13 @@
     ["予約の紙が複雑なので、間違えてしまいました。", "The booking sheet is complicated, so I went and made a mistake."],
     ["猫又さんは、予約の仕方を変えました。", "Nekomata changed the way of taking bookings."],
     ["丁寧に説明したのに、客は怒りました。", "Even though I explained carefully, the guest got angry."],
-    ["公務員の客は、丁寧な人でした。", "The guest who is a public official was a polite person."],
+    ["公務員の客は、丁寧な人でした。", "The guest who works for the government was a polite person."],
     ["不便でも、静かな町が好きです。", "Even if it's inconvenient, I like a quiet town."],
     ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone.", ["複雑なのに、猫又さんは予約を全部一人で見ました。", "複雑なのに、猫又さんは予約を一人で全部見ました。"]],
     ["遅れたのは、仕方がありません。", "Being late can't be helped."],
     ["丁寧に話すのは、難しいです。", "Speaking politely is difficult."],
     ["急いで来たのに、部屋がありませんでした。", "Even though I hurried here, there was no room."],
-    ["公務員の客は、部屋がなくても怒りませんでした。", "The guest who is a public official didn't get angry even without a room."],
+    ["公務員の客は、部屋がなくても怒りませんでした。", "The guest who works for the government didn't get angry even without a room."],
     ["この旅館は、予約する必要があります。", "You need to book at this inn."],
     ["謝る必要はありません。", "There's no need to apologize."],
     ["予約の紙を、丁寧に見る必要があります。", "You need to look at the booking sheet carefully.", ["丁寧に予約の紙を見る必要があります。"]],
@@ -66,9 +66,9 @@
     ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thank you. Then I'll put futons out for you."]
   ],
   "questions": [
-    ["What is the official's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
+    ["What is the government worker's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
     ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Nekomata was sleepy", "The phone was broken"],
-    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the official's room"]
+    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the government worker's room"]
   ],
   "homework": [
     ["予約[したけど]のに、部屋がありません。", "した", "する", "Even though I booked, there's no room.", "Put the plain form straight before のに: 予約したのに."],
@@ -80,11 +80,11 @@
     ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便."],
     ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑."],
     ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is 仕方がありません."],
-    ["That guest over there is a public official.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “public official”, so it is 公務員."]
+    ["That guest over there is a government worker.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “government worker”, so it is 公務員."]
   ],
   "essay": [
     {"title": "No room", "lines": [
-      ["夜おそく、公務員の客が来ました。", "Late at night, a guest who is a public official arrived."],
+      ["夜おそく、公務員の客が来ました。", "Late at night, a guest who works for the government arrived."],
       ["その客は予約[したけど]のに、部屋がありませんでした。", "した", "する", "Even though that guest had booked, there was no room.", "Put the plain form straight before のに: したのに."],
       ["猫又さんは、丁寧に謝りました。", "Nekomata apologized politely."]
     ]},
@@ -96,10 +96,10 @@
   ],
   "call": {
     "from": "nekomata",
-    "about": "Nekomata calls you outside, once the official is settled in your room.",
+    "about": "Nekomata phones while you're outside, once the guest has settled into your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who's a government worker is resting in the room."],
+      ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who works for the government is resting in the room."],
       ["you", "よかったです。", "Say that's good.", ["それはよかったです。", "よかったですね。"], ["よくなかったです。", "残念です。"]],
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],

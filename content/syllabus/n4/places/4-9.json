@@ -4,7 +4,7 @@
     "やっと": ["finally (after a long wait)", "やっと晴れました。", "It finally cleared up."],
     "すっかり": ["completely", "空はすっかり青くなりました。", "The sky turned completely blue."],
     "残念": ["too bad; a pity", "残念ですね。", "That's a pity."],
-    "だいぶ": ["quite a lot; much", "風はだいぶ弱くなりました。", "The wind has got much weaker."]
+    "だいぶ": ["quite a lot; much", "風はだいぶ弱くなりました。", "The wind has gotten much weaker."]
   },
   "grammar": {
     "G139": {
@@ -25,7 +25,7 @@
     ["残念ですね。", "That's a pity."],
     ["花が落ちて、残念です。", "The flowers fell, which is a pity."],
     ["今日帰るのは残念です。", "It's a pity to go home today."],
-    ["風はだいぶ弱くなりました。", "The wind has got much weaker."],
+    ["風はだいぶ弱くなりました。", "The wind has gotten much weaker."],
     ["だいぶ寒くなりましたね。", "It's got quite cold."],
     ["熱はだいぶ下がりました。", "The fever has gone down a lot."],
     ["もう逃げなくてもいいです。", "You don't have to run anymore."],
@@ -37,7 +37,7 @@
     ["やっと台風が終わりました。", "The typhoon is finally over.", ["台風がやっと終わりました。"]],
     ["台風はすっかり遠くに行きました。", "The typhoon has gone far away completely.", ["台風は遠くにすっかり行きました。"]],
     ["とうとう船が出ました。", "At last, the boats went out.", ["船がとうとう出ました。"]],
-    ["海はだいぶ静かになりました。", "The sea has got much calmer."],
+    ["海はだいぶ静かになりました。", "The sea has gotten much calmer."],
     ["残念ですが、私たちは出発しなければなりません。", "It's a pity, but we have to leave."],
     ["やっと寝ます。", "Finally, I'll sleep."],
     ["すっかり元気になりました。", "I've got completely well."],
@@ -53,7 +53,7 @@
   "dialogue": [
     ["amabie", "やっと朝になったね。", "Morning's finally here."],
     ["you", "空はすっかり青くなりましたね。", "The sky has turned completely blue."],
-    ["kappa", "風もだいぶ弱くなったよ。", "The wind has got a lot weaker too."],
+    ["kappa", "風もだいぶ弱くなったよ。", "The wind has gotten a lot weaker too."],
     ["amabie", "もう逃げなくてもいいね。カーテンも閉めなくてもいいよ。", "We don't have to run anymore. We don't need to keep the curtains shut either."],
     ["you", "よかったです。でも、今日、私たちは出発しなければなりません。", "That's good. But we have to leave today."],
     ["amabie", "残念だね。でも、ありがとう。また来てね。", "That's a pity. But thank you. Come again."]
@@ -72,7 +72,7 @@
   "translate": [
     ["It finally cleared up.", "[だいぶ]晴れました。", "やっと", "やっとに", "The teacher wrote “finally”, so it is やっと; だいぶ is quite a lot."],
     ["I completely forgot.", "[やっと]忘れました。", "すっかり", "すっかりに", "The teacher wrote “completely”, so it is すっかり."],
-    ["The wind has got much weaker.", "風は[とうとう]弱くなりました。", "だいぶ", "だいぶに", "The teacher wrote “much”, so it is だいぶ; とうとう is at last."],
+    ["The wind has gotten much weaker.", "風は[とうとう]弱くなりました。", "だいぶ", "だいぶに", "The teacher wrote “much”, so it is だいぶ; とうとう is at last."],
     ["In the end, the typhoon came.", "[すっかり]台風が来ました。", "とうとう", "とうとうに", "The teacher wrote “in the end”, so it is とうとう."]
   ],
   "essay": [
@@ -97,7 +97,7 @@
       ["amabie", "村の人たちは、もう灯台に来なくてもいいよね。", "The villagers don't have to come to the lighthouse anymore, right?"],
       ["you", "はい、来なくてもいいです。", "Say yes, they don't have to.", ["来なくてもいいです。"], ["はい、来なければなりません。", "いいえ、来なくてもいいです。"]],
       ["amabie", "風はもう大丈夫？", "Is the wind all right now?"],
-      ["you", "はい、だいぶ弱くなりました。", "Say yes, it has got much weaker.", ["だいぶ弱くなりました。"], ["はい、だいぶ強くなりました。", "いいえ、だいぶ弱くなりました。"]],
+      ["you", "はい、だいぶ弱くなりました。", "Say yes, it has gotten much weaker.", ["だいぶ弱くなりました。"], ["はい、だいぶ強くなりました。", "いいえ、だいぶ弱くなりました。"]],
       ["amabie", "よかった。ありがとう。またね。", "Good. Thank you. See you."],
       ["you", "はい、また来ます。しつれいします。", "Say you'll come again, then end the call politely.", ["また来ます。しつれいします。", "はい、また行きます。しつれいします。"], ["はい、もう行きません。しつれいします。", "いいえ、また来ます。しつれいします。"]],
       ["amabie", "待っているよ。", "I'll be waiting."]

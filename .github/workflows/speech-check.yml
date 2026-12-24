@@ -1,0 +1,14 @@
+name: Speech check
+on:
+  push:
+    branches: [claude/project-thread-w2arft]
+    paths: [tools/speech-check/run.json, .github/workflows/speech-check.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: nproc; free -g; echo hello > out.txt; curl -sI https://juisviyadgpcpqgxukog.supabase.co/storage/v1/object/public/speech/nanami/00398b919e4f35af.mp3 | head -1
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: out.txt, retention-days: 3 }

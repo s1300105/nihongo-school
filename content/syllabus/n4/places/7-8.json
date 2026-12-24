@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["猫又さんは優しいですね。", "Nekomata is so kind."],
+    ["猫又さんは優しいですね。", "Nekomata is so kind.", ["猫又さんは優しいです。"]],
     ["はなちゃんは優しい子です。", "Hana is a kind child."],
     ["優しい声で話してください。", "Please speak in a gentle voice."],
     ["かっぱさんは、子どもに優しいです。", "Kappa is kind to children."],
@@ -41,7 +41,7 @@
     ["明日も、おいでになりますか。", "Will you come tomorrow too?"],
     ["客は、遠い町からおいでになりました。", "The guest came from a faraway town."],
     ["猫又さんをご存じですか。", "Do you know Nekomata?"],
-    ["この町を、よくご存じですね。", "You know this town well.", ["よくこの町をご存じですね。"]],
+    ["この町を、よくご存じですね。", "You know this town well.", ["よくこの町をご存じですね。", "この町を、よくご存じです。", "よくこの町をご存じです。"]],
     ["優しい猫又さんは、客と丁寧に会話します。", "Kind Nekomata speaks politely with the guests.", ["優しい猫又さんは丁寧に客と会話します。"]],
     ["はなちゃんは、猫又さんの会話を聞いていました。", "Hana was listening to Nekomata's conversation."],
     ["客は、お茶を召し上がって、喜びました。", "The guest had the green tea and was pleased."],

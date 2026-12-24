@@ -23,7 +23,7 @@
     ["島を案内します。", "I'll show you around the island."],
     ["人魚さんが島を案内してくれました。", "Ningyo showed us around the island."],
     ["案内の人に聞きましょう。", "Let's ask the guide."],
-    ["いい場所ですね。", "It's a nice place."],
+    ["いい場所ですね。", "It's a nice place.", ["いい場所です。"]],
     ["学校はどの場所にありますか。", "Where is the school?"],
     ["この場所で待ちましょう。", "Let's wait at this spot."],
     ["地図に赤い線があります。", "There's a red line on the map.", ["赤い線が地図にあります。"]],

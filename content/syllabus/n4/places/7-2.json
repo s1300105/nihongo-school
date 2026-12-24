@@ -25,7 +25,7 @@
     ["旅館の予約をしました。", "I made a reservation at the inn."],
     ["予約をしたかっぱです。", "I'm Kappa. I made a reservation."],
     ["予約は二人です。", "The reservation is for two."],
-    ["今夜は客が多いですね。", "There are a lot of guests tonight."],
+    ["今夜は客が多いですね。", "There are a lot of guests tonight.", ["今夜は客が多いです。"]],
     ["旅館の客は、みんな夜の空を見に来ました。", "The inn's guests all came to see the night sky."],
     ["駐車場から、客の荷物を運びます。", "I carry the guests' luggage from the parking lot.", ["客の荷物を駐車場から運びます。"]],
     ["窓の近くの席に座りました。", "I sat in a seat near the window."],

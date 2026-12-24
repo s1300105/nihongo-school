@@ -33,7 +33,7 @@
     ["人が倍になりました。", "The number of people doubled."],
     ["百円を足してください。", "Please add 100 yen."],
     ["三と五を足すと、八です。", "Three plus five is eight.", ["五と三を足すと、八です。"]],
-    ["一億円はすごいですね。", "100 million yen is amazing."],
+    ["一億円はすごいですね。", "100 million yen is amazing.", ["一億円はすごいです。"]],
     ["町の人口は一億じゃありません。", "The town's population isn't 100 million."],
     ["レジで払ってください。", "Please pay at the register."],
     ["レジの前に人がたくさんいます。", "There are lots of people in front of the register.", ["人がレジの前にたくさんいます。"]],

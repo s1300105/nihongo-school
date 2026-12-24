@@ -191,7 +191,7 @@
     ["お菓子は九つですか。", "Nine sweets?", ["お菓子は九個ですか。"]],
     ["大きいお皿を二枚おねがいします。", "Two big plates, please.", ["大きいお皿を二枚ください。", "大きなお皿を二枚おねがいします。", "大きなお皿を二枚ください。"]],
     ["お皿は六枚ですよ。", "There are six plates.", ["お皿は六枚です。"]],
-    ["お皿は何枚ですか。", "How many plates are there?"],
+    ["お皿は何枚ですか。", "How many plates are there?", ["お皿はいくつですか。"]],
     ["パンを五枚おねがいします。", "Five slices of bread, please.", ["パンを五枚ください。"]],
     ["お皿は一枚五百円ですね。", "The plates are 500 yen each, right?"],
     ["箸はどれですか。", "Which ones are the chopsticks?"],

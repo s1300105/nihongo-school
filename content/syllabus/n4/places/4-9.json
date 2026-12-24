@@ -22,7 +22,7 @@
     ["空はすっかり青くなりました。", "The sky turned completely blue."],
     ["すっかり忘れました。", "I completely forgot."],
     ["道はすっかり乾きました。", "The road has dried completely."],
-    ["残念ですね。", "That's a pity."],
+    ["残念ですね。", "That's a pity.", ["残念です。"]],
     ["花が落ちて、残念です。", "The flowers fell, which is a pity."],
     ["今日帰るのは残念です。", "It's a pity to go home today."],
     ["風はだいぶ弱くなりました。", "The wind has gotten much weaker."],

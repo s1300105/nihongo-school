@@ -48,7 +48,7 @@
     ["このスーツケースは重いです。", "This suitcase is heavy."],
     ["スーツケースに服を入れました。", "I put clothes in the suitcase.", ["服をスーツケースに入れました。"]],
     ["スーツケースを船に運びました。", "We carried the suitcase onto the ship.", ["船にスーツケースを運びました。"]],
-    ["大きいスーツケースですね。", "That's a big suitcase."],
+    ["大きいスーツケースですね。", "That's a big suitcase.", ["大きいスーツケースです。"]],
     ["消しゴムを貸してください。", "Please lend me an eraser."],
     ["この消しゴムは誰のですか。", "Whose eraser is this?"],
     ["新しい消しゴムを買いました。", "I bought a new eraser."],

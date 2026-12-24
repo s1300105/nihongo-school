@@ -44,7 +44,7 @@
     ["壊れた物を捨てました。", "I threw away the broken things."],
     ["これは捨てません。", "I won't throw this away."],
     ["ごみはここに捨ててください。", "Please throw trash away here."],
-    ["ごみが多いですね。", "There's a lot of trash."],
+    ["ごみが多いですね。", "There's a lot of trash.", ["ごみが多いです。"]],
     ["ごみを外に出しました。", "I took the trash outside.", ["外にごみを出しました。"]],
     ["時計が壊れました。でも、私は時計を壊しませんでした。", "The clock broke. But I didn't break it."],
     ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],

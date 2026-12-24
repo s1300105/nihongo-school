@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildAccepts, buildIsRight } from "./build";
-import { plain, toTiles } from "./tiles";
+import { plain, toTileReadings, toTiles } from "./tiles";
 
 describe("answers", () => {
   it("accepts the sentence or another accepted order, ignoring punctuation", () => {
@@ -38,5 +38,15 @@ describe("a sentence built from what is heard", () => {
     expect(buildIsRight(other, buildAccepts({ ...x, say: x.answer }))).toBe(false);
     expect(buildIsRight(x.tiles, buildAccepts({ ...x, say: x.answer }))).toBe(true);
     expect(buildIsRight(other, buildAccepts(x))).toBe(true);
+  });
+});
+
+describe("toTileReadings", () => {
+  const t = (surface: string, reading: string, pos = "名詞", pos1 = "*") => ({ surface, reading, pos, pos1 });
+  it("reads 何語 as なにご and 何です as なんです, whatever the dictionary says", () => {
+    const desu = t("です", "デス", "助動詞");
+    expect(toTileReadings([t("何", "ナン"), t("語", "ゴ", "名詞", "接尾"), desu]).join("")).toBe("なにごです");
+    expect(toTileReadings([t("何", "ナニ"), desu]).join("")).toBe("なんです");
+    expect(toTileReadings([t("何", "ナニ"), t("を", "ヲ", "助詞")]).join("")).toBe("なにを");
   });
 });

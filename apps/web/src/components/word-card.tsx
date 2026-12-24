@@ -5,7 +5,8 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { Furigana, RubyText } from "@/components/furigana";
 import { useGate, useRuby, useRubyMixed } from "@/components/play/script";
 import { useModal } from "@/components/modal";
-import { speak, speakWord } from "@/components/play/sound";
+import { prepareTaps, speak, speakWord } from "@/components/play/sound";
+import { wordSpeechText } from "@/lib/speech";
 import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
 import { alignRuby, hideRuby, rubyOf, rubySlice, standsAlone, wordAt } from "@/lib/furigana";
@@ -16,6 +17,10 @@ import { type GlossEntry, glossSegments, verbGroup, wordForms } from "@/lib/glos
 export function WordCard({ entry, saved, onSave }: { entry: GlossEntry; saved?: boolean | null; onSave?: () => void }) {
   const mixed = useRubyMixed();
   const gate = useGate();
+  // What the card's buttons say, fetched as it opens.
+  useEffect(() => {
+    prepareTaps([{ text: wordSpeechText(entry.label, entry.reading) }, ...[entry.example, ...(entry.more ?? [])].flatMap((e) => (e ? [{ text: e.ja }] : []))]);
+  }, [entry]);
   return (
     <div className="handwritten space-y-4">
       <div className="flex items-start gap-4">

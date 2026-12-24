@@ -8,7 +8,7 @@ import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
 import type { KappaAction } from "@/lib/mascot";
 import { CHEERS } from "@/lib/speech";
-import { play, speak } from "./sound";
+import { play, prepareSpeech, speak } from "./sound";
 
 function Count({ to, ms = 700 }: { to: number; ms?: number }) {
   const [n, setN] = useState(0);
@@ -89,6 +89,7 @@ export function RewardScreens({
   useEffect(() => {
     play("done");
     if (i > 0) return;
+    prepareSpeech(cheer[0], "aoi");
     const t = setTimeout(() => speak(cheer[0], false, "aoi"), 900);
     return () => clearTimeout(t);
   }, [i, cheer]);

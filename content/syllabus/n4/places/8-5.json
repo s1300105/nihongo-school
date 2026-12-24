@@ -60,7 +60,7 @@
     ["医学の本を読みました。", "I read a book on medicine."],
     ["医学の講義に出席しました。", "I attended a lecture on medicine."],
     ["日本語の小説が読めるようになりました。", "I can read Japanese novels now."],
-    ["今、日記を書いているところです。", "I'm just writing my diary now."],
+    ["今、日記を書いているところです。", "I'm just writing my diary now.", ["日記を今、書いているところです。"]],
     ["去年、日記を書きはじめました。", "I started writing a diary last year.", ["日記を去年書きはじめました。"]],
     ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
     ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."]

@@ -66,7 +66,7 @@
     ["湯を沸かす時間を決めました。", "I decided when to boil the water."],
     ["庭に木を植える計画です。", "The plan is to plant trees in the garden.", ["木を庭に植える計画です。"]],
     ["入学の前に、勉強を始めます。", "I'll start studying before entering school.", ["勉強を入学の前に始めます。"]],
-    ["将来も、この家で元気に生きたいです。", "In the future too, I want to live well in this house.", ["将来も元気にこの家で生きたいです。"]]
+    ["将来も、この家で元気に生きたいです。", "In the future too, I want to live in this house in good health.", ["将来も元気にこの家で生きたいです。"]]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

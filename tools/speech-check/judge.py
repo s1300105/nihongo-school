@@ -184,6 +184,16 @@ def doubts(x):
         least = 2.5 if x["voice"] == "keita" and last and j and not j["want"] else 0.8
         if j and j["got"] != j["want"] and j["off"] >= least:
             out.append({"k": "pitch", "i": i, "t": p["t"], "w": p["w"][0]["s"], "m": p["m"], "st": st, **j})
+        # A word on its own is what a learner copies: the high first mora must be heard as high (ツ＼ナ, ミ＼カン).
+        # In a sentence that is not asked, only that the voice falls after the accent at all (バンゴ＼ーワ).
+        if j and not any(d["k"] == "pitch" and d["i"] == i for d in out) and len(set(p["ok"])) == 1:
+            k, weak = p["ok"][0], 0
+            if len(x["phr"]) == 1 and k == 1 and len(st) in (2, 3) and st[0] is not None and st[1] is not None:
+                weak = (2 - st[0] + st[1]) / 4 if len(st) == 2 else (st[1] - st[0]) / 3 - 1
+            elif 0 < k < len(st) - 1 and None not in st[k - 1 : k + 2]:
+                weak = (2 - max(st[k - 1], st[k]) + min(v for v in st[k:] if v is not None)) / 4
+            if weak > 0:
+                out.append({"k": "pitch", "i": i, "t": p["t"], "w": p["w"][0]["s"], "m": p["m"], "st": st, "want": k, "got": 0, "off": round(1.2 + weak, 2), "err": 0, "weak": 1})
     if x["lead"] is None:
         out.append({"k": "silent", "off": 9})
     else:

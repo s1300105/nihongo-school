@@ -103,7 +103,7 @@
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves the hospital.", ["御主人はいつ退院しますか？", "御主人の退院はいつですか。"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
       ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The master is better now. And I won't get the bookings wrong again."],
       ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
-      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thank you. Well, good night."]
+      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thanks. Well, good night."]
     ]
   }
 }

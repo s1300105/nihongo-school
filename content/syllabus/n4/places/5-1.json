@@ -4,7 +4,7 @@
     "向かう": ["to head for", "船は島に向かいます。", "The boat heads for the island."],
     "進む": ["to move forward; to go ahead", "船がゆっくり進みます。", "The boat moves forward slowly."],
     "乗り換える": ["to change (trains, buses)", "駅で船に乗り換えました。", "I changed to a boat at the station."],
-    "乗り物": ["vehicle; ride", "船は好きな乗り物です。", "Boats are my favorite vehicles."],
+    "乗り物": ["vehicle; ride", "船は好きな乗り物です。", "Boats are a type of vehicle I like."],
     "急行": ["express (train)", "急行に乗りました。", "I took the express."],
     "特急": ["limited express", "特急は速いです。", "The limited express is fast."],
     "オートバイ": ["motorbike", "島にオートバイはありません。", "There are no motorbikes on the island."],
@@ -30,7 +30,7 @@
     ["駅で船に乗り換えました。", "I changed to a boat at the station.", ["船に駅で乗り換えました。"]],
     ["次の駅で乗り換えます。", "I'll change at the next station."],
     ["ここでバスに乗り換えてください。", "Please change to the bus here.", ["バスにここで乗り換えてください。"]],
-    ["船は好きな乗り物です。", "Boats are my favorite vehicles."],
+    ["船は好きな乗り物です。", "Boats are a type of vehicle I like."],
     ["どの乗り物が好きですか。", "Which vehicle do you like?"],
     ["島には乗り物が少ないです。", "There are few vehicles on the island."],
     ["急行に乗りました。", "I took the express."],
@@ -81,7 +81,7 @@
     ["There's an island across the sea.", "海の向こうに[山]があります。", "島", "島な", "The teacher wrote “island”, so it is 島; 山 is a mountain."],
     ["I took the express.", "[特急]に乗りました。", "急行", "急行な", "The teacher wrote “express”, so it is 急行; 特急 is the limited express."],
     ["Please move forward.", "前に[向かって]ください。", "進んで", "進みて", "The teacher wrote “move forward”, so it is 進んで; 向かって means heading for a place."],
-    ["Boats are my favorite vehicles.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “ride”, so it is 乗り物; オートバイ is a motorcycle."]
+    ["Boats are a type of vehicle I like.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “vehicle”, so it is 乗り物; オートバイ is a motorcycle."]
   ],
   "essay": [
     {"title": "To the island", "lines": [

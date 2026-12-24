@@ -59,7 +59,7 @@
     ["amabie", "うん、少し。台風が来ても、みんなは大丈夫だと思う？", "Yeah, a little. Do you think everyone will be all right even if the typhoon comes?"],
     ["kappa", "きっと大丈夫だよ。準備もしたし。", "I'm sure it'll be fine. We got ready, after all."],
     ["you", "風が強くても、灯台は高いですから、安全です。", "Even if the wind is strong, the lighthouse is high, so it's safe."],
-    ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thank you. It's a precious village, so I'll watch over it without fail."]
+    ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thanks. It's a precious village, so I'll watch over it without fail."]
   ],
   "questions": [
     ["What does Amabie pray for?", "The village's safety", "Good fishing", "Sunny weather"],

@@ -54,7 +54,7 @@
   "dialogue": [
     ["oni", "勝ったよ！試合に勝った！", "I won! I won the contest!"],
     ["kappa", "よかったね！もちろん勝つと思っていたよ。", "Great! Of course I thought you'd win."],
-    ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thank you. We're having a celebration tonight. I'm inviting you two. Please do come."],
+    ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thanks. We're having a celebration tonight. I'll invite you both too. Please do come."],
     ["you", "ありがとうございます。もちろん出席します。", "Thank you. Of course we'll attend."],
     ["kappa", "お祝いの前に、店でお菓子に千円も払ったよ。", "Before the celebration, I spent a whole 1,000 yen on sweets at the stalls."],
     ["oni", "千円も？かっぱさん、すごいね。", "1,000 yen? Kappa, that's a lot."]

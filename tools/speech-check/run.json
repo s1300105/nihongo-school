@@ -1,1 +1,1 @@
-{ "round": "p3", "list": "check/p3/list.jsonl" }
+{ "round": "p3-second", "list": "check/p3/list.jsonl", "second": true }

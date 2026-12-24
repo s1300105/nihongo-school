@@ -5,7 +5,7 @@ import type { AudioAnswer, CheckItem } from "./town-audio";
 const item = (n: number, answer?: AudioAnswer): CheckItem => ({ path: `nanami/${n}.mp3`, text: `文${n}`, voice: "nanami", where: "", answer });
 const ok: AudioAnswer = { verdict: "ok", issues: [], comment: "" };
 
-function setUp(items: CheckItem[]) {
+function setUp(items: CheckItem[], how?: { all: boolean }) {
   const played: string[] = [];
   const saved: [string, AudioAnswer | null][] = [];
   const reply = { error: "" };
@@ -15,7 +15,7 @@ function setUp(items: CheckItem[]) {
     saved.push([x.text, a]);
     return { ok: true, at: new Date().toISOString() };
   });
-  const p = createListening(items, sound, outbox);
+  const p = createListening(items, sound, outbox, how);
   const verdicts = () => p.get().items.map((x) => x.answer?.verdict ?? "-").join(" ");
   const hearOut = async () => {
     p.ended();
@@ -48,6 +48,20 @@ describe("hearing recordings one after another", () => {
     t.p.toggleRun();
     await t.hearOut();
     expect(t.p.get().cur).toBe(3);
+  });
+
+  it("goes through every one in order when asked to (what a search found), and keeps the answers given before", async () => {
+    const fix: AudioAnswer = { verdict: "fix", issues: ["cut"], comment: "" };
+    const t = setUp([item(1, ok), item(2), item(3, fix)], { all: true });
+    expect(t.p.get().cur).toBe(0);
+    t.p.toggleRun();
+    for (let i = 0; i < 3; i++) await t.hearOut();
+    expect(t.played).toEqual(["nanami/1.mp3", "nanami/2.mp3", "nanami/3.mp3"]);
+    expect(t.verdicts()).toBe("ok ok fix");
+    expect(t.saved.map(([x]) => x)).toEqual(["文2"]);
+    expect(t.p.get().run).toBe("off");
+    t.p.toggleRun(); // once more, from the first
+    expect(t.p.get().cur).toBe(0);
   });
 
   it("marks the one before as wrong without stopping the one playing", async () => {

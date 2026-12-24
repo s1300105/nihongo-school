@@ -139,6 +139,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/place/[id]`・`/practice/review`・`/practice/speed`・`/quiz`・`/call/[id]`・`/meet/[id]`・`/gate/[rank]` | 生徒（全画面） | 場所のレッスン、記憶の復習、早押し、単語クイズ、電話、道での出会い、関所（天狗の試験） |
 | `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（ランク・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
+| `/admin/content/search` | 管理者 | 教材のキーワード検索（見つかった録音は `/admin/audio?q=` で続けて聞く） |
 | `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |
 

@@ -204,7 +204,7 @@ BY_HAND = {"よる": "夜", "ひる": "昼", "たぬき": "狸", "きつね": "�
 
 
 # Words the voices read another way when they are in kanji (町 as ちょう, 何時 as いつ, 辛い as つらい): they stay in kana.
-MISREAD = re.compile("辛|何時|町|角|城|宝|布|反る|粗|印|端|米|月|昼飯|店|点")
+MISREAD = re.compile("辛|何時|町|角|城|宝|布|反る|粗|印|端|米|月|昼飯|店|点|辺|表")
 
 
 def in_kanji(text):

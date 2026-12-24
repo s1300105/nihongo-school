@@ -55,6 +55,7 @@ const put = (path: string, mp3: Buffer) =>
 async function keep(path: string) {
   const old = `${storage}/object/public/speech/${backup}/${path}`;
   if ((await fetch(old, { method: "HEAD" })).ok) return;
+  if ([400, 404].includes((await fetch(`${storage}/object/public/speech/${path}?v=${Date.now()}`, { method: "HEAD" })).status)) return; // (a line that had no recording)
   const r = await call(`${storage}/object/public/speech/${path}?v=${Date.now()}`, {});
   await call(
     `${storage}/object/speech/${backup}/${path}`,

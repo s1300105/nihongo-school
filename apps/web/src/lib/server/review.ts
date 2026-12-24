@@ -6,7 +6,7 @@ import { allKnown, knownFrom } from "@/lib/lesson/script";
 import type { PlaceData } from "@/lib/lesson/place";
 import { buildReview, pickRank, pickReview, reviewables } from "@/lib/lesson/review";
 import { entriesIn } from "@/lib/glossary";
-import { glossaryOf } from "@/lib/syllabus/gloss";
+import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
 import { allRows } from "./rows";
 import { rankContent, rankItems } from "./syllabus";
@@ -94,7 +94,7 @@ export async function loadReview(s: Session, seed: number) {
   const { gated, known } = isGated(st);
   const [first, below] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank)]);
   const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first });
-  const glossary = glossaryOf(st.places, st.rank, st.seenMap);
+  const glossary = glossaryOf(st.places, st.rank, st.seenMap, undefined, notTaughtYet(st.places, (w) => st.met.has(w.code)));
   const gate: ScriptGateData | null = gated
     ? {
         chars: [...known.chars],

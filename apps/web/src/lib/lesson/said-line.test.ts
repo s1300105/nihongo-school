@@ -176,6 +176,11 @@ describe("things counted, dates and numbers read out (review of #724)", () => {
     for (const h of ["七日ですね。行きます。", "7月7日ですね行きます", "7日ですね。行きます。", "なのかですね、いきます"]) expect(party(h), h).toBe(true);
   });
 
+  it("takes a date only as the month and then the day, each once", () => {
+    for (const h of ["七日七月ですね。行きます。", "7日7月ですね。行きます。", "なのかしちがつですね。いきます。", "七日七日ですね。行きます。", "7日7日ですね行きます", "なのかなのかですねいきます"]) expect(party(h), h).toBe(false);
+    for (const h of ["七月七日ですか。はい、行きます。", "しちがつなのかですねいきます", "七月の七日ですね。行きます。"]) expect(party(h), h).toBe(true);
+  });
+
   it("does not pass a number with a digit too many", () => {
     const five = line(["五、九、二ですか。", "ごきゅうにですか"], ["五、九、四ですか。"]);
     const zero = line(["七、ゼロ、四ですか。", "ななゼロよんですか"], ["七、ゼロ、八ですか。"]);

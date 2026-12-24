@@ -1,7 +1,7 @@
 /**
  * The memory review (Practice → Review, docs/ゲームと学び方.md): the items due again (words, grammar points, kana,
  * mixed). A student who reads every kana corrects Kappa's notebook: his homework, translations and essays chosen to
- * cover those items (lib/lesson/notebook.ts). While kana are being learned, each item is asked in a way that fits
+ * cover those items (lib/lesson/notebook.ts), and after them a question for each kana due that no page has. While kana are being learned, each item is asked in a way that fits
  * how well it is held, from the same exercise parts as place lessons (lib/lesson/kit.ts):
  *
  *   weak (new to memory, under 2 days, just forgotten): recognise it — meaning, picture, hear it; a grammar point
@@ -152,6 +152,18 @@ export function buildReview(input: ReviewInput): BuiltReview {
     const notebook = notebookReview({ ...input, met: reads }, picked, kana, rand);
     // only this rank's items are graded (a page's N5 words are not N4's to remember)
     const tested = notebook.tested.map((t) => t.filter((c) => words.has(c) || grammar.has(c) || kana.has(c)));
+    // A kana no page has (ヌ, ヲ… are in none) is asked by itself at the end, or it would stay due for good.
+    const has = new Set(tested.flat());
+    for (const it of picked) {
+      const k = has.has(it.code) ? undefined : kana.get(it.code);
+      // (its sound picked, never only heard: with the sound off a question to hear is skipped)
+      const x = k && askKana(kit, rand, k, [...kana.values()], it.strength === "weak" ? "mid" : it.strength);
+      if (!x) continue;
+      notebook.items.push({ ...it, kind: "kana" });
+      notebook.exercises.push(x);
+      tested.push([it.code]);
+      notebook.notes.push(k.note ?? `${k.label} = ${k.romaji}`);
+    }
     return { ...notebook, tested, dueCount, sentences, kit, rand };
   }
   const used = new Set<BuiltSentence>();
@@ -205,7 +217,7 @@ function notebookReview(input: ReviewInput, picked: { code: string; due: boolean
   const items: ReviewItem[] = picked
     .filter((it) => covered.has(it.code))
     .map((it) => ({ ...it, kind: words.has(it.code) ? "word" : grammar.has(it.code) ? "grammar" : "kana" }));
-  return { exercises: pages.map((p) => p.x), tested: pages.map((p) => p.tested), notes: pages.map(() => null), items };
+  return { exercises: pages.map((p) => p.x), tested: pages.map((p) => p.tested), notes: pages.map((): string | null => null), items };
 }
 
 /** A word asked the way its strength calls for (words to know only are never written). */

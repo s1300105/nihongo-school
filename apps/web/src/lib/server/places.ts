@@ -10,7 +10,7 @@ import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { pickRank, readableSentences } from "@/lib/lesson/review";
 import { entriesIn } from "@/lib/glossary";
-import { glossaryOf } from "@/lib/syllabus/gloss";
+import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
 import { allContent, rankContent, rankItems, syllabusPlaces } from "./syllabus";
 import { allRows, must } from "./rows";
@@ -100,7 +100,9 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
   const seenMap = new Map((seen ?? []).map((x) => [x.code, x.seen]));
   // (a word's card leaves off forms whose grammar is not taught by this lesson: 高くないです before G32)
   const grammar = new Set([...before, ...hereContent.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
-  const glossary = glossaryOf([...back, ...earlier, mine], place.rank, seenMap, grammar);
+  // (nor does it name words taught later on, unless the student has met them: 着る on コート, two places before it)
+  const later = notTaughtYet(content, (w, seq) => seq < place.seq || (seq === place.seq && w.lesson <= lesson) || !!seenMap.get(w.code));
+  const glossary = glossaryOf([...back, ...earlier, mine], place.rank, seenMap, grammar, later);
   const gate = scriptGate(earlier, mine, lesson, glossary);
   const talks = { call: hereContent.call, meet: hereContent.meet };
   return { place, plays, glossary: entriesIn([built.exercises, talks], glossary), gate, ...talks, ...built };

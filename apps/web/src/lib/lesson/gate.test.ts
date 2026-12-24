@@ -8,7 +8,7 @@ import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
 import { bothFit, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
-import { buildReview, readableSentences, reviewables } from "./review";
+import { buildReview, pickRank, readableSentences, reviewables } from "./review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, sentenceOf, weightOf } from "./gate";
 
@@ -147,6 +147,33 @@ describe("the memory review after a failed test at N4's gate", () => {
       const r = buildReview({ places: byRank.n4, met: new Set(n4), known: n5, memory: new Map(), now: new Date(), seed, gated: false, first: missed });
       expect(r.exercises.length).toBeGreaterThan(0);
       for (const c of r.tested.flat()) expect(n4.has(c)).toBe(true);
+    }
+  });
+});
+
+describe("kana in the review once every kana is read (docs/依頼/app/2026-12-24_reviewからapp_復習で採点されないカタカナが残る.md)", () => {
+  it("asks each due kana that no page of the notebook has, so that it can be put right and the other rank comes", () => {
+    const stuck = ["K055", "K063", "K075", "K081", "K083", "K084", "K088", "K089", "K090", "K097"];
+    const now = new Date("2026-12-24T00:00:00Z");
+    const met = Object.fromEntries(RANKS.map((r) => [r, (({ words, grammar, kana }) => new Set([...words.keys(), ...grammar.keys(), ...kana.keys()]))(reviewables(byRank[r]))]));
+    const n4Due = new Set([...met.n4].slice(0, 9));
+    const held = (code: string, due: boolean) => ({ code, due_at: due ? "2026-12-20T00:00:00Z" : "2027-06-01T00:00:00Z", stability: 1, lapses: 0, last_grade: 3 });
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const memory = new Map([...met.n5].map((c) => [c, held(c, stuck.includes(c))]));
+      const r = buildReview({ places: byRank.n5, met: met.n5, memory, now, seed, gated: false });
+      expect(r.dueCount).toBe(10);
+      expect(r.items.map((x) => x.code)).toEqual(expect.arrayContaining(stuck));
+      expect(r.tested.length).toBe(r.exercises.length);
+      expect(r.notes.length).toBe(r.exercises.length);
+      // the notebook first, then a question that can be answered with the sound off
+      const kinds = r.exercises.map((x) => x.kind);
+      expect(kinds.lastIndexOf("mark")).toBeLessThan(kinds.indexOf("choice"));
+      expect(kinds).not.toContain("listen");
+      const ranks = RANKS.map((rank) => ({ rank, codes: [...met[rank]] }));
+      const all = (after: ReadonlySet<string>) =>
+        new Map([...[...met.n5].map((c) => [`n5|${c}`, held(c, stuck.includes(c) && !after.has(c))] as const), ...[...met.n4].map((c) => [`n4|${c}`, held(c, n4Due.has(c))] as const)]);
+      expect(pickRank(ranks, all(new Set()), now)).toBe("n5");
+      expect(pickRank(ranks, all(new Set(r.tested.flat())), now)).toBe("n4");
     }
   });
 });

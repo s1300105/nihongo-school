@@ -35,7 +35,7 @@
     ["雨で海の水が増えます。", "The rain makes the sea rise.", ["海の水が雨で増えます。"]],
     ["アマビエさんは心がやさしいです。", "Amabie has a kind heart."],
     ["かっぱさんの心はきれいです。", "Kappa has a pure heart."],
-    ["心の中で考えました。", "I thought about it in my heart."],
+    ["心の中で考えました。", "I thought about it in my mind."],
     ["みんなの心は一つです。", "We're all united."],
     ["水がなくなりました。", "The water ran out."],
     ["お金がなくなりました。", "My money is gone."],
@@ -65,7 +65,7 @@
     ["villager", "アマビエさん、台風が来たら、どこに逃げますか。", "Amabie, if the typhoon comes, where do we run to?"],
     ["amabie", "それは……。", "Well…"],
     ["you", "もし海の水が増えたら、高い所に逃げましょう。", "If the sea water rises, let's run somewhere high."],
-    ["kappa", "灯台は高いから、灯台がいいよ。", "The lighthouse is high, so the lighthouse is best."],
+    ["kappa", "灯台は高いから、灯台がいいよ。", "The lighthouse is tall, so the lighthouse would be good."],
     ["amabie", "そうですね！台風が来たら、みんなで灯台に来てください。", "Yes! If the typhoon comes, please all come to the lighthouse."],
     ["villager", "火事の場合は、どこに逃げますか。", "Where do we run in case of fire?"],
     ["amabie", "もし火事になったら、海岸に逃げてください。", "If there's a fire, please run to the shore."]

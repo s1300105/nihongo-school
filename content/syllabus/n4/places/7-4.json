@@ -105,11 +105,11 @@
     "about": "Tanuki is sitting by the gate of the courier yard, looking sad.",
     "lines": [
       ["tanuki", "こんばんは。聞いて。私、泥棒に間違えられたんだ。", "Good evening. Listen. I was mistaken for a thief."],
-      ["you", "だれに間違えられましたか。", "Ask who mistook Tanuki for a thief.", ["だれにですか。"], ["だれを間違えられましたか。", "だれに間違えましたか。"]],
+      ["you", "だれに間違えられましたか。", "Ask who mistook Tanuki for a thief.", ["だれにですか。", "だれが間違えましたか。"], ["だれを間違えられましたか。", "だれに間違えましたか。"]],
       ["tanuki", "金持ちの客だよ。財布が見つからなかったから……。", "A rich guest. They couldn't find their wallet, so…"],
       ["you", "財布は、荷物の下にありましたよ。", "Say the wallet was under the luggage.", ["荷物の下にありましたよ。"], ["財布は、荷物の下にいましたよ。", "財布は、荷物の上にありましたよ。"]],
       ["tanuki", "そうか！よかった。もう警察に電話しなくてもいいね。", "Really! Good. Then nobody needs to call the police."],
-      ["you", "たぬきさんは泥棒じゃありませんね。", "Say Tanuki isn't a thief.", ["泥棒じゃありませんね。"], ["たぬきさんは泥棒ですね。", "たぬきさんは警察じゃありませんね。"]],
+      ["you", "たぬきさんは泥棒じゃありませんね。", "Say Tanuki isn't a thief.", ["泥棒じゃありませんね。", "たぬきさんは泥棒じゃないですね。"], ["たぬきさんは泥棒ですね。", "たぬきさんは警察じゃありませんね。"]],
       ["tanuki", "ありがとう！じゃ、また！", "Thanks! See you!"]
     ]
   }

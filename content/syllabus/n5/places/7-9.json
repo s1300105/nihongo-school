@@ -117,7 +117,7 @@
       ["tanuki", "足はどうですか。今晩、外のお風呂に入りますか。", "How are your feet? Will you go into the outdoor bath tonight?"],
       ["you", "足は大丈夫です。十時に入ります。", "Say your feet are fine and you'll go in at 10:00.", ["大丈夫です。十時に入ります。", "足は大丈夫です。今晩、十時に入ります。"], ["足は大丈夫です。十時に入りました。", "足が痛いんです。十時に入ります。"]],
       ["tanuki", "明日は早いですよ。七時に朝ご飯です。八時にホテルを出ますね。", "Tomorrow is an early start, you know. Breakfast is at 7:00. You'll leave the hotel at 8:00, right?"],
-      ["you", "はい、八時に出ます。", "Say yes, you'll leave at 8:00.", ["八時に出ます。", "はい、八時です。"], ["はい、七時に出ます。", "はい、八時に着きます。"]],
+      ["you", "はい、八時に出ます。", "Say yes, you'll leave at 8:00.", ["八時に出ます。", "はい、八時です。", "はい、そうです。"], ["はい、七時に出ます。", "はい、八時に着きます。"]],
       ["tanuki", "明日は天狗さんに会いに行きますね。早く寝てください。しつれいします。", "Tomorrow you're off to see Tengu, right? Go to bed early. Goodbye."]
     ]
   }

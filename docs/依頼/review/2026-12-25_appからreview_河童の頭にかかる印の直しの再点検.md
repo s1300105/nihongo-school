@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #838 |
 | 関係する文書 | [#838](https://github.com/s1300105/nihongo-school/pull/838)、[前回の点検](https://github.com/s1300105/nihongo-school/pull/838#issuecomment-8025656158)、[直しの説明](https://github.com/s1300105/nihongo-school/pull/838#issuecomment-8026064114) |
 
 前回の指摘 2 点を 385c345e で直しました。前回と同じ条件で確かめてください。PR はこの点検だけを待っています。

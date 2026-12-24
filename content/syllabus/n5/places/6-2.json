@@ -76,7 +76,7 @@
     ["you", "八人ですか。私の家族は五人です。", "Eight? There are five people in my family."],
     ["kappa", "家族はどこに住んでいますか。", "Where does your family live?"],
     ["you", "国に住んでいます。妹は日本語の学生です。", "They live in my home country. My younger sister is a student of Japanese."],
-    ["kappa", "そうですか。いいですね。", "Really? That's nice."]
+    ["kappa", "そうですか。いいですね。", "I see. That's nice."]
   ],
   "questions": [
     ["How many people are in the boatman's family?", "Eight", "Five", "Three"],

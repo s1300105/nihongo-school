@@ -2,7 +2,7 @@
   "words": {
     "売り場": ["sales counter; section (of a shop)", "みかんの売り場はどこですか。", "Where's the mandarin orange section?"],
     "ねだん": ["price", "ねだんは三百円です。", "The price is 300 yen."],
-    "払う": ["to pay", "お金を払いました。", "I paid."],
+    "払う": ["to pay", "お金を払いました。", "I paid the money."],
     "おつり": ["change (money back)", "おつりは二百円です。", "Your change is 200 yen."],
     "倍": ["double; times (as much)", "町のねだんは島の倍です。", "Prices in town are double the island's."],
     "足す": ["to add", "百円を足してください。", "Please add 100 yen."],
@@ -22,9 +22,9 @@
     ["ねだんは三百円です。", "The price is 300 yen."],
     ["このみかんのねだんは安いです。", "The price of these mandarin oranges is low."],
     ["このぶどうのねだんは高いです。", "The price of these grapes is high."],
-    ["お金を払いました。", "I paid."],
+    ["お金を払いました。", "I paid the money."],
     ["ここで払ってもいいですか。", "May I pay here?"],
-    ["かっぱさんがお金を払いました。", "Kappa paid."],
+    ["かっぱさんがお金を払いました。", "Kappa paid the money."],
     ["おつりは二百円です。", "Your change is 200 yen."],
     ["おつりをください。", "My change, please."],
     ["おつりを忘れました。", "I forgot my change."],
@@ -43,8 +43,8 @@
     ["この店でぶどうを買うことができます。", "You can buy grapes at this shop.", ["ぶどうをこの店で買うことができます。"]],
     ["人魚さんは歌うことができます。", "Ningyo can sing."],
     ["おつりは百円でした。", "The change was 100 yen."],
-    ["みかんのねだんは町の半分です。", "Mandarin oranges cost half of what they do in town."],
-    ["売り場でみかんを三つ買いました。", "I bought three mandarin oranges at the counter.", ["みかんを三つ売り場で買いました。", "みかんを売り場で三つ買いました。"]],
+    ["みかんのねだんは町の半分です。", "The price of mandarin oranges is half the price in town."],
+    ["売り場でみかんを三つ買いました。", "I bought three mandarin oranges in the sales section.", ["みかんを三つ売り場で買いました。", "みかんを売り場で三つ買いました。"]],
     ["二百円足すと、五百円です。", "Add 200 yen and it's 500 yen."],
     ["倍のみかんをもらいました。", "I got twice as many mandarin oranges."],
     ["二の倍は四です。", "Double two is four."],
@@ -73,7 +73,7 @@
   "homework": [
     ["ここでお土産を[買う]ができます。", "買うこと", "買いこと", "You can buy souvenirs here.", "“Can” is the dictionary form + ことができます: 買うことができます."],
     ["レジで[払いこと]ができます。", "払うこと", "払ったこと", "You can pay at the register.", "Before ことができる, use the dictionary form: 払うこと."],
-    ["お金[が]払いました。", "を", "に", "I paid.", "What you pay takes を: お金を払いました."],
+    ["お金[が]払いました。", "を", "に", "I paid the money.", "What you pay takes を: お金を払いました."],
     ["百円[に]足してください。", "を", "が", "Please add 100 yen.", "What you add takes を."]
   ],
   "translate": [

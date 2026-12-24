@@ -45,7 +45,7 @@
     ["日本人ですか。", "Are you Japanese?"],
     ["いいえ、日本人じゃないです。", "No, I'm not Japanese."],
     ["先生はきつねさんです。", "The teacher is Kitsune."],
-    ["たぬきさんの国は日本ですか。", "Is Tanuki from Japan?"]
+    ["たぬきさんの国は日本ですか。", "Is Tanuki's country Japan?"]
   ],
   "dialogue": [
     ["kappa", "こんにちは。学生ですか。", "Hello. Are you a student?"],

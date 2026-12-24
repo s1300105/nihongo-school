@@ -52,7 +52,7 @@
     ["歯医者に行くのは、仕方がありません。", "Going to the dentist can't be helped."],
     ["厳しい歯医者に会いました。", "I met a strict dentist."],
     ["はなちゃんのお父さんは、まじめなとこやです。", "Hana's father is a conscientious barber."],
-    ["気が合う人と会話をしました。", "I chatted with someone I get along with.", ["会話を気が合う人としました。"]],
+    ["気が合う人と会話をしました。", "I had a conversation with someone I get along with.", ["会話を気が合う人としました。"]],
     ["彼は歯医者です。", "He is a dentist."]
   ],
   "dialogue": [
@@ -103,7 +103,7 @@
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves the hospital.", ["御主人はいつ退院しますか？", "御主人の退院はいつですか。"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
       ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The master is better now. And I won't get the bookings wrong again."],
       ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
-      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thank you. Well, good night."]
+      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thanks. Well, good night."]
     ]
   }
 }

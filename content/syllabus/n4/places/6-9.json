@@ -28,7 +28,7 @@
     ["市の美術館で、古い絵を見ました。", "I saw old paintings at the city art museum.", ["古い絵を市の美術館で見ました。"]],
     ["美術館は城の近くです。", "The art museum is near the castle."],
     ["人がどんどん集まりました。", "More and more people gathered.", ["どんどん人が集まりました。"]],
-    ["太鼓の音がどんどん大きくなりました。", "The drum got louder and louder.", ["どんどん太鼓の音が大きくなりました。"]],
+    ["太鼓の音がどんどん大きくなりました。", "The sound of the drum got louder and louder.", ["どんどん太鼓の音が大きくなりました。"]],
     ["かっぱさんはどんどん食べます。", "Kappa keeps on eating."],
     ["今夜は特別な夜です。", "Tonight is a special night."],
     ["特別な着物を着ました。", "I wore a special kimono."],
@@ -39,7 +39,7 @@
     ["お祭りの写真は美術館の展覧会に出ます。", "The festival photos will be in an exhibition at the art museum."],
     ["特別な番組で、お祭りを見ました。", "We watched the festival on a special program.", ["お祭りを特別な番組で見ました。"]],
     ["花見のときも、鬼さんは太鼓を打ちます。", "Oni plays the drum at cherry-blossom viewing too."],
-    ["夜になって、人がどんどん増えました。", "As night came, more and more people came.", ["夜になって、どんどん人が増えました。"]],
+    ["夜になって、人がどんどん増えました。", "As night came, the number of people kept growing.", ["夜になって、どんどん人が増えました。"]],
     ["柔道の先生も、お祝いに来ました。", "The judo teacher came to the celebration too."],
     ["この展覧会は特別です。", "This exhibition is special."],
     ["春の花見に、また来てください。", "Please come again for cherry-blossom viewing in spring."],
@@ -55,8 +55,8 @@
     ["展覧会で古い指輪を見ました。", "I saw old rings at the exhibition.", ["古い指輪を展覧会で見ました。"]],
     ["柔道は全然できません。", "I can't do judo at all."],
     ["番組はそれほど長くないです。", "The program isn't that long."],
-    ["花見の食料品を買います。", "I'll buy food for the cherry blossom viewing."],
-    ["もちろん、花見に行きます。", "Of course I'll go to see the cherry blossoms."],
+    ["花見の食料品を買います。", "I'll buy food for cherry-blossom viewing."],
+    ["もちろん、花見に行きます。", "Of course I'll go cherry-blossom viewing."],
     ["美術館は昔の人が建てました。", "The art museum was built by people long ago."]
   ],
   "dialogue": [

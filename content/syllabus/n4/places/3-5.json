@@ -104,7 +104,7 @@
       ["you", "はい。昨日の風で折れました。", "Say yes, it broke in yesterday's wind.", ["昨日の風で折れました。"], ["はい。かっぱさんが折りました。", "いいえ。昨日の雨で折れました。"]],
       ["tengu", "では、私が片付けよう。", "Then I'll clear it away."],
       ["you", "じゃ、私も手伝います。", "Say you'll help too, then.", ["私も手伝います。"], ["じゃ、私は帰ります。", "じゃ、私も休みます。"]],
-      ["tengu", "ありがとう。この家は、前と変わらないね。", "Thank you. This house is the same as before."],
+      ["tengu", "ありがとう。この家は、前と変わらないね。", "Thanks. This house is the same as before."],
       ["you", "でも、家族は引っ越しました。", "Say that the family has moved away, though.", ["家族は引っ越しました。"], ["でも、家族は残りました。", "でも、家族は引っ越しません。"]],
       ["tengu", "そうか。では、また。", "I see. Well then, see you."]
     ]

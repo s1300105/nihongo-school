@@ -68,8 +68,8 @@
     ["kappa", "昨日は女の子の誕生日でしたね。", "Yesterday was the girl's birthday, wasn't it?"],
     ["you", "はい、楽しいパーティーでした。かっぱさんの誕生日はいつですか。", "Yes, it was a fun party. When is your birthday, Kappa?"],
     ["kappa", "来月の七日です。七月七日に生まれました。", "The 7th of next month. I was born on July 7th."],
-    ["you", "そうですか。来月、何歳ですか。", "Really? How old will you be next month?"],
-    ["kappa", "十一歳です。船が来ましたよ。", "11. Look, the boat's here!"],
+    ["you", "そうですか。来月、何歳ですか。", "I see. How old will you be next month?"],
+    ["kappa", "十一歳です。船が来ましたよ。", "11. The boat's here!"],
     ["you", "十時ですね。乗りましょう。", "It's 10:00. Let's get on."]
   ],
   "questions": [

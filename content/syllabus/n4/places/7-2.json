@@ -1,7 +1,7 @@
 {
   "words": {
     "旅館": ["Japanese inn", "今夜は旅館に泊まります。", "Tonight we're staying at an inn."],
-    "予約": ["reservation; booking", "旅館の予約をしました。", "I booked a room at the inn."],
+    "予約": ["reservation; booking", "旅館の予約をしました。", "I made a reservation at the inn."],
     "客": ["guest; customer", "今夜は客が多いですね。", "There are a lot of guests tonight."],
     "席": ["seat", "窓の近くの席に座りました。", "I sat in a seat near the window."],
     "よろしい": ["all right; good (polite)", "お部屋はここでよろしいですか。", "Is this room all right for you?"],
@@ -22,8 +22,8 @@
     ["今夜は旅館に泊まります。", "Tonight we're staying at an inn."],
     ["この旅館は、古い時代の建物です。", "This inn is a building from an old era."],
     ["旅館の前に、電気がついています。", "A light is on in front of the inn.", ["電気が旅館の前についています。"]],
-    ["旅館の予約をしました。", "I booked a room at the inn."],
-    ["予約をしたかっぱです。", "I'm Kappa. I have a reservation."],
+    ["旅館の予約をしました。", "I made a reservation at the inn."],
+    ["予約をしたかっぱです。", "I'm Kappa. I made a reservation."],
     ["予約は二人です。", "The reservation is for two."],
     ["今夜は客が多いですね。", "There are a lot of guests tonight."],
     ["旅館の客は、みんな夜の空を見に来ました。", "The inn's guests all came to see the night sky."],
@@ -48,7 +48,7 @@
     ["あのお嬢さんは、客の家族です。", "That young lady over there is a member of a guest's family."],
     ["お嬢さんが、猫又さんの仕事を手伝いました。", "The young lady helped Nekomata with the work."],
     ["猫又さんは予約をチェックします。", "Nekomata checks the reservations."],
-    ["二階の部屋をチェックしました。", "I checked the rooms upstairs."],
+    ["二階の部屋をチェックしました。", "I checked the rooms on the second floor."],
     ["予約をチェックしてから、客を部屋に連れていきます。", "After checking the reservation, I take the guests to their room.", ["予約をチェックしてから、部屋に客を連れていきます。"]],
     ["この席でよろしいですか。", "Is this seat all right?"],
     ["子どもたちの席はここでかまいません。", "The children's seats can be here."],
@@ -66,7 +66,7 @@
   ],
   "dialogue": [
     ["nekomata", "いらっしゃいませ。ようこそ。", "Welcome. Come on in."],
-    ["kappa", "こんばんは。予約をしたかっぱです。", "Good evening. I'm Kappa. I have a reservation."],
+    ["kappa", "こんばんは。予約をしたかっぱです。", "Good evening. I'm Kappa. I made a reservation."],
     ["nekomata", "かっぱさんですね。予約をチェックします。……はい、二人ですね。", "Kappa, yes. Let me check the reservation. … Yes, for two."],
     ["you", "今夜は客が多いですね。", "There are a lot of guests tonight."],
     ["you", "御主人はどこですか。", "Where is the master?"],
@@ -86,7 +86,7 @@
     ["猫又さんはとても[親切い]です。", "親切", "親切な", "Nekomata is very kind.", "親切 is a な-adjective: 親切です, with no い."]
   ],
   "translate": [
-    ["I booked a room at the inn.", "旅館の[席]をしました。", "予約", "予約な", "The teacher wrote “booked”, so it is 予約; 席 is a seat."],
+    ["I made a reservation at the inn.", "旅館の[席]をしました。", "予約", "予約な", "The teacher wrote “reservation”, so it is 予約; 席 is a seat."],
     ["There are a lot of guests tonight.", "今夜は[席]が多いですね。", "客", "客な", "The teacher wrote “guests”, so it is 客; 席 is a seat."],
     ["Is this seat free?", "この[客]は空いていますか。", "席", "席な", "The teacher wrote “seat”, so it is 席; 客 is a guest."],
     ["Everyone in the town was kind.", "町の人はみんな[親切い]でした。", "親切", "親切な", "親切 is a な-adjective: 親切でした, with no い."]

@@ -25,7 +25,7 @@
   "sentences": [
     ["一緒に駅まで歩きます。", "We walk to the station together.", ["駅まで一緒に歩きます。"]],
     ["きつねさんも一緒ですか。", "Is Kitsune with you too?"],
-    ["友達と一緒に昼ご飯を食べました。", "I had lunch together with my friend.", ["一緒に友達と昼ご飯を食べました。", "昼ご飯を友達と一緒に食べました。", "友達と昼ご飯を一緒に食べました。"]],
+    ["友達と一緒に昼ご飯を食べました。", "I ate lunch together with my friend.", ["一緒に友達と昼ご飯を食べました。", "昼ご飯を友達と一緒に食べました。", "友達と昼ご飯を一緒に食べました。"]],
     ["散歩は好きですか。", "Do you like walks?"],
     ["きつねさんは夕方、散歩に行きます。", "Kitsune goes for a walk in the early evening.", ["夕方、きつねさんは散歩に行きます。"]],
     ["昨日、公園まで散歩に行きました。", "Yesterday I went for a walk as far as the park.", ["公園まで昨日散歩に行きました。"]],
@@ -75,7 +75,7 @@
     ["you", "はい、行きましょう。どこに行きますか。", "Yes, let's go. Where are we going?"],
     ["kitsune", "この道をまっすぐ行きます。公園がありますよ。", "We go straight along this path. There's a park."],
     ["kappa", "公園で遊びましょう！", "Let's play in the park!"],
-    ["you", "公園でお茶を飲みませんか。", "Shall we have green tea in the park?"],
+    ["you", "公園でお茶を飲みませんか。", "Shall we drink green tea in the park?"],
     ["kitsune", "ええ、飲みましょう。", "Yes, let's."]
   ],
   "questions": [

@@ -67,7 +67,7 @@
     ["そちらの犬はかわいいですね。", "The dog there by you is cute."]
   ],
   "dialogue": [
-    ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may have fun in this room. There's a TV, books and more."],
+    ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may play in this room. There's a TV, books and so on."],
     ["kappa", "きれいな絵ですね。動物の絵ですか。", "What a beautiful picture. Is it a picture of animals?"],
     ["tanuki", "はい、犬と猫と鳥です。私は絵をかくのが好きです。", "Yes, a dog, a cat and a bird. I like drawing pictures."],
     ["you", "たぬきさんの絵ですか。上手ですね。", "Is it your picture, Tanuki? You're good."],

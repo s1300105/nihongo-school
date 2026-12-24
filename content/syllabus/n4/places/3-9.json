@@ -121,7 +121,7 @@
       ["you", "朝八時に出発する予定です。", "Say you're due to leave at 8:00 in the morning.", ["朝の八時に出発します。", "朝八時の予定です。", "朝八時です。"], ["朝八時に出発した予定です。", "夜八時に出発する予定です。"]],
       ["zashiki", "わかった。また来てね。約束だよ。", "Got it. Come again. It's a promise."],
       ["you", "はい、約束します。", "Say yes, you promise.", ["約束します。"], ["いいえ、約束します。", "はい、約束しません。"]],
-      ["zashiki", "ありがとう。おやすみなさい。", "Thank you. Good night."],
+      ["zashiki", "ありがとう。おやすみなさい。", "Thanks. Good night."],
       ["you", "おやすみなさい。しつれいします。", "Say good night, then end the call politely.", ["おやすみなさい、ワラシさん。しつれいします。"], ["おはようございます。しつれいします。", "こんばんは。しつれいします。"]],
       ["zashiki", "おやすみなさい。", "Good night."]
     ]

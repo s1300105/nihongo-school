@@ -41,7 +41,7 @@
     ["かっぱさんと同じ花火が好きです。", "I like the same fireworks as Kappa."],
     ["同じ店ですか。", "Is it the same stall?"],
     ["色が違います。", "The colors are different."],
-    ["いいえ、違います。", "No, that's not right."],
+    ["いいえ、違います。", "No, it's different."],
     ["この店とあの店は違います。", "This stall and that one over there are different.", ["あの店とこの店は違います。", "あの店はこの店と違います。", "この店はあの店と違います。"]],
     ["村の花火と違いますね。", "It's different from the fireworks in the village, isn't it?"],
     ["もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
@@ -66,7 +66,7 @@
     ["you", "私は黄色い花火がいちばん好きです。", "I like the yellow fireworks best."],
     ["chochin", "私も同じです！", "Same here!"],
     ["kappa", "ここは低いですね。あそこに行きましょう。", "We're on low ground here, aren't we? Let's go over there."],
-    ["chochin", "はい！今日の花火がいちばんきれいです！", "OK! Tonight's fireworks are the prettiest ever!"]
+    ["chochin", "はい！今日の花火がいちばんきれいです！", "OK! Today's fireworks are the prettiest!"]
   ],
   "questions": [
     ["Which fireworks does Kappa find prettier?", "The blue ones", "The red ones", "The yellow ones"],

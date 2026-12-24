@@ -44,7 +44,7 @@
     ["kappa", "十歳です。", "I'm 10."],
     ["you", "たぬきさんも十歳ですか。", "Are you 10 too, Tanuki?"],
     ["tanuki", "いいえ、九歳です。留学生ですか。", "No, I'm nine. Are you an exchange student?"],
-    ["you", "はい、そうです。友達も留学生です。", "Yes, I am. My friend is an exchange student too."],
+    ["you", "はい、そうです。友達も留学生です。", "Yes, that's right. My friend is an exchange student too."],
     ["tanuki", "そうですか。よろしくおねがいします。", "I see. I look forward to getting to know you."]
   ],
   "questions": [

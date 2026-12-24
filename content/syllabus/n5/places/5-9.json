@@ -29,7 +29,7 @@
     ["この本はおもしろいですか。", "Is this book interesting?"],
     ["たぬきさんの話はおもしろいです。", "Tanuki's stories are funny."],
     ["テレビはつまらないです。", "TV is boring."],
-    ["この映画はつまらなかったです。", "This film was boring."],
+    ["この映画はつまらなかったです。", "This movie was boring."],
     ["つまらない祭りじゃなかったです。", "It wasn't a boring festival."],
     ["いい祭りでしたね。", "It was a good festival, wasn't it?"],
     ["いい天気ですね。", "It's nice weather, isn't it?"],
@@ -67,9 +67,9 @@
     ["天気が悪いですから、図書館で本を読みます。", "The weather is bad, so I'll read a book at the library.", ["天気が悪いですから、本を図書館で読みます。"]],
     ["祭りで友達に会いました。そして、一緒に花火を見ました。", "I met a friend at the festival. And we watched the fireworks together.", ["祭りで友達に会いました。そして、花火を一緒に見ました。", "友達に祭りで会いました。そして、一緒に花火を見ました。", "友達に祭りで会いました。そして、花火を一緒に見ました。"]],
     ["お茶を飲みました。それから、駅に行きました。", "I drank green tea. Then I went to the station."],
-    ["この店は狭いです。しかし、人が多いです。", "This shop is small. However, there are a lot of people here."],
+    ["この店は狭いです。しかし、人が多いです。", "This shop is cramped. However, there are a lot of people."],
     ["あの橋は低いです。でも、丈夫です。", "That bridge over there is low. But it's sturdy."],
-    ["違います。でも、いい質問です。", "That's not right, but it's a good question."]
+    ["違います。でも、いい質問です。", "That's not right. But it's a good question."]
   ],
   "dialogue": [
     ["chochin", "今日の祭りはとても楽しかったです！", "Today's festival was great fun!"],
@@ -91,7 +91,7 @@
     ["昨日は天気が[悪かったでした]。", "悪かったです", "悪いでした", "The weather was bad yesterday.", "悪かった already says the past, so add です, not でした: 悪かったです."]
   ],
   "translate": [
-    ["This film was boring.", "この映画は[おもしろかった]です。", "つまらなかった", "つまらない", "The teacher wrote “boring”, so it is つまらなかった; おもしろかった means it was interesting."],
+    ["This movie was boring.", "この映画は[おもしろかった]です。", "つまらなかった", "つまらない", "The teacher wrote “boring”, so it is つまらなかった; おもしろかった means it was interesting."],
     ["The weather isn't bad.", "天気は[悪い]です。", "悪くない", "悪いじゃない", "The teacher wrote “isn't bad”, so it is 悪くないです; 悪いです means it is bad."],
     ["After that, we got on a boat.", "それから、[電車]に乗りました。", "船", "バス", "The teacher wrote “boat”, so it is 船; 電車 is a train."],
     ["Tanuki's stall is small, but it's famous.", "たぬきさんの店は[大きい]ですが、有名です。", "小さい", "狭い", "The teacher wrote “small”, so it is 小さい; 大きい means big."]

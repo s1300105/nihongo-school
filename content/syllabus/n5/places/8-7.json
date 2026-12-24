@@ -66,7 +66,7 @@
     ["明日は強い風が吹くでしょう。", "A strong wind will probably blow tomorrow."],
     ["このレストランは、地図のどこですか。", "Where on the map is this restaurant?"],
     ["地図やペンなどを持って、出かけます。", "I'll take a map, a pen and so on, and head out.", ["ペンや地図などを持って、出かけます。"]],
-    ["次の町まで、三キロメートルです。", "It's 3 km to the next town."],
+    ["次の町まで、三キロメートルです。", "It's 3 kilometers to the next town."],
     ["地図は要りますか。", "Do you need a map?"],
     ["さ来年、国に帰ります。", "I'll go back to my country the year after next.", ["さ来年、国へ帰ります。", "国にさ来年帰ります。", "国へさ来年帰ります。"]],
     ["友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next.", ["友達はさ来年、日本へ来ます。", "友達は日本にさ来年来ます。", "さ来年友達は日本に来ます。", "友達は日本へさ来年来ます。", "さ来年友達は日本へ来ます。"]],
@@ -88,7 +88,7 @@
   "homework": [
     ["明日、上に[行った]つもりです。", "行く", "行って", "I plan to go to the top tomorrow.", "Before つもりです comes the dictionary form: 行くつもりです."],
     ["上は寒い[です]でしょう。", "", "だ", "It's probably cold at the top.", "でしょう comes right after the adjective, with no です: 寒いでしょう."],
-    ["荷物は五[キロメートル]です。", "キログラム", "グラム", "The bag weighs 5 kilograms.", "キログラム measures how heavy; キロメートル measures how far."],
+    ["荷物は五[キロメートル]です。", "キログラム", "グラム", "The luggage weighs 5 kilograms.", "キログラム measures how heavy; キロメートル measures how far."],
     ["てんぐさんはペン[に]地図に書きます。", "で", "を", "Tengu writes on the map with a pen.", "The thing you use, like a pen, takes で: ペンで書きます."]
   ],
   "translate": [

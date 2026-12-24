@@ -32,7 +32,7 @@
     ["会社で働きます。", "I work at a company."],
     ["明日は仕事を休みます。", "I'm taking tomorrow off work."],
     ["忙しいです。日曜日も休みません。", "I'm busy. I don't rest on Sundays either."],
-    ["昨日は会社を休みました。", "I took the day off from the company yesterday."],
+    ["昨日は会社を休みました。", "I took the day off work yesterday."],
     ["今週は忙しいです。", "I'm busy this week."],
     ["仕事は忙しいですか。", "Is work busy?"],
     ["毎日忙しいですね。", "You're busy every day, aren't you?"],
@@ -60,11 +60,11 @@
     ["友達はどこの会社に勤めますか。", "Which company will your friend work for?"],
     ["教室に生徒がふたりいます。", "There are two pupils in the classroom.", ["生徒がふたり教室にいます。", "生徒が教室にふたりいます。"]],
     ["友達のクラスは何人ですか。", "How many students are in your friend's class?"],
-    ["いってきます。今日は仕事です。", "I'm off! I've got work today."]
+    ["いってきます。今日は仕事です。", "I'm heading out. I have work today."]
   ],
   "dialogue": [
     ["kitsune", "ここはお茶の会社です。私は今週、ここで働きます。", "This is a green tea company. I'm working here this week."],
-    ["you", "仕事は何時から何時までですか。", "What are your work hours?"],
+    ["you", "仕事は何時から何時までですか。", "What time does your work start and end?"],
     ["kitsune", "会社は午前八時から午後五時までです。私は十二時まで働きます。", "The company is open from 8:00 a.m. to 5:00 p.m. I work until 12:00."],
     ["you", "午後は休みますか。", "Do you rest in the afternoon?"],
     ["kitsune", "いいえ、午後は学校で授業があります。", "No, in the afternoon I have classes at the school."],

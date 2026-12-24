@@ -32,9 +32,9 @@
     ["なぜ朝ご飯を食べませんでしたか。", "Why didn't you eat breakfast?"],
     ["なぜこの会社で働きますか。", "Why do you work at this company?"],
     ["なぜ映画館に行きませんでしたか。", "Why didn't you go to the cinema?"],
-    ["村はどうですか。", "How do you like the village?"],
+    ["村はどうですか。", "How is the village?"],
     ["日本語の勉強はどうですか。", "How are your Japanese studies going?"],
-    ["昨日の映画はどうでしたか。", "How was the movie yesterday?"],
+    ["昨日の映画はどうでしたか。", "How was yesterday's movie?"],
     ["この写真はどうですか。", "What do you think of this photo?"],
     ["明日の三時はどうですか。", "How about 3:00 tomorrow?"],
     ["お茶はどうでしたか。", "How was the green tea?"],
@@ -54,7 +54,7 @@
     ["kitsune", "先週、作りました。お茶はどうですか。", "We made it last week. How is the green tea?"],
     ["you", "甘いです。おいしいですね。", "It's sweet. It's delicious, isn't it?"],
     ["kappa", "きつねさん、どうして毎年この村に来ますか。", "Kitsune, why do you come to this village every year?"],
-    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make green tea with the villagers. I also come to try the season's first green tea."]
+    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make green tea with the villagers. I also come to drink the new green tea."]
   ],
   "questions": [
     ["When was the tea made?", "Last week", "Yesterday", "This morning"],
@@ -94,7 +94,7 @@
     "lines": [
       ["kitsune", "もしもし、きつねです。今、どこにいますか。", "Hello, it's Kitsune. Where are you now?"],
       ["you", "郵便局の前にいます。", "Say you're in front of the post office.", ["今、郵便局の前にいます。"], ["郵便局の前にあります。", "学校の前にいます。"]],
-      ["kitsune", "そうですか。この村はどうでしたか。", "I see. How did you like this village?"],
+      ["kitsune", "そうですか。この村はどうでしたか。", "I see. How was this village?"],
       ["you", "大好きです。", "Say you love it.", ["この村が大好きです。", "村が大好きです。"], ["嫌いです。", "大きいです。"]],
       ["kitsune", "ありがとうございます。明日の夕方、隣の町に行きます。一緒に行きませんか。", "Thank you. Tomorrow evening I'm going to the next town. Would you like to come with me?"],
       ["you", "はい、一緒に行きましょう。", "Say yes, let's go together.", ["はい、行きましょう。", "ええ、一緒に行きましょう。"], ["いいえ、行きません。", "はい、一緒に行きました。"]],

@@ -52,9 +52,9 @@
     ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."],
     ["郊外から、歩いて学校に通うことがあります。", "Sometimes I walk to school from the suburbs."],
     ["バスが来ないことがあります。", "Sometimes the bus doesn't come."],
-    ["先生は、昼休みにお茶を召し上がります。", "My teacher has tea during the lunch break.", ["先生は、お茶を昼休みに召し上がります。"]],
+    ["先生は、昼休みにお茶を召し上がります。", "My teacher has green tea during the lunch break.", ["先生は、お茶を昼休みに召し上がります。"]],
     ["郊外のプールを利用できるのを、ご存じですか。", "Did you know you can use the pool in the suburbs?"],
-    ["パートの昼休みは三十分です。", "Part-timers get a 30-minute lunch break."],
+    ["パートの昼休みは三十分です。", "The part-timers' lunch break is 30 minutes."],
     ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]]
   ],
   "dialogue": [

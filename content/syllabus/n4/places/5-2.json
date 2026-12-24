@@ -2,7 +2,7 @@
   "words": {
     "慣れる": ["to get used to", "島に慣れました。", "I got used to the island."],
     "できるだけ": ["as much as possible", "できるだけ早く来てください。", "Please come as early as you can."],
-    "なるべく": ["as … as possible; if you can", "なるべく歩きます。", "I walk when I can."],
+    "なるべく": ["as … as possible; if you can", "なるべく歩きます。", "I walk as much as possible."],
     "背中": ["back (of the body)", "背中が痛いです。", "My back hurts."],
     "腕": ["arm", "腕が強いです。", "My arms are strong."],
     "指": ["finger", "人魚さんの指は長いです。", "Ningyo's fingers are long."],
@@ -23,9 +23,9 @@
     ["できるだけ早く来てください。", "Please come as early as you can."],
     ["できるだけ歩いてみます。", "I'll try walking as much as I can."],
     ["できるだけ手伝います。", "I'll help as much as I can."],
-    ["なるべく歩きます。", "I walk when I can."],
-    ["なるべく早く寝てください。", "Please go to bed early if you can."],
-    ["なるべく野菜を食べます。", "I eat vegetables when I can.", ["野菜をなるべく食べます。"]],
+    ["なるべく歩きます。", "I walk as much as possible."],
+    ["なるべく早く寝てください。", "Please go to bed as early as possible."],
+    ["なるべく野菜を食べます。", "I eat vegetables as much as possible.", ["野菜をなるべく食べます。"]],
     ["背中が痛いです。", "My back hurts."],
     ["かっぱさんの背中は緑です。", "Kappa's back is green."],
     ["背中に乗ってください。", "Please get on my back."],
@@ -43,7 +43,7 @@
     ["島の子どもは速く泳げます。", "The island children can swim fast."],
     ["僕はあの島まで泳げます。", "I can swim to that island over there.", ["あの島まで泳げます。"]],
     ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast."],
-    ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo still can't walk well because the island roads are unfamiliar.", ["でも、まだ島の道に慣れませんから、上手に歩けません。"]],
+    ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo still isn't used to the island roads and can't walk well.", ["でも、まだ島の道に慣れませんから、上手に歩けません。"]],
     ["かっぱさんは魚が食べられます。", "Kappa can eat fish."],
     ["ここから島が見られます。", "You can see the island from here.", ["島がここから見られます。"]],
     ["明日は早く起きられますか。", "Can you get up early tomorrow?"],
@@ -80,7 +80,7 @@
     ["My back hurts.", "[首]が痛いです。", "背中", "背中な", "The teacher wrote “back”, so it is 背中; 首 is the neck."],
     ["My arms are strong.", "[指]が強いです。", "腕", "腕な", "The teacher wrote “arms”, so it is 腕; 指 is a finger."],
     ["Ningyo's fingers are long.", "人魚さんの[腕]は長いです。", "指", "指な", "The teacher wrote “fingers”, so it is 指; 腕 is an arm."],
-    ["I walk when I can.", "[決して]歩きます。", "なるべく", "なるべくに", "The teacher wrote “when I can”, so it is なるべく; 決して (never) goes with a negative."]
+    ["I walk as much as possible.", "[決して]歩きます。", "なるべく", "なるべくに", "The teacher wrote “as much as possible”, so it is なるべく; 決して (never) goes with a negative."]
   ],
   "essay": [
     {"title": "Meeting Ningyo", "lines": [

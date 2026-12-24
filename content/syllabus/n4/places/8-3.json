@@ -47,7 +47,7 @@
     ["研究室で、夢の本を読みました。", "I read a book about dreams in the lab.", ["夢の本を研究室で読みました。"]],
     ["湖のそばで、昔の祭りを行いました。", "They held an old-style festival by the lake.", ["昔の祭りを湖のそばで行いました。"]],
     ["とこやに行く機会がありました。", "I had a chance to go to the barber."],
-    ["一年以上、科学の研究を行いました。", "I did scientific research for at least a year."],
+    ["一年以上、科学の研究を行いました。", "I did scientific research for a year or more."],
     ["こう考えて、試験を受けました。", "With that in mind, I took the exam."],
     ["ああ、いい機会です。", "Ah, this is a good opportunity."]
   ],
@@ -57,7 +57,7 @@
     ["baku", "私は、夢を食べすぎなければよかったです……。", "I wish I hadn't eaten so many dreams…"],
     ["kappa", "獏さんは、どうして夢を食べるの？", "Baku, why do you eat dreams?"],
     ["baku", "昔から、夢の研究が好きなんです。人の夢は、いい経験になります。", "I've always liked studying dreams. People's dreams are a good experience for me."],
-    ["you", "じゃ、今夜は私たちの旅行の話をしますね。いい機会です。", "Then tonight we'll tell you about our trip. It's a good chance."]
+    ["you", "じゃ、今夜は私たちの旅行の話をしますね。いい機会です。", "Then tonight we'll tell you about our trip. It's a good opportunity."]
   ],
   "questions": [
     ["What time is it?", "Past six", "Before noon", "Midnight"],

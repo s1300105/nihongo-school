@@ -58,7 +58,7 @@
     ["chochin", "きれいですね。いくらですか。", "It's pretty. How much is it?"],
     ["tanuki", "三千円ですよ。ちょっと高いですね。", "It's 3,000 yen. A little expensive, isn't it?"],
     ["kappa", "私は傘を差しません。雨が大好きですから。", "I don't put up an umbrella. I love rain."],
-    ["chochin", "この赤い傘をください。", "I'll take this red umbrella, please."]
+    ["chochin", "この赤い傘をください。", "This red umbrella, please."]
   ],
   "questions": [
     ["Why does Chochin want an umbrella?", "Chochin doesn't like rain", "Chochin's umbrella is old", "It's a present for Kappa"],
@@ -85,7 +85,7 @@
       ["提灯さんは[青い]傘を差しています。", "赤い", "白い", "Chochin is holding up the red umbrella.", "The title says the umbrella is red, so it is 赤い; 青い is blue."]
     ]},
     {"title": "No umbrella for me today", "lines": [
-      ["今日も雨が降っています。", "It's raining again today."],
+      ["今日も雨が降っています。", "It's raining today too."],
       ["私は青い服を着ています。", "I'm wearing blue clothes."],
       ["傘は[差しています]。", "差していません", "買っています", "I'm not holding up an umbrella.", "The title says no umbrella today, so it is 差していません."],
       ["私は雨が大好きです。", "I love rain."]

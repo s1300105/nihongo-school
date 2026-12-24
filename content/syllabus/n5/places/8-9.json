@@ -21,7 +21,7 @@
     },
     "G84": {
       "explain": "だけ means “only, just”. It comes right after the word it is about: 一つだけ (just one), てんぐさんだけ (only Tengu). It can stand before です or ください: 一時間だけです, 一つだけください.",
-      "examples": [["一つだけください。", "Just one, please."], ["てんぐさんだけ空を飛びます。", "Only Tengu flies."]]
+      "examples": [["一つだけください。", "Just one, please."], ["てんぐさんだけ空を飛びます。", "Only Tengu flies through the sky."]]
     }
   },
   "sentences": [
@@ -62,13 +62,13 @@
     ["誰も来ませんでした。", "No one came."],
     ["まだ誰も起きていません。", "No one is up yet."],
     ["一つだけください。", "Just one, please."],
-    ["てんぐさんだけ空を飛びます。", "Only Tengu flies."],
+    ["てんぐさんだけ空を飛びます。", "Only Tengu flies through the sky."],
     ["五分だけ休みましょう。", "Let's rest for just five minutes."],
     ["テストは一時間だけです。", "The test is only an hour long."],
     ["お酒は一本だけです。", "There's only one bottle of sake."],
     ["また、みんなで旅行に行きたいです。", "I want us all to go on a trip together again."],
     ["どなたの傘ですか。", "Whose umbrella is it?"],
-    ["ありがとうございます。でも、もう結構です。", "Thank you, but I've had enough."],
+    ["ありがとうございます。でも、もう結構です。", "Thank you. But I've had enough."],
     ["ほかに何かありますか。", "Is there anything else?"],
     ["今年は皆さんと旅行をしました。", "This year I traveled with everyone.", ["今年は旅行を皆さんとしました。"]],
     ["じゃ、また明日。", "Well then, see you tomorrow."],
@@ -79,7 +79,7 @@
     ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],
     ["you", "空が青いですね。てんぐさん、ありがとうございました。", "The sky is blue, isn't it? Thank you for everything, Tengu."],
     ["tanuki", "てんぐさん、これをあげます。お酒です。", "Tengu, this is for you. It's sake."],
-    ["tengu", "ありがとう。でも、テストの後で飲む。", "Thank you. But I'll drink it after the test."],
+    ["tengu", "ありがとう。でも、テストの後で飲む。", "Thanks. But I'll drink it after the test."],
     ["tengu", "テストは九時に始まる。自分でやるんだ。何か質問はあるか。", "The test starts at 9:00. You do it by yourselves. Any questions?"],
     ["you", "いいえ、ありません。", "No, none."]
   ],
@@ -95,7 +95,7 @@
     ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person over there is?", "To ask who someone is, say どなたですか, with no の."]
   ],
   "translate": [
-    ["Only Tengu flies.", "てんぐさん[も]空を飛びます。", "だけ", "まで", "The teacher wrote “only”, so it is だけ; も means too."],
+    ["Only Tengu flies through the sky.", "てんぐさん[も]空を飛びます。", "だけ", "まで", "The teacher wrote “only”, so it is だけ; も means too."],
     ["We all climbed the mountain together.", "[ふたり]で山に登りました。", "みんな", "みんなさん", "The teacher wrote “all”, so it is みんな; ふたり is two people."],
     ["I'll come again next year.", "[今年]、また来ます。", "来年", "去年", "The teacher wrote next year, so it is 来年; 今年 is this year."],
     ["Let's rest for just five minutes.", "[三十分]だけ休みましょう。", "五分", "五時", "The teacher wrote five minutes, so it is 五分; 三十分 is 30 minutes."]

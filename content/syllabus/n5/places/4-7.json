@@ -23,7 +23,7 @@
   "sentences": [
     ["勉強の時間は一時からです。", "Study time starts at 1:00."],
     ["かっぱさんは勉強が大好きです。", "Kappa loves studying."],
-    ["今日の勉強は終わりました。", "We're done studying for today."],
+    ["今日の勉強は終わりました。", "Today's studying is done."],
     ["かっぱさんは何を習いますか。", "What is Kappa learning?"],
     ["友達は大学で英語を習います。", "My friend learns English at the university.", ["友達は英語を大学で習います。"]],
     ["私はきつねさんに日本語を習いました。", "I learned Japanese from Kitsune.", ["きつねさんに日本語を習いました。", "私は日本語をきつねさんに習いました。", "日本語をきつねさんに習いました。"]],

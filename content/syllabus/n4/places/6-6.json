@@ -1,6 +1,6 @@
 {
   "words": {
-    "格好": ["appearance; how you look", "いい格好ですね。", "You look sharp."],
+    "格好": ["appearance; how you look", "いい格好ですね。", "That's a nice outfit."],
     "着物": ["kimono", "着物を着ました。", "I put on a kimono."],
     "下着": ["underwear", "下着を買いました。", "I bought underwear."],
     "サンダル": ["sandals", "サンダルをはきます。", "I'll wear sandals."],
@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["いい格好ですね。", "You look sharp."],
+    ["いい格好ですね。", "That's a nice outfit."],
     ["お祭りの格好をしました。", "I dressed for the festival."],
     ["その格好は暑そうです。", "That outfit looks hot."],
     ["着物を着ました。", "I put on a kimono."],
@@ -49,13 +49,13 @@
     ["傘を持たないで、出かけました。", "I went out without an umbrella."],
     ["着物で踊るのは少し難しいです。", "Dancing in a kimono is a little hard."],
     ["スーツを着ないで、着物を着ます。", "I'll wear a kimono instead of a suit."],
-    ["その格好で出かけますか。", "Are you going out dressed like that?"],
+    ["その格好で出かけますか。", "Are you going out in that outfit?"],
     ["下着を洗いました。", "I washed my underwear."],
     ["新しいスーツを買いました。", "I bought a new suit."],
     ["手袋を忘れました。", "I forgot my gloves."],
     ["祖母の指輪は古いです。", "My grandmother's ring is old."],
     ["アクセサリーが好きです。", "I like accessories."],
-    ["姉にアクセサリーをあげました。", "I gave my sister some accessories.", ["アクセサリーを姉にあげました。"]],
+    ["姉にアクセサリーをあげました。", "I gave my older sister some accessories.", ["アクセサリーを姉にあげました。"]],
     ["赤いハンドバッグを買いました。", "I bought a red handbag."],
     ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag.", ["鏡をハンドバッグに入れました。"]],
     ["この手袋に触ってみてください。", "Try touching these gloves."],

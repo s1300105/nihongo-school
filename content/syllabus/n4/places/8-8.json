@@ -9,7 +9,7 @@
   "grammar": {
     "G169": {
       "explain": "Verb (て-form) + くる / いく. てくる: a change up to now, or coming back after doing: 眠くなってきました “I've been getting sleepy”. ていく: a change from now on: これからも勉強していきます “I'll keep studying from now on”.",
-      "examples": [["獏さんは、眠くなってきました。", "Baku has been getting sleepy."], ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."]]
+      "examples": [["獏さんは、眠くなってきました。", "Baku is getting sleepy."], ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."]]
     }
   },
   "sentences": [
@@ -18,7 +18,7 @@
     ["特に、車の産業が有名です。", "The car industry is especially famous.", ["車の産業が特に有名です。"]],
     ["例えば、カサさんの茶屋や、鬼さんのお祭りです。", "For example, Kasa's teahouse and Oni's festival."],
     ["例えば、人魚さんの島は、みかんがおいしかったです。", "For example, the mandarin oranges on Ningyo's island were delicious."],
-    ["いろいろな所に行きたいです。例えば、アメリカやアフリカです。", "I want to visit lots of places, for example, the US and Africa.", ["いろいろな所に行きたいです。例えば、アフリカやアメリカです。"]],
+    ["いろいろな所に行きたいです。例えば、アメリカやアフリカです。", "I want to go to all kinds of places. For example, America and Africa.", ["いろいろな所に行きたいです。例えば、アフリカやアメリカです。"]],
     ["やっぱり、旅行は楽しいですね。", "Traveling really is fun, isn't it?", ["旅行はやっぱり楽しいですね。"]],
     ["やっぱり、リポートは難しいです。", "Reports really are hard.", ["リポートはやっぱり難しいです。"]],
     ["雨が降ると思いましたが、やっぱり降りました。", "I thought it would rain, and sure enough, it did."],
@@ -43,11 +43,11 @@
     ["獏さんは、やっぱり旅行の話が好きです。", "Baku really does like travel stories.", ["獏さんは、旅行の話がやっぱり好きです。"]],
     ["うちに帰ったら、また日記を読みます。", "When I get home, I'll read my diary again."],
     ["なるほど、夏の旅行は、もう終わりですね。", "I see, the summer trip is already over.", ["なるほど、もう夏の旅行は終わりですね。"]],
-    ["獏さんは、眠くなってきました。", "Baku has been getting sleepy."],
+    ["獏さんは、眠くなってきました。", "Baku is getting sleepy."],
     ["これからも、日本語を勉強していきます。", "I'll keep on studying Japanese from now on."],
     ["夏の間、いろいろな町を歩いてきました。", "All summer, we've walked through all kinds of towns."],
     ["空が、だんだん暗くなっていきます。", "The sky is getting darker and darker.", ["だんだん空が暗くなっていきます。"]],
-    ["茶屋で、お茶を買ってきます。", "I'll go buy some tea at the teahouse and come back.", ["お茶を茶屋で買ってきます。"]],
+    ["茶屋で、お茶を買ってきます。", "I'll go buy some green tea at the teahouse and come back.", ["お茶を茶屋で買ってきます。"]],
     ["特に昼休みが好きです。", "I especially like lunch break.", ["昼休みが特に好きです。"]],
     ["特に世界の話が好きです。", "I especially like stories about the world.", ["世界の話が特に好きです。"]],
     ["例えば、最も楽しかった町は港です。", "For example, the town I enjoyed most was the harbor town."]

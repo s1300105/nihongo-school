@@ -10,7 +10,7 @@
   },
   "grammar": {
     "G113": {
-      "explain": "見える: (something) can be seen, is in view. 聞こえる: (something) can be heard. The thing seen or heard takes が: 海が見えます, 音が聞こえます. They are about what reaches your eyes and ears by itself; 見る and 聞く are what you do on purpose.",
+      "explain": "見える: (something) can be seen, is in view. 聞こえる: (something) can be heard. The thing seen or heard takes が: 海が見えます, 音が聞こえます. They are for what you see or hear without trying; 見る and 聞く are what you do on purpose.",
       "examples": [["茶屋から海が見えます。", "You can see the sea from the teahouse."], ["鳥の声が聞こえます。", "I can hear birds singing."]],
       "lesson": 1
     }
@@ -31,7 +31,7 @@
     ["海の音が好きです。", "I like the sound of the sea."],
     ["これは何の音ですか。", "What's that sound?"],
     ["この音はうるさいですね。", "This noise is loud, isn't it?"],
-    ["夜の海岸は、音がありません。", "The coast at night has no sound."],
+    ["夜の海岸は、音がありません。", "There's no sound on the coast at night."],
     ["海の空気はおいしいです。", "The sea air is fresh."],
     ["朝の空気は冷たいです。", "The morning air is cold."],
     ["窓を開けて、空気を入れましょう。", "Let's open the window and let in some air."],
@@ -49,7 +49,7 @@
     ["景色がいい海岸で、カサさんが私たちを迎えました。", "Kasa welcomed us at the beach with a nice view.", ["カサさんが私たちを景色がいい海岸で迎えました。", "カサさんが景色がいい海岸で私たちを迎えました。"]]
   ],
   "dialogue": [
-    ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, of the teahouse."],
+    ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, from the teahouse."],
     ["you", "こんにちは。ここから海がよく見えますね。", "Hello. You can see the sea well from here."],
     ["karakasa", "はい。遠くに白い船も見えますよ。", "Yes. You can see a white ship far away, too."],
     ["kappa", "海の音が聞こえる！", "I can hear the sea!"],
@@ -82,8 +82,8 @@
     ]},
     {"title": "Morning sounds", "lines": [
       ["朝、海岸に行きました。", "In the morning I went to the coast."],
-      ["鳥の声が聞こえました。", "I could hear birds."],
-      ["人の声は聞こえませんでした。", "I couldn't hear any people."],
+      ["鳥の声が聞こえました。", "I could hear the voices of birds."],
+      ["人の声は聞こえませんでした。", "I couldn't hear people's voices."],
       ["海岸はとても[にぎやか]でした。", "静か", "静かな", "The coast was very quiet.", "Kappa heard no people, only birds, so the coast was quiet: 静か."]
     ]}
   ]

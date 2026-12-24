@@ -21,7 +21,7 @@
     ["もちろん、鬼さんが勝ちました。", "Of course, Oni won.", ["鬼さんがもちろん勝ちました。"]],
     ["もちろん大丈夫です。", "Of course it's fine."],
     ["ぜひ来てください。", "Please do come."],
-    ["ぜひ食べてみてください。", "You really must try it."],
+    ["ぜひ食べてみてください。", "Please do try it."],
     ["ぜひ、また会いましょう。", "Let's definitely meet again."],
     ["鬼さんが私をお祝いに招待してくれました。", "Oni invited me to the celebration.", ["鬼さんがお祝いに私を招待してくれました。", "お祝いに鬼さんが私を招待してくれました。"]],
     ["校長先生をお祝いに招待しました。", "We invited the principal to the celebration.", ["お祝いに校長先生を招待しました。"]],
@@ -54,7 +54,7 @@
   "dialogue": [
     ["oni", "勝ったよ！試合に勝った！", "I won! I won the contest!"],
     ["kappa", "よかったね！もちろん勝つと思っていたよ。", "Great! Of course I thought you'd win."],
-    ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thank you. There's a celebration tonight. I'm inviting you two. Please come."],
+    ["oni", "ありがとう。今夜、お祝いをするんだ。二人も招待するよ。ぜひ来て。", "Thanks. We're having a celebration tonight. I'll invite you both too. Please do come."],
     ["you", "ありがとうございます。もちろん出席します。", "Thank you. Of course we'll attend."],
     ["kappa", "お祝いの前に、店でお菓子に千円も払ったよ。", "Before the celebration, I spent a whole 1,000 yen on sweets at the stalls."],
     ["oni", "千円も？かっぱさん、すごいね。", "1,000 yen? Kappa, that's a lot."]
@@ -85,7 +85,7 @@
     {"title": "Sweets", "lines": [
       ["お祝いの前に、店でお菓子を買いました。", "Before the celebration, I bought sweets at the stalls."],
       ["お菓子に[千円を]払いました。", "千円も", "千円に", "I paid a whole 1,000 yen for sweets.", "To show the amount feels large, use number + も: 千円も."],
-      ["とてもおいしかったです。", "They were very good."]
+      ["とてもおいしかったです。", "They were really delicious."]
     ]}
   ],
   "meet": {

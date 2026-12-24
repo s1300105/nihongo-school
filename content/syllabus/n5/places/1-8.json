@@ -58,7 +58,7 @@
   ],
   "translate": [
     ["How old is Tanuki?", "たぬきさんは[誰]ですか。", "いくつ", "何", "The teacher wrote “How old”, so it is いくつ. 誰 means “who”."],
-    ["My friend isn't Japanese.", "友達は[外国]の人じゃないです。", "日本", "日本語", "The teacher wrote “Japanese”, so it is 日本の人. 外国の人 is a person from another country."],
+    ["My friend isn't a person from Japan.", "友達は[外国]の人じゃないです。", "日本", "日本語", "The teacher wrote “from Japan”, so it is 日本の人. 外国の人 is a person from another country."],
     ["Kappa isn't an exchange student.", "かっぱさんは留学生[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"]
   ],
   "essay": [

@@ -101,7 +101,7 @@
     {"title": "Kappa makes the tea", "lines": [
       ["店の朝は忙しいです。", "Mornings at the shop are busy."],
       ["きつねさんはお菓子を作ります。", "Kitsune makes the sweets."],
-      ["かっぱさんは[お菓子]を入れます。", "お茶", "お皿", "Kappa makes the green tea.", "The title says Kappa makes the tea, and tea is what you 入れる: お茶を入れます. The sweets are Kitsune's."],
+      ["かっぱさんは[お菓子]を入れます。", "お茶", "お皿", "Kappa makes the green tea.", "The title says Kappa makes the tea, and green tea is what you 入れる: お茶を入れます. The sweets are Kitsune's."],
       ["私はお皿を出します。", "I put out the plates."]
     ]}
   ]

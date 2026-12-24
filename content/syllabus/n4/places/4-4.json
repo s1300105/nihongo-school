@@ -43,7 +43,7 @@
     ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back."],
     ["急げば、間に合います。", "If we hurry, we'll make it."],
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
-    ["みんなで力を出せば、早く終わります。", "If we all work together, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
+    ["みんなで力を出せば、早く終わります。", "If we all use our strength, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
     ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
     ["木を立てれば、大丈夫です。", "If we put up posts, it'll be all right."],
     ["川に石を投げました。", "I threw a stone into the river.", ["石を川に投げました。"]],
@@ -90,7 +90,7 @@
     ]},
     {"title": "Amabie's worry", "lines": [
       ["アマビエさんは、時間が足りないかもしれないと思いました。", "Amabie thought there might not be enough time."],
-      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all work together, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
+      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all use our strength, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
       ["アマビエさんはうれしそうでした。", "Amabie looked happy."]
     ]}
   ],

@@ -462,7 +462,7 @@
       ],
       [
         "このお皿は安いですよ。",
-        "These plates are cheap, you know.",
+        "These plates are cheap.",
         "new information"
       ],
       [
@@ -472,7 +472,7 @@
       ],
       [
         "スプーンも安いですよ。",
-        "The spoons are cheap too, you know.",
+        "The spoons are cheap too.",
         ""
       ]
     ],
@@ -2165,7 +2165,7 @@
       ],
       [
         "あまり高くないですよ。",
-        "It's not very expensive, you know.",
+        "It's not very expensive.",
         ""
       ]
     ],
@@ -2360,7 +2360,7 @@
       ],
       [
         "提灯さんは私より歌が上手です。",
-        "Chochin sings better than I do.",
+        "Chochin is better at singing than me.",
         "B は A より"
       ],
       [
@@ -2410,7 +2410,7 @@
       ],
       [
         "誰がいちばん歌が上手ですか。",
-        "Who is the best singer?",
+        "Who is the best at singing?",
         ""
       ],
       [
@@ -2765,7 +2765,7 @@
       ],
       [
         "船に乗って、向こうに行きます。",
-        "I'll get on the boat and go across.",
+        "I'll get on the boat and go to the other side.",
         ""
       ],
       [
@@ -2809,7 +2809,7 @@
       ],
       [
         "お茶を飲んでから、歌を歌いました。",
-        "I sang a song after drinking some tea.",
+        "I sang a song after drinking some green tea.",
         ""
       ],
       [
@@ -3326,7 +3326,7 @@
       ],
       [
         "お茶を飲みすぎました。",
-        "I drank too much tea.",
+        "I drank too much green tea.",
         ""
       ],
       [
@@ -3618,7 +3618,7 @@
       ],
       [
         "お茶はもう飲みましたか。",
-        "Have you drunk your tea already?",
+        "Have you drunk your green tea already?",
         ""
       ],
       [
@@ -3839,7 +3839,7 @@
       "い-adjectives just drop です: 寒いです → 寒い. Never add だ to them: 寒いだ is wrong.",
       "Nouns and な-adjectives change です to だ: 明日はテストだ, ここは静かだ. んです becomes んだ: まだ覚えていないんだ.",
       "A question just rises at the end, usually with no か: 寒くない？ 何時に起きる？",
-      "Tengu asks 何か質問はあるか。 (‘Any questions?’). This can sound blunt. With friends, try 質問はある？ with a rising tone. When Tengu says そうか (‘I see’), he’s acknowledging the answer.",
+      "Tengu ends questions with か: 何か質問はあるか (“Any questions?”). It can sound blunt, so with friends ask 質問はある？ with a rising voice. そうか means “I see”.",
       "For now, use 〜てください and 〜ないでください for polite requests: たくさん食べてください, 忘れないでください.",
       "To teachers, older people and people you don't know, keep です・ます."
     ],

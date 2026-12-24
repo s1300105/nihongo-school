@@ -85,7 +85,7 @@
   "essay": [
     {"title": "The island shop", "lines": [
       ["島の店でみかんを買いました。", "We bought mandarin oranges at the island shop."],
-      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The mandarin oranges cost half of what they do in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
+      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The price of the mandarin oranges was half the price in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
       ["町に送ることができます。", "You can send them to town."]
     ]},
     {"title": "Paying", "lines": [

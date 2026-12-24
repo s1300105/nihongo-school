@@ -85,7 +85,7 @@
       ["提灯さんは[青い]傘を差しています。", "赤い", "白い", "Chochin is holding up the red umbrella.", "The title says the umbrella is red, so it is 赤い; 青い is blue."]
     ]},
     {"title": "No umbrella for me today", "lines": [
-      ["今日も雨が降っています。", "It's raining again today."],
+      ["今日も雨が降っています。", "It's raining today too."],
       ["私は青い服を着ています。", "I'm wearing blue clothes."],
       ["傘は[差しています]。", "差していません", "買っています", "I'm not holding up an umbrella.", "The title says no umbrella today, so it is 差していません."],
       ["私は雨が大好きです。", "I love rain."]

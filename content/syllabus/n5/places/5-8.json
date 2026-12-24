@@ -14,7 +14,7 @@
     },
     "G69": {
       "explain": "To pick the most of a group, say group の中で, then X が いちばん and the adjective: 花火の中で青がいちばん好きです (of all the fireworks, I like blue best). Ask with 何, どれ, 誰 or どこ: 何がいちばん好きですか.",
-      "examples": [["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?"], ["誰がいちばん歌が上手ですか。", "Who is the best singer?"]]
+      "examples": [["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?"], ["誰がいちばん歌が上手ですか。", "Who is the best at singing?"]]
     }
   },
   "sentences": [
@@ -33,7 +33,7 @@
     ["ここがいちばんきれいですよ。", "This is the prettiest spot.", ["ここがいちばんきれいです。"]],
     ["飲み物の中でお茶がいちばん好きです。", "Of all drinks, I like green tea best.", ["お茶が飲み物の中でいちばん好きです。"]],
     ["祭りの中で花火がいちばん好きです。", "Of everything at the festival, I like the fireworks best.", ["花火が祭りの中でいちばん好きです。"]],
-    ["誰がいちばん歌が上手ですか。", "Who is the best singer?"],
+    ["誰がいちばん歌が上手ですか。", "Who is the best at singing?"],
     ["提灯さんがいちばん上手です。", "Chochin is the best at it."],
     ["たぬきさんの店がいちばん安いです。", "Tanuki's stall is the cheapest."],
     ["同じ色ですね。", "It's the same color, isn't it?"],
@@ -55,7 +55,7 @@
     ["かっぱさんよりたぬきさんのほうが料理が上手です。", "Tanuki is a better cook than Kappa.", ["たぬきさんのほうがかっぱさんより料理が上手です。"]],
     ["赤より白のほうが好きですか。", "Do you like white better than red?", ["白のほうが赤より好きですか。"]],
     ["店の中でどれがいちばん安いですか。", "Which one in the stall is the cheapest?", ["どれが店の中でいちばん安いですか。"]],
-    ["提灯さんは私より歌が上手です。", "Chochin sings better than I do.", ["提灯さんは歌が私より上手です。"]],
+    ["提灯さんは私より歌が上手です。", "Chochin is better at singing than me.", ["提灯さんは歌が私より上手です。"]],
     ["明日も今日と同じ天気ですよ。", "Tomorrow the weather will be the same as today.", ["明日も今日と同じ天気です。"]],
     ["もっと近くで見ましょう。", "Let's watch from closer."],
     ["この二つの言葉は同じ意味です。", "These two words have the same meaning."]

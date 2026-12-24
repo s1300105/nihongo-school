@@ -47,7 +47,7 @@
     ["いったんさんが荷物を運んでくれました。", "Ittan carried the luggage for us."],
     ["友達が写真を撮ってくれた。", "My friend took a photo for me."],
     ["かっぱさんが荷物を運んでくれました。", "Kappa carried the luggage for me."],
-    ["お母さんが料理を作ってくれました。", "My mother cooked for me."],
+    ["お母さんが料理を作ってくれました。", "My mother made food for me."],
     ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."],
     ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbor people."],
     ["おじいさんに木綿のハンカチを差し上げました。", "I gave the old man a cotton handkerchief.", ["木綿のハンカチをおじいさんに差し上げました。"]],
@@ -89,8 +89,8 @@
     {"title": "Miso pickles", "lines": [
       ["おじいさんは野菜を味噌に漬けます。", "The old man pickles vegetables in miso."],
       ["漬けた野菜をもらいました。", "We got some of the pickled vegetables."],
-      ["漬けた野菜はとてもおいしかったです。", "The pickled vegetables were very tasty."],
-      ["私は[まずい]野菜が大好きになりました。", "おいしい", "おいしいな", "I've come to love the tasty vegetables.", "Kappa wrote they were very tasty, so it is おいしい."]
+      ["漬けた野菜はとてもおいしかったです。", "The pickled vegetables were really delicious."],
+      ["私は[まずい]野菜が大好きになりました。", "おいしい", "おいしいな", "I've come to love the delicious vegetables.", "Kappa wrote they were really delicious, so it is おいしい."]
     ]}
   ]
 }

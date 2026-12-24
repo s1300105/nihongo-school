@@ -10,7 +10,7 @@
   },
   "grammar": {
     "G116": {
-      "explain": "Make something (a certain way): い-adjective without い + くします: 明るい → 明るくします. な-adjective or noun + にします: きれい → きれいにします. Compare 〜くなる / 〜になる, which say it becomes that way by itself.",
+      "explain": "Make something (a certain way): い-adjective without い + くします: 明るい → 明るくします. な-adjective or noun + にします: きれい → きれいにします. Compare 〜くなる / 〜になる, which tell how something changes, not who changes it.",
       "examples": [["古い船を明るくします。", "We'll make the old boat bright."], ["港をきれいにしましょう。", "Let's make the harbor clean."]]
     }
   },

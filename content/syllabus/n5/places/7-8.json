@@ -70,7 +70,7 @@
   "homework": [
     ["[寝ます]前に、歯を磨きます。", "寝る", "寝て", "I brush my teeth before going to bed.", "Before 前に, a verb takes its dictionary form: 寝る前に."],
     ["お風呂に入る前[で]、シャワーを浴びます。", "に", "を", "I take a shower before getting into the bath.", "The time when something happens takes に: 入る前に, like 九時に."],
-    ["お茶が[暑い]です。", "熱い", "厚い", "The green tea is hot.", "Tea is hot to the touch, so it is 熱い; 暑い is for hot weather."],
+    ["お茶が[暑い]です。", "熱い", "厚い", "The green tea is hot.", "Green tea is hot to the touch, so it is 熱い; 暑い is for hot weather."],
     ["歯を[磨きて]から、寝ます。", "磨いて", "磨くて", "I brush my teeth, then go to bed.", "磨く ends in く: its て-form is 磨いて."]
   ],
   "translate": [
@@ -84,7 +84,7 @@
       ["たぬきさんは熱いお茶と冷たい水を持って来ました。", "Tanuki brought hot green tea and cold water."],
       ["友達は熱いお茶を飲みました。", "My friend drank the hot green tea."],
       ["私は[熱い]水を飲みました。", "冷たい", "ぬるい", "I drank the cold water.", "Tanuki brought hot tea and cold water, so the water Kappa drank was 冷たい."],
-      ["おいしかったです。", "It was good."]
+      ["おいしかったです。", "It was delicious."]
     ]},
     {"title": "Bath, teeth, bed", "lines": [
       ["夜十時に外のお風呂に入ります。", "At 10:00 at night I'll go into the outdoor bath."],

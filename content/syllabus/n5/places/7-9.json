@@ -93,7 +93,7 @@
     {"title": "Too much dinner", "lines": [
       ["今晩、ホテルの部屋で晩ご飯を食べました。", "Tonight we ate dinner in the hotel room."],
       ["魚と肉と野菜とご飯です。", "There was fish, meat, vegetables and rice."],
-      ["とてもおいしかったので、[少し食べました]。", "食べすぎました", "食べませんでした", "It was very good, so I ate too much.", "The title says too much, and Kappa's stomach hurts after it, so it is 食べすぎました; 少し食べました means Kappa ate a little."],
+      ["とてもおいしかったので、[少し食べました]。", "食べすぎました", "食べませんでした", "It was really delicious, so I ate too much.", "The title says too much, and Kappa's stomach hurts after it, so it is 食べすぎました; 少し食べました means Kappa ate a little."],
       ["おなかが痛いんです。", "My stomach hurts."]
     ]},
     {"title": "An early start tomorrow", "lines": [
@@ -109,7 +109,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。晩ご飯はどうでしたか。", "Hello, it's Tanuki. How was dinner?"],
-      ["you", "とてもおいしかったです。", "Say it was very good.", ["とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
+      ["you", "とてもおいしかったです。", "Say it was really delicious.", ["とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
       ["tanuki", "そうですか。かっぱさんは大丈夫ですか。", "I see. Is Kappa all right?"],
       ["you", "かっぱさんは食べすぎました。", "Say Kappa ate too much.", ["食べすぎました。", "かっぱさんはご飯を食べすぎました。"], ["かっぱさんは飲みすぎました。", "かっぱさんは食べませんでした。"]],
       ["tanuki", "おなかが痛いんですね。お友達の風邪はどうですか。", "His stomach hurts, then. How is your friend's cold?"],

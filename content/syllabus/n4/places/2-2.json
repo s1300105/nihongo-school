@@ -1,8 +1,8 @@
 {
   "words": {
-    "味": ["taste, flavor", "このお茶の味が好きです。", "I like the taste of this tea."],
+    "味": ["taste, flavor", "このお茶の味が好きです。", "I like the taste of this green tea."],
     "うまい": ["tasty (casual); good at", "この魚はうまい！", "This fish is great!"],
-    "苦い": ["bitter", "このお茶は苦いです。", "This tea is bitter."],
+    "苦い": ["bitter", "このお茶は苦いです。", "This green tea is bitter."],
     "におい": ["smell", "いいにおいがします。", "It smells nice."],
     "ケーキ": ["cake", "誕生日にケーキを食べました。", "I ate cake on my birthday."],
     "サンドイッチ": ["sandwich", "昼ご飯にサンドイッチを作りました。", "I made sandwiches for lunch."],
@@ -13,19 +13,19 @@
   "grammar": {
     "G147": {
       "explain": "An adjective without its last い (or な) + そうです: “looks …”. It is a guess from how something looks: おいしそうです (looks tasty). A verb's ます-stem + そうです: “looks like it will …”: 雨がふりそうです. いい becomes よさそう. Not for what you can plainly see, like colors.",
-      "examples": [["このケーキはおいしそうです。", "This cake looks delicious."], ["このお茶は苦そうですね。", "This tea looks bitter."]]
+      "examples": [["このケーキはおいしそうです。", "This cake looks delicious."], ["このお茶は苦そうですね。", "This green tea looks bitter."]]
     }
   },
   "sentences": [
-    ["このお茶の味が好きです。", "I like the taste of this tea."],
+    ["このお茶の味が好きです。", "I like the taste of this green tea."],
     ["この料理は味がいいです。", "This dish tastes good."],
     ["甘い味です。", "It tastes sweet."],
     ["味はどうですか。", "How does it taste?"],
     ["この魚はうまい！", "This fish is great!"],
     ["うまいね。", "Tasty, isn't it?"],
     ["かっぱさんは歌がうまいです。", "Kappa is good at singing."],
-    ["ここのお茶はうまい。", "The tea here is good."],
-    ["このお茶は苦いです。", "This tea is bitter."],
+    ["ここのお茶はうまい。", "The green tea here is good."],
+    ["このお茶は苦いです。", "This green tea is bitter."],
     ["薬は苦いです。", "Medicine is bitter."],
     ["苦いコーヒーが好きです。", "I like bitter coffee."],
     ["少し苦かったです。", "It was a little bitter."],
@@ -54,7 +54,7 @@
     ["ステーキはおいしそうです。", "The steak looks delicious."],
     ["晩ご飯はステーキでした。", "Dinner was steak."],
     ["このケーキはおいしそうです。", "This cake looks delicious."],
-    ["このお茶は苦そうですね。", "This tea looks bitter."],
+    ["このお茶は苦そうですね。", "This green tea looks bitter."],
     ["雨がふりそうです。", "It looks like rain."],
     ["かっぱさんは楽しそうです。", "Kappa looks like he's having fun."],
     ["ケーキをもらって、うれしいです。", "I'm happy to get cake."],
@@ -66,7 +66,7 @@
     ["karakasa", "はい、甘くて、おいしいですよ。サンドイッチもあります。", "Yes, it's sweet and delicious. We have sandwiches too."],
     ["kappa", "このサラダ、うまそう！", "This salad looks great!"],
     ["you", "じゃ、ケーキとお茶をください。", "Then cake and green tea, please."],
-    ["karakasa", "ここのお茶は少し苦いですよ。", "The tea here is a little bitter."],
+    ["karakasa", "ここのお茶は少し苦いですよ。", "The green tea here is a little bitter."],
     ["kappa", "いいにおい！", "It smells so good!"]
   ],
   "questions": [
@@ -82,7 +82,7 @@
   ],
   "translate": [
     ["This salad looks delicious.", "このサラダは[苦そう]です。", "おいしそう", "おいしいそう", "The teacher wrote “looks delicious”, so it is おいしそう; 苦そう means looks bitter."],
-    ["This tea is bitter.", "このお茶は[甘い]です。", "苦い", "苦いな", "The teacher wrote “bitter”, so it is 苦い; 甘い means sweet."],
+    ["This green tea is bitter.", "このお茶は[甘い]です。", "苦い", "苦いな", "The teacher wrote “bitter”, so it is 苦い; 甘い means sweet."],
     ["It smells of the sea.", "海の[音]がします。", "におい", "においを", "The teacher wrote “smells”, so it is におい; 音 is a sound."],
     ["I made apple jam.", "りんごの[ケーキ]を作りました。", "ジャム", "ジャムが", "The teacher wrote “jam”, so it is ジャム; ケーキ is cake."]
   ],

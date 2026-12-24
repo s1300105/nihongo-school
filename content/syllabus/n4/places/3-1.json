@@ -63,7 +63,7 @@
   "homework": [
     ["あの家を[見るう]。", "見よう", "見ろう", "Let's look at that house over there.", "For a る-verb, “let's” is the stem + よう: 見よう."],
     ["雨が止む[までに]待とう。", "まで", "から", "Let's wait until the rain stops.", "Until is まで; までに means “by (a time)”."],
-    ["雨[を]止みました。", "が", "に", "The rain has stopped.", "止む happens by itself, so what stops takes が."],
+    ["雨[を]止みました。", "が", "に", "The rain has stopped.", "With 止む, what stops takes が: 雨が止みました."],
     ["雨で服[に]ぬれました。", "が", "を", "My clothes got wet in the rain.", "ぬれる happens to something, so it takes が: 服がぬれました."]
   ],
   "translate": [

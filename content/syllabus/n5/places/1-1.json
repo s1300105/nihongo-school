@@ -5,7 +5,7 @@
   "words": {
     "こんにちは": ["hello (daytime)", "こんにちは。", "Hello."],
     "はじめまして": ["nice to meet you (first meeting)", "こんにちは。はじめまして。", "Hello. Nice to meet you."],
-    "よろしくおねがいします": ["please treat me well (said after introducing yourself)", "きつねです。よろしくおねがいします。", "I'm Kitsune. Please treat me well."],
+    "よろしくおねがいします": ["I look forward to getting to know you (said after introducing yourself)", "きつねです。よろしくおねがいします。", "I'm Kitsune. I look forward to getting to know you."],
     "私": ["I, me", "私はかっぱです。", "I'm Kappa."]
   },
   "grammar": {
@@ -22,20 +22,20 @@
     ["はじめまして、私はきつねです。", "Nice to meet you, I'm Kitsune.", ["はじめまして、きつねです。"]],
     ["はじめまして、かっぱです。", "Nice to meet you, I'm Kappa.", ["はじめまして、私はかっぱです。"]],
     ["はじめまして、私はてんぐです。", "Nice to meet you, I'm Tengu.", ["はじめまして、てんぐです。"]],
-    ["私はたぬきです。よろしくおねがいします。", "I'm Tanuki. Please treat me well.", ["たぬきです。よろしくおねがいします。"]],
-    ["はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
-    ["こんにちは。よろしくおねがいします。", "Hello. Please treat me well."]
+    ["私はたぬきです。よろしくおねがいします。", "I'm Tanuki. I look forward to getting to know you.", ["たぬきです。よろしくおねがいします。"]],
+    ["はじめまして。よろしくおねがいします。", "Nice to meet you. I look forward to getting to know you."],
+    ["こんにちは。よろしくおねがいします。", "Hello. I look forward to getting to know you."]
   ],
   "dialogue": [
     ["kappa", "こんにちは。", "Hello."],
     ["you", "こんにちは。", "Hello."],
     ["kappa", "はじめまして、私はかっぱです。", "Nice to meet you, I'm Kappa."],
-    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
-    ["kappa", "よろしくおねがいします。", "Please treat me well."]
+    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. I look forward to getting to know you."],
+    ["kappa", "よろしくおねがいします。", "I look forward to getting to know you."]
   ],
   "questions": [
     ["Who do you meet?", "Kappa", "Tanuki", "Kitsune"],
-    ["What do you both say at the end?", "Please treat me well", "Good night", "Thank you"]
+    ["What do you both say at the end?", "I look forward to getting to know you", "Good night", "Thank you"]
   ],
   "homework": [
     ["私[わ]たぬきです。", "は", "の", "I'm Tanuki.", "The little word wa after what you talk about is written は, not わ: 私はたぬきです."],
@@ -43,7 +43,7 @@
   ],
   "translate": [
     ["Hello, I'm Tengu.", "[はじめまして]、私はてんぐです。", "こんにちは", "よろしくおねがいします", "The teacher wrote “Hello”, so it is こんにちは. はじめまして means “Nice to meet you”."],
-    ["I'm Kitsune. Please treat me well.", "私は[たぬき]です。よろしくおねがいします。", "きつね", "てんぐ", "The teacher wrote “Kitsune”, so it is きつね."]
+    ["I'm Kitsune. I look forward to getting to know you.", "私は[たぬき]です。よろしくおねがいします。", "きつね", "てんぐ", "The teacher wrote “Kitsune”, so it is きつね."]
   ],
   "essay": [
     {
@@ -52,7 +52,7 @@
         ["こんにちは。", "Hello."],
         ["はじめまして。", "Nice to meet you."],
         ["私は[たぬき]です。", "かっぱ", "きつね", "I'm Kappa.", "The title says the note is from Kappa, so he writes his own name: かっぱ."],
-        ["よろしくおねがいします。", "Please treat me well."]
+        ["よろしくおねがいします。", "I look forward to getting to know you."]
       ]
     }
   ]

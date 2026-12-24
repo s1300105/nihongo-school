@@ -57,7 +57,7 @@
   "dialogue": [
     ["tanuki", "いらっしゃいませ。いつの切符ですか。", "Welcome. When are the tickets for?"],
     ["you", "六月十日の十時の船をおねがいします。", "The 10:00 boat on June 10th, please."],
-    ["tanuki", "何枚ですか。", "How many?"],
+    ["tanuki", "何枚ですか。", "How many tickets?"],
     ["you", "大人三枚と子供二枚、おねがいします。", "Three adults and two children, please."],
     ["tanuki", "大人は三百円、子供は百円です。全部で千百円です。", "Adults are 300 yen and children 100 yen. That's 1,100 yen in all."],
     ["you", "はい、千百円です。", "Here, 1,100 yen."],

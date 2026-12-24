@@ -75,7 +75,7 @@
   "dialogue": [
     ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],
     ["kitsune", "てんぐさん、私の学生です。", "Tengu, this is my student."],
-    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."],
+    ["you", "はじめまして。よろしくおねがいします。", "Nice to meet you. I look forward to getting to know you."],
     ["tengu", "これはこの山の地図です。ここから上まで五百メートルです。", "This is a map of this mountain. It's 500 meters from here to the top."],
     ["tengu", "今晩、ここで寝てください。明日の朝、上でテストをするつもりです。", "Please sleep here tonight. Tomorrow morning I plan to give a test at the top."],
     ["kappa", "テストですか。多分難しいでしょう。", "A test? It'll probably be hard."]

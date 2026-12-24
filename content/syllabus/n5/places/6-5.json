@@ -87,7 +87,7 @@
     {"title": "No umbrella for me today", "lines": [
       ["今日も雨が降っています。", "It's raining again today."],
       ["私は青い服を着ています。", "I'm wearing blue clothes."],
-      ["傘は[差しています]。", "差していません", "買っています", "I don't have an umbrella up.", "The title says no umbrella today, so it is 差していません."],
+      ["傘は[差しています]。", "差していません", "買っています", "I'm not holding up an umbrella.", "The title says no umbrella today, so it is 差していません."],
       ["私は雨が大好きです。", "I love rain."]
     ]}
   ],

@@ -61,7 +61,7 @@
     ["tanuki", "ここがお部屋です。", "This is your room."],
     ["kappa", "明るい部屋ですね。窓が大きいです。", "What a bright room. The window is big."],
     ["you", "ベッドはいくつありますか。", "How many beds are there?"],
-    ["tanuki", "三つあります。冷蔵庫に水と牛乳がありますよ。", "There are three. There's water and milk in the fridge, you know."],
+    ["tanuki", "三つあります。冷蔵庫に水と牛乳がありますよ。", "There are three. There's water and milk in the fridge."],
     ["you", "外は暗いですね。電気をつけてもいいですか。", "It's dark outside, isn't it? May I turn on the light?"],
     ["tanuki", "はい、いいですよ。電気はドアの横です。", "Yes, go ahead. The light switch is beside the door."]
   ],

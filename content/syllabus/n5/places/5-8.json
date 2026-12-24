@@ -30,7 +30,7 @@
     ["春と夏と秋と冬の中で、どれがいちばん好きですか。", "Of spring, summer, autumn and winter, which do you like best?"],
     ["夏がいちばん好きです。", "I like summer best."],
     ["この町でいちばん有名な店はどこですか。", "Which is the most famous shop in this town?"],
-    ["ここがいちばんきれいですよ。", "This is the prettiest spot, you know."],
+    ["ここがいちばんきれいですよ。", "This is the prettiest spot.", ["ここがいちばんきれいです。"]],
     ["飲み物の中でお茶がいちばん好きです。", "Of all drinks, I like green tea best.", ["お茶が飲み物の中でいちばん好きです。"]],
     ["祭りの中で花火がいちばん好きです。", "Of everything at the festival, I like the fireworks best.", ["花火が祭りの中でいちばん好きです。"]],
     ["誰がいちばん歌が上手ですか。", "Who is the best singer?"],
@@ -56,12 +56,12 @@
     ["赤より白のほうが好きですか。", "Do you like white better than red?", ["白のほうが赤より好きですか。"]],
     ["店の中でどれがいちばん安いですか。", "Which one in the stall is the cheapest?", ["どれが店の中でいちばん安いですか。"]],
     ["提灯さんは私より歌が上手です。", "Chochin sings better than I do.", ["提灯さんは歌が私より上手です。"]],
-    ["明日も今日と同じ天気ですよ。", "Tomorrow the weather will be the same as today, you know."],
+    ["明日も今日と同じ天気ですよ。", "Tomorrow the weather will be the same as today.", ["明日も今日と同じ天気です。"]],
     ["もっと近くで見ましょう。", "Let's watch from closer."],
     ["この二つの言葉は同じ意味です。", "These two words have the same meaning."]
   ],
   "dialogue": [
-    ["chochin", "八時です！花火が始まりますよ。", "It's 8:00! The fireworks are starting, you know."],
+    ["chochin", "八時です！花火が始まりますよ。", "It's 8:00! The fireworks are starting."],
     ["kappa", "赤い花火より青い花火のほうがきれいですね。", "The blue fireworks are prettier than the red ones, aren't they?"],
     ["you", "私は黄色い花火がいちばん好きです。", "I like the yellow fireworks best."],
     ["chochin", "私も同じです！", "Same here!"],

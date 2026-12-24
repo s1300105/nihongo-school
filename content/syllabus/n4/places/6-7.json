@@ -24,7 +24,7 @@
     ["お祭りの準備はほとんどできました。", "The festival preparations are almost done."],
     ["ほとんど寝ませんでした。", "I hardly slept."],
     ["全然わかりません。", "I don't understand at all."],
-    ["全然怖くないですよ。", "It's not scary at all."],
+    ["全然怖くないですよ。", "It's not scary at all.", ["全然怖くないです。"]],
     ["昨日は全然寝られませんでした。", "I couldn't sleep at all last night."],
     ["ちっとも怖くないです。", "It's not a bit scary."],
     ["かっぱさんはちっとも疲れません。", "Kappa doesn't get the least bit tired."],

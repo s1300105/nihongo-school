@@ -32,7 +32,7 @@
     ["かっぱさんの頭は乾きません。", "Kappa's head doesn't dry out."],
     ["雨が止みました。", "The rain has stopped."],
     ["風が止みました。", "The wind has stopped."],
-    ["雨はもうすぐ止みますよ。", "The rain will stop soon."],
+    ["雨はもうすぐ止みますよ。", "The rain will stop soon.", ["雨はもうすぐ止みます。"]],
     ["雨が止みませんね。", "The rain isn't stopping."],
     ["また雨が降り出しました。", "It started to rain again."],
     ["夕方、雨が降り出しました。", "In the evening, it started to rain.", ["雨が夕方降り出しました。"]],

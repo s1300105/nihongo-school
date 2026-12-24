@@ -5,7 +5,7 @@
     "立つ": ["to stand, to stand up", "ここに立ってください。", "Please stand here."],
     "座る": ["to sit, to sit down", "ここに座ってください。", "Please sit here."],
     "走る": ["to run", "子供が道を走っています。", "A child is running along the road."],
-    "鳴く": ["to call, to croak, to sing (animals, birds)", "雨の日は、よく鳴きます。", "They call a lot on rainy days."]
+    "鳴く": ["to call, to croak, to sing (animals, birds)", "雨の日は、よく鳴きます。", "They often make their calls on rainy days."]
   },
   "grammar": {
     "G51": {
@@ -36,7 +36,7 @@
     ["座って、お茶を飲みましょう。", "Let's sit down and have some green tea."],
     ["男の子と女の子が走っています。", "A boy and a girl are running.", ["女の子と男の子が走っています。"]],
     ["雨の中を走りました。", "I ran through the rain."],
-    ["走ってください。船が出ますよ。", "Please run! The boat is leaving!"],
+    ["走ってください。船が出ますよ。", "Please run! The boat is leaving!", ["走ってください。船が出ます。"]],
     ["たぬきさんは走りません。歩きます。", "Tanuki doesn't run. He walks."],
     ["駅まで走りました。", "I ran to the station."],
     ["何が鳴いていますか。", "What's making that sound?"],
@@ -59,7 +59,7 @@
   "dialogue": [
     ["kappa", "パーティーは六時からです。歩いて行きましょう。", "The party starts at 6:00. Let's walk there."],
     ["you", "何が鳴いていますか。", "What's making that sound?"],
-    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They often call on rainy days. They're my friends."],
+    ["kappa", "雨の日は、よく鳴きますよ。私の友達です。", "They often make their calls on rainy days. They're my friends."],
     ["chochin", "雨は嫌いです。ちょっと座って、休みませんか。", "I don't like rain. Would you like to sit and rest a bit?"],
     ["kappa", "パーティーに行ってから、座りましょう。", "Let's sit down after we get to the party."],
     ["you", "男の子と女の子が走っていますね。", "A boy and a girl are running, aren't they?"],

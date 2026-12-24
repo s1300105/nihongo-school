@@ -142,8 +142,8 @@ const { chromium } = require("playwright-core"),
                 let contents = fs.readFileSync(a.path, "utf8");
                 for (const [part, hook] of [
                   [
-                    "function rebatch() {",
-                    "function rebatch(keep = (id:string)=>true) {",
+                    "let dirty = false;",
+                    "let dirty = false; let keep = (id:string)=>true;",
                   ],
                   [
                     "if (!t.parts) continue;",
@@ -151,7 +151,13 @@ const { chromium } = require("playwright-core"),
                   ],
                   [
                     "return { want, update, stats, dispose, inView };",
-                    `return { want, update, stats, dispose, inView, rebatch,
+                    `return { want, update, stats, dispose, inView,
+                  async selectTiles(predicate) {
+                    keep = predicate;
+                    dirty = true;
+                    await rebatch();
+                    if (dirty) throw Error("Tile selection did not finish");
+                  },
                   ring: p=>Array.from(tiles.values()).filter(t=>t.parts).map(t=>({id:t.info.id, distance:away(t,p.x,p.z)})) };`,
                   ],
                 ]) {
@@ -165,22 +171,14 @@ const { chromium } = require("playwright-core"),
               loadedScene = true;
               let source = fs.readFileSync(a.path, "utf8");
               if (first || resume) {
-                // Replay the original 50 m reference even after #724. Only the
-                // trial uses a smaller radius, held until both frames are saved.
-                const initial =
-                  "let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;";
-                if (
-                  !source.includes(initial) ||
-                  !source.includes("widen(dt);") ||
-                  !source.includes("const REACH_MAP = 50;")
-                )
-                  throw Error("Check the map load hook");
                 const size = first
                   ? `location.search.endsWith(",trial") ? ${radius} : REACH_MAP`
                   : "REACH_MAP";
-                source = source
-                  .replace(initial, `let reach = ${size};`)
-                  .replace("widen(dt);", "");
+                source = require("./reach.cjs")(
+                  source,
+                  `reach = ${size}; window.initialRadius=reach;`,
+                  true,
+                );
               }
               const clip = source.includes("openOver(m)") ? "openOver" : "null";
               const contents =
@@ -236,7 +234,7 @@ const { chromium } = require("playwright-core"),
  for(let y=0;y<h;y++)data.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4);
  ctx.putImageData(data,0,0);window.shot=image.toDataURL();
  window.cost={quality:finish.quality,calls:renderer.info.render.calls, triangles:renderer.info.render.triangles};
- ${resume ? "cancelAnimationFrame(raf);box.dataset.tiles=String(world.stats().tiles);window.resume=resumeProbe({world,focus,draw,gl});window.finished=true;return;" : ""}
+ ${resume ? "cancelAnimationFrame(raf);box.dataset.tiles=String(world.stats().tiles);resumeProbe({world,focus,draw,gl}).then(result=>{window.resume=result;window.finished=true},err=>{window.probeError=String(err)});return;" : ""}
  if(${inspect})window.mask=visibility(renderer,scene,camera,kappa,${clip},true);}
  if(${walk}&&window.tick===46)window.walk=walkProbe({
  region,road,length,speed:ARRIVE_SPEED,ticks:${fine ? 1 : 5},
@@ -265,7 +263,7 @@ const { chromium } = require("playwright-core"),
    first
      ? `if(!open) throw Error("Map still covered");
  window.initial = window.files.slice();
- world.want([focus], REACH_MAP).then(()=>{window.finished=true});`
+ world.want([focus], REACH_MAP).then(()=>{window.finished=true},err=>{window.probeError=String(err)});`
      : "window.finished=true;"
  }}`,
                   );
@@ -412,9 +410,21 @@ const { chromium } = require("playwright-core"),
                   ? ",reuse"
                   : ""),
           );
-          await page.waitForFunction(() => window.finished, null, {
-            timeout: 30000,
-          });
+          await page.waitForFunction(
+            () => window.finished || window.probeError,
+            null,
+            {
+              timeout: 30000,
+            },
+          );
+          if (first || resume) {
+            const { error, radius: actual } = await page.evaluate(() => ({
+              error: window.probeError,
+              radius: window.initialRadius,
+            }));
+            if (error || actual !== (first && phase === "after" ? radius : 50))
+              throw Error(error || "Unexpected initial reach: " + actual);
+          }
           if (walk) {
             while (true) {
               const sample = await page.evaluate(() => window.walk());
@@ -522,6 +532,7 @@ const { chromium } = require("playwright-core"),
             return {
               ...el.dataset,
               ...window.cost,
+              radius: window.initialRadius,
               resume: window.resume,
               mask: window.mask,
               marker: window.marker,

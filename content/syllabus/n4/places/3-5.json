@@ -74,20 +74,20 @@
   ],
   "homework": [
     ["電気が[付きます]。", "付いています", "付けています", "The light is on.", "The light came on and is still on: 付いています."],
-    ["強い風で枝[を]折れました。", "が", "に", "A branch broke in the strong wind.", "折れる happens by itself, so it takes が. With を, use 折る."],
+    ["強い風で枝[を]折れました。", "が", "に", "A branch broke in the strong wind.", "折れる says what happens to the thing, so the thing takes が. With を, use 折る."],
     ["部屋の色[が]変えました。", "を", "に", "I changed the color of the room.", "変える is done to something, so it takes を. With が, use 変わる."],
     ["葉がたくさん[落ちってい]ます。", "落ちてい", "落ちい", "Lots of leaves have fallen.", "落ちる is a る-verb: the て-form is 落ちて."]
   ],
   "translate": [
-    ["The town has changed.", "町が[変えました]。", "変わりました", "変わるました", "The town changed by itself (が), so it is 変わりました; 変えました is changed something."],
-    ["I folded the paper.", "紙を[折れました]。", "折りました", "折るました", "You did it to the paper (を), so it is 折りました; 折れました is broke by itself."],
-    ["A little rice was left.", "ご飯が少し[落ちました]。", "残りました", "残るました", "The teacher wrote “was left”, so it is 残りました; 落ちました is fell."],
-    ["The light came on.", "電気が[落ちました]。", "付きました", "付くました", "The teacher wrote “came on”, so it is 付きました."]
+    ["The town has changed.", "町が[変えました]。", "変わりました", "変わるました", "The town is what changed (が), so it is 変わりました; 変えました means changed something (を)."],
+    ["I folded the paper.", "紙を[折れました]。", "折りました", "折るました", "You did it to the paper (を), so it is 折りました; 紙が折れました says what happened to the paper."],
+    ["A little rice was left.", "ご飯が少し[落ちました]。", "残りました", "残るました", "The teacher wrote “was left”, so it is 残りました; 落ちました means fell."],
+    ["The light came on.", "電気が[落ちました]。", "付きました", "付くました", "The teacher wrote “came on”, so it is 付きました; 落ちました means fell."]
   ],
   "essay": [
     {"title": "Evening at the house", "lines": [
       ["夕方、門の電気が付いていました。", "In the evening, the light at the gate was on."],
-      ["庭の木の枝が[折っています]。", "折れています", "折れてあります", "A branch of the tree in the garden is broken.", "The branch broke by itself in the wind, so it is 折れています."],
+      ["庭の木の枝が[折っています]。", "折れています", "折れてあります", "A branch of the tree in the garden is broken.", "The line is about what happened to the branch (が), so it is 折れています."],
       ["葉もたくさん落ちていました。", "Lots of leaves had fallen too."]
     ]},
     {"title": "The old house", "lines": [

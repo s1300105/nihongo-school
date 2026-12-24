@@ -263,7 +263,7 @@
       ["私はコーヒーが嫌いです。", "I don't like coffee."],
       ["お茶が大好きです。", "I love green tea."],
       ["たぬきさんの店のお茶はおいしいです。", "The green tea at Tanuki's shop is delicious."],
-      ["私は[コーヒー]を買います。", "お茶", "紅茶", "I buy green tea.", "The title says Kappa buys green tea, and he doesn't like coffee, so it is お茶."]
+      ["私は[コーヒー]を買います。", "お茶", "紅茶", "I buy green tea.", "The title says Kappa buys green tea, and he doesn't like coffee, so it is お茶; コーヒー is coffee."]
     ]}
   ]
 }

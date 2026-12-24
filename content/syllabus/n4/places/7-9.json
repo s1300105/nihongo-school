@@ -71,23 +71,23 @@
   "homework": [
     ["歯が痛いので、[とこや]に行きます。", "歯医者", "歯医者な", "My tooth hurts, so I'm going to the dentist.", "The person who looks after teeth is 歯医者; とこや cuts hair."],
     ["とこやで、[ひげ]を切りました。", "髪", "髪な", "I had my hair cut at the barber's.", "Hair on your head is 髪; ひげ is a beard."],
-    ["明日の天気が[気が]なります。", "気に", "気を", "I'm wondering about tomorrow's weather.", "“Wonder about; be curious” is 気になる."],
+    ["明日の天気が[気が]なります。", "気に", "気を", "I'm wondering about tomorrow's weather.", "“Wonder about; be curious” is the set phrase 気になる, with に, not が."],
     ["今日会った客[こと]を話しました。", "のこと", "がこと", "We talked about the guests we met today.", "A noun takes の before こと: 客のこと."]
   ],
   "translate": [
-    ["I can see lots of stars.", "[空]がたくさん見えます。", "星", "星な", "The teacher wrote “stars”, so it is 星."],
-    ["I want to go to the zoo.", "[歯医者]に行きたいです。", "動物園", "動物園な", "The teacher wrote “zoo”, so it is 動物園."],
-    ["Hana's father is a barber.", "はなちゃんのお父さんは、[歯医者]です。", "とこや", "とこやな", "The teacher wrote “barber”, so it is とこや."],
-    ["That man over there has a long beard.", "あの男性は、長い[髪]があります。", "ひげ", "ひげな", "The teacher wrote “beard”, so it is ひげ."]
+    ["I can see lots of stars.", "[空]がたくさん見えます。", "星", "星な", "The teacher wrote “stars”, so it is 星; 空 is the sky."],
+    ["I want to go to the zoo.", "[歯医者]に行きたいです。", "動物園", "動物園な", "The teacher wrote “zoo”, so it is 動物園; 歯医者 is a dentist."],
+    ["Hana's father is a barber.", "はなちゃんのお父さんは、[歯医者]です。", "とこや", "とこやな", "The teacher wrote “barber”, so it is とこや; 歯医者 is a dentist."],
+    ["That man over there has a long beard.", "あの男性は、長い[髪]があります。", "ひげ", "ひげな", "The teacher wrote “beard”, so it is ひげ; 髪 is the hair on your head."]
   ],
   "essay": [
     {"title": "Under the stars", "lines": [
       ["今夜は、外の布団で寝ます。", "Tonight, we're sleeping on futons outside."],
-      ["空に[雨]がたくさん見えます。", "星", "星な", "I can see lots of stars in the sky.", "At night in the clear sky you see 星."],
+      ["空に[雨]がたくさん見えます。", "星", "星な", "I can see lots of stars in the sky.", "The title says they are under the stars, and it is night, so it is 星; 雨 is rain."],
       ["かっぱさんと、今日会った客のことを話しました。", "Kappa and I talked about the guests we met today."]
     ]},
     {"title": "The guests", "lines": [
-      ["お金持ちの客は、[とこや]でした。", "歯医者", "歯医者な", "The rich guest was a dentist.", "The person who looks after teeth is 歯医者."],
+      ["お金持ちの客は、[とこや]でした。", "歯医者", "歯医者な", "The rich guest was a dentist.", "The person who looks after teeth is 歯医者; とこや cuts hair."],
       ["その人は、ひげが長かったです。", "That person had a long beard."],
       ["はなちゃんの家族は、明日、動物園に行きます。", "Hana's family is going to the zoo tomorrow."]
     ]}

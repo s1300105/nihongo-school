@@ -82,14 +82,14 @@
   "homework": [
     ["暑い[のとき]、庭に水をかけます。", "とき", "なとき", "When it's hot, we put water on the garden.", "An い-adjective goes straight before とき: 暑いとき."],
     ["子ども[な]とき、よく遊びました。", "の", "が", "When I was a child, I often played.", "A noun takes の before とき: 子どものとき."],
-    ["湯[を]沸きました。", "が", "に", "The water has boiled.", "沸く happens by itself, so it takes が. With を, use 沸かす."],
+    ["湯[を]沸きました。", "が", "に", "The water has boiled.", "沸く says what happens to the thing, so the thing takes が. With を, use 沸かす."],
     ["水道[が]止めてください。", "を", "に", "Please turn off the tap.", "止める is done to something, so it takes を."]
   ],
   "translate": [
-    ["I'll boil some water.", "湯を[沸きます]。", "沸かします", "沸かすます", "You do it to the water (を), so it is 沸かします; 沸きます is boils by itself."],
-    ["I planted a tree in the garden.", "庭に木を[育てました]。", "植えました", "植えるました", "The teacher wrote “planted”, so it is 植えました; 育てました is grew."],
-    ["It gets cold at night.", "夜は[沸きます]。", "冷えます", "冷えるます", "The teacher wrote “gets cold”, so it is 冷えます."],
-    ["Let's start studying.", "勉強を[止めましょう]。", "始めましょう", "始めるましょう", "The teacher wrote “start”, so it is 始めましょう; 止めましょう is stop."]
+    ["I'll boil some water.", "湯を[沸きます]。", "沸かします", "沸かすます", "You do it to the water (を), so it is 沸かします; 湯が沸きます means “the water boils”."],
+    ["I planted a tree in the garden.", "庭に木を[育てました]。", "植えました", "植えるました", "The teacher wrote “planted”, so it is 植えました; 育てました means grew."],
+    ["It gets cold at night.", "夜は[沸きます]。", "冷えます", "冷えるます", "The teacher wrote “gets cold”, so it is 冷えます; 沸きます means boils."],
+    ["Let's start studying.", "勉強を[止めましょう]。", "始めましょう", "始めるましょう", "The teacher wrote “start”, so it is 始めましょう; 止めましょう means let's stop."]
   ],
   "essay": [
     {"title": "In the garden", "lines": [

@@ -85,15 +85,15 @@
     ["食べすぎて、[痩せました]。", "太りました", "太るました", "I ate too much and put on weight.", "Eating too much makes you 太る, not 痩せる."]
   ],
   "translate": [
-    ["I usually get up at 7:00.", "[たまに]七時に起きます。", "たいてい", "たいていに", "The teacher wrote “usually”, so it is たいてい; たまに is once in a while."],
-    ["It takes about 30 minutes.", "[普通]三十分かかります。", "だいたい", "だいたいに", "The teacher wrote “about”, so it is だいたい."],
+    ["I usually get up at 7:00.", "[たまに]七時に起きます。", "たいてい", "たいていに", "The teacher wrote “usually”, so it is たいてい; たまに means once in a while."],
+    ["It takes about 30 minutes.", "[普通]三十分かかります。", "だいたい", "だいたいに", "The teacher wrote “about”, so it is だいたい; 普通 means normal or usually."],
     ["Math is difficult.", "[科学]は難しいです。", "数学", "数学な", "The teacher wrote “math”, so it is 数学; 科学 is science."],
-    ["That's a good habit.", "いい[普通]ですね。", "習慣", "習慣な", "The teacher wrote “habit”, so it is 習慣."]
+    ["That's a good habit.", "いい[普通]ですね。", "習慣", "習慣な", "The teacher wrote “habit”, so it is 習慣; 普通 means normal or usually."]
   ],
   "essay": [
     {"title": "The hilltop", "lines": [
       ["今日、島でいちばん高い所に行きました。", "Today we went to the highest spot on the island."],
-      ["毎朝ここまで歩くのは、島の人の[科学]です。", "習慣", "習慣な", "Walking up here every morning is the island people's habit.", "Ningyo said it is an island habit: 習慣."],
+      ["毎朝ここまで歩くのは、島の人の[科学]です。", "習慣", "習慣な", "Walking up here every morning is the island people's habit.", "Ningyo said it is an island habit: 習慣; 科学 is science."],
       ["景色がとてもよかったです。", "The view was very good."]
     ]},
     {"title": "Too many mandarin oranges", "lines": [

@@ -71,13 +71,13 @@
   "homework": [
     ["今夜、台風が[来る]しれません。", "来るかも", "来たかも", "A typhoon might come tonight.", "“Might” is かもしれません, with かも: 来るかもしれません."],
     ["明日は[雨だ]かもしれません。", "雨", "雨の", "It might rain tomorrow.", "A noun goes straight before かもしれません, without だ."],
-    ["風で木[を]揺れています。", "が", "に", "The trees are swaying in the wind.", "揺れる happens by itself, so it takes が."],
+    ["風で木[を]揺れています。", "が", "に", "The trees are swaying in the wind.", "揺れる says what happens to the thing, so the thing takes が."],
     ["どの季節[を]好きですか。", "が", "に", "Which season do you like?", "好き takes が: 季節が好きです."]
   ],
   "translate": [
     ["There are dark clouds in the sky.", "空に黒い[月]があります。", "雲", "雲な", "The teacher wrote “clouds”, so it is 雲; 月 is the moon."],
     ["Summer is a nice season.", "夏はいい[天気]です。", "季節", "季節な", "The teacher wrote “season”, so it is 季節; 天気 is the weather."],
-    ["The boat rocked.", "船が[暮れました]。", "揺れました", "揺れるました", "The teacher wrote “rocked”, so it is 揺れました; 暮れました is got dark."],
+    ["The boat rocked.", "船が[暮れました]。", "揺れました", "揺れるました", "The teacher wrote “rocked”, so it is 揺れました; 暮れました means got dark."],
     ["A typhoon is coming.", "[地震]が来ます。", "台風", "台風な", "The teacher wrote “typhoon”, so it is 台風; 地震 is an earthquake."]
   ],
   "essay": [

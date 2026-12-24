@@ -82,7 +82,7 @@
   "translate": [
     ["Is the test at 9:00 tomorrow?", "テストは明日の[七時]？", "九時", "九分", "The teacher wrote 9:00, so it is 九時; 七時 is 7:00."],
     ["I have to get up early tomorrow.", "明日は[遅く]起きなくちゃいけない。", "早く", "早い", "The teacher wrote early, so it is 早く; 遅く means late."],
-    ["Really? I'm not cold.", "本当？ [寒い]。", "寒くない", "寒くなかった", "The teacher wrote “not cold”, so it is 寒くない."],
+    ["Really? I'm not cold.", "本当？ [寒い]。", "寒くない", "寒くなかった", "The teacher wrote “not cold”, so it is 寒くない; 寒い means I'm cold."],
     ["Tomorrow's test is at 9:00.", "[昨日]のテストは九時だ。", "明日", "来年", "The teacher wrote tomorrow, so it is 明日; 昨日 is yesterday."]
   ],
   "essay": [

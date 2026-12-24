@@ -81,10 +81,10 @@
     ["髪を[短いく]しました。", "短く", "短いに", "I cut my hair short.", "For い-adjectives, drop い and add く: 短くしました."]
   ],
   "translate": [
-    ["Oni chose a red kimono.", "鬼さんは赤い[スーツ]を選びました。", "着物", "着物な", "The teacher wrote “kimono”, so it is 着物."],
-    ["In winter I wear gloves.", "冬は[指輪]をします。", "手袋", "手袋な", "The teacher wrote “gloves”, so it is 手袋."],
-    ["My hair is long.", "[首]が長いです。", "髪", "髪な", "The teacher wrote “hair”, so it is 髪."],
-    ["I'll wear sandals.", "[下着]をはきます。", "サンダル", "サンダルな", "The teacher wrote “sandals”, so it is サンダル."]
+    ["Oni chose a red kimono.", "鬼さんは赤い[スーツ]を選びました。", "着物", "着物な", "The teacher wrote “kimono”, so it is 着物; スーツ is a suit."],
+    ["In winter I wear gloves.", "冬は[指輪]をします。", "手袋", "手袋な", "The teacher wrote “gloves”, so it is 手袋; 指輪 is a ring."],
+    ["My hair is long.", "[首]が長いです。", "髪", "髪な", "The teacher wrote “hair”, so it is 髪; 首 is the neck."],
+    ["I'll wear sandals.", "[下着]をはきます。", "サンダル", "サンダルな", "The teacher wrote “sandals”, so it is サンダル; 下着 is underwear."]
   ],
   "essay": [
     {"title": "What to wear", "lines": [

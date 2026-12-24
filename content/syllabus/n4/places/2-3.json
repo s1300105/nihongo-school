@@ -86,9 +86,9 @@
   ],
   "translate": [
     ["I hear it'll rain tomorrow.", "明日は雨が[ふり]そうです。", "ふる", "ふって", "The teacher wrote “I hear”, news, so it is the plain form: ふるそうです. ふりそう means it looks like rain."],
-    ["That's a lie.", "それは[本当]です。", "嘘", "嘘な", "The teacher wrote “a lie”, so it is 嘘; 本当 is true."],
+    ["That's a lie.", "それは[本当]です。", "嘘", "嘘な", "The teacher wrote “a lie”, so it is 嘘; 本当 means true."],
     ["It's quite big, isn't it?", "[少し]大きいですね。", "ずいぶん", "ずいぶんの", "The teacher wrote “quite”, so it is ずいぶん; 少し is a little."],
-    ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました is was in trouble."]
+    ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました means was in trouble."]
   ],
   "essay": [
     {"title": "A rumor", "lines": [

@@ -78,9 +78,9 @@
   ],
   "translate": [
     ["That woman over there works at the big inn.", "あの[男性]は、大きい旅館の人です。", "女性", "女性な", "The teacher wrote “woman”, so it is 女性; 男性 is a man."],
-    ["Two male guests came.", "[女性]の客が二人来ました。", "男性", "男性な", "The teacher wrote “male”, so it is 男性."],
-    ["That man over there is very earnest.", "あの男性はとても[厳しい]です。", "まじめ", "まじめい", "The teacher wrote “earnest”, so it is まじめ; 厳しい is strict."],
-    ["I learned Japanese from a strict teacher.", "[まじめな]先生に、日本語を習いました。", "厳しい", "厳しいな", "The teacher wrote “strict”, so it is 厳しい."]
+    ["Two male guests came.", "[女性]の客が二人来ました。", "男性", "男性な", "The teacher wrote “male”, so it is 男性; 女性 is a woman."],
+    ["That man over there is very earnest.", "あの男性はとても[厳しい]です。", "まじめ", "まじめい", "The teacher wrote “earnest”, so it is まじめ; 厳しい means strict."],
+    ["I learned Japanese from a strict teacher.", "[まじめな]先生に、日本語を習いました。", "厳しい", "厳しいな", "The teacher wrote “strict”, so it is 厳しい; まじめな means serious and hard-working."]
   ],
   "essay": [
     {"title": "The big inn", "lines": [

@@ -83,8 +83,8 @@
   ],
   "translate": [
     ["The country is quiet.", "[近所]は静かです。", "田舎", "田舎な", "The teacher wrote “the country”, so it is 田舎; 近所 is the neighborhood."],
-    ["I moved to the next room.", "隣の部屋に[別れました]。", "移りました", "移るました", "The teacher wrote “moved”, so it is 移りました; 別れました is said goodbye."],
-    ["Please think it over carefully.", "よく[思って]ください。", "考えて", "考えって", "To think something over is 考える; 思う is to have a thought or opinion."],
+    ["I moved to the next room.", "隣の部屋に[別れました]。", "移りました", "移るました", "The teacher wrote “moved”, so it is 移りました; 別れました means said goodbye."],
+    ["Please think it over carefully.", "よく[思って]ください。", "考えて", "考えって", "To think something over is 考える; 思う means to have a thought or opinion."],
     ["Where is your teacher's home?", "先生の[近所]はどこですか。", "お宅", "お宅な", "The teacher wrote “home”, so it is お宅; 近所 is the neighborhood."]
   ],
   "essay": [

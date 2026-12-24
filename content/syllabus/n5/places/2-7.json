@@ -171,12 +171,12 @@
     {"title": "Note: the restroom is at the big shop", "lines": [
       ["ここは小さい店です。", "This is a small shop."],
       ["お手洗いは[そこ]です。", "あそこ", "どこ", "The restroom is over there.", "The next line says あの店, a shop far from you both, so it is あそこ; そこ is near you."],
-      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop over there.", "The title says the restroom is at the big shop, so it is 大きい."],
+      ["あの[小さい]店の入口です。", "大きい", "高い", "It's at the entrance of that big shop over there.", "The title says the restroom is at the big shop, so it is 大きい; 小さい means small."],
       ["あの店のパンはおいしいです。", "The bread at that shop over there is delicious."]
     ]},
     {"title": "Kappa is at the entrance", "lines": [
       ["ここはたぬきさんの店です。", "This is Tanuki's shop."],
-      ["入口は[あそこ]です。", "ここ", "そこ", "The entrance is here.", "The title says Kappa is at the entrance, so the entrance is ここ."],
+      ["入口は[あそこ]です。", "ここ", "そこ", "The entrance is here.", "The title says Kappa is at the entrance, so the entrance is ここ; あそこ is a place over there."],
       ["出口はあそこです。", "The exit is over there."],
       ["トイレはどこですか。", "Where is the toilet?"]
     ]}

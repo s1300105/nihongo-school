@@ -91,13 +91,13 @@
     {"title": "10 plates and 10 glasses", "lines": [
       ["お兄さんにお皿を借りました。", "I borrowed plates from the older brother."],
       ["お皿は十枚です。", "There are 10 plates."],
-      ["コップも[九つ]借りました。", "十個", "十枚", "I borrowed 10 glasses too.", "The title says 10 glasses, so it is 十個."],
+      ["コップも[九つ]借りました。", "十個", "十枚", "I borrowed 10 glasses too.", "The title says 10 glasses, so it is 十個; 九つ is nine."],
       ["明日の朝、[借ります]。", "返します", "貸します", "I'll give them back tomorrow morning.", "Kappa has already borrowed them, so tomorrow he gives them back: 返します."]
     ]},
     {"title": "Borrowed in the morning, back by evening", "lines": [
       ["朝、お兄さんに傘を借りて、出かけました。", "In the morning I borrowed an umbrella from the older brother and went out."],
       ["雨の中を歩いて、駅に行きました。", "I walked through the rain to the station."],
-      ["夕方、お兄さんに傘を[借りました]。", "返しました", "貸しました", "In the evening I gave the umbrella back to the older brother.", "The title says the umbrella went back by evening, so it is 返しました."]
+      ["夕方、お兄さんに傘を[借りました]。", "返しました", "貸しました", "In the evening I gave the umbrella back to the older brother.", "The title says the umbrella went back by evening, so it is 返しました; 借りました means borrowed."]
     ]}
   ],
   "call": {

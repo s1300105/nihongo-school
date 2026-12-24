@@ -87,14 +87,14 @@
   ],
   "translate": [
     ["I booked a room at the inn.", "旅館の[席]をしました。", "予約", "予約な", "The teacher wrote “booked”, so it is 予約; 席 is a seat."],
-    ["There are a lot of guests tonight.", "今夜は[席]が多いですね。", "客", "客な", "The teacher wrote “guests”, so it is 客."],
-    ["Is this seat free?", "この[客]は空いていますか。", "席", "席な", "The teacher wrote “seat”, so it is 席."],
+    ["There are a lot of guests tonight.", "今夜は[席]が多いですね。", "客", "客な", "The teacher wrote “guests”, so it is 客; 席 is a seat."],
+    ["Is this seat free?", "この[客]は空いていますか。", "席", "席な", "The teacher wrote “seat”, so it is 席; 客 is a guest."],
     ["Everyone in the town was kind.", "町の人はみんな[親切い]でした。", "親切", "親切な", "親切 is a な-adjective: 親切でした, with no い."]
   ],
   "essay": [
     {"title": "The inn", "lines": [
       ["夕方、旅館に着きました。", "In the evening, we arrived at the inn."],
-      ["猫又さんが、予約を[世話]しました。", "チェック", "チェックな", "Nekomata checked our reservation.", "Looking at the reservation to make sure is チェック."],
+      ["猫又さんが、予約を[世話]しました。", "チェック", "チェックな", "Nekomata checked our reservation.", "Looking at the reservation to make sure is チェック; 世話 is taking care of someone."],
       ["今夜は客がとても多いです。", "There are a lot of guests tonight."]
     ]},
     {"title": "Kind Nekomata", "lines": [

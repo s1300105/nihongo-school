@@ -91,20 +91,20 @@
   ],
   "translate": [
     ["My younger sister is a student of Japanese.", "[姉]は日本語の学生です。", "妹", "弟", "The teacher wrote “younger sister”, so it is 妹; 姉 is an older sister."],
-    ["I don't know this town.", "私はこの町を[知っています]。", "知りません", "住んでいます", "The teacher wrote “don't know”, so it is 知りません."],
+    ["I don't know this town.", "私はこの町を[知っています]。", "知りません", "住んでいます", "The teacher wrote “don't know”, so it is 知りません; 知っています means I know."],
     ["My older brother lives in my home country.", "兄は[町]に住んでいます。", "国", "村", "The teacher wrote “home country”, so it is 国; 町 is a town."],
-    ["There are five people in my family.", "私の家族は[四人]です。", "五人", "五つ", "The teacher wrote five people, so it is 五人."]
+    ["There are five people in my family.", "私の家族は[四人]です。", "五人", "五つ", "The teacher wrote five people, so it is 五人; 四人 is four people."]
   ],
   "essay": [
     {"title": "I know the boatman's family well", "lines": [
       ["船の人の家族は八人です。", "The boatman's family has eight people."],
       ["家族はここに住んでいます。", "The family lives here."],
-      ["私は、あの家族をよく[知りません]。", "知っています", "住んでいます", "I know that family well.", "The title says Kappa knows the family well, so it is 知っています."],
+      ["私は、あの家族をよく[知りません]。", "知っています", "住んでいます", "I know that family well.", "The title says Kappa knows the family well, so it is 知っています; 知りません means Kappa doesn't know them."],
       ["毎年、この船に乗ります。", "I ride this boat every year."]
     ]},
     {"title": "My friend's family lives far away", "lines": [
       ["友達の家族は国に住んでいます。", "My friend's family lives in their home country."],
-      ["友達の国は[近い]です。", "遠い", "古い", "My friend's country is far away.", "The title says the family lives far away, so it is 遠い."],
+      ["友達の国は[近い]です。", "遠い", "古い", "My friend's country is far away.", "The title says the family lives far away, so it is 遠い; 近い means near."],
       ["友達はお母さんに手紙を書きます。", "My friend writes letters to their mother."],
       ["お父さんは英語の先生です。", "Their father is an English teacher."]
     ]}

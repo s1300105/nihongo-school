@@ -80,9 +80,9 @@
     ["辞典[に]言葉を調べます。", "で", "を", "I look up words in the dictionary.", "The tool you use takes で: 辞典で調べます."]
   ],
   "translate": [
-    ["I wrote a travel diary.", "旅行の[小説]を書きました。", "日記", "日記な", "The teacher wrote “diary”, so it is 日記."],
-    ["Baku likes novels.", "獏さんは、[日記]が好きです。", "小説", "小説な", "The teacher wrote “novels”, so it is 小説."],
-    ["This dictionary helps with studying Japanese.", "この[小説]は、日本語の勉強に役に立ちます。", "辞典", "辞典な", "The teacher wrote “dictionary”, so it is 辞典."],
+    ["I wrote a travel diary.", "旅行の[小説]を書きました。", "日記", "日記な", "The teacher wrote “diary”, so it is 日記; 小説 is a novel."],
+    ["Baku likes novels.", "獏さんは、[日記]が好きです。", "小説", "小説な", "The teacher wrote “novels”, so it is 小説; 日記 is a diary."],
+    ["This dictionary helps with studying Japanese.", "この[小説]は、日本語の勉強に役に立ちます。", "辞典", "辞典な", "The teacher wrote “dictionary”, so it is 辞典; 小説 is a novel."],
     ["I'll withdraw money at the bank.", "銀行でお金を[引きます]。", "引き出します", "引き出すます", "The teacher wrote “withdraw”, so it is 引き出します."]
   ],
   "essay": [

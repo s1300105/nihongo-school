@@ -93,8 +93,8 @@
   "translate": [
     ["Long ago, this was the country.", "[今]、ここは田舎でした。", "昔", "昔に", "The teacher wrote “long ago”, so it is 昔; 今 is now."],
     ["I'll write a letter to my parents.", "[子]に手紙を書きます。", "親", "親な", "The teacher wrote “parents”, so it is 親; 子 is a child."],
-    ["Babies are cute.", "[祖母]はかわいいですね。", "あかちゃん", "あかちゃんな", "The teacher wrote “babies”, so it is あかちゃん."],
-    ["My grandfather was a doctor.", "[祖母]は医者でした。", "祖父", "祖父な", "The teacher wrote “grandfather”, so it is 祖父; 祖母 is grandmother."]
+    ["Babies are cute.", "[祖母]はかわいいですね。", "あかちゃん", "あかちゃんな", "The teacher wrote “babies”, so it is あかちゃん; 祖母 is a grandmother."],
+    ["My grandfather was a doctor.", "[祖母]は医者でした。", "祖父", "祖父な", "The teacher wrote “grandfather”, so it is 祖父; 祖母 is a grandmother."]
   ],
   "essay": [
     {"title": "The family photo", "lines": [
@@ -104,7 +104,7 @@
     ]},
     {"title": "Warashi", "lines": [
       ["ワラシさんは長く生きています。", "Warashi has lived a long time."],
-      ["家族が寝ている[間を]、家を見ていました。", "間に", "間の", "While the family was asleep, Warashi watched over the house.", "“While” is 間に."],
+      ["家族が寝ている[間を]、家を見ていました。", "間に", "間の", "While the family was asleep, Warashi watched over the house.", "“While” is 間に: something happened in that time, so it takes に, not を."],
       ["ワラシさんはこの家が好きです。", "Warashi likes this house."]
     ]}
   ],

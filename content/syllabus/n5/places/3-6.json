@@ -100,7 +100,7 @@
   "essay": [
     {"title": "To the station by bus", "lines": [
       ["私は村から駅に行きます。", "I go from the village to the station."],
-      ["[電車]に乗ります。", "バス", "飛行機", "I take the bus.", "The title says by bus, so it is バス."],
+      ["[電車]に乗ります。", "バス", "飛行機", "I take the bus.", "The title says by bus, so it is バス; 電車 is a train."],
       ["バスは三十分かかります。", "The bus takes 30 minutes."],
       ["バスは二百円です。", "The bus is 200 yen."]
     ]},

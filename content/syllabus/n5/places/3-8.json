@@ -90,7 +90,7 @@
     {"title": "Two tickets for my friend and me", "lines": [
       ["友達も私も電車に乗ります。", "My friend and I are both taking the train."],
       ["切符はひとり五百円です。", "Tickets are 500 yen per person."],
-      ["切符を[三枚]買いました。", "二枚", "ふたり", "I bought two tickets.", "The title says two tickets, for Kappa and his friend, so it is 二枚."],
+      ["切符を[三枚]買いました。", "二枚", "ふたり", "I bought two tickets.", "The title says two tickets, for Kappa and his friend, so it is 二枚; 三枚 is three."],
       ["全部で[五百円]でした。", "千円", "二千円", "It was 1,000 yen in all.", "Two tickets at 500 yen each are 千円 in all."]
     ]},
     {"title": "The 11:00 train", "lines": [

@@ -11,7 +11,7 @@
   },
   "grammar": {
     "G128": {
-      "explain": "Many verbs come in pairs. One says something happens by itself and takes が: 時計が壊れました “the clock broke”. The other says someone does it and takes を: 時計を壊しました “(I) broke the clock”. 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す.",
+      "explain": "Many verbs come in pairs. One tells what happens to the thing and takes が: 時計が壊れました “the clock broke”. The other says someone does it and takes を: 時計を壊しました “(I) broke the clock”. 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す.",
       "examples": [["古い時計が壊れました。", "The old clock broke."], ["かっぱさんが時計を壊しました。", "Kappa broke the clock."]]
     }
   },
@@ -68,21 +68,21 @@
     ["Who is near the box when it falls?", "Kappa", "Warashi", "Kitsune"]
   ],
   "homework": [
-    ["時計[を]壊れました。", "が", "に", "The clock broke.", "壊れる happens by itself, so it takes が. With を, use 壊す: 時計を壊しました."],
+    ["時計[を]壊れました。", "が", "に", "The clock broke.", "壊れる says what happens to the thing, so the thing takes が. With を, use 壊す: 時計を壊しました."],
     ["かっぱさんが時計を[壊れました]。", "壊しました", "壊すました", "Kappa broke the clock.", "Someone did it (を), so use 壊す: 壊しました."],
     ["ごみはここに[捨ってください]。", "捨ててください", "捨てるください", "Please throw trash away here.", "捨てる is a る-verb: the て-form is 捨てて."],
-    ["お皿[を]割れました。", "が", "で", "The plate broke.", "割れる happens by itself, so it takes が."]
+    ["お皿[を]割れました。", "が", "で", "The plate broke.", "割れる says what happens to the thing, so the thing takes が."]
   ],
   "translate": [
-    ["I tidied up the room.", "部屋を[捨てました]。", "片付けました", "片付けるました", "The teacher wrote “tidied up”, so it is 片付けました; 捨てました is threw away."],
-    ["My hands got dirty.", "手が[割れました]。", "汚れました", "汚れるました", "The teacher wrote “got dirty”, so it is 汚れました; 割れました is cracked."],
-    ["The bicycle fell over.", "自転車が[壊しました]。", "倒れました", "倒れるました", "The teacher wrote “fell over”, so it is 倒れました; 壊しました is broke (something)."],
-    ["There's a lot of trash.", "[お皿]が多いですね。", "ごみ", "ごみな", "The teacher wrote “trash”, so it is ごみ."]
+    ["I tidied up the room.", "部屋を[捨てました]。", "片付けました", "片付けるました", "The teacher wrote “tidied up”, so it is 片付けました; 捨てました means threw away."],
+    ["My hands got dirty.", "手が[割れました]。", "汚れました", "汚れるました", "The teacher wrote “got dirty”, so it is 汚れました; 割れました means cracked."],
+    ["The bicycle fell over.", "自転車が[壊しました]。", "倒れました", "倒れるました", "The teacher wrote “fell over”, so it is 倒れました; 壊しました means broke (something)."],
+    ["There's a lot of trash.", "[お皿]が多いですね。", "ごみ", "ごみな", "The teacher wrote “trash”, so it is ごみ; お皿 is a plate."]
   ],
   "essay": [
     {"title": "Tidying up", "lines": [
       ["今日、ワラシさんと古い物を片付けました。", "Today I tidied up old things with Warashi."],
-      ["古い時計[を]壊れました。", "が", "に", "The old clock broke.", "壊れる happens by itself, so it takes が."],
+      ["古い時計[を]壊れました。", "が", "に", "The old clock broke.", "壊れる says what happens to the thing, so the thing takes が."],
       ["割れたお皿もありました。", "There was a cracked plate too."],
       ["壊れた物は捨てました。", "We threw away the broken things."]
     ]},

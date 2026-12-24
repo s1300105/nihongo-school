@@ -77,10 +77,10 @@
     ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about 30 minutes.", "ほど goes straight after the time: 三十分ほど."]
   ],
   "translate": [
-    ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度."],
+    ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度; 全然 (not at all) goes with a negative."],
     ["My homework is almost done.", "宿題は[全然]終わりました。", "ほとんど", "ほとんどに", "The teacher wrote “almost”, so it is ほとんど; 全然 needs a negative."],
-    ["It's not that difficult.", "[とても]難しくないです。", "それほど", "それほどに", "The teacher wrote “not that”, so it is それほど."],
-    ["There's a big screen at the venue.", "会場に大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "The teacher wrote “screen”, so it is スクリーン."]
+    ["It's not that difficult.", "[とても]難しくないです。", "それほど", "それほどに", "The teacher wrote “not that”, so it is それほど; とても means very."],
+    ["There's a big screen at the venue.", "会場に大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "The teacher wrote “screen”, so it is スクリーン; ピアノ is a piano."]
   ],
   "essay": [
     {"title": "Before the contest", "lines": [
@@ -90,7 +90,7 @@
     ]},
     {"title": "One hour", "lines": [
       ["試合まで一時間しかありません。", "There's only an hour until the contest."],
-      ["会場には大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "There's a big screen at the venue.", "Oni said everyone will watch on a big screen: スクリーン."],
+      ["会場には大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "There's a big screen at the venue.", "Oni said everyone will watch on a big screen: スクリーン; ピアノ is a piano."],
       ["鬼さんはもう一度練習しました。", "Oni practiced once more."]
     ]}
   ]

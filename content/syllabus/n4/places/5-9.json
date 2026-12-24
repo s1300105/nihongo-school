@@ -78,9 +78,9 @@
   ],
   "translate": [
     ["I'd like to study the island's history.", "島の[文化]を勉強したいです。", "歴史", "歴史な", "The teacher wrote “history”, so it is 歴史; 文化 is culture."],
-    ["They'll build a new school.", "新しい学校を[塗ります]。", "建てます", "建てるます", "The teacher wrote “build”, so it is 建てます; 塗ります is paint."],
-    ["I can hear a strange sound.", "[はっきり]な音が聞こえます。", "変", "変に", "The teacher wrote “strange”, so it is 変な."],
-    ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります."]
+    ["They'll build a new school.", "新しい学校を[塗ります]。", "建てます", "建てるます", "The teacher wrote “build”, so it is 建てます; 塗ります means paint."],
+    ["I can hear a strange sound.", "[はっきり]な音が聞こえます。", "変", "変に", "The teacher wrote “strange”, so it is 変な; はっきり means clearly."],
+    ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります; 建てます means build."]
   ],
   "essay": [
     {"title": "The old harbor", "lines": [
@@ -90,7 +90,7 @@
     ]},
     {"title": "The color of mandarin oranges", "lines": [
       ["私は船をみかんの色に塗りました。", "I painted the boat the color of mandarin oranges."],
-      ["人魚さんは「少し[はっきり]だよ」と言いました。", "変", "変な", "Ningyo said, “It's a little strange.”", "Ningyo thought the color was strange at first: 変."],
+      ["人魚さんは「少し[はっきり]だよ」と言いました。", "変", "変な", "Ningyo said, “It's a little strange.”", "Ningyo thought the color was strange at first: 変; はっきり is clearly."],
       ["でも、海からはっきり見えます。", "But you can see it clearly from the sea."]
     ]}
   ],

@@ -66,25 +66,25 @@
     ["What will you do after the trip?", "Go home and read the diary again", "Go to Africa", "Work at an inn"]
   ],
   "homework": [
-    ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に."],
+    ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に; 特別に means “in a special way”."],
     ["[例え]、カサさんの茶屋や、鬼さんのお祭りです。", "例えば", "例えて", "For example, Kasa's teahouse and Oni's festival.", "“For example” is 例えば."],
     ["[なるほどに]、よくわかりました。", "なるほど", "なるほどで", "I see, that makes sense now.", "なるほど is used alone, with no particle."],
     ["[うちに]村は、川のそばにあります。", "うちの", "うちが", "My village is by the river.", "Before a noun, “my / our” is うちの."]
   ],
   "translate": [
-    ["Traveling really is fun, isn't it?", "[なるほど]、旅行は楽しいですね。", "やっぱり", "やっぱりに", "The teacher wrote “really” (as I thought), so it is やっぱり."],
-    ["I've started to want to go home.", "[外]に帰りたくなりました。", "うち", "うちな", "The teacher wrote “home”, so it is うち."],
-    ["In summer, the night sky is especially beautiful.", "夏は、[例えば]夜の空がきれいです。", "特に", "特な", "The teacher wrote “especially”, so it is 特に."],
-    ["I see, that sounds good.", "[やっぱり]、それはいいですね。", "なるほど", "なるほどに", "The teacher wrote “I see”, so it is なるほど."]
+    ["Traveling really is fun, isn't it?", "[なるほど]、旅行は楽しいですね。", "やっぱり", "やっぱりに", "The teacher wrote “really” (as I thought), so it is やっぱり; なるほど is “I see”."],
+    ["I've started to want to go home.", "[外]に帰りたくなりました。", "うち", "うちな", "The teacher wrote “home”, so it is うち; 外 is outside."],
+    ["In summer, the night sky is especially beautiful.", "夏は、[例えば]夜の空がきれいです。", "特に", "特な", "The teacher wrote “especially”, so it is 特に; 例えば means for example."],
+    ["I see, that sounds good.", "[やっぱり]、それはいいですね。", "なるほど", "なるほどに", "The teacher wrote “I see”, so it is なるほど; やっぱり means just as I thought."]
   ],
   "essay": [
     {"title": "The view from the top", "lines": [
       ["坂の上から、遠くに古い町が見えました。", "From the top of the slope, we saw the old town far away."],
-      ["獏さんは、[例えば]楽しかった町を聞きました。", "特に", "特な", "Baku asked which town was especially fun.", "“Especially” is 特に."],
+      ["獏さんは、[例えば]楽しかった町を聞きました。", "特に", "特な", "Baku asked which town was especially fun.", "“Especially” is 特に; 例えば means for example."],
       ["私は、カサさんの茶屋や、鬼さんのお祭りの話をしました。", "I talked about Kasa's teahouse and Oni's festival."]
     ]},
     {"title": "Going home", "lines": [
-      ["かっぱさんは、[なるほど]、食べ物の話が好きです。", "やっぱり", "やっぱりに", "Kappa really does like talking about food.", "“As always; really” is やっぱり."],
+      ["かっぱさんは、[なるほど]、食べ物の話が好きです。", "やっぱり", "やっぱりに", "Kappa really does like talking about food.", "“As always; really” is やっぱり; なるほど is “I see”."],
       ["旅行が終わったら、うちに帰ります。", "When the trip is over, I'll go home."],
       ["うちで、また日記を読みます。", "At home, I'll read my diary again."]
     ]}

@@ -108,14 +108,14 @@
   "essay": [
     {"title": "A quiet festival", "lines": [
       ["祭りに行きました。", "I went to the festival."],
-      ["道は[賑やか]でした。", "静か", "元気", "The street was quiet.", "The title says the festival was quiet, and no one came, so it is 静かでした."],
+      ["道は[賑やか]でした。", "静か", "元気", "The street was quiet.", "The title says the festival was quiet, and no one came, so it is 静かでした; 賑やか means lively."],
       ["人が来ませんでした。", "No one came."],
       ["提灯さんは元気じゃなかったです。", "Chochin wasn't in good spirits."]
     ]},
     {"title": "A splendid shrine", "lines": [
       ["神社に行きました。", "I went to the shrine."],
       ["大きい神社でした。", "It was a big shrine."],
-      ["[静か]な神社でした。", "立派", "丈夫", "It was a splendid shrine.", "The title says the shrine is splendid, so it is 立派な神社."],
+      ["[静か]な神社でした。", "立派", "丈夫", "It was a splendid shrine.", "The title says the shrine is splendid, so it is 立派な神社; 静か means quiet."],
       ["神社の花もきれいでした。", "The flowers at the shrine were pretty too."]
     ]}
   ]

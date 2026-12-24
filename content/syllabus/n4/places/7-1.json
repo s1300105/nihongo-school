@@ -78,8 +78,8 @@
   ],
   "translate": [
     ["My friend leaves the hospital tomorrow.", "友達は明日[入院]します。", "退院", "退院る", "The teacher wrote “leaves the hospital”, so it is 退院; 入院 is going into the hospital."],
-    ["My cold has already gotten better.", "かぜはもう[泊まりました]。", "治りました", "治るました", "The teacher wrote “gotten better”, so it is 治りました."],
-    ["I'll stop by the shop on the way home.", "帰りに、店に[泊まります]。", "寄ります", "寄るます", "The teacher wrote “stop by”, so it is 寄ります; 泊まります is staying the night."],
+    ["My cold has already gotten better.", "かぜはもう[泊まりました]。", "治りました", "治るました", "The teacher wrote “gotten better”, so it is 治りました; 泊まりました means stayed the night."],
+    ["I'll stop by the shop on the way home.", "帰りに、店に[泊まります]。", "寄ります", "寄るます", "The teacher wrote “stop by”, so it is 寄ります; 泊まります means stay the night."],
     ["I'll visit an old friend.", "古い友達を[見物します]。", "訪ねます", "訪ねるます", "The teacher wrote “visit” a person, so it is 訪ねます; 見物 is sightseeing."]
   ],
   "essay": [
@@ -90,7 +90,7 @@
     ]},
     {"title": "A friend in the hospital", "lines": [
       ["その人の友達は、先月入院しました。", "That person's friend went into the hospital last month."],
-      ["でも、病気が治って、明日[入院]します。", "退院", "退院る", "But the friend got better and leaves the hospital tomorrow.", "The friend is getting out, so it is 退院します."],
+      ["でも、病気が治って、明日[入院]します。", "退院", "退院る", "But the friend got better and leaves the hospital tomorrow.", "The friend is getting out, so it is 退院します; 入院 is going into the hospital."],
       ["今夜は、私たちも町に泊まります。", "Tonight, we're staying in town too."]
     ]}
   ]

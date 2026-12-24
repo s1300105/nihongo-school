@@ -73,10 +73,10 @@
     ["友達[を]テニスをしました。", "と", "に", "I played tennis with a friend.", "The person you do something with takes と."]
   ],
   "translate": [
-    ["It's shallow here.", "ここは[深い]です。", "浅い", "浅いな", "The teacher wrote “shallow”, so it is 浅い; 深い is deep."],
-    ["The sea at night is dangerous.", "夜の海は[安全]です。", "危険", "危険な", "The teacher wrote “dangerous”, so it is 危険; 安全 is safe."],
+    ["It's shallow here.", "ここは[深い]です。", "浅い", "浅いな", "The teacher wrote “shallow”, so it is 浅い; 深い means deep."],
+    ["The sea at night is dangerous.", "夜の海は[安全]です。", "危険", "危険な", "The teacher wrote “dangerous”, so it is 危険; 安全 means safe."],
     ["Kappa is a good swimmer.", "かっぱさんは[テニス]が上手です。", "水泳", "水泳を", "The teacher wrote “swimming”, so it is 水泳; テニス is tennis."],
-    ["I'm scared of the big bird.", "大きい鳥が[好き]です。", "怖い", "怖いな", "The teacher wrote “scared”, so it is 怖い; 好き is like."]
+    ["I'm scared of the big bird.", "大きい鳥が[好き]です。", "怖い", "怖いな", "The teacher wrote “scared”, so it is 怖い; 好き means like."]
   ],
   "essay": [
     {"title": "Swimming", "lines": [

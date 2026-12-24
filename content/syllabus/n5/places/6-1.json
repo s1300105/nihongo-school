@@ -110,7 +110,7 @@
     {"title": "Three sweets from Tanuki", "lines": [
       ["たぬきさんは船の前にお菓子を並べました。", "Tanuki set out sweets in front of the boat."],
       ["お菓子は一つ百円です。", "The sweets are 100 yen each."],
-      ["私はお菓子を[二つ]買いました。", "三つ", "三本", "I bought three sweets.", "The title says three sweets, so it is 三つ."],
+      ["私はお菓子を[二つ]買いました。", "三つ", "三本", "I bought three sweets.", "The title says three sweets, so it is 三つ; 二つ is two."],
       ["全部で三百円でした。", "It was 300 yen in all."]
     ]}
   ],

@@ -97,12 +97,12 @@
       ["提灯の店に行きました。", "I went to the lantern stall."],
       ["赤と白と黄色の提灯がありました。", "There were red, white and yellow lanterns."],
       ["私は黄色が大好きです。", "I love yellow."],
-      ["[赤い]提灯を買いました。", "黄色い", "黄色", "I bought a yellow lantern.", "Kappa loves yellow, and the title says a yellow lantern, so it is 黄色い提灯."]
+      ["[赤い]提灯を買いました。", "黄色い", "黄色", "I bought a yellow lantern.", "Kappa loves yellow, and the title says a yellow lantern, so it is 黄色い提灯; 赤い is red."]
     ]},
     {"title": "My favorite: blue fireworks", "lines": [
       ["昨日、花火を見ました。", "Yesterday I watched fireworks."],
       ["赤い花火と青い花火がありました。", "There were red fireworks and blue fireworks."],
-      ["私は[赤い]花火が大好きです。", "青い", "青", "I love blue fireworks.", "The title says Kappa's favorite is blue fireworks, so it is 青い花火."],
+      ["私は[赤い]花火が大好きです。", "青い", "青", "I love blue fireworks.", "The title says Kappa's favorite is blue fireworks, so it is 青い花火; 赤い is red."],
       ["今日も花火を見ます。", "I'll watch fireworks today too."]
     ]}
   ],

@@ -236,7 +236,7 @@
     {"title": "Green tea and sweets for 300 yen", "lines": [
       ["お茶は百円です。", "Green tea is 100 yen."],
       ["お菓子は二百円です。", "The sweets are 200 yen."],
-      ["[コーヒー]とお菓子をください。", "お茶", "紅茶", "Green tea and sweets, please.", "The title says green tea and sweets, so it is お茶."],
+      ["[コーヒー]とお菓子をください。", "お茶", "紅茶", "Green tea and sweets, please.", "The title says green tea and sweets, so it is お茶; コーヒー is coffee."],
       ["[二百円]です。", "三百円", "三千円", "That's 300 yen.", "The green tea is 100 yen and the sweets are 200 yen, so together it is 三百円."],
       ["このお菓子は甘いです。", "These sweets are sweet."]
     ]},

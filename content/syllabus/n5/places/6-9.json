@@ -92,7 +92,7 @@
   "essay": [
     {"title": "The girl was born on June 9th", "lines": [
       ["昨日は女の子の誕生日でした。", "Yesterday was the girl's birthday."],
-      ["女の子は六月[十日]に生まれました。", "九日", "九月", "The girl was born on June 9th.", "The title says June 9th, so it is 九日."],
+      ["女の子は六月[十日]に生まれました。", "九日", "九月", "The girl was born on June 9th.", "The title says June 9th, so it is 九日; 十日 is the 10th."],
       ["パーティーは楽しかったです。", "The party was fun."]
     ]},
     {"title": "My birthday is next month", "lines": [

@@ -86,13 +86,13 @@
     {"title": "Off to the party at 5:30", "lines": [
       ["パーティーは六時からです。", "The party starts at 6:00."],
       ["傘を返してから、出かけます。", "I'll go out after returning the umbrella."],
-      ["[六時半]に出かけます。", "五時半", "五分半", "I'll leave at 5:30.", "The title says Kappa leaves at 5:30, so it is 五時半."],
+      ["[六時半]に出かけます。", "五時半", "五分半", "I'll leave at 5:30.", "The title says Kappa leaves at 5:30, so it is 五時半; 六時半 is 6:30."],
       ["道を歩いて、三十分かかります。", "It's a 30-minute walk along the road."]
     ]},
     {"title": "I sang first, then sat down", "lines": [
       ["女の子のパーティーに行きました。", "I went to the girl's party."],
       ["私は立って、歌を歌いました。", "I stood up and sang a song."],
-      ["歌を歌ってから、[立ちました]。", "座りました", "走りました", "After singing, I sat down.", "The title says Kappa sat down after singing, so it is 座りました."],
+      ["歌を歌ってから、[立ちました]。", "座りました", "走りました", "After singing, I sat down.", "The title says Kappa sat down after singing, so it is 座りました; 立ちました means stood up."],
       ["女の子もいい声で歌いました。", "The girl sang in a lovely voice too."]
     ]}
   ]

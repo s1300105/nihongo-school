@@ -65,15 +65,15 @@
   ],
   "homework": [
     ["もう[急がないても]いいです。", "急がなくても", "急がなくでも", "You don't have to hurry anymore.", "Drop the い of 急がない and add くても: 急がなくても."],
-    ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "For this pattern, change 起きない to 起きなくてもいいです."],
+    ["明日は早く[起きなければ]いいです。", "起きなくても", "起きないても", "You don't have to get up early tomorrow.", "“Don't have to” is 〜なくてもいいです: 起きない → 起きなくても. 起きなければ means “if you don't get up”."],
     ["風は[すっかりに]弱くなりました。", "すっかり", "すっかりを", "The wind has died down completely.", "Here すっかり means “completely” and goes with 弱くなりました. No に is needed."],
     ["[残念な]ですね。", "残念", "残念だ", "That's a pity.", "A な-adjective goes straight before です: 残念です."]
   ],
   "translate": [
-    ["It finally cleared up.", "[だいぶ]晴れました。", "やっと", "やっとに", "The teacher wrote “finally”, so it is やっと; だいぶ is quite a lot."],
-    ["I completely forgot.", "[やっと]忘れました。", "すっかり", "すっかりに", "The teacher wrote “completely”, so it is すっかり."],
-    ["The wind has gotten much weaker.", "風は[とうとう]弱くなりました。", "だいぶ", "だいぶに", "The teacher wrote “much”, so it is だいぶ; とうとう is at last."],
-    ["In the end, the typhoon came.", "[すっかり]台風が来ました。", "とうとう", "とうとうに", "The teacher wrote “in the end”, so it is とうとう."]
+    ["It finally cleared up.", "[だいぶ]晴れました。", "やっと", "やっとに", "The teacher wrote “finally”, so it is やっと; だいぶ means quite a lot."],
+    ["I completely forgot.", "[やっと]忘れました。", "すっかり", "すっかりに", "The teacher wrote “completely”, so it is すっかり; やっと means finally."],
+    ["The wind has gotten much weaker.", "風は[とうとう]弱くなりました。", "だいぶ", "だいぶに", "The teacher wrote “much”, so it is だいぶ; とうとう means at last."],
+    ["In the end, the typhoon came.", "[すっかり]台風が来ました。", "とうとう", "とうとうに", "The teacher wrote “in the end”, so it is とうとう; すっかり means completely."]
   ],
   "essay": [
     {"title": "After the storm", "lines": [

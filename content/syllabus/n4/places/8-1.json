@@ -80,10 +80,10 @@
     ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
   ],
   "translate": [
-    ["Last night I had a happy dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢."],
-    ["I overslept this morning.", "今朝は[失敗]しました。", "寝坊", "寝坊な", "The teacher wrote “overslept”, so it is 寝坊しました."],
-    ["My stomach feels a bit strange.", "おなかがちょっと[おいしい]です。", "おかしい", "おかしいな", "The teacher wrote “strange”, so it is おかしい."],
-    ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています."]
+    ["Last night I had a happy dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
+    ["I overslept this morning.", "今朝は[失敗]しました。", "寝坊", "寝坊な", "The teacher wrote “overslept”, so it is 寝坊しました; 失敗 is making a mistake."],
+    ["My stomach feels a bit strange.", "おなかがちょっと[おいしい]です。", "おかしい", "おかしいな", "The teacher wrote “strange”, so it is おかしい; おいしい means delicious."],
+    ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています; 起きています means “is awake”."]
   ],
   "essay": [
     {"title": "The teahouse on the pass", "lines": [

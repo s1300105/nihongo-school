@@ -35,6 +35,10 @@
  *   { "<the text as shown>": { "ssml": "<SSML inside <voice>, e.g. <prosody> or <break>>" } }
  *   { "<the text as shown>": { "file": "speech-files/<name>.mp3" } }   (a recording made elsewhere: a person, or
  *     Azure Speech Studio's Audio Content Creation; the path is relative to content/syllabus/<rank>)
+ * A line whose accent the voice gets wrong is in scripts/speech-accents.json ("<voice>|<text>": SSML inside <voice>),
+ * which tools/speech-check writes: it listens to every recording by machine. It goes before the "say" of a fix, and is
+ * made when its recording is missing, or for all of them with --accents.
+ *
  * A fixed line keeps its name (the player still finds it by its text) and is made again on every run.
  *
  * --at-once 12 makes that many at a time (4 by default): for a long list.
@@ -65,6 +69,7 @@ const outDir = flag("--out");
 const fromDir = flag("--from");
 const lessonsOnly = argv.includes("--lessons-only");
 const lettersOnly = argv.includes("--letters");
+const accentsOnly = argv.includes("--accents");
 const kappaOnly = argv.includes("--kappa");
 const remake = new Set((flag("--remake") ?? "").split(",").filter(Boolean));
 const region = process.env.SPEECH_REGION ?? "japaneast";
@@ -76,8 +81,11 @@ const secret = process.env.SUPABASE_SECRET_KEY;
 const LETTER = /^[ぁ-ゖァ-ヺ]$/;
 const LETTER_VOICE = "ja-JP-Nanami:DragonHDLatestNeural";
 const isLetter = (l: SpeechLine) => LETTER.test(l.text) && !fixOf(l);
+// (stop_periods=1: only what comes before the first pause. This voice may add a breath or a second sound after the
+// letter, and leaving the pauses out glued it on: の was heard with something behind it. The same filter is in
+// tools/speech-check/fix.py, which makes a few takes of each letter and keeps the clearest.)
 const LETTER_FILTER = [
-  "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.08",
+  "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=1:stop_threshold=-45dB:stop_duration=0.05",
   "afade=t=in:d=0.012",
   "areverse,afade=t=in:d=0.04,areverse",
   "adelay=120",
@@ -104,13 +112,19 @@ type Fix = { say?: string; ssml?: string; file?: string; note?: string };
 const fixFile = join(ROOT, "content/syllabus", RANK, "speech-fixes.json");
 const fixes: Record<string, Fix> = existsSync(fixFile) ? JSON.parse(readFileSync(fixFile, "utf8")) : {};
 const fixOf = (l: SpeechLine) => fixes[l.text];
+/** "<voice>|<text>" -> the SSML that gives the line its right accent, found by tools/speech-check (see its README). */
+const accents: Record<string, string> = JSON.parse(readFileSync(join(ROOT, "apps/web/scripts/speech-accents.json"), "utf8"));
+const accentOf = (l: SpeechLine) => (fixOf(l)?.file ? undefined : accents[`${l.voice}|${l.text}`]);
 
-const ssml = (l: SpeechLine) =>
-  fixOf(l)?.ssml !== undefined
-    ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${fixOf(l)!.ssml}</voice></speak>`
-    : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
 /** The kappa (voice aoi) speaks a little slower, as in its videos (docs/キャラクター素材の受け渡し.md). */
 const KAPPA_RATE = "-10%";
+const ssml = (l: SpeechLine) => {
+  const accent = accentOf(l);
+  const body = accent && l.voice === "aoi" ? `<prosody rate="${KAPPA_RATE}">${accent}</prosody>` : (accent ?? fixOf(l)?.ssml);
+  return body !== undefined
+    ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="ja-JP"><voice name="${VOICES[l.voice]}">${body}</voice></speak>`
+    : plainSsml({ ...l, say: fixOf(l)?.say ?? l.say });
+};
 const plainSsml = (l: SpeechLine) => {
   const body = l.say === l.text ? esc(l.text) : `<sub alias="${esc(l.say)}">${esc(l.text)}</sub>`;
   return (
@@ -195,7 +209,7 @@ async function main() {
     if (!byName.has(key)) byName.set(key, l);
   }
   const all = [...byName.values()];
-  const lines = lettersOnly ? all.filter(isLetter) : kappaOnly ? all.filter((l) => l.voice === "aoi") : all;
+  const lines = lettersOnly ? all.filter(isLetter) : kappaOnly ? all.filter((l) => l.voice === "aoi") : accentsOnly ? all.filter(accentOf) : all;
   const chars = lines.reduce((n, l) => n + l.say.length, 0);
   console.error(`${lines.length} lines (${words.length} words), ${chars} characters, from ${built.length} places`);
   // (against every line, so --letters and --kappa do not call the other lines' fixes unused)
@@ -224,7 +238,7 @@ async function main() {
     process.exitCode = missing.length ? 1 : 0;
     return;
   }
-  const todo = lettersOnly || kappaOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text));
+  const todo = lettersOnly || kappaOnly || accentsOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

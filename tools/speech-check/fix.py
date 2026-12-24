@@ -18,7 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from accent import KANJI, VOWEL, expected, in_kanji, phrases
+from accent import KANJI, VOWEL, expected, in_kanji, phrases, plain
 
 VOICES = {"nanami": "ja-JP-NanamiNeural", "keita": "ja-JP-KeitaNeural", "aoi": "ja-JP-AoiNeural"}
 LETTER = re.compile(r"^[ぁ-ゖァ-ヺ]$")
@@ -44,43 +44,47 @@ def tagged(p, whole=False):
     return "".join(w["s"] for w in words[:n]), spelled(m, acc if acc <= len(m) else 0)
 
 
-def ways(x):
-    """The SSML bodies to try for a doubt."""
+def ways(x, stage):
+    """The SSML bodies to try for a doubt: first the two that work most often, then (stage 2) the others."""
     text, say = x["text"].split("・")[0], x["say"]
     esc = html.escape
-    want = expected(x["text"], say)
-    same = "".join("".join(p["m"]) for p in phrases(say)) == "".join("".join(p["m"]) for p in phrases(text))
-    base = text if same or not KANJI.search(say) and len(phrases(text)) == len(want) == 1 else say
-    out = []
     if LETTER.match(x["text"]):
-        return [esc(say)] * 5  # (the letters' voice never says a sound twice the same way)
-    bad = {d["t"] for d in x["d"] if d["k"] == "pitch"}
-    if same:
-        out.append(esc(text))
+        # (the letters' voice never says a sound twice the same way)
+        return [esc(say) + "<break time='0ms'/>" * n for n in range(5)] if stage == 1 else []
+    want = expected(x["text"], say)
+    bad = {d["t"]: d for d in x["d"] if d["k"] == "pitch"}
+    kana = lambda ps: plain("".join("".join(p["m"]) for p in ps))  # noqa: E731
+    same = kana(phrases(say)) == kana(phrases(text))
+    base = text if same else say
     k = in_kanji(base)
-    if k != base:
-        out.append(esc(k))
-    for b in dict.fromkeys([k, base]):
-        for whole in (False, True):
-            body, at = "", 0
-            for p in want if b == base else phrases(b):
-                if bad and p["t"] not in bad and b == base:
-                    continue
-                if b != base and "".join(p["m"]) not in {"".join(q["m"]) for q in want if q["t"] in bad}:
-                    continue
-                word, ph = tagged(p if b == base else {**p, "ok": next(q["ok"] for q in want if q["m"] == p["m"])}, whole)
-                i = b.find(word, at)
-                if i < 0:
-                    continue
-                body += esc(b[at:i]) + f'<phoneme alphabet="sapi" ph="{ph}">{esc(word)}</phoneme>'
-                at = i + len(word)
-            if at:
-                out.append(body + esc(b[at:]))
-    if not bad:
-        out += [esc(say) + ("" if say[-1:] in "。！？" else "。"), esc(say)]
-    elif len(want) == 1 and out:
-        out.append(out[-1] + ("" if text[-1:] in "。！？" else "。"))
-    return list(dict.fromkeys(out))[:6]
+    # (a dictionary word is read from its kana: said as written it gets its accent, if it is read so)
+    word = text if not KANJI.search(say) and len(want) == 1 else None
+
+    def tag(b, whole):
+        """b with the doubtful phrases' accents given: on the words, or on the whole phrase with its particles."""
+        ps = want if kana(want) == kana(phrases(b)) and all(p["t"] in b for p in want) else phrases(b)
+        body, at = "", 0
+        for p in ps:
+            i = b.find(p["t"], at)
+            if i < 0:
+                continue
+            q = next((d for d in bad.values() if plain("".join(d["m"])) == plain("".join(p["m"]))), None)
+            if q or not bad:
+                acc = q["want"] if q else p["ok"][0]
+                w, ph = tagged({**p, "ok": [acc]}, whole)
+                body += esc(b[at:i]) + f'<phoneme alphabet="sapi" ph="{ph}">{esc(w)}</phoneme>'
+                at = i + len(w)
+        return body + esc(b[at:]) if at else None
+
+    spoken = {esc(say), esc(text)} if text == say else {esc(say)}
+    flat = all(d["want"] in (0, len(d["m"]) - 1) for d in bad.values())
+    first = [esc(k), esc(word) if word else None, tag(k, flat)]
+    more = [tag(k, not flat), tag(base, False), tag(base, True)]
+    if len(want) == 1:
+        dot = "" if text[-1:] in "。！？" else "。"
+        more = [esc(word or k) + dot, *(t + dot for t in (tag(k, False),) if t), *more]
+    first = [b for b in dict.fromkeys(first) if b and b not in spoken]
+    return first if stage == 1 else [b for b in dict.fromkeys(more) if b and b not in spoken and b not in first][:4]
 
 
 def speak(voice, body, letter=False):
@@ -103,25 +107,42 @@ def speak(voice, body, letter=False):
     raise RuntimeError(f"Azure gave nothing for {body}")
 
 
+# The letters' voice may add a breath or a second sound after the letter: only what comes before the first pause is kept
+# (the same filter as LETTER_FILTER in apps/web/scripts/speech.ts).
+LETTER_FILTER = (
+    "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=1:stop_threshold=-45dB:stop_duration=0.05,"
+    "afade=t=in:d=0.012,areverse,afade=t=in:d=0.04,areverse,adelay=120,apad=pad_dur=0.15,loudnorm=I=-18:TP=-2"
+)
+
+
+def polish(mp3):
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-af", LETTER_FILTER, "-ar", "24000", "-ac", "1", "-b:a", "48k", "-f", "mp3", "pipe:1"]
+    return subprocess.run(cmd, input=mp3, capture_output=True, check=True).stdout
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("doubts")
     a.add_argument("--out", required=True)
-    a.add_argument("--round", type=int, default=2)
+    a.add_argument("--round", default="2")
+    a.add_argument("--stage", type=int, default=1)
     o = a.parse_args()
     todo = []
     for line in open(o.doubts):
         x = json.loads(line)
-        for n, body in enumerate(ways(x)):
+        for n, body in enumerate(ways(x, o.stage), 0 if o.stage == 1 else 4):
             path = f"check/r{o.round}/{x['path'][:-4]}-{n}.mp3"
             todo.append({"path": path, "voice": x["voice"], "text": x["text"], "say": x["say"], "of": x["path"], "ssml": body})
 
     def one(t):
         f = Path(o.out) / t["path"]
         if not f.exists():
-            mp3 = speak(t["voice"], t["ssml"], bool(LETTER.match(t["text"])))
+            letter = bool(LETTER.match(t["text"]))
+            mp3 = speak(t["voice"], t["ssml"], letter)
             if not mp3:
                 return None
+            if letter:
+                mp3 = polish(mp3)
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(mp3)
         return t

@@ -13,26 +13,41 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
+    outputs: { quick: "${{ steps.run.outputs.quick }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      # run.json: { "only": a text pattern, "paths": [just these], "list": a list in the speech bucket to use instead of
+      # the lessons' own, "quick": without Whisper }
+      - id: run
+        run: |
+          echo "list=$(jq -r '.list // ""' tools/speech-check/run.json)" >> $GITHUB_OUTPUT
+          echo "quick=$(jq -r '.quick // false' tools/speech-check/run.json)" >> $GITHUB_OUTPUT
+      - if: steps.run.outputs.list != ''
+        run: curl -sSf "https://juisviyadgpcpqgxukog.supabase.co/storage/v1/object/public/speech/${{ steps.run.outputs.list }}" -o /tmp/list.jsonl && wc -l /tmp/list.jsonl
+      - if: steps.run.outputs.list == ''
+        uses: pnpm/action-setup@v4
+      - if: steps.run.outputs.list == ''
+        uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - if: steps.run.outputs.list == ''
+        run: pnpm install --frozen-lockfile
       - name: List the recordings
+        if: steps.run.outputs.list == ''
         working-directory: apps/web
         run: |
           pnpm exec tsx scripts/speech.ts --rank n5 --list > /tmp/n5.jsonl
           pnpm exec tsx scripts/speech.ts --rank n4 --list > /tmp/n4.jsonl
           python3 -I ../../tools/speech-check/merge_lists.py ../../tools/speech-check/run.json /tmp/n5.jsonl /tmp/n4.jsonl > /tmp/list.jsonl
           wc -l /tmp/list.jsonl
+      - run: mkdir -p /tmp/whisper && touch /tmp/whisper/none
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Kana Whisper for CTranslate2
+        if: steps.run.outputs.quick != 'true'
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r tools/speech-check/requirements.txt accelerate
-          ct2-transformers-converter --model sbintuitions/kana-whisper --output_dir /tmp/whisper --quantization int8 --copy_files preprocessor_config.json tokenizer_config.json
+          ct2-transformers-converter --model sbintuitions/kana-whisper --output_dir /tmp/whisper --force --quantization int8 --copy_files preprocessor_config.json tokenizer_config.json
       - uses: actions/upload-artifact@v4
         with: { name: input, path: "/tmp/list.jsonl\n/tmp/whisper", retention-days: 7 }
   listen:
@@ -52,7 +67,7 @@ jobs:
           pip install -q -r tools/speech-check/requirements.txt
       - uses: actions/download-artifact@v4
         with: { name: input, path: /tmp/input }
-      - run: python tools/speech-check/check.py --list /tmp/input/list.jsonl --whisper /tmp/input/whisper --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
+      - run: python tools/speech-check/check.py --list /tmp/input/list.jsonl ${{ needs.prepare.outputs.quick == 'true' && ' ' || '--whisper /tmp/input/whisper' }} --shard ${{ matrix.shard }} --of 14 --out heard.jsonl
       - if: always()
         run: gzip -f heard.jsonl
       - if: always()

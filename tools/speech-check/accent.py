@@ -53,24 +53,63 @@ def phrases(text, raw=False):
     return [p if raw else fix(p) for p in out if p]
 
 
-# Where Open JTalk is wrong (the accent dictionaries of NHK and 新明解 say otherwise): the start of a phrase, its accent.
-# (more than one: each is said)
-KNOWN = {
-    "そうです": [1],
-    "そうですか": [1],
-    "そうですね": [1],
-    "そう": [0, 1],
-    "日本の": [0],
-    "おやすみなさい": [0, 6],
-    "いいえ": [0, 2, 3],
-    "人": [0, 2],
-}
+# Where Open JTalk is wrong (the accent dictionaries, NHK and 新明解, say otherwise), or more than one is said:
+# whole phrases, then words that a phrase starts with (0: flat).
+PHRASES = {"そうです": [1], "そうですか": [1], "そうですね": [1], "日本の": [0], "おやすみなさい": [0, 6]}
+WORDS = {
+    "お菓子": [2], "お酒": [0], "お皿": [0], "お弁当": [0], "お祭り": [0], "お風呂": [2], "お寺": [0], "お宅": [0], "休み": [3],
+    "上": [0, 2], "下": [0, 2], "人": [0, 2], "茶屋": [0], "自転車": [2, 0], "午前": [1, 0], "午後": [1, 0], "何時": [1], "なんじ": [1],
+    "ぶどう": [0], "電車": [0, 1], "美術館": [2, 3], "ゆうべ": [3, 0], "昨夜": [3, 0], "アクセサリー": [1, 3], "二つ": [3], "八つ": [3], "飲まない": [2], "読まない": [2],
+    "出": [1], "出た": [1], "出て": [1], "毎日": [1], "毎晩": [1, 0], "所": [0, 3], "はなちゃん": [1, 0], "日": [0, 1], "いちばん": [0, 2], "一番": [0, 2], "一回": [3, 0],
+    "食べたり": [1, 2], "食べて": [1, 2], "食べた": [1, 2], "入らない": [3], "ポケット": [2, 1], "レストラン": [1, 2, 3], "一個": [1],
+    "そう": [0, 1], "いいえ": [0, 2, 3], "まち": [2], "町": [2],
+}  # fmt: skip
+NAMES = ("アマビエ", "猫又", "座敷", "一反", "人魚", "獏", "提灯")  # (made up or rare: any)
+FLAT_ENDS = {"です": 1, "でし": 1, "だっ": 1, "だ": 0, "じゃ": 2}
+
+
+def unsure(p):
+    """A phrase whose accent Open JTalk cannot be trusted with."""
+    words = p["w"]
+    text = p["t"]
+    number = words[0]["s"] in "〇一二三四五六七八九十百千万何数" and len(words) > 1 and words[1]["pos"] == "名詞"
+    verb = words[0]["pos"] == "動詞" and re.search("な[いくけ]|たが|ませ|られ|させ", text)
+    after = any(a["pos"] == "助詞" and b["pos"] in ("名詞", "動詞", "形容詞") and b["s"] not in ("の", "ん") for a, b in zip(words, words[1:]))
+    two = len(words) > 1 and words[0]["pos"] in ("形容詞", "副詞", "名詞") and words[1]["pos"] == "動詞" and words[1]["s"] not in ("し", "する")
+    return number or verb or after or two or words[0]["s"] in NAMES or "おねがい" in text or "お願い" in text or "的" in text or "円" in text
 
 
 def fix(p):
-    p["ok"] = KNOWN.get(p["t"], [p["acc"]])
-    if p["t"].startswith("人"):
-        p["ok"] = [p["acc"], 2]
+    """ok: the accents that are right for a phrase, the usual one first."""
+    ok, n = [p["acc"]], len(p["m"])
+    word, tail = p["w"][0], p["w"][1:]
+    for k in range(len(p["w"]), 0, -1):
+        head = "".join(w["s"] for w in p["w"][:k])
+        if head in WORDS:
+            word = {"s": head, "m": [c for w in p["w"][:k] for c in w["m"]], "pos": word["pos"]}
+            tail = p["w"][k:]
+            break
+    if p["t"] in PHRASES:
+        ok = PHRASES[p["t"]]
+    elif word["s"] in WORDS:
+        size, rest = len(word["m"]), "".join(w["s"] for w in tail)
+        end = next((k for t, k in FLAT_ENDS.items() if rest.startswith(t)), 0)
+        ok = [a or (size + end if end else 0) for a in WORDS[word["s"]]]
+    elif unsure(p):
+        ok = [p["acc"], *range(n)]  # (said in more than one way, or two phrases in one)
+    polite = next((k for k, w in enumerate(p["w"]) if k and w["s"] in ("ます", "まし", "ませ", "ましょ") and p["w"][k - 1]["pos"] in ("動詞", "助動詞")), None)
+    if polite:
+        at = sum(len(w["m"]) for w in p["w"][:polite])
+        ok = [at + (2 if p["w"][polite]["s"] in ("ませ", "ましょ") else 1)]  # (デマ＼ス, whatever the verb)
+    if word["pos"] == "形容詞" and p["acc"] in (0, len(word["m"]), len(word["m"]) + 1):
+        ok = [*ok, len(word["m"]) - 1]  # (赤い, 甘い: flat, or before the い, as many say now)
+    if p["acc"] == 0 and re.search("(ても|でも|ては|では|には|とは|への|より|からは|までは)$", p["t"]):
+        ok = [*ok, n - 1]  # (a flat word falls before the last particle of two: 置いて＼も)
+    if tail and tail[0]["s"] == "じゃ" and p["acc"] in (0, len(word["m"])):
+        ok = [*ok, len(word["m"]) + 1, len(word["m"]) + 2]
+    if tail and tail[0]["s"] == "の" and len(word["m"]) >= 2 and max(ok) >= len(word["m"]) - (word["m"][-1] in "ーンイ"):
+        ok = [*ok, 0]  # (an accent at the end of a word goes before の)
+    p["ok"] = list(dict.fromkeys(ok))
     return p
 
 
@@ -91,7 +130,7 @@ def written():
 
 
 # Kana that is more often a small word than the one the kanji would say.
-LEFT = set("さん くん ちゃん いる ある する なる くる できる いい とき こと もの ところ ため ください ほど くらい まで など だけ いう みる おく そう よう ほう かた うち なか あと まえ くれる もらう あげる しまう いく という つもり はず わけ もう まだ また どう ここ そこ どこ これ それ どれ まち いけ".split())
+LEFT = set("さん くん ちゃん いる ある する なる くる できる いい とき こと もの ところ ため ください ほど くらい まで など だけ いう みる おく そう よう ほう かた うち なか あと まえ くれる もらう あげる しまう いく という つもり はず わけ もう まだ また どう ここ そこ どこ これ それ どれ まち いけ あき はれ".split())
 # Words the lessons write in kana, whose accent the voice gets from the kanji.
 BY_HAND = {"たぬき": "狸", "きつね": "狐", "かっぱ": "河童", "てんぐ": "天狗", "もも": "桃", "まめ": "豆", "ゆき": "雪", "みかん": "蜜柑", "きって": "切手", "とけい": "時計", "やま": "山", "いえ": "家", "うみ": "海", "ばんごう": "番号"}
 

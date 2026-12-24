@@ -3,8 +3,8 @@
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { MascotSays } from "@/components/mascot";
-import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
+import { CAUGHT, FINALE, FIXED, LAST, lineOf, POSES, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
 import { Hanamaru, PenCircle } from "./homework";
 import { useRuby } from "./script";
 import { play } from "./sound";
@@ -32,7 +32,7 @@ const PROUD = {
  * marks in; each mark on a real mistake then asks for its correction, a mark on a right piece is struck out. After
  * checking, the red pen puts right what was missed, and every mistake shows its reason.
  */
-export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; onAnswer: (a: Answer) => void }) {
+export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; checked: boolean; onAnswer: (a: Answer) => void; progress?: Progress }) {
   const ruby = useRuby();
   const [phase, setPhase] = useState<Phase>("mark");
   const [marks, setMarks] = useState<Set<string>>(new Set());
@@ -77,17 +77,22 @@ export function MarkView({ x, checked, onAnswer }: { x: Mark; checked: boolean; 
 
   const line = hash(x.say);
   const none = mistakes.size === 0;
-  const kappa: { action: KappaAction; once?: boolean; then?: KappaAction; say: string; sub?: string } = checked
-    ? right
-      ? none
-        ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
-        : { action: "surprise", once: true, then: "nod", say: mistakes.size > 1 ? "Eh?! You found them all… Thank you, teacher!" : "Eh?! You found it… Thank you, teacher!" }
-      : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the red pen once more." }
+  const { mood, last } = progress;
+  const kappa: Pose & { say: string; sub?: string } = checked
+    ? right && last
+      ? { ...FINALE.right, say: LAST.right }
+      : right
+        ? none
+          ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
+          : { ...POSES[mood].fixed, say: mistakes.size > 1 && mood === "sure" ? "Eh?! You found them all… Thank you, teacher!" : lineOf(FIXED[mood], line) }
+        : last
+          ? { ...FINALE.wrong, say: LAST.wrong, sub: "Read the red pen once more." }
+          : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the red pen once more." }
     : phase === "fix"
       ? found.length
-        ? { action: "surprise", once: true, then: "think", say: "Eh?! That's a mistake?", sub: "Then how do I fix it?" }
+        ? { ...POSES[mood].caught, say: CAUGHT[mood], sub: "Then how do I fix it?" }
         : { action: "mie", once: true, then: "idle", say: "Hehe. All done, teacher?" }
-      : { action: "mie", once: true, then: "idle", say: PROUD[x.page][line % PROUD[x.page].length], sub: "Tap every mistake. Maybe there are none!" };
+      : { ...POSES[mood].wait, say: lineOf(mood === "sure" ? PROUD[x.page] : WAITING[mood], line), sub: "Tap every mistake. Maybe there are none!" };
 
   return (
     <div className="space-y-5 flat:space-y-3">

@@ -4,8 +4,8 @@ import { Pencil } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MascotSays } from "@/components/mascot";
-import type { KappaAction } from "@/lib/mascot";
 import type { Exercise } from "@/lib/lesson/build";
+import { CAUGHT, FINALE, FIXED, LAST, lineOf, POSES, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
 import { useRuby, useRubyPieces } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
@@ -20,7 +20,6 @@ const PROUD = [
   "Easy! I bet you can't find a single mistake.",
   "Here! My best Japanese ever!",
 ];
-const THANKS = ["Eh?! You're right… Thank you, teacher!", "Oh no, you found it! I'll remember that.", "Ah… so that's my mistake. Thanks!"];
 
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -173,9 +172,10 @@ export function Hanamaru() {
  * among three, each with the changed piece marked: the right correction, a wrong one, and Kappa's sentence as it is.
  * For items the student knows well (`x.grade`), the student first marks the sentence right (○) or wrong (✗); Kappa
  * now and then hands in the right sentence, and after ✗ the student picks the right correction of two. After
- * checking, the red pen corrects the page and the reason is shown in a line.
+ * checking, the red pen corrects the page and the reason is shown in a line. How Kappa takes it changes as the notebook
+ * goes on (`progress`, lib/lesson/kappa-mood.ts).
  */
-export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void }) {
+export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; checked: boolean; onAnswer: (a: Answer) => void; progress?: Progress }) {
   const ruby = useRuby();
   const pieces = useRubyPieces();
   const [phase, setPhase] = useState<Phase>("writing");
@@ -264,19 +264,24 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
   });
 
   const won = checked && right;
-  const kappa: { action: KappaAction; once?: boolean; then?: KappaAction; say: string; sub?: string } = checked
-    ? won
-      ? handedRight
-        ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
-        : { action: "surprise", once: true, then: "nod", say: THANKS[line % THANKS.length] }
-      : handedRight && verdict === "wrong"
-        ? { action: "shake", once: true, then: "idle", say: "Hey! It was right this time!" }
-        : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the reason once more." }
+  const { mood, last } = progress;
+  const kappa: Pose & { say: string; sub?: string } = checked
+    ? won && last
+      ? { ...FINALE.right, say: LAST.right }
+      : won
+        ? handedRight
+          ? { action: "mie", once: true, then: "nod", say: "See? Perfect this time!" }
+          : { ...POSES[mood].fixed, say: lineOf(FIXED[mood], line) }
+        : handedRight && verdict === "wrong"
+          ? { action: "shake", once: true, then: "idle", say: "Hey! It was right this time!" }
+          : last
+            ? { ...FINALE.wrong, say: LAST.wrong, sub: "Read the reason once more." }
+            : { action: "think", say: "Hmm… so that's how it goes.", sub: "Read the reason once more." }
     : phase === "writing"
       ? { action: "think", say: "Homework time… let me write it down." }
       : verdict === "wrong" && !handedRight
-        ? { action: "surprise", once: true, then: "think", say: "Eh?! There's a mistake?", sub: "Then which one is right?" }
-        : { action: "mie", once: true, then: "idle", say: PROUD[line % PROUD.length], sub: phase === "check" ? (x.grade ? "Is it right, teacher?" : "Which one is right, teacher?") : undefined };
+        ? { ...POSES[mood].caught, say: CAUGHT[mood], sub: "Then which one is right?" }
+        : { ...POSES[mood].wait, say: lineOf(mood === "sure" ? PROUD : WAITING[mood], line), sub: phase === "check" ? (x.grade ? "Is it right, teacher?" : "Which one is right, teacher?") : undefined };
 
   /** One of the sentences to pick from, with the piece that differs from Kappa's marked. */
   const option = (o: { piece: string; asIs?: boolean }, i: number) => {

@@ -22,6 +22,9 @@ import { readsSentence } from "./readable";
 /** Items in one review: at most this many due, and at least this many (topped up with the nearest and weakest). */
 export const REVIEW_MAX = 10;
 export const REVIEW_MIN = 6;
+/** About how long a review is with the kana asked by themselves after the notebook, and how many of those there are at least. */
+export const REVIEW_LONG = 12;
+export const REVIEW_KANA = 4;
 
 type Kana = NonNullable<PlaceData["content"]["kana"]>[number];
 type Grammar = PlaceData["content"]["grammar"][number];
@@ -153,12 +156,16 @@ export function buildReview(input: ReviewInput): BuiltReview {
     // only this rank's items are graded (a page's N5 words are not N4's to remember)
     const tested = notebook.tested.map((t) => t.filter((c) => words.has(c) || grammar.has(c) || kana.has(c)));
     // A kana no page has (ヌ, ヲ… are in none) is asked by itself at the end, or it would stay due for good.
+    // (the most overdue first; what is left comes in the next review)
     const has = new Set(tested.flat());
+    let room = Math.max(REVIEW_KANA, REVIEW_LONG - notebook.exercises.length);
     for (const it of picked) {
+      if (!room) break;
       const k = has.has(it.code) ? undefined : kana.get(it.code);
       // (its sound picked, never only heard: with the sound off a question to hear is skipped)
       const x = k && askKana(kit, rand, k, [...kana.values()], it.strength === "weak" ? "mid" : it.strength);
       if (!x) continue;
+      room -= 1;
       notebook.items.push({ ...it, kind: "kana" });
       notebook.exercises.push(x);
       tested.push([it.code]);

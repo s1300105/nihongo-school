@@ -1108,7 +1108,7 @@ export function startScene({
       if (!el) return;
       if (q.under) {
         const beside = marks.filter((o) => o !== q && !o.behind && !o.under);
-        const over = overHead(q, head.y, beside, size.w, markSide);
+        const over = overHead(q, { head: head.y, feet: feet.y }, beside, size.w, markSide);
         markSide = over.side;
         q.x = over.x;
         q.y = over.y;

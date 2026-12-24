@@ -177,7 +177,7 @@ describe("things counted, dates and numbers read out (review of #724)", () => {
   });
 
   it("takes a date only as the month and then the day, each once", () => {
-    for (const h of ["七日七月ですね。行きます。", "7日7月ですね。行きます。", "なのかしちがつですね。いきます。", "七日七日ですね。行きます。", "7日7日ですね行きます", "なのかなのかですねいきます"]) expect(party(h), h).toBe(false);
+    for (const h of ["七日七月ですね。行きます。", "7日7月ですね。行きます。", "なのかしちがつですね。いきます。", "七日七日ですね。行きます。", "7日7日ですね行きます", "なのかなのかですねいきます", "七日の七月ですね。行きます。", "なのかのしちがつですねいきます", "7日の7月ですね行きます", "七日の七日ですね。行きます。"]) expect(party(h), h).toBe(false);
     for (const h of ["七月七日ですか。はい、行きます。", "しちがつなのかですねいきます", "七月の七日ですね。行きます。"]) expect(party(h), h).toBe(true);
   });
 

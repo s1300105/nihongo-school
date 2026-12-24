@@ -4,14 +4,22 @@ export type Mark = { x: number; y: number; r: number };
 /** The room between the marker over the kappa and its head, and between two markers. */
 const OVER_HEAD = 6;
 const APART = 4;
+/** The room between a marker and the frame's top, at least. */
+const FROM_TOP = 12;
 
 /**
  * Where the marker of the square the kappa stands on goes: over its head, clear of it at any size of letters or
- * screen, and to the side when another marker is there (the side last taken, while it is as good). `at` is its place
- * by the map, `head` the top of the kappa's head, `width` the frame's.
+ * screen, and to the side when another marker is there (the side last taken, while it is as good). With no room over
+ * the head (the map near, on a low screen) it goes beside the kappa. `at` is its place by the map, `head` and `feet`
+ * the top and the bottom of the kappa, `width` the frame's.
  */
-export function overHead(at: Mark, head: number, others: readonly Mark[], width: number, lastSide = 0): { x: number; y: number; side: number } {
-  const y = Math.min(at.y, head - OVER_HEAD - at.r);
+export function overHead(at: Mark, { head, feet }: { head: number; feet: number }, markers: readonly Mark[], width: number, lastSide = 0): { x: number; y: number; side: number } {
+  const over = Math.min(at.y, head - OVER_HEAD - at.r);
+  const top = at.r + FROM_TOP;
+  // (a kappa outside the frame has its marker where it is: the map keeps that one at its edge)
+  const low = over < top && head >= 0;
+  const y = low ? top : over;
+  const others = low ? [...markers, { x: at.x, y: (head + feet) / 2, r: (feet - head) / 2 }] : markers;
   // Going one way, past every marker in the way.
   const past = (side: 1 | -1) => {
     let x = at.x;

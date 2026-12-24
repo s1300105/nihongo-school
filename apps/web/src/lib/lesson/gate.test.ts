@@ -8,7 +8,7 @@ import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
 import { bothFit, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
-import { buildReview, pickRank, readableSentences, reviewables } from "./review";
+import { buildReview, pickRank, readableSentences, REVIEW_KANA, REVIEW_LONG, reviewables } from "./review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, sentenceOf, weightOf } from "./gate";
 
@@ -162,7 +162,13 @@ describe("kana in the review once every kana is read (docs/依頼/app/2026-12-24
       const memory = new Map([...met.n5].map((c) => [c, held(c, stuck.includes(c))]));
       const r = buildReview({ places: byRank.n5, met: met.n5, memory, now, seed, gated: false });
       expect(r.dueCount).toBe(10);
-      expect(r.items.map((x) => x.code)).toEqual(expect.arrayContaining(stuck));
+      expect(r.exercises.length).toBeLessThanOrEqual(REVIEW_LONG);
+      const asked = r.items.map((x) => x.code).filter((c) => stuck.includes(c));
+      expect(asked.length).toBeGreaterThanOrEqual(REVIEW_KANA);
+      // what was left comes next time
+      const after = new Map([...met.n5].map((c) => [c, held(c, stuck.includes(c) && !asked.includes(c))]));
+      const next = buildReview({ places: byRank.n5, met: met.n5, memory: after, now, seed, gated: false });
+      expect(new Set([...asked, ...next.tested.flat()])).toEqual(new Set([...asked, ...next.tested.flat(), ...stuck]));
       expect(r.tested.length).toBe(r.exercises.length);
       expect(r.notes.length).toBe(r.exercises.length);
       // the notebook first, then a question that can be answered with the sound off
@@ -173,7 +179,7 @@ describe("kana in the review once every kana is read (docs/依頼/app/2026-12-24
       const all = (after: ReadonlySet<string>) =>
         new Map([...[...met.n5].map((c) => [`n5|${c}`, held(c, stuck.includes(c) && !after.has(c))] as const), ...[...met.n4].map((c) => [`n4|${c}`, held(c, n4Due.has(c))] as const)]);
       expect(pickRank(ranks, all(new Set()), now)).toBe("n5");
-      expect(pickRank(ranks, all(new Set(r.tested.flat())), now)).toBe("n4");
+      expect(pickRank(ranks, all(new Set([...r.tested, ...next.tested].flat())), now)).toBe("n4");
     }
   });
 });

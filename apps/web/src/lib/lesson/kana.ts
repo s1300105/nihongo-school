@@ -312,10 +312,10 @@ function saysCount(s: string, counter: string, numbers: number[]): boolean {
   return [...words, ...numbers.flatMap((n) => COUNTER_READ[counter].map((c) => numberReading(n) + c))].some((w) => heardIn(s, w));
 }
 
-/** Whether each date in a line is a month and then its day: not 七日七月, nor one of them twice (七日七日). */
+/** Whether each date in a line is a month and then its day: not 七日七月 or 七日の七月, nor one of them twice (七日七日). */
 function monthFirst(s: string): boolean {
   const said = ["月", "日"].flatMap((unit) => countsRead(s, unit).map((c) => ({ ...c, unit }))).sort((a, b) => a.from - b.from);
-  return said.every((c, k) => !k || said[k - 1].to < c.from || (said[k - 1].unit === "月" && c.unit === "日"));
+  return said.every((c, k) => !k || !/^の?$/.test(s.slice(said[k - 1].to, c.from)) || (said[k - 1].unit === "月" && c.unit === "日"));
 }
 
 /** じゃないです after a number: not that one. */

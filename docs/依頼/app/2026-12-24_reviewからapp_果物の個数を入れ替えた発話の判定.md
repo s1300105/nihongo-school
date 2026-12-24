@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-24 |
 | 受けた日 | 2026-12-24 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-24 |
+| PR | #724 |
 | 関係する文書 | [発話の再点検結果](https://github.com/s1300105/nihongo-school/pull/689#issuecomment-8001196873) |
 
 2026-12-24、#689 の `3cb5839c` で N5 2-9 の電話（`content/syllabus/n5/places/2-9.json:238`）の認識結果を `saidLine([認識結果], line.answers, line.wrongSaid ?? line.wrong)` に渡しました。指定はりんご六つとみかん八つです。

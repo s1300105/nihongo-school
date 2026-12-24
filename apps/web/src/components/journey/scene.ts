@@ -28,6 +28,16 @@ const FADE = 0.45; // seconds to fade through white between the map and the jour
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
 const REACH_JOURNEY = 80;
+/**
+ * At a town's entrance, how far the tiles are loaded before its cover comes off, where the rest up to REACH_MAP is
+ * known to be off the screen (tools/world/町の初回読み込み.md: measured on frames up to ENTRANCE_ASPECT wide for their
+ * height, at the first place, with the camera as it opens). The rest come once the map shows, or as soon as you move, and the view
+ * moves when they are in (`around`).
+ */
+const ENTRANCE_REACH: Record<string, number> = { "n5-market": 30, "n5-ferry": 30, "n4-cape": 30, "n4-island": 30, "n5-festival": 40, "n5-onsen": 40 };
+const ENTRANCE_ASPECT = 960 / 560;
+/** How long the map has shown before the rest of the tiles are asked for (seconds). */
+const REST_AFTER = 0.3;
 /** How big a picture the water mirrors the world in, of the frame's size, at each quality (none at low). */
 const MIRROR: Record<Quality, number> = { high: 0.5, medium: 0.35, low: 0 };
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
@@ -580,8 +590,21 @@ export function startScene({
   // look around), and shows once a frame of it is as it stays: until then its cover lies over it. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
+  const entrance = u === region.places[0]?.t && box.clientWidth <= box.clientHeight * ENTRANCE_ASPECT;
+  let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+  let shownFor = 0; // how long the map has shown (seconds), until all of `REACH_MAP` is asked for
+  let around = reach === REACH_MAP; // all of it is in: until then the view and the kappa stay where the map opened
+  const widen = (dt: number) => {
+    if (reach === REACH_MAP) return;
+    if (open) shownFor += dt;
+    if (shownFor > REST_AFTER || u !== target || pan.x !== 0 || pan.z !== 0 || distance !== 1) {
+      reach = REACH_MAP;
+      const go = () => (around = true); // (a tile that fails to load does not hold the map: it is tried again)
+      world.want([focus], reach).then(go, go);
+    }
+  };
   const firstLoad = () =>
-    Promise.all([world.want([focus], REACH_MAP, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
+    Promise.all([world.want([focus], reach, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
       () => {
         ready3d = true; // the next frame is drawn
         drawnFrom = performance.now();
@@ -846,7 +869,7 @@ export function startScene({
 
     // Fading through white, between the map and the journey.
     if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
-      phase.t += dt;
+      if (phase.kind !== "back" || around) phase.t += dt; // (it stays white until the tiles around are in)
       const f = Math.min(1, phase.t / FADE);
       if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
       if (f >= 1) {
@@ -1016,7 +1039,7 @@ export function startScene({
     }
 
     // Walk along the road towards the target place.
-    if (u !== target) {
+    if (u !== target && around) {
       const step = (speed * dt) / length;
       u = Math.abs(target - u) <= step ? target : u + Math.sign(target - u) * step;
       if (u === target) {
@@ -1032,7 +1055,7 @@ export function startScene({
     if (kappa) {
       kappa.position.copy(at);
       kappa.scale.setScalar(KAPPA_MAP_SCALE);
-      if (u !== target) {
+      if (u !== target && around) {
         const tan = road.getTangentAt(u).multiplyScalar(Math.sign(target - u));
         turnTo(Math.atan2(tan.x, tan.z), dt);
         setGait("walk", speed / (KAPPA_STRIDE * KAPPA_MAP_SCALE));
@@ -1045,15 +1068,18 @@ export function startScene({
     }
 
     // The camera follows the kappa from above and in front.
-    const want = at.clone().add(pan);
-    if (pan.x !== 0 || pan.z !== 0) want.y = groundY(want.x, want.z);
+    // (a drag or a step back made before the tiles around are in is kept, and the view goes there when they are)
+    const want = around ? at.clone().add(pan) : at.clone();
+    const back = around ? distance : Math.min(distance, 1);
+    if (around && (pan.x !== 0 || pan.z !== 0)) want.y = groundY(want.x, want.z);
     focus.lerp(want, 1 - Math.exp(-dt * 3));
-    const eye = focus.clone().add(new THREE.Vector3(0, 19 * distance, 24 * distance));
+    const eye = focus.clone().add(new THREE.Vector3(0, 19 * back, 24 * back));
     camera.position.lerp(eye, 1 - Math.exp(-dt * 3));
     camera.lookAt(focus);
     aimSun(focus);
     breathe(focus, dt, false);
-    if (!held()) world.update(dt, focus, REACH_MAP);
+    widen(dt);
+    if (!held()) world.update(dt, focus, reach);
     draw();
 
     // The HTML on top: the kappa, the places and the towns.

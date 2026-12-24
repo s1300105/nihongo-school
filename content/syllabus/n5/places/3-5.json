@@ -44,7 +44,7 @@
     ["今週は魚を買いませんでした。", "I didn't buy fish this week."],
     ["来週、村に帰ります。", "I'll go back to the village next week.", ["村に来週帰ります。"]],
     ["来週の月曜日に来ますか。", "Will you come next Monday?"],
-    ["たぬきさんは来週も来ますよ。", "Tanuki is coming next week too, you know."],
+    ["たぬきさんは来週も来ますよ。", "Tanuki is coming next week too.", ["たぬきさんは来週も来ます。"]],
     ["先週の水曜日は電車が休みでした。", "There was no train last Wednesday."],
     ["先週は町に行きませんでした。", "I didn't go to town last week."],
     ["先週、何を買いましたか。", "What did you buy last week?", ["何を先週買いましたか。"]],
@@ -68,10 +68,10 @@
   ],
   "dialogue": [
     ["you", "たぬきさん、明日は水曜日ですね。", "Tanuki, tomorrow is Wednesday, isn't it?"],
-    ["tanuki", "はい。明日は電車が休みですよ。", "Yes. There's no train tomorrow, you know."],
+    ["tanuki", "はい。明日は電車が休みですよ。", "Yes. There's no train tomorrow."],
     ["you", "そうですか。昨日、きつねさんは町に行きましたか。", "I see. Did Kitsune go to the town yesterday?"],
     ["tanuki", "いいえ、おととい行きました。日曜日の三時の電車でした。", "No, the day before yesterday. It was the 3:00 train on Sunday."],
-    ["kappa", "あさって行きますよ。木曜日です。", "We'll go the day after tomorrow, you know. On Thursday."],
+    ["kappa", "あさって行きますよ。木曜日です。", "We'll go the day after tomorrow. On Thursday."],
     ["you", "はい、あさってですね。", "OK, the day after tomorrow, then."]
   ],
   "questions": [

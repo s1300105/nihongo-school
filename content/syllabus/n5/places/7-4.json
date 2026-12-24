@@ -44,7 +44,7 @@
     ["風邪ですから、ホテルで休みます。", "It's a cold, so I'll rest at the hotel."],
     ["はい、大丈夫です。", "Yes, I'm all right."],
     ["友達は大丈夫ですか。", "Is your friend all right?"],
-    ["大丈夫ですよ。重い病気じゃないです。", "It's all right. It isn't a serious illness."],
+    ["大丈夫ですよ。重い病気じゃないです。", "It's all right. It isn't a serious illness.", ["大丈夫です。重い病気じゃないです。"]],
     ["足は大丈夫ですか。", "Are your feet all right?"],
     ["疲れましたか。", "Are you tired?"],
     ["はい、とても疲れました。", "Yes, I'm very tired."],
@@ -54,11 +54,11 @@
     ["かっぱさんは困っています。", "Kappa is in trouble."],
     ["薬がありません。困りましたね。", "There's no medicine. That's a problem, isn't it?"],
     ["この魚は死にました。", "This fish died."],
-    ["友達は死にません。大丈夫ですよ。", "Your friend won't die. They're all right, you know."],
+    ["友達は死にません。大丈夫ですよ。", "Your friend won't die. They're all right.", ["友達は死にません。大丈夫です。"]],
     ["今日の夜はお風呂に入らないでください。", "Please don't take a bath tonight."],
-    ["お風呂に入らないでください。シャワーはいいですよ。", "Please don't get in the bath. A shower is fine."],
+    ["お風呂に入らないでください。シャワーはいいですよ。", "Please don't get in the bath. A shower is fine.", ["お風呂に入らないでください。シャワーはいいです。"]],
     ["今日、外に出ないでください。", "Please don't go outside today.", ["外に今日出ないでください。"]],
-    ["走らないでください。危ないですよ。", "Please don't run. It's dangerous, you know."],
+    ["走らないでください。危ないですよ。", "Please don't run. It's dangerous.", ["走らないでください。危ないです。"]],
     ["ここでたばこを吸わないでください。", "Please don't smoke here.", ["たばこをここで吸わないでください。"]],
     ["写真を撮らないでください。", "Please don't take photos."],
     ["この薬はご飯の前に飲まないでください。", "Please don't take this medicine before meals."],
@@ -107,7 +107,7 @@
     {"title": "A tired kappa", "lines": [
       ["今日、三時間歩きました。", "Today I walked for three hours."],
       ["とても疲れました。", "I'm very tired."],
-      ["足も痛いんです。", "My feet hurt too, you see."],
+      ["足も痛いんです。", "My feet hurt too."],
       ["部屋で[走ります]。", "休みます", "泳ぎます", "I'll rest in the room.", "Kappa is very tired and his feet hurt, so he will rest: 休みます."]
     ]}
   ],

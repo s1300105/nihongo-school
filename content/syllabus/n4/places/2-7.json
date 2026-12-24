@@ -64,7 +64,7 @@
     ["このお菓子にはアルコールが入っています。", "There's alcohol in these sweets."],
     ["子どもはアルコールを飲んではいけません。", "Children mustn't drink alcohol."],
     ["水を飲んだほうがいいです。", "You'd better drink some water."],
-    ["今日は泳がないほうがいいですよ。", "You'd better not swim today."],
+    ["今日は泳がないほうがいいですよ。", "You'd better not swim today.", ["今日は泳がないほうがいいです。"]],
     ["早く寝たほうがいいです。", "You'd better go to bed early."],
     ["医者に行ったほうがいい。", "You'd better see a doctor."],
     ["このごろ、眠いです。", "I've been sleepy lately."],

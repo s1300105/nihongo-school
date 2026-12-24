@@ -37,7 +37,7 @@
     ["仕事は忙しいですか。", "Is work busy?"],
     ["毎日忙しいですね。", "You're busy every day, aren't you?"],
     ["今週は暇がありません。", "I have no free time this week."],
-    ["明日は暇がありますよ。", "I have free time tomorrow, you know."],
+    ["明日は暇がありますよ。", "I have free time tomorrow.", ["明日は暇があります。"]],
     ["今日、暇はありますか。", "Do you have any free time today?", ["暇は今日ありますか。"]],
     ["医者は駅の近くにいます。", "The doctor is near the station."],
     ["あの人は医者ですか。", "Is that person over there a doctor?"],

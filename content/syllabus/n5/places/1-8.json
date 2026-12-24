@@ -45,7 +45,7 @@
     ["you", "たぬきさんも十歳ですか。", "Are you 10 too, Tanuki?"],
     ["tanuki", "いいえ、九歳です。留学生ですか。", "No, I'm nine. Are you an exchange student?"],
     ["you", "はい、そうです。友達も留学生です。", "Yes, I am. My friend is an exchange student too."],
-    ["tanuki", "そうですか。よろしくおねがいします。", "I see. Please treat me well."]
+    ["tanuki", "そうですか。よろしくおねがいします。", "I see. I look forward to getting to know you."]
   ],
   "questions": [
     ["How old is Kappa?", "10", "9", "8"],
@@ -83,7 +83,7 @@
       ["you", "日本語の学生です。", "Say your friend is a student of Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
       ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I'm a Japanese language teacher."],
       ["you", "よろしくおねがいします、先生。", "Ask the teacher to look after your friend.", ["よろしくおねがいします。", "先生、よろしくおねがいします。"], ["おやすみなさい、先生。", "さようなら、先生。"]],
-      ["kitsune", "はい、よろしくおねがいします。さようなら！", "Yes, please treat me well. Goodbye!"]
+      ["kitsune", "はい、よろしくおねがいします。さようなら！", "Yes, I look forward to getting to know you. Goodbye!"]
     ]
   }
 }

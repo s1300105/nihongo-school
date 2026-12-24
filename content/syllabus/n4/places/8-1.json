@@ -38,7 +38,7 @@
     ["獏さんは、夢を食べすぎて眠れません。", "Baku ate too many dreams and can't sleep."],
     ["眠れないので、朝、寝坊してしまいました。", "I couldn't sleep, so I went and overslept in the morning."],
     ["夢を食べすぎて、おなかがおかしいです。", "I ate too many dreams, and my stomach feels strange."],
-    ["少し歩いたらどうですか。よく眠れますよ。", "Why don't you walk a little? You'll sleep well."],
+    ["少し歩いたらどうですか。よく眠れますよ。", "Why don't you walk a little? You'll sleep well.", ["少し歩いたらどうですか。よく眠れます。"]],
     ["寝坊したら、朝ごはんを食べる時間がありません。", "If you oversleep, there's no time for breakfast."],
     ["おかしい夢を見て、笑ってしまいました。", "I had a funny dream and ended up laughing."],
     ["獏さんが眠れるように、静かにしましょう。", "Let's be quiet so Baku can sleep."],

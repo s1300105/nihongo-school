@@ -96,7 +96,7 @@
   "店員": {"note": "Shop clerk, staff — 店 (shop) + 員 (member). Read てんいん.", "related": ["店"]},
   "こんにちは": {"pos": "greeting", "note": "Hello during the day. The last は is pronounced wa.", "related": ["おはようございます", "こんばんは"]},
   "はじめまして": {"pos": "greeting", "note": "Said only the first time you meet someone, before your name.", "related": ["よろしくおねがいします"]},
-  "よろしくおねがいします": {"pos": "greeting", "note": "Said after introducing yourself: \"please treat me well\". People say it back.", "related": ["はじめまして"]},
+  "よろしくおねがいします": {"pos": "greeting", "note": "Said after introducing yourself, like \"I look forward to getting to know you\". It is really a polite request: \"please be good to me\". People say it back.", "related": ["はじめまして"]},
   "私": {"pos": "pronoun", "note": "I, me — polite and used by everyone. Often left out when it is clear."},
   "名前": {"note": "Name. Politely about someone else: お名前."},
   "〜さん": {"pos": "suffix", "note": "A polite word after other people's names (かっぱさん), never after your own. English leaves it out: かっぱさん is just \"Kappa\"."},

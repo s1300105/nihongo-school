@@ -14,7 +14,7 @@ import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { play, speak, speakAll } from "./sound";
+import { play, speak, speakAll, speechRefused } from "./sound";
 
 /** What is asked, on a card of paper: paper is to read, wood is to tap. The character stays in the bar below (one on
  * a screen, docs/世界観.md 5 節). */
@@ -674,6 +674,7 @@ export function BuildView({
   const [drag, setDrag] = useState<Drag | null>(null);
   const answerBox = useRef<HTMLDivElement>(null);
   const placed = useRef(new Map<number, HTMLElement>());
+  const lifting = useRef(false); // a drag has begun (and its word was said)
   useEffect(() => {
     const words = chosen.map((i) => x.tiles[i]);
     onAnswer({ ready: chosen.length > 0, right: isRight(words), correct: x.answer, given: words });
@@ -724,12 +725,18 @@ export function BuildView({
       if (checked || e.button > 0) return;
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.setPointerCapture(e.pointerId);
+      lifting.current = false;
       setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: r.width, moved: false, at: null });
     },
     onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
       const moved = drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6;
       if (!moved) return;
+      // The word is said as the tile is lifted, from the words or from the line.
+      if (!lifting.current) {
+        lifting.current = true;
+        sayTile(tile);
+      }
       setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(e.clientX, e.clientY, tile) });
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -747,7 +754,7 @@ export function BuildView({
       }
       put(tile, at);
       play("tap");
-      if (from === "bank") sayTile(tile);
+      if (speechRefused()) sayTile(tile); // (a browser that would not speak before the finger was up)
     },
     onPointerCancel: () => setDrag(null),
     // Keyboard: Enter or Space taps.

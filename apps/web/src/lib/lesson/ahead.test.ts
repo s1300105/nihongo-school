@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saysFirst } from "./ahead";
+import { saysFirst, saysOnTap } from "./ahead";
 import type { Exercise } from "./build";
 
 const choice = { kind: "choice", label: "", prompt: "", promptJa: true, options: [], optionsJa: false, answer: 0 } as const satisfies Exercise;
@@ -23,5 +23,17 @@ describe("what an exercise says as it opens", () => {
   it("is a scene's first line, in its speaker's voice", () => {
     const lines = [{ name: "Kitsune", ja: "いらっしゃい。", en: "Welcome." }];
     expect(saysFirst({ kind: "comprehend", lines, question: "", options: [], answer: 0 } as unknown as Exercise)).toEqual({ text: "いらっしゃい。", voice: "keita" });
+  });
+});
+
+describe("what a tap on an exercise can say", () => {
+  it("is each tile, as its sentence reads it", () => {
+    const build = { kind: "build", en: "", tiles: ["六月", "一日", "から"], answer: "六月一日から", accepted: [] } as const;
+    expect(saysOnTap(build as unknown as Exercise).map((l) => l.text)).toEqual(["六月", "一日・ついたち", "から"]);
+  });
+
+  it("is the question and the Japanese options, each once", () => {
+    expect(saysOnTap({ ...choice, say: "店", options: ["店", "駅"], optionsJa: true }).map((l) => l.text)).toEqual(["店", "駅"]);
+    expect(saysOnTap({ ...choice, options: ["shop", "station"] })).toEqual([]);
   });
 });

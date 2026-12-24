@@ -12,12 +12,12 @@ import { GlossaryProvider } from "@/components/word-card";
 import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
-import { saysFirst } from "@/lib/lesson/ahead";
+import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
-import { play, prepareSpeech, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
+import { play, prepareSpeech, prepareTaps, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   BuildView,
@@ -133,6 +133,10 @@ function Play({
   // While this one is answered, the next one's recording is fetched.
   const after = pos + 1 < queue.length ? quiet(exercises[queue[pos + 1]], noSound) : undefined;
   const upNext = after ? saysFirst(after) : null;
+  // (after what this one's own buttons say, so that a tap is answered at once)
+  useEffect(() => {
+    if (x) prepareTaps(saysOnTap(x));
+  }, [index, noSound]); // eslint-disable-line react-hooks/exhaustive-deps -- (x is made of these two)
   useEffect(() => {
     if (upNext) prepareSpeech(upNext.text, upNext.voice);
   }, [upNext?.text, upNext?.voice]); // eslint-disable-line react-hooks/exhaustive-deps -- (a new object each time)

@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-24 |
 | 受けた日 | 2026-12-24 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-24 |
+| PR | #772 |
 | 関係する文書 | [#731 の点検](https://github.com/s1300105/nihongo-school/pull/731#issuecomment-8010157335) |
 
 単語カード（`apps/web/src/components/word-card.tsx`）は、`word-notes.json` の `related`（See also）と `opposite`（Opposite）を全部そのまま出します。そのため、後の場所で習う語が先に出ることがあります。例：6-1「スカート」に「履く」、6-1「コート」に「着る」（どちらも 6-5 で習う）。

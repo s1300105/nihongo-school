@@ -4,7 +4,7 @@ import { Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Furigana } from "@/components/furigana";
 import { Mascot, type MascotProps } from "@/components/mascot";
-import { speak, stopSpeaking } from "@/components/play/sound";
+import { prepareSpeech, speak, stopSpeaking } from "@/components/play/sound";
 import { type Introduction as Who, whoIs } from "@/lib/friends";
 import { CHARACTERS } from "@/lib/mascot";
 import { TALES, type TaleId, YOKAI_ARE } from "@/lib/yokai-tales";
@@ -74,7 +74,7 @@ function Meet({ id, opening }: { id: TaleId; opening: boolean }) {
 /** The name in Japanese; a press reads it aloud. */
 export function NameButton({ ja, name }: { ja: string; name: string }) {
   return (
-    <button type="button" onClick={() => speak(ja)} aria-label={`Hear the name: ${name}`} className="-ml-1 flex items-center gap-1.5 rounded-lg px-1 py-0.5 text-stone-500 hover:bg-stone-100">
+    <button type="button" onPointerEnter={() => prepareSpeech(ja)} onClick={() => speak(ja)} aria-label={`Hear the name: ${name}`} className="-ml-1 flex items-center gap-1.5 rounded-lg px-1 py-0.5 text-stone-500 hover:bg-stone-100">
       <Volume2 className="size-4 shrink-0" aria-hidden />
       <span lang="ja" className="jp text-base font-bold">
         <Furigana text={ja} />

@@ -6,7 +6,7 @@
     "すごい": ["amazing; (すごく) really", "すごい景色ですね。", "What an amazing view."],
     "ずいぶん": ["quite, a lot", "ずいぶん大きいですね。", "It's quite big, isn't it?"],
     "非常に": ["very, extremely", "今日は非常に暑いです。", "It's extremely hot today."],
-    "最近": ["lately, recently", "最近、茶屋は忙しいです。", "The teahouse is busy lately."],
+    "最近": ["lately, recently", "最近、茶屋は忙しいです。", "The teahouse has been busy lately."],
     "このごろ": ["these days", "このごろ、毎日暑いです。", "It's hot every day these days."],
     "放送": ["broadcast", "国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning."],
     "アナウンサー": ["announcer", "アナウンサーが天気の話をしました。", "The announcer talked about the weather."]
@@ -33,24 +33,24 @@
     ["すごい景色ですね。", "What an amazing view."],
     ["すごい人ですね。", "What an amazing person."],
     ["すごく大きい鳥です。", "It's a really big bird."],
-    ["かっぱさんは泳ぐのがすごく上手です。", "Kappa is really good at swimming."],
+    ["かっぱさんは泳ぐのがすごく上手です。", "Kappa is really good at swimming.", ["かっぱさんはすごく泳ぐのが上手です。"]],
     ["ずいぶん大きいですね。", "It's quite big, isn't it?"],
     ["ずいぶん遠くまで来ました。", "We've come a long way."],
     ["ずいぶん暑くなりました。", "It's got quite hot."],
-    ["今日はずいぶん人が多いです。", "There are a lot of people today."],
+    ["今日はずいぶん人が多いです。", "There are a lot of people today.", ["今日は人がずいぶん多いです。"]],
     ["今日は非常に暑いです。", "It's extremely hot today."],
     ["この茶屋は非常に有名です。", "This teahouse is extremely famous."],
     ["非常に静かな海岸です。", "It's an extremely quiet coast."],
     ["その鳥は非常に大きいそうです。", "I hear the bird is extremely big."],
-    ["最近、茶屋は忙しいです。", "The teahouse is busy lately."],
-    ["最近、雨がふりません。", "It hasn't rained lately."],
+    ["最近、茶屋は忙しいです。", "The teahouse has been busy lately.", ["茶屋は最近忙しいです。"]],
+    ["最近、雨がふりません。", "It hasn't rained lately.", ["雨が最近ふりません。"]],
     ["それは最近の話です。", "That's a recent story."],
-    ["最近、海岸に人が多いです。", "There are a lot of people on the coast lately."],
+    ["最近、海岸に人が多いです。", "There have been a lot of people on the coast lately.", ["最近、人が海岸に多いです。", "海岸に最近人が多いです。", "海岸に人が最近多いです。", "人が最近海岸に多いです。", "人が海岸に最近多いです。"]],
     ["このごろ、毎日暑いです。", "It's hot every day these days."],
-    ["このごろ、カサさんは忙しいです。", "Kasa is busy these days."],
+    ["このごろ、カサさんは忙しいです。", "Kasa is busy these days.", ["カサさんはこのごろ忙しいです。"]],
     ["このごろ、よく泳ぎます。", "I swim a lot these days."],
-    ["このごろ、雨が少ないです。", "There's little rain these days."],
-    ["国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning."],
+    ["このごろ、雨が少ないです。", "There's little rain these days.", ["雨がこのごろ少ないです。"]],
+    ["国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning.", ["国では、ラジオの放送を毎朝聞きます。", "毎朝、国ではラジオの放送を聞きます。"]],
     ["その話は放送で聞きました。", "I heard that on the radio."],
     ["放送は七時からです。", "The broadcast is from 7:00."],
     ["アナウンサーが天気の話をしました。", "The announcer talked about the weather."],
@@ -66,7 +66,7 @@
     ["茶屋のサンドイッチはすごくおいしいです。", "The tea house sandwiches are really tasty."]
   ],
   "dialogue": [
-    ["karakasa", "知っていますか。最近、松の木のところに大きい鳥がいるそうですよ。", "Have you heard? They say there's a big bird by the pine trees lately."],
+    ["karakasa", "知っていますか。最近、松の木のところに大きい鳥がいるそうですよ。", "Have you heard? They say there's been a big bird by the pine trees lately."],
     ["kappa", "本当？びっくりした！", "Really? Wow!"],
     ["you", "嘘でしょう。", "You're kidding."],
     ["karakasa", "ずいぶん大きいそうです。人より大きいそうですよ。", "They say it's quite big. Bigger than a person, apparently."],
@@ -93,7 +93,7 @@
   "essay": [
     {"title": "A rumor", "lines": [
       ["今日、カサさんから話を聞きました。", "Today I heard a story from Kasa."],
-      ["最近、松の木のところに大きい鳥がいるそうです。", "They say there's a big bird by the pine trees lately."],
+      ["最近、松の木のところに大きい鳥がいるそうです。", "They say there's been a big bird by the pine trees lately."],
       ["人より大きいそうです。", "They say it's bigger than a person."],
       ["私はその[小さい]鳥を見に行きたいです。", "大きい", "大きいな", "I want to go and see that big bird.", "Kappa heard the bird is bigger than a person, so it is the big bird: 大きい."]
     ]},
@@ -117,7 +117,7 @@
       ["karakasa", "その鳥は、松の木のところにいるそうですよ。", "They say the bird is by the pine trees."],
       ["you", "じゃ、あとで見に行きます。", "Say you'll go and see it later.", ["あとで見に行きます。"], ["じゃ、昨日、見に行きました。", "じゃ、あとで見に来ません。"]],
       ["karakasa", "はい。では、また。", "All right. Until next time."],
-      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、もしもし。", "はい、こんばんは。"]],
+      ["you", "はい、しつれいします。", "End the phone call politely.", ["しつれいします。"], ["はい、どういたしまして。", "はい、こんばんは。"]],
       ["karakasa", "しつれいします。", "Goodbye."]
     ]
   }

@@ -12,12 +12,12 @@ import { GlossaryProvider } from "@/components/word-card";
 import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
-import { saysFirst } from "@/lib/lesson/ahead";
+import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
-import { play, prepareSpeech, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
+import { play, prepareSpeech, prepareTaps, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
   BuildView,
@@ -30,6 +30,7 @@ import {
   MatchView,
   MemoryView,
   PictureView,
+  recognizerClass,
   SayView,
   SpotView,
   StoryView,
@@ -39,6 +40,7 @@ import {
 } from "./views";
 import { FixView, HomeworkIntro } from "./homework";
 import { MarkView } from "./notebook";
+import { RecallView } from "./recall";
 
 /** The exercise as it is asked without sound: heard sentences and words given as text instead. */
 function quiet(x: Exercise, noSound: boolean): Exercise {
@@ -131,6 +133,10 @@ function Play({
   // While this one is answered, the next one's recording is fetched.
   const after = pos + 1 < queue.length ? quiet(exercises[queue[pos + 1]], noSound) : undefined;
   const upNext = after ? saysFirst(after) : null;
+  // (after what this one's own buttons say, so that a tap is answered at once)
+  useEffect(() => {
+    if (x) prepareTaps(saysOnTap(x));
+  }, [index, noSound]); // eslint-disable-line react-hooks/exhaustive-deps -- (x is made of these two)
   useEffect(() => {
     if (upNext) prepareSpeech(upNext.text, upNext.voice);
   }, [upNext?.text, upNext?.voice]); // eslint-disable-line react-hooks/exhaustive-deps -- (a new object each time)
@@ -216,6 +222,18 @@ function Play({
   useEffect(() => {
     if (noSound && x?.kind === "listen" && !checked && saver.state === "idle") skip();
   }, [noSound, x?.kind, checked, saver, skip]);
+
+  // After "Can't speak now", nothing more is asked aloud. Where the browser cannot hear, a word to say from its English
+  // is left out from the start: nothing else on the screen could be learned from (a sentence to say can be read).
+  const [noVoice, setNoVoice] = useState(false);
+  const unheard = (noVoice && (x?.kind === "say" || x?.kind === "recall")) || (x?.kind === "recall" && !recognizerClass());
+  useEffect(() => {
+    if (unheard && !checked && saver.state === "idle") skip();
+  }, [unheard, checked, saver, skip]);
+  const cantSpeak = () => {
+    setNoVoice(true);
+    skip();
+  };
 
   // A test goes on as soon as an answer is in, before anything shows whether it was right.
   useLayoutEffect(() => {
@@ -394,7 +412,17 @@ function Play({
                 setResult({ right, correct: "" });
                 setChecked(true);
               }}
-              onSkip={skip}
+              onSkip={cantSpeak}
+            />
+          ) : x.kind === "recall" ? (
+            <RecallView
+              x={x}
+              onDone={(right) => {
+                record(right, false);
+                setResult({ right, correct: "" });
+                setChecked(true);
+              }}
+              onSkip={cantSpeak}
             />
           ) : (
             <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} onNoSound={() => setNoSound(true)} />
@@ -459,7 +487,7 @@ function Play({
                 "Continue"
               )}
             </button>
-          ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" ? (
+          ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" || x.kind === "recall" ? (
             <span />
           ) : (
             <button type="button" onClick={check} disabled={!ready} className={`${btn.cover} sm:w-48`}>

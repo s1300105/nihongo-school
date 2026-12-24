@@ -11,7 +11,7 @@
     "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is tea."],
     "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
     "工業": ["manufacturing (making things in factories)", "この町は工業の町です。", "This town is an industrial town."],
-    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are ten or under."]
+    "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are 10 or under."]
   },
   "grammar": {
     "G146": {
@@ -26,11 +26,11 @@
   "sentences": [
     ["三時間以上歩きました。", "We walked for at least three hours."],
     ["百人以上の客が来ました。", "At least 100 guests came."],
-    ["十キロ以上は歩けません。", "I can't walk ten kilometers or more."],
+    ["十キロ以上は歩けません。", "I can't walk 10 kilometers or more."],
     ["獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
     ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."],
     ["日曜日以外は、毎日働きます。", "I work every day except Sunday."],
-    ["石に、こう書いてあります。", "It's written like this on the stone."],
+    ["石に、こう書いてあります。", "It's written like this on the stone.", ["こう石に書いてあります。"]],
     ["こうすれば、よく眠れます。", "If you do it this way, you'll sleep well."],
     ["こう持ってください。", "Please hold it like this."],
     ["そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
@@ -42,11 +42,11 @@
     ["先生はああ言いました。", "That's what the teacher said."],
     ["ああすれば、簡単です。", "If you do it like that, it's easy."],
     ["ああいう人になりたいです。", "I want to become a person like that."],
-    ["山の向こうに、湖があります。", "There's a lake beyond the mountain."],
+    ["山の向こうに、湖があります。", "There's a lake beyond the mountain.", ["湖が山の向こうにあります。"]],
     ["湖の水は、とても冷たいです。", "The lake water is very cold."],
     ["湖をごらんになりましたか。", "Have you seen the lake?"],
     ["経済の本を読みます。", "I read books about economics."],
-    ["大学で経済を勉強しました。", "I studied economics at university."],
+    ["大学で経済を勉強しました。", "I studied economics at university.", ["経済を大学で勉強しました。"]],
     ["この町の産業は、お茶です。", "This town's industry is tea."],
     ["古い町には、いろいろな産業があります。", "The old town has all kinds of industries."],
     ["この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
@@ -55,8 +55,8 @@
     ["獏さんはもう着いたはずです。", "Baku should have arrived already."],
     ["夜は、湖のそばは涼しいはずです。", "It should be cool by the lake at night."],
     ["古い町まで、あと一日以上かかるはずです。", "It should take at least one more day to reach the old town."],
-    ["地図にこう書いてあるので、正しいはずです。", "The map says this, so it should be right."],
-    ["獏さん以外の客は、もう寝ました。", "The guests other than Baku have gone to sleep."],
+    ["地図にこう書いてあるので、正しいはずです。", "The map says this, so it should be right.", ["こう地図に書いてあるので、正しいはずです。"]],
+    ["獏さん以外の客は、もう寝ました。", "The guests other than Baku have gone to sleep.", ["もう獏さん以外の客は寝ました。"]],
     ["そんな夢は見たくありません。", "I don't want to have a dream like that."],
     ["あんな人になりたいです。", "I want to be a person like that."],
     ["ああ書いてありますが、湖は遠いです。", "It says that, but the lake is far."],
@@ -73,7 +73,7 @@
     ["この町は工業の町です。", "This town is an industrial town."],
     ["工業が盛んな町で働いています。", "I work in a town where manufacturing is thriving."],
     ["この国は工業が盛んです。", "Manufacturing is big in this country."],
-    ["子どもは十歳以下です。", "The children are ten or under."],
+    ["子どもは十歳以下です。", "The children are 10 or under."],
     ["三人以下で来てください。", "Please come in groups of three or fewer."],
     ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
   ],
@@ -86,7 +86,7 @@
     ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a lake as big as that over there."]
   ],
   "questions": [
-    ["What is written on the stone?", "Two kilometers to the lake", "Ten kilometers to the town", "No entry"],
+    ["What is written on the stone?", "Two kilometers to the lake", "10 kilometers to the town", "No entry"],
     ["What does Baku eat?", "Only dreams", "Fish and rice", "Sweets"],
     ["What can you see at the end?", "A big lake", "A big castle", "A lighthouse"]
   ],

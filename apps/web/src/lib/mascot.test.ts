@@ -16,6 +16,7 @@ import {
   KAPPA_LOOP_MS,
   KAPPA_PROPERTY,
   type KappaClip,
+  SHOWS,
   SIDE_ACTIONS,
   YOKAI_ACTIONS,
   type YokaiId,
@@ -77,6 +78,16 @@ describe("the clips", () => {
     for (const c of clips) for (const w of CLIP_WIDTHS) expect(exists(clipUrl(id, c, w)), `${id} ${c}.${w}`).toBe(true);
     expect(CHARACTERS[id].still).toContain("/mascot/");
     expect(exists(CHARACTERS[id].still)).toBe(true);
+  });
+
+  it.each(SHOWS)("has the kappa's %s, at most 480 wide, and no other character's", (show) => {
+    for (const w of CLIP_WIDTHS) expect(exists(clipUrl("kappa", show, w)), `${show}.${w}`).toBe(true);
+    expect(clipUrl("kappa", show, 960)).toBe(`/animations/mascot/kappa_${show}.480.mp4`);
+    expect(clipMove("kappa", show)).toBe(show);
+    expect(clipMove("kappa-side", show)).toBe("idle");
+    expect(calmer(show)).toBe("nod");
+    // … and laid on the loading screen's paper (scripts/loading-clips.sh)
+    expect(exists(`/animations/loading/kappa_${show}.mp4`)).toBe(true);
   });
 
   it("picks the smallest width that is sharp enough on the screen", () => {

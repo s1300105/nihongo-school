@@ -68,7 +68,7 @@
     ["はい、みかんは果物です。", "Yes, a mandarin orange is a fruit."],
     ["りんごは野菜ですか。", "Is an apple a vegetable?"],
     ["いいえ、りんごは野菜じゃないです。果物です。", "No, an apple isn't a vegetable. It's a fruit."],
-    ["これは果物ですか、野菜ですか。", "Is this a fruit or a vegetable?"],
+    ["これは果物ですか、野菜ですか。", "Is this a fruit or a vegetable?", ["これは野菜ですか、果物ですか。"]],
     ["それは日本の野菜です。", "That's a Japanese vegetable."],
     ["あれは外国の果物です。", "That over there is foreign fruit."],
     ["外国のりんごはいくらですか。", "How much are the foreign apples?"],

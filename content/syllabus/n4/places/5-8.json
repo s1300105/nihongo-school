@@ -1,6 +1,6 @@
 {
   "words": {
-    "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    "習慣": ["habit; custom", "朝の散歩は私の習慣です。", "I make a habit of taking a walk in the morning."],
     "たいてい": ["usually; mostly", "たいてい七時に起きます。", "I usually get up at 7:00."],
     "たまに": ["once in a while", "たまに町に行きます。", "I go to town once in a while."],
     "だいたい": ["about; mostly", "だいたい三十分かかります。", "It takes about 30 minutes."],
@@ -17,18 +17,18 @@
     }
   },
   "sentences": [
-    ["朝の散歩は私の習慣です。", "A morning walk is my habit."],
+    ["朝の散歩は私の習慣です。", "I make a habit of taking a walk in the morning."],
     ["島の習慣を習いました。", "I learned the island's customs."],
     ["いい習慣ですね。", "That's a good habit."],
     ["たいてい七時に起きます。", "I usually get up at 7:00."],
     ["朝ご飯はたいていパンです。", "Breakfast is usually bread."],
     ["たいてい歩いて行きます。", "I usually walk there."],
-    ["たまに町に行きます。", "I go to town once in a while."],
-    ["たまに漫画を読みます。", "Once in a while I read manga."],
+    ["たまに町に行きます。", "I go to town once in a while.", ["町にたまに行きます。"]],
+    ["たまに漫画を読みます。", "Once in a while I read manga.", ["漫画をたまに読みます。"]],
     ["たまには休みましょう。", "Let's rest once in a while."],
     ["だいたい三十分かかります。", "It takes about 30 minutes."],
     ["だいたいわかりました。", "I mostly understood."],
-    ["島の人はだいたい船で町に行きます。", "Most people on the island go to town by boat."],
+    ["島の人はだいたい船で町に行きます。", "Most people on the island go to town by boat.", ["島の人はだいたい町に船で行きます。", "島の人は町にだいたい、船で行きます。"]],
     ["普通の家です。", "It's an ordinary house."],
     ["島では、歩くのが普通です。", "On the island, walking is the usual thing."],
     ["普通の電車で行きます。", "I'll go by local train."],
@@ -42,25 +42,25 @@
     ["数学の試験がありました。", "There was a math exam."],
     ["科学の本を読みます。", "I read science books."],
     ["科学が好きです。", "I like science."],
-    ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day."],
+    ["毎日、坂を歩くようにします。", "I'll make a point of walking up the slopes every day.", ["坂を毎日歩くようにします。"]],
     ["みかんを食べすぎないようにします。", "I'll try not to eat too many mandarin oranges."],
     ["早く寝るようにしましょう。", "Let's try to go to bed early."],
     ["野菜を食べるようにしました。", "I made a point of eating vegetables."],
     ["アルコールを飲まないようにします。", "I try not to drink alcohol."],
     ["早く寝るのはいい習慣です。", "Going to bed early is a good habit."],
-    ["日曜日はたいてい家にいます。", "I'm usually at home on Sundays."],
-    ["たまに映画を見ます。", "I sometimes watch films."],
+    ["日曜日はたいてい家にいます。", "I'm usually at home on Sundays.", ["日曜日は家にたいていいます。"]],
+    ["たまに映画を見ます。", "I sometimes watch films.", ["映画をたまに見ます。"]],
     ["宿題はだいたい終わりました。", "I've mostly finished my homework."],
     ["猫が太りました。", "The cat got fat."],
     ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
     ["普通は七時に起きます。", "I normally get up at 7:00."],
     ["数学の宿題が多いです。", "There's a lot of math homework."],
     ["科学はおもしろいです。", "Science is interesting."],
-    ["たまに首が痛くなります。", "My neck hurts sometimes."],
-    ["たいてい屋上で運動します。", "I usually exercise on the roof."],
+    ["たまに首が痛くなります。", "My neck hurts sometimes.", ["首がたまに痛くなります。"]],
+    ["たいてい屋上で運動します。", "I usually exercise on the roof.", ["屋上でたいてい運動します。"]],
     ["中学校の子どもはたいてい歩いて行きます。", "Junior high kids usually walk there."],
-    ["高校生はたまにこの道を走ります。", "High school students sometimes run on this road."],
-    ["売り場にはたいてい人が多いです。", "The sales floor is usually crowded."],
+    ["高校生はたまにこの道を走ります。", "High school students sometimes run on this road.", ["高校生はこの道をたまに走ります。"]],
+    ["売り場にはたいてい人が多いです。", "The sales floor is usually crowded.", ["売り場には人がたいてい多いです。"]],
     ["おつりはだいたい百円です。", "The change is about 100 yen."],
     ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."]
   ],
@@ -69,7 +69,7 @@
     ["ningyo", "私も毎日歩くようにするよ。", "I'll make a point of walking every day too."],
     ["kappa", "私はみかんを食べすぎて、少し太ったよ。", "I ate too many mandarin oranges and put on a little weight."],
     ["you", "じゃ、かっぱさんも毎日歩くようにしましょう。", "Then you should make a point of walking every day too, Kappa."],
-    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll try not to eat too many mandarin oranges too."],
+    ["kappa", "うん。みかんも食べすぎないようにするよ。", "Yeah. I'll also try not to eat too many mandarin oranges."],
     ["ningyo", "島の人はたいてい毎日歩くから、普通は太らないよ。", "Island people usually walk every day, so they don't normally put on weight."],
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
@@ -99,20 +99,20 @@
     {"title": "Too many mandarin oranges", "lines": [
       ["私はみかんを食べすぎて、少し太りました。", "I ate too many mandarin oranges and put on a little weight."],
       ["これから毎日歩く[ようになります]。", "ようにします", "ようにしります", "From now on I'll make a point of walking every day.", "For something you try to do, use 〜ようにします."],
-      ["みかんも食べすぎないようにします。", "I'll try not to eat too many mandarin oranges too."]
+      ["みかんも食べすぎないようにします。", "I'll also try not to eat too many mandarin oranges."]
     ]}
   ],
   "meet": {
     "who": "tengu",
     "about": "Tengu lands on the hilltop, looking out over the sea.",
     "lines": [
-      ["tengu", "こんにちは。いい景色ですね。", "Hello. Nice view, isn't it?"],
-      ["you", "はい。天狗さんもよくここに来ますか。", "Say yes, and ask if Tengu often comes here.", ["よく来ますか。"], ["はい。天狗さんもよくここに行きましたか。", "いいえ。天狗さんもよくここに来ますか。"]],
-      ["tengu", "たまに来ます。たいてい朝です。", "Once in a while. Usually in the morning."],
+      ["tengu", "こんにちは。いい景色だね。", "Hello. Nice view, isn't it?"],
+      ["you", "はい。天狗さんもよくここに来ますか。", "Say yes, and ask if Tengu often comes here.", ["天狗さんもよくここに来ますか。"], ["はい。天狗さんもよくここに行きましたか。", "いいえ。天狗さんもよくここに来ますか。"]],
+      ["tengu", "たまに来るよ。たいてい朝だ。", "Once in a while. Usually in the morning."],
       ["you", "私たちは毎日歩くようにします。", "Say you'll make a point of walking every day.", ["毎日歩くようにします。"], ["私たちは毎日歩くようになります。", "私たちは毎日泳ぐようにします。"]],
-      ["tengu", "いい習慣ですね。", "A good habit."],
-      ["you", "ありがとうございます。", "Thank Tengu.", ["ありがとうございます、天狗さん。"], ["いただきます。", "ごめんなさい。"]],
-      ["tengu", "では、また。", "Well then, see you."]
+      ["tengu", "いい習慣だ。", "A good habit."],
+      ["you", "天狗さんも一緒に歩きませんか。", "Invite Tengu to walk with you.", ["一緒に歩きませんか。"], ["天狗さんも一緒に泳ぎませんか。", "天狗さんも一緒に歩きましたか。"]],
+      ["tengu", "私は飛ぶほうが好きだ。では、また。", "I like flying better. Well then, see you."]
     ]
   }
 }

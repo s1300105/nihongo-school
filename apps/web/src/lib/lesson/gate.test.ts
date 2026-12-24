@@ -6,10 +6,11 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
-import { PARTICLES, STRICT_SWAPS } from "./kit";
+import { bothFit, PARTICLES, sameMeaning } from "./kit";
+import { plain } from "./tiles";
 import { buildReview, readableSentences, reviewables } from "./review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
-import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, weightOf } from "./gate";
+import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, sentenceOf, weightOf } from "./gate";
 
 // Every place of N5 and of N4, built as the database stores it.
 const RANKS = ["n5", "n4"] as const;
@@ -95,14 +96,34 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
     for (const c of g.tested.flat()) expect(taught.has(c)).toBe(true);
   });
 
-  it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く, 島が・を見られる, 近くに・の)", () => {
-    const clash = (a: string, b: string) => (STRICT_SWAPS[a] ?? []).includes(b) || (STRICT_SWAPS[b] ?? []).includes(a);
+  it("never offers two particles that often both fit, one against the other (ここに・ここで並ぶ, 高い所に・まで行く, 島が・を見られる, 近くに・の, 背が・の高い人, 山を・に登る)", () => {
     for (let seed = 1; seed <= 60; seed++)
       for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
-        if (x.kind === "fill" && PARTICLES.has(x.options[x.answer])) for (const o of x.options) expect(clash(x.options[x.answer], o), `${seed}: ${x.before}＿${x.after} ${o}`).toBe(false);
-        if (x.kind === "spot") expect(clash(x.right, x.parts[x.wrong].text), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
+        if (x.kind === "fill" && PARTICLES.has(x.options[x.answer])) for (const o of x.options) if (o !== x.options[x.answer]) expect(bothFit(x.options[x.answer], o, x.before, x.after), `${seed}: ${x.before}＿${x.after} ${o}`).toBe(false);
+        if (x.kind === "spot") expect(bothFit(x.right, x.parts[x.wrong].text, x.parts.slice(0, x.wrong).map((p) => p.text).join(""), x.parts.slice(x.wrong + 1).map((p) => p.text).join("")), `${seed}: ${x.say} ${x.parts[x.wrong].text}`).toBe(false);
       }
   }, 120000);
+
+  it("never offers two words for the same thing, one against the other (贈り物・プレゼント, 準備・支度)", () => {
+    const wordOf = new Map(places().flatMap((p) => p.content.words.map((w) => [w.label, w] as const)));
+    for (let i = 0; i < 40; i++) {
+      const seed = 1798027200 + i * 900;
+      for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
+        if (x.kind !== "fill") continue;
+        const right = wordOf.get(x.options[x.answer]);
+        if (right) for (const o of x.options) if (o !== right.label && wordOf.has(o)) expect(sameMeaning(right, wordOf.get(o)!), `${seed}: ${x.say} ${o}`).toBe(false);
+      }
+    }
+  }, 60000);
+
+  it("asks about a sentence once in a test (review-48)", () => {
+    // (among them the tests of spring and summer where one came twice)
+    for (const seed of [1798027200, 1798030200, 1798039800, 1798043100, 1798053000, ...Array.from({ length: 30 }, (_, i) => i + 1)]) {
+      const g = buildGate({ rank, places: places(), memory: new Map(), seed });
+      const asked = g.exercises.filter(isGraded).map((x) => plain(sentenceOf(x))).filter((s) => s.length > 5);
+      expect(asked.filter((s, i) => asked.indexOf(s) !== i), String(seed)).toEqual([]);
+    }
+  }, 60000);
 
   it("has the tengu say nihongo-content's lines (content/syllabus/<rank>/scenes.json)", () => {
     const file = new URL(`../../../../../content/syllabus/${rank}/scenes.json`, import.meta.url);
@@ -127,6 +148,19 @@ describe("the memory review after a failed test at N4's gate", () => {
       expect(r.exercises.length).toBeGreaterThan(0);
       for (const c of r.tested.flat()) expect(n4.has(c)).toBe(true);
     }
+  });
+});
+
+describe("particles that both fit, in a test", () => {
+  it("knows them by what is beside them", () => {
+    expect(bothFit("が", "の", "背", "高い人は誰ですか。")).toBe(true);
+    expect(bothFit("に", "を", "山", "登るのが好きですか。")).toBe(true);
+    expect(bothFit("を", "に", "山", "登るのが好きですか。")).toBe(true);
+    expect(bothFit("を", "に", "魚", "食べます。")).toBe(false);
+    expect(bothFit("が", "に", "背", "高い人は誰ですか。")).toBe(false);
+    // (with my family: 家族と and 家族で)
+    expect(bothFit("と", "で", "新しい年に、家族", "温泉に行きます。")).toBe(true);
+    expect(bothFit("と", "で", "友達", "温泉に行きます。")).toBe(false);
   });
 });
 

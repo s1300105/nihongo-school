@@ -13,6 +13,7 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { buildIsRight, rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
+import { plain } from "./tiles";
 import { reviewables } from "./review";
 import { strengthOf, type Memory } from "@/lib/memory";
 import { GATE_LINES } from "@/lib/speech";
@@ -127,7 +128,12 @@ export function buildGate(input: GateInput): BuiltGate {
     exercises.push(x);
     parts.push(part);
     tested.push(codes);
+    taken.add(plain(sentenceOf(x)));
   };
+  // A sentence is asked once in a test: a later question on it would be answered from the one before.
+  const taken = new Set<string>();
+  const free = (s: Pick<BuiltSentence, "ja">) => !taken.has(plain(s.ja));
+  kit.only(free);
   const betweenLines = gateBetween(input.rank);
   const between = (part: Exclude<GatePart, "words">) => {
     const [ja, en] = betweenLines[part];
@@ -151,28 +157,27 @@ export function buildGate(input: GateInput): BuiltGate {
     add("words", x, [w.code]);
   });
 
-  // Grammar: a point in one of its sentences, each sentence once.
+  // Grammar: a point in one of its sentences (one whose sentences are all taken gives way to the next).
   between("grammar");
-  const used = new Set<BuiltSentence>();
   const withSentence = [...grammar.values()].filter((g) => sentences.some((s) => s.grammar.some((alts) => alts.includes(g.code)) && s.tiles.length >= 3));
-  const pickedGrammar = spread(group(withSentence, (g) => grammarTown.get(g.code) ?? 1), GATE_PARTS.grammar.count, (g) => weight(g.code), rand);
-  pickedGrammar.forEach((g, i) => {
-    const options = sentences.filter((s) => !used.has(s) && s.tiles.length >= 3 && s.grammar.some((alts) => alts.includes(g.code)));
+  const pickedGrammar = spread(group(withSentence, (g) => grammarTown.get(g.code) ?? 1), GATE_PARTS.grammar.count * 2, (g) => weight(g.code), rand);
+  let asked = 0;
+  for (const g of pickedGrammar) {
+    if (asked >= GATE_PARTS.grammar.count) break;
+    const options = sentences.filter((s) => free(s) && s.tiles.length >= 3 && s.grammar.some((alts) => alts.includes(g.code)));
     const s = shuffle(options, rand)[0];
-    if (!s) return;
-    used.add(s);
-    const x = [() => kit.fillOf(s, "particle") ?? kit.build(s, false), () => kit.build(s, false), () => kit.spotOf(s) ?? kit.build(s, false)][i % 3]();
+    if (!s) continue;
+    const x = [() => kit.fillOf(s, "particle") ?? kit.build(s, false), () => kit.build(s, false), () => kit.spotOf(s) ?? kit.build(s, false)][asked++ % 3]();
     add("grammar", x, [g.code]);
-  });
+  }
 
   between("reading");
   // Reading: sentences long enough to read, the weaker their words the likelier, from every town.
   // Only the rank's own words are graded (at N4's gate a sentence's N5 words are not N4's to remember).
   const ownWords = (s: BuiltSentence) => s.words.filter((c) => words.has(c));
-  const toRead = sentences.filter((s) => !used.has(s) && s.ja.length >= 8 && s.words.length >= 2 && ownWords(s).length > 0);
+  const toRead = sentences.filter((s) => free(s) && s.ja.length >= 8 && s.words.length >= 2 && ownWords(s).length > 0);
   const sentenceWeight = (s: BuiltSentence) => Math.max(...ownWords(s).map(weight));
   spread(group(toRead, (s) => sentenceTown.get(s) ?? 1), 5, sentenceWeight, rand).forEach((s) => {
-    used.add(s);
     add("reading", kit.sentenceMeaning(s), ownWords(s));
   });
   // Listening: a word's sentence heard, picked among the same sentence with other words in its place.
@@ -183,13 +188,22 @@ export function buildGate(input: GateInput): BuiltGate {
   forListening.forEach((w) => {
     const x = kit.hear(w);
     if (x.kind === "listen" && x.options.every((o) => inContent.has(o))) return add("reading", x, [w.code]);
-    const s = shuffle(sentences.filter((y) => y.words.includes(w.code)), rand)[0];
+    const withWord = sentences.filter((y) => y.words.includes(w.code));
+    const left = withWord.filter(free);
+    const s = shuffle(left.length ? left : withWord, rand)[0];
     const others = shuffle(sentences.filter((y) => y !== s && Math.abs(y.ja.length - s.ja.length) <= 4), rand).slice(0, 3);
     const options = shuffle([s.ja, ...others.map((y) => y.ja)], rand);
     add("reading", { kind: "listen", say: s.ja, options, answer: options.indexOf(s.ja), meaning: s.en }, [w.code]);
   });
 
   return { exercises, parts, tested, answers: exercises.map(answerOf), keys: exercises.map(keyOf) };
+}
+
+/** The sentence a question asks about (its word alone, when it has none). */
+export function sentenceOf(x: Exercise): string {
+  if (x.kind === "build") return x.answer;
+  if (x.kind === "choice") return x.sayAfter ?? x.say ?? x.prompt;
+  return "say" in x && x.say ? x.say : "";
 }
 
 /**

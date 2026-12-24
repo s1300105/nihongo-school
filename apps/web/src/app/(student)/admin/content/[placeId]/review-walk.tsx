@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { FixView } from "@/components/play/homework";
 import { MarkView } from "@/components/play/notebook";
+import { RecallView } from "@/components/play/recall";
 import { ScriptProvider, Shown as ShownText, type ScriptGateData } from "@/components/play/script";
 import { stopSpeaking } from "@/components/play/sound";
 import {
@@ -30,14 +31,16 @@ import {
 import { GlossaryProvider } from "@/components/word-card";
 import { shownOf, type Review, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
+import { CHARACTERS } from "@/lib/mascot";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import { ReviewPanel, statusOf, StatusDot, useReviews } from "./review-panel";
 
-const CALLER: Record<string, string> = { kappa: "Kappa", tanuki: "Tanuki", kitsune: "Kitsune", chochin: "Chochin", tengu: "Tengu" };
+/** Who speaks in a call or a meeting, by the name students see (N4's guests too). */
+const nameOf = (who: string) => (CHARACTERS as Record<string, { name: string } | undefined>)[who]?.name ?? who;
 
 /** The call as text, for the review's snapshot. */
-const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `あなた：${l.ja}` : `${CALLER[l.who] ?? l.who}：${l.ja}`)).join(" / ");
+const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `あなた：${l.ja}` : `${nameOf(l.who)}：${l.ja}`)).join(" / ");
 
 /**
  * A place walked through step by step as a student meets it (its lessons, the phone call, Kappa's notebook),
@@ -50,6 +53,7 @@ export function ReviewWalk({
   call,
   meet,
   glossary,
+  glossaries,
   gates,
   reviews: initial,
 }: {
@@ -57,7 +61,8 @@ export function ReviewWalk({
   steps: Step[];
   call: BuiltCall | null;
   meet: BuiltCall | null;
-  glossary: GlossEntry[];
+  glossary: GlossEntry[]; // for what comes after the lessons
+  glossaries: Record<number, GlossEntry[]>; // by lesson number, as the lesson has it
   gates: Record<number, ScriptGateData | null>; // by lesson number
   reviews: Review[];
 }) {
@@ -94,7 +99,7 @@ export function ReviewWalk({
 
   if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <div ref={frame} className="min-w-0 scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
           <span className="rounded-full bg-stone-100 px-3 py-1 text-stone-600">
@@ -111,7 +116,7 @@ export function ReviewWalk({
 
         {/* The screen, as in the lesson */}
         <ScriptProvider gate={gate}>
-          <GlossaryProvider entries={glossary}>
+          <GlossaryProvider entries={(step.kind === "exercise" && glossaries[step.lesson]) || glossary}>
             <Screen key={`${at}`} step={step} call={step.kind === "meet" ? meet : call} index={at} count={steps.length} />
           </GlossaryProvider>
         </ScriptProvider>
@@ -208,8 +213,13 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
                     <p className="font-bold">
                       <span className="opacity-70">Answer: </span>
                       <span className="jp">
-                        <ShownText text={result.correct} />
+                        <ShownText text={result.correct} readings={x && "readings" in x ? x.readings : undefined} />
                       </span>
+                    </p>
+                  ) : null}
+                  {x?.kind === "choice" && x.note ? (
+                    <p className="mt-1 text-sm leading-snug font-semibold opacity-80">
+                      <ShownText text={x.note} />
                     </p>
                   ) : null}
                 </>
@@ -217,7 +227,7 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
                 <p className="text-sm font-bold">答えて Check を押すと、生徒と同じ表示になります。</p>
               ) : null}
             </div>
-            {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? (
+            {graded && !result && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" && x.kind !== "recall" ? (
               <button type="button" onClick={check} disabled={!answer?.ready} className={`${btn.cover} sm:w-44`}>
                 Check
               </button>
@@ -270,6 +280,8 @@ function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, on
       return <MemoryView x={x} onDone={onDone} />;
     case "say":
       return <SayView x={x} onDone={onDone} onSkip={onSkip} />;
+    case "recall":
+      return <RecallView x={x} onDone={onDone} onSkip={onSkip} />;
     case "build":
       return <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} />;
   }
@@ -277,7 +289,7 @@ function viewOf(x: Exercise, checked: boolean, onAnswer: (a: Answer) => void, on
 
 /** The phone call as a chat: the caller's lines, and on your turns what to say, the answer, what else counts, and the wrong choices. */
 function CallTranscript({ call, meet = false }: { call: BuiltCall; meet?: boolean }) {
-  const name = CALLER[call.from] ?? call.from;
+  const name = nameOf(call.from);
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-stone-900/[0.06]">
@@ -312,7 +324,7 @@ function CallTranscript({ call, meet = false }: { call: BuiltCall; meet?: boolea
           </div>
         ) : (
           <div key={i} className="max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-2.5 shadow-sm ring-1 ring-stone-900/[0.06]">
-            <p className="text-xs font-extrabold text-stone-400">{CALLER[l.who] ?? l.who}</p>
+            <p className="text-xs font-extrabold text-stone-400">{nameOf(l.who)}</p>
             <p className="jp text-lg font-bold">{l.ja}</p>
             <p className="text-sm text-stone-500">{l.en}</p>
           </div>

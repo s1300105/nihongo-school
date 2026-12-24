@@ -17,7 +17,7 @@ import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
-import { play, preloadSounds, SOUNDS, speak, speakAll } from "./sound";
+import { play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll } from "./sound";
 import { recognizerClass, type Recognizer } from "./views";
 
 /**
@@ -31,8 +31,8 @@ import { recognizerClass, type Recognizer } from "./views";
  */
 
 type Turn = Extract<BuiltCallLine, { who: "you" }>;
-type Said = { line: Turn; ok: boolean; heard: string | null };
-type Bubble = { who: "them"; ja: string; en: string } | { who: "you"; ja: string; ok: boolean; heard: string | null };
+type Said = { line: Turn; ok: boolean };
+type Bubble = { who: "them"; ja: string; en: string } | { who: "you"; ja: string; ok: boolean };
 
 const RING_EVERY_MS = 2600;
 const EN_KEY = "call-english";
@@ -94,6 +94,17 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
     return () => clearInterval(t);
   }, [phase]);
 
+  // Fetched ahead: the caller's first lines while the phone rings; then, at each of your turns, what your answers say
+  // and the caller's lines after it.
+  useEffect(() => {
+    const line = at >= 0 ? call.lines[at] : undefined;
+    const mine = line && isTurn(line) ? [line.ja, ...line.wrong] : [];
+    const rest = call.lines.slice(at + 1);
+    const end = rest.findIndex(isTurn);
+    const theirs = rest.slice(0, end < 0 ? undefined : end);
+    prepareTaps([...mine.map((text) => ({ text })), ...theirs.map((l) => ({ text: l.ja, voice }))]);
+  }, [at, call.lines, voice]);
+
   /** The caller says its lines from `from` on, up to your next turn (or the end of the call). */
   const run = useCallback(
     async (from: number) => {
@@ -133,10 +144,10 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
     setTimeout(() => void run(0), 700);
   }, [run, meet]);
 
-  const answered = (ok: boolean, heard: string | null) => {
+  const answered = (ok: boolean) => {
     const line = call.lines[at] as Turn;
-    setSaid((s) => [...s, { line, ok, heard }]);
-    setBubbles((b) => [...b, { who: "you", ja: line.ja, ok, heard }]);
+    setSaid((s) => [...s, { line, ok }]);
+    setBubbles((b) => [...b, { who: "you", ja: line.ja, ok }]);
     setAction(ok ? "nod" : "think");
     const next = at + 1;
     setAt(-1);
@@ -312,7 +323,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
-          <Transcript bubbles={bubbles} english={english} voice={voice} sub={look.sub} />
+          <Transcript bubbles={bubbles} english={english} voice={voice} />
           {turn ? <YourTurn key={at} line={turn} onAnswered={answered} /> : <div className="h-6 shrink-0" />}
         </>
       )}
@@ -389,7 +400,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
               <div className="relative flex items-start gap-2">
                 <div className="min-w-0">
                   <Glossed text={them.ja} className="jp text-lg leading-snug" />
-                  {english ? <p className="text-sm font-semibold text-stone-500">{them.en}</p> : null}
+                  {english ? <p className="text-[15px] font-semibold text-stone-700">{them.en}</p> : null}
                 </div>
                 <button type="button" onClick={() => speak(them.ja, false, voice)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                   <Volume2 className="size-4" aria-hidden />
@@ -509,7 +520,7 @@ function RoundButton({ label, onClick, tone, wiggle = false, children }: { label
 }
 
 /** What has been said so far: the caller's lines on the left (tap a word, or hear it again), yours on the right. */
-function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller>; sub: string }) {
+function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller> }) {
   const box = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   // Whether the talk follows its last line. A new line follows it again; scrolling up by hand (wheel, touch, keys,
@@ -558,7 +569,7 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
           <div key={i} className="animate-rise flex items-start gap-2">
             <div className="max-w-[85%] rounded-3xl rounded-tl-md bg-white px-4 py-2.5 text-stone-800 shadow-sm">
               <Glossed text={b.ja} className="jp text-lg leading-snug" />
-              {english ? <p className="text-sm font-semibold text-stone-500">{b.en}</p> : null}
+              {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
             </div>
             <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
               <Volume2 className="size-4" aria-hidden />
@@ -570,7 +581,6 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
               <span className="sr-only">{b.ok ? "You said, right:" : "Not quite. You could say:"} </span>
               <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
             </div>
-            {b.heard !== null && !b.ok ? <p className={`jp text-xs font-bold ${sub}`}>You said: {b.heard || "…"}</p> : null}
           </div>
         ),
       )}
@@ -583,12 +593,11 @@ function Transcript({ bubbles, english, voice, sub }: { bubbles: Bubble[]; engli
  * Your turn: what to say, in English. Say it (two tries; a hint shows and reads the words), or tap the right one of
  * three when the browser cannot hear (or you cannot talk now). Tapping counts only when the first tap is right.
  */
-function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, heard: string | null) => void }) {
+function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) => void }) {
   const ruby = useRuby();
   const [canHear, setCanHear] = useState(false);
   const [mode, setMode] = useState<"talk" | "tap">("talk");
   const [tries, setTries] = useState(0);
-  const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [hint, setHint] = useState(false);
@@ -611,11 +620,11 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
     return () => rec.current?.abort();
   }, []);
 
-  const finish = (ok: boolean, what: string | null) => {
+  const finish = (ok: boolean) => {
     if (done) return;
     setDone(true);
     play(ok ? "right" : "wrong");
-    setTimeout(() => onAnswered(ok, what), ok ? 500 : 200);
+    setTimeout(() => onAnswered(ok), ok ? 500 : 200);
   };
 
   const listen = () => {
@@ -628,9 +637,8 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
     r.maxAlternatives = 5;
     r.onresult = (e) => {
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(alts[0] ?? "");
       setProblem(null);
-      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong)) finish(true, alts[0] ?? "");
+      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong)) finish(true);
       else if (tries + 1 >= 2) {
         setTries(2);
         setMissed(true);
@@ -643,7 +651,6 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
     r.onend = () => setListening(false);
     rec.current = r;
     setListening(true);
-    setHeard(null);
     r.start();
     // A recognizer that never answers must not leave the mic stuck on "Listening…".
     setTimeout(() => {
@@ -659,8 +666,8 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
     if (o === line.ja) {
       if (wrongTaps.length) {
         setDone(true);
-        setTimeout(() => onAnswered(false, null), 900);
-      } else finish(true, null);
+        setTimeout(() => onAnswered(false), 900);
+      } else finish(true);
     } else {
       play("wrong");
       setWrongTaps([...wrongTaps, o]);
@@ -695,7 +702,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
                 <Volume2 className="size-5" aria-hidden />
               </button>
             </div>
-            <button type="button" onClick={() => onAnswered(false, heard)} className={`${btn.green} w-full`}>
+            <button type="button" onClick={() => onAnswered(false)} className={`${btn.green} w-full`}>
               Go on
             </button>
           </div>
@@ -718,12 +725,6 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean, 
             </button>
             <div className="min-w-0 flex-1 space-y-1">
               <p aria-live="polite" className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
-              {heard !== null && !done ? (
-                <p className="jp text-base">
-                  <span className="mr-1.5 text-xs font-bold text-stone-400">I heard:</span>
-                  {heard || "…"}
-                </p>
-              ) : null}
               {problem ? <p role="alert" className="text-sm font-bold text-rose-600">{problem}</p> : null}
               {hint ? (
                 <button type="button" onClick={() => speak(line.ja)} className="jp flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-1.5 text-left text-lg text-sky-900 ring-1 ring-sky-200">

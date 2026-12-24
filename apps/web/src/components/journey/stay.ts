@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { KEEP_FOR } from "./hold";
 
 /**
  * What the map keeps for a while after its page is left, so that coming back from another tab is quick: the
@@ -6,8 +7,6 @@ import * as THREE from "three";
  * The town itself is let go of once the next one is drawn, as its shaders last only while something uses them,
  * or after KEEP_FOR: a lesson does not run with a map in memory behind it.
  */
-const KEEP_FOR = 30_000;
-
 let kept: { renderer: THREE.WebGLRenderer; free: () => void; timer: number } | null = null;
 
 /** Leaves the renderer for the next visit; `free` lets go of what this one drew. */

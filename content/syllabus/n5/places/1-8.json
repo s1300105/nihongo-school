@@ -15,9 +15,9 @@
   "grammar": {
   },
   "sentences": [
-    ["私は外国人です。", "I'm a foreigner."],
-    ["私は留学生です。", "I'm an exchange student."],
-    ["いいえ、私は外国人じゃないです。", "No, I'm not a foreigner."],
+    ["私は外国人です。", "I'm a foreigner.", ["外国人です。"]],
+    ["私は留学生です。", "I'm an exchange student.", ["留学生です。"]],
+    ["いいえ、私は外国人じゃないです。", "No, I'm not a foreigner.", ["いいえ、外国人じゃないです。"]],
     ["たぬきさんは外国人じゃないです。", "Tanuki isn't a foreigner."],
     ["友達は留学生です。", "My friend is an exchange student."],
     ["私も留学生です。", "I'm an exchange student too."],
@@ -77,8 +77,8 @@
     "who": "kitsune",
     "about": "Kitsune steps out from behind the farmhouse: she has heard about your friend.",
     "lines": [
-      ["kitsune", "こんにちは！友達は留学生ですか。", "Hello! Is your friend an international student?"],
-      ["you", "はい、友達も留学生です。", "Say yes, your friend is an international student too.", ["はい、留学生です。", "はい、そうです。", "友達も留学生です。"], ["いいえ、友達は留学生じゃないです。", "はい、友達は先生です。"]],
+      ["kitsune", "こんにちは！友達は留学生ですか。", "Hello! Is your friend an exchange student?"],
+      ["you", "はい、友達も留学生です。", "Say yes, your friend is an exchange student too.", ["はい、留学生です。", "はい、そうです。", "友達も留学生です。"], ["いいえ、友達は留学生じゃないです。", "はい、友達は先生です。"]],
       ["kitsune", "そうですか。何語の学生ですか。", "I see. What language does your friend study?"],
       ["you", "日本語の学生です。", "Say your friend is a student of Japanese.", ["友達も日本語の学生です。", "日本語です。"], ["英語の学生です。", "日本語の先生です。"]],
       ["kitsune", "そうですか！私は日本語の先生です。", "Oh! I'm a Japanese language teacher."],

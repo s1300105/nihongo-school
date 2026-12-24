@@ -47,9 +47,26 @@ const { chromium } = require("playwright-core"),
     throw Error(
       "Expected distinct towns from this grade: " + available.join(","),
     );
+  const first = process.argv.find((arg) => arg.startsWith("--first-load="));
+  const radius = first && Number(first.split("=")[1]);
+  if (
+    first &&
+    (!scan ||
+      !/^--first-load=[1-9]\d*$/.test(first) ||
+      radius >= 50 ||
+      walk ||
+      process.argv.includes("--markers"))
+  )
+    throw Error("--first-load requires a plain scan and a radius from 1 to 49");
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
+  const phone = process.argv.find((a) => a.startsWith("--phone="));
+  const layout =
+    phone && /^--phone=(portrait|landscape)-(100|130)$/.exec(phone);
+  if (phone && (!layout || !inspect || process.argv.includes("--mobile")))
+    throw Error("Use --markers --phone=portrait-130 or landscape-100/130");
+  const css = layout && (await require("./phone.cjs").styles(base, layout[2]));
   const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
     ? [process.argv[3], null, process.argv[4]]
@@ -64,6 +81,8 @@ const { chromium } = require("playwright-core"),
         .some(
           (flag) =>
             flag !== selection &&
+            flag !== first &&
+            flag !== phone &&
             ![
               "--low",
               "--vulkan",
@@ -75,13 +94,13 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--towns=name,name] [--markers] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
       "Expected two public/world directories and an output directory",
     );
-  const phases = scan ? ["before"] : ["before", "after"];
+  const phases = scan && !first ? ["before"] : ["before", "after"];
   for (const name of phases)
     fs.mkdirSync(path.join(out, name), { recursive: true });
   for (const name of phases)
@@ -97,7 +116,7 @@ const { chromium } = require("playwright-core"),
       nodePaths: require.resolve.paths("three"),
       alias: { react: path.dirname(require.resolve("react/package.json")) },
       stdin: {
-        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<JourneyMap region={region} done={+d} quality={q}/>)`,
+        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<main className="${phone ? "px-4 sm:px-6" : ""}"><JourneyMap region={region} done={+d} quality={q}/></main>)`,
         loader: "tsx",
         resolveDir: base,
       },
@@ -111,7 +130,28 @@ const { chromium } = require("playwright-core"),
           setup(b) {
             b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => {
               loadedScene = true;
-              const source = fs.readFileSync(a.path, "utf8");
+              let source = fs.readFileSync(a.path, "utf8");
+              if (first) {
+                // Only the in-memory test bundle changes. Hold the outer ring
+                // back until both renders have had the same number of frames.
+                for (const call of [
+                  "world.want([focus], REACH_MAP, baking)",
+                  "world.update(dt, focus, REACH_MAP)",
+                ]) {
+                  if (
+                    !source.includes(call) ||
+                    !source.includes("const REACH_MAP = 50;")
+                  )
+                    throw Error("Check the map load hook");
+                  source = source.replace(
+                    call,
+                    call.replace(
+                      "REACH_MAP",
+                      `(location.search.endsWith(",trial") ? ${radius} : REACH_MAP)`,
+                    ),
+                  );
+                }
+              }
               const clip = source.includes("openOver(m)") ? "openOver" : "null";
               const contents =
                 `import {walkProbe} from ${walkFile};import {visibility} from ${probe};import {measureFrame} from ${hook};\n` +
@@ -158,6 +198,7 @@ const { chromium } = require("playwright-core"),
  }
  frame(window.tick*50);
  if(ext&&window.tick>50)gl.endQuery(ext.TIME_ELAPSED_EXT)
+ ${first ? "if(open&&!window.reveal)window.reveal={frame:window.tick, image:gl.canvas.toDataURL()};" : ""}
  if(window.tick===46){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
  const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
  const image=document.createElement("canvas");image.width=w;image.height=h;
@@ -188,7 +229,14 @@ const { chromium } = require("playwright-core"),
  }
  return {image,calls,triangles,gpuMs,...mask}
  }});
- if(!ext&&window.tick>=46||window.tick>=102){window.finished=true;cancelAnimationFrame(raf)}`,
+ if(!ext&&window.tick>=46||window.tick>=102){cancelAnimationFrame(raf);
+ ${
+   first
+     ? `if(!open) throw Error("Map still covered");
+ window.initial = window.files.slice();
+ world.want([focus], REACH_MAP).then(()=>{window.finished=true});`
+     : "window.finished=true;"
+ }}`,
                   );
               const required = [
                 "window.finished=true",
@@ -247,15 +295,32 @@ const { chromium } = require("playwright-core"),
   });
   try {
     const page = await browser.newPage({
-      viewport: mobile
-        ? { width: 375, height: 667 }
-        : { width: 1000, height: 750 },
+      viewport: layout
+        ? layout[1] === "portrait"
+          ? { width: 375, height: 667 }
+          : { width: 667, height: 375 }
+        : mobile
+          ? { width: 375, height: 667 }
+          : { width: 1000, height: 750 },
     });
     await page.addInitScript(() => {
       let seed = 128;
       Math.random = () =>
         (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
     });
+    if (first)
+      await page.addInitScript(() => {
+        const request = window.fetch;
+        window.files = [];
+        window.fetch = (input, ...args) => {
+          const file = new URL(
+            input instanceof Request ? input.url : input,
+            location.href,
+          ).pathname;
+          if (file.startsWith("/world/")) window.files.push(file.slice(7));
+          return request(input, ...args);
+        };
+      });
     page.on("pageerror", (e) => console.log("error", e.message));
     page.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 250));
@@ -268,7 +333,9 @@ const { chromium } = require("playwright-core"),
       if (p === "/")
         return r.fulfill({
           contentType: "text/html",
-          body: `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}
+          body: phone
+            ? `<!doctype html><style>${css}</style><body><script src="/app.js"></script>`
+            : `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}
           button[aria-pressed]{box-sizing:border-box;position:absolute;top:0;left:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#d6d3d1;color:white;border:3px solid white;border-radius:100%;box-shadow:0 4px 6px #0002}
           button[aria-pressed].bg-kappa{background:#22a565}
           button[aria-pressed=true]{width:44px;height:44px;background:#f5b301;color:#451a03;box-shadow:0 0 0 4px #f5b30166}
@@ -282,7 +349,7 @@ const { chromium } = require("playwright-core"),
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
     for (const d of scan
-      ? Array.from({ length: walk ? 1 : 9 }, (_, i) => i)
+      ? Array.from({ length: walk || first ? 1 : 9 }, (_, i) => i)
       : harbor
         ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         : [0, 4])
@@ -298,7 +365,7 @@ const { chromium } = require("playwright-core"),
         )
           continue;
         for (const phase of order) {
-          folder = phase === "before" ? before : after;
+          folder = phase === "before" || first ? before : after;
           const q = quality + "," + d;
           await page.goto(
             "http://localhost/?" +
@@ -306,7 +373,11 @@ const { chromium } = require("playwright-core"),
               t +
               "," +
               q +
-              (reuse && phase === "after" ? ",reuse" : ""),
+              (first && phase === "after"
+                ? ",trial"
+                : reuse && phase === "after"
+                  ? ",reuse"
+                  : ""),
           );
           await page.waitForFunction(() => window.finished, null, {
             timeout: 30000,
@@ -346,13 +417,46 @@ const { chromium } = require("playwright-core"),
               path.join(out, phase, t + q + "-mask.png"),
               Buffer.from(mask.split(",")[1], "base64"),
             );
-            await page.evaluate(async () => {
+            await page.evaluate(async (phone) => {
               const el = document.querySelector("[data-tiles]");
               const image = new Image();
               image.src = window.shot;
               await image.decode();
               el.style.backgroundImage = "url(" + window.shot + ")";
               el.style.backgroundSize = "100% 100%";
+              if (phone) {
+                const box = el.getBoundingClientRect();
+                const buttons = Array.from(
+                  el.querySelectorAll("button[aria-pressed]"),
+                );
+                const selected = buttons.findIndex(
+                  (b) => b.getAttribute("aria-pressed") === "true",
+                );
+                if (selected < 0 || buttons.length !== 9)
+                  throw Error("Check place count");
+                const marks = buttons.map((b) => {
+                  const r = b.getBoundingClientRect();
+                  return {
+                    x: r.left - box.left - el.clientLeft,
+                    y: r.top - box.top - el.clientTop,
+                    w: r.width,
+                    h: r.height,
+                    visible:
+                      getComputedStyle(b).visibility === "visible" &&
+                      Number(getComputedStyle(b).opacity) > 0,
+                  };
+                });
+                window.marker = {
+                  selected,
+                  marks,
+                  w: el.clientWidth,
+                  h: el.clientHeight,
+                };
+                el.append(...buttons);
+                for (const child of el.children)
+                  if (!buttons.includes(child)) child.style.display = "none";
+                return;
+              }
               el.append(...el.querySelectorAll("button[aria-pressed]"));
               for (const child of el.children)
                 if (!child.matches("button[aria-pressed]"))
@@ -369,11 +473,16 @@ const { chromium } = require("playwright-core"),
                 shown: getComputedStyle(btn).visibility === "visible",
                 label: btn.getAttribute("aria-label"),
               };
-            });
+            }, !!phone);
             await page.locator("[data-tiles]").screenshot({
               path: path.join(out, phase, t + q + "-marks.png"),
             });
           }
+          if (phone && d === 0)
+            await require("./phone.cjs").preview(
+              page,
+              path.join(out, phase, t + q + "-preview.png"),
+            );
           const stats = await page.evaluate(() => {
             const el = document.querySelector("[data-tiles]"),
               gl = el.querySelector("canvas").getContext("webgl2");
@@ -389,6 +498,34 @@ const { chromium } = require("playwright-core"),
                 : null,
             };
           });
+          if (first) {
+            const { initial, files, reveal } = await page.evaluate(() => ({
+              reveal: window.reveal,
+              initial: window.initial,
+              files: window.files,
+            }));
+            if (
+              !initial.includes("kappa.glb") ||
+              !initial.some((f) => f.endsWith("region.json")) ||
+              !initial.some((f) => f.includes("/kit.")) ||
+              !initial.some((f) => f.includes("/tile-"))
+            )
+              throw Error("Missing map requests: " + initial);
+            const sizes = (list) =>
+              list.map((file) => [
+                file,
+                fs.statSync(path.join(folder, file)).size,
+              ]);
+            const visible = Buffer.from(reveal.image.split(",")[1], "base64");
+            if (visible.length < 50000) throw Error("No first frame");
+            fs.writeFileSync(
+              path.join(out, phase, t + q + "-open.png"),
+              visible,
+            );
+            stats.uncovered = reveal.frame;
+            stats.initial = sizes(initial);
+            stats.later = sizes(files.slice(initial.length));
+          }
           if (stats.quality !== quality)
             throw Error("Unexpected quality: " + stats.quality);
           if (reuse && typeof stats.mirrorSkipped !== "boolean")

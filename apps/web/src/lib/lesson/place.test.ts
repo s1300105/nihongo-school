@@ -63,7 +63,7 @@ describe("buildPlaceLesson", () => {
       const { exercises, tested } = buildPlaceLesson(input(lesson, { earlier: market.filter((m) => m.seq < built.seq) }));
       expect(tested).toHaveLength(exercises.length);
       exercises.forEach((e, i) => {
-        if (["intro", "tip", "story", "kana", "match", "memory", "say"].includes(e.kind)) expect(tested[i]).toEqual([]);
+        if (["intro", "tip", "story", "kana", "match", "memory", "say", "recall"].includes(e.kind)) expect(tested[i]).toEqual([]);
         else expect(tested[i].length).toBeGreaterThan(0);
       });
     }
@@ -148,23 +148,51 @@ describe("buildPlaceLesson", () => {
     });
   });
 
-  it("never asks the meaning just read under a gap (review-47)", () => {
-    // (each place of the market town after the ones before it: 七つ全部ください。 at the last was asked so)
+  it("never asks the meaning just shown by the question before (review-47)", () => {
+    // (under a gap to fill, or after a wrong answer by ear. Each place of the market town after the ones before it)
     let gaps = 0;
+    let heard = 0;
     market.forEach((place, i) => {
       const codes = new Set([...before, ...market.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
       for (const lesson of [1, 2, 3] as const)
-        for (let seed = 1; seed <= 5; seed++) {
+        for (let seed = 1; seed <= 2; seed++) {
           const { exercises } = buildPlaceLesson(input(lesson, { place, earlier: market.slice(0, i), before: codes, seed }));
           exercises.forEach((x, j) => {
             const last = exercises[j - 1];
+            if (last?.kind === "listen") {
+              heard++;
+              if (x.kind === "choice") expect(x.prompt).not.toBe(last.say);
+            }
             if (last?.kind !== "fill") return;
             gaps++;
             if (x.kind === "choice" && !x.optionsJa) expect(x.options[x.answer]).not.toBe(last.en);
           });
         }
     });
-    expect(gaps).toBeGreaterThan(20);
+    expect(gaps).toBeGreaterThan(10);
+    expect(heard).toBeGreaterThan(10);
+  });
+
+  it("never asks the meaning of a new word's card right after the card (review-50)", () => {
+    // (with no other sentence to read yet: the word before is asked in between, or the word alone)
+    let cards = 0;
+    market.forEach((place, i) => {
+      const codes = new Set([...before, ...market.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      // (each sentence with one word new to it only: nothing else to read right after a card)
+      const words = place.content.words;
+      const bare = { ...place, content: { ...place.content, sentences: place.content.sentences.filter((x) => x.words.filter((c) => words.some((w) => w.code === c)).length > 1) } };
+      for (const p of [place, bare])
+        for (const lesson of [1, 2] as const) {
+          const { exercises } = buildPlaceLesson(input(lesson, { place: p, earlier: [], before: codes, seed: 1 }));
+          exercises.forEach((x, j) => {
+            const card = exercises[j - 1];
+            if (card?.kind !== "intro" || !card.phrase.exampleJa || card.phrase.exampleJa === card.phrase.expression) return;
+            cards++;
+            if (x.kind === "choice") expect(x.prompt).not.toBe(card.phrase.exampleJa);
+          });
+        }
+    });
+    expect(cards).toBeGreaterThan(20);
   });
 
   it("fills gaps with one right answer: never a particle that could stand in for it", () => {

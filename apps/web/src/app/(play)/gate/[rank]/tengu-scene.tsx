@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
-import { speak, stopSpeaking } from "@/components/play/sound";
+import { prepareTaps, speak, stopSpeaking } from "@/components/play/sound";
 import type { YokaiAction } from "@/lib/mascot";
 
 /**
@@ -32,6 +32,7 @@ export function TenguScene({
   useEffect(() => {
     if (at > 0 && done) said.current?.focus({ preventScroll: true });
   }, [at, done]);
+  useEffect(() => prepareTaps(lines.map(([text]) => ({ text, voice: "keita" as const }))), [lines]);
   useEffect(() => {
     const t = setTimeout(() => speak(line[0], false, "keita"), at === 0 ? 700 : 150);
     return () => {

@@ -21,6 +21,7 @@ export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
   memory: "神経衰弱",
   comprehend: "聞き取り",
   say: "言ってみる",
+  recall: "英語を見て言う",
   picture: "絵を選ぶ",
   fix: "河童の宿題",
   mark: "河童のノート（翻訳・作文）",
@@ -62,6 +63,8 @@ export function exerciseSummary(e: Exercise): { kind: string; prompt: string; an
       return { kind, prompt: e.question, answer: e.options[e.answer] ?? "" };
     case "say":
       return { kind, prompt: e.items.map((i) => i.text).join(" / "), answer: "" };
+    case "recall":
+      return { kind, prompt: e.items.map((i) => i.en).join(" / "), answer: e.items.map((i) => i.text).join(" / ") };
     case "picture":
       return { kind, prompt: e.prompt, answer: e.meanings[e.answer] ?? "" };
     case "mark":

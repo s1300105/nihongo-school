@@ -8,7 +8,7 @@ import { YOKAI_2D_HEIGHT, YOKAI_MODELS } from "@/lib/yokai";
 import { buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
-import { pageHeld, whenFree } from "./hold";
+import { leaving, pageHeld, whenFree } from "./hold";
 import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
@@ -28,6 +28,16 @@ const FADE = 0.45; // seconds to fade through white between the map and the jour
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
 const REACH_JOURNEY = 80;
+/**
+ * At a town's entrance, how far the tiles are loaded before its cover comes off, where the rest up to REACH_MAP is
+ * known to be off the screen (tools/world/町の初回読み込み.md: measured on frames up to ENTRANCE_ASPECT wide for their
+ * height, at the first place, with the camera as it opens). The rest come once the map shows, or as soon as you move, and the view
+ * moves when they are in (`around`).
+ */
+const ENTRANCE_REACH: Record<string, number> = { "n5-market": 30, "n5-ferry": 30, "n4-cape": 30, "n4-island": 30, "n5-festival": 40, "n5-onsen": 40 };
+const ENTRANCE_ASPECT = 960 / 560;
+/** How long the map has shown before the rest of the tiles are asked for (seconds). */
+const REST_AFTER = 0.3;
 /** How big a picture the water mirrors the world in, of the frame's size, at each quality (none at low). */
 const MIRROR: Record<Quality, number> = { high: 0.5, medium: 0.35, low: 0 };
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
@@ -38,6 +48,8 @@ const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
 const YOKAI_FEET_Y = (YOKAI_W * 390) / 480 * (352 / 390);
 const YOKAI_BODY = (YOKAI_W * 390) / 480 * 0.8;
+/** The longest the map's cover waits, once the town can be drawn, for the picture to be as it stays (ms). */
+const OPEN_BY = 3000;
 /** A frame that took longer than this is followed by a rest, on the map (seconds). */
 const REST_OVER = 0.2;
 /** How far into the walk the yokai steps out (of its length), and how far ahead of you it stands (metres). */
@@ -119,6 +131,7 @@ export type SceneOptions = {
   setJourney: (on: boolean) => void;
   setMeeting: (m: "no" | "out" | "talk" | "leaving") => void;
   setMet: (m: MeetOnRoad | null) => void;
+  /** The town is drawn as it stays: the map's cover is lifted. */
   setReady: (ready: boolean) => void;
   setSelected: (i: number) => void;
   setTitle: (t: { place: string; town: string } | null) => void;
@@ -330,9 +343,11 @@ export function startScene({
   let mixer: THREE.AnimationMixer | null = null;
   let gait: { idle?: THREE.AnimationAction; walk?: THREE.AnimationAction; on: "idle" | "walk" } = { on: "idle" };
   let yaw = 0;
+  let kappaIn: Promise<void> = Promise.resolve(); // (the map does not show without it; should it not load, it does)
   if (kappa3d) {
     // Packed with meshopt like the map's tiles (tools/world/pack-kappa.sh).
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("/world/kappa.glb", (gltf) => {
+    kappaIn = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/world/kappa.glb").then((gltf) => {
+      if (left) return;
       kappa = gltf.scene;
       kappa.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true;
@@ -344,7 +359,7 @@ export function startScene({
       gait = { idle: idle && mixer.clipAction(idle), walk: walk && mixer.clipAction(walk), on: "idle" };
       gait.idle?.play();
       scene.add(kappa);
-    });
+    }).catch((e) => console.error("journey map: the kappa did not load", e));
   }
   // A yokai waiting on the road: on the next walk to a place it steps out halfway and the walk stops. The kappa walks
   // up to it, the camera glides in behind the kappa, and you talk there (RoadTalk), or walk on. In 3D once it has a
@@ -571,19 +586,28 @@ export function startScene({
   let still = false;
   const look = new THREE.Vector3();
   const focus = road.getPointAt(u).clone();
-  // The map shows once the tiles around the kappa are in and their shaders are made; the rest come as you look
-  // around. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
+  // The map is drawn once the kappa and the tiles around it are in and their shaders are made (the rest come as you
+  // look around), and shows once a frame of it is as it stays: until then its cover lies over it. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
+  const entrance = u === region.places[0]?.t && box.clientWidth <= box.clientHeight * ENTRANCE_ASPECT;
+  let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+  let shownFor = 0; // how long the map has shown (seconds), until all of `REACH_MAP` is asked for
+  let around = reach === REACH_MAP; // all of it is in: until then the view and the kappa stay where the map opened
+  const widen = (dt: number) => {
+    if (reach === REACH_MAP) return;
+    if (open) shownFor += dt;
+    if (shownFor > REST_AFTER || u !== target || pan.x !== 0 || pan.z !== 0 || distance !== 1) {
+      reach = REACH_MAP;
+      const go = () => (around = true); // (a tile that fails to load does not hold the map: it is tried again)
+      world.want([focus], reach).then(go, go);
+    }
+  };
   const firstLoad = () =>
-    world.want([focus], REACH_MAP, baking).then(free).then(() => finish.warm()).then(free).then(
+    Promise.all([world.want([focus], reach, baking), kappaIn]).then(free).then(() => finish.warm()).then(free).then(
       () => {
         ready3d = true; // the next frame is drawn
-        requestAnimationFrame(() => {
-          setReady(true); // ... and shown
-          shown();
-        });
-        inTown();
+        drawnFrom = performance.now();
       },
       (e) => {
         console.error("journey map: the region did not load; trying again", e);
@@ -591,6 +615,18 @@ export function startScene({
       },
     );
   let retry = 0;
+  let drawnFrom = 0; // since when the town is drawn (ms)
+  let settled = false; // a frame was drawn as it stays
+  let open = false; // the cover is off
+  /** Each frame under the cover, once the small ones are over: the whole picture, and when that was drawn, the cover off. */
+  const uncover = () => {
+    if (settled || performance.now() - drawnFrom > OPEN_BY) {
+      open = true;
+      setReady(true);
+      shown();
+      inTown();
+    } else if (!finish.sketching) finish.complete();
+  };
   const baking = bakeAhead(held);
   void firstLoad();
   const pan = new THREE.Vector3();
@@ -789,6 +825,7 @@ export function startScene({
   const draw = () => {
     if (!ready3d || held() || resting()) return;
     drew = true;
+    if (finish.whole) settled = true;
     const scale = MIRROR[finish.quality];
     const open = opening.value;
     opening.value = 0; // (the water shows things whole)
@@ -824,14 +861,15 @@ export function startScene({
     if (drew && dt > REST_OVER && phase.kind === "map") rest = now + Math.min(1, dt) * 1000;
     if (ready3d && !held() && (drew || !resting())) {
       if (starting) starting(dt);
-      else if (finish.settle(dt)) watch?.(dt); // (timed once everything is drawn)
+      else if (open) watch?.(dt); // (timed once everything is drawn)
+      else uncover();
     }
 
     drew = false;
 
     // Fading through white, between the map and the journey.
     if (phase.kind === "to-journey" || phase.kind === "to-map" || phase.kind === "back") {
-      phase.t += dt;
+      if (phase.kind !== "back" || around) phase.t += dt; // (it stays white until the tiles around are in)
       const f = Math.min(1, phase.t / FADE);
       if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
       if (f >= 1) {
@@ -1001,7 +1039,7 @@ export function startScene({
     }
 
     // Walk along the road towards the target place.
-    if (u !== target) {
+    if (u !== target && around) {
       const step = (speed * dt) / length;
       u = Math.abs(target - u) <= step ? target : u + Math.sign(target - u) * step;
       if (u === target) {
@@ -1017,7 +1055,7 @@ export function startScene({
     if (kappa) {
       kappa.position.copy(at);
       kappa.scale.setScalar(KAPPA_MAP_SCALE);
-      if (u !== target) {
+      if (u !== target && around) {
         const tan = road.getTangentAt(u).multiplyScalar(Math.sign(target - u));
         turnTo(Math.atan2(tan.x, tan.z), dt);
         setGait("walk", speed / (KAPPA_STRIDE * KAPPA_MAP_SCALE));
@@ -1030,15 +1068,18 @@ export function startScene({
     }
 
     // The camera follows the kappa from above and in front.
-    const want = at.clone().add(pan);
-    if (pan.x !== 0 || pan.z !== 0) want.y = groundY(want.x, want.z);
+    // (a drag or a step back made before the tiles around are in is kept, and the view goes there when they are)
+    const want = around ? at.clone().add(pan) : at.clone();
+    const back = around ? distance : Math.min(distance, 1);
+    if (around && (pan.x !== 0 || pan.z !== 0)) want.y = groundY(want.x, want.z);
     focus.lerp(want, 1 - Math.exp(-dt * 3));
-    const eye = focus.clone().add(new THREE.Vector3(0, 19 * distance, 24 * distance));
+    const eye = focus.clone().add(new THREE.Vector3(0, 19 * back, 24 * back));
     camera.position.lerp(eye, 1 - Math.exp(-dt * 3));
     camera.lookAt(focus);
     aimSun(focus);
     breathe(focus, dt, false);
-    if (!held()) world.update(dt, focus, REACH_MAP);
+    widen(dt);
+    if (!held()) world.update(dt, focus, reach);
     draw();
 
     // The HTML on top: the kappa, the places and the towns.
@@ -1110,6 +1151,7 @@ export function startScene({
     clearTimeout(retry);
     renderer.domElement.removeEventListener("webglcontextlost", cardTaken);
     renderer.domElement.removeEventListener("webglcontextrestored", cardBack);
+    if (whole && open) leaving(regionId);
     const leave = whole ? keepRenderer : dropRenderer;
     leave(renderer, () => {
       shown(); // (left before it was drawn: the visit before this one is still held)

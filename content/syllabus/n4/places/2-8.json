@@ -1,6 +1,6 @@
 {
   "words": {
-    "確か": ["certain; sure", "その話は確かですか。", "Is that story certain?"],
+    "確か": ["certain; sure", "その話は確かですか。", "Are you sure that story is true?"],
     "調べる": ["to look into; to check", "辞書で調べます。", "I'll look it up in a dictionary."],
     "正しい": ["right; correct", "あなたが正しいです。", "You're right."],
     "意見": ["opinion", "あなたの意見はどうですか。", "What's your opinion?"],
@@ -17,14 +17,14 @@
     }
   },
   "sentences": [
-    ["その話は確かですか。", "Is that story certain?"],
+    ["その話は確かですか。", "Are you sure that story is true?"],
     ["確かに見ましたか。", "Did you really see it?"],
     ["確か、三時でした。", "It was 3:00, I'm fairly sure."],
-    ["それは確かな話じゃありません。", "That's not a certain story."],
+    ["それは確かな話じゃありません。", "We don't know for sure if that story is true."],
     ["辞書で調べます。", "I'll look it up in a dictionary."],
-    ["辞書で言葉を調べましょう。", "Let's look the word up in a dictionary."],
-    ["海岸の鏡を調べました。", "We looked into the mirror on the coast."],
-    ["海岸をもう一度調べます。", "We'll check the coast once more."],
+    ["辞書で言葉を調べましょう。", "Let's look the word up in a dictionary.", ["言葉を辞書で調べましょう。"]],
+    ["海岸の鏡を調べました。", "We examined the mirror on the beach."],
+    ["海岸をもう一度調べます。", "We'll check the coast once more.", ["もう一度海岸を調べます。"]],
     ["あなたが正しいです。", "You're right."],
     ["正しい道はどれですか。", "Which is the right road?"],
     ["正しい言葉を使いましょう。", "Let's use the right words."],
@@ -49,10 +49,10 @@
     ["原因がわかりません。", "I don't know the cause."],
     ["熱の原因は何ですか。", "What is the cause of the fever?"],
     ["河童の具合を調べました。", "I checked how Kappa was feeling."],
-    ["鏡と鳥は関係がありません。", "The mirror and the bird have no connection."],
+    ["鏡と鳥は関係がありません。", "The mirror and the bird have no connection.", ["鳥と鏡は関係がありません。"]],
     ["それは私と関係がありません。", "That has nothing to do with me."],
     ["しっかり調べてください。", "Please check carefully."],
-    ["鳥の話と鏡の話は関係があります。", "The bird story and the mirror story are connected."],
+    ["鳥の話と鏡の話は関係があります。", "The bird story and the mirror story are connected.", ["鏡の話と鳥の話は関係があります。"]],
     ["大きい鳥がいるかどうか、わかりません。", "I don't know whether there's a big bird."],
     ["その話が正しいかどうか、調べましょう。", "Let's check whether that story is right."],
     ["鳥を見たかどうか、教えてください。", "Please tell me whether you saw the bird."],
@@ -99,7 +99,7 @@
     {"title": "Kasa's story", "lines": [
       ["カサさんは大きい鳥の話をしました。", "Kasa told the story of the big bird."],
       ["私はその話に反対じゃありません。", "I'm not against that story."],
-      ["でも、その話は確か[です]。", "じゃありません", "でした", "But that story isn't certain.", "You found only small birds and a mirror, so the story is not certain: 確かじゃありません."],
+      ["でも、その話は確か[です]。", "じゃありません", "でした", "But we don't know for sure if that story is true.", "You found only small birds and a mirror, so you can't be sure the story is true: 確かじゃありません."],
       ["二人は喧嘩をしました。", "The two of them had a fight."]
     ]}
   ],
@@ -108,9 +108,9 @@
     "about": "Kitsune sits on the sea wall, reading, as you walk away from the bench.",
     "lines": [
       ["kitsune", "こんにちは。元気がありませんね。", "Hello. You don't look very cheerful."],
-      ["you", "カサさんと喧嘩しました。", "Say you quarreled with Kasa.", ["喧嘩しました。"], ["カサさんと泳ぎました。", "カサさんを喧嘩しました。"]],
+      ["you", "カサさんと喧嘩しました。", "Say you quarreled with Kasa.", ["カサさんと喧嘩したんです。"], ["カサさんと泳ぎました。", "カサさんを喧嘩しました。"]],
       ["kitsune", "喧嘩の原因は何ですか。", "What was the cause of the quarrel?"],
-      ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["鳥の話です。"], ["小さい魚の話です。", "大きい鳥です。"]],
+      ["you", "大きい鳥の話です。", "Say it was the story of the big bird.", ["大きい鳥の話が原因です。"], ["小さい魚の話です。", "大きい鳥です。"]],
       ["kitsune", "その話が正しいかどうか、夕方までに調べてください。", "Please check by evening whether the story is right."],
       ["you", "はい、調べます。ありがとうございます。", "Say you'll check, and thank Kitsune.", ["ありがとうございます。調べます。"], ["いいえ、調べません。", "はい、いただきます。"]],
       ["kitsune", "では、また。", "Well then, see you."]

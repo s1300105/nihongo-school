@@ -14,7 +14,15 @@ import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { play, speak, speakAll } from "./sound";
+import { play, speak, speakAll, speechRefused } from "./sound";
+
+/** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
+ * as the question itself, set apart by a line. */
+function Meaning({ children }: { children: ReactNode }) {
+  return <span className="mt-3 block border-t-[1.5px] border-stone-200 pt-2.5 text-lg leading-snug font-bold text-stone-800 sm:text-xl flat:mt-1.5 flat:pt-1.5 flat:text-base">{children}</span>;
+}
+/** The English under a line that is read or heard (a story, an example, an answer). */
+const ENGLISH = "font-semibold text-stone-700";
 
 /** What is asked, on a card of paper: paper is to read, wood is to tap. The character stays in the bar below (one on
  * a screen, docs/世界観.md 5 節). */
@@ -193,7 +201,7 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
             <p className="jp text-lg">
               <Glossed text={p.exampleJa} />
             </p>
-            <p className="font-semibold text-stone-500">{p.exampleEn}</p>
+            <p className={ENGLISH}>{p.exampleEn}</p>
           </div>
         </div>
       ) : null}
@@ -221,7 +229,7 @@ export function StoryView({ x }: { x: Extract<Exercise, { kind: "story" }> }) {
                   <Volume2 className="size-4" aria-hidden />
                 </button>
               </span>
-              <span className="block text-sm font-semibold text-stone-500">{l.en}</span>
+              <span className={`block text-[15px] ${ENGLISH}`}>{l.en}</span>
             </div>
           </li>
         ))}
@@ -250,7 +258,7 @@ export function TipView({ x }: { x: Extract<Exercise, { kind: "tip" }> }) {
               <SpeakButton text={e.ja} />
               <span>
                 <Glossed text={e.ja} className="jp block text-lg" />
-                <span className="block text-sm font-semibold text-stone-500">{e.en}</span>
+                <span className={`block text-[15px] ${ENGLISH}`}>{e.en}</span>
               </span>
             </li>
           ))}
@@ -313,13 +321,13 @@ export function FillView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
             // eslint-disable-next-line @next/next/no-img-element -- small static picture
             <img src={x.picture} alt="" width={96} height={96} className="size-20 shrink-0 object-contain" />
           ) : null}
-          <span className="block">
+          <span className="block min-w-0 flex-1">
             <span className="jp text-2xl !leading-[1.9]">
               <Glossed text={x.before} />
               <span className={`mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed px-2 align-middle ${state}`}>{gap ? ruby(gap, x) : <span className="sr-only">(blank)</span>}{gap ? null : "\u00a0"}</span>
               <Glossed text={x.after} />
             </span>
-            <span className="mt-1 block font-semibold text-stone-500">{x.en}</span>
+            <Meaning>{x.en}</Meaning>
           </span>
         </span>
       </Asks>
@@ -396,7 +404,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
               // eslint-disable-next-line @next/next/no-img-element -- small static picture
               <img src={x.picture} alt="" width={96} height={96} className="size-20 shrink-0 object-contain" />
             ) : null}
-            <span className="block">
+            <span className="block min-w-0 flex-1">
               <span className="jp text-2xl !leading-[1.9]">
                 <Glossed text={x.before} />
                 <span className="mx-1 inline-flex min-w-14 items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 px-2 align-middle">
@@ -404,7 +412,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
                 </span>
                 <Glossed text={x.after ?? ""} />
               </span>
-              {!x.listen || checked ? <span className="mt-1 block font-semibold text-stone-500">{x.prompt}</span> : null}
+              {!x.listen || checked ? <Meaning>{x.prompt}</Meaning> : null}
             </span>
           </span>
         </Asks>
@@ -412,7 +420,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
           <SpeakButton text={x.say} slow />
-          {checked ? <p className="self-center font-semibold text-stone-500">{x.prompt}</p> : null}
+          {checked ? <p className={`self-center text-lg ${ENGLISH}`}>{x.prompt}</p> : null}
         </div>
       ) : (
         <Asks>
@@ -674,6 +682,7 @@ export function BuildView({
   const [drag, setDrag] = useState<Drag | null>(null);
   const answerBox = useRef<HTMLDivElement>(null);
   const placed = useRef(new Map<number, HTMLElement>());
+  const lifting = useRef(false); // a drag has begun (and its word was said)
   useEffect(() => {
     const words = chosen.map((i) => x.tiles[i]);
     onAnswer({ ready: chosen.length > 0, right: isRight(words), correct: x.answer, given: words });
@@ -724,12 +733,18 @@ export function BuildView({
       if (checked || e.button > 0) return;
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.setPointerCapture(e.pointerId);
+      lifting.current = false;
       setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: r.width, moved: false, at: null });
     },
     onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
       const moved = drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6;
       if (!moved) return;
+      // The word is said as the tile is lifted, from the words or from the line.
+      if (!lifting.current) {
+        lifting.current = true;
+        sayTile(tile);
+      }
       setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(e.clientX, e.clientY, tile) });
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -747,7 +762,7 @@ export function BuildView({
       }
       put(tile, at);
       play("tap");
-      if (from === "bank") sayTile(tile);
+      if (speechRefused()) sayTile(tile); // (a browser that would not speak before the finger was up)
     },
     onPointerCancel: () => setDrag(null),
     // Keyboard: Enter or Space taps.
@@ -773,7 +788,7 @@ export function BuildView({
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
           <SpeakButton text={x.say} slow />
-          {checked ? <p className="self-center font-semibold text-stone-500">{x.en}</p> : null}
+          {checked ? <p className={`self-center text-lg ${ENGLISH}`}>{x.en}</p> : null}
         </div>
       ) : (
         <Asks>
@@ -887,7 +902,7 @@ export function SpotView({ x, checked, onAnswer }: { x: Extract<Exercise, { kind
             ),
           )}
         </p>
-        <p className="mt-2 font-semibold text-stone-500">{x.en}</p>
+        <p><Meaning>{x.en}</Meaning></p>
       </div>
       {checked ? <HearIt text={x.say} /> : <p className="text-center text-sm font-semibold text-stone-400">One piece is wrong. Which one?</p>}
     </div>
@@ -1069,7 +1084,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
             <li key={i} className="text-sm">
               {alone ? null : <span className="font-extrabold text-stone-400">{l.name}: </span>}
               <Glossed text={l.ja} className="jp text-base" />
-              <span className="block text-stone-500">{l.en}</span>
+              <span className="block text-[15px] text-stone-700">{l.en}</span>
             </li>
           ))}
         </ul>
@@ -1103,7 +1118,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [heard, setHeard] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
@@ -1124,7 +1138,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     play(ok ? "right" : "wrong");
     setTimeout(
       () => {
-        setHeard(null);
         setTries(0);
         setProblem(null);
         if (at + 1 < x.items.length) setAt(at + 1);
@@ -1148,7 +1161,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     r.maxAlternatives = 5;
     r.onresult = (e) => {
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(alts[0] ?? "");
       setProblem(null);
       if (saidRight(alts, item.answers)) mark(true);
       else if (tries + 1 >= 2) mark(false);
@@ -1159,7 +1171,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     r.onend = () => setListening(false);
     rec.current = r;
     setListening(true);
-    setHeard(null);
     r.start();
   };
 
@@ -1188,7 +1199,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
         ) : null}
         <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{ruby(item.text)}</p>
-        <p className="font-semibold text-stone-500">{item.en}</p>
+        <p className={`text-lg ${ENGLISH}`}>{item.en}</p>
         <SpeakButton text={item.text} />
       </div>
       {can ? (
@@ -1207,12 +1218,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           <p className="text-sm font-bold text-stone-500">
             {state === true ? "Nice!" : state === false ? "Let's go on" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
-          {heard !== null ? (
-            <p className="jp rounded-2xl bg-stone-100 px-4 py-2 text-lg">
-              <span className="mr-2 text-sm font-bold text-stone-400">I heard:</span>
-              {heard || "…"}
-            </p>
-          ) : null}
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
           {!finished && state === null ? (
             <button type="button" onClick={() => mark(false)} className="text-xs font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">

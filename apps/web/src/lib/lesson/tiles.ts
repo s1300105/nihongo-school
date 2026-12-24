@@ -38,11 +38,18 @@ const toHira = (s: string) => s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCh
 export function toTileReadings(tokens: TileToken[]): string[] {
   const out: string[] = [];
   let prev: TileToken | undefined;
-  for (const t of tokens) {
+  for (const [i, t] of tokens.entries()) {
     if (t.pos === "記号" || !t.surface.trim()) continue;
     let r = KATA.test(t.surface) ? t.surface : toHira(t.reading && t.reading !== "*" ? t.reading : t.surface);
     // 日本 is taught as にほん (the dictionary often reads it にっぽん).
     if (t.surface.startsWith("日本")) r = r.replace(/^にっぽん/, "にほん");
+    // 何 is なに in 何語 (which language; なんご is "how many words") and なん before です: the dictionary swaps them.
+    if (t.surface.startsWith("何語")) r = r.replace(/^なん(?=ご)/, "なに");
+    else if (t.surface === "何") {
+      const next = tokens[i + 1]?.surface ?? "";
+      if (next.startsWith("語")) r = "なに";
+      else if (next.startsWith("です")) r = "なん";
+    }
     if ((glues(t, prev) || prev?.pos === "接頭詞") && out.length) out[out.length - 1] += r;
     else out.push(r);
     prev = t;

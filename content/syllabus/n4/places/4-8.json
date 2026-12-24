@@ -17,12 +17,12 @@
   },
   "sentences": [
     ["灯台の壁は白いです。", "The lighthouse walls are white."],
-    ["壁に地図があります。", "There's a map on the wall."],
+    ["壁に地図があります。", "There's a map on the wall.", ["地図が壁にあります。"]],
     ["壁は厚いですから、安全です。", "The walls are thick, so it's safe."],
     ["窓のガラスは厚いです。", "The window glass is thick."],
     ["ガラスのコップが割れました。", "A drinking glass broke."],
     ["ガラスの近くは危険です。", "It's dangerous near the glass."],
-    ["ガラスの窓から海が見えます。", "You can see the sea through the glass window."],
+    ["ガラスの窓から海が見えます。", "You can see the sea through the glass window.", ["海がガラスの窓から見えます。"]],
     ["カーテンを閉めました。", "I closed the curtains."],
     ["事務所のカーテンを閉めました。", "I closed the office curtains."],
     ["カーテンが揺れています。", "The curtains are swaying."],
@@ -33,8 +33,8 @@
     ["ひどい雨が降り出しました。", "A terrible rain started to fall."],
     ["昨日はひどい天気でした。", "Yesterday the weather was awful."],
     ["大事な点は三つです。", "There are three important points."],
-    ["海の上に小さい点が見えます。", "I can see a small dot on the sea."],
-    ["テストで八十点を取りました。", "I got eighty points on the test."],
+    ["海の上に小さい点が見えます。", "I can see a small dot on the sea.", ["小さい点が海の上に見えます。"]],
+    ["テストで八十点を取りました。", "I got 80 points on the test.", ["八十点をテストで取りました。"]],
     ["灯台の光が回ります。", "The lighthouse light goes around."],
     ["村を回りました。", "I went around the village."],
     ["かっぱさんは灯台の中を回りました。", "Kappa went around inside the lighthouse."],
@@ -44,9 +44,9 @@
     ["夜の間、電灯を付けておかなければなりません。", "We must keep the lamp on through the night."],
     ["カーテンを閉めなければなりません。", "We must close the curtains."],
     ["規則ですから、光を止めてはいけません。", "It's the rule, so we mustn't stop the light."],
-    ["出かける前に、ガスを止めなければなりません。", "I have to turn off the gas before I go out."],
+    ["出かける前に、ガスを止めなければなりません。", "I have to turn off the gas before I go out.", ["ガスを出かける前に止めなければなりません。"]],
     ["ひどい風ですから、外に出てはいけません。", "The wind is terrible, so we mustn't go out."],
-    ["壁に絵を飾りました。", "I put a picture on the wall."],
+    ["壁に絵を飾りました。", "I put a picture on the wall.", ["絵を壁に飾りました。"]],
     ["子どもたちが公園の中を回りました。", "The children went around the park."],
     ["話の終わりはおもしろかったです。", "The end of the story was interesting."],
     ["この点がわかりません。", "I don't understand this point."],
@@ -56,7 +56,7 @@
     ["都合が悪くても、来なければなりません。", "Even if it's inconvenient, you have to come."],
     ["カーテンを閉めて、祈りました。", "I closed the curtains and prayed."],
     ["規則は決して忘れません。", "I will never forget the rules."],
-    ["必ずカーテンを閉めなければなりません。", "You must close the curtains."]
+    ["必ずカーテンを閉めなければなりません。", "You must close the curtains.", ["カーテンを必ず閉めなければなりません。"]]
   ],
   "dialogue": [
     ["amabie", "ひどい風だね。台風が来たよ。", "What a terrible wind. The typhoon has come."],
@@ -91,7 +91,7 @@
     ]},
     {"title": "The light", "lines": [
       ["灯台の光は止めてはいけません。", "The lighthouse light must not be stopped."],
-      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the lighthouse's rule.", "Amabie said it is the rule: 規則."],
+      ["それは灯台の[終わり]です。", "規則", "規則な", "That is the rule at the lighthouse.", "Amabie said it is the rule: 規則."],
       ["光が回っていますから、船は安心です。", "The light is going around, so the boats are safe."]
     ]}
   ]

@@ -16,6 +16,7 @@ import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
 import { aimOfPractice, practiceOf } from "./order";
 import { pickWaiting } from "./mix";
+import { recallRun } from "./recall";
 
 export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
@@ -86,6 +87,9 @@ export const SPEAKER: Record<string, string> = {
 
 /** Sentences that bring back words and grammar of earlier places, in each lesson. */
 const BRING_BACK = 4;
+
+/** Words of this place among those said from their English (the rest are of places before). */
+const RECALL_OWN = 4;
 
 /** The most words of places already played, never met, that one lesson introduces. */
 const CATCH_UP = 4;
@@ -213,6 +217,11 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   };
   const out: Exercise[] = [];
   const tested: string[][] = [];
+  /** Whether this asks the meaning of the sentence on the word's card just shown, which gives it. */
+  const onCard = (x: Exercise): boolean => {
+    const card = out.at(-1);
+    return card?.kind === "intro" && x.kind === "choice" && x.label === "What does this mean?" && x.prompt === card.phrase.exampleJa;
+  };
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
   const add = (x: Exercise, codes: string[] = []): boolean => {
     // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
@@ -221,17 +230,17 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     // (nor the same question twice in a row: two ways of asking a word can both fall back to its meaning)
     const last = out.at(-1);
     if (x.kind === "choice" && last?.kind === "choice" && last.label === x.label && last.prompt === x.prompt) return false;
-    // (nor a gap in the sentence just read, to be copied from memory)
-    if (kit.copied(x)) return false;
+    // (nor a gap in the sentence just read, to be copied from memory; nor its meaning, when a card just gave it)
+    if (kit.copied(x) || onCard(x)) return false;
     out.push(x);
     kit.shown(x);
-    tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" ? [...new Set(codes)] : []);
+    tested.push(isGraded(x) && x.kind !== "match" && x.kind !== "memory" && x.kind !== "say" && x.kind !== "recall" ? [...new Set(codes)] : []);
     return true;
   };
-  /** Whether the last question showed this sentence's English (under a gap to fill). */
+  /** Whether the last question showed this sentence's English: under a gap to fill, or after a wrong answer by ear. */
   const justTold = (s: BuiltSentence): boolean => {
     const last = out.at(-1);
-    return last?.kind === "fill" && last.en === s.en;
+    return (last?.kind === "fill" && last.en === s.en) || (last?.kind === "listen" && last.say === s.ja);
   };
   /** The same, and the item it is about counts as met once more, if it is really shown. */
   const show = (x: Exercise, code: string, codes: string[] = [code]): boolean => {
@@ -353,7 +362,8 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   catchUp.forEach((w, i) => {
     knownNow.add(w.code);
     show(introOf(w, i), w.code, []);
-    show(pictureOf(w) ?? meaningOf(w), w.code);
+    const first = pictureOf(w) ?? meaningOf(w);
+    show(onCard(first) ? kit.meaningAlone(w) : first, w.code);
   });
 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
@@ -389,9 +399,21 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
     if (firstTime) show(introOf(w, i), w.code, []);
-    show(pictureOf(w) ?? meaningOf(w), w.code);
     // Many new words at once (a long list): words to know only are asked once, and fewer looks back.
     const many = fresh.length > 5;
+    // (the word before it, asked again; or one further back, when all there is for that one is the sentence just read)
+    let looked = false; // (once for each new word)
+    const askBefore = () => {
+      if (looked || i === 0 || full || (many && i % 2 === 0)) return;
+      looked = true;
+      for (const before of fresh.slice(0, i).reverse())
+        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
+    };
+    // (not the meaning of the card's own sentence right after the card, which gives it: the word before is asked in
+    // between, and with none, the word is asked without a sentence)
+    const first = pictureOf(w) ?? meaningOf(w);
+    if (onCard(first)) askBefore();
+    show(onCard(first) ? kit.meaningAlone(w) : first, w.code);
     if (!(many && w.tier === "know")) show(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)), w.code);
     const readable = pool
       .map((p) => p.s)
@@ -402,13 +424,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
           readsSentence(x, knownNow),
       )
       .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
-    // (the word before it, asked again; or one further back, when all there is for that one is the sentence just read)
-    const askBefore = () => {
-      if (i === 0 || full || (many && i % 2 === 0)) return;
-      for (const before of fresh.slice(0, i).reverse())
-        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
-    };
-    // (a gap shows its sentence's English: not that sentence next, whose meaning was just read. Another one; with no
+    // (not the sentence of the question just before, whose English that one shows: another one; with no
     // other, the word before it is asked in between; and when that cannot be, the sentence is left out here)
     let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x)) ?? readable[0]);
     const between = !!s && justTold(s);
@@ -422,7 +438,7 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
       if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s, knownNow)))
         meet(codesOf(s, knownNow));
     }
-    if (!between) askBefore();
+    askBefore();
   });
   kit.only(null);
 
@@ -483,6 +499,14 @@ export function buildPlaceLesson(input: PlaceLessonInput): { exercises: Exercise
     else if (turn === 5) add(fillOf(s, "word") ?? spotOf(s) ?? build(s, false), codesOf(s));
     else add(build(s, false), codesOf(s));
   });
+  // Words said from their English alone, from the place's second lesson on: its own that need meeting most, then one or
+  // two of the places before.
+  if (lesson > 1 && !full) {
+    const byNeed = (ws: BuiltWord[]) => ws.filter((w) => taught.has(w.code)).sort((a, b) => share(b.code) - share(a.code));
+    const mine = byNeed(here.words);
+    const run = recallRun([...mine.slice(0, RECALL_OWN), ...byNeed(reviewable.filter((w) => seqOf(w.code) < place.seq)), ...mine.slice(RECALL_OWN)], known);
+    if (run && add(run.x)) meet(run.codes);
+  }
   // Say four sentences aloud in a row: the new words' sentences, then the ones just practised.
   const toSay = [...new Set([...inContext, ...chosen])].slice(0, 4);
   if (toSay.length >= 2) add({ kind: "say", unit: "sentence", items: toSay.map((x) => ({ text: x.ja, en: x.en, answers: [x.ja, ...x.accepted] })) });

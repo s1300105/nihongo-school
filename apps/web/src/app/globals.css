@@ -47,6 +47,7 @@
 @keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 /* A pen stroke drawn from start to end (on a path with pathLength="1"). */
 @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
 @keyframes wiggle { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
 @keyframes scribble { from { transform: translate(-2px, 1px) rotate(-18deg); } to { transform: translate(2px, -1px) rotate(-8deg); } }
 

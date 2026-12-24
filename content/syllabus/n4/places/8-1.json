@@ -21,8 +21,8 @@
     ["ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
     ["獏さんは、人の夢を食べます。", "Baku eats people's dreams."],
     ["火事の夢を見ました。", "I had a dream about a fire."],
-    ["夢の中で、汽車に乗りました。", "In my dream, I rode a steam train."],
-    ["獏さんは、夜、眠れません。", "Baku can't sleep at night."],
+    ["夢の中で、汽車に乗りました。", "In my dream, I rode a steam train.", ["汽車に夢の中で乗りました。"]],
+    ["獏さんは、夜、眠れません。", "Baku can't sleep at night.", ["夜、獏さんは眠れません。"]],
     ["お嬢さんは、よく眠っていますね。", "Your daughter is sleeping soundly, isn't she?"],
     ["疲れていたので、すぐに眠りました。", "I was tired, so I fell asleep right away."],
     ["今朝は寝坊しました。", "I overslept this morning."],
@@ -45,7 +45,7 @@
     ["寝坊しないように、早く寝たらどうですか。", "Why don't you go to bed early so you don't oversleep?"],
     ["夢の話をしたらどうですか。", "Why don't you talk about your dreams?"],
     ["夜おそくまで起きているのは、おかしいです。", "Staying up so late isn't right."],
-    ["茶屋で、獏さんは夢の話をしました。", "At the teahouse, Baku talked about dreams."],
+    ["茶屋で、獏さんは夢の話をしました。", "At the teahouse, Baku talked about dreams.", ["獏さんは茶屋で夢の話をしました。"]],
     ["獏さんは、茶屋のいすで眠っていました。", "Baku was sleeping on a chair at the teahouse."],
     ["今夜は、いい夢を見たいです。", "I want to have a nice dream tonight."],
     ["寝ようとしましたが、眠れませんでした。", "I tried to sleep, but I couldn't."],
@@ -54,7 +54,7 @@
     ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."],
     ["文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
     ["発音が上手ですね。", "Your pronunciation is good."],
-    ["毎日、文法の復習をします。", "I review grammar every day."],
+    ["毎日、文法の復習をします。", "I review grammar every day.", ["文法の復習を毎日します。"]],
     ["この文法は簡単です。", "This grammar is easy."],
     ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
     ["発音を練習します。", "I practice pronunciation."],
@@ -94,7 +94,7 @@
     {"title": "A suggestion", "lines": [
       ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some tea?”", "Use the た-form + ら: 飲んだらどうですか."],
       ["でも、獏さんはまだ眠れませんでした。", "But Baku still couldn't sleep."],
-      ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell about our trip."]
+      ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell Baku about our trip."]
     ]}
   ]
 }

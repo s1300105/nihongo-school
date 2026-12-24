@@ -68,10 +68,10 @@
     ["Who is near the box when it falls?", "Kappa", "Warashi", "Kitsune"]
   ],
   "homework": [
-    ["時計[を]壊れました。", "が", "に", "The clock broke.", "壊れる happens by itself, so it takes が. With を, use 壊す: 時計を壊しました."],
+    ["時計[を]壊れました。", "が", "に", "The clock broke.", "壊れる says what happens to the thing, so the thing takes が. With を, use 壊す: 時計を壊しました."],
     ["かっぱさんが時計を[壊れました]。", "壊しました", "壊すました", "Kappa broke the clock.", "Someone did it (を), so use 壊す: 壊しました."],
     ["ごみはここに[捨ってください]。", "捨ててください", "捨てるください", "Please throw trash away here.", "捨てる is a る-verb: the て-form is 捨てて."],
-    ["お皿[を]割れました。", "が", "で", "The plate broke.", "割れる happens by itself, so it takes が."]
+    ["お皿[を]割れました。", "が", "で", "The plate broke.", "割れる says what happens to the thing, so the thing takes が."]
   ],
   "translate": [
     ["I tidied up the room.", "部屋を[捨てました]。", "片付けました", "片付けるました", "The teacher wrote “tidied up”, so it is 片付けました; 捨てました means threw away."],
@@ -82,7 +82,7 @@
   "essay": [
     {"title": "Tidying up", "lines": [
       ["今日、ワラシさんと古い物を片付けました。", "Today I tidied up old things with Warashi."],
-      ["古い時計[を]壊れました。", "が", "に", "The old clock broke.", "壊れる happens by itself, so it takes が."],
+      ["古い時計[を]壊れました。", "が", "に", "The old clock broke.", "壊れる says what happens to the thing, so the thing takes が."],
       ["割れたお皿もありました。", "There was a cracked plate too."],
       ["壊れた物は捨てました。", "We threw away the broken things."]
     ]},

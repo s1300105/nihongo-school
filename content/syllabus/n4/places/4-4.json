@@ -7,7 +7,7 @@
     "上がる": ["to go up; to rise", "海の水が上がりました。", "The sea water rose."],
     "下がる": ["to go down; to fall", "海の水が下がりました。", "The sea water went down."],
     "立てる": ["to stand (something) up", "門の前に木を立てました。", "I stood a post up in front of the gate."],
-    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "Children make up a large share of the village."]
+    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The share of children in the village is high."]
   },
   "grammar": {
     "G131": {
@@ -37,7 +37,7 @@
     ["門の前に木を立てました。", "I stood a post up in front of the gate.", ["木を門の前に立てました。"]],
     ["本を立てておきましょう。", "Let's stand the books up."],
     ["かさを立てておきます。", "I'll stand the umbrella up."],
-    ["村は子どもの割合が高いです。", "Children make up a large share of the village."],
+    ["村は子どもの割合が高いです。", "The share of children in the village is high."],
     ["大人の割合は少ないです。", "The share of grown-ups is small."],
     ["子どもの割合が上がりました。", "The share of children went up."],
     ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back."],
@@ -73,13 +73,13 @@
   "homework": [
     ["[急ぐば]、間に合います。", "急げば", "急ぎば", "If we hurry, we'll make it.", "For う-verbs, the last sound moves to the え-row + ば: 急げば."],
     ["風が[強いば]、船は出ません。", "強ければ", "強くば", "If the wind is strong, the boats won't go out.", "For い-adjectives, drop い and add ければ: 強ければ."],
-    ["熱[を]下がりました。", "が", "に", "My fever went down.", "下がる happens by itself, so it takes が. With を, use 下げる."],
+    ["熱[を]下がりました。", "が", "に", "My fever went down.", "下がる says what happens to the thing, so the thing takes が. With を, use 下げる."],
     ["石を海[を]投げました。", "に", "が", "I threw a stone into the sea.", "Where you throw something takes に."]
   ],
   "translate": [
     ["I threw a stone.", "石を[打ちました]。", "投げました", "投げるました", "The teacher wrote “threw”, so it is 投げました; 打ちました means hit."],
     ["The sea water went down.", "海の水が[上がりました]。", "下がりました", "下がるました", "The teacher wrote “went down”, so it is 下がりました; 上がりました means went up."],
-    ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる means go down by itself."],
+    ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる means go down (が)."],
     ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い; 心 is the heart, how someone feels."]
   ],
   "essay": [

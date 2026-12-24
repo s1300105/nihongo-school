@@ -49,7 +49,7 @@
     ["教会の前に花があります。", "There are flowers in front of the church.", ["花が教会の前にあります。"]],
     ["月を見て、祈りました。", "I looked at the moon and prayed."],
     ["心の中で祈りました。", "I prayed in my heart."],
-    ["壊れた時計はきっと直ります。", "I'm sure the broken clock can be fixed.", ["きっと壊れた時計は直ります。"]],
+    ["壊れた時計はきっと直ります。", "I'm sure the broken clock will be fixed.", ["きっと壊れた時計は直ります。"]],
     ["灯台と村の両方の安全を祈りました。", "I prayed for the safety of both the lighthouse and the village.", ["村と灯台の両方の安全を祈りました。"]],
     ["水またはお茶を必ず持ってください。", "Please be sure to bring water or tea.", ["必ず水またはお茶を持ってください。", "お茶または水を必ず持ってください。", "必ずお茶または水を持ってください。"]]
   ],

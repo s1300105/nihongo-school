@@ -49,7 +49,7 @@
     ["このごろ、毎日暑いです。", "It's hot every day these days."],
     ["このごろ、カサさんは忙しいです。", "Kasa is busy these days.", ["カサさんはこのごろ忙しいです。"]],
     ["このごろ、よく泳ぎます。", "I swim a lot these days."],
-    ["このごろ、雨が少ないです。", "It doesn't rain much these days.", ["雨がこのごろ少ないです。"]],
+    ["このごろ、雨が少ないです。", "There's little rain these days.", ["雨がこのごろ少ないです。"]],
     ["国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning.", ["国では、ラジオの放送を毎朝聞きます。", "毎朝、国ではラジオの放送を聞きます。"]],
     ["その話は放送で聞きました。", "I heard that on the radio."],
     ["放送は七時からです。", "The broadcast starts at 7:00."],
@@ -61,7 +61,7 @@
     ["明日は雨だそうです。", "I hear it'll rain tomorrow."],
     ["かっぱさんは泳ぐのが上手だそうです。", "They say Kappa is good at swimming."],
     ["アナウンサーがニュースを伝えました。", "The announcer reported the news."],
-    ["この店のケーキの味はすごいです。", "This shop's cake tastes amazing."],
+    ["この店のケーキの味はすごいです。", "The taste of this shop's cake is amazing."],
     ["アナウンサーは苦いコーヒーが好きです。", "The announcer likes bitter coffee."],
     ["茶屋のサンドイッチはすごくおいしいです。", "The teahouse sandwiches are really tasty."]
   ],

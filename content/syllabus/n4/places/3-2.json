@@ -33,7 +33,7 @@
     ["この家は古いと思います。", "I think this house is old."],
     ["明日は晴れると思います。", "I think it'll be sunny tomorrow."],
     ["あの人は先生だと思います。", "I think that person over there is a teacher."],
-    ["この町は、交通が便利だと思います。", "I think it's easy to get around this town."],
+    ["この町は、交通が便利だと思います。", "I think this town has convenient transportation."],
     ["一人は寂しいです。", "Being alone is lonely."],
     ["夜は寂しいですね。", "Nights are lonely."],
     ["ペットがいますから、寂しくないです。", "I have a pet, so I'm not lonely."],
@@ -67,7 +67,7 @@
     ["zashiki", "でも、家族はみんな町に引っ越しました。", "But the family all moved to town."],
     ["kappa", "じゃ、今は一人？寂しいね。", "So you're alone now? That's lonely."],
     ["zashiki", "はい。近所のお宅に移ろうと思っています。", "Yes. So I'm thinking of moving to a house in the neighborhood."],
-    ["you", "この家と別れるんですか。", "So you're leaving this house?"],
+    ["you", "この家と別れるんですか。", "Are you saying goodbye to this house?"],
     ["zashiki", "まだわかりません。今、考えています。", "I don't know yet. I'm thinking about it now."]
   ],
   "questions": [

@@ -45,7 +45,7 @@
     ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."],
     ["この白いボタンを押すと、電灯が付きます。", "If you press this white button, the lamp comes on."],
     ["春になると、花が咲きます。", "When spring comes, flowers bloom."],
-    ["この道具を使うと、早く直ります。", "With this tool, it'll be fixed quickly."],
+    ["この道具を使うと、早く直ります。", "If you use this tool, it'll be fixed quickly."],
     ["壊れた時計を直しました。", "I fixed the broken clock."],
     ["車が故障しました。", "The car broke down."],
     ["電車が動きました。", "The train started moving."],
@@ -61,7 +61,7 @@
     ["amabie", "うん、ここにあるよ。", "Yeah, they're here."],
     ["you", "かっぱさん、技術がありますね。", "Kappa, you're skilled."],
     ["kappa", "直ったよ！このボタンを押すと、ベルが鳴るよ。", "It's fixed! When you press this button, the bell rings."],
-    ["amabie", "本当だ。動いた！ありがとう。", "You're right. It works! Thank you."]
+    ["amabie", "本当だ。動いた！ありがとう。", "You're right. It works! Thanks."]
   ],
   "questions": [
     ["What is broken?", "The lighthouse bell", "The lamp", "The boat"],
@@ -70,7 +70,7 @@
   ],
   "homework": [
     ["窓を[開けたと]、海が見えます。", "開けると", "開けれと", "When you open the window, you can see the sea.", "Before と (always), use the plain dictionary form: 開けると."],
-    ["時計[を]直りました。", "が", "に", "The clock is fixed.", "直る happens by itself, so it takes が. With を, use 直す."],
+    ["時計[を]直りました。", "が", "に", "The clock is fixed.", "直る says what happens to the thing, so the thing takes が. With を, use 直す."],
     ["かっぱさんが時計を[直りました]。", "直しました", "直すました", "Kappa fixed the clock.", "Someone did it (を), so use 直す: 直しました."],
     ["この時計は[動くません]。", "動きません", "動かません", "This clock doesn't work.", "The ます form of 動く is 動きます; the negative is 動きません."]
   ],

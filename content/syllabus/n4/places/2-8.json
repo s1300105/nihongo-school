@@ -7,7 +7,7 @@
     "反対": ["against; opposite", "私は反対です。", "I'm against it."],
     "喧嘩": ["quarrel; fight", "友達と喧嘩しました。", "I quarreled with a friend."],
     "けれど": ["but; although", "暑いけれど、泳ぎません。", "It's hot, but I won't swim."],
-    "原因": ["cause", "喧嘩の原因は鳥の話です。", "The bird story is what caused the fight."],
+    "原因": ["cause", "喧嘩の原因は鳥の話です。", "The cause of the fight is the bird story."],
     "関係": ["connection; relation", "鏡と鳥は関係がありません。", "The mirror and the bird have nothing to do with each other."]
   },
   "grammar": {
@@ -35,7 +35,7 @@
     ["いい意見ですね。", "That's a good opinion."],
     ["私は反対です。", "I'm against it.", ["反対です。"]],
     ["かっぱさんは反対しました。", "Kappa was against it."],
-    ["反対の意見もあります。", "Some people are against it too."],
+    ["反対の意見もあります。", "There are opposing opinions too."],
     ["反対の方へ歩きました。", "I walked the opposite way."],
     ["友達と喧嘩しました。", "I quarreled with a friend."],
     ["喧嘩はよくないです。", "Fighting isn't good."],
@@ -45,7 +45,7 @@
     ["小さいけれど、おいしいです。", "It's small, but tasty."],
     ["鳥を探しましたけれど、見つかりませんでした。", "I looked for the bird, but I couldn't find it."],
     ["高いけれど、買います。", "It's expensive, but I'll buy it."],
-    ["喧嘩の原因は鳥の話です。", "The bird story is what caused the fight."],
+    ["喧嘩の原因は鳥の話です。", "The cause of the fight is the bird story."],
     ["原因がわかりません。", "I don't know the cause."],
     ["熱の原因は何ですか。", "What is the cause of the fever?"],
     ["河童の具合を調べました。", "I checked how Kappa was feeling."],

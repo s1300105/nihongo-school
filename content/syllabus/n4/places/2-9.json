@@ -26,7 +26,7 @@
     ["先生が説明します。", "The teacher will explain."],
     ["説明はわかりましたか。", "Did you understand the explanation?"],
     ["もう一度説明してください。", "Please explain once more."],
-    ["地図で道を説明しました。", "I used a map to explain the way.", ["道を地図で説明しました。"]],
+    ["地図で道を説明しました。", "I explained the way with a map.", ["道を地図で説明しました。"]],
     ["訳を話してください。", "Please tell me the reason."],
     ["訳はわかりません。", "I don't know the reason."],
     ["喧嘩には訳があります。", "There's a reason for the fight."],
@@ -49,7 +49,7 @@
     ["どうして笑ったか教えてください。", "Please tell me why you laughed."],
     ["みんなで笑って、すばらしい夕方でした。", "We all laughed; it was a wonderful evening."],
     ["みんなで笑って、気分がよくなりました。", "Everyone laughed and I felt better."],
-    ["確かに、それが理由です。", "Yes, that's certainly the reason."],
+    ["確かに、それが理由です。", "Indeed, that's the reason."],
     ["みんなの意見を説明しました。", "I explained everyone's opinions."],
     ["反対の理由を説明してください。", "Please explain the reason you're against it."]
   ],

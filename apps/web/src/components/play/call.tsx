@@ -17,7 +17,7 @@ import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
-import { play, preloadSounds, SOUNDS, speak, speakAll } from "./sound";
+import { play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll } from "./sound";
 import { recognizerClass, type Recognizer } from "./views";
 
 /**
@@ -93,6 +93,17 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
     const t = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(t);
   }, [phase]);
+
+  // Fetched ahead: the caller's first lines while the phone rings; then, at each of your turns, what your answers say
+  // and the caller's lines after it.
+  useEffect(() => {
+    const line = at >= 0 ? call.lines[at] : undefined;
+    const mine = line && isTurn(line) ? [line.ja, ...line.wrong] : [];
+    const rest = call.lines.slice(at + 1);
+    const end = rest.findIndex(isTurn);
+    const theirs = rest.slice(0, end < 0 ? undefined : end);
+    prepareTaps([...mine.map((text) => ({ text })), ...theirs.map((l) => ({ text: l.ja, voice }))]);
+  }, [at, call.lines, voice]);
 
   /** The caller says its lines from `from` on, up to your next turn (or the end of the call). */
   const run = useCallback(

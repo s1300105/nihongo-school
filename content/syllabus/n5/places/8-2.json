@@ -70,9 +70,9 @@
   "dialogue": [
     ["kitsune", "十二時ですね。ここでお弁当を食べましょう。", "It's 12:00. Let's eat our bento here."],
     ["you", "はい。いただきます。", "OK. Let's eat!"],
-    ["tanuki", "りんごもありますよ。半分に切りましょうか。", "There are apples too, you know. Shall I cut one in half?"],
+    ["tanuki", "りんごもありますよ。半分に切りましょうか。", "There are apples too. Shall I cut one in half?"],
     ["you", "ありがとうございます。たぬきさん、その大きい箱は何ですか。", "Thank you. Tanuki, what's that big box?"],
-    ["tanuki", "てんぐさんのお酒です。私は飲みませんよ。", "It's sake for Tengu. I don't drink it, you know."],
+    ["tanuki", "てんぐさんのお酒です。私は飲みませんよ。", "It's sake for Tengu. I don't drink it."],
     ["kitsune", "食べたあとで、少し休みます。それから、神社に行きますよ。", "After eating, we rest a little. Then we go to the shrine."]
   ],
   "questions": [

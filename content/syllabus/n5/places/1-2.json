@@ -28,7 +28,7 @@
     ["たぬきさんですか。", "Are you Tanuki?"],
     ["いいえ、きつねです。", "No, I'm Kitsune.", ["いいえ、私はきつねです。"]],
     ["名前はかっぱです。", "My name is Kappa."],
-    ["名前はきつねです。よろしくおねがいします。", "My name is Kitsune. Please treat me well."],
+    ["名前はきつねです。よろしくおねがいします。", "My name is Kitsune. I look forward to getting to know you."],
     ["はい、名前はたぬきです。", "Yes, my name is Tanuki."],
     ["いいえ、名前はてんぐです。", "No, my name is Tengu."],
     ["てんぐさんですか。", "Are you Tengu?"],
@@ -43,7 +43,7 @@
     ["you", "たぬきさんですか。", "(to the other one) Are you Tanuki?"],
     ["kitsune", "いいえ、きつねです。", "No, I'm Kitsune."],
     ["you", "そうですか。はじめまして。", "I see. Nice to meet you."],
-    ["kitsune", "はじめまして。よろしくおねがいします。", "Nice to meet you. Please treat me well."]
+    ["kitsune", "はじめまして。よろしくおねがいします。", "Nice to meet you. I look forward to getting to know you."]
   ],
   "questions": [
     ["Is the other person Tanuki?", "No, it's Kitsune", "Yes, it's Tanuki", "No, it's Kappa"],
@@ -66,7 +66,7 @@
         ["こんにちは、たぬきさん。", "Hello, Tanuki."],
         ["はじめまして。", "Nice to meet you."],
         ["名前はかっぱです。", "My name is Kappa."],
-        ["[きつね]さん、よろしくおねがいします。", "たぬき", "てんぐ", "Tanuki, please treat me well.", "The note is to Tanuki, and Kappa says hello to たぬきさん at the start, so it is たぬき here too."]
+        ["[きつね]さん、よろしくおねがいします。", "たぬき", "てんぐ", "Tanuki, I look forward to getting to know you.", "The note is to Tanuki, and Kappa says hello to たぬきさん at the start, so it is たぬき here too."]
       ]
     }
   ]

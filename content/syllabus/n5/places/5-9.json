@@ -61,7 +61,7 @@
     ["たぬきさんの店は小さいですが、有名です。", "Tanuki's stall is small, but it's famous."],
     ["夜は涼しいですが、昼は暑いです。", "It's cool at night, but hot in the daytime."],
     ["雨は嫌いですが、提灯さんも一緒に行きます。", "Chochin doesn't like rain, but Chochin is coming with us too."],
-    ["楽しいですよ。提灯さんも一緒に行きませんか。", "It'll be fun, you know. Won't you come with us too, Chochin?"],
+    ["楽しいですよ。提灯さんも一緒に行きませんか。", "It'll be fun. Won't you come with us too, Chochin?", ["楽しいです。提灯さんも一緒に行きませんか。"]],
     ["その本はつまらないですか。", "Is that book boring?"],
     ["この店はいいですね。でも、少し高いです。", "This is a nice shop, isn't it? But it's a little expensive."],
     ["天気が悪いですから、図書館で本を読みます。", "The weather is bad, so I'll read a book at the library.", ["天気が悪いですから、本を図書館で読みます。"]],

@@ -38,7 +38,7 @@
     ["大きい鳥が怖いです。", "I'm scared of the big bird."],
     ["暗い森は怖いです。", "Dark forests are scary."],
     ["怖い話を聞きました。", "I heard a scary story."],
-    ["怖くないですよ。", "It's not scary."],
+    ["怖くないですよ。", "It's not scary.", ["怖くないです。"]],
     ["友達とテニスをしました。", "I played tennis with a friend.", ["テニスを友達としました。"]],
     ["テニスが上手ですね。", "You're good at tennis."],
     ["海岸でテニスをします。", "We play tennis on the coast.", ["テニスを海岸でします。"]],

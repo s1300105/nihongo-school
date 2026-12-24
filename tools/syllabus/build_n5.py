@@ -95,6 +95,8 @@ FIX = {
 # dictionary marks. The meanings follow the place files (content/syllabus/n5/places/).
 MEANING = {
     # American spelling, and the meanings the lessons teach (docs/教材の書き方.md, 3 節)
+    "八百屋_やおや": "fruit and vegetable shop",
+    "よろしくおねがいします_よろしくおねがいします": "I look forward to getting to know you; thank you in advance",
     "色_いろ": "color",
     "飛行機_ひこうき": "airplane",
     "メートル_メートル": "meter",

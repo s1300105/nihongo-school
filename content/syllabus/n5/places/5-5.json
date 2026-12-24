@@ -46,12 +46,12 @@
     ["英語は難しくないです。", "English isn't difficult."],
     ["日本語はやさしいですか。", "Is Japanese easy?"],
     ["この本はやさしいです。", "This book is easy."],
-    ["この漢字はやさしいですよ。", "This kanji is easy, you know."],
+    ["この漢字はやさしいですよ。", "This kanji is easy.", ["この漢字はやさしいです。"]],
     ["この箱は重いです。", "This box is heavy."],
     ["とても重いです。", "It's very heavy."],
     ["重いですか。", "Is it heavy?"],
     ["この財布は軽いです。", "This wallet is light."],
-    ["このきつねはとても軽いですよ。", "This fox mask is very light, you know."],
+    ["このきつねはとても軽いですよ。", "This fox mask is very light.", ["このきつねはとても軽いです。"]],
     ["カメラは軽いですか。", "Is the camera light?"],
     ["花火はとてもきれいでした。", "The fireworks were very beautiful."],
     ["かっぱさんはとても元気です。", "Kappa is very energetic."],
@@ -78,10 +78,10 @@
     ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. Many of them are old."]
   ],
   "dialogue": [
-    ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks, you know."],
+    ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks."],
     ["kappa", "かっぱは私ですね！", "The kappa one is me!"],
     ["you", "このきつねはいくらですか。", "How much is this fox mask?"],
-    ["tanuki", "千円です。あまり高くないですよ。とても軽いです。", "It's 1,000 yen. It's not very expensive, you know. It's very light."],
+    ["tanuki", "千円です。あまり高くないですよ。とても軽いです。", "It's 1,000 yen. It's not very expensive. It's very light."],
     ["you", "このきつねをください。", "This fox mask, please."],
     ["tanuki", "ありがとうございます！", "Thank you!"]
   ],

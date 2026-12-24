@@ -32,7 +32,8 @@ function Asks({ children }: { children: ReactNode }) {
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
 // `given`: what was answered (the option picked, or the tiles in order), for a test scored on the server
-export type Answer = { ready: boolean; right: boolean; correct: string; given?: number | string[] };
+/** `hint`: what a screen reader hears after "Not quite" where the right answer is not one short text (`correct` empty). */
+export type Answer = { ready: boolean; right: boolean; correct: string; hint?: string; given?: number | string[] };
 
 function SpeakButton({ text, size = "md", slow = false, voice, spoken }: { text: string; size?: "md" | "lg"; slow?: boolean; voice?: Voice; spoken?: string }) {
   const big = size === "lg";

@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/auth";
 import { loadMetWords } from "./places";
-import { loadMemoryState } from "./review";
+import { loadMemoryState, reviewDue } from "./review";
 import { MAX_ROWS } from "./rows";
 import { forgetSyllabus } from "./syllabus";
 
+/** What each rank's gate says ("review": it waits for one after a failed test). */
+let gates: Record<string, string> = {};
 vi.mock("server-only", () => ({}));
-vi.mock("./gate", async (original) => ({ ...(await original<typeof import("./gate")>()), gateState: async () => "closed" }));
+vi.mock("./gate", async (original) => ({ ...(await original<typeof import("./gate")>()), gateState: async (_: unknown, rank: string) => gates[rank] ?? "closed" }));
 
 type Row = Record<string, unknown>;
 /** A stand-in for Supabase over tables in memory, answering at most MAX_ROWS rows at once as Supabase does. */
@@ -17,6 +19,7 @@ function session(tables: Record<string, Row[]>): Session {
     in: (col: string, vs: unknown[]) => query(rows.filter((r) => vs.includes(r[col]))),
     gt: (col: string, v: number) => query(rows.filter((r) => (r[col] as number) > v)),
     order: () => query(rows),
+    limit: () => query(rows),
     maybeSingle: async () => ({ data: rows[0] ?? null }),
     range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
     then: (done: (x: { data: Row[] }) => unknown) => done({ data: rows.slice(0, MAX_ROWS) }),
@@ -45,7 +48,10 @@ function student(ranks: Record<string, { n: number; late: boolean }>, instead: R
   });
 }
 
-beforeEach(forgetSyllabus);
+beforeEach(() => {
+  forgetSyllabus();
+  gates = {};
+});
 
 describe("the rank of a review and a speed round", () => {
   it("is N4 for a student with N5 behind them and N4 due (889 and 359 items)", async () => {
@@ -69,5 +75,18 @@ describe("the rank of a review and a speed round", () => {
 
   it("is N4 for a student who started there", async () => {
     expect((await loadMemoryState(student({ n4: { n: 20, late: false } })))?.rank).toBe("n4");
+  });
+});
+
+describe("what the practice page says is due", () => {
+  it("counts what a failed test at the gate missed, though its time has not come, as the review does", async () => {
+    for (const rank of ["n5", "n4"]) {
+      const missed = { gate_runs: [{ rank, passed: false, missed: codes(rank, 1) }] };
+      forgetSyllabus();
+      gates = {};
+      expect(await reviewDue(student({ [rank]: { n: 20, late: false } }, missed))).toMatchObject({ rank, due: 0 });
+      gates = { [rank]: "review" };
+      expect(await reviewDue(student({ [rank]: { n: 20, late: false } }, missed))).toMatchObject({ rank, due: 1 });
+    }
   });
 });

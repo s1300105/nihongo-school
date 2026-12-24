@@ -1,7 +1,7 @@
 {
   "words": {
     "今": ["now", "今、九時です。", "It's 9:00 now."],
-    "〜時": ["… o'clock", "三時ですよ。", "It's 3:00, you know."],
+    "〜時": ["… o'clock", "三時ですよ。", "It's 3:00."],
     "〜分": ["… minutes", "十時十分です。", "It's 10:10."],
     "半": ["half past (the hour)", "九時ですか。いいえ、九時半です。", "Is it 9:00? No, it's 9:30."],
     "午前": ["a.m., in the morning", "午前十一時です。", "It's 11:00 a.m."],
@@ -27,7 +27,7 @@
     ["十時十分ですか。", "Is it 10:10?"],
     ["いいえ、十時二十分です。", "No, it's 10:20."],
     ["四時四十分です。", "It's 4:40."],
-    ["九時五分ですよ。", "It's 9:05, you know."],
+    ["九時五分ですよ。", "It's 9:05.", ["九時五分です。"]],
     ["今、八時半です。", "It's 8:30 now."],
     ["十時ですか、十時半ですか。", "Is it 10:00 or 10:30?"],
     ["三時ちょうどですか。いいえ、三時半です。", "Is it exactly 3:00? No, it's 3:30."],
@@ -37,12 +37,12 @@
     ["午前の電車は九時と十一時です。", "The morning trains are at 9:00 and 11:00."],
     ["午後の電車は一時と三時と五時です。", "The afternoon trains are at 1:00, 3:00 and 5:00."],
     ["午前九時の電車は小さいです。", "The 9:00 a.m. train is small."],
-    ["午後三時の電車も小さいですよ。", "The 3:00 p.m. train is small too, you know."],
+    ["午後三時の電車も小さいですよ。", "The 3:00 p.m. train is small too.", ["午後三時の電車も小さいです。"]],
     ["午前十一時の電車も小さいですか。", "Is the 11:00 a.m. train small too?"],
     ["かっぱさんの時計は何時ですか。", "What time is it by Kappa's watch?"],
     ["今、午後四時です。", "It's 4:00 p.m. now."],
     ["午前ですか、午後ですか。", "Is it a.m. or p.m.?", ["午後ですか、午前ですか。"]],
-    ["時間ですよ。", "It's time, you know."],
+    ["時間ですよ。", "It's time.", ["時間です。"]],
     ["電車の時間は何時ですか。", "What time is the train?"],
     ["電車の時間です。行きますか。", "It's time for the train. Are you going?"],
     ["お茶の時間ですね。", "It's time for green tea, isn't it?"],
@@ -55,7 +55,7 @@
     ["今、ちょうど三時です。", "It's exactly 3:00 now."],
     ["電車は十一時ちょうどです。", "The train is at exactly 11:00."],
     ["ちょうど十二時ですね。", "It's exactly 12:00, isn't it?"],
-    ["たぬきさん、ちょうど五時ですよ。", "Tanuki, it's exactly 5:00, you know."],
+    ["たぬきさん、ちょうど五時ですよ。", "Tanuki, it's exactly 5:00.", ["たぬきさん、ちょうど五時です。"]],
     ["今、午前零時です。", "It's 12:00 a.m. now."],
     ["いいえ、午前零時半です。", "No, it's 12:30 a.m."],
     ["かっぱさんの時計は午前零時です。", "It's 12:00 a.m. by Kappa's watch."]
@@ -63,7 +63,7 @@
   "dialogue": [
     ["you", "かっぱさん、今、何時ですか。", "Kappa, what time is it now?"],
     ["kappa", "十時半です。", "It's 10:30."],
-    ["tanuki", "十時半じゃないです。今、十時四十分ですよ。", "It's not 10:30. It's 10:40 now, you know."],
+    ["tanuki", "十時半じゃないです。今、十時四十分ですよ。", "It's not 10:30. It's 10:40 now."],
     ["you", "電車の時間は何時ですか。", "What time is the train?"],
     ["tanuki", "十一時ちょうどです。", "It's at exactly 11:00."],
     ["kappa", "すみません。私の時計は安いです。", "Sorry. My watch is cheap."],
@@ -90,7 +90,7 @@
       ["電車は[午後]九時と十一時です。", "午前", "半", "The trains are at 9:00 and 11:00 a.m.", "The title says the trains start at 9 a.m., so it is 午前; 午後 is p.m."],
       ["午後は一時と三時と[六時]です。", "五時", "五分", "In the afternoon they are at 1:00, 3:00 and 5:00.", "The title says every two hours until 5 p.m., so the last train is at 五時, not 六時."],
       ["今、十時半です。", "It's 10:30 now."],
-      ["十一時の電車は小さいですよ。", "The 11:00 train is small, you know."]
+      ["十一時の電車は小さいですよ。", "The 11:00 train is small."]
     ]},
     {"title": "Exactly 1:00 p.m.: time for the train", "lines": [
       ["今、午後一時[半]です。", "ちょうど", "分", "It's exactly 1:00 p.m. now.", "The title says exactly 1:00, so it is 一時ちょうど; 一時半 is 1:30."],

@@ -6,6 +6,8 @@ const base = path.resolve("apps/web/src"),
   pub = path.resolve("apps/web/public");
 const out = process.argv[2],
   repeats = Number(process.argv[3] || 3);
+const previous = process.argv[4] && path.resolve(process.argv[4]);
+const drag = process.argv[5] === "--drag";
 const towns = [
   "n5-market",
   "n5-ferry",
@@ -24,7 +26,7 @@ function hook(source) {
     "let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;",
     `
  const check=window.check;
- let reach = check.before ? REACH_MAP : (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+ let reach = check.full ? REACH_MAP : (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
  check.radius=reach;`,
   );
   s = patch(
@@ -62,8 +64,18 @@ function hook(source) {
  check.last=t;
  if(check.end)check.frames++;
  check.tick++;
+ if(check.drag && open && !check.input && t-check.open>=50){
+  check.input=performance.now();
+  check.x=screen(road.getPointAt(u)).x;
+  for(const [type,x] of [['pointerdown',200],['pointermove',136],['pointerup',136]])
+   box.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:350,pointerType:'touch'}));
+  if(!pan.x)throw Error("Drag was not received");
+ }
  frame(now);
- if(check.fixed ? check.tick===46 : open && t-check.open>600 && (check.before || check.frames>=3)){
+ if(check.input && !check.response && drew && Math.abs(screen(road.getPointAt(u)).x-check.x)>=1){
+  check.response=performance.now()-check.input;
+ }
+ if(check.fixed ? check.tick===46 : open && t-check.open>600 && (check.full || check.frames>=3)){
   cancelAnimationFrame(raf);
   const gl=renderer.getContext();
   check.gpu=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
@@ -78,52 +90,55 @@ async function main() {
   if (!out || !Number.isInteger(repeats) || repeats < 1)
     throw Error("Expected output folder and number of pairs");
   fs.mkdirSync(out, { recursive: true });
-  const code = (
-    await require("esbuild").build({
-      nodePaths: require.resolve.paths("three"),
-      alias: { react: path.dirname(require.resolve("react/package.json")) },
-      stdin: {
-        loader: "tsx",
-        resolveDir: base,
-        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';createRoot(document.body).render(<JourneyMap region={location.search.slice(1).split(",")[0]} done={0} quality="high"/>)`,
-      },
-      jsx: "automatic",
-      bundle: true,
-      write: false,
-      define: { "process.env.NODE_ENV": '"production"' },
-      plugins: [
-        {
-          name: "entry",
-          setup(b) {
-            b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => ({
-              loader: "ts",
-              contents: hook(fs.readFileSync(a.path, "utf8")),
-            }));
-            b.onResolve(
-              { filter: /^@\/(lib\/|components\/kappa-show)/ },
-              (a) => ({
-                path:
-                  base +
-                  a.path.slice(1) +
-                  (a.path.endsWith("kappa-show") ? ".tsx" : ".ts"),
-              }),
-            );
-            b.onResolve(
-              {
-                filter:
-                  /^(next\/navigation|next\/link|@\/components\/.*|\.\/(overview|arrival|town-movie))$/,
-              },
-              (a) => ({ path: a.path, namespace: "ui" }),
-            );
-            b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
-              contents:
-                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as prepareSpeech,f as Furigana,f as speak,f as stopSpeaking,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
-            }));
-          },
+  const build = async (base) =>
+    (
+      await require("esbuild").build({
+        nodePaths: require.resolve.paths("three"),
+        alias: { react: path.dirname(require.resolve("react/package.json")) },
+        stdin: {
+          loader: "tsx",
+          resolveDir: base,
+          contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';createRoot(document.body).render(<JourneyMap region={location.search.slice(1).split(",")[0]} done={0} quality="high"/>)`,
         },
-      ],
-    })
-  ).outputFiles[0].text;
+        jsx: "automatic",
+        bundle: true,
+        write: false,
+        define: { "process.env.NODE_ENV": '"production"' },
+        plugins: [
+          {
+            name: "entry",
+            setup(b) {
+              b.onLoad({ filter: /journey\/scene\.ts$/ }, (a) => ({
+                loader: "ts",
+                contents: hook(fs.readFileSync(a.path, "utf8")),
+              }));
+              b.onResolve(
+                { filter: /^@\/(lib\/|components\/kappa-show)/ },
+                (a) => ({
+                  path:
+                    base +
+                    a.path.slice(1) +
+                    (a.path.endsWith("kappa-show") ? ".tsx" : ".ts"),
+                }),
+              );
+              b.onResolve(
+                {
+                  filter:
+                    /^(next\/navigation|next\/link|@\/components\/.*|\.\/(overview|arrival|town-movie))$/,
+                },
+                (a) => ({ path: a.path, namespace: "ui" }),
+              );
+              b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
+                contents:
+                  "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as prepareSpeech,f as Furigana,f as speak,f as stopSpeaking,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+              }));
+            },
+          },
+        ],
+      })
+    ).outputFiles[0].text;
+  const code = await build(base);
+  const baseline = previous ? await build(previous) : code;
   const browser = await chromium.launch({
     channel: "chrome",
     args: [
@@ -143,6 +158,7 @@ async function main() {
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
+    let bundle;
     await page.route("**/*", (r) => {
       const u = new URL(r.request().url());
       if (u.origin !== "http://localhost") return r.abort();
@@ -152,25 +168,30 @@ async function main() {
           body: `<!doctype html><style>${css}.touch-none{height:667px!important;border:0}</style><body><script src="/app.js"></script>`,
         });
       if (u.pathname === "/app.js")
-        return r.fulfill({ contentType: "text/javascript", body: code });
+        return r.fulfill({ contentType: "text/javascript", body: bundle });
       if (/^\/(world|animations)\//.test(u.pathname))
         return r.fulfill({ path: path.join(pub, u.pathname) });
       return r.fulfill({ status: 204 });
     });
-    await page.addInitScript(() => {
-      let seed = 128;
-      Math.random = () =>
-        (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-      const [, before, fixed] = location.search.slice(1).split(",");
-      window.check = {
-        before: before === "before",
-        fixed: fixed === "fixed",
-        frames: 0,
-        gaps: [],
-        post: [],
-        tick: 0,
-      };
-    });
+    await page.addInitScript(
+      ({ compareVersions, drag }) => {
+        let seed = 128;
+        Math.random = () =>
+          (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+        const [, before, fixed] = location.search.slice(1).split(",");
+        window.check = {
+          drag: drag && fixed !== "fixed",
+          full: !compareVersions && before === "before",
+          before: before === "before",
+          fixed: fixed === "fixed",
+          frames: 0,
+          gaps: [],
+          post: [],
+          tick: 0,
+        };
+      },
+      { compareVersions: Boolean(previous), drag },
+    );
     const file = path.join(out, "results.jsonl");
     fs.writeFileSync(file, "");
     for (let i = -1; i <= repeats; i++) {
@@ -181,6 +202,7 @@ async function main() {
           ? ["before", "after"]
           : ["after", "before"]) {
           const fixed = i === repeats;
+          bundle = phase === "before" ? baseline : code;
           await page.goto(
             "http://localhost/?" +
               town +
@@ -198,14 +220,14 @@ async function main() {
           if (
             row.before !== (phase === "before") ||
             row.fixed !== fixed ||
+            (row.drag &&
+              (!row.response || !row.input || row.start < row.input)) ||
             errors.length ||
             !row.gpu.includes("3090") ||
             !row.open ||
             row.quality !== "high" ||
-            (row.before
-              ? row.initial !== row.tiles
-              : row.initial >= row.tiles) ||
-            (!row.before && (!row.end || row.frames < 3))
+            (row.full ? row.initial !== row.tiles : row.initial >= row.tiles) ||
+            (!row.full && (!row.end || row.frames < 3))
           )
             throw Error(JSON.stringify({ row, errors }));
           if (fixed)
@@ -227,7 +249,13 @@ async function main() {
             Math.max(0, ...row.gaps),
           );
         }
-        if (pair[0].tiles !== pair[1].tiles) throw Error("Incomplete " + town);
+        if (
+          pair[0].tiles !== pair[1].tiles ||
+          (previous &&
+            (pair[0].initial !== pair[1].initial ||
+              pair[0].radius !== pair[1].radius))
+        )
+          throw Error("Incomplete " + town);
         if (i >= 0)
           fs.appendFileSync(file, pair.map(JSON.stringify).join("\n") + "\n");
       }

@@ -62,7 +62,9 @@
     ["客が旅館に入るところでした。", "The guests were just about to go into the inn.", ["旅館に客が入るところでした。"]],
     ["旅館の人は客の世話をしながら番組を見ます。", "The inn staff watch a program while looking after the guests."],
     ["客の世話をする人を訪ねました。", "I visited the person who looks after the guests."],
-    ["お見舞いに来た客の席はここです。", "The seat for the guest who came to visit a patient is here."]
+    ["お見舞いに来た客の席はここです。", "The seat for the guest who came to visit a patient is here."],
+    ["電話で予約することができます。", "You can make a reservation by phone."],
+    ["予約の紙に名前を書いていただけませんか。", "Could you please write your name on the reservation sheet?", ["名前を予約の紙に書いていただけませんか。"]]
   ],
   "dialogue": [
     ["nekomata", "いらっしゃいませ。ようこそ。", "Welcome. Come on in."],

@@ -75,7 +75,8 @@
     ["この国は工業が盛んです。", "Manufacturing is big in this country."],
     ["子どもは十歳以下です。", "The children are 10 or under."],
     ["三人以下で来てください。", "Please come in groups of three or fewer."],
-    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."],
+    ["湖まで歩いて行く必要があります。", "You need to walk to the lake."]
   ],
   "dialogue": [
     ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. This is what's written on the stone: “Two kilometers to the lake.”"],

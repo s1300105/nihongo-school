@@ -58,7 +58,11 @@
     ["この文法は簡単です。", "This grammar is easy."],
     ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
     ["発音を練習します。", "I practice pronunciation."],
-    ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."]
+    ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."],
+    ["獏さんに、もっと眠るように言いました。", "I told Baku to sleep more.", ["もっと眠るように獏さんに言いました。"]],
+    ["疲れているのに、眠れません。", "Even though I'm tired, I can't sleep."],
+    ["昨日は十時間も眠りました。", "Yesterday I slept a whole 10 hours."],
+    ["電気をつけたまま、眠りました。", "I slept with the light on."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],

@@ -54,7 +54,9 @@
     ["紙の表に書いてあるねだんを払いました。", "I paid the price written on the front of the paper."],
     ["売り場は店の裏です。", "The sales section is behind the shop."],
     ["小学校の子どもにおつりを渡しました。", "I gave the change to an elementary school kid.", ["おつりを小学校の子どもに渡しました。"]],
-    ["先輩がおつりをくれました。", "An older student gave me the change."]
+    ["先輩がおつりをくれました。", "An older student gave me the change."],
+    ["レジでお金を払わなければなりません。", "You have to pay the money at the register.", ["お金をレジで払わなければなりません。"]],
+    ["払うお金が足りるかどうか、わかりません。", "I don't know whether there's enough money to pay."]
   ],
   "dialogue": [
     ["clerk", "いらっしゃいませ。みかんの売り場はこちらです。", "Welcome. The mandarin orange section is this way."],

@@ -58,7 +58,8 @@
     ["紙に名前が書いてあります。", "A name is written on the paper.", ["名前が紙に書いてあります。"]],
     ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],
     ["夏は冷房をつけます。", "In summer I turn on the air conditioning."],
-    ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]]
+    ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]],
+    ["新しい棚がほしい。", "I want a new shelf."]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],

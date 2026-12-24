@@ -72,7 +72,9 @@
     ["店の裏を通ります。", "I'll go past the back of the shop."],
     ["紙の表の隅に名前を書いてください。", "Please write your name in the corner of the front of the paper.", ["名前を紙の表の隅に書いてください。"]],
     ["この場所の周りは静かです。", "It's quiet around this place."],
-    ["昼間はこの場所に人が多いです。", "There are a lot of people in this place in the daytime.", ["昼間は人がこの場所に多いです。"]]
+    ["昼間はこの場所に人が多いです。", "There are a lot of people in this place in the daytime.", ["昼間は人がこの場所に多いです。"]],
+    ["村の人に島を案内してもらいました。", "I had a villager show me around the island.", ["島を村の人に案内してもらいました。"]],
+    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],

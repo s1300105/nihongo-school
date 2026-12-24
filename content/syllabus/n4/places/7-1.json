@@ -55,7 +55,8 @@
     ["友達を見物に招待しました。", "I invited my friend to go sightseeing.", ["見物に友達を招待しました。"]],
     ["友達が治ったら、花見に行きます。", "When my friend gets better, we'll go cherry-blossom viewing."],
     ["展覧会を見物しました。", "I went to see the exhibition."],
-    ["美術館の近くの友達を訪ねました。", "I visited a friend near the art museum."]
+    ["美術館の近くの友達を訪ねました。", "I visited a friend near the art museum."],
+    ["友達は明日、退院することになりました。", "It's been decided that my friend will leave the hospital tomorrow.", ["明日、友達は退院することになりました。"]]
   ],
   "dialogue": [
     ["villager", "こんばんは。どこまで行くんですか。", "Good evening. How far are you going?"],

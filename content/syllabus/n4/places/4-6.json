@@ -51,7 +51,8 @@
     ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
     ["お茶または水はいかがですか。", "Would you like green tea or water?", ["水またはお茶はいかがですか。"]],
     ["計画を立てるなら、今です。", "If you're going to make a plan, now is the time."],
-    ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."]
+    ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."],
+    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],

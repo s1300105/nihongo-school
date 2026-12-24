@@ -44,7 +44,10 @@
     ["それに、特に楽しかったです。", "Besides, it was especially fun."],
     ["まず、例えば港の話をします。", "First, I'll talk about the harbor, for example."],
     ["やっぱり、すっとしました。", "I feel refreshed after all."],
-    ["なるほど。だから眠かったんですね。", "I see. So that's why you were sleepy."]
+    ["なるほど。だから眠かったんですね。", "I see. So that's why you were sleepy."],
+    ["夏なのに、涼しいです。それに、静かです。", "Even though it's summer, it's cool. What's more, it's quiet."],
+    ["あ、古い町が見えてきました。", "Oh, the old town has come into view."],
+    ["まず、遅くなってすみません。", "First, I'm sorry I'm late."]
   ],
   "dialogue": [
     ["kappa", "あ、獏さんが起きたよ！", "Oh, Baku's awake!"],

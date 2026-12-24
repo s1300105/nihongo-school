@@ -50,7 +50,11 @@
     ["茶屋で、お茶を買ってきます。", "I'll go buy some green tea at the teahouse and come back.", ["お茶を茶屋で買ってきます。"]],
     ["特に昼休みが好きです。", "I especially like lunch break.", ["昼休みが特に好きです。"]],
     ["特に世界の話が好きです。", "I especially like stories about the world.", ["世界の話が特に好きです。"]],
-    ["例えば、最も楽しかった町は港です。", "For example, the town I enjoyed most was the harbor town."]
+    ["例えば、最も楽しかった町は港です。", "For example, the town I enjoyed most was the harbor town."],
+    ["やっぱり、古い町はあの山の向こうにあるはずです。", "The old town should be on the other side of that mountain over there after all.", ["古い町は、やっぱりあの山の向こうにあるはずです。"]],
+    ["時々、うちに帰りたくなることがあります。", "Sometimes I feel like going home."],
+    ["うちに帰ろうとしましたが、道がわかりませんでした。", "I tried to go home, but I didn't know the way."],
+    ["早くうちに帰れるといいですね。", "I hope you can go home soon.", ["早くうちに帰れるといいです。", "うちに早く帰れるといいですね。", "うちに早く帰れるといいです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],

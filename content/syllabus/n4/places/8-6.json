@@ -55,7 +55,9 @@
     ["先生は、昼休みにお茶を召し上がります。", "My teacher has green tea during the lunch break.", ["先生は、お茶を昼休みに召し上がります。"]],
     ["郊外のプールを利用できるのを、ご存じですか。", "Did you know you can use the pool in the suburbs?"],
     ["パートの昼休みは三十分です。", "The part-timers' lunch break is 30 minutes."],
-    ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]]
+    ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]],
+    ["弟は昼休みに寝てばかりいます。", "My younger brother does nothing but sleep on his lunch break.", ["昼休みに弟は寝てばかりいます。"]],
+    ["毎日、学校に通いなさい。", "Go to school every day.", ["学校に毎日通いなさい。"]]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],

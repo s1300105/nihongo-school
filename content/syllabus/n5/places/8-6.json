@@ -57,7 +57,8 @@
     ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
     ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
     ["こんな強い風は初めてです。", "I've never felt such a strong wind before."],
-    ["喫茶店に十分ぐらいいました。", "I was in the coffee shop for about 10 minutes."]
+    ["喫茶店に十分ぐらいいました。", "I was in the coffee shop for about 10 minutes."],
+    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has gotten stronger too."],

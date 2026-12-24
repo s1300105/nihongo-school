@@ -59,7 +59,8 @@
     ["かっぱさんと港で別れました。", "I said goodbye to Kappa at the harbor.", ["港でかっぱさんと別れました。"]],
     ["下宿の部屋は小さいです。", "The room I rent is small."],
     ["家族を思い出して、寂しいです。", "Thinking of my family makes me lonely."],
-    ["近所の坂は滑ります。", "The slope in the neighborhood is slippery."]
+    ["近所の坂は滑ります。", "The slope in the neighborhood is slippery."],
+    ["来年、田舎に引っ越すつもりです。", "I plan to move to the country next year.", ["田舎に来年引っ越すつもりです。"]]
   ],
   "dialogue": [
     ["zashiki", "こんにちは。私はこの家のワラシです。", "Hello. I'm Warashi. I live in this house."],

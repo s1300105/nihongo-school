@@ -50,7 +50,8 @@
     ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],
     ["公園でごみを拾いました。", "I picked up trash in the park.", ["ごみを公園で拾いました。"]],
     ["紙を片付けた訳を話しました。", "I explained why I tidied away the papers."],
-    ["ぬれたごみを捨てました。", "I threw away the wet trash."]
+    ["ぬれたごみを捨てました。", "I threw away the wet trash."],
+    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],

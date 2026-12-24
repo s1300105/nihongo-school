@@ -48,7 +48,7 @@
     ["いってきます。三時に帰ります。", "I'm heading out. I'll be back at 3:00."],
     ["はい、いってらっしゃい。", "OK, take care."],
     ["いってらっしゃい、かっぱさん。", "Take care, Kappa."],
-    ["かっぱさん、いってらっしゃい。駅は向こうですよ。", "Take care, Kappa. The station is that way, you know."],
+    ["かっぱさん、いってらっしゃい。駅は向こうですよ。", "Take care, Kappa. The station is that way.", ["かっぱさん、いってらっしゃい。駅は向こうです。"]],
     ["はい、洗濯は終わりました。", "Yes, the washing is done."],
     ["洗濯は八時からです。", "The washing starts at 8:00."],
     ["私は掃除が嫌いです。", "I don't like cleaning.", ["掃除が嫌いです。"]],
@@ -62,7 +62,7 @@
   "dialogue": [
     ["kitsune", "おはようございます。今朝は何時に起きましたか。", "Good morning. What time did you get up this morning?"],
     ["you", "六時半に起きました。きつねさんは？", "I got up at 6:30. How about you, Kitsune?"],
-    ["kitsune", "私は毎朝五時に起きます。朝ご飯は七時ですよ。", "I get up at 5:00 every morning. Breakfast is at 7:00, you know."],
+    ["kitsune", "私は毎朝五時に起きます。朝ご飯は七時ですよ。", "I get up at 5:00 every morning. Breakfast is at 7:00."],
     ["you", "お皿は私が洗います。", "I'll wash the plates."],
     ["kitsune", "ありがとうございます。私は店でパンを買います。いってきます。", "Thank you. I'll buy bread at the shop. I'm heading out."],
     ["you", "いってらっしゃい。", "Take care."]

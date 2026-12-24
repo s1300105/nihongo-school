@@ -1,6 +1,6 @@
 {
   "words": {
-    "海": ["sea", "あれは海ですよ。", "That over there is the sea, you know."],
+    "海": ["sea", "あれは海ですよ。", "That over there is the sea."],
     "欲しい": ["want (a thing)", "お茶が欲しいです。", "I want some green tea."],
     "新しい": ["new", "新しいお茶はおいしいです。", "New green tea is delicious."],
     "写真": ["photo", "これは海の写真です。", "This is a photo of the sea."],
@@ -71,7 +71,7 @@
   ],
   "dialogue": [
     ["kappa", "きつねさん、あれは何ですか。", "Kitsune, what's that over there?"],
-    ["kitsune", "あれは海ですよ。電車で一時間かかります。", "That over there is the sea, you know. It's an hour by train."],
+    ["kitsune", "あれは海ですよ。電車で一時間かかります。", "That over there is the sea. It's an hour by train."],
     ["kappa", "海に行きたいです！", "I want to go to the sea!"],
     ["you", "私も行きたいです。ここで写真を撮りましょうか。", "I want to go too. Shall I take a photo here?"],
     ["kappa", "はい！ 私は新しいカメラが欲しいです。", "Yes! I want a new camera."],
@@ -115,7 +115,7 @@
     "lines": [
       ["kitsune", "もしもし、きつねです。夕方、一緒に散歩に行きませんか。", "Hello, it's Kitsune. Would you like to go for a walk together this evening?"],
       ["you", "はい、行きましょう。", "Say yes, let's go.", ["はい、一緒に行きましょう。", "ええ、行きましょう。"], ["いいえ、行きません。", "はい、行きました。"]],
-      ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea, you know."],
+      ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea."],
       ["you", "お茶を持ちましょうか。", "Offer to carry the green tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
       ["kitsune", "ありがとうございます。カメラはありますか。", "Thank you. Do you have your camera?"],
       ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、海の写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],

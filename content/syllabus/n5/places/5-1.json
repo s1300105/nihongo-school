@@ -10,7 +10,7 @@
     "暑い": ["hot (weather)", "昼は暑いですね。", "It's hot in the daytime, isn't it?"],
     "寒い": ["cold (weather)", "寒いですか。", "Are you cold?"],
     "曇る": ["to cloud over, to get cloudy", "明日はくもりますか。", "Will it cloud over tomorrow?"],
-    "晴れる": ["to clear up, to be sunny", "明日ははれますよ。", "It'll be sunny tomorrow, you know."],
+    "晴れる": ["to clear up, to be sunny", "明日ははれますよ。", "It'll be sunny tomorrow."],
     "吹く": ["to blow (wind)", "昨日は風が吹きました。", "It was windy yesterday."],
     "涼しい": ["cool (pleasantly, not cold)", "夜は涼しいですね。", "It's cool at night, isn't it?"]
   },
@@ -34,7 +34,7 @@
     ["昨日は雨でした。", "Yesterday was rainy."],
     ["提灯さんは雨が嫌いです。", "Chochin doesn't like rain."],
     ["雨は好きですか。", "Do you like rain?"],
-    ["今日、雨はふりませんよ。", "It won't rain today, you know.", ["雨は今日ふりませんよ。"]],
+    ["今日、雨はふりませんよ。", "It won't rain today.", ["雨は今日ふりませんよ。", "今日、雨はふりません。", "雨は今日ふりません。"]],
     ["雪は好きですか。", "Do you like snow?"],
     ["私の国では雪がふりません。", "It doesn't snow in my country."],
     ["村に雪はふりますか。", "Does it snow in the village?", ["雪は村にふりますか。"]],
@@ -49,7 +49,7 @@
     ["明日、雨はふりません。", "It won't rain tomorrow.", ["雨は明日ふりません。"]],
     ["昼は暑いですね。", "It's hot in the daytime, isn't it?"],
     ["暑いですね。水を飲みましょう。", "It's hot, isn't it? Let's drink some water."],
-    ["夜は暑くないですよ。", "It isn't hot at night, you know."],
+    ["夜は暑くないですよ。", "It isn't hot at night.", ["夜は暑くないです。"]],
     ["寒いですか。", "Are you cold?"],
     ["いいえ、寒くないです。", "No, I'm not cold."],
     ["私の国は寒いです。", "My country is cold."],
@@ -57,10 +57,10 @@
     ["村の朝は涼しいです。", "Mornings in the village are cool."],
     ["明日はくもりますか。", "Will it cloud over tomorrow?"],
     ["いいえ、くもりません。", "No, it won't cloud over."],
-    ["明日ははれますよ。", "It'll be sunny tomorrow, you know."],
+    ["明日ははれますよ。", "It'll be sunny tomorrow.", ["明日ははれます。"]],
     ["昨日の夜ははれました。", "It cleared up last night."],
     ["このカレーは辛くないです。", "This curry isn't spicy."],
-    ["その店は高くないですよ。", "That shop isn't expensive, you know."],
+    ["その店は高くないですよ。", "That shop isn't expensive.", ["その店は高くないです。"]],
     ["駅は遠くないです。", "The station isn't far."],
     ["このお菓子は甘くないです。", "These sweets aren't sweet."],
     ["昼は晴れでした。", "It was sunny during the day."],
@@ -69,7 +69,7 @@
     ["村の朝は寒いですか。", "Is it cold in the village in the morning?"],
     ["午後はくもりますか。", "Will it cloud over in the afternoon?"],
     ["午後からはれますか。", "Will it clear up in the afternoon?"],
-    ["海の近くは涼しいですよ。", "It's cool by the sea, you know."],
+    ["海の近くは涼しいですよ。", "It's cool by the sea.", ["海の近くは涼しいです。"]],
     ["涼しいですね。お茶はいかがですか。", "It's cool, isn't it? How about some tea?"]
   ],
   "dialogue": [
@@ -78,7 +78,7 @@
     ["chochin", "はい。昨日は雨でした。風も吹きました。", "Yes. Yesterday it rained. The wind blew too."],
     ["you", "提灯さんは雨が好きですか。", "Do you like rain, Chochin?"],
     ["chochin", "いいえ、雨も風も嫌いです！明日の天気はどうですか。", "No, I don't like rain or wind! What will the weather be like tomorrow?"],
-    ["you", "明日も晴れですよ。雨はふりません。", "It'll be clear tomorrow too, you know. It won't rain."]
+    ["you", "明日も晴れですよ。雨はふりません。", "It'll be clear tomorrow too. It won't rain."]
   ],
   "questions": [
     ["What was the weather like yesterday?", "It rained, and the wind blew", "It was clear and cool", "It snowed"],

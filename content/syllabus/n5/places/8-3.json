@@ -61,12 +61,12 @@
     ["おととし、初めて飛行機に乗りました。", "I went on a plane for the first time the year before last.", ["おととし、飛行機に初めて乗りました。", "飛行機におととし初めて乗りました。"]]
   ],
   "dialogue": [
-    ["kitsune", "この神社は古いですよ。", "This shrine is old, you know."],
+    ["kitsune", "この神社は古いですよ。", "This shrine is old."],
     ["you", "きつねさんは、この神社に来たことがありますか。", "Kitsune, have you ever been to this shrine?"],
     ["kitsune", "はい、去年、一回来ました。", "Yes, I came once, last year."],
     ["kappa", "私は初めてです。こんな大きい木を見たことがありません。", "It's my first time. I've never seen a tree this big."],
     ["you", "私もです。かっぱさんは、てんぐさんに会ったことがありますか。", "Me neither. Kappa, have you ever met Tengu?"],
-    ["kappa", "はい。てんぐさんは時々私の村に来ますよ。", "Yes. Tengu sometimes comes to my village, you know."]
+    ["kappa", "はい。てんぐさんは時々私の村に来ますよ。", "Yes. Tengu sometimes comes to my village."]
   ],
   "questions": [
     ["When did Kitsune come to this shrine before?", "Last year", "Yesterday", "Never"],
@@ -110,7 +110,7 @@
       ["you", "神社にいます。", "Say you're at the shrine.", ["今、神社にいます。"], ["神社に行きます。", "お寺にいます。"]],
       ["tengu", "そうですか。山に登ったことがありますか。", "I see. Have you ever climbed a mountain?"],
       ["you", "いいえ、初めてです。", "Say no, it's your first time.", ["いいえ、登ったことがありません。", "初めてです。"], ["はい、二回登りました。", "いいえ、去年です。"]],
-      ["tengu", "私は毎日登りますよ。お弁当を食べましたか。", "I climb it every day, you know. Did you eat your bento?"],
+      ["tengu", "私は毎日登りますよ。お弁当を食べましたか。", "I climb it every day. Did you eat your bento?"],
       ["you", "はい、食べました。おいしかったです。", "Say yes, and it was delicious.", ["はい。おいしかったです。"], ["いいえ、食べませんでした。", "はい、切りました。"]],
       ["tengu", "四時ごろ、私の家で会いましょう。", "Let's meet at my house around 4:00."],
       ["you", "はい、四時ごろ行きます。", "Say OK, you'll be there around 4:00.", ["はい、四時ごろです。"], ["はい、四時に寝ます。", "はい、九時ごろ行きます。"]],

@@ -47,7 +47,7 @@
     ["銀行は三時までです。", "The bank is open until 3:00."],
     ["銀行の隣に喫茶店があります。", "There's a coffee shop next to the bank.", ["喫茶店が銀行の隣にあります。"]],
     ["学校の食堂でカレーを食べました。", "I had curry in the school cafeteria.", ["カレーを学校の食堂で食べました。"]],
-    ["駅の食堂は安いですよ。", "The station cafeteria is cheap, you know."],
+    ["駅の食堂は安いですよ。", "The station cafeteria is cheap.", ["駅の食堂は安いです。"]],
     ["食堂で昼ご飯を食べましょう。", "Let's have lunch at the cafeteria.", ["昼ご飯を食堂で食べましょう。"]],
     ["祭りの町で、花火を見たり、歌を歌ったりしました。", "In the festival town we watched fireworks, sang songs and so on."],
     ["町で、洋服を買ったり、レストランで食べたりしました。", "In town, I did things like buying clothes and eating at a restaurant."],
@@ -71,7 +71,7 @@
     ["tanuki", "いいですね。日曜日は何をしますか。", "Nice. What do you do on Sundays?"],
     ["you", "喫茶店でコーヒーを飲んだり、本を読んだりします。", "I drink coffee at a coffee shop, read books and so on."],
     ["kappa", "私は池で泳いだり、魚と遊んだりします。", "I swim in the pond, play with the fish and so on."],
-    ["tanuki", "私は日曜日も店にいますよ。", "I'm at my shop on Sundays too, you know."]
+    ["tanuki", "私は日曜日も店にいますよ。", "I'm at my shop on Sundays too."]
   ],
   "questions": [
     ["What is there in the towns of the student's country?", "Department stores, banks and restaurants", "Temples and shrines", "Ponds and rivers"],

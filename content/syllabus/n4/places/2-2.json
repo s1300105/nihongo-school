@@ -66,7 +66,7 @@
     ["karakasa", "はい、甘くて、おいしいですよ。サンドイッチもあります。", "Yes, it's sweet and delicious. We have sandwiches too."],
     ["kappa", "このサラダ、うまそう！", "This salad looks great!"],
     ["you", "じゃ、ケーキとお茶をください。", "Then cake and green tea, please."],
-    ["karakasa", "ここのお茶は少し苦いですよ。", "The tea here is a little bitter, you know."],
+    ["karakasa", "ここのお茶は少し苦いですよ。", "The tea here is a little bitter."],
     ["kappa", "いいにおい！", "It smells so good!"]
   ],
   "questions": [

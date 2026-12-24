@@ -35,7 +35,7 @@
     ["先生は日本人ですか。", "Is the teacher Japanese?", ["先生は日本の人ですか。"]],
     ["はい、先生は日本人です。", "Yes, the teacher is Japanese."],
     ["きつねさんは学生ですか。", "Is Kitsune a student?"],
-    ["いいえ、学生じゃないです。先生です。", "No, not a student — a teacher."],
+    ["いいえ、学生じゃないです。先生です。", "No, Kitsune isn't a student. Kitsune is a teacher."],
     ["先生の国は日本ですか。", "Is the teacher's country Japan?"],
     ["私の国は日本じゃないです。", "My country is not Japan."],
     ["きつねさんは日本の人ですか。", "Is Kitsune a person from Japan?", ["きつねさんは日本人ですか。"]],
@@ -54,7 +54,7 @@
     ["you", "いいえ、日本人じゃないです。かっぱさんは先生ですか。", "No, I'm not Japanese. Kappa, are you a teacher?"],
     ["kappa", "いいえ、先生じゃないです。先生はきつねさんです。", "No, I'm not a teacher. The teacher is Kitsune."],
     ["kitsune", "こんにちは。", "Hello."],
-    ["you", "こんにちは、先生。よろしくおねがいします。", "Hello, teacher. Please treat me well."]
+    ["you", "こんにちは、先生。よろしくおねがいします。", "Hello, teacher. I look forward to getting to know you."]
   ],
   "questions": [
     ["What do you tell Kappa you are?", "A student", "A teacher", "Japanese"],
@@ -79,7 +79,7 @@
         ["私は日本人です。", "I'm Japanese."],
         ["私の国は日本[じゃないです]。", "です", "ですか", "My country is Japan.", "The title says Kappa is from Japan, and he wrote that he is Japanese, so his country is Japan: 日本です."],
         ["先生じゃないです。学生です。", "I'm not a teacher. I'm a student."],
-        ["よろしくおねがいします。", "Please treat me well."]
+        ["よろしくおねがいします。", "I look forward to getting to know you."]
       ]
     }
   ],
@@ -93,7 +93,7 @@
       ["you", "いいえ、先生じゃないです。学生です。", "Say no, you're not a teacher. You're a student.", ["いいえ、学生です。", "いいえ、私は学生です。", "いいえ、先生じゃないです。私は学生です。"], ["はい、先生です。", "いいえ、学生じゃないです。"]],
       ["tanuki", "そうですか。日本人ですか。", "I see. Are you Japanese?"],
       ["you", "いいえ、日本人じゃないです。", "Say no, you're not Japanese.", ["いいえ、私は日本人じゃないです。"], ["はい、日本人です。", "いいえ、学生じゃないです。"]],
-      ["tanuki", "そうですか。私は日本のたぬきです。よろしくおねがいします！さようなら！", "I see. I'm a Japanese tanuki. Please treat me well! Goodbye!"]
+      ["tanuki", "そうですか。私は日本のたぬきです。よろしくおねがいします！さようなら！", "I see. I'm a Japanese tanuki. I look forward to getting to know you! Goodbye!"]
     ]
   }
 }

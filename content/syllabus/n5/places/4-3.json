@@ -48,7 +48,7 @@
     ["ただいま帰りました。", "I'm back."],
     ["ただいま。晩ご飯は何ですか。", "I'm home. What's for dinner?"],
     ["かっぱさん、ただいま。", "Kappa, I'm home."],
-    ["おかえりなさい。晩ご飯は七時ですよ。", "Welcome home. Dinner is at 7:00, you know."],
+    ["おかえりなさい。晩ご飯は七時ですよ。", "Welcome home. Dinner is at 7:00.", ["おかえりなさい。晩ご飯は七時です。"]],
     ["おかえりなさい。仕事は終わりましたか。", "Welcome home. Is your work done?"],
     ["おかえりなさい、かっぱさん。昼ご飯は食べましたか。", "Welcome home, Kappa. Did you eat lunch?"],
     ["夕飯は魚と野菜です。", "Dinner is fish and vegetables.", ["夕飯は野菜と魚です。"]],
@@ -69,7 +69,7 @@
     ["kitsune", "ただいま帰りました。", "I'm back."],
     ["you", "おかえりなさい、きつねさん。仕事は終わりましたか。", "Welcome home, Kitsune. Is your work done?"],
     ["kitsune", "はい、終わりました。今日は昼ご飯を食べませんでした。", "Yes, it is. I didn't eat lunch today."],
-    ["you", "晩ご飯は七時ですよ。魚や野菜があります。", "Dinner is at 7:00, you know. There's fish, vegetables and so on."],
+    ["you", "晩ご飯は七時ですよ。魚や野菜があります。", "Dinner is at 7:00. There's fish, vegetables and so on."],
     ["kitsune", "七時ですね。ありがとうございます。", "7:00, right? Thank you."],
     ["kappa", "きつねさん、おかえりなさい！", "Welcome home, Kitsune!"]
   ],
@@ -111,7 +111,7 @@
     "lines": [
       ["kitsune", "もしもし、きつねです。今、学校にいます。", "Hello, it's Kitsune. I'm at the school now."],
       ["you", "こんばんは、きつねさん。", "Say good evening to Kitsune.", ["こんばんは。", "もしもし、こんばんは。"], ["おはようございます。", "おかえりなさい。"]],
-      ["kitsune", "今日は忙しいです。生徒の宿題がありますよ。晩ご飯は何時ですか。", "I'm busy today. I have the pupils' homework, you know. What time is dinner?"],
+      ["kitsune", "今日は忙しいです。生徒の宿題がありますよ。晩ご飯は何時ですか。", "I'm busy today. I have the pupils' homework. What time is dinner?"],
       ["you", "七時です。", "Say it's at 7:00.", ["晩ご飯は七時です。", "七時ですよ。"], ["七分です。", "昼ご飯は七時です。"]],
       ["kitsune", "私は八時ごろ帰ります。晩ご飯は何ですか。", "I'll be home around 8:00. What's for dinner?"],
       ["you", "魚や野菜です。", "Say fish, vegetables and so on.", ["魚や野菜ですよ。", "晩ご飯は魚や野菜です。"], ["肉やパンです。", "魚や野菜を買いません。"]],

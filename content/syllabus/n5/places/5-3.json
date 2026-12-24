@@ -2,7 +2,7 @@
   "words": {
     "色": ["color", "この色が好きです。", "I like this color."],
     "青": ["blue", "青が好きです。", "I like blue."],
-    "青い": ["blue", "青い花火がありますよ。", "There are blue fireworks, you know."],
+    "青い": ["blue", "青い花火がありますよ。", "There are blue fireworks."],
     "赤": ["red", "色は赤です。", "The color is red."],
     "赤い": ["red", "赤い提灯がありますね。", "There are red lanterns, aren't there?"],
     "白": ["white", "その紙は白ですか。", "Is that paper white?"],
@@ -23,7 +23,7 @@
     ["青が好きです。", "I like blue."],
     ["花火の色は青でした。", "The fireworks were blue."],
     ["青と白の紙をください。", "Blue and white paper, please.", ["青と白の紙をおねがいします。", "白と青の紙をください。", "白と青の紙をおねがいします。"]],
-    ["青い花火がありますよ。", "There are blue fireworks, you know."],
+    ["青い花火がありますよ。", "There are blue fireworks.", ["青い花火があります。"]],
     ["その青い箱はいくらですか。", "How much is that blue box?"],
     ["私の自転車は青いです。", "My bicycle is blue."],
     ["色は赤です。", "The color is red."],
@@ -70,9 +70,9 @@
   "dialogue": [
     ["chochin", "祭りの提灯です。何色が好きですか。", "These are festival lanterns. What color do you like?"],
     ["you", "赤が好きです。その赤い提灯はいくらですか。", "I like red. How much is that red lantern?"],
-    ["chochin", "三百円です。白い提灯も三百円ですよ。", "It's 300 yen. The white lanterns are 300 yen too, you know."],
+    ["chochin", "三百円です。白い提灯も三百円ですよ。", "It's 300 yen. The white lanterns are 300 yen too."],
     ["kappa", "私は黄色が好きです。黄色の提灯はありますか。", "I like yellow. Are there any yellow lanterns?"],
-    ["chochin", "はい、あります。青い提灯と緑の提灯もありますよ。", "Yes, there are. There are blue lanterns and green lanterns too, you know."],
+    ["chochin", "はい、あります。青い提灯と緑の提灯もありますよ。", "Yes, there are. There are blue lanterns and green lanterns too."],
     ["you", "赤い提灯と黄色の提灯をください。", "A red lantern and a yellow lantern, please."]
   ],
   "questions": [

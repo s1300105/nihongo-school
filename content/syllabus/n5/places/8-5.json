@@ -5,7 +5,7 @@
     "次": ["next", "次はどこに行きますか。", "Where are we going next?"],
     "覚える": ["to learn (by heart); to remember", "昨日の言葉を、もう覚えましたか。", "Have you learned yesterday's words yet?"],
     "忘れる": ["to forget; to leave (something) behind", "傘を忘れました。", "I forgot my umbrella."],
-    "先": ["ahead, further on; the end, the tip", "先はまだ長いですよ。", "There's still a long way to go, you know."],
+    "先": ["ahead, further on; the end, the tip", "先はまだ長いですよ。", "There's still a long way to go."],
     "初め": ["the beginning, the start", "初めは寒かったです。", "At first it was cold."]
   },
   "grammar": {
@@ -26,9 +26,9 @@
     ["てんぐさんにまだ会っていません。", "We haven't met Tengu yet.", ["まだてんぐさんに会っていません。"]],
     ["まだ一時半です。", "It's still only 1:30."],
     ["雨はまだ降っていません。", "It hasn't rained yet.", ["まだ雨は降っていません。"]],
-    ["道はまだ長いですよ。", "The path is still long, you know."],
+    ["道はまだ長いですよ。", "The path is still long.", ["道はまだ長いです。"]],
     ["提灯さんはまだ来ていません。", "Chochin hasn't come yet.", ["まだ提灯さんは来ていません。"]],
-    ["まだ半分ですよ。", "We're still only halfway, you know."],
+    ["まだ半分ですよ。", "We're still only halfway.", ["まだ半分です。"]],
     ["次はどこに行きますか。", "Where are we going next?"],
     ["次の休みは三時です。", "Our next break is at 3:00."],
     ["次は左の道です。", "Next is the path on the left."],
@@ -46,8 +46,8 @@
     ["この言葉はもう忘れました。", "I've already forgotten this word.", ["もうこの言葉は忘れました。"]],
     ["かっぱさんは宿題を忘れました。", "Kappa forgot his homework."],
     ["かばんを忘れないでください。", "Please don't leave your bag behind."],
-    ["先はまだ長いですよ。", "There's still a long way to go, you know."],
-    ["この先は道が細いですよ。", "Up ahead the path is narrow, you know."],
+    ["先はまだ長いですよ。", "There's still a long way to go.", ["先はまだ長いです。"]],
+    ["この先は道が細いですよ。", "Up ahead the path is narrow.", ["この先は道が細いです。"]],
     ["休むところは、この先です。", "The place to rest is further on."],
     ["初めは寒かったです。", "At first it was cold."],
     ["日本語は初めは難しかったです。", "At first Japanese was hard."],
@@ -58,9 +58,9 @@
     ["去年、言葉をたくさん覚えました。でも、もう忘れました。", "Last year I learned lots of words. But I've already forgotten them.", ["言葉を去年たくさん覚えました。でも、もう忘れました。"]]
   ],
   "dialogue": [
-    ["kitsune", "ここで半分ですよ。", "This is the halfway point, you know."],
+    ["kitsune", "ここで半分ですよ。", "This is the halfway point."],
     ["kappa", "もう半分ですか。でも、私はもう疲れました。", "Halfway already? But I'm already tired."],
-    ["kitsune", "先はまだ長いですよ。次は三時に休みます。", "There's still a long way to go, you know. Our next rest is at 3:00."],
+    ["kitsune", "先はまだ長いですよ。次は三時に休みます。", "There's still a long way to go. Our next rest is at 3:00."],
     ["kitsune", "昨日の言葉を、もう覚えましたか。", "Have you learned yesterday's words yet?"],
     ["you", "はい、もう覚えました。", "Yes, I've already learned them."],
     ["kappa", "私はまだ覚えていません。", "I haven't learned them yet."]

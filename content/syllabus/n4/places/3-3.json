@@ -11,7 +11,7 @@
   },
   "grammar": {
     "G128": {
-      "explain": "Many verbs come in pairs. One says something happens by itself and takes が: 時計が壊れました “the clock broke”. The other says someone does it and takes を: 時計を壊しました “(I) broke the clock”. 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す.",
+      "explain": "Many verbs come in pairs. One tells what happens to the thing and takes が: 時計が壊れました “the clock broke”. The other says someone does it and takes を: 時計を壊しました “(I) broke the clock”. 壊れる／壊す, 開く／開ける, 閉まる／閉める, 付く／付ける, 倒れる／倒す.",
       "examples": [["古い時計が壊れました。", "The old clock broke."], ["かっぱさんが時計を壊しました。", "Kappa broke the clock."]]
     }
   },

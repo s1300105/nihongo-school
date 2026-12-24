@@ -61,6 +61,7 @@ WORDS = {
     "上": [0, 2], "下": [0, 2], "人": [0, 2], "茶屋": [0], "自転車": [2, 0], "午前": [1, 0], "午後": [1, 0], "何時": [1], "なんじ": [1],
     "ぶどう": [0], "電車": [0, 1], "美術館": [2, 3], "ゆうべ": [3, 0], "昨夜": [3, 0], "アクセサリー": [1, 3], "二つ": [3], "八つ": [3], "飲まない": [2], "読まない": [2],
     "出": [1], "出た": [1], "出て": [1], "毎日": [1], "毎晩": [1, 0], "所": [0, 3], "はなちゃん": [1, 0], "日": [0, 1], "いちばん": [0, 2], "一番": [0, 2], "一回": [3, 0],
+    "撮ったり": [1], "撮って": [1], "撮った": [1], "高校生": [3, 4], "留学生": [3, 4], "ハンカチ": [0, 2, 3], "さ来月": [2, 0],
     "食べたり": [1, 2], "食べて": [1, 2], "食べた": [1, 2], "入らない": [3], "ポケット": [2, 1], "レストラン": [1, 2, 3], "一個": [1],
     "そう": [0, 1], "いいえ": [0, 2, 3], "まち": [2], "町": [2],
 }  # fmt: skip
@@ -74,7 +75,7 @@ def unsure(p):
     text = p["t"]
     number = words[0]["s"] in "〇一二三四五六七八九十百千万何数" and len(words) > 1 and words[1]["pos"] == "名詞"
     verb = words[0]["pos"] == "動詞" and re.search("な[いくけ]|たが|ませ|られ|させ", text)
-    after = any(a["pos"] == "助詞" and b["pos"] in ("名詞", "動詞", "形容詞") and b["s"] not in ("の", "ん") for a, b in zip(words, words[1:]))
+    after = any(a["pos"] == "助詞" and (b["pos"] in ("名詞", "動詞", "形容詞") or b["s"] == "あり") and b["s"] not in ("の", "ん") for a, b in zip(words, words[1:]))
     two = len(words) > 1 and words[0]["pos"] in ("形容詞", "副詞", "名詞") and words[1]["pos"] == "動詞" and words[1]["s"] not in ("し", "する")
     return number or verb or after or two or words[0]["s"] in NAMES or "おねがい" in text or "お願い" in text or "的" in text or "円" in text
 
@@ -100,7 +101,7 @@ def fix(p):
     polite = next((k for k, w in enumerate(p["w"]) if k and w["s"] in ("ます", "まし", "ませ", "ましょ") and p["w"][k - 1]["pos"] in ("動詞", "助動詞")), None)
     if polite:
         at = sum(len(w["m"]) for w in p["w"][:polite])
-        ok = [at + (2 if p["w"][polite]["s"] in ("ませ", "ましょ") else 1)]  # (デマ＼ス, whatever the verb)
+        ok = ([*ok, *range(1, n)] if unsure(p) else []) or [at + (2 if p["w"][polite]["s"] in ("ませ", "ましょ") else 1)]  # (デマ＼ス, whatever the verb)
     if word["pos"] == "形容詞" and p["acc"] in (0, len(word["m"]), len(word["m"]) + 1):
         ok = [*ok, len(word["m"]) - 1]  # (赤い, 甘い: flat, or before the い, as many say now)
     if p["acc"] == 0 and re.search("(ても|でも|ては|では|には|とは|への|より|からは|までは)$", p["t"]):

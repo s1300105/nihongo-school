@@ -120,7 +120,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kappa", "もしもし、かっぱです。財布をなくしました。私の財布はどこにありますか。", "Hello, it's Kappa. I've lost my wallet. Where is my wallet?"],
-      ["you", "交番にありますよ。", "Tell Kappa it's at the police box.", ["財布は交番にあります。", "財布は交番にありますよ。", "交番にあります。"], ["交番にいますよ。", "駅にありますよ。"]],
+      ["you", "交番にありますよ。", "Tell Kappa it's at the police box.", ["財布は交番にあります。", "財布は交番にありますよ。", "交番にあります。", "交番です。"], ["交番にいますよ。", "駅にありますよ。"]],
       ["kappa", "ありがとうございます！ 今、どこにいますか。", "Thank you! Where are you now?"],
       ["you", "交番の前にいます。", "Say you're in front of the police box.", ["今、交番の前にいます。"], ["交番の前にあります。", "交番の後ろにいます。"]],
       ["kappa", "切符はありますか。", "Do you have the tickets?"],

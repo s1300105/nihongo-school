@@ -111,7 +111,7 @@
       ["tanuki", "こんにちは！昨日、神社に行きましたか。", "Hello! Did you go to the shrine yesterday?"],
       ["you", "いいえ、行きませんでした。", "Say no, you didn't.", ["いいえ、昨日は行きませんでした。", "いいえ、神社に行きませんでした。"], ["はい、行きました。", "いいえ、行きません。"]],
       ["tanuki", "そうですか。今日、行きますか。", "I see. Are you going today?"],
-      ["you", "いいえ、明日行きます。", "Say no, you'll go tomorrow.", ["明日行きます。", "いいえ、明日神社に行きます。"], ["いいえ、昨日行きました。", "はい、今日行きます。"]],
+      ["you", "いいえ、明日行きます。", "Say no, you'll go tomorrow.", ["明日行きます。", "いいえ、明日神社に行きます。", "明日です。"], ["いいえ、昨日行きました。", "はい、今日行きます。"]],
       ["tanuki", "明日ですね。私も明日、神社に行きます。", "Tomorrow, then. I'm going to the shrine tomorrow too."],
       ["you", "何時に行きますか。", "Ask what time he's going.", ["たぬきさんは何時に行きますか。", "何時ですか。"], ["何時に帰りますか。", "どこに行きますか。"]],
       ["tanuki", "午後五時ごろ行きます。さようなら！", "I'll go around 5:00 p.m. Bye!"]

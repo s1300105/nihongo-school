@@ -113,9 +113,9 @@
     "about": "Chochin glows by the garden gate as night comes.",
     "lines": [
       ["chochin", "こんばんは！門の前は暗いから、私が来たよ。", "Good evening! It's dark by the gate, so I came."],
-      ["you", "明るくなりました。ありがとうございます。", "Say it has gotten bright, and thank Chochin.", ["明るくなりましたね。ありがとうございます。"], ["暗くなりました。ありがとうございます。", "明るくなりました。ごめんなさい。"]],
+      ["you", "明るくなりました。ありがとうございます。", "Say it has gotten bright, and thank Chochin.", ["明るくなりましたね。ありがとうございます。", "ありがとうございます。明るくなりました。"], ["暗くなりました。ありがとうございます。", "明るくなりました。ごめんなさい。"]],
       ["chochin", "古い写真を見た？", "Did you see the old photo?"],
-      ["you", "はい。あかちゃんの写真を見ました。", "Say yes, you saw the photo of the baby.", ["あかちゃんの写真を見ました。"], ["はい。猫の写真を見ました。", "いいえ。あかちゃんの写真を見ました。"]],
+      ["you", "はい。あかちゃんの写真を見ました。", "Say yes, you saw the photo of the baby.", ["あかちゃんの写真を見ました。", "はい、見ました。あかちゃんの写真です。"], ["はい。猫の写真を見ました。", "いいえ。あかちゃんの写真を見ました。"]],
       ["chochin", "昔、この家はとてもにぎやかだったよ。", "Long ago, this house was very lively."],
       ["you", "今は寂しいですね。", "Say it's lonely now.", ["でも、今は寂しいですね。"], ["今はにぎやかですね。", "昔は寂しいですね。"]],
       ["chochin", "うん。じゃ、また。", "Yeah. See you, then."]

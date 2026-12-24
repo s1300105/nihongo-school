@@ -1,7 +1,7 @@
 {
   "words": {
     "もう": ["already; (with a negative) no more", "もうお弁当を食べました。", "I've already eaten my bento."],
-    "まだ": ["still; (with a negative) not yet", "上にはまだ着いていません。", "We haven't got to the top yet."],
+    "まだ": ["still; (with a negative) not yet", "上にはまだ着いていません。", "We haven't reached the top yet."],
     "次": ["next", "次はどこに行きますか。", "Where are we going next?"],
     "覚える": ["to learn (by heart); to remember", "昨日の言葉を、もう覚えましたか。", "Have you learned yesterday's words yet?"],
     "忘れる": ["to forget; to leave (something) behind", "傘を忘れました。", "I forgot my umbrella."],
@@ -22,7 +22,7 @@
     ["もう一時半ですね。", "It's already 1:30, isn't it?"],
     ["もう歩きたくないです。", "I don't want to walk any more."],
     ["お茶はもう飲みましたか。", "Have you drunk your green tea already?", ["もうお茶は飲みましたか。"]],
-    ["上にはまだ着いていません。", "We haven't got to the top yet.", ["まだ上には着いていません。"]],
+    ["上にはまだ着いていません。", "We haven't reached the top yet.", ["まだ上には着いていません。"]],
     ["てんぐさんにまだ会っていません。", "We haven't met Tengu yet.", ["まだてんぐさんに会っていません。"]],
     ["まだ一時半です。", "It's still only 1:30."],
     ["雨はまだ降っていません。", "It hasn't rained yet.", ["まだ雨は降っていません。"]],
@@ -60,7 +60,7 @@
   "dialogue": [
     ["kitsune", "ここで半分ですよ。", "This is the halfway point, you know."],
     ["kappa", "もう半分ですか。でも、私はもう疲れました。", "Halfway already? But I'm already tired."],
-    ["kitsune", "先はまだ長いですよ。次は三時に休みます。", "There's still a long way to go, you know. We rest next at 3:00."],
+    ["kitsune", "先はまだ長いですよ。次は三時に休みます。", "There's still a long way to go, you know. Our next rest is at 3:00."],
     ["kitsune", "昨日の言葉を、もう覚えましたか。", "Have you learned yesterday's words yet?"],
     ["you", "はい、もう覚えました。", "Yes, I've already learned them."],
     ["kappa", "私はまだ覚えていません。", "I haven't learned them yet."]
@@ -92,8 +92,8 @@
     {"title": "At the halfway point", "lines": [
       ["一時半に、半分のところに着きました。", "At 1:30 we reached the halfway point."],
       ["私はもう疲れました。", "I'm already tired."],
-      ["でも、上には[もう]着いていません。", "まだ", "次", "But we haven't got to the top yet.", "We are only halfway, so it is まだ着いていません: not yet."],
-      ["次は三時に休みます。", "We rest next at 3:00."]
+      ["でも、上には[もう]着いていません。", "まだ", "次", "But we haven't reached the top yet.", "We are only halfway, so it is まだ着いていません: not yet."],
+      ["次は三時に休みます。", "Our next rest is at 3:00."]
     ]}
   ],
   "meet": {

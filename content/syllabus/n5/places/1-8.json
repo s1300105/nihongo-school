@@ -8,7 +8,7 @@
     "外国人": ["foreigner, a person from another country", "私は外国人です。", "I'm a foreigner."],
     "外国": ["a foreign country", "先生は外国の人じゃないです。", "The teacher isn't from abroad."],
     "留学生": ["an overseas (exchange) student", "私は留学生です。", "I'm an exchange student."],
-    "〜歳": ["~ years old", "かっぱさんは十歳です。", "Kappa is ten (years old)."],
+    "〜歳": ["~ years old", "かっぱさんは十歳です。", "Kappa is 10 (years old)."],
     "いくつ": ["how many; how old (いくつですか: how old are you?)", "かっぱさんはいくつですか。", "How old is Kappa?"],
     "友達": ["friend", "友達は留学生です。", "My friend is an exchange student."]
   },
@@ -25,9 +25,9 @@
     ["友達は外国の人です。", "My friend is from abroad."],
     ["友達の国は日本じゃないです。", "My friend's country isn't Japan."],
     ["かっぱさんはいくつですか。", "How old is Kappa?"],
-    ["かっぱさんは十歳です。", "Kappa is ten."],
+    ["かっぱさんは十歳です。", "Kappa is 10."],
     ["たぬきさんはいくつですか。", "How old is Tanuki?"],
-    ["たぬきさんも十歳ですか。", "Is Tanuki ten too?"],
+    ["たぬきさんも十歳ですか。", "Is Tanuki 10 too?"],
     ["いいえ、たぬきさんは九歳です。", "No, Tanuki is nine."],
     ["てんぐさんはいくつですか。", "How old is Tengu?"],
     ["友達は日本人ですか。", "Is your friend Japanese?"],
@@ -41,15 +41,15 @@
   ],
   "dialogue": [
     ["you", "かっぱさんはいくつですか。", "How old are you, Kappa?"],
-    ["kappa", "十歳です。", "I'm ten."],
-    ["you", "たぬきさんも十歳ですか。", "Are you ten too, Tanuki?"],
+    ["kappa", "十歳です。", "I'm 10."],
+    ["you", "たぬきさんも十歳ですか。", "Are you 10 too, Tanuki?"],
     ["tanuki", "いいえ、九歳です。留学生ですか。", "No, I'm nine. Are you an exchange student?"],
     ["you", "はい、そうです。友達も留学生です。", "Yes, I am. My friend is an exchange student too."],
     ["tanuki", "そうですか。よろしくおねがいします。", "I see. Please treat me well."]
   ],
   "questions": [
-    ["How old is Kappa?", "Ten", "Nine", "Eight"],
-    ["How old is Tanuki?", "Nine", "Ten", "Eight"],
+    ["How old is Kappa?", "10", "9", "8"],
+    ["How old is Tanuki?", "9", "10", "8"],
     ["What does Tanuki ask you?", "If you're an exchange student", "Your age", "Your teacher's name"]
   ],
   "homework": [
@@ -68,7 +68,7 @@
         ["私の友達は留学生です。", "My friend is an exchange student."],
         ["友達は[日本人]です。", "外国人", "外国", "My friend is a foreigner.", "The title says the friend is from abroad, and the friend's country isn't Japan, so it is 外国人. 外国 is the country, not the person."],
         ["友達の国は日本じゃないです。", "My friend's country isn't Japan."],
-        ["私は十歳です。", "I'm ten."],
+        ["私は十歳です。", "I'm 10."],
         ["私も学生です。", "I'm a student too."]
       ]
     }

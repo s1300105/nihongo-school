@@ -67,12 +67,12 @@
     ["tanuki", "お皿とコップがありますよ。", "There are plates and glasses here."],
     ["kitsune", "お兄さんに頼んで、お皿を借りましょう。", "Let's ask the older brother and borrow some plates."],
     ["you", "何枚借りますか。", "How many shall we borrow?"],
-    ["kitsune", "十枚借りて、明日返します。", "We'll borrow ten and give them back tomorrow."],
+    ["kitsune", "十枚借りて、明日返します。", "We'll borrow 10 and give them back tomorrow."],
     ["tanuki", "お兄さん、コップも貸してください。", "Excuse me, please lend us glasses too."]
   ],
   "questions": [
     ["What do they borrow?", "Plates and glasses", "Umbrellas and hats", "A boat"],
-    ["How many plates do they borrow?", "Ten", "Two", "Five"],
+    ["How many plates do they borrow?", "10", "2", "5"],
     ["When will they give them back?", "Tomorrow", "Tonight", "Next week"]
   ],
   "homework": [
@@ -88,10 +88,10 @@
     ["Tanuki closed the shop and went out.", "たぬきさんは店を[開けて]、出かけました。", "閉めて", "出して", "The teacher wrote “closed”, so it is 閉めて; 開けて means opened."]
   ],
   "essay": [
-    {"title": "Ten plates and ten glasses", "lines": [
+    {"title": "10 plates and 10 glasses", "lines": [
       ["お兄さんにお皿を借りました。", "I borrowed plates from the older brother."],
-      ["お皿は十枚です。", "There are ten plates."],
-      ["コップも[九つ]借りました。", "十個", "十枚", "I borrowed ten glasses too.", "The title says ten glasses, so it is 十個."],
+      ["お皿は十枚です。", "There are 10 plates."],
+      ["コップも[九つ]借りました。", "十個", "十枚", "I borrowed 10 glasses too.", "The title says 10 glasses, so it is 十個."],
       ["明日の朝、[借ります]。", "返します", "貸します", "I'll give them back tomorrow morning.", "Kappa has already borrowed them, so tomorrow he gives them back: 返します."]
     ]},
     {"title": "Borrowed in the morning, back by evening", "lines": [
@@ -106,13 +106,13 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["kappa", "もしもし、かっぱです。お皿を借りましたか。", "Hello, it's Kappa. Did you borrow the plates?"],
-      ["you", "はい、十枚借りました。", "Say yes, you borrowed ten.", ["十枚借りました。"], ["はい、十枚貸しました。", "はい、十本借りました。"]],
+      ["you", "はい、十枚借りました。", "Say yes, you borrowed 10.", ["十枚借りました。"], ["はい、十枚貸しました。", "はい、十本借りました。"]],
       ["kappa", "ありがとうございます。コップもありますか。", "Thank you. Do you have glasses too?"],
       ["you", "はい、コップも借りました。", "Say yes, you borrowed glasses too.", ["コップも借りました。", "はい、コップも借りましたよ。", "はい、借りました。"], ["いいえ、コップはありません。", "はい、コップも貸しました。"]],
       ["kappa", "そうですか。いつ返しますか。", "I see. When will you give them back?"],
       ["you", "明日返します。", "Say you'll give them back tomorrow.", ["明日、お兄さんに返します。", "明日です。"], ["明日借ります。", "昨日返しました。"]],
-      ["kappa", "それから、六時に船の前に来てください。", "And please come to the front of the boat at 6:00."],
-      ["you", "六時ですね。わかりました。", "Check: 6:00? Then say OK.", ["はい、六時ですね。わかりました。", "わかりました。六時ですね。"], ["四時ですね。わかりました。", "六分ですね。わかりました。"]],
+      ["kappa", "それから、六時に船の前に来てください。", "And please be in front of the boat at 6:00."],
+      ["you", "六時ですね。わかりました。", "Confirm the time is 6:00 and say OK.", ["はい、六時ですね。わかりました。", "わかりました。六時ですね。"], ["四時ですね。わかりました。", "六分ですね。わかりました。"]],
       ["kappa", "はい、しつれいします。", "OK, goodbye."]
     ]
   }

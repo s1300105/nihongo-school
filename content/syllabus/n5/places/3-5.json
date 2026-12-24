@@ -43,9 +43,9 @@
     ["友達は今週町に行きました。", "My friend went to the town this week."],
     ["今週は魚を買いませんでした。", "I didn't buy fish this week."],
     ["来週、村に帰ります。", "I'll go back to the village next week.", ["村に来週帰ります。"]],
-    ["来週の月曜日に来ますか。", "Will you come next Monday?"],
+    ["来週の月曜日に来ますか。", "Will you come on Monday next week?"],
     ["たぬきさんは来週も来ますよ。", "Tanuki is coming next week too.", ["たぬきさんは来週も来ます。"]],
-    ["先週の水曜日は電車が休みでした。", "There was no train last Wednesday."],
+    ["先週の水曜日は電車が休みでした。", "There was no train on Wednesday last week."],
     ["先週は町に行きませんでした。", "I didn't go to town last week."],
     ["先週、何を買いましたか。", "What did you buy last week?", ["何を先週買いましたか。"]],
     ["先生は先週来ました。", "The teacher came last week.", ["先週、先生は来ました。"]],
@@ -64,7 +64,7 @@
     ["毎年、日本に来ますか。", "Do you come to Japan every year?", ["日本に毎年来ますか。"]],
     ["先生は毎年町に行きます。", "The teacher goes to the town every year."],
     ["毎週火曜日に神社に行きます。", "I go to the shrine every Tuesday.", ["神社に毎週火曜日に行きます。"]],
-    ["来週の金曜日は休みです。", "Next Friday is a day off."]
+    ["来週の金曜日は休みです。", "Friday next week is a day off."]
   ],
   "dialogue": [
     ["you", "たぬきさん、明日は水曜日ですね。", "Tanuki, tomorrow is Wednesday, isn't it?"],

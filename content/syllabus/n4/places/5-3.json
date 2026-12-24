@@ -5,7 +5,7 @@
     "通る": ["to go through; to pass", "この道を通ります。", "I'll go along this road."],
     "隅": ["corner", "部屋の隅にいすがあります。", "There's a chair in the corner of the room."],
     "真ん中": ["the middle", "道の真ん中を歩きます。", "I walk in the middle of the road."],
-    "周り": ["around; the surroundings", "島の周りは海です。", "The island is surrounded by sea."],
+    "周り": ["around; the surroundings", "島の周りは海です。", "There's sea all around the island."],
     "駐車場": ["parking lot", "駅の前に駐車場があります。", "There's a parking lot in front of the station."],
     "ビル": ["building (tall, modern)", "町に高いビルがあります。", "There are tall buildings in town."],
     "エスカレーター": ["escalator", "駅にエスカレーターがあります。", "There's an escalator at the station."]
@@ -33,9 +33,9 @@
     ["道の真ん中を歩きます。", "I walk in the middle of the road."],
     ["島の真ん中に山があります。", "There's a mountain in the middle of the island.", ["山が島の真ん中にあります。"]],
     ["真ん中の石は大きいです。", "The stone in the middle is big."],
-    ["島の周りは海です。", "The island is surrounded by sea."],
+    ["島の周りは海です。", "There's sea all around the island."],
     ["家の周りに木があります。", "There are trees around the house.", ["木が家の周りにあります。"]],
-    ["周りの人に聞きました。", "I asked the people around."],
+    ["周りの人に聞きました。", "I asked the people around me."],
     ["駅の前に駐車場があります。", "There's a parking lot in front of the station.", ["駐車場が駅の前にあります。"]],
     ["島に駐車場はありません。", "There are no parking lots on the island."],
     ["町に高いビルがあります。", "There are tall buildings in town.", ["高いビルが町にあります。"]],
@@ -49,12 +49,13 @@
     ["真ん中の道は通りやすいです。", "The middle road is easy to go along."],
     ["部屋の隅に箱を置きました。", "I put a box in the corner of the room.", ["箱を部屋の隅に置きました。"]],
     ["家の周りに花があります。", "There are flowers around the house.", ["花が家の周りにあります。"]],
-    ["駐車場に車がたくさんあります。", "There are lots of cars in the car park.", ["車が駐車場にたくさんあります。"]],
+    ["駐車場に車がたくさんあります。", "There are lots of cars in the parking lot.", ["車が駐車場にたくさんあります。"]],
     ["ビルの中に店があります。", "There are shops in the building.", ["店がビルの中にあります。"]],
     ["エスカレーターは駅の中にあります。", "The escalator is inside the station."],
     ["この坂はだいぶ歩きにくいです。", "This slope is quite hard to walk on."],
-    ["この道は進みにくいです。", "It's hard to make your way along this road."],
-    ["できるだけ歩きやすい道を通ります。", "I'll take the easiest road I can."]
+    ["この道は進みにくいです。", "This road is hard to move forward on."],
+    ["できるだけ歩きやすい道を通ります。", "I'll take a road that's as easy to walk on as possible."],
+    ["真ん中を歩いたほうがいいですよ。", "You'd better walk in the middle.", ["真ん中を歩いたほうがいいです。"]]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],
@@ -88,7 +89,7 @@
       ["でも、真ん中の石は踏みやすかったです。", "But the stones in the middle were easy to step on."]
     ]},
     {"title": "Around the island", "lines": [
-      ["島の周りは海です。", "The island is surrounded by sea."],
+      ["島の周りは海です。", "There's sea all around the island."],
       ["島には高い[みかん]がありません。", "ビル", "ビルな", "There are no tall buildings on the island.", "Ningyo said there are no tall buildings or parking lots: ビル."],
       ["でも、景色はとてもいいです。", "But the view is very good."]
     ]}

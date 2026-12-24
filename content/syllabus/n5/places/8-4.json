@@ -58,12 +58,13 @@
     ["日曜日は、掃除をしたり、洗濯をしたりします。", "On Sundays, I do things like cleaning and laundry."],
     ["道で、歌を歌ったり、話をしたりしました。", "On the path we sang songs, talked and so on."],
     ["デパートはあちらです。", "The department store is over there."],
-    ["いただきます。この食堂のカレーはおいしいですね。", "Let's eat! The curry at this diner is good."],
+    ["いただきます。この食堂のカレーはおいしいですね。", "Let's eat! The curry at this cafeteria is delicious, isn't it?"],
     ["ごちそうさまでした。いいレストランでした。", "Thank you for the meal. It was a good restaurant."],
     ["このデパートには三回来たことがあります。", "I've been to this department store three times."],
     ["大使館は駅の近くにあります。", "The embassy is near the station."],
     ["国の大使館に行ったことがあります。", "I've been to my country's embassy."],
-    ["町で、大使館に行ったり、買い物をしたりしました。", "In the town I went to the embassy, did some shopping and so on."]
+    ["町で、大使館に行ったり、買い物をしたりしました。", "In the town I went to the embassy, did some shopping and so on."],
+    ["デパートに行ったあとで、喫茶店で休みました。", "After going to the department store, I rested at a coffee shop."]
   ],
   "dialogue": [
     ["tanuki", "国の町に、デパートがありますか。", "Are there department stores in the towns in your country?"],

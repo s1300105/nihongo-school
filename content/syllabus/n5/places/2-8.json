@@ -191,7 +191,7 @@
     ["お菓子は九つですか。", "Nine sweets?", ["お菓子は九個ですか。"]],
     ["大きいお皿を二枚おねがいします。", "Two big plates, please.", ["大きいお皿を二枚ください。", "大きなお皿を二枚おねがいします。", "大きなお皿を二枚ください。"]],
     ["お皿は六枚ですよ。", "There are six plates.", ["お皿は六枚です。"]],
-    ["お皿は何枚ですか。", "How many plates are there?"],
+    ["お皿は何枚ですか。", "How many plates are there?", ["お皿はいくつですか。"]],
     ["パンを五枚おねがいします。", "Five slices of bread, please.", ["パンを五枚ください。"]],
     ["お皿は一枚五百円ですね。", "The plates are 500 yen each, right?"],
     ["箸はどれですか。", "Which ones are the chopsticks?"],
@@ -225,10 +225,10 @@
   "dialogue": [
     ["tanuki", "こんにちは。このお皿は安いですよ。", "Hello. These plates are cheap."],
     ["you", "安いですね。お皿を六枚ください。", "They're cheap, aren't they? Six plates, please."],
-    ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too, you know."],
+    ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too."],
     ["you", "スプーンを六本ください。いくらですか。", "Six spoons, please. How much is it?"],
     ["tanuki", "千二百円です。", "It's 1,200 yen."],
-    ["you", "ありがとうございます。", "Thank you."]
+    ["you", "はい。お皿もスプーンも安いですね。", "OK. The plates and the spoons are both cheap, aren't they?"]
   ],
   "questions": [
     ["How many plates do you buy?", "Six", "Five", "One"],
@@ -251,7 +251,7 @@
       ["スプーンを[三本]ください。", "五本", "五枚", "Five spoons, please.", "The title says plates and spoons for five, so it is 五本, like the 五枚 plates."],
       ["お皿は一枚百円です。", "Plates are 100 yen each."],
       ["スプーンは一本百円です。", "Spoons are 100 yen each."],
-      ["[五百円]です。", "千円", "千五百円", "That's 1,000 yen in all.", "Five plates are 500 yen and five spoons are 500 yen, so it is 千円 in all."]
+      ["[五百円]です。", "千円", "千五百円", "That's 1,000 yen.", "Five plates are 500 yen and five spoons are 500 yen, so it is 千円 in all."]
     ]},
     {"title": "My friend's cup is the big one", "lines": [
       ["これは私のカップです。", "This is my cup."],

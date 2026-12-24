@@ -16,14 +16,14 @@
   "grammar": {
     "G153": {
       "explain": "Verb stem + 方: “how to …, the way of …”. 泳ぐ → 泳ぎ方 “how to swim”, 書く → 書き方 “how to write”, 行く → 行き方 “how to get there”. It's a noun, so it takes の, を and が: 泳ぎ方を教えます.",
-      "examples": [["子どもたちに泳ぎ方を教えます。", "I'll teach the children how to swim."], ["人魚さんの泳ぎ方はきれいです。", "Ningyo swims beautifully."]]
+      "examples": [["子どもたちに泳ぎ方を教えます。", "I'll teach the children how to swim."], ["人魚さんの泳ぎ方はきれいです。", "Ningyo's way of swimming is beautiful."]]
     }
   },
   "sentences": [
     ["島を案内します。", "I'll show you around the island."],
     ["人魚さんが島を案内してくれました。", "Ningyo showed us around the island."],
     ["案内の人に聞きましょう。", "Let's ask the guide."],
-    ["いい場所ですね。", "It's a nice place."],
+    ["いい場所ですね。", "It's a nice place.", ["いい場所です。"]],
     ["学校はどの場所にありますか。", "Where is the school?"],
     ["この場所で待ちましょう。", "Let's wait at this spot."],
     ["地図に赤い線があります。", "There's a red line on the map.", ["赤い線が地図にあります。"]],
@@ -40,7 +40,7 @@
     ["屋上から海が見えます。", "You can see the sea from the rooftop.", ["海が屋上から見えます。"]],
     ["学校の屋上に上がりました。", "We went up to the school rooftop."],
     ["泳ぎ方を教えます。", "I'll teach you how to swim."],
-    ["人魚さんの泳ぎ方はきれいです。", "Ningyo swims beautifully."],
+    ["人魚さんの泳ぎ方はきれいです。", "Ningyo's way of swimming is beautiful."],
     ["地理の勉強が好きです。", "I like studying geography."],
     ["島の向こうに大きい市があります。", "There's a big city beyond the island.", ["大きい市が島の向こうにあります。"]],
     ["市の学校に行きました。", "I went to a school in the city."],
@@ -49,7 +49,7 @@
     ["子どもたちに泳ぎ方を教えます。", "I'll teach the children how to swim.", ["泳ぎ方を子どもたちに教えます。"]],
     ["かっぱさんの泳ぎ方は速いです。", "Kappa swims fast."],
     ["学校への道を案内してください。", "Please show me the way to the school."],
-    ["屋上は広いです。", "The rooftop is wide."],
+    ["屋上は広いです。", "The rooftop is spacious."],
     ["あの二階建ての建物は学校です。", "That two-story building over there is the school."],
     ["ここは静かな場所です。", "This is a quiet place."],
     ["紙に線をかきました。", "I drew a line on the paper.", ["線を紙にかきました。"]],
@@ -58,12 +58,12 @@
     ["町に二階建ての家がたくさんあります。", "There are lots of two-story houses in town.", ["二階建ての家が町にたくさんあります。"]],
     ["学校は白い二階建てです。", "The school is a white two-story building."],
     ["二階建ての店の裏に公園があります。", "There's a park behind the two-story shop.", ["公園が二階建ての店の裏にあります。"]],
-    ["ビルの屋上に行きました。", "I went up to the roof of the building."],
+    ["ビルの屋上に行きました。", "I went up to the rooftop of the building."],
     ["地理の先生は島の人です。", "The geography teacher is from the island."],
     ["地理の本を読みました。", "I read a geography book."],
     ["市の図書館に行きます。", "I'm going to the city library."],
     ["市民はみんな、この公園が好きです。", "All the citizens like this park."],
-    ["市民はこの図書館を使います。", "Local residents use this library."],
+    ["市民はこの図書館を使います。", "The citizens use this library."],
     ["町の人口は一万人です。", "The town's population is 10,000."],
     ["人口が増えました。", "The population has grown."],
     ["赤い線の駅で、特急に乗り換えてください。", "Please change to the limited express at the station on the red line.", ["特急に赤い線の駅で乗り換えてください。"]],
@@ -72,7 +72,9 @@
     ["店の裏を通ります。", "I'll go past the back of the shop."],
     ["紙の表の隅に名前を書いてください。", "Please write your name in the corner of the front of the paper.", ["名前を紙の表の隅に書いてください。"]],
     ["この場所の周りは静かです。", "It's quiet around this place."],
-    ["昼間はこの場所に人が多いです。", "There are a lot of people here in the daytime.", ["昼間は人がこの場所に多いです。"]]
+    ["昼間はこの場所に人が多いです。", "There are a lot of people in this place in the daytime.", ["昼間は人がこの場所に多いです。"]],
+    ["村の人に島を案内してもらいました。", "I had a villager show me around the island.", ["島を村の人に案内してもらいました。"]],
+    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],
@@ -107,7 +109,7 @@
     ]},
     {"title": "Swimming lessons", "lines": [
       ["人魚さんは子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "Ningyo will teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],
-      ["人魚さんの泳ぎ方はとてもきれいです。", "Ningyo swims very beautifully."],
+      ["人魚さんの泳ぎ方はとてもきれいです。", "Ningyo's way of swimming is very beautiful."],
       ["私も見てみたいです。", "I want to see it too."]
     ]}
   ],

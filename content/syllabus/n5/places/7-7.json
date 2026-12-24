@@ -64,10 +64,10 @@
     ["猫が生まれました。", "Some kittens were born."],
     ["机の下に犬がいます。", "There's a dog under the desk.", ["犬が机の下にいます。"]],
     ["台所に猫がいます。", "There's a cat in the kitchen.", ["猫が台所にいます。"]],
-    ["そちらの犬はかわいいですね。", "The dog there by you is cute."]
+    ["そちらの犬はかわいいですね。", "The dog there by you is cute.", ["そちらの犬はかわいいです。"]]
   ],
   "dialogue": [
-    ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may have fun in this room. There's a TV, books and more."],
+    ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may play in this room. There's a TV, books and so on."],
     ["kappa", "きれいな絵ですね。動物の絵ですか。", "What a beautiful picture. Is it a picture of animals?"],
     ["tanuki", "はい、犬と猫と鳥です。私は絵をかくのが好きです。", "Yes, a dog, a cat and a bird. I like drawing pictures."],
     ["you", "たぬきさんの絵ですか。上手ですね。", "Is it your picture, Tanuki? You're good."],
@@ -89,7 +89,7 @@
     ["I like dogs.", "[猫]が好きです。", "犬", "鳥", "The teacher wrote “dogs”, so it is 犬; 猫 means cat."],
     ["Kappa can't speak English.", "かっぱさんは英語が[できます]。", "できません", "わかります", "The teacher wrote “can't”, so it is できません; できます means he can."],
     ["My friend is good at taking photos.", "友達は写真を撮るのが[下手]です。", "上手", "好き", "The teacher wrote “good at”, so it is 上手; 下手 means bad at."],
-    ["This hotel has no swimming pool.", "このホテルにプールは[あります]。", "ありません", "いません", "The teacher wrote “no pool”, so it is ありません; あります says there is one."]
+    ["This hotel has no swimming pool.", "このホテルにプールは[あります]。", "ありません", "いません", "The teacher wrote “no swimming pool”, so it is ありません; あります says there is one."]
   ],
   "essay": [
     {"title": "Three pictures by Tanuki", "lines": [

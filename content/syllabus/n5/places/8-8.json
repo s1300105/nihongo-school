@@ -20,7 +20,7 @@
   "sentences": [
     ["じゃ、行きましょう。", "OK, let's go."],
     ["じゃ、私も行く。", "Then I'll go too."],
-    ["じゃ、寝るね。", "OK, I'm going to bed."],
+    ["じゃ、寝るね。", "OK, I'm going to bed.", ["じゃ、寝る。"]],
     ["じゃ、明日ね。", "See you tomorrow, then."],
     ["では、しつれいします。", "Well then, I'll be going."],
     ["では、地図を見てください。", "Now, please look at the map."],
@@ -29,7 +29,7 @@
     ["本当ですか。", "Really?"],
     ["本当？ 寒くない。", "Really? I'm not cold."],
     ["それは本当の話です。", "That's a true story."],
-    ["てんぐさんは空を飛ぶ。本当だ。", "Tengu flies. It's true."],
+    ["てんぐさんは空を飛ぶ。本当だ。", "Tengu flies through the sky. It's true."],
     ["それでは、おやすみなさい。", "Well then, good night."],
     ["それでは、テストの話をする。", "Now then, I'll tell you about the test."],
     ["さあ、晩ご飯を食べましょう。", "Come on, let's eat dinner."],
@@ -57,8 +57,9 @@
     ["大丈夫じゃない。まだ言葉を覚えていないんだ。", "I'm not OK. I still haven't learned the words.", ["大丈夫じゃない。言葉をまだ覚えていないんだ。"]],
     ["かっぱさん、明日はテストだ。大丈夫？", "Kappa, the test is tomorrow. Are you OK?"],
     ["じゃ、明日は忘れないでください。", "Well then, please don't forget tomorrow."],
-    ["雨の日は嫌ですね。じゃ、家にいましょう。", "Rainy days are horrible. Well then, let's stay home."],
-    ["多分、明日は雨です。じゃ、傘を持ちましょう。", "It'll probably rain tomorrow. Well then, let's take umbrellas.", ["明日は多分雨です。じゃ、傘を持ちましょう。"]]
+    ["雨の日は嫌ですね。じゃ、家にいましょう。", "Rainy days are unpleasant, aren't they? Well then, let's stay home."],
+    ["多分、明日は雨です。じゃ、傘を持ちましょう。", "It'll probably rain tomorrow. Well then, let's take umbrellas.", ["明日は多分雨です。じゃ、傘を持ちましょう。"]],
+    ["じゃ、今晩は早く寝るつもりです。", "Well then, I plan to go to bed early tonight."]
   ],
   "dialogue": [
     ["tengu", "さあ、晩ご飯だ。たくさん食べてください。", "Come on, it's dinner. Please eat a lot."],
@@ -105,7 +106,7 @@
     "lines": [
       ["tengu", "おはよう！上から飛んで来た。よく寝た？", "Morning! I flew down from the top. Did you sleep well?"],
       ["you", "はい、よく寝ました。", "Say yes, you slept well.", ["よく寝ました。"], ["いいえ、寝ませんでした。", "はい、よく食べました。"]],
-      ["tengu", "いいね。朝ご飯はもう食べた？", "Good. Have you had breakfast yet?"],
+      ["tengu", "いいね。朝ご飯はもう食べた？", "Good. Have you eaten breakfast yet?"],
       ["you", "はい、もう食べました。", "Say yes, you already have.", ["もう食べました。", "はい、食べました。"], ["いいえ、まだ食べていません。", "はい、もう寝ました。"]],
       ["tengu", "そうか。お酒は持って来た？", "I see. Did you bring the sake?"],
       ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],

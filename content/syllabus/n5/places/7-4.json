@@ -28,7 +28,7 @@
     ["病気ですから、部屋で休みます。", "I'm ill, so I'll rest in the room."],
     ["病気の友達に薬を持って来ました。", "I brought medicine for my sick friend.", ["薬を病気の友達に持って来ました。"]],
     ["風邪ですか。", "Is it a cold?"],
-    ["はい、風邪ですね。", "Yes, it's a cold."],
+    ["はい、風邪ですね。", "Yes, it's a cold.", ["はい、風邪です。"]],
     ["昨日、雨の中を歩きました。風邪を引きました。", "Yesterday I walked in the rain. I caught a cold.", ["雨の中を昨日歩きました。風邪を引きました。"]],
     ["かっぱさんは風邪を引きません。", "Kappa doesn't catch colds."],
     ["風邪の薬はありますか。", "Do you have any cold medicine?"],

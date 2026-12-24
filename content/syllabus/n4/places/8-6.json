@@ -52,17 +52,19 @@
     ["朝ご飯を食べないことがあります。", "Sometimes I don't eat breakfast."],
     ["郊外から、歩いて学校に通うことがあります。", "Sometimes I walk to school from the suburbs."],
     ["バスが来ないことがあります。", "Sometimes the bus doesn't come."],
-    ["先生は、昼休みにお茶を召し上がります。", "My teacher has tea during the lunch break.", ["先生は、お茶を昼休みに召し上がります。"]],
+    ["先生は、昼休みにお茶を召し上がります。", "My teacher has green tea during the lunch break.", ["先生は、お茶を昼休みに召し上がります。"]],
     ["郊外のプールを利用できるのを、ご存じですか。", "Did you know you can use the pool in the suburbs?"],
-    ["パートの昼休みは三十分です。", "Part-timers get a 30-minute lunch break."],
-    ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]]
+    ["パートの昼休みは三十分です。", "The part-timers' lunch break is 30 minutes."],
+    ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]],
+    ["弟は昼休みに寝てばかりいます。", "My younger brother does nothing but sleep on his lunch break.", ["昼休みに弟は寝てばかりいます。"]],
+    ["毎日、学校に通いなさい。", "Go to school every day.", ["学校に毎日通いなさい。"]]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],
     ["you", "私の家は、町の郊外にあります。毎日、バスで学校に通います。", "My house is on the outskirts of town. I go to school by bus every day."],
     ["baku", "昼休みは何をするの？", "What do you do on your lunch break?"],
     ["you", "昼休みに、友達と話します。一週間に二回、プールにも通います。", "On my lunch break, I chat with friends. Twice a week, I also go to the pool."],
-    ["kappa", "僕の村は、一年に一回、夏にお祭りを開くよ。", "My village holds a festival once a year, in summer."],
+    ["kappa", "私の村は、一年に一回、夏にお祭りを開くよ。", "My village holds a festival once a year, in summer."],
     ["baku", "いいね……。いい夢が見られそう。", "Nice… I think I could have a good dream."]
   ],
   "questions": [

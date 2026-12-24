@@ -57,7 +57,7 @@
       ["you", "こんばんは、かっぱさん。", "Say good evening to Kappa.", ["かっぱさん、こんばんは。", "もしもし、こんばんは。", "こんばんは。"], ["おはよう、かっぱさん。", "はじめまして。"]],
       ["kappa", "たぬきさんの番号は五、九、二です。", "Tanuki's number is 5-9-2."],
       ["you", "五、九、二ですか。", "Say the number back to check it.", [], ["五、九、八ですか。", "二、九、五ですか。"]],
-      ["kappa", "はい、そうです。きつねさんの番号は七、ゼロ、四です。", "Yes. And Kitsune's number is 7-0-4."],
+      ["kappa", "はい、そうです。きつねさんの番号は七、ゼロ、四です。", "Yes, that's right. Kitsune's number is 7-0-4."],
       ["you", "七、ゼロ、四ですか。", "Check Kitsune's number too.", [], ["七、ゼロ、一ですか。", "四、ゼロ、七ですか。"]],
       ["kappa", "はい、そうです。", "Yes, that's right."],
       ["you", "ありがとうございます。", "Thank Kappa.", ["ありがとう。"], ["さようなら。", "はい、そうです。"]],

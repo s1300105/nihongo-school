@@ -42,7 +42,7 @@
     ["公務員の客のことが、少し気になります。", "I'm a little curious about the guest who works for the government.", ["少し公務員の客のことが気になります。"]],
     ["はなちゃんのお父さんは、町でいちばんのとこやです。", "Hana's father is the best barber in town."],
     ["動物園の話を聞いて、かっぱさんも行きたくなりました。", "Hearing about the zoo, Kappa wanted to go too."],
-    ["星がきれいなので、外で寝るのはいいですね。", "The stars are beautiful, so sleeping outside is nice."],
+    ["星がきれいなので、外で寝るのはいいですね。", "The stars are beautiful, so sleeping outside is nice.", ["星がきれいなので、外で寝るのはいいです。"]],
     ["猫又さんのひげは長いです。", "Nekomata's whiskers are long."],
     ["歯医者の人も、はなちゃんの家族も、もう寝ました。", "The dentist and Hana's family have gone to sleep.", ["もう歯医者の人もはなちゃんの家族も寝ました。"]],
     ["窓を開けたまま寝ました。", "I slept with the window left open."],
@@ -52,8 +52,11 @@
     ["歯医者に行くのは、仕方がありません。", "Going to the dentist can't be helped."],
     ["厳しい歯医者に会いました。", "I met a strict dentist."],
     ["はなちゃんのお父さんは、まじめなとこやです。", "Hana's father is a conscientious barber."],
-    ["気が合う人と会話をしました。", "I chatted with someone I get along with.", ["会話を気が合う人としました。"]],
-    ["彼は歯医者です。", "He is a dentist."]
+    ["気が合う人と会話をしました。", "I had a conversation with someone I get along with.", ["会話を気が合う人としました。"]],
+    ["彼は歯医者です。", "He is a dentist."],
+    ["はなちゃんは動物園に行きたがっています。", "Hana wants to go to the zoo."],
+    ["星のように光る石を拾いました。", "I picked up a stone that shines like a star."],
+    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town."]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],
@@ -101,9 +104,9 @@
       ["you", "もしもし。はい、星を見ています。", "Answer and say you're looking at the stars.", ["星を見ています。"], ["もしもし。はい、星を寝ています。", "もしもし。いいえ、星を見ています。"]],
       ["nekomata", "今日は、いろいろありがとう。", "Thanks for everything today."],
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves the hospital.", ["御主人はいつ退院しますか？", "御主人の退院はいつですか。"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
-      ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The master is better now. And I won't get the bookings wrong again."],
+      ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The master is better now. And I won't get the reservations wrong again."],
       ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
-      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thank you. Well, good night."]
+      ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thanks. Well, good night."]
     ]
   }
 }

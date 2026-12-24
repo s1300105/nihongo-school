@@ -35,7 +35,7 @@
     ["遅い時間に食べすぎました。", "I ate too much at a late hour."],
     ["階段で三階まで行きました。大変でした。", "We went up to the 3rd floor by the stairs. It was hard work.", ["三階まで階段で行きました。大変でした。"]],
     ["料理を作るのは大変です。", "Cooking is hard work."],
-    ["この料理はまずくないです。とてもおいしいです。", "This food doesn't taste bad. It's very good."],
+    ["この料理はまずくないです。とてもおいしいです。", "This food doesn't taste bad. It's really delicious."],
     ["まずいお茶は飲みたくないです。", "I don't want to drink green tea that tastes bad."],
     ["うるさいので、窓を閉めます。", "It's noisy, so I'll close the window."],
     ["かっぱさん、うるさいですよ。", "Kappa, you're being noisy.", ["かっぱさん、うるさいです。"]],
@@ -66,7 +66,7 @@
   ],
   "dialogue": [
     ["tanuki", "晩ご飯です。今晩は魚と肉と野菜です。どうぞ。", "Here's dinner. Tonight it's fish, meat and vegetables. Please, go ahead."],
-    ["kappa", "とてもおいしいです！", "It's really good!"],
+    ["kappa", "とてもおいしいです！", "It's really delicious!"],
     ["you", "友達は風邪なので、少し食べます。", "My friend has a cold, so they'll eat a little."],
     ["kappa", "おいしいので、食べすぎました。おなかが痛いんです。", "It was delicious, so I ate too much. My stomach hurts."],
     ["you", "明日は早いので、今晩は早く寝ます。", "We start early tomorrow, so tonight we'll go to bed early."],
@@ -93,7 +93,7 @@
     {"title": "Too much dinner", "lines": [
       ["今晩、ホテルの部屋で晩ご飯を食べました。", "Tonight we ate dinner in the hotel room."],
       ["魚と肉と野菜とご飯です。", "There was fish, meat, vegetables and rice."],
-      ["とてもおいしかったので、[少し食べました]。", "食べすぎました", "食べませんでした", "It was very good, so I ate too much.", "The title says too much, and Kappa's stomach hurts after it, so it is 食べすぎました; 少し食べました means Kappa ate a little."],
+      ["とてもおいしかったので、[少し食べました]。", "食べすぎました", "食べませんでした", "It was really delicious, so I ate too much.", "The title says too much, and Kappa's stomach hurts after it, so it is 食べすぎました; 少し食べました means Kappa ate a little."],
       ["おなかが痛いんです。", "My stomach hurts."]
     ]},
     {"title": "An early start tomorrow", "lines": [
@@ -109,7 +109,7 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。晩ご飯はどうでしたか。", "Hello, it's Tanuki. How was dinner?"],
-      ["you", "とてもおいしかったです。", "Say it was very good.", ["とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
+      ["you", "とてもおいしかったです。", "Say it was really delicious.", ["とてもおいしかったです。ありがとうございます。"], ["とてもまずかったです。", "とても高かったです。"]],
       ["tanuki", "そうですか。かっぱさんは大丈夫ですか。", "I see. Is Kappa all right?"],
       ["you", "かっぱさんは食べすぎました。", "Say Kappa ate too much.", ["食べすぎました。", "かっぱさんはご飯を食べすぎました。"], ["かっぱさんは飲みすぎました。", "かっぱさんは食べませんでした。"]],
       ["tanuki", "おなかが痛いんですね。お友達の風邪はどうですか。", "His stomach hurts, then. How is your friend's cold?"],

@@ -25,10 +25,10 @@
     ["アマビエさんは心配そうです。", "Amabie looks worried."],
     ["決して海に入りません。", "I will never go into the sea.", ["海に決して入りません。"]],
     ["決して忘れません。", "I'll never forget."],
-    ["その話は決して嘘じゃありません。", "That story is no lie at all."],
+    ["その話は決して嘘じゃありません。", "That story is definitely not a lie."],
     ["明日はきっと晴れます。", "I'm sure it'll be sunny tomorrow.", ["きっと明日は晴れます。"]],
     ["きっと大丈夫です。", "I'm sure it'll be all right."],
-    ["かっぱさんはきっと来ます。", "Kappa will surely come.", ["きっとかっぱさんは来ます。"]],
+    ["かっぱさんはきっと来ます。", "I'm sure Kappa will come.", ["きっとかっぱさんは来ます。"]],
     ["必ず電話します。", "I'll call without fail."],
     ["必ず帰って来てください。", "Be sure to come back."],
     ["朝は必ず水を飲みます。", "I always drink water in the morning.", ["朝は水を必ず飲みます。"]],
@@ -49,9 +49,10 @@
     ["教会の前に花があります。", "There are flowers in front of the church.", ["花が教会の前にあります。"]],
     ["月を見て、祈りました。", "I looked at the moon and prayed."],
     ["心の中で祈りました。", "I prayed in my heart."],
-    ["壊れた時計はきっと直ります。", "The broken clock will surely be fixed.", ["きっと壊れた時計は直ります。"]],
+    ["壊れた時計はきっと直ります。", "I'm sure the broken clock will be fixed.", ["きっと壊れた時計は直ります。"]],
     ["灯台と村の両方の安全を祈りました。", "I prayed for the safety of both the lighthouse and the village.", ["村と灯台の両方の安全を祈りました。"]],
-    ["水またはお茶を必ず持ってください。", "Please be sure to bring water or tea.", ["必ず水またはお茶を持ってください。", "お茶または水を必ず持ってください。", "必ずお茶または水を持ってください。"]]
+    ["水またはお茶を必ず持ってください。", "Please be sure to bring water or green tea.", ["必ず水またはお茶を持ってください。", "お茶または水を必ず持ってください。", "必ずお茶または水を持ってください。"]],
+    ["アマビエさんは「きっと大丈夫」と言っていました。", "Amabie said, “I'm sure it'll be all right.”"]
   ],
   "dialogue": [
     ["amabie", "村の安全を祈ろう。", "Let's pray for the village's safety."],
@@ -59,7 +60,7 @@
     ["amabie", "うん、少し。台風が来ても、みんなは大丈夫だと思う？", "Yeah, a little. Do you think everyone will be all right even if the typhoon comes?"],
     ["kappa", "きっと大丈夫だよ。準備もしたし。", "I'm sure it'll be fine. We got ready, after all."],
     ["you", "風が強くても、灯台は高いですから、安全です。", "Even if the wind is strong, the lighthouse is high, so it's safe."],
-    ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thank you. It's a precious village, so I'll watch over it without fail."]
+    ["amabie", "ありがとう。大事な村だから、必ず見ているよ。", "Thanks. It's a precious village, so I'll watch over it without fail."]
   ],
   "questions": [
     ["What does Amabie pray for?", "The village's safety", "Good fishing", "Sunny weather"],

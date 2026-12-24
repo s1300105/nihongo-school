@@ -90,7 +90,7 @@
     ["そのコーヒーは高いですか。", "Is that coffee expensive?"],
     ["外国のコーヒーです。", "It's foreign coffee."],
     ["コーヒーを一つおねがいします。", "One coffee, please.", ["コーヒーを一つください。"]],
-    ["甘いコーヒーは好きじゃないです。", "I don't care for sweet coffee."],
+    ["甘いコーヒーは好きじゃないです。", "I don't really like sweet coffee."],
     ["コーヒーと牛乳は三百円です。", "Coffee and milk are 300 yen.", ["牛乳とコーヒーは三百円です。"]],
     ["大きいコーヒーをください。", "A large coffee, please.", ["大きいコーヒーをおねがいします。", "大きなコーヒーをください。", "大きなコーヒーをおねがいします。"]],
     ["牛乳は好きですか。", "Do you like milk?"],
@@ -166,7 +166,7 @@
     ["大きいカップは五百円です。", "The big cup is 500 yen.", ["大きなカップは五百円です。"]],
     ["たぬきさんのカップは小さいです。", "Tanuki's cup is small."],
     ["カップは一つ三百円です。", "The cups are 300 yen each.", ["カップは一個三百円です。"]],
-    ["先生はコーヒーが好きじゃないです。", "The teacher isn't fond of coffee."],
+    ["先生はコーヒーが好きじゃないです。", "The teacher doesn't really like coffee."],
     ["友達の飲み物はコーヒーです。", "My friend's drink is coffee."],
     ["コーヒーは甘いですか。", "Is the coffee sweet?"],
     ["留学生は牛乳が好きです。", "The exchange student likes milk."],
@@ -197,7 +197,7 @@
     ["you", "そのお菓子は甘いですか。", "Are those sweets sweet?"],
     ["tanuki", "はい、甘いです。", "Yes, they're sweet."],
     ["you", "お茶とお菓子をください。", "Green tea and sweets, please."],
-    ["tanuki", "三百円です。ありがとうございます。", "That's 300 yen. Thank you."]
+    ["tanuki", "三百円です。お茶もおいしいです。", "That's 300 yen. The green tea is delicious too."]
   ],
   "questions": [
     ["What do you buy?", "Green tea and sweets", "Only green tea", "Coffee and sweets"],

@@ -46,13 +46,15 @@
     ["試合の前は、少し恥ずかしいです。", "Before a match, I'm a little shy."],
     ["遠慮しましたから、何も食べませんでした。", "I held back, so I didn't eat anything."],
     ["子どもたちはねっしんに練習します。", "The children practice eagerly."],
-    ["太るから、お菓子は遠慮します。", "I'll pass on the sweets, because they're fattening."],
+    ["太るから、お菓子は遠慮します。", "I'll put on weight, so I'll pass on the sweets."],
     ["痩せても、負けません。", "Even if I lose weight, I won't lose."],
-    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."]
+    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."],
+    ["一生懸命練習して、太鼓が打てるようになりました。", "I practiced as hard as I could, and now I can play the drum."],
+    ["明日の試合に負けるかもしれない。", "I might lose tomorrow's contest."]
   ],
   "dialogue": [
     ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],
-    ["kappa", "勝ちたいね！", "I hope we win!"],
+    ["kappa", "勝ちたいね！", "I want us to win!"],
     ["you", "先生に聞きましょう。……すみません、鬼さんに太鼓を教えていただけませんか。", "Let's ask the teacher. …Excuse me, could you please teach Oni how to play the drum?"],
     ["teacher", "いいですよ。でも、一生懸命練習してくださいね。", "All right. But practice as hard as you can."],
     ["oni", "はい！ねっしんに練習します。……でも、人の前は恥ずかしい。", "Yes! I'll practice hard. …But being in front of people is embarrassing."],

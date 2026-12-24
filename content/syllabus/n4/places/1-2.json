@@ -51,7 +51,8 @@
     ["この店は外国の品物を売っています。", "This shop sells goods from abroad."],
     ["お茶を外国の友達に送りました。", "I sent green tea to a friend abroad.", ["外国の友達にお茶を送りました。"]],
     ["兄に本をもらいました。", "I got a book from my older brother.", ["本を兄にもらいました。"]],
-    ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages.", ["久しぶりに手紙を友達からもらいました。", "友達から久しぶりに手紙をもらいました。", "友達から手紙を久しぶりにもらいました。", "手紙を久しぶりに友達からもらいました。", "手紙を友達から久しぶりにもらいました。"]]
+    ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages.", ["久しぶりに手紙を友達からもらいました。", "友達から久しぶりに手紙をもらいました。", "友達から手紙を久しぶりにもらいました。", "手紙を久しぶりに友達からもらいました。", "手紙を友達から久しぶりにもらいました。"]],
+    ["友達にハンカチをあげるつもりです。", "I plan to give my friend a handkerchief.", ["ハンカチを友達にあげるつもりです。"]]
   ],
   "dialogue": [
     ["ittan", "荷物が四つあります。今日、届ける品物です。", "There are four packages. They're the goods I'm delivering today."],
@@ -59,7 +60,7 @@
     ["ittan", "それは、船の人から港の店へのプレゼントです。", "That's a present from the man on the ship to the shop at the harbor."],
     ["kappa", "いいなあ。私もプレゼントがもらいたい。", "Lucky them. I want to get a present too."],
     ["ittan", "じゃ、かっぱさんにはこれをあげます。お茶です。", "Well then, this is for you, Kappa. It's green tea."],
-    ["kappa", "いったんさんがお茶をくれた！ありがとう。", "Ittan gave me some tea! Thanks."]
+    ["kappa", "いったんさんがお茶をくれた！ありがとう。", "Ittan gave me some green tea! Thanks."]
   ],
   "questions": [
     ["How many packages are there today?", "Four", "Two", "Ten"],

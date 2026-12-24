@@ -35,7 +35,7 @@
     ["かっぱさんが枝を折りました。", "Kappa broke a branch."],
     ["町が変わりました。", "The town has changed."],
     ["空の色が変わりました。", "The color of the sky changed."],
-    ["この家は変わりませんね。", "This house doesn't change."],
+    ["この家は変わりませんね。", "This house hasn't changed, has it?"],
     ["部屋の色を変えました。", "I changed the color of the room."],
     ["名前を変えました。", "I changed my name."],
     ["道を変えましょう。", "Let's change our route."],
@@ -48,7 +48,7 @@
     ["棚から人形が落ちています。", "A doll has fallen off the shelf.", ["人形が棚から落ちています。"]],
     ["服に砂が付いています。", "There's sand on your clothes.", ["砂が服に付いています。"]],
     ["かばんの色を変えました。", "I changed the color of my bag."],
-    ["お茶が少し残っています。", "There's a little tea left.", ["少しお茶が残っています。"]],
+    ["お茶が少し残っています。", "There's a little green tea left.", ["少しお茶が残っています。"]],
     ["町の名前が変わりました。", "The town's name changed."],
     ["祖父は医者でした。", "My grandfather was a doctor."],
     ["祖母は料理が上手です。", "My grandmother is good at cooking."],
@@ -63,7 +63,7 @@
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],
     ["kappa", "庭の木の枝が折れているね。", "A branch of the tree in the garden is broken."],
     ["zashiki", "昨日の風で折れたんだよ。葉もたくさん落ちているね。", "It broke in yesterday's wind. Lots of leaves have fallen too."],
-    ["you", "この家は前と変わりましたか。", "Has this house changed from before?"],
+    ["you", "この家は前と変わりましたか。", "Is this house different from before?"],
     ["zashiki", "家は変わったよ。でも、いいにおいが残っているよ。", "The house has changed. But the nice smell is still here."],
     ["kappa", "畳のにおいだね。", "It's the smell of the tatami."]
   ],
@@ -104,7 +104,7 @@
       ["you", "はい。昨日の風で折れました。", "Say yes, it broke in yesterday's wind.", ["昨日の風で折れました。"], ["はい。かっぱさんが折りました。", "いいえ。昨日の雨で折れました。"]],
       ["tengu", "では、私が片付けよう。", "Then I'll clear it away."],
       ["you", "じゃ、私も手伝います。", "Say you'll help too, then.", ["私も手伝います。"], ["じゃ、私は帰ります。", "じゃ、私も休みます。"]],
-      ["tengu", "ありがとう。この家は、前と変わらないね。", "Thank you. This house is the same as before."],
+      ["tengu", "ありがとう。この家は、前と変わらないね。", "Thanks. This house is the same as before."],
       ["you", "でも、家族は引っ越しました。", "Say that the family has moved away, though.", ["家族は引っ越しました。"], ["でも、家族は残りました。", "でも、家族は引っ越しません。"]],
       ["tengu", "そうか。では、また。", "I see. Well then, see you."]
     ]

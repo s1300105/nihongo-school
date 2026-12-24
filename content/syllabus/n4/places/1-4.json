@@ -47,7 +47,7 @@
     ["また間違えた！", "I got it wrong again!"],
     ["道を間違えました。", "I took the wrong road."],
     ["私の国では、車を運転します。", "Back in my country, I drive a car."],
-    ["運転が上手ですね。", "You're good at driving."],
+    ["運転が上手ですね。", "You're good at driving.", ["運転が上手です。"]],
     ["船の運転は難しいです。", "Steering a ship is hard."],
     ["お父さんは毎日運転します。", "My father drives every day.", ["毎日、お父さんは運転します。"]],
     ["友達はバスの運転手です。", "My friend is a bus driver."],
@@ -63,7 +63,8 @@
     ["友達に地図をかいてあげました。", "I drew my friend a map.", ["地図を友達にかいてあげました。"]],
     ["絹の糸を店まで運びました。", "I carried the silk thread to the shop.", ["店まで絹の糸を運びました。"]],
     ["堅い箱を運びました。", "I carried a sturdy box."],
-    ["工場の住所を間違えました。", "I got the factory's address wrong."]
+    ["工場の住所を間違えました。", "I got the factory's address wrong."],
+    ["荷物を運んだあとで、お茶を飲みました。", "After carrying the packages, we drank green tea."]
   ],
   "dialogue": [
     ["ittan", "港で船に箱を一つ届けました。あとはこの荷物だけです。", "I dropped off a box at the ship in the harbor. This package is the only one left."],

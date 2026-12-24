@@ -25,7 +25,7 @@
   "sentences": [
     ["一緒に駅まで歩きます。", "We walk to the station together.", ["駅まで一緒に歩きます。"]],
     ["きつねさんも一緒ですか。", "Is Kitsune with you too?"],
-    ["友達と一緒に昼ご飯を食べました。", "I had lunch together with my friend.", ["一緒に友達と昼ご飯を食べました。", "昼ご飯を友達と一緒に食べました。", "友達と昼ご飯を一緒に食べました。"]],
+    ["友達と一緒に昼ご飯を食べました。", "I ate lunch together with my friend.", ["一緒に友達と昼ご飯を食べました。", "昼ご飯を友達と一緒に食べました。", "友達と昼ご飯を一緒に食べました。"]],
     ["散歩は好きですか。", "Do you like walks?"],
     ["きつねさんは夕方、散歩に行きます。", "Kitsune goes for a walk in the early evening.", ["夕方、きつねさんは散歩に行きます。"]],
     ["昨日、公園まで散歩に行きました。", "Yesterday I went for a walk as far as the park.", ["公園まで昨日散歩に行きました。"]],
@@ -75,7 +75,7 @@
     ["you", "はい、行きましょう。どこに行きますか。", "Yes, let's go. Where are we going?"],
     ["kitsune", "この道をまっすぐ行きます。公園がありますよ。", "We go straight along this path. There's a park."],
     ["kappa", "公園で遊びましょう！", "Let's play in the park!"],
-    ["you", "公園でお茶を飲みませんか。", "Shall we have green tea in the park?"],
+    ["you", "公園でお茶を飲みませんか。", "Would you like to drink green tea in the park?"],
     ["kitsune", "ええ、飲みましょう。", "Yes, let's."]
   ],
   "questions": [
@@ -115,7 +115,7 @@
     "lines": [
       ["tanuki", "こんにちは！たぬきです。今日、電車で来ました。一緒に公園で遊びませんか。", "Hello! It's Tanuki. I came by train today. Do you want to hang out in the park together?"],
       ["you", "すみません、今、きつねさんと散歩に行きます。", "Say sorry, you're going for a walk with Kitsune now.", ["すみません、今からきつねさんと散歩に行きます。"], ["すみません、明日、きつねさんと散歩に行きます。", "はい、一緒に遊びましょう。"]],
-      ["tanuki", "そうですか。明日、一緒に昼ご飯を食べませんか。", "I see. How about having lunch together tomorrow?"],
+      ["tanuki", "そうですか。明日、一緒に昼ご飯を食べませんか。", "I see. Would you like to eat lunch together tomorrow?"],
       ["you", "はい、食べましょう。", "Say yes, let's eat.", ["はい、一緒に食べましょう。", "ええ、食べましょう。"], ["いいえ、食べません。", "はい、食べました。"]],
       ["tanuki", "昼ご飯は何時ですか。", "What time is lunch?"],
       ["you", "十二時です。", "Say it's at 12:00.", ["昼ご飯は十二時です。", "十二時ですよ。"], ["二時です。", "晩ご飯は十二時です。"]],

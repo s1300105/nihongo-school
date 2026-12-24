@@ -22,9 +22,9 @@
   "sentences": [
     ["島に小学校があります。", "There's an elementary school on the island.", ["小学校が島にあります。"]],
     ["小学校の子どもは十人です。", "There are 10 children at the elementary school."],
-    ["小学校で泳ぎ方を教えます。", "I'll teach swimming at the elementary school.", ["泳ぎ方を小学校で教えます。"]],
+    ["小学校で泳ぎ方を教えます。", "I'll teach how to swim at the elementary school.", ["泳ぎ方を小学校で教えます。"]],
     ["兄は中学校に行っています。", "My older brother goes to junior high."],
-    ["中学校は島の向こうです。", "The junior high is across from the island."],
+    ["中学校は島の向こうです。", "The junior high is beyond the island."],
     ["来年、中学校に入ります。", "Next year I start junior high.", ["中学校に来年入ります。"]],
     ["高校は町にあります。", "The high school is in town."],
     ["高校まで船で行きます。", "I go to high school by boat.", ["船で高校まで行きます。"]],
@@ -38,7 +38,7 @@
     ["先輩に聞きました。", "I asked an older student."],
     ["先輩は泳ぎ方が上手です。", "The older student swims well."],
     ["先輩と一緒に帰ります。", "I go home with an older student.", ["一緒に先輩と帰ります。"]],
-    ["字がきれいですね。", "Your handwriting is nice."],
+    ["字がきれいですね。", "Your handwriting is nice.", ["字がきれいです。"]],
     ["この字は何ですか。", "What is this character?"],
     ["大きい字で書いてください。", "Please write in big letters."],
     ["漫画を読みます。", "I read manga."],
@@ -52,7 +52,7 @@
     ["漫画を読むようになりました。", "I've started reading manga."],
     ["朝早く起きられるようになりました。", "I can get up early now."],
     ["島の生活に慣れて、よく歩くようになりました。", "I got used to island life and now walk a lot."],
-    ["妹は小学校の一年生です。", "My sister is in the first year of primary school."],
+    ["妹は小学校の一年生です。", "My younger sister is in the first year of elementary school."],
     ["中学校で英語を勉強しました。", "I studied English at junior high.", ["英語を中学校で勉強しました。"]],
     ["高校まで歩いて行きます。", "I walk to high school."],
     ["高校生がたくさん来ました。", "Lots of high school students came."],
@@ -69,7 +69,8 @@
     ["小学校の子どもたちは指で絵をかきます。", "The elementary school kids draw with their fingers.", ["小学校の子どもたちは絵を指でかきます。"]],
     ["小学校は町の真ん中にあります。", "The elementary school is in the middle of the town."],
     ["先輩が小学校を案内しました。", "An older student showed us around the elementary school."],
-    ["高校の場所を教えてください。", "Please tell me where the high school is."]
+    ["高校の場所を教えてください。", "Please tell me where the high school is."],
+    ["子どもに漫画を読んであげました。", "I read a manga to the child.", ["漫画を子どもに読んであげました。"]]
   ],
   "dialogue": [
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],

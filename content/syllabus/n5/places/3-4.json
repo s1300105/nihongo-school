@@ -61,7 +61,7 @@
     ["you", "そうですか。木曜日は来ますか。", "I see. Does it come on Thursday?"],
     ["kappa", "はい。木曜日の午前十一時に行きます。", "Yes. We'll go at 11:00 a.m. on Thursday."],
     ["tanuki", "私も木曜日の八時半に来ますよ。", "I'll come too, at 8:30 on Thursday."],
-    ["you", "ありがとうございます、たぬきさん。", "Thank you, Tanuki."]
+    ["you", "八時半ですか。電車は十一時ですよ。", "8:30? The train is at 11:00."]
   ],
   "questions": [
     ["Which day is there no train?", "Wednesday", "Thursday", "Monday"],
@@ -91,7 +91,7 @@
       ["金曜日の午後は駅に行きます。", "On Friday afternoon I'll go to the station."],
       ["駅から村まで一時間かかります。", "It takes an hour to get from the station to the village."],
       ["[五時]に駅から帰ります。", "四時", "四時半", "I'll head home from the station at 4:00.", "The title says Kappa is home at 5:00, and the way takes an hour, so he leaves at 四時 (4:00)."],
-      ["六時にご飯を食べます。", "I have a meal at 6:00."]
+      ["六時にご飯を食べます。", "I eat a meal at 6:00."]
     ]}
   ]
 }

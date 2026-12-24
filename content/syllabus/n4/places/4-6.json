@@ -2,7 +2,7 @@
   "words": {
     "両方": ["both", "両方ください。", "I'll take both, please."],
     "別": ["another; separate", "別の道で行きましょう。", "Let's go by another road."],
-    "または": ["or", "お茶またはコーヒーを飲みます。", "I'll have tea or coffee."],
+    "または": ["or", "お茶またはコーヒーを飲みます。", "I'll have green tea or coffee."],
     "代わり": ["instead; in place of", "私が代わりに行きます。", "I'll go instead."],
     "都合": ["convenience; how things suit you", "明日の都合はどうですか。", "How does tomorrow suit you?"],
     "無理": ["impossible; too much", "今日は無理です。", "Today is impossible."],
@@ -22,7 +22,7 @@
     ["別の道で行きましょう。", "Let's go by another road."],
     ["別の時間にまた来ます。", "I'll come again at another time.", ["また別の時間に来ます。"]],
     ["これとそれは別です。", "This and that are different things.", ["それとこれは別です。", "それはこれと別です。"]],
-    ["お茶またはコーヒーを飲みます。", "I'll have tea or coffee.", ["コーヒーまたはお茶を飲みます。"]],
+    ["お茶またはコーヒーを飲みます。", "I'll have green tea or coffee.", ["コーヒーまたはお茶を飲みます。"]],
     ["電話または手紙で連絡してください。", "Please get in touch by phone or letter.", ["手紙または電話で連絡してください。"]],
     ["明日または明後日に行きます。", "I'll go tomorrow or the day after."],
     ["私が代わりに行きます。", "I'll go instead.", ["代わりに私が行きます。"]],
@@ -49,9 +49,10 @@
     ["パンの代わりにご飯を食べます。", "I eat rice instead of bread.", ["ご飯をパンの代わりに食べます。"]],
     ["夜おそく出かけてはだめです。", "You mustn't go out late at night."],
     ["店の人は「承知しました」と言いました。", "The shop assistant said, “Certainly.”"],
-    ["お茶または水はいかがですか。", "Would you like tea or water?", ["水またはお茶はいかがですか。"]],
+    ["お茶または水はいかがですか。", "Would you like green tea or water?", ["水またはお茶はいかがですか。"]],
     ["計画を立てるなら、今です。", "If you're going to make a plan, now is the time."],
-    ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."]
+    ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."],
+    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],

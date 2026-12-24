@@ -44,7 +44,7 @@
     ["傘を返してから、パーティーに行きます。", "I'll go to the party after returning the umbrella."],
     ["靴を脱いでから、入ってください。", "Please take off your shoes before you come in."],
     ["お茶を飲んでから、歌を歌いました。", "I sang a song after drinking some green tea."],
-    ["朝ご飯を食べてから、船に乗ります。", "I'll get on the boat after breakfast."],
+    ["朝ご飯を食べてから、船に乗ります。", "I'll get on the boat after eating breakfast."],
     ["手紙を書いてから、出かけます。", "I'll go out after writing a letter."],
     ["パーティーが終わってから、お皿を洗います。", "I'll wash the plates after the party ends."],
     ["服を着てから、出かけました。", "I went out after getting dressed."],
@@ -87,7 +87,7 @@
       ["パーティーは六時からです。", "The party starts at 6:00."],
       ["傘を返してから、出かけます。", "I'll go out after returning the umbrella."],
       ["[六時半]に出かけます。", "五時半", "五分半", "I'll leave at 5:30.", "The title says Kappa leaves at 5:30, so it is 五時半; 六時半 is 6:30."],
-      ["道を歩いて、三十分かかります。", "It's a 30-minute walk along the road."]
+      ["道を歩いて、三十分かかります。", "It takes 30 minutes to walk along the road."]
     ]},
     {"title": "I sang first, then sat down", "lines": [
       ["女の子のパーティーに行きました。", "I went to the girl's party."],

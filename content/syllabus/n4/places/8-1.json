@@ -1,6 +1,6 @@
 {
   "words": {
-    "夢": ["dream", "ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
+    "夢": ["dream", "ゆうべ、楽しい夢を見ました。", "Last night I had a fun dream."],
     "眠る": ["to sleep; to fall asleep", "獏さんは、夜、眠れません。", "Baku can't sleep at night."],
     "寝坊": ["oversleeping", "今朝は寝坊しました。", "I overslept this morning."],
     "おかしい": ["strange; funny; not right", "おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
@@ -18,7 +18,7 @@
     }
   },
   "sentences": [
-    ["ゆうべ、楽しい夢を見ました。", "Last night I had a happy dream."],
+    ["ゆうべ、楽しい夢を見ました。", "Last night I had a fun dream."],
     ["獏さんは、人の夢を食べます。", "Baku eats people's dreams."],
     ["火事の夢を見ました。", "I had a dream about a fire."],
     ["夢の中で、汽車に乗りました。", "In my dream, I rode a steam train.", ["汽車に夢の中で乗りました。"]],
@@ -26,14 +26,14 @@
     ["お嬢さんは、よく眠っていますね。", "Your daughter is sleeping soundly, isn't she?"],
     ["疲れていたので、すぐに眠りました。", "I was tired, so I fell asleep right away."],
     ["今朝は寝坊しました。", "I overslept this morning."],
-    ["寝坊して、バスに遅れました。", "I overslept and missed the bus."],
+    ["寝坊して、バスに遅れました。", "I overslept and was late for the bus."],
     ["かっぱさんは、よく寝坊します。", "Kappa often oversleeps."],
     ["おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
-    ["その話はおかしいですね。", "That story is funny."],
+    ["その話はおかしいですね。", "That story is funny.", ["その話はおかしいです。"]],
     ["電話の音が、ちょっとおかしいです。", "The phone sounds a bit strange."],
     ["少し休んだらどうですか。", "Why don't you rest a little?"],
     ["早く寝たらどうですか。", "Why don't you go to bed early?"],
-    ["お茶を飲んだらどうですか。", "Why don't you have some tea?"],
+    ["お茶を飲んだらどうですか。", "Why don't you have some green tea?"],
     ["お医者さんに聞いたらどうですか。", "Why don't you ask a doctor?"],
     ["獏さんは、夢を食べすぎて眠れません。", "Baku ate too many dreams and can't sleep."],
     ["眠れないので、朝、寝坊してしまいました。", "I couldn't sleep, so I went and overslept in the morning."],
@@ -44,7 +44,7 @@
     ["獏さんが眠れるように、静かにしましょう。", "Let's be quiet so Baku can sleep."],
     ["寝坊しないように、早く寝たらどうですか。", "Why don't you go to bed early so you don't oversleep?"],
     ["夢の話をしたらどうですか。", "Why don't you talk about your dreams?"],
-    ["夜おそくまで起きているのは、おかしいです。", "Staying up so late isn't right."],
+    ["夜おそくまで起きているのは、おかしいです。", "It's strange to stay up until late at night."],
     ["茶屋で、獏さんは夢の話をしました。", "At the teahouse, Baku talked about dreams.", ["獏さんは茶屋で夢の話をしました。"]],
     ["獏さんは、茶屋のいすで眠っていました。", "Baku was sleeping on a chair at the teahouse."],
     ["今夜は、いい夢を見たいです。", "I want to have a nice dream tonight."],
@@ -53,18 +53,22 @@
     ["茶屋を出ようとしたとき、獏さんに会いました。", "Just as we were about to leave the teahouse, we met Baku."],
     ["夢を見ようとしても、見られません。", "Even if I try to dream, I can't."],
     ["文法はむずかしいですが、おもしろいです。", "Grammar is hard, but interesting."],
-    ["発音が上手ですね。", "Your pronunciation is good."],
+    ["発音が上手ですね。", "Your pronunciation is good.", ["発音が上手です。"]],
     ["毎日、文法の復習をします。", "I review grammar every day.", ["文法の復習を毎日します。"]],
     ["この文法は簡単です。", "This grammar is easy."],
     ["日本語の発音は難しいですか。", "Is Japanese pronunciation difficult?"],
     ["発音を練習します。", "I practice pronunciation."],
-    ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."]
+    ["寝坊しないように、気をつけます。", "I'll be careful not to oversleep."],
+    ["獏さんに、もっと眠るように言いました。", "I told Baku to sleep more.", ["もっと眠るように獏さんに言いました。"]],
+    ["疲れているのに、眠れません。", "Even though I'm tired, I can't sleep."],
+    ["昨日は十時間も眠りました。", "Yesterday I slept a whole 10 hours."],
+    ["電気をつけたまま、眠りました。", "I slept with the light on."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],
     ["kappa", "夢を食べるの？おもしろいね。", "You eat dreams? How interesting."],
     ["baku", "はい。でも、おなかがおかしくて……。今朝は寝坊もしました。", "Yes. But my stomach feels strange… I overslept this morning, too."],
-    ["you", "お茶を飲んだらどうですか。", "Why don't you have some tea?"],
+    ["you", "お茶を飲んだらどうですか。", "Why don't you have some green tea?"],
     ["baku", "ありがとうございます。……でも、まだ眠れません。", "Thank you. … But I still can't sleep."],
     ["kappa", "じゃ、私たちの旅行の話をしたらどう？", "Then why don't we tell you about our trip?"]
   ],
@@ -76,11 +80,11 @@
   "homework": [
     ["少し[休むら]どうですか。", "休んだら", "休んで", "Why don't you rest a little?", "Use the た-form + ら: 休んだらどうですか."],
     ["早く[寝ますら]どうですか。", "寝たら", "寝るなら", "Why don't you go to bed early?", "Use the た-form + ら: 寝たらどうですか."],
-    ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some tea?", "A suggestion is about now: 〜たらどうですか."],
+    ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some green tea?", "A suggestion is about now: 〜たらどうですか."],
     ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
   ],
   "translate": [
-    ["Last night I had a happy dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
+    ["Last night I had a fun dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
     ["I overslept this morning.", "今朝は[失敗]しました。", "寝坊", "寝坊な", "The teacher wrote “overslept”, so it is 寝坊しました; 失敗 is making a mistake."],
     ["My stomach feels a bit strange.", "おなかがちょっと[おいしい]です。", "おかしい", "おかしいな", "The teacher wrote “strange”, so it is おかしい; おいしい means delicious."],
     ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています; 起きています means “is awake”."]
@@ -92,7 +96,7 @@
       ["今朝は寝坊もしました。", "Baku overslept this morning too."]
     ]},
     {"title": "A suggestion", "lines": [
-      ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some tea?”", "Use the た-form + ら: 飲んだらどうですか."],
+      ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some green tea?”", "Use the た-form + ら: 飲んだらどうですか."],
       ["でも、獏さんはまだ眠れませんでした。", "But Baku still couldn't sleep."],
       ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell Baku about our trip."]
     ]}

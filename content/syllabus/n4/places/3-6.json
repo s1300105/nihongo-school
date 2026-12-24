@@ -22,13 +22,13 @@
     ["夜は冷えます。", "It gets cold at night."],
     ["水が冷えました。", "The water is cold now."],
     ["手が冷えました。", "My hands got cold."],
-    ["夕方は少し冷えますね。", "It gets a little cool in the evening."],
+    ["夕方は少し冷えますね。", "It gets a little cool in the evening.", ["夕方は少し冷えます。"]],
     ["湯を飲みます。", "I'll drink hot water."],
-    ["この湯は少しぬるいです。", "This hot water is a little lukewarm."],
+    ["この湯は少しぬるいです。", "This water is a little lukewarm."],
     ["湯がありません。", "There's no hot water."],
     ["熱い湯に入ります。", "I'll take a hot bath."],
     ["湯を沸かします。", "I'll boil some water."],
-    ["お茶を飲みますから、湯を沸かしましょう。", "We're having tea, so let's boil water."],
+    ["お茶を飲みますから、湯を沸かしましょう。", "We're having green tea, so let's boil water."],
     ["台所で湯を沸かしました。", "I boiled water in the kitchen.", ["湯を台所で沸かしました。"]],
     ["湯が沸きました。", "The water has boiled."],
     ["湯はもう沸きましたか。", "Has the water boiled yet?", ["もう湯は沸きましたか。"]],
@@ -62,7 +62,7 @@
     ["九時に勉強を始めました。", "I started studying at 9:00.", ["勉強を九時に始めました。"]],
     ["水道の水は冷たいです。", "The tap water is cold."],
     ["祖母と一緒に花を植えました。", "I planted flowers with my grandmother.", ["花を祖母と一緒に植えました。", "一緒に祖母と花を植えました。"]],
-    ["ごみを捨てたとき、花を見ました。", "When I threw away the rubbish, I saw the flowers."],
+    ["ごみを捨てたとき、花を見ました。", "When I threw away the trash, I saw the flowers."],
     ["折れた枝のそばに花を植えました。", "I planted flowers beside the broken branch.", ["花を折れた枝のそばに植えました。"]]
   ],
   "dialogue": [
@@ -71,7 +71,7 @@
     ["you", "水をかけましたから、涼しいですね。", "We put water on it, so it's cool."],
     ["zashiki", "この花は、私が育てたんだよ。", "I grew these flowers."],
     ["kappa", "おなかが空いたね。", "I'm hungry."],
-    ["zashiki", "じゃ、湯を沸かすね。お茶を飲もう。", "Then I'll boil some water. Let's have tea."],
+    ["zashiki", "じゃ、湯を沸かすね。お茶を飲もう。", "Then I'll boil some water. Let's have green tea."],
     ["you", "水道の水を止めますね。", "I'll turn off the tap."]
   ],
   "questions": [
@@ -100,7 +100,7 @@
     {"title": "Tea", "lines": [
       ["私はおなかが空きました。", "I got hungry."],
       ["ワラシさんが湯を[止めました]。", "沸かしました", "沸くました", "Warashi boiled some water.", "To make tea, Warashi boiled water: 沸かしました."],
-      ["みんなでお茶を飲みました。", "We all had tea."]
+      ["みんなでお茶を飲みました。", "We all had green tea."]
     ]}
   ],
   "call": {
@@ -110,8 +110,8 @@
     "lines": [
       ["zashiki", "もしもし、ワラシだよ。今、どこにいる？", "Hello, it's Warashi. Where are you now?"],
       ["you", "庭にいます。", "Say you're in the garden.", ["今、庭にいます。", "庭です。"], ["台所にいます。", "庭にあります。"]],
-      ["zashiki", "湯が沸いたよ。お茶とお菓子、どちらがいい？", "The water has boiled. Which would you like, tea or sweets?"],
-      ["you", "お茶がいいです。", "Say you'd like tea.", ["お茶をください。", "お茶です。"], ["湯がいいです。", "お菓子がいいです。"]],
+      ["zashiki", "湯が沸いたよ。お茶とお菓子、どちらがいい？", "The water has boiled. Which would you like, green tea or sweets?"],
+      ["you", "お茶がいいです。", "Say you'd like green tea.", ["お茶をください。", "お茶をおねがいします。", "お茶です。"], ["湯がいいです。", "お菓子がいいです。"]],
       ["zashiki", "庭の水道の水は止めた？", "Did you turn off the garden tap?"],
       ["you", "はい、止めました。", "Say yes, you turned it off.", ["止めました。"], ["はい、始めました。", "いいえ、止めました。"]],
       ["zashiki", "ありがとう。じゃ、台所に来てね。", "Thanks. Come to the kitchen, then."],

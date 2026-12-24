@@ -58,11 +58,12 @@
     ["紙に名前が書いてあります。", "A name is written on the paper.", ["名前が紙に書いてあります。"]],
     ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],
     ["夏は冷房をつけます。", "In summer I turn on the air conditioning."],
-    ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]]
+    ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]],
+    ["新しい棚がほしい。", "I want a new shelf."]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],
-    ["you", "畳の部屋ですね。棚に人形が飾ってありますね。", "A tatami room. Dolls have been set out on the shelf."],
+    ["you", "畳の部屋ですね。棚に人形が飾ってありますね。", "It's a tatami room. There are dolls set out on the shelf."],
     ["zashiki", "うん。家族が飾ったんだよ。", "Yeah. My family put them there."],
     ["kappa", "押し入れに布団が入れてあるね。", "The futons have been put away in the closet."],
     ["zashiki", "それから、引き出しに写真が入れてあるよ。", "And there's a photo put away in the drawer."],
@@ -83,7 +84,7 @@
   "translate": [
     ["I sleep on a futon.", "[畳]で寝ます。", "布団", "布団に", "The teacher wrote “futon”, so it is 布団; 畳 is the straw floor mat."],
     ["There are books on the shelf.", "[押し入れ]に本があります。", "棚", "棚な", "The teacher wrote “shelf”, so it is 棚; 押し入れ is the closet."],
-    ["I put flowers out.", "花を[捨てました]。", "飾りました", "飾るました", "The teacher wrote “put out” (to show), so it is 飾りました; 捨てました means threw away."],
+    ["I put flowers out.", "花を[捨てました]。", "飾りました", "飾るました", "The teacher wrote “put flowers out” (to show them), so it is 飾りました; 捨てました means threw away."],
     ["What a cute doll.", "かわいい[布団]ですね。", "人形", "人形な", "The teacher wrote “doll”, so it is 人形; 布団 is a futon."]
   ],
   "essay": [

@@ -40,7 +40,7 @@
     ["怖い話を聞きました。", "I heard a scary story."],
     ["怖くないですよ。", "It's not scary.", ["怖くないです。"]],
     ["友達とテニスをしました。", "I played tennis with a friend.", ["テニスを友達としました。"]],
-    ["テニスが上手ですね。", "You're good at tennis."],
+    ["テニスが上手ですね。", "You're good at tennis.", ["テニスが上手です。"]],
     ["海岸でテニスをします。", "We play tennis on the coast.", ["テニスを海岸でします。"]],
     ["テニスは楽しいです。", "Tennis is fun."],
     ["ここは浅いし、安全です。", "It's shallow here, and safe too."],
@@ -51,14 +51,15 @@
     ["サラダもあるし、ケーキもあります。", "There's salad, and there's cake too."],
     ["ここはずいぶん浅いです。", "It's quite shallow here."],
     ["この海は非常に深いです。", "This sea is extremely deep."],
-    ["ここは美しいし、安全です。", "It's beautiful here, and it's safe."]
+    ["ここは美しいし、安全です。", "It's beautiful here, and it's safe."],
+    ["海よりプールのほうが安全です。", "The pool is safer than the sea.", ["プールのほうが海より安全です。"]]
   ],
   "dialogue": [
     ["kid", "今日は泳ぎません。大きい鳥が怖いし。", "I'm not swimming today. I'm scared of the big bird."],
     ["karakasa", "大丈夫だよ。ここは浅いし、安全だよ。", "It's all right. It's shallow here, and safe."],
     ["kappa", "私が水泳を教えるよ。", "I'll teach you to swim."],
     ["you", "でも、あそこは深いし、危険ですね。", "But it's deep over there, and dangerous."],
-    ["karakasa", "うん。ここで泳ぐんだよ。", "Right. Here is where we swim."],
+    ["karakasa", "うん。ここで泳ぐんだよ。", "Right. This is where we swim."],
     ["kid", "じゃ、泳ぎます！", "Then I'll swim!"]
   ],
   "questions": [
@@ -75,7 +76,7 @@
   "translate": [
     ["It's shallow here.", "ここは[深い]です。", "浅い", "浅いな", "The teacher wrote “shallow”, so it is 浅い; 深い means deep."],
     ["The sea at night is dangerous.", "夜の海は[安全]です。", "危険", "危険な", "The teacher wrote “dangerous”, so it is 危険; 安全 means safe."],
-    ["Kappa is a good swimmer.", "かっぱさんは[テニス]が上手です。", "水泳", "水泳を", "The teacher wrote “swimming”, so it is 水泳; テニス is tennis."],
+    ["Kappa is a good swimmer.", "かっぱさんは[テニス]が上手です。", "水泳", "水泳を", "The teacher wrote “swimmer”, so it is 水泳; テニス is tennis."],
     ["I'm scared of the big bird.", "大きい鳥が[好き]です。", "怖い", "怖いな", "The teacher wrote “scared”, so it is 怖い; 好き means like."]
   ],
   "essay": [

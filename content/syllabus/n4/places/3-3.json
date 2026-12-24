@@ -7,7 +7,7 @@
     "倒れる": ["to fall over", "強い風で木が倒れました。", "The tree fell over in the strong wind."],
     "汚れる": ["to get dirty", "手が汚れました。", "My hands got dirty."],
     "捨てる": ["to throw away", "古い紙を捨てます。", "I'll throw away the old paper."],
-    "ごみ": ["trash; rubbish", "ごみはここに捨ててください。", "Please throw trash away here."]
+    "ごみ": ["trash", "ごみはここに捨ててください。", "Please throw trash away here."]
   },
   "grammar": {
     "G128": {
@@ -44,19 +44,20 @@
     ["壊れた物を捨てました。", "I threw away the broken things."],
     ["これは捨てません。", "I won't throw this away."],
     ["ごみはここに捨ててください。", "Please throw trash away here."],
-    ["ごみが多いですね。", "There's a lot of trash."],
+    ["ごみが多いですね。", "There's a lot of trash.", ["ごみが多いです。"]],
     ["ごみを外に出しました。", "I took the trash outside.", ["外にごみを出しました。"]],
     ["時計が壊れました。でも、私は時計を壊しませんでした。", "The clock broke. But I didn't break it."],
     ["いすが壊れました。かっぱさんがいすを壊しました。", "The chair broke. Kappa broke the chair."],
-    ["公園でごみを拾いました。", "I picked up rubbish in the park.", ["ごみを公園で拾いました。"]],
+    ["公園でごみを拾いました。", "I picked up trash in the park.", ["ごみを公園で拾いました。"]],
     ["紙を片付けた訳を話しました。", "I explained why I tidied away the papers."],
-    ["ぬれたごみを捨てました。", "I threw away the wet rubbish."]
+    ["ぬれたごみを捨てました。", "I threw away the wet trash."],
+    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],
     ["kappa", "この時計、壊れたよ。", "Oh, the clock broke."],
     ["zashiki", "それは古いですから、捨てます。", "That's old, so I'll throw it away."],
-    ["you", "このお皿も割れましたね。", "This plate cracked too."],
+    ["you", "このお皿も割れましたね。", "This plate broke too."],
     ["kappa", "箱が倒れた！", "A box fell over!"],
     ["you", "かっぱさん、大丈夫ですか。", "Kappa, are you all right?"],
     ["kappa", "うん、大丈夫だよ。", "Yeah, I'm all right."],

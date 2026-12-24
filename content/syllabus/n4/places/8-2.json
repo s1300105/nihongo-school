@@ -1,15 +1,15 @@
 {
   "words": {
-    "以上": ["or more; at least", "三時間以上歩きました。", "We walked for at least three hours."],
+    "以上": ["or more; at least", "三時間以上歩きました。", "We walked for three hours or more."],
     "以外": ["except; other than", "獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
-    "こう": ["like this; this way", "石に、こう書いてあります。", "It's written like this on the stone."],
+    "こう": ["like this; this way", "石に、こう書いてあります。", "This is what's written on the stone."],
     "そんな": ["that kind of; such", "そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
     "あんな": ["that kind of (over there)", "あんな大きい湖は初めてです。", "It's my first time seeing a lake that big."],
     "ああ": ["like that; that way", "先生はああ言いました。", "That's what the teacher said."],
     "湖": ["lake", "山の向こうに、湖があります。", "There's a lake beyond the mountain."],
     "経済": ["economy; economics", "経済の本を読みます。", "I read books about economics."],
-    "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is tea."],
-    "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
+    "産業": ["industry", "この町の産業は、お茶です。", "This town's industry is green tea."],
+    "生産": ["production", "この町は、お茶の生産で有名です。", "This town is famous for producing green tea."],
     "工業": ["manufacturing (making things in factories)", "この町は工業の町です。", "This town is an industrial town."],
     "以下": ["… or less; at most", "子どもは十歳以下です。", "The children are 10 or under."]
   },
@@ -24,18 +24,18 @@
     }
   },
   "sentences": [
-    ["三時間以上歩きました。", "We walked for at least three hours."],
-    ["百人以上の客が来ました。", "At least 100 guests came."],
+    ["三時間以上歩きました。", "We walked for three hours or more."],
+    ["百人以上の客が来ました。", "100 or more guests came."],
     ["十キロ以上は歩けません。", "I can't walk 10 kilometers or more."],
     ["獏さんは、夢以外、何も食べません。", "Baku eats nothing except dreams."],
     ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."],
     ["日曜日以外は、毎日働きます。", "I work every day except Sunday."],
-    ["石に、こう書いてあります。", "It's written like this on the stone.", ["こう石に書いてあります。"]],
+    ["石に、こう書いてあります。", "This is what's written on the stone.", ["こう石に書いてあります。"]],
     ["こうすれば、よく眠れます。", "If you do it this way, you'll sleep well."],
     ["こう持ってください。", "Please hold it like this."],
     ["そんな話は初めて聞きました。", "It's my first time hearing a story like that."],
     ["そんな物は食べません。", "I don't eat things like that."],
-    ["そんな夢を見たんですか。", "You had a dream like that?"],
+    ["そんな夢を見たんですか。", "You had a dream like that?", ["そんな夢を見ましたか。"]],
     ["あんな大きい湖は初めてです。", "It's my first time seeing a lake that big."],
     ["あんな高い山に登りたいです。", "I want to climb a high mountain like that."],
     ["あんな静かな町に住みたいです。", "I'd like to live in a quiet town like that."],
@@ -47,10 +47,10 @@
     ["湖をごらんになりましたか。", "Have you seen the lake?"],
     ["経済の本を読みます。", "I read books about economics."],
     ["大学で経済を勉強しました。", "I studied economics at university.", ["経済を大学で勉強しました。"]],
-    ["この町の産業は、お茶です。", "This town's industry is tea."],
+    ["この町の産業は、お茶です。", "This town's industry is green tea."],
     ["古い町には、いろいろな産業があります。", "The old town has all kinds of industries."],
-    ["この町は、お茶の生産で有名です。", "This town is famous for producing tea."],
-    ["お茶の生産は、春に始まります。", "Tea production starts in spring."],
+    ["この町は、お茶の生産で有名です。", "This town is famous for producing green tea."],
+    ["お茶の生産は、春に始まります。", "Green tea production starts in spring."],
     ["湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."],
     ["獏さんはもう着いたはずです。", "Baku should have arrived already."],
     ["夜は、湖のそばは涼しいはずです。", "It should be cool by the lake at night."],
@@ -60,13 +60,13 @@
     ["そんな夢は見たくありません。", "I don't want to have a dream like that."],
     ["あんな人になりたいです。", "I want to be a person like that."],
     ["ああ書いてありますが、湖は遠いです。", "It says that, but the lake is far."],
-    ["この町の経済は、お茶の生産で動いています。", "This town's economy runs on tea production."],
+    ["この町の経済は、お茶の生産で動いています。", "This town's economy runs on green tea production."],
     ["新しい産業には、新しい技術が必要です。", "New industries need new technology."],
     ["獏さんは、夢ばかり食べます。", "Baku eats nothing but dreams."],
     ["かっぱさんは、食べてばかりいます。", "Kappa does nothing but eat."],
     ["この道は、坂ばかりです。", "This road is nothing but slopes."],
     ["湖のそばは、木ばかりです。", "There's nothing but trees by the lake."],
-    ["動物園には百以上の動物がいます。", "There are at least 100 animals at the zoo."],
+    ["動物園には百以上の動物がいます。", "There are 100 or more animals at the zoo."],
     ["あんな長いひげは珍しいです。", "A beard that long is rare."],
     ["そんな寝坊は困ります。", "Oversleeping like that is a problem."],
     ["日本の人口は一億人以上です。", "Japan has a population of at least 100 million."],
@@ -75,15 +75,16 @@
     ["この国は工業が盛んです。", "Manufacturing is big in this country."],
     ["子どもは十歳以下です。", "The children are 10 or under."],
     ["三人以下で来てください。", "Please come in groups of three or fewer."],
-    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."]
+    ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."],
+    ["湖まで歩いて行く必要があります。", "You need to walk to the lake."]
   ],
   "dialogue": [
-    ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. It's written like this on the stone: “Two kilometers to the lake.”"],
+    ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. This is what's written on the stone: “Two kilometers to the lake.”"],
     ["baku", "湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."],
     ["you", "獏さんは、夢以外、何も食べませんか。", "Baku, don't you eat anything except dreams?"],
     ["baku", "はい。でも、今日は食べすぎました。", "No. But today I ate too many."],
     ["kappa", "そんなに食べたら、おなかがおかしくなるよ。", "If you eat that many, your stomach will feel strange."],
-    ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see a lake as big as that over there."]
+    ["you", "向こうに、あんな大きい湖が見えますよ。", "You can see such a big lake over there."]
   ],
   "questions": [
     ["What is written on the stone?", "Two kilometers to the lake", "10 kilometers to the town", "No entry"],
@@ -97,10 +98,10 @@
     ["獏さんは、夢[以上]、何も食べません。", "以外", "以下", "Baku eats nothing except dreams.", "“Except” is 以外; 以上 means “or more”."]
   ],
   "translate": [
-    ["We walked for at least three hours.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “at least three hours”, so it is 以上; 以外 means except."],
+    ["We walked for three hours or more.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “three hours or more”, so it is 以上; 以外 means except."],
     ["There's a lake beyond the mountain.", "山の向こうに、[海]があります。", "湖", "湖な", "The teacher wrote “lake”, so it is 湖; 海 is the sea."],
     ["I don't eat things like that.", "[こう]物は食べません。", "そんな", "そう", "Before a noun, “like that” is そんな; こう (like this) goes with a verb."],
-    ["This town is famous for producing tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産; 経済 is the economy."]
+    ["This town is famous for producing green tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産; 経済 is the economy."]
   ],
   "essay": [
     {"title": "The stone sign", "lines": [
@@ -109,7 +110,7 @@
       ["獏さんは「湖は、この道の向こうに[あるのはず]です」と言いました。", "あるはず", "あったはず", "Baku said, “The lake should be beyond this road.”", "A verb goes straight before はず: あるはずです."]
     ]},
     {"title": "The lake", "lines": [
-      ["少し歩くと、[あれ]大きい湖が見えました。", "あんな", "あそこ", "After walking a little, we saw a lake as big as that.", "あれ alone can't modify 大きい湖. Use あんな."],
+      ["少し歩くと、[あれ]大きい湖が見えました。", "あんな", "あそこ", "After walking a little, we saw such a big lake.", "あれ alone can't modify 大きい湖. Use あんな."],
       ["湖の水は、とても冷たかったです。", "The lake water was very cold."],
       ["かっぱさん以外、みんな疲れました。", "Everyone except Kappa got tired."]
     ]}
@@ -118,9 +119,9 @@
     "who": "tengu",
     "about": "Tengu is resting on a rock by the stone signpost.",
     "lines": [
-      ["tengu", "こんばんは。どこへ行く？", "Good evening. Where are you headed?"],
+      ["tengu", "こんばんは。どこへ行く？", "Good evening. Where are you going?"],
       ["you", "湖まで行きます。", "Say you're going to the lake.", ["湖へ行きます。", "湖です。"], ["湖まで来ます。", "海まで行きます。"]],
-      ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is at least two kilometers from here."],
+      ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is two kilometers or more from here."],
       ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
       ["tengu", "そうか。湖のそばは涼しいはずだよ。", "I see. It should be cool by the lake."],
       ["you", "ありがとうございます。行ってみます。", "Thank Tengu and say you'll go and see.", ["どうもありがとうございます。行ってみます。"], ["ありがとうございます。来てみます。", "ごめんなさい。行ってみます。"]],

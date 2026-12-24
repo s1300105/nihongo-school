@@ -51,7 +51,8 @@
     ["みんなで笑って、気分がよくなりました。", "Everyone laughed and I felt better."],
     ["確かに、それが理由です。", "Indeed, that's the reason."],
     ["みんなの意見を説明しました。", "I explained everyone's opinions."],
-    ["反対の理由を説明してください。", "Please explain the reason you're against it."]
+    ["反対の理由を説明してください。", "Please explain the reason you're against it."],
+    ["カサさんに理由を説明してあげました。", "I explained the reason to Kasa.", ["理由をカサさんに説明してあげました。"]]
   ],
   "dialogue": [
     ["kappa", "カサさん、どこで大きい鳥を見たか教えて。", "Kasa, tell us where you saw the big bird."],

@@ -24,8 +24,8 @@
     ["大人が子どもに注意しました。", "A grown-up warned the children.", ["子どもに大人が注意しました。"]],
     ["道に注意してください。", "Please watch the road."],
     ["かっぱさんは熱があります。", "Kappa has a fever."],
-    ["熱が高いです。", "The fever is high."],
-    ["熱はもうありません。", "The fever has gone.", ["もう熱はありません。"]],
+    ["熱が高いです。", "My fever is high."],
+    ["熱はもうありません。", "The fever is gone now.", ["もう熱はありません。"]],
     ["昨日から熱があります。", "I've had a fever since yesterday.", ["熱が昨日からあります。"]],
     ["具合はどうですか。", "How are you feeling?"],
     ["具合が悪いです。", "I don't feel well."],
@@ -68,7 +68,8 @@
     ["早く寝たほうがいいです。", "You'd better go to bed early."],
     ["医者に行ったほうがいい。", "You'd better see a doctor."],
     ["このごろ、眠いです。", "I've been sleepy lately."],
-    ["浅い所で泳いだほうがいいです。", "You'd better swim in a shallow place."]
+    ["浅い所で泳いだほうがいいです。", "You'd better swim in a shallow place."],
+    ["注意してくれてありがとう。", "Thanks for warning me."]
   ],
   "dialogue": [
     ["guard", "かっぱさん、具合はどうですか。", "Kappa, how are you feeling?"],

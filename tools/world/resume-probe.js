@@ -1,5 +1,5 @@
 // Compare the same frame, including water and shadows, without advancing any animations.
-export function resumeProbe({ world, focus, draw, gl }) {
+export async function resumeProbe({ world, focus, draw, gl }) {
   const w = gl.drawingBufferWidth,
     h = gl.drawingBufferHeight;
   const read = () => {
@@ -20,7 +20,7 @@ export function resumeProbe({ world, focus, draw, gl }) {
     if (radius !== 50 && (keep.size === last || keep.size === loaded.length))
       continue;
     last = keep.size;
-    world.rebatch((id) => keep.has(id));
+    await world.selectTiles((id) => keep.has(id));
     draw();
     const px = read();
     let diff = 0;

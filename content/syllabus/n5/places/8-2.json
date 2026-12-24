@@ -23,13 +23,13 @@
     ["たぬきさんのお弁当は大きいですね。", "Tanuki's bento is big, isn't it?"],
     ["お弁当はかばんの中にあります。", "The bentos are in the bag."],
     ["十二時にお弁当を食べます。", "We eat our bento at 12:00.", ["お弁当を十二時に食べます。"]],
-    ["今日のお弁当は何ですか。", "What's in today's bento?"],
+    ["今日のお弁当は何ですか。", "What is today's bento?"],
     ["はい、いただきます。", "Yes, I'll have some, thank you."],
     ["お茶ですか。いただきます。", "Green tea? I'll have some, thank you."],
     ["お弁当です。いただきます。", "Here's the bento. Let's eat!"],
     ["ごちそうさまでした。おいしかったです。", "Thank you for the meal. It was delicious."],
     ["きつねさん、お弁当、ごちそうさまでした。", "Kitsune, thank you for the bento meal."],
-    ["ごちそうさまでした。とてもおいしいお弁当でした。", "Thank you for the meal. It was a very good bento."],
+    ["ごちそうさまでした。とてもおいしいお弁当でした。", "Thank you for the meal. It was a really delicious bento."],
     ["てんぐさんはお酒が好きです。", "Tengu likes sake."],
     ["かっぱさんはお酒を飲みません。", "Kappa doesn't drink alcohol."],
     ["子供はお酒を飲んではいけません。", "Children must not drink alcohol."],
@@ -65,7 +65,7 @@
     ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
     ["肉を三百グラムください。", "300 grams of meat, please."],
     ["魚を五百グラム買いました。", "I bought 500 grams of fish."],
-    ["お弁当を食べたあとで、熱いお茶を飲みました。", "After eating my bento, I drank hot tea."]
+    ["お弁当を食べたあとで、熱いお茶を飲みました。", "After eating my bento, I drank hot green tea."]
   ],
   "dialogue": [
     ["kitsune", "十二時ですね。ここでお弁当を食べましょう。", "It's 12:00. Let's eat our bento here."],
@@ -97,7 +97,7 @@
       ["今朝、きつねさんはお弁当を四つ作りました。", "This morning Kitsune made four bentos."],
       ["たぬきさんと、きつねさんと、友達と、私のお弁当です。", "They're for Tanuki, Kitsune, my friend and me."],
       ["十二時に、[三人]でお弁当を食べました。", "四人", "四つ", "At 12:00 the four of us ate our bentos.", "There are four bentos, for Tanuki, Kitsune, Kappa's friend and Kappa, so it is 四人."],
-      ["ごちそうさまでした。とてもおいしかったです。", "Thank you for the meal. It was very good."]
+      ["ごちそうさまでした。とてもおいしかったです。", "Thank you for the meal. It was really delicious."]
     ]},
     {"title": "What we did after lunch at the rest hut", "lines": [
       ["お弁当を食べたあとで、お茶を飲みました。", "After eating our bento, we drank green tea."],

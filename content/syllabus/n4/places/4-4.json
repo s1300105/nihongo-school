@@ -7,7 +7,7 @@
     "上がる": ["to go up; to rise", "海の水が上がりました。", "The sea water rose."],
     "下がる": ["to go down; to fall", "海の水が下がりました。", "The sea water went down."],
     "立てる": ["to stand (something) up", "門の前に木を立てました。", "I stood a post up in front of the gate."],
-    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The village has a high share of children."]
+    "割合": ["rate; proportion", "村は子どもの割合が高いです。", "The share of children in the village is high."]
   },
   "grammar": {
     "G131": {
@@ -27,7 +27,7 @@
     ["かっぱさんが頭を打ちました。", "Kappa hit his head."],
     ["箱を下に下げました。", "I lowered the box.", ["下に箱を下げました。"]],
     ["電灯を下げてください。", "Please lower the lamp."],
-    ["かばんを手に下げて歩きました。", "I walked with my bag hanging from my hand.", ["手にかばんを下げて歩きました。"]],
+    ["かばんを手に下げて歩きました。", "I walked along, carrying my bag in my hand.", ["手にかばんを下げて歩きました。"]],
     ["海の水が上がりました。", "The sea water rose."],
     ["二階に上がってください。", "Please go upstairs."],
     ["熱が上がりました。", "My fever went up."],
@@ -37,22 +37,22 @@
     ["門の前に木を立てました。", "I stood a post up in front of the gate.", ["木を門の前に立てました。"]],
     ["本を立てておきましょう。", "Let's stand the books up."],
     ["かさを立てておきます。", "I'll stand the umbrella up."],
-    ["村は子どもの割合が高いです。", "The village has a high share of children."],
+    ["村は子どもの割合が高いです。", "The share of children in the village is high."],
     ["大人の割合は少ないです。", "The share of grown-ups is small."],
     ["子どもの割合が上がりました。", "The share of children went up."],
     ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back."],
     ["急げば、間に合います。", "If we hurry, we'll make it."],
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
-    ["みんなで力を出せば、早く終わります。", "If we all work together, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
+    ["みんなで力を出せば、早く終わります。", "If we all use our strength, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],
     ["水が上がれば、高い所に逃げます。", "If the water rises, we'll run somewhere high."],
-    ["木を立てれば、大丈夫です。", "If we stand up posts, it'll be all right."],
+    ["木を立てれば、大丈夫です。", "If we put up posts, it'll be all right."],
     ["川に石を投げました。", "I threw a stone into the river.", ["石を川に投げました。"]],
     ["かっぱさんは手で机を打ちました。", "Kappa hit the desk with his hand.", ["かっぱさんは机を手で打ちました。"]],
     ["頭を下げました。", "I bowed my head."],
-    ["夜になって、熱が下がりました。", "At night, the fever went down."],
+    ["夜になって、熱が下がりました。", "When night came, my fever went down."],
     ["クラスの女の子の割合は半分です。", "Half of the class are girls."],
     ["石を遠くに投げました。", "I threw a stone far away.", ["遠くに石を投げました。"]],
-    ["季節が変われば、天気も変わります。", "If the season changes, the weather changes too."],
+    ["季節が変われば、天気も変わります。", "When the season changes, the weather changes too."],
     ["早く支度すれば、間に合います。", "If we get ready quickly, we'll make it."],
     ["もし雨が降れば、ここで待ちます。", "If it rains, I'll wait here.", ["雨がもし降れば、ここで待ちます。"]],
     ["水がなくなれば、買いに行きます。", "If the water runs out, I'll go buy some."]
@@ -90,7 +90,7 @@
     ]},
     {"title": "Amabie's worry", "lines": [
       ["アマビエさんは、時間が足りないかもしれないと思いました。", "Amabie thought there might not be enough time."],
-      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all work together, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
+      ["でも、みんなで力を出せば、[危険です]。", "大丈夫です", "大丈夫な", "But if we all use our strength, it'll be all right.", "Working together makes it go well, so it is 大丈夫です."],
       ["アマビエさんはうれしそうでした。", "Amabie looked happy."]
     ]}
   ],

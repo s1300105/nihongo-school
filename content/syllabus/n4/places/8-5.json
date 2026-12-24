@@ -8,7 +8,7 @@
     "リポート": ["report (paper)", "旅行のリポートを書きました。", "I wrote a report on the trip."],
     "テキスト": ["textbook", "日本語のテキストを読みます。", "I read a Japanese textbook."],
     "文学": ["literature", "獏さんは、文学が好きです。", "Baku likes literature."],
-    "講義": ["lecture", "大学で文学の講義を聞きました。", "I attended a literature lecture at university."],
+    "講義": ["lecture", "大学で文学の講義を聞きました。", "I listened to a literature lecture at university."],
     "医学": ["medicine (the study)", "友達は大学で医学を勉強します。", "My friend studies medicine at university."]
   },
   "grammar": {
@@ -38,7 +38,7 @@
     ["テキストの文法を勉強します。", "I study the grammar in the textbook."],
     ["発音を練習することは大切です。", "Practicing pronunciation is important."],
     ["獏さんは、文学が好きです。", "Baku likes literature."],
-    ["大学で文学の講義を聞きました。", "I attended a literature lecture at university.", ["文学の講義を大学で聞きました。"]],
+    ["大学で文学の講義を聞きました。", "I listened to a literature lecture at university.", ["文学の講義を大学で聞きました。"]],
     ["講義の後で、リポートを書きました。", "After the lecture, I wrote a report.", ["リポートを講義の後で書きました。"]],
     ["日記を書くことが好きです。", "I like writing a diary."],
     ["趣味は小説を読むことです。", "My hobby is reading novels."],
@@ -52,13 +52,18 @@
     ["日本の地理のテキストは、おもしろいです。", "The textbook on Japanese geography is interesting."],
     ["文学の講義で、文法の話も聞きました。", "In the literature lecture, I also heard about grammar.", ["文法の話も文学の講義で聞きました。"]],
     ["日本の文学は、英語にたくさん翻訳されました。", "A lot of Japanese literature has been translated into English."],
-    ["大学で法律の講義を聞きました。", "I attended a lecture on law at university.", ["法律の講義を大学で聞きました。"]],
+    ["大学で法律の講義を聞きました。", "I listened to a lecture on law at university.", ["法律の講義を大学で聞きました。"]],
     ["あんなおもしろい小説は珍しいです。", "A novel as interesting as that is rare."],
     ["辞典を使って試験を受けました。", "I took the exam using a dictionary."],
     ["このあいだ、泥棒の小説を読みました。", "I read a novel about a thief the other day."],
     ["友達は大学で医学を勉強します。", "My friend studies medicine at university.", ["友達は医学を大学で勉強します。"]],
     ["医学の本を読みました。", "I read a book on medicine."],
-    ["医学の講義に出席しました。", "I attended a lecture on medicine."]
+    ["医学の講義に出席しました。", "I attended a lecture on medicine."],
+    ["日本語の小説が読めるようになりました。", "I can read Japanese novels now."],
+    ["今、日記を書いているところです。", "I'm just writing my diary now.", ["日記を今、書いているところです。"]],
+    ["去年、日記を書きはじめました。", "I started writing a diary last year.", ["日記を去年書きはじめました。"]],
+    ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
+    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

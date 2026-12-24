@@ -2,7 +2,7 @@
   "words": {
     "なる": ["to become, to get (dark, cold …)", "空が暗くなりました。", "The sky has gotten dark."],
     "〜ぐらい": ["about (an amount, a length of time)", "三十分ぐらいで、空が青くなりました。", "In about 30 minutes, the sky turned blue."],
-    "嫌": ["unpleasant, awful; not wanted", "雨は嫌ですね。", "Rain is no fun, is it?"],
+    "嫌": ["unpleasant, awful; not wanted", "雨は嫌ですね。", "Rain is unpleasant, isn't it?"],
     "要る": ["to need", "傘は要りますか。", "Do we need umbrellas?"],
     "強い": ["strong", "風が強いですね。", "The wind is strong, isn't it?"],
     "弱い": ["weak", "風が弱くなりました。", "The wind has gotten weaker."],
@@ -31,10 +31,10 @@
     ["てんぐさんの家まで二時間ぐらいかかります。コートが要りますよ。", "It takes about two hours to get to Tengu's house. You'll need a coat.", ["てんぐさんの家まで二時間ぐらいかかります。コートが要ります。"]],
     ["てんぐさんは毎日、二時間ぐらい飛びます。", "Tengu flies for about two hours every day."],
     ["お菓子が五つぐらい要ります。", "We need about five sweets."],
-    ["雨は嫌ですね。", "Rain is no fun, is it?"],
+    ["雨は嫌ですね。", "Rain is unpleasant, isn't it?"],
     ["提灯さんは雨が嫌です。", "Chochin hates rain.", ["提灯さんは雨が嫌いです。"]],
     ["寒いのは嫌です。", "I hate being cold."],
-    ["嫌な天気ですね。", "What nasty weather."],
+    ["嫌な天気ですね。", "What nasty weather.", ["嫌な天気です。"]],
     ["もう歩くのは嫌です。", "I'm sick of walking.", ["歩くのはもう嫌です。"]],
     ["傘は要りますか。", "Do we need umbrellas?"],
     ["はい、傘が要ります。", "Yes, we need umbrellas."],
@@ -45,8 +45,8 @@
     ["雨が強くなりました。", "The rain has gotten heavier."],
     ["寒いですから、鼻が赤くなりました。", "It's cold, so my nose turned red."],
     ["風が弱くなりました。", "The wind has gotten weaker."],
-    ["雨が弱くなりました。", "The rain has eased off."],
-    ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind.", ["提灯さんは、風と雨に弱いです。"]],
+    ["雨が弱くなりました。", "The rain has gotten weaker."],
+    ["提灯さんは、雨と風に弱いです。", "Chochin is weak against rain and wind.", ["提灯さんは、風と雨に弱いです。"]],
     ["電気が消えました。", "The light went out."],
     ["雨で、向こうの山が消えました。", "In the rain, the mountain over there disappeared.", ["向こうの山が雨で消えました。"]],
     ["提灯さんが消えました。どこですか。", "Chochin has vanished. Where is Chochin?"],
@@ -57,13 +57,14 @@
     ["雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
     ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
     ["こんな強い風は初めてです。", "I've never felt such a strong wind before."],
-    ["喫茶店に十分ぐらいいました。", "I was in the café for about 10 minutes."]
+    ["喫茶店に十分ぐらいいました。", "I was in the coffee shop for about 10 minutes."],
+    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has gotten stronger too."],
     ["kappa", "雨が降っています。傘が要りますね。", "It's raining. We need umbrellas, don't we?"],
     ["you", "ここで少し待ちましょう。", "Let's wait here a little."],
-    ["tanuki", "提灯さんは、雨と風に弱いですよ。", "Chochin can't stand rain and wind."],
+    ["tanuki", "提灯さんは、雨と風に弱いですよ。", "Chochin is weak against rain and wind."],
     ["kitsune", "三十分ぐらい待ちましたね。いい天気になりましたよ。", "We've waited about 30 minutes, haven't we? The weather has turned nice."],
     ["you", "空が青くなりましたね。", "The sky has turned blue, hasn't it?"]
   ],
@@ -92,7 +93,7 @@
       ["二時半ごろ、[雨]になりました。", "晴れ", "晴れる", "Around 2:30 it turned sunny.", "The title says sunshine at half past two, so at 2:30 the weather changed to 晴れ (sunny)."]
     ]},
     {"title": "Chochin and the wind", "lines": [
-      ["提灯さんは、雨と風に弱いです。", "Chochin can't stand rain and wind."],
+      ["提灯さんは、雨と風に弱いです。", "Chochin is weak against rain and wind."],
       ["今日、山で風が強くなりました。", "Today on the mountain the wind got strong."],
       ["提灯さんは、風が[好き]です。", "嫌", "嫌な", "Chochin hates the wind.", "Chochin can't stand rain and wind, so the wind is 嫌 for Chochin."],
       ["風が弱くなって、提灯さんは元気になりました。", "The wind got weaker, and Chochin felt better."]

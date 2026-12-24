@@ -11,6 +11,7 @@ import { buildEffects } from "./effects";
 import { leaving, pageHeld, whenFree } from "./hold";
 import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
+import { overHead } from "./marker";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
 import { createNature } from "./nature";
 import { KAPPA_W, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
@@ -775,6 +776,7 @@ export function startScene({
     el.style.pointerEvents = out && !focused ? "none" : "";
   };
 
+  let markSide = 0; // which side of another marker the one over the kappa went to (overHead)
   const lookDir = new THREE.Vector3();
   /** Takes on the air of the area at `at`, gradually. */
   const breathe = (at: THREE.Vector3, dt: number, onJourney: boolean) => {
@@ -1095,12 +1097,22 @@ export function startScene({
       kappaEl.current.style.transform = `translate(${feet.x - (KAPPA_W / 2) * s}px, ${feet.y - KAPPA_FEET_Y * s}px) scale(${s})`;
     }
     if (kappaFlip.current) kappaFlip.current.style.transform = `scaleX(${facing})`;
-    placeAt.forEach((p, i) => {
-      const el = markerEls.current[i];
-      if (!el) return;
+    const marks = placeAt.map((p, i) => {
       // The place the kappa stands on is under its feet: its marker floats over the kappa's head instead.
       const under = Math.abs(region.places[i].t - u) < 0.006;
       const q = screen(under ? p.clone().add(new THREE.Vector3(0, KAPPA_HEIGHT + 1.3, 0)) : p);
+      return { ...q, under, r: (markerEls.current[i]?.offsetWidth ?? 0) / 2 };
+    });
+    marks.forEach((q, i) => {
+      const el = markerEls.current[i];
+      if (!el) return;
+      if (q.under) {
+        const beside = marks.filter((o) => o !== q && !o.behind && !o.under);
+        const over = overHead(q, { head: head.y, feet: feet.y }, beside, size.w, markSide);
+        markSide = over.side;
+        q.x = over.x;
+        q.y = over.y;
+      }
       pin(el, q);
       el.style.visibility = "visible";
     });

@@ -96,7 +96,7 @@
   ],
   "essay": [
     {"title": "I want to go to the sea", "lines": [
-      ["あそこに海があります。", "There's the sea over there."],
+      ["あそこに海があります。", "Over there is the sea."],
       ["海まで電車で一時間かかります。", "It takes an hour to get to the sea by train."],
       ["来週、海に[行きました]。", "行きたいです", "行きませんでした", "I want to go to the sea next week.", "The title says Kappa wants to go, and 来週 is next week, so it is 行きたいです."],
       ["海の写真を撮りたいです。", "I want to take photos of the sea."]

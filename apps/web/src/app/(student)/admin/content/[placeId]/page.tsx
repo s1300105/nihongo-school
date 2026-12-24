@@ -2,11 +2,11 @@ import { ArrowLeft, ListChecks, Play, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btn, Tile } from "@/components/game/ui";
-import { stepsOf } from "@/lib/admin-review";
+import { placeLabel, squaresLabel, stepsOf } from "@/lib/admin-review";
 import { requireAdmin } from "@/lib/auth";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
-import { loadPlaceReview } from "@/lib/server/admin-pages";
+import { loadPlaceReview, loadStudents } from "@/lib/server/admin-pages";
 import { AudioCheck } from "./audio-check";
 import { MaterialList } from "./review-panel";
 import { ReviewWalk } from "./review-walk";
@@ -14,19 +14,23 @@ import { ReviewWalk } from "./review-walk";
 /**
  * One place for review, in the order a student meets it: its lessons screen by screen (shown with the lesson's own
  * parts), the phone call, and Kappa's notebook pages it adds to reviews. Each screen, and each word, grammar point
- * and sentence below, can be marked fine or as a problem (what kind, and a comment). Another seed remakes the
- * questions.
+ * and sentence below, can be marked fine or as a problem (what kind, and a comment). A lesson is made for each student,
+ * so the page says whose it shows: by default your own, the very questions the lesson opens with.
  */
-export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ seed?: string }> }) {
+export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string }> }) {
   const { placeId } = await params;
   const q = await searchParams;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
   const s = await requireAdmin();
-  const d = await loadPlaceReview(s, placeId, seed);
+  // Whose lessons: your own as they open now (the same you get by playing them), a newcomer's, or a student's.
+  const students = await loadStudents(s);
+  const student = students.find((x) => x.id === q.as) ?? null;
+  const as = q.as === "new" ? "new" : student && student.id !== s.userId ? student.id : "me";
+  const d = await loadPlaceReview(s, placeId, as === "new" ? { newcomer: true, sample: seed - 1 } : { student: as === "me" ? s.userId : as });
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
-  const steps = content ? stepsOf(d.lessons, !!content.call, d.notebook, !!content.meet) : [];
+  const steps = content ? stepsOf(d.squares, new Map([...d.lessons].map(([n, l]) => [n, l.exercises])), !!content.call, d.notebook, !!content.meet) : [];
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
@@ -41,10 +45,11 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
       </div>
       <div>
         <p className="text-xs font-extrabold tracking-wider text-[#b83b66]">
-          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}・場所 {place.number}
+          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}
         </p>
         <h2 className="text-2xl font-black">
-          {place.scene_ja} <span className="text-base font-bold text-stone-400">{place.scene_en}</span>
+          {placeLabel(town.number, place.number)}
+          {d.squares.length ? <span className="ml-2 text-base font-bold text-stone-400">{squaresLabel(d.squares[0].square, content?.practice)}</span> : null}
         </h2>
         <p className="mt-1 text-sm font-bold text-stone-500">{place.can_do_en}</p>
       </div>
@@ -57,20 +62,93 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         <>
           <Tile className="space-y-2">
             <p className="text-sm font-bold text-stone-600">
-              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.length}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+              生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.size}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
-            <div className="flex flex-wrap gap-2">
-              <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
-                <RefreshCw className="size-4" aria-hidden /> 問題を作り直す（見本 {seed} → {seed + 1}）
-              </Link>
-              <Link href={`/place/${placeId}?lesson=1`} className={`${btn.green} h-auto px-4 py-2 text-sm`}>
-                <Play className="size-4" aria-hidden /> 実際に遊ぶ
-              </Link>
+            <div>
+              <p className="text-xs font-extrabold text-stone-500">だれが見る教材か（問題は、学習の記録に合わせて一人ずつ変わります）</p>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    ["me", "自分のアカウント"],
+                    ["new", "はじめての生徒"],
+                  ] as const
+                ).map(([k, label]) => (
+                  <Link
+                    key={k}
+                    href={k === "me" ? `/admin/content/${placeId}` : `/admin/content/${placeId}?as=${k}`}
+                    aria-current={as === k ? "page" : undefined}
+                    className={`rounded-xl px-4 py-1.5 text-sm font-extrabold ring-1 ${as === k ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50"}`}
+                  >
+                    {label}
+                  </Link>
+                ))}
+                <form action={`/admin/content/${placeId}`} className="flex max-w-full items-center gap-2">
+                  <select
+                    name="as"
+                    aria-label="生徒を選ぶ"
+                    key={as}
+                    defaultValue={as === "me" || as === "new" ? "" : as}
+                    required
+                    className="min-w-0 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-sm font-bold"
+                  >
+                    <option value="" disabled>
+                      生徒を選ぶ
+                    </option>
+                    {students
+                      .filter((x) => x.id !== s.userId)
+                      .map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.name || "（名前なし）"}
+                        </option>
+                      ))}
+                  </select>
+                  <button type="submit" className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-sm font-extrabold text-stone-600 ring-1 ring-stone-200 hover:bg-stone-50">
+                    見る
+                  </button>
+                </form>
+              </div>
+              <p className="mt-1.5 text-xs font-bold text-stone-500">
+                {as === "me"
+                  ? "今レッスンを開くと出る問題と、同じ問題です。レッスンを1回終えると記録が変わるので、次に出る問題も変わります。"
+                  : as === "new"
+                    ? "前の場所をすべて順に1回ずつ終えた生徒の見本です。実際の生徒には、前に習った語の混ぜ方などが少し違う問題が出ます。"
+                    : `${student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。`}
+              </p>
+              {as === "new" ? (
+                <Link href={`/admin/content/${placeId}?as=new&seed=${seed + 1}`} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
+                  <RefreshCw className="size-4" aria-hidden /> 問題を作り直す（見本 {seed} → {seed + 1}）
+                </Link>
+              ) : null}
             </div>
-            <p className="text-xs font-bold text-stone-400">問題は生徒ごとに少しずつ変わります（見本の番号で作り直せます）。「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
+            <div>
+              <p className="text-xs font-extrabold text-stone-500">実際に遊ぶ（マスごとのレッスン。押すと、そのレッスンが始まります）</p>
+              <ul className="mt-1.5 flex flex-wrap gap-2">
+                {d.squares.map(({ square, lessons }) => (
+                  <li key={square} className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 px-3 py-2 ring-1 ring-stone-200">
+                    <span className="text-xs font-black text-stone-500">マス{square}</span>
+                    {lessons.map((l) => (
+                      <Link
+                        key={l.lesson}
+                        href={`/place/${placeId}?lesson=${l.lesson}`}
+                        className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-kappa-strong ring-1 ring-stone-200 hover:bg-stone-100"
+                      >
+                        <Play className="size-3" aria-hidden /> レッスン{l.n}
+                        {l.name ? <span className="font-bold text-stone-400">{l.name}</span> : null}
+                      </Link>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="text-xs font-bold text-stone-400">「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
           </Tile>
 
-          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary} gates={d.gates} reviews={d.reviews} />
+          <ReviewWalk
+            key={`${as} ${seed}`}
+            placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary}
+            glossaries={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.glossary]))}
+            gates={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.gate]))}
+            reviews={d.reviews} />
 
           <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
           <MaterialList

@@ -1,11 +1,13 @@
 """The accent a recording should have, and where its pitch really falls."""
 import csv
 import re
+import urllib.request
 from pathlib import Path
 
 import pyopenjtalk
 
 ROOT = Path(__file__).resolve().parents[2]
+KANJI = re.compile(r"[一-龯々]")
 VOWEL = {}
 for vowel, row in zip("アイウエオ", ["アカサタナハマヤラワガザダバパァャヮ", "イキシチニヒミリギジヂビピィ", "ウクスツヌフムユルグズヅブプゥュヴ", "エケセテネヘメレゲゼデベペェ", "オコソトノホモヨロヲゴゾドボポォョ"]):
     for c in row:
@@ -33,6 +35,14 @@ def morae(pron):
     return re.findall(r".[ァィゥェォャュョヮ]?", pron.replace("’", ""))
 
 
+def root(n, m):
+    """The morae of a verb's or adjective's dictionary form."""
+    if n["pos"] not in ("動詞", "形容詞") or n["string"] == n["orig"]:
+        return m
+    whole = pyopenjtalk.run_frontend(n["orig"])
+    return [c for w in whole for c in morae(w["pron"])]
+
+
 def phrases(text, raw=False):
     """[{ t, m, acc, w: [{ s: written, m: morae, pos }] }], as Open JTalk reads the text."""
     out = []
@@ -43,7 +53,7 @@ def phrases(text, raw=False):
             out.append(None)
             continue
         m = morae(n["pron"])
-        word = {"s": n["string"], "m": m, "pos": n["pos"]}
+        word = {"s": n["string"], "m": m, "pos": n["pos"], "base": n["orig"], "root": root(n, m)}
         if n["chain_flag"] == 1 and out and out[-1]:
             out[-1]["m"] += m
             out[-1]["t"] += n["string"]
@@ -63,10 +73,44 @@ WORDS = {
     "出": [1], "出た": [1], "出て": [1], "毎日": [1], "毎晩": [1, 0], "所": [0, 3], "はなちゃん": [1, 0], "日": [0, 1], "いちばん": [0, 2], "一番": [0, 2], "一回": [3, 0],
     "撮ったり": [1], "撮って": [1], "撮った": [1], "高校生": [3, 4], "留学生": [3, 4], "ハンカチ": [0, 2, 3], "さ来月": [2, 0],
     "食べたり": [1, 2], "食べて": [1, 2], "食べた": [1, 2], "入らない": [3], "ポケット": [2, 1], "レストラン": [1, 2, 3], "一個": [1],
-    "そう": [0, 1], "いいえ": [0, 2, 3], "まち": [2], "町": [2],
+    "お見舞い": [0], "おつり": [0], "お席": [0], "お庭": [0], "お大事": [0], "お友達": [0], "お台所": [0], "おてあらい": [3], "おさら": [0], "おべんとう": [0],
+    "しよう": [2], "移ろう": [3], "待とう": [2], "起きよう": [3], "待たせて": [2, 3], "入ったり": [1], "もたれる": [3], "七時": [2], "しちじ": [2], "行くなら": [0, 3],
+    "これ": [0], "それ": [0], "あれ": [0], "ここ": [0], "そこ": [0], "あそこ": [0], "すみません": [4], "あさって": [2], "明後日": [2], "誰も": [0, 1], "とうとう": [1, 0], "そう": [0, 1], "いいえ": [0, 2, 3], "まち": [2], "町": [2],
 }  # fmt: skip
 NAMES = ("アマビエ", "猫又", "座敷", "一反", "人魚", "獏", "提灯")  # (made up or rare: any)
 FLAT_ENDS = {"です": 1, "でし": 1, "だっ": 1, "だ": 0, "じゃ": 2}
+
+
+# A dictionary of accents (kanjium, 124,000 words; CC BY-SA), kept outside the repository. Where Open JTalk and it do not
+# agree, a noun goes by the dictionary, and a verb or adjective is not judged.
+ACCENTS = Path.home() / ".cache/speech-check/accents.txt"
+
+
+def dictionary():
+    if not ACCENTS.exists():
+        ACCENTS.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve("https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt", ACCENTS)
+    by_word, by_sound = {}, {}
+    for line in open(ACCENTS, encoding="utf-8"):
+        word, sound, acc = [*line.rstrip("\n").split("\t"), "", ""][:3]
+        kana = plain("".join(chr(ord(c) + 96) if "ぁ" <= c <= "ゖ" else c for c in sound or word))
+        found = [int(a) for a in re.findall(r"\d+", acc)]
+        by_word.setdefault((word, kana), []).extend(found)
+        by_sound.setdefault(kana, []).extend(found)
+    return by_word, by_sound
+
+
+BY_WORD, BY_SOUND = dictionary()
+
+
+def known(words):
+    """What the dictionary has for the start of a phrase: (how many of its words, accents), the longest found."""
+    for k in range(len(words), 0, -1):
+        head, kana = "".join(w["s"] for w in words[:k]), plain("".join(c for w in words[:k] for c in w["m"]))
+        found = BY_WORD.get((head, kana)) or (BY_SOUND.get(kana) if not KANJI.search(head) and len(words[0]["m"]) > 1 else None)
+        if found and (k == 1 or all(w["pos"] not in ("助詞", "助動詞") for w in words[1:k])):
+            return k, list(dict.fromkeys(found))
+    return 0, []
 
 
 def unsure(p):
@@ -77,7 +121,7 @@ def unsure(p):
     verb = words[0]["pos"] == "動詞" and re.search("な[いくけ]|たが|ませ|られ|させ", text)
     after = any(a["pos"] == "助詞" and (b["pos"] in ("名詞", "動詞", "形容詞") or b["s"] == "あり") and b["s"] not in ("の", "ん") for a, b in zip(words, words[1:]))
     two = len(words) > 1 and words[0]["pos"] in ("形容詞", "副詞", "名詞") and words[1]["pos"] == "動詞" and words[1]["s"] not in ("し", "する")
-    return number or verb or after or two or words[0]["s"] in NAMES or "おねがい" in text or "お願い" in text or "的" in text or "円" in text
+    return number or verb or after or two or text.startswith((*NAMES, "役に")) or "じゃない" in text or "ばかり" in text or "おねがい" in text or "お願い" in text or "的" in text or "円" in text
 
 
 def fix(p):
@@ -98,6 +142,21 @@ def fix(p):
         ok = [a or (size + end if end else 0) for a in WORDS[word["s"]]]
     elif unsure(p):
         ok = [p["acc"], *range(n)]  # (said in more than one way, or two phrases in one)
+    elif word["pos"] in ("動詞", "形容詞"):
+        # (the accent moves with the form: only whether there is one can be compared)
+        found = known([{**word, "s": word["base"], "m": word["root"]}])[1]
+        if found and (0 in found) != (p["acc"] == 0) and not re.search("ます|まし|ませ|たい|ない|らし|です|でし", p["t"]):
+            ok = [*(a for a in range(1, n)), 0] if len(found) > 1 or 0 not in found else [0, p["acc"], *range(1, n)]
+    else:
+        k, found = known(p["w"])
+        if k:
+            size, rest = sum(len(w["m"]) for w in p["w"][:k]), "".join(w["s"] for w in p["w"][k:])
+            if k == len(p["w"]) or p["w"][k]["pos"] in ("助詞", "助動詞", "記号") or rest.startswith(("さん", "だ", "で", "じゃ")):
+                end = next((e for t, e in FLAT_ENDS.items() if rest.startswith(t)), 0)
+                ok = [a or (size + end if end else 0) for a in found if a <= size]
+                ok = sorted(ok, key=lambda a: a != p["acc"]) or [p["acc"]]
+        elif word["s"] in ("お", "ご", "御"):
+            ok = [p["acc"], *range(n)]  # (a word made polite may change its accent)
     polite = next((k for k, w in enumerate(p["w"]) if k and w["s"] in ("ます", "まし", "ませ", "ましょ") and p["w"][k - 1]["pos"] in ("動詞", "助動詞")), None)
     if polite:
         at = sum(len(w["m"]) for w in p["w"][:polite])
@@ -106,6 +165,12 @@ def fix(p):
         ok = [*ok, len(word["m"]) - 1]  # (赤い, 甘い: flat, or before the い, as many say now)
     if p["acc"] == 0 and re.search("(ても|でも|ては|では|には|とは|への|より|からは|までは)$", p["t"]):
         ok = [*ok, n - 1]  # (a flat word falls before the last particle of two: 置いて＼も)
+    small = next((k for k, w in enumerate(p["w"]) if k and re.match("まで|など|より|ぐらい|くらい|なの|でも|ばかり|だけ", "".join(q["s"] for q in p["w"][k:]))), None)
+    if small and 0 in ok:
+        at = sum(len(w["m"]) for w in p["w"][:small])
+        ok = [*ok, at + 1, at + 2]  # (公園ま＼で, 野菜な＼ど: these have an accent of their own after a flat word)
+    if small and "らい" in p["t"]:
+        ok = [*ok, *range(1, n)]
     if tail and tail[0]["s"] == "じゃ" and p["acc"] in (0, len(word["m"])):
         ok = [*ok, len(word["m"]) + 1, len(word["m"]) + 2]
     if tail and tail[0]["s"] == "の" and len(word["m"]) >= 2 and max(ok) >= len(word["m"]) - (word["m"][-1] in "ーンイ"):
@@ -114,7 +179,6 @@ def fix(p):
     return p
 
 
-KANJI = re.compile(r"[一-龯々]")
 
 
 def written():
@@ -136,6 +200,10 @@ LEFT = set("さん くん ちゃん いる ある する なる くる できる
 BY_HAND = {"たぬき": "狸", "きつね": "狐", "かっぱ": "河童", "てんぐ": "天狗", "もも": "桃", "まめ": "豆", "ゆき": "雪", "みかん": "蜜柑", "きって": "切手", "とけい": "時計", "やま": "山", "いえ": "家", "うみ": "海", "ばんごう": "番号", "いくら": "幾ら", "りんご": "林檎", "ちゃわん": "茶碗", "めがね": "眼鏡", "おまわりさん": "お巡りさん"}
 
 
+# Words the voices read another way when they are in kanji (町 as ちょう, 何時 as いつ, 辛い as つらい): they stay in kana.
+MISREAD = re.compile("辛|何時|町|角|城|宝|布|反る|粗|印|端|米|月|昼飯|店|点")
+
+
 def in_kanji(text):
     """The text with words written in kana put in kanji, where only one word is read so."""
     out, at = "", 0
@@ -145,7 +213,7 @@ def in_kanji(text):
             if i < 0:
                 continue
             k = WRITTEN.get(w["s"], [])
-            put = k[0] if len(k) == 1 and "〜" not in k[0] and len(w["m"]) > 1 else w["s"]
+            put = k[0] if len(k) == 1 and "〜" not in k[0] and len(w["m"]) > 1 and not MISREAD.search(k[0]) else w["s"]
             out += text[at:i] + put
             at = i + len(w["s"])
     return out + text[at:]

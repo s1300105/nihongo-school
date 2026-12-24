@@ -18,7 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from accent import KANJI, VOWEL, expected, in_kanji, phrases, plain
+from accent import KANJI, MISREAD, VOWEL, expected, in_kanji, phrases, plain
 
 VOICES = {"nanami": "ja-JP-NanamiNeural", "keita": "ja-JP-KeitaNeural", "aoi": "ja-JP-AoiNeural"}
 LETTER = re.compile(r"^[ぁ-ゖァ-ヺ]$")
@@ -45,7 +45,7 @@ def tagged(p, whole=False):
 
 
 def ways(x, stage):
-    """The SSML bodies to try for a doubt: first the two that work most often, then (stage 2) the others."""
+    """The SSML bodies to try for a doubt: first the two that work most often, then (stage 2) the others, and (stage 3) the kana of now with accents."""
     text, say = x["text"].split("・")[0], x["say"]
     esc = html.escape
     if LETTER.match(x["text"]):
@@ -55,7 +55,7 @@ def ways(x, stage):
     bad = {d["t"]: d for d in x["d"] if d["k"] == "pitch"}
     kana = lambda ps: plain("".join("".join(p["m"]) for p in ps))  # noqa: E731
     same = kana(phrases(say)) == kana(phrases(text))
-    base = text if same else say
+    base = text if same and not (say != text and MISREAD.search(text)) else say
     k = in_kanji(base)
     # (a dictionary word is read from its kana: said as written it gets its accent, if it is read so)
     word = text if not KANJI.search(say) and len(want) == 1 else None
@@ -83,6 +83,10 @@ def ways(x, stage):
     if len(want) == 1:
         dot = "" if text[-1:] in "。！？" else "。"
         more = [esc(word or k) + dot, *(t + dot for t in (tag(k, False),) if t), *more]
+    if stage == 3:
+        # (where the kanji were read another way: what is said for it now, with the accents given)
+        s = in_kanji(say)
+        return [b for b in dict.fromkeys([tag(s, False), tag(s, True), tag(say, False), tag(say, True), esc(s)]) if b and b not in spoken]
     first = [b for b in dict.fromkeys(first) if b and b not in spoken]
     return first if stage == 1 else [b for b in dict.fromkeys(more) if b and b not in spoken and b not in first][:4]
 
@@ -130,7 +134,7 @@ def main():
     todo = []
     for line in open(o.doubts):
         x = json.loads(line)
-        for n, body in enumerate(ways(x, o.stage), 0 if o.stage == 1 else 4):
+        for n, body in enumerate(ways(x, o.stage), {1: 0, 2: 4, 3: 8}[o.stage]):
             path = f"check/r{o.round}/{x['path'][:-4]}-{n}.mp3"
             todo.append({"path": path, "voice": x["voice"], "text": x["text"], "say": x["say"], "of": x["path"], "ssml": body})
 

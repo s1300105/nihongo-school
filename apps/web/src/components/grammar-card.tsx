@@ -64,8 +64,9 @@ export function GrammarDetail({ d }: { d: GrammarDetailView }) {
                   <Glossed text={e.ja} className="jp block text-lg" />
                   <span className="block text-sm font-semibold text-stone-500">
                     {e.en}
-                    {e.note ? <span className="ml-2 rounded-full bg-stone-100 px-2 py-0.5 text-xs font-bold text-stone-500">{e.note}</span> : null}
                   </span>
+                  {/* (a word in it is not split over two lines: 待っ・て) */}
+                  {e.note ? <span className="mt-1 block w-fit max-w-full rounded-xl bg-stone-100 px-2.5 py-1 text-sm font-bold text-stone-600 [overflow-wrap:anywhere] [word-break:keep-all]">{mixed(e.note)}</span> : null}
                 </span>
               </li>
             ))}

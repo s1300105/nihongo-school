@@ -23,6 +23,8 @@ export type SpeedQuestion = {
 /** Seconds a round lasts, and the fewest words it needs. */
 export const SPEED_SECONDS = 60;
 export const SPEED_MIN_WORDS = 6;
+/** How often another question is drawn when it is the one just asked. */
+const DRAW_AGAIN = 8;
 
 export function speedQuestions(words: readonly BuiltWord[], seed: number, count = 80, sentences: readonly BuiltSentence[] = []): SpeedQuestion[] {
   const rand = rng(seed);
@@ -39,14 +41,14 @@ export function speedQuestions(words: readonly BuiltWord[], seed: number, count 
     koreKnown: false,
   });
   const out: SpeedQuestion[] = [];
-  let last = "";
+  const pairOf = (q: SpeedQuestion | undefined) => q && [q.prompt, q.options[q.answer]].sort().join("\n");
+  let again = 0; // how often in a row a question was drawn again
   for (let i = 0; out.length < count && i < count * 3; i++) {
     const w = pool[Math.floor(rand() * pool.length)];
-    if (w.code === last) continue;
-    last = w.code;
+    if (w.code === out.at(-1)?.code) continue;
     const x = rand() < 0.5 ? kit.meaningOf(w) : kit.sentenceFor(w);
     if (x.kind !== "choice" || x.options.length < 4) continue;
-    out.push({
+    const q: SpeedQuestion = {
       code: w.code,
       prompt: x.prompt,
       promptJa: x.promptJa,
@@ -56,7 +58,16 @@ export function speedQuestions(words: readonly BuiltWord[], seed: number, count 
       options: x.options,
       optionsJa: x.optionsJa,
       answer: x.answer,
-    });
+    };
+    // Two words may share a sentence (はい、そうです。): the one just answered is not asked again at once, either way
+    // round, unless there is hardly another.
+    if (pairOf(q) === pairOf(out.at(-1)) && again < DRAW_AGAIN) {
+      again++;
+      i--;
+      continue;
+    }
+    again = 0;
+    out.push(q);
   }
   return out;
 }

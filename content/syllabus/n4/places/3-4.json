@@ -62,7 +62,7 @@
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],
-    ["you", "畳の部屋ですね。棚に人形が飾ってありますね。", "A tatami room. Dolls have been set out on the shelf."],
+    ["you", "畳の部屋ですね。棚に人形が飾ってありますね。", "It's a tatami room. There are dolls set out on the shelf."],
     ["zashiki", "うん。家族が飾ったんだよ。", "Yeah. My family put them there."],
     ["kappa", "押し入れに布団が入れてあるね。", "The futons have been put away in the closet."],
     ["zashiki", "それから、引き出しに写真が入れてあるよ。", "And there's a photo put away in the drawer."],

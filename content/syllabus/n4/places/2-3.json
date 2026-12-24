@@ -2,7 +2,7 @@
   "words": {
     "嘘": ["lie, not true", "それは嘘です。", "That's a lie."],
     "驚く": ["to be surprised", "大きい音に驚きました。", "I was surprised by the loud sound."],
-    "びっくり": ["(with する) to be startled", "びっくりしました。", "That gave me a start."],
+    "びっくり": ["(with する) to be startled", "びっくりしました。", "That startled me."],
     "すごい": ["amazing; (すごく) really", "すごい景色ですね。", "What an amazing view."],
     "ずいぶん": ["quite, a lot", "ずいぶん大きいですね。", "It's quite big, isn't it?"],
     "非常に": ["very, extremely", "今日は非常に暑いです。", "It's extremely hot today."],
@@ -26,7 +26,7 @@
     ["みんな驚きました。", "Everyone was surprised."],
     ["その話を聞いて、驚きました。", "I was surprised to hear that."],
     ["かっぱさんは驚いて、走りました。", "Kappa got a fright and ran."],
-    ["びっくりしました。", "That gave me a start."],
+    ["びっくりしました。", "That startled me."],
     ["大きい鳥を見て、びっくりしました。", "I got a shock when I saw the big bird."],
     ["びっくりした！", "You scared me!"],
     ["その話にびっくりしました。", "That story startled me."],
@@ -37,7 +37,7 @@
     ["ずいぶん大きいですね。", "It's quite big, isn't it?"],
     ["ずいぶん遠くまで来ました。", "We've come a long way."],
     ["ずいぶん暑くなりました。", "It has gotten quite hot."],
-    ["今日はずいぶん人が多いです。", "There are a lot of people today.", ["今日は人がずいぶん多いです。"]],
+    ["今日はずいぶん人が多いです。", "There are quite a lot of people today.", ["今日は人がずいぶん多いです。"]],
     ["今日は非常に暑いです。", "It's extremely hot today."],
     ["この茶屋は非常に有名です。", "This teahouse is extremely famous."],
     ["非常に静かな海岸です。", "It's an extremely quiet coast."],
@@ -52,7 +52,7 @@
     ["このごろ、雨が少ないです。", "There's little rain these days.", ["雨がこのごろ少ないです。"]],
     ["国では、毎朝ラジオの放送を聞きます。", "Back home, I listen to the radio every morning.", ["国では、ラジオの放送を毎朝聞きます。", "毎朝、国ではラジオの放送を聞きます。"]],
     ["その話は放送で聞きました。", "I heard that on the radio."],
-    ["放送は七時からです。", "The broadcast is from 7:00."],
+    ["放送は七時からです。", "The broadcast starts at 7:00."],
     ["アナウンサーが天気の話をしました。", "The announcer talked about the weather."],
     ["友達はアナウンサーです。", "My friend is an announcer."],
     ["アナウンサーの声はきれいです。", "The announcer has a lovely voice."],
@@ -63,7 +63,7 @@
     ["アナウンサーがニュースを伝えました。", "The announcer reported the news."],
     ["この店のケーキの味はすごいです。", "The taste of this shop's cake is amazing."],
     ["アナウンサーは苦いコーヒーが好きです。", "The announcer likes bitter coffee."],
-    ["茶屋のサンドイッチはすごくおいしいです。", "The tea house sandwiches are really tasty."]
+    ["茶屋のサンドイッチはすごくおいしいです。", "The teahouse sandwiches are really tasty."]
   ],
   "dialogue": [
     ["karakasa", "知っていますか。最近、松の木のところに大きい鳥がいるそうですよ。", "Have you heard? They say there's been a big bird by the pine trees lately."],

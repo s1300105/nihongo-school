@@ -364,8 +364,8 @@ export function FixView({ x, checked, onAnswer }: { x: Fix; checked: boolean; on
             );
           })}
         </p>
-        <p className={`relative mt-2 text-sm font-semibold text-stone-500 transition-opacity duration-500 ${phase === "writing" ? "opacity-0" : "opacity-100"}`}>
-          Kappa wanted to say: <span className="text-stone-700">{x.en}</span>
+        <p className={`relative mt-2 text-sm font-semibold text-stone-600 transition-opacity duration-500 ${phase === "writing" ? "opacity-0" : "opacity-100"}`}>
+          Kappa wanted to say: <span className="block text-lg leading-snug font-bold text-stone-800">{x.en}</span>
         </p>
       </div>
 

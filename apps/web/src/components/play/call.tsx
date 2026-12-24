@@ -400,7 +400,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
               <div className="relative flex items-start gap-2">
                 <div className="min-w-0">
                   <Glossed text={them.ja} className="jp text-lg leading-snug" />
-                  {english ? <p className="text-sm font-semibold text-stone-500">{them.en}</p> : null}
+                  {english ? <p className="text-[15px] font-semibold text-stone-700">{them.en}</p> : null}
                 </div>
                 <button type="button" onClick={() => speak(them.ja, false, voice)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                   <Volume2 className="size-4" aria-hidden />
@@ -569,7 +569,7 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
           <div key={i} className="animate-rise flex items-start gap-2">
             <div className="max-w-[85%] rounded-3xl rounded-tl-md bg-white px-4 py-2.5 text-stone-800 shadow-sm">
               <Glossed text={b.ja} className="jp text-lg leading-snug" />
-              {english ? <p className="text-sm font-semibold text-stone-500">{b.en}</p> : null}
+              {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
             </div>
             <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
               <Volume2 className="size-4" aria-hidden />

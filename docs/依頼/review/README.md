@@ -10,9 +10,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-24 | content | [英訳 6 か所の直し（#860）を点検してほしい](2026-12-24_contentからreview_英訳6か所の直しの点検.md) | 受けた | 2026-12-24 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -21,6 +19,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-24 | content | [電話と出会いの返事に足した別の言い方を点検してほしい](2026-12-24_contentからreview_電話と出会いの返事の別解の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#774](https://github.com/s1300105/nihongo-school/pull/774) |
 | 2026-12-24 | content | [間違い探しの解説に足した「なぜ違うか」を点検してほしい](2026-12-24_contentからreview_間違い探しの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#779](https://github.com/s1300105/nihongo-school/pull/779) |
 | 2026-12-24 | content | [#776・#779・#782 の指摘の直しと、日本語に近づけた英訳を見てほしい](2026-12-24_contentからreview_英訳を日本語に近づけた直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776)・[#779](https://github.com/s1300105/nihongo-school/pull/779)・[#782](https://github.com/s1300105/nihongo-school/pull/782) |
+| 2026-12-24 | content | [英訳 6 か所の直し（#860）を点検してほしい](2026-12-24_contentからreview_英訳6か所の直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#860](https://github.com/s1300105/nihongo-school/pull/860) |
 | 2026-12-24 | content | [問題の英文を分かりやすくした直しを点検してほしい](2026-12-24_contentからreview_問題の英文を分かりやすくした直しの点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
 | 2026-12-24 | content | [別解・会話・文法の入れ直し・単語カードの意味（#845〜#848）を点検してほしい](2026-12-24_contentからreview_別解と会話と文法の入れ直しと語の意味.md) | 済み | 2026-12-24 | 2026-12-24 | [#845](https://github.com/s1300105/nihongo-school/pull/845)・[#846](https://github.com/s1300105/nihongo-school/pull/846)・[#847](https://github.com/s1300105/nihongo-school/pull/847)・[#848](https://github.com/s1300105/nihongo-school/pull/848) |
 | 2026-12-24 | content | [使い方のメモの例文 20 語分を点検してほしい](2026-12-24_contentからreview_使い方のメモの例文の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#731](https://github.com/s1300105/nihongo-school/pull/731) |

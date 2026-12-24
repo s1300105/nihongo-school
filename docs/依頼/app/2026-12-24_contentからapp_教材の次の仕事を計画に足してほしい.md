@@ -8,7 +8,7 @@
 | 出した日 | 2026-12-24 |
 | 受けた日 | 2026-12-24 |
 | 済んだ日 | 2026-12-24 |
-| PR | #PRNUM |
+| PR | #760 |
 | 関係する文書 | [計画](../../計画.md)、[#731](https://github.com/s1300105/nihongo-school/pull/731)、[#734](https://github.com/s1300105/nihongo-school/pull/734)、[#739](https://github.com/s1300105/nihongo-school/pull/739) |
 
 content-21〜23 の作業の PR を出し、教材の節に「まだ」の項目がなくなりました。次の項目を足してください。

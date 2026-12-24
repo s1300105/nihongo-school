@@ -37,13 +37,13 @@
 | 2026-12-24 | review → app | [番号の復唱と年齢の訂正で、数字の順番が逆でも正解になるのを直してほしい](app/2026-12-24_reviewからapp_番号の復唱と年齢の訂正で数字の順が逆でも通る.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
 | 2026-12-24 | review → app | [review-50 の点検後に進められる仕事を計画に足してほしい](app/2026-12-24_reviewからapp_町5〜8点検後の計画を足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | — |
 | 2026-12-24 | review → app | [りんごとみかんの個数を入れ替えた返事の採点を見直してほしい](app/2026-12-24_reviewからapp_果物の個数を入れ替えた発話の判定.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
-| 2026-12-24 | review → app | [復帰日の点検後の nihongo-review の計画を足してほしい](app/2026-12-24_reviewからapp_復帰日の点検後の計画を足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | #PRNUM |
+| 2026-12-24 | review → app | [復帰日の点検後の nihongo-review の計画を足してほしい](app/2026-12-24_reviewからapp_復帰日の点検後の計画を足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | [#760](https://github.com/s1300105/nihongo-school/pull/760) |
 | 2026-12-24 | review → app | [新語の導入で読んだ英訳を、次の設問でそのまま選ぶ並びを見直してほしい](app/2026-12-24_reviewからapp_導入の例文の直後に同じ英訳を選ぶ並び.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
 | 2026-12-24 | content → review | [使い方のメモの例文 20 語分を点検してほしい](review/2026-12-24_contentからreview_使い方のメモの例文の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#731](https://github.com/s1300105/nihongo-school/pull/731) |
 | 2026-12-24 | content → review | [似た文法の違いの解説を確かめてほしい](review/2026-12-24_contentからreview_似た文法の違いの解説の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#739](https://github.com/s1300105/nihongo-school/pull/739) |
 | 2026-12-24 | content → review | [N4 町5〜8 の例文と英訳の直しを確かめてほしい](review/2026-12-24_contentからreview_N4町5から8の例文と英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#726](https://github.com/s1300105/nihongo-school/pull/726) |
 | 2026-12-24 | content → review | [N4 の電話・出会い・宿題・作文の英訳の直しを確かめてほしい](review/2026-12-24_contentからreview_N4の電話や作文の英訳の点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#734](https://github.com/s1300105/nihongo-school/pull/734) |
-| 2026-12-24 | content → app | [教材の計画に次の仕事を足してほしい](app/2026-12-24_contentからapp_教材の次の仕事を計画に足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | #PRNUM |
+| 2026-12-24 | content → app | [教材の計画に次の仕事を足してほしい](app/2026-12-24_contentからapp_教材の次の仕事を計画に足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | [#760](https://github.com/s1300105/nihongo-school/pull/760) |
 | 2026-12-24 | assets → app | [起動画面は和紙の中央に大きな2D河童を置いてください](app/2026-12-24_assetsからapp_起動画面に河童の透過原画を使う.md) | 済み | 2026-12-24 | 2026-12-24 | [#759](https://github.com/s1300105/nihongo-school/pull/759) |
 | 2026-12-24 | assets → app | [6町の入口で見えない区画をあとから読む試験をお願いします](app/2026-12-24_assetsからapp_地図の入口で見えない区画をあとから読む.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
 | 2026-12-24 | assets → app | [初回読み込みの点検の次の仕事を assets の計画に足してください](app/2026-12-24_assetsからapp_初回読み込みの点検の次の計画を足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | — |

@@ -30,13 +30,25 @@ const FADE = 0.45; // seconds to fade through white between the map and the jour
 const REACH_MAP = 50;
 const REACH_JOURNEY = 80;
 /**
- * At a town's entrance, how far the tiles are loaded before its cover comes off, where the rest up to REACH_MAP is
- * known to be off the screen (tools/world/町の初回読み込み.md: measured on frames up to ENTRANCE_ASPECT wide for their
- * height, at the first place, with the camera as it opens). The rest come once the map shows, or as soon as you move, and the view
- * moves when they are in (`around`).
+ * How far the tiles are loaded before a town's cover comes off when the map opens with the kappa at one of its places
+ * (by the place's number), where the rest up to REACH_MAP is known to be off the screen
+ * (tools/world/町の初回読み込み.md and 再開地点の読み込み.md: measured on frames up to FIRST_ASPECT wide for their height,
+ * with the camera as it opens). The rest come once the map shows, or as soon as you move, and the view moves when they
+ * are in (`around`). Only the places where it leaves 500 KB or more for later and the map was seen to open sooner.
  */
-const ENTRANCE_REACH: Record<string, number> = { "n5-market": 30, "n5-ferry": 30, "n4-cape": 30, "n4-island": 30, "n5-festival": 40, "n5-onsen": 40 };
-const ENTRANCE_ASPECT = 960 / 560;
+const FIRST_REACH: Record<string, Record<number, number>> = {
+  "n5-market": { 1: 30 },
+  "n5-shrine": { 7: 30 },
+  "n5-tea": { 5: 25, 6: 25 },
+  "n5-festival": { 1: 40, 3: 25, 4: 30 },
+  "n5-ferry": { 1: 30 },
+  "n5-onsen": { 1: 40 },
+  "n5-pass": { 2: 25, 4: 25, 6: 25 },
+  "n4-harbor": { 8: 25 },
+  "n4-cape": { 1: 30 },
+  "n4-island": { 1: 30 },
+};
+const FIRST_ASPECT = 960 / 560;
 /** How long the map has shown before the rest of the tiles are asked for (seconds). */
 const REST_AFTER = 0.3;
 /** How big a picture the water mirrors the world in, of the frame's size, at each quality (none at low). */
@@ -592,8 +604,8 @@ export function startScene({
   // look around), and shows once a frame of it is as it stays: until then its cover lies over it. Nothing is drawn before that (a frame of bare fields costs as much as a whole one, and holds up the
   // tiles behind it).
   camera.position.copy(focus).add(new THREE.Vector3(0, 19, 24));
-  const entrance = u === region.places[0]?.t && box.clientWidth <= box.clientHeight * ENTRANCE_ASPECT;
-  let reach = (entrance && ENTRANCE_REACH[regionId]) || REACH_MAP;
+  const narrow = box.clientWidth <= box.clientHeight * FIRST_ASPECT;
+  let reach = (narrow && FIRST_REACH[regionId]?.[region.places.findIndex((p) => p.t === u) + 1]) || REACH_MAP;
   let shownFor = 0; // how long the map has shown (seconds), until all of `REACH_MAP` is asked for
   let around = reach === REACH_MAP; // all of it is in: until then the view and the kappa stay where the map opened
   const widen = (dt: number) => {

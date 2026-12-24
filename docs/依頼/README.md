@@ -24,9 +24,7 @@
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-24 | app → assets | [宿題の訂正が進むにつれて成長する河童の、動きを 6 本作ってほしい](assets/2026-12-24_appからassets_宿題の訂正で成長する河童の動き.md) | 受けた | 2026-12-24 |
-| 2026-12-24 | assets → app | [宿題の訂正回数に合わせて河童の表情を切り替えてください](app/2026-12-24_assetsからapp_宿題で成長する河童の組み込み.md) | 出した | — |
-| 2026-12-24 | assets → app | [宿題の同じ段階でも別の動きを選べるようにしてください](app/2026-12-24_assetsからapp_宿題の4段階で別の動きを選ぶ.md) | 出した | — |
+| 2026-12-24 | app → review | [録音を機械で点検する道具と、「辞書の単語」の聞き方を点検してほしい](review/2026-12-24_appからreview_録音を機械で点検する道具と辞書の単語の聞き方の点検.md) | 出した | — |
 | 2026-12-24 | content → app | [#845〜#848 を順に取り込み、録音を作り、content-37 からの仕事を計画に足してほしい](app/2026-12-24_contentからapp_845から848の取り込みと録音と次の仕事.md) | 出した | — |
 | 2026-12-24 | content → app | [N4 の町の入口のせりふで、お茶の英訳を green tea にそろえてほしい](app/2026-12-24_contentからapp_町の入口のお茶の英訳.md) | 受けた | 2026-12-24 |
 | 2026-12-24 | content → app | [英訳の PR 5 本を順に取り込み、content-33 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_英訳のPR5本の取り込みとcontent33からの仕事.md) | 受けた | 2026-12-24 |
@@ -73,6 +71,8 @@
 | 2026-12-24 | content → app | [単語カードの See also と Opposite は、その語を習ってから出してほしい](app/2026-12-24_contentからapp_カードの関連語は習ってから出す.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
 | 2026-12-24 | content → app | [content-28 からの教材の仕事を計画に足してほしい](app/2026-12-24_contentからapp_content28からの仕事を計画に足してほしい.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
 | 2026-12-24 | assets → app | [起動画面は和紙の中央に大きな2D河童を置いてください](app/2026-12-24_assetsからapp_起動画面に河童の透過原画を使う.md) | 済み | 2026-12-24 | 2026-12-24 | [#759](https://github.com/s1300105/nihongo-school/pull/759) |
+| 2026-12-24 | assets → app | [宿題の同じ段階でも別の動きを選べるようにしてください](app/2026-12-24_assetsからapp_宿題の4段階で別の動きを選ぶ.md) | 済み | 2026-12-24 | 2026-12-24 | [#876](https://github.com/s1300105/nihongo-school/pull/876) |
+| 2026-12-24 | assets → app | [宿題の訂正回数に合わせて河童の表情を切り替えてください](app/2026-12-24_assetsからapp_宿題で成長する河童の組み込み.md) | 済み | 2026-12-24 | 2026-12-24 | [#876](https://github.com/s1300105/nihongo-school/pull/876) |
 | 2026-12-24 | assets → app | [6町の入口で見えない区画をあとから読む試験をお願いします](app/2026-12-24_assetsからapp_地図の入口で見えない区画をあとから読む.md) | 済み | 2026-12-24 | 2026-12-24 | [#724](https://github.com/s1300105/nihongo-school/pull/724) |
 | 2026-12-24 | assets → app | [入口で区画を追加するときの長いフレームを調べてください](app/2026-12-24_assetsからapp_地図の入口で区画が入るときの引っかかりを調べる.md) | 済み | 2026-12-24 | 2026-12-24 | [#799](https://github.com/s1300105/nihongo-school/pull/799) |
 | 2026-12-24 | assets → app | [選択中の丸い印を河童の頭から離してください](app/2026-12-24_assetsからapp_地図の丸い印を河童の頭から離す.md) | 済み | 2026-12-24 | 2026-12-24 | [#772](https://github.com/s1300105/nihongo-school/pull/772) |
@@ -91,6 +91,7 @@
 | 2026-12-24 | app → review | [#804 の直しの再点検](review/2026-12-24_appからreview_804の直しの再点検.md) | 済み | 2026-12-24 | 2026-12-24 | [#804](https://github.com/s1300105/nihongo-school/pull/804) |
 | 2026-12-24 | app → content | [英訳を日本語にできるだけ近づけ、不自然になるときだけ自然な英語にしてほしい](content/2026-12-24_appからcontent_英訳を日本語にできるだけ近づける.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776)、[#779](https://github.com/s1300105/nihongo-school/pull/779)、[#782](https://github.com/s1300105/nihongo-school/pull/782)、[#817](https://github.com/s1300105/nihongo-school/pull/817)、[#827](https://github.com/s1300105/nihongo-school/pull/827) |
 | 2026-12-24 | app → content | [問題に出る英文を、ひと目で意味がわかる自然な言い方にしてほしい](content/2026-12-24_appからcontent_問題の英文を分かりやすい言い方にする.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776) |
+| 2026-12-24 | app → assets | [宿題の訂正が進むにつれて成長する河童の、動きを 6 本作ってほしい](assets/2026-12-24_appからassets_宿題の訂正で成長する河童の動き.md) | 済み | 2026-12-24 | 2026-12-24 | [#869](https://github.com/s1300105/nihongo-school/pull/869) |
 | 2026-12-24 | app → assets | [スプラッシュ画面（起動画面）にのせる河童の絵を 1 枚作ってほしい](assets/2026-12-24_appからassets_スプラッシュ画面の河童の絵.md) | 済み | 2026-12-24 | 2026-12-24 | [#755](https://github.com/s1300105/nihongo-school/pull/755) |
 | 2026-12-24 | app → assets | [#681 と #737 を main に合わせてほしい](assets/2026-12-24_appからassets_681と737をmainに合わせる.md) | 済み | 2026-12-24 | 2026-12-24 | [#681](https://github.com/s1300105/nihongo-school/pull/681)、[#737](https://github.com/s1300105/nihongo-school/pull/737) |
 | 2026-12-23 | review → content | [英語から日本語の札を並べる問題の別解を40文確認してほしい](content/2026-12-23_reviewからcontent_英語から札で作れる別解40文.md) | 済み | 2026-12-23 | 2026-12-23 | [#582](https://github.com/s1300105/nihongo-school/pull/582) |

@@ -5,6 +5,7 @@
  */
 import { exerciseSummary } from "@/lib/admin";
 import type { Exercise } from "@/lib/lesson/build";
+import { lessonName, squaresOf } from "@/lib/lesson/order";
 
 /** Kinds of problem (Japanese, as the admin screens are). The codes are checked by the table too. */
 export const ISSUES = [
@@ -44,17 +45,50 @@ export type Step =
   | { kind: "meet"; key: string; part: string; n: number }
   | { kind: "notebook"; key: string; part: string; n: number; x: Exercise };
 
-/** The parts a place's steps fall into, in order: its lessons (`Lesson 1` first, as the student counts them), the phone
- * call after them (places 3, 6, 9), the yokai met on the road on the next walk, Kappa's notebook in reviews. */
-const lessonPart = (i: number) => `レッスン${i + 1}`;
+/** A place as the admin screens call it: by its town's number and its own (as the content files are: 2-3.json). Only
+ * towns have names (the user, 2026-12-23 for students' screens, 2026-12-24 for these). */
+export const placeLabel = (town: number, number: number) => `場所 ${town}-${number}`;
+
+/** The first square on the town's map of each place, by the place's number (`practice`: its lessons of practice alone).
+ * Counted through the town, as the map counts them ("Square 5 of 27"). */
+export function firstSquares(places: readonly { number: number; practice?: number }[]): Map<number, number> {
+  let at = 1;
+  return new Map(
+    [...places]
+      .sort((a, b) => a.number - b.number)
+      .map((p) => {
+        const first = at;
+        at += squaresOf(p.practice).length;
+        return [p.number, first] as const;
+      }),
+  );
+}
+
+/** The squares a place takes, in words: マス 4, or マス 4〜6. */
+export const squaresLabel = (first: number, practice = 0) => {
+  const n = squaresOf(practice).length;
+  return n > 1 ? `マス ${first}〜${first + n - 1}` : `マス ${first}`;
+};
+
+/** A place's lessons in the order they are played, on their squares: `n` is the lesson's place in that order (from 1; its
+ * number is another thing: lib/lesson/order.ts), `name` what the map calls a lesson of practice. */
+export type SquareLessons = { square: number; lessons: { lesson: number; n: number; name: string | null }[] };
+export function lessonSquares(first: number, practice = 0): SquareLessons[] {
+  let n = 0;
+  return squaresOf(practice).map((lessons, i) => ({ square: first + i, lessons: lessons.map((lesson) => ({ lesson, n: ++n, name: lessonName(lesson, practice) })) }));
+}
+
+/** The parts a place's steps fall into, in order: its lessons (each with its square), the phone call after them (places
+ * 3, 6, 9), the yokai met on the road on the next walk, Kappa's notebook in reviews. */
+const lessonPart = (square: number, l: { n: number; name: string | null }) => `マス${square}・レッスン${l.n}${l.name ? `「${l.name}」` : ""}`;
 const AFTER = { call: "電話", meet: "出会い（道で）", notebook: "河童のノート（復習）" };
 
-/** `lessons`: each with its number (lib/lesson/order.ts), in the order they are played. */
-export function stepsOf(lessons: { lesson: number; exercises: Exercise[] }[], call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
+/** `lessons`: the screens of each, by the lesson's number (lib/lesson/order.ts); `squares`: the order they are played in. */
+export function stepsOf(squares: SquareLessons[], lessons: ReadonlyMap<number, Exercise[]>, call: boolean, notebook: { key: string; x: Exercise }[], meet = false): Step[] {
   const steps: Step[] = [];
-  lessons.forEach(({ lesson, exercises }, i) => {
-    exercises.forEach((x, n) => steps.push({ kind: "exercise", key: exerciseKey(lesson, x), part: lessonPart(i), n: n + 1, x, lesson }));
-  });
+  for (const { square, lessons: on } of squares)
+    for (const l of on)
+      (lessons.get(l.lesson) ?? []).forEach((x, i) => steps.push({ kind: "exercise", key: exerciseKey(l.lesson, x), part: lessonPart(square, l), n: i + 1, x, lesson: l.lesson }));
   if (call) steps.push({ kind: "call", key: "call", part: AFTER.call, n: 1 });
   if (meet) steps.push({ kind: "meet", key: "meet", part: AFTER.meet, n: 1 });
   notebook.forEach((p, n) => steps.push({ kind: "notebook", key: clip(p.key), part: AFTER.notebook, n: n + 1, x: p.x }));

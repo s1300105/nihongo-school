@@ -1,7 +1,11 @@
-import { AlertTriangle, Check, ChevronRight, Film, Image as ImageIcon, ListChecks } from "lucide-react";
+import { AlertTriangle, Check, ChevronRight, Film, Image as ImageIcon, ListChecks, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
+import { placeLabel, squaresLabel } from "@/lib/admin-review";
 import { requireAdmin } from "@/lib/auth";
+import { lessonOrder } from "@/lib/lesson/order";
+import { ARRIVALS } from "@/lib/speech";
+import { CHARACTERS } from "@/lib/mascot";
 import { BUILT_RANKS, isBuiltRank } from "@/lib/journey";
 import { townMovie } from "@/lib/movies";
 import { loadContentOverview } from "@/lib/server/admin-pages";
@@ -16,7 +20,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-2xl text-sm font-bold text-stone-500">場所を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町と町のあいだの動画も、町ごとに再生できます。</p>
+        <p className="max-w-2xl text-sm font-bold text-stone-500">場所を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
         <Link href="/admin/content/issues" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-extrabold text-stone-700 shadow-sm ring-1 ring-stone-200 hover:bg-stone-50">
           <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
         </Link>
@@ -37,7 +41,8 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
         // the clip of the trip into this town (lib/movies.ts)
-        const movie = t.number > 1 ? townMovie(rank, t.number) : undefined;
+        const movie = townMovie(rank, t.number);
+        const welcome = ARRIVALS[rank][t.number];
         return (
           <Tile key={t.number} className="p-0">
             <div className="flex items-center justify-between border-b-2 border-stone-100 px-5 py-3">
@@ -48,12 +53,12 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                 {made}/{t.places.length} か所{t.map ? "" : "・地図はまだ"}
               </span>
             </div>
-            {t.number > 1 ? (
+            {t.number > 1 || movie ? (
               // The clip of the trip from the town before (docs/町の移動の動画.md).
               <details className="group border-b-2 border-stone-100 px-5 py-2.5 text-sm">
                 <summary className={`flex cursor-pointer list-none items-center gap-2 font-extrabold ${movie ? "text-stone-700" : "text-stone-400"}`}>
                   <Film className="size-4" aria-hidden />
-                  町{t.number - 1}から来るときの動画：
+                  {t.number > 1 ? `町${t.number - 1}から来るときの動画：` : "前の地方の関所から来るときの動画："}
                   {movie ? `あり（横長${movie.portrait ? "・縦長" : "だけ"}。押すと再生）` : "なし（届いたら入れる）"}
                 </summary>
                 {movie ? (
@@ -72,16 +77,34 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                 ) : null}
               </details>
             ) : null}
+            {welcome ? (
+              <details className="border-b-2 border-stone-100 px-5 py-2.5 text-sm">
+                <summary className="flex cursor-pointer list-none items-center gap-2 font-extrabold text-stone-700">
+                  <MessageCircle className="size-4" aria-hidden />
+                  町に着いたときのあいさつ：{CHARACTERS[welcome.who].name}（押すと表示）
+                </summary>
+                <ul className="mt-2 space-y-1">
+                  {welcome.lines.map(([ja, en]) => (
+                    <li key={ja}>
+                      <span className="jp font-bold">{ja}</span> <span className="text-stone-500">{en}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <ul className="divide-y divide-stone-100">
               {t.places.map((p) => (
                 <li key={p.id}>
                   <Link href={`/admin/content/${p.id}`} className="flex items-center gap-3 px-5 py-2.5 hover:bg-stone-50">
                     <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${p.made ? "bg-kappa text-white" : "bg-stone-100 text-stone-400"}`}>{p.number}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-extrabold">
-                        {p.nameJa} <span className="font-bold text-stone-400">{p.name}</span>
+                      <span className="block font-extrabold">{p.canDo}</span>
+                      <span className="block text-xs font-bold text-stone-400">
+                        {placeLabel(t.number, p.number)}・{squaresLabel(p.square, p.practice)}
+                        {p.made ? `・レッスン ${lessonOrder(p.practice).length} 回` : ""}
+                        {p.call ? "・電話" : ""}
+                        {p.meet ? "・出会い" : ""}
                       </span>
-                      <span className="block truncate text-xs font-bold text-stone-400">{p.canDo}</span>
                     </span>
                     {p.review.ok || p.review.open || p.review.fixed ? (
                       <span className="flex shrink-0 items-center gap-2 text-xs font-extrabold">

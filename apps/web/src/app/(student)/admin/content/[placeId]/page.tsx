@@ -2,7 +2,7 @@ import { ArrowLeft, ListChecks, Play, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btn, Tile } from "@/components/game/ui";
-import { stepsOf } from "@/lib/admin-review";
+import { placeLabel, squaresLabel, stepsOf } from "@/lib/admin-review";
 import { requireAdmin } from "@/lib/auth";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
@@ -26,7 +26,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
-  const steps = content ? stepsOf(d.lessons, !!content.call, d.notebook, !!content.meet) : [];
+  const steps = content ? stepsOf(d.squares, d.lessons, !!content.call, d.notebook, !!content.meet) : [];
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (
@@ -41,10 +41,11 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
       </div>
       <div>
         <p className="text-xs font-extrabold tracking-wider text-[#b83b66]">
-          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}・場所 {place.number}
+          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}
         </p>
         <h2 className="text-2xl font-black">
-          {place.scene_ja} <span className="text-base font-bold text-stone-400">{place.scene_en}</span>
+          {placeLabel(town.number, place.number)}
+          {d.squares.length ? <span className="ml-2 text-base font-bold text-stone-400">{squaresLabel(d.squares[0].square, content?.practice)}</span> : null}
         </h2>
         <p className="mt-1 text-sm font-bold text-stone-500">{place.can_do_en}</p>
       </div>
@@ -57,20 +58,37 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         <>
           <Tile className="space-y-2">
             <p className="text-sm font-bold text-stone-600">
-              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.length}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+              はじめてこの場所に来た生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.size}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
             <div className="flex flex-wrap gap-2">
               <Link href={`/admin/content/${placeId}?seed=${seed + 1}`} className={`${btn.white} h-auto px-4 py-2 text-sm`}>
                 <RefreshCw className="size-4" aria-hidden /> 問題を作り直す（見本 {seed} → {seed + 1}）
               </Link>
-              <Link href={`/place/${placeId}?lesson=1`} className={`${btn.green} h-auto px-4 py-2 text-sm`}>
-                <Play className="size-4" aria-hidden /> 実際に遊ぶ
-              </Link>
+            </div>
+            <div>
+              <p className="text-xs font-extrabold text-stone-500">実際に遊ぶ（マスごとのレッスン。押すと、そのレッスンが始まります）</p>
+              <ul className="mt-1.5 flex flex-wrap gap-2">
+                {d.squares.map(({ square, lessons }) => (
+                  <li key={square} className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 px-3 py-2 ring-1 ring-stone-200">
+                    <span className="text-xs font-black text-stone-500">マス{square}</span>
+                    {lessons.map((l) => (
+                      <Link
+                        key={l.lesson}
+                        href={`/place/${placeId}?lesson=${l.lesson}`}
+                        className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-kappa-strong ring-1 ring-stone-200 hover:bg-stone-100"
+                      >
+                        <Play className="size-3" aria-hidden /> レッスン{l.n}
+                        {l.name ? <span className="font-bold text-stone-400">{l.name}</span> : null}
+                      </Link>
+                    ))}
+                  </li>
+                ))}
+              </ul>
             </div>
             <p className="text-xs font-bold text-stone-400">問題は生徒ごとに少しずつ変わります（見本の番号で作り直せます）。「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
           </Tile>
 
-          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary} gates={d.gates} reviews={d.reviews} />
+          <ReviewWalk placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary} glossaries={d.glossaries} gates={d.gates} reviews={d.reviews} />
 
           <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
           <MaterialList

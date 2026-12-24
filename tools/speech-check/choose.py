@@ -47,7 +47,7 @@ def main():
                     now = bad(doubts(w)) + 0.15 * w["ssml"].count("<phoneme") + 0.3 * max(0, -1.2 - (w["sc"] or 0))
                 if best is None or now < best[0]:
                     best = (now, w)
-            if best and best[0] < was - 0.7 and best[0] < max(1.2, was / 3):
+            if best and best[0] < was - 0.7 and best[0] < max(1.2, min(2, was * 0.5)):
                 w = best[1]
                 out.write(json.dumps({"path": x["path"], "voice": x["voice"], "text": x["text"], "ssml": w["ssml"], "take": w["path"], "was": round(was, 2), "now": round(best[0], 2)}, ensure_ascii=False) + "\n")
             else:

@@ -74,7 +74,7 @@ def templates(n, acc, steep):
     """
     out, cost = [], []
     for late in (0, 0.5, 1) if acc else (0,):
-        for wide in (0, 1, 2) if acc else (0,):
+        for wide in (0, 1, 2, 3, 4) if acc else (0,):
             for first in (0,) if acc == 1 else (0, 0.5, 1):
                 h = []
                 for i in range(n):

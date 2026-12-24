@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/auth";
 import { currentPlace } from "@/lib/journey";
+import { loadPlaceReview } from "./admin-pages";
 import { listCalls } from "./calls";
-import { loadPlaceProgress } from "./places";
+import { loadPlaceLesson, loadPlaceProgress } from "./places";
 import { MAX_ROWS } from "./rows";
 import { forgetSyllabus } from "./syllabus";
 
@@ -53,5 +54,34 @@ describe("a student with more finished lessons than one answer holds", () => {
       place_runs: [...Array.from({ length: MAX_ROWS }, () => ({ place_id: "p1", lesson: 3 })), { place_id: "p2", lesson: 3 }],
     });
     expect((await listCalls(many)).map((c) => c.open)).toEqual([true, true]);
+  });
+});
+
+describe("the admins' check of a place", () => {
+  beforeEach(() => forgetSyllabus());
+
+  it("shows the very questions the lessons open with, for a student with a history", async () => {
+    const word = (n: number, i: number) => ({ code: `V${n}${i}`, label: `語${n}${i}`, reading: `ご${n}${i}`, meaning: `word ${n}${i}`, ja: `語${n}${i}です。`, en: `It is word ${n}${i}.`, tier: "use", lesson: 1 + (i % 2) });
+    const content = (n: number) => {
+      const words = Array.from({ length: 6 }, (_, i) => word(n, i));
+      return { words, grammar: [], dialogue: [], sentences: words.map((w) => ({ ja: w.ja, en: w.en, words: [w.code], grammar: [], tiles: [w.label, "です"], accepted: [] })) };
+    };
+    const s = session({
+      syllabus_version: [{ version: "v" }],
+      syllabus_places: [place(2), place(1)], // (the first is the one the page reads by its id)
+      syllabus_content: [1, 2].map((n) => ({ place_id: `p${n}`, practice: null, content: content(n), syllabus_places: { seq: n, rank: "n5", scene_en: "", syllabus_towns: { name_en: "Pond" } } })),
+      syllabus_items: [1, 2].flatMap((n) => content(n).words.map((w) => ({ code: w.code, kind: "word", how: null, rank: "n5", syllabus_places: { seq: n } }))),
+      item_exposures: content(1).words.map((w, i) => ({ code: w.code, seen: i + 1, student_id: "u", rank: "n5" })),
+      item_memory: [],
+      place_runs: [{ place_id: "p2", lesson: 1, student_id: "u" }],
+    });
+    const review = (await loadPlaceReview(s, "p2", { student: "u" }))!;
+    expect([...review.lessons.keys()]).toEqual([1, 2, 3]);
+    for (const [n, shown] of review.lessons) {
+      const played = (await loadPlaceLesson(s, "p2", n))!;
+      expect(shown.exercises.length).toBeGreaterThan(0);
+      expect(shown.exercises).toEqual(played.exercises);
+    }
+    expect(review.lessons.get(1)!.plays).toBe(1);
   });
 });

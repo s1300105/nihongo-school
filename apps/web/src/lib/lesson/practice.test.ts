@@ -27,7 +27,7 @@ beforeAll(async () => {
 
 const tea = () => market[market.length - 1];
 const input = (index: number, extra: Partial<PracticeInput> = {}): PracticeInput => ({
-  place: tea(), earlier: market.slice(0, -1), before, waiting: new Map(market.slice(0, -1).flatMap((p) => p.content.words.map((w) => [w.code, 1] as const))), index, practice: 7, seed: 1, ...extra,
+  place: tea(), earlier: market.slice(0, -1), before, seen: new Map(), waiting: new Map(market.slice(0, -1).flatMap((p) => p.content.words.map((w) => [w.code, 1] as const))), index, practice: 7, firstTime: true, seed: 1, ...extra,
 });
 const ALL = [1, 2, 3, 4, 5, 6, 7];
 
@@ -201,7 +201,7 @@ describe("grammar a sentence is only tagged with (G128, taught at N4 3-3)", () =
         for (const seed of [1, 2, 3]) {
           for (const lesson of [1, 2, 3] as const)
             out.push(buildPlaceLesson({ place: n4[i], earlier, before: taught, seen: new Map(met.map((c) => [c, 6])), lesson, firstTime: true, seed, back: { places: [], waiting } }));
-          for (const index of ALL) out.push(buildPracticeLesson({ place: n4[i], earlier, before: taught, waiting, index, practice: 7, seed }));
+          for (const index of ALL) out.push(buildPracticeLesson({ place: n4[i], earlier, before: taught, seen: new Map(), waiting, index, practice: 7, firstTime: seed === 1, seed }));
         }
       }
       return { items: out.flatMap((l) => l.items), tested: out.flatMap((l) => l.tested.flat()) };

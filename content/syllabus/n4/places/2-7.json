@@ -7,7 +7,7 @@
     "眠い": ["sleepy", "夜は眠いです。", "I'm sleepy at night."],
     "怪我": ["injury; (with する) to get hurt", "足に怪我をしました。", "I hurt my foot."],
     "しっかり": ["properly, firmly", "水をしっかり飲んでください。", "Please drink plenty of water."],
-    "喉": ["throat", "喉が痛いです。", "I have a sore throat."],
+    "喉": ["throat", "喉が痛いです。", "My throat hurts."],
     "血": ["blood", "血の色は赤いです。", "Blood is red."],
     "注射": ["injection, shot", "病院で注射をしました。", "I had a shot at the hospital."],
     "アルコール": ["alcohol", "アルコールは飲みません。", "I don't drink alcohol."]
@@ -47,7 +47,7 @@
     ["しっかり寝ました。", "I had a good sleep."],
     ["荷物をしっかり持ってください。", "Please hold the luggage firmly.", ["しっかり荷物を持ってください。"]],
     ["しっかり勉強しましょう。", "Let's study properly."],
-    ["喉が痛いです。", "I have a sore throat."],
+    ["喉が痛いです。", "My throat hurts."],
     ["喉の薬を飲みます。", "I'll take medicine for my throat."],
     ["喉が痛いですから、話しません。", "My throat hurts, so I won't talk."],
     ["夏は喉がよく痛くなります。", "In summer my throat often gets sore.", ["夏はよく喉が痛くなります。"]],
@@ -86,7 +86,7 @@
   "homework": [
     ["早く[寝る]ほうがいいです。", "寝た", "寝て", "You'd better go to bed early.", "For advice, use the た-form before ほうがいい: 寝たほうがいい."],
     ["今日は[泳いだない]ほうがいいです。", "泳がない", "泳ぎない", "You'd better not swim today.", "For “better not”, use the ない-form: 泳ぐ → 泳がない."],
-    ["喉[を]痛いです。", "が", "に", "I have a sore throat.", "With 痛い, what hurts takes が: 喉が痛い."],
+    ["喉[を]痛いです。", "が", "に", "My throat hurts.", "With 痛い, what hurts takes が: 喉が痛い."],
     ["足[で]怪我をしました。", "に", "を", "I hurt my foot.", "Where you get hurt takes に: 足に怪我をする."]
   ],
   "translate": [
@@ -104,7 +104,7 @@
     ]},
     {"title": "Kasa is unwell", "lines": [
       ["カサさんは今日、具合が悪いです。", "Kasa is unwell today."],
-      ["喉が痛いし、熱もあります。", "Kasa has a sore throat, and a fever too."],
+      ["喉が痛いし、熱もあります。", "Kasa's throat hurts, and Kasa has a fever too."],
       ["カサさんは「今日は気分が[いい]」と言いました。", "悪い", "悪いな", "Kasa said, “I feel sick today.”", "Kasa is unwell, with a sore throat and a fever, so it is 悪い."]
     ]}
   ]

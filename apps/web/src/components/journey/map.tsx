@@ -478,7 +478,7 @@ export function JourneyMap({
 
         {/* The square reached with Tab: its marker may be only an icon at the frame's edge (a screen reader has the marker's own name). */}
         {region && keyed >= 0 ? (
-          <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
+          <span aria-hidden className="pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit flat:mx-0 max-w-[calc(100%-1.5rem)] rounded-2xl bg-stone-900/85 px-4 py-2 text-center text-sm font-extrabold text-white shadow-lg">
             {squareName(keyed)}
             {stateOf(keyed) === "locked" ? " (locked)" : ""}
           </span>

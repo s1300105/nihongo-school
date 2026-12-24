@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { type GLTF, GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { inTurns } from "./turns";
 
 /**
  * The region's model, loaded a tile at a time (tools/world/build.py cuts it into square tiles): only the
@@ -10,7 +11,8 @@ import { type GLTF, GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
  *
  * Everything is drawn batched, by material: whatever number of tiles is loaded, all the roof tiles are one
  * draw, all the plaster one, all the trees one, all the grass one... The batches are made again when a tile
- * comes or goes. Each piece in a batch (a tile's part, a copy of a tree) is left out when it is off screen.
+ * comes or goes: all at once before the map shows, and after that a few in each frame, so that no frame is
+ * held up (a town's batches take some 70 ms together). Each piece in a batch (a tile's part, a copy of a tree) is left out when it is off screen.
  */
 
 export type TileInfo = { id: string; file: string; rect: [number, number, number, number]; bytes?: number };
@@ -38,6 +40,8 @@ export type WorldOptions = {
   scene: THREE.Scene;
   /** Resolves when there is time to make the batches (not while another page is being opened). */
   free: () => Promise<void>;
+  /** Whether the map is on the screen: its batches are then made a few in each frame. */
+  showing: () => boolean;
   /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
   dress: (mesh: THREE.Mesh) => void;
   /** Called with a batch as it is replaced, and with a material no loaded tile uses any more. */
@@ -93,7 +97,9 @@ export function createWorld(o: WorldOptions) {
     materials.set(m.name, m);
     return m;
   };
-  let drawn: THREE.Mesh[] = [];
+  /** What is drawn, by material name: the meshes, and what they were made of (`of`: they are made again when it changes). */
+  const batches = new Map<string, { of: string; meshes: THREE.Mesh[] }>();
+  const drawn = () => [...batches.values()].flatMap((b) => b.meshes);
 
   /**
    * Pieces of one material from different files may store an attribute differently (the compression picks
@@ -162,90 +168,120 @@ export function createWorld(o: WorldOptions) {
   }
   const isBatch = (m: THREE.Object3D): m is THREE.BatchedMesh => (m as THREE.BatchedMesh).isBatchedMesh === true;
 
-  const place = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
   const at = new THREE.Vector3();
   const size = new THREE.Vector3();
 
-  function rebatch() {
-    dirty = false;
-    // what to draw, by material name
-    type Item = { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] };
-    const byName = new Map<string, { material: THREE.Material; items: Item[] }>();
-    const add = (p: Part, at: THREE.Matrix4[]) => {
-      const m = shared(p.material);
-      let e = byName.get(m.name);
-      if (!e) byName.set(m.name, (e = { material: m, items: [] }));
-      e.items.push({ geometry: p.geometry, at });
-    };
-    const copiesOf = new Map<string, Copy[]>();
-    for (const t of tiles.values()) {
-      if (!t.parts) continue;
-      for (const p of t.parts) add(p, [p.matrix]);
-      for (const [kind, list] of Object.entries(t.copies ?? {})) {
-        for (const c of list) {
-          const key = `${kind}__${c[5]}`;
-          let a = copiesOf.get(key);
-          if (!a) copiesOf.set(key, (a = []));
-          a.push(c);
-        }
-      }
-    }
-    for (const [key, list] of copiesOf) {
-      for (const p of kit.get(key) ?? []) {
-        add(
-          p,
-          list.map((c) => {
-            at.set(c[0], c[1], c[2]);
-            q.setFromAxisAngle(up, c[3]);
-            size.setScalar(c[4]);
-            return place.compose(at, q, size).clone().multiply(p.matrix);
-          }),
-        );
-      }
-    }
-    // the old batches go, the new come
-    for (const m of drawn) {
+  /** Takes a material's batch off the map. */
+  function undraw(name: string) {
+    for (const m of batches.get(name)?.meshes ?? []) {
       root.remove(m);
       o.release(m);
       if (isBatch(m)) m.dispose();
     }
-    drawn = [];
-    for (const { material, items } of byName.values()) {
-      let meshes: THREE.Mesh[];
+    batches.delete(name);
+  }
+
+  /** What it takes to draw the tiles that are in: a job for each material whose pieces changed, then the clearing up. */
+  function plan(): (() => void)[] {
+    dirty = false;
+    // what to draw, by material name
+    type Item = { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] };
+    const byName = new Map<string, { material: THREE.Material; items: Item[]; of: string }>();
+    const add = (p: Part, at: THREE.Matrix4[], from: string) => {
+      const m = shared(p.material);
+      let e = byName.get(m.name);
+      if (!e) byName.set(m.name, (e = { material: m, items: [], of: "" }));
+      e.items.push({ geometry: p.geometry, at });
+      e.of += `${p.geometry.uuid} ${from};`;
+    };
+    const copiesOf = new Map<string, { list: Copy[]; from: string }>();
+    for (const t of tiles.values()) {
+      if (!t.parts) continue;
+      for (const p of t.parts) add(p, [p.matrix], "");
+      for (const [kind, list] of Object.entries(t.copies ?? {})) {
+        for (const c of list) {
+          const key = `${kind}__${c[5]}`;
+          let a = copiesOf.get(key);
+          if (!a) copiesOf.set(key, (a = { list: [], from: "" }));
+          if (!a.from.endsWith(`${t.info.id},`)) a.from += `${t.info.id},`;
+          a.list.push(c);
+        }
+      }
+    }
+    for (const [key, { list, from }] of copiesOf) {
+      const stands = list.map((c) => {
+        at.set(c[0], c[1], c[2]);
+        q.setFromAxisAngle(up, c[3]);
+        size.setScalar(c[4]);
+        return new THREE.Matrix4().compose(at, q, size);
+      });
+      for (const p of kit.get(key) ?? []) add(p, stands.map((m) => m.clone().multiply(p.matrix)), from);
+    }
+    const jobs = [...byName].flatMap(([name, { material, items, of }]) => {
+      if (batches.get(name)?.of === of) return [];
+      return () => {
+        let meshes: THREE.Mesh[];
+        try {
+          meshes = [batch(material, items)];
+        } catch (e) {
+          // pieces that cannot share a batch (their attributes differ) are drawn one by one
+          console.warn(`journey map: ${material.name} drawn unbatched`, e);
+          meshes = items.flatMap((it) =>
+            it.at.map((m) => {
+              const mesh = new THREE.Mesh(it.geometry, material);
+              mesh.matrixAutoUpdate = false;
+              mesh.matrix.copy(m);
+              return mesh;
+            }),
+          );
+        }
+        // the old batch goes, the new comes
+        undraw(name);
+        for (const m of meshes) {
+          m.name = material.name;
+          m.castShadow = true;
+          m.receiveShadow = true;
+          o.dress(m);
+          root.add(m);
+        }
+        batches.set(name, { of, meshes });
+      };
+    });
+    const clear = () => {
+      for (const name of [...batches.keys()]) if (!byName.has(name)) undraw(name);
+      // materials nothing loaded uses any more
+      const inKit = new Set<THREE.Material>();
+      for (const parts of kit.values()) for (const p of parts) inKit.add(p.material);
+      for (const [name, m] of materials) {
+        if (byName.has(name) || inKit.has(m)) continue;
+        materials.delete(name);
+        o.retire(m);
+        m.dispose();
+      }
+    };
+    return [...jobs, clear];
+  }
+
+  let gone = false;
+  let making: Promise<void> | null = null;
+  /** Draws the tiles that are in. While the map shows, a few batches in each frame: a tile that comes or goes in the
+   * meantime makes a new plan (what is made already stays). */
+  function rebatch(): Promise<void> {
+    if (making) return making;
+    if (!dirty || gone) return Promise.resolve();
+    if (!o.showing()) {
+      for (const job of plan()) job();
+      return Promise.resolve();
+    }
+    return (making = (async () => {
       try {
-        meshes = [batch(material, items)];
-      } catch (e) {
-        // pieces that cannot share a batch (their attributes differ) are drawn one by one
-        console.warn(`journey map: ${material.name} drawn unbatched`, e);
-        meshes = items.flatMap((it) =>
-          it.at.map((m) => {
-            const mesh = new THREE.Mesh(it.geometry, material);
-            mesh.matrixAutoUpdate = false;
-            mesh.matrix.copy(m);
-            return mesh;
-          }),
-        );
+        while (dirty && !gone) await inTurns(plan(), o.free, () => dirty || gone);
+      } finally {
+        making = null;
       }
-      for (const m of meshes) {
-        m.name = material.name;
-        m.castShadow = true;
-        m.receiveShadow = true;
-        o.dress(m);
-        root.add(m);
-        drawn.push(m);
-      }
-    }
-    // materials nothing loaded uses any more
-    const inKit = new Set<THREE.Material>();
-    for (const parts of kit.values()) for (const p of parts) inKit.add(p.material);
-    for (const [name, m] of materials) {
-      if (byName.has(name) || inKit.has(m)) continue;
-      materials.delete(name);
-      o.retire(m);
-      m.dispose();
-    }
+    })());
   }
 
   // ---- the tiles
@@ -297,7 +333,7 @@ export function createWorld(o: WorldOptions) {
     }
     return Promise.all(waits).then(o.free).then(() => {
       onIn?.();
-      if (dirty) rebatch();
+      return rebatch();
     });
   }
 
@@ -306,7 +342,7 @@ export function createWorld(o: WorldOptions) {
   function update(dt: number, focus: THREE.Vector3, radius: number) {
     clock += dt;
     since += dt;
-    if (dirty && kit.size) rebatch();
+    if (dirty && kit.size) void rebatch();
     if (since < 0.5) return;
     since = 0;
     want([focus], radius).catch((e) => console.error("journey map: a tile did not load", e));
@@ -319,12 +355,13 @@ export function createWorld(o: WorldOptions) {
   function stats() {
     let loaded = 0;
     for (const t of tiles.values()) if (t.parts) loaded++;
-    return { tiles: loaded, of: tiles.size, bytes, batches: drawn.length };
+    return { tiles: loaded, of: tiles.size, bytes, batches: drawn().length };
   }
 
   function dispose() {
+    gone = true;
     for (const t of tiles.values()) if (t.parts) free(t);
-    for (const m of drawn) if (isBatch(m)) m.dispose();
+    for (const m of drawn()) if (isBatch(m)) m.dispose();
     for (const m of materials.values()) m.dispose();
     o.scene.remove(root);
   }
@@ -341,8 +378,7 @@ export function createWorld(o: WorldOptions) {
   function inView(name: string, camera: THREE.Camera, margin = 0.15) {
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    for (const m of drawn) {
-      if (m.name !== name) continue;
+    for (const m of batches.get(name)?.meshes ?? []) {
       if (!isBatch(m)) return true;
       m.updateWorldMatrix(true, false);
       for (let i = 0; i < m.instanceCount; i++) {

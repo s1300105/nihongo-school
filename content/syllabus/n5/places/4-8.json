@@ -60,7 +60,7 @@
     ["kappa", "電話もかけますか。", "Do you call too?"],
     ["you", "はい、時々かけます。かっぱさんは？", "Yes, sometimes. How about you, Kappa?"],
     ["kappa", "私はいつもたぬきさんに電話をかけます！", "I always call Tanuki!"],
-    ["kitsune", "かっぱさんは毎晩、たぬきさんと話しますよ。", "Kappa talks with Tanuki every night, you know."]
+    ["kitsune", "かっぱさんは毎晩、たぬきさんと話しますよ。", "Kappa talks with Tanuki every night."]
   ],
   "questions": [
     ["Who are you writing postcards to?", "Your friend back home", "Kitsune", "Kappa"],

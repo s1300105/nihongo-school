@@ -20,7 +20,7 @@
     }
   },
   "sentences": [
-    ["お風呂で走ってはいけません。危ないですよ。", "You must not run in the bath. It's dangerous, you know."],
+    ["お風呂で走ってはいけません。危ないですよ。", "You must not run in the bath. It's dangerous.", ["お風呂で走ってはいけません。危ないです。"]],
     ["この道は危ないですね。", "This road is dangerous, isn't it?"],
     ["危ないです！止まってください！", "It's dangerous! Please stop!"],
     ["子供はひとりで入ってはいけません。危ないですから。", "Children must not go in alone, because it's dangerous."],
@@ -65,7 +65,7 @@
   ],
   "dialogue": [
     ["kappa", "このお風呂で泳いでもいいですか。", "May I swim in this bath?"],
-    ["tanuki", "いいえ、泳いではいけません。危ないですよ。", "No, you must not swim. It's dangerous, you know."],
+    ["tanuki", "いいえ、泳いではいけません。危ないですよ。", "No, you must not swim. It's dangerous."],
     ["you", "外で写真を撮ってもいいですか。", "May I take photos outside?"],
     ["tanuki", "はい、外はいいですよ。でも、お風呂の中で撮ってはいけません。", "Yes, outside is fine. But you must not take photos in the bath."],
     ["kappa", "シャワーはボタンを押しますか。", "For the shower, do I press a button?"],

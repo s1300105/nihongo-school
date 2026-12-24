@@ -62,12 +62,12 @@
     ["毎年、船で日本に来ます。", "I come to Japan by boat every year.", ["毎年、日本に船で来ます。", "船で毎年日本に来ます。", "船で日本に毎年来ます。", "日本に毎年、船で来ます。", "日本に船で毎年来ます。"]],
     ["降りますか。", "Are you getting off?"],
     ["はい、降ります。", "Yes, I'm getting off."],
-    ["かっぱさん、降りますよ。", "Kappa, we're getting off!"],
+    ["かっぱさん、降りますよ。", "Kappa, we're getting off!", ["かっぱさん、降ります。"]],
     ["友達は降りませんでした。", "My friend didn't get off."],
     ["地下鉄は安いですか。", "Is the subway cheap?"],
     ["地下鉄で帰りますか。", "Will you go home by subway?"],
     ["この自動車は高いです。", "This car is expensive."],
-    ["あの自動車は安いですよ。", "That car over there is cheap, you know."],
+    ["あの自動車は安いですよ。", "That car over there is cheap.", ["あの自動車は安いです。"]],
     ["フォークでカレーを食べます。", "I eat curry with a fork.", ["カレーをフォークで食べます。"]],
     ["あさって、電車に乗ります。", "I'll take the train the day after tomorrow.", ["電車にあさって乗ります。"]]
   ],
@@ -76,7 +76,7 @@
     ["you", "はい。かっぱさんも自転車で来ましたか。", "Yes. Did you come by bicycle too, Kappa?"],
     ["kappa", "いいえ、私は村から歩きました。", "No, I walked from the village."],
     ["you", "駅までバスに乗りますか。", "Are we taking a bus to the station?"],
-    ["kappa", "いいえ、歩きます。バスは高いですよ。", "No, we'll walk. The bus is expensive, you know."],
+    ["kappa", "いいえ、歩きます。バスは高いですよ。", "No, we'll walk. The bus is expensive."],
     ["you", "はい。電車は十一時ですね。", "OK. The train is at 11:00, right?"],
     ["kappa", "はい、十一時の電車に乗ります。", "Yes, we'll take the 11:00 train."]
   ],

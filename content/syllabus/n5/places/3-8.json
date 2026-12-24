@@ -6,7 +6,7 @@
     "二人": ["two people", "ふたりです。", "There are two of us."],
     "〜人": ["(counter for people)", "何人ですか。", "How many people?"],
     "遠い": ["far", "私の国は遠いです。", "My country is far away."],
-    "近い": ["near, close", "駅は近いですよ。", "The station is near, you know."],
+    "近い": ["near, close", "駅は近いですよ。", "The station is near."],
     "着く": ["to arrive, to get to", "電車は九時半に町に着きます。", "The train arrives in the town at 9:30."],
     "出る": ["to leave, to go out; to set off", "電車は九時に出ます。", "The train leaves at 9:00."]
   },
@@ -39,7 +39,7 @@
     ["電車に五人乗りました。", "Five people got on the train."],
     ["駅は遠いですか。", "Is the station far?"],
     ["町は遠いですか。", "Is the town far?"],
-    ["飛行機で行きます。遠いですよ。", "I'm going by plane. It's far, you know."],
+    ["飛行機で行きます。遠いですよ。", "I'm going by plane. It's far.", ["飛行機で行きます。遠いです。"]],
     ["村は近いです。", "The village is near."],
     ["駅は近いですね。", "The station is near, isn't it?"],
     ["交番は近いですか。", "Is the police box near?"],
@@ -66,7 +66,7 @@
     ["you", "ふたりです。切符を二枚ください。", "Two people. Two tickets, please."],
     ["tanuki", "千円です。", "That's 1,000 yen."],
     ["you", "電車は何時に出ますか。", "What time does the train leave?"],
-    ["tanuki", "十一時に出ます。十一時半に町に着きますよ。", "It leaves at 11:00. It arrives in the town at 11:30, you know."],
+    ["tanuki", "十一時に出ます。十一時半に町に着きますよ。", "It leaves at 11:00. It arrives in the town at 11:30."],
     ["you", "ありがとうございます。", "Thank you."]
   ],
   "questions": [

@@ -54,7 +54,7 @@
     ["kitsune", "先週、作りました。お茶はどうですか。", "We made it last week. How is the green tea?"],
     ["you", "甘いです。おいしいですね。", "It's sweet. It's delicious, isn't it?"],
     ["kappa", "きつねさん、どうして毎年この村に来ますか。", "Kitsune, why do you come to this village every year?"],
-    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make green tea with the villagers. I also come to try the season's first green tea, you know."]
+    ["kitsune", "村の人とお茶を作ります。新しいお茶も飲みに来ますよ。", "I make green tea with the villagers. I also come to try the season's first green tea."]
   ],
   "questions": [
     ["When was the tea made?", "Last week", "Yesterday", "This morning"],

@@ -66,11 +66,11 @@
     ["船は十時に出ます。ここで待ってください。", "The boat leaves at 10:00. Please wait here."],
     ["雨の中で一時間待ちました。", "I waited an hour in the rain.", ["一時間、雨の中で待ちました。"]],
     ["この帽子が欲しいです。", "I'd like this hat."],
-    ["あの人のコートは長いですね。", "The coat of that person over there is long, isn't it?"],
+    ["あの人のコートは長いですね。", "That person over there has a long coat, don't they?"],
     ["このズボンは長いです。", "These trousers are long."],
     ["スカートとズボンがあります。", "There are skirts and trousers.", ["ズボンとスカートがあります。"]],
     ["帽子を取ってください。", "Please take off your hat."],
-    ["あの人のコートは高いです。", "The coat of that person over there is expensive."],
+    ["あの人のコートは高いです。", "That person over there has an expensive coat."],
     ["この店にスカートはありますか。", "Does this shop have skirts?", ["スカートはこの店にありますか。"]],
     ["この本はおもしろいです。ちょっと見せてください。", "This book looks interesting. Please let me see it for a moment."]
   ],

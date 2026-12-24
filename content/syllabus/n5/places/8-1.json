@@ -23,7 +23,7 @@
     ["階段を登ります。", "We climb the steps."],
     ["あの山は高いですね。", "That mountain over there is high, isn't it?"],
     ["てんぐさんはこの山にいます。", "Tengu is on this mountain."],
-    ["山は寒いですよ。", "It's cold in the mountains, you know."],
+    ["山は寒いですよ。", "It's cold in the mountains.", ["山は寒いです。"]],
     ["七時に村を出て、山に登ります。", "We leave the village at 7:00 and climb the mountain.", ["村を七時に出て、山に登ります。"]],
     ["空が青いですね。", "The sky is blue, isn't it?"],
     ["空がきれいですね。", "The sky is beautiful, isn't it?"],
@@ -59,11 +59,11 @@
     ["すぐに山に登りましょう。", "Let's climb the mountain right away.", ["山にすぐに登りましょう。"]]
   ],
   "dialogue": [
-    ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there, you know."],
+    ["kitsune", "おはようございます。今日、あの山に登りますよ。", "Good morning. Today we're climbing that mountain over there."],
     ["you", "高い山ですね。てんぐさんの家に何時ごろ着きますか。", "It's a high mountain, isn't it? Around what time do we get to Tengu's house?"],
-    ["kitsune", "午後四時ごろです。七時に村を出ます。てんぐさんはこの山に住んでいますよ。", "Around 4:00 p.m. We leave the village at 7:00. Tengu lives on this mountain, you know."],
+    ["kitsune", "午後四時ごろです。七時に村を出ます。てんぐさんはこの山に住んでいますよ。", "Around 4:00 p.m. We leave the village at 7:00. Tengu lives on this mountain."],
     ["you", "かっぱさん、朝ご飯を食べましたか。", "Kappa, did you eat breakfast?"],
-    ["kappa", "はい、池のそばで食べました。池に大きい魚がいましたよ。", "Yes, I ate by the pond. There was a big fish in the pond, you know."],
+    ["kappa", "はい、池のそばで食べました。池に大きい魚がいましたよ。", "Yes, I ate by the pond. There was a big fish in the pond."],
     ["you", "空もきれいですね。", "The sky is beautiful too, isn't it?"]
   ],
   "questions": [

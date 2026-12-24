@@ -13,7 +13,7 @@
   "grammar": {
     "G168": {
       "explain": "「…」と言っていました: (someone) said “…”. Use it to pass on words you heard, to someone who wasn't there: おじいさんが「ありがとう」と言っていました (the old man said thank you). With friends: 〜と言っていたよ.",
-      "examples": [["おじいさんが「ありがとう」と言っていました。", "The old man said thank you."], ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."]]
+      "examples": [["おじいさんが「ありがとう」と言っていました。", "The old man said, “Thank you.”"], ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."]]
     }
   },
   "sentences": [
@@ -52,7 +52,7 @@
     ["新聞社の人が港に来ました。", "Someone from the newspaper came to the harbor.", ["港に新聞社の人が来ました。"]],
     ["友達は新聞社で働いています。", "My friend works at a newspaper."],
     ["新聞社に写真を送りました。", "I sent a photo to the newspaper.", ["写真を新聞社に送りました。"]],
-    ["おじいさんが「ありがとう」と言っていました。", "The old man said thank you."],
+    ["おじいさんが「ありがとう」と言っていました。", "The old man said, “Thank you.”"],
     ["船の人は「また来ます」と言っていたよ。", "The man from the ship said he'll come again."],
     ["きつねさんが「十時に来ます」と言っていました。", "Kitsune said, “I'll come at 10:00.”"],
     ["先生が「明日はテストです」と言っていました。", "The teacher said there's a test tomorrow."],
@@ -79,7 +79,7 @@
     ["What does Ittan give everyone?", "A souvenir", "Rice", "Fish"]
   ],
   "homework": [
-    ["おじいさんが「ありがとう」[を]言っていました。", "と", "が", "The old man said thank you.", "The words someone said take と before 言う: 「ありがとう」と言う."],
+    ["おじいさんが「ありがとう」[を]言っていました。", "と", "が", "The old man said, “Thank you.”", "The words someone said take と before 言う: 「ありがとう」と言う."],
     ["かっぱさんに時間[に]伝えました。", "を", "が", "I told Kappa the time.", "What you pass on takes を, and the person you tell takes に."],
     ["十二時に港に[戻りって]来ました。", "戻って", "戻んで", "We came back to the harbor at 12:00.", "戻る is an う-verb ending in る, so its て-form is 戻って."],
     ["プレゼントをもらって、[うれしいな]です。", "うれしい", "うれしくて", "I'm happy to get a present.", "うれしい is an い-adjective: say うれしいです, with no な."]

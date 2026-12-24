@@ -225,7 +225,7 @@
   "dialogue": [
     ["tanuki", "こんにちは。このお皿は安いですよ。", "Hello. These plates are cheap."],
     ["you", "安いですね。お皿を六枚ください。", "They're cheap, aren't they? Six plates, please."],
-    ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too, you know."],
+    ["tanuki", "スプーンも安いですよ。", "The spoons are cheap too."],
     ["you", "スプーンを六本ください。いくらですか。", "Six spoons, please. How much is it?"],
     ["tanuki", "千二百円です。", "It's 1,200 yen."],
     ["you", "ありがとうございます。", "Thank you."]

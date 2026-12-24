@@ -462,7 +462,7 @@
       ],
       [
         "このお皿は安いですよ。",
-        "These plates are cheap, you know.",
+        "These plates are cheap.",
         "new information"
       ],
       [
@@ -472,7 +472,7 @@
       ],
       [
         "スプーンも安いですよ。",
-        "The spoons are cheap too, you know.",
+        "The spoons are cheap too.",
         ""
       ]
     ],
@@ -2165,7 +2165,7 @@
       ],
       [
         "あまり高くないですよ。",
-        "It's not very expensive, you know.",
+        "It's not very expensive.",
         ""
       ]
     ],
@@ -2360,7 +2360,7 @@
       ],
       [
         "提灯さんは私より歌が上手です。",
-        "Chochin sings better than I do.",
+        "Chochin is better at singing than me.",
         "B は A より"
       ],
       [
@@ -2410,7 +2410,7 @@
       ],
       [
         "誰がいちばん歌が上手ですか。",
-        "Who is the best singer?",
+        "Who is the best at singing?",
         ""
       ],
       [
@@ -2765,7 +2765,7 @@
       ],
       [
         "船に乗って、向こうに行きます。",
-        "I'll get on the boat and go across.",
+        "I'll get on the boat and go to the other side.",
         ""
       ],
       [

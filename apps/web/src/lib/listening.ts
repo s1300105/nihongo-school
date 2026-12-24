@@ -107,9 +107,10 @@ export function createOutbox(save: Save) {
 }
 export type Outbox = ReturnType<typeof createOutbox>;
 
-export function createListening(given: readonly CheckItem[], sound: Sound, outbox: Pick<Outbox, "put" | "answerTo">) {
+/** `all`: it goes through every one in order, those answered too (what a search found), not only the ones left. */
+export function createListening(given: readonly CheckItem[], sound: Sound, outbox: Pick<Outbox, "put" | "answerTo">, { all = false } = {}) {
   const items = given.map((x) => ({ ...x, answer: outbox.answerTo(x) }));
-  let state: Listening = { items, cur: Math.max(0, nextUnheard(items, -1)), run: "off", rate: 1, before: null, waiting: false, message: "" };
+  let state: Listening = { items, cur: all ? 0 : Math.max(0, nextUnheard(items, -1)), run: "off", rate: 1, before: null, waiting: false, message: "" };
   const listeners = new Set<() => void>();
   const set = (change: Partial<Listening>) => {
     state = { ...state, ...change };
@@ -154,7 +155,7 @@ export function createListening(given: readonly CheckItem[], sound: Sound, outbo
       },
     );
   };
-  const upcoming = () => (state.run === "again" ? (state.cur + 1 < state.items.length ? state.cur + 1 : -1) : nextUnheard(state.items, state.cur));
+  const upcoming = () => (all || state.run === "again" ? (state.cur + 1 < state.items.length ? state.cur + 1 : -1) : nextUnheard(state.items, state.cur));
   const go = (i: number, before: number | null = null) => {
     if (!state.items[i]) return;
     forget();
@@ -213,7 +214,7 @@ export function createListening(given: readonly CheckItem[], sound: Sound, outbo
         return;
       }
       if (!state.items.length) return;
-      const n = state.items[state.cur].answer ? nextUnheard(state.items, state.cur) : state.cur;
+      const n = all ? -1 : state.items[state.cur].answer ? nextUnheard(state.items, state.cur) : state.cur;
       set({ run: n < 0 ? "again" : "new", message: "" });
       go(n >= 0 ? n : state.cur + 1 < state.items.length ? state.cur : 0);
     },

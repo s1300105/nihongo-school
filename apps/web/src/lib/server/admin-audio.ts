@@ -1,10 +1,12 @@
 import "server-only";
+import { foundRecordings, holds } from "@/lib/admin-search";
 import type { Session } from "@/lib/auth";
-import type { BuiltRank } from "@/lib/journey";
+import { BUILT_RANKS, type BuiltRank, TOWNS } from "@/lib/journey";
+import { searchContent } from "@/lib/server/admin-pages";
 import { allRows, MAX_ROWS, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
-import type { Voice } from "@/lib/speech";
-import { type AudioIssue, type AudioVerdict, type CheckItem, type Pitch, type Recording, townMadeUp, townRecordings } from "@/lib/town-audio";
+import { speechText, type Voice } from "@/lib/speech";
+import { type AudioIssue, type AudioVerdict, type CheckItem, type Pitch, type Recording, townMadeUp, type TownPlace, townRecordings } from "@/lib/town-audio";
 
 /** What to hear in a town: what a check by machine doubts, everything its lessons play, or what they make up. */
 export const SHOWS = ["doubt", "all", "made"] as const;
@@ -45,6 +47,43 @@ export async function loadDoubtCounts(s: Session, rank: BuiltRank): Promise<Map<
   return out;
 }
 
+/** The ranks' content as the towns play it. */
+async function writtenOf(s: Session, rank: BuiltRank): Promise<TownPlace[]> {
+  const [contents, places] = await Promise.all([rankContent(s, rank), syllabusPlaces(s)]);
+  const placeAt = new Map(places.filter((p) => p.rank === rank).map((p) => [p.seq, p]));
+  return contents.flatMap((c) => {
+    const p = placeAt.get(c.seq);
+    return p ? [{ town: p.town.number, number: p.number, content: c.content }] : [];
+  });
+}
+
+/** Recordings with their doubts and answers. */
+async function withChecks(s: Session, list: readonly Recording[]): Promise<CheckItem[]> {
+  const chunks = Array.from({ length: Math.ceil(list.length / MAX_ROWS) }, (_, i) => list.slice(i * MAX_ROWS, (i + 1) * MAX_ROWS));
+  const rows = await Promise.all(chunks.map((c) => must(s.supabase.rpc("audio_checks_of", { p_paths: c.map((r) => r.path) }).select(COLUMNS))));
+  const known = new Map((rows.flatMap((r) => r.data ?? []) as unknown as Row[]).map((r) => [r.path, r]));
+  return list.map((r) => itemOf(r, known.get(r.path)));
+}
+
+/** The recordings of what a search finds (lib/admin-search.ts), each once, in the order students meet them: the first
+ * `most` of them, and how many there are. What the lessons make up is not among them. */
+export async function searchRecordings(s: Session, terms: readonly string[], most: number): Promise<{ items: CheckItem[]; total: number }> {
+  if (!terms.length) return { items: [], total: 0 };
+  const found = await searchContent(s, terms);
+  const out = new Map<string, Recording>();
+  for (const rank of BUILT_RANKS) {
+    const written = await writtenOf(s, rank);
+    for (const { number: town } of TOWNS[rank]) {
+      if (!written.some((p) => p.town === town)) continue;
+      // (a line found only by what is written with it, a note or another right answer, does not say it)
+      const lines = new Set(found.filter((f) => f.rank === rank && f.town === town).flatMap((f) => f.entries.filter((e) => holds([e.ja, e.en ?? ""], terms)).map((e) => speechText(e.said ?? e.ja))));
+      for (const r of foundRecordings(townRecordings(rank, written, town), terms, lines))
+        if (!out.has(r.path)) out.set(r.path, { ...r, where: `${rank.toUpperCase()} ${r.where.startsWith("場所") ? "" : `町${town} `}${r.where}` });
+    }
+  }
+  return { items: await withChecks(s, [...out.values()].slice(0, most)), total: out.size };
+}
+
 /** The recordings to hear, each with its doubt and its answer, if any. */
 export async function loadRecordings(s: Session, rank: BuiltRank, town: number, show: Show): Promise<CheckItem[]> {
   if (show === "doubt") {
@@ -53,16 +92,7 @@ export async function loadRecordings(s: Session, rank: BuiltRank, town: number, 
     );
     return data.map((r) => itemOf({ path: r.path, text: r.text, voice: r.voice, where: "" }, r));
   }
-  const [contents, places] = await Promise.all([rankContent(s, rank), syllabusPlaces(s)]);
-  const placeAt = new Map(places.filter((p) => p.rank === rank).map((p) => [p.seq, p]));
-  const written = contents.flatMap((c) => {
-    const p = placeAt.get(c.seq);
-    return p ? [{ town: p.town.number, number: p.number, content: c.content }] : [];
-  });
+  const written = await writtenOf(s, rank);
   if (!written.some((p) => p.town === town)) return [];
-  const list = show === "made" ? townMadeUp(written, town) : townRecordings(rank, written, town);
-  const chunks = Array.from({ length: Math.ceil(list.length / MAX_ROWS) }, (_, i) => list.slice(i * MAX_ROWS, (i + 1) * MAX_ROWS));
-  const rows = await Promise.all(chunks.map((c) => must(s.supabase.rpc("audio_checks_of", { p_paths: c.map((r) => r.path) }).select(COLUMNS))));
-  const known = new Map((rows.flatMap((r) => r.data ?? []) as unknown as Row[]).map((r) => [r.path, r]));
-  return list.map((r) => itemOf(r, known.get(r.path)));
+  return withChecks(s, show === "made" ? townMadeUp(written, town) : townRecordings(rank, written, town));
 }

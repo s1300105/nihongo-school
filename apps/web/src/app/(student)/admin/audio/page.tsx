@@ -1,8 +1,10 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
+import { searchTerms } from "@/lib/admin-search";
 import { requireAdmin } from "@/lib/auth";
 import { BUILT_RANKS, isBuiltRank, TOWNS } from "@/lib/journey";
-import { loadDoubtCounts, loadRecordings, type Show, SHOWS } from "@/lib/server/admin-audio";
+import { loadDoubtCounts, loadRecordings, searchRecordings, type Show, SHOWS } from "@/lib/server/admin-audio";
 import { ListenPlayer } from "./player";
 
 const SHOW_LABEL: Record<Show, string> = { doubt: "怪しい録音だけ", all: "町の全部", made: "レッスンが組み立てる文" };
@@ -14,9 +16,11 @@ const SHOW_NOTE: Record<Show, string> = {
 const pill = (on: boolean) => `rounded-xl px-3 py-1.5 text-sm font-extrabold ring-1 ${on ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50"}`;
 
 /** Hearing a town's recordings one after another, the doubtful ones or all, and marking the ones to make again. */
-export default async function AdminAudio({ searchParams }: { searchParams: Promise<{ rank?: string; town?: string; show?: string }> }) {
+export default async function AdminAudio({ searchParams }: { searchParams: Promise<{ rank?: string; town?: string; show?: string; q?: string | string[] }> }) {
   const asked = await searchParams;
   const s = await requireAdmin();
+  const q = ((Array.isArray(asked.q) ? asked.q[0] : asked.q) ?? "").trim();
+  if (searchTerms(q).length) return <Found q={q} />;
   const rank = asked.rank && isBuiltRank(asked.rank) ? asked.rank : "n5";
   const towns = TOWNS[rank];
   const town = towns.find((t) => String(t.number) === asked.town) ?? towns[0];
@@ -60,6 +64,36 @@ export default async function AdminAudio({ searchParams }: { searchParams: Promi
       ) : (
         <Tile>
           <p className="font-bold text-stone-500">{show === "doubt" ? "この町には、怪しいと出た録音はありません（まだ点検していない町もここに入ります）。" : "この町には、まだ録音がありません。"}</p>
+        </Tile>
+      )}
+    </div>
+  );
+}
+
+/** The most recordings of a search heard in one go: a common word (です) has thousands. */
+const MOST_FOUND = 1000;
+
+/** The recordings of what a search found (?q=), one after another. */
+async function Found({ q }: { q: string }) {
+  const s = await requireAdmin();
+  const { items, total } = await searchRecordings(s, searchTerms(q), MOST_FOUND);
+  return (
+    <div className="space-y-4">
+      <Link href={`/admin/content/search?q=${encodeURIComponent(q)}`} className="inline-flex items-center gap-1 text-sm font-extrabold text-stone-500 hover:text-stone-800">
+        <ArrowLeft className="size-4" aria-hidden /> 検索結果
+      </Link>
+      <div>
+        <h2 className="text-2xl font-black">「{q}」の録音</h2>
+        <p className="mt-1 text-sm font-bold text-stone-500">
+          検索で見つかった語と文の録音です。前に答えた物も、はじめから順に鳴ります。レッスンが語を入れ替えて作る文は入っていません。
+          {total > items.length ? `${total} 本あるので、はじめの ${items.length} 本だけを出しています。言葉を足すと絞れます。` : ""}
+        </p>
+      </div>
+      {items.length ? (
+        <ListenPlayer key={q} items={items} all />
+      ) : (
+        <Tile>
+          <p className="font-bold text-stone-500">この言葉の録音はありません。</p>
         </Tile>
       )}
     </div>

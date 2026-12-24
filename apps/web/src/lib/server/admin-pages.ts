@@ -5,6 +5,8 @@ import { type Memory, strengthOf } from "@/lib/memory";
 import { loadPlaceLessons, loadPlaceProgress, type Viewer } from "@/lib/server/places";
 import { allRows, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
+import { placeEntries, searchEntries, type SearchEntry } from "@/lib/admin-search";
+import { ARRIVALS } from "@/lib/speech";
 import { firstSquares, lessonSquares, placeLabel, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
 import { entriesIn } from "@/lib/glossary";
@@ -130,6 +132,7 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
     const c = bySeq.get(p.seq);
     return {
       id: p.id,
+      seq: p.seq,
       town: p.syllabus_towns.number,
       number: p.number,
       canDo: p.can_do_en,
@@ -156,6 +159,28 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
     const first = firstSquares(mine);
     return { ...t, places: mine.map((p) => ({ ...p, square: first.get(p.number)! })) };
   });
+}
+
+/** Where the content holds every word looked for (lib/admin-search.ts), in the order students meet it: by place, and the
+ * welcome of a town before its places. */
+export async function searchContent(s: Session, terms: readonly string[]) {
+  type Found = { key: string; placeId: string | null; rank: string; town: number; townJa: string; number: number; canDo: string; square: number; practice: number; entries: SearchEntry[] };
+  const ranks = await Promise.all(BUILT_RANKS.map(async (rank) => ({ rank, towns: await loadContentOverview(s, rank), contents: await rankContent(s, rank) })));
+  const out: Found[] = [];
+  for (const { rank, towns, contents } of ranks) {
+    const bySeq = new Map(contents.map((c) => [c.seq, c.content]));
+    for (const t of towns) {
+      const at = { rank, town: t.number, townJa: t.name_ja };
+      const welcome = searchEntries((ARRIVALS[rank][t.number]?.lines ?? []).map(([ja, en]) => ({ kind: "あいさつ", ja, en })), terms);
+      if (welcome.length) out.push({ ...at, key: `${rank} ${t.number}`, placeId: null, number: 0, canDo: "", square: 0, practice: 0, entries: welcome });
+      for (const p of t.places) {
+        const content = bySeq.get(p.seq);
+        const entries = searchEntries([{ kind: "できること", ja: "", en: p.canDo }, ...(content ? placeEntries(content) : [])], terms);
+        if (entries.length) out.push({ ...at, key: p.id, placeId: p.id, number: p.number, canDo: p.canDo, square: p.square, practice: p.practice, entries });
+      }
+    }
+  }
+  return out;
 }
 
 /**

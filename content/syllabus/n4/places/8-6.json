@@ -104,7 +104,7 @@
       ["baku", "僕は、坂の少し上のいすで休んでいるよ。", "I'm resting on a bench a little way up the slope."],
       ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
       ["baku", "まだだよ。でも、一日に一回は眠りたいな。", "Not yet. But I want to sleep at least once a day."],
-      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
+      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
       ["baku", "ありがとう。待っているね。", "Thanks. I'll be waiting."]
     ]
   }

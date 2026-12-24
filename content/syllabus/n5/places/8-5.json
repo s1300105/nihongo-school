@@ -101,11 +101,11 @@
     "about": "Tanuki comes running up the trail behind you, holding a camera.",
     "lines": [
       ["tanuki", "待ってください！このカメラは誰のですか。半分のところにありました。", "Wait! Whose camera is this? It was at the halfway point."],
-      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
+      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。", "私のです。ありがとう。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
       ["tanuki", "どういたしまして。もう写真を撮りましたか。", "You're welcome. Have you taken any photos yet?"],
       ["you", "いいえ、まだです。", "Say no, not yet.", ["まだです。", "いいえ、まだ撮っていません。"], ["はい、もう撮りました。", "いいえ、まだ食べていません。"]],
       ["tanuki", "私が撮りましょうか。", "Shall I take one of you?"],
-      ["you", "はい、おねがいします。", "Say yes, please.", ["おねがいします。", "はい、撮ってください。"], ["いいえ、まだです。", "はい、もう覚えました。"]],
+      ["you", "はい、おねがいします。", "Say yes, please.", ["おねがいします。", "はい、撮ってください。", "はい、ありがとうございます。"], ["いいえ、まだです。", "はい、もう覚えました。"]],
       ["tanuki", "はい、撮りました！いい写真です。山も空もきれいですよ。", "There, done! It's a good photo. The mountain and the sky are both beautiful."]
     ]
   }

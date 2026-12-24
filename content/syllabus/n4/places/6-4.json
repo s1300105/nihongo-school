@@ -25,7 +25,7 @@
     ["この犬は噛みません。", "This dog doesn't bite."],
     ["かっぱさんはパンを噛みました。", "Kappa bit into some bread."],
     ["かっぱさんと競争しました。", "I had a race with Kappa."],
-    ["魚を捕まえる競争をします。", "We'll have a fish-catching contest."],
+    ["魚を捕まえる競争をします。", "We'll have a fish-catching competition."],
     ["競争に勝ちました。", "I won the race."],
     ["おもちゃをもらいました。", "I got a toy."],
     ["子どもはおもちゃで遊びます。", "The child plays with toys."],
@@ -37,19 +37,19 @@
     ["ここに並びなさい。", "Line up here."],
     ["一生懸命やりなさい。", "Do your best."],
     ["一番たくさん捕まえた人に、おもちゃをあげます。", "The person who catches the most gets a toy.", ["おもちゃを、一番たくさん捕まえた人にあげます。"]],
-    ["競争の後で、魚を水に返しました。", "After the contest, we put the fish back in the water.", ["競争の後で、水に魚を返しました。", "魚を競争の後で水に返しました。"]],
+    ["競争の後で、魚を水に返しました。", "After the competition, we put the fish back in the water.", ["競争の後で、水に魚を返しました。", "魚を競争の後で水に返しました。"]],
     ["子どもたちは魚に触って、笑いました。", "The children touched the fish and laughed."],
     ["かっぱさんは手で魚を捕まえました。", "Kappa caught a fish with his hands.", ["かっぱさんは魚を手で捕まえました。"]],
     ["手で触ると、魚は逃げます。", "If you touch them with your hands, the fish swim away."],
     ["鬼さんにおもちゃの太鼓をもらいました。", "I got a toy drum from Oni.", ["おもちゃの太鼓を鬼さんにもらいました。"]],
     ["子どもに静かにしなさいと言いました。", "I told the child to be quiet."],
     ["友達のおもちゃで遊ぶのは、遠慮しました。", "I held back from playing with my friend's toy."],
-    ["競争で河童に負けました。", "I lost to Kappa in the contest.", ["河童に競争で負けました。"]],
+    ["競争で河童に負けました。", "I lost to Kappa in the competition.", ["河童に競争で負けました。"]],
     ["子どもたちは騒ぎながら競争しました。", "The kids made noise while competing."],
     ["変な魚を触りました。", "I touched a strange fish."]
   ],
   "dialogue": [
-    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a contest. The one who catches the most gets a toy."],
+    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a competition. The one who catches the most gets a toy."],
     ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
     ["shop", "手で触ってはだめですよ。この道具を使ってください。", "You mustn't touch them with your hands. Please use this tool."],
     ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],
@@ -76,7 +76,7 @@
   ],
   "essay": [
     {"title": "The fish stall", "lines": [
-      ["お祭りで、小さい魚を捕まえる競争をしました。", "At the festival, we had a contest catching little fish."],
+      ["お祭りで、小さい魚を捕まえる競争をしました。", "At the festival, we had a competition catching little fish."],
       ["店の人は子どもたちに「道具を[使うなさい]」と言いました。", "使いなさい", "使ってなさい", "The shop owner told the kids, “Use the tool.”", "Use the verb stem before なさい: 使いなさい."],
       ["私は魚をたくさん捕まえました。", "I caught a lot of fish."]
     ]},

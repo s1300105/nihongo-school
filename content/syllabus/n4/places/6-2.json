@@ -1,10 +1,10 @@
 {
   "words": {
     "一生懸命": ["as hard as you can", "一生懸命練習します。", "I'll practice as hard as I can."],
-    "ねっしん": ["eager; keen", "鬼さんはねっしんです。", "Oni is keen."],
+    "ねっしん": ["eager, keen; (with に) hard", "鬼さんはねっしんです。", "Oni is keen."],
     "恥ずかしい": ["embarrassed; shy", "人の前で話すのは恥ずかしいです。", "Speaking in front of people is embarrassing."],
     "遠慮": ["holding back; (with する) to hold back", "遠慮はいりません。", "There's no need to hold back."],
-    "試合": ["match; game", "明日は太鼓の試合です。", "Tomorrow is the drum contest."],
+    "試合": ["match, contest; game", "明日は太鼓の試合です。", "Tomorrow is the drum contest."],
     "勝つ": ["to win", "試合に勝ちました。", "We won the match."],
     "負ける": ["to lose", "試合に負けました。", "We lost the match."]
   },

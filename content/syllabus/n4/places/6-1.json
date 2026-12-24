@@ -6,7 +6,7 @@
     "会場": ["venue; event site", "お祭りの会場は城の前です。", "The festival venue is in front of the castle."],
     "集まる": ["to gather (people gather)", "人がたくさん集まりました。", "Lots of people gathered."],
     "集める": ["to collect; to gather (something)", "子どもたちを集めました。", "I gathered the children."],
-    "盛ん": ["thriving; popular", "この町は踊りが盛んです。", "Dancing is popular in this town."],
+    "盛ん": ["thriving, lively; popular", "この町は踊りが盛んです。", "Dancing is popular in this town."],
     "西洋": ["the West; Western", "西洋の音楽も好きです。", "I like Western music too."],
     "国際": ["international", "国際的なお祭りです。", "It's an international festival."]
   },
@@ -51,7 +51,7 @@
     ["この町では音楽が盛んです。", "Music is popular in this town."],
     ["これは国際的な町です。", "This is an international town."],
     ["西洋の服を着ました。", "I wore Western clothes."],
-    ["たまにお祭りが盛んな町に行きます。", "Sometimes I go to towns where festivals are lively.", ["お祭りが盛んな町にたまに行きます。"]],
+    ["たまにお祭りが盛んな町に行きます。", "Once in a while I go to towns where festivals are lively.", ["お祭りが盛んな町にたまに行きます。"]],
     ["この町はお祭りの歴史が長くて、盛んです。", "This town has a long festival history, and festivals are lively."],
     ["お祭りに行くなら、一緒に行きましょう。", "If you're going to the festival, let's go together."],
     ["踊りが何時に始まるか、知っていますか。", "Do you know what time the dancing starts?"]

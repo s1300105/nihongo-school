@@ -56,7 +56,9 @@
     ["兄はオートバイに乗ります。", "My brother rides a motorbike."],
     ["汽車で旅行しました。", "I traveled by steam train."],
     ["船で島を回ってみました。", "I tried going around the island by boat.", ["島を船で回ってみました。"]],
-    ["とうとう島に着きました。", "At last we arrived at the island.", ["島にとうとう着きました。"]]
+    ["とうとう島に着きました。", "At last we arrived at the island.", ["島にとうとう着きました。"]],
+    ["あれは何という島ですか。", "What is that island over there called?"],
+    ["島に行くなら、船がいいです。", "If you're going to the island, the boat is good."]
   ],
   "dialogue": [
     ["kappa", "急行から船に乗り換えたね。", "We changed from the express to the boat."],

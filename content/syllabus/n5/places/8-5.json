@@ -55,7 +55,8 @@
     ["一時半に、もう半分のところに着きました。", "By 1:30 we had already reached the halfway point.", ["一時半に、半分のところにもう着きました。", "半分のところに一時半にもう着きました。"]],
     ["もう作文を書きましたか。", "Have you written your composition yet?", ["作文をもう書きましたか。"]],
     ["次は、この肉を半分に切ります。", "Next, I'll cut this meat in half.", ["次は、半分にこの肉を切ります。"]],
-    ["去年、言葉をたくさん覚えました。でも、もう忘れました。", "Last year I learned lots of words. But I've already forgotten them.", ["言葉を去年たくさん覚えました。でも、もう忘れました。"]]
+    ["去年、言葉をたくさん覚えました。でも、もう忘れました。", "Last year I learned lots of words. But I've already forgotten them.", ["言葉を去年たくさん覚えました。でも、もう忘れました。"]],
+    ["昨日は漢字を書いたり、言葉を覚えたりしました。", "Yesterday I wrote kanji, learned words and so on.", ["昨日は言葉を覚えたり、漢字を書いたりしました。"]]
   ],
   "dialogue": [
     ["kitsune", "ここで半分ですよ。", "This is the halfway point."],

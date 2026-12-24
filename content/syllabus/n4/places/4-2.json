@@ -51,7 +51,9 @@
     ["用意した水は自由に使ってください。", "Feel free to use the water we prepared."],
     ["準備が済みました。", "The preparations are done."],
     ["黒い雲が来ます。準備しておきましょう。", "Dark clouds are coming. Let's get ready."],
-    ["天気予報を聞いて、電灯を用意しました。", "I listened to the weather forecast and got the lamps ready."]
+    ["天気予報を聞いて、電灯を用意しました。", "I listened to the weather forecast and got the lamps ready."],
+    ["水が足りるかどうか、調べます。", "I'll check whether there's enough water."],
+    ["食べ物も必要だし、電灯も必要です。", "We need food, and we need lamps too.", ["電灯も必要だし、食べ物も必要です。"]]
   ],
   "dialogue": [
     ["amabie", "台風の準備は、何が必要ですか。", "What do we need to get ready for the typhoon?"],

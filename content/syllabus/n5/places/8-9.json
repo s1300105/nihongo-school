@@ -73,7 +73,9 @@
     ["今年は皆さんと旅行をしました。", "This year I traveled with everyone.", ["今年は旅行を皆さんとしました。"]],
     ["じゃ、また明日。", "Well then, see you tomorrow."],
     ["では、皆さん、ありがとうございました。", "Well then, thank you, everyone."],
-    ["みんなの話は本当です。", "Everyone's story is true."]
+    ["みんなの話は本当です。", "Everyone's story is true."],
+    ["明日はみんな忙しいでしょう。", "Everyone will probably be busy tomorrow.", ["みんな明日は忙しいでしょう。"]],
+    ["自分で朝ご飯を作らなくちゃいけない。", "I have to make breakfast by myself.", ["朝ご飯を自分で作らなくちゃいけない。"]]
   ],
   "dialogue": [
     ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],

@@ -59,7 +59,8 @@
     ["赤いハンドバッグを買いました。", "I bought a red handbag."],
     ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag.", ["鏡をハンドバッグに入れました。"]],
     ["この手袋に触ってみてください。", "Try touching these gloves."],
-    ["試合の格好を見るのが楽しみです。", "I'm looking forward to seeing the outfits for the match."]
+    ["試合の格好を見るのが楽しみです。", "I'm looking forward to seeing the outfits for the match."],
+    ["どの着物を着るか、決めましたか。", "Have you decided which kimono to wear?"]
   ],
   "dialogue": [
     ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],

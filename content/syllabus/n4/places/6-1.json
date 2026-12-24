@@ -52,7 +52,9 @@
     ["これは国際的な町です。", "This is an international town."],
     ["西洋の服を着ました。", "I wore Western clothes."],
     ["たまにお祭りが盛んな町に行きます。", "Sometimes I go to towns where festivals are lively.", ["お祭りが盛んな町にたまに行きます。"]],
-    ["この町はお祭りの歴史が長くて、盛んです。", "This town has a long festival history, and festivals are lively."]
+    ["この町はお祭りの歴史が長くて、盛んです。", "This town has a long festival history, and festivals are lively."],
+    ["お祭りに行くなら、一緒に行きましょう。", "If you're going to the festival, let's go together."],
+    ["踊りが何時に始まるか、知っていますか。", "Do you know what time the dancing starts?"]
   ],
   "dialogue": [
     ["oni", "こんにちは。今夜はこの町のお祭りなんだ。", "Hi. Tonight is this town's festival."],

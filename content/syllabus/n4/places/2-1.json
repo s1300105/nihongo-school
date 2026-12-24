@@ -46,7 +46,10 @@
     ["船は遠くに行きました。", "The ship went off into the distance."],
     ["夜は海が見えません。", "You can't see the sea at night."],
     ["茶屋から子どもの声が聞こえました。", "I could hear children's voices from the teahouse.", ["子どもの声が茶屋から聞こえました。"]],
-    ["景色がいい海岸で、カサさんが私たちを迎えました。", "Kasa welcomed us at the beach with a nice view.", ["カサさんが私たちを景色がいい海岸で迎えました。", "カサさんが景色がいい海岸で私たちを迎えました。"]]
+    ["景色がいい海岸で、カサさんが私たちを迎えました。", "Kasa welcomed us at the beach with a nice view.", ["カサさんが私たちを景色がいい海岸で迎えました。", "カサさんが景色がいい海岸で私たちを迎えました。"]],
+    ["景色を見たり、写真を撮ったりしました。", "I looked at the view, took photos and so on.", ["写真を撮ったり、景色を見たりしました。"]],
+    ["「青い海」という茶屋から、海が見えます。", "You can see the sea from a teahouse called Blue Sea."],
+    ["海の音は静かじゃないです。", "The sound of the sea isn't quiet."]
   ],
   "dialogue": [
     ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, from the teahouse."],

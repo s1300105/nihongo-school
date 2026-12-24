@@ -58,7 +58,12 @@
     ["このあいだ、泥棒の小説を読みました。", "I read a novel about a thief the other day."],
     ["友達は大学で医学を勉強します。", "My friend studies medicine at university.", ["友達は医学を大学で勉強します。"]],
     ["医学の本を読みました。", "I read a book on medicine."],
-    ["医学の講義に出席しました。", "I attended a lecture on medicine."]
+    ["医学の講義に出席しました。", "I attended a lecture on medicine."],
+    ["日本語の小説が読めるようになりました。", "I can read Japanese novels now."],
+    ["今、日記を書いているところです。", "I'm just writing my diary now."],
+    ["去年、日記を書きはじめました。", "I started writing a diary last year.", ["日記を去年書きはじめました。"]],
+    ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
+    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

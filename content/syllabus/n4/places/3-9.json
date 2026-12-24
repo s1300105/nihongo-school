@@ -68,7 +68,9 @@
     ["さ来年、国に帰る予定です。", "I plan to go back to my country the year after next.", ["国にさ来年帰る予定です。"]],
     ["これから家族と相談します。", "I'm going to talk it over with my family now.", ["家族とこれから相談します。"]],
     ["さ来週、何を食べるかはまだ決めていません。", "I haven't decided yet what we'll eat the week after next."],
-    ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised.", ["先生に約束のお菓子を差し上げました。"]]
+    ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised.", ["先生に約束のお菓子を差し上げました。"]],
+    ["家族は「さ来週行きます」と言っていました。", "My family said, “We'll come the week after next.”"],
+    ["今夜までに家を片付けます。", "I'll tidy the house by tonight.", ["家を今夜までに片付けます。"]]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],

@@ -52,7 +52,9 @@
     ["季節が変わりました。", "The season has changed."],
     ["台風が来るかもしれません。散歩をやめましょう。", "A typhoon might come. Let's call off the walk."],
     ["雨が続くかもしれません。", "The rain might continue."],
-    ["さ来月は台風の季節です。", "The month after next is typhoon season."]
+    ["さ来月は台風の季節です。", "The month after next is typhoon season."],
+    ["今夜、台風が来るそうです。", "They say a typhoon is coming tonight.", ["台風が今夜来るそうです。"]],
+    ["台風は明日の朝までに来るでしょう。", "The typhoon will probably come by tomorrow morning."]
   ],
   "dialogue": [
     ["amabie", "こんにちは。灯台のアマビエです。", "Hello. I'm Amabie, from the lighthouse."],

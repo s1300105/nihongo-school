@@ -67,7 +67,12 @@
     ["日本はアメリカに車を輸出します。", "Japan exports cars to America.", ["日本は車をアメリカに輸出します。"]],
     ["この店は外国の品物を輸入します。", "This shop imports goods from abroad."],
     ["外国から果物を輸入します。", "We import fruit from abroad.", ["果物を外国から輸入します。"]],
-    ["輸入の本は高いです。", "Imported books are expensive."]
+    ["輸入の本は高いです。", "Imported books are expensive."],
+    ["世界をもっと見ればよかったです。", "I wish I'd seen more of the world.", ["もっと世界を見ればよかったです。"]],
+    ["世界の人と話すのは楽しいです。", "Talking with people from around the world is fun."],
+    ["一年に一回、アメリカに行きます。", "I go to America once a year.", ["アメリカに一年に一回行きます。"]],
+    ["山の道はなかなか長いので、休む必要があります。", "The mountain road is quite long, so we need to rest."],
+    ["アジアに行ったらどうですか。", "Why don't you go to Asia?"]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],

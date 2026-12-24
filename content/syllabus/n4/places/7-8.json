@@ -56,7 +56,8 @@
     ["焼けたパンを召し上がってください。", "Please have some of the freshly baked bread."],
     ["ごちそうを召し上がってください。", "Please enjoy the feast."],
     ["複雑な会話は難しいです。", "Complicated conversations are difficult."],
-    ["その女性と会話をしました。", "I had a conversation with that woman.", ["会話をその女性としました。"]]
+    ["その女性と会話をしました。", "I had a conversation with that woman.", ["会話をその女性としました。"]],
+    ["もう一度おっしゃっていただけませんか。", "Could you please say that once more?"]
   ],
   "dialogue": [
     ["nekomata", "お茶を召し上がりますか。", "Will you have some green tea?"],

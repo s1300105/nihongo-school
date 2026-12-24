@@ -53,7 +53,10 @@
     ["厳しい歯医者に会いました。", "I met a strict dentist."],
     ["はなちゃんのお父さんは、まじめなとこやです。", "Hana's father is a conscientious barber."],
     ["気が合う人と会話をしました。", "I had a conversation with someone I get along with.", ["会話を気が合う人としました。"]],
-    ["彼は歯医者です。", "He is a dentist."]
+    ["彼は歯医者です。", "He is a dentist."],
+    ["はなちゃんは動物園に行きたがっています。", "Hana wants to go to the zoo."],
+    ["星のように光る石を拾いました。", "I picked up a stone that shines like a star."],
+    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town.", ["隣の町に動物園はあるらしいです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],

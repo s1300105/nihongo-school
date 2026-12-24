@@ -52,7 +52,10 @@
     ["猫又さんの失敗らしいです。", "Apparently it's Nekomata's mistake."],
     ["柔道で失敗しました。", "I made a mistake in judo."],
     ["見物の途中で、失敗しました。", "I made a mistake while sightseeing."],
-    ["適当な席に座ってください。", "Please sit in any suitable seat."]
+    ["適当な席に座ってください。", "Please sit in any suitable seat."],
+    ["客のじゃまにならないようにします。", "I'll make sure I don't get in the guests' way."],
+    ["適当な部屋は一つしかありません。", "There is only one suitable room."],
+    ["早く謝りなさい。", "Apologize quickly."]
   ],
   "dialogue": [
     ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],

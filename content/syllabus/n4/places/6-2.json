@@ -48,7 +48,9 @@
     ["子どもたちはねっしんに練習します。", "The children practice eagerly."],
     ["太るから、お菓子は遠慮します。", "I'll put on weight, so I'll pass on the sweets."],
     ["痩せても、負けません。", "Even if I lose weight, I won't lose."],
-    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."]
+    ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."],
+    ["一生懸命練習して、太鼓が打てるようになりました。", "I practiced as hard as I could, and now I can play the drum."],
+    ["明日の試合に負けるかもしれない。", "I might lose tomorrow's contest."]
   ],
   "dialogue": [
     ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],

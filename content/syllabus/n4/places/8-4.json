@@ -53,7 +53,11 @@
     ["このあいだ、歯医者に行きました。", "I went to the dentist the other day."],
     ["土曜日以外は、プールを利用できます。", "You can use the pool on any day except Saturday."],
     ["このあいだ、いい機会がありました。", "I had a good opportunity the other day."],
-    ["そんな話を、このあいだ聞きました。", "I heard a story like that the other day."]
+    ["そんな話を、このあいだ聞きました。", "I heard a story like that the other day."],
+    ["パソコンを使おうとしましたが、動きませんでした。", "I tried to use the computer, but it didn't work."],
+    ["役に立つ本は一冊しかありませんでした。", "There was only one useful book."],
+    ["課長は忙しいらしいです。", "It seems the section chief is busy."],
+    ["このソフトは役に立つはずです。", "This software should be useful."]
   ],
   "dialogue": [
     ["baku", "旅行の話を聞かせて。", "Tell me about your trip."],

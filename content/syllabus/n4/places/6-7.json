@@ -68,7 +68,7 @@
   "questions": [
     ["How many times did Oni practice the new song?", "Only once", "10 times", "Never"],
     ["What is at the venue?", "A big screen", "A piano", "A boat"],
-    ["How long until the contest?", "Only an hour", "A day", "Thirty minutes"]
+    ["How long until the contest?", "Only an hour", "A day", "30 minutes"]
   ],
   "homework": [
     ["一度しか[練習しました]。", "練習しませんでした", "練習しています", "I only practiced once.", "しか always goes with a negative: 練習しませんでした."],

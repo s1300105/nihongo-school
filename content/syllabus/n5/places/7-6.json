@@ -26,7 +26,7 @@
     ["荷物はいくつありますか。", "How many pieces of luggage are there?"],
     ["荷物を持ちましょうか。", "Shall I carry your luggage?"],
     ["階段で三階に行きます。", "We go up to the 3rd floor by the stairs.", ["三階に階段で行きます。"]],
-    ["エレベーターは止まっています。階段を使ってください。", "The elevator has stopped. Please use the stairs."],
+    ["エレベーターは止まっています。階段を使ってください。", "The elevator isn't running. Please use the stairs."],
     ["階段は暗いですから、危ないです。", "The stairs are dark, so they're dangerous."],
     ["階段で走らないでください。", "Please don't run on the stairs."],
     ["台所はどこですか。", "Where is the kitchen?"],
@@ -77,13 +77,13 @@
     ["you", "すみません、荷物はどこですか。", "Excuse me, where is our luggage?"],
     ["tanuki", "玄関にあります。こちらです。どうぞ。", "In the entrance hall. This way, please."],
     ["kappa", "エレベーターはどちらですか。荷物が重いです。", "Which way is the elevator? The luggage is heavy."],
-    ["tanuki", "すみません、エレベーターは止まっています。階段を使ってください。", "Sorry, the elevator has stopped. Please use the stairs."],
+    ["tanuki", "すみません、エレベーターは止まっています。階段を使ってください。", "Sorry, the elevator isn't running. Please use the stairs."],
     ["you", "部屋は三階ですね。階段で行きます。", "Our room is on the 3rd floor, right? We'll go by the stairs."],
     ["tanuki", "荷物を持ちましょうか。", "Shall I carry the luggage?"]
   ],
   "questions": [
     ["Where was the luggage?", "In the entrance hall", "In the kitchen", "In the hallway"],
-    ["Why do they use the stairs?", "The elevator has stopped", "The stairs are near", "The luggage is light"],
+    ["Why do they use the stairs?", "The elevator isn't running", "The stairs are near", "The luggage is light"],
     ["Which floor is the room on?", "The 3rd floor", "The 1st floor", "The 4th floor"]
   ],
   "homework": [
@@ -107,8 +107,8 @@
     ]},
     {"title": "Up to the third floor", "lines": [
       ["私たちの部屋は三階です。", "Our room is on the 3rd floor."],
-      ["エレベーターは止まっています。", "The elevator has stopped."],
-      ["荷物を持って、[エレベーター]で行きました。", "階段", "廊下", "We carried our luggage up by the stairs.", "The elevator has stopped, so they went up by the stairs: 階段."],
+      ["エレベーターは止まっています。", "The elevator isn't running."],
+      ["荷物を持って、[エレベーター]で行きました。", "階段", "廊下", "We carried our luggage up by the stairs.", "The elevator isn't running, so they went up by the stairs: 階段."],
       ["荷物は重かったです。", "The luggage was heavy."]
     ]}
   ],
@@ -118,12 +118,12 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["tanuki", "もしもし、たぬきです。お荷物は全部ありますか。", "Hello, it's Tanuki. Is all your luggage there?"],
-      ["you", "はい、三つあります。", "Say yes, there are three.", ["はい、荷物は三つあります。", "三つあります。"], ["はい、三人います。", "いいえ、ありません。"]],
+      ["you", "はい、三つあります。", "Say yes, there are three bags.", ["はい、荷物は三つあります。", "三つあります。"], ["はい、三人います。", "いいえ、ありません。"]],
       ["tanuki", "晩ご飯は八時です。部屋で食べますか。", "Dinner is at 8:00. Will you eat in your room?"],
       ["you", "はい、部屋で食べます。", "Say yes, you'll eat in the room.", ["部屋で食べます。", "はい、部屋で食べたいです。"], ["はい、台所で食べます。", "はい、部屋で飲みます。"]],
       ["tanuki", "八時まで、一階で遊びませんか。テレビや本がありますよ。", "Until 8:00, why not have some fun on the 1st floor? There's a TV, books and more."],
       ["you", "階段はどちらですか。", "Ask which way the stairs are.", ["階段はどこですか。"], ["台所はどちらですか。", "エレベーターはどちらですか。"]],
-      ["tanuki", "廊下の右です。部屋の鍵を閉めてくださいね。", "On the right of the hallway. Please lock your room, OK?"],
+      ["tanuki", "廊下の右です。部屋の鍵を閉めてくださいね。", "On the right side of the hallway. Please lock your room, OK?"],
       ["you", "はい、鍵を閉めます。", "Say OK, you'll lock it.", ["はい、閉めます。"], ["はい、鍵を開けます。", "いいえ、閉めません。"]],
       ["tanuki", "はい、しつれいします。", "OK, goodbye."]
     ]

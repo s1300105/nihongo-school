@@ -106,7 +106,7 @@
     {"title": "A heavy box", "lines": [
       ["たぬきさんの箱を持ちました。", "I carried Tanuki's box."],
       ["箱はとても[軽かった]です。", "重かった", "厚かった", "The box was very heavy.", "The title says the box was heavy, so it is 重かったです; 軽かった means it was light."],
-      ["お皿が十枚ありました。", "There were ten plates in it."]
+      ["お皿が十枚ありました。", "There were 10 plates in it."]
     ]},
     {"title": "Not many people", "lines": [
       ["今日、祭りに行きました。", "Today I went to the festival."],

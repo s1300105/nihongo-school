@@ -6,9 +6,12 @@
  * (lib/speech.ts: the public "speech" bucket). Only a text the bucket says it has no recording of is read by the
  * browser's speech engine, which sounds like someone else: a recording cut off by the next one, or one that fails to
  * load, is never replaced by it (2026-12-23).
+ * A recording is fetched whole, its silent start cut off (lib/clip.ts), and kept: what a screen can say is fetched as
+ * it opens (prepareSpeech), so a tap is answered at once.
  * How loud an effect plays is in its file (LEVEL in make.py): the iPhone's Safari ignores `volume`.
  * Sound effects can be turned off (kept in localStorage).
  */
+import { readyClip } from "@/lib/clip";
 import { buzz } from "@/lib/native";
 import { speechUrl, type Voice, wordSpeechText } from "@/lib/speech";
 
@@ -158,7 +161,7 @@ function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaki
 // its audio ends, fails, is replaced or stopped, and at the latest after MAX_SPEAK_MS (so a stalled recording
 // never counts as speaking for long).
 let turn = 0;
-let current: HTMLAudioElement | null = null;
+let current: { stop: () => void } | null = null; // the recording being fetched or played
 let playing = 0; // (speakAll's runs: a newer one, or a stop, ends the last)
 let speakingNow = false;
 const listeners = new Set<() => void>();
@@ -184,9 +187,7 @@ export const isSpeaking = () => speakingNow;
 export function stopSpeaking() {
   if (typeof window === "undefined") return;
   ++playing;
-  const old = current;
-  current = null; // (first: a recording that sees another in its place knows it was stopped)
-  old?.pause();
+  stopRecording();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   ++turn;
   setSpeaking(false);
@@ -201,37 +202,87 @@ export function onSpeakingChange(l: () => void) {
 const BASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const missing = new Set<string>(); // recordings the bucket says are not there: go straight to the browser's voice
 
-// Recordings fetched before they are needed (the next question's), each used once. Only the last few are kept.
-const ahead = new Map<string, HTMLAudioElement>();
-const AHEAD = 3;
+// Recordings fetched and ready to start (their address in memory), the last ones used at the end. Only so many are
+// kept: a word is about 80 KB here, a long sentence 200 KB.
+const clips = new Map<string, Promise<string | null>>();
+const KEPT = 80;
+const FETCH_MS = 10000;
 
-/** Fetches a recording that is about to be read, so that it starts at once. */
-export function prepareSpeech(text: string, voice: Voice = "nanami") {
-  if (typeof window === "undefined" || !BASE || !text.trim()) return;
-  const url = speechUrl(BASE, text, voice);
-  if (missing.has(url) || ahead.has(url)) return;
-  const a = new Audio();
-  a.preload = "auto";
-  a.addEventListener("error", () => ahead.delete(url)); // (reading it then tries again, and falls back as ever)
-  a.src = url;
-  ahead.set(url, a);
-  for (const old of ahead.keys()) {
-    if (ahead.size <= AHEAD) break;
-    ahead.delete(old);
+/** Fetches a recording: its address in memory, or null when there is none (then it is in `missing`) or it cannot be
+ * fetched now. The bucket answers 400 or 404 for one it does not have. */
+async function fetchClip(url: string): Promise<string | null> {
+  const stop = new AbortController();
+  const limit = setTimeout(() => stop.abort(), FETCH_MS); // (a stalled one must not hold every later tap)
+  try {
+    const r = await fetch(url, { signal: stop.signal });
+    if (r.status === 400 || r.status === 404) missing.add(url);
+    return r.ok ? URL.createObjectURL(await readyClip(await r.arrayBuffer())) : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(limit);
   }
 }
-/** The recording to play: the one fetched ahead if there is one. */
-function recording(url: string): HTMLAudioElement {
-  const a = ahead.get(url);
-  ahead.delete(url);
-  return a ?? new Audio(url);
+/** The recording, from memory if it is there. One that failed is forgotten, so that the next try fetches it again. */
+function clip(url: string): Promise<string | null> {
+  const kept = clips.get(url);
+  const c = kept ?? fetchClip(url);
+  clips.delete(url);
+  clips.set(url, c);
+  if (kept) return c;
+  void c.then((src) => {
+    if (!src && clips.get(url) === c) clips.delete(url);
+  });
+  for (const [old, was] of clips) {
+    if (clips.size <= KEPT) break;
+    clips.delete(old);
+    void was.then((src) => {
+      if (src && src !== reader?.src) URL.revokeObjectURL(src);
+    });
+  }
+  return c;
 }
 
-/** Whether the bucket says there is no such recording (it answers 400 or 404), rather than the network failing. */
-async function isAbsent(url: string): Promise<boolean> {
-  const r = await fetch(url, { method: "HEAD" }).catch(() => null);
-  return r !== null && (r.status === 400 || r.status === 404);
+/** Fetches a recording that may be read soon, so that it starts at once. */
+export function prepareSpeech(text: string, voice: Voice = "nanami") {
+  if (typeof window === "undefined" || !BASE || !text.trim()) return;
+  voiceElement();
+  const url = speechUrl(BASE, text, voice);
+  if (!missing.has(url)) void clip(url);
 }
+/** Fetches what a tap on this screen may read. Not when the student's browser asks to save data. */
+export function prepareTaps(lines: readonly { text: string; voice?: Voice }[]) {
+  if (typeof navigator === "undefined" || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  for (const l of lines) prepareSpeech(l.text, l.voice);
+}
+
+// One element reads everything. An iPhone lets an element play by itself (as an exercise opens, or as a tile starts to
+// be dragged, which is not yet a tap to it) only once a tap has started or loaded that very element.
+let reader: HTMLAudioElement | null = null;
+function voiceElement(): HTMLAudioElement {
+  if (reader) return reader;
+  const a = new Audio();
+  a.preload = "auto";
+  reader = a;
+  const events = ["touchend", "click", "keydown"] as const;
+  const open = () => {
+    if (current) return; // (never cut off a reading)
+    a.load();
+  };
+  for (const e of events) document.addEventListener(e, open, { capture: true });
+  a.addEventListener("playing", () => events.forEach((e) => document.removeEventListener(e, open, { capture: true })), { once: true });
+  if (navigator.userActivation?.isActive) open(); // (made by the tap itself)
+  return a;
+}
+function stopRecording() {
+  const old = current;
+  current = null;
+  old?.stop();
+}
+
+let refused = false;
+/** Whether the browser refused the last reading for want of a tap (it stays quiet; say it again on the next one). */
+export const speechRefused = () => refused;
 
 const RETRY_MS = [300, 1000];
 /**
@@ -240,30 +291,41 @@ const RETRY_MS = [300, 1000];
  * again. "absent" when there is no such recording.
  */
 async function playRecording(url: string, slow: boolean): Promise<"over" | "absent"> {
-  const a = recording(url);
-  current = a;
-  for (let tries = 0; ; tries++) {
-    a.playbackRate = slow ? 0.7 : 1;
-    const loaded = await new Promise<boolean>((done) => {
-      a.onended = () => done(true);
-      a.onpause = () => {
-        if (current !== a) done(true);
-      };
-      a.onerror = () => done(false);
-      // (AbortError: paused while loading, as when the next line starts. It says nothing about the recording.
-      // NotAllowedError: no user gesture yet, stay quiet.)
-      a.play().catch((e: unknown) => done(["AbortError", "NotAllowedError"].includes((e as { name?: string })?.name ?? "")));
-    });
-    if (loaded || current !== a) return "over";
-    if (await isAbsent(url)) {
-      missing.add(url);
-      return current === a ? "absent" : "over";
+  const a = voiceElement();
+  let stopped = () => {};
+  const stop = new Promise<true>((done) => (stopped = () => done(true)));
+  const me = { stop: () => (a.pause(), stopped()) };
+  stopRecording(); // (one line that took too long, when the next begins)
+  current = me;
+  refused = false;
+  try {
+    for (let tries = 0; ; tries++) {
+      const src = await Promise.race([clip(url), stop]);
+      if (current !== me) return "over";
+      if (missing.has(url)) return "absent";
+      if (typeof src === "string") {
+        const played = new Promise<boolean>((done) => {
+          a.onended = () => done(true);
+          a.onerror = () => done(false);
+          if (a.src === src) a.currentTime = 0;
+          else a.src = src;
+          a.defaultPlaybackRate = a.playbackRate = slow ? 0.7 : 1; // (a new src goes back to the default)
+          // (NotAllowedError: no tap yet, stay quiet. AbortError: another reading took the element.)
+          a.play().catch((e: unknown) => {
+            const name = (e as { name?: string })?.name ?? "";
+            if (name === "NotAllowedError" && current === me) refused = true;
+            done(["AbortError", "NotAllowedError"].includes(name));
+          });
+        });
+        if (await Promise.race([played, stop])) return "over";
+        clips.delete(url); // (it does not play: fetch it again)
+      }
+      if (tries >= RETRY_MS.length) return "over";
+      await Promise.race([new Promise((ok) => setTimeout(ok, RETRY_MS[tries])), stop]);
+      if (current !== me) return "over";
     }
-    if (tries >= RETRY_MS.length) return "over";
-    await new Promise((ok) => setTimeout(ok, RETRY_MS[tries]));
-    if (current !== a) return "over";
-    a.src = url; // (the same element: on an iPhone, only one started by a tap may play)
-    a.load(); // (which puts the speed back to normal: set again above)
+  } finally {
+    if (current === me) current = null;
   }
 }
 
@@ -274,9 +336,7 @@ async function playRecording(url: string, slow: boolean): Promise<"over" | "abse
  */
 export function speak(text: string, slow = false, voice: Voice = "nanami", spoken?: string): boolean {
   if (typeof window === "undefined") return false;
-  const old = current;
-  current = null;
-  old?.pause();
+  stopRecording();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const end = beginSpeaking();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
@@ -310,12 +370,13 @@ function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
   return playRecording(url, false).then((how) => (how === "absent" ? viaBrowser() : undefined));
 }
 
+// (with the silence at each recording's start, now cut off, this was 350: a scene keeps its pace)
+const LINE_PAUSE_MS = 500;
 /** Reads lines one after another, each in its voice, with a short pause between; a new call stops the last. */
 export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void): Promise<void> {
   const me = ++playing;
-  const old = current;
-  current = null;
-  old?.pause();
+  for (const l of lines) prepareSpeech(l.text, l.voice);
+  stopRecording();
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   const end = beginSpeaking();
   for (let i = 0; i < lines.length; i++) {
@@ -323,7 +384,7 @@ export async function speakAll(lines: { text: string; voice: Voice }[], onLine?:
     onLine?.(i);
     setSpeaking(true); // (each line renews the guard: a long scene is not cut short)
     await speakAndWait(lines[i].text, lines[i].voice);
-    await new Promise((ok) => setTimeout(ok, 350));
+    await new Promise((ok) => setTimeout(ok, LINE_PAUSE_MS));
   }
   end();
   if (me === playing) onLine?.(-1);

@@ -58,7 +58,7 @@
     ["karakasa", "大丈夫だよ。ここは浅いし、安全だよ。", "It's all right. It's shallow here, and safe."],
     ["kappa", "私が水泳を教えるよ。", "I'll teach you to swim."],
     ["you", "でも、あそこは深いし、危険ですね。", "But it's deep over there, and dangerous."],
-    ["karakasa", "うん。ここで泳ぐんだよ。", "Right. Here is where we swim."],
+    ["karakasa", "うん。ここで泳ぐんだよ。", "Right. This is where we swim."],
     ["kid", "じゃ、泳ぎます！", "Then I'll swim!"]
   ],
   "questions": [

@@ -45,15 +45,15 @@
     ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."],
     ["この白いボタンを押すと、電灯が付きます。", "If you press this white button, the lamp comes on."],
     ["春になると、花が咲きます。", "When spring comes, flowers bloom."],
-    ["この道具を使うと、早く直ります。", "If you use this tool, it gets fixed quickly."],
+    ["この道具を使うと、早く直ります。", "With this tool, it'll be fixed quickly."],
     ["壊れた時計を直しました。", "I fixed the broken clock."],
     ["車が故障しました。", "The car broke down."],
     ["電車が動きました。", "The train started moving."],
     ["この国は技術が高いです。", "This country has advanced technology."],
     ["古い道具を直しました。", "I fixed the old tools."],
     ["ベルが鳴ると、人がいっぱい来ます。", "When the bell rings, lots of people come.", ["ベルが鳴ると、いっぱい人が来ます。"]],
-    ["力を入れると、道具が動きます。", "When you put strength into it, the tool moves."],
-    ["直した電灯を少し下げました。", "I lowered the light I fixed a little."]
+    ["力を入れると、道具が動きます。", "If you put some strength into it, the tool moves."],
+    ["直した電灯を少し下げました。", "I slightly lowered the lamp I had fixed."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],
@@ -61,7 +61,7 @@
     ["amabie", "うん、ここにあるよ。", "Yeah, they're here."],
     ["you", "かっぱさん、技術がありますね。", "Kappa, you're skilled."],
     ["kappa", "直ったよ！このボタンを押すと、ベルが鳴るよ。", "It's fixed! When you press this button, the bell rings."],
-    ["amabie", "本当だ。動いた！ありがとう。", "It's true. It works! Thank you."]
+    ["amabie", "本当だ。動いた！ありがとう。", "You're right. It works! Thank you."]
   ],
   "questions": [
     ["What is broken?", "The lighthouse bell", "The lamp", "The boat"],

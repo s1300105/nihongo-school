@@ -35,7 +35,7 @@
     ["かっぱさんが枝を折りました。", "Kappa broke a branch."],
     ["町が変わりました。", "The town has changed."],
     ["空の色が変わりました。", "The color of the sky changed."],
-    ["この家は変わりませんね。", "This house doesn't change."],
+    ["この家は変わりませんね。", "This house never changes."],
     ["部屋の色を変えました。", "I changed the color of the room."],
     ["名前を変えました。", "I changed my name."],
     ["道を変えましょう。", "Let's change our route."],
@@ -63,7 +63,7 @@
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],
     ["kappa", "庭の木の枝が折れているね。", "A branch of the tree in the garden is broken."],
     ["zashiki", "昨日の風で折れたんだよ。葉もたくさん落ちているね。", "It broke in yesterday's wind. Lots of leaves have fallen too."],
-    ["you", "この家は前と変わりましたか。", "Has this house changed from before?"],
+    ["you", "この家は前と変わりましたか。", "Is this house different from before?"],
     ["zashiki", "家は変わったよ。でも、いいにおいが残っているよ。", "The house has changed. But the nice smell is still here."],
     ["kappa", "畳のにおいだね。", "It's the smell of the tatami."]
   ],

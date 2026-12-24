@@ -5,7 +5,7 @@
     "または": ["or", "お茶またはコーヒーを飲みます。", "I'll have tea or coffee."],
     "代わり": ["instead; in place of", "私が代わりに行きます。", "I'll go instead."],
     "都合": ["convenience; how things suit you", "明日の都合はどうですか。", "How does tomorrow suit you?"],
-    "無理": ["impossible; too much", "今日は無理です。", "Today is impossible."],
+    "無理": ["impossible; too much", "今日は無理です。", "Today is impossible for me."],
     "だめ": ["no good; not allowed", "ここで泳いではだめです。", "You can't swim here."],
     "承知": ["understanding; (しました) certainly", "承知しました。", "Certainly."]
   },
@@ -29,9 +29,9 @@
     ["かっぱさんの代わりに、私が運びます。", "I'll carry it in Kappa's place.", ["私がかっぱさんの代わりに運びます。"]],
     ["ペンの代わりに鉛筆を使います。", "I'll use a pencil instead of a pen.", ["鉛筆をペンの代わりに使います。"]],
     ["明日の都合はどうですか。", "How does tomorrow suit you?"],
-    ["今日は都合が悪いです。", "Today is bad for me."],
+    ["今日は都合が悪いです。", "Today isn't a good day for me."],
     ["都合がよければ、来てください。", "If it suits you, please come."],
-    ["今日は無理です。", "Today is impossible."],
+    ["今日は無理です。", "Today is impossible for me."],
     ["台風の時、船は無理です。", "We can't go by boat during a typhoon."],
     ["一人で全部は無理です。", "Doing it all alone is too much.", ["全部は一人で無理です。"]],
     ["ここで泳いではだめです。", "You can't swim here."],
@@ -70,12 +70,12 @@
     ["村に[行ったなら]、この電灯を持っていってください。", "行くなら", "行けなら", "If you're going to the village, take this lamp.", "For advice on what someone is about to do, use the plain form + なら: 行くなら."],
     ["かっぱさん[だなら]、大丈夫です。", "なら", "ななら", "If it's Kappa, it'll be fine.", "A noun goes straight before なら, without だ."],
     ["私が[代わる]に行きます。", "代わり", "代わりの", "I'll go instead.", "“Instead” is 代わりに."],
-    ["今日は都合[を]悪いです。", "が", "に", "Today is bad for me.", "都合が悪い is a set phrase with が."]
+    ["今日は都合[を]悪いです。", "が", "に", "Today isn't a good day for me.", "都合が悪い is a set phrase with が."]
   ],
   "translate": [
     ["I'll take both, please.", "[別]ください。", "両方", "両方の", "The teacher wrote “both”, so it is 両方; 別 is another."],
     ["Let's go by another road.", "[両方]の道で行きましょう。", "別", "別な", "The teacher wrote “another”, so it is 別; 両方 is both."],
-    ["Today is impossible.", "今日は[都合]です。", "無理", "無理な", "The teacher wrote “impossible”, so it is 無理; 都合 is whether a time suits you."],
+    ["Today is impossible for me.", "今日は[都合]です。", "無理", "無理な", "The teacher wrote “impossible”, so it is 無理; 都合 is whether a time suits you."],
     ["Certainly.", "[無理]しました。", "承知", "承知な", "The teacher wrote “certainly”, so it is 承知しました; 無理 means impossible."]
   ],
   "essay": [

@@ -33,7 +33,7 @@
     ["電話の音が、ちょっとおかしいです。", "The phone sounds a bit strange."],
     ["少し休んだらどうですか。", "Why don't you rest a little?"],
     ["早く寝たらどうですか。", "Why don't you go to bed early?"],
-    ["お茶を飲んだらどうですか。", "Why don't you have some tea?"],
+    ["お茶を飲んだらどうですか。", "Why don't you have some green tea?"],
     ["お医者さんに聞いたらどうですか。", "Why don't you ask a doctor?"],
     ["獏さんは、夢を食べすぎて眠れません。", "Baku ate too many dreams and can't sleep."],
     ["眠れないので、朝、寝坊してしまいました。", "I couldn't sleep, so I went and overslept in the morning."],
@@ -64,7 +64,7 @@
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],
     ["kappa", "夢を食べるの？おもしろいね。", "You eat dreams? How interesting."],
     ["baku", "はい。でも、おなかがおかしくて……。今朝は寝坊もしました。", "Yes. But my stomach feels strange… I overslept this morning, too."],
-    ["you", "お茶を飲んだらどうですか。", "Why don't you have some tea?"],
+    ["you", "お茶を飲んだらどうですか。", "Why don't you have some green tea?"],
     ["baku", "ありがとうございます。……でも、まだ眠れません。", "Thank you. … But I still can't sleep."],
     ["kappa", "じゃ、私たちの旅行の話をしたらどう？", "Then why don't we tell you about our trip?"]
   ],
@@ -76,7 +76,7 @@
   "homework": [
     ["少し[休むら]どうですか。", "休んだら", "休んで", "Why don't you rest a little?", "Use the た-form + ら: 休んだらどうですか."],
     ["早く[寝ますら]どうですか。", "寝たら", "寝るなら", "Why don't you go to bed early?", "Use the た-form + ら: 寝たらどうですか."],
-    ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some tea?", "A suggestion is about now: 〜たらどうですか."],
+    ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some green tea?", "A suggestion is about now: 〜たらどうですか."],
     ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
   ],
   "translate": [
@@ -92,7 +92,7 @@
       ["今朝は寝坊もしました。", "Baku overslept this morning too."]
     ]},
     {"title": "A suggestion", "lines": [
-      ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some tea?”", "Use the た-form + ら: 飲んだらどうですか."],
+      ["私は「お茶を[飲むら]どうですか」と言いました。", "飲んだら", "飲んで", "I said, “Why don't you have some green tea?”", "Use the た-form + ら: 飲んだらどうですか."],
       ["でも、獏さんはまだ眠れませんでした。", "But Baku still couldn't sleep."],
       ["かっぱさんは、旅行の話を聞かせたいと言いました。", "Kappa said he wanted to tell Baku about our trip."]
     ]}

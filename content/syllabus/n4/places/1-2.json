@@ -59,7 +59,7 @@
     ["ittan", "それは、船の人から港の店へのプレゼントです。", "That's a present from the man on the ship to the shop at the harbor."],
     ["kappa", "いいなあ。私もプレゼントがもらいたい。", "Lucky them. I want to get a present too."],
     ["ittan", "じゃ、かっぱさんにはこれをあげます。お茶です。", "Well then, this is for you, Kappa. It's green tea."],
-    ["kappa", "いったんさんがお茶をくれた！ありがとう。", "Ittan gave me some tea! Thanks."]
+    ["kappa", "いったんさんがお茶をくれた！ありがとう。", "Ittan gave me some green tea! Thanks."]
   ],
   "questions": [
     ["How many packages are there today?", "Four", "Two", "Ten"],

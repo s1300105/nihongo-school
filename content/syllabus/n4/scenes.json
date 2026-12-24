@@ -22,12 +22,12 @@
   },
   "arrival": {
     "1": { "who": "ittan", "lines": [["ようこそ。ここは海の町です。", "Welcome. This is a town by the sea."]] },
-    "2": { "who": "karakasa", "lines": [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold tea?"]] },
+    "2": { "who": "karakasa", "lines": [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold green tea?"]] },
     "3": { "who": "zashiki", "lines": [["…こんばんは。", "…Good evening."], ["ここは、古い家が多い町です。", "This town has many old houses."]] },
     "4": { "who": "amabie", "lines": [["こんにちは。", "Hello."], ["今日は、空が暗いですね…。", "The sky is dark today, isn't it…"]] },
     "5": { "who": "ningyo", "lines": [["ようこそ！ここは、みかんがおいしい所ですよ。", "Welcome! The mandarins here are delicious."], ["わたしは、海に住んでいます。", "I live in the sea."]] },
     "6": { "who": "oni", "lines": [["今夜は祭りだよ！", "There's a festival tonight!"], ["僕が太鼓を打つ。でも、ちょっと心配。", "I'm playing the drum. But I'm a little worried."]] },
     "7": { "who": "nekomata", "lines": [["こんばんは。猫又です。", "Good evening. I'm Nekomata."], ["どうぞ、ゆっくり休んでくださいね。", "Please take your time and rest."]] },
-    "8": { "who": "baku", "lines": [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some tea?"]] }
+    "8": { "who": "baku", "lines": [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some green tea?"]] }
   }
 }

@@ -5,7 +5,7 @@
     "会話": ["conversation", "客との会話は丁寧にします。", "I speak politely in conversations with guests."],
     "いらっしゃる": ["to be; to come; to go (respectful)", "どちらからいらっしゃいましたか。", "Where have you come from?"],
     "おっしゃる": ["to say (respectful)", "先生は、明日来るとおっしゃいました。", "The teacher said they would come tomorrow."],
-    "召し上がる": ["to eat; to drink (respectful)", "お茶を召し上がりますか。", "Would you like some tea?"],
+    "召し上がる": ["to eat; to drink (respectful)", "お茶を召し上がりますか。", "Will you have some green tea?"],
     "ごらんになる": ["to see; to look (respectful)", "この絵をごらんになりましたか。", "Have you seen this picture?"],
     "なさる": ["to do (respectful)", "明日は何をなさいますか。", "What will you do tomorrow?"],
     "おいでになる": ["to come; to be (respectful)", "明日も、おいでになりますか。", "Will you come tomorrow too?"],
@@ -14,7 +14,7 @@
   "grammar": {
     "G165": {
       "explain": "Respectful speech: you raise the other person's actions, to show respect. Some verbs have special respectful forms: いる・来る・行く → いらっしゃる, 言う → おっしゃる, 食べる・飲む → 召し上がる, 見る → ごらんになる, する → なさる, 知っている → ご存じだ. Other verbs: お + ます-stem + になる (先生はもうお帰りになりました). Use it only for the other person, never for yourself.",
-      "examples": [["お茶を召し上がりますか。", "Would you like some tea?"], ["どちらからいらっしゃいましたか。", "Where have you come from?"]]
+      "examples": [["お茶を召し上がりますか。", "Will you have some green tea?"], ["どちらからいらっしゃいましたか。", "Where have you come from?"]]
     }
   },
   "sentences": [
@@ -28,7 +28,7 @@
     ["客との会話は丁寧にします。", "I speak politely in conversations with guests."],
     ["日本語の会話を練習します。", "I practice Japanese conversation."],
     ["二人の会話を聞いて、笑ってしまいました。", "I listened to their conversation and ended up laughing."],
-    ["お茶を召し上がりますか。", "Would you like some tea?"],
+    ["お茶を召し上がりますか。", "Will you have some green tea?"],
     ["お菓子も召し上がってください。", "Please have some sweets too."],
     ["どちらからいらっしゃいましたか。", "Where have you come from?"],
     ["先生は、今、部屋にいらっしゃいます。", "The teacher is in the room now.", ["先生は、部屋に今いらっしゃいます。", "今、先生は部屋にいらっしゃいます。"]],
@@ -44,7 +44,7 @@
     ["この町を、よくご存じですね。", "You know this town well.", ["よくこの町をご存じですね。"]],
     ["優しい猫又さんは、客と丁寧に会話します。", "Kind Nekomata speaks politely with the guests.", ["優しい猫又さんは丁寧に客と会話します。"]],
     ["はなちゃんは、猫又さんの会話を聞いていました。", "Hana was listening to Nekomata's conversation."],
-    ["客は、お茶を召し上がって、喜びました。", "The guest had the tea and was pleased."],
+    ["客は、お茶を召し上がって、喜びました。", "The guest had the green tea and was pleased."],
     ["はなちゃんは、優しくかっぱさんの手を取りました。", "Hana gently took Kappa's hand.", ["はなちゃんは、かっぱさんの手を優しく取りました。"]],
     ["きつねさんは、会話がとても丁寧です。", "Kitsune's conversation is very polite."],
     ["客がいらっしゃるので、部屋を掃除します。", "A guest is coming, so I'll clean the room."],
@@ -59,7 +59,7 @@
     ["その女性と会話をしました。", "I had a conversation with that woman.", ["会話をその女性としました。"]]
   ],
   "dialogue": [
-    ["nekomata", "お茶を召し上がりますか。", "Would you like some tea?"],
+    ["nekomata", "お茶を召し上がりますか。", "Will you have some green tea?"],
     ["guest", "ありがとうございます。いただきます。", "Thank you. I'll have some."],
     ["kid", "猫又さん、どうして客には、丁寧に話すの？", "Nekomata, why do you talk so politely to the guests?"],
     ["nekomata", "はなちゃん、客との会話は、丁寧にするんだよ。", "Hana, in conversations with guests, you speak politely."],
@@ -72,7 +72,7 @@
     ["What do you say about Nekomata?", "Nekomata is kind to everyone", "Nekomata is strict", "Nekomata is sleepy"]
   ],
   "homework": [
-    ["お茶を[召し上げますか]。", "召し上がりますか", "召し上がるか", "Would you like some tea?", "The respectful verb is 召し上がる: 召し上がりますか."],
+    ["お茶を[召し上げますか]。", "召し上がりますか", "召し上がるか", "Will you have some green tea?", "The respectful verb is 召し上がる: 召し上がりますか."],
     ["どちらから[参りましたか]。", "いらっしゃいましたか", "いらっしゃるましたか", "Where have you come from?", "You are asking about the other person, so use respectful いらっしゃる, not humble 参る."],
     ["先生は、明日来ると[申しました]。", "おっしゃいました", "おっしゃりました", "The teacher said they would come tomorrow.", "The teacher is the one speaking, so use respectful おっしゃる: おっしゃいました."],
     ["猫又さんを[ご存じますか]。", "ご存じですか", "ご存じしますか", "Do you know Nekomata?", "ご存じ works like a noun: ご存じですか."]
@@ -85,8 +85,8 @@
   ],
   "essay": [
     {"title": "Tea for the guest", "lines": [
-      ["猫又さんは、客に「お茶を[召し上げますか]」と言いました。", "召し上がりますか", "召し上がるか", "Nekomata said to the guest, “Would you like some tea?”", "The respectful verb is 召し上がる: 召し上がりますか."],
-      ["客は、お茶を飲んで喜びました。", "The guest drank the tea and was pleased."],
+      ["猫又さんは、客に「お茶を[召し上げますか]」と言いました。", "召し上がりますか", "召し上がるか", "Nekomata said to the guest, “Will you have some green tea?”", "The respectful verb is 召し上がる: 召し上がりますか."],
+      ["客は、お茶を飲んで喜びました。", "The guest drank the green tea and was pleased."],
       ["はなちゃんは、二人の会話を聞いていました。", "Hana was listening to their conversation."]
     ]},
     {"title": "Gentle with everyone", "lines": [

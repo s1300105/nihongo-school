@@ -10,6 +10,9 @@ import {
   clipUrl,
   GUEST_ACTIONS,
   GUEST_IDS,
+  HOMEWORK_REACTIONS,
+  HOMEWORK_WAITS,
+  type HomeworkReaction,
   isClipped,
   isStandIn,
   KAPPA_ACTIONS,
@@ -88,6 +91,14 @@ describe("the clips", () => {
     expect(calmer(show)).toBe("nod");
     // … and laid on the loading screen's paper (scripts/loading-clips.sh)
     expect(exists(`/animations/loading/kappa_${show}.mp4`)).toBe(true);
+  });
+
+  it.each([...HOMEWORK_WAITS, ...(Object.keys(HOMEWORK_REACTIONS) as HomeworkReaction[])])("has the kappa's %s for his homework, at most 480 wide, and no other character's", (move) => {
+    for (const w of [240, 480] as const) expect(exists(clipUrl("kappa", move, w)), `${move}.${w}`).toBe(true);
+    expect(clipUrl("kappa", move, 960)).toBe(clipUrl("kappa", move, 480));
+    expect(clipMove("kappa", move)).toBe(move);
+    expect(clipMove("kappa-side", move)).toBe("idle");
+    expect(clipMove("tanuki", move)).toBe("idle");
   });
 
   it("picks the smallest width that is sharp enough on the screen", () => {

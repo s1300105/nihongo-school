@@ -84,7 +84,7 @@ type PlayerProps = {
 };
 
 /** A page of Kappa's notebook, and whether he made a mistake on it. */
-const isPage = (e: Exercise) => e.kind === "fix" || e.kind === "mark";
+const isPage = (e: Exercise): e is Extract<Exercise, { kind: "fix" | "mark" }> => e.kind === "fix" || e.kind === "mark";
 const hasMistake = (e: Exercise | undefined) => (e?.kind === "fix" && !e.grade?.handedRight) || (e?.kind === "mark" && e.lines.some((l) => l.mistake));
 
 function Play({
@@ -150,7 +150,9 @@ function Play({
   const progress = queue.length ? doneSteps / queue.length : 1;
 
   // How Kappa hands in this page of his notebook: by what was corrected on the pages before it.
+  // (another notebook starts with the other of each two moves)
   const notebook: Progress = {
+    turn: pos + (exercises.find(isPage)?.say.length ?? 0),
     mood: moodOf([...mended].filter((p) => p < pos).length, exercises.filter(isPage).length),
     last: !queue.slice(pos + 1).some((i) => isPage(exercises[i])),
   };

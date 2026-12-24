@@ -61,6 +61,12 @@ const { chromium } = require("playwright-core"),
   const inspect = process.argv.includes("--markers");
   if (walk && (!scan || inspect))
     throw Error("--walk requires a scan without --markers");
+  const phone = process.argv.find((a) => a.startsWith("--phone="));
+  const layout =
+    phone && /^--phone=(portrait|landscape)-(100|130)$/.exec(phone);
+  if (phone && (!layout || !inspect || process.argv.includes("--mobile")))
+    throw Error("Use --markers --phone=portrait-130 or landscape-100/130");
+  const css = layout && (await require("./phone.cjs").styles(base, layout[2]));
   const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
     ? [process.argv[3], null, process.argv[4]]
@@ -76,6 +82,7 @@ const { chromium } = require("playwright-core"),
           (flag) =>
             flag !== selection &&
             flag !== first &&
+            flag !== phone &&
             ![
               "--low",
               "--vulkan",
@@ -87,7 +94,7 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres] [--towns=name,name] [--markers] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -109,7 +116,7 @@ const { chromium } = require("playwright-core"),
       nodePaths: require.resolve.paths("three"),
       alias: { react: path.dirname(require.resolve("react/package.json")) },
       stdin: {
-        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<JourneyMap region={region} done={+d} quality={q}/>)`,
+        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<main className="${phone ? "px-4 sm:px-6" : ""}"><JourneyMap region={region} done={+d} quality={q}/></main>)`,
         loader: "tsx",
         resolveDir: base,
       },
@@ -288,9 +295,13 @@ const { chromium } = require("playwright-core"),
   });
   try {
     const page = await browser.newPage({
-      viewport: mobile
-        ? { width: 375, height: 667 }
-        : { width: 1000, height: 750 },
+      viewport: layout
+        ? layout[1] === "portrait"
+          ? { width: 375, height: 667 }
+          : { width: 667, height: 375 }
+        : mobile
+          ? { width: 375, height: 667 }
+          : { width: 1000, height: 750 },
     });
     await page.addInitScript(() => {
       let seed = 128;
@@ -322,7 +333,9 @@ const { chromium } = require("playwright-core"),
       if (p === "/")
         return r.fulfill({
           contentType: "text/html",
-          body: `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}
+          body: phone
+            ? `<!doctype html><style>${css}</style><body><script src="/app.js"></script>`
+            : `<style>body{margin:0}.touch-none{width:${mobile ? 375 : 960}px;height:${mobile ? 667 : 560}px;position:relative;overflow:hidden}canvas{width:100%;height:100%}
           button[aria-pressed]{box-sizing:border-box;position:absolute;top:0;left:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:#d6d3d1;color:white;border:3px solid white;border-radius:100%;box-shadow:0 4px 6px #0002}
           button[aria-pressed].bg-kappa{background:#22a565}
           button[aria-pressed=true]{width:44px;height:44px;background:#f5b301;color:#451a03;box-shadow:0 0 0 4px #f5b30166}
@@ -404,13 +417,46 @@ const { chromium } = require("playwright-core"),
               path.join(out, phase, t + q + "-mask.png"),
               Buffer.from(mask.split(",")[1], "base64"),
             );
-            await page.evaluate(async () => {
+            await page.evaluate(async (phone) => {
               const el = document.querySelector("[data-tiles]");
               const image = new Image();
               image.src = window.shot;
               await image.decode();
               el.style.backgroundImage = "url(" + window.shot + ")";
               el.style.backgroundSize = "100% 100%";
+              if (phone) {
+                const box = el.getBoundingClientRect();
+                const buttons = Array.from(
+                  el.querySelectorAll("button[aria-pressed]"),
+                );
+                const selected = buttons.findIndex(
+                  (b) => b.getAttribute("aria-pressed") === "true",
+                );
+                if (selected < 0 || buttons.length !== 9)
+                  throw Error("Check place count");
+                const marks = buttons.map((b) => {
+                  const r = b.getBoundingClientRect();
+                  return {
+                    x: r.left - box.left - el.clientLeft,
+                    y: r.top - box.top - el.clientTop,
+                    w: r.width,
+                    h: r.height,
+                    visible:
+                      getComputedStyle(b).visibility === "visible" &&
+                      Number(getComputedStyle(b).opacity) > 0,
+                  };
+                });
+                window.marker = {
+                  selected,
+                  marks,
+                  w: el.clientWidth,
+                  h: el.clientHeight,
+                };
+                el.append(...buttons);
+                for (const child of el.children)
+                  if (!buttons.includes(child)) child.style.display = "none";
+                return;
+              }
               el.append(...el.querySelectorAll("button[aria-pressed]"));
               for (const child of el.children)
                 if (!child.matches("button[aria-pressed]"))
@@ -427,11 +473,16 @@ const { chromium } = require("playwright-core"),
                 shown: getComputedStyle(btn).visibility === "visible",
                 label: btn.getAttribute("aria-label"),
               };
-            });
+            }, !!phone);
             await page.locator("[data-tiles]").screenshot({
               path: path.join(out, phase, t + q + "-marks.png"),
             });
           }
+          if (phone && d === 0)
+            await require("./phone.cjs").preview(
+              page,
+              path.join(out, phase, t + q + "-preview.png"),
+            );
           const stats = await page.evaluate(() => {
             const el = document.querySelector("[data-tiles]"),
               gl = el.querySelector("canvas").getContext("webgl2");

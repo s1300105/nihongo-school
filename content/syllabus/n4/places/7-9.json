@@ -105,10 +105,10 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["nekomata", "もしもし、猫又だよ。まだ起きてる？", "Hello, it's Nekomata. Still up?"],
-      ["you", "もしもし。はい、星を見ているところです。", "Answer yes, you're just looking at the stars.", ["星を見ているところです。", "もしもし。はい、今、星を見ているところです。", "もしもし。はい、星を見ています。"], ["もしもし。はい、テレビを見ているところです。", "もしもし。いいえ、星を見ているところです。"]],
+      ["you", "もしもし。はい、星を見ているところです。", "Answer yes, you're in the middle of looking at the stars.", ["星を見ているところです。", "もしもし。はい、今、星を見ているところです。", "もしもし。はい、星を見ています。"], ["もしもし。はい、テレビを見ているところです。", "もしもし。いいえ、星を見ているところです。"]],
       ["nekomata", "今日は、いろいろありがとう。はなちゃんも星を見たがっていたよ。", "Thanks for everything today. Hana wanted to see the stars too."],
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves the hospital.", ["御主人はいつ退院しますか？", "御主人の退院はいつですか。"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
-      ["nekomata", "明日、退院することになったよ。病気が治ったんだ。もう予約は間違えないようにするよ。", "It's been decided for tomorrow. The master is better now. And I'll make sure not to get the reservations wrong again."],
+      ["nekomata", "明日、退院することになったよ。病気が治ったんだ。もう予約は間違えないようにするよ。", "It's been decided that the master will leave the hospital tomorrow. The illness is cured. I'll make sure not to get the reservations wrong again."],
       ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
       ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thanks. Well, good night."]
     ]

@@ -20,7 +20,7 @@
   "sentences": [
     ["毎日、学校に通います。", "I go to school every day.", ["学校に毎日通います。"]],
     ["彼らは、歩いて学校に通います。", "They go to school on foot."],
-    ["アルバイトに通うのは大変です。", "Going to a part-time job regularly is hard."],
+    ["アルバイトに通うのは大変です。", "Commuting to a part-time job is hard."],
     ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park.", ["昼休みに、ご飯を公園で食べます。", "公園で昼休みにご飯を食べます。", "公園でご飯を昼休みに食べます。", "ご飯を昼休みに公園で食べます。", "ご飯を公園で昼休みに食べます。"]],
     ["課長は、昼休みに会議を行います。", "The section chief holds a meeting during the lunch break.", ["課長は、会議を昼休みに行います。"]],
     ["昼休みに、友達と話します。", "I chat with friends on my lunch break.", ["友達と昼休みに話します。"]],
@@ -76,7 +76,7 @@
     ["How often does Kappa's village hold a festival?", "Once a year", "Twice a year", "Every week"]
   ],
   "homework": [
-    ["一週間[で]二回、プールに通います。", "に", "を", "I go to the pool twice a week.", "The period takes に: 一週間に二回."],
+    ["一週間[を]二回、プールに通います。", "に", "が", "I go to the pool twice a week.", "The period takes に: 一週間に二回."],
     ["一日に[三つ]、ご飯を食べます。", "三回", "三人", "I eat three times a day.", "To count how many times, use 回: 三回."],
     ["[一年二回]、お祭りを開きます。", "一年に二回", "二回に一年", "We hold a festival twice a year.", "The period comes first with に, then the count: 一年に二回."],
     ["毎日、学校[を]通います。", "に", "で", "I go to school every day.", "The place you go to regularly takes に: 学校に通います."]

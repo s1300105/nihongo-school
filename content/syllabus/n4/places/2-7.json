@@ -86,10 +86,10 @@
     ["Where should Kappa sleep?", "Here at the hut", "At the teahouse", "On the beach"]
   ],
   "homework": [
-    ["早く[寝る]ほうがいいです。", "寝た", "寝て", "You'd better go to bed early.", "For advice, use the た-form before ほうがいい: 寝たほうがいい."],
+    ["早く[寝て]ほうがいいです。", "寝た", "寝ます", "You'd better go to bed early.", "For advice, use the た-form before ほうがいい: 寝たほうがいい."],
     ["今日は[泳いだない]ほうがいいです。", "泳がない", "泳ぎない", "You'd better not swim today.", "For “better not”, use the ない-form: 泳ぐ → 泳がない."],
     ["喉[を]痛いです。", "が", "に", "My throat hurts.", "With 痛い, what hurts takes が: 喉が痛い."],
-    ["足[で]怪我をしました。", "に", "を", "I hurt my foot.", "Where you get hurt takes に: 足に怪我をする."]
+    ["足[で]怪我をしました。", "に", "が", "I hurt my foot.", "Where you get hurt takes に: 足に怪我をする."]
   ],
   "translate": [
     ["You'd better see a doctor.", "医者に[行きました]。", "行ったほうがいい", "行くたほうがいい", "The teacher wrote “you'd better”, advice, so it is 行ったほうがいい; 行きました means went."],

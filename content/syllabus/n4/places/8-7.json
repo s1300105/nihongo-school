@@ -74,7 +74,7 @@
     ["山の道はなかなか長いので、休む必要があります。", "The mountain road is quite long, so we need to rest."],
     ["アジアに行ったらどうですか。", "Why don't you go to Asia?"],
     ["世界の産業の本を読みます。", "I read books about the world's industries."],
-    ["この町は、車の生産と輸出が盛んです。", "This town is big on producing and exporting cars.", ["この町は、車の輸出と生産が盛んです。"]],
+    ["この町は、車の生産と輸出が盛んです。", "Car production and exports are thriving in this town.", ["この町は、車の輸出と生産が盛んです。"]],
     ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."],
     ["アジアの国に行くことがあります。", "I sometimes go to countries in Asia."]
   ],
@@ -93,7 +93,7 @@
   ],
   "homework": [
     ["明日、[晴れますといい]ですね。", "晴れるといい", "晴れるのといい", "I hope it's sunny tomorrow.", "Use the plain form before といい: 晴れるといいですね."],
-    ["獏さんがよく眠れる[のといい]ですね。", "といい", "がいい", "I hope Baku can sleep well.", "The pattern is plain form + といいですね."],
+    ["獏さんがよく眠れる[のといい]ですね。", "といい", "だといい", "I hope Baku can sleep well.", "The pattern is plain form + といいですね."],
     ["また[会いといい]ですね。", "会えるといい", "会ってといい", "I hope we can meet again.", "Use the plain form before といい: 会えるといい."],
     ["これは、世界[に]最も高い山です。", "で", "を", "This is the highest mountain in the world.", "The group you compare in takes で: 世界で最も."]
   ],

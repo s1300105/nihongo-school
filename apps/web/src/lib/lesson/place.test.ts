@@ -177,6 +177,21 @@ describe("buildPlaceLesson", () => {
     expect(heard).toBeGreaterThan(10);
   });
 
+  it("does not go on with one form of question over and over in the last lesson (review-70)", () => {
+    market.forEach((place, i) => {
+      const earlier = market.slice(0, i);
+      const seen = new Map([...earlier, place].flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => [x.code, 2] as [string, number])));
+      const codes = new Set([...before, ...earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      const { exercises } = buildPlaceLesson(input(3, { place, earlier, before: codes, seen }));
+      let run = 0;
+      exercises.forEach((x, j) => {
+        const last = exercises[j - 1];
+        run = x.kind === "choice" && last?.kind === "choice" && last.label === x.label ? run + 1 : 1;
+        expect(run).toBeLessThanOrEqual(3);
+      });
+    });
+  });
+
   it("never asks the meaning of a new word's card right after the card (review-50)", () => {
     // (with no other sentence to read yet: the word before is asked in between, or the word alone)
     let cards = 0;

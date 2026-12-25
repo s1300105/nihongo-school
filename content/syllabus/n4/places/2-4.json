@@ -104,7 +104,7 @@
     "who": "tanuki",
     "about": "Tanuki jumps down from a pine branch, holding a leaf.",
     "lines": [
-      ["tanuki", "こんにちは！大きい鳥を探している？", "Hi! Are you looking for the big bird?"],
+      ["tanuki", "こんにちは！何か探している？大きい鳥？", "Hi! Are you looking for something? The big bird?"],
       ["you", "はい。でも、小鳥だけでした。", "Say yes, but there were only small birds.", ["小鳥だけでした。"], ["はい。大きい鳥だけでした。", "いいえ。小鳥だけでした。"]],
       ["tanuki", "この森の鳥は、みんな小さいようだよ。", "It seems the birds in this forest are all small."],
       ["you", "そうですか。白い毛はありました。", "Say you see, and that there was white fur.", ["白い毛がありました。"], ["そうですか。黒い毛はありました。", "そうですか。白い石はありました。"]],

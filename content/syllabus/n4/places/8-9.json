@@ -91,13 +91,13 @@
     "about": "Baku calls from the teahouse after you reach the bottom of the slope.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["baku", "もしもし、獏だよ。もう坂の下に着いた？", "Hello, it's Baku. Have you reached the bottom of the slope yet?"],
+      ["baku", "もしもし、獏だよ。もう坂の下に着いたかな？", "Hello, it's Baku. I wonder, have you reached the bottom of the slope yet?"],
       ["you", "はい、さっき着きました。", "Say yes, you got there a little while ago.", ["さっき着きました。", "はい、もう着きました。"], ["いいえ、さっき着きました。", "はい、さっき出発しました。"]],
-      ["baku", "今日は、ありがとう。すっとしたよ。", "Thanks for today. I feel refreshed."],
+      ["baku", "今日は、ありがとう。眠れるようになって、すっとしたよ。", "Thanks for today. I can sleep now, and I feel refreshed."],
       ["you", "よかったです。それに、私たちも楽しかったです。", "Say you're glad, and you had fun too.", ["よかったです。私たちも楽しかったです。"], ["よかったです。それで、私たちもつまらなかったです。", "残念です。それに、私たちも楽しかったです。"]],
-      ["baku", "古い町でも、いい夢を見てね。", "Have good dreams in the old town too."],
+      ["baku", "古い町でも、いい夢を見てほしいな。", "I want you to have good dreams in the old town too."],
       ["you", "はい。獏さんも、よく眠れるといいですね。しつれいします。", "Say you hope Baku sleeps well too, then say goodbye.", ["獏さんもよく眠れるといいですね。しつれいします。"], ["はい。獏さんも、よく眠れればよかったです。しつれいします。", "いいえ。獏さんも、よく眠れるといいですね。しつれいします。"]],
-      ["baku", "ありがとう。じゃ、またね。", "Thanks. See you."]
+      ["baku", "ありがとう。二人に会えてよかったよ。じゃ、またね。", "Thanks. I'm glad I met you two. See you."]
     ]
   }
 }

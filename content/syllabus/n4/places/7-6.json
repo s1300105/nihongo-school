@@ -100,7 +100,7 @@
     "about": "Nekomata phones while you're outside, once the guest has settled into your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who works for the government is resting in the room."],
+      ["nekomata", "もしもし、猫又だよ。公務員の客が「ありがとう」と言っていたよ。", "Hello, it's Nekomata. The guest who works for the government said thank you."],
       ["you", "よかったです。", "Say that's good.", ["それはよかったです。", "よかったですね。"], ["よくなかったです。", "残念です。"]],
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。", "仕方がないです。大丈夫です。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],

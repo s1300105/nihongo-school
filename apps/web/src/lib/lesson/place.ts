@@ -1,7 +1,8 @@
 /**
  * Builds one lesson of a syllabus place (docs/教材の構成.md), in the same exercise types as set lessons.
- * Every lesson has the same shape: review → new words (each shown, then asked) → grammar tip → match →
- * sentences → (lesson 3) the place's dialogue. Sentences come from this place and recent places and are picked
+ * Every lesson has the same shape: new words (each shown, then asked) → grammar tip → match → sentences → review of
+ * what came before; the last one: this place's words → sentences → earlier places' words → the place's dialogue. So a
+ * lesson opens with what it is about (the user, 2026-12-25). Sentences come from this place and recent places and are picked
  * by how much the student still needs to meet their words: this place's words weigh most, the last few places'
  * next, older ones least. The first time through, only the review is made for the student (what they have met and what
  * waits): all the rest is the same for everyone, so that checking a lesson once checks it for every student (the user,
@@ -152,11 +153,23 @@ export type BuiltLesson = { exercises: Exercise[]; items: string[]; tested: stri
 /** The whole lesson as one (played again), only what everyone gets, or only the student's review. */
 type Part = "all" | "shared" | "review";
 type Pieces = Omit<BuiltLesson, "shared"> & {
-  cut: number; // where the letters end, and the review of words begins
+  marks: Marks;
   uses: Set<string>; // every item shown, the words of the cards' examples too
   read: Set<string>; // the letters in the words read at the end of the letters
   asked?: Map<string, number>; // how many questions test each item, in this lesson and the place's lessons before it
 };
+
+/** Where the parts of a lesson end, in the order they are made: the letters gone over, the new letters, the words gone past
+ * without meeting them, the review of this place's words, the review of earlier places', and what comes before the scene. */
+type Marks = { oldKana: number; kana: number; caught: number; own: number; review: number; scene: number };
+
+/** The order a lesson is played in: what is new first, then the review (the last lesson, with nothing new: this place's
+ * words first, and earlier places' before the scene). `mine` has the student's own parts, `all` those everyone gets. */
+function inOrder<T>(lesson: 1 | 2 | 3, mine: readonly T[], m: Marks, all: readonly T[], a: Marks): T[] {
+  return lesson === 3
+    ? [mine.slice(0, m.oldKana), all.slice(a.oldKana, a.kana), mine.slice(m.kana, m.own), all.slice(a.review, a.scene), mine.slice(m.own, m.review), all.slice(a.scene)].flat()
+    : [all.slice(a.oldKana, a.kana), mine.slice(m.kana, m.caught), all.slice(a.review), mine.slice(0, m.oldKana), mine.slice(m.caught, m.review)].flat();
+}
 
 /** Two questions that must not follow each other: the second is the first again, or the first gives its answer away. */
 function clash(a: Exercise, b: Exercise): boolean {
@@ -195,19 +208,19 @@ export function standardSeen(places: readonly PlaceData[], seq: number): Map<str
 /** The lesson, the items it showed (one entry per meeting, for item_exposures), and for each exercise the items its
  * answer tests (for item memory; empty for cards, tips, stories, matches and saying aloud). */
 export function buildPlaceLesson(input: PlaceLessonInput): BuiltLesson {
+  const { lesson } = input;
   if (!input.firstTime) {
-    const { exercises, items, tested } = build(input, "all");
-    return { exercises, items, tested, shared: exercises.map(() => false) };
+    const { exercises, items, tested, marks } = build(input, "all");
+    return { exercises: inOrder(lesson, exercises, marks, exercises, marks), items, tested: inOrder(lesson, tested, marks, tested, marks), shared: exercises.map(() => false) };
   }
   const all = sharedPart(input);
   const mine = build(input, "review", all);
-  // (the review's last question makes way for the one before it where the lesson goes on with the same thing)
-  const n = mine.exercises.length;
-  const next = all.exercises[all.cut];
-  if (next && n - mine.cut >= 2 && clash(mine.exercises[n - 1], next) && mine.exercises[n - 2].kind !== "intro" && !clash(mine.exercises[n - 2], next))
-    for (const list of [mine.exercises, mine.tested] as unknown[][]) list.push(...list.splice(n - 2, 1));
-  // Letters gone over, then the new ones; words gone over, then the new ones and the rest.
-  const join = <T,>(own: T[], everyones: T[]) => [...own.slice(0, mine.cut), ...everyones.slice(0, all.cut), ...own.slice(mine.cut), ...everyones.slice(all.cut)];
+  // (the last question on this place's words makes way for the one before it where the lesson goes on with the same thing)
+  const { own, caught } = mine.marks;
+  const next = all.exercises[all.marks.review];
+  if (lesson === 3 && next && own - caught >= 2 && clash(mine.exercises[own - 1], next) && !clash(mine.exercises[own - 2], next))
+    for (const list of [mine.exercises, mine.tested] as unknown[][]) list.splice(own - 2, 2, list[own - 1], list[own - 2]);
+  const join = <T,>(own: readonly T[], everyones: readonly T[]) => inOrder(lesson, own, mine.marks, everyones, all.marks);
   return {
     exercises: join(mine.exercises, all.exercises),
     tested: join(mine.tested, all.tested),
@@ -368,6 +381,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // 0. Kana (Kappa's Pond): review earlier kana, then each new kana shown and heard, matched with its romaji, and
   // words read with the kana known so far.
   const read = new Set<string>();
+  let oldKana = 0;
   if (gated) {
     const all = [...earlier.flatMap((p) => p.content.kana ?? []), ...(here.kana ?? [])];
     const knownKana = all.filter((k) => !here.kana!.includes(k) || lesson === 3 || k.lesson <= lesson);
@@ -431,6 +445,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       meet(matched.map((k) => k.code));
       rest = rest.filter((k) => !matched.includes(k));
     }
+    oldKana = out.length;
     const newLetters = freshKana.filter((k) => !k.rule);
     const groupSize = Math.ceil(freshKana.length / Math.max(1, Math.ceil(freshKana.length / KANA_GROUP)));
     for (let from = 0; part !== "review" && from < freshKana.length; from += groupSize) {
@@ -458,7 +473,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       add({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` }, letterCodes);
     }
   }
-  const cut = out.length;
+  const kana = out.length;
 
   // What is known before this lesson's new words (and grammar) come: the review and each new word's practice use
   // only that, and it grows as each new word is shown.
@@ -480,6 +495,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const first = pictureOf(w) ?? meaningOf(w);
     show(onCard(first) ? kit.meaningAlone(w) : first, w.code);
   });
+  const caught = out.length;
 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
@@ -503,13 +519,18 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const makeWay = new Set(again.length ? enough.slice(-again.length) : []);
   const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind);
   const askedAs = new Map<string, string>();
-  if (part !== "shared") [...toReview.filter((w) => !makeWay.has(w)), ...again].forEach((w, i) => {
+  // (this place's words, those asked again, then earlier places': the last lesson plays these later, before its scene)
+  const reviewed = toReview.filter((w) => !makeWay.has(w));
+  const older = reviewed.filter((w) => !own.has(w.code));
+  let ownEnd = out.length;
+  if (part !== "shared") [...reviewed.filter((w) => own.has(w.code)), ...again, ...older].forEach((w, i) => {
     const x = askWord(w, i + lesson);
     const y = askedGap(x) ? meaningOf(w) : x;
     // (not a third question of the same form in a row, nor the word asked the same way twice, when there is another way)
     const fits = (o: Exercise) => !thirdAlike(o) && formOf(o) !== askedAs.get(w.code);
     const other = fits(y) ? null : [readingOf(w), trueFalseOf(w), hear(w)].find((o) => o && fits(o) && !askedGap(o));
     if (show(other ?? y, w.code)) askedAs.set(w.code, formOf(other ?? y));
+    if (own.has(w.code)) ownEnd = out.length;
   });
 
   // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
@@ -523,7 +544,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       if (add(x, codesOf(s, knownNow))) meet(codesOf(s, knownNow));
     });
   }
-  if (part === "review") return { exercises: out, items, tested, cut, uses, read };
+  const marks: Marks = { oldKana, kana, caught, own: ownEnd, review: out.length, scene: out.length };
+  if (part === "review") return { exercises: out, items, tested, marks, uses, read };
 
   // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a
   // replay skips the card), asked two ways, read in another sentence, and the word before it asked again. Every
@@ -651,6 +673,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     tested.splice(at, 0, codesOf(withPicture.s));
   }
 
+  marks.scene = out.length;
   // 6. Lesson 3 ends with the place's scene and two questions on it.
   if (lesson === 3 && here.dialogue.length) {
     const lines: Line[] = here.dialogue.map((l) => ({ name: SPEAKER[l.who] ?? l.who, side: l.who === "you" ? "a" : "b", ja: l.ja, en: l.en }));
@@ -702,5 +725,5 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     for (const l of here.dialogue) meet(codesOf(l));
   }
   for (const code of tested.flat()) uses.add(code); // (what is asked and not counted as met: the picture's sentence)
-  return { exercises: out, items, tested, cut, uses, read };
+  return { exercises: out, items, tested, marks, uses, read };
 }

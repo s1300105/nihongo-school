@@ -39,6 +39,9 @@
  * which tools/speech-check writes: it listens to every recording by machine. It goes before the "say" of a fix, and is
  * made when its recording is missing, or for all of them with --accents.
  *
+ * A line whose pitch was moved by hand (tools/speech-check/bend.py) is in scripts/speech-bent.json: this script cannot make
+ * it, so the recording there is stays, unless it is missing or named in --remake.
+ *
  * A fixed line keeps its name (the player still finds it by its text) and is made again on every run.
  *
  * --at-once 12 makes that many at a time (4 by default): for a long list.
@@ -115,6 +118,9 @@ const fixOf = (l: SpeechLine) => fixes[l.text];
 /** "<voice>|<text>" -> the SSML that gives the line its right accent, found by tools/speech-check (see its README). */
 const accents: Record<string, string> = JSON.parse(readFileSync(join(ROOT, "apps/web/scripts/speech-accents.json"), "utf8"));
 const accentOf = (l: SpeechLine) => (fixOf(l)?.file ? undefined : accents[`${l.voice}|${l.text}`]);
+
+/** The lines ("<voice>|<text>") whose recording is better than what would be made here (see above). */
+const bent = new Set<string>(JSON.parse(readFileSync(join(ROOT, "apps/web/scripts/speech-bent.json"), "utf8")));
 
 /** The kappa (voice aoi) speaks a little slower, as in its videos (docs/キャラクター素材の受け渡し.md). */
 const KAPPA_RATE = "-10%";
@@ -238,7 +244,8 @@ async function main() {
     process.exitCode = missing.length ? 1 : 0;
     return;
   }
-  const todo = lettersOnly || kappaOnly || accentsOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text));
+  const stays = (l: SpeechLine) => bent.has(`${l.voice}|${l.text}`) && have.has(speechPath(l.text, l.voice)) && !remake.has(l.text);
+  const todo = (lettersOnly || kappaOnly || accentsOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text))).filter((l) => !stays(l));
   console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
   let done = 0;
   // A few at a time: the service answers quickly, and 429s are retried.

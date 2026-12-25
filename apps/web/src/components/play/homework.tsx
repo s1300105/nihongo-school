@@ -125,17 +125,26 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
  * Kappa over his page, with what he says. When the answer is checked with him scrolled out of sight (down at the
  * sentences to pick from), he takes it in the bar at the bottom instead, beside the result: his move plays only once.
  * The bar has a place for him (`data-kappa`; another one over the button on a phone held sideways, where the bar is
- * low) and one for his words (`data-kappa-words`).
+ * low) and one for his words (`data-kappa-words`). When the phone is turned he goes to the other place, and only stands
+ * there: his move is made.
  */
 export function KappaSays({ kappa, checked }: { kappa: Pose & { say: string; sub?: string }; checked: boolean }) {
   const home = useRef<HTMLDivElement>(null);
-  const [bar, setBar] = useState<{ place: Element; words: Element } | null>(null);
+  const [bar, setBar] = useState<{ place: Element; words: Element; turned?: boolean } | null>(null);
   useLayoutEffect(() => {
     if (!checked) return setBar(null);
     const box = home.current?.getBoundingClientRect();
-    const place = [...document.querySelectorAll("[data-kappa]")].find((e) => e.getClientRects().length);
+    const placeNow = () => [...document.querySelectorAll("[data-kappa]")].find((e) => e.getClientRects().length);
+    const place = placeNow();
     const words = document.querySelector("[data-kappa-words]");
-    if (box && box.top < -box.height / 4 && place && words) setBar({ place, words });
+    if (!(box && box.top < -box.height / 4 && place && words)) return;
+    setBar({ place, words });
+    const onTurn = () => {
+      const now = placeNow();
+      if (now) setBar((b) => (b && b.place !== now ? { ...b, place: now, turned: true } : b));
+    };
+    window.addEventListener("resize", onTurn);
+    return () => window.removeEventListener("resize", onTurn);
   }, [checked]);
   const { action, once, then, say, sub } = kappa;
   return (
@@ -144,7 +153,7 @@ export function KappaSays({ kappa, checked }: { kappa: Pose & { say: string; sub
         <span key={say} className="animate-rise block text-lg font-black text-stone-800">{say}</span>
         {sub ? <span className="block text-sm font-semibold text-stone-500">{sub}</span> : null}
       </MascotSays>
-      {bar ? createPortal(<Mascot action={action} once={once} then={then} size={KAPPA_SIZE} className="[zoom:0.85] flat:[zoom:0.6]" />, bar.place) : null}
+      {bar ? createPortal(<Mascot action={bar.turned ? (then ?? "idle") : action} once={once && !bar.turned} then={then} size={KAPPA_SIZE} className="[zoom:0.85] flat:[zoom:0.6]" />, bar.place) : null}
       {bar ? createPortal(<span className="block text-sm font-bold text-stone-600">Kappa: “{say}”</span>, bar.words) : null}
     </div>
   );

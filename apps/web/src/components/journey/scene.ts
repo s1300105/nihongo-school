@@ -794,7 +794,7 @@ export function startScene({
   };
 
   let markSide = 0; // which side of another marker the one over the kappa went to (overHead)
-  let asideSide = 0; // and the ones that would cover the kappa (clearKappa)
+  const asides: number[] = []; // and which side of the kappa each of those that would cover it went to (clearKappa)
   const makeWay: (number | undefined)[] = []; // how far each of those markers is drawn beside its place now
   const lookDir = new THREE.Vector3();
   /** Takes on the air of the area at `at`, gradually. */
@@ -1125,13 +1125,19 @@ export function startScene({
     });
     // The other squares' markers stay off it (its own goes over its head, below; one behind the camera is not drawn).
     const others = marks.filter((q) => !q.under && !q.behind);
-    const cleared = clearKappa(others, { x: head.x, head: head.y, feet: feet.y }, size.w, asideSide);
-    asideSide = cleared.side;
+    const wasAside = others.map((q) => asides[marks.indexOf(q)]);
+    const cleared = clearKappa(others, { x: head.x, head: head.y, feet: feet.y }, size.w, wasAside);
     // (each glides there: which one goes past which can change from one frame to the next as the kappa walks)
     marks.forEach((q, i) => {
       const k = others.indexOf(q);
+      asides[i] = cleared.sides[k] ?? 0;
       if (k < 0) return delete makeWay[i];
-      makeWay[i] = glide(makeWay[i], cleared.markers[k].x - q.x, dt);
+      const { x } = q;
+      makeWay[i] = glide(makeWay[i], cleared.markers[k].x - x, dt, (aside) => {
+        // (only one already on its side of the kappa: one that changes sides goes past it as it glides)
+        const out = asides[i] * (x + aside - head.x);
+        return out > 0 && out < cleared.rooms[k] ? asides[i] * (cleared.rooms[k] - out) : 0;
+      });
       q.x += makeWay[i]!;
     });
     marks.forEach((q, i) => {

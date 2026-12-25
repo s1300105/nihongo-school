@@ -54,7 +54,7 @@
     ["時々、辞書のページを見ます。", "Sometimes I look at a page in the dictionary.", ["辞書のページを時々見ます。"]],
     ["何語を話しますか。", "What language do you speak?"],
     ["昨夜、友達に手紙を書きました。", "Last night I wrote a letter to a friend.", ["友達に昨夜、手紙を書きました。", "昨夜、手紙を友達に書きました。"]],
-    ["時々、ラジオでニュースを聞きます。", "I sometimes listen to the news on the radio.", ["ラジオで時々ニュースを聞きます。", "時々、ニュースをラジオで聞きます。", "ラジオでニュースを時々聞きます。"]],
+    ["時々、ラジオでニュースを聞きます。", "I sometimes listen to the news on the radio.", ["ラジオで時々ニュースを聞きます。", "時々、ニュースをラジオで聞きます。", "ラジオでニュースを時々聞きます。", "ニュースを時々ラジオで聞きます。"]],
     ["友達に手紙を渡しました。", "I handed a letter to my friend.", ["手紙を友達に渡しました。"]]
   ],
   "dialogue": [

@@ -58,7 +58,7 @@
     ["星のように光る石を拾いました。", "I picked up a stone that shines like a star."],
     ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town."],
     ["御主人は歯医者ですか。", "Is your husband a dentist?"],
-    ["泥棒は、ひげの男でした。", "The thief was a man with a beard."]
+    ["動物園に泥棒が入ったそうです。", "I hear a thief broke into the zoo.", ["泥棒が動物園に入ったそうです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],

@@ -73,7 +73,9 @@
     ["村の南に駅があります。", "There's a station to the south of the village.", ["駅が村の南にあります。"]],
     ["神社は町の北にあります。", "The shrine is in the north of the town."],
     ["バスは駅の前で右に曲がります。", "The bus turns right in front of the station."],
-    ["駅は角の向こうにあります。", "The station is past the corner."]
+    ["駅は角の向こうにあります。", "The station is past the corner."],
+    ["警官は交番の中にいます。", "The police officer is in the police box.", ["交番の中に警官がいます。"]],
+    ["おまわりさんは駅の前にいます。", "The police officer is in front of the station.", ["駅の前におまわりさんがいます。"]]
   ],
   "dialogue": [
     ["you", "すみません、時計をなくしました。", "Excuse me, I lost my watch."],

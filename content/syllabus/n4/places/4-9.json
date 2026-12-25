@@ -49,7 +49,8 @@
       ["壁がすっかり乾いたら、カーテンを付けます。", "When the wall is completely dry, I'll put up the curtains."],
       ["ガラスがだいぶ汚れていますね。", "The glass has gotten pretty dirty.", ["ガラスがだいぶ汚れています。"]],
       ["ひどい台風でしたが、とうとう終わりました。", "It was a terrible typhoon, but it finally ended."],
-    ["残念ですが、今日出発する予定です。", "It's a pity, but we're due to leave today."]
+    ["残念ですが、今日出発する予定です。", "It's a pity, but we're due to leave today."],
+    ["息子がやっと寝ました。", "My son finally fell asleep.", ["やっと息子が寝ました。"]]
   ],
   "dialogue": [
     ["amabie", "やっと朝になったね。", "Morning's finally here."],

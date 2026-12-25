@@ -60,7 +60,8 @@
     ["美術館は昔の人が建てました。", "The art museum was built by people long ago."],
     ["鬼さんは町の番組に出るそうです。", "They say Oni will be on the town's TV program."],
     ["美術館で、お祭りの写真を見ることができます。", "You can see the festival photos at the art museum.", ["お祭りの写真を美術館で見ることができます。"]],
-    ["春に花見をする予定です。", "We're due to go cherry-blossom viewing in spring.", ["花見を春にする予定です。"]]
+    ["春に花見をする予定です。", "We're due to go cherry-blossom viewing in spring.", ["花見を春にする予定です。"]],
+    ["市の美術館で、展覧会があります。", "There's an exhibition at the city art museum.", ["展覧会が市の美術館であります。"]]
   ],
   "dialogue": [
     ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],

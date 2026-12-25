@@ -67,7 +67,8 @@
     ["はがきをポストに入れました。", "I put the postcard in the postbox.", ["ポストにはがきを入れました。"]],
     ["海の写真の雑誌が欲しいです。", "I want a magazine with photos of the sea."],
     ["紙はどこにありますか。", "Where is the paper?"],
-    ["切手は一枚いくらですか。", "How much is one stamp?"]
+    ["切手は一枚いくらですか。", "How much is one stamp?"],
+    ["新しい新聞が欲しいです。", "I want a new newspaper."]
   ],
   "dialogue": [
     ["kappa", "きつねさん、あれは何ですか。", "Kitsune, what's that over there?"],

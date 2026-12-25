@@ -71,7 +71,9 @@
     ["玄関のドアはこちらです。", "The front door is this way."],
     ["どうぞ、このいすに座ってください。", "Here, please sit on this chair."],
     ["家のドアが開きました。どうぞ。", "The door of the house has opened. Please, go in."],
-    ["この家の階段は明るいです。", "The stairs in this house are bright."]
+    ["この家の階段は明るいです。", "The stairs in this house are bright."],
+    ["アパートの階段は狭いです。", "The stairs of the apartment building are narrow."],
+    ["廊下でたばこを吸わないでください。", "Please don't smoke cigarettes in the hallway.", ["たばこを廊下で吸わないでください。"]]
   ],
   "dialogue": [
     ["you", "すみません、荷物はどこですか。", "Excuse me, where is our luggage?"],

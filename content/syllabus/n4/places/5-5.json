@@ -74,7 +74,8 @@
     ["この場所の周りは静かです。", "It's quiet around this place."],
     ["昼間はこの場所に人が多いです。", "There are a lot of people in this place in the daytime.", ["昼間は人がこの場所に多いです。"]],
     ["村の人に島を案内してもらいました。", "I had a villager show me around the island.", ["島を村の人に案内してもらいました。"]],
-    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."]
+    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."],
+    ["屋上までエスカレーターで行けます。", "You can get to the rooftop by escalator.", ["エスカレーターで屋上まで行けます。"]]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],

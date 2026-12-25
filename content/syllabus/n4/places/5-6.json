@@ -70,7 +70,8 @@
     ["小学校は町の真ん中にあります。", "The elementary school is in the middle of the town."],
     ["先輩が小学校を案内しました。", "An older student showed us around the elementary school."],
     ["高校の場所を教えてください。", "Please tell me where the high school is."],
-    ["子どもに漫画を読んであげました。", "I read a manga to the child.", ["漫画を子どもに読んであげました。"]]
+    ["子どもに漫画を読んであげました。", "I read a manga to the child.", ["漫画を子どもに読んであげました。"]],
+    ["高校で地理を習いました。", "I learned geography in high school.", ["地理を高校で習いました。"]]
   ],
   "dialogue": [
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],

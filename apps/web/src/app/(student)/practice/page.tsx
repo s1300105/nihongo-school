@@ -66,6 +66,12 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
               <Link href="/practice/speed" className={outline}>
                 <Timer className="size-5" strokeWidth={2.4} aria-hidden /> 60s speed round
               </Link>
+              {/* (the review takes the rank with the most due: the others can be chosen, or they would wait behind it) */}
+              {review.others.map((o) => (
+                <Link key={o.rank} href={`/practice/review?rank=${o.rank}`} className={outline}>
+                  Review {o.rank.toUpperCase()} ({o.due} due)
+                </Link>
+              ))}
             </>
           ) : (
             <Link href="/home" className={`${btn.white} ${big}`}>

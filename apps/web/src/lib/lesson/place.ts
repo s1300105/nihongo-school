@@ -143,6 +143,9 @@ const KANA_GROUP = 5;
  * share of the meetings to aim for (what a student who plays each lesson once has had, about, one place later). */
 const STANDARD = 0.75;
 
+/** Questions a place's new word is tested by in its three lessons, to aim for. */
+const ASKED_AT_LEAST = 4;
+
 /** A lesson, or the part of one. `shared`: for each exercise, whether every student gets it the first time through. */
 export type BuiltLesson = { exercises: Exercise[]; items: string[]; tested: string[][]; shared: boolean[] };
 
@@ -152,6 +155,7 @@ type Pieces = Omit<BuiltLesson, "shared"> & {
   cut: number; // where the letters end, and the review of words begins
   uses: Set<string>; // every item shown, the words of the cards' examples too
   read: Set<string>; // the letters in the words read at the end of the letters
+  asked?: Map<string, number>; // how many questions test each item, in this lesson and the place's lessons before it
 };
 
 /** Two questions that must not follow each other: the second is the first again, or the first gives its answer away. */
@@ -166,8 +170,13 @@ function clash(a: Exercise, b: Exercise): boolean {
 function sharedPart(input: PlaceLessonInput): Pieces {
   const seen = standardSeen(input.earlier, input.place.seq);
   const lesson = (n: 1 | 2 | 3) => build({ ...input, lesson: n, seen, back: undefined }, "shared");
-  for (const n of [1, 2] as const) if (n < input.lesson) for (const c of lesson(n).items) seen.set(c, (seen.get(c) ?? 0) + 1);
-  return lesson(input.lesson);
+  const asked = new Map<string, number>();
+  const count = (p: Pieces) => {
+    for (const c of p.tested.flat()) asked.set(c, (asked.get(c) ?? 0) + 1);
+    return p;
+  };
+  for (const n of [1, 2] as const) if (n < input.lesson) for (const c of count(lesson(n)).items) seen.set(c, (seen.get(c) ?? 0) + 1);
+  return { ...count(lesson(input.lesson)), asked };
 }
 
 /** How often anyone is taken to have met what these places teach, on coming to the place at `seq`. */
@@ -242,7 +251,9 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const met = new Map(seen);
   const need = (code: string) => Math.max(0, (tiers.get(code) ?? 0) - (met.get(code) ?? 0));
   const share = (code: string) => need(code) / (tiers.get(code) || 1);
-  const seqOf = (code: string) => words.get(code)?.seq ?? [...earlier, place].find((p) => p.content.grammar.some((g) => g.code === code))?.seq ?? 0;
+  const grammarSeq = new Map<string, number>();
+  for (const p of [...earlier, place]) for (const g of p.content.grammar) if (!grammarSeq.has(g.code)) grammarSeq.set(g.code, p.seq);
+  const seqOf = (code: string) => words.get(code)?.seq ?? grammarSeq.get(code) ?? 0;
   const weight = (code: string) => {
     const s = seqOf(code);
     return s === place.seq ? 3 : s >= place.seq - RECENT ? 2 : 1;
@@ -318,6 +329,11 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
    * same question again, with only the options in another order). */
   const askedGap = (x: Exercise): boolean =>
     x.kind === "fill" && [...out, ...(everyones?.exercises ?? [])].some((o) => o.kind === "fill" && o.before === x.before && o.after === x.after);
+  /** Whether the last two questions have this one's form already. */
+  const thirdAlike = (x: Exercise): boolean => {
+    const form = (e: Exercise | undefined) => e && `${e.kind} ${e.kind === "choice" ? e.label : ""}`;
+    return form(out.at(-1)) === form(x) && form(out.at(-2)) === form(x);
+  };
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
   const add = (x: Exercise, codes: string[] = []): boolean => {
     // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
@@ -468,17 +484,32 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // 1. Review: the words met before this lesson that most need meeting again (2, 3, then 4 in the last lesson,
   // which also goes back over this place's own words), asked harder the more often they have been met.
   const freshHere = new Set(here.words.filter((w) => lesson !== 3 && w.lesson === lesson).map((w) => w.code));
+  // (in the last lesson, this place's words that few questions have tested come before the others)
+  const own = new Set(here.words.map((w) => w.code));
+  const fewAsked = (code: string) => (lesson === 3 && everyones?.asked && own.has(code) ? Math.max(0, ASKED_AT_LEAST - (everyones.asked.get(code) ?? 0)) : 0);
+  const waits = (code: string) => share(code) * weight(code) + fewAsked(code);
   const reviewable = known
     .filter((w) => !freshHere.has(w.code) && !catchUp.includes(w) && (seqOf(w.code) < place.seq || here.words.some((h) => h.code === w.code && h.lesson < lesson)))
     // (by how much of its target is still missing, so a word to know only comes back as often as a word to use)
-    .sort((a, b) => share(b.code) * weight(b.code) - share(a.code) * weight(a.code) + (rand() - 0.5) * 0.2);
+    .sort((a, b) => waits(b.code) - waits(a.code) + (rand() - 0.5) * 0.2);
   // (and one more word to know only, still short of its target: such words are met in few sentences)
   const toReview = reviewable.slice(0, full ? 1 : lesson + 1);
   const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
   if (knowOnly && !full) toReview.push(knowOnly);
-  if (part !== "shared") toReview.forEach((w, i) => {
+  // (a word of this place that one question would still leave with two is asked again at the end, another way: in the
+  // place of a word the lessons have asked enough, while one of those is left)
+  const again = part === "review" ? toReview.filter((w) => ASKED_AT_LEAST - fewAsked(w.code) <= 1) : [];
+  const enough = toReview.filter((w) => !fewAsked(w.code)).slice(1);
+  const makeWay = new Set(again.length ? enough.slice(-again.length) : []);
+  const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind);
+  const askedAs = new Map<string, string>();
+  if (part !== "shared") [...toReview.filter((w) => !makeWay.has(w)), ...again].forEach((w, i) => {
     const x = askWord(w, i + lesson);
-    show(askedGap(x) ? meaningOf(w) : x, w.code);
+    const y = askedGap(x) ? meaningOf(w) : x;
+    // (not a third question of the same form in a row, nor the word asked the same way twice, when there is another way)
+    const fits = (o: Exercise) => !thirdAlike(o) && formOf(o) !== askedAs.get(w.code);
+    const other = fits(y) ? null : [readingOf(w), trueFalseOf(w), hear(w)].find((o) => o && fits(o) && !askedGap(o));
+    if (show(other ?? y, w.code)) askedAs.set(w.code, formOf(other ?? y));
   });
 
   // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
@@ -570,12 +601,12 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const chosen: BuiltSentence[] = [];
   // (the last lesson of a set of squares stands on the one that uses the words: long sentences rather than short)
   const long = lesson === 3 && aimOfPractice(practiceOf(here.practice), practiceOf(here.practice)) === "use" ? 0.5 : 0;
+  const candidates = pool.map(({ s }) => ({ s, codes: [...new Set(codesOf(s))] }));
   for (let k = 0; k < Math.max(2, SENTENCES[lesson] - inContext.length) && pool.length; k++) {
     let best = -1;
     let bestScore = -Infinity;
-    pool.forEach(({ s }, i) => {
+    candidates.forEach(({ s, codes }, i) => {
       if (chosen.includes(s) || inContext.includes(s)) return;
-      const codes = [...new Set(codesOf(s))];
       const score =
         codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2 + long * s.tiles.length;
       if (score > bestScore) {

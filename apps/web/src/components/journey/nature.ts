@@ -27,6 +27,8 @@ const SWAY_FOLIAGE = 0.06;
 
 /** The level of the river and the pools (WATER_LEVEL in tools/world/build.py). */
 const WATER_LEVEL = -0.3;
+/** How far beside itself, at most, a ripple looks in the mirror's picture (of its size). */
+const WOBBLE = 0.05;
 /** Water over the shallows (mostly see-through, over the sandy bed) and where it is deep. */
 const SHALLOW = "#6a9f8e";
 const DEEP = "#1f5a6a";
@@ -265,7 +267,7 @@ export function createNature(anisotropy: number, wind = 1) {
             if (k > 0.0) {
               // the ripples break the reflection up; more than this and neighbouring pixels see far-apart parts of
               // the mirror, so the reflection turns to grain that flickers as the ripples move
-              vec2 wobble = (normal - nonPerturbedNormal).xy * 0.05;
+              vec2 wobble = (normal - nonPerturbedNormal).xy * ${WOBBLE};
               vec3 seen = texture2DProj(uMirror, vec4(vMirror.xy + wobble * vMirror.w, vMirror.zw)).rgb;
               outgoingLight = mix(outgoingLight, seen * 0.92, k);
             }
@@ -295,13 +297,34 @@ export function createNature(anisotropy: number, wind = 1) {
   const q = new THREE.Vector4();
   const px = new THREE.Vector2();
 
+  const part = new THREE.Vector4();
+  const corner = new THREE.Vector4();
+  /** The part of the mirror's picture (x, y, width, height in pixels) where `water` lies, with room for the ripples,
+   * which look a little beside themselves; all of it when that cannot be told. */
+  function partOf(water: readonly THREE.Box3[] | null, w: number, h: number) {
+    part.set(0, 0, w, h);
+    if (!water) return part;
+    let [x0, y0, x1, y1] = [1, 1, 0, 0];
+    for (const b of water)
+      for (let i = 0; i < 8; i++) {
+        corner.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z, 1).applyMatrix4(mirrorU.uMirrorMatrix.value);
+        if (corner.w < 0.1) return part; // (behind the camera)
+        const [x, y] = [corner.x / corner.w, corner.y / corner.w];
+        [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+      }
+    const from = (v: number, n: number) => THREE.MathUtils.clamp(Math.floor((v - WOBBLE) * n) - 1, 0, n - 1);
+    const to = (v: number, n: number) => THREE.MathUtils.clamp(Math.ceil((v + WOBBLE) * n) + 1, 1, n);
+    const [x, y] = [from(x0, w), from(y0, h)];
+    return part.set(x, y, Math.max(1, to(x1, w) - x), Math.max(1, to(y1, h) - y));
+  }
+
   /**
    * Draws the world as the water mirrors it, before the frame (`scale` of the frame's size; 0 for none). The
    * camera is mirrored in the water's plane and the near plane tilted onto it (Lengyel's oblique clipping, as
    * three's Reflector does), so nothing under the water is in the reflection. All the big water lies on that
    * one plane; pools higher up show only the sky.
    */
-  function mirror(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, scale: number) {
+  function mirror(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, scale: number, water: readonly THREE.Box3[] | null) {
     mirrorU.uMirrorOn.value = 0;
     if (scale <= 0 || !ours.length) return;
     renderer.getDrawingBufferSize(px);
@@ -340,7 +363,19 @@ export function createNature(anisotropy: number, wind = 1) {
     e[6] = clip.y;
     e[10] = clip.z + 1;
     e[14] = clip.w;
+
+    // Only the part of the picture that the water can look up is drawn (whole pixels of it), or everything beside
+    // the water would be drawn for nothing: the hills and the clouds at the edge of the world, the smoke of the roofs.
+    const part = partOf(water, w, h);
+    mirrorCam.userData.tall = e[5]; // (what is sized in pixels by the projection goes by the whole picture's)
+    const [sx, sy] = [w / part.z, h / part.w];
+    const [tx, ty] = [sx - 1 - (2 * part.x) / part.z, sy - 1 - (2 * part.y) / part.w];
+    for (let c = 0; c < 16; c += 4) {
+      e[c] = sx * e[c] + tx * e[c + 3];
+      e[c + 1] = sy * e[c + 1] + ty * e[c + 3];
+    }
     mirrorCam.projectionMatrixInverse.copy(pm).invert();
+    mirrorTarget.viewport.copy(part);
 
     for (const m of ours) m.visible = false;
     for (const m of foams) m.visible = false;

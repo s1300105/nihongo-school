@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, practiceUses, type BuiltPlace, type PlaceFile } from "@/lib/syllabus/content";
 import { earlierPlaces, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { isGraded } from "./build";
-import { pickWaiting, waitingOf } from "./mix";
+import { pickWaiting, shortFirst, waitingOf } from "./mix";
 import { aimOfPractice, lessonName, lessonOrder, MAX_PRACTICE, practiceIndex, practiceOf, squaresOf } from "./order";
 import { buildPlaceLesson, type PlaceData } from "./place";
 import { buildPracticeLesson, MIXED, OWN, pickOwn, type PracticeInput } from "./practice";
@@ -227,6 +227,12 @@ describe("waitingOf", () => {
       ["missed", m("2027-01-10T00:00:00Z", "2027-01-20T00:00:00Z", 1)],
     ]), now);
     expect([...w].map(([c, v]) => [c, Math.round(v * 10) / 10])).toEqual([["new", 1], ["fresh", 0.1], ["due", 1], ["held", 0.5], ["late", 3], ["missed", 1.1]]);
+  });
+  it("puts what is short of its meetings before what has had them (app-123)", () => {
+    const waiting = new Map([["none", 1], ["half", 1], ["full", 1], ["over", 2], ["other", 1]]);
+    const seen = new Map([["half", 6], ["full", 12], ["over", 30]]);
+    const aims = new Map(["none", "half", "full", "over"].map((c) => [c, 12]));
+    expect([...shortFirst(waiting, seen, aims)]).toEqual([["none", 5], ["half", 3], ["full", 1], ["over", 2], ["other", 1]]);
   });
   it("nothing waits, nothing is picked", () => {
     expect(pickWaiting(tea().content.sentences, new Map(), new Set(), 4, () => 0.5)).toEqual([]);

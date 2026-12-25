@@ -38,7 +38,7 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 export async function loadMemoryState(s: Session, want?: string) {
   const [{ data: seen }, { data: rows }, gates] = await Promise.all([
     allRows((from, to) => s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
-    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, lapses, last_grade").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
     Promise.all(GATE_RANKS.map(async (r) => ({ rank: r, state: await gateState(s, r) }))),
   ]);
   const byRank = new Map<string, Set<string>>();

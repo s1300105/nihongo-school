@@ -25,6 +25,7 @@ export type PlaceData = { seq: number; content: BuiltPlace };
 export type PlaceLessonInput = {
   place: PlaceData;
   earlier: PlaceData[]; // recent places before this one that have content (any order)
+  far?: PlaceData[]; // the places before those: other stories, for wrong replies in the scene's questions
   before: Set<string>; // every syllabus code taught before this place (from the syllabus, content or not)
   seen: Map<string, number>; // meetings so far, by syllabus code
   lesson: 1 | 2 | 3;
@@ -39,6 +40,12 @@ export type PlaceLessonInput = {
 
 /** Meetings to aim for (docs/教材の構成.md): words to use 15, words to know 6, grammar 12. */
 export const TARGET = { use: 15, know: 6, grammar: 12 };
+/** The meetings to aim for with each word and grammar point these places teach. */
+export const aimsOf = (places: readonly PlaceData[]): Map<string, number> =>
+  new Map(places.flatMap((p) => [
+    ...p.content.words.map((w) => [w.code, w.tier === "know" ? TARGET.know : TARGET.use] as const),
+    ...p.content.grammar.map((g) => [g.code, TARGET.grammar] as const),
+  ]));
 const RECENT = 3; // places that count as "the last few"
 const SENTENCES = { 1: 5, 2: 5, 3: 6 } as const;
 
@@ -69,6 +76,11 @@ export function answers(lines: DialogueLine[], j: number) {
   const called = Object.keys(CALLED).filter((w) => CALLED[w].test(me.ja));
   return !called.length || called.includes(to.who);
 }
+
+/** A greeting fits after any line with a greeting (「こんにちは。どこへ行きますか。」). */
+const GREETS = /こんにちは|こんばんは|おはよう|はじめまして|いらっしゃい|ようこそ/;
+/** Replies that fit almost any line: thanks, praise, agreeing, let's go (matched without marks: `plain`). */
+const FITS_ANY = /^(?:はい|いいえ|じゃ|でも|本当ですか|すごいですね|そうですか)?(?:(?:どうも)?ありがとうございます(?:いただきます|.{1,6}さん)?|おねがいします|お願いします|そうです|いいですね|いい計画ですね|いい習慣ですね|よかったですね|わかりました|急ぎましょう|手伝いましょうか|手伝います|どうしてですか|ぜひ来ます|見てもいいですか|大丈夫ですか?|本当ですか|嘘でしょう)?$/;
 
 export const SPEAKER: Record<string, string> = {
   you: "You",
@@ -143,6 +155,9 @@ const KANA_GROUP = 5;
 /** How far everyone is taken to be with the words and grammar of earlier places, where a lesson is the same for all: this
  * share of the meetings to aim for (what a student who plays each lesson once has had, about, one place later). */
 const STANDARD = 0.75;
+
+/** Meetings with a grammar point in the lessons of its own place, to aim for. */
+const POINT_MET = 6;
 
 /** Questions a place's new word is tested by in its three lessons, to aim for. */
 const ASKED_AT_LEAST = 4;
@@ -305,11 +320,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
 
   const words = new Map<string, { word: BuiltWord; seq: number }>();
   for (const p of [...earlier, place]) for (const w of p.content.words) words.set(w.code, { word: w, seq: p.seq });
-  const tiers = new Map<string, number>();
-  for (const p of [...earlier, place]) {
-    for (const w of p.content.words) tiers.set(w.code, w.tier === "know" ? TARGET.know : TARGET.use);
-    for (const g of p.content.grammar) tiers.set(g.code, TARGET.grammar);
-  }
+  const tiers = aimsOf([...earlier, place]);
   const met = new Map(seen);
   const need = (code: string) => Math.max(0, (tiers.get(code) ?? 0) - (met.get(code) ?? 0));
   const share = (code: string) => need(code) / (tiers.get(code) || 1);
@@ -668,6 +679,10 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // 5. Sentences: only ones the student can read now, picked one by one for what is still most needed.
   const freshCodes = new Set(fresh.map((w) => w.code));
   const chosen: BuiltSentence[] = [];
+  // (a grammar point of this place comes before what is met anyway, until it has been met a few times: few sentences of
+  // later places bring it back, and after the last places there are none)
+  const ownGrammar = new Set(here.grammar.map((g) => g.code));
+  const newPoint = (c: string) => (ownGrammar.has(c) ? 5 * Math.max(0, POINT_MET - (met.get(c) ?? 0)) : 0);
   // (the last lesson of a set of squares stands on the one that uses the words: long sentences rather than short)
   const long = lesson === 3 && aimOfPractice(practiceOf(here.practice), practiceOf(here.practice)) === "use" ? 0.5 : 0;
   const candidates = pool.map(({ s }) => ({ s, codes: [...new Set(codesOf(s))] }));
@@ -677,7 +692,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     candidates.forEach(({ s, codes }, i) => {
       if (chosen.includes(s) || inContext.includes(s)) return;
       const score =
-        codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2 + long * s.tiles.length;
+        codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0) + newPoint(c), 0) / Math.sqrt(codes.length || 1) + rand() * 2 + long * s.tiles.length;
       if (score > bestScore) {
         bestScore = score;
         best = i;
@@ -736,15 +751,21 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     // before it is asked (not one that turns to someone else, or a mistake the scene then corrects), and a wrong
     // reply is never one that answered the same words elsewhere, or the same words said back (こんにちは).
     const replies = here.dialogue.flatMap((l, j) => (j > 0 && answers(here.dialogue, j) ? [{ to: here.dialogue[j - 1], me: l }] : []));
-    const yoursFor = (to: { ja: string }) => [
-      ...new Set(
-        earlier.flatMap((p) =>
-          p.content.dialogue.flatMap((l, j) =>
-            l.who === "you" && !shownWrong(p.content.dialogue, j) && plain(l.ja) !== plain(to.ja) && !(j > 0 && plain(p.content.dialogue[j - 1].ja) === plain(to.ja)) ? [l.ja] : [],
+    // The scenes of a town follow one story, and a reply from one can fit a line of another (「外の物を中に運んで
+    // おきましょう。」 to 「台風が来たよ。」): lines of places further back come first, then the recent ones, never one that fits
+    // almost anything (ありがとうございます。) or shares a word with the line answered. Only where too few are left
+    // (the first scenes) does any line do.
+    const yoursFor = (to: { ja: string; words: string[] }) => {
+      const linesOf = (ps: PlaceData[]) =>
+        ps.flatMap((p) =>
+          p.content.dialogue.filter(
+            (l, j, ls) => l.who === "you" && !shownWrong(ls, j) && plain(l.ja) !== plain(to.ja) && !(j > 0 && plain(ls[j - 1].ja) === plain(to.ja)),
           ),
-        ),
-      ),
-    ];
+        );
+      const apart = (ps: PlaceData[]) => linesOf(ps).filter((l) => !FITS_ANY.test(plain(l.ja)) && !(GREETS.test(to.ja) && GREETS.test(l.ja)) && !l.words.some((c) => to.words.includes(c)));
+      const tiers = [apart(input.far ?? []), apart(earlier), linesOf(earlier)].map((ls) => [...new Set(ls.map((l) => l.ja))]);
+      return tiers.find((t) => t.length >= 3) ?? tiers[2];
+    };
     const asked = shuffle(replies, rand).slice(0, 2);
     for (const l of shuffle(here.dialogue, rand).slice(0, asked.length ? 1 : 2)) {
       const o = options(l.en, here.dialogue.map((x) => x.en));

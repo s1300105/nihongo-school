@@ -2,9 +2,9 @@ import "server-only";
 import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
-import { waitingOf } from "@/lib/lesson/mix";
+import { shortFirst, waitingOf } from "@/lib/lesson/mix";
 import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
-import { buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
+import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
@@ -43,6 +43,8 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
 
 /** How many places back a lesson draws review sentences from. */
 const LOOK_BACK = 8;
+/** And how many places before those (two towns) lend the wrong replies of a scene's questions. */
+const OTHER_SCENES = 18;
 /** Beyond those, the places of the words and grammar that wait most to be met again: from how many words, and how many places. */
 const BACK_WORDS = 8;
 const BACK_PLACES = 4;
@@ -91,7 +93,7 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   // The words and grammar met at places before this one that wait most to be met again, and the places that teach them.
   const seqOf = new Map(items.map((i) => [i.code, i.seq]));
   const met = [...state.seen].filter(([code, n]) => n > 0 && /^[VG]/.test(code) && (seqOf.get(code) ?? Infinity) < seq).map(([code]) => code);
-  const waiting = waitingOf(met, state.memory, new Date());
+  const waiting = shortFirst(waitingOf(met, state.memory, new Date()), state.seen, aimsOf(content));
   const far = [...waiting].filter(([c]) => seqOf.get(c)! < seq - LOOK_BACK).sort((a, b) => b[1] - a[1]);
   const farSeqs = [...new Set(far.slice(0, BACK_WORDS).map(([c]) => seqOf.get(c)!))].slice(0, BACK_PLACES);
   const back = content.filter((p) => farSeqs.includes(p.seq));
@@ -105,6 +107,7 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
     : buildPlaceLesson({
         place: mine,
         earlier,
+        far: content.filter((p) => p.seq < seq - LOOK_BACK && p.seq >= seq - LOOK_BACK - OTHER_SCENES),
         before,
         seen: new Map(state.seen),
         lesson: lesson as 1 | 2 | 3,

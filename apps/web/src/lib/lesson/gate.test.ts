@@ -6,7 +6,7 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
-import { bothFit, PARTICLES, sameMeaning } from "./kit";
+import { bothFit, bothRight, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
 import { buildReview, pickRank, readableSentences, REVIEW_KANA, REVIEW_LONG, reviewables } from "./review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
@@ -194,6 +194,36 @@ describe("particles that both fit, in a test", () => {
     // (with my family: 家族と and 家族で)
     expect(bothFit("と", "で", "新しい年に、家族", "温泉に行きます。")).toBe(true);
     expect(bothFit("と", "で", "友達", "温泉に行きます。")).toBe(false);
+  });
+});
+
+describe("particles that both fit, in a lesson", () => {
+  it.each([
+    ["に", "まで", "公園", "行きましょう。"],
+    ["は", "に", "金曜日", "午後五時に帰ります。"],
+    ["は", "の", "村", "店が少ないです。"],
+    ["は", "の", "昨日", "雨がふりました。"],
+    ["を", "で", "空", "飛びます。"],
+    ["に", "から", "友達", "カメラを借りました。"],
+    ["に", "を", "山", "登ります。"],
+    ["を", "から", "駅", "出ます。"],
+    ["に", "と", "友達", "会いました。"],
+    ["に", "で", "旅館", "泊まります。"],
+    ["に", "で", "ここ", "並んでください。"],
+    ["が", "を", "何", "食べたいですか。"],
+    ["が", "で", "みんな", "踊りはじめました。"],
+  ])("leaves out %s and %s: %s＿%s", (right, x, before, after) => {
+    expect(bothRight(right, x, before, after)).toBe(true);
+    expect(bothRight(x, right, before, after)).toBe(true);
+  });
+  it("still asks what the lesson teaches", () => {
+    expect(bothRight("で", "に", "公園", "遊びます。")).toBe(false);
+    expect(bothRight("に", "で", "公園", "行きます。")).toBe(false);
+    expect(bothRight("に", "を", "公園", "行きます。")).toBe(false);
+    expect(bothRight("は", "に", "私", "学生です。")).toBe(false);
+    expect(bothRight("を", "が", "水", "飲みます。")).toBe(false);
+    expect(bothRight("が", "を", "犬", "います。")).toBe(false);
+    expect(bothRight("を", "が", "何", "食べましたか。")).toBe(false);
   });
 });
 

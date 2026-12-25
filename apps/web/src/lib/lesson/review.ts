@@ -224,8 +224,10 @@ function notebookReview(input: ReviewInput, picked: { code: string; due: boolean
   );
   const strong = new Set([...input.met].filter((c) => strengthOf(input.memory.get(c) ?? null) === "strong"));
   const kanaLabels = new Map(picked.filter((it) => kana.has(it.code)).map((it) => [it.code, kana.get(it.code)!.label]));
-  const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, rand });
+  const times = new Map(picked.map((it) => [it.code, input.memory.get(it.code)?.reps ?? 0]));
   const { words, grammar } = reviewables(input.places);
+  const graded = (code: string) => words.has(code) || grammar.has(code) || kana.has(code);
+  const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, times, graded, rand });
   const covered = new Set(pages.flatMap((p) => p.covers));
   const items: ReviewItem[] = picked
     .filter((it) => covered.has(it.code))

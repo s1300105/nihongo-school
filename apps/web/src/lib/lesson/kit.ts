@@ -15,7 +15,8 @@ export const PARTICLES = new Set(["は", "が", "を", "に", "へ", "で", "と
 export const SWAPS: Record<string, string[]> = { は: ["が", "も"], が: ["は", "も"], も: ["は", "が", "を"], を: ["は", "も"], に: ["へ"], へ: ["に"], と: ["や"], や: ["と"] };
 /** In a test (the tengu's gate), also particles that often both fit, by the verb (ここに・ここで並ぶ, 高い所に・高い所まで
  * 行く, 島が・島を見られる, 近くに・近くの店: review of #371): never one against the other, as a test cannot explain the
- * difference. The lessons keep these contrasts (they explain them). */
+ * difference. The lessons keep the contrasts of place (公園で遊ぶ・公園に行く), and leave out only the pairs that say
+ * the same in their sentence (`sameSense`). */
 export const STRICT_SWAPS: Record<string, string[]> = {
   ...SWAPS,
   // 島が・島を見られる (the object of a can-form), 背が・背の高い人 (before a noun)
@@ -28,21 +29,44 @@ export const STRICT_SWAPS: Record<string, string[]> = {
   // 港の近くに・港の近くの「青い海」という店
   の: ["に", "が"],
 };
-/** In a test, particles that both fit before some verbs: 山を・山に・山へ登る, 家を・家から出る, 友達に・友達からもらう,
- * 先生に・先生と話す, 道を・道で走る. */
+/** Particles that both fit before some verbs: 山を・山に・山へ登る, 家を・家から出る, 友達に・友達からもらう,
+ * 先生に・先生と話す, 道を・道で走る, 公園に・公園まで行く, 旅館に・旅館で泊まる, 水が・水を飲みたい. */
 const BY_VERB: [RegExp, string[]][] = [
   [/登[らりるれろっ]|上が[らりるれろっ]/, ["を", "に", "へ", "まで"]],
   [/出(?:て|た|ま|る|な|よ)|降り|離れ/, ["を", "から"]],
   [/もら[いうえおっ]|いただ[いかきくけ]|借り|習[いうえおっわ]|聞[いかきくけこ]/, ["に", "から"]],
   [/会[いうえおっわ]|話[しすせそさ]|相談|約束|似/, ["に", "と"]],
-  [/歩[いかきくけこ]|走[っらりるれろ]|泳[いがぎぐげご]|散歩/, ["を", "で"]],
+  [/歩[いかきくけこ]|走[っらりるれろ]|泳[いがぎぐげご]|散歩|飛[ばびぶべぼん]|通[らりるれろっ]/, ["を", "で"]],
+  [/行[かきくけこっ]|来(?:ま|て|た|る|な|よ|ら)|帰[らりるれろっ]|届[いかきくけ]|戻[らりるれろっ]|着[いかきくけ]|送[らりるれろっ]|伺|運[ばびぶべぼん]/, ["に", "へ", "まで"]],
+  [/泊ま|並[ばびぶべぼん]|集ま|ぬれ|濡れ|驚|びっくり|寝|眠/, ["に", "で"]],
+  [/^[^、。]*(?:たい|たく|たかっ|られ|[読飲]め|[書聞行歩]け|話せ|[買会使]え|[作乗]れ|泳げ)/, ["が", "を"]],
 ];
+/** Words for a time, at the end of what stands before the particle: 金曜日は・金曜日に帰ります. */
+const TIME = /(?:[年月日時分朝昼夜晩春夏秋冬]|曜日|今週|来週|先週|週末|毎週|夕方|休み|とき|ころ|ごろ|前|後|あと)$/;
+/** Whether `x` says the same as `right` between the two parts of the sentence, so that it is never a wrong answer. */
+const sameSense = (right: string, x: string, before: string, after: string) => {
+  const pair = [right, x];
+  const are = (...ps: string[]) => ps.includes(right) && ps.includes(x);
+  // 村は・村の・村に・村で店が少ない: a topic with its own が after it
+  const topic = pair.includes("は") && /^[^、。]+が/.test(after);
+  return (
+    (are("で", "と", "が", "は") && pair.includes("で") && TOGETHER.test(before)) ||
+    (are("は", "に") && TIME.test(before)) ||
+    (topic && are("は", "の")) ||
+    (topic && are("は", "に", "で") && /が[^、。]*(?:あ[りるっ]|い(?:ま|る|た|て|な)|多|少な)/.test(after)) ||
+    // 友達が・友達の作った料理, 背が・背の高い人: before a noun
+    (are("が", "の") && /^[^、。はがをに]*[いたるうくすつむぶぬぐ][一-鿿]/.test(after)) ||
+    BY_VERB.some(([verb, ps]) => are(...ps) && verb.test(after))
+  );
+};
 /** People taken together: 家族で・家族と行く, みんなで・みんなと. */
 const TOGETHER = /(?:家族|みんな|皆さん|両親|兄弟|クラス|[二三四五六七八九十]人)$/;
 /** Whether, in a test, particle `x` may be as right as `right` between the two parts of the sentence. */
 export const bothFit = (right: string, x: string, before: string, after: string) =>
-  ([right, x].sort().join() === "で,と" && TOGETHER.test(before)) ||
-  (STRICT_SWAPS[right] ?? []).includes(x) || (STRICT_SWAPS[x] ?? []).includes(right) || BY_VERB.some(([verb, ps]) => ps.includes(right) && ps.includes(x) && verb.test(after));
+  (STRICT_SWAPS[right] ?? []).includes(x) || (STRICT_SWAPS[x] ?? []).includes(right) || sameSense(right, x, before, after);
+/** Whether, in a lesson or a review, particle `x` is as right as `right` there: 公園で and 公園に are still asked. */
+export const bothRight = (right: string, x: string, before: string, after: string) =>
+  (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right) || sameSense(right, x, before, after);
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
 const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
 export const overlaps = (a: string, b: string) => {
@@ -192,7 +216,7 @@ export type Kit = ReturnType<typeof makeKit>;
 export function makeKit(ctx: KitContext) {
   /** Whether particle `x` may be as right as `right` between `before` and `after`: never offered as wrong. */
   const fitsToo = (right: string, x: string, before: string, after: string) =>
-    ctx.strict ? bothFit(right, x, before, after) : (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right);
+    (ctx.strict ? bothFit : bothRight)(right, x, before, after);
   const { rand, gated } = ctx;
   // While new words come one by one, only the words met so far (set with `only`).
   let have: Set<string> | null = null;

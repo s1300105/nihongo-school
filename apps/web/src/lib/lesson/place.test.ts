@@ -248,6 +248,23 @@ describe("buildPlaceLesson", () => {
     for (const r of replies) if (r.kind === "choice") expect(r.options.filter((o) => scene.has(o))).toEqual([r.options[r.answer]]);
   });
 
+  it("takes wrong replies from other stories, and never one that fits almost any line", () => {
+    const [place, near, ...far] = [market[4], market[3], market[2], market[1], market[0]];
+    const lines = (ps: typeof market) => new Set(ps.flatMap((p) => p.content.dialogue.filter((l) => l.who === "you").map((l) => l.ja)));
+    const farLines = lines(far);
+    const replies = [1, 2, 3].flatMap((seed) =>
+      buildPlaceLesson({ place, earlier: [near], far, before, seen: new Map(), lesson: 3, firstTime: false, seed }).exercises,
+    ).filter((e) => e.kind === "choice" && e.label.endsWith("How do you answer?"));
+    expect(replies.length).toBeGreaterThan(0);
+    for (const r of replies)
+      if (r.kind === "choice")
+        for (const [i, o] of r.options.entries()) {
+          if (i === r.answer) continue;
+          expect(farLines.has(o), o).toBe(true);
+          expect(o).not.toMatch(/^(どうも)?ありがとうございます。$/);
+        }
+  });
+
   it("hears some sentences instead of reading them", () => {
     const heard = [1, 2, 3].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, 5, seed))).filter((e) => e.kind === "build" && e.say);
     expect(heard.length).toBeGreaterThan(0);
@@ -444,6 +461,26 @@ describe("N4 lessons practise sentences (docs/依頼/app/2026-12-22_reviewから
     );
     for (const x of lessons.flat()) if (x.kind === "intro") expect(x.phrase.exampleJa).not.toBe("");
     for (const exercises of lessons) expect(exercises.some((x) => x.kind === "build" || x.kind === "fill" || x.kind === "spot")).toBe(true);
+  }, 60000);
+
+  // (no later place brings back what the last town teaches)
+  it("meets each grammar point of the last town's places four times or more in their three lessons (app-123)", async () => {
+    const { tag, places } = await offlineTagger("n4");
+    const town: { seq: number; content: BuiltPlace }[] = [];
+    for (const [t, n, file] of placeFiles("n4").filter(([t]) => t === 8)) {
+      const place = places.find((p) => p.town === t && p.number === n)!;
+      town.push({ seq: place.seq, content: (await buildPlace(place, file, tag, { explanations: notesFor("n4").explanations })).built });
+    }
+    const n5 = earlierPlaces("n4").places.flatMap((p) => p.items.map((i) => i.code));
+    const few: string[] = [];
+    town.forEach((place, i) => {
+      const codes = new Set([...n5, ...places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((x) => x.code))]);
+      const met = new Map<string, number>();
+      for (const lesson of [1, 2, 3] as const)
+        for (const c of buildPlaceLesson({ place, earlier: town.slice(0, i), before: codes, seen: met, lesson, firstTime: true, seed: 1 }).items) met.set(c, (met.get(c) ?? 0) + 1);
+      for (const g of place.content.grammar) if ((met.get(g.code) ?? 0) < 4) few.push(`${g.label} ${met.get(g.code) ?? 0}`);
+    });
+    expect(few).toEqual([]);
   }, 60000);
 
   // docs/依頼/app/2026-12-22_reviewからapp_N4の聞き取りで名詞とするが合わない選択肢.md

@@ -69,7 +69,7 @@
   "questions": [
     ["Why are you and Kappa traveling?", "To see the night sky", "To visit a friend in the hospital", "To buy sweets"],
     ["When does the traveler's friend leave the hospital?", "Tomorrow", "Today", "Next month"],
-    ["What will the traveler do with the friend?", "See the sights of the town", "Go to the sea", "Stay at home"]
+    ["What will the traveler do with the friend?", "See the sights of the town", "Go to see the night sky", "Stay at the inn and rest"]
   ],
   "homework": [
     ["夜の空を[見るのために]、この町に来ました。", "見るために", "見ためで", "I came to this town to see the night sky.", "A verb goes straight before ために, with no の: 見るために."],

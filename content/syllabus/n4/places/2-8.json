@@ -74,7 +74,7 @@
   ],
   "questions": [
     ["What does Kappa want to check?", "Whether there is a big bird", "Whether the tea is hot", "Whether Kasa is ill"],
-    ["What do you tell Kasa?", "You're not against Kasa, but it's not certain", "Kasa is right", "You saw the big bird too"],
+    ["What do you tell Kasa?", "You're not against Kasa", "Kasa's story is right", "You saw the big bird too"],
     ["How does the scene end?", "They have a quarrel", "Everyone laughs", "They find the big bird"]
   ],
   "homework": [

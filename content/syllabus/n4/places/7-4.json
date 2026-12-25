@@ -73,7 +73,7 @@
     ["you", "かっぱさんは、猫又さんにほめられましたね。", "You were praised by Nekomata, Kappa."]
   ],
   "questions": [
-    ["What did the guest think happened?", "Their wallet was stolen", "Their room was dirty", "Their horse ran away"],
+    ["What did the guest think happened?", "Their wallet was stolen", "Their room was the wrong one", "Their bag was left on the bus"],
     ["Where was the wallet?", "Under the luggage", "At the police", "In Kappa's bag"],
     ["Who praised Kappa?", "Nekomata", "The police", "Tanuki"]
   ],

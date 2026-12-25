@@ -69,7 +69,7 @@
     ["you", "はい、おねがいします。", "Yes, please."]
   ],
   "questions": [
-    ["What does Ittan bring to the shop?", "Thread from the factory", "Silk cloth", "A handkerchief"],
+    ["What does Ittan bring to the shop?", "Thread from the factory", "Silk cloth from the factory", "Handkerchiefs from the town"],
     ["What does Kappa say about the silk?", "It's soft", "It's hard", "It's expensive"],
     ["What does the shop assistant offer to do?", "Wrap it", "Send it", "Make it"]
   ],

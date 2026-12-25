@@ -66,7 +66,7 @@
   ],
   "questions": [
     ["What does Kappa want to drink?", "Cold water", "Hot tea", "Cold milk"],
-    ["What is the outdoor bath like?", "A little lukewarm", "Very hot", "Cold"],
+    ["What is the outdoor bath like?", "A little lukewarm", "A little too hot", "Very cold"],
     ["When will you go into the outdoor bath?", "Before going to bed", "Before dinner", "Tomorrow morning"]
   ],
   "homework": [

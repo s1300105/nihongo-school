@@ -69,7 +69,7 @@
   ],
   "questions": [
     ["How much is one mandarin orange?", "100 yen", "200 yen", "500 yen"],
-    ["What can you do with the mandarin oranges?", "Send them to town", "Eat them free", "Sell them"],
+    ["What can you do with the mandarin oranges?", "Send them to town", "Pick them yourself", "Swap them for grapes"],
     ["How much change do you get?", "500 yen", "100 yen", "None"]
   ],
   "homework": [

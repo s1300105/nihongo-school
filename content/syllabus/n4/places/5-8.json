@@ -75,9 +75,9 @@
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
   "questions": [
-    ["What is the island people's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
-    ["What happened to Kappa?", "He put on a little weight", "He lost weight", "He got sick"],
-    ["What will Kappa try not to do?", "Eat too many mandarin oranges", "Walk", "Swim"]
+    ["What is the island people's habit?", "Walking up here every morning", "Swimming to the cape every morning", "Eating oranges here every evening"],
+    ["What happened to Kappa?", "He put on a little weight", "He lost a little weight", "He hurt his foot a little"],
+    ["What will Kappa try not to do?", "Eat too many mandarin oranges", "Sleep too late in the morning", "Walk too far in one day"]
   ],
   "homework": [
     ["毎日、坂を[歩くようになります]。", "歩くようにします", "歩けるようにします", "I'll make a point of walking up the slopes every day.", "For something you try to do, use 〜ようにします."],

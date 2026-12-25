@@ -72,7 +72,7 @@
   ],
   "questions": [
     ["What do you suggest Oni wear?", "A red kimono", "A suit", "Sandals"],
-    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals", "In a suit"],
+    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals and gloves", "In a suit and a ring"],
     ["What does Kappa want?", "A ring", "Gloves", "A handbag"]
   ],
   "homework": [

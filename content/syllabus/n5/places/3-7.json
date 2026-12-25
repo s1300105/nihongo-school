@@ -77,7 +77,7 @@
   "questions": [
     ["What are you looking for?", "The station", "The train", "The police box"],
     ["Which way do you turn at the intersection?", "Left", "Right", "You don't turn; you go straight"],
-    ["Where is the station?", "On the other side of the bridge", "On the corner", "Next to the shrine"]
+    ["Where is the station?", "On the other side of the bridge", "On the corner of the intersection", "On this side of the bridge"]
   ],
   "homework": [
     ["かっぱさんは橋[に]渡ります。", "を", "の", "Kappa crosses the bridge.", "pair: を:place / に:to"],

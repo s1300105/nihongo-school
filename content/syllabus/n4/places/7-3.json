@@ -68,7 +68,7 @@
   "questions": [
     ["What is the problem at the inn?", "There's one room too few", "The inn is closed", "The rooms are too small"],
     ["Whose mistake was it?", "Nekomata's", "Kappa's", "A guest's"],
-    ["What does Kappa say?", "Nekomata doesn't have to apologize", "They will leave the inn", "The room is too dark"]
+    ["What does Kappa say?", "Everyone makes mistakes", "Nekomata should be careful", "Any small room is fine"]
   ],
   "homework": [
     ["[待ってすみません]。", "待たせてすみません", "待つすみません", "Sorry to keep you waiting.", "You made the other person wait, so use the causative て-form: 待たせてすみません."],

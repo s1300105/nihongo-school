@@ -67,8 +67,8 @@
     ["you", "じゃ、一緒に島を歩きましょう。", "Then let's walk the island together."]
   ],
   "questions": [
-    ["What can Ningyo do well?", "Swim fast", "Walk fast", "Fly"],
-    ["What can't Ningyo do yet?", "Walk well", "Swim", "Speak"],
+    ["What can Ningyo do well?", "Swim fast", "Walk fast", "Draw maps"],
+    ["What can't Ningyo do yet?", "Walk well", "Swim fast", "Speak to people"],
     ["What will you do together?", "Walk the island", "Swim to the cape", "Take the train"]
   ],
   "homework": [

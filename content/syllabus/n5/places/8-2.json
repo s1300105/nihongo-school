@@ -78,7 +78,7 @@
   ],
   "questions": [
     ["What time is it?", "12:00", "7:00", "4:00"],
-    ["What is in Tanuki's big box?", "Sake for Tengu", "Apples", "Bentos"],
+    ["What is in Tanuki's big box?", "Sake for Tengu", "Bento for everyone", "Apples for Kitsune"],
     ["What will they do after eating?", "Rest a little", "Go back to the village", "Cut more apples"]
   ],
   "homework": [

@@ -76,7 +76,7 @@
   "questions": [
     ["Did Kitsune eat lunch today?", "No, she didn't", "Yes, she had bread", "Yes, she had curry"],
     ["What time is dinner?", "7:00", "12:00", "9:00"],
-    ["What is there for dinner?", "Fish, vegetables and so on", "Curry", "Bread and apples"]
+    ["What is there for dinner?", "Fish and vegetables", "Meat and vegetables", "Bread and apples"]
   ],
   "homework": [
     ["[ただいま]、きつねさん。", "おかえりなさい", "いってきます", "Welcome home, Kitsune.", "pair: おかえりなさい / ただいま"],

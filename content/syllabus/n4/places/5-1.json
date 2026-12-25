@@ -71,8 +71,8 @@
   ],
   "questions": [
     ["What did you change from to get on the boat?", "The express", "A bus", "A motorbike"],
-    ["What does Kappa try?", "Steering the boat", "Swimming", "Fishing"],
-    ["What do you see on the island?", "Lots of mandarin orange trees", "A lighthouse", "A big city"]
+    ["What does Kappa try?", "Steering the boat", "Fishing from the boat", "Driving the express"],
+    ["What do you see on the island?", "Lots of mandarin orange trees", "A lighthouse on a high hill", "A town with many buildings"]
   ],
   "homework": [
     ["船を運転して[見ます]。", "みます", "みて", "I'll try steering the boat.", "“Try doing” is written in kana: 〜てみます."],

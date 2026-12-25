@@ -70,8 +70,8 @@
   ],
   "questions": [
     ["What does Nekomata offer the guest who works for the government?", "Tea", "A futon", "Sweets"],
-    ["What does Hana ask about?", "Why Nekomata talks politely to guests", "Where the futons are", "When the master comes back"],
-    ["What do you say about Nekomata?", "Nekomata is kind to everyone", "Nekomata is strict", "Nekomata is sleepy"]
+    ["What does Hana ask about?", "Why Nekomata talks politely to guests", "Why Nekomata works alone at night", "When Nekomata will play with Hana"],
+    ["What do you say about Nekomata?", "Nekomata is kind to everyone", "Nekomata is good at talking", "Nekomata is strict with children"]
   ],
   "homework": [
     ["お茶を[召し上げますか]。", "召し上がりますか", "召し上がるか", "Will you have some green tea?", "The respectful verb is 召し上がる: 召し上がりますか."],

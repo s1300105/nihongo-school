@@ -66,7 +66,7 @@
     ["kitsune", "かっぱさんは毎晩、たぬきさんと話しますよ。", "Kappa talks with Tanuki every night."]
   ],
   "questions": [
-    ["Who are you writing postcards to?", "Your friend back home", "Kitsune", "Kappa"],
+    ["Who are you writing postcards to?", "Your friend back home", "Your family back home", "Your teacher in town"],
     ["How often do you call your friend?", "Sometimes", "Every night", "Never"],
     ["Who does Kappa always call?", "Tanuki", "Kitsune", "His friend"]
   ],

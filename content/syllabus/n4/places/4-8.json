@@ -70,7 +70,7 @@
   "questions": [
     ["What do you say you must close?", "The curtains", "The door", "The box"],
     ["Where is it dangerous?", "Near the glass", "By the wall", "Upstairs"],
-    ["Why must the light keep going?", "It's the rule", "Kappa likes it", "It's broken"]
+    ["Why must the light keep going?", "It's the rule", "The village asked for it", "It's too dark to sleep"]
   ],
   "homework": [
     ["窓を[閉めないければ]なりません。", "閉めなければ", "閉めなくれば", "We have to close the windows.", "Drop the い of 閉めない and add ければ: 閉めなければなりません."],

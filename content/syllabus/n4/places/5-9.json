@@ -72,9 +72,9 @@
     ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
   ],
   "questions": [
-    ["Who made the harbor?", "People long ago", "Kappa", "Ningyo"],
-    ["What color does Kappa choose?", "The color of mandarin oranges", "Blue", "White"],
-    ["Why is the color good?", "It can be seen from the sea", "It's cheap", "Ningyo likes blue"]
+    ["Who made the harbor?", "People long ago", "The mermaids", "The boatmen"],
+    ["What color does Kappa choose?", "Orange", "Blue", "White"],
+    ["Why is the color good?", "It can be seen from the sea", "It's the same as the old boats", "It's the color Ningyo likes best"]
   ],
   "homework": [
     ["古い船を[明るいに]します。", "明るく", "明るいく", "We'll make the old boat bright.", "For い-adjectives, drop い and add く: 明るくします."],

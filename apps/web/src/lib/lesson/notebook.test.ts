@@ -95,4 +95,17 @@ describe("an item that keeps coming back", () => {
   it("meets another sentence each time when no page has it", () => {
     expect(new Set([0, 1, 2].map((n) => says({ sentences }, n)[0])).size).toBe(3);
   });
+  // review of #997: 承知する got a second sentence while 割合 had none.
+  it("gives the room to what no page has first, and a second meeting only what is left", () => {
+    const many = Array.from({ length: 12 }, (_, i) => word(`W${i}`, `語${i}`));
+    const one = many.map((w) => ({ ja: `${w.label}です。`, en: w.label, tiles: [w.label], accepted: [], words: [w.code], grammar: [] }));
+    const again = ["火曜日です。", "火曜日は雨です。"].map(sentence);
+    const all = { translate: [page("日曜日")], words: [...words, ...many], sentences: [...again, ...one] } as unknown as Partial<BuiltPlace>;
+    const run = (n: number) =>
+      made(all, [...met, ...many.map((w) => w.code)], { times: new Map([["TUE", 1]]), weight: new Map([["TUE", 9], ...many.slice(0, n).map((w) => [w.code, 1] as [string, number])]) });
+    const full = run(12).flatMap((p) => p.tested);
+    expect(full.filter((c) => c === "TUE")).toHaveLength(1);
+    expect(full.filter((c) => c.startsWith("W"))).toHaveLength(9);
+    expect(run(3).flatMap((p) => p.tested).filter((c) => c === "TUE")).toHaveLength(2);
+  });
 });

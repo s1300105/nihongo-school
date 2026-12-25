@@ -242,7 +242,7 @@ describe("buildPlaceLesson", () => {
   });
 
   it("asks how you answer a line in the scene, with your lines from other scenes as the wrong ones", () => {
-    const replies = [1, 2, 3].flatMap((seed) => late(3, 5, seed)).filter((e) => e.kind === "choice" && e.label.endsWith("How do you answer?"));
+    const replies = [1, 2, 3].flatMap((seed) => late(3, 5, seed)).filter((e) => e.kind === "choice" && e.label.endsWith("What did you answer?"));
     expect(replies.length).toBeGreaterThan(0);
     const scene = new Set(market[4].content.dialogue.map((l) => l.ja));
     for (const r of replies) if (r.kind === "choice") expect(r.options.filter((o) => scene.has(o))).toEqual([r.options[r.answer]]);
@@ -254,7 +254,7 @@ describe("buildPlaceLesson", () => {
     const farLines = lines(far);
     const replies = [1, 2, 3].flatMap((seed) =>
       buildPlaceLesson({ place, earlier: [near], far, before, seen: new Map(), lesson: 3, firstTime: false, seed }).exercises,
-    ).filter((e) => e.kind === "choice" && e.label.endsWith("How do you answer?"));
+    ).filter((e) => e.kind === "choice" && e.label.endsWith("What did you answer?"));
     expect(replies.length).toBeGreaterThan(0);
     for (const r of replies)
       if (r.kind === "choice")
@@ -417,7 +417,7 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
     for (const seed of [1, 2, 3, 4])
       for (const x of lessonAt("6-3", 3, 6, seed)) {
         if (x.kind === "say") expect(x.items.some((i) => i.text.includes("私のお兄さん"))).toBe(false);
-        if (x.kind === "choice" && x.optionsJa && x.label.endsWith("How do you answer?")) expect(x.options[x.answer]).not.toContain("私のお兄さん");
+        if (x.kind === "choice" && x.optionsJa && x.label.endsWith("What did you answer?")) expect(x.options[x.answer]).not.toContain("私のお兄さん");
       }
   });
 
@@ -665,7 +665,7 @@ describe("where the review meets the rest of the lesson (review of #970)", () =>
           // (the words tested are in the sentence asked about: they were moved together)
           const shown = x.kind === "choice" ? x.prompt : x.kind === "fill" ? x.say : x.kind === "build" ? x.answer : undefined;
           const s = [...earlier, place].flatMap((p) => p.content.sentences).find((o) => o.ja === shown);
-          if (s && !(x.kind === "choice" && x.label.endsWith("How do you answer?"))) {
+          if (s && !(x.kind === "choice" && x.label.endsWith("What did you answer?"))) {
             pairs++;
             expect(tested[j].filter((c) => c.startsWith("V") && !s.words.includes(c))).toEqual([]);
           }

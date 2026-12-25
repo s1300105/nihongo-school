@@ -52,6 +52,8 @@ const sameSense = (right: string, x: string, before: string, after: string) => {
   return (
     (are("で", "と", "が", "は") && pair.includes("で") && TOGETHER.test(before)) ||
     (are("は", "に") && TIME.test(before)) ||
+    // 入学することに・こととなりました
+    (are("に", "と") && /こと$/.test(before) && /^な[らりるれろっ]/.test(after)) ||
     (topic && are("は", "の")) ||
     (topic && are("は", "に", "で") && /が[^、。]*(?:あ[りるっ]|い(?:ま|る|た|て|な)|多|少な)/.test(after)) ||
     // 友達が・友達の作った料理, 背が・背の高い人: before a noun

@@ -241,9 +241,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
   covered.clear();
   for (const p of pages) for (const x of p.covers) covered.add(x);
   for (let room = NOTEBOOK.pages + NOTEBOOK.extra - pages.length; room > 0; room--) {
-    // (first those whose turn is a sentence, also when a page has them all the same)
+    // (what no page has comes first; then, with room left, those whose turn is a sentence though a page has them)
     const waits = (x: string) => waiting.has(x) && !seen.has(turns.get(x)!.sentence!.ja);
-    const open = [...weight.keys()].filter((x) => waits(x) || !covered.has(x)).sort((a, b) => Number(waits(b)) - Number(waits(a)) || weight.get(b)! - weight.get(a)!);
+    const open = [...weight.keys()].filter((x) => waits(x) || !covered.has(x)).sort((a, b) => Number(covered.has(a)) - Number(covered.has(b)) || weight.get(b)! - weight.get(a)!);
     const s = open
       .map((x) => {
         const mine = sentences.filter((s) => !seen.has(s.ja) && sentenceCover(s).has(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, SENTENCES);

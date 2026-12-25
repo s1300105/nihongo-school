@@ -212,12 +212,14 @@ describe("particles that both fit, in a lesson", () => {
     ["に", "で", "ここ", "並んでください。"],
     ["が", "を", "何", "食べたいですか。"],
     ["が", "で", "みんな", "踊りはじめました。"],
+    ["に", "と", "町の学校に入学すること", "なりました。"],
   ])("leaves out %s and %s: %s＿%s", (right, x, before, after) => {
     expect(bothRight(right, x, before, after)).toBe(true);
     expect(bothRight(x, right, before, after)).toBe(true);
   });
   it("still asks what the lesson teaches", () => {
     expect(bothRight("で", "に", "公園", "遊びます。")).toBe(false);
+    expect(bothRight("に", "と", "読めるよう", "なりました。")).toBe(false);
     expect(bothRight("に", "で", "公園", "行きます。")).toBe(false);
     expect(bothRight("に", "を", "公園", "行きます。")).toBe(false);
     expect(bothRight("は", "に", "私", "学生です。")).toBe(false);

@@ -753,7 +753,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const replies = here.dialogue.flatMap((l, j) => (j > 0 && answers(here.dialogue, j) ? [{ to: here.dialogue[j - 1], me: l }] : []));
     // The scenes of a town follow one story, and a reply from one can fit a line of another (「外の物を中に運んで
     // おきましょう。」 to 「台風が来たよ。」): lines of places further back come first, then the recent ones, never one that fits
-    // almost anything (ありがとうございます。) or shares a word with the line answered. Only where too few are left
+    // almost anything (ありがとうございます。) or shares a word with the line answered. (And the question is what was
+    // said in the scene just read, as a line of another story can still be a good answer: 「じゃ、この家に残りますか。」.) Only where too few are left
     // (the first scenes) does any line do.
     const yoursFor = (to: { ja: string; words: string[] }) => {
       const linesOf = (ps: PlaceData[]) =>
@@ -776,7 +777,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       if (o.options.length < 3) continue;
       add({
         kind: "choice",
-        label: `${SPEAKER[to.who] ?? to.who} says this. How do you answer?`,
+        label: `${SPEAKER[to.who] ?? to.who} said this in the scene. What did you answer?`,
         prompt: to.ja,
         promptJa: true,
         say: to.ja,

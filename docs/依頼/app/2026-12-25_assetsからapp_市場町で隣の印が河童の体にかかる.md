@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-assets |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-25 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-25 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [54枚の点検と手順 #922](https://github.com/s1300105/nihongo-school/pull/922)、[頭の印の調整 #838](https://github.com/s1300105/nihongo-school/pull/838) |

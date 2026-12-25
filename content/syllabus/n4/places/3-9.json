@@ -24,7 +24,7 @@
   "sentences": [
     ["友達と約束しました。", "I made a promise with a friend."],
     ["約束を忘れました。", "I forgot the promise."],
-    ["三時に社長と約束があります。", "I have an appointment with the company president at 3:00.", ["社長と三時に約束があります。"]],
+    ["三時に社長と約束があります。", "I have an appointment with the company president at 3:00.", ["社長と三時に約束があります。", "社長と約束が三時にあります。"]],
     ["約束の時間に遅れました。", "I was late for our appointment."],
     ["さ来週、町に行きます。", "I'll go to town the week after next.", ["町にさ来週行きます。"]],
     ["さ来週はテストです。", "The week after next there's a test."],
@@ -37,7 +37,7 @@
     ["今夜、電話します。", "I'll call tonight."],
     ["これから出かけます。", "I'm going out now."],
     ["これから何をしますか。", "What are you going to do now?"],
-    ["これから晩ご飯を作りましょう。", "Let's make dinner now."],
+    ["これから晩ご飯を作りましょう。", "Let's make dinner now.", ["晩ご飯をこれから作りましょう。"]],
     ["明日は自由です。", "I'm free tomorrow."],
     ["自由な時間がほしいです。", "I want some free time."],
     ["子どもたちは庭で自由に遊びます。", "The children play freely in the garden.", ["子どもたちは自由に庭で遊びます。"]],
@@ -91,7 +91,7 @@
   "homework": [
     ["家族はさ来週[来ます予定]です。", "来る予定", "来た予定", "The family is due to come the week after next.", "Before 予定, use the plain form: 来る予定です."],
     ["家族がここに住む[ことにしました]。", "ことになりました", "ことになるました", "It's been decided the family will live here.", "The family's plan was decided, not by Warashi: ことになりました."],
-    ["一時間[以内で]帰ります。", "以内に", "以内を", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
+    ["一時間[以内を]帰ります。", "以内に", "以内が", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
     ["友達[を]約束しました。", "と", "が", "I made a promise with a friend.", "The person you make a promise with takes と."]
   ],
   "translate": [

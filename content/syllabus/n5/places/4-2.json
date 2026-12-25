@@ -22,9 +22,9 @@
   },
   "sentences": [
     ["仕事は何時からですか。", "What time does work start?"],
-    ["仕事は五時に終わります。", "Work ends at 5:00."],
+    ["仕事は五時に終わります。", "Work ends at 5:00.", ["五時に仕事は終わります。"]],
     ["今日も仕事ですか。", "Do you have work today too?"],
-    ["私も午前、ここで働きます。", "I'll work here in the morning too."],
+    ["私も午前、ここで働きます。", "I'll work here in the morning too.", ["午前、私もここで働きます。"]],
     ["日曜日は働きません。", "I don't work on Sundays."],
     ["かっぱさんは働きませんでした。", "Kappa didn't work."],
     ["会社は町にあります。", "The company is in the town."],

@@ -19,7 +19,7 @@
     }
   },
   "sentences": [
-    ["今日の夜、祭りがあります。", "There's a festival tonight."],
+    ["今日の夜、祭りがあります。", "There's a festival tonight.", ["祭りが今日の夜、あります。"]],
     ["祭りは何時からですか。", "What time does the festival begin?"],
     ["祭りは午後六時から十時までです。", "The festival runs from 6:00 p.m. to 10:00 p.m."],
     ["祭りは毎年あります。", "There's a festival every year.", ["毎年、祭りはあります。"]],
@@ -54,7 +54,7 @@
     ["夏休みに日本に来ました。", "I came to Japan in the summer holidays.", ["夏休みに日本へ来ました。", "日本に夏休みに来ました。", "日本へ夏休みに来ました。"]],
     ["学校は夏休みです。", "School is on its summer holidays."],
     ["夏休みに祭りに行きます。", "I go to festivals in the summer holidays.", ["夏休みに祭りへ行きます。", "祭りに夏休みに行きます。", "祭りへ夏休みに行きます。"]],
-    ["友達は秋に日本に来ます。", "My friend is coming to Japan in autumn.", ["友達は秋に日本へ来ます。", "友達は日本に秋に来ます。", "友達は日本へ秋に来ます。"]],
+    ["友達は秋に日本に来ます。", "My friend is coming to Japan in autumn.", ["友達は秋に日本へ来ます。", "友達は日本に秋に来ます。", "友達は日本へ秋に来ます。", "秋に友達は日本に来ます。"]],
     ["冬に国に帰ります。", "I'll go back to my country in winter.", ["冬に国へ帰ります。", "国に冬に帰ります。", "国へ冬に帰ります。"]],
     ["先週は暑かったです。", "It was hot last week."],
     ["春の祭りは雨でした。", "The spring festival was rainy."],

@@ -55,7 +55,7 @@
     ["今夜は眠れるかな。", "I wonder if I can sleep tonight."],
     ["坂の上から、古い町が見えるかな。", "I wonder if we can see the old town from the top of the slope.", ["古い町が坂の上から見えるかな。"]],
     ["明日は晴れるかな。", "I wonder if it'll be sunny tomorrow."],
-    ["この坂は、いつ終わるのかしら。", "I wonder when this slope will end."],
+    ["この坂は、いつ終わるのかしら。", "I wonder when this slope will end.", ["いつ、この坂は終わるのかしら。"]],
     ["新聞で世界の政治を知ります。", "I learn about world politics from the newspaper.", ["世界の政治を新聞で知ります。"]],
     ["毎日学校に通うのは、なかなか大変です。", "Going to school every day is quite hard.", ["学校に毎日通うのはなかなか大変です。"]],
     ["郊外の家は、やはり静かです。", "Houses in the suburbs are quiet, as expected."],
@@ -74,7 +74,7 @@
     ["山の道はなかなか長いので、休む必要があります。", "The mountain road is quite long, so we need to rest."],
     ["アジアに行ったらどうですか。", "Why don't you go to Asia?"],
     ["世界の産業の本を読みます。", "I read books about the world's industries."],
-    ["この町は、車の生産と輸出が盛んです。", "This town is big on producing and exporting cars.", ["この町は、車の輸出と生産が盛んです。"]],
+    ["この町は、車の生産と輸出が盛んです。", "Car production and exports are thriving in this town.", ["この町は、車の輸出と生産が盛んです。"]],
     ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."],
     ["アジアの国に行くことがあります。", "I sometimes go to countries in Asia."]
   ],
@@ -93,7 +93,7 @@
   ],
   "homework": [
     ["明日、[晴れますといい]ですね。", "晴れるといい", "晴れるのといい", "I hope it's sunny tomorrow.", "Use the plain form before といい: 晴れるといいですね."],
-    ["獏さんがよく眠れる[のといい]ですね。", "といい", "がいい", "I hope Baku can sleep well.", "The pattern is plain form + といいですね."],
+    ["獏さんがよく眠れる[のといい]ですね。", "といい", "だといい", "I hope Baku can sleep well.", "The pattern is plain form + といいですね."],
     ["また[会いといい]ですね。", "会えるといい", "会ってといい", "I hope we can meet again.", "Use the plain form before といい: 会えるといい."],
     ["これは、世界[に]最も高い山です。", "で", "を", "This is the highest mountain in the world.", "The group you compare in takes で: 世界で最も."]
   ],

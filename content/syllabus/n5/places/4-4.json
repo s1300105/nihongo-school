@@ -42,7 +42,7 @@
     ["日本の音楽は好きですか。", "Do you like Japanese music?"],
     ["音楽の時間は三時からです。", "Music class starts at 3:00."],
     ["かっぱさんは音楽を聞きません。", "Kappa doesn't listen to music."],
-    ["一緒に散歩に行きませんか。", "Would you like to go for a walk together?"],
+    ["一緒に散歩に行きませんか。", "Would you like to go for a walk together?", ["散歩に一緒に行きませんか。"]],
     ["公園に行きませんか。", "Would you like to go to the park?"],
     ["日曜日、映画に行きませんか。", "Would you like to go to a movie on Sunday?", ["映画に日曜日行きませんか。"]],
     ["一緒に音楽を聞きませんか。", "Would you like to listen to music together?", ["音楽を一緒に聞きませんか。"]],
@@ -56,7 +56,7 @@
     ["散歩に行きましょう。", "Let's go for a walk."],
     ["はい、行きましょう。", "Yes, let's go."],
     ["ええ、一緒に音楽を聞きましょう。", "Sure, let's listen to music together.", ["ええ、音楽を一緒に聞きましょう。"]],
-    ["かっぱさんと一緒に音楽を聞きます。", "I listen to music together with Kappa.", ["音楽をかっぱさんと一緒に聞きます。", "一緒にかっぱさんと音楽を聞きます。"]],
+    ["かっぱさんと一緒に音楽を聞きます。", "I listen to music together with Kappa.", ["音楽をかっぱさんと一緒に聞きます。", "一緒にかっぱさんと音楽を聞きます。", "かっぱさんと音楽を一緒に聞きます。"]],
     ["明日、一緒に遊びましょう。", "Let's hang out together tomorrow."],
     ["映画館は高いですか。", "Is the cinema expensive?"],
     ["その映画は何時に終わりますか。", "What time does that movie end?"],
@@ -67,7 +67,7 @@
     ["ラジオのニュースは七時からです。", "The news on the radio starts at 7:00."],
     ["一緒に図書館に行きませんか。", "Won't you go to the library with me?", ["図書館に一緒に行きませんか。"]],
     ["今朝のニュースを聞きましたか。", "Did you hear this morning's news?"],
-    ["晩は友達と一緒に音楽を聞きます。", "In the evening I listen to music with a friend.", ["晩は音楽を友達と一緒に聞きます。", "晩は一緒に友達と音楽を聞きます。"]],
+    ["晩は友達と一緒に音楽を聞きます。", "In the evening I listen to music with a friend.", ["晩は音楽を友達と一緒に聞きます。", "晩は一緒に友達と音楽を聞きます。", "晩は友達と音楽を一緒に聞きます。"]],
     ["おかえりなさい。公園で遊びましたか。", "Welcome home. Did you play in the park?"]
   ],
   "dialogue": [

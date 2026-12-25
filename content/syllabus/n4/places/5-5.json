@@ -55,7 +55,7 @@
     ["紙に線をかきました。", "I drew a line on the paper.", ["線を紙にかきました。"]],
     ["箱の表に住所があります。", "The address is on the front of the box.", ["住所が箱の表にあります。"]],
     ["紙の裏に地図をかきました。", "I drew a map on the back of the paper.", ["地図を紙の裏にかきました。"]],
-    ["町に二階建ての家がたくさんあります。", "There are lots of two-story houses in town.", ["二階建ての家が町にたくさんあります。"]],
+    ["町に二階建ての家がたくさんあります。", "There are lots of two-story houses in town.", ["二階建ての家が町にたくさんあります。", "町にたくさん、二階建ての家があります。", "二階建ての家がたくさん、町にあります。"]],
     ["学校は白い二階建てです。", "The school is a white two-story building."],
     ["二階建ての店の裏に公園があります。", "There's a park behind the two-story shop.", ["公園が二階建ての店の裏にあります。"]],
     ["ビルの屋上に行きました。", "I went up to the rooftop of the building."],

@@ -42,7 +42,7 @@
     ["丁寧に説明したのに、客は怒りました。", "Even though I explained carefully, the guest got angry."],
     ["公務員の客は、丁寧な人でした。", "The guest who works for the government was a polite person."],
     ["不便でも、静かな町が好きです。", "Even if it's inconvenient, I like a quiet town."],
-    ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone.", ["複雑なのに、猫又さんは予約を全部一人で見ました。", "複雑なのに、猫又さんは予約を一人で全部見ました。"]],
+    ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone.", ["複雑なのに、猫又さんは予約を全部一人で見ました。", "複雑なのに、猫又さんは予約を一人で全部見ました。", "複雑なのに、猫又さんは一人で全部予約を見ました。", "複雑なのに、猫又さんは全部一人で予約を見ました。"]],
     ["遅れたのは、仕方がありません。", "Being late can't be helped."],
     ["丁寧に話すのは、難しいです。", "Speaking politely is difficult."],
     ["急いで来たのに、部屋がありませんでした。", "Even though I hurried here, there was no room."],
@@ -103,7 +103,7 @@
     "about": "Nekomata phones while you're outside, once the guest has settled into your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["nekomata", "もしもし、猫又だよ。公務員の客が「ありがとう」と言っていたよ。", "Hello, it's Nekomata. The guest who works for the government said thank you."],
+      ["nekomata", "もしもし、猫又だよ。公務員の客が「ありがとう」と言っていたよ。", "Hello, it's Nekomata. The guest who works for the government said, “Thank you.”"],
       ["you", "よかったです。", "Say that's good.", ["それはよかったです。", "よかったですね。"], ["よくなかったです。", "残念です。"]],
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。", "仕方がないです。大丈夫です。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],

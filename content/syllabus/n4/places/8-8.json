@@ -24,7 +24,7 @@
     ["雨が降ると思いましたが、やっぱり降りました。", "I thought it would rain, and sure enough, it did."],
     ["なるほど、よくわかりました。", "I see, that makes sense now."],
     ["なるほど、お仕事は貿易ですか。", "I see, so you work in trade?"],
-    ["なるほど、獏さんは夢が好きなんですね。", "I see, so Baku likes dreams."],
+    ["なるほど、獏さんは夢が好きなんですね。", "I see, so Baku likes dreams.", ["なるほど、獏さんは夢が好きなんです。"]],
     ["うちの村は、川のそばにあります。", "My village is by the river."],
     ["うちに帰りたくなりました。", "I've started to want to go home."],
     ["旅行が終わったら、うちでゆっくり休みます。", "When the trip is over, I'll relax at home.", ["旅行が終わったら、ゆっくりうちで休みます。"]],
@@ -32,7 +32,7 @@
     ["例えば、アマビエさんの灯台では、台風の夜に泊まりました。", "For example, at Amabie's lighthouse, we stayed the night of the typhoon."],
     ["やっぱり、みんなに会えてよかったです。", "I'm really glad we got to meet everyone.", ["みんなにやっぱり会えてよかったです。"]],
     ["日曜日に、部長のうちに行きました。", "I went to the department head's house on Sunday.", ["部長のうちに日曜日に行きました。"]],
-    ["なるほど、旅行の話は、いい夢になるんですね。", "I see, so travel stories make good dreams."],
+    ["なるほど、旅行の話は、いい夢になるんですね。", "I see, so travel stories make good dreams.", ["なるほど、旅行の話は、いい夢になるんです。"]],
     ["アジアの中で、特に日本が好きです。", "In Asia, I especially like Japan.", ["アジアの中で、日本が特に好きです。", "特に日本がアジアの中で好きです。", "日本がアジアの中で特に好きです。"]],
     ["例えば、ワラシさんの家では、古いおもちゃを見ました。", "For example, at Warashi's house, we saw old toys."],
     ["やっぱり、うちがいちばんです。", "Home really is the best.", ["うちがやっぱりいちばんです。"]],
@@ -72,7 +72,7 @@
     ["What will you do after the trip?", "Go home and read the diary again", "Send some oranges to Kappa", "Write a letter to Oni"]
   ],
   "homework": [
-    ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に; 特別に means “in a special way”."],
+    ["[特]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” always has に: 特に."],
     ["[例え]、カサさんの茶屋や、鬼さんのお祭りです。", "例えば", "例えて", "For example, Kasa's teahouse and Oni's festival.", "“For example” is 例えば."],
     ["[なるほどに]、よくわかりました。", "なるほど", "なるほどで", "I see, that makes sense now.", "なるほど is used alone, with no particle."],
     ["[うちに]村は、川のそばにあります。", "うちの", "うちが", "My village is by the river.", "Before a noun, “my / our” is うちの."]

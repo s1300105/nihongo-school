@@ -10,9 +10,7 @@ nihongo-content（Claude Code。教材）に頼みたいことを、このフォ
 
 ## 出ている依頼
 
-| 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
-|---|---|---|---|---|
-| 2026-12-25 | app | [札を並べる問題の、足りない別解の候補を読んで足してほしい](2026-12-25_appからcontent_札を並べる問題の別解の候補.md) | 受けた | 2026-12-25 |
+（今はない）
 
 ## 済み・取り下げ
 
@@ -22,6 +20,7 @@ nihongo-content（Claude Code。教材）に頼みたいことを、このフォ
 | 2026-12-25 | review | [宿場町の財布の持ち主の呼び名と、猫又の口調の決まりをそろえてほしい](2026-12-25_reviewからcontent_宿場町の客と猫又の口調.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
 | 2026-12-25 | review | [河童の作文を題と本文から直せるようにし、訂正の理由を見直してほしい](2026-12-25_reviewからcontent_作文の手掛かりと訂正の理由.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
 | 2026-12-25 | review | [人魚の町の結末と、歌の誘いへの返事を見直してほしい](2026-12-25_reviewからcontent_人魚の町の結末と歌の誘いへの返事.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
+| 2026-12-25 | app | [札を並べる問題の、足りない別解の候補を読んで足してほしい](2026-12-25_appからcontent_札を並べる問題の別解の候補.md) | 済み | 2026-12-25 | 2026-12-25 | [#980](https://github.com/s1300105/nihongo-school/pull/980) |
 | 2026-12-24 | review | [例文・電話・道での出会い・作文の英訳を見直してほしい](2026-12-24_reviewからcontent_例文と電話と作文の英語を見直す.md) | 済み | 2026-12-24 | 2026-12-24 | [#860](https://github.com/s1300105/nihongo-school/pull/860) |
 | 2026-12-24 | review | [N4町5〜8の河童の設定と、例文や会話の英訳を見直してほしい](2026-12-24_reviewからcontent_N4町5から8の例文と英訳.md) | 済み | 2026-12-24 | 2026-12-24 | [#726](https://github.com/s1300105/nihongo-school/pull/726) |
 | 2026-12-24 | app | [英訳を日本語にできるだけ近づけ、不自然になるときだけ自然な英語にしてほしい](2026-12-24_appからcontent_英訳を日本語にできるだけ近づける.md) | 済み | 2026-12-24 | 2026-12-24 | [#776](https://github.com/s1300105/nihongo-school/pull/776)、[#779](https://github.com/s1300105/nihongo-school/pull/779)、[#782](https://github.com/s1300105/nihongo-school/pull/782)、[#817](https://github.com/s1300105/nihongo-school/pull/817)、[#827](https://github.com/s1300105/nihongo-school/pull/827) |

@@ -51,14 +51,14 @@
     ["最初に受付に行きました。", "First we went to the front desk.", ["受付に最初に行きました。"]],
     ["最初は難しかったです。", "It was hard at first."],
     ["最初の荷物は軽かったです。", "The first package was light."],
-    ["船は十一時に出発します。", "The ship leaves at 11:00."],
+    ["船は十一時に出発します。", "The ship leaves at 11:00.", ["十一時に船は出発します。"]],
     ["出発の時間は何時ですか。", "What's the departure time?"],
     ["朝七時に出発しました。", "We set off at 7:00 in the morning."],
     ["それでは、出発しましょう。", "Well then, let's set off."],
     ["私の国の空港は大きいです。", "The airport in my country is big."],
     ["空港から電車で町に行きます。", "From the airport, you go into town by train.", ["空港から町に電車で行きます。", "電車で空港から町に行きます。", "町に空港から電車で行きます。"]],
     ["空港で友達に会いました。", "I met my friend at the airport.", ["友達に空港で会いました。"]],
-    ["飛行場に飛行機がたくさんあります。", "There are a lot of planes at the airfield.", ["飛行機が飛行場にたくさんあります。"]],
+    ["飛行場に飛行機がたくさんあります。", "There are a lot of planes at the airfield.", ["飛行機が飛行場にたくさんあります。", "飛行場にたくさん、飛行機があります。", "飛行機がたくさん、飛行場にあります。"]],
     ["飛行場は町から遠いです。", "The airfield is far from town."],
     ["いったんさんは空を飛びますが、飛行場には行きません。", "Ittan flies, but never goes to an airfield."],
     ["十二時までに届けます。", "I'll deliver it by 12:00."],
@@ -90,7 +90,7 @@
     ["十二時[まで]届けます。", "までに", "から", "I'll deliver it by 12:00.", "For a time limit (by), use までに; まで is “until” and goes with things that last, like waiting."],
     ["船の出発[を]間に合いました。", "に", "が", "We were in time for the ship's departure.", "What you are in time for takes に: 出発に間に合う."],
     ["会議[を]遅れました。", "に", "で", "I was late for the meeting.", "What you are late for takes に: 会議に遅れる."],
-    ["最後[を]お茶を飲みました。", "に", "で", "At the end we drank green tea.", "最後に means “at the end, last”, with に."]
+    ["最後[を]お茶を飲みました。", "に", "が", "At the end we drank green tea.", "最後に means “at the end, last”, with に."]
   ],
   "translate": [
     ["The ship leaves at 11:00.", "船は十一時に[着きます]。", "出発します", "出発ます", "The teacher wrote “leaves”, so it is 出発します; 着きます means arrives."],

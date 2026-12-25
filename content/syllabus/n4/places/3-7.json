@@ -60,7 +60,7 @@
     ["親が仕事をしている間に、子どもは庭で遊びました。", "While the parents were working, the children played in the garden.", ["子どもは親が仕事をしている間に庭で遊びました。"]],
     ["この木は三百年生きています。", "This tree has lived for 300 years."],
     ["祖父は去年亡くなりました。", "My grandfather passed away last year.", ["去年、祖父は亡くなりました。"]],
-    ["祖母と一緒に写真を写しました。", "I took a photo with my grandmother.", ["写真を祖母と一緒に写しました。", "一緒に祖母と写真を写しました。"]],
+    ["祖母と一緒に写真を写しました。", "I took a photo with my grandmother.", ["写真を祖母と一緒に写しました。", "一緒に祖母と写真を写しました。", "祖母と写真を一緒に写しました。"]],
     ["夫と一緒に旅行します。", "I'm going on a trip with my husband.", ["一緒に夫と旅行します。"]],
     ["妻は料理が好きです。", "My wife likes cooking."],
     ["息子と海で泳ぎました。", "I swam in the sea with my son.", ["海で息子と泳ぎました。"]],

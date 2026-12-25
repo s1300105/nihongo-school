@@ -34,7 +34,7 @@
     ["たぬきさんがりんごをくれた。", "Tanuki gave me an apple."],
     ["友達が私にペンをくれました。", "My friend gave me a pen.", ["友達がペンをくれました。", "友達がペンを私にくれました。", "私に友達がペンをくれました。"]],
     ["私は友達にペンをもらいました。", "I got a pen from my friend.", ["友達にペンをもらいました。", "私はペンを友達にもらいました。", "ペンを友達にもらいました。"]],
-    ["港に品物がたくさん来ます。", "Lots of goods come into the harbor.", ["品物が港にたくさん来ます。"]],
+    ["港に品物がたくさん来ます。", "Lots of goods come into the harbor.", ["品物が港にたくさん来ます。", "港にたくさん、品物が来ます。", "品物がたくさん、港に来ます。"]],
     ["デパートの品物は高いです。", "The goods at the department store are expensive."],
     ["店の品物を見ました。", "I looked at the goods in the shop."],
     ["品物を船で送ります。", "We send the goods by ship.", ["船で品物を送ります。"]],
@@ -53,7 +53,7 @@
     ["兄に本をもらいました。", "I got a book from my older brother.", ["本を兄にもらいました。"]],
     ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages.", ["久しぶりに手紙を友達からもらいました。", "友達から久しぶりに手紙をもらいました。", "友達から手紙を久しぶりにもらいました。", "手紙を久しぶりに友達からもらいました。", "手紙を友達から久しぶりにもらいました。"]],
     ["友達にハンカチをあげるつもりです。", "I plan to give my friend a handkerchief.", ["ハンカチを友達にあげるつもりです。"]],
-    ["まだ何も届けていません。", "I haven't delivered anything yet."],
+    ["まだ何も届けていません。", "I haven't delivered anything yet.", ["何もまだ届けていません。"]],
     ["誰かにこれをもらいましたか。", "Did you get this from someone?", ["これを誰かにもらいましたか。"]],
     ["今日届けなくちゃいけません。", "I have to deliver it today."]
   ],

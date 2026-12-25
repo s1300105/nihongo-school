@@ -27,7 +27,7 @@
     ["先生は生徒をほめました。", "The teacher praised the student."],
     ["かっぱさんは猫又さんにほめられました。", "Kappa was praised by Nekomata."],
     ["子どもをたくさんほめましょう。", "Let's praise children a lot."],
-    ["お母さんは七時に子どもを起こします。", "The mother wakes the child at 7:00.", ["お母さんは子どもを七時に起こします。"]],
+    ["お母さんは七時に子どもを起こします。", "The mother wakes the child at 7:00.", ["お母さんは子どもを七時に起こします。", "七時にお母さんは子どもを起こします。"]],
     ["朝、猫又さんに起こされました。", "In the morning, I was woken up by Nekomata.", ["猫又さんに朝起こされました。"]],
     ["明日は六時に起こしてください。", "Please wake me at 6:00 tomorrow."],
     ["あの客はお金持ちです。", "That guest over there is rich."],

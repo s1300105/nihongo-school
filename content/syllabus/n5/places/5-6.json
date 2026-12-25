@@ -19,7 +19,7 @@
   },
   "sentences": [
     ["提灯さんは歌が上手です。", "Chochin is good at singing."],
-    ["歌が上手ですね。", "You're good at singing!"],
+    ["歌が上手ですね。", "You're good at singing!", ["歌が上手です。"]],
     ["たぬきさんは料理が上手です。", "Tanuki is a good cook."],
     ["友達は日本語が上手です。", "My friend is good at Japanese."],
     ["かっぱさんはスポーツが上手です。", "Kappa is good at sports."],

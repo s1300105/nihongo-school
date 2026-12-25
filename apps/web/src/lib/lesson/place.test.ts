@@ -177,6 +177,36 @@ describe("buildPlaceLesson", () => {
     expect(heard).toBeGreaterThan(10);
   });
 
+  it("does not go on with one form of question over and over in the last lesson (review-70)", () => {
+    market.forEach((place, i) => {
+      const earlier = market.slice(0, i);
+      const seen = new Map([...earlier, place].flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => [x.code, 2] as [string, number])));
+      const codes = new Set([...before, ...earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      const { exercises } = buildPlaceLesson(input(3, { place, earlier, before: codes, seen }));
+      let run = 0;
+      exercises.forEach((x, j) => {
+        const last = exercises[j - 1];
+        run = x.kind === "choice" && last?.kind === "choice" && last.label === x.label ? run + 1 : 1;
+        expect(run).toBeLessThanOrEqual(3);
+      });
+    });
+  });
+
+  it("asks every new word three times or more in the place's three lessons (review-70)", () => {
+    market.forEach((place, i) => {
+      const earlier = market.slice(0, i);
+      const codes = new Set([...before, ...earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      const seen = new Map([...codes].map((c) => [c, 8] as [string, number]));
+      const asked = new Map<string, number>();
+      for (const lesson of [1, 2, 3] as const) {
+        const { items, tested } = buildPlaceLesson(input(lesson, { place, earlier, before: codes, seen }));
+        for (const c of tested.flat()) asked.set(c, (asked.get(c) ?? 0) + 1);
+        for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
+      }
+      expect(place.content.words.filter((w) => (asked.get(w.code) ?? 0) < 3).map((w) => w.code)).toEqual([]);
+    });
+  });
+
   it("never asks the meaning of a new word's card right after the card (review-50)", () => {
     // (with no other sentence to read yet: the word before is asked in between, or the word alone)
     let cards = 0;

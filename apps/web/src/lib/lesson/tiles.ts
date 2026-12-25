@@ -58,4 +58,14 @@ export function toTileReadings(tokens: TileToken[]): string[] {
 }
 
 /** For comparing answers: no spaces or punctuation. */
-export const plain = (s: string) => s.replace(/[\s　。、，,．.！!？?「」『』…・]/g, "");
+export const plain = (s: string) => {
+  let p = plains.get(s);
+  if (p === undefined) {
+    p = s.replace(/[\s　。、，,．.！!？?「」『』…・]/g, "");
+    if (plains.size >= 10000) plains.clear();
+    plains.set(s, p);
+  }
+  return p;
+};
+/** (the same sentences are compared over and over while a lesson is made) */
+const plains = new Map<string, string>();

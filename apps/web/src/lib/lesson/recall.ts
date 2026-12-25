@@ -38,18 +38,32 @@ function saying(w: BuiltWord): string[] {
   return [...new Set(out)];
 }
 
+/** What a word means and the ways to say it, with how each sounds: worked out once for each word, since every word a
+ * lesson asks is compared with every word known. */
+function waysOf(w: BuiltWord) {
+  let ways = waysOfWord.get(w);
+  if (!ways) {
+    const said = saying(w).map((text) => ({ text, sound: bySound(text), stem: stem(bySound(text)) }));
+    waysOfWord.set(w, (ways = { senses: senses(w.meaning), said }));
+  }
+  return ways;
+}
+const waysOfWord = new WeakMap<BuiltWord, { senses: string[]; said: { text: string; sound: string; stem: string }[] }>();
+
 /** A word as it is asked. Known words with a meaning in common are right too (青 and 青い are both "blue"); the other
  * known words that sound nearly like it are named, so that one of them said is not taken for it (おばさん, おばあさん). */
 export function recallItem(w: BuiltWord, known: readonly BuiltWord[]): RecallItem {
-  const mine = senses(w.meaning);
+  const mine = waysOf(w).senses;
   const others = known.filter((k) => k.code !== w.code && !k.label.includes("〜"));
-  const same = others.filter((k) => senses(k.meaning).some((x) => mine.includes(x)));
+  const same = others.filter((k) => waysOf(k).senses.some((x) => mine.includes(x)));
   const answers = [...new Set([w, ...same].flatMap(saying))];
-  const sounds = answers.map(bySound);
+  const sounds = new Set(answers.map(bySound));
+  const stems = [...new Set([...sounds].map(stem))];
   const near = others
     .filter((k) => !same.includes(k))
-    .flatMap(saying)
-    .filter((x) => !sounds.includes(bySound(x)) && sounds.some((s) => nearly(bySound(x), s)));
+    .flatMap((k) => waysOf(k).said)
+    .filter((x) => !sounds.has(x.sound) && stems.some((s) => closeness(x.stem, s) >= CLOSE))
+    .map((x) => x.text);
   return { text: w.label, reading: w.reading || w.label, en: w.meaning, answers, near: [...new Set(near)] };
 }
 

@@ -6,10 +6,11 @@ import { requireSession } from "@/lib/auth";
 import { loadReview } from "@/lib/server/review";
 import { finishMemoryReview } from "./actions";
 
-/** The memory review: what is due again, asked the way each item's memory calls for (docs/ゲームと学び方.md). */
-export default async function MemoryReviewPage() {
-  const s = await requireSession();
-  const review = await loadReview(s, Math.floor(Date.now() / 1000));
+/** The memory review: what is due again, asked the way each item's memory calls for (docs/ゲームと学び方.md).
+ * `?rank=`: of the rank the student chose on the practice page. */
+export default async function MemoryReviewPage({ searchParams }: { searchParams: Promise<{ rank?: string | string[] }> }) {
+  const [s, { rank }] = await Promise.all([requireSession(), searchParams]);
+  const review = await loadReview(s, Math.floor(Date.now() / 1000), typeof rank === "string" ? rank : undefined);
   if (!review || !review.exercises.length) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-5 p-6 text-center">

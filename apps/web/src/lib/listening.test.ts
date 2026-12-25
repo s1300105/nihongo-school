@@ -214,6 +214,8 @@ describe("hearing recordings one after another", () => {
     expect(shown(list("古い", before))).toBe("a"); // a list fetched before it was stored
     expect(shown([item(1)])).toBe("a");
     expect(shown(list("新しい", before + 60000))).toBe("新しい");
+    expect(shown(list("古い", before))).toBe("新しい"); // an older list coming last does not bring "a" back
+    expect(shown([item(1)])).toBe("新しい");
     t.p.comment("b"); // answered here once more: on its way
     expect(shown(list("新しい", before + 60000))).toBe("b");
   });

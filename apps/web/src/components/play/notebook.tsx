@@ -2,10 +2,10 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { MascotSays, prefetchMascot } from "@/components/mascot";
+import { prefetchMascot } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { CAUGHT, FINALE, FIXED, LAST, lineOf, posesOf, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
-import { Hanamaru, KAPPA_SIZE, PenCircle } from "./homework";
+import { Hanamaru, KAPPA_SIZE, KappaSays, PenCircle } from "./homework";
 import { useRuby } from "./script";
 import { play } from "./sound";
 import { HearIt, optionClass, TAG, WOOD, type Answer } from "./views";
@@ -100,10 +100,7 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
 
   return (
     <div className="space-y-5 flat:space-y-3">
-      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={KAPPA_SIZE}>
-        <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
-        {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}
-      </MascotSays>
+      <KappaSays kappa={kappa} checked={checked} />
 
       {x.source ? (
         <div className="rounded-2xl bg-white/80 px-5 py-3 shadow-sm ring-1 ring-stone-900/[0.06]">

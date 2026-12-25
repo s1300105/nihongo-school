@@ -2,7 +2,7 @@
  * the frames long, 8 ms a frame would never come to an end). */
 const TURN = 8;
 /** The same when someone waits for the end of it (a drag made meanwhile shows only then). */
-const TURN_AWAITED = 24;
+const TURN_AWAITED = 14;
 const OF_FRAME = 0.3;
 const TURN_MOST = 80;
 

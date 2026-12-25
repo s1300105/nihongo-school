@@ -41,63 +41,64 @@ export function overHead(at: Mark, { head, feet }: { head: number; feet: number 
   return { x: best.x, y, side: best.side };
 }
 
-/** How much of the kappa, from the top, is its head (as a circle: the radius, as a share of its height). */
-const HEAD = 0.27;
-/** The room between the kappa's head and the marker of another square. */
-const FROM_HEAD = 2;
+/** The room between the kappa and the marker of another square. */
+const FROM_KAPPA = 2;
 
 /**
- * Moves the markers that would cover the kappa's head to one side of it, each no further than it takes: where the
- * squares of a set follow the road away from you, the next ones stand right behind the kappa. They keep their height,
- * and one in their way goes on ahead of them, so that no two overlap more than on the road. They all
- * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room beside the head:
- * else they would jump over the head as the kappa walks.
+ * Moves the markers that would cover the kappa (as round as it is tall, with its arms) off it, each no further than it
+ * takes: where the squares of a set follow the road away from you, the next ones stand right behind the kappa. Each
+ * keeps its height and goes to the side it is on, or to the other where the frame has no room for it, and stays on that
+ * side (`lastSides`, by marker: 0 for one that was not in the way) until it is out of the way: else it would jump over
+ * the kappa as it walks. One in their way goes on ahead of them, so that no two overlap more than on the road.
+ * `rooms` is how far each has to be from the kappa's middle, across.
  */
-export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
-  const r = Math.max(0, feet - head) * HEAD;
+export function clearKappa<M extends Mark>(
+  markers: readonly M[],
+  { x, head, feet }: { x: number; head: number; feet: number },
+  width: number,
+  lastSides: readonly (number | undefined)[] = [],
+): { markers: M[]; sides: number[]; rooms: number[] } {
+  const r = Math.max(0, feet - head) / 2;
   const y = head + r;
   /** How far across from a point one has to be, `dy` above or below it, to be `need` away. */
   const across = (need: number, dy: number) => (Math.abs(dy) < need ? Math.sqrt(need * need - dy * dy) : 0);
-  const fromHead = markers.map((m) => across(m.r + r + FROM_HEAD, m.y - y));
-  if (markers.every((m, i) => Math.abs(m.x - x) >= fromHead[i])) return { markers: [...markers], side: 0 };
-
-  const going = (side: 1 | -1) => {
-    const xs = markers.map((m) => m.x);
+  const rooms = markers.map((m) => across(m.r + r + FROM_KAPPA, m.y - y));
+  const sideOf = (m: Mark) => (m.x >= x ? 1 : -1);
+  const sides = markers.map((m, i) => {
+    if (Math.abs(m.x - x) >= rooms[i]) return 0;
+    const inside = (side: number) => x + side * rooms[i] >= m.r && x + side * rooms[i] <= width - m.r;
+    return lastSides[i] || (inside(sideOf(m)) || !inside(-sideOf(m)) ? sideOf(m) : -sideOf(m));
+  });
+  const xs = markers.map((m) => m.x);
+  for (const side of [1, -1]) {
+    // (past the kappa, then past each one before it, the nearest first)
     const settled: number[] = [];
-    for (const i of markers.map((_, k) => k).sort((a, b) => side * (markers[a].x - markers[b].x))) {
+    const here = markers.map((_, k) => k).filter((k) => (sides[k] || sideOf(markers[k])) === side);
+    for (const i of here.sort((a, b) => side * (markers[a].x - markers[b].x))) {
       const m = markers[i];
-      // (past the head, then past each one before it, the nearest first)
-      if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
+      if (side * (xs[i] - x) < rooms[i]) xs[i] = x + side * rooms[i];
       for (const k of settled.sort((a, b) => side * (xs[a] - xs[b]))) {
         const o = markers[k];
         const apart = across(Math.min(Math.hypot(o.x - m.x, o.y - m.y), o.r + m.r), o.y - m.y);
         if (Math.abs(xs[i] - xs[k]) < apart) xs[i] = xs[k] + side * apart;
-        if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
       }
       settled.push(i);
     }
-    const inside = (at: number, m: Mark) => at >= m.r && at <= width - m.r;
-    return {
-      side,
-      markers: markers.map((m, i) => (xs[i] === m.x ? m : { ...m, x: xs[i] })),
-      // (once on a side, only those that would cover the head have to fit: one pushed along far off may leave the frame
-      // sooner, rather than all of them jump to the other side)
-      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m) || (lastSide !== 0 && Math.abs(m.x - x) >= fromHead[i])),
-      moved: markers.reduce((sum, m, i) => sum + Math.abs(xs[i] - m.x), 0),
-    };
-  };
-  const [right, left] = [going(1), going(-1)];
-  const [last, other] = lastSide === -1 ? [left, right] : [right, left];
-  const best = last.fits === other.fits ? (lastSide !== 0 || last.moved <= other.moved ? last : other) : last.fits ? last : other;
-  return { markers: best.markers, side: best.side };
+  }
+  return { markers: markers.map((m, i) => (xs[i] === m.x ? m : { ...m, x: xs[i] })), sides, rooms };
 }
 
-/** How fast a marker glides to where it makes way: most of the way in a fifth of a second. */
-const GLIDE = 10;
+/** How fast a marker glides to where it makes way: most of the way in a quarter of a second. */
+const GLIDE = 8;
+/** And how fast it gets off the kappa at least, in pixels a second. */
+const OFF_KAPPA = 240;
 
 /** How far aside a marker is drawn, `dt` seconds after it was `from` aside, on its way to `to` (at once when it was not
- * drawn before). */
-export function glide(from: number | undefined, to: number, dt: number): number {
+ * drawn before). `short` is how much further out (its sign the side) it still has to go to be off the kappa, seen from
+ * where the glide takes it. */
+export function glide(from: number | undefined, to: number, dt: number, short: (aside: number) => number = () => 0): number {
   if (from === undefined || Math.abs(to - from) < 0.3) return to;
-  return to + (from - to) * Math.exp(-GLIDE * dt);
+  const at = to + (from - to) * Math.exp(-GLIDE * dt);
+  const more = short(at);
+  return at + Math.sign(more) * Math.min(Math.abs(more), OFF_KAPPA * dt);
 }

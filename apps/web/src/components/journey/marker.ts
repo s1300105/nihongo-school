@@ -91,3 +91,13 @@ export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet
   const best = last.fits === other.fits ? (lastSide !== 0 || last.moved <= other.moved ? last : other) : last.fits ? last : other;
   return { markers: best.markers, side: best.side };
 }
+
+/** How fast a marker glides to where it makes way: most of the way in a fifth of a second. */
+const GLIDE = 10;
+
+/** How far aside a marker is drawn, `dt` seconds after it was `from` aside, on its way to `to` (at once when it was not
+ * drawn before). */
+export function glide(from: number | undefined, to: number, dt: number): number {
+  if (from === undefined || Math.abs(to - from) < 0.3) return to;
+  return to + (from - to) * Math.exp(-GLIDE * dt);
+}

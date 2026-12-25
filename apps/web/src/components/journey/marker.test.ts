@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clearHead, type Mark, overHead } from "./marker";
+import { clearHead, glide, type Mark, overHead } from "./marker";
 
 const gap = (a: { x: number; y: number }, r: number, o: Mark) => Math.hypot(a.x - o.x, a.y - o.y) - r - o.r;
 
@@ -106,5 +106,22 @@ describe("the markers of the squares behind the kappa's head (app-108)", () => {
     }
     expect([...sides]).toEqual([0, -1]);
     expect(clearHead([{ x: 400, y: 108, r: 18 }], at, 600, side).side).toBe(0);
+  });
+
+  // Tanuki's Market, portrait at 130%, walking from square 16 to 15 (third review of #838): 17 was put right of 16 in one
+  // frame and left of it in the next, 33 px apart.
+  it("glide, when the place to make way to changes from one frame to the next", () => {
+    const first = 225.73 - 179.77;
+    const next = 192.79 - 179.67;
+    let now = glide(undefined, first, 0.017);
+    expect(now).toBe(first);
+    const steps: number[] = [];
+    for (let i = 0; i < 60; i++) {
+      const was = now;
+      now = glide(was, next, 0.017);
+      steps.push(Math.abs(now - was));
+    }
+    expect(Math.max(...steps)).toBeLessThan(6);
+    expect(now).toBe(next);
   });
 });

@@ -24,7 +24,7 @@
   "sentences": [
     ["友達と約束しました。", "I made a promise with a friend."],
     ["約束を忘れました。", "I forgot the promise."],
-    ["三時に社長と約束があります。", "I have an appointment with the company president at 3:00.", ["社長と三時に約束があります。", "三時に約束が社長とあります。", "社長と約束が三時にあります。", "約束が三時に社長とあります。"]],
+    ["三時に社長と約束があります。", "I have an appointment with the company president at 3:00.", ["社長と三時に約束があります。", "社長と約束が三時にあります。"]],
     ["約束の時間に遅れました。", "I was late for our appointment."],
     ["さ来週、町に行きます。", "I'll go to town the week after next.", ["町にさ来週行きます。"]],
     ["さ来週はテストです。", "The week after next there's a test."],

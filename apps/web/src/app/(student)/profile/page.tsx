@@ -71,7 +71,7 @@ export default async function Profile() {
       </Link>
 
       <Tile>
-        <h2 className="mb-4 font-black">This week</h2>
+        <h2 className="mb-4 font-black">Last 7 days</h2>
         <ol className="flex h-36 items-end gap-2" aria-label="XP each day">
           {week.map((d) => (
             <li key={d.day} className="flex flex-1 flex-col items-center gap-1.5">

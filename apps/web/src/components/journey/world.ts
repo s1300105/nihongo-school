@@ -53,6 +53,25 @@ export type WorldOptions = {
   retire: (material: THREE.Material) => void;
 };
 
+/**
+ * Lays a piece's numbers out plainly, each attribute in an array of its own, and measures its bounds: once, before it
+ * first goes into a batch. (The compressed files weave the attributes together, and a batch copies woven ones number by
+ * number, which took most of the time of making it; and a piece goes into a new batch each time a tile comes or goes.)
+ */
+export function layOut(g: THREE.BufferGeometry) {
+  for (const [name, a] of Object.entries(g.attributes)) {
+    if (!(a instanceof THREE.InterleavedBufferAttribute)) continue;
+    const { array: from, stride } = a.data;
+    const { count, itemSize, offset } = a;
+    const to = new (from.constructor as new (n: number) => typeof from)(count * itemSize);
+    for (let i = 0, at = offset, k = 0; i < count; i++, at += stride) for (let c = 0; c < itemSize; c++) to[k++] = from[at + c];
+    g.setAttribute(name, new THREE.BufferAttribute(to, itemSize, a.normalized));
+  }
+  if (!g.boundingBox) g.computeBoundingBox();
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  return g;
+}
+
 /** How far beyond the wanted reach a tile stays loaded before it is let go (metres). */
 const KEEP = 30;
 
@@ -128,6 +147,8 @@ export function createWorld(o: WorldOptions) {
       const odd = [...want].some(([n, w]) => !w.same || !g.getAttribute(n));
       if (!odd && (!indexed || g.index)) return it;
       const out = new THREE.BufferGeometry();
+      out.boundingBox = g.boundingBox;
+      out.boundingSphere = g.boundingSphere;
       const count = g.attributes.position.count;
       for (const [n, w] of want) {
         const src = g.getAttribute(n) as THREE.BufferAttribute | undefined;
@@ -152,6 +173,7 @@ export function createWorld(o: WorldOptions) {
 
   /** One batch: each item a geometry and the matrices of its copies. */
   function batch(material: THREE.Material, given: { geometry: THREE.BufferGeometry; at: THREE.Matrix4[] }[]) {
+    for (const it of given) layOut(it.geometry);
     const items = alike(given);
     let vertices = 0;
     let indices = 0;

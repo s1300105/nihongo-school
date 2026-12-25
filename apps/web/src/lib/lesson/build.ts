@@ -48,7 +48,7 @@ export type Exercise =
       promptJa: boolean;
       say?: string;
       voice?: Voice;
-      spoken?: string; // what the browser reads when `say` is a recording name with no recording (a word's reading)
+      spoken?: string; // what the browser reads when `say` (or `sayAfter`) is a recording name with no recording (a word's reading)
       sayAfter?: string;
       picture?: string;
       mark?: string; // the piece of a Japanese prompt to highlight (the word asked about)

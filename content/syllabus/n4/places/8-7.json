@@ -75,7 +75,8 @@
     ["アジアに行ったらどうですか。", "Why don't you go to Asia?"],
     ["世界の産業の本を読みます。", "I read books about the world's industries."],
     ["この町は、車の生産と輸出が盛んです。", "This town is big on producing and exporting cars.", ["この町は、車の輸出と生産が盛んです。"]],
-    ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."]
+    ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."],
+    ["アジアの国に行くことがあります。", "I sometimes go to countries in Asia."]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],
@@ -86,7 +87,7 @@
     ["baku", "ありがとう。眠れるといいな。", "Thanks. I hope I can."]
   ],
   "questions": [
-    ["What is this slope like?", "The longest on the mountain road", "The shortest in town", "Very steep and icy"],
+    ["What is this slope like?", "The longest on the mountain road", "The steepest on the mountain road", "The longest in the whole world"],
     ["What does Baku like best of all?", "Your travel stories", "Dreams from America", "Dreams from Africa"],
     ["What do you hope?", "That Baku sleeps well tonight", "That it rains tomorrow", "That the slope ends soon"]
   ],

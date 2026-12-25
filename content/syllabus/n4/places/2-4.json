@@ -41,7 +41,7 @@
     ["夏の夜は虫の声が聞こえます。", "On summer nights you can hear the insects."],
     ["この虫は死んでいます。", "This bug is dead."],
     ["枝に小鳥がいます。", "There's a small bird on the branch.", ["小鳥が枝にいます。"]],
-    ["小鳥の声が聞こえます。", "I can hear small birds."],
+    ["小鳥が枝の上にいます。", "There's a little bird on the branch.", ["枝の上に小鳥がいます。"]],
     ["小鳥は小さくて、かわいいです。", "Small birds are small and cute."],
     ["林に小鳥がたくさんいます。", "There are lots of small birds in the woods.", ["小鳥が林にたくさんいます。"]],
     ["犬の毛は白いです。", "The dog's fur is white."],
@@ -57,9 +57,10 @@
     ["林の中は涼しいようです。", "It seems cool in the woods."],
     ["カサさんは忙しいようです。", "Kasa seems to be busy."],
     ["雨がふったみたいです。", "It looks like it rained."],
-    ["河童は泳ぐのがうまいようです。", "Kappa seems to be good at swimming."],
+    ["かっぱさんは泳ぐのがうまいようです。", "Kappa seems to be good at swimming."],
     ["小鳥の声に驚きました。", "I was surprised by a small bird's call."],
-    ["最近、この森で小鳥をよく見ます。", "Lately I often see small birds in this forest.", ["最近、この森でよく小鳥を見ます。", "最近、小鳥をこの森でよく見ます。", "最近、小鳥をよくこの森で見ます。", "最近、よくこの森で小鳥を見ます。", "最近、よく小鳥をこの森で見ます。", "この森で最近小鳥をよく見ます。", "この森で最近よく小鳥を見ます。", "この森で小鳥を最近よく見ます。", "小鳥を最近この森でよく見ます。", "小鳥を最近よくこの森で見ます。", "小鳥をこの森で最近よく見ます。"]]
+    ["最近、この森で小鳥をよく見ます。", "Lately I often see small birds in this forest.", ["最近、この森でよく小鳥を見ます。", "最近、小鳥をこの森でよく見ます。", "最近、小鳥をよくこの森で見ます。", "最近、よくこの森で小鳥を見ます。", "最近、よく小鳥をこの森で見ます。", "この森で最近小鳥をよく見ます。", "この森で最近よく小鳥を見ます。", "この森で小鳥を最近よく見ます。", "小鳥を最近この森でよく見ます。", "小鳥を最近よくこの森で見ます。", "小鳥をこの森で最近よく見ます。"]],
+    ["友達に石を拾ってあげました。", "I picked up a stone for my friend.", ["石を友達に拾ってあげました。"]]
   ],
   "dialogue": [
     ["karakasa", "この林に大きい鳥がいるそうだよ。", "They say there's a big bird in these woods."],

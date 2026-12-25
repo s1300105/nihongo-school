@@ -42,7 +42,7 @@
     ["みんなで、いったんさんを迎えました。", "We all welcomed Ittan.", ["いったんさんをみんなで迎えました。"]],
     ["おじいさんが家の前で迎えてくれました。", "The old man welcomed us in front of his house.", ["家の前でおじいさんが迎えてくれました。"]],
     ["帰りは歩きました。", "We walked on the way back."],
-    ["帰りの船は何時ですか。", "What time is the boat back?"],
+    ["帰りにお土産を買いました。", "I bought a souvenir on the way back.", ["お土産を帰りに買いました。"]],
     ["帰りに魚を買いました。", "I bought fish on the way back.", ["魚を帰りに買いました。"]],
     ["今日は帰りが遅くなります。", "I'll be back late today."],
     ["十二時に港に戻りました。", "We got back to the harbor at 12:00.", ["港に十二時に戻りました。"]],
@@ -63,7 +63,9 @@
     ["そろそろ帰りの時間です。", "It's almost time to head back."],
     ["さっき、港に戻りました。", "I just got back to the harbor.", ["港にさっき戻りました。"]],
     ["今度、港で友達を迎えます。", "Next time, I'll meet my friend at the harbor.", ["今度、友達を港で迎えます。", "港で今度友達を迎えます。", "港で友達を今度迎えます。", "友達を今度、港で迎えます。", "友達を港で今度迎えます。"]],
-    ["最後の荷物を届けて、安心しました。", "I delivered the last package and felt relieved."]
+    ["最後の荷物を届けて、安心しました。", "I delivered the last package and felt relieved."],
+    ["迎えに来てくれてありがとうございます。", "Thank you for coming to meet me."],
+    ["五時までに戻ります。", "I'll be back by 5:00."]
   ],
   "dialogue": [
     ["ittan", "おじいさんの荷物、間に合った？", "Did the old man's package make it in time?"],
@@ -75,7 +77,7 @@
   ],
   "questions": [
     ["What did the old man say?", "Thank you", "See you again", "Sorry"],
-    ["What did the man from the ship say?", "He'll come to the harbor again", "He'll never come back", "He lost his suitcase"],
+    ["What did the man from the ship say?", "He'll come to the harbor again", "He'll write a letter from the ship", "He'll visit the old man's house"],
     ["What does Ittan give everyone?", "A souvenir", "Rice", "Fish"]
   ],
   "homework": [

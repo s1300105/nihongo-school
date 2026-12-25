@@ -58,7 +58,9 @@
     ["役に立つ本は一冊しかありませんでした。", "There was only one useful book."],
     ["課長は忙しいらしいです。", "It seems the section chief is busy."],
     ["このソフトは役に立つはずです。", "This software should be useful."],
-    ["工業の役に立つソフトです。", "It's software that's useful for manufacturing."]
+    ["工業の役に立つソフトです。", "It's software that's useful for manufacturing."],
+    ["パソコンをつけたまま寝ました。", "I went to bed with the computer on."],
+    ["パソコンばかり使っています。", "I do nothing but use the computer."]
   ],
   "dialogue": [
     ["baku", "旅行の話を聞かせて。", "Tell me about your trip."],

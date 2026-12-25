@@ -43,7 +43,7 @@
     ["you", "日本語の先生です。", "Japanese."]
   ],
   "questions": [
-    ["What does Tanuki ask first?", "If you teach English", "Your number", "Your name"],
+    ["What does Tanuki ask first?", "If you teach English", "If you teach Japanese", "If you're a student"],
     ["Who is your teacher?", "Kitsune", "Tanuki", "Kappa"],
     ["What does Kitsune teach?", "Japanese", "English", "Numbers"]
   ],

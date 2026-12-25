@@ -70,7 +70,9 @@
     ["さ来週、何を食べるかはまだ決めていません。", "I haven't decided yet what we'll eat the week after next."],
     ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised.", ["先生に約束のお菓子を差し上げました。"]],
     ["家族は「さ来週行きます」と言っていました。", "My family said, “We'll come the week after next.”"],
-    ["今夜までに家を片付けます。", "I'll tidy the house by tonight.", ["家を今夜までに片付けます。"]]
+    ["今夜までに家を片付けます。", "I'll tidy the house by tonight.", ["家を今夜までに片付けます。"]],
+    ["時代が変わるとき、町も変わります。", "When the times change, towns change too."],
+    ["今夜はここで休むことにしました。", "I decided to rest here tonight."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],
@@ -83,7 +85,7 @@
   ],
   "questions": [
     ["When is the family coming?", "The week after next", "Tomorrow", "The month after next"],
-    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town", "Kappa will stay"],
+    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town in the summer", "The family will sell this house"],
     ["When do you leave?", "Tomorrow morning", "Tonight", "The week after next"]
   ],
   "homework": [

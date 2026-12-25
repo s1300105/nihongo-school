@@ -45,7 +45,7 @@
     ["この二つを比べてください。", "Please compare these two."],
     ["形を比べましょう。", "Let's compare the shapes."],
     ["すばらしい歌でした。", "It was a wonderful song."],
-    ["すばらしい景色ですね。", "What a wonderful view."],
+    ["すばらしい写真を撮りました。", "I took a wonderful photo."],
     ["すばらしい鏡です。", "It's a wonderful mirror."],
     ["今日の海はすばらしいです。", "The sea is wonderful today."],
     ["鏡のように光ります。", "It shines like a mirror."],
@@ -54,7 +54,8 @@
     ["雪のような白い砂です。", "It's sand as white as snow."],
     ["このステーキは石のように堅いです。", "This steak is as hard as a stone."],
     ["鏡が光って、びっくりしました。", "The mirror flashed and I was startled."],
-    ["白い毛が光っています。", "The white fur is shining."]
+    ["白い毛が光っています。", "The white fur is shining."],
+    ["あの石は、夜に光るそうです。", "I hear that stone over there shines at night.", ["夜に、あの石は光るそうです。"]]
   ],
   "dialogue": [
     ["kappa", "砂の中で何か光っている！", "Something's shining in the sand!"],
@@ -67,7 +68,7 @@
   "questions": [
     ["What is shining in the sand?", "A mirror", "A stone", "A fish"],
     ["What shape is it?", "Round, like a plate", "Long, like a stick", "Square, like a box"],
-    ["What does the light look like, you say?", "A big bird's eye", "A star", "A fire"]
+    ["What does the light look like, you say?", "A big bird's eye", "A plate in the sun", "A lamp on a ship"]
   ],
   "homework": [
     ["海が鏡[のような]光っています。", "のように", "のようだ", "The sea is shining like a mirror.", "Before a verb, use のように; のような goes before a noun."],

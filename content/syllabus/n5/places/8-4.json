@@ -78,8 +78,8 @@
     ["tanuki", "私は日曜日も店にいますよ。", "I'm at my shop on Sundays too."]
   ],
   "questions": [
-    ["What is there in the student's town?", "A department store, banks and restaurants", "Temples and shrines", "Ponds and rivers"],
-    ["What does the student do on Sundays?", "Drinks coffee at a coffee shop and reads", "Swims in a pond", "Works at a shop"],
+    ["What is there in the student's town?", "A department store, banks and restaurants", "A big park, a temple and a library", "A pond, a river and a small shop"],
+    ["What does the student do on Sundays?", "Drinks coffee at a coffee shop and reads", "Swims in the pond and plays with the fish", "Works at a shop and goes to restaurants"],
     ["Where is Tanuki on Sundays?", "At the shop", "At a coffee shop", "At the bank"]
   ],
   "homework": [

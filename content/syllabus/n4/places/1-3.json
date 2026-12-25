@@ -52,12 +52,15 @@
     ["この糸は町の工場で作りました。", "This thread was made at a factory in town."],
     ["工場で働いています。", "I work at a factory."],
     ["工場はこの辺にあります。", "The factory is around here."],
-    ["工場から品物が来ました。", "Goods came from the factory.", ["品物が工場から来ました。"]],
+    ["工場は港の近くにあります。", "The factory is near the harbor.", ["港の近くに工場があります。"]],
     ["新しいかばんがほしい。", "I want a new bag."],
     ["かっぱさん、何がほしい？", "Kappa, what do you want?"],
     ["私、この絹がほしい。", "I want this silk."],
     ["絹のハンカチがほしいな。", "I'd like a silk handkerchief."],
-    ["この店には珍しい絹があります。", "This shop has unusual silk."]
+    ["この店には珍しい絹があります。", "This shop has unusual silk."],
+    ["何か選びましょう。", "Let's choose something."],
+    ["糸を選ぶのが上手です。", "You're good at choosing thread."],
+    ["この木綿のハンカチを選ぶつもりです。", "I plan to choose this cotton handkerchief."]
   ],
   "dialogue": [
     ["shop", "いらっしゃいませ。木綿も絹もありますよ。", "Welcome. We have cotton and silk."],
@@ -69,7 +72,7 @@
     ["you", "はい、おねがいします。", "Yes, please."]
   ],
   "questions": [
-    ["What does Ittan bring to the shop?", "Thread from the factory", "Silk cloth", "A handkerchief"],
+    ["What does Ittan bring to the shop?", "Thread from the factory", "Silk cloth from the factory", "Handkerchiefs from the town"],
     ["What does Kappa say about the silk?", "It's soft", "It's hard", "It's expensive"],
     ["What does the shop assistant offer to do?", "Wrap it", "Send it", "Make it"]
   ],

@@ -47,7 +47,9 @@
     ["なるほど。だから眠かったんですね。", "I see. So that's why you were sleepy."],
     ["夏なのに、涼しいです。それに、静かです。", "Even though it's summer, it's cool. What's more, it's quiet."],
     ["あ、古い町が見えてきました。", "Oh, the old town has come into view."],
-    ["まず、遅くなってすみません。", "First, I'm sorry I'm late."]
+    ["まず、遅くなってすみません。", "First, I'm sorry I'm late."],
+    ["だから、荷物を持っていきます。", "That's why I'm taking the luggage with me."],
+    ["それで、また眠くなってきました。", "So I've started getting sleepy again."]
   ],
   "dialogue": [
     ["kappa", "あ、獏さんが起きたよ！", "Oh, Baku's awake!"],
@@ -59,7 +61,7 @@
   ],
   "questions": [
     ["How does Baku feel after waking up?", "Refreshed", "Hungry", "Still sleepy"],
-    ["Why could Baku sleep?", "Thanks to your travel stories", "Thanks to the tea", "Thanks to a doctor"],
+    ["Why could Baku sleep?", "Thanks to your travel stories", "Thanks to the tea Kappa made", "Thanks to a very quiet night"],
     ["Where are you and Kappa going next?", "The old town", "The river village", "The lighthouse"]
   ],
   "homework": [

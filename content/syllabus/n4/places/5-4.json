@@ -75,9 +75,9 @@
     ["ningyo", "うん。みかんを食べながら、少し休もうか。", "Yeah. Shall we rest a bit while eating mandarin oranges?"]
   ],
   "questions": [
-    ["What does everyone do here in the daytime?", "Work with the mandarin oranges", "Swim", "Sleep"],
-    ["What makes picking fun?", "Singing while picking", "Picking fast", "Eating grapes"],
-    ["What do they do at the end?", "Rest while eating mandarin oranges", "Go home", "Exercise"]
+    ["What does everyone do here in the daytime?", "Work with the mandarin oranges", "Swim with Ningyo in the sea", "Practice songs for the festival"],
+    ["What makes picking fun?", "Singing", "Racing", "Dancing"],
+    ["What do they do at the end?", "Rest while eating mandarin oranges", "Walk home while singing a song", "Carry the oranges to the harbor"]
   ],
   "homework": [
     ["[歌うながら]、みかんを取ります。", "歌いながら", "歌ってながら", "I pick mandarin oranges while singing.", "Use the verb stem before ながら: 歌いながら."],

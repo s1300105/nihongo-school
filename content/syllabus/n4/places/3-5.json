@@ -22,7 +22,7 @@
     ["服に砂が付きました。", "Sand got on my clothes.", ["砂が服に付きました。"]],
     ["夕方、町の電気が付きました。", "In the evening, the lights in town came on.", ["町の電気が夕方付きました。"]],
     ["葉が落ちました。", "A leaf fell."],
-    ["かっぱさんが坂で落ちました。", "Kappa fell on the slope.", ["坂でかっぱさんが落ちました。"]],
+    ["かっぱさんが川に落ちました。", "Kappa fell into the river.", ["川にかっぱさんが落ちました。"]],
     ["お皿が棚から落ちますよ。", "The plates will fall off the shelf.", ["棚からお皿が落ちますよ。", "お皿が棚から落ちます。", "棚からお皿が落ちます。"]],
     ["財布が落ちましたよ。", "You dropped your wallet.", ["財布が落ちました。"]],
     ["強い風で枝が折れました。", "A branch broke in the strong wind.", ["枝が強い風で折れました。"]],
@@ -57,7 +57,8 @@
     ["祖母はいつも元気です。", "My grandmother is always well."],
     ["祖父が壊した時計が残っています。", "The clock my grandfather broke is still there."],
     ["風で倒れた木の枝が折れています。", "The branches of the tree that fell in the wind are broken."],
-    ["押し入れに祖父の本が残っています。", "Grandfather's books are still in the closet.", ["祖父の本が押し入れに残っています。"]]
+    ["押し入れに祖父の本が残っています。", "Grandfather's books are still in the closet.", ["祖父の本が押し入れに残っています。"]],
+    ["花が残っているかどうか、見てください。", "Please look and see whether any flowers are left."]
   ],
   "dialogue": [
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],
@@ -69,7 +70,7 @@
   ],
   "questions": [
     ["What is on at the gate?", "The light", "The heating", "The TV"],
-    ["What broke the branch?", "Yesterday's wind", "Kappa", "Warashi"],
+    ["What broke the branch?", "Yesterday's wind", "Last week's rain", "Kappa's umbrella"],
     ["What has stayed the same in the house?", "The nice smell", "The color", "The family"]
   ],
   "homework": [

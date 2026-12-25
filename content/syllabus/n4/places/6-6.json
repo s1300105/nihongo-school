@@ -60,7 +60,8 @@
     ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag.", ["鏡をハンドバッグに入れました。"]],
     ["この手袋に触ってみてください。", "Try touching these gloves."],
     ["試合の格好を見るのが楽しみです。", "I'm looking forward to seeing the outfits for the match."],
-    ["どの着物を着るか、決めましたか。", "Have you decided which kimono to wear?"]
+    ["どの着物を着るか、決めましたか。", "Have you decided which kimono to wear?"],
+    ["手袋を貸していただけませんか。", "Could you please lend me some gloves?"]
   ],
   "dialogue": [
     ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],
@@ -72,7 +73,7 @@
   ],
   "questions": [
     ["What do you suggest Oni wear?", "A red kimono", "A suit", "Sandals"],
-    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals", "In a suit"],
+    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals and gloves", "In a suit and a ring"],
     ["What does Kappa want?", "A ring", "Gloves", "A handbag"]
   ],
   "homework": [

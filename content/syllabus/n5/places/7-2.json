@@ -72,7 +72,7 @@
     ["tanuki", "いいえ、ここを引いてください。", "No, please pull here."]
   ],
   "questions": [
-    ["May Kappa swim in the bath?", "No, it's not allowed", "Yes, he may", "Only outside"],
+    ["May Kappa swim in the bath?", "No, it's dangerous", "Yes, but only slowly", "Yes, until 11:00"],
     ["Where may you take photos?", "Outside", "In the bath", "In the shower"],
     ["How do you turn on the shower?", "You pull here", "You press a button", "You push here"]
   ],

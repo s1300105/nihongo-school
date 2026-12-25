@@ -124,7 +124,7 @@
   ],
   "questions": [
     ["What is the first thing you ask about?", "Bread", "Water", "A shop"],
-    ["What is the thing over there?", "Tanuki's shop", "Water", "Bread"]
+    ["What is the thing over there?", "Tanuki's shop", "Tanuki's bread", "Kappa's water"]
   ],
   "homework": [
     ["[それ]はパンです。", "これ", "あれ", "This (in my hand) is bread.", "pair: これ / それ"],

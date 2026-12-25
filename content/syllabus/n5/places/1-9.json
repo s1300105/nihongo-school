@@ -68,7 +68,7 @@
   "questions": [
     ["What does Kappa say to Tanuki first?", "Welcome", "Good night", "Sorry"],
     ["How does Kappa answer \"thank you\"?", "You're welcome", "Excuse me", "Goodbye"],
-    ["What do you say to your teacher as you leave?", "Thank you very much.", "Welcome.", "Good night."]
+    ["What do you say to your teacher as you leave?", "Thank you", "Welcome", "Sorry"]
   ],
   "homework": [
     ["[ごめんなさい]、名前は何ですか。", "すみません", "ありがとう", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for getting someone’s attention."],

@@ -88,7 +88,7 @@
   ],
   "questions": [
     ["What time is the boat?", "10:00", "9:00", "12:00"],
-    ["What does Kappa do before he lines up?", "He takes a photo of the boat", "He buys sweets", "He shows his ticket"],
+    ["What does Kappa do before he lines up?", "He takes a photo of the boat", "He buys sweets from Tanuki", "He shows Kitsune his ticket"],
     ["What does Kitsune ask Tanuki to do?", "Get in line", "Set out the sweets", "Take a photo"]
   ],
   "homework": [

@@ -55,7 +55,9 @@
     ["適当な席に座ってください。", "Please sit in any suitable seat."],
     ["客のじゃまにならないようにします。", "I'll make sure I don't get in the guests' way."],
     ["適当な部屋は一つしかありません。", "There is only one suitable room."],
-    ["早く謝りなさい。", "Apologize quickly."]
+    ["早く謝りなさい。", "Apologize quickly."],
+    ["早く謝ってほしいです。", "I want them to apologize soon."],
+    ["子どもが謝りはじめました。", "The child started to apologize."]
   ],
   "dialogue": [
     ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],
@@ -68,7 +70,7 @@
   "questions": [
     ["What is the problem at the inn?", "There's one room too few", "The inn is closed", "The rooms are too small"],
     ["Whose mistake was it?", "Nekomata's", "Kappa's", "A guest's"],
-    ["What does Kappa say?", "Nekomata doesn't have to apologize", "They will leave the inn", "The room is too dark"]
+    ["What does Kappa say?", "Everyone makes mistakes", "Nekomata should be careful", "Any small room is fine"]
   ],
   "homework": [
     ["[待ってすみません]。", "待たせてすみません", "待つすみません", "Sorry to keep you waiting.", "You made the other person wait, so use the causative て-form: 待たせてすみません."],

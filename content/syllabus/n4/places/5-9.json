@@ -29,7 +29,7 @@
     ["日本の文化が好きです。", "I like Japanese culture."],
     ["この港には長い歴史があります。", "This harbor has a long history."],
     ["島の歴史を聞きました。", "I heard about the island's history."],
-    ["歴史の本を読みます。", "I read history books."],
+    ["この島の歴史を知りたいです。", "I want to know this island's history."],
     ["港の近くに家を建てました。", "They built a house near the harbor.", ["家を港の近くに建てました。"]],
     ["昔の人がこの港に家を建てました。", "People built a house at this harbor long ago.", ["昔の人が家をこの港に建てました。", "この港に昔の人が家を建てました。"]],
     ["新しい学校を建てます。", "They'll build a new school."],
@@ -59,7 +59,8 @@
     ["みかんのような色に塗りました。", "I painted it a color like mandarin oranges."],
     ["船を明るい色に塗ることになりました。", "It's been decided that we'll paint the boats a bright color.", ["明るい色に船を塗ることになりました。"]],
     ["市民は、市の歴史を習います。", "The citizens learn the history of their city."],
-    ["地理と歴史の本を読みます。", "I read books about geography and history.", ["歴史と地理の本を読みます。"]]
+    ["地理と歴史の本を読みます。", "I read books about geography and history.", ["歴史と地理の本を読みます。"]],
+    ["習った歴史を忘れないようにします。", "I'll try not to forget the history I learned."]
   ],
   "dialogue": [
     ["ningyo", "見て！今日は、港まで一人で歩けたよ。", "Look! I walked to the harbor all by myself today."],
@@ -72,9 +73,9 @@
     ["ningyo", "そうだね。島の文化にも合うね。ありがとう。", "True. It suits the island's culture too. Thank you."]
   ],
   "questions": [
-    ["Who made the harbor?", "People long ago", "Kappa", "Ningyo"],
-    ["What color does Kappa choose?", "The color of mandarin oranges", "Blue", "White"],
-    ["Why is the color good?", "It can be seen from the sea", "It's cheap", "Ningyo likes blue"]
+    ["Who made the harbor?", "People long ago", "The mermaids", "The boatmen"],
+    ["What color does Kappa choose?", "Orange", "Blue", "White"],
+    ["Why is the color good?", "It can be seen from the sea", "It's the same as the old boats", "It's the color Ningyo likes best"]
   ],
   "homework": [
     ["古い船を[明るいに]します。", "明るく", "明るいく", "We'll make the old boat bright.", "For い-adjectives, drop い and add く: 明るくします."],

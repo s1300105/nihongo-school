@@ -64,7 +64,10 @@
     ["絹の糸を店まで運びました。", "I carried the silk thread to the shop.", ["店まで絹の糸を運びました。"]],
     ["この箱を運んでください。", "Please carry this box."],
     ["工場の住所を間違えました。", "I got the factory's address wrong."],
-    ["荷物を運んだあとで、お茶を飲みました。", "After carrying the packages, we drank green tea."]
+    ["荷物を運んだあとで、お茶を飲みました。", "After carrying the packages, we drank green tea."],
+    ["運転するのが上手ですね。", "You're good at driving, aren't you?"],
+    ["もう急がなくちゃいけません。", "I have to hurry now."],
+    ["駅まで荷物を運ぶつもりです。", "I plan to carry the luggage to the station.", ["荷物を駅まで運ぶつもりです。"]]
   ],
   "dialogue": [
     ["ittan", "港で船に箱を一つ届けました。あとはこの荷物だけです。", "I dropped off a box at the ship in the harbor. This package is the only one left."],

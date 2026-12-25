@@ -45,7 +45,7 @@
     ["この店とあの店は違います。", "This stall and that one over there are different.", ["あの店とこの店は違います。", "あの店はこの店と違います。", "この店はあの店と違います。"]],
     ["村の花火と違いますね。", "It's different from the fireworks in the village, isn't it?"],
     ["もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
-    ["もっとゆっくりおねがいします。", "More slowly, please."],
+    ["もっと水をください。", "More water, please.", ["もっと水をおねがいします。", "水をもっとください。", "水をもっとおねがいします。"]],
     ["もっと食べますか。", "Will you eat more?"],
     ["もっと前に行きましょう。", "Let's go further forward.", ["もっと前へ行きましょう。"]],
     ["ここは低いですね。", "It's low here, isn't it?"],
@@ -111,7 +111,7 @@
       ["you", "いくらですか。", "Ask how much they are.", ["すみません、いくらですか。", "お菓子はいくらですか。"], ["いくつですか。", "何時ですか。"]],
       ["tanuki", "白は百円、黄色は二百円です。白より黄色のほうが大きいです。", "The white ones are 100 yen and the yellow ones are 200 yen. The yellow ones are bigger than the white ones."],
       ["you", "黄色を一つと白を一つください。", "Ask for one yellow one and one white one.", ["黄色を一つと、白を一つください。", "白を一つと黄色を一つください。", "黄色いお菓子を一つと白いお菓子を一つください。", "黄色を一つと白を一つおねがいします。"], ["黄色を二つください。", "黄色を一つと白を二つください。"]],
-      ["tanuki", "はい、全部で三百円です。花火はどうでしたか。", "Okay, that's 300 yen in all. How were the fireworks?"],
+      ["tanuki", "はい、全部で三百円です。花火はどうでしたか。", "OK, that's 300 yen in all. How were the fireworks?"],
       ["you", "黄色い花火がいちばんきれいでした。", "Say the yellow fireworks were the prettiest.", ["黄色がいちばんきれいでした。", "黄色い花火がいちばんきれいでしたね。"], ["赤い花火がいちばんきれいでした。", "黄色い花火はきれいじゃなかったです。"]],
       ["tanuki", "私は赤い花火のほうが好きです！ありがとうございます！さようなら！", "I like the red ones better! Thank you! Bye!"]
     ]

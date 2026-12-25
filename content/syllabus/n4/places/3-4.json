@@ -27,11 +27,11 @@
     ["かっぱさんは押し入れに入りました。", "Kappa got into the closet."],
     ["押し入れの中は暗いです。", "It's dark inside the closet."],
     ["布団で寝ます。", "I sleep on a futon."],
-    ["布団を外に出しました。", "I put the futon outside.", ["外に布団を出しました。"]],
+    ["布団で寝るのが好きです。", "I like sleeping on a futon."],
     ["この布団は柔らかいです。", "This futon is soft."],
     ["夏の布団は薄いです。", "Summer futons are thin."],
     ["棚に本があります。", "There are books on the shelf.", ["本が棚にあります。"]],
-    ["この棚は、縦が一メートルです。", "This shelf is one meter tall."],
+    ["この棚は、縦が一メートルです。", "This shelf is 1 meter tall."],
     ["棚を片付けました。", "I tidied the shelf."],
     ["棚の人形はきれいです。", "The dolls on the shelf are pretty."],
     ["引き出しを開けました。", "I opened the drawer."],
@@ -59,7 +59,9 @@
     ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],
     ["夏は冷房をつけます。", "In summer I turn on the air conditioning."],
     ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]],
-    ["新しい棚がほしい。", "I want a new shelf."]
+    ["新しい棚がほしい。", "I want a new shelf."],
+    ["子どものような人形です。", "It's a doll that looks like a child."],
+    ["どこに布団があるか、教えてください。", "Please tell me where the futons are.", ["布団がどこにあるか、教えてください。"]]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],

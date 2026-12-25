@@ -69,7 +69,8 @@
     ["医者に行ったほうがいい。", "You'd better see a doctor."],
     ["このごろ、眠いです。", "I've been sleepy lately."],
     ["浅い所で泳いだほうがいいです。", "You'd better swim in a shallow place."],
-    ["注意してくれてありがとう。", "Thanks for warning me."]
+    ["注意してくれてありがとう。", "Thanks for warning me."],
+    ["先生は具合が悪いそうです。", "I hear the teacher isn't feeling well."]
   ],
   "dialogue": [
     ["guard", "かっぱさん、具合はどうですか。", "Kappa, how are you feeling?"],
@@ -81,7 +82,7 @@
   ],
   "questions": [
     ["What's wrong with Kappa?", "He has a fever", "He hurt his foot", "He's hungry"],
-    ["What advice does the guard give first?", "Don't swim today", "Swim in the deep part", "Eat some cake"],
+    ["What advice does the guard give first?", "Don't swim today", "Don't drink cold water", "Go back to the teahouse"],
     ["Where should Kappa sleep?", "Here at the hut", "At the teahouse", "On the beach"]
   ],
   "homework": [

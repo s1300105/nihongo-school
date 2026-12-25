@@ -51,7 +51,9 @@
     ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."],
     ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbor people."],
     ["おじいさんに木綿のハンカチを差し上げました。", "I gave the old man a cotton handkerchief.", ["木綿のハンカチをおじいさんに差し上げました。"]],
-    ["港に行く途中で、魚を釣りました。", "On the way to the harbor, I caught a fish.", ["魚を港に行く途中で釣りました。"]]
+    ["港に行く途中で、魚を釣りました。", "On the way to the harbor, I caught a fish.", ["魚を港に行く途中で釣りました。"]],
+    ["釣るのが好きです。", "I like fishing."],
+    ["友達に魚を釣ってあげました。", "I caught a fish for my friend.", ["魚を友達に釣ってあげました。"]]
   ],
   "dialogue": [
     ["ojiisan", "こんにちは。荷物、ありがとう。", "Hello. Thanks for the package."],
@@ -64,8 +66,8 @@
   ],
   "questions": [
     ["What was really in the package?", "A big bag", "Rice and miso", "Fish"],
-    ["What does the old man give you?", "Fish he caught", "Rice", "A bag"],
-    ["How does the old man take the mistake?", "He says it's all right", "He gets angry", "He says nothing"]
+    ["What does the old man give you?", "Fish", "Rice", "Miso"],
+    ["How does the old man take the mistake?", "He says it's all right", "He asks for his money back", "He tells Ittan to hurry"]
   ],
   "homework": [
     ["先生が私に本を[いただきました]。", "くださいました", "差し上げました", "The teacher gave me a book.", "The teacher is the giver (が) and gives to me, so use くださる, the polite くれる."],

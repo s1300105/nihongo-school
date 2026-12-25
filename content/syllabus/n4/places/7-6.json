@@ -58,7 +58,8 @@
     ["数学の問題は複雑です。", "Math problems are complicated."],
     ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."],
     ["この法律は複雑です。", "This law is complicated."],
-    ["御主人は公務員ですか。", "Is your husband a government worker?"]
+    ["御主人は公務員ですか。", "Is your husband a government worker?"],
+    ["先生に、丁寧に話すように言われました。", "The teacher told me to speak politely.", ["丁寧に話すように、先生に言われました。"]]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],
@@ -70,7 +71,7 @@
   ],
   "questions": [
     ["What is the guest's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
-    ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Nekomata was sleepy", "The phone was broken"],
+    ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Two guests had the same name", "The guest called too late at night"],
     ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the guest's room"]
   ],
   "homework": [

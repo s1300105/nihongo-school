@@ -68,7 +68,8 @@
     ["家内は花が好きです。", "My wife likes flowers."],
     ["昔、親が紙を折ってくれました。", "Long ago, my parents folded paper for me.", ["親が昔紙を折ってくれました。", "親が紙を昔折ってくれました。"]],
     ["あかちゃんが寝ている間に、部屋が冷えました。", "While the baby was sleeping, the room got cold."],
-    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."]
+    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."],
+    ["昔の写真を見るとき、親を思い出します。", "When I look at old photos, I remember my parents."]
   ],
   "dialogue": [
     ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],
@@ -80,8 +81,8 @@
     ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived 100 years together with this house."]
   ],
   "questions": [
-    ["Who is the baby in the photo now?", "The grandfather in town", "Warashi", "Kappa"],
-    ["What did Warashi do while everyone slept?", "Watched over the house", "Took photos", "Cooked dinner"],
+    ["Who is the baby in the photo now?", "The grandfather in town", "The father of Kappa's friend", "The mother in the old photo"],
+    ["What did Warashi do while everyone slept?", "Watched over the house", "Played with the baby", "Looked at old photos"],
     ["Who is also in the photo?", "Warashi", "Tengu", "Kasa"]
   ],
   "homework": [

@@ -37,7 +37,7 @@
     ["いい計画ですね。", "That's a good plan.", ["いい計画です。"]],
     ["明日は予定がありません。", "I have no plans tomorrow."],
     ["今週は予定が多いです。", "I have a lot of plans this week."],
-    ["予定が変わりました。", "The plans changed."],
+    ["大切な予定があります。", "I have important plans."],
     ["旅行をやめました。", "I called off the trip."],
     ["雨ですから、散歩をやめます。", "It's raining, so I'll skip the walk."],
     ["喧嘩をやめましょう。", "Let's stop fighting."],
@@ -68,7 +68,9 @@
     ["入学の前に、勉強を始めます。", "I'll start studying before entering school.", ["勉強を入学の前に始めます。"]],
     ["将来も、この家で元気に生きたいです。", "In the future too, I want to live in this house in good health.", ["将来も元気にこの家で生きたいです。"]],
     ["妻と相談して、決めました。", "I talked it over with my wife and decided."],
-    ["息子の入学が決まりました。", "It's been decided that my son will enter the school."]
+    ["息子の入学が決まりました。", "It's been decided that my son will enter the school."],
+    ["続けるかどうか、相談します。", "I'll talk over whether to continue."],
+    ["いつ卒業するか、決めました。", "I've decided when I'll graduate."]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],
@@ -80,9 +82,9 @@
     ["you", "いい計画ですね。", "That's a good plan."]
   ],
   "questions": [
-    ["What plan did Warashi give up?", "Moving to a house in the neighborhood", "Going to school", "Tidying up"],
+    ["What plan did Warashi give up?", "Moving to a house in the neighborhood", "Going to town to see the family", "Tidying up the old things in the house"],
     ["What did Warashi decide?", "To stay in this house", "To move to town", "To travel"],
-    ["What will Warashi keep doing?", "Looking after the house", "Swimming", "Taking photos"]
+    ["What will Warashi keep doing?", "Watching over the house", "Looking for a new house", "Writing to the family"]
   ],
   "homework": [
     ["私たちも、町にもう一日[残る]にしました。", "残ること", "残るの", "We decided to stay in town one more day too.", "“Decide to” is the plain form + ことにする: 残ることにしました."],

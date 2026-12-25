@@ -55,7 +55,8 @@
     ["この坂はだいぶ歩きにくいです。", "This slope is quite hard to walk on."],
     ["この道は進みにくいです。", "It's hard to make progress along this road."],
     ["できるだけ歩きやすい道を通ります。", "I'll take a road that's as easy to walk on as possible."],
-    ["真ん中を歩いたほうがいいですよ。", "You'd better walk in the middle.", ["真ん中を歩いたほうがいいです。"]]
+    ["真ん中を歩いたほうがいいですよ。", "You'd better walk in the middle.", ["真ん中を歩いたほうがいいです。"]],
+    ["駅の近くに駐車場を作ることになりました。", "It's been decided to build a parking lot near the station.", ["駐車場を駅の近くに作ることになりました。"]]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],
@@ -67,8 +68,8 @@
   ],
   "questions": [
     ["What is the slope like?", "Steep", "Flat", "Wet"],
-    ["Where is it easy to walk?", "In the middle of the path", "In the corner", "On the grass"],
-    ["What does the island not have?", "Tall buildings and parking lots", "Mandarin orange trees", "A harbor"]
+    ["Where is it easy to walk?", "In the middle of the path", "At the side of the path", "On the grass by the trees"],
+    ["What does the island not have?", "Tall buildings and parking lots", "Stone slopes and mandarin orange trees", "Places with a good view"]
   ],
   "homework": [
     ["この道は[歩くやすい]です。", "歩きやすい", "歩いてやすい", "This road is easy to walk on.", "Use the verb stem before やすい: 歩きやすい."],

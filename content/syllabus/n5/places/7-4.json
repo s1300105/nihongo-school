@@ -82,7 +82,7 @@
   ],
   "questions": [
     ["What's wrong with the friend?", "They have a cold", "They have a stomachache", "They hurt their foot"],
-    ["Will the friend go to the hospital?", "No, they'll take medicine", "Yes, tonight", "Yes, with Kappa"],
+    ["Will the friend go to the hospital?", "No, they'll take medicine", "Yes, they'll go tonight", "Yes, they'll go tomorrow"],
     ["What shouldn't your friend do tonight?", "Take a bath", "Take a shower", "Take the medicine"]
   ],
   "homework": [

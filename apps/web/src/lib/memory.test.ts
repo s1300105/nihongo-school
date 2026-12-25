@@ -14,6 +14,10 @@ describe("gradesFrom", () => {
   it("counts an item once per question even if the question lists it twice", () => {
     expect(gradesFrom([["A", "A"], ["A"]], [false, true]).get("A")).toBe(2);
   });
+  it("counts only the right answers for what a question merely uses", () => {
+    const g = gradesFrom([["A", "U"], ["A", "V"], ["B", "V"]], [false, true, false], new Set(["U", "V"]));
+    expect([g.get("A"), g.has("U"), g.get("V"), g.get("B")]).toEqual([2, false, 3, 1]);
+  });
 });
 
 describe("scheduleMemory", () => {

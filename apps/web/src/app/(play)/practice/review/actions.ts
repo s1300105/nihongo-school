@@ -10,12 +10,14 @@ import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 /**
  * Saves a memory review: the database decides the reward (XP for the first three reviews a day, cucumbers when
  * all of Kappa's homework is fixed); then every item the review tested gets one grade in the student's memory.
- * `tested` and `firsts` follow the review's exercises; `homework` are the indices of the homework exercises.
+ * `tested` and `firsts` follow the review's exercises; `homework` are the indices of the homework exercises;
+ * `used`, the items due that its pages only use (a wrong answer does not count against them).
  */
 export async function finishMemoryReview(
   rank: string,
   tested: string[][],
   homework: number[],
+  used: string[],
   key: string,
   correct: number,
   total: number,
@@ -33,7 +35,7 @@ export async function finishMemoryReview(
   });
   if (!saved) return NOT_SAVED;
   try {
-    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 60), firsts.slice(0, 60)));
+    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 60), firsts.slice(0, 60), new Set(used)));
   } catch (e) {
     console.error("memory not saved", e);
   }

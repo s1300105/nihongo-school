@@ -234,16 +234,18 @@ function Play({
   useEffect(() => {
     if (!playName || back) return;
     if (reward) halfway.clear();
-    else if (first.size && !quit)
+    else if (first.size && !quit) {
+      const at = checked && pos + 1 < queue.length ? pos + 1 : pos; // (what is answered is not asked again)
       halfway.write(
         keep(
           playName,
           print,
-          { queue, pos, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key },
+          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key },
           Date.now(),
         ),
       );
-  }, [playName, print, back, reward, first, queue, pos, skipped, mended, saver, quit]);
+    }
+  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit]);
   const goOn = (from: Halfway | null) => {
     if (from) {
       setQueue(from.queue);

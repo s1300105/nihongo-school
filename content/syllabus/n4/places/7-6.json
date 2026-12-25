@@ -58,7 +58,8 @@
     ["数学の問題は複雑です。", "Math problems are complicated."],
     ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."],
     ["この法律は複雑です。", "This law is complicated."],
-    ["御主人は公務員ですか。", "Is your husband a government worker?"]
+    ["御主人は公務員ですか。", "Is your husband a government worker?"],
+    ["先生に、丁寧に話すように言われました。", "The teacher told me to speak politely.", ["丁寧に話すように、先生に言われました。"]]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],

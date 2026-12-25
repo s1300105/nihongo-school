@@ -55,7 +55,9 @@
     ["適当な席に座ってください。", "Please sit in any suitable seat."],
     ["客のじゃまにならないようにします。", "I'll make sure I don't get in the guests' way."],
     ["適当な部屋は一つしかありません。", "There is only one suitable room."],
-    ["早く謝りなさい。", "Apologize quickly."]
+    ["早く謝りなさい。", "Apologize quickly."],
+    ["早く謝ってほしいです。", "I want them to apologize soon."],
+    ["子どもが謝りはじめました。", "The child started to apologize."]
   ],
   "dialogue": [
     ["nekomata", "あの……部屋が一つ足りないんです。", "Um… we're one room short."],

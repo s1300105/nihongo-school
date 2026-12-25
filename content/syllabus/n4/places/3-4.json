@@ -59,7 +59,9 @@
     ["寒いので、暖房をつけました。", "I turned on the heating because it was cold."],
     ["夏は冷房をつけます。", "In summer I turn on the air conditioning."],
     ["汚れた布団を押し入れに入れてある。", "The dirty futon has been put in the closet.", ["押し入れに汚れた布団を入れてある。"]],
-    ["新しい棚がほしい。", "I want a new shelf."]
+    ["新しい棚がほしい。", "I want a new shelf."],
+    ["子どものような人形です。", "It's a doll that looks like a child."],
+    ["どこに布団があるか、教えてください。", "Please tell me where the futons are.", ["布団がどこにあるか、教えてください。"]]
   ],
   "dialogue": [
     ["zashiki", "ここが私の部屋だよ。", "This is my room."],

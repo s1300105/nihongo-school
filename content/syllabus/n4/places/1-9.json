@@ -63,7 +63,9 @@
     ["そろそろ帰りの時間です。", "It's almost time to head back."],
     ["さっき、港に戻りました。", "I just got back to the harbor.", ["港にさっき戻りました。"]],
     ["今度、港で友達を迎えます。", "Next time, I'll meet my friend at the harbor.", ["今度、友達を港で迎えます。", "港で今度友達を迎えます。", "港で友達を今度迎えます。", "友達を今度、港で迎えます。", "友達を港で今度迎えます。"]],
-    ["最後の荷物を届けて、安心しました。", "I delivered the last package and felt relieved."]
+    ["最後の荷物を届けて、安心しました。", "I delivered the last package and felt relieved."],
+    ["迎えに来てくれてありがとうございます。", "Thank you for coming to meet me."],
+    ["五時までに戻ります。", "I'll be back by 5:00."]
   ],
   "dialogue": [
     ["ittan", "おじいさんの荷物、間に合った？", "Did the old man's package make it in time?"],

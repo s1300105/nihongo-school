@@ -62,7 +62,11 @@
     ["獏さんに、もっと眠るように言いました。", "I told Baku to sleep more.", ["もっと眠るように獏さんに言いました。"]],
     ["疲れているのに、眠れません。", "Even though I'm tired, I can't sleep."],
     ["昨日は十時間も眠りました。", "Yesterday I slept a whole 10 hours."],
-    ["電気をつけたまま、眠りました。", "I slept with the light on."]
+    ["電気をつけたまま、眠りました。", "I slept with the light on."],
+    ["今日は十時間も眠りました。", "I slept for ten hours today."],
+    ["獏さんは寝坊したらしいです。", "It seems Baku overslept."],
+    ["早く眠るように言いました。", "I told them to go to sleep early."],
+    ["電気をつけたまま眠りました。", "I fell asleep with the light on."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],

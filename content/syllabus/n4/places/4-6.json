@@ -52,7 +52,8 @@
     ["お茶または水はいかがですか。", "Would you like green tea or water?", ["水またはお茶はいかがですか。"]],
     ["計画を立てるなら、今です。", "If you're going to make a plan, now is the time."],
     ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."],
-    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."]
+    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."],
+    ["別の村に行くことになりました。", "It's been decided that I'll go to a different village."]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],

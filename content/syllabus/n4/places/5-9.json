@@ -59,7 +59,8 @@
     ["みかんのような色に塗りました。", "I painted it a color like mandarin oranges."],
     ["船を明るい色に塗ることになりました。", "It's been decided that we'll paint the boats a bright color.", ["明るい色に船を塗ることになりました。"]],
     ["市民は、市の歴史を習います。", "The citizens learn the history of their city."],
-    ["地理と歴史の本を読みます。", "I read books about geography and history.", ["歴史と地理の本を読みます。"]]
+    ["地理と歴史の本を読みます。", "I read books about geography and history.", ["歴史と地理の本を読みます。"]],
+    ["習った歴史を忘れないようにします。", "I'll try not to forget the history I learned."]
   ],
   "dialogue": [
     ["ningyo", "見て！今日は、港まで一人で歩けたよ。", "Look! I walked to the harbor all by myself today."],

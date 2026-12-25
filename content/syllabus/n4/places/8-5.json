@@ -65,7 +65,13 @@
     ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
     ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."],
     ["政治のリポートを書きました。", "I wrote a report on politics."],
-    ["工業の歴史をリポートに書きます。", "I'll write about the history of manufacturing in a report.", ["リポートに工業の歴史を書きます。"]]
+    ["工業の歴史をリポートに書きます。", "I'll write about the history of manufacturing in a report.", ["リポートに工業の歴史を書きます。"]],
+    ["この日記を翻訳していただけませんか。", "Could you please translate this diary?"],
+    ["小説を読みおわりました。", "I finished reading the novel."],
+    ["辞典で調べる必要があります。", "I need to look it up in a dictionary."],
+    ["小説を読もうとしましたが、眠くなりました。", "I tried to read a novel, but I got sleepy."],
+    ["小説ばかり読んでいます。", "I read nothing but novels."],
+    ["日記を持ってきてよかったです。", "I'm glad I brought my diary."]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

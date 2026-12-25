@@ -58,7 +58,8 @@
     ["雨がふりそうです。", "It looks like rain."],
     ["かっぱさんは楽しそうです。", "Kappa looks like he's having fun."],
     ["ケーキをもらって、うれしいです。", "I'm happy to get cake."],
-    ["茶屋に戻って、ケーキを食べました。", "I went back to the teahouse and ate cake."]
+    ["茶屋に戻って、ケーキを食べました。", "I went back to the teahouse and ate cake."],
+    ["かっぱさんは、このケーキがおいしいと言っていました。", "Kappa said this cake is delicious."]
   ],
   "dialogue": [
     ["karakasa", "何にしますか。", "What would you like?"],

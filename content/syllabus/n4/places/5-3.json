@@ -55,7 +55,8 @@
     ["この坂はだいぶ歩きにくいです。", "This slope is quite hard to walk on."],
     ["この道は進みにくいです。", "It's hard to make progress along this road."],
     ["できるだけ歩きやすい道を通ります。", "I'll take a road that's as easy to walk on as possible."],
-    ["真ん中を歩いたほうがいいですよ。", "You'd better walk in the middle.", ["真ん中を歩いたほうがいいです。"]]
+    ["真ん中を歩いたほうがいいですよ。", "You'd better walk in the middle.", ["真ん中を歩いたほうがいいです。"]],
+    ["駅の近くに駐車場を作ることになりました。", "It's been decided to build a parking lot near the station.", ["駐車場を駅の近くに作ることになりました。"]]
   ],
   "dialogue": [
     ["ningyo", "この坂は急ですね。", "This slope is steep."],

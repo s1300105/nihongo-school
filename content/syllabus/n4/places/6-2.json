@@ -50,7 +50,8 @@
     ["痩せても、負けません。", "Even if I lose weight, I won't lose."],
     ["この町は太鼓が盛んです。ねっしんに練習します。", "Taiko is popular in this town. We practice hard."],
     ["一生懸命練習して、太鼓が打てるようになりました。", "I practiced as hard as I could, and now I can play the drum."],
-    ["明日の試合に負けるかもしれない。", "I might lose tomorrow's contest."]
+    ["明日の試合に負けるかもしれない。", "I might lose tomorrow's contest."],
+    ["試合に負けないようにします。", "I'll try not to lose the match."]
   ],
   "dialogue": [
     ["oni", "明日は隣の町と太鼓の試合なんだ。", "Tomorrow there's a drum contest with the next town."],

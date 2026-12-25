@@ -57,7 +57,8 @@
     ["祖母はいつも元気です。", "My grandmother is always well."],
     ["祖父が壊した時計が残っています。", "The clock my grandfather broke is still there."],
     ["風で倒れた木の枝が折れています。", "The branches of the tree that fell in the wind are broken."],
-    ["押し入れに祖父の本が残っています。", "Grandfather's books are still in the closet.", ["祖父の本が押し入れに残っています。"]]
+    ["押し入れに祖父の本が残っています。", "Grandfather's books are still in the closet.", ["祖父の本が押し入れに残っています。"]],
+    ["花が残っているかどうか、見てください。", "Please look and see whether any flowers are left."]
   ],
   "dialogue": [
     ["zashiki", "夕方だね。門の電気が付いているよ。", "It's evening. The light at the gate is on."],

@@ -49,7 +49,9 @@
     ["景色がいい海岸で、カサさんが私たちを迎えました。", "Kasa welcomed us at the beach with a nice view.", ["カサさんが私たちを景色がいい海岸で迎えました。", "カサさんが景色がいい海岸で私たちを迎えました。"]],
     ["景色を見たり、写真を撮ったりしました。", "I looked at the view, took photos and so on.", ["写真を撮ったり、景色を見たりしました。"]],
     ["「青い海」という茶屋から、海が見えます。", "You can see the sea from a teahouse called Blue Sea."],
-    ["海の音は静かじゃないです。", "The sound of the sea isn't quiet."]
+    ["海の音は静かじゃないです。", "The sound of the sea isn't quiet."],
+    ["景色を見せてくれてありがとう。", "Thank you for showing me the view."],
+    ["友達は、海が見えると言っていました。", "My friend said you can see the sea."]
   ],
   "dialogue": [
     ["karakasa", "いらっしゃいませ。茶屋のカサです。", "Welcome. I'm Kasa, from the teahouse."],

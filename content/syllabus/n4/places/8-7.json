@@ -75,7 +75,8 @@
     ["アジアに行ったらどうですか。", "Why don't you go to Asia?"],
     ["世界の産業の本を読みます。", "I read books about the world's industries."],
     ["この町は、車の生産と輸出が盛んです。", "This town is big on producing and exporting cars.", ["この町は、車の輸出と生産が盛んです。"]],
-    ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."]
+    ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."],
+    ["アジアの国に行くことがあります。", "I sometimes go to countries in Asia."]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],

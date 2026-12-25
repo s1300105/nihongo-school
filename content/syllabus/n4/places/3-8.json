@@ -68,7 +68,9 @@
     ["入学の前に、勉強を始めます。", "I'll start studying before entering school.", ["勉強を入学の前に始めます。"]],
     ["将来も、この家で元気に生きたいです。", "In the future too, I want to live in this house in good health.", ["将来も元気にこの家で生きたいです。"]],
     ["妻と相談して、決めました。", "I talked it over with my wife and decided."],
-    ["息子の入学が決まりました。", "It's been decided that my son will enter the school."]
+    ["息子の入学が決まりました。", "It's been decided that my son will enter the school."],
+    ["続けるかどうか、相談します。", "I'll talk over whether to continue."],
+    ["いつ卒業するか、決めました。", "I've decided when I'll graduate."]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

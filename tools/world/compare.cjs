@@ -72,6 +72,28 @@ const { chromium } = require("playwright-core"),
     phone && /^--phone=(portrait|landscape)-(100|130)$/.exec(phone);
   if (phone && (!layout || !inspect || process.argv.includes("--mobile")))
     throw Error("Use --markers --phone=portrait-130 or landscape-100/130");
+  const market = process.argv.includes("--market-27");
+  if (
+    market &&
+    (!scan || summerScan || selection !== "--towns=market" || !phone)
+  )
+    throw Error(
+      "--market-27 requires --n5-scan --towns=market --markers --phone=orientation-percent",
+    );
+  const count = market ? 27 : 9;
+  const progress = market
+    ? `
+    import {placeStops} from "./lib/journey";
+    import {squaresOf} from "./lib/lesson/order";
+    const parts = squaresOf(7);
+    const places = Array.from({length:9}, (_,i) => ({
+      id:"p"+i, seq:i, town:2, number:i+1, name:"Place "+(i+1),
+      practice:7, hasContent:true, done:parts.slice(0,Math.max(0,+d-i*3)).flat()
+    }));
+    const stops = placeStops(places,places[Math.floor(+d/3)]);
+    if(stops.length!==27 || stops[+d].state!=="current") throw Error("Invalid market progress");
+  `
+    : "const stops=undefined;";
   const css = layout && (await require("./phone.cjs").styles(base, layout[2]));
   const mobile = process.argv.includes("--mobile");
   const [before, after, out] = scan
@@ -91,6 +113,7 @@ const { chromium } = require("playwright-core"),
             flag !== stop &&
             flag !== phone &&
             ![
+              "--market-27",
               "--resume",
               "--low",
               "--vulkan",
@@ -125,7 +148,7 @@ const { chromium } = require("playwright-core"),
       nodePaths: require.resolve.paths("three"),
       alias: { react: path.dirname(require.resolve("react/package.json")) },
       stdin: {
-        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');createRoot(document.body).render(<main className="${phone ? "px-4 sm:px-6" : ""}"><JourneyMap region={region} done={+d} quality={q}/></main>)`,
+        contents: `import {createRoot} from 'react-dom/client';import {JourneyMap} from './components/journey/map';let [region,q,d]=location.search.slice(1).split(',');${progress}createRoot(document.body).render(<main className="${phone ? "px-4 sm:px-6" : ""}"><JourneyMap region={region} done={+d} stops={stops} quality={q}/></main>)`,
         loader: "tsx",
         resolveDir: base,
       },
@@ -378,7 +401,7 @@ const { chromium } = require("playwright-core"),
     let index = process.argv.includes("--reverse") ? 1 : 0;
 
     for (const d of scan
-      ? Array.from({ length: walk || first ? 1 : 9 }, (_, i) =>
+      ? Array.from({ length: walk || first ? 1 : count }, (_, i) =>
           stop ? Number(stop.slice(7)) - 1 : i,
         )
       : harbor
@@ -460,63 +483,66 @@ const { chromium } = require("playwright-core"),
               path.join(out, phase, t + q + "-mask.png"),
               Buffer.from(mask.split(",")[1], "base64"),
             );
-            await page.evaluate(async (phone) => {
-              const el = document.querySelector("[data-tiles]");
-              const image = new Image();
-              image.src = window.shot;
-              await image.decode();
-              el.style.backgroundImage = "url(" + window.shot + ")";
-              el.style.backgroundSize = "100% 100%";
-              if (phone) {
-                const box = el.getBoundingClientRect();
-                const buttons = Array.from(
-                  el.querySelectorAll("button[aria-pressed]"),
-                );
-                const selected = buttons.findIndex(
-                  (b) => b.getAttribute("aria-pressed") === "true",
-                );
-                if (selected < 0 || buttons.length !== 9)
-                  throw Error("Check place count");
-                const marks = buttons.map((b) => {
-                  const r = b.getBoundingClientRect();
-                  return {
-                    x: r.left - box.left - el.clientLeft,
-                    y: r.top - box.top - el.clientTop,
-                    w: r.width,
-                    h: r.height,
-                    visible:
-                      getComputedStyle(b).visibility === "visible" &&
-                      Number(getComputedStyle(b).opacity) > 0,
+            await page.evaluate(
+              async ({ phone, count, d }) => {
+                const el = document.querySelector("[data-tiles]");
+                const image = new Image();
+                image.src = window.shot;
+                await image.decode();
+                el.style.backgroundImage = "url(" + window.shot + ")";
+                el.style.backgroundSize = "100% 100%";
+                if (phone) {
+                  const box = el.getBoundingClientRect();
+                  const buttons = Array.from(
+                    el.querySelectorAll("button[aria-pressed]"),
+                  );
+                  const selected = buttons.findIndex(
+                    (b) => b.getAttribute("aria-pressed") === "true",
+                  );
+                  if (selected !== d || buttons.length !== count)
+                    throw Error("Check place count");
+                  const marks = buttons.map((b) => {
+                    const r = b.getBoundingClientRect();
+                    return {
+                      x: r.left - box.left - el.clientLeft,
+                      y: r.top - box.top - el.clientTop,
+                      w: r.width,
+                      h: r.height,
+                      visible:
+                        getComputedStyle(b).visibility === "visible" &&
+                        Number(getComputedStyle(b).opacity) > 0,
+                    };
+                  });
+                  window.marker = {
+                    selected,
+                    marks,
+                    w: el.clientWidth,
+                    h: el.clientHeight,
                   };
-                });
-                window.marker = {
-                  selected,
-                  marks,
-                  w: el.clientWidth,
-                  h: el.clientHeight,
-                };
-                el.append(...buttons);
+                  el.append(...buttons);
+                  for (const child of el.children)
+                    if (!buttons.includes(child)) child.style.display = "none";
+                  return;
+                }
+                el.append(...el.querySelectorAll("button[aria-pressed]"));
                 for (const child of el.children)
-                  if (!buttons.includes(child)) child.style.display = "none";
-                return;
-              }
-              el.append(...el.querySelectorAll("button[aria-pressed]"));
-              for (const child of el.children)
-                if (!child.matches("button[aria-pressed]"))
-                  child.style.display = "none";
-              const btn = el.querySelector('button[aria-pressed="true"]');
-              if (!btn) throw Error("No selected place");
-              const { x, y, width, height } = btn.getBoundingClientRect();
-              if (!width || !height) throw Error("Empty marker");
-              window.marker = {
-                x,
-                y,
-                width,
-                height,
-                shown: getComputedStyle(btn).visibility === "visible",
-                label: btn.getAttribute("aria-label"),
-              };
-            }, !!phone);
+                  if (!child.matches("button[aria-pressed]"))
+                    child.style.display = "none";
+                const btn = el.querySelector('button[aria-pressed="true"]');
+                if (!btn) throw Error("No selected place");
+                const { x, y, width, height } = btn.getBoundingClientRect();
+                if (!width || !height) throw Error("Empty marker");
+                window.marker = {
+                  x,
+                  y,
+                  width,
+                  height,
+                  shown: getComputedStyle(btn).visibility === "visible",
+                  label: btn.getAttribute("aria-label"),
+                };
+              },
+              { phone: !!phone, count, d },
+            );
             await page.locator("[data-tiles]").screenshot({
               path: path.join(out, phase, t + q + "-marks.png"),
             });

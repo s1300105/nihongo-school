@@ -12,6 +12,18 @@ describe("word quiz", () => {
     expect(shortMeaning("shop")).toBe("shop");
   });
 
+  it("keeps a short note that tells two words apart (review-76)", () => {
+    expect(shortMeaning("to stand (something) up")).toBe("to stand (something) up");
+    expect(shortMeaning("that (over there); yonder")).toBe("that (over there)");
+  });
+
+  it("plays the word's own recording after a picture (review-76)", () => {
+    const words = Array.from({ length: 12 }, (_, i) => w(i, { picture: `/words/V${i}.webp` }));
+    const asked = quizExercises(words, 3).exercises.flatMap((x) => (x.kind === "choice" && x.picture ? [x] : []));
+    expect(asked.length).toBeGreaterThan(0);
+    for (const x of asked) expect([x.sayAfter, x.spoken]).toEqual([`${x.options[x.answer]}・${x.spoken}`, x.options[x.answer].replace("語", "ご")]);
+  });
+
   it("asks ten questions with four different choices, one of them right", () => {
     const words = Array.from({ length: 20 }, (_, i) => w(i, i % 4 === 0 ? { picture: `/words/V${i}.webp` } : {}));
     const { exercises, items } = quizExercises(words, 3);

@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #948 |
 | 関係する文書 | [辞書とクイズ80語 #928](https://github.com/s1300105/nihongo-school/pull/928#issuecomment-8059416188) |
 
 1. `apps/web/src/lib/lesson/quiz.ts` で短い補足を残してください。「立てる」が “to stand (something) up” から “to stand up” になると「立つ」と混ざります。「通う」の regularly も同じです。日本語の答えが出てしまう注記は除きます。

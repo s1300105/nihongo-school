@@ -17,10 +17,10 @@
     }
   },
   "sentences": [
-    ["プレゼントをきれいな紙で包みました。", "I wrapped the present in pretty paper.", ["きれいな紙でプレゼントを包みました。"]],
+    ["プレゼントをきれいな紙で包みました。", "I wrapped the present in pretty paper.", ["きれいな紙でプレゼントを包みました。", "贈り物をきれいな紙で包みました。", "きれいな紙で贈り物を包みました。"]],
     ["この本を包んでください。", "Please wrap this book."],
     ["店の人が品物を包みました。", "The shop assistant wrapped the goods."],
-    ["贈り物ですから、包みましょうか。", "It's a gift, so shall I wrap it?"],
+    ["贈り物ですから、包みましょうか。", "It's a gift, so shall I wrap it?", ["贈り物ですので、包みましょうか。"]],
     ["白い糸を買いました。", "I bought white thread."],
     ["この糸は長いです。", "This thread is long."],
     ["赤い糸と青い糸があります。", "There's red thread and blue thread.", ["青い糸と赤い糸があります。"]],
@@ -35,7 +35,7 @@
     ["絹の糸を工場に送りました。", "We sent silk thread to the factory.", ["工場に絹の糸を送りました。"]],
     ["好きな色を選んでください。", "Please choose a color you like."],
     ["どれを選びましたか。", "Which one did you choose?"],
-    ["プレゼントを選ぶのは難しいです。", "Choosing a present is hard."],
+    ["プレゼントを選ぶのは難しいです。", "Choosing a present is hard.", ["贈り物を選ぶのは難しいです。"]],
     ["かっぱさんは青いハンカチを選びました。", "Kappa chose a blue handkerchief."],
     ["この木綿は柔らかいです。", "This cotton is soft."],
     ["柔らかいパンが好きです。", "I like soft bread."],

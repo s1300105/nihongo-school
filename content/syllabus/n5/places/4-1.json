@@ -49,7 +49,7 @@
     ["はい、いってらっしゃい。", "OK, take care."],
     ["いってらっしゃい、かっぱさん。", "Take care, Kappa."],
     ["かっぱさん、いってらっしゃい。駅は向こうですよ。", "Take care, Kappa. The station is that way.", ["かっぱさん、いってらっしゃい。駅は向こうです。"]],
-    ["はい、洗濯は終わりました。", "Yes, the washing is done."],
+    ["はい、洗濯は終わりました。", "Yes, the washing is done.", ["ええ、洗濯は終わりました。"]],
     ["洗濯は八時からです。", "The washing starts at 8:00."],
     ["私は掃除が嫌いです。", "I don't like cleaning.", ["掃除が嫌いです。"]],
     ["掃除は何時に終わりますか。", "What time does the cleaning end?"],

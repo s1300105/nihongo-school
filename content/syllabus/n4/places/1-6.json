@@ -59,7 +59,7 @@
     ["会議は九時半までです。", "The meeting goes on until 9:30."],
     ["会議が長いです。", "The meeting is long."],
     ["会議室は事務所のとなりです。", "The meeting room is next to the office."],
-    ["会議室に人がたくさんいます。", "There are a lot of people in the meeting room.", ["人が会議室にたくさんいます。", "会議室にたくさん、人がいます。", "人がたくさん、会議室にいます。"]],
+    ["会議室に人がたくさんいます。", "There are a lot of people in the meeting room.", ["人が会議室にたくさんいます。", "会議室にたくさん、人がいます。", "人がたくさん、会議室にいます。", "会議室に人が大勢います。", "人が会議室に大勢います。", "会議室に大勢、人がいます。", "人が大勢、会議室にいます。"]],
     ["会議室で待ってください。", "Please wait in the meeting room."],
     ["社長は会議室にいます。", "The company president is in the meeting room."],
     ["社長に連絡しました。", "I got in touch with the company president."],
@@ -70,7 +70,7 @@
     ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese.", ["日本語をきつねさんに教えてもらいました。"]],
     ["受付の人にあいさつをしました。", "I greeted the person at the reception desk.", ["あいさつを受付の人にしました。"]],
     ["運転手さんに連絡しました。", "I contacted the driver."],
-    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."],
+    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key.", ["社長が会議室の鍵をくれました。"]],
     ["「青い海」という船から連絡がありました。", "There was a message from a ship called the Blue Sea."]
   ],
   "dialogue": [

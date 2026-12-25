@@ -42,7 +42,7 @@
     ["明るい部屋が好きです。", "I like bright rooms."],
     ["部屋が暗いです。電気をつけてください。", "The room is dark. Please turn on the light."],
     ["暗い道は危ないです。", "Dark roads are dangerous."],
-    ["この部屋は少し暗いです。", "This room is a little dark."],
+    ["この部屋は少し暗いです。", "This room is a little dark.", ["この部屋はちょっと暗いです。"]],
     ["電気を消してもいいですか。", "May I turn off the light?"],
     ["電気はドアの横です。", "The light switch is beside the door."],
     ["かっぱさんはベッドの上にいます。", "Kappa is on the bed."],

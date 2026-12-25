@@ -132,7 +132,7 @@
     ["甘い物は好きですか。", "Do you like sweet things?"],
     ["甘い物が嫌いです。", "I don't like sweet things."],
     ["おいしいですか。", "Is it good?"],
-    ["はい、おいしいです。", "Yes, it's delicious."],
+    ["はい、おいしいです。", "Yes, it's delicious.", ["ええ、おいしいです。"]],
     ["この魚はおいしいです。", "This fish is delicious."],
     ["そのパンはおいしいですか。", "Is that bread good?"],
     ["あの店のカレーはおいしいです。", "The curry at that shop over there is delicious."],

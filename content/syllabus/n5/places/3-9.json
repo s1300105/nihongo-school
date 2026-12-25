@@ -32,7 +32,7 @@
   "sentences": [
     ["私の財布はどこにありますか。", "Where is my wallet?"],
     ["切符はありますか。", "Do you have the tickets?"],
-    ["はい、二枚あります。", "Yes, I have two."],
+    ["はい、二枚あります。", "Yes, I have two.", ["ええ、二枚あります。"]],
     ["お金がありません。", "I don't have any money."],
     ["この店にパンはありません。", "This shop has no bread."],
     ["箱の中に何がありますか。", "What is in the box?", ["何が箱の中にありますか。"]],

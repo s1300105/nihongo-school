@@ -34,7 +34,7 @@
     ["どの乗り物が好きですか。", "Which vehicle do you like?"],
     ["島には乗り物が少ないです。", "There are few vehicles on the island."],
     ["急行に乗りました。", "I took the express."],
-    ["急行は駅に止まりません。", "The express doesn't stop at the station."],
+    ["急行はこの駅に止まりません。", "The express doesn't stop at this station."],
     ["急行で一時間かかります。", "It takes an hour by express."],
     ["特急は速いです。", "The limited express is fast."],
     ["事故で、特急が止まりました。", "The limited express stopped because of an accident.", ["特急が事故で止まりました。"]],

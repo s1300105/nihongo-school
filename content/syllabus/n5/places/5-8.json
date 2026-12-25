@@ -45,7 +45,7 @@
     ["この店とあの店は違います。", "This stall and that one over there are different.", ["あの店とこの店は違います。", "あの店はこの店と違います。", "この店はあの店と違います。"]],
     ["村の花火と違いますね。", "It's different from the fireworks in the village, isn't it?"],
     ["もっと大きい花火を見たいです。", "I want to see bigger fireworks."],
-    ["もっとゆっくりおねがいします。", "More slowly, please."],
+    ["もっと水をください。", "More water, please.", ["もっと水をおねがいします。", "水をもっとください。", "水をもっとおねがいします。"]],
     ["もっと食べますか。", "Will you eat more?"],
     ["もっと前に行きましょう。", "Let's go further forward.", ["もっと前へ行きましょう。"]],
     ["ここは低いですね。", "It's low here, isn't it?"],

@@ -23,7 +23,7 @@
     ["私の家族は五人です。", "There are five people in my family."],
     ["家族は何人ですか。", "How many people are in your family?"],
     ["船の人の家族は八人です。", "The boatman's family has eight people."],
-    ["家族の写真を見せてください。", "Please show me a photo of your family."],
+    ["家族にはがきを出しました。", "I sent a postcard to my family.", ["はがきを家族に出しました。"]],
     ["これは私の家族の写真です。", "This is a photo of my family."],
     ["家族に手紙を書きます。", "I'll write a letter to my family.", ["手紙を家族に書きます。"]],
     ["家族は国に住んでいます。", "My family lives in my home country."],

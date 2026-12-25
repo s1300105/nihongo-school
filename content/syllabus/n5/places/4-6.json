@@ -24,7 +24,7 @@
   "sentences": [
     ["海は遠いですか。", "Is the sea far?"],
     ["海まで電車で一時間かかります。", "It takes an hour to get to the sea by train."],
-    ["海は大きいですね。", "The sea is big, isn't it?"],
+    ["海で魚を食べたいです。", "I want to eat fish at the sea.", ["魚を海で食べたいです。"]],
     ["村に海はありません。", "There's no sea in the village."],
     ["ここから海までは遠いです。", "It's far from here to the sea.", ["海まではここから遠いです。"]],
     ["水が欲しいです。", "I want some water."],
@@ -58,7 +58,7 @@
     ["日本の音楽を聞きたいです。", "I want to listen to Japanese music."],
     ["かっぱさんと一緒に写真を撮りたいです。", "I want to take a photo together with Kappa.", ["写真をかっぱさんと一緒に撮りたいです。", "一緒にかっぱさんと写真を撮りたいです。"]],
     ["海で遊びたいです。", "I want to play in the sea."],
-    ["一緒に海に行きませんか。", "Would you like to go to the sea together?", ["海に一緒に行きませんか。"]],
+    ["海で友達と遊びました。", "I played with my friends at the sea.", ["友達と海で遊びました。"]],
     ["海の写真が欲しいです。", "I want a photo of the sea."],
     ["この雑誌はいくらですか。", "How much is this magazine?"],
     ["紙を一枚ください。", "One sheet of paper, please."],

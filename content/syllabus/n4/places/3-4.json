@@ -27,7 +27,7 @@
     ["かっぱさんは押し入れに入りました。", "Kappa got into the closet."],
     ["押し入れの中は暗いです。", "It's dark inside the closet."],
     ["布団で寝ます。", "I sleep on a futon."],
-    ["布団を外に出しました。", "I put the futon outside.", ["外に布団を出しました。"]],
+    ["布団で寝るのが好きです。", "I like sleeping on a futon."],
     ["この布団は柔らかいです。", "This futon is soft."],
     ["夏の布団は薄いです。", "Summer futons are thin."],
     ["棚に本があります。", "There are books on the shelf.", ["本が棚にあります。"]],

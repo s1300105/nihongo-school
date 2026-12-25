@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-25 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-25 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [#908](https://github.com/s1300105/nihongo-school/pull/908)、[#877 の再点検](https://github.com/s1300105/nihongo-school/pull/877#issuecomment-8053492065) |

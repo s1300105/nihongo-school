@@ -299,7 +299,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
       </Asks>
       ) : null}
       <Options options={x.options} readings={x.readings} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
-      {checked && x.sayAfter ? <HearIt text={x.sayAfter} /> : null}
+      {checked && x.sayAfter ? <HearIt text={x.sayAfter} spoken={x.spoken} /> : null}
     </div>
   );
 }
@@ -618,9 +618,9 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
           ))}
         </span>
       </div>
-      {/* (rows of one height, so the two sides line up) */}
+      {/* (rows of one height, so the two sides line up; and columns that keep to their half, however long a word is) */}
       <div className="grid grid-cols-2 gap-3">
-        <ul className="grid auto-rows-fr gap-3">
+        <ul className="grid grid-cols-1 auto-rows-fr gap-3">
           {x.pairs.map((p, i) => (
             <li key={p.ja}>
               <button
@@ -638,7 +638,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
             </li>
           ))}
         </ul>
-        <ul className="grid auto-rows-fr gap-3">
+        <ul className="grid grid-cols-1 auto-rows-fr gap-3">
           {right.map((p, i) => (
             <li key={p.en}>
               <button type="button" disabled={found.has(p.en)} onClick={() => setRightPick(i)} aria-pressed={rightPick === i} className={`text-[16px] ${cell(found.has(p.en), rightPick === i, miss?.r === i)}`}>

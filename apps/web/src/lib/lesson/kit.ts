@@ -8,6 +8,7 @@ import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
+import { soundOf } from "./sound";
 import { plain } from "./tiles";
 
 // Particles a gap can ask for, and the ones that can often stand in for each other (never offered as wrong).
@@ -118,6 +119,12 @@ export const alike = (a: Pick<BuiltWord, "code" | "label" | "meaning" | "picture
   sameMeaning(a, b) ||
   (BROADER[a.label] ?? []).includes(b.label) ||
   (BROADER[b.label] ?? []).includes(a.label);
+
+/** Whether a text sounds different from this one: only such a one can be wrong when the sentence is heard. */
+export const unlike = (ja: string) => {
+  const sound = soundOf(ja);
+  return (x: string) => soundOf(x) !== sound;
+};
 
 /** Where each tile of a sentence starts in its text (null if the tiles do not spell it). */
 export function tileSpots(s: Pick<BuiltSentence, "ja" | "tiles">): { tile: string; at: number }[] | null {
@@ -384,19 +391,21 @@ export function makeKit(ctx: KitContext) {
     return [...out];
   };
   /** Wrong sentences for a word's sentence: the same sentence with other words in the word's place — or, while
-   * kana are being learned (no sentence is cut then), other sentences the student can read. */
-  const otherSentences = (w: BuiltWord, c: InSentence) => {
-    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).slice(0, 3);
-    return swapped(w, c, 30).slice(0, 3);
+   * kana are being learned (no sentence is cut then), other sentences the student can read. When the sentence is only
+   * `heard`, never one that sounds the same (この橋・この箸). */
+  const otherSentences = (w: BuiltWord, c: InSentence, heard = false) => {
+    const apart = heard ? unlike(c.s.ja) : () => true;
+    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).filter(apart).slice(0, 3);
+    return swapped(w, c, 30).filter(apart).slice(0, 3);
   };
   /** Hear the sentence; pick it among the same sentence with other words in the word's place — or, when too few of
    * those make sense, other sentences with the same word, so that hearing the word is not enough. */
   const hear = (w: BuiltWord): Exercise => {
     const c = inSentence(w, (s) => !recent.includes(s.ja));
     if (c && recent.includes(c.s.ja)) return wordFor(w);
-    let others = c ? otherSentences(w, c) : [];
+    let others = c ? otherSentences(w, c, true) : [];
     if (c && others.length < 2 && !gated) {
-      const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && plain(x.ja) !== plain(c.s.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
+      const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && unlike(c.s.ja)(x.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
       others = [...others, ...shuffle([...new Set(same.map((x) => x.ja))], rand)].slice(0, 3);
     }
     if (!c || others.length < 2) return meaningOf(w);
@@ -612,22 +621,30 @@ export function makeKit(ctx: KitContext) {
     return { x, s: target.x };
   };
   /** What a sentence means, from the meanings of other readable sentences. */
-  const sentenceMeaning = (s: BuiltSentence, near = false): Exercise => {
+  const sentenceMeaning = (s: BuiltSentence, near = false, heard = false): Exercise => {
+    // (`heard`: nor the meaning of a sentence that sounds the same)
+    const others = heard ? ctx.sentences.filter((x) => x === s || unlike(s.ja)(x.ja)) : ctx.sentences;
     // (`near`: wrong meanings from sentences that share a word with it, so that reading one word is not enough)
-    const close = near ? ctx.sentences.filter((x) => x.ja !== s.ja && x.words.some((c) => s.words.includes(c))).map((x) => x.en) : [];
-    const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : ctx.sentences.map((x) => x.en));
+    const close = near ? others.filter((x) => x.ja !== s.ja && x.words.some((c) => s.words.includes(c))).map((x) => x.en) : [];
+    const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : others.map((x) => x.en));
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** What a sentence means when it is only heard: its text comes with the answer. (One line, in the voice every
    * sentence is recorded in.) */
   const heardMeaning = (s: BuiltSentence): Exercise | null => {
-    const x = sentenceMeaning(s, true);
+    const x = sentenceMeaning(s, true, true);
     return x.kind === "choice" ? { kind: "comprehend", lines: [{ name: "you", side: "a", ja: s.ja, en: s.en }], question: "What does it mean?", options: x.options, answer: x.answer } : null;
   };
-  /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). */
+  /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). A spare tile never
+   * makes a second right answer: へ beside に (町に行きます・町へ行きます) or に beside へ, and when the sentence is
+   * heard, a tile that sounds like one of its own (誰・だれ, 雨・飴), as only the sentence itself is right then. */
   const build = (s: BuiltSentence, heard: boolean): Exercise => {
     const own = new Set(s.tiles.map(plain));
-    const spare = shuffle([...new Set(ctx.sentences.filter((o) => o !== s).flatMap((o) => o.tiles))].filter((t) => !own.has(plain(t))), rand).slice(
+    const spots = heard ? tileSpots(s) : null;
+    const sounds = new Set(!heard ? [] : spots ? spots.map((t) => soundOf(s.ja, t.at, t.at + t.tile.length)) : s.tiles.map((t) => soundOf(t)));
+    const wrong = (t: string) =>
+      !own.has(plain(t)) && !(t === "へ" && own.has("に")) && !(t === "に" && own.has("へ")) && !(heard && sounds.has(soundOf(t)));
+    const spare = shuffle([...new Set(ctx.sentences.filter((o) => o !== s).flatMap((o) => o.tiles))].filter(wrong), rand).slice(
       0,
       Math.min(3, Math.max(2, Math.ceil(s.tiles.length / 2))),
     );

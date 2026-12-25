@@ -48,7 +48,7 @@ export function onceSaver<T>(failed: (out: T) => boolean) {
     }
   };
   return {
-    key: playKey(),
+    key: playKey(), // (a play taken up again goes on with the key it had: lib/lesson/resume.ts)
     request: (save: () => Promise<T>) => (state === "idle" ? run(save) : undefined),
     retry: (save: () => Promise<T>) => (state === "failed" ? run(save) : undefined),
     get state() {

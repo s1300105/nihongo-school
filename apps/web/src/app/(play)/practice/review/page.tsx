@@ -10,7 +10,7 @@ import { finishMemoryReview } from "./actions";
  * `?rank=`: of the rank the student chose on the practice page. */
 export default async function MemoryReviewPage({ searchParams }: { searchParams: Promise<{ rank?: string | string[] }> }) {
   const [s, { rank }] = await Promise.all([requireSession(), searchParams]);
-  const review = await loadReview(s, Math.floor(Date.now() / 1000), typeof rank === "string" ? rank : undefined);
+  const review = await loadReview(s, typeof rank === "string" ? rank : undefined);
   if (!review || !review.exercises.length) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-5 p-6 text-center">
@@ -33,6 +33,7 @@ export default async function MemoryReviewPage({ searchParams }: { searchParams:
       glossary={review.glossary}
       gate={review.gate}
       notes={review.notes}
+      play={`${s.userId}:review:${review.rank}`}
       scene={{ image: "/scenes/village.jpg" }}
     />
   );

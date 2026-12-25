@@ -6,7 +6,7 @@ import { btn } from "@/components/game/ui";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
 import { GATE_BACKGROUND, GATE_PARTS, GATE_PASS, GATE_TOTAL, type GatePart } from "@/lib/lesson/gate";
-import { gateRuns, gateState, isGateRank, loadGate, wrongAnswers } from "@/lib/server/gate";
+import { gateRuns, gateState, isGateRank, leftUnfinished, loadGate, wrongAnswers } from "@/lib/server/gate";
 import { GATE_LINES } from "@/lib/speech";
 import { finishGate } from "./actions";
 import { TenguScene } from "./tengu-scene";
@@ -160,9 +160,15 @@ export default async function GatePage({ params, searchParams }: { params: Promi
     );
   }
 
-  const passedBefore = (await gateRuns(s, rank)).some((r) => r.passed);
+  const [runs, unfinished] = await Promise.all([gateRuns(s, rank), leftUnfinished(s, rank)]);
+  const passedBefore = runs.some((r) => r.passed);
   return (
     <TenguScene background={background} lines={lines.before}>
+      {unfinished ? (
+        <p className="rounded-2xl bg-white/90 px-4 py-2 font-bold text-stone-600">
+          Your last test was not finished, so it does not count. A new test starts from question 1, with new questions.
+        </p>
+      ) : null}
       <ul className="rounded-3xl bg-white/90 p-4 text-left font-bold text-stone-600 shadow-sm ring-1 ring-stone-900/[0.06]">
         <li>{GATE_TOTAL} questions: words, grammar, reading and listening</li>
         <li>No time limit (about 10–15 minutes). Sound on.</li>

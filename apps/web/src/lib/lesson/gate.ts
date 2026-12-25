@@ -12,7 +12,7 @@
 import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { buildIsRight, rng, shuffle, type Exercise } from "./build";
-import { makeKit, PARTICLES, type Kit } from "./kit";
+import { makeKit, PARTICLES, unlike, type Kit } from "./kit";
 import { plain } from "./tiles";
 import { reviewables } from "./review";
 import { strengthOf, type Memory } from "@/lib/memory";
@@ -191,7 +191,7 @@ export function buildGate(input: GateInput): BuiltGate {
     const withWord = sentences.filter((y) => y.words.includes(w.code));
     const left = withWord.filter(free);
     const s = shuffle(left.length ? left : withWord, rand)[0];
-    const others = shuffle(sentences.filter((y) => y !== s && Math.abs(y.ja.length - s.ja.length) <= 4), rand).slice(0, 3);
+    const others = shuffle(sentences.filter((y) => y !== s && unlike(s.ja)(y.ja) && Math.abs(y.ja.length - s.ja.length) <= 4), rand).slice(0, 3);
     const options = shuffle([s.ja, ...others.map((y) => y.ja)], rand);
     add("reading", { kind: "listen", say: s.ja, options, answer: options.indexOf(s.ja), meaning: s.en }, [w.code]);
   });

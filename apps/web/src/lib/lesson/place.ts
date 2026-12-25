@@ -15,6 +15,7 @@ import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { KANJI, type Kit, makeKit, PARTICLES } from "./kit";
+import { soundOf } from "./sound";
 import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
 import { aimOfPractice, practiceOf } from "./order";
@@ -449,7 +450,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const freshKana = lesson === 3 ? [] : here.kana!.filter((k) => k.lesson === lesson);
     const known = knownFrom(knownKana.map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
     const hearKana = (k: (typeof letters)[number]): Exercise => {
-      const others = shuffle(letters.filter((x) => x.script === k.script && x.label !== k.label), rand).slice(0, 3);
+      const others = shuffle(letters.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label)), rand).slice(0, 3);
       const all4 = shuffle([k, ...others], rand);
       return { kind: "listen", say: k.label, options: all4.map((x) => x.label), answer: all4.indexOf(k), meaning: k.romaji };
     };

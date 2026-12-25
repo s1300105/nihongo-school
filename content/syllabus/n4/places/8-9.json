@@ -67,8 +67,8 @@
   "homework": [
     ["よく眠りました。[しかし]、元気になりました。", "それで", "それに", "I slept well. So I feel better.", "For “so; and as a result”, use それで; しかし means “but”."],
     ["この茶屋は安いです。[すると]、おいしいです。", "それに", "それで", "This teahouse is cheap. And it's tasty too.", "To add another good point, use それに; すると means “then (something happened)”."],
-    ["窓を開けました。[それに]、涼しい風が入りました。", "すると", "だから", "I opened the window. Then a cool breeze came in.", "For “then (something happened)”, use すると; それに means “also”."],
-    ["[最初は]、お茶を飲みましょう。", "まず", "まずに", "First, let's have some green tea.", "“First (of all)” before what you'll do is まず; 最初は means “at first”, before things change."]
+    ["窓を開けました。[それに]、涼しい風が入りました。", "すると", "例えば", "I opened the window. Then a cool breeze came in.", "For “then (something happened)”, use すると; それに means “also”."],
+    ["[初めて]、お茶を飲みましょう。", "まず", "まずに", "First, let's have some green tea.", "“First (of all)” before what you'll do is まず; 初めて means “for the first time”."]
   ],
   "translate": [
     ["I ate too many dreams. That's why I couldn't sleep.", "夢を食べすぎました。[それに]、眠れなかったんです。", "だから", "だからに", "The teacher wrote “that's why”, so it is だから; それに means also."],
@@ -79,7 +79,7 @@
   "essay": [
     {"title": "Baku wakes up", "lines": [
       ["獏さんは、木のそばで眠りました。", "Baku slept by a tree."],
-      ["[それに]、獏さんは起きて、すっとしました。", "すると", "だから", "Then Baku woke up feeling refreshed.", "For “then (something happened)”, use すると; それに means “also”."],
+      ["[それに]、獏さんは起きて、すっとしました。", "すると", "例えば", "Then Baku woke up feeling refreshed.", "For “then (something happened)”, use すると; それに means “also”."],
       ["獏さんは「二人の話のおかげだよ」と言いました。", "Baku said, “It's thanks to your stories.”"]
     ]},
     {"title": "The end of summer", "lines": [

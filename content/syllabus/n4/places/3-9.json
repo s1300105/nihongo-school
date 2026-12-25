@@ -91,7 +91,7 @@
   "homework": [
     ["家族はさ来週[来ます予定]です。", "来る予定", "来た予定", "The family is due to come the week after next.", "Before 予定, use the plain form: 来る予定です."],
     ["家族がここに住む[ことにしました]。", "ことになりました", "ことになるました", "It's been decided the family will live here.", "The family's plan was decided, not by Warashi: ことになりました."],
-    ["一時間[以内で]帰ります。", "以内に", "以内を", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
+    ["一時間[以内を]帰ります。", "以内に", "以内が", "I'll be back within an hour.", "“Within (a time)” is 以内に."],
     ["友達[を]約束しました。", "と", "が", "I made a promise with a friend.", "The person you make a promise with takes と."]
   ],
   "translate": [

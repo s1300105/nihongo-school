@@ -56,7 +56,7 @@
     ["いいえ、毎日は来ません。水曜日は休みです。", "No, not every day. It doesn't run on Wednesdays."],
     ["毎週、日曜日に村に帰ります。", "Every Sunday I go back to the village.", ["村に毎週日曜日に帰ります。"]],
     ["友達は毎週来ます。", "My friend comes every week.", ["毎週、友達は来ます。"]],
-    ["毎週、お菓子を買います。", "I buy sweets every week.", ["お菓子を毎週買います。"]],
+    ["毎週、どこに行きますか。", "Where do you go every week?", ["どこに毎週行きますか。"]],
     ["おととい、きつねさんは町に行きました。", "Kitsune went to the town the day before yesterday.", ["きつねさんはおととい町に行きました。", "きつねさんは町におととい行きました。"]],
     ["おとといは休みでした。", "I was off the day before yesterday."],
     ["たぬきさんは毎月村に来ます。", "Tanuki comes to the village every month."],

@@ -62,7 +62,7 @@
     ["住所を見てあげます。", "I'll look at the address for you."],
     ["友達に地図をかいてあげました。", "I drew my friend a map.", ["地図を友達にかいてあげました。"]],
     ["絹の糸を店まで運びました。", "I carried the silk thread to the shop.", ["店まで絹の糸を運びました。"]],
-    ["堅い箱を運びました。", "I carried a sturdy box."],
+    ["この箱を運んでください。", "Please carry this box."],
     ["工場の住所を間違えました。", "I got the factory's address wrong."],
     ["荷物を運んだあとで、お茶を飲みました。", "After carrying the packages, we drank green tea."]
   ],

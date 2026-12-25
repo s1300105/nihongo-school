@@ -44,7 +44,7 @@
     ["かぎを落としました。", "I dropped my key."],
     ["消しゴムを落としました。", "I dropped my eraser."],
     ["どこで落としましたか。", "Where did you drop it?"],
-    ["お皿を落としました。", "I dropped a plate."],
+    ["お皿を落とさないでください。", "Please don't drop the plates."],
     ["このスーツケースは重いです。", "This suitcase is heavy."],
     ["スーツケースに服を入れました。", "I put clothes in the suitcase.", ["服をスーツケースに入れました。"]],
     ["スーツケースを船に運びました。", "We carried the suitcase onto the ship.", ["船にスーツケースを運びました。"]],

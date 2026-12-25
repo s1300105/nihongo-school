@@ -15,7 +15,8 @@ def inside(m, width, height):
             and m["x"] + m["w"] <= width and m["y"] + m["h"] <= height)
 
 
-def measure(folder):
+def measure(folder, market=False):
+    count = 27 if market else 9
     seen = set()
     for line in (folder / "before.log").read_text().splitlines():
         phase, town, view, raw = line.split(" ", 3)
@@ -31,7 +32,7 @@ def measure(folder):
             mask = np.asarray(image)[:, :, 0] > 127
         y, x = np.nonzero(mask)
         visible, full = stats["mask"]["visible"], stats["mask"]["full"]
-        if len(x) != visible or not visible or len(marks) != 9:
+        if len(x) != visible or not visible or len(marks) != count:
             raise ValueError(f"Check mask or markers: {town} {view}")
         x = (x + 0.5) * w / mask.shape[1]
         y = (y + 0.5) * h / mask.shape[0]
@@ -68,12 +69,17 @@ def measure(folder):
                    trial_hidden=int(covered(current, trial).sum()),
                    overlaps=collisions(0), trial_overlaps=collisions(trial),
                    trial_dx=dx, calls=stats["calls"], triangles=stats["triangles"])
-    if len(seen) != 72:
+    if market:
+        if seen != {("market", i) for i in range(count)}:
+            raise ValueError(f"Expected all 27 market squares in {folder}")
+    elif len(seen) != 72:
         raise ValueError(f"Expected 8 towns with 9 places in {folder}")
 
 
 if __name__ == "__main__":
-    rows = [row for folder in sys.argv[1:] for row in measure(Path(folder))]
+    market = sys.argv[1:2] == ["--market-27"]
+    folders = sys.argv[2:] if market else sys.argv[1:]
+    rows = [row for folder in folders for row in measure(Path(folder), market)]
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)

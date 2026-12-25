@@ -23,7 +23,7 @@
     ["朝ご飯を食べてから、歯を磨きます。", "I brush my teeth after eating breakfast."],
     ["昨日の夜は、零時に寝ました。", "I went to bed at midnight last night."],
     ["九時に寝ましょう。", "Let's go to bed at 9:00."],
-    ["十一時ですよ。寝てください。", "It's 11:00. Please go to bed."],
+    ["十一時ですよ。寝てください。", "It's 11:00. Please go to bed.", ["十一時です。寝てください。"]],
     ["かっぱさんは寝ています。", "Kappa is sleeping."],
     ["ベッドで寝るのが好きです。", "I like sleeping in a bed."],
     ["熱いお茶をどうぞ。", "Have some hot green tea."],

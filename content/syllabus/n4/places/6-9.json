@@ -107,7 +107,7 @@
     "lines": [
       ["oni", "もしもし、鬼だよ。今日はありがとう。", "Hello, it's Oni. Thanks for today."],
       ["you", "もしもし。鬼さん、ありがとうございました。", "Say hello, and thank Oni.", ["もしもし。ありがとうございました。"], ["もしもし。鬼さん、ごめんなさい。", "もしもし。鬼さん、おやすみなさい。"]],
-      ["oni", "明日、二人は次の町に行く予定？", "Are you two due to go to the next town tomorrow?"],
+      ["oni", "明日、二人は次の町に行く予定？", "Are you two planning to go to the next town tomorrow?"],
       ["you", "はい、明日の朝、出発します。", "Say yes, you leave tomorrow morning.", ["明日の朝、出発します。"], ["はい、昨日の朝、出発しました。", "いいえ、明日の朝、出発します。"]],
       ["oni", "寂しいな。春は、城の前で花見をすることができるよ。ぜひ来てね。", "I'll miss you. In spring you can view the cherry blossoms in front of the castle. Please come."],
       ["you", "はい、春にまた来ます。しつれいします。", "Say yes, you'll come again in spring, then say goodbye.", ["春にまた来ます。しつれいします。", "はい、また春に来ます。しつれいします。"], ["はい、冬にまた来ます。しつれいします。", "はい、春にまた来ました。しつれいします。"]],

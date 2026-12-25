@@ -29,7 +29,7 @@
     ["この海はどのくらい深いですか。", "How deep is the sea here?"],
     ["夜の海は危険です。", "The sea at night is dangerous.", ["夜の海は危ないです。"]],
     ["危険な所で泳いではいけません。", "You mustn't swim in dangerous places.", ["危険なところで泳いではいけません。"]],
-    ["危険ですから、行きません。", "It's dangerous, so I won't go.", ["危ないですから、行きません。", "危険ですので、行きません。", "危ないですので、行きません。"]],
+    ["危険ですから、行きません。", "It's dangerous, so I won't go.", ["危ないですから、行きません。", "危険ですので、行きません。", "危ないので、行きません。"]],
     ["この道は危険です。", "This road is dangerous.", ["この道は危ないです。"]],
     ["ここは安全です。", "It's safe here."],
     ["安全な所で泳ぎましょう。", "Let's swim somewhere safe.", ["安全なところで泳ぎましょう。"]],

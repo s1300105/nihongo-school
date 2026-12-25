@@ -42,7 +42,7 @@
     ["僕は泳げます。", "I can swim.", ["泳げます。", "私は泳げます。"]],
     ["島の子どもは速く泳げます。", "The island children can swim fast.", ["島の子供は速く泳げます。"]],
     ["僕はあの島まで泳げます。", "I can swim to that island over there.", ["あの島まで泳げます。", "私はあの島まで泳げます。"]],
-    ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast.", ["人魚さんは腕が強いですので、速く泳げます。"]],
+    ["人魚さんは腕が強いですから、速く泳げます。", "Ningyo has strong arms, so Ningyo can swim fast.", ["人魚さんは腕が強いので、速く泳げます。"]],
     ["でも、島の道にまだ慣れませんから、上手に歩けません。", "But Ningyo still isn't used to the island roads and can't walk well.", ["でも、まだ島の道に慣れませんから、上手に歩けません。", "でも、島の道にまだ慣れませんので、上手に歩けません。", "でも、まだ島の道に慣れませんので、上手に歩けません。"]],
     ["かっぱさんは魚が食べられます。", "Kappa can eat fish."],
     ["ここから島が見られます。", "You can see the island from here.", ["島がここから見られます。"]],

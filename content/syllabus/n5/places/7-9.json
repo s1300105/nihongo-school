@@ -30,7 +30,7 @@
     ["かっぱさんは食べるのが早いです。", "Kappa eats fast."],
     ["早く寝てください。", "Please go to bed early."],
     ["六時は早いですね。", "6:00 is early, isn't it?"],
-    ["遅いですから、寝ましょう。", "It's late, so let's go to bed.", ["遅いですので、寝ましょう。"]],
+    ["遅いですから、寝ましょう。", "It's late, so let's go to bed.", ["遅いので、寝ましょう。"]],
     ["かっぱさん、遅いですよ。", "Kappa, you're late.", ["かっぱさん、遅いです。"]],
     ["遅い時間に食べすぎました。", "I ate too much at a late hour."],
     ["階段で三階まで行きました。大変でした。", "We went up to the 3rd floor by the stairs. It was hard work.", ["三階まで階段で行きました。大変でした。"]],

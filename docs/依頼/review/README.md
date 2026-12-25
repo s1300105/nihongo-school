@@ -12,7 +12,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
-| 2026-12-25 | content | [同じ意味の別の語で作れる別解の点検（#988）](2026-12-25_contentからreview_同じ意味の別の語の別解の点検.md) | 出した | — |
+| 2026-12-25 | app | [助詞・会話の返事・復習の直しを点検してほしい](2026-12-25_appからreview_問題と復習の直しの点検.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -23,6 +23,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-25 | content | [間違い探しの直し（#962）を点検してほしい](2026-12-25_contentからreview_間違い探しの直しの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#962](https://github.com/s1300105/nihongo-school/pull/962) |
 | 2026-12-25 | content | [札を並べる問題の別解の点検（#980）](2026-12-25_contentからreview_札を並べる問題の別解の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#980](https://github.com/s1300105/nihongo-school/pull/980) |
 | 2026-12-25 | content | [文法の文（#955）と、似た文の替え（#958）を点検してほしい](2026-12-25_contentからreview_文法の文と似た文の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#955](https://github.com/s1300105/nihongo-school/pull/955)・[#958](https://github.com/s1300105/nihongo-school/pull/958) |
+| 2026-12-25 | content | [同じ意味の別の語で作れる別解の点検（#988）](2026-12-25_contentからreview_同じ意味の別の語の別解の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#988](https://github.com/s1300105/nihongo-school/pull/988) |
 | 2026-12-25 | content | [会話の結末・呼び名と、作文の手掛かりの直し（#914）を点検してほしい](2026-12-25_contentからreview_会話の結末と作文の手掛かりの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
 | 2026-12-25 | content | [会話の直し（#950）と、会話のあとの設問（#951）を点検してほしい](2026-12-25_contentからreview_会話の直しと設問の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#950](https://github.com/s1300105/nihongo-school/pull/950)・[#951](https://github.com/s1300105/nihongo-school/pull/951) |
 | 2026-12-25 | content | [わかる語を後の場所に入れた 89 文（#941）を点検してほしい](2026-12-25_contentからreview_わかる語の文の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#941](https://github.com/s1300105/nihongo-school/pull/941) |

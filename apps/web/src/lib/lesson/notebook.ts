@@ -7,9 +7,11 @@
  *   essay      a few sentences whose mistakes show only against the rest; how many is not said (now and then none)
  *
  * The pages are chosen to cover the items due today, the weakest first: a page whose mistake is about an item
- * counts most, one that only uses it counts a little. Every page tests the items its mistakes are about (also a
- * mistake Kappa did not make this time: the student read it and let it stand) and the items due today it uses.
- * Items no written page covers come in a translation Kappa got right, made from one of the place's sentences.
+ * counts most, one that only uses it counts a little. An item that keeps coming back meets another page each time
+ * (`times`), and where few pages are about it, two times in three one of the sentences that use it. Every page tests the
+ * items its mistakes are about and the items due today it uses (not a word only in a mistake Kappa did not make this
+ * time: it is nowhere on the page). Items no written page covers come in a translation Kappa got right, made from one
+ * of the place's sentences.
  * Pure and seeded.
  */
 import type { BuiltEssay, BuiltHomework, BuiltSentence } from "@/lib/syllabus/content";
@@ -36,12 +38,29 @@ export type NotebookInput = {
   weight: ReadonlyMap<string, number>; // the items to review today and how weak each is (higher: weaker)
   strong: ReadonlySet<string>; // items held well: their homework is marked right or wrong first
   kanaLabels: ReadonlyMap<string, string>; // kana items to review today: code → the letter
+  times?: ReadonlyMap<string, number>; // how often each item was reviewed so far
+  graded?: (code: string) => boolean; // whether an item is graded here (at N4, its N5 words are not)
   rand: () => number;
 };
 export type Page = { x: Exercise; tested: string[]; covers: string[] };
 
 type Kind = "fix" | "translate" | "essay";
-type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; text: string; make: () => Exercise };
+type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; text: string; make: (whole?: boolean) => Exercise; hidden: (x: Exercise) => Set<string> };
+
+/** With this many pages about an item, they alone take turns; with fewer, sentences that use it come in between. */
+const ENOUGH_PAGES = 3;
+/** How many of today's items may wait for a sentence, at most. */
+const WAITING = 4;
+/** Of the sentences that use an item, how many take turns (the shortest). */
+const SENTENCES = 6;
+
+const usesOf = (s: { words: string[]; grammar: string[][] }) => [...s.words, ...s.grammar.flat()];
+
+/** The items of the mistakes a page was made without, that are nowhere else on it. */
+function notShown(mistakes: { codes: string[]; shown: boolean }[], uses: readonly string[]): Set<string> {
+  const there = new Set([...uses, ...mistakes.filter((m) => m.shown).flatMap((m) => m.codes)]);
+  return new Set(mistakes.filter((m) => !m.shown).flatMap((m) => m.codes.filter((c) => !there.has(c))));
+}
 
 const readable = (met: ReadonlySet<string>, words: string[], grammar: string[][]) => readsSentence({ words, grammar }, met);
 
@@ -65,21 +84,21 @@ function fixed(parts: Parts, wrong: number, fix: string): Parts {
   return parts.flatMap((p, i) => (i !== wrong ? [p] : fix ? [{ ...p, text: fix }] : []));
 }
 
-/** A translation page: Kappa's own, or (now and then) the right one. */
-export function translatePage(h: BuiltHomework, rand: () => number): MarkExercise {
-  const keep = rand() >= TRANSLATE_RIGHT;
+/** A translation page: Kappa's own, or (now and then, unless `whole`) the right one. */
+export function translatePage(h: BuiltHomework, rand: () => number, whole = false): MarkExercise {
+  const keep = rand() >= TRANSLATE_RIGHT || whole;
   const line: Line = keep
     ? { parts: h.parts, right: h.ja, en: h.en, mistake: { wrong: h.wrong, fix: h.fix, options: shuffle([h.fix, h.alt], rand), why: h.why } }
     : { parts: fixed(h.parts, h.wrong, h.fix), right: h.ja, en: h.en };
   return { kind: "mark", page: "translate", title: "Kappa's translation", source: h.en, lines: [line], say: h.ja };
 }
 
-/** An essay page: each of Kappa's mistakes is there or (now and then) already put right. */
-export function essayPage(e: BuiltEssay, rand: () => number): MarkExercise {
+/** An essay page: each of Kappa's mistakes is there or (now and then, unless `whole`) already put right. */
+export function essayPage(e: BuiltEssay, rand: () => number, whole = false): MarkExercise {
   const lines: Line[] = e.lines.map((l) => {
     const m = l.mistake;
     if (!m) return { parts: l.parts, right: l.ja, en: l.en };
-    if (rand() >= ESSAY_KEEP) return { parts: fixed(l.parts, m.wrong, m.fix), right: l.ja, en: l.en };
+    if (rand() >= ESSAY_KEEP && !whole) return { parts: fixed(l.parts, m.wrong, m.fix), right: l.ja, en: l.en };
     return { parts: l.parts, right: l.ja, en: l.en, mistake: { wrong: m.wrong, fix: m.fix, options: shuffle([m.fix, m.alt], rand), why: m.why } };
   });
   return { kind: "mark", page: "essay", title: e.title, lines, say: e.lines.map((l) => l.ja).join("") };
@@ -113,22 +132,32 @@ export function makeNotebook(input: NotebookInput): Page[] {
           kind: "fix",
           key: `${h.parts[h.wrong].text}→${h.fix}`,
           mistakes: h.codes,
-          uses: [...h.words, ...h.grammar.flat()],
+          uses: usesOf(h),
           text: h.ja,
-          make: () => fixOf(h, rand, h.codes.length > 0 && h.codes.every((c) => input.strong.has(c))),
+          make: (whole) => fixOf(h, rand, !whole && h.codes.length > 0 && h.codes.every((c) => input.strong.has(c))),
+          hidden: (x) => notShown([{ codes: h.codes, shown: !(x.kind === "fix" && x.grade?.handedRight) }], usesOf(h)),
         });
     for (const h of p.content.translate ?? [])
       if (readable(met, h.words, h.grammar) && shows(h, h.parts))
-        add({ kind: "translate", key: `${h.parts[h.wrong].text}→${h.fix}`, mistakes: h.codes, uses: [...h.words, ...h.grammar.flat()], text: h.ja, make: () => translatePage(h, rand) });
+        add({
+          kind: "translate",
+          key: `${h.parts[h.wrong].text}→${h.fix}`,
+          mistakes: h.codes,
+          uses: usesOf(h),
+          text: h.ja,
+          make: (whole) => translatePage(h, rand, whole),
+          hidden: (x) => notShown([{ codes: h.codes, shown: x.kind === "mark" && !!x.lines[0].mistake }], usesOf(h)),
+        });
     for (const e of p.content.essay ?? [])
       if (e.lines.every((l) => readable(met, l.words, l.grammar) && (!l.mistake || shows(l.mistake, l.parts))))
         add({
           kind: "essay",
           key: e.title + e.lines[0]?.ja,
           mistakes: e.lines.flatMap((l) => l.mistake?.codes ?? []),
-          uses: e.lines.flatMap((l) => [...l.words, ...l.grammar.flat()]),
+          uses: e.lines.flatMap(usesOf),
           text: e.lines.map((l) => l.ja).join(""),
-          make: () => essayPage(e, rand),
+          make: (whole) => essayPage(e, rand, whole),
+          hidden: (x) => notShown(e.lines.flatMap((l, i) => (l.mistake ? [{ codes: l.mistake.codes, shown: x.kind === "mark" && !!x.lines[i].mistake }] : [])), e.lines.flatMap(usesOf)),
         });
   }
 
@@ -138,11 +167,31 @@ export function makeNotebook(input: NotebookInput): Page[] {
     for (const [code, label] of input.kanaLabels) if (c.text.includes(label)) codes.add(code);
     return codes;
   };
+  const sentences = places.flatMap((p) => p.content.sentences).filter((s) => readable(met, s.words, s.grammar) && !seen.has(s.ja) && sentenceParts(s.ja, s.tiles));
+  const sentenceCover = (s: BuiltSentence) => coverOf({ mistakes: [], uses: usesOf(s), text: s.ja });
+  // The turn of each of today's items: the page, or the sentence, it meets this time.
+  const turns = new Map<string, { page?: Candidate; sentence?: BuiltSentence }>();
+  for (const x of weight.keys()) {
+    const about = candidates.filter((c) => c.mistakes.includes(x));
+    const using = candidates.filter((c) => !c.mistakes.includes(x) && coverOf(c).has(x));
+    const inSentences = sentences.filter((s) => sentenceCover(s).has(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, SENTENCES);
+    const others = [...inSentences.map((sentence) => ({ sentence })), ...using.map((page) => ({ page }))];
+    const n = input.times?.get(x) ?? 0;
+    const pages = about.map((page) => ({ page }));
+    const mine = !others.length || pages.length >= ENOUGH_PAGES ? pages : !pages.length ? others : null;
+    const turn = mine ? mine[n % mine.length] : n % 3 === 0 ? pages[(n / 3) % pages.length] : others[(n - 1 - Math.floor(n / 3)) % others.length];
+    if (turn) turns.set(x, turn);
+  }
+  // The weakest whose turn is a sentence wait for it, as many as there is room for: the written pages leave them out.
+  const waiting = new Set(
+    [...weight.keys()].filter((x) => turns.get(x)?.sentence).sort((a, b) => weight.get(b)! - weight.get(a)!).slice(0, WAITING),
+  );
   const covered = new Set<string>();
   const luck = new Map(candidates.map((c) => [c, 0.5 + rand()]));
   const score = (c: Candidate) => {
     let s = 0;
-    for (const x of coverOf(c)) if (!covered.has(x)) s += (weight.get(x) ?? 0) * (c.mistakes.includes(x) ? 3 : 1);
+    for (const x of coverOf(c))
+      if (!covered.has(x) && !waiting.has(x)) s += (weight.get(x) ?? 0) * (turns.get(x)?.page === c ? 6 : 1);
     return s;
   };
   const chosen: Candidate[] = [];
@@ -176,23 +225,37 @@ export function makeNotebook(input: NotebookInput): Page[] {
     chosen
       .filter((c) => c.kind === k)
       .map((c) => {
-        const cover = [...coverOf(c)];
-        return { x: c.make(), tested: [...new Set([...c.mistakes, ...cover])], covers: cover };
+        const page = (whole: boolean): Page => {
+          const x = c.make(whole);
+          const hidden = c.hidden(x);
+          const covers = [...coverOf(c)].filter((code) => !hidden.has(code));
+          return { x, tested: [...new Set([...c.mistakes, ...covers])].filter((code) => !hidden.has(code)), covers };
+        };
+        // (one that would test nothing without its mistakes comes with them)
+        const p = page(false);
+        return p.tested.some(input.graded ?? (() => true)) ? p : page(true);
       }),
   );
 
-  // Items still open: a translation Kappa got right, from the shortest sentence the student can read that has them.
-  const sentences = places.flatMap((p) => p.content.sentences).filter((s) => readable(met, s.words, s.grammar) && !seen.has(s.ja));
-  for (let extra = 0; extra < NOTEBOOK.extra; extra++) {
-    const open = [...weight.keys()].filter((x) => !covered.has(x)).sort((a, b) => weight.get(b)! - weight.get(a)!);
+  // Items still open: a translation Kappa got right, from a short sentence the student can read that has them.
+  covered.clear();
+  for (const p of pages) for (const x of p.covers) covered.add(x);
+  for (let room = NOTEBOOK.pages + NOTEBOOK.extra - pages.length; room > 0; room--) {
+    // (what no page has comes first; then, with room left, those whose turn is a sentence though a page has them)
+    const waits = (x: string) => waiting.has(x) && !seen.has(turns.get(x)!.sentence!.ja);
+    const open = [...weight.keys()].filter((x) => waits(x) || !covered.has(x)).sort((a, b) => Number(covered.has(a)) - Number(covered.has(b)) || weight.get(b)! - weight.get(a)!);
     const s = open
-      .map((x) => sentences.filter((s) => coverOf({ mistakes: [], uses: [...s.words, ...s.grammar.flat()], text: s.ja }).has(x)).sort((a, b) => a.ja.length - b.ja.length)[0])
+      .map((x) => {
+        const mine = sentences.filter((s) => !seen.has(s.ja) && sentenceCover(s).has(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, SENTENCES);
+        const turn = turns.get(x)?.sentence;
+        return turn && mine.includes(turn) ? turn : mine[(input.times?.get(x) ?? 0) % mine.length];
+      })
       .find(Boolean);
     if (!s) break;
     const x = rightPage(s);
     seen.add(s.ja);
     if (!x) continue;
-    const cover = [...coverOf({ mistakes: [], uses: [...s.words, ...s.grammar.flat()], text: s.ja })];
+    const cover = [...sentenceCover(s)];
     for (const c of cover) covered.add(c);
     // (with the other translations, before the essays)
     const essays = pages.findIndex((p) => p.x.kind === "mark" && p.x.page === "essay");

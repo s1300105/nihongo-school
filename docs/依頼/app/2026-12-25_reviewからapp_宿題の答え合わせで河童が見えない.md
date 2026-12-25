@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-25 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-25 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [review-68 の点検結果](https://github.com/s1300105/nihongo-school/pull/876#issuecomment-8049904680) |

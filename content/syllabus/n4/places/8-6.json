@@ -20,11 +20,11 @@
   "sentences": [
     ["毎日、学校に通います。", "I go to school every day.", ["学校に毎日通います。"]],
     ["彼らは、歩いて学校に通います。", "They go to school on foot."],
-    ["アルバイトに通うのは大変です。", "Going to a part-time job regularly is hard."],
+    ["アルバイトに通うのは大変です。", "Commuting to a part-time job is hard."],
     ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park.", ["昼休みに、ご飯を公園で食べます。", "公園で昼休みにご飯を食べます。", "公園でご飯を昼休みに食べます。", "ご飯を昼休みに公園で食べます。", "ご飯を公園で昼休みに食べます。"]],
     ["課長は、昼休みに会議を行います。", "The section chief holds a meeting during the lunch break.", ["課長は、会議を昼休みに行います。"]],
     ["昼休みに、友達と話します。", "I chat with friends on my lunch break.", ["友達と昼休みに話します。"]],
-    ["村の人は、夏にお祭りを開きます。", "The villagers hold a festival in summer.", ["村の人は、お祭りを夏に開きます。"]],
+    ["村の人は、夏にお祭りを開きます。", "The villagers hold a festival in summer.", ["村の人は、お祭りを夏に開きます。", "夏に村の人はお祭りを開きます。"]],
     ["学校で、音楽の会を開きました。", "We held a music event at school.", ["音楽の会を学校で開きました。"]],
     ["昼休みに、テキストと辞典を使います。", "I use my textbook and dictionary during the lunch break.", ["昼休みに、辞典とテキストを使います。", "テキストと辞典を昼休みに使います。", "辞典とテキストを昼休みに使います。"]],
     ["私の家は、町の郊外にあります。", "My house is on the outskirts of town."],
@@ -43,7 +43,7 @@
     ["郊外から、一週間に五回、会社に通います。", "I commute to the office from the suburbs five times a week.", ["郊外から、一週間に会社に五回通います。", "郊外から、会社に一週間に五回通います。", "一週間に五回郊外から会社に通います。"]],
     ["一週間に三回、日本語の講義があります。", "There are Japanese lectures three times a week.", ["一週間に日本語の講義が三回あります。", "日本語の講義が一週間に三回あります。"]],
     ["郊外の村でも、お祭りを開きます。", "Even the villages on the outskirts hold festivals."],
-    ["ガソリンスタンドは、朝七時に開きます。", "The gas station opens at 7:00 in the morning.", ["朝、ガソリンスタンドは七時に開きます。"]],
+    ["ガソリンスタンドは、朝七時に開きます。", "The gas station opens at 7:00 in the morning.", ["朝、ガソリンスタンドは七時に開きます。", "朝七時にガソリンスタンドは開きます。"]],
     ["獏さんは、一週間に一回、古い町に通います。", "Baku goes to the old town once a week.", ["獏さんは、一週間に古い町に一回通います。", "獏さんは、古い町に一週間に一回通います。"]],
     ["毎日、大学の研究室に通います。", "I go to the university research lab every day.", ["大学の研究室に毎日通います。"]],
     ["郊外の家は、ガソリンスタンドから遠いです。", "The house in the suburbs is far from the gas station."],
@@ -76,7 +76,7 @@
     ["How often does Kappa's village hold a festival?", "Once a year", "Twice a year", "Every week"]
   ],
   "homework": [
-    ["一週間[で]二回、プールに通います。", "に", "を", "I go to the pool twice a week.", "The period takes に: 一週間に二回."],
+    ["一週間[を]二回、プールに通います。", "に", "が", "I go to the pool twice a week.", "The period takes に: 一週間に二回."],
     ["一日に[三つ]、ご飯を食べます。", "三回", "三人", "I eat three times a day.", "To count how many times, use 回: 三回."],
     ["[一年二回]、お祭りを開きます。", "一年に二回", "二回に一年", "We hold a festival twice a year.", "The period comes first with に, then the count: 一年に二回."],
     ["毎日、学校[を]通います。", "に", "で", "I go to school every day.", "The place you go to regularly takes に: 学校に通います."]

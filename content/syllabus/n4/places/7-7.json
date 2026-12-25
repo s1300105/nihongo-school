@@ -29,7 +29,7 @@
     ["その旅館は、時間に厳しいです。", "That inn is strict about time."],
     ["あの男性はとてもまじめです。", "That man over there is very earnest."],
     ["まじめに働く人は、ほめられます。", "People who work hard get praised."],
-    ["かっぱさんは、まじめに話を聞きました。", "Kappa listened earnestly."],
+    ["かっぱさんは、まじめに話を聞きました。", "Kappa listened earnestly.", ["かっぱさんは話をまじめに聞きました。"]],
     ["旅館の猫又と申します。", "I'm Nekomata, from the inn."],
     ["私はかっぱと申します。", "I am called Kappa.", ["かっぱと申します。"]],
     ["布団をお借りしに参りました。", "I've come to borrow some futons."],

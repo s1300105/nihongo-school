@@ -55,7 +55,7 @@
     ["お兄さんは背が高いですね。", "The older brother is tall, isn't he?"],
     ["お姉さんの結婚はいつですか。", "When is your older sister's wedding?"],
     ["友達の結婚の写真を見ました。", "I saw the photos of my friend's wedding."],
-    ["船の人の家庭は、いつもにぎやかです。", "The boatman's household is always lively."],
+    ["船の人の家庭は、いつもにぎやかです。", "The boatman's household is always lively.", ["いつも船の人の家庭はにぎやかです。"]],
     ["静かな家庭が好きです。", "I like a quiet home."],
     ["姉は町の会社に勤めています。", "My older sister works for a company in the town."],
     ["雨が降っていますね。", "It's raining, isn't it?"],
@@ -88,7 +88,7 @@
     ["子供が雨の中で[遊びています]。", "遊んでいます", "遊っています", "Children are playing in the rain.", "遊ぶ ends in ぶ, so its て-form is 遊んで: 遊んでいます."],
     ["男の子が船の前で[待ちています]。", "待っています", "待んでいます", "A boy is waiting in front of the boat.", "待つ ends in つ, so its て-form is 待って: 待っています."],
     ["[かわいいな]女の子ですね。", "かわいい", "かわいく", "What a cute girl.", "かわいい is an い-adjective, so it goes right before the noun: かわいい女の子."],
-    ["お兄さんは背が[大きい]です。", "高い", "長い", "The older brother is tall.", "To say someone is tall, use 高い with 背: 背が高い. 大きい means big, and it doesn't go with 背."]
+    ["お兄さんは背[を]高いです。", "が", "に", "The older brother is tall.", "高い tells what the height (背) is like, so 背 takes が: 背が高い."]
   ],
   "translate": [
     ["A boy is playing in the rain.", "[女の子]が雨の中で遊んでいます。", "男の子", "男", "The teacher wrote “a boy”, so it is 男の子; 女の子 is a girl."],

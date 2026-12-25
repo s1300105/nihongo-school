@@ -69,7 +69,7 @@
   "homework": [
     ["太鼓を[教えていただきませんか]。", "教えていただけませんか", "教えていただくませんか", "Could you please teach me how to play the drum?", "The very polite request is 〜ていただけませんか, with け."],
     ["もう一度[打っていただけますか]ませんか。", "打っていただけ", "打っていただい", "Could you please play it once more?", "Use 打っていただけませんか."],
-    ["試合[を]勝ちました。", "に", "が", "We won the match.", "What you win takes に: 試合に勝つ."],
+    ["試合[の]勝ちました。", "に", "が", "We won the match.", "What you win takes に: 試合に勝つ."],
     ["人の前で話すのは[恥ずかしいな]です。", "恥ずかしい", "恥ずかしく", "Speaking in front of people is embarrassing.", "An い-adjective goes straight before です."]
   ],
   "translate": [

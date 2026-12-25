@@ -75,7 +75,7 @@
     ["夜の空を[見るのために]、この町に来ました。", "見るために", "見ためで", "I came to this town to see the night sky.", "A verb goes straight before ために, with no の: 見るために."],
     ["友達[ために]、お菓子を買いました。", "のために", "にために", "I bought sweets for my friend.", "A noun takes の before ために: 友達のために."],
     ["友達を[訪ねたために]、町に寄ります。", "訪ねるために", "訪ねてために", "I'll stop by the town to visit a friend.", "For a purpose, use the dictionary form before ために: 訪ねるために."],
-    ["今夜はこの町[を]泊まります。", "に", "で", "Tonight I'll stay in this town.", "The place where you stay takes に: 町に泊まります."]
+    ["今夜はこの町[を]泊まります。", "に", "が", "Tonight I'll stay in this town.", "The place where you stay takes に: 町に泊まります."]
   ],
   "translate": [
     ["My friend leaves the hospital tomorrow.", "友達は明日[入院]します。", "退院", "退院る", "The teacher wrote “leaves the hospital”, so it is 退院; 入院 is going into the hospital."],

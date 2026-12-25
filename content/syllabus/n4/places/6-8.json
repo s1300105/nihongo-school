@@ -68,7 +68,7 @@
     ["How much did Kappa spend on sweets?", "1,000 yen", "100 yen", "Nothing"]
   ],
   "homework": [
-    ["かっぱさんはお菓子に[千円を]払いました。", "千円も", "千円に", "Kappa paid a whole 1,000 yen for sweets.", "To show the number feels large, use number + も: 千円も."],
+    ["かっぱさんはお菓子に[千円もを]払いました。", "千円も", "千円に", "Kappa paid a whole 1,000 yen for sweets.", "To show the number feels large, use number + も. も takes the place of を: 千円も."],
     ["店の前で三十分[ほど]待ちました。", "も", "まで", "We waited a whole 30 minutes in front of the stall.", "To show it felt long, use も: 三十分も. ほど only means “about”."],
     ["[ぜひに]来てください。", "ぜひ", "ぜひで", "Please do come.", "ぜひ goes straight before the verb."],
     ["お祝いの会[を]出席します。", "に", "が", "I'll attend the celebration.", "What you attend takes に: 会に出席する."]
@@ -87,7 +87,7 @@
     ]},
     {"title": "Sweets", "lines": [
       ["お祝いの前に、店でお菓子を買いました。", "Before the celebration, I bought sweets at the stalls."],
-      ["お菓子に[千円を]払いました。", "千円も", "千円に", "I paid a whole 1,000 yen for sweets.", "To show the amount feels large, use number + も: 千円も."],
+      ["お菓子に[千円もを]払いました。", "千円も", "千円に", "I paid a whole 1,000 yen for sweets.", "To show the amount feels large, use number + も. も takes the place of を: 千円も."],
       ["とてもおいしかったです。", "They were really delicious."]
     ]}
   ],

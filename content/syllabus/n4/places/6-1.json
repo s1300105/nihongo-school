@@ -29,7 +29,7 @@
     ["お祭りの会場は城の前です。", "The festival venue is in front of the castle."],
     ["市民が会場に集まりました。", "The citizens gathered at the venue.", ["会場に市民が集まりました。"]],
     ["会場まで歩いて行きます。", "I'll walk to the venue."],
-    ["人がたくさん集まりました。", "Lots of people gathered."],
+    ["人がたくさん集まりました。", "Lots of people gathered.", ["たくさん、人が集まりました。"]],
     ["城の門に集まりましょう。", "Let's gather at the castle gate."],
     ["子どもたちが会場に集まります。", "The children gather at the venue.", ["会場に子どもたちが集まります。"]],
     ["子どもたちを集めました。", "I gathered the children."],
@@ -43,7 +43,7 @@
     ["国際的なお祭りです。", "It's an international festival."],
     ["国際的な会議に出ます。", "I'll attend an international meeting."],
     ["鬼さんに太鼓を打ってほしいです。", "I want Oni to play the drum.", ["太鼓を鬼さんに打ってほしいです。"]],
-    ["みんなに会場に集まってほしいです。", "I want everyone to gather at the venue."],
+    ["みんなに会場に集まってほしいです。", "I want everyone to gather at the venue.", ["会場にみんなに集まってほしいです。"]],
     ["一緒に踊ってほしいです。", "I want you to dance with me."],
     ["お祭りに来てほしいです。", "I want you to come to the festival."],
     ["もっとゆっくり話してほしいです。", "I'd like you to speak more slowly."],
@@ -72,7 +72,7 @@
   ],
   "homework": [
     ["鬼さんに太鼓を[打つほしい]です。", "打ってほしい", "打ちほしい", "I want Oni to play the drum.", "Use the て-form before ほしい: 打ってほしいです."],
-    ["みんな[が]会場に集まってほしいです。", "に", "を", "I want everyone to gather at the venue.", "The person you want to do it takes に."],
+    ["みんな[を]会場に集まってほしいです。", "に", "へ", "I want everyone to gather at the venue.", "The person you want to do it takes に."],
     ["人がたくさん[集めました]。", "集まりました", "集まるました", "Lots of people gathered.", "People gather by themselves (が), so it is 集まる."],
     ["子どもたちを[集まりました]。", "集めました", "集めるました", "I gathered the children.", "You gathered them (を), so it is 集める."]
   ],

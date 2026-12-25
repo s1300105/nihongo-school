@@ -19,7 +19,7 @@
   "sentences": [
     ["海の向こうに島があります。", "There's an island across the sea.", ["島が海の向こうにあります。"]],
     ["島は小さいです。", "The island is small."],
-    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。"]],
+    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。", "島にたくさんみかんの木があります。", "みかんの木がたくさん、島にあります。"]],
     ["この島に住みたいです。", "I want to live on this island."],
     ["船は島に向かいます。", "The boat heads for the island."],
     ["私たちは港に向かいました。", "We headed for the harbor.", ["港に向かいました。"]],
@@ -75,7 +75,7 @@
     ["What do you see on the island?", "Lots of mandarin orange trees", "A lighthouse on a high hill", "A town with many buildings"]
   ],
   "homework": [
-    ["船を運転して[見ます]。", "みます", "みて", "I'll try steering the boat.", "“Try doing” is written in kana: 〜てみます."],
+    ["船を[運転するみます]。", "運転してみます", "運転しみます", "I'll try steering the boat.", "“Try doing” is the て-form + みます: 運転してみます."],
     ["島のみかんを[食べってみて]ください。", "食べてみて", "食べるみて", "Please try the island's mandarin oranges.", "食べる is a る-verb: the て-form is 食べて."],
     ["次の駅で急行[を]乗り換えます。", "に", "が", "I'll change to the express at the next station.", "What you change to takes に."],
     ["船は島[を]向かいます。", "に", "が", "The boat heads for the island.", "Where you head for takes に (or へ)."]

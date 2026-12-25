@@ -33,9 +33,9 @@
     ["テーブルにお茶を置きます。", "I put the green tea on the table.", ["お茶をテーブルに置きます。"]],
     ["テーブルは窓の前です。", "The table is in front of the window."],
     ["このテーブルは小さいですね。", "This table is small, isn't it?"],
-    ["温泉は午前六時に開きます。", "The hot spring opens at 6:00 a.m."],
+    ["温泉は午前六時に開きます。", "The hot spring opens at 6:00 a.m.", ["午前六時に温泉は開きます。"]],
     ["店は何時に開きますか。", "What time does the shop open?"],
-    ["温泉は午後十一時に閉まります。", "The hot spring closes at 11:00 p.m."],
+    ["温泉は午後十一時に閉まります。", "The hot spring closes at 11:00 p.m.", ["午後十一時に温泉は閉まります。"]],
     ["窓が閉まりません。", "The window won't close."],
     ["窓が大きいですから、部屋が明るいです。", "The window is big, so the room is bright."],
     ["電気をつけました。明るいですね。", "I turned on the light. It's bright, isn't it?"],
@@ -54,7 +54,7 @@
     ["冷蔵庫の中に何がありますか。", "What's in the fridge?", ["何が冷蔵庫の中にありますか。"]],
     ["冷蔵庫の水を飲んでもいいですか。", "May I drink the water in the fridge?"],
     ["ストーブは本棚の横にあります。", "The heater is beside the bookshelf."],
-    ["門は午後十一時に閉まります。", "The gate closes at 11:00 p.m."],
+    ["門は午後十一時に閉まります。", "The gate closes at 11:00 p.m.", ["午後十一時に門は閉まります。"]],
     ["電気がつきません。困りました。", "The light won't come on. I'm in trouble."],
     ["冷蔵庫に紙を貼りました。", "I stuck a piece of paper on the refrigerator.", ["紙を冷蔵庫に貼りました。"]],
     ["机の上に花瓶があります。", "There's a vase on the desk.", ["花瓶が机の上にあります。"]],
@@ -74,7 +74,7 @@
     ["Where is the light switch?", "Beside the door", "Beside the window", "Beside the bed"]
   ],
   "homework": [
-    ["窓[を]開きました。", "が", "に", "The window opened.", "開く tells what the window does, so the window takes が: 窓が開きました. With を, it is 開ける: 窓を開けました."],
+    ["窓[に]開きました。", "が", "で", "The window opened.", "開く tells what the window does, so the window takes が: 窓が開きました. When someone opens it, it is を with 開ける: 窓を開けました."],
     ["ドアを[閉まって]ください。", "閉めて", "閉まりて", "Please close the door.", "You close the door yourself, so it is 閉める: 閉めてください. 閉まる tells what the door does: ドアが閉まります."],
     ["[明るいな]部屋が好きです。", "明るい", "明るく", "I like bright rooms.", "明るい is an い-adjective: it goes straight before a noun, with no な: 明るい部屋."],
     ["いす[を]座ってください。", "に", "で", "Please sit on the chair.", "座る takes に for what you sit on: いすに座ってください."]

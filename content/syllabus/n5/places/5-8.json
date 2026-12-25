@@ -27,7 +27,7 @@
     ["村の花火より、この町の花火のほうが大きいです。", "The fireworks in this town are bigger than the ones in the village.", ["この町の花火のほうが村の花火より大きいです。"]],
     ["花火の中で何色がいちばん好きですか。", "Of all the fireworks, what color do you like best?", ["何色が花火の中でいちばん好きですか。"]],
     ["青がいちばん好きです。", "I like blue best."],
-    ["春と夏と秋と冬の中で、どれがいちばん好きですか。", "Of spring, summer, autumn and winter, which do you like best?"],
+    ["春と夏と秋と冬の中で、どれがいちばん好きですか。", "Of spring, summer, autumn and winter, which do you like best?", ["どれが春と夏と秋と冬の中でいちばん好きですか。"]],
     ["夏がいちばん好きです。", "I like summer best."],
     ["この町でいちばん有名な店はどこですか。", "Which is the most famous shop in this town?"],
     ["ここがいちばんきれいですよ。", "This is the prettiest spot.", ["ここがいちばんきれいです。"]],

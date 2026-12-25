@@ -61,7 +61,7 @@
     ["春に花を植えましょう。", "Let's plant flowers in spring.", ["花を春に植えましょう。"]],
     ["九時に勉強を始めました。", "I started studying at 9:00.", ["勉強を九時に始めました。"]],
     ["水道の水は冷たいです。", "The tap water is cold."],
-    ["祖母と一緒に花を植えました。", "I planted flowers with my grandmother.", ["花を祖母と一緒に植えました。", "一緒に祖母と花を植えました。"]],
+    ["祖母と一緒に花を植えました。", "I planted flowers with my grandmother.", ["花を祖母と一緒に植えました。", "一緒に祖母と花を植えました。", "祖母と花を一緒に植えました。"]],
     ["ごみを捨てたとき、花を見ました。", "When I threw away the trash, I saw the flowers."],
     ["折れた枝のそばに花を植えました。", "I planted flowers beside the broken branch.", ["花を折れた枝のそばに植えました。"]],
     ["ガスを止めたほうがいいです。", "You'd better turn off the gas."]

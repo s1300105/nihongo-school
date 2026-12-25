@@ -15,7 +15,7 @@
     }
   },
   "sentences": [
-    ["星がたくさん見えます。", "I can see lots of stars."],
+    ["星がたくさん見えます。", "I can see lots of stars.", ["たくさん、星が見えます。"]],
     ["夜の空の星がきれいです。", "The stars in the night sky are beautiful."],
     ["布団の上で、星を見ました。", "We looked at the stars from our futons.", ["星を布団の上で見ました。"]],
     ["あの大きい星は何ですか。", "What's that big star over there?"],

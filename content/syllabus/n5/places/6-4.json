@@ -55,7 +55,7 @@
     ["お兄さんは背が高いですね。", "The older brother is tall, isn't he?"],
     ["お姉さんの結婚はいつですか。", "When is your older sister's wedding?"],
     ["友達の結婚の写真を見ました。", "I saw the photos of my friend's wedding."],
-    ["船の人の家庭は、いつもにぎやかです。", "The boatman's household is always lively."],
+    ["船の人の家庭は、いつもにぎやかです。", "The boatman's household is always lively.", ["いつも船の人の家庭はにぎやかです。"]],
     ["静かな家庭が好きです。", "I like a quiet home."],
     ["姉は町の会社に勤めています。", "My older sister works for a company in the town."],
     ["雨が降っていますね。", "It's raining, isn't it?"],

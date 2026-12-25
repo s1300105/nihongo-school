@@ -46,7 +46,7 @@
     ["駅の近くの店は便利です。", "The shops near the station are convenient."],
     ["提灯さんは元気じゃないです。", "Chochin isn't in good spirits."],
     ["元気ですか。", "Are you well?"],
-    ["かっぱさんはいつも元気です。", "Kappa is always full of energy."],
+    ["かっぱさんはいつも元気です。", "Kappa is always full of energy.", ["いつもかっぱさんは元気です。"]],
     ["たぬきさんも元気でした。", "Tanuki was well too."],
     ["祭りは提灯さんの大切な仕事です。", "The festival is Chochin's important work."],
     ["お金は大切です。", "Money is important."],

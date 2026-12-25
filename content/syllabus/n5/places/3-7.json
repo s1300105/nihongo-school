@@ -53,7 +53,7 @@
     ["橋の向こうは駅です。", "The station is on the other side of the bridge."],
     ["神社から駅まで、橋を渡ります。", "From the shrine to the station, you cross a bridge.", ["橋を神社から駅まで渡ります。"]],
     ["橋の向こうまで五分かかります。", "It takes five minutes to get to the other side of the bridge."],
-    ["きつねさんは日曜日に橋の向こうの駅に行きました。", "Kitsune went to the station on the other side of the bridge on Sunday.", ["きつねさんは橋の向こうの駅に日曜日に行きました。"]],
+    ["きつねさんは日曜日に橋の向こうの駅に行きました。", "Kitsune went to the station on the other side of the bridge on Sunday.", ["きつねさんは橋の向こうの駅に日曜日に行きました。", "日曜日にきつねさんは橋の向こうの駅に行きました。"]],
     ["橋の向こうの駅は小さいですね。", "The station on the other side of the bridge is small, isn't it?"],
     ["交差点はあそこです。", "The intersection is over there."],
     ["交番は橋の向こうです。", "The police box is on the other side of the bridge."],
@@ -61,7 +61,7 @@
     ["おまわりさん、橋はどこですか。", "Officer, where is the bridge?"],
     ["あの人は警官ですか。", "Is that person over there a police officer?"],
     ["交番の人は警官です。", "The person at the police box is a police officer."],
-    ["駅から橋まで歩きます。", "I walk from the station to the bridge."],
+    ["駅から橋まで歩きます。", "I walk from the station to the bridge.", ["橋まで駅から歩きます。"]],
     ["東の橋を渡ります。", "We cross the east bridge."],
     ["西の道を歩きます。", "We walk along the west road."]
   ],

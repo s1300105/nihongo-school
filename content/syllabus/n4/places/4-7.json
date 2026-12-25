@@ -45,7 +45,7 @@
     ["高くても、大事な物は買います。", "Even if it's expensive, I'll buy what's important."],
     ["決して一人で海に行きません。", "I never go to the sea alone.", ["決して海に一人で行きません。", "一人で決して海に行きません。", "一人で海に決して行きません。", "海に決して一人で行きません。", "海に一人で決して行きません。"]],
     ["きっとみんな元気です。", "I'm sure everyone is well."],
-    ["毎日必ず歯をみがきます。", "I always brush my teeth every day.", ["毎日歯を必ずみがきます。", "歯を毎日必ずみがきます。"]],
+    ["毎日必ず歯をみがきます。", "I always brush my teeth every day.", ["毎日歯を必ずみがきます。", "歯を毎日必ずみがきます。", "必ず毎日、歯をみがきます。", "必ず歯を毎日みがきます。"]],
     ["教会の前に花があります。", "There are flowers in front of the church.", ["花が教会の前にあります。"]],
     ["月を見て、祈りました。", "I looked at the moon and prayed."],
     ["心の中で祈りました。", "I prayed in my heart."],

@@ -24,7 +24,7 @@
     ["十二時です。日本語の時間は終わります。", "It's 12:00. Japanese class is ending."],
     ["日本語の時間は十二時ごろ終わります。", "Japanese class ends around 12:00."],
     ["お茶の時間は何時ごろ終わりますか。", "Around what time does tea time end?"],
-    ["買い物は三時ごろ終わります。", "The shopping will be over around 3:00."],
+    ["買い物は三時ごろ終わります。", "The shopping will be over around 3:00.", ["三時ごろ買い物は終わります。"]],
     ["何時ごろ終わりますか。", "Around what time will it end?"],
     ["三時ごろ来ます。", "I'll come around 3:00."],
     ["友達は何時ごろ来ますか。", "Around what time is your friend coming?"],
@@ -49,10 +49,10 @@
     ["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."],
     ["十一時から十一時半までですね。", "From 11:00 to 11:30, right?"],
     ["お茶の時間は三時から四時半までですよ。", "Tea time is from 3:00 to 4:30.", ["お茶の時間は三時から四時半までです。"]],
-    ["駅から町まで何分かかりますか。", "How many minutes does it take to get from the station to town?"],
+    ["駅から町まで何分かかりますか。", "How many minutes does it take to get from the station to town?", ["町まで駅から何分かかりますか。"]],
     ["たぬきさんの店は何時からですか。", "What time does Tanuki's shop open?"],
     ["駅は東ですか、西ですか。", "Is the station to the east or to the west?", ["駅は西ですか、東ですか。"]],
-    ["村から駅まで、ちょうど一時間かかります。", "It takes exactly an hour to get from the village to the station."]
+    ["村から駅まで、ちょうど一時間かかります。", "It takes exactly an hour to get from the village to the station.", ["村から駅まで一時間ちょうどかかります。", "駅まで村からちょうど一時間かかります。"]]
   ],
   "dialogue": [
     ["you", "すみません。電車は何時から何時までですか。", "Excuse me. What time do the trains start and stop running?"],

@@ -46,8 +46,8 @@
       ["やっと代わりの人が来ました。", "The person taking over finally came.", ["代わりの人がやっと来ました。"]],
       ["無理をしなくてもいいです。", "You don't have to push yourself."],
       ["やっと晴れました。きっと大丈夫です。", "It finally cleared up. I'm sure it'll be fine."],
-      ["壁がすっかり乾いたら、カーテンを付けます。", "When the wall is completely dry, I'll put up the curtains."],
-      ["ガラスがだいぶ汚れていますね。", "The glass has gotten pretty dirty.", ["ガラスがだいぶ汚れています。"]],
+      ["壁がすっかり乾いたら、カーテンを付けます。", "When the wall is completely dry, I'll put up the curtains.", ["すっかり壁が乾いたら、カーテンを付けます。"]],
+      ["ガラスがだいぶ汚れていますね。", "The glass has gotten pretty dirty.", ["ガラスがだいぶ汚れています。", "だいぶガラスが汚れていますね。", "だいぶガラスが汚れています。"]],
       ["ひどい台風でしたが、とうとう終わりました。", "It was a terrible typhoon, but it finally ended."],
     ["残念ですが、今日出発する予定です。", "It's a pity, but we're due to leave today."],
     ["息子がやっと寝ました。", "My son finally fell asleep.", ["やっと息子が寝ました。"]]

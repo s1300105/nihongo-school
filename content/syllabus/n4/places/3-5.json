@@ -54,7 +54,7 @@
     ["祖母は料理が上手です。", "My grandmother is good at cooking."],
     ["祖父は毎朝散歩します。", "My grandfather takes a walk every morning.", ["毎朝、祖父は散歩します。"]],
     ["祖父と祖母は海の近くに住んでいます。", "My grandparents live near the sea.", ["祖母と祖父は海の近くに住んでいます。"]],
-    ["祖母はいつも元気です。", "My grandmother is always well."],
+    ["祖母はいつも元気です。", "My grandmother is always well.", ["いつも祖母は元気です。"]],
     ["祖父が壊した時計が残っています。", "The clock my grandfather broke is still there."],
     ["風で倒れた木の枝が折れています。", "The branches of the tree that fell in the wind are broken."],
     ["押し入れに祖父の本が残っています。", "Grandfather's books are still in the closet.", ["祖父の本が押し入れに残っています。"]],

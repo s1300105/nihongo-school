@@ -24,7 +24,7 @@
     }
   },
   "sentences": [
-    ["電車は十一時に来ます。", "The train comes at 11:00."],
+    ["電車は十一時に来ます。", "The train comes at 11:00.", ["十一時に電車は来ます。"]],
     ["電車で町に行きますか。", "Will you go to the town by train?", ["町に電車で行きますか。"]],
     ["友達は電車で来ました。", "My friend came by train."],
     ["毎週この電車に乗りますか。", "Do you take this train every week?", ["この電車に毎週乗りますか。"]],

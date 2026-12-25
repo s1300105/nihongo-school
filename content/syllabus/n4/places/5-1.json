@@ -19,7 +19,7 @@
   "sentences": [
     ["海の向こうに島があります。", "There's an island across the sea.", ["島が海の向こうにあります。"]],
     ["島は小さいです。", "The island is small."],
-    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。"]],
+    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。", "島にたくさんみかんの木があります。", "みかんの木がたくさん、島にあります。"]],
     ["この島に住みたいです。", "I want to live on this island."],
     ["船は島に向かいます。", "The boat heads for the island."],
     ["私たちは港に向かいました。", "We headed for the harbor.", ["港に向かいました。"]],

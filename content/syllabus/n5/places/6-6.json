@@ -39,7 +39,7 @@
     ["本を借りて、読みました。", "I borrowed a book and read it."],
     ["かばんを開けてください。", "Please open your bag."],
     ["この箱を開けましょうか。", "Shall I open this box?"],
-    ["店は九時に開けます。", "We open the shop at 9:00."],
+    ["店は九時に開けます。", "We open the shop at 9:00.", ["九時に店は開けます。"]],
     ["お兄さんは箱を開けて、お皿を出しました。", "The older brother opened the box and took out the plates."],
     ["かばんを閉めてください。", "Please close your bag."],
     ["たぬきさんは店を閉めて、出かけました。", "Tanuki closed the shop and went out."],

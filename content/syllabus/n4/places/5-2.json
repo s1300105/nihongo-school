@@ -91,7 +91,7 @@
     ]},
     {"title": "My arms", "lines": [
       ["私は腕が強いです。", "My arms are strong."],
-      ["人魚さんの手を持って、一緒に歩きます。", "I'll hold Ningyo's hand, and we'll walk together."],
+      ["人魚さんの手を取って、一緒に歩きます。", "I'll take Ningyo's hand, and we'll walk together."],
       ["人魚さんは「[できるだけに]歩いてみたい」と言いました。", "できるだけ", "できるだけを", "Ningyo said they wanted to try walking as much as possible.", "できるだけ goes straight before the verb, without に."]
     ]}
   ]

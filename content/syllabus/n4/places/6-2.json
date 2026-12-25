@@ -83,9 +83,9 @@
       ["私は先生に「鬼さんに太鼓を[教えるいただけませんか]」と聞きました。", "教えていただけませんか", "教えていただくませんか", "I asked the teacher, “Could you please teach Oni how to play the drum?”", "Use the て-form before いただけませんか: 教えていただけませんか."],
       ["先生は「いいですよ」と言いました。", "The teacher said yes."]
     ]},
-    {"title": "Oni", "lines": [
+    {"title": "Shy Oni", "lines": [
       ["鬼さんはねっしんに練習しました。", "Oni practiced hard."],
-      ["でも、人の前は[うれしい]です。", "恥ずかしい", "恥ずかしいな", "But being in front of people is embarrassing.", "Oni said it was embarrassing: 恥ずかしい; うれしい is happy."],
+      ["でも、人の前は[うれしい]です。", "恥ずかしい", "恥ずかしいな", "But being in front of people is embarrassing.", "The title says Oni is shy, so it is 恥ずかしい; うれしい means happy."],
       ["明日、勝ってほしいです。", "I want Oni to win tomorrow."]
     ]}
   ]

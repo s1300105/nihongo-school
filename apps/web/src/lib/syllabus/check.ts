@@ -308,9 +308,12 @@ function wordSpans(text: string, { forms }: Index, tokens: Token[]): Span[] {
   };
   const taken = new Array<boolean>(text.length).fill(false);
   const spans: Span[] = [];
+  const letters = new Set(text.split(""));
   for (const [form, item] of forms) {
+    if (!letters.has(form[0])) continue;
     for (let at = text.indexOf(form); at >= 0; at = text.indexOf(form, at + 1)) {
-      if (taken.slice(at, at + form.length).some(Boolean) || !fits(at, at + form.length)) continue;
+      const next = taken.indexOf(true, at);
+      if ((next >= 0 && next < at + form.length) || !fits(at, at + form.length)) continue;
       taken.fill(true, at, at + form.length);
       spans.push({ start: at, end: at + form.length, item });
     }

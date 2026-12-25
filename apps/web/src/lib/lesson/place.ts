@@ -242,7 +242,9 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const met = new Map(seen);
   const need = (code: string) => Math.max(0, (tiers.get(code) ?? 0) - (met.get(code) ?? 0));
   const share = (code: string) => need(code) / (tiers.get(code) || 1);
-  const seqOf = (code: string) => words.get(code)?.seq ?? [...earlier, place].find((p) => p.content.grammar.some((g) => g.code === code))?.seq ?? 0;
+  const grammarSeq = new Map<string, number>();
+  for (const p of [...earlier, place]) for (const g of p.content.grammar) if (!grammarSeq.has(g.code)) grammarSeq.set(g.code, p.seq);
+  const seqOf = (code: string) => words.get(code)?.seq ?? grammarSeq.get(code) ?? 0;
   const weight = (code: string) => {
     const s = seqOf(code);
     return s === place.seq ? 3 : s >= place.seq - RECENT ? 2 : 1;
@@ -570,12 +572,12 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const chosen: BuiltSentence[] = [];
   // (the last lesson of a set of squares stands on the one that uses the words: long sentences rather than short)
   const long = lesson === 3 && aimOfPractice(practiceOf(here.practice), practiceOf(here.practice)) === "use" ? 0.5 : 0;
+  const candidates = pool.map(({ s }) => ({ s, codes: [...new Set(codesOf(s))] }));
   for (let k = 0; k < Math.max(2, SENTENCES[lesson] - inContext.length) && pool.length; k++) {
     let best = -1;
     let bestScore = -Infinity;
-    pool.forEach(({ s }, i) => {
+    candidates.forEach(({ s, codes }, i) => {
       if (chosen.includes(s) || inContext.includes(s)) return;
-      const codes = [...new Set(codesOf(s))];
       const score =
         codes.reduce((a, c) => a + need(c) * weight(c) + (freshCodes.has(c) ? 10 : 0), 0) / Math.sqrt(codes.length || 1) + rand() * 2 + long * s.tiles.length;
       if (score > bestScore) {

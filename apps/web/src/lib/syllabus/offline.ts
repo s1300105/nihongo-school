@@ -124,14 +124,29 @@ export function earlierPlaces(rank: string): { places: SyllabusPlace[]; exceptio
 }
 
 /** A tagger over the whole syllabus (one tokenizer, one vocab list). From N4 on, the ranks before count as taught. */
-export async function offlineTagger(rank = "n5"): Promise<{ tag: Tagger; places: SyllabusPlace[]; syllabus: Syllabus }> {
+export function offlineTagger(rank = "n5"): Promise<OfflineTagger> {
+  let made = taggers.get(rank);
+  if (!made) taggers.set(rank, (made = makeTagger(rank)));
+  return made;
+}
+type OfflineTagger = { tag: Tagger; places: SyllabusPlace[]; syllabus: Syllabus };
+/** (one for each rank: the lists it reads do not change while a test file or a script runs) */
+const taggers = new Map<string, Promise<OfflineTagger>>();
+async function makeTagger(rank: string): Promise<OfflineTagger> {
   const [{ places, exceptions }, vocab, tk] = [loadPlaces(rank), loadVocab(), await tokenizer()];
   const earlier = earlierPlaces(rank);
   const syllabus = toSyllabus([...earlier.places, ...places], [...earlier.exceptions, ...exceptions], vocab);
+  // (the same sentence comes back often: in another lesson of the place, or the place built again by another test)
+  const done = new Map<string, Awaited<ReturnType<Tagger>>>();
   const tag: Tagger = async (text, seq) => {
+    const key = `${seq}|${text}`;
+    const before = done.get(key);
+    if (before) return structuredClone(before);
     const tokens = toTokens(tk, text);
     const analysis = analyze(tokens, vocab, new Map(), rank as Level);
-    return { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens), readings: toTileReadings(tokens) };
+    const tagged = { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens), readings: toTileReadings(tokens) };
+    done.set(key, tagged);
+    return structuredClone(tagged);
   };
   return { tag, places, syllabus };
 }

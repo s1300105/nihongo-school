@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #923・#932 |
 | 関係する文書 | [#923](https://github.com/s1300105/nihongo-school/pull/923)、[#932](https://github.com/s1300105/nihongo-school/pull/932) |
 
 2 つの PR は重なっています。#923 は `main` との差、#932 は `claude/content-grammar-calls` との差だけを見てください。

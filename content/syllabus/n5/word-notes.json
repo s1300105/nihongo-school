@@ -646,7 +646,7 @@
   "初めて": {"pos": "adverb", "note": "For the first time: 初めて来ました. 初めてです means it is my first time. はじめまして comes from the same word.", "related": ["初め", "〜回"]},
   "旅行": {"pos": "noun", "note": "A trip, travel. 旅行に行きます (go on a trip).", "related": ["行く"]},
   "去年": {"pos": "noun", "note": "Last year, read きょねん. Like 昨日, it takes no に: 去年来ました.", "related": ["今年", "来年"]},
-  "〜回": {"pos": "counter", "note": "… times (how often): 一回 いっかい, 二回, 三回, 六回 ろっかい, 八回 はっかい, 十回 じゅっかい. 何回 なんかい asks how many times.", "related": ["初めて"]},
+  "〜回": {"pos": "counter", "note": "… times (how often): 一回 いっかい, 二回 にかい, 三回 さんかい, 六回 ろっかい, 八回 はっかい, 十回 じゅっかい. 何回 なんかい asks how many times.", "related": ["初めて"]},
   "こんな": {"pos": "pre-noun word", "note": "This kind of. It can come before a noun or an adjective and a noun, as in こんな大きい木 (a tree this big).", "related": ["この"]},
   "お寺": {"pos": "noun", "note": "A Buddhist temple. A shrine (with a torii gate) is 神社: they are different places.", "related": ["神社"]},
   "する": {"note": "To do. An irregular verb: します, しません, して, した. Many nouns take it: 勉強します, 買い物をします, 散歩をします.", "related": ["やる"]},

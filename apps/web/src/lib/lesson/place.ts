@@ -160,22 +160,83 @@ type Pieces = Omit<BuiltLesson, "shared"> & {
 };
 
 /** Where the parts of a lesson end, in the order they are made: the letters gone over, the new letters, the words gone past
- * without meeting them, the review of this place's words, the review of earlier places', and what comes before the scene. */
-type Marks = { oldKana: number; kana: number; caught: number; own: number; review: number; scene: number };
-
-/** The order a lesson is played in: what is new first, then the review (the last lesson, with nothing new: this place's
- * words first, and earlier places' before the scene). `mine` has the student's own parts, `all` those everyone gets. */
-function inOrder<T>(lesson: 1 | 2 | 3, mine: readonly T[], m: Marks, all: readonly T[], a: Marks): T[] {
-  return lesson === 3
-    ? [mine.slice(0, m.oldKana), all.slice(a.oldKana, a.kana), mine.slice(m.kana, m.own), all.slice(a.review, a.scene), mine.slice(m.own, m.review), all.slice(a.scene)].flat()
-    : [all.slice(a.oldKana, a.kana), mine.slice(m.kana, m.caught), all.slice(a.review), mine.slice(0, m.oldKana), mine.slice(m.caught, m.review)].flat();
-}
+ * without meeting them, the review, and what comes before the scene. `own`: the review's questions on this place's words. */
+type Marks = { oldKana: number; kana: number; caught: number; review: number; scene: number; own: Set<Exercise> };
 
 /** Two questions that must not follow each other: the second is the first again, or the first gives its answer away. */
 function clash(a: Exercise, b: Exercise): boolean {
   const ja = a.kind === "choice" ? a.prompt : "say" in a ? a.say : undefined;
   if (b.kind === "fill") return b.say === ja;
   return b.kind === "choice" && ((a.kind === "choice" && a.label === b.label && a.prompt === b.prompt) || ((a.kind === "fill" || a.kind === "listen") && b.prompt === a.say));
+}
+
+/** The Japanese sentences an exercise shows, says or answers with. */
+function sentencesIn(x: Exercise): string[] {
+  const all = x.kind === "say" ? x.items.map((i) => i.text) : x.kind === "choice" ? (x.promptJa ? [x.prompt] : []) : x.kind === "build" ? [x.answer] : x.kind === "intro" ? [x.phrase.exampleJa] : [];
+  return [...all, ...("say" in x && x.say ? [x.say] : [])].map(plain).filter(Boolean);
+}
+
+/** An exercise with what goes with it, to be moved as one. */
+type Asked = { x: Exercise; tested: string[]; shared: boolean };
+
+/** Whether `b` should not come right after `a`: a sentence of it was just shown (the last of those said aloud too), or
+ * it asks the same one word. */
+function tooClose(a: Asked | undefined, b: Asked | undefined): boolean {
+  if (!a || !b) return false;
+  const said = sentencesIn(a.x);
+  return clash(a.x, b.x) || sentencesIn(b.x).some((t) => said.includes(t)) || (a.tested.length === 1 && b.tested.length === 1 && a.tested[0] === b.tested[0]);
+}
+
+/** A block of the review between what comes before and after it: as it is where nothing is too close to the question
+ * before it, else with as few questions moved as that takes. */
+function settle(before: Asked | undefined, block: readonly Asked[], after: Asked | undefined): Asked[] {
+  const out: Asked[] = [];
+  const left = [...block];
+  while (left.length) {
+    const i = left.findIndex((b) => !tooClose(out.at(-1) ?? before, b));
+    out.push(...left.splice(Math.max(0, i), 1));
+  }
+  // (one that cannot follow, or cannot come last, goes where it can stand between two others)
+  const fits = (list: readonly Asked[]) => [before, ...list, after].filter((b, i, all) => i > 0 && tooClose(all[i - 1], b)).length;
+  for (let n = out.length; n > 0 && fits(out) > 0; n--) {
+    const rest = out.filter((_, i) => i !== n - 1);
+    const spots = out.map((_, at) => [...rest.slice(0, at), out[n - 1], ...rest.slice(at)]);
+    const best = spots.reduce((a, b) => (fits(b) < fits(a) ? b : a));
+    if (fits(best) < fits(out)) out.splice(0, out.length, ...best);
+  }
+  return out;
+}
+
+/** The order a lesson is played in: what is new first, then the review (the last lesson, with nothing new: this place's
+ * words first, and earlier places' before the scene). `mine` has the student's own parts, `all` those everyone gets. */
+function inOrder(lesson: 1 | 2 | 3, mine: Pieces, all: Pieces): Omit<BuiltLesson, "items"> {
+  const of = (p: Pieces, shared: boolean) => (from: number, to?: number): Asked[] => p.exercises.slice(from, to).map((x, i) => ({ x, tested: p.tested[from + i], shared }));
+  const [m, a] = [mine.marks, all.marks];
+  const own = of(mine, false);
+  const everyones = of(all, mine !== all);
+  const review = own(m.caught, m.review);
+  // (each with whether it is review, which may move)
+  const blocks: [Asked[], boolean][] =
+    lesson === 3
+      ? [
+          [own(0, m.oldKana), true],
+          [everyones(a.oldKana, a.kana), false],
+          [own(m.kana, m.caught), false],
+          [review.filter((q) => m.own.has(q.x)), true],
+          [everyones(a.review, a.scene), false],
+          [review.filter((q) => !m.own.has(q.x)), true],
+          [everyones(a.scene), false],
+        ]
+      : [
+          [everyones(a.oldKana, a.kana), false],
+          [own(m.kana, m.caught), false],
+          [everyones(a.review), false],
+          [own(0, m.oldKana), true],
+          [review, true],
+        ];
+  const out: Asked[] = [];
+  blocks.forEach(([block, moves], i) => out.push(...(moves ? settle(out.at(-1), block, blocks.slice(i + 1).find(([b]) => b.length)?.[0][0]) : block)));
+  return { exercises: out.map((q) => q.x), tested: out.map((q) => q.tested), shared: out.map((q) => q.shared) };
 }
 
 /** The part of a first lesson that is the same for everyone: made from the content alone, for a student who has met
@@ -208,25 +269,13 @@ export function standardSeen(places: readonly PlaceData[], seq: number): Map<str
 /** The lesson, the items it showed (one entry per meeting, for item_exposures), and for each exercise the items its
  * answer tests (for item memory; empty for cards, tips, stories, matches and saying aloud). */
 export function buildPlaceLesson(input: PlaceLessonInput): BuiltLesson {
-  const { lesson } = input;
   if (!input.firstTime) {
-    const { exercises, items, tested, marks } = build(input, "all");
-    return { exercises: inOrder(lesson, exercises, marks, exercises, marks), items, tested: inOrder(lesson, tested, marks, tested, marks), shared: exercises.map(() => false) };
+    const whole = build(input, "all");
+    return { ...inOrder(input.lesson, whole, whole), items: whole.items };
   }
   const all = sharedPart(input);
   const mine = build(input, "review", all);
-  // (the last question on this place's words makes way for the one before it where the lesson goes on with the same thing)
-  const { own, caught } = mine.marks;
-  const next = all.exercises[all.marks.review];
-  if (lesson === 3 && next && own - caught >= 2 && clash(mine.exercises[own - 1], next) && !clash(mine.exercises[own - 2], next))
-    for (const list of [mine.exercises, mine.tested] as unknown[][]) list.splice(own - 2, 2, list[own - 1], list[own - 2]);
-  const join = <T,>(own: readonly T[], everyones: readonly T[]) => inOrder(lesson, own, mine.marks, everyones, all.marks);
-  return {
-    exercises: join(mine.exercises, all.exercises),
-    tested: join(mine.tested, all.tested),
-    shared: join(mine.exercises.map(() => false), all.exercises.map(() => true)),
-    items: [...mine.items, ...all.items],
-  };
+  return { ...inOrder(input.lesson, mine, all), items: [...mine.items, ...all.items] };
 }
 
 /** `everyones`: with the part "review", the part of the lesson everyone gets, which it goes with. */
@@ -519,18 +568,16 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const makeWay = new Set(again.length ? enough.slice(-again.length) : []);
   const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind);
   const askedAs = new Map<string, string>();
-  // (this place's words, those asked again, then earlier places': the last lesson plays these later, before its scene)
-  const reviewed = toReview.filter((w) => !makeWay.has(w));
-  const older = reviewed.filter((w) => !own.has(w.code));
-  let ownEnd = out.length;
-  if (part !== "shared") [...reviewed.filter((w) => own.has(w.code)), ...again, ...older].forEach((w, i) => {
+  const ownAsked = new Set<Exercise>(); // (the last lesson plays these first, and the others before its scene)
+  if (part !== "shared") [...toReview.filter((w) => !makeWay.has(w)), ...again].forEach((w, i) => {
     const x = askWord(w, i + lesson);
     const y = askedGap(x) ? meaningOf(w) : x;
     // (not a third question of the same form in a row, nor the word asked the same way twice, when there is another way)
     const fits = (o: Exercise) => !thirdAlike(o) && formOf(o) !== askedAs.get(w.code);
     const other = fits(y) ? null : [readingOf(w), trueFalseOf(w), hear(w)].find((o) => o && fits(o) && !askedGap(o));
-    if (show(other ?? y, w.code)) askedAs.set(w.code, formOf(other ?? y));
-    if (own.has(w.code)) ownEnd = out.length;
+    if (!show(other ?? y, w.code)) return;
+    askedAs.set(w.code, formOf(other ?? y));
+    if (own.has(w.code)) ownAsked.add(other ?? y);
   });
 
   // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.
@@ -544,7 +591,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       if (add(x, codesOf(s, knownNow))) meet(codesOf(s, knownNow));
     });
   }
-  const marks: Marks = { oldKana, kana, caught, own: ownEnd, review: out.length, scene: out.length };
+  const marks: Marks = { oldKana, kana, caught, review: out.length, scene: out.length, own: ownAsked };
   if (part === "review") return { exercises: out, items, tested, marks, uses, read };
 
   // 2. New words, one at a time, each practised before the next comes: shown in a sentence, highlighted there (a

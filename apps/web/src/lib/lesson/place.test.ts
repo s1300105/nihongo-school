@@ -603,6 +603,49 @@ describe("what a lesson opens with (the user, 2026-12-25)", () => {
   });
 });
 
+describe("where the review meets the rest of the lesson (review of #970)", () => {
+  it("asks no sentence just said aloud, moves a question with what it tests, and drops none", async () => {
+    const t = await offlineTagger("n5");
+    const pictures = pictureCodes();
+    const all = await Promise.all(
+      placeFiles("n5").map(async ([town, n, f]) => {
+        const p = t.places.find((x) => x.town === town && x.number === n)!;
+        return { name: `${town}-${n}`, seq: p.seq, content: (await buildPlace(p, f, t.tag, { pictures, categories: wordCategories("n5"), ...notesFor("n5") })).built };
+      }),
+    );
+    let seams = 0;
+    let pairs = 0;
+    all.forEach((place, i) => {
+      const earlier = all.slice(Math.max(0, i - 8), i);
+      const known = new Set(t.places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((x) => x.code)));
+      const waiting = new Map(earlier.flatMap((p) => p.content.words.map((w) => [w.code, 1] as const)));
+      const seen = new Map([...earlier, place].flatMap((p) => [...p.content.words, ...p.content.grammar, ...(p.content.kana ?? [])].map((x) => [x.code, 8] as [string, number])));
+      for (const lesson of [1, 2, 3] as const) {
+        const { exercises, tested, shared } = buildPlaceLesson({ place, earlier, before: known, seen, lesson, firstTime: false, seed: 2, back: { places: [], waiting } });
+        expect([tested.length, shared.length]).toEqual([exercises.length, exercises.length]);
+        exercises.forEach((x, j) => {
+          const last = exercises[j - 1];
+          // (the words tested are in the sentence asked about: they were moved together)
+          const shown = x.kind === "choice" ? x.prompt : x.kind === "fill" ? x.say : x.kind === "build" ? x.answer : undefined;
+          const s = [...earlier, place].flatMap((p) => p.content.sentences).find((o) => o.ja === shown);
+          if (s && !(x.kind === "choice" && x.label.endsWith("How do you answer?"))) {
+            pairs++;
+            expect(tested[j].filter((c) => c.startsWith("V") && !s.words.includes(c))).toEqual([]);
+          }
+          if (last?.kind !== "say") return;
+          seams++;
+          const said = last.items.map((o) => o.text);
+          if ("say" in x && x.say) expect([place.name, lesson, said.includes(x.say)]).toEqual([place.name, lesson, false]);
+          if (x.kind === "choice") expect([place.name, lesson, said.includes(x.prompt)]).toEqual([place.name, lesson, false]);
+          if (x.kind === "build") expect([place.name, lesson, said.includes(x.answer)]).toEqual([place.name, lesson, false]);
+        });
+      }
+    });
+    expect(seams).toBeGreaterThan(100);
+    expect(pairs).toBeGreaterThan(1000);
+  }, 60_000);
+});
+
 describe("words gone past without meeting them", () => {
   const codes = (ws: { code: string }[]) => ws.map((w) => w.code);
   /** A student at the second place of the market who has met everything before it but `skip` words of the first. */

@@ -83,9 +83,9 @@
     ["ittan", "受付の人に連絡してもらった。よかった。", "Good thing we had the clerk get in touch."]
   ],
   "questions": [
-    ["Who gets in touch with the ship?", "The clerk at the front desk", "Ittan", "The old man"],
+    ["Who gets in touch with the ship?", "The clerk", "Ittan", "The old man"],
     ["Why can't the man from the ship come?", "He is at a meeting", "He is fishing", "He is asleep"],
-    ["What is on the ship?", "A box of rice and miso", "A big bag", "A letter"]
+    ["What is on the ship?", "A box of rice and miso", "A bag full of letters", "A present for the clerk"]
   ],
   "homework": [
     ["受付の人[が]連絡してもらいました。", "に", "を", "I had the clerk get in touch with them.", "With 〜てもらう, the person who does it for you takes に: 受付の人にしてもらう."],

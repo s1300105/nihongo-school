@@ -67,7 +67,7 @@
     ["amabie", "本当だ。動いた！ありがとう。", "You're right. It works! Thanks."]
   ],
   "questions": [
-    ["What is broken?", "The lighthouse bell", "The lamp", "The boat"],
+    ["What is broken?", "The lighthouse bell", "The lighthouse lamp", "The lighthouse door"],
     ["Who fixes it?", "Kappa", "Amabie", "You"],
     ["What happens when you press the button?", "The bell rings", "The lamp comes on", "The boat moves"]
   ],

@@ -76,8 +76,8 @@
   ],
   "questions": [
     ["What day is it tomorrow?", "Wednesday", "Tuesday", "Sunday"],
-    ["When did Kitsune go to the town?", "The day before yesterday", "Yesterday", "Last week"],
-    ["When will Kappa and you go?", "The day after tomorrow", "Tomorrow", "Next week"]
+    ["When did Kitsune go to the town?", "The day before yesterday", "Early yesterday morning", "On Wednesday last week"],
+    ["When will Kappa and you go?", "The day after tomorrow", "Tomorrow, on Wednesday", "Next week, on Sunday"]
   ],
   "homework": [
     ["昨日、駅に[行きます]。", "行きました", "行きません", "I went to the station yesterday.", "pair: ました / ます"],

@@ -63,7 +63,7 @@
     ["you", "大丈夫です。アマビエさんがいるなら、安心です。", "I'll be fine. If you're there, Amabie, I feel safe."]
   ],
   "questions": [
-    ["Where are people needed?", "Both the lighthouse and the village", "Only the village", "Only the boat shed"],
+    ["Where are people needed?", "Both the lighthouse and the village", "Both the village and the harbor", "Both the shrine and the lighthouse"],
     ["What should Kappa take to the village?", "A lamp", "The bell", "Food"],
     ["Where will you stay?", "At the lighthouse", "In the village", "At the shrine"]
   ],

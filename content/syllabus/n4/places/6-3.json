@@ -60,9 +60,9 @@
     ["kid", "楽しい！もう泣かないよ。", "This is fun! I won't cry anymore."]
   ],
   "questions": [
-    ["Why was the child crying?", "A big kid picked on them", "They were lost", "They fell down"],
+    ["Why was the child crying?", "A big kid picked on them", "Their mother scolded them", "They couldn't play the drum"],
     ["What does Oni let the child do?", "Play the drum", "Dance", "Eat sweets"],
-    ["How does the child feel at the end?", "Happy", "Angry", "Sleepy"]
+    ["How does the child feel at the end?", "Happy", "Still sad", "A little angry"]
   ],
   "homework": [
     ["鬼さんは子どもに太鼓を[打ちせました]。", "打たせました", "打ってせました", "Oni let the child play the drum.", "For う-verbs, the last sound moves to the あ-row + せる: 打たせる."],

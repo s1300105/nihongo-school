@@ -71,7 +71,7 @@
   "questions": [
     ["What does Kappa want to do?", "Dance", "Eat", "Sleep"],
     ["What else is Oni interested in?", "The piano", "Swimming", "Manga"],
-    ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "To win a toy", "To meet Kitsune"]
+    ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "The teacher will be watching", "Oni wants to win a prize"]
   ],
   "homework": [
     ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa wants to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],

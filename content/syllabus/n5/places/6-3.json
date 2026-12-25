@@ -77,8 +77,8 @@
   ],
   "questions": [
     ["Which word does Kitsune say to use for your own older brother?", "兄", "お兄さん", "弟"],
-    ["How many brothers and sisters do you have?", "Two: an older brother and a younger sister", "One older brother", "None"],
-    ["Where do your parents live?", "In your home country", "In the town", "Here"]
+    ["How many brothers and sisters do you have?", "Two: an older brother and a younger sister", "Two: an older sister and a younger brother", "Three: two older brothers and a younger sister"],
+    ["Where do your parents live?", "In your home country", "In the town by the river", "In Kitsune's village"]
   ],
   "homework": [
     ["私の[お兄さん]は英語の先生です。", "兄", "お姉さん", "My older brother is an English teacher.", "pair: 兄 / お兄さん"],

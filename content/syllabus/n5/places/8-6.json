@@ -73,7 +73,7 @@
     ["you", "空が青くなりましたね。", "The sky has turned blue, hasn't it?"]
   ],
   "questions": [
-    ["What happened to the weather first?", "It clouded over and got windy", "It snowed", "It got hot"],
+    ["What happened to the weather first?", "It clouded over and got windy", "It cleared up and got hot", "It got cold and snowed"],
     ["What can't Chochin stand?", "Rain and wind", "The cold", "Walking"],
     ["How long did they wait?", "About 30 minutes", "About two hours", "About five minutes"]
   ],

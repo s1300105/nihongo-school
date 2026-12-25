@@ -73,7 +73,7 @@
   ],
   "questions": [
     ["Where did the family go?", "They moved to town", "They moved to the country", "They went to the sea"],
-    ["What is Warashi thinking of doing?", "Moving to a house in the neighborhood", "Moving to the sea", "Going to school"],
+    ["What is Warashi thinking of doing?", "Moving to a house in the neighborhood", "Moving to town with the family", "Asking the family to come back"],
     ["Has Warashi decided?", "Not yet", "Yes, to stay", "Yes, to leave"]
   ],
   "homework": [

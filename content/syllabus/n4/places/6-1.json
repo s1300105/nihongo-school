@@ -65,9 +65,9 @@
     ["you", "はい、手伝います。", "Yes, we'll help."]
   ],
   "questions": [
-    ["Where is the festival venue?", "In front of the castle", "At the harbor", "On the island"],
+    ["Where is the festival venue?", "In front of the castle", "Behind the school", "Next to the harbor"],
     ["What does Oni do at the festival?", "Plays the drum", "Dances", "Sells food"],
-    ["What does Oni want from you?", "Help with practice", "Money", "A new drum"]
+    ["What does Oni want from you?", "Help with practice", "Help with the dancing", "Help with the venue"]
   ],
   "homework": [
     ["鬼さんに太鼓を[打つほしい]です。", "打ってほしい", "打ちほしい", "I want Oni to play the drum.", "Use the て-form before ほしい: 打ってほしいです."],

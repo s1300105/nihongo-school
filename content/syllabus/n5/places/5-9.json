@@ -84,7 +84,7 @@
   "questions": [
     ["Why is Chochin full of energy?", "Because people came", "Because it's clear", "Because the fireworks were big"],
     ["What are you doing tomorrow?", "Taking the boat", "Coming back to the festival", "Going back to the village"],
-    ["Will Chochin come with you?", "Yes, though Chochin doesn't like rain or wind", "No, Chochin is staying", "Only if it doesn't rain"]
+    ["Will Chochin come with you?", "Yes", "No, Chochin is staying", "Only if it doesn't rain"]
   ],
   "homework": [
     ["明日は晴れ[から]、船に乗ります。", "ですから", "のから", "Tomorrow will be clear, so we'll take the boat.", "After a noun like 晴れ, add です before から: 晴れですから (because it will be clear)."],

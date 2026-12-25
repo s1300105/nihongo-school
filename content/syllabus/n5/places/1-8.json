@@ -50,7 +50,7 @@
   "questions": [
     ["How old is Kappa?", "10", "9", "8"],
     ["How old is Tanuki?", "9", "10", "8"],
-    ["What does Tanuki ask you?", "If you're an exchange student", "Your age", "Your teacher's name"]
+    ["What does Tanuki ask you?", "If you're an exchange student", "If you're a Japanese teacher", "If you're 10 years old too"]
   ],
   "homework": [
     ["きつねさんは[外国]じゃないです。", "外国人", "国", "Kitsune isn't a foreigner.", "pair: 外国人 / 外国"],

@@ -64,7 +64,7 @@
     ["zashiki", "手が汚れましたね。洗いましょう。", "Your hands got dirty. Let's wash them."]
   ],
   "questions": [
-    ["What does Warashi want to do here?", "Tidy up the old things", "Sleep", "Cook dinner"],
+    ["What does Warashi want to do here?", "Tidy up the old things", "Look for an old photo", "Fix the broken clock"],
     ["What happens to the box?", "It falls over", "It breaks the plate", "It gets thrown away"],
     ["Who is near the box when it falls?", "Kappa", "Warashi", "Kitsune"]
   ],

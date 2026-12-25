@@ -83,7 +83,7 @@
   ],
   "questions": [
     ["When is the family coming?", "The week after next", "Tomorrow", "The month after next"],
-    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town", "Kappa will stay"],
+    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town in the summer", "The family will sell this house"],
     ["When do you leave?", "Tomorrow morning", "Tonight", "The week after next"]
   ],
   "homework": [

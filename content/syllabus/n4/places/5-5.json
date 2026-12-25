@@ -86,8 +86,8 @@
     ["ningyo", "学校で、子どもたちに泳ぎ方を教える約束があるんだ。", "I promised to teach the children how to swim at the school."]
   ],
   "questions": [
-    ["What doesn't Ningyo know?", "The way to the school", "How to swim", "How to read"],
-    ["Where is the school?", "Behind the white two-story shop", "Next to the harbor", "On the hilltop"],
+    ["What doesn't Ningyo know?", "The way to the school", "The name of the school", "The time school starts"],
+    ["Where is the school?", "Behind the white two-story shop", "Next to the red shop by the harbor", "In front of the house on the slope"],
     ["What did Ningyo promise to do at the school?", "Teach swimming", "Sing", "Pick mandarin oranges"]
   ],
   "homework": [

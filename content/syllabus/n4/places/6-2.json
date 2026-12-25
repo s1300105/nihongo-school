@@ -61,9 +61,9 @@
     ["teacher", "遠慮はいりません。大きい音で打ってください。", "No need to hold back. Play it loud."]
   ],
   "questions": [
-    ["What is tomorrow?", "A drum contest with the next town", "A dance class", "A trip to the island"],
-    ["Who do you ask to teach Oni?", "The old drum teacher", "Kitsune", "Kappa"],
-    ["What does Oni find embarrassing?", "Being in front of people", "Losing", "Practicing"]
+    ["What is tomorrow?", "A drum contest with the next town", "A dance contest in front of the castle", "A drum lesson for the town's children"],
+    ["Who do you ask to teach Oni?", "The old drum teacher", "The person who won last year", "Oni's friend in the next town"],
+    ["What does Oni find embarrassing?", "Being in front of people", "Losing to the next town", "Asking for a lesson"]
   ],
   "homework": [
     ["太鼓を[教えていただきませんか]。", "教えていただけませんか", "教えていただくませんか", "Could you please teach me how to play the drum?", "The very polite request is 〜ていただけませんか, with け."],

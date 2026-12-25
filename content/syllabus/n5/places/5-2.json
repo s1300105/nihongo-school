@@ -82,7 +82,7 @@
   ],
   "questions": [
     ["Which season do you like?", "Autumn", "Summer", "Spring"],
-    ["Why does Kappa love summer?", "There are summer holidays and festivals", "It's cool", "The flowers bloom"],
+    ["Why does Kappa love summer?", "There are summer holidays and festivals", "The days are long and the sea is warm", "The flowers bloom and it's cool"],
     ["What time do the fireworks start today?", "8:00", "6:00", "10:00"]
   ],
   "homework": [

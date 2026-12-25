@@ -64,8 +64,8 @@
   ],
   "questions": [
     ["What was really in the package?", "A big bag", "Rice and miso", "Fish"],
-    ["What does the old man give you?", "Fish he caught", "Rice", "A bag"],
-    ["How does the old man take the mistake?", "He says it's all right", "He gets angry", "He says nothing"]
+    ["What does the old man give you?", "Fish", "Rice", "Miso"],
+    ["How does the old man take the mistake?", "He says it's all right", "He asks for his money back", "He tells Ittan to hurry"]
   ],
   "homework": [
     ["先生が私に本を[いただきました]。", "くださいました", "差し上げました", "The teacher gave me a book.", "The teacher is the giver (が) and gives to me, so use くださる, the polite くれる."],

@@ -20,7 +20,7 @@
     }
   },
   "sentences": [
-    ["昼ご飯は何を食べましたか。", "What did you eat for lunch?"],
+    ["昼ご飯は学校で食べました。", "I had lunch at school."],
     ["昼ご飯にカレーを食べました。", "I ate curry for lunch.", ["カレーを昼ご飯に食べました。"]],
     ["今日の昼ご飯はパンでした。", "Today's lunch was bread."],
     ["きつねさんは昼ご飯を食べませんでした。", "Kitsune didn't eat lunch."],
@@ -31,7 +31,7 @@
     ["明日の晩は暇がありますか。", "Do you have free time tomorrow evening?"],
     ["日曜日の晩、町に行きます。", "On Sunday evening I'm going to the town."],
     ["晩ご飯は何ですか。", "What's for dinner?"],
-    ["晩ご飯を食べましたか。", "Did you eat dinner?"],
+    ["晩ご飯に魚を食べました。", "I had fish for dinner.", ["魚を晩ご飯に食べました。"]],
     ["晩ご飯は何時ですか。", "What time is dinner?"],
     ["晩ご飯の前に、野菜を洗います。", "I wash the vegetables before dinner.", ["野菜を晩ご飯の前に洗います。"]],
     ["夜は村の店は休みです。", "At night the village shop is closed."],

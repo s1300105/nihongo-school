@@ -51,7 +51,7 @@
     ["水道の水を飲みます。", "I drink tap water."],
     ["水道を止めてください。", "Please turn off the tap."],
     ["ガスで湯を沸かします。", "I boil water with gas.", ["湯をガスで沸かします。"]],
-    ["この家にガスはありません。", "This house has no gas."],
+    ["ガスを使ってもいいですか。", "May I use the gas?"],
     ["暑いとき、庭に水をかけます。", "When it's hot, we put water on the garden.", ["暑いとき、水を庭にかけます。"]],
     ["子どものとき、この庭でよく遊びました。", "When I was a child, I often played in this garden.", ["子どものとき、よくこの庭で遊びました。"]],
     ["おなかが空いたとき、お菓子を食べます。", "When I'm hungry, I eat sweets."],

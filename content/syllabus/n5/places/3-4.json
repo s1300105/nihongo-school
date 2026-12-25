@@ -50,7 +50,7 @@
     ["かっぱさんは三時に来ます。", "Kappa comes at 3:00."],
     ["午後一時に駅に行きます。", "I'll go to the station at 1:00 p.m.", ["駅に午後一時に行きます。"]],
     ["友達は四時半に来ます。", "My friend comes at 4:30."],
-    ["何時に来ますか。", "What time are you coming?"],
+    ["友達も木曜日に来ますか。", "Is your friend coming on Thursday too?", ["木曜日に友達も来ますか。"]],
     ["九時ごろ村に帰ります。", "I'll go back to the village at about 9:00."],
     ["月曜日から金曜日まで神社に行きます。", "From Monday to Friday I go to the shrine.", ["月曜日から金曜日まで神社へ行きます。", "神社に月曜日から金曜日まで行きます。", "神社へ月曜日から金曜日まで行きます。"]],
     ["日曜日はお茶を飲みます。", "On Sundays I drink green tea."]

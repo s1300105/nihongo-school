@@ -49,7 +49,7 @@
     ["月が雲の中に入りました。", "The moon went behind the clouds.", ["雲の中に月が入りました。"]],
     ["将来、ここに住むかもしれません。", "I might live here in the future."],
     ["台風の前に、窓が揺れました。", "Before the typhoon, the windows rattled.", ["窓が台風の前に揺れました。"]],
-    ["季節が変わりました。", "The season has changed."],
+    ["どの季節がいちばん好きですか。", "Which season do you like best?", ["いちばん好きな季節はどれですか。"]],
     ["台風が来るかもしれません。散歩をやめましょう。", "A typhoon might come. Let's call off the walk."],
     ["雨が続くかもしれません。", "The rain might continue."],
     ["さ来月は台風の季節です。", "The month after next is typhoon season."],

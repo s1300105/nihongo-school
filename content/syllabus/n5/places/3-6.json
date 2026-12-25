@@ -28,7 +28,7 @@
     ["電車で町に行きますか。", "Will you go to the town by train?", ["町に電車で行きますか。"]],
     ["友達は電車で来ました。", "My friend came by train."],
     ["毎週この電車に乗りますか。", "Do you take this train every week?", ["この電車に毎週乗りますか。"]],
-    ["バスは何時に来ますか。", "What time does the bus come?"],
+    ["このバスは駅に行きますか。", "Does this bus go to the station?"],
     ["駅からバスに乗ります。", "I'll take the bus from the station.", ["バスに駅から乗ります。"]],
     ["たぬきさんはバスで来ません。", "Tanuki doesn't come by bus."],
     ["バスは安いですか。", "Is the bus cheap?"],

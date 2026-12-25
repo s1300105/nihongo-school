@@ -20,7 +20,7 @@
   "sentences": [
     ["毎日、学校に通います。", "I go to school every day.", ["学校に毎日通います。"]],
     ["彼らは、歩いて学校に通います。", "They go to school on foot."],
-    ["毎日、アルバイトに通います。", "I go to my part-time job every day.", ["アルバイトに毎日通います。"]],
+    ["アルバイトに通うのは大変です。", "Going to a part-time job regularly is hard."],
     ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park.", ["昼休みに、ご飯を公園で食べます。", "公園で昼休みにご飯を食べます。", "公園でご飯を昼休みに食べます。", "ご飯を昼休みに公園で食べます。", "ご飯を公園で昼休みに食べます。"]],
     ["課長は、昼休みに会議を行います。", "The section chief holds a meeting during the lunch break.", ["課長は、会議を昼休みに行います。"]],
     ["昼休みに、友達と話します。", "I chat with friends on my lunch break.", ["友達と昼休みに話します。"]],
@@ -37,7 +37,7 @@
     ["一週間に二回、プールに通います。", "I go to the pool twice a week.", ["一週間にプールに二回通います。", "プールに一週間に二回通います。"]],
     ["一日に三回、ご飯を食べます。", "I eat three times a day.", ["一日にご飯を三回食べます。", "ご飯を一日に三回食べます。"]],
     ["大学で医学を勉強するために、東京に通います。", "I commute to Tokyo to study medicine at university.", ["医学を大学で勉強するために、東京に通います。"]],
-    ["一年に二回、お祭りを開きます。", "We hold a festival twice a year.", ["一年にお祭りを二回開きます。", "お祭りを一年に二回開きます。"]],
+    ["一年に二回、お祭りを開くことにしました。", "We've decided to hold a festival twice a year.", ["お祭りを一年に二回開くことにしました。"]],
     ["一週間に一回、ガソリンを入れます。", "I put gas in once a week.", ["一週間にガソリンを一回入れます。", "ガソリンを一週間に一回入れます。"]],
     ["一日に二回、犬と散歩します。", "I walk the dog twice a day.", ["一日に犬と二回散歩します。", "犬と一日に二回散歩します。"]],
     ["郊外から、一週間に五回、会社に通います。", "I commute to the office from the suburbs five times a week.", ["郊外から、一週間に会社に五回通います。", "郊外から、会社に一週間に五回通います。", "一週間に五回郊外から会社に通います。"]],

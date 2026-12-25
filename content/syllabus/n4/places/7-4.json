@@ -45,7 +45,7 @@
     ["警察に電話しました。", "I called the police."],
     ["警察の人が来て、話を聞きました。", "Someone from the police came and listened to what happened."],
     ["法律の本を読みます。", "I read books about law."],
-    ["彼は法律の勉強をしました。", "He studied law."],
+    ["彼に法律を教えてもらいました。", "He taught me about the law.", ["法律を彼に教えてもらいました。"]],
     ["政治の話はむずかしいです。", "Talk about politics is hard."],
     ["彼女は政治に興味があります。", "She is interested in politics."],
     ["たぬきさんは泥棒に間違えられました。", "Tanuki was mistaken for a thief."],

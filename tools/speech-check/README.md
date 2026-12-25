@@ -19,7 +19,7 @@
 2. 聞く：`run.json` を変えて push する。`list` は聞く一覧（`speech` の中の場所）、`only`・`paths` は絞り込み、`quick` は Whisper を使わない早い点検、`second` は `second.py` での点検（30 分ほど）。全部で 5 時間ほど
 3. 決める：成果物 `heard-N` を集めて `judge.py`
 4. 直す：`fix.py` → 候補を聞く → `choose.py`
-5. 置きかえる：`apps/web` で `scripts/speech-put.ts`。元の録音は `backup/<日付>/` に残り、`--undo` で戻せる。読ませ方は `scripts/speech-accents.json` に入り、次に `speech.ts` で作っても同じ録音になる
+5. 置きかえる：`apps/web` で `scripts/speech-put.ts`。置きかえる前に、全部の行の元の状態（録音、録音がなかったこと、読ませ方）が `backup/<日付>/` に残り、`--undo` で戻せる（録音がなかった行は、またない状態に戻る）。同じ `backup/<日付>/` で何度置きかえても、残るのは最初の状態。元の状態を確かめられない行が 1 つでもあれば、何も置きかえずに止まる。置きかえに使った一覧（`chosen.jsonl`）は、戻すときに要るので取っておく。読ませ方は `scripts/speech-accents.json` に入り、次に `speech.ts` で作っても同じ録音になる
 
 ## 気をつけること
 

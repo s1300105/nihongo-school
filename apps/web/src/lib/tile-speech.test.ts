@@ -57,6 +57,10 @@ describe("a sentence's tile, said aloud", () => {
     const names = speechLines([place], []).map((l) => l.text);
     expect(names).toContain(tileSpeech("十分です", "七時十分です。").text);
     expect(names).toContain(tileSpeech("十分です", "水がありません。").text);
+    // (each of them is a reading of the word, not of its kanji: 空いて is never そらいて)
+    expect([...READ_BY_SENTENCE].map((t) => `${t} ${tileSpeech(t, "").say}`)).toEqual([
+      "空いて すいて", "開きます あきます", "開きました あきました", "一日 いちにち", "一月 ひとつき", "十分 じゅうぶん", "十分です じゅうぶんです", "何 なに", "方 ほう", "降ります おります", "降りました ふりました",
+    ]);
   });
 
   it("gives each reading its own recording, and leaves other tiles as they are", () => {

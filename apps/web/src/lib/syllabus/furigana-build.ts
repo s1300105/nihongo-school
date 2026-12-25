@@ -109,7 +109,8 @@ export function countedTexts(): string[] {
   const NUMBERS = [..."一二三四五六七八九十", ...[..."一二三四五六七八九"].map((n) => `十${n}`), "二十", ...[..."一二三四五六七八九"].map((n) => `二十${n}`), "三十", "三十一"];
   const dates = NUMBERS.slice(0, 12).flatMap((m) => NUMBERS.map((d) => `${m}月${d}日`));
   const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
-  return [...dates, ...counts].filter((t) => t !== "十分");
+  // (and a tile shown on its own in a sentence it is not from: 空いて, not そらいて)
+  return [...dates, ...counts, "空いて"].filter((t) => t !== "十分");
 }
 
 function readCounted(number: string, counter: string, before: string): string | null {

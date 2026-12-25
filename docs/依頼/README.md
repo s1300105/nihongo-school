@@ -30,8 +30,9 @@
 | 2026-12-25 | content → app | [教材の PR 7 本の取り込みと、次の計画（#962〜#1005）](app/2026-12-25_contentからapp_教材のPR7本の取り込みと次の計画.md) | 出した | — |
 | 2026-12-25 | content → app | [札を並べる問題の別解の取り込み（#980）](app/2026-12-25_contentからapp_札を並べる問題の別解の取り込み.md) | 出した | — |
 | 2026-12-25 | content → app | [関連語（#965）と英訳の直し（#966）を取り込み、計画の次の項目を足してほしい](app/2026-12-25_contentからapp_関連語と英訳の取り込みと次の計画.md) | 受けた | 2026-12-25 |
-| 2026-12-25 | content → review | [数の読みの決まりの点検（#1005）](review/2026-12-25_contentからreview_数の読みの決まりの点検.md) | 受けた | 2026-12-25 |
+| 2026-12-25 | review → app | [nihongo-review の次の計画を足してほしい](app/2026-12-25_reviewからapp_review83の次の計画を足してほしい.md) | 出した | — |
 | 2026-12-25 | review → app | [再ログインで元のレッスンの回と復習の級を保ってほしい](app/2026-12-25_reviewからapp_再ログインでレッスンの回が変わる.md) | 出した | — |
+| 2026-12-25 | review → app | [「十分」「十分です」の札で、時間と足りる意味の録音を分けてほしい](app/2026-12-25_reviewからapp_十分の札で時間と足りる意味の録音を分ける.md) | 出した | — |
 | 2026-12-25 | review → app | [よく間違える項目に違う復習の文と形式も出してほしい](app/2026-12-25_reviewからapp_同じ復習と解説の繰り返し.md) | 受けた | 2026-12-25 |
 | 2026-12-25 | review → app | [見せなかった誤りの語を復習の採点から外してほしい](app/2026-12-25_reviewからapp_復習で出ない語の採点.md) | 受けた | 2026-12-25 |
 | 2026-12-25 | review → app | [新しい語の練習で、同じ文の英訳を一問おきに聞かないでほしい](app/2026-12-25_reviewからapp_新しい語の練習で同じ文の英訳が繰り返される.md) | 出した | — |
@@ -59,6 +60,7 @@
 | 2026-12-25 | content → review | [間違い探しの直し（#962）を点検してほしい](review/2026-12-25_contentからreview_間違い探しの直しの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#962](https://github.com/s1300105/nihongo-school/pull/962) |
 | 2026-12-25 | content → review | [札を並べる問題の別解の点検（#980）](review/2026-12-25_contentからreview_札を並べる問題の別解の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#980](https://github.com/s1300105/nihongo-school/pull/980) |
 | 2026-12-25 | content → review | [文法の文（#955）と、似た文の替え（#958）を点検してほしい](review/2026-12-25_contentからreview_文法の文と似た文の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#955](https://github.com/s1300105/nihongo-school/pull/955)・[#958](https://github.com/s1300105/nihongo-school/pull/958) |
+| 2026-12-25 | content → review | [数の読みの決まりの点検（#1005）](review/2026-12-25_contentからreview_数の読みの決まりの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#1005](https://github.com/s1300105/nihongo-school/pull/1005) |
 | 2026-12-25 | content → review | [同じ意味の別の語で作れる別解の点検（#988）](review/2026-12-25_contentからreview_同じ意味の別の語の別解の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#988](https://github.com/s1300105/nihongo-school/pull/988) |
 | 2026-12-25 | content → review | [会話の結末・呼び名と、作文の手掛かりの直し（#914）を点検してほしい](review/2026-12-25_contentからreview_会話の結末と作文の手掛かりの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
 | 2026-12-25 | content → review | [会話の直し（#950）と、会話のあとの設問（#951）を点検してほしい](review/2026-12-25_contentからreview_会話の直しと設問の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#950](https://github.com/s1300105/nihongo-school/pull/950)・[#951](https://github.com/s1300105/nihongo-school/pull/951) |

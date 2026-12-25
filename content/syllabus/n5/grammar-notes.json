@@ -3402,16 +3402,16 @@
   },
   "G63": {
     "form": [
-      "Verb te-form: て → た, で → だ",
+      "Verb て-form: て → た, で → だ",
       "登って → 登った, 食べて → 食べた, 飲んで → 飲んだ",
       "来る → 来た, 行く → 行った"
     ],
     "points": [
-      "The ta-form is the plain past: it means the same as ました, but it is what you say to friends or write in a diary.",
-      "If you know the te-form, you know the ta-form: just change て to た and で to だ (飲んで → 飲んだ, 泳いで → 泳いだ).",
-      "行く is special, as in the te-form: 行った, not 行いた.",
+      "The た-form is the plain past: it means the same as ました, but it is what you say to friends or write in a diary.",
+      "If you know the て-form, you know the た-form: just change て to た and で to だ (飲んで → 飲んだ, 泳いで → 泳いだ).",
+      "行く is special, as in the て-form: 行った, not 行いた.",
       "To a teacher or someone you have just met, keep ました: 山に登りました.",
-      "The ta-form also builds new patterns: 〜たあとで, 〜たことがあります, 〜たり."
+      "The た-form also builds new patterns: 〜たあとで, 〜たことがあります, 〜たり."
     ],
     "examples": [
       [
@@ -3439,7 +3439,7 @@
       [
         "山に登るた。",
         "山に登った。",
-        "Make the te-form first: 登って → 登った."
+        "Make the て-form first: 登って → 登った."
       ],
       [
         "朝ご飯を食べった。",
@@ -3455,12 +3455,12 @@
   },
   "G64": {
     "form": [
-      "Verb ta-form ＋ あとで、…",
+      "Verb た-form ＋ あとで、…",
       "Noun ＋ の ＋ 後で、…"
     ],
     "points": [
       "The first thing happens, then the second: 食べたあとで、休みます (after eating, we rest).",
-      "The verb before あとで is always in the ta-form, even for the future: 明日、食べたあとで行きます.",
+      "The verb before あとで is always in the た-form, even for the future: 明日、食べたあとで行きます.",
       "Past or not is shown by the last verb: 食べたあとで、休みました (we rested).",
       "After a noun, use の: ご飯の後で, お茶の後で.",
       "It is close to 〜てから; あとで puts a little more weight on “afterwards”."
@@ -3491,7 +3491,7 @@
       [
         "お弁当を食べるあとで、休みます。",
         "お弁当を食べたあとで、休みます。",
-        "Before あとで, use the ta-form: 食べた."
+        "Before あとで, use the た-form: 食べた."
       ],
       [
         "ご飯後で、お茶を飲みます。",
@@ -3502,8 +3502,8 @@
   },
   "G65": {
     "form": [
-      "Verb ta-form ＋ ことがあります (have done)",
-      "Verb ta-form ＋ ことがありません (have never done)"
+      "Verb た-form ＋ ことがあります (have done)",
+      "Verb た-form ＋ ことがありません (have never done)"
     ],
     "points": [
       "It talks about experience: something you have done at least once in your life.",
@@ -3537,7 +3537,7 @@
       [
         "山に登ることがあります。",
         "山に登ったことがあります。",
-        "For “have done”, use the ta-form before こと."
+        "For “have done”, use the た-form before こと."
       ],
       [
         "お寺に行ったことをありますか。",
@@ -3548,14 +3548,14 @@
   },
   "G66": {
     "form": [
-      "Verb ta-form ＋ り、Verb ta-form ＋ り ＋ します",
+      "Verb た-form ＋ り、Verb た-form ＋ り ＋ します",
       "見たり、歌ったりします／しました"
     ],
     "points": [
       "It gives a few examples of what you do, not the whole list: we watched fireworks, sang songs and so on.",
       "Every verb in the list takes たり (or だり), and the list ends with します.",
       "Past or not goes on します at the end: 見たり、歌ったりしました.",
-      "A te-form in で gives だり: 飲んだり, 読んだり.",
+      "A て-form in で gives だり: 飲んだり, 読んだり.",
       "Compare the て-form: 食べて、飲みました tells what you did in order; 食べたり、飲んだりしました gives examples, in no special order."
     ],
     "examples": [
@@ -3730,7 +3730,7 @@
       [
         "明日、行ったつもりです。",
         "明日、行くつもりです。",
-        "A plan is for later: use the dictionary form, not the ta-form."
+        "A plan is for later: use the dictionary form, not the た-form."
       ]
     ]
   },

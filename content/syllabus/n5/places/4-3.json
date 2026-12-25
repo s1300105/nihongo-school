@@ -63,7 +63,7 @@
     ["箱の中にお皿やコップがあります。", "There are plates, glasses and so on in the box.", ["箱の中にコップやお皿があります。", "お皿やコップが箱の中にあります。", "コップやお皿が箱の中にあります。"]],
     ["夕方の新聞はいくらですか。", "How much is the evening paper?"],
     ["毎晩、新聞を買います。", "I buy a newspaper every evening.", ["新聞を毎晩買います。"]],
-    ["ごめんなさい。今日は晩ご飯を食べません。", "I'm sorry. I won't eat dinner today."]
+    ["ごめんなさい。今日は晩ご飯を食べません。", "I'm sorry. I won't eat dinner today.", ["すみません。今日は晩ご飯を食べません。"]]
   ],
   "dialogue": [
     ["kitsune", "ただいま帰りました。", "I'm back."],

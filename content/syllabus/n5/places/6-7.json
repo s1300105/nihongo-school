@@ -51,7 +51,7 @@
     ["座ってから、話しましょう。", "Let's talk after we sit down."],
     ["切符を買ってから、並んでください。", "Please line up after you buy your ticket."],
     ["雨の中で、子供が走って遊んでいます。", "Children are running and playing in the rain.", ["子供が雨の中で走って遊んでいます。"]],
-    ["道は長いですから、ちょっと座りましょう。", "The road is long, so let's sit down for a bit."],
+    ["道は長いですから、ちょっと座りましょう。", "The road is long, so let's sit down for a bit.", ["道は長いですから、少し座りましょう。"]],
     ["お兄さんは立って、船を見ています。", "The older brother is standing and watching the boat."],
     ["パーティーで、大勢の人が歌っています。", "A lot of people are singing at the party.", ["大勢の人がパーティーで歌っています。"]],
     ["友達にカメラを借りて、パーティーに行きます。", "I'll borrow a camera from my friend and go to the party.", ["カメラを友達に借りて、パーティーに行きます。"]]

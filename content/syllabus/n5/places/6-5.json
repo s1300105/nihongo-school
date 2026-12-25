@@ -14,7 +14,7 @@
     "締める": ["to tie, to put on (a tie, a belt)", "兄は毎朝ネクタイを締めます。", "My older brother puts on a tie every morning."]
   },
   "sentences": [
-    ["この服はちょっと高いですね。", "These clothes are a little expensive, aren't they?"],
+    ["この服はちょっと高いですね。", "These clothes are a little expensive, aren't they?", ["この服は少し高いですね。"]],
     ["雨の日は、古い服を着ます。", "On rainy days I wear old clothes."],
     ["子供の服はどこにありますか。", "Where are the children's clothes?"],
     ["何を着ますか。", "What will you wear?"],

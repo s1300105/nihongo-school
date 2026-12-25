@@ -80,7 +80,7 @@
     ["かっぱさんは魚を売りますか。", "Does Kappa sell fish?"],
     ["私はこの財布を売ります。", "I'll sell this wallet.", ["この財布を売ります。"]],
     ["店員さんはみかんを売りますか。", "Does the shop clerk sell mandarin oranges?"],
-    ["はい、店員さんはみかんを売ります。", "Yes, the shop clerk sells mandarin oranges."],
+    ["はい、店員さんはみかんを売ります。", "Yes, the shop clerk sells mandarin oranges.", ["ええ、店員さんはみかんを売ります。"]],
     ["私はご飯を食べます。", "I eat rice.", ["ご飯を食べます。"]],
     ["かっぱさんは魚を食べます。", "Kappa eats fish."],
     ["たぬきさんはパンを食べます。", "Tanuki eats bread."],

@@ -17,7 +17,7 @@
   },
   "sentences": [
     ["電車は月曜日も来ますか。", "Does the train come on Mondays too?"],
-    ["はい、月曜日も来ます。", "Yes, it comes on Mondays too."],
+    ["はい、月曜日も来ます。", "Yes, it comes on Mondays too.", ["ええ、月曜日も来ます。"]],
     ["月曜日の午前九時に行きます。", "I'll go at 9:00 a.m. on Monday."],
     ["先生は月曜日に来ます。", "The teacher comes on Monday.", ["月曜日に先生は来ます。"]],
     ["火曜日は休みですか。", "Are you off on Tuesday?"],

@@ -57,7 +57,7 @@
     ["きつねさんは漢字をよく知っています。", "Kitsune knows kanji well.", ["きつねさんはよく漢字を知っています。"]],
     ["私はこの町を知りません。", "I don't know this town.", ["この町を知りません。"]],
     ["かっぱさんの番号を知っていますか。", "Do you know Kappa's number?"],
-    ["はい、知っています。六、ゼロ、八です。", "Yes, I do. It's 6-0-8."],
+    ["はい、知っています。六、ゼロ、八です。", "Yes, I do. It's 6-0-8.", ["ええ、知っています。六、ゼロ、八です。"]],
     ["かっぱさんは、この船をよく知っています。", "Kappa knows this boat well.", ["かっぱさんは、よくこの船を知っています。"]],
     ["あの家族はここに住んでいますか。", "Does that family live here?"],
     ["船の時間を知っていますか。", "Do you know the boat times?"],

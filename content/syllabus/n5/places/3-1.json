@@ -40,7 +40,7 @@
     ["友達は駅に行きます。", "My friend is going to the station.", ["友達は駅へ行きます。"]],
     ["あの人は駅に行きますか。", "Is that person over there going to the station?", ["あの人は駅へ行きますか。"]],
     ["友達も来ますか。", "Is your friend coming too?"],
-    ["はい、友達も来ます。", "Yes, my friend is coming too."],
+    ["はい、友達も来ます。", "Yes, my friend is coming too.", ["ええ、友達も来ます。"]],
     ["たぬきさんは来ません。", "Tanuki isn't coming."],
     ["かっぱさんは駅に来ません。", "Kappa isn't coming to the station.", ["かっぱさんは駅へ来ません。"]],
     ["外国の人も村に来ますか。", "Do people from other countries come to the village too?", ["外国の人も村へ来ますか。"]],

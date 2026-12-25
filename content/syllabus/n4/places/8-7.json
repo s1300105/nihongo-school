@@ -72,7 +72,10 @@
     ["世界の人と話すのは楽しいです。", "Talking with people from around the world is fun."],
     ["一年に一回、アメリカに行きます。", "I go to America once a year.", ["アメリカに一年に一回行きます。"]],
     ["山の道はなかなか長いので、休む必要があります。", "The mountain road is quite long, so we need to rest."],
-    ["アジアに行ったらどうですか。", "Why don't you go to Asia?"]
+    ["アジアに行ったらどうですか。", "Why don't you go to Asia?"],
+    ["世界の産業の本を読みます。", "I read books about the world's industries."],
+    ["この町は、車の生産と輸出が盛んです。", "This town is big on producing and exporting cars.", ["この町は、車の輸出と生産が盛んです。"]],
+    ["アジアの政治を勉強しています。", "I'm studying the politics of Asia."]
   ],
   "dialogue": [
     ["kappa", "この坂は、なかなか長いね。", "This slope is quite long."],

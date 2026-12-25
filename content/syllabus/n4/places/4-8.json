@@ -56,7 +56,8 @@
     ["都合が悪くても、来なければなりません。", "Even if it's inconvenient, you have to come."],
     ["カーテンを閉めて、祈りました。", "I closed the curtains and prayed."],
     ["規則は決して忘れません。", "I will never forget the rules."],
-    ["必ずカーテンを閉めなければなりません。", "You must close the curtains.", ["カーテンを必ず閉めなければなりません。"]]
+    ["必ずカーテンを閉めなければなりません。", "You must close the curtains.", ["カーテンを必ず閉めなければなりません。"]],
+    ["ひどい事故でした。", "It was a terrible accident."]
   ],
   "dialogue": [
     ["amabie", "ひどい風だね。台風が来たよ。", "What a terrible wind. The typhoon has come."],

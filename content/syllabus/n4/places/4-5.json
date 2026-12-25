@@ -55,7 +55,8 @@
     ["力を入れると、道具が動きます。", "If you put some strength into it, the tool moves."],
     ["直した電灯を少し下げました。", "I slightly lowered the lamp I had fixed."],
     ["水道を直してくれてありがとう。", "Thanks for fixing the tap."],
-    ["みんなが寝ている間に、ベルが鳴りました。", "The bell rang while everyone was asleep."]
+    ["みんなが寝ている間に、ベルが鳴りました。", "The bell rang while everyone was asleep."],
+    ["バスが故障して、事故になりました。", "The bus broke down, and there was an accident."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],

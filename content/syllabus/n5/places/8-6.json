@@ -58,7 +58,11 @@
     ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
     ["こんな強い風は初めてです。", "I've never felt such a strong wind before."],
     ["喫茶店に十分ぐらいいました。", "I was in the coffee shop for about 10 minutes."],
-    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."]
+    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."],
+    ["寒くなりました。ストーブが要りますね。", "It's gotten cold. We need a heater, don't we?"],
+    ["鼻が冷たくなりました。", "My nose has gotten cold."],
+    ["荷物は十キログラムぐらいです。", "The luggage is about 10 kilograms."],
+    ["耳が赤くなりました。", "My ears turned red."]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has gotten stronger too."],

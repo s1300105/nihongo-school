@@ -63,7 +63,8 @@
     ["腕を上げながら歌いました。", "I sang while raising my arms."],
     ["急な坂を歩きながら、歌いました。", "I sang while walking up the steep slope."],
     ["石を踏みながら歩きました。", "I walked while stepping on the stones."],
-    ["来年は島で生活しようと思っています。", "I'm thinking of living on the island next year."]
+    ["来年は島で生活しようと思っています。", "I'm thinking of living on the island next year."],
+    ["駐車場で運動しないでください。", "Please don't exercise in the parking lot."]
   ],
   "dialogue": [
     ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's mandarin oranges grow. In the daytime everyone works here."],

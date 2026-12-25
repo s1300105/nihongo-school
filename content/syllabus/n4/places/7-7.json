@@ -56,7 +56,8 @@
     ["まじめな女性が魚を焼きました。", "A hard-working woman grilled the fish."],
     ["厳しい女性と食事をしました。", "I had a meal with the strict woman.", ["食事を厳しい女性としました。"]],
     ["不便な部屋ですが、まじめに掃除しました。", "It's an inconvenient room, but I cleaned it carefully."],
-    ["夜おそく伺ってすみません。", "I'm sorry for coming by late at night."]
+    ["夜おそく伺ってすみません。", "I'm sorry for coming by late at night."],
+    ["御主人は、まじめな方ですね。", "Your husband is a serious person, isn't he?"]
   ],
   "dialogue": [
     ["nekomata", "こんばんは。となりの旅館の猫又と申します。", "Good evening. I'm Nekomata, from the inn next door."],

@@ -75,7 +75,8 @@
     ["厚い辞書を買いました。", "I bought a thick dictionary."],
     ["薄い本を買いました。", "I bought a thin book."],
     ["この古い時計は大切です。", "This old clock is precious to me."],
-    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. There are many old shops too."]
+    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. There are many old shops too."],
+    ["この太い鉛筆は重いです。", "This thick pencil is heavy."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks."],

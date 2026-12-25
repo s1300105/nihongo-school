@@ -72,7 +72,10 @@
     ["帽子を取ってください。", "Please take off your hat."],
     ["あの人のコートは高いです。", "That person over there has an expensive coat."],
     ["この店にスカートはありますか。", "Does this shop have skirts?", ["スカートはこの店にありますか。"]],
-    ["この本はおもしろいです。ちょっと見せてください。", "This book is interesting. Please let me see it for a moment."]
+    ["この本はおもしろいです。ちょっと見せてください。", "This book is interesting. Please let me see it for a moment."],
+    ["丈夫なズボンを見せてください。", "Please show me some sturdy pants."],
+    ["厚いコートを見せてください。", "Please show me a thick coat."],
+    ["このスカートは薄いですね。", "This skirt is thin, isn't it?"]
   ],
   "dialogue": [
     ["kitsune", "十時の船はここです。ここに並んでください。", "The 10:00 boat is here. Please line up here."],

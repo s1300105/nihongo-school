@@ -32,7 +32,6 @@
 | 2026-12-25 | content → app | [札を並べる問題の別解の取り込み（#980）](app/2026-12-25_contentからapp_札を並べる問題の別解の取り込み.md) | 出した | — |
 | 2026-12-25 | content → app | [関連語（#965）と英訳の直し（#966）を取り込み、計画の次の項目を足してほしい](app/2026-12-25_contentからapp_関連語と英訳の取り込みと次の計画.md) | 受けた | 2026-12-25 |
 | 2026-12-25 | content → app | [電話の文法（#923）と単語カードの例文（#932）を取り込み、録音を作ってほしい](app/2026-12-25_contentからapp_電話の文法と単語カードの例文の取り込みと録音.md) | 受けた | 2026-12-25 |
-| 2026-12-25 | content → review | [札を並べる問題の別解の点検（#980）](review/2026-12-25_contentからreview_札を並べる問題の別解の点検.md) | 受けた | 2026-12-25 |
 | 2026-12-25 | review → app | [プロフィールの This week を実際の期間に合う見出しにしてほしい](app/2026-12-25_reviewからapp_プロフィールの直近7日の見出し.md) | 受けた | 2026-12-25 |
 | 2026-12-25 | review → app | [再ログインで元のレッスンの回と復習の級を保ってほしい](app/2026-12-25_reviewからapp_再ログインでレッスンの回が変わる.md) | 出した | — |
 | 2026-12-25 | review → app | [N5 1-1 の長いローマ字と右の答えの重なりを直してほしい](app/2026-12-25_reviewからapp_初めの町の組合わせの重なり.md) | 受けた | 2026-12-25 |
@@ -58,6 +57,7 @@
 | 2026-12-25 | content → review | [電話と出会いの文法（#923）と、単語カードの例文（#932）を点検してほしい](review/2026-12-25_contentからreview_電話の文法と単語カードの例文の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#923](https://github.com/s1300105/nihongo-school/pull/923)・[#932](https://github.com/s1300105/nihongo-school/pull/932) |
 | 2026-12-25 | content → review | [単語カードの関連語（#965）と英訳の直し（#966）を点検してほしい](review/2026-12-25_contentからreview_関連語と英訳の直しの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#965](https://github.com/s1300105/nihongo-school/pull/965)・[#966](https://github.com/s1300105/nihongo-school/pull/966) |
 | 2026-12-25 | content → review | [間違い探しの直し（#962）を点検してほしい](review/2026-12-25_contentからreview_間違い探しの直しの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#962](https://github.com/s1300105/nihongo-school/pull/962) |
+| 2026-12-25 | content → review | [札を並べる問題の別解の点検（#980）](review/2026-12-25_contentからreview_札を並べる問題の別解の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#980](https://github.com/s1300105/nihongo-school/pull/980) |
 | 2026-12-25 | content → review | [文法の文（#955）と、似た文の替え（#958）を点検してほしい](review/2026-12-25_contentからreview_文法の文と似た文の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#955](https://github.com/s1300105/nihongo-school/pull/955)・[#958](https://github.com/s1300105/nihongo-school/pull/958) |
 | 2026-12-25 | content → review | [会話の結末・呼び名と、作文の手掛かりの直し（#914）を点検してほしい](review/2026-12-25_contentからreview_会話の結末と作文の手掛かりの点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |
 | 2026-12-25 | content → review | [会話の直し（#950）と、会話のあとの設問（#951）を点検してほしい](review/2026-12-25_contentからreview_会話の直しと設問の点検.md) | 済み | 2026-12-25 | 2026-12-25 | [#950](https://github.com/s1300105/nihongo-school/pull/950)・[#951](https://github.com/s1300105/nihongo-school/pull/951) |

@@ -9,9 +9,19 @@ import { type Exercise, readingsOf, rng, shuffle } from "./build";
 export const QUIZ_LENGTH = 10;
 export const QUIZ_MIN_WORDS = 6;
 
-/** A dictionary meaning cut to its first sense ("1. (abbr) puncture, bursting, 2. punk" → "puncture, bursting"). */
+/** What the dictionary marks a word with in brackets, which says nothing of what it means: (abbr), (uk), (1). */
+const MARKS = /\((?:\d+|n|s|abbr|uk|hon|hum|col|conj|math|num|neg|sl|phrase|pt:?)\)\s*/g;
+
+/** A dictionary meaning cut to its first sense ("1. (abbr) puncture, bursting, 2. punk" → "puncture, bursting"). A
+ * short note in brackets stays, as it may be all that tells two words apart: "to stand (something) up" (立てる) and
+ * "to stand up" (立つ), "that (near you)" and "that (over there)". Not when it gives Japanese away ("what (なに; なん
+ * before です)"), or makes the meaning long. */
 export function shortMeaning(m: string): string {
-  const first = m.replace(/\([^)]*\)\s*/g, "").split(/;|\s\d+\.\s/)[0].replace(/^\s*1\.\s*/, "").trim();
+  const firstOf = (t: string) => t.replace(/\s+(?=[,;])/g, "").split(/;|\s\d+\.\s/)[0].replace(/^\s*1\.\s*/, "").trim();
+  const noted = firstOf(m.replace(MARKS, ""));
+  const whole = noted.split("(").length === noted.split(")").length;
+  if (noted && noted.length <= 48 && whole && !/[ぁ-ヿ一-鿿]/.test(noted)) return noted;
+  const first = firstOf(m.replace(/\([^)]*\)\s*/g, ""));
   return first.length > 48 ? `${first.slice(0, 45).replace(/[,\s]+\S*$/, "")}…` : first || m.slice(0, 48);
 }
 
@@ -25,22 +35,11 @@ function senses(m: string): string[] {
     .filter(Boolean);
 }
 
-/** A meaning's first sense with what is in brackets kept: "that (over there)". Not when that is long, cuts the
- * brackets, or gives Japanese away ("what (なに; なん before です)"). */
-function fullMeaning(m: string): string {
-  const first = m.split(/;|\s\d+\.\s/)[0].replace(/^\s*1\.\s*/, "").trim();
-  const whole = first.split("(").length === first.split(")").length;
-  return first.length > 48 || !whole || /[ぁ-ヿ一-鿿]/.test(first) ? shortMeaning(m) : first;
-}
-
 export function quizExercises(words: readonly GlossEntry[], seed: number, n = QUIZ_LENGTH): { exercises: Exercise[]; items: string[] } {
   const rand = rng(seed);
   const all = [...new Map(words.filter((w) => w.label && w.meaning && !w.label.includes("〜")).map((w) => [`${w.label}|${w.reading}`, w])).values()];
   if (all.length < QUIZ_MIN_WORDS) return { exercises: [], items: [] };
-  // Words whose short meanings read the same keep their brackets: それ is "that (near you)", あれ "that (over there)".
-  const times = new Map<string, number>();
-  for (const w of all) times.set(shortMeaning(w.meaning), (times.get(shortMeaning(w.meaning)) ?? 0) + 1);
-  const pool = all.map((w) => ({ ...w, meaning: times.get(shortMeaning(w.meaning))! > 1 ? fullMeaning(w.meaning) : shortMeaning(w.meaning), senses: senses(w.meaning) }));
+  const pool = all.map((w) => ({ ...w, meaning: shortMeaning(w.meaning), senses: senses(w.meaning) }));
   const exercises: Exercise[] = [];
   const items: string[] = [];
   for (const w of shuffle(pool, rand)) {
@@ -63,7 +62,7 @@ export function quizExercises(words: readonly GlossEntry[], seed: number, n = QU
     const word = `${w.label}${w.reading && w.reading !== w.label ? `（${w.reading}）` : ""}`;
     items.push(w.code);
     if (turn === 0) exercises.push({ kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say, spoken, options: choices.map((k) => k.meaning), optionsJa: false, answer, correct: `${w.meaning} — ${word}`, ...readingsOf([w]) });
-    else if (turn === 2) exercises.push({ kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}`, ...readingsOf(choices) });
+    else if (turn === 2) exercises.push({ kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: say, spoken, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}`, ...readingsOf(choices) });
     else exercises.push({ kind: "choice", label: "Which word means this?", prompt: w.meaning, promptJa: false, options: choices.map((k) => k.label), optionsJa: true, answer, correct: `${word} — ${w.meaning}`, ...readingsOf(choices) });
   }
   return { exercises, items };

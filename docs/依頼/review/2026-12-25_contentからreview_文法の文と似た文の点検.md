@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #955・#958 |
 | 関係する文書 | [#955](https://github.com/s1300105/nihongo-school/pull/955)、[#957](https://github.com/s1300105/nihongo-school/pull/957)、[#958](https://github.com/s1300105/nihongo-school/pull/958) |
 
 3 つの PR は #951 の上に順に重なっています。#955 は `claude/content-fair-questions` との差、#958 は `claude/content-speech-fixes` との差だけを見てください。#957 は録音の直しの一覧だけなので、点検は要りません。

@@ -408,7 +408,7 @@ describe("what review found across N5 (docs/依頼/app/2026-12-19_reviewからap
     for (const [name, lesson, meets, word] of [["1-1", 2, 0, "私"], ["2-1", 2, 0, "店"], ["3-1", 2, 0, "村"], ["6-5", 2, 0, "靴"]] as const) {
       const xs = lessonAt(name, lesson, meets, 1);
       const card = xs.findIndex((x) => x.kind === "intro" && x.phrase.expression === word);
-      expect(card).toBeGreaterThan(0);
+      expect(card).toBeGreaterThanOrEqual(0);
       // (靴 is in 靴下, another of the lesson's words: look for it alone)
       const has = (x: (typeof xs)[number]) => JSON.stringify(x).replace(/靴下/g, "").includes(word);
       expect(xs.slice(0, card).filter(has)).toEqual([]);
@@ -551,6 +551,99 @@ describe("Kappa's Pond", () => {
     // (and not only in a match, which asks nothing of one letter: heard, or in a word to read)
     expect(letters.filter((k) => !asked.has(k.label)).length).toBeLessThanOrEqual(6);
   });
+});
+
+describe("what a lesson opens with (the user, 2026-12-25)", () => {
+  const each = (f: (place: (typeof market)[number], codes: Set<string>, run: (lesson: 1 | 2 | 3, firstTime?: boolean) => ReturnType<typeof buildPlaceLesson>) => void) =>
+    market.forEach((place, i) => {
+      if (!i) return; // (nothing before it to go over)
+      const earlier = market.slice(0, i);
+      const old = earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code));
+      const waiting = new Map(old.map((c) => [c, 1] as const));
+      const run = (lesson: 1 | 2 | 3, firstTime = true) => {
+        const seen = new Map([...old.map((c) => [c, 8] as const), ...place.content.words.filter((w) => w.lesson < lesson).map((w) => [w.code, 4] as const)]);
+        return buildPlaceLesson(input(lesson, { place, earlier, before: new Set([...before, ...old]), seen, firstTime, back: { places: [], waiting } }));
+      };
+      f(place, new Set(place.content.words.map((w) => w.code)), run);
+    });
+
+  it("its new words, all of them, before any review", () => {
+    each((place, _codes, run) => {
+      for (const lesson of [1, 2] as const) {
+        const { exercises, shared } = run(lesson);
+        expect(exercises[0].kind).toBe("intro");
+        const review = shared.indexOf(false);
+        expect(review).toBeGreaterThan(0);
+        // (the review is one block, at the end)
+        expect(shared.slice(review)).not.toContain(true);
+        expect(exercises.slice(0, review).filter((x) => x.kind === "intro")).toHaveLength(place.content.words.filter((w) => w.lesson === lesson).length);
+      }
+    });
+  });
+
+  it("played again too, the lesson's own words come first", () => {
+    each((place, _codes, run) => {
+      const { tested } = run(1, false);
+      const fresh = new Set(place.content.words.filter((w) => w.lesson === 1).map((w) => w.code));
+      expect(tested[0].some((c) => fresh.has(c))).toBe(true);
+    });
+  });
+
+  it("the last one: this place's words, and earlier places' only after them, before the scene", () => {
+    each((_place, codes, run) => {
+      for (const firstTime of [true, false]) {
+        const { exercises, tested } = run(3, firstTime);
+        expect(tested[0].some((c) => codes.has(c))).toBe(true);
+        const scene = exercises.findIndex((x) => x.kind === "comprehend" || x.kind === "story");
+        const lastOld = tested.slice(0, scene).reduce((at, t, i) => (t.length && !t.some((c) => codes.has(c)) ? i : at), -1);
+        expect(lastOld).toBeGreaterThan(0);
+        expect(tested.slice(scene).flat().some((c) => codes.has(c))).toBe(true);
+      }
+    });
+  });
+});
+
+describe("where the review meets the rest of the lesson (review of #970)", () => {
+  it("asks no sentence just said aloud, moves a question with what it tests, and drops none", async () => {
+    const t = await offlineTagger("n5");
+    const pictures = pictureCodes();
+    const all = await Promise.all(
+      placeFiles("n5").map(async ([town, n, f]) => {
+        const p = t.places.find((x) => x.town === town && x.number === n)!;
+        return { name: `${town}-${n}`, seq: p.seq, content: (await buildPlace(p, f, t.tag, { pictures, categories: wordCategories("n5"), ...notesFor("n5") })).built };
+      }),
+    );
+    let seams = 0;
+    let pairs = 0;
+    all.forEach((place, i) => {
+      const earlier = all.slice(Math.max(0, i - 8), i);
+      const known = new Set(t.places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((x) => x.code)));
+      const waiting = new Map(earlier.flatMap((p) => p.content.words.map((w) => [w.code, 1] as const)));
+      const seen = new Map([...earlier, place].flatMap((p) => [...p.content.words, ...p.content.grammar, ...(p.content.kana ?? [])].map((x) => [x.code, 8] as [string, number])));
+      for (const lesson of [1, 2, 3] as const) {
+        const { exercises, tested, shared } = buildPlaceLesson({ place, earlier, before: known, seen, lesson, firstTime: false, seed: 2, back: { places: [], waiting } });
+        expect([tested.length, shared.length]).toEqual([exercises.length, exercises.length]);
+        exercises.forEach((x, j) => {
+          const last = exercises[j - 1];
+          // (the words tested are in the sentence asked about: they were moved together)
+          const shown = x.kind === "choice" ? x.prompt : x.kind === "fill" ? x.say : x.kind === "build" ? x.answer : undefined;
+          const s = [...earlier, place].flatMap((p) => p.content.sentences).find((o) => o.ja === shown);
+          if (s && !(x.kind === "choice" && x.label.endsWith("How do you answer?"))) {
+            pairs++;
+            expect(tested[j].filter((c) => c.startsWith("V") && !s.words.includes(c))).toEqual([]);
+          }
+          if (last?.kind !== "say") return;
+          seams++;
+          const said = last.items.map((o) => o.text);
+          if ("say" in x && x.say) expect([place.name, lesson, said.includes(x.say)]).toEqual([place.name, lesson, false]);
+          if (x.kind === "choice") expect([place.name, lesson, said.includes(x.prompt)]).toEqual([place.name, lesson, false]);
+          if (x.kind === "build") expect([place.name, lesson, said.includes(x.answer)]).toEqual([place.name, lesson, false]);
+        });
+      }
+    });
+    expect(seams).toBeGreaterThan(100);
+    expect(pairs).toBeGreaterThan(1000);
+  }, 60_000);
 });
 
 describe("words gone past without meeting them", () => {

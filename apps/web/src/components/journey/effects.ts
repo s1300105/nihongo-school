@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { keepClear } from "./clearing";
 import type { Zone } from "./mood";
+import { buildPuffs } from "./puffs";
 
 /**
  * What moves in the air of each area (the region file's `zones[].effect`): mist drifting low over the kappa's
@@ -23,23 +23,20 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[], weath
     // (and hot water anywhere in it may steam, besides: see steamColumns)
     if (zone.steam?.length) weights.push({ zone, run: steamColumns(group, zone.steam, rand) });
     if (zone.effect === "mist") {
-      const tex = softDisc();
-      const puffs: { s: THREE.Sprite; a: number; r: number; speed: number; y: number }[] = [];
-      for (let k = 0; k < 26; k++) {
-        const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: tex, color: "#f4fbf8", transparent: true, opacity: 0, depthWrite: false, fog: false })));
+      const ways = Array.from({ length: 26 }, () => {
         const scale = 5 + rand() * 6;
-        s.scale.set(scale, scale * 0.45, 1);
-        group.add(s);
-        puffs.push({ s, a: rand() * Math.PI * 2, r: rand() * reach * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 });
-      }
+        return { scale, a: rand() * Math.PI * 2, r: rand() * reach * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 };
+      });
+      const puffs = buildPuffs(softDisc(), "#f4fbf8", 0, ways.map((p) => [p.scale, p.scale * 0.45]));
+      group.add(puffs.mesh);
       weights.push({
         zone,
         run: (dt, near) => {
-          for (const p of puffs) {
+          puffs.opacity = 0.22 * near;
+          ways.forEach((p, i) => {
             p.a += p.speed * dt;
-            p.s.position.set(cx + Math.cos(p.a) * p.r, p.y, cz + Math.sin(p.a) * p.r);
-            (p.s.material as THREE.SpriteMaterial).opacity = 0.22 * near;
-          }
+            puffs.put(i, cx + Math.cos(p.a) * p.r, p.y, cz + Math.sin(p.a) * p.r);
+          });
         },
       });
     } else if (zone.effect === "leaves") {

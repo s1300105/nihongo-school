@@ -595,7 +595,7 @@ describe("what a lesson opens with (the user, 2026-12-25)", () => {
         const { exercises, tested } = run(3, firstTime);
         expect(tested[0].some((c) => codes.has(c))).toBe(true);
         const scene = exercises.findIndex((x) => x.kind === "comprehend" || x.kind === "story");
-        const lastOld = tested.slice(0, scene).findLastIndex((t) => t.length && !t.some((c) => codes.has(c)));
+        const lastOld = tested.slice(0, scene).reduce((at, t, i) => (t.length && !t.some((c) => codes.has(c)) ? i : at), -1);
         expect(lastOld).toBeGreaterThan(0);
         expect(tested.slice(scene).flat().some((c) => codes.has(c))).toBe(true);
       }

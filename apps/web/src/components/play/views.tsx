@@ -631,7 +631,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                   speak(p.ja);
                 }}
                 aria-pressed={left === i}
-                className={`jp ${show(p.ja).length <= 4 ? "text-2xl" : "text-lg"} ${cell(found.has(p.en), left === i, miss?.l === i)}`}
+                className={`jp ${show(p.ja).length <= 4 ? "text-2xl" : show(p.ja).length <= 8 ? "text-lg" : "text-[16px] leading-snug"} ${cell(found.has(p.en), left === i, miss?.l === i)}`}
               >
                 {ruby(p.ja, { readings: p.reading ? { [p.ja]: p.reading } : undefined })}
               </button>

@@ -20,7 +20,7 @@
   "sentences": [
     ["毎日、学校に通います。", "I go to school every day.", ["学校に毎日通います。"]],
     ["彼らは、歩いて学校に通います。", "They go to school on foot."],
-    ["アルバイトに通うのは大変です。", "Going to a part-time job regularly is hard."],
+    ["アルバイトに通うのは大変です。", "Commuting to a part-time job is hard."],
     ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park.", ["昼休みに、ご飯を公園で食べます。", "公園で昼休みにご飯を食べます。", "公園でご飯を昼休みに食べます。", "ご飯を昼休みに公園で食べます。", "ご飯を公園で昼休みに食べます。"]],
     ["課長は、昼休みに会議を行います。", "The section chief holds a meeting during the lunch break.", ["課長は、会議を昼休みに行います。"]],
     ["昼休みに、友達と話します。", "I chat with friends on my lunch break.", ["友達と昼休みに話します。"]],

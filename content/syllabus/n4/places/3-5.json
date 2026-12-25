@@ -23,7 +23,7 @@
     ["夕方、町の電気が付きました。", "In the evening, the lights in town came on.", ["町の電気が夕方付きました。"]],
     ["葉が落ちました。", "A leaf fell."],
     ["かっぱさんが坂で落ちました。", "Kappa fell on the slope.", ["坂でかっぱさんが落ちました。"]],
-    ["お皿が棚から落ちますよ。", "The plates will fall off the shelf.", ["棚からお皿が落ちますよ。"]],
+    ["お皿が棚から落ちますよ。", "The plates will fall off the shelf.", ["棚からお皿が落ちますよ。", "お皿が棚から落ちます。", "棚からお皿が落ちます。"]],
     ["財布が落ちましたよ。", "You dropped your wallet.", ["財布が落ちました。"]],
     ["強い風で枝が折れました。", "A branch broke in the strong wind.", ["枝が強い風で折れました。"]],
     ["木の枝が折れました。", "A tree branch broke."],

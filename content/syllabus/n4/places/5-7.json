@@ -24,7 +24,7 @@
     ["ぶどうのねだんは町の倍でした。", "The price of the grapes was double the price in town."],
     ["お金を払いました。", "I paid the money."],
     ["ここで払ってもいいですか。", "May I pay here?"],
-    ["かっぱさんがお金を払ってくれました。", "Kappa paid the money for me."],
+    ["かっぱさんがお金を払ってくれました。", "Kappa paid the money for me.", ["お金をかっぱさんが払ってくれました。"]],
     ["おつりは二百円です。", "Your change is 200 yen."],
     ["おつりをください。", "My change, please."],
     ["おつりを忘れました。", "I forgot my change."],

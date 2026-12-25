@@ -103,6 +103,39 @@ describe("speechSwap", () => {
     expect(b.stored.get(A.path)).toBe("take");
   });
 
+  it.each([
+    ["is empty", "{}"],
+    ["is not JSON", "{"],
+    ["is null", "null"],
+    ["leaves the accent out", '{"had":true}'],
+    ["leaves the recording out", '{"accent":null}'],
+    ["says neither yes nor no", '{"had":"true","accent":null}'],
+  ])("changes nothing, either way, when a line's note %s", async (_, note) => {
+    const b = bucket({ [A.path]: "original", [N.path]: "n" });
+    await swapOf(b).replace([A, N], { "nanami|町です。": "old" }, say("take"));
+    b.stored.set("backup/d/nanami/a.mp3.json", note);
+    b.writes.length = 0;
+    await expect(swapOf(b).replace([N, A], {}, say("take 2"))).rejects.toThrow("does not say");
+    await expect(swapOf(b).undo([N, A], {})).rejects.toThrow("does not say");
+    expect(b.writes).toEqual([]);
+    expect([b.stored.get(A.path), b.stored.get(N.path)]).toEqual(["take", "take"]);
+  });
+
+  it("replaces nothing in a second run when the copy is gone", async () => {
+    const b = bucket({ [A.path]: "original", [N.path]: "n" });
+    await swapOf(b).replace([A, N], {}, say("take"));
+    b.stored.delete("backup/d/nanami/a.mp3");
+    await expect(swapOf(b).replace([N, A], {}, say("take 2"))).rejects.toThrow("copy is gone");
+    expect([b.stored.get(A.path), b.stored.get(N.path)]).toEqual(["take", "take"]);
+  });
+
+  it.each([403, 503])("does not believe a not-found that comes as a %i", async (status) => {
+    const b = bucket({ [A.path]: "original" });
+    b.refuse = (m, p) => (m === "GET" && p === N.path ? Response.json({ error: "not_found" }, { status }) : undefined);
+    await expect(swapOf(b).replace([A, N], {}, say("take"))).rejects.toThrow("cannot tell");
+    expect(b.stored.get(A.path)).toBe("original");
+  });
+
   it("keeps a letter only as a file", async () => {
     const b = bucket({ "nanami/l.mp3": "original" });
     expect(await swapOf(b).replace([line("nanami/l.mp3", "あ")], {}, say("take"))).toEqual({});

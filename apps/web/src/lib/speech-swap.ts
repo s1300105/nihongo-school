@@ -40,7 +40,7 @@ export function speechSwap(o: { storage: string; auth: Record<string, string>; b
     try {
       error = JSON.parse(said).error;
     } catch {}
-    if (error !== "not_found") throw new Error(`${path}: cannot tell whether it is there: ${r.status} ${said}`);
+    if ((r.status !== 400 && r.status !== 404) || error !== "not_found") throw new Error(`${path}: cannot tell whether it is there: ${r.status} ${said}`);
     const cut = path.lastIndexOf("/");
     const name = path.slice(cut + 1);
     const list = await call(`${o.storage}/object/list/speech`, {
@@ -99,8 +99,25 @@ export function speechSwap(o: { storage: string; auth: Record<string, string>; b
     return out;
   }
 
+  /** How the line was, as an earlier run kept it, with its recording if it had one; null if none did. A note that does
+   * not say it in full, or whose recording is gone, throws. */
+  async function kept(l: SwapLine): Promise<{ mp3: Buffer | null; accent: string | null } | null> {
+    const note = await read(noteAt(l));
+    if (!note) return null;
+    let before: Partial<Before> | null = null;
+    try {
+      before = JSON.parse(note.toString("utf8"));
+    } catch {}
+    const had = before?.had;
+    const accent = before?.accent;
+    if (typeof had !== "boolean" || (accent !== null && typeof accent !== "string")) throw new Error(`${noteAt(l)}: the note does not say how it was`);
+    const mp3 = had ? await read(keptAt(l)) : null;
+    if (had && !mp3?.length) throw new Error(`${keptAt(l)}: the copy is gone`);
+    return { mp3, accent };
+  }
+
   async function keep(l: SwapLine, accents: Accents) {
-    if (await read(noteAt(l))) return; // (kept by an earlier run: that is the original)
+    if (await kept(l)) return; // (by an earlier run: that is the original)
     const now = await read(l.path);
     if (now) await putOnce(keptAt(l), now, "audio/mpeg");
     else if (await read(keptAt(l))) throw new Error(`${keptAt(l)}: a copy without its note, use another backup folder`);
@@ -122,12 +139,9 @@ export function speechSwap(o: { storage: string; auth: Record<string, string>; b
     async undo(lines: SwapLine[], accents: Accents): Promise<Accents> {
       // (everything is read before anything is changed)
       const before = await each("read", lines, async (l) => {
-        const note = await read(noteAt(l));
-        if (!note) throw new Error(`${noteAt(l)}: no note of how it was`);
-        const { had, accent } = JSON.parse(note.toString("utf8")) as Before;
-        const mp3 = had ? await read(keptAt(l)) : null;
-        if (had && !mp3) throw new Error(`${keptAt(l)}: the copy is gone`);
-        return { mp3, accent };
+        const was = await kept(l);
+        if (!was) throw new Error(`${noteAt(l)}: no note of how it was`);
+        return was;
       });
       await each("put back", lines, async (l, i) => {
         const { mp3 } = before[i]!;

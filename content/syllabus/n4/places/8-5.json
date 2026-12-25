@@ -72,8 +72,8 @@
     ["baku", "日記を書くことが好きなの？", "Do you like writing a diary?"],
     ["you", "はい。毎晩、日本語で書きます。わからない言葉は、辞典で調べます。", "Yes. I write in Japanese every night. I look up words I don't know in the dictionary."],
     ["baku", "すごいね。僕は、小説を読むことが好きなんだ。", "Amazing. I like reading novels."],
-    ["kappa", "じゃ、この日記は、獏さんの小説だね。", "Then this diary is a novel for Baku."],
-    ["baku", "うん。読んで聞かせて。", "Yeah. Read it to me."]
+    ["kappa", "じゃ、この日記も読んでみる？", "Then do you want to try reading this diary too?"],
+    ["baku", "いいの？じゃ、聞きたいな。読んで聞かせて。", "Can I? Then I'd like to hear it. Read it to me."]
   ],
   "questions": [
     ["What do you pull out of your bag?", "A travel diary", "A dictionary", "Money"],
@@ -98,9 +98,9 @@
       ["毎晩、日本語で書きます。", "I write in Japanese every night."],
       ["わからない言葉は、辞典で調べます。", "I look up words I don't know in the dictionary."]
     ]},
-    {"title": "Baku's novel", "lines": [
+    {"title": "Baku's hobby", "lines": [
       ["獏さんの趣味は、小説を[読みこと]です。", "読むこと", "読んだこと", "Baku's hobby is reading novels.", "Use the dictionary form before こと: 読むこと."],
-      ["私の日記は、獏さんの小説になりました。", "My diary became Baku's novel."],
+      ["私は獏さんに、日記を読んで聞かせました。", "I read my diary to Baku."],
       ["獏さんは、うれしそうに聞きました。", "Baku listened happily."]
     ]}
   ],

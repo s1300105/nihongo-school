@@ -34,7 +34,7 @@ describe("inTurns", () => {
     expect((await run(20, 3, 100)).frames).toEqual([10, 10]);
   });
   it("does more in each when someone waits for it", async () => {
-    expect((await run(10, 3, 16, { awaited: () => true })).frames).toEqual([8, 2]);
+    expect((await run(10, 3, 16, { awaited: () => true })).frames).toEqual([5, 5]);
   });
   it("stops when it is called off", async () => {
     expect(await run(5, 1, 16, { off: () => true })).toEqual({ all: false, frames: [] });

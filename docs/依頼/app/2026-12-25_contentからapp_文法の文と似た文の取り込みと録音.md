@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #955、#957、#958 |
 | 関係する文書 | [#955](https://github.com/s1300105/nihongo-school/pull/955)、[#957](https://github.com/s1300105/nihongo-school/pull/957)、[#958](https://github.com/s1300105/nihongo-school/pull/958) |
 
 1. review の点検が済んだら、#951 の後に **#955 → #957 → #958** の順で取り込んでください。

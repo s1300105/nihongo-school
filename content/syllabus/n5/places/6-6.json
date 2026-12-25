@@ -27,7 +27,7 @@
     ["この本を返してください。", "Please give this book back."],
     ["お兄さんに傘を返しました。", "I gave the umbrella back to the older brother.", ["傘をお兄さんに返しました。"]],
     ["図書館に本を返します。", "I'll return the book to the library.", ["本を図書館に返します。"]],
-    ["明日の朝、返します。", "I'll give it back tomorrow morning."],
+    ["昨日、お皿を返しました。", "I gave back the plate yesterday.", ["お皿を昨日返しました。"]],
     ["お兄さんは私に傘を貸しました。", "The older brother lent me an umbrella.", ["お兄さんは傘を私に貸しました。"]],
     ["この自転車を貸します。", "I'll lend you this bicycle."],
     ["たぬきさん、お金を貸してください。", "Tanuki, please lend me some money."],
@@ -60,7 +60,7 @@
     ["両親を呼びます。", "I'll call my parents over."],
     ["奥さんに本を貸しました。", "I lent a book to his wife.", ["本を奥さんに貸しました。"]],
     ["靴を履いて、出かけます。", "I'll put on my shoes and go out."],
-    ["シャツを返します。", "I'll give the shirt back."]
+    ["傘を返してください。", "Please give back the umbrella."]
   ],
   "dialogue": [
     ["kitsune", "雨ですね。中に入りましょう。", "It's raining. Let's go inside."],

@@ -88,10 +88,10 @@
       ["空に黒い雲が多かったです。", "There were lots of dark clouds in the sky."],
       ["天気予報では、今夜、台風が来る[かもしれましょう]。", "かもしれません", "かもしれるません", "The forecast says a typhoon might come tonight.", "“Might” ends with かもしれません."]
     ]},
-    {"title": "Amabie", "lines": [
+    {"title": "Helping Amabie", "lines": [
       ["アマビエさんは灯台で働いています。", "Amabie works at the lighthouse."],
       ["でも、台風の前の仕事は、まだです。", "But the work before the typhoon isn't done yet."],
-      ["私たちは[帰ります]。", "手伝います", "手伝うます", "We'll help.", "Amabie isn't ready, so Kappa will help, not go home: 手伝います."]
+      ["私たちは[帰ります]。", "手伝います", "手伝うます", "We'll help.", "The title says we help Amabie, so it is 手伝います; 帰ります means go home."]
     ]}
   ]
 }

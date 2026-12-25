@@ -58,7 +58,11 @@
     ["お酒は二キログラムぐらいあります。", "The sake weighs about 2 kilograms."],
     ["こんな強い風は初めてです。", "I've never felt such a strong wind before."],
     ["喫茶店に十分ぐらいいました。", "I was in the coffee shop for about 10 minutes."],
-    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."]
+    ["ご飯を食べたあとで、いい天気になりました。", "After we ate, the weather turned nice."],
+    ["寒くなりました。ストーブが要りますね。", "It's gotten cold. We need a heater, don't we?"],
+    ["鼻が冷たくなりました。", "My nose has gotten cold."],
+    ["荷物は十キログラムぐらいです。", "The luggage is about 10 kilograms."],
+    ["耳が赤くなりました。", "My ears turned red."]
   ],
   "dialogue": [
     ["kitsune", "曇りになりましたね。風も強くなりました。", "It's clouded over, hasn't it? The wind has gotten stronger too."],
@@ -108,7 +112,7 @@
       ["you", "はい、大丈夫です。三十分ぐらい待ちました。", "Say you're fine; you waited about 30 minutes.", ["大丈夫です。三十分ぐらい待ちました。", "はい。三十分ぐらい待ちました。"], ["いいえ、雨が好きです。", "はい、三十分ぐらい寝ました。"]],
       ["tengu", "今、天気はどうですか。", "How's the weather now?"],
       ["you", "いい天気になりました。", "Say the weather has turned nice.", ["晴れになりました。", "もう晴れました。"], ["まだ雨です。", "雪になりました。"]],
-      ["tengu", "上は風が強いですよ。寒いです。コートはありますか。", "The wind is strong up here. It's cold. Do you have coats?"],
+      ["tengu", "上は寒すぎますよ。風も強いです。コートはありますか。", "It's too cold up here. The wind is strong too. Do you have coats?"],
       ["you", "はい、あります。", "Say yes, you do.", ["はい、コートがあります。", "はい、持っています。"], ["いいえ、要ります。", "はい、います。"]],
       ["tengu", "提灯さんは元気ですか。", "Is Chochin all right?"],
       ["you", "はい、元気になりました。", "Say yes, he's feeling better now.", ["はい、元気です。"], ["いいえ、元気になりました。", "はい、雨になりました。"]],

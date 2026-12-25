@@ -74,7 +74,8 @@
     ["この場所の周りは静かです。", "It's quiet around this place."],
     ["昼間はこの場所に人が多いです。", "There are a lot of people in this place in the daytime.", ["昼間は人がこの場所に多いです。"]],
     ["村の人に島を案内してもらいました。", "I had a villager show me around the island.", ["島を村の人に案内してもらいました。"]],
-    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."]
+    ["学校の場所を間違えたかもしれない。", "I might have gotten the location of the school wrong."],
+    ["屋上までエスカレーターで行けます。", "You can get to the rooftop by escalator.", ["エスカレーターで屋上まで行けます。"]]
   ],
   "dialogue": [
     ["ningyo", "島の学校に行きたいけど、道がわからない。", "I want to go to the island school, but I don't know the way."],
@@ -102,10 +103,10 @@
     ["The island's population is small.", "島の[市民]は少ないです。", "人口", "人口な", "The teacher wrote “population”, so it is 人口; 市民 is citizens."]
   ],
   "essay": [
-    {"title": "At the crossroads", "lines": [
+    {"title": "Behind the white shop", "lines": [
       ["人魚さんは学校への道がわかりませんでした。", "Ningyo didn't know the way to the school."],
       ["村の人に道を聞きました。", "We asked a villager the way."],
-      ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The villager said it is behind the shop: 裏."]
+      ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The title says it is behind the shop, so it is 裏; 表 is the front."]
     ]},
     {"title": "Swimming lessons", "lines": [
       ["人魚さんは子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "Ningyo will teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],
@@ -119,11 +120,11 @@
     "lines": [
       ["kitsune", "こんにちは。どこへ行きますか。", "Hello. Where are you going?"],
       ["you", "島の学校へ行きます。", "Say you're going to the island school.", ["島の学校です。"], ["島の港へ行きます。", "島の学校から来ました。"]],
-      ["kitsune", "場所はわかりますか。", "Do you know where it is?"],
+      ["kitsune", "学校がどこにあるかわかりますか。", "Do you know where the school is?"],
       ["you", "はい。店の裏です。", "Say yes, it's behind the shop.", ["店の裏です。"], ["はい。店の表です。", "いいえ。店の裏です。"]],
       ["kitsune", "そうですか。学校で何がありますか。", "I see. What's happening at the school?"],
       ["you", "人魚さんが泳ぎ方を教えます。", "Say Ningyo is going to teach how to swim.", ["人魚さんが、子どもたちに泳ぎ方を教えます。", "人魚さんが水泳を教えます。"], ["人魚さんが泳ぎ方を習います。", "人魚さんが料理を教えます。"]],
-      ["kitsune", "いいですね。では、また。", "How nice. See you."]
+      ["kitsune", "いいですね。この道を行けば、すぐに着きますよ。では、また。", "How nice. If you take this road, you'll get there soon. See you."]
     ]
   }
 }

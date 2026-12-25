@@ -51,15 +51,19 @@
     ["大学生が古い船を塗りました。", "University students painted the old boat."],
     ["昔のねだんは、はっきり分かりません。", "The old prices aren't clearly known."],
     ["船に赤い色を足して塗りました。", "I added red and painted the boat.", ["赤い色を船に足して塗りました。"]],
-    ["港の近くに学校を建てました。", "They built a school near the harbor.", ["学校を港の近くに建てました。"]],
+    ["港の近くに学校を建てる計画があります。", "There's a plan to build a school near the harbor.", ["学校を港の近くに建てる計画があります。"]],
     ["船を塗るのはこの島の習慣です。", "Painting boats is a custom of this island."],
     ["たいてい、古い船は黒く塗ります。", "Old boats are usually painted black.", ["古い船はたいてい黒く塗ります。"]],
     ["だいたいの歴史は分かりました。", "I understand most of the history."],
     ["普通の色じゃなくて、変な色に塗りました。", "I painted it in a strange color, not a normal one."],
     ["みかんのような色に塗りました。", "I painted it a color like mandarin oranges."],
-    ["船を明るい色に塗ることになりました。", "It's been decided that we'll paint the boats a bright color.", ["明るい色に船を塗ることになりました。"]]
+    ["船を明るい色に塗ることになりました。", "It's been decided that we'll paint the boats a bright color.", ["明るい色に船を塗ることになりました。"]],
+    ["市民は、市の歴史を習います。", "The citizens learn the history of their city."],
+    ["地理と歴史の本を読みます。", "I read books about geography and history.", ["歴史と地理の本を読みます。"]]
   ],
   "dialogue": [
+    ["ningyo", "見て！今日は、港まで一人で歩けたよ。", "Look! I walked to the harbor all by myself today."],
+    ["you", "すごいですね。島の道を上手に歩けるようになりましたね。", "That's great. You can walk the island roads well now."],
     ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This harbor has a long history. People long ago made it."],
     ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
     ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it the color of mandarin oranges."],
@@ -104,7 +108,7 @@
       ["ningyo", "もしもし、人魚だよ。海から船が見えるよ。", "Hello, it's Ningyo. I can see the boat from the sea."],
       ["you", "もしもし、人魚さん。はっきり見えますか。", "Answer, and ask if Ningyo can see it clearly.", ["もしもし。はっきり見えますか。"], ["もしもし。はっきり聞こえますか。", "もしもし。はっきり見えましたか。"]],
       ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's the color of mandarin oranges, so I can see it well."],
-      ["you", "よかったです。明日、私たちは島を出発します。", "Say that's good, and that you leave the island tomorrow.", ["よかったです。明日、島を出発します。", "よかったです。明日、島を出ます。"], ["よかったです。昨日、島を出発しました。", "残念です。明日、島に来ます。"]],
+      ["you", "よかったです。明日、島を出ようと思っています。", "Say that's good, and you're thinking of leaving tomorrow.", ["よかったです。明日、私たちは島を出ようと思っています。", "よかったです。明日、島を出ようと思います。"], ["よかったです。昨日、島を出ようと思いました。", "残念です。明日、島に来ようと思っています。"]],
       ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
       ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["ningyo", "約束だよ。おやすみなさい。", "It's a promise. Good night."]

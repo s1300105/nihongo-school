@@ -24,7 +24,7 @@
     ["かっぱさんはよく滑ります。", "Kappa often slips."],
     ["雨で服がぬれました。", "My clothes got wet in the rain.", ["服が雨でぬれました。"]],
     ["傘がありませんでしたから、ぬれました。", "I didn't have an umbrella, so I got wet."],
-    ["かっぱさんの頭がぬれました。", "Kappa's head got wet."],
+    ["かっぱさんの頭がぬれていますね。", "Kappa's head is wet.", ["かっぱさんの頭がぬれています。"]],
     ["ぬれた石は危険です。", "Wet stones are dangerous."],
     ["服がもう乾きました。", "My clothes have dried already.", ["もう服が乾きました。"]],
     ["夏は服が早く乾きます。", "In summer clothes dry fast.", ["夏は早く服が乾きます。"]],

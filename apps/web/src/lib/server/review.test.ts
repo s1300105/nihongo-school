@@ -78,6 +78,27 @@ describe("the rank of a review and a speed round", () => {
   });
 });
 
+describe("choosing the other rank", () => {
+  const both = () => student({ n5: { n: 168, late: true }, n4: { n: 151, late: true } });
+
+  it("offers N4 while more of N5 is due, and reviews it when chosen", async () => {
+    expect(await reviewDue(both())).toMatchObject({ rank: "n5", due: 168, others: [{ rank: "n4", due: 151 }] });
+    expect(await loadMemoryState(both(), "n4")).toMatchObject({ rank: "n4", others: [{ rank: "n5", due: 168 }] });
+  });
+
+  it("puts the rank whose gate waits first, and still offers the other", async () => {
+    gates = { n4: "review" };
+    expect(await reviewDue(both())).toMatchObject({ rank: "n4", others: [{ rank: "n5", due: 168 }] });
+    expect((await loadMemoryState(both(), "n5"))?.rank).toBe("n5");
+  });
+
+  it("offers and takes only a rank with something due", async () => {
+    const s = student({ n5: { n: 30, late: true }, n4: { n: 20, late: false } });
+    expect((await reviewDue(s))?.others).toEqual([]);
+    for (const want of ["n4", "n1", "x"]) expect((await loadMemoryState(s, want))?.rank).toBe("n5");
+  });
+});
+
 describe("what the practice page says is due", () => {
   it("counts what a failed test at the gate missed, though its time has not come, as the review does", async () => {
     for (const rank of ["n5", "n4"]) {

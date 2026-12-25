@@ -56,7 +56,9 @@
     ["彼は歯医者です。", "He is a dentist."],
     ["はなちゃんは動物園に行きたがっています。", "Hana wants to go to the zoo."],
     ["星のように光る石を拾いました。", "I picked up a stone that shines like a star."],
-    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town."]
+    ["動物園は隣の町にあるらしいです。", "It seems the zoo is in the next town."],
+    ["御主人は歯医者ですか。", "Is your husband a dentist?"],
+    ["動物園に泥棒が入ったそうです。", "I hear a thief broke into the zoo.", ["泥棒が動物園に入ったそうです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！星がたくさん見えるよ。", "Look! You can see lots of stars."],
@@ -101,10 +103,10 @@
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
       ["nekomata", "もしもし、猫又だよ。まだ起きてる？", "Hello, it's Nekomata. Still up?"],
-      ["you", "もしもし。はい、星を見ています。", "Answer and say you're looking at the stars.", ["星を見ています。"], ["もしもし。はい、星を寝ています。", "もしもし。いいえ、星を見ています。"]],
-      ["nekomata", "今日は、いろいろありがとう。", "Thanks for everything today."],
+      ["you", "もしもし。はい、星を見ているところです。", "Answer yes, you're just looking at the stars.", ["星を見ているところです。", "もしもし。はい、今、星を見ているところです。", "もしもし。はい、星を見ています。"], ["もしもし。はい、テレビを見ているところです。", "もしもし。いいえ、星を見ているところです。"]],
+      ["nekomata", "今日は、いろいろありがとう。はなちゃんも星を見たがっていたよ。", "Thanks for everything today. Hana wanted to see the stars too."],
       ["you", "御主人はいつ退院しますか。", "Ask when the master leaves the hospital.", ["御主人はいつ退院しますか？", "御主人の退院はいつですか。"], ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。"]],
-      ["nekomata", "明日だよ。病気が治ったんだ。もう予約は間違えないよ。", "Tomorrow. The master is better now. And I won't get the reservations wrong again."],
+      ["nekomata", "明日、退院することになったよ。病気が治ったんだ。もう予約は間違えないようにするよ。", "It's been decided for tomorrow. The master is better now. And I'll make sure not to get the reservations wrong again."],
       ["you", "猫又さんのことは、忘れません。しつれいします。", "Say you won't forget Nekomata, then end the call politely.", ["猫又さんのことを忘れません。しつれいします。"], ["猫又さんのことは、忘れます。しつれいします。", "猫又さんのこと、気になりません。しつれいします。"]],
       ["nekomata", "ありがとう。じゃ、おやすみなさい。", "Thanks. Well, good night."]
     ]

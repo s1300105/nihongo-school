@@ -96,11 +96,16 @@ export function createOutbox(save: Save) {
       tell();
     },
     /** The answer to show for a recording as the server sent it: the one given here while it is on its way, or when it
-     * is newer than the server's (a list fetched before it was stored); otherwise the server's, given elsewhere since. */
-    answerTo: ({ path, answer, answeredAt }: CheckItem) => {
+     * is newer than the server's (a list fetched before it was stored); otherwise the server's, given elsewhere since,
+     * which is then kept in its place (an older list may still come after it). */
+    answerTo: (item: CheckItem) => {
+      const { path, answer, answeredAt } = item;
       const mine = latest.get(path);
-      if (!mine || (mine.at !== undefined && answeredAt && Date.parse(answeredAt) > mine.at)) return answer;
-      return mine.answer;
+      if (!mine) return answer;
+      const at = Date.parse(answeredAt ?? "");
+      if (mine.at === undefined || !answer || !(at > mine.at)) return mine.answer;
+      latest.set(path, { item, answer, at });
+      return answer;
     },
     retry,
   };

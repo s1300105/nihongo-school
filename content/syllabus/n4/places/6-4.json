@@ -92,7 +92,7 @@
     "lines": [
       ["tanuki", "こんばんは！何を捕まえた？", "Good evening! What did you catch?"],
       ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["小さい魚をたくさん捕まえましたよ。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
-      ["tanuki", "すごい！私は捕まえられなかったよ。", "Amazing! I couldn't catch any."],
+      ["tanuki", "すごい！私は何も捕まえられなかったよ。", "Amazing! I couldn't catch anything."],
       ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえると簡単です。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
       ["tanuki", "じゃ、もう一度やってみるよ。ありがとう！", "Then I'll try once more. Thanks!"],
       ["you", "一生懸命やってください。", "Tell Tanuki to do their best.", ["一生懸命捕まえてください。"], ["一生懸命食べてください。", "一生懸命休んでください。"]],

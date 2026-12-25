@@ -25,15 +25,15 @@
     ["この店は古いです。", "This stall is old."],
     ["古い神社ですね。", "What an old shrine."],
     ["この祭りは古いですか。", "Is this festival old?"],
-    ["はい、とても古いです。", "Yes, it's very old."],
+    ["昨日はとても暑かったです。", "It was very hot yesterday."],
     ["この道は広いですね。", "This street is wide, isn't it?"],
     ["神社は広いです。", "The shrine is spacious."],
-    ["あまり広くないです。", "It's not very spacious."],
+    ["辞書はあまり使いません。", "I don't use a dictionary much."],
     ["この箸は長いです。", "These chopsticks are long."],
     ["長い道ですね。", "What a long road."],
     ["夏休みは長いですか。", "Are the summer holidays long?"],
     ["夏休みは短いです。", "The summer holidays are short."],
-    ["いいえ、とても短いです。", "No, they're very short."],
+    ["とても短い文章を書きました。", "I wrote a very short passage."],
     ["この鉛筆は短いですね。", "This pencil is short, isn't it?"],
     ["有名な祭りは人が多いです。", "Famous festivals have a lot of people."],
     ["この町は店が多いですね。", "This town has a lot of shops, doesn't it?"],
@@ -75,7 +75,8 @@
     ["厚い辞書を買いました。", "I bought a thick dictionary."],
     ["薄い本を買いました。", "I bought a thin book."],
     ["この古い時計は大切です。", "This old clock is precious to me."],
-    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. There are many old shops too."]
+    ["この町にはいろいろな店があります。古い店も多いです。", "This town has all sorts of shops. There are many old shops too."],
+    ["この太い鉛筆は重いです。", "This thick pencil is heavy."]
   ],
   "dialogue": [
     ["tanuki", "いらっしゃいませ！かっぱもきつねもありますよ。", "Welcome! I have kappa masks and fox masks."],
@@ -86,9 +87,9 @@
     ["tanuki", "ありがとうございます！", "Thank you!"]
   ],
   "questions": [
-    ["What does Tanuki sell?", "Masks", "Lanterns", "Sweets"],
-    ["How much is the fox mask?", "1,000 yen", "100 yen", "10,000 yen"],
-    ["What does Tanuki say about the fox mask?", "It's very light and not very expensive", "It's very heavy and expensive", "It's old and cheap"]
+    ["Which one do you buy?", "The fox", "The kappa", "Both of them"],
+    ["How much is it?", "1,000 yen", "100 yen", "10,000 yen"],
+    ["What does Tanuki say about it?", "It's very light and not very expensive", "It's very heavy and expensive", "It's old and cheap"]
   ],
   "homework": [
     ["あまり[高い]です。", "高くない", "高かった", "It's not very expensive.", "あまり goes with a “not” form: あまり高くないです (not very expensive)."],

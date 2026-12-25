@@ -64,7 +64,8 @@
     ["ポストは駅の前にあります。", "The postbox is in front of the station."],
     ["ボールペンを二本持ちます。", "I take two ballpoint pens."],
     ["ノートを三冊持ちます。", "I take three notebooks."],
-    ["ポストは大きいです。", "The postbox is big."]
+    ["ポストは大きいです。", "The postbox is big."],
+    ["夕飯を作りましょうか。", "Shall I make dinner?"]
   ],
   "dialogue": [
     ["kitsune", "お茶の店は十時からです。今、九時半です。", "The green tea shop opens at 10:00. It's 9:30 now."],

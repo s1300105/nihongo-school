@@ -24,7 +24,7 @@
     ["まだ決めていません。", "I haven't decided yet."],
     ["ワラシさんが決めます。", "Warashi will decide."],
     ["行く町が決まりました。", "The town we're going to has been decided."],
-    ["会議は、二階の会議室に決まりました。", "It was decided that the meeting will be in the second-floor meeting room."],
+    ["どの会議室に決まりましたか。", "Which meeting room was decided on?"],
     ["家の色はまだ決まりません。", "The color of the house hasn't been decided yet.", ["まだ家の色は決まりません。"]],
     ["友達に相談します。", "I'll talk it over with a friend."],
     ["親と相談しました。", "I talked it over with my parents."],
@@ -66,7 +66,9 @@
     ["湯を沸かす時間を決めました。", "I decided when to boil the water."],
     ["庭に木を植える計画です。", "The plan is to plant trees in the garden.", ["木を庭に植える計画です。"]],
     ["入学の前に、勉強を始めます。", "I'll start studying before entering school.", ["勉強を入学の前に始めます。"]],
-    ["将来も、この家で元気に生きたいです。", "In the future too, I want to live in this house in good health.", ["将来も元気にこの家で生きたいです。"]]
+    ["将来も、この家で元気に生きたいです。", "In the future too, I want to live in this house in good health.", ["将来も元気にこの家で生きたいです。"]],
+    ["妻と相談して、決めました。", "I talked it over with my wife and decided."],
+    ["息子の入学が決まりました。", "It's been decided that my son will enter the school."]
   ],
   "dialogue": [
     ["zashiki", "二人に相談があるよ。", "I have something to talk over with you two."],

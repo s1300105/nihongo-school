@@ -63,7 +63,9 @@
     ["今、日記を書いているところです。", "I'm just writing my diary now.", ["日記を今、書いているところです。"]],
     ["去年、日記を書きはじめました。", "I started writing a diary last year.", ["日記を去年書きはじめました。"]],
     ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
-    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."]
+    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."],
+    ["政治のリポートを書きました。", "I wrote a report on politics."],
+    ["工業の歴史をリポートに書きます。", "I'll write about the history of manufacturing in a report.", ["リポートに工業の歴史を書きます。"]]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],
@@ -108,10 +110,10 @@
     "lines": [
       ["chochin", "こんばんは！何を読んでいるの？", "Good evening! What are you reading?"],
       ["you", "旅行の日記です。", "Say it's your travel diary.", ["旅行の日記を読んでいます。"], ["旅行の辞典です。", "旅行の小説を書きます。"]],
-      ["chochin", "暗いね。私が明るくするよ。", "It's dark. I'll light it up for you."],
+      ["chochin", "暗くなり始めたね。私が明るくするよ。", "It's starting to get dark. I'll light it up for you."],
       ["you", "ありがとうございます。字がよく見えます。", "Thank Chochin and say you can see the letters well.", ["字がよく見えます。ありがとうございます。"], ["ありがとうございます。字がよく見ます。", "ごめんなさい。字がよく見えません。"]],
       ["chochin", "日記を書くことは、いいことだね。", "Writing a diary is a good thing."],
-      ["you", "はい。毎晩書きます。", "Say yes, you write every night.", ["毎晩書きます。"], ["はい。毎晩読みます。", "いいえ。毎晩書きます。"]],
+      ["you", "はい。日本語を勉強するために、毎晩書きます。", "Say yes, you write every night to study Japanese.", ["日本語を勉強するために、毎晩書きます。", "はい。日本語の勉強のために、毎晩書きます。", "はい。毎晩、日本語を勉強するために書きます。"], ["はい。日本語を勉強するために、毎晩読みます。", "いいえ。日本語を勉強するために、毎晩書きます。"]],
       ["chochin", "じゃ、ゆっくり読んでね。", "Well, take your time reading."]
     ]
   }

@@ -57,7 +57,8 @@
     ["ごちそうを召し上がってください。", "Please enjoy the feast."],
     ["複雑な会話は難しいです。", "Complicated conversations are difficult."],
     ["その女性と会話をしました。", "I had a conversation with that woman.", ["会話をその女性としました。"]],
-    ["もう一度おっしゃっていただけませんか。", "Could you please say that once more?"]
+    ["もう一度おっしゃっていただけませんか。", "Could you please say that once more?"],
+    ["お嬢さんは優しいですね。", "Your daughter is kind, isn't she?"]
   ],
   "dialogue": [
     ["nekomata", "お茶を召し上がりますか。", "Will you have some green tea?"],
@@ -103,8 +104,8 @@
       ["kitsune", "こんばんは。どちらからいらっしゃいましたか。", "Good evening. Where have you come from?"],
       ["you", "川の村から来ました。", "Say you came from the river village.", ["川の村からです。", "川の村から参りました。"], ["川の村から行きました。", "川の村へいらっしゃいました。"]],
       ["kitsune", "遠くからおいでになりましたね。お部屋はありましたか。", "You've come a long way. Did you get a room?"],
-      ["you", "いいえ。今夜は外で寝ます。", "Say no, you'll sleep outside tonight.", ["今夜は外で寝ます。"], ["はい。今夜は外で寝ます。", "いいえ。今夜は外で起きます。"]],
-      ["kitsune", "そうですか。今夜は空がきれいですよ。ぜひごらんになってください。", "I see. The sky is beautiful tonight. Do take a look."],
+      ["you", "いいえ。今夜は外で寝ることにしました。", "Say no, you've decided to sleep outside tonight.", ["今夜は外で寝ることにしました。", "いいえ、今夜は外で寝ることにしたんです。"], ["はい。今夜は外で寝ることにしました。", "いいえ。今夜は外で起きることにしました。"]],
+      ["kitsune", "そうですか。今夜は空がきれいですよ。すぐに寝ないで、ぜひごらんになってください。", "I see. The sky is beautiful tonight. Don't go straight to sleep; do take a look."],
       ["you", "ありがとうございます。見てみます。", "Thank Kitsune and say you'll take a look.", ["どうもありがとうございます。見てみます。"], ["ありがとうございます。ごらんになります。", "ごめんなさい。見てみます。"]],
       ["kitsune", "では、おやすみなさい。", "Well, good night."]
     ]

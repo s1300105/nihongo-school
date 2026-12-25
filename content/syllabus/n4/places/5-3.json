@@ -101,7 +101,7 @@
     "lines": [
       ["ningyo", "もしもし、人魚です。今、どこにいますか。", "Hello, it's Ningyo. Where are you now?"],
       ["you", "坂の上にいます。", "Say you're at the top of the slope.", ["今、坂の上にいます。", "坂の上です。"], ["坂の下にいます。", "坂の上にあります。"]],
-      ["ningyo", "私は坂の真ん中にいます。この坂は急ですね。", "I'm halfway up the slope. This slope is steep."],
+      ["ningyo", "私は坂の真ん中にいます。この坂は長いし、急ですね。", "I'm halfway up the slope. This slope is long, and it's steep too."],
       ["you", "真ん中の石は歩きやすいですよ。", "Say the stones in the middle are easy to walk on.", ["真ん中は歩きやすいです。"], ["真ん中の石は歩きにくいですよ。", "隅の石は歩きやすいですよ。"]],
       ["ningyo", "ありがとう。坂の上で待っていてください。", "Thanks. Please wait for me at the top of the slope."],
       ["you", "はい、待っています。しつれいします。", "Say yes, you'll wait, then end the call politely.", ["待っています。しつれいします。"], ["いいえ、待っています。しつれいします。", "はい、待ちませんでした。しつれいします。"]],

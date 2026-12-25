@@ -62,7 +62,8 @@
     ["高校生はたまにこの道を走ります。", "High school students run on this road once in a while.", ["高校生はこの道をたまに走ります。"]],
     ["売り場にはたいてい人が多いです。", "There are usually a lot of people in the sales section.", ["売り場には人がたいてい多いです。"]],
     ["おつりはだいたい百円です。", "The change is about 100 yen."],
-    ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."]
+    ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."],
+    ["地理より科学のほうが好きです。", "I like science more than geography.", ["科学のほうが地理より好きです。"]]
   ],
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],
@@ -106,12 +107,12 @@
     "who": "tengu",
     "about": "Tengu lands on the hilltop, looking out over the sea.",
     "lines": [
-      ["tengu", "こんにちは。いい景色だね。", "Hello. Nice view, isn't it?"],
+      ["tengu", "こんにちは。いい景色だね。鏡のような海だ。", "Hello. Nice view, isn't it? The sea is like a mirror."],
       ["you", "はい。天狗さんもよくここに来ますか。", "Say yes, and ask if Tengu often comes here.", ["天狗さんもよくここに来ますか。", "はい。天狗さんもよく来ますか。"], ["はい。天狗さんもよくここに行きましたか。", "いいえ。天狗さんもよくここに来ますか。"]],
-      ["tengu", "たまに来るよ。たいてい朝だ。", "Once in a while. Usually in the morning."],
+      ["tengu", "天気がいいときは、たいてい来るよ。", "When the weather's nice, I usually come."],
       ["you", "私たちは毎日歩くようにします。", "Say you'll make a point of walking every day.", ["毎日歩くようにします。"], ["私たちは毎日歩くようになります。", "私たちは毎日泳ぐようにします。"]],
       ["tengu", "いい習慣だ。", "A good habit."],
-      ["you", "天狗さんも一緒に歩きませんか。", "Invite Tengu to walk with you.", ["一緒に歩きませんか。", "天狗さんも一緒に歩きましょう。"], ["天狗さんも一緒に泳ぎませんか。", "天狗さんも一緒に歩きましたか。"]],
+      ["you", "天狗さんも、話しながら一緒に歩きませんか。", "Invite Tengu to walk with you while you talk.", ["話しながら一緒に歩きませんか。", "天狗さんも、一緒に話しながら歩きませんか。", "天狗さんも、話しながら一緒に歩きましょう。"], ["天狗さんも、話しながら一緒に泳ぎませんか。", "天狗さんも、話しながら一緒に歩きましたか。"]],
       ["tengu", "私は飛ぶほうが好きだ。では、また。", "I like flying better. Well then, see you."]
     ]
   }

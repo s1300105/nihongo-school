@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { keepClear } from "./clearing";
 import type { Zone } from "./mood";
+import { buildPuffs } from "./puffs";
 
 /**
  * What moves in the air of each area (the region file's `zones[].effect`): mist drifting low over the kappa's
@@ -23,23 +23,20 @@ export function buildEffects(zones: (Zone & { effect?: string | null })[], weath
     // (and hot water anywhere in it may steam, besides: see steamColumns)
     if (zone.steam?.length) weights.push({ zone, run: steamColumns(group, zone.steam, rand) });
     if (zone.effect === "mist") {
-      const tex = softDisc();
-      const puffs: { s: THREE.Sprite; a: number; r: number; speed: number; y: number }[] = [];
-      for (let k = 0; k < 26; k++) {
-        const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: tex, color: "#f4fbf8", transparent: true, opacity: 0, depthWrite: false, fog: false })));
+      const ways = Array.from({ length: 26 }, () => {
         const scale = 5 + rand() * 6;
-        s.scale.set(scale, scale * 0.45, 1);
-        group.add(s);
-        puffs.push({ s, a: rand() * Math.PI * 2, r: rand() * reach * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 });
-      }
+        return { scale, a: rand() * Math.PI * 2, r: rand() * reach * 0.75, speed: (0.02 + rand() * 0.03) * (rand() < 0.5 ? -1 : 1), y: 0.5 + rand() * 0.9 };
+      });
+      const puffs = buildPuffs(softDisc(), "#f4fbf8", 0, ways.map((p) => [p.scale, p.scale * 0.45]));
+      group.add(puffs.mesh);
       weights.push({
         zone,
         run: (dt, near) => {
-          for (const p of puffs) {
+          puffs.opacity = 0.22 * near;
+          ways.forEach((p, i) => {
             p.a += p.speed * dt;
-            p.s.position.set(cx + Math.cos(p.a) * p.r, p.y, cz + Math.sin(p.a) * p.r);
-            (p.s.material as THREE.SpriteMaterial).opacity = 0.22 * near;
-          }
+            puffs.put(i, cx + Math.cos(p.a) * p.r, p.y, cz + Math.sin(p.a) * p.r);
+          });
         },
       });
     } else if (zone.effect === "leaves") {
@@ -380,10 +377,10 @@ function steamColumns(group: THREE.Group, vents: number[][], rand: () => number)
   geo.setAttribute("size", new THREE.BufferAttribute(size, 1));
   geo.setAttribute("alpha", new THREE.BufferAttribute(alpha, 1));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { map: { value: softDisc() }, opacity: { value: 0 }, scale: { value: 400 } },
-    vertexShader: `attribute float size; attribute float alpha; varying float vAlpha; uniform float scale;
+    uniforms: { map: { value: softDisc() }, opacity: { value: 0 }, scale: { value: 400 }, tall: { value: 1 } },
+    vertexShader: `attribute float size; attribute float alpha; varying float vAlpha; uniform float scale; uniform float tall;
       void main() { vAlpha = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = size * projectionMatrix[1][1] * scale / max(0.5, -mv.z); gl_Position = projectionMatrix * mv; }`,
+        gl_PointSize = size * tall * scale / max(0.5, -mv.z); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform sampler2D map; uniform float opacity; varying float vAlpha;
       void main() { float a = texture2D(map, gl_PointCoord).a * vAlpha * opacity; if (a < 0.004) discard;
         gl_FragColor = vec4(0.86, 0.89, 0.93, a); }`,
@@ -392,6 +389,11 @@ function steamColumns(group: THREE.Group, vents: number[][], rand: () => number)
   });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
+  pts.onBeforeRender = (_renderer, _scene, camera) => {
+    // (the water's mirror draws a part of its picture: createNature)
+    mat.uniforms.tall.value = camera.userData.tall ?? camera.projectionMatrix.elements[5];
+    mat.uniformsNeedUpdate = true;
+  };
   group.add(pts);
   return (dt: number, near: number, time: number) => {
     mat.uniforms.opacity.value = near;

@@ -70,7 +70,8 @@
     ["小学校は町の真ん中にあります。", "The elementary school is in the middle of the town."],
     ["先輩が小学校を案内しました。", "An older student showed us around the elementary school."],
     ["高校の場所を教えてください。", "Please tell me where the high school is."],
-    ["子どもに漫画を読んであげました。", "I read a manga to the child.", ["漫画を子どもに読んであげました。"]]
+    ["子どもに漫画を読んであげました。", "I read a manga to the child.", ["漫画を子どもに読んであげました。"]],
+    ["高校で地理を習いました。", "I learned geography in high school.", ["地理を高校で習いました。"]]
   ],
   "dialogue": [
     ["kid", "人魚さん、僕、泳げるようになったよ！", "Ningyo, I can swim now!"],
@@ -118,7 +119,7 @@
       ["you", "はい、聞いています。", "Say yes, you're listening.", ["聞いています。", "はい、聞いていますよ。"], ["はい、聞きました。", "いいえ、聞いています。"]],
       ["ningyo", "小学校の子どもたち、みんな泳げるようになったよ！", "All the children at the elementary school can swim now!"],
       ["you", "よかったですね！", "Say that's great.", ["よかったです。", "すごいですね。"], ["残念ですね。", "大変ですね。"]],
-      ["ningyo", "私も漫画が読めるようになったよ。", "And I can read manga now too."],
+      ["ningyo", "私も先輩に字を教えてもらって、漫画が読めるようになったよ。", "And the older student taught me to read characters, so I can read manga now too."],
       ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["すごい！漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
       ["ningyo", "うん、とても楽しい！じゃ、またね。", "Yeah, really fun! See you."],
       ["you", "はい、また。しつれいします。", "Say see you, then end the call politely.", ["また。しつれいします。"], ["いいえ、まだ。しつれいします。", "はい、昨日。しつれいします。"]],

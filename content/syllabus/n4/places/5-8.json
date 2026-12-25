@@ -63,7 +63,8 @@
     ["売り場にはたいてい人が多いです。", "There are usually a lot of people in the sales section.", ["売り場には人がたいてい多いです。"]],
     ["おつりはだいたい百円です。", "The change is about 100 yen."],
     ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."],
-    ["地理より科学のほうが好きです。", "I like science more than geography.", ["科学のほうが地理より好きです。"]]
+    ["地理より科学のほうが好きです。", "I like science more than geography.", ["科学のほうが地理より好きです。"]],
+    ["ここで数学を習うことができます。", "You can learn math here.", ["数学をここで習うことができます。"]]
   ],
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],

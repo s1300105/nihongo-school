@@ -62,7 +62,10 @@
     ["彼らは猫又さんの客です。", "They are Nekomata's guests."],
     ["彼らは大きい部屋に泊まりました。", "They stayed in a big room."],
     ["彼らは泥棒じゃありません。", "They aren't thieves."],
-    ["警察に電話してくれてありがとう。", "Thanks for calling the police."]
+    ["警察に電話してくれてありがとう。", "Thanks for calling the police."],
+    ["私を六時に起こしていただけませんか。", "Could you please wake me up at 6:00?", ["六時に私を起こしていただけませんか。"]],
+    ["警察を呼ぶところです。", "I'm just about to call the police."],
+    ["彼女は疲れているらしいです。", "It seems she's tired."]
   ],
   "dialogue": [
     ["guest", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],

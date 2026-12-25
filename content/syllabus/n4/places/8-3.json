@@ -54,7 +54,12 @@
     ["獏さんにいい経験をしてほしいです。", "I want Baku to have good experiences."],
     ["夢を研究するために、本を読みます。", "I read books to study dreams."],
     ["大学で法律の研究をします。", "I'll do research on law at university.", ["法律の研究を大学でします。"]],
-    ["町の産業を研究します。", "I research the town's industries."]
+    ["町の産業を研究します。", "I research the town's industries."],
+    ["今、研究を始めるところです。", "I'm just about to start my research."],
+    ["経験を話すように頼みました。", "I asked them to talk about their experience."],
+    ["もっと研究する必要があります。", "We need to do more research."],
+    ["研究室に行こうとしましたが、道がわかりませんでした。", "I tried to go to the research lab, but I didn't know the way."],
+    ["獏さんは、夢を研究しているはずです。", "Baku should be researching dreams."]
   ],
   "dialogue": [
     ["baku", "六時を過ぎましたね。空が赤いです。", "It's past six. The sky is red."],

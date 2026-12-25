@@ -54,7 +54,8 @@
     ["雪のような白い砂です。", "It's sand as white as snow."],
     ["このステーキは石のように堅いです。", "This steak is as hard as a stone."],
     ["鏡が光って、びっくりしました。", "The mirror flashed and I was startled."],
-    ["白い毛が光っています。", "The white fur is shining."]
+    ["白い毛が光っています。", "The white fur is shining."],
+    ["あの石は、夜に光るそうです。", "I hear that stone over there shines at night.", ["夜に、あの石は光るそうです。"]]
   ],
   "dialogue": [
     ["kappa", "砂の中で何か光っている！", "Something's shining in the sand!"],

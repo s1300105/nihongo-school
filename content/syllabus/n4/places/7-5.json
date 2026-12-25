@@ -60,7 +60,9 @@
     ["食事の時間に客を起こしました。", "I woke the guests at mealtime.", ["客を食事の時間に起こしました。"]],
     ["かっぱさんは魚を焼きはじめました。", "Kappa started grilling the fish."],
     ["客が食事をしている間に、部屋を片付けます。", "I'll tidy the room while the guests are having their meal."],
-    ["今、魚を焼いているところです。", "I'm just grilling the fish now.", ["魚を今、焼いているところです。"]]
+    ["今、魚を焼いているところです。", "I'm just grilling the fish now.", ["魚を今、焼いているところです。"]],
+    ["食事は一回しかありません。", "There's only one meal."],
+    ["魚を焼きはじめました。", "I started grilling the fish."]
   ],
   "dialogue": [
     ["nekomata", "かっぱさん、今夜だけアルバイトしてくれる？客の食事が遅れているんだ。", "Kappa, could you work for me just tonight? The guests' meal is running late."],

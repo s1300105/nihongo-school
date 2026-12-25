@@ -56,7 +56,10 @@
     ["いったんという妖怪に会いました。", "We met a yokai called Ittan."],
     ["あれは「白い鳥」という船です。", "That over there is a ship called the White Bird."],
     ["港の近くに「青い海」という店があります。", "Near the harbor there's a shop called the Blue Sea.", ["「青い海」という店が港の近くにあります。"]],
-    ["あの白い船は何という船ですか。", "What is that white ship over there called?"]
+    ["あの白い船は何という船ですか。", "What is that white ship over there called?"],
+    ["港には、誰もいませんでした。", "There was no one at the harbor.", ["誰も港にいませんでした。"]],
+    ["海岸で何か聞きましたか。", "Did you hear something on the coast?", ["何か海岸で聞きましたか。"]],
+    ["海岸を散歩するのが好きです。", "I like walking along the coast."]
   ],
   "dialogue": [
     ["kappa", "海だ！海は久しぶりだ。", "The sea! It's been ages since I saw the sea."],

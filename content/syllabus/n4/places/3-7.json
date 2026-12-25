@@ -68,7 +68,8 @@
     ["家内は花が好きです。", "My wife likes flowers."],
     ["昔、親が紙を折ってくれました。", "Long ago, my parents folded paper for me.", ["親が昔紙を折ってくれました。", "親が紙を昔折ってくれました。"]],
     ["あかちゃんが寝ている間に、部屋が冷えました。", "While the baby was sleeping, the room got cold."],
-    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."]
+    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."],
+    ["昔の写真を見るとき、親を思い出します。", "When I look at old photos, I remember my parents."]
   ],
   "dialogue": [
     ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],

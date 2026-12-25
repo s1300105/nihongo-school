@@ -61,7 +61,9 @@
     ["鬼さんは町の番組に出るそうです。", "They say Oni will be on the town's TV program."],
     ["美術館で、お祭りの写真を見ることができます。", "You can see the festival photos at the art museum.", ["お祭りの写真を美術館で見ることができます。"]],
     ["春に花見をする予定です。", "We're due to go cherry-blossom viewing in spring.", ["花見を春にする予定です。"]],
-    ["市の美術館で、展覧会があります。", "There's an exhibition at the city art museum.", ["展覧会が市の美術館であります。"]]
+    ["市の美術館で、展覧会があります。", "There's an exhibition at the city art museum.", ["展覧会が市の美術館であります。"]],
+    ["花見は一日しかありません。", "There's only one day of cherry-blossom viewing."],
+    ["展覧会に五回も行きました。", "I went to the exhibition five times.", ["五回も展覧会に行きました。"]]
   ],
   "dialogue": [
     ["oni", "今夜は特別な夜だね。人がどんどん集まっているよ。", "Tonight is a special night. More and more people are gathering."],

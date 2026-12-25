@@ -56,7 +56,8 @@
     ["直した電灯を少し下げました。", "I slightly lowered the lamp I had fixed."],
     ["水道を直してくれてありがとう。", "Thanks for fixing the tap."],
     ["みんなが寝ている間に、ベルが鳴りました。", "The bell rang while everyone was asleep."],
-    ["バスが故障して、事故になりました。", "The bus broke down, and there was an accident."]
+    ["バスが故障して、事故になりました。", "The bus broke down, and there was an accident."],
+    ["故障した時計を直すことにしました。", "I decided to fix the broken clock."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],

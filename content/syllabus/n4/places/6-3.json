@@ -49,7 +49,8 @@
     ["犬をいじめてはだめです。", "You mustn't be mean to the dog."],
     ["社会の試験がありました。", "There was a social studies exam."],
     ["ねっしんに練習して、泣いていた子どもも笑いました。", "They practiced hard, and the child who had been crying smiled too."],
-    ["泣いている子どもに、はっきり話しました。", "I spoke clearly to the crying child."]
+    ["泣いている子どもに、はっきり話しました。", "I spoke clearly to the crying child."],
+    ["子どもを叱らないようにします。", "I'll try not to scold the child."]
   ],
   "dialogue": [
     ["kid", "大きい子が僕をいじめたんだ……。", "A big kid picked on me…"],

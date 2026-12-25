@@ -59,7 +59,8 @@
     ["弟は昼休みに寝てばかりいます。", "My younger brother does nothing but sleep on his lunch break.", ["昼休みに弟は寝てばかりいます。"]],
     ["毎日、学校に通いなさい。", "Go to school every day.", ["学校に毎日通いなさい。"]],
     ["お嬢さんは、バスで学校に通いますか。", "Does your daughter go to school by bus?", ["お嬢さんは、学校にバスで通いますか。"]],
-    ["警察は郊外にあります。", "The police station is in the suburbs.", ["郊外に警察があります。"]]
+    ["警察は郊外にあります。", "The police station is in the suburbs.", ["郊外に警察があります。"]],
+    ["昼休みは一時までのはずです。", "The lunch break should be until 1:00."]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],

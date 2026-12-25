@@ -70,7 +70,8 @@
     ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese.", ["日本語をきつねさんに教えてもらいました。"]],
     ["受付の人にあいさつをしました。", "I greeted the person at the reception desk.", ["あいさつを受付の人にしました。"]],
     ["運転手さんに連絡しました。", "I contacted the driver."],
-    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."]
+    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."],
+    ["「青い海」という船から連絡がありました。", "There was a message from a ship called the Blue Sea."]
   ],
   "dialogue": [
     ["clerk", "おはようございます。今日は何の用事ですか。", "Good morning. What can I do for you today?"],

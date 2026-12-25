@@ -51,7 +51,10 @@
     ["公園でごみを拾いました。", "I picked up trash in the park.", ["ごみを公園で拾いました。"]],
     ["紙を片付けた訳を話しました。", "I explained why I tidied away the papers."],
     ["ぬれたごみを捨てました。", "I threw away the wet trash."],
-    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."]
+    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."],
+    ["夕方までに片付けましょう。", "Let's tidy up by evening."],
+    ["そのごみは捨てたほうがいいです。", "You'd better throw away that garbage."],
+    ["誰が壊したか、わかりません。", "I don't know who broke it."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],

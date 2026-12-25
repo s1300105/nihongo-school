@@ -46,7 +46,8 @@
     ["友達のおもちゃで遊ぶのは、遠慮しました。", "I held back from playing with my friend's toy."],
     ["競争で河童に負けました。", "I lost to Kappa in the competition.", ["河童に競争で負けました。"]],
     ["子どもたちは騒ぎながら競争しました。", "The kids made noise while competing."],
-    ["変な魚を触りました。", "I touched a strange fish."]
+    ["変な魚を触りました。", "I touched a strange fish."],
+    ["手で捕まえることができました。", "I was able to catch it with my hands."]
   ],
   "dialogue": [
     ["shop", "さあ、小さい魚を捕まえる競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a competition to catch little fish. The one who catches the most gets a toy."],

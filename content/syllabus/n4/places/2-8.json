@@ -60,7 +60,9 @@
     ["この魚がおいしいかどうか、わかりません。", "I don't know whether this fish is tasty."],
     ["二つの話を比べて調べました。", "I compared the two stories and checked them."],
     ["喉が痛い原因を調べました。", "I looked into why my throat hurt."],
-    ["血が出た原因は石です。", "The cause of the bleeding was a stone."]
+    ["血が出た原因は石です。", "The cause of the bleeding was a stone."],
+    ["友達は、反対だと言っていました。", "My friend said they were against it."],
+    ["意見を言ったほうがいいです。", "You'd better give your opinion."]
   ],
   "dialogue": [
     ["kappa", "大きい鳥がいるかどうか、もう一度調べない？", "Shall we check once more whether there's a big bird?"],

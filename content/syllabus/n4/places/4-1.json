@@ -54,7 +54,8 @@
     ["雨が続くかもしれません。", "The rain might continue."],
     ["さ来月は台風の季節です。", "The month after next is typhoon season."],
     ["今夜、台風が来るそうです。", "They say a typhoon is coming tonight.", ["台風が今夜来るそうです。"]],
-    ["台風は明日の朝までに来るでしょう。", "The typhoon will probably come by tomorrow morning.", ["明日の朝までに、台風は来るでしょう。"]]
+    ["台風は明日の朝までに来るでしょう。", "The typhoon will probably come by tomorrow morning.", ["明日の朝までに、台風は来るでしょう。"]],
+    ["台風が来るとき、雲が黒くなります。", "When a typhoon comes, the clouds turn black."]
   ],
   "dialogue": [
     ["amabie", "こんにちは。灯台のアマビエです。", "Hello. I'm Amabie, from the lighthouse."],

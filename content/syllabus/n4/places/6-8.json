@@ -50,7 +50,9 @@
     ["食料品と下着を買いました。", "I bought groceries and underwear.", ["下着と食料品を買いました。"]],
     ["食料品のレジには、ほとんど人がいません。", "There's hardly anyone at the grocery register.", ["食料品のレジには、人がほとんどいません。"]],
     ["もちろん、ちっとも怖くないです。", "Of course I'm not scared at all."],
-    ["友達にもお祝いに来てほしいです。", "I want my friend to come to the celebration too.", ["お祝いに友達にも来てほしいです。"]]
+    ["友達にもお祝いに来てほしいです。", "I want my friend to come to the celebration too.", ["お祝いに友達にも来てほしいです。"]],
+    ["ぜひ、お祝いに来てほしいです。", "I'd really like you to come to the celebration.", ["お祝いに、ぜひ来てほしいです。"]],
+    ["お祝いに五人しか来ませんでした。", "Only five people came to the celebration.", ["五人しかお祝いに来ませんでした。"]]
   ],
   "dialogue": [
     ["oni", "勝ったよ！試合に勝った！", "I won! I won the contest!"],

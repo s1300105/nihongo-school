@@ -51,7 +51,9 @@
     ["いったんさんが住所を見てくれました。", "Ittan looked at the address for me."],
     ["いったんさんが港の人を紹介してくれました。", "Ittan introduced me to the harbor people."],
     ["おじいさんに木綿のハンカチを差し上げました。", "I gave the old man a cotton handkerchief.", ["木綿のハンカチをおじいさんに差し上げました。"]],
-    ["港に行く途中で、魚を釣りました。", "On the way to the harbor, I caught a fish.", ["魚を港に行く途中で釣りました。"]]
+    ["港に行く途中で、魚を釣りました。", "On the way to the harbor, I caught a fish.", ["魚を港に行く途中で釣りました。"]],
+    ["釣るのが好きです。", "I like fishing."],
+    ["友達に魚を釣ってあげました。", "I caught a fish for my friend.", ["魚を友達に釣ってあげました。"]]
   ],
   "dialogue": [
     ["ojiisan", "こんにちは。荷物、ありがとう。", "Hello. Thanks for the package."],

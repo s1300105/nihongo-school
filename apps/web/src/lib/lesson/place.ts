@@ -496,12 +496,20 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const toReview = reviewable.slice(0, full ? 1 : lesson + 1);
   const knowOnly = reviewable.find((w) => w.tier === "know" && need(w.code) > 0 && !toReview.includes(w));
   if (knowOnly && !full) toReview.push(knowOnly);
-  if (part !== "shared") toReview.forEach((w, i) => {
+  // (a word of this place that one question would still leave with two is asked again at the end, another way: in the
+  // place of a word the lessons have asked enough, while one of those is left)
+  const again = part === "review" ? toReview.filter((w) => ASKED_AT_LEAST - fewAsked(w.code) <= 1) : [];
+  const enough = toReview.filter((w) => !fewAsked(w.code)).slice(1);
+  const makeWay = new Set(again.length ? enough.slice(-again.length) : []);
+  const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind);
+  const askedAs = new Map<string, string>();
+  if (part !== "shared") [...toReview.filter((w) => !makeWay.has(w)), ...again].forEach((w, i) => {
     const x = askWord(w, i + lesson);
     const y = askedGap(x) ? meaningOf(w) : x;
-    // (not a third question of the same form in a row, when the word can be asked another way)
-    const other = thirdAlike(y) ? [readingOf(w), trueFalseOf(w), hear(w)].find((o) => o && !thirdAlike(o) && !askedGap(o)) : null;
-    show(other ?? y, w.code);
+    // (not a third question of the same form in a row, nor the word asked the same way twice, when there is another way)
+    const fits = (o: Exercise) => !thirdAlike(o) && formOf(o) !== askedAs.get(w.code);
+    const other = fits(y) ? null : [readingOf(w), trueFalseOf(w), hear(w)].find((o) => o && fits(o) && !askedGap(o));
+    if (show(other ?? y, w.code)) askedAs.set(w.code, formOf(other ?? y));
   });
 
   // 1b. Words and grammar of earlier places that wait most to be met again (from any place, however far back), each in a sentence.

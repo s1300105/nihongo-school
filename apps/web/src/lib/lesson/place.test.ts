@@ -192,6 +192,21 @@ describe("buildPlaceLesson", () => {
     });
   });
 
+  it("asks every new word three times or more in the place's three lessons (review-70)", () => {
+    market.forEach((place, i) => {
+      const earlier = market.slice(0, i);
+      const codes = new Set([...before, ...earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      const seen = new Map([...codes].map((c) => [c, 8] as [string, number]));
+      const asked = new Map<string, number>();
+      for (const lesson of [1, 2, 3] as const) {
+        const { items, tested } = buildPlaceLesson(input(lesson, { place, earlier, before: codes, seen }));
+        for (const c of tested.flat()) asked.set(c, (asked.get(c) ?? 0) + 1);
+        for (const c of items) seen.set(c, (seen.get(c) ?? 0) + 1);
+      }
+      expect(place.content.words.filter((w) => (asked.get(w.code) ?? 0) < 3).map((w) => w.code)).toEqual([]);
+    });
+  });
+
   it("never asks the meaning of a new word's card right after the card (review-50)", () => {
     // (with no other sentence to read yet: the word before is asked in between, or the word alone)
     let cards = 0;

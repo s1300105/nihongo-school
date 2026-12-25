@@ -118,7 +118,7 @@
       ["you", "はい、聞いています。", "Say yes, you're listening.", ["聞いています。", "はい、聞いていますよ。"], ["はい、聞きました。", "いいえ、聞いています。"]],
       ["ningyo", "小学校の子どもたち、みんな泳げるようになったよ！", "All the children at the elementary school can swim now!"],
       ["you", "よかったですね！", "Say that's great.", ["よかったです。", "すごいですね。"], ["残念ですね。", "大変ですね。"]],
-      ["ningyo", "私も漫画が読めるようになったよ。", "And I can read manga now too."],
+      ["ningyo", "私も先輩に字を教えてもらって、漫画が読めるようになったよ。", "And the older student taught me to read characters, so I can read manga now too."],
       ["you", "すごいですね。漫画は楽しいですか。", "Say that's amazing, and ask if manga is fun.", ["すごい！漫画は楽しいですか。"], ["すごいですね。漫画は高いですか。", "すごいですね。漫画は楽しかったです。"]],
       ["ningyo", "うん、とても楽しい！じゃ、またね。", "Yeah, really fun! See you."],
       ["you", "はい、また。しつれいします。", "Say see you, then end the call politely.", ["また。しつれいします。"], ["いいえ、まだ。しつれいします。", "はい、昨日。しつれいします。"]],

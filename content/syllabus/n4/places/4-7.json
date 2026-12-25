@@ -97,7 +97,7 @@
     "lines": [
       ["kitsune", "こんにちは。ここで何をしましたか。", "Hello. What did you do here?"],
       ["you", "村の安全を祈りました。", "Say you prayed for the village's safety.", ["ここで村の安全を祈りました。"], ["村の安全を祈りませんでした。", "村の写真を撮りました。"]],
-      ["kitsune", "そうですか。準備はしましたか。", "I see. Did you get ready?"],
+      ["kitsune", "そうですか。今夜、台風が来るそうですね。準備はしましたか。", "I see. I hear a typhoon is coming tonight. Did you get ready?"],
       ["you", "はい。水と電灯を用意しておきました。", "Say yes, you got water and lamps ready.", ["水と電灯を用意しておきました。", "はい。水と電灯を用意しました。"], ["はい。水と電灯を捨てました。", "いいえ。水と電灯を用意しておきました。"]],
       ["kitsune", "じゃ、きっと大丈夫です。", "In that case, I'm sure you'll be fine."],
       ["you", "はい。でも、少し心配です。", "Say yes, but you're a little worried.", ["でも、少し心配です。"], ["はい。でも、少し安全です。", "いいえ。心配じゃないです。"]],

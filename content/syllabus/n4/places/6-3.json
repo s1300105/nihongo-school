@@ -97,7 +97,7 @@
       ["you", "はい、よく聞こえます。", "Say yes, you can hear it well.", ["よく聞こえます。", "はい、太鼓の音がよく聞こえます。"], ["はい、よく見えます。", "いいえ、よく聞こえます。"]],
       ["oni", "さっきの子は、もう泣いていない？", "That kid earlier, not crying anymore?"],
       ["you", "はい。笑って帰りました。", "Say yes, the child went home laughing.", ["笑って帰りました。"], ["はい。泣いて帰りました。", "いいえ。笑って帰りました。"]],
-      ["oni", "よかった。子どもに太鼓を打たせて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
+      ["oni", "よかった。子どもに太鼓を打たせてあげて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
       ["you", "鬼さんはやさしいですね。しつれいします。", "Say Oni is kind, then end the call politely.", ["やさしいですね。しつれいします。"], ["鬼さんは怖いですね。しつれいします。", "鬼さんはやさしかったでした。しつれいします。"]],
       ["oni", "ありがとう。じゃ、またね。", "Thanks. See you."]
     ]

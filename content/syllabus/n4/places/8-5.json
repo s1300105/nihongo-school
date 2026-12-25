@@ -108,10 +108,10 @@
     "lines": [
       ["chochin", "こんばんは！何を読んでいるの？", "Good evening! What are you reading?"],
       ["you", "旅行の日記です。", "Say it's your travel diary.", ["旅行の日記を読んでいます。"], ["旅行の辞典です。", "旅行の小説を書きます。"]],
-      ["chochin", "暗いね。私が明るくするよ。", "It's dark. I'll light it up for you."],
+      ["chochin", "暗くなり始めたね。私が明るくするよ。", "It's starting to get dark. I'll light it up for you."],
       ["you", "ありがとうございます。字がよく見えます。", "Thank Chochin and say you can see the letters well.", ["字がよく見えます。ありがとうございます。"], ["ありがとうございます。字がよく見ます。", "ごめんなさい。字がよく見えません。"]],
       ["chochin", "日記を書くことは、いいことだね。", "Writing a diary is a good thing."],
-      ["you", "はい。毎晩書きます。", "Say yes, you write every night.", ["毎晩書きます。"], ["はい。毎晩読みます。", "いいえ。毎晩書きます。"]],
+      ["you", "はい。日本語を勉強するために、毎晩書きます。", "Say yes, you write every night to study Japanese.", ["日本語を勉強するために、毎晩書きます。", "はい。日本語の勉強のために、毎晩書きます。", "はい。毎晩、日本語を勉強するために書きます。"], ["はい。日本語を勉強するために、毎晩読みます。", "いいえ。日本語を勉強するために、毎晩書きます。"]],
       ["chochin", "じゃ、ゆっくり読んでね。", "Well, take your time reading."]
     ]
   }

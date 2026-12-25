@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-25 |
 | 受けた日 | 2026-12-25 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-25 |
+| PR | #950・#951 |
 | 関係する文書 | [#950](https://github.com/s1300105/nihongo-school/pull/950)、[#951](https://github.com/s1300105/nihongo-school/pull/951) |
 
 2 つの PR は #941 の上に重なっています。#950 は `claude/content-know-words` との差、#951 は `claude/content-scene-links` との差だけを見てください。

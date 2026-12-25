@@ -11,7 +11,7 @@
   "grammar": {
     "G156": {
       "explain": "A question word (誰, 何, どこ, いつ, どうして …) + plain form + か puts a question inside a sentence: 誰が来たかわかりません “I don't know who came”. Nouns and な-adjectives drop だ: 何の音かわかりません. Verbs that often follow: わかる, 教える, 聞く, 思い出す, 説明する.",
-      "examples": [["どこで鳥を見たか教えてください。", "Please tell me where you saw the bird."], ["誰が鳥の話をしたかわかりません。", "I don't know who first told the bird story."]]
+      "examples": [["どこで鳥を見たか教えてください。", "Please tell me where you saw the bird."], ["誰が鳥の話をしたかわかりません。", "I don't know who told the bird story."]]
     }
   },
   "sentences": [
@@ -43,7 +43,7 @@
     ["喧嘩の理由を説明しました。", "I explained the reason for the fight.", ["喧嘩の訳を説明しました。"]],
     ["理由を聞いてもいいですか。", "May I ask the reason?", ["訳を聞いてもいいですか。"]],
     ["どこで鳥を見たか教えてください。", "Please tell me where you saw the bird.", ["鳥をどこで見たか教えてください。"]],
-    ["誰が鳥の話をしたかわかりません。", "I don't know who first told the bird story.", ["どなたが鳥の話をしたかわかりません。"]],
+    ["誰が鳥の話をしたかわかりません。", "I don't know who told the bird story.", ["どなたが鳥の話をしたかわかりません。"]],
     ["何があったか説明してください。", "Please explain what happened."],
     ["いつ鳥を見たか思い出しました。", "I remembered when I saw the bird."],
     ["どうして笑ったか教えてください。", "Please tell me why you laughed.", ["なぜ笑ったか教えてください。"]],

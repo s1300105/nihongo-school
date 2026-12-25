@@ -23,7 +23,7 @@
     ["ねっしんな生徒ですね。", "What a keen student."],
     ["人の前で話すのは恥ずかしいです。", "Speaking in front of people is embarrassing."],
     ["少し恥ずかしいです。", "I'm a little shy.", ["ちょっと恥ずかしいです。"]],
-    ["恥ずかしいですから、小さい声で話しました。", "I was shy, so I spoke in a small voice.", ["恥ずかしいですので、小さい声で話しました。"]],
+    ["恥ずかしいですから、小さい声で話しました。", "I was shy, so I spoke in a small voice.", ["恥ずかしかったので、小さい声で話しました。"]],
     ["遠慮はいりません。", "There's no need to hold back."],
     ["遠慮して、何も言いませんでした。", "I held back and didn't say anything."],
     ["鬼さんは遠慮して、後ろにいました。", "Oni held back and stayed at the back."],

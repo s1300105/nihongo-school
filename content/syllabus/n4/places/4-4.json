@@ -40,7 +40,7 @@
     ["村は子どもの割合が高いです。", "The share of children in the village is high.", ["村は子供の割合が高いです。"]],
     ["大人の割合は少ないです。", "The share of grown-ups is small."],
     ["子どもの割合が上がりました。", "The share of children went up.", ["子供の割合が上がりました。"]],
-    ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back.", ["危険ですから、後ろに下がりましょう。", "危ないですので、後ろに下がりましょう。", "危険ですので、後ろに下がりましょう。"]],
+    ["危ないですから、後ろに下がりましょう。", "It's dangerous, so let's step back.", ["危険ですから、後ろに下がりましょう。", "危ないので、後ろに下がりましょう。", "危険ですので、後ろに下がりましょう。"]],
     ["急げば、間に合います。", "If we hurry, we'll make it."],
     ["風が強ければ、船は出ません。", "If the wind is strong, the boats won't go out."],
     ["みんなで力を出せば、早く終わります。", "If we all use our strength, we'll finish quickly.", ["力をみんなで出せば、早く終わります。"]],

@@ -18,7 +18,7 @@
   "sentences": [
     ["灯台の壁は白いです。", "The lighthouse walls are white."],
     ["壁に地図があります。", "There's a map on the wall.", ["地図が壁にあります。"]],
-    ["壁は厚いですから、安全です。", "The walls are thick, so it's safe.", ["壁は厚いですので、安全です。"]],
+    ["壁は厚いですから、安全です。", "The walls are thick, so it's safe.", ["壁は厚いので、安全です。"]],
     ["窓のガラスは厚いです。", "The window glass is thick."],
     ["ガラスのコップが割れました。", "A drinking glass broke."],
     ["ガラスの近くは危険です。", "It's dangerous near the glass.", ["ガラスの近くは危ないです。"]],

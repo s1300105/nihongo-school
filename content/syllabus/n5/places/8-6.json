@@ -43,7 +43,7 @@
     ["お金は要りません。", "You don't need any money."],
     ["風が強いですね。", "The wind is strong, isn't it?"],
     ["強い風で、帽子をなくしました。", "I lost my hat in the strong wind.", ["帽子を強い風でなくしました。"]],
-    ["寒いですから、鼻が赤くなりました。", "It's cold, so my nose turned red.", ["寒いですので、鼻が赤くなりました。"]],
+    ["寒いですから、鼻が赤くなりました。", "It's cold, so my nose turned red.", ["寒いので、鼻が赤くなりました。"]],
     ["風が弱くなりました。", "The wind has gotten weaker."],
     ["雨が弱くなりました。", "The rain has gotten weaker."],
     ["提灯さんは、雨と風に弱いです。", "Chochin is weak against rain and wind.", ["提灯さんは、風と雨に弱いです。"]],

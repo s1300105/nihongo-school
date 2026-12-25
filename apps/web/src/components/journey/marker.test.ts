@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clearHead, glide, type Mark, overHead } from "./marker";
+import { clearKappa, glide, type Mark, overHead } from "./marker";
 
 const gap = (a: { x: number; y: number }, r: number, o: Mark) => Math.hypot(a.x - o.x, a.y - o.y) - r - o.r;
 
@@ -39,30 +39,38 @@ describe("the marker over the kappa's head (docs/依頼/app/2026-12-24_assetsか
   });
 });
 
-describe("the markers of the squares behind the kappa's head (app-108)", () => {
+describe("the markers of the squares behind the kappa (app-108, app-119)", () => {
   const at = { x: 300, head: 100, feet: 160 };
-  const covers = (o: Mark) => Math.hypot(o.x - 300, o.y - 116) < o.r + 16;
+  const covers = (o: Mark) => Math.hypot(o.x - 300, o.y - 130) < o.r + 30;
+
+  // Tanuki's Market held sideways, square 20: the marks on both sides covered its arms and leaves.
+  it("go off its arms, each to its own height", () => {
+    const { markers } = clearKappa([{ x: 262, y: 120, r: 18 }], at, 600);
+    expect(markers.some(covers)).toBe(false);
+    expect(markers[0]).toMatchObject({ y: 120, r: 18 });
+    expect(262 - markers[0].x).toBeLessThan(12);
+  });
 
   it("go to one side of it, at their height, in the road's order", () => {
     const row: Mark[] = [130, 114, 98, 82].map((y, i) => ({ x: 302 + i, y, r: 18 }));
     expect(row.some(covers)).toBe(true);
-    const { markers, side } = clearHead(row, at, 600);
+    const { markers, side } = clearKappa(row, at, 600);
     expect(side).toBe(1);
     expect(markers.some(covers)).toBe(false);
     expect(markers.map((o) => o.y)).toEqual(row.map((o) => o.y));
     markers.slice(1).forEach((o, i) => expect(gap(o, 0, { ...markers[i], r: 0 })).toBeGreaterThanOrEqual(16));
   });
 
-  it("stay where they are when clear of the head, over its feet too", () => {
-    const clear: Mark[] = [{ x: 300, y: 165, r: 18 }, { x: 340, y: 116, r: 18 }];
-    expect(clearHead(clear, at, 600)).toEqual({ markers: clear, side: 0 });
+  it("stay where they are when clear of it", () => {
+    const clear: Mark[] = [{ x: 300, y: 181, r: 18 }, { x: 350, y: 130, r: 18 }, { x: 260, y: 90, r: 18 }];
+    expect(clearKappa(clear, at, 600)).toEqual({ markers: clear, side: 0 });
   });
 
   it("stay inside the frame, and on the side they took", () => {
-    expect(clearHead([{ x: 575, y: 110, r: 18 }], { ...at, x: 570 }, 600).side).toBe(-1);
+    expect(clearKappa([{ x: 575, y: 110, r: 18 }], { ...at, x: 570 }, 600).side).toBe(-1);
     const o = [{ x: 303, y: 110, r: 18 }];
-    expect(clearHead(o, at, 600).side).toBe(1);
-    expect(clearHead(o, at, 600, -1).side).toBe(-1);
+    expect(clearKappa(o, at, 600).side).toBe(1);
+    expect(clearKappa(o, at, 600, -1).side).toBe(-1);
   });
 
   // Square 16 of Tanuki's Market with letters at 130% (review of #838): 17 went right, onto 18.
@@ -70,7 +78,7 @@ describe("the markers of the squares behind the kappa's head (app-108)", () => {
     for (const side of [1, -1] as const) {
       const row: Mark[] = [{ x: 300 - side * 6, y: 104, r: 23.5 }, { x: 300 + side * 26, y: 90, r: 23.5 }, { x: 300 + side * 60, y: 84, r: 23.5 }];
       for (const last of [0, 1, -1]) {
-        const { markers } = clearHead(row, at, 600, last);
+        const { markers } = clearKappa(row, at, 600, last);
         expect(markers.some(covers)).toBe(false);
         for (const [i, a] of markers.entries())
           for (const [j, b] of markers.entries())
@@ -80,32 +88,32 @@ describe("the markers of the squares behind the kappa's head (app-108)", () => {
   });
 
   it("two side by side behind the head do not end up as one", () => {
-    const { markers } = clearHead([{ x: 295, y: 110, r: 18 }, { x: 315, y: 110, r: 18 }], at, 600);
+    const { markers } = clearKappa([{ x: 295, y: 110, r: 18 }, { x: 315, y: 110, r: 18 }], at, 600);
     expect(Math.abs(markers[0].x - markers[1].x)).toBeGreaterThanOrEqual(19.99);
   });
 
   it("keep the room they had (35 px stays 35), and none is put over one that was clear of it", () => {
     for (const [dx, least] of [[35, 35], [55, 47]]) {
-      const { markers } = clearHead([{ x: 296, y: 110, r: 23.5 }, { x: 296 + dx, y: 110, r: 23.5 }], at, 600, 1);
+      const { markers } = clearKappa([{ x: 296, y: 110, r: 23.5 }, { x: 296 + dx, y: 110, r: 23.5 }], at, 600, 1);
       expect(markers[1].x - markers[0].x).toBeGreaterThanOrEqual(least - 0.01);
     }
   });
 
   it("keep to their side though one pushed along leaves the frame", () => {
     const row: Mark[] = [0, 1, 2, 3].map((i) => ({ x: 302 + i * 30, y: 110, r: 18 }));
-    expect(clearHead(row, at, 420).side).toBe(-1);
-    expect(clearHead(row, at, 420, 1).side).toBe(1);
+    expect(clearKappa(row, at, 420).side).toBe(-1);
+    expect(clearKappa(row, at, 420, 1).side).toBe(1);
   });
 
   it("keep to their side as the kappa walks past, however far that is, until none is in the way", () => {
     let side = 0;
     const sides = new Set<number>();
-    for (let x = 340; x >= 260; x--) {
-      side = clearHead([{ x: 300, y: 108, r: 18 }], { ...at, x }, 600, side).side;
+    for (let x = 360; x >= 240; x--) {
+      side = clearKappa([{ x: 300, y: 108, r: 18 }], { ...at, x }, 600, side).side;
       sides.add(side);
     }
     expect([...sides]).toEqual([0, -1]);
-    expect(clearHead([{ x: 400, y: 108, r: 18 }], at, 600, side).side).toBe(0);
+    expect(clearKappa([{ x: 400, y: 108, r: 18 }], at, 600, side).side).toBe(0);
   });
 
   // Tanuki's Market, portrait at 130%, walking from square 16 to 15 (third review of #838): 17 was put right of 16 in one

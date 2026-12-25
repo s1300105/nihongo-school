@@ -41,38 +41,36 @@ export function overHead(at: Mark, { head, feet }: { head: number; feet: number 
   return { x: best.x, y, side: best.side };
 }
 
-/** How much of the kappa, from the top, is its head (as a circle: the radius, as a share of its height). */
-const HEAD = 0.27;
-/** The room between the kappa's head and the marker of another square. */
-const FROM_HEAD = 2;
+/** The room between the kappa and the marker of another square. */
+const FROM_KAPPA = 2;
 
 /**
- * Moves the markers that would cover the kappa's head to one side of it, each no further than it takes: where the
+ * Moves the markers that would cover the kappa (as round as it is tall, with its arms) to one side of it, each no further than it takes: where the
  * squares of a set follow the road away from you, the next ones stand right behind the kappa. They keep their height,
  * and one in their way goes on ahead of them, so that no two overlap more than on the road. They all
- * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room beside the head:
- * else they would jump over the head as the kappa walks.
+ * go to the same side, and stay on it (`lastSide`) as long as there is one to move and room beside it: else
+ * they would jump over it as the kappa walks.
  */
-export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
-  const r = Math.max(0, feet - head) * HEAD;
+export function clearKappa<M extends Mark>(markers: readonly M[], { x, head, feet }: { x: number; head: number; feet: number }, width: number, lastSide = 0): { markers: M[]; side: number } {
+  const r = Math.max(0, feet - head) / 2;
   const y = head + r;
   /** How far across from a point one has to be, `dy` above or below it, to be `need` away. */
   const across = (need: number, dy: number) => (Math.abs(dy) < need ? Math.sqrt(need * need - dy * dy) : 0);
-  const fromHead = markers.map((m) => across(m.r + r + FROM_HEAD, m.y - y));
-  if (markers.every((m, i) => Math.abs(m.x - x) >= fromHead[i])) return { markers: [...markers], side: 0 };
+  const fromKappa = markers.map((m) => across(m.r + r + FROM_KAPPA, m.y - y));
+  if (markers.every((m, i) => Math.abs(m.x - x) >= fromKappa[i])) return { markers: [...markers], side: 0 };
 
   const going = (side: 1 | -1) => {
     const xs = markers.map((m) => m.x);
     const settled: number[] = [];
     for (const i of markers.map((_, k) => k).sort((a, b) => side * (markers[a].x - markers[b].x))) {
       const m = markers[i];
-      // (past the head, then past each one before it, the nearest first)
-      if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
+      // (past the kappa, then past each one before it, the nearest first)
+      if (Math.abs(xs[i] - x) < fromKappa[i]) xs[i] = x + side * fromKappa[i];
       for (const k of settled.sort((a, b) => side * (xs[a] - xs[b]))) {
         const o = markers[k];
         const apart = across(Math.min(Math.hypot(o.x - m.x, o.y - m.y), o.r + m.r), o.y - m.y);
         if (Math.abs(xs[i] - xs[k]) < apart) xs[i] = xs[k] + side * apart;
-        if (Math.abs(xs[i] - x) < fromHead[i]) xs[i] = x + side * fromHead[i];
+        if (Math.abs(xs[i] - x) < fromKappa[i]) xs[i] = x + side * fromKappa[i];
       }
       settled.push(i);
     }
@@ -80,9 +78,9 @@ export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet
     return {
       side,
       markers: markers.map((m, i) => (xs[i] === m.x ? m : { ...m, x: xs[i] })),
-      // (once on a side, only those that would cover the head have to fit: one pushed along far off may leave the frame
+      // (once on a side, only those that would cover the kappa have to fit: one pushed along far off may leave the frame
       // sooner, rather than all of them jump to the other side)
-      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m) || (lastSide !== 0 && Math.abs(m.x - x) >= fromHead[i])),
+      fits: markers.every((m, i) => inside(xs[i], m) || !inside(m.x, m) || (lastSide !== 0 && Math.abs(m.x - x) >= fromKappa[i])),
       moved: markers.reduce((sum, m, i) => sum + Math.abs(xs[i] - m.x), 0),
     };
   };
@@ -92,8 +90,8 @@ export function clearHead<M extends Mark>(markers: readonly M[], { x, head, feet
   return { markers: best.markers, side: best.side };
 }
 
-/** How fast a marker glides to where it makes way: most of the way in a fifth of a second. */
-const GLIDE = 10;
+/** How fast a marker glides to where it makes way: most of the way in a quarter of a second. */
+const GLIDE = 8;
 
 /** How far aside a marker is drawn, `dt` seconds after it was `from` aside, on its way to `to` (at once when it was not
  * drawn before). */

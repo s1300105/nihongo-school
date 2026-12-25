@@ -49,7 +49,7 @@
     ["変な魚を触りました。", "I touched a strange fish."]
   ],
   "dialogue": [
-    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a competition. The one who catches the most gets a toy."],
+    ["shop", "さあ、小さい魚を捕まえる競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a competition to catch little fish. The one who catches the most gets a toy."],
     ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
     ["shop", "手で触ってはだめですよ。この道具を使ってください。", "You mustn't touch them with your hands. Please use this tool."],
     ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],

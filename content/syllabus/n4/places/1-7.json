@@ -58,9 +58,9 @@
     ["拾ってくれてありがとう。", "Thanks for picking it up."],
     ["来てくれてありがとう。", "Thanks for coming."],
     ["お礼の品物をきれいに包みました。", "I wrapped the thank-you gift nicely.", ["きれいにお礼の品物を包みました。"]],
-    ["河童が細かい物を拾いました。", "Kappa picked up something small."],
+    ["かっぱさんが細かい物を拾いました。", "Kappa picked up something small."],
     ["船の人からお礼をいただいた。", "I received a thank-you gift from the man from the ship.", ["お礼を船の人からいただいた。"]],
-    ["河童が拾った消しゴムを船の人に返しました。", "I gave the eraser Kappa picked up back to the man from the ship.", ["船の人に河童が拾った消しゴムを返しました。"]],
+    ["かっぱさんが拾った消しゴムを船の人に返しました。", "I gave the eraser Kappa picked up back to the man from the ship.", ["船の人にかっぱさんが拾った消しゴムを返しました。"]],
     ["しばらく探して、忘れ物が見つかりました。", "After searching for a while, I found the lost item."],
     ["「白い鳥」という船で見つけました。", "I found it on a ship called the White Bird."],
     ["忘れ物を見つけてあげました。", "I found the lost item for them."]

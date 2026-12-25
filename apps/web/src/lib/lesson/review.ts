@@ -74,18 +74,24 @@ export function pickReview(
   return { items: picked.map((x) => ({ code: x.code, due: x.due, strength: strengthOf(x.m ?? null) })), dueCount: due.length };
 }
 
+type RankCodes = { rank: string; codes: readonly string[] };
+type DueTimes = ReadonlyMap<string, Pick<Held, "due_at">>;
+
+/** How many of a rank's items are due (one met but not in memory yet is). */
+export const dueOf = (r: RankCodes, memory: DueTimes, now: Date) =>
+  r.codes.filter((c) => new Date(memory.get(`${r.rank}|${c}`)?.due_at ?? 0).getTime() <= now.getTime()).length;
+
 /**
  * Which rank a review or a speed round works from, when the student has met items of several (`codes`: what each rank
  * could ask about). The rank with the most due: a student who has gone on to N4 gets N4 while more of it waits, and
  * N5 again once more of N5 does. When nothing is due anywhere, or as many, the highest rank with enough to ask.
  */
-export function pickRank(ranks: readonly { rank: string; codes: readonly string[] }[], memory: ReadonlyMap<string, Pick<Held, "due_at">>, now: Date): string | null {
-  const t = now.getTime();
+export function pickRank(ranks: readonly RankCodes[], memory: DueTimes, now: Date): string | null {
   const all = ranks
     .filter((r) => r.codes.length)
     .map((r) => ({
       rank: r.rank,
-      due: r.codes.filter((c) => new Date(memory.get(`${r.rank}|${c}`)?.due_at ?? 0).getTime() <= t).length,
+      due: dueOf(r, memory, now),
       enough: r.codes.length >= REVIEW_MIN,
     }));
   // (n4 before n5: the lower the number, the higher the rank)
@@ -194,7 +200,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
       if (s) {
         used.add(s);
         x = askGrammar(kit, s, it.strength, turn);
-        note = [`${g.label}: ${g.explain}`, g.detail?.points[0]].filter(Boolean).join(" ");
+        note = `${g.label}: ${g.explain}`; // (the first point of its detail says the same again)
       }
     } else {
       const k = kana.get(it.code)!;

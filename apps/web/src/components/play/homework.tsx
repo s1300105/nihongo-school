@@ -1,9 +1,9 @@
 "use client";
 
 import { Pencil } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MascotSays, prefetchMascot } from "@/components/mascot";
+import { Mascot, MascotSays, prefetchMascot } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { CAUGHT, FINALE, FIXED, LAST, lineOf, posesOf, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
 import { useRuby, useRubyPieces } from "./script";
@@ -118,6 +118,44 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
       <p className="mt-3 text-sm font-semibold text-stone-400">Tap to skip</p>
     </div>,
     document.body,
+  );
+}
+
+/**
+ * Kappa over his page, with what he says. When the answer is checked with him scrolled out of sight (down at the
+ * sentences to pick from), he takes it in the bar at the bottom instead, beside the result: his move plays only once.
+ * The bar has a place for him (`data-kappa`; another one over the button on a phone held sideways, where the bar is
+ * low) and one for his words (`data-kappa-words`). When the phone is turned he goes to the other place, and only stands
+ * there: his move is made.
+ */
+export function KappaSays({ kappa, checked }: { kappa: Pose & { say: string; sub?: string }; checked: boolean }) {
+  const home = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState<{ place: Element; words: Element; turned?: boolean } | null>(null);
+  useLayoutEffect(() => {
+    if (!checked) return setBar(null);
+    const box = home.current?.getBoundingClientRect();
+    const placeNow = () => [...document.querySelectorAll("[data-kappa]")].find((e) => e.getClientRects().length);
+    const place = placeNow();
+    const words = document.querySelector("[data-kappa-words]");
+    if (!(box && box.top < -box.height / 4 && place && words)) return;
+    setBar({ place, words });
+    const onTurn = () => {
+      const now = placeNow();
+      if (now) setBar((b) => (b && b.place !== now ? { ...b, place: now, turned: true } : b));
+    };
+    window.addEventListener("resize", onTurn);
+    return () => window.removeEventListener("resize", onTurn);
+  }, [checked]);
+  const { action, once, then, say, sub } = kappa;
+  return (
+    <div ref={home}>
+      <MascotSays action={bar ? "idle" : action} once={bar ? false : once} then={then} size={KAPPA_SIZE} className={bar ? "invisible" : ""}>
+        <span key={say} className="animate-rise block text-lg font-black text-stone-800">{say}</span>
+        {sub ? <span className="block text-sm font-semibold text-stone-500">{sub}</span> : null}
+      </MascotSays>
+      {bar ? createPortal(<Mascot action={bar.turned ? (then ?? "idle") : action} once={once && !bar.turned} then={then} size={KAPPA_SIZE} className="[zoom:0.85] flat:[zoom:0.6]" />, bar.place) : null}
+      {bar ? createPortal(<span className="block text-sm font-bold text-stone-600">Kappa: “{say}”</span>, bar.words) : null}
+    </div>
   );
 }
 
@@ -315,10 +353,7 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
   let count = 0; // letters drawn so far, across the pieces
   return (
     <div className="space-y-5 flat:space-y-3">
-      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={KAPPA_SIZE}>
-        <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
-        {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}
-      </MascotSays>
+      <KappaSays kappa={kappa} checked={checked} />
 
       {/* Kappa's notebook page: small and tilted by Kappa while written, then handed over to the student. */}
       <div
@@ -342,36 +377,38 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
             // After checking, the red pen corrects Kappa's mistake (when he made one).
             const corrected = checked && !handedRight && i === x.wrong;
             return (
-              <span key={i} className={`relative px-0.5 ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
-                {shown[i].map((piece, k) => {
-                  const start = from + lettersIn(shown[i].slice(0, k));
-                  const inkOf = (n: number) => `transition-opacity duration-150 ${n < written ? "opacity-100" : "opacity-0"}`;
-                  const letters = [...piece.text].map((ch, n) => (
-                    <span key={n} className={inkOf(start + n)}>
-                      {ch}
+              // (the correction stands over the piece in one box, so they go to the next line together, and a
+              // long one takes a second line of its own; the margin gives back the empty part of the line above)
+              <span key={i} className={corrected && !deleted ? "-mt-2.5 inline-block max-w-full text-center" : ""}>
+                {corrected && !deleted ? <span className="animate-pop block px-1 text-xl leading-7 font-black text-rose-600">{ruby(x.fix, { before, after })}</span> : null}
+                <span className={`relative px-0.5 ${corrected ? "inline-block leading-8 text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}>
+                  {shown[i].map((piece, k) => {
+                    const start = from + lettersIn(shown[i].slice(0, k));
+                    const inkOf = (n: number) => `transition-opacity duration-150 ${n < written ? "opacity-100" : "opacity-0"}`;
+                    const letters = [...piece.text].map((ch, n) => (
+                      <span key={n} className={inkOf(start + n)}>
+                        {ch}
+                      </span>
+                    ));
+                    // (furigana comes in once its last kanji is written, and leaves its place to the correction)
+                    return piece.ruby ? (
+                      <ruby key={k}>
+                        {letters}
+                        <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
+                          {piece.ruby}
+                        </rt>
+                      </ruby>
+                    ) : (
+                      <span key={k}>{letters}</span>
+                    );
+                  })}
+                  {pen ? (
+                    <span aria-hidden className="relative inline-block w-0 align-top">
+                      <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
                     </span>
-                  ));
-                  // (furigana comes in once its last kanji is written, and leaves its place to the correction)
-                  return piece.ruby ? (
-                    <ruby key={k}>
-                      {letters}
-                      <rt className={corrected ? "invisible" : inkOf(start + letters.length - 1)}>
-                        {piece.ruby}
-                      </rt>
-                    </ruby>
-                  ) : (
-                    <span key={k}>{letters}</span>
-                  );
-                })}
-                {pen ? (
-                  <span aria-hidden className="relative inline-block w-0 align-top">
-                    <Pencil className="absolute -top-4 left-0.5 size-5 -rotate-12 animate-scribble text-amber-600" />
-                  </span>
-                ) : null}
-                {corrected ? <PenCircle /> : null}
-                {corrected && !deleted ? (
-                  <span className="animate-pop absolute bottom-full left-1/2 -mb-2 -translate-x-1/2 rounded px-1 text-xl font-black whitespace-nowrap text-rose-600 no-underline">{ruby(x.fix, { before, after })}</span>
-                ) : null}
+                  ) : null}
+                  {corrected ? <PenCircle /> : null}
+                </span>
               </span>
             );
           })}

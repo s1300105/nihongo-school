@@ -850,7 +850,8 @@ export function startScene({
     const scale = MIRROR[finish.quality];
     const open = opening.value;
     opening.value = 0; // (the water shows things whole)
-    nature.mirror(renderer, scene, camera, scale > 0 && world.inView("water", camera) ? scale : 0);
+    const water = scale > 0 ? world.inView("water", camera) : [];
+    nature.mirror(renderer, scene, camera, !water || water.length ? scale : 0, water);
     opening.value = open;
     const shadows = renderer.shadowMap;
     if (!shadows.enabled || !shadows.autoUpdate) return finish.render();

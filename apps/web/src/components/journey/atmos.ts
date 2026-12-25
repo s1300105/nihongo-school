@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { keepClear } from "./clearing";
+import { buildPuffs, OVER_MIST } from "./puffs";
 
 /**
  * A town's own hour and weather, beyond its areas' moods (the region file's `atmos`): where the sun stands and
@@ -117,6 +118,7 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
       for (let k = 0; k < per; k++) {
         const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: "#2b2a2e", transparent: true, depthWrite: false }));
         s.scale.set(scale, scale * 0.5, 1);
+        s.renderOrder = OVER_MIST;
         group.add(s);
         birds.push({ s, c, r: r + (rand() - 0.5) * 3, a: rand() * 6.28, w: speed * (0.85 + rand() * 0.3) * (rand() < 0.5 ? 1 : -1), y: height[0] + rand() * (height[1] - height[0]), ph: rand() * 6.28 });
       }
@@ -136,7 +138,7 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
   if (kinds.includes("kites")) flock(5, 1.9, [24, 32], [10, 20], 3.2, 1.4, false);
   if (kinds.includes("swallows")) flock(9, 0.55, [1.6, 3.6], [6, 14], 9, 14, true);
 
-  // Big soft clouds: drifting through the air above the town (on the pass), or lying low as mist.
+  // Big soft clouds, drifting through the air above the town (on the pass).
   const drift = (n: number, w: number, h: number, y: [number, number], opacity: number, color: string, speed: number) => {
     const puffs: { s: THREE.Sprite; v: number }[] = [];
     for (let k = 0; k < n; k++) {
@@ -155,7 +157,22 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
     });
   };
   if (kinds.includes("drift")) drift(34, 26, 11, [12, 30], 0.42, "#ffffff", 1.4);
-  if (kinds.includes("groundmist")) drift(40, 20, 7, [0.6, 2.0], atmos?.mist ?? 0.24, "#f3f8f6", 0.35);
+  // The same, lying low as mist.
+  if (kinds.includes("groundmist")) {
+    const lying = Array.from({ length: 40 }, () => {
+      const k = 0.7 + rand() * 0.6;
+      return { size: [20 * k, 7 * k] as [number, number], x: (rand() - 0.5) * (W + 40), y: 0.6 + rand() * 1.4, z: (rand() - 0.5) * D * 0.95, v: 0.35 * (0.7 + rand() * 0.6) };
+    });
+    const puffs = buildPuffs(disc, "#f3f8f6", atmos?.mist ?? 0.24, lying.map((p) => p.size));
+    group.add(puffs.mesh);
+    runs.push((dt) =>
+      lying.forEach((p, i) => {
+        p.x += p.v * dt;
+        if (p.x > W / 2 + 20) p.x = -W / 2 - 20;
+        puffs.put(i, p.x, p.y, p.z);
+      }),
+    );
+  }
 
   return {
     group,

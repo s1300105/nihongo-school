@@ -85,9 +85,9 @@
     ["Where's the mandarin orange section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場; レジ is the checkout, where you pay."]
   ],
   "essay": [
-    {"title": "The island shop", "lines": [
+    {"title": "Half the price on the island", "lines": [
       ["島の店でみかんを買いました。", "We bought mandarin oranges at the island shop."],
-      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The price of the mandarin oranges was half the price in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
+      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The price of the mandarin oranges was half the price in town.", "The title says the price was half, so it is 半分; 倍 is double."],
       ["町に送ることができます。", "You can send them to town."]
     ]},
     {"title": "Paying", "lines": [

@@ -88,9 +88,9 @@
       ["鬼さんは少し心配でした。", "Oni was a little worried."],
       ["でも、鬼さんの太鼓は全然悪くないです。", "But Oni's drumming isn't bad at all."]
     ]},
-    {"title": "One hour", "lines": [
+    {"title": "One hour and a big screen", "lines": [
       ["試合まで一時間しかありません。", "There's only an hour until the contest."],
-      ["会場には大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "There's a big screen at the venue.", "Oni said everyone will watch on a big screen: スクリーン; ピアノ is a piano."],
+      ["会場には大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "There's a big screen at the venue.", "The title says there is a big screen, so it is スクリーン; ピアノ is a piano."],
       ["鬼さんはもう一度練習しました。", "Oni practiced once more."]
     ]}
   ]

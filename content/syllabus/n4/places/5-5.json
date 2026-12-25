@@ -102,10 +102,10 @@
     ["The island's population is small.", "島の[市民]は少ないです。", "人口", "人口な", "The teacher wrote “population”, so it is 人口; 市民 is citizens."]
   ],
   "essay": [
-    {"title": "At the crossroads", "lines": [
+    {"title": "Behind the white shop", "lines": [
       ["人魚さんは学校への道がわかりませんでした。", "Ningyo didn't know the way to the school."],
       ["村の人に道を聞きました。", "We asked a villager the way."],
-      ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The villager said it is behind the shop: 裏."]
+      ["学校は白い二階建ての店の[表]です。", "裏", "裏な", "The school is behind the white two-story shop.", "The title says it is behind the shop, so it is 裏; 表 is the front."]
     ]},
     {"title": "Swimming lessons", "lines": [
       ["人魚さんは子どもたちに[泳ぐ方]を教えます。", "泳ぎ方", "泳いで方", "Ningyo will teach the children how to swim.", "Use the verb stem + 方: 泳ぎ方."],

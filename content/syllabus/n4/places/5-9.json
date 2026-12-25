@@ -60,6 +60,8 @@
     ["船を明るい色に塗ることになりました。", "It's been decided that we'll paint the boats a bright color.", ["明るい色に船を塗ることになりました。"]]
   ],
   "dialogue": [
+    ["ningyo", "見て！今日は、港まで一人で歩けたよ。", "Look! I walked to the harbor all by myself today."],
+    ["you", "すごいですね。島の道を上手に歩けるようになりましたね。", "That's great. You can walk the island roads well now."],
     ["ningyo", "この港には長い歴史があるよ。昔の人が作ったんだ。", "This harbor has a long history. People long ago made it."],
     ["you", "船も古いですね。色を明るくしましょう。", "The boats are old too. Let's make the colors bright."],
     ["kappa", "私が塗るよ！みかんの色にするよ。", "I'll paint! I'll make it the color of mandarin oranges."],

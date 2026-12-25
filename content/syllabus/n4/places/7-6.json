@@ -67,9 +67,9 @@
     ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thanks. Then I'll put futons outside."]
   ],
   "questions": [
-    ["What is the government worker's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
+    ["What is the guest's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
     ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Nekomata was sleepy", "The phone was broken"],
-    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the government worker's room"]
+    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the guest's room"]
   ],
   "homework": [
     ["予約[したけど]のに、部屋がありません。", "した", "する", "Even though I made a reservation, there's no room.", "Put the plain form straight before のに: 予約したのに."],

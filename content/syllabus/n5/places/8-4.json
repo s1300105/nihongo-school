@@ -67,15 +67,15 @@
     ["デパートに行ったあとで、喫茶店で休みました。", "After going to the department store, I rested at a coffee shop."]
   ],
   "dialogue": [
-    ["tanuki", "国の町に、デパートがありますか。", "Are there department stores in the towns in your country?"],
-    ["you", "はい、デパートや銀行やレストランなどがあります。", "Yes, there are department stores, banks, restaurants and so on."],
+    ["tanuki", "国では、家の近くにデパートがありますか。", "Back in your country, is there a department store near your home?"],
+    ["you", "はい、私の町には、デパートや銀行やレストランなどがあります。", "Yes, my town has a department store, banks, restaurants and so on."],
     ["tanuki", "いいですね。日曜日は何をしますか。", "Nice. What do you do on Sundays?"],
     ["you", "喫茶店でコーヒーを飲んだり、本を読んだりします。", "I drink coffee at a coffee shop, read books and so on."],
     ["kappa", "私は池で泳いだり、魚と遊んだりします。", "I swim in the pond, play with the fish and so on."],
     ["tanuki", "私は日曜日も店にいますよ。", "I'm at my shop on Sundays too."]
   ],
   "questions": [
-    ["What is there in the towns of the student's country?", "Department stores, banks and restaurants", "Temples and shrines", "Ponds and rivers"],
+    ["What is there in the student's town?", "A department store, banks and restaurants", "Temples and shrines", "Ponds and rivers"],
     ["What does the student do on Sundays?", "Drinks coffee at a coffee shop and reads", "Swims in a pond", "Works at a shop"],
     ["Where is Tanuki on Sundays?", "At the shop", "At a coffee shop", "At the bank"]
   ],
@@ -101,7 +101,7 @@
     {"title": "Tanuki and the bank", "lines": [
       ["駅の前に銀行があります。", "There's a bank in front of the station."],
       ["銀行は土曜日と日曜日が休みです。", "The bank is closed on Saturdays and Sundays."],
-      ["日曜日は、たぬきさんは銀行に[行きます]。", "行きません", "行きました", "On Sundays Tanuki doesn't go to the bank.", "The bank is closed on Sundays, so Tanuki 行きません."],
+      ["日曜日は、たぬきさんは銀行に[行きます]。", "行きません", "行きました", "On Sundays Tanuki doesn't go to the bank.", "The bank is closed on Sundays, so Tanuki doesn't go there: 行きません. 行きます means goes."],
       ["日曜日は、店でお菓子を売ったり、本を読んだりします。", "On Sundays he sells sweets at his shop, reads books and so on."]
     ]}
   ]

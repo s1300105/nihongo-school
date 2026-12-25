@@ -33,7 +33,7 @@
     ["おとといは曇りでした。", "The day before yesterday was cloudy."],
     ["昨日は雨でした。", "Yesterday was rainy."],
     ["提灯さんは雨が嫌いです。", "Chochin doesn't like rain."],
-    ["雨の日は好きですか。", "Do you like rainy days?"],
+    ["雨と雪が好きですか。", "Do you like rain and snow?", ["雪と雨が好きですか。"]],
     ["今日、雨はふりませんよ。", "It won't rain today.", ["雨は今日ふりませんよ。", "今日、雨はふりません。", "雨は今日ふりません。"]],
     ["雪は好きですか。", "Do you like snow?"],
     ["私の国では雪がふりません。", "It doesn't snow in my country."],

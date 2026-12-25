@@ -380,10 +380,10 @@ function steamColumns(group: THREE.Group, vents: number[][], rand: () => number)
   geo.setAttribute("size", new THREE.BufferAttribute(size, 1));
   geo.setAttribute("alpha", new THREE.BufferAttribute(alpha, 1));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { map: { value: softDisc() }, opacity: { value: 0 }, scale: { value: 400 } },
-    vertexShader: `attribute float size; attribute float alpha; varying float vAlpha; uniform float scale;
+    uniforms: { map: { value: softDisc() }, opacity: { value: 0 }, scale: { value: 400 }, tall: { value: 1 } },
+    vertexShader: `attribute float size; attribute float alpha; varying float vAlpha; uniform float scale; uniform float tall;
       void main() { vAlpha = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = size * projectionMatrix[1][1] * scale / max(0.5, -mv.z); gl_Position = projectionMatrix * mv; }`,
+        gl_PointSize = size * tall * scale / max(0.5, -mv.z); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform sampler2D map; uniform float opacity; varying float vAlpha;
       void main() { float a = texture2D(map, gl_PointCoord).a * vAlpha * opacity; if (a < 0.004) discard;
         gl_FragColor = vec4(0.86, 0.89, 0.93, a); }`,
@@ -392,6 +392,11 @@ function steamColumns(group: THREE.Group, vents: number[][], rand: () => number)
   });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
+  pts.onBeforeRender = (_renderer, _scene, camera) => {
+    // (the water's mirror draws a part of its picture: createNature)
+    mat.uniforms.tall.value = camera.userData.tall ?? camera.projectionMatrix.elements[5];
+    mat.uniformsNeedUpdate = true;
+  };
   group.add(pts);
   return (dt: number, near: number, time: number) => {
     mat.uniforms.opacity.value = near;

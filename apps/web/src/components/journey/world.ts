@@ -376,26 +376,27 @@ export function createWorld(o: WorldOptions) {
   const box = new THREE.Box3();
   const copyAt = new THREE.Matrix4();
   /**
-   * Whether any drawn piece of this material (by name) may be in the camera's view: each copy's bounds, grown by
-   * `margin` metres. True when it cannot tell (a piece not batched). The map uses it to skip the water's mirror
-   * while no water is on the screen.
+   * The drawn pieces of this material (by name) that may be in the camera's view: each copy's bounds, grown by
+   * `margin` metres. Null when it cannot tell (a piece not batched). The map uses it to draw only the part of the
+   * water's mirror that shows, and none while no water is on the screen.
    */
   function inView(name: string, camera: THREE.Camera, margin = 0.15) {
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const seen: THREE.Box3[] = [];
     for (const m of batches.get(name)?.meshes ?? []) {
-      if (!isBatch(m)) return true;
+      if (!isBatch(m)) return null;
       m.updateWorldMatrix(true, false);
       for (let i = 0; i < m.instanceCount; i++) {
         const id = m.getGeometryIdAt(i);
-        if (id === undefined || id === null || id < 0) return true;
+        if (id === undefined || id === null || id < 0) return null;
         m.getMatrixAt(i, copyAt);
         m.getBoundingBoxAt(id, box);
         box.applyMatrix4(copyAt.premultiply(m.matrixWorld)).expandByScalar(margin);
-        if (frustum.intersectsBox(box)) return true;
+        if (frustum.intersectsBox(box)) seen.push(box.clone());
       }
     }
-    return false;
+    return seen;
   }
 
   return { want, update, stats, dispose, inView };

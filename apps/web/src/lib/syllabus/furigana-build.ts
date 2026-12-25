@@ -109,7 +109,8 @@ export function countedTexts(): string[] {
   const NUMBERS = [..."一二三四五六七八九十", ...[..."一二三四五六七八九"].map((n) => `十${n}`), "二十", ...[..."一二三四五六七八九"].map((n) => `二十${n}`), "三十", "三十一"];
   const dates = NUMBERS.slice(0, 12).flatMap((m) => NUMBERS.map((d) => `${m}月${d}日`));
   const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
-  return [...dates, ...counts].filter((t) => t !== "十分");
+  // (and a tile shown on its own in a sentence it is not from: 空いて, not そらいて)
+  return [...dates, ...counts, "空いて"].filter((t) => t !== "十分");
 }
 
 function readCounted(number: string, counter: string, before: string): string | null {
@@ -244,8 +245,8 @@ const WORDS: [RegExp, string][] = [
   [/打/y, "う"],
   [/正/y, "ただ"],
   // rain falls (ふる), a passenger gets off (おりる)
-  [/降(?=[りるらっ].*(?:出|だ))/y, "ふ"],
-  [/(?<=(?:雨|雪).*)降/y, "ふ"],
+  [/降(?=り(?:出|だ))/y, "ふ"],
+  [/(?<=(?:雨|雪).*|やっぱり|やはり)降/y, "ふ"],
   [/間/y, "あいだ"],
   [/辺/y, "へん"],
   [/表/y, "おもて"],
@@ -259,6 +260,7 @@ const WORDS: [RegExp, string][] = [
   [/押/y, "お"],
   [/吸/y, "す"],
   [/行(?=ん)/y, "い"],
+  [/(?<!を)行(?=っ)/y, "い"], // このあいだ行った歯医者 (おこなった takes を: 祭りを行った)
   [/待(?=[っんたちつてと])/y, "ま"],
   [/洗(?=[るいうっ])/y, "あら"],
   [/脱(?=[っいぐぎ])/y, "ぬ"],

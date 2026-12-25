@@ -15,6 +15,7 @@ import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { KANJI, type Kit, makeKit, PARTICLES } from "./kit";
+import { soundOf } from "./sound";
 import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
 import { aimOfPractice, practiceOf } from "./order";
@@ -407,6 +408,24 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const form = (e: Exercise | undefined) => e && `${e.kind} ${e.kind === "choice" ? e.label : ""}`;
     return form(out.at(-1)) === form(x) && form(out.at(-2)) === form(x);
   };
+  /** Whether one of the last three questions asked what this sentence means. */
+  const meaningSoon = (ja: string): boolean =>
+    out.slice(-3).some((o) => o.kind === "choice" && o.label === "What does this mean?" && o.prompt === ja);
+  const againSoon = (x: Exercise): boolean => x.kind === "choice" && x.label === "What does this mean?" && meaningSoon(x.prompt);
+  /** The question, or another way of asking (the first there is) when it would be the third of its form in a row, or the
+   * same question again so soon. */
+  const vary = (x: Exercise, ways: (() => Exercise | null)[]): Exercise => {
+    const dull = (o: Exercise) => thirdAlike(o) || againSoon(o) || onCard(o);
+    if (!dull(x)) return x;
+    // (nor anything on the sentence of a card just shown)
+    const card = out.at(-1);
+    const onIt = (o: Exercise) => card?.kind === "intro" && o.kind === "choice" && o.prompt === card.phrase.exampleJa;
+    for (const way of ways) {
+      const o = way();
+      if (o && !onIt(o) && !dull(o) && !askedGap(o) && !kit.copied(o)) return o;
+    }
+    return x;
+  };
   /** An exercise and the items its answer tests (none when it is not graded, or not one answer per item). */
   const add = (x: Exercise, codes: string[] = []): boolean => {
     // (with one option there is nothing to pick: the first word of all, before a second is known. It is asked
@@ -449,7 +468,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const freshKana = lesson === 3 ? [] : here.kana!.filter((k) => k.lesson === lesson);
     const known = knownFrom(knownKana.map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
     const hearKana = (k: (typeof letters)[number]): Exercise => {
-      const others = shuffle(letters.filter((x) => x.script === k.script && x.label !== k.label), rand).slice(0, 3);
+      const others = shuffle(letters.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label)), rand).slice(0, 3);
       const all4 = shuffle([k, ...others], rand);
       return { kind: "listen", say: k.label, options: all4.map((x) => x.label), answer: all4.indexOf(k), meaning: k.romaji };
     };
@@ -609,6 +628,11 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // replay skips the card), asked two ways, read in another sentence, and the word before it asked again. Every
   // sentence uses only what is known by then.
   const inContext: BuiltSentence[] = [];
+  const waysOf = (w: BuiltWord) => [() => hear(w), () => readingOf(w), ...(w.tier === "know" ? [] : [() => wordFor(w)])];
+  const meaningIn = (s: BuiltSentence): Exercise => {
+    const o = options(s.en, pool.map((p) => p.s.en));
+    return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
+  };
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
     if (firstTime) show(introOf(w, i), w.code, []);
@@ -620,14 +644,14 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       if (looked || i === 0 || full || (many && i % 2 === 0)) return;
       looked = true;
       for (const before of fresh.slice(0, i).reverse())
-        if (show(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), before.code)) break;
+        if (show(vary(wordOfPicture(before) ?? (before.tier === "know" ? meaningOf(before) : wordFor(before)), waysOf(before)), before.code)) break;
     };
     // (not the meaning of the card's own sentence right after the card, which gives it: the word before is asked in
     // between, and with none, the word is asked without a sentence)
     const first = pictureOf(w) ?? meaningOf(w);
     if (onCard(first)) askBefore();
-    show(onCard(first) ? kit.meaningAlone(w) : first, w.code);
-    if (!(many && w.tier === "know")) show(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)), w.code);
+    show(onCard(first) ? kit.meaningAlone(w) : vary(first, waysOf(w)), w.code);
+    if (!(many && w.tier === "know")) show(vary(i % 3 === 0 || w.tier === "know" ? hear(w) : i % 3 === 1 ? wordFor(w) : (trueFalseOf(w) ?? hear(w)), waysOf(w)), w.code);
     const readable = pool
       .map((p) => p.s)
       .filter(
@@ -639,7 +663,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       .sort((a, b) => a.tiles.length - b.tiles.length + (rand() - 0.5) * 2);
     // (not the sentence of the question just before, whose English that one shows: another one; with no
     // other, the word before it is asked in between; and when that cannot be, the sentence is left out here)
-    let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x)) ?? readable[0]);
+    let s = many && w.tier === "know" ? undefined : (readable.find((x) => !justTold(x) && !meaningSoon(x.ja)) ?? readable.find((x) => !justTold(x)) ?? readable[0]);
     const between = !!s && justTold(s);
     if (between) {
       askBefore();
@@ -647,8 +671,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     }
     if (s) {
       inContext.push(s);
-      const o = options(s.en, pool.map((p) => p.s.en));
-      if (add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s, knownNow)))
+      const line = s;
+      if (add(vary(meaningIn(line), [() => fillOf(line, "particle"), () => order(line, false)]), codesOf(s, knownNow)))
         meet(codesOf(s, knownNow));
     }
     askBefore();

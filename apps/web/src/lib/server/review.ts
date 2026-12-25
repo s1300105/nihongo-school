@@ -53,13 +53,16 @@ export async function loadMemoryState(s: Session, want?: string) {
   const memoryOf = new Map((rows ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }]));
   const ranks = byRank.size > 1 ? await askable(s, byRank) : [];
   const due = ranks.map((r) => ({ rank: r.rank, due: dueOf(r, memoryOf, now) })).filter((r) => r.due > 0);
+  // How often anything has come up so far: it grows with every lesson and review saved, so each review rolls its own dice,
+  // and one opened again before it is saved asks the same questions (lib/lesson/resume.ts).
+  const answered = (seen ?? []).reduce((n, x) => n + (x.seen as number), 0) + (rows ?? []).reduce((n, x) => n + ((x.reps as number) ?? 0), 0);
   const rank = due.find((r) => r.rank === want)?.rank ?? waiting ?? pickRank(ranks, memoryOf, now) ?? mostMet(byRank);
   if (!rank) return null;
   const met = byRank.get(rank)!;
   const places: PlaceData[] = [...(await rankContent(s, rank))];
   const memory = new Map(((rows ?? []) as (Held & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
-  return { rank, met, places, memory, seenMap, others: due.filter((r) => r.rank !== rank) };
+  return { rank, met, places, memory, seenMap, others: due.filter((r) => r.rank !== rank), answered };
 }
 
 /** The only rank met, or (when the syllabus has none of their items) the one with the most met: a review rather than none. */
@@ -95,10 +98,11 @@ function isGated(st: NonNullable<Awaited<ReturnType<typeof loadMemoryState>>>) {
 }
 
 /** A memory review for this student (of the rank `want`, when they chose one with something due), with the words to tap and, while kana are being learned, the kana gate. */
-export async function loadReview(s: Session, seed: number, want?: string) {
+export async function loadReview(s: Session, want?: string) {
   const st = await loadMemoryState(s, want);
   if (!st) return null;
   const { gated, known } = isGated(st);
+  const seed = st.answered;
   const [first, below] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank)]);
   const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap, undefined, notTaughtYet(st.places, (w) => st.met.has(w.code)));

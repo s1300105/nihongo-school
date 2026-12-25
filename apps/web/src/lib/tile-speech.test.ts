@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { speechLines, tileSpeech } from "@/lib/speech";
+import { readingAt } from "@/lib/furigana";
+import { tileSpots } from "@/lib/lesson/kit";
+import { READ_BY_SENTENCE, speechLines, tileSpeech } from "@/lib/speech";
+import { buildPlace } from "@/lib/syllabus/content";
+import { offlineTagger, placeFiles } from "@/lib/syllabus/offline";
 
 // A tile written alike in two sentences is said as its sentence reads it (review, 2026-12-22).
 describe("a sentence's tile, said aloud", () => {
@@ -14,6 +18,49 @@ describe("a sentence's tile, said aloud", () => {
     expect(tileSpeech("一日", "六月一日から五日まで雨でした。").say).toBe("ついたち");
     expect(tileSpeech("一日", "昨日は一日、雨でした。").say).toBe("いちにち");
     expect(tileSpeech("一日", "一日に三回、ご飯を食べます。").say).toBe("いちにち");
+  });
+
+  // (docs/依頼/app/2026-12-25_reviewからapp_十分の札で時間と足りる意味の録音を分ける.md)
+  it("reads 十分, 何, 方, 一月 and 降ります by the sentence", () => {
+    expect(tileSpeech("十分", "喫茶店に十分ぐらいいました。").say).toBe("じゅっぷん");
+    expect(tileSpeech("十分", "町まで三十分かかります。").say).toBe("じゅっぷん");
+    expect(tileSpeech("十分", "時間は十分あります。").say).toBe("じゅうぶん");
+    expect(tileSpeech("十分です", "七時十分です。").say).toBe("じゅっぷんです");
+    expect(tileSpeech("十分です", "いいえ、十時二十分です。").say).toBe("じゅっぷんです");
+    expect(tileSpeech("十分です", "水は十分ですか。").say).toBe("じゅうぶんです");
+    expect(tileSpeech("何", "これは何の音ですか。").say).toBe("なん");
+    expect(tileSpeech("何", "何が好きですか。").say).toBe("なに");
+    expect(tileSpeech("方", "あの方はどなたですか。").say).toBe("かた");
+    expect(tileSpeech("方", "反対の方へ歩きました。").say).toBe("ほう");
+    expect(tileSpeech("降ります", "どこで降りますか。").say).toBe("おります");
+    expect(tileSpeech("降ります", "六月は、よく雨が降りますね。").say).toBe("ふります");
+    expect(tileSpeech("降りました", "雨が降ると思いましたが、やっぱり降りました。").say).toBe("ふりました");
+  });
+
+  it("covers every tile of the content that is read in two ways", async () => {
+    const readings = new Map<string, Set<string>>();
+    for (const rank of ["n5", "n4"]) {
+      const { tag, places } = await offlineTagger(rank);
+      for (const [t, n, f] of placeFiles(rank)) {
+        const { built } = await buildPlace(places.find((x) => x.town === t && x.number === n)!, f, tag);
+        for (const s of built.sentences)
+          for (const { tile, at } of tileSpots(s) ?? []) readings.set(tile, (readings.get(tile) ?? new Set()).add(readingAt(s.ja, at, at + tile.length)));
+      }
+    }
+    // (the rest of a number, 三｜百円です, is said as it stands alone)
+    const two = [...readings].filter(([tile, r]) => r.size > 1 && !/^[百千]/.test(tile) && !READ_BY_SENTENCE.has(tile));
+    expect(two.map(([tile, r]) => `${tile} ${[...r].join("・")}`)).toEqual([]);
+  }, 120_000);
+
+  it("has a recording for a spare tile, read alone", () => {
+    const place = { words: [], grammar: [], dialogue: [], sentences: [{ ja: "七時十分です。", tiles: ["七時", "十分です"] }] };
+    const names = speechLines([place], []).map((l) => l.text);
+    expect(names).toContain(tileSpeech("十分です", "七時十分です。").text);
+    expect(names).toContain(tileSpeech("十分です", "水がありません。").text);
+    // (each of them is a reading of the word, not of its kanji: 空いて is never そらいて)
+    expect([...READ_BY_SENTENCE].map((t) => `${t} ${tileSpeech(t, "").say}`)).toEqual([
+      "空いて すいて", "開きます あきます", "開きました あきました", "一日 いちにち", "一月 ひとつき", "十分 じゅうぶん", "十分です じゅうぶんです", "何 なに", "方 ほう", "降ります おります", "降りました ふりました",
+    ]);
   });
 
   it("gives each reading its own recording, and leaves other tiles as they are", () => {

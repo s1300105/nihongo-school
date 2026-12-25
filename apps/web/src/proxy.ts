@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 import { isNativeUserAgent } from "@/lib/native-ua";
+import { comeBackTo } from "@/lib/safe-next";
 
 const PUBLIC = ["/", "/login", "/auth", "/api/auth", "/api/webhooks", "/legal", "/manifest.webmanifest"];
 // Development only: no sign-in form; /dev offers the accounts instead (see lib/server/dev-switch.ts).
@@ -38,7 +39,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = devSwitch ? "/dev" : "/login";
     url.search = "";
-    url.searchParams.set("next", path);
+    url.searchParams.set("next", comeBackTo(path, request.nextUrl.searchParams));
     return NextResponse.redirect(url);
   }
   return response;

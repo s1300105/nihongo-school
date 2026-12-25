@@ -31,6 +31,7 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
       title={title}
       glossary={loaded.glossary}
       gate={loaded.gate}
+      play={`${s.userId}:place:${id}:${lesson}`}
     />
   );
 }

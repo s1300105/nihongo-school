@@ -1,9 +1,9 @@
 "use client";
 
 import { Pencil } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MascotSays, prefetchMascot } from "@/components/mascot";
+import { Mascot, MascotSays, prefetchMascot } from "@/components/mascot";
 import type { Exercise } from "@/lib/lesson/build";
 import { CAUGHT, FINALE, FIXED, LAST, lineOf, posesOf, START, WAITING, type Pose, type Progress } from "@/lib/lesson/kappa-mood";
 import { useRuby, useRubyPieces } from "./script";
@@ -118,6 +118,35 @@ export function HomeworkIntro({ onDone }: { onDone: () => void }) {
       <p className="mt-3 text-sm font-semibold text-stone-400">Tap to skip</p>
     </div>,
     document.body,
+  );
+}
+
+/**
+ * Kappa over his page, with what he says. When the answer is checked with him scrolled out of sight (down at the
+ * sentences to pick from), he takes it in the bar at the bottom instead, beside the result: his move plays only once.
+ * The bar has a place for him (`data-kappa`; another one over the button on a phone held sideways, where the bar is
+ * low) and one for his words (`data-kappa-words`).
+ */
+export function KappaSays({ kappa, checked }: { kappa: Pose & { say: string; sub?: string }; checked: boolean }) {
+  const home = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState<{ place: Element; words: Element } | null>(null);
+  useLayoutEffect(() => {
+    if (!checked) return setBar(null);
+    const box = home.current?.getBoundingClientRect();
+    const place = [...document.querySelectorAll("[data-kappa]")].find((e) => e.getClientRects().length);
+    const words = document.querySelector("[data-kappa-words]");
+    if (box && box.top < -box.height / 4 && place && words) setBar({ place, words });
+  }, [checked]);
+  const { action, once, then, say, sub } = kappa;
+  return (
+    <div ref={home}>
+      <MascotSays action={bar ? "idle" : action} once={bar ? false : once} then={then} size={KAPPA_SIZE} className={bar ? "invisible" : ""}>
+        <span key={say} className="animate-rise block text-lg font-black text-stone-800">{say}</span>
+        {sub ? <span className="block text-sm font-semibold text-stone-500">{sub}</span> : null}
+      </MascotSays>
+      {bar ? createPortal(<Mascot action={action} once={once} then={then} size={KAPPA_SIZE} className="[zoom:0.85] flat:[zoom:0.6]" />, bar.place) : null}
+      {bar ? createPortal(<span className="block text-sm font-bold text-stone-600">Kappa: “{say}”</span>, bar.words) : null}
+    </div>
   );
 }
 
@@ -315,10 +344,7 @@ export function FixView({ x, checked, onAnswer, progress = START }: { x: Fix; ch
   let count = 0; // letters drawn so far, across the pieces
   return (
     <div className="space-y-5 flat:space-y-3">
-      <MascotSays action={kappa.action} once={kappa.once} then={kappa.then} size={KAPPA_SIZE}>
-        <span key={kappa.say} className="animate-rise block text-lg font-black text-stone-800">{kappa.say}</span>
-        {kappa.sub ? <span className="block text-sm font-semibold text-stone-500">{kappa.sub}</span> : null}
-      </MascotSays>
+      <KappaSays kappa={kappa} checked={checked} />
 
       {/* Kappa's notebook page: small and tilted by Kappa while written, then handed over to the student. */}
       <div

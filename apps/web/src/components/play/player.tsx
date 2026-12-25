@@ -135,6 +135,7 @@ function Play({
   const [noSound, setNoSound] = useState(false);
   const index = queue[pos];
   const x = quiet(exercises[index], noSound);
+  const homework = x?.kind === "fix" || x?.kind === "mark";
   const graded = x ? isGraded(x) : false;
   // While this one is answered, the next one's recording is fetched.
   const after = pos + 1 < queue.length ? quiet(exercises[queue[pos + 1]], noSound) : undefined;
@@ -451,11 +452,12 @@ function Play({
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4 flat:py-1.5!">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
-            {/* (on Kappa's homework he is on the page itself, handing it in) */}
-            {x.kind === "fix" || x.kind === "mark" ? null : <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
+            {/* (on Kappa's homework he is on the page itself, handing it in, and comes here when that is out of sight: KappaSays) */}
+            {homework ? <div data-kappa className="-mb-1 shrink-0 empty:-mr-2 flat:hidden" /> : <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
             {result ? (
               <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
                 <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>
+                {homework ? <div data-kappa-words /> : null}
                 {!result.right && result.correct ? (
                   <p className="font-bold">
                     <span className="opacity-70">Answer: </span>
@@ -481,19 +483,22 @@ function Play({
               </button>
             </div>
           ) : !graded || checked ? (
-            <button key="next" type="button" onClick={() => next()} className={`${result && !result.right ? btn.ai : btn.cover} sm:w-48`} autoFocus>
-              {result ? (
-                result.right ? (
-                  <>
-                    <Check className="size-5" strokeWidth={3} aria-hidden /> Continue
-                  </>
+            <div className="flex flex-col items-center">
+              {homework ? <div data-kappa className="hidden flat:block" /> : null}
+              <button key="next" type="button" onClick={() => next()} className={`${result && !result.right ? btn.ai : btn.cover} w-full sm:w-48`} autoFocus>
+                {result ? (
+                  result.right ? (
+                    <>
+                      <Check className="size-5" strokeWidth={3} aria-hidden /> Continue
+                    </>
+                  ) : (
+                    "Got it"
+                  )
                 ) : (
-                  "Got it"
-                )
-              ) : (
-                "Continue"
-              )}
-            </button>
+                  "Continue"
+                )}
+              </button>
+            </div>
           ) : x.kind === "match" || x.kind === "memory" || x.kind === "say" || x.kind === "recall" ? (
             <span />
           ) : (

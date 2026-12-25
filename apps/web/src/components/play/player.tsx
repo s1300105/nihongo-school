@@ -14,6 +14,7 @@ import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import type { LessonGrammar } from "@/lib/lesson/grammar";
 import { enterPresses } from "@/lib/lesson/keys";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
@@ -39,6 +40,7 @@ import {
   TypeView,
 } from "./views";
 import { FixView, HomeworkIntro } from "./homework";
+import { GrammarButton, GrammarSheet } from "./grammar-sheet";
 import { MarkView } from "./notebook";
 import { moodOf, type Progress } from "@/lib/lesson/kappa-mood";
 import { RecallView } from "./recall";
@@ -63,8 +65,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, grammar } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, grammar }} />;
 }
 
 type PlayerProps = {
@@ -81,6 +83,7 @@ type PlayerProps = {
   scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
   once?: boolean; // a test (the tengu's gate): what is answered wrong is not asked again
   character?: "kappa" | YokaiId; // who reacts (the kappa; the tengu at his gate)
+  grammar?: LessonGrammar; // the points in each exercise's sentence, a button away once it is answered
 };
 
 /** A page of Kappa's notebook, and whether he made a mistake on it. */
@@ -100,6 +103,7 @@ function Play({
   scene,
   once,
   character,
+  grammar,
 }: PlayerProps & { title: string; glossary: GlossEntry[]; gate: ScriptGateData | null }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -114,6 +118,9 @@ function Play({
   const [saving, setSaving] = useState(false);
   const [sound, setSoundState] = useState(true);
   const [quit, setQuit] = useState(false);
+  const [reading, setReading] = useState(false); // the grammar of this question, opened
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set()); // the points the student has looked at
+  const doneReading = useCallback(() => setReading(false), []);
   const quitBox = useModal<HTMLDivElement>(quit, () => setQuit(false));
   const [mended, setMended] = useState<ReadonlySet<number>>(new Set()); // where in the queue a mistake of Kappa's was put right
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
@@ -137,6 +144,7 @@ function Play({
   const x = quiet(exercises[index], noSound);
   const homework = x?.kind === "fix" || x?.kind === "mark";
   const graded = x ? isGraded(x) : false;
+  const points = grammar?.of[index]?.map((i) => grammar.notes[i]) ?? [];
   // While this one is answered, the next one's recording is fetched.
   const after = pos + 1 < queue.length ? quiet(exercises[queue[pos + 1]], noSound) : undefined;
   const upNext = after ? saysFirst(after) : null;
@@ -296,7 +304,7 @@ function Play({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // (Enter also ends a word being typed in kana: that is not an answer yet)
-      if (e.key !== "Enter" || e.isComposing || reward || saving || quit) return;
+      if (e.key !== "Enter" || e.isComposing || reward || saving || quit || reading) return;
       if (enterPresses(document.activeElement, tabbing.current, answer.current.ready)) return;
       e.preventDefault();
       if (resting) setRested(true);
@@ -305,7 +313,7 @@ function Play({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [graded, checked, check, next, reward, saving, resting, quit]);
+  }, [graded, checked, check, next, reward, saving, resting, quit, reading]);
 
   if (reward) {
     const total = [...first.values()].length;
@@ -468,6 +476,15 @@ function Play({
                 ) : null}
                 {x.kind === "choice" && x.note ? <Note key={`${pos}-choice`} text={x.note} /> : null}
                 {!result.right && notes?.[index] ? <Note key={pos} text={notes[index]!} /> : null}
+                {points.length ? (
+                  <GrammarButton
+                    marked={points.some((p) => p.isNew && !opened.has(p.code))}
+                    onOpen={() => {
+                      setOpened((o) => new Set([...o, ...points.map((p) => p.code)]));
+                      setReading(true);
+                    }}
+                  />
+                ) : null}
               </div>
             ) : null}
           </div>
@@ -509,6 +526,7 @@ function Play({
         </div>
       </footer>
 
+      {reading && points.length ? <GrammarSheet notes={points} onClose={doneReading} /> : null}
       {quit ? (
         <div ref={quitBox} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 outline-none sm:items-center" role="dialog" aria-modal aria-label="Leave the lesson? You'll lose this lesson's progress.">
           <div className="w-full max-w-sm animate-rise rounded-3xl bg-white p-6 text-center ring-[1.5px] ring-stone-200">

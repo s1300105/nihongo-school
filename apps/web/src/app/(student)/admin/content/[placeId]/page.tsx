@@ -156,6 +156,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             key={`${as} ${seed} ${terms.join(" ")}`}
             placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary}
             glossaries={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.glossary]))}
+            grammar={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.points]))}
             gates={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.gate]))}
             reviews={d.reviews}
             search={terms.length ? { q: looked, hits } : null} />

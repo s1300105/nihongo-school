@@ -157,3 +157,9 @@ export function wordAt(text: string, word: string): number {
   for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) if (standsAlone(text, i, i + word.length)) return i;
   return text.indexOf(word);
 }
+
+/** How the stretch of a text from `from` to `to` is read there, in kana (what is written in kana stays as it is). */
+export const readingAt = (text: string, from: number, to: number): string =>
+  rubySlice(text, from, to)
+    .map((p) => p.ruby ?? p.text)
+    .join("");

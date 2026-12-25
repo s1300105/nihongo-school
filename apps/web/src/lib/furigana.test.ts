@@ -24,6 +24,9 @@ describe("furigana", () => {
     expect(read("三匹")).toBe("三匹(さんびき)");
     // The years end at 年 before 生きる; 年生 is a school year.
     expect(read("この木は百年生きています。")).toBe("この木(き)は百年(ひゃくねん)生(い)きています。");
+    expect(read("ここで降りてください。")).toBe("ここで降(お)りてください。");
+    expect(read("このあいだ行った歯医者は、親切でした。")).toBe("このあいだ行(い)った歯医者(はいしゃ)は、親切(しんせつ)でした。");
+    expect(read("お祭りを行います。")).toBe("お祭(まつ)りを行(おこな)います。");
     expect(read("一年生です。")).toBe("一年生(いちねんせい)です。");
     expect(read("あの人は日本人です。")).toBe("あの人(ひと)は日本人(にほんじん)です。");
   });

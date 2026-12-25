@@ -5,6 +5,7 @@
  */
 
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
+import { readingAt } from "@/lib/furigana";
 import type { CharacterId } from "@/lib/mascot";
 
 /** The voices: who reads what. */
@@ -194,8 +195,8 @@ export function speechLines(
     for (const s of p.sentences) {
       add(s.ja);
       for (const t of s.tiles) {
-        const { text, say } = tileSpeech(t, s.ja);
-        add(text, "nanami", say);
+        // (and as it is read when it is a spare tile in another sentence)
+        for (const { text, say } of [tileSpeech(t, s.ja), tileSpeech(t, "")]) add(text, "nanami", say);
       }
     }
     for (const k of p.kana ?? []) {
@@ -225,24 +226,21 @@ export function speechLines(
 export const wordSpeechText = (label: string, reading?: string) => (reading && reading !== label ? `${label}・${reading}` : label);
 
 /**
- * Sentence tiles written alike but read by their sentence (review, 2026-12-22): 空いて is すいて for a stomach or a
- * train and あいて for a seat or a room; 開きます is ひらきます for a festival or a party and あきます for a shop or a
- * door; 一日 after a month is ついたち. Such a tile is said by its own recording, named like a word card's
- * (wordSpeechText), so the two readings never share one. Other tiles are said by their writing.
+ * Sentence tiles written alike but read by their sentence (review, 2026-12-22 and 2026-12-25): 空いて is すいて for a
+ * train and あいて for a seat, 十分 is じゅっぷん after a time and じゅうぶん for enough, 何 is なん and なに. Such a tile
+ * is said by its own recording, named like a word card's (wordSpeechText), so the two readings never share one; how it
+ * is read is what its furigana shows (lib/furigana.ts). Other tiles are said by their writing. (tile-speech.test.ts
+ * finds a tile of the content that should be here.)
  */
-const TILE_READINGS: Record<string, (sentence: string, at: number) => string> = {
-  空いて: (s) => (/おなか|お腹|電車|バス/.test(s) ? "すいて" : "あいて"),
-  開きます: (s) => (/祭り|の会|会を|パーティー/.test(s) ? "ひらきます" : "あきます"),
-  開きました: (s) => (/祭り|の会|会を|パーティー/.test(s) ? "ひらきました" : "あきました"),
-  一日: (s, at) => (at > 0 && s[at - 1] === "月" ? "ついたち" : "いちにち"),
-};
+export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開きます", "開きました", "一日", "一月", "十分", "十分です", "何", "方", "降ります", "降りました"]);
 
 /** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
 export function tileSpeech(tile: string, sentence: string): { text: string; say?: string } {
-  const read = TILE_READINGS[tile.trim()];
-  if (!read) return { text: tile };
-  const say = read(sentence, sentence.indexOf(tile.trim()));
-  return { text: wordSpeechText(tile.trim(), say), say };
+  const label = tile.trim();
+  if (!READ_BY_SENTENCE.has(label)) return { text: tile };
+  const at = sentence.indexOf(label);
+  const say = readingAt(at < 0 ? label : sentence, Math.max(0, at), Math.max(0, at) + label.length);
+  return { text: wordSpeechText(label, say), say };
 }
 
 /** One recording per word (writing + reading), for word cards and the dictionary. */

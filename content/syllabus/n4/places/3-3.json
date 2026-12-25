@@ -21,20 +21,20 @@
     ["みんなで古い物を片付けましょう。", "Let's all tidy up the old things.", ["古い物をみんなで片付けましょう。"]],
     ["机の上を片付けます。", "I'll clear the top of the desk."],
     ["かっぱさんが時計を壊しました。", "Kappa broke the clock."],
-    ["子どもがいすを壊しました。", "The child broke the chair."],
+    ["これは子どもが壊したいすです。", "This is the chair the child broke."],
     ["ドアを壊しましたか。", "Did you break the door?"],
     ["私は電話を壊しました。", "I broke the phone.", ["電話を壊しました。"]],
     ["古い時計が壊れました。", "The old clock broke."],
     ["このいすは壊れました。", "This chair broke."],
-    ["カメラが壊れました。", "The camera broke."],
+    ["このカメラは壊れています。", "This camera is broken."],
     ["壊れた時計はどこですか。", "Where is the broken clock?"],
     ["お皿が割れました。", "The plate broke."],
     ["台所でお皿が二枚割れました。", "Two plates broke in the kitchen.", ["お皿が二枚台所で割れました。", "お皿が台所で二枚割れました。"]],
     ["割れたお皿を片付けました。", "I cleared away the broken plate."],
     ["このコップは割れません。", "This glass won't break."],
     ["強い風で木が倒れました。", "The tree fell over in the strong wind.", ["木が強い風で倒れました。"]],
-    ["自転車が倒れました。", "The bicycle fell over."],
-    ["大きい箱が倒れました。", "A big box fell over."],
+    ["自転車が倒れていますよ。", "A bicycle has fallen over.", ["自転車が倒れています。"]],
+    ["倒れた箱を片付けます。", "I'll put away the box that fell over."],
     ["かっぱさんが倒れました。", "Kappa fell over."],
     ["手が汚れました。", "My hands got dirty."],
     ["服が汚れました。", "My clothes got dirty."],
@@ -51,7 +51,10 @@
     ["公園でごみを拾いました。", "I picked up trash in the park.", ["ごみを公園で拾いました。"]],
     ["紙を片付けた訳を話しました。", "I explained why I tidied away the papers."],
     ["ぬれたごみを捨てました。", "I threw away the wet trash."],
-    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."]
+    ["かっぱさんの汚れた手を洗ってあげました。", "I washed Kappa's dirty hands for him."],
+    ["夕方までに片付けましょう。", "Let's tidy up by evening."],
+    ["そのごみは捨てたほうがいいです。", "You'd better throw away that garbage."],
+    ["誰が壊したか、わかりません。", "I don't know who broke it."]
   ],
   "dialogue": [
     ["zashiki", "ここは古い物が多いですから、片付けましょう。", "There are lots of old things here, so let's tidy up."],
@@ -64,7 +67,7 @@
     ["zashiki", "手が汚れましたね。洗いましょう。", "Your hands got dirty. Let's wash them."]
   ],
   "questions": [
-    ["What does Warashi want to do here?", "Tidy up the old things", "Sleep", "Cook dinner"],
+    ["What does Warashi want to do here?", "Tidy up the old things", "Look for an old photo", "Fix the broken clock"],
     ["What happens to the box?", "It falls over", "It breaks the plate", "It gets thrown away"],
     ["Who is near the box when it falls?", "Kappa", "Warashi", "Kitsune"]
   ],

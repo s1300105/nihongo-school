@@ -18,13 +18,13 @@
   "sentences": [
     ["みかんの売り場はどこですか。", "Where's the mandarin orange section?"],
     ["お土産の売り場は二階です。", "The souvenir section is on the second floor."],
-    ["売り場の人に聞きましょう。", "Let's ask the person at the counter."],
+    ["果物の売り場はどこですか。", "Where is the fruit section?", ["果物の売り場はどちらですか。"]],
     ["ねだんは三百円です。", "The price is 300 yen."],
-    ["このみかんのねだんは安いです。", "The price of these mandarin oranges is low."],
-    ["このぶどうのねだんは高いです。", "The price of these grapes is high."],
+    ["みかんのねだんはいくらですか。", "What's the price of the mandarin oranges?"],
+    ["ぶどうのねだんは町の倍でした。", "The price of the grapes was double the price in town."],
     ["お金を払いました。", "I paid the money."],
     ["ここで払ってもいいですか。", "May I pay here?"],
-    ["かっぱさんがお金を払いました。", "Kappa paid the money."],
+    ["かっぱさんがお金を払ってくれました。", "Kappa paid the money for me.", ["お金をかっぱさんが払ってくれました。"]],
     ["おつりは二百円です。", "Your change is 200 yen."],
     ["おつりをください。", "My change, please."],
     ["おつりを忘れました。", "I forgot my change."],
@@ -69,7 +69,7 @@
   ],
   "questions": [
     ["How much is one mandarin orange?", "100 yen", "200 yen", "500 yen"],
-    ["What can you do with the mandarin oranges?", "Send them to town", "Eat them free", "Sell them"],
+    ["What can you do with the mandarin oranges?", "Send them to town", "Pick them yourself", "Swap them for grapes"],
     ["How much change do you get?", "500 yen", "100 yen", "None"]
   ],
   "homework": [
@@ -85,9 +85,9 @@
     ["Where's the mandarin orange section?", "みかんの[レジ]はどこですか。", "売り場", "売り場な", "The teacher wrote “section”, so it is 売り場; レジ is the checkout, where you pay."]
   ],
   "essay": [
-    {"title": "The island shop", "lines": [
+    {"title": "Half the price on the island", "lines": [
       ["島の店でみかんを買いました。", "We bought mandarin oranges at the island shop."],
-      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The price of the mandarin oranges was half the price in town.", "The clerk said half the town price, so it is 半分; 倍 is double."],
+      ["みかんのねだんは町の[倍]でした。", "半分", "半分な", "The price of the mandarin oranges was half the price in town.", "The title says the price was half, so it is 半分; 倍 is double."],
       ["町に送ることができます。", "You can send them to town."]
     ]},
     {"title": "Paying", "lines": [

@@ -22,7 +22,7 @@
     ["体を洗ってから、お風呂に入ります。", "I wash my body, then get into the bath."],
     ["かっぱさんの体は緑です。", "Kappa's body is green."],
     ["友達は体が大きいです。", "My friend is big."],
-    ["お風呂の中で体を洗ってはいけません。", "You must not wash your body in the bath.", ["体をお風呂の中で洗ってはいけません。"]],
+    ["お風呂の前に、体を洗ってください。", "Please wash your body before the bath.", ["体を、お風呂の前に洗ってください。"]],
     ["頭と体を洗います。", "I wash my hair and my body.", ["体と頭を洗います。"]],
     ["頭を洗ってもいいですか。", "May I wash my hair?"],
     ["頭が痛いんです。", "My head hurts, you see."],

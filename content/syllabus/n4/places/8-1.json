@@ -29,7 +29,7 @@
     ["寝坊して、バスに遅れました。", "I overslept and was late for the bus."],
     ["かっぱさんは、よく寝坊します。", "Kappa often oversleeps."],
     ["おなかがちょっとおかしいです。", "My stomach feels a bit strange."],
-    ["その話はおかしいですね。", "That story is funny.", ["その話はおかしいです。"]],
+    ["おかしい話を聞いて、笑いました。", "I heard a funny story and laughed."],
     ["電話の音が、ちょっとおかしいです。", "The phone sounds a bit strange."],
     ["少し休んだらどうですか。", "Why don't you rest a little?"],
     ["早く寝たらどうですか。", "Why don't you go to bed early?"],
@@ -62,7 +62,11 @@
     ["獏さんに、もっと眠るように言いました。", "I told Baku to sleep more.", ["もっと眠るように獏さんに言いました。"]],
     ["疲れているのに、眠れません。", "Even though I'm tired, I can't sleep."],
     ["昨日は十時間も眠りました。", "Yesterday I slept a whole 10 hours."],
-    ["電気をつけたまま、眠りました。", "I slept with the light on."]
+    ["電気をつけたまま、眠りました。", "I slept with the light on."],
+    ["今日は十時間も眠りました。", "I slept a whole 10 hours today."],
+    ["獏さんは寝坊したらしいです。", "It seems Baku overslept."],
+    ["早く眠るように言いました。", "I told them to go to sleep early."],
+    ["窓を開けたまま、眠ってしまいました。", "I fell asleep with the window open."]
   ],
   "dialogue": [
     ["baku", "こんばんは……。私は獏です。夢を食べすぎて、眠れないんです。", "Good evening… I'm Baku. I ate too many dreams, and I can't sleep."],
@@ -75,7 +79,7 @@
   "questions": [
     ["Why can't Baku sleep?", "Baku ate too many dreams", "The teahouse is noisy", "Baku drank too much tea"],
     ["What happened to Baku this morning?", "Baku overslept", "Baku got lost", "Baku lost a wallet"],
-    ["What does Kappa suggest?", "Telling Baku about the trip", "Going to the hospital", "Eating more dreams"]
+    ["What does Kappa suggest?", "Telling Baku about the trip", "Going for a walk together", "Drinking some more tea"]
   ],
   "homework": [
     ["少し[休むら]どうですか。", "休んだら", "休んで", "Why don't you rest a little?", "Use the た-form + ら: 休んだらどうですか."],

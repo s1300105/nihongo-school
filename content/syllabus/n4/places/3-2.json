@@ -30,8 +30,8 @@
     ["引っ越した理由を考えました。", "I thought about the reason I moved."],
     ["どこに住むか考えます。", "I'll think about where to live."],
     ["もう一度考えます。", "I'll think about it once more."],
-    ["この家は古いと思います。", "I think this house is old."],
-    ["明日は晴れると思います。", "I think it'll be sunny tomorrow."],
+    ["この家をどう思いますか。", "What do you think of this house?"],
+    ["明日は晴れると思いますか。", "Do you think it will be sunny tomorrow?"],
     ["あの人は先生だと思います。", "I think that person over there is a teacher."],
     ["この町は、交通が便利だと思います。", "I think this town has convenient transportation."],
     ["一人は寂しいです。", "Being alone is lonely."],
@@ -60,7 +60,9 @@
     ["下宿の部屋は小さいです。", "The room I rent is small."],
     ["家族を思い出して、寂しいです。", "Thinking of my family makes me lonely."],
     ["近所の坂は滑ります。", "The slope in the neighborhood is slippery."],
-    ["来年、田舎に引っ越すつもりです。", "I plan to move to the country next year.", ["田舎に来年引っ越すつもりです。"]]
+    ["来年、田舎に引っ越すつもりです。", "I plan to move to the country next year.", ["田舎に来年引っ越すつもりです。"]],
+    ["来週までに引っ越します。", "I'll move by next week."],
+    ["引っ越すかどうか、わかりません。", "I don't know whether they'll move."]
   ],
   "dialogue": [
     ["zashiki", "こんにちは。私はこの家のワラシです。", "Hello. I'm Warashi. I live in this house."],
@@ -73,7 +75,7 @@
   ],
   "questions": [
     ["Where did the family go?", "They moved to town", "They moved to the country", "They went to the sea"],
-    ["What is Warashi thinking of doing?", "Moving to a house in the neighborhood", "Moving to the sea", "Going to school"],
+    ["What is Warashi thinking of doing?", "Moving to a house in the neighborhood", "Moving to town with the family", "Asking the family to come back"],
     ["Has Warashi decided?", "Not yet", "Yes, to stay", "Yes, to leave"]
   ],
   "homework": [

@@ -46,7 +46,10 @@
     ["誰かに会いましたか。", "Did you meet anyone?"],
     ["誰かが電話をかけました。", "Someone made a phone call."],
     ["誰かが私のカメラを使いました。", "Someone used my camera."],
-    ["朝、誰かが店の前に箱を置きました。", "In the morning someone put a box in front of the shop.", ["朝、誰かが箱を店の前に置きました。", "朝、店の前に誰かが箱を置きました。", "誰かが朝店の前に箱を置きました。", "誰かが朝、箱を店の前に置きました。", "誰かが店の前に朝、箱を置きました。", "誰かが店の前に箱を朝置きました。", "誰かが箱を朝店の前に置きました。", "誰かが箱を店の前に朝置きました。", "店の前に朝誰かが箱を置きました。", "店の前に誰かが朝、箱を置きました。", "店の前に誰かが箱を朝置きました。"]]
+    ["朝、誰かが店の前に箱を置きました。", "In the morning someone put a box in front of the shop.", ["朝、誰かが箱を店の前に置きました。", "朝、店の前に誰かが箱を置きました。", "誰かが朝店の前に箱を置きました。", "誰かが朝、箱を店の前に置きました。", "誰かが店の前に朝、箱を置きました。", "誰かが店の前に箱を朝置きました。", "誰かが箱を朝店の前に置きました。", "誰かが箱を店の前に朝置きました。", "店の前に朝誰かが箱を置きました。", "店の前に誰かが朝、箱を置きました。", "店の前に誰かが箱を朝置きました。"]],
+    ["どうして学校に勤めたいですか。", "Why do you want to work for a school?", ["学校にどうして勤めたいですか。"]],
+    ["夕飯はいかがですか。", "Would you like some dinner?"],
+    ["いつ映画館に行きますか。", "When are you going to the movie theater?", ["映画館にいつ行きますか。"]]
   ],
   "dialogue": [
     ["kitsune", "これは新しいお茶です。", "This is the new green tea."],
@@ -58,8 +61,8 @@
   ],
   "questions": [
     ["When was the tea made?", "Last week", "Yesterday", "This morning"],
-    ["What do you say about the tea?", "It's sweet and delicious", "It's spicy", "It's expensive"],
-    ["Why does Kitsune come to the village every year?", "To make tea and drink the new tea", "To teach Japanese", "To see the sea"]
+    ["What do you say about the tea?", "It's sweet and delicious", "It's hot and a little bitter", "It's old but still good"],
+    ["Why does Kitsune come to the village every year?", "To make tea and drink the new tea", "To teach Japanese to the villagers", "To see Kappa and drink coffee"]
   ],
   "homework": [
     ["[いつ]日本に来ましたか。", "どうして", "どこ", "Why did you come to Japan?", "pair: どうして / いつ"],

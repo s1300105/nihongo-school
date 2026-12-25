@@ -65,7 +65,7 @@
   ],
   "questions": [
     ["What date are the tickets for?", "June 10th", "June 9th", "July 10th"],
-    ["How many tickets do you buy?", "Five: three adults and two children", "Three: all adults", "Two: both children"],
+    ["How many tickets do you buy?", "Five: three adults and two children", "Five: two adults and three children", "Four: three adults and one child"],
     ["How much is it in all?", "1,100 yen", "1,500 yen", "300 yen"]
   ],
   "homework": [

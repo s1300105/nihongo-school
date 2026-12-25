@@ -44,12 +44,13 @@
     ["鬼さんにおもちゃの太鼓をもらいました。", "I got a toy drum from Oni.", ["おもちゃの太鼓を鬼さんにもらいました。"]],
     ["子どもに静かにしなさいと言いました。", "I told the child to be quiet."],
     ["友達のおもちゃで遊ぶのは、遠慮しました。", "I held back from playing with my friend's toy."],
-    ["競争で河童に負けました。", "I lost to Kappa in the competition.", ["河童に競争で負けました。"]],
+    ["競争でかっぱさんに負けました。", "I lost to Kappa in the competition.", ["かっぱさんに競争で負けました。"]],
     ["子どもたちは騒ぎながら競争しました。", "The kids made noise while competing."],
-    ["変な魚を触りました。", "I touched a strange fish."]
+    ["変な魚を触りました。", "I touched a strange fish."],
+    ["手で捕まえることができました。", "I was able to catch it with my hands."]
   ],
   "dialogue": [
-    ["shop", "さあ、競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "Okay, it's a competition. The one who catches the most gets a toy."],
+    ["shop", "さあ、小さい魚を捕まえる競争ですよ。一番たくさん捕まえた人に、おもちゃをあげますよ。", "OK, it's a competition to catch little fish. The one who catches the most gets a toy."],
     ["kappa", "手で捕まえるよ！", "I'll catch them with my hands!"],
     ["shop", "手で触ってはだめですよ。この道具を使ってください。", "You mustn't touch them with your hands. Please use this tool."],
     ["shop", "子どもたちも、道具を使いなさいね。", "You kids too, use the tool."],
@@ -59,7 +60,7 @@
   ],
   "questions": [
     ["What does the winner get?", "A toy", "A fish", "Money"],
-    ["What does the shop owner tell Kappa?", "Use the tool, not hands", "Go home", "Be quiet"],
+    ["What does the shop owner tell Kappa?", "Use the tool, not hands", "Catch them slowly", "Let the kids go first"],
     ["Who caught the most fish?", "Kappa", "Tanuki", "The shop owner"]
   ],
   "homework": [
@@ -92,10 +93,10 @@
     "lines": [
       ["tanuki", "こんばんは！何を捕まえた？", "Good evening! What did you catch?"],
       ["you", "小さい魚をたくさん捕まえました。", "Say you caught a lot of little fish.", ["小さい魚をたくさん捕まえましたよ。"], ["小さい魚をたくさん触りました。", "大きい魚を少し捕まえました。"]],
-      ["tanuki", "すごい！私は捕まえられなかったよ。", "Amazing! I couldn't catch any."],
+      ["tanuki", "すごい！私は何も捕まえられなかったよ。", "Amazing! I couldn't catch anything."],
       ["you", "ゆっくり捕まえると、簡単ですよ。", "Say if you catch them slowly, it's easy.", ["ゆっくり捕まえると簡単です。"], ["早く捕まえると、簡単ですよ。", "ゆっくり捕まえると、難しいですよ。"]],
       ["tanuki", "じゃ、もう一度やってみるよ。ありがとう！", "Then I'll try once more. Thanks!"],
-      ["you", "一生懸命やってください。", "Tell Tanuki to do their best.", ["一生懸命捕まえてください。"], ["一生懸命食べてください。", "一生懸命休んでください。"]],
+      ["you", "一生懸命やってください。", "Tell Tanuki to try hard.", ["一生懸命捕まえてください。"], ["一生懸命食べてください。", "一生懸命休んでください。"]],
       ["tanuki", "じゃ、また！", "See you!"]
     ]
   }

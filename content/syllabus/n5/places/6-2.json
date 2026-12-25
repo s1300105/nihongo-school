@@ -23,7 +23,7 @@
     ["私の家族は五人です。", "There are five people in my family."],
     ["家族は何人ですか。", "How many people are in your family?"],
     ["船の人の家族は八人です。", "The boatman's family has eight people."],
-    ["家族の写真を見せてください。", "Please show me a photo of your family."],
+    ["家族にはがきを出しました。", "I sent a postcard to my family.", ["はがきを家族に出しました。"]],
     ["これは私の家族の写真です。", "This is a photo of my family."],
     ["家族に手紙を書きます。", "I'll write a letter to my family.", ["手紙を家族に書きます。"]],
     ["家族は国に住んでいます。", "My family lives in my home country."],
@@ -67,7 +67,9 @@
     ["弟のポケットは小さいです。", "My younger brother's pocket is small."],
     ["妹は靴下が好きです。", "My younger sister likes socks."],
     ["このコートはポケットが大きいです。", "This coat has big pockets."],
-    ["兄の話はいつもつまらないです。", "My older brother's stories are always boring."]
+    ["兄の話はいつもつまらないです。", "My older brother's stories are always boring."],
+    ["兄は毎晩、ギターを弾きます。", "My older brother plays the guitar every night.", ["毎晩、兄はギターを弾きます。", "兄はギターを毎晩弾きます。"]],
+    ["兄の靴下は厚いです。", "My older brother's socks are thick."]
   ],
   "dialogue": [
     ["kappa", "あそこに船の人の家族が住んでいます。", "The boatman's family lives over there."],

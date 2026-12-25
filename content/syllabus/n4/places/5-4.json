@@ -63,7 +63,8 @@
     ["腕を上げながら歌いました。", "I sang while raising my arms."],
     ["急な坂を歩きながら、歌いました。", "I sang while walking up the steep slope."],
     ["石を踏みながら歩きました。", "I walked while stepping on the stones."],
-    ["来年は島で生活しようと思っています。", "I'm thinking of living on the island next year."]
+    ["来年は島で生活しようと思っています。", "I'm thinking of living on the island next year."],
+    ["駐車場で運動しないでください。", "Please don't exercise in the parking lot."]
   ],
   "dialogue": [
     ["ningyo", "ここが島のみかんの所だよ。昼間はみんなここで働くんだ。", "This is where the island's mandarin oranges grow. In the daytime everyone works here."],
@@ -74,9 +75,9 @@
     ["ningyo", "うん。みかんを食べながら、少し休もうか。", "Yeah. Shall we rest a bit while eating mandarin oranges?"]
   ],
   "questions": [
-    ["What does everyone do here in the daytime?", "Work with the mandarin oranges", "Swim", "Sleep"],
-    ["What makes picking fun?", "Singing while picking", "Picking fast", "Eating grapes"],
-    ["What do they do at the end?", "Rest while eating mandarin oranges", "Go home", "Exercise"]
+    ["What does everyone do here in the daytime?", "Work with the mandarin oranges", "Swim with Ningyo in the sea", "Practice songs for the festival"],
+    ["What makes picking fun?", "Singing", "Racing", "Dancing"],
+    ["What do they do at the end?", "Rest while eating mandarin oranges", "Walk home while singing a song", "Carry the oranges to the harbor"]
   ],
   "homework": [
     ["[歌うながら]、みかんを取ります。", "歌いながら", "歌ってながら", "I pick mandarin oranges while singing.", "Use the verb stem before ながら: 歌いながら."],

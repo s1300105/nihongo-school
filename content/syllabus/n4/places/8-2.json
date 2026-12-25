@@ -76,7 +76,9 @@
     ["子どもは十歳以下です。", "The children are 10 or under."],
     ["三人以下で来てください。", "Please come in groups of three or fewer."],
     ["百円以下のお菓子を買いました。", "I bought sweets for 100 yen or less."],
-    ["湖まで歩いて行く必要があります。", "You need to walk to the lake."]
+    ["湖まで歩いて行く必要があります。", "You need to walk to the lake."],
+    ["政治と経済の本を読みます。", "I read books about politics and economics.", ["経済と政治の本を読みます。"]],
+    ["湖まで一キロしかありません。", "It's only 1 kilometer to the lake."]
   ],
   "dialogue": [
     ["kappa", "見て。石に、こう書いてあるよ。「湖まで二キロ」。", "Look. This is what's written on the stone: “Two kilometers to the lake.”"],
@@ -121,11 +123,11 @@
     "lines": [
       ["tengu", "こんばんは。どこへ行く？", "Good evening. Where are you going?"],
       ["you", "湖まで行きます。", "Say you're going to the lake.", ["湖へ行きます。", "湖です。"], ["湖まで来ます。", "海まで行きます。"]],
-      ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is two kilometers or more from here."],
+      ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is 2 kilometers or more from here."],
       ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
-      ["tengu", "そうか。湖のそばは涼しいはずだよ。", "I see. It should be cool by the lake."],
-      ["you", "ありがとうございます。行ってみます。", "Thank Tengu and say you'll go and see.", ["どうもありがとうございます。行ってみます。"], ["ありがとうございます。来てみます。", "ごめんなさい。行ってみます。"]],
-      ["tengu", "ゆっくり行きなさい。", "Take your time."]
+      ["tengu", "そうか。湖のそばは涼しいはずだよ。少し休んだらどう？", "I see. It should be cool by the lake. Why not rest there a little?"],
+      ["you", "ありがとうございます。少し休みます。", "Thank Tengu and say you'll rest a little.", ["どうもありがとうございます。少し休みます。", "ありがとうございます。湖のそばで少し休みます。"], ["ありがとうございます。少し急ぎます。", "ごめんなさい。少し休みます。"]],
+      ["tengu", "道に木の枝が落ちているから、ゆっくり行きなさい。", "There are branches lying on the path, so take your time."]
     ]
   }
 }

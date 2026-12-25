@@ -35,7 +35,7 @@
   ],
   "questions": [
     ["Who do you meet?", "Kappa", "Tanuki", "Kitsune"],
-    ["What do you both say at the end?", "I look forward to getting to know you", "Good night", "Thank you"]
+    ["What do you both say at the end?", "I look forward to getting to know you", "Sorry, I'll be going home now", "Good night, see you tomorrow"]
   ],
   "homework": [
     ["私[わ]たぬきです。", "は", "の", "I'm Tanuki.", "The little word wa after what you talk about is written は, not わ: 私はたぬきです."],

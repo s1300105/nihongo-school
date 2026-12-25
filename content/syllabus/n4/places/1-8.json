@@ -70,7 +70,8 @@
     ["空港は込んでいます。", "The airport is crowded."],
     ["出発の前に、荷物を取り替えました。", "I swapped the packages before departure.", ["荷物を出発の前に取り替えました。"]],
     ["スーツケースを持って空港に行きます。", "I'm going to the airport with a suitcase."],
-    ["十一時までに船に乗らなくちゃいけない。", "I have to get on the ship by 11:00.", ["船に十一時までに乗らなくちゃいけない。"]]
+    ["十一時までに船に乗らなくちゃいけない。", "I have to get on the ship by 11:00.", ["船に十一時までに乗らなくちゃいけない。"]],
+    ["「海」という店に、もうすぐ着きます。", "We'll soon arrive at a shop called Umi.", ["もうすぐ「海」という店に着きます。"]]
   ],
   "dialogue": [
     ["ittan", "もうすぐ十一時だ。船は十一時に出発するよ。", "It's almost 11:00. The ship leaves at 11:00."],
@@ -119,7 +120,7 @@
       ["you", "おじいさんの家へ行きます。", "Say you're going to the old man's house.", ["おじいさんの家です。"], ["おじいさんの家から来ました。", "港へ帰ります。"]],
       ["kitsune", "何時までに行きますか。", "By what time will you get there?"],
       ["you", "十二時までに行きます。", "Say you'll get there by 12:00.", ["十二時までです。"], ["十二時まで行きます。", "二時までに行きます。"]],
-      ["kitsune", "今、十一時半です。急いでください。", "It's 11:30 now. Please hurry."],
+      ["kitsune", "今、十一時半です。急がなくちゃいけませんね。", "It's 11:30 now. You have to hurry, don't you?"],
       ["you", "はい、急ぎます。", "Say yes, you'll hurry.", ["急ぎます。", "はい、急いで行きます。"], ["いいえ、急ぎません。", "はい、急ぎました。"]],
       ["kitsune", "では、また。", "Well then, see you."]
     ]

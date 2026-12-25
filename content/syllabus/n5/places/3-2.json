@@ -71,7 +71,7 @@
   ],
   "questions": [
     ["What time is it really?", "10:40", "10:30", "11:00"],
-    ["What time is the train?", "Exactly 11:00", "10:40", "11:30"],
+    ["What time is the train?", "11:00", "10:40", "11:30"],
     ["What does Kappa say about his watch?", "It's cheap", "It's big", "It's Tanuki's"]
   ],
   "homework": [

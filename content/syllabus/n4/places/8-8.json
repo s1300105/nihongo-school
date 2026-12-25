@@ -54,7 +54,9 @@
     ["やっぱり、古い町はあの山の向こうにあるはずです。", "The old town should be on the other side of that mountain over there after all.", ["古い町は、やっぱりあの山の向こうにあるはずです。"]],
     ["時々、うちに帰りたくなることがあります。", "Sometimes I feel like going home."],
     ["うちに帰ろうとしましたが、道がわかりませんでした。", "I tried to go home, but I didn't know the way."],
-    ["早くうちに帰れるといいですね。", "I hope you can go home soon.", ["早くうちに帰れるといいです。", "うちに早く帰れるといいですね。", "うちに早く帰れるといいです。"]]
+    ["早くうちに帰れるといいですね。", "I hope you can go home soon.", ["早くうちに帰れるといいです。", "うちに早く帰れるといいですね。", "うちに早く帰れるといいです。"]],
+    ["特に、米の生産が盛んです。", "Rice production is particularly strong.", ["米の生産が特に盛んです。"]],
+    ["特に、獏さんに会えてよかったです。", "I'm especially glad I could meet Baku.", ["獏さんに会えて、特によかったです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],
@@ -66,8 +68,8 @@
   ],
   "questions": [
     ["What can you see far away?", "The old town", "The sea", "A lighthouse"],
-    ["What does Kappa say was the best?", "The mandarin oranges on Ningyo's island", "Oni's drum", "Nekomata's fish"],
-    ["What will you do after the trip?", "Go home and read the diary again", "Go to Africa", "Work at an inn"]
+    ["What does Kappa say was the best?", "The mandarin oranges on Ningyo's island", "The green tea at Kasa's teahouse", "The fish at Nekomata's inn"],
+    ["What will you do after the trip?", "Go home and read the diary again", "Send some oranges to Kappa", "Write a letter to Oni"]
   ],
   "homework": [
     ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に; 特別に means “in a special way”."],

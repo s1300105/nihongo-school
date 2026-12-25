@@ -53,7 +53,8 @@
     ["黒い雲が来ます。準備しておきましょう。", "Dark clouds are coming. Let's get ready."],
     ["天気予報を聞いて、電灯を用意しました。", "I listened to the weather forecast and got the lamps ready."],
     ["水が足りるかどうか、調べます。", "I'll check whether there's enough water."],
-    ["食べ物も必要だし、電灯も必要です。", "We need food, and we need lamps too.", ["電灯も必要だし、食べ物も必要です。"]]
+    ["食べ物も必要だし、電灯も必要です。", "We need food, and we need lamps too.", ["電灯も必要だし、食べ物も必要です。"]],
+    ["妻が晩ご飯の支度をします。", "My wife gets dinner ready.", ["晩ご飯の支度を妻がします。"]]
   ],
   "dialogue": [
     ["amabie", "台風の準備は、何が必要ですか。", "What do we need to get ready for the typhoon?"],
@@ -64,7 +65,7 @@
     ["amabie", "ありがとうございます。じゃ、晩ご飯の支度をしておきます。", "Thank you. Then I'll get dinner ready."]
   ],
   "questions": [
-    ["What do you suggest getting ready first?", "Water and food", "A boat", "A camera"],
+    ["What do you suggest getting ready first?", "Water and food", "Lamps and tools", "Futons and clothes"],
     ["How many lamps are there?", "Two", "One", "Five"],
     ["What will Amabie get ready?", "Dinner", "The boat", "The futons"]
   ],

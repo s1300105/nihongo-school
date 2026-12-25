@@ -110,7 +110,7 @@
       ["you", "神社にいます。", "Say you're at the shrine.", ["今、神社にいます。"], ["神社に行きます。", "お寺にいます。"]],
       ["tengu", "そうですか。山に登ったことがありますか。", "I see. Have you ever climbed a mountain?"],
       ["you", "いいえ、初めてです。", "Say no, it's your first time.", ["いいえ、登ったことがありません。", "初めてです。"], ["はい、二回登りました。", "いいえ、去年です。"]],
-      ["tengu", "私は毎日登りますよ。お弁当を食べましたか。", "I climb it every day. Did you eat your bento?"],
+      ["tengu", "私は毎日登りますよ。山を歩くのが好きです。お弁当を食べましたか。", "I climb it every day. I like walking in the mountains. Did you eat your bento?"],
       ["you", "はい、食べました。おいしかったです。", "Say yes, and it was delicious.", ["はい。おいしかったです。"], ["いいえ、食べませんでした。", "はい、切りました。"]],
       ["tengu", "四時ごろ、私の家で会いましょう。", "Let's meet at my house around 4:00."],
       ["you", "はい、四時ごろ行きます。", "Say OK, you'll be there around 4:00.", ["はい、四時ごろです。"], ["はい、四時に寝ます。", "はい、九時ごろ行きます。"]],

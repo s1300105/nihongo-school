@@ -60,7 +60,8 @@
     ["ハンドバッグに鏡を入れました。", "I put a mirror in my handbag.", ["鏡をハンドバッグに入れました。"]],
     ["この手袋に触ってみてください。", "Try touching these gloves."],
     ["試合の格好を見るのが楽しみです。", "I'm looking forward to seeing the outfits for the match."],
-    ["どの着物を着るか、決めましたか。", "Have you decided which kimono to wear?"]
+    ["どの着物を着るか、決めましたか。", "Have you decided which kimono to wear?"],
+    ["手袋を貸していただけませんか。", "Could you please lend me some gloves?"]
   ],
   "dialogue": [
     ["oni", "明日の試合は、何を着ようか。", "What should I wear for tomorrow's contest?"],
@@ -72,7 +73,7 @@
   ],
   "questions": [
     ["What do you suggest Oni wear?", "A red kimono", "A suit", "Sandals"],
-    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals", "In a suit"],
+    ["How does Oni play the drum?", "Without sandals or gloves", "In sandals and gloves", "In a suit and a ring"],
     ["What does Kappa want?", "A ring", "Gloves", "A handbag"]
   ],
   "homework": [
@@ -106,9 +107,9 @@
     "lines": [
       ["oni", "もしもし、鬼だよ。赤い着物を着てみたよ。", "Hello, it's Oni. I tried on the red kimono."],
       ["you", "もしもし。格好はどうですか。", "Say hello and ask how it looks.", ["格好はどうですか。"], ["もしもし。格好はどうでしたか。", "もしもし。着物はどこですか。"]],
-      ["oni", "いいよ。でも、手袋はしないほうがいい？", "It's good. But should I go without gloves?"],
+      ["oni", "いいよ。でも、この手袋は大きくて、打ちにくいね。しないほうがいい？", "It's good. But these gloves are big, so it's hard to play. Should I go without them?"],
       ["you", "はい。手袋をしないで、打ってください。", "Say yes, play without gloves.", ["手袋をしないで、打ってください。", "はい、しないほうがいいです。"], ["はい。手袋をして、打ってください。", "いいえ。手袋をしないで、打ってください。"]],
-      ["oni", "わかった。ありがとう。また明日。", "Got it. Thanks. See you tomorrow."],
+      ["oni", "わかった。ありがとう。明日は早く起きなければならないから、もう寝るね。また明日。", "Got it. Thanks. I have to get up early tomorrow, so I'm going to bed now. See you tomorrow."],
       ["you", "はい、また明日。しつれいします。", "Say see you tomorrow, then end the call politely.", ["また明日。しつれいします。"], ["はい、また昨日。しつれいします。", "はい、また来年。しつれいします。"]],
       ["oni", "おやすみなさい。", "Good night."]
     ]

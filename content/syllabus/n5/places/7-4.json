@@ -69,7 +69,8 @@
     ["一日、病院にいました。", "I was at the hospital all day.", ["病院に一日いました。"]],
     ["体が痛いです。病気ですか。", "My body aches. Am I ill?"],
     ["目が痛いですから、病院に行きます。", "My eyes hurt, so I'll go to the hospital."],
-    ["口が痛いですから、薬を飲みます。", "My mouth hurts, so I'll take some medicine."]
+    ["口が痛いですから、薬を飲みます。", "My mouth hurts, so I'll take some medicine."],
+    ["風邪で、鼻が痛いです。", "My nose hurts from a cold."]
   ],
   "dialogue": [
     ["tanuki", "お友達は大丈夫ですか。", "Is your friend all right?"],
@@ -81,7 +82,7 @@
   ],
   "questions": [
     ["What's wrong with the friend?", "They have a cold", "They have a stomachache", "They hurt their foot"],
-    ["Will the friend go to the hospital?", "No, they'll take medicine", "Yes, tonight", "Yes, with Kappa"],
+    ["Will the friend go to the hospital?", "No, they'll take medicine", "Yes, they'll go tonight", "Yes, they'll go tomorrow"],
     ["What shouldn't your friend do tonight?", "Take a bath", "Take a shower", "Take the medicine"]
   ],
   "homework": [

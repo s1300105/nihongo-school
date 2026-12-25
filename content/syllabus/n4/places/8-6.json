@@ -20,7 +20,7 @@
   "sentences": [
     ["毎日、学校に通います。", "I go to school every day.", ["学校に毎日通います。"]],
     ["彼らは、歩いて学校に通います。", "They go to school on foot."],
-    ["毎日、アルバイトに通います。", "I go to my part-time job every day.", ["アルバイトに毎日通います。"]],
+    ["アルバイトに通うのは大変です。", "Going to a part-time job regularly is hard."],
     ["昼休みに、公園でご飯を食べます。", "On my lunch break, I eat in the park.", ["昼休みに、ご飯を公園で食べます。", "公園で昼休みにご飯を食べます。", "公園でご飯を昼休みに食べます。", "ご飯を昼休みに公園で食べます。", "ご飯を公園で昼休みに食べます。"]],
     ["課長は、昼休みに会議を行います。", "The section chief holds a meeting during the lunch break.", ["課長は、会議を昼休みに行います。"]],
     ["昼休みに、友達と話します。", "I chat with friends on my lunch break.", ["友達と昼休みに話します。"]],
@@ -37,14 +37,14 @@
     ["一週間に二回、プールに通います。", "I go to the pool twice a week.", ["一週間にプールに二回通います。", "プールに一週間に二回通います。"]],
     ["一日に三回、ご飯を食べます。", "I eat three times a day.", ["一日にご飯を三回食べます。", "ご飯を一日に三回食べます。"]],
     ["大学で医学を勉強するために、東京に通います。", "I commute to Tokyo to study medicine at university.", ["医学を大学で勉強するために、東京に通います。"]],
-    ["一年に二回、お祭りを開きます。", "We hold a festival twice a year.", ["一年にお祭りを二回開きます。", "お祭りを一年に二回開きます。"]],
+    ["一年に二回、お祭りを開くことにしました。", "We've decided to hold a festival twice a year.", ["お祭りを一年に二回開くことにしました。"]],
     ["一週間に一回、ガソリンを入れます。", "I put gas in once a week.", ["一週間にガソリンを一回入れます。", "ガソリンを一週間に一回入れます。"]],
     ["一日に二回、犬と散歩します。", "I walk the dog twice a day.", ["一日に犬と二回散歩します。", "犬と一日に二回散歩します。"]],
     ["郊外から、一週間に五回、会社に通います。", "I commute to the office from the suburbs five times a week.", ["郊外から、一週間に会社に五回通います。", "郊外から、会社に一週間に五回通います。", "一週間に五回郊外から会社に通います。"]],
     ["一週間に三回、日本語の講義があります。", "There are Japanese lectures three times a week.", ["一週間に日本語の講義が三回あります。", "日本語の講義が一週間に三回あります。"]],
     ["郊外の村でも、お祭りを開きます。", "Even the villages on the outskirts hold festivals."],
     ["ガソリンスタンドは、朝七時に開きます。", "The gas station opens at 7:00 in the morning.", ["朝、ガソリンスタンドは七時に開きます。"]],
-    ["獏さんは、一年に一回、古い町に通います。", "Baku goes to the old town once a year.", ["獏さんは、一年に古い町に一回通います。", "獏さんは、古い町に一年に一回通います。"]],
+    ["獏さんは、一週間に一回、古い町に通います。", "Baku goes to the old town once a week.", ["獏さんは、一週間に古い町に一回通います。", "獏さんは、古い町に一週間に一回通います。"]],
     ["毎日、大学の研究室に通います。", "I go to the university research lab every day.", ["大学の研究室に毎日通います。"]],
     ["郊外の家は、ガソリンスタンドから遠いです。", "The house in the suburbs is far from the gas station."],
     ["夕方、一時間に一回、音が聞こえます。", "In the evening, you hear a sound once an hour.", ["夕方、一時間に音が一回聞こえます。", "夕方、音が一時間に一回聞こえます。", "音が夕方一時間に一回聞こえます。"]],
@@ -57,7 +57,10 @@
     ["パートの昼休みは三十分です。", "The part-timers' lunch break is 30 minutes."],
     ["郊外の銀行でお金を引き出しました。", "I withdrew money at a bank in the suburbs.", ["お金を郊外の銀行で引き出しました。"]],
     ["弟は昼休みに寝てばかりいます。", "My younger brother does nothing but sleep on his lunch break.", ["昼休みに弟は寝てばかりいます。"]],
-    ["毎日、学校に通いなさい。", "Go to school every day.", ["学校に毎日通いなさい。"]]
+    ["毎日、学校に通いなさい。", "Go to school every day.", ["学校に毎日通いなさい。"]],
+    ["お嬢さんは、バスで学校に通いますか。", "Does your daughter go to school by bus?", ["お嬢さんは、学校にバスで通いますか。"]],
+    ["警察は郊外にあります。", "The police station is in the suburbs.", ["郊外に警察があります。"]],
+    ["昼休みは一時までのはずです。", "The lunch break should be until 1:00."]
   ],
   "dialogue": [
     ["baku", "ねむいな……。君の家の話も聞かせて。", "I'm sleepy… Tell me about your home too."],
@@ -68,7 +71,7 @@
     ["baku", "いいね……。いい夢が見られそう。", "Nice… I think I could have a good dream."]
   ],
   "questions": [
-    ["Where is your house?", "On the outskirts of town", "Next to the lake", "In the old town"],
+    ["Where is your house?", "On the outskirts of town", "In the middle of the town", "Next to the swimming pool"],
     ["How often do you go to the pool?", "Twice a week", "Once a month", "Every day"],
     ["How often does Kappa's village hold a festival?", "Once a year", "Twice a year", "Every week"]
   ],
@@ -103,11 +106,11 @@
     "lines": [
       ["baku", "もしもし、獏だよ。今、歩いている？", "Hello, it's Baku. Are you walking now?"],
       ["you", "はい、坂を歩いています。", "Say yes, you're walking up the slope.", ["坂を歩いています。"], ["いいえ、坂を歩いています。", "はい、坂を走っています。"]],
-      ["baku", "僕は、坂の少し上のいすで休んでいるよ。", "I'm resting on a bench a little way up the slope."],
+      ["baku", "僕は休んでばかりだよ。今、坂の少し上のいすにいるよ。", "I'm doing nothing but resting. I'm on a bench a little way up the slope now."],
       ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
-      ["baku", "まだだよ。でも、一日に一回は眠りたいな。", "Not yet. But I want to sleep at least once a day."],
+      ["baku", "まだだよ。眠ろうとしたのに、眠れなかったんだ。一日に一回は眠りたいな。", "Not yet. I tried to sleep, but I couldn't. I want to sleep at least once a day."],
       ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
-      ["baku", "ありがとう。待っているね。", "Thanks. I'll be waiting."]
+      ["baku", "ありがとう。待っているあいだに、お茶を飲むね。", "Thanks. I'll have some green tea while I wait."]
     ]
   }
 }

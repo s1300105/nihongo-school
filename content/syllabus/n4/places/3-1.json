@@ -24,11 +24,11 @@
     ["かっぱさんはよく滑ります。", "Kappa often slips."],
     ["雨で服がぬれました。", "My clothes got wet in the rain.", ["服が雨でぬれました。"]],
     ["傘がありませんでしたから、ぬれました。", "I didn't have an umbrella, so I got wet."],
-    ["かっぱさんの頭がぬれました。", "Kappa's head got wet."],
+    ["かっぱさんの頭がぬれていますね。", "Kappa's head is wet.", ["かっぱさんの頭がぬれています。"]],
     ["ぬれた石は危険です。", "Wet stones are dangerous."],
     ["服がもう乾きました。", "My clothes have dried already.", ["もう服が乾きました。"]],
     ["夏は服が早く乾きます。", "In summer clothes dry fast.", ["夏は早く服が乾きます。"]],
-    ["道がまだ乾きません。", "The road hasn't dried yet.", ["まだ道が乾きません。"]],
+    ["道がまだ乾きません。", "The road still isn't dry.", ["まだ道が乾きません。"]],
     ["かっぱさんの頭は乾きません。", "Kappa's head doesn't dry out."],
     ["雨が止みました。", "The rain has stopped."],
     ["風が止みました。", "The wind has stopped."],
@@ -44,7 +44,9 @@
     ["早く出かけよう。", "Let's hurry up and go out."],
       ["坂の上で少し待とうか。", "Shall we wait a bit at the top of the slope?", ["少し坂の上で待とうか。"]],
       ["服が乾くまで待とう。", "Let's wait until our clothes dry."],
-      ["答を見よう。", "Let's look at the answer."]
+      ["答を見よう。", "Let's look at the answer."],
+    ["坂の上の道は滑るそうです。", "I hear the road at the top of the slope is slippery."],
+    ["雨が止むまで、待ったほうがいいです。", "You'd better wait until the rain stops."]
   ],
   "dialogue": [
     ["kappa", "雨が止んだね。", "The rain has stopped."],
@@ -58,7 +60,7 @@
   "questions": [
     ["What happened to your clothes?", "They got wet", "They got dirty", "They dried"],
     ["What is at the top of the slope?", "An old house", "A teahouse", "A lighthouse"],
-    ["Why go slowly?", "The stone road is slippery", "It's dark", "Kappa is tired"]
+    ["Why go slowly?", "The stone road is slippery", "The road is dark at night", "Kappa's feet are hurting"]
   ],
   "homework": [
     ["あの家を[見るう]。", "見よう", "見ろう", "Let's look at that house over there.", "For a る-verb, “let's” is the stem + よう: 見よう."],

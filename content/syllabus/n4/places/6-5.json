@@ -30,9 +30,9 @@
     ["お祭りが終わって、少し悲しいです。", "The festival's over and I'm a little sad."],
     ["私の趣味は踊りです。", "My hobby is dancing."],
     ["鬼さんの趣味は太鼓です。", "Oni's hobby is playing the drum."],
-    ["妻の趣味は料理です。", "My wife's hobby is cooking."],
+    ["趣味は何ですか。", "What are your hobbies?"],
     ["日本の文化に興味があります。", "I'm interested in Japanese culture."],
-    ["かっぱさんは踊りに興味があります。", "Kappa is interested in dancing."],
+    ["踊りに興味がある人が集まりました。", "People who are interested in dancing gathered."],
     ["ピアノを習っています。", "I'm learning the piano."],
     ["鬼さんはピアノも弾けます。", "Oni can play the piano too."],
     ["夏のコンサートに行きました。", "I went to a summer concert."],
@@ -52,12 +52,15 @@
     ["子どもの教育に興味があります。", "I'm interested in children's education."],
     ["姉はピアノが上手です。", "My older sister is good at the piano."],
     ["学校の講堂でコンサートがあります。", "There's a concert in the school hall.", ["コンサートが学校の講堂であります。"]],
-    ["私の趣味は写真です。", "My hobby is photography."],
+    ["妻は趣味がたくさんあります。", "My wife has a lot of hobbies.", ["妻はたくさん趣味があります。"]],
     ["先生は遊びの時間に子どもを叱りません。", "The teacher doesn't scold the children during playtime.", ["先生は子どもを遊びの時間に叱りません。"]],
     ["悲しい歌を聞いて、泣きました。", "I heard a sad song and cried."],
     ["競争は楽しみです。", "I'm looking forward to the competition."],
     ["遊びの時間に、絵に色を塗りました。", "During playtime, I colored in a picture.", ["遊びの時間に、色を絵に塗りました。"]],
-    ["ピアノを習おうと思っています。", "I'm thinking of learning the piano."]
+    ["ピアノを習おうと思っています。", "I'm thinking of learning the piano."],
+    ["ここでコンサートを聞くことができます。", "You can listen to a concert here.", ["コンサートをここで聞くことができます。"]],
+    ["楽しんでほしいです。", "I want you to enjoy yourself."],
+    ["ピアノを教えていただけませんか。", "Could you please teach me the piano?"]
   ],
   "dialogue": [
     ["kappa", "みんな楽しそう！私も踊りたい！", "Everyone looks like they're having fun! I want to dance too!"],
@@ -71,7 +74,7 @@
   "questions": [
     ["What does Kappa want to do?", "Dance", "Eat", "Sleep"],
     ["What else is Oni interested in?", "The piano", "Swimming", "Manga"],
-    ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "To win a toy", "To meet Kitsune"]
+    ["Why will Oni play as hard as possible?", "Everyone wants to hear the drums", "The teacher will be watching", "Oni wants to win a prize"]
   ],
   "homework": [
     ["かっぱさんは[踊りたいがって]います。", "踊りたがって", "踊りたくがって", "Kappa wants to dance.", "Drop the い of 踊りたい and add がる: 踊りたがっています."],
@@ -82,7 +85,7 @@
   "translate": [
     ["My hobby is dancing.", "私の[興味]は踊りです。", "趣味", "趣味な", "The teacher wrote “hobby”, so it is 趣味; 興味 is interest."],
     ["It's a sad song.", "[楽しい]歌ですね。", "悲しい", "悲しいな", "The teacher wrote “sad”, so it is 悲しい; 楽しい means fun."],
-    ["We enjoyed the festival.", "お祭りを[楽しみでした]。", "楽しみました", "楽しむました", "The teacher wrote “enjoyed”, so it is the verb 楽しみました."],
+    ["We enjoyed the festival.", "お祭りを[楽しみでした]。", "楽しみました", "楽しむました", "お祭りを needs a verb: 楽しみました means enjoyed it; 楽しみでした means was looking forward to it."],
     ["I went to a summer concert.", "夏の[ピアノ]に行きました。", "コンサート", "コンサートな", "The teacher wrote “concert”, so it is コンサート; ピアノ is a piano."]
   ],
   "essay": [

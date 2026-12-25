@@ -38,12 +38,12 @@
     ["あの女の子はかわいいですね。", "That girl over there is cute, isn't she?"],
     ["このかわいいお菓子はいくらですか。", "How much are these cute sweets?"],
     ["船の人の奥さんは切符を売っています。", "The boatman's wife is selling tickets."],
-    ["奥さんは元気ですか。", "Is your wife well?"],
+    ["奥さんは料理が上手ですね。", "Your wife is good at cooking, isn't she?"],
     ["あの人の奥さんは英語が上手です。", "The wife of that man over there is good at English."],
     ["奥さんは今、お茶を入れています。", "His wife is making green tea now.", ["奥さんはお茶を今入れています。", "今、奥さんはお茶を入れています。"]],
     ["子供が雨の中で遊んでいます。", "Children are playing in the rain.", ["雨の中で子供が遊んでいます。"]],
     ["船の人には子供が四人います。", "The boatman has four children."],
-    ["子供は何人いますか。", "How many children do you have?"],
+    ["子供が公園で遊んでいます。", "Some children are playing in the park.", ["公園で子供が遊んでいます。"]],
     ["男の子は九歳です。たぬきさんと同じです。", "The boy is nine. The same as Tanuki."],
     ["男の子が船の前で待っています。", "A boy is waiting in front of the boat.", ["船の前で男の子が待っています。"]],
     ["あの男の子はお菓子を食べていますね。", "That boy over there is eating sweets, isn't he?"],
@@ -80,7 +80,7 @@
     ["tanuki", "にぎやかな家庭ですね。", "What a lively household."]
   ],
   "questions": [
-    ["Who is the tall person?", "The older brother of the boatman's family", "The boatman", "A man waiting for the boat"],
+    ["Who is the tall person?", "The older brother of the boatman's family", "The younger brother of the boatman's wife", "A teacher who is waiting for the boat"],
     ["What is the boatman's wife doing?", "Selling tickets", "Making green tea", "Playing with the children"],
     ["What are the boy and the girl doing?", "Playing", "Singing", "Selling sweets"]
   ],

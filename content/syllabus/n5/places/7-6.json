@@ -60,7 +60,7 @@
     ["お手洗いはあちらです。", "The restroom is over there.", ["お手洗いはあそこです。"]],
     ["あちらは温泉の建物です。", "Over there is the hot-spring building."],
     ["お部屋はどちらですか。", "Which way is my room?"],
-    ["門はどちらですか。", "Which way is the gate?"],
+    ["どちらに行きますか。", "Which way are you going?", ["どちらへ行きますか。"]],
     ["お茶をどうぞ。", "Please have some green tea."],
     ["どうぞ、座ってください。", "Please, have a seat."],
     ["明日、六時に起きる。", "Tomorrow I'll get up at 6:00.", ["明日、六時に起きます。", "明日は六時に起きます。"]],
@@ -71,7 +71,9 @@
     ["玄関のドアはこちらです。", "The front door is this way."],
     ["どうぞ、このいすに座ってください。", "Here, please sit on this chair."],
     ["家のドアが開きました。どうぞ。", "The door of the house has opened. Please, go in."],
-    ["この家の階段は明るいです。", "The stairs in this house are bright."]
+    ["この家の階段は明るいです。", "The stairs in this house are bright."],
+    ["アパートの階段は狭いです。", "The stairs of the apartment building are narrow."],
+    ["廊下でたばこを吸わないでください。", "Please don't smoke cigarettes in the hallway.", ["たばこを廊下で吸わないでください。"]]
   ],
   "dialogue": [
     ["you", "すみません、荷物はどこですか。", "Excuse me, where is our luggage?"],

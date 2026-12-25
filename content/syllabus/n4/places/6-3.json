@@ -43,13 +43,14 @@
     ["かっぱさんに荷物を運ばせました。", "I had Kappa carry the luggage.", ["荷物をかっぱさんに運ばせました。"]],
     ["犬を連れて、お祭りの会場を歩きました。", "I walked around the festival venue with the dog."],
     ["子どもたちは騒ぎながら、会場に集まりました。", "The children gathered at the venue, making noise."],
-    ["先生は、大きい子を叱りました。", "The teacher scolded the big kid."],
+    ["子どもを叱らないでください。", "Please don't scold the child."],
     ["子どもは太鼓を打って、もう泣きませんでした。", "The child played the drum and stopped crying."],
     ["かっぱさんは怒りませんでした。", "Kappa didn't get angry."],
     ["犬をいじめてはだめです。", "You mustn't be mean to the dog."],
     ["社会の試験がありました。", "There was a social studies exam."],
     ["ねっしんに練習して、泣いていた子どもも笑いました。", "They practiced hard, and the child who had been crying smiled too."],
-    ["泣いている子どもに、はっきり話しました。", "I spoke clearly to the crying child."]
+    ["泣いている子どもに、はっきり話しました。", "I spoke clearly to the crying child."],
+    ["子どもを叱らないようにします。", "I'll try not to scold the child."]
   ],
   "dialogue": [
     ["kid", "大きい子が僕をいじめたんだ……。", "A big kid picked on me…"],
@@ -60,9 +61,9 @@
     ["kid", "楽しい！もう泣かないよ。", "This is fun! I won't cry anymore."]
   ],
   "questions": [
-    ["Why was the child crying?", "A big kid picked on them", "They were lost", "They fell down"],
+    ["Why was the child crying?", "A big kid picked on them", "Their mother scolded them", "They couldn't play the drum"],
     ["What does Oni let the child do?", "Play the drum", "Dance", "Eat sweets"],
-    ["How does the child feel at the end?", "Happy", "Angry", "Sleepy"]
+    ["How does the child feel at the end?", "Happy", "Still sad", "A little angry"]
   ],
   "homework": [
     ["鬼さんは子どもに太鼓を[打ちせました]。", "打たせました", "打ってせました", "Oni let the child play the drum.", "For う-verbs, the last sound moves to the あ-row + せる: 打たせる."],
@@ -83,7 +84,7 @@
       ["鬼さんはその子に太鼓を[打ちせました]。", "打たせました", "打ってせました", "Oni let the child play the drum.", "For う-verbs, use the あ-row + せる: 打たせる."]
     ]},
     {"title": "A happy child", "lines": [
-      ["子どもは太鼓を打って、[泣きました]。", "笑いました", "笑うました", "The child played the drum and laughed.", "The child said it was fun, so the child laughed: 笑いました."],
+      ["子どもは太鼓を打って、[泣きました]。", "笑いました", "笑うました", "The child played the drum and laughed.", "The title says the child was happy, so it is 笑いました; 泣きました means cried."],
       ["鬼さんは子どもを叱りませんでした。", "Oni didn't scold the child."],
       ["鬼さんはやさしいです。", "Oni is kind."]
     ]}
@@ -97,7 +98,7 @@
       ["you", "はい、よく聞こえます。", "Say yes, you can hear it well.", ["よく聞こえます。", "はい、太鼓の音がよく聞こえます。"], ["はい、よく見えます。", "いいえ、よく聞こえます。"]],
       ["oni", "さっきの子は、もう泣いていない？", "That kid earlier, not crying anymore?"],
       ["you", "はい。笑って帰りました。", "Say yes, the child went home laughing.", ["笑って帰りました。"], ["はい。泣いて帰りました。", "いいえ。笑って帰りました。"]],
-      ["oni", "よかった。子どもに太鼓を打たせて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
+      ["oni", "よかった。子どもに太鼓を打たせてあげて、僕も楽しかったよ。", "Good. I had fun letting the kid play the drum too."],
       ["you", "鬼さんはやさしいですね。しつれいします。", "Say Oni is kind, then end the call politely.", ["やさしいですね。しつれいします。"], ["鬼さんは怖いですね。しつれいします。", "鬼さんはやさしかったでした。しつれいします。"]],
       ["oni", "ありがとう。じゃ、またね。", "Thanks. See you."]
     ]

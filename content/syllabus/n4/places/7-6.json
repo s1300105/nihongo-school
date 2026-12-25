@@ -18,7 +18,7 @@
   },
   "sentences": [
     ["この町は駅から遠くて、不便です。", "This town is far from the station, so it's inconvenient."],
-    ["店が近くになくて、不便です。", "There are no shops nearby, which is inconvenient.", ["近くに店がなくて、不便です。"]],
+    ["不便な町ですが、景色がきれいです。", "It's an inconvenient town, but the scenery is beautiful."],
     ["電話がありませんから、この旅館は不便ですね。", "There's no phone, so this inn is inconvenient, isn't it?"],
     ["予約の紙は複雑です。", "The booking sheet is complicated."],
     ["この町の道は複雑で、わかりにくいです。", "The roads in this town are complicated and hard to follow."],
@@ -52,11 +52,14 @@
     ["予約の紙を、丁寧に見る必要があります。", "You need to look at the booking sheet carefully.", ["丁寧に予約の紙を見る必要があります。"]],
     ["外で寝るので、布団を出す必要があります。", "We're sleeping outside, so we need to put out futons."],
     ["病気が治るまで、不便です。", "It's inconvenient until the illness gets better."],
-    ["荷物がじゃまで、不便です。", "The luggage is in the way, which is inconvenient."],
+    ["荷物がじゃまで、不便じゃありませんか。", "Isn't it inconvenient with the luggage in the way?"],
     ["仕方がありません。適当な部屋を探します。", "It can't be helped. I'll look for a suitable room."],
     ["金持ちの客は、部屋が不便だと言いました。", "The rich guest said the room was inconvenient."],
     ["数学の問題は複雑です。", "Math problems are complicated."],
-    ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."]
+    ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."],
+    ["この法律は複雑です。", "This law is complicated."],
+    ["御主人は公務員ですか。", "Is your husband a government worker?"],
+    ["先生に、丁寧に話すように言われました。", "The teacher told me to speak politely.", ["丁寧に話すように、先生に言われました。"]]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],
@@ -67,9 +70,9 @@
     ["nekomata", "ありがとう。じゃ、外に布団を出すね。", "Thanks. Then I'll put futons outside."]
   ],
   "questions": [
-    ["What is the government worker's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
-    ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Nekomata was sleepy", "The phone was broken"],
-    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the government worker's room"]
+    ["What is the guest's problem?", "They booked, but there's no room", "They lost their luggage", "They missed the bus"],
+    ["Why did Nekomata make a mistake?", "The booking sheet was complicated", "Two guests had the same name", "The guest called too late at night"],
+    ["Where will you and Kappa sleep?", "Outside", "In the kitchen", "In the guest's room"]
   ],
   "homework": [
     ["予約[したけど]のに、部屋がありません。", "した", "する", "Even though I made a reservation, there's no room.", "Put the plain form straight before のに: 予約したのに."],
@@ -100,7 +103,7 @@
     "about": "Nekomata phones while you're outside, once the guest has settled into your room.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["nekomata", "もしもし、猫又だよ。公務員の客は、部屋で休んでいるよ。", "Hello, it's Nekomata. The guest who works for the government is resting in the room."],
+      ["nekomata", "もしもし、猫又だよ。公務員の客が「ありがとう」と言っていたよ。", "Hello, it's Nekomata. The guest who works for the government said thank you."],
       ["you", "よかったです。", "Say that's good.", ["それはよかったです。", "よかったですね。"], ["よくなかったです。", "残念です。"]],
       ["nekomata", "部屋をあげてくれたのに、外でごめんなさい。", "You gave up your room, and now you're outside. I'm sorry."],
       ["you", "仕方がありません。大丈夫です。", "Say it can't be helped, and it's fine.", ["大丈夫です。仕方がありません。", "仕方がないです。大丈夫です。"], ["仕方があります。大丈夫です。", "丁寧がありません。大丈夫です。"]],

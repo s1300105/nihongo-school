@@ -52,7 +52,14 @@
     ["ああ、いい機会です。", "Ah, this is a good opportunity."],
     ["朝ご飯を食べないで、研究室に行きました。", "I went to the lab without eating breakfast."],
     ["獏さんにいい経験をしてほしいです。", "I want Baku to have good experiences."],
-    ["夢を研究するために、本を読みます。", "I read books to study dreams."]
+    ["夢を研究するために、本を読みます。", "I read books to study dreams."],
+    ["大学で法律の研究をします。", "I'll do research on law at university.", ["法律の研究を大学でします。"]],
+    ["町の産業を研究します。", "I research the town's industries."],
+    ["今、研究を始めるところです。", "I'm just about to start my research."],
+    ["経験を話すように頼みました。", "I asked them to talk about their experience."],
+    ["もっと研究する必要があります。", "We need to do more research."],
+    ["研究室に行こうとしましたが、道がわかりませんでした。", "I tried to go to the research lab, but I didn't know the way."],
+    ["獏さんは、夢を研究しているはずです。", "Baku should be researching dreams."]
   ],
   "dialogue": [
     ["baku", "六時を過ぎましたね。空が赤いです。", "It's past six. The sky is red."],
@@ -99,11 +106,11 @@
     "lines": [
       ["baku", "もしもし、獏です。今、いいですか。", "Hello, this is Baku. Is now a good time?"],
       ["you", "はい、どうしましたか。", "Say yes, and ask what happened.", ["どうしましたか。", "はい、どうしたんですか。"], ["はい、どこですか。", "はい、いつですか。"]],
-      ["baku", "すみません、茶屋にかばんを忘れてしまいました。", "Sorry, I went and left my bag at the teahouse."],
+      ["baku", "すみません、茶屋にかばんを忘れてしまいました。少し待っていただけませんか。", "Sorry, I went and left my bag at the teahouse. Could you please wait a little?"],
       ["you", "大丈夫です。ここで待ちます。", "Say it's fine, you'll wait here.", ["大丈夫ですよ。ここで待ちます。", "いいですよ。ここで待っています。"], ["大丈夫です。ここで行きます。", "だめです。ここで待ちます。"]],
       ["baku", "ありがとうございます。かばんを持ってくればよかったです。", "Thank you. I should have brought the bag with me."],
-      ["you", "まだ暗くないですから、ゆっくり来てください。", "Say it isn't dark yet, so Baku can take their time.", ["まだ暗くないです。ゆっくり来てください。"], ["もう暗いですから、早く来てください。", "まだ暗くないですから、ゆっくり行ってください。"]],
-      ["baku", "はい。では、しつれいします。", "OK. Goodbye for now."]
+      ["you", "まだ暗くないですから、急ぐ必要はありません。", "Say it isn't dark yet, so there's no need to hurry.", ["まだ暗くないです。急ぐ必要はありません。", "まだ暗くないので、急ぐ必要はありません。"], ["もう暗いですから、急ぐ必要があります。", "まだ暗くないですから、急ぐ必要があります。"]],
+      ["baku", "待たせてすみません。では、しつれいします。", "Sorry to keep you waiting. Goodbye for now."]
     ]
   }
 }

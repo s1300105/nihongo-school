@@ -17,7 +17,7 @@
   },
   "sentences": [
     ["これは友達への贈り物です。", "This is a gift for a friend."],
-    ["贈り物をもらいました。", "I got a gift."],
+    ["先生にもらった贈り物です。", "It's a gift I got from my teacher."],
     ["きれいな贈り物ですね。", "What a pretty gift."],
     ["誕生日の贈り物は何がいいですか。", "What would be good as a birthday gift?"],
     ["誕生日にプレゼントをもらいました。", "I got a present on my birthday.", ["プレゼントを誕生日にもらいました。"]],
@@ -52,7 +52,10 @@
     ["お茶を外国の友達に送りました。", "I sent green tea to a friend abroad.", ["外国の友達にお茶を送りました。"]],
     ["兄に本をもらいました。", "I got a book from my older brother.", ["本を兄にもらいました。"]],
     ["久しぶりに友達から手紙をもらいました。", "I got a letter from a friend for the first time in ages.", ["久しぶりに手紙を友達からもらいました。", "友達から久しぶりに手紙をもらいました。", "友達から手紙を久しぶりにもらいました。", "手紙を久しぶりに友達からもらいました。", "手紙を友達から久しぶりにもらいました。"]],
-    ["友達にハンカチをあげるつもりです。", "I plan to give my friend a handkerchief.", ["ハンカチを友達にあげるつもりです。"]]
+    ["友達にハンカチをあげるつもりです。", "I plan to give my friend a handkerchief.", ["ハンカチを友達にあげるつもりです。"]],
+    ["まだ何も届けていません。", "I haven't delivered anything yet."],
+    ["誰かにこれをもらいましたか。", "Did you get this from someone?", ["これを誰かにもらいましたか。"]],
+    ["今日届けなくちゃいけません。", "I have to deliver it today."]
   ],
   "dialogue": [
     ["ittan", "荷物が四つあります。今日、届ける品物です。", "There are four packages. They're the goods I'm delivering today."],

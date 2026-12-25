@@ -39,7 +39,7 @@
     ["財布の中にお金がありませんでした。", "There was no money in the wallet."],
     ["かっぱさんはどこにいますか。", "Where is Kappa?"],
     ["きつねさんは町にいます。", "Kitsune is in the town."],
-    ["電車の中に友達がいます。", "My friend is on the train.", ["友達が電車の中にいます。"]],
+    ["電車の中に誰がいますか。", "Who is on the train?", ["誰が電車の中にいますか。"]],
     ["先生は駅にいませんでした。", "The teacher wasn't at the station."],
     ["交番におまわりさんがいます。", "There is a police officer at the police box.", ["おまわりさんが交番にいます。"]],
     ["たぬきさんは今、店にいません。", "Tanuki isn't at the shop now.", ["たぬきさんは店に今いません。", "今、たぬきさんは店にいません。"]],
@@ -52,7 +52,7 @@
     ["コップの中に水があります。", "There's water in the glass.", ["水がコップの中にあります。"]],
     ["駅の前にバスがあります。", "There's a bus in front of the station.", ["バスが駅の前にあります。"]],
     ["交番の前に誰がいますか。", "Who is in front of the police box?", ["誰が交番の前にいますか。"]],
-    ["私の前に友達がいます。", "My friend is in front of me.", ["友達が私の前にいます。"]],
+    ["店に友達はいません。", "My friend isn't at the shop.", ["友達は店にいません。"]],
     ["たぬきさんは私の後ろにいます。", "Tanuki is behind me."],
     ["店の後ろにトイレがあります。", "There's a toilet behind the shop.", ["トイレが店の後ろにあります。"]],
     ["後ろの人は留学生です。", "The person behind me is an exchange student."],
@@ -73,7 +73,9 @@
     ["村の南に駅があります。", "There's a station to the south of the village.", ["駅が村の南にあります。"]],
     ["神社は町の北にあります。", "The shrine is in the north of the town."],
     ["バスは駅の前で右に曲がります。", "The bus turns right in front of the station."],
-    ["駅は角の向こうにあります。", "The station is past the corner."]
+    ["駅は角の向こうにあります。", "The station is past the corner."],
+    ["警官は交番の中にいます。", "The police officer is in the police box.", ["交番の中に警官がいます。"]],
+    ["おまわりさんは駅の前にいます。", "The police officer is in front of the station.", ["駅の前におまわりさんがいます。"]]
   ],
   "dialogue": [
     ["you", "すみません、時計をなくしました。", "Excuse me, I lost my watch."],

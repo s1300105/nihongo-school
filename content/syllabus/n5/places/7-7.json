@@ -64,7 +64,10 @@
     ["猫が生まれました。", "Some kittens were born."],
     ["机の下に犬がいます。", "There's a dog under the desk.", ["犬が机の下にいます。"]],
     ["台所に猫がいます。", "There's a cat in the kitchen.", ["猫が台所にいます。"]],
-    ["そちらの犬はかわいいですね。", "The dog there by you is cute.", ["そちらの犬はかわいいです。"]]
+    ["そちらの犬はかわいいですね。", "The dog there by you is cute.", ["そちらの犬はかわいいです。"]],
+    ["部屋に犬の絵を貼りました。", "I put up a picture of a dog in my room.", ["犬の絵を部屋に貼りました。"]],
+    ["この犬の耳は大きいです。", "This dog's ears are big."],
+    ["猫の耳は小さいです。", "A cat's ears are small."]
   ],
   "dialogue": [
     ["tanuki", "この部屋で遊んでもいいですよ。テレビや本があります。", "You may play in this room. There's a TV, books and so on."],

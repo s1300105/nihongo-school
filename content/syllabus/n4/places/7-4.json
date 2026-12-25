@@ -45,7 +45,7 @@
     ["警察に電話しました。", "I called the police."],
     ["警察の人が来て、話を聞きました。", "Someone from the police came and listened to what happened."],
     ["法律の本を読みます。", "I read books about law."],
-    ["彼は法律の勉強をしました。", "He studied law."],
+    ["彼に法律を教えてもらいました。", "He taught me about the law.", ["法律を彼に教えてもらいました。"]],
     ["政治の話はむずかしいです。", "Talk about politics is hard."],
     ["彼女は政治に興味があります。", "She is interested in politics."],
     ["たぬきさんは泥棒に間違えられました。", "Tanuki was mistaken for a thief."],
@@ -62,18 +62,21 @@
     ["彼らは猫又さんの客です。", "They are Nekomata's guests."],
     ["彼らは大きい部屋に泊まりました。", "They stayed in a big room."],
     ["彼らは泥棒じゃありません。", "They aren't thieves."],
-    ["警察に電話してくれてありがとう。", "Thanks for calling the police."]
+    ["警察に電話してくれてありがとう。", "Thanks for calling the police."],
+    ["私を六時に起こしていただけませんか。", "Could you please wake me up at 6:00?", ["六時に私を起こしていただけませんか。"]],
+    ["警察を呼ぶところです。", "I'm just about to call the police."],
+    ["彼女は疲れているらしいです。", "It seems she's tired."]
   ],
   "dialogue": [
-    ["villager", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],
+    ["guest", "大変です！私の財布が盗まれました！", "Oh no! My wallet's been stolen!"],
     ["nekomata", "大丈夫です。警察に電話する前に、もう一回部屋を見てください。", "It's all right. Before calling the police, look in your room one more time."],
     ["kappa", "あった！荷物の下にあったよ。", "Found it! It was under the luggage."],
-    ["villager", "よかった。盗まれていませんでした。", "Thank goodness. It wasn't stolen after all."],
+    ["guest", "よかった。盗まれていませんでした。", "Thank goodness. It wasn't stolen after all."],
     ["nekomata", "かっぱさん、ありがとう。いい目だね。", "Thanks, Kappa. You have good eyes."],
     ["you", "かっぱさんは、猫又さんにほめられましたね。", "You were praised by Nekomata, Kappa."]
   ],
   "questions": [
-    ["What did the guest think happened?", "Their wallet was stolen", "Their room was dirty", "Their horse ran away"],
+    ["What did the guest think happened?", "Their wallet was stolen", "Their room was the wrong one", "Their bag was left on the bus"],
     ["Where was the wallet?", "Under the luggage", "At the police", "In Kappa's bag"],
     ["Who praised Kappa?", "Nekomata", "The police", "Tanuki"]
   ],
@@ -107,7 +110,7 @@
     "lines": [
       ["tanuki", "こんばんは。聞いて。私、泥棒に間違えられたんだ。", "Good evening. Listen. I was mistaken for a thief."],
       ["you", "だれに間違えられましたか。", "Ask who mistook Tanuki for a thief.", ["だれにですか。", "だれが間違えましたか。"], ["だれを間違えられましたか。", "だれに間違えましたか。"]],
-      ["tanuki", "金持ちの客だよ。財布が見つからなかったから……。", "A rich guest. They couldn't find their wallet, so…"],
+      ["tanuki", "金持ちの客だよ。財布が見つからなかったらしい。", "A rich guest. It seems they couldn't find their wallet."],
       ["you", "財布は、荷物の下にありましたよ。", "Say the wallet was under the luggage.", ["荷物の下にありましたよ。"], ["財布は、荷物の下にいましたよ。", "財布は、荷物の上にありましたよ。"]],
       ["tanuki", "そうか！よかった。もう警察に電話しなくてもいいね。", "Really! Good. Then nobody needs to call the police."],
       ["you", "たぬきさんは泥棒じゃありませんね。", "Say Tanuki isn't a thief.", ["泥棒じゃありませんね。", "たぬきさんは泥棒じゃないですね。"], ["たぬきさんは泥棒ですね。", "たぬきさんは警察じゃありませんね。"]],

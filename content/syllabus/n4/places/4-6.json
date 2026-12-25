@@ -52,7 +52,8 @@
     ["お茶または水はいかがですか。", "Would you like green tea or water?", ["水またはお茶はいかがですか。"]],
     ["計画を立てるなら、今です。", "If you're going to make a plan, now is the time."],
     ["直すなら、この道具を使ってください。", "If you're going to fix it, please use this tool."],
-    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."]
+    ["かっぱさんの代わりに、灯台に残ることにしました。", "I decided to stay at the lighthouse in place of Kappa."],
+    ["別の村に行くことになりました。", "It's been decided that I'll go to a different village."]
   ],
   "dialogue": [
     ["amabie", "灯台と村、両方に人が必要だね。", "We need people both at the lighthouse and in the village."],
@@ -63,7 +64,7 @@
     ["you", "大丈夫です。アマビエさんがいるなら、安心です。", "I'll be fine. If you're there, Amabie, I feel safe."]
   ],
   "questions": [
-    ["Where are people needed?", "Both the lighthouse and the village", "Only the village", "Only the boat shed"],
+    ["Where are people needed?", "Both the lighthouse and the village", "Both the village and the harbor", "Both the shrine and the lighthouse"],
     ["What should Kappa take to the village?", "A lamp", "The bell", "Food"],
     ["Where will you stay?", "At the lighthouse", "In the village", "At the shrine"]
   ],
@@ -100,7 +101,7 @@
       ["you", "もしもし。私は灯台にいます。", "Say hello, and that you're at the lighthouse.", ["もしもし。灯台にいます。", "もしもし。私は今、灯台にいます。"], ["もしもし。私は村にいます。", "もしもし。私は灯台にあります。"]],
       ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
       ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
-      ["amabie", "村の人たちは、灯台に来る？", "Are the villagers coming to the lighthouse?"],
+      ["amabie", "村の人たちが灯台に来るかどうか、わかる？", "Do you know whether the villagers are coming to the lighthouse?"],
       ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["台風が強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
       ["amabie", "わかった。じゃ、灯台に帰るね。", "Got it. I'll come back to the lighthouse, then."],
       ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["はい、ただいま。", "はい、おかえりなさい。"]],

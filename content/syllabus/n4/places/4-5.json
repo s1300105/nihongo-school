@@ -20,7 +20,7 @@
     ["この道具は古いです。", "This tool is old."],
     ["道具を箱に入れておきます。", "I'll put the tools in the box.", ["箱に道具を入れておきます。"]],
     ["新しい道具を買いました。", "I bought new tools."],
-    ["いすを直しました。", "I fixed the chair."],
+    ["いすを直してください。", "Please fix the chair."],
     ["かっぱさんが時計を直しました。", "Kappa fixed the clock."],
     ["水道を直してもらいました。", "I had the plumbing fixed."],
     ["時計が直りました。", "The clock is fixed."],
@@ -40,7 +40,7 @@
     ["エレベーターが動きません。", "The elevator isn't moving."],
     ["アマビエさんは技術があります。", "Amabie is skilled."],
     ["新しい技術を勉強します。", "I'll study new techniques."],
-    ["工場のベルが鳴りました。", "The factory bell rang."],
+    ["工場のベルが鳴ったら、帰ります。", "When the factory bell rings, I go home."],
     ["この工場では道具を作っています。", "This factory makes tools."],
     ["ボタンを押すと、ベルが鳴ります。", "When you press the button, the bell rings."],
     ["この白いボタンを押すと、電灯が付きます。", "If you press this white button, the lamp comes on."],
@@ -55,7 +55,9 @@
     ["力を入れると、道具が動きます。", "If you put some strength into it, the tool moves."],
     ["直した電灯を少し下げました。", "I slightly lowered the lamp I had fixed."],
     ["水道を直してくれてありがとう。", "Thanks for fixing the tap."],
-    ["みんなが寝ている間に、ベルが鳴りました。", "The bell rang while everyone was asleep."]
+    ["みんなが寝ている間に、ベルが鳴りました。", "The bell rang while everyone was asleep."],
+    ["バスが故障して、事故になりました。", "The bus broke down, and there was an accident."],
+    ["故障した時計を直すことにしました。", "I decided to fix the broken clock."]
   ],
   "dialogue": [
     ["amabie", "灯台のベルが故障しているんだ。鳴らないよ。", "The lighthouse bell is broken. It won't ring."],
@@ -66,7 +68,7 @@
     ["amabie", "本当だ。動いた！ありがとう。", "You're right. It works! Thanks."]
   ],
   "questions": [
-    ["What is broken?", "The lighthouse bell", "The lamp", "The boat"],
+    ["What is broken?", "The lighthouse bell", "The lighthouse lamp", "The lighthouse door"],
     ["Who fixes it?", "Kappa", "Amabie", "You"],
     ["What happens when you press the button?", "The bell rings", "The lamp comes on", "The boat moves"]
   ],

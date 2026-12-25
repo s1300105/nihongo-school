@@ -36,8 +36,8 @@
     ["今夜はここで寝ます。", "I'll sleep here tonight."],
     ["今夜、電話します。", "I'll call tonight."],
     ["これから出かけます。", "I'm going out now."],
-    ["これから勉強します。", "I'm going to study now."],
-    ["これから晩ご飯を作ります。", "I'm going to make dinner now.", ["晩ご飯をこれから作ります。"]],
+    ["これから何をしますか。", "What are you going to do now?"],
+    ["これから晩ご飯を作りましょう。", "Let's make dinner now."],
     ["明日は自由です。", "I'm free tomorrow."],
     ["自由な時間がほしいです。", "I want some free time."],
     ["子どもたちは庭で自由に遊びます。", "The children play freely in the garden.", ["子どもたちは自由に庭で遊びます。"]],
@@ -70,7 +70,9 @@
     ["さ来週、何を食べるかはまだ決めていません。", "I haven't decided yet what we'll eat the week after next."],
     ["約束のお菓子を先生に差し上げました。", "I gave the teacher the sweets I had promised.", ["先生に約束のお菓子を差し上げました。"]],
     ["家族は「さ来週行きます」と言っていました。", "My family said, “We'll come the week after next.”"],
-    ["今夜までに家を片付けます。", "I'll tidy the house by tonight.", ["家を今夜までに片付けます。"]]
+    ["今夜までに家を片付けます。", "I'll tidy the house by tonight.", ["家を今夜までに片付けます。"]],
+    ["時代が変わるとき、町も変わります。", "When the times change, towns change too."],
+    ["今夜はここで休むことにしました。", "I decided to rest here tonight."]
   ],
   "dialogue": [
     ["zashiki", "町の家族から手紙が来たよ。", "A letter came from my family in town."],
@@ -83,7 +85,7 @@
   ],
   "questions": [
     ["When is the family coming?", "The week after next", "Tomorrow", "The month after next"],
-    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town", "Kappa will stay"],
+    ["What has been decided?", "The family will live here over the summer", "Warashi will move to town in the summer", "The family will sell this house"],
     ["When do you leave?", "Tomorrow morning", "Tonight", "The week after next"]
   ],
   "homework": [

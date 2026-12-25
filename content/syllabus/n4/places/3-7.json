@@ -38,7 +38,7 @@
     ["ワラシさんは長く生きています。", "Warashi has lived a long time."],
     ["この木は百年生きています。", "This tree has lived for 100 years."],
     ["この人は昔の人で、もう亡くなりました。", "This is someone from long ago, who has already passed away."],
-    ["その犬は去年亡くなりました。", "That dog passed away last year.", ["去年、その犬は亡くなりました。"]],
+    ["亡くなった祖父の写真です。", "It's a photo of my late grandfather."],
     ["祖父は十年前に亡くなりました。", "My grandfather passed away 10 years ago.", ["十年前に祖父は亡くなりました。"]],
     ["家族の写真を写しました。", "I took a photo of the family."],
     ["友達のノートを写します。", "I copy my friend's notes."],
@@ -68,7 +68,8 @@
     ["家内は花が好きです。", "My wife likes flowers."],
     ["昔、親が紙を折ってくれました。", "Long ago, my parents folded paper for me.", ["親が昔紙を折ってくれました。", "親が紙を昔折ってくれました。"]],
     ["あかちゃんが寝ている間に、部屋が冷えました。", "While the baby was sleeping, the room got cold."],
-    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."]
+    ["湯が沸いている間に、写真を見ました。", "While the water was boiling, I looked at photos."],
+    ["昔の写真を見るとき、親を思い出します。", "When I look at old photos, I remember my parents."]
   ],
   "dialogue": [
     ["zashiki", "これは家族の昔の写真だよ。", "This is an old photo of my family."],
@@ -80,8 +81,8 @@
     ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived 100 years together with this house."]
   ],
   "questions": [
-    ["Who is the baby in the photo now?", "The grandfather in town", "Warashi", "Kappa"],
-    ["What did Warashi do while everyone slept?", "Watched over the house", "Took photos", "Cooked dinner"],
+    ["Who is the baby in the photo now?", "The grandfather in town", "The father of Kappa's friend", "The mother in the old photo"],
+    ["What did Warashi do while everyone slept?", "Watched over the house", "Played with the baby", "Looked at old photos"],
     ["Who is also in the photo?", "Warashi", "Tengu", "Kasa"]
   ],
   "homework": [

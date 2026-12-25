@@ -70,7 +70,8 @@
     ["きつねさんに日本語を教えてもらいました。", "Kitsune taught me Japanese.", ["日本語をきつねさんに教えてもらいました。"]],
     ["受付の人にあいさつをしました。", "I greeted the person at the reception desk.", ["あいさつを受付の人にしました。"]],
     ["運転手さんに連絡しました。", "I contacted the driver."],
-    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."]
+    ["社長が会議室の鍵をくださいました。", "The company president gave me the meeting room key."],
+    ["「青い海」という船から連絡がありました。", "There was a message from a ship called the Blue Sea."]
   ],
   "dialogue": [
     ["clerk", "おはようございます。今日は何の用事ですか。", "Good morning. What can I do for you today?"],
@@ -83,9 +84,9 @@
     ["ittan", "受付の人に連絡してもらった。よかった。", "Good thing we had the clerk get in touch."]
   ],
   "questions": [
-    ["Who gets in touch with the ship?", "The clerk at the front desk", "Ittan", "The old man"],
+    ["Who gets in touch with the ship?", "The clerk", "Ittan", "The old man"],
     ["Why can't the man from the ship come?", "He is at a meeting", "He is fishing", "He is asleep"],
-    ["What is on the ship?", "A box of rice and miso", "A big bag", "A letter"]
+    ["What is on the ship?", "A box of rice and miso", "A bag full of letters", "A present for the clerk"]
   ],
   "homework": [
     ["受付の人[が]連絡してもらいました。", "に", "を", "I had the clerk get in touch with them.", "With 〜てもらう, the person who does it for you takes に: 受付の人にしてもらう."],

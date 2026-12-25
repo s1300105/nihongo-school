@@ -72,7 +72,10 @@
     ["帽子を取ってください。", "Please take off your hat."],
     ["あの人のコートは高いです。", "That person over there has an expensive coat."],
     ["この店にスカートはありますか。", "Does this shop have skirts?", ["スカートはこの店にありますか。"]],
-    ["この本はおもしろいです。ちょっと見せてください。", "This book is interesting. Please let me see it for a moment."]
+    ["この本はおもしろいです。ちょっと見せてください。", "This book is interesting. Please let me see it for a moment."],
+    ["丈夫なズボンを見せてください。", "Please show me some sturdy pants."],
+    ["厚いコートを見せてください。", "Please show me a thick coat."],
+    ["このスカートは薄いですね。", "This skirt is thin, isn't it?"]
   ],
   "dialogue": [
     ["kitsune", "十時の船はここです。ここに並んでください。", "The 10:00 boat is here. Please line up here."],
@@ -85,7 +88,7 @@
   ],
   "questions": [
     ["What time is the boat?", "10:00", "9:00", "12:00"],
-    ["What does Kappa do before he lines up?", "He takes a photo of the boat", "He buys sweets", "He shows his ticket"],
+    ["What does Kappa do before he lines up?", "He takes a photo of the boat", "He buys sweets from Tanuki", "He shows Kitsune his ticket"],
     ["What does Kitsune ask Tanuki to do?", "Get in line", "Set out the sweets", "Take a photo"]
   ],
   "homework": [

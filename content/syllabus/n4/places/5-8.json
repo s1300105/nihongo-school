@@ -55,14 +55,16 @@
     ["毎日歩いて、痩せました。", "I walked every day and lost weight."],
     ["普通は七時に起きます。", "I normally get up at 7:00."],
     ["数学の宿題が多いです。", "There's a lot of math homework."],
-    ["科学はおもしろいです。", "Science is interesting."],
+    ["姉は大学で科学を勉強しました。", "My older sister studied science at university.", ["姉は科学を大学で勉強しました。"]],
     ["たまに首が痛くなります。", "My neck hurts once in a while.", ["首がたまに痛くなります。"]],
     ["たいてい屋上で運動します。", "I usually exercise on the rooftop.", ["屋上でたいてい運動します。"]],
     ["中学校の子どもはたいてい歩いて行きます。", "Junior high kids usually walk there."],
     ["高校生はたまにこの道を走ります。", "High school students run on this road once in a while.", ["高校生はこの道をたまに走ります。"]],
     ["売り場にはたいてい人が多いです。", "There are usually a lot of people in the sales section.", ["売り場には人がたいてい多いです。"]],
     ["おつりはだいたい百円です。", "The change is about 100 yen."],
-    ["河童は普通の倍食べます。", "Kappa eats twice as much as usual."]
+    ["かっぱさんは普通の倍食べます。", "Kappa eats twice as much as usual."],
+    ["地理より科学のほうが好きです。", "I like science more than geography.", ["科学のほうが地理より好きです。"]],
+    ["ここで数学を習うことができます。", "You can learn math here.", ["数学をここで習うことができます。"]]
   ],
   "dialogue": [
     ["ningyo", "ここが島でいちばん高い所だよ。島の人は毎朝、ここまで歩くんだ。島の習慣だよ。", "This is the highest spot on the island. The island people walk up here every morning. It's an island habit."],
@@ -74,9 +76,9 @@
     ["you", "いい習慣ですね。", "That's a good habit."]
   ],
   "questions": [
-    ["What is the island people's habit?", "Walking up here every morning", "Swimming at night", "Reading manga"],
-    ["What happened to Kappa?", "He put on a little weight", "He lost weight", "He got sick"],
-    ["What will Kappa try not to do?", "Eat too many mandarin oranges", "Walk", "Swim"]
+    ["What is the island people's habit?", "Walking up here every morning", "Swimming to the cape every morning", "Eating oranges here every evening"],
+    ["What happened to Kappa?", "He put on a little weight", "He lost a little weight", "He hurt his foot a little"],
+    ["What will Kappa try not to do?", "Eat too many mandarin oranges", "Sleep too late in the morning", "Walk too far in one day"]
   ],
   "homework": [
     ["毎日、坂を[歩くようになります]。", "歩くようにします", "歩けるようにします", "I'll make a point of walking up the slopes every day.", "For something you try to do, use 〜ようにします."],
@@ -106,12 +108,12 @@
     "who": "tengu",
     "about": "Tengu lands on the hilltop, looking out over the sea.",
     "lines": [
-      ["tengu", "こんにちは。いい景色だね。", "Hello. Nice view, isn't it?"],
+      ["tengu", "こんにちは。いい景色だね。鏡のような海だ。", "Hello. Nice view, isn't it? The sea is like a mirror."],
       ["you", "はい。天狗さんもよくここに来ますか。", "Say yes, and ask if Tengu often comes here.", ["天狗さんもよくここに来ますか。", "はい。天狗さんもよく来ますか。"], ["はい。天狗さんもよくここに行きましたか。", "いいえ。天狗さんもよくここに来ますか。"]],
-      ["tengu", "たまに来るよ。たいてい朝だ。", "Once in a while. Usually in the morning."],
+      ["tengu", "天気がいいときは、たいてい来るよ。", "When the weather's nice, I usually come."],
       ["you", "私たちは毎日歩くようにします。", "Say you'll make a point of walking every day.", ["毎日歩くようにします。"], ["私たちは毎日歩くようになります。", "私たちは毎日泳ぐようにします。"]],
       ["tengu", "いい習慣だ。", "A good habit."],
-      ["you", "天狗さんも一緒に歩きませんか。", "Invite Tengu to walk with you.", ["一緒に歩きませんか。", "天狗さんも一緒に歩きましょう。"], ["天狗さんも一緒に泳ぎませんか。", "天狗さんも一緒に歩きましたか。"]],
+      ["you", "天狗さんも、話しながら一緒に歩きませんか。", "Invite Tengu to walk with you while you talk.", ["話しながら一緒に歩きませんか。", "天狗さんも、一緒に話しながら歩きませんか。", "天狗さんも、話しながら一緒に歩きましょう。"], ["天狗さんも、話しながら一緒に泳ぎませんか。", "天狗さんも、話しながら一緒に歩きましたか。"]],
       ["tengu", "私は飛ぶほうが好きだ。では、また。", "I like flying better. Well then, see you."]
     ]
   }

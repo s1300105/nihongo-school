@@ -42,7 +42,7 @@
     ["村にお寺がありますか。", "Is there a temple in the village?", ["お寺が村にありますか。"]],
     ["お寺に行ったことがありますか。", "Have you ever been to a temple?"],
     ["山に登ったことがありますか。", "Have you ever climbed a mountain?"],
-    ["はい、二回登ったことがあります。", "Yes, I've climbed one twice."],
+    ["はい、二回登ったことがあります。", "Yes, I've climbed one twice.", ["ええ、二回登ったことがあります。"]],
     ["てんぐさんに会ったことがありますか。", "Have you ever met Tengu?"],
     ["いいえ、てんぐさんに会ったことがありません。", "No, I've never met Tengu."],
     ["温泉に入ったことがあります。", "I've been in a hot spring."],

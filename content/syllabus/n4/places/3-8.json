@@ -19,7 +19,7 @@
     }
   },
   "sentences": [
-    ["行く所を決めました。", "I decided where to go."],
+    ["行く所を決めました。", "I decided where to go.", ["行くところを決めました。"]],
     ["名前を決めましょう。", "Let's decide on a name."],
     ["まだ決めていません。", "I haven't decided yet."],
     ["ワラシさんが決めます。", "Warashi will decide."],
@@ -39,7 +39,7 @@
     ["今週は予定が多いです。", "I have a lot of plans this week."],
     ["大切な予定があります。", "I have important plans."],
     ["旅行をやめました。", "I called off the trip."],
-    ["雨ですから、散歩をやめます。", "It's raining, so I'll skip the walk."],
+    ["雨ですから、散歩をやめます。", "It's raining, so I'll skip the walk.", ["雨ですので、散歩をやめます。"]],
     ["喧嘩をやめましょう。", "Let's stop fighting."],
     ["勉強を続けます。", "I'll keep studying."],
     ["日本語を続けましょう。", "Let's keep going with Japanese."],

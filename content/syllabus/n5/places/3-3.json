@@ -40,7 +40,7 @@
     ["時間はかかりますか。", "Does it take long?"],
     ["駅まで時間はかかりませんよ。", "It doesn't take long to get to the station.", ["駅まで時間はかかりません。"]],
     ["電車は九時からですか。", "Do the trains run from 9:00?"],
-    ["はい、午前九時から午後五時までです。", "Yes, from 9:00 a.m. to 5:00 p.m."],
+    ["はい、午前九時から午後五時までです。", "Yes, from 9:00 a.m. to 5:00 p.m.", ["ええ、午前九時から午後五時までです。"]],
     ["電車は五時までです。", "The trains run until 5:00."],
     ["電車は五時までですか。", "Do the trains run until 5:00?"],
     ["電車は町まで行きます。", "The train goes as far as the town."],

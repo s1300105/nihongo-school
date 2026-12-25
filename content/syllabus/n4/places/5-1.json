@@ -19,7 +19,7 @@
   "sentences": [
     ["海の向こうに島があります。", "There's an island across the sea.", ["島が海の向こうにあります。"]],
     ["島は小さいです。", "The island is small."],
-    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。", "島にたくさんみかんの木があります。", "みかんの木がたくさん、島にあります。"]],
+    ["島にみかんの木がたくさんあります。", "There are lots of mandarin orange trees on the island.", ["みかんの木が島にたくさんあります。", "島にたくさんみかんの木があります。", "みかんの木がたくさん、島にあります。", "島にみかんの木がいっぱいあります。", "みかんの木が島にいっぱいあります。", "島にいっぱいみかんの木があります。", "みかんの木がいっぱい、島にあります。"]],
     ["この島に住みたいです。", "I want to live on this island."],
     ["船は島に向かいます。", "The boat heads for the island."],
     ["私たちは港に向かいました。", "We headed for the harbor.", ["港に向かいました。"]],
@@ -51,12 +51,12 @@
     ["かっぱさんは港に向かいました。", "Kappa headed for the harbor."],
     ["道をまっすぐ進んでください。", "Please go straight along the road.", ["まっすぐ道を進んでください。"]],
     ["急行に乗り換えました。", "I changed to an express."],
-    ["子どもは乗り物が好きです。", "Children like vehicles."],
+    ["子どもは乗り物が好きです。", "Children like vehicles.", ["子供は乗り物が好きです。"]],
     ["急行で町に行きました。", "I went to town on an express.", ["町に急行で行きました。"]],
     ["兄はオートバイに乗ります。", "My brother rides a motorbike."],
     ["汽車で旅行しました。", "I traveled by steam train."],
     ["船で島を回ってみました。", "I tried going around the island by boat.", ["島を船で回ってみました。"]],
-    ["とうとう島に着きました。", "At last we arrived at the island.", ["島にとうとう着きました。"]],
+    ["とうとう島に着きました。", "At last we arrived at the island.", ["島にとうとう着きました。", "やっと島に着きました。", "島にやっと着きました。"]],
     ["あれは何という島ですか。", "What is that island over there called?"],
     ["島に行くなら、船がいいです。", "If you're going to the island, taking a boat is a good idea."],
     ["急行が事故で遅れました。", "The express was late because of an accident.", ["事故で急行が遅れました。"]]

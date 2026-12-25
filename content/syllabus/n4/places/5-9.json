@@ -17,7 +17,7 @@
   "sentences": [
     ["変な音が聞こえます。", "I can hear a strange sound."],
     ["この魚は変な形ですね。", "This fish has a strange shape.", ["この魚は変な形です。"]],
-    ["かっぱさんの絵は少し変です。", "Kappa's picture is a little odd."],
+    ["かっぱさんの絵は少し変です。", "Kappa's picture is a little odd.", ["かっぱさんの絵はちょっと変です。"]],
     ["船を青く塗りました。", "I painted the boat blue.", ["青く船を塗りました。"]],
     ["パンにジャムを塗ります。", "I spread jam on bread.", ["ジャムをパンに塗ります。"]],
     ["門を白く塗りましょう。", "Let's paint the gate white.", ["白く門を塗りましょう。"]],

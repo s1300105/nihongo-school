@@ -73,7 +73,7 @@
     ["この豚肉をください。", "This pork, please.", ["この豚肉をおねがいします。"]],
     ["その牛肉を二つおねがいします。", "Two packs of that beef, please.", ["その牛肉を二つください。"]],
     ["牛肉は高いですか。", "Is beef expensive?"],
-    ["はい、牛肉は高いです。", "Yes, beef is expensive."],
+    ["はい、牛肉は高いです。", "Yes, beef is expensive.", ["ええ、牛肉は高いです。"]],
     ["日本の牛肉は高いです。", "Japanese beef is expensive."],
     ["外国の豚肉は安いです。", "Foreign pork is cheap."],
     ["この大きい牛肉は三千円です。", "This big piece of beef is 3,000 yen.", ["この大きな牛肉は三千円です。"]],

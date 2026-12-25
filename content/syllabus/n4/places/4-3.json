@@ -21,7 +21,7 @@
   "sentences": [
     ["猫が逃げました。", "The cat ran away."],
     ["魚が逃げました。", "The fish got away."],
-    ["高い所に逃げます。", "We'll run to high ground."],
+    ["高い所に逃げます。", "We'll run to high ground.", ["高いところに逃げます。"]],
     ["かっぱさんは川に逃げました。", "Kappa escaped into the river."],
     ["火を付けました。", "I lit a fire."],
     ["火が強いです。", "The fire is strong."],
@@ -51,7 +51,7 @@
     ["事故に注意してください。", "Please watch out for accidents."],
     ["台風が来たら、灯台に逃げてください。", "If the typhoon comes, run to the lighthouse."],
     ["もし火事になったら、外に出ます。", "If there's a fire, I'll go outside."],
-    ["水が増えたら、高い所に行きましょう。", "If the water rises, let's go somewhere high."],
+    ["水が増えたら、高い所に行きましょう。", "If the water rises, let's go somewhere high.", ["水が増えたら、高いところに行きましょう。"]],
     ["電灯がなくなったら、火を使います。", "If the lamps run out, we'll use fire."],
     ["庭に花がいっぱいあります。", "There are lots of flowers in the garden.", ["庭にいっぱい花があります。", "花が庭にいっぱいあります。", "花がいっぱい庭にあります。", "いっぱい庭に花があります。", "いっぱい花が庭にあります。"]],
     ["火事の場合は、外に逃げてください。", "In case of fire, please get outside."],

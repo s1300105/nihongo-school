@@ -60,7 +60,7 @@
     ["いいえ、安いんです。四百円です。", "No, it's cheap. It's 400 yen.", ["いいえ、安いです。四百円です。"]],
     ["私のアパートは駅の近くです。", "My apartment is near the station."],
     ["駅の前に新しいアパートがあります。", "There's a new apartment building in front of the station.", ["新しいアパートが駅の前にあります。"]],
-    ["今月は、よく頭が痛いです。", "This month my head often hurts."]
+    ["今月は、よく頭が痛いです。", "This month my head often hurts.", ["今月は頭がよく痛いです。"]]
   ],
   "dialogue": [
     ["kappa", "足が痛いんです。今日、三時間歩きました。", "My feet hurt. I walked for three hours today."],

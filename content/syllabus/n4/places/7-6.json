@@ -42,7 +42,7 @@
     ["丁寧に説明したのに、客は怒りました。", "Even though I explained carefully, the guest got angry."],
     ["公務員の客は、丁寧な人でした。", "The guest who works for the government was a polite person."],
     ["不便でも、静かな町が好きです。", "Even if it's inconvenient, I like a quiet town."],
-    ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone.", ["複雑なのに、猫又さんは予約を全部一人で見ました。", "複雑なのに、猫又さんは予約を一人で全部見ました。"]],
+    ["複雑なのに、猫又さんは一人で予約を全部見ました。", "Even though it's complicated, Nekomata checked all the bookings alone.", ["複雑なのに、猫又さんは予約を全部一人で見ました。", "複雑なのに、猫又さんは予約を一人で全部見ました。", "複雑なのに、猫又さんは一人で全部予約を見ました。", "複雑なのに、猫又さんは全部一人で予約を見ました。"]],
     ["遅れたのは、仕方がありません。", "Being late can't be helped."],
     ["丁寧に話すのは、難しいです。", "Speaking politely is difficult."],
     ["急いで来たのに、部屋がありませんでした。", "Even though I hurried here, there was no room."],

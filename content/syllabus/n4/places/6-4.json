@@ -14,7 +14,7 @@
   },
   "sentences": [
     ["小さい魚を捕まえました。", "I caught a little fish."],
-    ["かっぱさんは魚をたくさん捕まえました。", "Kappa caught a lot of fish."],
+    ["かっぱさんは魚をたくさん捕まえました。", "Kappa caught a lot of fish.", ["かっぱさんはたくさん、魚を捕まえました。"]],
     ["虫を捕まえるのは難しいです。", "Catching bugs is hard."],
     ["猫を捕まえてください。", "Please catch the cat."],
     ["魚に触りました。", "I touched the fish."],
@@ -29,7 +29,7 @@
     ["競争に勝ちました。", "I won the race."],
     ["おもちゃをもらいました。", "I got a toy."],
     ["子どもはおもちゃで遊びます。", "The child plays with toys."],
-    ["おもちゃの店がたくさんあります。", "There are lots of toy stalls."],
+    ["おもちゃの店がたくさんあります。", "There are lots of toy stalls.", ["たくさんおもちゃの店があります。"]],
     ["ゆっくり捕まえなさい。", "Catch them slowly."],
     ["魚に手で触らないようにしなさい。", "Make sure you don't touch the fish with your hands.", ["手で魚に触らないようにしなさい。"]],
     ["早く寝なさい。", "Go to bed early."],

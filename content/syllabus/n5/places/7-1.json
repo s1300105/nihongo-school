@@ -24,7 +24,7 @@
     ["あれは温泉ですか。", "Is that over there the hot spring?"],
     ["はい、あれは有名な温泉ですよ。", "Yes, that over there is a famous hot spring.", ["はい、あれは有名な温泉です。"]],
     ["温泉は午前六時から午後十一時までです。", "The hot spring is open from 6:00 a.m. to 11:00 p.m."],
-    ["かっぱさんと一緒に温泉に行きます。", "I'm going to the hot spring with Kappa.", ["温泉にかっぱさんと一緒に行きます。", "一緒にかっぱさんと温泉に行きます。"]],
+    ["かっぱさんと一緒に温泉に行きます。", "I'm going to the hot spring with Kappa.", ["温泉にかっぱさんと一緒に行きます。", "一緒にかっぱさんと温泉に行きます。", "かっぱさんと温泉に一緒に行きます。"]],
     ["温泉の入口で靴を脱ぎます。", "We take off our shoes at the entrance of the hot spring.", ["靴を温泉の入口で脱ぎます。"]],
     ["温泉の前で写真を撮ってもいいですか。", "May I take a photo in front of the hot spring?", ["写真を温泉の前で撮ってもいいですか。"]],
     ["お風呂は大きいですね。", "The bath is big, isn't it?"],

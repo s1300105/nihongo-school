@@ -36,7 +36,7 @@
     ["一億円はすごいですね。", "100 million yen is amazing.", ["一億円はすごいです。"]],
     ["町の人口は一億じゃありません。", "The town's population isn't 100 million."],
     ["レジで払ってください。", "Please pay at the register."],
-    ["レジの前に人がたくさんいます。", "There are lots of people in front of the register.", ["人がレジの前にたくさんいます。"]],
+    ["レジの前に人がたくさんいます。", "There are lots of people in front of the register.", ["人がレジの前にたくさんいます。", "レジの前にたくさん、人がいます。"]],
     ["ここでお土産を買うことができます。", "You can buy souvenirs here.", ["お土産をここで買うことができます。"]],
     ["島のみかんは町に送ることができます。", "You can send the island's mandarin oranges to town."],
     ["レジで払うことができます。", "You can pay at the register."],

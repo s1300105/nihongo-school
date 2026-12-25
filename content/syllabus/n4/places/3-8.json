@@ -49,7 +49,7 @@
     ["この道は駅まで続きます。", "This road goes on to the station."],
     ["来年、大学を卒業します。", "I'll graduate from university next year.", ["大学を来年卒業します。"]],
     ["卒業はいつですか。", "When is your graduation?"],
-    ["弟は四月に入学しました。", "My younger brother started school in April."],
+    ["弟は四月に入学しました。", "My younger brother started school in April.", ["四月に弟は入学しました。"]],
     ["入学の写真を写しました。", "I took a photo to mark the start of school."],
     ["この家に残ることにしました。", "I decided to stay in this house."],
     ["引っ越さないことにしました。", "I decided not to move."],

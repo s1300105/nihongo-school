@@ -55,7 +55,7 @@
     ["妹は小学校の一年生です。", "My younger sister is in the first year of elementary school."],
     ["中学校で英語を勉強しました。", "I studied English at junior high.", ["英語を中学校で勉強しました。"]],
     ["高校まで歩いて行きます。", "I walk to high school."],
-    ["高校生がたくさん来ました。", "Lots of high school students came."],
+    ["高校生がたくさん来ました。", "Lots of high school students came.", ["たくさん、高校生が来ました。"]],
     ["漫画はおもしろいです。", "Manga is fun."],
     ["校長先生に会いました。", "I met the principal."],
     ["校長は講堂で話しました。", "The principal spoke in the hall."],

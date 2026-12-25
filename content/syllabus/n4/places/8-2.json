@@ -50,7 +50,7 @@
     ["この町の産業は、お茶です。", "This town's industry is green tea."],
     ["古い町には、いろいろな産業があります。", "The old town has all kinds of industries."],
     ["この町は、お茶の生産で有名です。", "This town is famous for producing green tea."],
-    ["お茶の生産は、春に始まります。", "Green tea production starts in spring."],
+    ["お茶の生産は、春に始まります。", "Green tea production starts in spring.", ["春にお茶の生産は始まります。"]],
     ["湖は、この道の向こうにあるはずです。", "The lake should be beyond this road."],
     ["獏さんはもう着いたはずです。", "Baku should have arrived already."],
     ["夜は、湖のそばは涼しいはずです。", "It should be cool by the lake at night."],

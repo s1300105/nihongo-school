@@ -52,7 +52,7 @@
     ["その時計は高いですか。", "Is that watch expensive?"],
     ["私の時計は安いです。", "My watch is cheap."],
     ["この時計は二千円です。", "This watch is 2,000 yen."],
-    ["今、ちょうど三時です。", "It's exactly 3:00 now."],
+    ["今、ちょうど三時です。", "It's exactly 3:00 now.", ["ちょうど今、三時です。"]],
     ["電車は十一時ちょうどです。", "The train is at exactly 11:00."],
     ["ちょうど十二時ですね。", "It's exactly 12:00, isn't it?"],
     ["たぬきさん、ちょうど五時ですよ。", "Tanuki, it's exactly 5:00.", ["たぬきさん、ちょうど五時です。"]],

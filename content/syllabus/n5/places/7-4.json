@@ -70,7 +70,7 @@
     ["体が痛いです。病気ですか。", "My body aches. Am I ill?"],
     ["目が痛いですから、病院に行きます。", "My eyes hurt, so I'll go to the hospital."],
     ["口が痛いですから、薬を飲みます。", "My mouth hurts, so I'll take some medicine."],
-    ["風邪で、鼻が痛いです。", "My nose hurts from a cold."]
+    ["風邪で、鼻が痛いです。", "My nose hurts from a cold.", ["鼻が風邪で痛いです。"]]
   ],
   "dialogue": [
     ["tanuki", "お友達は大丈夫ですか。", "Is your friend all right?"],

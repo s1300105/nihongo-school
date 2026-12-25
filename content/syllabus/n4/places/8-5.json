@@ -63,7 +63,9 @@
     ["今、日記を書いているところです。", "I'm just writing my diary now.", ["日記を今、書いているところです。"]],
     ["去年、日記を書きはじめました。", "I started writing a diary last year.", ["日記を去年書きはじめました。"]],
     ["先生は、リポートを書くように言いました。", "The teacher told us to write a report."],
-    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."]
+    ["弟は小説を読んでばかりいます。", "My younger brother does nothing but read novels."],
+    ["政治のリポートを書きました。", "I wrote a report on politics."],
+    ["工業の歴史をリポートに書きます。", "I'll write about the history of manufacturing in a report.", ["リポートに工業の歴史を書きます。"]]
   ],
   "dialogue": [
     ["you", "かばんから、旅行の日記を引き出しますね。", "I'll pull my travel diary out of my bag."],

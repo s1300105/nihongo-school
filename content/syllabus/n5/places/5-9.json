@@ -69,7 +69,9 @@
     ["お茶を飲みました。それから、駅に行きました。", "I drank green tea. Then I went to the station."],
     ["この店は狭いです。しかし、人が多いです。", "This shop is cramped. However, there are a lot of people."],
     ["あの橋は低いです。でも、丈夫です。", "That bridge over there is low. But it's sturdy."],
-    ["違います。でも、いい質問です。", "That's not right. But it's a good question."]
+    ["違います。でも、いい質問です。", "That's not right. But it's a good question."],
+    ["店は狭いですが、いい店です。", "The shop is small, but it's a good shop."],
+    ["日本語の授業は楽しいです。", "Japanese class is fun."]
   ],
   "dialogue": [
     ["chochin", "今日の祭りはとても楽しかったです！", "Today's festival was great fun!"],

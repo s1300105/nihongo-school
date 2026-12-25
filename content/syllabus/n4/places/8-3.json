@@ -52,7 +52,9 @@
     ["ああ、いい機会です。", "Ah, this is a good opportunity."],
     ["朝ご飯を食べないで、研究室に行きました。", "I went to the lab without eating breakfast."],
     ["獏さんにいい経験をしてほしいです。", "I want Baku to have good experiences."],
-    ["夢を研究するために、本を読みます。", "I read books to study dreams."]
+    ["夢を研究するために、本を読みます。", "I read books to study dreams."],
+    ["大学で法律の研究をします。", "I'll do research on law at university.", ["法律の研究を大学でします。"]],
+    ["町の産業を研究します。", "I research the town's industries."]
   ],
   "dialogue": [
     ["baku", "六時を過ぎましたね。空が赤いです。", "It's past six. The sky is red."],

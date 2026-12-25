@@ -75,7 +75,8 @@
     ["では、皆さん、ありがとうございました。", "Well then, thank you, everyone."],
     ["みんなの話は本当です。", "Everyone's story is true."],
     ["明日はみんな忙しいでしょう。", "Everyone will probably be busy tomorrow.", ["みんな明日は忙しいでしょう。"]],
-    ["自分で朝ご飯を作らなくちゃいけない。", "I have to make breakfast by myself.", ["朝ご飯を自分で作らなくちゃいけない。"]]
+    ["自分で朝ご飯を作らなくちゃいけない。", "I have to make breakfast by myself.", ["朝ご飯を自分で作らなくちゃいけない。"]],
+    ["友達にみかんを二キログラムあげました。", "I gave my friend two kilograms of mandarin oranges.", ["みかんを友達に二キログラムあげました。", "みかんを二キログラム友達にあげました。", "友達に二キログラムみかんをあげました。"]]
   ],
   "dialogue": [
     ["tengu", "皆さん、おはよう。ここが山の上だ。", "Morning, everyone. This is the top of the mountain."],

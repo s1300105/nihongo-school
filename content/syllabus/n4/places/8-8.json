@@ -54,7 +54,8 @@
     ["やっぱり、古い町はあの山の向こうにあるはずです。", "The old town should be on the other side of that mountain over there after all.", ["古い町は、やっぱりあの山の向こうにあるはずです。"]],
     ["時々、うちに帰りたくなることがあります。", "Sometimes I feel like going home."],
     ["うちに帰ろうとしましたが、道がわかりませんでした。", "I tried to go home, but I didn't know the way."],
-    ["早くうちに帰れるといいですね。", "I hope you can go home soon.", ["早くうちに帰れるといいです。", "うちに早く帰れるといいですね。", "うちに早く帰れるといいです。"]]
+    ["早くうちに帰れるといいですね。", "I hope you can go home soon.", ["早くうちに帰れるといいです。", "うちに早く帰れるといいですね。", "うちに早く帰れるといいです。"]],
+    ["特に、米の生産が盛んです。", "Rice production is especially active.", ["米の生産が特に盛んです。"]]
   ],
   "dialogue": [
     ["kappa", "見て！遠くに、古い町が見えるよ。", "Look! You can see the old town far away."],

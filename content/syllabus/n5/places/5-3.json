@@ -65,7 +65,8 @@
     ["黒い紙を二枚ください。", "Two sheets of black paper, please."],
     ["この鉛筆は太いです。", "This pencil is thick."],
     ["このボールペンは太いですね。", "This ballpoint pen is thick, isn't it?"],
-    ["太い鉛筆で名前を書きます。", "I write my name with a thick pencil.", ["名前を太い鉛筆で書きます。"]]
+    ["太い鉛筆で名前を書きます。", "I write my name with a thick pencil.", ["名前を太い鉛筆で書きます。"]],
+    ["警官の自転車は白いです。", "The police officer's bicycle is white."]
   ],
   "dialogue": [
     ["chochin", "祭りの提灯です。何色が好きですか。", "These are festival lanterns. What color do you like?"],

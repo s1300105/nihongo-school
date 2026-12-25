@@ -64,7 +64,10 @@
     ["大使館は駅の近くにあります。", "The embassy is near the station."],
     ["国の大使館に行ったことがあります。", "I've been to my country's embassy."],
     ["町で、大使館に行ったり、買い物をしたりしました。", "In the town I went to the embassy, did some shopping and so on."],
-    ["デパートに行ったあとで、喫茶店で休みました。", "After going to the department store, I rested at a coffee shop."]
+    ["デパートに行ったあとで、喫茶店で休みました。", "After going to the department store, I rested at a coffee shop."],
+    ["この喫茶店で、たばこを吸ってもいいですか。", "May I smoke cigarettes at this coffee shop?", ["たばこをこの喫茶店で吸ってもいいですか。"]],
+    ["銀行の隣にアパートがあります。", "There's an apartment building next to the bank.", ["アパートが銀行の隣にあります。"]],
+    ["デパートで花瓶を買いました。", "I bought a vase at the department store.", ["花瓶をデパートで買いました。"]]
   ],
   "dialogue": [
     ["tanuki", "国では、家の近くにデパートがありますか。", "Back in your country, is there a department store near your home?"],

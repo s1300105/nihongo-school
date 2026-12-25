@@ -69,7 +69,8 @@
     ["細い鉛筆をください。", "A thin pencil, please.", ["細い鉛筆をおねがいします。"]],
     ["細い道を歩きました。", "I walked along a narrow road."],
     ["なぜ冬は花が咲きませんか。", "Why don't flowers bloom in winter?"],
-    ["誰か花火を見ましたか。", "Did anyone see the fireworks?"]
+    ["誰か花火を見ましたか。", "Did anyone see the fireworks?"],
+    ["昨夜は暖かかったです。", "It was warm last night."]
   ],
   "dialogue": [
     ["chochin", "春と夏と秋と冬です。どれが好きですか。", "Spring, summer, autumn and winter. Which one do you like?"],

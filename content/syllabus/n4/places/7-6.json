@@ -56,7 +56,9 @@
     ["仕方がありません。適当な部屋を探します。", "It can't be helped. I'll look for a suitable room."],
     ["金持ちの客は、部屋が不便だと言いました。", "The rich guest said the room was inconvenient."],
     ["数学の問題は複雑です。", "Math problems are complicated."],
-    ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."]
+    ["仕方がないので、外で寝ることにしました。", "It can't be helped, so we decided to sleep outside."],
+    ["この法律は複雑です。", "This law is complicated."],
+    ["御主人は公務員ですか。", "Is your husband a government worker?"]
   ],
   "dialogue": [
     ["guest", "こんばんは。予約したのに、部屋がありませんか。", "Good evening. I booked, but is there no room?"],

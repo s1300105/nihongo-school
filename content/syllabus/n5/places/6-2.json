@@ -67,7 +67,9 @@
     ["弟のポケットは小さいです。", "My younger brother's pocket is small."],
     ["妹は靴下が好きです。", "My younger sister likes socks."],
     ["このコートはポケットが大きいです。", "This coat has big pockets."],
-    ["兄の話はいつもつまらないです。", "My older brother's stories are always boring."]
+    ["兄の話はいつもつまらないです。", "My older brother's stories are always boring."],
+    ["兄は毎晩、ギターを弾きます。", "My older brother plays the guitar every night.", ["毎晩、兄はギターを弾きます。", "兄はギターを毎晩弾きます。"]],
+    ["兄の靴下は厚いです。", "My older brother's socks are thick."]
   ],
   "dialogue": [
     ["kappa", "あそこに船の人の家族が住んでいます。", "The boatman's family lives over there."],

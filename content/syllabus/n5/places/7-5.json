@@ -55,7 +55,10 @@
     ["冷蔵庫の水を飲んでもいいですか。", "May I drink the water in the fridge?"],
     ["ストーブは本棚の横にあります。", "The heater is beside the bookshelf."],
     ["門は午後十一時に閉まります。", "The gate closes at 11:00 p.m."],
-    ["電気がつきません。困りました。", "The light won't come on. I'm in trouble."]
+    ["電気がつきません。困りました。", "The light won't come on. I'm in trouble."],
+    ["冷蔵庫に紙を貼りました。", "I stuck a piece of paper on the refrigerator.", ["紙を冷蔵庫に貼りました。"]],
+    ["机の上に花瓶があります。", "There's a vase on the desk.", ["花瓶が机の上にあります。"]],
+    ["机の上に厚い本があります。", "There's a thick book on the desk.", ["厚い本が机の上にあります。"]]
   ],
   "dialogue": [
     ["tanuki", "ここがお部屋です。", "This is your room."],

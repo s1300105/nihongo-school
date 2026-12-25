@@ -62,7 +62,9 @@
     ["高すぎますから、買いません。", "It's too expensive, so I won't buy it."],
     ["暑いので、窓を開けます。", "It's hot, so I'll open the window."],
     ["病気は大変ですね。", "Being ill is tough, isn't it?"],
-    ["店は早く閉まります。", "The shop closes early."]
+    ["店は早く閉まります。", "The shop closes early."],
+    ["今晩は寒いので、ストーブをつけます。", "It's cold tonight, so I'll turn on the heater."],
+    ["廊下が汚いですね。", "The hallway is dirty, isn't it?"]
   ],
   "dialogue": [
     ["tanuki", "晩ご飯です。今晩は魚と肉と野菜です。どうぞ。", "Here's dinner. Tonight it's fish, meat and vegetables. Please, go ahead."],

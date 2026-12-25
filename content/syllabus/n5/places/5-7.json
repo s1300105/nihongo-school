@@ -63,7 +63,10 @@
     ["問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],
     ["わかりました。雪ですね！", "I've got it. It's snow, right?"],
     ["その質問にもう一度答えます。", "I'll answer that question again.", ["もう一度その質問に答えます。"]],
-    ["日本語のテストは何時からですか。", "What time does the Japanese test start?"]
+    ["日本語のテストは何時からですか。", "What time does the Japanese test start?"],
+    ["授業で質問に答えました。", "I answered a question in class.", ["質問に授業で答えました。"]],
+    ["この厚い本で言葉を習います。", "I learn words with this thick book.", ["言葉をこの厚い本で習います。"]],
+    ["クラスのテストは難しかったです。", "The class test was difficult."]
   ],
   "dialogue": [
     ["chochin", "問題です。冬にふります。白いです。何ですか。", "Here's a riddle. It falls in winter. It's white. What is it?"],

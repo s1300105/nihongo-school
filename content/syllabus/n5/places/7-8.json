@@ -52,7 +52,9 @@
     ["お風呂から出て、歯を磨きます。", "I'll get out of the bath and brush my teeth."],
     ["熱い牛乳を飲みたいです。", "I want to drink hot milk."],
     ["歯が痛いですから、病院に行きます。", "My tooth hurts, so I'll go to the hospital."],
-    ["猫は熱い物が嫌いです。", "Cats don't like hot things."]
+    ["猫は熱い物が嫌いです。", "Cats don't like hot things."],
+    ["耳が冷たいですね。", "Your ears are cold, aren't they?"],
+    ["冷蔵庫に冷たい水があります。", "There's cold water in the refrigerator.", ["冷たい水が冷蔵庫にあります。"]]
   ],
   "dialogue": [
     ["tanuki", "熱いお茶をどうぞ。冷たい水もありますよ。", "Have some hot green tea. There's cold water too."],

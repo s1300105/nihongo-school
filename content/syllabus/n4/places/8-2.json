@@ -94,9 +94,9 @@
     ["What can you see at the end?", "A big lake", "A big castle", "A lighthouse"]
   ],
   "homework": [
-    ["湖は、この道の向こうに[あるのはず]です。", "あるはず", "あったはず", "The lake should be beyond this road.", "A verb goes straight before はず: あるはずです."],
+    ["湖は、この道の向こうに[あるのはず]です。", "あるはず", "ありはず", "The lake should be beyond this road.", "A verb goes straight before はず: あるはずです."],
     ["獏さんはもう[着きますはず]です。", "着いたはず", "着くのはず", "Baku should have arrived already.", "Use the plain form before はず; for something already done, the た-form: 着いたはずです."],
-    ["夜は、湖のそばは[涼しいなはず]です。", "涼しいはず", "涼しかったはず", "It should be cool by the lake at night.", "An い-adjective goes straight before はず: 涼しいはずです."],
+    ["夜は、湖のそばは[涼しいなはず]です。", "涼しいはず", "涼しいだはず", "It should be cool by the lake at night.", "An い-adjective goes straight before はず: 涼しいはずです."],
     ["獏さんは、夢[以上]、何も食べません。", "以外", "以下", "Baku eats nothing except dreams.", "“Except” is 以外; 以上 means “or more”."]
   ],
   "translate": [
@@ -109,7 +109,7 @@
     {"title": "The stone sign", "lines": [
       ["道に、古い石がありました。", "There was an old stone by the road."],
       ["石に、「湖まで二キロ」と書いてありました。", "On the stone, it said “Two kilometers to the lake.”"],
-      ["獏さんは「湖は、この道の向こうに[あるのはず]です」と言いました。", "あるはず", "あったはず", "Baku said, “The lake should be beyond this road.”", "A verb goes straight before はず: あるはずです."]
+      ["獏さんは「湖は、この道の向こうに[あるのはず]です」と言いました。", "あるはず", "ありはず", "Baku said, “The lake should be beyond this road.”", "A verb goes straight before はず: あるはずです."]
     ]},
     {"title": "The lake", "lines": [
       ["少し歩くと、[あれ]大きい湖が見えました。", "あんな", "あそこ", "After walking a little, we saw such a big lake.", "あれ alone can't modify 大きい湖. Use あんな."],

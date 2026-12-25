@@ -72,7 +72,7 @@
     ["What will you do after the trip?", "Go home and read the diary again", "Send some oranges to Kappa", "Write a letter to Oni"]
   ],
   "homework": [
-    ["[特別に]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” is 特に; 特別に means “in a special way”."],
+    ["[特]、灯台の町が楽しかったです。", "特に", "特な", "The lighthouse town was especially fun.", "“Especially” always has に: 特に."],
     ["[例え]、カサさんの茶屋や、鬼さんのお祭りです。", "例えば", "例えて", "For example, Kasa's teahouse and Oni's festival.", "“For example” is 例えば."],
     ["[なるほどに]、よくわかりました。", "なるほど", "なるほどで", "I see, that makes sense now.", "なるほど is used alone, with no particle."],
     ["[うちに]村は、川のそばにあります。", "うちの", "うちが", "My village is by the river.", "Before a noun, “my / our” is うちの."]

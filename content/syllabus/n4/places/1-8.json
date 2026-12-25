@@ -90,7 +90,7 @@
     ["十二時[まで]届けます。", "までに", "から", "I'll deliver it by 12:00.", "For a time limit (by), use までに; まで is “until” and goes with things that last, like waiting."],
     ["船の出発[を]間に合いました。", "に", "が", "We were in time for the ship's departure.", "What you are in time for takes に: 出発に間に合う."],
     ["会議[を]遅れました。", "に", "で", "I was late for the meeting.", "What you are late for takes に: 会議に遅れる."],
-    ["最後[を]お茶を飲みました。", "に", "で", "At the end we drank green tea.", "最後に means “at the end, last”, with に."]
+    ["最後[を]お茶を飲みました。", "に", "が", "At the end we drank green tea.", "最後に means “at the end, last”, with に."]
   ],
   "translate": [
     ["The ship leaves at 11:00.", "船は十一時に[着きます]。", "出発します", "出発ます", "The teacher wrote “leaves”, so it is 出発します; 着きます means arrives."],

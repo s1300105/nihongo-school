@@ -76,7 +76,7 @@
     ["ここでお土産を[買う]ができます。", "買うこと", "買いこと", "You can buy souvenirs here.", "“Can” is the dictionary form + ことができます: 買うことができます."],
     ["レジで[払いこと]ができます。", "払うこと", "払ったこと", "You can pay at the register.", "Before ことができる, use the dictionary form: 払うこと."],
     ["お金[が]払いました。", "を", "に", "I paid the money.", "What you pay takes を: お金を払いました."],
-    ["百円[に]足してください。", "を", "が", "Please add 100 yen.", "What you add takes を."]
+    ["百円[が]足してください。", "を", "で", "Please add 100 yen.", "What you add takes を."]
   ],
   "translate": [
     ["The price is 300 yen.", "[おつり]は三百円です。", "ねだん", "ねだんな", "The teacher wrote “price”, so it is ねだん; おつり is change."],

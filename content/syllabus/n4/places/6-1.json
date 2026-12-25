@@ -72,7 +72,7 @@
   ],
   "homework": [
     ["鬼さんに太鼓を[打つほしい]です。", "打ってほしい", "打ちほしい", "I want Oni to play the drum.", "Use the て-form before ほしい: 打ってほしいです."],
-    ["みんな[が]会場に集まってほしいです。", "に", "を", "I want everyone to gather at the venue.", "The person you want to do it takes に."],
+    ["みんな[を]会場に集まってほしいです。", "に", "へ", "I want everyone to gather at the venue.", "The person you want to do it takes に."],
     ["人がたくさん[集めました]。", "集まりました", "集まるました", "Lots of people gathered.", "People gather by themselves (が), so it is 集まる."],
     ["子どもたちを[集まりました]。", "集めました", "集めるました", "I gathered the children.", "You gathered them (を), so it is 集める."]
   ],

@@ -71,7 +71,7 @@
     ["さ来年、国に帰ります。", "I'll go back to my country the year after next.", ["さ来年、国へ帰ります。", "国にさ来年帰ります。", "国へさ来年帰ります。"]],
     ["友達はさ来年、日本に来ます。", "My friend is coming to Japan the year after next.", ["友達はさ来年、日本へ来ます。", "友達は日本にさ来年来ます。", "さ来年友達は日本に来ます。", "友達は日本へさ来年来ます。", "さ来年友達は日本へ来ます。"]],
     ["さ来年も、この山に登るつもりです。", "I plan to climb this mountain the year after next too."],
-    ["来年、アパートに住むつもりです。", "I plan to live in an apartment next year."]
+    ["来年、アパートに住むつもりです。", "I plan to live in an apartment next year.", ["アパートに来年住むつもりです。"]]
   ],
   "dialogue": [
     ["tengu", "ようこそ。私がてんぐです。", "Welcome. I am Tengu."],

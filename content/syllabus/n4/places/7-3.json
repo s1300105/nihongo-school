@@ -83,7 +83,7 @@
     ["There's no suitable room.", "[失敗]な部屋がありません。", "適当", "適当い", "The teacher wrote “suitable”, so it is 適当な; 失敗 is a mistake."],
     ["That luggage is in the way, isn't it?", "その荷物は[適当]ですね。", "じゃま", "じゃまな", "The teacher wrote “in the way”, so it is じゃまです; 適当 means suitable."],
     ["Please apologize to Kappa.", "かっぱさんに[聞いて]ください。", "謝って", "謝るて", "The teacher wrote “apologize”, so it is 謝って; 聞いて means ask."],
-    ["Apparently there are a lot of guests tonight.", "今夜は客が多い[です]。", "らしいです", "つもりです", "“Apparently” is らしい: you heard it from someone. 多いです says you know it yourself."]
+    ["Apparently there are a lot of guests tonight.", "今夜は客が多い[です]。", "らしいです", "つもりです", "“Apparently” is らしいです, which marks this as something you heard or inferred. 多いです simply states it."]
   ],
   "essay": [
     {"title": "One room short", "lines": [

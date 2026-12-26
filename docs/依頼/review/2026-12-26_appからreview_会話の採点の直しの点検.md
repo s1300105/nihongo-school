@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-app |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-26 |
 | 受けた日 | 2026-12-27 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-27 |
+| PR | #1071 |
 | 関係する文書 | [#1071](https://github.com/s1300105/nihongo-school/pull/1071)、[会話で反対の意味も通る採点](../app/2026-12-26_reviewからapp_会話で反対の意味も通る採点.md) |
 
 [#1071](https://github.com/s1300105/nihongo-school/pull/1071) で、電話と道での出会いの「言う」の採点（`apps/web/src/lib/lesson/kana.ts` の `saidLine`）を直しました。点検をお願いします。

@@ -66,6 +66,8 @@ const BY_BOTH: [RegExp, RegExp, string[]][] = [
   [/^/, /^(?:光|音|声|におい|手紙|電話|連絡|返事)/, ["から", "の"]],
   // 猫又さんに・猫又さんから起こされました (not 生まれました)
   [/^/, /^[^、。]*(?<!生)[かさたなまらわばが]れ(?:ま|た|て|る)/, ["に", "から"]],
+  // この旅館に・この旅館は泊まれます
+  [/^/, /^(?:泊まれ|行け|入れ|乗れ|登れ|来られ)/, ["に", "は", "も"]],
   // 去年と・去年に比べて, 三と・三に五を足す, みかんと・みかんにお茶は合います
   [/^/, /^[^、。]*(?:比べ|足[さしすせそ]|合[いうえおっわ]|話をし)/, ["と", "に"]],
   // 砂の中で・中に光っています, 町で・町に家を建てる
@@ -826,7 +828,8 @@ export function makeKit(ctx: KitContext) {
   /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`), those mixed up with its
    * own first: それ and どれ beside これ, 来ます beside 行きます. A spare tile never makes a second right answer: へ beside に
    * (町に行きます・町へ行きます), は or も where nothing is the topic yet, ね, or それ beside あれ when the English is only
-   * "that"; and when the sentence is heard, a tile that sounds like one of its own (誰・だれ, 雨・飴). */
+   * "that"; and when the sentence is heard, a tile that sounds like one of its own (誰・だれ, 雨・飴). The rest holds
+   * for a heard one too: with the sound off, its English is shown instead (components/play/player.tsx). */
   const build = (s: BuiltSentence, heard: boolean): Exercise => {
     const own = new Set(s.tiles.map(plain));
     const spots = tileSpots(s);
@@ -835,7 +838,6 @@ export function makeKit(ctx: KitContext) {
     const asks = own.has("か");
     /** How near a particle is to the sentence's own ones, or null when it is right in one's place. */
     const particleAt = (x: string): { near: number; of: number } | null => {
-      if (heard) return { near: Math.max(0, ...s.tiles.map((t) => particleNear(t, x))), of: s.tiles.findIndex((t) => particleNear(t, x) === 2) };
       if ((x === "は" || x === "も" || x === "が") && !own.has("は")) return null;
       let best = { near: 0, of: -1 };
       for (const [i, t] of (spots ?? s.tiles.map((tile) => ({ tile, at: -1 }))).entries()) {
@@ -844,7 +846,7 @@ export function makeKit(ctx: KitContext) {
         if (fitsToo(t.tile, x, before, after)) return null;
         if (particleNear(t.tile, x) > best.near) best = { near: particleNear(t.tile, x), of: i };
       }
-      return best;
+      return heard ? { near: Math.max(0, ...s.tiles.map((t) => particleNear(t, x))), of: s.tiles.findIndex((t) => particleNear(t, x) === 2) } : best;
     };
     const spare: { t: string; near: number; of: number }[] = [];
     for (const t of tilesNow()) {
@@ -854,11 +856,11 @@ export function makeKit(ctx: KitContext) {
         if (p) spare.push({ t, near: p.near ? 1.2 + p.near / 2 : 0, of: p.of });
         continue;
       }
-      if (!heard && UNSEEN.has(t)) continue;
+      if (UNSEEN.has(t)) continue;
       let best: { near: number; of: number } | null = { near: 0, of: -1 };
       for (const [i, mine] of s.tiles.entries()) {
         const near = pieceNear(mine, t, en, asks);
-        if (near === null) {
+        if (near === null || (heard && pieceNear(mine, t, s.en, asks) === null)) {
           best = null;
           break;
         }

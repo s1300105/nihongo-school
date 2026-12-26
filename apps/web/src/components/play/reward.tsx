@@ -165,8 +165,8 @@ export function RewardScreens({
           </>
         )}
       </div>
-      {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] flex-col items-center gap-3 bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      {/* Always in view, however long the list above is (on a phone held sideways it would cover the result). */}
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] flex-col items-center gap-3 flat:static flat:flex-row flat:justify-center bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <span id="reward-gist" hidden>{gist}</span>
         {next}
         {/* (a full load: the page it leads to is this one, which keeps what it started with) */}

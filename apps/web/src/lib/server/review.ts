@@ -87,6 +87,15 @@ export async function reviewDue(s: Session): Promise<{ rank: string; due: number
   return { rank: st.rank, due: pickReview(codes, st.memory, new Date(), first).dueCount, reviewable: codes.length, homework: !isGated(st).gated, others: st.others };
 }
 
+/** How many of a rank's items are due now (what a failed gate missed is). */
+export async function dueNow(s: Session, rank: string): Promise<number> {
+  const st = await loadMemoryState(s, rank);
+  if (!st || st.rank !== rank) return 0; // (nothing due at this rank: the state is of another)
+  const { words, grammar, kana } = reviewables(st.places);
+  const codes = [...st.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
+  return pickReview(codes, st.memory, new Date(), await missedAtGate(s, rank)).dueCount;
+}
+
 /** Kappa's Pond: until every hiragana and katakana is learned, kana not learned yet show in romaji — as in the
  * pond's lessons, for a student who has met nothing beyond the pond (later places show every kana, and their
  * sentences have no readings to show in romaji). */

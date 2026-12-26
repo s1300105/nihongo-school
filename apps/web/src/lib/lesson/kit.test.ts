@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { makeKit, sameMeaning } from "./kit";
+import { askForm, sentencesOf } from "./review";
 
 const w = (code: string, label: string, meaning: string, category?: string): BuiltWord => ({
   code,
@@ -216,5 +217,42 @@ describe("options", () => {
     const o = optionsOf(short, 1);
     expect(o.options).toHaveLength(4);
     expect(o.options[o.answer]).toBe(answer);
+  });
+});
+
+// Review of #1084: 水[を]飲んだほうがいい graded 〜ほうがいい by its を.
+describe("askForm", () => {
+  const bus = { ...sentence("私はバスで駅に行きます。", "I go to the station by bus.", []), tiles: ["私", "は", "バス", "で", "駅", "に", "行きます"] };
+  const water = { ...sentence("水を飲んだほうがいいです。", "You'd better drink water.", []), tiles: ["水", "を", "飲んだほうが", "いいです"] };
+  const seeds = Array.from({ length: 20 }, (_, i) => i + 1);
+  it.each([["で（手段）", "で"], ["に／へ（行き先）", "に"]])("asks %s by the gap at its own particle", (label, right) => {
+    for (const seed of seeds) {
+      const x = askForm(kitFor([], [bus], seed), bus, label);
+      expect(x.kind).toBe("fill");
+      if (x.kind === "fill") expect(x.options[x.answer]).toBe(right);
+    }
+  });
+  it("has any other form put together with its sentence", () => {
+    for (const seed of seeds) expect(askForm(kitFor([], [water], seed), water, "〜ほうがいい").kind).toBe("build");
+  });
+});
+
+// Review of #1084: 一月八日[に]生まれました (a time) graded に（行き先）, 大学[で]英語を習います (a place) で（手段）.
+describe("sentencesOf", () => {
+  const s = (ja: string, ...grammar: string[][]): BuiltSentence => ({ ...sentence(ja, "", []), grammar });
+  const g = (code: string, ...examples: string[]) => ({ code, label: code, lesson: 1 as const, explain: "", examples: examples.map((ja) => ({ ja, en: "" })) });
+  const ni = ["G21", "G22", "G81", "G30"];
+  const de = ["G23", "G24"];
+  const all = [s("一月八日に生まれました。", ni), s("友達は国に帰ります。", ni), s("大学で英語を習います。", de), s("先週、バスで来ました。", de), s("友達とお茶を飲みます。", ["G25"]), s("パンと水を買います。", ["G26", "G25"])];
+  const of = (x: ReturnType<typeof g>) => sentencesOf(x, all).map((y) => y.ja);
+  it("takes the examples written for the point, not every sentence with the same particle", () => {
+    expect(of(g("G22", "友達は国に帰ります。", "どこに行きますか。"))).toEqual(["友達は国に帰ります。"]);
+  });
+  it("else the sentences where it can be nothing else", () => {
+    expect(of(g("G25", "誰と行きますか。"))).toEqual(["友達とお茶を飲みます。"]);
+  });
+  it("else, for で, those with the noun of an example; and none rather than another use", () => {
+    expect(of(g("G24", "バスで行きます。"))).toEqual(["先週、バスで来ました。"]);
+    expect(of(g("G21", "七時に帰ります。"))).toEqual([]);
   });
 });

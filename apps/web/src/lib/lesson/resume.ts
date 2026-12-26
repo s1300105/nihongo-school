@@ -16,6 +16,7 @@ export type Halfway = {
   mended: number[];
   seconds: number;
   key: string;
+  sent?: boolean; // its result was sent to be saved, and the page never heard back
 };
 type Kept = Halfway & { play: string; questions: string; at: number };
 
@@ -35,9 +36,9 @@ export function printOf(exercises: readonly Exercise[]): string {
 export const keep = (play: string, questions: string, where: Halfway, now: number): string =>
   JSON.stringify({ ...where, play, questions, at: now } satisfies Kept);
 
-/** What was kept for this play: where to go on, or how many answers are gone when its questions are no longer the same.
- * Null when there is nothing of this play. */
-export function takeUp(raw: string | null, play: string, questions: string, now: number): { from: Halfway } | { lost: number } | null {
+/** What was kept for this play: where to go on, or how many answers are gone when its questions are no longer the same (with its key, to ask
+ * whether it was saved after all, and what its result then shows). Null when there is nothing of this play. */
+export function takeUp(raw: string | null, play: string, questions: string, now: number): { from: Halfway } | ({ lost: number } & Pick<Halfway, "key" | "first" | "seconds">) | null {
   if (!raw) return null;
   let k: Partial<Kept>;
   try {
@@ -48,5 +49,5 @@ export function takeUp(raw: string | null, play: string, questions: string, now:
   if (!k || k.play !== play || typeof k.at !== "number" || now - k.at > KEPT_FOR || !Array.isArray(k.first) || !k.first.length) return null;
   const whole =
     k.questions === questions && [k.queue, k.given, k.skipped, k.mended].every(Array.isArray) && typeof k.key === "string" && typeof k.pos === "number" && k.pos < k.queue!.length;
-  return whole ? { from: k as Kept } : { lost: k.first.length };
+  return whole ? { from: k as Kept } : { lost: k.first.length, key: typeof k.key === "string" ? k.key : "", first: k.first, seconds: Number(k.seconds) || 0 };
 }

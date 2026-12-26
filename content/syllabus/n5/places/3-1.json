@@ -167,7 +167,7 @@
     ["北の魚はおいしいですよ。", "Fish from the north is delicious.", ["北の魚はおいしいです。"]],
     ["友達は南の国に帰ります。", "My friend is going back to a country in the south.", ["友達は南の国へ帰ります。"]],
     ["この学生は国に帰りません。", "This student isn't going back to their country.", ["この学生は国へ帰りません。"]],
-    ["いいえ、私は帰りませんよ。", "No, I'm not going home.", ["いいえ、私は帰りません。"]],
+    ["いいえ、私は帰りませんよ。", "No, I'm not going home.", ["いいえ、帰りません。", "いいえ、帰りませんよ。", "いいえ、私は帰りません。"]],
     ["はい、きつねさんも来ますよ。", "Yes, Kitsune is coming too.", ["ええ、きつねさんも来ます。", "ええ、きつねさんも来ますよ。", "はい、きつねさんも来ます。"]],
     ["私もここに来ます。", "I'm coming here too.", ["私もここへ来ます。"]]
   ],

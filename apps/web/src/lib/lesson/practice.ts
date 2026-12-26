@@ -37,6 +37,7 @@ export type PracticeInput = {
   practice: number; // how many the place has
   firstTime: boolean;
   seed: number;
+  upTo?: 1 | 2; // only what the place has taught by the end of this lesson (else all of it)
   sample?: number; // another run of the dice for the student's own questions, the first time (lib/lesson/place.ts)
 };
 
@@ -60,7 +61,7 @@ function lengthRanks(sentences: readonly BuiltSentence[]): Map<BuiltSentence, nu
 }
 
 /** The same for every practice lesson up to `index`. */
-function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, practice: number, seed: number): Ask[][] {
+export function ownLessons(content: BuiltPlace, sentences: readonly BuiltSentence[], index: number, practice: number, seed: number): Ask[][] {
   const rand = rng(seed * 7919 + content.seq);
   const share = new Map(content.words.map((w) => [w.code, w.tier === "know" ? 0.5 : 1]));
   const asked = new Map<string, number>();
@@ -168,11 +169,11 @@ export function buildPracticeLesson(input: PracticeInput): BuiltLesson {
 }
 
 /** The words of this place and those before that the student went past without meeting (moved there since). */
-const unmetIn = ({ back, earlier, place, seen }: PracticeInput) => gonePast([...(back ?? []), ...earlier, place], seen, () => true);
-const usedIn = (lesson: Pick<BuiltLesson, "items" | "tested">) => new Set([...lesson.items, ...lesson.tested.flat()]);
+export const unmetIn = ({ back, earlier, place, seen, upTo }: PracticeInput) => gonePast([...(back ?? []), ...earlier, place], seen, (p, w) => p !== place || !upTo || w.lesson < upTo);
+export const usedIn = (lesson: Pick<BuiltLesson, "items" | "tested">) => new Set([...lesson.items, ...lesson.tested.flat()]);
 
 /** Such words that the lesson uses, before it: each shown, then asked. The lesson itself stays as it is. */
-function passedBy(input: PracticeInput, lesson: BuiltLesson): Omit<BuiltLesson, "shared"> {
+export function passedBy(input: PracticeInput, lesson: BuiltLesson): Omit<BuiltLesson, "shared"> {
   const unmet = unmetIn(input);
   const used = usedIn(lesson);
   const out: Omit<BuiltLesson, "shared"> = { exercises: [], items: [], tested: [] };
@@ -209,11 +210,11 @@ function firstLesson(input: PracticeInput): BuiltLesson {
 }
 
 /** What a lesson's questions are made from: the sentences and words of its places, as known by then. */
-function partsOf({ place, earlier, back, before }: PracticeInput, rand: () => number) {
+export function partsOf({ place, earlier, back, before, upTo }: PracticeInput, rand: () => number) {
   const here = place.content;
   const all = [...(back ?? []), ...earlier, place];
   const own = new Set([...here.words, ...here.grammar].map((x) => x.code));
-  const taught = new Set([...before, ...own]);
+  const taught = new Set([...before, ...[...here.words, ...here.grammar].filter((x) => !upTo || x.lesson <= upTo).map((x) => x.code)]);
   const words = new Map(all.flatMap((p) => p.content.words).map((w) => [w.code, w] as const));
   const readable = (p: PlaceData) => p.content.sentences.filter((s) => readsSentence(s, taught));
   const mine = readable(place);

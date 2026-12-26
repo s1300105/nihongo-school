@@ -79,22 +79,23 @@ export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
   });
 }
 
-export type RankPlace = PlaceData & { rank: string; name: string; town: string };
+export type RankPlace = PlaceData & { rank: string; name: string; town: string; townNumber: number };
 
 /** A rank's places with their whole content, in order. Shared between requests: read it, never change it. */
 export function rankContent(s: Session, rank: string): Promise<readonly RankPlace[]> {
-  type Town = { name_en: string };
+  type Town = { name_en: string; number: number };
   type Place = { seq: number; rank: string; scene_en: string; syllabus_towns: Town | Town[] | null };
   type Row = { content: BuiltPlace; syllabus_places: Place | Place[] };
   return keep(s, `content ${rank}`, async () => {
     const { data } = await must(
-      s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank, scene_en, syllabus_towns(name_en))").eq("syllabus_places.rank", rank),
+      s.supabase.from("syllabus_content").select("content, syllabus_places!inner(seq, rank, scene_en, syllabus_towns(name_en, number))").eq("syllabus_places.rank", rank),
     );
     return (
       (data as unknown as Row[] | null)
         ?.map((r) => {
           const p = one(r.syllabus_places)!;
-          return { seq: p.seq, content: r.content, rank: p.rank, name: p.scene_en, town: one(p.syllabus_towns)?.name_en ?? "" };
+          const town = one(p.syllabus_towns);
+          return { seq: p.seq, content: r.content, rank: p.rank, name: p.scene_en, town: town?.name_en ?? "", townNumber: town?.number ?? 0 };
         })
         .sort((a, b) => a.seq - b.seq) ?? null
     );

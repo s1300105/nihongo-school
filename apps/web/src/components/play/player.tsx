@@ -400,8 +400,9 @@ function Play({
 
   if (back) {
     const from = "from" in back ? back.from : null;
+    // (above the development switch, which would sit on "Start over" on a small screen)
     return (
-      <div className="notebook flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+      <div className="notebook relative z-[55] flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
         <Mascot character={character} action={from ? "joy" : "think"} once size={150} />
         <h1 className="text-2xl font-black text-stone-700">{from ? "Welcome back!" : "Starting again"}</h1>
         <p className="max-w-sm font-bold text-stone-500">

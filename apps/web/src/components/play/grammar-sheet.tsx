@@ -34,7 +34,7 @@ export function GrammarSheet({ notes, onClose }: { notes: readonly GrammarNote[]
   }, [onClose]);
   const box = useModal<HTMLDivElement>(true, close);
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" onClick={(e) => e.target === e.currentTarget && close()}>
+    <div className="fixed inset-0 z-[55] flex items-end justify-center bg-black/40 sm:items-center sm:p-4" onClick={(e) => e.target === e.currentTarget && close()}>
       <div
         ref={box}
         tabIndex={-1}

@@ -194,3 +194,27 @@ describe("what sounds the same is never wrong when only heard", () => {
     }
   });
 });
+
+// app-138 (2026-12-26): in 185 of the 3,968 questions on a meaning, the right answer was the only long one.
+describe("options", () => {
+  const answer = "After searching for a while, I found the lost item.";
+  const short = ["It's hot.", "I'm Kappa.", "This is bread.", "Two, please.", "Good morning."];
+  const long = "There are a lot of planes at the airfield this morning.";
+  const optionsOf = (pool: string[], seed: number) => kitFor([], [], seed).options(answer, pool);
+
+  it("never leaves the right answer as the only long one when another long one is there", () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const o = optionsOf([...short, long], seed);
+      expect(o.options).toHaveLength(4);
+      expect(new Set(o.options).size).toBe(4);
+      expect(o.options[o.answer]).toBe(answer);
+      expect(o.options).toContain(long);
+    }
+  });
+
+  it("keeps the short ones when there is no other long one", () => {
+    const o = optionsOf(short, 1);
+    expect(o.options).toHaveLength(4);
+    expect(o.options[o.answer]).toBe(answer);
+  });
+});

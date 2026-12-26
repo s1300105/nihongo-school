@@ -4,7 +4,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
 import { NOTEBOOK } from "./notebook";
-import { buildReview, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -251,6 +251,18 @@ describe("Kappa's homework in the review: right or wrong first", () => {
     expect(graded).toBeGreaterThan(20);
     expect(handedRight).toBeGreaterThan(0);
     expect(handedRight).toBeLessThan(graded);
+  });
+});
+
+describe("what is left after a review", () => {
+  it("counts what was due and not asked, and says nothing of a few", () => {
+    const memory = new Map([...met].map((c) => mem(c, -1, 5)));
+    const r = buildReview({ places: market, met, memory, now, seed: 3, gated: false });
+    const asked = new Set(r.tested.flat());
+    expect(r.dueCount).toBeGreaterThan(30);
+    expect(r.left).toBe(r.dueCount - [...asked].filter((c) => met.has(c)).length);
+    expect(leftAfter(r)).toBe(r.left);
+    expect([leftAfter({ left: REVIEW_MIN }), leftAfter({ left: REVIEW_MIN - 1 })]).toEqual([REVIEW_MIN, 0]);
   });
 });
 

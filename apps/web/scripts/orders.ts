@@ -6,6 +6,7 @@
  *   pnpm exec tsx scripts/orders.ts --rank n4 --town 3 # one town of N4
  *   pnpm exec tsx scripts/orders.ts --all              # the orders where more than one piece moved, too
  */
+import { placeCode } from "@/lib/lesson/code";
 import { missingAnswers } from "@/lib/syllabus/orders";
 import { placeFiles, tokenizer } from "@/lib/syllabus/offline";
 
@@ -27,7 +28,7 @@ for (const [town, number, file] of placeFiles(RANK)) {
     if (!missing.length) continue;
     found++;
     answers += missing.length;
-    console.log(`${town}-${number}\t${ja}\t${en}\t${missing.map((m) => m.ja).join(" / ")}`);
+    console.log(`${placeCode(RANK, town, number)}\t${ja}\t${en}\t${missing.map((m) => m.ja).join(" / ")}`);
   }
 }
 console.log(`${RANK}: ${found} of ${sentences} sentences, ${answers} answers to read`);

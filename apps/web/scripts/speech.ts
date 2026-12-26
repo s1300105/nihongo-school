@@ -50,6 +50,7 @@
  * (Ocp-Apim-Subscription-Key) and the Supabase secret key (apikey) are added by the session's network proxy; set
  * AZURE_SPEECH_KEY / SUPABASE_SECRET_KEY to send them yourself elsewhere.
  */
+import { placeCode } from "@/lib/lesson/code";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { madeUpLines } from "@/lib/lesson/made-up";
@@ -202,7 +203,7 @@ async function main() {
     const place = places.find((p) => p.town === town && p.number === number);
     if (!place) continue;
     const { errors, built: b } = await buildPlace(place, file, tag, { pictures, categories, notes, grammarNotes, explanations, kanaBefore: kanaBefore(places, place.seq) });
-    if (errors.length) throw new Error(`${town}-${number} has problems; run scripts/syllabus-content.ts`);
+    if (errors.length) throw new Error(`${placeCode(RANK, town, number)} has problems; run scripts/syllabus-content.ts`);
     built.push(b);
   }
   const words = lessonsOnly

@@ -3,8 +3,8 @@
  * places, and what the admin answered about each (table audio_checks). Pure (no server code), so the page, the
  * actions and the tests share it.
  */
-import { placeLabel } from "@/lib/admin-review";
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
+import { placeCode } from "@/lib/lesson/code";
 import { madeUpLines } from "@/lib/lesson/made-up";
 import { arrivalLines, ARRIVALS, cheerLines, gateLines, nameLines, type SpeechLine, speechLines, speechPath, type Voice, wordLines } from "@/lib/speech";
 import type { BuiltPlace } from "@/lib/syllabus/content";
@@ -54,7 +54,7 @@ export function townRecordings(rank: "n5" | "n4", places: readonly TownPlace[], 
   };
   const here = places.filter((p) => p.town === town);
   add(speechLines([], arrivalLines(ARRIVALS[rank][town])), "町に着いたとき");
-  for (const p of here) add(speechLines([p.content], []), placeLabel(p.town, p.number));
+  for (const p of here) add(speechLines([p.content], []), placeCode(rank, p.town, p.number));
   add(wordLines(here.flatMap((p) => p.content.words.map((w) => ({ label: w.label, reading: w.reading })))), "単語カード");
   if (town === 1) {
     if (rank === "n5") add(speechLines([], cheerLines()), "河童の一言");

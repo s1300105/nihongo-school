@@ -18,8 +18,8 @@ export function SearchBox() {
           defaultValue={q}
           required
           maxLength={100}
-          aria-label="教材をキーワードで検索"
-          placeholder="教材をキーワードで検索（例：何語ですか、なにご、language）"
+          aria-label="教材をキーワードか記号で検索"
+          placeholder="教材をキーワードか記号で検索（例：なにご、language、n5-2-1-2）"
           className="w-full rounded-xl border-2 border-stone-200 bg-white py-2 pr-3 pl-9 text-base font-bold focus:border-kappa focus:outline-none sm:text-sm"
         />
       </div>

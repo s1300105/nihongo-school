@@ -29,8 +29,9 @@ import {
   TrueFalseView,
   TypeView,
 } from "@/components/play/views";
+import { LessonCode } from "@/components/lesson-code";
 import { GlossaryProvider } from "@/components/word-card";
-import { forEveryone, SCOPE_LABEL, shownOf, type Review, type Scope, type Step } from "@/lib/admin-review";
+import { forEveryone, SCOPE_LABEL, shownOf, stepCode, type Review, type Scope, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
 import type { GrammarNote, LessonGrammar } from "@/lib/lesson/grammar";
 import { CHARACTERS } from "@/lib/mascot";
@@ -51,6 +52,8 @@ const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `
  */
 export function ReviewWalk({
   placeId,
+  code,
+  start,
   steps,
   call,
   meet,
@@ -62,6 +65,8 @@ export function ReviewWalk({
   search,
 }: {
   placeId: string;
+  code: string; // the place's (lib/lesson/code.ts)
+  start: number; // the screen to open at, unless the search has one
   steps: Step[];
   call: BuiltCall | null;
   meet: BuiltCall | null;
@@ -73,7 +78,7 @@ export function ReviewWalk({
   search: { q: string; hits: number[] } | null; // come from the search: the screens with what was looked for
 }) {
   const { reviews, set } = useReviews(initial);
-  const [at, setAt] = useState(search?.hits[0] ?? 0);
+  const [at, setAt] = useState(search?.hits[0] ?? start);
   const hits = new Set(search?.hits);
   const nextHit = search?.hits.find((i) => i > at) ?? search?.hits[0];
   const step = steps[at];
@@ -166,6 +171,7 @@ export function ReviewWalk({
             <ChevronLeft className="size-4" aria-hidden /> 前へ
           </button>
           <span className="flex flex-wrap items-center justify-center gap-2 text-sm font-extrabold text-stone-500">
+            <LessonCode code={stepCode(code, step)} />
             {step.part}・{step.n}
             {step.kind === "exercise" ? <ScopeBadge scope={step.scope} /> : null}
           </span>
@@ -195,7 +201,9 @@ export function ReviewWalk({
           if (!mine.length) return null;
           return (
             <div key={part} className="mb-3">
-              <p className="mb-1 text-xs font-black tracking-wider text-stone-400">{part}</p>
+              <p className="mb-1 text-xs font-black tracking-wider text-stone-400">
+                <span className="font-mono text-stone-600">{stepCode(code, mine[0][0])}</span> {part}
+              </p>
               <ol className="space-y-0.5">
                 {mine.map(([s, i]) => (
                   <li key={s.key + i}>

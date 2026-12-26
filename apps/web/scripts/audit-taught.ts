@@ -15,6 +15,7 @@
  */
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
+import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
 import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
@@ -122,11 +123,11 @@ async function main() {
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));
   // The rank before this one (N5, for N4) is taught in full before its first place, all with lessons.
   const lower = earlierPlaces(RANK).places;
-  const nameOf = (p: (typeof places)[number]) => (lower.includes(p) ? `N5 ${p.town}-${p.number}` : `${p.town}-${p.number}`);
+  const nameOf = (p: (typeof places)[number]) => placeCode(p.rank, p.town, p.number);
   const placeOf = new Map([...lower, ...places].flatMap((p) => p.items.map((i) => [i.code, nameOf(p)] as const)));
-  const contentPlaces = new Set([...built.map((b) => `${b.town}-${b.number}`), ...lower.map(nameOf)]);
+  const contentPlaces = new Set([...built.map((b) => placeCode(RANK, b.town, b.number)), ...lower.map(nameOf)]);
 
-  type Finding = { place: string; lesson: number; where: string; text: string; code: string; why: string };
+  type Finding = { place: string; where: string; text: string; code: string; why: string };
   const findings = new Map<string, Finding>();
   const cache = new Map<string, Awaited<ReturnType<typeof tag>>>();
   let texts = 0;
@@ -187,17 +188,17 @@ async function main() {
       for (const s of new Map(shown.map((x) => [`${x.where}|${x.text}|${x.code ?? ""}|${x.known ? [...x.known].sort().join(",") : ""}`, x])).values()) {
         texts++;
         const taught = s.known ?? taughtAll;
-        const name = `${p.town}-${p.number}`;
+        const name = lessonCode(placeCode(RANK, p.town, p.number), lesson, practice);
         // A word card is the word it was made from (一日: ついたち at 6-8, いちにち at 6-9, written the same).
         if (s.code) {
-          if (!taught.has(s.code)) findings.set(`${name}|${lesson}|${s.text}|${s.code}`, { place: name, lesson, where: s.where, text: s.text, code: s.code, why: `${labelOf.get(s.code)} (taught at ${placeOf.get(s.code)})` });
+          if (!taught.has(s.code)) findings.set(`${name}|${s.text}|${s.code}`, { place: name, where: s.where, text: s.text, code: s.code, why: `${labelOf.get(s.code)} (taught at ${placeOf.get(s.code)})` });
           continue;
         }
         // A word shown alone (an option, a picture's word) is the word of that spelling that is known: 一日 is
         // ついたち at 6-8 and いちにち at 6-9 (by its number, not by how the check reads it).
         const same = wordsByLabel.get(s.text);
         if (same) {
-          if (!same.some((c) => taught.has(c))) findings.set(`${name}|${lesson}|${s.text}|${same[0]}`, { place: name, lesson, where: s.where, text: s.text, code: same[0], why: `${labelOf.get(same[0])} (taught at ${placeOf.get(same[0])})` });
+          if (!same.some((c) => taught.has(c))) findings.set(`${name}|${s.text}|${same[0]}`, { place: name, where: s.where, text: s.text, code: same[0], why: `${labelOf.get(same[0])} (taught at ${placeOf.get(same[0])})` });
           continue;
         }
         const key = `${p.seq}|${s.text}`;
@@ -207,13 +208,13 @@ async function main() {
           if (taught.has(c) && !contentPlaces.has(placeOf.get(c) ?? "")) noLessonUse.set(c, (noLessonUse.get(c) ?? 0) + 1);
         for (const alts of t.grammar)
           if (alts.some((c) => taught.has(c)) && !alts.some((c) => taught.has(c) && contentPlaces.has(placeOf.get(c) ?? ""))) noLessonUse.set(alts[0], (noLessonUse.get(alts[0]) ?? 0) + 1);
-        for (const c of t.words) if (!taught.has(c)) findings.set(`${name}|${lesson}|${s.text}|${c}`, { place: name, lesson, where: s.where, text: s.text, code: c, why: `${labelOf.get(c)} (taught at ${placeOf.get(c)}${contentPlaces.has(placeOf.get(c) ?? "") ? "" : ", a place with no lessons yet"})` });
+        for (const c of t.words) if (!taught.has(c)) findings.set(`${name}|${s.text}|${c}`, { place: name, where: s.where, text: s.text, code: c, why: `${labelOf.get(c)} (taught at ${placeOf.get(c)}${contentPlaces.has(placeOf.get(c) ?? "") ? "" : ", a place with no lessons yet"})` });
         // A verb shown alone is in its dictionary form, which its new-word card explains (買う: politely 買います).
         const verbAlone = p.content.words.concat(earlier.flatMap((q) => q.content.words)).some((w) => w.label === s.text && (w.pos ?? "").startsWith("verb"));
         for (const alts of t.grammar)
           if (!alts.some((c) => taught.has(c)) && !(verbAlone && alts.some((c) => labelOf.get(c)?.startsWith("辞書形"))))
-            findings.set(`${name}|${lesson}|${s.text}|${alts[0]}`, { place: name, lesson, where: s.where, text: s.text, code: alts.join("/"), why: `grammar ${alts.map((c) => labelOf.get(c)).join(" / ")} (taught at ${placeOf.get(alts[0])})` });
-        for (const pr of t.problems) if (pr.why === "outside") findings.set(`${name}|${lesson}|${s.text}|out:${pr.text}`, { place: name, lesson, where: s.where, text: s.text, code: "-", why: `${pr.text}: not in the syllabus` });
+            findings.set(`${name}|${s.text}|${alts[0]}`, { place: name, where: s.where, text: s.text, code: alts.join("/"), why: `grammar ${alts.map((c) => labelOf.get(c)).join(" / ")} (taught at ${placeOf.get(alts[0])})` });
+        for (const pr of t.problems) if (pr.why === "outside") findings.set(`${name}|${s.text}|out:${pr.text}`, { place: name, where: s.where, text: s.text, code: "-", why: `${pr.text}: not in the syllabus` });
       }
     }
   }
@@ -234,7 +235,7 @@ async function main() {
   );
   if (byWhy.size) console.log([...byWhy.entries()].map(([w, n]) => `  ${w}: ${n}`).join("\n"));
   console.log("\nOther findings:");
-  for (const f of all ? rest : rest.slice(0, 80)) console.log(`  ${f.place} L${f.lesson} [${f.where}] ${f.text} → ${f.why}`);
+  for (const f of all ? rest : rest.slice(0, 80)) console.log(`  ${f.place} [${f.where}] ${f.text} → ${f.why}`);
   if (!all && rest.length > 80) console.log(`  … ${rest.length - 80} more (--all)`);
 }
 

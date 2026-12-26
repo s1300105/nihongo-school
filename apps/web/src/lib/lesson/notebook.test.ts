@@ -17,11 +17,14 @@ const page = (alt: string): BuiltHomework => ({
   codes: ["TUE"],
 });
 const words = [word("TUE", "火曜日"), word("THU", "木曜日"), word("FRI", "金曜日"), word("SUN", "日曜日"), word("GO", "行きます")];
+/** Only this item in the boxes (as missed, so that it is asked once). */
+const one = (...codes: string[]): NotebookInput["boxes"] => (can) => ({ missed: codes.filter(can), recent: [], past: [] });
 const made = (over: Partial<BuiltPlace>, met: string[], more: Partial<NotebookInput> = {}) =>
   makeNotebook({
     places: [{ seq: 1, content: { words, grammar: [], sentences: [], dialogue: [], ...over } as unknown as BuiltPlace }],
     met: new Set(met),
-    weight: new Map([["TUE", 3]]),
+    boxes: one("TUE"),
+    due: new Set(["TUE"]),
     strong: new Set(),
     kanaLabels: new Map(),
     rand: () => 0.9,
@@ -74,7 +77,7 @@ describe("a mistake Kappa did not make this time", () => {
   });
   it("is made all the same when the page would test nothing without it", () => {
     const other = { ...mixed, codes: ["THU"] };
-    const [p] = made({ translate: [other] }, met, { rand: () => 0.1, weight: new Map([["SUN", 1]]) });
+    const [p] = made({ translate: [other] }, met, { rand: () => 0.1, boxes: one("SUN"), due: new Set(["SUN"]) });
     expect(p.tested).toEqual(["THU"]);
     expect(JSON.stringify(p.x)).toContain("木曜日");
   });
@@ -85,28 +88,15 @@ describe("an item that keeps coming back", () => {
   const met = ["TUE", "THU", "SUN", "GO"];
   const sentence = (ja: string) => ({ ja, en: ja, tiles: ["火曜日", ja.slice(3, -1)], accepted: [], words: ["TUE"], grammar: [] });
   const sentences = ["火曜日です。", "火曜日は雨です。", "火曜日は休みです。"].map(sentence) as unknown as BuiltPlace["sentences"];
-  const says = (over: Partial<BuiltPlace>, n: number) => made(over, met, { times: new Map([["TUE", n]]) }).map((p) => (p.x as { say: string }).say);
+  const says = (over: Partial<BuiltPlace>, n: number) => made(over, met, { times: new Map([["TUE", n]]) }).filter((p) => p.target).map((p) => (p.x as { say: string }).say);
   it("meets its page and each of its sentences by turns", () => {
     const first = "火曜日に行きます。";
-    const others = [1, 2, 4].map((n) => says({ translate: [page("日曜日")], sentences }, n).filter((x) => x !== first));
+    const others = [1, 2, 4].map((n) => says({ translate: [page("日曜日")], sentences }, n));
     expect(others).toEqual(sentences.map((x) => [x.ja]));
     for (const n of [0, 3]) expect(says({ translate: [page("日曜日")], sentences }, n)).toEqual([first]);
   });
   it("meets another sentence each time when no page has it", () => {
     expect(new Set([0, 1, 2].map((n) => says({ sentences }, n)[0])).size).toBe(3);
-  });
-  // review of #997: 承知する got a second sentence while 割合 had none.
-  it("gives the room to what no page has first, and a second meeting only what is left", () => {
-    const many = Array.from({ length: 12 }, (_, i) => word(`W${i}`, `語${i}`));
-    const one = many.map((w) => ({ ja: `${w.label}です。`, en: w.label, tiles: [w.label], accepted: [], words: [w.code], grammar: [] }));
-    const again = ["火曜日です。", "火曜日は雨です。"].map(sentence);
-    const all = { translate: [page("日曜日")], words: [...words, ...many], sentences: [...again, ...one] } as unknown as Partial<BuiltPlace>;
-    const run = (n: number) =>
-      made(all, [...met, ...many.map((w) => w.code)], { times: new Map([["TUE", 1]]), weight: new Map([["TUE", 9], ...many.slice(0, n).map((w) => [w.code, 1] as [string, number])]) });
-    const full = run(12).flatMap((p) => p.tested);
-    expect(full.filter((c) => c === "TUE")).toHaveLength(1);
-    expect(full.filter((c) => c.startsWith("W"))).toHaveLength(9);
-    expect(run(3).flatMap((p) => p.tested).filter((c) => c === "TUE")).toHaveLength(2);
   });
 });
 
@@ -116,14 +106,39 @@ describe("what else is due", () => {
   const sentence = (ja: string, words: string[]) => ({ ja, en: ja, tiles: ["火曜日", ja.slice(3, -1)], accepted: [], words, grammar: [] });
   const sentences = [sentence("火曜日です。", ["TUE"]), sentence("火曜日に行きますね。", ["TUE", "GO"])] as unknown as BuiltPlace["sentences"];
   it("is tested by the pages that use it, which are not about it", () => {
-    const [p] = made({ translate: [page("日曜日")] }, met, { also: new Set(["GO", "SUN"]) });
-    expect(p).toMatchObject({ tested: ["TUE", "GO"], covers: ["TUE"], used: ["GO"] });
-    const [about] = made({ translate: [{ ...page("日曜日"), codes: ["TUE", "GO"] }] }, met, { also: new Set(["GO"]) });
-    expect(about).toMatchObject({ tested: ["TUE", "GO"], used: [] });
+    const [p] = made({ translate: [page("日曜日")] }, met, { due: new Set(["TUE", "GO", "SUN"]) });
+    expect(p).toMatchObject({ target: "TUE", tested: ["TUE", "GO"], about: ["TUE"], used: ["GO"] });
+    const [about] = made({ translate: [{ ...page("日曜日"), codes: ["TUE", "GO"] }] }, met, { due: new Set(["TUE", "GO"]) });
+    expect(about).toMatchObject({ tested: ["TUE", "GO"], about: ["TUE", "GO"], used: [] });
     expect(made({ translate: [page("日曜日")] }, met)[0].used).toEqual([]);
   });
   it("decides which sentence an item without a page meets", () => {
-    const say = (also: string[]) => (made({ sentences }, met, { also: new Set(also) })[0].x as { say: string }).say;
-    expect([say([]), say(["GO"])]).toEqual(["火曜日です。", "火曜日に行きますね。"]);
+    const say = (due: string[]) => (made({ sentences }, met, { due: new Set(due) }).find((p) => p.target)!.x as { say: string }).say;
+    expect([say(["TUE"]), say(["TUE", "GO"])]).toEqual(["火曜日です。", "火曜日に行きますね。"]);
+  });
+});
+
+describe("what a wrong answer is a mistake in", () => {
+  it("is the particle itself, not every grammar point of its sentence", () => {
+    const grammar = [["G1", "です"], ["G2", "を"], ["G3", "ます"]].map(([code, label]) => ({ code, label })) as unknown as BuiltPlace["grammar"];
+    const parts = ["りんご", "が", "買います", "。"].map((text) => ({ text, tile: text !== "。" }));
+    const about = (codes: string[]) => {
+      const h = { ...page("に"), ja: "りんごを買います。", parts, wrong: 1, fix: "を", words: ["GO"], codes };
+      return made({ homework: [h], grammar }, ["TUE", "GO"], { boxes: one(codes[0]), due: new Set(codes) })[0];
+    };
+    expect(about(["G1", "G2", "G3"])).toMatchObject({ tested: ["G1", "G2", "G3"], about: ["G2"] });
+    expect(about(["G1", "G3"]).about).toEqual(["G1", "G3"]); // (no name tells: all of them)
+  });
+});
+
+describe("a kana", () => {
+  const kanaLabels = new Map([["K1", "ヌ"], ["K2", "日"]]);
+  const askKana = (code: string) => ({ kind: "choice", say: code }) as unknown as ReturnType<NonNullable<NotebookInput["askKana"]>>;
+  const kinds = (code: string, more: Partial<NotebookInput> = {}) =>
+    made({ translate: [page("日曜日")] }, ["TUE", "THU", "SUN", "GO"], { kanaLabels, askKana, boxes: one(code), due: new Set([code]), ...more }).filter((p) => p.target).map((p) => p.x.kind);
+  it("is asked by itself when no page has it, or when it was missed; else on a page that has it", () => {
+    expect(kinds("K1")).toEqual(["choice"]);
+    expect(kinds("K2")).toEqual(["mark"]);
+    expect(kinds("K2", { missed: new Set(["K2"]) })).toEqual(["choice"]);
   });
 });

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
 import { gradeGate, scoreGate, type GateGiven, type GateKey, type GatePart } from "@/lib/lesson/gate";
-import { gradesFrom } from "@/lib/memory";
+import { gradesFrom, missedFrom } from "@/lib/memory";
 import { adminClient } from "@/lib/server/admin";
 import { recordMemory } from "@/lib/server/memory";
 
@@ -52,7 +52,8 @@ export async function finishGate(
   });
   if (error || !data) return { error: "Could not save. Check your connection." };
   try {
-    await recordMemory(s.userId, test.rank, gradesFrom(tested.map((t, i) => (parts[i] ? t : [])), answered));
+    const scored = tested.map((t, i) => (parts[i] ? t : []));
+    await recordMemory(s.userId, test.rank, gradesFrom(scored, answered), new Set([...missedFrom(scored, answered), ...missed]));
     // What was missed comes first in the next memory review (due before anything else).
     if (missed.length)
       await db

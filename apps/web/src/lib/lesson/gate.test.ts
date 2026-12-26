@@ -8,7 +8,8 @@ import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
 import { bothFit, bothRight, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
-import { buildReview, pickRank, readableSentences, REVIEW_KANA, REVIEW_LONG, reviewables } from "./review";
+import { PAGES } from "./notebook";
+import { buildReview, pickRank, readableSentences, reviewables } from "./review";
 import { glossaryOf } from "@/lib/syllabus/gloss";
 import { buildGate, GATE_BACKGROUND, GATE_PARTS, GATE_TOTAL, gradeGate, keyOf, scoreGate, spread, sentenceOf, weightOf } from "./gate";
 
@@ -162,9 +163,9 @@ describe("kana in the review once every kana is read (docs/依頼/app/2026-12-24
       const memory = new Map([...met.n5].map((c) => [c, held(c, stuck.includes(c))]));
       const r = buildReview({ places: byRank.n5, met: met.n5, memory, now, seed, gated: false });
       expect(r.dueCount).toBe(10);
-      expect(r.exercises.length).toBeLessThanOrEqual(REVIEW_LONG);
+      expect(r.exercises).toHaveLength(PAGES);
       const asked = r.items.map((x) => x.code).filter((c) => stuck.includes(c));
-      expect(asked.length).toBeGreaterThanOrEqual(REVIEW_KANA);
+      expect(asked.length).toBeGreaterThanOrEqual(4);
       // what was left comes next time
       const after = new Map([...met.n5].map((c) => [c, held(c, stuck.includes(c) && !asked.includes(c))]));
       const next = buildReview({ places: byRank.n5, met: met.n5, memory: after, now, seed, gated: false });

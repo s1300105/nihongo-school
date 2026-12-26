@@ -15,9 +15,9 @@ export const HANDED_RIGHT = 0.4;
 
 /**
  * One homework sentence as an exercise: the three sentences to pick from, shuffled. With `grade`, the student marks
- * the handed-in sentence first; Kappa hands in the right one now and then.
+ * the handed-in sentence first; Kappa hands in the right one now and then (never with `whole`).
  */
-export function fixOf(h: BuiltHomework, rand: () => number, grade = false): FixExercise {
+export function fixOf(h: BuiltHomework, rand: () => number, grade = false, whole = false): FixExercise {
   const options = shuffle([{ piece: h.fix }, { piece: h.alt }, { piece: h.parts[h.wrong].text, asIs: true }], rand);
   return {
     kind: "fix",
@@ -26,7 +26,7 @@ export function fixOf(h: BuiltHomework, rand: () => number, grade = false): FixE
     fix: h.fix,
     options,
     answer: options.findIndex((o) => !o.asIs && o.piece === h.fix),
-    ...(grade ? { grade: { handedRight: rand() < HANDED_RIGHT } } : {}),
+    ...(grade ? { grade: { handedRight: rand() < HANDED_RIGHT && !whole } } : {}),
     right: h.ja,
     en: h.en,
     say: h.ja,

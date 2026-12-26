@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
-import { gradesFrom } from "@/lib/memory";
+import { gradesFrom, missedFrom } from "@/lib/memory";
 import { recordMemory } from "@/lib/server/memory";
 import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
@@ -15,7 +15,8 @@ export async function finishSpeedRound(rank: string, key: string, items: string[
   if (!saved) return NOT_SAVED;
   try {
     const asked = items.slice(0, 400);
-    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(asked.map((c) => [c]), oks.slice(0, asked.length)));
+    const tested = asked.map((c) => [c]);
+    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested, oks.slice(0, asked.length)), missedFrom(tested, oks.slice(0, asked.length)));
   } catch (e) {
     console.error("memory not saved", e);
   }

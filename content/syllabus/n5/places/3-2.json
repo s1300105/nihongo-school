@@ -152,7 +152,16 @@
     ["今、一時三分ですか。", "Is it 1:03 now?"],
     ["英語の時間は二時間半ですか。", "Is English class two and a half hours?", ["二時、英語の時間は間半ですか。"]],
     ["きつねさんは午後も来ません。", "Kitsune isn't coming in the afternoon either."],
-    ["私は午後、駅に行きます。", "I'm going to the station in the afternoon.", ["午後、私は駅に行きます。", "午後、私は駅へ行きます。", "午後、駅に行きます。", "午後、駅へ行きます。", "私は午後、駅へ行きます。", "私は駅に午後行きます。", "私は駅へ午後行きます。", "駅に午後行きます。", "駅へ午後行きます。"]]
+    ["私は午後、駅に行きます。", "I'm going to the station in the afternoon.", ["午後、私は駅に行きます。", "午後、私は駅へ行きます。", "午後、駅に行きます。", "午後、駅へ行きます。", "私は午後、駅へ行きます。", "私は駅に午後行きます。", "私は駅へ午後行きます。", "駅に午後行きます。", "駅へ午後行きます。"]],
+    ["午前は駅に行きません。", "I don't go to the station in the morning.", ["午前は駅へ行きません。"]],
+    ["午前は神社に行きます。", "I go to the shrine in the morning.", ["午前は神社へ行きます。"]],
+    ["友達は午前に来ますか。", "Is your friend coming in the morning?", ["午前に、友達は来ますか。", "午前に友達は来ますか。"]],
+    ["八時ですか。", "Is it 8:00?"],
+    ["いいえ、八時じゃないです。九時です。", "No, it's not 8:00. It's 9:00."],
+    ["何分ですか。", "How many minutes is it?"],
+    ["二十分です。", "It's 20 minutes."],
+    ["五分ですか、六分ですか。", "Is it five minutes or six minutes?", ["六分ですか、五分ですか。"]],
+    ["いいえ、五分じゃないです。六分です。", "No, it's not five minutes. It's six minutes."]
   ],
   "dialogue": [
     ["you", "かっぱさん、今、何時ですか。", "Kappa, what time is it now?"],

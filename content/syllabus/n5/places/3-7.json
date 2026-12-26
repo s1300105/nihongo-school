@@ -88,7 +88,9 @@
     ["You turn left at the corner.", "角を[右]に曲がります。", "左", "まっすぐ", "The teacher wrote “left”, so it is 左; 右 is right."],
     ["We cross the bridge.", "[道]を渡ります。", "橋", "箸", "The teacher wrote “bridge”, so it is 橋; 道 is a road. 箸 (chopsticks) sounds like 橋 but is another word."],
     ["The station is on the other side.", "[村]は向こうです。", "駅", "町", "The teacher wrote “station”, so it is 駅; 村 is a village."],
-    ["I don't cross the road.", "道を[渡ります]。", "渡りません", "渡りました", "pair: ません / ます"]
+    ["I don't cross the road.", "道を[渡ります]。", "渡りません", "渡りました", "pair: ません / ます"],
+    ["The police officer went back to the police box.", "[きつねさん]は交番に帰りました。", "おまわりさん", "先生", "The teacher wrote “police officer”, so it is おまわりさん; きつねさん is Kitsune."],
+    ["Is that person over there a police officer?", "あの人は[店員]ですか。", "警官", "学生", "The teacher wrote “police officer”, so it is 警官; 店員 is a shop clerk."]
   ],
   "essay": [
     {"title": "From the shrine to the station yesterday", "lines": [

@@ -90,7 +90,10 @@
     ["Do you have any brothers or sisters?", "[両親]はいますか。", "兄弟", "おじさん", "The teacher wrote “brothers or sisters”, so it is 兄弟; 両親 are your parents."],
     ["Grandma is well.", "[おじいさん]は元気です。", "おばあさん", "おばさん", "The teacher wrote “Grandma”, so it is おばあさん; おじいさん is Grandpa."],
     ["My aunt lives in the town.", "[おばあさん]は町に住んでいます。", "おばさん", "おじさん", "The teacher wrote “aunt”, so it is おばさん, with a short ば; おばあさん, with ばあ, is a grandmother."],
-    ["My uncle is a doctor.", "[おじいさん]は医者です。", "おじさん", "おばさん", "The teacher wrote “uncle”, so it is おじさん, with a short じ; おじいさん, with じい, is a grandfather."]
+    ["My uncle is a doctor.", "[おじいさん]は医者です。", "おじさん", "おばさん", "The teacher wrote “uncle”, so it is おじさん, with a short じ; おじいさん, with じい, is a grandfather."],
+    ["I want some new clothes.", "新しい[めがね]が欲しいです。", "洋服", "靴下", "The teacher wrote “clothes”, so it is 洋服; めがね is glasses."],
+    ["Where are Grandpa's glasses?", "おじいさんの[セーター]はどこですか。", "めがね", "洋服", "The teacher wrote “glasses”, so it is めがね; セーター is a sweater."],
+    ["This sweater is old.", "この[スカート]は古いです。", "セーター", "めがね", "The teacher wrote “sweater”, so it is セーター; スカート is a skirt."]
   ],
   "essay": [
     {"title": "The boatman's parents", "lines": [

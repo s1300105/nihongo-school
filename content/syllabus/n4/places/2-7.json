@@ -95,7 +95,12 @@
     ["You'd better see a doctor.", "医者に[行きました]。", "行ったほうがいい", "行くたほうがいい", "The teacher wrote “you'd better”, advice, so it is 行ったほうがいい; 行きました means went."],
     ["My throat hurts a little.", "[頭]が少し痛いです。", "喉", "喉を", "The teacher wrote “throat”, so it is 喉; 頭 is the head."],
     ["I'm sleepy at night.", "夜は[暑い]です。", "眠い", "眠いな", "The teacher wrote “sleepy”, so it is 眠い; 暑い means hot."],
-    ["Kappa has a fever.", "かっぱさんは[お金]があります。", "熱", "熱を", "The teacher wrote “a fever”, so it is 熱; お金 is money."]
+    ["Kappa has a fever.", "かっぱさんは[お金]があります。", "熱", "熱を", "The teacher wrote “a fever”, so it is 熱; お金 is money."],
+    ["Please be careful in the sea.", "海では[安心]してください。", "注意", "電話", "The teacher wrote “be careful”, so it is 注意してください; 安心してください means don't worry."],
+    ["Please hold the luggage firmly.", "荷物を[ゆっくり]持ってください。", "しっかり", "たくさん", "The teacher wrote “firmly”, so it is しっかり; ゆっくり means slowly."],
+    ["Blood is red.", "[花]の色は赤いです。", "血", "海", "The teacher wrote “blood”, so it is 血; 花 is a flower."],
+    ["I had a shot at the hospital.", "病院で[電話]をしました。", "注射", "料理", "The teacher wrote “shot”, so it is 注射; 電話をしました means made a phone call."],
+    ["I don't drink alcohol.", "[コーヒー]は飲みません。", "アルコール", "薬", "The teacher wrote “alcohol”, so it is アルコール; コーヒー is coffee."]
   ],
   "essay": [
     {"title": "My fever", "lines": [

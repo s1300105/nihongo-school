@@ -84,13 +84,16 @@
     ["お茶を[入れるましょうか]。", "入れましょうか", "入れましたか", "Shall I make some green tea?", "入れる is a る-verb: drop る and add ましょうか, so 入れましょうか."],
     ["箱[を]りんごを入れます。", "に", "で", "I put the apples in the box.", "With 入れる, the place the thing goes into takes に: 箱に入れます."],
     ["コップは箱の上[で]置きました。", "に", "を", "I put the glasses on top of the box.", "With 置く, the place where the thing ends up takes に: 箱の上に置きました."],
-    ["[持つましょうか]。", "持ちましょうか", "持たましょうか", "Shall I carry it?", "持つ is an う-verb: つ changes to ち before ましょうか, so 持ちましょうか."]
+    ["[持つましょうか]。", "持ちましょうか", "持たましょうか", "Shall I carry it?", "持つ is an う-verb: つ changes to ち before ましょうか, so 持ちましょうか."],
+    ["店の人[を]お金を渡します。", "に", "で", "I hand the money to the shopkeeper.", "The person you hand something to takes に: 店の人に渡します."]
   ],
   "translate": [
     ["Shall I put out the plates?", "お皿を[出しませんか]。", "出しましょうか", "出しました", "pair: ましょうか / ませんか"],
     ["I put the plates on the box.", "お皿を箱の[中]に置きました。", "上", "下", "The teacher wrote “on the box”, so it is 上; 中 is inside."],
     ["Tanuki makes curry.", "たぬきさんはカレーを[買います]。", "作ります", "使います", "The teacher wrote “makes”, so it is 作ります; 買います means buys."],
-    ["Shall I carry that box?", "[この]箱を持ちましょうか。", "その", "あの", "The teacher wrote “that box”, so it is その箱; この箱 is this box."]
+    ["Shall I carry that box?", "[この]箱を持ちましょうか。", "その", "あの", "The teacher wrote “that box”, so it is その箱; この箱 is this box."],
+    ["I'll get that box over there.", "あの箱を[置きます]。", "取ります", "渡します", "“Get” here is to pick it up: 取ります; 置きます means put down."],
+    ["The postbox is in front of the station.", "[交番]は駅の前にあります。", "ポスト", "箱", "The teacher wrote “postbox”, so it is ポスト; 交番 is a police box."]
   ],
   "essay": [
     {"title": "Five glasses", "lines": [

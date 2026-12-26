@@ -97,7 +97,8 @@
     ["This curry isn't spicy.", "このカレーは[辛い]です。", "辛くない", "甘くない", "The teacher wrote “isn't spicy”, so it is 辛くないです; 辛いです means it is spicy."],
     ["Will it snow tomorrow?", "明日は[雨]がふりますか。", "雪", "風", "The teacher wrote “snow”, so it is 雪; 雨 is rain."],
     ["It's cool in the morning.", "朝は[暑い]です。", "涼しい", "寒い", "The teacher wrote “cool”, so it is 涼しい; 暑い is hot and 寒い is cold."],
-    ["The day before yesterday was cloudy.", "おとといは[晴れ]でした。", "曇り", "雨", "The teacher wrote “cloudy”, so it is 曇り; 晴れ is clear weather."]
+    ["The day before yesterday was cloudy.", "おとといは[晴れ]でした。", "曇り", "雨", "The teacher wrote “cloudy”, so it is 曇り; 晴れ is clear weather."],
+    ["Will it cloud over tomorrow?", "明日は[ふります]か。", "くもります", "晴れます", "The teacher wrote “cloud over”, so it is くもります; ふります is for rain or snow."]
   ],
   "essay": [
     {"title": "Rain yesterday, clear today", "lines": [

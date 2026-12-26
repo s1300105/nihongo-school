@@ -79,7 +79,8 @@
     ["歯が痛いので、[とこや]に行きます。", "歯医者", "歯医者な", "My tooth hurts, so I'm going to the dentist.", "The person who looks after teeth is 歯医者; とこや cuts hair."],
     ["とこやで、[ひげ]を切りました。", "髪", "髪な", "I had my hair cut at the barber's.", "Hair on your head is 髪; ひげ is a beard."],
     ["明日の天気が[気が]なります。", "気に", "気を", "I'm wondering about tomorrow's weather.", "“Wonder about; be curious” is the set phrase 気になる, with に, not が."],
-    ["今日会った客[こと]を話しました。", "のこと", "がこと", "We talked about the guests we met today.", "A noun takes の before こと: 客のこと."]
+    ["今日会った客[こと]を話しました。", "のこと", "がこと", "We talked about the guests we met today.", "A noun takes の before こと: 客のこと."],
+    ["窓を[開ける]まま寝ました。", "開けた", "開けて", "I slept with the window left open.", "まま follows the た-form: the window was opened and stayed that way, so 開けたまま."]
   ],
   "translate": [
     ["I can see lots of stars.", "[空]がたくさん見えます。", "星", "星な", "The teacher wrote “stars”, so it is 星; 空 is the sky."],

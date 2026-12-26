@@ -84,13 +84,15 @@
     ["おじいさんが「また来ます」[を]言っていました。", "と", "が", "The old man said, “I'll come again.”", "The words someone said take と before 言う: 「また来ます」と言う."],
     ["かっぱさんに時間[に]伝えました。", "を", "が", "I told Kappa the time.", "What you pass on takes を, and the person you tell takes に."],
     ["十二時に港に[戻りって]来ました。", "戻って", "戻んで", "We came back to the harbor at 12:00.", "戻る is an う-verb ending in る, so its て-form is 戻って."],
-    ["プレゼントをもらって、[うれしいな]です。", "うれしい", "うれしくて", "I'm happy to get a present.", "うれしい is an い-adjective: say うれしいです, with no な."]
+    ["プレゼントをもらって、[うれしいな]です。", "うれしい", "うれしくて", "I'm happy to get a present.", "うれしい is an い-adjective: say うれしいです, with no な."],
+    ["かっぱさんが港で私たち[に]迎えました。", "を", "で", "Kappa met us at the harbor.", "The person who arrives takes を with 迎える: 私たちを迎えました. に goes with 会う."]
   ],
   "translate": [
     ["I bought a souvenir of the harbor.", "港の[地図]を買いました。", "お土産", "お土産が", "The teacher wrote “a souvenir”, so it is お土産; 地図 is a map."],
     ["The old man was very pleased.", "おじいさんはとても[困り]ました。", "喜び", "喜ん", "The teacher wrote “pleased”, so it is 喜びました; 困りました means was in trouble."],
     ["I bought fish on the way back.", "[朝]、魚を買いました。", "帰りに", "帰るに", "The teacher wrote “on the way back”, so it is 帰りに; 朝 is in the morning."],
-    ["The teacher said there's a test tomorrow.", "先生が「[今日]はテストです」と言っていました。", "明日", "明日の", "The teacher wrote “tomorrow”, so it is 明日; 今日 is today."]
+    ["The teacher said there's a test tomorrow.", "先生が「[今日]はテストです」と言っていました。", "明日", "明日の", "The teacher wrote “tomorrow”, so it is 明日; 今日 is today."],
+    ["My friend works at a newspaper.", "友達は[銀行]で働いています。", "新聞社", "新聞", "The company that makes a newspaper is 新聞社; 銀行 is a bank."]
   ],
   "essay": [
     {"title": "Back at the pier", "lines": [

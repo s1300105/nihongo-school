@@ -89,7 +89,11 @@
     ["It's late, so let's go to bed.", "[早い]ですから、寝ましょう。", "遅い", "大変", "The teacher wrote “late”, so it is 遅い; 早い means early."],
     ["The room next door is noisy.", "隣の部屋は[静か]です。", "うるさい", "汚い", "The teacher wrote “noisy”, so it is うるさい; 静か means quiet."],
     ["I drank too much green tea.", "お茶を[飲みました]。", "飲みすぎました", "飲みませんでした", "The teacher wrote “too much”, so it is 飲みすぎました; 飲みました only says you drank it."],
-    ["Tonight I'll go into the outdoor bath.", "[明日]、外のお風呂に入ります。", "今晩", "今朝", "The teacher wrote “tonight”, so it is 今晩; 明日 means tomorrow."]
+    ["Tonight I'll go into the outdoor bath.", "[明日]、外のお風呂に入ります。", "今晩", "今朝", "The teacher wrote “tonight”, so it is 今晩; 明日 means tomorrow."],
+    ["Please come right away.", "[ゆっくり]来てください。", "すぐに", "いつも", "The teacher wrote “right away”, so it is すぐに; ゆっくり means slowly."],
+    ["Cooking is hard work.", "料理を作るのは[楽しい]です。", "大変", "丈夫", "The teacher wrote “hard work”, so it is 大変; 楽しい means fun."],
+    ["This medicine tastes bad, doesn't it?", "[おいしい]薬ですね。", "まずい", "汚い", "The teacher wrote “tastes bad”, so it is まずい; おいしい means it tastes good."],
+    ["The table is dirty.", "テーブルが[きれい]です。", "汚い", "まずい", "The teacher wrote “dirty”, so it is 汚い; きれい means clean here."]
   ],
   "essay": [
     {"title": "Too much dinner", "lines": [

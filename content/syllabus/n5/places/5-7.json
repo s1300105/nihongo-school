@@ -91,7 +91,8 @@
     ["I understand a little English.", "英語が[よく]わかります。", "少し", "あまり", "The teacher wrote “a little”, so it is 少し; よく means well."],
     ["Once more, please.", "[ゆっくり]おねがいします。", "もう一度", "少し", "The teacher wrote “once more”, so it is もう一度; ゆっくり means slowly."],
     ["I don't understand this word.", "この言葉が[わかります]。", "わかりません", "わかりました", "The teacher wrote “don't understand”, so it is わかりません."],
-    ["I'll write it small.", "[大きく]書きます。", "小さく", "小さい", "The teacher wrote “small”, so it is 小さく; 大きく means big. Before a verb, 小さい becomes 小さく."]
+    ["I'll write it small.", "[大きく]書きます。", "小さく", "小さい", "The teacher wrote “small”, so it is 小さく; 大きく means big. Before a verb, 小さい becomes 小さく."],
+    ["I don't understand the meaning.", "[名前]がわかりません。", "意味", "言葉", "The teacher wrote “meaning”, so it is 意味; 名前 is a name."]
   ],
   "essay": [
     {"title": "Kappa understood only three of five", "lines": [

@@ -79,7 +79,8 @@
     ["Please write the answer.", "[説明]を書いてください。", "答え", "答えを", "The teacher wrote “answer”, so it is 答え; 説明 is an explanation."],
     ["Please tell me the reason.", "[答え]を教えてください。", "訳", "訳に", "The teacher wrote “reason”, so it is 訳; 答え is an answer."],
     ["I remembered yesterday's story.", "昨日の話を[忘れました]。", "思い出しました", "思い出すました", "The teacher wrote “remembered”, so it is 思い出しました; 忘れました means forgot."],
-    ["The children laugh a lot.", "子どもたちがよく[歌います]。", "笑います", "笑うます", "The teacher wrote “laugh”, so it is 笑います; 歌います means sing."]
+    ["The children laugh a lot.", "子どもたちがよく[歌います]。", "笑います", "笑うます", "The teacher wrote “laugh”, so it is 笑います; 歌います means sing."],
+    ["May I ask the reason?", "[名前]を聞いてもいいですか。", "理由", "住所", "The teacher wrote “reason”, so it is 理由; 名前 is a name."]
   ],
   "essay": [
     {"title": "The big bird", "lines": [

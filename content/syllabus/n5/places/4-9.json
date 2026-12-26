@@ -68,7 +68,8 @@
     ["[いつ]日本に来ましたか。", "どうして", "どこ", "Why did you come to Japan?", "pair: どうして / いつ"],
     ["新しいお茶は[どこ]ですか。", "どう", "何", "How is the new green tea?", "pair: どう / どこ"],
     ["[誰]が来ました。", "誰か", "何", "Someone came.", "誰 asks who; 誰か means someone, so “someone came” is 誰かが来ました."],
-    ["なぜ昨日、学校に[来ません]か。", "来ませんでした", "来ました", "Why didn't you come to school yesterday?", "昨日 is in the past, so it is 来ませんでした."]
+    ["なぜ昨日、学校に[来ません]か。", "来ませんでした", "来ました", "Why didn't you come to school yesterday?", "昨日 is in the past, so it is 来ませんでした."],
+    ["お茶は[どこ]ですか。", "いかが", "いくら", "Would you like some green tea?", "To offer something, ask いかがですか; どこですか asks where it is."]
   ],
   "translate": [
     ["When did you come to the village?", "[どうして]村に来ましたか。", "いつ", "どこ", "The teacher wrote “when”, so it is いつ; どうして means why."],

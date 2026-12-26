@@ -96,7 +96,9 @@
     ["It's 500 meters from here to the top.", "ここから上まで[五十]メートルです。", "五百", "五千", "The teacher wrote 500, so it is 五百; 五十 is 50."],
     ["I plan to study Japanese next year too.", "[今年]も日本語を勉強するつもりです。", "来年", "去年", "The teacher wrote next year, so it is 来年; 今年 is this year."],
     ["It will probably rain tomorrow.", "明日は多分[雪]でしょう。", "雨", "雨い", "The teacher wrote rain, so it is 雨; 雪 is snow."],
-    ["This map is 1 meter tall.", "この地図は縦が[一キロメートル]です。", "一メートル", "一グラム", "The teacher wrote 1 meter, so it is 一メートル; 一キロメートル is 1,000 meters."]
+    ["This map is 1 meter tall.", "この地図は縦が[一キロメートル]です。", "一メートル", "一グラム", "The teacher wrote 1 meter, so it is 一メートル; 一キロメートル is 1,000 meters."],
+    ["It's cold around here, isn't it?", "この[部屋]は寒いですね。", "辺", "方", "The teacher wrote “around here”, so it is この辺; 部屋 is a room."],
+    ["My friend is coming to Japan the year after next.", "友達は[来年]、日本に来ます。", "さ来年", "おととし", "The teacher wrote “the year after next”, so it is さ来年; 来年 is next year."]
   ],
   "essay": [
     {"title": "Kappa reads Tengu's map", "lines": [

@@ -69,7 +69,8 @@
     ["白いシャツを[履いています]。", "着ています", "脱ぎています", "I'm wearing a white shirt.", "Shirts, coats and sweaters take 着る: 着ています. 履く is for shoes, socks and trousers."],
     ["黒いズボンを[着ています]。", "履いています", "締めています", "I'm wearing black trousers.", "Trousers, skirts, shoes and socks take 履く: 履いています."],
     ["上着を[脱ぎて]ください。", "脱いで", "脱って", "Please take off your jacket.", "脱ぐ ends in ぐ, and ぐ becomes いで in the て-form: 脱いで."],
-    ["靴を[履きて]ください。", "履いて", "履んで", "Please put on your shoes.", "履く ends in く, and く becomes いて in the て-form: 履いて."]
+    ["靴を[履きて]ください。", "履いて", "履んで", "Please put on your shoes.", "履く ends in く, and く becomes いて in the て-form: 履いて."],
+    ["兄は毎朝ネクタイを[着ます]。", "締めます", "履きます", "My older brother puts on a tie every morning.", "A tie is tied, so it takes 締めます. 着ます is for shirts and coats."]
   ],
   "translate": [
     ["The girl is wearing a blue skirt.", "女の子は[赤い]スカートを履いています。", "青い", "黒い", "The teacher wrote “blue”, so it is 青い; 赤い is red."],

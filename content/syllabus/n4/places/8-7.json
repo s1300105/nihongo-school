@@ -101,7 +101,12 @@
     ["I just can't get to sleep.", "[やはり]眠れません。", "なかなか", "なかなかに", "The teacher wrote “just can't”, so it is なかなか (with a negative); やはり means as expected."],
     ["As expected, it rained.", "[なかなか]、雨が降りました。", "やはり", "やはりに", "The teacher wrote “as expected”, so it is やはり; なかなか with a negative is “just can't”."],
     ["Japan is a country in Asia.", "日本は[アフリカ]の国です。", "アジア", "アジアな", "The teacher wrote “Asia”, so it is アジア; アフリカ is Africa."],
-    ["I want to travel to countries around the world.", "[世話]の国を旅行してみたいです。", "世界", "世界な", "The teacher wrote “world”, so it is 世界; 世話 is taking care of someone."]
+    ["I want to travel to countries around the world.", "[世話]の国を旅行してみたいです。", "世界", "世界な", "The teacher wrote “world”, so it is 世界; 世話 is taking care of someone."],
+    ["I often read American literature.", "[アジア]の文学をよく読みます。", "アメリカ", "貿易", "The teacher wrote “American”, so it is アメリカ; アジア is Asia."],
+    ["My father works in trade.", "お父さんの仕事は[研究]です。", "貿易", "輸入品", "Buying and selling between countries is 貿易; 研究 is research."],
+    ["This town exports fish.", "この町は魚を[輸入]します。", "輸出", "貿易", "Selling to other countries is 輸出 (出 is “out”); 輸入 is buying from them."],
+    ["This shop imports goods from abroad.", "この店は外国の品物を[説明]します。", "輸入", "輸出", "The teacher wrote “imports”, so it is 輸入 (入 is “in”); 説明します means explains."],
+    ["I wonder if it will rain tomorrow.", "明日は雨がふる[よ]。", "かな", "ね", "“I wonder” is かな: you ask yourself. よ tells someone else that it will rain."]
   ],
   "essay": [
     {"title": "The last slope", "lines": [

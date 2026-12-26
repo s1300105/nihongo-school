@@ -243,7 +243,11 @@
     ["Seven eggs, please.", "卵を[九つ]ください。", "七つ", "七本", "The teacher wrote seven, so it is 七つ; 九つ is nine."],
     ["This rice bowl is expensive, isn't it?", "このちゃわんは高いです[よ]。", "ね", "か", "pair: ね / よ"],
     ["That cup over there is small.", "[この]カップは小さいです。", "あの", "その", "The teacher wrote “over there”, so it is あの; この is near me."],
-    ["Where is the box?", "[箸]はどこですか。", "箱", "コップ", "The teacher wrote “box”, so it is 箱; 箸 (chopsticks) looks a lot like it."]
+    ["Where is the box?", "[箸]はどこですか。", "箱", "コップ", "The teacher wrote “box”, so it is 箱; 箸 (chopsticks) looks a lot like it."],
+    ["Six apples, please.", "りんごを[八つ]ください。", "六つ", "三つ", "The teacher wrote “six”, so it is 六つ; 八つ is eight."],
+    ["Eight mandarin oranges, please.", "みかんを[四つ]おねがいします。", "八つ", "六つ", "The teacher wrote “eight”, so it is 八つ; 四つ is four."],
+    ["Where is the fork?", "[ナイフ]はどこですか。", "フォーク", "スプーン", "The teacher wrote “fork”, so it is フォーク; ナイフ is a knife."],
+    ["A knife, please.", "[スプーン]をください。", "ナイフ", "フォーク", "The teacher wrote “knife”, so it is ナイフ; スプーン is a spoon."]
   ],
   "essay": [
     {"title": "Plates and spoons for five", "lines": [

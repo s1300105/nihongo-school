@@ -87,7 +87,8 @@
     ["I'd like to study the island's history.", "島の[文化]を勉強したいです。", "歴史", "歴史な", "The teacher wrote “history”, so it is 歴史; 文化 is culture."],
     ["They'll build a new school.", "新しい学校を[塗ります]。", "建てます", "建てるます", "The teacher wrote “build”, so it is 建てます; 塗ります means paint."],
     ["I can hear a strange sound.", "[はっきり]な音が聞こえます。", "変", "変に", "The teacher wrote “strange”, so it is 変な; はっきり means clearly."],
-    ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります; 建てます means build."]
+    ["I spread jam on bread.", "パンにジャムを[建てます]。", "塗ります", "塗るます", "The teacher wrote “spread”, so it is 塗ります; 建てます means build."],
+    ["I read about a war in a book.", "[旅行]の話を本で読みました。", "戦争", "教育", "The teacher wrote “war”, so it is 戦争; 旅行 is a trip."]
   ],
   "essay": [
     {"title": "The old harbor", "lines": [

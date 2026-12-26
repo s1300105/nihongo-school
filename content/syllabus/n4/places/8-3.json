@@ -84,7 +84,8 @@
     ["It's a good opportunity.", "いい[経験]ですね。", "機会", "機会な", "The teacher wrote “opportunity”, so it is 機会; 経験 is an experience."],
     ["It's past 6:00.", "六時を[受けました]。", "過ぎました", "過ぎるました", "The teacher wrote “past”, so it is 過ぎました; 受けました means took, like a test."],
     ["Every year, they hold a festival here.", "毎年、ここでお祭りを[受けます]。", "行います", "行うます", "The teacher wrote “hold”, so it is 行います; 受けます means take, like a test."],
-    ["The trip was a good experience.", "旅行は、いい[機会]になりました。", "経験", "経験な", "The teacher wrote “experience”, so it is 経験; 機会 is a chance to do something."]
+    ["The trip was a good experience.", "旅行は、いい[機会]になりました。", "経験", "経験な", "The teacher wrote “experience”, so it is 経験; 機会 is a chance to do something."],
+    ["I worked in a university lab.", "大学の[受付]で働きました。", "研究室", "会議室", "The teacher wrote “lab”, so it is 研究室; 受付 is the front desk."]
   ],
   "essay": [
     {"title": "The tall grass", "lines": [

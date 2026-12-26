@@ -83,7 +83,8 @@
     ["The room is dark.", "部屋が[明るい]です。", "暗い", "広い", "The teacher wrote “dark”, so it is 暗い; 明るい means bright."],
     ["There are three beds.", "ベッドが[二つ]あります。", "三つ", "三人", "The teacher wrote three beds, so it is 三つ; 二つ is two."],
     ["The door closed.", "ドアが[開きました]。", "閉まりました", "閉めました", "The teacher wrote “closed”, so it is 閉まりました; 開きました means it opened."],
-    ["The vase is on the table.", "花瓶は[机]の上にあります。", "テーブル", "いす", "The teacher wrote “table”, so it is テーブル; 机 is a desk."]
+    ["The vase is on the table.", "花瓶は[机]の上にあります。", "テーブル", "いす", "The teacher wrote “table”, so it is テーブル; 机 is a desk."],
+    ["The bookshelf is next to the desk.", "[椅子]は机の隣です。", "本棚", "冷蔵庫", "The teacher wrote “bookshelf”, so it is 本棚; 椅子 is a chair."]
   ],
   "essay": [
     {"title": "What's in the fridge", "lines": [

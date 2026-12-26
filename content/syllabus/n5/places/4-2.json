@@ -80,13 +80,16 @@
     ["きつねさん[に]働きます。", "と", "を", "I work with Kitsune.", "The person you do something with takes と: きつねさんと働きます."],
     ["会社[に]働きます。", "で", "を", "I work at a company.", "pair: で:place / に:to"],
     ["十二時から一時まで[休むます]。", "休みます", "休まます", "We rest from 12:00 to 1:00.", "休む is a う-verb: む becomes み before ます, so 休みます."],
-    ["教室に生徒が八人[あります]。", "います", "ありません", "There are eight pupils in the classroom.", "pair: います / あります"]
+    ["教室に生徒が八人[あります]。", "います", "ありません", "There are eight pupils in the classroom.", "pair: います / あります"],
+    ["友達は来週から町の会社[で]勤めます。", "に", "を", "My friend starts working for a company in the town next week.", "The place you work for takes に with 勤める: 会社に勤めます. で goes with 働く."]
   ],
   "translate": [
     ["I'm busy this week.", "[来週]は忙しいです。", "今週", "先週", "The teacher wrote “this week”, so it is 今週; 来週 is next week."],
     ["Is there a doctor in the village?", "村に[先生]はいますか。", "医者", "学生", "The teacher wrote doctor, so it is 医者 (いしゃ); 先生 is a teacher."],
     ["I'm going to school with Kappa.", "学校にかっぱさん[も]行きます。", "と", "を", "The teacher wrote “with Kappa”, so it is かっぱさんと; かっぱさんも means Kappa is going too."],
-    ["Kitsune doesn't rest on Sundays.", "きつねさんは日曜日は[休みます]。", "休みません", "働きません", "The teacher wrote “doesn't rest”, so it is 休みません."]
+    ["Kitsune doesn't rest on Sundays.", "きつねさんは日曜日は[休みます]。", "休みません", "働きません", "The teacher wrote “doesn't rest”, so it is 休みません."],
+    ["Is the university in the town?", "[会社]は町にありますか。", "大学", "神社", "The teacher wrote “university”, so it is 大学; 会社 is a company."],
+    ["There are 10 people in my class.", "私の[会社]は十人です。", "クラス", "大学", "The teacher wrote “class”, so it is クラス; 会社 is a company."]
   ],
   "essay": [
     {"title": "Kitsune works until 12:00", "lines": [

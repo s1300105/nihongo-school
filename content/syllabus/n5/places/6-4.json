@@ -94,7 +94,11 @@
     ["A boy is playing in the rain.", "[女の子]が雨の中で遊んでいます。", "男の子", "男", "The teacher wrote “a boy”, so it is 男の子; 女の子 is a girl."],
     ["Children are 100 yen.", "[大人]は百円です。", "子供", "女の子", "The teacher wrote “children”, so it is 子供; 大人 means adults."],
     ["Tanuki is selling apples.", "たぬきさんはりんごを[買っています]。", "売っています", "見せています", "The teacher wrote “selling”, so it is 売っています; 買っています means buying."],
-    ["Kappa is taking photos of the boat.", "かっぱさんは船の写真を[撮りました]。", "撮っています", "撮ります", "The teacher wrote “is taking”, so it is 撮っています, happening now; 撮りました is the past."]
+    ["Kappa is taking photos of the boat.", "かっぱさんは船の写真を[撮りました]。", "撮っています", "撮ります", "The teacher wrote “is taking”, so it is 撮っています, happening now; 撮りました is the past."],
+    ["There are three male students.", "[女]の学生が三人います。", "男", "大人", "The teacher wrote “male”, so it is 男; 女 is a woman."],
+    ["The female teacher is kind.", "[男]の先生はやさしいです。", "女", "子ども", "The teacher wrote “female”, so it is 女; 男 is a man."],
+    ["I saw the photos of my friend's wedding.", "友達の[家族]の写真を見ました。", "結婚", "仕事", "The teacher wrote “wedding”, so it is 結婚; 家族 is a family."],
+    ["I like a quiet home.", "静かな[町]が好きです。", "家庭", "学校", "The teacher wrote “home”, a family and its life, so it is 家庭; 町 is a town."]
   ],
   "essay": [
     {"title": "The boatman has four children", "lines": [

@@ -86,13 +86,16 @@
     ["花火を見たり、歌を歌ったり[ます]。", "します", "でした", "We watch fireworks, sing songs and so on.", "The list of things ends with します: 歌ったりします."],
     ["本を読んだり、テレビを[見る]りします。", "見た", "見て", "I read books, watch TV and so on.", "Before り comes the ta-form: 見る → 見たり."],
     ["昨日、買い物を[します]。", "しました", "しましょう", "I did some shopping yesterday.", "昨日 is yesterday, so it is past: しました."],
-    ["喫茶店[に]コーヒーを飲みます。", "で", "を", "I drink coffee at a coffee shop.", "pair: で:place / に:at"]
+    ["喫茶店[に]コーヒーを飲みます。", "で", "を", "I drink coffee at a coffee shop.", "pair: で:place / に:at"],
+    ["デパートで、パンや果物[と]を買いました。", "など", "も", "At the department store I bought bread, fruit and so on.", "“And so on” is など, at the end of the list: パンや果物などを."]
   ],
   "translate": [
     ["There's a bank next to the station.", "駅の隣に[食堂]があります。", "銀行", "お金", "The teacher wrote bank, so it is 銀行; 食堂 is a cafeteria."],
     ["I drank coffee at a coffee shop.", "[レストラン]でコーヒーを飲みました。", "喫茶店", "コーヒー", "The teacher wrote coffee shop, so it is 喫茶店; レストラン is a restaurant."],
     ["On Sundays I read books, watch TV and so on.", "日曜日は、本を読んだり、テレビを見たり[しました]。", "します", "しましょう", "The teacher wrote about every Sunday, not about the past, so it is します."],
-    ["This is a quiet place.", "ここは[賑やかな]ところです。", "静かな", "静か", "The teacher wrote quiet, so it is 静かな; 賑やか means lively."]
+    ["This is a quiet place.", "ここは[賑やかな]ところです。", "静かな", "静か", "The teacher wrote quiet, so it is 静かな; 賑やか means lively."],
+    ["I bought clothes at a department store.", "[郵便局]で服を買いました。", "デパート", "大使館", "The teacher wrote “department store”, so it is デパート; 郵便局 is a post office."],
+    ["The embassy is near the station.", "[図書館]は駅の近くにあります。", "大使館", "デパート", "The teacher wrote “embassy”, so it is 大使館; 図書館 is a library."]
   ],
   "essay": [
     {"title": "A day in the hot spring town", "lines": [

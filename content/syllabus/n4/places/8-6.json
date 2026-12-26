@@ -85,7 +85,10 @@
     ["On my lunch break, I eat in the park.", "[夏休み]に、公園でご飯を食べます。", "昼休み", "昼休みな", "The teacher wrote “lunch break”, so it is 昼休み; 夏休み is the summer vacation."],
     ["The school is on the outskirts of town.", "学校は町の[真ん中]にあります。", "郊外", "郊外な", "The teacher wrote “outskirts”, so it is 郊外; 真ん中 is the middle."],
     ["The villagers hold a festival in summer.", "村の人は、夏にお祭りを[通います]。", "開きます", "開くます", "The teacher wrote “hold”, so it is 開きます; 通います means go somewhere regularly."],
-    ["I commute to the office by bus.", "バスで会社に[開きます]。", "通います", "通うます", "The teacher wrote “commute”, so it is 通います; 開きます means hold an event."]
+    ["I commute to the office by bus.", "バスで会社に[開きます]。", "通います", "通うます", "The teacher wrote “commute”, so it is 通います; 開きます means hold an event."],
+    ["Gas has gotten expensive.", "[バス]が高くなりました。", "ガソリン", "ガソリンスタンド", "The teacher wrote “gas” for a car, so it is ガソリン; バス is a bus."],
+    ["I asked for directions at the gas station.", "[交番]で、道を聞きました。", "ガソリンスタンド", "ガソリン", "The teacher wrote “gas station”, so it is ガソリンスタンド; ガソリン is only the gas."],
+    ["Sometimes I go to the library on my lunch break.", "昼休みに、図書館に[行った]ことがあります。", "行く", "行って", "“Sometimes” is the plain form + ことがある: 行くことがあります. 行ったことがあります means you have been there before."]
   ],
   "essay": [
     {"title": "My home", "lines": [

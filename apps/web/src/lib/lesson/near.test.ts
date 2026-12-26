@@ -100,6 +100,14 @@ describe("the wrong answers of a lesson", () => {
       expect(days(second)).toBe(2);
       kit.shown(second);
       expect(days(kit.build(t, false))).toBe(3);
+      // The same beside a question made by another kit (everyone's, before or after the student's own).
+      const [after, between] = [kitOf([t, ...rest], seed), kitOf([t, ...rest], seed)];
+      after.shown(first);
+      expect(days(after.build(t, false))).toBe(2);
+      between.ahead(first);
+      expect(days(between.build(t, false))).toBe(2);
+      between.ahead(undefined);
+      expect(days(between.build(t, false))).toBe(3);
     }
   });
 

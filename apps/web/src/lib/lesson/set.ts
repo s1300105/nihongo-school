@@ -346,12 +346,14 @@ function fillOwn(input: PracticeInput, n: number, slots: readonly Slot[]): Built
     out.tested.push(isGraded(m.x) && !["match", "say", "recall"].includes(m.x.kind) ? [...new Set(m.tests)] : []);
     out.shared.push(shared);
   };
-  for (const slot of slots) {
+  for (const [i, slot] of slots.entries()) {
     if ("x" in slot) {
       add(slot, true);
       kit.shown(slot.x);
       continue;
     }
+    const after = slots[i + 1];
+    kit.ahead(after && "x" in after ? after.x : undefined);
     for (const at of left.keys()) {
       const { s, code } = left[at];
       const w = words.get(code);

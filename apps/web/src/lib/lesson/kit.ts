@@ -102,6 +102,9 @@ export const overlaps = (a: string, b: string) => {
   const A = meaningWords(a);
   return [...meaningWords(b)].some((w) => A.has(w));
 };
+/** The questions whose wrong answers are all mixed up with the right one, whichever kit made them: a lesson is put
+ * together from those everyone gets and the student's own, made by two kits. */
+const allNear = new WeakSet<Exercise>();
 /** Words for the same thing whose meanings share no word in English: 贈り物 ("gift") and プレゼント ("present"). */
 const SYNONYMS = ["ありがとう ありがとうございます ありがとうございました", "贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "ほとんど だいたい たいてい", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
   (g) => new Set(g.split(" ")),
@@ -303,12 +306,12 @@ export function makeKit(ctx: KitContext) {
   let recent: string[] = [];
   // Questions whose wrong answers are all mixed up with the right one, and whether the last on the screen was one: the
   // next then has a wrong answer that is less so, so that such questions do not come one after another (#1089).
-  const allNear = new WeakSet<Exercise>();
   let hardLast = false;
+  let hardNext = false;
   /** The first three, the last of them making room for one that is not near when the question before was hard. */
   const eased = <T,>(items: readonly T[], near: (x: T) => boolean): { three: T[]; hard: boolean } => {
     const three = items.slice(0, 3);
-    const far = hardLast && three.length === 3 && three.every(near) ? items.slice(3).find((x) => !near(x)) : undefined;
+    const far = (hardLast || hardNext) && three.length === 3 && three.every(near) ? items.slice(3).find((x) => !near(x)) : undefined;
     if (far !== undefined) three[2] = far;
     return { three, hard: three.length === 3 && three.every(near) };
   };
@@ -316,6 +319,10 @@ export function makeKit(ctx: KitContext) {
     const ja = x.kind === "intro" ? x.phrase.exampleJa : x.kind === "choice" ? x.prompt : "say" in x ? x.say : undefined;
     recent = [...recent, ja ?? ""].slice(-3);
     hardLast = allNear.has(x);
+  };
+  /** Notes the question that already stands after the one to be made, if there is one. */
+  const ahead = (x: Exercise | undefined) => {
+    hardNext = !!x && allNear.has(x);
   };
   /** Whether the noun stands before する (`joint` "") or をする ("を") in some sentence here: 説明します, but never 答します. */
   const doesSuru = (label: string, joint: string) =>
@@ -874,6 +881,7 @@ export function makeKit(ctx: KitContext) {
     meaningAlone,
     focus,
     shown,
+    ahead,
     copied: (x: Exercise) => x.kind === "fill" && x.say === recent.at(-1), // a gap in the sentence just on the screen, whole
     inSentence,
     sentenceFor,

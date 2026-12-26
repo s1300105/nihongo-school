@@ -63,6 +63,7 @@ export function RewardScreens({
   title,
   exitHref,
   onContinue,
+  more,
 }: {
   reward: Reward;
   accuracy: number | null;
@@ -71,6 +72,8 @@ export function RewardScreens({
   exitHref: string;
   /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). */
   onContinue?: () => void;
+  /** Another round of the same, offered on the last screen beside going on (a review, while much is still due). */
+  more?: { href: string; label: string };
 }) {
   const grew = reward.streak > reward.streak_before;
   const met = reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal;
@@ -214,9 +217,15 @@ export function RewardScreens({
         )}
       </div>
       {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] justify-center bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] flex-col items-center gap-3 bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <span id="reward-gist" hidden>{gist}</span>
         {next}
+        {/* (a full load: the page it leads to is this one, which keeps what it started with) */}
+        {last && more ? (
+          <a href={more.href} className={`${btn.white} w-full sm:w-72`}>
+            {more.label}
+          </a>
+        ) : null}
       </div>
     </div>
   );

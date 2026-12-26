@@ -27,6 +27,9 @@ export const REVIEW_MIN = 6;
 export const REVIEW_LONG = 12;
 export const REVIEW_KANA = 4;
 
+/** What to say is still due after a review (`left`): enough for another one, or 0 (nothing is said of a few). */
+export const leftAfter = (r: Pick<BuiltReview, "left">): number => (r.left >= REVIEW_MIN ? r.left : 0);
+
 type Kana = NonNullable<PlaceData["content"]["kana"]>[number];
 type Grammar = PlaceData["content"]["grammar"][number];
 export type ReviewItem = { code: string; kind: "word" | "grammar" | "kana"; due: boolean; strength: Strength };
@@ -118,6 +121,7 @@ export type BuiltReview = {
   notes: (string | null)[]; // what to show when an exercise is answered wrong
   items: ReviewItem[];
   dueCount: number;
+  left: number; // how many of those no exercise tests
   used: string[]; // items due too, tested where the notebook's pages happen to use them (lib/memory.ts gradesFrom)
   sentences: BuiltSentence[]; // the sentences the student can read (for the homework)
   kit: Kit;
@@ -144,6 +148,10 @@ export function buildReview(input: ReviewInput): BuiltReview {
   const { words, grammar, kana } = reviewables(input.places);
   const metHere = [...input.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
   const { items: picked, dueCount, rest } = pickReview(metHere, input.memory, input.now, input.first);
+  const leftOf = (tested: readonly string[][]) => {
+    const asked = new Set(tested.flat());
+    return [...picked.filter((x) => x.due).map((x) => x.code), ...rest].filter((c) => !asked.has(c)).length;
+  };
   const known = [...words.values()].filter((w) => input.met.has(w.code));
   const reads = input.known?.size ? new Set([...input.met, ...input.known]) : input.met;
   const sentences = readableSentences(input.places, reads);
@@ -179,7 +187,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
       tested.push([it.code]);
       notebook.notes.push(k.note ?? `${k.label} = ${k.romaji}`);
     }
-    return { ...notebook, tested, dueCount, sentences, kit, rand };
+    return { ...notebook, tested, dueCount, left: leftOf(tested), sentences, kit, rand };
   }
   const used = new Set<BuiltSentence>();
   const items: ReviewItem[] = [];
@@ -215,7 +223,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
     tested.push([it.code]);
     notes.push(note);
   });
-  return { exercises, tested, notes, items, dueCount, used: [], sentences, kit, rand };
+  return { exercises, tested, notes, items, dueCount, left: leftOf(tested), used: [], sentences, kit, rand };
 }
 
 /** The review as Kappa's notebook: the items it covers, its pages and what each page tests. */

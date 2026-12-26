@@ -87,8 +87,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, more } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, more }} />;
 }
 
 type PlayerProps = {
@@ -99,6 +99,7 @@ type PlayerProps = {
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
+  more?: { href: string; label: string }; // another round, offered after the reward
   doneHref?: string; // where Continue goes after the reward (else exitHref): a phone call ringing, after a place
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
@@ -121,6 +122,7 @@ function Play({
   onGraded,
   glossary,
   doneHref,
+  more,
   gate,
   notes,
   scene,
@@ -391,7 +393,7 @@ function Play({
     const right = [...first.values()].filter(Boolean).length;
     return (
       <div className="notebook min-h-dvh">
-        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} />
+        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} more={more} />
       </div>
     );
   }

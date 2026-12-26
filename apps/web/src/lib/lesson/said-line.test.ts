@@ -288,7 +288,7 @@ describe("the opposite meaning, or a part left out (docs/依頼/app/2026-12-26_r
   });
 
   it("passes what is right, said otherwise", () => {
-    expect(said("n5 2-6", "大好き", "はい甘いお菓子が大好きです")).toBe(true);
+    expect(said("n5 2-6", "甘い", "はい甘いお菓子が大好きです")).toBe(true);
     expect(said("n4 5-8", "歩くように", "私達は毎日歩くようにします")).toBe(true);
   });
 });

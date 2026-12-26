@@ -2,8 +2,9 @@ import type { Recognizer } from "@/components/play/views";
 import { nativePlugin } from "@/lib/native";
 
 // How long to wait after the last word before taking the answer, and the most a turn may last.
-const QUIET_MS = 1200;
-const MAX_MS = 8000;
+// (a learner stops to think in the middle of a sentence: 1.2 seconds cut them short. The screens give up at 10 seconds.)
+const QUIET_MS = 2000;
+const MAX_MS = 9500;
 
 /**
  * Speech recognition through iOS's own recognizer (SFSpeechRecognizer) in the iOS app, where the

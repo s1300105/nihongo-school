@@ -77,9 +77,9 @@ export function recallRun(words: readonly BuiltWord[], known: readonly BuiltWord
   return picked.length < RECALL_MIN ? null : { x: { kind: "recall", items: picked.map((w) => recallItem(w, known)) }, codes: picked.map((w) => w.code) };
 }
 
-// One sound off in a word of three, or two in a word of five, is how it was heard, not another word (the user,
-// 2026-12-23: not too strict). In a word of two it is another word: いす for いぬ.
-const CLOSE = 0.6;
+// One sound off in a word of three to five, or two in a word of six, is how it was heard, not another word (the user,
+// 2026-12-26: a little stricter than before). In a word of two it is another word: いす for いぬ.
+const CLOSE = 0.65;
 // (the ending every verb shares says nothing of which verb it is: かいます, あいます)
 const stem = (s: string) => s.replace(/(します|する|ます)$/, "") || s;
 const nearly = (a: string, b: string) => closeness(stem(a), stem(b)) >= CLOSE;

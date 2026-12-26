@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { speechLines, tileSpeech, type Voice, voiceOfCaller, voiceOfSpeaker, wordLines, wordSpeechText } from "@/lib/speech";
+import { optionSays, pairSays } from "./ahead";
 import type { Exercise } from "./build";
 import { madeUpLines, sayMadeUp } from "./made-up";
 import { buildPlaceLesson, type PlaceData } from "./place";
@@ -11,7 +12,7 @@ import { buildPracticeLesson } from "./practice";
 function saysAll(x: Exercise): [string | undefined, Voice?][] {
   switch (x.kind) {
     case "intro":
-      return [[x.phrase.exampleJa], [x.phrase.expression]];
+      return [[x.phrase.exampleJa], [wordSpeechText(x.phrase.expression)]];
     case "kana":
       return [...(x.rule ? [] : [[x.char] as [string]]), ...x.examples.map((e): [string] => [e.kana])];
     case "tip":
@@ -21,13 +22,13 @@ function saysAll(x: Exercise): [string | undefined, Voice?][] {
       return x.lines.map((l) => [l.ja, voiceOfSpeaker(l.name)]);
     case "match":
     case "memory":
-      return x.pairs.map((p) => [p.ja]);
+      return x.pairs.map((p) => [pairSays(p)]);
     case "say":
       return x.items.map((i) => [i.text]);
     case "recall":
       return x.items.map((i) => [wordSpeechText(i.text, i.reading)]);
     case "choice":
-      return [[x.say, x.voice], [x.sayAfter], ...(x.optionsJa ? x.options.map((o): [string] => [o]) : [])];
+      return [[x.say, x.voice], [x.sayAfter], ...(x.optionsJa ? x.options.map((o): [string] => [optionSays(x, o)]) : [])];
     case "listen":
       return [[x.say], ...x.options.map((o): [string] => [o])];
     case "build":

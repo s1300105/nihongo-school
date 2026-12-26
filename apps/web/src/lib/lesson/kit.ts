@@ -6,6 +6,7 @@
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
 import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
+import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { soundOf } from "./sound";
@@ -337,7 +338,7 @@ export function makeKit(ctx: KitContext) {
   /** What the word means, asked without a sentence. */
   const meaningAlone = (w: BuiltWord): Exercise => {
     const o = options(w.meaning, knownNow().map((k) => k.meaning));
-    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
+    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: wordSpeechText(w.label), options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
   };
   /** What the sentence means (the word highlighted in it). */
   const meaningOf = (w: BuiltWord): Exercise => {
@@ -428,7 +429,7 @@ export function makeKit(ctx: KitContext) {
     const others = shuffle(knownNow().filter((k) => k.picture && !alike(k, w)), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
+    return { kind: "picture", prompt: w.label, say: wordSpeechText(w.label), options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
   };
   /** "What is this?" with a picture and four Japanese words. */
   const wordOfPicture = (w: BuiltWord): Exercise | null => {

@@ -95,7 +95,9 @@
     ["Autumn is cool.", "[春]は涼しいです。", "秋", "冬", "The teacher wrote “autumn”, so it is 秋; 春 is spring."],
     ["The shrine was big.", "神社は[大きい]です。", "大きかった", "小さかった", "The teacher wrote “was”, the past, so it is 大きかったです; 大きいです is now."],
     ["Spring is warm.", "春は[寒い]です。", "暖かい", "暑い", "The teacher wrote “warm”, so it is 暖かい; 寒い is cold and 暑い is hot."],
-    ["There are fireworks tonight.", "今日の[朝]、花火があります。", "夜", "昼", "The teacher wrote “tonight”, so it is 夜; 朝 is the morning."]
+    ["There are fireworks tonight.", "今日の[朝]、花火があります。", "夜", "昼", "The teacher wrote “tonight”, so it is 夜; 朝 is the morning."],
+    ["I came to Japan in the summer holidays.", "[夏]に日本に来ました。", "夏休み", "休み", "The teacher wrote “summer holidays”, so it is 夏休み; 夏 is only “summer”."],
+    ["A thin pencil, please.", "[大きい]鉛筆をください。", "細い", "高い", "The teacher wrote “thin”, so it is 細い; 大きい means big."]
   ],
   "essay": [
     {"title": "Fireworks at 8:00", "lines": [

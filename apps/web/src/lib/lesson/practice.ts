@@ -238,14 +238,21 @@ const waysOf = (index: number, practice: number): Way[] => {
   return (aimOfPractice(index, practice) === "use" && USE_WAYS[skill]) || WAYS[skill];
 };
 
-/** A question on a sentence: its turn's way, or the next that can be made and does not ask as the questions beside it do. */
-function askIn(kit: Kit, ways: Way[], turn: number, s: BuiltSentence, w: BuiltWord, beside: (Exercise | undefined)[]): { x: Exercise; whole: boolean } {
-  const made = [...ways.map((_, k) => ways[(turn + k) % ways.length]), say].flatMap((way) => {
-    const x = way.make(kit, s, w);
-    return x && !("options" in x && x.options.length < 2) ? [{ x, whole: way.whole }] : [];
-  });
+/** A question on a sentence: its turn's way, or the next that can be made and does not ask as the questions beside it do.
+ * `twice` is a shape the two questions before have both had: a third in a row is asked another way, a sentence heard
+ * or one to say from its meaning, even where the square's ways have no other (3-3's tiles, five in a row). */
+function askIn(kit: Kit, ways: Way[], turn: number, s: BuiltSentence, w: BuiltWord, beside: (Exercise | undefined)[], twice?: string): { x: Exercise; whole: boolean } {
+  const made = (list: Way[]) =>
+    list.flatMap((way) => {
+      const x = way.make(kit, s, w);
+      return x && !("options" in x && x.options.length < 2) ? [{ x, whole: way.whole }] : [];
+    });
+  const first = made([...ways.map((_, k) => ways[(turn + k) % ways.length]), say]);
   const shapes = beside.flatMap((x) => (x ? [shape(x)] : []));
-  return made.find((m) => !shapes.includes(shape(m.x))) ?? made[0];
+  const pick = first.find((m) => !shapes.includes(shape(m.x))) ?? first[0];
+  if (!twice || shape(pick.x) !== twice) return pick;
+  // (made only when needed, so that no other lesson changes)
+  return made([heard, express, meaning]).find((m) => shape(m.x) !== twice) ?? pick;
 }
 
 /** The student's own questions of a first lesson, on the words of earlier places that wait most: each with where it
@@ -318,7 +325,9 @@ function build(input: PracticeInput): BuiltLesson {
     const w = words.get(code)!;
     kit.focus(s.ja);
     const written = plan.has(ask) ? (skill === "listen" || i % 2 === 1 ? dictation : write).make(kit, s, w) : null;
-    const pick = written ? { x: written, whole: false } : askIn(kit, ways, i, s, w, [exercises.at(-1)]);
+    const [a, b] = [exercises.at(-2), exercises.at(-1)];
+    const twice = a && b && shape(a) === shape(b) ? shape(b) : undefined;
+    const pick = written ? { x: written, whole: false } : askIn(kit, ways, i, s, w, [b], twice);
     add(pick.x, codesOf(s), pick.whole ? codesOf(s) : [code]);
     if (aloud.length && ((i + 1) % runEvery === 0 || i === asks.length - 1)) {
       const run = aloud.splice(0, SAY_EACH);

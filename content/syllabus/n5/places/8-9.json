@@ -95,7 +95,9 @@
     ["神社には誰も[いました]。", "いませんでした", "いませんか", "There was no one at the shrine.", "誰も (no one) always goes with a not-verb: 誰もいませんでした."],
     ["私はきつねさん[を]お菓子をあげました。", "に", "が", "I gave Kitsune some sweets.", "The person you give something to takes に: きつねさんにあげました."],
     ["自分[に]名前を書いてください。", "の", "を", "Please write your own name.", "自分 is a noun, so it joins 名前 with の: 自分の名前."],
-    ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person over there is?", "To ask who someone is, say どなたですか, with no の."]
+    ["あの方は[どなたの]ですか。", "どなた", "どなたか", "May I ask who that person over there is?", "To ask who someone is, say どなたですか, with no の."],
+    ["いいえ、[大変]です。もうたくさん飲みました。", "結構", "上手", "No, thank you. I've already had a lot to drink.", "To say no politely, use 結構です; 大変です means it is hard work."],
+    ["レストランに行きましょう。[何も]食べたいです。", "何か", "何を", "Let's go to a restaurant. I want to eat something.", "“Something” is 何か; 何も goes with a negative verb form (nothing)."]
   ],
   "translate": [
     ["Only Tengu flies through the sky.", "てんぐさん[も]空を飛びます。", "だけ", "まで", "The teacher wrote “only”, so it is だけ; も means too."],

@@ -81,7 +81,8 @@
     ["My back hurts.", "[首]が痛いです。", "背中", "背中な", "The teacher wrote “back”, so it is 背中; 首 is the neck."],
     ["My arms are strong.", "[指]が強いです。", "腕", "腕な", "The teacher wrote “arms”, so it is 腕; 指 is a finger."],
     ["Ningyo's fingers are long.", "人魚さんの[腕]は長いです。", "指", "指な", "The teacher wrote “fingers”, so it is 指; 腕 is an arm."],
-    ["I walk as much as possible.", "[決して]歩きます。", "なるべく", "なるべくに", "The teacher wrote “as much as possible”, so it is なるべく; 決して (never) goes with a negative."]
+    ["I walk as much as possible.", "[決して]歩きます。", "なるべく", "なるべくに", "The teacher wrote “as much as possible”, so it is なるべく; 決して (never) goes with a negative."],
+    ["I can swim.", "[君]は泳げます。", "僕", "先生", "The teacher wrote “I”, and a boy can say 僕 for that; 君 means you."]
   ],
   "essay": [
     {"title": "Meeting Ningyo", "lines": [

@@ -98,7 +98,11 @@
     ["静か[の]町です。", "な", "だ", "It's a quiet town.", "静か is a な-adjective: before a noun it takes な, so 静かな町."],
     ["この祭りは有名[な]です。", "", "い", "This festival is famous.", "Before です, a な-adjective takes no な: 有名です. な comes only before a noun: 有名な祭り."],
     ["この道はきれい[くない]です。", "じゃない", "ない", "This street isn't clean.", "きれい ends in い, but it is a な-adjective, so “not” is きれいじゃないです. くないです is for い-adjectives."],
-    ["昨日の夜は静か[だったです]。", "でした", "かったです", "It was quiet last night.", "静か is a な-adjective: its past is 静かでした, like 雨でした. かったです is only for い-adjectives."]
+    ["昨日の夜は静か[だったです]。", "でした", "かったです", "It was quiet last night.", "静か is a な-adjective: its past is 静かでした, like 雨でした. かったです is only for い-adjectives."],
+    ["これは大切[い]物です。", "な", "の", "This is something precious.", "大切 is a な-adjective: before a noun it takes な, so 大切な物."],
+    ["この箱は丈夫[くない]です。", "じゃない", "ない", "This box isn't sturdy.", "丈夫 is a な-adjective, so “not” is 丈夫じゃないです. くないです is for い-adjectives."],
+    ["丸い[な]お皿ですね。", "", "の", "What a round plate.", "丸い is an い-adjective: it goes right before the noun, with no な."],
+    ["便利[い]自転車ですね。", "な", "の", "What a handy bicycle.", "便利 is a な-adjective: before a noun it takes な, so 便利な自転車."]
   ],
   "translate": [
     ["That shrine over there is famous.", "あの神社は[静か]です。", "有名", "元気", "The teacher wrote “famous”, so it is 有名; 静か means quiet."],

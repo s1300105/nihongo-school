@@ -103,7 +103,12 @@
     ["We walked for three hours or more.", "三時間[以外]歩きました。", "以上", "以上な", "The teacher wrote “three hours or more”, so it is 以上; 以外 means except."],
     ["There's a lake beyond the mountain.", "山の向こうに、[海]があります。", "湖", "湖な", "The teacher wrote “lake”, so it is 湖; 海 is the sea."],
     ["I don't eat things like that.", "[こう]物は食べません。", "そんな", "そう", "Before a noun, “like that” is そんな; こう (like this) goes with a verb."],
-    ["This town is famous for producing green tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産; 経済 is the economy."]
+    ["This town is famous for producing green tea.", "この町は、お茶の[経済]で有名です。", "生産", "生産な", "The teacher wrote “producing”, so it is 生産; 経済 is the economy."],
+    ["That's what the teacher said.", "先生は[いつも]言いました。", "ああ", "そんな", "“That's what”, for words you both heard, is ああ (like that); いつも means always."],
+    ["This town's industry is green tea.", "この町の[お土産]は、お茶です。", "産業", "原因", "The teacher wrote “industry”, so it is 産業; お土産 is a souvenir."],
+    ["I work in a town where manufacturing is thriving.", "[産業]が盛んな町で働いています。", "工業", "教育", "Manufacturing, making things in factories, is 工業; 産業 is any industry, farming too."],
+    ["I bought sweets for 100 yen or less.", "百円[以上]のお菓子を買いました。", "以下", "以外", "The teacher wrote “or less”, so it is 以下; 以上 means or more."],
+    ["Kappa does nothing but eat.", "かっぱさんは、食べて[い]ます。", "ばかりい", "しまい", "“Nothing but” is て + ばかりいる: 食べてばかりいます. 食べています only says he is eating."]
   ],
   "essay": [
     {"title": "The stone sign", "lines": [
@@ -126,7 +131,7 @@
       ["tengu", "湖は、ここから二キロ以上あるよ。", "The lake is 2 kilometers or more from here."],
       ["you", "暗くなる前に、着くはずです。", "Say you should get there before it gets dark.", ["暗くなる前に着くはずです。"], ["暗くなる前に、着くのはずです。", "暗くなった後で、着くはずです。"]],
       ["tengu", "そうか。湖のそばは涼しいはずだよ。少し休んだらどう？", "I see. It should be cool by the lake. Why not rest there a little?"],
-      ["you", "ありがとうございます。少し休みます。", "Thank Tengu and say you'll rest a little.", ["どうもありがとうございます。少し休みます。", "ありがとうございます。湖のそばで少し休みます。"], ["ありがとうございます。少し急ぎます。", "ごめんなさい。少し休みます。"]],
+      ["you", "ありがとうございます。少し休みます。", "Thank Tengu and say you'll rest a little.", ["どうもありがとうございます。少し休みます。", "ありがとうございます。湖のそばで少し休みます。", "ありがとう。少し休みます。"], ["ありがとうございます。少し急ぎます。", "ごめんなさい。少し休みます。"]],
       ["tengu", "道に木の枝が落ちているから、ゆっくり行きなさい。", "There are branches lying on the path, so take your time."]
     ]
   }

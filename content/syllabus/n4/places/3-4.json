@@ -87,7 +87,8 @@
     ["I sleep on a futon.", "[畳]で寝ます。", "布団", "布団に", "The teacher wrote “futon”, so it is 布団; 畳 is the straw floor mat."],
     ["There are books on the shelf.", "[押し入れ]に本があります。", "棚", "棚な", "The teacher wrote “shelf”, so it is 棚; 押し入れ is the closet."],
     ["I put flowers out.", "花を[捨てました]。", "飾りました", "飾るました", "The teacher wrote “put flowers out” (to show them), so it is 飾りました; 捨てました means threw away."],
-    ["What a cute doll.", "かわいい[布団]ですね。", "人形", "人形な", "The teacher wrote “doll”, so it is 人形; 布団 is a futon."]
+    ["What a cute doll.", "かわいい[布団]ですね。", "人形", "人形な", "The teacher wrote “doll”, so it is 人形; 布団 is a futon."],
+    ["I turned on the heating because it was cold.", "寒いので、[電気]をつけました。", "暖房", "冷房", "The teacher wrote “heating”, so it is 暖房; 電気 is the light."]
   ],
   "essay": [
     {"title": "Warashi's room", "lines": [

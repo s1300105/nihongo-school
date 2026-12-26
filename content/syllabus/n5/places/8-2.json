@@ -85,13 +85,16 @@
     ["お弁当を[食べる]あとで、休みます。", "食べた", "食べて", "After eating our bento, we rest.", "Before あとで the verb is always in the ta-form: 食べたあとで."],
     ["たぬきさんはりんごを[切ます]。", "切ります", "切るます", "Tanuki cuts the apple.", "切る looks like a る-verb, but it is a う-verb: 切ります, 切った."],
     ["ご飯[を]後で、お茶を飲みます。", "の", "に", "After the meal, we drink green tea.", "A noun joins 後 with の: ご飯の後で."],
-    ["ごちそうさまでした。[おいしいです]。", "おいしかったです", "おいしくないです", "Thank you for the meal. It was delicious.", "The meal is over, so it is past: おいしかったです."]
+    ["ごちそうさまでした。[おいしいです]。", "おいしかったです", "おいしくないです", "Thank you for the meal. It was delicious.", "The meal is over, so it is past: おいしかったです."],
+    ["お弁当ですね。[ごちそうさまでした]。食べましょう。", "いただきます", "おやすみなさい", "It's the bento. Let's eat!", "いただきます is said before you eat; ごちそうさまでした is said after."]
   ],
   "translate": [
     ["Tanuki cuts the apple in half.", "たぬきさんはりんごを[三つ]に切ります。", "半分", "半", "The teacher wrote “in half”, so it is 半分; 三つに切ります is to cut it into three."],
     ["After eating, we rest a little.", "[食べる前に]、少し休みます。", "食べたあとで", "食べてあとで", "The teacher wrote “after”, so it is 食べたあとで; 食べる前に means before eating."],
     ["Kappa doesn't drink alcohol.", "かっぱさんはお酒を[飲みます]。", "飲みません", "飲みました", "The teacher wrote “doesn't”, so it is 飲みません."],
-    ["I ate half of my bento.", "お弁当を[全部]食べました。", "半分", "半", "The teacher wrote half, so it is 半分; 全部 means all of it."]
+    ["I ate half of my bento.", "お弁当を[全部]食べました。", "半分", "半", "The teacher wrote half, so it is 半分; 全部 means all of it."],
+    ["There's a lot of rice in the bento.", "お弁当にご飯が[少し]あります。", "たくさん", "ちょっと", "The teacher wrote “a lot”, so it is たくさん; 少し means a little."],
+    ["These sweets weigh 500 grams.", "このお菓子は五百[キログラム]です。", "グラム", "円", "The teacher wrote “grams”, so it is グラム; one キログラム is 1,000 grams."]
   ],
   "essay": [
     {"title": "Kitsune's bentos", "lines": [

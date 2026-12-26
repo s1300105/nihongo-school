@@ -90,7 +90,9 @@
     ["私たちも、町にもう一日[残る]にしました。", "残ること", "残るの", "We decided to stay in town one more day too.", "“Decide to” is the plain form + ことにする: 残ることにしました."],
     ["引っ越さない[ことにするました]。", "ことにしました", "ことにするでした", "I decided not to move.", "The past of ことにする is ことにしました."],
     ["行く町[を]決まりました。", "が", "に", "The town we're going to has been decided.", "決まる happens (it got decided), so it takes が. With を, use 決める."],
-    ["友達[を]相談します。", "に", "が", "I'll talk it over with a friend.", "The person you talk something over with takes に (or と)."]
+    ["友達[を]相談します。", "に", "が", "I'll talk it over with a friend.", "The person you talk something over with takes に (or と)."],
+    ["姉は去年、大学[で]卒業しました。", "を", "に", "My older sister graduated from university last year.", "The school you leave takes を with 卒業する: 大学を卒業しました."],
+    ["弟は四月に大学[を]入学しました。", "に", "で", "My younger brother entered university in April.", "The school you go into takes に with 入学する: 大学に入学しました. を goes with 卒業する."]
   ],
   "translate": [
     ["I decided where to go.", "行く所[が決まりました]。", "を決めました", "を決めるました", "You decided it (を), so it is 決めました; 決まりました means it was decided."],

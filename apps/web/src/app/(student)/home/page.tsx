@@ -8,6 +8,7 @@ import { requireSession } from "@/lib/auth";
 import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, walkingRank } from "@/lib/journey";
 import { introductionOf } from "@/lib/friends";
 import { loadGame } from "@/lib/server/game";
+import { isAdmin } from "@/lib/roles";
 import { openAllFor } from "@/lib/server/path";
 import { startFromZero } from "../placement/actions";
 import { Submit } from "../placement/submit";
@@ -84,7 +85,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const stops = placeStops(
     progress.filter((p) => p.town === town.number),
     nowPlace,
-    { openAll },
+    { openAll, codes: isAdmin(s.roles) },
   );
   // A yokai waiting on the road in this town (a place done, its meeting not had yet): the next walk stops for it.
   // An admin can try it with ?meet=1.

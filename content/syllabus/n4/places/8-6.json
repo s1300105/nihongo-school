@@ -85,7 +85,10 @@
     ["On my lunch break, I eat in the park.", "[夏休み]に、公園でご飯を食べます。", "昼休み", "昼休みな", "The teacher wrote “lunch break”, so it is 昼休み; 夏休み is the summer vacation."],
     ["The school is on the outskirts of town.", "学校は町の[真ん中]にあります。", "郊外", "郊外な", "The teacher wrote “outskirts”, so it is 郊外; 真ん中 is the middle."],
     ["The villagers hold a festival in summer.", "村の人は、夏にお祭りを[通います]。", "開きます", "開くます", "The teacher wrote “hold”, so it is 開きます; 通います means go somewhere regularly."],
-    ["I commute to the office by bus.", "バスで会社に[開きます]。", "通います", "通うます", "The teacher wrote “commute”, so it is 通います; 開きます means hold an event."]
+    ["I commute to the office by bus.", "バスで会社に[開きます]。", "通います", "通うます", "The teacher wrote “commute”, so it is 通います; 開きます means hold an event."],
+    ["Gas has gotten expensive.", "[バス]が高くなりました。", "ガソリン", "ガソリンスタンド", "The teacher wrote “gas” for a car, so it is ガソリン; バス is a bus."],
+    ["I asked for directions at the gas station.", "[交番]で、道を聞きました。", "ガソリンスタンド", "ガソリン", "The teacher wrote “gas station”, so it is ガソリンスタンド; ガソリン is only the gas."],
+    ["Sometimes I go to the library on my lunch break.", "昼休みに、図書館に[行った]ことがあります。", "行く", "行って", "“Sometimes” is the plain form + ことがある: 行くことがあります. 行ったことがあります means you have been there before."]
   ],
   "essay": [
     {"title": "My home", "lines": [
@@ -107,9 +110,9 @@
       ["baku", "もしもし、獏だよ。今、歩いている？", "Hello, it's Baku. Are you walking now?"],
       ["you", "はい、坂を歩いています。", "Say yes, you're walking up the slope.", ["坂を歩いています。"], ["いいえ、坂を歩いています。", "はい、坂を走っています。"]],
       ["baku", "僕は休んでばかりだよ。今、坂の少し上のいすにいるよ。", "I'm doing nothing but resting. I'm on a bench a little way up the slope now."],
-      ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
+      ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？", "寝られましたか。"], ["眠りましたか。", "起きられましたか。"]],
       ["baku", "まだだよ。眠ろうとしたのに、眠れなかったんだ。一日に一回は眠りたいな。", "Not yet. I tried to sleep, but I couldn't. I want to sleep at least once a day."],
-      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
+      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。", "これからそちらへ行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
       ["baku", "ありがとう。待っているあいだに、お茶を飲むね。", "Thanks. I'll have some green tea while I wait."]
     ]
   }

@@ -80,13 +80,15 @@
     ["これは何[と]魚ですか。", "という", "が", "What is this fish called?", "To ask what something is called, put という between 何 and the noun: 何という魚."],
     ["かっぱ君と海岸[を]行きました。", "に", "が", "I went to the coast with Kappa.", "The place you go to takes に: 海岸に行く."],
     ["港に珍しい[な]船が来ました。", "", "の", "An unusual ship came into the harbor.", "珍しい is an い-adjective, so it goes straight before the noun: 珍しい船."],
-    ["久しぶり[を]海に来ました。", "に", "が", "I came to the sea for the first time in a long time.", "久しぶりに (after a long time) comes before the verb with に."]
+    ["久しぶり[を]海に来ました。", "に", "が", "I came to the sea for the first time in a long time.", "久しぶりに (after a long time) comes before the verb with に."],
+    ["君も学生？[ううん]、学生だよ。", "うん", "いや", "Are you a student too? Yeah, I'm a student.", "うん is a casual yes, and it fits 学生だよ; ううん is a casual no."]
   ],
   "translate": [
     ["This is an unusual fish.", "これは[安い]魚です。", "珍しい", "珍しいな", "The teacher wrote “unusual”, so it is 珍しい; 安い means cheap."],
     ["We walked along the coast.", "[港]を歩きました。", "海岸", "海岸に", "The teacher wrote “the coast”, so it is 海岸; 港 is the harbor."],
     ["Let me introduce my friend.", "友達を[待ちます]。", "紹介します", "紹介です", "The teacher wrote “introduce”, so it is 紹介します; 待ちます means wait."],
-    ["It's been a long time since I saw the sea.", "海は[初めて]だ。", "久しぶり", "久しぶりに", "The teacher wrote “a long time”, so it is 久しぶり; 初めて is the first time."]
+    ["It's been a long time since I saw the sea.", "海は[初めて]だ。", "久しぶり", "久しぶりに", "The teacher wrote “a long time”, so it is 久しぶり; 初めて is the first time."],
+    ["(To a friend) Is this your luggage?", "これは[先生]の荷物？", "君", "私", "The teacher wrote “your”, said to a friend, so it is 君の; 先生の means the teacher's."]
   ],
   "essay": [
     {"title": "A yokai at the harbor", "lines": [

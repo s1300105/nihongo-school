@@ -18,8 +18,8 @@ export const btn = {
 };
 
 /** A card that sits on the page like a tile. */
-export function Tile({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border-2 border-stone-200 bg-white p-5 ${className}`}>{children}</section>;
+export function Tile({ children, id, className = "" }: { children: React.ReactNode; id?: string; className?: string }) {
+  return <section id={id} className={`rounded-3xl border-2 border-stone-200 bg-white p-5 ${className}`}>{children}</section>;
 }
 
 /** The cucumber: what a student collects. */

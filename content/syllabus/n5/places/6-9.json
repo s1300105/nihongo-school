@@ -87,7 +87,10 @@
     ["Kappa's birthday is next month.", "かっぱさんの誕生日は[先月]です。", "来月", "今月", "The teacher wrote “next month”, so it is 来月; 先月 is last month."],
     ["Grandma's birthday is the 20th of this month.", "おばあさんの誕生日は[来月]の二十日です。", "今月", "先月", "The teacher wrote “this month”, so it is 今月; 来月 is next month."],
     ["I waited here all day for the boat.", "[一時間]、ここで船を待ちました。", "一日", "一月", "The teacher wrote “all day”, so it is 一日 (いちにち); 一時間 is an hour."],
-    ["Where were you born?", "[いつ]生まれましたか。", "どこで", "何時に", "The teacher wrote “where”, so it is どこで; いつ asks when."]
+    ["Where were you born?", "[いつ]生まれましたか。", "どこで", "何時に", "The teacher wrote “where”, so it is どこで; いつ asks when."],
+    ["I don't know Grandpa's age.", "おじいさんの[名前]は知りません。", "年", "仕事", "The teacher wrote “age”, so it is 年; 名前 is a name."],
+    ["This job took a month.", "この仕事は[一日]かかりました。", "一月", "一年", "The teacher wrote “a month”, so it is 一月 (ひとつき); 一日 is a day."],
+    ["Please look at the calendar.", "[時計]を見てください。", "カレンダー", "写真", "The teacher wrote “calendar”, so it is カレンダー; 時計 is a clock."]
   ],
   "essay": [
     {"title": "The girl was born on June 9th", "lines": [
@@ -114,7 +117,7 @@
       ["kappa", "提灯さんの傘も持っていますか。", "Do you have Chochin's umbrella too?"],
       ["you", "はい、赤い傘を持っています。", "Say yes, you have the red umbrella.", ["赤い傘を持っています。", "はい、持っています。赤い傘です。", "はい、赤い傘もあります。"], ["はい、青い傘を持っています。", "はい、赤い傘を履いています。"]],
       ["kappa", "船は十時に出ますよ。走ってください。", "The boat leaves at 10:00. Please run!"],
-      ["you", "わかりました。今、走って行きます。", "Say OK, you'll run there now.", ["走って行きます。", "今、走って行きます。"], ["わかりました。今、歩いて行きます。", "わかりました。今、座ります。"]],
+      ["you", "わかりました。今、走って行きます。", "Say OK, you'll run there now.", ["走って行きます。", "今、走って行きます。", "わかりました。今から走ります。"], ["わかりました。今、歩いて行きます。", "わかりました。今、座ります。"]],
       ["kappa", "それから、来月の七日は私の誕生日です。パーティーに来てください。", "And the 7th of next month is my birthday. Please come to my party."],
       ["you", "七月七日ですね。行きます。", "Check: July 7th? Then say you'll come.", ["七月七日ですか。はい、行きます。", "七日ですね。行きます。"], ["七月七日ですね。帰ります。", "七月八日ですね。行きます。"]],
       ["kappa", "はい、船の前で待っています。しつれいします。", "OK, I'm waiting in front of the boat. Goodbye."]

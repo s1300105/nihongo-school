@@ -101,7 +101,9 @@
     ["Please wait here.", "ここで[並んで]ください。", "待って", "見せて", "The teacher wrote “wait”, so it is 待って; 並んで means “line up”."],
     ["Please show me your ticket.", "切符を[買って]ください。", "見せて", "並べて", "The teacher wrote “show”, so it is 見せて; 買って means “buy”."],
     ["Please line up behind Kappa.", "かっぱさんの[前]に並んでください。", "後ろ", "横", "The teacher wrote “behind”, so it is 後ろ; 前 is in front."],
-    ["The boat is a little small.", "この船は[とても]小さいです。", "ちょっと", "あまり", "The teacher wrote “a little”, so it is ちょっと; とても means “very”."]
+    ["The boat is a little small.", "この船は[とても]小さいです。", "ちょっと", "あまり", "The teacher wrote “a little”, so it is ちょっと; とても means “very”."],
+    ["Please show me that hat.", "その[お皿]を見せてください。", "帽子", "コート", "The teacher wrote “hat”, so it is 帽子; お皿 is a plate."],
+    ["This coat is long, isn't it?", "この[道]は長いですね。", "コート", "帽子", "The teacher wrote “coat”, so it is コート; 道 is a road."]
   ],
   "essay": [
     {"title": "Waiting for the 10:00 boat", "lines": [

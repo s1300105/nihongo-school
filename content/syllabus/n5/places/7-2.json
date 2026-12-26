@@ -86,7 +86,12 @@
     ["You must not run here.", "ここで[走ってもいいです]。", "走ってはいけません", "走ってください", "The teacher wrote “must not”, so it is 走ってはいけません; 走ってもいいです means you may run."],
     ["Please turn off the TV.", "テレビを[つけて]ください。", "消して", "押して", "The teacher wrote “turn off”, so it is 消して; つけて means turn on."],
     ["Please smoke outside.", "たばこは[中]で吸ってください。", "外", "前", "The teacher wrote “outside”, so it is 外; 中 means inside."],
-    ["The bus stops in front of the hotel.", "バスはホテルの[後ろ]に止まります。", "前", "横", "The teacher wrote “in front of”, so it is 前; 後ろ means behind."]
+    ["The bus stops in front of the hotel.", "バスはホテルの[後ろ]に止まります。", "前", "横", "The teacher wrote “in front of”, so it is 前; 後ろ means behind."],
+    ["This road is dangerous, isn't it?", "この道は[広い]ですね。", "危ない", "長い", "The teacher wrote “dangerous”, so it is 危ない; 広い means wide."],
+    ["Please pull here.", "ここを[押して]ください。", "引いて", "貼って", "The teacher wrote “pull”, so it is 引いてください; 押してください means push."],
+    ["I'll put a sheet of paper up at the entrance.", "入口に紙を[置きます]。", "貼ります", "押します", "Putting paper up on a wall or a door is 貼ります; 置きます means put down."],
+    ["I lost the key.", "[財布]をなくしました。", "鍵", "傘", "The teacher wrote “key”, so it is 鍵; 財布 is a wallet."],
+    ["In winter we turn on the heater.", "冬は[テレビ]をつけます。", "ストーブ", "ラジオ", "The teacher wrote “heater”, so it is ストーブ; テレビ is a TV."]
   ],
   "essay": [
     {"title": "Three things you must not do in the bath", "lines": [

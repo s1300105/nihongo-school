@@ -74,13 +74,15 @@
     ["一度しか[練習しました]。", "練習しませんでした", "練習しています", "I only practiced once.", "しか always goes with a negative: 練習しませんでした."],
     ["お金が百円しか[あります]。", "ありません", "ありました", "I only have 100 yen.", "しか always goes with a negative: ありません."],
     ["全然[わかります]。", "わかりません", "わかりました", "I don't understand at all.", "全然 goes with a negative: わかりません."],
-    ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about 30 minutes.", "ほど goes straight after the time: 三十分ほど."]
+    ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about 30 minutes.", "ほど goes straight after the time: 三十分ほど."],
+    ["この水はちっとも[冷たいです]。", "冷たくないです", "冷たかったです", "This water isn't a bit cold.", "ちっとも (not a bit) always goes with a not-form: 冷たくないです."]
   ],
   "translate": [
     ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度; 全然 (not at all) goes with a negative."],
     ["My homework is almost done.", "宿題は[全然]終わりました。", "ほとんど", "ほとんどに", "The teacher wrote “almost”, so it is ほとんど; 全然 needs a negative."],
     ["It's not that difficult.", "[とても]難しくないです。", "それほど", "それほどに", "The teacher wrote “not that”, so it is それほど; とても means very."],
-    ["There's a big screen at the venue.", "会場に大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "The teacher wrote “screen”, so it is スクリーン; ピアノ is a piano."]
+    ["There's a big screen at the venue.", "会場に大きい[ピアノ]があります。", "スクリーン", "スクリーンな", "The teacher wrote “screen”, so it is スクリーン; ピアノ is a piano."],
+    ["Oni isn't that scary.", "鬼さんは[ちっとも]怖くないです。", "そんなに", "とても", "“Not that scary” is そんなに怖くない; ちっとも means not even a bit."]
   ],
   "essay": [
     {"title": "Before the contest", "lines": [

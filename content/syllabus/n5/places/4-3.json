@@ -88,7 +88,10 @@
     ["Dinner is at 7:00 p.m.", "[昼ご飯]は午後七時です。", "晩ご飯", "朝ご飯", "The teacher wrote dinner, so it is 晩ご飯; 昼ご飯 is lunch."],
     ["I drink milk every night.", "[毎朝]、牛乳を飲みます。", "毎晩", "昨夜", "The teacher wrote “every night”, so it is 毎晩; 毎朝 is every morning."],
     ["I bought things like fish and meat.", "魚[と]肉を買いました。", "や", "の", "The teacher wrote “things like”, so it is や: there were other things too. と lists all of them."],
-    ["I don't drink coffee at night.", "夜はコーヒーを[飲みます]。", "飲みません", "飲みました", "The teacher wrote “don't drink”, so it is 飲みません."]
+    ["I don't drink coffee at night.", "夜はコーヒーを[飲みます]。", "飲みません", "飲みました", "The teacher wrote “don't drink”, so it is 飲みません."],
+    ["I don't drink green tea in the evening.", "[朝]はお茶を飲みません。", "晩", "昼", "The teacher wrote “evening”, so it is 晩; 朝 is morning."],
+    ["Dinner is around 7:00.", "[朝ご飯]は七時ごろです。", "夕飯", "昼ご飯", "The teacher wrote “dinner”, so it is 夕飯; 朝ご飯 is breakfast."],
+    ["Where is last night's newspaper?", "昨夜の[切符]はどこですか。", "新聞", "時計", "The teacher wrote “newspaper”, so it is 新聞; 切符 is a ticket."]
   ],
   "essay": [
     {"title": "Last night's dinner", "lines": [

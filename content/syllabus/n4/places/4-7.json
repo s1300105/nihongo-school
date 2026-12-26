@@ -77,7 +77,8 @@
     ["I prayed at the shrine.", "神社で[心配しました]。", "祈りました", "祈るました", "The teacher wrote “prayed”, so it is 祈りました; 心配しました means worried."],
     ["I'll call without fail.", "[決して]電話します。", "必ず", "必ずに", "The teacher wrote “without fail”, so it is 必ず; 決して goes with a negative."],
     ["Family is precious.", "家族は[無理]です。", "大事", "大事な", "The teacher wrote “precious”, so it is 大事; 無理 means impossible."],
-    ["I'm sure it'll be sunny tomorrow.", "明日は[決して]晴れます。", "きっと", "きっとに", "The teacher wrote “I'm sure”, so it is きっと; 決して goes with a negative."]
+    ["I'm sure it'll be sunny tomorrow.", "明日は[決して]晴れます。", "きっと", "きっとに", "The teacher wrote “I'm sure”, so it is きっと; 決して goes with a negative."],
+    ["There's an old church in town.", "町に古い[神社]があります。", "教会", "台風", "The teacher wrote “church”, so it is 教会; 神社 is a shrine."]
   ],
   "essay": [
     {"title": "At the shrine", "lines": [

@@ -1,26 +1,29 @@
 import { AlertTriangle, Check, ChevronRight, Film, Image as ImageIcon, ListChecks, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { Tile } from "@/components/game/ui";
-import { placeLabel, squaresLabel } from "@/lib/admin-review";
+import { squaresLabel } from "@/lib/admin-review";
 import { requireAdmin } from "@/lib/auth";
+import { placeCode, townCode } from "@/lib/lesson/code";
 import { lessonOrder } from "@/lib/lesson/order";
 import { ARRIVALS } from "@/lib/speech";
 import { CHARACTERS } from "@/lib/mascot";
 import { BUILT_RANKS, isBuiltRank } from "@/lib/journey";
 import { townMovie } from "@/lib/movies";
 import { loadContentOverview } from "@/lib/server/admin-pages";
+import { ScrollTo } from "./scroll-to";
 
-/** A rank's towns and places (N5, or N4 with ?rank=n4): which have their lessons written, and what each holds. */
-export default async function AdminContent({ searchParams }: { searchParams: Promise<{ rank?: string }> }) {
-  const { rank: asked } = await searchParams;
+/** A rank's towns and places (N5, or N4 with ?rank=n4; ?town=2 opens at that town): which have their lessons written, and what each holds. */
+export default async function AdminContent({ searchParams }: { searchParams: Promise<{ rank?: string; town?: string }> }) {
+  const { rank: asked, town } = await searchParams;
   const rank = asked && isBuiltRank(asked) ? asked : "n5";
   const s = await requireAdmin();
   const towns = await loadContentOverview(s, rank);
   const open = towns.flatMap((t) => t.places).reduce((n, p) => n + p.review.open, 0);
   return (
     <div className="space-y-6">
+      {town ? <ScrollTo id={townCode(rank, Number(town))} /> : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-2xl text-sm font-bold text-stone-500">場所を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
+        <p className="max-w-2xl text-sm font-bold text-stone-500">場所（かレッスンの記号）を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
         <Link href="/admin/content/issues" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-extrabold text-stone-700 shadow-sm ring-1 ring-stone-200 hover:bg-stone-50">
           <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
         </Link>
@@ -44,10 +47,10 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
         const movie = townMovie(rank, t.number);
         const welcome = ARRIVALS[rank][t.number];
         return (
-          <Tile key={t.number} className="p-0">
+          <Tile key={t.number} id={townCode(rank, t.number)} className="scroll-mt-20 p-0">
             <div className="flex items-center justify-between border-b-2 border-stone-100 px-5 py-3">
               <h2 className="font-black">
-                町{t.number} {t.name_ja} <span className="text-sm font-bold text-stone-400">{t.name_en}</span>
+                <span className="font-mono">{townCode(rank, t.number)}</span> {t.name_ja} <span className="text-sm font-bold text-stone-400">{t.name_en}</span>
               </h2>
               <span className={`text-sm font-extrabold ${made ? "text-kappa-strong" : "text-stone-400"}`}>
                 {made}/{t.places.length} か所{t.map ? "" : "・地図はまだ"}
@@ -100,7 +103,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                     <span className="min-w-0 flex-1">
                       <span className="block font-extrabold">{p.canDo}</span>
                       <span className="block text-xs font-bold text-stone-400">
-                        {placeLabel(t.number, p.number)}・{squaresLabel(p.square, p.practice)}
+                        <span className="font-mono text-stone-600">{placeCode(rank, t.number, p.number)}</span>・{squaresLabel(p.square, p.practice)}
                         {p.made ? `・レッスン ${lessonOrder(p.practice).length} 回` : ""}
                         {p.call ? "・電話" : ""}
                         {p.meet ? "・出会い" : ""}
@@ -135,6 +138,16 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                     )}
                     <ChevronRight className="size-4 shrink-0 text-stone-300" aria-hidden />
                   </Link>
+                  {p.made ? (
+                    // each lesson alone
+                    <p className="flex flex-wrap gap-1.5 px-5 pb-3 sm:pl-16">
+                      {lessonOrder(p.practice).map((lesson, i) => (
+                        <Link key={lesson} href={`/admin/content/${p.id}?n=${i + 1}`} prefetch={false} className="rounded-lg bg-white px-2 py-1 font-mono text-xs font-extrabold text-stone-600 ring-1 ring-stone-200 hover:bg-stone-100">
+                          {placeCode(rank, t.number, p.number)}-{i + 1}
+                        </Link>
+                      ))}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

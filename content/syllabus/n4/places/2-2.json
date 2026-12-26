@@ -85,7 +85,11 @@
     ["This salad looks delicious.", "このサラダは[苦そう]です。", "おいしそう", "おいしいそう", "The teacher wrote “looks delicious”, so it is おいしそう; 苦そう means looks bitter."],
     ["This green tea is bitter.", "このお茶は[甘い]です。", "苦い", "苦いな", "The teacher wrote “bitter”, so it is 苦い; 甘い means sweet."],
     ["It smells of the sea.", "海の[音]がします。", "におい", "においを", "The teacher wrote “smells”, so it is におい; 音 is a sound."],
-    ["I made apple jam.", "りんごの[ケーキ]を作りました。", "ジャム", "ジャムが", "The teacher wrote “jam”, so it is ジャム; ケーキ is cake."]
+    ["I made apple jam.", "りんごの[ケーキ]を作りました。", "ジャム", "ジャムが", "The teacher wrote “jam”, so it is ジャム; ケーキ is cake."],
+    ["I like the taste of this green tea.", "このお茶の[色]が好きです。", "味", "声", "The teacher wrote “taste”, so it is 味; 色 is color."],
+    ["This fish is tasty!", "この魚は[まずい]！", "うまい", "甘い", "The teacher wrote “tasty”, so it is うまい, a casual おいしい; まずい means it tastes bad."],
+    ["I made sandwiches for lunch.", "昼ご飯に[カレー]を作りました。", "サンドイッチ", "ステーキ", "The teacher wrote “sandwiches”, so it is サンドイッチ; カレー is curry."],
+    ["The steak looks delicious.", "[パン]はおいしそうです。", "ステーキ", "サンドイッチ", "The teacher wrote “steak”, so it is ステーキ; パン is bread."]
   ],
   "essay": [
     {"title": "Lunch at the teahouse", "lines": [

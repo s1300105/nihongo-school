@@ -96,7 +96,12 @@
     ["The ship leaves at 11:00.", "船は十一時に[着きます]。", "出発します", "出発ます", "The teacher wrote “leaves”, so it is 出発します; 着きます means arrives."],
     ["This is the last package.", "これが[最初]の荷物です。", "最後", "最後な", "The teacher wrote “last”, so it is 最後; 最初 is first."],
     ["It's almost 11:00.", "[まだ]十一時です。", "もうすぐ", "もうすぐに", "The teacher wrote “almost”, so it is もうすぐ; まだ means still."],
-    ["I'll be home by 5:00.", "[六時]までに家に帰ります。", "五時", "五時に", "The teacher wrote 5:00, so it is 五時; 六時 is 6:00."]
+    ["I'll be home by 5:00.", "[六時]までに家に帰ります。", "五時", "五時に", "The teacher wrote 5:00, so it is 五時; 六時 is 6:00."],
+    ["It's about time we got going.", "[ゆっくり]行きましょう。", "そろそろ", "さっき", "“It's about time” is そろそろ; ゆっくり means slowly."],
+    ["I saw the old man a little while ago.", "[昨日]、おじいさんに会いました。", "さっき", "明日", "The teacher wrote “a little while ago”, so it is さっき; 昨日 is yesterday."],
+    ["Are you free this coming Sunday?", "[毎週]の日曜日は暇ですか。", "今度", "先週", "The teacher wrote “this coming”, so it is 今度の日曜日; 毎週 means every week."],
+    ["I met my friend at the airport.", "[駅]で友達に会いました。", "空港", "港", "The teacher wrote “airport”, so it is 空港; 駅 is a station."],
+    ["The airfield is far from town.", "[港]は町から遠いです。", "飛行場", "駅", "The teacher wrote “airfield”, so it is 飛行場; 港 is a harbor."]
   ],
   "essay": [
     {"title": "Under the clock", "lines": [

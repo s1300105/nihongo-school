@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exerciseKey, firstSquares, forEveryone, issuesText, lessonSquares, placeLabel, shownOf, squaresLabel, stepsOf } from "./admin-review";
+import { exerciseKey, firstSquares, forEveryone, issuesText, lessonOfItem, lessonSquares, shownOf, squaresLabel, stepCode, stepsOf } from "./admin-review";
 import type { Exercise } from "./lesson/build";
 
 const choice = (prompt: string, answer: string): Exercise => ({ kind: "choice", label: "Pick", prompt, promptJa: true, options: [answer, "x"], optionsJa: false, answer: 0 });
@@ -26,6 +26,8 @@ describe("admin review", () => {
       "河童のノート（復習）・1",
     ]);
     expect(steps[2].key).toMatch(/^L5:/);
+    expect(steps.map((s) => stepCode("n5-2-3", s))).toEqual(["n5-2-3-1", "n5-2-3-1", "n5-2-3-4", "n5-2-3-10", "n5-2-3", "n5-2-3", "n5-2-3"]);
+    expect(steps.map((s) => lessonOfItem(s.key))).toEqual([1, 1, 5, 3, null, null, null]);
     expect(steps[4].key).toBe("call");
     expect(steps[5].key).toBe("meet");
     expect(steps[6].key).toBe("homework:私はかっぱです。");
@@ -38,11 +40,10 @@ describe("admin review", () => {
     expect(steps.map(forEveryone)).toEqual([false, true, false, false, true]);
   });
 
-  it("calls places by number, and counts their squares through the town as the map does", () => {
+  it("counts the squares of places through the town as the map does", () => {
     const first = firstSquares([{ number: 2, practice: 7 }, { number: 1, practice: 0 }, { number: 3 }]);
     expect([...first]).toEqual([[1, 1], [2, 2], [3, 5]]);
     expect([squaresLabel(1), squaresLabel(2, 7)]).toEqual(["マス 1", "マス 2〜4"]);
-    expect(placeLabel(2, 3)).toBe("場所 2-3");
     expect(lessonSquares(2, 7).map((x) => x.lessons.length)).toEqual([3, 3, 4]);
   });
 
@@ -60,7 +61,7 @@ describe("admin review", () => {
     const shown = shownOf(step);
     expect(shown.where).toBe("マス1・レッスン1・1");
     expect(shown.answer).toBe("shop");
-    const text = issuesText([{ place: "町2・場所1", review: { item: step.key, verdict: "problem", issues: ["en", "choices"], comment: "訳が変", resolved: false, updatedAt: "", shown } }]);
+    const text = issuesText([{ place: "n5-2-1-1 狸の市場町", review: { item: step.key, verdict: "problem", issues: ["en", "choices"], comment: "訳が変", resolved: false, updatedAt: "", shown } }]);
     expect(text).toContain("英語・訳がおかしい、選択肢がおかしい");
     expect(text).toContain("コメント：訳が変");
   });

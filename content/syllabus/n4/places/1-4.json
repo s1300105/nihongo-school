@@ -94,7 +94,9 @@
     ["I took the wrong road.", "道を[聞きました]。", "間違えました", "間違えます", "The teacher wrote “took the wrong road”, so it is 間違えました; 聞きました means asked."],
     ["I'm looking for my key.", "かぎを[持って]います。", "探して", "探しで", "The teacher wrote “looking for”, so it is 探して; 持っています means have."],
     ["Please hurry.", "[休んで]ください。", "急いで", "急ぎて", "The teacher wrote “hurry”, so it is 急いで; 休んで means rest."],
-    ["Let's rest on the way.", "[あとで]休みましょう。", "途中で", "途中を", "The teacher wrote “on the way”, so it is 途中で; あとで means later."]
+    ["Let's rest on the way.", "[あとで]休みましょう。", "途中で", "途中を", "The teacher wrote “on the way”, so it is 途中で; あとで means later."],
+    ["I asked the driver the way.", "[先生]に道を聞きました。", "運転手さん", "店員さん", "The teacher wrote “driver”, so it is 運転手さん; 先生 is a teacher."],
+    ["It's easy to get around this town.", "この町は[買い物]が便利です。", "交通", "病院", "Getting around, by train, bus or car, is 交通; 買い物 is shopping."]
   ],
   "essay": [
     {"title": "Helping Ittan", "lines": [
@@ -118,7 +120,7 @@
       ["tanuki", "一つ二百円だよ。", "It's 200 yen a package."],
       ["you", "荷物は一つです。二百円ですね。", "Say there's one package, so it's 200 yen.", ["一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]],
       ["tanuki", "でも、友達は百円でいいよ。", "But for friends, 100 yen is fine."],
-      ["you", "じゃ、百円でおねがいします。", "Ask Tanuki to carry it for 100 yen, then.", ["百円でおねがいします。"], ["じゃ、二百円でおねがいします。", "じゃ、百円をください。"]],
+      ["you", "じゃ、百円でおねがいします。", "Ask Tanuki to carry it for 100 yen, then.", ["百円でおねがいします。", "じゃ、百円で運んでください。"], ["じゃ、二百円でおねがいします。", "じゃ、百円をください。"]],
       ["tanuki", "ありがとう！じゃ、行くよ！", "Thanks! Right, off we go!"]
     ]
   }

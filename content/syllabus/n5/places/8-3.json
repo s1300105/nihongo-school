@@ -77,13 +77,15 @@
     ["山に[登りた]ことがあります。", "登った", "登って", "I've climbed a mountain before.", "Before ことがあります comes the ta-form: 登る → 登った."],
     ["お寺に行ったこと[を]ありますか。", "が", "に", "Have you ever been to a temple?", "This pattern always says ことがあります, with が."],
     ["この山に二[個]登ったことがあります。", "回", "本", "I've climbed this mountain twice.", "回 counts how many times you do something; 個 counts small things."],
-    ["去年、この神社に[来ます]。", "来ました", "来ましょう", "I came to this shrine last year.", "去年 is last year, so it is past: 来ました."]
+    ["去年、この神社に[来ます]。", "来ました", "来ましょう", "I came to this shrine last year.", "去年 is last year, so it is past: 来ました."],
+    ["[これ]静かな神社が好きです。", "こんな", "ここ", "I like quiet shrines like this.", "こんな goes before a noun and means “like this”; これ stands alone."]
   ],
   "translate": [
     ["I've met Tengu twice.", "てんぐさんに[一回]会ったことがあります。", "二回", "二人", "The teacher wrote twice, so it is 二回; 一回 is once."],
     ["Have you ever been to a temple in Japan?", "日本の[神社]に行ったことがありますか。", "お寺", "お茶", "The teacher wrote temple, so it is お寺; 神社 is a shrine."],
     ["I've never climbed a mountain.", "山に登ったことが[あります]。", "ありません", "います", "The teacher wrote “never”, so it is ありません."],
-    ["I came to Japan last year.", "[先週]、日本に来ました。", "去年", "明日", "The teacher wrote last year, so it is 去年; 先週 is last week."]
+    ["I came to Japan last year.", "[先週]、日本に来ました。", "去年", "明日", "The teacher wrote last year, so it is 去年; 先週 is last week."],
+    ["The festival the year before last was rainy.", "[去年]の祭りは雨でした。", "おととし", "昨日", "The teacher wrote “the year before last”, so it is おととし; 去年 is last year."]
   ],
   "essay": [
     {"title": "Kitsune and the mountain shrine", "lines": [

@@ -96,7 +96,13 @@
     ["I wrote a travel diary.", "旅行の[小説]を書きました。", "日記", "日記な", "The teacher wrote “diary”, so it is 日記; 小説 is a novel."],
     ["Baku likes novels.", "獏さんは、[日記]が好きです。", "小説", "小説な", "The teacher wrote “novels”, so it is 小説; 日記 is a diary."],
     ["This dictionary helps with studying Japanese.", "この[小説]は、日本語の勉強に役に立ちます。", "辞典", "辞典な", "The teacher wrote “dictionary”, so it is 辞典; 小説 is a novel."],
-    ["I'll withdraw money at the bank.", "銀行でお金を[引きます]。", "引き出します", "引き出すます", "The teacher wrote “withdraw”, so it is 引き出します."]
+    ["I'll withdraw money at the bank.", "銀行でお金を[引きます]。", "引き出します", "引き出すます", "The teacher wrote “withdraw”, so it is 引き出します."],
+    ["I used translation software.", "[会話]のソフトを使いました。", "翻訳", "予約", "The teacher wrote “translation”, so it is 翻訳; 会話 is conversation."],
+    ["The report is due by next week.", "[宿題]は来週までです。", "リポート", "テキスト", "The teacher wrote “report”, so it is リポート; 宿題 is homework."],
+    ["I read a Japanese textbook.", "日本語の[小説]を読みます。", "テキスト", "リポート", "The teacher wrote “textbook”, so it is テキスト; 小説 is a novel."],
+    ["Baku likes literature.", "獏さんは、[音楽]が好きです。", "文学", "医学", "The teacher wrote “literature”, so it is 文学; 音楽 is music."],
+    ["After the lecture, I wrote a report.", "[会議]の後で、リポートを書きました。", "講義", "翻訳", "The teacher wrote “lecture”, so it is 講義; 会議 is a meeting."],
+    ["My friend studies medicine at university.", "友達は大学で[文学]を勉強します。", "医学", "講義", "The teacher wrote “medicine”, the study, so it is 医学; 文学 is literature."]
   ],
   "essay": [
     {"title": "My diary", "lines": [
@@ -117,7 +123,7 @@
       ["chochin", "こんばんは！何を読んでいるの？", "Good evening! What are you reading?"],
       ["you", "旅行の日記です。", "Say it's your travel diary.", ["旅行の日記を読んでいます。"], ["旅行の辞典です。", "旅行の小説を書きます。"]],
       ["chochin", "暗くなり始めたね。私が明るくするよ。", "It's starting to get dark. I'll light it up for you."],
-      ["you", "ありがとうございます。字がよく見えます。", "Thank Chochin and say you can see the letters well.", ["字がよく見えます。ありがとうございます。"], ["ありがとうございます。字がよく見ます。", "ごめんなさい。字がよく見えません。"]],
+      ["you", "ありがとうございます。字がよく見えます。", "Thank Chochin and say you can see the letters well.", ["字がよく見えます。ありがとうございます。", "ありがとう。字がよく見えます。", "提灯さん、ありがとう。字がよく見えます。"], ["ありがとうございます。字がよく見ます。", "ごめんなさい。字がよく見えません。"]],
       ["chochin", "日記を書くことは、いいことだね。", "Writing a diary is a good thing."],
       ["you", "はい。日本語を勉強するために、毎晩書きます。", "Say yes, you write every night to study Japanese.", ["日本語を勉強するために、毎晩書きます。", "はい。日本語の勉強のために、毎晩書きます。", "はい。毎晩、日本語を勉強するために書きます。"], ["はい。日本語を勉強するために、毎晩読みます。", "いいえ。日本語を勉強するために、毎晩書きます。"]],
       ["chochin", "じゃ、ゆっくり読んでね。", "Well, take your time reading."]

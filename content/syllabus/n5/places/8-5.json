@@ -81,7 +81,8 @@
     ["I haven't met Tengu yet.", "てんぐさんに[もう会いました]。", "まだ会っていません", "まだ会いました", "The teacher wrote “haven't … yet”, so it is まだ会っていません; もう会いました means already met."],
     ["I forgot the name.", "名前を[覚えました]。", "忘れました", "忘れます", "The teacher wrote “forgot”, so it is 忘れました; 覚えました means learned."],
     ["We'll eat lunch at 12:00.", "[二時]に昼ご飯を食べます。", "十二時", "十二分", "The teacher wrote 12:00, so it is 十二時; 二時 is 2:00."],
-    ["It's still only 1:30.", "[もう]一時半です。", "まだ", "次", "The teacher wrote “still”, so it is まだ; もう means already."]
+    ["It's still only 1:30.", "[もう]一時半です。", "まだ", "次", "The teacher wrote “still”, so it is まだ; もう means already."],
+    ["The place to rest is further on.", "休むところは、この[近く]です。", "先", "上", "The teacher wrote “further on”, so it is この先; この近く means near here."]
   ],
   "essay": [
     {"title": "Kappa's five words", "lines": [
@@ -102,7 +103,7 @@
     "about": "Tanuki comes running up the trail behind you, holding a camera.",
     "lines": [
       ["tanuki", "待ってください！このカメラは誰のですか。半分のところにありました。", "Wait! Whose camera is this? It was at the halfway point."],
-      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。", "私のです。ありがとう。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
+      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。", "私のです。ありがとう。", "ありがとうございます。私のです。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
       ["tanuki", "どういたしまして。もう写真を撮りましたか。", "You're welcome. Have you taken any photos yet?"],
       ["you", "いいえ、まだです。", "Say no, not yet.", ["まだです。", "いいえ、まだ撮っていません。"], ["はい、もう撮りました。", "いいえ、まだ食べていません。"]],
       ["tanuki", "私は写真を撮るのが上手ですよ。撮りましょうか。", "I'm good at taking photos. Shall I take one of you?"],

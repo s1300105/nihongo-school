@@ -32,11 +32,10 @@
 | 2026-12-26 | app → content | [単語カードの、言いかけで終わる説明 27 件を最後まで書いてほしい](content/2026-12-26_appからcontent_単語カードの言いかけの説明を最後まで書く.md) | 出した | — |
 | 2026-12-26 | app → content | [疑問文の終わりの「。」と「？」の決まりを書き、最初の説明に足してほしい](content/2026-12-26_appからcontent_疑問文の終わりの記号の決まり.md) | 出した | — |
 | 2026-12-26 | app → review | [電話と出会いの採点の直し（#1071）の点検](review/2026-12-26_appからreview_会話の採点の直しの点検.md) | 出した | — |
-| 2026-12-26 | content → app | [3-3 の「Speak and write」で、札を並べる問題が 5 問続くのを直してほしい](app/2026-12-26_contentからapp_3-3の練習の回で札並べが続く.md) | 受けた | 2026-12-26 |
+| 2026-12-26 | app → review | [点検の指摘の直し（#1084）の点検](review/2026-12-26_appからreview_点検の指摘の直しの点検.md) | 出した | — |
 | 2026-12-26 | content → app | [「失礼します」と聞き取られたときの採点と、#1047 の取り込み](app/2026-12-26_contentからapp_失礼しますの採点と1047の取り込み.md) | 受けた | 2026-12-26 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 受けた | 2026-12-26 |
 | 2026-12-26 | review → app | [電話や道の会話で反対の意味が通る例を点検してください](app/2026-12-26_reviewからapp_会話で反対の意味も通る採点.md) | 受けた | 2026-12-26 |
-| 2026-12-26 | review → app | [札と読みが違う例文3本の本番録音を直してください](app/2026-12-26_reviewからapp_雨の降りましたと何の毛の再録.md) | 受けた | 2026-12-26 |
 
 ## 済み・取り下げ
 
@@ -45,6 +44,7 @@
 | 2026-12-26 | review → content | [電話と道の会話の別解を点検してください](content/2026-12-26_reviewからcontent_電話と道の会話の別解40場面.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [雨の「降りました」と「何の毛」の読みを指定してください](content/2026-12-26_reviewからcontent_雨の降りましたと何の毛の読み.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [復習の「ありがとう」と「間に」を見直してください](content/2026-12-26_reviewからcontent_復習の引用と間に.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
+| 2026-12-26 | review → app | [札と読みが違う例文3本の本番録音を直してください](app/2026-12-26_reviewからapp_雨の降りましたと何の毛の再録.md) | 済み | 2026-12-26 | 2026-12-26 | — |
 | 2026-12-26 | review → app | [正しい文に印を付けたときの説明を分かりやすくしてください](app/2026-12-26_reviewからapp_復習で正しい文に付けた印の説明.md) | 済み | 2026-12-26 | 2026-12-26 | [#1078](https://github.com/s1300105/nihongo-school/pull/1078) |
 | 2026-12-26 | review → app | [ふりがなの読み分けを直してください（review-84）](app/2026-12-26_reviewからapp_催しを開くと人を表す方の読み分け.md) | 済み | 2026-12-26 | 2026-12-26 | [#1078](https://github.com/s1300105/nihongo-school/pull/1078) |
 | 2026-12-26 | review → app | [review-87 の次に進める仕事を足してください](app/2026-12-26_reviewからapp_review87の次の計画.md) | 済み | 2026-12-26 | 2026-12-26 | [#1079](https://github.com/s1300105/nihongo-school/pull/1079) |
@@ -52,6 +52,7 @@
 | 2026-12-26 | content → review | [間違いを直すページ 228 問（#1050）の点検](review/2026-12-26_contentからreview_間違いを直すページ228問の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1050](https://github.com/s1300105/nihongo-school/pull/1050) |
 | 2026-12-26 | content → review | [町3 の 3-4〜3-9 の例文と練習の回（#1058・#1059・#1060）の点検](review/2026-12-26_contentからreview_町3の残りの例文と練習の回の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1058](https://github.com/s1300105/nihongo-school/pull/1058)・[#1059](https://github.com/s1300105/nihongo-school/pull/1059)・[#1060](https://github.com/s1300105/nihongo-school/pull/1060) |
 | 2026-12-26 | content → review | [町3 の 3-1〜3-3 に足した例文（#1054）の点検](review/2026-12-26_contentからreview_町3の例文279文の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1054](https://github.com/s1300105/nihongo-school/pull/1054) |
+| 2026-12-26 | content → app | [3-3 の「Speak and write」で、札を並べる問題が 5 問続くのを直してほしい](app/2026-12-26_contentからapp_3-3の練習の回で札並べが続く.md) | 済み | 2026-12-26 | 2026-12-26 | [#1081](https://github.com/s1300105/nihongo-school/pull/1081) |
 | 2026-12-26 | app → review | [続けて復習と、答えだけが長い問題（#1022）の点検](review/2026-12-26_appからreview_続けて復習と長い答えの点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1022](https://github.com/s1300105/nihongo-school/pull/1022) |
 | 2026-12-26 | app → review | [河童の宿題の 12 問と 3 つの枠（#1041）の点検](review/2026-12-26_appからreview_河童の宿題の12問と3つの枠の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1041](https://github.com/s1300105/nihongo-school/pull/1041) |
 | 2026-12-26 | app → review | [市場町の型の直しを点検してください（#1039）](review/2026-12-26_appからreview_市場町の型の直しの点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1039](https://github.com/s1300105/nihongo-school/pull/1039) |

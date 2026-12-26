@@ -638,7 +638,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
     r.onresult = (e) => {
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
       setProblem(null);
-      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong)) finish(true);
+      if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong, line.needs)) finish(true);
       else if (tries + 1 >= 2) {
         setTries(2);
         setMissed(true);

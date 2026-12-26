@@ -75,7 +75,7 @@
     ["お金が百円しか[あります]。", "ありません", "ありました", "I only have 100 yen.", "しか always goes with a negative: ありません."],
     ["全然[わかります]。", "わかりません", "わかりました", "I don't understand at all.", "全然 goes with a negative: わかりません."],
     ["三十分[ほどに]待ちました。", "ほど", "ほどで", "I waited about 30 minutes.", "ほど goes straight after the time: 三十分ほど."],
-    ["この水はちっとも冷たい[です]。", "くないです", "かったです", "This water isn't a bit cold.", "ちっとも (not a bit) always goes with a not-form: 冷たくないです."]
+    ["この水はちっとも[冷たいです]。", "冷たくないです", "冷たかったです", "This water isn't a bit cold.", "ちっとも (not a bit) always goes with a not-form: 冷たくないです."]
   ],
   "translate": [
     ["I went to the island once.", "[全然]、島に行きました。", "一度", "一度に", "The teacher wrote “once”, so it is 一度; 全然 (not at all) goes with a negative."],

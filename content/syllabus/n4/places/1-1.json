@@ -88,7 +88,7 @@
     ["We walked along the coast.", "[港]を歩きました。", "海岸", "海岸に", "The teacher wrote “the coast”, so it is 海岸; 港 is the harbor."],
     ["Let me introduce my friend.", "友達を[待ちます]。", "紹介します", "紹介です", "The teacher wrote “introduce”, so it is 紹介します; 待ちます means wait."],
     ["It's been a long time since I saw the sea.", "海は[初めて]だ。", "久しぶり", "久しぶりに", "The teacher wrote “a long time”, so it is 久しぶり; 初めて is the first time."],
-    ["Is this your luggage?", "これは[先生]の荷物？", "君", "私", "The teacher wrote “your”, said to a friend, so it is 君の; 先生の means the teacher's."]
+    ["(To a friend) Is this your luggage?", "これは[先生]の荷物？", "君", "私", "The teacher wrote “your”, said to a friend, so it is 君の; 先生の means the teacher's."]
   ],
   "essay": [
     {"title": "A yokai at the harbor", "lines": [

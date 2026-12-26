@@ -8,8 +8,9 @@
  *
  * It always has PAGES pages, each made for one item (its `target`), and the items come from three boxes
  * (lib/lesson/boxes.ts): what was missed, what was learned lately, what was learned long ago. An item that keeps coming
- * back meets another page each time (`times`); where few pages are about it, two times in three it is one of the
- * sentences that use it, as a translation Kappa got right. A page tests its target, the items its mistakes are about, and
+ * back meets another page each time (`times`); where few pages are about it, two times in three it is one that uses it and
+ * has its mistake elsewhere. Where no other written page uses it, that is a translation Kappa got right, made from a sentence.
+ * At most NO_MISTAKE pages have nothing to correct. A page tests its target, the items its mistakes are about, and
  * whatever else is due that it uses (`used`) (not a word only in a mistake Kappa did not make this time: it is nowhere on
  * the page). A kana no page has is asked by itself, as one of the pages.
  * Pure and seeded.
@@ -31,7 +32,9 @@ type Parts = Line["parts"];
 export const PAGES = BOX.missed + BOX.recent + BOX.past;
 /** Of them, how many of each kind at least (where the items have such a page), and at most (`right`: translations Kappa
  * got right, made from sentences; `kana`: a kana asked by itself). */
-export const NOTEBOOK = { min: { fix: 2, translate: 2, essay: 1 }, max: { fix: 5, translate: 5, essay: 2, right: 4, kana: 5 } } as const;
+export const NOTEBOOK = { min: { fix: 2, translate: 2, essay: 1 }, max: { fix: 5, translate: 5, essay: 2, right: 2, kana: 5 } } as const;
+/** Of them, how many at most have no mistake at all, of whatever kind (the user, 2026-12-26: with five of twelve it was too easy). */
+export const NO_MISTAKE = 2;
 /** How often Kappa gets a translation right, and how often each mistake of an essay is still there. */
 export const TRANSLATE_RIGHT = 0.3;
 export const ESSAY_KEEP = 0.75;
@@ -57,7 +60,7 @@ type Kind = Written | "right" | "kana";
 /** A page that can be made. `mistakes`: the items its mistakes are about; `blame`: of those, the ones a wrong answer is a mistake in. */
 type Candidate = { kind: Kind; key: string; mistakes: string[]; blame?: string[]; uses: string[]; text: string; make: (whole?: boolean) => Exercise; hidden: (x: Exercise) => Set<string> };
 
-/** With this many pages about an item, they alone take turns; with fewer, sentences that use it come in between. */
+/** With this many pages about an item, they alone take turns; with fewer, pages that only use it come in between. */
 const ENOUGH_PAGES = 3;
 /** Of the sentences that use an item, how many take turns (those that use the most of what is due, then the shortest). */
 const SENTENCES = 6;
@@ -207,7 +210,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
   const covered = new Set<string>(); // what the pages so far test
   const asked = new Set<string>(); // what they are made for or about
   const count = (k: Kind) => chosen.filter((p) => p.c.kind === k).length;
-  const free = (c: Candidate) => !keys.has(c.key) && count(c.kind) < NOTEBOOK.max[c.kind];
+  // (one time in two, room for a page of another kind without a mistake: else homework and essays would always have one)
+  const max = { ...NOTEBOOK.max, right: rand() < 0.5 ? NOTEBOOK.max.right - 1 : NOTEBOOK.max.right };
+  const free = (c: Candidate) => !keys.has(c.key) && count(c.kind) < max[c.kind];
   /** Whether a page of this kind leaves room for the kinds there are too few of. */
   const wanted = (k: Kind) => {
     const short = (["fix", "translate", "essay"] as const).filter((w) => count(w) < NOTEBOOK.min[w]);
@@ -232,8 +237,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
     const pages = about.get(x) ?? [];
     const all = using.get(x) ?? [];
     const most = new Map(all.map((c) => [c, dueIn(c).filter((y) => !covered.has(y)).length]));
-    const inSentences = all.filter((c) => c.kind === "right").sort((a, b) => most.get(b)! - most.get(a)! || a.text.length - b.text.length).slice(0, SENTENCES);
-    const others = [...inSentences, ...all.filter((c) => c.kind !== "right")];
+    const written = all.filter((c) => c.kind !== "right");
+    const inSentences = () => all.filter((c) => c.kind === "right").sort((a, b) => most.get(b)! - most.get(a)! || a.text.length - b.text.length).slice(0, SENTENCES);
+    const others = written.length ? written : inSentences();
     const mine = !others.length || pages.length >= ENOUGH_PAGES ? pages : !pages.length ? others : null;
     const n = input.times?.get(x) ?? 0;
     const turn = (n: number) => (mine ? mine[n % mine.length] : n % 3 === 0 ? pages[(n / 3) % pages.length] : others[(n - 1 - Math.floor(n / 3)) % others.length]);
@@ -288,6 +294,8 @@ export function makeNotebook(input: NotebookInput): Page[] {
     if (!keys.has(c.key) && (c.kind !== "fix" || free(c))) take(c, "more", null);
   }
 
+  // (those made from sentences first: the others can come with their mistakes)
+  let clean = NO_MISTAKE - count("right");
   const order: Kind[][] = [["fix"], ["translate", "right"], ["essay"], ["kana"]];
   return order.flatMap((kinds) =>
     chosen
@@ -304,7 +312,11 @@ export function makeNotebook(input: NotebookInput): Page[] {
         };
         // (one whose item is only in a mistake Kappa did not make comes with its mistakes)
         const p = page(false);
-        return target ? (p.tested.includes(target) ? p : page(true)) : p.tested.length ? p : page(true);
+        if (c.kind === "right" || c.kind === "kana") return p;
+        const right = p.x.kind === "fix" ? !!p.x.grade?.handedRight : p.x.kind === "mark" && p.x.lines.every((l) => !l.mistake);
+        if ((target ? !p.tested.includes(target) : !p.tested.length) || (right && clean <= 0)) return page(true);
+        if (right) clean -= 1;
+        return p;
       }),
   );
 }

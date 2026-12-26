@@ -95,6 +95,11 @@ describe("an item that keeps coming back", () => {
     expect(others).toEqual(sentences.map((x) => [x.ja]));
     for (const n of [0, 3]) expect(says({ translate: [page("日曜日")], sentences }, n)).toEqual([first]);
   });
+  it("meets a page with its mistake elsewhere before a sentence with nothing to correct", () => {
+    const other = { ...page("日曜日"), ja: "火曜日に行きますね。", parts: ["火曜日", "へは", "行きますね", "。"].map((text) => ({ text, tile: text !== "。" })), wrong: 1, fix: "に", codes: ["GO"] };
+    const all = { translate: [page("日曜日"), other], sentences };
+    expect([0, 1, 2].map((n) => says(all, n))).toEqual([["火曜日に行きます。"], ["火曜日に行きますね。"], ["火曜日に行きますね。"]]);
+  });
   it("meets another sentence each time when no page has it", () => {
     expect(new Set([0, 1, 2].map((n) => says({ sentences }, n)[0])).size).toBe(3);
   });

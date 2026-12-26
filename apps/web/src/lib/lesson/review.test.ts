@@ -3,7 +3,7 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { NOTEBOOK, PAGES } from "./notebook";
+import { NO_MISTAKE, NOTEBOOK, PAGES } from "./notebook";
 import { BOX } from "./boxes";
 import { buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
@@ -151,6 +151,15 @@ describe("buildReview", () => {
       expect(r.exercises).toHaveLength(PAGES);
       for (const [box, n] of Object.entries(BOX)) expect(r.boxes!.filter((b) => b === box), box).toHaveLength(n);
     }
+  });
+
+  it("has nothing to correct on two pages at most", () => {
+    for (let seed = 1; seed <= 30; seed++)
+      for (const strength of ["weak", "strong"] as const) {
+        const r = review(strength, seed, false);
+        const clean = r.exercises.filter((x) => (x.kind === "fix" && x.grade?.handedRight) || (x.kind === "mark" && x.lines.every((l) => !l.mistake)));
+        expect(clean.length, `${strength} ${seed}`).toBeLessThanOrEqual(NO_MISTAKE);
+      }
   });
 
   it("covers today's items: most of them are tested by some page", () => {

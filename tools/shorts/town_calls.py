@@ -246,7 +246,8 @@ def captions(t):
             label(english,x,1452,"sans",67,835,ivory,"around" if town==3 else "")
     else:
         label("Start your journey with Kappa." if town==8 else "Try the next call in",x,1253,"sans",58)
-        label("Nihongo School",x,1410,"serif",103,840,gold)
+        label("Kappily",x,1402,"serif",131,840,gold)
+        label("Learn Japanese",x,1508,"sans",54)
 
 
 def who_at(t):

@@ -112,7 +112,8 @@ def lettering(kind, text, sub="", highlight=None):
         lines(draw, text, 1350, "900", 83)
     elif kind == "close":
         lines(draw, "Meet " + text + " in", 1284, "800", 64)
-        lines(draw, "Nihongo School", 1405, "1000", 109, SUN)
+        lines(draw, "Kappily", 1398, "1000", 124, SUN)
+        lines(draw, "Learn Japanese", 1510, "800", 51)
     else:
         double = "/" in text
         y = 1282 if double else 1313

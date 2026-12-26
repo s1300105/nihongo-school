@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { RankTile } from "@/components/game/rank";
 import { Bar, Tile } from "@/components/game/ui";
 import { ago } from "@/lib/admin";
-import { placeLabel } from "@/lib/admin-review";
+import { placeCode, townCode } from "@/lib/lesson/code";
 import { requireAdmin } from "@/lib/auth";
 import { lessonOrder } from "@/lib/lesson/order";
 import { loadStudent } from "@/lib/server/admin-pages";
@@ -77,7 +77,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
                 <div key={`${t.rank}-${t.number}`}>
                   <div className="flex items-center justify-between text-sm font-extrabold">
                     <span>
-                      {t.rank.toUpperCase()} 町{t.number} {t.name_ja}
+                      {townCode(t.rank, t.number)} {t.name_ja}
                     </span>
                     <span className="text-stone-400">
                       {done}/{total} レッスン
@@ -86,7 +86,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
                   <Bar value={done} max={total} className="mt-1 h-2.5" />
                   <ol className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-9">
                     {t.places.map((p) => (
-                      <li key={p.id} title={placeLabel(t.number, p.number)} className="rounded-xl bg-stone-50 px-2 py-1.5 text-center">
+                      <li key={p.id} title={placeCode(t.rank, t.number, p.number)} className="rounded-xl bg-stone-50 px-2 py-1.5 text-center">
                         <span className="block text-[11px] font-bold text-stone-400">{p.number}</span>
                         <span className="flex flex-wrap justify-center gap-0.5">
                           {lessonOrder(p.practice).map((n) => (
@@ -151,7 +151,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
               <li key={i} className="flex items-center gap-2 py-1.5">
                 <span className="w-24 shrink-0 text-xs font-bold text-stone-400">{dateTime(r.started_at as string)}</span>
                 <span className="min-w-0 flex-1 truncate font-bold">
-                  {r.place}・レッスン{r.n || r.lesson}
+                  {r.code}
                 </span>
                 <span className="shrink-0 font-bold text-stone-500">{r.finished_at ? `${r.correct}/${r.total}` : "途中"}</span>
               </li>

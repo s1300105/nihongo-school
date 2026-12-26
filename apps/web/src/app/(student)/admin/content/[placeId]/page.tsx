@@ -2,9 +2,11 @@ import { ArrowLeft, ListChecks, Play, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btn, Tile } from "@/components/game/ui";
-import { placeLabel, squaresLabel, stepsOf } from "@/lib/admin-review";
+import { LessonCode } from "@/components/lesson-code";
+import { squaresLabel, stepCode, stepsOf } from "@/lib/admin-review";
 import { holds, searchTerms, stepHits } from "@/lib/admin-search";
 import { requireAdmin } from "@/lib/auth";
+import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
 import { loadPlaceReview, loadStudents } from "@/lib/server/admin-pages";
@@ -20,7 +22,7 @@ import { ReviewWalk } from "./review-walk";
  * time through, a lesson is the same for everyone but for its review of earlier words: that is what the page shows
  * unless asked for the same played again, or for a student's (or your own) as it opens now.
  */
-export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string; q?: string | string[] }> }) {
+export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string; n?: string; q?: string | string[] }> }) {
   const { placeId } = await params;
   const q = await searchParams;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
@@ -33,11 +35,14 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
+  const code = placeCode(place.rank, town.number, place.number);
   const steps = content ? stepsOf(d.squares, d.lessons, !!content.call, d.notebook, !!content.meet) : [];
   // Come from the search (?q=): the walk starts at the first screen with what was looked for, and the lists mark it.
   const looked = ((Array.isArray(q.q) ? q.q[0] : q.q) ?? "").trim();
   const terms = searchTerms(looked);
   const hits = content && terms.length ? stepHits(steps, content, terms) : [];
+  // Come from a code (?n=2: the second lesson): the walk starts there.
+  const start = q.n ? steps.findIndex((x) => stepCode(code, x) === `${code}-${q.n}`) : -1;
   const here = (o: { as?: string; seed?: number }) => {
     const p = new URLSearchParams({ ...(o.as ? { as: o.as } : {}), ...(o.seed ? { seed: String(o.seed) } : {}), ...(terms.length ? { q: looked } : {}) }).toString();
     return `/admin/content/${placeId}${p ? `?${p}` : ""}`;
@@ -56,10 +61,10 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
       </div>
       <div>
         <p className="text-xs font-extrabold tracking-wider text-[#b83b66]">
-          {place.rank.toUpperCase()} 町{town.number} {town.name_ja}
+          {town.name_ja}
         </p>
         <h2 className="text-2xl font-black">
-          {placeLabel(town.number, place.number)}
+          <LessonCode code={code} className="align-middle text-lg! leading-6!" />
           {d.squares.length ? <span className="ml-2 text-base font-bold text-stone-400">{squaresLabel(d.squares[0].square, content?.practice)}</span> : null}
         </h2>
         <p className="mt-1 text-sm font-bold text-stone-500">{place.can_do_en}</p>
@@ -145,7 +150,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                         href={`/place/${placeId}?lesson=${l.lesson}${as === "new" || as === "again" ? `&as=${as}` : ""}`}
                         className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-kappa-strong ring-1 ring-stone-200 hover:bg-stone-100"
                       >
-                        <Play className="size-3" aria-hidden /> レッスン{l.n}
+                        <Play className="size-3" aria-hidden /> <span className="font-mono">{code}-{l.n}</span>
                         {l.name ? <span className="font-bold text-stone-400">{l.name}</span> : null}
                       </Link>
                     ))}
@@ -159,8 +164,8 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
           </Tile>
 
           <ReviewWalk
-            key={`${as} ${seed} ${terms.join(" ")}`}
-            placeId={placeId} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary}
+            key={`${as} ${seed} ${start} ${terms.join(" ")}`}
+            placeId={placeId} code={code} start={Math.max(0, start)} steps={steps} call={content.call ?? null} meet={content.meet ?? null} glossary={d.glossary}
             glossaries={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.glossary]))}
             grammar={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.points]))}
             gates={Object.fromEntries([...d.lessons].map(([n, l]) => [n, l.gate]))}
@@ -188,7 +193,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                       <span className="ml-2 text-sm font-bold text-stone-600">{w.meaning}</span>
                     </p>
                     <p className="text-xs font-bold text-stone-400">
-                      レッスン{w.lesson}・{w.tier === "use" ? "使う語" : "知っていればよい語"}
+                      <span className="font-mono">{lessonCode(code, w.lesson, content.practice)}</span>・{w.tier === "use" ? "使う語" : "知っていればよい語"}
                       {w.pos ? `・${w.pos}` : ""}
                     </p>
                     <p className="jp text-sm">{w.ja}</p>
@@ -209,7 +214,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
               body: (
                 <div>
                   <p className="jp font-black">
-                    {g.label} <span className="text-xs font-bold text-stone-400">レッスン{g.lesson}</span>
+                    {g.label} <span className="text-xs font-bold text-stone-400"><span className="font-mono">{lessonCode(code, g.lesson, content.practice)}</span></span>
                   </p>
                   <p className="text-sm font-bold text-stone-600">{g.explain}</p>
                   <ul className="mt-1 text-sm">

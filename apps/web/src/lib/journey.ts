@@ -1,4 +1,5 @@
 import type { CharacterId } from "@/lib/mascot";
+import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { lessonName, lessonOrder, squaresOf } from "@/lib/lesson/order";
 
 /** The regions whose towns are built (3D maps and syllabus places), in the journey's order. */
@@ -108,6 +109,7 @@ export type LessonStatus = "done" | "current" | "open" | "locked";
 export type StopLesson = {
   n: number; // the lesson's number (not its place in the order: lib/lesson/order.ts)
   title: string;
+  code: string | null; // its short name (lib/lesson/code.ts), for an admin
   name: string | null; // what a lesson of practice alone trains
   status: LessonStatus;
   parts: number;
@@ -173,6 +175,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
           return {
             n,
             title: `Lesson ${i + 1}`,
+            code: opts.openAll && p.rank ? lessonCode(placeCode(p.rank, p.town, p.number), n, p.practice) : null,
             name: lessonName(n, p.practice ?? 0),
             status,
             parts: 0,

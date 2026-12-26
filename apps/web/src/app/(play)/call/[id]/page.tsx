@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ScreenCode } from "@/components/lesson-code";
 import { CallScreen } from "@/components/play/call";
 import { requireSession } from "@/lib/auth";
 import { loadCall } from "@/lib/server/calls";
@@ -15,13 +16,16 @@ export default async function CallPage({ params, searchParams }: { params: Promi
   if (!loaded) notFound();
   const exit = sp.from === "practice" ? "/practice" : sp.from === "calls" ? "/practice/calls" : loaded.exit;
   return (
-    <CallScreen
-      call={loaded.call}
-      incoming={sp.ring === "1"}
-      exitHref={exit}
-      gate={loaded.gate}
-      glossary={loaded.glossary}
-      finish={finishCall.bind(null, id)}
-    />
+    <>
+      {loaded.code ? <ScreenCode code={loaded.code} /> : null}
+      <CallScreen
+        call={loaded.call}
+        incoming={sp.ring === "1"}
+        exitHref={exit}
+        gate={loaded.gate}
+        glossary={loaded.glossary}
+        finish={finishCall.bind(null, id)}
+      />
+    </>
   );
 }

@@ -5,7 +5,7 @@
  * or the student hears the device's own voice instead of the one the rest is read in (2026-12-23).
  */
 import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
-import type { SpeechLine } from "@/lib/speech";
+import { KANA_LETTER, type SpeechLine, wordSpeechText } from "@/lib/speech";
 import { rng } from "./build";
 import { KANJI, makeKit } from "./kit";
 
@@ -58,10 +58,14 @@ export function madeUpLines(places: readonly BuiltPlace[]): SpeechLine[] {
     koreKnown: true,
   });
   const texts = new Set(kit.everySwapped());
+  const readings = new Set<string>();
   for (const w of words.values()) {
     if (!KANJI.test(w.label) || !w.reading || w.reading === w.label) continue;
-    texts.add(w.reading);
-    for (const t of w.kanjiReading?.traps ?? []) texts.add(t.reading);
+    readings.add(w.reading);
+    for (const t of w.kanjiReading?.traps ?? []) readings.add(t.reading);
   }
-  return [...texts].map((text) => ({ text, voice: "nanami", say: sayMadeUp(text) }));
+  return [
+    ...[...texts, ...[...readings].filter((r) => !KANA_LETTER.test(r))].map((text): SpeechLine => ({ text, voice: "nanami", say: sayMadeUp(text) })),
+    ...[...readings].filter((r) => KANA_LETTER.test(r)).map((r): SpeechLine => ({ text: wordSpeechText(r), voice: "nanami", say: r })),
+  ];
 }

@@ -16,6 +16,8 @@
  * like a machine on so short a sound, then cleaned up with ffmpeg (silence trimmed, soft start and end, even
  * loudness); it is stored under the default voice's name, so the player finds it as before. Needs ffmpeg.
  *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --letters   # make every letter again (after a change here)
+ * A tile, word or reading of one kana (the は of あれは店です) is another recording, は・わ, in the default voice: the
+ * letter's sounded like someone else next to the other tiles. How each is said is in scripts/speech-accents.json.
  *
  * Every recording is evened out to the same loudness (lib/speech-level.ts), so ffmpeg is needed for all of them;
  * scripts/speech-levels.ts measures the ones in the bucket.
@@ -55,7 +57,7 @@ import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { madeUpLines } from "@/lib/lesson/made-up";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
-import { LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
+import { KANA_LETTER, LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -82,9 +84,10 @@ const azureKey = process.env.AZURE_SPEECH_KEY;
 const secret = process.env.SUPABASE_SECRET_KEY;
 
 /** A kana letter said on its own: read by the HD voice and cleaned up (see above). */
-const LETTER = /^[ぁ-ゖァ-ヺ]$/;
 const LETTER_VOICE = "ja-JP-Nanami:DragonHDLatestNeural";
-const isLetter = (l: SpeechLine) => LETTER.test(l.text) && !fixOf(l);
+const isLetter = (l: SpeechLine) => KANA_LETTER.test(l.text) && l.voice === "nanami" && !fixOf(l);
+/** A tile, word or reading of one kana (は・わ, き・き): in the default voice like the rest, cleaned up like a letter. */
+const isOneKana = (l: SpeechLine) => /^([ぁ-ゖァ-ヺ])・[ぁ-ゖァ-ヺ]$/.test(l.text) && !fixOf(l)?.file;
 // (stop_periods=1: only what comes before the first pause. This voice may add a breath or a second sound after the
 // letter, and leaving the pauses out glued it on: の was heard with something behind it. The same filter is in
 // tools/speech-check/fix.py, which makes a few takes of each letter and keeps the clearest.)
@@ -155,7 +158,7 @@ async function synthesize(l: SpeechLine): Promise<Buffer> {
     });
     if (r.ok) {
       const mp3 = Buffer.from(await r.arrayBuffer());
-      return level(isLetter(l) ? polish(mp3) : mp3);
+      return level(isLetter(l) || isOneKana(l) ? polish(mp3) : mp3);
     }
     // The free tier allows 20 requests a minute: wait and try again when it says so.
     if (r.status === 429 && attempt < 8) {

@@ -129,9 +129,13 @@ export const speechPath = (text: string, voice: Voice = "nanami") => `${voice}/$
 export const speechUrl = (base: string, text: string, voice: Voice = "nanami") => `${base}/storage/v1/object/public/speech/${speechPath(text, voice)}`;
 
 /** One recording to make: the text the player looks it up by, the voice, and what the voice says (a word's reading
- * for a word written in kanji, so 店 is read みせ, not てん; a lone particle は as わ). */
+ * for a word written in kanji, so 店 is read みせ, not てん; the tile は as わ). */
 export type SpeechLine = { text: string; voice: Voice; say: string };
 
+/** One kana. On its own (あ, は) it is the letter of a kana lesson, read by a voice of its own (scripts/speech.ts). A
+ * tile, a word or a reading of one kana is read like the words beside it, so it goes by another name: は・わ, が・が
+ * (wordSpeechText). */
+export const KANA_LETTER = /^[ぁ-ゖァ-ヺ]$/;
 const PARTICLE_SAY: Record<string, string> = { は: "わ", へ: "え" };
 /** Lines of this file (the tengu, the arrivals) that the voice misreads: what it reads instead. The player still
  * finds the recording by the line as shown; scripts/speech.ts makes these again on every run. (A lesson line's fix
@@ -180,11 +184,11 @@ export function speechLines(
     const text = speechText(raw);
     if (!text) return;
     const key = `${voice}|${text}`;
-    if (!out.has(key)) out.set(key, { text, voice, say: say ?? LINE_SAY[text] ?? reading.get(text) ?? PARTICLE_SAY[text] ?? text });
+    if (!out.has(key)) out.set(key, { text, voice, say: say ?? LINE_SAY[text] ?? reading.get(text) ?? text });
   };
   for (const p of places) {
     for (const w of p.words) {
-      add(w.label);
+      add(wordSpeechText(w.label), "nanami", KANA_LETTER.test(w.label) ? w.label : undefined);
       add(w.ja);
       if (w.picture && (!w.pos || w.pos === "noun")) add(`これは${w.label}です。`); // "true or false?" under a picture (nouns only: lib/lesson/kit.ts)
     }
@@ -221,9 +225,10 @@ export function speechLines(
 
 /**
  * The recording name of a word said on its own (word cards, the dictionary): its writing and reading together, so
- * 店（みせ） and 店（てん） are two recordings. The voice reads the reading.
+ * 店（みせ） and 店（てん） are two recordings. The voice reads the reading. A word of one kana is never named like the letter.
  */
-export const wordSpeechText = (label: string, reading?: string) => (reading && reading !== label ? `${label}・${reading}` : label);
+export const wordSpeechText = (label: string, reading?: string) =>
+  reading && reading !== label ? `${label}・${reading}` : KANA_LETTER.test(label) ? `${label}・${label}` : label;
 
 /**
  * Sentence tiles written alike but read by their sentence (review, 2026-12-22 and 2026-12-25): 空いて is すいて for a
@@ -237,6 +242,10 @@ export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開�
 /** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
 export function tileSpeech(tile: string, sentence: string): { text: string; say?: string } {
   const label = tile.trim();
+  if (KANA_LETTER.test(label)) {
+    const say = PARTICLE_SAY[label] ?? label;
+    return { text: wordSpeechText(label, say), say };
+  }
   if (!READ_BY_SENTENCE.has(label)) return { text: tile };
   const at = sentence.indexOf(label);
   const say = readingAt(at < 0 ? label : sentence, Math.max(0, at), Math.max(0, at) + label.length);

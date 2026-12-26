@@ -84,7 +84,8 @@
     ["This town is far from the station, so it's inconvenient.", "この町は駅から遠くて、[複雑]です。", "不便", "不便い", "The teacher wrote “inconvenient”, so it is 不便; 複雑 means complicated."],
     ["The booking sheet is complicated.", "予約の紙は[不便]です。", "複雑", "複雑い", "The teacher wrote “complicated”, so it is 複雑; 不便 means inconvenient."],
     ["It can't be helped.", "[丁寧]がありません。", "仕方", "仕方な", "“It can't be helped” is the set phrase 仕方がありません; 丁寧 means polite."],
-    ["That guest over there is a government worker.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “government worker”, so it is 公務員; 警察 is the police."]
+    ["That guest over there is a government worker.", "あの客は[警察]です。", "公務員", "公務員な", "The teacher wrote “government worker”, so it is 公務員; 警察 is the police."],
+    ["There's no need to apologize.", "謝る[つもり]はありません。", "必要", "予定", "The teacher wrote “need”, so it is 必要; 謝るつもりはありません means I don't intend to apologize."]
   ],
   "essay": [
     {"title": "No room", "lines": [

@@ -74,13 +74,15 @@
     ["[急ぐば]、間に合います。", "急げば", "急ぎば", "If we hurry, we'll make it.", "For う-verbs, the last sound moves to the え-row + ば: 急げば."],
     ["風が[強いば]、船は出ません。", "強ければ", "強くば", "If the wind is strong, the boats won't go out.", "For い-adjectives, drop い and add ければ: 強ければ."],
     ["熱[を]下がりました。", "が", "に", "My fever went down.", "下がる says what happens to the thing, so the thing takes が. With を, use 下げる."],
-    ["石を海[を]投げました。", "に", "が", "I threw a stone into the sea.", "Where you throw something takes に."]
+    ["石を海[を]投げました。", "に", "が", "I threw a stone into the sea.", "Where you throw something takes に."],
+    ["門の前に木を[立ちました]。", "立てました", "立っていました", "I stood a post up in front of the gate.", "You did it to the post (を), so it is 立てました. 立ちます is to stand up yourself."]
   ],
   "translate": [
     ["I threw a stone.", "石を[打ちました]。", "投げました", "投げるました", "The teacher wrote “threw”, so it is 投げました; 打ちました means hit."],
     ["The sea water went down.", "海の水が[上がりました]。", "下がりました", "下がるました", "The teacher wrote “went down”, so it is 下がりました; 上がりました means went up."],
     ["Please lower the lamp.", "電灯を[下がって]ください。", "下げて", "下げって", "You do it to the lamp (を), so it is 下げて; 下がる means go down (が)."],
-    ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い; 心 is the heart, how someone feels."]
+    ["Kappa is strong.", "かっぱさんは[心]が強いです。", "力", "力な", "The teacher wrote “strong” (body), so it is 力が強い; 心 is the heart, how someone feels."],
+    ["The share of children is high.", "子どもの[声]が高いです。", "割合", "意味", "The teacher wrote “share”, so it is 割合; 声 is a voice."]
   ],
   "essay": [
     {"title": "Before the wind", "lines": [

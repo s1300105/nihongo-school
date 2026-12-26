@@ -95,7 +95,11 @@
     ["My younger sister is a student of Japanese.", "[姉]は日本語の学生です。", "妹", "弟", "The teacher wrote “younger sister”, so it is 妹; 姉 is an older sister."],
     ["I don't know this town.", "私はこの町を[知っています]。", "知りません", "住んでいます", "The teacher wrote “don't know”, so it is 知りません; 知っています means I know."],
     ["My older brother lives in my home country.", "兄は[町]に住んでいます。", "国", "村", "The teacher wrote “home country”, so it is 国; 町 is a town."],
-    ["There are five people in my family.", "私の家族は[四人]です。", "五人", "五つ", "The teacher wrote five people, so it is 五人; 四人 is four people."]
+    ["There are five people in my family.", "私の家族は[四人]です。", "五人", "五つ", "The teacher wrote five people, so it is 五人; 四人 is four people."],
+    ["My younger brother is at school now.", "[妹]は今、学校にいます。", "弟", "兄", "The teacher wrote “younger brother”, so it is 弟; 妹 is a younger sister."],
+    ["This is my older sister's handkerchief.", "これは姉の[靴下]です。", "ハンカチ", "ポケット", "The teacher wrote “handkerchief”, so it is ハンカチ; 靴下 is socks."],
+    ["What color are your socks?", "[ハンカチ]は何色ですか。", "靴下", "帽子", "The teacher wrote “socks”, so it is 靴下; ハンカチ is a handkerchief."],
+    ["What's in your pocket?", "[箱]に何がありますか。", "ポケット", "財布", "The teacher wrote “pocket”, so it is ポケット; 箱 is a box."]
   ],
   "essay": [
     {"title": "I know the boatman's family well", "lines": [

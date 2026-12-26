@@ -72,7 +72,8 @@
   ],
   "homework": [
     ["[ごめんなさい]、名前は何ですか。", "すみません", "ありがとう", "Excuse me, what is your name?", "Both can mean “sorry”, but only すみません is also for getting someone’s attention."],
-    ["[ようこそ]、たぬきさん。", "どういたしまして", "すみません", "You're welcome, Tanuki.", "ようこそ is “welcome!” to someone who arrives; the answer to thanks is どういたしまして."]
+    ["[ようこそ]、たぬきさん。", "どういたしまして", "すみません", "You're welcome, Tanuki.", "ようこそ is “welcome!” to someone who arrives; the answer to thanks is どういたしまして."],
+    ["[いいえ]、そうです。", "ええ", "はじめまして", "Yes, that's right.", "そうです says it is right, so it starts with ええ (yes); いいえ means no."]
   ],
   "call": {
     "from": "kitsune",

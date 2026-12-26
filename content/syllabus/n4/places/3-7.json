@@ -95,7 +95,13 @@
     ["Long ago, this was the country.", "[今]、ここは田舎でした。", "昔", "昔に", "The teacher wrote “long ago”, so it is 昔; 今 is now."],
     ["I'll write a letter to my parents.", "[子]に手紙を書きます。", "親", "親な", "The teacher wrote “parents”, so it is 親; 子 is a child."],
     ["Babies are cute.", "[祖母]はかわいいですね。", "あかちゃん", "あかちゃんな", "The teacher wrote “babies”, so it is あかちゃん; 祖母 is a grandmother."],
-    ["My grandfather was a doctor.", "[祖母]は医者でした。", "祖父", "祖父な", "The teacher wrote “grandfather”, so it is 祖父; 祖母 is a grandmother."]
+    ["My grandfather was a doctor.", "[祖母]は医者でした。", "祖父", "祖父な", "The teacher wrote “grandfather”, so it is 祖父; 祖母 is a grandmother."],
+    ["My grandfather passed away.", "祖父は[出かけました]。", "亡くなりました", "亡くしました", "The teacher wrote “passed away”, so it is 亡くなりました; 出かけました means went out."],
+    ["My husband is an office worker.", "[兄]は会社員です。", "夫", "妻", "The teacher wrote “my husband”, so it is 夫; 兄 is my older brother."],
+    ["My wife likes cooking.", "[夫]は料理が好きです。", "妻", "母", "The teacher wrote “my wife”, so it is 妻; 夫 is my husband."],
+    ["My son likes vegetables.", "[娘]は野菜が好きです。", "息子", "弟", "The teacher wrote “my son”, so it is 息子; 娘 is my daughter."],
+    ["My daughter lives in Tokyo.", "[息子]は東京に住んでいます。", "娘", "妹", "The teacher wrote “my daughter”, so it is 娘; 息子 is my son."],
+    ["My wife is out right now.", "[祖母]は今、出かけています。", "家内", "姉", "The teacher wrote “my wife”, so it is 家内, a modest word a husband uses; 祖母 is my grandmother."]
   ],
   "essay": [
     {"title": "The family photo", "lines": [

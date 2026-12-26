@@ -71,6 +71,7 @@
     ["なぜ昨日、学校に[来ません]か。", "来ませんでした", "来ました", "Why didn't you come to school yesterday?", "昨日 is in the past, so it is 来ませんでした."]
   ],
   "translate": [
+    ["Would you like some green tea?", "お茶は[どこ]ですか。", "いかが", "いくら", "The teacher is offering tea, so it is いかが; どこ asks where it is."],
     ["When did you come to the village?", "[どうして]村に来ましたか。", "いつ", "どこ", "The teacher wrote “when”, so it is いつ; どうして means why."],
     ["When are we going to the sea?", "[なぜ]海に行きますか。", "いつ", "どこ", "The teacher wrote “when”, so it is いつ; なぜ means why."],
     ["How was the movie?", "映画は[どこ]でしたか。", "どう", "誰", "The teacher wrote “how”, so it is どう; どこ means where."],

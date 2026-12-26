@@ -135,7 +135,8 @@
     ["That one by you is water.", "[あれ]は水です。", "それ", "これ", "pair: それ / あれ"],
     ["Is this my friend's bread?", "これは[私]のパンですか。", "友達", "先生", "The teacher wrote “my friend's”, so it is 友達; 私の means “my”, not “my friend's”."],
     ["That over there isn't a shop.", "あれは店[です]。", "じゃないです", "ですか", "pair: じゃないです / です:is"],
-    ["Is that water too?", "それ[は]水ですか。", "も", "の", "pair: も / は"]
+    ["Is that water too?", "それ[は]水ですか。", "も", "の", "pair: も / は"],
+    ["That is my friend's.", "それは友達[です]。", "の物です", "の人です", "The teacher wrote “my friend's”, something they own, so it is 友達の物; 友達です says “is my friend”."]
   ],
   "essay": [
     {"title": "Japanese bread and foreign bread", "lines": [

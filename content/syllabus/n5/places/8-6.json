@@ -81,7 +81,8 @@
     ["空が[暗い]なりました。", "暗く", "暗いに", "The sky has gotten dark.", "An い-adjective changes い to く before なる: 暗い → 暗くなりました."],
     ["曇り[く]なりました。", "に", "が", "It's clouded over.", "A noun takes に before なる: 曇りになりました."],
     ["雨は三十分[ごろ]降りました。", "ぐらい", "まで", "It rained for about 30 minutes.", "ごろ is for a time on the clock; for how long, use ぐらい: 三十分ぐらい."],
-    ["てんぐさんは空[で]飛びます。", "を", "が", "Tengu flies through the sky.", "pair: を:place / で:place"]
+    ["てんぐさんは空[で]飛びます。", "を", "が", "Tengu flies through the sky.", "pair: を:place / で:place"],
+    ["電気[を]消えました。", "が", "に", "The light went out.", "消える is what the light does by going out, so the light takes が. With を it is 消しました."]
   ],
   "translate": [
     ["The wind has gotten stronger.", "風が[弱く]なりました。", "強く", "強い", "The teacher wrote stronger, so it is 強く; 弱く means weaker."],

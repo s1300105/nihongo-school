@@ -85,7 +85,12 @@
     ["Kappa's map was useful.", "かっぱさんの地図が[おかげでした]。", "役に立ちました", "役に立つました", "The teacher wrote “useful”, so it is 役に立ちました; おかげ is for thanking someone or something."],
     ["We used a boat to get to the island.", "島まで、船を[役に立ちました]。", "利用しました", "利用るました", "The teacher wrote “used”, so it is 利用しました; 役に立ちました means was useful."],
     ["The other day, I heard Oni's drum.", "[来月]、鬼さんの太鼓を聞きました。", "このあいだ", "このあいだに", "The teacher wrote “the other day”, so it is このあいだ; 来月 is next month."],
-    ["I use the town library.", "町の図書館を[おかげ]します。", "利用", "利用な", "The teacher wrote “use”, so it is 利用します; おかげ is for thanking someone or something."]
+    ["I use the town library.", "町の図書館を[おかげ]します。", "利用", "利用な", "The teacher wrote “use”, so it is 利用します; おかげ is for thanking someone or something."],
+    ["I write letters on a computer.", "[ペン]で手紙を書きます。", "パソコン", "電話", "The teacher wrote “computer”, so it is パソコン; ペン is a pen."],
+    ["There are no computers in this town.", "この町には、[病院]がありません。", "コンピュータ", "ソフト", "The teacher wrote “computers”, so it is コンピュータ; 病院 is a hospital."],
+    ["I use new software.", "新しい[パソコン]を使います。", "ソフト", "辞書", "The teacher wrote “software”, so it is ソフト; パソコン is the computer it runs on."],
+    ["The section chief was a very kind person.", "[部長]は、とても優しい人でした。", "課長", "社長", "The teacher wrote “section chief”, so it is 課長; 部長 is the head of a department."],
+    ["I showed the department head my travel photos.", "[課長]に、旅行の写真を見せました。", "部長", "社長", "The teacher wrote “department head”, so it is 部長; 課長 is a section chief."]
   ],
   "essay": [
     {"title": "Memories of the trip", "lines": [

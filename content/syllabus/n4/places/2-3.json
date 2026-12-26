@@ -88,7 +88,11 @@
     ["I hear it'll rain tomorrow.", "明日は雨が[ふり]そうです。", "ふる", "ふって", "The teacher wrote “I hear”, news, so it is the plain form: ふるそうです. ふりそう means it looks like rain."],
     ["That's a lie.", "それは[本当]です。", "嘘", "嘘な", "The teacher wrote “a lie”, so it is 嘘; 本当 means true."],
     ["It's quite big, isn't it?", "[少し]大きいですね。", "ずいぶん", "ずいぶんの", "The teacher wrote “quite”, so it is ずいぶん; 少し is a little."],
-    ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました means was in trouble."]
+    ["I was surprised by the loud sound.", "大きい音に[困り]ました。", "驚き", "驚い", "The teacher wrote “surprised”, so it is 驚きました; 困りました means was in trouble."],
+    ["I saw the big bird and got a shock.", "大きい鳥を見て、[安心]しました。", "びっくり", "元気", "The teacher wrote “got a shock”, so it is びっくりしました; 安心しました means felt relieved."],
+    ["What an amazing view.", "[静かな]景色ですね。", "すごい", "すごく", "The teacher wrote “amazing”, so it is すごい; 静かな means quiet. すごく goes before an adjective, not a noun."],
+    ["The broadcast starts at 7:00.", "[会議]は七時からです。", "放送", "景色", "The teacher wrote “broadcast”, so it is 放送; 会議 is a meeting."],
+    ["My friend is an announcer.", "友達は[運転手]です。", "アナウンサー", "社長", "The teacher wrote “announcer”, so it is アナウンサー; 運転手 is a driver."]
   ],
   "essay": [
     {"title": "A rumor", "lines": [

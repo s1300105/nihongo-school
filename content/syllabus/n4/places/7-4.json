@@ -90,7 +90,10 @@
     ["The teacher praised the student.", "先生は生徒を[起こしました]。", "ほめました", "ほめるました", "The teacher wrote “praised”, so it is ほめました; 起こしました means woke someone up."],
     ["Please wake me at 6:00 tomorrow.", "明日は六時に[盗んで]ください。", "起こして", "起こすて", "The teacher wrote “wake me”, so it is 起こして; 盗んで means steal."],
     ["He is rich.", "[彼女]はお金持ちです。", "彼", "彼の", "The teacher wrote “he”, so it is 彼; 彼女 is she."],
-    ["I called the police.", "[泥棒]に電話しました。", "警察", "警察な", "The teacher wrote “police”, so it is 警察; 泥棒 is a thief."]
+    ["I called the police.", "[泥棒]に電話しました。", "警察", "警察な", "The teacher wrote “police”, so it is 警察; 泥棒 is a thief."],
+    ["I read books about law.", "[歴史]の本を読みます。", "法律", "泥棒", "The teacher wrote “law”, so it is 法律; 歴史 is history."],
+    ["She is interested in politics.", "彼女は[音楽]に興味があります。", "政治", "法律", "The teacher wrote “politics”, so it is 政治; 音楽 is music."],
+    ["They stayed in a big room.", "[彼女]は大きい部屋に泊まりました。", "彼ら", "彼", "The teacher wrote “they”, so it is 彼ら; 彼女 is she."]
   ],
   "essay": [
     {"title": "The wallet", "lines": [

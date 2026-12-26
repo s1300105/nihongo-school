@@ -83,7 +83,8 @@
     ["It's 3:00 p.m.", "午後[四時]です。", "三時", "三分", "The teacher wrote 3:00, so it is 三時; 四時 is 4:00."],
     ["It's exactly 5:00 now.", "今、五時[半]です。", "ちょうど", "分", "The teacher wrote “exactly 5:00”, so it is 五時ちょうど; 五時半 is 5:30."],
     ["That clock over there is big.", "[その]時計は大きいです。", "あの", "どの", "The teacher wrote “over there”, so it is あの; その is near the listener."],
-    ["It's 8:10.", "八時[半]です。", "十分", "十時", "The teacher wrote 8:10, so it is 八時十分; 八時半 is 8:30."]
+    ["It's 8:10.", "八時[半]です。", "十分", "十時", "The teacher wrote 8:10, so it is 八時十分; 八時半 is 8:30."],
+    ["It's 12:00 a.m. now.", "今、午前[十時]です。", "零時", "二時", "12:00 at night is 零時, with 零 (zero); 十時 is 10:00."]
   ],
   "essay": [
     {"title": "Trains every two hours, 9 a.m. to 5 p.m.", "lines": [

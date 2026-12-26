@@ -93,7 +93,8 @@
     ["I want a new camera.", "新しいカメラが[あります]。", "欲しいです", "撮りたいです", "The teacher wrote “want”, so it is 欲しいです; あります means you have one."],
     ["I want to go to the sea.", "[町]に行きたいです。", "海", "駅", "The teacher wrote sea, so it is 海 (うみ); 町 is a town."],
     ["Shall I take a photo?", "写真を[撮りましょう]。", "撮りましょうか", "撮りません", "pair: ましょうか / ましょう"],
-    ["I want to take a photo of Kappa.", "かっぱさんの写真を[撮りました]。", "撮りたいです", "撮ります", "The teacher wrote “want to take”, so it is 撮りたいです: たい says what you want to do."]
+    ["I want to take a photo of Kappa.", "かっぱさんの写真を[撮りました]。", "撮りたいです", "撮ります", "The teacher wrote “want to take”, so it is 撮りたいです: たい says what you want to do."],
+    ["Five stamps, please.", "[はがき]を五枚ください。", "切手", "写真", "The teacher wrote “stamps”, so it is 切手; はがき is a postcard."]
   ],
   "essay": [
     {"title": "I want to go to the sea", "lines": [

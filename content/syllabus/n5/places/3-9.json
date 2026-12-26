@@ -100,7 +100,8 @@
     ["The wallet is under the box.", "財布は箱の[上]にあります。", "下", "前", "The teacher wrote “under”, so it is 下; 上 means on top."],
     ["Tanuki is behind me.", "たぬきさんは私の[前]にいます。", "後ろ", "上", "The teacher wrote “behind”, so it is 後ろ; 前 means in front."],
     ["There are three tickets in the box.", "箱の中に切符が[二枚]あります。", "三枚", "三人", "The teacher wrote three tickets, so it is 三枚; 二枚 is two."],
-    ["Kitsune is in the town.", "きつねさんは町に[いません]。", "います", "あります", "The teacher wrote “is”, not “isn't”, so it is います."]
+    ["Kitsune is in the town.", "きつねさんは町に[いません]。", "います", "あります", "The teacher wrote “is”, not “isn't”, so it is います."],
+    ["The wallet is beside the glass.", "財布はコップの[中]にあります。", "横", "下", "The teacher wrote “beside”, so it is 横; 中 means inside."]
   ],
   "essay": [
     {"title": "Where is my watch?", "lines": [

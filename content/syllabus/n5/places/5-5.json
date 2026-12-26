@@ -101,7 +101,11 @@
     ["This box is heavy.", "この箱は[軽い]です。", "重い", "厚い", "The teacher wrote “heavy”, so it is 重い; 軽い means light."],
     ["This curry isn't very spicy.", "このカレーはあまり[甘く]ないです。", "辛く", "高く", "The teacher wrote “spicy”, so it is 辛くない; 甘くない means not sweet."],
     ["This kanji is easy.", "この漢字は[難しい]です。", "やさしい", "軽い", "The teacher wrote “easy”, so it is やさしい; 難しい means difficult."],
-    ["This street is wide.", "この道は[狭い]です。", "広い", "長い", "The teacher wrote “wide”, so it is 広い; 狭い means narrow."]
+    ["This street is wide.", "この道は[狭い]です。", "広い", "長い", "The teacher wrote “wide”, so it is 広い; 狭い means narrow."],
+    ["What a long road.", "[短い]道ですね。", "長い", "厚い", "The teacher wrote “long”, so it is 長い; 短い means short."],
+    ["The summer holidays are short.", "夏休みは[長い]です。", "短い", "薄い", "The teacher wrote “short”, so it is 短い; 長い means long."],
+    ["I bought a thick dictionary.", "[薄い]辞書を買いました。", "厚い", "太い", "A thick book or paper is 厚い; 薄い means thin. 太い is for a pencil or a stick."],
+    ["This paper is thin.", "この紙は[厚い]です。", "薄い", "細い", "Thin paper is 薄い; 厚い means thick. 細い is for a pencil or a road."]
   ],
   "essay": [
     {"title": "A heavy box", "lines": [

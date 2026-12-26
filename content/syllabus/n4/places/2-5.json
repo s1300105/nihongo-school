@@ -74,13 +74,15 @@
     ["海が鏡[のような]光っています。", "のように", "のようだ", "The sea is shining like a mirror.", "Before a verb, use のように; のような goes before a noun."],
     ["かっぱさんはお父さん[を]似ています。", "に", "が", "Kappa takes after his father.", "The one you look like takes に: お父さんに似ている."],
     ["二つの石[に]比べました。", "を", "が", "I compared the two stones.", "The things you compare take を: 石を比べる."],
-    ["砂の中で何か[光りて]います。", "光って", "光んで", "Something is shining in the sand.", "光る is an う-verb ending in る, so its て-form is 光って."]
+    ["砂の中で何か[光りて]います。", "光って", "光んで", "Something is shining in the sand.", "光る is an う-verb ending in る, so its て-form is 光って."],
+    ["すばらしい[な]写真を撮りました。", "", "の", "I took a wonderful photo.", "すばらしい is an い-adjective: it goes right before the noun, with no な."]
   ],
   "translate": [
     ["It shines like a mirror.", "[水]のように光ります。", "鏡", "鏡が", "The teacher wrote “a mirror”, so it is 鏡; 水 is water."],
     ["This stone looks like an egg.", "この石は[りんご]に似ています。", "卵", "卵を", "The teacher wrote “an egg”, so it is 卵; りんご is an apple."],
     ["The morning light is beautiful.", "朝の[空気]はきれいです。", "光", "光が", "The teacher wrote “light”, so it is 光; 空気 is the air."],
-    ["I found an old mirror on the coast.", "海岸で古い[かばん]を見つけました。", "鏡", "鏡が", "The teacher wrote “mirror”, so it is 鏡; かばん is a bag."]
+    ["I found an old mirror on the coast.", "海岸で古い[かばん]を見つけました。", "鏡", "鏡が", "The teacher wrote “mirror”, so it is 鏡; かばん is a bag."],
+    ["The sea in the evening is beautiful.", "夕方の海は[寒い]です。", "美しい", "おいしい", "The teacher wrote “beautiful”, so it is 美しい; 寒い means cold."]
   ],
   "essay": [
     {"title": "Something shining", "lines": [

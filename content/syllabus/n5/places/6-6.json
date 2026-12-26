@@ -85,7 +85,9 @@
     ["I'll lend you this bicycle.", "この自転車を[借ります]。", "貸します", "返します", "pair: 貸します / 借ります"],
     ["Please close your bag.", "かばんを[開けて]ください。", "閉めて", "置いて", "The teacher wrote “close”, so it is 閉めて; 開けて means open."],
     ["I'll give the umbrella back tomorrow.", "明日、傘を[借ります]。", "返します", "貸します", "pair: 返します / 借ります"],
-    ["Tanuki closed the shop and went out.", "たぬきさんは店を[開けて]、出かけました。", "閉めて", "出して", "The teacher wrote “closed”, so it is 閉めて; 開けて means opened."]
+    ["Tanuki closed the shop and went out.", "たぬきさんは店を[開けて]、出かけました。", "閉めて", "出して", "The teacher wrote “closed”, so it is 閉めて; 開けて means opened."],
+    ["Let's ask the older brother.", "お兄さんに[返しましょう]。", "頼みましょう", "借りましょう", "“Ask” someone to do something is 頼みます; 返します means give back."],
+    ["Please call Kappa over.", "かっぱさんを[見て]ください。", "呼んで", "頼んで", "The teacher wrote “call over”, so it is 呼んでください; 見てください means look at."]
   ],
   "essay": [
     {"title": "10 plates and 10 glasses", "lines": [

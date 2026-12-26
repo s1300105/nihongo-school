@@ -78,7 +78,9 @@
     ["It takes 15 minutes to get to the station.", "駅まで[五分]かかります。", "十五分", "十五時", "The teacher wrote 15 minutes, so it is 十五分; 五分 is 5 minutes."],
     ["The shop is open until 7:00.", "店は七時[から]です。", "まで", "を", "pair: まで / から"],
     ["Japanese class ends around 12:00.", "日本語の時間は十二時ごろ[始まります]。", "終わります", "かかります", "pair: 終わります / 始まります"],
-    ["Kitsune comes around 3:00.", "きつねさんは三時ごろ[帰ります]。", "来ます", "始まります", "pair: 来ます / 帰ります"]
+    ["Kitsune comes around 3:00.", "きつねさんは三時ごろ[帰ります]。", "来ます", "始まります", "pair: 来ます / 帰ります"],
+    ["The shrine is to the east.", "神社は[西]です。", "東", "南", "The teacher wrote “east”, so it is 東; 西 is west."],
+    ["The town is to the west.", "町は[東]です。", "西", "北", "The teacher wrote “west”, so it is 西; 東 is east."]
   ],
   "essay": [
     {"title": "Kappa takes the 11:00 train", "lines": [

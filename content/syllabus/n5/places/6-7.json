@@ -74,7 +74,8 @@
     ["ご飯を[食べるから]、出かけます。", "食べてから", "食べてまで", "I'll go out after eating.", "“After eating” is the て-form + から: 食べてから."],
     ["おじいさんの隣に[座りて]ください。", "座って", "座んで", "Please sit next to Grandpa.", "座る is a う-verb: its て-form is 座って."],
     ["子供が道を[走りています]。", "走っています", "走んでいます", "A child is running along the road.", "走る is a う-verb, like 帰る: 走って, so 走っています."],
-    ["大きい声[を]話してください。", "で", "が", "Please speak in a loud voice.", "How you speak takes で: 大きい声で話します."]
+    ["大きい声[を]話してください。", "で", "が", "Please speak in a loud voice.", "How you speak takes で: 大きい声で話します."],
+    ["雨の日は、よく[言います]。", "鳴きます", "話します", "They often croak on rainy days.", "A bird or an animal makes its call with 鳴きます; 言います is for people's words."]
   ],
   "translate": [
     ["Please sit here.", "ここに[立って]ください。", "座って", "並んで", "The teacher wrote “sit”, so it is 座って; 立って means stand."],

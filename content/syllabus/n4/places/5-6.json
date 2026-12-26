@@ -96,7 +96,10 @@
     ["There's an elementary school on the island.", "島に[中学校]があります。", "小学校", "小学校な", "The teacher wrote “elementary school”, so it is 小学校; 中学校 is junior high."],
     ["I want to become a university student.", "[高校生]になりたいです。", "大学生", "大学生な", "The teacher wrote “university student”, so it is 大学生; 高校生 is a high school student."],
     ["I read manga.", "[字]を読みます。", "漫画", "漫画な", "The teacher wrote “manga”, so it is 漫画; 字 is a written character."],
-    ["I review every day.", "毎日、[予習]します。", "復習", "復習が", "The teacher wrote “review”, so it is 復習; 予習 is preparing before class."]
+    ["I review every day.", "毎日、[予習]します。", "復習", "復習が", "The teacher wrote “review”, so it is 復習; 予習 is preparing before class."],
+    ["I met the principal.", "[社長]に会いました。", "校長先生", "学生", "The head of a school is 校長先生; 社長 is the head of a company."],
+    ["We sang in the school hall.", "[教室]で歌いました。", "講堂", "屋上", "The teacher wrote “school hall”, so it is 講堂; 教室 is a classroom."],
+    ["Work in education is hard.", "[病院]の仕事は大変です。", "教育", "講堂", "The teacher wrote “education”, so it is 教育; 病院 is a hospital."]
   ],
   "essay": [
     {"title": "The island school", "lines": [

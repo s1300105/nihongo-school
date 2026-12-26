@@ -78,7 +78,8 @@
     ["The boat didn't run on June 3rd and 4th.", "船は六月三日と[五日]は休みでした。", "四日", "四月", "The teacher wrote the 4th, so it is 四日 (よっか); 五日 is the 5th."],
     ["I came to Japan in April.", "[四日]に日本に来ました。", "四月", "四時", "The teacher wrote “April”, so it is 四月; 四日 is the 4th of a month."],
     ["Five tickets for the 10th, please.", "[七日]の切符を五枚ください。", "十日", "十月", "The teacher wrote the 10th, so it is 十日 (とおか); 七日 is the 7th."],
-    ["It rained from June 1st to the 5th.", "六月一日から[八日]まで、雨でした。", "五日", "五月", "The teacher wrote the 5th, so it is 五日 (いつか); 八日 is the 8th."]
+    ["It rained from June 1st to the 5th.", "六月一日から[八日]まで、雨でした。", "五日", "五月", "The teacher wrote the 5th, so it is 五日 (いつか); 八日 is the 8th."],
+    ["The test is on July 2nd.", "テストは七月[三日]です。", "二日", "八日", "The teacher wrote “2nd”, so it is 二日 (ふつか); 三日 is the 3rd."]
   ],
   "essay": [
     {"title": "No boat on the 3rd and 4th", "lines": [

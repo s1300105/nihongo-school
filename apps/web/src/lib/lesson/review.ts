@@ -15,6 +15,7 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
+import { kanaNear, kanaNearBy } from "./near";
 import { soundOf } from "./sound";
 import { makeBoxes, type ItemPlace } from "./boxes";
 import { makeNotebook, type Page } from "./notebook";
@@ -285,12 +286,12 @@ export function askGrammar(kit: Kit, s: BuiltSentence, strength: Strength, turn:
 function askKana(kit: Kit, rand: () => number, k: Kana, knownKana: Kana[], strength: Strength): Exercise | null {
   const same = knownKana.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label) && x.romaji !== k.romaji);
   if (strength === "weak") {
-    const others = shuffle(same, rand).slice(0, 3);
+    const others = kit.nearest(same, (x) => Number(kanaNear(k.label, x.label))).slice(0, 3);
     if (others.length < 2) return null;
     const all = shuffle([k, ...others], rand);
     return { kind: "listen", say: k.label, options: all.map((x) => x.label), answer: all.indexOf(k), meaning: k.romaji };
   }
-  const o = kit.options(k.romaji, same.map((x) => x.romaji));
+  const o = kit.options(k.romaji, same.map((x) => x.romaji), 3, kanaNearBy(k, same));
   if (o.options.length < 3) return null;
   return { kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` };
 }

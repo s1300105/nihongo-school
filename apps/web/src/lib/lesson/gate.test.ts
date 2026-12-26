@@ -6,6 +6,7 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
+import { contrasts } from "./near";
 import { bothFit, bothRight, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
 import { PAGES } from "./notebook";
@@ -105,14 +106,14 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
       }
   }, 120000);
 
-  it("never offers two words for the same thing, one against the other (贈り物・プレゼント, 準備・支度)", () => {
+  it("never offers two words for the same thing, one against the other (贈り物・プレゼント, 準備・支度), but those that contrast (毎朝・毎晩)", () => {
     const wordOf = new Map(places().flatMap((p) => p.content.words.map((w) => [w.label, w] as const)));
     for (let i = 0; i < 40; i++) {
       const seed = 1798027200 + i * 900;
       for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
         if (x.kind !== "fill") continue;
         const right = wordOf.get(x.options[x.answer]);
-        if (right) for (const o of x.options) if (o !== right.label && wordOf.has(o)) expect(sameMeaning(right, wordOf.get(o)!), `${seed}: ${x.say} ${o}`).toBe(false);
+        if (right) for (const o of x.options) if (o !== right.label && wordOf.has(o) && !contrasts(right.label, o)) expect(sameMeaning(right, wordOf.get(o)!), `${seed}: ${x.say} ${o}`).toBe(false);
       }
     }
   }, 60000);
@@ -214,6 +215,17 @@ describe("particles that both fit, in a lesson", () => {
     ["が", "を", "何", "食べたいですか。"],
     ["が", "で", "みんな", "踊りはじめました。"],
     ["に", "と", "町の学校に入学すること", "なりました。"],
+    ["から", "に", "三時五分", "始まります。"],
+    ["から", "は", "午後", "晴れますか。"],
+    ["から", "で", "駅", "バスに乗ります。"],
+    ["から", "に", "窓", "光が入ります。"],
+    ["から", "に", "雲の間", "光が見えました。"],
+    ["を", "が", "汚れた布団", "押し入れに入れてある。"],
+    ["が", "を", "棚に人形", "飾ってあります。"],
+    ["で", "に", "港に行く途中", "、魚を釣りました。"],
+    ["と", "に", "去年", "比べて、今年は暑いです。"],
+    ["に", "で", "試合", "負けました。"],
+    ["に", "を", "魚", "触りました。"],
   ])("leaves out %s and %s: %s＿%s", (right, x, before, after) => {
     expect(bothRight(right, x, before, after)).toBe(true);
     expect(bothRight(x, right, before, after)).toBe(true);
@@ -227,6 +239,10 @@ describe("particles that both fit, in a lesson", () => {
     expect(bothRight("を", "が", "水", "飲みます。")).toBe(false);
     expect(bothRight("が", "を", "犬", "います。")).toBe(false);
     expect(bothRight("を", "が", "何", "食べましたか。")).toBe(false);
+    expect(bothRight("から", "に", "午前九時", "午後五時までです。")).toBe(false);
+    expect(bothRight("から", "に", "駅", "歩きます。")).toBe(false);
+    expect(bothRight("で", "に", "電車", "町に行きます。")).toBe(false);
+    expect(bothRight("が", "を", "窓", "開いています。")).toBe(false);
   });
 });
 

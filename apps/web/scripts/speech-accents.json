@@ -4688,6 +4688,7 @@
  "nanami|負けて": "<phoneme alphabet=\"sapi\" ph=\"マケテ+\">負けて</phoneme>",
  "nanami|負け・まけ": "<phoneme alphabet=\"sapi\" ph=\"マケ+\">負け</phoneme>",
  "nanami|財布": "財布",
+ "nanami|財布の中に千円あります。": "財布の中に<phoneme alphabet=\"sapi\" ph=\"セ'ン\">千</phoneme>円あります。",
  "nanami|財布・さいふ": "財布",
  "nanami|財政・ざいせい": "財政",
  "nanami|貨幣・かへい": "<prosody rate=\"-8%\">貨幣。</prosody>",

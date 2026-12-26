@@ -2,7 +2,7 @@ import { Lock, PenLine, Phone, Play } from "lucide-react";
 import Link from "next/link";
 import { btn } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
-import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
+import { aboutLine, listCalls, nextCall, type CallEntry } from "@/lib/server/calls";
 import { PAGES } from "@/lib/lesson/notebook";
 import { REVIEW_MAX } from "@/lib/lesson/review";
 import { reviewDue } from "@/lib/server/review";
@@ -86,10 +86,9 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
 
 /** One phone call — the newest not made yet, else the newest (calls open as places are done); the
  * others are a tap away. */
-function CallScene({ calls }: { calls: CallEntry[] }) {
+function CallScene({ calls, next }: { calls: CallEntry[]; next: CallEntry | null }) {
   const open = calls.filter((c) => c.open);
   const latest = open.filter((c) => !c.done).at(-1) ?? open.at(-1);
-  const next = calls.find((c) => !c.open);
   const who = latest?.from ?? next?.from;
   if (!who) return null;
   const name = CHARACTERS[who].name;
@@ -134,11 +133,12 @@ function CallScene({ calls }: { calls: CallEntry[] }) {
 export default async function PracticeHub() {
   const s = await requireSession();
   const [review, calls] = await Promise.all([reviewDue(s), listCalls(s)]);
+  const next = await nextCall(s, calls);
   return (
     <div className="mx-auto max-w-4xl space-y-7">
       <h1 className="text-3xl font-black sm:text-4xl">Practice</h1>
       <ReviewScene review={review} />
-      <CallScene calls={calls} />
+      <CallScene calls={calls} next={next} />
     </div>
   );
 }

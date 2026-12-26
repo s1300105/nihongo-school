@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Session } from "@/lib/auth";
 import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
+import { byRankAndSeq } from "@/lib/journey";
 import { practiceOf } from "@/lib/lesson/order";
 import { allRows, must } from "./rows";
 
@@ -102,27 +103,27 @@ export function rankContent(s: Session, rank: string): Promise<readonly RankPlac
   });
 }
 
-/** The whole content of every rank that has any. */
+/** The whole content of every rank that has any, in the order the places are walked. */
 export async function allContent(s: Session): Promise<RankPlace[]> {
   const ranks = [...new Set((await syllabusPlaces(s)).filter((p) => p.hasContent).map((p) => p.rank))];
-  return (await Promise.all(ranks.map((r) => rankContent(s, r)))).flat();
+  return (await Promise.all(ranks.map((r) => rankContent(s, r)))).flat().sort(byRankAndSeq);
 }
 
-export type PlaceTalk = { placeId: string; call: BuiltCall; seq: number; town: string };
+export type PlaceTalk = { placeId: string; call: BuiltCall; rank: string; seq: number; town: string };
 
 /** Every phone call (or every meeting on the road), with the town it belongs to. */
 export function placeTalks(s: Session, kind: "call" | "meet"): Promise<readonly PlaceTalk[]> {
   type Town = { name_en: string };
-  type Place = { seq: number; syllabus_towns: Town | Town[] | null };
+  type Place = { rank: string; seq: number; syllabus_towns: Town | Town[] | null };
   type Row = { place_id: string; call: BuiltCall | null; syllabus_places: Place | Place[] };
   return keep(s, `talks ${kind}`, async () => {
     const { data } = await must(
-      s.supabase.from("syllabus_content").select(`place_id, call:content->${kind}, syllabus_places!inner(seq, syllabus_towns(name_en))`).not(`content->${kind}`, "is", null),
+      s.supabase.from("syllabus_content").select(`place_id, call:content->${kind}, syllabus_places!inner(rank, seq, syllabus_towns(name_en))`).not(`content->${kind}`, "is", null),
     );
     return (
       (data as unknown as Row[] | null)?.flatMap((r) => {
         const p = one(r.syllabus_places);
-        return r.call && p ? [{ placeId: r.place_id, call: r.call, seq: p.seq, town: one(p.syllabus_towns)?.name_en ?? "" }] : [];
+        return r.call && p ? [{ placeId: r.place_id, call: r.call, rank: p.rank, seq: p.seq, town: one(p.syllabus_towns)?.name_en ?? "" }] : [];
       }) ?? null
     );
   });

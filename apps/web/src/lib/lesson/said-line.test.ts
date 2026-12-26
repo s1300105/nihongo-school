@@ -219,8 +219,8 @@ describe("the N5 and N4 calls and meetings, with numbers heard as digits", () =>
     let checked = 0;
     for (const { where, line } of [...lines, ...n4Lines]) {
       const wrong = line.wrongSaid ?? line.wrong;
-      for (const a of line.answers) for (const d of digitForms(a)) checked++, expect(saidLine([d], line.answers, wrong), `${where} ${d}`).toBe(true);
-      for (const w of wrong) for (const d of digitForms(w)) checked++, expect(saidLine([d], line.answers, wrong), `${where} ${d}`).toBe(false);
+      for (const a of line.answers) for (const d of digitForms(a)) checked++, expect(saidLine([d], line.answers, wrong, line.needs), `${where} ${d}`).toBe(true);
+      for (const w of wrong) for (const d of digitForms(w)) checked++, expect(saidLine([d], line.answers, wrong, line.needs), `${where} ${d}`).toBe(false);
     }
     expect(checked).toBeGreaterThan(100);
   });
@@ -230,8 +230,62 @@ describe("the N5 calls and meetings", () => {
   it("pass every answer and its reading, and no wrong answer", () => {
     expect(lines.length).toBeGreaterThan(0);
     for (const { where, line } of lines) {
-      for (const a of line.answers) expect(saidLine([a], line.answers, line.wrongSaid ?? line.wrong), `${where} ${a}`).toBe(true);
-      for (const w of line.wrongSaid ?? line.wrong) expect(saidLine([w], line.answers, line.wrongSaid ?? line.wrong), `${where} ${w}`).toBe(false);
+      for (const a of line.answers) expect(saidLine([a], line.answers, line.wrongSaid ?? line.wrong, line.needs), `${where} ${a}`).toBe(true);
+      for (const w of line.wrongSaid ?? line.wrong) expect(saidLine([w], line.answers, line.wrongSaid ?? line.wrong, line.needs), `${where} ${w}`).toBe(false);
     }
+  });
+});
+
+describe("the opposite meaning, or a part left out (docs/依頼/app/2026-12-26_reviewからapp_会話で反対の意味も通る採点.md)", () => {
+  // the line of a place whose answers say `has`, as the database stores it
+  const said = (where: string, has: string, heard: string) => {
+    const found = [...lines, ...n4Lines].find((l) => l.where === where && l.line.answers.some((a) => a.includes(has)));
+    if (!found) throw new Error(`${where} ${has}`);
+    const { line } = found;
+    return saidLine([heard], line.answers, line.wrongSaid ?? line.wrong, line.needs);
+  };
+
+  it("does not pass a word swapped for its opposite, or a not added or left out", () => {
+    for (const [where, has, heard] of [
+      ["n4 7-4", "下", "財布は荷物の上でした"],
+      ["n4 8-5", "見え", "提灯さん、ありがとう。字がよく見えません"],
+      ["n4 3-7", "明る", "暗くなりました。ありがとう"],
+      ["n5 7-6", "閉め", "わかりました。開けます"],
+      ["n5 2-6", "大好き", "はい、甘いお菓子が大嫌いです"],
+      ["n5 2-7", "入口", "出口もあそこですか"],
+      ["n5 4-6", "撮りたい", "はい。海の写真を撮りたくないです"],
+      ["n5 8-8", "上で", "はい、下で会いましょう"],
+      ["n4 5-8", "歩くように", "私たちは毎日歩かないようにします"],
+      ["n4 7-3", "入口", "旅館の出口にいます"],
+    ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
+  });
+
+  it("does not pass what a wrong answer says instead of the answer's word", () => {
+    expect(said("n5 4-6", "持", "お茶は私が飲みます")).toBe(false);
+    expect(said("n5 4-6", "持", "お茶は私が持ちます")).toBe(true);
+  });
+
+  it("asks for one of the ways to end the call, and for what every answer says", () => {
+    expect(said("n4 7-6", "寒くない", "今夜は暑いですから、寒くないです")).toBe(false);
+    expect(said("n4 7-6", "寒くない", "今夜は暑いですから、寒くないです。失礼します")).toBe(true);
+    expect(said("n4 7-6", "寒くない", "今夜は暑いですから寒くないですさようなら")).toBe(true);
+    expect(said("n4 7-8", "見てみ", "ありがとうございます")).toBe(false);
+    expect(said("n4 7-8", "見てみ", "ありがとうございます見てみます")).toBe(true);
+    expect(said("n4 7-8", "見てみ", "ありがとうございますみてみます")).toBe(true);
+  });
+
+  it("passes what is right, said otherwise", () => {
+    expect(said("n5 2-6", "大好き", "はい甘いお菓子が大好きです")).toBe(true);
+    expect(said("n4 5-8", "歩くように", "私達は毎日歩くようにします")).toBe(true);
+  });
+});
+
+describe("words heard in kanji that the lessons write in kana (docs/依頼/app/2026-12-26_contentからapp_失礼しますの採点と1047の取り込み.md)", () => {
+  it("hears 失礼します as しつれいします, and the like", () => {
+    expect(saidLine(["失礼します"], ["しつれいします。"], [])).toBe(true);
+    expect(saidLine(["はい失礼します"], ["はい、しつれいします。", "はいしつれいします"], [])).toBe(true);
+    expect(saidLine(["お願いします"], ["おねがいします。"], [])).toBe(true);
+    expect(saidLine(["それを下さい"], ["それをください。"], [])).toBe(true);
+    expect(saidLine(["有難うございます"], ["ありがとうございます。"], [])).toBe(true);
   });
 });

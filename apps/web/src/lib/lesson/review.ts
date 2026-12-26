@@ -12,7 +12,7 @@
  *     particle
  */
 import type { PlaceData } from "./place";
-import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
+import type { BuiltPlace, BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
 import { soundOf } from "./sound";
@@ -220,7 +220,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
       x = askWord(kit, w, it.strength, turn);
     } else if (kind === "grammar") {
       const g = grammar.get(it.code)!;
-      const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)));
+      const withIt = sentencesOf(g, sentences);
       const s = [...withIt.filter((y) => !used.has(y)), ...withIt].sort((a, b) => Number(used.has(a)) - Number(used.has(b)))[0];
       if (s) {
         used.add(s);
@@ -256,8 +256,8 @@ function notebookPages(input: ReviewInput, met: readonly string[], due: Readonly
     const turn = (input.memory.get(code)?.reps ?? 0) % 2;
     if (w) askAlone.set(code, () => askWord(kit, w, "mid", turn));
     else if (grammar.has(code)) {
-      const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(code)));
-      if (withIt.length) askAlone.set(code, () => askForm(kit, withIt[Math.floor(rand() * withIt.length)], grammar.get(code)!.label));
+      const own = sentencesOf(grammar.get(code)!, sentences);
+      if (own.length) askAlone.set(code, () => askForm(kit, own[Math.floor(rand() * own.length)], grammar.get(code)!.label));
     }
   }
   return makeNotebook({
@@ -297,6 +297,20 @@ export function askGrammar(kit: Kit, s: BuiltSentence, strength: Strength, turn:
   if (strength === "weak") return kit.sentenceMeaning(s);
   if (strength === "mid") return (turn % 2 === 0 ? kit.fillOf(s, "particle") : null) ?? kit.build(s, false);
   return (turn % 2 === 0 ? kit.build(s, true) : kit.spotOf(s)) ?? kit.build(s, true);
+}
+
+/** The sentences that show a grammar point for certain. One particle has several uses, and a sentence is tagged with all it may
+ * be (八時に: a time, but also a place to go or what to get on): so the examples written for the point come first, then the
+ * sentences where it can be nothing else, then (で) those with the noun of an example: バスで is a means, 駅で a place. */
+export function sentencesOf(g: BuiltPlace["grammar"][number], sentences: readonly BuiltSentence[]): BuiltSentence[] {
+  const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)));
+  const examples = [...g.examples, ...(g.detail?.examples ?? [])].map((e) => e.ja);
+  const own = withIt.filter((s) => examples.includes(s.ja));
+  if (own.length) return own;
+  const certain = withIt.filter((s) => s.grammar.some((alts) => alts.length === 1 && alts[0] === g.code));
+  if (certain.length) return certain;
+  const nouns = examples.flatMap((ja) => /^[^はがをにへとも、。]+で/.exec(ja)?.[0] ?? []);
+  return withIt.filter((s) => nouns.some((n) => s.ja.includes(n)));
 }
 
 /** A grammar point asked so that its own form is what the student gives: a particle taught by itself (を, で（場所）) is the

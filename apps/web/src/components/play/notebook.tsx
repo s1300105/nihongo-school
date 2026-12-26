@@ -77,6 +77,12 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
 
   const line = hash(x.say);
   const none = mistakes.size === 0;
+  // marks on pieces that were right: said so after checking, so the student stops looking for a mistake there
+  // (docs/依頼/app/2026-12-26_reviewからapp_復習で正しい文に付けた印の説明.md)
+  const extra = [...marks].filter((k) => !mistakes.has(k)).map((k) => {
+    const [i, j] = k.split(":").map(Number);
+    return { k, text: x.lines[i].parts[j].text, before: x.lines[i].parts.slice(0, j).map((p) => p.text).join(""), after: x.lines[i].parts.slice(j + 1).map((p) => p.text).join("") };
+  });
   const { mood, last } = progress;
   const poses = posesOf(progress);
   // The answer that is likely next: only that one reaction is fetched ahead.
@@ -218,6 +224,17 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
       {checked ? (
         <div className="animate-rise space-y-2 rounded-2xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200">
           {none ? <p className="text-sm font-extrabold text-emerald-700">Kappa got this one right.</p> : null}
+          {extra.length ? (
+            <p className="text-sm font-bold text-stone-700">
+              {extra.map((e, n) => (
+                <span key={e.k}>
+                  {n ? "、" : ""}
+                  <span className="jp rounded-md bg-stone-200/80 px-1 font-black text-stone-800">{ruby(e.text, { before: e.before, after: e.after })}</span>
+                </span>
+              ))}{" "}
+              {extra.length > 1 ? "were" : "was"} right as it was: {none ? "there was nothing to correct." : "no need to mark it."}
+            </p>
+          ) : null}
           {x.lines.map((l, i) => (
             <div key={i}>
               {/* (what the red pen shows on the page, in words) */}

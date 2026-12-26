@@ -5,6 +5,7 @@ import { Check, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { FixView } from "@/components/play/homework";
+import { GrammarButton, GrammarSheet } from "@/components/play/grammar-sheet";
 import { MarkView } from "@/components/play/notebook";
 import { RecallView } from "@/components/play/recall";
 import { ScriptProvider, Shown as ShownText, type ScriptGateData } from "@/components/play/script";
@@ -31,6 +32,7 @@ import {
 import { GlossaryProvider } from "@/components/word-card";
 import { forEveryone, SCOPE_LABEL, shownOf, type Review, type Scope, type Step } from "@/lib/admin-review";
 import type { GlossEntry } from "@/lib/glossary";
+import type { GrammarNote, LessonGrammar } from "@/lib/lesson/grammar";
 import { CHARACTERS } from "@/lib/mascot";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { BuiltCall } from "@/lib/syllabus/content";
@@ -55,6 +57,7 @@ export function ReviewWalk({
   glossary,
   glossaries,
   gates,
+  grammar,
   reviews: initial,
   search,
 }: {
@@ -65,6 +68,7 @@ export function ReviewWalk({
   glossary: GlossEntry[]; // for what comes after the lessons
   glossaries: Record<number, GlossEntry[]>; // by lesson number, as the lesson has it
   gates: Record<number, ScriptGateData | null>; // by lesson number
+  grammar: Record<number, LessonGrammar | undefined>; // by lesson number: the points a button opens, where it has them
   reviews: Review[];
   search: { q: string; hits: number[] } | null; // come from the search: the screens with what was looked for
 }) {
@@ -114,6 +118,9 @@ export function ReviewWalk({
   const nextOpen = ahead >= 0 ? ahead : steps.findIndex((s, i) => i < at && open(s));
   const gate = step?.kind === "exercise" ? (gates[step.lesson] ?? null) : null;
 
+  const points = step?.kind === "exercise" ? grammar[step.lesson] : undefined;
+  const notes = (step && points?.of[step.n - 1]?.map((i) => points.notes[i])) || NONE;
+
   if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
@@ -150,7 +157,7 @@ export function ReviewWalk({
         {/* The screen, as in the lesson */}
         <ScriptProvider gate={gate}>
           <GlossaryProvider entries={(step.kind === "exercise" && glossaries[step.lesson]) || glossary}>
-            <Screen key={`${at}`} step={step} call={step.kind === "meet" ? meet : call} index={at} count={steps.length} />
+            <Screen key={`${at}`} step={step} call={step.kind === "meet" ? meet : call} index={at} count={steps.length} notes={notes} />
           </GlossaryProvider>
         </ScriptProvider>
 
@@ -222,8 +229,11 @@ const ScopeBadge = ({ scope }: { scope: Scope }) => (
   <span className={`rounded-full px-2.5 py-0.5 text-xs font-black ${scope === "shared" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{SCOPE_LABEL[scope]}</span>
 );
 
+const NONE: readonly GrammarNote[] = [];
+
 /** One screen in a frame like the lesson's, with its Check button and feedback bar. */
-function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | null; index: number; count: number }) {
+function Screen({ step, call, index, count, notes }: { step: Step; call: BuiltCall | null; index: number; count: number; notes: readonly GrammarNote[] }) {
+  const [reading, setReading] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [result, setResult] = useState<{ right: boolean; correct: string } | null>(null);
   const x = step.kind === "call" || step.kind === "meet" ? null : step.x;
@@ -245,6 +255,7 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
         <span className="text-xs font-extrabold text-stone-400">{step.kind === "call" ? "電話" : step.kind === "meet" ? "出会い（道で）" : shownOf(step).kind}</span>
       </div>
       <div className="mx-auto w-full max-w-2xl px-4 py-7">{step.kind === "call" || step.kind === "meet" ? call ? <CallTranscript call={call} meet={step.kind === "meet"} /> : null : view}</div>
+      {reading ? <GrammarSheet notes={notes} onClose={() => setReading(false)} /> : null}
       {x ? (
         <div className={`border-t px-5 py-4 ${result ? (result.right ? "border-transparent bg-emerald-50" : "border-transparent bg-rose-50") : "border-dashed border-stone-300"}`}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -265,6 +276,7 @@ function Screen({ step, call, index, count }: { step: Step; call: BuiltCall | nu
                       <ShownText text={x.note} />
                     </p>
                   ) : null}
+                  {notes.length ? <GrammarButton marked={notes.some((n) => n.isNew)} onOpen={() => setReading(true)} /> : null}
                 </>
               ) : graded ? (
                 <p className="text-sm font-bold">答えて Check を押すと、生徒と同じ表示になります。</p>

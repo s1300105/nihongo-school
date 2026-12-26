@@ -4,8 +4,10 @@ import { isAdmin } from "@/lib/roles";
 import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
 import { shortFirst, waitingOf } from "@/lib/lesson/mix";
 import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
+import { grammarOf } from "@/lib/lesson/grammar";
 import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
+import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
 import type { Memory } from "@/lib/memory";
 import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
 import { pickRank, readableSentences } from "@/lib/lesson/review";
@@ -102,7 +104,10 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const firstTime = plays === 0;
   const seed = plays + 1 + (firstTime ? 0 : sample);
   const mine: PlaceData = { seq, content: hereContent };
-  const built = index
+  const set = inSetShape(course.rank, here.townNumber, practice);
+  const built = set
+    ? buildSetLesson({ place: mine, earlier, back, before, seen: state.seen, waiting, lesson, firstTime, seed, sample })
+    : index
     ? buildPracticeLesson({ place: mine, earlier, back, before, seen: state.seen, waiting, index, practice, firstTime, seed, sample })
     : buildPlaceLesson({
         place: mine,
@@ -124,7 +129,10 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const glossary = glossaryOf([...back, ...earlier, mine], course.rank, new Map(state.seen), grammar, later);
   const gate = scriptGate(earlier, mine, lesson, glossary);
   const talks = { call: hereContent.call, meet: hereContent.meet };
-  return { plays, glossary: entriesIn([built.exercises, talks], glossary), words: glossary, gate, ...talks, ...built };
+  // The grammar of each question's sentence, for those who want to read it; elsewhere a tip in the lesson explains it.
+  const fresh = new Set(hereContent.grammar.filter((g) => firstTime && g.lesson === lesson).map((g) => g.code));
+  const points = set ? grammarOf(built.exercises, content.filter((p) => p.seq <= seq).map((p) => p.content), grammar, fresh) : undefined;
+  return { plays, points, glossary: entriesIn([built.exercises, talks, points?.notes], glossary), words: glossary, gate, ...talks, ...built };
 }
 
 /** One lesson of a place, built for this student (what they have met so far), or null if it has no content. */

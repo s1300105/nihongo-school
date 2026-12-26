@@ -17,6 +17,7 @@ import { glossaryOf } from "@/lib/syllabus/gloss";
 import type { Exercise } from "@/lib/lesson/build";
 import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
+import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { buildPlace } from "@/lib/syllabus/content";
 import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -152,7 +153,10 @@ async function main() {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
             if (index && meets) continue; // (practice does not depend on them)
-            const { exercises } = index
+            const set = inSetShape(RANK, p.town, practice);
+            const { exercises } = set
+              ? buildSetLesson({ place: p, earlier, before, seen, waiting, lesson, firstTime, seed })
+              : index
               ? buildPracticeLesson({ place: p, earlier, before, seen, waiting, index, practice, firstTime, seed })
               : buildPlaceLesson({ place: p, earlier, before, seen, lesson: lesson as 1 | 2 | 3, firstTime, seed, back });
             // The first time through, what comes before each new word's card (the review, the words before it and
@@ -163,6 +167,9 @@ async function main() {
             const unexplained = new Set(lesson >= 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
             for (const x of exercises) {
               if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
+              // (in the market town's shape a point is first met in a sentence whose meaning is asked: lib/lesson/set.ts)
+              if (set && x.kind === "choice" && x.label === "What does this mean?")
+                for (const c of p.content.sentences.filter((s) => s.ja === x.prompt).flatMap((s) => s.grammar.flat())) unexplained.delete(c);
               if (x.kind === "tip" || x.kind === "match" || x.kind === "memory") unexplained.clear();
               const known = new Set([...taught].filter((c) => !later.has(c) && !unexplained.has(c)));
               const card = new Set([...taught].filter((c) => !later.has(c)));

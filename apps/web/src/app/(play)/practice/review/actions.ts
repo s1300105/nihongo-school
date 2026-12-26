@@ -8,8 +8,8 @@ import { recordMemory } from "@/lib/server/memory";
 import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
 /**
- * Saves a memory review: the database decides the reward (XP for the first three reviews a day, cucumbers when
- * all of Kappa's homework is fixed); then every item the review tested gets one grade in the student's memory.
+ * Saves a memory review: the database decides the reward (a day studied; cucumbers when all of
+ * Kappa's homework is fixed); then every item the review tested gets one grade in the student's memory.
  * `tested` and `firsts` follow the review's exercises; `homework` are the indices of the homework exercises;
  * `about`, the items a wrong answer to each is a mistake in; `used`, the items due that its pages only use (a wrong answer does not count against them).
  */

@@ -22,6 +22,8 @@ const TABLES: Record<string, { whose: string; order: string[]; columns?: string 
   // (not the questions and their answers: a test begun may still be handed in)
   gate_tests: { whose: "student_id", order: ["id"], columns: "id, rank, created_at, finished_at" },
   gate_runs: { whose: "student_id", order: ["id"] },
+  study_days: { whose: "student_id", order: ["day"] },
+  // (XP, achievements and leagues are gone from the app; what was kept of them is still the person's)
   xp_events: { whose: "student_id", order: ["id"] },
   coin_events: { whose: "student_id", order: ["id"] },
   student_achievements: { whose: "student_id", order: ["key"] },

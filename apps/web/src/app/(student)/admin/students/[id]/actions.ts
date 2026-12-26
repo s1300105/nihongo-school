@@ -13,7 +13,7 @@ const done = (id: string, ok: string, error: { message: string } | null): Action
   return { ok };
 };
 
-/** Starts the student over (their lessons and memory; with "game", also their XP, cucumbers, streak…). */
+/** Starts the student over (their lessons and memory; with "game", also their cucumbers and streak). */
 export async function resetProgress(_: ActionResult, form: FormData): Promise<ActionResult> {
   const s = await requireAdmin();
   const id = String(form.get("id"));

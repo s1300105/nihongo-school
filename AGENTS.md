@@ -136,7 +136,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/home` | 生徒 | 今いる町の 3D の地図（場所とレッスン） |
 | `/practice`・`/practice/calls` | 生徒 | 練習の入口（記憶の復習と電話）、前の電話 |
 | `/vocabulary`・`/vocabulary/{list,grammar,quiz}` | 生徒 | 辞書、保存した単語、文法、単語クイズの入口 |
-| `/leagues`・`/shop`・`/profile`・`/profile/friends`・`/account` | 生徒 | リーグ、ショップ、プロフィール、仲間帳、プランと設定（Paddle） |
+| `/profile`・`/profile/friends`・`/account` | 生徒 | プロフィール、仲間帳、プランと設定（Paddle） |
 | `/place/[id]`・`/practice/review`・`/quiz`・`/call/[id]`・`/meet/[id]`・`/gate/[rank]` | 生徒（全画面） | 場所のレッスン、記憶の復習、単語クイズ、電話、道での出会い、関所（天狗の試験） |
 | `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（ランク・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
@@ -151,7 +151,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 - **表を足したら、必ずアクセス制限（RLS）を有効にし、`supabase/tests/` にテストを足す。**
 - service role の鍵（制限を通らない鍵）は、`worker/` と Next.js のサーバー側（`apps/web/src/lib/server/`）だけで使う。ブラウザに出るコードで使わない。
 - 役割は `student` と `admin` だけ。管理者だけの書き込みは `require_admin()` で確かめる関数（`admin_*`）を通し、`audit_log` に残す。
-- XP・きゅうり・連続日数・リーグなどの報酬は、データベースの関数だけが決めて書く。アプリから直接書かない。
+- きゅうり・連続日数などの報酬は、データベースの関数だけが決めて書く。アプリから直接書かない。
 
 ### 画面と文言
 - 生徒の画面の文言は**英語**、管理者の画面は**日本語**。

@@ -1,4 +1,4 @@
-import { ArrowLeft, Brain, Check, Flame, MapPin, ShieldCheck, Timer, Zap } from "lucide-react";
+import { ArrowLeft, Brain, Check, Flame, MapPin, ShieldCheck, Timer } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RankTile } from "@/components/game/rank";
@@ -10,7 +10,6 @@ import { lessonOrder } from "@/lib/lesson/order";
 import { loadStudent } from "@/lib/server/admin-pages";
 import { AdminRoleForm, LevelForm, ResetForm } from "./forms";
 
-const XP_KIND: Record<string, string> = { lesson: "レッスン", review: "復習", chat: "会話（旧）" };
 const KIND: Record<string, string> = { vocab: "語", grammar: "文法", kana: "かな" };
 const dateTime = (at: string) => new Date(at).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -23,7 +22,6 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
   const { row } = d;
   const name = row.name || "（名前なし）";
   const stats = [
-    { icon: Zap, color: "text-xp", value: row.xp_total, label: `XP（今週 ${row.xp_week}）` },
     { icon: Flame, color: "text-flame", value: row.streak, label: "連続日数" },
     { icon: Check, color: "text-kappa", value: row.lessons_done, label: "終えたレッスン" },
     { icon: Brain, color: "text-sky", value: d.memory.due, label: `復習待ち（記憶 ${d.memory.total}）` },
@@ -48,7 +46,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
         {row.level ? <RankTile rank={row.level} /> : <span className="rounded-xl bg-stone-100 px-3 py-1 text-sm font-bold text-stone-500">ランク未判定</span>}
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((x) => (
           <li key={x.label}>
             <Tile className="flex items-center gap-3 p-4">
@@ -111,7 +109,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
             {(
               [
                 ["weak", "弱い", "text-flame"],
-                ["mid", "中くらい", "text-xp"],
+                ["mid", "中くらい", "text-gold"],
                 ["strong", "強い", "text-kappa-strong"],
               ] as const
             ).map(([k, label, color]) => (
@@ -144,7 +142,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
 
         <Tile>
           <h3 className="flex items-center gap-2 font-black">
-            <Timer className="size-5 text-xp" aria-hidden /> 最近の学習
+            <Timer className="size-5 text-gold" aria-hidden /> 最近の学習
           </h3>
           <ul className="mt-3 divide-y divide-stone-100 text-sm">
             {d.runs.map((r, i) => (
@@ -176,14 +174,6 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
             ))}
           </ul>
           {d.runs.length + d.reviews.length + d.speeds.length ? null : <p className="mt-3 text-sm font-bold text-stone-400">まだ学習していません</p>}
-          {d.xp.length ? (
-            <>
-              <p className="mt-4 text-xs font-extrabold text-stone-400">最近のXP</p>
-              <p className="mt-1 text-sm font-bold text-stone-600">
-                {d.xp.map((x) => `${XP_KIND[x.kind as string] ?? x.kind} +${x.amount}`).join("、")}
-              </p>
-            </>
-          ) : null}
         </Tile>
       </div>
 

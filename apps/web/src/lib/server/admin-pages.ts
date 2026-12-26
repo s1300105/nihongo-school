@@ -29,8 +29,6 @@ export type AdminStudent = {
   is_admin: boolean;
   joined: string;
   last_active: string | null;
-  xp_total: number;
-  xp_week: number;
   streak: number;
   lessons_done: number;
   places_done: number;
@@ -51,15 +49,13 @@ export async function loadStudent(s: Session, id: string) {
   const all = await loadStudents(s);
   const row = all.find((r) => r.id === id);
   if (!row) return null;
-  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }, { data: xp }, { data: ach }] = await Promise.all([
+  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }] = await Promise.all([
     loadPlaceProgress(s, BUILT_RANKS, id),
     s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").in("rank", [...BUILT_RANKS]).order("number"),
     allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).order("rank").order("code").range(from, to)),
-    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total, xp").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
-    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("speed_rounds").select("kind, correct, total, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("xp_events").select("amount, kind, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(10),
-    s.supabase.from("student_achievements").select("key, level").eq("student_id", id),
+    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
+    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
+    s.supabase.from("speed_rounds").select("kind, correct, total, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
   ]);
 
   // Memory: how many items are weak, middling and strong, how many are due, and the weakest ones (with their labels).
@@ -102,8 +98,6 @@ export async function loadStudent(s: Session, id: string) {
     })),
     reviews: reviews ?? [],
     speeds: speeds ?? [],
-    xp: xp ?? [],
-    achievements: ach ?? [],
   };
 }
 

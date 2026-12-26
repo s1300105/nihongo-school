@@ -257,7 +257,20 @@ describe("the opposite meaning, or a part left out (docs/依頼/app/2026-12-26_r
       ["n5 8-8", "上で", "はい、下で会いましょう"],
       ["n4 5-8", "歩くように", "私たちは毎日歩かないようにします"],
       ["n4 7-3", "入口", "旅館の出口にいます"],
+      // (review of #1071: the opposite against an answer's reading)
+      ["n5 5-6", "下手", "いいえ、上手です"],
+      ["n5 3-5", "明日行きます", "いいえ、明日帰ります"],
+      ["n5 8-8", "上で", "はい、したであいましょう"],
+      ["n5 2-4", "二つください", "小さいみかんを二つあげます"],
     ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
+  });
+
+  it("still passes the answers in their own words", () => {
+    expect(said("n5 5-6", "下手", "いいえ、上手じゃないです")).toBe(true);
+    expect(said("n5 5-6", "下手", "いいえへたです")).toBe(true);
+    expect(said("n5 3-5", "明日行きます", "いいえあしたいきます")).toBe(true);
+    expect(said("n5 8-8", "上で", "はいうえであいましょう")).toBe(true);
+    expect(said("n5 2-4", "二つください", "小さいみかんを二つお願いします")).toBe(true);
   });
 
   it("does not pass what a wrong answer says instead of the answer's word", () => {

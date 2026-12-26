@@ -28,13 +28,13 @@ function Count({ to, ms = 700 }: { to: number; ms?: number }) {
 
 function Stat({ label, color, icon, children, delay }: { label: string; color: string; icon: React.ReactNode; children: React.ReactNode; delay: number }) {
   return (
-    <div className="animate-rise min-w-0 max-w-40 flex-1 overflow-hidden rounded-2xl border-2 text-center" style={{ borderColor: color, animationDelay: `${delay}ms` }}>
-      <p className="py-1 text-xs font-extrabold tracking-wider text-white uppercase" style={{ background: color }}>
+    <div className="animate-rise @container min-w-0 max-w-40 flex-1 overflow-hidden rounded-2xl border-2 text-center" style={{ borderColor: color, animationDelay: `${delay}ms` }}>
+      <p className="py-1 text-[min(0.75rem,12.5cqw)] leading-4 font-extrabold tracking-wide text-white uppercase" style={{ background: color }}>
         {label}
       </p>
-      <p className="flex items-center justify-center gap-1.5 py-3 text-[clamp(1.1rem,6vw,1.5rem)] font-black" style={{ color }}>
-        {/* (on a narrow screen with large text, the number alone) */}
-        <span className="hidden shrink-0 min-[22rem]:block">{icon}</span>
+      <p className="flex items-center justify-center gap-1.5 py-3 text-[min(1.5rem,23cqw)] font-black" style={{ color }}>
+        {/* (in a card narrow for its text, a small phone or large letters, the number alone) */}
+        <span className="hidden shrink-0 @min-[6rem]:block">{icon}</span>
         {children}
       </p>
     </div>

@@ -1,6 +1,6 @@
 -- The game: lessons, cucumbers, the days studied, the streak and its freezes.
 begin;
-select plan(19);
+select plan(21);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
@@ -36,6 +36,8 @@ select is((select array_agg(studied order by day) from public.my_week()), '{f,f,
 select is((select count(*)::int from public.xp_events), 0, 'nothing earns XP');
 select is((select count(*)::int from public.student_achievements), 0, 'nor an achievement');
 select is((select count(*)::int from public.league_members), 0, 'nor joins a league');
+select throws_ok($$ select public.buy('streak_freeze') $$, 'P0001', 'the shop is closed', 'the shop sells nothing');
+select is((select coins from public.my_game()), 10, 'and takes no cucumbers');
 select throws_ok($$ insert into public.study_days (student_id, day) values (auth.uid(), current_date - 1) $$,
                  '42501', null, 'students cannot write the days they studied');
 select throws_ok($$ select public.mark_studied(auth.uid()) $$, '42501', null, 'nor mark one');

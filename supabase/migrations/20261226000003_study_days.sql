@@ -89,6 +89,14 @@ begin
   end if;
 end $$;
 
+-- The shop is closed: a page opened before the new app can no longer spend cucumbers on something that does nothing.
+create or replace function public.buy(p_item text) returns integer
+language plpgsql security definer set search_path = public as $$
+begin
+  raise exception 'the shop is closed' using errcode = 'P0001';
+end;
+$$;
+
 -- Finish a place lesson: 5 cucumbers (10 without a slip), a day studied, and one more meeting for each
 -- syllabus item the lesson showed (p_items: codes, repeated as often as they came up; unknown codes are ignored).
 create or replace function public.finish_place_lesson(p_run uuid, p_correct integer, p_total integer, p_items text[]) returns jsonb

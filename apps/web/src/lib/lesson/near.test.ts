@@ -3,7 +3,7 @@ import { buildPlace, type BuiltSentence, type BuiltWord } from "@/lib/syllabus/c
 import { offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { rng } from "./build";
 import { makeKit, PARTICLES } from "./kit";
-import { contrasts, kanaNear, otherForm, particleNear, piecesContrast, toldApart } from "./near";
+import { contrasts, kanaNear, otherForm, particleNear, piecesContrast, sameEnglish, toldApart } from "./near";
 import { buildPlaceLesson, type PlaceData } from "./place";
 import { readsSentence } from "./readable";
 import { buildSetLesson } from "./set";
@@ -36,6 +36,29 @@ describe("what is mixed up with what", () => {
     expect(otherForm("わかりました", "わかります", "I understood.", false)).toBe(false);
     expect(otherForm("行きます", "来ます", "I go.", false)).toBe(false);
   });
+});
+
+describe("two English sentences for one Japanese one (review of #1089)", () => {
+  it.each([
+    ["Yesterday was rainy.", "Yesterday the weather was rainy."],
+    ["The fireworks were beautiful but a little short.", "The fireworks were beautiful. But they were a little short."],
+    ["I'll call my parents over.", "I'll call my parents."],
+    ["Thank you for the bento, Kitsune.", "Kitsune, thank you for the bento meal."],
+    ["Well then, see you tomorrow.", "See you tomorrow, then."],
+    ["The village is near, isn't it?", "The village is near."],
+    ["You're good at driving, aren't you?", "You're good at driving."],
+    ["I found the old man's house!", "We found the old man's house."],
+    ["I'll be back by 5:00.", "I'll be home by 5:00."],
+    ["I want to be a person like that.", "I want to become a person like that."],
+  ])("%s / %s", (a, b) => expect(sameEnglish(a, b)).toBe(true));
+  it.each([
+    ["I go to the station.", "I don't go to the station."],
+    ["Is it hot?", "It's hot."],
+    ["It was hot.", "It's hot."],
+    ["The toilet is there.", "The toilet is over there."],
+    ["Which one is the water?", "Which one is my water?"],
+    ["I go to the town.", "I go to the village."],
+  ])("not %s / %s", (a, b) => expect(sameEnglish(a, b)).toBe(false));
 });
 
 describe("the wrong answers of a lesson", () => {
@@ -84,6 +107,15 @@ describe("the wrong answers of a lesson", () => {
     for (let seed = 1; seed <= 20; seed++) {
       const x = kitOf([thanks, ...others], seed).build(thanks, false);
       if (x.kind === "build") for (const t of ["どうも", "ありがとうございます"]) expect(x.tiles).not.toContain(t);
+    }
+  });
+
+  it("never put 用意 beside 準備 in the sentence it stands in (review of #1089)", () => {
+    const t = tiled("電灯を準備しておきましょう。", "Let's get the lamp ready.", ["電灯", "を", "準備しておきましょう"]);
+    const rest = ["用意しておきましょう", "水", "魚", "パン"].map((x) => tiled(`${x}。`, x, [x]));
+    for (let seed = 1; seed <= 10; seed++) {
+      const x = kitOf([t, ...rest], seed).build(t, false);
+      expect(x.kind === "build" && x.tiles.includes("用意しておきましょう")).toBe(false);
     }
   });
 

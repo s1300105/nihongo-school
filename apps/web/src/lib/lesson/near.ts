@@ -332,6 +332,31 @@ export function otherForm(tile: string, x: string, en: string | null, asks: bool
 export const saysOtherwise = (a: string, b: string) =>
   [/\?/, /\b(?:not|no|never|\w+n't)\b/i, PAST_EN].some((x) => x.test(a) !== x.test(b));
 
+/** Words that two translations of one Japanese sentence can have or lack, or say one for the other: its subject (見つけた is
+ * "I found" and "we found"), "well", "the weather", "over" in "call over"; come back and come home. */
+const LEFT_OUT = new Set("the a an i we he she it they then well so do does please meal weather".split(" "));
+const ALIKE_EN: Record<string, string> = { is: "be", are: "be", am: "be", become: "be", were: "was", home: "back" };
+const englishWords = (en: string) => {
+  // (ね is "isn't it?" or nothing)
+  const text = en.toLowerCase().replace(/[’]/g, "'").replace(/, (?:is|are|was|were|do|does|did|has|have|can|will)n't (?:it|they|he|she|you|we)\?/g, ".");
+  const words = text
+    .replace(/\bover\b(?! there)/g, "") // (but over there is not there: あそこ, そこ)
+    .replace(/can't|cannot/g, "can not")
+    .replace(/won't/g, "will not")
+    .replace(/n't\b/g, " not")
+    .replace(/'ll\b/g, " will")
+    .replace(/\b(it|that|there|what|where|who|he|she|here|let)'s\b/g, "$1 is")
+    .replace(/'(?:re|m)\b/g, " is")
+    .match(/[a-z']+|\d[\d:,]*/g) ?? [];
+  const out = new Set(words.filter((w) => !LEFT_OUT.has(w)).map((w) => ALIKE_EN[w] ?? (w.length > 3 ? w.replace(/s$/, "") : w)).filter(Boolean));
+  if (/\?\s*$/.test(text)) out.add("?");
+  return [...out].sort().join(" ");
+};
+const wordsOfEn = once(englishWords);
+/** Whether two English sentences say so nearly the same that one Japanese sentence could mean either: never offered one
+ * against the other as its meaning (review of #1089). */
+export const sameEnglish = (a: string, b: string) => wordsOfEn(a) === wordsOfEn(b);
+
 const KANJI = /[一-鿿]/g;
 /** Whether two words are written with a kanji in common (切符・切手, 時間・時計). */
 export const sharesKanji = (a: string, b: string) => (a.match(KANJI) ?? []).some((c) => b.includes(c));

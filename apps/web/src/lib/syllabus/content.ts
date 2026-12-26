@@ -110,7 +110,7 @@ export const MEETERS = ["chochin", "tengu", "tanuki", "kitsune"] as const satisf
  * readings, for hearing them in kana; two wrong ones to tap instead of talking). */
 export type BuiltCallLine =
   | { who: Caller; ja: string; en: string }
-  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[] };
+  | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[]; /** parts every answer says, with their readings: what leaves one out is not the line (older content: none) */ needs?: [string, string][] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
 export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
@@ -681,11 +681,11 @@ export async function buildPlace(
     if (mark !== undefined && mark !== "turn" && mark !== "wrong") errors.push(`${where} 会話の 4 つ目は "turn" か "wrong"：${JSON.stringify(mark)}`);
     built.dialogue.push({ who, ja, en, words: t.words, grammar: t.grammar, ...(mark === "turn" ? { turn: true } : mark === "wrong" ? { wrong: true } : {}) });
   }
-  if (file.call) built.call = await buildCall(file.call, where, checked, errors);
+  if (file.call) built.call = await buildCall(file.call, where, checked, errors, "call", (text) => tag(text, place.seq));
   if (file.meet) {
     if (file.call) errors.push(`${where} 電話のある場所に出会いは置かない（続けて会話が二つになる）`);
     const { who, ...rest } = file.meet;
-    built.meet = await buildCall({ from: who, ...rest }, where, checked, errors, "meet");
+    built.meet = await buildCall({ from: who, ...rest }, where, checked, errors, "meet", (text) => tag(text, place.seq));
   }
   const questions = file.questions ?? [];
   for (const q of questions) {
@@ -803,6 +803,7 @@ async function buildCall(
   checked: (text: string, what: string, allow?: Set<string>) => Promise<Tagged>,
   errors: string[],
   kind: "call" | "meet" = "call",
+  read: (text: string) => Promise<Tagged> = (text) => checked(text, ""),
 ): Promise<BuiltCall | undefined> {
   const from = call.from as Caller;
   // The messages say 電話 for a call and 出会い for a meeting; the rules are the same.
@@ -841,7 +842,14 @@ async function buildCall(
         const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
         if (t.readings?.length) wrongReadings.push(t.readings.join(""));
       }
-      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])] });
+      // a part of the line that every answer says (見てみます of ありがとう。見てみます。): saying the rest is not enough
+      const parts = (s: string) => s.split(/[。、！？!?]/).map((p) => p.trim()).filter(Boolean);
+      const needs: [string, string][] = [];
+      for (const part of parts(ja).filter((p) => p.length >= 3 && answers.every((a) => parts(a).includes(p)))) {
+        const t = await read(part);
+        needs.push([part, t.readings?.length ? t.readings.join("") : part]);
+      }
+      lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])], ...(needs.length ? { needs } : {}) });
     } else {
       const [who, ja, en] = row as string[];
       if (row.length !== 3 || [who, ja, en].some((x) => typeof x !== "string" || !x.trim())) {

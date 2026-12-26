@@ -10,7 +10,7 @@
  * counts most, one that only uses it counts a little. An item that keeps coming back meets another page each time
  * (`times`), and where few pages are about it, two times in three one of the sentences that use it. Every page tests the
  * items its mistakes are about and the items due today it uses (not a word only in a mistake Kappa did not make this
- * time: it is nowhere on the page). Items no written page covers come in a translation Kappa got right, made from one
+ * time: it is nowhere on the page), and what else is due and there was no room for (`also`). Items no written page covers come in a translation Kappa got right, made from one
  * of the place's sentences.
  * Pure and seeded.
  */
@@ -38,11 +38,12 @@ export type NotebookInput = {
   weight: ReadonlyMap<string, number>; // the items to review today and how weak each is (higher: weaker)
   strong: ReadonlySet<string>; // items held well: their homework is marked right or wrong first
   kanaLabels: ReadonlyMap<string, string>; // kana items to review today: code → the letter
+  also?: ReadonlySet<string>; // items due that this review has no room for: a page that uses them tests them too
   times?: ReadonlyMap<string, number>; // how often each item was reviewed so far
   graded?: (code: string) => boolean; // whether an item is graded here (at N4, its N5 words are not)
   rand: () => number;
 };
-export type Page = { x: Exercise; tested: string[]; covers: string[] };
+export type Page = { x: Exercise; tested: string[]; covers: string[]; used: string[] }; // (used: of `tested`, what is only `also` there)
 
 type Kind = "fix" | "translate" | "essay";
 type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; text: string; make: (whole?: boolean) => Exercise; hidden: (x: Exercise) => Set<string> };
@@ -51,6 +52,9 @@ type Candidate = { kind: Kind; key: string; mistakes: string[]; uses: string[]; 
 const ENOUGH_PAGES = 3;
 /** How many of today's items may wait for a sentence, at most. */
 const WAITING = 4;
+/** What each item due besides today's adds to a page's score, and for how many of them at most. */
+const ALSO = 0.1;
+const ALSO_MOST = 4;
 /** Of the sentences that use an item, how many take turns (the shortest). */
 const SENTENCES = 6;
 
@@ -169,6 +173,7 @@ export function makeNotebook(input: NotebookInput): Page[] {
   };
   const sentences = places.flatMap((p) => p.content.sentences).filter((s) => readable(met, s.words, s.grammar) && !seen.has(s.ja) && sentenceParts(s.ja, s.tiles));
   const sentenceCover = (s: BuiltSentence) => coverOf({ mistakes: [], uses: usesOf(s), text: s.ja });
+  const alsoIn = (uses: readonly string[]) => [...new Set(uses)].filter((x) => input.also?.has(x) && !weight.has(x));
   // The turn of each of today's items: the page, or the sentence, it meets this time.
   const turns = new Map<string, { page?: Candidate; sentence?: BuiltSentence }>();
   for (const x of weight.keys()) {
@@ -187,12 +192,18 @@ export function makeNotebook(input: NotebookInput): Page[] {
     [...weight.keys()].filter((x) => turns.get(x)?.sentence).sort((a, b) => weight.get(b)! - weight.get(a)!).slice(0, WAITING),
   );
   const covered = new Set<string>();
+  const passed = new Set<string>(); // (of `also`)
   const luck = new Map(candidates.map((c) => [c, 0.5 + rand()]));
   const score = (c: Candidate) => {
     let s = 0;
     for (const x of coverOf(c))
       if (!covered.has(x) && !waiting.has(x)) s += (weight.get(x) ?? 0) * (turns.get(x)?.page === c ? 6 : 1);
     return s;
+  };
+  /** Between pages as good for today's items, the one that uses more of what else is due. */
+  const extra = (c: Candidate) => {
+    const n = alsoIn(c.uses).filter((x) => !passed.has(x)).length;
+    return Math.min(ALSO_MOST, n) * ALSO;
   };
   const chosen: Candidate[] = [];
   const keys = new Set<string>();
@@ -201,11 +212,12 @@ export function makeNotebook(input: NotebookInput): Page[] {
     chosen.push(c);
     keys.add(c.key);
     for (const x of coverOf(c)) covered.add(x);
+    for (const x of alsoIn(c.uses)) passed.add(x);
   };
   const best = (ok: (c: Candidate) => boolean) =>
     candidates
       .filter((c) => !chosen.includes(c) && !keys.has(c.key) && ok(c))
-      .map((c) => ({ c, s: (score(c) + 1) * luck.get(c)! }))
+      .map((c) => ({ c, s: (score(c) + extra(c) + 1) * luck.get(c)! }))
       .sort((a, b) => b.s - a.s)[0]?.c;
   const kinds: Kind[] = ["fix", "translate", "essay"];
   // Every kind of page at least a little (taking turns, so each takes the weakest items still open)…
@@ -229,7 +241,8 @@ export function makeNotebook(input: NotebookInput): Page[] {
           const x = c.make(whole);
           const hidden = c.hidden(x);
           const covers = [...coverOf(c)].filter((code) => !hidden.has(code));
-          return { x, tested: [...new Set([...c.mistakes, ...covers])].filter((code) => !hidden.has(code)), covers };
+          const used = alsoIn(c.uses).filter((code) => !c.mistakes.includes(code) && !hidden.has(code));
+          return { x, tested: [...new Set([...c.mistakes, ...covers, ...used])].filter((code) => !hidden.has(code)), covers, used };
         };
         // (one that would test nothing without its mistakes comes with them)
         const p = page(false);
@@ -246,7 +259,12 @@ export function makeNotebook(input: NotebookInput): Page[] {
     const open = [...weight.keys()].filter((x) => waits(x) || !covered.has(x)).sort((a, b) => Number(covered.has(a)) - Number(covered.has(b)) || weight.get(b)! - weight.get(a)!);
     const s = open
       .map((x) => {
-        const mine = sentences.filter((s) => !seen.has(s.ja) && sentenceCover(s).has(x)).sort((a, b) => a.ja.length - b.ja.length).slice(0, SENTENCES);
+        const all = sentences.filter((s) => !seen.has(s.ja) && sentenceCover(s).has(x)).sort((a, b) => a.ja.length - b.ja.length);
+        // (while more is due than fits, one of those that use the most of it)
+        const more = (s: BuiltSentence) => alsoIn(usesOf(s)).filter((c) => !passed.has(c)).length;
+        const most = Math.max(0, ...all.map(more));
+        if (most) return all.find((s) => more(s) === most);
+        const mine = all.slice(0, SENTENCES);
         const turn = turns.get(x)?.sentence;
         return turn && mine.includes(turn) ? turn : mine[(input.times?.get(x) ?? 0) % mine.length];
       })
@@ -257,9 +275,11 @@ export function makeNotebook(input: NotebookInput): Page[] {
     if (!x) continue;
     const cover = [...sentenceCover(s)];
     for (const c of cover) covered.add(c);
+    const used = alsoIn(usesOf(s));
+    for (const c of used) passed.add(c);
     // (with the other translations, before the essays)
     const essays = pages.findIndex((p) => p.x.kind === "mark" && p.x.page === "essay");
-    pages.splice(essays < 0 ? pages.length : essays, 0, { x, tested: cover, covers: cover });
+    pages.splice(essays < 0 ? pages.length : essays, 0, { x, tested: [...cover, ...used], covers: cover, used });
   }
   return pages;
 }

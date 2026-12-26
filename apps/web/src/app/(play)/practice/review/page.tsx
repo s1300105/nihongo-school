@@ -27,7 +27,7 @@ export default async function MemoryReviewPage({ searchParams }: { searchParams:
   return (
     <Player
       exercises={review.exercises}
-      finish={finishMemoryReview.bind(null, review.rank, review.tested, homework)}
+      finish={finishMemoryReview.bind(null, review.rank, review.tested, homework, review.used)}
       exitHref="/practice"
       title="Review complete!"
       glossary={review.glossary}

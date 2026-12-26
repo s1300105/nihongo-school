@@ -47,7 +47,7 @@ export function reviewables(places: readonly PlaceData[]) {
 /**
  * The items to review now: those due (an item met but not yet in memory counts as due), most overdue first, at
  * most REVIEW_MAX; when fewer than REVIEW_MIN are due, the nearest and weakest of the rest are added ("practise
- * anyway"). `dueCount` is how many are due in all.
+ * anyway"). `dueCount` is how many are due in all, `rest` those of them there is no room for.
  */
 export function pickReview(
   met: Iterable<string>,
@@ -72,7 +72,7 @@ export function pickReview(
     const rest = all.filter((x) => x.dueAt > t).sort((a, b) => score(a) - score(b) || a.code.localeCompare(b.code));
     for (const x of rest.slice(0, REVIEW_MIN - picked.length)) picked.push({ code: x.code, due: false, m: x.m });
   }
-  return { items: picked.map((x) => ({ code: x.code, due: x.due, strength: strengthOf(x.m ?? null) })), dueCount: due.length };
+  return { items: picked.map((x) => ({ code: x.code, due: x.due, strength: strengthOf(x.m ?? null) })), dueCount: due.length, rest: due.slice(REVIEW_MAX).map((x) => x.code) };
 }
 
 type RankCodes = { rank: string; codes: readonly string[] };
@@ -118,6 +118,7 @@ export type BuiltReview = {
   notes: (string | null)[]; // what to show when an exercise is answered wrong
   items: ReviewItem[];
   dueCount: number;
+  used: string[]; // items due too, tested where the notebook's pages happen to use them (lib/memory.ts gradesFrom)
   sentences: BuiltSentence[]; // the sentences the student can read (for the homework)
   kit: Kit;
   rand: () => number;
@@ -142,7 +143,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
   const rand = rng(input.seed * 53 + 11);
   const { words, grammar, kana } = reviewables(input.places);
   const metHere = [...input.met].filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
-  const { items: picked, dueCount } = pickReview(metHere, input.memory, input.now, input.first);
+  const { items: picked, dueCount, rest } = pickReview(metHere, input.memory, input.now, input.first);
   const known = [...words.values()].filter((w) => input.met.has(w.code));
   const reads = input.known?.size ? new Set([...input.met, ...input.known]) : input.met;
   const sentences = readableSentences(input.places, reads);
@@ -159,7 +160,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
   });
   const knownKana = [...kana.values()].filter((k) => input.met.has(k.code));
   if (!input.gated) {
-    const notebook = notebookReview({ ...input, met: reads }, picked, kana, rand);
+    const notebook = notebookReview({ ...input, met: reads }, picked, new Set(rest.filter((c) => !kana.has(c))), kana, rand);
     // only this rank's items are graded (a page's N5 words are not N4's to remember)
     const tested = notebook.tested.map((t) => t.filter((c) => words.has(c) || grammar.has(c) || kana.has(c)));
     // A kana no page has (ヌ, ヲ… are in none) is asked by itself at the end, or it would stay due for good.
@@ -214,11 +215,11 @@ export function buildReview(input: ReviewInput): BuiltReview {
     tested.push([it.code]);
     notes.push(note);
   });
-  return { exercises, tested, notes, items, dueCount, sentences, kit, rand };
+  return { exercises, tested, notes, items, dueCount, used: [], sentences, kit, rand };
 }
 
 /** The review as Kappa's notebook: the items it covers, its pages and what each page tests. */
-function notebookReview(input: ReviewInput, picked: { code: string; due: boolean; strength: Strength }[], kana: Map<string, Kana>, rand: () => number) {
+function notebookReview(input: ReviewInput, picked: { code: string; due: boolean; strength: Strength }[], also: ReadonlySet<string>, kana: Map<string, Kana>, rand: () => number) {
   // (what was missed at the gate weighs most: its pages come first)
   const weight = new Map(
     picked.map((it) => [it.code, ({ weak: 3, mid: 2, strong: 1 } as const)[it.strength] + Math.min(3, input.memory.get(it.code)?.lapses ?? 0) + (input.first?.has(it.code) ? 10 : 0)]),
@@ -228,12 +229,15 @@ function notebookReview(input: ReviewInput, picked: { code: string; due: boolean
   const times = new Map(picked.map((it) => [it.code, input.memory.get(it.code)?.reps ?? 0]));
   const { words, grammar } = reviewables(input.places);
   const graded = (code: string) => words.has(code) || grammar.has(code) || kana.has(code);
-  const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, times, graded, rand });
+  const pages = makeNotebook({ places: input.places, met: input.met, weight, strong, kanaLabels, times, graded, also, rand });
   const covered = new Set(pages.flatMap((p) => p.covers));
+  // (an item another page asks about counts there as any other)
+  const asked = new Set(pages.flatMap((p) => p.tested.filter((c) => !p.used.includes(c))));
+  const used = [...new Set(pages.flatMap((p) => p.used))].filter((c) => !asked.has(c));
   const items: ReviewItem[] = picked
     .filter((it) => covered.has(it.code))
     .map((it) => ({ ...it, kind: words.has(it.code) ? "word" : grammar.has(it.code) ? "grammar" : "kana" }));
-  return { exercises: pages.map((p) => p.x), tested: pages.map((p) => p.tested), notes: pages.map((): string | null => null), items };
+  return { exercises: pages.map((p) => p.x), tested: pages.map((p) => p.tested), notes: pages.map((): string | null => null), items, used };
 }
 
 /** A word asked the way its strength calls for (words to know only are never written). */

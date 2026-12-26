@@ -109,3 +109,21 @@ describe("an item that keeps coming back", () => {
     expect(run(3).flatMap((p) => p.tested).filter((c) => c === "TUE")).toHaveLength(2);
   });
 });
+
+// app-129: over 90 days of lessons and one review a day, more was due every week than ten items took off.
+describe("what else is due", () => {
+  const met = ["TUE", "THU", "SUN", "GO"];
+  const sentence = (ja: string, words: string[]) => ({ ja, en: ja, tiles: ["火曜日", ja.slice(3, -1)], accepted: [], words, grammar: [] });
+  const sentences = [sentence("火曜日です。", ["TUE"]), sentence("火曜日に行きますね。", ["TUE", "GO"])] as unknown as BuiltPlace["sentences"];
+  it("is tested by the pages that use it, which are not about it", () => {
+    const [p] = made({ translate: [page("日曜日")] }, met, { also: new Set(["GO", "SUN"]) });
+    expect(p).toMatchObject({ tested: ["TUE", "GO"], covers: ["TUE"], used: ["GO"] });
+    const [about] = made({ translate: [{ ...page("日曜日"), codes: ["TUE", "GO"] }] }, met, { also: new Set(["GO"]) });
+    expect(about).toMatchObject({ tested: ["TUE", "GO"], used: [] });
+    expect(made({ translate: [page("日曜日")] }, met)[0].used).toEqual([]);
+  });
+  it("decides which sentence an item without a page meets", () => {
+    const say = (also: string[]) => (made({ sentences }, met, { also: new Set(also) })[0].x as { say: string }).say;
+    expect([say([]), say(["GO"])]).toEqual(["火曜日です。", "火曜日に行きますね。"]);
+  });
+});

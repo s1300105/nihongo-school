@@ -7,6 +7,7 @@ import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/conte
 import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { readingsOf, shuffle, type Exercise } from "./build";
+import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
@@ -222,6 +223,18 @@ export type KitContext = {
 
 export type Kit = ReturnType<typeof makeKit>;
 
+/** Spare tiles beside a sentence's own. */
+const SPARE = 3;
+/** Ends of a sentence that its English does not show: never a spare tile. */
+const ENDS = new Set(["ね", "よ", "よね", "な", "わ"]);
+
+const sameWords = (a: readonly string[], b: readonly string[]) => b.every((c) => a.includes(c)) && a.every((c) => b.includes(c));
+/** Whether two sentences may say the same, so that the meaning of one is no wrong answer for the other: they are of the
+ * same words and neither asks, denies or tells of the past alone, or one is given as another way to say the other. */
+const saysTheSame = (a: BuiltSentence, b: BuiltSentence) =>
+  (sameWords(a.words, b.words) && !saysOtherwise(a.en, b.en)) ||
+  (a.accepted.length > 0 && a.accepted.some((x) => plain(x) === plain(b.ja))) || (b.accepted.length > 0 && b.accepted.some((x) => plain(x) === plain(a.ja)));
+
 /** Whether `answer` is so much longer than `other` that it is seen without reading. */
 const standsOut = (answer: string, other: string) => answer.length - other.length >= 4 && other.length < answer.length * 0.7;
 
@@ -233,8 +246,17 @@ export function makeKit(ctx: KitContext) {
   // While new words come one by one, only the words met so far (set with `only`).
   let have: Set<string> | null = null;
   const knownNow = () => (have ? ctx.known.filter((k) => have!.has(k.code)) : ctx.known);
-  const options = (answer: string, pool: string[], n = 3) => {
-    const mixed = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand);
+  /** The items in a random order, the nearest to the answer first (with a little chance in it, so that the same few do
+   * not come every time). */
+  const nearest = <T,>(items: readonly T[], near: (x: T) => number): T[] =>
+    shuffle(items, rand)
+      .map((x) => ({ x, at: near(x) + 0.4 * rand() }))
+      .sort((a, b) => b.at - a.at)
+      .map(({ x }) => x);
+  /** The answer among wrong ones of the pool; with `near`, those easily mixed up with it first. */
+  const options = (answer: string, pool: string[], n = 3, near?: (x: string) => number) => {
+    const apart = [...new Set(pool.filter((p) => plain(p) !== plain(answer)))];
+    const mixed = near ? nearest(apart, near) : shuffle(apart, rand);
     const others = mixed.slice(0, n);
     // (the only long one among short ones gives itself away: one of them makes room for another long one)
     if (others.length === n && others.every((o) => standsOut(answer, o))) {
@@ -270,6 +292,11 @@ export function makeKit(ctx: KitContext) {
     readable = f;
     have = f ? words : null;
   };
+  /** The pieces and the particles of the sentences readable so far: only what has been learned is offered as wrong. */
+  let allTiles: Set<string> | null = null;
+  const tilesNow = () =>
+    readable ? new Set(ctx.sentences.filter(readable).flatMap((x) => x.tiles)) : (allTiles ??= new Set(ctx.sentences.flatMap((x) => x.tiles)));
+  const particlesNow = () => (readable ? new Set([...tilesNow()].filter((t) => ctx.particles.has(t))) : ctx.particles);
   // The sentence to ask next, when the caller has chosen it (a practice lesson, lib/lesson/practice.ts).
   let chosen: string | null = null;
   const focus = (ja: string | null) => {
@@ -305,6 +332,9 @@ export function makeKit(ctx: KitContext) {
   };
   /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
   const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = knownNow(), sameKindOnly = false) => {
+    // (words that contrast are wrong for each other though their English shares a word: this week, next week. Where
+    // the sentence is only made up to be heard, those stay out: it would need a recording.)
+    const clash = (k: BuiltWord) => (!sameKindOnly && contrasts(w.label, k.label) ? !toldApart(w.label, k.label, c.s.en) : sameMeaning(k, w));
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
     const kind = formKind(w, c.mark);
@@ -321,22 +351,58 @@ export function makeKit(ctx: KitContext) {
     const near = sameKindOnly ? pool.filter((k) => !!w.category && k.category === w.category && sameSort(w.label, k.label)) : pool;
     const forms = near
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
-      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !sameMeaning(k, w) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
+      .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !clash(k) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
     // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
     // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です. A category can hold different sorts:
     // 丸い石 and 丸い森)
     if (sameKindOnly) return shuffle(forms, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
-    const sameKind = forms.filter((x) => w.category && x.k.category === w.category);
-    return [...shuffle(sameKind, rand), ...shuffle(forms.filter((x) => !sameKind.includes(x)), rand)]
+    return nearest(forms, (x) => wordNear(w, x.k))
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);
   };
 
+  /** How near another sentence is to this one: words in common, words mixed up with its own (この傘・その傘), the same
+   * words said another way (行きます・行きません), about the same length. */
+  const sentenceNear = (s: Pick<BuiltSentence, "ja" | "words" | "grammar">) => {
+    const own = new Set(s.words);
+    const mine = [...own].flatMap((c) => ctx.wordByCode.get(c) ?? []);
+    const seen = new Map<string, number>();
+    return (x: Pick<BuiltSentence, "ja" | "words" | "grammar">) => {
+      const theirs = new Set(x.words);
+      let common = 0;
+      let mixed = 0;
+      for (const c of theirs) {
+        if (own.has(c)) common++;
+        else {
+          let m = seen.get(c);
+          if (m === undefined) {
+            const k = ctx.wordByCode.get(c);
+            seen.set(c, (m = k ? Math.max(0, ...mine.map((w) => wordNear(w, k))) : 0));
+          }
+          mixed += m >= 3 ? 0.9 : m === 2 ? 0.5 : 0;
+        }
+      }
+      return (2 * (common + mixed)) / (own.size + theirs.size || 1) - Math.min(0.5, Math.abs(x.ja.length - s.ja.length) / 20);
+    };
+  };
+  /** What a sentence means among what sentences near it mean, never one that says the same. */
+  const meanings = (s: BuiltSentence, pool: readonly BuiltSentence[], more: readonly string[] = []) => {
+    const near = sentenceNear(s);
+    const at = new Map<string, number>();
+    for (const x of pool) {
+      if (x.ja === s.ja || saysTheSame(s, x)) continue;
+      at.set(x.en, Math.max(at.get(x.en) ?? -1, near(x)));
+    }
+    return options(s.en, at.size >= 3 ? [...at.keys()] : [...at.keys(), ...more], 3, (en) => at.get(en) ?? -1);
+  };
+
   /** What the word means, asked without a sentence. */
   const meaningAlone = (w: BuiltWord): Exercise => {
-    const o = options(w.meaning, knownNow().map((k) => k.meaning));
+    const others = knownNow().filter((k) => k.code !== w.code && (contrasts(w.label, k.label) || !sameMeaning(k, w)));
+    const near = new Map(others.map((k) => [k.meaning, wordNear(w, k)] as const));
+    const o = options(w.meaning, others.map((k) => k.meaning), 3, (m) => near.get(m) ?? 0);
     return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
   };
   /** What the sentence means (the word highlighted in it). */
@@ -346,8 +412,7 @@ export function makeKit(ctx: KitContext) {
       return meaningAlone(w);
     }
     // (wrong meanings: other readable sentences', and when there are few, known words' example sentences')
-    const pool = ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.en);
-    const o = options(c.s.en, pool.length >= 3 ? pool : [...pool, ...knownNow().filter((k) => k.en && k.code !== w.code).map((k) => k.en)]);
+    const o = meanings(c.s, ctx.sentences.filter((x) => !readable || readable(x)), knownNow().filter((k) => k.en && k.code !== w.code).map((k) => k.en));
     return { kind: "choice", label: "What does this mean?", prompt: c.s.ja, promptJa: true, mark: c.mark, say: c.s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** The word missing from its sentence, the English telling which (and a picture when there is one). */
@@ -415,7 +480,8 @@ export function makeKit(ctx: KitContext) {
     let others = c ? otherSentences(w, c, true) : [];
     if (c && others.length < 2 && !gated) {
       const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && unlike(c.s.ja)(x.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
-      others = [...others, ...shuffle([...new Set(same.map((x) => x.ja))], rand)].slice(0, 3);
+      const near = sentenceNear(c.s);
+      others = [...new Set([...others, ...nearest(same, near).map((x) => x.ja)])].slice(0, 3);
     }
     if (!c || others.length < 2) return meaningOf(w);
     const all = shuffle([c.s.ja, ...others], rand);
@@ -425,7 +491,7 @@ export function makeKit(ctx: KitContext) {
   const pictureOf = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
     const seenPics = new Set([w.picture]);
-    const others = shuffle(knownNow().filter((k) => k.picture && !alike(k, w)), rand).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
+    const others = nearest(knownNow().filter((k) => k.picture && !alike(k, w)), (k) => wordNear(w, k)).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
     return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
@@ -433,7 +499,9 @@ export function makeKit(ctx: KitContext) {
   /** "What is this?" with a picture and four Japanese words. */
   const wordOfPicture = (w: BuiltWord): Exercise | null => {
     if (!w.picture) return null;
-    const o = options(w.label, knownNow().filter((k) => !alike(k, w)).map((k) => k.label));
+    const wrong = knownNow().filter((k) => !alike(k, w));
+    const near = new Map(wrong.map((k) => [k.label, wordNear(w, k)] as const));
+    const o = options(w.label, wrong.map((k) => k.label), 3, (l) => near.get(l) ?? 0);
     if (o.options.length < 3) return null;
     return { kind: "choice", label: "What is this?", prompt: "", promptJa: true, picture: w.picture, sayAfter: w.label, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.meaning}`, ...readingsOf([...knownNow().filter((k) => o.options.includes(k.label)), w]) };
   };
@@ -463,7 +531,10 @@ export function makeKit(ctx: KitContext) {
       ].join(" ");
       return { kind: "choice", label: "Which reading is right here?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: all, optionsJa: true, answer: all.indexOf(w.reading), correct: `${w.label} — ${w.reading}`, asksReading: true, note };
     }
-    const o = options(w.reading, knownNow().filter((k) => KANJI.test(k.label) && k.reading !== k.label).map((k) => k.reading));
+    // (not another reading of the same letters: 一日 is いちにち and ついたち)
+    const others = knownNow().filter((k) => KANJI.test(k.label) && k.reading !== k.label && k.label !== w.label);
+    const near = new Map(others.map((k) => [k.reading, readingNear(w.reading, k.reading) + (sharesKanji(w.label, k.label) ? 1 : 0)] as const));
+    const o = options(w.reading, others.map((k) => k.reading), 3, (r) => near.get(r) ?? 0);
     if (o.options.length < 3) return null;
     return { kind: "choice", label: "How do you read the highlighted word?", prompt: c.s.ja, promptJa: true, mark: c.mark, sayAfter: c.s.ja, options: o.options, optionsJa: true, answer: o.answer, correct: `${w.label} — ${w.reading}`, asksReading: true };
   };
@@ -525,14 +596,20 @@ export function makeKit(ctx: KitContext) {
     const after = s.ja.slice(spot.at + spot.tile.length);
     const own = new Set(s.tiles);
     const asked = ctx.wordByCode.get(labels.get(spot.tile) ?? "");
+    const nearTo = new Map<string, number>();
     const pool =
       want === "particle"
-        ? [...ctx.particles].filter((x) => !fitsToo(spot.tile, x, before, after))
+        ? [...particlesNow()].filter((x) => !fitsToo(spot.tile, x, before, after))
         : knownNow()
-            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && (!asked || !sameMeaning(k, asked)) && (!asked || couldSay(asked, k, before, k.label, after)))
-            .map((k) => k.label)
+            .filter((k) => ctx.isCore(k) && !k.label.includes("〜") && (!asked || (contrasts(asked.label, k.label) ? toldApart(asked.label, k.label, s.en) : !sameMeaning(k, asked))) && (!asked || couldSay(asked, k, before, k.label, after)))
+            .map((k) => {
+              if (asked) nearTo.set(k.label, wordNear(asked, k));
+              return k.label;
+            })
             .filter((x) => !own.has(x));
-    const others = shuffle([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], rand).slice(0, 3);
+    const others = nearest([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], (x) =>
+      want === "particle" ? particleNear(spot.tile, x) : (nearTo.get(x) ?? 0),
+    ).slice(0, 3);
     if (others.length < 2) return null;
     const all = shuffle([spot.tile, ...others], rand);
     return { kind: "fill", before, after, en: s.en, options: all, answer: all.indexOf(spot.tile), say: s.ja };
@@ -544,7 +621,7 @@ export function makeKit(ctx: KitContext) {
     const isThing = (k: BuiltWord) => !k.pos || k.pos === "noun";
     if (!w.picture || !ctx.koreKnown || !isThing(w)) return null;
     const others = knownNow().filter((k) => k.picture && isThing(k) && !alike(k, w) && !k.label.includes("〜"));
-    const named = rand() < 0.5 || !others.length ? w : others[Math.floor(rand() * others.length)];
+    const named = rand() < 0.5 || !others.length ? w : nearest(others, (k) => wordNear(w, k))[0];
     const statement = `これは${named.label}です。`;
     const yes = named === w;
     return {
@@ -567,11 +644,11 @@ export function makeKit(ctx: KitContext) {
     const spot = fits[Math.floor(rand() * fits.length)];
     const before = s.ja.slice(0, spot.at);
     const after = s.ja.slice(spot.at + spot.tile.length);
-    const wrongs = [...ctx.particles].filter(
+    const wrongs = [...particlesNow()].filter(
       (x) => x !== spot.tile && !fitsToo(spot.tile, x, before, after) && !stillRight(s, before, after, x),
     );
     if (!wrongs.length) return null;
-    const wrong = wrongs[Math.floor(rand() * wrongs.length)];
+    const wrong = nearest(wrongs, (x) => particleNear(spot.tile, x))[0];
     const parts: { text: string; tile: boolean }[] = [];
     let cursor = 0;
     let wrongIndex = -1;
@@ -643,35 +720,104 @@ export function makeKit(ctx: KitContext) {
     };
     return { x, s: target.x };
   };
-  /** What a sentence means, from the meanings of other readable sentences. */
-  const sentenceMeaning = (s: BuiltSentence, near = false, heard = false): Exercise => {
+  /** What a sentence means, from the meanings of other readable sentences: those near it, so that reading one word is
+   * not enough. */
+  const sentenceMeaning = (s: BuiltSentence, heard = false): Exercise => {
     // (`heard`: nor the meaning of a sentence that sounds the same)
-    const others = heard ? ctx.sentences.filter((x) => x === s || unlike(s.ja)(x.ja)) : ctx.sentences;
-    // (`near`: wrong meanings from sentences that share a word with it, so that reading one word is not enough)
-    const close = near ? others.filter((x) => x.ja !== s.ja && x.words.some((c) => s.words.includes(c))).map((x) => x.en) : [];
-    const o = options(s.en, new Set(close.filter((en) => plain(en) !== plain(s.en))).size >= 3 ? close : others.map((x) => x.en));
+    const o = meanings(s, heard ? ctx.sentences.filter((x) => x === s || unlike(s.ja)(x.ja)) : ctx.sentences);
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   /** What a sentence means when it is only heard: its text comes with the answer. (One line, in the voice every
    * sentence is recorded in.) */
   const heardMeaning = (s: BuiltSentence): Exercise | null => {
-    const x = sentenceMeaning(s, true, true);
+    const x = sentenceMeaning(s, true);
     return x.kind === "choice" ? { kind: "comprehend", lines: [{ name: "you", side: "a", ja: s.ja, en: s.en }], question: "What does it mean?", options: x.options, answer: x.answer } : null;
   };
-  /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`). A spare tile never
-   * makes a second right answer: へ beside に (町に行きます・町へ行きます) or に beside へ, and when the sentence is
-   * heard, a tile that sounds like one of its own (誰・だれ, 雨・飴), as only the sentence itself is right then. */
+  /** The known words by the ways they stand in a sentence, and in what form: to tell what word a piece is. */
+  let pieceWords: Map<string, { w: BuiltWord; form: string }> | null = null;
+  const wordOfPiece = (tile: string) => {
+    if (!pieceWords) {
+      pieceWords = new Map();
+      for (const w of ctx.known)
+        for (const way of waysOf(w)) {
+          const kind = formKind(w, way);
+          // (a form its card does not have goes by its last letter: 開けて・閉めて)
+          if (!pieceWords.has(way)) pieceWords.set(way, { w, form: kind === "Other" ? way.slice(-1) : kind });
+        }
+    }
+    return pieceWords.get(tile) ?? pieceWords.get(bareOf(tile).bare);
+  };
+  /** How easily a spare piece is mixed up with one of the sentence's own (0: not at all), or null when it could be as
+   * right there. With `en` null the sentence is heard, and the ear tells them apart. */
+  const pieceNear = (tile: string, x: string, en: string | null, asks: boolean): number | null => {
+    if (otherForm(tile, x, en, asks)) return 2.5;
+    const a = bareOf(tile);
+    const b = bareOf(x);
+    if (piecesContrast(tile, x)) return en === null || toldApart(a.bare, b.bare, en) ? (points(a.bare) ? 3.5 : 3) : null;
+    const p = wordOfPiece(tile);
+    const q = p && wordOfPiece(x);
+    if (!p || !q || p.w.code === q.w.code) {
+      // (the same word in a form the English may not tell apart: 行く・行きます, わかります・わかりました)
+      return p && q && en !== null ? null : 0;
+    }
+    if (contrasts(p.w.label, q.w.label)) return en !== null && !toldApart(p.w.label, q.w.label, en) ? null : p.form === q.form && a.end === b.end ? 3 : 0;
+    if (en !== null && alike(p.w, q.w)) return null;
+    return p.form === q.form && a.end === b.end ? wordNear(p.w, q.w) : 0;
+  };
+  /** Build the sentence from its tiles and a few spare ones (heard instead of read with `heard`), those mixed up with its
+   * own first: それ and どれ beside これ, 来ます beside 行きます. A spare tile never makes a second right answer: へ beside に
+   * (町に行きます・町へ行きます), は or も where nothing is the topic yet, ね, or それ beside あれ when the English is only
+   * "that"; and when the sentence is heard, a tile that sounds like one of its own (誰・だれ, 雨・飴). */
   const build = (s: BuiltSentence, heard: boolean): Exercise => {
     const own = new Set(s.tiles.map(plain));
-    const spots = heard ? tileSpots(s) : null;
+    const spots = tileSpots(s);
     const sounds = new Set(!heard ? [] : spots ? spots.map((t) => soundOf(s.ja, t.at, t.at + t.tile.length)) : s.tiles.map((t) => soundOf(t)));
-    const wrong = (t: string) =>
-      !own.has(plain(t)) && !(t === "へ" && own.has("に")) && !(t === "に" && own.has("へ")) && !(heard && sounds.has(soundOf(t)));
-    const spare = shuffle([...new Set(ctx.sentences.filter((o) => o !== s).flatMap((o) => o.tiles))].filter(wrong), rand).slice(
-      0,
-      Math.min(3, Math.max(2, Math.ceil(s.tiles.length / 2))),
-    );
-    return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...spare], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
+    const en = heard ? null : s.en;
+    const asks = own.has("か");
+    /** How near a particle is to the sentence's own ones, or null when it is right in one's place. */
+    const particleAt = (x: string): { near: number; of: number } | null => {
+      if (heard) return { near: Math.max(0, ...s.tiles.map((t) => particleNear(t, x))), of: s.tiles.findIndex((t) => particleNear(t, x) === 2) };
+      if ((x === "は" || x === "も" || x === "が") && !own.has("は")) return null;
+      let best = { near: 0, of: -1 };
+      for (const [i, t] of (spots ?? s.tiles.map((tile) => ({ tile, at: -1 }))).entries()) {
+        if (!PARTICLES.has(t.tile)) continue;
+        const [before, after] = t.at < 0 ? ["", ""] : [s.ja.slice(0, t.at), s.ja.slice(t.at + t.tile.length)];
+        if (fitsToo(t.tile, x, before, after)) return null;
+        if (particleNear(t.tile, x) > best.near) best = { near: particleNear(t.tile, x), of: i };
+      }
+      return best;
+    };
+    const spare: { t: string; near: number; of: number }[] = [];
+    for (const t of tilesNow()) {
+      if (own.has(plain(t)) || (heard && sounds.has(soundOf(t)))) continue;
+      if (PARTICLES.has(t)) {
+        const p = !(t === "へ" && own.has("に")) && !(t === "に" && own.has("へ")) && particleAt(t);
+        if (p) spare.push({ t, near: p.near ? 1.2 + p.near / 2 : 0, of: p.of });
+        continue;
+      }
+      if (!heard && ENDS.has(t)) continue;
+      let best: { near: number; of: number } | null = { near: 0, of: -1 };
+      for (const [i, mine] of s.tiles.entries()) {
+        const near = pieceNear(mine, t, en, asks);
+        if (near === null) {
+          best = null;
+          break;
+        }
+        if (near > best.near) best = { near, of: i };
+      }
+      if (best) spare.push({ t, ...best });
+    }
+    // One after another, the nearest first; each that is taken makes the others for the same piece a little less near,
+    // so that more than one piece has to be thought about.
+    const order = nearest(spare, (x) => x.near);
+    const taken: typeof spare = [];
+    while (taken.length < SPARE && order.length) {
+      const less = (x: (typeof spare)[number]) => (x.near ? x.near - 0.8 * taken.filter((y) => y.of === x.of).length : 0) - (PARTICLES.has(x.t) && taken.some((y) => PARTICLES.has(y.t)) ? 3 : 0);
+      const next = order.reduce((a, b) => (less(b) > less(a) + 1e-9 ? b : a));
+      order.splice(order.indexOf(next), 1);
+      taken.push(next);
+    }
+    return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...taken.map((x) => x.t)], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
   };
 
   return {
@@ -697,6 +843,9 @@ export function makeKit(ctx: KitContext) {
     oddOneOut,
     sentenceForPicture,
     sentenceMeaning,
+    meanings,
+    sentenceNear,
+    nearest,
     heardMeaning,
     build,
     everySwapped,

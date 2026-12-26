@@ -6,6 +6,7 @@ import type { PlaceData } from "./place";
 import { isGraded } from "./build";
 import { GATE_LINES } from "@/lib/speech";
 import { gateBetween } from "./gate";
+import { contrasts } from "./near";
 import { bothFit, bothRight, PARTICLES, sameMeaning } from "./kit";
 import { plain } from "./tiles";
 import { PAGES } from "./notebook";
@@ -105,14 +106,14 @@ describe.each(RANKS)("the tengu's gate at %s", (rank) => {
       }
   }, 120000);
 
-  it("never offers two words for the same thing, one against the other (贈り物・プレゼント, 準備・支度)", () => {
+  it("never offers two words for the same thing, one against the other (贈り物・プレゼント, 準備・支度), but those that contrast (毎朝・毎晩)", () => {
     const wordOf = new Map(places().flatMap((p) => p.content.words.map((w) => [w.label, w] as const)));
     for (let i = 0; i < 40; i++) {
       const seed = 1798027200 + i * 900;
       for (const x of buildGate({ rank, places: places(), memory: new Map(), seed }).exercises) {
         if (x.kind !== "fill") continue;
         const right = wordOf.get(x.options[x.answer]);
-        if (right) for (const o of x.options) if (o !== right.label && wordOf.has(o)) expect(sameMeaning(right, wordOf.get(o)!), `${seed}: ${x.say} ${o}`).toBe(false);
+        if (right) for (const o of x.options) if (o !== right.label && wordOf.has(o) && !contrasts(right.label, o)) expect(sameMeaning(right, wordOf.get(o)!), `${seed}: ${x.say} ${o}`).toBe(false);
       }
     }
   }, 60000);

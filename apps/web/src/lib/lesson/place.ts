@@ -15,6 +15,7 @@ import { canRead, knownFrom } from "./script";
 import { voiceOfSpeaker } from "@/lib/speech";
 import { CHARACTERS, GUEST_IDS } from "@/lib/mascot";
 import { KANJI, type Kit, makeKit, PARTICLES } from "./kit";
+import { kanaNear, kanaNearBy } from "./near";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
 import { practised, readsSentence } from "./readable";
@@ -345,7 +346,6 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
 
   const known = [...words.values()].filter((w) => taught.has(w.word.code)).map((w) => w.word);
   const particlesSeen = new Set<string>();
-  for (const p of [place, ...earlier]) for (const s of p.content.sentences) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
   // これは…です can be read once some readable sentence starts that way (これ may come from a place before these).
   const koreKnown = [place, ...earlier].some((p) => p.content.sentences.some((x) => x.ja.startsWith("これは") && x.words.every((c) => taught.has(c))));
   // A place that teaches kana shows text by its reading (romaji for kana not learned yet): no exercise that cuts a
@@ -364,6 +364,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     }
   }
   const others = pool.map((p) => p.s);
+  for (const s of others) for (const t of s.tiles) if (PARTICLES.has(t)) particlesSeen.add(t);
   const kit = makeKit({
     rand,
     known,
@@ -469,7 +470,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const freshKana = lesson === 3 ? [] : here.kana!.filter((k) => k.lesson === lesson);
     const known = knownFrom(knownKana.map((k) => ({ label: k.label, script: k.script, rule: k.rule })));
     const hearKana = (k: (typeof letters)[number]): Exercise => {
-      const others = shuffle(letters.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label)), rand).slice(0, 3);
+      const others = kit.nearest(letters.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label)), (x) => Number(kanaNear(k.label, x.label))).slice(0, 3);
       const all4 = shuffle([k, ...others], rand);
       return { kind: "listen", say: k.label, options: all4.map((x) => x.label), answer: all4.indexOf(k), meaning: k.romaji };
     };
@@ -536,7 +537,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       }
       const own = group.filter((k) => !k.rule);
       for (const k of shuffle(own, rand)) {
-        const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji));
+        const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji), 3, kanaNearBy(k, letters));
         if (o.options.length >= 3)
           show({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, k.code);
       }
@@ -631,7 +632,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const inContext: BuiltSentence[] = [];
   const waysOf = (w: BuiltWord) => [() => hear(w), () => readingOf(w), ...(w.tier === "know" ? [] : [() => wordFor(w)])];
   const meaningIn = (s: BuiltSentence): Exercise => {
-    const o = options(s.en, pool.map((p) => p.s.en));
+    const o = kit.meanings(s, others);
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
   };
   fresh.forEach((w, i) => {
@@ -733,7 +734,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   chosen.forEach((s, i) => {
     const turn = (i + lesson - 1) % 6;
     if (turn === 0) {
-      const o = options(s.en, others.map((x) => x.en));
+      const o = kit.meanings(s, others);
       add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s));
     } else if (turn === 2) add(fillOf(s, "particle") ?? order(s, false), codesOf(s));
     else if (turn === 3) add(order(s, true), codesOf(s));

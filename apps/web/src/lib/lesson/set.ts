@@ -94,7 +94,7 @@ function ask({ kit, words, codesOf, own }: Parts, kind: Ask, s: BuiltSentence, o
   };
   switch (kind) {
     case "meaning":
-      return whole(kit.sentenceMeaning(s, true));
+      return whole(kit.sentenceMeaning(s));
     case "hear":
       return whole(kit.heardMeaning(s));
     case "gap":

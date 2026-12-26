@@ -333,9 +333,10 @@ export const saysOtherwise = (a: string, b: string) =>
   [/\?/, /\b(?:not|no|never|\w+n't)\b/i, PAST_EN].some((x) => x.test(a) !== x.test(b));
 
 /** Words that two translations of one Japanese sentence can have or lack, or say one for the other: its subject (見つけた is
- * "I found" and "we found"), "well", "the weather", "over" in "call over"; come back and come home. */
+ * "I found" and "we found"), "well", "the weather", "over" in "call over"; come back and come home; まっすぐですか is
+ * "is it straight ahead" and "do I go straight ahead". */
 const LEFT_OUT = new Set("the a an i we he she it they then well so do does please meal weather".split(" "));
-const ALIKE_EN: Record<string, string> = { is: "be", are: "be", am: "be", become: "be", were: "was", home: "back" };
+const ALIKE_EN: Record<string, string> = { is: "be", are: "be", am: "be", become: "be", go: "be", were: "was", home: "back" };
 const englishWords = (en: string) => {
   // (ね is "isn't it?" or nothing)
   const text = en.toLowerCase().replace(/[’]/g, "'").replace(/, (?:is|are|was|were|do|does|did|has|have|can|will)n't (?:it|they|he|she|you|we)\?/g, ".");

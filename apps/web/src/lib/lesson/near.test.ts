@@ -48,6 +48,7 @@ describe("two English sentences for one Japanese one (review of #1089)", () => {
     ["The village is near, isn't it?", "The village is near."],
     ["You're good at driving, aren't you?", "You're good at driving."],
     ["I found the old man's house!", "We found the old man's house."],
+    ["Is it straight ahead?", "Do I go straight ahead?"],
     ["I'll be back by 5:00.", "I'll be home by 5:00."],
     ["I want to be a person like that.", "I want to become a person like that."],
   ])("%s / %s", (a, b) => expect(sameEnglish(a, b)).toBe(true));
@@ -114,8 +115,11 @@ describe("the wrong answers of a lesson", () => {
     const t = tiled("電灯を準備しておきましょう。", "Let's get the lamp ready.", ["電灯", "を", "準備しておきましょう"]);
     const rest = ["用意しておきましょう", "水", "魚", "パン"].map((x) => tiled(`${x}。`, x, [x]));
     for (let seed = 1; seed <= 10; seed++) {
-      const x = kitOf([t, ...rest], seed).build(t, false);
-      expect(x.kind === "build" && x.tiles.includes("用意しておきましょう")).toBe(false);
+      // (nor when it is heard: with the sound off, its English is shown instead)
+      for (const heard of [false, true]) {
+        const x = kitOf([t, ...rest], seed).build(t, heard);
+        expect(x.kind === "build" && x.tiles.includes("用意しておきましょう")).toBe(false);
+      }
     }
   });
 

@@ -1,8 +1,8 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
-import { placeCode } from "@/lib/lesson/code";
 import type { BuiltCall, Caller } from "@/lib/syllabus/content";
+import { adminCode } from "./admin-code";
 import { loadPlaceLesson } from "./places";
 import { allRows, must } from "./rows";
 import { placeTalks } from "./syllabus";
@@ -32,7 +32,7 @@ export async function loadCall(s: Session, placeId: string, kind: Talk = "call",
   const talk = kind === "call" ? loaded?.call : loaded?.meet;
   if (!loaded || !talk) return null;
   const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
-  return { call: talk as BuiltCall, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin, code: admin ? placeCode(loaded.place.rank, loaded.place.town.number, loaded.place.number) : null };
+  return { call: talk as BuiltCall, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin, code: adminCode(s, loaded.place) };
 }
 
 /** A phone call, or a yokai met on the road (the same talk, face to face). */

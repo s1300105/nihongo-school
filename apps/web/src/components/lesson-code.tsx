@@ -28,5 +28,6 @@ export function LessonCode({ code, className = "" }: { code: string; className?:
   );
 }
 
-/** The same at the top of a full screen (a lesson, a call), clear of its buttons. */
-export const ScreenCode = ({ code }: { code: string }) => <LessonCode code={code} className="absolute top-0.5 left-1/2 z-20 -translate-x-1/2 flat:left-20 flat:translate-x-0" />;
+/** The same at the top of a full screen (a lesson, a call), clear of its buttons; nothing for a student,
+ * who has no code (lib/server/admin-code.ts). */
+export const ScreenCode = ({ code }: { code: string | null }) => code && <LessonCode code={code} className="absolute top-0.5 left-1/2 z-20 -translate-x-1/2 flat:left-20 flat:translate-x-0" />;

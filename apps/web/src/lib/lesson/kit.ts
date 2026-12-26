@@ -222,6 +222,9 @@ export type KitContext = {
 
 export type Kit = ReturnType<typeof makeKit>;
 
+/** Whether `answer` is so much longer than `other` that it is seen without reading. */
+const standsOut = (answer: string, other: string) => answer.length - other.length >= 4 && other.length < answer.length * 0.7;
+
 export function makeKit(ctx: KitContext) {
   /** Whether particle `x` may be as right as `right` between `before` and `after`: never offered as wrong. */
   const fitsToo = (right: string, x: string, before: string, after: string) =>
@@ -231,7 +234,13 @@ export function makeKit(ctx: KitContext) {
   let have: Set<string> | null = null;
   const knownNow = () => (have ? ctx.known.filter((k) => have!.has(k.code)) : ctx.known);
   const options = (answer: string, pool: string[], n = 3) => {
-    const others = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand).slice(0, n);
+    const mixed = shuffle([...new Set(pool.filter((p) => plain(p) !== plain(answer)))], rand);
+    const others = mixed.slice(0, n);
+    // (the only long one among short ones gives itself away: one of them makes room for another long one)
+    if (others.length === n && others.every((o) => standsOut(answer, o))) {
+      const long = mixed.slice(n).find((o) => !standsOut(answer, o));
+      if (long) others[n - 1] = long;
+    }
     const all = shuffle([answer, ...others], rand);
     return { options: all, answer: all.indexOf(answer) };
   };

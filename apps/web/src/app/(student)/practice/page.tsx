@@ -44,7 +44,7 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
               <span className="text-xl font-black sm:text-2xl">{review.rank.toUpperCase()} due today</span>
             </h2>
             {/* (how much one sitting is, not all 280) */}
-            {review.due > REVIEW_MAX ? <p className="mt-3 font-bold text-[#e6f2e9]">Up to {REVIEW_MAX} items at a time</p> : null}
+            {review.due > REVIEW_MAX ? <p className="mt-3 font-bold text-[#e6f2e9]">Up to {REVIEW_MAX} items at a time{review.due > REVIEW_MAX * 3 ? ". No need to do them all today: one or two reviews a day is enough." : ""}</p> : null}
             {review.homework ? (
               <p className="mt-3 flex items-center gap-2 font-extrabold text-[#e6f2e9]">
                 <PenLine className="size-[18px]" strokeWidth={2.4} aria-hidden /> Correct Kappa&apos;s notebook

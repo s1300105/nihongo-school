@@ -795,7 +795,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const asked = shuffle(replies, rand).slice(0, 2);
     for (const l of shuffle(here.dialogue, rand).slice(0, asked.length ? 1 : 2)) {
       const o = options(l.en, here.dialogue.map((x) => x.en));
-      add({ kind: "choice", label: l.who === "you" ? "What do you say?" : `What does ${SPEAKER[l.who] ?? l.who} say?`, prompt: l.ja, promptJa: true, say: l.ja, voice: voiceOfSpeaker(l.who), options: o.options, optionsJa: false, answer: o.answer }, codesOf(l));
+      add({ kind: "choice", label: l.who === "you" ? "What does your line mean?" : `What does ${SPEAKER[l.who] ?? l.who} say?`, prompt: l.ja, promptJa: true, say: l.ja, voice: voiceOfSpeaker(l.who), options: o.options, optionsJa: false, answer: o.answer }, codesOf(l));
     }
     for (const { to, me } of asked) {
       const o = options(me.ja, yoursFor(to));

@@ -89,6 +89,8 @@ export function regionStates(passed: readonly string[], walking?: string): Regio
 export const townOfMap = (map: string) => BUILT_RANKS.flatMap((r) => TOWNS[r]).find((t) => t.map === map);
 
 const ORDER = ["n5", "n4", "n3", "n2", "n1"];
+/** The places of every rank in the order they are walked: seq starts again in each rank. */
+export const byRankAndSeq = (a: { rank: string; seq: number }, b: { rank: string; seq: number }) => ORDER.indexOf(a.rank) - ORDER.indexOf(b.rank) || a.seq - b.seq;
 /**
  * The region a student walks: their rank's, once its towns are built and have lessons (`open`: the built ranks with
  * any place made); before that, the last open region below it (a student placed at N3 walks N4's towns, and a

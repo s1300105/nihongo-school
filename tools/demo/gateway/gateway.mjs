@@ -142,6 +142,7 @@ function whereClause(table, params, a, values) {
     let sql;
     if (OPS[op]) { values.push(val); sql = `${col} ${OPS[op]} $${values.length}`; }
     else if (op === "like" || op === "ilike") { values.push(val.replace(/\*/g, "%")); sql = `${col}::text ${op} $${values.length}`; }
+    else if (op === "match" || op === "imatch") { values.push(val); sql = `${col}::text ${op === "match" ? "~" : "~*"} $${values.length}`; }
     else if (op === "is") {
       const w = { null: "null", true: "true", false: "false" }[val];
       if (!w) throw httpError(400, "PGRST100", "bad is value");

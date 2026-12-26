@@ -2,6 +2,7 @@ import "server-only";
 import type { Session } from "@/lib/auth";
 import { allRows } from "./rows";
 import { allContent } from "./syllabus";
+import { bestFirst, dictionaryForms, fit, type Search } from "@/lib/dictionary-search";
 import type { GlossEntry } from "@/lib/glossary";
 import { toKana } from "@/lib/lesson/kana";
 import type { BuiltPlace } from "@/lib/syllabus/content";
@@ -46,9 +47,13 @@ export async function myWords(s: Session): Promise<GlossEntry[]> {
   return [...words.values()].filter((w) => w.seen).sort((a, b) => (b.seen ?? 0) - (a.seen ?? 0));
 }
 
+/** How many of the level lists' words one search reads, of each kind. */
+const READ = 120;
+
 /**
- * Looks a word up by how it is written (漢字 or かな), by romaji (ringo → りんご) or by English (apple). Lesson words
- * come with their picture, example and history; the rest from the level word list (N5–N1).
+ * Looks a word up by how it is written (漢字 or かな), in the form typed (食べます → 食べる), by romaji (ringo →
+ * りんご) or by English (apple). Lesson words come with their picture, example and history; the rest from the level
+ * word list (N5–N1). The order: lib/dictionary-search.ts, and lesson words first among equals.
  */
 export async function searchWords(s: Session, query: string): Promise<GlossEntry[]> {
   const q = clean(query).slice(0, 40);
@@ -56,31 +61,42 @@ export async function searchWords(s: Session, query: string): Promise<GlossEntry
   const latin = /[a-z]/i.test(q);
   const kana = latin ? toKana(q.toLowerCase(), true) : q;
   const japanese = latin ? (/[a-z]/i.test(kana) ? "" : kana) : q;
-  const forms = [...new Set([japanese, hira(japanese)].filter(Boolean))];
-  const ors = [
-    ...forms.flatMap((f) => [`surface.ilike.${f}%`, `reading.ilike.${f}%`, `lemma.ilike.${f}%`]),
-    ...(latin ? [`meaning_en.ilike.%${q}%`] : []),
-  ];
-  const [{ data }, lessons] = await Promise.all([
-    s.supabase.from("vocab").select("surface, reading, lemma, pos, jlpt, meaning_en, frequency_rank").or(ors.join(",")).limit(120),
+  const written = [...new Set([japanese, hira(japanese)].filter(Boolean))];
+  const search: Search = { written, from: [...new Set(written.flatMap(dictionaryForms))], english: latin ? q : null };
+
+  const read = (from: (v: ReturnType<typeof vocab>) => ReturnType<typeof vocab>) => from(vocab()).order("frequency_rank", { nullsFirst: false }).limit(READ);
+  const vocab = () => s.supabase.from("vocab").select("surface, reading, lemma, pos, jlpt, meaning_en, frequency_rank");
+  // Whole words are read apart from the words that only start so, so that no list of others leaves them out.
+  const whole = [...written, ...search.from].map((f) => `"${f}"`).join(",");
+  const bare = q.toLowerCase().replace(/^to (?=.)/, "");
+  const [lessons, ...lists] = await Promise.all([
     lessonWords(s),
+    ...(written.length
+      ? [
+          read((v) => v.or(`surface.in.(${whole}),reading.in.(${whole}),lemma.in.(${whole})`)),
+          read((v) => v.or(written.flatMap((f) => [`surface.ilike.${f}%`, `reading.ilike.${f}%`, `lemma.ilike.${f}%`]).join(","))),
+        ]
+      : []),
+    // (\m, \M: a word's start and end. Every other sign is taken as it is.)
+    ...(latin
+      ? [
+          read((v) => v.filter("meaning_en", "imatch", `\\m${bare.replace(/[^a-z0-9 ]/g, "\\$&")}\\M`)),
+          read((v) => v.ilike("meaning_en", `%${bare}%`)),
+        ]
+      : []),
   ]);
 
-  const english = new RegExp(`(^|[^a-z])${q.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`);
-  const score = (label: string, reading: string, meaning: string) => {
-    if (forms.includes(label) || forms.includes(hira(reading)) || forms.includes(reading)) return 0;
-    if (forms.some((f) => label.startsWith(f) || reading.startsWith(f) || hira(reading).startsWith(f))) return 1;
-    if (latin && english.test(meaning.toLowerCase())) return 2;
-    return 3;
+  const found = new Map<string, { e: GlossEntry; fit: number; lesson: boolean; freq: number }>();
+  const add = (key: string, e: GlossEntry, lesson: boolean, freq: number, meaning = e.meaning) => {
+    const n = fit(search, { label: e.label, reading: e.reading, meaning });
+    const prev = found.get(key);
+    if (n !== null && (!prev || prev.fit > n)) found.set(key, { e, fit: n, lesson, freq });
   };
-  const found = new Map<string, { e: GlossEntry; score: number; freq: number }>();
-  for (const [key, e] of lessons) {
-    const sc = score(e.label, e.reading, e.meaning);
-    if (sc < 3 || (latin && e.meaning.toLowerCase().includes(q.toLowerCase()))) found.set(key, { e, score: Math.min(sc, 2) - 0.5, freq: 0 });
-  }
-  for (const v of (data ?? []) as VocabRow[]) {
+  for (const [key, e] of lessons) add(key, e, true, 0);
+  for (const v of lists.flatMap((l) => (l.data ?? []) as VocabRow[])) {
     const key = `${v.surface}|${v.reading}`;
     const lesson = lessons.get(key);
+    if (lesson && v.jlpt) lesson.level = `N${v.jlpt}`;
     const e: GlossEntry = lesson ?? {
       code: key,
       label: v.surface,
@@ -89,13 +105,9 @@ export async function searchWords(s: Session, query: string): Promise<GlossEntry
       ...(v.jlpt ? { level: `N${v.jlpt}` } : {}),
       ...(v.pos ? { pos: v.pos } : {}),
     };
-    if (lesson && v.jlpt) e.level = `N${v.jlpt}`;
-    const sc = score(v.surface, v.reading, v.meaning_en ?? "");
-    const prev = found.get(key);
-    if (!prev || prev.score > sc) found.set(key, { e, score: lesson ? Math.min(sc, prev?.score ?? sc) : sc, freq: v.frequency_rank ?? 99999 });
+    add(key, e, !!lesson, v.frequency_rank ?? 99999, v.meaning_en ?? "");
   }
-  return [...found.values()]
-    .sort((a, b) => a.score - b.score || a.freq - b.freq || a.e.label.length - b.e.label.length)
+  return bestFirst([...found.values()], (a, b) => Number(b.lesson) - Number(a.lesson) || a.freq - b.freq || a.e.label.length - b.e.label.length)
     .slice(0, 40)
     .map((x) => x.e);
 }
@@ -135,7 +147,7 @@ export async function quizCounts(s: Session): Promise<Record<QuizSource, number>
   return { met, n5: levels[0], n4: levels[1], n3: levels[2], n2: levels[3], n1: levels[4] };
 }
 
-export type GrammarEntry = BuiltPlace["grammar"][number] & { where: string; met: boolean };
+export type GrammarEntry = BuiltPlace["grammar"][number] & { where: string; rank: string; met: boolean };
 
 /** The grammar points of every place with content, in syllabus order, each marked met when the student has seen it. */
 export async function grammarPoints(s: Session): Promise<GrammarEntry[]> {
@@ -144,10 +156,10 @@ export async function grammarPoints(s: Session): Promise<GrammarEntry[]> {
     allRows((from, to) => s.supabase.from("item_exposures").select("code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
   ]);
   const met = new Set((seen ?? []).map((x) => x.code));
-  const out = new Map<string, GrammarEntry & { seq: number }>();
-  for (const p of places.sort((a, b) => a.seq - b.seq)) {
+  const out = new Map<string, GrammarEntry>();
+  for (const p of places) {
     for (const g of p.content.grammar ?? [])
-      if (!out.has(g.code)) out.set(g.code, { ...g, where: p.town, met: met.has(g.code), seq: p.seq });
+      if (!out.has(g.code)) out.set(g.code, { ...g, where: p.town, rank: p.rank, met: met.has(g.code) });
   }
   return [...out.values()];
 }

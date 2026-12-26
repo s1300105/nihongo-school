@@ -372,6 +372,16 @@ function Play({
   useEffect(() => {
     if (!document.activeElement || document.activeElement === document.body) page.current?.focus({ preventScroll: true });
   }, [pos]);
+  // Once it is checked, the right answer is in sight: on a small phone it can be under the bar, which grows then.
+  useEffect(() => {
+    if (!checked) return;
+    const t = requestAnimationFrame(() => {
+      const right = page.current?.querySelector(".nb-stamp")?.getBoundingClientRect();
+      const bar = document.querySelector("[data-check]")?.getBoundingClientRect();
+      if (right && bar && right.bottom + 8 > bar.top) window.scrollBy({ top: Math.min(right.bottom + 8 - bar.top, right.top - 8) });
+    });
+    return () => cancelAnimationFrame(t);
+  }, [checked]);
 
   // Enter checks, then continues.
   useEffect(() => {
@@ -452,8 +462,11 @@ function Play({
         <button type="button" onClick={() => setQuit(true)} aria-label="Quit" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-stone-500 ring-[1.5px] ring-stone-300 transition hover:text-stone-800">
           <X className="size-5" strokeWidth={2.8} aria-hidden />
         </button>
-        <Stamps done={doneSteps} total={queue.length} progress={progress} />
-        {combo >= 3 ? <span className="jp shrink-0 animate-pop rounded-lg border-2 border-[#c8402a] px-2 text-sm text-[#c8402a]">{combo} in a row</span> : null}
+        {/* (over the picture they stand on paper, to be read) */}
+        <div className={`flex min-w-0 flex-1 items-center ${scene ? "rounded-full bg-[#f4ecdb]/90 px-3 py-2" : ""}`}>
+          <Stamps done={doneSteps} total={queue.length} progress={progress} />
+        </div>
+        {combo >= 3 ? <span className={`jp shrink-0 animate-pop rounded-lg border-2 border-[#c8402a] px-2 text-sm text-[#c8402a] ${scene ? "bg-[#f4ecdb]/90" : ""}`}>{combo} in a row</span> : null}
         <button
           type="button"
           onClick={() => {

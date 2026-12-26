@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import type { Memory } from "@/lib/memory";
+import { gradesFrom, type Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
 import { NO_MISTAKE, NOTEBOOK, PAGES } from "./notebook";
 import { BOX } from "./boxes";
@@ -280,14 +280,25 @@ describe("Kappa's homework in the review: right or wrong first", () => {
 });
 
 describe("what is left after a review", () => {
-  it("counts what was due and not asked, and says nothing of a few", () => {
-    const memory = new Map([...met].map((c) => mem(c, -1, 5)));
-    const r = buildReview({ places: market, met, memory, now, seed: 3, gated: false });
-    const asked = new Set(r.tested.flat());
+  const review = () => buildReview({ places: market, met, memory: new Map([...met].map((c) => mem(c, -1, 5))), now, seed: 3, gated: false });
+  const after = (r: ReturnType<typeof review>, firsts: boolean[]) => {
+    const grades = gradesFrom(r.tested, firsts, r.used);
+    const mine = Object.values(reviewables(market)).flatMap((m) => [...m.keys()]).filter((c) => met.has(c));
+    return { left: leftAfter(r.dueCount, r.dueTested, grades), due: mine.filter((c) => !grades.has(c)).length };
+  };
+  // review of #1022 (2026-12-26): what a wrong page only uses is not graded, so it is still due
+  it("is what is still due once the answers are graded", () => {
+    const r = review();
     expect(r.dueCount).toBeGreaterThan(30);
-    expect(r.left).toBe(r.dueCount - [...asked].filter((c) => met.has(c)).length);
-    expect(leftAfter(r)).toBe(r.left);
-    expect([leftAfter({ left: REVIEW_MIN }), leftAfter({ left: REVIEW_MIN - 1 })]).toEqual([REVIEW_MIN, 0]);
+    const right = after(r, r.tested.map(() => true));
+    const wrong = after(r, r.tested.map((_, i) => i % 4 !== 0));
+    expect(right.left).toBe(right.due);
+    expect(wrong.left).toBe(wrong.due);
+    expect(wrong.left).toBeGreaterThan(right.left);
+  });
+  it("says nothing of a few", () => {
+    const one = new Map([["A", 3]]);
+    expect([leftAfter(REVIEW_MIN + 1, ["A"], one), leftAfter(REVIEW_MIN, ["A"], one)]).toEqual([REVIEW_MIN, 0]);
   });
 });
 

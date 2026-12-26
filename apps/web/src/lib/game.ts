@@ -65,6 +65,7 @@ export type Reward = {
   today_xp: number;
   daily_goal: number;
   achievements: { key: string; title: string; level: number; icon: string }[];
+  due_left?: number; // after a review: what is still due, when it is enough for another one
 };
 
 /** my_achievements() */

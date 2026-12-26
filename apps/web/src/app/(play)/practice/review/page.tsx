@@ -3,7 +3,6 @@ import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
-import { leftAfter } from "@/lib/lesson/review";
 import { loadReview } from "@/lib/server/review";
 import { finishMemoryReview } from "./actions";
 
@@ -25,14 +24,13 @@ export default async function MemoryReviewPage({ searchParams }: { searchParams:
     );
   }
   const homework = review.exercises.flatMap((x, i) => (x.kind === "fix" ? [i] : []));
-  const left = leftAfter(review);
   return (
     <Player
       exercises={review.exercises}
-      finish={finishMemoryReview.bind(null, review.rank, review.tested, review.about, homework, review.used)}
+      finish={finishMemoryReview.bind(null, review.rank, review.tested, review.about, homework, review.used, { count: review.dueCount, tested: review.dueTested })}
       exitHref="/practice"
       title="Review complete!"
-      more={left ? { href: `/practice/review?rank=${review.rank}`, label: `Review more (${left} due)` } : undefined}
+      moreHref={`/practice/review?rank=${review.rank}`}
       glossary={review.glossary}
       gate={review.gate}
       notes={review.notes}

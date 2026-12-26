@@ -46,6 +46,7 @@ export type NotebookInput = {
   boxes: (can: (code: string) => boolean) => Boxes;
   due: ReadonlySet<string>; // items due: a page that uses them tests them too
   missed?: ReadonlySet<string>; // items marked as missed
+  unsure?: ReadonlySet<string>; // items due that a page must ask about: one that only uses them does not test them
   strong: ReadonlySet<string>; // items held well: their homework is marked right or wrong first
   kanaLabels: ReadonlyMap<string, string>; // the kana met: code → the letter
   askKana?: (code: string) => Exercise | null; // a kana asked by itself
@@ -188,9 +189,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
     .filter((s) => readable(met, s.words, s.grammar) && !seen.has(s.ja) && seen.add(s.ja) && sentenceParts(s.ja, s.tiles))
     .map((s) => ({ kind: "right", key: s.ja, mistakes: [], uses: usesOf(s), text: s.ja, make: () => rightPage(s), hidden: () => new Set<string>() }));
 
-  const dueKana = [...input.kanaLabels].filter(([code]) => due.has(code));
+  const dueKana = [...input.kanaLabels].filter(([code]) => due.has(code) && !input.unsure?.has(code));
   /** What is due that a page has: its words and grammar, and the kana letters in it. */
-  const dueIn = (c: Candidate) => [...new Set([...c.mistakes, ...c.uses].filter((x) => due.has(x))), ...dueKana.filter(([, label]) => c.text.includes(label)).map(([code]) => code)];
+  const dueIn = (c: Candidate) => [...new Set([...c.mistakes, ...c.uses].filter((x) => due.has(x) && !input.unsure?.has(x))), ...dueKana.filter(([, label]) => c.text.includes(label)).map(([code]) => code)];
 
   // The pages of each item: those about it, and those that only use it.
   const about = new Map<string, Candidate[]>();

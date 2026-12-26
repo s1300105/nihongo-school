@@ -1,6 +1,6 @@
--- Saved words are each student's own; word quizzes save through the function and give XP three times a day.
+-- Saved words are each student's own; word quizzes save through the function.
 begin;
-select plan(10);
+select plan(7);
 
 create temp table ids (name text primary key, id uuid) on commit drop;
 grant select on ids to authenticated;
@@ -16,10 +16,7 @@ select throws_ok($$ insert into public.saved_words (student_id, label, reading, 
   '23514', null, 'a picture must be one of ours');
 select is((select count(*)::int from public.saved_words), 1, 'the student sees their word');
 
-select is((public.finish_word_quiz('n5', 8, 10, '{}')->>'xp')::int, 8, 'a quiz gives one XP per right answer');
-select is((public.finish_word_quiz('n5', 10, 10, '{}')->>'xp')::int, 10, 'up to 10');
-select is((public.finish_word_quiz('n4', 3, 10, '{}')->>'xp')::int, 3, 'the third quiz of the day still gives XP');
-select is((public.finish_word_quiz('n4', 9, 10, '{}')->>'xp')::int, 0, 'the fourth does not');
+select is((public.finish_word_quiz('n4', 0, 10, '{}')->>'streak')::int, 1, 'a quiz is a day studied, however it went');
 
 select tests.login(pg_temp.id('b'));
 select is((select count(*)::int from public.saved_words), 0, 'another student does not see the list');

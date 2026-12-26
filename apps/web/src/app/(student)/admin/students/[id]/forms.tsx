@@ -19,7 +19,7 @@ export function ResetForm({ id, name }: { id: string; name: string }) {
       action={action}
       onSubmit={(e) => {
         const game = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "1";
-        const what = game ? "学習の記録と、XP・きゅうり・連続日数・実績・リーグ" : "学習の記録（レッスン、出会った語、記憶、復習）";
+        const what = game ? "学習の記録と、きゅうり・連続日数" : "学習の記録（レッスン、出会った語、記憶、復習）";
         if (!confirm(`${name} の${what}を消します。元に戻せません。よろしいですか？`)) e.preventDefault();
       }}
       className="space-y-2"

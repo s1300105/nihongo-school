@@ -1,4 +1,4 @@
-import { Flame, Search, ShieldCheck, Zap } from "lucide-react";
+import { Flame, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { RankTile } from "@/components/game/rank";
 import { Tile } from "@/components/game/ui";
@@ -27,13 +27,12 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
   const summary = [
     { label: "アカウント", value: all.length },
     { label: "7日以内に学習", value: all.filter((r) => r.last_active && new Date(r.last_active).getTime() >= week).length },
-    { label: "今週のXP（全員）", value: all.reduce((n, r) => n + r.xp_week, 0) },
     { label: "終えたレッスン（全員）", value: all.reduce((n, r) => n + r.lessons_done, 0) },
   ];
 
   return (
     <div className="space-y-6">
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {summary.map((x) => (
           <li key={x.label}>
             <Tile className="p-4">
@@ -67,7 +66,6 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
               <th className="px-2 py-3">ランク</th>
               <th className="px-2 py-3">レッスン</th>
               <th className="px-2 py-3">場所</th>
-              <th className="px-2 py-3">XP（今週）</th>
               <th className="px-2 py-3">連続</th>
               <th className="px-2 py-3">復習待ち</th>
               <th className="px-4 py-3">最後の学習</th>
@@ -86,11 +84,6 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                 <td className="px-2 py-2.5">{r.level ? <RankTile rank={r.level} size="sm" /> : <span className="font-bold text-stone-400">未判定</span>}</td>
                 <td className="px-2 py-2.5 font-bold">{r.lessons_done}</td>
                 <td className="px-2 py-2.5 font-bold">{r.places_done}</td>
-                <td className="px-2 py-2.5 font-bold">
-                  <Zap className="mr-0.5 inline size-3.5 text-xp" fill="currentColor" aria-hidden />
-                  {r.xp_total}
-                  <span className="text-stone-400">（{r.xp_week}）</span>
-                </td>
                 <td className="px-2 py-2.5 font-bold">
                   <Flame className="mr-0.5 inline size-3.5 text-flame" aria-hidden />
                   {r.streak}

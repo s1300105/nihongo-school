@@ -8,8 +8,6 @@ import {
   LogOut,
   type LucideIcon,
   Settings,
-  ShoppingBag,
-  Shield,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
@@ -21,8 +19,6 @@ const ICONS = {
   home: House,
   account: UserRound,
   practice: Dumbbell,
-  leagues: Shield,
-  shop: ShoppingBag,
   words: BookA,
   admin: Settings,
   switch: ArrowLeftRight,

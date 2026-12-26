@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin, requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
-import { gradesFrom } from "@/lib/memory";
+import { gradesFrom, missedFrom } from "@/lib/memory";
 import { recordMemory } from "@/lib/server/memory";
 import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
@@ -27,7 +27,7 @@ export async function finishPlaceLesson(
   const saved = await saveOnce(s, key, "lesson", { place: placeId, lesson, correct, total, items: items.slice(0, 500) });
   if (!saved) return NOT_SAVED;
   try {
-    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 200), firsts.slice(0, 200)));
+    if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 200), firsts.slice(0, 200)), missedFrom(tested.slice(0, 200), firsts.slice(0, 200)));
   } catch (e) {
     console.error("memory not saved", e);
   }

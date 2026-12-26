@@ -3,7 +3,8 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
-import { NOTEBOOK } from "./notebook";
+import { NOTEBOOK, PAGES } from "./notebook";
+import { BOX } from "./boxes";
 import { buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
@@ -128,12 +129,27 @@ describe("buildReview", () => {
       expect(kinds.join(",")).toBe([...kinds].sort((a, b) => ["fix", "translate", "essay"].indexOf(a) - ["fix", "translate", "essay"].indexOf(b)).join(","));
       expect(kinds.filter((k) => k === "fix").length).toBeGreaterThanOrEqual(NOTEBOOK.min.fix);
       expect(kinds.filter((k) => k === "fix").length).toBeLessThanOrEqual(NOTEBOOK.max.fix);
-      expect(r.exercises.length).toBeLessThanOrEqual(NOTEBOOK.pages + NOTEBOOK.extra);
+      expect(r.exercises).toHaveLength(PAGES);
       r.tested.forEach((t) => expect(t.length).toBeGreaterThan(0));
       expect(r.notes.every((n) => n === null)).toBe(true);
       // the items said to be reviewed are the ones the pages test
       const tested = new Set(r.tested.flat());
       for (const it of r.items) expect(tested.has(it.code)).toBe(true);
+    }
+  });
+
+  it("takes four pages each from what was missed, learned lately and long ago, however much is due", () => {
+    const seqs = market.map((p) => p.seq);
+    const finished = new Set([...Array.from({ length: 5 }, (_, i) => seqs[0] - 5 + i), ...seqs.slice(0, 4)]);
+    const at = new Map(market.flatMap((p) => [...p.content.words, ...p.content.grammar].map((i) => [i.code, p.seq] as const)));
+    // (with nine places finished the last five are lately: here the market's four, so what is before is of no place built)
+    const all = new Set([...at.keys()]);
+    const items = [...all];
+    for (let seed = 1; seed <= 10; seed++) {
+      const memory = new Map(items.map((c, i) => mem(c, -1 - (i % 9), 5, i % 10 === 0 ? { missed_right: 0, missed_on: "2026-12-01" } : {})));
+      const r = buildReview({ places: market.map((p) => ({ ...p, townNumber: 1 + Math.floor((p.seq - seqs[0]) / 2) })), met: new Set([...met, ...all]), memory, now, seed, gated: false, finished: new Set([...finished, ...seqs]), turn: seed });
+      expect(r.exercises).toHaveLength(PAGES);
+      for (const [box, n] of Object.entries(BOX)) expect(r.boxes!.filter((b) => b === box), box).toHaveLength(n);
     }
   });
 

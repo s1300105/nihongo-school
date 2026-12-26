@@ -20,10 +20,16 @@ export type Memory = {
   lapses: number;
   last_grade: number | null;
   last_review_at: string | null;
-};
+} & Missed;
+
+/** The mark of an item answered wrong (docs/ゲームと学び方.md): how many days in a row it was answered right since
+ * (null: not marked), and the student's day of the mistake or of the last right answer that counted. */
+export type Missed = { missed_right?: number | null; missed_on?: string | null };
+/** On how many different days in a row a missed item is answered right before its mark goes. */
+export const MISSED_DAYS = 2;
 
 /** What a review asks from (its scheduler's own state, most of a row's weight, is only read to grade it). */
-export type Held = Pick<Memory, "code" | "due_at" | "stability" | "lapses" | "last_grade"> & Partial<Pick<Memory, "reps">>;
+export type Held = Pick<Memory, "code" | "due_at" | "stability" | "lapses" | "last_grade"> & Partial<Pick<Memory, "reps" | "last_review_at">> & Missed;
 
 /** The most items one session may write, and the shortest wait before an item is due again (days). */
 export const MEMORY_MAX_ITEMS = 200;
@@ -47,6 +53,30 @@ export function gradesFrom(tested: readonly (readonly string[])[], firsts: reado
   const out = new Map<string, MemoryGrade>();
   for (const [c, t] of tally) out.set(c, t.wrong === 0 ? 3 : t.right === 0 ? 1 : 2);
   return out;
+}
+
+/**
+ * The items a session's wrong answers are mistakes in. `about`: what each question says its mistake would be in (the
+ * pages of Kappa's notebook). Without it, a question about one item is a mistake in that item; one about several (a
+ * sentence) only in those of them that no other question of the session got right.
+ */
+export function missedFrom(tested: readonly (readonly string[])[], firsts: readonly (boolean | null | undefined)[], about?: readonly (readonly string[])[]): Set<string> {
+  const out = new Set<string>();
+  const right = new Set(tested.flatMap((codes, i) => (firsts[i] ? codes : [])));
+  tested.forEach((codes, i) => {
+    if (firsts[i] !== false) return;
+    for (const c of about ? (about[i] ?? []) : codes) if (about || codes.length === 1 || !right.has(c)) out.add(c);
+  });
+  return out;
+}
+
+/** The mark after a session on the student's day `today` (YYYY-MM-DD) that tested the item. A right answer counts once a
+ * day, and not on the day of the mistake. */
+export function markAfter(before: Missed | undefined, missed: boolean, allRight: boolean, today: string): Required<Missed> {
+  if (missed) return { missed_right: 0, missed_on: today };
+  const now = { missed_right: before?.missed_right ?? null, missed_on: before?.missed_on ?? null };
+  if (now.missed_right === null || !allRight || (now.missed_on !== null && now.missed_on >= today)) return now;
+  return now.missed_right + 1 >= MISSED_DAYS ? { missed_right: null, missed_on: null } : { missed_right: now.missed_right + 1, missed_on: today };
 }
 
 let schedulerPromise: ReturnType<typeof DefaultScheduler> | null = null;

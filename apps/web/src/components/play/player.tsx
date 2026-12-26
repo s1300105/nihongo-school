@@ -217,12 +217,12 @@ function Play({
     if (!graded || checked || !answer.current.ready) return;
     const right = answer.current.right;
     if (!given.current.has(index) && answer.current.given !== undefined) given.current.set(index, answer.current.given);
-    // (a page of Kappa's notebook is put right on the spot, not asked again)
-    record(right, x?.kind !== "mark");
+    // (Kappa's notebook has as many pages as it says: each is put right on the spot, not asked again)
+    record(right, !exercises.some(isPage));
     if (right && hasMistake(x)) setMended((m) => new Set(m).add(pos));
     if (!once) setResult({ right, correct: answer.current.correct, hint: answer.current.hint });
     setChecked(true);
-  }, [graded, checked, record, x, once, index, pos]);
+  }, [graded, checked, record, exercises, x, once, index, pos]);
 
   // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
   // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).

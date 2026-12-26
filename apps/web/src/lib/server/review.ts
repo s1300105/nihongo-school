@@ -9,7 +9,7 @@ import { entriesIn } from "@/lib/glossary";
 import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
 import { GATE_RANKS, gateState, isGateRank } from "./gate";
 import { allRows } from "./rows";
-import { rankContent, rankItems } from "./syllabus";
+import { rankContent, rankItems, syllabusPlaces } from "./syllabus";
 import { belowRank } from "./taught";
 
 /** After a failed test at the tengu's gate, until a review is done (the gate waits for it): what that test missed,
@@ -38,7 +38,7 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 export async function loadMemoryState(s: Session, want?: string) {
   const [{ data: seen }, { data: rows }, gates] = await Promise.all([
     allRows((from, to) => s.supabase.from("item_exposures").select("rank, code, seen").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
-    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
+    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade, last_review_at, missed_right, missed_on").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
     Promise.all(GATE_RANKS.map(async (r) => ({ rank: r, state: await gateState(s, r) }))),
   ]);
   const byRank = new Map<string, Set<string>>();
@@ -59,7 +59,7 @@ export async function loadMemoryState(s: Session, want?: string) {
   const rank = due.find((r) => r.rank === want)?.rank ?? waiting ?? pickRank(ranks, memoryOf, now) ?? mostMet(byRank);
   if (!rank) return null;
   const met = byRank.get(rank)!;
-  const places: PlaceData[] = [...(await rankContent(s, rank))];
+  const places = [...(await rankContent(s, rank))];
   const memory = new Map(((rows ?? []) as (Held & { rank: string })[]).filter((m) => m.rank === rank).map((m) => [m.code, m]));
   const seenMap = new Map((seen ?? []).filter((x) => x.rank === rank).map((x) => [x.code, x.seen as number]));
   return { rank, met, places, memory, seenMap, others: due.filter((r) => r.rank !== rank), answered };
@@ -103,8 +103,8 @@ export async function loadReview(s: Session, want?: string) {
   if (!st) return null;
   const { gated, known } = isGated(st);
   const seed = st.answered;
-  const [first, below] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank)]);
-  const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first });
+  const [first, below, road] = await Promise.all([missedAtGate(s, st.rank), belowRank(s, st.rank), gated ? undefined : onTheRoad(s, st.rank)]);
+  const built = buildReview({ places: st.places, met: st.met, known: below, memory: st.memory, now: new Date(), seed, gated, first, ...road });
   const glossary = glossaryOf(st.places, st.rank, st.seenMap, undefined, notTaughtYet(st.places, (w) => st.met.has(w.code)));
   const gate: ScriptGateData | null = gated
     ? {
@@ -115,6 +115,20 @@ export async function loadReview(s: Session, want?: string) {
       }
     : null;
   return { rank: st.rank, gated, glossary: entriesIn([built.exercises, built.notes], glossary), gate, ...built };
+}
+
+/** Where the student is, for the boxes of Kappa's notebook (lib/lesson/boxes.ts): the places finished (their last lesson
+ * is), and how many reviews of the rank came before. */
+async function onTheRoad(s: Session, rank: string): Promise<{ finished: Set<number>; turn: number }> {
+  const [places, { data: runs }, { count }] = await Promise.all([
+    syllabusPlaces(s),
+    allRows<{ place_id: string }>((from, to) =>
+      s.supabase.from("place_runs").select("place_id").eq("student_id", s.userId).eq("lesson", 3).not("finished_at", "is", null).order("id").range(from, to),
+    ),
+    s.supabase.from("memory_reviews").select("id", { count: "exact", head: true }).eq("student_id", s.userId).eq("rank", rank),
+  ]);
+  const done = new Set((runs ?? []).map((r) => r.place_id));
+  return { finished: new Set(places.filter((p) => p.rank === rank && done.has(p.id)).map((p) => p.seq)), turn: count ?? 0 };
 }
 
 /** Whether an item is taught in a place that teaches kana (Kappa's Pond). */

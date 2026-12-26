@@ -3,7 +3,7 @@
  * sentence's tiles and tags) into public.syllabus_content. Run from apps/web:
  *
  *   pnpm exec tsx scripts/syllabus-content.ts                 # check every file
- *   pnpm exec tsx scripts/syllabus-content.ts 2-1 2-2         # check some
+ *   pnpm exec tsx scripts/syllabus-content.ts n5-2-1 n5-2-2   # check some
  *   pnpm exec tsx scripts/syllabus-content.ts --sql > /tmp/content.sql
  *   pnpm exec tsx scripts/syllabus-content.ts --json > /tmp/content.json   # [{ town, place, content }]
  *   pnpm exec tsx scripts/syllabus-content.ts --warnings      # also what falls short of the aims (not errors yet)
@@ -20,18 +20,21 @@ import { join } from "node:path";
 import { writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 
+import { parseCode, placeCode } from "@/lib/lesson/code";
 import { buildPlace, meaningClashes, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
 const args = process.argv.slice(2);
-const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : "n5";
+const codes = args.flatMap((a) => parseCode(a) ?? []);
+const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : (codes[0]?.rank ?? "n5");
+if (codes.some((c) => c.rank !== RANK || !c.place || c.n)) throw new Error(`name places of ${RANK} (${RANK}-2-1)`);
 if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
 const sql = args.includes("--sql");
 const json = args.includes("--json");
 const apply = args.includes("--apply");
 const diff = apply || args.includes("--diff");
 const showWarnings = args.includes("--warnings");
-const only = new Set(args.filter((a) => /^\d+-\d+$/.test(a)));
+const only = new Set([...codes.map((c) => placeCode(RANK, c.town, c.place!)), ...args.filter((a) => /^\d+-\d+$/.test(a)).map((a) => `${RANK}-${a}`)]);
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
 
@@ -60,11 +63,11 @@ async function reflect(out: { town: number; place: number; built: BuiltPlace }[]
   const rows: Row[] = await rest("select=place_id,updated_at,content,place:syllabus_places!inner(number,town:syllabus_towns!inner(rank,number))");
   const todo = out.flatMap(({ town, place, built }) => {
     const row = rows.find((r) => r.place.town.rank === RANK && r.place.town.number === town && r.place.number === place);
-    if (!row) throw new Error(`${town}-${place} is not in the database yet; load it with --sql`);
+    if (!row) throw new Error(`${RANK}-${town}-${place} is not in the database yet; load it with --sql`);
     const content: unknown = JSON.parse(JSON.stringify(built)); // (as the database keeps it: no undefined)
     const changed = changes(row.content, content);
-    if (changed.length) console.log(changed.map((c) => `${town}-${place}/${c}`).join("\n"));
-    return changed.length ? [{ name: `${town}-${place}`, row, content }] : [];
+    if (changed.length) console.log(changed.map((c) => `${RANK}-${town}-${place}/${c}`).join("\n"));
+    return changed.length ? [{ name: `${RANK}-${town}-${place}`, row, content }] : [];
   });
   console.error(`${todo.length} of ${out.length} places differ`);
   if (!apply || !todo.length) return;
@@ -93,10 +96,10 @@ async function main() {
   let bad = 0;
   const warned: string[] = [];
   for (const [town, number, file] of placeFiles(RANK)) {
-    if (only.size && !only.has(`${town}-${number}`)) continue;
+    if (only.size && !only.has(placeCode(RANK, town, number))) continue;
     const place = places.find((p) => p.town === town && p.number === number);
     if (!place) {
-      console.error(`${town}-${number}: no such place`);
+      console.error(`${RANK}-${town}-${number}: no such place`);
       bad++;
       continue;
     }
@@ -106,7 +109,7 @@ async function main() {
       bad++;
       console.error(errors.join("\n"));
     } else if (!sql && !json && !diff) {
-      console.error(`${town}-${number} ok: ${built.sentences.length} sentences, ${built.words.length} words`);
+      console.error(`${RANK}-${town}-${number} ok: ${built.sentences.length} sentences, ${built.words.length} words`);
     }
     out.push({ town, place: number, built });
   }
@@ -117,10 +120,10 @@ async function main() {
       const earlier = await offlineTagger(rank);
       for (const [town, number, file] of placeFiles(rank)) {
         const place = earlier.places.find((p) => p.town === town && p.number === number)!;
-        before.push({ name: `${rank.toUpperCase()} ${town}-${number}`, ...(await buildPlace(place, file, earlier.tag, { kanaBefore: kanaBefore(earlier.places, place.seq) })).built });
+        before.push({ name: placeCode(rank, town, number), ...(await buildPlace(place, file, earlier.tag, { kanaBefore: kanaBefore(earlier.places, place.seq) })).built });
       }
     }
-    const clashes = meaningClashes([...before, ...out.map(({ town, place, built }) => ({ name: `${RANK.toUpperCase()} ${town}-${place}`, ...built }))]);
+    const clashes = meaningClashes([...before, ...out.map(({ town, place, built }) => ({ name: placeCode(RANK, town, place), ...built }))]);
     if (clashes.length) {
       console.error(clashes.join("\n"));
       bad++;

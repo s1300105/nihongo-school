@@ -1,14 +1,14 @@
-import { Flame, Shield, Zap } from "lucide-react";
+import { Flame } from "lucide-react";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { JourneyMap } from "@/components/journey/map";
-import { btn, Ring, Tile } from "@/components/game/ui";
+import { btn, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
-import { tierOf } from "@/lib/game";
 import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, walkingRank } from "@/lib/journey";
 import { introductionOf } from "@/lib/friends";
 import { loadGame } from "@/lib/server/game";
+import { isAdmin } from "@/lib/roles";
 import { openAllFor } from "@/lib/server/path";
 import { startFromZero } from "../placement/actions";
 import { Submit } from "../placement/submit";
@@ -18,16 +18,13 @@ import { loadPlaceProgress } from "@/lib/server/places";
 import { must } from "@/lib/server/rows";
 import type { YokaiId } from "@/lib/mascot";
 
-type LeagueRow = { tier: number; place: number; name: string; xp: number; is_me: boolean };
-
 export default async function Home({ searchParams }: { searchParams: Promise<{ town?: string; arrive?: string; meet?: string; journey?: string }> }) {
   const { town: townParam, arrive, meet: meetParam, journey } = await searchParams;
   const s = await requireSession();
   // (all at once: a student without a level yet, for whom only the first is needed, comes here once)
-  const [{ data: student }, { g }, { data: league }, all, { data: gates }, meets] = await Promise.all([
+  const [{ data: student }, { g }, all, { data: gates }, meets] = await Promise.all([
     must(s.supabase.from("students").select("level").eq("id", s.userId).single()),
     loadGame(s),
-    s.supabase.rpc("my_league"),
     loadPlaceProgress(s, BUILT_RANKS),
     // the gates passed, for the journey's overview
     must(s.supabase.from("gate_runs").select("rank").eq("student_id", s.userId).eq("passed", true)),
@@ -59,11 +56,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     );
   }
 
-  const board = (league ?? []) as LeagueRow[];
-  const me = board.find((r) => r.is_me);
-  const tier = tierOf(g.league_tier);
-  const goalMet = g.today_xp >= g.daily_goal;
-
   // The journey through the regions' towns, each a 3D map whose places hold three lessons each (docs/世界観.md,
   // docs/ゲームと学び方.md). A student walks their rank's region once its lessons are in (lib/journey.ts walkingRank).
   // The town shown is the one where the student is now, or one picked from the region's map: a town reached, any
@@ -93,7 +85,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
   const stops = placeStops(
     progress.filter((p) => p.town === town.number),
     nowPlace,
-    { openAll },
+    { openAll, codes: isAdmin(s.roles) },
   );
   // A yokai waiting on the road in this town (a place done, its meeting not had yet): the next walk stops for it.
   // An admin can try it with ?meet=1.
@@ -138,53 +130,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
       </div>
 
       <aside className="hidden space-y-4 lg:block">
-        <Tile className="flex items-center gap-4">
-          <Ring value={g.today_xp} max={g.daily_goal} size={64}>
-            <Zap className="size-6 text-xp" fill="currentColor" aria-hidden />
-          </Ring>
-          <div className="min-w-0">
-            <p className="text-sm font-extrabold tracking-wide text-stone-400 uppercase">Daily goal</p>
-            <p className="text-xl font-black">
-              {g.today_xp}
-              <span className="text-stone-400">/{g.daily_goal} XP</span>
-            </p>
-            {goalMet ? <p className="text-sm font-bold text-kappa-strong">Done for today!</p> : null}
-          </div>
-        </Tile>
-
-        <Tile>
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 font-extrabold">
-              <span className={`size-6 rounded-lg bg-gradient-to-br ${tier.color}`} aria-hidden /> {tier.name} league
-            </p>
-            <Link href="/leagues" className="text-sm font-extrabold text-sky uppercase">
-              View
-            </Link>
-          </div>
-          {board.length ? (
-            <ol className="mt-3 space-y-1.5">
-              {board.slice(0, 3).map((r) => (
-                <li key={r.place} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-bold ${r.is_me ? "bg-kappa-soft text-kappa-strong" : ""}`}>
-                  <span className="w-4 text-stone-400">{r.place}</span>
-                  <span className="flex-1 truncate">{r.name}</span>
-                  <span className="text-stone-500">{r.xp} XP</span>
-                </li>
-              ))}
-              {me && me.place > 3 ? (
-                <li className="flex items-center gap-3 rounded-xl bg-kappa-soft px-2 py-1.5 text-sm font-bold text-kappa-strong">
-                  <span className="w-4">{me.place}</span>
-                  <span className="flex-1 truncate">{me.name}</span>
-                  <span>{me.xp} XP</span>
-                </li>
-              ) : null}
-            </ol>
-          ) : (
-            <p className="mt-3 flex items-center gap-2 text-sm font-bold text-stone-500">
-              <Shield className="size-4" aria-hidden /> Earn XP to join this week&apos;s league.
-            </p>
-          )}
-        </Tile>
-
         <Tile className="flex items-center gap-3">
           <Mascot character="chochin" action={g.practiced_today ? "fun" : "sleep"} size={76} />
           <div>

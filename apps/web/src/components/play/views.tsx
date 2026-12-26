@@ -11,7 +11,8 @@ import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
 import { toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
-import { tileSpeech, type Voice, voiceOfSpeaker } from "@/lib/speech";
+import { optionSays, pairSays } from "@/lib/lesson/ahead";
+import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
@@ -87,7 +88,7 @@ export function optionClass(state: keyof typeof WOOD) {
 }
 
 /** Four options to pick from (keys 1–4). */
-function Options({ options, ja, picked, setPicked, checked, answer, readings }: { options: string[]; ja: boolean; readings?: Record<string, string>; picked: number | null; setPicked: (n: number) => void; checked: boolean; answer: number }) {
+function Options({ options, ja, asksReading, picked, setPicked, checked, answer, readings }: { options: string[]; ja: boolean; asksReading?: true; readings?: Record<string, string>; picked: number | null; setPicked: (n: number) => void; checked: boolean; answer: number }) {
   const show = useShow();
   const ruby = useRuby();
   useEffect(() => {
@@ -114,7 +115,7 @@ function Options({ options, ja, picked, setPicked, checked, answer, readings }: 
               onClick={() => {
                 setPicked(i);
                 play("tap");
-                if (ja) speak(o);
+                if (ja) speak(optionSays({ asksReading }, o));
               }}
               aria-pressed={i === picked}
               className={`${optionClass(state)} low:py-2 flat:h-full`}
@@ -167,7 +168,7 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
   const ruby = useRuby();
   const gate = useGate();
   useEffect(() => {
-    speak(p.expression);
+    speak(wordSpeechText(p.expression));
   }, [p.expression]);
   return (
     <div className="space-y-6 flat:space-y-3">
@@ -175,7 +176,7 @@ function PhraseCard({ p }: { p: Extract<Exercise, { kind: "intro" }>["phrase"] }
         <Sparkles className="size-4" aria-hidden /> New phrase
       </p>
       <div className="flex items-center gap-4">
-        <SpeakButton text={p.expression} />
+        <SpeakButton text={wordSpeechText(p.expression)} />
         <div className="min-w-0 flex-1">
           <p className="jp text-3xl font-bold leading-tight sm:text-4xl">{show(p.expression)}</p>
           {gate ? (
@@ -299,7 +300,7 @@ export function ChoiceView({ x, checked, onAnswer }: { x: Extract<Exercise, { ki
         </span>
       </Asks>
       ) : null}
-      <Options options={x.options} readings={x.readings} ja={x.optionsJa} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
+      <Options options={x.options} readings={x.readings} ja={x.optionsJa} asksReading={x.asksReading} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked && x.sayAfter ? <HearIt text={x.sayAfter} spoken={x.spoken} /> : null}
     </div>
   );
@@ -629,7 +630,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
                 disabled={found.has(p.en)}
                 onClick={() => {
                   setLeft(i);
-                  speak(p.ja);
+                  speak(pairSays(p));
                 }}
                 aria-pressed={left === i}
                 className={`jp ${show(p.ja).length <= 4 ? "text-2xl" : show(p.ja).length <= 8 ? "text-lg" : "text-[16px] leading-snug"} ${cell(found.has(p.en), left === i, miss?.l === i)}`}
@@ -962,8 +963,8 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
   const ruby = useRuby();
   const cards = useMemo(() => {
     const all = x.pairs.flatMap((p, i) => [
-      { pair: i, side: "ja" as const, text: p.ja, reading: p.reading },
-      { pair: i, side: "en" as const, text: p.en, reading: undefined, picture: p.picture },
+      { pair: i, side: "ja" as const, text: p.ja, says: pairSays(p), reading: p.reading },
+      { pair: i, side: "en" as const, text: p.en, says: "", reading: undefined, picture: p.picture },
     ]);
     // A fixed shuffle per exercise, so a re-render does not move the cards.
     let h = 7;
@@ -982,7 +983,7 @@ export function MemoryView({ x, onDone }: { x: Extract<Exercise, { kind: "memory
     if (open.length === 2 || open.includes(i) || found.has(cards[i].pair)) return;
     const next = [...open, i];
     setOpen(next);
-    if (cards[i].side === "ja") speak(cards[i].text);
+    if (cards[i].side === "ja") speak(cards[i].says);
     else play("tap");
     const face = <span lang={cards[i].side === "ja" ? "ja" : undefined}>{cards[i].text}</span>;
     if (next.length < 2) return setSaid(face);
@@ -1050,7 +1051,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   const [now, setNow] = useState(-1);
   const [heard, setHeard] = useState(false);
   const alone = x.lines.length === 1;
-  const what = alone ? "Play the sentence" : "Play the conversation";
+  const label = now >= 0 ? (alone ? "Listen…" : `Line ${now + 1} of ${x.lines.length}`) : heard ? "Listen again" : "Tap to listen";
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.options[x.answer] });
   }, [picked, x, onAnswer]);
@@ -1064,20 +1065,12 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>Listen and answer</Title>
-      <div className={`flex items-center gap-4 rounded-3xl p-4 ${CARD}`}>
-        <button
-          type="button"
-          onClick={playAll}
-          aria-label={what}
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5"
-        >
+      <button type="button" onClick={playAll} className={`group flex w-full items-center gap-4 rounded-3xl p-4 text-left ${CARD}`}>
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition group-hover:-translate-y-0.5 group-active:translate-y-0.5">
           <PlayIcon className="ml-1 size-7" fill="currentColor" aria-hidden />
-        </button>
-        <div className="min-w-0">
-          <p className="font-extrabold text-stone-700">{heard ? (now >= 0 ? (alone ? "Listen…" : `Line ${now + 1} of ${x.lines.length}`) : "Play it again if you like") : what}</p>
-          <p className="text-sm font-semibold text-stone-400">{alone ? "No text until you answer" : `${x.lines.length} lines · no text until you answer`}</p>
-        </div>
-      </div>
+        </span>
+        <span className="text-lg font-extrabold text-stone-700">{label}</span>
+      </button>
       <p className="text-xl font-extrabold text-stone-800">{x.question}</p>
       <Options options={x.options} ja={false} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked ? (

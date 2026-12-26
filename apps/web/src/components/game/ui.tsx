@@ -1,6 +1,4 @@
-/** Game pieces: the buttons, a progress ring, the cucumber. */
-
-import { BrushRing } from "@/components/journey/brush-ring";
+/** Game pieces: the buttons, the tile, the cucumber. */
 
 const press =
   "inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-extrabold tracking-wide transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none select-none";
@@ -20,25 +18,11 @@ export const btn = {
 };
 
 /** A card that sits on the page like a tile. */
-export function Tile({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border-2 border-stone-200 bg-white p-5 ${className}`}>{children}</section>;
+export function Tile({ children, id, className = "" }: { children: React.ReactNode; id?: string; className?: string }) {
+  return <section id={id} className={`rounded-3xl border-2 border-stone-200 bg-white p-5 ${className}`}>{children}</section>;
 }
 
-/** A ring that fills as `value` approaches `max`: one stroke of the brush round a piece of washi, as on the map's squares. */
-export function Ring({ value, max, size = 44, color = "var(--color-xp)", children }: { value: number; max: number; size?: number; color?: string; children?: React.ReactNode }) {
-  const ratio = max > 0 ? Math.min(1, value / max) : 0;
-  return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
-      <svg viewBox="4 4 40 40" className="absolute inset-0 size-full" aria-hidden>
-        <circle cx="24" cy="24" r="17.8" fill="none" stroke="#e2d5b8" strokeWidth="2.6" />
-        {ratio > 0 ? <BrushRing ratio={ratio} color={color} /> : null}
-      </svg>
-      <span className="relative flex items-center justify-center">{children}</span>
-    </span>
-  );
-}
-
-/** The cucumber: the game's money. */
+/** The cucumber: what a student collects. */
 export function Cucumber({ className = "size-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>

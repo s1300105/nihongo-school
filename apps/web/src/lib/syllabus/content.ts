@@ -40,6 +40,7 @@
  *
  * Pure: the caller gives a tagger that runs the tokenizer and the syllabus check for a place.
  */
+import { placeCode } from "@/lib/lesson/code";
 import { canRead, knownFrom, romajiOf } from "@/lib/lesson/script";
 import { MAX_PRACTICE, practiceOf } from "@/lib/lesson/order";
 import { LEXICAL_GRAMMAR, type Problem } from "./check";
@@ -71,6 +72,7 @@ export type PlaceItem = {
   pos?: string;
 };
 export type SyllabusPlace = {
+  rank: string;
   seq: number;
   town: number;
   townJa: string;
@@ -412,7 +414,7 @@ export async function buildPlace(
 ): Promise<{ errors: string[]; warnings: string[]; built: BuiltPlace }> {
   const errors: string[] = [];
   const warnings: string[] = [];
-  const where = `${place.townJa} ${place.number}`;
+  const where = placeCode(place.rank, place.town, place.number);
   const lesson = lessonOf(place, file);
   const words = place.items.filter((i) => i.kind === "word");
   const grammar = place.items.filter((i) => i.kind === "grammar");

@@ -19,7 +19,7 @@ export default async function QuizPick() {
   const metOk = counts.met >= QUIZ_MIN_WORDS;
   return (
     <div className="space-y-6">
-      <p className="font-bold text-stone-500">Ten questions, four choices each. The first three quizzes a day earn XP.</p>
+      <p className="font-bold text-stone-500">Ten questions, four choices each.</p>
       <Link
         href={metOk ? "/quiz?source=met" : "/home"}
         className="group flex items-center gap-4 rounded-3xl bg-[#3f5a3a] p-5 text-white shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5"

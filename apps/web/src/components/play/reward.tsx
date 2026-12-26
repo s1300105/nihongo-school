@@ -1,9 +1,9 @@
 "use client";
 
-import { Flame, Target, Timer, Zap } from "lucide-react";
+import { Flame, Target, Timer } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { btn, Cucumber, Ring } from "@/components/game/ui";
+import { btn, Cucumber } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import type { Reward } from "@/lib/game";
 import type { KappaAction } from "@/lib/mascot";
@@ -28,21 +28,21 @@ function Count({ to, ms = 700 }: { to: number; ms?: number }) {
 
 function Stat({ label, color, icon, children, delay }: { label: string; color: string; icon: React.ReactNode; children: React.ReactNode; delay: number }) {
   return (
-    <div className="animate-rise overflow-hidden rounded-2xl border-2 text-center" style={{ borderColor: color, animationDelay: `${delay}ms` }}>
-      <p className="py-1 text-xs font-extrabold tracking-wider text-white uppercase" style={{ background: color }}>
+    <div className="animate-rise @container min-w-0 max-w-40 flex-1 overflow-hidden rounded-2xl border-2 text-center" style={{ borderColor: color, animationDelay: `${delay}ms` }}>
+      <p className="py-1 text-[min(0.75rem,12.5cqw)] leading-4 font-extrabold tracking-wide text-white uppercase" style={{ background: color }}>
         {label}
       </p>
-      <p className="flex items-center justify-center gap-1.5 py-3 text-[clamp(1.1rem,6vw,1.5rem)] font-black" style={{ color }}>
-        {/* (on a narrow screen with large text, the number alone) */}
-        <span className="hidden shrink-0 min-[22rem]:block">{icon}</span>
+      <p className="flex items-center justify-center gap-1.5 py-3 text-[min(1.5rem,23cqw)] font-black" style={{ color }}>
+        {/* (in a card narrow for its text, a small phone or large letters, the number alone) */}
+        <span className="hidden shrink-0 @min-[6rem]:block">{icon}</span>
         {children}
       </p>
     </div>
   );
 }
 
-type Screen = "summary" | "streak" | "goal" | "achievements";
-const MOVE: Record<Screen, KappaAction> = { summary: "spinpose", streak: "joy", goal: "twirl", achievements: "mie" };
+type Screen = "summary" | "streak";
+const MOVE: Record<Screen, KappaAction> = { summary: "spinpose", streak: "joy" };
 
 /** How big the kappa may be drawn: smaller where the screen is short for its text (a small phone, large letters). */
 function kappaSize(summary: boolean) {
@@ -53,8 +53,8 @@ function kappaSize(summary: boolean) {
 }
 
 /**
- * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today) or the daily goal
- * (when it was just met; both share a screen) and new achievements. Three screens at most: the student wants to go on.
+ * The end of a lesson, practice or talk: what was earned, then the streak (when it grew today). Two screens at most: the
+ * student wants to go on.
  */
 export function RewardScreens({
   reward,
@@ -76,11 +76,17 @@ export function RewardScreens({
   more?: { href: string; label: string };
 }) {
   const grew = reward.streak > reward.streak_before;
-  const met = reward.today_xp >= reward.daily_goal && reward.today_xp - reward.xp < reward.daily_goal;
-  const screens: Screen[] = [
-    "summary",
-    ...(grew ? (["streak"] as const) : met ? (["goal"] as const) : []),
-    ...(reward.achievements.length ? (["achievements"] as const) : []),
+  const screens: Screen[] = grew ? ["summary", "streak"] : ["summary"];
+  // What was earned and how it went, three at most: with no cucumbers this time, the streak stands in for them.
+  const streak = { label: "Streak", color: "var(--color-flame)", icon: <Flame className="size-6" fill="currentColor" aria-hidden />, children: reward.streak };
+  const stats = [
+    reward.coins ? { label: "Cucumbers", color: "var(--color-kappa)", icon: <Cucumber className="size-6" />, children: <Count to={reward.coins} /> } : streak,
+    ...(accuracy !== null ? [{ label: "Right", color: "var(--color-gold)", icon: <Target className="size-6" aria-hidden />, children: <><Count to={accuracy} />%</> }] : []),
+    ...(seconds !== null
+      ? [{ label: "Time", color: "var(--color-sky)", icon: <Timer className="size-6" aria-hidden />, children: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }]
+      : reward.coins
+        ? [streak]
+        : []),
   ];
   const [i, setI] = useState(0);
   const screen = screens[i];
@@ -106,12 +112,8 @@ export function RewardScreens({
   useEffect(() => go.current?.focus({ preventScroll: true }), [i]);
   const gist =
     screen === "summary"
-      ? `${title} ${[`${reward.xp} XP`, accuracy !== null ? `${accuracy}% right` : "", reward.coins ? `${reward.coins} cucumbers` : ""].filter(Boolean).join(", ")}`
-      : screen === "streak"
-        ? `${reward.streak} day streak!${met ? " Daily goal done!" : ""}`
-        : screen === "goal"
-          ? `Daily goal done! ${reward.today_xp} of ${reward.daily_goal} XP today.`
-          : `Achievement unlocked! ${reward.achievements.map((a) => `${a.title}, level ${a.level}`).join(". ")}`;
+      ? `${title} ${[accuracy !== null ? `${accuracy}% right` : "", reward.coins ? `${reward.coins} cucumbers` : ""].filter(Boolean).join(", ")}`
+      : `${reward.streak} day streak!`;
   const last = i === screens.length - 1;
   const next = last ? (
     onContinue ? (
@@ -143,37 +145,14 @@ export function RewardScreens({
         <Mascot action={MOVE[screen]} once then="fun" size={kappaSize(screen === "summary")} />
         {screen === "summary" ? (
           <>
-            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">{title}</h1>
-            <div className="grid w-full max-w-md grid-cols-3 gap-3">
-              <Stat label="XP" color="var(--color-xp)" icon={<Zap className="size-6" fill="currentColor" aria-hidden />} delay={100}>
-                <Count to={reward.xp} />
-              </Stat>
-              {accuracy !== null ? (
-                <Stat label="Right" color="var(--color-kappa)" icon={<Target className="size-6" aria-hidden />} delay={250}>
-                  <Count to={accuracy} />%
-                </Stat>
-              ) : (
-                <Stat label="Cucumbers" color="var(--color-kappa)" icon={<Cucumber className="size-6" />} delay={250}>
-                  <Count to={reward.coins} />
-                </Stat>
-              )}
-              {seconds !== null ? (
-                <Stat label="Time" color="var(--color-sky)" icon={<Timer className="size-6" aria-hidden />} delay={400}>
-                  {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
-                </Stat>
-              ) : (
-                <Stat label="Streak" color="var(--color-flame)" icon={<Flame className="size-6" fill="currentColor" aria-hidden />} delay={400}>
-                  {reward.streak}
-                </Stat>
-              )}
+            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-gold">{title}</h1>
+            <div className="flex w-full max-w-md justify-center gap-3">
+              {stats.map((s, n) => (
+                <Stat key={s.label} {...s} delay={100 + n * 150} />
+              ))}
             </div>
-            {reward.coins && accuracy !== null ? (
-              <p className="animate-rise flex items-center gap-2 rounded-2xl bg-kappa-soft px-4 py-2 font-extrabold text-kappa-strong" style={{ animationDelay: "550ms" }}>
-                <Cucumber className="size-6" /> +{reward.coins}
-              </p>
-            ) : null}
           </>
-        ) : screen === "streak" ? (
+        ) : (
           <>
             <div className="relative animate-pop">
               <Flame className="size-[min(10rem,24dvh)] text-flame" fill="currentColor" strokeWidth={1.2} aria-hidden />
@@ -183,36 +162,6 @@ export function RewardScreens({
             </div>
             <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-flame">{reward.streak} day streak!</h1>
             <p className="max-w-xs font-bold text-stone-500">{reward.streak === 1 ? "Day one. Come back tomorrow to keep it going." : "Keep it going tomorrow."}</p>
-            {met ? (
-              <p className="animate-rise flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-2 font-extrabold text-stone-700" style={{ animationDelay: "550ms" }}>
-                <Zap className="size-6 shrink-0 text-xp" fill="currentColor" aria-hidden /> Daily goal done!
-              </p>
-            ) : null}
-          </>
-        ) : screen === "goal" ? (
-          <>
-            <Ring value={1} max={1} size={150}>
-              <Zap className="size-16 text-xp" fill="currentColor" aria-hidden />
-            </Ring>
-            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black text-xp">Daily goal done!</h1>
-            <p className="font-bold text-stone-500">
-              {reward.today_xp} / {reward.daily_goal} XP today
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 className="text-[clamp(1.4rem,7.5vw,1.875rem)] leading-tight font-black">Achievement unlocked!</h1>
-            <ul className="w-full max-w-sm space-y-3">
-              {reward.achievements.map((a, n) => (
-                <li key={a.key} className="animate-rise flex items-center gap-4 rounded-2xl border-2 border-xp bg-amber-50 p-4 text-left" style={{ animationDelay: `${n * 150}ms` }}>
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-xp text-lg font-black text-amber-950">{a.level}</span>
-                  <span>
-                    <span className="block text-lg font-black">{a.title}</span>
-                    <span className="block text-sm font-bold text-stone-500">Level {a.level}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </>
         )}
       </div>

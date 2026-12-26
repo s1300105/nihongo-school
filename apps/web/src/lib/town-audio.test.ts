@@ -30,7 +30,7 @@ describe("a town's recordings", () => {
   it("have the welcome of this town only, and keep a tile that is also a yokai's name", () => {
     const withName = [...places, place(4, 1, { sentences: [{ ja: "きつねです。", tiles: ["きつね", "です"] }] })];
     const four = townRecordings("n5", withName, 4);
-    expect(four.find((r) => r.text === "きつね")?.where).toBe("場所 4-1");
+    expect(four.find((r) => r.text === "きつね")?.where).toBe("n5-4-1");
     const welcomes = (rank: "n5" | "n4", town: number) => arrivalLines(ARRIVALS[rank][town]).map(([ja, voice]) => speechPath(ja, voice));
     const has = (list: { path: string }[], paths: string[]) => list.some((r) => paths.includes(r.path));
     expect(has(four, welcomes("n5", 4))).toBe(true);

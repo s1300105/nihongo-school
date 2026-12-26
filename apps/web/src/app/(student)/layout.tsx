@@ -20,7 +20,6 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const nav: NavItem[] = [
     { href: "/home", label: "Learn", icon: "home" },
     { href: "/practice", label: "Practice", icon: "practice" },
-    { href: "/leagues", label: "Leagues", icon: "leagues" },
     { href: "/vocabulary", label: "Words", icon: "words" },
     { href: "/profile", label: "Profile", icon: "account" },
     // An admin has the same screens as a student, and one more: the admin pages.

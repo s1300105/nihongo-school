@@ -1050,7 +1050,7 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   const [now, setNow] = useState(-1);
   const [heard, setHeard] = useState(false);
   const alone = x.lines.length === 1;
-  const what = alone ? "Play the sentence" : "Play the conversation";
+  const label = now >= 0 ? (alone ? "Listen…" : `Line ${now + 1} of ${x.lines.length}`) : heard ? "Listen again" : "Tap to listen";
   useEffect(() => {
     onAnswer({ ready: picked !== null, right: picked === x.answer, correct: x.options[x.answer] });
   }, [picked, x, onAnswer]);
@@ -1064,20 +1064,12 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   return (
     <div className="space-y-6 flat:space-y-3">
       <Title>Listen and answer</Title>
-      <div className={`flex items-center gap-4 rounded-3xl p-4 ${CARD}`}>
-        <button
-          type="button"
-          onClick={playAll}
-          aria-label={what}
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition hover:-translate-y-0.5 active:translate-y-0.5"
-        >
+      <button type="button" onClick={playAll} className={`group flex w-full items-center gap-4 rounded-3xl p-4 text-left ${CARD}`}>
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#3f5a3a] text-[#fffaf0] shadow-[0_4px_0_#2a3d27] transition group-hover:-translate-y-0.5 group-active:translate-y-0.5">
           <PlayIcon className="ml-1 size-7" fill="currentColor" aria-hidden />
-        </button>
-        <div className="min-w-0">
-          <p className="font-extrabold text-stone-700">{heard ? (now >= 0 ? (alone ? "Listen…" : `Line ${now + 1} of ${x.lines.length}`) : "Play it again if you like") : what}</p>
-          <p className="text-sm font-semibold text-stone-400">{alone ? "No text until you answer" : `${x.lines.length} lines · no text until you answer`}</p>
-        </div>
-      </div>
+        </span>
+        <span className="text-lg font-extrabold text-stone-700">{label}</span>
+      </button>
       <p className="text-xl font-extrabold text-stone-800">{x.question}</p>
       <Options options={x.options} ja={false} picked={picked} setPicked={setPicked} checked={checked} answer={x.answer} />
       {checked ? (

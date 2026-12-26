@@ -115,7 +115,7 @@
     "who": "tanuki",
     "about": "Tanuki pops out from behind a fish stall, offering to carry things.",
     "lines": [
-      ["tanuki", "おはよう！荷物、重いでしょう。運んであげるよ。", "Morning! That luggage is heavy, right? I'll carry it for you."],
+      ["tanuki", "おはよう！荷物、重いでしょう？運んであげるよ。", "Morning! That luggage is heavy, right? I'll carry it for you."],
       ["you", "ありがとう。いくらですか。", "Thank Tanuki and ask how much.", ["ありがとうございます。いくらですか。"], ["ありがとう。何時ですか。", "ありがとう。誰ですか。"]],
       ["tanuki", "一つ二百円だよ。", "It's 200 yen a package."],
       ["you", "荷物は一つです。二百円ですね。", "Say there's one package, so it's 200 yen.", ["一つです。二百円ですね。"], ["荷物は一つです。百円ですね。", "荷物は二つです。二百円ですね。"]],

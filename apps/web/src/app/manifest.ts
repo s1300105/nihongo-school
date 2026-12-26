@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { APP_NAME, APP_TITLE } from "@/lib/brand";
 
 // Lets students put the app on their home screen (iOS Safari: Share → Add to Home Screen).
 // It opens full screen at the town map. The icon is a stand-in until the final art comes from nihongo-assets.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Nihongo School",
-    short_name: "Nihongo",
+    name: APP_TITLE,
+    short_name: APP_NAME,
     description: "Learn Japanese in short, fun lessons with a friend who keeps you going.",
     start_url: "/home",
     scope: "/",

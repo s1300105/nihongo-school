@@ -1,6 +1,7 @@
 "use client";
 
 import { Oops } from "@/components/oops";
+import { APP_NAME } from "@/lib/brand";
 import "./globals.css";
 
 /** The root layout itself failed: this takes its place. */
@@ -8,7 +9,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
   return (
     <html lang="en">
       <body>
-        <title>Nihongo School</title>
+        <title>{APP_NAME}</title>
         <Oops retry={retry} />
       </body>
     </html>

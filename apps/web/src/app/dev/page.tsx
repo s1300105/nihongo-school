@@ -5,6 +5,7 @@ import { safeNext } from "@/lib/safe-next";
 import { devAccounts, devSwitchOn } from "@/lib/server/dev-switch";
 import { inNativeAppRequest } from "@/lib/server/native";
 import { switchTo } from "./actions";
+import { APP_NAME } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export default async function DevPage({ searchParams }: { searchParams: Promise<
       <div className="w-full max-w-4xl">
         <div className="mb-8 flex items-center gap-2.5">
           <span className="jp flex size-9 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">日</span>
-          <span className="text-lg font-semibold tracking-tight">Nihongo School</span>
+          <span className="text-lg font-semibold tracking-tight">{APP_NAME}</span>
           <span className="ml-2 rounded-full bg-stone-900 px-2.5 py-0.5 text-xs font-semibold text-white">開発モード</span>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">

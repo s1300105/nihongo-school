@@ -36,9 +36,9 @@ describe("NativeRecognizer", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(sr.start).toHaveBeenCalledWith(expect.objectContaining({ language: "ja-JP", partialResults: true }));
     say(["こん"]);
-    await vi.advanceTimersByTimeAsync(500);
+    await vi.advanceTimersByTimeAsync(1500); // (a stop to think is not the end)
     say(["こんにちは", "こんにちわ"]);
-    await vi.advanceTimersByTimeAsync(1300);
+    await vi.advanceTimersByTimeAsync(2100);
     expect(got).toEqual([["こんにちは", "こんにちわ"]]);
     expect(ended).toBe(true);
     expect(sr.stop).toHaveBeenCalled();
@@ -51,7 +51,7 @@ describe("NativeRecognizer", () => {
     const errors: string[] = [];
     r.onerror = (e) => errors.push(e.error);
     r.start();
-    await vi.advanceTimersByTimeAsync(8100);
+    await vi.advanceTimersByTimeAsync(9600);
     expect(errors).toEqual(["no-speech"]);
   });
 

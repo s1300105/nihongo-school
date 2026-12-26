@@ -7,15 +7,16 @@ import { Furigana } from "@/components/furigana";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
+import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
-import { saidRight, toKana, typedIsRight } from "@/lib/lesson/kana";
+import { toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { optionSays, pairSays } from "@/lib/lesson/ahead";
 import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/speech";
 import { nativePlugin } from "@/lib/native";
 import { NativeRecognizer } from "@/lib/native-speech";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { play, speak, speakAll, speechRefused } from "./sound";
+import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused, stopSpeaking } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -1105,6 +1106,9 @@ export const recognizerClass = () =>
       : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
       (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
 
+/** What a student is told when only the start of the answer was heard. The first time costs no try. */
+export const CUT_SHORT = "I only heard the start. Say it all in one go.";
+
 /** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
  * without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
@@ -1116,17 +1120,32 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const rec = useRef<Recognizer | null>(null);
+  const cutOnce = useRef(false);
   const can = typeof window !== "undefined" && !!recognizerClass();
   const item = x.items[Math.min(at, x.items.length - 1)];
 
-  useEffect(() => () => rec.current?.abort(), []);
+  const hush = () => {
+    const r = rec.current;
+    rec.current = null; // (what it still sends is not of this answer)
+    r?.abort();
+    setListening(false);
+  };
+  // The microphone must not hear the app read the answer: it would pass before the student has said it.
+  useEffect(() => {
+    const off = onSpeakingChange(() => isSpeaking() && hush());
+    return () => {
+      off();
+      hush();
+    };
+  }, []);
   useEffect(() => {
     if (finished) return;
-    const t = setTimeout(() => speak(item.text), 250);
+    const t = setTimeout(() => !rec.current && speak(item.text), 250);
     return () => clearTimeout(t);
   }, [item.text, finished]);
 
   const mark = (ok: boolean) => {
+    hush();
     const next = marks.map((m, i) => (i === at ? ok : m));
     setMarks(next);
     play(ok ? "right" : "wrong");
@@ -1134,6 +1153,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
       () => {
         setTries(0);
         setProblem(null);
+        cutOnce.current = false;
         if (at + 1 < x.items.length) setAt(at + 1);
         else {
           setFinished(true);
@@ -1148,21 +1168,32 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const listen = () => {
     const R = recognizerClass();
     if (!R || finished) return;
-    rec.current?.abort();
+    hush();
+    stopSpeaking();
     const r = new R();
     r.lang = "ja-JP";
     r.interimResults = false;
     r.maxAlternatives = 5;
     r.onresult = (e) => {
+      if (rec.current !== r) return;
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
       setProblem(null);
-      if (saidRight(alts, item.answers)) mark(true);
-      else if (tries + 1 >= 2) mark(false);
+      if (saidAloud(alts, item.answers, x.unit)) mark(true);
+      else if (x.unit === "sentence" && !cutOnce.current && saidStart(alts, item.answers)) {
+        cutOnce.current = true;
+        setProblem(CUT_SHORT);
+      } else if (tries + 1 >= 2) mark(false);
       else setTries(tries + 1);
     };
-    r.onerror = (e) =>
+    r.onerror = (e) => {
+      if (rec.current !== r) return;
       setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    r.onend = () => setListening(false);
+    };
+    r.onend = () => {
+      if (rec.current !== r) return;
+      rec.current = null;
+      setListening(false);
+    };
     rec.current = r;
     setListening(true);
     r.start();

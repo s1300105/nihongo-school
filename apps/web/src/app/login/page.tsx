@@ -2,6 +2,7 @@ import { BookOpen, Layers, Phone } from "lucide-react";
 import Link from "next/link";
 import { inNativeAppRequest } from "@/lib/server/native";
 import { LoginForm } from "./login-form";
+import { APP_NAME, APP_SUBTITLE } from "@/lib/brand";
 
 const PARTS = [
   { icon: BookOpen, title: "Lessons", text: "About 5 minutes each, town by town" },
@@ -19,7 +20,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </span>
         <Link href="/" className="relative flex items-center gap-2.5">
           <span className="jp flex size-9 items-center justify-center rounded-xl bg-white text-base font-bold text-brand">日</span>
-          <span className="text-lg font-semibold tracking-tight">Nihongo School</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-semibold leading-tight tracking-tight">{APP_NAME}</span>
+            <span className="block text-xs font-semibold text-white/80">{APP_SUBTITLE}</span>
+          </span>
         </Link>
         <div className="relative max-w-md">
           <h2 className="text-4xl font-bold leading-tight tracking-tight">Speak Japanese a little better every week.</h2>
@@ -37,14 +41,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-white/70">© Nihongo School</p>
+        <p className="relative text-xs text-white/70">© {APP_NAME}</p>
       </section>
 
       <section className="washi flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
           <Link href="/" className="mb-10 flex items-center gap-2.5 lg:hidden">
             <span className="jp flex size-9 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">日</span>
-            <span className="text-lg font-semibold tracking-tight">Nihongo School</span>
+            <span className="leading-tight">
+              <span className="block text-lg font-semibold leading-tight tracking-tight">{APP_NAME}</span>
+              <span className="block text-xs font-semibold text-stone-500">{APP_SUBTITLE}</span>
+            </span>
           </Link>
           <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
           <p className="mt-2 text-stone-500">No password needed.</p>

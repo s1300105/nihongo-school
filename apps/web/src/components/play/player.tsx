@@ -556,7 +556,8 @@ function Play({
       <footer data-check className="sticky bottom-0 border-t-[1.5px] border-dashed border-stone-300 bg-[#f4ecdb]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:py-4 flat:py-1.5!">
           {/* The mascot stays beside the button all lesson and reacts to each answer, in a note on the page. */}
-          <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-emerald-600" : "text-rose-700") : ""}`}>
+          {/* (the words of praise are green, not the vermilion of the stamp: in the notebook, sky is green) */}
+          <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-sky-600" : "text-rose-700") : ""}`}>
             {/* (on Kappa's homework he is on the page itself, handing it in, and comes here when that is out of sight: KappaSays) */}
             {homework ? <div data-kappa className="-mb-1 shrink-0 empty:-mr-2 flat:hidden" /> : <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
             {result ? (

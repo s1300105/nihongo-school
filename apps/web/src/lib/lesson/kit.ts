@@ -473,13 +473,23 @@ export function makeKit(ctx: KitContext) {
     const c = inSentence(w);
     if (!c) return null;
     const reading = readingOfMark(w, c.mark);
+    const before = c.s.ja.slice(0, c.at);
+    const after = c.s.ja.slice(c.at + c.mark.length);
+    // (what else may stand in the gap: the sentence's other right answers that differ only there, ください and
+    // おねがいします; review of #1018)
+    const others = c.s.accepted
+      .filter((a) => a.length > before.length + after.length && a.startsWith(before) && a.endsWith(after))
+      .flatMap((a) => {
+        const end = a.length - after.length;
+        return [a.slice(before.length, end), rubySlice(a, before.length, end).map((p) => p.ruby ?? p.text).join("")];
+      });
     return {
       kind: "type",
       prompt: c.s.en,
-      before: c.s.ja.slice(0, c.at),
-      after: c.s.ja.slice(c.at + c.mark.length),
+      before,
+      after,
       ...(w.picture ? { picture: w.picture } : {}),
-      answers: [...new Set([c.mark, reading].filter((x): x is string => !!x))],
+      answers: [...new Set([c.mark, reading, ...others].filter((x): x is string => !!x))],
       show: reading && reading !== c.mark ? `${c.mark}（${reading}）` : c.mark,
       say: c.s.ja,
     };
@@ -487,7 +497,11 @@ export function makeKit(ctx: KitContext) {
   /** Hear the sentence and type the word missing from it. */
   const listenTypeOf = (w: BuiltWord): Exercise | null => {
     const t = typeOf(w);
-    return t && t.kind === "type" ? { ...t, listen: true } : null;
+    if (!t || t.kind !== "type") return null;
+    // (only the word that is heard)
+    const said = t.say.slice(t.before?.length ?? 0, t.say.length - (t.after?.length ?? 0));
+    const reading = readingOfMark(w, said);
+    return { ...t, answers: [...new Set([said, reading].filter((x): x is string => !!x))], listen: true };
   };
   /** The English of a sentence: pick its Japanese among the same sentence with other words in the word's place. */
   const sentenceFor = (w: BuiltWord): Exercise => {

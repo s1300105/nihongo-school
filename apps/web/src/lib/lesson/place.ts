@@ -132,9 +132,10 @@ function polite(w: BuiltWord) {
 }
 
 /** A word's card: its sentence, reading and meaning (no sentence readable yet: the word only, unless the content
- * cannot tell), and the words of its sentence. */
-export function cardOf(kit: Kit, w: BuiltWord, i: number): { x: Exercise; words: readonly string[] } {
-  const c = kit.inSentence(w, undefined, true);
+ * cannot tell), and the words of its sentence. `ahead`: whether its own example may have grammar this lesson explains
+ * only later. */
+export function cardOf(kit: Kit, w: BuiltWord, i: number, ahead = true): { x: Exercise; words: readonly string[] } {
+  const c = kit.inSentence(w, undefined, ahead);
   const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : { exampleJa: w.uses ? "" : w.ja, exampleEn: w.uses ? "" : w.en };
   const said = polite(w);
   const phrase: Phrase = {

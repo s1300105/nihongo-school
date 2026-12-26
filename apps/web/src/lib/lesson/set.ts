@@ -36,7 +36,8 @@ export const ROWS: Record<number, readonly Row[]> = {
   6: [["meaning", 5, 1], ["build", 13, 3], ["say", 2]],
   // Square 3
   7: [["meaning", 4, 1], ["gap", 3, 1], ["build", 9, 1], ["type", 4, 1]],
-  8: [["hear", 4, 1], ["gap", 2], ["heardBuild", 14, 3]],
+  // (fourteen sentences built by ear are many in a row: the gaps come between them)
+  8: [["hear", 4, 1], ["heardBuild", 7, 1], ["gap", 2], ["heardBuild", 7, 2]],
   9: [["recall", 1], ["type", 6, 1], ["build", 5, 1], ["say", 3]],
   10: [["match", 1], ["gap", 3, 1], ["build", 10, 2], ["recall", 2]], // (then the scene)
 };
@@ -129,7 +130,8 @@ const matchOf = (ws: readonly BuiltWord[], rand: () => number): Made | null => {
 };
 
 /** Lessons 1 and 2. Each new word: its card, its meaning, a sentence with it heard, a sentence with it built — of words
- * known by then alone. Then the new grammar, each point in a sentence whose meaning is asked; a match, gaps, sentences
+ * known by then alone. The cards come each time the lesson is played: it is the lesson of these words, and without them
+ * it would not look so (the user, 2026-12-26). Then the new grammar, each point in a sentence whose meaning is asked; a match, gaps, sentences
  * built, some said aloud; last, earlier words. */
 function newWords(input: PracticeInput, n: 1 | 2): Slot[] {
   const rand = diceOf(input, n);
@@ -147,9 +149,11 @@ function newWords(input: PracticeInput, n: 1 | 2): Slot[] {
     const ja = sentenceOf(m.x);
     if (ja) used.set(ja, (used.get(ja) ?? 0) + 1);
   };
+  /** The sentences on the last screens. */
+  const justShown = () => out.slice(-2).map((m) => ("x" in m ? plain(sentenceOf(m.x) ?? "") : ""));
   /** The sentence least used and not on the last screens, then the shortest that can be asked so. */
   const from = (pool: readonly BuiltSentence[], kind: Ask, codes: (s: BuiltSentence) => string[] = codesOf): Made | null => {
-    const last = out.slice(-2).map((m) => ("x" in m ? plain(sentenceOf(m.x) ?? "") : ""));
+    const last = justShown();
     const order = pool
       .map((s) => ({ s, at: 100 * (used.get(s.ja) ?? 0) + (last.includes(plain(s.ja)) ? 1000 : 0) + s.tiles.length + 2 * rand() }))
       .sort((a, b) => a.at - b.at);
@@ -165,12 +169,23 @@ function newWords(input: PracticeInput, n: 1 | 2): Slot[] {
   const bring = (s: readonly string[]) => {
     for (const c of s) if (ofLesson.includes(c)) known.add(c), brought.add(c);
   };
+  // Words whose sentence to build is only the one just read and heard (これは何ですか): it would be copied from the last
+  // screen, so it is built after the next word's questions instead.
+  let later: BuiltWord[] = [];
+  const buildWith = (w: BuiltWord, must: boolean): boolean => {
+    const readable = (ss: readonly BuiltSentence[]) => ss.filter((s) => s.words.includes(w.code) && readsSentence(s, known));
+    const withWord = readable(mine).some((s) => s.tiles.length >= PIECES) ? readable(mine) : [...readable(mine), ...readable(old)];
+    const m = from(withWord, "build", (s) => practised(s, known));
+    if (m && !must && justShown().includes(plain(sentenceOf(m.x) ?? ""))) return false;
+    if (m) use(m);
+    return true;
+  };
   fresh.forEach((w, i) => {
     known.add(w.code);
     const readable = (ss: readonly BuiltSentence[], by: ReadonlySet<string> = known) => ss.filter((s) => s.words.includes(w.code) && readsSentence(s, by));
     const now = (s: BuiltSentence) => practised(s, known);
-    // (a replay has no cards)
-    if (input.firstTime) use({ x: cardOf(kit, w, i).x, items: [w.code], tests: [] });
+    // (its example has no grammar of this lesson: that is met in a sentence whose meaning is asked)
+    use({ x: cardOf(kit, w, i, false).x, items: [w.code], tests: [] });
     // Its meaning: of the word alone; or, when nothing can be built with it but by this lesson's grammar (これ), of such a
     // sentence, which brings the grammar with it.
     const buildable = [...readable(mine), ...readable(old)].some((s) => s.tiles.length >= PIECES);
@@ -182,12 +197,12 @@ function newWords(input: PracticeInput, n: 1 | 2): Slot[] {
     const withWord = readable(mine).some((s) => s.tiles.length >= PIECES) ? readable(mine) : [...readable(mine), ...readable(old)];
     const heard = from(withWord, "hear", now);
     if (heard) use(heard);
-    const built = from(withWord, "build", now);
-    if (built) use(built);
+    later = [...later, w].filter((x) => !buildWith(x, false));
   });
+  for (const w of later) buildWith(w, true);
   kit.only(null);
 
-  for (const g of input.firstTime ? points : []) {
+  for (const g of points) {
     if (brought.has(g.code)) continue;
     const m = from(mine.filter((s) => codesOf(s).includes(g.code)), "meaning");
     if (m) use(m);

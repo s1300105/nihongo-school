@@ -1,16 +1,34 @@
 import { notFound, redirect } from "next/navigation";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
+import { isAdmin } from "@/lib/roles";
 import { lessonOrder, MAX_PRACTICE, squaresOf } from "@/lib/lesson/order";
-import { loadPlaceLesson, mayPlayPlace } from "@/lib/server/places";
-import { finishPlaceLesson } from "./actions";
+import { loadPlaceLesson, loadTrialLesson, mayPlayPlace, newcomerOf } from "@/lib/server/places";
+import { finishPlaceLesson, finishTrial } from "./actions";
 
 /** One lesson of a syllabus place, played full screen (docs/教材の構成.md). */
-export default async function PlaceLessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lesson?: string }> }) {
+export default async function PlaceLessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lesson?: string; as?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   // (1 to 3, and from 4 the lessons of practice alone: lib/lesson/order.ts)
   const lesson = lessonOrder(MAX_PRACTICE).includes(Number(sp.lesson)) ? Number(sp.lesson) : 1;
   const s = await requireSession();
+  // An admin's trial (?as=new, ?as=again): the lesson as it is the first time, or played again. Nothing is saved.
+  const trial = isAdmin(s.roles) ? newcomerOf(sp.as) : null;
+  if (trial) {
+    const tried = await loadTrialLesson(s, id, lesson, trial);
+    if (!tried?.exercises.length) notFound();
+    return (
+      <Player
+        exercises={tried.exercises}
+        finish={finishTrial}
+        exitHref={`/admin/content/${id}${trial.again ? "?as=again" : ""}`}
+        title="お試しはここまで（記録していません）"
+        glossary={tried.glossary}
+        gate={tried.gate}
+        grammar={tried.points}
+      />
+    );
+  }
   // A student plays places in order: a lesson not unlocked yet sends them back to the map.
   const [may, loaded] = await Promise.all([mayPlayPlace(s, id, lesson), loadPlaceLesson(s, id, lesson)]);
   if (!may) redirect("/home");

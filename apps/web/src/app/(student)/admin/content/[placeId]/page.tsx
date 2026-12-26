@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/auth";
 import { picturePath } from "@/lib/syllabus/content";
 import { speechLines } from "@/lib/speech";
 import { loadPlaceReview, loadStudents } from "@/lib/server/admin-pages";
+import { newcomerOf } from "@/lib/server/places";
 import { AudioCheck } from "./audio-check";
 import { MaterialList } from "./review-panel";
 import { ReviewWalk } from "./review-walk";
@@ -17,18 +18,18 @@ import { ReviewWalk } from "./review-walk";
  * parts), the phone call, and Kappa's notebook pages it adds to reviews. Each screen, and each word, grammar point
  * and sentence below, can be marked fine or as a problem (what kind, and a comment). The first
  * time through, a lesson is the same for everyone but for its review of earlier words: that is what the page shows
- * unless asked for a student's (or your own) as it opens now.
+ * unless asked for the same played again, or for a student's (or your own) as it opens now.
  */
 export default async function AdminPlace({ params, searchParams }: { params: Promise<{ placeId: string }>; searchParams: Promise<{ as?: string; seed?: string; q?: string | string[] }> }) {
   const { placeId } = await params;
   const q = await searchParams;
   const seed = Math.max(1, Math.floor(Number(q.seed) || 1));
   const s = await requireAdmin();
-  // Whose lessons: the first time through (a newcomer's), or as they open now for you or for a student.
+  // Whose lessons: the first time through (a newcomer's), the same played again, or as they open now for you or for a student.
   const students = await loadStudents(s);
   const student = students.find((x) => x.id === q.as) ?? null;
-  const as = student ? (student.id === s.userId ? "me" : student.id) : q.as === "me" ? "me" : "new";
-  const d = await loadPlaceReview(s, placeId, as === "new" ? { newcomer: true, sample: seed - 1 } : { student: as === "me" ? s.userId : as });
+  const as = student ? (student.id === s.userId ? "me" : student.id) : q.as === "me" || q.as === "again" ? q.as : "new";
+  const d = await loadPlaceReview(s, placeId, newcomerOf(as, seed - 1) ?? { student: as === "me" ? s.userId : as });
   if (!d) notFound();
   const { place, content } = d;
   const town = place.syllabus_towns;
@@ -80,6 +81,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 {(
                   [
                     ["new", "初めてのレッスン"],
+                    ["again", "もう一度やるとき"],
                     ["me", "自分のアカウント"],
                   ] as const
                 ).map(([k, label]) => (
@@ -98,7 +100,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                     name="as"
                     aria-label="生徒を選ぶ"
                     key={as}
-                    defaultValue={as === "me" || as === "new" ? "" : as}
+                    defaultValue={student && as !== "me" ? as : ""}
                     required
                     className="min-w-0 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-sm font-bold"
                   >
@@ -121,16 +123,18 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
               <p className="mt-1.5 text-xs font-bold text-stone-500">
                 {as === "new"
                   ? "「全員共通」の画面は、初めてのレッスンでどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の場所の教材にある物なので、その場所の「例文」で確認できます。"
-                  : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
+                  : as === "again"
+                    ? "一度終えたレッスンを、もう一度開いたときの形です（見本）。だれの記録も使わないので、いつでも同じように確かめられます。実際には、選ぶ文や並びが生徒の記録と回数で変わります。"
+                    : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
               </p>
-              {as === "new" ? (
-                <Link href={here({ seed: seed + 1 })} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
-                  <RefreshCw className="size-4" aria-hidden /> 復習の見本を変える（{seed} → {seed + 1}）
+              {as === "new" || as === "again" ? (
+                <Link href={here({ ...(as === "again" ? { as } : {}), seed: seed + 1 })} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
+                  <RefreshCw className="size-4" aria-hidden /> {as === "again" ? "見本" : "復習の見本"}を変える（{seed} → {seed + 1}）
                 </Link>
               ) : null}
             </div>
             <div>
-              <p className="text-xs font-extrabold text-stone-500">実際に遊ぶ（マスごとのレッスン。押すと、そのレッスンが始まります）</p>
+              <p className="text-xs font-extrabold text-stone-500">実際に遊ぶ（「{as === "again" ? "もう一度やるとき" : as === "new" ? "初めてのレッスン" : "自分のアカウント"}」の形で始まります）</p>
               <ul className="mt-1.5 flex flex-wrap gap-2">
                 {d.squares.map(({ square, lessons }) => (
                   <li key={square} className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 px-3 py-2 ring-1 ring-stone-200">
@@ -138,7 +142,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                     {lessons.map((l) => (
                       <Link
                         key={l.lesson}
-                        href={`/place/${placeId}?lesson=${l.lesson}`}
+                        href={`/place/${placeId}?lesson=${l.lesson}${as === "new" || as === "again" ? `&as=${as}` : ""}`}
                         className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-kappa-strong ring-1 ring-stone-200 hover:bg-stone-100"
                       >
                         <Play className="size-3" aria-hidden /> レッスン{l.n}
@@ -149,7 +153,9 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 ))}
               </ul>
             </div>
-            <p className="text-xs font-bold text-stone-400">「実際に遊ぶ」は自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。</p>
+            <p className="text-xs font-bold text-stone-400">{as === "new" || as === "again"
+                ? "お試しなので、終えても記録は残りません。何度でも、上で選んだ形で始まります。"
+                : "自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。"}</p>
           </Tile>
 
           <ReviewWalk

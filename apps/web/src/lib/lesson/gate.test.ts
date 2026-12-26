@@ -215,6 +215,17 @@ describe("particles that both fit, in a lesson", () => {
     ["が", "を", "何", "食べたいですか。"],
     ["が", "で", "みんな", "踊りはじめました。"],
     ["に", "と", "町の学校に入学すること", "なりました。"],
+    ["から", "に", "三時五分", "始まります。"],
+    ["から", "は", "午後", "晴れますか。"],
+    ["から", "で", "駅", "バスに乗ります。"],
+    ["から", "に", "窓", "光が入ります。"],
+    ["から", "に", "雲の間", "光が見えました。"],
+    ["を", "が", "汚れた布団", "押し入れに入れてある。"],
+    ["が", "を", "棚に人形", "飾ってあります。"],
+    ["で", "に", "港に行く途中", "、魚を釣りました。"],
+    ["と", "に", "去年", "比べて、今年は暑いです。"],
+    ["に", "で", "試合", "負けました。"],
+    ["に", "を", "魚", "触りました。"],
   ])("leaves out %s and %s: %s＿%s", (right, x, before, after) => {
     expect(bothRight(right, x, before, after)).toBe(true);
     expect(bothRight(x, right, before, after)).toBe(true);
@@ -228,6 +239,10 @@ describe("particles that both fit, in a lesson", () => {
     expect(bothRight("を", "が", "水", "飲みます。")).toBe(false);
     expect(bothRight("が", "を", "犬", "います。")).toBe(false);
     expect(bothRight("を", "が", "何", "食べましたか。")).toBe(false);
+    expect(bothRight("から", "に", "午前九時", "午後五時までです。")).toBe(false);
+    expect(bothRight("から", "に", "駅", "歩きます。")).toBe(false);
+    expect(bothRight("で", "に", "電車", "町に行きます。")).toBe(false);
+    expect(bothRight("が", "を", "窓", "開いています。")).toBe(false);
   });
 });
 

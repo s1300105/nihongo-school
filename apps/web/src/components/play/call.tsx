@@ -10,6 +10,7 @@ import { GlossaryProvider, Glossed } from "@/components/word-card";
 import { CALLER_LOOK } from "@/lib/caller-look";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
+import { saidStart } from "@/lib/lesson/aloud";
 import { saidLine } from "@/lib/lesson/kana";
 import { playKey } from "@/lib/lesson/saving";
 import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
@@ -17,8 +18,8 @@ import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
-import { play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll } from "./sound";
-import { recognizerClass, type Recognizer } from "./views";
+import { isSpeaking, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
+import { CUT_SHORT, recognizerClass, type Recognizer } from "./views";
 
 /**
  * A phone call from one of the town's characters (docs/ゲームと学び方.md). The caller talks (recordings in its voice, with
@@ -605,6 +606,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
   const [done, setDone] = useState(false);
   const [wrongTaps, setWrongTaps] = useState<string[]>([]);
   const rec = useRef<Recognizer | null>(null);
+  const cutOnce = useRef(false);
   const options = useMemo(() => shuffle([line.ja, ...line.wrong]), [line]);
   // The focus comes to what to say, unless it is on something still there (the line to hear again).
   const task = useRef<HTMLDivElement>(null);
@@ -617,8 +619,20 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
     setCanHear(can);
     const quiet = localStorage.getItem(MODE_KEY) === "tap";
     if (!can || quiet) setMode("tap");
-    return () => rec.current?.abort();
+    // The microphone must not hear the app read the answer (the hint, a line heard again).
+    const off = onSpeakingChange(() => isSpeaking() && hush());
+    return () => {
+      off();
+      hush();
+    };
   }, []);
+
+  const hush = () => {
+    const r = rec.current;
+    rec.current = null; // (what it still sends is not of this answer)
+    r?.abort();
+    setListening(false);
+  };
 
   const finish = (ok: boolean) => {
     if (done) return;
@@ -630,16 +644,21 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
   const listen = () => {
     const R = recognizerClass();
     if (!R || done) return;
-    rec.current?.abort();
+    hush();
+    stopSpeaking();
     const r = new R();
     r.lang = "ja-JP";
     r.interimResults = false;
     r.maxAlternatives = 5;
     r.onresult = (e) => {
+      if (rec.current !== r) return;
       const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
       setProblem(null);
       if (saidLine(alts, line.answers, line.wrongSaid ?? line.wrong, line.needs)) finish(true);
-      else if (tries + 1 >= 2) {
+      else if (!cutOnce.current && saidStart(alts, line.answers)) {
+        cutOnce.current = true; // (the first time costs no try)
+        setProblem(CUT_SHORT);
+      } else if (tries + 1 >= 2) {
         setTries(2);
         setMissed(true);
         play("wrong");
@@ -647,16 +666,17 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
       } else setTries(tries + 1);
     };
     r.onerror = (e) =>
+      rec.current === r &&
       setProblem(e.error === "not-allowed" ? "Allow the microphone to talk, or tap your answer instead." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    r.onend = () => setListening(false);
+    r.onend = () => {
+      if (rec.current === r) setListening(false);
+    };
     rec.current = r;
     setListening(true);
     r.start();
     // A recognizer that never answers must not leave the mic stuck on "Listening…".
     setTimeout(() => {
-      if (rec.current !== r) return;
-      r.abort();
-      setListening(false);
+      if (rec.current === r) hush();
     }, LISTEN_MS);
   };
 
@@ -675,7 +695,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
   };
 
   const switchMode = (to: "talk" | "tap") => {
-    rec.current?.abort();
+    hush();
     localStorage.setItem(MODE_KEY, to);
     setMode(to);
   };

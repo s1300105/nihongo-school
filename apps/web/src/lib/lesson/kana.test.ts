@@ -45,7 +45,8 @@ describe("saidRight", () => {
     expect(saidRight(["リンゴを3つください"], ["りんごを三つください。"])).toBe(true);
     expect(saidRight(["パン"], ["パン", "ぱん"])).toBe(true);
     expect(saidRight(["こんにちは"], ["りんごを三つください。"])).toBe(false);
-    expect(saidRight(["ばん"], ["パン"])).toBe(true); // lenient: about half the sounds is enough
+    expect(saidRight(["ばん"], ["パン"])).toBe(false); // half the sounds is not enough (the user, 2026-12-26)
+    expect(saidRight(["りんごを三つ"], ["りんごを三つください。"])).toBe(false); // nor the first half
     expect(saidRight(["えーと店です"], ["店", "みせ"])).toBe(true); // the word inside a longer phrase
     expect(saidRight(["くつ"], ["店", "みせ"])).toBe(false);
     expect(saidRight([], ["みせ"])).toBe(false);

@@ -10,10 +10,11 @@ import { Checkout } from "./checkout";
 import { DailyReminder } from "./daily-reminder";
 import { DownloadData } from "./download-data";
 
+// Nothing in the app is locked by plan yet, so the plans do not promise a difference (docs/計画.md 4 節「料金の内容」).
 const PLANS = [
-  { plan: "self_study", name: "Basic", desc: "Lessons · Practice" },
-  { plan: "standard", name: "Plus", desc: "+ Talks with Kappa" },
-  { plan: "premium", name: "Max", desc: "+ Unlimited talks" },
+  { plan: "self_study", name: "Basic" },
+  { plan: "standard", name: "Plus" },
+  { plan: "premium", name: "Max" },
 ] as const;
 
 export default async function AccountPage() {
@@ -54,20 +55,24 @@ export default async function AccountPage() {
             )}
           </div>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-3">
-            {PLANS.map((p) => (
-              <div key={p.plan} className="rounded-lg border border-stone-200 p-4">
-                <div className="font-semibold">{p.name}</div>
-                <p className="mb-3 text-sm text-stone-600">{p.desc}</p>
-                <Checkout
-                  priceId={prices[p.plan]}
-                  studentId={s.userId}
-                  clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
-                  sandbox={process.env.PADDLE_ENVIRONMENT !== "production"}
-                />
-              </div>
-            ))}
-          </div>
+          <>
+            <p className="mb-3 text-sm text-stone-600">
+              You don’t need a plan for any lesson, practice or phone call. For now, all three plans include the same things.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {PLANS.map((p) => (
+                <div key={p.plan} className="rounded-lg border border-stone-200 p-4">
+                  <div className="mb-3 font-semibold">{p.name}</div>
+                  <Checkout
+                    priceId={prices[p.plan]}
+                    studentId={s.userId}
+                    clientToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? ""}
+                    sandbox={process.env.PADDLE_ENVIRONMENT !== "production"}
+                  />
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </Card>
       )}

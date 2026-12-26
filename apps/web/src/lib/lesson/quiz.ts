@@ -4,6 +4,7 @@
  */
 import type { GlossEntry } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
+import { readingNear, wordNear } from "./near";
 import { type Exercise, readingsOf, rng, shuffle } from "./build";
 
 export const QUIZ_LENGTH = 10;
@@ -48,9 +49,11 @@ export function quizExercises(words: readonly GlossEntry[], seed: number, n = QU
     const say = wordSpeechText(w.label, w.reading);
     const spoken = w.reading || w.label;
     const turn = w.picture && i % 3 === 2 ? 2 : i % 2;
-    // Three wrong choices that are wrong (no sense in common with the word), and that read differently.
+    // Three wrong choices that are wrong (no sense in common with the word), and that read differently: words mixed up
+    // with it first, then those of the same part of speech.
+    const near = (k: (typeof pool)[number]) => wordNear(w, k) + 0.5 * readingNear(w.reading || w.label, k.reading || k.label) + 0.4 * rand();
     const opts: typeof pool = [];
-    for (const k of shuffle(pool, rand)) {
+    for (const { k } of shuffle(pool, rand).map((k) => ({ k, at: near(k) })).sort((a, b) => b.at - a.at)) {
       if (opts.length === 3) break;
       if (k.label === w.label || k.senses.some((x) => w.senses.includes(x)) || (turn === 2 && k.picture === w.picture)) continue;
       if (opts.some((o) => (turn === 0 ? o.meaning === k.meaning : o.label === k.label))) continue;

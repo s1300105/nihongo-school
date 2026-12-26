@@ -83,7 +83,7 @@ export const dueOf = (r: RankCodes, memory: DueTimes, now: Date) =>
   r.codes.filter((c) => new Date(memory.get(`${r.rank}|${c}`)?.due_at ?? 0).getTime() <= now.getTime()).length;
 
 /**
- * Which rank a review or a speed round works from, when the student has met items of several (`codes`: what each rank
+ * Which rank a review works from, when the student has met items of several (`codes`: what each rank
  * could ask about). The rank with the most due: a student who has gone on to N4 gets N4 while more of it waits, and
  * N5 again once more of N5 does. When nothing is due anywhere, or as many, the highest rank with enough to ask.
  */

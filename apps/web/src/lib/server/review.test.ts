@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/auth";
-import { loadMetWords } from "./places";
 import { loadMemoryState, reviewDue } from "./review";
 import { MAX_ROWS } from "./rows";
 import { forgetSyllabus } from "./syllabus";
@@ -53,19 +52,16 @@ beforeEach(() => {
   gates = {};
 });
 
-describe("the rank of a review and a speed round", () => {
+describe("the rank of a review", () => {
   it("is N4 for a student with N5 behind them and N4 due (889 and 359 items)", async () => {
     const s = student({ n5: { n: 889, late: false }, n4: { n: 359, late: true } });
     const st = await loadMemoryState(s);
     expect([st?.rank, st?.met.size, st?.memory.size, st?.places.length]).toEqual(["n4", 359, 359, 1]);
-    const met = await loadMetWords(s);
-    expect([met?.rank, met?.words.length]).toEqual(["n4", 359]);
   });
 
   it("is N5 again when N5 is what is due", async () => {
     const s = student({ n5: { n: 889, late: true }, n4: { n: 359, late: false } });
     expect((await loadMemoryState(s))?.rank).toBe("n5");
-    expect((await loadMetWords(s))?.rank).toBe("n5");
   });
 
   it("still gives a review when the syllabus cannot be read", async () => {

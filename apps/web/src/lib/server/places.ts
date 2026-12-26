@@ -9,12 +9,10 @@ import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/le
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
 import type { Memory } from "@/lib/memory";
-import type { BuiltPlace, BuiltSentence } from "@/lib/syllabus/content";
-import { pickRank, readableSentences } from "@/lib/lesson/review";
 import { entriesIn } from "@/lib/glossary";
 import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
 import { knownFrom } from "@/lib/lesson/script";
-import { allContent, rankContent, type RankItem, rankItems, type RankPlace, type SyllabusPlace, syllabusPlaces } from "./syllabus";
+import { rankContent, type RankItem, rankItems, type RankPlace, type SyllabusPlace, syllabusPlaces } from "./syllabus";
 import { allRows, must } from "./rows";
 import { belowRank } from "./taught";
 import type { ScriptGateData } from "@/components/play/script";
@@ -205,28 +203,6 @@ export function scriptGate(earlier: PlaceData[], here: PlaceData, lesson: number
     readings: [...earlier, here].flatMap((p) => Object.entries(p.content.readings ?? {})),
     words: glossary.map((e) => [e.label, e.reading || e.label] as [string, string]),
   };
-}
-
-/** The words a student has met in place lessons, for speed review: from the rank with the most of them due (pickRank),
- * with the sentences they can read (to ask the words in). */
-export async function loadMetWords(s: Session): Promise<{ rank: string; words: BuiltPlace["words"]; sentences: BuiltSentence[] } | null> {
-  const [content, { data: seen }, { data: memory }] = await Promise.all([
-    allContent(s),
-    allRows((from, to) => s.supabase.from("item_exposures").select("rank, code").eq("student_id", s.userId).gt("seen", 0).order("rank").order("code").range(from, to)),
-    allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at").eq("student_id", s.userId).order("rank").order("code").range(from, to)),
-  ]);
-  const met = new Set((seen ?? []).map((x) => `${x.rank}|${x.code}`));
-  const byRank = new Map<string, BuiltPlace["words"]>();
-  const placesOf = new Map<string, PlaceData[]>();
-  for (const p of content) {
-    placesOf.set(p.rank, [...(placesOf.get(p.rank) ?? []), p]);
-    for (const w of p.content.words ?? []) if (met.has(`${p.rank}|${w.code}`)) byRank.set(p.rank, [...(byRank.get(p.rank) ?? []), w]);
-  }
-  const due = new Map((memory ?? []).map((m) => [`${m.rank}|${m.code}`, m as { due_at: string }]));
-  const rank = pickRank([...byRank].map(([r, words]) => ({ rank: r, codes: words.map((w) => w.code) })), due, new Date());
-  if (!rank) return null;
-  const readable = new Set([...(seen ?? []).filter((x) => x.rank === rank).map((x) => x.code as string), ...(await belowRank(s, rank))]);
-  return { rank, words: byRank.get(rank)!, sentences: readableSentences(placesOf.get(rank) ?? [], readable) };
 }
 
 /** Whether the student may play this lesson of a place now: an admin always; a student once it is unlocked (every

@@ -67,9 +67,9 @@ export default async function GatePage({ params, searchParams }: { params: Promi
               </li>
             ))}
           </ul>
-          {r.xp || r.coins ? (
-            <p className="mt-2 text-center font-black text-xp">
-              +{r.xp} XP · +{r.coins} cucumbers
+          {r.coins ? (
+            <p className="mt-2 text-center font-black text-gold">
+              +{r.coins} cucumbers
             </p>
           ) : null}
         </div>

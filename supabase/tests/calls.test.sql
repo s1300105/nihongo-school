@@ -24,11 +24,11 @@ select throws_ok($$ insert into public.call_runs (student_id, place_id, said, to
   '42501', null, 'a student cannot write calls directly');
 select throws_ok($$ select public.finish_call('00000000-0000-0000-0000-000000000914', 3, 3) $$, '42501', null, 'a place without a call has none to finish');
 select throws_ok($$ select public.finish_call('00000000-0000-0000-0000-000000000913', 4, 3) $$, '22023', null, 'a bad result is refused');
-select is((public.finish_call('00000000-0000-0000-0000-000000000913', 4, 4)->>'xp')::int, 20, 'the first call: 15 XP, +5 with every turn right');
-select is((select sum(amount)::int from public.coin_events where reason = 'call'), 10, 'and 10 cucumbers');
-select is((public.finish_call('00000000-0000-0000-0000-000000000913', 1, 4)->>'xp')::int, 5, 'again: 5 XP');
-select is((public.finish_call('00000000-0000-0000-0000-000000000913', 4, 4)->>'xp')::int, 5, 'the third call of the day still gives XP');
-select is((public.finish_call('00000000-0000-0000-0000-000000000913', 4, 4)->>'xp')::int, 0, 'the fourth does not');
+select is((public.finish_call('00000000-0000-0000-0000-000000000913', 4, 4)->>'coins')::int, 10, 'the first call gives 10 cucumbers');
+select is((select sum(amount)::int from public.coin_events where reason = 'call'), 10, 'kept as theirs');
+select is((public.finish_call('00000000-0000-0000-0000-000000000913', 1, 4)->>'coins')::int, 0, 'again: none');
+select is((select streak from public.my_game()), 1, 'and it is a day studied');
+select is((select count(*)::int from public.xp_events), 0, 'with no XP');
 
 select tests.login(pg_temp.id('b'));
 select throws_ok($$ select public.finish_call('00000000-0000-0000-0000-000000000913', 3, 3) $$, '42501', null, 'not before the place is done');

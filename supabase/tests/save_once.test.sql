@@ -20,19 +20,19 @@ create temp table lesson on commit drop as
   select '{"place": "00000000-0000-0000-0000-000000000913", "lesson": 3, "correct": 8, "total": 10, "items": ["V0001"]}'::jsonb as args;
 
 create temp table first on commit drop as select public.save_once(pg_temp.key(1), 'lesson', args) as r from lesson;
-select is((select (r ->> 'xp')::int from first), 10, 'the first try saves the lesson');
+select is((select (r ->> 'coins')::int from first), 5, 'the first try saves the lesson');
 select is((select r -> 'again' from first), null, 'and says nothing of an earlier one');
 select is((select public.save_once(pg_temp.key(1), 'lesson', args) from lesson), (select r || '{"again": true}' from first), 'a second try gives the same reward back');
 select is((select count(*)::int from public.place_runs where student_id = pg_temp.id('a')), 1, 'one lesson is kept');
-select is((select sum(amount)::int from public.xp_events where student_id = pg_temp.id('a')), 10, 'with its XP once');
-select is((select (public.save_once(pg_temp.key(2), 'lesson', args) ->> 'xp')::int from lesson), 10, 'played again (another key), it counts again');
+select is((select sum(amount)::int from public.coin_events where student_id = pg_temp.id('a')), 5, 'with its cucumbers once');
+select is((select (public.save_once(pg_temp.key(2), 'lesson', args) ->> 'coins')::int from lesson), 5, 'played again (another key), it counts again');
 select is((select count(*)::int from public.place_runs where student_id = pg_temp.id('a')), 2, 'as a lesson of its own');
 
 select throws_ok($$ select public.save_once(pg_temp.key(3), 'review', '{"rank": "n5", "correct": 6, "total": 5, "homework_fixed": 0, "homework_total": 0}') $$, '22023', null, 'a bad result is refused');
 select lives_ok($$ select public.save_once(pg_temp.key(3), 'review', '{"rank": "n5", "correct": 5, "total": 5, "homework_fixed": 0, "homework_total": 0}') $$, 'and its key is still free');
 select throws_ok($$ select public.save_once(pg_temp.key(4), 'speed', '{"rank": "n5", "correct": 5, "total": 5, "items": ["V0001"]}') $$, '22023', null, 'a speed review is no longer saved');
 select lives_ok($$ select public.save_once(pg_temp.key(5), 'quiz', '{"rank": "n5", "correct": 5, "total": 5, "items": []}') $$, 'a word quiz');
-select is((public.save_once(pg_temp.key(6), 'call', '{"place": "00000000-0000-0000-0000-000000000913", "said": 4, "total": 4}') ->> 'xp')::int, 20, 'and a call');
+select is((public.save_once(pg_temp.key(6), 'call', '{"place": "00000000-0000-0000-0000-000000000913", "said": 4, "total": 4}') ->> 'coins')::int, 10, 'and a call');
 select throws_ok($$ select public.save_once(pg_temp.key(7), 'gift', '{}') $$, '22023', null, 'nothing else is');
 select throws_ok($$ select * from public.saves $$, '42501', null, 'a student cannot read the kept rewards');
 

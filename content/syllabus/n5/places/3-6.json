@@ -195,7 +195,7 @@
     ["たぬきさんは電車に乗りませんでした。", "Tanuki didn't take the train."],
     ["私も乗ります。", "I'm getting on too."],
     ["町ですよ。降りますか。", "We're at the town. Are you getting off?", ["町です。降りますか。"]],
-    ["いいえ、私は降りません。", "No, I'm not getting off."],
+    ["いいえ、私は降りません。", "No, I'm not getting off.", ["いいえ、降りません。"]],
     ["誰が降りますか。", "Who is getting off?"],
     ["先生は降りました。", "The teacher got off."],
     ["きつねさんが降りましたよ。", "Kitsune got off!", ["きつねさんが降りました。"]],

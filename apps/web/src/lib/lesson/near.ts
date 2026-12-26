@@ -90,6 +90,7 @@ const SETS = `
 曲がる 渡る
 渡る 渡す
 着く 着る
+着る 切る
 着く 出る
 入る 出る
 入れる 出す
@@ -211,6 +212,8 @@ export function toldApart(right: string, other: string, en: string): boolean {
     return r === "a" ? /over there/i.test(en) : /near you|by you|next to you/i.test(en);
   }
   if (BROTHERS.some((p) => p.includes(right) && p.includes(other))) return /\b(?:older|elder|big|younger|little)\b/i.test(en);
+  // (何か選びましょう and どれか選びましょう: something)
+  if ([right, other].sort().join() === ["何", "どれ"].sort().join()) return !/\b(?:some|any)/i.test(en);
   // (I'm coming: 行きます; he came home: 帰りました)
   if (right === "行く" && other === "来る") return /\b(?:go|goes|going|went|gone)\b/i.test(en) && !/\b(?:come|coming|came)\b/i.test(en);
   if (right === "来る" && (other === "行く" || other === "帰る")) return /\b(?:come|comes|coming|came)\b/i.test(en) && !/\b(?:back|home|return\w*)\b/i.test(en);

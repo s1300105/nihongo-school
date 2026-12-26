@@ -63,10 +63,10 @@ select is(public.gate_state_of(pg_temp.id('a'), 'n5'), 'review', 'after a fail, 
 insert into public.memory_reviews (student_id, rank, correct, total, day) values (pg_temp.id('a'), 'n4', 5, 6, current_date);
 select is(public.gate_state_of(pg_temp.id('a'), 'n5'), 'review', 'a review of another rank does not count');
 insert into public.memory_reviews (student_id, rank, correct, total, day) values (pg_temp.id('a'), 'n5', 5, 6, current_date);
-select is((public.finish_gate_test(pg_temp.id('a'), (select a2 from t), 8, 8, 8)->>'xp')::int, 50, 'after a review, 24 passes, the first time with 50 XP');
+select is((public.finish_gate_test(pg_temp.id('a'), (select a2 from t), 8, 8, 8)->>'coins')::int, 50, 'after a review, 24 passes, the first time with 50 cucumbers');
 select is((select level::text from public.students where id = pg_temp.id('a')), 'n4', 'and the rank moves up to N4');
 select is((select sum(amount)::int from public.coin_events where reason = 'gate'), 50, 'and 50 cucumbers');
-select is((public.finish_gate_test(pg_temp.id('a'), (select a3 from t), 10, 10, 10)->>'xp')::int, 0, 'passing again gives no XP');
+select is((public.finish_gate_test(pg_temp.id('a'), (select a3 from t), 10, 10, 10)->>'coins')::int, 0, 'passing again gives none');
 select public.finish_gate_test(pg_temp.id('c'), (select c from t), 10, 10, 10);
 select is((select level::text from public.students where id = pg_temp.id('c')), 'n3', 'a student placed higher keeps their rank');
 
@@ -81,7 +81,7 @@ insert into public.place_runs (student_id, place_id, lesson, finished_at, total,
 values (pg_temp.id('a'), '00000000-0000-0000-0000-000000000b09', 3, now(), 10, 10);
 select is(public.gate_state_of(pg_temp.id('a'), 'n4'), 'open', 'every N4 place done: the Summer Gate is open');
 create temp table t4 on commit drop as select pg_temp.test_for(pg_temp.id('a'), 'n4') as id;
-select is((public.finish_gate_test(pg_temp.id('a'), (select id from t4), 9, 8, 8)->>'xp')::int, 50, 'the first pass of the Summer Gate gives 50 XP');
+select is((public.finish_gate_test(pg_temp.id('a'), (select id from t4), 9, 8, 8)->>'coins')::int, 50, 'the first pass of the Summer Gate gives 50 cucumbers');
 select is((select level::text from public.students where id = pg_temp.id('a')), 'n3', 'and the rank moves up to N3');
 
 select tests.login(pg_temp.id('c'));

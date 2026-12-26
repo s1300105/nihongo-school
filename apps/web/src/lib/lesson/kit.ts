@@ -6,6 +6,7 @@
 import type { BuiltSentence, BuiltWord, ReadingKind } from "@/lib/syllabus/content";
 import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
+import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
@@ -78,12 +79,13 @@ export const overlaps = (a: string, b: string) => {
   return [...meaningWords(b)].some((w) => A.has(w));
 };
 /** Words for the same thing whose meanings share no word in English: 贈り物 ("gift") and プレゼント ("present"). */
-const SYNONYMS = ["贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
+const SYNONYMS = ["ありがとう ありがとうございます ありがとうございました", "贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
   (g) => new Set(g.split(" ")),
 );
+const synonyms = (a: string, b: string) => SYNONYMS.some((g) => g.has(a) && g.has(b));
 /** Two words that could both be right where one is asked: never offered one against the other. */
 export const sameMeaning = (a: Pick<BuiltWord, "label" | "meaning">, b: Pick<BuiltWord, "label" | "meaning">) =>
-  overlaps(a.meaning, b.meaning) || SYNONYMS.some((g) => g.has(a.label) && g.has(b.label));
+  overlaps(a.meaning, b.meaning) || synonyms(a.label, b.label);
 export const KANJI = /[一-鿿]/;
 /** How a reading's kind is named to the student. */
 export const KIND_NAMES: Record<ReadingKind, string> = { on: "on'yomi", kun: "kun'yomi", mixed: "on'yomi and kun'yomi mixed", special: "a special reading of the whole word" };
@@ -225,8 +227,8 @@ export type Kit = ReturnType<typeof makeKit>;
 
 /** Spare tiles beside a sentence's own. */
 const SPARE = 3;
-/** Ends of a sentence that its English does not show: never a spare tile. */
-const ENDS = new Set(["ね", "よ", "よね", "な", "わ"]);
+/** What a sentence can have though its English does not show it (いいですね, どうもありがとう): never a spare tile. */
+const UNSEEN = new Set(["ね", "よ", "よね", "な", "わ", "どうも"]);
 
 const sameWords = (a: readonly string[], b: readonly string[]) => b.every((c) => a.includes(c)) && a.every((c) => b.includes(c));
 /** Whether two sentences may say the same, so that the meaning of one is no wrong answer for the other: they are of the
@@ -275,9 +277,21 @@ export function makeKit(ctx: KitContext) {
   // The last few sentences on the screen (noted with `shown`): a sentence just read is not asked by ear, as its
   // letters alone would give it away.
   let recent: string[] = [];
+  // Questions whose wrong answers are all mixed up with the right one, and whether the last on the screen was one: the
+  // next then has a wrong answer that is less so, so that such questions do not come one after another (#1089).
+  const allNear = new WeakSet<Exercise>();
+  let hardLast = false;
+  /** The first three, the last of them making room for one that is not near when the question before was hard. */
+  const eased = <T,>(items: readonly T[], near: (x: T) => boolean): { three: T[]; hard: boolean } => {
+    const three = items.slice(0, 3);
+    const far = hardLast && three.length === 3 && three.every(near) ? items.slice(3).find((x) => !near(x)) : undefined;
+    if (far !== undefined) three[2] = far;
+    return { three, hard: three.length === 3 && three.every(near) };
+  };
   const shown = (x: Exercise) => {
     const ja = x.kind === "intro" ? x.phrase.exampleJa : x.kind === "choice" ? x.prompt : "say" in x ? x.say : undefined;
     recent = [...recent, ja ?? ""].slice(-3);
+    hardLast = allNear.has(x);
   };
   /** Whether the noun stands before する (`joint` "") or をする ("を") in some sentence here: 説明します, but never 答します. */
   const doesSuru = (label: string, joint: string) =>
@@ -403,7 +417,7 @@ export function makeKit(ctx: KitContext) {
     const others = knownNow().filter((k) => k.code !== w.code && (contrasts(w.label, k.label) || !sameMeaning(k, w)));
     const near = new Map(others.map((k) => [k.meaning, wordNear(w, k)] as const));
     const o = options(w.meaning, others.map((k) => k.meaning), 3, (m) => near.get(m) ?? 0);
-    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: w.label, options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
+    return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: wordSpeechText(w.label), options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };
   };
   /** What the sentence means (the word highlighted in it). */
   const meaningOf = (w: BuiltWord): Exercise => {
@@ -421,10 +435,11 @@ export function makeKit(ctx: KitContext) {
     if (gated || w.label.includes("〜")) return null;
     const c = inSentence(w);
     if (!c) return null;
-    const others = standIns(w, c).map((x) => x.f);
+    const { three, hard } = eased(standIns(w, c, Infinity), (x) => wordNear(w, x.k) >= 3);
+    const others = three.map((x) => x.f);
     if (others.length < 2) return null;
     const all = shuffle([c.mark, ...others], rand);
-    return {
+    const x: Exercise = {
       kind: "fill",
       before: c.s.ja.slice(0, c.at),
       after: c.s.ja.slice(c.at + c.mark.length),
@@ -434,6 +449,8 @@ export function makeKit(ctx: KitContext) {
       say: c.s.ja,
       ...(withPicture && w.picture ? { picture: w.picture } : {}),
     };
+    if (hard) allNear.add(x);
+    return x;
   };
   const wordFor = (w: BuiltWord): Exercise => gapOf(w, false) ?? meaningOf(w);
   /** The sentence with other words (at most `n` tried) in the word's place, those that make sense. */
@@ -494,7 +511,7 @@ export function makeKit(ctx: KitContext) {
     const others = nearest(knownNow().filter((k) => k.picture && !alike(k, w)), (k) => wordNear(w, k)).filter((k) => !seenPics.has(k.picture!) && seenPics.add(k.picture!));
     if (others.length < 3) return null;
     const all = shuffle([w, ...others.slice(0, 3)], rand);
-    return { kind: "picture", prompt: w.label, say: w.label, options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
+    return { kind: "picture", prompt: w.label, say: wordSpeechText(w.label), options: all.map((k) => k.picture!), meanings: all.map((k) => k.meaning), answer: all.indexOf(w), ...readingsOf([w]) };
   };
   /** "What is this?" with a picture and four Japanese words. */
   const wordOfPicture = (w: BuiltWord): Exercise | null => {
@@ -607,12 +624,14 @@ export function makeKit(ctx: KitContext) {
               return k.label;
             })
             .filter((x) => !own.has(x));
-    const others = nearest([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], (x) =>
+    const { three: others, hard } = eased(nearest([...new Set(pool.filter((x) => x !== spot.tile && !stillRight(s, before, after, x)))], (x) =>
       want === "particle" ? particleNear(spot.tile, x) : (nearTo.get(x) ?? 0),
-    ).slice(0, 3);
+    ), (x) => (nearTo.get(x) ?? 0) >= 3);
     if (others.length < 2) return null;
     const all = shuffle([spot.tile, ...others], rand);
-    return { kind: "fill", before, after, en: s.en, options: all, answer: all.indexOf(spot.tile), say: s.ja };
+    const x: Exercise = { kind: "fill", before, after, en: s.en, options: all, answer: all.indexOf(spot.tile), say: s.ja };
+    if (hard) allNear.add(x);
+    return x;
   };
 
   /** "これは X です。" under a picture: true or not? (Once これ is known; half the time it names another word.) */
@@ -753,6 +772,7 @@ export function makeKit(ctx: KitContext) {
     if (otherForm(tile, x, en, asks)) return 2.5;
     const a = bareOf(tile);
     const b = bareOf(x);
+    if (en !== null && synonyms(a.bare, b.bare)) return null;
     if (piecesContrast(tile, x)) return en === null || toldApart(a.bare, b.bare, en) ? (points(a.bare) ? 3.5 : 3) : null;
     const p = wordOfPiece(tile);
     const q = p && wordOfPiece(x);
@@ -795,7 +815,7 @@ export function makeKit(ctx: KitContext) {
         if (p) spare.push({ t, near: p.near ? 1.2 + p.near / 2 : 0, of: p.of });
         continue;
       }
-      if (!heard && ENDS.has(t)) continue;
+      if (!heard && UNSEEN.has(t)) continue;
       let best: { near: number; of: number } | null = { near: 0, of: -1 };
       for (const [i, mine] of s.tiles.entries()) {
         const near = pieceNear(mine, t, en, asks);
@@ -811,13 +831,17 @@ export function makeKit(ctx: KitContext) {
     // so that more than one piece has to be thought about.
     const order = nearest(spare, (x) => x.near);
     const taken: typeof spare = [];
+    const isNear = (x: (typeof spare)[number]) => x.near >= 2.5;
     while (taken.length < SPARE && order.length) {
       const less = (x: (typeof spare)[number]) => (x.near ? x.near - 0.8 * taken.filter((y) => y.of === x.of).length : 0) - (PARTICLES.has(x.t) && taken.some((y) => PARTICLES.has(y.t)) ? 3 : 0);
       const next = order.reduce((a, b) => (less(b) > less(a) + 1e-9 ? b : a));
       order.splice(order.indexOf(next), 1);
       taken.push(next);
     }
-    return { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...taken.map((x) => x.t)], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
+    const { three, hard } = eased([...taken, ...order], isNear);
+    const x: Exercise = { kind: "build", en: s.en, tiles: shuffle([...s.tiles, ...three.map((y) => y.t)], rand), answer: s.ja, accepted: [s.ja, ...s.accepted], ...(heard ? { say: s.ja } : {}) };
+    if (hard) allNear.add(x);
+    return x;
   };
 
   return {

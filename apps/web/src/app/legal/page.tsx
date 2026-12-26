@@ -10,8 +10,7 @@ export default function LegalPage() {
       <section>
         <h2 className="text-lg font-semibold">What we collect</h2>
         <p>
-          Your name, email, time zone and your study activity (lessons, reviews, calls, saved words, XP and league results). Your first name
-          and last initial are shown to the learners in your weekly league.
+          Your name, email, time zone and your study activity (lessons, reviews, calls, saved words, cucumbers and streak).
         </p>
       </section>
       <section>

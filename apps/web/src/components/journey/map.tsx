@@ -447,7 +447,7 @@ export function JourneyMap({
             type="button"
             onClick={() => choose(nextPlace)}
             style={{ visibility: "hidden" }}
-            className="absolute top-0 left-0 z-10 flex max-w-[60%] items-center gap-1.5 rounded-full border-2 border-white bg-xp px-3 py-2 text-sm font-black text-amber-950 shadow-lg"
+            className="absolute top-0 left-0 z-10 flex max-w-[60%] items-center gap-1.5 rounded-full border-2 border-white bg-gold px-3 py-2 text-sm font-black text-amber-950 shadow-lg"
           >
             <ArrowLeft ref={(el) => void (nextArrow.current.left = el)} className="size-4 shrink-0" strokeWidth={3} aria-hidden />
             Next
@@ -880,7 +880,7 @@ function StopDetail({ stop }: { stop?: Stop }) {
       <ul className="grid grid-cols-1 gap-2">
         {stop.lessons.map((x, i) => (
           <li key={i} className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border-2 px-3 py-2 ${x.href ? "border-stone-200 bg-white" : "border-stone-100 bg-stone-50"}`}>
-            <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-xp/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>
+            <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${x.status === "done" ? "bg-kappa text-white" : x.href ? "bg-gold/30 text-amber-800" : "bg-stone-200 text-stone-400"}`}>
               {x.status === "done" ? <Check className="size-4" strokeWidth={3.5} aria-hidden /> : i + 1}
             </span>
             {/* (with large letters on a phone the title wraps, and a button that leaves it too little goes under it) */}

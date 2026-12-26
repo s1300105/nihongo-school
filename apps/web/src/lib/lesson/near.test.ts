@@ -26,6 +26,9 @@ describe("what is mixed up with what", () => {
     expect(toldApart("これ", "それ", "How much is it?")).toBe(false);
     expect(toldApart("兄", "弟", "My brother is tall.")).toBe(false);
     expect(toldApart("兄", "弟", "My older brother is tall.")).toBe(true);
+    // (何か選びましょう, どれか選びましょう; review of #1089)
+    expect(toldApart("何", "どれ", "Let's choose something.")).toBe(false);
+    expect(toldApart("何", "どれ", "What is this?")).toBe(true);
   });
   it("offers another form of a verb only when the English shows which", () => {
     expect(otherForm("行きます", "行きました", "I go to the station.", false)).toBe(true);
@@ -69,6 +72,35 @@ describe("the wrong answers of a lesson", () => {
         expect(spare.length).toBe(3);
         expect(spare.some((t) => ["それ", "あれ", "どれ"].includes(t)), `${s.ja} ${spare.join(" ")}`).toBe(true);
       }
+  });
+
+  const tiled = (ja: string, en: string, tiles: string[]): BuiltSentence => ({ ja, en, accepted: [], tiles, words: [], grammar: [] });
+  const kitOf = (sentences: BuiltSentence[], seed: number) =>
+    makeKit({ rand: rng(seed), known: [], wordByCode: new Map(), isCore: () => true, particles: new Set(), sentences, gated: false, koreKnown: true });
+
+  it("never has the other way to thank, where the English does not say how politely (review of #1089)", () => {
+    const thanks = tiled("ありがとう、きつねさん。", "Thanks, Kitsune.", ["ありがとう", "きつねさん"]);
+    const others = [tiled("どうもありがとうございます。", "Thank you very much.", ["どうも", "ありがとうございます"]), tiled("水と魚です。", "Water and fish.", ["水", "と", "魚です"])];
+    for (let seed = 1; seed <= 20; seed++) {
+      const x = kitOf([thanks, ...others], seed).build(thanks, false);
+      if (x.kind === "build") for (const t of ["どうも", "ありがとうございます"]) expect(x.tiles).not.toContain(t);
+    }
+  });
+
+  it("are not all mixed up with the answer twice in a row (review of #1089)", () => {
+    const t = tiled("今日です。", "It's today.", ["今日です"]);
+    const rest = ["明日です", "昨日です", "あさってです", "おとといです", "水です", "魚です", "パンです"].map((x) => tiled(`${x}。`, x, [x]));
+    const days = (x: ReturnType<ReturnType<typeof makeKit>["build"]>) => (x.kind === "build" ? x.tiles.filter((y) => ["明日です", "昨日です", "あさってです", "おとといです"].includes(y)).length : 0);
+    for (let seed = 1; seed <= 20; seed++) {
+      const kit = kitOf([t, ...rest], seed);
+      const first = kit.build(t, false);
+      expect(days(first)).toBe(3);
+      kit.shown(first);
+      const second = kit.build(t, false);
+      expect(days(second)).toBe(2);
+      kit.shown(second);
+      expect(days(kit.build(t, false))).toBe(3);
+    }
   });
 
   it("are all of what has been learned by then", () => {

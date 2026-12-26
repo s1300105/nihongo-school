@@ -39,5 +39,5 @@ export async function finishPlaceLesson(
 /** The end of an admin's trial of a lesson: nothing is saved and nothing is earned. */
 export async function finishTrial(): Promise<Reward> {
   await requireAdmin();
-  return { xp: 0, coins: 0, streak: 0, streak_before: 0, today_xp: 0, daily_goal: 1, achievements: [] };
+  return { coins: 0, streak: 0, streak_before: 0 };
 }

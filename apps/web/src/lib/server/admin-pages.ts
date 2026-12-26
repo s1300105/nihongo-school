@@ -12,7 +12,7 @@ import type { Exercise } from "@/lib/lesson/build";
 import { type Code, lessonCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
 import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
-import { practiceOf } from "@/lib/lesson/order";
+import { lessonOrder, practiceOf } from "@/lib/lesson/order";
 import { essayPage, translatePage } from "@/lib/lesson/notebook";
 
 /**
@@ -30,8 +30,6 @@ export type AdminStudent = {
   is_admin: boolean;
   joined: string;
   last_active: string | null;
-  xp_total: number;
-  xp_week: number;
   streak: number;
   lessons_done: number;
   places_done: number;
@@ -52,15 +50,13 @@ export async function loadStudent(s: Session, id: string) {
   const all = await loadStudents(s);
   const row = all.find((r) => r.id === id);
   if (!row) return null;
-  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }, { data: xp }, { data: ach }] = await Promise.all([
+  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }] = await Promise.all([
     loadPlaceProgress(s, BUILT_RANKS, id),
     s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").in("rank", [...BUILT_RANKS]).order("number"),
     allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).order("rank").order("code").range(from, to)),
-    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total, xp").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
-    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("speed_rounds").select("kind, correct, total, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("xp_events").select("amount, kind, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(10),
-    s.supabase.from("student_achievements").select("key, level").eq("student_id", id),
+    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
+    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
+    s.supabase.from("speed_rounds").select("kind, correct, total, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
   ]);
 
   // Memory: how many items are weak, middling and strong, how many are due, and the weakest ones (with their labels).
@@ -102,8 +98,6 @@ export async function loadStudent(s: Session, id: string) {
     })),
     reviews: reviews ?? [],
     speeds: speeds ?? [],
-    xp: xp ?? [],
-    achievements: ach ?? [],
   };
 }
 
@@ -161,8 +155,8 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
   });
 }
 
-/** The page of a code typed into the search (lib/lesson/code.ts): its town in the list, its place, or its place from
- * that lesson on. Null where there is no such town, place or lesson. */
+/** The page of a code typed into the search (lib/lesson/code.ts): its town in the list, its place, or that
+ * lesson of it. Null where there is no such town, place or lesson. */
 export async function pageOfCode(s: Session, code: Code): Promise<string | null> {
   const town = (await syllabusPlaces(s)).filter((p) => p.rank === code.rank && p.town.number === code.town);
   if (!town.length) return null;
@@ -267,6 +261,7 @@ export async function loadContentIssues(s: Session) {
     .map((r) => ({
       placeId: r.place_id,
       seq: BUILT_RANKS.indexOf(r.syllabus_places.rank as BuiltRank) * 100000 + r.syllabus_places.seq,
+      n: lessonOrder(practiceAt.get(r.place_id)).indexOf(lessonOfItem(r.item) ?? 0) + 1 || null, // (its lesson, as in the code)
       place: `${lessonCode(placeCode(r.syllabus_places.rank, r.syllabus_places.syllabus_towns.number, r.syllabus_places.number), lessonOfItem(r.item) ?? 0, practiceAt.get(r.place_id))} ${r.syllabus_places.syllabus_towns.name_ja}`,
       review: { item: r.item, verdict: "problem" as const, issues: r.issues as Review["issues"], comment: r.comment, resolved: r.resolved, updatedAt: r.updated_at, shown: r.shown },
     }))

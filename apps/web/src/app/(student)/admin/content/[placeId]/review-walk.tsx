@@ -53,7 +53,6 @@ const callText = (call: BuiltCall) => call.lines.map((l) => (l.who === "you" ? `
 export function ReviewWalk({
   placeId,
   code,
-  start,
   steps,
   call,
   meet,
@@ -66,7 +65,6 @@ export function ReviewWalk({
 }: {
   placeId: string;
   code: string; // the place's (lib/lesson/code.ts)
-  start: number; // the screen to open at, unless the search has one
   steps: Step[];
   call: BuiltCall | null;
   meet: BuiltCall | null;
@@ -78,7 +76,7 @@ export function ReviewWalk({
   search: { q: string; hits: number[] } | null; // come from the search: the screens with what was looked for
 }) {
   const { reviews, set } = useReviews(initial);
-  const [at, setAt] = useState(search?.hits[0] ?? start);
+  const [at, setAt] = useState(search?.hits[0] ?? 0);
   const hits = new Set(search?.hits);
   const nextHit = search?.hits.find((i) => i > at) ?? search?.hits[0];
   const step = steps[at];
@@ -126,7 +124,7 @@ export function ReviewWalk({
   const points = step?.kind === "exercise" ? grammar[step.lesson] : undefined;
   const notes = (step && points?.of[step.n - 1]?.map((i) => points.notes[i])) || NONE;
 
-  if (!step) return <p className="font-bold text-stone-500">この場所には見せるものがありません。</p>;
+  if (!step) return <p className="font-bold text-stone-500">ここには見せるものがありません。</p>;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <div ref={frame} className="min-w-0 scroll-mt-20 space-y-4">

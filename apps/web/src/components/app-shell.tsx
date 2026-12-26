@@ -8,21 +8,18 @@ import {
   LogOut,
   type LucideIcon,
   Settings,
-  ShoppingBag,
-  Shield,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { APP_NAME } from "@/lib/brand";
 
 // Icons are named here because server layouts cannot pass components to a client component.
 const ICONS = {
   home: House,
   account: UserRound,
   practice: Dumbbell,
-  leagues: Shield,
-  shop: ShoppingBag,
   words: BookA,
   admin: Settings,
   switch: ArrowLeftRight,
@@ -39,10 +36,10 @@ function activeHref(path: string, items: NavItem[]) {
 
 function Brand({ subtitle, small = false }: { subtitle?: string; small?: boolean }) {
   return (
-    <Link href="/home" aria-label="Nihongo School, home" className="flex items-center gap-2.5">
+    <Link href="/home" aria-label={`${APP_NAME}, home`} className="flex items-center gap-2.5">
       <span className="jp flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold leading-none text-white shadow-sm">日</span>
       <span className={`leading-tight ${small ? "hidden sm:block" : ""}`}>
-        <span className="block text-[15px] font-semibold tracking-tight text-stone-900">Nihongo School</span>
+        <span className="block text-[15px] font-semibold tracking-tight text-stone-900">{APP_NAME}</span>
         {subtitle ? <span className="block text-[11px] font-medium text-stone-500">{subtitle}</span> : null}
       </span>
     </Link>

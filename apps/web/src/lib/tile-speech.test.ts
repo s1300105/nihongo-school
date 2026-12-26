@@ -68,6 +68,16 @@ describe("a sentence's tile, said aloud", () => {
     expect(tileSpeech("電車", "電車が空いています。")).toEqual({ text: "電車" });
   });
 
+  // (N5-2-1-2, 2026-12-26: the は of あれは店です was in the kana lessons' voice, and the letter は was read わ)
+  it("reads a tile of one kana by its own recording, not the kana lessons' letter", () => {
+    expect(tileSpeech("は", "あれは店です。")).toEqual({ text: "は・わ", say: "わ" });
+    expect(tileSpeech("が", "店が高いです。")).toEqual({ text: "が・が", say: "が" });
+    const place = { words: [], grammar: [], dialogue: [], sentences: [{ ja: "あれは店です。", tiles: ["あれ", "は", "店です"] }], kana: [{ label: "は", rule: false }] };
+    const lines = speechLines([place], []);
+    expect(lines).toContainEqual({ text: "は・わ", voice: "nanami", say: "わ" });
+    expect(lines).toContainEqual({ text: "は", voice: "nanami", say: "は" });
+  });
+
   it("makes the tile's recording with the sentence's reading", () => {
     const place = { words: [], grammar: [], dialogue: [], sentences: [{ ja: "六月一日から五日まで雨でした。", tiles: ["六月", "一日", "から"] }] };
     const lines = speechLines([place]);

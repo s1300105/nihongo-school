@@ -19,7 +19,7 @@
     "そう": ["so, that way (そうです: that's right)", "そうです。", "That's right."]
   },
   "grammar": {
-    "G03": {"explain": "Put か at the end to make a question: かっぱさんですか (Are you Kappa?). The order of the words stays the same.", "examples": [["かっぱさんですか。", "Are you Kappa?"], ["てんぐさんですか。", "Are you Tengu?"]]},
+    "G03": {"explain": "Put か at the end to make a question: かっぱさんですか (Are you Kappa?). The order of the words stays the same. か does the job of “?”, so the sentence ends with 。", "examples": [["かっぱさんですか。", "Are you Kappa?"], ["てんぐさんですか。", "Are you Tengu?"]]},
     "G04": {"explain": "Answer yes with はい、そうです (Yes, that's right). Answer no with いいえ and the right thing: いいえ、きつねです (No, I'm Kitsune).", "lesson": 2, "examples": [["はい、そうです。", "Yes, that's right."], ["いいえ、たぬきです。", "No, I'm Tanuki."]]}
   },
   "sentences": [

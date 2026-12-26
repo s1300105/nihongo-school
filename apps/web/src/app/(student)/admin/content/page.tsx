@@ -23,7 +23,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
     <div className="space-y-6">
       {town ? <ScrollTo id={townCode(rank, Number(town))} /> : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-2xl text-sm font-bold text-stone-500">場所を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
+        <p className="max-w-2xl text-sm font-bold text-stone-500">場所（かレッスンの記号）を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
         <Link href="/admin/content/issues" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-extrabold text-stone-700 shadow-sm ring-1 ring-stone-200 hover:bg-stone-50">
           <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
         </Link>
@@ -138,6 +138,16 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                     )}
                     <ChevronRight className="size-4 shrink-0 text-stone-300" aria-hidden />
                   </Link>
+                  {p.made ? (
+                    // each lesson alone
+                    <p className="flex flex-wrap gap-1.5 px-5 pb-3 sm:pl-16">
+                      {lessonOrder(p.practice).map((lesson, i) => (
+                        <Link key={lesson} href={`/admin/content/${p.id}?n=${i + 1}`} prefetch={false} className="rounded-lg bg-white px-2 py-1 font-mono text-xs font-extrabold text-stone-600 ring-1 ring-stone-200 hover:bg-stone-100">
+                          {placeCode(rank, t.number, p.number)}-{i + 1}
+                        </Link>
+                      ))}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

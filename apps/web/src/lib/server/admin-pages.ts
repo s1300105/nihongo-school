@@ -12,7 +12,7 @@ import type { Exercise } from "@/lib/lesson/build";
 import { type Code, lessonCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
 import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
-import { practiceOf } from "@/lib/lesson/order";
+import { lessonOrder, practiceOf } from "@/lib/lesson/order";
 import { essayPage, translatePage } from "@/lib/lesson/notebook";
 
 /**
@@ -161,8 +161,8 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
   });
 }
 
-/** The page of a code typed into the search (lib/lesson/code.ts): its town in the list, its place, or its place from
- * that lesson on. Null where there is no such town, place or lesson. */
+/** The page of a code typed into the search (lib/lesson/code.ts): its town in the list, its place, or that
+ * lesson of it. Null where there is no such town, place or lesson. */
 export async function pageOfCode(s: Session, code: Code): Promise<string | null> {
   const town = (await syllabusPlaces(s)).filter((p) => p.rank === code.rank && p.town.number === code.town);
   if (!town.length) return null;
@@ -267,6 +267,7 @@ export async function loadContentIssues(s: Session) {
     .map((r) => ({
       placeId: r.place_id,
       seq: BUILT_RANKS.indexOf(r.syllabus_places.rank as BuiltRank) * 100000 + r.syllabus_places.seq,
+      n: lessonOrder(practiceAt.get(r.place_id)).indexOf(lessonOfItem(r.item) ?? 0) + 1 || null, // (its lesson, as in the code)
       place: `${lessonCode(placeCode(r.syllabus_places.rank, r.syllabus_places.syllabus_towns.number, r.syllabus_places.number), lessonOfItem(r.item) ?? 0, practiceAt.get(r.place_id))} ${r.syllabus_places.syllabus_towns.name_ja}`,
       review: { item: r.item, verdict: "problem" as const, issues: r.issues as Review["issues"], comment: r.comment, resolved: r.resolved, updatedAt: r.updated_at, shown: r.shown },
     }))

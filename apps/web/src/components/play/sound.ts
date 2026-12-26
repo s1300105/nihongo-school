@@ -71,7 +71,6 @@ export const SOUNDS = {
   homework: { now: ["tap", "right", "wrong"], later: ["scribble", "swish", "sparkle", "done"] }, // a lesson in which Kappa hands in his homework
   call: { now: ["ring", "connect"], later: ["right", "wrong", "hangup", "done"] },
   meet: { now: ["right", "wrong"], later: ["done"] }, // a talk on the road: no phone
-  speed: { now: ["right", "wrong"], later: ["done"] },
   test: { now: ["tap"], later: ["done"] }, // the tengu's gate: it does not say what was right
 } as const satisfies Record<string, { now: readonly Kind[]; later: readonly Kind[] }>;
 let waiting: readonly Kind[] = [];

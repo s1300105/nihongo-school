@@ -30,7 +30,7 @@ async function missedAtGate(s: Session, rank: string): Promise<Set<string>> {
 }
 
 /**
- * What the memory review works from: the rank with the most due (pickRank, as for speed review), or the rank whose
+ * What the memory review works from: the rank with the most due (pickRank), or the rank whose
  * gate waits for a review, that rank's place content, the items met there (in lessons or reviews) and their memory.
  * `want`: the rank the student chose instead, taken when something of it is due. `others`: the other ranks with
  * something due, which the student can choose.

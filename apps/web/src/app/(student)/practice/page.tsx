@@ -1,4 +1,4 @@
-import { Lock, PenLine, Phone, Play, Timer } from "lucide-react";
+import { Lock, PenLine, Phone, Play } from "lucide-react";
 import Link from "next/link";
 import { btn } from "@/components/game/ui";
 import { requireSession } from "@/lib/auth";
@@ -21,7 +21,7 @@ const outline =
 const big = "h-14 px-7 text-lg";
 const soft = "inline-flex h-14 items-center justify-center rounded-2xl border-2 px-5 text-base font-black transition sm:text-[17px]";
 
-/** Day at Kappa's pond: the memory review, where the student corrects Kappa's notebook; a minute of speed review beside it. */
+/** Day at Kappa's pond: the memory review, where the student corrects Kappa's notebook. */
 function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>> }) {
   return (
     <section className={`${scene} bg-[#2d4a2f] shadow-[0_24px_48px_-32px_rgba(20,30,20,0.8)]`}>
@@ -63,9 +63,6 @@ function ReviewScene({ review }: { review: Awaited<ReturnType<typeof reviewDue>>
             <>
               <Link href="/practice/review" className={`${btn.white} ${big}`}>
                 <Play className="size-5 fill-current" aria-hidden /> {review.due ? "Start review" : "Practice anyway"}
-              </Link>
-              <Link href="/practice/speed" className={outline}>
-                <Timer className="size-5" strokeWidth={2.4} aria-hidden /> 60s speed round
               </Link>
               {/* (the review takes the rank with the most due: the others can be chosen, or they would wait behind it) */}
               {review.others.map((o) => (

@@ -24,7 +24,7 @@ select is((select display_name from public.profiles where id = pg_temp.id('a')),
 select throws_ok($$ insert into public.user_roles (user_id, role) values ((select id from ids where name = 'a'), 'support') $$,
   '23514', null, 'the old staff roles cannot be given');
 
--- Student a has studied: a lesson, a meeting, a memory, some XP and cucumbers.
+-- Student a has studied: a lesson, a meeting, a memory, a day studied and cucumbers.
 insert into public.syllabus_towns (id, rank, number, name_en, name_ja) values ('00000000-0000-0000-0000-000000000701', 'n5', 1, 'Pond', 'かっぱ淵');
 insert into public.syllabus_places (id, town_id, rank, number, seq, scene_en, scene_ja, can_do_en)
 values ('00000000-0000-0000-0000-000000000711', '00000000-0000-0000-0000-000000000701', 'n5', 1, 1, 'Hut', '小屋', 'Greet');
@@ -32,7 +32,7 @@ insert into public.place_runs (student_id, place_id, lesson, finished_at, correc
 values (pg_temp.id('a'), '00000000-0000-0000-0000-000000000711', 1, now(), 9, 10);
 insert into public.item_exposures (student_id, rank, code, seen) values (pg_temp.id('a'), 'n5', 'V0001', 3);
 insert into public.item_memory (student_id, rank, code, due_at, stability) values (pg_temp.id('a'), 'n5', 'V0001', now() - interval '1 hour', 3);
-insert into public.xp_events (student_id, amount, kind, day) values (pg_temp.id('a'), 15, 'lesson', current_date);
+insert into public.study_days (student_id, day) values (pg_temp.id('a'), public.local_day(pg_temp.id('a')));
 insert into public.coin_events (student_id, amount, reason) values (pg_temp.id('a'), 10, 'lesson');
 
 ------------------------------------------------------------------------------
@@ -67,8 +67,8 @@ select is((select count(*)::int from public.item_memory where student_id = pg_te
 create temp table list as select * from public.admin_students();
 grant select on list to authenticated;
 select is((select count(*)::int from list), 3, 'the student list has every account');
-select is((select (lessons_done, items_met, items_due, xp_total) from list where id = pg_temp.id('a')), (1, 1, 1, 15),
-          'with each student''s lessons, meetings, memory due and XP');
+select is((select (lessons_done, items_met, items_due, streak) from list where id = pg_temp.id('a')), (1, 1, 1, 1),
+          'with each student''s lessons, meetings, memory due and streak');
 select ok((select is_admin from list where id = pg_temp.id('admin')), 'and who is an admin');
 
 select lives_ok($$ select public.admin_set_level((select id from ids where name = 'a'), 'n4') $$, 'an admin sets a rank');
@@ -77,10 +77,10 @@ select is((select level::text from public.students where id = pg_temp.id('a')), 
 select lives_ok($$ select public.admin_reset_progress((select id from ids where name = 'a'), false) $$, 'an admin resets a student''s learning');
 select is((select count(*)::int from public.place_runs where student_id = pg_temp.id('a')) + (select count(*)::int from public.item_memory where student_id = pg_temp.id('a')),
           0, 'their lessons and memory are gone');
-select is((select coalesce(sum(amount), 0)::int from public.xp_events where student_id = pg_temp.id('a')), 15, 'their XP stays without the game reset');
+select is((select count(*)::int from public.study_days where student_id = pg_temp.id('a')), 1, 'the days they studied stay without the game reset');
 select lives_ok($$ select public.admin_reset_progress((select id from ids where name = 'a'), true) $$, 'the game reset');
-select is((select count(*)::int from public.xp_events where student_id = pg_temp.id('a')) + (select count(*)::int from public.coin_events where student_id = pg_temp.id('a')),
-          0, 'takes their XP and cucumbers too');
+select is((select count(*)::int from public.study_days where student_id = pg_temp.id('a')) + (select count(*)::int from public.coin_events where student_id = pg_temp.id('a')),
+          0, 'takes those days and their cucumbers too');
 
 select lives_ok($$ select public.admin_set_admin((select id from ids where name = 'c'), true) $$, 'an admin makes another admin');
 select throws_ok($$ select public.admin_set_admin(auth.uid(), false) $$, 'P0001', 'you cannot remove your own admin role', 'but cannot remove their own');

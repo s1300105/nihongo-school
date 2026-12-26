@@ -26,7 +26,7 @@ export async function gateRuns(s: Session, rank: GateRank) {
   const { data } = await must(
     s.supabase
       .from("gate_runs")
-      .select("id, test_id, words, grammar, reading, passed, wrong, missed, xp, coins, created_at")
+      .select("id, test_id, words, grammar, reading, passed, wrong, missed, coins, created_at")
       .eq("student_id", s.userId)
       .eq("rank", rank)
       .order("created_at", { ascending: false })

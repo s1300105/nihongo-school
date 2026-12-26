@@ -1,13 +1,13 @@
-import { Flame, Phone, Shield, Zap } from "lucide-react";
+import { Flame, Mountain, Phone, Zap } from "lucide-react";
 import Link from "next/link";
 import { btn, Cucumber } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 
 const FEATURES = [
-  { icon: Zap, color: "bg-xp", title: "5-minute lessons", text: "Tap, match, listen and build sentences. Short enough for every day." },
+  { icon: Zap, color: "bg-gold", title: "5-minute lessons", text: "Tap, match, listen and build sentences. Short enough for every day." },
   { icon: Phone, color: "bg-sky", title: "Calls from yokai", text: "Finish a place and its yokai calls you. Listen, and answer in Japanese." },
-  { icon: Flame, color: "bg-flame", title: "Streaks and goals", text: "A daily goal and a streak that keep you coming back." },
-  { icon: Shield, color: "bg-violet-500", title: "Weekly leagues", text: "Earn XP, climb from Puddle to Ocean with learners like you." },
+  { icon: Flame, color: "bg-flame", title: "A daily streak", text: "One lesson a day keeps your lantern lit." },
+  { icon: Mountain, color: "bg-violet-500", title: "Towns to explore", text: "Walk from town to town, and face the tengu's test at the gate." },
 ];
 
 export default function Landing() {
@@ -58,7 +58,7 @@ export default function Landing() {
               ))}
             </ul>
             <p className="mt-10 flex items-center justify-center gap-2 text-center font-bold text-stone-500">
-              <Cucumber className="size-6" /> Earn cucumbers, unlock achievements, keep your streak alive.
+              <Cucumber className="size-6" /> Earn cucumbers and keep your streak alive.
             </p>
           </div>
         </section>

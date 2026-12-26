@@ -1,5 +1,5 @@
 -- Item memory and memory reviews: read by the student (and an admin), never written by a student directly;
--- the review reward gives XP for the first three reviews of a day and cucumbers for fixed homework.
+-- a review is a day studied, and fixed homework gives cucumbers in the first three of a day.
 begin;
 select plan(15);
 
@@ -22,12 +22,12 @@ select throws_ok($$ insert into public.memory_reviews (student_id, rank, correct
   '42501', null, 'nor write reviews directly');
 select throws_ok($$ select public.finish_memory_review('n5', 6, 5, 0, 0) $$, '22023', null, 'a bad result is refused');
 
-select is((public.finish_memory_review('n5', 7, 8, 2, 2)->>'xp')::int, 13, 'a review gives 1 XP a question and 5 more for five or more');
-select is((select sum(amount)::int from public.coin_events where reason = 'homework'), 5, 'fixed homework gives 5 cucumbers');
-select is((public.finish_memory_review('n5', 30, 30, 1, 3)->>'xp')::int, 20, 'at most 15 + 5 XP');
-select is((select count(*)::int from public.coin_events where reason = 'homework'), 1, 'homework not all fixed gives no cucumbers');
-select is((public.finish_memory_review('n5', 3, 4, 0, 0)->>'xp')::int, 4, 'the third review of the day still gives XP');
-select is((public.finish_memory_review('n5', 9, 9, 2, 2)->>'xp')::int, 0, 'the fourth gives nothing');
+select is((public.finish_memory_review('n5', 7, 8, 2, 2)->>'coins')::int, 5, 'a review with its homework fixed gives 5 cucumbers');
+select is((select sum(amount)::int from public.coin_events where reason = 'homework'), 5, 'kept as theirs');
+select is((public.finish_memory_review('n5', 30, 30, 1, 3)->>'coins')::int, 0, 'homework not all fixed gives none');
+select is((select count(*)::int from public.study_days), 1, 'and it is a day studied');
+select is((public.finish_memory_review('n5', 3, 4, 2, 2)->>'coins')::int, 5, 'the third review of the day still gives cucumbers');
+select is((public.finish_memory_review('n5', 9, 9, 2, 2)->>'coins')::int, 0, 'the fourth gives none');
 
 select tests.logout();
 select throws_ok($$ update public.item_memory set missed_right = 2 $$, '23514', null, 'an item right on two days has no mark');

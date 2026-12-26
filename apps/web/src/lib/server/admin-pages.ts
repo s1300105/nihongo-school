@@ -7,8 +7,9 @@ import { allRows, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
 import { placeEntries, searchEntries, type SearchEntry } from "@/lib/admin-search";
 import { ARRIVALS } from "@/lib/speech";
-import { firstSquares, lessonSquares, placeLabel, type Review, type Shown } from "@/lib/admin-review";
+import { firstSquares, lessonOfItem, lessonSquares, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
+import { type Code, lessonCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
 import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
 import { lessonOrder, practiceOf } from "@/lib/lesson/order";
@@ -29,8 +30,6 @@ export type AdminStudent = {
   is_admin: boolean;
   joined: string;
   last_active: string | null;
-  xp_total: number;
-  xp_week: number;
   streak: number;
   lessons_done: number;
   places_done: number;
@@ -51,15 +50,13 @@ export async function loadStudent(s: Session, id: string) {
   const all = await loadStudents(s);
   const row = all.find((r) => r.id === id);
   if (!row) return null;
-  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }, { data: xp }, { data: ach }] = await Promise.all([
+  const [progress, { data: towns }, { data: memory }, { data: runs }, { data: reviews }, { data: speeds }] = await Promise.all([
     loadPlaceProgress(s, BUILT_RANKS, id),
     s.supabase.from("syllabus_towns").select("rank, number, name_en, name_ja, map").in("rank", [...BUILT_RANKS]).order("number"),
     allRows((from, to) => s.supabase.from("item_memory").select("rank, code, due_at, stability, reps, lapses, last_grade").eq("student_id", id).order("rank").order("code").range(from, to)),
-    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total, xp").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
-    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("speed_rounds").select("kind, correct, total, xp, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
-    s.supabase.from("xp_events").select("amount, kind, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(10),
-    s.supabase.from("student_achievements").select("key, level").eq("student_id", id),
+    s.supabase.from("place_runs").select("place_id, lesson, started_at, finished_at, correct, total").eq("student_id", id).order("started_at", { ascending: false }).limit(15),
+    s.supabase.from("memory_reviews").select("correct, total, homework_total, homework_fixed, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
+    s.supabase.from("speed_rounds").select("kind, correct, total, created_at").eq("student_id", id).order("created_at", { ascending: false }).limit(5),
   ]);
 
   // Memory: how many items are weak, middling and strong, how many are due, and the weakest ones (with their labels).
@@ -73,7 +70,7 @@ export async function loadStudent(s: Session, id: string) {
     : { data: [] };
   const labelOf = new Map((labels ?? []).map((l) => [`${l.rank}|${l.code}`, l]));
 
-  const placeName = new Map(progress.map((p) => [p.id, `${(p.rank ?? "").toUpperCase()} ${placeLabel(p.town, p.number)}`]));
+  const placeName = new Map(progress.map((p) => [p.id, placeCode(p.rank ?? "", p.town, p.number)]));
   const practiceAt = new Map(progress.map((p) => [p.id, p.practice]));
   // where the student is: in the region they walk (lib/journey.ts walkingRank), as on their home
   const open = BUILT_RANKS.filter((r) => progress.some((p) => p.rank === r && p.hasContent));
@@ -97,13 +94,10 @@ export async function loadStudent(s: Session, id: string) {
     },
     runs: (runs ?? []).map((r) => ({
       ...r,
-      place: placeName.get(r.place_id as string) ?? "—",
-      n: lessonOrder(practiceAt.get(r.place_id as string)).indexOf(r.lesson as number) + 1, // (its place in the order played)
+      code: placeName.has(r.place_id as string) ? lessonCode(placeName.get(r.place_id as string)!, r.lesson as number, practiceAt.get(r.place_id as string)) : "—",
     })),
     reviews: reviews ?? [],
     speeds: speeds ?? [],
-    xp: xp ?? [],
-    achievements: ach ?? [],
   };
 }
 
@@ -159,6 +153,17 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
     const first = firstSquares(mine);
     return { ...t, places: mine.map((p) => ({ ...p, square: first.get(p.number)! })) };
   });
+}
+
+/** The page of a code typed into the search (lib/lesson/code.ts): its town in the list, its place, or that
+ * lesson of it. Null where there is no such town, place or lesson. */
+export async function pageOfCode(s: Session, code: Code): Promise<string | null> {
+  const town = (await syllabusPlaces(s)).filter((p) => p.rank === code.rank && p.town.number === code.town);
+  if (!town.length) return null;
+  if (!code.place) return `/admin/content?rank=${code.rank}&town=${code.town}`;
+  const place = town.find((p) => p.number === code.place);
+  if (!place || (code.n && !lessonOfCode(code.n, place.practice))) return null;
+  return `/admin/content/${place.id}${code.n ? `?n=${code.n}` : ""}`;
 }
 
 /** Where the content holds every word looked for (lib/admin-search.ts), in the order students meet it: by place, and the
@@ -231,7 +236,7 @@ export async function loadPlaceReview(s: Session, placeId: string, viewer: Viewe
 
 /** Every problem the admins have marked, open ones first, with where it is (for the list of problems). */
 export async function loadContentIssues(s: Session) {
-  const { data } = await allRows((from, to) =>
+  const [{ data }, places] = await Promise.all([allRows((from, to) =>
     s.supabase
       .from("content_reviews")
       .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, syllabus_towns!inner(number, name_ja))")
@@ -240,7 +245,8 @@ export async function loadContentIssues(s: Session) {
       .order("place_id")
       .order("item")
       .range(from, to),
-  );
+  ), syllabusPlaces(s)]);
+  const practiceAt = new Map(places.map((p) => [p.id, p.practice]));
   type Row = {
     place_id: string;
     item: string;
@@ -255,7 +261,8 @@ export async function loadContentIssues(s: Session) {
     .map((r) => ({
       placeId: r.place_id,
       seq: BUILT_RANKS.indexOf(r.syllabus_places.rank as BuiltRank) * 100000 + r.syllabus_places.seq,
-      place: `${r.syllabus_places.rank.toUpperCase()} 町${r.syllabus_places.syllabus_towns.number} ${r.syllabus_places.syllabus_towns.name_ja}・${placeLabel(r.syllabus_places.syllabus_towns.number, r.syllabus_places.number)}`,
+      n: lessonOrder(practiceAt.get(r.place_id)).indexOf(lessonOfItem(r.item) ?? 0) + 1 || null, // (its lesson, as in the code)
+      place: `${lessonCode(placeCode(r.syllabus_places.rank, r.syllabus_places.syllabus_towns.number, r.syllabus_places.number), lessonOfItem(r.item) ?? 0, practiceAt.get(r.place_id))} ${r.syllabus_places.syllabus_towns.name_ja}`,
       review: { item: r.item, verdict: "problem" as const, issues: r.issues as Review["issues"], comment: r.comment, resolved: r.resolved, updatedAt: r.updated_at, shown: r.shown },
     }))
     .sort((a, b) => Number(a.review.resolved) - Number(b.review.resolved) || a.seq - b.seq);

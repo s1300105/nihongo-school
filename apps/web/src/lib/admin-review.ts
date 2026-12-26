@@ -59,14 +59,10 @@ export const SCOPE_LABEL: Record<Scope, string> = { shared: "全員共通", revi
 
 /** One step of the walk through a place, in a student's order. */
 export type Step =
-  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: number; scope: Scope }
+  | { kind: "exercise"; key: string; part: string; n: number; x: Exercise; lesson: number; /** The lesson's place in the order played, as in its code. */ nth: number; scope: Scope }
   | { kind: "call"; key: string; part: string; n: number }
   | { kind: "meet"; key: string; part: string; n: number }
   | { kind: "notebook"; key: string; part: string; n: number; x: Exercise };
-
-/** A place as the admin screens call it: by its town's number and its own (as the content files are: 2-3.json). Only
- * towns have names (the user, 2026-12-23 for students' screens, 2026-12-24 for these). */
-export const placeLabel = (town: number, number: number) => `場所 ${town}-${number}`;
 
 /** The first square on the town's map of each place, by the place's number (`practice`: its lessons of practice alone).
  * Counted through the town, as the map counts them ("Square 5 of 27"). */
@@ -115,7 +111,7 @@ export function stepsOf(squares: SquareLessons[], lessons: ReadonlyMap<number, M
     for (const l of on) {
       const made = lessons.get(l.lesson);
       made?.exercises.forEach((x, i) =>
-        steps.push({ kind: "exercise", key: exerciseKey(l.lesson, x), part: lessonPart(square, l), n: i + 1, x, lesson: l.lesson, scope: made.plays ? "replay" : made.shared[i] ? "shared" : "review" }),
+        steps.push({ kind: "exercise", key: exerciseKey(l.lesson, x), part: lessonPart(square, l), n: i + 1, x, lesson: l.lesson, nth: l.n, scope: made.plays ? "replay" : made.shared[i] ? "shared" : "review" }),
       );
     }
   if (call) steps.push({ kind: "call", key: "call", part: AFTER.call, n: 1 });
@@ -123,6 +119,12 @@ export function stepsOf(squares: SquareLessons[], lessons: ReadonlyMap<number, M
   notebook.forEach((p, n) => steps.push({ kind: "notebook", key: clip(p.key), part: AFTER.notebook, n: n + 1, x: p.x }));
   return steps;
 }
+
+/** The code of the lesson a step is in (lib/lesson/code.ts), or of the place for what comes after its lessons. */
+export const stepCode = (place: string, step: Step) => (step.kind === "exercise" ? `${place}-${step.nth}` : place);
+
+/** The number of the lesson a review was made in, from the key it is kept under; null for what is in no lesson. */
+export const lessonOfItem = (item: string): number | null => Number(/^L(\d+):/.exec(item)?.[1]) || null;
 
 /** The snapshot kept with a review of a step. */
 export function shownOf(step: Step, callText = ""): Shown {

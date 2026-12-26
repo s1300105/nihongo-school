@@ -14,8 +14,6 @@ export default function Loading() {
       </div>
       <div className="hidden space-y-4 motion-safe:animate-pulse lg:block">
         <Bone className="h-28" />
-        <Bone className="h-36" />
-        <Bone className="h-28" />
       </div>
     </div>
   );

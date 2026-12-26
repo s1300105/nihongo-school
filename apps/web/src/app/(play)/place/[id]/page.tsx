@@ -1,8 +1,10 @@
 import { notFound, redirect } from "next/navigation";
+import { ScreenCode } from "@/components/lesson-code";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { lessonOrder, MAX_PRACTICE, squaresOf } from "@/lib/lesson/order";
+import { adminCode } from "@/lib/server/admin-code";
 import { loadPlaceLesson, loadTrialLesson, mayPlayPlace, newcomerOf } from "@/lib/server/places";
 import { finishPlaceLesson, finishTrial } from "./actions";
 
@@ -18,15 +20,18 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
     const tried = await loadTrialLesson(s, id, lesson, trial);
     if (!tried?.exercises.length) notFound();
     return (
-      <Player
-        exercises={tried.exercises}
-        finish={finishTrial}
-        exitHref={`/admin/content/${id}${trial.again ? "?as=again" : ""}`}
-        title="お試しはここまで（記録していません）"
-        glossary={tried.glossary}
-        gate={tried.gate}
-        grammar={tried.points}
-      />
+      <>
+        <ScreenCode code={adminCode(s, tried.place, lesson)} />
+        <Player
+          exercises={tried.exercises}
+          finish={finishTrial}
+          exitHref={`/admin/content/${id}${trial.again ? "?as=again" : ""}`}
+          title="お試しはここまで（記録していません）"
+          glossary={tried.glossary}
+          gate={tried.gate}
+          grammar={tried.points}
+        />
+      </>
     );
   }
   // A student plays places in order: a lesson not unlocked yet sends them back to the map.
@@ -41,16 +46,19 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const ends = squaresOf(loaded.place.practice).some((x) => x.at(-1) === lesson);
   const title = loaded.plays > 0 || !ends ? "Lesson complete!" : lesson === 3 ? "Place complete!" : "Square complete!";
   return (
-    <Player
-      exercises={loaded.exercises}
-      finish={finish}
-      exitHref={exit}
-      doneHref={ring}
-      title={title}
-      glossary={loaded.glossary}
-      gate={loaded.gate}
-      play={`${s.userId}:place:${id}:${lesson}`}
-      grammar={loaded.points}
-    />
+    <>
+      <ScreenCode code={adminCode(s, loaded.place, lesson)} />
+      <Player
+        exercises={loaded.exercises}
+        finish={finish}
+        exitHref={exit}
+        doneHref={ring}
+        title={title}
+        glossary={loaded.glossary}
+        gate={loaded.gate}
+        play={`${s.userId}:place:${id}:${lesson}`}
+        grammar={loaded.points}
+      />
+    </>
   );
 }

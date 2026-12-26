@@ -1,10 +1,12 @@
 import { ArrowLeft, ChevronRight, Headphones } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Tile } from "@/components/game/ui";
-import { placeLabel, squaresLabel } from "@/lib/admin-review";
+import { squaresLabel } from "@/lib/admin-review";
 import { holds, markTerms, type SearchEntry, searchTerms } from "@/lib/admin-search";
 import { requireAdmin } from "@/lib/auth";
-import { searchContent } from "@/lib/server/admin-pages";
+import { parseCode, placeCode, townCode } from "@/lib/lesson/code";
+import { pageOfCode, searchContent } from "@/lib/server/admin-pages";
 
 /** What a place shows of its own finds, and the page of all of them: a common word (です) is nearly everywhere. */
 const IN_PLACE = 8;
@@ -16,6 +18,10 @@ export default async function AdminContentSearch({ searchParams }: { searchParam
   const asked = (await searchParams).q;
   const q = ((Array.isArray(asked) ? asked[0] : asked) ?? "").trim();
   const s = await requireAdmin();
+  // A code (n5-2-1-2) opens what it names.
+  const code = parseCode(q);
+  const page = code && (await pageOfCode(s, code));
+  if (page) redirect(page);
   const terms = searchTerms(q);
   const found = terms.length ? await searchContent(s, terms) : [];
   const total = found.reduce((n, p) => n + p.entries.length, 0);
@@ -34,7 +40,7 @@ export default async function AdminContentSearch({ searchParams }: { searchParam
         <h2 className="text-2xl font-black">{terms.length ? `「${q}」の検索結果` : "教材の検索"}</h2>
         <p className="mt-1 text-sm font-bold text-stone-500">
           {!terms.length
-            ? "上の欄に、日本語・読み方（ひらがな）・英語のどれかを入れてください。空白で区切ると、すべてを含むものを探します。"
+            ? "上の欄に、日本語・読み方（ひらがな）・英語のどれかを入れてください。空白で区切ると、すべてを含むものを探します。n5-2-1-2 のような記号を入れると、そのレッスンを開きます。"
             : total
               ? `${found.length} か所に ${total} 件あります。場所を開くと、この言葉が出る画面から始まります。${shown.length < found.length ? `多いので、はじめの ${shown.length} か所だけを出しています。言葉を足すと絞れます。` : ""}`
               : "見つかりませんでした。短い言葉や、ひらがな・英語でも試してください。"}
@@ -52,10 +58,10 @@ export default async function AdminContentSearch({ searchParams }: { searchParam
             <div className="flex items-center gap-3 border-b-2 border-stone-100 px-5 py-3">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-extrabold text-[#b83b66]">
-                  {p.rank.toUpperCase()} 町{p.town} {p.townJa}
+                  {townCode(p.rank, p.town)} {p.townJa}
                 </p>
                 <h3 className="font-black">
-                  {p.number ? placeLabel(p.town, p.number) : "町に着いたときのあいさつ"}
+                  {p.number ? placeCode(p.rank, p.town, p.number) : "町に着いたときのあいさつ"}
                   {p.square ? <span className="ml-2 text-xs font-bold text-stone-400">{squaresLabel(p.square, p.practice)}</span> : null}
                 </h3>
                 {p.canDo ? <p className="text-xs font-bold text-stone-500">{p.canDo}</p> : null}

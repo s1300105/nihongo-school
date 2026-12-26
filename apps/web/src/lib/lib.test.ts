@@ -1,3 +1,4 @@
+import { weekStrip } from "./game";
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { planForPrice, studentStatusFor, subscriptionStatus, verifyPaddleSignature } from "./paddle";
@@ -40,10 +41,10 @@ describe("misc", () => {
 });
 
 describe("game", () => {
-  it("words achievement goals for one and for many", async () => {
-    const { describe: say } = await import("./game");
-    expect(say({ description: "Finish {n} lessons", levels: [1, 5], level: 0 })).toBe("Finish 1 lesson");
-    expect(say({ description: "Finish {n} lessons", levels: [1, 5], level: 1 })).toBe("Finish 5 lessons");
-    expect(say({ description: "Finish a league week in the top 3 {n} times", levels: [1, 3], level: 0 })).toBe("Finish a league week in the top 3 once");
+  it("puts each day of the week over its letter", () => {
+    expect(weekStrip([{ day: "2026-12-25", studied: true }, { day: "2026-12-26", studied: false }])).toEqual([
+      { day: "2026-12-25", studied: true, label: "F" },
+      { day: "2026-12-26", studied: false, label: "S" },
+    ]);
   });
 });

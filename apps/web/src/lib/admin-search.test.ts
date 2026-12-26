@@ -47,7 +47,7 @@ describe("the admins' search", () => {
   });
 
   it("tells which screens hold it: a sentence with a gap is read whole, and codes are not read", () => {
-    const step = (x: Exercise): Step => ({ kind: "exercise", key: "k", part: "p", n: 1, x, lesson: 1, scope: "shared" });
+    const step = (x: Exercise): Step => ({ kind: "exercise", key: "k", part: "p", n: 1, x, lesson: 1, nth: 1, scope: "shared" });
     const steps: Step[] = [
       step({ kind: "fill", before: "何", after: "ですか。", en: "Which language is it?", options: ["人", "語"], answer: 1, say: "" }),
       step({ kind: "listen", say: "水です。", options: ["Water.", "Tea."], answer: 0, meaning: "Water." }),

@@ -2,6 +2,7 @@ import { Flame, Mountain, Phone, Zap } from "lucide-react";
 import Link from "next/link";
 import { btn, Cucumber } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
+import { APP_NAME, APP_SUBTITLE } from "@/lib/brand";
 
 const FEATURES = [
   { icon: Zap, color: "bg-gold", title: "5-minute lessons", text: "Tap, match, listen and build sentences. Short enough for every day." },
@@ -16,7 +17,10 @@ export default function Landing() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="jp flex size-9 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">日</span>
-          <span className="text-lg font-extrabold tracking-tight">Nihongo School</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-extrabold leading-tight tracking-tight">{APP_NAME}</span>
+            <span className="block text-xs font-semibold text-stone-500">{APP_SUBTITLE}</span>
+          </span>
         </Link>
         <Link href="/login" className={btn.white}>
           Sign in
@@ -65,7 +69,7 @@ export default function Landing() {
       </main>
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm font-bold text-stone-400">
-        <span>© Nihongo School</span>
+        <span>© {APP_NAME}</span>
         <Link href="/legal" className="hover:text-stone-700">
           Terms and privacy
         </Link>

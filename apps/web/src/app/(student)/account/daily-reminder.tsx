@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Card, inputClass, secondaryButtonClass } from "@/components/ui";
 import { MASCOT_NAME } from "@/lib/mascot";
 import { nativePlugin } from "@/lib/native";
+import { APP_NAME } from "@/lib/brand";
 
 const ID = 1;
 const KEY = "daily-reminder"; // "HH:MM" while on
@@ -32,7 +33,7 @@ export function DailyReminder() {
     setProblem(null);
     const perm = await ln.requestPermissions();
     if (perm.display !== "granted") {
-      setProblem("Allow notifications for Nihongo School in Settings to get the reminder.");
+      setProblem(`Allow notifications for ${APP_NAME} in Settings to get the reminder.`);
       return;
     }
     const [hour, minute] = time.split(":").map(Number);

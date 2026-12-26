@@ -111,7 +111,7 @@
       ["tengu", "そうか。お酒は持って来た？", "I see. Did you bring the sake?"],
       ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],
       ["tengu", "本当？ありがとう！テストが終わったあとで飲む。じゃ、私は上に行かなくちゃいけない。", "Really? Thanks! I'll drink it after the test is over. Well then, I have to go up to the top."],
-      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
+      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。", "はい、では上で。", "はい、じゃ、上で。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
       ["tengu", "テストは九時だ。忘れないでください！", "The test is at 9:00. Please don't forget!"]
     ]
   }

@@ -107,9 +107,9 @@
       ["baku", "もしもし、獏だよ。今、歩いている？", "Hello, it's Baku. Are you walking now?"],
       ["you", "はい、坂を歩いています。", "Say yes, you're walking up the slope.", ["坂を歩いています。"], ["いいえ、坂を歩いています。", "はい、坂を走っています。"]],
       ["baku", "僕は休んでばかりだよ。今、坂の少し上のいすにいるよ。", "I'm doing nothing but resting. I'm on a bench a little way up the slope now."],
-      ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？"], ["眠りましたか。", "起きられましたか。"]],
+      ["you", "眠れましたか。", "Ask if Baku could sleep.", ["眠れましたか？", "寝られましたか。"], ["眠りましたか。", "起きられましたか。"]],
       ["baku", "まだだよ。眠ろうとしたのに、眠れなかったんだ。一日に一回は眠りたいな。", "Not yet. I tried to sleep, but I couldn't. I want to sleep at least once a day."],
-      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
+      ["you", "今、そこに行きます。しつれいします。", "Say you're going there now, then end the call politely.", ["今、そこへ行きます。しつれいします。", "今、行きます。しつれいします。", "これからそちらへ行きます。しつれいします。"], ["今、そこに来ます。しつれいします。", "今、ここに行きます。しつれいします。"]],
       ["baku", "ありがとう。待っているあいだに、お茶を飲むね。", "Thanks. I'll have some green tea while I wait."]
     ]
   }

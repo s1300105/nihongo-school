@@ -115,7 +115,7 @@
       ["tengu", "上は寒すぎますよ。風も強いです。コートはありますか。", "It's too cold up here. The wind is strong too. Do you have coats?"],
       ["you", "はい、あります。", "Say yes, you do.", ["はい、コートがあります。", "はい、持っています。"], ["いいえ、要ります。", "はい、います。"]],
       ["tengu", "提灯さんは元気ですか。", "Is Chochin all right?"],
-      ["you", "はい、元気になりました。", "Say yes, Chochin is feeling better now.", ["はい、元気です。"], ["いいえ、元気になりました。", "はい、雨になりました。"]],
+      ["you", "はい、元気になりました。", "Say yes, Chochin is feeling better now.", ["はい、元気です。", "はい、提灯さんはもう元気です。", "はい、もう大丈夫です。"], ["いいえ、元気になりました。", "はい、雨になりました。"]],
       ["tengu", "そうですか。上で待っています。しつれいします。", "I see. I'm waiting up here. Goodbye."]
     ]
   }

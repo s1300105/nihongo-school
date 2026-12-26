@@ -114,7 +114,7 @@
       ["kappa", "提灯さんの傘も持っていますか。", "Do you have Chochin's umbrella too?"],
       ["you", "はい、赤い傘を持っています。", "Say yes, you have the red umbrella.", ["赤い傘を持っています。", "はい、持っています。赤い傘です。", "はい、赤い傘もあります。"], ["はい、青い傘を持っています。", "はい、赤い傘を履いています。"]],
       ["kappa", "船は十時に出ますよ。走ってください。", "The boat leaves at 10:00. Please run!"],
-      ["you", "わかりました。今、走って行きます。", "Say OK, you'll run there now.", ["走って行きます。", "今、走って行きます。"], ["わかりました。今、歩いて行きます。", "わかりました。今、座ります。"]],
+      ["you", "わかりました。今、走って行きます。", "Say OK, you'll run there now.", ["走って行きます。", "今、走って行きます。", "わかりました。今から走ります。"], ["わかりました。今、歩いて行きます。", "わかりました。今、座ります。"]],
       ["kappa", "それから、来月の七日は私の誕生日です。パーティーに来てください。", "And the 7th of next month is my birthday. Please come to my party."],
       ["you", "七月七日ですね。行きます。", "Check: July 7th? Then say you'll come.", ["七月七日ですか。はい、行きます。", "七日ですね。行きます。"], ["七月七日ですね。帰ります。", "七月八日ですね。行きます。"]],
       ["kappa", "はい、船の前で待っています。しつれいします。", "OK, I'm waiting in front of the boat. Goodbye."]

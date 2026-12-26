@@ -3,7 +3,7 @@ import type { Session } from "@/lib/auth";
 import { currentPlace } from "@/lib/journey";
 import { loadPlaceReview } from "./admin-pages";
 import { listCalls } from "./calls";
-import { loadPlaceLesson, loadPlaceProgress } from "./places";
+import { loadPlaceLesson, loadPlaceProgress, loadTrialLesson, newcomerOf } from "./places";
 import { MAX_ROWS } from "./rows";
 import { forgetSyllabus } from "./syllabus";
 
@@ -83,5 +83,13 @@ describe("the admins' check of a place", () => {
       expect(shown.exercises).toEqual(played.exercises);
     }
     expect(review.lessons.get(1)!.plays).toBe(1);
+    // The first time and played again can both be seen and tried whatever this account has finished.
+    for (const [as, plays] of [["new", 0], ["again", 1]] as const) {
+      const viewer = newcomerOf(as)!;
+      const seen = (await loadPlaceReview(s, "p2", viewer))!;
+      expect([...seen.lessons.values()].map((l) => l.plays)).toEqual([plays, plays, plays]);
+      expect((await loadTrialLesson(s, "p2", 1, viewer))!.exercises).toEqual(seen.lessons.get(1)!.exercises);
+    }
+    expect(newcomerOf("me")).toBeNull();
   });
 });

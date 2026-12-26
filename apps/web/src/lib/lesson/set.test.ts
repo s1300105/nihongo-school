@@ -3,6 +3,7 @@ import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Exercise } from "./build";
 import { grammarOf } from "./grammar";
+import { typedIsRight } from "./kana";
 import { lessonOrder, practiceOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { buildSetLesson, inSetShape } from "./set";
@@ -48,7 +49,10 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     for (const p of market())
       lessonsOf(p).slice(0, 2).forEach((l, i) => {
         const words = p.content.words.filter((w) => w.lesson === i + 1).length;
-        expect(shape(l).slice(0, 4 * words)).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "comprehend", "build"]).flat());
+        const steps = shape(l).slice(0, 4 * words);
+        // (これ・それ・あれ: the only sentence they can build is the one just heard, so it is built one word later)
+        if (p === market()[0] && !i) expect(steps.join()).toBe("intro,meaning,comprehend,intro,meaning,comprehend,build,intro,meaning,comprehend,build,intro,meaning,comprehend,build,build");
+        else expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "comprehend", "build"]).flat());
       });
   });
 
@@ -89,6 +93,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
           const first = g.of.findIndex((ns) => ns.some((n) => g.notes[n].code === code));
           expect(nameOf(l.exercises[first])).toBe("meaning");
           expect(g.notes.find((n) => n.code === code)).toMatchObject({ isNew: true });
+          // (nor does a card's example show it before that)
+          const own = p.content.words.flatMap((w) => (w.uses?.grammar.flat().includes(code) ? [w.ja] : []));
+          for (const x of l.exercises.slice(0, first)) if (x.kind === "intro") expect(own).not.toContain(x.phrase.exampleJa);
         }
         l.exercises.forEach((x, k) => x.kind === "intro" && expect(g.of[k]).toEqual([]));
       });
@@ -111,10 +118,38 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     expect(a.slice(0, 9).every((l) => l.shared.includes(false))).toBe(true);
   });
 
-  it("leaves the cards out of a lesson played again, and nothing in it is everyone's", () => {
-    for (const l of lessonsOf(market()[0], { firstTime: false, seed: 2 })) {
-      expect(l.exercises.some((x) => x.kind === "intro")).toBe(false);
-      expect(l.shared.some(Boolean)).toBe(false);
-    }
+  it("starts with the new words' cards when played again too, and nothing in it is everyone's", () => {
+    for (const p of market())
+      lessonsOf(p, { firstTime: false, seed: 2 }).forEach((l, i) => {
+        const cards = l.exercises.flatMap((x) => (x.kind === "intro" ? [x.phrase.code] : []));
+        expect(cards).toEqual(p.content.words.filter((w) => w.lesson === ORDER[i]).map((w) => w.code));
+        if (i < 2) expect(l.exercises[0].kind).toBe("intro");
+        expect(l.shared.some(Boolean)).toBe(false);
+      });
+  });
+
+  it("never has a sentence built right after it was read or heard", () => {
+    for (const p of market())
+      for (const l of lessonsOf(p))
+        l.exercises.forEach((x, k) => {
+          const last = l.exercises[k - 1];
+          if (x.kind === "build" && last?.kind === "comprehend") expect(last.lines.map((s) => s.ja)).not.toContain(x.answer);
+        });
+  });
+
+  it("takes any of the sentence's right answers that differ only in the gap", () => {
+    let more = 0;
+    for (const p of market())
+      for (const x of lessonsOf(p).flatMap((l) => l.exercises)) {
+        if (x.kind !== "type") continue;
+        const { before = "", after = "" } = x;
+        const s = places.flatMap((q) => q.content.sentences).find((y) => y.ja === x.say);
+        for (const a of s?.accepted ?? []) {
+          if (a.length <= before.length + after.length || !a.startsWith(before) || !a.endsWith(after)) continue;
+          more++;
+          expect(typedIsRight(a.slice(before.length, a.length - after.length), x.answers)).toBe(true);
+        }
+      }
+    expect(more).toBeGreaterThan(0);
   });
 });

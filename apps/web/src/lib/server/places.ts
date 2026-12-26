@@ -130,7 +130,7 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const gate = scriptGate(earlier, mine, lesson, glossary);
   const talks = { call: hereContent.call, meet: hereContent.meet };
   // The grammar of each question's sentence, for those who want to read it; elsewhere a tip in the lesson explains it.
-  const fresh = new Set(hereContent.grammar.filter((g) => firstTime && g.lesson === lesson).map((g) => g.code));
+  const fresh = new Set(hereContent.grammar.filter((g) => (firstTime || set) && g.lesson === lesson).map((g) => g.code));
   const points = set ? grammarOf(built.exercises, content.filter((p) => p.seq <= seq).map((p) => p.content), grammar, fresh) : undefined;
   return { plays, points, glossary: entriesIn([built.exercises, talks, points?.notes], glossary), words: glossary, gate, ...talks, ...built };
 }
@@ -147,8 +147,13 @@ export async function loadPlaceLesson(s: Session, placeId: string, lesson: numbe
 
 /** Whose lessons the admins look at: a student's (each as it opens for them now), or a newcomer's, who comes to the place
  * after playing everything before it (as far as anyone is taken to be: standardSeen): the first time through, which is the same for everyone but for its review
- * (`sample`: another one). */
-export type Viewer = { student: string } | { newcomer: true; sample: number };
+ * (`sample`: another one); or, with `again`, the same newcomer's lessons once each has been finished: played a second
+ * time. Neither looks at anyone's record, so both can be seen at any time. */
+export type Viewer = { student: string } | { newcomer: true; sample: number; again?: boolean };
+
+/** What an admin asks to see, from an address (?as=): the first time through, or played again. */
+export const newcomerOf = (as: string | undefined, sample = 0): Extract<Viewer, { newcomer: true }> | null =>
+  as === "new" ? { newcomer: true, sample } : as === "again" ? { newcomer: true, sample, again: true } : null;
 
 /** Every lesson of a place, by its number, for the admins' check. */
 export async function loadPlaceLessons(s: Session, place: SyllabusPlace, viewer: Viewer) {
@@ -171,7 +176,17 @@ export async function loadPlaceLessons(s: Session, place: SyllabusPlace, viewer:
     out.set(lesson, built);
     count(seen, built.items);
   }
+  if (!viewer.again) return out;
+  const plays = new Map(order.map((lesson) => [lesson, 1]));
+  for (const lesson of [...out.keys()]) out.set(lesson, lessonFor(course, place.seq, lesson, { seen, memory: new Map(), plays }, viewer.sample)!);
   return out;
+}
+
+/** One lesson as an admin tries it, the first time or again, whatever their own record says (nothing of it is saved). */
+export async function loadTrialLesson(s: Session, placeId: string, lesson: number, viewer: Extract<Viewer, { newcomer: true }>) {
+  const place = (await syllabusPlaces(s)).find((p) => p.id === placeId);
+  const built = place && (await loadPlaceLessons(s, place, viewer)).get(lesson);
+  return built ? { place, ...built } : null;
 }
 
 const count = (seen: Map<string, number>, items: readonly string[]) => {

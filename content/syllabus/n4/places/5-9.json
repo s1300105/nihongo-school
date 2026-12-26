@@ -111,7 +111,7 @@
       ["ningyo", "うん。みかんの色だから、よく見える。", "Yeah. It's the color of mandarin oranges, so I can see it well."],
       ["you", "よかったです。明日、島を出ようと思っています。", "Say you're glad, and you plan to leave the island tomorrow.", ["よかったです。明日、私たちは島を出ようと思っています。", "よかったです。明日、島を出ようと思います。"], ["よかったです。昨日、島を出ようと思いました。", "残念です。明日、島に来ようと思っています。"]],
       ["ningyo", "そうか。寂しいな。でも、また来てね。", "I see. I'll be lonely. But come again."],
-      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
+      ["you", "はい、必ず来ます。しつれいします。", "Say yes, you'll come without fail, then say goodbye.", ["必ず来ます。しつれいします。", "はい、必ず来ます。さようなら。", "必ず来ます。さようなら。"], ["はい、決して来ます。しつれいします。", "いいえ、必ず来ます。しつれいします。"]],
       ["ningyo", "約束だよ。おやすみなさい。", "It's a promise. Good night."]
     ]
   }

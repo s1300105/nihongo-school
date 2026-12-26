@@ -114,7 +114,7 @@
     "about": "Tanuki springs out from the tea bushes, just off the train from his town.",
     "lines": [
       ["tanuki", "こんにちは！たぬきです。今日、電車で来ました。一緒に公園で遊びませんか。", "Hello! It's Tanuki. I came by train today. Do you want to hang out in the park together?"],
-      ["you", "すみません、今、きつねさんと散歩に行きます。", "Say sorry, you're going for a walk with Kitsune now.", ["すみません、今からきつねさんと散歩に行きます。"], ["すみません、明日、きつねさんと散歩に行きます。", "はい、一緒に遊びましょう。"]],
+      ["you", "すみません、今、きつねさんと散歩に行きます。", "Say sorry, you're going for a walk with Kitsune now.", ["すみません、今からきつねさんと散歩に行きます。", "ごめんなさい、今からきつねさんと散歩に行きます。"], ["すみません、明日、きつねさんと散歩に行きます。", "はい、一緒に遊びましょう。"]],
       ["tanuki", "そうですか。明日、一緒に昼ご飯を食べませんか。", "I see. Would you like to eat lunch together tomorrow?"],
       ["you", "はい、食べましょう。", "Say yes, let's eat.", ["はい、一緒に食べましょう。", "ええ、食べましょう。"], ["いいえ、食べません。", "はい、食べました。"]],
       ["tanuki", "昼ご飯は何時ですか。", "What time is lunch?"],

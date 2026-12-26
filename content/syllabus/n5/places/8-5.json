@@ -102,7 +102,7 @@
     "about": "Tanuki comes running up the trail behind you, holding a camera.",
     "lines": [
       ["tanuki", "待ってください！このカメラは誰のですか。半分のところにありました。", "Wait! Whose camera is this? It was at the halfway point."],
-      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。", "私のです。ありがとう。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
+      ["you", "私のです。ありがとうございます。", "Say it's yours, and thank Tanuki.", ["私のカメラです。ありがとうございます。", "私のです。どうもありがとうございます。", "私のです。ありがとう。", "ありがとうございます。私のです。"], ["私のじゃないです。", "きつねさんのです。ありがとうございます。"]],
       ["tanuki", "どういたしまして。もう写真を撮りましたか。", "You're welcome. Have you taken any photos yet?"],
       ["you", "いいえ、まだです。", "Say no, not yet.", ["まだです。", "いいえ、まだ撮っていません。"], ["はい、もう撮りました。", "いいえ、まだ食べていません。"]],
       ["tanuki", "私は写真を撮るのが上手ですよ。撮りましょうか。", "I'm good at taking photos. Shall I take one of you?"],

@@ -100,7 +100,7 @@
       ["kitsune", "いいですね。靴は何を履きますか。", "Nice. What shoes will you wear?"],
       ["you", "黒い靴を履きます。", "Say you'll wear black shoes.", ["黒い靴です。"], ["黒い靴を脱ぎます。", "白い靴を履きます。"]],
       ["kitsune", "黒い靴ですか。雨ですから、新しい靴より古い靴のほうがいいですよ。", "Black shoes? It's raining, so old shoes are better than new ones."],
-      ["you", "わかりました。きつねさんは何を着ますか。", "Say OK and ask what Kitsune will wear.", ["きつねさんは何を着ますか。"], ["わかりました。きつねさんは何を食べますか。", "わかりました。かっぱさんは何を着ますか。"]],
+      ["you", "わかりました。きつねさんは何を着ますか。", "Say OK and ask what Kitsune will wear.", ["きつねさんは何を着ますか。", "わかりました。きつねさんは？"], ["わかりました。きつねさんは何を食べますか。", "わかりました。かっぱさんは何を着ますか。"]],
       ["kitsune", "私はこの黒い上着を着ます。それから、傘を差してください！六時に会いましょう！", "I'll wear this black jacket. And please put up your umbrella! See you at 6:00!"]
     ]
   }

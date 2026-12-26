@@ -109,7 +109,7 @@
       ["baku", "すみません、茶屋にかばんを忘れてしまいました。少し待っていただけませんか。", "Sorry, I went and left my bag at the teahouse. Could you please wait a little?"],
       ["you", "大丈夫です。ここで待ちます。", "Say it's fine, you'll wait here.", ["大丈夫ですよ。ここで待ちます。", "いいですよ。ここで待っています。"], ["大丈夫です。ここで行きます。", "だめです。ここで待ちます。"]],
       ["baku", "ありがとうございます。かばんを持ってくればよかったです。", "Thank you. I should have brought the bag with me."],
-      ["you", "まだ暗くないですから、急ぐ必要はありません。", "Say it isn't dark yet, so there's no need to hurry.", ["まだ暗くないです。急ぐ必要はありません。", "まだ暗くないので、急ぐ必要はありません。"], ["もう暗いですから、急ぐ必要があります。", "まだ暗くないですから、急ぐ必要があります。"]],
+      ["you", "まだ暗くないですから、急ぐ必要はありません。", "Say it isn't dark yet, so there's no need to hurry.", ["まだ暗くないです。急ぐ必要はありません。", "まだ暗くないので、急ぐ必要はありません。", "まだ暗くないから、急がなくてもいいです。"], ["もう暗いですから、急ぐ必要があります。", "まだ暗くないですから、急ぐ必要があります。"]],
       ["baku", "待たせてすみません。では、しつれいします。", "Sorry to keep you waiting. Goodbye for now."]
     ]
   }

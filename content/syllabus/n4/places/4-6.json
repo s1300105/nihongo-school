@@ -100,11 +100,11 @@
       ["amabie", "もしもし、アマビエだよ。今、神社の前にいるよ。", "Hello, it's Amabie. I'm in front of the shrine now."],
       ["you", "もしもし。私は灯台にいます。", "Say hello, and that you're at the lighthouse.", ["もしもし。灯台にいます。", "もしもし。私は今、灯台にいます。"], ["もしもし。私は村にいます。", "もしもし。私は灯台にあります。"]],
       ["amabie", "かっぱさんは村に着いた？", "Has Kappa reached the village?"],
-      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
+      ["you", "はい。かっぱさんから電話がありました。着きました。", "Say yes: Kappa called you, and Kappa has arrived.", ["はい。村に着いたと、かっぱさんが電話で言っていました。", "はい、着きました。かっぱさんが電話をくれました。"], ["いいえ。かっぱさんから電話がありました。着きました。", "はい。かっぱさんから電話がありました。着きません。"]],
       ["amabie", "村の人たちが灯台に来るかどうか、わかる？", "Do you know whether the villagers are coming to the lighthouse?"],
       ["you", "台風が強くなるなら、来ます。", "Say they'll come if the typhoon gets strong.", ["台風が強くなるなら来ます。"], ["台風が強くなるなら、来ません。", "台風が弱いなら、来ます。"]],
       ["amabie", "わかった。じゃ、灯台に帰るね。", "Got it. I'll come back to the lighthouse, then."],
-      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["はい、ただいま。", "はい、おかえりなさい。"]],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。", "さようなら。", "はい、さようなら。"], ["はい、ただいま。", "はい、おかえりなさい。"]],
       ["amabie", "またね。", "Bye."]
     ]
   }

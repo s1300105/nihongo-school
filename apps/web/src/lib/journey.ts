@@ -149,9 +149,10 @@ export function reachedTown(places: PlaceProgress[]): number {
  * there is some, played in order. A place with practice is a set of squares one after the other, with a few of its
  * lessons on each. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
- * `openAll` (an admin) opens every place and lesson that has content.
+ * `openAll` (an admin) opens every place and lesson that has content; `codes` (an admin, never a student) gives each
+ * lesson its short name.
  */
-export function placeStops(places: PlaceProgress[], current: PlaceProgress | null, opts: { openAll?: boolean } = {}): Stop[] {
+export function placeStops(places: PlaceProgress[], current: PlaceProgress | null, opts: { openAll?: boolean; codes?: boolean } = {}): Stop[] {
   return [...places]
     .sort((a, b) => a.number - b.number)
     .flatMap((p) => {
@@ -175,7 +176,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
           return {
             n,
             title: `Lesson ${i + 1}`,
-            code: opts.openAll && p.rank ? lessonCode(placeCode(p.rank, p.town, p.number), n, p.practice) : null,
+            code: opts.codes && p.rank ? lessonCode(placeCode(p.rank, p.town, p.number), n, p.practice) : null,
             name: lessonName(n, p.practice ?? 0),
             status,
             parts: 0,

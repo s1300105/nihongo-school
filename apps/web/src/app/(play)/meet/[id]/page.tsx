@@ -17,7 +17,7 @@ export default async function MeetPage({ params, searchParams }: { params: Promi
   const exit = sp.from === "practice" ? "/practice" : sp.from === "calls" ? "/practice/calls" : loaded.exit;
   return (
     <>
-      {loaded.code ? <ScreenCode code={loaded.code} /> : null}
+      <ScreenCode code={loaded.code} />
       <CallScreen
         mode="meet"
         call={loaded.call}

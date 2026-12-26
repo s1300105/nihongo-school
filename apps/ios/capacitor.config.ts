@@ -5,7 +5,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // and reach iPhones without an app update. www/ holds only the page shown when there is no network.
 const config: CapacitorConfig = {
   appId: "app.nihongoschool.ios",
-  appName: "Nihongo School",
+  appName: "Kappily",
   webDir: "www",
   server: {
     url: "https://nihongoschool.vercel.app/home",

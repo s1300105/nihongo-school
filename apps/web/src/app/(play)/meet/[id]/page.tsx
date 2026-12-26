@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ScreenCode } from "@/components/lesson-code";
 import { CallScreen } from "@/components/play/call";
 import { requireSession } from "@/lib/auth";
 import { loadCall } from "@/lib/server/calls";
@@ -15,14 +16,17 @@ export default async function MeetPage({ params, searchParams }: { params: Promi
   if (!loaded) notFound();
   const exit = sp.from === "practice" ? "/practice" : sp.from === "calls" ? "/practice/calls" : loaded.exit;
   return (
-    <CallScreen
-      mode="meet"
-      call={loaded.call}
-      incoming={false}
-      exitHref={exit}
-      gate={loaded.gate}
-      glossary={loaded.glossary}
-      finish={finishMeet.bind(null, id)}
-    />
+    <>
+      <ScreenCode code={loaded.code} />
+      <CallScreen
+        mode="meet"
+        call={loaded.call}
+        incoming={false}
+        exitHref={exit}
+        gate={loaded.gate}
+        glossary={loaded.glossary}
+        finish={finishMeet.bind(null, id)}
+      />
+    </>
   );
 }

@@ -65,7 +65,7 @@ def phrases(text, raw=False):
 
 # Where Open JTalk is wrong (the accent dictionaries, NHK and 新明解, say otherwise), or more than one is said:
 # whole phrases, then words that a phrase starts with (0: flat).
-PHRASES = {"そうです": [1], "そうですか": [1], "そうですね": [1], "日本の": [0], "おやすみなさい": [0, 6]}
+PHRASES = {"そうです": [1], "そうですか": [1], "そうですね": [1], "日本の": [0], "何も": [0, 1], "おやすみなさい": [0, 6]}
 WORDS = {
     "お菓子": [2], "お酒": [0], "お皿": [0], "お弁当": [0], "お祭り": [0], "お風呂": [2], "お寺": [0], "お宅": [0], "休み": [3],
     "上": [0, 2], "下": [0, 2], "人": [0, 2], "茶屋": [0], "自転車": [2, 0], "午前": [1, 0], "午後": [1, 0], "何時": [1], "なんじ": [1],

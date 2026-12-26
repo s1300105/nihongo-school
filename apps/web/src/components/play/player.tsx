@@ -88,8 +88,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, moreHref } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, moreHref }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, moreHref, saved } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, moreHref, saved }} />;
 }
 
 type PlayerProps = {
@@ -100,6 +100,7 @@ type PlayerProps = {
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
+  saved?: (key: string) => Promise<Reward | null>; // the result of a play saved with this key, if it was (else savedReward)
   moreHref?: string; // another review, offered after the reward while enough is still due (`due_left`)
   doneHref?: string; // where Continue goes after the reward (else exitHref): a phone call ringing, after a place
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
@@ -127,6 +128,7 @@ function Play({
   glossary,
   doneHref,
   moreHref,
+  saved: savedWith = savedReward,
   gate,
   notes,
   scene,
@@ -237,27 +239,30 @@ function Play({
   const [back, setBack] = useState<ReturnType<typeof takeUp>>(null);
   const [print] = useState(() => (playName ? printOf(exercises) : ""));
   const [looking, setLooking] = useState(false);
+  const [sent, setSent] = useState(false);
   const looked = useRef(false);
   useLayoutEffect(() => {
     if (!playName || looked.current) return;
     looked.current = true;
     const found = takeUp(halfway.read(), playName, print, Date.now());
     setBack(found);
-    if (!found || !("lost" in found) || !found.key) return;
-    // Its questions may have changed because it was saved after all, with the answer lost on the way: then its reward.
+    const sent = found && ("lost" in found ? found : found.from.sent ? found.from : null);
+    if (!sent?.key) return;
+    // It may have been saved after all, with the answer lost on the way (its questions may have changed for that): then
+    // its reward.
     setLooking(true);
     // (not waited for long: the lesson can start over without the answer)
-    Promise.race([savedReward(found.key), new Promise<null>((r) => setTimeout(() => r(null), LOOK_MS))])
+    Promise.race([savedWith(sent.key), new Promise<null>((r) => setTimeout(() => r(null), LOOK_MS))])
       .catch(() => null)
       .then((saved) => {
         setLooking(false);
         if (!saved) return;
-        setFirst(new Map(found.first));
-        setSeconds(found.seconds);
+        setFirst(new Map(sent.first));
+        setSeconds(sent.seconds);
         setReward(saved);
         setBack(null);
       });
-  }, [playName, print]);
+  }, [playName, print, savedWith]);
   useEffect(() => {
     if (back) stopSpeaking(); // (the first question may have begun to speak)
   }, [back]);
@@ -270,12 +275,12 @@ function Play({
         keep(
           playName,
           print,
-          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key },
+          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key, ...(sent ? { sent } : {}) },
           Date.now(),
         ),
       );
     }
-  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit]);
+  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit, sent]);
   const goOn = (from: Halfway | null) => {
     if (from) {
       setQueue(from.queue);
@@ -297,6 +302,7 @@ function Play({
   const saveWith = useCallback(
     (skippedNow: ReadonlySet<number>) => async () => {
       setSaving(true);
+      setSent(true);
       setError(null);
       setSeconds(Math.round((Date.now() - started.current) / 1000));
       const { correct, total, firsts } = tally(exercises, first, skippedNow);

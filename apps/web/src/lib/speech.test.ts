@@ -34,7 +34,8 @@ describe("speechLines", () => {
 
   it("reads kanji words by their reading and a lone は as わ", () => {
     expect(find("店")?.say).toBe("みせ");
-    expect(find("は")?.say).toBe("わ");
+    expect(find("は・わ")?.say).toBe("わ"); // the tile, not the letter は
+    expect(find("は")).toBeUndefined();
     expect(find("店はどこですか。")?.say).toBe("店はどこですか。");
   });
 

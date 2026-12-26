@@ -4,7 +4,7 @@ import { Mascot } from "@/components/mascot";
 import { Player } from "@/components/play/player";
 import { requireSession } from "@/lib/auth";
 import { loadReview } from "@/lib/server/review";
-import { finishMemoryReview } from "./actions";
+import { finishMemoryReview, savedReview } from "./actions";
 
 /** The memory review: what is due again, asked the way each item's memory calls for (docs/ゲームと学び方.md).
  * `?rank=`: of the rank the student chose on the practice page. */
@@ -30,6 +30,7 @@ export default async function MemoryReviewPage({ searchParams }: { searchParams:
       finish={finishMemoryReview.bind(null, review.rank, review.tested, review.about, homework, review.used, { count: review.dueCount, tested: review.dueTested })}
       exitHref="/practice"
       title="Review complete!"
+      saved={savedReview.bind(null, review.rank)}
       moreHref={`/practice/review?rank=${review.rank}`}
       glossary={review.glossary}
       gate={review.gate}

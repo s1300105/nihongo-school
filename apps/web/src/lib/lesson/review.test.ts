@@ -279,6 +279,25 @@ describe("Kappa's homework in the review: right or wrong first", () => {
   });
 });
 
+// review of #1084 (2026-12-26): の was answered wrong last, and came right by putting です right in a sentence with の.
+describe("what was answered wrong last", () => {
+  it("is tested only by a page about it, or asked by itself", () => {
+    const wrong = new Map([...met].map((c) => [c, { ...mem(c, -1, 1)[1], last_grade: 1, missed_right: 0, missed_on: "2026-12-01" }] as const));
+    let alone = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const r = buildReview({ places: market, met, memory: wrong, now, seed, gated: false, turn: seed });
+      expect(r.exercises).toHaveLength(PAGES);
+      r.tested.forEach((codes, i) => expect(codes.filter((c) => !r.about[i].includes(c))).toEqual([]));
+      r.exercises.forEach((x, i) => {
+        if (x.kind === "fix" || x.kind === "mark") return;
+        alone += 1;
+        expect(r.notes[i]).toBeTruthy();
+      });
+    }
+    expect(alone).toBeGreaterThan(0);
+  });
+});
+
 describe("what is left after a review", () => {
   const review = () => buildReview({ places: market, met, memory: new Map([...met].map((c) => mem(c, -1, 5))), now, seed: 3, gated: false });
   const after = (r: ReturnType<typeof review>, firsts: boolean[]) => {

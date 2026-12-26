@@ -56,6 +56,7 @@ Google のログインをアプリに戻すため、Supabase の Authentication 
 | iPad | iPhone だけ（`TARGETED_DEVICE_FAMILY = 1`）。iPad では iPhone の大きさで動く |
 
 審査に出すときに足すこと（お金・申請が要る）：
+- App Store の名前は「Kappily」、サブタイトルは「Learn Japanese」（2026-12-26 にユーザーが決めた）。Bundle ID もこのとき決める（今の `app.nihongoschool.ios` は仮。一度出すと変えられない）。
 - App Store Connect の「App のプライバシー」：集めるのはメールアドレス・利用者 ID・学びの記録（アプリの機能のため。追跡なし）。声は端末の音声認識に渡すだけで、こちらには送らない。
 - 審査メモ：「メールアドレスを入れると届くリンクでログインする。リンクを別の端末で開いたら、ログイン画面に出る数字を打つ」。急ぐときは、審査用のアカウントでログインできるリンクを出す方法を決める。
 - プライバシーポリシーの URL（`/legal`）とサポートの URL。

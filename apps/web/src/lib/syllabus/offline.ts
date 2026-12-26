@@ -9,6 +9,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import kuromoji, { type IpadicFeatures, type Tokenizer } from "kuromoji";
+import { placeCode } from "@/lib/lesson/code";
 import { analyze, type Level, type Token, type VocabEntry } from "@/lib/levels/analyze";
 import { toTiles, toTileReadings } from "@/lib/lesson/tiles";
 import { checkSyllabus, tagText, type Syllabus, type SyllabusItem } from "./check";
@@ -67,7 +68,8 @@ export function loadVocab(): VocabEntry[] {
 }
 
 export function loadPlaces(rank = "n5"): { places: SyllabusPlace[]; exceptions: string[] } {
-  return JSON.parse(readFileSync(path.join(ROOT, "content/syllabus", rank, "syllabus.json"), "utf8"));
+  const file = JSON.parse(readFileSync(path.join(ROOT, "content/syllabus", rank, "syllabus.json"), "utf8"));
+  return { places: file.places.map((p: Omit<SyllabusPlace, "rank">) => ({ rank, ...p })), exceptions: file.exceptions };
 }
 
 /** The syllabus as the check needs it, words linked to vocab entries by spelling and reading. */
@@ -88,7 +90,7 @@ export function toSyllabus(places: SyllabusPlace[], exceptions: string[], vocab:
         reading: i.reading ?? null,
         tier: i.tier ?? "use",
         seq: p.seq,
-        place: `${p.townJa} ${p.number}`,
+        place: placeCode(p.rank, p.town, p.number),
         vocab: link ? { lemma: link.lemma, reading: link.reading } : null,
         script: i.script as SyllabusItem["script"],
         rule: i.rule,

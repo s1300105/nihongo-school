@@ -16,6 +16,7 @@ export type Halfway = {
   mended: number[];
   seconds: number;
   key: string;
+  sent?: boolean; // its result was sent to be saved, and the page never heard back
 };
 type Kept = Halfway & { play: string; questions: string; at: number };
 

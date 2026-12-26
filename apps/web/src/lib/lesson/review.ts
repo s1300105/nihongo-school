@@ -169,9 +169,18 @@ export function buildReview(input: ReviewInput): BuiltReview {
     gated: input.gated,
     koreKnown: sentences.some((s) => s.ja.startsWith("これは")),
   });
+  /** What to show when a question about an item is answered wrong. */
+  const noteOf = (code: string): string | null => {
+    const w = words.get(code);
+    if (w) return w.note ? `${w.label} — ${w.meaning}. ${w.note}` : `${w.label}${w.reading && w.reading !== w.label ? ` (${w.reading})` : ""} — ${w.meaning}`;
+    const g = grammar.get(code);
+    if (g) return `${g.label}: ${g.explain}`; // (the first point of its detail says the same again)
+    const k = kana.get(code);
+    return k ? (k.note ?? `${k.label} = ${k.romaji}`) : null;
+  };
   const knownKana = [...kana.values()].filter((k) => input.met.has(k.code));
   if (!input.gated) {
-    const pages = notebookPages({ ...input, met: reads }, metHere, isDue, kit, rand);
+    const pages = notebookPages({ ...input, met: reads }, metHere, isDue, kit, rand, sentences);
     // only this rank's items are graded (a page's N5 words are not N4's to remember)
     const mine = (codes: string[]) => codes.filter((c) => words.has(c) || grammar.has(c) || kana.has(c));
     const tested = pages.map((p) => mine(p.tested));
@@ -181,8 +190,7 @@ export function buildReview(input: ReviewInput): BuiltReview {
       about: pages.map((p) => mine(p.about)),
       boxes: pages.map((p) => p.box),
       notes: pages.map((p) => {
-        const k = p.x.kind === "fix" || p.x.kind === "mark" ? undefined : kana.get(p.target!);
-        return k ? (k.note ?? `${k.label} = ${k.romaji}`) : null;
+        return p.x.kind === "fix" || p.x.kind === "mark" ? null : noteOf(p.target!);
       }),
       items: [...new Set(pages.flatMap((p) => p.target ?? []))].map((code) => ({
         code,
@@ -207,11 +215,9 @@ export function buildReview(input: ReviewInput): BuiltReview {
   shuffle(picked, rand).forEach((it, turn) => {
     const kind = words.has(it.code) ? "word" : grammar.has(it.code) ? "grammar" : "kana";
     let x: Exercise | null = null;
-    let note: string | null = null;
     if (kind === "word") {
       const w = words.get(it.code)!;
       x = askWord(kit, w, it.strength, turn);
-      note = w.note ? `${w.label} — ${w.meaning}. ${w.note}` : `${w.label}${w.reading && w.reading !== w.label ? ` (${w.reading})` : ""} — ${w.meaning}`;
     } else if (kind === "grammar") {
       const g = grammar.get(it.code)!;
       const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)));
@@ -219,38 +225,49 @@ export function buildReview(input: ReviewInput): BuiltReview {
       if (s) {
         used.add(s);
         x = askGrammar(kit, s, it.strength, turn);
-        note = `${g.label}: ${g.explain}`; // (the first point of its detail says the same again)
       }
     } else {
       const k = kana.get(it.code)!;
       x = askKana(kit, rand, k, knownKana, it.strength);
-      note = k.note ?? `${k.label} = ${k.romaji}`;
     }
     if (!x) return;
     items.push({ ...it, kind });
     exercises.push(x);
     tested.push([it.code]);
-    notes.push(note);
+    notes.push(noteOf(it.code));
   });
   return { exercises, tested, about: tested, notes, items, dueCount, dueTested: dueOnly(tested), used: [], sentences, kit, rand };
 }
 
 /** The review as Kappa's notebook: its pages, and what each tests. */
-function notebookPages(input: ReviewInput, met: readonly string[], due: ReadonlySet<string>, kit: Kit, rand: () => number): Page[] {
+function notebookPages(input: ReviewInput, met: readonly string[], due: ReadonlySet<string>, kit: Kit, rand: () => number, sentences: readonly BuiltSentence[]): Page[] {
   const at = new Map<string, ItemPlace>();
   for (const p of [...input.places].sort((a, b) => a.seq - b.seq))
     for (const i of [...p.content.words, ...p.content.grammar, ...(p.content.kana ?? [])]) if (!at.has(i.code)) at.set(i.code, { seq: p.seq, town: p.townNumber ?? 0 });
-  const { kana } = reviewables(input.places);
+  const { words, grammar, kana } = reviewables(input.places);
   const metKana = [...kana.values()].filter((k) => met.includes(k.code));
   const strengthOfCode = (code: string) => strengthOf(input.memory.get(code) ?? null);
   const missed = new Set(met.filter((c) => typeof input.memory.get(c)?.missed_right === "number" || input.first?.has(c)));
+  const unsure = new Set([...missed, ...met.filter((c) => input.memory.get(c)?.last_grade === 1)]);
+  // (chosen or put together, never only heard, as the kana below)
+  const askAlone = new Map<string, () => Exercise>();
+  for (const code of unsure) {
+    const w = words.get(code);
+    const turn = (input.memory.get(code)?.reps ?? 0) % 2;
+    if (w) askAlone.set(code, () => askWord(kit, w, "mid", turn));
+    else if (grammar.has(code)) {
+      const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(code)));
+      if (withIt.length) askAlone.set(code, () => askGrammar(kit, withIt[Math.floor(rand() * withIt.length)], "mid", turn));
+    }
+  }
   return makeNotebook({
     places: input.places,
     met: input.met,
     boxes: (can) => makeBoxes({ codes: met.filter(can), at, memory: input.memory, due, first: input.first, finished: input.finished, turn: input.turn ?? 0 }),
     due,
     missed,
-    unsure: new Set([...missed, ...met.filter((c) => input.memory.get(c)?.last_grade === 1)]),
+    unsure,
+    askAlone,
     strong: new Set([...input.met].filter((c) => strengthOfCode(c) === "strong")),
     kanaLabels: new Map(metKana.map((k) => [k.code, k.label])),
     // (its sound picked, never only heard: with the sound off a question to hear is skipped)

@@ -167,8 +167,8 @@ export const saidRight = (heard: readonly string[], answers: readonly string[]) 
  * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
  * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
  */
-export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[]): boolean {
-  const said = heard.map((h) => withNumbersRead(h).map(bySound));
+export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[], needs: readonly (readonly [string, string])[] = []): boolean {
+  const said = heard.map((h) => [...new Set([h, inKana(h)])].flatMap(withNumbersRead).map(bySound));
   const right = answers.map(bySound);
   const off = wrong.map(bySound);
   // the same, with counted numbers as digits: compared only with each other
@@ -195,15 +195,68 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   const dated = counters.includes("月") && counters.includes("日") && rightD.every(monthFirst);
   const phones = new Set(answers.map(phoneOf).filter((n) => n));
   const phone = phones.size === 1 && answers.every((a) => phoneOf(a) || !/[一-鿿\d]/.test(a)) ? [...phones][0] : "";
+  // what a wrong answer says instead of the answer closest to it (飲み for 持ち of お茶を持ちましょうか): heard without the
+  // answer's word, it is the wrong answer's meaning however close the rest is
+  const slips = off.flatMap((w) => {
+    const r = right.reduce((a, b) => (closeness(w, b) > closeness(w, a) ? b : a), right[0] ?? "");
+    let p = 0;
+    while (p < w.length && p < r.length && w[p] === r[p]) p++;
+    let q = 0;
+    while (q < w.length - p && q < r.length - p && w[w.length - 1 - q] === r[r.length - 1 - q]) q++;
+    const [dw, dr] = [w.slice(p, w.length - q), r.slice(p, r.length - q)];
+    return dw.length >= 2 && dr.length >= 1 ? [[dw, dr] as const] : [];
+  });
+  const slipped = (x: string) => slips.some(([dw, dr]) => x.includes(dw) && !x.includes(dr));
   const greetings = GREETINGS.filter((g) => right.every((a) => a.includes(g)));
+  // one of the ways to end a call, when every answer ends it (しつれいします or さようなら)
+  const closes = right.every((a) => CLOSINGS.some((g) => a.includes(g)));
   const holds = (h: string, a: string) =>
     counters.every((c) => countsRead(asDigits(a), c).every((n) => saysCount(asDigits(h), c, n.numbers)) && countsMatch(asDigits(h), asDigits(a), c)) && greetings.every((g) => greets(bySound(h), g));
   return heard.some((h, i) => {
     if (isOff(i) || miscounts(h) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
+    if (closes && !said[i].some((x) => CLOSINGS.some((g) => greets(x, g)))) return false;
+    if (!needs.every(([form, reading]) => said[i].some((x) => heardIn(x, bySound(form)) || heardIn(x, bySound(reading))))) return false;
     const whole = answers.filter((a) => holds(h, a));
-    return said[i].some((x) => saidRight([x], whole.filter((a) => !leavesOut(x, a))));
+    return said[i].some((x) => !slipped(x) && saidRight([x], whole.filter((a) => !leavesOut(x, a) && agrees(x, bySound(a)))));
   });
 }
+
+/**
+ * Whether what was heard means what an answer means, as far as can be told by sound: it says no more and no fewer
+ * nots (見えません for 見えます, 撮りたくない for 撮りたい), and does not swap a word of the answer for its opposite (上 for 下,
+ * 嫌い for 好き, 出口 for 入口) (docs/依頼/app/2026-12-26_reviewからapp_会話で反対の意味も通る採点.md).
+ */
+const NOT = /ません|な(?:い|かっ|くて|くちゃ|ければ)/g;
+const nots = (s: string) => s.match(NOT)?.length ?? 0;
+// each word with its spellings, so that an answer's reading has them too (kana only where they are not a piece of
+// common words: した is in ました, so only したで)
+const OPPOSITES: [string[], string[]][] = [
+  [["上手", "じょうず"], ["下手", "へた"]], [["上", "うえ"], ["下", "したで"]], [["右"], ["左"]], [["前"], ["後ろ"]], [["入口", "入り口", "いりぐち"], ["出口", "でぐち"]], [["好き", "すき"], ["嫌い", "きらい"]],
+  [["開け", "あけ"], ["閉め", "しめ"]], [["開い"], ["閉まっ"]], [["明る", "あかる"], ["暗", "くら"]], [["大き", "おおき"], ["小さ", "ちいさ"]],
+  [["多"], ["少な", "すくな"]], [["暑", "あつ"], ["寒", "さむ"]], [["熱"], ["冷", "つめた"]], [["新し", "あたらし"], ["古"]],
+  [["長い", "長く", "ながい", "ながく"], ["短", "みじか"]], [["近", "ちか"], ["遠"]], [["広", "ひろ"], ["狭", "せま"]], [["重"], ["軽"]], [["強"], ["弱"]],
+  [["高い", "高く"], ["低", "ひく"]], [["高い", "高く"], ["安い", "安く"]], [["早", "速", "はや"], ["遅", "おそ"]], [["始", "はじま", "はじめ"], ["終", "おわ"]],
+  [["起き", "おき"], ["寝"]], [["行き", "行く", "いきます"], ["帰り", "帰る", "かえり", "かえる"]], [["勝"], ["負け"]],
+  // asking for a thing and giving it (小さいみかんを二つあげます where the line asks for them)
+  [["ください", "おねがいします", "ちょうだい"], ["あげます", "あげる", "あげよう"]],
+];
+const swaps = (heard: string, answer: string) =>
+  OPPOSITES.some(([a, b]) =>
+    [[a, b], [b, a]].some(([x, y]) => x.some((w) => heard.includes(w)) && !y.some((w) => heard.includes(w)) && y.some((w) => answer.includes(w)) && !x.some((w) => answer.includes(w))),
+  );
+const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);
+
+/** Ways to end a call: one of them is enough where the answers end it in different ways. */
+const CLOSINGS = ["しつれいします", "さようなら", "おやすみなさい", "またね", "じゃあね", "ではまた"];
+
+/** Words the lessons write in kana and speech recognition often writes in kanji (失礼します for しつれいします). */
+const IN_KANA: [RegExp, string][] = [
+  [/失礼/g, "しつれい"], [/下さい/g, "ください"], [/お願い/g, "おねがい"], [/有り?難う/g, "ありがとう"], [/御座い/g, "ござい"], [/宜しく/g, "よろしく"],
+  [/お早う/g, "おはよう"], [/今晩は/g, "こんばんは"], [/済みません/g, "すみません"], [/御免なさい/g, "ごめんなさい"], [/頂きます/g, "いただきます"],
+  [/御馳走様/g, "ごちそうさま"], [/一寸/g, "ちょっと"], [/沢山/g, "たくさん"], [/色々/g, "いろいろ"], [/是非/g, "ぜひ"], [/何処/g, "どこ"], [/此処/g, "ここ"],
+  [/其処/g, "そこ"], [/何時も/g, "いつも"], [/貴方/g, "あなた"], [/又/g, "また"], [/御免/g, "ごめん"], [/お休みなさい/g, "おやすみなさい"], [/左様なら/g, "さようなら"],
+];
+const inKana = (s: string) => IN_KANA.reduce((t, [re, k]) => t.replace(re, k), s);
 
 /** The counted numbers of a line: 二枚 and 2枚 are both 2. */
 const countsIn = (s: string) => numbersAsDigits(s).match(new RegExp(`\\d+(?=[${COUNTER}])`, "g")) ?? [];

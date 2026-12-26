@@ -5,12 +5,14 @@ import { requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
 import { leftAfter } from "@/lib/lesson/review";
 import { gradesFrom, missedFrom } from "@/lib/memory";
+import { savedReward } from "@/app/(play)/actions";
+import { dueNow } from "@/lib/server/review";
 import { recordMemory } from "@/lib/server/memory";
 import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
 /**
- * Saves a memory review: the database decides the reward (XP for the first three reviews a day, cucumbers when
- * all of Kappa's homework is fixed); then every item the review tested gets one grade in the student's memory.
+ * Saves a memory review: the database decides the reward (a day studied; cucumbers when all of
+ * Kappa's homework is fixed); then every item the review tested gets one grade in the student's memory.
  * `tested` and `firsts` follow the review's exercises; `homework` are the indices of the homework exercises;
  * `about`, the items a wrong answer to each is a mistake in; `used`, the items due that each only uses (lib/memory.ts);
  * `due`, how many items were due, and which of them the exercises test: what is left comes back with the reward.
@@ -48,4 +50,10 @@ export async function finishMemoryReview(
   }
   revalidatePath("/practice");
   return { ...saved.reward, due_left: left };
+}
+
+/** The result of a review that was saved, when its answer never reached the page (as savedReward), with what is due now. */
+export async function savedReview(rank: string, key: string): Promise<Reward | null> {
+  const reward = await savedReward(key);
+  return reward && { ...reward, due_left: leftAfter(await dueNow(await requireSession(), rank), [], new Map()) };
 }

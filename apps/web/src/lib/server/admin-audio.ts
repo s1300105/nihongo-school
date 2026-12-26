@@ -1,4 +1,5 @@
 import "server-only";
+import { parseCode, townCode } from "@/lib/lesson/code";
 import { foundRecordings, holds } from "@/lib/admin-search";
 import type { Session } from "@/lib/auth";
 import { BUILT_RANKS, type BuiltRank, TOWNS } from "@/lib/journey";
@@ -79,7 +80,7 @@ export async function searchRecordings(s: Session, terms: readonly string[], mos
       // (a line found only by what is written with it, a note or another right answer, does not say it)
       const lines = new Set(found.filter((f) => f.rank === rank && f.town === town).flatMap((f) => f.entries.filter((e) => holds([e.ja, e.en ?? ""], terms)).map((e) => speechText(e.said ?? e.ja))));
       for (const r of foundRecordings(townRecordings(rank, written, town), terms, lines))
-        if (!out.has(r.path)) out.set(r.path, { ...r, where: `${rank.toUpperCase()} ${r.where.startsWith("場所") ? "" : `町${town} `}${r.where}` });
+        if (!out.has(r.path)) out.set(r.path, { ...r, where: parseCode(r.where) ? r.where : `${townCode(rank, town)} ${r.where}` });
     }
   }
   return { items: await withChecks(s, [...out.values()].slice(0, most)), total: out.size };

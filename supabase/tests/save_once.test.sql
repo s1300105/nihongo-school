@@ -30,7 +30,7 @@ select is((select count(*)::int from public.place_runs where student_id = pg_tem
 
 select throws_ok($$ select public.save_once(pg_temp.key(3), 'review', '{"rank": "n5", "correct": 6, "total": 5, "homework_fixed": 0, "homework_total": 0}') $$, '22023', null, 'a bad result is refused');
 select lives_ok($$ select public.save_once(pg_temp.key(3), 'review', '{"rank": "n5", "correct": 5, "total": 5, "homework_fixed": 0, "homework_total": 0}') $$, 'and its key is still free');
-select lives_ok($$ select public.save_once(pg_temp.key(4), 'speed', '{"rank": "n5", "correct": 5, "total": 5, "items": ["V0001"]}') $$, 'a speed round is saved');
+select throws_ok($$ select public.save_once(pg_temp.key(4), 'speed', '{"rank": "n5", "correct": 5, "total": 5, "items": ["V0001"]}') $$, '22023', null, 'a speed review is no longer saved');
 select lives_ok($$ select public.save_once(pg_temp.key(5), 'quiz', '{"rank": "n5", "correct": 5, "total": 5, "items": []}') $$, 'a word quiz');
 select is((public.save_once(pg_temp.key(6), 'call', '{"place": "00000000-0000-0000-0000-000000000913", "said": 4, "total": 4}') ->> 'xp')::int, 20, 'and a call');
 select throws_ok($$ select public.save_once(pg_temp.key(7), 'gift', '{}') $$, '22023', null, 'nothing else is');

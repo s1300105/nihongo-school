@@ -76,7 +76,7 @@
     ["you", "あかちゃんがいますね。かわいいですね。", "There's a baby. How cute."],
     ["zashiki", "その子は、今は町に住んでいるおじいさんだよ。", "That child is now the grandfather who lives in town."],
     ["kappa", "ワラシさんも写っている！", "Warashi's in it too!"],
-    ["zashiki", "うん。みんなが寝ている間に、私は家を掃除したよ。", "Yeah. While everyone was asleep, I cleaned the house."],
+    ["zashiki", "うん。昔、みんなが寝ている間に、私は家を掃除したよ。", "Yeah. Long ago, while everyone was asleep, I cleaned the house."],
     ["you", "ワラシさんは長く生きていますね。", "You've lived a long time, Warashi."],
     ["zashiki", "うん。この家と一緒に、百年生きたんだよ。", "Yeah. I've lived 100 years together with this house."]
   ],
@@ -87,7 +87,7 @@
   ],
   "homework": [
     ["みんなが[寝る間に]、家を掃除しました。", "寝ている間に", "寝ていた間を", "While everyone was asleep, I cleaned the house.", "For “while (something goes on)”, use the ている form: 寝ている間に."],
-    ["あかちゃんが寝ている[間で]、写真を写しました。", "間に", "間の", "While the baby was asleep, I took a photo.", "“While” is 間に."],
+    ["あかちゃんが寝ている[間で]、写真を写しました。", "間に", "間の", "While the baby was asleep, I took a photo.", "The photo was taken at one point while the baby was asleep, so it takes に: 間に."],
     ["家族の写真を[写りました]。", "写しました", "写すました", "I took a photo of the family.", "You did it (を), so it is 写す: 写しました."],
     ["猫は二十年[生きりました]。", "生きました", "生きったました", "The cat lived for 20 years.", "生きる is a る-verb: 生きます, 生きました."]
   ],

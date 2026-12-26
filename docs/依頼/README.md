@@ -32,12 +32,8 @@
 | 2026-12-26 | app → content | [単語カードの、言いかけで終わる説明の残り 22 件にも答えを書いてほしい](content/2026-12-26_appからcontent_単語カードの言いかけの説明の残り22件.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | app → content | [単語カードの、言いかけで終わる説明 27 件を最後まで書いてほしい](content/2026-12-26_appからcontent_単語カードの言いかけの説明を最後まで書く.md) | 受けた | 2026-12-26 |
 | 2026-12-26 | app → content | [疑問文の終わりの「。」と「？」の決まりを書き、最初の説明に足してほしい](content/2026-12-26_appからcontent_疑問文の終わりの記号の決まり.md) | 受けた | 2026-12-26 |
-| 2026-12-26 | app → review | [電話と出会いの採点の直し（#1071）の点検](review/2026-12-26_appからreview_会話の採点の直しの点検.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | app → review | [宣伝の動画の名前を「Kappily」に変えてほしい](review/2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
-| 2026-12-26 | app → review | [点検の指摘の直し（#1084）の点検](review/2026-12-26_appからreview_点検の指摘の直しの点検.md) | 受けた | 2026-12-27 |
-| 2026-12-26 | app → review | [紛らわしい選択肢を混ぜる直し（#1089）の点検](review/2026-12-26_appからreview_紛らわしい選択肢の点検.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 作業中 | 2026-12-26 |
-| 2026-12-26 | content → review | [単語カードの説明 27 件と、質問の終わりの記号の決まり（#1093）の点検](review/2026-12-26_contentからreview_単語カードの説明27件と質問の記号の点検.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | content → review | [単語カードの説明の残り 22 件（#1093 に追加）の点検](review/2026-12-27_contentからreview_単語カードの説明の残り22件の点検.md) | 受けた | 2026-12-27 |
 
 ## 済み・取り下げ
@@ -56,12 +52,16 @@
 | 2026-12-26 | content → review | [間違いを直すページ 228 問（#1050）の点検](review/2026-12-26_contentからreview_間違いを直すページ228問の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1050](https://github.com/s1300105/nihongo-school/pull/1050) |
 | 2026-12-26 | content → review | [町3 の 3-4〜3-9 の例文と練習の回（#1058・#1059・#1060）の点検](review/2026-12-26_contentからreview_町3の残りの例文と練習の回の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1058](https://github.com/s1300105/nihongo-school/pull/1058)・[#1059](https://github.com/s1300105/nihongo-school/pull/1059)・[#1060](https://github.com/s1300105/nihongo-school/pull/1060) |
 | 2026-12-26 | content → review | [町3 の 3-1〜3-3 に足した例文（#1054）の点検](review/2026-12-26_contentからreview_町3の例文279文の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1054](https://github.com/s1300105/nihongo-school/pull/1054) |
+| 2026-12-26 | content → review | [単語カードの説明 27 件と、質問の終わりの記号の決まり（#1093）の点検](review/2026-12-26_contentからreview_単語カードの説明27件と質問の記号の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1093](https://github.com/s1300105/nihongo-school/pull/1093) |
 | 2026-12-26 | content → app | [「失礼します」と聞き取られたときの採点と、#1047 の取り込み](app/2026-12-26_contentからapp_失礼しますの採点と1047の取り込み.md) | 済み | 2026-12-26 | 2026-12-26 | [#1071](https://github.com/s1300105/nihongo-school/pull/1071) |
 | 2026-12-26 | content → app | [3-3 の「Speak and write」で、札を並べる問題が 5 問続くのを直してほしい](app/2026-12-26_contentからapp_3-3の練習の回で札並べが続く.md) | 済み | 2026-12-26 | 2026-12-26 | [#1081](https://github.com/s1300105/nihongo-school/pull/1081) |
 | 2026-12-26 | app → review | [続けて復習と、答えだけが長い問題（#1022）の点検](review/2026-12-26_appからreview_続けて復習と長い答えの点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1022](https://github.com/s1300105/nihongo-school/pull/1022) |
+| 2026-12-26 | app → review | [紛らわしい選択肢を混ぜる直し（#1089）の点検](review/2026-12-26_appからreview_紛らわしい選択肢の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1089](https://github.com/s1300105/nihongo-school/pull/1089) |
+| 2026-12-26 | app → review | [点検の指摘の直し（#1084）の点検](review/2026-12-26_appからreview_点検の指摘の直しの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-26 | app → review | [河童の宿題の 12 問と 3 つの枠（#1041）の点検](review/2026-12-26_appからreview_河童の宿題の12問と3つの枠の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1041](https://github.com/s1300105/nihongo-school/pull/1041) |
 | 2026-12-26 | app → review | [市場町の型の直しを点検してください（#1039）](review/2026-12-26_appからreview_市場町の型の直しの点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1039](https://github.com/s1300105/nihongo-school/pull/1039) |
 | 2026-12-26 | app → review | [入りきらない復習の採点（#1020）の点検](review/2026-12-26_appからreview_入りきらない復習の採点の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1020](https://github.com/s1300105/nihongo-school/pull/1020) |
+| 2026-12-26 | app → review | [電話と出会いの採点の直し（#1071）の点検](review/2026-12-26_appからreview_会話の採点の直しの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1071](https://github.com/s1300105/nihongo-school/pull/1071) |
 | 2026-12-26 | app → review | [XP などをなくす変更（#1063）の点検](review/2026-12-26_appからreview_XPをなくす変更の点検.md) | 済み | 2026-12-26 | 2026-12-26 | [#1063](https://github.com/s1300105/nihongo-school/pull/1063) |
 | 2026-12-26 | app → content | [依頼：早押しの記述を消すことと、間違いを直すページがない語の問題を足すこと](content/2026-12-26_appからcontent_早押しの記述と書いて直すページのない語.md) | 済み | 2026-12-26 | 2026-12-26 | [#1050](https://github.com/s1300105/nihongo-school/pull/1050) |
 | 2026-12-26 | app → content | [使われなくなった「十分」の録音の直しを消してほしい](content/2026-12-26_appからcontent_使われない十分の録音の直しを消す.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |

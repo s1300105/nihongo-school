@@ -233,8 +233,10 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
     const whole = answers.filter((a) => holds(h, a));
     // (also with its numbers as digits, 074 for ゼロ、七、四, and with the things counted in the answer's order)
     const again = reordered(saidD[i], rightD, counters);
-    const close = (x: string, a: string) => saidRight([x], [a], phone ? 0.5 : SAY_CLOSE) || // (its digits are checked one by one above)
+    const near = (x: string, a: string) => saidRight([x], [a], phone ? 0.5 : SAY_CLOSE) || // (its digits are checked one by one above)
       [saidD[i], ...(again ? [again] : [])].some((d) => saidRight([d], [asDigits(a)]));
+    // (お願いします asks for a thing as ください does)
+    const close = (x: string, a: string) => near(x, a) || (ASKING.test(x) && ASKING.test(bySound(a)) && near(x.replace(ASKING, "ください"), bySound(a).replace(ASKING, "ください")));
     return said[i].some((x) => !slipped(x) && whole.some((a) => !leavesOut(x, a) && agrees(x, bySound(a)) && close(x, a)));
   });
 }
@@ -263,6 +265,9 @@ const swaps = (heard: string, answer: string) =>
     [[a, b], [b, a]].some(([x, y]) => x.some((w) => heard.includes(w)) && !y.some((w) => heard.includes(w)) && y.some((w) => answer.includes(w)) && !x.some((w) => answer.includes(w))),
   );
 const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);
+
+/** The end of a line that asks for a thing. */
+const ASKING = /(?:ください|おねがいします|お願いします)$/;
 
 /** Ways to end a call: one of them is enough where the answers end it in different ways. */
 const CLOSINGS = ["しつれいします", "さようなら", "おやすみなさい", "またね", "じゃあね", "ではまた"];

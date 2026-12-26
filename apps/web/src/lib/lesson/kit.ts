@@ -8,7 +8,7 @@ import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
-import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
+import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
@@ -62,6 +62,10 @@ const BY_BOTH: [RegExp, RegExp, string[]][] = [
   [/^/, /^[^、。]*(?:曲が|旅行|回[らりるれろっ])/, ["を", "で"]],
   // 魚に・魚を触る, 子供に・子供を注意する
   [/^/, /^[^、。]*(?:触[らりるれろっ]|注意)/, ["に", "を"]],
+  // 雲の間から・間の光, ベルの・ベルから音が聞こえます, 友達から・友達の手紙
+  [/^/, /^(?:光|音|声|におい|手紙|電話|連絡|返事)/, ["から", "の"]],
+  // 猫又さんに・猫又さんから起こされました (not 生まれました)
+  [/^/, /^[^、。]*(?<!生)[かさたなまらわばが]れ(?:ま|た|て|る)/, ["に", "から"]],
   // 去年と・去年に比べて, 三と・三に五を足す, みかんと・みかんにお茶は合います
   [/^/, /^[^、。]*(?:比べ|足[さしすせそ]|合[いうえおっわ]|話をし)/, ["と", "に"]],
   // 砂の中で・中に光っています, 町で・町に家を建てる
@@ -106,10 +110,13 @@ export const overlaps = (a: string, b: string) => {
  * together from those everyone gets and the student's own, made by two kits. */
 const allNear = new WeakSet<Exercise>();
 /** Words for the same thing whose meanings share no word in English: 贈り物 ("gift") and プレゼント ("present"). */
-const SYNONYMS = ["ありがとう ありがとうございます ありがとうございました", "贈り物 プレゼント", "準備 用意 支度", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "ほとんど だいたい たいてい", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
+const SYNONYMS = ["ありがとう ありがとうございます ありがとうございました", "贈り物 プレゼント", "準備 用意 支度", "約束 予定", "あげる やる", "理由 訳 原因", "最近 このごろ", "やっと とうとう", "きっと 必ず", "ほとんど だいたい たいてい", "気分 気持ち", "すごい すばらしい", "言う 話す", "晩 夜", "皆さん みんな", "トイレ お手洗い", "そば 近く 横 隣"].map(
   (g) => new Set(g.split(" ")),
 );
 const synonyms = (a: string, b: string) => SYNONYMS.some((g) => g.has(a) && g.has(b));
+/** Two pieces that are the same but for words that say the same: 準備しておきましょう, 用意しておきましょう. */
+const synonymPieces = (a: string, b: string) =>
+  SYNONYMS.some((g) => [...g].some((x) => a.startsWith(x) && [...g].some((y) => y !== x && b.startsWith(y) && a.slice(x.length) === b.slice(y.length))));
 /** Two words that could both be right where one is asked: never offered one against the other. */
 export const sameMeaning = (a: Pick<BuiltWord, "label" | "meaning">, b: Pick<BuiltWord, "label" | "meaning">) =>
   overlaps(a.meaning, b.meaning) || synonyms(a.label, b.label);
@@ -262,6 +269,7 @@ const sameWords = (a: readonly string[], b: readonly string[]) => b.every((c) =>
  * same words and neither asks, denies or tells of the past alone, or one is given as another way to say the other. */
 const saysTheSame = (a: BuiltSentence, b: BuiltSentence) =>
   (sameWords(a.words, b.words) && !saysOtherwise(a.en, b.en)) ||
+  sameEnglish(a.en, b.en) ||
   (a.accepted.length > 0 && a.accepted.some((x) => plain(x) === plain(b.ja))) || (b.accepted.length > 0 && b.accepted.some((x) => plain(x) === plain(a.ja)));
 
 /** Whether `answer` is so much longer than `other` that it is seen without reading. */
@@ -440,7 +448,7 @@ export function makeKit(ctx: KitContext) {
       if (x.ja === s.ja || saysTheSame(s, x)) continue;
       at.set(x.en, Math.max(at.get(x.en) ?? -1, near(x)));
     }
-    return options(s.en, at.size >= 3 ? [...at.keys()] : [...at.keys(), ...more], 3, (en) => at.get(en) ?? -1);
+    return options(s.en, at.size >= 3 ? [...at.keys()] : [...at.keys(), ...more.filter((en) => !sameEnglish(en, s.en))], 3, (en) => at.get(en) ?? -1);
   };
 
   /** What the word means, asked without a sentence. */
@@ -803,7 +811,7 @@ export function makeKit(ctx: KitContext) {
     if (otherForm(tile, x, en, asks)) return 2.5;
     const a = bareOf(tile);
     const b = bareOf(x);
-    if (en !== null && synonyms(a.bare, b.bare)) return null;
+    if (en !== null && synonymPieces(a.bare, b.bare)) return null;
     if (piecesContrast(tile, x)) return en === null || toldApart(a.bare, b.bare, en) ? (points(a.bare) ? 3.5 : 3) : null;
     const p = wordOfPiece(tile);
     const q = p && wordOfPiece(x);

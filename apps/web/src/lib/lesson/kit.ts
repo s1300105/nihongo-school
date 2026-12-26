@@ -58,6 +58,8 @@ const sameSense = (right: string, x: string, before: string, after: string) => {
     (are("に", "と") && /こと$/.test(before) && /^な[らりるれろっ]/.test(after)) ||
     (topic && are("は", "の")) ||
     (topic && are("は", "に", "で") && /が[^、。]*(?:あ[りるっ]|い(?:ま|る|た|て|な)|多|少な)/.test(after)) ||
+    // 切ったあとで・あとに・あとは・あとも
+    (are("で", "に", "は", "も") && /(?:あと|後)$/.test(before)) ||
     // 友達が・友達の作った料理, 背が・背の高い人: before a noun
     (are("が", "の") && /^[^、。はがをに]*[いたるうくすつむぶぬぐ][一-鿿]/.test(after)) ||
     BY_VERB.some(([verb, ps]) => are(...ps) && verb.test(after))
@@ -513,13 +515,14 @@ export function makeKit(ctx: KitContext) {
     return { kind: "choice", label: "How do you say this?", prompt: c.s.en, promptJa: false, options: all, optionsJa: true, answer: all.indexOf(c.s.ja), sayAfter: c.s.ja };
   };
 
-  /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). */
-  const fillOf = (s: BuiltSentence, want: "particle" | "word"): Exercise | null => {
+  /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). `these`: only
+   * at one of these particles. */
+  const fillOf = (s: BuiltSentence, want: "particle" | "word", these: ReadonlySet<string> = PARTICLES): Exercise | null => {
     if (gated) return null;
     const spots = tileSpots(s);
     if (!spots) return null;
     const labels = new Map(s.words.map((c) => [ctx.wordByCode.get(c)?.label, c] as const));
-    const fits = spots.filter((sp, i) => (want === "particle" ? i > 0 && PARTICLES.has(sp.tile) : labels.has(sp.tile) && !sp.tile.includes("〜")));
+    const fits = spots.filter((sp, i) => (want === "particle" ? i > 0 && these.has(sp.tile) : labels.has(sp.tile) && !sp.tile.includes("〜")));
     if (!fits.length) return null;
     const spot = fits[Math.floor(rand() * fits.length)];
     const before = s.ja.slice(0, spot.at);

@@ -5,7 +5,7 @@ import { gradesFrom, type Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
 import { NO_MISTAKE, NOTEBOOK, PAGES } from "./notebook";
 import { BOX } from "./boxes";
-import { buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { askForm, buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -295,6 +295,13 @@ describe("what was answered wrong last", () => {
       });
     }
     expect(alone).toBeGreaterThan(0);
+  });
+  // 水[を]飲んだほうがいいです graded 〜ほうがいい by its を
+  it("asks a grammar point that is no single particle by its whole sentence put together", () => {
+    const r = buildReview({ places: market, met, memory: new Map(), now, seed: 1, gated: false });
+    const { grammar } = reviewables(market);
+    for (const g of grammar.values())
+      for (const s of r.sentences.filter((x) => x.grammar.some((alts) => alts.includes(g.code)))) expect(askForm(r.kit, s, g.label).kind, `${g.label}: ${s.ja}`).toBe("build");
   });
 });
 

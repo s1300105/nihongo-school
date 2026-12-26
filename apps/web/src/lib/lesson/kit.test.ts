@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { makeKit, sameMeaning } from "./kit";
+import { askForm } from "./review";
 
 const w = (code: string, label: string, meaning: string, category?: string): BuiltWord => ({
   code,
@@ -216,5 +217,22 @@ describe("options", () => {
     const o = optionsOf(short, 1);
     expect(o.options).toHaveLength(4);
     expect(o.options[o.answer]).toBe(answer);
+  });
+});
+
+// Review of #1084: 水[を]飲んだほうがいい graded 〜ほうがいい by its を.
+describe("askForm", () => {
+  const bus = { ...sentence("私はバスで駅に行きます。", "I go to the station by bus.", []), tiles: ["私", "は", "バス", "で", "駅", "に", "行きます"] };
+  const water = { ...sentence("水を飲んだほうがいいです。", "You'd better drink water.", []), tiles: ["水", "を", "飲んだほうが", "いいです"] };
+  const seeds = Array.from({ length: 20 }, (_, i) => i + 1);
+  it.each([["で（手段）", "で"], ["に／へ（行き先）", "に"]])("asks %s by the gap at its own particle", (label, right) => {
+    for (const seed of seeds) {
+      const x = askForm(kitFor([], [bus], seed), bus, label);
+      expect(x.kind).toBe("fill");
+      if (x.kind === "fill") expect(x.options[x.answer]).toBe(right);
+    }
+  });
+  it("has any other form put together with its sentence", () => {
+    for (const seed of seeds) expect(askForm(kitFor([], [water], seed), water, "〜ほうがいい").kind).toBe("build");
   });
 });

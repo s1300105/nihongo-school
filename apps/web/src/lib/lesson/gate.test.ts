@@ -214,6 +214,8 @@ describe("particles that both fit, in a lesson", () => {
     ["が", "を", "何", "食べたいですか。"],
     ["が", "で", "みんな", "踊りはじめました。"],
     ["に", "と", "町の学校に入学すること", "なりました。"],
+    ["で", "に", "りんごを切ったあと", "、手を洗いました。"],
+    ["で", "は", "ご飯の後", "、散歩します。"],
   ])("leaves out %s and %s: %s＿%s", (right, x, before, after) => {
     expect(bothRight(right, x, before, after)).toBe(true);
     expect(bothRight(x, right, before, after)).toBe(true);

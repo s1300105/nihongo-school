@@ -257,7 +257,7 @@ function notebookPages(input: ReviewInput, met: readonly string[], due: Readonly
     if (w) askAlone.set(code, () => askWord(kit, w, "mid", turn));
     else if (grammar.has(code)) {
       const withIt = sentences.filter((s) => s.grammar.some((alts) => alts.includes(code)));
-      if (withIt.length) askAlone.set(code, () => askGrammar(kit, withIt[Math.floor(rand() * withIt.length)], "mid", turn));
+      if (withIt.length) askAlone.set(code, () => askForm(kit, withIt[Math.floor(rand() * withIt.length)], grammar.get(code)!.label));
     }
   }
   return makeNotebook({
@@ -297,6 +297,14 @@ export function askGrammar(kit: Kit, s: BuiltSentence, strength: Strength, turn:
   if (strength === "weak") return kit.sentenceMeaning(s);
   if (strength === "mid") return (turn % 2 === 0 ? kit.fillOf(s, "particle") : null) ?? kit.build(s, false);
   return (turn % 2 === 0 ? kit.build(s, true) : kit.spotOf(s)) ?? kit.build(s, true);
+}
+
+/** A grammar point asked so that its own form is what the student gives: a particle taught by itself (を, で（場所）) is the
+ * gap; any other form is put together with its sentence (the gap could be at any particle beside it: 水を飲んだほうがいい). */
+export function askForm(kit: Kit, s: BuiltSentence, label: string): Exercise {
+  const names = label.replace(/（.*?）/g, "").split("／").map((x) => x.replace(/[〜 ]/g, ""));
+  const own = names.every((x) => PARTICLES.has(x)) && s.tiles.filter((t) => names.includes(t)).length === 1;
+  return (own ? kit.fillOf(s, "particle", new Set(names)) : null) ?? kit.build(s, false);
 }
 
 /** A kana letter: heard among others while weak, then its sound picked. */

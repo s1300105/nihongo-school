@@ -35,6 +35,20 @@ export async function gateRuns(s: Session, rank: GateRank) {
   return data ?? [];
 }
 
+/** Whether the student's last test at this gate was left unfinished within a day: its answers are not kept, and the gate
+ * says so before a new one. */
+export async function leftUnfinished(s: Session, rank: GateRank): Promise<boolean> {
+  const { data } = await adminClient()
+    .from("gate_tests")
+    .select("created_at, finished_at")
+    .eq("student_id", s.userId)
+    .eq("rank", rank)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return !!data && !data.finished_at && Date.now() - new Date(data.created_at as string).getTime() < 24 * 60 * 60 * 1000;
+}
+
 /** A new test for the gate: from the rank's place content, the student's weak items a little more often. */
 export async function loadGate(s: Session, rank: GateRank, seed: number) {
   const [content, { data: rows }, { data: seen }] = await Promise.all([

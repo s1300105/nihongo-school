@@ -16,6 +16,7 @@ import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { LessonGrammar } from "@/lib/lesson/grammar";
 import { enterPresses } from "@/lib/lesson/keys";
+import { type Halfway, keep, printOf, RESUME_KEY, takeUp } from "@/lib/lesson/resume";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
 import { play, prepareSpeech, prepareTaps, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
@@ -53,6 +54,27 @@ function quiet(x: Exercise, noSound: boolean): Exercise {
   return x;
 }
 
+/** The play cut off last, kept in this browser (nothing where storage is off or full). */
+const halfway = {
+  read: () => {
+    try {
+      return localStorage.getItem(RESUME_KEY);
+    } catch {
+      return null;
+    }
+  },
+  write: (kept: string) => {
+    try {
+      localStorage.setItem(RESUME_KEY, kept);
+    } catch {}
+  },
+  clear: () => {
+    try {
+      localStorage.removeItem(RESUME_KEY);
+    } catch {}
+  },
+};
+
 const PRAISE = ["Nice!", "Great!", "Correct!", "Awesome!", "You got it!", "Perfect!"];
 
 /**
@@ -65,8 +87,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, grammar } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, grammar }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar }} />;
 }
 
 type PlayerProps = {
@@ -83,6 +105,7 @@ type PlayerProps = {
   scene?: { image: string }; // a still of the town across the top, on washi paper (the review at Kappa's pond)
   once?: boolean; // a test (the tengu's gate): what is answered wrong is not asked again
   character?: "kappa" | YokaiId; // who reacts (the kappa; the tengu at his gate)
+  play?: string; // the student and the lesson: a play cut off is taken up again under this name (lib/lesson/resume.ts)
   grammar?: LessonGrammar; // the points in each exercise's sentence, a button away once it is answered
 };
 
@@ -103,6 +126,7 @@ function Play({
   scene,
   once,
   character,
+  play: playName,
   grammar,
 }: PlayerProps & { title: string; glossary: GlossEntry[]; gate: ScriptGateData | null }) {
   const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
@@ -201,6 +225,53 @@ function Play({
   // The lesson is saved once at the end (a failed save again only with Try again), with what is counted then: the
   // skipped set is passed in when a skip ends the lesson, as the state has not caught up yet (lib/lesson/saving.ts).
   const [saver] = useState(() => onceSaver<Reward | { error: string }>((out) => "error" in out));
+
+  // A play cut off (signed out, reloaded) is offered again where it was; when its questions have changed since, the
+  // student is told that it starts over.
+  const [back, setBack] = useState<{ from: Halfway } | { lost: number } | null>(null);
+  const [print] = useState(() => (playName ? printOf(exercises) : ""));
+  const looked = useRef(false);
+  useLayoutEffect(() => {
+    if (!playName || looked.current) return;
+    looked.current = true;
+    setBack(takeUp(halfway.read(), playName, print, Date.now()));
+  }, [playName, print]);
+  useEffect(() => {
+    if (back) stopSpeaking(); // (the first question may have begun to speak)
+  }, [back]);
+  useEffect(() => {
+    if (!playName || back) return;
+    if (reward) halfway.clear();
+    else if (first.size && !quit) {
+      const at = checked && pos + 1 < queue.length ? pos + 1 : pos; // (what is answered is not asked again)
+      halfway.write(
+        keep(
+          playName,
+          print,
+          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key },
+          Date.now(),
+        ),
+      );
+    }
+  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit]);
+  const goOn = (from: Halfway | null) => {
+    if (from) {
+      setQueue(from.queue);
+      setPos(from.pos);
+      setFirst(new Map(from.first));
+      given.current = new Map(from.given);
+      setSkipped(new Set(from.skipped));
+      setMended(new Set(from.mended));
+      setIntroSeen(true);
+      saver.key = from.key;
+      started.current = Date.now() - from.seconds * 1000;
+    } else {
+      halfway.clear();
+      started.current = Date.now();
+    }
+    setBack(null);
+  };
+
   const saveWith = useCallback(
     (skippedNow: ReadonlySet<number>) => async () => {
       setSaving(true);
@@ -304,7 +375,7 @@ function Play({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // (Enter also ends a word being typed in kana: that is not an answer yet)
-      if (e.key !== "Enter" || e.isComposing || reward || saving || quit || reading) return;
+      if (e.key !== "Enter" || e.isComposing || reward || saving || quit || back || reading) return;
       if (enterPresses(document.activeElement, tabbing.current, answer.current.ready)) return;
       e.preventDefault();
       if (resting) setRested(true);
@@ -313,7 +384,7 @@ function Play({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [graded, checked, check, next, reward, saving, resting, quit, reading]);
+  }, [graded, checked, check, next, reward, saving, resting, quit, back, reading]);
 
   if (reward) {
     const total = [...first.values()].length;
@@ -321,6 +392,29 @@ function Play({
     return (
       <div className="notebook min-h-dvh">
         <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} />
+      </div>
+    );
+  }
+
+  if (back) {
+    const from = "from" in back ? back.from : null;
+    return (
+      <div className="notebook flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+        <Mascot character={character} action={from ? "joy" : "think"} once size={150} />
+        <h1 className="text-2xl font-black text-stone-700">{from ? "Welcome back!" : "Starting again"}</h1>
+        <p className="max-w-sm font-bold text-stone-500">
+          {from
+            ? `You stopped partway. Your answers are still here: go on from question ${from.pos + 1} of ${from.queue.length}.`
+            : "You stopped partway, and the questions have changed since then. This time starts from question 1."}
+        </p>
+        <button type="button" onClick={() => goOn(from)} className={`${btn.cover} mt-2 w-full max-w-xs`} autoFocus>
+          {from ? "Go on" : "Start"}
+        </button>
+        {from ? (
+          <button type="button" onClick={() => goOn(null)} className={`${btn.ghost} w-full max-w-xs`}>
+            Start over
+          </button>
+        ) : null}
       </div>
     );
   }
@@ -536,7 +630,7 @@ function Play({
             <button type="button" onClick={() => setQuit(false)} className={`${btn.cover} mt-5 w-full`} data-first>
               Keep learning
             </button>
-            <Link href={exitHref} className={`${btn.ghost} mt-2 w-full text-rose-600`}>
+            <Link href={exitHref} onClick={halfway.clear} className={`${btn.ghost} mt-2 w-full text-rose-600`}>
               <Flag className="size-4" aria-hidden /> End lesson
             </Link>
           </div>

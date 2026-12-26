@@ -590,6 +590,29 @@ describe("Kappa's Pond", () => {
   });
 });
 
+// (docs/依頼/app/2026-12-25_reviewからapp_新しい語の練習で同じ文の英訳が繰り返される.md)
+describe("the practice of new words", () => {
+  it("does not ask what a sentence means three times in a row, nor of the same sentence again at once", () => {
+    let asked = 0;
+    let dull = 0;
+    market.forEach((place, k) => {
+      const earlier = market.slice(0, k);
+      const codes = new Set([...before, ...earlier.flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code))]);
+      for (const lesson of [1, 2] as const) {
+        const { exercises } = buildPlaceLesson(input(lesson, { place, earlier, before: codes }));
+        const meaning = exercises.map((x) => (x.kind === "choice" && x.label === "What does this mean?" ? x.prompt : null));
+        meaning.forEach((ja, i) => {
+          if (!ja) return;
+          asked++;
+          if ((meaning[i - 1] && meaning[i - 2]) || meaning.slice(Math.max(0, i - 2), i).includes(ja)) dull++;
+        });
+      }
+    });
+    expect(asked).toBeGreaterThan(30);
+    expect(dull).toBeLessThanOrEqual(1);
+  });
+});
+
 describe("what a lesson opens with (the user, 2026-12-25)", () => {
   const each = (f: (place: (typeof market)[number], codes: Set<string>, run: (lesson: 1 | 2 | 3, firstTime?: boolean) => ReturnType<typeof buildPlaceLesson>) => void) =>
     market.forEach((place, i) => {

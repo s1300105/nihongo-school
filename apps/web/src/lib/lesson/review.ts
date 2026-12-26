@@ -15,6 +15,7 @@ import type { PlaceData } from "./place";
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { rng, shuffle, type Exercise } from "./build";
 import { makeKit, PARTICLES, type Kit } from "./kit";
+import { soundOf } from "./sound";
 import { makeNotebook } from "./notebook";
 import { type Held, strengthOf, type Strength } from "@/lib/memory";
 import { readsSentence } from "./readable";
@@ -259,7 +260,7 @@ export function askGrammar(kit: Kit, s: BuiltSentence, strength: Strength, turn:
 
 /** A kana letter: heard among others while weak, then its sound picked. */
 function askKana(kit: Kit, rand: () => number, k: Kana, knownKana: Kana[], strength: Strength): Exercise | null {
-  const same = knownKana.filter((x) => x.script === k.script && x.label !== k.label && x.romaji !== k.romaji);
+  const same = knownKana.filter((x) => x.script === k.script && soundOf(x.label) !== soundOf(k.label) && x.romaji !== k.romaji);
   if (strength === "weak") {
     const others = shuffle(same, rand).slice(0, 3);
     if (others.length < 2) return null;

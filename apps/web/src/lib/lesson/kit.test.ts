@@ -151,3 +151,46 @@ describe("sameMeaning", () => {
     expect(sameMeaning(words[2], { label: "上", meaning: "on top of" })).toBe(false);
   });
 });
+
+// (docs/依頼/app/2026-12-25_contentからapp_聞き取りで同じ音の選択肢を出さない.md, 余りの札のへと別解の取り込み.md)
+describe("what sounds the same is never wrong when only heard", () => {
+  const thing = "things";
+  const seeds = Array.from({ length: 20 }, (_, i) => (i + 1) * 104729);
+
+  it("hears a sentence with none that sounds the same among the options, nor that one's meaning", () => {
+    const known = [w("A", "帽子", "hat", thing), w("B", "ぼうし", "HAT", thing), w("C", "シャツ", "shirt", thing), w("D", "靴下", "socks", thing), w("E", "セーター", "sweater", thing)];
+    const all = known.map((k) => sentence(`かっぱさんの${k.label}は青いです。`, `Kappa's ${k.meaning} is blue.`, [k.code, "X"]));
+    for (const seed of seeds) {
+      const x = kitFor(known, all, seed).hear(known[0]);
+      expect(x.kind).toBe("listen");
+      if (x.kind === "listen") expect(x.options).not.toContain(all[1].ja);
+      const m = kitFor(known, all, seed).heardMeaning(all[0]);
+      expect(m?.kind).toBe("comprehend");
+      if (m?.kind === "comprehend") expect(m.options).not.toContain(all[1].en);
+    }
+  });
+
+  const tiled = (ja: string, tiles: string[]): BuiltSentence => ({ ...sentence(ja, ja, []), tiles });
+  it("gives no spare tile that sounds like one of the sentence's own, when it is heard", () => {
+    const s = tiled("誰が来ましたか。", ["誰", "が", "来ました", "か"]);
+    const kit = (seed: number) => kitFor([], [s, tiled("だれも雨を見ません。", ["だれ", "も", "雨", "を", "見ません"])], seed);
+    let read = 0;
+    for (const seed of seeds) {
+      const heard = kit(seed).build(s, true);
+      if (heard.kind === "build") expect(heard.tiles).not.toContain("だれ");
+      const x = kit(seed).build(s, false);
+      if (x.kind === "build" && x.tiles.includes("だれ")) read++;
+    }
+    expect(read).toBeGreaterThan(0);
+  });
+
+  it("gives no へ beside に, nor に beside へ", () => {
+    const to = tiled("町に行きます。", ["町", "に", "行きます"]);
+    const toward = tiled("海へ行きます。", ["海", "へ", "行きます"]);
+    for (const seed of seeds) {
+      const [a, b] = [to, toward].map((s) => kitFor([], [to, toward], seed).build(s, false));
+      if (a.kind === "build") expect(a.tiles).not.toContain("へ");
+      if (b.kind === "build") expect(b.tiles).not.toContain("に");
+    }
+  });
+});

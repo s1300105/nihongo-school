@@ -301,6 +301,7 @@
  "nanami|あれは外国のとり肉です。": "あれは外国の<phoneme alphabet=\"sapi\" ph=\"トリニク+\">とり肉</phoneme>です。",
  "nanami|あれは虫みたい。": "<prosody rate=\"-7%\"><phoneme alphabet=\"sapi\" ph=\"アレワ+\">あれは</phoneme>虫みたい。</prosody>",
  "nanami|あれは郵便局です。": "<phoneme alphabet=\"sapi\" ph=\"アレワ+\">あれは</phoneme>郵便局です。",
+ "nanami|あれも店ですか。": "<phoneme alphabet=\"sapi\" ph=\"アレモミセ'デスカ\">あれも店ですか</phoneme>。",
  "nanami|いいえ、あそこはとり肉の店です。": "いいえ、あそこは<phoneme alphabet=\"sapi\" ph=\"トリニク+\">とり肉</phoneme>の店です。",
  "nanami|いいえ、あれはたぬきさんのお寺です。": "いいえ、あれは狸さんのお寺です。",
  "nanami|いいえ、あれはたぬきさんのレストランです。": "いいえ、あれは狸さんのレストランです。",

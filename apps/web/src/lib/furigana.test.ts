@@ -28,6 +28,14 @@ describe("furigana", () => {
     expect(read("このあいだ行った歯医者は、親切でした。")).toBe("このあいだ行(い)った歯医者(はいしゃ)は、親切(しんせつ)でした。");
     expect(read("お祭りを行います。")).toBe("お祭(まつ)りを行(おこな)います。");
     expect(read("一年生です。")).toBe("一年生(いちねんせい)です。");
+    // a festival or a meeting is held (ひらく) wherever it stands; a shop opens (あく); a person is かた, a side ほう
+    // (docs/依頼/app/2026-12-26_reviewからapp_催しを開くと人を表す方の読み分け.md)
+    expect(read("村の人は、お祭りを夏に開きます。")).toBe("村(むら)の人(ひと)は、お祭(まつ)りを夏(なつ)に開(ひら)きます。");
+    expect(read("音楽の会を学校で開きました。")).toBe("音楽(おんがく)の会(かい)を学校(がっこう)で開(ひら)きました。");
+    expect(read("御主人は、まじめな方ですね。")).toContain("方(かた)");
+    expect(read("窓が開きました。")).toBe("窓(まど)が開(あ)きました。");
+    expect(read("駅に行いてください。")).toBe("駅(えき)に行(い)いてください。");
+    expect(read("verb stem + そう (降る → 降りそう)")).toBe("verb stem + そう (降(ふ)る → 降(ふ)りそう)");
     expect(read("あの人は日本人です。")).toBe("あの人(ひと)は日本人(にほんじん)です。");
   });
 

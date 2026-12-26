@@ -8,7 +8,7 @@ import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
-import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
+import { bareOf, contrasts, once, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
@@ -117,8 +117,14 @@ const SYNONYMS = ["ありがとう ありがとうございます ありがと�
 );
 const synonyms = (a: string, b: string) => SYNONYMS.some((g) => g.has(a) && g.has(b));
 /** Two pieces that are the same but for words that say the same: 準備しておきましょう, 用意しておきましょう. */
-const synonymPieces = (a: string, b: string) =>
-  SYNONYMS.some((g) => [...g].some((x) => a.startsWith(x) && [...g].some((y) => y !== x && b.startsWith(y) && a.slice(x.length) === b.slice(y.length))));
+const synonymPieces = (a: string, b: string) => {
+  const mine = synonymStarts(a);
+  return mine.length > 0 && synonymStarts(b).some((y) => mine.some((x) => x.group === y.group && x.word !== y.word && x.rest === y.rest));
+};
+/** The words with synonyms that a piece starts with, and what comes after each. */
+const synonymStarts = once((piece) =>
+  SYNONYMS.flatMap((g, group) => [...g].flatMap((word) => (piece.startsWith(word) ? [{ group, word, rest: piece.slice(word.length) }] : []))),
+);
 /** Two words that could both be right where one is asked: never offered one against the other. */
 export const sameMeaning = (a: Pick<BuiltWord, "label" | "meaning">, b: Pick<BuiltWord, "label" | "meaning">) =>
   overlaps(a.meaning, b.meaning) || synonyms(a.label, b.label);

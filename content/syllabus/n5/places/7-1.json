@@ -92,7 +92,10 @@
     ["May I take a shower?", "シャワーを[浴びますか]。", "浴びてもいいですか", "浴びてください", "The teacher wrote “May I…?”, so it is 浴びてもいいですか; 浴びますか asks “Will you take one?”."],
     ["The bath is big.", "お風呂は[小さい]です。", "大きい", "高い", "The teacher wrote “big”, so it is 大きい; 小さい means small."],
     ["May I use this soap?", "[その]せっけんを使ってもいいですか。", "この", "あの", "The teacher wrote “this”, so it is この; その is that one, near you."],
-    ["The hotel is next to the hot spring.", "ホテルは温泉の[前]です。", "隣", "後ろ", "The teacher wrote “next to”, so it is 隣; 前 means in front of."]
+    ["The hotel is next to the hot spring.", "ホテルは温泉の[前]です。", "隣", "後ろ", "The teacher wrote “next to”, so it is 隣; 前 means in front of."],
+    ["The bath is open from 6:00 a.m.", "[朝ご飯]は午前六時からです。", "風呂", "スリッパ", "The teacher wrote “bath”, so it is 風呂; 朝ご飯 is breakfast."],
+    ["Please put on slippers.", "[靴下]を履いてください。", "スリッパ", "ズボン", "The teacher wrote “slippers”, so it is スリッパ; 靴下 is socks."],
+    ["May I open this sliding door?", "この[箱]を開けてもいいですか。", "戸", "かばん", "The teacher wrote “sliding door”, so it is 戸; 箱 is a box."]
   ],
   "essay": [
     {"title": "Soap for three", "lines": [

@@ -55,7 +55,8 @@
   "translate": [
     ["Whose name is it?", "[あなた]の名前ですか。", "誰", "私", "The teacher wrote “Whose”, so it is 誰の. あなたの means “your”."],
     ["Who is your teacher?", "あなたの[学生]は誰ですか。", "先生", "名前", "The teacher wrote “your teacher”, so it is 先生. 学生 is a student."],
-    ["Are you a student too?", "あなた[は]学生ですか。", "も", "の", "pair: も / は"]
+    ["Are you a student too?", "あなた[は]学生ですか。", "も", "の", "pair: も / は"],
+    ["Which language is it?", "[何]ですか。", "何語", "誰", "The teacher wrote “which language”, so it is 何語 (〜語 is a language); 何 only asks what it is."]
   ],
   "essay": [
     {

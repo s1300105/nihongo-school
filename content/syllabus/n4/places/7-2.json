@@ -91,7 +91,9 @@
     ["I made a reservation at the inn.", "旅館の[席]をしました。", "予約", "予約な", "The teacher wrote “reservation”, so it is 予約; 席 is a seat."],
     ["There are a lot of guests tonight.", "今夜は[席]が多いですね。", "客", "客な", "The teacher wrote “guests”, so it is 客; 席 is a seat."],
     ["Is this seat free?", "この[客]は空いていますか。", "席", "席な", "The teacher wrote “seat”, so it is 席; 客 is a guest."],
-    ["Everyone in the town was kind.", "町の人はみんな[親切い]でした。", "親切", "親切な", "親切 is a な-adjective: 親切でした, with no い."]
+    ["Everyone in the town was kind.", "町の人はみんな[親切い]でした。", "親切", "親切な", "親切 is a な-adjective: 親切でした, with no い."],
+    ["The young lady is good at singing.", "[奥さん]は歌が上手です。", "お嬢さん", "御主人", "The teacher wrote “young lady”, so it is お嬢さん; 奥さん is someone's wife."],
+    ["We've just arrived.", "今、[着く]ところです。", "着いた", "着いている", "“Just arrived” is the た-form + ところ: 着いたところ. 着くところ means about to arrive."]
   ],
   "essay": [
     {"title": "The inn", "lines": [

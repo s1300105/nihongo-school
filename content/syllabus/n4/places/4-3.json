@@ -110,9 +110,9 @@
       ["amabie", "村の人は、台風が来たら、どこに逃げますか。", "If the typhoon comes, where will the villagers run to?"],
       ["you", "灯台に逃げます。", "Say they'll run to the lighthouse.", ["灯台です。"], ["海岸に逃げます。", "灯台に逃げません。"]],
       ["amabie", "わかりました。水と食べ物は足りますか。", "Got it. Is there enough water and food?"],
-      ["you", "はい、十分あります。", "Say yes, there's plenty.", ["十分です。", "はい、十分です。"], ["いいえ、十分あります。", "はい、なくなりました。"]],
+      ["you", "はい、十分あります。", "Say yes, there's plenty.", ["十分です。", "はい、十分です。", "はい、たくさんあります。"], ["いいえ、十分あります。", "はい、なくなりました。"]],
       ["amabie", "よかった。では、灯台で待っています。", "Good. I'll be waiting at the lighthouse, then."],
-      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。"], ["はい、はじめまして。", "はい、いらっしゃいませ。"]],
+      ["you", "はい、しつれいします。", "Say goodbye.", ["しつれいします。", "さようなら。", "はい、さようなら。"], ["はい、はじめまして。", "はい、いらっしゃいませ。"]],
       ["amabie", "しつれいします。", "Goodbye."]
     ]
   }

@@ -91,7 +91,9 @@
     ["The color is red.", "色は[白]です。", "赤", "黒", "The teacher wrote “red”, so it is 赤; 白 is white."],
     ["I lost a black wallet.", "[白い]財布をなくしました。", "黒い", "黒", "The teacher wrote “black”, so it is 黒い; 白い is white. Before a noun, use 黒い, not 黒."],
     ["There are yellow lanterns too.", "黄色の提灯[は]あります。", "も", "を", "pair: も / は"],
-    ["Two red lanterns, please.", "赤い提灯を[一つ]ください。", "二つ", "二人", "The teacher wrote two, so it is 二つ; 一つ is one, and 二人 counts people."]
+    ["Two red lanterns, please.", "赤い提灯を[一つ]ください。", "二つ", "二人", "The teacher wrote two, so it is 二つ; 一つ is one, and 二人 counts people."],
+    ["How much is the brown wallet?", "[黄色]の財布はいくらですか。", "茶色", "緑", "The teacher wrote “brown”, so it is 茶色; 黄色 is yellow."],
+    ["This ballpoint pen is thick, isn't it?", "このボールペンは[細い]ですね。", "太い", "小さい", "The teacher wrote “thick”, so it is 太い; 細い means thin."]
   ],
   "essay": [
     {"title": "Kappa buys a yellow lantern", "lines": [

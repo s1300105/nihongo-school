@@ -74,13 +74,15 @@
     ["駅で友達[を]会います。", "に", "で", "I'm meeting my friend at the station.", "会う takes に for the person you meet: 友達に会います."],
     ["国の友達に電話を[書きます]。", "かけます", "話します", "I call my friend back home.", "A phone call is 電話をかけます; 書きます is for writing, like a letter."],
     ["かっぱさんは「ただいま」と[言うました]。", "言いました", "言いません", "Kappa said “I'm home.”", "言う is a う-verb: う becomes い before ます, so 言いました."],
-    ["時々、映画を[見るます]。", "見ます", "見ります", "I sometimes watch movies.", "見る is a る-verb: drop る and add ます, so 見ます."]
+    ["時々、映画を[見るます]。", "見ます", "見ります", "I sometimes watch movies.", "見る is a る-verb: drop る and add ます, so 見ます."],
+    ["きつねさんの[話す]を聞きます。", "話", "話します", "I listen to Kitsune's story.", "After の you need a noun: 話 (a story, a talk). 話す is the verb “to speak”."]
   ],
   "translate": [
     ["I sometimes go to the town.", "[いつも]、町に行きます。", "時々", "毎朝", "The teacher wrote “sometimes”, so it is 時々 (ときどき); いつも means always."],
     ["Kappa often plays in the park.", "かっぱさんは[時々]公園で遊びます。", "よく", "いつも", "The teacher wrote “often”, so it is よく; 時々 means sometimes."],
     ["I met Kitsune in front of the post office.", "郵便局の前できつねさんに[会います]。", "会いました", "会いません", "pair: ました / ます"],
-    ["I listen to the news on the radio every morning.", "毎朝、ラジオで[音楽]を聞きます。", "ニュース", "映画", "The teacher wrote news, so it is ニュース; 音楽 is music."]
+    ["I listen to the news on the radio every morning.", "毎朝、ラジオで[音楽]を聞きます。", "ニュース", "映画", "The teacher wrote news, so it is ニュース; 音楽 is music."],
+    ["Do you have envelopes?", "[切手]はありますか。", "封筒", "はがき", "The teacher wrote “envelopes”, so it is 封筒; 切手 is a stamp."]
   ],
   "essay": [
     {"title": "Two postcards", "lines": [

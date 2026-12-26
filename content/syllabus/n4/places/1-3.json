@@ -86,7 +86,9 @@
     ["I want this silk.", "私、この絹が[好き]。", "ほしい", "ほしいだ", "The teacher wrote “want”, so it is ほしい; 好き means like."],
     ["This cotton is soft.", "この木綿は[堅い]です。", "柔らかい", "柔らかいな", "The teacher wrote “soft”, so it is 柔らかい; 堅い means hard."],
     ["I bought white thread.", "白い[紙]を買いました。", "糸", "糸の", "The teacher wrote “thread”, so it is 糸; 紙 is paper."],
-    ["Please choose a color you like.", "好きな色を[書いて]ください。", "選んで", "選びて", "The teacher wrote “choose”, so it is 選んで; 書いて means write."]
+    ["Please choose a color you like.", "好きな色を[書いて]ください。", "選んで", "選びて", "The teacher wrote “choose”, so it is 選んで; 書いて means write."],
+    ["I wrapped the present in pretty paper.", "プレゼントをきれいな紙[に置きました]。", "で包みました", "で撮りました", "The teacher wrote “wrapped”, so it is 紙で包みました; 紙に置きました means put it down on the paper."],
+    ["Do you have small change?", "[新しい]お金がありますか。", "細かい", "古い", "Small change is 細かいお金; 新しい means new."]
   ],
   "essay": [
     {"title": "At the cloth shop", "lines": [

@@ -89,7 +89,9 @@
     ["Thanks for delivering it.", "[来て]くれてありがとう。", "届けて", "届けで", "The teacher wrote “delivering”, so it is 届けて; 来て means coming."],
     ["I dropped my key.", "かぎを[拾いました]。", "落としました", "落としますか", "The teacher wrote “dropped”, so it is 落としました; 拾いました means picked up."],
     ["Kappa found the key.", "かっぱさんがかぎを[探しました]。", "見つけました", "見つかりました", "The teacher wrote “found”, so it is 見つけました (with を); 探しました means looked for."],
-    ["I bought a new eraser.", "新しい[ペン]を買いました。", "消しゴム", "消しゴムが", "The teacher wrote “eraser”, so it is 消しゴム; ペン is a pen."]
+    ["I bought a new eraser.", "新しい[ペン]を買いました。", "消しゴム", "消しゴムが", "The teacher wrote “eraser”, so it is 消しゴム; ペン is a pen."],
+    ["I thanked the old man.", "おじいさんに[名前]を言いました。", "お礼", "意味", "The teacher wrote “thanked”, so it is お礼を言いました; 名前を言いました means gave my name."],
+    ["There's something left behind at the front desk.", "受付に[荷物]があります。", "忘れ物", "新聞", "The teacher wrote “something left behind”, so it is 忘れ物; 荷物 is luggage."]
   ],
   "essay": [
     {"title": "On the White Bird", "lines": [

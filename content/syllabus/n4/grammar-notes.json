@@ -1023,8 +1023,8 @@
   ],
   "examples": [
    [
-    "家族が寝ている間に、ワラシさんは家を見ていました。",
-    "While the family was asleep, Warashi watched over the house.",
+    "家族が寝ている間に、ワラシさんは家を掃除しました。",
+    "While the family was asleep, Warashi cleaned the house.",
     ""
    ],
    [
@@ -1045,8 +1045,8 @@
   ],
   "mistakes": [
    [
-    "みんなが寝る間に、家を見ていました。",
-    "みんなが寝ている間に、家を見ていました。",
+    "みんなが寝る間に、家を掃除しました。",
+    "みんなが寝ている間に、家を掃除しました。",
     "For the long part, use the ている form."
    ]
   ]

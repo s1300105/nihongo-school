@@ -88,7 +88,8 @@
     ["Winter is colder than summer.", "夏より冬のほうが[暑い]です。", "寒い", "涼しい", "The teacher wrote “colder”, so it is 寒い; 暑い means hot."],
     ["I like blue best.", "[赤]がいちばん好きです。", "青", "黒", "The teacher wrote “blue”, so it is 青; 赤 is red."],
     ["This lantern is low.", "この提灯は[高い]です。", "低い", "短い", "The teacher wrote “low”, so it is 低い; 高い means high."],
-    ["I want to see bigger fireworks.", "もっと[小さい]花火を見たいです。", "大きい", "大きく", "The teacher wrote “bigger”, so it is もっと大きい; 小さい means small."]
+    ["I want to see bigger fireworks.", "もっと[小さい]花火を見たいです。", "大きい", "大きく", "The teacher wrote “bigger”, so it is もっと大きい; 小さい means small."],
+    ["The colors are different.", "色が[同じです]。", "違います", "きれいです", "The teacher wrote “different”, so it is 違います; 同じです means they are the same."]
   ],
   "essay": [
     {"title": "Who sings better?", "lines": [

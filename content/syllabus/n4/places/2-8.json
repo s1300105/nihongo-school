@@ -89,7 +89,9 @@
     ["I'm against it.", "私は[意見]です。", "反対", "反対な", "The teacher wrote “against”, so it is 反対; 意見 is an opinion."],
     ["Let's look it up in a dictionary.", "辞書で[探しましょう]。", "調べましょう", "調べるましょう", "The teacher wrote “look it up”: to check a fact is 調べる; 探す is to look for something you can't find."],
     ["You're right.", "あなたが[確か]です。", "正しい", "正しいな", "The teacher wrote “right”, so it is 正しい; 確か means certain."],
-    ["Please don't fight.", "[反対]をしないでください。", "喧嘩", "喧嘩な", "The teacher wrote “fight”, so it is 喧嘩; 反対 is being against."]
+    ["Please don't fight.", "[反対]をしないでください。", "喧嘩", "喧嘩な", "The teacher wrote “fight”, so it is 喧嘩; 反対 is being against."],
+    ["What is the cause of the fever?", "熱の[薬]は何ですか。", "原因", "関係", "The teacher wrote “cause”, so it is 原因; 薬 is medicine."],
+    ["The mirror and the bird have nothing to do with each other.", "鏡と鳥は[名前]がありません。", "関係", "原因", "“Have nothing to do with each other” is 関係がありません; 名前がありません means they have no names."]
   ],
   "essay": [
     {"title": "At the bench", "lines": [

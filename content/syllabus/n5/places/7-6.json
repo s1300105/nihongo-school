@@ -92,13 +92,18 @@
     ["お手洗いは[どれ]ですか。", "どちら", "何", "Which way is the restroom?", "To ask which way to a place, it is どちら; どれ asks which thing."],
     ["毎朝、七時に[起きるます]。", "起きます", "起きります", "I get up at 7:00 every morning.", "起きる drops る before ます: 起きます. Write 起きる alone, or 起きます, not both."],
     ["階段[に]三階に行きます。", "で", "を", "We go up to the 3rd floor by the stairs.", "How you go takes で: 階段で行きます. に is for where you go: 三階に."],
-    ["台所に[行きます]階段はどこですか。", "行く", "行って", "Where are the stairs that go to the kitchen?", "Before a noun, a verb takes its dictionary form: 台所に行く階段."]
+    ["台所に[行きます]階段はどこですか。", "行く", "行って", "Where are the stairs that go to the kitchen?", "Before a noun, a verb takes its dictionary form: 台所に行く階段."],
+    ["お茶を[ください]。あなたのお茶ですよ。", "どうぞ", "どうも", "Here's some green tea. It's yours.", "To give something to someone, say どうぞ; ください asks someone to give it to you."]
   ],
   "translate": [
     ["The stairs are this way.", "階段は[あちら]です。", "こちら", "そちら", "The teacher wrote “this way”, so it is こちら; あちら means that way, over there."],
     ["Your room is on the 3rd floor.", "お部屋は[二階]です。", "三階", "三番", "The teacher wrote the 3rd floor, so it is 三階; 二階 is the 2nd floor."],
     ["The luggage is in the entrance hall.", "荷物は[台所]にあります。", "玄関", "公園", "The teacher wrote “entrance hall”, so it is 玄関; 台所 is the kitchen."],
-    ["I'll leave the room at 9:00.", "九時に部屋を[出ない]。", "出る", "出す", "The teacher wrote “I'll leave”, so it is 出る; 出ない means you won't leave."]
+    ["I'll leave the room at 9:00.", "九時に部屋を[出ない]。", "出る", "出す", "The teacher wrote “I'll leave”, so it is 出る; 出ない means you won't leave."],
+    ["Kappa's home is in the village.", "かっぱさんの[学校]は村にあります。", "家", "荷物", "The teacher wrote “home”, so it is 家; 学校 is a school."],
+    ["What is that building over there?", "あの[部屋]は何ですか。", "建物", "廊下", "The teacher wrote “building”, so it is 建物; 部屋 is a room."],
+    ["Please put the luggage there, by you.", "荷物は[こちら]に置いてください。", "そちら", "どちら", "The teacher wrote “there, by you”, so it is そちら; こちら is here, by me."],
+    ["You must not run in the hallway.", "[階段]で走ってはいけません。", "廊下", "庭", "The teacher wrote “hallway”, so it is 廊下; 階段 is stairs."]
   ],
   "essay": [
     {"title": "Breakfast, then off an hour later", "lines": [
@@ -126,7 +131,7 @@
       ["tanuki", "八時まで、一階で遊びませんか。テレビや本がありますよ。", "Would you like to spend some time on the 1st floor until 8:00? There's a TV, books and so on."],
       ["you", "階段はどちらですか。", "Ask which way the stairs are.", ["階段はどこですか。"], ["台所はどちらですか。", "エレベーターはどちらですか。"]],
       ["tanuki", "廊下の右です。部屋の鍵を閉めてくださいね。", "On the right side of the hallway. Please lock your room, OK?"],
-      ["you", "はい、鍵を閉めます。", "Say OK, you'll lock it.", ["はい、閉めます。"], ["はい、鍵を開けます。", "いいえ、閉めません。"]],
+      ["you", "はい、鍵を閉めます。", "Say OK, you'll lock it.", ["はい、閉めます。", "わかりました。閉めます。"], ["はい、鍵を開けます。", "いいえ、閉めません。"]],
       ["tanuki", "はい、しつれいします。", "OK, goodbye."]
     ]
   }

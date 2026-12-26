@@ -85,13 +85,16 @@
     ["少し[休むら]どうですか。", "休んだら", "休んで", "Why don't you rest a little?", "Use the た-form + ら: 休んだらどうですか."],
     ["早く[寝ますら]どうですか。", "寝たら", "寝るなら", "Why don't you go to bed early?", "Use the た-form + ら: 寝たらどうですか."],
     ["お茶を飲んだら[どうでしたか]。", "どうですか", "どうですね", "Why don't you have some green tea?", "A suggestion is about now: 〜たらどうですか."],
-    ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."]
+    ["獏さんは、夜、[眠りません]。", "眠れません", "眠るません", "Baku can't sleep at night.", "“Can't” uses the potential form: 眠れません."],
+    ["寝よう[に]しましたが、眠れませんでした。", "と", "を", "I tried to sleep, but I couldn't.", "“Try to do” is the よう form + とする: 寝ようとしました."]
   ],
   "translate": [
     ["Last night I had a fun dream.", "ゆうべ、楽しい[星]を見ました。", "夢", "夢な", "The teacher wrote “dream”, so it is 夢; 星 is a star."],
     ["I overslept this morning.", "今朝は[失敗]しました。", "寝坊", "寝坊な", "The teacher wrote “overslept”, so it is 寝坊しました; 失敗 is making a mistake."],
     ["My stomach feels a bit strange.", "おなかがちょっと[おいしい]です。", "おかしい", "おかしいな", "The teacher wrote “strange”, so it is おかしい; おいしい means delicious."],
-    ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています; 起きています means “is awake”."]
+    ["The baby is sleeping soundly.", "赤ちゃんがよく[起きて]います。", "眠って", "眠りて", "The teacher wrote “sleeping”, so it is 眠っています; 起きています means “is awake”."],
+    ["This grammar is easy.", "この[漢字]は簡単です。", "文法", "発音", "The teacher wrote “grammar”, so it is 文法; 漢字 is kanji."],
+    ["I practice pronunciation.", "[運転]を練習します。", "発音", "文法", "The teacher wrote “pronunciation”, so it is 発音; 運転 is driving."]
   ],
   "essay": [
     {"title": "The teahouse on the pass", "lines": [

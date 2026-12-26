@@ -89,7 +89,8 @@
     ["I'll go the day after tomorrow.", "[明日]行きます。", "あさって", "昨日", "The teacher wrote “the day after tomorrow”, so it is あさって; 明日 is tomorrow."],
     ["My friend is coming next week.", "友達は[今週]来ます。", "来週", "先週", "The teacher wrote “next week”, so it is 来週; 今週 is this week."],
     ["I didn't go to town yesterday.", "昨日、町に[行きました]。", "行きませんでした", "行きません", "The teacher wrote “didn't go”, so it is 行きませんでした; 行きました means went."],
-    ["I drink green tea every day.", "[毎週]お茶を飲みます。", "毎日", "毎月", "The teacher wrote “every day”, so it is 毎日; 毎週 is every week."]
+    ["I drink green tea every day.", "[毎週]お茶を飲みます。", "毎日", "毎月", "The teacher wrote “every day”, so it is 毎日; 毎週 is every week."],
+    ["My friend comes every month.", "[毎日]、友達が来ます。", "毎月", "毎週", "The teacher wrote “every month”, so it is 毎月; 毎日 means every day."]
   ],
   "essay": [
     {"title": "Yesterday at the station", "lines": [

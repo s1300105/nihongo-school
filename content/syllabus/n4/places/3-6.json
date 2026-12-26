@@ -90,7 +90,8 @@
     ["I'll boil some water.", "湯を[沸きます]。", "沸かします", "沸かすます", "You do it to the water (を), so it is 沸かします; 湯が沸きます means “the water boils”."],
     ["I planted a tree in the garden.", "庭に木を[育てました]。", "植えました", "植えるました", "The teacher wrote “planted”, so it is 植えました; 育てました means grew."],
     ["It gets cold at night.", "夜は[沸きます]。", "冷えます", "冷えるます", "The teacher wrote “gets cold”, so it is 冷えます; 沸きます means boils."],
-    ["Let's start studying.", "勉強を[止めましょう]。", "始めましょう", "始めるましょう", "The teacher wrote “start”, so it is 始めましょう; 止めましょう means let's stop."]
+    ["Let's start studying.", "勉強を[止めましょう]。", "始めましょう", "始めるましょう", "The teacher wrote “start”, so it is 始めましょう; 止めましょう means let's stop."],
+    ["I turned off the gas.", "[水]を止めました。", "ガス", "お湯", "The teacher wrote “gas”, so it is ガス; 水 is water."]
   ],
   "essay": [
     {"title": "In the garden", "lines": [

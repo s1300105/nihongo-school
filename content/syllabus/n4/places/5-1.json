@@ -84,7 +84,8 @@
     ["There's an island across the sea.", "海の向こうに[山]があります。", "島", "島な", "The teacher wrote “island”, so it is 島; 山 is a mountain."],
     ["I took the express.", "[特急]に乗りました。", "急行", "急行な", "The teacher wrote “express”, so it is 急行; 特急 is the limited express."],
     ["Please move forward.", "前に[向かって]ください。", "進んで", "進みて", "The teacher wrote “move forward”, so it is 進んで; 向かって means heading for a place."],
-    ["Boats are a type of vehicle I like.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “vehicle”, so it is 乗り物; オートバイ is a motorcycle."]
+    ["Boats are a type of vehicle I like.", "船は好きな[オートバイ]です。", "乗り物", "乗り物な", "The teacher wrote “vehicle”, so it is 乗り物; オートバイ is a motorcycle."],
+    ["I traveled by steam train.", "[船]で旅行しました。", "汽車", "自転車", "The teacher wrote “steam train”, so it is 汽車; 船 is a ship."]
   ],
   "essay": [
     {"title": "To the island", "lines": [

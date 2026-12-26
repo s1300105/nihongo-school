@@ -85,7 +85,8 @@
     ["My feet hurt.", "[手]が痛いです。", "足", "頭", "The teacher wrote “feet”, so it is 足; 手 means hand."],
     ["Please open your mouth.", "[目]を開けてください。", "口", "耳", "The teacher wrote “mouth”, so it is 口; 目 means eye."],
     ["Does your stomach hurt?", "おなかが[痛いんです]。", "痛いんですか", "痛くないです", "The teacher wrote a question, so it ends with か: 痛いんですか."],
-    ["Water got in my ear.", "[鼻]に水が入りました。", "耳", "口", "The teacher wrote “ear”, so it is 耳; 鼻 means nose."]
+    ["Water got in my ear.", "[鼻]に水が入りました。", "耳", "口", "The teacher wrote “ear”, so it is 耳; 鼻 means nose."],
+    ["My friend lives in an apartment.", "友達は[ホテル]に住んでいます。", "アパート", "学校", "The teacher wrote “apartment”, so it is アパート; ホテル is a hotel."]
   ],
   "essay": [
     {"title": "Three hours on foot", "lines": [

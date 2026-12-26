@@ -98,7 +98,11 @@
     ["Please wait a little while.", "[ここで]待ってください。", "しばらく", "しばらくに", "The teacher wrote “a little while”, so it is しばらく; ここで means here."],
     ["The man from the ship is out right now.", "船の人は今、[元気]です。", "留守", "留守な", "The teacher wrote “out”, so it is 留守; 元気 means well."],
     ["I wrote a reply to the letter.", "手紙の[住所]を書きました。", "返事", "返事が", "The teacher wrote “a reply”, so it is 返事; 住所 is the address."],
-    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "もらいた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた means doing it for them."]
+    ["I had my friend take a photo.", "友達に写真を撮って[あげた]。", "もらった", "もらいた", "The teacher wrote “had my friend take”, so it is 〜てもらった; 〜てあげた means doing it for them."],
+    ["Let's let the old man know.", "おじいさんに[聞きましょう]。", "知らせましょう", "知りましょう", "The teacher wrote “let him know”, so it is 知らせましょう; 聞きましょう means let's ask."],
+    ["I have something to do in town today.", "今日は町で[テスト]があります。", "用事", "病気", "“Something to do” is 用事; テスト is a test."],
+    ["I work in an office.", "[病院]で働いています。", "事務所", "学校", "The teacher wrote “office”, so it is 事務所; 病院 is a hospital."],
+    ["I got in touch with the company president.", "[店員]に連絡しました。", "社長", "先生", "The teacher wrote “company president”, so it is 社長; 店員 is a shop clerk."]
   ],
   "essay": [
     {"title": "At the front desk", "lines": [

@@ -95,7 +95,10 @@
     ["Please don't go outside today.", "今日、外に[出てください]。", "出ないでください", "出てもいいです", "The teacher wrote “don't”, so it is 出ないでください; 出てください asks them to go out."],
     ["Is your friend all right?", "友達は[病気]ですか。", "大丈夫", "風邪", "The teacher wrote “all right”, so it is 大丈夫; 病気 means ill."],
     ["The hospital is near the hotel.", "病院はホテルの[隣]にあります。", "近く", "後ろ", "The teacher wrote “near”, so it is 近く; 隣 means right next to."],
-    ["Kappa is tired.", "かっぱさんは[困って]います。", "疲れて", "休んで", "The teacher wrote “tired”, so it is 疲れています; 困っています means he is in trouble."]
+    ["Kappa is tired.", "かっぱさんは[困って]います。", "疲れて", "休んで", "The teacher wrote “tired”, so it is 疲れています; 困っています means he is in trouble."],
+    ["The fish died.", "魚が[生まれました]。", "死にました", "死ました", "The teacher wrote “died”, so it is 死にました; 生まれました means was born. 死ぬ is a う-verb: 死にます."],
+    ["The hotel's garden is beautiful.", "ホテルの[部屋]はきれいです。", "庭", "門", "The teacher wrote “garden”, so it is 庭; 部屋 is a room."],
+    ["This gate is old, isn't it?", "この[庭]は古いですね。", "門", "部屋", "The teacher wrote “gate”, so it is 門; 庭 is a garden."]
   ],
   "essay": [
     {"title": "Medicine after dinner", "lines": [

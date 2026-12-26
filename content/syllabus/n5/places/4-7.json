@@ -82,7 +82,12 @@
     ["I came to the school to learn kanji.", "学校に漢字を[読み]に来ました。", "習い", "書き", "The teacher wrote “learn”, so it is 習い (from 習います); 読み means read."],
     ["I write my name with a ballpoint pen.", "[鉛筆]で名前を書きます。", "ボールペン", "ノート", "The teacher wrote ballpoint pen, so it is ボールペン; 鉛筆 is a pencil."],
     ["Today we read from page 20.", "今日は[十]ページから読みます。", "二十", "二", "The teacher wrote 20, so it is 二十 (にじゅう); 十 is 10."],
-    ["I go to the library to read books.", "図書館に本を[買い]に行きます。", "読み", "書き", "The teacher wrote “read”, so it is 読み; 買い means buy."]
+    ["I go to the library to read books.", "図書館に本を[買い]に行きます。", "読み", "書き", "The teacher wrote “read”, so it is 読み; 買い means buy."],
+    ["Today's practice starts at 2:00.", "今日の[仕事]は二時からです。", "練習", "休み", "The teacher wrote “practice”, so it is 練習; 仕事 is work."],
+    ["Do you have a dictionary?", "[ノート]はありますか。", "辞書", "新聞", "The teacher wrote “dictionary”, so it is 辞書; ノート is a notebook."],
+    ["Kappa wrote a composition.", "かっぱさんは[漢字]を書きました。", "作文", "名前", "The teacher wrote “composition”, so it is 作文; 漢字 is kanji."],
+    ["Let's read this passage.", "この[漢字]を読みましょう。", "文章", "辞書", "The teacher wrote “passage”, a piece of writing, so it is 文章; 漢字 is only the characters."],
+    ["A copy is 10 yen.", "[ノート]は十円です。", "コピー", "鉛筆", "The teacher wrote “copy”, so it is コピー; ノート is a notebook."]
   ],
   "essay": [
     {"title": "Reading a book and a magazine", "lines": [

@@ -92,7 +92,8 @@
     ["I like dogs.", "[猫]が好きです。", "犬", "鳥", "The teacher wrote “dogs”, so it is 犬; 猫 means cat."],
     ["Kappa can't speak English.", "かっぱさんは英語が[できます]。", "できません", "わかります", "The teacher wrote “can't”, so it is できません; できます means he can."],
     ["My friend is good at taking photos.", "友達は写真を撮るのが[下手]です。", "上手", "好き", "The teacher wrote “good at”, so it is 上手; 下手 means bad at."],
-    ["This hotel has no swimming pool.", "このホテルにプールは[あります]。", "ありません", "いません", "The teacher wrote “no swimming pool”, so it is ありません; あります says there is one."]
+    ["This hotel has no swimming pool.", "このホテルにプールは[あります]。", "ありません", "いません", "The teacher wrote “no swimming pool”, so it is ありません; あります says there is one."],
+    ["My pet is a cat.", "私の[友達]は猫です。", "ペット", "弟", "The teacher wrote “pet”, so it is ペット; 友達 is a friend."]
   ],
   "essay": [
     {"title": "Three pictures by Tanuki", "lines": [

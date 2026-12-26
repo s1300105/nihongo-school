@@ -93,7 +93,8 @@
     ["I want a new camera.", "新しいカメラが[あります]。", "欲しいです", "撮りたいです", "The teacher wrote “want”, so it is 欲しいです; あります means you have one."],
     ["I want to go to the sea.", "[町]に行きたいです。", "海", "駅", "The teacher wrote sea, so it is 海 (うみ); 町 is a town."],
     ["Shall I take a photo?", "写真を[撮りましょう]。", "撮りましょうか", "撮りません", "pair: ましょうか / ましょう"],
-    ["I want to take a photo of Kappa.", "かっぱさんの写真を[撮りました]。", "撮りたいです", "撮ります", "The teacher wrote “want to take”, so it is 撮りたいです: たい says what you want to do."]
+    ["I want to take a photo of Kappa.", "かっぱさんの写真を[撮りました]。", "撮りたいです", "撮ります", "The teacher wrote “want to take”, so it is 撮りたいです: たい says what you want to do."],
+    ["Five stamps, please.", "[はがき]を五枚ください。", "切手", "写真", "The teacher wrote “stamps”, so it is 切手; はがき is a postcard."]
   ],
   "essay": [
     {"title": "I want to go to the sea", "lines": [
@@ -117,7 +118,7 @@
       ["kitsune", "もしもし、きつねです。夕方、一緒に散歩に行きませんか。", "Hello, it's Kitsune. Would you like to go for a walk together this evening?"],
       ["you", "はい、行きましょう。", "Say yes, let's go.", ["はい、一緒に行きましょう。", "ええ、行きましょう。"], ["いいえ、行きません。", "はい、行きました。"]],
       ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea."],
-      ["you", "お茶を持ちましょうか。", "Offer to carry the green tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
+      ["you", "お茶を持ちましょうか。", "Offer to carry the green tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。", "お茶は私が持ちます。", "私がお茶を持ちます。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
       ["kitsune", "ありがとうございます。カメラはありますか。", "Thank you. Do you have your camera?"],
       ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、海の写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
       ["kitsune", "はい。五時に行きましょう。しつれいします。", "OK. Let's go at 5:00. Goodbye."]

@@ -78,7 +78,10 @@
     ["もう[寝なくて]いけない。", "寝なくちゃ", "寝ないちゃ", "I have to go to bed now.", "Change the ない of 寝ない to なくちゃ, then add いけない: 寝なくちゃいけない."],
     ["明日はテストだ[です]。", "", "か", "The test is tomorrow.", "だ is the plain です: use one of them, not both. Here it is テストだ."],
     ["ちょっと[寒いだ]。", "寒い", "寒く", "I'm a little cold.", "An い-adjective takes no だ in plain style: just 寒い."],
-    ["宿題はもう[やるた]？", "やった", "やりた", "Have you done your homework yet?", "やる is a う-verb: its past is やった."]
+    ["宿題はもう[やるた]？", "やった", "やりた", "Have you done your homework yet?", "やる is a う-verb: its past is やった."],
+    ["たぬきさんも行く？[でも]、私も行く。", "じゃ", "まだ", "Tanuki's going too? Then I'll go too.", "じゃ (then) leads to what you decide from what you heard; でも means but."],
+    ["[どうぞ]、しつれいします。", "では", "でも", "Well then, I'll be going.", "では (well then) comes before you take your leave; どうぞ offers something."],
+    ["[いいえ]、晩ご飯を食べましょう。もう七時ですよ。", "さあ", "でも", "Come on, let's eat dinner. It's already 7:00.", "さあ calls people to start something together; いいえ means no."]
   ],
   "translate": [
     ["Is the test at 9:00 tomorrow?", "テストは明日の[七時]？", "九時", "九分", "The teacher wrote 9:00, so it is 九時; 七時 is 7:00."],
@@ -111,7 +114,7 @@
       ["tengu", "そうか。お酒は持って来た？", "I see. Did you bring the sake?"],
       ["you", "はい、たぬきさんが持っています。", "Say yes, Tanuki has it.", ["たぬきさんが持っています。"], ["いいえ、忘れました。", "はい、私が飲みました。"]],
       ["tengu", "本当？ありがとう！テストが終わったあとで飲む。じゃ、私は上に行かなくちゃいけない。", "Really? Thanks! I'll drink it after the test is over. Well then, I have to go up to the top."],
-      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
+      ["you", "はい、上で会いましょう。", "Say OK, see you at the top.", ["上で会いましょう。", "はい、では上で。", "はい、じゃ、上で。"], ["はい、村で会いましょう。", "はい、九時に寝ましょう。"]],
       ["tengu", "テストは九時だ。忘れないでください！", "The test is at 9:00. Please don't forget!"]
     ]
   }

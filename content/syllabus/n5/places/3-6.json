@@ -95,7 +95,9 @@
     ["I'll go by bus.", "[電車]で行きます。", "バス", "タクシー", "The teacher wrote bus, so it is バス; 電車 is a train."],
     ["I go to the station by bicycle.", "[車]で駅に行きます。", "自転車", "飛行機", "The teacher wrote bicycle, so it is 自転車 (じてんしゃ); 車 is a car."],
     ["I'll walk to the station.", "駅まで[行きます]。", "歩きます", "降ります", "The teacher wrote walk, so it is 歩きます; 行きます only means go."],
-    ["Kappa is getting off too.", "かっぱさんも[乗ります]。", "降ります", "歩きます", "The teacher wrote “getting off”, so it is 降ります; 乗ります means get on."]
+    ["Kappa is getting off too.", "かっぱさんも[乗ります]。", "降ります", "歩きます", "The teacher wrote “getting off”, so it is 降ります; 乗ります means get on."],
+    ["This car is expensive.", "この[自転車]は高いです。", "自動車", "電車", "The teacher wrote “car”, so it is 自動車; 自転車 is a bicycle."],
+    ["I take the subway.", "[電車]に乗ります。", "地下鉄", "自動車", "The teacher wrote “subway”, so it is 地下鉄; 電車 is a train."]
   ],
   "essay": [
     {"title": "To the station by bus", "lines": [

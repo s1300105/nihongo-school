@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 const made: string[] = [];
-let answers: (string | null)[] = []; // what each try to sign in says: an error, or null when it works
+let answers: string[] = []; // the error code each try to sign in gives; none left: it works
 const used: string[] = [];
 vi.mock("@/lib/server/admin", () => ({
   adminClient: () => ({
@@ -23,8 +23,8 @@ vi.mock("@/lib/supabase/server", () => ({
     auth: {
       verifyOtp: async ({ token_hash }: { token_hash: string }) => {
         used.push(token_hash);
-        const message = answers.shift() ?? null;
-        return { error: message ? { message } : null };
+        const code = answers.shift();
+        return { error: code ? { code, message: code } : null };
       },
     },
   }),
@@ -37,7 +37,7 @@ beforeEach(() => {
 });
 
 it("signs in with a new link when the first one was replaced by another tap", async () => {
-  answers = ["Email link is invalid or has expired"];
+  answers = ["otp_expired"];
   await devSignIn("a");
   expect(used).toEqual(["t1", "t2"]);
 });
@@ -46,8 +46,15 @@ it("makes one link when it works, and gives up after the second", async () => {
   answers = [];
   await devSignIn("a");
   expect(used).toEqual(["t1"]);
-  answers = ["expired", "expired"];
-  await expect(devSignIn("a")).rejects.toThrow("expired");
+  answers = ["otp_expired", "otp_expired"];
+  await expect(devSignIn("a")).rejects.toThrow("otp_expired");
+  expect(used).toEqual(["t1", "t2", "t3"]);
+});
+
+it("does not try again for another error, such as too many requests", async () => {
+  answers = ["over_request_rate_limit"];
+  await expect(devSignIn("a")).rejects.toThrow("over_request_rate_limit");
+  expect([made, used]).toEqual([["t1"], ["t1"]]);
 });
 
 it("signs nobody in when the switch is off, or as an account not in the list", async () => {

@@ -51,6 +51,6 @@ export async function devSignIn(userId: string) {
     if (linkError || !link.properties?.hashed_token) throw new Error(linkError?.message ?? "no token");
     const { error: verifyError } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.properties.hashed_token });
     if (!verifyError) return;
-    if (!again) throw new Error(verifyError.message);
+    if (!again || verifyError.code !== "otp_expired") throw new Error(verifyError.message);
   }
 }

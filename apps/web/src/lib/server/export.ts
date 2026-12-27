@@ -15,6 +15,7 @@ const TABLES: Record<string, { whose: string; order: string[]; columns?: string 
   place_runs: { whose: "student_id", order: ["id"] },
   item_exposures: { whose: "student_id", order: ["rank", "code"] },
   item_memory: { whose: "student_id", order: ["rank", "code"] },
+  sentence_exposures: { whose: "student_id", order: ["rank", "sentence"] },
   memory_reviews: { whose: "student_id", order: ["id"] },
   speed_rounds: { whose: "student_id", order: ["id"] },
   call_runs: { whose: "student_id", order: ["id"] },

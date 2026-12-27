@@ -14,6 +14,7 @@ import { aimOfPractice, skillOf, type Aim, type Skill } from "./order";
 import { type BuiltLesson, cardOf, gonePast, type PlaceData } from "./place";
 import { practised, readsSentence } from "./readable";
 import { recallRun } from "./recall";
+import { taughtBy } from "./rules";
 
 /** Questions on this place's words, and on words of earlier places, in one lesson. */
 export const OWN = 16;
@@ -37,7 +38,7 @@ export type PracticeInput = {
   practice: number; // how many the place has
   firstTime: boolean;
   seed: number;
-  upTo?: 1 | 2; // only what the place has taught by the end of this lesson (else all of it)
+  upTo?: number; // only what the place has taught by the end of this lesson, by its number (else all of it)
   sample?: number; // another run of the dice for the student's own questions, the first time (lib/lesson/place.ts)
 };
 
@@ -227,7 +228,7 @@ export function partsOf({ place, earlier, back, before, upTo }: PracticeInput, r
   const here = place.content;
   const all = [...(back ?? []), ...earlier, place];
   const own = new Set([...here.words, ...here.grammar].map((x) => x.code));
-  const taught = new Set([...before, ...[...here.words, ...here.grammar].filter((x) => !upTo || x.lesson <= upTo).map((x) => x.code)]);
+  const taught = new Set([...before, ...[...here.words, ...here.grammar].filter((x) => !upTo || taughtBy(x.lesson, upTo)).map((x) => x.code)]);
   const words = new Map(all.flatMap((p) => p.content.words).map((w) => [w.code, w] as const));
   const readable = (p: PlaceData) => p.content.sentences.filter((s) => readsSentence(s, taught));
   const mine = readable(place);

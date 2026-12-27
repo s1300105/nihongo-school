@@ -9,16 +9,15 @@
     ["今日の昼は会社にいません。", "I'm not at the company at midday today."],
     ["日曜日は昼まで起きません。", "On Sundays I don't get up until noon."],
     ["昼の電車は一時に出ます。", "The midday train leaves at 1:00."],
-    ["昼はパンですか、ご飯ですか。", "Is it bread or rice at midday?"],
+    ["昼はパンですか、ご飯ですか。", "Are you having bread or rice for lunch?"],
     ["土曜日の昼、友達が来ます。", "My friend is coming at midday on Saturday."],
-    ["月曜日の昼は忙しいですか。", "Are you busy in the daytime on Monday?"],
-    ["昼は何を食べますか。", "What do you eat at midday?"],
+    ["月曜日の昼は忙しいですか。", "Are you busy around lunchtime on Monday?"],
+    ["昼は何を食べますか。", "What do you have for lunch?"],
     ["昨日の昼、どこにいましたか。", "Where were you at midday yesterday?"],
     ["昼に水を三本買いました。", "I bought three bottles of water at noon."]
   ],
   "昼ご飯": [
     ["昼に駅に着きました。昼ご飯は駅で食べました。", "I arrived at the station at midday. I ate lunch at the station."],
-    ["昼は会社にいます。昼ご飯は店で食べます。", "At midday I'm at the company. I eat lunch at a shop."],
     ["昼の十二時に昼ご飯を食べます。", "I eat lunch at twelve noon."],
     ["生徒は教室で昼ご飯を食べます。", "The pupils eat lunch in the classroom."],
     ["昼ご飯は学校で食べました。", "I had lunch at school."],
@@ -31,7 +30,7 @@
     ["忙しいです。昼ご飯は食べません。", "I'm busy. I won't eat lunch."],
     ["今から昼ご飯ですか。", "Are you having lunch now?"],
     ["鈴木さんの昼ご飯はどれですか。", "Which one is Suzuki's lunch?"],
-    ["会社の昼ご飯はおいしいですか。", "Is the company's lunch delicious?"]
+    ["今日の昼ご飯はおいしいですか。", "How's lunch today?"]
   ],
   "晩": [
     ["昼は働きます。晩は休みます。", "I work in the daytime. I rest in the evening."],
@@ -53,7 +52,7 @@
     ["昼ご飯は食べませんでした。晩ご飯は何時ですか。", "I didn't eat lunch. What time is dinner?"],
     ["昼ご飯はカレーでした。晩ご飯は魚です。", "Lunch was curry. Dinner is fish."],
     ["土曜日の晩、友達と晩ご飯を食べました。", "On Saturday evening I ate dinner with a friend."],
-    ["昼ご飯と晩ご飯は店で食べました。", "I ate lunch and dinner at a shop."],
+    ["昼ご飯と晩ご飯は町で食べました。", "I had lunch and dinner in town."],
     ["晩ご飯は何ですか。", "What's for dinner?"],
     ["ごめんなさい。今日は晩ご飯を食べません。", "I'm sorry. I won't eat dinner today."],
     ["昨日は晩ご飯を食べませんでした。", "I didn't eat dinner yesterday."],
@@ -80,8 +79,7 @@
     ["夜の九時ですよ。かっぱさんは帰りましたか。", "It's 9:00 at night. Did Kappa go home?"],
     ["夜はバスがありません。", "There are no buses at night."],
     ["夜、お菓子を食べますか。", "Do you eat sweets at night?"],
-    ["明日の夜、先生が来ます。", "The teacher is coming tomorrow night."],
-    ["夜はお茶の会社も休みです。", "At night the green tea company is closed too."]
+    ["明日の夜、先生が来ます。", "The teacher is coming tomorrow night."]
   ],
   "夕方": [
     ["晩ご飯は夕方の六時からです。", "Dinner starts at 6:00 in the early evening."],
@@ -104,7 +102,6 @@
     ["毎晩、七時に晩ご飯を食べます。", "I eat dinner at 7:00 every night."],
     ["毎晩、かっぱさんと晩ご飯を食べます。", "I eat dinner with Kappa every night."],
     ["晩ご飯は毎晩何時ですか。", "What time is dinner every night?"],
-    ["夕方の仕事は毎晩八時に終わります。", "The early evening job finishes at 8:00 every night."],
     ["昼は会社で働きます。毎晩八時に帰ります。", "In the daytime I work at the company. I get home at 8:00 every night."],
     ["毎晩、宿題があります。", "There's homework every night."],
     ["毎晩、お皿を洗います。", "I wash the plates every night."],
@@ -128,7 +125,6 @@
     ["ただいま。きつねさんはどこですか。", "I'm home. Where is Kitsune?"],
     ["ただいま。今、何時ですか。", "I'm home. What time is it now?"],
     ["ただいま。水をください。", "I'm home. Water, please."],
-    ["ただいま、先生。", "I'm home, teacher."],
     ["ただいま。仕事が終わりました。", "I'm home. Work is done."],
     ["ただいま。駅でパンを買いました。", "I'm home. I bought bread at the station."],
     ["ただいま。友達も来ました。", "I'm home. My friend came too."]
@@ -144,7 +140,6 @@
     ["おかえりなさい。何を買いましたか。", "Welcome home. What did you buy?"],
     ["おかえりなさい。きつねさんは学校にいますよ。", "Welcome home. Kitsune is at the school."],
     ["おかえりなさい。水を飲みますか。", "Welcome home. Will you drink some water?"],
-    ["おかえりなさい、先生。", "Welcome home, teacher."],
     ["おかえりなさい。学校は終わりましたか。", "Welcome home. Is school over?"],
     ["おかえりなさい。バスで帰りましたか。", "Welcome home. Did you come home by bus?"]
   ]

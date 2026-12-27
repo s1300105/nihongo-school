@@ -10,15 +10,14 @@
     ["いつ写真を撮りましたか。", "When did you take the photo?"],
     ["いつ映画館に行きますか。", "When are you going to the movie theater?"],
     ["いつ散歩に行きましょうか。", "When shall we go for a walk?"],
-    ["いつ日本語を習いましたか。", "When did you learn Japanese?"],
     ["学校はいつ始まりますか。", "When does school start?"],
     ["いつ先生に電話をかけましょうか。", "When shall we call the teacher?"],
-    ["新しいお茶はいつ作りましたか。", "When did you make the new green tea?"],
-    ["友達はいつ村に着きますか。", "When does your friend arrive in the village?"]
+    ["このお茶はいつ入れましたか。", "When did you make this tea?"],
+    ["友達はいつ村に着きますか。", "When does your friend arrive in the village?"],
+    ["学校はいつまで休みですか。", "How long will the school be closed?"]
   ],
   "どうして": [
-    ["どうして海へ行きますか。いつ帰りますか。", "Why are you going to the sea? When will you be back?"],
-    ["学校は休みですか。どうしてですか。いつまでですか。", "Is the school closed? Why? Until when?"],
+    ["どうして海へ行きましたか。", "Why did you go to the sea?"],
     ["どうして郵便局に行きましたか。", "Why did you go to the post office?"],
     ["どうして大きい封筒を使いますか。", "Why do you use a big envelope?"],
     ["佐藤さんはどうしていつも忙しいですか。", "Why is Sato always busy?"],
@@ -33,8 +32,8 @@
     ["どうして新しいカメラが欲しいですか。", "Why do you want a new camera?"]
   ],
   "なぜ": [
-    ["なぜ来ませんでしたか。いつ来ますか。", "Why didn't you come? When will you come?"],
-    ["なぜ店は休みですか。いつまで休みですか。", "Why is the shop closed? Until when is it closed?"],
+    ["なぜ昨日、来ませんでしたか。", "Why didn't you come yesterday?"],
+    ["なぜ店は休みですか。", "Why is the shop closed?"],
     ["なぜこの会社で働きますか。", "Why do you work at this company?"],
     ["なぜ朝ご飯を食べませんでしたか。", "Why didn't you eat breakfast?"],
     ["なぜお金を渡しましたか。", "Why did you hand over the money?"],
@@ -48,11 +47,8 @@
     ["なぜ外国に行きたいですか。", "Why do you want to go abroad?"]
   ],
   "どう": [
-    ["映画はどうでしたか。いつ見ましたか。", "How was the movie? When did you see it?"],
     ["いつ散歩に行きますか。夕方はどうですか。", "When will you go for a walk? How about the early evening?"],
-    ["仕事はどうでしたか。いつ終わりましたか。", "How was work? When did it finish?"],
-    ["どうして歩きますか。バスはどうですか。", "Why are you walking? How about the bus?"],
-    ["学校はどうですか。いつ始まりましたか。", "How is school? When did it start?"],
+    ["学校はどうですか。", "How is school?"],
     ["日曜日の朝はどうですか。", "How about Sunday morning?"],
     ["郵便局までどう行きましょうか。", "How shall we get to the post office?"],
     ["かっぱさんの作文はどうですか。", "What do you think of Kappa's composition?"],
@@ -71,31 +67,28 @@
     ["夕飯はいかがですか。", "Would you like some supper?"],
     ["昼ご飯はいかがでしたか。", "How was your lunch?"],
     ["このボールペンはいかがですか。一本九十円です。", "How about this ballpoint pen? It's 90 yen."],
-    ["コーヒーは飲みませんか。紅茶はいかがですか。", "You don't drink coffee? Would you like some black tea?"],
+    ["コーヒーはいかがですか。紅茶もあります。", "Would you like some coffee? We also have black tea."],
     ["小さい封筒はいかがですか。", "How about a small envelope?"],
     ["卵はいかがですか。一個四十円です。", "Would you like some eggs? They're 40 yen each."],
     ["あの映画はいかがでしたか。", "How did you like that movie?"],
     ["この時計はいかがですか。", "How about this clock?"],
     ["日本の食べ物はいかがですか。", "How do you like Japanese food?"],
     ["明日の夕方はいかがですか。", "Would early tomorrow evening work for you?"],
-    ["先生、散歩はいかがでしたか。", "How was your walk, teacher?"],
     ["お菓子もいかがですか。", "Would you like some sweets too?"]
   ],
   "誰か": [
-    ["誰かが来ますか。いつ来ますか。", "Is someone coming? When are they coming?"],
+    ["誰か来ますか。", "Is anyone coming?"],
     ["教室に誰かがいましたか。", "Was there someone in the classroom?"],
     ["誰かと一緒に行きますか。", "Are you going with someone?"],
     ["誰かが封筒にはがきを入れました。", "Someone put a postcard in the envelope."],
     ["誰かに道を聞きましょう。", "Let's ask someone the way."],
-    ["誰かの電話番号が紙にあります。", "There's someone's phone number on the paper."],
     ["今朝、誰かが来ましたか。", "Did someone come this morning?"],
     ["橋の上に誰かがいますよ。", "There's someone on the bridge!"],
     ["誰かに手紙を渡しましたか。", "Did you hand the letter to someone?"],
-    ["これは誰かの財布です。", "This is someone's wallet."],
     ["あそこに誰かがいます。", "Someone is over there."],
     ["誰かに会いましたか。", "Did you meet anyone?"],
     ["誰かいますか。", "Is anyone there?"],
     ["昨日、誰かと話しましたか。", "Did you talk with someone yesterday?"],
-    ["誰かがいつもここで本を読みます。", "Someone always reads books here."]
+    ["昨日、ここで誰かが本を読みました。", "Someone read a book here yesterday."]
   ]
 }

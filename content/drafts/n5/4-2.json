@@ -19,10 +19,10 @@
   "働く": [
     ["仕事は好きですか。どこで働きますか。", "Do you like your job? Where do you work?"],
     ["今日は仕事がありません。明日働きます。", "I have no work today. I'll work tomorrow."],
-    ["私の仕事は店員です。駅の店で働きます。", "My job is shop assistant. I work at the shop in the station."],
+    ["私は店員です。駅の店で働きます。", "I'm a shop assistant. I work at the station shop."],
     ["今週は働きませんでした。", "I didn't work this week."],
     ["先週、八百屋で働きました。", "I worked at the fruit and vegetable shop last week."],
-    ["村の人は朝から働きます。", "The village people work from the morning."],
+    ["村の人は朝から働きます。", "The villagers work from the morning."],
     ["水曜日は働きますか。", "Do you work on Wednesdays?"],
     ["日曜日は働きません。", "I don't work on Sundays."],
     ["土曜日も働きますか。", "Do you work on Saturdays too?"],
@@ -40,7 +40,7 @@
     ["車の会社で働きます。", "I work at a car company."],
     ["会社の仕事は五時に終わります。", "Work at the company finishes at 5:00."],
     ["会社は遠いですか。", "Is the company far?"],
-    ["昨日、六時に会社を出ました。", "I left the company at 6:00 yesterday."],
+    ["昨日、六時に会社を出ました。", "I left the office at 6:00 yesterday."],
     ["あの会社の名前は何ですか。", "What's the name of that company over there?"],
     ["会社の近くに店がありますか。", "Is there a shop near the company?"],
     ["この会社は大きいですね。", "This company is big, isn't it?"],
@@ -53,9 +53,9 @@
   "休む": [
     ["月曜日は働きます。火曜日は休みます。", "I work on Monday. I take Tuesday off."],
     ["明日は仕事を休みます。", "I'm taking tomorrow off work."],
-    ["昨日、会社を休みましたか。", "Did you take yesterday off from the company?"],
+    ["昨日、会社を休みましたか。", "Did you take yesterday off work?"],
     ["昨日は仕事を休みました。", "I took the day off work yesterday."],
-    ["水曜日に会社を休みます。", "I'm taking Wednesday off from the company."],
+    ["水曜日に会社を休みます。", "I'm taking Wednesday off work."],
     ["橋の近くで休みました。", "I rested near the bridge."],
     ["明日、休みますか。", "Are you taking tomorrow off?"],
     ["かっぱさんは昨日、休みました。", "Kappa took yesterday off."],
@@ -81,7 +81,7 @@
     ["明日は忙しいですか。", "Are you busy tomorrow?"],
     ["月曜日の朝は忙しいですね。", "Monday mornings are busy, aren't they?"],
     ["毎日忙しいですね。", "You're busy every day, aren't you?"],
-    ["村の人は今、忙しいです。", "The village people are busy now."]
+    ["村の人は今、忙しいです。", "The villagers are busy now."]
   ],
   "暇": [
     ["明日は忙しいですか、暇がありますか。", "Are you busy tomorrow, or do you have free time?"],
@@ -103,7 +103,7 @@
   "医者": [
     ["医者は忙しいです。", "The doctor is busy."],
     ["医者の仕事は忙しいですね。", "A doctor's job is busy, isn't it?"],
-    ["佐藤さんの仕事は医者です。", "Sato's job is being a doctor."],
+    ["佐藤さんは医者です。", "Sato is a doctor."],
     ["あの医者はどこで働きますか。", "Where does that doctor work?"],
     ["村の医者は日曜日に休みます。", "The village doctor takes Sundays off."],
     ["あの医者は外国人です。", "That doctor over there is a foreigner."],
@@ -118,9 +118,9 @@
     ["町に医者が三人います。", "There are three doctors in the town."]
   ],
   "大学": [
-    ["大学を休みました。", "I took the day off from the university."],
+    ["大学を休みました。", "I missed a day of classes at university."],
     ["大学で働きます。", "I work at a university."],
-    ["明日は大学を休みますか。", "Will you take tomorrow off from the university?"],
+    ["明日は大学を休みますか。", "Are you going to miss your university classes tomorrow?"],
     ["大学の近くで働きます。", "I work near the university."],
     ["大学の先生は忙しいですか。", "Are university teachers busy?"],
     ["友達は大学で働きます。", "My friend works at a university."],
@@ -142,7 +142,7 @@
     ["午後、きつねさんは学校で働きます。", "In the afternoon Kitsune works at the school."],
     ["学校の時計は大きいですね。", "The school clock is big, isn't it?"],
     ["学校は何時からですか。", "What time does school start?"],
-    ["かっぱさんは学校に行きません。", "Kappa doesn't go to school."],
+    ["今日、かっぱさんは学校に行きません。", "Kappa isn't going to school today."],
     ["学校から帰りました。", "I came home from school."],
     ["学校は好きですか。", "Do you like school?"],
     ["学校まで十五分歩きます。", "I walk for 15 minutes to school."],

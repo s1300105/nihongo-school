@@ -11,7 +11,7 @@
     ["時々、カレーを作ります。", "I sometimes make curry."],
     ["時々、コーヒーを飲みます。", "I sometimes drink coffee."],
     ["友達は時々、六時に起きます。", "My friend sometimes gets up at 6:00."],
-    ["先生も時々、音楽を聞きますか。", "Do you sometimes listen to music too, teacher?"],
+    ["先生も時々、音楽を聞きますか。", "Does the teacher sometimes listen to music too?"],
     ["時々、自転車で町に行きます。", "I sometimes go to the town by bicycle."],
     ["友達は時々、日曜日も働きます。", "My friend sometimes works on Sundays too."],
     ["時々、駅まで歩きます。", "I sometimes walk to the station."]
@@ -48,7 +48,7 @@
     ["どこによく行きますか。", "Where do you often go?"],
     ["生徒はよく図書館に来ます。", "The pupils often come to the library."],
     ["よく友達と遊びます。", "I often hang out with my friends."],
-    ["先生はよくコーヒーを飲みますか。", "Do you often drink coffee, teacher?"]
+    ["先生はよくコーヒーを飲みますか。", "Does the teacher often drink coffee?"]
   ],
   "見る": [
     ["よく映画を見ますか。", "Do you often watch movies?"],
@@ -61,7 +61,7 @@
     ["新しいカメラを見たいです。", "I want to see the new camera."],
     ["昨日、海を見ました。", "I saw the sea yesterday."],
     ["時計を見ました。九時半でした。", "I looked at the clock. It was 9:30."],
-    ["どのページを見ますか。", "Which page are you looking at?"],
+    ["どのページを見ますか。", "Which page shall we look at?"],
     ["今朝、駅で中村さんを見ました。", "I saw Nakamura at the station this morning."],
     ["私の財布を見ましたか。", "Did you see my wallet?"],
     ["生徒は先生を見ました。", "The pupils looked at the teacher."],
@@ -71,7 +71,7 @@
     ["時々、おまわりさんに会います。", "I sometimes see the police officer."],
     ["かっぱさんにはいつも公園で会います。", "I always see Kappa in the park."],
     ["いつも駅の前で会います。", "We always meet in front of the station."],
-    ["海でよく友達に会います。", "I often meet friends at the sea."],
+    ["海でよく友達に会います。", "I often meet friends at the beach."],
     ["よく友達に会いますか。", "Do you often see your friends?"],
     ["毎週、鈴木さんに会います。", "I see Suzuki every week."],
     ["来週も会いましょう。", "Let's meet next week too."],
@@ -85,7 +85,7 @@
     ["駅の入口で会いませんか。", "Would you like to meet at the station entrance?"]
   ],
   "言う": [
-    ["かっぱさんはいつも「おはよう」と言います。", "Kappa always says “Morning.”"],
+    ["かっぱさんはいつも「おはようございます」と言います。", "Kappa always says “Good morning.”"],
     ["友達に会いました。「一緒に行きましょう」と言いました。", "I met my friend. I said “Let's go together.”"],
     ["日本語で番号を言いました。", "I said the number in Japanese."],
     ["かっぱさんは「おいしいです」と言いました。", "Kappa said “It's delicious.”"],
@@ -122,7 +122,7 @@
     ["毎週友達に会います。よく仕事の話を聞きます。", "I meet my friend every week. I often hear about their work."],
     ["先生の話はいつも二十分です。", "The teacher's talks are always 20 minutes."],
     ["時々、先生の話を聞きます。", "I sometimes listen to the teacher's stories."],
-    ["かっぱさんの話を作文に書きました。", "I wrote about Kappa's story in my composition."],
+    ["かっぱさんの話を作文に書きました。", "I wrote Kappa's story in my composition."],
     ["学校の話を聞きましょう。", "Let's hear about the school."],
     ["かっぱさんの話が大好きです。", "I love Kappa's stories."],
     ["新しい話を聞きたいです。", "I want to hear a new story."],
@@ -137,13 +137,12 @@
   ],
   "電話": [
     ["時々、大学から電話があります。", "I sometimes get a phone call from the university."],
-    ["電話番号を言います。", "I'll say my phone number."],
+    ["電話番号を言います。", "I'll give you my phone number."],
     ["電話で話しました。", "We talked on the phone."],
     ["よく電話で話しますか。", "Do you often talk on the phone?"],
     ["電話で話しましょう。", "Let's talk on the phone."],
     ["夜、電話で三十分話しました。", "At night we talked on the phone for 30 minutes."],
     ["電話で何を言いましたか。", "What did you say on the phone?"],
-    ["いつも電話で「おはようございます」と言います。", "I always say “Good morning” on the phone."],
     ["電話で英語を話しました。", "I spoke English on the phone."],
     ["時々、電話で先生と話します。", "I sometimes talk with the teacher on the phone."],
     ["電話の隣に時計があります。", "There's a clock next to the phone."],
@@ -164,7 +163,7 @@
     ["私が電話をかけましょうか。", "Shall I make the call?"],
     ["電話は誰がかけますか。", "Who will make the call?"],
     ["電話をかけに行きます。", "I'm going to go make a phone call."],
-    ["よくどこに電話をかけますか。", "Where do you often call?"],
+    ["誰によく電話をかけますか。", "Who do you call often?"],
     ["夜、山田さんに電話をかけました。", "I called Yamada at night."],
     ["会社に電話をかけました。「休みます」と言いました。", "I called the company. I said “I'm taking the day off.”"],
     ["この番号に電話をかけますか。", "Are you calling this number?"]

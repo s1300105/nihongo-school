@@ -12,7 +12,7 @@
     ["鈴木さん、明日は何時に起きますか。", "Suzuki, what time will you get up tomorrow?"],
     ["すみません、今起きました。", "I'm sorry, I got up just now."],
     ["私も五時に起きます。", "I'll get up at 5:00 too."],
-    ["村の人は五時ごろ起きます。", "The village people get up around 5:00."],
+    ["村の人は五時ごろ起きます。", "The villagers get up around 5:00."],
     ["友達は九時半に起きました。", "My friend got up at 9:30."],
     ["日曜日も六時半に起きますか。", "Do you get up at 6:30 on Sundays too?"]
   ],
@@ -109,25 +109,21 @@
     ["いってきます。朝ご飯は駅で食べます。", "I'm heading out. I'll eat breakfast at the station."],
     ["きつねさん、いってきます。", "I'm heading out, Kitsune."],
     ["いってきます。三時に帰ります。", "I'm heading out. I'll be back at 3:00."],
-    ["私も行きます。いってきます。", "I'm going too. I'm heading out."],
     ["店に行きます。いってきます。", "I'm going to the shop. I'm heading out."],
     ["いってきます。今日も電車で行きます。", "I'm heading out. I'm going by train today too."],
     ["電車は八時です。いってきます。", "The train is at 8:00. I'm heading out."]
   ],
   "いってらっしゃい": [
     ["いってらっしゃい。朝ご飯は食べましたか。", "Take care. Did you eat breakfast?"],
-    ["いってらっしゃい。明日の朝も来ますか。", "Take care. Are you coming tomorrow morning too?"],
     ["おはようございます。今朝も自転車ですか。いってらっしゃい。", "Good morning. By bicycle this morning too? Take care."],
     ["いってらっしゃい。お皿は私が洗います。", "Take care. I'll wash the plates."],
     ["いってらっしゃい。今朝のバスは八時ですよ。", "Take care. This morning's bus is at 8:00."],
     ["はい、いってらっしゃい。", "OK, take care."],
     ["いってらっしゃい、かっぱさん。", "Take care, Kappa."],
-    ["おはよう、かっぱさん。いってらっしゃい。", "Morning, Kappa. Take care."],
+    ["おはようございます、かっぱさん。いってらっしゃい。", "Good morning, Kappa. Take care."],
     ["いってらっしゃい。何時に帰りますか。", "Take care. What time will you be back?"],
     ["かっぱさん、いってらっしゃい。駅は向こうですよ。", "Take care, Kappa. The station is that way."],
-    ["いってらっしゃい。パンをおねがいします。", "Take care. Bread, please."],
     ["いってらっしゃい。駅まで三十分かかりますよ。", "Take care. It takes 30 minutes to get to the station."],
-    ["先生、いってらっしゃい。", "Take care, teacher."],
     ["いってらっしゃい。バスは九時ですよ。", "Take care. The bus is at 9:00."]
   ]
 }

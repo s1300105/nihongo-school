@@ -46,6 +46,8 @@ export type NotebookInput = {
   boxes: (can: (code: string) => boolean) => Boxes;
   due: ReadonlySet<string>; // items due: a page that uses them tests them too
   missed?: ReadonlySet<string>; // items marked as missed
+  unsure?: ReadonlySet<string>; // items answered wrong last: only a page whose mistake is in them tests them
+  askAlone?: ReadonlyMap<string, () => Exercise>; // of those, the words and grammar that can be asked by themselves, where no page is about them
   strong: ReadonlySet<string>; // items held well: their homework is marked right or wrong first
   kanaLabels: ReadonlyMap<string, string>; // the kana met: code → the letter
   askKana?: (code: string) => Exercise | null; // a kana asked by itself
@@ -57,8 +59,10 @@ export type Page = { x: Exercise; box: keyof Boxes | "more"; target: string | nu
 
 type Written = "fix" | "translate" | "essay";
 type Kind = Written | "right" | "kana";
-/** A page that can be made. `mistakes`: the items its mistakes are about; `blame`: of those, the ones a wrong answer is a mistake in. */
-type Candidate = { kind: Kind; key: string; mistakes: string[]; blame?: string[]; uses: string[]; text: string; make: (whole?: boolean) => Exercise; hidden: (x: Exercise) => Set<string> };
+/** A page that can be made. `mistakes`: the items its mistakes are about; `blame`: of those, the ones a wrong answer is a mistake in;
+ * `vague`: the grammar points only guessed at in the mistake's sentence (に may be of time or of place: usesFor in review.ts);
+ * `hidden`: the items of the mistakes it was made without, that are nowhere else on it (`uses`: where else to look). */
+type Candidate = { kind: Kind; key: string; mistakes: string[]; blame?: string[]; vague?: string[]; uses: string[]; text: string; make: (whole?: boolean) => Exercise; hidden: (x: Exercise, uses?: readonly string[]) => Set<string> };
 
 /** With this many pages about an item, they alone take turns; with fewer, pages that only use it come in between. */
 const ENOUGH_PAGES = 3;
@@ -68,6 +72,12 @@ const SENTENCES = 6;
 const TRIED = 12;
 
 const usesOf = (s: { words: string[]; grammar: string[][] }) => [...s.words, ...s.grammar.flat()];
+
+/** The grammar points a sentence may have or not: each has another that is written the same (に: time, place to go, getting on). */
+const vagueIn = (s: { grammar: string[][] }) => {
+  const certain = new Set(s.grammar.filter((alts) => alts.length === 1).flat());
+  return s.grammar.flat().filter((c) => !certain.has(c));
+};
 
 /** The items of the mistakes a page was made without, that are nowhere else on it. */
 function notShown(mistakes: { codes: string[]; shown: boolean }[], uses: readonly string[]): Set<string> {
@@ -152,10 +162,11 @@ export function makeNotebook(input: NotebookInput): Page[] {
           key: `${h.parts[h.wrong].text}→${h.fix}`,
           mistakes: h.codes,
           blame: blameOf(h.codes, h.parts[h.wrong].text, h.fix),
+          vague: vagueIn(h),
           uses: usesOf(h),
           text: h.ja,
           make: (whole) => fixOf(h, rand, h.codes.length > 0 && h.codes.every((c) => input.strong.has(c)), whole),
-          hidden: (x) => notShown([{ codes: h.codes, shown: !(x.kind === "fix" && x.grade?.handedRight) }], usesOf(h)),
+          hidden: (x, uses = usesOf(h)) => notShown([{ codes: h.codes, shown: !(x.kind === "fix" && x.grade?.handedRight) }], uses),
         });
     for (const h of p.content.translate ?? [])
       if (readable(met, h.words, h.grammar) && shows(h, h.parts))
@@ -164,10 +175,11 @@ export function makeNotebook(input: NotebookInput): Page[] {
           key: `${h.parts[h.wrong].text}→${h.fix}`,
           mistakes: h.codes,
           blame: blameOf(h.codes, h.parts[h.wrong].text, h.fix),
+          vague: vagueIn(h),
           uses: usesOf(h),
           text: h.ja,
           make: (whole) => translatePage(h, rand, whole),
-          hidden: (x) => notShown([{ codes: h.codes, shown: x.kind === "mark" && !!x.lines[0].mistake }], usesOf(h)),
+          hidden: (x, uses = usesOf(h)) => notShown([{ codes: h.codes, shown: x.kind === "mark" && !!x.lines[0].mistake }], uses),
         });
     for (const e of p.content.essay ?? [])
       if (e.lines.every((l) => readable(met, l.words, l.grammar) && (!l.mistake || shows(l.mistake, l.parts))))
@@ -176,10 +188,11 @@ export function makeNotebook(input: NotebookInput): Page[] {
           key: e.title + e.lines[0]?.ja,
           mistakes: e.lines.flatMap((l) => l.mistake?.codes ?? []),
           blame: e.lines.flatMap((l) => (l.mistake ? blameOf(l.mistake.codes, l.parts[l.mistake.wrong].text, l.mistake.fix) : [])),
+          vague: e.lines.flatMap((l) => (l.mistake ? vagueIn(l) : [])),
           uses: e.lines.flatMap(usesOf),
           text: e.lines.map((l) => l.ja).join(""),
           make: (whole) => essayPage(e, rand, whole),
-          hidden: (x) => notShown(e.lines.flatMap((l, i) => (l.mistake ? [{ codes: l.mistake.codes, shown: x.kind === "mark" && !!x.lines[i].mistake }] : [])), e.lines.flatMap(usesOf)),
+          hidden: (x, uses = e.lines.flatMap(usesOf)) => notShown(e.lines.flatMap((l, i) => (l.mistake ? [{ codes: l.mistake.codes, shown: x.kind === "mark" && !!x.lines[i].mistake }] : [])), uses),
         });
   }
 
@@ -188,22 +201,27 @@ export function makeNotebook(input: NotebookInput): Page[] {
     .filter((s) => readable(met, s.words, s.grammar) && !seen.has(s.ja) && seen.add(s.ja) && sentenceParts(s.ja, s.tiles))
     .map((s) => ({ kind: "right", key: s.ja, mistakes: [], uses: usesOf(s), text: s.ja, make: () => rightPage(s), hidden: () => new Set<string>() }));
 
-  const dueKana = [...input.kanaLabels].filter(([code]) => due.has(code));
+  const dueKana = [...input.kanaLabels].filter(([code]) => due.has(code) && !input.unsure?.has(code));
   /** What is due that a page has: its words and grammar, and the kana letters in it. */
-  const dueIn = (c: Candidate) => [...new Set([...c.mistakes, ...c.uses].filter((x) => due.has(x))), ...dueKana.filter(([, label]) => c.text.includes(label)).map(([code]) => code)];
+  const dueIn = (c: Candidate) => [...new Set([...c.mistakes, ...c.uses].filter((x) => due.has(x) && !input.unsure?.has(x))), ...dueKana.filter(([, label]) => c.text.includes(label)).map(([code]) => code)];
+
+  /** What a page's mistakes ask about. (A mistake is tagged with every grammar point of its sentence: not enough for one that is unsure,
+   * nor is one that only looks the same.) */
+  const asks = (c: Candidate) => c.mistakes.filter((x) => !input.unsure?.has(x) || ((c.blame ?? c.mistakes).includes(x) && !c.vague?.includes(x)));
 
   // The pages of each item: those about it, and those that only use it.
   const about = new Map<string, Candidate[]>();
   const using = new Map<string, Candidate[]>();
   const put = (m: Map<string, Candidate[]>, code: string, c: Candidate) => void (m.get(code)?.push(c) ?? m.set(code, [c]));
   for (const c of [...candidates, ...sentences]) {
-    const mine = new Set(c.mistakes);
+    const mine = new Set(asks(c));
     for (const x of mine) put(about, x, c);
-    for (const x of new Set(c.uses)) if (!mine.has(x)) put(using, x, c);
+    for (const x of new Set([...c.mistakes, ...c.uses])) if (!mine.has(x)) put(using, x, c);
     for (const [code, label] of input.kanaLabels) if (c.text.includes(label)) put(using, code, c);
   }
-  /** A kana no page has, or one that was missed, is asked by itself. */
-  const alone = (code: string) => input.kanaLabels.has(code) && (!using.has(code) || !!input.missed?.has(code));
+  /** A kana no page has, or one that was missed, is asked by itself; so is what is unsure and no page is about. */
+  const alone = (code: string) => (input.kanaLabels.has(code) ? !using.has(code) || !!input.missed?.has(code) || !!input.unsure?.has(code) : !about.has(code) && !!input.askAlone?.has(code));
+  const askOf = (code: string) => (input.askAlone?.has(code) ? input.askAlone.get(code)!() : (input.askKana?.(code) ?? null));
 
   const chosen: { c: Candidate; box: Page["box"]; target: string | null }[] = [];
   const keys = new Set<string>();
@@ -223,7 +241,7 @@ export function makeNotebook(input: NotebookInput): Page[] {
     chosen.push({ c, box, target });
     keys.add(c.key);
     for (const x of dueIn(c)) covered.add(x);
-    for (const x of [...c.mistakes, ...(target ? [target] : [])]) {
+    for (const x of [...asks(c), ...(target ? [target] : [])]) {
       covered.add(x);
       asked.add(x);
     }
@@ -231,7 +249,7 @@ export function makeNotebook(input: NotebookInput): Page[] {
   /** The page an item meets this time: its turn, or the next that is free. */
   const pageFor = (x: string, ok: (c: Candidate) => boolean): Candidate | undefined => {
     if (alone(x)) {
-      const c: Candidate = { kind: "kana", key: x, mistakes: [], uses: [x], text: "", make: () => input.askKana!(x)!, hidden: () => new Set() };
+      const c: Candidate = { kind: "kana", key: x, mistakes: [], uses: [x], text: "", make: () => askOf(x)!, hidden: () => new Set() };
       return free(c) && ok(c) ? c : undefined;
     }
     const pages = about.get(x) ?? [];
@@ -240,15 +258,15 @@ export function makeNotebook(input: NotebookInput): Page[] {
     const written = all.filter((c) => c.kind !== "right");
     const inSentences = () => all.filter((c) => c.kind === "right").sort((a, b) => most.get(b)! - most.get(a)! || a.text.length - b.text.length).slice(0, SENTENCES);
     const others = written.length ? written : inSentences();
-    const mine = !others.length || pages.length >= ENOUGH_PAGES ? pages : !pages.length ? others : null;
+    const mine = !others.length || (pages.length && input.unsure?.has(x)) || pages.length >= ENOUGH_PAGES ? pages : !pages.length ? others : null;
     const n = input.times?.get(x) ?? 0;
     const turn = (n: number) => (mine ? mine[n % mine.length] : n % 3 === 0 ? pages[(n / 3) % pages.length] : others[(n - 1 - Math.floor(n / 3)) % others.length]);
     const good = (c: Candidate | undefined) => !!c && free(c) && ok(c);
     for (let i = 0; i < 3 * (pages.length + others.length); i++) if (good(turn(n + i))) return turn(n + i);
-    return [...pages, ...others].find(good);
+    return [...pages, ...(input.unsure?.has(x) && pages.length ? [] : others)].find(good);
   };
 
-  const boxes = input.boxes((code) => (alone(code) ? !!input.askKana?.(code) : about.has(code) || using.has(code)));
+  const boxes = input.boxes((code) => (alone(code) ? input.askAlone?.has(code) || !!input.askKana?.(code) : about.has(code) || (using.has(code) && !input.unsure?.has(code))));
   /** One page for the first item of a group (a place, a town) that has one: of the kinds still missing, if near the top. */
   const takeFrom = (group: readonly string[], box: Page["box"]): boolean => {
     const open = group.filter((x) => !covered.has(x));
@@ -304,7 +322,9 @@ export function makeNotebook(input: NotebookInput): Page[] {
         const page = (whole: boolean): Page => {
           const x = c.make(whole);
           const hidden = c.hidden(x);
-          const mistakes = [...new Set(c.mistakes)].filter((code) => !hidden.has(code));
+          // (what is unsure is not asked about by a page without the mistake, even where the page has it)
+          for (const code of c.hidden(x, [])) if (input.unsure?.has(code)) hidden.add(code);
+          const mistakes = [...new Set(asks(c))].filter((code) => !hidden.has(code));
           const goal = target && !hidden.has(target) ? [target] : [];
           const used = dueIn(c).filter((code) => !hidden.has(code) && !mistakes.includes(code) && code !== target);
           const wrong = x.kind === "fix" ? !x.grade?.handedRight : x.kind === "mark" && x.lines.some((l) => l.mistake);

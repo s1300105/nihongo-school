@@ -2,6 +2,7 @@ import { Lock } from "lucide-react";
 import { Furigana } from "@/components/furigana";
 import { requireSession } from "@/lib/auth";
 import { grammarPoints } from "@/lib/server/dictionary";
+import { walkedRank } from "@/lib/server/walking";
 import { GrammarPoint } from "./point";
 
 /** Words → Grammar: every grammar point met in lessons, explained in full, to read again any time. */
@@ -9,7 +10,9 @@ export default async function GrammarList() {
   const s = await requireSession();
   const points = await grammarPoints(s);
   const met = points.filter((g) => g.met);
-  const ahead = points.filter((g) => !g.met);
+  // What comes next is in the region the student walks; what they skipped by starting there comes after it.
+  const walking = await walkedRank(s, points);
+  const ahead = points.filter((g) => !g.met).sort((a, b) => Number(b.rank === walking) - Number(a.rank === walking));
   return (
     <div className="space-y-4">
       <p className="font-bold text-stone-500">

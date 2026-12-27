@@ -79,23 +79,23 @@ export function firstSquares(places: readonly { number: number; practice?: numbe
   );
 }
 
-/** The squares a place takes, in words: マス 4, or マス 4〜6. */
+/** The squares a place takes, in words: Square 4, or Square 4〜6. */
 export const squaresLabel = (first: number, practice = 0) => {
   const n = squaresOf(practice).length;
-  return n > 1 ? `マス ${first}〜${first + n - 1}` : `マス ${first}`;
+  return n > 1 ? `Square ${first}〜${first + n - 1}` : `Square ${first}`;
 };
 
 /** A place's lessons in the order they are played, on their squares: `n` is the lesson's place in that order (from 1; its
  * number is another thing: lib/lesson/order.ts), `name` what the map calls a lesson of practice. */
 export type SquareLessons = { square: number; lessons: { lesson: number; n: number; name: string | null }[] };
-export function lessonSquares(first: number, practice = 0): SquareLessons[] {
+export function lessonSquares(first: number, practice = 0, fresh?: readonly number[]): SquareLessons[] {
   let n = 0;
-  return squaresOf(practice).map((lessons, i) => ({ square: first + i, lessons: lessons.map((lesson) => ({ lesson, n: ++n, name: lessonName(lesson, practice) })) }));
+  return squaresOf(practice).map((lessons, i) => ({ square: first + i, lessons: lessons.map((lesson) => ({ lesson, n: ++n, name: lessonName(lesson, practice, fresh) })) }));
 }
 
 /** The parts a place's steps fall into, in order: its lessons (each with its square), the phone call after them (places
  * 3, 6, 9), the yokai met on the road on the next walk, Kappa's notebook in reviews. */
-const lessonPart = (square: number, l: { n: number; name: string | null }) => `マス${square}・レッスン${l.n}${l.name ? `「${l.name}」` : ""}`;
+const lessonPart = (square: number, l: { n: number; name: string | null }) => `Square ${square}・Lesson ${l.n}${l.name ? `「${l.name}」` : ""}`;
 const AFTER = { call: "電話", meet: "出会い（道で）", notebook: "河童のノート（復習）" };
 
 /** Whether every student gets this screen, so that checking it once is enough: all but what a lesson makes for each. */

@@ -1,7 +1,7 @@
 import { ArrowLeft, Check, Lock, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
-import { aboutLine, listCalls, type CallEntry } from "@/lib/server/calls";
+import { aboutLine, listCalls, nextCall, type CallEntry } from "@/lib/server/calls";
 import { CHARACTERS } from "@/lib/mascot";
 
 function Face({ who, dim = false }: { who: CallEntry["from"]; dim?: boolean }) {
@@ -20,7 +20,7 @@ export default async function CallsPage() {
   const [calls, meets] = await Promise.all([listCalls(s), listCalls(s, "meet")]);
   const met = meets.filter((m) => m.done).reverse();
   const open = calls.filter((c) => c.open).reverse();
-  const next = calls.find((c) => !c.open);
+  const next = await nextCall(s, calls);
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center gap-3">

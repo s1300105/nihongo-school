@@ -3,22 +3,24 @@
 import { Check, Languages, Lightbulb, MessageCircle, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { btn } from "@/components/game/ui";
+import { Introduction } from "@/components/journey/introduction";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider, Glossed } from "@/components/word-card";
 import { CALLER_LOOK } from "@/lib/caller-look";
+import { whoIs } from "@/lib/friends";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import { saidStart } from "@/lib/lesson/aloud";
 import { saidLine } from "@/lib/lesson/kana";
 import { playKey } from "@/lib/lesson/saving";
-import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
+import { CHARACTERS, KAPPA_LOOP_MS, TALK, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
-import { RewardScreens } from "./reward";
+import { RewardScreens, useEnding } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
-import { isSpeaking, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
+import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
 import { CUT_SHORT, recognizerClass, type Recognizer } from "./views";
 
 /**
@@ -43,6 +45,8 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 export function CallScreen(props: {
   call: BuiltCall;
+  /** The first talk with this yokai: a line says who it is. */
+  first?: boolean;
   incoming: boolean;
   exitHref: string;
   mode?: "call" | "meet";
@@ -50,6 +54,8 @@ export function CallScreen(props: {
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
 }) {
+  const ending = useEnding();
+  if (ending) return <RewardScreens {...ending} keep />;
   return (
     <ScriptProvider gate={props.gate}>
       <GlossaryProvider entries={props.glossary}>
@@ -58,6 +64,9 @@ export function CallScreen(props: {
     </ScriptProvider>
   );
 }
+
+/** What the caller's own voice is marked with while it plays (./sound heardNow). */
+const CALLER = "caller";
 
 /** A talk's course, shared by the call screen and a meeting on the map: the other side's lines, your turns, the end. */
 function useTalk(call: BuiltCall, finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>, opts: { meet: boolean; start: "meeting" | "ringing" | "dialing" }) {
@@ -71,22 +80,67 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
   const [said, setSaid] = useState<Said[]>([]);
   const [talking, setTalking] = useState(false);
-  const [action, setAction] = useState<YokaiAction>("idle");
+  const [mood, setMood] = useState<YokaiAction>("idle");
+  // A greeting or a reaction to your answer plays to its end (`held`): the caller's mouth waits for it, and standing
+  // idle again (your turn) comes after it, while your answer can be given at once.
+  const [held, setHeld] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const holding = useRef(false);
+  const afterHold = useRef<YokaiAction | null>(null);
+  const setAction = useCallback((a: YokaiAction) => {
+    if (a === "idle" && holding.current) {
+      afterHold.current = a;
+      return;
+    }
+    afterHold.current = null;
+    setMood(a);
+    clearTimeout(holdTimer.current);
+    const ms = a === "idle" ? 0 : (KAPPA_LOOP_MS[a] ?? 0);
+    holding.current = ms > 0;
+    setHeld(ms > 0);
+    if (ms > 0)
+      holdTimer.current = setTimeout(() => {
+        holding.current = false;
+        setHeld(false);
+        // (played once: it stands idle after, so that the caller's mouth is all that moves between its lines)
+        setMood(afterHold.current ?? "idle");
+        afterHold.current = null;
+      }, ms);
+  }, []);
+  // The caller talks only while its own voice really plays (its lines, or one heard again): not while a recording is
+  // fetched, in the pause between lines, after a stop or a failure, nor while your own answer is read to you.
+  const voicing = useSyncExternalStore(onHeardChange, heardNow, () => null) === CALLER;
+  const action: YokaiAction = voicing && !held ? TALK : mood;
   const [seconds, setSeconds] = useState(0);
   const [english, setEnglish] = useState(true);
   const [reward, setReward] = useState<Reward | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
+  // What waits to happen (the first lines after the line opens, the next after your answer, the end): all let go
+  // when you hang up or leave, so that no voice starts after.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const later = useCallback((f: () => void, ms: number) => {
+    const t = setTimeout(() => {
+      timers.current.delete(t);
+      if (alive.current) f();
+    }, ms);
+    timers.current.add(t);
+  }, []);
+  /** Hang up or leave: nothing more is said or played. */
+  const stop = useCallback(() => {
+    alive.current = false;
+    for (const t of timers.current) clearTimeout(t);
+    timers.current.clear();
+    clearTimeout(holdTimer.current);
+    void speakAll([]); // (stops the caller)
+  }, []);
 
   useEffect(() => {
     alive.current = true;
     preloadSounds(meet ? SOUNDS.meet : SOUNDS.call);
     setEnglish(localStorage.getItem(EN_KEY) !== "0");
-    return () => {
-      alive.current = false;
-      void speakAll([]); // (stops the caller)
-    };
+    return stop;
   }, []);
 
   useEffect(() => {
@@ -109,6 +163,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   /** The caller says its lines from `from` on, up to your next turn (or the end of the call). */
   const run = useCallback(
     async (from: number) => {
+      if (!alive.current) return;
       setAt(-1);
       let end = from;
       while (end < call.lines.length && !isTurn(call.lines[end])) end++;
@@ -118,8 +173,9 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
         await speakAll(
           mine.map((l) => ({ text: l.ja, voice })),
           (i) => {
-            if (i >= 0) setBubbles((b) => [...b, { who: "them", ja: mine[i].ja, en: mine[i].en }]);
+            if (i >= 0 && alive.current) setBubbles((b) => [...b, { who: "them", ja: mine[i].ja, en: mine[i].en }]);
           },
+          CALLER,
         );
         if (!alive.current) return;
         setTalking(false);
@@ -128,22 +184,21 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
         setAction("idle");
         setAt(end);
       } else {
-        setTimeout(() => {
-          if (!alive.current) return;
+        later(() => {
           if (!meet) play("hangup");
           setPhase("ended");
         }, 700);
       }
     },
-    [call.lines, voice, meet],
+    [call.lines, voice, meet, later, setAction],
   );
 
   const connect = useCallback(() => {
     if (!meet) play("connect");
     setPhase("talking");
     setAction("wave");
-    setTimeout(() => void run(0), 700);
-  }, [run, meet]);
+    later(() => void run(0), 700);
+  }, [run, meet, later, setAction]);
 
   const answered = (ok: boolean) => {
     const line = call.lines[at] as Turn;
@@ -152,7 +207,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
     setAction(ok ? "nod" : "think");
     const next = at + 1;
     setAt(-1);
-    setTimeout(() => void run(next), ok ? 600 : 300);
+    later(() => void run(next), ok ? 600 : 300);
   };
 
   const save = async () => {
@@ -171,10 +226,10 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   };
 
   const turn = at >= 0 ? (call.lines[at] as Turn) : null;
-  return { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
+  return { stop, voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
 }
 
-function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
+function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
   const meet = mode === "meet";
   const router = useRouter();
   const who = CHARACTERS[call.from];
@@ -199,14 +254,14 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
   }, [phase]);
 
   const hangUp = () => {
-    void speakAll([]);
+    t.stop();
     if (!meet) play("hangup");
     router.push(exitHref);
   };
 
   if (reward) {
     const right = said.filter((s) => s.ok).length;
-    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
+    return <RewardScreens keep reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
   }
 
   if (phase === "meeting") {
@@ -218,6 +273,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
           <h1 className="text-4xl font-black">{who.name}!</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
+          {first ? <WhoItIs id={call.from} /> : null}
         </div>
         <div className="relative animate-meet-pop">
           <span className="absolute -top-2 right-2 flex size-12 items-center justify-center rounded-full bg-white text-3xl font-black text-rose-500 shadow-lg" aria-hidden>
@@ -245,6 +301,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
           <h1 className="text-4xl font-black">{who.name}</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
+          {first ? <WhoItIs id={call.from} /> : null}
         </div>
         <div className="relative flex size-56 items-center justify-center">
           <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s]" />
@@ -336,10 +393,11 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
  * A meeting on the town's map (docs/ゲームと学び方.md): the talk plays over the scene, where the camera has come in close
  * behind the kappa. What the yokai says shows in a bubble over its head and what you say over the kappa's: the map
  * moves `anchors.them` and `anchors.you` to the two of them every frame. `start` begins the talk (once the camera is
- * there); `onLeave` walks on without it; `onDone` walks on after the reward.
+ * there); `first`, that a card says who the yokai is before it (never talked with yet); `onLeave` walks on without it; `onDone` walks on after the reward.
  */
 export function RoadTalk(props: {
   call: BuiltCall;
+  first?: boolean;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
@@ -358,14 +416,16 @@ export function RoadTalk(props: {
   );
 }
 
-function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
+function Road({ call, first, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
   const t = useTalk(call, finish, { meet: true, start: "meeting" });
   const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
   const ruby = useRuby();
 
+  // Never talked with yet: who it is, in a line, until you say you are ready.
+  const [introducing, setIntroducing] = useState(!!first);
   useEffect(() => {
-    if (start && phase === "meeting") connect();
-  }, [start, phase, connect]);
+    if (start && !introducing && phase === "meeting") connect();
+  }, [start, introducing, phase, connect]);
   useEffect(() => onAction(action, talking), [action, talking, onAction]);
   // While talking on the road, the development switch rests (it would sit on the answers; components/dev-switch.tsx).
   useEffect(() => {
@@ -403,7 +463,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
                   <Glossed text={them.ja} className="jp text-lg leading-snug" />
                   {english ? <p className="text-[15px] font-semibold text-stone-700">{them.en}</p> : null}
                 </div>
-                <button type="button" onClick={() => speak(them.ja, false, voice)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
+                <button type="button" onClick={() => speak(them.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                   <Volume2 className="size-4" aria-hidden />
                 </button>
               </div>
@@ -422,6 +482,8 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
         ) : null}
       </div>
 
+      {introducing ? <Introduction id={call.from} onTalk={() => setIntroducing(false)} onLeave={onLeave} /> : null}
+
       {phase === "talking" ? (
         <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flat:top-3 flex items-center gap-2">
           <button
@@ -436,7 +498,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
           <button
             type="button"
             onClick={() => {
-              void speakAll([]);
+              t.stop();
               onLeave();
             }}
             aria-label="Leave"
@@ -471,6 +533,11 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
       ) : null}
     </>
   );
+}
+
+/** Who is calling, or on the road, the first time: one line (the rest is in the friends' book). */
+function WhoItIs({ id }: { id: Caller }) {
+  return <p className="relative z-10 mt-1 max-w-xs rounded-2xl bg-white/70 px-4 py-2 text-[15px] leading-snug font-bold text-stone-700">{whoIs(id).short}</p>;
 }
 
 /** One line of a talk, for a screen reader. */
@@ -572,7 +639,7 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
               <Glossed text={b.ja} className="jp text-lg leading-snug" />
               {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
             </div>
-            <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
+            <button type="button" onClick={() => speak(b.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
               <Volume2 className="size-4" aria-hidden />
             </button>
           </div>
@@ -724,6 +791,10 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             </div>
             <button type="button" onClick={() => onAnswered(false)} className={`${btn.green} w-full`}>
               Go on
+            </button>
+            {/* (only a line spoken comes here: the browser may have misheard it) */}
+            <button type="button" onClick={() => onAnswered(true)} className="mx-auto block text-sm font-extrabold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+              I said it right
             </button>
           </div>
         ) : mode === "talk" ? (

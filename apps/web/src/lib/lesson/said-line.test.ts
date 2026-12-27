@@ -265,6 +265,57 @@ describe("the opposite meaning, or a part left out (docs/依頼/app/2026-12-26_r
     ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
   });
 
+  // docs/依頼/app/2026-12-27_reviewからapp_会話で指定と違う答えが通る8件.md
+  it("does not pass another day, color, person or place than the one asked for", () => {
+    for (const [where, has, heard] of [
+      ["n5 5-9", "明日も晴れ", "今日も晴れですよ"],
+      ["n5 5-8", "白を一つ", "黄色を一つと黒を一つください"],
+      ["n4 2-6", "丸い鏡", "小さい鏡を見つけました"],
+      ["n4 5-9", "島を出よう", "よかったです。昨日、島を出ようと思っています"],
+      ["n4 1-8", "おじいさんの家", "おばあさんの家へ行きます"],
+      ["n4 3-7", "寂しい", "今は楽しいですね"],
+      ["n4 4-7", "村の安全", "町の安全を祈りました"],
+      ["n4 7-8", "川の村", "山の村から来ました"],
+      // docs/依頼/app/2026-12-27_contentからapp_別解を足した会話で意味の違う答えが通る6件.md
+      ["n5 3-9", "交番の前", "今、駅の前です"],
+      ["n5 4-6", "海の写真", "はい、海を見たいです"],
+      ["n5 8-6", "はい、元気に", "はい、悪くなりました"],
+      ["n4 1-9", "最初に、店に", "最後に糸を店に届けました"],
+      ["n4 5-9", "島を出よう", "よかったです。明日、島に来る予定です"],
+      ["n4 6-8", "会場で会い", "それでは、駅で"],
+      // the same in kana, and what the answers of #1160 let through (#1166)
+      ["n5 5-8", "白を一つ", "黄色を一つとくろを一つください"],
+      ["n5 5-8", "白を一つ", "きいろをひとつとくろをひとつください"],
+      ["n4 7-8", "川の村", "やまの村から来ました"],
+      ["n4 7-8", "川の村", "やまのむらからきました"],
+      ["n5 2-6", "甘いお菓子", "はい、辛いものが大好きです"],
+      ["n5 2-6", "甘いお菓子", "はいからいものがだいすきです"],
+      ["n5 5-3", "晴れですよ", "いいえ、雨は降りません。曇りです"],
+      ["n5 5-3", "晴れですよ", "いいえあめはふりませんくもりです"],
+      ["n4 4-6", "かっぱさんから電話", "はい。たぬきさんが電話をくれました。もう着きましたよ"],
+    ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
+  });
+
+  it("passes the same word in kana, one left out that the question gives, and another one beside it", () => {
+    for (const [where, has, heard] of [
+      ["n5 5-9", "明日も晴れ", "あしたもはれですよ"],
+      ["n5 5-9", "明日も晴れ", "はい、晴れです"],
+      ["n5 5-8", "白を一つ", "白を一つと黄色を一つお願いします"],
+      ["n4 1-8", "おじいさんの家", "おじいさんの家に行きます"],
+      ["n4 3-7", "寂しい", "今はさびしいですね"],
+      ["n4 7-8", "川の村", "川の村からきました"],
+      ["n4 7-8", "川の村", "かわのむらからきました"],
+      ["n5 5-8", "白を一つ", "きいろをひとつとしろをひとつください"],
+      ["n5 2-6", "甘いお菓子", "はい、大好きです"],
+      ["n5 2-6", "甘いお菓子", "はいあまいおかしがだいすきです"],
+      ["n5 5-3", "晴れですよ", "いいえはれです"],
+      ["n4 4-6", "かっぱさんから電話", "はい、着きました。河童さんが電話をくれました"],
+      ["n5 4-6", "海の写真", "はい、海のしゃしんをとりたいです"],
+      ["n4 1-9", "最初に、店に", "さいしょに店に糸を届けました"],
+      ["n4 5-9", "島を出よう", "よかったです。明日、島をでようと思っています"],
+    ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(true);
+  });
+
   it("still passes the answers in their own words", () => {
     expect(said("n5 5-6", "下手", "いいえ、上手じゃないです")).toBe(true);
     expect(said("n5 5-6", "下手", "いいえへたです")).toBe(true);
@@ -301,4 +352,55 @@ describe("words heard in kanji that the lessons write in kana (docs/依頼/app/2
     expect(saidLine(["それを下さい"], ["それをください。"], [])).toBe(true);
     expect(saidLine(["有難うございます"], ["ありがとうございます。"], [])).toBe(true);
   });
+});
+
+describe("one word in kanji taken for another (計画 app-155)", () => {
+  const passes = (heard: string, ...answers: string[]) => saidLine([heard], answers, []);
+  it("fails another word where the rest is the same", () => {
+    expect(passes("薬を洗いました。", "薬を飲みました。")).toBe(false);
+    expect(passes("交番の神社です。", "交番の前です。")).toBe(false);
+    expect(passes("夜の写真が見たいです。", "夜の町が見たいです。")).toBe(false);
+  });
+  it("passes a word whose reading is not known for certain", () => {
+    expect(passes("夜の街が見たいです。", "夜の町が見たいです。")).toBe(true);
+  });
+  it("passes the right word written with another kanji", () => {
+    expect(passes("今夜は熱いです。", "今夜は暑いです。")).toBe(true);
+    expect(passes("海の写真を取りたいです。", "海の写真を撮りたいです。")).toBe(true);
+  });
+  it("passes a word that means the same, and another form of the word, whatever the other answers have there", () => {
+    expect(passes("もしもし。僕は今、灯台にいます。", "もしもし。今、灯台にいます。", "もしもし。私は今、灯台にいます。")).toBe(true);
+    expect(passes("小さなみかんを二つください。", "その小さいみかんを二つください。", "小さいみかんを二つください。")).toBe(true);
+  });
+  it("passes a word that means the same inside another, or right after one", () => {
+    expect(passes("今晩は外で寝ます。", "今夜は外で寝ます。")).toBe(true);
+    expect(passes("明日、僕たちは島を出ます。", "明日、私たちは島を出ます。")).toBe(true);
+  });
+  it("fails the same words in kana in a lower candidate, but not the right ones", () => {
+    const answers = ["はい、かっぱさんも行きます。", "はいかっぱさんもいきます"];
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもきます"], answers, [])).toBe(false);
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもいきます"], answers, [])).toBe(true);
+  });
+  it("judges by the nearest answer, not by a shorter or longer one", () => {
+    expect(passes("いいえ、降りません。晴れです。", "いいえ、晴れです。", "いいえ、雨はふりません。晴れです。", "いいえ、ふりません。晴れです。")).toBe(true);
+    expect(passes("おじいさんのうちへ行きます。", "おじいさんの家へ行きます。", "おじいさんの家です。")).toBe(true);
+  });
+  it("fails words that are only near in meaning", () => {
+    expect(passes("はい。あかちゃんの絵を見ました。", "はい。あかちゃんの写真を見ました。")).toBe(false);
+    expect(passes("夕方の町が見たいです。", "夜の町が見たいです。")).toBe(false);
+  });
+});
+
+describe("when, and whose, leaving the hospital (docs/依頼/app/2026-12-27_reviewからapp_退院の時期と相手を区別する採点.md)", () => {
+  const answers = ["御主人はいつ退院しますか。", "御主人はいつ退院しますか？", "御主人の退院はいつですか。", "いつ退院しますか。", "ごしゅじんはいつたいいんしますか", "ごしゅじんのたいいんはいつですか", "いつたいいんしますか"];
+  const wrong = ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。", "ごしゅじんはいつにゅういんしますか", "ごしゅじんはどこにたいいんしますか"];
+  // (with the answer that leaves out who, and as the lesson has it before that)
+  for (const has of [answers, answers.filter((a) => !/^いつ/.test(a))]) {
+    it(`tells them apart with ${has.length} answers`, () => {
+      for (const heard of ["御主人はいつ退院しますか", "ご主人はいつ退院しますか", "ごしゅじんはいつたいいんしますか", "御主人の退院はいつですか", "ごしゅじんのたいいんはいつですか", "いつ退院しますか", "いつたいいんしますか"].filter((h) => has === answers || !/^いつ/.test(h)))
+        expect(saidLine([heard], has, wrong), heard).toBe(true);
+      for (const heard of ["はなちゃんはいつ退院しますか", "はなちゃんはいつたいいんしますか", "退院しますか", "たいいんしますか", "誰が退院しますか", "だれがたいいんしますか", "いつ退院しましたか", "いつたいいんしましたか", "私はいつ退院しますか", "わたしはいつたいいんしますか", "せんせいはいつたいいんしますか", "御主人はいつ退院しましたか", "いつ入院しますか", "いつにゅういんしますか", "御主人はどこに退院しますか"])
+        expect(saidLine([heard], has, wrong), heard).toBe(false);
+    });
+  }
 });

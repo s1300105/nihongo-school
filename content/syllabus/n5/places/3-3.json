@@ -182,7 +182,7 @@
       ["tanuki", "電車は十一時ですよ。町まで三十分かかります。", "The train is at 11:00. It takes 30 minutes to get to town."],
       ["you", "三十分ですね。", "Check: 30 minutes?", ["三十分ですか。"], ["三時ですね。", "十三分ですね。"]],
       ["tanuki", "はい。かっぱさんも来ますか。", "Yes. Is Kappa coming too?"],
-      ["you", "はい、かっぱさんも行きます。", "Say yes, Kappa is coming too.", ["はい、行きます。"], ["いいえ、かっぱさんは行きません。", "はい、かっぱさんも帰ります。"]],
+      ["you", "はい、かっぱさんも行きます。", "Say yes, Kappa is going too.", ["はい、行きます。"], ["はい、かっぱさんも来ます。", "いいえ、かっぱさんは行きません。"]],
       ["tanuki", "はい、しつれいします。", "OK, goodbye."]
     ]
   }

@@ -2,13 +2,47 @@
 
 import { Flame, Target, Timer } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { btn, Cucumber } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
-import type { Reward } from "@/lib/game";
+import { ENDED_KEY, type Ending, endingOf, keepEnding } from "@/lib/lesson/ended";
 import type { KappaAction } from "@/lib/mascot";
 import { CHEERS } from "@/lib/speech";
-import { play, prepareSpeech, speak } from "./sound";
+import { play, prepareSpeech, speak, stopSpeaking } from "./sound";
+
+/** The result kept in this tab (nothing where storage is off). */
+const ended = {
+  read: () => {
+    try {
+      return window.sessionStorage.getItem(ENDED_KEY);
+    } catch {
+      return null;
+    }
+  },
+  write: (kept: string) => {
+    try {
+      window.sessionStorage.setItem(ENDED_KEY, kept);
+    } catch {}
+  },
+  clear: () => {
+    try {
+      window.sessionStorage.removeItem(ENDED_KEY);
+    } catch {}
+  },
+};
+const thisPage = () => window.location.pathname + window.location.search;
+
+/** The result this page was showing when it was loaded anew (lib/lesson/ended.ts): shown again, not the lesson. */
+export function useEnding(): Ending | null {
+  const [ending, setEnding] = useState<Ending | null>(null);
+  useLayoutEffect(() => {
+    const kept = endingOf(ended.read(), thisPage(), Date.now());
+    if (!kept) return;
+    stopSpeaking(); // (the first question may have begun to speak)
+    setEnding(kept);
+  }, []);
+  return ending;
+}
 
 function Count({ to, ms = 700 }: { to: number; ms?: number }) {
   const [n, setN] = useState(0);
@@ -64,16 +98,13 @@ export function RewardScreens({
   exitHref,
   onContinue,
   more,
-}: {
-  reward: Reward;
-  accuracy: number | null;
-  seconds: number | null;
-  title: string;
-  exitHref: string;
+  keep = false,
+}: Ending & {
   /** Instead of going to `exitHref`: stay on this page (a talk on the town's map walks on). */
   onContinue?: () => void;
-  /** Another round of the same, offered on the last screen beside going on (a review, while much is still due). */
-  more?: { href: string; label: string };
+  // `more`: another round of the same, offered on the last screen beside going on (a review, while much is still due).
+  /** Show this again if the page is loaded anew before the student goes on, for a page that would start over (useEnding). */
+  keep?: boolean;
 }) {
   const grew = reward.streak > reward.streak_before;
   const screens: Screen[] = grew ? ["summary", "streak"] : ["summary"];
@@ -102,6 +133,12 @@ export function RewardScreens({
     const t = setTimeout(() => speak(cheer[0], false, "aoi"), 900);
     return () => clearTimeout(t);
   }, [i, cheer]);
+  const kept = useRef({ reward, accuracy, seconds, title, exitHref, more });
+  useEffect(() => {
+    if (!keep) return;
+    ended.write(keepEnding(thisPage(), kept.current, Date.now()));
+    return ended.clear; // (gone on; a page loaded anew does not come here)
+  }, [keep]);
   // The development switch would sit on Continue: it rests, as in a talk (components/dev-switch.tsx).
   useEffect(() => {
     document.body.dataset.talk = "1";
@@ -121,7 +158,7 @@ export function RewardScreens({
         Continue
       </button>
     ) : (
-      <Link ref={go} href={exitHref} aria-describedby="reward-gist" className={`${btn.cover} w-full sm:w-72`}>
+      <Link ref={go} href={exitHref} onClick={ended.clear} aria-describedby="reward-gist" className={`${btn.cover} w-full sm:w-72`}>
         Continue
       </Link>
     )
@@ -165,13 +202,13 @@ export function RewardScreens({
           </>
         )}
       </div>
-      {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] flex-col items-center gap-3 bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      {/* Always in view, however long the list above is (on a phone held sideways it would cover the result). */}
+      <div className="sticky bottom-0 -mx-4 flex w-[calc(100%+2rem)] flex-col items-center gap-3 flat:static flat:flex-row flat:justify-center bg-linear-to-t from-[#f4ecdb] from-80% to-transparent px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <span id="reward-gist" hidden>{gist}</span>
         {next}
         {/* (a full load: the page it leads to is this one, which keeps what it started with) */}
         {last && more ? (
-          <a href={more.href} className={`${btn.white} w-full sm:w-72`}>
+          <a href={more.href} onClick={ended.clear} className={`${btn.white} w-full sm:w-72`}>
             {more.label}
           </a>
         ) : null}

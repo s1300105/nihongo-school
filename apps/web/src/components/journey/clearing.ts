@@ -62,7 +62,28 @@ export function openOver<M extends THREE.Material>(m: M, front = 0): M {
  * Mist drifts in big flat puffs, and one that cuts through the kappa hides its face but for the beak. These thin out
  * softly over the kappa, and only in front of it, so that its face is always plain to see and the town keeps its air.
  */
-export function keepClear(m: THREE.SpriteMaterial) {
+/**
+ * Clouds drifting through a town are drawn after the rest, over the depth the contact shadows have drawn (look.ts
+ * SoftAir), and fade where they meet the ground or a mountain instead of being cut along it in a straight line, and as
+ * the camera comes up close to them. `on` is 1 only while they are drawn so; elsewhere (low quality, a reflection)
+ * they are drawn as before.
+ */
+export const softAir = {
+  on: { value: 0 },
+  depth: { value: null as THREE.Texture | null },
+  res: { value: new THREE.Vector2(1, 1) },
+  near: { value: 0.3 },
+  far: { value: 1400 },
+};
+/** How deep (metres) a cloud fades out where it reaches into what stands behind it, and how near the camera it thins. */
+const SOFT_DEPTH = 6;
+const SOFT_NEAR: [number, number] = [2, 9];
+/** How much of a cloud is left right in front of the camera: a veil passed through, not a wall. */
+const SOFT_CLOSE = 0.4;
+/** …and how it goes before the camera passes through it (metres): to nothing, not all at once. */
+const SOFT_GONE: [number, number] = [0.4, 4];
+
+export function keepClear(m: THREE.SpriteMaterial, soft = false) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uClearAt = clearing.at;
     shader.uniforms.uClearOn = clearing.on;
@@ -79,9 +100,27 @@ export function keepClear(m: THREE.SpriteMaterial) {
           float d = distance(vPuff.xy * (vClear.z / vPuff.z), vClear.xy);
           float front = smoothstep(-2.5, -0.5, vPuff.z - vClear.z);
           diffuseColor.a *= 1.0 - 0.85 * uClearOn * front * (1.0 - smoothstep(1.1, 3.2, d));
+        }${
+          soft
+            ? `
+        if (uSoftOn > 0.5) {
+          float sceneD = texture2D(uSoftDepth, gl_FragCoord.xy * uSoftRes).x;
+          // (the view's distance to what is drawn there: the depth is the camera's own, not linear)
+          float sceneZ = (uSoftNear * uSoftFar) / ((uSoftFar - uSoftNear) * sceneD - uSoftFar);
+          diffuseColor.a *= smoothstep(0.0, ${SOFT_DEPTH.toFixed(1)}, vPuff.z - sceneZ) * mix(${SOFT_CLOSE.toFixed(2)}, 1.0, smoothstep(${SOFT_NEAR[0].toFixed(1)}, ${SOFT_NEAR[1].toFixed(1)}, -vPuff.z))
+            * smoothstep(${SOFT_GONE[0].toFixed(1)}, ${SOFT_GONE[1].toFixed(1)}, -vPuff.z);
+        }`
+            : ""
         }`,
       );
+    if (soft) {
+      Object.assign(shader.uniforms, { uSoftOn: softAir.on, uSoftDepth: softAir.depth, uSoftRes: softAir.res, uSoftNear: softAir.near, uSoftFar: softAir.far });
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "uniform float uClearOn;",
+        "uniform float uClearOn; uniform float uSoftOn; uniform sampler2D uSoftDepth; uniform vec2 uSoftRes; uniform float uSoftNear; uniform float uSoftFar;",
+      );
+    }
   };
-  m.customProgramCacheKey = () => "keep-clear";
+  m.customProgramCacheKey = () => (soft ? "keep-clear-soft" : "keep-clear");
   return m;
 }

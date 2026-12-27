@@ -8,7 +8,7 @@ import { rubySlice, wordAt } from "@/lib/furigana";
 import { wordForms } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
-import { bareOf, contrasts, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
+import { bareOf, contrasts, once, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
 import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
@@ -88,6 +88,8 @@ const sameSense = (right: string, x: string, before: string, after: string) => {
     (are("に", "と") && /こと$/.test(before) && /^な[らりるれろっ]/.test(after)) ||
     (topic && are("は", "の")) ||
     (topic && are("は", "に", "で") && /が[^、。]*(?:あ[りるっ]|い(?:ま|る|た|て|な)|多|少な)/.test(after)) ||
+    // 切ったあとで・あとに・あとは・あとも
+    (are("で", "に", "は", "も") && /(?:あと|後)$/.test(before)) ||
     // 友達が・友達の作った料理, 背が・背の高い人: before a noun
     (are("が", "の") && /^[^、。はがをに]*[いたるうくすつむぶぬぐ][一-鿿]/.test(after)) ||
     BY_VERB.some(([verb, ps]) => are(...ps) && verb.test(after)) ||
@@ -103,7 +105,7 @@ export const bothFit = (right: string, x: string, before: string, after: string)
 export const bothRight = (right: string, x: string, before: string, after: string) =>
   (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right) || sameSense(right, x, before, after);
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
-const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
+const meaningWords = once((m) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3)));
 export const overlaps = (a: string, b: string) => {
   const A = meaningWords(a);
   return [...meaningWords(b)].some((w) => A.has(w));
@@ -117,8 +119,14 @@ const SYNONYMS = ["ありがとう ありがとうございます ありがと�
 );
 const synonyms = (a: string, b: string) => SYNONYMS.some((g) => g.has(a) && g.has(b));
 /** Two pieces that are the same but for words that say the same: 準備しておきましょう, 用意しておきましょう. */
-const synonymPieces = (a: string, b: string) =>
-  SYNONYMS.some((g) => [...g].some((x) => a.startsWith(x) && [...g].some((y) => y !== x && b.startsWith(y) && a.slice(x.length) === b.slice(y.length))));
+const synonymPieces = (a: string, b: string) => {
+  const mine = synonymStarts(a);
+  return mine.length > 0 && synonymStarts(b).some((y) => mine.some((x) => x.group === y.group && x.word !== y.word && x.rest === y.rest));
+};
+/** The words with synonyms that a piece starts with, and what comes after each. */
+const synonymStarts = once((piece) =>
+  SYNONYMS.flatMap((g, group) => [...g].flatMap((word) => (piece.startsWith(word) ? [{ group, word, rest: piece.slice(word.length) }] : []))),
+);
 /** Two words that could both be right where one is asked: never offered one against the other. */
 export const sameMeaning = (a: Pick<BuiltWord, "label" | "meaning">, b: Pick<BuiltWord, "label" | "meaning">) =>
   overlaps(a.meaning, b.meaning) || synonyms(a.label, b.label);
@@ -641,13 +649,14 @@ export function makeKit(ctx: KitContext) {
     return { kind: "choice", label: "How do you say this?", prompt: c.s.en, promptJa: false, options: all, optionsJa: true, answer: all.indexOf(c.s.ja), sayAfter: c.s.ja };
   };
 
-  /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). */
-  const fillOf = (s: BuiltSentence, want: "particle" | "word"): Exercise | null => {
+  /** The sentence with one tile missing: a particle, or one of its words (then the English tells which). `these`: only
+   * at one of these particles. */
+  const fillOf = (s: BuiltSentence, want: "particle" | "word", these: ReadonlySet<string> = PARTICLES): Exercise | null => {
     if (gated) return null;
     const spots = tileSpots(s);
     if (!spots) return null;
     const labels = new Map(s.words.map((c) => [ctx.wordByCode.get(c)?.label, c] as const));
-    const fits = spots.filter((sp, i) => (want === "particle" ? i > 0 && PARTICLES.has(sp.tile) : labels.has(sp.tile) && !sp.tile.includes("〜")));
+    const fits = spots.filter((sp, i) => (want === "particle" ? i > 0 && these.has(sp.tile) : labels.has(sp.tile) && !sp.tile.includes("〜")));
     if (!fits.length) return null;
     const spot = fits[Math.floor(rand() * fits.length)];
     const before = s.ja.slice(0, spot.at);

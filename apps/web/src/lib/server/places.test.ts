@@ -21,7 +21,7 @@ function session(tables: Record<string, Row[]>): Session {
     range: async (from: number, to: number) => ({ data: rows.slice(from, Math.min(to + 1, from + MAX_ROWS)) }),
     then: (done: (x: { data: Row[] }) => unknown) => done({ data: rows.slice(0, MAX_ROWS) }),
   });
-  return { userId: "u", supabase: { from: (t: string) => query(tables[t] ?? []) } } as unknown as Session;
+  return { userId: "u", supabase: { from: (t: string) => query(tables[t] ?? []), rpc: async () => ({ data: { "語10です。": 2 } }) } } as unknown as Session;
 }
 
 const call = { from: "kappa", about: "tea" };
@@ -81,6 +81,9 @@ describe("the admins' check of a place", () => {
       const played = (await loadPlaceLesson(s, "p2", n))!;
       expect(shown.exercises.length).toBeGreaterThan(0);
       expect(shown.exercises).toEqual(played.exercises);
+      // (what is counted when it ends: the course's own sentences)
+      expect(played.sentences.length).toBeGreaterThan(0);
+      for (const ja of played.sentences) expect(ja).toMatch(/^語\d\dです。$/);
     }
     expect(review.lessons.get(1)!.plays).toBe(1);
     // The first time and played again can both be seen and tried whatever this account has finished.

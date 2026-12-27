@@ -6,10 +6,11 @@ import { loadPlaceLessons, loadPlaceProgress, type Viewer } from "@/lib/server/p
 import { allRows, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
 import { placeEntries, searchEntries, type SearchEntry } from "@/lib/admin-search";
+import { DRAFT } from "@/lib/sentence-check";
 import { ARRIVALS } from "@/lib/speech";
 import { firstSquares, lessonOfItem, lessonSquares, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
-import { type Code, lessonCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
+import { type Code, lessonCode, playedCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
 import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
 import { lessonOrder, practiceOf } from "@/lib/lesson/order";
@@ -94,7 +95,7 @@ export async function loadStudent(s: Session, id: string) {
     },
     runs: (runs ?? []).map((r) => ({
       ...r,
-      code: placeName.has(r.place_id as string) ? lessonCode(placeName.get(r.place_id as string)!, r.lesson as number, practiceAt.get(r.place_id as string)) : "—",
+      code: placeName.has(r.place_id as string) ? playedCode(placeName.get(r.place_id as string)!, r.lesson as number, practiceAt.get(r.place_id as string)) : "—",
     })),
     reviews: reviews ?? [],
     speeds: speeds ?? [],
@@ -110,7 +111,7 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
     must(s.supabase.from("syllabus_places").select("id, seq, number, can_do_en, rank, syllabus_towns!inner(rank, number, name_en, name_ja, map)").eq("rank", rank).order("seq")),
     must(s.supabase.from("syllabus_content").select("place_id, updated_at")),
     rankContent(s, rank), // (the copy the server keeps: the places' whole content is some megabytes)
-    allRows((from, to) => s.supabase.from("content_reviews").select("place_id, verdict, resolved").order("place_id").order("item").range(from, to)),
+    allRows((from, to) => s.supabase.from("content_reviews").select("place_id, verdict, resolved").not("item", "like", `${DRAFT}%`).order("place_id").order("item").range(from, to)),
   ]);
   const review = new Map<string, { ok: number; open: number; fixed: number }>();
   for (const r of reviews) {
@@ -221,7 +222,7 @@ export async function loadPlaceReview(s: Session, placeId: string, viewer: Viewe
     shown: (r.shown ?? {}) as Shown,
   }));
   const town = all.filter((p) => p.rank === at.rank && p.town.number === at.town.number);
-  const squares = lessonSquares(firstSquares(town).get(at.number) ?? 1, at.practice);
+  const squares = lessonSquares(firstSquares(town).get(at.number) ?? 1, at.practice, at.fresh);
   // Kappa's pages, each with every mistake in (a steady "random" keeps them all and orders the choices).
   const steady = () => 0.5;
   const notebook = [
@@ -241,6 +242,7 @@ export async function loadContentIssues(s: Session) {
       .from("content_reviews")
       .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, syllabus_towns!inner(number, name_ja))")
       .eq("verdict", "problem")
+      .not("item", "like", `${DRAFT}%`) // (sentences not in the lessons yet: /admin/sentences)
       .order("updated_at", { ascending: false })
       .order("place_id")
       .order("item")

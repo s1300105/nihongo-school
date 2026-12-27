@@ -7,7 +7,7 @@ import { Pass } from "three/addons/postprocessing/Pass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { openOver } from "./clearing";
+import { openOver, softAir } from "./clearing";
 
 /**
  * How the journey map is finished: soft contact shadows where things meet (ambient occlusion), a glow on
@@ -100,25 +100,111 @@ class Hide extends Pass {
 }
 
 /**
+ * The depth of field, taking the depth the contact shadows have just drawn when they are on, instead of drawing the
+ * whole scene once more for it (docs/依頼/app/2026-12-27_assetsからapp_一人称の旅の描画負荷.md: a third of the
+ * journey's drawing). That depth leaves out what is in the air (`airy`), which is not where anything is in focus.
+ */
+class SharedDepthBokeh extends BokehPass {
+  private readonly plain: THREE.ShaderMaterial;
+  private readonly packed: THREE.ShaderMaterial;
+  constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera, params: ConstructorParameters<typeof BokehPass>[2], private readonly depth: () => THREE.Texture | null) {
+    super(scene, camera, params);
+    this.packed = this.materialBokeh;
+    // the same uniforms, reading a depth texture as it is
+    this.plain = this.packed.clone();
+    this.plain.uniforms = this.packed.uniforms;
+    this.plain.defines = { ...this.packed.defines, DEPTH_PACKING: 0 };
+  }
+  render(renderer: THREE.WebGLRenderer, writeBuffer: THREE.WebGLRenderTarget, readBuffer: THREE.WebGLRenderTarget, deltaTime: number, maskActive: boolean) {
+    const depth = this.depth();
+    const uniforms = this.uniforms as Record<string, THREE.IUniform>;
+    const quad = (this as unknown as { _fsQuad: { material: THREE.Material; render(r: THREE.WebGLRenderer): void } })._fsQuad;
+    const own = (this as unknown as { _renderTargetDepth: THREE.WebGLRenderTarget })._renderTargetDepth;
+    if (!depth) {
+      quad.material = this.packed;
+      uniforms.tDepth.value = own.texture;
+      return super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+    }
+    quad.material = this.plain;
+    uniforms.tDepth.value = depth;
+    uniforms.tColor.value = readBuffer.texture;
+    uniforms.nearClip.value = (this.camera as THREE.PerspectiveCamera).near;
+    uniforms.farClip.value = (this.camera as THREE.PerspectiveCamera).far;
+    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
+    if (!this.renderToScreen) renderer.clear();
+    quad.render(renderer);
+  }
+}
+
+/**
+ * Clouds that drift through a town (`soft`), drawn after the rest of the picture over the depth the contact shadows
+ * have drawn, so that they fade where they meet the ground or a mountain instead of being cut along it in a straight
+ * line (docs/依頼/app/2026-12-27_assetsからapp_N5の峠で雲の下端が横線になる.md). Without that depth (contact shadows
+ * off), they are drawn with the rest, as before.
+ */
+class SoftAir extends Pass {
+  private readonly materials: THREE.Material[] = [];
+  constructor(
+    private readonly soft: THREE.Object3D[],
+    private readonly camera: THREE.PerspectiveCamera,
+    private readonly ao: GTAOPass,
+    private readonly hide: boolean,
+  ) {
+    super();
+    this.needsSwap = false;
+  }
+  render(renderer: THREE.WebGLRenderer, _write: THREE.WebGLRenderTarget, readBuffer: THREE.WebGLRenderTarget) {
+    const depth = this.ao.enabled ? this.ao.depthTexture : null;
+    if (this.hide) {
+      // (before the picture: out of it when they are drawn after it)
+      for (const o of this.soft) o.visible = !depth;
+      return;
+    }
+    if (!depth) return;
+    softAir.depth.value = depth;
+    softAir.res.value.set(1 / readBuffer.width, 1 / readBuffer.height);
+    softAir.near.value = this.camera.near;
+    softAir.far.value = this.camera.far;
+    softAir.on.value = 1;
+    const auto = renderer.autoClear;
+    renderer.autoClear = false;
+    renderer.setRenderTarget(this.renderToScreen ? null : readBuffer);
+    for (const o of this.soft) {
+      o.visible = true;
+      this.materials.length = 0;
+      // (what lies behind is in the depth: nothing to test against here)
+      o.traverse((c) => (c as THREE.Sprite).isSprite && this.materials.push((c as THREE.Sprite).material));
+      for (const m of this.materials) m.depthTest = false;
+      if (o.parent?.visible !== false) renderer.render(o, this.camera);
+      for (const m of this.materials) m.depthTest = true;
+    }
+    renderer.autoClear = auto;
+    softAir.on.value = 0;
+  }
+}
+
+/**
  * `airy` are things drawn in the air (mist, petals, fireworks): they are in the picture, but left out of the
  * ambient occlusion, which would read them as solid and shade dark squares round them.
  */
-export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, airy: THREE.Object3D[] = []) {
+export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, airy: THREE.Object3D[] = [], soft: THREE.Object3D[] = []) {
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, target);
+  const ao = new GTAOPass(scene, camera, 1, 1);
+  composer.addPass(new SoftAir(soft, camera, ao, true));
   composer.addPass(new RenderPass(scene, camera));
 
   const saved = new Map<THREE.Object3D, boolean>();
   composer.addPass(new Hide(airy, saved, true));
-  const ao = new GTAOPass(scene, camera, 1, 1);
   ao.blendIntensity = AO;
   ao.updateGtaoMaterial({ radius: 0.7, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 });
   openOver(ao.normalMaterial, 1.4); // (no shade of a roof that is opened; the kappa itself reaches 1.2 m to the front)
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   composer.addPass(ao);
   composer.addPass(new Hide(airy, saved, false));
+  composer.addPass(new SoftAir(soft, camera, ao, false));
 
-  const dof = new BokehPass(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 });
+  const dof = new SharedDepthBokeh(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 }, () => (ao.enabled ? ao.depthTexture : null));
   dof.enabled = false;
   composer.addPass(dof);
 
@@ -198,7 +284,10 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       return Promise.race([made, new Promise((done) => setTimeout(done, WARM_FOR))]);
     },
     render() {
-      if (quality === "low") renderer.render(scene, camera);
+      if (quality === "low") {
+        for (const o of soft) o.visible = true;
+        renderer.render(scene, camera);
+      }
       else composer.render();
     },
     get quality() {
@@ -213,6 +302,19 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
       target.dispose();
     },
   };
+}
+
+/** The most points the map is drawn with (the picture's own pixels). A wide map on a fine screen would otherwise cost
+ * several times what it did in its small frame; docs/軽さと品質.md, 地図の描画. */
+const MOST_POINTS = 2_000_000;
+
+/**
+ * How many points are drawn to one pixel of the page: the screen's own, up to 2, and on the map fewer when it is large
+ * (never under one to a pixel, unless the screen itself has fewer). The journey, full screen for a few seconds, keeps its own.
+ */
+export function pixelRatio(screen: number, w: number, h: number, journey: boolean) {
+  const own = Math.min(screen, 2);
+  return journey ? own : Math.min(own, Math.max(1, Math.sqrt(MOST_POINTS / Math.max(1, w * h))));
 }
 
 const QUALITIES: Quality[] = ["high", "medium", "low"];

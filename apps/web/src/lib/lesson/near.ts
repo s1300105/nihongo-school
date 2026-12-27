@@ -243,7 +243,7 @@ export const particleNear = (right: string, x: string) => {
 };
 
 /** The same pieces and words are compared over and over while a lesson is made: what each is, is worked out once. */
-function once<T>(work: (s: string) => T): (s: string) => T {
+export function once<T>(work: (s: string) => T): (s: string) => T {
   const known = new Map<string, T>();
   return (s) => {
     if (known.has(s)) return known.get(s)!;

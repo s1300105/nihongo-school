@@ -4,6 +4,7 @@ import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Furigana } from "@/components/furigana";
+import { btn } from "@/components/game/ui";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
 import type { Exercise } from "@/lib/lesson/build";
@@ -1109,8 +1110,8 @@ export const recognizerClass = () =>
 /** What a student is told when only the start of the answer was heard. The first time costs no try. */
 export const CUT_SHORT = "I only heard the start. Say it all in one go.";
 
-/** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
- * without speech recognition skip the whole run. */
+/** Say a run of words or sentences aloud, one after another. Two tries each; a miss waits, and the student may say the
+ * browser misheard. Browsers without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
   const ruby = useRuby();
   const [at, setAt] = useState(0);
@@ -1119,6 +1120,8 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [listening, setListening] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
+  const [missed, setMissed] = useState(false); // (heard twice and not right: waiting for the student)
+  const goOn = useRef<HTMLButtonElement>(null);
   const rec = useRef<Recognizer | null>(null);
   const cutOnce = useRef(false);
   const can = typeof window !== "undefined" && !!recognizerClass();
@@ -1144,25 +1147,37 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     return () => clearTimeout(t);
   }, [item.text, finished]);
 
+  const marked = (ok: boolean) => marks.map((m, i) => (i === at ? ok : m));
   const mark = (ok: boolean) => {
     hush();
-    const next = marks.map((m, i) => (i === at ? ok : m));
+    const next = marked(ok);
     setMarks(next);
     play(ok ? "right" : "wrong");
-    setTimeout(
-      () => {
-        setTries(0);
-        setProblem(null);
-        cutOnce.current = false;
-        if (at + 1 < x.items.length) setAt(at + 1);
-        else {
-          setFinished(true);
-          const good = next.filter(Boolean).length;
-          onDone(good >= Math.ceil(x.items.length / 2));
-        }
-      },
-      ok ? 650 : 1000,
-    );
+    setTimeout(() => go(next), ok ? 650 : 1000);
+  };
+  const miss = () => {
+    hush();
+    setMarks(marked(false));
+    setProblem(null);
+    setMissed(true);
+    play("wrong");
+  };
+  useEffect(() => {
+    if (missed) goOn.current?.focus({ preventScroll: true });
+  }, [missed]);
+  /** On to the next one, with these marks so far. */
+  const go = (next: (boolean | null)[]) => {
+    setMarks(next);
+    setMissed(false);
+    setTries(0);
+    setProblem(null);
+    cutOnce.current = false;
+    if (at + 1 < x.items.length) setAt(at + 1);
+    else {
+      setFinished(true);
+      const good = next.filter(Boolean).length;
+      onDone(good >= Math.ceil(x.items.length / 2));
+    }
   };
 
   const listen = () => {
@@ -1182,7 +1197,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
       else if (x.unit === "sentence" && !cutOnce.current && saidStart(alts, item.answers)) {
         cutOnce.current = true;
         setProblem(CUT_SHORT);
-      } else if (tries + 1 >= 2) mark(false);
+      } else if (tries + 1 >= 2) miss();
       else setTries(tries + 1);
     };
     r.onerror = (e) => {
@@ -1241,9 +1256,19 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
             <Mic className="size-10" aria-hidden />
           </button>
           <p className="text-sm font-bold text-stone-500">
-            {state === true ? "Nice!" : state === false ? "Let's go on" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
+            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+          {missed ? (
+            <>
+              <button ref={goOn} type="button" onClick={() => go(marks)} className={`${btn.cover} w-full max-w-xs`}>
+                {at + 1 < x.items.length ? "Next" : "Done"}
+              </button>
+              <button type="button" onClick={() => go(marked(true))} className="text-sm font-extrabold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+                I said it right
+              </button>
+            </>
+          ) : null}
           {!finished && state === null ? (
             <button type="button" onClick={() => mark(false)} className="text-xs font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
               Skip this one

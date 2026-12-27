@@ -17,10 +17,10 @@ describe("admin review", () => {
       ]),
       true, [{ key: "homework:私はかっぱです。", x: choice("a", "b") }], true);
     expect(steps.map((s) => `${s.part}・${s.n}`)).toEqual([
-      "マス4・レッスン1・1",
-      "マス4・レッスン1・2",
-      "マス5・レッスン4「Listen」・1",
-      "マス6・レッスン10・1",
+      "Square 4・Lesson 1・1",
+      "Square 4・Lesson 1・2",
+      "Square 5・Lesson 4「Listen」・1",
+      "Square 6・Lesson 10・1",
       "電話・1",
       "出会い（道で）・1",
       "河童のノート（復習）・1",
@@ -43,7 +43,7 @@ describe("admin review", () => {
   it("counts the squares of places through the town as the map does", () => {
     const first = firstSquares([{ number: 2, practice: 7 }, { number: 1, practice: 0 }, { number: 3 }]);
     expect([...first]).toEqual([[1, 1], [2, 2], [3, 5]]);
-    expect([squaresLabel(1), squaresLabel(2, 7)]).toEqual(["マス 1", "マス 2〜4"]);
+    expect([squaresLabel(1), squaresLabel(2, 7)]).toEqual(["Square 1", "Square 2〜4"]);
     expect(lessonSquares(2, 7).map((x) => x.lessons.length)).toEqual([3, 3, 4]);
   });
 
@@ -59,7 +59,7 @@ describe("admin review", () => {
   it("keeps what the screen showed, and writes problems out as text", () => {
     const [step] = stepsOf(lessonSquares(1), new Map([[1, made([choice("店", "shop")])]]), false, []);
     const shown = shownOf(step);
-    expect(shown.where).toBe("マス1・レッスン1・1");
+    expect(shown.where).toBe("Square 1・Lesson 1・1");
     expect(shown.answer).toBe("shop");
     const text = issuesText([{ place: "n5-2-1-1 狸の市場町", review: { item: step.key, verdict: "problem", issues: ["en", "choices"], comment: "訳が変", resolved: false, updatedAt: "", shown } }]);
     expect(text).toContain("英語・訳がおかしい、選択肢がおかしい");

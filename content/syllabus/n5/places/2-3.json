@@ -17,7 +17,7 @@
       "examples": [["水をください。", "Water, please."], ["りんごをおねがいします。", "Apples, please."]]
     },
     "G13": {
-      "explain": "Count things with 一つ, 二つ, 三つ, 四つ, 五つ. The number goes after を, just before ください: りんごを三つください. Next lesson: for small objects (apples, eggs) you can also say a number and 個, with any number: 六個 (ろっこ), 十個 (じゅっこ).",
+      "explain": "Count things with 一つ, 二つ, 三つ. Four things are 四つ. Five things are 五つ. The number goes after を, just before ください: りんごを三つください. For small objects like apples you can also say a number and 個, with any number: 六個 (ろっこ), 十個 (じゅっこ).",
       "examples": [["りんごを三つください。", "Three apples, please."], ["みかんを二つください。", "Two mandarin oranges, please."]]
     }
   },

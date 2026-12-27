@@ -15,6 +15,9 @@ const inText = (w: Pick<Word, "label" | "pos">) => {
   return w.pos?.startsWith("verb") && label.length > 1 ? label.slice(0, -1) : label;
 };
 
+/** The same word in kana, where that is long enough not to be found inside others by chance (きらい, not ほん). */
+const inKana = (w: Pick<Word, "label" | "reading">) => (w.reading && w.reading !== w.label && w.reading.length > 2 ? [w.reading.replace(/[〜～]/g, "")] : []);
+
 /** Whether a text names one of the words `later`. Words known already are read first, the longest before the others:
  * the 本 of 日本語 is not 〜本. */
 export function names(text: string, later: readonly string[], known: readonly string[]): boolean {
@@ -41,15 +44,36 @@ const sentencesOf = (text: string) =>
 const unlisted = (text: string, later: readonly string[]) =>
   later.length ? text.replace(new RegExp(`(?:, |／)(?:${[...later].sort((a, b) => b.length - a.length).join("|")})(?:です)?(?: [ぁ-ん]+)?(?: \\([^()]*\\))?(?=[,.／ ]|$)`, "g"), "") : text;
 
+/** A point's name without the words not taught yet in what it lists: 数え方（〜つ・〜枚・〜本） is 数え方（〜つ） until they
+ * come. `later`: those words, of the point's place or any after it. One written like a word known already is among them
+ * (〜人 is じん before it is にん). */
+export function headed(label: string, later: readonly Pick<Word, "label" | "reading">[]): string {
+  const late = new Set(later.flatMap((w) => [w.label.replace(/[〜～]/g, ""), ...inKana(w)]));
+  const open = (x: string) => !late.has(x.trim().replace(/[〜～]/g, "").replace(/です$/, ""));
+  const inside = label.replace(/（([^（）]*)）/g, (whole, list: string) => {
+    const kept = list.split("・").filter(open);
+    return kept.length ? `（${kept.join("・")}）` : whole;
+  });
+  const [first, ...rest] = inside.split("／");
+  return [first, ...rest.filter(open)].join("／");
+}
+
+/** What is left of a list as the subject of a verb for many: “一つ ひとつ count most things.” */
+const alone = (s: string) => /^[^\x00-\x7f]+(?: [ぁ-ん]+)? (?:count|are|mean|come|go)\b/.test(s);
+
 /** A place's content with its explanations as they can be read in a lesson. `known`: words taught at places before it. */
 export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, known: readonly string[]): T {
   const words = content.words.map((w) => ({ w, text: inText(w) }));
   const now = [...known, ...words.filter(({ w }) => taughtBy(w.lesson, lesson)).map((x) => x.text)];
-  const later = words.filter(({ w }) => !taughtBy(w.lesson, lesson)).map((x) => x.text);
+  const later = words.filter(({ w }) => !taughtBy(w.lesson, lesson)).flatMap(({ w, text }) => [text, ...inKana(w)]);
   const can = (text: string, more: readonly string[] = []) => !names(text, [...later, ...more], now);
   const cut = (text: string, more: readonly string[] = []) => sentencesOf(unlisted(text, [...later, ...more])).filter((s) => can(s, more)).join(" ");
   // (one of a point's remarks goes on from its first sentence: without that, the rest says nothing)
-  const remark = (text: string) => (can(sentencesOf(unlisted(text, later))[0] ?? "") ? cut(text) : "");
+  const remark = (text: string) => {
+    const short = unlisted(text, later);
+    const first = sentencesOf(short)[0] ?? "";
+    return can(first) && (short === text || !alone(first)) ? cut(text) : "";
+  };
 
   const word = (w: Word, i: number): Word => {
     if (!w.note) return w;

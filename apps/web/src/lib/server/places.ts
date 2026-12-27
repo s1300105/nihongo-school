@@ -134,7 +134,8 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const talks = { call: hereContent.call, meet: hereContent.meet };
   // The grammar of each question's sentence, for those who want to read it; elsewhere a tip in the lesson explains it.
   const fresh = new Set(hereContent.grammar.filter((g) => (firstTime || set) && g.lesson === lesson).map((g) => g.code));
-  const points = set ? grammarOf(built.exercises, [...content.filter((p) => p.seq < seq).map((p) => p.content), hereExplained], grammar, fresh) : undefined;
+  const unmet = content.flatMap((p) => (p.content.words ?? []).filter((w) => p.seq > seq || (p.seq === seq && !taughtBy(w.lesson, lesson))));
+  const points = set ? grammarOf(built.exercises, [...content.filter((p) => p.seq < seq).map((p) => p.content), hereExplained], grammar, fresh, unmet) : undefined;
   return { plays, points, glossary: entriesIn([built.exercises, talks, points?.notes], glossary), words: glossary, gate, ...talks, ...built };
 }
 

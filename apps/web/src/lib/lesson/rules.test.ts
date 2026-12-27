@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { type Exercise, isGraded } from "./build";
-import { explainedAt, names } from "./explain";
+import { explainedAt, headed, names } from "./explain";
 import { lessonName, lessonOrder, practiceOf, squaresOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, shareOut } from "./rules";
@@ -81,13 +81,14 @@ describe("the rules of a place's lessons", () => {
         const now = ORDER.slice(0, i + 1);
         const e = explainedAt(p.content, lesson, known);
         const bare = (w: { label: string }) => w.label.replace("〜", "");
-        const later = e.words.filter((w) => !now.includes(w.lesson)).map(bare);
+        // (in kana too: きらい)
+        const later = e.words.filter((w) => !now.includes(w.lesson)).flatMap((w) => [bare(w), ...(w.reading.length > 2 ? [w.reading.replace("〜", "")] : [])]);
         const read = [...known, ...e.words.filter((w) => now.includes(w.lesson)).map(bare)];
         const texts = [
           ...e.words.filter((w) => now.includes(w.lesson)).map((w) => w.note ?? ""),
           ...e.grammar
             .filter((g) => now.includes(g.lesson))
-            .flatMap((g) => [g.explain, ...g.examples.map((x) => x.ja), ...(g.detail ? [...g.detail.form, ...g.detail.points, ...g.detail.examples.map((x) => x.ja), ...g.detail.mistakes.flatMap((m) => [m.right, m.wrong, m.why])] : [])]),
+            .flatMap((g) => [headed(g.label, e.words.filter((w) => !now.includes(w.lesson))), g.explain, ...g.examples.map((x) => x.ja), ...(g.detail ? [...g.detail.form, ...g.detail.points, ...g.detail.examples.map((x) => x.ja), ...g.detail.mistakes.flatMap((m) => [m.right, m.wrong, m.why])] : [])]),
         ];
         for (const t of texts) {
           expect(names(t, later, read), `2-${p.number}-${i + 1}: ${t}`).toBe(false);
@@ -110,6 +111,17 @@ describe("the rules of a place's lessons", () => {
     expect(price(5)).toContain("You answer with a number and 円 (yen): 百円です.");
     expect(names("日本語です。", ["本"], ["日本語"])).toBe(false);
     expect(names("六本です。", ["本"], ["日本語"])).toBe(true);
+  });
+
+  it("names a point by what is taught, and leaves no list of one with a verb for many", () => {
+    const later = (...labels: string[]) => labels.map((l) => ({ label: l, reading: l === "嫌い" ? "きらい" : l }));
+    expect(headed("N が 好きです／きらいです", later("嫌い"))).toBe("N が 好きです");
+    expect(headed("N が 好きです／きらいです", later())).toBe("N が 好きです／きらいです");
+    expect(headed("数え方（〜つ・〜人・〜枚・〜本）", later("〜人", "〜枚", "〜本"))).toBe("数え方（〜つ）");
+    expect(headed("数え方（〜つ・〜人・〜枚・〜本）", later("〜人", "〜本"))).toBe("数え方（〜つ・〜枚）");
+    const count = (lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === 3)!.content, lesson, []).grammar.find((g) => g.code === "G13")!.detail!.points;
+    expect(count(1).join(" ")).not.toContain("一つ ひとつ count");
+    expect(count(2)[0]).toBe("一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things.");
   });
 
   it("asks other words in each run said from English of the last lesson", () => {

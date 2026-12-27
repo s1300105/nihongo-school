@@ -139,7 +139,7 @@ def check():
 
 
 def write_doc(towns, gmap, kmap):
-    lines = ["# N5 のシラバス（町とマス）", "",
+    lines = ["# N5 のシラバス（Town と Chapter）", "",
              "状態：**案**。`content/syllabus/n5/places.txt` から `python3 -I tools/syllabus/check_n5.py --write` で作る。この文書は直接書き換えない。",
              "方針は [教材の構成.md](教材の構成.md)、語彙と文法の一覧は [N5_語彙と文法.md](N5_語彙と文法.md)。", ""]
     places = sum(len(t["places"]) for t in towns)
@@ -147,7 +147,7 @@ def write_doc(towns, gmap, kmap):
     know = sum(1 for t in towns for p in t["places"] for w in p["words"] if w[0] == "know")
     talks = sum((len(t["places"]) + 2) // 3 for t in towns)
     lines += ["## 全体", "",
-              "| 町 | マス | 使う語 | わかる語 | 文法 | かな | 電話 |", "|---|---|---|---|---|---|---|"]
+              "| Town | Chapter | 使う語 | わかる語 | 文法 | かな | 電話 |", "|---|---|---|---|---|---|---|"]
     for t in towns:
         ps = t["places"]
         lines.append(f"| {t['number']}. {t['ja']}（{t['en']}） | {len(ps)} | "
@@ -155,11 +155,11 @@ def write_doc(towns, gmap, kmap):
                      f"{sum(1 for p in ps for w in p['words'] if w[0] == 'know')} | "
                      f"{sum(len(p['grammar']) for p in ps)} | {sum(len(p['kana_ids']) for p in ps)} | {(len(ps) + 2) // 3} |")
     lines += [f"| **合計** | **{places}** | **{use}** | **{know}** | **{len(gmap)}** | **{len(kmap)}** | **{talks}** |", "",
-              f"レッスンは1マス3つで **{places * 3}**、1レッスン4分で約 **{places * 3 * 4 / 60:.0f}時間**。",
-              "電話（人が書いた台本。AI の会話ではない）は、町の3マスごと（区域の終わり）に置く。", ""]
+              f"Lesson は 1 Chapter に 3 つで **{places * 3}**、1 Lesson 4 分で約 **{places * 3 * 4 / 60:.0f}時間**。",
+              "電話（人が書いた台本。AI の会話ではない）は、Town の 3 Chapter ごと（区域の終わり）に置く。", ""]
     for t in towns:
         lines += [f"## {t['number']}. {t['ja']}（{t['en']}）", "", f"テーマ：{t['theme']}", "",
-                  "| マス | 場面 | できること | 使う語 | わかる語 | 文法 |", "|---|---|---|---|---|---|"]
+                  "| Chapter | 場面 | できること | 使う語 | わかる語 | 文法 |", "|---|---|---|---|---|---|"]
         for i, p in enumerate(t["places"], 1):
             use_w = "、".join(r["written"] for tier, r in p["words"] if tier == "use")
             know_w = "、".join(r["written"] for tier, r in p["words"] if tier == "know")
@@ -170,8 +170,8 @@ def write_doc(towns, gmap, kmap):
             lines.append(f"| {p['number']} | {p['ja']} | {p['can']} | {use_w} | {know_w} | {gram} |")
             if i % 3 == 0 or i == len(t["places"]):
                 last = i == len(t["places"])
-                note = ("。町のまとめも兼ねる" + ("。N5 の旅全体も振り返る" if t is towns[-1] else "")) if last else ""
-                lines.append(f"| 📞 | 電話 | マス{max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す{note} | | | |")
+                note = ("。Town のまとめも兼ねる" + ("。N5 の旅全体も振り返る" if t is towns[-1] else "")) if last else ""
+                lines.append(f"| 📞 | 電話 | Chapter {max(1, i - 2) if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す{note} | | | |")
         lines.append("")
     open(os.path.join(ROOT, "docs", "N5_シラバス.md"), "w", encoding="utf-8").write("\n".join(lines))
 

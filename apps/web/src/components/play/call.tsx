@@ -96,7 +96,8 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
       holdTimer.current = setTimeout(() => {
         holding.current = false;
         setHeld(false);
-        if (afterHold.current) setMood(afterHold.current);
+        // (played once: it stands idle after, so that the caller's mouth is all that moves between its lines)
+        setMood(afterHold.current ?? "idle");
         afterHold.current = null;
       }, ms);
   }, []);

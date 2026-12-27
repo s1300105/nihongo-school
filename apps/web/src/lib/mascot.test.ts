@@ -125,6 +125,8 @@ describe("the clips", () => {
 
   it("varies the kappa's reactions in a lesson, never shaking his head at a wrong answer", () => {
     expect([0, 1, 2].map((t) => lessonMove({ right: true }, 1, t, false))).toEqual(["clap", "fistpump", "joy"]);
+    // all right from the start: each of the three still comes round between the splashes
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 8].map((t) => lessonMove({ right: true }, t + 1, t, false))).toEqual(["clap", "fistpump", "splash", "fistpump", "joy", "splash", "joy", "clap", "splash"]);
     expect([0, 1].map((t) => lessonMove({ right: false }, 0, t, false))).toEqual(["almost", "cheerup"]);
     expect(lessonMove({ right: true }, 3, 1, false)).toBe("splash");
     expect(lessonMove({ right: true }, 6, 2, false)).toBe("splash");

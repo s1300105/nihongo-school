@@ -18,7 +18,7 @@ import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
-import { isSpeaking, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
+import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
 import { CUT_SHORT, recognizerClass, type Recognizer } from "./views";
 
 /**
@@ -59,6 +59,9 @@ export function CallScreen(props: {
   );
 }
 
+/** What the caller's own voice is marked with while it plays (./sound heardNow). */
+const CALLER = "caller";
+
 /** A talk's course, shared by the call screen and a meeting on the map: the other side's lines, your turns, the end. */
 function useTalk(call: BuiltCall, finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>, opts: { meet: boolean; start: "meeting" | "ringing" | "dialing" }) {
   const { meet } = opts;
@@ -72,35 +75,65 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   const [said, setSaid] = useState<Said[]>([]);
   const [talking, setTalking] = useState(false);
   const [mood, setMood] = useState<YokaiAction>("idle");
-  // A greeting or a reaction to your answer plays to its end before the caller's mouth moves (`held`).
+  // A greeting or a reaction to your answer plays to its end (`held`): the caller's mouth waits for it, and standing
+  // idle again (your turn) comes after it, while your answer can be given at once.
   const [held, setHeld] = useState(false);
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const holding = useRef(false);
+  const afterHold = useRef<YokaiAction | null>(null);
   const setAction = useCallback((a: YokaiAction) => {
+    if (a === "idle" && holding.current) {
+      afterHold.current = a;
+      return;
+    }
+    afterHold.current = null;
     setMood(a);
     clearTimeout(holdTimer.current);
     const ms = a === "idle" ? 0 : (KAPPA_LOOP_MS[a] ?? 0);
+    holding.current = ms > 0;
     setHeld(ms > 0);
-    if (ms > 0) holdTimer.current = setTimeout(() => setHeld(false), ms);
+    if (ms > 0)
+      holdTimer.current = setTimeout(() => {
+        holding.current = false;
+        setHeld(false);
+        if (afterHold.current) setMood(afterHold.current);
+        afterHold.current = null;
+      }, ms);
   }, []);
-  useEffect(() => () => clearTimeout(holdTimer.current), []);
-  // The caller talks only while its voice really plays: not in the pauses after a stop, a failed recording or the end.
-  const voicing = useSyncExternalStore(onSpeakingChange, isSpeaking, () => false);
-  const action: YokaiAction = talking && voicing && !held ? TALK : mood;
+  // The caller talks only while its own voice really plays (its lines, or one heard again): not while a recording is
+  // fetched, in the pause between lines, after a stop or a failure, nor while your own answer is read to you.
+  const voicing = useSyncExternalStore(onHeardChange, heardNow, () => null) === CALLER;
+  const action: YokaiAction = voicing && !held ? TALK : mood;
   const [seconds, setSeconds] = useState(0);
   const [english, setEnglish] = useState(true);
   const [reward, setReward] = useState<Reward | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
+  // What waits to happen (the first lines after the line opens, the next after your answer, the end): all let go
+  // when you hang up or leave, so that no voice starts after.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const later = useCallback((f: () => void, ms: number) => {
+    const t = setTimeout(() => {
+      timers.current.delete(t);
+      if (alive.current) f();
+    }, ms);
+    timers.current.add(t);
+  }, []);
+  /** Hang up or leave: nothing more is said or played. */
+  const stop = useCallback(() => {
+    alive.current = false;
+    for (const t of timers.current) clearTimeout(t);
+    timers.current.clear();
+    clearTimeout(holdTimer.current);
+    void speakAll([]); // (stops the caller)
+  }, []);
 
   useEffect(() => {
     alive.current = true;
     preloadSounds(meet ? SOUNDS.meet : SOUNDS.call);
     setEnglish(localStorage.getItem(EN_KEY) !== "0");
-    return () => {
-      alive.current = false;
-      void speakAll([]); // (stops the caller)
-    };
+    return stop;
   }, []);
 
   useEffect(() => {
@@ -123,6 +156,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   /** The caller says its lines from `from` on, up to your next turn (or the end of the call). */
   const run = useCallback(
     async (from: number) => {
+      if (!alive.current) return;
       setAt(-1);
       let end = from;
       while (end < call.lines.length && !isTurn(call.lines[end])) end++;
@@ -132,8 +166,9 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
         await speakAll(
           mine.map((l) => ({ text: l.ja, voice })),
           (i) => {
-            if (i >= 0) setBubbles((b) => [...b, { who: "them", ja: mine[i].ja, en: mine[i].en }]);
+            if (i >= 0 && alive.current) setBubbles((b) => [...b, { who: "them", ja: mine[i].ja, en: mine[i].en }]);
           },
+          CALLER,
         );
         if (!alive.current) return;
         setTalking(false);
@@ -142,22 +177,21 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
         setAction("idle");
         setAt(end);
       } else {
-        setTimeout(() => {
-          if (!alive.current) return;
+        later(() => {
           if (!meet) play("hangup");
           setPhase("ended");
         }, 700);
       }
     },
-    [call.lines, voice, meet],
+    [call.lines, voice, meet, later, setAction],
   );
 
   const connect = useCallback(() => {
     if (!meet) play("connect");
     setPhase("talking");
     setAction("wave");
-    setTimeout(() => void run(0), 700);
-  }, [run, meet]);
+    later(() => void run(0), 700);
+  }, [run, meet, later, setAction]);
 
   const answered = (ok: boolean) => {
     const line = call.lines[at] as Turn;
@@ -166,7 +200,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
     setAction(ok ? "nod" : "think");
     const next = at + 1;
     setAt(-1);
-    setTimeout(() => void run(next), ok ? 600 : 300);
+    later(() => void run(next), ok ? 600 : 300);
   };
 
   const save = async () => {
@@ -185,7 +219,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   };
 
   const turn = at >= 0 ? (call.lines[at] as Turn) : null;
-  return { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
+  return { stop, voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
 }
 
 function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
@@ -213,7 +247,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
   }, [phase]);
 
   const hangUp = () => {
-    void speakAll([]);
+    t.stop();
     if (!meet) play("hangup");
     router.push(exitHref);
   };
@@ -417,7 +451,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
                   <Glossed text={them.ja} className="jp text-lg leading-snug" />
                   {english ? <p className="text-[15px] font-semibold text-stone-700">{them.en}</p> : null}
                 </div>
-                <button type="button" onClick={() => speak(them.ja, false, voice)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
+                <button type="button" onClick={() => speak(them.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                   <Volume2 className="size-4" aria-hidden />
                 </button>
               </div>
@@ -450,7 +484,7 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
           <button
             type="button"
             onClick={() => {
-              void speakAll([]);
+              t.stop();
               onLeave();
             }}
             aria-label="Leave"
@@ -586,7 +620,7 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
               <Glossed text={b.ja} className="jp text-lg leading-snug" />
               {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
             </div>
-            <button type="button" onClick={() => speak(b.ja, false, voice)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
+            <button type="button" onClick={() => speak(b.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
               <Volume2 className="size-4" aria-hidden />
             </button>
           </div>

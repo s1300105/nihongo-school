@@ -53,14 +53,15 @@ export type LessonMove = (typeof LESSON_MOVES)[number];
 const isLesson = (a: string): a is LessonMove => (LESSON_MOVES as readonly string[]).includes(a);
 /**
  * The move of the kappa beside the lesson's button (the tengu at his gate keeps joy and shake): on an answer, a reaction
- * that changes from one question to the next (`turn`), the splash on every third right answer in a row (`combo`, this
+ * that changes from one question to the next (`turn`, its place in the lesson), the splash on every third right answer in a row (`combo`, this
  * one counted); while waiting, listening when the question is heard or said (`heard`), else standing.
  */
 export function lessonMove(result: { right: boolean } | null, combo: number, turn: number, heard: boolean): KappaAction {
   if (!result) return heard ? "listen" : "idle";
   if (!result.right) return turn % 2 ? "cheerup" : "almost";
   if (combo >= 3 && combo % 3 === 0) return "splash";
-  return (["clap", "fistpump", "joy"] as const)[turn % 3];
+  // (shifted every three questions, so that the splash on every third takes the place of each in turn)
+  return (["clap", "fistpump", "joy"] as const)[(turn + Math.floor(turn / 3)) % 3];
 }
 /** What the kappa may do after the question at `turn`, fetched ahead while it is asked. */
 export const lessonMovesAhead = (turn: number, combo: number): KappaAction[] => [

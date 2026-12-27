@@ -6,7 +6,8 @@ import { grammarOf } from "./grammar";
 import { typedIsRight } from "./kana";
 import { lessonOrder, practiceOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
-import { buildSetLesson, inSetShape } from "./set";
+import { inSetShape, shareOut, taughtBy } from "./rules";
+import { buildSetLesson } from "./set";
 
 /** The market town in its fixed shape (the user, 2026-12-25). */
 type At = PlaceData & { before: Set<string>; town: number };
@@ -16,7 +17,7 @@ beforeAll(async () => {
   for (const [t, n, f] of placeFiles("n5").filter(([t]) => t <= 2)) {
     const p = all.find((x) => x.town === t && x.number === n)!;
     const content = (await buildPlace(p, f, tag, { pictures: pictureCodes(), categories: wordCategories("n5"), ...notesFor("n5"), kanaBefore: kanaBefore(all, p.seq) })).built;
-    places.push({ seq: p.seq, town: t, content, before: new Set(all.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((i) => i.code))) });
+    places.push({ seq: p.seq, town: t, content: inSetShape("n5", t, practiceOf(content.practice)) ? shareOut(content) : content, before: new Set(all.filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((i) => i.code))) });
   }
 }, 60000);
 
@@ -42,13 +43,16 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
 
   it("asks the same kinds in the same order at every place, whoever the student is", () => {
     const shape = (l: BuiltLesson) => l.exercises.map(nameOf);
-    const [first, ...rest] = market().map((p) => lessonsOf(p).slice(2).map(shape));
-    for (const r of rest) expect(r).toEqual(first);
-    for (const waits of [() => 0, (i: number) => i % 3]) expect(lessonsOf(market()[4], { waits }).slice(2).map(shape)).toEqual(first);
-    // (the two that bring the words: the same four steps for each word)
+    // (those with nothing new; the first place has them all)
+    const plainOnes = (p: At, ls: BuiltLesson[]) => ls.map((l, i) => (p.content.words.some((w) => w.lesson === ORDER[i]) ? null : shape(l)));
+    const [first, ...rest] = market().map((p) => plainOnes(p, lessonsOf(p)));
+    expect(first.filter((x) => !x)).toHaveLength(2);
+    for (const r of rest) r.forEach((x, i) => x && expect(x).toEqual(first[i]));
+    for (const waits of [() => 0, (i: number) => i % 3]) plainOnes(market()[4], lessonsOf(market()[4], { waits })).forEach((x, i) => x && expect(x).toEqual(first[i]));
+    // (those that bring the words: the same four steps for each word)
     for (const p of market())
-      lessonsOf(p).slice(0, 2).forEach((l, i) => {
-        const words = p.content.words.filter((w) => w.lesson === i + 1).length;
+      lessonsOf(p).forEach((l, i) => {
+        const words = p.content.words.filter((w) => w.lesson === ORDER[i]).length;
         const steps = shape(l).slice(0, 4 * words);
         // (これ・それ・あれ: the only sentence they can build is the one just heard, so it is built one word later)
         if (p === market()[0] && !i) expect(steps.join()).toBe("intro,meaning,comprehend,intro,meaning,comprehend,build,intro,meaning,comprehend,build,intro,meaning,comprehend,build,build");
@@ -111,7 +115,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       lessonsOf(p).forEach((l, i) => {
         const lesson = ORDER[i];
         const fresh = new Set(p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
-        const known = new Set([...p.before, ...p.content.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
+        const known = new Set([...p.before, ...p.content.grammar.filter((g) => taughtBy(g.lesson, lesson)).map((g) => g.code)]);
         const g = grammarOf(l.exercises, places.slice(0, at + 1).map((q) => q.content), known, fresh);
         expect(g.of).toHaveLength(l.exercises.length);
         for (const code of fresh) {

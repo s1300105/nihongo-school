@@ -5,9 +5,10 @@
  */
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import type { Exercise, Tip } from "./build";
+import { headed } from "./explain";
 import { plain } from "./tiles";
 
-/** A point as the button opens it. `detail` comes with the lesson's own new points; the others' is asked for when opened. */
+/** A point as the button opens it. `detail` comes with the points of the lesson's own place; the others' is asked for when opened. */
 export type GrammarNote = Tip & { code: string; isNew: boolean };
 /** The points of a lesson, and for each exercise which of them its sentence has (by their place in `notes`). */
 export type LessonGrammar = { notes: GrammarNote[]; of: number[][] };
@@ -39,8 +40,9 @@ function textsOf(x: Exercise): string[] {
 
 type Content = Pick<BuiltPlace, "grammar" | "sentences" | "dialogue" | "words">;
 
-/** `places`: this rank's up to this one, in order. `known`: the points taught by this lesson. `fresh`: those it brings. */
-export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>): LessonGrammar {
+/** `places`: this rank's up to this one, in order. `known`: the points taught by this lesson. `fresh`: those it brings.
+ * `later`: the words not taught yet, which a point's name leaves out. */
+export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>, later: readonly Pick<BuiltPlace["words"][number], "label" | "reading">[] = []): LessonGrammar {
   const points = new Map(places.flatMap((p) => p.grammar).map((g, at) => [g.code, { g, at }] as const));
   const inText = new Map<string, Set<string>>();
   const tag = (ja: string, grammar: readonly (readonly string[])[]) => {
@@ -51,6 +53,8 @@ export function grammarOf(exercises: readonly Exercise[], places: readonly Conte
     for (const s of [...p.sentences, ...p.dialogue]) tag(s.ja, s.grammar);
     for (const w of p.words) if (w.ja && w.uses) tag(w.ja, w.uses.grammar);
   }
+  // (this place's points come with their full explanation as it stands in this lesson: asked for later it would be whole)
+  const own = new Set(places.at(-1)?.grammar.map((g) => g.code));
   const notes: GrammarNote[] = [];
   const at = new Map<string, number>();
   const noteOf = (code: string) => {
@@ -58,7 +62,7 @@ export function grammarOf(exercises: readonly Exercise[], places: readonly Conte
       const { g } = points.get(code)!;
       const isNew = fresh.has(code);
       at.set(code, notes.length);
-      notes.push({ code, isNew, pattern: g.label, explanation: g.explain, examples: g.examples.slice(0, 2), ...(isNew && g.detail ? { detail: g.detail } : {}) });
+      notes.push({ code, isNew, pattern: headed(g.label, later), explanation: g.explain, examples: g.examples.slice(0, 2), ...((isNew || own.has(code)) && g.detail ? { detail: g.detail } : {}) });
     }
     return at.get(code)!;
   };

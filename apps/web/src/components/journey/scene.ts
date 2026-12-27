@@ -250,7 +250,7 @@ export function startScene({
   const townAir = buildAir(atmos, region.size);
   scene.add(townAir.group);
   airy.push(townAir.group);
-  const finish = createLook(renderer, scene, camera, airy);
+  const finish = createLook(renderer, scene, camera, airy, [townAir.soft]);
   finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
   const first = forced ?? (drawsOnProcessor(renderer) ? "low" : savedQuality());
   finish.quality = first;

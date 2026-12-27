@@ -19,7 +19,7 @@ import { enterPresses } from "@/lib/lesson/keys";
 import { savedReward } from "@/app/(play)/actions";
 import { type Halfway, keep, printOf, RESUME_KEY, takeUp } from "@/lib/lesson/resume";
 import { onceSaver, tally } from "@/lib/lesson/saving";
-import { RewardScreens } from "./reward";
+import { RewardScreens, useEnding } from "./reward";
 import { play, prepareSpeech, prepareTaps, preloadSounds, setSound, SOUNDS, soundOn, stopSpeaking } from "./sound";
 import {
   type Answer,
@@ -89,6 +89,13 @@ export function Player(props: PlayerProps) {
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
   const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, moreHref, saved } = frozen;
+  const ending = useEnding();
+  if (ending)
+    return (
+      <div className="notebook min-h-dvh">
+        <RewardScreens {...ending} keep />
+      </div>
+    );
   return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, moreHref, saved }} />;
 }
 
@@ -438,7 +445,7 @@ function Play({
     const right = [...first.values()].filter(Boolean).length;
     return (
       <div className="notebook min-h-dvh">
-        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} more={moreHref && reward.due_left ? { href: moreHref, label: `Review more (${reward.due_left} due)` } : undefined} />
+        <RewardScreens keep={!once} reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} more={moreHref && reward.due_left ? { href: moreHref, label: `Review more (${reward.due_left} due)` } : undefined} />
       </div>
     );
   }

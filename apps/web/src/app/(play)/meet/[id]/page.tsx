@@ -21,6 +21,7 @@ export default async function MeetPage({ params, searchParams }: { params: Promi
       <CallScreen
         mode="meet"
         call={loaded.call}
+        first={loaded.first}
         incoming={false}
         exitHref={exit}
         gate={loaded.gate}

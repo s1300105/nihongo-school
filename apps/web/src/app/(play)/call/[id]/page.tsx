@@ -20,6 +20,7 @@ export default async function CallPage({ params, searchParams }: { params: Promi
       <ScreenCode code={loaded.code} />
       <CallScreen
         call={loaded.call}
+        first={loaded.first}
         incoming={sp.ring === "1"}
         exitHref={exit}
         gate={loaded.gate}

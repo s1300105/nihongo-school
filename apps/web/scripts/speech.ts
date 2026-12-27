@@ -64,6 +64,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const argv = process.argv.slice(2);
+// (a run with no option makes and uploads recordings, so a mistyped option, or --help, must not start one)
+const OPTIONS = ["--dry", "--list", "--missing", "--rank", "--out", "--from", "--lessons-only", "--letters", "--accents", "--kappa", "--remake", "--at-once"];
+const unknown = argv.filter((a) => a.startsWith("-") && !OPTIONS.includes(a));
+if (unknown.length) throw new Error(`no such option: ${unknown.join(" ")} (the options are at the top of this file)`);
 const dry = argv.includes("--dry");
 const missingOnly = argv.includes("--missing");
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);

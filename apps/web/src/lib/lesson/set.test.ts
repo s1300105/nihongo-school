@@ -105,6 +105,23 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     }
   });
 
+  it("has no word of a place skipped whole in a lesson of practice, where there are sentences without", () => {
+    const p = market()[0];
+    const at = places.indexOf(p);
+    const earlier = places.slice(Math.max(0, at - 8), at);
+    const seen = standardSeen(earlier, p.seq);
+    // (the greetings and the numbers of Kappa's Pond: おはよう came in lesson 3 without a card)
+    const skipped = new Set(earlier.filter((q) => [3, 5, 6].includes(places.indexOf(q) + 1)).flatMap((q) => q.content.words.map((w) => w.code)));
+    for (const c of skipped) seen.delete(c);
+    const inScene = new Set(p.content.dialogue.flatMap((l) => l.words));
+    for (const lesson of ORDER.filter((l) => !p.content.words.some((w) => w.lesson === l)))
+      for (const seed of [1, 2]) {
+        const l = buildSetLesson({ place: p, earlier, back: [], before: p.before, seen, waiting: new Map(), lesson, firstTime: seed === 1, seed });
+        expect([...l.items, ...l.tested.flat()].filter((c) => skipped.has(c) && !inScene.has(c))).toEqual([]);
+        expect(l.exercises.length).toBeGreaterThanOrEqual(18);
+      }
+  });
+
   it("has eight kinds of question, and the cards and the scene to read", () => {
     const kinds = new Set(market().flatMap((p) => lessonsOf(p).flatMap((l) => l.exercises.map(nameOf))));
     expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "meaning", "reading", "recall", "say", "story", "type"]);

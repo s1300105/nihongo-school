@@ -78,16 +78,24 @@ export function buildSetLesson(input: SetInput): BuiltLesson {
   };
 }
 
+/** The fewest sentences of the place a lesson of practice is made of, and how many to choose from for each question of
+ * the student's own, for those with a word never met to be left out. */
+const ENOUGH = 40;
+const CHOICE = 3;
+
 /** For a lesson with nothing new: the words of earlier places the student never met, and the place without the sentences
- * that have them (null: there are none). A word the place's scene has is shown first all the same (passedBy). */
+ * that have them (null: there are none). The words of a place skipped whole too, which come without a card
+ * (gonePast), while enough sentences are left without them. A word the place's scene has is shown first all the same (passedBy). */
 function without(base: PracticeInput, n: number): { place: PracticeInput["place"]; words: ReadonlySet<string> } | null {
   const { place } = base;
   const lesson = lessonOrder(SET_PRACTICE)[n - 1];
   if (place.content.words.some((w) => w.lesson === lesson)) return null;
   const own = new Set(place.content.words.map((w) => w.code));
-  const words = new Set(unmetIn(base).map((w) => w.code).filter((c) => !own.has(c)));
-  const sentences = place.content.sentences.filter((s) => !s.words.some((c) => words.has(c)));
-  return words.size ? { place: { ...place, content: { ...place.content, sentences } }, words } : null;
+  const leftBy = (words: ReadonlySet<string>) => place.content.sentences.filter((s) => !s.words.some((c) => words.has(c)));
+  const never = new Set(base.earlier.flatMap((p) => p.content.words).map((w) => w.code).filter((c) => !own.has(c) && !base.seen.get(c)));
+  const some = new Set(unmetIn(base).map((w) => w.code).filter((c) => !own.has(c)));
+  const words = leftBy(never).length >= ENOUGH ? never : some;
+  return words.size ? { place: { ...place, content: { ...place.content, sentences: leftBy(words) } }, words } : null;
 }
 
 /** What the place's lessons before this one asked: each word, each sentence, and each word written. */
@@ -493,8 +501,11 @@ function fillOwn(input: PracticeInput, n: number, slots: readonly Slot[]): Built
   // (no sentence with a word never met, but those the lesson uses anyway, which are shown first)
   const used = usedIn({ items: everyones.flatMap((m) => [...m.items]), tested: [] });
   const unmet = new Set(unmetIn(input).map((w) => w.code).filter((c) => !used.has(c)));
-  const free = old.filter((s) => !s.words.some((c) => unmet.has(c)));
   const need = slots.length - everyones.length;
+  const can = old.filter((s) => !s.words.some((c) => unmet.has(c)));
+  // (nor one of a place skipped whole, while there are others)
+  const read = can.filter((s) => s.words.every((c) => own.has(c) || !!input.seen.get(c)));
+  const free = read.length >= CHOICE * need ? read : can;
   const waiting = [...input.waiting].filter(([c]) => words.has(c));
   const recent = new Set(input.earlier.filter((p) => p.seq < input.place.seq && p.seq >= input.place.seq - RECENT).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code)));
   // (the word that waits chooses; of its sentences, one whose turn it is, so that the same does not come lesson after lesson)

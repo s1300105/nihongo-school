@@ -65,7 +65,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
               <th className="px-4 py-3">名前</th>
               <th className="px-2 py-3">ランク</th>
               <th className="px-2 py-3">レッスン</th>
-              <th className="px-2 py-3">場所</th>
+              <th className="px-2 py-3">章</th>
               <th className="px-2 py-3">連続</th>
               <th className="px-2 py-3">復習待ち</th>
               <th className="px-4 py-3">最後の学習</th>

@@ -710,7 +710,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // later places bring it back, and after the last places there are none)
   const ownGrammar = new Set(here.grammar.map((g) => g.code));
   const newPoint = (c: string) => (ownGrammar.has(c) ? 5 * Math.max(0, POINT_MET - (met.get(c) ?? 0)) : 0);
-  // (the last lesson of a set of squares stands on the one that uses the words: long sentences rather than short)
+  // (the last lesson of a place of several squares stands on the one that uses the words: long sentences rather than short)
   const long = lesson === 3 && aimOfPractice(practiceOf(here.practice), practiceOf(here.practice)) === "use" ? 0.5 : 0;
   const candidates = pool.map(({ s }) => ({ s, codes: [...new Set(codesOf(s))] }));
   for (let k = 0; k < Math.max(2, SENTENCES[lesson] - inContext.length) && pool.length; k++) {

@@ -42,7 +42,7 @@ export default async function AdminContentSearch({ searchParams }: { searchParam
           {!terms.length
             ? "上の欄に、日本語・読み方（ひらがな）・英語のどれかを入れてください。空白で区切ると、すべてを含むものを探します。n5-2-1-2 のような記号を入れると、そのレッスンを開きます。"
             : total
-              ? `${found.length} か所に ${total} 件あります。場所を開くと、この言葉が出る画面から始まります。${shown.length < found.length ? `多いので、はじめの ${shown.length} か所だけを出しています。言葉を足すと絞れます。` : ""}`
+              ? `${found.length} 章に ${total} 件あります。章を開くと、この言葉が出る画面から始まります。${shown.length < found.length ? `多いので、はじめの ${shown.length} 章だけを出しています。言葉を足すと絞れます。` : ""}`
               : "見つかりませんでした。短い言葉や、ひらがな・英語でも試してください。"}
         </p>
         {total ? (

@@ -64,7 +64,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
         <h3 className="flex items-center gap-2 font-black">
           <MapPin className="size-5 text-[#b83b66]" aria-hidden /> 旅の進み具合
         </h3>
-        <p className="mt-1 text-sm font-bold text-stone-500">今いる場所：{d.current ?? "（教材のある場所をすべて終えた）"}</p>
+        <p className="mt-1 text-sm font-bold text-stone-500">今いる章：{d.current ?? "（教材のある章をすべて終えた）"}</p>
         <div className="mt-4 space-y-4">
           {d.towns
             .filter((t) => t.places.some((p) => p.hasContent))

@@ -44,7 +44,7 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
   // The first time a place with a phone call is done, its character calls right away (answer, or later from Practice).
   const ring = lesson === 3 && loaded.plays === 0 && loaded.call ? `/call/${id}?ring=1` : undefined;
-  // The last lesson of a place ends it, and one that ends a square of its set says so.
+  // The last lesson of a place ends it, and one that ends another of its squares says so.
   const ends = squaresOf(loaded.place.practice).some((x) => x.at(-1) === lesson);
   const title = loaded.plays > 0 || !ends ? "Lesson complete!" : lesson === 3 ? "Place complete!" : "Square complete!";
   return (

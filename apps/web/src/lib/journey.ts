@@ -119,7 +119,7 @@ export type StopLesson = {
   replay: boolean;
 };
 export type Stop = {
-  part?: { n: number; of: number; set: number }; // which of its place's squares this is, for a place that takes a few, and the set's number in the town (from 1)
+  part?: { n: number; of: number; place: number }; // which of its place's squares this is, for a place that takes a few, and the place's number in the town (from 1)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
   next: string | null;
@@ -148,7 +148,7 @@ export function reachedTown(places: PlaceProgress[]): number {
 
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, and practice where
- * there is some, played in order. A place with practice is a set of squares one after the other, with a few of its
+ * there is some, played in order. A place with practice takes several squares, one after the other, with a few of its
  * lessons on each. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
  * `openAll` (an admin) opens every place and lesson that has content; `codes` (an admin, never a student) gives each
@@ -199,7 +199,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
                   : "open";
         const ready = lessons.filter((x) => x.href);
         const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-        return { ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, set: p.number } } : {}), state, lessons, next };
+        return { ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, place: p.number } } : {}), state, lessons, next };
       });
     });
 }

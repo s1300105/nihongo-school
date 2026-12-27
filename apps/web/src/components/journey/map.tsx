@@ -28,7 +28,7 @@ import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
 import { KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
 import { SquareMark } from "./square-mark";
-import { setColor, setSizes, withSquares } from "./squares";
+import { placeColor, squaresPerPlace, withSquares } from "./squares";
 
 /** The 3D scene with three.js, by far the largest script of the site: it comes after the page, which can be used
  * meanwhile. Asked for as soon as this file runs, so the map does not wait longer for it. */
@@ -150,7 +150,7 @@ export function JourneyMap({
   const [title, setTitle] = useState<{ place: string; town: string } | null>(null);
   const [land, setLand] = useState<Region | null>(null);
   // (a place for every square of the town: ./squares)
-  const sizes = stops ? setSizes(stops).join() : "";
+  const sizes = stops ? squaresPerPlace(stops).join() : "";
   const region = useMemo(() => land && (sizes ? withSquares(land, sizes.split(",").map(Number)) : land), [land, sizes]);
   // the place you are at: the current one (else the first not done, else the last: by the way out)
   const firstOpen = stops ? stops.findIndex((x) => x.state === "current") : -1;
@@ -436,7 +436,7 @@ export function JourneyMap({
             names={region.places.map((_, i) => squareName(i))}
             stateOf={stateOf}
             detailOf={progressOf}
-            markOf={(i) => ({ color: setColor(stops?.[i]), done: stops?.[i]?.lessons.filter((x) => x.status === "done").length ?? 0, of: stops?.[i]?.lessons.length ?? 0 })}
+            markOf={(i) => ({ color: placeColor(stops?.[i]), done: stops?.[i]?.lessons.filter((x) => x.status === "done").length ?? 0, of: stops?.[i]?.lessons.length ?? 0 })}
             selected={selected}
             onChoose={choose}
             meet={meet}
@@ -476,7 +476,7 @@ export function JourneyMap({
               } ${state === "locked" ? "cursor-default" : ""}`}
               style={{ visibility: "hidden" }}
             >
-              <SquareMark state={state} color={setColor(stops?.[i])} done={lessons.filter((x) => x.status === "done").length} of={lessons.length} />
+              <SquareMark state={state} color={placeColor(stops?.[i])} done={lessons.filter((x) => x.status === "done").length} of={lessons.length} />
             </button>
           );
         })}
@@ -839,7 +839,7 @@ function NextTownCard({
           aria-label={act.says}
           className="size-26 rounded-full shadow-[0_6px_14px_rgba(20,12,4,0.45)] transition hover:-translate-y-0.5 active:translate-y-0.5 flat:size-20"
         >
-          <SquareMark state="current" color={setColor()} done={1} of={1} label={act.label} />
+          <SquareMark state="current" color={placeColor()} done={1} of={1} label={act.label} />
         </button>
       ) : null}
     </div>
@@ -866,7 +866,7 @@ function StartButton({ stop, onOpen }: { stop: Stop; onOpen: () => void }) {
       <span className="size-26 rounded-full shadow-[0_6px_14px_rgba(20,12,4,0.45)] flat:size-20">
         <SquareMark
           state={stop.state}
-          color={setColor(stop)}
+          color={placeColor(stop)}
           done={stop.lessons.filter((l) => l.status === "done").length}
           of={stop.lessons.length}
           label={verb}

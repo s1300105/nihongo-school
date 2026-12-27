@@ -17,7 +17,7 @@ import { createNature } from "./nature";
 import { KAPPA_W, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
-import { setStart } from "./squares";
+import { placeStart } from "./squares";
 import { bakeAhead, bakeFor, dressMaterial } from "./surfaces";
 import { createWorld } from "./world";
 
@@ -715,7 +715,7 @@ export function startScene({
     if (stopsRef.current) rememberPlace(regionId, stopsRef.current, i);
     pan.set(0, 0, 0);
     if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
-    const [left, next] = [setStart(stopsRef.current, standing), setStart(stopsRef.current, i)];
+    const [left, next] = [placeStart(stopsRef.current, standing), placeStart(stopsRef.current, i)];
     standing = i;
     still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still && meetState !== "waiting") {
@@ -726,7 +726,7 @@ export function startScene({
       phase = { kind: "back", t: 0 };
       return;
     }
-    // Within a set the kappa walks there on the map (unless a yokai waits on the road). To another set it is a journey,
+    // Within a place the kappa walks there on the map (unless a yokai waits on the road). To another place it is a journey,
     // however near (the user, 2026-12-23).
     if (left === next && meetState !== "waiting") {
       target = to;
@@ -734,7 +734,7 @@ export function startScene({
       setWalking(true);
       return;
     }
-    // (it shows the road from the one place to the other: from a set's last square the next set is only a few steps on)
+    // (it shows the road from the one place to the other: from a place's last square the next place is only a few steps on)
     trip = left === next ? { from: u, to, place: i, end: to } : { from: region.places[left].t, to: region.places[next].t, place: i, end: to };
     phase = { kind: "to-journey", t: 0 };
     // the tiles along the way, loaded while the screen fades (it stays white until they are in)

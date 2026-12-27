@@ -2,7 +2,7 @@
  * A lesson of practice alone (docs/教材の構成.md, 3): nothing new, one skill, the place's own words in as many different
  * sentences as its content has, with a few sentences for words of earlier places mixed in. The sentences are picked one
  * by one for the words asked least so far; every practice lesson of the place is picked in turn from the first, so a
- * later one takes the sentences the ones before it did not use. Where the place is a set of squares, the first ones take
+ * later one takes the sentences the ones before it did not use. Where the place takes several squares, the first ones take
  * its short sentences and the last its long ones, asked as wholes. The first time through, only the sentences for
  * earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -21,7 +21,7 @@ export const MIXED = 4;
 /** Runs of sentences said aloud in the last lesson of practice (each counts as one of the questions). */
 const SAY_RUNS = 3;
 const SAY_EACH = 3;
-/** The sentence each square of a set looks for, from the place's shortest (0) to its longest (1), and how much that
+/** The sentence each square of a place looks for, from the place's shortest (0) to its longest (1), and how much that
  * weighs against how often its words were asked (1: as much as one question). */
 const LENGTH: Record<Aim, number> = { learn: 0.2, practice: 0.4, use: 1 };
 const LENGTH_WEIGHT = 4;

@@ -20,7 +20,7 @@ const SKILLS: Record<number, Skill[]> = {
 };
 const SKILL_NAMES: Record<Skill, string> = { read: "Read", listen: "Listen", fill: "Fill the gap", build: "Build sentences", say: "Speak and write" };
 
-/** What a square of a set is for: meeting the words, getting used to them, using them. */
+/** What a square of a place is for: meeting the words, getting used to them, using them. */
 export type Aim = "learn" | "practice" | "use";
 /** The lessons that use the words ask for more than the same skill did on the square before. */
 const USE_NAMES: Partial<Record<Skill, string>> = { read: "Longer reading", listen: "Longer listening" };
@@ -45,7 +45,7 @@ export function squaresOf(practice = 0): number[][] {
   return Array.from({ length: n }, (_, i) => order.slice(at, (at += least + (i >= n - more ? 1 : 0))));
 }
 
-/** What square `n` (from 1) of a set of `of` is for (the user, 2026-12-23: the basics first, using them last). */
+/** What square `n` (from 1) of a place of `of` is for (the user, 2026-12-23: the basics first, using them last). */
 export const aimOf = (n: number, of: number): Aim => (n === 1 ? "learn" : n === of ? "use" : "practice");
 
 /** What the square of practice lesson `index` is for; null where the whole place is one square. */

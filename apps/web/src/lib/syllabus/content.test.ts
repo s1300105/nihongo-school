@@ -145,7 +145,7 @@ describe("N5 place content", async () => {
     const r = await buildPlace(place, { ...file, meet: { ...meet, who: "kappa" } }, tag!); // (2-3 has a call)
     const said = r.errors.join("\n");
     expect(said).toMatch(/出会う妖怪「kappa」/);
-    expect(said).toMatch(/電話のある場所に出会いは置かない/);
+    expect(said).toMatch(/電話のある章に出会いは置かない/);
   }, 60000);
   it("has files or nothing to check", () => expect(files.length).toBeGreaterThanOrEqual(0));
   it("finds the same English said with other Japanese", () => {

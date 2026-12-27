@@ -1,5 +1,5 @@
 /**
- * The ten lessons of a set of three squares in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
+ * The ten lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
  * place asks the same kinds of question in the same order, ten kinds in all, and the student makes more of the answers
  * on each square — about 40, 55 and 75 in 100. For now only at the market town (inSetShape). Where a question cannot be
  * made from one sentence, another sentence is taken, not another kind of question. The first time through, a few
@@ -26,7 +26,7 @@ type Kind = Ask | "say" | "recall" | "match";
 /** A row of questions of one kind: how many, and how many of them are the student's own (words of earlier places). */
 type Row = readonly [kind: Kind, n: number, own?: number];
 
-/** The lessons after the two that bring the new words, by their place in the set (3 to 10). */
+/** The lessons after the two that bring the new words, in the order they are played (3 to 10). */
 export const ROWS: Record<number, readonly Row[]> = {
   // Square 1
   3: [["meaning", 7, 1], ["reading", 3, 1], ["gap", 2], ["build", 8, 2]],
@@ -52,7 +52,7 @@ const PIECES = 3;
 
 export type SetInput = Omit<PracticeInput, "index" | "practice" | "upTo"> & { lesson: number };
 
-/** Where a lesson stands in the set, from 1 to 10. */
+/** Where a lesson stands among its place's, from 1 to 10. */
 export const placeInSet = (lesson: number) => lessonOrder(MAX_PRACTICE).indexOf(lesson) + 1;
 
 export function buildSetLesson(input: SetInput): BuiltLesson {
@@ -266,7 +266,7 @@ function practice(input: PracticeInput, n: number): Slot[] {
   const taken = new Set<string>();
   const known = [...words.values()].filter((w) => taught.has(w.code));
 
-  // Words written take turns through the set, so that each comes round.
+  // Words written take turns through the place, so that each comes round.
   const writable = here.words.filter((w) => w.tier !== "know" && !/[〜A-Za-z0-9０-９]/.test(w.label));
   const typedBefore = Object.entries(ROWS).reduce((a, [k, rows]) => a + (Number(k) < n ? sum(rows.filter(([kind]) => kind === "type").map(([, count, own = 0]) => count - own)) : 0), 0);
   let typed = 0;

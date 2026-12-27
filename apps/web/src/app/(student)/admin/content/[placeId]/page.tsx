@@ -76,7 +76,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
 
       {!content ? (
         <Tile>
-          <p className="font-bold text-stone-500">この場所の教材はまだありません（準備中）。</p>
+          <p className="font-bold text-stone-500">この章の教材はまだありません（準備中）。</p>
         </Tile>
       ) : (
         <>
@@ -164,7 +164,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
               </div>
               <p className="mt-1.5 text-xs font-bold text-stone-500">
                 {as === "new"
-                  ? "「全員共通」の画面は、初めてのレッスンでどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の場所の教材にある物なので、その場所の「例文」で確認できます。"
+                  ? "「全員共通」の画面は、初めてのレッスンでどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の章の教材にある物なので、その章の「例文」で確認できます。"
                   : as === "again"
                     ? "一度終えたレッスンを、もう一度開いたときの形です（見本）。だれの記録も使わないので、いつでも同じように確かめられます。実際には、選ぶ文や並びが生徒の記録と回数で変わります。"
                     : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
@@ -187,7 +187,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             reviews={d.reviews}
             search={terms.length ? { q: looked, hits } : null} />
 
-          <h3 className="pt-4 text-lg font-black">素材（この場所で教えるもの）</h3>
+          <h3 className="pt-4 text-lg font-black">素材（この章で教えるもの）</h3>
           <MaterialList
             placeId={placeId}
             title="語"

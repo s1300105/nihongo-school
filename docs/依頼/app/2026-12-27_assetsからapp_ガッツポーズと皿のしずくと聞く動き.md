@@ -2,13 +2,13 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-assets |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-27 |
 | 受けた日 | 2026-12-27 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-27 |
+| PR | #1171 |
 | 関係する文書 | [後半 #1146](https://github.com/s1300105/nihongo-school/pull/1146)・[前半 #1144](https://github.com/s1300105/nihongo-school/pull/1144)・[元の依頼](../assets/2026-12-26_appからassets_レッスンの答えへの河童の反応を増やす.md) |
 
 assets-44 の後半です。#1144、#1146 の順に点検し、[前半の依頼 #1145](https://github.com/s1300105/nihongo-school/pull/1145) と合わせて正面の河童に組み込んでください。

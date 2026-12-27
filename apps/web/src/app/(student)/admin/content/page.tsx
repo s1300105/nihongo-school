@@ -23,12 +23,12 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
     <div className="space-y-6">
       {town ? <ScrollTo id={townCode(rank, Number(town))} /> : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-2xl text-sm font-bold text-stone-500">章（かレッスンの記号）を開くと、生徒が見る順に1画面ずつ確認でき、画面ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
+        <p className="max-w-2xl text-sm font-bold text-stone-500">Chapter（か Lesson の記号）を開くと、生徒が見る順に 1 Screen ずつ確認でき、Screen ごとに「問題なし／問題あり（種類とコメント）」を記録できます。音声の確認や、実際に遊ぶこともできます。町に着くまでの動画と、着いたときのあいさつも、町ごとに見られます。</p>
         <Link href="/admin/content/issues" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-extrabold text-stone-700 shadow-sm ring-1 ring-stone-200 hover:bg-stone-50">
           <ListChecks className="size-4" aria-hidden /> 問題の一覧{open ? <span className="rounded-full bg-rose-500 px-2 text-xs text-white">{open}</span> : null}
         </Link>
       </div>
-      <nav className="flex gap-2" aria-label="級">
+      <nav className="flex gap-2" aria-label="Rank">
         {BUILT_RANKS.map((r) => (
           <Link
             key={r}
@@ -40,7 +40,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
           </Link>
         ))}
       </nav>
-      {towns.length ? null : <p className="text-sm font-bold text-stone-500">{rank.toUpperCase()} の町と章は、まだデータベースに入っていません。</p>}
+      {towns.length ? null : <p className="text-sm font-bold text-stone-500">{rank.toUpperCase()} の Town と Chapter は、まだデータベースに入っていません。</p>}
       {towns.map((t) => {
         const made = t.places.filter((p) => p.made).length;
         // the clip of the trip into this town (lib/movies.ts)
@@ -53,7 +53,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                 <span className="font-mono">{townCode(rank, t.number)}</span> {t.name_ja} <span className="text-sm font-bold text-stone-400">{t.name_en}</span>
               </h2>
               <span className={`text-sm font-extrabold ${made ? "text-kappa-strong" : "text-stone-400"}`}>
-                {made}/{t.places.length} 章{t.map ? "" : "・地図はまだ"}
+                {made}/{t.places.length} Chapter{t.map ? "" : "・地図はまだ"}
               </span>
             </div>
             {t.number > 1 || movie ? (
@@ -61,7 +61,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
               <details className="group border-b-2 border-stone-100 px-5 py-2.5 text-sm">
                 <summary className={`flex cursor-pointer list-none items-center gap-2 font-extrabold ${movie ? "text-stone-700" : "text-stone-400"}`}>
                   <Film className="size-4" aria-hidden />
-                  {t.number > 1 ? `町${t.number - 1}から来るときの動画：` : "前の地方の関所から来るときの動画："}
+                  {t.number > 1 ? `Town ${t.number - 1} から来るときの動画：` : "前の地方の関所から来るときの動画："}
                   {movie ? `あり（横長${movie.portrait ? "・縦長" : "だけ"}。押すと再生）` : "なし（届いたら入れる）"}
                 </summary>
                 {movie ? (
@@ -104,7 +104,7 @@ export default async function AdminContent({ searchParams }: { searchParams: Pro
                       <span className="block font-extrabold">{p.canDo}</span>
                       <span className="block text-xs font-bold text-stone-400">
                         <span className="font-mono text-stone-600">{placeCode(rank, t.number, p.number)}</span>・{squaresLabel(p.square, p.practice)}
-                        {p.made ? `・レッスン ${lessonOrder(p.practice).length} 回` : ""}
+                        {p.made ? `・Lesson ${lessonOrder(p.practice).length} 回` : ""}
                         {p.call ? "・電話" : ""}
                         {p.meet ? "・出会い" : ""}
                       </span>

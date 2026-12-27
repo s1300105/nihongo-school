@@ -23,7 +23,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
   const name = row.name || "（名前なし）";
   const stats = [
     { icon: Flame, color: "text-flame", value: row.streak, label: "連続日数" },
-    { icon: Check, color: "text-kappa", value: row.lessons_done, label: "終えたレッスン" },
+    { icon: Check, color: "text-kappa", value: row.lessons_done, label: "終えた Lesson" },
     { icon: Brain, color: "text-sky", value: d.memory.due, label: `復習待ち（記憶 ${d.memory.total}）` },
   ];
 
@@ -43,7 +43,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
             {row.email ?? ""} ・ 登録 {new Date(row.joined).toLocaleDateString("ja-JP")} ・ 最後の学習 {ago(row.last_active)}
           </p>
         </div>
-        {row.level ? <RankTile rank={row.level} /> : <span className="rounded-xl bg-stone-100 px-3 py-1 text-sm font-bold text-stone-500">ランク未判定</span>}
+        {row.level ? <RankTile rank={row.level} /> : <span className="rounded-xl bg-stone-100 px-3 py-1 text-sm font-bold text-stone-500">Rank 未判定</span>}
       </div>
 
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -64,7 +64,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
         <h3 className="flex items-center gap-2 font-black">
           <MapPin className="size-5 text-[#b83b66]" aria-hidden /> 旅の進み具合
         </h3>
-        <p className="mt-1 text-sm font-bold text-stone-500">今いる章：{d.current ?? "（教材のある章をすべて終えた）"}</p>
+        <p className="mt-1 text-sm font-bold text-stone-500">今いる Chapter：{d.current ?? "（教材のある Chapter をすべて終えた）"}</p>
         <div className="mt-4 space-y-4">
           {d.towns
             .filter((t) => t.places.some((p) => p.hasContent))
@@ -78,7 +78,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
                       {townCode(t.rank, t.number)} {t.name_ja}
                     </span>
                     <span className="text-stone-400">
-                      {done}/{total} レッスン
+                      {done}/{total} Lesson
                     </span>
                   </div>
                   <Bar value={done} max={total} className="mt-1 h-2.5" />
@@ -181,7 +181,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
         <h3 className="font-black">アカウントの操作</h3>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-1">
-            <p className="text-sm font-extrabold">ランク</p>
+            <p className="text-sm font-extrabold">Rank</p>
             <LevelForm id={row.id} level={row.level} />
           </div>
           <div className="space-y-1">
@@ -192,7 +192,7 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
         </div>
         <div className="space-y-1 border-t border-stone-100 pt-4">
           <p className="text-sm font-extrabold">進み具合のリセット</p>
-          <p className="text-xs font-bold text-stone-400">アカウント、ランク、保存した単語は残ります。</p>
+          <p className="text-xs font-bold text-stone-400">アカウント、Rank、保存した単語は残ります。</p>
           <ResetForm id={row.id} name={name} />
         </div>
       </Tile>

@@ -34,7 +34,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | プロジェクト | AI | 役割 | 持ち場（変えてよい所） | 場所 | ブランチ |
 |---|---|---|---|---|---|
 | **nihongo-app** | Claude Code | 開発・取りまとめ：アプリ、データベース、文書、世界観の番人。全員の PR の点検、`main` への取り込み、本番への反映、録音の作成 | ほかの 3 つの持ち場以外のすべて（`apps/web/src/`・`supabase/`・`worker/`・`docs/`・`AGENTS.md`・`.github/` など） | クラウド | `claude/app-…`（`claude/build-foundation` も） |
-| **nihongo-content** | Claude Code | 教材：町と章の教材を書く・検査する。教えた語の点検 | `content/syllabus/`・`tools/syllabus/`・`docs/N5_シラバス.md`・`docs/教材の書き方.md`・`docs/教材の構成.md`（例外：`apps/web/src/lib/furigana-words.json` は、`scripts/furigana.ts` で作り直した結果だけ入れてよい） | クラウド | `claude/content-…` |
+| **nihongo-content** | Claude Code | 教材：Town と Chapter の教材を書く・検査する。教えた語の点検 | `content/syllabus/`・`tools/syllabus/`・`docs/N5_シラバス.md`・`docs/教材の書き方.md`・`docs/教材の構成.md`（例外：`apps/web/src/lib/furigana-words.json` は、`scripts/furigana.ts` で作り直した結果だけ入れてよい） | クラウド | `claude/content-…` |
 | **nihongo-assets** | Codex | 3D の素材：町の地図、キャラクターの動画、町の移動の動画 | `tools/world/`・`apps/web/public/world/`・`apps/web/public/animations/mascot/`・`tools/movies/`・`apps/web/public/movies/`・`docs/キャラクター素材の受け渡し.md`・`docs/町の移動の動画.md` | デスクトップ（RTX 3090） | `codex/assets-…` |
 | **nihongo-review** | Codex | 点検とマーケティング：大きな PR と教材の点検、マーケティング用の Short | `tools/shorts/`（書き出した動画は Git に入れない）。点検は PR のコメントだけ | クラウド | `codex/review-…` |
 
@@ -95,7 +95,7 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、札を並べる問題の足りない別解の候補（`orders.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
-| `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、町と章への割り当て（`n5/places.txt`）、章ごとの教材 | CSV・JSON |
+| `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、Town と Chapter への割り当て（`n5/places.txt`）、Chapter ごとの教材 | CSV・JSON |
 | `content/animations/` | 受け取ったがアプリが読まないアニメーション（保管用） | — |
 | `data/levels/` | N5〜N1 の語彙の一覧（辞書と単語クイズ）。出典は `SOURCES.md` | CSV |
 | `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |
@@ -120,7 +120,7 @@ cd worker && uv run ruff check . && uv run ruff format --check .
 scripts/db-test.sh           # 手元の Postgres に全マイグレーションを当て、pgTAP を流す
 scripts/db-test.sh --serve   # テスト用の DB を立てたままにし、TEST_DATABASE_URL を表示する
 cd worker && TEST_DATABASE_URL=... uv run pytest
-python3 -I tools/syllabus/check_n5.py --write   # 町と章への割り当てを検査し、docs/N5_シラバス.md を作り直す
+python3 -I tools/syllabus/check_n5.py --write   # Town と Chapter への割り当てを検査し、docs/N5_シラバス.md を作り直す
 (cd apps/web && pnpm exec tsx scripts/furigana.ts)   # 教材の漢字の読みの一覧（ふりがな）を作り直す（教材に新しい漢字の語が入ったとき。足りないとテストが止まる）
 python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
@@ -132,13 +132,13 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | URL | 誰が | 中身 |
 |---|---|---|
 | `/`・`/login`・`/legal`・`/auth/*`・`/api/auth/link/*` | だれでも | トップ、ログイン、規約、ログインの処理 |
-| `/placement` | 生徒 | ランクがまだない生徒の最初の確認 |
-| `/home` | 生徒 | 今いる町の 3D の地図（章とレッスン） |
+| `/placement` | 生徒 | Rank がまだない生徒の最初の確認 |
+| `/home` | 生徒 | 今いる町の 3D の地図（Chapter と Lesson） |
 | `/practice`・`/practice/calls` | 生徒 | 練習の入口（記憶の復習と電話）、前の電話 |
 | `/vocabulary`・`/vocabulary/{list,grammar,quiz}` | 生徒 | 辞書、保存した単語、文法、単語クイズの入口 |
 | `/profile`・`/profile/friends`・`/account` | 生徒 | プロフィール、仲間帳、プランと設定（Paddle） |
-| `/place/[id]`・`/practice/review`・`/quiz`・`/call/[id]`・`/meet/[id]`・`/gate/[rank]` | 生徒（全画面） | 章のレッスン、記憶の復習、単語クイズ、電話、道での出会い、関所（天狗の試験） |
-| `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（ランク・権限・リセット） |
+| `/place/[id]`・`/practice/review`・`/quiz`・`/call/[id]`・`/meet/[id]`・`/gate/[rank]` | 生徒（全画面） | Chapter の Lesson、記憶の復習、単語クイズ、電話、道での出会い、関所（天狗の試験） |
+| `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（Rank・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
 | `/admin/content/search` | 管理者 | 教材のキーワード検索（見つかった録音は `/admin/audio?q=` で続けて聞く） |
 | `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
@@ -160,7 +160,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 - Next.js は 16 で、学習データの頃の Next.js と API や決まりが違うことがある。コードを書く前に `apps/web/node_modules/next/dist/docs/` の該当する説明を読み、非推奨の警告に従う。
 
 ### 教材
-- 章に置いた教材は、その章までに教える語・文法・かなだけで書く（検査は `apps/web/src/lib/syllabus/check.ts`。CI のテストで止まる）。
+- Chapter に置いた教材は、その Chapter までに教える語・文法・かなだけで書く（検査は `apps/web/src/lib/syllabus/check.ts`。CI のテストで止まる）。
 - 登場人物と町の事実は `docs/教材の書き方.md` と `docs/世界観.md` に合わせる。
 
 ### 素材（キャラクター・町・動画）
@@ -169,8 +169,8 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 - 素材の名前は変えず、消さず、増やすだけ（`docs/世界観.md` の 6 節）。
 
 ### 進め方
-- **教材の単位は、級 → 町 → 章 → マス → レッスン → 画面 の 6 つの名前だけで呼ぶ**：章は教材のファイル 1 つ分（1〜3 マス）、マスは地図の丸い印 1 つ（3〜5 レッスン）。章を「場所」「セット」「マス」と呼ばない（表は `docs/やり取りの決まり.md` の 7 節）。
-- **町・章・レッスンは短い記号で指す**：`n5-2`（町）、`n5-2-1`（章）、`n5-2-1-2`（その章で遊ぶ順の 2 回目のレッスン）。画面・道具・文書・依頼・チャットのどこでも同じ形にする（決まりは `docs/やり取りの決まり.md` の 7 節、コードは `apps/web/src/lib/lesson/code.ts`）。
+- **教材の単位は、Rank → Town → Chapter → Square → Lesson → Screen の 6 つの英語の名前で呼ぶ**：Chapter は教材のファイル 1 つ分（1〜3 Square）、Square は地図の丸い印 1 つ（3〜5 Lesson）。日本語の文の中でも英語のまま書き、「章」「場所」「セット」「マス」「レッスン」とは書かない（表は `docs/やり取りの決まり.md` の 7 節）。
+- **Town・Chapter・Lesson は短い記号で指す**：`n5-2`（Town）、`n5-2-1`（Chapter）、`n5-2-1-2`（その Chapter で遊ぶ順の 2 回目の Lesson）。画面・道具・文書・依頼・チャットのどこでも同じ形にする（決まりは `docs/やり取りの決まり.md` の 7 節、コードは `apps/web/src/lib/lesson/code.ts`）。
 - テストでは本物の外部 API を呼ばない。
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く。
 - `main` に直接コミットしない。作業用ブランチで作業し、PR で入れる。コミットは小さく。

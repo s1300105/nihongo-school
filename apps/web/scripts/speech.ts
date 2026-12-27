@@ -44,7 +44,10 @@
  * A line whose pitch was moved by hand (tools/speech-check/bend.py) is in scripts/speech-bent.json: this script cannot make
  * it, so the recording there is stays, unless it is missing or named in --remake.
  *
- * A fixed line keeps its name (the player still finds it by its text) and is made again on every run.
+ * A fixed line keeps its name (the player still finds it by its text). It is made again when its fix (or its accent) has
+ * changed since: what each was made from is kept in the bucket (made.json, lib/speech-made.ts).
+ *   NODE_USE_ENV_PROXY=1 pnpm exec tsx scripts/speech.ts --mark      # only write there that the fixed lines' recordings are
+ *                                                                    # made from the fixes as they are now; makes nothing
  *
  * --at-once 12 makes that many at a time (4 by default): for a long list.
  *
@@ -57,7 +60,8 @@ import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { madeUpLines } from "@/lib/lesson/made-up";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
-import { speechArgs } from "@/lib/speech-args";
+import { speechArgs } from "@/lib/script-args";
+import { isToMake, MADE_AT, madeOf, type Made } from "@/lib/speech-made";
 import { KANA_LETTER, LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 import { spawnSync } from "node:child_process";
@@ -186,6 +190,31 @@ async function existing(voice: string): Promise<Set<string>> {
   }
 }
 
+/** What the fixed lines were made from (lib/speech-made.ts). Nothing yet the first time; any other failure stops the run. */
+async function readMade(): Promise<Made> {
+  const list = await fetch(`${supabase}/storage/v1/object/list/speech`, {
+    method: "POST",
+    headers: { ...auth, "Content-Type": "application/json" },
+    body: JSON.stringify({ prefix: "", search: MADE_AT, limit: 100 }),
+  });
+  if (!list.ok) throw new Error(`list ${MADE_AT}: ${list.status} ${await list.text()}`);
+  if (!((await list.json()) as { name: string }[]).some((f) => f.name === MADE_AT)) return {};
+  const r = await fetch(`${supabase}/storage/v1/object/authenticated/speech/${MADE_AT}`, { headers: auth, cache: "no-store" });
+  if (!r.ok) throw new Error(`${MADE_AT}: ${r.status} ${await r.text()}`);
+  return (await r.json()) as Made;
+}
+/** (Read again just before: another run may have added to it.) */
+async function addMade(more: Made) {
+  if (!Object.keys(more).length) return;
+  const all = Object.fromEntries(Object.entries({ ...(await readMade()), ...more }).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const r = await fetch(`${supabase}/storage/v1/object/speech/${MADE_AT}`, {
+    method: "POST",
+    headers: { ...auth, "Content-Type": "application/json", "Cache-Control": "no-cache", "x-upsert": "true" },
+    body: JSON.stringify(all),
+  });
+  if (!r.ok) throw new Error(`upload ${MADE_AT}: ${r.status} ${await r.text()}`);
+}
+
 async function upload(path: string, mp3: Buffer) {
   const r = await fetch(`${supabase}/storage/v1/object/speech/${path}`, {
     method: "POST",
@@ -248,9 +277,23 @@ async function main() {
     return;
   }
   const stays = (l: SpeechLine) => bent.has(`${l.voice}|${l.text}`) && have.has(speechPath(l.text, l.voice)) && !remake.has(l.text);
-  const todo = (lettersOnly || kappaOnly || accentsOnly ? lines : lines.filter((l) => !have.has(speechPath(l.text, l.voice)) || fixOf(l) || l.text in LINE_SAY || remake.has(l.text))).filter((l) => !stays(l));
-  console.error(`${todo.length} to make (${lines.length - todo.length} already there; fixed lines are always made again)`);
+  const corrected = (l: SpeechLine) => !!fixOf(l) || l.text in LINE_SAY;
+  const from = (l: SpeechLine) => {
+    const f = fixOf(l)?.file;
+    return madeOf(f ? readFileSync(join(ROOT, "content/syllabus", RANK, f)) : ssml(l));
+  };
+  if (args.has("--mark")) {
+    const there = lines.filter((l) => corrected(l) && !stays(l) && have.has(speechPath(l.text, l.voice)));
+    await addMade(Object.fromEntries(there.map((l) => [speechPath(l.text, l.voice), from(l)])));
+    console.error(`${there.length} marked as made from their fixes`);
+    return;
+  }
+  const made = outDir ? {} : await readMade();
+  const wanted = (l: SpeechLine) => isToMake({ path: speechPath(l.text, l.voice), corrected: corrected(l), stays: stays(l), asked: remake.has(l.text), from: from(l) }, have, made);
+  const todo = (lettersOnly || kappaOnly || accentsOnly ? lines.filter((l) => !stays(l)) : lines.filter(wanted));
+  console.error(`${todo.length} to make (${lines.length - todo.length} already there)`);
   let done = 0;
+  const now: Made = {};
   // A few at a time: the service answers quickly, and 429s are retried.
   const queue = [...todo];
   const worker = async () => {
@@ -270,10 +313,15 @@ async function main() {
       writeFileSync(join(outDir, path), mp3);
     } else {
       await upload(path, mp3);
+      if (corrected(l)) now[path] = from(l);
     }
     if (++done % 250 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
   };
-  await Promise.all(Array.from({ length: Math.min(Number(args.value("--at-once") ?? 4), todo.length) }, worker));
+  // (kept also when a line fails, so that the next run does not make the others again)
+  const ran = await Promise.allSettled(Array.from({ length: Math.min(Number(args.value("--at-once") ?? 4), todo.length) }, worker));
+  if (!outDir) await addMade(now);
+  const failed = ran.find((r) => r.status === "rejected");
+  if (failed) throw failed.reason;
 }
 
 main().catch((e) => {

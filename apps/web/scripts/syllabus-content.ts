@@ -21,20 +21,22 @@ import { writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 
 import { parseCode, placeCode } from "@/lib/lesson/code";
+import { scriptArgs } from "@/lib/script-args";
 import { buildPlace, meaningClashes, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 
-const args = process.argv.slice(2);
-const codes = args.flatMap((a) => parseCode(a) ?? []);
-const RANK = args.includes("--rank") ? args[args.indexOf("--rank") + 1] : (codes[0]?.rank ?? "n5");
+// (a mistyped place would otherwise mean every place)
+const args = scriptArgs(process.argv.slice(2), { switches: ["--sql", "--json", "--apply", "--diff", "--warnings"], values: ["--rank"], word: (w) => !!parseCode(w) || /^\d+-\d+$/.test(w) });
+const codes = args.words.flatMap((a) => parseCode(a) ?? []);
+const RANK = args.value("--rank") ?? codes[0]?.rank ?? "n5";
 if (codes.some((c) => c.rank !== RANK || !c.place || c.n)) throw new Error(`name places of ${RANK} (${RANK}-2-1)`);
 if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
-const sql = args.includes("--sql");
-const json = args.includes("--json");
-const apply = args.includes("--apply");
-const diff = apply || args.includes("--diff");
-const showWarnings = args.includes("--warnings");
-const only = new Set([...codes.map((c) => placeCode(RANK, c.town, c.place!)), ...args.filter((a) => /^\d+-\d+$/.test(a)).map((a) => `${RANK}-${a}`)]);
+const sql = args.has("--sql");
+const json = args.has("--json");
+const apply = args.has("--apply");
+const diff = apply || args.has("--diff");
+const showWarnings = args.has("--warnings");
+const only = new Set([...codes.map((c) => placeCode(RANK, c.town, c.place!)), ...args.words.filter((a) => /^\d+-\d+$/.test(a)).map((a) => `${RANK}-${a}`)]);
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
 

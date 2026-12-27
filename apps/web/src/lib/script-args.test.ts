@@ -1,7 +1,35 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { speechArgs } from "./speech-args";
+import { scriptArgs, speechArgs } from "./script-args";
+
+describe("the options of the other scripts that write to production", () => {
+  const read = (...argv: string[]) => scriptArgs(argv, { switches: ["--apply"], values: ["--rank"], word: (w) => /^n5-\d$/.test(w) });
+
+  it("takes the words it asks for", () => {
+    expect(read("n5-1", "--apply", "n5-2", "--rank", "n5").words).toEqual(["n5-1", "n5-2"]);
+    expect(read().words).toEqual([]);
+  });
+
+  it("stops at a mistyped place, which would otherwise mean all of them", () => {
+    for (const argv of [["n5-1x", "--apply"], ["n5_1"], ["--aply"], [""], ["--rank"], ["--rank", "--apply"]]) expect(() => read(...argv), argv.join(" ")).toThrow();
+  });
+
+  it("stops each script itself", () => {
+    // (no address that answers: were one to go on, it would fail in another way)
+    const env = { ...process.env, SUPABASE_URL: "http://127.0.0.1:9", SPEECH_REGION: "none" };
+    for (const [script, ...argv] of [
+      ["syllabus-content.ts", "--diff", "n5-2-1x"],
+      ["audio-checks.ts", "--rank", "n5", "--town", "1", "items.json", "--wirte"],
+      ["speech-put.ts", "chosen.jsonl", "--undo", "backup/x", "--dry"],
+      ["speech-levels.ts", "lines.tsv", "--cache", "/tmp/none", "--uplaod"],
+    ]) {
+      const run = spawnSync("pnpm", ["exec", "tsx", `scripts/${script}`, ...argv], { cwd: join(__dirname, "../.."), encoding: "utf8", env });
+      expect(run.status, script).not.toBe(0);
+      expect(run.stderr, script).toContain("no such option");
+    }
+  }, 60_000);
+});
 
 describe("the options of scripts/speech.ts", () => {
   it("reads switches and values", () => {

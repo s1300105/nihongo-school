@@ -138,7 +138,8 @@ function polite(w: BuiltWord) {
 export function cardOf(kit: Kit, w: BuiltWord, i: number, ahead = true): { x: Exercise; words: readonly string[] } {
   const c = kit.inSentence(w, undefined, ahead);
   const example = c ? { exampleJa: c.s.ja, exampleEn: c.s.en, mark: c.mark } : { exampleJa: w.uses ? "" : w.ja, exampleEn: w.uses ? "" : w.en };
-  const said = polite(w);
+  // (a card of the word alone, its grammar still to come, does not give its polite form away either)
+  const said = c || ahead ? polite(w) : undefined;
   const phrase: Phrase = {
     position: i + 1,
     code: w.code,

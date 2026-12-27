@@ -50,7 +50,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
     return `/admin/content/${placeId}${p ? `?${p}` : ""}`;
   };
   const view = { ...(as === "new" ? {} : { as }), ...(seed > 1 ? { seed } : {}) };
-  const playHref = (lesson: number) => `/place/${placeId}?lesson=${lesson}${as === "new" || as === "again" ? `&as=${as}` : ""}`;
+  const playHref = (lesson: number) => `/place/${placeId}?lesson=${lesson}${as === "new" || as === "again" ? `&as=${as}${seed > 1 ? `&seed=${seed}` : ""}` : ""}`;
   const byItem = (prefix: string) => d.reviews.filter((r) => r.item.startsWith(prefix));
 
   return (

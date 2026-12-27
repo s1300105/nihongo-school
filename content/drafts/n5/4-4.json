@@ -26,7 +26,7 @@
     ["散歩は毎朝ですか、毎晩ですか。", "Is your walk every morning or every night?"],
     ["中村さんは夕方、散歩に行きます。", "Nakamura goes for a walk in the early evening."],
     ["六時に散歩に行きました。朝ご飯は七時でした。", "I went for a walk at 6:00. Breakfast was at 7:00."],
-    ["散歩の道はどこですか。", "Where is the walking path?"],
+    ["散歩は好きですか。", "Do you like walks?"],
     ["散歩は一時間です。", "The walk is one hour."],
     ["今から散歩に行きます。", "I'm going for a walk now."],
     ["散歩の時間ですよ。", "It's time for a walk!"],
@@ -63,16 +63,15 @@
     ["一緒に公園を歩きましょう。", "Let's walk in the park together."],
     ["公園で一時間休みました。", "I rested in the park for an hour."],
     ["今朝、公園に田中さんがいました。", "Tanaka was in the park this morning."],
+    ["この道は公園までまっすぐです。", "This road goes straight to the park."],
     ["夜の公園に、かっぱさんがひとりでいました。", "Kappa was alone in the park at night."],
-    ["公園の入口はあそこですよ。", "The park entrance is over there."],
-    ["公園の隣に店がありますか。", "Is there a shop next to the park?"]
+    ["公園の入口はあそこですよ。", "The park entrance is over there."]
   ],
   "映画": [
     ["映画は七時からです。一緒に行きましょう。", "The movie starts at 7:00. Let's go together."],
     ["公園で映画がありますよ。", "There's a movie in the park."],
     ["映画と散歩が好きです。", "I like movies and walks."],
     ["一緒に映画に行きましょう。", "Let's go to a movie together."],
-    ["散歩は五時までです。映画は六時からです。", "The walk is until 5:00. The movie starts at 6:00."],
     ["今週の映画は何ですか。", "What's this week's movie?"],
     ["映画は七時からです。六時にご飯を食べましょう。", "The movie starts at 7:00. Let's eat at 6:00."],
     ["今日の映画は日本語ですか、英語ですか。", "Is today's movie in Japanese or English?"],
@@ -82,24 +81,25 @@
     ["日曜日、映画に行きませんか。", "Would you like to go to a movie on Sunday?"],
     ["映画は何時からですか。", "What time does the movie start?"],
     ["どの映画が好きですか。", "Which movie do you like?"],
-    ["この映画は二時間です。", "This movie is two hours long."]
+    ["この映画は二時間です。", "This movie is two hours long."],
+    ["かっぱさんと映画に行きました。", "I went to a movie with Kappa."]
   ],
   "音楽": [
     ["これは映画の音楽ですか。", "Is this music from a movie?"],
     ["映画の音楽が好きです。", "I like movie music."],
-    ["公園の音楽は六時からです。", "The music in the park starts at 6:00."],
     ["音楽と映画が大好きです。", "I love music and movies."],
     ["今日は音楽の授業があります。", "I have a music class today."],
     ["音楽の教室はどこですか。", "Where's the music classroom?"],
     ["毎週金曜日に音楽の授業があります。", "There's a music class every Friday."],
     ["音楽は私の仕事です。", "Music is my job."],
+    ["音楽の時間は三時からです。", "Music class starts at 3:00."],
     ["何の音楽が好きですか。", "What music do you like?"],
     ["かっぱさんはどの音楽が好きですか。", "Which music do you like, Kappa?"],
     ["外国の音楽も好きですか。", "Do you like foreign music too?"],
-    ["音楽の時間は三時からです。", "Music class starts at 3:00."],
-    ["店の中の音楽が好きです。", "I like the music in the shop."],
     ["この音楽は何ですか。", "What is this music?"],
-    ["鈴木さんは日本の音楽が大好きです。", "Suzuki loves Japanese music."]
+    ["鈴木さんは日本の音楽が大好きです。", "Suzuki loves Japanese music."],
+    ["今日の音楽の授業は休みです。", "There's no music class today."],
+    ["音楽の先生は誰ですか。", "Who is the music teacher?"]
   ],
   "聞く": [
     ["毎晩、音楽を聞きます。", "I listen to music every night."],
@@ -115,7 +115,7 @@
     ["映画の音楽を聞きませんか。", "Would you like to listen to the movie's music?"],
     ["晩は友達と一緒に音楽を聞きます。", "In the evening I listen to music with a friend."],
     ["店員の名前は聞きませんでした。", "I didn't ask the shop clerk's name."],
-    ["毎朝、何を聞きますか。", "What do you listen to every morning?"],
+    ["何を聞きますか。", "What are you going to listen to?"],
     ["それは昨日聞きました。", "I heard that yesterday."]
   ]
 }

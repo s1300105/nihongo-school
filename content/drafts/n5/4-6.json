@@ -17,37 +17,35 @@
     ["海はどこですか。", "Where is the sea?"]
   ],
   "欲しい": [
-    ["箸が欲しいですか、スプーンが欲しいですか。", "Do you want chopsticks or a spoon?"],
-    ["海の魚が欲しいです。", "I want fish from the sea."],
     ["私はノートが欲しいです。", "I want a notebook."],
     ["暇が欲しいです。", "I want some spare time."],
     ["私も時計が欲しいです。", "I want a watch too."],
     ["どの自転車が欲しいですか。", "Which bicycle do you want?"],
+    ["甘いお菓子が欲しいです。", "I want some sweet snacks."],
     ["今、水が欲しいですか。", "Do you want some water now?"],
     ["店に行きましょう。何が欲しいですか。", "Let's go to the shop. What do you want?"],
-    ["甘いお菓子が欲しいです。", "I want some sweet snacks."],
     ["何が欲しいですか。", "What do you want?"],
-    ["どれが欲しいですか。", "Which one do you want?"],
     ["りんごが二つ欲しいです。", "I want two apples."],
+    ["どれが欲しいですか。", "Which one do you want?"],
     ["大きい箱が欲しいです。", "I want a big box."],
     ["お菓子が欲しいですか。", "Do you want some sweets?"]
   ],
   "新しい": [
-    ["新しい新聞が欲しいです。", "I want a new newspaper."],
+    ["新しいコップが欲しいです。", "I want a new glass."],
     ["私も新しい財布が欲しいです。", "I want a new wallet too."],
     ["新しい時計が欲しいですか。", "Do you want a new watch?"],
     ["この映画は新しいですか。", "Is this movie new?"],
     ["新しい鉛筆を三本買いました。", "I bought three new pencils."],
-    ["新しいクラスは月曜日に始まります。", "The new class starts on Monday."],
     ["新しい箸を使いましょう。", "Let's use the new chopsticks."],
-    ["中村さんのコップは新しいです。", "Nakamura's glass is new."],
+    ["新しいクラスは月曜日に始まります。", "The new class starts on Monday."],
     ["新しい仕事は忙しいですか。", "Are you busy with your new job?"],
     ["新しい橋を渡りました。", "I crossed the new bridge."],
     ["新しいお皿も欲しいです。", "I want new plates too."],
     ["どのノートが新しいですか。", "Which notebook is new?"],
     ["昨日、新しい友達と遊びました。", "Yesterday I hung out with a new friend."],
     ["新しいお茶が飲みたいです。", "I want to drink the new green tea."],
-    ["新しい先生が来ました。", "A new teacher has come."]
+    ["新しい先生が来ました。", "A new teacher has come."],
+    ["これは新しいバスですね。", "This is a new bus, isn't it?"]
   ],
   "写真": [
     ["新しい写真を箱に入れました。", "I put the new photos in the box."],
@@ -58,13 +56,13 @@
     ["かっぱさんの写真が欲しいです。", "I want a photo of Kappa."],
     ["海の写真は二枚あります。", "I have two photos of the sea."],
     ["写真はどこに置きましょうか。", "Where shall I put the photo?"],
-    ["写真を五枚出しました。", "I took out five photos."],
     ["かっぱさんに写真を渡しました。", "I handed the photo to Kappa."],
     ["どの写真が好きですか。", "Which photo do you like?"],
     ["写真は好きですか。", "Do you like photos?"],
     ["箱から写真を一枚取りました。", "I took one photo out of the box."],
     ["これは誰の写真ですか。", "Whose photo is this?"],
-    ["これは私の村の写真です。", "This is a photo of my village."]
+    ["これは私の村の写真です。", "This is a photo of my village."],
+    ["この写真の人は誰ですか。", "Who is the person in this photo?"]
   ],
   "撮る": [
     ["公園で写真を撮りませんか。", "Would you like to take photos in the park?"],
@@ -91,13 +89,13 @@
     ["新しいカメラで写真を撮りましょう。", "Let's take photos with the new camera."],
     ["このカメラで海を撮りました。", "I photographed the sea with this camera."],
     ["カメラをなくしました。", "I lost my camera."],
-    ["カメラはラジオの隣に置きました。", "I put the camera next to the radio."],
-    ["カメラを出しました。", "I took out my camera."],
     ["どのカメラを使いますか。", "Which camera do you use?"],
     ["カメラを取りましょうか。", "Shall I get your camera?"],
     ["かっぱさんにカメラを渡しました。", "I handed the camera to Kappa."],
     ["私のカメラは小さいです。", "My camera is small."],
     ["カメラはどこにありますか。", "Where's the camera?"],
-    ["カメラはいくらでしたか。", "How much was the camera?"]
+    ["カメラはいくらでしたか。", "How much was the camera?"],
+    ["そのカメラは高いですか。", "Is that camera expensive?"],
+    ["小さいカメラが好きです。", "I like small cameras."]
   ]
 }

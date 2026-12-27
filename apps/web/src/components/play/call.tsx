@@ -18,7 +18,7 @@ import { playKey } from "@/lib/lesson/saving";
 import { CHARACTERS, KAPPA_LOOP_MS, TALK, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
-import { RewardScreens } from "./reward";
+import { RewardScreens, useEnding } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
 import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
 import { CUT_SHORT, recognizerClass, type Recognizer } from "./views";
@@ -54,6 +54,8 @@ export function CallScreen(props: {
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
 }) {
+  const ending = useEnding();
+  if (ending) return <RewardScreens {...ending} keep />;
   return (
     <ScriptProvider gate={props.gate}>
       <GlossaryProvider entries={props.glossary}>
@@ -259,7 +261,7 @@ function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parame
 
   if (reward) {
     const right = said.filter((s) => s.ok).length;
-    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
+    return <RewardScreens keep reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
   }
 
   if (phase === "meeting") {

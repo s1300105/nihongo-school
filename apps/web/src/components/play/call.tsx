@@ -792,6 +792,10 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             <button type="button" onClick={() => onAnswered(false)} className={`${btn.green} w-full`}>
               Go on
             </button>
+            {/* (only a line spoken comes here: the browser may have misheard it) */}
+            <button type="button" onClick={() => onAnswered(true)} className="mx-auto block text-sm font-extrabold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+              I said it right
+            </button>
           </div>
         ) : mode === "talk" ? (
           <div className="flex items-center gap-4">

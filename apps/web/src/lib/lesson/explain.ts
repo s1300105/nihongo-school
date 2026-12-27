@@ -46,10 +46,10 @@ const unlisted = (text: string, later: readonly string[]) =>
 
 /** A point's name without the words not taught yet in what it lists: 数え方（〜つ・〜枚・〜本） is 数え方（〜つ） until they
  * come. `later`: those words, of the point's place or any after it. One written like a word known already is among them
- * (〜人 is じん before it is にん). */
+ * (〜人 is じん before it is にん); a counter keeps its 〜, which 本 (a book) has not. */
 export function headed(label: string, later: readonly Pick<Word, "label" | "reading">[]): string {
-  const late = new Set(later.flatMap((w) => [w.label.replace(/[〜～]/g, ""), ...inKana(w)]));
-  const open = (x: string) => !late.has(x.trim().replace(/[〜～]/g, "").replace(/です$/, ""));
+  const late = new Set(later.flatMap((w) => [w.label.replace(/～/g, "〜"), ...inKana(w)]));
+  const open = (x: string) => !late.has(x.trim().replace(/～/g, "〜").replace(/です$/, ""));
   const inside = label.replace(/（([^（）]*)）/g, (whole, list: string) => {
     const kept = list.split("・").filter(open);
     return kept.length ? `（${kept.join("・")}）` : whole;

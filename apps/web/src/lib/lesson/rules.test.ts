@@ -11,9 +11,12 @@ import { buildSetLesson } from "./set";
 /** The rules of docs/教材の構成.md, 3.6 (the user, 2026-12-27), on every lesson they hold for. */
 type At = PlaceData & { town: number; number: number; before: Set<string>; lessons: BuiltLesson[] };
 const all: At[] = [];
+/** Every word of the rank, with its place: those after the market town too. */
+let rank: { seq: number; code: string; label: string; reading: string }[] = [];
 const ORDER = lessonOrder(7);
 beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
+  rank = places.flatMap((p) => p.items.filter((i) => i.code.startsWith("V")).map((i) => ({ seq: p.seq, code: i.code, label: i.label, reading: i.reading ?? "" })));
   for (const [town, number, f] of placeFiles("n5").filter(([t]) => t <= 2)) {
     const p = places.find((x) => x.town === town && x.number === number)!;
     const { built } = await buildPlace(p, f, tag, { pictures: pictureCodes(), categories: wordCategories("n5"), ...notesFor("n5"), kanaBefore: kanaBefore(places, p.seq) });
@@ -119,6 +122,17 @@ describe("the rules of a place's lessons", () => {
     expect(headed("N が 好きです／きらいです", later())).toBe("N が 好きです／きらいです");
     expect(headed("数え方（〜つ・〜人・〜枚・〜本）", later("〜人", "〜枚", "〜本"))).toBe("数え方（〜つ）");
     expect(headed("数え方（〜つ・〜人・〜枚・〜本）", later("〜人", "〜本"))).toBe("数え方（〜つ・〜枚）");
+    // (with the whole rank's words, as a lesson has them: 本, a book, comes long after 〜本)
+    const counters = all.find((p) => p.content.grammar.some((g) => g.code === "G13"))!.content.grammar.find((g) => g.code === "G13")!.label;
+    const name = (number: number, lesson: number) => {
+      const p = all.find((x) => x.town === 2 && x.number === number)!;
+      const now = ORDER.slice(0, ORDER.indexOf(lesson) + 1);
+      return headed(counters, rank.filter((w) => w.seq > p.seq || p.content.words.some((x) => x.code === w.code && !now.includes(x.lesson))));
+    };
+    expect(rank.filter((w) => w.label === "本")).toHaveLength(1);
+    expect(ORDER.slice(0, 5).map((l) => name(8, l))).toEqual(["数え方（〜つ）", "数え方（〜つ・〜枚）", "数え方（〜つ・〜枚）", "数え方（〜つ・〜枚・〜本）", "数え方（〜つ・〜枚・〜本）"]);
+    expect(name(3, 1)).toBe("数え方（〜つ）");
+    expect(name(9, 3)).toBe("数え方（〜つ・〜枚・〜本）");
     const count = (lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === 3)!.content, lesson, []).grammar.find((g) => g.code === "G13")!.detail!.points;
     expect(count(1).join(" ")).not.toContain("一つ ひとつ count");
     expect(count(2)[0]).toBe("一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things.");

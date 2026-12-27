@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-assets |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-27 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-27 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [元の依頼](../assets/2026-12-26_appからassets_アプリのアイコンの案.md)・[笑顔版の見本の下書き](https://github.com/s1300105/nihongo-school/releases/tag/untagged-68eb3ea9f15ba0b306e7) |

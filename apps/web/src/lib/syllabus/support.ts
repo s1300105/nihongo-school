@@ -16,7 +16,7 @@ const FRAME = /^(suffix|counter|count|number|pronoun|pre-noun|question word|expr
 const COMMON = new Set(
   (
     "ある いる する 行く 来る 帰る 見る 聞く 言う 話す 食べる 飲む 買う わかる なる できる " +
-    "いい 良い 大きい 小さい 多い 好き 人 物 時間 今 今日 明日 昨日 とても 少し ちょっと たくさん もう また よく どう 一人 二人 一日"
+    "いい 良い 大きい 小さい 多い 好き 人 物 時間 今 今日 明日 昨日 とても そう 少し ちょっと たくさん もう また よく どう 一人 二人 一日"
   ).split(" "),
 );
 
@@ -42,3 +42,9 @@ export function supportRates(places: readonly { words: readonly (Word & { code: 
     return [c, { uses: uses.get(c)!, places: since, rate: uses.get(c)! / Math.max(1, since) }];
   }));
 }
+
+/** How many sentences a main word should have, by how many words are learned before it (the user, 2026-12-27): the root,
+ * for the words it can be put with grow with them, but not every one of them suits it. */
+export const sentencesFor = (above: number) => Math.min(MOST_SENTENCES, Math.max(LEAST_SENTENCES, Math.round(Math.sqrt(above))));
+const LEAST_SENTENCES = 5;
+const MOST_SENTENCES = 30;

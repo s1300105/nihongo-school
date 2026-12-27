@@ -10,6 +10,7 @@
  * scripts/speech-accents.json, so scripts/speech.ts makes it the same way; a letter's take is only kept as a file, as its
  * voice never says it twice the same way.
  */
+import { scriptArgs } from "@/lib/script-args";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
 import { speechSwap, type Accents, type SwapLine } from "@/lib/speech-swap";
 
@@ -18,12 +19,12 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [file, ...argv] = process.argv.slice(2);
-const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
-const takes = flag("--takes");
-const backup = flag("--backup");
-const undo = flag("--undo");
-if (!file || !(undo || (takes && backup))) throw new Error("speech-put.ts <chosen.jsonl> --takes <folder> --backup <prefix>, or --undo <prefix>");
+const args = scriptArgs(process.argv.slice(2), { switches: [], values: ["--takes", "--backup", "--undo"], word: () => true });
+const [file, ...more] = args.words;
+const takes = args.value("--takes");
+const backup = args.value("--backup");
+const undo = args.value("--undo");
+if (!file || more.length || (undo ? takes || backup : !(takes && backup))) throw new Error("speech-put.ts <chosen.jsonl> --takes <folder> --backup <prefix>, or --undo <prefix>");
 
 const storage = `${(process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "")}/storage/v1`;
 const secret = process.env.SUPABASE_SECRET_KEY;

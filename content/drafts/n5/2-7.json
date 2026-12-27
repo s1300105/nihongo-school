@@ -5,11 +5,10 @@
     ["すみません、ここは何の店ですか。", "Excuse me, what kind of shop is this?"],
     ["しょうゆと塩はここです。", "The soy sauce and salt are here."],
     ["ここのお菓子が大好きです。", "I love the sweets here."],
-    ["すみません、名前はここですか。", "Excuse me, does my name go here?"],
     ["ここのカレーは辛いですか。", "Is the curry here spicy?"],
     ["ここの豚肉は安いです。", "The pork here is cheap."],
     ["ここは友達の店です。", "This is my friend's shop."],
-    ["ここのパンは全部百円です。", "All the bread here is 100 yen."]
+    ["ここのパンは一つ百円です。", "The bread rolls here are 100 yen each."]
   ],
   "そこ": [
     ["そこの牛肉をください。", "I'd like the beef there, please."],
@@ -19,19 +18,18 @@
     ["そこのちゃわんはいくらですか。", "How much is the rice bowl there?"],
     ["そこの大きいカップをください。", "I'd like the big cup there, please."],
     ["そこのコーヒーはおいしいですか。", "Is the coffee there delicious?"],
-    ["そこは高いですか。", "Is that place expensive?"],
+    ["そこの店は高いですか。", "Is the shop there expensive?"],
     ["卵はそこじゃないです。ここです。", "The eggs aren't there. They're here."],
-    ["飲み物もそこですか。", "Are the drinks there too?"]
+    ["飲み物はそこですか。", "Are the drinks there?"]
   ],
   "あそこ": [
     ["あそこは紅茶の店です。", "That place over there is a black tea shop."],
-    ["お菓子もあそこですか。", "Are the sweets over there too?"],
+    ["お菓子はあそこですか。", "Are the sweets over there?"],
     ["あそこのカレーは辛いです。", "The curry over there is spicy."],
     ["パンはここです。卵はあそこです。", "The bread is here. The eggs are over there."],
     ["あそこのとり肉は安いですか。", "Is the chicken over there cheap?"],
     ["あそこの大きい店は何の店ですか。", "What kind of shop is the big shop over there?"],
     ["あそこのご飯はおいしいです。", "The food over there is delicious."],
-    ["あそこは外国の食べ物の店です。", "That place over there is a foreign food shop."],
     ["あそこのコーヒーが好きです。", "I like the coffee over there."],
     ["飲み物はあそこじゃないです。ここです。", "The drinks aren't over there. They're here."]
   ],
@@ -43,25 +41,19 @@
     ["コーヒーの店はどこですか。あそこですか。", "Where is the coffee shop? Over there?"],
     ["すみません、砂糖はどこですか。", "Excuse me, where is the sugar?"],
     ["この魚はどこの魚ですか。", "Where is this fish from?"],
-    ["どこのコーヒーが好きですか。", "Which place's coffee do you like?"],
-    ["この番号はどこの番号ですか。", "What place is this number for?"],
+    ["どこの店のコーヒーが好きですか。", "Which shop's coffee do you like?"],
     ["卵と牛乳はどこですか。", "Where are the eggs and milk?"]
   ],
   "トイレ": [
     ["すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],
     ["この店のトイレはどこですか。", "Where is this shop's toilet?"],
-    ["日本のトイレが好きです。", "I like Japanese toilets."],
     ["ここのトイレは小さいです。", "The toilet here is small."],
-    ["ここは先生のトイレです。", "This is the teachers' toilet."],
     ["トイレはここじゃないです。あそこです。", "The toilet isn't here. It's over there."],
-    ["学生のトイレはどこですか。", "Where is the students' toilet?"],
     ["すみません、ここはトイレですか。", "Excuse me, is this the toilet?"]
   ],
   "お手洗い": [
     ["すみません、お手洗いはどこですか。", "Excuse me, where is the restroom?"],
     ["お手洗いはあそこです。", "The restroom is over there."],
-    ["先生、お手洗いはどこですか。", "Teacher, where is the restroom?"],
-    ["学生のお手洗いはここです。先生のお手洗いはあそこです。", "The students' restroom is here. The teachers' restroom is over there."],
     ["お手洗いはそこじゃないです。ここです。", "The restroom isn't there. It's here."],
     ["ここはお手洗いじゃないです。", "This isn't the restroom."],
     ["すみません、お手洗いはここですか。", "Excuse me, is the restroom here?"]
@@ -72,14 +64,12 @@
     ["入口はここじゃないです。あそこです。", "The entrance isn't here. It's over there."],
     ["カレーの店の入口はそこです。", "The curry shop's entrance is there."],
     ["ここは店の入口ですか。", "Is this the shop's entrance?"],
-    ["この店の入口は小さいです。", "This shop's entrance is small."],
-    ["あそこも入口ですか。", "Is that place over there an entrance too?"]
+    ["この店の入口は小さいです。", "This shop's entrance is small."]
   ],
   "出口": [
     ["すみません、出口はどこですか。", "Excuse me, where is the exit?"],
     ["ここは出口じゃないです。入口です。", "This isn't the exit. It's the entrance."],
     ["入口はここです。出口はあそこです。", "The entrance is here. The exit is over there."],
-    ["ここも出口ですか。", "Is this an exit too?"],
     ["すみません、出口はそこですか。", "Excuse me, is the exit there?"],
     ["出口はそこじゃないです。あそこです。", "The exit isn't there. It's over there."],
     ["入口と出口はどこですか。", "Where are the entrance and the exit?"],

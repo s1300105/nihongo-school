@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/game/ui";
 import { useModal } from "@/components/modal";
-import { Mascot } from "@/components/mascot";
-import type { YokaiId } from "@/lib/mascot";
+import { Mascot, prefetchMascot } from "@/components/mascot";
+import { KAPPA_JOY_KEY, lessonMove, lessonMovesAhead, type YokaiId } from "@/lib/mascot";
 import { GlossaryProvider } from "@/components/word-card";
 import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
@@ -146,6 +146,10 @@ function Play({
   const [skipped, setSkipped] = useState<Set<number>>(new Set());
   const [combo, setCombo] = useState(0);
   const [reward, setReward] = useState<Reward | null>(null);
+  // A lesson finished: the kappa on the map is glad when it is next shown.
+  useEffect(() => {
+    if (reward) window.sessionStorage.setItem(KAPPA_JOY_KEY, "1");
+  }, [reward]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [sound, setSoundState] = useState(true);
@@ -353,6 +357,11 @@ function Play({
   useEffect(() => {
     if (unheard && !checked && saver.state === "idle") skip();
   }, [unheard, checked, saver, skip]);
+  // While a question to hear or to say waits for its answer, the kappa listens; what he may do next is fetched ahead.
+  const heard = x?.kind === "listen" || x?.kind === "say" || x?.kind === "recall" || (x?.kind === "type" && !!x.listen);
+  useEffect(() => {
+    if ((character ?? "kappa") === "kappa" && !once) prefetchMascot("kappa", [...lessonMovesAhead(pos + index, combo), "listen"], 76);
+  }, [character, once, pos, index, combo]);
   const cantSpeak = () => {
     setNoVoice(true);
     skip();
@@ -606,7 +615,7 @@ function Play({
           {/* (the words of praise are green, not the vermilion of the stamp: in the notebook, sky is green) */}
           <div className={`flex min-w-0 flex-1 items-end gap-2 ${result ? (result.right ? "text-sky-600" : "text-rose-700") : ""}`}>
             {/* (on Kappa's homework he is on the page itself, handing it in, and comes here when that is out of sight: KappaSays) */}
-            {homework ? <div data-kappa className="-mb-1 shrink-0 empty:-mr-2 flat:hidden" /> : <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
+            {homework ? <div data-kappa className="-mb-1 shrink-0 empty:-mr-2 flat:hidden" /> : character && character !== "kappa" ? <Mascot character={character} action={result ? (result.right ? "joy" : "shake") : "idle"} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" /> : <Mascot action={lessonMove(result, combo, pos + index, heard)} once={!!result} size={76} className="-mb-1 shrink-0 flat:hidden" />}
             {result ? (
               <div className="relative mb-2 min-w-0 animate-rise rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 ring-[1.5px] ring-stone-200">
                 <p className="text-xl font-black">{result.right ? PRAISE[(pos + index) % PRAISE.length] : "Not quite"}</p>

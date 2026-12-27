@@ -3,7 +3,7 @@
 import { Check, Languages, Lightbulb, MessageCircle, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { btn } from "@/components/game/ui";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider, Glossed } from "@/components/word-card";
@@ -13,7 +13,7 @@ import type { GlossEntry } from "@/lib/glossary";
 import { saidStart } from "@/lib/lesson/aloud";
 import { saidLine } from "@/lib/lesson/kana";
 import { playKey } from "@/lib/lesson/saving";
-import { CHARACTERS, type YokaiAction } from "@/lib/mascot";
+import { CHARACTERS, KAPPA_LOOP_MS, TALK, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
 import { RewardScreens } from "./reward";
@@ -71,7 +71,21 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   const [at, setAt] = useState(-1); // the index of your turn waiting for an answer, or -1 while the caller talks
   const [said, setSaid] = useState<Said[]>([]);
   const [talking, setTalking] = useState(false);
-  const [action, setAction] = useState<YokaiAction>("idle");
+  const [mood, setMood] = useState<YokaiAction>("idle");
+  // A greeting or a reaction to your answer plays to its end before the caller's mouth moves (`held`).
+  const [held, setHeld] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const setAction = useCallback((a: YokaiAction) => {
+    setMood(a);
+    clearTimeout(holdTimer.current);
+    const ms = a === "idle" ? 0 : (KAPPA_LOOP_MS[a] ?? 0);
+    setHeld(ms > 0);
+    if (ms > 0) holdTimer.current = setTimeout(() => setHeld(false), ms);
+  }, []);
+  useEffect(() => () => clearTimeout(holdTimer.current), []);
+  // The caller talks only while its voice really plays: not in the pauses after a stop, a failed recording or the end.
+  const voicing = useSyncExternalStore(onSpeakingChange, isSpeaking, () => false);
+  const action: YokaiAction = talking && voicing && !held ? TALK : mood;
   const [seconds, setSeconds] = useState(0);
   const [english, setEnglish] = useState(true);
   const [reward, setReward] = useState<Reward | null>(null);

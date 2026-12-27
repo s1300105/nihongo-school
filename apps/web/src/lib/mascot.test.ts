@@ -18,6 +18,11 @@ import {
   KAPPA_ACTIONS,
   KAPPA_LOOP_MS,
   KAPPA_PROPERTY,
+  LESSON_MOVES,
+  lessonMove,
+  lessonMovesAhead,
+  LOOPING_CLIPS,
+  TALK,
   type KappaClip,
   SHOWS,
   SIDE_ACTIONS,
@@ -99,6 +104,38 @@ describe("the clips", () => {
     expect(clipMove("kappa", move)).toBe(move);
     expect(clipMove("kappa-side", move)).toBe("idle");
     expect(clipMove("tanuki", move)).toBe("idle");
+  });
+
+  it.each(LESSON_MOVES)("has the kappa's %s for the lesson, at most 480 wide, and no other character's", (move) => {
+    for (const w of [240, 480] as const) expect(exists(clipUrl("kappa", move, w)), `${move}.${w}`).toBe(true);
+    expect(clipUrl("kappa", move, 960)).toBe(clipUrl("kappa", move, 480));
+    expect(clipMove("kappa", move)).toBe(move);
+    expect(clipMove("kappa-side", move)).toBe("idle");
+    expect(clipMove("tanuki", move)).toBe("idle");
+    expect(calmer(move)).toBe(move === "listen" ? "idle" : "nod");
+  });
+
+  it.each(["kappa", ...YOKAI_IDS, ...GUEST_IDS] as const)("has the %s talking, at most 480 wide, repeating", (id) => {
+    for (const w of [240, 480] as const) expect(exists(clipUrl(id, TALK, w)), `${id} ${w}`).toBe(true);
+    expect(clipUrl(id, TALK, 960)).toBe(clipUrl(id, TALK, 480));
+    expect(clipMove(id, TALK)).toBe(TALK);
+    expect(LOOPING_CLIPS.has(TALK)).toBe(true);
+    expect(calmer(TALK)).toBe(TALK);
+  });
+
+  it("varies the kappa's reactions in a lesson, never shaking his head at a wrong answer", () => {
+    expect([0, 1, 2].map((t) => lessonMove({ right: true }, 1, t, false))).toEqual(["clap", "fistpump", "joy"]);
+    expect([0, 1].map((t) => lessonMove({ right: false }, 0, t, false))).toEqual(["almost", "cheerup"]);
+    expect(lessonMove({ right: true }, 3, 1, false)).toBe("splash");
+    expect(lessonMove({ right: true }, 6, 2, false)).toBe("splash");
+    expect(lessonMove({ right: true }, 4, 0, false)).toBe("clap");
+    expect(lessonMove(null, 0, 0, true)).toBe("listen");
+    expect(lessonMove(null, 0, 0, false)).toBe("idle");
+    expect(lessonMovesAhead(1, 2)).toEqual(["splash", "cheerup"]);
+  });
+
+  it("does not have the side view talk", () => {
+    expect(clipMove("kappa-side", TALK)).toBe("idle");
   });
 
   it("picks the smallest width that is sharp enough on the screen", () => {

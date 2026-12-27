@@ -4,10 +4,12 @@ import { isAdmin } from "@/lib/roles";
 import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
 import { shortFirst, waitingOf } from "@/lib/lesson/mix";
 import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
+import { explainedAt } from "@/lib/lesson/explain";
 import { grammarOf } from "@/lib/lesson/grammar";
 import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
-import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
+import { inSetShape, taughtBy } from "@/lib/lesson/rules";
+import { buildSetLesson } from "@/lib/lesson/set";
 import type { Memory } from "@/lib/memory";
 import { entriesIn } from "@/lib/glossary";
 import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
@@ -37,6 +39,7 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
     name: p.name,
     hasContent: p.hasContent,
     practice: p.practice,
+    fresh: p.fresh,
     done: [...new Set((runs ?? []).filter((r) => r.place_id === p.id).map((r) => r.lesson))],
   }));
 }
@@ -101,8 +104,10 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   // The first time, everyone gets the same lesson but for its review, which alone takes the sample's dice.
   const firstTime = plays === 0;
   const seed = plays + 1 + (firstTime ? 0 : sample);
-  const mine: PlaceData = { seq, content: hereContent };
   const set = inSetShape(course.rank, here.townNumber, practice);
+  // (what it explains names no word of its own that comes in a later lesson)
+  const hereExplained = set ? explainedAt(hereContent, lesson, content.filter((p) => p.seq < seq).flatMap((p) => (p.content.words ?? []).map((w) => w.label))) : hereContent;
+  const mine: PlaceData = { seq, content: hereExplained };
   const built = set
     ? buildSetLesson({ place: mine, earlier, back, before, seen: state.seen, waiting, lesson, firstTime, seed, sample })
     : index
@@ -121,15 +126,16 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
       });
   // Words to tap for an explanation: this place's and the recent places' words.
   // (a word's card leaves off forms whose grammar is not taught by this lesson: 高くないです before G32)
-  const grammar = new Set([...before, ...hereContent.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
+  const grammar = new Set([...before, ...hereContent.grammar.filter((g) => taughtBy(g.lesson, lesson)).map((g) => g.code)]);
   // (nor does it name words taught later on, unless the student has met them: 着る on コート, some places before it)
-  const later = notTaughtYet(content, (w, at) => at < seq || (at === seq && w.lesson <= lesson) || !!state.seen.get(w.code));
+  const later = notTaughtYet(content, (w, at) => at < seq || (at === seq && taughtBy(w.lesson, lesson)) || !!state.seen.get(w.code));
   const glossary = glossaryOf([...back, ...earlier, mine], course.rank, new Map(state.seen), grammar, later);
   const gate = scriptGate(earlier, mine, lesson, glossary);
   const talks = { call: hereContent.call, meet: hereContent.meet };
   // The grammar of each question's sentence, for those who want to read it; elsewhere a tip in the lesson explains it.
   const fresh = new Set(hereContent.grammar.filter((g) => (firstTime || set) && g.lesson === lesson).map((g) => g.code));
-  const points = set ? grammarOf(built.exercises, content.filter((p) => p.seq <= seq).map((p) => p.content), grammar, fresh) : undefined;
+  const unmet = content.flatMap((p) => (p.content.words ?? []).filter((w) => p.seq > seq || (p.seq === seq && !taughtBy(w.lesson, lesson))));
+  const points = set ? grammarOf(built.exercises, [...content.filter((p) => p.seq < seq).map((p) => p.content), hereExplained], grammar, fresh, unmet) : undefined;
   return { plays, points, glossary: entriesIn([built.exercises, talks, points?.notes], glossary), words: glossary, gate, ...talks, ...built };
 }
 

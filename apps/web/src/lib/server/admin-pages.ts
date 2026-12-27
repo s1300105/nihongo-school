@@ -221,7 +221,7 @@ export async function loadPlaceReview(s: Session, placeId: string, viewer: Viewe
     shown: (r.shown ?? {}) as Shown,
   }));
   const town = all.filter((p) => p.rank === at.rank && p.town.number === at.town.number);
-  const squares = lessonSquares(firstSquares(town).get(at.number) ?? 1, at.practice);
+  const squares = lessonSquares(firstSquares(town).get(at.number) ?? 1, at.practice, at.fresh);
   // Kappa's pages, each with every mistake in (a steady "random" keeps them all and orders the choices).
   const steady = () => 0.5;
   const notebook = [

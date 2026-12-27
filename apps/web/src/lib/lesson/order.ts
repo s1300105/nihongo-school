@@ -59,10 +59,11 @@ export const practiceIndex = (lesson: number) => (lesson >= FIRST ? lesson - FIR
 
 export const skillOf = (index: number, practice: number): Skill => SKILLS[practice][index - 1];
 
-/** What a practice lesson is called on the map; null for the place's own three. */
-export const lessonName = (lesson: number, practice: number): string | null => {
+/** What a practice lesson is called on the map; null for the place's own three, and for one that brings new words
+ * (`fresh`: the numbers of those that do, ./rules.ts). */
+export const lessonName = (lesson: number, practice: number, fresh: readonly number[] = []): string | null => {
   const i = practiceIndex(lesson);
-  if (!i || i > practice) return null;
+  if (!i || i > practice || fresh.includes(lesson)) return null;
   const skill = skillOf(i, practice);
   return (aimOfPractice(i, practice) === "use" && USE_NAMES[skill]) || SKILL_NAMES[skill];
 };

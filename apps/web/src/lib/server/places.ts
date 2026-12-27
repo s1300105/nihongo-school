@@ -7,7 +7,8 @@ import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
 import { grammarOf } from "@/lib/lesson/grammar";
 import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
-import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
+import { inSetShape, taughtBy } from "@/lib/lesson/rules";
+import { buildSetLesson } from "@/lib/lesson/set";
 import type { Memory } from "@/lib/memory";
 import { entriesIn } from "@/lib/glossary";
 import { glossaryOf, notTaughtYet } from "@/lib/syllabus/gloss";
@@ -37,6 +38,7 @@ export async function loadPlaceProgress(s: Session, rank: string | readonly stri
     name: p.name,
     hasContent: p.hasContent,
     practice: p.practice,
+    fresh: p.fresh,
     done: [...new Set((runs ?? []).filter((r) => r.place_id === p.id).map((r) => r.lesson))],
   }));
 }
@@ -121,9 +123,9 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
       });
   // Words to tap for an explanation: this place's and the recent places' words.
   // (a word's card leaves off forms whose grammar is not taught by this lesson: 高くないです before G32)
-  const grammar = new Set([...before, ...hereContent.grammar.filter((g) => g.lesson <= lesson).map((g) => g.code)]);
+  const grammar = new Set([...before, ...hereContent.grammar.filter((g) => taughtBy(g.lesson, lesson)).map((g) => g.code)]);
   // (nor does it name words taught later on, unless the student has met them: 着る on コート, some places before it)
-  const later = notTaughtYet(content, (w, at) => at < seq || (at === seq && w.lesson <= lesson) || !!state.seen.get(w.code));
+  const later = notTaughtYet(content, (w, at) => at < seq || (at === seq && taughtBy(w.lesson, lesson)) || !!state.seen.get(w.code));
   const glossary = glossaryOf([...back, ...earlier, mine], course.rank, new Map(state.seen), grammar, later);
   const gate = scriptGate(earlier, mine, lesson, glossary);
   const talks = { call: hereContent.call, meet: hereContent.meet };

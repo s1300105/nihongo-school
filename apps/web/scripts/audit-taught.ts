@@ -18,7 +18,8 @@ import type { Exercise } from "@/lib/lesson/build";
 import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
-import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
+import { inSetShape, shareOut, taughtBy } from "@/lib/lesson/rules";
+import { buildSetLesson } from "@/lib/lesson/set";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { buildPlace } from "@/lib/syllabus/content";
 import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -118,7 +119,7 @@ async function main() {
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number)!;
     const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes, kanaBefore: kanaBefore(places, place.seq) });
-    built.push({ seq: place.seq, content: b, town, number });
+    built.push({ seq: place.seq, content: inSetShape(RANK, town, everyPractice ? MAX_PRACTICE : (b.practice ?? 0)) ? shareOut(b) : b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));
   // The rank before this one (N5, for N4) is taught in full before its first place, all with lessons.
@@ -144,8 +145,8 @@ async function main() {
     for (const lesson of lessonOrder(practice)) {
       const index = practiceIndex(lesson);
       const taughtAll = new Set(before);
-      for (const w of p.content.words) if (w.lesson <= lesson) taughtAll.add(w.code);
-      for (const g of p.content.grammar) if (g.lesson <= lesson) taughtAll.add(g.code);
+      for (const w of p.content.words) if (taughtBy(w.lesson, lesson)) taughtAll.add(w.code);
+      for (const g of p.content.grammar) if (taughtBy(g.lesson, lesson)) taughtAll.add(g.code);
       const taught = taughtAll;
       const shown: Seen[] = [];
       for (const meets of [0, 6, 12])
@@ -164,8 +165,8 @@ async function main() {
             // their practice) does not know the lesson's later new words yet, nor (until it is explained, after the
             // new words) the lesson's grammar. A new word's card may show its grammar: its example is written to show
             // it. A replay knows the whole lesson.
-            const later = new Set(lesson >= 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
-            const unexplained = new Set(lesson >= 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
+            const later = new Set(lesson === 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            const unexplained = new Set(lesson === 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
             for (const x of exercises) {
               if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
               // (in the market town's shape a point is first met in a sentence whose meaning is asked: lib/lesson/set.ts)

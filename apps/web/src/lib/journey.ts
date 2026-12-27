@@ -127,7 +127,7 @@ export type Stop = {
 
 /** A syllabus place with how far the student is: which of its lessons they have finished. `practice`: how
  * many lessons of practice alone it has besides its three (lib/lesson/order.ts). */
-export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; practice?: number; done: number[] };
+export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; practice?: number; fresh?: readonly number[]; done: number[] };
 
 /** Whether a place is finished: its own three lessons are (lesson 3 comes last; practice added to a place finished
  * before is there to play, but takes nothing back). */
@@ -179,7 +179,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
             n,
             title: `Lesson ${i + 1}`,
             code: opts.codes && p.rank ? lessonCode(placeCode(p.rank, p.town, p.number), n, p.practice) : null,
-            name: lessonName(n, p.practice ?? 0),
+            name: lessonName(n, p.practice ?? 0, p.fresh),
             status,
             parts: 0,
             replay: done,

@@ -143,6 +143,8 @@ function edit(file, trim) {
             points,
             indices,
             node.scale,
+            process.env.WORLD_REGION === "n5-festival" &&
+              file.endsWith("/tile-1-0.glb"),
             doc.materials[p.material].name,
             mesh.primitives.some(
               (x) =>
@@ -278,11 +280,13 @@ function edit(file, trim) {
     ]),
   );
 }
-function partition(points, indices, scale, name, hedges) {
+function partition(points, indices, scale, festivalNorth, name, hedges) {
+  // Keep the smaller batches on the northern tile for the fifth walk.
+  const threshold = hedges ? 1250 : festivalNorth ? 350 : 850;
   const result = [];
   function split(ids) {
     if (
-      ids.length < 3 * (hedges ? 1250 : 850) ||
+      ids.length < 3 * threshold ||
       ["water", "shore_foam", "cascade", "falls"].includes(name)
     ) {
       result.push(ids);

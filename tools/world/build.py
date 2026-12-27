@@ -263,6 +263,9 @@ def place(ob, x, z, y=0.0, rot=0.0, scale=(1, 1, 1), tilt=0.0):
 def box(name, key, size, at, rot=0.0, smooth=False, bevel=0.0, tilt=0.0):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
+    # Group market paving in 10 mm width steps. The edges move at most 2.5 mm.
+    if name == "slab" and DRESS == "market_town" and size[1:] == (0.54, 0.06):
+        size = (round(size[0] * 100) / 100, *size[1:])
     if bevel:
         bmesh.ops.bevel(bm, geom=bm.edges[:] + bm.verts[:], offset=bevel, segments=2, affect="EDGES")
     bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
@@ -931,9 +934,13 @@ def machiya(x, z, th, w=2.6, d=2.2, shop=True):
     # the plaster upper floor with slatted windows (mushiko mado)
     fx, fz = local(x, z, th, 0, -0.15)
     box("upper", "plaster", (w, d - 0.3, 0.85), (fx, fz, y + 1.5 + 0.425), th, bevel=0.02)
-    for k in (-1, 0, 1):
-        fx, fz = local(x, z, th, k * 0.7, (d - 0.3) / 2 - 0.15 + 0.02)
-        box("mado", "timber", (0.45, 0.04, 0.22), (fx, fz, y + 1.95), th)
+    if DRESS == "festival_town":
+        fx, fz = local(x, z, th, 0, (d - 0.3) / 2 - 0.15 + 0.02)
+        PLACED.append(("upper_windows", 0, fx, y + 1.95, fz, th, 1.0))
+    else:
+        for k in (-1, 0, 1):
+            fx, fz = local(x, z, th, k * 0.7, (d - 0.3) / 2 - 0.15 + 0.02)
+            box("mado", "timber", (0.45, 0.04, 0.22), (fx, fz, y + 1.95), th)
     fx, fz = local(x, z, th, 0, -0.15)
     gable_roof("roof", "tile", w, d - 0.3, 0.75, (fx, fz, y + 2.35), th, overhang=0.32)
     box("ridge", "tile_ridge", (w + 0.55, 0.13, 0.1), (fx, fz, y + 3.1), th)
@@ -4362,9 +4369,61 @@ def r3(v):
     return round(v, 3)
 
 
+def share_props(world):
+    """Keep only repeated, rigid pieces whose transforms fit a kit placement."""
+    if L.get("town") not in ("market", "festival", "shrine", "onsen"):
+        return world, []
+    groups = {}
+    for ob in world:
+        mesh = ob.data
+        if not (4 <= len(mesh.vertices) <= 64 and len(mesh.materials) == 1):
+            continue
+        material_name = mesh.materials[0].name
+        if material_name in LEAF_COL or material_name in NOT_PLAIN or mesh.color_attributes or mesh.uv_layers:
+            continue
+        if ob.parent or ob.modifiers or ob.rotation_euler.x or ob.rotation_euler.y or tuple(ob.scale) != (1, 1, 1):
+            continue
+        coords = [v for p in mesh.vertices for v in p.co]
+        size = max(map(abs, coords))
+        if not 0 < size < 3:
+            continue
+        shape = tuple(round(v / size, 5) for v in coords)
+        faces = tuple((tuple(p.vertices), p.use_smooth) for p in mesh.polygons)
+        key = (ob.name.split(".")[0], material_name, shape, faces)
+        groups.setdefault(key, []).append((ob, size))
+
+    used, prototypes, discard = set(), [], []
+    counts = {}
+    for (name, _, _, _), group in groups.items():
+        first, size = group[0]
+        if len(group) < 12 or len(group) * len(first.data.vertices) < 280:
+            continue
+        kind = "prop_" + name
+        variant = counts.get(kind, 0)
+        counts[kind] = variant + 1
+        for ob, scale in group:
+            x, y, z = ob.location
+            PLACED.append((kind, variant, x, z, -y, ob.rotation_euler.z, scale / size))
+            used.add(ob)
+            if ob != first:
+                discard.append(ob)
+        first.name = f"{kind}__{variant}"
+        first.location = (0, 0, 0)
+        first.rotation_euler.z = 0
+        prototypes.append(first)
+    remaining = [ob for ob in world if ob not in used]
+    bpy.data.batch_remove(discard)
+    paint_plain(prototypes)
+    for ob in prototypes:
+        with_colour(ob)
+        project_uvs(ob)
+    return remaining, prototypes
+
+
 # The tiles: everything built so far but the kit's copies.
 bpy.context.view_layer.update()  # so each object's matrix_world is where it was placed
 world = [o for o in COLL.objects if o.type == "MESH"]
+world, props = share_props(world)
 paint_plain(world)
 by_tile = {}
 for ob in world:
@@ -4379,7 +4438,10 @@ for ob in world:
 
 copies = {}
 for kind, v, x, y, z, turn, sc in PLACED:
-    copies.setdefault(tile_of(x, z), {}).setdefault(kind, []).append([r3(x), r3(y), r3(z), r3(turn), r3(sc), v])
+    row = [r3(x), r3(y), r3(z), r3(turn), r3(sc), v]
+    if props:  # Store whole numbers without a redundant decimal in the placement JSON.
+        row = [int(n) if n == int(n) else n for n in row]
+    copies.setdefault(tile_of(x, z), {}).setdefault(kind, []).append(row)
 
 tiles, triangles = [], 0
 for (i, j), objs in sorted(by_tile.items()):
@@ -4432,7 +4494,7 @@ def one_material(objs):
 
 # The kit: each variant of each kind, built at the origin on flat ground, one object named kind__variant.
 FLAT, BUILDING_KIT = True, True
-variants = []
+variants = props
 for kind, (build, n) in KIT.items():
     if not any(p[0] == kind for p in PLACED):
         continue

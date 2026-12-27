@@ -39,6 +39,8 @@ export type PracticeInput = {
   firstTime: boolean;
   seed: number;
   upTo?: number; // only what the place has taught by the end of this lesson, by its number (else all of it)
+  asked?: ReadonlyMap<string, number>; // how often each sentence was asked of the student, by its text (else unknown)
+  missed?: ReadonlySet<string>; // the items the student got wrong lately and has not put right yet
   sample?: number; // another run of the dice for the student's own questions, the first time (lib/lesson/place.ts)
 };
 

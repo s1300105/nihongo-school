@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
+import { isCommon } from "@/lib/syllabus/support";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import type { Exercise } from "./build";
 import { grammarOf } from "./grammar";
@@ -7,7 +8,7 @@ import { typedIsRight } from "./kana";
 import { lessonOrder, practiceOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { inSetShape, SET_PRACTICE, shareOut, taughtBy } from "./rules";
-import { buildSetLesson } from "./set";
+import { buildSetLesson, sentenceOf } from "./set";
 
 /** The market town in its fixed shape (the user, 2026-12-25). */
 type At = PlaceData & { before: Set<string>; town: number };
@@ -217,5 +218,63 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
         }
       }
     expect(more).toBeGreaterThan(0);
+  });
+
+  it("spreads the supporting words, and asks played again the sentences had least", () => {
+    const words = new Map(places.flatMap((p) => p.content.words).map((w) => [w.code, w]));
+    const text = new Map(places.flatMap((p) => p.content.sentences).map((s) => [s.ja, s]));
+    const uses = new Map<string, number>();
+    for (const p of market()) {
+      const own = new Set(p.content.words.map((w) => w.code));
+      for (const x of lessonsOf(p).flatMap((l) => l.exercises))
+        for (const c of new Set(text.get(sentenceOf(x) ?? "")?.words)) if (!own.has(c) && words.has(c) && !isCommon(words.get(c)!)) uses.set(c, (uses.get(c) ?? 0) + 1);
+    }
+    const n = [...uses.values()].sort((a, b) => b - a);
+    const sum = (x: number[]) => x.reduce((a, b) => a + b, 0);
+    // (42 in 100 before; 店, りんご, パン … the rest is for the sentences themselves)
+    expect(sum(n.slice(0, 5)) / sum(n)).toBeLessThan(0.36);
+
+    const p = market()[4];
+    const at = places.indexOf(p);
+    const earlier = places.slice(Math.max(0, at - 8), at);
+    const waiting = new Map(earlier.flatMap((q) => q.content.words).map((w) => [w.code, 1] as const));
+    const again = (asked?: ReadonlyMap<string, number>) =>
+      buildSetLesson({ place: p, earlier, back: [], before: p.before, seen: standardSeen(earlier, p.seq), waiting, lesson: ORDER[2], firstTime: false, seed: 2, asked })
+        .exercises.flatMap((x) => (x.kind === "say" || !text.has(sentenceOf(x) ?? "") ? [] : [sentenceOf(x)!]));
+    const had = new Map(again().map((ja) => [ja, 5]));
+    const next = again(had);
+    expect(next.length).toBeGreaterThan(10);
+    expect(next.filter((ja) => had.has(ja)).length).toBeLessThanOrEqual(next.length / 5);
+  });
+
+  it("brings the words a student met seldom, or got wrong, more than those they met often", () => {
+    const words = new Map(places.flatMap((p) => p.content.words).map((w) => [w.code, w]));
+    const text = new Map(places.flatMap((p) => p.content.sentences).map((s) => [s.ja, s]));
+    // (half the words of each place met thirty times, the other half twice; all of them wait as much)
+    const often = new Set<string>();
+    for (const q of places) q.content.words.forEach((w, i) => i % 2 && often.add(w.code));
+    const share = (missed?: ReadonlySet<string>) => {
+      let [many, few] = [0, 0];
+      for (const p of market().slice(4)) {
+        const at = places.indexOf(p);
+        const earlier = places.slice(Math.max(0, at - 8), at);
+        const own = new Set(p.content.words.map((w) => w.code));
+        const old = earlier.flatMap((q) => q.content.words).filter((w) => !own.has(w.code));
+        const seen = new Map(old.map((w) => [w.code, often.has(w.code) ? 30 : 2] as const));
+        for (const sample of [0, 1, 2, 3])
+          for (const lesson of ORDER) {
+            const l = buildSetLesson({ place: p, earlier, back: [], before: p.before, seen, missed, waiting: new Map(old.map((w) => [w.code, 1])), lesson, firstTime: true, seed: 1, sample });
+            l.exercises.forEach((x, i) => {
+              if (l.shared[i]) return;
+              for (const c of new Set(text.get(sentenceOf(x) ?? "")?.words)) if (words.has(c) && !own.has(c) && !isCommon(words.get(c)!)) often.has(c) ? many++ : few++;
+            });
+          }
+      }
+      return many / (many + few);
+    };
+    const usual = share();
+    expect(usual).toBeLessThan(0.42);
+    // (those met often but got wrong come as if they were new)
+    expect(share(often)).toBeGreaterThan(usual + 0.05);
   });
 });

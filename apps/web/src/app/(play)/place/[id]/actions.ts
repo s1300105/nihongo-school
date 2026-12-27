@@ -5,6 +5,7 @@ import { requireAdmin, requireSession } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
 import { gradesFrom, missedFrom } from "@/lib/memory";
 import { recordMemory } from "@/lib/server/memory";
+import { recordSentences } from "@/lib/server/sentences";
 import { NOT_SAVED, saveOnce } from "@/lib/server/save";
 
 /**
@@ -18,6 +19,7 @@ export async function finishPlaceLesson(
   rank: string,
   items: string[],
   tested: string[][],
+  sentences: string[],
   key: string,
   correct: number,
   total: number,
@@ -26,6 +28,11 @@ export async function finishPlaceLesson(
   const s = await requireSession();
   const saved = await saveOnce(s, key, "lesson", { place: placeId, lesson, correct, total, items: items.slice(0, 500) });
   if (!saved) return NOT_SAVED;
+  try {
+    if (!saved.again) await recordSentences(s.userId, rank, sentences);
+  } catch (e) {
+    console.error("sentences not counted", e);
+  }
   try {
     if (!saved.again) await recordMemory(s.userId, rank, gradesFrom(tested.slice(0, 200), firsts.slice(0, 200)), missedFrom(tested.slice(0, 200), firsts.slice(0, 200)));
   } catch (e) {

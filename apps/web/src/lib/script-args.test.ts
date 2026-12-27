@@ -28,6 +28,15 @@ describe("the options of the other scripts that write to production", () => {
       expect(run.status, script).not.toBe(0);
       expect(run.stderr, script).toContain("no such option");
     }
+    for (const [why, script, ...argv] of [
+      ["1 or more", "speech-levels.ts", "lines.tsv", "--cache", "/tmp/none", "--sample", "0"],
+      ["no such place: n5-2-99", "syllabus-content.ts", "--json", "n5-2-1", "n5-2-99"],
+      ["no such place: n5-2-99", "syllabus-content.ts", "--apply", "2-99"],
+    ]) {
+      const run = spawnSync("pnpm", ["exec", "tsx", `scripts/${script}`, ...argv], { cwd: join(__dirname, "../.."), encoding: "utf8", env });
+      expect(run.status, script).not.toBe(0);
+      expect(run.stderr, script).toContain(why);
+    }
   }, 60_000);
 });
 
@@ -45,6 +54,11 @@ describe("the options of scripts/speech.ts", () => {
       ["--out"], ["--out", ""], ["--out", " "], ["--out", "--dry"], ["--out", "--rank", "n4"], ["--rank"], ["--rank", "n3"], ["--remake"], ["--remake", ","], ["--from"],
       ["--at-once", "many"], ["--at-once", "0"], ["--help"], ["-h"], ["--Dry"], ["dry"], ["--dry", "n4"], ["--out=/tmp/speech"], [""], ["--out", "/a", "--out", "/b"],
     ]) expect(() => speechArgs(argv), argv.join(" ")).toThrow();
+  });
+
+  it("marks only what is in the bucket", () => {
+    expect(speechArgs(["--mark", "--rank", "n4"]).has("--mark")).toBe(true);
+    for (const argv of [["--mark", "--out", "/tmp/speech"], ["--rank", "n4", "--mark", "--from", "/a"], ["--mark", "--remake", "入口"], ["--letters", "--mark"], ["--mark", "--dry"]]) expect(() => speechArgs(argv), argv.join(" ")).toThrow();
   });
 
   it("stops the script itself before it reads the content or the bucket", () => {

@@ -16,7 +16,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { scriptArgs } from "@/lib/script-args";
+import { count, scriptArgs } from "@/lib/script-args";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
 
 const args = scriptArgs(process.argv.slice(2), { switches: ["--upload"], values: ["--cache", "--out", "--level", "--sample"], word: () => true });
@@ -25,8 +25,8 @@ const cache = args.value("--cache");
 const out = args.value("--out");
 const levelTo = args.value("--level");
 const upload = args.has("--upload");
-const sample = Number(args.value("--sample") ?? 0);
-if (!list || more.length || !cache || !Number.isInteger(sample) || (upload && !levelTo)) throw new Error("usage: speech-levels.ts <lines.tsv> --cache <folder> [--out <file.tsv>] [--sample <n>]");
+const sample = count("--sample", args.value("--sample"));
+if (!list || more.length || !cache || (upload && !levelTo)) throw new Error("usage: speech-levels.ts <lines.tsv> --cache <folder> [--out <file.tsv>] [--sample <n>]");
 const storage = `${(process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "")}/storage/v1/object`;
 const bucket = `${storage}/public/speech`;
 const secret = process.env.SUPABASE_SECRET_KEY;

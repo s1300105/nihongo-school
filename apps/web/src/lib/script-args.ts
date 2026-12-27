@@ -27,6 +27,12 @@ export function scriptArgs<S extends string, V extends string>(argv: readonly st
   return { has: (name) => on.has(name), value: (name) => values.get(name), words };
 }
 
+/** A value that is a number of things, 1 or more. */
+export function count(name: string, value: string | undefined): number | undefined {
+  if (value !== undefined && !/^[1-9]\d*$/.test(value)) throw new Error(`${name} is a number, 1 or more, not ${value}`);
+  return value === undefined ? undefined : Number(value);
+}
+
 const RANKS = ["n5", "n4"];
 export function speechArgs(argv: readonly string[]) {
   const args = scriptArgs(argv, {
@@ -35,8 +41,9 @@ export function speechArgs(argv: readonly string[]) {
   });
   const rank = args.value("--rank");
   if (rank !== undefined && !RANKS.includes(rank)) throw new Error(`--rank n5 or n4, not ${rank}`);
-  const atOnce = args.value("--at-once");
-  if (atOnce !== undefined && !/^[1-9]\d*$/.test(atOnce)) throw new Error(`--at-once is a number, not ${atOnce}`);
+  count("--at-once", args.value("--at-once"));
   if (args.value("--remake")?.split(",").every((t) => !t.trim())) throw new Error("--remake needs a text");
+  // (it says what the bucket's recordings are made from: with --out it would go by the folder's)
+  if (args.has("--mark") && argv.some((a, i) => a !== "--mark" && a !== "--rank" && argv[i - 1] !== "--rank")) throw new Error("--mark goes only with --rank");
   return args;
 }

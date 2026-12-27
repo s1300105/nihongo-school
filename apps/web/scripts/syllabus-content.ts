@@ -38,6 +38,10 @@ const diff = apply || args.has("--diff");
 const showWarnings = args.has("--warnings");
 const only = new Set([...codes.map((c) => placeCode(RANK, c.town, c.place!)), ...args.words.filter((a) => /^\d+-\d+$/.test(a)).map((a) => `${RANK}-${a}`)]);
 
+const known = new Set(placeFiles(RANK).map(([town, number]) => placeCode(RANK, town, number)));
+const unknown = [...only].filter((c) => !known.has(c));
+if (unknown.length) throw new Error(`no such place: ${unknown.join(", ")}`);
+
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
 
 const url = `${(process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "")}/rest/v1/syllabus_content`;

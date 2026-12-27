@@ -139,14 +139,17 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
   if (kinds.includes("swallows")) flock(9, 0.55, [1.6, 3.6], [6, 14], 9, 14, true);
 
   // Big soft clouds, drifting through the air above the town (on the pass).
+  // They are drawn on their own (`soft`), fading where they meet the ground (look.ts SoftAir).
+  const soft = new THREE.Group();
+  group.add(soft);
   const drift = (n: number, w: number, h: number, y: [number, number], opacity: number, color: string, speed: number) => {
     const puffs: { s: THREE.Sprite; v: number }[] = [];
     for (let k = 0; k < n; k++) {
-      const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: disc, color, transparent: true, opacity, depthWrite: false, fog: false })));
+      const s = new THREE.Sprite(keepClear(new THREE.SpriteMaterial({ map: disc, color, transparent: true, opacity, depthWrite: false, fog: false }), true));
       const k_ = 0.7 + rand() * 0.6;
       s.scale.set(w * k_, h * k_, 1);
       s.position.set((rand() - 0.5) * (W + 40), y[0] + rand() * (y[1] - y[0]), (rand() - 0.5) * D * 0.95);
-      group.add(s);
+      soft.add(s);
       puffs.push({ s, v: speed * (0.7 + rand() * 0.6) });
     }
     runs.push((dt) => {
@@ -176,6 +179,8 @@ export function buildAir(atmos: Atmos | null | undefined, size: [number, number]
 
   return {
     group,
+    /** The clouds, drawn after the rest where they can fade into the ground (empty when the town has none). */
+    soft,
     update(dt: number, at: THREE.Vector3, time: number) {
       for (const run of runs) run(dt, at, time);
     },

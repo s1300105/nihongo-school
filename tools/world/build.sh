@@ -25,7 +25,7 @@ color_limit=0.01
 if [[ "$region" == n5-pond ]]; then color_limit=0.015; fi
 GROUND_COLOR_LIMIT="$color_limit" node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
 # Preserve the surface while tightening the bounds used by BatchedMesh.
-node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
+WORLD_REGION="$region" node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
 node tools/world/ground/batches.js --trim "$out"/tile-*.glb
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys

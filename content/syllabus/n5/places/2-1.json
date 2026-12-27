@@ -12,7 +12,7 @@
   },
   "grammar": {
     "G07": {
-      "explain": "これ is a thing near me (the speaker), それ is a thing near you (the listener), あれ is a thing far from both of us. どれ asks \"which one?\". They take は like any noun: これは〜です.",
+      "explain": "これ is a thing near me (the speaker), それ is a thing near you (the listener), あれ is a thing far from both of us. どれ asks \"which one?\". To say what this is, put は after これ: これは〜です.",
       "examples": [["これは何ですか。", "What is this?"], ["あれは何ですか。", "What is that over there?"]]
     }
   },

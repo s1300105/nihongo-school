@@ -89,6 +89,8 @@ export function regionStates(passed: readonly string[], walking?: string): Regio
 export const townOfMap = (map: string) => BUILT_RANKS.flatMap((r) => TOWNS[r]).find((t) => t.map === map);
 
 const ORDER = ["n5", "n4", "n3", "n2", "n1"];
+/** The places of every rank in the order they are walked: seq starts again in each rank. */
+export const byRankAndSeq = (a: { rank: string; seq: number }, b: { rank: string; seq: number }) => ORDER.indexOf(a.rank) - ORDER.indexOf(b.rank) || a.seq - b.seq;
 /**
  * The region a student walks: their rank's, once its towns are built and have lessons (`open`: the built ranks with
  * any place made); before that, the last open region below it (a student placed at N3 walks N4's towns, and a
@@ -117,7 +119,7 @@ export type StopLesson = {
   replay: boolean;
 };
 export type Stop = {
-  part?: { n: number; of: number; set: number }; // which of its place's squares this is, for a place that takes a few, and the set's number in the town (from 1)
+  part?: { n: number; of: number; place: number }; // which of its place's squares this is, for a place that takes a few, and the place's number in the town (from 1)
   state: "done" | "current" | "open" | "locked" | "soon";
   lessons: StopLesson[];
   next: string | null;
@@ -125,7 +127,7 @@ export type Stop = {
 
 /** A syllabus place with how far the student is: which of its lessons they have finished. `practice`: how
  * many lessons of practice alone it has besides its three (lib/lesson/order.ts). */
-export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; practice?: number; done: number[] };
+export type PlaceProgress = { id: string; rank?: string; seq: number; town: number; number: number; name: string; hasContent: boolean; practice?: number; fresh?: readonly number[]; done: number[] };
 
 /** Whether a place is finished: its own three lessons are (lesson 3 comes last; practice added to a place finished
  * before is there to play, but takes nothing back). */
@@ -146,7 +148,7 @@ export function reachedTown(places: PlaceProgress[]): number {
 
 /**
  * The stops of a town from its syllabus places (docs/教材の構成.md): three lessons each, and practice where
- * there is some, played in order. A place with practice is a set of squares one after the other, with a few of its
+ * there is some, played in order. A place with practice takes several squares, one after the other, with a few of its
  * lessons on each. Places
  * before the current one are done (or have nothing made yet), the current one is open, later ones are locked;
  * `openAll` (an admin) opens every place and lesson that has content; `codes` (an admin, never a student) gives each
@@ -177,7 +179,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
             n,
             title: `Lesson ${i + 1}`,
             code: opts.codes && p.rank ? lessonCode(placeCode(p.rank, p.town, p.number), n, p.practice) : null,
-            name: lessonName(n, p.practice ?? 0),
+            name: lessonName(n, p.practice ?? 0, p.fresh),
             status,
             parts: 0,
             replay: done,
@@ -197,7 +199,7 @@ export function placeStops(places: PlaceProgress[], current: PlaceProgress | nul
                   : "open";
         const ready = lessons.filter((x) => x.href);
         const next = (ready.find((x) => x.status !== "done") ?? ready[0])?.href ?? null;
-        return { ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, set: p.number } } : {}), state, lessons, next };
+        return { ...(squares.length > 1 ? { part: { n: part + 1, of: squares.length, place: p.number } } : {}), state, lessons, next };
       });
     });
 }

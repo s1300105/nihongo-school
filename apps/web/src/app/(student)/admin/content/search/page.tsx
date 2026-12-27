@@ -40,9 +40,9 @@ export default async function AdminContentSearch({ searchParams }: { searchParam
         <h2 className="text-2xl font-black">{terms.length ? `「${q}」の検索結果` : "教材の検索"}</h2>
         <p className="mt-1 text-sm font-bold text-stone-500">
           {!terms.length
-            ? "上の欄に、日本語・読み方（ひらがな）・英語のどれかを入れてください。空白で区切ると、すべてを含むものを探します。n5-2-1-2 のような記号を入れると、そのレッスンを開きます。"
+            ? "上の欄に、日本語・読み方（ひらがな）・英語のどれかを入れてください。空白で区切ると、すべてを含むものを探します。n5-2-1-2 のような記号を入れると、その Lesson を開きます。"
             : total
-              ? `${found.length} か所に ${total} 件あります。場所を開くと、この言葉が出る画面から始まります。${shown.length < found.length ? `多いので、はじめの ${shown.length} か所だけを出しています。言葉を足すと絞れます。` : ""}`
+              ? `${found.length} Chapter に ${total} 件あります。Chapter を開くと、この言葉が出る画面から始まります。${shown.length < found.length ? `多いので、はじめの ${shown.length} Chapter だけを出しています。言葉を足すと絞れます。` : ""}`
               : "見つかりませんでした。短い言葉や、ひらがな・英語でも試してください。"}
         </p>
         {total ? (

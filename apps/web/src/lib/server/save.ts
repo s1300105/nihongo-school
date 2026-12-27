@@ -1,6 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/auth";
 import type { Reward } from "@/lib/game";
+import { adminClient } from "./admin";
 
 export const NOT_SAVED = { error: "Could not save. Check your connection." };
 
@@ -17,4 +18,11 @@ export async function saveOnce(s: Session, key: string, what: "lesson" | "review
   }
   const { again = false, ...reward } = data as Reward & { again?: boolean };
   return { reward: reward as Reward, again };
+}
+
+/** The reward of the student's play saved with `key`, or null when it was not saved (the table is the server's alone). */
+export async function rewardOf(studentId: string, key: string): Promise<Reward | null> {
+  const { data, error } = await adminClient().from("saves").select("reward").eq("student_id", studentId).eq("key", key).maybeSingle();
+  if (error) console.error("saved play not read", error.code, error.message);
+  return (data?.reward as Reward | undefined) ?? null;
 }

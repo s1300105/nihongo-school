@@ -117,6 +117,10 @@ describe("what else is due", () => {
     expect(about).toMatchObject({ tested: ["TUE", "GO"], about: ["TUE", "GO"], used: [] });
     expect(made({ translate: [page("日曜日")] }, met)[0].used).toEqual([]);
   });
+  it("is not tested by them when it was answered wrong last: a page must ask about it", () => {
+    const [p] = made({ translate: [page("日曜日")] }, met, { due: new Set(["TUE", "GO", "SUN"]), unsure: new Set(["GO"]) });
+    expect(p).toMatchObject({ tested: ["TUE"], used: [] });
+  });
   it("decides which sentence an item without a page meets", () => {
     const say = (due: string[]) => (made({ sentences }, met, { due: new Set(due) }).find((p) => p.target)!.x as { say: string }).say;
     expect([say(["TUE"]), say(["TUE", "GO"])]).toEqual(["火曜日です。", "火曜日に行きますね。"]);

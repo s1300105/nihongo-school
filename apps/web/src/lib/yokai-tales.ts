@@ -1,9 +1,9 @@
 import type { GuestId, YokaiId } from "@/lib/mascot";
 
 /**
- * What the old Japanese tales say of each yokai of the journey, for a student who has never heard of them: shown when
- * one is first introduced (components/journey/introduction.tsx) and in the friends' book (docs/ゲームと学び方.md,
- * 妖怪の紹介). What each is like in this game is in lib/friends.ts.
+ * What the old Japanese tales say of each yokai of the journey, for a student who has never heard of them: told in
+ * the friends' book (docs/ゲームと学び方.md, 仲間帳). What each is like in this game, and the one line said of it when it
+ * is first met, are in lib/friends.ts.
  *
  * Written in our own words from old, free sources (`from`); never copied from a modern book or site. Nothing scary
  * (docs/世界観.md, 5 節): the frightening side of a tale is left out.
@@ -66,5 +66,5 @@ export const TALES: Record<TaleId, Tale> = {
   },
 };
 
-/** What a yokai is, for the very first introduction. */
+/** What a yokai is, at the top of the friends' book. */
 export const YOKAI_ARE = "Yokai are the strange creatures of Japan's old tales, and this is their land.";

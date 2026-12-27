@@ -44,9 +44,13 @@ export async function devSignIn(userId: string) {
   const db = adminClient();
   const { data: u, error } = await db.auth.admin.getUserById(userId);
   if (error || !u.user?.email) throw new Error(error?.message ?? "no email");
-  const { data: link, error: linkError } = await db.auth.admin.generateLink({ type: "magiclink", email: u.user.email });
-  if (linkError || !link.properties?.hashed_token) throw new Error(linkError?.message ?? "no token");
   const supabase = await createClient();
-  const { error: verifyError } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.properties.hashed_token });
-  if (verifyError) throw new Error(verifyError.message);
+  // (a link stops working when another is made for the same account: two taps, or two people picking it at once. So once more)
+  for (let again = true; ; again = false) {
+    const { data: link, error: linkError } = await db.auth.admin.generateLink({ type: "magiclink", email: u.user.email });
+    if (linkError || !link.properties?.hashed_token) throw new Error(linkError?.message ?? "no token");
+    const { error: verifyError } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.properties.hashed_token });
+    if (!verifyError) return;
+    if (!again || verifyError.code !== "otp_expired") throw new Error(verifyError.message);
+  }
 }

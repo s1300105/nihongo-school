@@ -46,7 +46,7 @@ const FROM_KAPPA = 2;
 
 /**
  * Moves the markers that would cover the kappa (as round as it is tall, with its arms) off it, each no further than it
- * takes: where the squares of a set follow the road away from you, the next ones stand right behind the kappa. Each
+ * takes: where the squares of a place follow the road away from you, the next ones stand right behind the kappa. Each
  * keeps its height and goes to the side it is on, or to the other where the frame has no room for it, and stays on that
  * side (`lastSides`, by marker: 0 for one that was not in the way) until it is out of the way: else it would jump over
  * the kappa as it walks. One in their way goes on ahead of them, so that no two overlap more than on the road.

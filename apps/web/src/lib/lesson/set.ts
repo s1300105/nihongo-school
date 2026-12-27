@@ -62,7 +62,7 @@ export function buildSetLesson(input: SetInput): BuiltLesson {
   const all = n < 3 ? newWords({ ...base, back: undefined }, n as 1 | 2) : practice({ ...base, back: undefined }, n);
   const lesson = fillOwn(base, n, all);
   if (!input.firstTime) lesson.shared.fill(false);
-  const cards = passedBy(base, lesson);
+  const cards = passedBy(base, lesson, wordSteps(lesson));
   return {
     exercises: [...cards.exercises, ...lesson.exercises],
     tested: [...cards.tested, ...lesson.tested],
@@ -113,6 +113,29 @@ function ask({ kit, words, codesOf, own }: Parts, kind: Ask, s: BuiltSentence, o
 /** The sentence a question is on. */
 const sentenceOf = (x: Exercise): string | undefined =>
   x.kind === "choice" ? x.prompt : x.kind === "build" ? x.answer : x.kind === "comprehend" ? x.lines[0]?.ja : x.kind === "intro" ? x.phrase.exampleJa : "say" in x ? x.say : undefined;
+
+/** A word of an earlier place never met, after its card: the same steps as a new word's — its meaning, then a sentence
+ * with it heard and another built — before the lesson goes on to other sentences (the user, 2026-12-27: あなた was shown,
+ * and came in a sentence only ten questions later). Sentences the lesson has not are taken first. */
+const wordSteps =
+  (lesson: BuiltLesson) =>
+  (parts: Parts, w: BuiltWord, known: ReadonlySet<string>): Made[] => {
+    const inLesson = new Set(lesson.exercises.map((x) => plain(sentenceOf(x) ?? "")));
+    const pool = [...parts.mine, ...parts.old]
+      .filter((s) => s.words.includes(w.code) && readsSentence(s, known))
+      .sort((a, b) => Number(inLesson.has(plain(a.ja))) - Number(inLesson.has(plain(b.ja))) || a.tiles.length - b.tiles.length);
+    const out: Made[] = [{ x: parts.kit.meaningAlone(w), items: [w.code], tests: [w.code] }];
+    const taken = new Set<string>();
+    for (const kind of ["hear", "build"] as const)
+      for (const s of pool) {
+        const m = taken.has(plain(s.ja)) ? null : ask(parts, kind, s);
+        if (!m) continue;
+        taken.add(plain(s.ja));
+        out.push(m);
+        break;
+      }
+    return out;
+  };
 
 const diceOf = (input: PracticeInput, n: number, extra = 0) => rng((input.seed + extra) * 211 + input.place.seq * 17 + n);
 

@@ -172,21 +172,34 @@ export function buildPracticeLesson(input: PracticeInput): BuiltLesson {
 export const unmetIn = ({ back, earlier, place, seen, upTo }: PracticeInput) => gonePast([...(back ?? []), ...earlier, place], seen, (p, w) => p !== place || !upTo || w.lesson < upTo);
 export const usedIn = (lesson: Pick<BuiltLesson, "items" | "tested">) => new Set([...lesson.items, ...lesson.tested.flat()]);
 
+/** What is asked of such a word after its card. */
+type AskWord = (parts: ReturnType<typeof partsOf>, w: BuiltWord, known: ReadonlySet<string>) => { x: Exercise; items: readonly string[]; tests: readonly string[] }[];
+const pictureOrMeaning: AskWord = ({ kit }, w) => [{ x: kit.pictureOf(w) ?? kit.meaningAlone(w), items: [w.code], tests: [w.code] }];
+
 /** Such words that the lesson uses, before it: each shown, then asked. The lesson itself stays as it is. */
-export function passedBy(input: PracticeInput, lesson: BuiltLesson): Omit<BuiltLesson, "shared"> {
+export function passedBy(input: PracticeInput, lesson: BuiltLesson, askWord: AskWord = pictureOrMeaning): Omit<BuiltLesson, "shared"> {
   const unmet = unmetIn(input);
   const used = usedIn(lesson);
   const out: Omit<BuiltLesson, "shared"> = { exercises: [], items: [], tested: [] };
   const coming = unmet.filter((w) => used.has(w.code));
   if (!coming.length) return out;
-  const { kit, taught } = partsOf(input, rng((input.seed + 2000) * 101 + input.place.seq * 13 + input.index));
+  const parts = partsOf(input, rng((input.seed + 2000) * 101 + input.place.seq * 13 + input.index));
+  const { kit, taught } = parts;
   const known = new Set([...taught].filter((c) => !unmet.some((w) => w.code === c)));
   kit.only((s) => readsSentence(s, known), known);
   coming.forEach((w, i) => {
     known.add(w.code);
-    out.exercises.push(cardOf(kit, w, i).x, kit.pictureOf(w) ?? kit.meaningAlone(w));
-    out.tested.push([], [w.code]);
-    out.items.push(w.code, w.code);
+    const card = cardOf(kit, w, i).x;
+    kit.shown(card);
+    out.exercises.push(card);
+    out.tested.push([]);
+    out.items.push(w.code);
+    for (const m of askWord(parts, w, known)) {
+      kit.shown(m.x);
+      out.exercises.push(m.x);
+      out.tested.push([...m.tests]);
+      out.items.push(...m.items);
+    }
   });
   return out;
 }

@@ -2,13 +2,13 @@
 
 | 項目 | 内容 |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-27 |
 | 受けた日 | 2026-12-27 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-27 |
+| PR | #1255 |
 | 関係する文書 | [計画](../../計画.md)、[会話の画面](https://github.com/s1300105/nihongo-school/pull/1211#issuecomment-8112680335)、[録音40本](https://github.com/s1300105/nihongo-school/pull/1222#issuecomment-8112745332) |
 
 review-95 の会話の答え16件、review-96 の電話と出会いの画面12通り、review-97 の録音40本の点検を終えました。review-88 は町3の教材の反映待ちで、review-40 は実機の画面キーボードでの確認が残っています。この間に進められる仕事を nihongo-review の節に足してください。

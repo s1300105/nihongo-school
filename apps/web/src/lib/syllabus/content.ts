@@ -683,7 +683,7 @@ export async function buildPlace(
   }
   if (file.call) built.call = await buildCall(file.call, where, checked, errors, "call", (text) => tag(text, place.seq));
   if (file.meet) {
-    if (file.call) errors.push(`${where} 電話のある場所に出会いは置かない（続けて会話が二つになる）`);
+    if (file.call) errors.push(`${where} 電話のある章に出会いは置かない（続けて会話が二つになる）`);
     const { who, ...rest } = file.meet;
     built.meet = await buildCall({ from: who, ...rest }, where, checked, errors, "meet", (text) => tag(text, place.seq));
   }
@@ -738,7 +738,7 @@ export async function buildPlace(
   if (file.practice !== undefined) {
     const practice = practiceOf(file.practice);
     if (!practice) errors.push(`${where} practice は 1〜${MAX_PRACTICE} の整数（${file.practice}）`);
-    else if (teachesKana) errors.push(`${where} かなを教える場所に practice はまだ使えない`);
+    else if (teachesKana) errors.push(`${where} かなを教える章に practice はまだ使えない`);
     else {
       built.practice = practice;
       for (const w of built.words) {

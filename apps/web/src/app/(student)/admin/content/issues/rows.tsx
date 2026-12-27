@@ -47,7 +47,7 @@ export function IssueRows({ rows: initial, text }: { rows: Row[]; text: string }
               </div>
               <div className="flex shrink-0 gap-2">
                 <Link href={`/admin/content/${r.placeId}${r.n ? `?n=${r.n}` : ""}`} className="inline-flex items-center gap-1 rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-extrabold text-stone-600 hover:bg-stone-200">
-                  <ExternalLink className="size-3" aria-hidden /> {r.n ? "レッスンを開く" : "場所を開く"}
+                  <ExternalLink className="size-3" aria-hidden /> {r.n ? "レッスンを開く" : "章を開く"}
                 </Link>
                 <button type="button" disabled={pending} onClick={() => toggle(r)} className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-extrabold text-stone-600 hover:bg-stone-200">
                   {r.review.resolved ? "未対応に戻す" : "対応済みにする"}

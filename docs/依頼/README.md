@@ -38,10 +38,8 @@
 | 2026-12-27 | app → content | [`docs/教材の構成.md` の、録音の直し方の説明を今の動きに合わせてください](content/2026-12-27_appからcontent_教材の構成の録音の直し方の説明.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [練習の例文の妖怪の名前を、日本人の名前（田中さん など）に替えてください](content/2026-12-27_appからcontent_練習の例文を日本人の名前にする.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [文法の説明の「next lesson」を、Lesson の分け方に左右されない言い方にしてください](content/2026-12-27_appからcontent_説明の中のnext_lessonの言い回し.md) | 受けた | 2026-12-27 |
-| 2026-12-27 | app → review | [n5-2-7 の例文の下書き 70 文の自然さを点検してほしい](review/2026-12-27_appからreview_n5-2-7の例文の下書きの自然さの点検.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | assets → app | [地面の軽量化の前提になる2件を順に点検してほしい](app/2026-12-27_assetsからapp_地面の軽量化に先立つ2件の点検.md) | 出した | — |
 | 2026-12-27 | content → app | [「これ」の説明を確かめるテストを、新しい文に合わせてください（#1273 の CI が止まっています）](app/2026-12-27_contentからapp_これの説明の確かめを新しい文に.md) | 出した | — |
-| 2026-12-27 | content → review | [例文に出る町の人の決まりと、n5-2 の例文（#1278）の点検](review/2026-12-27_contentからreview_例文に出る町の人とn5-2の例文の点検.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | review → content | [n4-7-9 の電話で「いつ退院しますか」を別解に加えてください](content/2026-12-27_reviewからcontent_御主人の退院を尋ねる電話の別解.md) | 受けた | 2026-12-27 |
 
 ## 済み・取り下げ
@@ -61,6 +59,7 @@
 | 2026-12-27 | review → app | [n5-3 の「町」と「何時」の録音を文と札でそろえてください](app/2026-12-27_reviewからapp_n5-3の町と何時の録音.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
 | 2026-12-27 | content → review | [茶畑の里（Town 4）に足した例文（#1204・#1212・#1218）の点検](review/2026-12-27_contentからreview_茶畑の里の例文の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1204](https://github.com/s1300105/nihongo-school/pull/1204)・[#1212](https://github.com/s1300105/nihongo-school/pull/1212)・[#1218](https://github.com/s1300105/nihongo-school/pull/1218) |
 | 2026-12-27 | content → review | [単語カードの説明の残り 22 件（#1093 に追加）の点検](review/2026-12-27_contentからreview_単語カードの説明の残り22件の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1093](https://github.com/s1300105/nihongo-school/pull/1093) |
+| 2026-12-27 | content → review | [例文に出る町の人の決まりと、n5-2 の例文（#1278）の点検](review/2026-12-27_contentからreview_例文に出る町の人とn5-2の例文の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1278](https://github.com/s1300105/nihongo-school/pull/1278) |
 | 2026-12-27 | content → review | [会話の言い換えを足した直し（#1160）の点検](review/2026-12-27_contentからreview_会話の言い換えの別解の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1160](https://github.com/s1300105/nihongo-school/pull/1160) |
 | 2026-12-27 | content → review | [「から始まる」の説明と、例文 2 つの直し（#1122）の点検](review/2026-12-27_contentからreview_から始まるの説明と例文2つの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1122](https://github.com/s1300105/nihongo-school/pull/1122) |
 | 2026-12-27 | content → app | [会話の別解を足した所で、意味の違う答えが通る 6 件も見てください](app/2026-12-27_contentからapp_別解を足した会話で意味の違う答えが通る6件.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
@@ -79,6 +78,7 @@
 | 2026-12-27 | app → review | [n5-3-2「十時半じゃないです。今、十時四十分ですよ。」の録音の聞き直しをお願いします](review/2026-12-27_appからreview_十時半の録音の再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1255](https://github.com/s1300105/nihongo-school/pull/1255) |
 | 2026-12-27 | app → review | [#1267（出た回数と出会いの少なさで文を選ぶ）の点検をお願いします](review/2026-12-27_appからreview_出題の選び方の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1267](https://github.com/s1300105/nihongo-school/pull/1267) |
 | 2026-12-27 | app → review | [#1166 で作り直した録音のうち、高低が気になる 21 本の試聴](review/2026-12-27_appからreview_作り直した録音の気になる21本の試聴.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
+| 2026-12-27 | app → review | [n5-2-7 の例文の下書き 70 文の自然さを点検してほしい](review/2026-12-27_appからreview_n5-2-7の例文の下書きの自然さの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1280](https://github.com/s1300105/nihongo-school/pull/1280) |
 | 2026-12-27 | app → review | [#1257（全部かなの読みの指定の直し）の点検をお願いします](review/2026-12-27_appからreview_1257の読みの指定の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1257](https://github.com/s1300105/nihongo-school/pull/1257) |
 | 2026-12-27 | app → review | [#1234（話す答えの採点の直し）の点検をお願いします](review/2026-12-27_appからreview_1234の話す採点の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1234](https://github.com/s1300105/nihongo-school/pull/1234) |
 | 2026-12-27 | app → review | [#1234（話す答えの採点の直し）の再点検をお願いします](review/2026-12-27_appからreview_1234の再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1234](https://github.com/s1300105/nihongo-school/pull/1234) |

@@ -30,7 +30,7 @@
     ["あの家族のお姉さんは店の人です。", "The older sister in that family works at a shop."],
     ["お姉さんにこの写真を見せてください。", "Please show this photo to your older sister.", ["この写真をお姉さんに見せてください。"]],
     ["お姉さんも日本語が上手ですね。", "Your older sister is good at Japanese too, isn't she?"],
-    ["中村さんは、あの家族のお姉さんの名前を知っています。", "Nakamura knows the name of the older sister in that family."],
+    ["きつねさんは、お姉さんの名前を知っています。", "Kitsune knows your older sister's name."],
     ["おじいさんとおばあさんは、ここに住んでいます。", "Grandpa and Grandma live here.", ["おばあさんとおじいさんは、ここに住んでいます。"]],
     ["おじいさんは毎朝、船を洗います。", "Grandpa washes the boat every morning.", ["おじいさんは船を毎朝洗います。", "毎朝、おじいさんは船を洗います。"]],
     ["おじいさんは新聞を読みます。", "Grandpa reads the newspaper."],

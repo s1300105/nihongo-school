@@ -111,8 +111,24 @@ const HAS_KANJI = /[一-鿿々]/;
  */
 export function gateText(text: string, gate: ScriptGate | null | undefined): string {
   if (!gate) return text;
-  const pieces = gate.readings.get(text) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
+  const pieces = tilesOf(text, gate) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
   return gatePieces(text, pieces, gate);
+}
+
+/** The lesson's readings of a text. What they leave out of it (more than a stop or a space) is cut from the text itself,
+ * so that no words are lost and each stop stays by its own word. */
+function tilesOf(text: string, gate: ScriptGate): [string, string][] | undefined {
+  const tiles = gate.readings.get(text);
+  if (!tiles) return undefined;
+  const out: [string, string][] = [];
+  let from = 0;
+  for (const tile of tiles) {
+    const i = text.indexOf(tile[0], from);
+    if (i < 0) return tiles; // (not the text's own)
+    out.push(...cut(text.slice(from, i), gate), tile);
+    from = i + tile[0].length;
+  }
+  return [...out, ...cut(text.slice(from), gate)];
 }
 
 /** Splits a text the lesson has no readings for into the words it knows (longest first), the rest char by char. */
@@ -157,13 +173,13 @@ export function gateLoose(text: string, gate: ScriptGate | null | undefined): st
  * highlight covers every piece the word touches. Null when the text has no readings (show it in parts then).
  */
 export function gateMarked(text: string, at: number, mark: string, gate: ScriptGate): { before: string; mark: string; after: string } | null {
-  const pieces = gate.readings.get(text);
+  const pieces = tilesOf(text, gate);
   if (!pieces) return null;
   const whole = gatePieces(text, pieces, gate);
   if (whole === text) return { before: text.slice(0, at), mark, after: text.slice(at + mark.length) };
   const shown = gateShown(pieces, gate);
-  const sep = shown.romaji ? " " : "";
-  const end = whole.slice(shown.parts.join(sep).length);
+  const gaps = gapsOf(text, pieces, shown.romaji);
+  const end = whole.slice(joined(shown.parts, gaps, 0, pieces.length).length);
   let from = 0;
   const hit: boolean[] = [];
   for (const [surface] of pieces) {
@@ -175,11 +191,38 @@ export function gateMarked(text: string, at: number, mark: string, gate: ScriptG
   const first = hit.indexOf(true);
   const last = hit.lastIndexOf(true);
   if (first < 0) return null;
-  const join = (a: number, b: number) => shown.parts.slice(a, b).join(sep);
-  const before = join(0, first);
-  const after = join(last + 1, pieces.length);
-  return { before: before ? before + sep : "", mark: join(first, last + 1), after: (after ? sep + after : "") + end };
+  const join = (a: number, b: number) => joined(shown.parts, gaps, a, b);
+  const before = first ? join(0, first) + gaps[first - 1] : "";
+  const after = last + 1 < pieces.length ? gaps[last] + join(last + 1, pieces.length) : "";
+  return { before, mark: join(first, last + 1), after: after + end };
 }
+
+const STOPS: Record<string, string> = { "。": ".", "、": ",", "？": "?", "！": "!" };
+
+/**
+ * What stands between each piece and the next: the 。 or 、 the text has there, which the pieces leave out
+ * (そうですか。きつねです。 → sou desu ka. kitsune desu.), and a space in romaji.
+ */
+function gapsOf(text: string, pieces: [string, string][], romaji: boolean): string[] {
+  const space = romaji ? " " : "";
+  let from = 0;
+  let lost = false;
+  const ends = pieces.map(([surface]) => {
+    const i = lost ? -1 : text.indexOf(surface, from);
+    lost = i < 0; // (pieces that are not the text's own: no telling where its stops go)
+    if (lost) return null;
+    from = i + surface.length;
+    return { start: i, end: from };
+  });
+  return pieces.slice(1).map((_, i) => {
+    const [a, b] = [ends[i], ends[i + 1]];
+    const between = a && b ? text.slice(a.end, b.start).replace(/[^。、？！?!]/g, "") : "";
+    return (romaji ? [...between].map((c) => STOPS[c] ?? c).join("") : between) + space;
+  });
+}
+
+/** Pieces `a` to `b` with what stands between them. */
+const joined = (parts: string[], gaps: string[], a: number, b: number) => parts.slice(a, b).map((p, i) => (i ? gaps[a + i - 1] : "") + p).join("");
 
 function gateShown(pieces: [string, string][], gate: ScriptGate): { parts: string[]; romaji: boolean } {
   const h = allKnown(gate.known, "h");
@@ -204,5 +247,5 @@ function gatePieces(text: string, pieces: [string, string][], gate: ScriptGate):
   const { parts: shown, romaji } = gateShown(pieces, gate);
   // Keep the sentence's end punctuation, which the pieces leave out.
   const end = /[。？！?!、]$/.test(text) && !pieces.some(([s]) => /[。？！?!]$/.test(s)) ? text.slice(-1) : "";
-  return romaji ? `${shown.join(" ")}${end ? (end === "。" ? "." : end === "？" ? "?" : end) : ""}` : `${shown.join("")}${end}`;
+  return joined(shown, gapsOf(text, pieces, romaji), 0, pieces.length) + (romaji ? STOPS[end] ?? end : end);
 }

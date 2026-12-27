@@ -36,8 +36,10 @@ select is((select array_agg(studied order by day) from public.my_week()), '{f,f,
 select is((select count(*)::int from public.xp_events), 0, 'nothing earns XP');
 select is((select count(*)::int from public.student_achievements), 0, 'nor an achievement');
 select is((select count(*)::int from public.league_members), 0, 'nor joins a league');
-select throws_ok($$ select public.buy('streak_freeze') $$, 'P0001', 'the shop is closed', 'the shop sells nothing');
-select is((select coins from public.my_game()), 10, 'and takes no cucumbers');
+select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace
+  and proname in ('buy', 'grant_xp', 'join_league', 'my_league', 'my_last_league', 'close_league_week', 'league_week', 'league_moves', 'my_week_xp', 'my_achievements', 'check_achievements', 'achievement_metric')),
+  0, 'and nothing is left that gives XP, runs a league or keeps the shop');
+select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and prosrc ~ 'league_week|grant_xp|check_achievements|join_league'), 0, 'nor calls it');
 select throws_ok($$ insert into public.study_days (student_id, day) values (auth.uid(), current_date - 1) $$,
                  '42501', null, 'students cannot write the days they studied');
 select throws_ok($$ select public.mark_studied(auth.uid()) $$, '42501', null, 'nor mark one');

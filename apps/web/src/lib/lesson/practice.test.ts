@@ -56,7 +56,7 @@ describe("the order of a place's lessons", () => {
   });
 });
 
-describe("what each square of a set is for", () => {
+describe("what each square of a place is for", () => {
   const tiles = (index: number) => {
     const own = pickOwn(tea().content, tea().content.sentences, index, 7, 1);
     return own.reduce((n, a) => n + a.s.tiles.length, 0) / own.length;

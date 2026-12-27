@@ -15,8 +15,15 @@ describe("gradesFrom", () => {
     expect(gradesFrom([["A", "A"], ["A"]], [false, true]).get("A")).toBe(2);
   });
   it("counts only the right answers for what a question merely uses", () => {
-    const g = gradesFrom([["A", "U"], ["A", "V"], ["B", "V"]], [false, true, false], new Set(["U", "V"]));
+    const g = gradesFrom([["A", "U"], ["A", "V"], ["B", "V"]], [false, true, false], [["U"], ["V"], ["V"]]);
     expect([g.get("A"), g.has("U"), g.get("V"), g.get("B")]).toEqual([2, false, 3, 1]);
+  });
+  // review of #1020 (2026-12-26): 音楽 was only there on one page (its が asked about) and asked about on another
+  it("goes by the questions that ask about an item, not by those that only use it", () => {
+    const tested = [["G", "音楽"], ["音楽"]], used = [["音楽"], []];
+    expect(gradesFrom(tested, [false, true], used).get("音楽")).toBe(3);
+    expect(gradesFrom(tested, [true, false], used).get("音楽")).toBe(1);
+    expect(gradesFrom(tested, [true, null], used).get("音楽")).toBe(3); // (the one that asks was skipped)
   });
 });
 

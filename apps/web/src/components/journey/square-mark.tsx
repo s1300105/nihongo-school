@@ -1,17 +1,17 @@
 import { Check, Lock, MoreHorizontal, Play } from "lucide-react";
 import { BrushRing } from "./brush-ring";
 import type { Stop } from "@/lib/journey";
-import type { SetColor } from "./squares";
+import type { PlaceColor } from "./squares";
 
 export type SquareState = Stop["state"];
 
 /**
  * A square of the map (筆の丸, the user's choice of 2026-12-23): a round piece of washi with one stroke of the brush in
- * the set's colour, which goes further round with every lesson done and closes when the square is. One still locked has
+ * the place's colour, which goes further round with every lesson done and closes when the square is. One still locked has
  * a thin line alone. Fills its parent, which gives the size and says the state to a screen reader. With a `label` it is
  * the button into the next lesson: a mark to play, with the word in it.
  */
-export function SquareMark({ state, color, done, of, label }: { state: SquareState; color: SetColor; done: number; of: number; label?: string }) {
+export function SquareMark({ state, color, done, of, label }: { state: SquareState; color: PlaceColor; done: number; of: number; label?: string }) {
   const waiting = state === "locked" || state === "soon";
   const Icon = state === "done" ? Check : state === "locked" ? Lock : state === "soon" ? MoreHorizontal : Play;
   const ink = waiting ? color.faint : color.main;

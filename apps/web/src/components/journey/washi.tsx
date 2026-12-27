@@ -1,5 +1,5 @@
 import { SquareMark } from "./square-mark";
-import { setColor } from "./squares";
+import { placeColor } from "./squares";
 
 /** A card of washi over the map: the paper of the squares, with its shadow (the place and the size are the caller's). */
 export const WASHI = "rounded-[1.75rem] bg-[#fffaf0] text-[#3d3222] shadow-[0_6px_14px_rgba(20,12,4,0.45)]";
@@ -17,7 +17,7 @@ export function BrushNext({ label, onClick }: { label: string; onClick: () => vo
     >
       {label}
       <span className="size-13 shrink-0">
-        <SquareMark state="current" color={setColor()} done={1} of={1} />
+        <SquareMark state="current" color={placeColor()} done={1} of={1} />
       </span>
     </button>
   );

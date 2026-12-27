@@ -14,6 +14,7 @@ export type Reward = {
   coins: number;
   streak: number;
   streak_before: number;
+  due_left?: number; // after a review: what is still due, when it is enough for another one
 };
 
 /** my_week(): the last seven days, oldest first, and which of them were studied. */

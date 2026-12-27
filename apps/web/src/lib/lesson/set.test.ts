@@ -56,6 +56,31 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       });
   });
 
+  it("follows an earlier word never met with sentences that have it, in the steps of a new word", () => {
+    // (あなた of Kappa's Pond, met by no one who skipped it: the user's report on 2-1)
+    const p = market()[0];
+    const at = places.indexOf(p);
+    const earlier = places.slice(Math.max(0, at - 8), at);
+    const you = earlier.flatMap((q) => q.content.words).find((w) => w.label === "あなた")!;
+    const seen = standardSeen(earlier, p.seq);
+    seen.delete(you.code);
+    let shown = 0;
+    for (const lesson of ORDER)
+      for (const seed of [1, 2, 3]) {
+        const l = buildSetLesson({ place: p, earlier, back: [], before: p.before, seen, waiting: new Map(), lesson, firstTime: seed === 1, seed });
+        const k = l.exercises.findIndex((x) => x.kind === "intro" && x.phrase.code === you.code);
+        if (k < 0) continue;
+        shown++;
+        const steps = l.exercises.slice(k, k + 4);
+        expect(steps.map(nameOf)).toEqual(["intro", "meaning", "comprehend", "build"]);
+        for (const x of steps.slice(2)) expect(JSON.stringify(x.kind === "build" ? x.answer : x)).toContain("あなた");
+        expect(steps[2].kind === "comprehend" && steps[2].lines[0].ja).not.toBe(steps[3].kind === "build" && steps[3].answer);
+        expect(l.tested).toHaveLength(l.exercises.length);
+        expect(l.shared).toHaveLength(l.exercises.length);
+      }
+    expect(shown).toBeGreaterThan(0);
+  });
+
   it("has ten kinds of question, and the cards and the scene to read", () => {
     const kinds = new Set(market().flatMap((p) => lessonsOf(p).flatMap((l) => l.exercises.map(nameOf))));
     expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "match", "meaning", "reading", "recall", "say", "story", "type"]);

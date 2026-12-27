@@ -29,6 +29,7 @@ describe("the short names of lessons, kept from students", () => {
   it("are made and shown only in the files known to keep them from students", () => {
     const using = (what: RegExp) => sources.filter((f) => what.test(readFileSync(path.join(SRC, f), "utf8")) && !f.startsWith("app/(student)/admin/")).sort();
     expect(using(/lesson\/code"|\.\/code"/)).toEqual([
+      "lib/admin-names.ts", // (the admins' list of names)
       "lib/journey.ts", // (the map's, with `codes`)
       "lib/server/admin-audio.ts",
       "lib/server/admin-code.ts",
@@ -38,7 +39,7 @@ describe("the short names of lessons, kept from students", () => {
       "lib/town-audio.ts", // (the admins' list of recordings)
     ]);
     expect(using(/lesson-code"/)).toEqual(["app/(play)/call/[id]/page.tsx", "app/(play)/meet/[id]/page.tsx", "app/(play)/place/[id]/page.tsx", "components/journey/map.tsx"]);
-    expect(using(/admin-pages"|admin-audio"|town-audio"/).filter((f) => !/^lib\/(server\/admin-|admin-|listening|town-audio)/.test(f))).toEqual([]);
+    expect(using(/admin-pages"|admin-audio"|admin-names"|town-audio"/).filter((f) => !/^lib\/(server\/admin-|admin-|find-names|listening|town-audio)/.test(f))).toEqual([]);
     expect(using(/codes: /).filter((f) => f.startsWith("app/"))).toEqual(["app/(student)/home/page.tsx"]);
     expect(readFileSync(path.join(SRC, "app/(student)/home/page.tsx"), "utf8")).toContain("codes: isAdmin(s.roles)");
   });

@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-27 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-27 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [PR #1285](https://github.com/s1300105/nihongo-school/pull/1285)、[PR #1278](https://github.com/s1300105/nihongo-school/pull/1278)、[PR #1122](https://github.com/s1300105/nihongo-school/pull/1122)、[PR #1060](https://github.com/s1300105/nihongo-school/pull/1060)、[PR #1199](https://github.com/s1300105/nihongo-school/pull/1199) |
@@ -19,3 +19,8 @@
 4. **#1199（呼び名）**：文書と道具だけです。
 
 #1295 と #1227 は、review の点検を待っています。
+
+## nihongo-app から（2026-12-27）
+
+- #1285 と #1278 を `main` に入れました。#1278 の教材と録音 489 本も本番に入れ、「佐藤」などの名前の読みを機械で確かめました。
+- #1122・#1199・#1060 は、[content への依頼](../content/2026-12-27_appからcontent_ぶつかった2件と町3の例文.md) に書きました。

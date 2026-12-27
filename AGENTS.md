@@ -125,7 +125,7 @@ python3 -I tools/syllabus/check_n5.py --write   # Town と Chapter への割り�
 python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
 
-- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch*.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
 
 ## 6. 画面の場所（apps/web/src/app）
 

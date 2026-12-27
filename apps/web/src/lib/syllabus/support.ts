@@ -2,8 +2,7 @@
  * The supporting words of a sentence (docs/教材の構成.md, 3.7; the user, 2026-12-27): a question has one main word, the
  * one it teaches or asks, and the others that make up its sentence come evenly from all that was learned before, so that
  * the same few are not used again and again. What everyday Japanese uses all the time is not counted, and a natural
- * sentence comes before an even one. Used to choose a question's sentence (lib/lesson/set.ts) and to list the words the
- * content should use more (scripts/support-words.ts). Pure.
+ * sentence comes before an even one. Used to list the words the content should use more (scripts/support-words.ts). Pure.
  */
 import type { BuiltSentence, BuiltWord } from "./content";
 

@@ -92,10 +92,11 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、札を並べる問題の足りない別解の候補（`orders.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、札を並べる問題の足りない別解の候補（`orders.ts`）、例文に使う単語と、書いた文の点検（`support-words.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、Town と Chapter への割り当て（`n5/places.txt`）、Chapter ごとの教材 | CSV・JSON |
+| `content/drafts/` | ユーザーの最終点検を待つ例文の下書き（[教材の構成.md](docs/教材の構成.md) の 3.7 節）。どの担当も書いてよい | JSON |
 | `content/animations/` | 受け取ったがアプリが読まないアニメーション（保管用） | — |
 | `data/levels/` | N5〜N1 の語彙の一覧（辞書と単語クイズ）。出典は `SOURCES.md` | CSV |
 | `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |

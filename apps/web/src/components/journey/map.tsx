@@ -26,7 +26,7 @@ import { WASHI_QUIET } from "./washi";
 import { Introduction } from "./introduction";
 import type { Quality } from "./look";
 import { pageHeld, whenFree } from "./hold";
-import { KAPPA_W, loadRegion, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
+import { KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
 import { SquareMark } from "./square-mark";
 import { setColor, setSizes, withSquares } from "./squares";
 
@@ -324,7 +324,7 @@ export function JourneyMap({
     };
     if (noMap) {
       goTo.current = (i) => {
-        if (stopsRef.current) window.localStorage.setItem(placeKey(regionId, stopsRef.current), String(i));
+        if (stopsRef.current) rememberPlace(regionId, stopsRef.current, i);
       };
       setWalking(false);
       setReady(true);
@@ -370,21 +370,18 @@ export function JourneyMap({
     setSelected(i);
     goTo.current(i);
   };
-  // Back from the last lesson of a square: the kappa goes on to the next square of the set by itself.
-  const wentOn = useRef(false);
+  // Back from a lesson just finished, the kappa is glad. It stays at the square it was at, done or not: going on to the
+  // next one is the student's to choose (the user, 2026-12-27).
   useEffect(() => {
-    if (!ready || wentOn.current) return;
-    wentOn.current = true;
-    // Back from a lesson just finished, the kappa is glad (unless it walks on at once: the walk comes first).
-    if (window.sessionStorage.getItem(KAPPA_JOY_KEY)) {
-      window.sessionStorage.removeItem(KAPPA_JOY_KEY);
-      kappaMove.current("joy");
-    }
-    const [here, next] = [stops?.[selected], stops?.[selected + 1]];
-    if (arrive || meet || here?.state !== "done" || next?.state !== "current" || !next.part || next.part.n === 1) return;
-    setSelected(selected + 1);
-    goTo.current(selected + 1);
-  }, [ready, stops, selected, arrive, meet]);
+    if (!ready || !window.sessionStorage.getItem(KAPPA_JOY_KEY)) return;
+    window.sessionStorage.removeItem(KAPPA_JOY_KEY);
+    kappaMove.current("joy");
+  }, [ready]);
+  // A lesson opened here: the map opens at its square again, also when the square was never picked on this device (it is
+  // the current one at first, and once it is done the current one is the next).
+  const opened = () => {
+    if (stops) rememberPlace(regionId, stops, selected);
+  };
   // Only the town has a name (the user, 2026-12-23). A square is told from the others by its number, which is said, or
   // written where there is no map to point at it.
   const squareName = (i: number) => `Square ${i + 1} of ${region?.places.length ?? 0}`;
@@ -604,7 +601,7 @@ export function JourneyMap({
             }}
           />
         ) : stops && ready && !journey && !walking && !greeting && !introducing && !playingMovie && stops[selected]?.next ? (
-          <StartButton stop={stops[selected]} />
+          <StartButton stop={stops[selected]} onOpen={opened} />
         ) : null}
         {departing === "movie" && departMovie ? (
           <TownMovie
@@ -673,7 +670,7 @@ export function JourneyMap({
           <div className="min-w-0 flex-1">
             <h2 className="text-2xl font-black">Lessons</h2>
             {stops ? (
-              <StopDetail stop={stops[selected]} />
+              <StopDetail stop={stops[selected]} onOpen={opened} />
             ) : (
             <ul className="mt-2 flex flex-wrap gap-2">
               {[1, 2, 3].map((n) => {
@@ -854,13 +851,14 @@ function NextTownCard({
  * with the word in it. What a lesson of practice trains is on a strip of washi above; how far the lessons are is the
  * stroke of the brush, and read out. On a phone held sideways it stands at the left, off the squares.
  */
-function StartButton({ stop }: { stop: Stop }) {
+function StartButton({ stop, onOpen }: { stop: Stop; onOpen: () => void }) {
   const i = stop.lessons.findIndex((x) => x.href === stop.next);
   const x = stop.lessons[i];
   const verb = !x ? "Start" : x.replay ? "Practice" : x.parts ? "Continue" : "Start";
   return (
     <Link
       href={stop.next!}
+      onClick={onOpen}
       data-start
       className="absolute bottom-3 left-1/2 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-[3.5rem] transition hover:-translate-y-0.5 active:translate-y-0.5 flat:left-3 flat:translate-x-0"
     >
@@ -880,7 +878,7 @@ function StartButton({ stop }: { stop: Stop }) {
 }
 
 /** A place's lessons, each with its parts and a way to play it. */
-function StopDetail({ stop }: { stop?: Stop }) {
+function StopDetail({ stop, onOpen }: { stop?: Stop; onOpen: () => void }) {
   if (!stop || stop.state === "soon") return <p className="mt-1 font-bold text-stone-500">Lessons for this place are coming soon.</p>;
   return (
     <div className="mt-2 space-y-3">
@@ -904,7 +902,7 @@ function StopDetail({ stop }: { stop?: Stop }) {
               {x.code ? <LessonCode code={x.code} className="mt-1.5" /> : null}
             </div>
             {x.href ? (
-              <Link href={x.href} className={`${x.status === "done" ? btn.white : btn.green} ml-auto h-auto px-3 py-1.5 text-sm`}>
+              <Link href={x.href} onClick={onOpen} className={`${x.status === "done" ? btn.white : btn.green} ml-auto h-auto px-3 py-1.5 text-sm`}>
                 {x.replay ? "Practice" : x.parts ? "Continue" : "Start"}
               </Link>
             ) : (

@@ -52,3 +52,11 @@ export const sentencesFor = (above: number) => Math.min(MOST_SENTENCES, Math.max
 const LEAST_SENTENCES = 5;
 /** (30 first: from town 4 on a Chapter's first time through asks some 35 different sentences in all) */
 const MOST_SENTENCES = 15;
+
+const PERSON = "友達|先生|学生|生徒|[^、。]*さん|[^、。]*人|私|あなた|警官|医者|子供|[^、。]*の子|家族|両親|父|母|兄|姉|弟|妹|みんな";
+const PLACE = "ここ|そこ|あそこ|トイレ|お手洗い|入口|出口|店|八百屋|駅|町|村|道|橋|角|交番|会社|公園|映画館|図書館|郵便局|レストラン|喫茶店|銀行|お寺|神社|病院|学校|大学|教室|ホテル|家|うち|アパート|部屋|台所|玄関|庭|上|(?<!以)下|中|外|前|後ろ|隣|横|近く|そば|右|左|向こう";
+const PERSON_IS_PLACE = new RegExp(`(?:^|[、。])(?:[^、。]*の)?(?:${PERSON})[はも][^、。はもがを]*?(?:${PLACE})(?:です|でした|じゃないです|じゃなかったです)`);
+
+/** Whether a sentence says that someone "is" a place (友達はトイレです): understood as an answer, but odd by itself (the
+ * user, 2026-12-27). Where someone is, is said with 〜にいます; to ask 先生はどこですか is fine. */
+export const personIsPlace = (ja: string) => PERSON_IS_PLACE.test(ja);

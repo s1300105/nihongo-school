@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { adapt, type Quality, savedQuality, startUp } from "./look";
+import { adapt, pixelRatio, type Quality, savedQuality, startUp } from "./look";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -92,5 +92,23 @@ describe("the first frames", () => {
   it("is not misled by getting ready, the first drawing or one hitch", () => {
     expect(judge([1.2, 0.8, 0.016, 0.3, 0.3])).toEqual([false]);
     expect(judge([1.2, 0.8, 0.3, 0.016, 0.3])).toEqual([false]);
+  });
+});
+
+describe("pixelRatio", () => {
+  it("keeps the screen's own points, up to two to a pixel, on a map of the usual size", () => {
+    expect(pixelRatio(1, 604, 556, false)).toBe(1);
+    expect(pixelRatio(2, 604, 556, false)).toBe(2);
+    expect(pixelRatio(3, 390, 520, false)).toBe(2); // a phone
+  });
+  it("draws a large map on a fine screen with no more points than the limit, and never under one to a pixel", () => {
+    const r = pixelRatio(2, 1240, 760, false);
+    expect(r).toBeGreaterThan(1.4);
+    expect(1240 * 760 * r * r).toBeLessThanOrEqual(2_000_001);
+    expect(pixelRatio(2, 2400, 1300, false)).toBe(1);
+    expect(pixelRatio(0.8, 2400, 1300, false)).toBe(0.8); // zoomed out
+  });
+  it("leaves the journey as it is", () => {
+    expect(pixelRatio(2, 1850, 930, true)).toBe(2);
   });
 });

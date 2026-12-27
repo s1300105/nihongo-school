@@ -106,7 +106,7 @@ export const NAME_GROUPS: NameGroup[] = [
     id: "lessons",
     title: "Lesson の組み立て",
     about: "どの Lesson に何を出すかを決めるときに使う呼び名です。",
-    source: "docs/教材の構成.md の 1〜3.6 節、docs/ゲームと学び方.md",
+    source: "docs/教材の構成.md の 1〜3.7 節、docs/ゲームと学び方.md",
     names: [
       { name: "使う語", what: "自分で言えるまで練習する語", code: 'tier: "use"' },
       { name: "わかる語", what: "読んだり聞いたりしてわかればよい語。書かせない", was: "知っていればよい語", code: 'tier: "know"' },
@@ -117,6 +117,10 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "Practice（慣れる）", what: "2 つ目の Square の役割。同じ語を、聞く・穴埋め・組み立てで使う（市場町では 1 つ目と同じ形で、残り半分の新しい語を習う）", code: 'aim: "practice"' },
       { name: "Use（使う）", what: "3 つ目の Square の役割。長い文と会話で使う", code: 'aim: "use"' },
       { name: "前の問題", what: `その Chapter の語も文法も入っていない、おさらいの問題。8 Lesson の型の、新しい語のない Lesson では、Square の順に ${PAST.join("・")}%`, code: "PAST" },
+      { name: "メインの単語", what: "1 つの問題で教える・確かめる 1 語", example: "「そこの果物は全部百円です。」では「そこ」" },
+      { name: "わき役の単語", what: "メインの単語のほかに文を作る、前の Chapter で習った語。過去の語からまんべんなく使う。「私」「行く」「この」のような、よく使う単語は数えない", code: "lib/syllabus/support.ts", example: "「そこの果物は全部百円です。」では「果物」と「全部」" },
+      { name: "出番率", what: "わき役で出た回数を、習ってからの Chapter の数で割った数。低い語から使う", code: "supportRates" },
+      { name: "例文の下書き", what: "最終点検を待つ例文。通った文だけを教材に入れる", code: "content/drafts/" },
       { name: "自分で作る問題", what: "選ぶだけでなく、並べる・打つ・声で言う問題", was: "アウトプット" },
       { name: "別解", what: "正解として認める、別の並べ方や言い方", code: "accepted" },
       { name: SCOPE_LABEL.shared, what: "どの生徒でも中身と順番が同じ Screen。1 度確認すればよい", code: "scope: shared" },
@@ -221,6 +225,7 @@ export const NAME_GROUPS: NameGroup[] = [
     names: [
       { name: "教材の確認", what: `Screen ごとに「問題なし／問題あり」を記録する。問題の種類：${ISSUES.map(([, l]) => l).join("、")}`, code: "content_reviews" },
       { name: "素材", what: "教材の確認で Screen の下に並ぶ、その Chapter の語・文法・例文" },
+      { name: "例文の最終点検", what: "例文を単語ごとに並べ、おかしい文にチェックを入れる。新しい例文は、問題なしにした文だけが教材に入る", code: "/admin/sentences" },
       { name: "録音の聞き取り点検", what: `録音を続けて聞き、変な物に「直す」を付ける。おかしい所：${AUDIO_ISSUES.map(([, l]) => l).join("、")}`, code: "audio_checks" },
       { name: "怪しい録音", what: "機械の点検で、読みや高低がおかしいかもしれないと出た録音", code: "doubt" },
       { name: "Lesson が組み立てる文", what: "語を入れ替えて、アプリが自動で作る文の録音", code: "made-up" },

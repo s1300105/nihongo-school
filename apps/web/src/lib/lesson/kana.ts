@@ -3,6 +3,7 @@
  * answers are compared by sound, so katakana, hiragana and a long-vowel mark all count (コーヒー = こおひい).
  */
 import { rubyOf } from "@/lib/furigana";
+import { respelled } from "./respell";
 
 const TABLE: Record<string, string> = {
   a: "あ", i: "い", u: "う", e: "え", o: "お",
@@ -181,8 +182,14 @@ export const saidRight = (heard: readonly string[], answers: readonly string[], 
  * Numbers heard as digits are read both ways (withNumbersRead), and each step also compares the line and what was
  * heard with their counted numbers written as digits (numbersAsDigits), so 6つ is 六つ and 8つ is not
  * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
+ * What was heard is judged once more with the words of the same sound written as the answers write them (respell.ts).
  */
 export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[], needs: readonly (readonly [string, string])[] = []): boolean {
+  if (saidLineAs(heard, answers, wrong, needs)) return true;
+  const again = respelled(heard, answers, wrong);
+  return !!again && saidLineAs(again, answers, wrong, needs);
+}
+function saidLineAs(heard: readonly string[], answers: readonly string[], wrong: readonly string[], needs: readonly (readonly [string, string])[]): boolean {
   const right = answers.map(bySound);
   const inReading = readingsIn(right);
   const wrongReading = readingsIn(wrong.map(bySound));

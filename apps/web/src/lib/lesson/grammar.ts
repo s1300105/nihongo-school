@@ -42,7 +42,7 @@ type Content = Pick<BuiltPlace, "grammar" | "sentences" | "dialogue" | "words">;
 
 /** `places`: this rank's up to this one, in order. `known`: the points taught by this lesson. `fresh`: those it brings.
  * `later`: the words not taught yet, which a point's name leaves out. */
-export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>, later: readonly Pick<BuiltPlace["words"][number], "label" | "reading">[] = []): LessonGrammar {
+export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>, later: readonly Pick<BuiltPlace["words"][number], "label" | "reading" | "pos">[] = []): LessonGrammar {
   const points = new Map(places.flatMap((p) => p.grammar).map((g, at) => [g.code, { g, at }] as const));
   const inText = new Map<string, Set<string>>();
   const tag = (ja: string, grammar: readonly (readonly string[])[]) => {

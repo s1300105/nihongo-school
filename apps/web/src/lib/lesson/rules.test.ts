@@ -108,10 +108,17 @@ describe("the rules of a place's lessons", () => {
   it("holds back a sentence of an explanation until its words are taught", () => {
     const at = (lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === 2)!.content, lesson, []);
     const [yen, price] = [(l: number) => at(l).words.find((w) => w.label === "円")!.note, (l: number) => at(l).grammar[0].explain];
-    expect(yen(2)).toBe("Yen. Written ¥ in shops.");
-    expect(yen(5)).toContain("百円");
+    // (円's card comes just before 百's, in the same lesson)
+    expect(yen(5)).toBe("Yen. Written ¥ in shops.");
+    expect(yen(6)).toContain("百円");
     expect(price(2)).toBe("いくらですか asks the price.");
-    expect(price(5)).toContain("You answer with a number and 円 (yen): 百円です.");
+    expect(price(5)).toBe("いくらですか asks the price. You answer with a number and 円 (yen): 百円です.");
+    expect(price(6)).toContain("Big numbers: 百 is 100, 千 is 1,000");
+    const point = (number: number, lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === number)!.content, lesson, []).grammar[0];
+    expect(point(1, 1).explain).toBe("これ is a thing near me (the speaker). They take は like any noun: これは〜です.");
+    expect(point(1, 6).explain).toContain('どれ asks "which one?".');
+    expect(point(7, 1).explain).toMatch(/^ここ is "here", そこ is "there" \(near the other person\)\. ここは店です/);
+    expect(point(9, 1).explain).toMatch(/^When you speak politely, verbs end in ます: 食べます \(eat\), 買います \(buy\), 売ります \(sell\)\./);
     expect(names("日本語です。", ["本"], ["日本語"])).toBe(false);
     expect(names("六本です。", ["本"], ["日本語"])).toBe(true);
   });
@@ -138,6 +145,29 @@ describe("the rules of a place's lessons", () => {
     expect(count(2)[0]).toBe("一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things.");
   });
 
+  it("makes squares 1 and 2 the same: half the words on each, and the same questions", () => {
+    for (const p of ruled()) {
+      const on = (from: number) => newIn(p, from).length + newIn(p, from + 1).length;
+      expect(on(0) - on(3), `2-${p.number}`).toBeGreaterThanOrEqual(0);
+      expect(on(0) - on(3), `2-${p.number}`).toBeLessThanOrEqual(2);
+      expect(p.lessons[5].exercises.map(kindOf)).toEqual(p.lessons[2].exercises.map(kindOf));
+      // (a new word's steps are the same too: but for これ, which has one sentence)
+      if (p.number > 1) expect(new Set(p.lessons.slice(3, 5).flatMap((l) => l.exercises.map(kindOf)))).toEqual(new Set(p.lessons.slice(0, 2).flatMap((l) => l.exercises.map(kindOf))));
+    }
+  });
+
+  it("does not ask the same sentences over and over", () => {
+    const sentences = (x: Exercise) => (x.kind === "build" ? [x.answer] : x.kind === "choice" && x.promptJa ? [x.prompt] : x.kind === "comprehend" && x.lines.length === 1 ? [x.lines[0].ja] : "say" in x && x.say ? [x.say] : []);
+    for (const p of ruled())
+      for (const [from, to] of [[0, 3], [3, 6], [6, 10]]) {
+        const asked = p.lessons.slice(from, to).flatMap((l) => l.exercises.flatMap(sentences)).filter((s) => /。/.test(s));
+        const most = Math.max(...asked.map((s) => asked.filter((x) => x === s).length));
+        // (これ and パン alone make eleven sentences: the first place's square 1 has few)
+        expect(most, `2-${p.number}, lessons ${from + 1}-${to}`).toBeLessThanOrEqual(3);
+        expect(new Set(asked).size / asked.length, `2-${p.number}, lessons ${from + 1}-${to}`).toBeGreaterThan(p.number === 1 && !from ? 0.6 : 0.8);
+      }
+  });
+
   it("asks other words in each run said from English of the last lesson", () => {
     for (const p of ruled()) {
       const runs = p.lessons.at(-1)!.exercises.flatMap((x) => (x.kind === "recall" ? [x.items.map((i) => i.text)] : []));
@@ -157,7 +187,7 @@ describe("the rules of a place's lessons", () => {
         }
       });
     // (their only sentence is the one just heard: it is put in order after the next word's questions)
-    expect(other).toEqual(["2-1-1 これ", "2-1-1 それ", "2-1-1 あれ"]);
+    expect(other).toEqual(["2-1-1 これ"]);
   });
 
   it("asks each new word four times or more in its lesson, once at least after other words came", () => {
@@ -199,6 +229,6 @@ describe("the rules of a place's lessons", () => {
   });
 
   it("calls a lesson with new words by its number alone on the map", () => {
-    expect(ORDER.map((l) => lessonName(l, 7, NEW_LESSONS.slice(0, 3)))).toEqual([null, null, "Read", null, "Fill the gap", "Build sentences", "Longer reading", "Longer listening", "Speak and write", null]);
+    expect(ORDER.map((l) => lessonName(l, 7, NEW_LESSONS))).toEqual([null, null, "Practice", null, null, "Practice", "Longer reading", "Longer listening", "Speak and write", null]);
   });
 });

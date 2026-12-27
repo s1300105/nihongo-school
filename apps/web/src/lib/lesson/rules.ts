@@ -25,19 +25,45 @@ export const PAST = [20, 30, 40] as const;
 /** The places before this one whose words take half of those questions; the other half is for all before them. */
 export const RECENT = 3;
 
-/** How many lessons bring a place's new words. */
-export const newLessons = (words: number) => Math.min(NEW_LESSONS.length, Math.max(1, Math.ceil(words / NEW_WORDS)));
+/** How many lessons bring a place's new words: all four, so that every place's squares 1 and 2 are the same (the user,
+ * 2026-12-27), half its words on each. */
+export const newLessons = (words: number) => Math.min(NEW_LESSONS.length, Math.max(1, words));
 
 /** Whether what a place teaches in lesson `at` is taught by the end of `lesson` (lesson 3 ends the place). */
 export const taughtBy = (at: number, lesson: number) => lesson === 3 || at <= lesson;
 
 /** Sentences a lesson's new word needs without a point, for the point to wait for a later lesson. */
 const WITHOUT = 2;
+/** The sentences to put in order that the first lesson has for each of its words, for the words to keep their order. */
+const EACH = 3;
+const PIECES = 3;
 
 /** A place's words and grammar shared out over the lessons that may bring them: the words in their order, as evenly as
  * can be, and one new point to a lesson, unless a lesson's words have hardly a sentence without it (買う: 〜ます, を).
  * Its content is made for two such lessons (lib/syllabus/content.ts), which is what every other place keeps. */
 export function shareOut<T extends BuiltPlace>(content: T): T {
+  const plain = shared(content, content.words);
+  if (plain.n < NEW_LESSONS.length) return plain.content;
+  const ours = new Set(content.words.map((w) => w.code));
+  const buildable = (known: readonly { code: string }[]) =>
+    content.sentences.filter((s) => s.tiles?.length >= PIECES && s.words.every((c) => !ours.has(c) || known.some((w) => w.code === c))).length;
+  const first = plain.content.words.filter((w) => w.lesson === NEW_LESSONS[0]);
+  if (buildable(first) >= EACH * first.length) return plain.content;
+  // (これ, それ, あれ, どれ have hardly a sentence among themselves: each comes with the later word that gives it most)
+  const half = Math.ceil(content.words.length / 2);
+  const later = content.words.slice(half);
+  const order: T["words"] = [];
+  for (const w of content.words.slice(0, half)) {
+    order.push(w);
+    const [most] = later.map((x, i) => ({ i, n: buildable([...order, x]) })).sort((x, y) => y.n - x.n || x.i - y.i);
+    if (most) order.push(...later.splice(most.i, 1));
+  }
+  return shared(content, order).content;
+}
+
+/** The same with the words in this order. */
+function shared<T extends BuiltPlace>(source: T, inOrder: T["words"]): { content: T; n: number } {
+  const content = { ...source, words: inOrder };
   const n = newLessons(content.words.length);
   const least = Math.floor(content.words.length / n);
   const more = content.words.length % n;
@@ -65,9 +91,10 @@ export function shareOut<T extends BuiltPlace>(content: T): T {
     const kept = w.more!.filter((m) => can.some((s) => s.ja === m.ja));
     return [...kept, ...can.filter((s) => !kept.some((m) => m.ja === s.ja)).map(({ ja, en }) => ({ ja, en }))].slice(0, w.more!.length);
   };
-  return {
+  const out = {
     ...content,
     words: content.words.map((w) => ({ ...w, lesson: NEW_LESSONS[words.get(w.code)!], ...(w.more ? { more: moreOf(w) } : {}) })),
     grammar: content.grammar.map((g) => ({ ...g, lesson: NEW_LESSONS[points.get(g.code)!] })),
   };
+  return { content: out, n };
 }

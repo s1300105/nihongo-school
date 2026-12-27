@@ -64,6 +64,8 @@ export const skillOf = (index: number, practice: number): Skill => SKILLS[practi
 export const lessonName = (lesson: number, practice: number, fresh: readonly number[] = []): string | null => {
   const i = practiceIndex(lesson);
   if (!i || i > practice || fresh.includes(lesson)) return null;
+  // (squares 1 and 2 of those places end with the same practice, of every kind)
+  if (fresh.length && aimOfPractice(i, practice) !== "use") return "Practice";
   const skill = skillOf(i, practice);
   return (aimOfPractice(i, practice) === "use" && USE_NAMES[skill]) || SKILL_NAMES[skill];
 };

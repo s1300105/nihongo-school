@@ -46,7 +46,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     // (those with nothing new; the first place has them all)
     const plainOnes = (p: At, ls: BuiltLesson[]) => ls.map((l, i) => (p.content.words.some((w) => w.lesson === ORDER[i]) ? null : shape(l)));
     const [first, ...rest] = market().map((p) => plainOnes(p, lessonsOf(p)));
-    expect(first.filter((x) => !x)).toHaveLength(2);
+    expect(first.filter((x) => !x)).toHaveLength(4);
     for (const r of rest) r.forEach((x, i) => x && expect(x).toEqual(first[i]));
     for (const waits of [() => 0, (i: number) => i % 3]) plainOnes(market()[4], lessonsOf(market()[4], { waits })).forEach((x, i) => x && expect(x).toEqual(first[i]));
     // (those that bring the words: the same four steps for each word)
@@ -54,9 +54,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       lessonsOf(p).forEach((l, i) => {
         const words = p.content.words.filter((w) => w.lesson === ORDER[i]).length;
         const steps = shape(l).slice(0, 4 * words);
-        // (これ・それ・あれ: the only sentence they can build is the one just heard, so it is built one word later)
-        if (p === market()[0] && !i) expect(steps.join()).toBe("intro,meaning,comprehend,intro,meaning,comprehend,build,intro,meaning,comprehend,build,intro,meaning,comprehend,build,build");
-        else expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "comprehend", "build"]).flat());
+        // (これ: the only sentence it can build is the one just read, so it is heard, and built one word later)
+        if (p === market()[0] && !i) expect(steps.join()).toBe("intro,meaning,comprehend,intro,meaning,heard build,build,build");
+        else expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "heard build", "build"]).flat());
       });
   });
 
@@ -76,9 +76,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
         if (k < 0) continue;
         shown++;
         const steps = l.exercises.slice(k, k + 4);
-        expect(steps.map(nameOf)).toEqual(["intro", "meaning", "comprehend", "build"]);
+        expect(steps.map(nameOf)).toEqual(["intro", "meaning", "heard build", "build"]);
         for (const x of steps.slice(2)) expect(JSON.stringify(x.kind === "build" ? x.answer : x)).toContain("あなた");
-        expect(steps[2].kind === "comprehend" && steps[2].lines[0].ja).not.toBe(steps[3].kind === "build" && steps[3].answer);
+        expect(steps[2].kind === "build" && steps[2].answer).not.toBe(steps[3].kind === "build" && steps[3].answer);
         expect(l.tested).toHaveLength(l.exercises.length);
         expect(l.shared).toHaveLength(l.exercises.length);
       }
@@ -90,9 +90,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "match", "meaning", "reading", "recall", "say", "story", "type"]);
   });
 
-  it("has the student make more of the answers on each square: about 40, 55 and 75 in 100", () => {
+  it("has the student make more of the answers on each square: about 60, 60 and 75 in 100", () => {
     const all = market().map((p) => lessonsOf(p));
-    [[0, 3, 40], [3, 6, 55], [6, 10, 75]].forEach(([from, to, aim]) => {
+    [[0, 3, 60], [3, 6, 60], [6, 10, 75]].forEach(([from, to, aim]) => {
       const xs = all.flatMap((ls) => ls.slice(from, to).flatMap((l) => l.exercises));
       const share = (100 * xs.filter(made).length) / xs.length;
       expect(Math.abs(share - aim)).toBeLessThanOrEqual(3);

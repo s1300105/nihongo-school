@@ -142,6 +142,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
 | `/admin/content/search` | 管理者 | 教材のキーワード検索（見つかった録音は `/admin/audio?q=` で続けて聞く） |
 | `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
+| `/admin/names` | 管理者 | 開発と保守運用のために付けた呼び名の一覧（中身は `apps/web/src/lib/admin-names.ts`） |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |
 
 ## 7. 決まりごと
@@ -171,6 +172,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 ### 進め方
 - **教材の単位は、Rank → Town → Chapter → Square → Lesson → Screen の 6 つの英語の名前で呼ぶ**：Chapter は教材のファイル 1 つ分（1〜3 Square）、Square は地図の丸い印 1 つ（3〜5 Lesson）。日本語の文の中でも英語のまま書き、「章」「場所」「セット」「マス」「レッスン」とは書かない（表は `docs/やり取りの決まり.md` の 7 節）。
 - **Town・Chapter・Lesson は短い記号で指す**：`n5-2`（Town）、`n5-2-1`（Chapter）、`n5-2-1-2`（その Chapter で遊ぶ順の 2 回目の Lesson）。画面・道具・文書・依頼・チャットのどこでも同じ形にする（決まりは `docs/やり取りの決まり.md` の 7 節、コードは `apps/web/src/lib/lesson/code.ts`）。
+- **新しい呼び名を付けたら、管理者の「呼び名」の画面にも足す。** 教材の単位・画面の部品・仕組みなどに名前を付けた、または変えたときは、同じ PR で `apps/web/src/lib/admin-names.ts` を直す（前の言い方は `was` に残す）。持ち場の外の担当は、nihongo-app に依頼を出す。
 - テストでは本物の外部 API を呼ばない。
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く。
 - `main` に直接コミットしない。作業用ブランチで作業し、PR で入れる。コミットは小さく。

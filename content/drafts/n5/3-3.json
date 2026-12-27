@@ -1,0 +1,61 @@
+{
+  "始まる": [
+    ["ちょうど十時から始まります。", "It starts at exactly 10:00."],
+    ["午後の日本語の時間は一時半から始まります。", "The afternoon Japanese class starts at 1:30."],
+    ["英語の時間は何時から始まりますか。", "What time does English class start?"],
+    ["何時から始まりますか。", "What time does it start?"],
+    ["今、始まりますよ。", "It's starting now."],
+    ["時間ですよ。始まります。", "It's time. It's starting."],
+    ["日本語の時間は午前九時から始まりますか。", "Does Japanese class start at 9:00 a.m.?"],
+    ["九時半から始まりますか。", "Does it start at 9:30?"],
+    ["お茶の時間は三時から始まります。", "Tea time starts at 3:00."],
+    ["先生、何時から始まりますか。", "Teacher, what time does it start?"],
+    ["英語の時間は十時から始まります。", "English class starts at 10:00."],
+    ["きつねさんの日本語の時間は何時から始まりますか。", "What time does Kitsune's Japanese class start?"],
+    ["お茶の時間は今から始まります。", "Tea time starts now."]
+  ],
+  "終わる": [
+    ["何時から始まりますか。何時に終わりますか。", "What time does it start? What time does it end?"],
+    ["英語の時間は二時に始まります。三時半に終わります。", "English class starts at 2:00. It ends at 3:30."],
+    ["日本語の時間は十時に始まります。十二時に終わります。", "Japanese class starts at 10:00. It ends at 12:00."],
+    ["鈴木さんの買い物は終わりませんね。", "Suzuki's shopping never ends, does it?"],
+    ["ちょうど四時に終わりますよ。", "It ends at exactly 4:00."],
+    ["何時に終わりますか。", "What time does it end?"],
+    ["午前の英語の時間は十一時半に終わります。", "The morning English class ends at 11:30."],
+    ["買い物は五時に終わります。", "The shopping will be over at 5:00."],
+    ["お茶の時間は四時に終わりますか。", "Does tea time end at 4:00?"],
+    ["日本語の時間は十二時に終わります。", "Japanese class ends at 12:00."],
+    ["英語の時間は何時に終わりますか。", "What time does English class end?"],
+    ["英語の時間は三時に終わります。", "English class ends at 3:00."]
+  ],
+  "〜ごろ": [
+    ["何時ごろ終わりますか。", "Around what time will it end?"],
+    ["九時から始まります。十二時ごろ終わります。", "It starts at 9:00. It ends around 12:00."],
+    ["一時ごろですか、二時ごろですか。", "Is it around 1:00 or around 2:00?"],
+    ["三時ごろ始まります。", "It starts around 3:00."],
+    ["何時ごろ始まりますか。", "Around what time does it start?"],
+    ["買い物は三時ごろ終わります。", "The shopping will be over around 3:00."],
+    ["午後の日本語の時間は三時ごろ終わります。", "The afternoon Japanese class ends around 3:00."],
+    ["七時半ごろご飯を食べます。", "I have a meal around 7:30."],
+    ["十一時ごろ町に行きます。", "I'll go to the town around 11:00."],
+    ["買い物は何時ごろ終わりますか。", "Around what time will the shopping be over?"],
+    ["中村さんは十時ごろ神社に来ます。", "Nakamura comes to the shrine around 10:00."],
+    ["友達の英語の時間は五時ごろ終わります。", "My friend's English class ends around 5:00."],
+    ["三時ごろ来ます。", "I'll come around 3:00."]
+  ],
+  "かかる": [
+    ["あなたの国まで何時間かかりますか。", "How many hours does it take to get to your country?"],
+    ["村まで何分かかりますか。", "How many minutes does it take to get to the village?"],
+    ["時間はかかりますか。", "Does it take long?"],
+    ["ちょうど三十分かかりますよ。", "It takes exactly 30 minutes."],
+    ["町まで三十分かかります。", "It takes 30 minutes to get to town."],
+    ["電車は何分かかりますか。", "How many minutes does the train take?"],
+    ["駅まで時間はかかりませんよ。", "It doesn't take long to get to the station."],
+    ["ここから店まで五分かかります。", "It takes 5 minutes to get from here to the shop."],
+    ["日本まで十二時間かかります。", "It takes 12 hours to get to Japan."],
+    ["駅から神社まで時間はかかりません。", "It doesn't take long to get from the station to the shrine."],
+    ["町から村まで二時間かかりますか。", "Does it take two hours to get from the town to the village?"],
+    ["買い物は一時間半かかります。", "The shopping takes an hour and a half."],
+    ["私の国から日本まで十時間かかります。", "It takes 10 hours to get from my country to Japan."]
+  ]
+}

@@ -71,8 +71,11 @@ export function headed(label: string, later: readonly Pick<Word, "label" | "read
 /** What is left of a list as the subject of a verb for many: “一つ ひとつ count most things.” */
 const alone = (s: string) => new RegExp(`^[^\\x00-\\x7f]+(?: [ぁ-ん]+)? (?:${MANY})\\b`).test(s);
 
-/** A place's content with its explanations as they can be read in a lesson. `known`: words taught at places before it. */
-export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, known: readonly string[]): T {
+/** A place's content with its explanations as they can be read in a lesson. `known`: words taught at places before it.
+ * `hidden`: for a point, the lesson's words whose cards come only after it can first be opened (./grammar.ts): its
+ * example sentences do without them. What it says of them stands, with their English: cut out of a rule that is about
+ * several words, they would leave it broken (“高い are i-adjectives”). */
+export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, known: readonly string[], hidden: ReadonlyMap<string, readonly Word[]> = new Map()): T {
   const words = content.words.map((w) => ({ w, text: inText(w) }));
   const now = [...known, ...words.filter(({ w }) => taughtBy(w.lesson, lesson)).map((x) => x.text)];
   const later = words.filter(({ w }) => !taughtBy(w.lesson, lesson)).flatMap(({ w, text }) => [text, ...inKana(w)]);
@@ -94,11 +97,14 @@ export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, kn
     return note ? { ...rest, note } : rest;
   };
   const point = (g: Point): Point => {
-    const taught = new Set([...content.words, ...content.grammar].filter((x) => !taughtBy(x.lesson, lesson)).map((x) => x.code));
+    const hide = hidden.get(g.code) ?? [];
+    const hideText = hide.flatMap((w) => [inText(w), ...inKana(w)]);
+    const readNow = now.filter((x) => !hideText.includes(x));
+    const untaught = new Set([...[...content.words, ...content.grammar].filter((x) => !taughtBy(x.lesson, lesson)), ...hide].map((x) => x.code));
     // (examples held back are made up for by sentences of the place)
-    const own = content.sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)) && !s.words.some((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => !taught.has(c))));
+    const own = content.sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)) && !s.words.some((c) => untaught.has(c)) && s.grammar.every((alts) => alts.some((c) => !untaught.has(c))));
     const examples = <E extends { ja: string; en: string }>(es: readonly E[]) => {
-      const kept: { ja: string; en: string }[] = es.filter((e) => can(e.ja));
+      const kept: { ja: string; en: string }[] = es.filter((e) => !names(e.ja, [...later, ...hideText], readNow));
       for (const s of own) if (kept.length < es.length && !kept.some((e) => e.ja === s.ja)) kept.push({ ja: s.ja, en: s.en });
       return kept as E[];
     };

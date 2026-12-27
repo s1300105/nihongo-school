@@ -323,9 +323,12 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   }
   // One of its words written, in a sentence of its own; where none is to be written, one of the place's from before.
   const write = (): Made | null => {
+    // (last one that differs from those just shown in its nouns alone: the word could be copied from them)
+    const last = mine.filter((s) => justShown().includes(plain(s.ja))).map((s) => frameOf(s, words));
+    const again = (s: BuiltSentence) => Number(last.includes(frameOf(s, words)));
     const older = here.words.filter((w) => known.has(w.code) && !fresh.includes(w));
     for (const w of [...shuffle(fresh, rand), ...shuffle(older, rand)].filter(canWrite))
-      for (const s of mine.filter((x) => x.words.includes(w.code)).sort((a, b) => (used.get(a.ja) ?? 0) - (used.get(b.ja) ?? 0))) {
+      for (const s of mine.filter((x) => x.words.includes(w.code)).sort((a, b) => again(a) - again(b) || (used.get(a.ja) ?? 0) - (used.get(b.ja) ?? 0))) {
         const m = justShown().includes(plain(s.ja)) ? null : ask(parts, "type", s, w);
         if (m) return m;
       }

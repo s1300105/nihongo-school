@@ -3,9 +3,10 @@ import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { type Exercise, isGraded } from "./build";
 import { explainedAt, headed, names } from "./explain";
+import { grammarOf, hiddenFrom } from "./grammar";
 import { lessonName, lessonOrder, practiceOf, squaresOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
-import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, SET_PRACTICE, shareOut } from "./rules";
+import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, SET_PRACTICE, shareOut, taughtBy } from "./rules";
 import { buildSetLesson } from "./set";
 
 /** The rules of docs/教材の構成.md, 3.6 (the user, 2026-12-27), on every lesson they hold for. */
@@ -103,6 +104,33 @@ describe("the rules of a place's lessons", () => {
         }
       });
     }
+  });
+
+  it("names no point, and gives it no example, with a word whose card comes after it can first be opened", () => {
+    const heads: string[] = [];
+    for (const p of ruled()) {
+      const before = all.filter((q) => q.seq < p.seq);
+      const labels = before.flatMap((q) => q.content.words.map((w) => w.label));
+      ORDER.forEach((lesson, i) => {
+        const { exercises } = p.lessons[i];
+        const known = new Set([...p.before, ...p.content.grammar.filter((g) => taughtBy(g.lesson, lesson)).map((g) => g.code)]);
+        const fresh = new Set(p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
+        const later = p.content.words.filter((w) => !taughtBy(w.lesson, lesson));
+        const of = (own: BuiltPlace, hidden?: ReturnType<typeof hiddenFrom<BuiltPlace["words"][number]>>) => grammarOf(exercises, [...before.map((q) => q.content), own], known, fresh, later, hidden);
+        const hidden = hiddenFrom(exercises, of(explainedAt(p.content, lesson, labels)), p.content.words);
+        const { notes } = of(explainedAt(p.content, lesson, labels, hidden), hidden);
+        for (const n of notes.filter((x) => p.content.grammar.some((g) => g.code === x.code))) {
+          const hide = hidden.get(n.code)!;
+          const read = [...labels, ...p.content.words.filter((w) => taughtBy(w.lesson, lesson) && !hide.includes(w)).map((w) => w.label.replace("〜", ""))];
+          const texts = [n.pattern, ...n.examples.map((x) => x.ja), ...(n.detail?.examples.map((x) => x.ja) ?? [])];
+          for (const t of texts) expect(names(t, hide.map((w) => w.label.replace("〜", "")), read), `2-${p.number}-${i + 1} ${n.code}: ${t}`).toBe(false);
+          expect(n.explanation).not.toBe("");
+          expect(n.examples.length, `2-${p.number}-${i + 1} ${n.code}`).toBeGreaterThan(0);
+          if (hide.length) heads.push(`2-${p.number}-${i + 1} ${n.pattern}`);
+        }
+      });
+    }
+    expect(heads).toContain("2-1-1 これ");
   });
 
   it("holds back a sentence of an explanation until its words are taught", () => {

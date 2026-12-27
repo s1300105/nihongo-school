@@ -1,0 +1,69 @@
+{
+  "これ": [
+    ["これは何ですか。", "What is this?"],
+    ["これはパンです。", "This is bread."],
+    ["すみません、これは水ですか。", "Excuse me, is this water?"],
+    ["これは日本のパンです。", "This is Japanese bread."],
+    ["これは私の番号です。", "This is my number."],
+    ["すみません、これは英語ですか。", "Excuse me, is this English?"],
+    ["これは日本語じゃないです。", "This isn't Japanese."],
+    ["これは水じゃないです。", "This isn't water."]
+  ],
+  "それ": [
+    ["それは何ですか。", "What is that?"],
+    ["それは私の水です。", "That's my water."],
+    ["それは外国のパンですか。", "Is that foreign bread?"],
+    ["それはかっぱさんのパンです。", "That's Kappa's bread."],
+    ["それは先生の物です。", "That belongs to the teacher."],
+    ["それは友達の名前ですか。", "Is that your friend's name?"],
+    ["それは私のパンじゃないです。", "That isn't my bread."]
+  ],
+  "あれ": [
+    ["あれは何ですか。", "What is that over there?"],
+    ["あれは店ですか。", "Is that a shop over there?"],
+    ["あれはたぬきさんの店です。", "That over there is Tanuki's shop."],
+    ["あれは何ですか。店ですか。", "What is that over there? A shop?"],
+    ["あれは日本の店です。", "That over there is a Japanese shop."]
+  ],
+  "どれ": [
+    ["私の水はどれですか。", "Which one is my water?"],
+    ["日本の水はどれですか。", "Which one is the Japanese water?"],
+    ["たぬきさんの店はどれですか。", "Which one is Tanuki's shop?"],
+    ["外国のパンはどれですか。", "Which one is the foreign bread?"]
+  ],
+  "店": [
+    ["店の名前は何ですか。", "What is the shop's name?"],
+    ["あれは誰の店ですか。", "Whose shop is that over there?"],
+    ["あれは山田さんの店です。", "That over there is Yamada's shop."],
+    ["友達の店の名前は何ですか。", "What is the name of your friend's shop?"],
+    ["店の人は誰ですか。", "Who is the person at the shop?"],
+    ["店の人は留学生です。", "The person at the shop is an exchange student."],
+    ["あれは私の店じゃないです。", "That over there isn't my shop."]
+  ],
+  "物": [
+    ["これは誰の物ですか。", "Whose is this?"],
+    ["それは私の物です。", "That's mine."],
+    ["これは私の物じゃないです。", "This isn't mine."],
+    ["これは店の物です。", "This belongs to the shop."],
+    ["それは日本の物ですか。", "Is that from Japan?"],
+    ["これは外国の物です。", "This is from another country."],
+    ["それは友達の物じゃないです。", "That isn't my friend's."],
+    ["田中さんの物はどれですか。", "Which one is Tanaka's?"]
+  ],
+  "パン": [
+    ["それはパンですか。", "Is that bread?"],
+    ["これは誰のパンですか。", "Whose bread is this?"],
+    ["これは私の国のパンです。", "This is bread from my country."],
+    ["これは山田さんのパンです。", "This is Yamada's bread."],
+    ["これは店のパンじゃないです。私のパンです。", "This isn't the shop's bread. It's my bread."],
+    ["私のパンはどれですか。", "Which one is my bread?"]
+  ],
+  "水": [
+    ["それは水ですか。", "Is that water?"],
+    ["これは日本の水ですか。", "Is this Japanese water?"],
+    ["これは誰の水ですか。", "Whose water is this?"],
+    ["それはかっぱさんの水です。", "That's Kappa's water."],
+    ["これは私の水じゃないです。", "This isn't my water."],
+    ["水はどれですか。", "Which one is the water?"]
+  ]
+}

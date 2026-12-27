@@ -90,9 +90,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "match", "meaning", "reading", "recall", "say", "story", "type"]);
   });
 
-  it("has the student make more of the answers on each square: about 60, 60 and 75 in 100", () => {
+  it("has the student make more of the answers on each square: about 70, 70 and 75 in 100", () => {
     const all = market().map((p) => lessonsOf(p));
-    [[0, 3, 60], [3, 6, 60], [6, 10, 75]].forEach(([from, to, aim]) => {
+    [[0, 3, 70], [3, 6, 70], [6, 10, 75]].forEach(([from, to, aim]) => {
       const xs = all.flatMap((ls) => ls.slice(from, to).flatMap((l) => l.exercises));
       const share = (100 * xs.filter(made).length) / xs.length;
       expect(Math.abs(share - aim)).toBeLessThanOrEqual(3);

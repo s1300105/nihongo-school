@@ -33,7 +33,7 @@ beforeAll(async () => {
 
 const ruled = () => all.filter((p) => p.town === 2);
 const newIn = (p: At, i: number) => p.content.words.filter((w) => w.lesson === ORDER[i]);
-const kindOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind === "build" && x.say ? "heard build" : x.kind);
+const kindOf = (x: Exercise) => (x.kind === "choice" ? (x.asksReading ? "reading" : x.label) : x.kind === "build" && x.say ? "heard build" : x.kind);
 
 describe("the rules of a place's lessons", () => {
   it("brings at most four new words a lesson, evenly, and none on the last square", () => {
@@ -156,6 +156,14 @@ describe("the rules of a place's lessons", () => {
     }
   });
 
+  it("has the student speak and write in every lesson of squares 1 and 2", () => {
+    for (const p of ruled())
+      p.lessons.slice(0, 6).forEach((l, i) => {
+        const kinds = new Set(l.exercises.map((x) => x.kind));
+        expect(["recall", "say", "type"].filter((k) => !kinds.has(k as Exercise["kind"])), `2-${p.number}-${i + 1}`).toEqual([]);
+      });
+  });
+
   it("does not ask the same sentences over and over", () => {
     const sentences = (x: Exercise) => (x.kind === "build" ? [x.answer] : x.kind === "choice" && x.promptJa ? [x.prompt] : x.kind === "comprehend" && x.lines.length === 1 ? [x.lines[0].ja] : "say" in x && x.say ? [x.say] : []);
     for (const p of ruled())
@@ -195,7 +203,7 @@ describe("the rules of a place's lessons", () => {
       p.lessons.forEach((l, i) => {
         for (const w of newIn(p, i)) {
           const card = l.exercises.findIndex((x) => x.kind === "intro" && x.phrase.code === w.code);
-          const asked = l.exercises.flatMap((x, k) => (k > card && (l.tested[k].includes(w.code) || (x.kind === "match" && x.pairs.some((y) => y.code === w.code))) ? [k - card] : []));
+          const asked = l.exercises.flatMap((x, k) => (k > card && (l.tested[k].includes(w.code) || (x.kind === "recall" && x.items.some((y) => y.text === w.label))) ? [k - card] : []));
           expect(asked.length, `${w.label} in 2-${p.number}-${i + 1}`).toBeGreaterThanOrEqual(4);
           expect(asked.at(-1), w.label).toBeGreaterThan(3);
         }

@@ -1,7 +1,7 @@
 /**
  * The ten lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
  * place asks the same kinds of question in the same order, ten kinds in all, and the student makes more of the answers
- * on each square — about 40, 55 and 75 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
+ * on each square — about 70, 70 and 75 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
  * made from one sentence, another sentence is taken, not another kind of question. The first time through, a few
  * questions on earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -25,15 +25,15 @@ type Kind = Ask | "say" | "recall" | "match";
 type Row = readonly [kind: Kind, n: number, own?: number];
 
 /** The practice that ends squares 1 and 2: the same questions in the same order, as each square brings words of its own
- * (the user, 2026-12-27). Only the student's own questions are more on square 2. */
+ * (the user, 2026-12-27), with saying and writing in both. Only the student's own questions are more on square 2. */
 const ends = (own: readonly number[]): readonly Row[] =>
-  (([["meaning", 3], ["build", 4], ["reading", 2], ["heardBuild", 3], ["gap", 2], ["build", 4], ["type", 2]] as const).map(([kind, n], i) => [kind, n, own[i]] as const));
+  (([["meaning", 2], ["build", 3], ["recall", 1], ["reading", 2], ["heardBuild", 3], ["say", 1], ["gap", 1], ["type", 2], ["build", 3], ["type", 1], ["say", 1]] as const).map(([kind, n], i) => [kind, n, own[i]] as const));
 
 /** The lessons with nothing new, by their place in the order they are played (the others bring new words: ./rules.ts).
  * No kind goes on for more than SAME_KIND questions, and the share of the student's own is PAST's for the square. */
 export const ROWS: Record<number, readonly Row[]> = {
-  3: ends([1, 1, 0, 1, 0, 1, 0]),
-  6: ends([1, 1, 1, 1, 1, 1, 0]),
+  3: ends([1, 1, 0, 0, 1, 0, 0, 0, 1]),
+  6: ends([1, 1, 0, 1, 1, 0, 0, 1, 1]),
   // Square 3
   7: [["meaning", 4, 2], ["build", 3, 1], ["gap", 3, 1], ["build", 4, 2], ["type", 4, 1], ["build", 2, 1]],
   8: [["hear", 2, 1], ["heardBuild", 4, 2], ["hear", 1], ["heardBuild", 3, 1], ["gap", 1], ["heardBuild", 4, 2], ["hear", 1, 1], ["heardBuild", 3, 1], ["gap", 1]],
@@ -44,6 +44,10 @@ export const ROWS: Record<number, readonly Row[]> = {
 /** Sentences said aloud in one question, and words in one match. */
 const SAY_EACH = 3;
 const PAIRS = 4;
+/** The questions a new word has at least in its lesson. */
+const ASKED = 4;
+/** Words that can be asked to be written: not those to know only. */
+const canWrite = (w: BuiltWord) => w.tier !== "know" && !/[〜A-Za-z0-9０-９]/.test(w.label);
 /** Earlier words' questions at the end of a lesson with new words. */
 const REVIEW: readonly Ask[] = ["build", "heardBuild", "build"];
 /** The fewest pieces of a sentence to be put in order, and how many it has best once its words are known: the shortest
@@ -211,8 +215,8 @@ const matchOf = (ws: readonly BuiltWord[], rand: () => number): Made | null => {
 
 /** A lesson with new words (its number). Each new word: its card, its meaning, a sentence with it heard, a sentence with it built — of words
  * known by then alone. The cards come each time the lesson is played: it is the lesson of these words, and without them
- * it would not look so (the user, 2026-12-26). Then the new grammar, each point in a sentence whose meaning is asked; a match, gaps, sentences
- * built, some said aloud; last, earlier words. */
+ * it would not look so (the user, 2026-12-26). Then the new grammar, each point in a sentence whose meaning is asked; its words said from their English, a gap, sentences
+ * built, a word written, some sentences said aloud; last, earlier words. */
 function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   const rand = diceOf(input, n);
   const parts = partsOf(input, rand);
@@ -296,22 +300,41 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
     else if (out.length) out[out.length - 1] = { ...(out[out.length - 1] as Made), items: [...(out[out.length - 1] as Made).items, g.code] };
     bring(m?.items ?? []);
   }
-  const match = matchOf(shuffle(fresh, rand), rand);
-  if (match) use(match);
+  // Its words said from their English (with words before them, when they are few), or matched where too few can be.
+  const sayable = [...words.values()].filter((w) => known.has(w.code));
+  const run = recallRun([...shuffle(fresh, rand), ...shuffle(here.words.filter((w) => known.has(w.code) && !fresh.includes(w)), rand), ...shuffle(sayable.filter((w) => !parts.own.has(w.code)), rand)], sayable);
+  const said = run ? { x: run.x, items: run.codes, tests: [] } : matchOf(shuffle(fresh, rand), rand);
+  if (said) use(said);
   // The sentences with this lesson's words and grammar, those not read yet first.
   const lessons = new Set([...fresh, ...points].map((x) => x.code));
   const pool = mine.filter((s) => codesOf(s).some((c) => lessons.has(c)));
-  for (let k = 0; k < 2; k++) {
-    const m = from(pool, "gap");
-    if (m) use(m);
-  }
+  // (first those whose word has been asked least: いくら can be neither said from its English nor written)
+  const behind = () => {
+    const timesOf = (w: BuiltWord) => out.filter((m) => "x" in m && m.tests.includes(w.code)).length;
+    const short = fresh.filter((w) => timesOf(w) < ASKED);
+    return pool.filter((s) => short.some((w) => s.words.includes(w.code)));
+  };
+  const gap = from(behind(), "gap") ?? from(pool, "gap");
+  if (gap) use(gap);
   const built: BuiltSentence[] = [];
   for (let k = 0; k < Math.max(2, Math.round(fresh.length - 2 + (2 * points.length) / 3)); k++) {
-    const m = from(pool, "build", codesOf, BEST);
+    const m = from(behind(), "build", codesOf, BEST) ?? from(pool, "build", codesOf, BEST);
     if (!m) break;
     use(m);
     built.push(mine.find((s) => s.ja === sentenceOf(m.x))!);
   }
+  // One of its words written, in a sentence of its own; where none is to be written, one of the place's from before.
+  const write = (): Made | null => {
+    const older = here.words.filter((w) => known.has(w.code) && !fresh.includes(w));
+    for (const w of [...shuffle(fresh, rand), ...shuffle(older, rand)].filter(canWrite))
+      for (const s of mine.filter((x) => x.words.includes(w.code)).sort((a, b) => (used.get(a.ja) ?? 0) - (used.get(b.ja) ?? 0))) {
+        const m = justShown().includes(plain(s.ja)) ? null : ask(parts, "type", s, w);
+        if (m) return m;
+      }
+    return null;
+  };
+  const written = write() ?? from(pool, "gap");
+  if (written) use(written);
   if (built.length) use(sayOf(built.slice(0, SAY_EACH), codesOf));
   return [...out, ...REVIEW.map((own) => ({ own }))];
 }
@@ -353,7 +376,7 @@ function practice(input: PracticeInput, n: number, before: Before): Slot[] {
 
   // Words written take turns through the place, so that each comes round.
   const typed = new Map(before.typed);
-  const writable = here.words.filter((w) => taught.has(w.code) && w.tier !== "know" && !/[〜A-Za-z0-9０-９]/.test(w.label));
+  const writable = here.words.filter((w) => taught.has(w.code) && canWrite(w));
 
   const next = (kind: Ask): Made | null => {
     const free = queue.filter((s) => !taken.has(s.ja));

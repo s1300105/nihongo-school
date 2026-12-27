@@ -1010,7 +1010,7 @@
     "points": [
       "から means \"from\", まで means \"until\" (a time) or \"as far as\" (a place).",
       "They come right after the time or place: 九時から五時まで.",
-      "A start time takes から: 九時から始まります.",
+      "You can use から to say what time something starts: 九時から始まります.",
       "まで with a place says how far: 町まで (as far as the town).",
       "Each can stand alone: 電車は五時までです (The trains run until 5:00)."
     ],
@@ -1040,7 +1040,7 @@
       [
         "九時まで始まります。",
         "九時から始まります。",
-        "A start time takes から (from), not まで (until)."
+        "から (from) goes with the start; まで (until) goes with the end."
       ],
       [
         "九時から五時からです。",
@@ -1056,6 +1056,7 @@
     ],
     "points": [
       "に after a clock time or a day of the week says when something happens: 七時に帰ります (I go home at 7:00).",
+      "With 始まります, both に and から are fine: 九時に始まります, 九時から始まります (it starts at 9:00).",
       "今 (now) takes no に: 今行きます. Words like “today”, “tomorrow” and “every day” (next place) take no に either.",
       "With は after the day, the day becomes the topic: 水曜日は行きません (On Wednesdays I don't go). は is common with negatives like this.",
       "〜ごろ (about) is often said without に: 九時ごろ帰ります."

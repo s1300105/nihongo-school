@@ -165,7 +165,7 @@
   "時間": {"note": "Time: 電車の時間 (the train's time), 日本語の時間 (Japanese class). After a number it counts hours: 一時間 (one hour), 一時間半 (an hour and a half). 一時 is a time on the clock; 一時間 is how long.", "related": ["〜時", "時計"]},
   "時計": {"note": "A clock or a watch. Read とけい.", "related": ["時間", "〜時"]},
   "ちょうど": {"pos": "adverb", "note": "Exactly, just. Before or after the time: ちょうど三時です, 三時ちょうどです (exactly 3:00).", "related": ["半"]},
-  "始まる": {"group": "u", "note": "To start, to begin: a class or tea time starts. The start time takes から: 九時から始まります.", "opposite": ["終わる"]},
+  "始まる": {"group": "u", "note": "To start, to begin: a class or tea time starts. You can say the start time with から: 九時から始まります.", "opposite": ["終わる"]},
   "終わる": {"group": "u", "note": "To end, finish. Polite: 終わります.", "opposite": ["始まる"]},
   "〜ごろ": {"pos": "suffix", "note": "Around a point in time, as in 三時ごろ (around 3:00). For a length of time, use 〜ぐらい, not 〜ごろ: 三十分ぐらい (about 30 minutes).", "related": ["〜時"]},
   "かかる": {"group": "u", "note": "To take (time). The time comes right before it with no particle: 三十分かかります. The place goes with まで: 町まで三十分かかります.", "related": ["時間", "〜分"]},

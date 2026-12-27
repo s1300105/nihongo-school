@@ -10,7 +10,7 @@
   },
   "grammar": {
     "G15": {
-      "explain": "から means “from” and まで means “until” or “as far as”. They come right after a time or a place: 九時から五時まで (from 9:00 until 5:00), 町まで (as far as the town). A start time takes から: 九時から始まります.",
+      "explain": "から means “from” and まで means “until” or “as far as”. They come right after a time or a place: 九時から五時まで (from 9:00 until 5:00), 町まで (as far as the town). You can use から to say what time something starts: 九時から始まります.",
       "examples": [["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."], ["電車は午前九時から午後五時までです。", "The trains run from 9:00 a.m. to 5:00 p.m."]],
       "lesson": 1
     }

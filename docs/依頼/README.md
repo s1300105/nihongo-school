@@ -31,7 +31,6 @@
 | 2026-12-26 | app → review | [宣伝の動画の名前を「Kappily」に変えてほしい](review/2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 作業中 | 2026-12-26 |
 | 2026-12-27 | app → assets | [単語の絵「会社」が家に見えるのを直してほしい](assets/2026-12-27_appからassets_会社の絵が家に見える.md) | 受けた | 2026-12-27 |
-| 2026-12-27 | app → content | [#1273 に main を取り込んで、CI を通してほしい](content/2026-12-27_appからcontent_1273にmainを取り込む.md) | 出した | — |
 | 2026-12-27 | app → content | [n5-3-3 の電話で、「かっぱさんも来ます」を誤答に足してください](content/2026-12-27_appからcontent_n5-3-3の電話に来ますの誤答を足す.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [n5-2-1 の「これ」の説明の "They take は" を、語の数に左右されない文にしてください](content/2026-12-27_appからcontent_これの説明のTheyを直す.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [「人は場所です」の文を「〜にいます」に直してほしい](content/2026-12-27_appからcontent_人は場所ですの文を直す.md) | 受けた | 2026-12-27 |
@@ -101,6 +100,7 @@
 | 2026-12-27 | app → review | [#1084 の 2 回目の直しの再点検](review/2026-12-27_appからreview_1084の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 4 回目の直しの再点検](review/2026-12-27_appからreview_1084の4回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 3 回目の直しの再点検](review/2026-12-27_appからreview_1084の3回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
+| 2026-12-27 | app → content | [#1273 に main を取り込んで、CI を通してほしい](content/2026-12-27_appからcontent_1273にmainを取り込む.md) | 済み | 2026-12-27 | 2026-12-27 | [#1273](https://github.com/s1300105/nihongo-school/pull/1273) |
 | 2026-12-27 | app → assets | [#1223 の「雲が一瞬で薄くなる」直しを実機で再点検してほしい](assets/2026-12-27_appからassets_1223の雲が一瞬で消える直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-27 | app → assets | [#1098 に main を取り込み、計画の行を合わせてほしい](assets/2026-12-27_appからassets_1098の計画の行を合わせる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1098](https://github.com/s1300105/nihongo-school/pull/1098) |

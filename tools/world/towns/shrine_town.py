@@ -463,7 +463,11 @@ def dress_shrine_town():
     shrine_hall(kx, kz, kth, w=3.6, d=2.8)
     OCC.append((kx, kz, 3.0))
     for side in (-1, 1):
-        fox_statue(*local(kx, kz, kth, side * 2.0, 2.6), kth, 0.9)
+        # The uphill bend crosses the western pedestal at eye level.
+        fx, fz = local(kx, kz, kth, side * 2.0, 2.6)
+        if fx < kx:
+            fx, fz = kx - 2.9, kz - 0.35
+        fox_statue(fx, fz, kth, 0.9)
     for k, (ax_, az_) in enumerate(((36, -48), (40, -50), (47, -49.5), (51, -46), (33, -45), (45, -38), (38, -38), (50, -33), (31, -33),
                                       (34, -28), (48, -28), (23, -28), (25, -36))):
         if free(ax_, az_, 1.6, 2.6):

@@ -1,0 +1,96 @@
+{
+  "魚": [
+    ["この魚はいくらですか。", "How much is this fish?"],
+    ["すみません、この魚をください。", "Excuse me, this fish, please."],
+    ["これは何の魚ですか。", "What kind of fish is this?"],
+    ["あの大きい魚は高いです。", "That big fish over there is expensive."],
+    ["小さい魚は安いです。", "Small fish are cheap."]
+  ],
+  "肉": [
+    ["これは何の肉ですか。", "What kind of meat is this?"],
+    ["この肉は安いです。", "This meat is cheap."],
+    ["すみません、その肉をおねがいします。", "Excuse me, that meat, please."],
+    ["これは肉ですか、魚ですか。", "Is this meat or fish?"],
+    ["日本の肉は高いです。", "Japanese meat is expensive."]
+  ],
+  "卵": [
+    ["卵を十個ください。", "10 eggs, please."],
+    ["卵は一個三十円です。", "Eggs are 30 yen each."],
+    ["すみません、卵はいくらですか。", "Excuse me, how much are the eggs?"],
+    ["この卵は大きいです。", "These eggs are big."],
+    ["卵をおねがいします。", "Eggs, please."]
+  ],
+  "ご飯": [
+    ["すみません、ご飯をおねがいします。", "Excuse me, rice, please."],
+    ["ご飯は二百円です。", "The rice is 200 yen."],
+    ["ご飯はいくらですか。", "How much is the rice?"],
+    ["ご飯を一つください。", "One rice, please."]
+  ],
+  "カレー": [
+    ["カレーを一つください。", "One curry, please."],
+    ["このカレーはいくらですか。", "How much is this curry?"],
+    ["カレーは五百円です。", "The curry is 500 yen."],
+    ["すみません、カレーを二つおねがいします。", "Excuse me, two curries, please."],
+    ["これは何のカレーですか。", "What kind of curry is this?"]
+  ],
+  "しょうゆ": [
+    ["すみません、しょうゆをください。", "Excuse me, soy sauce, please."],
+    ["それはしょうゆですか。", "Is that soy sauce?"],
+    ["しょうゆはどれですか。", "Which one is the soy sauce?"],
+    ["このしょうゆは高いです。", "This soy sauce is expensive."],
+    ["これはしょうゆじゃないです。", "This isn't soy sauce."]
+  ],
+  "辛い": [
+    ["このカレーは辛いですか。", "Is this curry spicy?"],
+    ["すみません、辛いカレーをください。", "Excuse me, the spicy curry, please."],
+    ["あの店のカレーは辛いです。", "The curry at that shop over there is spicy."],
+    ["これは辛いです。", "This is spicy."]
+  ],
+  "好き": [
+    ["何が好きですか。", "What do you like?"],
+    ["魚が好きです。", "I like fish."],
+    ["肉は好きですか。", "Do you like meat?"],
+    ["私は辛いカレーが好きです。", "I like spicy curry."],
+    ["山田さんは卵が好きです。", "Yamada likes eggs."],
+    ["どのカレーが好きですか。", "Which curry do you like?"],
+    ["日本語が好きです。", "I like Japanese."]
+  ],
+  "嫌い": [
+    ["田中さんは魚が嫌いです。", "Tanaka doesn't like fish."],
+    ["魚は嫌いですか。", "Do you dislike fish?"],
+    ["私は卵が嫌いです。", "I don't like eggs."],
+    ["辛いカレーは嫌いです。", "I don't like spicy curry."],
+    ["佐藤さんは肉が嫌いです。", "Sato doesn't like meat."],
+    ["何が嫌いですか。", "What don't you like?"]
+  ],
+  "大好き": [
+    ["かっぱさんは魚が大好きです。", "Kappa loves fish."],
+    ["田中さんは肉が大好きです。", "Tanaka loves meat."],
+    ["カレーが大好きです。", "I love curry."],
+    ["この店のパンが大好きです。", "I love this shop's bread."],
+    ["私は日本が大好きです。", "I love Japan."],
+    ["友達は日本の果物が大好きです。", "My friend loves Japanese fruit."]
+  ],
+  "食べ物": [
+    ["日本の食べ物が大好きです。", "I love Japanese food."],
+    ["食べ物は何が好きですか。", "What food do you like?"],
+    ["この食べ物は何ですか。", "What is this food?"],
+    ["辛い食べ物は好きですか。", "Do you like spicy food?"],
+    ["これは私の国の食べ物です。", "This is a food from my country."],
+    ["佐藤さんは辛い食べ物が好きです。", "Sato likes spicy food."]
+  ],
+  "とり肉": [
+    ["とり肉が好きです。", "I like chicken."],
+    ["この肉はとり肉ですか。", "Is this meat chicken?"],
+    ["とり肉のカレーをください。", "The chicken curry, please."]
+  ],
+  "塩": [
+    ["すみません、塩をください。", "Excuse me, salt, please."],
+    ["これは塩ですか。", "Is this salt?"],
+    ["塩はどれですか。", "Which one is the salt?"]
+  ],
+  "バター": [
+    ["バターをください。", "Butter, please."],
+    ["このバターは高いです。", "This butter is expensive."]
+  ]
+}

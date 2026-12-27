@@ -37,6 +37,8 @@
  *   { "<the text as shown>": { "ssml": "<SSML inside <voice>, e.g. <prosody> or <break>>" } }
  *   { "<the text as shown>": { "file": "speech-files/<name>.mp3" } }   (a recording made elsewhere: a person, or
  *     Azure Speech Studio's Audio Content Creation; the path is relative to content/syllabus/<rank>)
+ * In "say", only the word that is misread goes in kana (今、午後よじです。), and the rest stays in kanji: a line all in kana is
+ * read flat, as the voice no longer sees its words, and some sounds blur (はし heard as わし).
  * A line whose accent the voice gets wrong is in scripts/speech-accents.json ("<voice>|<text>": SSML inside <voice>),
  * which tools/speech-check writes: it listens to every recording by machine. It goes before the "say" of a fix, and is
  * made when its recording is missing, or for all of them with --accents.

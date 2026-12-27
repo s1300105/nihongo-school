@@ -376,6 +376,11 @@ describe("one word in kanji taken for another (計画 app-155)", () => {
     expect(passes("今晩は外で寝ます。", "今夜は外で寝ます。")).toBe(true);
     expect(passes("明日、僕たちは島を出ます。", "明日、私たちは島を出ます。")).toBe(true);
   });
+  it("fails the same words in kana in a lower candidate, but not the right ones", () => {
+    const answers = ["はい、かっぱさんも行きます。", "はいかっぱさんもいきます"];
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもきます"], answers, [])).toBe(false);
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもいきます"], answers, [])).toBe(true);
+  });
   it("judges by the nearest answer, not by a shorter or longer one", () => {
     expect(passes("いいえ、降りません。晴れです。", "いいえ、晴れです。", "いいえ、雨はふりません。晴れです。", "いいえ、ふりません。晴れです。")).toBe(true);
     expect(passes("おじいさんのうちへ行きます。", "おじいさんの家へ行きます。", "おじいさんの家です。")).toBe(true);

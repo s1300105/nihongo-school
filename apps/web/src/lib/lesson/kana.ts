@@ -235,8 +235,10 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   const closes = right.every((a) => CLOSINGS.some((g) => a.includes(g)));
   const holds = (h: string, a: string) =>
     counters.every((c) => countsRead(asDigits(a), c).every((n) => saysCount(asDigits(h), c, n.numbers)) && countsMatch(asDigits(h), asDigits(a), c)) && greetings.every((g) => greets(bySound(h), g));
+  // (the same words in kana in a lower candidate, はいかっぱさんもきます under はい、かっぱさんも来ます, are no less another word)
+  const anotherWord = said.filter((s) => changesAWord(s[0], right)).map((s) => readOf(s[0]));
   return heard.some((h, i) => {
-    if (isOff(i) || miscounts(h) || saysAnother(said[i][0], right) || said[i].some((x) => soundsAnother(x)) || changesAWord(said[i][0], right) || asksAnother(said[i], right) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
+    if (isOff(i) || miscounts(h) || saysAnother(said[i][0], right) || said[i].some((x) => soundsAnother(x)) || anotherWord.includes(readOf(said[i][0])) || asksAnother(said[i], right) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
     if (closes && !said[i].some((x) => CLOSINGS.some((g) => greets(x, g)))) return false;
     if (!needs.every(([form, reading]) => said[i].some((x) => heardIn(x, bySound(form)) || heardIn(x, bySound(reading))))) return false;
     const whole = answers.filter((a) => holds(h, a));
@@ -386,6 +388,8 @@ function readIn(text: string, from: number, to: number): string {
   }
   return out;
 }
+/** A whole text as it is read. */
+const readOf = (text: string) => bySound(rubyOf(text).map((piece) => piece.ruby ?? piece.text).join(""));
 /** Whether what was heard is an answer but for one word written in kanji, which is another word (交番の神社 for 交番の前, 薬を洗い for
  * 薬を飲み). Only with everything around it the same, both read for certain (lib/furigana.ts) and unlike each other: speech
  * recognition may write the right word with another kanji (暑い, 熱い). */
@@ -393,8 +397,7 @@ function changesAWord(heard: string, answers: readonly string[]): boolean {
   if (!KANJI_IN.test(heard)) return false;
   // (by the answer it is nearest to: beside a shorter or longer one, a right word looks like another: いいえ、降りません for いいえ、
   // ふりません, next to いいえ、雨はふりません)
-  const read = (x: string) => bySound(rubyOf(x).map((piece) => piece.ruby ?? piece.text).join(""));
-  const near = answers.map((a) => closeness(read(heard), read(a)));
+  const near = answers.map((a) => closeness(readOf(heard), readOf(a)));
   const nearest = Math.max(...near);
   let another = false;
   for (const [i, a] of answers.entries()) {

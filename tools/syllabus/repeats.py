@@ -99,11 +99,11 @@ def report(rank, vocab):
     lines = [
         f"# {rank.upper()} の宿題・翻訳・作文の繰り返し",
         "",
-        "`tools/syllabus/repeats.py --write` が作る一覧です（手で直さない）。計画の content-12 で使います。B は候補を拾う目安です（同じ形の多くは、その場所で教える文法の練習なので残す）。",
+        "`tools/syllabus/repeats.py --write` が作る一覧です（手で直さない）。計画の content-12 で使います。B は候補を拾う目安です（同じ形の多くは、その Chapter で教える文法の練習なので残す）。",
         "",
         f"- 宿題・翻訳・作文の文：{len(rows)} 文",
         f"- A. 同じ文が二度以上：{len(same)} 文",
-        f"- B. 一つの町で四度以上の同じ形：{len(forms)} 形",
+        f"- B. 1 Town で四度以上の同じ形：{len(forms)} 形",
         f"- C. 同じ作文の題：{len(twice)} 題",
         "",
         "## A. 同じ文",
@@ -112,8 +112,8 @@ def report(rank, vocab):
     lines += ["| 文 | 出る所 |", "|---|---|"] if same else ["なし"]
     for s, w in sorted(same.items(), key=lambda x: (-len(x[1]), x[1][0])):
         lines.append(f"| {s} | {'、'.join(w)} |")
-    lines += ["", "## B. 一つの町で四度以上の同じ形", ""]
-    lines += ["| 町 | 形 | 回 | 文 |", "|---|---|---|---|"] if forms else ["なし"]
+    lines += ["", "## B. 1 Town で四度以上の同じ形", ""]
+    lines += ["| Town | 形 | 回 | 文 |", "|---|---|---|---|"] if forms else ["なし"]
     for (town, f), v in sorted(forms.items(), key=lambda x: (int(x[0][0]), -len(x[1]))):
         examples = "／".join(f"{p} {k}「{s}」" for p, k, s in v)
         lines.append(f"| {town} | {f} | {len(v)} | {examples} |")

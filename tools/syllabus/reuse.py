@@ -68,7 +68,7 @@ def table(rows):
     by_place = collections.defaultdict(list)
     for key, label, _, _ in rows:
         by_place[key].append(label)
-    lines = ["| 習う場所 | 語 |", "|---|---|"]
+    lines = ["| 習う Chapter | 語 |", "|---|---|"]
     lines += [f"| {key} | {'・'.join(labels)} |" for key, labels in by_place.items()]
     return lines if by_place else lines + ["| — | なし |"]
 
@@ -76,17 +76,17 @@ def table(rows):
 def main():
     rows = count(places(RANK), places("n4") if RANK == "n5" else [])
     lines = [
-        f"# {RANK.upper()} で、習った場所のあとに一度も出ない語",
+        f"# {RANK.upper()} で、習った Chapter のあとに一度も出ない語",
         "",
         f"`python3 -I tools/syllabus/reuse.py --rank {RANK} --write` で作り直す（計画 content-13・content-16）。手で直さない。",
         "",
-        "最後の場所の語は数えない。" + ("N4 の町の文に出る語は、出たものとして数える。" if RANK == "n5" else ""),
+        "最後の Chapter の語は数えない。" + ("N4 の Town の文に出る語は、出たものとして数える。" if RANK == "n5" else ""),
     ]
     for tier, name in (("use", "使う語"), ("know", "わかる語")):
         mine = [r for r in rows if r[3] == tier]
         never = [r for r in mine if not r[2] and r[1] not in NOT_READ]
         text = f"{name} {len(mine)} 語のうち {len(never)} 語"
-        print(f"{RANK.upper()}: 後の場所に一度も出ない語は、{text}")
+        print(f"{RANK.upper()}: 後の Chapter に一度も出ない語は、{text}")
         lines += ["", f"## {name}", "", f"{text}。", "", *table(never)]
     unread = [r for r in rows if not r[2] and r[1] in NOT_READ]
     if unread:

@@ -362,7 +362,7 @@ describe("a new word's card, the first time", () => {
     ichi.uses = { words: [ichi.code, ...later], grammar: [] };
     const before15 = new Set(places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((i) => i.code)));
     for (const seed of [1, 2, 3, 4]) {
-      const { exercises } = buildPlaceLesson({ place: { seq: content.seq, content }, earlier: [], before: before15, seen: new Map(), lesson: ichi.lesson, firstTime: true, seed });
+      const { exercises } = buildPlaceLesson({ place: { seq: content.seq, content }, earlier: [], before: before15, seen: new Map(), lesson: ichi.lesson as 1 | 2, firstTime: true, seed });
       const card = exercises.find((e) => e.kind === "intro" && e.phrase.code === ichi.code);
       expect(card?.kind === "intro" && card.phrase.exampleJa).not.toContain("二");
     }

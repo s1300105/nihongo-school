@@ -1,7 +1,7 @@
 /**
  * The ten lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
  * place asks the same kinds of question in the same order, ten kinds in all, and the student makes more of the answers
- * on each square — about 40, 55 and 75 in 100. For now only at the market town (inSetShape). Where a question cannot be
+ * on each square — about 40, 55 and 75 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
  * made from one sentence, another sentence is taken, not another kind of question. The first time through, a few
  * questions on earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -14,10 +14,8 @@ import { type BuiltLesson, cardOf, shownWrong, SPEAKER } from "./place";
 import { ownLessons, partsOf, passedBy, type PracticeInput, unmetIn, usedIn } from "./practice";
 import { practised, readsSentence } from "./readable";
 import { recallRun } from "./recall";
+import { RECENT } from "./rules";
 import { plain } from "./tiles";
-
-/** Whether a place is taught in this shape: the market town alone, until the user has tried it there. */
-export const inSetShape = (rank: string, town: number, practice: number) => rank === "n5" && town === 2 && practice === MAX_PRACTICE;
 
 /** The kinds of question made from one sentence. */
 type Ask = "meaning" | "hear" | "reading" | "gap" | "build" | "heardBuild" | "type";
@@ -26,20 +24,21 @@ type Kind = Ask | "say" | "recall" | "match";
 /** A row of questions of one kind: how many, and how many of them are the student's own (words of earlier places). */
 type Row = readonly [kind: Kind, n: number, own?: number];
 
-/** The lessons after the two that bring the new words, in the order they are played (3 to 10). */
+/** The lessons with nothing new, by their place in the order they are played (3 to 10; 4 and 5 bring new words instead
+ * where the place has many: ./rules.ts). No kind goes on for more than SAME_KIND questions, and the share of the
+ * student's own is PAST's for the square. */
 export const ROWS: Record<number, readonly Row[]> = {
   // Square 1
-  3: [["meaning", 7, 1], ["reading", 3, 1], ["gap", 2], ["build", 8, 2]],
+  3: [["meaning", 4, 1], ["reading", 1], ["meaning", 3], ["reading", 2, 1], ["build", 4, 1], ["gap", 2], ["build", 4, 1]],
   // Square 2
-  4: [["hear", 8, 1], ["gap", 2, 1], ["heardBuild", 10, 2]],
-  5: [["meaning", 5, 1], ["gap", 7, 1], ["build", 5, 1], ["type", 3, 1]],
-  6: [["meaning", 5, 1], ["build", 13, 3], ["say", 2]],
+  4: [["hear", 4, 1], ["heardBuild", 3, 1], ["hear", 4, 1], ["heardBuild", 4, 1], ["gap", 2, 1], ["heardBuild", 3, 1]],
+  5: [["meaning", 3, 1], ["gap", 3, 1], ["build", 2], ["meaning", 2, 1], ["gap", 4, 1], ["build", 3, 1], ["type", 3, 1]],
+  6: [["meaning", 3, 1], ["build", 4, 2], ["meaning", 1, 1], ["build", 4, 1], ["meaning", 1], ["build", 4, 1], ["say", 1], ["build", 1], ["say", 1]],
   // Square 3
-  7: [["meaning", 4, 1], ["gap", 3, 1], ["build", 9, 1], ["type", 4, 1]],
-  // (fourteen sentences built by ear are many in a row: the gaps come between them)
-  8: [["hear", 4, 1], ["heardBuild", 7, 1], ["gap", 2], ["heardBuild", 7, 2]],
-  9: [["recall", 1], ["type", 6, 1], ["build", 5, 1], ["say", 3]],
-  10: [["match", 1], ["gap", 3, 1], ["build", 10, 2], ["recall", 2]], // (then the scene)
+  7: [["meaning", 4, 2], ["build", 3, 1], ["gap", 3, 1], ["build", 4, 2], ["type", 4, 1], ["build", 2, 1]],
+  8: [["hear", 2, 1], ["heardBuild", 4, 2], ["hear", 1], ["heardBuild", 3, 1], ["gap", 1], ["heardBuild", 4, 2], ["hear", 1, 1], ["heardBuild", 3, 1], ["gap", 1]],
+  9: [["recall", 1], ["type", 3, 2], ["build", 3, 1], ["say", 1], ["type", 3, 2], ["build", 1, 1], ["say", 1], ["build", 1], ["say", 1]],
+  10: [["match", 1], ["build", 3, 1], ["gap", 2, 1], ["build", 4, 2], ["recall", 1], ["build", 3, 2], ["gap", 1, 1], ["recall", 1]], // (then the scene)
 };
 
 /** Sentences said aloud in one question, and words in one match. */
@@ -57,9 +56,10 @@ export const placeInSet = (lesson: number) => lessonOrder(MAX_PRACTICE).indexOf(
 
 export function buildSetLesson(input: SetInput): BuiltLesson {
   const n = placeInSet(input.lesson);
-  const base: PracticeInput = { ...input, index: 0, practice: MAX_PRACTICE, ...(n < 3 ? { upTo: n as 1 | 2 } : {}) };
+  const base: PracticeInput = { ...input, index: 0, practice: MAX_PRACTICE, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
+  const brings = input.place.content.words.some((w) => w.lesson === input.lesson);
   // (everyone's part is made without looking at the student)
-  const all = n < 3 ? newWords({ ...base, back: undefined }, n as 1 | 2) : practice({ ...base, back: undefined }, n);
+  const all = brings ? newWords({ ...base, back: undefined }, input.lesson) : practice({ ...base, back: undefined }, n);
   const lesson = fillOwn(base, n, all);
   if (!input.firstTime) lesson.shared.fill(false);
   const cards = passedBy(base, lesson, wordSteps(lesson));
@@ -152,11 +152,11 @@ const matchOf = (ws: readonly BuiltWord[], rand: () => number): Made | null => {
   return { x: { kind: "match", pairs }, items: pick.map((w) => w.code), tests: [] };
 };
 
-/** Lessons 1 and 2. Each new word: its card, its meaning, a sentence with it heard, a sentence with it built — of words
+/** A lesson with new words (its number). Each new word: its card, its meaning, a sentence with it heard, a sentence with it built — of words
  * known by then alone. The cards come each time the lesson is played: it is the lesson of these words, and without them
  * it would not look so (the user, 2026-12-26). Then the new grammar, each point in a sentence whose meaning is asked; a match, gaps, sentences
  * built, some said aloud; last, earlier words. */
-function newWords(input: PracticeInput, n: 1 | 2): Slot[] {
+function newWords(input: PracticeInput, n: number): Slot[] {
   const rand = diceOf(input, n);
   const parts = partsOf(input, rand);
   const { here, taught, mine, old, kit, codesOf } = parts;
@@ -267,7 +267,7 @@ function practice(input: PracticeInput, n: number): Slot[] {
   const known = [...words.values()].filter((w) => taught.has(w.code));
 
   // Words written take turns through the place, so that each comes round.
-  const writable = here.words.filter((w) => w.tier !== "know" && !/[〜A-Za-z0-9０-９]/.test(w.label));
+  const writable = here.words.filter((w) => taught.has(w.code) && w.tier !== "know" && !/[〜A-Za-z0-9０-９]/.test(w.label));
   const typedBefore = Object.entries(ROWS).reduce((a, [k, rows]) => a + (Number(k) < n ? sum(rows.filter(([kind]) => kind === "type").map(([, count, own = 0]) => count - own)) : 0), 0);
   let typed = 0;
 
@@ -302,22 +302,36 @@ function practice(input: PracticeInput, n: number): Slot[] {
     if ("x" in m) kit.shown(m.x);
   };
   let said = 0;
+  const recalls = sum(ROWS[n].map(([kind, count]) => (kind === "recall" ? count : 0)));
+  let recalled = 0;
+  const saidWords = new Set<string>();
   for (const [kind, count, own = 0] of ROWS[n]) {
     // (the student's own stand evenly among the row's)
     const mark = new Set(Array.from({ length: own }, (_, i) => Math.floor(((i + 1) * count) / (own + 1))));
     for (let k = 0; k < count; k++) {
       if (kind === "match") put(matchOf(shuffle(here.words, rand), rand));
       else if (kind === "recall") {
-        // (this place's words, half in each of two runs; those that are too few are filled up with earlier ones)
+        // (this place's words, shared out over the runs of the lesson; those that are too few are filled up with
+        // earlier ones, and those said before come last)
         const ws = shuffle(here.words, rng(input.seed * 31 + input.place.seq));
-        const half = count > 1 ? ws.filter((_, i) => i % count === k) : ws;
-        const run = recallRun([...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)], known);
+        const half = ws.filter((_, i) => i % recalls === recalled);
+        const all = [...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)];
+        const run = recallRun([...all.filter((w) => !saidWords.has(w.code)), ...all.filter((w) => saidWords.has(w.code))], known);
+        recalled++;
+        for (const c of run?.codes ?? []) saidWords.add(c);
         put(run && { x: run.x, items: run.codes, tests: [] });
       } else if (kind === "say") {
         // (said aloud: the sentences of the lesson, in the order they were built)
         const built = out.flatMap((m) => ("x" in m && (m.x.kind === "build" || m.x.kind === "type") ? (mine.find((s) => s.ja === sentenceOf(m.x)) ?? []) : []));
         const run = built.slice(said, said + SAY_EACH);
-        said += SAY_EACH;
+        said += run.length;
+        // (few are built here between the student's own questions: sentences of the lessons before fill the run)
+        for (const s of queue) {
+          if (run.length >= SAY_EACH) break;
+          if (s.tiles.length < PIECES || taken.has(s.ja)) continue;
+          taken.add(s.ja);
+          run.push(s);
+        }
         if (run.length >= 2) put(sayOf(run, codesOf));
       } else put(mark.has(k) ? { own: kind } : next(kind));
     }
@@ -347,7 +361,7 @@ const practisedIn = (l: { ja: string; en: string; words: string[]; grammar: stri
 const sum = (ns: readonly number[]) => ns.reduce((a, b) => a + b, 0);
 
 /** The lesson with the student's own questions in their places: sentences of earlier places, for the words that wait
- * most to be met again; when nothing waits, any of them. */
+ * most to be met again, in turn one of the last few places' and one of all before those; when nothing waits, any. */
 function fillOwn(input: PracticeInput, n: number, slots: readonly Slot[]): BuiltLesson {
   const rand = diceOf(input, n, 1000 + (input.firstTime ? (input.sample ?? 0) : 0));
   const parts = partsOf(input, rand);
@@ -358,10 +372,18 @@ function fillOwn(input: PracticeInput, n: number, slots: readonly Slot[]): Built
   const unmet = new Set(unmetIn(input).map((w) => w.code).filter((c) => !used.has(c)));
   const free = old.filter((s) => !s.words.some((c) => unmet.has(c)));
   const need = slots.length - everyones.length;
-  const waiting = new Map([...input.waiting].filter(([c]) => words.has(c)));
-  const first = need ? pickWaiting(free, waiting, own, need * 4, rand) : [];
-  const rest = need ? shuffle(free.filter((s) => !first.some((f) => f.s.ja === s.ja)), rand).map((s) => ({ s, code: "" })) : [];
-  const left = [...first, ...rest];
+  const waiting = [...input.waiting].filter(([c]) => words.has(c));
+  const recent = new Set(input.earlier.filter((p) => p.seq < input.place.seq && p.seq >= input.place.seq - RECENT).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code)));
+  const pick = (near: boolean, not: readonly { s: BuiltSentence }[]) =>
+    need ? pickWaiting(free.filter((s) => !not.some((o) => o.s.ja === s.ja)), new Map(waiting.filter(([c]) => recent.has(c) === near)), own, need * 2, rand) : [];
+  const near = pick(true, []);
+  const far = pick(false, near);
+  const rest = need ? shuffle(free.filter((s) => ![...near, ...far].some((f) => f.s.ja === s.ja)), rand).map((s) => ({ s, code: "" })) : [];
+  let turn = 0;
+  const askOwn = (kind: Ask, { s, code }: { s: BuiltSentence; code: string }) => {
+    const w = words.get(code);
+    return (w && (kind === "type" || kind === "reading") ? ask(parts, kind, s, w) : null) ?? ask(parts, kind, s);
+  };
   const out: BuiltLesson = { exercises: [], items: [], tested: [], shared: [] };
   const add = (m: Made, shared: boolean) => {
     out.exercises.push(m.x);
@@ -377,16 +399,17 @@ function fillOwn(input: PracticeInput, n: number, slots: readonly Slot[]): Built
     }
     const after = slots[i + 1];
     kit.ahead(after && "x" in after ? after.x : undefined);
-    for (const at of left.keys()) {
-      const { s, code } = left[at];
-      const w = words.get(code);
-      const m = (w && (slot.own === "type" || slot.own === "reading") ? ask(parts, slot.own, s, w) : null) ?? ask(parts, slot.own, s);
-      if (!m) continue;
-      left.splice(at, 1);
-      add(m, false);
-      kit.shown(m.x);
-      break;
+    let m: Made | null = null;
+    for (const from of turn++ % 2 ? [far, near, rest] : [near, far, rest]) {
+      for (let at = 0; at < from.length && !m; at++) {
+        m = askOwn(slot.own, from[at]);
+        if (m) from.splice(at, 1);
+      }
+      if (m) break;
     }
+    if (!m) continue;
+    add(m, false);
+    kit.shown(m.x);
   }
   return out;
 }

@@ -182,8 +182,13 @@ export const saidRight = (heard: readonly string[], answers: readonly string[], 
  * (docs/依頼/app/2026-12-21_reviewからapp_電話と出会いで数字に変わると採点がずれる件.md).
  */
 export function saidLine(heard: readonly string[], answers: readonly string[], wrong: readonly string[], needs: readonly (readonly [string, string])[] = []): boolean {
-  const said = heard.map((h) => [...new Set([h, inKana(h)])].flatMap(withNumbersRead).map(bySound));
   const right = answers.map(bySound);
+  const inReading = readingsIn(right);
+  const wrongReading = readingsIn(wrong.map(bySound));
+  const said = heard.map((h) => {
+    const as = [...new Set([h, inKana(h)])].flatMap(withNumbersRead).map(bySound);
+    return [...new Set([...as, ...as.flatMap((x) => inReading(x) ?? [])])];
+  });
   const off = wrong.map(bySound);
   // the same, with counted numbers as digits: compared only with each other
   const asDigits = (x: string) => bySound(numbersAsDigits(x));
@@ -196,7 +201,9 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
     // the same things with the same numbers, said in another order: as close as the answer in its own order is
     const again = off.some((x) => said[i].includes(x)) || offD.includes(d) ? null : reordered(d, rightD, counters);
     if (again) return best(again, offD) > best(again, rightD);
-    return said[i].some((h) => off.includes(h) || best(h, off) > best(h, right)) || offD.includes(d) || best(d, offD) > best(d, rightD);
+    // (all in kana when it can be: 川の村からきました is as near 行きました as 来ました while some of it is in kanji)
+    const read = said[i].filter((h) => !KANJI_IN.test(h));
+    return said[i].some((h) => off.includes(wrongReading(h) ?? h)) || (read.length ? read : said[i]).some((h) => off.includes(h) || best(h, off) > best(h, right)) || offD.includes(d) || best(d, offD) > best(d, rightD);
   };
   if (said.some((g) => g.some((h) => right.includes(h))) || saidD.some((d) => rightD.includes(d))) return true;
   if (said[0]?.some((h) => off.includes(h)) || (saidD.length > 0 && offD.includes(saidD[0]))) return false;
@@ -227,7 +234,7 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   const holds = (h: string, a: string) =>
     counters.every((c) => countsRead(asDigits(a), c).every((n) => saysCount(asDigits(h), c, n.numbers)) && countsMatch(asDigits(h), asDigits(a), c)) && greetings.every((g) => greets(bySound(h), g));
   return heard.some((h, i) => {
-    if (isOff(i) || miscounts(h) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
+    if (isOff(i) || miscounts(h) || saysAnother(said[i][0], right) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
     if (closes && !said[i].some((x) => CLOSINGS.some((g) => greets(x, g)))) return false;
     if (!needs.every(([form, reading]) => said[i].some((x) => heardIn(x, bySound(form)) || heardIn(x, bySound(reading))))) return false;
     const whole = answers.filter((a) => holds(h, a));
@@ -264,6 +271,61 @@ const swaps = (heard: string, answer: string) =>
   OPPOSITES.some(([a, b]) =>
     [[a, b], [b, a]].some(([x, y]) => x.some((w) => heard.includes(w)) && !y.some((w) => heard.includes(w)) && y.some((w) => answer.includes(w)) && !x.some((w) => answer.includes(w))),
   );
+const KANJI_IN = /[\u4e00-\u9fff]/;
+/** Reads what was heard as the answers do: speech recognition writes a word now in kanji, now in kana (川の村からきました, 大きな
+ * 鳥の話でした), and only all in kana are they alike. Null when it has a kanji that no answer has. (All by sound.) */
+function readingsIn(answers: readonly string[]): (heard: string) => string | null {
+  const kana = answers.filter((a) => !KANJI_IN.test(a));
+  const readings = new Map<string, string>();
+  for (const a of answers) {
+    const words = a.match(/[\u4e00-\u9fff々]+/g);
+    if (!words) continue;
+    const shape = new RegExp(`^${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[\u4e00-\u9fff々]+/g, "(.+?)")}$`);
+    const found = kana.map((k) => shape.exec(k)).find((m) => m);
+    if (found) words.forEach((w, i) => readings.has(w) || readings.set(w, found[i + 1]));
+  }
+  return (heard) => {
+    if (!KANJI_IN.test(heard)) return null;
+    const out = heard.replace(/[\u4e00-\u9fff々]+/g, (w) => readings.get(w) ?? w);
+    return KANJI_IN.test(out) ? null : out;
+  };
+}
+
+/** Words of which a line names one (明日, 白, おじいさん, 村), each with its spellings: another of the same kind in its place is
+ * another meaning, however alike the rest is (docs/依頼/app/2026-12-27_reviewからapp_会話で指定と違う答えが通る8件.md).
+ * In kana only where it is not a piece of common words (しろ is in おもしろい). */
+const KINDS: RegExp[][] = [
+  [/今日|(?<!とう)きょう(?!しつ|だい|と|かい)/, /明日|あした/, /(?<!一)昨日|きのう(?!え)/, /明後日|あさって/, /一昨日|おととい/],
+  [/今週|こんしゅう/, /(?<!再)来週|(?<!さ)らいしゅう/, /先週|せんしゅう/, /毎週|まいしゅう/],
+  [/今月|こんげつ/, /(?<!再)来月|(?<!さ)らいげつ/, /先月|せんげつ/, /毎月|まいつき/],
+  [/今年|ことし/, /(?<!再)来年|(?<!さ)らいねん/, /去年|きょねん/, /毎年|まいとし/],
+  [/月曜|げつよう/, /火曜|かよう(?=び)/, /水曜|すいよう/, /木曜|もくよう/, /金曜|きんよう/, /土曜|どよう/, /日曜|にちよう/],
+  [/午前|ごぜん/, /午後|ごご/],
+  [/春/, /夏/, /秋/, /冬/],
+  [/赤(?!ちゃん)/, /(?<!面)白/, /黒/, /青/, /黄色|きいろ/, /緑|みどり/, /茶色|ちゃいろ/],
+  [/おじいさん|お爺さん|お祖父さん/, /おばあさん|お婆さん|お祖母さん/, /おじさん/, /おばさん/, /お父さん|おとうさん/, /お母さん|おかあさん/, /お兄さん|おにいさん/, /お姉さん|おねえさん/],
+  [/弟|おとうと/, /妹|いもうと/],
+  [/男/, /女/],
+  [/村|むら/, /町|まち(?![がまた])/],
+  [/山/, /川/, /海/, /島/],
+  [/店/, /駅/, /学校/, /病院/, /神社/, /港/],
+  [/猫(?!又)/, /犬/, /鳥/, /(?<!人)魚/, /虫/],
+  [/入院/, /退院/],
+  [/表/, /裏/],
+  [/東/, /西/, /南/, /北/],
+  [/丸[いくか]|まる[いくか]/, /四角|しかく/, /大き|おおき/, /小さ|ちいさ/, /長[いくか]|なが[いくか]/, /短|みじか/, /細[いくか]|ほそ[いくか]/, /太[いくか]|ふと[いくか]/],
+  [/寂し|さびし/, /楽し|たのし|嬉し|うれし/, /悲し|かなし/, /怖[いくか]|こわ[いくか]/, /恥ずかし|はずかし/],
+];
+/** Whether what was heard names another of a kind than every answer does, in place of the one they name (黄色を一つと黒を一つ for
+ * 黄色を一つと白を一つ). One left out is another matter (晴れです, asked about tomorrow). */
+const saysAnother = (heard: string, answers: readonly string[]) => {
+  const written = answers.filter((a) => /[\u4e00-\u9fff]/.test(a)); // (a reading may not say a word of one or two kana for certain)
+  return KINDS.some((kind) => {
+    const named = (written.length ? written : answers).map((a) => kind.filter((w) => w.test(a))).filter((ws) => ws.length);
+    if (!named.length || !kind.some((w) => w.test(heard) && !named.some((ws) => ws.includes(w)))) return false;
+    return !named.some((ws) => ws.every((w) => w.test(heard)));
+  });
+};
 const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);
 
 /** The end of a line that asks for a thing. */

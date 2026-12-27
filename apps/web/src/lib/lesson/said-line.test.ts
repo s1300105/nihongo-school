@@ -265,6 +265,31 @@ describe("the opposite meaning, or a part left out (docs/依頼/app/2026-12-26_r
     ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
   });
 
+  // docs/依頼/app/2026-12-27_reviewからapp_会話で指定と違う答えが通る8件.md
+  it("does not pass another day, color, person or place than the one asked for", () => {
+    for (const [where, has, heard] of [
+      ["n5 5-9", "明日も晴れ", "今日も晴れですよ"],
+      ["n5 5-8", "白を一つ", "黄色を一つと黒を一つください"],
+      ["n4 2-6", "丸い鏡", "小さい鏡を見つけました"],
+      ["n4 5-9", "島を出よう", "よかったです。昨日、島を出ようと思っています"],
+      ["n4 1-8", "おじいさんの家", "おばあさんの家へ行きます"],
+      ["n4 3-7", "寂しい", "今は楽しいですね"],
+      ["n4 4-7", "村の安全", "町の安全を祈りました"],
+      ["n4 7-8", "川の村", "山の村から来ました"],
+    ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(false);
+  });
+
+  it("passes the same word in kana, one left out that the question gives, and another one beside it", () => {
+    for (const [where, has, heard] of [
+      ["n5 5-9", "明日も晴れ", "あしたもはれですよ"],
+      ["n5 5-9", "明日も晴れ", "はい、晴れです"],
+      ["n5 5-8", "白を一つ", "白を一つと黄色を一つお願いします"],
+      ["n4 1-8", "おじいさんの家", "おじいさんの家に行きます"],
+      ["n4 3-7", "寂しい", "今はさびしいですね"],
+      ["n4 7-8", "川の村", "川の村からきました"],
+    ]) expect(said(where, has, heard), `${where} ${heard}`).toBe(true);
+  });
+
   it("still passes the answers in their own words", () => {
     expect(said("n5 5-6", "下手", "いいえ、上手じゃないです")).toBe(true);
     expect(said("n5 5-6", "下手", "いいえへたです")).toBe(true);

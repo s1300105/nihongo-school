@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-27 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-28 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [PR #1295](https://github.com/s1300105/nihongo-school/pull/1295)、[PR #1227](https://github.com/s1300105/nihongo-school/pull/1227)、[PR #1285](https://github.com/s1300105/nihongo-school/pull/1285) |

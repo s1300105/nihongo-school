@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { layOut } from "./world";
+import { layOut, widened } from "./world";
 
 describe("layOut", () => {
   it("takes woven attributes apart without changing a number, once", () => {
@@ -19,5 +19,16 @@ describe("layOut", () => {
     }
     const plain = g.getAttribute("position");
     expect(layOut(g).getAttribute("position")).toBe(plain);
+  });
+});
+
+describe("the ground between two tiles", () => {
+  it("overlaps by a few centimetres, and keeps its height", () => {
+    const left = new THREE.Vector3(16, 3, -20).applyMatrix4(widened([-32, -62, 16, -14]));
+    const right = new THREE.Vector3(16, 3, -20).applyMatrix4(widened([16, -62, 80, -14]));
+    expect(left.x - right.x).toBeCloseTo(0.04, 5);
+    expect([left.y, right.y]).toEqual([3, 3]);
+    // the middle of a tile stays where it is
+    expect(new THREE.Vector3(-8, 0, -38).applyMatrix4(widened([-32, -62, 16, -14])).distanceTo(new THREE.Vector3(-8, 0, -38))).toBeCloseTo(0, 9);
   });
 });

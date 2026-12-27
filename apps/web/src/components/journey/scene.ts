@@ -56,6 +56,8 @@ const MIRROR: Record<Quality, number> = { high: 0.5, medium: 0.35, low: 0 };
 // The 3D kappa (public/world/kappa.glb) is 1 m tall; on the map it stands larger, like a game piece.
 const KAPPA_MAP_SCALE = 2.3;
 const KAPPA_STRIDE = 0.48; // metres its walk covers per second at normal speed (see the handoff)
+/** Seconds the kappa stands on the map before it looks around (and again after as long). */
+const LOOK_AFTER = 14;
 const KAPPA_HEIGHT = 2.6; // how tall the kappa looks in the world, in metres (larger than life, like a game piece)
 const KAPPA_FEET_Y = (KAPPA_W * 390) / 480 * (352 / 390);
 const KAPPA_BODY = (KAPPA_W * 390) / 480 * 0.8;
@@ -136,6 +138,8 @@ export type SceneOptions = {
 
   // What the page can ask for (set here).
   goTo: RefObject<(i: number) => void>;
+  /** The 3D kappa, standing on the map, plays a move once: joy back from a lesson, wave on arriving in a town. */
+  kappaMove: RefObject<(m: "joy" | "wave") => void>;
   skip: RefObject<() => void>;
   walkOn: RefObject<() => void>;
 
@@ -172,6 +176,7 @@ export function startScene({
   exitEl,
   fadeEl,
   goTo,
+  kappaMove,
   kappaEl,
   kappaFlip,
   markerEls,
@@ -354,10 +359,14 @@ export function startScene({
   };
   const placeAt = region.places.map((p) => road.getPointAt(p.t));
   const exitAt = region.exit ? road.getPointAt(region.exit.t) : null;
-  // The 3D kappa, with its idle and walk.
+  // The 3D kappa, with its idle and walk, and the moves it plays once standing on the map (tools/world/地図の河童の動き.md).
   let kappa: THREE.Object3D | null = null;
   let mixer: THREE.AnimationMixer | null = null;
   let gait: { idle?: THREE.AnimationAction; walk?: THREE.AnimationAction; on: "idle" | "walk" } = { on: "idle" };
+  const moves: Partial<Record<"joy" | "wave" | "look", THREE.AnimationAction>> = {};
+  let moving: THREE.AnimationAction | null = null; // the move playing, over idle
+  let wanted: { m: "joy" | "wave"; until: number } | null = null; // asked for, to play once the kappa stands (soon)
+  let restFor = 0; // seconds standing still with nothing played: after a while it looks around
   let yaw = 0;
   let kappaIn: Promise<void> = Promise.resolve(); // (the map does not show without it; should it not load, it does)
   if (kappa3d) {
@@ -374,6 +383,21 @@ export function startScene({
       const walk = clip("walk");
       gait = { idle: idle && mixer.clipAction(idle), walk: walk && mixer.clipAction(walk), on: "idle" };
       gait.idle?.play();
+      // (an older kappa.glb in the cache has none of them: it just stands)
+      for (const name of ["joy", "wave", "look"] as const) {
+        const c = clip(name);
+        if (!c) continue;
+        const a = mixer.clipAction(c);
+        a.setLoop(THREE.LoopOnce, 1);
+        a.clampWhenFinished = true;
+        moves[name] = a;
+      }
+      mixer.addEventListener("finished", (e) => {
+        if (e.action !== moving) return;
+        moving.fadeOut(0.25);
+        moving = null;
+        if (gait.on === "idle") gait.idle?.reset().fadeIn(0.25).play();
+      });
       scene.add(kappa);
     }).catch((e) => console.error("journey map: the kappa did not load", e));
   }
@@ -558,12 +582,50 @@ export function startScene({
   /** Idle or walk, blending over a fifth of a second; `pace` is the walk's speed (1 = its own). */
   const setGait = (on: "idle" | "walk", pace = 1) => {
     if (gait.walk) gait.walk.timeScale = pace;
+    if (on === "walk") {
+      // walking comes first: a move playing gives way, and one asked for is let go
+      wanted = null;
+      restFor = 0;
+      if (moving) {
+        moving.fadeOut(0.2);
+        moving = null;
+      }
+    }
     if (gait.on === on) return;
     const from = on === "walk" ? gait.idle : gait.walk;
     const to = on === "walk" ? gait.walk : gait.idle;
     to?.reset().fadeIn(0.2).play();
     from?.fadeOut(0.2);
     gait.on = on;
+  };
+  /** A move, once, over idle (none with reduced motion, nor one the file does not have). */
+  const playMove = (m: "joy" | "wave" | "look") => {
+    const a = moves[m];
+    if (!a || moving || gait.on !== "idle" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    a.reset().fadeIn(0.25).play();
+    gait.idle?.fadeOut(0.25);
+    moving = a;
+    return true;
+  };
+  kappaMove.current = (m) => {
+    wanted = { m, until: performance.now() + 4000 };
+  };
+  /** Standing on the map: a move asked for, else after a while a look around. */
+  const kappaRests = (dt: number) => {
+    if (moving) return;
+    if (wanted) {
+      if (performance.now() > wanted.until) wanted = null;
+      else if (playMove(wanted.m)) {
+        wanted = null;
+        restFor = 0;
+        return;
+      }
+    }
+    restFor += dt;
+    if (restFor > LOOK_AFTER) {
+      restFor = 0;
+      playMove("look");
+    }
   };
   const turnTo = (want: number, dt: number) => {
     let d = want - yaw;
@@ -1084,6 +1146,7 @@ export function startScene({
       } else {
         turnTo(0, dt * 0.5); // at rest it turns to face you
         setGait("idle");
+        kappaRests(dt);
       }
       kappa.rotation.y = yaw;
       mixer?.update(dt);

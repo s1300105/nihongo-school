@@ -14,7 +14,7 @@ import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
 import type { Introduction as Introduced } from "@/lib/friends";
 import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
-import { CHARACTERS, type CharacterId, type YokaiAction, type YokaiId } from "@/lib/mascot";
+import { CHARACTERS, type CharacterId, KAPPA_JOY_KEY, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_MODELS } from "@/lib/yokai";
 import { townMovie } from "@/lib/movies";
 import { ARRIVALS } from "@/lib/speech";
@@ -38,7 +38,7 @@ if (typeof window !== "undefined") loadScene().catch(() => {}); // (asked for ag
 /** Close up in a talk the yokai is scaled up to about 1.7 times YOKAI_W: its clips are picked for that size (the 480 file). */
 const YOKAI_ZOOM = 1.75;
 /** The moves a yokai on the road uses: it pops out surprised, waves, then nods or thinks as the talk goes. */
-const MEET_MOVES: readonly YokaiAction[] = ["surprise", "wave", "idle", "nod", "think"];
+const MEET_MOVES: readonly YokaiAction[] = ["surprise", "wave", "idle", "talk", "nod", "think"];
 /** How long the graphics card may be away before the town is shown as a list (milliseconds). */
 const CARD_WAIT = 3000;
 
@@ -128,6 +128,7 @@ export function JourneyMap({
   const nextIdx = useRef(-1);
   const exitEl = useRef<HTMLButtonElement>(null);
   const goTo = useRef<(i: number) => void>(() => {});
+  const kappaMove = useRef<(m: "joy" | "wave") => void>(() => {});
   const skip = useRef<() => void>(() => {});
   const fadeEl = useRef<HTMLDivElement>(null);
   const yokaiEl = useRef<HTMLDivElement>(null);
@@ -316,6 +317,7 @@ export function JourneyMap({
       arrived.current = () => {
         arrived.current = null;
         endTrip();
+        kappaMove.current("wave");
         greet.current();
       };
       if (movieOver.current) arrived.current();
@@ -342,7 +344,7 @@ export function JourneyMap({
             end = startScene({
               ...from,
               ...{ exitEl, fadeEl, kappaEl, kappaFlip, markerEls, nextArrow, nextHint, themAnchor, yokaiEl, youAnchor },
-              ...{ meetRef, nextIdx, stopsRef, yokaiTalking, goTo, skip, walkOn },
+              ...{ meetRef, nextIdx, stopsRef, yokaiTalking, goTo, kappaMove, skip, walkOn },
               ...{ setCard, setJourney, setMeeting, setMet, setReady, setSelected, setTitle, setWalking, setYokaiAction, setYokaiIn2D },
             });
           } catch (e) {
@@ -373,6 +375,11 @@ export function JourneyMap({
   useEffect(() => {
     if (!ready || wentOn.current) return;
     wentOn.current = true;
+    // Back from a lesson just finished, the kappa is glad (unless it walks on at once: the walk comes first).
+    if (window.sessionStorage.getItem(KAPPA_JOY_KEY)) {
+      window.sessionStorage.removeItem(KAPPA_JOY_KEY);
+      kappaMove.current("joy");
+    }
     const [here, next] = [stops?.[selected], stops?.[selected + 1]];
     if (arrive || meet || here?.state !== "done" || next?.state !== "current" || !next.part || next.part.n === 1) return;
     setSelected(selected + 1);

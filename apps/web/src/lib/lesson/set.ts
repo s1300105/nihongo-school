@@ -63,10 +63,12 @@ export const placeInSet = (lesson: number) => lessonOrder(SET_PRACTICE).indexOf(
 export function buildSetLesson(input: SetInput): BuiltLesson {
   const n = placeInSet(input.lesson);
   const base: PracticeInput = { ...input, index: 0, practice: SET_PRACTICE, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
-  // (everyone's part is made without looking at the student)
-  const all = everyones(base, n);
+  // (everyone's part is made without looking at the student, but for one who never met a word of an earlier place, having
+  // skipped it: a lesson of practice brings no word, so they get other sentences there. The user, 2026-12-27)
+  const avoid = without(base, n);
+  const all = everyones(avoid ? { ...base, place: avoid.place } : base, n, avoid?.words);
   const lesson = fillOwn(base, n, all);
-  if (!input.firstTime) lesson.shared.fill(false);
+  if (!input.firstTime || avoid) lesson.shared.fill(false);
   const cards = passedBy(base, lesson, wordSteps(lesson));
   return {
     exercises: [...cards.exercises, ...lesson.exercises],
@@ -74,6 +76,18 @@ export function buildSetLesson(input: SetInput): BuiltLesson {
     shared: [...cards.exercises.map(() => false), ...lesson.shared],
     items: [...cards.items, ...lesson.items],
   };
+}
+
+/** For a lesson with nothing new: the words of earlier places the student never met, and the place without the sentences
+ * that have them (null: there are none). A word the place's scene has is shown first all the same (passedBy). */
+function without(base: PracticeInput, n: number): { place: PracticeInput["place"]; words: ReadonlySet<string> } | null {
+  const { place } = base;
+  const lesson = lessonOrder(SET_PRACTICE)[n - 1];
+  if (place.content.words.some((w) => w.lesson === lesson)) return null;
+  const own = new Set(place.content.words.map((w) => w.code));
+  const words = new Set(unmetIn(base).map((w) => w.code).filter((c) => !own.has(c)));
+  const sentences = place.content.sentences.filter((s) => !s.words.some((c) => words.has(c)));
+  return words.size ? { place: { ...place, content: { ...place.content, sentences } }, words } : null;
 }
 
 /** What the place's lessons before this one asked: each word, each sentence, and each word written. */
@@ -85,11 +99,11 @@ const count = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 
 const history = new WeakMap<object, Map<string, Before>>();
 
 /** Everyone's part of lesson `n` (from 1), after what the lessons before it asked. */
-function everyones(base: PracticeInput, n: number): Slot[] {
+function everyones(base: PracticeInput, n: number, avoid?: ReadonlySet<string>): Slot[] {
   const lesson = lessonOrder(SET_PRACTICE)[n - 1];
   const before = askedBefore(base, n);
   const input: PracticeInput = { ...base, back: undefined, upTo: lesson === 3 ? undefined : lesson };
-  return base.place.content.words.some((w) => w.lesson === lesson) ? newWords(input, lesson, before) : practice(input, n, before);
+  return base.place.content.words.some((w) => w.lesson === lesson) ? newWords(input, lesson, before) : practice(input, n, before, avoid);
 }
 
 function askedBefore(base: PracticeInput, n: number): Before {
@@ -341,7 +355,7 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
 }
 
 /** The lessons with nothing new, by their rows. */
-function practice(input: PracticeInput, n: number, before: Before): Slot[] {
+function practice(input: PracticeInput, n: number, before: Before, avoid: ReadonlySet<string> = new Set()): Slot[] {
   const rand = diceOf(input, n);
   const parts = partsOf(input, rand);
   const { here, words, mine, kit, codesOf, taught } = parts;
@@ -373,7 +387,7 @@ function practice(input: PracticeInput, n: number, before: Before): Slot[] {
     for (const c of new Set(best.words)) if (due.has(c)) count(asked, c);
   }
   const taken = new Set<string>();
-  const known = [...words.values()].filter((w) => taught.has(w.code));
+  const known = [...words.values()].filter((w) => taught.has(w.code) && !avoid.has(w.code));
 
   // Words written take turns through the place, so that each comes round.
   const typed = new Map(before.typed);

@@ -80,6 +80,8 @@ const SOFT_DEPTH = 6;
 const SOFT_NEAR: [number, number] = [2, 9];
 /** How much of a cloud is left right in front of the camera: a veil passed through, not a wall. */
 const SOFT_CLOSE = 0.4;
+/** …and how it goes before the camera passes through it (metres): to nothing, not all at once. */
+const SOFT_GONE: [number, number] = [0.4, 4];
 
 export function keepClear(m: THREE.SpriteMaterial, soft = false) {
   m.onBeforeCompile = (shader) => {
@@ -105,7 +107,8 @@ export function keepClear(m: THREE.SpriteMaterial, soft = false) {
           float sceneD = texture2D(uSoftDepth, gl_FragCoord.xy * uSoftRes).x;
           // (the view's distance to what is drawn there: the depth is the camera's own, not linear)
           float sceneZ = (uSoftNear * uSoftFar) / ((uSoftFar - uSoftNear) * sceneD - uSoftFar);
-          diffuseColor.a *= smoothstep(0.0, ${SOFT_DEPTH.toFixed(1)}, vPuff.z - sceneZ) * mix(${SOFT_CLOSE.toFixed(2)}, 1.0, smoothstep(${SOFT_NEAR[0].toFixed(1)}, ${SOFT_NEAR[1].toFixed(1)}, -vPuff.z));
+          diffuseColor.a *= smoothstep(0.0, ${SOFT_DEPTH.toFixed(1)}, vPuff.z - sceneZ) * mix(${SOFT_CLOSE.toFixed(2)}, 1.0, smoothstep(${SOFT_NEAR[0].toFixed(1)}, ${SOFT_NEAR[1].toFixed(1)}, -vPuff.z))
+            * smoothstep(${SOFT_GONE[0].toFixed(1)}, ${SOFT_GONE[1].toFixed(1)}, -vPuff.z);
         }`
             : ""
         }`,

@@ -54,10 +54,11 @@ export const MIN_USES = { use: 3, know: 1, grammar: 3 };
 export const AIM = { otherSentences: { use: 3, know: 2 }, newWords: 4 };
 
 /** The sentences each word needs, besides its card's example, at a place with `practice` lessons of practice alone: the
- * least, and what to aim for (words to know only: half). */
+ * least, and what to aim for (words to know only: half). The least is low, for a natural sentence comes before their
+ * number (docs/教材の構成.md, 3.7; the user, 2026-12-27: 12 before, which トイレ has not at that point of the course). */
 export const practiceUses = (practice: number, tier: "use" | "know") => {
   const half = (n: number) => (tier === "know" ? Math.ceil(n / 2) : n);
-  return { least: half(5 + practice), aim: half(6 + 2 * practice) };
+  return { least: half(4), aim: half(6 + 2 * practice) };
 };
 
 export type PlaceItem = {

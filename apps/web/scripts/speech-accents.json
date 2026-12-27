@@ -208,6 +208,7 @@
  "nanami|あさっての祭りは静かです。": "あさっての<phoneme alphabet=\"sapi\" ph=\"マツリワ+\">祭りは</phoneme>静かです。",
  "nanami|あさっての言葉を、もう覚えましたか。": "<prosody rate=\"-7%\"><phoneme alphabet=\"sapi\" ph=\"アサ'ッテノ\">あさっての</phoneme>言葉を、もう覚えましたか。</prosody>",
  "nanami|あさっての買い物は終わりました。": "<phoneme alphabet=\"sapi\" ph=\"アサ'ッテ\">あさって</phoneme>の買い物は終わりました。",
+ "nanami|あそこのとり肉は安いですか。": "あそこの<phoneme alphabet=\"sapi\" ph=\"トリニクワ+\">とり肉は</phoneme>安いですか。",
  "nanami|あそこのとり肉は高いですか。": "あそこの<phoneme alphabet=\"sapi\" ph=\"トリニクワ+\">とり肉は</phoneme>高いですか。",
  "nanami|あそこのみかんは高いですか。": "あそこの蜜柑は高いですか。",
  "nanami|あそこはお菓子の店です。": "<phoneme alphabet=\"sapi\" ph=\"アソコワ+\">あそこは</phoneme><phoneme alphabet=\"sapi\" ph=\"オカ'シノ\">お菓子の</phoneme><phoneme alphabet=\"sapi\" ph=\"ミセ'デス\">店です</phoneme>。",

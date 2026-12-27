@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import type { Memory } from "@/lib/memory";
+import { gradesFrom, type Memory } from "@/lib/memory";
 import type { PlaceData } from "./place";
 import { NO_MISTAKE, NOTEBOOK, PAGES } from "./notebook";
 import { BOX } from "./boxes";
-import { buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
+import { askForm, buildReview, leftAfter, pickRank, pickReview, REVIEW_MAX, REVIEW_MIN, reviewables } from "./review";
 import { plain } from "./tiles";
 
 // Tanuki's Market (town 2), built as the database stores it; the student has met everything in its first places.
@@ -279,15 +279,52 @@ describe("Kappa's homework in the review: right or wrong first", () => {
   });
 });
 
+// review of #1084 (2026-12-26): の was answered wrong last, and came right by putting です right in a sentence with の.
+describe("what was answered wrong last", () => {
+  it("is tested only by a page about it, or asked by itself", () => {
+    const wrong = new Map([...met].map((c) => [c, { ...mem(c, -1, 1)[1], last_grade: 1, missed_right: 0, missed_on: "2026-12-01" }] as const));
+    let alone = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const r = buildReview({ places: market, met, memory: wrong, now, seed, gated: false, turn: seed });
+      expect(r.exercises).toHaveLength(PAGES);
+      r.tested.forEach((codes, i) => expect(codes.filter((c) => !r.about[i].includes(c))).toEqual([]));
+      r.exercises.forEach((x, i) => {
+        if (x.kind === "fix" || x.kind === "mark") return;
+        alone += 1;
+        expect(r.notes[i]).toBeTruthy();
+      });
+    }
+    expect(alone).toBeGreaterThan(0);
+  });
+  // 水[を]飲んだほうがいいです graded 〜ほうがいい by its を
+  it("asks a grammar point that is no single particle by its whole sentence put together", () => {
+    const r = buildReview({ places: market, met, memory: new Map(), now, seed: 1, gated: false });
+    const { grammar } = reviewables(market);
+    for (const g of grammar.values())
+      for (const s of r.sentences.filter((x) => x.grammar.some((alts) => alts.includes(g.code)))) expect(askForm(r.kit, s, g.label).kind, `${g.label}: ${s.ja}`).toBe("build");
+  });
+});
+
 describe("what is left after a review", () => {
-  it("counts what was due and not asked, and says nothing of a few", () => {
-    const memory = new Map([...met].map((c) => mem(c, -1, 5)));
-    const r = buildReview({ places: market, met, memory, now, seed: 3, gated: false });
-    const asked = new Set(r.tested.flat());
+  const review = () => buildReview({ places: market, met, memory: new Map([...met].map((c) => mem(c, -1, 5))), now, seed: 3, gated: false });
+  const after = (r: ReturnType<typeof review>, firsts: boolean[]) => {
+    const grades = gradesFrom(r.tested, firsts, r.used);
+    const mine = Object.values(reviewables(market)).flatMap((m) => [...m.keys()]).filter((c) => met.has(c));
+    return { left: leftAfter(r.dueCount, r.dueTested, grades), due: mine.filter((c) => !grades.has(c)).length };
+  };
+  // review of #1022 (2026-12-26): what a wrong page only uses is not graded, so it is still due
+  it("is what is still due once the answers are graded", () => {
+    const r = review();
     expect(r.dueCount).toBeGreaterThan(30);
-    expect(r.left).toBe(r.dueCount - [...asked].filter((c) => met.has(c)).length);
-    expect(leftAfter(r)).toBe(r.left);
-    expect([leftAfter({ left: REVIEW_MIN }), leftAfter({ left: REVIEW_MIN - 1 })]).toEqual([REVIEW_MIN, 0]);
+    const right = after(r, r.tested.map(() => true));
+    const wrong = after(r, r.tested.map((_, i) => i % 4 !== 0));
+    expect(right.left).toBe(right.due);
+    expect(wrong.left).toBe(wrong.due);
+    expect(wrong.left).toBeGreaterThan(right.left);
+  });
+  it("says nothing of a few", () => {
+    const one = new Map([["A", 3]]);
+    expect([leftAfter(REVIEW_MIN + 1, ["A"], one), leftAfter(REVIEW_MIN, ["A"], one)]).toEqual([REVIEW_MIN, 0]);
   });
 });
 

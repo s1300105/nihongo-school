@@ -141,15 +141,29 @@ export function closeness(a: string, b: string) {
   return 1 - d[b.length] / Math.max(a.length, b.length);
 }
 /** Said well enough: what was heard is close to one of the ways to write it (by sound where it can be). */
-// Lenient on purpose: recognition of learners' Japanese is rough, and kanji, kana and digits come back mixed.
-// Close enough is about half the sounds right, or the answer heard inside a longer phrase.
-export const SAY_CLOSE = 0.5;
-export const saidRight = (heard: readonly string[], answers: readonly string[]) =>
+// Some room on purpose: recognition of learners' Japanese is rough, and kanji, kana and digits come back mixed.
+// Close enough is about 7 sounds in 10 right and the end reached (it was half, and half a sentence passed while the
+// student was still speaking: the user, 2026-12-26), or the answer heard inside a longer phrase.
+export const SAY_CLOSE = 0.7;
+/** Where in the answer (both by sound) what was heard stops, and whether that is short of its end: two kana or a kanji
+ * left are something not said, one kana may be only not heard (です as で). */
+export function unsaidEnd(heard: string, answer: string): { at: number; cut: boolean } {
+  let row = Array.from({ length: answer.length + 1 }, (_, j) => j); // edits from what is heard so far to each start of the answer
+  for (let i = 1; i <= heard.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= answer.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (heard[i - 1] === answer[j - 1] ? 0 : 1));
+    row = next;
+  }
+  const at = row.lastIndexOf(Math.min(...row));
+  const rest = answer.slice(at);
+  return { at, cut: rest.length >= 2 || /[\u4e00-\u9fff\d]/.test(rest) };
+}
+export const saidRight = (heard: readonly string[], answers: readonly string[], enough = SAY_CLOSE) =>
   heard.some((h) =>
     answers.some((a) => {
       const x = bySound(h);
       const y = bySound(a);
-      return closeness(x, y) >= SAY_CLOSE || ((y.length >= 2 || /[\u4e00-\u9fff]/.test(y)) && x.includes(y));
+      return (closeness(x, y) >= enough && !unsaidEnd(x, y).cut) || ((y.length >= 2 || /[\u4e00-\u9fff]/.test(y)) && x.includes(y));
     }),
   );
 
@@ -217,7 +231,13 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
     if (closes && !said[i].some((x) => CLOSINGS.some((g) => greets(x, g)))) return false;
     if (!needs.every(([form, reading]) => said[i].some((x) => heardIn(x, bySound(form)) || heardIn(x, bySound(reading))))) return false;
     const whole = answers.filter((a) => holds(h, a));
-    return said[i].some((x) => !slipped(x) && saidRight([x], whole.filter((a) => !leavesOut(x, a) && agrees(x, bySound(a)))));
+    // (also with its numbers as digits, 074 for ゼロ、七、四, and with the things counted in the answer's order)
+    const again = reordered(saidD[i], rightD, counters);
+    const near = (x: string, a: string) => saidRight([x], [a], phone ? 0.5 : SAY_CLOSE) || // (its digits are checked one by one above)
+      [saidD[i], ...(again ? [again] : [])].some((d) => saidRight([d], [asDigits(a)]));
+    // (お願いします asks for a thing as ください does)
+    const close = (x: string, a: string) => near(x, a) || (ASKING.test(x) && ASKING.test(bySound(a)) && near(x.replace(ASKING, "ください"), bySound(a).replace(ASKING, "ください")));
+    return said[i].some((x) => !slipped(x) && whole.some((a) => !leavesOut(x, a) && agrees(x, bySound(a)) && close(x, a)));
   });
 }
 
@@ -245,6 +265,9 @@ const swaps = (heard: string, answer: string) =>
     [[a, b], [b, a]].some(([x, y]) => x.some((w) => heard.includes(w)) && !y.some((w) => heard.includes(w)) && y.some((w) => answer.includes(w)) && !x.some((w) => answer.includes(w))),
   );
 const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);
+
+/** The end of a line that asks for a thing. */
+const ASKING = /(?:ください|おねがいします|お願いします)$/;
 
 /** Ways to end a call: one of them is enough where the answers end it in different ways. */
 const CLOSINGS = ["しつれいします", "さようなら", "おやすみなさい", "またね", "じゃあね", "ではまた"];

@@ -35,15 +35,18 @@ export type Held = Pick<Memory, "code" | "due_at" | "stability" | "lapses" | "la
 export const MEMORY_MAX_ITEMS = 200;
 export const MIN_DAYS = 1;
 
-/** One grade per item: Good if every first answer that tested it was right, Again if none was, else Hard. `used`: items
- * the questions only use besides what they ask about: right answers count, a wrong one says nothing about them. */
-export function gradesFrom(tested: readonly (readonly string[])[], firsts: readonly (boolean | null | undefined)[], used: ReadonlySet<string> = new Set()): Map<string, MemoryGrade> {
+/** One grade per item: Good if every first answer that tested it was right, Again if none was, else Hard. `used`: of
+ * the items of each question, those it only uses besides what it asks about. They count only for an item that no
+ * answered question asked about, and only when right: a wrong answer says nothing about them. */
+export function gradesFrom(tested: readonly (readonly string[])[], firsts: readonly (boolean | null | undefined)[], used: readonly (readonly string[])[] = []): Map<string, MemoryGrade> {
+  const answered = (i: number) => firsts[i] !== null && firsts[i] !== undefined;
+  const asked = new Set(tested.flatMap((codes, i) => (answered(i) ? codes.filter((c) => !used[i]?.includes(c)) : [])));
   const tally = new Map<string, { right: number; wrong: number }>();
   tested.forEach((codes, i) => {
     const r = firsts[i];
     if (r === null || r === undefined) return;
     for (const c of new Set(codes)) {
-      if (!r && used.has(c)) continue;
+      if (used[i]?.includes(c) && (!r || asked.has(c))) continue;
       const t = tally.get(c) ?? { right: 0, wrong: 0 };
       if (r) t.right++;
       else t.wrong++;

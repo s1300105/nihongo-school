@@ -8,7 +8,7 @@
 | 出した日 | 2026-12-27 |
 | 受けた日 | 2026-12-27 |
 | 済んだ日 | 2026-12-27 |
-| PR | #0000 |
+| PR | #1234 |
 | 関係する文書 | [review-95 の16件](https://github.com/s1300105/nihongo-school/pull/1206#issuecomment-8112499003) |
 
 `content/syllabus/n4/places/7-9.json:111` の “Ask when the master leaves the hospital.” です。[主語を省いた別解](../content/2026-12-27_reviewからcontent_御主人の退院を尋ねる電話の別解.md)を教材担当に依頼しました。採点の確認はこの別解を一時的に候補に入れて進められます。

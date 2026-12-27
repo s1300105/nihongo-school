@@ -4,15 +4,12 @@
     ["友達は船で国に帰りました。", "My friend went back to their country by boat."],
     ["私は船が大好きです。", "I love boats."],
     ["かっぱさんは船が好きです。", "Kappa likes boats."],
-    ["船は高いですか。", "Are boats expensive?"],
     ["船で外国から来ました。", "I came from abroad by boat."],
     ["先生は船が好きですか。", "Does the teacher like boats?"],
-    ["船は安いですよ。", "Boats are cheap."],
+    ["船で行きます。安いですよ。", "I'm going by boat. It's cheap."],
     ["日本まで船で何時間かかりますか。", "How many hours does it take to get to Japan by boat?"],
-    ["先生は船で外国に行きました。", "The teacher went abroad by boat."],
     ["あれは友達の船です。", "That over there is my friend's boat."],
-    ["日本まで船で十時間かかりました。", "It took ten hours to get to Japan by boat."],
-    ["外国の船は大きいですね。", "Foreign boats are big, aren't they?"],
+    ["日本まで船で十時間かかりました。", "It took 10 hours to get to Japan by boat."],
     ["友達は船で日本に来ました。", "My friend came to Japan by boat."]
   ],
   "バス": [
@@ -34,7 +31,6 @@
   "タクシー": [
     ["バスで行きますか、タクシーで行きますか。", "Are you going by bus or by taxi?"],
     ["バスは来ませんでした。タクシーで帰りました。", "The bus didn't come. I went home by taxi."],
-    ["タクシーで来ましたか。", "Did you come by taxi?"],
     ["タクシーが来ましたよ。", "The taxi is here."],
     ["田中さんは昨日タクシーで帰りました。", "Tanaka went home by taxi yesterday."],
     ["すみません、タクシーをおねがいします。", "Excuse me, a taxi, please."],
@@ -48,7 +44,7 @@
     ["駅までタクシーで五分です。", "It's five minutes to the station by taxi."]
   ],
   "車": [
-    ["車ですか、バスですか。", "Are you going by car or by bus?"],
+    ["車で行きますか、バスで行きますか。", "Are you going by car or by bus?"],
     ["田中さんは車で来ました。私はバスで来ました。", "Tanaka came by car. I came by bus."],
     ["あの車は大きいですね。", "That car over there is big, isn't it?"],
     ["車で来ましたか。", "Did you come by car?"],
@@ -59,7 +55,7 @@
     ["車が好きですか。", "Do you like cars?"],
     ["先生は毎日、車で来ます。", "The teacher comes by car every day."],
     ["車で店に行きます。", "I'll go to the shop by car."],
-    ["この車は百万円です。", "This car is one million yen."],
+    ["この車は百万円です。", "This car is 1,000,000 yen."],
     ["車で二十分かかります。", "It takes 20 minutes by car."],
     ["車で駅に来ました。", "I came to the station by car."]
   ],
@@ -77,18 +73,16 @@
     ["自転車で神社に行きますか。", "Do you go to the shrine by bicycle?"],
     ["自転車で村に帰りますか。", "Are you going back to the village by bicycle?"],
     ["友達は自転車で帰りました。", "My friend went home by bicycle."],
-    ["先生の自転車です。", "It's the teacher's bicycle."]
+    ["これは先生の自転車です。", "This is the teacher's bicycle."]
   ],
   "飛行機": [
     ["飛行機は嫌いですか。", "Do you dislike planes?"],
     ["飛行機で国に帰ります。", "I'm going back to my country by plane."],
     ["飛行機で帰ります。", "I'll go home by plane."],
-    ["飛行機で来ましたか。", "Did you come by plane?"],
     ["私は飛行機が好きです。", "I like planes."],
     ["あの飛行機はどこに行きますか。", "Where is that plane over there going?"],
-    ["飛行機の時間は午後四時です。", "The plane is at 4:00 p.m."],
-    ["飛行機は何時ですか。", "What time is the plane?"],
-    ["毎年、飛行機で日本に来ます。", "I come to Japan by plane every year."],
+    ["飛行機の時間は午後四時です。", "The flight is at 4:00 p.m."],
+    ["飛行機は何時ですか。", "What time is the flight?"],
     ["飛行機で十二時間かかりました。", "It took 12 hours by plane."],
     ["先生は飛行機で外国に行きました。", "The teacher went abroad by plane."],
     ["友達は飛行機で日本に来ます。", "My friend is coming to Japan by plane."]
@@ -121,16 +115,11 @@
     ["飛行機に乗りましたか。", "Did you take a plane?"],
     ["歩きますか、バスに乗りますか。", "Will you walk or take the bus?"],
     ["かっぱさんはバスに乗りました。", "Kappa got on the bus."],
-    ["かっぱさんは飛行機に乗りません。", "Kappa doesn't take planes."],
     ["毎日タクシーに乗りますか。", "Do you take a taxi every day?"],
     ["毎週この電車に乗りますか。", "Do you take this train every week?"]
   ],
   "降りる": [
     ["乗りますか、降りますか。", "Are you getting on or getting off?"],
-    ["ここでバスを降ります。", "I get off the bus here."],
-    ["どこでバスを降りますか。", "Where do you get off the bus?"],
-    ["どこでタクシーを降りましたか。", "Where did you get out of the taxi?"],
-    ["車を降りました。", "I got out of the car."],
     ["降りますか。", "Are you getting off?"],
     ["かっぱさん、降りますよ。", "Kappa, we're getting off!"],
     ["誰が降りますか。", "Who is getting off?"],

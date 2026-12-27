@@ -6,7 +6,6 @@
     ["どの電車ですか。", "Which train is it?"],
     ["私は大きい電車が好きです。", "I like big trains."],
     ["中村さんも電車が好きですか。", "Does Nakamura like trains too?"],
-    ["かっぱさんも電車が好きです。", "Kappa likes trains too."],
     ["大きい電車ですね。", "That's a big train, isn't it?"],
     ["これは日本の電車です。", "This is a Japanese train."],
     ["私は電車が大好きです。", "I love trains."],
@@ -18,7 +17,6 @@
     ["八百屋に行きます。", "I'm going to the fruit and vegetable shop."],
     ["私はトイレに行きます。", "I'm going to the toilet."],
     ["どこに行きますか。", "Where are you going?"],
-    ["鈴木さんはどこに行きますか。", "Where is Suzuki going?"],
     ["山田さんも行きますか。", "Is Yamada going too?"],
     ["私は行きません。", "I'm not going."],
     ["私も行きます。", "I'm going too."],
@@ -38,8 +36,7 @@
     ["中村さんは来ますか。", "Is Nakamura coming?"],
     ["先生も来ますか。", "Is the teacher coming too?"],
     ["外国の学生も来ますか。", "Are students from other countries coming too?"],
-    ["あなたの友達は日本に来ますか。", "Is your friend coming to Japan?"],
-    ["先生は来ません。", "The teacher isn't coming."]
+    ["あなたの友達は日本に来ますか。", "Is your friend coming to Japan?"]
   ],
   "帰る": [
     ["私は国に帰りません。", "I'm not going back to my country."],
@@ -50,7 +47,6 @@
     ["すみません、私は帰ります。", "Sorry, I'm going home."],
     ["留学生は国に帰りますか。", "Are the exchange students going back to their countries?"],
     ["たぬきさんは店に帰ります。", "Tanuki goes back to the shop."],
-    ["先生も帰りますか。", "Is the teacher going home too?"],
     ["友達も帰りますよ。", "My friend is going home too."],
     ["友達は国に帰ります。", "My friend is going back to their country."]
   ],
@@ -59,11 +55,9 @@
     ["あの人は駅に行きますか。", "Is that person over there going to the station?"],
     ["かっぱさんは駅に来ません。", "Kappa isn't coming to the station."],
     ["あの人も駅に来ますか。", "Is that person over there coming to the station too?"],
-    ["駅の出口はあそこです。", "The exit of the station is over there."],
+    ["駅の出口はあそこです。", "The station exit is over there."],
     ["駅の入口はどこですか。", "Where is the entrance to the station?"],
     ["この駅は小さいですね。", "This station is small, isn't it?"],
-    ["駅のコーヒーはいくらですか。", "How much is the coffee at the station?"],
-    ["駅のパンは安いですよ。", "The bread at the station is cheap."],
     ["駅はあそこです。", "The station is over there."],
     ["友達は駅に行きます。", "My friend is going to the station."],
     ["あの駅の名前は何ですか。", "What is the name of that station over there?"]
@@ -72,10 +66,7 @@
     ["電車は町に行きます。", "The train goes to the town."],
     ["この電車は町へ行きますか。", "Does this train go to the town?"],
     ["町に行きます。", "I'm going to the town."],
-    ["私も町へ行きます。", "I'm going to the town too."],
-    ["かっぱさんは町に行きます。", "Kappa is going to the town."],
     ["田中さんも町に行きますか。", "Is Tanaka going to the town too?"],
-    ["その電車は町に行きません。", "That train doesn't go to the town."],
     ["あの小さい電車も町に行きます。", "That small train over there goes to the town too."],
     ["町の駅は大きいですよ。", "The station in the town is big."],
     ["この町は好きですか。", "Do you like this town?"],
@@ -83,16 +74,13 @@
     ["町の果物は高いですよ。", "The fruit in the town is expensive."]
   ],
   "村": [
-    ["電車は村に行きません。", "The train doesn't go to the village."],
     ["かっぱさんは村に帰ります。", "Kappa goes back to the village."],
     ["私は村に帰りません。", "I'm not going back to the village."],
     ["中村さんは村に帰りますか。", "Is Nakamura going back to the village?"],
     ["町には行きません。村に帰ります。", "I'm not going to the town. I'm going back to the village."],
-    ["電車は村に来ません。", "The train doesn't come to the village."],
     ["ここは村じゃないです。町です。", "This isn't a village. It's a town."],
     ["村の食べ物はおいしいですね。", "The food in the village is delicious, isn't it?"],
     ["外国の人も村に来ますか。", "Do people from other countries come to the village too?"],
-    ["この村は小さいです。", "This village is small."],
     ["かっぱさんの村はどこですか。", "Where is Kappa's village?"],
     ["かっぱさんの村は小さいです。", "Kappa's village is small."]
   ],

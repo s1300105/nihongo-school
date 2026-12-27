@@ -12,7 +12,7 @@
     ["この町に神社がありますか。", "Is there a shrine in this town?"],
     ["お菓子がありますよ。", "There are some sweets."],
     ["お金はいくらありますか。", "How much money do you have?"],
-    ["電車は何時にありますか。", "What time is there a train?"],
+    ["電車は何時にありますか。", "What time can I catch a train?"],
     ["村の南に駅があります。", "There's a station to the south of the village."],
     ["あの店に時計がありますか。", "Do they have watches at that shop over there?"]
   ],
@@ -30,7 +30,7 @@
     ["たぬきさんは今、店にいません。", "Tanuki isn't at the shop now."],
     ["駅に鈴木さんがいます。", "Suzuki is at the station."],
     ["先生は駅にいませんでした。", "The teacher wasn't at the station."],
-    ["店に友達はいません。", "My friend isn't at the shop."],
+    ["友達は店にいません。", "My friend isn't at the shop."],
     ["私は今、町にいます。", "I'm in the town now."]
   ],
   "上": [
@@ -46,13 +46,10 @@
     ["橋の上に誰がいますか。", "Who is on the bridge?"],
     ["上の時計はいくらですか。", "How much is the clock at the top?"],
     ["財布は箱の上ですか。", "Is the wallet on top of the box?"],
-    ["箱の上の物は誰のですか。", "Whose is the thing on top of the box?"],
+    ["箱の上の物は誰のですか。", "Who does the thing on top of the box belong to?"],
     ["上の箱をください。", "The box on top, please."]
   ],
   "下": [
-    ["箸はお皿の下にありました。", "The chopsticks were under the plate."],
-    ["橋の下に船があります。", "There is a boat under the bridge."],
-    ["時計の下に切符がありました。", "There was a ticket under the clock."],
     ["自転車は橋の下にあります。", "The bicycle is under the bridge."],
     ["下の道を歩きます。", "I walk along the lower road."],
     ["箱の下に何がありましたか。", "What was under the box?"],
@@ -77,7 +74,7 @@
     ["かっぱさんは店の中にいません。", "Kappa isn't in the shop."],
     ["財布の中に千円あります。", "There is 1,000 yen in the wallet."],
     ["お金は財布の中です。", "The money is in the wallet."],
-    ["箱の中はお菓子ですよ。", "There are sweets in the box."],
+    ["箱の中にお菓子がありますよ。", "There are sweets in the box."],
     ["切符は財布の中ですか。", "Is the ticket in the wallet?"]
   ],
   "前": [
@@ -85,7 +82,7 @@
     ["トイレは入口の前にあります。", "The toilet is in front of the entrance."],
     ["私の前にかっぱさんがいます。", "Kappa is in front of me."],
     ["交番の前に誰がいますか。", "Who is in front of the police box?"],
-    ["神社の前に大きい道があります。", "There is a big road in front of the shrine."],
+    ["神社の前に道があります。", "There is a road in front of the shrine."],
     ["おまわりさんは駅の前にいます。", "The police officer is in front of the station."],
     ["私は今、交番の前にいます。", "I'm in front of the police box now."],
     ["中村さんは電車の前にいます。", "Nakamura is in front of the train."],
@@ -99,31 +96,27 @@
   ],
   "後ろ": [
     ["警官は車の後ろにいました。", "The police officer was behind the car."],
-    ["鈴木さんは私の後ろにいます。", "Suzuki is behind me."],
     ["かっぱさんは私の後ろにいます。", "Kappa is behind me."],
-    ["後ろの人は留学生です。", "The person behind me is an exchange student."],
-    ["後ろの人は誰ですか。", "Who is the person behind?"],
+    ["私の後ろの人は留学生です。", "The person behind me is an exchange student."],
+    ["私の後ろの人は誰ですか。", "Who's behind me?"],
     ["友達は車の後ろにいます。", "My friend is behind the car."],
-    ["時計の後ろに切符がありました。", "There was a ticket behind the clock."],
     ["先生の後ろに誰がいますか。", "Who is behind the teacher?"],
     ["店の後ろにトイレがあります。", "There's a toilet behind the shop."],
-    ["後ろのバスに乗ります。", "I'll take the bus behind."],
+    ["後ろのバスに乗ります。", "I'll take the bus at the back."],
     ["交番の後ろに店はありません。", "There is no shop behind the police box."],
     ["車は神社の後ろですか。", "Is the car behind the shrine?"],
     ["山田さんの後ろに箱があります。", "There is a box behind Yamada."],
-    ["後ろの車は大きいです。", "The car behind is big."],
-    ["トイレは店の後ろです。", "The toilet is behind the shop."]
+    ["後ろの車は大きいです。", "The car at the back is big."]
   ],
   "隣": [
     ["車の隣に自転車があります。", "There is a bicycle next to the car."],
     ["佐藤さんの隣は誰ですか。", "Who is next to Sato?"],
-    ["隣の人は誰ですか。", "Who is the person next to you?"],
+    ["あなたの隣の人は誰ですか。", "Who's next to you?"],
     ["神社の隣に八百屋があります。", "There is a fruit and vegetable shop next to the shrine."],
     ["隣の村は小さいです。", "The next village is small."],
     ["トイレは出口の隣ですか。", "Is the toilet next to the exit?"],
     ["先生の隣にかっぱさんがいます。", "Kappa is next to the teacher."],
     ["友達は私の隣にいませんでした。", "My friend wasn't next to me."],
-    ["財布は時計の隣にありました。", "The wallet was next to the watch."],
     ["隣の駅で降りますか。", "Do we get off at the next station?"],
     ["隣の町に行きます。", "I'm going to the next town."],
     ["店の隣に交番はありますか。", "Is there a police box next to the shop?"],
@@ -139,13 +132,12 @@
     ["かっぱさんは電車の横にいました。", "Kappa was beside the train."],
     ["車の横に人がいます。", "There is a person beside the car."],
     ["箸はお皿の横です。", "The chopsticks are beside the plate."],
-    ["切符は時計の横にありました。", "The ticket was beside the clock."],
     ["財布はコップの横にあります。", "The wallet is beside the glass."],
     ["友達の横に誰がいますか。", "Who is beside your friend?"],
     ["先生は友達の横にいました。", "The teacher was beside my friend."],
     ["駅の横の店は安いです。", "The shop beside the station is cheap."],
     ["箱の横に何がありますか。", "What is beside the box?"],
-    ["私の横は先生です。", "The person beside me is the teacher."],
+    ["私の横に先生がいます。", "The teacher is beside me."],
     ["車は店の横ですか。", "Is the car beside the shop?"]
   ],
   "近く": [
@@ -158,7 +150,7 @@
     ["駅の近くに交番があります。", "There's a police box near the station."],
     ["橋の近くに誰がいますか。", "Who is near the bridge?"],
     ["近くの駅まで歩きます。", "I'll walk to the nearby station."],
-    ["神社の近くに店はありません。", "There are no shops near the shrine."],
+    ["神社の近くに店はありますか。", "Are there any shops near the shrine?"],
     ["先生は駅の近くにいました。", "The teacher was near the station."],
     ["交番は神社の近くですか。", "Is the police box near the shrine?"],
     ["私は今、駅の近くにいます。", "I'm near the station now."],
@@ -175,11 +167,9 @@
     ["橋のそばでバスを降ります。", "I'll get off the bus by the bridge."],
     ["駅のそばの道を歩きました。", "I walked along the road by the station."],
     ["先生のそばに誰がいますか。", "Who is by the teacher?"],
-    ["箱のそばに切符がありました。", "There was a ticket by the box."],
     ["時計のそばに財布がありますか。", "Is there a wallet by the clock?"],
     ["駅のそばにトイレはありません。", "There is no toilet by the station."],
     ["神社のそばの店は高いです。", "The shop by the shrine is expensive."],
-    ["佐藤さんのそばに箱があります。", "There is a box by Sato."],
     ["交番は駅のそばですか。", "Is the police box by the station?"]
   ]
 }

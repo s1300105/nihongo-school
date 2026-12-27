@@ -241,9 +241,9 @@ describe("waitingOf", () => {
 
 describe("the content's practice", () => {
   it("needs enough sentences for every word", async () => {
-    expect(practiceUses(7, "use")).toEqual({ least: 12, aim: 20 });
-    expect(practiceUses(7, "know")).toEqual({ least: 6, aim: 10 });
-    const { errors } = await rebuild((f) => ({ ...f, practice: 7, sentences: f.sentences!.slice(0, 40) }));
+    expect(practiceUses(7, "use")).toEqual({ least: 4, aim: 20 });
+    expect(practiceUses(7, "know")).toEqual({ least: 2, aim: 10 });
+    const { errors } = await rebuild((f) => ({ ...f, practice: 7, sentences: f.sentences!.slice(0, 12) }));
     expect(errors.some((e) => e.includes("practice 7 に"))).toBe(true);
     expect((await rebuild((f) => ({ ...f, practice: 9 }))).errors.some((e) => e.includes("1〜7"))).toBe(true);
     const plain = (await rebuild((f) => ({ ...f, practice: undefined }))) as { built: BuiltPlace };

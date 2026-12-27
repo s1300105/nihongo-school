@@ -1,0 +1,73 @@
+{
+  "買う": [
+    ["何を買いますか。", "What will you buy?"],
+    ["りんごを三つ買います。", "I'll buy three apples."],
+    ["牛乳と卵を買います。", "I'll buy milk and eggs."],
+    ["山田さんは何を買いますか。", "What will Yamada buy?"],
+    ["お皿を二枚買います。", "I'll buy two plates."],
+    ["このお菓子を買いますか。", "Will you buy these sweets?"],
+    ["どの箸を買いますか。", "Which chopsticks will you buy?"]
+  ],
+  "売る": [
+    ["たぬきさんは何を売りますか。", "What does Tanuki sell?"],
+    ["たぬきさんは野菜と果物を売ります。", "Tanuki sells vegetables and fruit."],
+    ["山田さんはパンを売ります。", "Yamada sells bread."],
+    ["この大きいお皿を売ります。", "I'm going to sell this big plate."]
+  ],
+  "食べる": [
+    ["何を食べますか。", "What will you eat?"],
+    ["魚を食べますか。", "Do you eat fish?"],
+    ["私は辛いカレーを食べます。", "I'll eat the spicy curry."],
+    ["山田さんはパンを食べます。", "Yamada eats bread."],
+    ["肉を食べますか、魚を食べますか。", "Will you eat meat or fish?"],
+    ["みかんを二つ食べます。", "I'll eat two mandarin oranges."],
+    ["お菓子を食べますか。", "Will you have some sweets?"]
+  ],
+  "飲む": [
+    ["何を飲みますか。", "What will you drink?"],
+    ["水を飲みます。", "I'll drink water."],
+    ["お茶を飲みますか。", "Will you have some green tea?"],
+    ["コーヒーを飲みますか、紅茶を飲みますか。", "Will you drink coffee or black tea?"],
+    ["中村さんはお茶を飲みます。", "Nakamura drinks green tea."],
+    ["私は牛乳を飲みます。", "I drink milk."]
+  ],
+  "買い物": [
+    ["買い物は好きですか。", "Do you like shopping?"],
+    ["買い物が大好きです。", "I love shopping."],
+    ["中村さんは買い物が嫌いです。", "Nakamura doesn't like shopping."],
+    ["買い物が好きですね。", "You like shopping, don't you?"]
+  ],
+  "お金": [
+    ["これは誰のお金ですか。", "Whose money is this?"],
+    ["お金はここです。", "The money is here."],
+    ["お金はどこですか。", "Where is the money?"],
+    ["それは私のお金です。", "That's my money."],
+    ["これはどこのお金ですか。", "Which country is this money from?"],
+    ["これは日本のお金じゃないです。", "This isn't Japanese money."]
+  ],
+  "財布": [
+    ["私の財布はどこですか。", "Where is my wallet?"],
+    ["この財布はいくらですか。", "How much is this wallet?"],
+    ["これは誰の財布ですか。", "Whose wallet is this?"],
+    ["この財布を買います。", "I'll buy this wallet."],
+    ["その財布は高いですね。", "That wallet is expensive, isn't it?"],
+    ["私は小さい財布が好きです。", "I like small wallets."]
+  ],
+  "八百屋": [
+    ["八百屋はどこですか。", "Where is the fruit and vegetable shop?"],
+    ["八百屋はあそこですよ。", "The fruit and vegetable shop is over there."],
+    ["すみません、ここは八百屋ですか。", "Excuse me, is this a fruit and vegetable shop?"],
+    ["たぬきさんの店は八百屋です。", "Tanuki's shop is a fruit and vegetable shop."],
+    ["あの八百屋は安いですよ。", "That fruit and vegetable shop over there is cheap."],
+    ["八百屋のりんごを買います。", "I'll buy apples from the fruit and vegetable shop."],
+    ["あの八百屋の野菜はおいしいです。", "The vegetables at that fruit and vegetable shop over there are delicious."]
+  ],
+  "店員": [
+    ["店員さんはどこですか。", "Where is the shop clerk?"],
+    ["あの人は店員さんですか。", "Is that person over there a shop clerk?"]
+  ],
+  "いらっしゃいませ": [
+    ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap."],
+    ["いらっしゃいませ。この魚はおいしいですよ。", "Welcome! This fish is delicious."]
+  ]
+}

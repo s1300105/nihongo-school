@@ -110,7 +110,7 @@ export const NAME_GROUPS: NameGroup[] = [
     names: [
       { name: "使う語", what: "自分で言えるまで練習する語", code: 'tier: "use"' },
       { name: "わかる語", what: "読んだり聞いたりしてわかればよい語。書かせない", was: "知っていればよい語", code: 'tier: "know"' },
-      { name: "新しい語の Lesson", what: `新しい語を紹介する Lesson。1 回に ${NEW_WORDS} 語まで。10 Lesson の型では ${NEW_AT} 回目のうち、語の数に合わせた回数`, code: "NEW_LESSONS" },
+      { name: "新しい語の Lesson", what: `新しい語を紹介する Lesson。1 回に ${NEW_WORDS} 語まで。10 Lesson の型では ${NEW_AT} 回目に、同じくらいの数に分ける`, code: "NEW_LESSONS" },
       { name: "練習の回", what: `新しい語のない、練習だけの Lesson。1 つの Chapter に ${MAX_PRACTICE} 回まで足せる。地図では「Read」「Listen」などの名前が出る（市場町の 3・6 回目は「Practice」）`, code: "practice" },
       { name: "10 Lesson の型", what: `1 つの Chapter の 10 回を、${ten.join("・")} 回の ${ten.length} Square に分け、どの Chapter でも同じ種類の問題を同じ順番で出す形`, was: "セットの型", code: "lib/lesson/set.ts の ROWS" },
       { name: "Learn（覚える）", what: "1 つ目の Square の役割。新しい語と文法を習う", code: 'aim: "learn"' },

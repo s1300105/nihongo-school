@@ -277,4 +277,40 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     // (those met often but got wrong come as if they were new)
     expect(share(often)).toBeGreaterThan(usual + 0.05);
   });
+
+  it("played again, takes for each word a sentence had least, and builds a new word right after its card", () => {
+    const text = new Map(places.flatMap((p) => p.content.sentences).map((s) => [s.ja, s]));
+    const kinds = (x: Exercise) => (x.kind === "build" ? "build" : x.kind === "type" ? "type" : "");
+    for (const p of market()) {
+      const at = places.indexOf(p);
+      const earlier = places.slice(Math.max(0, at - 8), at);
+      const own = new Set(p.content.sentences.map((s) => s.ja));
+      const waiting = new Map(earlier.flatMap((q) => q.content.words).map((w) => [w.code, 1] as const));
+      const lesson = (n: number, asked: ReadonlyMap<string, number>) =>
+        buildSetLesson({ place: p, earlier, back: [], before: p.before, seen: standardSeen(earlier, p.seq), waiting, lesson: n, firstTime: false, seed: 2, asked });
+      const asked = new Map<string, number>();
+      const note = (l: BuiltLesson) => l.exercises.forEach((x) => own.has(sentenceOf(x) ?? "") && asked.set(sentenceOf(x)!, (asked.get(sentenceOf(x)!) ?? 0) + 1));
+      for (const n of ORDER) note(lesson(n, new Map(asked)));
+      for (const n of [ORDER[2], ORDER[5], ORDER[6], ORDER[7]]) {
+        const l = lesson(n, new Map(asked));
+        const here = new Set(l.exercises.flatMap((x) => (x.kind === "say" ? x.items.map((i) => i.text) : [sentenceOf(x) ?? ""])));
+        const later = new Set([...p.content.words, ...p.content.grammar].filter((x) => !taughtBy(x.lesson, n)).map((x) => x.code));
+        const readable = (o: { words: string[]; grammar: string[][] }) => ![...o.words, ...o.grammar.flat()].some((c) => later.has(c));
+        // (a sentence to build or type gives way only to one with none of its words had less and left out)
+        for (const [i, x] of l.exercises.entries()) {
+          const s = text.get(sentenceOf(x) ?? "");
+          if (!s || !kinds(x) || !l.shared[i] && !own.has(s.ja)) continue;
+          const codes = s.words.filter((c) => p.content.words.some((w) => w.code === c && w.tier !== "know"));
+          const better = codes.map((c) => p.content.sentences.some((o) => o.words.includes(c) && readable(o) && o.tiles.length >= 3 && !here.has(o.ja) && (asked.get(o.ja) ?? 0) < (asked.get(s.ja) ?? 0)));
+          if (codes.length) expect(better.every(Boolean), `${p.seq} ${n} ${s.ja}`).toBe(false);
+        }
+        note(l);
+      }
+      // (however unevenly the sentences were had)
+      const first = lesson(ORDER[0], new Map());
+      const uneven = new Map(first.exercises.map((x) => [sentenceOf(x) ?? "", 12]));
+      const shape = (l: BuiltLesson) => l.exercises.slice(0, 4 * p.content.words.filter((w) => w.lesson === ORDER[0]).length).map(nameOf);
+      if (p !== market()[0]) expect(shape(lesson(ORDER[0], uneven))).toEqual(shape(first));
+    }
+  });
 });

@@ -308,8 +308,8 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   const from = (pool: readonly BuiltSentence[], kind: Ask, codes: (s: BuiltSentence) => string[] = codesOf, best = 0): Made | null => {
     const last = justShown();
     const order = pool
-      .map((s) => ({ s, at: 100 * (used.get(s.ja) ?? 0) + (last.includes(plain(s.ja)) ? 1000 : 0) + 5 * (alike.get(frameOf(s, words)) ?? 0) + Math.abs(s.tiles.length - best) + 4 * WEAR * wear(s) + 2 * rand() }))
-      .sort((a, b) => a.at - b.at);
+      .map((s) => ({ s, again: Number(last.includes(plain(s.ja))), at: 100 * (used.get(s.ja) ?? 0) + 5 * (alike.get(frameOf(s, words)) ?? 0) + Math.abs(s.tiles.length - best) + 4 * WEAR * wear(s) + 2 * rand() }))
+      .sort((a, b) => a.again - b.again || a.at - b.at);
     for (const { s } of order) {
       const m = ask(parts, kind, s);
       if (m) return { ...m, items: codes(s), tests: codes(s) };
@@ -416,6 +416,8 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
   // The place's sentences: those that bring the words asked least, no sentence again while another has the word, nor one
   // that says much the same, and none of the very short ones first.
   const queue: BuiltSentence[] = [];
+  /** The word each was put there for: the one asked least. */
+  const mainOf = new Map<BuiltSentence, string>();
   const asked = new Map(before.asked);
   const alike = new Map<string, number>();
   const helped = new Map(before.helped);
@@ -439,6 +441,8 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
     if (!best) break;
     left.delete(best);
     queue.push(best);
+    const codes = best.words.filter((c) => due.has(c));
+    if (codes.length) mainOf.set(best, codes.reduce((a, b) => ((asked.get(b) ?? 0) / due.get(b)! < (asked.get(a) ?? 0) / due.get(a)! ? b : a)));
     count(alike, frame.get(best)!);
     for (const c of new Set(best.words)) count(due.has(c) ? asked : helped, c);
   }
@@ -451,13 +455,15 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
 
   const next = (kind: Ask): Made | null => {
     const free = queue.filter((s) => !taken.has(s.ja));
+    // (played again: of the sentences with that word, those the student has had least, in the queue's order)
+    const least = (ss: readonly BuiltSentence[]) => (input.firstTime ? ss : [...ss].sort((a, b) => (before.used.get(a.ja) ?? 0) - (before.used.get(b.ja) ?? 0)));
     const take = (s: BuiltSentence, m: Made | null) => {
       if (m) taken.add(s.ja);
       return m;
     };
     if (kind === "type")
       for (const w of [...writable].sort((a, b) => (typed.get(a.code) ?? 0) - (typed.get(b.code) ?? 0))) {
-        for (const s of free.filter((x) => x.words.includes(w.code))) {
+        for (const s of least(free.filter((x) => x.words.includes(w.code)))) {
           const m = take(s, ask(parts, kind, s, w));
           if (m) {
             count(typed, w.code);
@@ -465,9 +471,13 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
           }
         }
       }
-    for (const s of free) {
-      const m = take(s, ask(parts, kind, s));
-      if (m) return m;
+    for (const first of free) {
+      const w = mainOf.get(first);
+      if (!ask(parts, kind, first)) continue;
+      for (const s of input.firstTime || !w ? [first] : least(free.filter((x) => x.words.includes(w)))) {
+        const m = take(s, ask(parts, kind, s));
+        if (m) return m;
+      }
     }
     return null;
   };

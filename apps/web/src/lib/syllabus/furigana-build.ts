@@ -110,7 +110,7 @@ export function countedTexts(): string[] {
   const dates = NUMBERS.slice(0, 12).flatMap((m) => NUMBERS.map((d) => `${m}月${d}日`));
   const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
   // (and a tile shown on its own in a sentence it is not from: 空いて, not そらいて)
-  return [...dates, ...counts, "空いて"].filter((t) => t !== "十分");
+  return [...dates, ...counts, "空いて", "出して", "出しましょうか"].filter((t) => t !== "十分");
 }
 
 function readCounted(number: string, counter: string, before: string): string | null {
@@ -210,6 +210,7 @@ const WORDS: [RegExp, string][] = [
   [/君/y, "きみ"],
   // て形, 辞書形: a form of a verb
   [/(?<=^(?:て|た|ない)|辞書|意向|可能|使役|受け身|否定)形/y, "けい"],
+  [/分(?=か[らりるれろっ])/y, "わ"],
   [/分/y, "ふん"],
   [/時(?<=[のたるい]時)/y, "とき"],
   [/時/y, "じ"],

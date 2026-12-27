@@ -113,7 +113,7 @@ export type BuiltCallLine =
   | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[]; /** parts every answer says, with their readings: what leaves one out is not the line (older content: none) */ needs?: [string, string][] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
-export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
+export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[]; /** the whole text in kana (六百円 is ろっぴゃくえん, its tiles 六 and 百円 are not) */ reading?: string };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
@@ -835,19 +835,19 @@ async function buildCall(
       const readings: string[] = [];
       for (const a of answers) {
         const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
-        if (t.readings?.length) readings.push(t.readings.join(""));
+        if (t.readings?.length) readings.push((t.reading ?? t.readings.join("")));
       }
       const wrongReadings: string[] = [];
       for (const w of wrong) {
         const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
-        if (t.readings?.length) wrongReadings.push(t.readings.join(""));
+        if (t.readings?.length) wrongReadings.push((t.reading ?? t.readings.join("")));
       }
       // a part of the line that every answer says (見てみます of ありがとう。見てみます。): saying the rest is not enough
       const parts = (s: string) => s.split(/[。、！？!?]/).map((p) => p.trim()).filter(Boolean);
       const needs: [string, string][] = [];
       for (const part of parts(ja).filter((p) => p.length >= 3 && answers.every((a) => parts(a).includes(p)))) {
         const t = await read(part);
-        needs.push([part, t.readings?.length ? t.readings.join("") : part]);
+        needs.push([part, t.readings?.length ? (t.reading ?? t.readings.join("")) : part]);
       }
       lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])], ...(needs.length ? { needs } : {}) });
     } else {

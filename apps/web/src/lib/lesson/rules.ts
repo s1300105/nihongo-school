@@ -6,9 +6,13 @@
 import type { BuiltPlace } from "@/lib/syllabus/content";
 import { MAX_PRACTICE } from "./order";
 
-/** Whether a place is taught by these rules, in the fixed shape of ten lessons (./set.ts): the market town alone,
- * until the user has tried it there. */
-export const inSetShape = (rank: string, town: number, practice: number) => rank === "n5" && town === 2 && practice === MAX_PRACTICE;
+/** The practice lessons of a place in the fixed shape: eight lessons in all, two on the last square (the user,
+ * 2026-12-27; ten before). The content still says MAX_PRACTICE, and shareOut makes it this. */
+export const SET_PRACTICE = 5;
+
+/** Whether a place is taught by these rules, in the fixed shape of eight lessons (./set.ts): the market town alone,
+ * until the user has tried it there. `practice`: as its content says, before or after shareOut. */
+export const inSetShape = (rank: string, town: number, practice: number) => rank === "n5" && town === 2 && (practice === MAX_PRACTICE || practice === SET_PRACTICE);
 
 /** The most new words, and new grammar points, of one lesson. */
 export const NEW_WORDS = 4;
@@ -21,7 +25,7 @@ export const SAME_KIND = 4;
 /** The most screens of a lesson with new words. */
 export const NEW_SCREENS = 30;
 /** Of the questions of a lesson with nothing new, those on earlier places' words, by square (in 100). */
-export const PAST = [20, 30, 40] as const;
+export const PAST = [20, 30, 50] as const;
 /** The places before this one whose words take half of those questions; the other half is for all before them. */
 export const RECENT = 3;
 
@@ -63,7 +67,7 @@ export function shareOut<T extends BuiltPlace>(content: T): T {
 
 /** The same with the words in this order. */
 function shared<T extends BuiltPlace>(source: T, inOrder: T["words"]): { content: T; n: number } {
-  const content = { ...source, words: inOrder };
+  const content = { ...source, words: inOrder, practice: SET_PRACTICE };
   const n = newLessons(content.words.length);
   const least = Math.floor(content.words.length / n);
   const more = content.words.length % n;

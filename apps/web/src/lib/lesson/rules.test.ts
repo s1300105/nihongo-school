@@ -5,7 +5,7 @@ import { type Exercise, isGraded } from "./build";
 import { explainedAt, headed, names } from "./explain";
 import { lessonName, lessonOrder, practiceOf, squaresOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
-import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, shareOut } from "./rules";
+import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, SET_PRACTICE, shareOut } from "./rules";
 import { buildSetLesson } from "./set";
 
 /** The rules of docs/教材の構成.md, 3.6 (the user, 2026-12-27), on every lesson they hold for. */
@@ -13,7 +13,7 @@ type At = PlaceData & { town: number; number: number; before: Set<string>; lesso
 const all: At[] = [];
 /** Every word of the rank, with its place: those after the market town too. */
 let rank: { seq: number; code: string; label: string; reading: string }[] = [];
-const ORDER = lessonOrder(7);
+const ORDER = lessonOrder(SET_PRACTICE);
 beforeAll(async () => {
   const { tag, places } = await offlineTagger("n5");
   rank = places.flatMap((p) => p.items.filter((i) => i.code.startsWith("V")).map((i) => ({ seq: p.seq, code: i.code, label: i.label, reading: i.reading ?? "" })));
@@ -45,8 +45,8 @@ describe("the rules of a place's lessons", () => {
       expect(Math.max(...used)).toBeLessThanOrEqual(NEW_WORDS);
       expect(Math.max(...used) - Math.min(...used)).toBeLessThanOrEqual(1);
       // (every square ends with a lesson of nothing new)
-      for (const square of squaresOf(7)) expect(newIn(p, ORDER.indexOf(square.at(-1)!))).toEqual([]);
-      for (const lesson of squaresOf(7).at(-1)!) expect(newIn(p, ORDER.indexOf(lesson))).toEqual([]);
+      for (const square of squaresOf(SET_PRACTICE)) expect(newIn(p, ORDER.indexOf(square.at(-1)!))).toEqual([]);
+      for (const lesson of squaresOf(SET_PRACTICE).at(-1)!) expect(newIn(p, ORDER.indexOf(lesson))).toEqual([]);
     }
   });
 
@@ -156,18 +156,26 @@ describe("the rules of a place's lessons", () => {
     }
   });
 
-  it("has the student speak and write in every lesson of squares 1 and 2", () => {
+  it("has the student speak and write in every lesson", () => {
     for (const p of ruled())
-      p.lessons.slice(0, 6).forEach((l, i) => {
+      p.lessons.forEach((l, i) => {
         const kinds = new Set(l.exercises.map((x) => x.kind));
         expect(["recall", "say", "type"].filter((k) => !kinds.has(k as Exercise["kind"])), `2-${p.number}-${i + 1}`).toEqual([]);
+      });
+  });
+
+  it("asks to be said from English only words taught by then", () => {
+    for (const p of ruled())
+      p.lessons.forEach((l, i) => {
+        const later = p.content.words.filter((w) => !ORDER.slice(0, i + 1).includes(w.lesson)).map((w) => w.label);
+        for (const x of l.exercises) if (x.kind === "recall") expect(x.items.filter((y) => later.includes(y.text)), `2-${p.number}-${i + 1}`).toEqual([]);
       });
   });
 
   it("does not ask the same sentences over and over", () => {
     const sentences = (x: Exercise) => (x.kind === "build" ? [x.answer] : x.kind === "choice" && x.promptJa ? [x.prompt] : x.kind === "comprehend" && x.lines.length === 1 ? [x.lines[0].ja] : "say" in x && x.say ? [x.say] : []);
     for (const p of ruled())
-      for (const [from, to] of [[0, 3], [3, 6], [6, 10]]) {
+      for (const [from, to] of [[0, 3], [3, 6], [6, 8]]) {
         const asked = p.lessons.slice(from, to).flatMap((l) => l.exercises.flatMap(sentences)).filter((s) => /。/.test(s));
         const most = Math.max(...asked.map((s) => asked.filter((x) => x === s).length));
         // (これ and パン alone make eleven sentences: the first place's square 1 has few)
@@ -210,9 +218,9 @@ describe("the rules of a place's lessons", () => {
       });
   });
 
-  it("goes back over earlier places in 20, 30 and 40 of 100 questions of a lesson with nothing new", () => {
+  it("goes back over earlier places in 20, 30 and 50 of 100 questions of a lesson with nothing new", () => {
     for (const p of ruled())
-      squaresOf(7).forEach((square, at) => {
+      squaresOf(SET_PRACTICE).forEach((square, at) => {
         for (const lesson of square) {
           const i = ORDER.indexOf(lesson);
           const l = p.lessons[i];
@@ -237,6 +245,6 @@ describe("the rules of a place's lessons", () => {
   });
 
   it("calls a lesson with new words by its number alone on the map", () => {
-    expect(ORDER.map((l) => lessonName(l, 7, NEW_LESSONS))).toEqual([null, null, "Practice", null, null, "Practice", "Longer reading", "Longer listening", "Speak and write", null]);
+    expect(ORDER.map((l) => lessonName(l, SET_PRACTICE, NEW_LESSONS))).toEqual([null, null, "Practice", null, null, "Practice", "Practice", null]);
   });
 });

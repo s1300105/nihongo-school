@@ -1,7 +1,7 @@
 /**
- * The ten lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
- * place asks the same kinds of question in the same order, ten kinds in all, and the student makes more of the answers
- * on each square — about 70, 70 and 75 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
+ * The eight lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
+ * place asks the same kinds of question in the same order, and the student makes more of the answers
+ * on each square — about 70, 70 and 85 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
  * made from one sentence, another sentence is taken, not another kind of question. The first time through, a few
  * questions on earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -9,12 +9,12 @@ import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { type Exercise, isGraded, type Line, rng, shuffle } from "./build";
 import { KANJI } from "./kit";
 import { pickWaiting } from "./mix";
-import { lessonOrder, MAX_PRACTICE } from "./order";
+import { lessonOrder } from "./order";
 import { type BuiltLesson, cardOf, shownWrong, SPEAKER } from "./place";
 import { partsOf, passedBy, type PracticeInput, unmetIn, usedIn } from "./practice";
 import { practised, readsSentence } from "./readable";
 import { recallRun } from "./recall";
-import { RECENT } from "./rules";
+import { RECENT, SET_PRACTICE } from "./rules";
 import { plain } from "./tiles";
 
 /** The kinds of question made from one sentence. */
@@ -35,10 +35,8 @@ export const ROWS: Record<number, readonly Row[]> = {
   3: ends([1, 1, 0, 0, 1, 0, 0, 0, 1]),
   6: ends([1, 1, 0, 1, 1, 0, 0, 1, 1]),
   // Square 3
-  7: [["meaning", 4, 2], ["build", 3, 1], ["gap", 3, 1], ["build", 4, 2], ["type", 4, 1], ["build", 2, 1]],
-  8: [["hear", 2, 1], ["heardBuild", 4, 2], ["hear", 1], ["heardBuild", 3, 1], ["gap", 1], ["heardBuild", 4, 2], ["hear", 1, 1], ["heardBuild", 3, 1], ["gap", 1]],
-  9: [["recall", 1], ["type", 3, 2], ["build", 3, 1], ["say", 1], ["type", 3, 2], ["build", 1, 1], ["say", 1], ["build", 1], ["say", 1]],
-  10: [["match", 1], ["build", 3, 1], ["gap", 2, 1], ["build", 4, 2], ["recall", 1], ["build", 3, 2], ["gap", 1, 1], ["recall", 1]], // (then the scene)
+  7: [["meaning", 2, 1], ["build", 3, 2], ["recall", 1], ["type", 3, 2], ["heardBuild", 3, 2], ["say", 1], ["gap", 1, 1], ["build", 3, 1], ["type", 2, 1], ["say", 1]],
+  8: [["recall", 1], ["build", 3, 3], ["say", 1], ["heardBuild", 3, 2], ["gap", 1, 1], ["type", 2, 1], ["build", 3, 2], ["say", 1], ["recall", 1]], // (then the scene)
 };
 
 /** Sentences said aloud in one question, and words in one match. */
@@ -59,12 +57,12 @@ const TURNS = 5;
 
 export type SetInput = Omit<PracticeInput, "index" | "practice" | "upTo"> & { lesson: number };
 
-/** Where a lesson stands among its place's, from 1 to 10. */
-export const placeInSet = (lesson: number) => lessonOrder(MAX_PRACTICE).indexOf(lesson) + 1;
+/** Where a lesson stands among its place's, from 1 to 8. */
+export const placeInSet = (lesson: number) => lessonOrder(SET_PRACTICE).indexOf(lesson) + 1;
 
 export function buildSetLesson(input: SetInput): BuiltLesson {
   const n = placeInSet(input.lesson);
-  const base: PracticeInput = { ...input, index: 0, practice: MAX_PRACTICE, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
+  const base: PracticeInput = { ...input, index: 0, practice: SET_PRACTICE, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
   // (everyone's part is made without looking at the student)
   const all = everyones(base, n);
   const lesson = fillOwn(base, n, all);
@@ -88,7 +86,7 @@ const history = new WeakMap<object, Map<string, Before>>();
 
 /** Everyone's part of lesson `n` (from 1), after what the lessons before it asked. */
 function everyones(base: PracticeInput, n: number): Slot[] {
-  const lesson = lessonOrder(MAX_PRACTICE)[n - 1];
+  const lesson = lessonOrder(SET_PRACTICE)[n - 1];
   const before = askedBefore(base, n);
   const input: PracticeInput = { ...base, back: undefined, upTo: lesson === 3 ? undefined : lesson };
   return base.place.content.words.some((w) => w.lesson === lesson) ? newWords(input, lesson, before) : practice(input, n, before);
@@ -339,7 +337,7 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   return [...out, ...REVIEW.map((own) => ({ own }))];
 }
 
-/** Lessons 3 to 10, by their rows. */
+/** The lessons with nothing new, by their rows. */
 function practice(input: PracticeInput, n: number, before: Before): Slot[] {
   const rand = diceOf(input, n);
   const parts = partsOf(input, rand);
@@ -417,11 +415,11 @@ function practice(input: PracticeInput, n: number, before: Before): Slot[] {
     // (the student's own stand evenly among the row's)
     const mark = new Set(Array.from({ length: own }, (_, i) => Math.floor(((i + 1) * count) / (own + 1))));
     for (let k = 0; k < count; k++) {
-      if (kind === "match") put(matchOf(shuffle(here.words, rand), rand));
+      if (kind === "match") put(matchOf(shuffle(here.words.filter((w) => taught.has(w.code)), rand), rand));
       else if (kind === "recall") {
         // (this place's words, shared out over the runs of the lesson; those that are too few are filled up with
         // earlier ones, and those said before come last)
-        const ws = shuffle(here.words, rng(input.seed * 31 + input.place.seq));
+        const ws = shuffle(here.words.filter((w) => taught.has(w.code)), rng(input.seed * 31 + input.place.seq));
         const half = ws.filter((_, i) => i % recalls === recalled);
         const all = [...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)];
         const run = recallRun([...all.filter((w) => !saidWords.has(w.code)), ...all.filter((w) => saidWords.has(w.code))], known);
@@ -444,7 +442,7 @@ function practice(input: PracticeInput, n: number, before: Before): Slot[] {
       } else put(mark.has(k) ? { own: kind } : next(kind));
     }
   }
-  if (n === 10) out.push(...sceneOf(parts, rand));
+  if (n === lessonOrder(SET_PRACTICE).length) out.push(...sceneOf(parts, rand));
   return out;
 }
 

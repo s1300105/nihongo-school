@@ -14,7 +14,7 @@ import { lessonCode, placeCode, townCode } from "@/lib/lesson/code";
 import { GATE_PASS, GATE_TOTAL } from "@/lib/lesson/gate";
 import type { Mood } from "@/lib/lesson/kappa-mood";
 import { lessonOrder, MAX_PRACTICE, squaresOf } from "@/lib/lesson/order";
-import { NEW_LESSONS, NEW_WORDS, PAST } from "@/lib/lesson/rules";
+import { NEW_LESSONS, NEW_WORDS, PAST, SET_PRACTICE } from "@/lib/lesson/rules";
 import { CHARACTERS } from "@/lib/mascot";
 import { AUDIO_ISSUES, VOICE_LABEL } from "@/lib/town-audio";
 
@@ -41,7 +41,7 @@ const KIND: Record<Exercise["kind"], { what: string; was?: string }> = {
   intro: { what: "新しい語を、例文と一緒に見せるカード。答えない", was: "単語カード、カード" },
   kana: { what: "新しいかなを 1 字見せるカード。答えない" },
   story: { what: "Chapter の最後の Lesson に出る短い会話を読む。答えない" },
-  tip: { what: "文法の説明を見せる。10 Lesson の型の Chapter では出さず、答えたあとの「Grammar」ボタンで開く" },
+  tip: { what: "文法の説明を見せる。8 Lesson の型の Chapter では出さず、答えたあとの「Grammar」ボタンで開く" },
   choice: { what: "読んで、意味・言い方・読み方などを選択肢から選ぶ", was: "意味を選ぶ、読み方を選ぶ" },
   listen: { what: "音声を聞き、聞こえた語や文を選ぶ" },
   match: { what: "日本語と英語（またはかなと音）の札を組にする", was: "組み合わせ" },
@@ -51,7 +51,7 @@ const KIND: Record<Exercise["kind"], { what: string; was?: string }> = {
   spot: { what: "文の中のまちがっている札を押す" },
   truefalse: { what: "絵や文に合っているかを ○✕ で答える", was: "○✕" },
   memory: { what: "伏せた札をめくって組を探す" },
-  comprehend: { what: "文や会話を聞き、意味や質問の答えを選ぶ", was: "聞いて選ぶ（10 Lesson の型の表）" },
+  comprehend: { what: "文や会話を聞き、意味や質問の答えを選ぶ", was: "聞いて選ぶ（8 Lesson の型の表）" },
   say: { what: "日本語の文や語を見て、声に出して読む", was: "声に出して読む" },
   recall: { what: "英語だけを見て、日本語を思い出して声で答える" },
   picture: { what: "語に合う絵を選ぶ" },
@@ -67,8 +67,8 @@ const MOOD: Record<Mood, string> = {
   learning: "教わりたがる：ノートの後半",
 };
 
-const ten = squaresOf(MAX_PRACTICE).map((x) => x.length);
-const nth = (lesson: number) => lessonOrder(MAX_PRACTICE).indexOf(lesson) + 1;
+const set = squaresOf(SET_PRACTICE).map((x) => x.length);
+const nth = (lesson: number) => lessonOrder(SET_PRACTICE).indexOf(lesson) + 1;
 const NEW_AT = NEW_LESSONS.map(nth).join("・");
 
 export const NAME_GROUPS: NameGroup[] = [
@@ -81,7 +81,7 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "Rank", what: "N5〜N1。1 つに Town が 8 つ", was: "級、ランク", code: "rank", example: "n5" },
       { name: "Town", what: "3D の地図 1 枚分。1 つに Chapter が 9 つ", was: "町", code: "town", example: townCode("n5", 2) },
       { name: "Chapter", what: "教材のファイル 1 つ分。1〜3 Square。生徒の画面には出さない", was: "章、場所、セット、マス", code: "place（/place/<id>・syllabus_places）", example: placeCode("n5", 2, 1) },
-      { name: "Square", what: "地図の丸い印 1 つ。3〜5 Lesson", was: "マス", code: "square", example: `${placeCode("n5", 2, 1)} の 2 つ目の Square` },
+      { name: "Square", what: "地図の丸い印 1 つ。2〜5 Lesson", was: "マス", code: "square", example: `${placeCode("n5", 2, 1)} の 2 つ目の Square` },
       { name: "Lesson", what: "1 回に遊ぶ分（約 4 分）", was: "レッスン、回", code: "lesson", example: lessonCode(placeCode("n5", 2, 1), 2, MAX_PRACTICE) },
       { name: "Screen", what: "Lesson の中の 1 枚。そのうち答えるものを「問題」と呼ぶ", was: "画面", code: "exercise", example: `${lessonCode(placeCode("n5", 2, 1), 2, MAX_PRACTICE)} の 5 つ目の Screen` },
     ],
@@ -95,7 +95,7 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "Town の記号", what: "Rank と Town の番号", example: `${townCode("n5", 2)}（N5 の Town 2）` },
       { name: "Chapter の記号", what: "Town の記号に、Town の中の何番目の Chapter かを足す", example: `${placeCode("n5", 2, 1)}（Town 2 の 1 つ目の Chapter）` },
       { name: "Lesson の記号", what: "Chapter の記号に、遊ぶ順の何回目かを足す。Square が変わっても 1 に戻らない。検索の欄に入れると、そこが開く", example: `${lessonCode(placeCode("n5", 2, 1), 2, MAX_PRACTICE)}（2 回目の Lesson）` },
-      { name: "データの中の Lesson の番号", what: `記号の最後の数とは違う。Chapter の最後の Lesson がいつも 3 なので、10 回ある Chapter の 10 回目は 3 になる`, code: "place_runs.lesson・?lesson=3", example: lessonCode(placeCode("n5", 2, 1), 3, MAX_PRACTICE) },
+      { name: "データの中の Lesson の番号", what: `記号の最後の数とは違う。Chapter の最後の Lesson がいつも 3 なので、8 回ある Chapter の 8 回目は 3 になる`, code: "place_runs.lesson・?lesson=3", example: lessonCode(placeCode("n5", 2, 1), 3, SET_PRACTICE) },
       { name: "語の番号", what: "語彙の一覧の番号", code: "vocab.csv の id", example: "V0001（N5）、V1001（N4）" },
       { name: "文法の番号", what: "文法の一覧の番号。G101 から N4", code: "grammar.csv の id", example: "G01（N は N です）" },
       { name: "かなの番号", what: "かなと、のばす音などの決まりの番号", code: "kana.csv の id", example: "K001（あ）" },
@@ -110,13 +110,13 @@ export const NAME_GROUPS: NameGroup[] = [
     names: [
       { name: "使う語", what: "自分で言えるまで練習する語", code: 'tier: "use"' },
       { name: "わかる語", what: "読んだり聞いたりしてわかればよい語。書かせない", was: "知っていればよい語", code: 'tier: "know"' },
-      { name: "新しい語の Lesson", what: `新しい語を紹介する Lesson。1 回に ${NEW_WORDS} 語まで。10 Lesson の型では ${NEW_AT} 回目に、同じくらいの数に分ける`, code: "NEW_LESSONS" },
-      { name: "練習の回", what: `新しい語のない、練習だけの Lesson。1 つの Chapter に ${MAX_PRACTICE} 回まで足せる。地図では「Read」「Listen」などの名前が出る（市場町の 3・6 回目は「Practice」）`, code: "practice" },
-      { name: "10 Lesson の型", what: `1 つの Chapter の 10 回を、${ten.join("・")} 回の ${ten.length} Square に分け、どの Chapter でも同じ種類の問題を同じ順番で出す形`, was: "セットの型", code: "lib/lesson/set.ts の ROWS" },
+      { name: "新しい語の Lesson", what: `新しい語を紹介する Lesson。1 回に ${NEW_WORDS} 語まで。8 Lesson の型では ${NEW_AT} 回目に、同じくらいの数に分ける`, code: "NEW_LESSONS" },
+      { name: "練習の回", what: `新しい語のない、練習だけの Lesson。1 つの Chapter に ${MAX_PRACTICE} 回まで足せる。地図では「Read」「Listen」などの名前が出る（市場町の 3・6・7 回目は「Practice」）`, code: "practice" },
+      { name: "8 Lesson の型", what: `1 つの Chapter の 8 回を、${set.join("・")} 回の ${set.length} Square に分け、どの Chapter でも同じ種類の問題を同じ順番で出す形`, was: "10 Lesson の型、セットの型", code: "lib/lesson/set.ts の ROWS" },
       { name: "Learn（覚える）", what: "1 つ目の Square の役割。新しい語と文法を習う", code: 'aim: "learn"' },
       { name: "Practice（慣れる）", what: "2 つ目の Square の役割。同じ語を、聞く・穴埋め・組み立てで使う（市場町では 1 つ目と同じ形で、残り半分の新しい語を習う）", code: 'aim: "practice"' },
       { name: "Use（使う）", what: "3 つ目の Square の役割。長い文と会話で使う", code: 'aim: "use"' },
-      { name: "前の問題", what: `その Chapter の語も文法も入っていない、おさらいの問題。10 Lesson の型の、新しい語のない Lesson では、Square の順に ${PAST.join("・")}%`, code: "PAST" },
+      { name: "前の問題", what: `その Chapter の語も文法も入っていない、おさらいの問題。8 Lesson の型の、新しい語のない Lesson では、Square の順に ${PAST.join("・")}%`, code: "PAST" },
       { name: "自分で作る問題", what: "選ぶだけでなく、並べる・打つ・声で言う問題", was: "アウトプット" },
       { name: "別解", what: "正解として認める、別の並べ方や言い方", code: "accepted" },
       { name: SCOPE_LABEL.shared, what: "どの生徒でも中身と順番が同じ Screen。1 度確認すればよい", code: "scope: shared" },

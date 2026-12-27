@@ -5,7 +5,7 @@ import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
 import { byRankAndSeq } from "@/lib/journey";
 import { practiceOf } from "@/lib/lesson/order";
-import { inSetShape, NEW_LESSONS, shareOut } from "@/lib/lesson/rules";
+import { inSetShape, NEW_LESSONS, SET_PRACTICE, shareOut } from "@/lib/lesson/rules";
 import { allRows, must } from "./rows";
 
 /**
@@ -77,7 +77,7 @@ export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
     const made = new Map(content.map((c) => [c.place_id as string, practiceOf(c.practice)]));
     return (places as unknown as Row[]).map((p) => {
       const town = one(p.syllabus_towns)!;
-      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0, ...(inSetShape(p.rank, town.number, made.get(p.id) ?? 0) ? { fresh: NEW_LESSONS } : {}) };
+      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0, ...(inSetShape(p.rank, town.number, made.get(p.id) ?? 0) ? { practice: SET_PRACTICE, fresh: NEW_LESSONS } : {}) };
     });
   });
 }

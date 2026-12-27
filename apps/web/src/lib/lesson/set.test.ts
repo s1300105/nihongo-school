@@ -6,7 +6,7 @@ import { grammarOf } from "./grammar";
 import { typedIsRight } from "./kana";
 import { lessonOrder, practiceOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
-import { inSetShape, shareOut, taughtBy } from "./rules";
+import { inSetShape, SET_PRACTICE, shareOut, taughtBy } from "./rules";
 import { buildSetLesson } from "./set";
 
 /** The market town in its fixed shape (the user, 2026-12-25). */
@@ -22,7 +22,7 @@ beforeAll(async () => {
 }, 60000);
 
 const market = () => places.filter((p) => p.town === 2);
-const ORDER = lessonOrder(7);
+const ORDER = lessonOrder(SET_PRACTICE);
 function lessonsOf(p: At, extra: { firstTime?: boolean; seed?: number; sample?: number; waits?: (i: number) => number } = {}): BuiltLesson[] {
   const { waits = () => 1, ...rest } = extra;
   const at = places.indexOf(p);
@@ -85,14 +85,14 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     expect(shown).toBeGreaterThan(0);
   });
 
-  it("has ten kinds of question, and the cards and the scene to read", () => {
+  it("has eight kinds of question, and the cards and the scene to read", () => {
     const kinds = new Set(market().flatMap((p) => lessonsOf(p).flatMap((l) => l.exercises.map(nameOf))));
-    expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "match", "meaning", "reading", "recall", "say", "story", "type"]);
+    expect([...kinds].sort()).toEqual(["build", "comprehend", "fill", "heard build", "intro", "meaning", "reading", "recall", "say", "story", "type"]);
   });
 
-  it("has the student make more of the answers on each square: about 70, 70 and 75 in 100", () => {
+  it("has the student make more of the answers on each square: about 70, 70 and 85 in 100", () => {
     const all = market().map((p) => lessonsOf(p));
-    [[0, 3, 70], [3, 6, 70], [6, 10, 75]].forEach(([from, to, aim]) => {
+    [[0, 3, 70], [3, 6, 70], [6, 8, 85]].forEach(([from, to, aim]) => {
       const xs = all.flatMap((ls) => ls.slice(from, to).flatMap((l) => l.exercises));
       const share = (100 * xs.filter(made).length) / xs.length;
       expect(Math.abs(share - aim)).toBeLessThanOrEqual(3);
@@ -144,7 +144,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
         else expect(l.tested[k].some((c) => own.has(c))).toBe(false);
       });
     });
-    expect(a.slice(0, 9).every((l) => l.shared.includes(false))).toBe(true);
+    expect(a.every((l) => l.shared.includes(false))).toBe(true);
   });
 
   it("starts with the new words' cards when played again too, and nothing in it is everyone's", () => {

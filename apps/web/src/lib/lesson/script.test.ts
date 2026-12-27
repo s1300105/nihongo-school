@@ -49,6 +49,11 @@ describe("gateText", () => {
     const kana = { ...g(""), known: knownFrom([{ label: "゛", rule: true, script: "hiragana" }, ...chars("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめも")]) };
     expect(gateText("そうですか。猫、いますか？", kana)).toBe("そうですか。ねこ、いますか？");
   });
+  it("keeps the words the readings leave out, each stop by its own word", () => {
+    const text = "はい。そうです。はい、そうです。";
+    const g: ScriptGate = { known: knownFrom([]), readings: new Map([[text, [["はい", "はい"], ["はい", "はい"], ["そう", "そう"], ["です", "です"]]]]), words: new Map([["そう", "そう"], ["です", "です"]]) };
+    expect(gateText(text, g)).toBe("hai. sou desu. hai, sou desu.");
+  });
   it("leaves text as written without a gate", () => {
     expect(gateText("私はかっぱです。", null)).toBe("私はかっぱです。");
   });

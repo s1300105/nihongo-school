@@ -62,12 +62,12 @@ export async function searchWords(s: Session, query: string): Promise<GlossEntry
   const kana = latin ? toKana(q.toLowerCase(), true) : q;
   const japanese = latin ? (/[a-z]/i.test(kana) ? "" : kana) : q;
   const written = [...new Set([japanese, hira(japanese)].filter(Boolean))];
-  const search: Search = { written, from: [...new Set(written.flatMap(dictionaryForms))], english: latin ? q : null };
+  const search: Search = { written, from: written.flatMap(dictionaryForms), english: latin ? q : null };
 
   const read = (from: (v: ReturnType<typeof vocab>) => ReturnType<typeof vocab>) => from(vocab()).order("frequency_rank", { nullsFirst: false }).limit(READ);
   const vocab = () => s.supabase.from("vocab").select("surface, reading, lemma, pos, jlpt, meaning_en, frequency_rank");
   // Whole words are read apart from the words that only start so, so that no list of others leaves them out.
-  const whole = [...written, ...search.from].map((f) => `"${f}"`).join(",");
+  const whole = [...new Set([...written, ...search.from.map((f) => f.form)])].map((f) => `"${f}"`).join(",");
   const bare = q.toLowerCase().replace(/^to (?=.)/, "");
   const [lessons, ...lists] = await Promise.all([
     lessonWords(s),
@@ -88,7 +88,7 @@ export async function searchWords(s: Session, query: string): Promise<GlossEntry
 
   const found = new Map<string, { e: GlossEntry; fit: number; lesson: boolean; freq: number }>();
   const add = (key: string, e: GlossEntry, lesson: boolean, freq: number, meaning = e.meaning) => {
-    const n = fit(search, { label: e.label, reading: e.reading, meaning });
+    const n = fit(search, { ...e, meaning });
     const prev = found.get(key);
     if (n !== null && (!prev || prev.fit > n)) found.set(key, { e, fit: n, lesson, freq });
   };

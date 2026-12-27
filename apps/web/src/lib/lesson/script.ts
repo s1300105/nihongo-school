@@ -111,8 +111,24 @@ const HAS_KANJI = /[一-鿿々]/;
  */
 export function gateText(text: string, gate: ScriptGate | null | undefined): string {
   if (!gate) return text;
-  const pieces = gate.readings.get(text) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
+  const pieces = tilesOf(text, gate) ?? (gate.words.has(text) ? [[text, gate.words.get(text)!] as [string, string]] : [[text, text] as [string, string]]);
   return gatePieces(text, pieces, gate);
+}
+
+/** The lesson's readings of a text. What they leave out of it (more than a stop or a space) is cut from the text itself,
+ * so that no words are lost and each stop stays by its own word. */
+function tilesOf(text: string, gate: ScriptGate): [string, string][] | undefined {
+  const tiles = gate.readings.get(text);
+  if (!tiles) return undefined;
+  const out: [string, string][] = [];
+  let from = 0;
+  for (const tile of tiles) {
+    const i = text.indexOf(tile[0], from);
+    if (i < 0) return tiles; // (not the text's own)
+    out.push(...cut(text.slice(from, i), gate), tile);
+    from = i + tile[0].length;
+  }
+  return [...out, ...cut(text.slice(from), gate)];
 }
 
 /** Splits a text the lesson has no readings for into the words it knows (longest first), the rest char by char. */
@@ -157,7 +173,7 @@ export function gateLoose(text: string, gate: ScriptGate | null | undefined): st
  * highlight covers every piece the word touches. Null when the text has no readings (show it in parts then).
  */
 export function gateMarked(text: string, at: number, mark: string, gate: ScriptGate): { before: string; mark: string; after: string } | null {
-  const pieces = gate.readings.get(text);
+  const pieces = tilesOf(text, gate);
   if (!pieces) return null;
   const whole = gatePieces(text, pieces, gate);
   if (whole === text) return { before: text.slice(0, at), mark, after: text.slice(at + mark.length) };

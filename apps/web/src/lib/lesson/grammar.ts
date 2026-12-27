@@ -38,11 +38,21 @@ function textsOf(x: Exercise): string[] {
   }
 }
 
+/** For each point, the lesson's new words whose cards come only after the first question it can be opened from: its
+ * examples would have them before they are met (これはパンです, two screens before パン). */
+export function hiddenFrom<W extends { code: string }>(exercises: readonly Exercise[], { notes, of }: LessonGrammar, words: readonly W[]): Map<string, W[]> {
+  const card = new Map(exercises.flatMap((x, i) => (x.kind === "intro" && x.phrase.code ? [[x.phrase.code, i] as const] : [])));
+  return new Map(notes.map((n, at) => {
+    const first = of.findIndex((ns) => ns.includes(at));
+    return [n.code, words.filter((w) => (card.get(w.code) ?? -1) > first)] as const;
+  }));
+}
+
 type Content = Pick<BuiltPlace, "grammar" | "sentences" | "dialogue" | "words">;
 
 /** `places`: this rank's up to this one, in order. `known`: the points taught by this lesson. `fresh`: those it brings.
- * `later`: the words not taught yet, which a point's name leaves out. */
-export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>, later: readonly Pick<BuiltPlace["words"][number], "label" | "reading">[] = []): LessonGrammar {
+ * `later`: the words not taught yet, which a point's name leaves out; `hidden`: for a point, more of them (hiddenFrom). */
+export function grammarOf(exercises: readonly Exercise[], places: readonly Content[], known: ReadonlySet<string>, fresh: ReadonlySet<string>, later: readonly Pick<BuiltPlace["words"][number], "label" | "reading" | "pos">[] = [], hidden: ReadonlyMap<string, readonly Pick<BuiltPlace["words"][number], "label" | "reading" | "pos">[]> = new Map()): LessonGrammar {
   const points = new Map(places.flatMap((p) => p.grammar).map((g, at) => [g.code, { g, at }] as const));
   const inText = new Map<string, Set<string>>();
   const tag = (ja: string, grammar: readonly (readonly string[])[]) => {
@@ -62,7 +72,7 @@ export function grammarOf(exercises: readonly Exercise[], places: readonly Conte
       const { g } = points.get(code)!;
       const isNew = fresh.has(code);
       at.set(code, notes.length);
-      notes.push({ code, isNew, pattern: headed(g.label, later), explanation: g.explain, examples: g.examples.slice(0, 2), ...((isNew || own.has(code)) && g.detail ? { detail: g.detail } : {}) });
+      notes.push({ code, isNew, pattern: headed(g.label, [...later, ...(hidden.get(code) ?? [])]), explanation: g.explain, examples: g.examples.slice(0, 2), ...((isNew || own.has(code)) && g.detail ? { detail: g.detail } : {}) });
     }
     return at.get(code)!;
   };

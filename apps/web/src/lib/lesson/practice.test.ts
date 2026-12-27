@@ -32,13 +32,13 @@ const input = (index: number, extra: Partial<PracticeInput> = {}): PracticeInput
 const ALL = [1, 2, 3, 4, 5, 6, 7];
 
 describe("squaresOf", () => {
-  it("puts 3 to 5 lessons on a square, every lesson once and in order", () => {
+  it("puts 3 to 5 lessons on a square (2 on the last of eight), every lesson once and in order", () => {
     expect(squaresOf(0)).toEqual([[1, 2, 3]]);
     expect(squaresOf(7)).toEqual([[1, 2, 4], [5, 6, 7], [8, 9, 10, 3]]);
     for (let practice = 0; practice <= MAX_PRACTICE; practice++) {
       const squares = squaresOf(practice);
       expect(squares.flat()).toEqual(lessonOrder(practice));
-      for (const x of squares) expect(x.length >= 3 && x.length <= 5).toBe(true);
+      for (const [i, x] of squares.entries()) expect(x.length >= (squares.flat().length === 8 && i === 2 ? 2 : 3) && x.length <= 5).toBe(true);
     }
   });
 });

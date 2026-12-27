@@ -5,7 +5,7 @@ import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
 import { byRankAndSeq } from "@/lib/journey";
 import { practiceOf } from "@/lib/lesson/order";
-import { inSetShape, NEW_LESSONS, newLessons, shareOut } from "@/lib/lesson/rules";
+import { inSetShape, NEW_LESSONS, SET_PRACTICE, shareOut } from "@/lib/lesson/rules";
 import { allRows, must } from "./rows";
 
 /**
@@ -67,17 +67,17 @@ export type SyllabusPlace = {
 /** Every place of every rank, in order of seq (without its content: a small read). */
 export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
   type Town = { number: number; map: string | null; name_en: string };
-  type Row = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: Town | Town[]; syllabus_items?: { count: number }[] };
+  type Row = { id: string; seq: number; number: number; scene_en: string; rank: string; syllabus_towns: Town | Town[] };
   return keep(s, "places", async () => {
     const [{ data: places }, { data: content }] = await Promise.all([
-      must(s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en), syllabus_items(count)").eq("syllabus_items.kind", "word").order("seq")),
+      must(s.supabase.from("syllabus_places").select("id, seq, number, scene_en, rank, syllabus_towns(number, map, name_en)").order("seq")),
       must(s.supabase.from("syllabus_content").select("place_id, practice:content->practice")),
     ]);
     if (!places || !content) return null;
     const made = new Map(content.map((c) => [c.place_id as string, practiceOf(c.practice)]));
     return (places as unknown as Row[]).map((p) => {
       const town = one(p.syllabus_towns)!;
-      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0, ...(inSetShape(p.rank, town.number, made.get(p.id) ?? 0) ? { fresh: NEW_LESSONS.slice(0, newLessons(p.syllabus_items?.[0]?.count ?? 0)) } : {}) };
+      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0, ...(inSetShape(p.rank, town.number, made.get(p.id) ?? 0) ? { practice: SET_PRACTICE, fresh: NEW_LESSONS } : {}) };
     });
   });
 }

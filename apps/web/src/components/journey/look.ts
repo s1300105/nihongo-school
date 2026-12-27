@@ -100,6 +100,43 @@ class Hide extends Pass {
 }
 
 /**
+ * The depth of field, taking the depth the contact shadows have just drawn when they are on, instead of drawing the
+ * whole scene once more for it (docs/依頼/app/2026-12-27_assetsからapp_一人称の旅の描画負荷.md: a third of the
+ * journey's drawing). That depth leaves out what is in the air (`airy`), which is not where anything is in focus.
+ */
+class SharedDepthBokeh extends BokehPass {
+  private readonly plain: THREE.ShaderMaterial;
+  private readonly packed: THREE.ShaderMaterial;
+  constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera, params: ConstructorParameters<typeof BokehPass>[2], private readonly depth: () => THREE.Texture | null) {
+    super(scene, camera, params);
+    this.packed = this.materialBokeh;
+    // the same uniforms, reading a depth texture as it is
+    this.plain = this.packed.clone();
+    this.plain.uniforms = this.packed.uniforms;
+    this.plain.defines = { ...this.packed.defines, DEPTH_PACKING: 0 };
+  }
+  render(renderer: THREE.WebGLRenderer, writeBuffer: THREE.WebGLRenderTarget, readBuffer: THREE.WebGLRenderTarget, deltaTime: number, maskActive: boolean) {
+    const depth = this.depth();
+    const uniforms = this.uniforms as Record<string, THREE.IUniform>;
+    const quad = (this as unknown as { _fsQuad: { material: THREE.Material; render(r: THREE.WebGLRenderer): void } })._fsQuad;
+    const own = (this as unknown as { _renderTargetDepth: THREE.WebGLRenderTarget })._renderTargetDepth;
+    if (!depth) {
+      quad.material = this.packed;
+      uniforms.tDepth.value = own.texture;
+      return super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+    }
+    quad.material = this.plain;
+    uniforms.tDepth.value = depth;
+    uniforms.tColor.value = readBuffer.texture;
+    uniforms.nearClip.value = (this.camera as THREE.PerspectiveCamera).near;
+    uniforms.farClip.value = (this.camera as THREE.PerspectiveCamera).far;
+    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
+    if (!this.renderToScreen) renderer.clear();
+    quad.render(renderer);
+  }
+}
+
+/**
  * `airy` are things drawn in the air (mist, petals, fireworks): they are in the picture, but left out of the
  * ambient occlusion, which would read them as solid and shade dark squares round them.
  */
@@ -118,7 +155,7 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   composer.addPass(ao);
   composer.addPass(new Hide(airy, saved, false));
 
-  const dof = new BokehPass(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 });
+  const dof = new SharedDepthBokeh(scene, camera, { focus: 5, aperture: 0.0009, maxblur: 0.007 }, () => (ao.enabled ? ao.depthTexture : null));
   dof.enabled = false;
   composer.addPass(dof);
 

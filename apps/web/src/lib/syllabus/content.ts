@@ -455,7 +455,7 @@ export async function buildPlace(
     if (!t.words.includes(w.code)) errors.push(`${where} 語「${key}」の例文「${ja}」にその語が入っていない`);
     if (lesson.get(w.code) === 1) {
       const early = [...t.words, ...t.grammar.flat()].filter((c) => ownLesson2.has(c));
-      if (early.length) errors.push(`${where} 語「${key}」（レッスン1）の例文「${ja}」がレッスン2の項目を使っている：${[...new Set(early)].join("、")}`);
+      if (early.length) errors.push(`${where} 語「${key}」（Lesson 1）の例文「${ja}」が Lesson 2 の項目を使っている：${[...new Set(early)].join("、")}`);
     }
     built.words.push({
       code: w.code,
@@ -473,7 +473,7 @@ export async function buildPlace(
       ...kanjiReadingOf(w),
     });
   }
-  for (const k of known) errors.push(`${where} 語「${k}」はこのマスで教える語ではない`);
+  for (const k of known) errors.push(`${where} 語「${k}」はこの Chapter で教える語ではない`);
   // (a word's kanji readings: the shape here, whether each `from` word is taught in the rank's test)
   function kanjiReadingOf(w: PlaceItem): Partial<BuiltWord> {
     const key = opts.kanjiReadings?.[`${w.label}:${w.reading}`] ? `${w.label}:${w.reading}` : w.label;
@@ -495,7 +495,7 @@ export async function buildPlace(
     const early = (t: Tagged, ja: string, what: string) => {
       if (grammarLesson !== 1 || !usesLesson2(t.words, t.grammar, g.code)) return;
       const late = [...t.words, ...t.grammar.flat()].filter((c) => ownLesson2.has(c) && c !== g.code);
-      errors.push(`${where} 文法 ${g.code}（レッスン1）の${what}「${ja}」がレッスン2の項目を使っている：${[...new Set(late)].join("、")}`);
+      errors.push(`${where} 文法 ${g.code}（Lesson 1）の${what}「${ja}」が Lesson 2 の項目を使っている：${[...new Set(late)].join("、")}`);
     };
     for (const [ja] of entry.examples) {
       const t = await checked(ja, `文法 ${g.code} の例文`);
@@ -524,7 +524,7 @@ export async function buildPlace(
       ...(detail ? { detail } : {}),
     });
   }
-  for (const k of Object.keys(file.grammar ?? {})) if (!grammar.some((g) => g.code === k)) errors.push(`${where} 文法 ${k} はこのマスで教える文法ではない`);
+  for (const k of Object.keys(file.grammar ?? {})) if (!grammar.some((g) => g.code === k)) errors.push(`${where} 文法 ${k} はこの Chapter で教える文法ではない`);
 
   const own = new Set(place.items.map((i) => i.code));
   const uses = new Map<string, number>();
@@ -535,7 +535,7 @@ export async function buildPlace(
     seen.add(ja);
     const t = await checked(ja, "例文");
     const mine = [...new Set([...t.words, ...t.grammar.flat()])].filter((c) => own.has(c));
-    if (mine.length === 0) errors.push(`${where} 例文「${ja}」にこのマスの語も文法もない`);
+    if (mine.length === 0) errors.push(`${where} 例文「${ja}」にこの Chapter の語も文法もない`);
     for (const c of mine) uses.set(c, (uses.get(c) ?? 0) + 1);
     if (t.tiles.length < 2) errors.push(`${where} 例文「${ja}」が短すぎる（並べ替えにできない）`);
     built.sentences.push({ ja, en, accepted, tiles: t.tiles, words: t.words, grammar: t.grammar });
@@ -683,7 +683,7 @@ export async function buildPlace(
   }
   if (file.call) built.call = await buildCall(file.call, where, checked, errors, "call", (text) => tag(text, place.seq));
   if (file.meet) {
-    if (file.call) errors.push(`${where} 電話のある場所に出会いは置かない（続けて会話が二つになる）`);
+    if (file.call) errors.push(`${where} 電話のある Chapter に出会いは置かない（続けて会話が二つになる）`);
     const { who, ...rest } = file.meet;
     built.meet = await buildCall({ from: who, ...rest }, where, checked, errors, "meet", (text) => tag(text, place.seq));
   }
@@ -714,7 +714,7 @@ export async function buildPlace(
       };
     });
     for (const k of kanaItems) if (!file.kana?.[k.label] && k.rule) errors.push(`${where} かなの決まり「${k.label}」の説明（note）がない`);
-    for (const label of Object.keys(file.kana ?? {})) if (!kanaItems.some((k) => k.label === label)) errors.push(`${where} かな「${label}」はこのマスで教えるかなではない`);
+    for (const label of Object.keys(file.kana ?? {})) if (!kanaItems.some((k) => k.label === label)) errors.push(`${where} かな「${label}」はこの Chapter で教えるかなではない`);
     built.read = (file.read ?? []).map(([kana, en]) => {
       if (!canRead(kana, knownAt(2))) errors.push(`${where} 読む語「${kana}」が、まだ習っていないかなを使っている`);
       return { kana, en, romaji: romajiOf(kana) };
@@ -738,7 +738,7 @@ export async function buildPlace(
   if (file.practice !== undefined) {
     const practice = practiceOf(file.practice);
     if (!practice) errors.push(`${where} practice は 1〜${MAX_PRACTICE} の整数（${file.practice}）`);
-    else if (teachesKana) errors.push(`${where} かなを教える場所に practice はまだ使えない`);
+    else if (teachesKana) errors.push(`${where} かなを教える Chapter に practice はまだ使えない`);
     else {
       built.practice = practice;
       for (const w of built.words) {

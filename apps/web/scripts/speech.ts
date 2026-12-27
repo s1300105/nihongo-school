@@ -57,27 +57,26 @@ import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, loadVocab, offlineTagger, pictureCodes, notesFor, placeFiles, ROOT, wordCategories } from "@/lib/syllabus/offline";
 import { madeUpLines } from "@/lib/lesson/made-up";
 import { measure, RATE, shiftGain, stepsFor } from "@/lib/speech-level";
+import { speechArgs } from "@/lib/speech-args";
 import { KANA_LETTER, LINE_SAY, speechLines, speechPath, VOICES, wordLines, type SpeechLine } from "@/lib/speech";
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const argv = process.argv.slice(2);
-const dry = argv.includes("--dry");
-const missingOnly = argv.includes("--missing");
-const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
+const args = speechArgs(process.argv.slice(2));
+const dry = args.has("--dry");
+const missingOnly = args.has("--missing");
 /** The rank whose places are read (--rank n4); N5 by default. A recording's name comes from its text and voice
  * only, so a line both ranks share is made once. */
-const RANK = flag("--rank") ?? "n5";
-if (!["n5", "n4"].includes(RANK)) throw new Error(`--rank n5 or n4, not ${RANK}`);
-const outDir = flag("--out");
-const fromDir = flag("--from");
-const lessonsOnly = argv.includes("--lessons-only");
-const lettersOnly = argv.includes("--letters");
-const accentsOnly = argv.includes("--accents");
-const kappaOnly = argv.includes("--kappa");
-const remake = new Set((flag("--remake") ?? "").split(",").filter(Boolean));
+const RANK = args.value("--rank") ?? "n5";
+const outDir = args.value("--out");
+const fromDir = args.value("--from");
+const lessonsOnly = args.has("--lessons-only");
+const lettersOnly = args.has("--letters");
+const accentsOnly = args.has("--accents");
+const kappaOnly = args.has("--kappa");
+const remake = new Set((args.value("--remake") ?? "").split(",").filter(Boolean));
 const region = process.env.SPEECH_REGION ?? "japaneast";
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const azureKey = process.env.AZURE_SPEECH_KEY;
@@ -225,7 +224,7 @@ async function main() {
   // (against every line, so --letters and --kappa do not call the other lines' fixes unused)
   const unused = Object.keys(fixes).filter((t) => !all.some((l) => l.text === t));
   if (unused.length) console.error(`speech-fixes.json: no line has this text: ${unused.join(" / ")}`);
-  if (argv.includes("--list")) {
+  if (args.has("--list")) {
     // (say: the words that are read, with a fix's own SSML left out)
     const read = (l: SpeechLine) => fixOf(l)?.say ?? fixOf(l)?.ssml?.replace(/<sub alias="([^"]*)">[^<]*<\/sub>/g, "$1").replace(/<break[^>]*>/g, "、").replace(/<[^>]*>/g, "") ?? l.say;
     for (const l of lines) console.log(JSON.stringify({ path: speechPath(l.text, l.voice), voice: l.voice, text: l.text, say: read(l) }));
@@ -274,7 +273,7 @@ async function main() {
     }
     if (++done % 250 === 0 || done === todo.length) console.error(`${done}/${todo.length}`);
   };
-  await Promise.all(Array.from({ length: Math.min(Number(flag("--at-once") ?? 4), todo.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(Number(args.value("--at-once") ?? 4), todo.length) }, worker));
 }
 
 main().catch((e) => {

@@ -120,7 +120,7 @@
       ["kitsune", "公園でお茶を飲みましょう。新しいお茶がありますよ。", "Let's drink green tea in the park. There's new green tea."],
       ["you", "お茶を持ちましょうか。", "Offer to carry the green tea.", ["私がお茶を持ちましょうか。", "持ちましょうか。", "お茶は私が持ちます。", "私がお茶を持ちます。"], ["お茶を持ちましたか。", "お茶を飲みましょうか。"]],
       ["kitsune", "ありがとうございます。カメラはありますか。", "Thank you. Do you have your camera?"],
-      ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、海の写真を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
+      ["you", "はい。海の写真を撮りたいです。", "Say yes: you want to take photos of the sea.", ["海の写真を撮りたいです。", "はい、海の写真を撮りたいです。", "海を撮りたいです。", "はい、海を撮りたいです。"], ["はい。海に行きたいです。", "はい。海の写真が欲しいです。"]],
       ["kitsune", "はい。五時に行きましょう。しつれいします。", "OK. Let's go at 5:00. Goodbye."]
     ]
   }

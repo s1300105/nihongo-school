@@ -138,7 +138,7 @@ export function play(kind: Kind): () => void {
 }
 
 /** The browser's own voice, for text with no recording. */
-function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaking()): boolean {
+function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaking(), who?: string): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     end();
     return false;
@@ -150,10 +150,38 @@ function browserSpeak(text: string, slow: boolean, end: () => void = beginSpeaki
   u.rate = slow ? 0.6 : 0.95;
   const voice = synth.getVoices().find((v) => v.lang.startsWith("ja"));
   if (voice) u.voice = voice;
-  u.onend = end;
-  u.onerror = end;
+  const heard = hearing(who);
+  u.onstart = heard.on;
+  u.onend = () => (heard.off(), end());
+  u.onerror = () => (heard.off(), end());
   synth.speak(u);
   return true;
+}
+
+// Who is heard now: set (by the `who` a reading was asked for with, such as "caller") only while its sound really
+// plays, from the audio's "playing" (or the browser voice's start) to its end, failure, pause or replacement; not while
+// it is fetched, nor in the pause between lines. A call's caller talks by it (components/play/call.tsx).
+let audible: { who: string; me: object } | null = null;
+const audibleListeners = new Set<() => void>();
+const setAudible = (a: { who: string; me: object } | null) => {
+  if (audible === a) return;
+  audible = a;
+  for (const l of audibleListeners) l();
+};
+/** Marks one reading as heard while it plays (nothing when it has no `who`). */
+function hearing(who?: string) {
+  const me = {};
+  return {
+    on: () => who && setAudible({ who, me }),
+    off: () => audible?.me === me && setAudible(null),
+  };
+}
+export const heardNow = () => audible?.who ?? null;
+export function onHeardChange(l: () => void) {
+  audibleListeners.add(l);
+  return () => {
+    audibleListeners.delete(l);
+  };
 }
 
 // Whether Japanese is being read aloud now. Each reading takes a turn (a newer one replaces it); a turn ends when
@@ -190,6 +218,7 @@ export function stopSpeaking() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   ++turn;
   setSpeaking(false);
+  setAudible(null);
 }
 export function onSpeakingChange(l: () => void) {
   listeners.add(l);
@@ -300,11 +329,12 @@ const RETRY_MS = [300, 1000];
  * else took its place (a newer reading, a stop), or when it may not play or cannot be fetched now: the next tap tries
  * again. "absent" when there is no such recording.
  */
-async function playRecording(url: string, slow: boolean): Promise<"over" | "absent"> {
+async function playRecording(url: string, slow: boolean, who?: string): Promise<"over" | "absent"> {
   const a = voiceElement();
   let stopped = () => {};
   const stop = new Promise<true>((done) => (stopped = () => done(true)));
-  const me = { stop: () => (a.pause(), stopped()) };
+  const heard = hearing(who);
+  const me = { stop: () => (a.pause(), heard.off(), stopped()) };
   stopRecording(); // (one line that took too long, when the next begins)
   current = me;
   refused = false;
@@ -315,8 +345,10 @@ async function playRecording(url: string, slow: boolean): Promise<"over" | "abse
       if (missing.has(url)) return "absent";
       if (typeof src === "string") {
         const played = new Promise<boolean>((done) => {
-          a.onended = () => done(true);
-          a.onerror = () => done(false);
+          a.onplaying = () => current === me && heard.on();
+          a.onpause = heard.off;
+          a.onended = () => (heard.off(), done(true));
+          a.onerror = () => (heard.off(), done(false));
           if (a.src === src) a.currentTime = 0;
           else a.src = src;
           a.defaultPlaybackRate = a.playbackRate = slow ? 0.7 : 1; // (a new src goes back to the default)
@@ -335,6 +367,7 @@ async function playRecording(url: string, slow: boolean): Promise<"over" | "abse
       if (current !== me) return "over";
     }
   } finally {
+    heard.off();
     if (current === me) current = null;
   }
 }
@@ -344,25 +377,25 @@ async function playRecording(url: string, slow: boolean): Promise<"over" | "abse
  * reads instead of `text` when the text is a recording name (a word's writing and reading). Returns false when
  * neither can.
  */
-export function speak(text: string, slow = false, voice: Voice = "nanami", spoken?: string): boolean {
+export function speak(text: string, slow = false, voice: Voice = "nanami", spoken?: string, who?: string): boolean {
   if (typeof window === "undefined") return false;
   stopRecording();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   const end = beginSpeaking();
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
-  if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow, end);
-  void playRecording(url, slow).then((how) => (how === "absent" ? browserSpeak(spoken ?? text, slow, end) : end()));
+  if (!url || missing.has(url)) return browserSpeak(spoken ?? text, slow, end, who);
+  void playRecording(url, slow, who).then((how) => (how === "absent" ? browserSpeak(spoken ?? text, slow, end, who) : end()));
   return true;
 }
 
 /** Reads one line and resolves when it has finished (the recording, or the browser's voice), or when it has taken
  * far longer than such a line could: a browser voice that never says it has ended must not hold the scene or call. */
-function speakAndWait(text: string, voice: Voice): Promise<void> {
+function speakAndWait(text: string, voice: Voice, who?: string): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   const limit = Math.min(MAX_SPEAK_MS, 3000 + text.length * 350);
-  return Promise.race([speakAndWaitOnce(text, voice), new Promise<void>((done) => setTimeout(done, limit))]);
+  return Promise.race([speakAndWaitOnce(text, voice, who), new Promise<void>((done) => setTimeout(done, limit))]);
 }
-function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
+function speakAndWaitOnce(text: string, voice: Voice, who?: string): Promise<void> {
   const viaBrowser = () =>
     new Promise<void>((done) => {
       if (!("speechSynthesis" in window)) return done();
@@ -371,19 +404,21 @@ function speakAndWaitOnce(text: string, voice: Voice): Promise<void> {
       u.rate = 0.95;
       const v = window.speechSynthesis.getVoices().find((x) => x.lang.startsWith("ja"));
       if (v) u.voice = v;
-      u.onend = () => done();
-      u.onerror = () => done();
+      const heard = hearing(who);
+      u.onstart = heard.on;
+      u.onend = () => (heard.off(), done());
+      u.onerror = () => (heard.off(), done());
       window.speechSynthesis.speak(u);
     });
   const url = BASE && text.trim() ? speechUrl(BASE, text, voice) : "";
   if (!url || missing.has(url)) return viaBrowser();
-  return playRecording(url, false).then((how) => (how === "absent" ? viaBrowser() : undefined));
+  return playRecording(url, false, who).then((how) => (how === "absent" ? viaBrowser() : undefined));
 }
 
 // (with the silence at each recording's start, now cut off, this was 350: a scene keeps its pace)
 const LINE_PAUSE_MS = 500;
 /** Reads lines one after another, each in its voice, with a short pause between; a new call stops the last. */
-export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void): Promise<void> {
+export async function speakAll(lines: { text: string; voice: Voice }[], onLine?: (i: number) => void, who?: string): Promise<void> {
   const me = ++playing;
   for (const l of lines) prepareSpeech(l.text, l.voice);
   stopRecording();
@@ -393,7 +428,7 @@ export async function speakAll(lines: { text: string; voice: Voice }[], onLine?:
     if (me !== playing) return end();
     onLine?.(i);
     setSpeaking(true); // (each line renews the guard: a long scene is not cut short)
-    await speakAndWait(lines[i].text, lines[i].voice);
+    await speakAndWait(lines[i].text, lines[i].voice, who);
     await new Promise((ok) => setTimeout(ok, LINE_PAUSE_MS));
   }
   end();

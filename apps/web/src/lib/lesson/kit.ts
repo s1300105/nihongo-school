@@ -105,7 +105,7 @@ export const bothFit = (right: string, x: string, before: string, after: string)
 export const bothRight = (right: string, x: string, before: string, after: string) =>
   (SWAPS[right] ?? []).includes(x) || (SWAPS[x] ?? []).includes(right) || sameSense(right, x, before, after);
 /** Two meanings that share a word ("please", "near") could both fit a gap: never offer one against the other. */
-const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3));
+const meaningWords = once((m) => new Set(m.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3)));
 export const overlaps = (a: string, b: string) => {
   const A = meaningWords(a);
   return [...meaningWords(b)].some((w) => A.has(w));

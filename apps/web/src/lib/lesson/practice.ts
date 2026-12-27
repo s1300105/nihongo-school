@@ -2,7 +2,7 @@
  * A lesson of practice alone (docs/教材の構成.md, 3): nothing new, one skill, the place's own words in as many different
  * sentences as its content has, with a few sentences for words of earlier places mixed in. The sentences are picked one
  * by one for the words asked least so far; every practice lesson of the place is picked in turn from the first, so a
- * later one takes the sentences the ones before it did not use. Where the place is a set of squares, the first ones take
+ * later one takes the sentences the ones before it did not use. Where the place takes several squares, the first ones take
  * its short sentences and the last its long ones, asked as wholes. The first time through, only the sentences for
  * earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -21,7 +21,7 @@ export const MIXED = 4;
 /** Runs of sentences said aloud in the last lesson of practice (each counts as one of the questions). */
 const SAY_RUNS = 3;
 const SAY_EACH = 3;
-/** The sentence each square of a set looks for, from the place's shortest (0) to its longest (1), and how much that
+/** The sentence each square of a place looks for, from the place's shortest (0) to its longest (1), and how much that
  * weighs against how often its words were asked (1: as much as one question). */
 const LENGTH: Record<Aim, number> = { learn: 0.2, practice: 0.4, use: 1 };
 const LENGTH_WEIGHT = 4;
@@ -172,21 +172,34 @@ export function buildPracticeLesson(input: PracticeInput): BuiltLesson {
 export const unmetIn = ({ back, earlier, place, seen, upTo }: PracticeInput) => gonePast([...(back ?? []), ...earlier, place], seen, (p, w) => p !== place || !upTo || w.lesson < upTo);
 export const usedIn = (lesson: Pick<BuiltLesson, "items" | "tested">) => new Set([...lesson.items, ...lesson.tested.flat()]);
 
+/** What is asked of such a word after its card. */
+type AskWord = (parts: ReturnType<typeof partsOf>, w: BuiltWord, known: ReadonlySet<string>) => { x: Exercise; items: readonly string[]; tests: readonly string[] }[];
+const pictureOrMeaning: AskWord = ({ kit }, w) => [{ x: kit.pictureOf(w) ?? kit.meaningAlone(w), items: [w.code], tests: [w.code] }];
+
 /** Such words that the lesson uses, before it: each shown, then asked. The lesson itself stays as it is. */
-export function passedBy(input: PracticeInput, lesson: BuiltLesson): Omit<BuiltLesson, "shared"> {
+export function passedBy(input: PracticeInput, lesson: BuiltLesson, askWord: AskWord = pictureOrMeaning): Omit<BuiltLesson, "shared"> {
   const unmet = unmetIn(input);
   const used = usedIn(lesson);
   const out: Omit<BuiltLesson, "shared"> = { exercises: [], items: [], tested: [] };
   const coming = unmet.filter((w) => used.has(w.code));
   if (!coming.length) return out;
-  const { kit, taught } = partsOf(input, rng((input.seed + 2000) * 101 + input.place.seq * 13 + input.index));
+  const parts = partsOf(input, rng((input.seed + 2000) * 101 + input.place.seq * 13 + input.index));
+  const { kit, taught } = parts;
   const known = new Set([...taught].filter((c) => !unmet.some((w) => w.code === c)));
   kit.only((s) => readsSentence(s, known), known);
   coming.forEach((w, i) => {
     known.add(w.code);
-    out.exercises.push(cardOf(kit, w, i).x, kit.pictureOf(w) ?? kit.meaningAlone(w));
-    out.tested.push([], [w.code]);
-    out.items.push(w.code, w.code);
+    const card = cardOf(kit, w, i).x;
+    kit.shown(card);
+    out.exercises.push(card);
+    out.tested.push([]);
+    out.items.push(w.code);
+    for (const m of askWord(parts, w, known)) {
+      kit.shown(m.x);
+      out.exercises.push(m.x);
+      out.tested.push([...m.tests]);
+      out.items.push(...m.items);
+    }
   });
   return out;
 }

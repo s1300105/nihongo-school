@@ -497,7 +497,10 @@
     "contrast": 1.02,
     "vignette": 0.19,
     "haze": 0.1,
-    "air": []
+    "air": [
+      "motes"
+    ],
+    "airColor": "#ffca91"
   },
   "palette": {
     "grass": "#74ae58",

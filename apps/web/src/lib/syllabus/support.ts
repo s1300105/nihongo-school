@@ -42,8 +42,13 @@ export function supportRates(places: readonly { words: readonly (Word & { code: 
   }));
 }
 
+/** How likely a sentence is to be taken for a student, by how often they met its supporting words beside the meetings to
+ * aim for (1: as often as that): a word met twice as often as that comes, but seldom (the user, 2026-12-27). */
+export const chance = (met: number) => 1 / (1 + met) ** 2;
+
 /** How many sentences a main word should have, by how many words are learned before it (the user, 2026-12-27): the root,
  * for the words it can be put with grow with them, but not every one of them suits it. */
 export const sentencesFor = (above: number) => Math.min(MOST_SENTENCES, Math.max(LEAST_SENTENCES, Math.round(Math.sqrt(above))));
 const LEAST_SENTENCES = 5;
-const MOST_SENTENCES = 30;
+/** (30 first: from town 4 on a Chapter's first time through asks some 35 different sentences in all) */
+const MOST_SENTENCES = 15;

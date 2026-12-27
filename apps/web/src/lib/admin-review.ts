@@ -88,9 +88,9 @@ export const squaresLabel = (first: number, practice = 0) => {
 /** A place's lessons in the order they are played, on their squares: `n` is the lesson's place in that order (from 1; its
  * number is another thing: lib/lesson/order.ts), `name` what the map calls a lesson of practice. */
 export type SquareLessons = { square: number; lessons: { lesson: number; n: number; name: string | null }[] };
-export function lessonSquares(first: number, practice = 0): SquareLessons[] {
+export function lessonSquares(first: number, practice = 0, fresh?: readonly number[]): SquareLessons[] {
   let n = 0;
-  return squaresOf(practice).map((lessons, i) => ({ square: first + i, lessons: lessons.map((lesson) => ({ lesson, n: ++n, name: lessonName(lesson, practice) })) }));
+  return squaresOf(practice).map((lessons, i) => ({ square: first + i, lessons: lessons.map((lesson) => ({ lesson, n: ++n, name: lessonName(lesson, practice, fresh) })) }));
 }
 
 /** The parts a place's steps fall into, in order: its lessons (each with its square), the phone call after them (places

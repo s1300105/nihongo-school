@@ -123,7 +123,7 @@ export type BuiltWord = {
   reading: string;
   meaning: string;
   tier: "use" | "know";
-  lesson: 1 | 2;
+  lesson: number; // 1 or 2; shared out over more at a place taught by lib/lesson/rules.ts
   ja: string;
   en: string;
   picture?: string;
@@ -266,7 +266,7 @@ export type BuiltPlace = {
   grammar: {
     code: string;
     label: string;
-    lesson: 1 | 2;
+    lesson: number;
     explain: string;
     examples: { ja: string; en: string }[];
     detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };

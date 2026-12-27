@@ -9,6 +9,7 @@ set -u
 APP_PATHS=(
   apps/web
   ':(exclude)apps/web/scripts'
+  content/drafts
   package.json
   pnpm-lock.yaml
   pnpm-workspace.yaml

@@ -25,16 +25,27 @@ async function placeDone(s: Session, placeId: string) {
 
 /** A place's phone call (or, with `kind` "meet", the yokai met on the road after it), ready to play, with how its
  * Japanese is shown (kana not learned yet in romaji) and the words to tap. Null when the place has none, or the student
- * has not finished the place (an admin may always listen). `open`: the place is known to be finished. */
+ * has not finished the place (an admin may always listen). `open`: the place is known to be finished. `first`: the
+ * student has not talked with this yokai yet, so it is introduced in a line (docs/ゲームと学び方.md, 妖怪の紹介). */
 export async function loadCall(s: Session, placeId: string, kind: Talk = "call", opts: { open?: boolean } = {}) {
   if (!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(placeId)) return null; // (an address made up)
   const admin = isAdmin(s.roles);
-  const [done, loaded] = await Promise.all([admin || opts.open || placeDone(s, placeId), loadPlaceLesson(s, placeId, 3)]);
+  const [done, loaded, talked] = await Promise.all([admin || opts.open || placeDone(s, placeId), loadPlaceLesson(s, placeId, 3), talkedWith(s)]);
   if (!done) return null;
   const talk = kind === "call" ? loaded?.call : loaded?.meet;
   if (!loaded || !talk) return null;
   const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
-  return { call: talk as BuiltCall, gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin, code: adminCode(s, loaded.place) };
+  return { call: talk as BuiltCall, first: !talked.has(talk.from), gate: loaded.gate, glossary: loaded.glossary, exit, preview: admin, code: adminCode(s, loaded.place) };
+}
+
+/** Everyone the student has finished a talk with, on the phone or on the road. */
+async function talkedWith(s: Session): Promise<Set<Caller>> {
+  const of = async (kind: Talk) => {
+    const [talks, { data: runs }] = await Promise.all([placeTalks(s, kind), must(s.supabase.from(kind === "call" ? "call_runs" : "meet_runs").select("place_id").eq("student_id", s.userId))]);
+    const had = new Set((runs ?? []).map((r) => r.place_id));
+    return talks.filter((t) => had.has(t.placeId)).map((t) => t.call.from);
+  };
+  return new Set((await Promise.all([of("call"), of("meet")])).flat());
 }
 
 /** A phone call, or a yokai met on the road (the same talk, face to face). */

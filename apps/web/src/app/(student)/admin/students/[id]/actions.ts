@@ -36,7 +36,7 @@ export async function setLevel(_: ActionResult, form: FormData): Promise<ActionR
   const s = await requireAdmin();
   const id = String(form.get("id"));
   const raw = String(form.get("level") ?? "");
-  if (raw && !(RANKS as readonly string[]).includes(raw)) return { error: "ランクが正しくありません" };
+  if (raw && !(RANKS as readonly string[]).includes(raw)) return { error: "Rank が正しくありません" };
   const { error } = await s.supabase.rpc("admin_set_level", { p_student: id, p_level: raw || null });
-  return done(id, raw ? `ランクを ${raw.toUpperCase()} にしました` : "ランクを外しました（次に開くとレベル判定）", error);
+  return done(id, raw ? `Rank を ${raw.toUpperCase()} にしました` : "Rank を外しました（次に開くとレベル判定）", error);
 }

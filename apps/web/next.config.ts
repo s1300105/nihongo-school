@@ -5,6 +5,8 @@ const config: NextConfig = {
   // Without a connection, a tap on a link (or a lesson's save) waits and goes on once it is back, instead of leaving
   // for the browser's own error page; components/offline-bar.tsx says so meanwhile.
   experimental: { useOffline: true },
+  // The admin's check of example sentences reads the drafts from their files, outside this app (lib/server/admin-sentences.ts).
+  outputFileTracingIncludes: { "/admin/sentences": ["../../content/drafts/**/*.json"] },
   async headers() {
     return [
       {

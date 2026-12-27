@@ -142,6 +142,7 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（Rank・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
 | `/admin/content/search` | 管理者 | 教材のキーワード検索（見つかった録音は `/admin/audio?q=` で続けて聞く） |
+| `/admin/sentences` | 管理者 | 例文の最終点検：Chapter の例文を単語ごとに並べ、おかしい文にチェックを入れる（新しい例文は `content/drafts/`） |
 | `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
 | `/admin/names` | 管理者 | 開発と保守運用のために付けた呼び名の一覧（中身は `apps/web/src/lib/admin-names.ts`） |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |

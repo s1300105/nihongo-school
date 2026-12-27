@@ -225,6 +225,7 @@ export const NAME_GROUPS: NameGroup[] = [
     names: [
       { name: "教材の確認", what: `Screen ごとに「問題なし／問題あり」を記録する。問題の種類：${ISSUES.map(([, l]) => l).join("、")}`, code: "content_reviews" },
       { name: "素材", what: "教材の確認で Screen の下に並ぶ、その Chapter の語・文法・例文" },
+      { name: "例文の最終点検", what: "例文を単語ごとに並べ、おかしい文にチェックを入れる。新しい例文は、問題なしにした文だけが教材に入る", code: "/admin/sentences" },
       { name: "録音の聞き取り点検", what: `録音を続けて聞き、変な物に「直す」を付ける。おかしい所：${AUDIO_ISSUES.map(([, l]) => l).join("、")}`, code: "audio_checks" },
       { name: "怪しい録音", what: "機械の点検で、読みや高低がおかしいかもしれないと出た録音", code: "doubt" },
       { name: "Lesson が組み立てる文", what: "語を入れ替えて、アプリが自動で作る文の録音", code: "made-up" },

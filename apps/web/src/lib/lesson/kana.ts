@@ -364,13 +364,14 @@ function anotherInKana(answers: readonly string[]): (heard: string) => boolean {
     return near.length > 0 && Math.max(...near.map((o) => closeness(heard, o.line))) > Math.max(...answers.map((a) => closeness(heard, a)));
   };
 }
-/** Words that mean much the same: one said for the other is no mistake. */
+/** Words that mean much the same wherever they stand: one said for the other is no mistake. (Not 写真 and 絵, or 夜 and 夕方: where
+ * those are the same, the line has another answer.) */
 const ALIKE = [
-  "私 僕 俺", "家 宅", "父 お父さん", "母 お母さん", "兄 お兄さん", "姉 お姉さん", "妻 奥さん", "祖父 おじいさん", "祖母 おばあさん", "子 子供", "人 方", "女 女性", "男 男性",
-  "空港 飛行場", "尋ねる 聞く", "初め 始め 最初", "最後 終わり", "角 隅", "昼 昼間", "辞書 辞典", "亡くなる 死ぬ", "食べる 召し上がる", "電気 電灯", "夕方 夜 晩", "済む 終わる", "火 火事", "先 将来",
-  "入口 門", "大事 大切", "呼ぶ 招待", "意味 訳", "理由 訳", "中 真ん中", "気分 気持ち", "朝 午前", "支度 準備", "言う 申す 話す", "寝る 眠る", "舟 船", "立派 結構", "十分 結構", "教える 言う", "寺 お寺",
-  "細い 薄い", "乗り物 車", "訪ねる 伺う 寄る", "行く 参る", "来る 参る 着く", "帰る 戻る", "出る 出発", "見る 観る", "話 物語", "道 道路", "皆 一緒", "写真 絵",
-].map((g) => g.split(" ").map((w) => w.replace(/[うくぐすつぬぶむる]$/, ""))); // (a verb by its stem: 食べる, 食べます)
+  "私 僕 俺", "家 宅", "妻 奥さん", "子 子供", "人 方", "女 女性", "男 男性", "空港 飛行場", "尋ねる 聞く", "初め 始め 最初", "最後 終わり", "角 隅", "昼 昼間", "辞書 辞典",
+  "亡くなる 死ぬ", "食べる 召し上がる", "電気 電灯", "夜 晩", "朝 午前", "済む 終わる", "大事 大切", "意味 訳", "理由 訳", "中 真ん中", "気分 気持ち", "支度 準備", "言う 申す 話す", "寝る 眠る", "舟 船",
+  "訪ねる 伺う", "行く 参る", "来る 参る", "帰る 戻る", "出る 出発", "見る 観る", "道 道路",
+].map((g) => g.split(" ").map((w) => new RegExp(`(?<![\\u4e00-\\u9fff々])${w.replace(/(?<=.)[うくぐすつぬぶむる]$/, "")}(?![\\u4e00-\\u9fff々])`))); // (a verb by its stem: 食べる, 食べます)
+const alike = (x: string, y: string) => ALIKE.some((g) => g.some((w, i) => w.test(x) && g.some((v, j) => j !== i && v.test(y))));
 const IS_KANJI = (c: string | undefined) => !!c && /[\u4e00-\u9fff々]/.test(c);
 const ONE_WORD = /^[^\u4e00-\u9fff々]*[\u4e00-\u9fff々]+[^\u4e00-\u9fff々]*$/;
 const COUNTED = /[0-9〇一二三四五六七八九十百千万何]/; // (numbers are checked one by one in saidLine)
@@ -390,24 +391,31 @@ function readIn(text: string, from: number, to: number): string {
  * recognition may write the right word with another kanji (暑い, 熱い). */
 function changesAWord(heard: string, answers: readonly string[]): boolean {
   if (!KANJI_IN.test(heard)) return false;
+  // (by the answer it is nearest to: beside a shorter or longer one, a right word looks like another: いいえ、降りません for いいえ、
+  // ふりません, next to いいえ、雨はふりません)
+  const read = (x: string) => bySound(rubyOf(x).map((piece) => piece.ruby ?? piece.text).join(""));
+  const near = answers.map((a) => closeness(read(heard), read(a)));
+  const nearest = Math.max(...near);
   let another = false;
-  for (const a of answers) {
+  for (const [i, a] of answers.entries()) {
     if (!KANJI_IN.test(a)) continue;
     let p = 0;
     while (p < heard.length && p < a.length && heard[p] === a[p]) p++;
     let q = 0;
     while (q < heard.length - p && q < a.length - p && heard[heard.length - 1 - q] === a[a.length - 1 - q]) q++;
+    const parts = [heard.slice(p, heard.length - q), a.slice(p, a.length - q)];
     // (the whole word where the two part inside it: 日本人, not 人)
     if (IS_KANJI(heard[p]) || IS_KANJI(a[p])) while (p > 0 && IS_KANJI(a[p - 1])) p--;
     if (IS_KANJI(heard[heard.length - q - 1]) || IS_KANJI(a[a.length - q - 1])) while (q > 0 && IS_KANJI(a[a.length - q])) q--;
     const [x, y] = [heard.slice(p, heard.length - q), a.slice(p, a.length - q)];
     if (!ONE_WORD.test(x) || !ONE_WORD.test(y) || x.length > 6 || y.length > 6 || answers.some((b) => b.includes(x))) continue;
     if (COUNTED.test(x) && COUNTED.test(y)) continue;
+    // (also without what stands before it, as no comma is left between them: 明日、僕たちは)
     // One said for the other is right, whatever the other answers have there. So is another form of the word (小さな for 小さい).
-    if (ALIKE.some((g) => g.some((w) => x.includes(w)) && g.some((w) => y.includes(w)))) return false;
+    if (alike(x, y) || alike(parts[0], parts[1])) return false;
     if (/[^\u4e00-\u9fff々]/.test(x + y) && [...x].some((c) => IS_KANJI(c) && y.includes(c))) return false;
     const [rx, ry] = [readIn(heard, p, heard.length - q), readIn(a, p, a.length - q)];
-    another ||= !KANJI_IN.test(rx) && !KANJI_IN.test(ry) && closeness(rx, ry) < 0.6;
+    another ||= near[i] === nearest && !KANJI_IN.test(rx) && !KANJI_IN.test(ry) && closeness(rx, ry) < 0.6;
   }
   return another;
 }
@@ -416,7 +424,8 @@ function changesAWord(heard: string, answers: readonly string[]): boolean {
 const ASKED = [/いつ(?![つも])|何(?:時|日|曜|月)|なん(?:じ|にち|よう|がつ)/, /誰|だれ|どなた/, /どこ|どちら|どの|どっち/, /いくら|何円|なんえん/];
 /** A verb asked about in the future or in the past, by its last letters before ますか or ましたか. */
 const ASKED_WHEN = /(..)ま(す|した)か/g;
-const PERSON_TOPIC = /(?:[御ご]主人|ごしゅじん|私|わたし|僕|ぼく|友達|ともだち|先生|せんせい)[はが]/;
+/** People by what they are, each with its spellings. */
+const ROLES = [/(?:私|わたし|僕|ぼく)[はが]/, /(?:先生|せんせい)[はが]/, /(?:友達|ともだち)[はが]/, /(?:[御ご]主人|ごしゅじん)[はが]/];
 const NAMED_TOPIC = /..(?:さん|ちゃん|くん)(?=[はが])/g;
 /** Whether what was heard asks something else than the answers do, though its words are nearly the same (docs/依頼/app/2026-12-27_reviewからapp_退院の時期と相手を区別する採点.md):
  * without their question word (退院しますか for いつ退院しますか), about what has happened for what will (いつ退院しましたか), or
@@ -427,7 +436,9 @@ function asksAnother(heard: readonly string[], answers: readonly string[]): bool
   const theirs = asked(answers);
   // (わかりますか and わかりましたか ask the same)
   if (asked(heard).some((h) => !/[わ分]か$|かり$/.test(h.verb) && theirs.some((a) => a.verb === h.verb) && theirs.every((a) => a.verb !== h.verb || a.past !== h.past))) return true;
-  if (!answers.some((a) => PERSON_TOPIC.test(a)) || answers.some((a) => a.match(NAMED_TOPIC))) return false;
+  if (!answers.some((a) => ROLES.some((role) => role.test(a))) || answers.some((a) => a.match(NAMED_TOPIC))) return false;
+  const theirRoles = ROLES.filter((role) => answers.some((a) => role.test(a)));
+  if (!heard.some((h) => theirRoles.some((role) => role.test(h))) && ROLES.some((role) => !theirRoles.includes(role) && heard.some((h) => role.test(h)))) return true;
   return heard.every((h) => h.match(NAMED_TOPIC)?.some((name) => !answers.some((a) => a.includes(name))));
 }
 const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);

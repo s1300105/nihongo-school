@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-assets |
 | 受ける側 | nihongo-app |
 | 出した日 | 2026-12-27 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-27 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [旅の再測定 #1128](https://github.com/s1300105/nihongo-school/pull/1128)・[比較画像の下書き](https://github.com/s1300105/nihongo-school/releases/tag/untagged-6d568b047f2a55d52153) |

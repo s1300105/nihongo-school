@@ -143,7 +143,9 @@ describe("the rules of a place's lessons", () => {
     expect(price(5)).toBe("いくらですか asks the price. You answer with a number and 円 (yen): 百円です.");
     expect(price(6)).toContain("Big numbers: 百 is 100, 千 is 1,000");
     const point = (number: number, lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === number)!.content, lesson, []).grammar[0];
-    expect(point(1, 1).explain).toBe("これ is a thing near me (the speaker). They take は like any noun: これは〜です.");
+    // (the wording is the content's: here only that it ends at これは〜です, with nothing of それ, あれ or どれ yet)
+    expect(point(1, 1).explain).toMatch(/^これ is a thing near me \(the speaker\)\. .*これは〜です\.$/);
+    expect(point(1, 1).explain).not.toMatch(/それ|あれ|どれ/);
     expect(point(1, 6).explain).toContain('どれ asks "which one?".');
     expect(point(7, 1).explain).toMatch(/^ここ is "here", そこ is "there" \(near the other person\)\. ここは店です/);
     expect(point(9, 1).explain).toMatch(/^When you speak politely, verbs end in ます: 食べます \(eat\), 買います \(buy\), 売ります \(sell\)\./);

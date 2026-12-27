@@ -161,6 +161,7 @@ export const NAME_GROUPS: NameGroup[] = [
     source: "docs/ゲームと学び方.md の「記憶の復習」",
     names: [
       { name: "記憶", what: "語・文法・かなの 1 つずつに、生徒ごとに持つ、次に出す日と覚え具合", code: "item_memory" },
+      { name: "文の出題回数", what: "その生徒の Lesson に、その文が出た数。少ない文から出す", code: "sentence_exposures" },
       { name: "出会い（回数）", what: "生徒がその語や文法に会った数。道での「出会い」とは別の物", code: "item_exposures" },
       { name: "3 つの枠", what: `復習の 12 問の分け方。間違えた所 ${BOX.missed}・最近 ${BOX.recent}・昔 ${BOX.past}`, code: "boxes" },
       { name: "間違えた所", what: "間違えた印の付いた項目から出す枠", code: "BOX.missed" },

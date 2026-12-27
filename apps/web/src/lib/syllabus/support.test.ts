@@ -1,5 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { chance, isCommon, sentencesFor, supportRates } from "./support";
+import { chance, isCommon, personIsPlace, sentencesFor, supportRates } from "./support";
 
 const word = (code: string, label = code, pos = "noun") => ({ code, label, pos });
 const sentence = (...words: string[]) => ({ words });
@@ -28,5 +30,17 @@ describe("supporting words", () => {
 
   it("asks for as many sentences as the root of the words before, from 5 to 15", () => {
     expect([0, 9, 121, 440, 2000].map(sentencesFor)).toEqual([5, 5, 11, 15, 15]);
+  });
+
+  it("finds sentences that say someone is a place, and no others", () => {
+    for (const ja of ["友達はトイレです。", "先生はここです。", "先生はトイレですか。", "いいえ、かっぱさんは橋の上です。", "先生は入口です。友達は出口です。", "友達は店の前でした。"]) expect(personIsPlace(ja), ja).toBe(true);
+    for (const ja of ["先生はどこですか。", "トイレはあそこです。", "先生のお茶はそこです。", "あそこの人は英語の先生です。", "そこも友達の店です。", "先生は店の中にいます。", "ここは先生のお手洗いです。", "子供は十歳以下です。"]) expect(personIsPlace(ja), ja).toBe(false);
+  });
+
+  it("has none in the drafts", () => {
+    const dir = path.resolve(__dirname, "../../../../../content/drafts");
+    const drafts = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".json"));
+    const texts = drafts.flatMap((f) => Object.values(JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Record<string, [string, string][]>).flat().map(([ja]) => ja));
+    expect(texts.filter(personIsPlace)).toEqual([]);
   });
 });

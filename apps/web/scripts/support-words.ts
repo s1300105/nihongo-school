@@ -2,7 +2,7 @@
  * For writing a Chapter's sentences (docs/教材の構成.md, 3.7): each of its main words with how many sentences it should
  * have, and the words learned before it that have been used least beside others, to be used next where they are natural.
  * With --try, checks sentences written for it: words or grammar not taught yet, a word that comes later than the main
- * one, the same sentence again, sentences much alike, too many of one form, too few with another new word of the Chapter,
+ * one, someone said to be a place (友達はトイレです), the same sentence again, sentences much alike, too many of one form, too few with another new word of the Chapter,
  * and how evenly they use the words. Run from apps/web:
  *
  *   pnpm exec tsx scripts/support-words.ts n5-2-7                   # what to write, and with which words
@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { placeCode } from "@/lib/lesson/code";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { isCommon, sentencesFor, supportRates } from "@/lib/syllabus/support";
+import { isCommon, personIsPlace, sentencesFor, supportRates } from "@/lib/syllabus/support";
 
 /** At most this much of a word's sentences in one form, and at least this much of the Chapter's with another of its new
  * words (the user, 2026-12-27). */
@@ -88,6 +88,7 @@ if (!rest.length) {
     for (const [ja] of sentences) {
       const t = await tag(ja, here.seq);
       for (const p of t.problems) say(`${word}\t${ja}\t${JSON.stringify(p)}`);
+      if (personIsPlace(ja)) say(`${word}\t${ja}\tsays someone is a place: 〜にいます, or leave it out`);
       if (!t.words.includes(main.code)) say(`${word}\t${ja}\tdoes not have the main word`);
       const later = t.words.filter((c) => (nth.get(c) ?? 0) > nth.get(main.code)!);
       if (later.length) say(`${word}\t${ja}\tlearned later: ${later.map(label).join(" ")}`);

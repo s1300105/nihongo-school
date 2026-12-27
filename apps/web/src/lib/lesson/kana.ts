@@ -292,8 +292,8 @@ function readingsIn(answers: readonly string[]): (heard: string) => string | nul
 }
 
 /** Words of which a line names one (明日, 白, おじいさん, 村), each with its spellings: another of the same kind in its place is
- * another meaning, however alike the rest is (docs/依頼/app/2026-12-27_reviewからapp_会話で指定と違う答えが通る8件.md).
- * In kana only where it is not a piece of common words (しろ is in おもしろい). */
+ * another meaning, however alike the rest is (docs/依頼/app/2026-12-27_reviewからapp_会話で指定と違う答えが通る8件.md,
+ * 2026-12-27_contentからapp_別解を足した会話で意味の違う答えが通る6件.md). In kana only where it is not a piece of common words (しろ is in おもしろい). */
 const KINDS: RegExp[][] = [
   [/今日|(?<!とう)きょう(?!しつ|だい|と|かい)/, /明日|あした/, /(?<!一)昨日|きのう(?!え)/, /明後日|あさって/, /一昨日|おととい/],
   [/今週|こんしゅう/, /(?<!再)来週|(?<!さ)らいしゅう/, /先週|せんしゅう/, /毎週|まいしゅう/],
@@ -308,9 +308,13 @@ const KINDS: RegExp[][] = [
   [/男/, /女/],
   [/村|むら/, /町|まち(?![がまた])/],
   [/山/, /川/, /海/, /島/],
-  [/店/, /駅/, /学校/, /病院/, /神社/, /港/],
+  [/店/, /駅/, /学校/, /病院/, /神社/, /港/, /交番/, /会場/],
   [/猫(?!又)/, /犬/, /鳥/, /(?<!人)魚/, /虫/],
   [/入院/, /退院/],
+  [/最初|さいしょ|初め(?!て|まして)|はじめに/, /最後|さいご/],
+  [/[良よ]くな/, /[悪わる]くな/],
+  [/撮[りるっ]/, /見(?!え|つ|せ)/],
+  [/島を(?:出|しゅっ)|出発/, /島[にへ](?:来|き|戻|もど|帰|かえ)/],
   [/表/, /裏/],
   [/東/, /西/, /南/, /北/],
   [/丸[いくか]|まる[いくか]/, /四角|しかく/, /大き|おおき/, /小さ|ちいさ/, /長[いくか]|なが[いくか]/, /短|みじか/, /細[いくか]|ほそ[いくか]/, /太[いくか]|ふと[いくか]/],

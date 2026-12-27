@@ -20,6 +20,12 @@ const around = (parts: readonly { text: string }[], j: number) => ({
   before: parts.slice(0, j).map((p) => p.text).join(""),
   after: parts.slice(j + 1).map((p) => p.text).join(""),
 });
+/** The stops a text starts with. */
+const stopsOf = (text: string) => text.match(/^[。、？！?!」]+/)?.[0] ?? "";
+/** A piece and the 。 after it, never apart: a line does not start with a 。. */
+function Together({ stops, children }: { stops: string; children: React.ReactNode }) {
+  return stops ? <span className="whitespace-nowrap">{children}{stops}</span> : children;
+}
 const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const PROUD = {
   translate: ["I translated the teacher's English. Perfect, right?", "Translation done! Word for word, I'm sure.", "Easy! The teacher's English, in perfect Japanese."],
@@ -126,7 +132,13 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
             <p key={i} className="jp text-[22px] leading-[2.75rem] [line-break:strict] sm:text-2xl">
               {l.parts.map((p, j) => {
                 const k = key(i, j);
-                if (!p.tile) return <span key={j}>{ruby(p.text, around(l.parts, j))}</span>;
+                if (!p.tile) {
+                  // (its 。 or 、 went with the piece before it)
+                  const rest = j ? p.text.slice(stopsOf(p.text).length) : p.text;
+                  return rest ? <span key={j}>{ruby(rest, { ...around(l.parts, j), before: around(l.parts, j).before + p.text.slice(0, p.text.length - rest.length) })}</span> : null;
+                }
+                const next = l.parts[j + 1];
+                const stops = next && !next.tile ? stopsOf(next.text) : "";
                 const marked = marks.has(k);
                 const real = mistakes.has(k);
                 // Once the marks are in, a mark on a right piece turns grey; after checking, every mistake is struck
@@ -136,19 +148,25 @@ export function MarkView({ x, checked, onAnswer, progress = START }: { x: Mark; 
                 const fix = corrected ? l.mistake!.fix : "";
                 return (
                   <span key={j}>
+                    <Together stops={fix ? "" : stops}>
                     <button
                       type="button"
                       disabled={checked || phase !== "mark"}
                       onClick={() => toggle(k)}
                       aria-pressed={marked}
-                      className={`relative mx-[1.5px] rounded-sm transition ${
+                      className={`relative mx-[1.5px] rounded-sm whitespace-normal transition ${
                         phase === "mark" && !checked ? "underline decoration-stone-300 decoration-dotted decoration-2 underline-offset-[7px] hover:bg-amber-100/70" : ""
                       } ${corrected ? "text-rose-600/70 line-through decoration-rose-500 decoration-2" : ""}`}
                     >
                       {ruby(p.text, around(l.parts, j))}
                       {marked || corrected ? <PenCircle color={wrongMark ? "#a8a29e" : "#e11d48"} /> : null}
                     </button>
-                    {fix ? <span className="animate-pop ml-1 font-black text-rose-600">{ruby(fix, around(l.parts, j))}</span> : null}
+                    </Together>
+                    {fix ? (
+                      <Together stops={stops}>
+                        <span className="animate-pop ml-1 font-black text-rose-600">{ruby(fix, around(l.parts, j))}</span>
+                      </Together>
+                    ) : null}
                   </span>
                 );
               })}

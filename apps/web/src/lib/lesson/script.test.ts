@@ -38,6 +38,22 @@ describe("gateText", () => {
     expect(gateText("私はかっぱです。", gate("あいうえおかきくけこ"))).toBe("watashi wa kappa desu.");
     expect(gateText("私", gate("あいうえおかきくけこさしすせそたちつてとわ"))).toBe("わたし");
   });
+  // 2026-12-26: two sentences in one text ran together (sou desu ka kitsune desu.).
+  it("keeps the stops inside a text, in romaji and in kana", () => {
+    const g = (known: string): ScriptGate => ({
+      known: knownFrom(chars(known)),
+      readings: new Map([["そうですか。猫、いますか？", [["そう", "そう"], ["ですか", "ですか"], ["猫", "ねこ"], ["いますか", "いますか"]]]]),
+      words: new Map(),
+    });
+    expect(gateText("そうですか。猫、いますか？", g("あいうえお"))).toBe("sou desuka. neko, imasuka?");
+    const kana = { ...g(""), known: knownFrom([{ label: "゛", rule: true, script: "hiragana" }, ...chars("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめも")]) };
+    expect(gateText("そうですか。猫、いますか？", kana)).toBe("そうですか。ねこ、いますか？");
+  });
+  it("keeps the words the readings leave out, each stop by its own word", () => {
+    const text = "はい。そうです。はい、そうです。";
+    const g: ScriptGate = { known: knownFrom([]), readings: new Map([[text, [["はい", "はい"], ["はい", "はい"], ["そう", "そう"], ["です", "です"]]]]), words: new Map([["そう", "そう"], ["です", "です"]]) };
+    expect(gateText(text, g)).toBe("hai. sou desu. hai, sou desu.");
+  });
   it("leaves text as written without a gate", () => {
     expect(gateText("私はかっぱです。", null)).toBe("私はかっぱです。");
   });
@@ -53,7 +69,7 @@ describe("gateLoose", () => {
     expect(gateLoose("私はかっぱです", gate)).toBe("watashi wa kappa desu");
   });
   it("cuts a text it has no readings for into the words it knows", () => {
-    expect(gateLoose("こんにちは、かっぱです。", gate)).toBe("konnichiwa kappa desu.");
+    expect(gateLoose("こんにちは、かっぱです。", gate)).toBe("konnichiwa, kappa desu.");
     expect(gateLoose("です", gate)).toBe("desu");
   });
 });
@@ -69,7 +85,7 @@ describe("gateMarked", () => {
   };
   it("cuts the whole text's reading at the word, keeping its spaces and stop", () => {
     const m = gateMarked(text, text.indexOf("よろしくおねがいします"), "よろしくおねがいします", gate)!;
-    expect(m).toEqual({ before: "konnichiwa ", mark: "yoroshiku onegai shimasu", after: "." });
+    expect(m).toEqual({ before: "konnichiwa. ", mark: "yoroshiku onegai shimasu", after: "." });
     expect(m.before + m.mark + m.after).toBe(gateText(text, gate));
   });
   it("marks a word at the start", () => {

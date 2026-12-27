@@ -39,30 +39,43 @@ const sentencesOf = (text: string) =>
     .map((s) => s.replace(/^(?:in the )?next lesson[:,]?\s+(.)/i, (_, c: string) => c.toUpperCase()))
     .filter((s) => s && !/\bnext lesson\b/i.test(s));
 
+/** The verbs a list of words takes. */
+const MANY = "count|are|mean|come|go|stand|always";
+
 /** A text without the words `later` in its lists, with what stands beside them: “一つ, 二つ, 三つ” is “一つ”, and
  * “好きです／嫌いです” is “好きです”. */
-const unlisted = (text: string, later: readonly string[]) =>
-  later.length ? text.replace(new RegExp(`(?:, |／)(?:${[...later].sort((a, b) => b.length - a.length).join("|")})(?:です)?(?: [ぁ-ん]+)?(?: \\([^()]*\\))?(?=[,.／ ]|$)`, "g"), "") : text;
+const unlisted = (text: string, later: readonly string[]) => {
+  if (!later.length) return text;
+  const word = `(?:${[...later].sort((a, b) => b.length - a.length).join("|")})`;
+  return text
+    .replace(new RegExp(`, (?:and )?${word} (?:is|asks) (?:"[^"]*"|[^,.:"]+)(?: \\([^()]*\\))?(?:: [^.]*(?=\\.))?`, "g"), "")
+    .replace(new RegExp(`(?:, |／)${word}(?:です|[ぁ-ん]?ます|[ぁ-ん] → ${word}[ぁ-ん]?ます)?(?: [ぁ-ん]+)?(?: \\([^()]*\\))?(?=[,.／]|$| ＋| (?:${MANY})\\b)`, "g"), "");
+};
 
 /** A point's name without the words not taught yet in what it lists: 数え方（〜つ・〜枚・〜本） is 数え方（〜つ） until they
  * come. `later`: those words, of the point's place or any after it. One written like a word known already is among them
  * (〜人 is じん before it is にん); a counter keeps its 〜, which 本 (a book) has not. */
-export function headed(label: string, later: readonly Pick<Word, "label" | "reading">[]): string {
-  const late = new Set(later.flatMap((w) => [w.label.replace(/～/g, "〜"), ...inKana(w)]));
+export function headed(label: string, later: readonly Pick<Word, "label" | "reading" | "pos">[]): string {
+  const late = new Set(later.flatMap((w) => [w.label.replace(/～/g, "〜"), ...(w.pos === "counter" ? [`〜${w.label}`] : []), ...inKana(w)]));
   const open = (x: string) => !late.has(x.trim().replace(/～/g, "〜").replace(/です$/, ""));
-  const inside = label.replace(/（([^（）]*)）/g, (whole, list: string) => {
+  const inside = label.replace(/（([^（）]*)）/g, (_, list: string) => {
     const kept = list.split("・").filter(open);
-    return kept.length ? `（${kept.join("・")}）` : whole;
+    return kept.length ? `（${kept.join("・")}）` : "";
   });
-  const [first, ...rest] = inside.split("／");
-  return [first, ...rest.filter(open)].join("／");
+  // (この／その／あの／どの N: the noun is not a part of the last)
+  const noun = inside.endsWith(" N") ? " N" : "";
+  const [first, ...rest] = inside.slice(0, inside.length - noun.length).split("／");
+  return [first, ...rest.filter(open)].join("／") + noun;
 }
 
 /** What is left of a list as the subject of a verb for many: “一つ ひとつ count most things.” */
-const alone = (s: string) => /^[^\x00-\x7f]+(?: [ぁ-ん]+)? (?:count|are|mean|come|go)\b/.test(s);
+const alone = (s: string) => new RegExp(`^[^\\x00-\\x7f]+(?: [ぁ-ん]+)? (?:${MANY})\\b`).test(s);
 
-/** A place's content with its explanations as they can be read in a lesson. `known`: words taught at places before it. */
-export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, known: readonly string[]): T {
+/** A place's content with its explanations as they can be read in a lesson. `known`: words taught at places before it.
+ * `hidden`: for a point, the lesson's words whose cards come only after it can first be opened (./grammar.ts): its
+ * example sentences do without them. What it says of them stands, with their English: cut out of a rule that is about
+ * several words, they would leave it broken (“高い are i-adjectives”). */
+export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, known: readonly string[], hidden: ReadonlyMap<string, readonly Word[]> = new Map()): T {
   const words = content.words.map((w) => ({ w, text: inText(w) }));
   const now = [...known, ...words.filter(({ w }) => taughtBy(w.lesson, lesson)).map((x) => x.text)];
   const later = words.filter(({ w }) => !taughtBy(w.lesson, lesson)).flatMap(({ w, text }) => [text, ...inKana(w)]);
@@ -84,11 +97,14 @@ export function explainedAt<T extends BuiltPlace>(content: T, lesson: number, kn
     return note ? { ...rest, note } : rest;
   };
   const point = (g: Point): Point => {
-    const taught = new Set([...content.words, ...content.grammar].filter((x) => !taughtBy(x.lesson, lesson)).map((x) => x.code));
+    const hide = hidden.get(g.code) ?? [];
+    const hideText = hide.flatMap((w) => [inText(w), ...inKana(w)]);
+    const readNow = now.filter((x) => !hideText.includes(x));
+    const untaught = new Set([...[...content.words, ...content.grammar].filter((x) => !taughtBy(x.lesson, lesson)), ...hide].map((x) => x.code));
     // (examples held back are made up for by sentences of the place)
-    const own = content.sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)) && !s.words.some((c) => taught.has(c)) && s.grammar.every((alts) => alts.some((c) => !taught.has(c))));
+    const own = content.sentences.filter((s) => s.grammar.some((alts) => alts.includes(g.code)) && !s.words.some((c) => untaught.has(c)) && s.grammar.every((alts) => alts.some((c) => !untaught.has(c))));
     const examples = <E extends { ja: string; en: string }>(es: readonly E[]) => {
-      const kept: { ja: string; en: string }[] = es.filter((e) => can(e.ja));
+      const kept: { ja: string; en: string }[] = es.filter((e) => !names(e.ja, [...later, ...hideText], readNow));
       for (const s of own) if (kept.length < es.length && !kept.some((e) => e.ja === s.ja)) kept.push({ ja: s.ja, en: s.en });
       return kept as E[];
     };

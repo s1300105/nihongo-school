@@ -11,6 +11,7 @@ on:
     paths:
       - "apps/web/**"
       - "!apps/web/scripts/**"
+      - "content/drafts/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

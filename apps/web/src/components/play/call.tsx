@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { btn } from "@/components/game/ui";
+import { Introduction } from "@/components/journey/introduction";
 import { Mascot } from "@/components/mascot";
 import { GlossaryProvider, Glossed } from "@/components/word-card";
 import { CALLER_LOOK } from "@/lib/caller-look";
+import { whoIs } from "@/lib/friends";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import { saidStart } from "@/lib/lesson/aloud";
@@ -16,7 +18,7 @@ import { playKey } from "@/lib/lesson/saving";
 import { CHARACTERS, KAPPA_LOOP_MS, TALK, type YokaiAction } from "@/lib/mascot";
 import { voiceOfCaller } from "@/lib/speech";
 import type { BuiltCall, BuiltCallLine, Caller } from "@/lib/syllabus/content";
-import { RewardScreens } from "./reward";
+import { RewardScreens, useEnding } from "./reward";
 import { ScriptProvider, useRuby, type ScriptGateData } from "./script";
 import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, preloadSounds, prepareTaps, SOUNDS, speak, speakAll, stopSpeaking } from "./sound";
 import { CUT_SHORT, recognizerClass, type Recognizer } from "./views";
@@ -43,6 +45,8 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 export function CallScreen(props: {
   call: BuiltCall;
+  /** The first talk with this yokai: a line says who it is. */
+  first?: boolean;
   incoming: boolean;
   exitHref: string;
   mode?: "call" | "meet";
@@ -50,6 +54,8 @@ export function CallScreen(props: {
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
 }) {
+  const ending = useEnding();
+  if (ending) return <RewardScreens {...ending} keep />;
   return (
     <ScriptProvider gate={props.gate}>
       <GlossaryProvider entries={props.glossary}>
@@ -223,7 +229,7 @@ function useTalk(call: BuiltCall, finish: (key: string, said: number, total: num
   return { stop, voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save };
 }
 
-function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
+function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parameters<typeof CallScreen>[0]) {
   const meet = mode === "meet";
   const router = useRouter();
   const who = CHARACTERS[call.from];
@@ -255,7 +261,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
 
   if (reward) {
     const right = said.filter((s) => s.ok).length;
-    return <RewardScreens reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
+    return <RewardScreens keep reward={reward} accuracy={turns.length ? Math.round((right / turns.length) * 100) : null} seconds={seconds} title={meet ? "Talk complete!" : "Call complete!"} exitHref={exitHref} />;
   }
 
   if (phase === "meeting") {
@@ -267,6 +273,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
           <h1 className="text-4xl font-black">{who.name}!</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
+          {first ? <WhoItIs id={call.from} /> : null}
         </div>
         <div className="relative animate-meet-pop">
           <span className="absolute -top-2 right-2 flex size-12 items-center justify-center rounded-full bg-white text-3xl font-black text-rose-500 shadow-lg" aria-hidden>
@@ -294,6 +301,7 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
           <h1 className="text-4xl font-black">{who.name}</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
+          {first ? <WhoItIs id={call.from} /> : null}
         </div>
         <div className="relative flex size-56 items-center justify-center">
           <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s]" />
@@ -385,10 +393,11 @@ function Call({ call, incoming, exitHref, finish, mode = "call" }: Parameters<ty
  * A meeting on the town's map (docs/ゲームと学び方.md): the talk plays over the scene, where the camera has come in close
  * behind the kappa. What the yokai says shows in a bubble over its head and what you say over the kappa's: the map
  * moves `anchors.them` and `anchors.you` to the two of them every frame. `start` begins the talk (once the camera is
- * there); `onLeave` walks on without it; `onDone` walks on after the reward.
+ * there); `first`, that a card says who the yokai is before it (never talked with yet); `onLeave` walks on without it; `onDone` walks on after the reward.
  */
 export function RoadTalk(props: {
   call: BuiltCall;
+  first?: boolean;
   gate: ScriptGateData | null;
   glossary: GlossEntry[];
   finish: (key: string, said: number, total: number) => Promise<Reward | { error: string }>;
@@ -407,14 +416,16 @@ export function RoadTalk(props: {
   );
 }
 
-function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
+function Road({ call, first, finish, start, anchors, onAction, onLeave, onDone }: Parameters<typeof RoadTalk>[0]) {
   const t = useTalk(call, finish, { meet: true, start: "meeting" });
   const { voice, turns, phase, connect, bubbles, at, turn, said, talking, action, seconds, english, toggleEnglish, reward, saving, error, answered, save } = t;
   const ruby = useRuby();
 
+  // Never talked with yet: who it is, in a line, until you say you are ready.
+  const [introducing, setIntroducing] = useState(!!first);
   useEffect(() => {
-    if (start && phase === "meeting") connect();
-  }, [start, phase, connect]);
+    if (start && !introducing && phase === "meeting") connect();
+  }, [start, introducing, phase, connect]);
   useEffect(() => onAction(action, talking), [action, talking, onAction]);
   // While talking on the road, the development switch rests (it would sit on the answers; components/dev-switch.tsx).
   useEffect(() => {
@@ -471,6 +482,8 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
         ) : null}
       </div>
 
+      {introducing ? <Introduction id={call.from} onTalk={() => setIntroducing(false)} onLeave={onLeave} /> : null}
+
       {phase === "talking" ? (
         <div className="absolute top-[calc(9vh+12px)] right-4 z-20 flat:top-3 flex items-center gap-2">
           <button
@@ -520,6 +533,11 @@ function Road({ call, finish, start, anchors, onAction, onLeave, onDone }: Param
       ) : null}
     </>
   );
+}
+
+/** Who is calling, or on the road, the first time: one line (the rest is in the friends' book). */
+function WhoItIs({ id }: { id: Caller }) {
+  return <p className="relative z-10 mt-1 max-w-xs rounded-2xl bg-white/70 px-4 py-2 text-[15px] leading-snug font-bold text-stone-700">{whoIs(id).short}</p>;
 }
 
 /** One line of a talk, for a screen reader. */
@@ -773,6 +791,10 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             </div>
             <button type="button" onClick={() => onAnswered(false)} className={`${btn.green} w-full`}>
               Go on
+            </button>
+            {/* (only a line spoken comes here: the browser may have misheard it) */}
+            <button type="button" onClick={() => onAnswered(true)} className="mx-auto block text-sm font-extrabold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+              I said it right
             </button>
           </div>
         ) : mode === "talk" ? (

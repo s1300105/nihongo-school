@@ -353,3 +353,54 @@ describe("words heard in kanji that the lessons write in kana (docs/依頼/app/2
     expect(saidLine(["有難うございます"], ["ありがとうございます。"], [])).toBe(true);
   });
 });
+
+describe("one word in kanji taken for another (計画 app-155)", () => {
+  const passes = (heard: string, ...answers: string[]) => saidLine([heard], answers, []);
+  it("fails another word where the rest is the same", () => {
+    expect(passes("薬を洗いました。", "薬を飲みました。")).toBe(false);
+    expect(passes("交番の神社です。", "交番の前です。")).toBe(false);
+    expect(passes("夜の写真が見たいです。", "夜の町が見たいです。")).toBe(false);
+  });
+  it("passes a word whose reading is not known for certain", () => {
+    expect(passes("夜の街が見たいです。", "夜の町が見たいです。")).toBe(true);
+  });
+  it("passes the right word written with another kanji", () => {
+    expect(passes("今夜は熱いです。", "今夜は暑いです。")).toBe(true);
+    expect(passes("海の写真を取りたいです。", "海の写真を撮りたいです。")).toBe(true);
+  });
+  it("passes a word that means the same, and another form of the word, whatever the other answers have there", () => {
+    expect(passes("もしもし。僕は今、灯台にいます。", "もしもし。今、灯台にいます。", "もしもし。私は今、灯台にいます。")).toBe(true);
+    expect(passes("小さなみかんを二つください。", "その小さいみかんを二つください。", "小さいみかんを二つください。")).toBe(true);
+  });
+  it("passes a word that means the same inside another, or right after one", () => {
+    expect(passes("今晩は外で寝ます。", "今夜は外で寝ます。")).toBe(true);
+    expect(passes("明日、僕たちは島を出ます。", "明日、私たちは島を出ます。")).toBe(true);
+  });
+  it("fails the same words in kana in a lower candidate, but not the right ones", () => {
+    const answers = ["はい、かっぱさんも行きます。", "はいかっぱさんもいきます"];
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもきます"], answers, [])).toBe(false);
+    expect(saidLine(["はい、かっぱさんも来ます", "はいかっぱさんもいきます"], answers, [])).toBe(true);
+  });
+  it("judges by the nearest answer, not by a shorter or longer one", () => {
+    expect(passes("いいえ、降りません。晴れです。", "いいえ、晴れです。", "いいえ、雨はふりません。晴れです。", "いいえ、ふりません。晴れです。")).toBe(true);
+    expect(passes("おじいさんのうちへ行きます。", "おじいさんの家へ行きます。", "おじいさんの家です。")).toBe(true);
+  });
+  it("fails words that are only near in meaning", () => {
+    expect(passes("はい。あかちゃんの絵を見ました。", "はい。あかちゃんの写真を見ました。")).toBe(false);
+    expect(passes("夕方の町が見たいです。", "夜の町が見たいです。")).toBe(false);
+  });
+});
+
+describe("when, and whose, leaving the hospital (docs/依頼/app/2026-12-27_reviewからapp_退院の時期と相手を区別する採点.md)", () => {
+  const answers = ["御主人はいつ退院しますか。", "御主人はいつ退院しますか？", "御主人の退院はいつですか。", "いつ退院しますか。", "ごしゅじんはいつたいいんしますか", "ごしゅじんのたいいんはいつですか", "いつたいいんしますか"];
+  const wrong = ["御主人はいつ入院しますか。", "御主人はどこに退院しますか。", "ごしゅじんはいつにゅういんしますか", "ごしゅじんはどこにたいいんしますか"];
+  // (with the answer that leaves out who, and as the lesson has it before that)
+  for (const has of [answers, answers.filter((a) => !/^いつ/.test(a))]) {
+    it(`tells them apart with ${has.length} answers`, () => {
+      for (const heard of ["御主人はいつ退院しますか", "ご主人はいつ退院しますか", "ごしゅじんはいつたいいんしますか", "御主人の退院はいつですか", "ごしゅじんのたいいんはいつですか", "いつ退院しますか", "いつたいいんしますか"].filter((h) => has === answers || !/^いつ/.test(h)))
+        expect(saidLine([heard], has, wrong), heard).toBe(true);
+      for (const heard of ["はなちゃんはいつ退院しますか", "はなちゃんはいつたいいんしますか", "退院しますか", "たいいんしますか", "誰が退院しますか", "だれがたいいんしますか", "いつ退院しましたか", "いつたいいんしましたか", "私はいつ退院しますか", "わたしはいつたいいんしますか", "せんせいはいつたいいんしますか", "御主人はいつ退院しましたか", "いつ入院しますか", "いつにゅういんしますか", "御主人はどこに退院しますか"])
+        expect(saidLine([heard], has, wrong), heard).toBe(false);
+    });
+  }
+});

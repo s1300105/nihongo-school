@@ -63,7 +63,7 @@ function textsOf(x: Exercise): Seen[] {
       // (a kana word to read is a reading drill: its meaning comes with the answer)
       if (x.promptJa && !(x.label === "How do you read this?" && !/[\u4e00-\u9fff]/.test(x.prompt))) add(x.prompt, `choice “${x.label}”: prompt`);
       // (readings are kana spellings of taught words: tagged alone they are misread, so they are left out)
-      if (x.optionsJa && !x.label.startsWith("How do you read")) for (const o of x.options) add(o, `choice “${x.label}”: option`);
+      if (x.optionsJa && !x.asksReading) for (const o of x.options) add(o, `choice “${x.label}”: option`);
       break;
     case "listen":
       for (const o of x.options) add(o, "listen: option");
@@ -139,7 +139,7 @@ async function main() {
     if (TOWN !== null && p.town !== TOWN) continue;
     const before = new Set([...lower, ...places].filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
-    const practice = everyPractice && !p.content.kana?.length ? MAX_PRACTICE : (p.content.practice ?? 0);
+    const practice = everyPractice && !p.content.kana?.length && !inSetShape(RANK, p.town, p.content.practice ?? 0) ? MAX_PRACTICE : (p.content.practice ?? 0);
     // (words of earlier places come back too: all wait alike)
     const waiting = new Map(earlier.flatMap((q) => q.content.words.map((w) => [w.code, 1] as const)));
     const back = { places: [] as PlaceData[], waiting };
@@ -180,7 +180,7 @@ async function main() {
             }
           }
       // Word cards a student can open by tapping: their example and more examples.
-      // (in the shape of ten lessons, as they are explained in this lesson)
+      // (in the fixed shape, as they are explained in this lesson)
       const explained = inSetShape(RANK, p.town, practice) ? explainedAt(p.content, lesson, built.slice(0, i).flatMap((q) => q.content.words.map((w) => w.label))) : null;
       for (const g of explained?.grammar ?? [])
         if (taught.has(g.code)) for (const e of [...g.examples, ...(g.detail?.examples ?? [])]) shown.push({ text: e.ja, where: `grammar ${g.label}: example` });

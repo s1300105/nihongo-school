@@ -225,7 +225,7 @@ export function AppShell({
       </header>
 
       {top ? <div className="sticky top-0 z-20 hidden justify-end px-10 pt-4 lg:flex">{top}</div> : null}
-      <main className={`mx-auto max-w-5xl space-y-6 px-4 py-6 flat:pt-2 sm:px-6 lg:px-10 ${top ? "lg:pt-2 lg:pb-10" : "lg:py-10"} ${mobileTabs ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
+      <main className={`mx-auto max-w-5xl has-[[data-wide]]:max-w-[144rem] space-y-6 px-4 py-6 flat:pt-2 sm:px-6 lg:px-10 ${top ? "lg:pt-2 lg:pb-10 xl:has-[[data-wide]]:pb-6" : "lg:py-10"} ${mobileTabs ? "pb-28 lg:pb-10 xl:has-[[data-wide]]:pb-6" : ""}`}>{children}</main>
 
       {/* Bottom tabs (phones, students) */}
       {mobileTabs ? (

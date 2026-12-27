@@ -267,93 +267,98 @@ function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parame
   if (phase === "meeting") {
     // Out of the blue: the yokai hops out onto the road and speaks to you.
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-14 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
-        <Glow />
-        <div className="relative flex flex-col items-center gap-2 text-center">
+      <Opening look={look} className="pt-14">
+        <div className={OPENING_NAME}>
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>On the road</p>
-          <h1 className="text-4xl font-black">{who.name}!</h1>
+          <h1 className="text-4xl font-black snug:text-2xl snug:leading-tight">{who.name}!</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
           {first ? <WhoItIs id={call.from} /> : null}
         </div>
-        <div className="relative animate-meet-pop">
-          <span className="absolute -top-2 right-2 flex size-12 items-center justify-center rounded-full bg-white text-3xl font-black text-rose-500 shadow-lg" aria-hidden>
+        <div className="relative animate-meet-pop snug:order-1">
+          <span className="snug:hidden absolute -top-2 right-2 flex size-12 items-center justify-center rounded-full bg-white text-3xl font-black text-rose-500 shadow-lg" aria-hidden>
             !
           </span>
-          <CallerMascot who={call.from} action="wave" size={240} />
+          <div className="snug:hidden">
+            <CallerMascot who={call.from} action="wave" size={240} />
+          </div>
+          <span className="hidden size-14 overflow-hidden rounded-full bg-white ring-2 ring-white snug:block">
+            {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
+            <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
+          </span>
         </div>
-        <div className="relative flex w-full max-w-xs flex-col items-center gap-3 flat:w-40">
+        <div className={`${OPENING_ANSWER} max-w-xs flex-col items-center gap-3 flat:w-40 snug:flex-row snug:gap-4 thin:flex-col thin:gap-1`}>
           <button type="button" onClick={connect} className={`${btn.green} w-full`}>
             <MessageCircle className="size-5" aria-hidden /> Talk
           </button>
-          <Link href={exitHref} className="text-sm font-extrabold opacity-60 hover:opacity-100">
+          <Link href={exitHref} className="shrink-0 text-sm font-extrabold opacity-60 hover:opacity-100 snug:opacity-80">
             Not now
           </Link>
         </div>
-      </div>
+      </Opening>
     );
   }
 
   if (phase === "ringing" || phase === "dialing") {
     return (
-      <div className={`relative flex min-h-dvh flex-col items-center justify-between px-6 pt-16 pb-12 flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 ${look.bg} ${look.ink}`}>
-        <Glow />
-        <div className="relative flex flex-col items-center gap-2 text-center">
+      <Opening look={look} className="pt-16">
+        <div className={OPENING_NAME}>
           <p className={`text-sm font-extrabold tracking-[0.14em] uppercase ${look.eyebrow}`}>{phase === "ringing" ? "Incoming call" : "Calling…"}</p>
-          <h1 className="text-4xl font-black">{who.name}</h1>
+          <h1 className="text-4xl font-black snug:text-2xl snug:leading-tight">{who.name}</h1>
           <p className={`max-w-xs font-bold ${look.sub}`}>{call.about}</p>
           {first ? <WhoItIs id={call.from} /> : null}
         </div>
-        <div className="relative flex size-56 items-center justify-center">
+        <div className="relative flex size-56 shrink-0 items-center justify-center snug:order-1 snug:size-14">
           <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s]" />
-          <span className="absolute inset-5 animate-ping rounded-full bg-white/50 [animation-delay:0.5s] [animation-duration:2.2s]" />
-          <span className="relative size-44 overflow-hidden rounded-full bg-white ring-4 ring-white shadow-[0_18px_36px_-20px_rgba(120,80,40,0.6)]">
+          <span className="absolute inset-5 snug:inset-1 animate-ping rounded-full bg-white/50 [animation-delay:0.5s] [animation-duration:2.2s]" />
+          <span className="relative size-44 snug:size-full snug:ring-2 overflow-hidden rounded-full bg-white ring-4 ring-white shadow-[0_18px_36px_-20px_rgba(120,80,40,0.6)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
             <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
           </span>
         </div>
         {phase === "ringing" ? (
-          <div className="relative flex w-full max-w-xs items-start justify-between flat:w-48">
+          <div className={`${OPENING_ANSWER} max-w-xs items-start justify-between flat:w-48`}>
             <RoundButton label="Later" onClick={() => router.push(exitHref)} tone="red">
-              <PhoneOff className="size-8" aria-hidden />
+              <PhoneOff className="size-8 snug:size-5" aria-hidden />
             </RoundButton>
             <RoundButton label="Answer" onClick={connect} tone="green" wiggle>
-              <Phone className="size-8" aria-hidden />
+              <Phone className="size-8 snug:size-5" aria-hidden />
             </RoundButton>
           </div>
         ) : (
-          <div className="relative">
+          <div className={`${OPENING_ANSWER} justify-center flat:w-auto`}>
             <RoundButton label="Cancel" onClick={() => router.push(exitHref)} tone="red">
-              <PhoneOff className="size-8" aria-hidden />
+              <PhoneOff className="size-8 snug:size-5" aria-hidden />
             </RoundButton>
           </div>
         )}
-      </div>
+      </Opening>
     );
   }
 
   return (
-    <div className={`relative flex h-dvh flex-col ${look.bg} ${look.ink}`}>
+    <div className={`relative flex h-dvh flex-col [container-type:size] ${look.bg} ${look.ink}`}>
       <Glow />
-      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5 flat:pt-2">
-        <span className="size-11 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white">
+      <header className="relative mx-auto flex w-full max-w-xl items-center gap-3 px-4 pt-5 flat:pt-2 snug:pt-1.5 thin:grid thin:grid-cols-[auto_auto_minmax(0,1fr)_auto] thin:gap-x-2 thin:gap-y-1">
+        <span className="size-11 snug:size-8 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- the character's still picture */}
           <img src={who.still} alt="" className="size-full scale-125 object-cover object-[50%_20%]" />
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-black">{who.name}</p>
-          <p className={`text-sm font-bold tabular-nums ${look.sub}`}>{phase === "ended" ? (meet ? "Talk over" : "Call ended") : clock(seconds)}</p>
+        {/* (with no width for one row, the name and the way out come first, the time and the subtitles under them) */}
+        <div className="min-w-0 flex-1 snug:leading-tight thin:contents">
+          <p className="truncate font-black thin:col-span-2">{who.name}</p>
+          <p className={`text-sm snug:text-xs font-bold tabular-nums thin:order-1 thin:col-span-2 ${look.sub}`}>{phase === "ended" ? (meet ? "Talk over" : "Call ended") : clock(seconds)}</p>
         </div>
         <button
           type="button"
           onClick={toggleEnglish}
           aria-pressed={english}
           aria-label="English subtitles"
-          className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition ${english ? "bg-white text-stone-700 shadow-sm" : "bg-white/40 text-stone-400"}`}
+          className={`flex h-10 snug:h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-extrabold transition thin:order-1 thin:col-span-2 thin:justify-self-end ${english ? "bg-white text-stone-700 shadow-sm" : "bg-white/40 text-stone-400"}`}
         >
           <Languages className="size-4" aria-hidden /> EN
         </button>
         {phase === "talking" ? (
-          <button type="button" onClick={hangUp} aria-label={meet ? "Leave" : "Hang up"} className="flex size-10 items-center justify-center rounded-full bg-rose-500 text-white shadow-lg transition hover:bg-rose-600">
+          <button type="button" onClick={hangUp} aria-label={meet ? "Leave" : "Hang up"} className="flex size-10 snug:size-8 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white shadow-lg transition hover:bg-rose-600">
             {meet ? <X className="size-5" aria-hidden /> : <PhoneOff className="size-5" aria-hidden />}
           </button>
         ) : null}
@@ -381,7 +386,7 @@ function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parame
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
-          <Transcript bubbles={bubbles} english={english} voice={voice} />
+          <Transcript bubbles={bubbles} english={english} voice={voice} answering={!!turn} />
           {turn ? <YourTurn key={at} line={turn} onAnswered={answered} /> : <div className="h-6 shrink-0" />}
         </>
       )}
@@ -527,7 +532,8 @@ function Road({ call, first, finish, start, anchors, onAction, onLeave, onDone }
           />
         </div>
       ) : turn ? (
-        <div className="absolute inset-x-0 bottom-0 z-20">
+        // (over the whole scene to know its size, but only the answers take a touch)
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end [container-type:size]">
           <YourTurn key={at} line={turn} onAnswered={answered} />
         </div>
       ) : null}
@@ -550,6 +556,24 @@ function Heard({ b, name, english }: { b: Bubble; name: string; english: boolean
     </>
   );
 }
+
+/** The page before a talk opens: the name, the picture, the answer. With little room (snug) the picture stands beside the name. */
+function Opening({ look, className, children }: { look: (typeof CALLER_LOOK)[Caller]; className: string; children: React.ReactNode }) {
+  return (
+    <div className={`relative h-dvh overflow-y-auto [container-type:size] ${look.bg} ${look.ink}`}>
+      <div
+        className={`relative flex min-h-full flex-col items-center justify-between px-6 pb-12 ${className} flat:flex-row flat:justify-evenly flat:gap-4 flat:py-4 snug:flex-row snug:flex-wrap snug:content-between snug:justify-start snug:gap-3 snug:px-4 snug:py-3 thin:flex-col thin:flex-nowrap thin:justify-between`}
+      >
+        <Glow />
+        {children}
+      </div>
+    </div>
+  );
+}
+const OPENING_NAME = "relative flex flex-col items-center gap-2 text-center snug:order-2 snug:min-w-0 snug:flex-1 snug:items-start snug:gap-0.5 snug:text-left thin:flex-none thin:items-center thin:text-center";
+/** The answer: always in view (what is above it scrolls behind it, so with little room it is on a card of its own). */
+const OPENING_ANSWER =
+  "sticky bottom-3 z-10 flex w-full snug:order-3 snug:mx-auto snug:w-full snug:rounded-3xl snug:bg-white/85 snug:px-4 snug:py-1.5 snug:text-stone-800 snug:backdrop-blur";
 
 /** A soft light behind the caller, over their color. */
 function Glow() {
@@ -574,9 +598,9 @@ function Voice({ on }: { on: boolean }) {
 
 function RoundButton({ label, onClick, tone, wiggle = false, children }: { label: string; onClick: () => void; tone: "red" | "green"; wiggle?: boolean; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="flex flex-col items-center gap-2 font-bold">
+    <button type="button" onClick={onClick} className="flex flex-col items-center gap-2 font-bold snug:flex-row thin:flex-col thin:gap-0.5">
       <span
-        className={`flex size-20 items-center justify-center rounded-full text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.6)] transition active:scale-95 ${
+        className={`flex size-20 snug:size-11 items-center justify-center rounded-full text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.6)] transition active:scale-95 ${
           tone === "red" ? "bg-rose-500 hover:bg-rose-600" : "bg-emerald-500 hover:bg-emerald-400"
         } ${wiggle ? "animate-wiggle" : ""}`}
       >
@@ -588,7 +612,7 @@ function RoundButton({ label, onClick, tone, wiggle = false, children }: { label
 }
 
 /** What has been said so far: the caller's lines on the left (tap a word, or hear it again), yours on the right. */
-function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller> }) {
+function Transcript({ bubbles, english, voice, answering }: { bubbles: Bubble[]; english: boolean; voice: ReturnType<typeof voiceOfCaller>; answering: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   // Whether the talk follows its last line. A new line follows it again; scrolling up by hand (wheel, touch, keys,
@@ -629,7 +653,8 @@ function Transcript({ bubbles, english, voice }: { bubbles: Bubble[]; english: b
       onTouchMove={hand}
       onPointerDown={hand}
       onKeyDown={hand}
-      className="relative mx-auto min-h-32 w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3"
+      // (with little room your turn comes first: the talk keeps a line, and scrolls)
+      className={`relative mx-auto min-h-32 w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3 snug:py-1.5 ${answering ? "snug:min-h-10" : ""}`}
       aria-live="polite"
     >
       {bubbles.map((b, i) =>
@@ -768,14 +793,14 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
   };
 
   return (
-    <div className="animate-rise relative max-h-[62dvh] flat:max-h-[70dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 flat:pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] flat:pb-[max(0.5rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
-      <div className="mx-auto max-w-xl space-y-4 flat:space-y-2">
+    <div className="animate-rise pointer-events-auto relative max-h-[62dvh] flat:max-h-[70dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 flat:pt-3 snug:px-4 snug:pt-2 pb-[max(1.75rem,env(safe-area-inset-bottom))] flat:pb-[max(0.5rem,env(safe-area-inset-bottom))] snug:pb-[max(0.5rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
+      <div className="mx-auto max-w-xl space-y-4 flat:space-y-2 snug:space-y-1.5">
         <span className="sr-only" aria-live="polite">
           {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? `Not that one. Try another: ${options.length - wrongTaps.length} left.` : ""}
         </span>
         <div ref={task} tabIndex={-1} className="outline-none">
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
-          <p className="text-xl font-black">{line.task}</p>
+          <p className="text-xl font-black snug:text-base snug:leading-tight">{line.task}</p>
         </div>
 
         {missed ? (
@@ -798,13 +823,13 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             </button>
           </div>
         ) : mode === "talk" ? (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 snug:gap-3">
             <button
               type="button"
               disabled={listening || done}
               onClick={listen}
               aria-label="Speak"
-              className={`flex size-20 shrink-0 items-center justify-center rounded-full text-white transition disabled:opacity-70 ${
+              className={`flex size-20 snug:size-11 shrink-0 items-center justify-center rounded-full text-white transition disabled:opacity-70 ${
                 done
                   ? "bg-emerald-500"
                   : listening
@@ -812,7 +837,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
                     : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
               }`}
             >
-              {done ? <Check className="size-9" strokeWidth={3} aria-hidden /> : <Mic className="size-9" aria-hidden />}
+              {done ? <Check className="size-9 snug:size-6" strokeWidth={3} aria-hidden /> : <Mic className="size-9 snug:size-6" aria-hidden />}
             </button>
             <div className="min-w-0 flex-1 space-y-1">
               <p aria-live="polite" className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
@@ -825,7 +850,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             </div>
           </div>
         ) : (
-          <div className="grid gap-2.5 flat:grid-cols-2">
+          <div className="grid gap-2.5 flat:grid-cols-2 snug:gap-2">
             {options.map((o) => {
               const wrong = wrongTaps.includes(o);
               const right = done && o === line.ja;
@@ -835,7 +860,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
                   type="button"
                   onClick={() => tap(o)}
                   disabled={wrong || done}
-                  className={`jp flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-lg ring-2 transition ${
+                  className={`jp flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-lg ring-2 transition snug:px-3 snug:py-1.5 snug:text-base ${
                     right ? "bg-emerald-50 ring-emerald-400" : wrong ? "animate-shake bg-rose-50 text-stone-400 ring-rose-200" : "bg-white ring-stone-200 hover:ring-emerald-300"
                   }`}
                 >

@@ -1,4 +1,5 @@
 {
+  "practice": 7,
   "words": {
     "切符": ["ticket", "切符を一枚ください。", "One ticket, please."],
     "〜番": ["number ... (in a row or list)", "私は三番です。", "I'm number 3."],

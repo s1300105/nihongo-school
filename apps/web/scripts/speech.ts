@@ -316,7 +316,7 @@ async function main() {
     const file = fixOf(l)?.file;
     const mp3 = file
       ? readFileSync(join(ROOT, "content/syllabus", RANK, file))
-      : local && existsSync(local) && !fixOf(l)
+      : local && existsSync(local) && !fixOf(l) && !(path in made) // (once corrected: the folder may still have that one)
         ? readFileSync(local)
         : await synthesize(l);
     if (outDir) {

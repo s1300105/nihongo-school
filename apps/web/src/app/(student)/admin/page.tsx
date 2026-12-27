@@ -27,7 +27,7 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
   const summary = [
     { label: "アカウント", value: all.length },
     { label: "7日以内に学習", value: all.filter((r) => r.last_active && new Date(r.last_active).getTime() >= week).length },
-    { label: "終えたレッスン（全員）", value: all.reduce((n, r) => n + r.lessons_done, 0) },
+    { label: "終えた Lesson（全員）", value: all.reduce((n, r) => n + r.lessons_done, 0) },
   ];
 
   return (
@@ -63,9 +63,9 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
           <thead>
             <tr className="border-b-2 border-stone-100 text-left text-xs font-extrabold tracking-wide text-stone-400">
               <th className="px-4 py-3">名前</th>
-              <th className="px-2 py-3">ランク</th>
-              <th className="px-2 py-3">レッスン</th>
-              <th className="px-2 py-3">章</th>
+              <th className="px-2 py-3">Rank</th>
+              <th className="px-2 py-3">Lesson</th>
+              <th className="px-2 py-3">Chapter</th>
               <th className="px-2 py-3">連続</th>
               <th className="px-2 py-3">復習待ち</th>
               <th className="px-4 py-3">最後の学習</th>

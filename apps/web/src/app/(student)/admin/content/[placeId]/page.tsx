@@ -69,20 +69,20 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
         </p>
         <h2 className="text-2xl font-black">
           <LessonCode code={one ? `${code}-${one.n}` : code} className="align-middle text-lg! leading-6!" />
-          {d.squares.length ? <span className="ml-2 text-base font-bold text-stone-400">{one ? `マス ${d.squares.find((x) => x.lessons.includes(one))!.square}${one.name ? `・${one.name}` : ""}` : squaresLabel(d.squares[0].square, content?.practice)}</span> : null}
+          {d.squares.length ? <span className="ml-2 text-base font-bold text-stone-400">{one ? `Square ${d.squares.find((x) => x.lessons.includes(one))!.square}${one.name ? `・${one.name}` : ""}` : squaresLabel(d.squares[0].square, content?.practice)}</span> : null}
         </h2>
         <p className="mt-1 text-sm font-bold text-stone-500">{place.can_do_en}</p>
       </div>
 
       {!content ? (
         <Tile>
-          <p className="font-bold text-stone-500">この章の教材はまだありません（準備中）。</p>
+          <p className="font-bold text-stone-500">この Chapter の教材はまだありません（準備中）。</p>
         </Tile>
       ) : (
         <>
           <Tile className="space-y-3">
-            <nav aria-label="レッスンを選ぶ" className="space-y-1.5">
-              <p className="text-xs font-extrabold text-stone-500">レッスンを選ぶ（記号を押すと、その回だけを見る。▶ は実際に遊ぶ）</p>
+            <nav aria-label="Lesson を選ぶ" className="space-y-1.5">
+              <p className="text-xs font-extrabold text-stone-500">Lesson を選ぶ（記号を押すと、その回だけを見る。▶ は実際に遊ぶ）</p>
               <ul className="flex flex-wrap gap-2">
                 <li className="flex">
                   <Link href={here({ ...view, n: null })} scroll={false} aria-current={one ? undefined : "page"} className={`inline-flex items-center rounded-2xl px-3 py-2 text-xs font-extrabold ring-1 ${one ? "bg-white text-stone-600 ring-stone-200 hover:bg-stone-50" : "bg-stone-800 text-white ring-stone-800"}`}>
@@ -91,7 +91,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 </li>
                 {d.squares.map(({ square, lessons }) => (
                   <li key={square} className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 px-3 py-2 ring-1 ring-stone-200">
-                    <span className="text-xs font-black text-stone-500">マス{square}</span>
+                    <span className="text-xs font-black text-stone-500">Square {square}</span>
                     {lessons.map((l) => (
                       <span key={l.lesson} className={`inline-flex overflow-hidden rounded-lg text-xs font-extrabold ring-1 ${l === one ? "bg-stone-800 text-white ring-stone-800" : "bg-white text-stone-700 ring-stone-200"}`}>
                         <Link href={here({ ...view, n: l.n })} scroll={false} aria-current={l === one ? "page" : undefined} className={`px-2 py-1.5 ${l === one ? "" : "hover:bg-stone-100"}`}>
@@ -107,21 +107,21 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
                 ))}
               </ul>
               <p className="text-xs font-bold text-stone-400">
-                遊ぶときは「{as === "again" ? "もう一度やるとき" : as === "new" ? "初めてのレッスン" : "自分のアカウント"}」の形で始まります。
+                遊ぶときは「{as === "again" ? "もう一度やるとき" : as === "new" ? "初めての Lesson" : "自分のアカウント"}」の形で始まります。
                 {as === "new" || as === "again" ? "お試しなので、終えても記録は残りません。" : "自分のアカウントで遊ぶので、終えると自分の進み具合に入ります。"}
               </p>
             </nav>
             <details open={!one} key={one ? "one" : "all"} className="space-y-2 border-t-2 border-stone-100 pt-3">
-            <summary className="cursor-pointer text-xs font-extrabold text-stone-500">見かたと、だれのレッスンを見るか（今は「{as === "again" ? "もう一度やるとき" : as === "new" ? "初めてのレッスン" : as === "me" ? "自分のアカウント" : student?.name || "この生徒"}」）</summary>
+            <summary className="cursor-pointer text-xs font-extrabold text-stone-500">見かたと、だれの Lesson を見るか（今は「{as === "again" ? "もう一度やるとき" : as === "new" ? "初めての Lesson" : as === "me" ? "自分のアカウント" : student?.name || "この生徒"}」）</summary>
             <p className="text-sm font-bold text-stone-600">
-              生徒が見る順に、1画面ずつ並べています（レッスン1 → {d.lessons.size}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
+              生徒が見る順に、1 Screen ずつ並べています（Lesson 1 → {d.lessons.size}{content.call ? " → 電話" : ""}{content.meet ? " → 次に町を歩くときの出会い" : ""} → 復習で出る河童のノート）。答えて Check を押すと生徒と同じ表示になります。各画面の下で「問題なし／問題あり」を記録できます（記録は管理者だけが見られます）。
             </p>
             <div>
-              <p className="text-xs font-extrabold text-stone-500">だれのレッスンを見るか</p>
+              <p className="text-xs font-extrabold text-stone-500">だれの Lesson を見るか</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {(
                   [
-                    ["new", "初めてのレッスン"],
+                    ["new", "初めての Lesson"],
                     ["again", "もう一度やるとき"],
                     ["me", "自分のアカウント"],
                   ] as const
@@ -164,10 +164,10 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
               </div>
               <p className="mt-1.5 text-xs font-bold text-stone-500">
                 {as === "new"
-                  ? "「全員共通」の画面は、初めてのレッスンでどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の章の教材にある物なので、その章の「例文」で確認できます。"
+                  ? "「全員共通」の画面は、初めての Lesson でどの生徒にも同じ物が出ます。ここを確認すれば、全員の分を確認したことになります。「生徒ごとの復習」は、前に習った語をもう一度出す所で、生徒によって変わります（ここに出るのは見本）。使う文は前の Chapter の教材にある物なので、その Chapter の「例文」で確認できます。"
                   : as === "again"
-                    ? "一度終えたレッスンを、もう一度開いたときの形です（見本）。だれの記録も使わないので、いつでも同じように確かめられます。実際には、選ぶ文や並びが生徒の記録と回数で変わります。"
-                    : `${as === "me" ? "自分" : student?.name || "この生徒"}が今レッスンを開くと出る問題と、同じ問題です。まだ終えていないレッスンは、復習のほかは全員共通です。終えたレッスンは2回目からの形になり、全体が生徒ごとに変わります。`}
+                    ? "一度終えた Lesson を、もう一度開いたときの形です（見本）。だれの記録も使わないので、いつでも同じように確かめられます。実際には、選ぶ文や並びが生徒の記録と回数で変わります。"
+                    : `${as === "me" ? "自分" : student?.name || "この生徒"}が今 Lesson を開くと出る問題と、同じ問題です。まだ終えていない Lesson は、復習のほかは全員共通です。終えた Lesson は2回目からの形になり、全体が生徒ごとに変わります。`}
               </p>
               {as === "new" || as === "again" ? (
                 <Link href={here({ ...(as === "again" ? { as } : {}), seed: seed + 1 })} className={`${btn.white} mt-2 h-auto px-4 py-2 text-sm`}>
@@ -187,7 +187,7 @@ export default async function AdminPlace({ params, searchParams }: { params: Pro
             reviews={d.reviews}
             search={terms.length ? { q: looked, hits } : null} />
 
-          <h3 className="pt-4 text-lg font-black">素材（この章で教えるもの）</h3>
+          <h3 className="pt-4 text-lg font-black">素材（この Chapter で教えるもの）</h3>
           <MaterialList
             placeId={placeId}
             title="語"

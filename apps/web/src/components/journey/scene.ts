@@ -14,7 +14,7 @@ import type { MeetOnRoad } from "./map";
 import { clearKappa, glide, overHead } from "./marker";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
 import { createNature } from "./nature";
-import { KAPPA_W, placeKey, type Region, rememberedPlace, SKY, YOKAI_W } from "./region";
+import { KAPPA_W, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
 import { setStart } from "./squares";
@@ -644,13 +644,12 @@ export function startScene({
   // where the kappa stands: at the current place (at the last one, once all are done)
   // Where the kappa stands: the place last gone into (remembered on this device, so coming back from a lesson
   // it is where you left it), else the current place (the last one, once all are done).
-  const atKey = placeKey(regionId, stopsRef.current ?? []);
   const saved = stopsRef.current ? rememberedPlace(regionId, stopsRef.current) : null;
   const at = saved ?? startAt;
   if (arrive) {
     // just arrived: at the town's first place (no walk in from the entrance)
     setSelected(0);
-    if (stopsRef.current) window.localStorage.setItem(atKey, "0");
+    if (stopsRef.current) rememberPlace(regionId, stopsRef.current, 0);
   } else if (saved !== null) setSelected(saved);
   let u = region.places[arrive ? 0 : Math.min(at, region.places.length - 1)]?.t ?? 0;
   let target = u;
@@ -713,7 +712,7 @@ export function startScene({
   let distance = 1;
   goTo.current = (i: number) => {
     const to = region.places[i].t;
-    if (stopsRef.current) window.localStorage.setItem(atKey, String(i));
+    if (stopsRef.current) rememberPlace(regionId, stopsRef.current, i);
     pan.set(0, 0, 0);
     if (Math.abs(to - u) < 1e-4 || phase.kind !== "map") return;
     const [left, next] = [setStart(stopsRef.current, standing), setStart(stopsRef.current, i)];

@@ -22,6 +22,14 @@ describe("words the dictionary cuts in the wrong place", () => {
   it("leaves the same letters alone where they are not that word", async () => {
     expect((await cut("それじゃ、また明日。"))[0]).toBe("それ/じゃ/また/明日");
     expect((await cut("不便じゃありませんか。"))[0]).toBe("不便/じゃありません/か");
+    expect((await cut("それじゃまだよく分かりません。"))[0]).toMatch(/^それ\/じゃ\/まだ\/よく/);
+    expect((await cut("それじゃまっすぐ帰ります。"))[0]).toMatch(/^それ\/じゃ\/まっすぐ/);
+    expect((await cut("それじゃまず電話をします。"))[0]).toMatch(/^それ\/じゃ\/まず/);
+    expect((await cut("それじゃまにあいません。"))[0]).not.toContain("じゃま");
+    expect((await cut("いとこや友達と遊びます。"))[0]).toMatch(/^いとこ\/や\/友達/);
+    expect((await cut("昨日、いとこや友達と遊びました。"))[0]).toContain("いとこ/や/友達");
+    expect((await cut("駅に近いとこやへ行きます。"))[0]).toContain("近い/とこや/へ");
+    expect((await cut("先生にいただいたいすです。"))[0]).not.toContain("だいたい");
     expect(await cut("来週、町に行きます。")).toEqual(["来週/町/に/行きます", "らいしゅう/まち/に/いきます"]);
     expect((await cut("この山の高さ、来週はかります。"))[0]).toMatch(/^この\/山\/の\/高さ\/来週/);
   });

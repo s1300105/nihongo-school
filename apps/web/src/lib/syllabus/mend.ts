@@ -9,18 +9,18 @@ const toKata = (s: string) => s.replace(/[\u3041-\u3096]/g, (c) => String.fromCh
 
 /**
  * Words the lessons write in kana, which the dictionary knows only in kanji (大きいちゃ|わん, じゃ|まで, しつ|れい): they are
- * read as the kanji and written back. じゃま is not one in それじゃまた and じゃ、まだ; さ来週 not in 高さ来週.
+ * read as the kanji and written back. The same letters may also be parts of other words, which stay as they are:
+ * それじゃ|まだ, それじゃ|まっすぐ, いとこ|や|友達 (but 近い|とこや), いただいた|いす, 高さ|来週.
  */
 const IN_KANJI: [RegExp, string][] = [
   [/ちゃわん/g, "茶碗"],
-  [/じゃま(?![ただ])/g, "邪魔"],
-  [/じゃま(?=だ(?:$|[。、とけかよねっ]))/g, "邪魔"],
+  [/(?<!それ)じゃま(?=$|[。、？！をにのなでじもはがねよし]|だ(?:$|[。、とけかよねっ]))/g, "邪魔"],
   [/ねだん/g, "値段"],
   [/しつれい/g, "失礼"],
-  [/とこや/g, "床屋"],
-  [/だいたい/g, "大体"], // だいたいいます: read as だいた|いいます
+  [/(?<!(?:^|[^一-鿿々ぁ-ん]|[のはがをにもでとや])い)とこや/g, "床屋"],
+  [/(?<!いた|く|い)だいたい/g, "大体"], // だいたいいます: read as だいた|いいます
   [/ワラシ/g, "太郎"], // (the name of a guest, which the dictionary cuts in two: read as another name)
-  [/(?<![一-鿿々])さ来(?=[週月年])/g, "再来"],
+  [/(?<![一-鿿々き])さ来(?=[週月年])/g, "再来"],
 ];
 
 /** The text with those words in kanji, and where each stands in it. */

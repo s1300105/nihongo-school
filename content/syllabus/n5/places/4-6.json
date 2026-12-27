@@ -72,7 +72,7 @@
     ["海はどこですか。", "Where is the sea?"],
     ["海までの切符を二枚ください。", "Two tickets to the sea, please."],
     ["先週、海に行きました。", "I went to the sea last week.", ["先週、海へ行きました。", "海に先週行きました。", "海へ先週行きました。"]],
-    ["海まで一緒に行きませんか。", "Would you like to go to the sea together?", ["海まで一緒へ行きませんか。", "一緒に海まで行きませんか。"]],
+    ["海まで一緒に行きませんか。", "Would you like to go to the sea together?", ["一緒に海まで行きませんか。"]],
     ["私は海が大好きです。", "I love the sea.", ["海が大好きです。"]],
     ["海の近くの駅に着きました。", "I arrived at the station near the sea."],
     ["一時に海に着きました。", "I arrived at the sea at 1:00.", ["海に一時に着きました。"]],

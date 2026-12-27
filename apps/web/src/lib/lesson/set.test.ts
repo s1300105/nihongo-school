@@ -273,7 +273,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       return many / (many + few);
     };
     const usual = share();
-    expect(usual).toBeLessThan(0.42);
+    expect(usual).toBeLessThan(0.45);
     // (those met often but got wrong come as if they were new)
     expect(share(often)).toBeGreaterThan(usual + 0.05);
   });

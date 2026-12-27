@@ -61,7 +61,7 @@
     ["走らないでください。危ないですよ。", "Please don't run. It's dangerous.", ["走らないでください。危ないです。"]],
     ["ここでたばこを吸わないでください。", "Please don't smoke here.", ["たばこをここで吸わないでください。"]],
     ["写真を撮らないでください。", "Please don't take photos."],
-    ["この薬はご飯の前に飲まないでください。", "Please don't take this medicine before meals."],
+    ["この薬は飲まないでください。", "Please don't take this medicine."],
     ["かばんをここに置かないでください。", "Please don't put your bag here.", ["ここにかばんを置かないでください。"]],
     ["この花瓶は古いです。", "This vase is old."],
     ["庭に出てもいいですか。", "May I go out into the garden?"],

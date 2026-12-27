@@ -119,13 +119,13 @@ def check():
 
 
 def write_doc(towns, gmap):
-    lines = ["# N4 のシラバス（町と場所）", "",
+    lines = ["# N4 のシラバス（Town と Chapter）", "",
              "状態：**案**（計画の content-4）。`places.txt` から `python3 -I tools/syllabus/check_n4.py --write` で作る。"
              "この文書は直接書き換えない。",
              "町とゲストは [世界観.md](../../../docs/世界観.md) の 4.5 節、語彙と文法の一覧は [README.md](README.md)。", ""]
     places = sum(len(t["places"]) for t in towns)
     count = lambda ps, tier: sum(1 for p in ps for w in p["words"] if w[0] == tier)
-    lines += ["## 全体", "", "| 町 | ゲスト | 場所 | 使う語 | わかる語 | 文法 | 電話 |", "|---|---|---|---|---|---|---|"]
+    lines += ["## 全体", "", "| Town | ゲスト | Chapter | 使う語 | わかる語 | 文法 | 電話 |", "|---|---|---|---|---|---|---|"]
     for t in towns:
         ps = t["places"]
         lines.append(f"| {t['number']}. {t['ja']}（{t['en']}） | {t['guest']} | {len(ps)} | {count(ps, 'use')} | "
@@ -135,14 +135,14 @@ def write_doc(towns, gmap):
               f"**{len(gmap)}** | **{sum((len(t['places']) + 2) // 3 for t in towns)}** |", ""]
     for t in towns:
         lines += [f"## {t['number']}. {t['ja']}（{t['en']}）", "", f"ゲスト：{t['guest']}。テーマ：{t['theme']}", "",
-                  "| 場所 | 場面 | できること | 使う語 | わかる語 | 文法 |", "|---|---|---|---|---|---|"]
+                  "| Chapter | 場面 | できること | 使う語 | わかる語 | 文法 |", "|---|---|---|---|---|---|"]
         for i, p in enumerate(t["places"], 1):
             use_w = "、".join(r["written"] for tier, r in p["words"] if tier == "use")
             know_w = "、".join(r["written"] for tier, r in p["words"] if tier == "know")
             gram = "<br>".join(f"{g} {gmap[g]['pattern']}" for g in p["grammar"])
             lines.append(f"| {p['number']} | {p['ja']} | {p['can']} | {use_w} | {know_w} | {gram} |")
             if i % 3 == 0 or i == len(t["places"]):
-                lines.append(f"| 📞 | 電話 | 場所{i - 2 if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す | | | |")
+                lines.append(f"| 📞 | 電話 | Chapter {i - 2 if i % 3 == 0 else i - (i - 1) % 3}〜{i} の場面を台本の電話で話す | | | |")
         lines.append("")
     open(os.path.join(DATA, "places.md"), "w", encoding="utf-8").write("\n".join(lines))
 

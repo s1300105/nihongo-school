@@ -2,6 +2,7 @@
  * Typing Japanese without a Japanese keyboard: romaji turns into hiragana as it is typed (ringo → りんご), and
  * answers are compared by sound, so katakana, hiragana and a long-vowel mark all count (コーヒー = こおひい).
  */
+import { rubyOf } from "@/lib/furigana";
 
 const TABLE: Record<string, string> = {
   a: "あ", i: "い", u: "う", e: "え", o: "お",
@@ -234,8 +235,10 @@ export function saidLine(heard: readonly string[], answers: readonly string[], w
   const closes = right.every((a) => CLOSINGS.some((g) => a.includes(g)));
   const holds = (h: string, a: string) =>
     counters.every((c) => countsRead(asDigits(a), c).every((n) => saysCount(asDigits(h), c, n.numbers)) && countsMatch(asDigits(h), asDigits(a), c)) && greetings.every((g) => greets(bySound(h), g));
+  // (the same words in kana in a lower candidate, はいかっぱさんもきます under はい、かっぱさんも来ます, are no less another word)
+  const anotherWord = said.filter((s) => changesAWord(s[0], right)).map((s) => readOf(s[0]));
   return heard.some((h, i) => {
-    if (isOff(i) || miscounts(h) || saysAnother(said[i][0], right) || said[i].some((x) => soundsAnother(x)) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
+    if (isOff(i) || miscounts(h) || saysAnother(said[i][0], right) || said[i].some((x) => soundsAnother(x)) || anotherWord.includes(readOf(said[i][0])) || asksAnother(said[i], right) || (dated && !monthFirst(asDigits(h))) || (phone && !saysPhone(bySound(h), phone)) || counters.some((c) => denies(asDigits(h), answers.map(asDigits), c))) return false;
     if (closes && !said[i].some((x) => CLOSINGS.some((g) => greets(x, g)))) return false;
     if (!needs.every(([form, reading]) => said[i].some((x) => heardIn(x, bySound(form)) || heardIn(x, bySound(reading))))) return false;
     const whole = answers.filter((a) => holds(h, a));
@@ -362,6 +365,84 @@ function anotherInKana(answers: readonly string[]): (heard: string) => boolean {
     const near = others.filter((o) => heard.includes(o.y) && !heard.includes(o.x));
     return near.length > 0 && Math.max(...near.map((o) => closeness(heard, o.line))) > Math.max(...answers.map((a) => closeness(heard, a)));
   };
+}
+/** Words that mean much the same wherever they stand: one said for the other is no mistake. (Not 写真 and 絵, or 夜 and 夕方: where
+ * those are the same, the line has another answer.) */
+const ALIKE = [
+  "私 僕 俺", "家 宅", "妻 奥さん", "子 子供", "人 方", "女 女性", "男 男性", "空港 飛行場", "尋ねる 聞く", "初め 始め 最初", "最後 終わり", "角 隅", "昼 昼間", "辞書 辞典",
+  "亡くなる 死ぬ", "食べる 召し上がる", "電気 電灯", "夜 晩", "朝 午前", "済む 終わる", "大事 大切", "意味 訳", "理由 訳", "中 真ん中", "気分 気持ち", "支度 準備", "言う 申す 話す", "寝る 眠る", "舟 船",
+  "訪ねる 伺う", "行く 参る", "来る 参る", "帰る 戻る", "出る 出発", "見る 観る", "道 道路",
+].map((g) => g.split(" ").map((w) => new RegExp(`(?<![\\u4e00-\\u9fff々])${w.replace(/(?<=.)[うくぐすつぬぶむる]$/, "")}(?![\\u4e00-\\u9fff々])`))); // (a verb by its stem: 食べる, 食べます)
+const alike = (x: string, y: string) => ALIKE.some((g) => g.some((w, i) => w.test(x) && g.some((v, j) => j !== i && v.test(y))));
+const IS_KANJI = (c: string | undefined) => !!c && /[\u4e00-\u9fff々]/.test(c);
+const ONE_WORD = /^[^\u4e00-\u9fff々]*[\u4e00-\u9fff々]+[^\u4e00-\u9fff々]*$/;
+const COUNTED = /[0-9〇一二三四五六七八九十百千万何]/; // (numbers are checked one by one in saidLine)
+/** How the part of a text from `from` to `to` is read where it stands (歩 of 歩きます). */
+function readIn(text: string, from: number, to: number): string {
+  let at = 0;
+  let out = "";
+  for (const piece of rubyOf(text)) {
+    const [start, end] = [at, (at += piece.text.length)];
+    if (end <= from || start >= to) continue;
+    out += piece.ruby ?? text.slice(Math.max(start, from), Math.min(end, to));
+  }
+  return out;
+}
+/** A whole text as it is read. */
+const readOf = (text: string) => bySound(rubyOf(text).map((piece) => piece.ruby ?? piece.text).join(""));
+/** Whether what was heard is an answer but for one word written in kanji, which is another word (交番の神社 for 交番の前, 薬を洗い for
+ * 薬を飲み). Only with everything around it the same, both read for certain (lib/furigana.ts) and unlike each other: speech
+ * recognition may write the right word with another kanji (暑い, 熱い). */
+function changesAWord(heard: string, answers: readonly string[]): boolean {
+  if (!KANJI_IN.test(heard)) return false;
+  // (by the answer it is nearest to: beside a shorter or longer one, a right word looks like another: いいえ、降りません for いいえ、
+  // ふりません, next to いいえ、雨はふりません)
+  const near = answers.map((a) => closeness(readOf(heard), readOf(a)));
+  const nearest = Math.max(...near);
+  let another = false;
+  for (const [i, a] of answers.entries()) {
+    if (!KANJI_IN.test(a)) continue;
+    let p = 0;
+    while (p < heard.length && p < a.length && heard[p] === a[p]) p++;
+    let q = 0;
+    while (q < heard.length - p && q < a.length - p && heard[heard.length - 1 - q] === a[a.length - 1 - q]) q++;
+    const parts = [heard.slice(p, heard.length - q), a.slice(p, a.length - q)];
+    // (the whole word where the two part inside it: 日本人, not 人)
+    if (IS_KANJI(heard[p]) || IS_KANJI(a[p])) while (p > 0 && IS_KANJI(a[p - 1])) p--;
+    if (IS_KANJI(heard[heard.length - q - 1]) || IS_KANJI(a[a.length - q - 1])) while (q > 0 && IS_KANJI(a[a.length - q])) q--;
+    const [x, y] = [heard.slice(p, heard.length - q), a.slice(p, a.length - q)];
+    if (!ONE_WORD.test(x) || !ONE_WORD.test(y) || x.length > 6 || y.length > 6 || answers.some((b) => b.includes(x))) continue;
+    if (COUNTED.test(x) && COUNTED.test(y)) continue;
+    // (also without what stands before it, as no comma is left between them: 明日、僕たちは)
+    // One said for the other is right, whatever the other answers have there. So is another form of the word (小さな for 小さい).
+    if (alike(x, y) || alike(parts[0], parts[1])) return false;
+    if (/[^\u4e00-\u9fff々]/.test(x + y) && [...x].some((c) => IS_KANJI(c) && y.includes(c))) return false;
+    const [rx, ry] = [readIn(heard, p, heard.length - q), readIn(a, p, a.length - q)];
+    another ||= near[i] === nearest && !KANJI_IN.test(rx) && !KANJI_IN.test(ry) && closeness(rx, ry) < 0.6;
+  }
+  return another;
+}
+
+/** What a question asks for, by its question word. */
+const ASKED = [/いつ(?![つも])|何(?:時|日|曜|月)|なん(?:じ|にち|よう|がつ)/, /誰|だれ|どなた/, /どこ|どちら|どの|どっち/, /いくら|何円|なんえん/];
+/** A verb asked about in the future or in the past, by its last letters before ますか or ましたか. */
+const ASKED_WHEN = /(..)ま(す|した)か/g;
+/** People by what they are, each with its spellings. */
+const ROLES = [/(?:私|わたし|僕|ぼく)[はが]/, /(?:先生|せんせい)[はが]/, /(?:友達|ともだち)[はが]/, /(?:[御ご]主人|ごしゅじん)[はが]/];
+const NAMED_TOPIC = /..(?:さん|ちゃん|くん)(?=[はが])/g;
+/** Whether what was heard asks something else than the answers do, though its words are nearly the same (docs/依頼/app/2026-12-27_reviewからapp_退院の時期と相手を区別する採点.md):
+ * without their question word (退院しますか for いつ退院しますか), about what has happened for what will (いつ退院しましたか), or
+ * about somebody no answer names (はなちゃんは for 御主人は). `heard` in all its spellings, all by sound. */
+function asksAnother(heard: readonly string[], answers: readonly string[]): boolean {
+  if (ASKED.some((q) => answers.every((a) => q.test(a)) && !heard.some((h) => q.test(h)))) return true;
+  const asked = (texts: readonly string[]) => texts.flatMap((x) => [...x.matchAll(ASKED_WHEN)].map((m) => ({ verb: m[1], past: m[2] === "した" })));
+  const theirs = asked(answers);
+  // (わかりますか and わかりましたか ask the same)
+  if (asked(heard).some((h) => !/[わ分]か$|かり$/.test(h.verb) && theirs.some((a) => a.verb === h.verb) && theirs.every((a) => a.verb !== h.verb || a.past !== h.past))) return true;
+  if (!answers.some((a) => ROLES.some((role) => role.test(a))) || answers.some((a) => a.match(NAMED_TOPIC))) return false;
+  const theirRoles = ROLES.filter((role) => answers.some((a) => role.test(a)));
+  if (!heard.some((h) => theirRoles.some((role) => role.test(h))) && ROLES.some((role) => !theirRoles.includes(role) && heard.some((h) => role.test(h)))) return true;
+  return heard.every((h) => h.match(NAMED_TOPIC)?.some((name) => !answers.some((a) => a.includes(name))));
 }
 const agrees = (heard: string, answer: string) => nots(heard) === nots(answer) && !swaps(heard, answer);
 

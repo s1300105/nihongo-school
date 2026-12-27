@@ -5,7 +5,7 @@ import { currentPlace, lessonOpen, type PlaceProgress } from "@/lib/journey";
 import { shortFirst, waitingOf } from "@/lib/lesson/mix";
 import { lessonOrder, practiceIndex, practiceOf } from "@/lib/lesson/order";
 import { explainedAt } from "@/lib/lesson/explain";
-import { grammarOf } from "@/lib/lesson/grammar";
+import { grammarOf, hiddenFrom } from "@/lib/lesson/grammar";
 import { aimsOf, buildPlaceLesson, type PlaceData, standardSeen } from "@/lib/lesson/place";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { inSetShape, taughtBy } from "@/lib/lesson/rules";
@@ -106,7 +106,8 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   const seed = plays + 1 + (firstTime ? 0 : sample);
   const set = inSetShape(course.rank, here.townNumber, practice);
   // (what it explains names no word of its own that comes in a later lesson)
-  const hereExplained = set ? explainedAt(hereContent, lesson, content.filter((p) => p.seq < seq).flatMap((p) => (p.content.words ?? []).map((w) => w.label))) : hereContent;
+  const labels = content.filter((p) => p.seq < seq).flatMap((p) => (p.content.words ?? []).map((w) => w.label));
+  const hereExplained = set ? explainedAt(hereContent, lesson, labels) : hereContent;
   const mine: PlaceData = { seq, content: hereExplained };
   const built = set
     ? buildSetLesson({ place: mine, earlier, back, before, seen: state.seen, waiting, lesson, firstTime, seed, sample })
@@ -135,7 +136,10 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   // The grammar of each question's sentence, for those who want to read it; elsewhere a tip in the lesson explains it.
   const fresh = new Set(hereContent.grammar.filter((g) => (firstTime || set) && g.lesson === lesson).map((g) => g.code));
   const unmet = content.flatMap((p) => (p.content.words ?? []).filter((w) => p.seq > seq || (p.seq === seq && !taughtBy(w.lesson, lesson))));
-  const points = set ? grammarOf(built.exercises, [...content.filter((p) => p.seq < seq).map((p) => p.content), hereExplained], grammar, fresh, unmet) : undefined;
+  // (nor do its points have, in their names and examples, a word of this lesson whose card comes after they can first be opened)
+  const pointsOf = (own: typeof hereContent, hidden?: ReturnType<typeof hiddenFrom<(typeof hereContent.words)[number]>>) => grammarOf(built.exercises, [...content.filter((p) => p.seq < seq).map((p) => p.content), own], grammar, fresh, unmet, hidden);
+  const hidden = set ? hiddenFrom(built.exercises, pointsOf(hereExplained), hereContent.words) : undefined;
+  const points = hidden && pointsOf(explainedAt(hereContent, lesson, labels, hidden), hidden);
   return { plays, points, glossary: entriesIn([built.exercises, talks, points?.notes], glossary), words: glossary, gate, ...talks, ...built };
 }
 

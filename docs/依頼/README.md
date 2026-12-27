@@ -30,7 +30,6 @@
 | 2026-12-26 | app → content | [「から始まる」の説明と、不自然な例文 2 つを直してほしい](content/2026-12-26_appからcontent_から始まるの説明と不自然な例文2つ.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | app → review | [宣伝の動画の名前を「Kappily」に変えてほしい](review/2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 作業中 | 2026-12-26 |
-| 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → assets | [単語の絵「会社」が家に見えるのを直してほしい](assets/2026-12-27_appからassets_会社の絵が家に見える.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [教材の文書と道具の、単位の呼び名を英語（Chapter など）にそろえてください](content/2026-12-27_appからcontent_教材の単位の呼び名を英語にそろえる.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [文法の説明の「next lesson」を、Lesson の分け方に左右されない言い方にしてください](content/2026-12-27_appからcontent_説明の中のnext_lessonの言い回し.md) | 受けた | 2026-12-27 |
@@ -79,6 +78,7 @@
 | 2026-12-27 | app → review | [#1084 の 2 回目の直しの再点検](review/2026-12-27_appからreview_1084の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 4 回目の直しの再点検](review/2026-12-27_appからreview_1084の4回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 3 回目の直しの再点検](review/2026-12-27_appからreview_1084の3回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
+| 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-26 | review → content | [電話と道の会話の別解を点検してください](content/2026-12-26_reviewからcontent_電話と道の会話の別解40場面.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [雨の「降りました」と「何の毛」の読みを指定してください](content/2026-12-26_reviewからcontent_雨の降りましたと何の毛の読み.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [復習の「ありがとう」と「間に」を見直してください](content/2026-12-26_reviewからcontent_復習の引用と間に.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |

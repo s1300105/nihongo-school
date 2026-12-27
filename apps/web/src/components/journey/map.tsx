@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ComponentProps, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ComponentProps, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LessonCode } from "@/components/lesson-code";
 import { btn } from "@/components/game/ui";
 import { Mascot, prefetchMascot } from "@/components/mascot";
@@ -79,7 +79,10 @@ export function JourneyMap({
   walkingRank,
   walkingAt,
   openRanks,
+  aside,
 }: {
+  /** On a wide screen, above the lessons in the column beside the map (not shown on narrower ones). */
+  aside?: ReactNode;
   /** The region the student walks now (lib/journey.ts walkingRank); left out, this town's. */
   walkingRank?: BuiltRank;
   /** The town reached in that region (for the overview, when this town is not there). */
@@ -400,11 +403,12 @@ export function JourneyMap({
   const town = region?.towns.find((t) => t.id === place?.town);
 
   return (
-    <div className="space-y-4">
+    // (on a wide screen the map takes the room there is, and the lessons stand beside it: both are seen without scrolling)
+    <div className="space-y-4 xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-6 xl:space-y-0">
       <div
         ref={wrap}
         className={`${noMap ? "" : "touch-none"} overflow-hidden select-none ${
-          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-stone-200 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
+          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-stone-200 sm:h-[560px] xl:h-[calc(100dvh-10rem)] xl:max-h-[72rem] xl:min-h-[30rem] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
         }`}
         style={journey ? undefined : { background: SKY }}
       >
@@ -635,16 +639,20 @@ export function JourneyMap({
 
       </div>
 
+      <div className="space-y-4">
+      {aside ? <div className="hidden xl:block">{aside}</div> : null}
       {place && town ? (
-        <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center xl:relative xl:block">
           {greeting || !ready ? (
             // the host, or the kappa on the map's cover, is over the map already: one of them on the screen
-            <div className="size-24 shrink-0" aria-hidden />
+            <div className="size-24 shrink-0 xl:hidden" aria-hidden />
           ) : (
-            <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+            <div className="shrink-0 xl:absolute xl:top-1 xl:right-4">
+              <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+            </div>
           )}
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-black">Lessons</h2>
+            <h2 className="text-2xl font-black xl:pt-1 xl:pb-6">Lessons</h2>
             {stops ? (
               <StopDetail stop={stops[selected]} onOpen={opened} />
             ) : (
@@ -677,6 +685,7 @@ export function JourneyMap({
           )}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

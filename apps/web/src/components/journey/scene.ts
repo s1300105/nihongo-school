@@ -9,7 +9,7 @@ import { buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
 import { leaving, pageHeld, whenFree } from "./hold";
-import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
+import { adapt, createLook, drawsOnProcessor, pixelRatio, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { clearKappa, glide, overHead } from "./marker";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
@@ -211,7 +211,6 @@ export function startScene({
   const cardBack = () => setCard("back");
   renderer.domElement.addEventListener("webglcontextlost", cardTaken);
   renderer.domElement.addEventListener("webglcontextrestored", cardBack);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
@@ -820,6 +819,7 @@ export function startScene({
   const resize = () => {
     size.w = box.clientWidth;
     size.h = box.clientHeight;
+    renderer.setPixelRatio(pixelRatio(window.devicePixelRatio, size.w, size.h, onJourney));
     renderer.setSize(size.w, size.h, false);
     finish.setSize(size.w, size.h);
     camera.aspect = size.w / size.h;

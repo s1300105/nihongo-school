@@ -18,6 +18,7 @@ import type { Exercise } from "@/lib/lesson/build";
 import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
+import { explainedAt } from "@/lib/lesson/explain";
 import { inSetShape, shareOut, taughtBy } from "@/lib/lesson/rules";
 import { buildSetLesson } from "@/lib/lesson/set";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
@@ -179,6 +180,10 @@ async function main() {
             }
           }
       // Word cards a student can open by tapping: their example and more examples.
+      // (in the shape of ten lessons, as they are explained in this lesson)
+      const explained = inSetShape(RANK, p.town, practice) ? explainedAt(p.content, lesson, built.slice(0, i).flatMap((q) => q.content.words.map((w) => w.label))) : null;
+      for (const g of explained?.grammar ?? [])
+        if (taught.has(g.code)) for (const e of [...g.examples, ...(g.detail?.examples ?? [])]) shown.push({ text: e.ja, where: `grammar ${g.label}: example` });
       for (const e of glossaryOf([...earlier, p], RANK, new Map())) {
         if (!taught.has(e.code)) continue;
         if (e.example) shown.push({ text: e.example.ja, where: `word card ${e.label}: example` });

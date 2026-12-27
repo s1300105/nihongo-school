@@ -302,16 +302,23 @@ function practice(input: PracticeInput, n: number): Slot[] {
     if ("x" in m) kit.shown(m.x);
   };
   let said = 0;
+  const recalls = sum(ROWS[n].map(([kind, count]) => (kind === "recall" ? count : 0)));
+  let recalled = 0;
+  const saidWords = new Set<string>();
   for (const [kind, count, own = 0] of ROWS[n]) {
     // (the student's own stand evenly among the row's)
     const mark = new Set(Array.from({ length: own }, (_, i) => Math.floor(((i + 1) * count) / (own + 1))));
     for (let k = 0; k < count; k++) {
       if (kind === "match") put(matchOf(shuffle(here.words, rand), rand));
       else if (kind === "recall") {
-        // (this place's words, half in each of two runs; those that are too few are filled up with earlier ones)
+        // (this place's words, shared out over the runs of the lesson; those that are too few are filled up with
+        // earlier ones, and those said before come last)
         const ws = shuffle(here.words, rng(input.seed * 31 + input.place.seq));
-        const half = count > 1 ? ws.filter((_, i) => i % count === k) : ws;
-        const run = recallRun([...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)], known);
+        const half = ws.filter((_, i) => i % recalls === recalled);
+        const all = [...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)];
+        const run = recallRun([...all.filter((w) => !saidWords.has(w.code)), ...all.filter((w) => saidWords.has(w.code))], known);
+        recalled++;
+        for (const c of run?.codes ?? []) saidWords.add(c);
         put(run && { x: run.x, items: run.codes, tests: [] });
       } else if (kind === "say") {
         // (said aloud: the sentences of the lesson, in the order they were built)

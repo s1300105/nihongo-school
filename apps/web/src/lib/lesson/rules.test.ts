@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
 import { type Exercise, isGraded } from "./build";
+import { explainedAt, names } from "./explain";
 import { lessonName, lessonOrder, practiceOf, squaresOf } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { inSetShape, NEW_LESSONS, NEW_POINTS, NEW_SCREENS, NEW_WORDS, newLessons, PAST, SAME_KIND, shareOut } from "./rules";
@@ -65,8 +66,72 @@ describe("the rules of a place's lessons", () => {
       for (const w of p.content.words)
         for (const m of w.more ?? []) {
           const s = p.content.sentences.find((x) => x.ja === m.ja);
-          for (const c of s?.words ?? []) expect(p.content.words.find((x) => x.code === c)?.lesson ?? 0, m.ja).toBeLessThanOrEqual(w.lesson);
+          for (const c of s?.words ?? []) {
+            expect(p.content.words.find((x) => x.code === c)?.lesson ?? 0, m.ja).toBeLessThanOrEqual(w.lesson);
+            // (nor of a card after it in the same lesson: it can be opened at once)
+            expect(p.content.words.findIndex((x) => x.code === c), m.ja).toBeLessThanOrEqual(p.content.words.indexOf(w));
+          }
         }
+  });
+
+  it("explains nothing with words of a later lesson, and nothing of a “next lesson”", () => {
+    for (const p of ruled()) {
+      const known = all.filter((q) => q.seq < p.seq).flatMap((q) => q.content.words.map((w) => w.label));
+      ORDER.forEach((lesson, i) => {
+        const now = ORDER.slice(0, i + 1);
+        const e = explainedAt(p.content, lesson, known);
+        const bare = (w: { label: string }) => w.label.replace("〜", "");
+        const later = e.words.filter((w) => !now.includes(w.lesson)).map(bare);
+        const read = [...known, ...e.words.filter((w) => now.includes(w.lesson)).map(bare)];
+        const texts = [
+          ...e.words.filter((w) => now.includes(w.lesson)).map((w) => w.note ?? ""),
+          ...e.grammar
+            .filter((g) => now.includes(g.lesson))
+            .flatMap((g) => [g.explain, ...g.examples.map((x) => x.ja), ...(g.detail ? [...g.detail.form, ...g.detail.points, ...g.detail.examples.map((x) => x.ja), ...g.detail.mistakes.flatMap((m) => [m.right, m.wrong, m.why])] : [])]),
+        ];
+        for (const t of texts) {
+          expect(names(t, later, read), `2-${p.number}-${i + 1}: ${t}`).toBe(false);
+          expect(t).not.toMatch(/next lesson/i);
+        }
+        for (const g of e.grammar.filter((x) => now.includes(x.lesson))) {
+          expect(g.explain).not.toBe("");
+          expect(g.examples).toHaveLength(2);
+        }
+      });
+    }
+  });
+
+  it("holds back a sentence of an explanation until its words are taught", () => {
+    const at = (lesson: number) => explainedAt(all.find((p) => p.town === 2 && p.number === 2)!.content, lesson, []);
+    const [yen, price] = [(l: number) => at(l).words.find((w) => w.label === "円")!.note, (l: number) => at(l).grammar[0].explain];
+    expect(yen(2)).toBe("Yen. Written ¥ in shops.");
+    expect(yen(5)).toContain("百円");
+    expect(price(2)).toBe("いくらですか asks the price.");
+    expect(price(5)).toContain("You answer with a number and 円 (yen): 百円です.");
+    expect(names("日本語です。", ["本"], ["日本語"])).toBe(false);
+    expect(names("六本です。", ["本"], ["日本語"])).toBe(true);
+  });
+
+  it("asks other words in each run said from English of the last lesson", () => {
+    for (const p of ruled()) {
+      const runs = p.lessons.at(-1)!.exercises.flatMap((x) => (x.kind === "recall" ? [x.items.map((i) => i.text)] : []));
+      expect(runs).toHaveLength(2);
+      expect(runs[1].filter((t) => runs[0].includes(t)), `2-${p.number}`).toEqual([]);
+    }
+  });
+
+  it("asks a new word's meaning, its sound and its sentence right after its card", () => {
+    const other: string[] = [];
+    for (const p of ruled())
+      p.lessons.forEach((l, i) => {
+        for (const w of newIn(p, i)) {
+          const card = l.exercises.findIndex((x) => x.kind === "intro" && x.phrase.code === w.code);
+          const next = [1, 2, 3].map((k) => (l.tested[card + k].includes(w.code) ? kindOf(l.exercises[card + k]) : "-"));
+          if (next.includes("-") || next[2] !== "build") other.push(`2-${p.number}-${i + 1} ${w.label}`);
+        }
+      });
+    // (their only sentence is the one just heard: it is put in order after the next word's questions)
+    expect(other).toEqual(["2-1-1 これ", "2-1-1 それ", "2-1-1 あれ"]);
   });
 
   it("asks each new word four times or more in its lesson, once at least after other words came", () => {

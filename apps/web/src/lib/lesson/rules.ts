@@ -58,9 +58,10 @@ export function shareOut<T extends BuiltPlace>(content: T): T {
   // (a point is met in a sentence of its lesson: one that has none readable yet waits for the words it needs)
   for (const g of content.grammar)
     while (points.get(g.code)! < n - 1 && !content.sentences.some((s) => s.grammar.some((alts) => alts.includes(g.code)) && readable(s, points.get(g.code)!))) points.set(g.code, points.get(g.code)! + 1);
-  // (a word's card can be opened from its lesson on: its other sentences have nothing of a later one)
+  // (a word's card can be opened as soon as it is shown: its other sentences have nothing of a later card or lesson)
+  const place = new Map(content.words.map((w, i) => [w.code, i]));
   const moreOf = (w: BuiltPlace["words"][number]) => {
-    const can = content.sentences.filter((s) => s.ja !== w.ja && s.words.includes(w.code) && readable(s, words.get(w.code)!));
+    const can = content.sentences.filter((s) => s.ja !== w.ja && s.words.includes(w.code) && s.words.every((c) => (place.get(c) ?? 0) <= place.get(w.code)!) && readable(s, words.get(w.code)!));
     const kept = w.more!.filter((m) => can.some((s) => s.ja === m.ja));
     return [...kept, ...can.filter((s) => !kept.some((m) => m.ja === s.ja)).map(({ ja, en }) => ({ ja, en }))].slice(0, w.more!.length);
   };

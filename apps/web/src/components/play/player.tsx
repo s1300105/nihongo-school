@@ -16,6 +16,7 @@ import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { LessonGrammar } from "@/lib/lesson/grammar";
 import { enterPresses } from "@/lib/lesson/keys";
+import { savedReward } from "@/app/(play)/actions";
 import { type Halfway, keep, printOf, RESUME_KEY, takeUp } from "@/lib/lesson/resume";
 import { onceSaver, tally } from "@/lib/lesson/saving";
 import { RewardScreens } from "./reward";
@@ -87,8 +88,8 @@ export function Player(props: PlayerProps) {
   // One play keeps what it started with. Saving refreshes the page on the server (the lesson rebuilt as played
   // once: fewer new-word cards, another title, no phone ringing), and the queue's numbers point into this list.
   const [frozen] = useState(props);
-  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, more } = frozen;
-  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, more }} />;
+  const { exercises, finish, exitHref, title = "Lesson complete!", onGraded, glossary = [], doneHref, gate = null, notes, scene, once, character, play, grammar, moreHref, saved } = frozen;
+  return <Play {...{ exercises, finish, exitHref, title, onGraded, glossary, doneHref, gate, notes, scene, once, character, play, grammar, moreHref, saved }} />;
 }
 
 type PlayerProps = {
@@ -99,7 +100,8 @@ type PlayerProps = {
   title?: string;
   onGraded?: (index: number, right: boolean) => void;
   glossary?: GlossEntry[]; // words that can be tapped for an explanation in cards, tips and the story
-  more?: { href: string; label: string }; // another round, offered after the reward
+  saved?: (key: string) => Promise<Reward | null>; // the result of a play saved with this key, if it was (else savedReward)
+  moreHref?: string; // another review, offered after the reward while enough is still due (`due_left`)
   doneHref?: string; // where Continue goes after the reward (else exitHref): a phone call ringing, after a place
   gate?: ScriptGateData | null; // kana not learned yet are shown in romaji (Kappa's Pond)
   notes?: (string | null)[]; // a short explanation for each exercise, shown when it is answered wrong
@@ -109,6 +111,9 @@ type PlayerProps = {
   play?: string; // the student and the lesson: a play cut off is taken up again under this name (lib/lesson/resume.ts)
   grammar?: LessonGrammar; // the points in each exercise's sentence, a button away once it is answered
 };
+
+/** How long a play that may have been saved is looked for. */
+const LOOK_MS = 6000;
 
 /** A page of Kappa's notebook, and whether he made a mistake on it. */
 const isPage = (e: Exercise): e is Extract<Exercise, { kind: "fix" | "mark" }> => e.kind === "fix" || e.kind === "mark";
@@ -122,7 +127,8 @@ function Play({
   onGraded,
   glossary,
   doneHref,
-  more,
+  moreHref,
+  saved: savedWith = savedReward,
   gate,
   notes,
   scene,
@@ -230,14 +236,33 @@ function Play({
 
   // A play cut off (signed out, reloaded) is offered again where it was; when its questions have changed since, the
   // student is told that it starts over.
-  const [back, setBack] = useState<{ from: Halfway } | { lost: number } | null>(null);
+  const [back, setBack] = useState<ReturnType<typeof takeUp>>(null);
   const [print] = useState(() => (playName ? printOf(exercises) : ""));
+  const [looking, setLooking] = useState(false);
+  const [sent, setSent] = useState(false);
   const looked = useRef(false);
   useLayoutEffect(() => {
     if (!playName || looked.current) return;
     looked.current = true;
-    setBack(takeUp(halfway.read(), playName, print, Date.now()));
-  }, [playName, print]);
+    const found = takeUp(halfway.read(), playName, print, Date.now());
+    setBack(found);
+    const sent = found && ("lost" in found ? found : found.from.sent ? found.from : null);
+    if (!sent?.key) return;
+    // It may have been saved after all, with the answer lost on the way (its questions may have changed for that): then
+    // its reward.
+    setLooking(true);
+    // (not waited for long: the lesson can start over without the answer)
+    Promise.race([savedWith(sent.key), new Promise<null>((r) => setTimeout(() => r(null), LOOK_MS))])
+      .catch(() => null)
+      .then((saved) => {
+        setLooking(false);
+        if (!saved) return;
+        setFirst(new Map(sent.first));
+        setSeconds(sent.seconds);
+        setReward(saved);
+        setBack(null);
+      });
+  }, [playName, print, savedWith]);
   useEffect(() => {
     if (back) stopSpeaking(); // (the first question may have begun to speak)
   }, [back]);
@@ -250,12 +275,12 @@ function Play({
         keep(
           playName,
           print,
-          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key },
+          { queue, pos: at, first: [...first], given: [...given.current], skipped: [...skipped], mended: [...mended], seconds: Math.round((Date.now() - started.current) / 1000), key: saver.key, ...(sent ? { sent } : {}) },
           Date.now(),
         ),
       );
     }
-  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit]);
+  }, [playName, print, back, reward, first, queue, pos, checked, skipped, mended, saver, quit, sent]);
   const goOn = (from: Halfway | null) => {
     if (from) {
       setQueue(from.queue);
@@ -277,6 +302,7 @@ function Play({
   const saveWith = useCallback(
     (skippedNow: ReadonlySet<number>) => async () => {
       setSaving(true);
+      setSent(true);
       setError(null);
       setSeconds(Math.round((Date.now() - started.current) / 1000));
       const { correct, total, firsts } = tally(exercises, first, skippedNow);
@@ -393,10 +419,18 @@ function Play({
     const right = [...first.values()].filter(Boolean).length;
     return (
       <div className="notebook min-h-dvh">
-        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} more={more} />
+        <RewardScreens reward={reward} accuracy={total ? Math.round((right / total) * 100) : null} seconds={seconds} title={title} exitHref={doneHref ?? exitHref} more={moreHref && reward.due_left ? { href: moreHref, label: `Review more (${reward.due_left} due)` } : undefined} />
       </div>
     );
   }
+
+  if (back && looking)
+    return (
+      <div className="notebook flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center" role="status">
+        <Mascot character={character} action="think" size={150} />
+        <p className="font-bold text-stone-500">Looking for your answers…</p>
+      </div>
+    );
 
   if (back) {
     const from = "from" in back ? back.from : null;

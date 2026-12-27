@@ -40,8 +40,9 @@ export function TenguScene({
       stopSpeaking();
     };
   }, [line, at]);
+  // (above the development switch, which would sit on the words of a small screen)
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-end overflow-hidden bg-[linear-gradient(180deg,#bfe3f5_0%,#eaf5fb_45%,#fbf3ea_100%)] px-6 pb-10">
+    <div className="relative z-[55] flex min-h-dvh flex-col items-center justify-end overflow-hidden bg-[linear-gradient(180deg,#bfe3f5_0%,#eaf5fb_45%,#fbf3ea_100%)] px-6 pb-10">
       {/* the great red torii on the summit, over the sea of clouds (the town map's own torii; the clouds below hold the tengu and his words) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- a still of the town */}
       <img

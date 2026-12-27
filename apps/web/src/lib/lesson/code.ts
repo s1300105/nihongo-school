@@ -5,7 +5,7 @@
  * place's squares. It is not the number a lesson is kept under (place_runs.lesson, /place/<id>?lesson=), where the
  * lesson that ends a place is always 3 (./order.ts): go through lessonCode and lessonOfCode to change one into the other.
  */
-import { lessonOrder } from "@/lib/lesson/order";
+import { lessonOrder, MAX_PRACTICE } from "@/lib/lesson/order";
 
 export const townCode = (rank: string, town: number) => `${rank.toLowerCase()}-${town}`;
 export const placeCode = (rank: string, town: number, place: number) => `${townCode(rank, town)}-${place}`;
@@ -14,6 +14,14 @@ export const placeCode = (rank: string, town: number, place: number) => `${townC
 export function lessonCode(place: string, lesson: number, practice = 0): string {
   const n = lessonOrder(practice).indexOf(lesson) + 1;
   return n ? `${place}-${n}` : place;
+}
+
+/** The code of a lesson a student played. One its place has no more (a place of ten lessons that has eight now) says
+ * which it was then, in the order of that time. */
+export function playedCode(place: string, lesson: number, practice = 0): string {
+  if (lessonOrder(practice).includes(lesson)) return lessonCode(place, lesson, practice);
+  const n = lessonOrder(MAX_PRACTICE).indexOf(lesson) + 1;
+  return n ? `${place}（旧 ${n} 回目）` : place;
 }
 
 /** The number the `n`th lesson of a place is kept under; null where it has no such lesson. */

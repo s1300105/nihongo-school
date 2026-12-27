@@ -9,7 +9,7 @@ import { placeEntries, searchEntries, type SearchEntry } from "@/lib/admin-searc
 import { ARRIVALS } from "@/lib/speech";
 import { firstSquares, lessonOfItem, lessonSquares, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
-import { type Code, lessonCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
+import { type Code, lessonCode, playedCode, lessonOfCode, placeCode } from "@/lib/lesson/code";
 import { entriesIn } from "@/lib/glossary";
 import { fixOf } from "@/lib/lesson/homework";
 import { lessonOrder, practiceOf } from "@/lib/lesson/order";
@@ -94,7 +94,7 @@ export async function loadStudent(s: Session, id: string) {
     },
     runs: (runs ?? []).map((r) => ({
       ...r,
-      code: placeName.has(r.place_id as string) ? lessonCode(placeName.get(r.place_id as string)!, r.lesson as number, practiceAt.get(r.place_id as string)) : "—",
+      code: placeName.has(r.place_id as string) ? playedCode(placeName.get(r.place_id as string)!, r.lesson as number, practiceAt.get(r.place_id as string)) : "—",
     })),
     reviews: reviews ?? [],
     speeds: speeds ?? [],

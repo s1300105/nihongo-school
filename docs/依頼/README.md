@@ -33,8 +33,8 @@
 | 2026-12-27 | app → content | [n5-2-7 の例文を、最終点検を通った 60 文に入れ替えてほしい](content/2026-12-27_appからcontent_n5-2-7の例文を60文に入れ替える.md) | 受けた | 2026-12-28 |
 | 2026-12-27 | app → content | [市場町のほかの 8 つの Chapter の例文を、新しい決まりで作ってほしい](content/2026-12-27_appからcontent_市場町の残り8Chapterの例文の下書き.md) | 受けた | 2026-12-28 |
 | 2026-12-27 | app → content | [練習の例文の妖怪の名前を、日本人の名前（田中さん など）に替えてください](content/2026-12-27_appからcontent_練習の例文を日本人の名前にする.md) | 作業中 | 2026-12-27 |
-| 2026-12-27 | content → app | [取り込みを待っている教材の PR と、入れる順番](app/2026-12-27_contentからapp_取り込みを待つ教材のPR.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | review → app | [拡大した横画面で「Answer」と自分の番が隠れる所を直してください](app/2026-12-27_reviewからapp_拡大時に電話の応答と自分の番が隠れる.md) | 受けた | 2026-12-27 |
+| 2026-12-28 | app → review | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](review/2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -65,6 +65,7 @@
 | 2026-12-27 | content → review | [会話の言い換えを足した直し（#1160）の点検](review/2026-12-27_contentからreview_会話の言い換えの別解の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1160](https://github.com/s1300105/nihongo-school/pull/1160) |
 | 2026-12-27 | content → review | [「から始まる」の説明と、例文 2 つの直し（#1122）の点検](review/2026-12-27_contentからreview_から始まるの説明と例文2つの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1122](https://github.com/s1300105/nihongo-school/pull/1122) |
 | 2026-12-27 | content → review | [n5-3 の例文を町の人の名前に替えた PR（#1309）の点検](review/2026-12-27_contentからreview_n5-3の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1309](https://github.com/s1300105/nihongo-school/pull/1309) |
+| 2026-12-27 | content → app | [取り込みを待っている教材の PR と、入れる順番](app/2026-12-27_contentからapp_取り込みを待つ教材のPR.md) | 済み | 2026-12-27 | 2026-12-28 | [#1285](https://github.com/s1300105/nihongo-school/pull/1285)・[#1278](https://github.com/s1300105/nihongo-school/pull/1278)・[#1122](https://github.com/s1300105/nihongo-school/pull/1122)・[#1199](https://github.com/s1300105/nihongo-school/pull/1199) |
 | 2026-12-27 | content → app | [会話の別解を足した所で、意味の違う答えが通る 6 件も見てください](app/2026-12-27_contentからapp_別解を足した会話で意味の違う答えが通る6件.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
 | 2026-12-27 | content → app | [「これ」の説明を確かめるテストを、新しい文に合わせてください（#1273 の CI が止まっています）](app/2026-12-27_contentからapp_これの説明の確かめを新しい文に.md) | 済み | 2026-12-27 | 2026-12-27 | [#1291](https://github.com/s1300105/nihongo-school/pull/1291) |
 | 2026-12-27 | assets → app | [電話の正解でゲスト8体もうなずくようにする](app/2026-12-27_assetsからapp_電話の正解でゲストもうなずく.md) | 済み | 2026-12-27 | 2026-12-27 | [#1171](https://github.com/s1300105/nihongo-school/pull/1171) |

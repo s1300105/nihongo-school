@@ -57,8 +57,8 @@
     ],
     "points": [
       "いくら means \"how much\" and asks the price. いくらですか on its own is fine when you point at something.",
-      "In the next lesson you answer with a number and 円 (yen): 百円です (100 yen).",
-      "Big numbers are coming too: 百 (ひゃく) 100, 千 (せん) 1,000, 万 (まん) 10,000. Say 一 before 万 (一万) but not before 百 or 千.",
+      "Answer with a number and 円 (yen): 五十円です (50 yen).",
+      "Big numbers: 百 (ひゃく) 100, 千 (せん) 1,000, 万 (まん) 10,000. Say 一 before 万 (一万) but not before 百 or 千.",
       "Some sounds change: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん, 八千 はっせん."
     ],
     "examples": [
@@ -158,10 +158,10 @@
       "Count: 一つ・二つ・三つ … / Number ＋ 個"
     ],
     "points": [
-      "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ and 五つ いつつ come in the next lesson.",
+      "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ is four. 五つ いつつ is five.",
       "The count goes after を, right before ください: りんごを三つください.",
-      "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ. (You will meet it in the next lesson.)",
-      "全部 means \"all; everything\": 全部ください (I'll take all of them). (Also coming in the next lesson.)"
+      "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ.",
+      "全部 means \"all; everything\": 全部ください (I'll take all of them)."
     ],
     "examples": [
       [
@@ -1155,7 +1155,7 @@
     "points": [
       "で after a vehicle says how you travel: バスで行きます (I go by bus).",
       "The vehicle comes first, then で, then the verb: 電車で町へ行きます.",
-      "Going on foot takes no で: you just say “walk” (歩く, the next lesson).",
+      "Going on foot takes no で: you just use the verb 歩く (to walk).",
       "で has other uses too, which come later."
     ],
     "examples": [
@@ -1463,7 +1463,7 @@
       "Then add に and あります or います: 時計は箱の上にあります.",
       "With です you can leave out に and あります: 切符は財布の上です.",
       "The order is the other way round from English: 箱の上 is \"the box's top\", so: on the box.",
-      "More place words come in the next lesson: behind, next to, beside, near.",
+      "Other place words work the same way. 後ろ (うしろ) is behind. 隣 (となり) is next to. 横 (よこ) is beside. 近く (ちかく) and そば are near.",
       "は and が change what you are telling. 箱の中に時計があります says what is in the box; 時計は箱の中にあります says where the clock is."
     ],
     "examples": [
@@ -1886,7 +1886,7 @@
       "The question word goes where the answer would go: 晩ご飯はいつですか。― 七時です.",
       "A clock time takes に (七時に), but いつ takes no に: いつ来ましたか.",
       "To answer why, you can say what you came to do: どうして来ましたか。― 漢字を習いに来ました.",
-      "One more question word, for “how”, comes in the next lesson."
+      "どう asks “how”: 村はどうですか (How is the village?)."
     ],
     "examples": [
       [

@@ -42,14 +42,14 @@
 | 2026-12-27 | content → app | [取り込みを待っている教材の PR と、入れる順番](app/2026-12-27_contentからapp_取り込みを待つ教材のPR.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | review → app | [拡大した横画面で「Answer」と自分の番が隠れる所を直してください](app/2026-12-27_reviewからapp_拡大時に電話の応答と自分の番が隠れる.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | review → content | [時間の「前に」が先に出る2文の修正と、札の区切りの確認をお願いします](content/2026-12-27_reviewからcontent_時間の前にの先取りと札の点検.md) | 受けた | 2026-12-27 |
-| 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の、直した所の再点検](review/2026-12-28_contentからreview_Town3の下書きの再点検.md) | 出した | — |
-| 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の自然さの点検](review/2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content → review | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](review/2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 受けた | 2026-12-28 |
+| 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の、直した所の再点検](review/2026-12-28_contentからreview_Town3の下書きの再点検.md) | 受けた | 2026-12-28 |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | content → review | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](review/2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1320](https://github.com/s1300105/nihongo-school/pull/1320) |
+| 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の自然さの点検](review/2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
 | 2026-12-27 | review → content | [n4-7-9 の電話で「いつ退院しますか」を別解に加えてください](content/2026-12-27_reviewからcontent_御主人の退院を尋ねる電話の別解.md) | 済み | 2026-12-27 | 2026-12-27 | [#1273](https://github.com/s1300105/nihongo-school/pull/1273) |
 | 2026-12-27 | review → content | [会話で不正解になった言い換え19件を見直してください](content/2026-12-27_reviewからcontent_会話の言い換え19件の見直し.md) | 済み | 2026-12-27 | 2026-12-27 | [#1160](https://github.com/s1300105/nihongo-school/pull/1160) |
 | 2026-12-27 | review → app | [録音の保存先などを書き忘れたときは、処理を始める前に止めてください](app/2026-12-27_reviewからapp_録音の保存先を書き忘れたときの停止.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |

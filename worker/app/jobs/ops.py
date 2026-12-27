@@ -51,6 +51,7 @@ EXPORT_TABLES = {
     "place_runs": "student_id",
     "item_exposures": "student_id",
     "item_memory": "student_id",
+    "sentence_exposures": "student_id",
     "memory_reviews": "student_id",
     "speed_rounds": "student_id",
     "xp_events": "student_id",

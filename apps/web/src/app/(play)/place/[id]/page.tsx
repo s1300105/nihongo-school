@@ -40,7 +40,7 @@ export default async function PlaceLessonPage({ params, searchParams }: { params
   const [may, loaded] = await Promise.all([mayPlayPlace(s, id, lesson), loadPlaceLesson(s, id, lesson)]);
   if (!may) redirect("/home");
   if (!loaded || !loaded.exercises.length) notFound();
-  const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested);
+  const finish = finishPlaceLesson.bind(null, id, lesson, loaded.place.rank, loaded.items, loaded.tested, loaded.sentences);
   const exit = loaded.place.town.map ? `/home?town=${loaded.place.town.map}` : "/home";
   // The first time a place with a phone call is done, its character calls right away (answer, or later from Practice).
   const ring = lesson === 3 && loaded.plays === 0 && loaded.call ? `/call/${id}?ring=1` : undefined;

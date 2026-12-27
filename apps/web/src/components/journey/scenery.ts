@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Atmos } from "./atmos";
 
 /**
@@ -180,6 +181,11 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
     group.add(cloud);
   }
 
+  // Each material's hills, woods, billows, mountains and clouds drawn at once (docs/依頼/app/2026-12-27_assetsからapp_一人称の旅の描画負荷.md):
+  // one by one they were some 60 draws in each of the frame's passes (the picture, its contact shadows, its depth
+  // of field, the water's mirror), half of all on the journey.
+  together(group, [sky, field]);
+
   // Cherry petals drifting around the eye.
   const N = 700;
   const pos = new Float32Array(N * 3);
@@ -220,6 +226,51 @@ export function buildScenery(size: [number, number], rim?: { h: number } | null,
     (sky_.material as THREE.ShaderMaterial).uniforms.night.value = night;
   };
   return { group, update, tintSky, petals };
+}
+
+/**
+ * Draws the meshes of `group` (and of its groups, but those in `keep`) that share a material as one: copies of one
+ * shape as instances of it, different shapes merged into one, in slices round the region so that what is behind the
+ * eye is still left out. They stand still: nothing changes but the number of draws.
+ */
+const SLICES = 8;
+function together(group: THREE.Group, keep: THREE.Object3D[]) {
+  group.updateMatrixWorld(true);
+  const byMaterial = new Map<string, { material: THREE.Material; meshes: THREE.Mesh[] }>();
+  const where = new THREE.Vector3();
+  group.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || keep.includes(m) || Array.isArray(m.material)) return;
+    // in eight slices round the middle, so that those behind are still left out
+    m.getWorldPosition(where);
+    const slice = Math.floor(((Math.atan2(where.z, where.x) + Math.PI) / (Math.PI * 2)) * SLICES) % SLICES;
+    const key = `${m.material.uuid} ${slice}`;
+    const e = byMaterial.get(key) ?? { material: m.material, meshes: [] };
+    e.meshes.push(m);
+    byMaterial.set(key, e);
+  });
+  const inverse = group.matrixWorld.clone().invert();
+  for (const { material, meshes } of byMaterial.values()) {
+    if (meshes.length < 2) continue;
+    const at = meshes.map((m) => inverse.clone().multiply(m.matrixWorld));
+    let one: THREE.Mesh;
+    if (meshes.every((m) => m.geometry === meshes[0].geometry)) {
+      const many = new THREE.InstancedMesh(meshes[0].geometry, material, meshes.length);
+      at.forEach((a, i) => many.setMatrixAt(i, a));
+      many.computeBoundingSphere();
+      one = many;
+    } else {
+      const merged = mergeGeometries(meshes.map((m, i) => m.geometry.clone().applyMatrix4(at[i])));
+      if (!merged) continue;
+      one = new THREE.Mesh(merged, material);
+    }
+    one.castShadow = meshes[0].castShadow;
+    one.receiveShadow = meshes[0].receiveShadow;
+    for (const m of meshes) m.removeFromParent();
+    group.add(one);
+  }
+  // the clouds' groups, now empty
+  for (const g of [...group.children]) if ((g as THREE.Group).isGroup && g.children.length === 0) g.removeFromParent();
 }
 
 function petalTexture() {

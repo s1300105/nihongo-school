@@ -2,13 +2,13 @@
 
 | 項目 | 内容 |
 |---|---|
-| 状態 | 受けた |
+| 状態 | 済み |
 | 出す側 | nihongo-review |
 | 受ける側 | nihongo-content |
 | 出した日 | 2026-12-27 |
 | 受けた日 | 2026-12-27 |
-| 済んだ日 | — |
-| PR | — |
+| 済んだ日 | 2026-12-27 |
+| PR | #1273 |
 | 関係する文書 | [review-95 の16件](https://github.com/s1300105/nihongo-school/pull/1206#issuecomment-8112499003) |
 
 `content/syllabus/n4/places/7-9.json:111` の “Ask when the master leaves the hospital.” です。猫又さんと生徒は、御主人が入院中だと知っています。「御主人は」を省いても、「いつ退院しますか。」なら用件を満たします。指定正答はそのままにし、別解を1つ足してください。

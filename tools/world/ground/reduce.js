@@ -2,16 +2,19 @@
 // Keep the original quantized samples, including the encoded octahedral normals.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
-import { MeshoptDecoder as decoder, MeshoptEncoder as encoder, MeshoptSimplifier as simplifier } from "meshoptimizer";
+import { MeshoptDecoder as decoder, MeshoptEncoder as encoder } from "meshoptimizer";
 
-await Promise.all([decoder.ready, encoder.ready, simplifier.ready]);
+await Promise.all([decoder.ready, encoder.ready]);
 const [, , manifest, ...files] = process.argv;
-const { road } = JSON.parse(readFileSync(manifest));
+const colorLimit = Number(process.env.GROUND_COLOR_LIMIT ?? "0.01");
+assert(colorLimit > 0 && colorLimit <= 0.015);
+const { road, places } = JSON.parse(readFileSync(manifest));
 const ext = (view) => view.extensions.EXT_meshopt_compression;
 const pad = (size) => (4 - (size % 4)) % 4;
 
 // Test the original half-metre samples under each replacement triangle.
-// A small simplifier error alone does not rule out folds on steep banks.
+// Collapse only along existing edges. Check the whole new fan against the
+// original grid, so errors cannot accumulate over several passes.
 function simplify(indices, positions, attrs, lock) {
   const grid = new Map();
   const coord = (i, axis) => Math.round(positions[3 * i + axis] * 2);
@@ -22,50 +25,77 @@ function simplify(indices, positions, attrs, lock) {
   const area = (a, b, c) => delta(b, a, 0) * delta(c, a, 2) - delta(c, a, 0) * delta(b, a, 2);
   const sign = Math.sign(area(indices[0], indices[1], indices[2]));
 
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const [out] = simplifier.simplifyWithAttributes(
-      indices,
-      positions,
-      3,
-      attrs,
-      6,
-      [0.15, 0.15, 0.15, 0.35, 0.35, 0.35],
-      lock,
-      Math.floor((indices.length * 0.35) / 3) * 3,
-      0.006,
-      ["LockBorder", "ErrorAbsolute"],
-    );
-    let ok = true;
-    for (let t = 0; t < out.length; t += 3) {
-      const a = out[t],
-        b = out[t + 1],
-        c = out[t + 2],
-        det = area(a, b, c);
-      const x0 = Math.min(coord(a, 0), coord(b, 0), coord(c, 0));
-      const x1 = Math.max(coord(a, 0), coord(b, 0), coord(c, 0));
-      const z0 = Math.min(coord(a, 2), coord(b, 2), coord(c, 2));
-      const z1 = Math.max(coord(a, 2), coord(b, 2), coord(c, 2));
-      let bad = sign * det < 0.12;
-      for (let x = x0; x <= x1 && !bad; x++)
-        for (let z = z0; z <= z1; z++) {
-          const i = grid.get(key(x, z));
-          if (i === undefined || i === a || i === b || i === c) continue;
-          const u = area(a, i, c) / det,
-            v = area(a, b, i) / det;
-          if (u < -1e-6 || v < -1e-6 || u + v > 1.000001) continue;
-          if (Math.abs(delta(i, a, 1) - u * delta(b, a, 1) - v * delta(c, a, 1)) > 0.005) bad = true;
+  // Each incident triangle is shared by the three vertex sets.
+  const rings = Array.from(lock, () => new Set());
+  const add = (tri) => {
+    for (const i of tri) rings[i].add(tri);
+  };
+  for (let i = 0; i < indices.length; i += 3) add(Array.from(indices.subarray(i, i + 3)));
+  for (const edge of boundary(indices)) lock[edge % 65536] = 1;
+  // One is the inclusive limit for each of height, normal and color.
+  function error(a, b, c) {
+    const det = area(a, b, c);
+    if (sign * det < 0.12) return Infinity;
+    const x0 = Math.min(coord(a, 0), coord(b, 0), coord(c, 0)),
+      x1 = Math.max(coord(a, 0), coord(b, 0), coord(c, 0));
+    const z0 = Math.min(coord(a, 2), coord(b, 2), coord(c, 2)),
+      z1 = Math.max(coord(a, 2), coord(b, 2), coord(c, 2));
+    if (x1 - x0 > 10 || z1 - z0 > 10) return Infinity;
+    let score = 0;
+    for (let x = x0; x <= x1; x++)
+      for (let z = z0; z <= z1; z++) {
+        const i = grid.get(key(x, z));
+        if (i === undefined || i === a || i === b || i === c) continue;
+        const u = area(a, i, c) / det,
+          v = area(a, b, i) / det;
+        if (u < -1e-6 || v < -1e-6 || u + v > 1.000001) continue;
+        score = Math.max(score, Math.abs(delta(i, a, 1) - u * delta(b, a, 1) - v * delta(c, a, 1)) / 0.005);
+        if (score > 1) return Infinity;
+        for (let k = 0; k < 6; k++) {
+          const d = attrs[6 * i + k] - ((1 - u - v) * attrs[6 * a + k] + u * attrs[6 * b + k] + v * attrs[6 * c + k]);
+          score = Math.max(score, Math.abs(d) / (k < 3 ? 0.02 : colorLimit));
         }
-      if (!bad) continue;
-      ok = false;
-      for (let x = x0 - 1; x <= x1 + 1; x++)
-        for (let z = z0 - 1; z <= z1 + 1; z++) {
-          const i = grid.get(key(x, z));
-          if (i !== undefined) lock[i] = 1;
-        }
-    }
-    if (ok) return out;
+      }
+    return score;
   }
-  return indices;
+  // Prefer flat patches first. Revisit neighbors after late collapses.
+  for (const threshold of [0.25, 0.5, 0.75, 1, 1, 1]) {
+    for (let i = 0; i < lock.length; i++) {
+      if (lock[i] || !rings[i].size) continue;
+      // Directed opposite edges form the perimeter of the fan.
+      const edges = [];
+      for (const tri of rings[i]) {
+        const j = tri.indexOf(i);
+        edges.push([tri[(j + 1) % 3], tri[(j + 2) % 3]]);
+      }
+      let best = threshold,
+        to = -1,
+        distance = Infinity;
+      for (const [a] of edges) {
+        let score = 0;
+        for (const [b, c] of edges) {
+          if (a === b || a === c) continue;
+          score = Math.max(score, error(a, b, c));
+          if (score > best) break;
+        }
+        const length = delta(a, i, 0) ** 2 + delta(a, i, 2) ** 2;
+        if (score < best || (score === best && length < distance)) {
+          to = a;
+          best = score;
+          distance = length;
+        }
+      }
+      if (to < 0) continue;
+      for (const tri of rings[i]) for (const j of tri) if (i !== j) rings[j].delete(tri);
+      rings[i].clear();
+      for (const [b, c] of edges) if (to !== b && to !== c) add([to, b, c]);
+    }
+  }
+  const result = [];
+  for (let i = 0; i < rings.length; i++) for (const tri of rings[i]) if (tri[0] === i) result.push(...tri);
+  assert(result.length <= indices.length);
+  for (let j = 0; j < result.length; j += 3) assert(error(result[j], result[j + 1], result[j + 2]) <= 1);
+  return Uint32Array.from(result);
 }
 
 // Directed boundary edges must survive exactly, including every tile seam.
@@ -136,7 +166,12 @@ function reduce(file) {
     const x = positions[3 * i],
       y = positions[3 * i + 1],
       z = positions[3 * i + 2];
-    if (Math.abs(y + 0.3) < 0.12 || road.some(([a, , b]) => (x - a) ** 2 + (z - b) ** 2 < 2 ** 2)) lock[i] = 1;
+    if (
+      Math.abs(y + 0.3) < 0.12 ||
+      places.some(({ at: [a, b] }) => (x - a) ** 2 + (z - b) ** 2 < 1.5 ** 2) ||
+      road.some(([a, , b]) => (x - a) ** 2 + (z - b) ** 2 < 2 ** 2)
+    )
+      lock[i] = 1;
   }
 
   // Indices for several materials can share a view. Splice only the ground range.

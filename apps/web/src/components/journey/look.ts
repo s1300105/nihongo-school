@@ -252,6 +252,19 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
   };
 }
 
+/** The most points the map is drawn with (the picture's own pixels). A wide map on a fine screen would otherwise cost
+ * several times what it did in its small frame; docs/軽さと品質.md, 地図の描画. */
+const MOST_POINTS = 2_000_000;
+
+/**
+ * How many points are drawn to one pixel of the page: the screen's own, up to 2, and on the map fewer when it is large
+ * (never under one to a pixel, unless the screen itself has fewer). The journey, full screen for a few seconds, keeps its own.
+ */
+export function pixelRatio(screen: number, w: number, h: number, journey: boolean) {
+  const own = Math.min(screen, 2);
+  return journey ? own : Math.min(own, Math.max(1, Math.sqrt(MOST_POINTS / Math.max(1, w * h))));
+}
+
 const QUALITIES: Quality[] = ["high", "medium", "low"];
 /** Where the device keeps the quality it had to step down to, and how long before high is tried again. */
 const QUALITY_KEY = "map-quality";

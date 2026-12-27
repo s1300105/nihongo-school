@@ -30,14 +30,14 @@
 | 2026-12-26 | app → content | [「から始まる」の説明と、不自然な例文 2 つを直してほしい](content/2026-12-26_appからcontent_から始まるの説明と不自然な例文2つ.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | app → review | [宣伝の動画の名前を「Kappily」に変えてほしい](review/2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 作業中 | 2026-12-26 |
-| 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 出した | — |
 | 2026-12-27 | app → assets | [単語の絵「会社」が家に見えるのを直してほしい](assets/2026-12-27_appからassets_会社の絵が家に見える.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [教材の文書と道具の、単位の呼び名を英語（Chapter など）にそろえてください](content/2026-12-27_appからcontent_教材の単位の呼び名を英語にそろえる.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [文法の説明の「next lesson」を、Lesson の分け方に左右されない言い方にしてください](content/2026-12-27_appからcontent_説明の中のnext_lessonの言い回し.md) | 受けた | 2026-12-27 |
-| 2026-12-27 | app → review | [#1207（録音の道具の直し）の再点検をお願いします](review/2026-12-27_appからreview_1207の再点検.md) | 受けた | 2026-12-27 |
+| 2026-12-27 | app → review | [#1234（話す答えの採点の直し）の点検をお願いします](review/2026-12-27_appからreview_1234の話す採点の点検.md) | 出した | — |
 | 2026-12-27 | assets → app | [N5の峠を旅するとき、雲の下端が横線になるのを直してほしい](app/2026-12-27_assetsからapp_N5の峠で雲の下端が横線になる.md) | 受けた | 2026-12-27 |
-| 2026-12-27 | content → review | [茶畑の里（Town 4）に足した例文（#1204・#1212・#1218）の点検](review/2026-12-27_contentからreview_茶畑の里の例文の点検.md) | 受けた | 2026-12-27 |
+| 2026-12-27 | review → app | [review-97 の次に進める仕事を足してください](app/2026-12-27_reviewからapp_review97の次の計画.md) | 出した | — |
 | 2026-12-27 | review → app | [たぬきの「十時半」の聞き直しをお願いします](app/2026-12-27_reviewからapp_十時半の聞き直し.md) | 出した | — |
+| 2026-12-27 | review → app | [nihongo-review の点検に本番 Web での操作確認を加えてください](app/2026-12-27_reviewからapp_本番Webの操作確認を点検に加える.md) | 出した | — |
 | 2026-12-27 | review → app | [n4-7-9 の電話で、誰がいつ退院するかを取り違えないようにしてください](app/2026-12-27_reviewからapp_退院の時期と相手を区別する採点.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | review → content | [n4-7-9 の電話で「いつ退院しますか」を別解に加えてください](content/2026-12-27_reviewからcontent_御主人の退院を尋ねる電話の別解.md) | 受けた | 2026-12-27 |
 
@@ -52,6 +52,7 @@
 | 2026-12-27 | review → app | [review-94 の次に進める仕事を足してください](app/2026-12-27_reviewからapp_review94の次の計画.md) | 済み | 2026-12-27 | 2026-12-27 | — |
 | 2026-12-27 | review → app | [review-92 の次に進める仕事を足してください](app/2026-12-27_reviewからapp_review92の次の計画.md) | 済み | 2026-12-27 | 2026-12-27 | [#1174](https://github.com/s1300105/nihongo-school/pull/1174) |
 | 2026-12-27 | review → app | [n5-3 の「町」と「何時」の録音を文と札でそろえてください](app/2026-12-27_reviewからapp_n5-3の町と何時の録音.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
+| 2026-12-27 | content → review | [茶畑の里（Town 4）に足した例文（#1204・#1212・#1218）の点検](review/2026-12-27_contentからreview_茶畑の里の例文の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1204](https://github.com/s1300105/nihongo-school/pull/1204)・[#1212](https://github.com/s1300105/nihongo-school/pull/1212)・[#1218](https://github.com/s1300105/nihongo-school/pull/1218) |
 | 2026-12-27 | content → review | [単語カードの説明の残り 22 件（#1093 に追加）の点検](review/2026-12-27_contentからreview_単語カードの説明の残り22件の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1093](https://github.com/s1300105/nihongo-school/pull/1093) |
 | 2026-12-27 | content → review | [会話の言い換えを足した直し（#1160）の点検](review/2026-12-27_contentからreview_会話の言い換えの別解の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1160](https://github.com/s1300105/nihongo-school/pull/1160) |
 | 2026-12-27 | content → review | [「から始まる」の説明と、例文 2 つの直し（#1122）の点検](review/2026-12-27_contentからreview_から始まるの説明と例文2つの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1122](https://github.com/s1300105/nihongo-school/pull/1122) |
@@ -68,6 +69,7 @@
 | 2026-12-27 | app → review | [市場町の出題のルール（#1197）の 2 回目の直しの再点検](review/2026-12-27_appからreview_市場町の出題ルールの2回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1197](https://github.com/s1300105/nihongo-school/pull/1197) |
 | 2026-12-27 | app → review | [#1166 で作り直した録音のうち、高低が気になる 21 本の試聴](review/2026-12-27_appからreview_作り直した録音の気になる21本の試聴.md) | 済み | 2026-12-27 | 2026-12-27 | [#1166](https://github.com/s1300105/nihongo-school/pull/1166) |
 | 2026-12-27 | app → review | [録音の道具の直しの点検](review/2026-12-27_appからreview_1207の録音の道具の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1207](https://github.com/s1300105/nihongo-school/pull/1207) |
+| 2026-12-27 | app → review | [#1207（録音の道具の直し）の再点検をお願いします](review/2026-12-27_appからreview_1207の再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1207](https://github.com/s1300105/nihongo-school/pull/1207) |
 | 2026-12-27 | app → review | [アカウントを選ぶ画面のログインのやり直しの点検](review/2026-12-27_appからreview_1187のアカウントを選ぶ画面の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1187](https://github.com/s1300105/nihongo-school/pull/1187) |
 | 2026-12-27 | app → review | [使わなくなったデータベースの関数を消す直しの点検](review/2026-12-27_appからreview_1180の使わない関数を消す点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1180](https://github.com/s1300105/nihongo-school/pull/1180) |
 | 2026-12-27 | app → review | [#1171 の直しの再点検](review/2026-12-27_appからreview_1171の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1171](https://github.com/s1300105/nihongo-school/pull/1171) |
@@ -78,6 +80,7 @@
 | 2026-12-27 | app → review | [#1084 の 2 回目の直しの再点検](review/2026-12-27_appからreview_1084の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 4 回目の直しの再点検](review/2026-12-27_appからreview_1084の4回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
 | 2026-12-27 | app → review | [#1084 の 3 回目の直しの再点検](review/2026-12-27_appからreview_1084の3回目の直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1084](https://github.com/s1300105/nihongo-school/pull/1084) |
+| 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-26 | review → content | [電話と道の会話の別解を点検してください](content/2026-12-26_reviewからcontent_電話と道の会話の別解40場面.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [雨の「降りました」と「何の毛」の読みを指定してください](content/2026-12-26_reviewからcontent_雨の降りましたと何の毛の読み.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |
 | 2026-12-26 | review → content | [復習の「ありがとう」と「間に」を見直してください](content/2026-12-26_reviewからcontent_復習の引用と間に.md) | 済み | 2026-12-26 | 2026-12-26 | [#1047](https://github.com/s1300105/nihongo-school/pull/1047) |

@@ -176,7 +176,7 @@
     ["財布のお金はいくらですか。", "How much money is in the wallet?"],
     ["財布のお金は二千円です。", "The money in the wallet is 2,000 yen."],
     ["かっぱさんのお金はどこですか。", "Where is Kappa's money?"],
-    ["お金は全部たぬきさんのお金です。", "The money is all Tanuki's."],
+    ["このお金は田中さんのお金です。", "This money is Tanaka's."],
     ["これは店のお金です。", "This is the shop's money."],
     ["お金はそこですか。", "Is the money there?"],
     ["いらっしゃいませ。卵は安いですよ。", "Welcome. The eggs are cheap.", ["いらっしゃいませ。卵は安いです。"]],

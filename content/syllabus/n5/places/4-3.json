@@ -33,7 +33,7 @@
     ["晩ご飯は何ですか。", "What's for dinner?"],
     ["晩ご飯に魚を食べました。", "I had fish for dinner.", ["魚を晩ご飯に食べました。"]],
     ["晩ご飯は何時ですか。", "What time is dinner?"],
-    ["晩ご飯の前に、野菜を洗います。", "I wash the vegetables before dinner.", ["野菜を晩ご飯の前に洗います。"]],
+    ["五時に晩ご飯の野菜を洗います。", "I wash the vegetables for dinner at 5:00.", ["晩ご飯の野菜を五時に洗います。"]],
     ["夜は村の店は休みです。", "At night the village shop is closed."],
     ["夜の電車は何時ですか。", "What time is the night train?"],
     ["夜はお茶の会社も休みです。", "At night the green tea company is closed too."],

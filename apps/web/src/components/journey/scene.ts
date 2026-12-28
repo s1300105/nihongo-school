@@ -19,13 +19,17 @@ import { KAPPA_W, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } fr
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
 import { placeStart } from "./squares";
-import { bakeAhead, bakeFor, dressMaterial } from "./surfaces";
+import { bakeAhead, bakeFor, dressMaterial, paintBy, paintFor } from "./surfaces";
 import { createWorld } from "./world";
 
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
 const FADE = 0.45; // seconds to fade through white between the map and the journey
+/** A journey starts without what has not come of its way after this long (seconds), and how much of that is kept for
+ * putting it together (and painting what the worker has not). */
+const LEAVE_BY = 6;
+const TO_BUILD = 1.5;
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
@@ -308,6 +312,7 @@ export function startScene({
     free,
     showing: () => open,
     awaited: () => !around && moved(),
+    paint: paintFor,
     prepare: (m) => (dressed.has(m as THREE.MeshStandardMaterial) ? [] : bakeFor(m.name)),
     base: `/world/${regionId}`,
     tiles: region.tiles,
@@ -746,7 +751,11 @@ export function startScene({
     const along: THREE.Vector3[] = [];
     const steps = Math.max(2, Math.ceil((Math.abs(trip.to - trip.from) * length) / 8));
     for (let k = 0; k <= steps; k++) along.push(road.getPointAt(trip.from + ((trip.to - trip.from) * k) / steps));
-    const go = () => (routeReady = true); // (if some fail to load, the journey goes on without them)
+    const inTime = paintBy((LEAVE_BY - TO_BUILD) * 1000);
+    const go = () => {
+      routeReady = true; // (if some fail to load, the journey goes on without them)
+      inTime();
+    };
     world.want(along, 40).then(go, go);
   };
   skip.current = () => {
@@ -963,7 +972,7 @@ export function startScene({
       if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
       if (f >= 1) {
         if (phase.kind === "to-journey") {
-          if (routeReady || phase.t > 6) enterJourney(); // (a slow network: go anyway after a while)
+          if (routeReady || phase.t > LEAVE_BY) enterJourney(); // (a slow network: go anyway after a while)
         } else if (phase.kind === "to-map") leaveJourney();
         else phase = { kind: "map" };
       }

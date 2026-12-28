@@ -92,7 +92,7 @@
   ],
   "homework": [
     ["店の入口は[何]ですか。", "どこ", "誰", "Where is the shop's entrance?", "pair: どこ / 何"],
-    ["先生は[あれ]です。", "あそこ", "ここ", "The teacher is over there.", "pair: あそこ:place / あれ:thing"],
+    ["[あれ]の店は安いです。", "あそこ", "ここ", "The shop over there is cheap.", "pair: あそこ:place / あれ:thing"],
     ["[ここ]は出口ですか。", "あそこ", "どこ", "Is that place over there the exit?", "pair: あそこ / ここ"]
   ],
   "translate": [

@@ -25,14 +25,12 @@
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-25 | app → content | [新しい語を主役にした例文を、N5 の町3 から増やしてほしい](content/2026-12-25_appからcontent_新しい語を主役にした例文を町3から増やす.md) | 受けた | 2026-12-26 |
-| 2026-12-26 | app → assets | [単語の絵「デパート」が学校に見えるのを直してほしい](assets/2026-12-26_appからassets_デパートの絵が学校に見える.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | app → assets | [町の地図の上の河童とゲストに、その場の動きを足してほしい](assets/2026-12-26_appからassets_地図の上の河童とゲストの動き.md) | 受けた | 2026-12-26 |
 | 2026-12-26 | app → review | [宣伝の動画の名前を「Kappily」に変えてほしい](review/2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
 | 2026-12-26 | content → app | [町3 の例文と練習の回の取り込みと、用件が抜けても通る採点の直し](app/2026-12-26_contentからapp_町3の取り込みと用件が抜けても通る採点.md) | 作業中 | 2026-12-26 |
-| 2026-12-27 | app → assets | [単語の絵「会社」が家に見えるのを直してほしい](assets/2026-12-27_appからassets_会社の絵が家に見える.md) | 受けた | 2026-12-27 |
 | 2026-12-27 | app → content | [練習の例文の妖怪の名前を、日本人の名前（田中さん など）に替えてください](content/2026-12-27_appからcontent_練習の例文を日本人の名前にする.md) | 作業中 | 2026-12-27 |
 | 2026-12-28 | app → content | [n5-2-1〜2-3 の例文を点検済みの文に入れ替え、「三つ三百円です」の形をなくしてほしい](content/2026-12-28_appからcontent_n5-2-1から2-3の例文の入れ替えと個数と値段の言い方.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | app → review | [#1360（町の入口：模様を Web Worker で描く）を点検してほしい](review/2026-12-28_appからreview_1360の模様を裏側で描く.md) | 受けた | 2026-12-28 |
+| 2026-12-28 | review → app | [review-100 の次に進められる点検を計画に足してください](app/2026-12-28_reviewからapp_review100の次の計画.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -46,6 +44,7 @@
 | 2026-12-28 | content → review | [N4 の例文の名前（#1343・#1344）の点検](review/2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の自然さの点検](review/2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
 | 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の、直した所の再点検](review/2026-12-28_contentからreview_Town3の下書きの再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
+| 2026-12-28 | app → review | [#1360（町の入口：模様を Web Worker で描く）を点検してほしい](review/2026-12-28_appからreview_1360の模様を裏側で描く.md) | 済み | 2026-12-28 | 2026-12-28 | [#1360](https://github.com/s1300105/nihongo-school/pull/1360) |
 | 2026-12-28 | app → review | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](review/2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 済み | 2026-12-28 | 2026-12-28 | [#1332](https://github.com/s1300105/nihongo-school/pull/1332) |
 | 2026-12-28 | app → content | [市場町の、例文以外の文（宿題・単語カード・翻訳・作文・会話）の自然さを確かめてほしい](content/2026-12-28_appからcontent_市場町の例文以外の文の自然さ.md) | 済み | 2026-12-28 | 2026-12-28 | [#1350](https://github.com/s1300105/nihongo-school/pull/1350)、[#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
 | 2026-12-27 | review → content | [時間の「前に」が先に出る2文の修正と、札の区切りの確認をお願いします](content/2026-12-27_reviewからcontent_時間の前にの先取りと札の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1295](https://github.com/s1300105/nihongo-school/pull/1295) |
@@ -119,6 +118,7 @@
 | 2026-12-27 | app → content | [n5-3-3 の電話で、「かっぱさんも来ます」を誤答に足してください](content/2026-12-27_appからcontent_n5-3-3の電話に来ますの誤答を足す.md) | 済み | 2026-12-27 | 2026-12-27 | [#1273](https://github.com/s1300105/nihongo-school/pull/1273) |
 | 2026-12-27 | app → content | [n5-2-7 の例文を、最終点検を通った 60 文に入れ替えてほしい](content/2026-12-27_appからcontent_n5-2-7の例文を60文に入れ替える.md) | 済み | 2026-12-28 | 2026-12-28 | [#1336](https://github.com/s1300105/nihongo-school/pull/1336) |
 | 2026-12-27 | app → content | [#1273 に main を取り込んで、CI を通してほしい](content/2026-12-27_appからcontent_1273にmainを取り込む.md) | 済み | 2026-12-27 | 2026-12-27 | [#1273](https://github.com/s1300105/nihongo-school/pull/1273) |
+| 2026-12-27 | app → assets | [単語の絵「会社」が家に見えるのを直してほしい](assets/2026-12-27_appからassets_会社の絵が家に見える.md) | 済み | 2026-12-27 | 2026-12-27 | [#1126](https://github.com/s1300105/nihongo-school/pull/1126) |
 | 2026-12-27 | app → assets | [#1223 の「雲が一瞬で薄くなる」直しを実機で再点検してほしい](assets/2026-12-27_appからassets_1223の雲が一瞬で消える直しの再点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-27 | app → assets | [#1223（峠の雲を地面で薄れさせる）を実機の GPU で確かめてほしい](assets/2026-12-27_appからassets_1223の峠の雲を実機で確かめる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1223](https://github.com/s1300105/nihongo-school/pull/1223) |
 | 2026-12-27 | app → assets | [#1098 に main を取り込み、計画の行を合わせてほしい](assets/2026-12-27_appからassets_1098の計画の行を合わせる.md) | 済み | 2026-12-27 | 2026-12-27 | [#1098](https://github.com/s1300105/nihongo-school/pull/1098) |
@@ -154,6 +154,7 @@
 | 2026-12-26 | app → content | [「から始まる」の説明と、不自然な例文 2 つを直してほしい](content/2026-12-26_appからcontent_から始まるの説明と不自然な例文2つ.md) | 済み | 2026-12-27 | 2026-12-27 | [#1122](https://github.com/s1300105/nihongo-school/pull/1122) |
 | 2026-12-26 | app → assets | [電話で話している間の口の動きと、ゲストのうなずきを作ってほしい](assets/2026-12-26_appからassets_電話で話す口の動きとゲストのうなずき.md) | 済み | 2026-12-26 | 2026-12-27 | [#1139](https://github.com/s1300105/nihongo-school/pull/1139)・[#1141](https://github.com/s1300105/nihongo-school/pull/1141)（組み込み依頼 [#1140](https://github.com/s1300105/nihongo-school/pull/1140)・[#1142](https://github.com/s1300105/nihongo-school/pull/1142)） |
 | 2026-12-26 | app → assets | [レッスンで答えたときの河童の反応を増やしてほしい](assets/2026-12-26_appからassets_レッスンの答えへの河童の反応を増やす.md) | 済み | 2026-12-26 | 2026-12-27 | [#1144](https://github.com/s1300105/nihongo-school/pull/1144)・[#1146](https://github.com/s1300105/nihongo-school/pull/1146)（組み込み依頼 [#1145](https://github.com/s1300105/nihongo-school/pull/1145)・[#1147](https://github.com/s1300105/nihongo-school/pull/1147)） |
+| 2026-12-26 | app → assets | [単語の絵「デパート」が学校に見えるのを直してほしい](assets/2026-12-26_appからassets_デパートの絵が学校に見える.md) | 済み | 2026-12-27 | 2026-12-27 | [#1126](https://github.com/s1300105/nihongo-school/pull/1126) |
 | 2026-12-26 | app → assets | [アプリのアイコンの案を 3 つ作ってほしい](assets/2026-12-26_appからassets_アプリのアイコンの案.md) | 済み | 2026-12-26 | 2026-12-27 | [#1163](https://github.com/s1300105/nihongo-school/pull/1163) |
 | 2026-12-25 | review → content | [会話だけで場面と話のつながりが分かるようにしてほしい](content/2026-12-25_reviewからcontent_魚の競争と灯台と日記の会話.md) | 済み | 2026-12-25 | 2026-12-25 | [[#950](https://github.com/s1300105/nihongo-school/pull/950)](https://github.com/s1300105/nihongo-school[#950](https://github.com/s1300105/nihongo-school/pull/950)) |
 | 2026-12-25 | review → content | [宿場町の財布の持ち主の呼び名と、猫又の口調の決まりをそろえてほしい](content/2026-12-25_reviewからcontent_宿場町の客と猫又の口調.md) | 済み | 2026-12-25 | 2026-12-25 | [#914](https://github.com/s1300105/nihongo-school/pull/914) |

@@ -38,8 +38,7 @@
     ["箸はどこですか。", "Where are the chopsticks?"],
     ["この箸はいくらですか。", "How much are these chopsticks?"],
     ["私の箸はどれですか。", "Which ones are my chopsticks?"],
-    ["箸はあそこですよ。", "The chopsticks are over there."],
-    ["この箸は小さいですね。", "These chopsticks are small, aren't they?"]
+    ["箸はあそこですよ。", "The chopsticks are over there."]
   ],
   "スプーン": [
     ["すみません、スプーンはどこですか。", "Excuse me, where are the spoons?"],

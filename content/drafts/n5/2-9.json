@@ -9,16 +9,15 @@
     ["どの箸を買いますか。", "Which chopsticks will you buy?"]
   ],
   "売る": [
-    ["たぬきさんは何を売りますか。", "What does Tanuki sell?"],
-    ["たぬきさんは野菜と果物を売ります。", "Tanuki sells vegetables and fruit."],
-    ["山田さんはパンを売ります。", "Yamada sells bread."],
-    ["この大きいお皿を売ります。", "I'm going to sell this big plate."]
+    ["この大きいお皿を売ります。", "I'm going to sell this big plate."],
+    ["何を売りますか。", "What are you going to sell?"],
+    ["これを全部売ります。", "I'm going to sell all of these."],
+    ["この箱を売ります。", "I'm going to sell this box."]
   ],
   "食べる": [
     ["何を食べますか。", "What will you eat?"],
     ["魚を食べますか。", "Do you eat fish?"],
     ["私は辛いカレーを食べます。", "I'll eat the spicy curry."],
-    ["山田さんはパンを食べます。", "Yamada eats bread."],
     ["肉を食べますか、魚を食べますか。", "Will you eat meat or fish?"],
     ["みかんを二つ食べます。", "I'll eat two mandarin oranges."],
     ["お菓子を食べますか。", "Will you have some sweets?"]
@@ -28,7 +27,6 @@
     ["水を飲みます。", "I'll drink water."],
     ["お茶を飲みますか。", "Will you have some green tea?"],
     ["コーヒーを飲みますか、紅茶を飲みますか。", "Will you drink coffee or black tea?"],
-    ["中村さんはお茶を飲みます。", "Nakamura drinks green tea."],
     ["私は牛乳を飲みます。", "I drink milk."]
   ],
   "買い物": [

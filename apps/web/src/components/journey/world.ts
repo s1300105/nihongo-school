@@ -15,6 +15,16 @@ import { inTurns } from "./turns";
  * held up (a town's batches take some 70 ms together). Each piece in a batch (a tile's part, a copy of a tree) is left out when it is off screen.
  */
 
+/** How far a tile's ground runs over its edges (metres). */
+const LAP = 0.02;
+
+/** Makes a tile's ground a little wider than the tile. Each file rounds its own points, so the edges of two tiles are
+ * some millimetres apart, and the bright sky showed between them as a thin line along the ground. */
+export function widened([x0, z0, x1, z1]: TileInfo["rect"]) {
+  const [w, d] = [1 + (2 * LAP) / (x1 - x0), 1 + (2 * LAP) / (z1 - z0)];
+  return new THREE.Matrix4().makeScale(w, 1, d).setPosition(((x0 + x1) / 2) * (1 - w), 0, ((z0 + z1) / 2) * (1 - d));
+}
+
 export type TileInfo = { id: string; file: string; rect: [number, number, number, number]; bytes?: number };
 /** Where one copy stands: x, y, z, turn about the vertical, scale, variant. */
 type Copy = [number, number, number, number, number, number];
@@ -320,6 +330,7 @@ export function createWorld(o: WorldOptions) {
           if (typeof m.userData.kit === "string") t.copies = JSON.parse(m.userData.kit);
         });
         t.parts = partsOf(gltf.scene);
+        for (const p of t.parts) if (p.material.name === "ground") p.matrix.premultiply(widened(t.info.rect));
         dirty = true;
       })
       .catch((e) => {

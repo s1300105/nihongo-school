@@ -9,6 +9,7 @@ import { buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
 import { leaving, pageHeld, whenFree } from "./hold";
+import { createLand } from "./land";
 import { adapt, createLook, drawsOnProcessor, pixelRatio, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { clearKappa, glide, overHead } from "./marker";
@@ -251,6 +252,8 @@ export function startScene({
   scene.add(townAir.group);
   airy.push(townAir.group);
   const finish = createLook(renderer, scene, camera, airy, [townAir.soft]);
+  // Where clouds drift through the town: how high the land lies under them, for them to fade into it.
+  const land = townAir.soft.children.length ? createLand(renderer, scene, region.size) : null;
   finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
   const first = forced ?? (drawsOnProcessor(renderer) ? "low" : savedQuality());
   finish.quality = first;
@@ -311,6 +314,7 @@ export function startScene({
     kit: region.kit,
     scene,
     dress: (mesh) => {
+      land?.changed(last);
       const mats = [mesh.material].flat() as THREE.MeshStandardMaterial[];
       mesh.receiveShadow = true; // (water and grass cast none: see nature)
       if (mats.some((m) => m.name === "soil")) {
@@ -333,6 +337,7 @@ export function startScene({
       for (const m of [mesh.material].flat()) openOver(m);
     },
     release: (mesh) => {
+      land?.changed(last);
       drop(airy, mesh);
       drop(sides, mesh);
     },
@@ -908,6 +913,7 @@ export function startScene({
     if (!ready3d || held() || resting()) return;
     drew = true;
     if (finish.whole) settled = true;
+    if (!finish.fades) land?.update(last, [...airy, kappa, yokai].filter((o) => o !== null));
     const scale = MIRROR[finish.quality];
     const open = opening.value;
     opening.value = 0; // (the water shows things whole)
@@ -1268,6 +1274,7 @@ export function startScene({
       freeScene(scene);
       world.dispose();
       finish.dispose();
+      land?.dispose();
       nature.dispose();
       sky.dispose();
       sun.dispose();

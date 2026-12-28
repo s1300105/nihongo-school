@@ -265,6 +265,10 @@ export function createLook(renderer: THREE.WebGLRenderer, scene: THREE.Scene, ca
     get whole() {
       return whole && !sketching;
     },
+    /** Whether the contact shadows' depth is there for the clouds to fade by (SoftAir). */
+    get fades() {
+      return ao.enabled;
+    },
     /** Brings the contact shadows in. Their shaders are the slowest to make, so it is done once the first, small frames
      * have told whether the device draws them at all. */
     complete() {

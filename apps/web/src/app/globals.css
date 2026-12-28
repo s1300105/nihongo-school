@@ -11,6 +11,12 @@
 /* The same for the bar at the top, which also gives way when the letters are made larger (its header is a container,
    and a container's rem follows the page's letters: 375 px at 130% is 18rem). */
 @custom-variant tight (@container (max-width: 22.4rem));
+/* A talk (a call, a meeting) with little room for its letters: a page made larger, or larger letters, on a phone
+   (667 × 375 px at 200% is 20.9 × 11.75rem). Its answers come first: pictures and gaps give way. The talk is a
+   container by size, for the same reason as above. */
+@custom-variant snug (@container ((max-height: 22rem) or ((max-height: 30rem) and (max-width: 20rem))));
+/* The same talk with no width for one row (375 px at 200% is 11.7rem). */
+@custom-variant thin (@container (max-width: 17rem));
 
 @theme {
   --font-sans: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;

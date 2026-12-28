@@ -33,20 +33,20 @@
 | 2026-12-27 | app → content | [練習の例文の妖怪の名前を、日本人の名前（田中さん など）に替えてください](content/2026-12-27_appからcontent_練習の例文を日本人の名前にする.md) | 作業中 | 2026-12-27 |
 | 2026-12-27 | review → app | [拡大した横画面で「Answer」と自分の番が隠れる所を直してください](app/2026-12-27_reviewからapp_拡大時に電話の応答と自分の番が隠れる.md) | 受けた | 2026-12-27 |
 | 2026-12-28 | app → content | [市場町の、例文以外の文（宿題・単語カード・翻訳・作文・会話）の自然さを確かめてほしい](content/2026-12-28_appからcontent_市場町の例文以外の文の自然さ.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | app → review | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](review/2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content → review | [N4 の例文の名前（#1343・#1344）の点検](review/2026-12-28_contentからreview_n4の例文の名前の点検.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content → review | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](review/2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 受けた | 2026-12-28 |
 | 2026-12-28 | content → review | [n5-2-9 の電話と作文（#1352）の再点検](review/2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 出した | — |
-| 2026-12-28 | content → review | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](review/2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content → review | [市場町の、例文以外の文の直し（#1352）の点検](review/2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 受けた | 2026-12-28 |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 → 受ける側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | content → review | [市場町の、例文以外の文の直し（#1352）の点検](review/2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
+| 2026-12-28 | content → review | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](review/2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1336](https://github.com/s1300105/nihongo-school/pull/1336)、[#1338](https://github.com/s1300105/nihongo-school/pull/1338)、[#1339](https://github.com/s1300105/nihongo-school/pull/1339)、[#1340](https://github.com/s1300105/nihongo-school/pull/1340) |
 | 2026-12-28 | content → review | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](review/2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1320](https://github.com/s1300105/nihongo-school/pull/1320) |
+| 2026-12-28 | content → review | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](review/2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1350](https://github.com/s1300105/nihongo-school/pull/1350) |
+| 2026-12-28 | content → review | [N4 の例文の名前（#1343・#1344）の点検](review/2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の自然さの点検](review/2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
 | 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の、直した所の再点検](review/2026-12-28_contentからreview_Town3の下書きの再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
+| 2026-12-28 | app → review | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](review/2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 済み | 2026-12-28 | 2026-12-28 | [#1332](https://github.com/s1300105/nihongo-school/pull/1332) |
 | 2026-12-27 | review → content | [時間の「前に」が先に出る2文の修正と、札の区切りの確認をお願いします](content/2026-12-27_reviewからcontent_時間の前にの先取りと札の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1295](https://github.com/s1300105/nihongo-school/pull/1295) |
 | 2026-12-27 | review → content | [n4-7-9 の電話で「いつ退院しますか」を別解に加えてください](content/2026-12-27_reviewからcontent_御主人の退院を尋ねる電話の別解.md) | 済み | 2026-12-27 | 2026-12-27 | [#1273](https://github.com/s1300105/nihongo-school/pull/1273) |
 | 2026-12-27 | review → content | [会話で不正解になった言い換え19件を見直してください](content/2026-12-27_reviewからcontent_会話の言い換え19件の見直し.md) | 済み | 2026-12-27 | 2026-12-27 | [#1160](https://github.com/s1300105/nihongo-school/pull/1160) |

@@ -13,20 +13,20 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-26 | app | [宣伝の動画の名前を「Kappily」に変えてほしい](2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
-| 2026-12-28 | app | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content | [N4 の例文の名前（#1343・#1344）の点検](2026-12-28_contentからreview_n4の例文の名前の点検.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 受けた | 2026-12-28 |
 | 2026-12-28 | content | [n5-2-9 の電話と作文（#1352）の再点検](2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 出した | — |
-| 2026-12-28 | content | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content | [市場町の、例文以外の文の直し（#1352）の点検](2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 受けた | 2026-12-28 |
 
 ## 済み・取り下げ
 
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 | 済んだ日 | PR |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | content | [市場町の、例文以外の文の直し（#1352）の点検](2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
+| 2026-12-28 | content | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1336](https://github.com/s1300105/nihongo-school/pull/1336)、[#1338](https://github.com/s1300105/nihongo-school/pull/1338)、[#1339](https://github.com/s1300105/nihongo-school/pull/1339)、[#1340](https://github.com/s1300105/nihongo-school/pull/1340) |
 | 2026-12-28 | content | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1320](https://github.com/s1300105/nihongo-school/pull/1320) |
+| 2026-12-28 | content | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1350](https://github.com/s1300105/nihongo-school/pull/1350) |
+| 2026-12-28 | content | [N4 の例文の名前（#1343・#1344）の点検](2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content | [Town 3 の例文の下書き（#1315）の自然さの点検](2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
 | 2026-12-28 | content | [Town 3 の例文の下書き（#1315）の、直した所の再点検](2026-12-28_contentからreview_Town3の下書きの再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
+| 2026-12-28 | app | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 済み | 2026-12-28 | 2026-12-28 | [#1332](https://github.com/s1300105/nihongo-school/pull/1332) |
 | 2026-12-27 | content | [茶畑の里（Town 4）に足した例文（#1204・#1212・#1218）の点検](2026-12-27_contentからreview_茶畑の里の例文の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1204](https://github.com/s1300105/nihongo-school/pull/1204)・[#1212](https://github.com/s1300105/nihongo-school/pull/1212)・[#1218](https://github.com/s1300105/nihongo-school/pull/1218) |
 | 2026-12-27 | content | [茶畑の里（Town 4）の例文の下書き（#1285）の自然さの点検](2026-12-27_contentからreview_茶畑の里の例文の下書きの点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1285](https://github.com/s1300105/nihongo-school/pull/1285) |
 | 2026-12-27 | content | [例文の小さい直し（#1295）と「next lesson」の言い換え（#1227）の点検、下書き（#1285）の再点検](2026-12-27_contentからreview_小さい直しと下書きの再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1295](https://github.com/s1300105/nihongo-school/pull/1295)、[#1227](https://github.com/s1300105/nihongo-school/pull/1227)、[#1285](https://github.com/s1300105/nihongo-school/pull/1285) |

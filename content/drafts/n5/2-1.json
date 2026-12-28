@@ -15,19 +15,29 @@
     ["それはかっぱさんのパンです。", "That's Kappa's bread."],
     ["それは先生の物です。", "That belongs to the teacher."],
     ["それは友達の名前ですか。", "Is that your friend's name?"],
-    ["それは私のパンじゃないです。", "That isn't my bread."]
+    ["それは私のパンじゃないです。", "That isn't my bread."],
+    ["それは日本語ですか。", "Is that Japanese?"],
+    ["それは誰の番号ですか。", "Whose number is that?"]
   ],
   "あれ": [
     ["あれは何ですか。", "What is that over there?"],
     ["あれは店ですか。", "Is that a shop over there?"],
     ["あれはたぬきさんの店です。", "That over there is Tanuki's shop."],
-    ["あれは何ですか。店ですか。", "What is that over there? A shop?"]
+    ["あれは何ですか。店ですか。", "What is that over there? A shop?"],
+    ["あれは日本語ですか。", "Is that Japanese over there?"],
+    ["あれは英語じゃないです。", "That over there isn't English."],
+    ["あれは誰の名前ですか。", "Whose name is that over there?"],
+    ["あれは私の番号です。", "That over there is my number."]
   ],
   "どれ": [
     ["私の水はどれですか。", "Which one is my water?"],
     ["日本の水はどれですか。", "Which water is from Japan?"],
     ["たぬきさんの店はどれですか。", "Which one is Tanuki's shop?"],
-    ["かっぱさんのパンはどれですか。", "Which one is Kappa's bread?"]
+    ["かっぱさんのパンはどれですか。", "Which one is Kappa's bread?"],
+    ["どれですか。これですか。", "Which one? This one?"],
+    ["先生の番号はどれですか。", "Which one is the teacher's number?"],
+    ["あなたの名前はどれですか。", "Which one is your name?"],
+    ["日本語はどれですか。", "Which one is Japanese?"]
   ],
   "店": [
     ["店の名前は何ですか。", "What is the shop's name?"],

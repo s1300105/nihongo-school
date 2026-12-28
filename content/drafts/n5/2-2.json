@@ -4,7 +4,8 @@
     ["それは誰のりんごですか。", "Whose apple is that?"],
     ["これは友達の国のりんごです。", "This is an apple from my friend's country."],
     ["日本のりんごはどれですか。", "Which ones are the Japanese apples?"],
-    ["それは私のりんごです。", "That's my apple."]
+    ["それは私のりんごです。", "That's my apple."],
+    ["それは日本のりんごですか。", "Is that a Japanese apple?"]
   ],
   "みかん": [
     ["これは日本のみかんです。", "This is a Japanese mandarin orange."],
@@ -12,19 +13,23 @@
     ["これはたぬきさんの店のみかんです。", "This is a mandarin orange from Tanuki's shop."],
     ["これは誰のみかんですか。", "Whose mandarin orange is this?"],
     ["私のみかんはどれですか。", "Which one is my mandarin orange?"],
-    ["りんごは私の物です。みかんは友達の物です。", "The apple is mine. The mandarin orange is my friend's."]
+    ["りんごは私の物です。みかんは友達の物です。", "The apple is mine. The mandarin orange is my friend's."],
+    ["それは誰のみかんですか。", "Whose mandarin orange is that?"]
   ],
   "果物": [
     ["それはあなたの国の果物ですか。", "Is that a fruit from your country?"],
     ["これは外国の果物ですか。", "Is this a foreign fruit?"],
     ["それは日本の果物です。", "That is a Japanese fruit."],
-    ["これは果物ですか。", "Is this a fruit?"]
+    ["これは果物ですか。", "Is this a fruit?"],
+    ["日本の果物はどれですか。", "Which one is the Japanese fruit?"]
   ],
   "野菜": [
     ["これは何ですか。野菜ですか。", "What is this? A vegetable?"],
     ["これは日本の野菜です。", "This is a Japanese vegetable."],
     ["これは野菜ですか、果物ですか。", "Is this a vegetable or a fruit?"],
-    ["これは果物じゃないです。野菜です。", "This isn't a fruit. It's a vegetable."]
+    ["これは果物じゃないです。野菜です。", "This isn't a fruit. It's a vegetable."],
+    ["あれは野菜の店です。", "That over there is a vegetable shop."],
+    ["すみません、日本の野菜はどれですか。", "Excuse me, which ones are the Japanese vegetables?"]
   ],
   "いくら": [
     ["すみません、これはいくらですか。", "Excuse me, how much is this?"],
@@ -38,7 +43,9 @@
     ["これはいくらですか。五十円ですか。", "How much is this? 50 yen?"],
     ["これは八十円です。", "This is 80 yen."],
     ["すみません、みかんは五十円ですか。", "Excuse me, are the mandarin oranges 50 yen?"],
-    ["それは三十円ですか。", "Is that 30 yen?"]
+    ["それは三十円ですか。", "Is that 30 yen?"],
+    ["りんごは九十円です。", "The apples are 90 yen."],
+    ["水は八十円ですか。", "Is the water 80 yen?"]
   ],
   "百": [
     ["りんごは百円です。", "The apples are 100 yen."],
@@ -47,7 +54,8 @@
     ["すみません、これは三百円ですか。", "Excuse me, is this 300 yen?"],
     ["みかんは百円じゃないです。五十円です。", "The mandarin oranges aren't 100 yen. They're 50 yen."],
     ["それは六百円です。", "That's 600 yen."],
-    ["これは二百円ですか、三百円ですか。", "Is this 200 yen or 300 yen?"]
+    ["これは二百円ですか、三百円ですか。", "Is this 200 yen or 300 yen?"],
+    ["パンは二百円です。", "The bread is 200 yen."]
   ],
   "千": [
     ["すみません、これは千円ですか。", "Excuse me, is this 1,000 yen?"],

@@ -22,8 +22,7 @@
     ["あれは何ですか。", "What is that over there?"],
     ["あれは店ですか。", "Is that a shop over there?"],
     ["あれはたぬきさんの店です。", "That over there is Tanuki's shop."],
-    ["あれは何ですか。店ですか。", "What is that over there? A shop?"],
-    ["あれは日本の店です。", "That over there is a Japanese shop."]
+    ["あれは何ですか。店ですか。", "What is that over there? A shop?"]
   ],
   "どれ": [
     ["私の水はどれですか。", "Which one is my water?"],
@@ -35,10 +34,7 @@
     ["店の名前は何ですか。", "What is the shop's name?"],
     ["あれは誰の店ですか。", "Whose shop is that over there?"],
     ["あれは山田さんの店です。", "That over there is Yamada's shop."],
-    ["友達の店の名前は何ですか。", "What is the name of your friend's shop?"],
-    ["店の人は誰ですか。", "Who is the person at the shop?"],
-    ["店の人は留学生です。", "The person at the shop is an exchange student."],
-    ["あれは私の店じゃないです。", "That over there isn't my shop."]
+    ["友達の店の名前は何ですか。", "What is the name of your friend's shop?"]
   ],
   "物": [
     ["これは誰の物ですか。", "Whose is this?"],
@@ -55,7 +51,6 @@
     ["これは誰のパンですか。", "Whose bread is this?"],
     ["これは私の国のパンです。", "This is bread from my country."],
     ["これは山田さんのパンです。", "This is Yamada's bread."],
-    ["これは店のパンじゃないです。私のパンです。", "This isn't the shop's bread. It's my bread."],
     ["私のパンはどれですか。", "Which one is my bread?"]
   ],
   "水": [

@@ -1,6 +1,5 @@
 {
   "りんご": [
-    ["これはりんごですか。", "Is this an apple?"],
     ["それは日本のりんごです。", "That is a Japanese apple."],
     ["それは誰のりんごですか。", "Whose apple is that?"],
     ["これは友達の国のりんごです。", "This is an apple from my friend's country."],
@@ -56,7 +55,6 @@
     ["これは二百円ですか、三百円ですか。", "Is this 200 yen or 300 yen?"]
   ],
   "千": [
-    ["外国の果物は二千円です。", "The foreign fruit is 2,000 yen."],
     ["すみません、これは千円ですか。", "Excuse me, is this 1,000 yen?"],
     ["それは三千円です。", "That's 3,000 yen."],
     ["これは千円じゃないです。百円です。", "This isn't 1,000 yen. It's 100 yen."],

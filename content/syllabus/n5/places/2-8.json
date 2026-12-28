@@ -4,7 +4,7 @@
     "六つ": ["six (things)", "みかんを六つください。", "Six mandarin oranges, please."],
     "七つ": ["seven (things)", "みかんを七つください。", "Seven mandarin oranges, please."],
     "八つ": ["eight (things)", "卵を八つおねがいします。", "Eight eggs, please."],
-    "九つ": ["nine (things)", "九つください。", "Nine, please."],
+    "九つ": ["nine (things)", "りんごを九つください。", "Nine apples, please."],
     "〜枚": ["(counter for flat things)", "パンを二枚ください。", "Two slices of bread, please."],
     "〜本": ["(counter for long things)", "フォークを二本ください。", "Two forks, please."],
     "箸": ["chopsticks", "箸をください。", "Chopsticks, please."],
@@ -13,7 +13,7 @@
     "コップ": ["glass (for drinking)", "コップを二つください。", "Two glasses, please."],
     "お皿": ["plate", "お皿を三枚ください。", "Three plates, please."],
     "ナイフ": ["knife", "ナイフをください。", "A knife, please."],
-    "箱": ["box", "箱は大きいです。", "The box is big."]
+    "箱": ["box", "この箱は大きいです。", "This box is big."]
   },
   "grammar": {
     "G16": {

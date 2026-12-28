@@ -1,10 +1,10 @@
 {
   "practice": 7,
   "words": {
-    "ここ": ["here", "ここは果物の店です。", "This is the fruit shop."],
-    "そこ": ["there (near you)", "そこは魚の店ですか。", "Is that place the fish shop?"],
+    "ここ": ["here", "ここはお茶の店です。", "This is a green tea shop."],
+    "そこ": ["there (near you)", "先生のカップはそこです。", "The teacher's cup is there."],
     "あそこ": ["over there", "あそこはたぬきさんの店です。", "That place over there is Tanuki's shop."],
-    "どこ": ["where", "店はどこですか。", "Where is the shop?"],
+    "どこ": ["where", "バターはどこですか。", "Where is the butter?"],
     "トイレ": ["toilet", "トイレはどこですか。", "Where is the toilet?"],
     "お手洗い": ["restroom (polite)", "お手洗いはあそこです。", "The restroom is over there."],
     "入口": ["entrance", "入口はここです。", "The entrance is here."],
@@ -12,8 +12,8 @@
   },
   "grammar": {
     "G09": {
-      "explain": "ここ is \"here\", そこ is \"there\" (near the other person), あそこ is \"over there\", and どこ asks \"where\": 店はどこですか. Answer with the place: あそこです. ここは店です means \"this place is a shop\". Put の after them to say \"the … here/there\": ここの食べ物 (the food here), あそこの店 (the shop over there).",
-      "examples": [["店はどこですか。", "Where is the shop?"], ["魚の店はあそこです。", "The fish shop is over there."]]
+      "explain": "ここ is \"here\", そこ is \"there\" (near the other person), あそこ is \"over there\", and どこ asks \"where\": 砂糖はどこですか. Answer with the place: あそこです. ここは店です means \"this place is a shop\". Put の after them to say \"the … here/there\": ここの食べ物 (the food here), あそこの店 (the shop over there).",
+      "examples": [["砂糖はどこですか。", "Where is the sugar?"], ["砂糖はあそこです。", "The sugar is over there."]]
     }
   },
   "sentences": [
@@ -119,7 +119,7 @@
     "who": "tanuki",
     "about": "Tanuki pops out of a narrow lane, calling out to everyone about cheap fish.",
     "lines": [
-      ["tanuki", "こんにちは！ここは魚の店です。魚は安いです！", "Hello! This is the fish shop. The fish is cheap!"],
+      ["tanuki", "こんにちは！ここはたぬきの店です。魚は安いです！", "Hello! This is Tanuki's shop. The fish is cheap!"],
       ["you", "すみません、出口はどこですか。", "Ask where the exit is.", ["出口はどこですか。"], ["すみません、入口はどこですか。", "すみません、魚はいくらですか。"]],
       ["tanuki", "出口ですか。出口はあそこです。", "The exit? It's over there."],
       ["you", "入口もあそこですか。", "Ask if the entrance is over there too.", ["入口もですか。"], ["入口はここですか。", "出口もここですか。"]],

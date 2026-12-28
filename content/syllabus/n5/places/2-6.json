@@ -12,7 +12,7 @@
     "飴": ["candy", "飴を二つください。", "Two candies, please."],
     "砂糖": ["sugar", "砂糖をください。", "Sugar, please."],
     "ちゃわん": ["rice bowl", "このちゃわんは高いです。", "This rice bowl is expensive."],
-    "カップ": ["cup", "カップは小さいです。", "The cup is small."]
+    "カップ": ["cup", "このカップは小さいです。", "This cup is small."]
   },
   "grammar": {
     "G26": {
@@ -193,8 +193,8 @@
   ],
   "dialogue": [
     ["you", "すみません、お茶はいくらですか。", "Excuse me, how much is the green tea?"],
-    ["tanuki", "百円です。お菓子もおいしいです。", "It's 100 yen. The sweets are delicious too."],
-    ["you", "そのお菓子は甘いですか。", "Are those sweets sweet?"],
+    ["tanuki", "百円です。このお菓子はおいしいです。", "It's 100 yen. These sweets are delicious."],
+    ["you", "そのお菓子は甘いですか。", "Are they sweet?"],
     ["tanuki", "はい、甘いです。", "Yes, they're sweet."],
     ["you", "お茶とお菓子をください。", "Green tea and sweets, please."],
     ["tanuki", "三百円です。お茶もおいしいです。", "That's 300 yen. The green tea is delicious too."]
@@ -205,7 +205,7 @@
   ],
   "homework": [
     ["パン[の]りんごをください。", "と", "を", "Bread and apples, please.", "pair: と / の"],
-    ["おいしい[な]お茶です。", "", "の", "It's delicious green tea.", "Words like おいしい go right before the noun, nothing between: おいしいお茶."],
+    ["これはおいしい[な]お茶です。", "", "の", "This is delicious green tea.", "Words like おいしい go right before the noun, nothing between: おいしいお茶."],
     ["牛乳[も]砂糖をください。", "と", "を", "Milk and sugar, please.", "pair: と / も"]
   ],
   "call": {

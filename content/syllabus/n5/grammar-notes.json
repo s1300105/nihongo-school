@@ -402,21 +402,21 @@
     ],
     "points": [
       "ここ here (near me), そこ there (near you), あそこ over there (far from both), どこ where.",
-      "Ask with the thing first: 店はどこですか (Where is the shop?).",
-      "Answer the same way: 店はあそこです.",
+      "Ask with the thing first: 砂糖はどこですか (Where is the sugar?).",
+      "Answer the same way: 砂糖はあそこです.",
       "Ask for the toilet: トイレはどこですか.",
-      "ここは店です means \"this place is a shop\": ここは X です says what the place is.",
+      "ここはお茶の店です means \"this is a green tea shop\": ここは X です says what the place is.",
       "Put の after them for \"the … here / there\": ここの食べ物 (the food here), あそこの店 (the shop over there), どこのパン (bread from where?)."
     ],
     "examples": [
       [
-        "店はどこですか。",
-        "Where is the shop?",
+        "砂糖はどこですか。",
+        "Where is the sugar?",
         ""
       ],
       [
-        "店はあそこです。",
-        "The shop is over there.",
+        "砂糖はあそこです。",
+        "The sugar is over there.",
         ""
       ],
       [
@@ -437,8 +437,8 @@
     ],
     "mistakes": [
       [
-        "どこは店ですか。",
-        "店はどこですか。",
+        "どこは砂糖ですか。",
+        "砂糖はどこですか。",
         "Put the place you want first, then はどこですか."
       ]
     ]
@@ -494,17 +494,17 @@
     "examples": [
       [
         "パンを食べます。",
-        "I eat bread.",
+        "I'll eat bread.",
         ""
       ],
       [
         "お茶を飲みます。",
-        "I drink green tea.",
+        "I'll drink green tea.",
         ""
       ],
       [
         "果物を買います。",
-        "I buy fruit.",
+        "I'll buy fruit.",
         ""
       ],
       [
@@ -544,12 +544,12 @@
     "examples": [
       [
         "パンを食べます。",
-        "I eat bread.",
+        "I'll eat bread.",
         ""
       ],
       [
         "水を飲みます。",
-        "I drink water.",
+        "I'll drink water.",
         ""
       ],
       [
@@ -559,7 +559,7 @@
       ],
       [
         "お茶とお菓子を買います。",
-        "I buy green tea and sweets.",
+        "I'll buy green tea and sweets.",
         ""
       ]
     ],

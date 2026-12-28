@@ -12,7 +12,6 @@
   "それ": [
     ["それは何ですか。", "What is that?"],
     ["それは私の水です。", "That's my water."],
-    ["それは外国のパンですか。", "Is that foreign bread?"],
     ["それはかっぱさんのパンです。", "That's Kappa's bread."],
     ["それは先生の物です。", "That belongs to the teacher."],
     ["それは友達の名前ですか。", "Is that your friend's name?"],
@@ -26,9 +25,9 @@
   ],
   "どれ": [
     ["私の水はどれですか。", "Which one is my water?"],
-    ["日本の水はどれですか。", "Which one is the Japanese water?"],
+    ["日本の水はどれですか。", "Which water is from Japan?"],
     ["たぬきさんの店はどれですか。", "Which one is Tanuki's shop?"],
-    ["外国のパンはどれですか。", "Which one is the foreign bread?"]
+    ["かっぱさんのパンはどれですか。", "Which one is Kappa's bread?"]
   ],
   "店": [
     ["店の名前は何ですか。", "What is the shop's name?"],
@@ -55,7 +54,6 @@
   ],
   "水": [
     ["それは水ですか。", "Is that water?"],
-    ["これは日本の水ですか。", "Is this Japanese water?"],
     ["これは誰の水ですか。", "Whose water is this?"],
     ["それはかっぱさんの水です。", "That's Kappa's water."],
     ["これは私の水じゃないです。", "This isn't my water."],

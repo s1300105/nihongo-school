@@ -27,7 +27,7 @@
     ["りんごを二つください。", "Two apples, please."],
     ["すみません、パンを二つおねがいします。", "Excuse me, two bread rolls, please."],
     ["みかんは二つ百円です。", "Two mandarin oranges cost 100 yen."],
-    ["一つですか、二つですか。", "One or two?"],
+    ["りんごは一つですか、二つですか。", "One apple or two?"],
     ["りんごは二つ二百円ですか。", "Are two apples 200 yen?"],
     ["これを二つください。", "Two of these, please."],
     ["水を二つおねがいします。", "Two waters, please."]
@@ -35,7 +35,6 @@
   "三つ": [
     ["みかんを三つください。", "Three mandarin oranges, please."],
     ["りんごは三つ三百円です。", "Three apples cost 300 yen."],
-    ["二つじゃないです。三つです。", "Not two. Three."],
     ["すみません、パンを三つください。", "Excuse me, three bread rolls, please."],
     ["それを三つおねがいします。", "Three of those, please."],
     ["これは三つ千円ですか。", "Are three of these 1,000 yen?"]
@@ -44,7 +43,6 @@
     ["みかんを四つください。", "Four mandarin oranges, please."],
     ["これを四つおねがいします。", "Four of these, please."],
     ["りんごは四つ四百円です。", "Four apples cost 400 yen."],
-    ["三つですか、四つですか。", "Three or four?"],
     ["みかんは四つ二百円ですか。", "Are four mandarin oranges 200 yen?"],
     ["すみません、あれを四つください。", "Excuse me, four of those over there, please."]
   ],
@@ -52,7 +50,6 @@
     ["りんごを五つおねがいします。", "Five apples, please."],
     ["みかんを五つください。", "Five mandarin oranges, please."],
     ["これは五つ千円です。", "Five of these cost 1,000 yen."],
-    ["四つじゃないです。五つです。", "Not four. Five."],
     ["すみません、パンを五つください。", "Excuse me, five bread rolls, please."],
     ["りんごは五つ五百円ですか。", "Are five apples 500 yen?"]
   ],
@@ -62,14 +59,12 @@
     ["何個ですか。", "How many?"],
     ["みかんは一個いくらですか。", "How much is one mandarin orange?"],
     ["すみません、パンを六個ください。", "Excuse me, six bread rolls, please."],
-    ["りんごを八個おねがいします。", "Eight apples, please."],
-    ["六個ですか、七個ですか。", "Six or seven?"]
+    ["りんごを八個おねがいします。", "Eight apples, please."]
   ],
   "全部": [
     ["全部ください。", "All of them, please."],
     ["これを全部おねがいします。", "All of these, please."],
     ["これは全部私の物です。", "These are all mine."],
-    ["全部百円です。", "Everything is 100 yen."],
     ["それは全部田中さんの物ですか。", "Are those all Tanaka's?"],
     ["すみません、りんごを全部ください。", "Excuse me, all the apples, please."],
     ["これは全部英語です。", "This is all in English."],

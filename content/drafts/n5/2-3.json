@@ -1,0 +1,73 @@
+{
+  "ください": [
+    ["すみません、水をください。", "Excuse me, water, please."],
+    ["パンをください。", "Bread, please."],
+    ["これをください。", "This one, please."],
+    ["すみません、それをください。", "Excuse me, that one, please."],
+    ["日本のりんごをください。", "The Japanese apples, please."],
+    ["それじゃないです。あれをください。", "Not that one. That one over there, please."]
+  ],
+  "おねがいします": [
+    ["水をおねがいします。", "Water, please."],
+    ["すみません、これをおねがいします。", "Excuse me, this one, please."],
+    ["すみません、パンをおねがいします。", "Excuse me, bread, please."],
+    ["日本のみかんをおねがいします。", "The Japanese mandarin oranges, please."],
+    ["これじゃないです。それをおねがいします。", "Not this one. That one, please."]
+  ],
+  "一つ": [
+    ["りんごを一つください。", "One apple, please."],
+    ["パンを一つおねがいします。", "One bread roll, please."],
+    ["すみません、これは一ついくらですか。", "Excuse me, how much is one of these?"],
+    ["りんごは一つ百円です。", "Apples are 100 yen each."],
+    ["みかんは一つ五十円ですか。", "Are the mandarin oranges 50 yen each?"],
+    ["すみません、それを一つください。", "Excuse me, one of those, please."],
+    ["水を一つおねがいします。", "One water, please."]
+  ],
+  "二つ": [
+    ["りんごを二つください。", "Two apples, please."],
+    ["すみません、パンを二つおねがいします。", "Excuse me, two bread rolls, please."],
+    ["みかんは二つ百円です。", "Two mandarin oranges cost 100 yen."],
+    ["りんごは一つですか、二つですか。", "One apple or two?"],
+    ["りんごは二つ二百円ですか。", "Are two apples 200 yen?"],
+    ["これを二つください。", "Two of these, please."],
+    ["水を二つおねがいします。", "Two waters, please."]
+  ],
+  "三つ": [
+    ["みかんを三つください。", "Three mandarin oranges, please."],
+    ["りんごは三つ三百円です。", "Three apples cost 300 yen."],
+    ["すみません、パンを三つください。", "Excuse me, three bread rolls, please."],
+    ["それを三つおねがいします。", "Three of those, please."],
+    ["これは三つ千円ですか。", "Are three of these 1,000 yen?"]
+  ],
+  "四つ": [
+    ["みかんを四つください。", "Four mandarin oranges, please."],
+    ["これを四つおねがいします。", "Four of these, please."],
+    ["りんごは四つ四百円です。", "Four apples cost 400 yen."],
+    ["みかんは四つ二百円ですか。", "Are four mandarin oranges 200 yen?"],
+    ["すみません、あれを四つください。", "Excuse me, four of those over there, please."]
+  ],
+  "五つ": [
+    ["りんごを五つおねがいします。", "Five apples, please."],
+    ["みかんを五つください。", "Five mandarin oranges, please."],
+    ["これは五つ千円です。", "Five of these cost 1,000 yen."],
+    ["すみません、パンを五つください。", "Excuse me, five bread rolls, please."],
+    ["りんごは五つ五百円ですか。", "Are five apples 500 yen?"]
+  ],
+  "〜個": [
+    ["みかんを十個ください。", "10 mandarin oranges, please."],
+    ["みかんは十個五百円です。", "10 mandarin oranges cost 500 yen."],
+    ["何個ですか。", "How many?"],
+    ["みかんは一個いくらですか。", "How much is one mandarin orange?"],
+    ["すみません、パンを六個ください。", "Excuse me, six bread rolls, please."],
+    ["りんごを八個おねがいします。", "Eight apples, please."]
+  ],
+  "全部": [
+    ["全部ください。", "All of them, please."],
+    ["これを全部おねがいします。", "All of these, please."],
+    ["これは全部私の物です。", "These are all mine."],
+    ["それは全部田中さんの物ですか。", "Are those all Tanaka's?"],
+    ["すみません、りんごを全部ください。", "Excuse me, all the apples, please."],
+    ["これは全部英語です。", "This is all in English."],
+    ["これは全部日本の野菜です。", "These are all Japanese vegetables."]
+  ]
+}

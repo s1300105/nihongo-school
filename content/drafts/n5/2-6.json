@@ -1,0 +1,81 @@
+{
+  "お茶": [
+    ["すみません、お茶を二つおねがいします。", "Excuse me, two green teas, please."],
+    ["お茶をください。", "Green tea, please."],
+    ["日本のお茶が大好きです。", "I love Japanese green tea."],
+    ["このお茶はいくらですか。", "How much is this green tea?"],
+    ["中村さんはお茶が好きです。", "Nakamura likes green tea."],
+    ["お茶とご飯をください。", "Green tea and rice, please."]
+  ],
+  "紅茶": [
+    ["紅茶を一つおねがいします。", "One black tea, please."],
+    ["これはお茶ですか、紅茶ですか。", "Is this green tea or black tea?"],
+    ["佐藤さんは紅茶が好きです。", "Sato likes black tea."],
+    ["お茶は百円です。紅茶は二百円です。", "Green tea is 100 yen. Black tea is 200 yen."],
+    ["紅茶は好きですか。", "Do you like black tea?"],
+    ["この紅茶は高いです。", "This black tea is expensive."]
+  ],
+  "コーヒー": [
+    ["コーヒーをください。", "Coffee, please."],
+    ["すみません、コーヒーはいくらですか。", "Excuse me, how much is the coffee?"],
+    ["コーヒーですか、紅茶ですか。", "Coffee or black tea?"],
+    ["鈴木さんはコーヒーが嫌いです。", "Suzuki doesn't like coffee."],
+    ["コーヒーとパンをおねがいします。", "Coffee and bread, please."],
+    ["田中さんはコーヒーが大好きです。", "Tanaka loves coffee."],
+    ["コーヒーは三百円です。", "The coffee is 300 yen."]
+  ],
+  "牛乳": [
+    ["牛乳をください。", "Milk, please."],
+    ["牛乳と卵をおねがいします。", "Milk and eggs, please."],
+    ["それは牛乳ですか。", "Is that milk?"],
+    ["この牛乳は二百円です。", "This milk is 200 yen."],
+    ["私は牛乳が好きです。", "I like milk."]
+  ],
+  "飲み物": [
+    ["飲み物は何が好きですか。", "What drinks do you like?"],
+    ["この飲み物は何ですか。", "What is this drink?"],
+    ["この飲み物は百円です。", "This drink is 100 yen."],
+    ["私の飲み物はどれですか。", "Which one is my drink?"]
+  ],
+  "お菓子": [
+    ["このお菓子はいくらですか。", "How much are these sweets?"],
+    ["日本のお菓子が大好きです。", "I love Japanese sweets."],
+    ["お茶とお菓子をください。", "Green tea and sweets, please."],
+    ["これは私の国のお菓子です。", "These are sweets from my country."],
+    ["すみません、あのお菓子を三つください。", "Excuse me, three of those sweets over there, please."],
+    ["鈴木さんはお菓子が好きです。", "Suzuki likes sweets."]
+  ],
+  "甘い": [
+    ["このりんごは甘いです。", "This apple is sweet."],
+    ["このコーヒーは甘いですか。", "Is this coffee sweet?"],
+    ["甘いお菓子が好きです。", "I like sweet treats."],
+    ["友達は甘い物が嫌いです。", "My friend doesn't like sweet things."],
+    ["甘い飲み物は好きですか。", "Do you like sweet drinks?"],
+    ["そのみかんは甘いですか。", "Are those mandarin oranges sweet?"]
+  ],
+  "おいしい": [
+    ["このお菓子はおいしいです。", "These sweets are delicious."],
+    ["あの店のカレーはおいしいです。", "The curry at that shop over there is delicious."],
+    ["山田さんのパンはおいしいです。", "Yamada's bread is delicious."],
+    ["このお茶はおいしいですか。", "Is this green tea good?"],
+    ["日本の果物はおいしいです。", "Japanese fruit is delicious."],
+    ["この魚はおいしいです。", "This fish is delicious."]
+  ],
+  "飴": [
+    ["この飴は一つ十円です。", "These candies are 10 yen each."],
+    ["飴を五つください。", "Five candies, please."]
+  ],
+  "砂糖": [
+    ["すみません、砂糖をおねがいします。", "Excuse me, sugar, please."],
+    ["これは砂糖ですか、塩ですか。", "Is this sugar or salt?"],
+    ["コーヒーと砂糖をください。", "Coffee and sugar, please."]
+  ],
+  "ちゃわん": [
+    ["このちゃわんはいくらですか。", "How much is this rice bowl?"],
+    ["私のちゃわんはどれですか。", "Which one is my rice bowl?"]
+  ],
+  "カップ": [
+    ["このカップは誰の物ですか。", "Whose cup is this?"],
+    ["その小さいカップをください。", "That small cup, please."]
+  ]
+}

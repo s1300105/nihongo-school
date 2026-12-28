@@ -1,0 +1,64 @@
+{
+  "りんご": [
+    ["それは日本のりんごです。", "That is a Japanese apple."],
+    ["それは誰のりんごですか。", "Whose apple is that?"],
+    ["これは友達の国のりんごです。", "This is an apple from my friend's country."],
+    ["日本のりんごはどれですか。", "Which ones are the Japanese apples?"],
+    ["それは私のりんごです。", "That's my apple."]
+  ],
+  "みかん": [
+    ["これは日本のみかんです。", "This is a Japanese mandarin orange."],
+    ["それはかっぱさんのみかんです。", "That's Kappa's mandarin orange."],
+    ["これはたぬきさんの店のみかんです。", "This is a mandarin orange from Tanuki's shop."],
+    ["これは誰のみかんですか。", "Whose mandarin orange is this?"],
+    ["私のみかんはどれですか。", "Which one is my mandarin orange?"],
+    ["りんごは私の物です。みかんは友達の物です。", "The apple is mine. The mandarin orange is my friend's."]
+  ],
+  "果物": [
+    ["それはあなたの国の果物ですか。", "Is that a fruit from your country?"],
+    ["これは外国の果物ですか。", "Is this a foreign fruit?"],
+    ["それは日本の果物です。", "That is a Japanese fruit."],
+    ["これは果物ですか。", "Is this a fruit?"]
+  ],
+  "野菜": [
+    ["これは何ですか。野菜ですか。", "What is this? A vegetable?"],
+    ["これは日本の野菜です。", "This is a Japanese vegetable."],
+    ["これは野菜ですか、果物ですか。", "Is this a vegetable or a fruit?"],
+    ["これは果物じゃないです。野菜です。", "This isn't a fruit. It's a vegetable."]
+  ],
+  "いくら": [
+    ["すみません、これはいくらですか。", "Excuse me, how much is this?"],
+    ["それはいくらですか。", "How much is that?"],
+    ["あれはいくらですか。", "How much is that over there?"],
+    ["りんごはいくらですか。", "How much are the apples?"],
+    ["すみません、水はいくらですか。", "Excuse me, how much is the water?"]
+  ],
+  "円": [
+    ["みかんは五十円です。", "The mandarin oranges are 50 yen."],
+    ["これはいくらですか。五十円ですか。", "How much is this? 50 yen?"],
+    ["これは八十円です。", "This is 80 yen."],
+    ["すみません、みかんは五十円ですか。", "Excuse me, are the mandarin oranges 50 yen?"],
+    ["それは三十円ですか。", "Is that 30 yen?"]
+  ],
+  "百": [
+    ["りんごは百円です。", "The apples are 100 yen."],
+    ["水は百円ですか。", "Is the water 100 yen?"],
+    ["パンは百五十円です。", "The bread is 150 yen."],
+    ["すみません、これは三百円ですか。", "Excuse me, is this 300 yen?"],
+    ["みかんは百円じゃないです。五十円です。", "The mandarin oranges aren't 100 yen. They're 50 yen."],
+    ["それは六百円です。", "That's 600 yen."],
+    ["これは二百円ですか、三百円ですか。", "Is this 200 yen or 300 yen?"]
+  ],
+  "千": [
+    ["すみません、これは千円ですか。", "Excuse me, is this 1,000 yen?"],
+    ["それは三千円です。", "That's 3,000 yen."],
+    ["あれはいくらですか。四千円ですか。", "How much is that over there? 4,000 yen?"],
+    ["これは千二百円です。", "This is 1,200 yen."]
+  ],
+  "万": [
+    ["あれは一万円です。", "That over there is 10,000 yen."],
+    ["それは二万円ですか。", "Is that 20,000 yen?"],
+    ["あれはいくらですか。一万円ですか。", "How much is that over there? 10,000 yen?"],
+    ["これは一万五千円です。", "This is 15,000 yen."]
+  ]
+}

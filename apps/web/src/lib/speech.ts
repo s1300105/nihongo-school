@@ -170,6 +170,8 @@ export function speechLines(
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
     dialogue: { who: string; ja: string }[];
+    homework?: { ja: string }[];
+    translate?: { ja: string }[];
     kana?: { label: string; rule: boolean; examples?: { kana: string }[] }[];
     read?: { kana: string }[];
     call?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
@@ -203,6 +205,8 @@ export function speechLines(
         for (const { text, say } of [tileSpeech(t, s.ja), tileSpeech(t, "")]) add(text, "nanami", say);
       }
     }
+    // Kappa's homework and translations put right: "Listen" after the answer (an essay page has no such button)
+    for (const h of [...(p.homework ?? []), ...(p.translate ?? [])]) add(h.ja);
     for (const k of p.kana ?? []) {
       if (!k.rule) add(k.label); // a kana letter said on its own
       for (const e of k.examples ?? []) add(e.kana);

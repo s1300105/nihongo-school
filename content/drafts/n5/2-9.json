@@ -9,10 +9,11 @@
     ["どの箸を買いますか。", "Which chopsticks will you buy?"]
   ],
   "売る": [
+    ["たぬきさんは何を売りますか。", "What does Tanuki sell?"],
+    ["たぬきさんは野菜と果物を売ります。", "Tanuki sells vegetables and fruit."],
+    ["山田さんはパンを売ります。", "Yamada sells bread."],
     ["この大きいお皿を売ります。", "I'm going to sell this big plate."],
-    ["何を売りますか。", "What are you going to sell?"],
-    ["これを全部売ります。", "I'm going to sell all of these."],
-    ["この箱を売ります。", "I'm going to sell this box."]
+    ["何を売りますか。", "What are you going to sell?"]
   ],
   "食べる": [
     ["何を食べますか。", "What will you eat?"],

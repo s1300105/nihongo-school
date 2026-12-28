@@ -3,8 +3,7 @@
     ["みかんを六つください。", "Six mandarin oranges, please."],
     ["パンは六つですね。", "Six bread rolls, right?"],
     ["すみません、りんごを六つおねがいします。", "Excuse me, six apples, please."],
-    ["これは六つ千円ですよ。", "Six of these are 1,000 yen."],
-    ["五つじゃないです。六つです。", "Not five. Six."]
+    ["これは六つ千円ですよ。", "Six of these are 1,000 yen."]
   ],
   "七つ": [
     ["りんごを七つください。", "Seven apples, please."],
@@ -16,21 +15,20 @@
   "八つ": [
     ["みかんを八つおねがいします。", "Eight mandarin oranges, please."],
     ["りんごは八つですね。", "Eight apples, right?"],
-    ["七つじゃないです。八つです。", "Not seven. Eight."],
     ["すみません、お菓子を八つください。", "Excuse me, eight sweets, please."],
-    ["パンは八つですか。", "Is it eight bread rolls?"]
+    ["パンは八つですか。", "Eight bread rolls?"]
   ],
   "九つ": [
     ["パンを九つください。", "Nine bread rolls, please."],
     ["みかんは九つですね。", "Nine mandarin oranges, right?"],
-    ["八つですか、九つですか。", "Eight or nine?"],
+    ["お菓子は八つですか、九つですか。", "Eight sweets or nine?"],
     ["すみません、りんごを九つおねがいします。", "Excuse me, nine apples, please."]
   ],
   "〜枚": [
-    ["すみません、お皿を二枚ください。", "Excuse me, two plates, please."],
+    ["パンを二枚ください。", "Two slices of bread, please."],
+    ["パンは何枚ですか。", "How many slices of bread?"],
     ["お皿は五枚ですね。", "Five plates, right?"],
-    ["このお皿は一枚三百円です。", "These plates are 300 yen each."],
-    ["お皿は何枚ですか。", "How many plates?"],
+    ["このお皿は一枚百円です。", "These plates are 100 yen each."],
     ["大きいお皿を三枚おねがいします。", "Three big plates, please."]
   ],
   "箸": [
@@ -71,6 +69,7 @@
     ["私のコップはこれです。", "My glass is this one."]
   ],
   "お皿": [
+    ["すみません、お皿を二枚ください。", "Excuse me, two plates, please."],
     ["お皿はどこですか。", "Where are the plates?"],
     ["お皿とコップをおねがいします。", "Plates and glasses, please."]
   ],

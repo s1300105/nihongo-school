@@ -54,6 +54,8 @@ export type WorldOptions = {
   showing: () => boolean;
   /** Whether what is asked of the map waits for its tiles (a drag): the batches are then made in fewer frames. */
   awaited: () => boolean;
+  /** Gets ready what the materials (by name) of a file that has come in need, before the file is put on the map. */
+  paint?: (materials: Set<string>) => Promise<void>;
   /** What is slow in dressing a material for the first time, in steps, done before its batch is made. */
   prepare: (material: THREE.Material) => Iterable<unknown>;
   /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
@@ -108,11 +110,21 @@ export function createWorld(o: WorldOptions) {
     return parts;
   };
 
+  const painted = async (gltf: GLTF) => {
+    const names = new Set<string>();
+    gltf.scene.traverse((m) => {
+      if ((m as THREE.Mesh).isMesh) names.add(((m as THREE.Mesh).material as THREE.Material).name);
+    });
+    await o.paint?.(names);
+    return gltf;
+  };
+
   // ---- the kit: kind__variant → its parts
   const kit = new Map<string, Part[]>();
   let kitReady: Promise<void> | undefined;
   const getKit = () =>
     (kitReady ??= load(o.kit)
+      .then(painted)
       .then((gltf) => {
         for (const node of gltf.scene.children) kit.set(node.name, partsOf(node));
         dirty = true;
@@ -324,6 +336,7 @@ export function createWorld(o: WorldOptions) {
   // ---- the tiles
   function start(t: Tile) {
     t.ready = load(t.info.file)
+      .then(painted)
       .then((gltf) => {
         bytes += t.info.bytes ?? 0;
         gltf.scene.traverse((m) => {

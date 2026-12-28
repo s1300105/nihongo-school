@@ -19,7 +19,7 @@ import { KAPPA_W, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } fr
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
 import { placeStart } from "./squares";
-import { bakeAhead, bakeFor, dressMaterial } from "./surfaces";
+import { bakeAhead, bakeFor, dressMaterial, paintFor } from "./surfaces";
 import { createWorld } from "./world";
 
 const WALK_SPEED = 1.5; // metres a second
@@ -308,6 +308,7 @@ export function startScene({
     free,
     showing: () => open,
     awaited: () => !around && moved(),
+    paint: paintFor,
     prepare: (m) => (dressed.has(m as THREE.MeshStandardMaterial) ? [] : bakeFor(m.name)),
     base: `/world/${regionId}`,
     tiles: region.tiles,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Languages, Lightbulb, MessageCircle, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
+import { Check, ChevronUp, Languages, Lightbulb, MessageCircle, Mic, Phone, PhoneOff, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -380,9 +380,9 @@ function Call({ call, first, incoming, exitHref, finish, mode = "call" }: Parame
         />
       ) : (
         <>
-          {/* (on a short screen the caller steps out while you answer: their last line and its replay stay in view,
+          {/* (on a screen short for its letters the caller steps out while you answer: their last line and its replay stay in view,
               the face in the header is enough; review of N4's calls) */}
-          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 flat:hidden ${turn ? "[@media(max-height:760px)]:hidden" : ""}`}>
+          <div className={`relative mx-auto flex w-full max-w-xl shrink-0 flex-col items-center pt-2 flat:hidden ${turn ? "[@container_(max-height:47.5rem)]:hidden" : ""}`}>
             <CallerMascot who={call.from} action={action} size={150} />
             <Voice on={talking} />
           </div>
@@ -515,7 +515,7 @@ function Road({ call, first, finish, start, anchors, onAction, onLeave, onDone }
       ) : null}
 
       {phase === "ended" ? (
-        <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-[78%] flex-col rounded-t-[2rem] bg-[#fdf6ea]/95 pt-5 pb-[env(safe-area-inset-bottom)] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur animate-rise">
+        <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-[78%] flex-col rounded-t-[2rem] bg-[#fdf6ea]/95 pt-5 flat:pt-2 pb-[env(safe-area-inset-bottom)] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur animate-rise">
           <Ended
             call={call}
             said={said}
@@ -620,6 +620,13 @@ function Transcript({ bubbles, english, voice, answering }: { bubbles: Bubble[];
   const follow = useRef(true);
   const byHand = useRef(false);
   const ruby = useRuby();
+  // The caller's last line begins above what shows: a mark says so, and goes back up to it.
+  const last = useRef<HTMLDivElement>(null);
+  const [above, setAbove] = useState(false);
+  const look = () => {
+    const el = box.current;
+    if (el) setAbove(!!last.current && el.scrollHeight - el.scrollTop - el.clientHeight < 32 && last.current.offsetTop < el.scrollTop - 4);
+  };
   useEffect(() => {
     follow.current = true;
     byHand.current = false;
@@ -632,6 +639,7 @@ function Transcript({ bubbles, english, voice, answering }: { bubbles: Bubble[];
     if (!el || typeof ResizeObserver === "undefined") return;
     const seen = new ResizeObserver(() => {
       if (follow.current) el.scrollTop = el.scrollHeight;
+      look();
     });
     seen.observe(el);
     return () => seen.disconnect();
@@ -644,40 +652,53 @@ function Transcript({ bubbles, english, voice, answering }: { bubbles: Bubble[];
     if (!el) return;
     if (el.scrollHeight - el.scrollTop - el.clientHeight < 32) follow.current = true;
     else if (byHand.current) follow.current = false;
+    look();
   };
+  const back = () => {
+    follow.current = false;
+    if (box.current && last.current) box.current.scrollTop = last.current.offsetTop;
+  };
+  const lastOfTheirs = bubbles.map((b) => b.who).lastIndexOf("them");
   return (
-    <div
-      ref={box}
-      onScroll={scrolled}
-      onWheel={hand}
-      onTouchMove={hand}
-      onPointerDown={hand}
-      onKeyDown={hand}
-      // (with little room your turn comes first: the talk keeps a line, and scrolls)
-      className={`relative mx-auto min-h-32 w-full max-w-xl flex-1 space-y-3 overflow-y-auto px-4 py-3 snug:py-1.5 ${answering ? "snug:min-h-10" : ""}`}
-      aria-live="polite"
-    >
-      {bubbles.map((b, i) =>
-        b.who === "them" ? (
-          <div key={i} className="animate-rise flex items-start gap-2">
-            <div className="max-w-[85%] rounded-3xl rounded-tl-md bg-white px-4 py-2.5 text-stone-800 shadow-sm">
-              <Glossed text={b.ja} className="jp text-lg leading-snug" />
-              {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
+    // (with little room your turn comes first: the talk keeps a line, and scrolls)
+    <div className={`relative mx-auto flex min-h-32 w-full max-w-xl flex-1 flex-col ${answering ? "snug:min-h-8" : ""}`}>
+      <div
+        ref={box}
+        onScroll={scrolled}
+        onWheel={hand}
+        onTouchMove={hand}
+        onPointerDown={hand}
+        onKeyDown={hand}
+        className={`relative min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3 snug:py-1.5 ${answering ? "snug:pb-1" : ""}`}
+        aria-live="polite"
+      >
+        {bubbles.map((b, i) =>
+          b.who === "them" ? (
+            <div key={i} ref={i === lastOfTheirs ? last : undefined} className="animate-rise flex items-start gap-2 snug:nth-last-2:mb-0">
+              <div className={`max-w-[85%] rounded-3xl rounded-tl-md bg-white px-4 py-2.5 text-stone-800 shadow-sm ${answering ? "snug:pb-1" : ""}`}>
+                <Glossed text={b.ja} className="jp text-lg leading-snug" />
+                {english ? <p className="text-[15px] font-semibold text-stone-700">{b.en}</p> : null}
+              </div>
+              <button type="button" onClick={() => speak(b.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
+                <Volume2 className="size-4" aria-hidden />
+              </button>
             </div>
-            <button type="button" onClick={() => speak(b.ja, false, voice, undefined, CALLER)} aria-label="Hear it again" className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/60 text-stone-500 hover:bg-white">
-              <Volume2 className="size-4" aria-hidden />
-            </button>
-          </div>
-        ) : (
-          <div key={i} className="animate-rise flex flex-col items-end gap-1">
-            <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
-              <span className="sr-only">{b.ok ? "You said, right:" : "Not quite. You could say:"} </span>
-              <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
+          ) : (
+            <div key={i} className="animate-rise flex flex-col items-end gap-1">
+              <div className={`max-w-[85%] rounded-3xl rounded-tr-md px-4 py-2.5 shadow-sm ${b.ok ? "bg-emerald-500 text-white" : "bg-amber-100 text-stone-800"}`}>
+                <span className="sr-only">{b.ok ? "You said, right:" : "Not quite. You could say:"} </span>
+                <p className="jp text-lg leading-snug">{ruby(b.ja)}</p>
+              </div>
             </div>
-          </div>
-        ),
-      )}
-      <div ref={end} />
+          ),
+        )}
+        <div ref={end} />
+      </div>
+      {answering && above ? (
+        <button type="button" onClick={back} aria-label="Back to the start of the line" className="absolute top-0.5 right-3 hidden size-7 items-center justify-center rounded-full bg-white text-stone-600 shadow-md snug:flex">
+          <ChevronUp className="size-4" aria-hidden />
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -792,13 +813,18 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
     setMode(to);
   };
 
+  // With little height but some width, the mic stands beside what to say: a long task takes two or three lines.
+  const beside = mode === "talk" && !missed;
+
   return (
     <div className="animate-rise pointer-events-auto relative max-h-[62dvh] flat:max-h-[70dvh] shrink overflow-y-auto rounded-t-[2rem] bg-white px-5 pt-5 flat:pt-3 snug:px-4 snug:pt-2 pb-[max(1.75rem,env(safe-area-inset-bottom))] flat:pb-[max(0.5rem,env(safe-area-inset-bottom))] snug:pb-[max(0.5rem,env(safe-area-inset-bottom))] text-stone-800 shadow-[0_-16px_40px_-20px_rgba(120,80,40,0.45)]">
-      <div className="mx-auto max-w-xl space-y-4 flat:space-y-2 snug:space-y-1.5">
+      <div
+        className={`mx-auto max-w-xl space-y-4 flat:space-y-2 snug:space-y-1.5 ${beside ? "snug:grid snug:grid-cols-[auto_minmax(0,1fr)] snug:gap-x-3 snug:gap-y-1 snug:space-y-0 thin:block thin:space-y-1.5" : ""}`}
+      >
         <span className="sr-only" aria-live="polite">
           {missed ? "Not quite. You could say this." : wrongTaps.length && !done ? `Not that one. Try another: ${options.length - wrongTaps.length} left.` : ""}
         </span>
-        <div ref={task} tabIndex={-1} className="outline-none">
+        <div ref={task} tabIndex={-1} className={`outline-none ${beside ? "snug:col-start-2" : ""}`}>
           <p className="text-xs font-extrabold tracking-[0.14em] text-emerald-600 uppercase">Your turn</p>
           <p className="text-xl font-black snug:text-base snug:leading-tight">{line.task}</p>
         </div>
@@ -823,13 +849,13 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             </button>
           </div>
         ) : mode === "talk" ? (
-          <div className="flex items-center gap-4 snug:gap-3">
+          <div className="flex items-center gap-4 snug:contents thin:flex thin:gap-3">
             <button
               type="button"
               disabled={listening || done}
               onClick={listen}
               aria-label="Speak"
-              className={`flex size-20 snug:size-11 shrink-0 items-center justify-center rounded-full text-white transition disabled:opacity-70 ${
+              className={`flex size-20 snug:size-11 snug:col-start-1 snug:row-span-2 snug:row-start-1 snug:self-center shrink-0 items-center justify-center rounded-full text-white transition disabled:opacity-70 ${
                 done
                   ? "bg-emerald-500"
                   : listening
@@ -839,7 +865,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
             >
               {done ? <Check className="size-9 snug:size-6" strokeWidth={3} aria-hidden /> : <Mic className="size-9 snug:size-6" aria-hidden />}
             </button>
-            <div className="min-w-0 flex-1 space-y-1">
+            <div className="min-w-0 flex-1 space-y-1 snug:col-start-2">
               <p aria-live="polite" className="text-sm font-bold text-stone-500">{done ? "Nice!" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap the mic and say it in Japanese"}</p>
               {problem ? <p role="alert" className="text-sm font-bold text-rose-600">{problem}</p> : null}
               {hint ? (
@@ -873,7 +899,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
         )}
 
         {!missed && !done ? (
-          <div className="flex items-center justify-between gap-3 text-sm font-extrabold text-stone-400">
+          <div className={`flex items-center justify-between gap-3 text-sm font-extrabold text-stone-400 ${beside ? "snug:col-span-2" : ""}`}>
             {mode === "talk" ? (
               <button type="button" onClick={() => (setHint(true), speak(line.ja))} disabled={hint} className="flex items-center gap-1.5 hover:text-stone-600 disabled:opacity-50">
                 <Lightbulb className="size-4" aria-hidden /> Hint
@@ -976,14 +1002,14 @@ function Ended({
         ) : null}
       </div>
       {/* Always in view, however long the list above is. */}
-      <div className="sticky bottom-0 mt-auto pt-5 pb-6">
+      <div className="sticky bottom-0 mt-auto pt-5 pb-6 flat:pt-2 flat:pb-2 [container-type:inline-size]">
         {error ? (
-          <div className="space-y-3 text-center">
+          <div className="space-y-3 text-center flat:space-y-1.5">
             {/* (on its own card: the list above scrolls behind it) */}
             <p role="alert" className="rounded-2xl bg-white px-4 py-2 font-bold text-rose-600 shadow-[0_8px_24px_-10px_rgba(120,80,40,0.5)]">
               {error}
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-3 thin:flex-col thin:gap-2">
               <Link href={exitHref} className={btn.white}>
                 Leave
               </Link>

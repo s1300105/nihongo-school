@@ -5,7 +5,7 @@
     "おねがいします": ["please (polite)", "りんごをおねがいします。", "Apples, please."],
     "一つ": ["one (thing)", "りんごを一つください。", "One apple, please."],
     "二つ": ["two (things)", "みかんを二つください。", "Two mandarin oranges, please."],
-    "三つ": ["three (things)", "三つください。", "Three, please."],
+    "三つ": ["three (things)", "みかんを三つください。", "Three mandarin oranges, please."],
     "四つ": ["four (things)", "りんごを四つおねがいします。", "Four apples, please."],
     "五つ": ["five (things)", "みかんを五つください。", "Five mandarin oranges, please."],
     "〜個": ["(counter for small objects)", "りんごを十個ください。", "10 apples, please."],

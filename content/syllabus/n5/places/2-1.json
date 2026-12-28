@@ -4,7 +4,7 @@
     "これ": ["this (near me)", "これは何ですか。", "What is this?"],
     "それ": ["that (near you)", "それは何ですか。", "What is that?"],
     "あれ": ["that (over there)", "あれは何ですか。", "What is that over there?"],
-    "どれ": ["which one", "どれですか。", "Which one?"],
+    "どれ": ["which one", "私の番号はどれですか。", "Which one is my number?"],
     "店": ["shop", "あれは友達の店です。", "That over there is my friend's shop."],
     "物": ["thing", "これは誰の物ですか。", "Whose is this?"],
     "パン": ["bread", "これはパンです。", "This is bread."],

@@ -230,22 +230,20 @@
   ],
   "call": {
     "from": "tanuki",
-    "about": "Tanuki is shopping for you at the fruit and vegetable shop.",
+    "about": "Tanuki calls from the fruit and vegetable shop to take your order.",
     "new": {"もしもし": "hello (on the phone)"},
     "lines": [
-      ["tanuki", "もしもし、たぬきです。ここは八百屋です。", "Hello, it's Tanuki. I'm at the fruit and vegetable shop."],
+      ["tanuki", "もしもし、たぬきの八百屋です。", "Hello, this is Tanuki's fruit and vegetable shop."],
       ["you", "こんにちは、たぬきさん。", "Say hello to Tanuki.", ["もしもし、こんにちは。", "こんにちは。"], ["いらっしゃいませ。", "おやすみなさい。"]],
-      ["tanuki", "何を買いますか。", "What should I buy?"],
+      ["tanuki", "こんにちは。りんごもみかんもおいしいですよ。", "Hello. The apples and the mandarin oranges are both delicious."],
       ["you", "りんごとみかんをおねがいします。", "Ask for apples and mandarin oranges.", ["りんごとみかんをください。", "りんごとみかんを買います。"], ["りんごとみかんを売ります。", "りんごとみかんを食べます。"]],
-      ["tanuki", "いくつ買いますか。", "How many should I buy?"],
+      ["tanuki", "ありがとうございます。いくつですか。", "Thank you. How many?"],
       ["you", "りんごを六つ、みかんを八つおねがいします。", "Ask for six apples and eight mandarin oranges.", ["りんごを六つ、みかんを八つください。"], ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。"]],
-      ["tanuki", "はい。飲み物も買いますか。", "OK. Should I buy drinks too?"],
-      ["you", "はい、牛乳をおねがいします。", "Say yes: milk, please.", ["はい、牛乳をください。", "はい、牛乳を買います。"], ["いいえ、牛乳を飲みます。", "はい、牛乳を売ります。"]],
-      ["tanuki", "千五百円です。", "It's 1,500 yen."],
-      ["you", "高いですね。", "Say that's expensive.", ["高いです。"], ["安いですね。", "小さいですね。"]],
-      ["tanuki", "ここの果物はおいしいですよ！", "The fruit here is delicious!"],
+      ["tanuki", "はい、千円です。", "OK, that's 1,000 yen."],
+      ["you", "安いですね。", "Say that's cheap.", ["安いです。"], ["高いですね。", "小さいですね。"]],
+      ["tanuki", "この店の果物は安いですよ！", "The fruit at this shop is cheap!"],
       ["you", "はい。ありがとうございます。", "Say OK, and thank Tanuki.", ["ありがとうございます。", "はい、ありがとう。"], ["ごめんなさい。", "いいえ、高いです。"]],
-      ["tanuki", "はい、しつれいします。", "OK, goodbye."]
+      ["tanuki", "ありがとうございます。しつれいします。", "Thank you. Goodbye."]
     ]
   },
   "translate": [
@@ -256,12 +254,12 @@
     ["That person over there is a shop clerk.", "あの人は[先生]です。", "店員", "学生", "The teacher wrote “shop clerk”, so it is 店員; 先生 is a teacher."]
   ],
   "essay": [
-    {"title": "Kappa buys three apples", "lines": [
+    {"title": "Kappa buys seven apples", "lines": [
       ["私は買い物が大好きです。", "I love shopping."],
       ["八百屋のりんごはおいしいです。", "The apples at the fruit and vegetable shop are delicious."],
-      ["りんごを三つ[売ります]。", "買います", "飲みます", "I'll buy three apples.", "The title says Kappa buys the apples; the shop is the one that sells, so it is 買います."],
-      ["りんごは一つ二百円です。", "Apples are 200 yen each."],
-      ["[二百円]です。", "六百円", "六千円", "That's 600 yen.", "The title says three apples, and three at 200 yen each are 六百円 in all."]
+      ["りんごを七つ[売ります]。", "買います", "飲みます", "I'll buy seven apples.", "The title says Kappa buys the apples; the shop is the one that sells, so it is 買います."],
+      ["ここのりんごは一つ百円です。", "The apples here are 100 yen each."],
+      ["[百円]です。", "七百円", "七千円", "That's 700 yen.", "The title says seven apples, and seven at 100 yen each are 七百円 in all."]
     ]},
     {"title": "Kappa buys green tea", "lines": [
       ["私はコーヒーが嫌いです。", "I don't like coffee."],

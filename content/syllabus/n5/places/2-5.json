@@ -221,7 +221,7 @@
   "dialogue": [
     ["tanuki", "こんにちは。この魚は安いです。", "Hello. This fish is cheap."],
     ["you", "すみません、魚は好きじゃないです。肉が好きです。", "Sorry, I don't like fish. I like meat."],
-    ["tanuki", "そのカレーは肉のカレーです。", "That curry is meat curry."],
+    ["tanuki", "そのカレーは牛肉のカレーです。", "That's a beef curry."],
     ["you", "辛いですか。", "Is it spicy?"],
     ["tanuki", "はい、辛いです。", "Yes, it's spicy."],
     ["you", "辛いカレーが大好きです。カレーを一つください。", "I love spicy curry. One curry, please."],
@@ -229,7 +229,7 @@
   ],
   "questions": [
     ["What do you like?", "Meat", "Fish", "Eggs"],
-    ["What is the curry like?", "Spicy, with meat", "Spicy, with fish", "Sweet, with meat"]
+    ["What is the curry like?", "Spicy, with beef", "Spicy, with fish", "Sweet, with beef"]
   ],
   "homework": [
     ["私は魚[を]好きです。", "が", "の", "I like fish.", "pair: が:like / を:ask"],

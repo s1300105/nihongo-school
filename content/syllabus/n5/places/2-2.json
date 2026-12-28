@@ -172,10 +172,10 @@
       ["パンも[千円]です。", "百円", "百", "Bread is 100 yen too.", "The title says everything is 100 yen, so bread is 百円 too, not 千円."]
     ]},
     {"title": "A 1,000-yen apple and a 100-yen apple", "lines": [
-      ["これは日本のりんごです。", "This is a Japanese apple."],
-      ["日本のりんごは[百円]です。", "千円", "一万円", "Japanese apples are 1,000 yen.", "The title says one apple is 1,000 yen and one is 100 yen. The foreign apple is 100 yen, so the Japanese apple is 千円."],
-      ["それは外国のりんごです。", "That is a foreign apple."],
-      ["外国のりんごは百円です。", "Foreign apples are 100 yen."]
+      ["これは外国のりんごです。", "This is a foreign apple."],
+      ["外国のりんごは[百円]です。", "千円", "一万円", "Foreign apples are 1,000 yen.", "The title says one apple is 1,000 yen and one is 100 yen. The Japanese apple is 100 yen, so the foreign apple is 千円."],
+      ["それは日本のりんごです。", "That is a Japanese apple."],
+      ["日本のりんごは百円です。", "Japanese apples are 100 yen."]
     ]}
   ]
 }

@@ -220,9 +220,9 @@
     "lines": [
       ["tanuki", "こんにちは！みかんです。安いです。", "Hello! Mandarin oranges! They're cheap."],
       ["you", "すみません、いくらですか。", "Ask how much they are.", ["いくらですか。"], ["どのみかんですか。", "ありがとうございます。"]],
-      ["tanuki", "この大きいみかんは二百円です。その小さいみかんは百円です。", "This big mandarin orange is 200 yen. That small one is 100 yen."],
+      ["tanuki", "この大きいみかんは百円です。その小さいみかんは五十円です。", "This big mandarin orange is 100 yen. That small one is 50 yen."],
       ["you", "小さいみかんを二つください。", "Ask for two small ones.", ["その小さいみかんを二つください。"], ["大きいみかんを二つください。", "小さいみかんを三つください。"]],
-      ["tanuki", "はい、二百円です。", "OK, that's 200 yen."],
+      ["tanuki", "はい、百円です。", "OK, that's 100 yen."],
       ["you", "はい、ありがとうございます。", "Say okay and thank Tanuki.", ["ありがとうございます。"], ["いいえ、高いです。", "大きいみかんをください。"]],
       ["tanuki", "ありがとうございます！さようなら！", "Thank you! Bye!"]
     ]

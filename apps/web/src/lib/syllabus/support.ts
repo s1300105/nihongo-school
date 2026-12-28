@@ -60,3 +60,10 @@ const PERSON_IS_PLACE = new RegExp(`(?:^|[、。])(?:[^、。]*の)?(?:${PERSON}
 /** Whether a sentence says that someone "is" a place (友達はトイレです): understood as an answer, but odd by itself (the
  * user, 2026-12-27). Where someone is, is said with 〜にいます; to ask 先生はどこですか is fine. */
 export const personIsPlace = (ja: string) => PERSON_IS_PLACE.test(ja);
+
+const SEVERAL = "(?:[二三四五六七八九]つ|(?:[二三四五六七八九]|[二三四五六七八九]?十[一二三四五六七八九]?|[2-9]|[1-9][0-9]+)(?:個|枚|本|杯|冊|匹|台|人)|ふたり|全部)";
+const TOTAL_WITHOUT_DE = new RegExp(`${SEVERAL}、?(?:[一二三四五六七八九十百千万]+円|[0-9]+円|いくら)`);
+
+/** Whether a sentence gives the price of several things together without で (りんごは三つ三百円です, for 三つで三百円です: the
+ * user, 2026-12-28). The price of one, りんごは一つ百円です, is fine. */
+export const totalWithoutDe = (ja: string) => TOTAL_WITHOUT_DE.test(ja);

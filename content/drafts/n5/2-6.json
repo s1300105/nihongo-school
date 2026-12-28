@@ -13,7 +13,7 @@
     ["佐藤さんは紅茶が好きです。", "Sato likes black tea."],
     ["お茶は百円です。紅茶は二百円です。", "Green tea is 100 yen. Black tea is 200 yen."],
     ["紅茶は好きですか。", "Do you like black tea?"],
-    ["外国の紅茶は高いです。", "Foreign black tea is expensive."]
+    ["この紅茶は高いです。", "This black tea is expensive."]
   ],
   "コーヒー": [
     ["コーヒーをください。", "Coffee, please."],
@@ -27,7 +27,6 @@
   "牛乳": [
     ["牛乳をください。", "Milk, please."],
     ["牛乳と卵をおねがいします。", "Milk and eggs, please."],
-    ["牛乳は嫌いですか。", "Do you dislike milk?"],
     ["それは牛乳ですか。", "Is that milk?"],
     ["この牛乳は二百円です。", "This milk is 200 yen."],
     ["私は牛乳が好きです。", "I like milk."]
@@ -35,9 +34,8 @@
   "飲み物": [
     ["飲み物は何が好きですか。", "What drinks do you like?"],
     ["この飲み物は何ですか。", "What is this drink?"],
-    ["飲み物は全部百円です。", "All the drinks are 100 yen."],
-    ["私の飲み物はどれですか。", "Which one is my drink?"],
-    ["日本の飲み物が好きです。", "I like Japanese drinks."]
+    ["この飲み物は百円です。", "This drink is 100 yen."],
+    ["私の飲み物はどれですか。", "Which one is my drink?"]
   ],
   "お菓子": [
     ["このお菓子はいくらですか。", "How much are these sweets?"],

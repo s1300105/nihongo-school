@@ -17,13 +17,12 @@
   ],
   "あの": [
     ["あの人は誰ですか。", "Who is that person over there?"],
-    ["あの人は日本語の先生です。", "That person over there is a Japanese teacher."],
+    ["あの人は日本語の先生です。", "That person over there is a Japanese language teacher."],
     ["あの店はたぬきさんの店です。", "That shop over there is Tanuki's."],
     ["すみません、あのりんごをください。", "Excuse me, that apple over there, please."],
     ["あの果物はいくらですか。", "How much is that fruit over there?"]
   ],
   "どの": [
-    ["あの店は何の店ですか。", "What kind of shop is that over there?"],
     ["どの店ですか。", "Which shop is it?"],
     ["田中さんはどの人ですか。", "Which person is Tanaka?"],
     ["どの店のパンですか。", "Which shop is the bread from?"],
@@ -40,7 +39,7 @@
   "安い": [
     ["この店の野菜は安いです。", "This shop's vegetables are cheap."],
     ["安いパンはどれですか。", "Which one is the cheap bread?"],
-    ["このみかんは十個三百円です。安いです。", "These mandarin oranges are 300 yen for 10. They're cheap."],
+    ["このみかんは十個五百円です。安いです。", "These mandarin oranges are 500 yen for 10. They're cheap."],
     ["あの店は高いですか、安いですか。", "Is that shop over there expensive or cheap?"]
   ],
   "大きい": [

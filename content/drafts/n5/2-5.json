@@ -24,7 +24,7 @@
     ["すみません、ご飯をおねがいします。", "Excuse me, rice, please."],
     ["ご飯は二百円です。", "The rice is 200 yen."],
     ["ご飯はいくらですか。", "How much is the rice?"],
-    ["ご飯を一つください。", "One rice, please."]
+    ["ご飯を一つください。", "One serving of rice, please."]
   ],
   "カレー": [
     ["カレーを一つください。", "One curry, please."],
@@ -57,7 +57,6 @@
   ],
   "嫌い": [
     ["田中さんは魚が嫌いです。", "Tanaka doesn't like fish."],
-    ["魚は嫌いですか。", "Do you dislike fish?"],
     ["私は卵が嫌いです。", "I don't like eggs."],
     ["辛いカレーは嫌いです。", "I don't like spicy curry."],
     ["佐藤さんは肉が嫌いです。", "Sato doesn't like meat."],

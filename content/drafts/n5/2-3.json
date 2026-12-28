@@ -26,36 +26,30 @@
   "二つ": [
     ["りんごを二つください。", "Two apples, please."],
     ["すみません、パンを二つおねがいします。", "Excuse me, two bread rolls, please."],
-    ["みかんは二つ百円です。", "Two mandarin oranges cost 100 yen."],
     ["りんごは一つですか、二つですか。", "One apple or two?"],
-    ["りんごは二つ二百円ですか。", "Are two apples 200 yen?"],
     ["これを二つください。", "Two of these, please."],
     ["水を二つおねがいします。", "Two waters, please."]
   ],
   "三つ": [
     ["みかんを三つください。", "Three mandarin oranges, please."],
-    ["りんごは三つ三百円です。", "Three apples cost 300 yen."],
+    ["水を三つおねがいします。", "Three waters, please."],
     ["すみません、パンを三つください。", "Excuse me, three bread rolls, please."],
-    ["それを三つおねがいします。", "Three of those, please."],
-    ["これは三つ千円ですか。", "Are three of these 1,000 yen?"]
+    ["それを三つおねがいします。", "Three of those, please."]
   ],
   "四つ": [
     ["みかんを四つください。", "Four mandarin oranges, please."],
     ["これを四つおねがいします。", "Four of these, please."],
-    ["りんごは四つ四百円です。", "Four apples cost 400 yen."],
-    ["みかんは四つ二百円ですか。", "Are four mandarin oranges 200 yen?"],
+    ["りんごを四つください。", "Four apples, please."],
     ["すみません、あれを四つください。", "Excuse me, four of those over there, please."]
   ],
   "五つ": [
     ["りんごを五つおねがいします。", "Five apples, please."],
     ["みかんを五つください。", "Five mandarin oranges, please."],
-    ["これは五つ千円です。", "Five of these cost 1,000 yen."],
-    ["すみません、パンを五つください。", "Excuse me, five bread rolls, please."],
-    ["りんごは五つ五百円ですか。", "Are five apples 500 yen?"]
+    ["これを五つください。", "Five of these, please."],
+    ["すみません、パンを五つください。", "Excuse me, five bread rolls, please."]
   ],
   "〜個": [
     ["みかんを十個ください。", "10 mandarin oranges, please."],
-    ["みかんは十個五百円です。", "10 mandarin oranges cost 500 yen."],
     ["何個ですか。", "How many?"],
     ["みかんは一個いくらですか。", "How much is one mandarin orange?"],
     ["すみません、パンを六個ください。", "Excuse me, six bread rolls, please."],

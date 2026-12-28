@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { chance, isCommon, personIsPlace, sentencesFor, supportRates } from "./support";
+import { chance, isCommon, personIsPlace, sentencesFor, supportRates, totalWithoutDe } from "./support";
 
 const word = (code: string, label = code, pos = "noun") => ({ code, label, pos });
 const sentence = (...words: string[]) => ({ words });
@@ -42,5 +42,11 @@ describe("supporting words", () => {
     const drafts = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".json"));
     const texts = drafts.flatMap((f) => Object.values(JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Record<string, [string, string][]>).flat().map(([ja]) => ja));
     expect(texts.filter(personIsPlace)).toEqual([]);
+    expect(texts.filter(totalWithoutDe)).toEqual([]);
+  });
+
+  it("finds the price of several things said without で, and no others", () => {
+    for (const ja of ["りんごは三つ三百円です。", "三つ、三百円です。", "これは五つ千円ですか。", "みかんは十個五百円です。", "全部三百円です。", "お皿は二枚いくらですか。"]) expect(totalWithoutDe(ja), ja).toBe(true);
+    for (const ja of ["りんごは一つ百円です。", "みかんは一個いくらですか。", "三つで三百円です。", "全部で千百円です。", "切符はひとり五百円です。", "三つください。三百円です。", "お皿は一枚百円です。"]) expect(totalWithoutDe(ja), ja).toBe(false);
   });
 });

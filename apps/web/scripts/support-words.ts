@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { placeCode } from "@/lib/lesson/code";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { isCommon, personIsPlace, sentencesFor, supportRates } from "@/lib/syllabus/support";
+import { isCommon, personIsPlace, sentencesFor, supportRates, totalWithoutDe } from "@/lib/syllabus/support";
 
 /** At most this much of a word's sentences in one form, and at least this much of the Chapter's with another of its new
  * words (the user, 2026-12-27). */
@@ -89,6 +89,7 @@ if (!rest.length) {
       const t = await tag(ja, here.seq);
       for (const p of t.problems) say(`${word}\t${ja}\t${JSON.stringify(p)}`);
       if (personIsPlace(ja)) say(`${word}\t${ja}\tsays someone is a place: 〜にいます, or leave it out`);
+      if (totalWithoutDe(ja)) say(`${word}\t${ja}\tthe price of several without で: 三つで三百円です, or the price alone`);
       if (!t.words.includes(main.code)) say(`${word}\t${ja}\tdoes not have the main word`);
       const later = t.words.filter((c) => (nth.get(c) ?? 0) > nth.get(main.code)!);
       if (later.length) say(`${word}\t${ja}\tlearned later: ${later.map(label).join(" ")}`);

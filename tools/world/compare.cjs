@@ -10,7 +10,13 @@ const { chromium } = require("playwright-core"),
   const walk = process.argv.includes("--walk");
   const fine = process.argv.includes("--fine");
   if (fine && !walk) throw Error("--fine requires --walk");
-  const quality = process.argv.includes("--low") ? "low" : "high";
+  if (process.argv.includes("--medium") && process.argv.includes("--low"))
+    throw new Error("Choose one quality");
+  const quality = process.argv.includes("--low")
+    ? "low"
+    : process.argv.includes("--medium")
+      ? "medium"
+      : "high";
   const harbor = process.argv.includes("--harbor");
   const summer = [
     "harbor",
@@ -116,6 +122,7 @@ const { chromium } = require("playwright-core"),
               "--market-27",
               "--resume",
               "--low",
+              "--medium",
               "--vulkan",
               "--mobile",
               "--markers",
@@ -125,7 +132,7 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres [--stop=1..9] | --resume] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low | --medium] [--first-load=metres [--stop=1..9] | --resume] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(

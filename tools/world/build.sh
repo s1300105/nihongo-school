@@ -27,6 +27,9 @@ GROUND_COLOR_LIMIT="$color_limit" node tools/world/ground/reduce.js "$raw/region
 # Preserve the surface while tightening the bounds used by BatchedMesh.
 WORLD_REGION="$region" node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
 node tools/world/ground/batches.js --trim "$out"/tile-*.glb
+case "$region" in
+  n5-shrine|n5-onsen) node tools/world/ground/batches.js --shade "$out"/tile-*.glb ;;
+esac
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys
 out, src = sys.argv[1], sys.argv[2]

@@ -13,7 +13,7 @@
     "コップ": ["glass (for drinking)", "コップを二つください。", "Two glasses, please."],
     "お皿": ["plate", "お皿を三枚ください。", "Three plates, please."],
     "ナイフ": ["knife", "ナイフをください。", "A knife, please."],
-    "箱": ["box", "箱は大きいです。", "The box is big."]
+    "箱": ["box", "この箱は大きいです。", "This box is big."]
   },
   "grammar": {
     "G16": {
